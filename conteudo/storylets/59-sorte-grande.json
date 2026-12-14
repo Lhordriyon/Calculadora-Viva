@@ -1,0 +1,198 @@
+[
+  {
+    "id": "sorte_grande_estrela",
+    "idade": [18, 75],
+    "condicoes": {
+      "marcas": ["projeto_estrela"],
+      "algumaMarca": ["musico", "criador_conteudo", "boleiro"],
+      "eu.fama": { "min": 12 },
+      "semMarcas": ["sorte_grande"]
+    },
+    "peso": 2,
+    "texto": "A sorte grande chegou no intervalo de um ensaio. A atração do domingo perdeu o voo. A produtora viu um vídeo seu, reconheceu você no corredor e ofereceu oito minutos em rede nacional.",
+    "resumo": "teve oito minutos na TV de domingo",
+    "escolhas": [
+      {
+        "texto": "Improvisar e prometer uma oficina no bairro",
+        "resumo": "prometeu uma oficina ao vivo na TV",
+        "efeitos": { "marcas": ["sorte_grande"], "agendar": [{ "evento": "a_oficina_prometida", "em": 3 }] },
+        "teste": { "atributo": "eu.fama", "dificuldade": 32 },
+        "sucesso": {
+          "texto": "O auditório puxou seu nome. Você ganhou o intervalo inteiro e prometeu ensinar o que sabe de graça. A escola do bairro gravou.",
+          "efeitos": { "eu.fama": 18, "felicidade": 4 }
+        },
+        "fracasso": {
+          "texto": "Deu branco. O apresentador chamou os comerciais. Só a promessa da oficina saiu inteira, bem na hora em que a diretora da escola ligou a TV.",
+          "efeitos": { "eu.fama": -3, "felicidade": -3 }
+        }
+      },
+      {
+        "texto": "Dividir o tempo com a repórter da escola",
+        "resumo": "deu metade do domingo na TV à repórter da escola",
+        "resultado": {
+          "texto": "A menina veio cobrir o programa para o jornal da escola. Saiu com quatro minutos de entrevista no ar e o crachá autografado por você.",
+          "efeitos": { "marcas": ["sorte_grande"], "eu.fama": 6, "felicidade": 2, "agendar": [{ "evento": "o_cracha_guardado", "em": 6 }] }
+        }
+      },
+      {
+        "texto": "Recusar e descansar a voz",
+        "resumo": "recusou a TV de domingo para descansar",
+        "resultado": {
+          "texto": "Você viu a reprise de um especial de Natal debaixo da coberta. Era abril.",
+          "efeitos": { "marcas": ["sorte_grande"], "saude": 3, "felicidade": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sorte_grande_imperio",
+    "idade": [18, 75],
+    "condicoes": {
+      "marcas": ["projeto_imperio"],
+      "marcaHa": [{ "marca": "empresa.fundada", "min": 2 }],
+      "empresa.valor": { "min": 1 },
+      "empresa.qualidade": { "min": 50 },
+      "semMarcas": ["sorte_grande"]
+    },
+    "peso": 2,
+    "texto": "A sorte grande veio pela rádio. Uma cliente elogiou {empresa:o|a} {empresa} no ar. A história chegou à TV e sobrou uma vaga na feira de negócios transmitida para o Brasil inteiro.",
+    "resumo": "ganhou uma vaga na feira de negócios na TV",
+    "escolhas": [
+      {
+        "texto": "Fazer a demonstração e prometer uma oficina",
+        "resumo": "prometeu na feira ensinar o ofício de graça",
+        "efeitos": { "marcas": ["sorte_grande"], "agendar": [{ "evento": "a_oficina_prometida", "em": 3 }] },
+        "teste": { "atributo": "empresa.qualidade", "dificuldade": 62 },
+        "sucesso": {
+          "texto": "Funcionou de primeira. A fila dobrou a esquina. Na empolgação, você prometeu dar uma oficina gratuita na escola do bairro.",
+          "efeitos": { "empresa.marca": 14, "empresa.tracao": 3, "felicidade": 3 }
+        },
+        "fracasso": {
+          "texto": "A demonstração desandou. Para provar que sabe o que faz, você prometeu uma oficina gratuita na escola do bairro. O vídeo virou figurinha.",
+          "efeitos": { "empresa.marca": -6, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Abrir os bastidores à repórter da escola",
+        "resumo": "levou uma repórter da escola aos bastidores da feira",
+        "resultado": {
+          "texto": "A TV exibiu a matéria da menina sobre quem faz a empresa funcionar. O pessoal pediu uma cópia. Ela pediu seu autógrafo no crachá.",
+          "efeitos": { "marcas": ["sorte_grande"], "empresa.marca": 5, "eu.fama": 3, "agendar": [{ "evento": "o_cracha_guardado", "em": 6 }] }
+        }
+      },
+      {
+        "texto": "Dispensar a feira e treinar a equipe",
+        "resumo": "trocou a feira por um treino da equipe",
+        "resultado": {
+          "texto": "O ensaio virou treinamento. A turma descobriu uma falha que teria passado ao vivo.",
+          "efeitos": { "marcas": ["sorte_grande"], "empresa.qualidade": 4, "saude": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sorte_grande_presidencia",
+    "idade": [18, 75],
+    "condicoes": {
+      "marcas": ["projeto_presidencia"],
+      "eu.cargo": ["vereador", "prefeito", "deputado_estadual", "deputado_federal", "governador", "senador"],
+      "eu.popularidade": { "min": 40 },
+      "semMarcas": ["sorte_grande"]
+    },
+    "peso": 2,
+    "texto": "A sorte grande ligou a cobrar. O programa que vai ouvir os eleitores do país perdeu um convidado. Seu nome foi o mais pedido na enquete da cidade. O carro da TV já está na porta do gabinete.",
+    "resumo": "recebeu o convite para o programa dos eleitores",
+    "escolhas": [
+      {
+        "texto": "Encarar a plateia e prometer uma oficina",
+        "resumo": "prometeu na TV ensinar a fiscalizar o orçamento",
+        "efeitos": { "marcas": ["sorte_grande"], "agendar": [{ "evento": "a_oficina_prometida", "em": 3 }] },
+        "teste": { "atributo": "inteligencia", "dificuldade": 60 },
+        "sucesso": {
+          "texto": "Com três copos de água, você explicou para onde vai o imposto. Prometeu repetir a aula de graça na escola do bairro. Até o adversário anotou.",
+          "efeitos": { "eu.popularidade": 12, "eu.fama": 8, "felicidade": 2 }
+        },
+        "fracasso": {
+          "texto": "Você prometeu uma oficina gratuita de orçamento na escola do bairro. Aí uma aluna somou os números no celular e faltou dinheiro.",
+          "efeitos": { "eu.popularidade": -7, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Dar a primeira pergunta à repórter da escola",
+        "resumo": "abriu a entrevista para a repórter da escola",
+        "resultado": {
+          "texto": "Ela perguntou por que a quadra alaga se a reforma já foi paga. Você pediu uma vistoria e assinou o crachá dela. A pergunta correu o país.",
+          "efeitos": { "marcas": ["sorte_grande"], "eu.fama": 6, "eu.popularidade": 4, "agendar": [{ "evento": "o_cracha_guardado", "em": 6 }] }
+        }
+      },
+      {
+        "texto": "Ficar e ouvir a fila do gabinete",
+        "resumo": "preferiu a fila do gabinete à televisão",
+        "resultado": {
+          "texto": "Quando a última pessoa saiu, já era noite. Você voltou a pé e dormiu sem abrir o celular.",
+          "efeitos": { "marcas": ["sorte_grande"], "eu.popularidade": 2, "felicidade": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_oficina_prometida",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["sorte_grande"] },
+    "texto": "A diretora da escola do bairro manda o trecho da TV em que você prometeu uma oficina de graça. Embaixo, a foto de trinta cadeiras de plástico. “Sábado pode?”",
+    "resumo": "recebeu a cobrança da oficina que prometeu na TV",
+    "escolhas": [
+      {
+        "texto": "Dar a oficina durante seis sábados",
+        "resumo": "passou seis sábados ensinando na escola do bairro",
+        "resultado": {
+          "texto": "No último sábado você chegou de olheiras. A turma já tinha aberto a sala, feito café e montado uma aula para a próxima turma.",
+          "efeitos": { "saude": -2, "felicidade": 6, "eu.popularidade": 5 }
+        }
+      },
+      {
+        "texto": "Pagar professores e abrir mais uma turma",
+        "resumo": "pagou professores para duas turmas da escola",
+        "condicoes": { "dinheiro": { "min": 6000 } },
+        "bloqueio": "precisa de R$ 6 mil na conta",
+        "resultado": {
+          "texto": "Você abriu a primeira aula. Os professores do bairro tocaram o resto. A escola precisou pedir mais trinta cadeiras emprestadas.",
+          "efeitos": { "dinheiro": -6000, "felicidade": 3, "eu.popularidade": 8 }
+        }
+      },
+      {
+        "texto": "Dizer que não vai dar",
+        "resumo": "deixou as cadeiras da oficina vazias",
+        "resultado": {
+          "texto": "A diretora respondeu “entendi”. No domingo a foto das cadeiras vazias saiu no jornal ao lado da sua.",
+          "efeitos": { "eu.popularidade": -8, "eu.fama": 3, "saude": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_cracha_guardado",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["sorte_grande"] },
+    "texto": "A repórter da escola agora trabalha na TV. Ela abre a carteira e mostra o crachá que você assinou. “Lembra de mim? Ganhei uma série sobre quem me abriu portas. Posso contar também os seus tropeços?”",
+    "resumo": "reencontrou a repórter que guardou o crachá",
+    "escolhas": [
+      {
+        "texto": "Abrir o arquivo inteiro",
+        "resumo": "deixou a repórter contar até os tropeços",
+        "resultado": {
+          "texto": "Você quase desligou a TV no meio. No dia seguinte, [um desconhecido no ônibus|a moça da padaria|um vizinho no elevador] disse que também tinha começado de novo.",
+          "efeitos": { "eu.fama": 10, "eu.popularidade": 4, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Pedir que ela conte a própria história",
+        "resumo": "devolveu os holofotes à repórter do crachá",
+        "resultado": {
+          "texto": "A série abriu com uma menina treinando perguntas diante do espelho. Seu nome apareceu nos agradecimentos. Você ficou para ver os créditos até o fim.",
+          "efeitos": { "felicidade": 5, "eu.fama": 1 }
+        }
+      }
+    ]
+  }
+]

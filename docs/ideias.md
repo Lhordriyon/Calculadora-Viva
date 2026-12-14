@@ -416,6 +416,12 @@ O dono pediu um salto, não mais um bloco: "o jogo está muito repetitivo, não 
 - **I-199 · A observação de quem joga, no aparelho.** Ligada no menu (com chave), guardada à parte do save, refeita pela gravação quando a vida acaba; o menu mostra o jeito de jogar e deixa exportar (por vontade de quem joga) e apagar. Nada sai do aparelho sozinho. **Estado:** feita (etapa 03, 17/11).
 - **I-200 · A análise agregada (preparada, não feita).** O formato exportado tem versão, origem (jogador ou robô) e nenhum nome; o relatório lê um arquivo exportado (`--arquivo`). Juntar arquivos de várias pessoas é para depois, com dados que existam. **Estado:** preparada (o formato e a leitura do arquivo); a análise agregada não foi feita.
 
+### I-201 · A sorte grande e o efeito borboleta (S4, 14/12/2026)
+
+A próxima volta do loop junta a chance ligada ao sonho (I-143) ao pedido do dono sobre Fortuna & Virtú. A chance depende do que já se construiu. Quem entra no ar escolhe o que fazer com a exposição e pode ter que responder pela escolha anos depois. O cartão permite seguir os elos registrados entre uma decisão e seu desfecho.
+
+A chance sozinha pontuava pouco em consequência. Com a volta da promessa ou de quem ganhou espaço, ganha em decisão, história, interação e rejogabilidade. O menu e o cartão aproveitam o livro da partida, inclusive nos saves antigos. O túnel mede o limite de uma oportunidade por vida, a origem das voltas e a cobertura das histórias. Feita no S4.
+
 ## Índice
 
 | Id | Ideia | Fase | Prioridade | Estado |

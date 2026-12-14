@@ -1,4 +1,5 @@
 {
+  "sorte_grande": { "epitafio": "A sorte grande ligou uma vez. O resto da história foi a resposta." },
   "fumante": {
     "porAno": { "saude": -0.5 },
     "epitafio": "Prometeu parar de fumar [em todas as viradas de ano|em todo aniversário|toda segunda-feira]."
