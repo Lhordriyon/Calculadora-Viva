@@ -1,0 +1,80 @@
+[
+  {
+    "id": "o_bocejo_no_fim",
+    "apenasAgendado": true,
+    "ator": ["filho"],
+    "condicoes": { "ator.idade": { "min": 7 }, "semMarcas": ["ator.rompido"] },
+    "texto": "Do quarto vem uma voz que você achou que nunca mais ia ouvir. {ator} achou a cantiga de ninar no celular. “Posso levar pro coral do bairro? Até com o bocejo no fim?”",
+    "resumo": "ouviu a cantiga outra vez",
+    "escolhas": [
+      {
+        "texto": "Ensaiar com {ator} pro coral",
+        "resumo": "levou a cantiga da família pro coral",
+        "resultado": {
+          "texto": "Vocês tiraram a melodia de ouvido. Na apresentação, o coral inteiro bocejou no tom certo.",
+          "efeitos": { "ator.vinculo": 6, "felicidade": 4, "saude": -1, "agendar": [{ "evento": "quem_aprendeu_ensina", "em": 2 }] }
+        }
+      },
+      {
+        "texto": "Guardar a gravação em família",
+        "resumo": "guardou a cantiga em família",
+        "resultado": {
+          "texto": "Vocês ouviram até o fim, de mãos dadas. {ator} salvou uma cópia com o nome “pra quando der saudade”.",
+          "efeitos": { "ator.confianca": 6, "ator.vinculo": 2, "felicidade": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ate_dar_o_ponto",
+    "apenasAgendado": true,
+    "ator": ["filho"],
+    "condicoes": { "ator.idade": { "min": 7 }, "semMarcas": ["ator.rompido"] },
+    "texto": "{ator} alisa uma conta de luz amarelada. No verso está a receita do bolo de sábado. “Quero levar pra festa da rua. Quanto de leite é até dar o ponto?”",
+    "resumo": "releu a receita do bolo de sábado",
+    "escolhas": [
+      {
+        "texto": "Fazer bolo pra rua toda",
+        "resumo": "levou o bolo de sábado pra festa da rua",
+        "resultado": {
+          "texto": "Foram três fornadas. {ator} descobriu o ponto na segunda. Na terceira, a fila já dobrava a esquina.",
+          "efeitos": { "dinheiro": -120, "ator.vinculo": 6, "felicidade": 5, "agendar": [{ "evento": "quem_aprendeu_ensina", "em": 2 }] }
+        }
+      },
+      {
+        "texto": "Testar em família",
+        "resumo": "passou a tarde acertando o ponto do bolo",
+        "resultado": {
+          "texto": "A primeira fatia desmanchou no prato. A segunda vocês comeram de colher, direto da forma. {ator} anotou a medida em mililitros.",
+          "efeitos": { "ator.confianca": 5, "ator.vinculo": 3, "inteligencia": 1, "felicidade": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_aprendeu_ensina",
+    "apenasAgendado": true,
+    "ator": ["filho"],
+    "condicoes": { "ator.vinculo": { "min": 40 }, "semMarcas": ["ator.rompido"] },
+    "texto": "Tem gente batendo palma no portão. {ator} aparece com um caderno. “Lembra do que a gente levou pro bairro? Pediram pra eu ensinar. Já fiz a chamada.” Tem até seu nome.",
+    "resumo": "viu {ator} montar uma turma no bairro",
+    "escolhas": [
+      {
+        "texto": "Sentar na primeira fila",
+        "resumo": "virou alun{o|a} de {ator}",
+        "resultado": {
+          "texto": "Você levantou a mão por hábito. {ator} respondeu sem consultar o caderno, bem do jeito que você ensinou. Depois inventou um jeito melhor.",
+          "efeitos": { "ator.vinculo": 5, "inteligencia": 1, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Cuidar dos bastidores",
+        "resumo": "arrumou a sala para {ator} dar aula",
+        "resultado": {
+          "texto": "Você buscou cadeiras e coou café. Do outro lado da porta, alguém errou. {ator} respondeu baixinho. “Eu também errei na primeira.”",
+          "efeitos": { "ator.confianca": 7, "felicidade": 4, "saude": -0.5 }
+        }
+      }
+    ]
+  }
+]

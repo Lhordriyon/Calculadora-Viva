@@ -11,6 +11,7 @@ import type { Conteudo } from '../motor/conteudo.ts';
 import type { EstadoVida, MemoriaJogador } from '../motor/tipos.ts';
 import type { Comando, Gravacao } from '../motor/caminho.ts';
 import { migrarFinanciamentos } from '../motor/bens.ts';
+import { migrarNetos } from '../motor/netos.ts';
 import { migrarExterior } from '../motor/diplomacia.ts';
 import { migrarDividaSemContrato } from '../motor/dividas.ts';
 import { generoDoNome } from '../motor/empresa.ts';
@@ -237,6 +238,7 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
     if (filhos > 0) eu.n['filhos'] = filhos;
   }
   for (const a of v.agenda) if ((a.evento === 'filho_adolescente' || a.evento === 'filho_formatura') && !(a.ator && ehFilho(a.ator)) && v.entidades['filho']) a.ator = 'filho';
+  migrarNetos(v);
   // O conteúdo pode ter mudado desde o save: uma pendência que não bate mais com o storylet é descartada.
   if (v.pendente && conteudo.porId.get(v.pendente.storylet)?.escolhas?.length !== v.pendente.opcoes.length) v.pendente = null;
   // A gravação é da mesma vida (a mesma semente e o mesmo nascimento); senão, fica de fora.

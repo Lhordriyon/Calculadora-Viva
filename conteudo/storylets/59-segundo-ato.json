@@ -1009,36 +1009,30 @@
       40,
       85
     ],
+    "ator": ["filho"],
+    "preferir": "+ator.vinculo",
     "condicoes": {
-      "marcas": [
-        "projeto_os_netos"
-      ],
-      "semMarcas": [
-        "avo_coruja"
-      ],
-      "marcaHa": [
-        {
-          "marca": "pai_mae",
-          "min": 20
-        }
-      ],
-      "filho.vivo": true
+      "marcas": ["projeto_os_netos"],
+      "marcaHa": [{ "marca": "pai_mae", "min": 20 }],
+      "semMarcas": ["avo_coruja", "ator.rompido"],
+      "ator.idade": { "min": 20 }
     },
-    "texto": "{filho} chegou para o almoço com um envelope e um sorriso que não cabia na cara. Dentro, a foto de um ultrassom. Você vai ser av{ô|ó}.",
-    "resumo": "soube que ia ser av{ô|ó}",
+    "texto": "{ator} liga da maternidade. Você tinha ensaiado um discurso inteiro. Do outro lado da linha vem um chorinho e tudo o que sai é “oi”. Você virou av{ô|ó}.",
+    "resumo": "virou av{ô|ó}",
     "escolhas": [
       {
         "texto": "Virar av{ô|ó} babá",
         "resumo": "virou av{ô|ó} babá",
         "resultado": {
-          "texto": "Você reaprendeu a trocar fralda e jura que da primeira vez era mais fácil.",
+          "texto": "Você reaprendeu a trocar fralda. Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
           "efeitos": {
             "felicidade": 8,
             "saude": -1,
             "marcas": [
-              "avo_coruja"
+              "avo_coruja",
+              "ator.cantiga_de_ninar"
             ],
-            "filho.vinculo": 6
+            "ator.vinculo": 6
           }
         }
       },
@@ -1046,11 +1040,12 @@
         "texto": "Ser av{ô|ó} de fim de semana",
         "resumo": "virou av{ô|ó} de fim de semana",
         "resultado": {
-          "texto": "Sábado é dia de bolo, desenho animado e regra nenhuma.",
+          "texto": "Todo sábado tem bolo de fubá. Você anotou a receita no verso de uma conta de luz. A medida de leite é “até dar o ponto”.",
           "efeitos": {
             "felicidade": 5,
             "marcas": [
-              "avo_coruja"
+              "avo_coruja",
+              "ator.bolo_de_sabado"
             ]
           }
         }
@@ -1071,18 +1066,19 @@
       "marcaHa": [
         {
           "marca": "avo_coruja",
-          "min": 2
+          "min": 5,
+          "max": 12
         }
       ]
     },
-    "texto": "O neto passou o fim de semana com você e quis aprender tudo ao mesmo tempo: o nome das árvores, o truque da moeda, o porquê de cada coisa.",
-    "resumo": "passou o fim de semana com o neto",
+    "texto": "A criança passou o fim de semana com você e quis aprender tudo ao mesmo tempo: o nome das árvores, o truque da moeda, o porquê de cada coisa.",
+    "resumo": "passou o fim de semana em família",
     "escolhas": [
       {
         "texto": "Ensinar o que você sabe",
-        "resumo": "ensinou ao neto o que sabia",
+        "resumo": "ensinou o truque da moeda",
         "resultado": {
-          "texto": "Você ensinou o nome das árvores e o truque da moeda. Na segunda, ele contou na escola que você é mágic{o|a}.",
+          "texto": "Você ensinou o nome das árvores e o truque da moeda. Na segunda, a turma inteira da escola ficou sabendo que você é mágic{o|a}.",
           "efeitos": {
             "felicidade": 5,
             "inteligencia": 1
@@ -1090,10 +1086,10 @@
         }
       },
       {
-        "texto": "Deixar ele ensinar o celular",
-        "resumo": "deixou o neto ensinar o celular",
+        "texto": "Aprender a usar o celular",
+        "resumo": "aprendeu a mandar figurinha",
         "resultado": {
-          "texto": "Ele te ensinou a mandar figurinha e a tirar foto sem o dedo na frente. Você mandou figurinha para todo mundo.",
+          "texto": "Você aprendeu a mandar figurinha e a tirar foto sem o dedo na frente. Você mandou figurinha para todo mundo.",
           "efeitos": {
             "felicidade": 4,
             "inteligencia": 2,
@@ -1103,9 +1099,9 @@
       },
       {
         "texto": "Levar ao parque até cansar",
-        "resumo": "levou o neto ao parque até cansar",
+        "resumo": "foi ao parque até cansar",
         "resultado": {
-          "texto": "Vocês correram no parque até ele cansar, o que levou umas quatro horas a mais do que você aguentava.",
+          "texto": "Vocês correram no parque até a criança cansar, o que levou umas quatro horas a mais do que você aguentava.",
           "efeitos": {
             "felicidade": 3,
             "saude": 2
@@ -1128,18 +1124,19 @@
       "marcaHa": [
         {
           "marca": "avo_coruja",
-          "min": 5
+          "min": 5,
+          "max": 12
         }
       ]
     },
-    "texto": "No meio do lanche, o neto perguntou o que você queria ser quando era criança. A pergunta ficou no ar mais tempo do que ele esperava.",
-    "resumo": "ouviu do neto a pergunta do sonho",
+    "texto": "No meio do lanche veio uma pergunta. “Quando você tinha a minha idade, queria ser o quê?” Você rodou a colher no copo até o leite esfriar.",
+    "resumo": "ouviu uma pergunta sobre o próprio sonho",
     "escolhas": [
       {
         "texto": "Contar o sonho dos quinze anos",
-        "resumo": "contou ao neto o sonho dos quinze anos",
+        "resumo": "contou o sonho dos quinze anos",
         "resultado": {
-          "texto": "Você contou o sonho inteiro, com as partes boas e as que deram errado. Ele ouviu de boca aberta e pediu para você contar de novo amanhã.",
+          "texto": "Você contou o sonho inteiro, com as partes boas e as que deram errado. A criança ouviu de boca aberta e pediu para você contar de novo amanhã.",
           "efeitos": {
             "felicidade": 6
           }
@@ -1147,9 +1144,9 @@
       },
       {
         "texto": "Dizer que queria ser exatamente isso",
-        "resumo": "disse ao neto que queria ser exatamente av{ô|ó}",
+        "resumo": "disse que queria ser exatamente av{ô|ó}",
         "resultado": {
-          "texto": "Você disse que queria ser av{ô|ó}. Ele achou graça; você não estava brincando.",
+          "texto": "Você disse que queria ser av{ô|ó}. A criança achou graça. Você falava sério.",
           "efeitos": {
             "felicidade": 4,
             "saude": 1
@@ -1157,10 +1154,10 @@
         }
       },
       {
-        "texto": "Perguntar o sonho dele",
-        "resumo": "perguntou ao neto qual era o sonho dele",
+        "texto": "Devolver a pergunta",
+        "resumo": "perguntou à criança com o que sonhava",
         "resultado": {
-          "texto": "Ele quer ser astronauta, dentista e dono de uma loja de sorvete, ao mesmo tempo. Você disse que dá.",
+          "texto": "A resposta veio de uma vez. Ir à Lua, cuidar de dentes e ter uma sorveteria. Você disse que dá.",
           "efeitos": {
             "felicidade": 5,
             "inteligencia": 1

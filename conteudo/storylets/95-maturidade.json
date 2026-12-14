@@ -95,35 +95,40 @@
   {
     "id": "netos_nas_ferias",
     "idade": [52, 90],
-    "condicoes": { "marcas": ["pai_mae"], "filho.idade": { "min": 26 } },
+    "ator": ["filho"],
+    "condicoes": {
+      "marcaHa": [{ "marca": "avo_coruja", "min": 5, "max": 16 }],
+      "algumaMarca": ["ator.cantiga_de_ninar", "ator.bolo_de_sabado"],
+      "semMarcas": ["ator.rompido"]
+    },
     "peso": 2,
     "repetivel": true,
     "intervalo": 6,
-    "texto": "Férias escolares: {filho} quer deixar as crianças com você \"só por duas semanas\". Já mandou a lista de alergias, o horário da tela e um aviso: \"não pode refrigerante\".",
-    "resumo": "recebeu os netos nas férias",
+    "texto": "Férias escolares: {ator} quer deixar a criança com você \"só por duas semanas\". Já mandou a lista de alergias, o horário da tela e um aviso: \"não pode refrigerante\".",
+    "resumo": "recebeu a criança nas férias",
     "escolhas": [
       {
-        "texto": "Receber as crianças",
-        "resumo": "recebeu os netos nas férias",
+        "texto": "Receber a criança",
+        "resumo": "recebeu a criança nas férias",
         "resultado": {
           "texto": "Duas semanas de bolo, praça, novela proibida e refrigerante escondido. Você nunca dormiu tão cedo, nem tão feliz.",
-          "efeitos": { "felicidade": 4, "saude": -0.5, "filho.vinculo": 5 }
+          "efeitos": { "felicidade": 4, "saude": -0.5, "ator.vinculo": 5 }
         }
       },
       {
         "texto": "Pagar uma colônia de férias",
-        "resumo": "pagou a colônia de férias dos netos",
+        "resumo": "pagou a colônia de férias",
         "resultado": {
-          "texto": "As crianças foram para a colônia e voltaram para jantar com você. Equilíbrio.",
-          "efeitos": { "dinheiro": -3000, "filho.vinculo": 2, "felicidade": 1 }
+          "texto": "A criança foi para a colônia e voltou para jantar com você. Equilíbrio.",
+          "efeitos": { "dinheiro": -3000, "ator.vinculo": 2, "felicidade": 1 }
         }
       },
       {
         "texto": "Dizer que não dá este ano",
-        "resumo": "não pôde ficar com os netos nas férias",
+        "resumo": "não pôde cuidar da criança nas férias",
         "resultado": {
-          "texto": "Você tinha uma viagem marcada. {filho} entendeu e não entendeu, as duas coisas ao mesmo tempo.",
-          "efeitos": { "filho.vinculo": -4, "felicidade": 1 }
+          "texto": "Você tinha uma viagem marcada. {ator} entendeu e não entendeu, as duas coisas ao mesmo tempo.",
+          "efeitos": { "ator.vinculo": -4, "felicidade": 1 }
         }
       }
     ]

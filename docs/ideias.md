@@ -422,6 +422,12 @@ A próxima volta do loop junta a chance ligada ao sonho (I-143) ao pedido do don
 
 A chance sozinha pontuava pouco em consequência. Com a volta da promessa ou de quem ganhou espaço, ganha em decisão, história, interação e rejogabilidade. O menu e o cartão aproveitam o livro da partida, inclusive nos saves antigos. O túnel mede o limite de uma oportunidade por vida, a origem das voltas e a cobertura das histórias. Feita no S4.
 
+### I-202 · A cantiga e o bolo de sábado (S5, 14/12/2026)
+
+Quando chega um neto, quem deu a notícia já tem uma criança. Em cem famílias de teste com o mesmo intervalo de nove anos até a herança, 39 perderam a criança e 55 trocaram a idade dela. Só seis continuaram como a história contava.
+
+Guardar o ano e o tipo de cuidado no filho certo. Na geração seguinte, a criança pode puxar uma cantiga de ninar ou perguntar quanto de farinha vai no bolo de sábado. A família escolhe o que fica em casa e o que ensina a outras pessoas. A ideia ganha em consequência, decisão, interação, história e reuso. A data muda as despesas e a agenda da família. O livro, os vínculos e a agenda já existem.
+
 ## Índice
 
 | Id | Ideia | Fase | Prioridade | Estado |

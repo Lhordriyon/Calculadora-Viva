@@ -10,6 +10,7 @@
  * fortuna da família de geração em geração.
  */
 import { ATIVOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
+import { lembrancaDosAvos } from './netos.ts';
 import { abrirContas } from './moeda.ts';
 import { indiceDeSalarios, bensDe, classeDoPatrimonio, empresasDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
 import { defDoBem } from './bens.ts';
@@ -88,13 +89,13 @@ export function herdeiroPossivel(e: EstadoVida, c: Conteudo): Herdeiro | null {
   for (let i = 0; i < 30 && usados.has(nome); i++) nome = sortear(rng, c.mundo.nomes[genero]);
   // O sobrinho é filho de um dos irmãos: o que teve filhos e está vivo, senão o vivo, senão qualquer um (o save de
   // antes dos irmãos não tem nenhum, e o sobrinho tem pais que ninguém conheceu).
-  // Só o irmão de 23 anos ou mais pode ser o pai ou a mãe do sobrinho: o de 12 fazia um pai 11 anos mais velho que o filho.
-  const irmaos = IRMAOS.map((id) => e.entidades[id]).filter((x): x is Entidade => x !== undefined && x.nascimento !== undefined && e.ano - x.nascimento >= 23);
+  // Sem nascimento conhecido, só se sorteia um sobrinho para irmãos de 23 anos ou mais.
+  const irmaos = IRMAOS.map((id) => e.entidades[id]).filter((x): x is Entidade => x !== undefined && x.nascimento !== undefined && (e.ano - x.nascimento >= 23 || !!lembrancaDosAvos(x)));
   const vivoComFilhos = irmaos.find((x) => x.vivo !== false && (x.n['filhos'] ?? 0) > 0);
   const de = vivoComFilhos ?? irmaos.find((x) => x.vivo !== false) ?? irmaos.find((x) => (x.n['filhos'] ?? 0) > 0) ?? irmaos[0];
   const idadeDoPai = de?.nascimento !== undefined ? e.ano - de.nascimento : Math.max(23, e.idade);
-  const idade = Math.max(1, idadeDoPai - inteiro(rng, 22, Math.min(38, idadeDoPai - 1)));
-  return { parentesco: 'sobrinho', nome, genero, nascimento: e.ano - idade, ...(de ? { de: de.id } : {}) };
+  const nascimento = lembrancaDosAvos(de)?.nascimento ?? e.ano - Math.max(1, idadeDoPai - inteiro(rng, 22, Math.min(38, idadeDoPai - 1)));
+  return { parentesco: 'sobrinho', nome, genero, nascimento, ...(de ? { de: de.id } : {}) };
 }
 
 // ---------------------------------------------------------------- o testamento, escolhido em vida
@@ -364,6 +365,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
 
   // ---- a família do próprio herdeiro: aos 30 ou 40 anos, muita gente já tem par e filhos (a próxima geração)
   const doHerdeiro: Mudanca[] = [];
+  const lembranca = filho.parentesco === 'filho' ? lembrancaDosAvos(comoPersonagem) : undefined;
   if (filho.parentesco === 'amor') {
     eu.q['viuvo'] = { v: 1, ano: e.ano, idade, causa: abertura.id };
     // Os filhos do casal vêm junto, do mais velho para o mais novo (o mais velho é `filho` na vida nova).
@@ -371,26 +373,31 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     doCasal.forEach((x, i) => {
       e.entidades[FILHOS[i]!] = recausar(structuredClone({ ...x, id: FILHOS[i]! }), abertura.id);
     });
+    // O outro avô também sabe desde quando há um neto, mesmo quando os papéis dos filhos mudam de número.
+    const dosAvos = doCasal.map(lembrancaDosAvos).find((x) => x !== undefined);
+    if (dosAvos) eu.q['avo_coruja'] = { v: 1, ano: dosAvos.nascimento, idade: idade - (e.ano - dosAvos.nascimento), causa: abertura.id };
     const primeiro = doCasal[0];
     if (primeiro) {
       eu.n['filhos'] = doCasal.length;
       eu.q['pai_mae'] = { v: 1, ano: primeiro.nascimento ?? e.ano, idade: Math.max(0, idade - (e.ano - (primeiro.nascimento ?? e.ano))), causa: abertura.id };
     }
-  } else if (idade >= 22) {
-    if (aleatorio(e.rng) < Math.min(0.75, 0.2 + (idade - 22) * 0.04)) {
+  } else if (lembranca || idade >= 22) {
+    if (idade >= 22 && aleatorio(e.rng) < Math.min(0.75, 0.2 + (idade - 22) * 0.04)) {
       criarPersonagem(e, c, 'amor', doHerdeiro);
       const anos = inteiro(e.rng, 1, Math.max(1, Math.min(25, idade - 20)));
       eu.q['namoro'] = { v: 1, ano: e.ano - anos, idade: idade - anos, causa: abertura.id };
       if (anos >= 3 && aleatorio(e.rng) < 0.6) eu.q['casado'] = { v: 1, ano: e.ano - anos + 2, idade: idade - anos + 2, causa: abertura.id };
     }
-    if (idade >= 24 && aleatorio(e.rng) < (eu.q['namoro'] ? 0.7 : 0.25)) {
+    // O sorteio só completa o que a história ainda não contou.
+    if (lembranca || (idade >= 24 && aleatorio(e.rng) < (eu.q['namoro'] ? 0.7 : 0.25))) {
       const idNeto = criarPersonagem(e, c, 'filho', doHerdeiro) ?? 'filho';
-      const idadeFilho = Math.max(0, idade - inteiro(e.rng, 24, Math.min(40, idade)));
+      const idadeFilho = lembranca ? e.ano - lembranca.nascimento : idade - inteiro(e.rng, 24, Math.min(40, idade));
       const neto = e.entidades[idNeto]!;
       neto.nascimento = e.ano - idadeFilho;
       neto.n['vinculo'] = Math.round(limitar(70 + normal(e.rng, 0, 10), 10, 95));
       eu.q['pai_mae'] = { v: 1, ano: neto.nascimento, idade: idade - idadeFilho, causa: abertura.id };
       if (idadeFilho < 22) eu.n['custo'] = (eu.n['custo'] ?? 0) + 12000;
+      if (lembranca) e.agenda.push({ evento: lembranca.evento, ano: Math.max(e.ano + 1, neto.nascimento + 7), origem: abertura.id, ator: idNeto });
       if (idadeFilho < 14) e.agenda.push({ evento: 'filho_adolescente', ano: e.ano + 14 - idadeFilho, origem: abertura.id, ator: idNeto });
       if (idadeFilho < 21) e.agenda.push({ evento: 'filho_formatura', ano: e.ano + inteiro(e.rng, 21, 24) - idadeFilho, origem: abertura.id, ator: idNeto });
     }
@@ -504,6 +511,12 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   irmaosVivos.slice(0, IRMAOS.length).forEach((x, i) => {
     const copia = structuredClone({ ...x, id: IRMAOS[i]! });
     copia.q = Object.fromEntries(Object.entries(copia.q).filter(([k]) => !k.startsWith('quer_') && k !== 'nao_apareceu' && k !== 'rompido'));
+    // Se quem herdou foi outro filho, a criança é sobrinha de quem joga.
+    const sobrinho = lembrancaDosAvos(x);
+    if (sobrinho) {
+      copia.n['filhos'] = 1;
+      copia.q['pai_mae'] = { v: 1, ano: sobrinho.nascimento, idade: sobrinho.nascimento - e.anoNascimento, causa: abertura.id };
+    }
     recausar(copia, abertura.id);
     copia.n['vinculo'] = Math.round(limitar(56 + normal(e.rng, 0, 10), 5, 95));
     copia.n['dinheiro'] = Math.max(0, x.n['dinheiro'] ?? 0) + espolio.doIrmaos / irmaosVivos.length;
@@ -704,7 +717,8 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     e.agenda.push({ evento: PASTA_DO_SONHO, ano: e.ano, origem: abertura.id });
   }
   const herdouSonho = sonhoHerdado ? ` E deixou um sonho para você terminar: ${sonhoHerdado.objetivo}.` : '';
-  abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${herdouSonho} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
+  const memoria = lembranca && neto ? ` Ficou na família ${lembranca.objeto} da infância de ${neto.nome}.` : '';
+  abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${memoria}${herdouSonho} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
   abertura.resumo = espolio.deixou >= 1 ? `herdou ${formatarDinheiro(espolio.deixou)} da família` : 'começou sem herança';
   // Quem está na vida nova ganha número e ocupação desde o começo dela (a identidade de pessoas).
   // Na vida nova, cada pessoa ganha número de novo (o livro antigo ficou para trás, e com ele quem ocupou cada papel).

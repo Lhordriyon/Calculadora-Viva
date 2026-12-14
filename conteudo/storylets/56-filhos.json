@@ -123,7 +123,7 @@
     "condicoes": { "marcas": ["pai_mae"], "filhos": { "min": 2 }, "filho.vivo": true },
     "repetivel": true,
     "intervalo": 6,
-    "texto": "Natal com todo mundo: {filho} chegou primeiro, como sempre, e os outros vieram com cônjuges, netos e opiniões sobre o peru. A mesa já não cabe na sala.",
+    "texto": "Natal com todo mundo: {filho} chegou primeiro, como sempre, e os outros trouxeram sobremesas e opiniões sobre o peru. A mesa já não cabe na sala.",
     "resumo": "reuniu os filhos todos no Natal",
     "escolhas": [
       {

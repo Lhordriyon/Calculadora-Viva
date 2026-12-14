@@ -574,10 +574,11 @@
     "verbo": "familia",
     "rotulo": "cuidar dos netos",
     "idade": [45, 110],
-    "condicoes": { "marcas": ["avo_coruja"], "filho.vivo": true },
-    "texto": "Os netos passaram as férias na sua casa. [Você reaprendeu a esconder biscoito.|O sofá não sobreviveu.|Você contou as mesmas histórias que ouviu da sua avó.]",
+    "ator": ["filho"],
+    "condicoes": { "marcaHa": [{ "marca": "avo_coruja", "max": 16 }], "algumaMarca": ["ator.cantiga_de_ninar", "ator.bolo_de_sabado"], "semMarcas": ["ator.rompido"] },
+    "texto": "Você deu uma folga a {ator} e ficou com a criança. [Você reaprendeu a esconder biscoito.|O sofá não sobreviveu.|Você contou as mesmas histórias que ouviu da sua avó.]",
     "resumo": "cuidou dos netos",
-    "efeitos": { "filho.vinculo": 5, "felicidade": 1, "saude": -0.3 }
+    "efeitos": { "ator.vinculo": 5, "felicidade": 1, "saude": -0.3 }
   },
   {
     "id": "brincar_amigos",

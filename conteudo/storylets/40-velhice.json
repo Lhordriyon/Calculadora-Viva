@@ -3,24 +3,26 @@
     "id": "netos",
     "idade": [48, 80],
     "peso": 5,
-    "condicoes": { "marcaHa": [{ "marca": "pai_mae", "min": 22 }] },
-    "texto": "{filho} chega para o almoço de domingo com um envelope. Dentro, um teste de farmácia. Você vai ser av{ô|ó}.",
+    "ator": ["filho"],
+    "preferir": "+ator.vinculo",
+    "condicoes": { "marcaHa": [{ "marca": "pai_mae", "min": 22 }], "semMarcas": ["avo_coruja", "ator.rompido"], "ator.idade": { "min": 22 } },
+    "texto": "No meio do almoço de domingo, o celular vibra. É uma foto que {ator} mandou da maternidade. Na pulseirinha, o sobrenome da família. Você virou av{ô|ó}.",
     "resumo": "virou av{ô|ó}",
     "escolhas": [
       {
         "texto": "Virar av{ô|ó} babá",
         "resumo": "virou av{ô|ó} babá",
         "resultado": {
-          "texto": "Você reaprendeu a trocar fralda e jura que da primeira vez era mais fácil.",
-          "efeitos": { "felicidade": 8, "saude": -1, "marcas": ["avo_coruja"] }
+          "texto": "Você reaprendeu a trocar fralda. Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
+          "efeitos": { "felicidade": 8, "saude": -1, "marcas": ["avo_coruja", "ator.cantiga_de_ninar"] }
         }
       },
       {
         "texto": "Ser av{ô|ó} de fim de semana",
         "resumo": "virou av{ô|ó} de fim de semana",
         "resultado": {
-          "texto": "Sábado é dia de bolo, desenho animado e regra nenhuma.",
-          "efeitos": { "felicidade": 5, "marcas": ["avo_coruja"] }
+          "texto": "Todo sábado tem bolo de fubá. Você anotou a receita no verso de uma conta de luz. A medida de leite é “até dar o ponto”.",
+          "efeitos": { "felicidade": 5, "marcas": ["avo_coruja", "ator.bolo_de_sabado"] }
         }
       }
     ]
