@@ -2317,3 +2317,29 @@ Os 641 testes passaram. A auditoria conferiu 150.561 entradas em 469 vidas, ao l
 Em tela de 360 × 780 com fonte em 1,45 no Chromium, as 13 opções dos dois anúncios, das férias e das três cenas novas ficaram ao alcance do toque. Cada escolha foi conferida depois de recarregar a partida. Os testes usaram saves de simulações.
 
 O túnel curto deixou dez cenas antigas de fora. Com 10.000 vidas, todas apareceram e nenhum primeiro nascimento foi anunciado duas vezes. As 72 passagens diretas registradas mantiveram a criança, a idade e a lembrança. Contando as dinastias de origem sorteada, inclusive as passagens pelo cônjuge, apareceram 57 cantigas, 16 receitas e 61 aulas. O Efeito borboleta passou de 9.949 para 9.954 vidas, as cadeias de três anos ou mais passaram de 201 para 202 e a variedade ficou em 899 assinaturas por mil vidas. Os indicadores em aberto foram os mesmos do S4. Os toques foram de 485,9 para 486,0 (meta de 480) e a correlação de patrimônio entre gerações ficou em 0,88 (meta de 0,3 a 0,8). A amostra de CPU marcou 161,88 ms por vida. Não houve comparação de desempenho alternada na mesma máquina.
+
+## De quem é a receita? · S6 · 14/12/2026
+
+A história dos avós levantou duas perguntas. E se o filho quiser outro destino para o bolo? E como se aproximar do segundo filho se a ação de passar tempo em família cita sempre o primeiro? A I-203 leva as duas perguntas à mesma casa.
+
+### A escolha de cada pessoa
+
+- A tela Família oferece companhia e cozinha para o filho escolhido. No botão geral, a companhia dá preferência ao menor vínculo. As atividades acompanham a idade de cada pessoa. A escolha na adolescência afeta a confiança, a mágoa ou o vínculo daquele filho.
+- A aula de bolo custa uma ação. Entre os 8 e os 21 anos, quem recebe o convite pode recusar pelo mesmo sistema de decisão dos demais pedidos. A recusa poupa os R$ 30 e espera dois anos por outra tentativa. A receita ensinada pelos avós no S5 também vale como aula.
+- Pelo menos dois anos depois de aprender, a partir dos 16 e com vínculo a partir de 40, o próprio personagem pode tomar uma iniciativa. Separei os doze traços em duas propostas de cozinha. O traço escolhe o projeto, a regra anual e a relação decidem se a proposta aparece. O teste cobre os doze traços e as iniciativas reais de dois deles.
+- Comprar o bolo tira R$ 50 de quem compra e entrega os mesmos R$ 50 a quem assou. No café da praça, a compra é com o mercado. Dá para ajudar com trabalho ou tomar o crédito e ganhar um ponto de fama. A cobrança usa a entrada da placa ou da foto e espera três anos. Corrigir o nome devolve o crédito. Perdoar ou não é decisão de quem ficou de fora.
+- Na gravação antiga, os comandos de passar tempo com um filho ou de cuidar dos netos sem pessoa indicada apontavam para o primeiro filho. A leitura mantém esse destino.
+
+### Duas famílias da simulação
+
+Com a estratégia aleatória de `scripts/uma-vida.ts`, seguindo o mesmo gerador de decisões nas vidas dos herdeiros, a semente 11 deu uma história em quatro cenas. Na terceira geração, Rosângela herdou em 2120 (entrada 1), ensinou Benedito a assar em 2130 (66) e pôs o nome dela na banca dele em 2132 (77). Em 2135 (102), ele pediu que ela corrigisse a autoria. No teste da alternativa de pedir desculpas, ela corrigiu o nome e ele recusou o perdão. As quatro cenas apareceram juntas no Efeito borboleta.
+
+Na semente 12, a quarta geração recuperou o bolo de sábado em 2157. Cláudia aprendeu com João, pai dela, e chamou a vizinhança para o café em 2162.
+
+### Conferências
+
+No Chromium em 360 × 780, os testes escolheram as oito opções das três cenas e as quatro opções da cantiga e do bolo dos avós, com letra em 1,45 e recarga após cada resposta. Na tela Família, o convite a Luiz funcionou no meio de uma partida com dois filhos.
+
+O teste de 200 vidas excedeu os 60 segundos na máquina desta rodada, primeiro em paralelo com a simulação curta e depois sozinho com o restante da suíte (64 segundos). As mesmas sementes de 0 a 199, misturadas com 11, agora rodam em quatro lotes de 50. As verificações de encerramento, repetição e causalidade e o limite por teste foram preservados. Os 652 testes passaram. O túnel curto deixou dez cenas antigas de fora e alcançou as quatro novas.
+
+A auditoria conferiu 151.334 entradas em 468 vidas de 160 dinastias, sem encontrar erros em 21.577 anos. Os 11 invariantes da [bancada de 100 gerações](bancada/s6-100g.md) se mantiveram nos nove cenários. Em relação à referência da etapa 02, cinco cenários mudaram na primeira geração, três na segunda e um na quarta. Para testar o mundo ao longo dos séculos a bancada prolonga as famílias sem herdeiros. Sem a intervenção, cinco das nove chegaram à quarta geração e uma à oitava, contra cinco e duas no S5. Nove casos são poucos para atribuir a diferença a uma causa.

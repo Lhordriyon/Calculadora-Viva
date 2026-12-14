@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## De quem é a receita? · S6 · 14/12/2026
+
+- Em Família, cada filho pode receber companhia, com programas próprios da idade. Dar espaço, confiscar o celular ou fazer graça aos catorze afeta a relação com aquele adolescente.
+- Uma ação para ensinar bolo de fubá a um filho de 8 a 21 anos. A decisão de aceitar é dele. Os ingredientes só custam dinheiro se ele topar. A receita que veio dos avós também vale.
+- Duas iniciativas de personagem a partir dos 16 anos. A banca transfere o preço da compra a quem fez o bolo. O café da praça dá destino comunitário à receita. Ambas permitem ajudar sem gastar.
+- Levar o crédito pode render uma cobrança três anos depois. Devolver a autoria e receber perdão são decisões de pessoas diferentes. Oito novas opções no conjunto das três cenas.
+- As gravações antigas de tempo com o filho e de cuidado com os netos preservam a referência ao primeiro filho.
+
 ## A cantiga e o bolo de sábado · S5 · 14/12/2026
 
 - Quem teve uma criança continua com ela se herdar, inclusive quando outro filho é mais velho. O ano do nascimento determina a idade, a despesa e as datas da adolescência e da formatura.

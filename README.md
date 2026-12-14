@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20cantiga%20e%20o%20bolo-D9A321)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1012-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-De%20quem%20%C3%A9%20a%20receita%3F-D9A321)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1016-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,17 +15,19 @@
 
 ---
 
-## 🆕 A cantiga e o bolo de sábado · 14/12/2026
+## 🆕 De quem é a receita? · 14/12/2026
 
-Aos 67 anos, João virou avô. Escolheu cuidar da neta e gravou uma cantiga de ninar. Quatorze anos depois, jogando como Bruno, o filho de João, você ouve a voz dele de novo. Maria encontrou a gravação. Quer levar a música pro coral do bairro, com o bocejo do avô no fim e tudo.
+Rosângela ensinou Benedito a fazer bolo de fubá. Dois anos depois, ele abriu uma banca na feira. Ela pôs o próprio nome na placa. Passaram mais três anos. Quando o bairro preparou um livro de receitas, Benedito apareceu com a prova na mão. “De novo?”
 
-Essa família apareceu na simulação. Dá para guardar a gravação entre vocês ou ensaiar pro coral. Se você preferiu os sábados em família, o que volta é uma receita de bolo de fubá no verso de uma conta de luz. A criança quer saber quanto leite é “até dar o ponto”.
+Essa história aconteceu na simulação. Em outra família, Cláudia achou a receita no verso de uma conta de luz. Cinco anos depois, chamou João, seu pai, para ajudar a servir café na praça.
 
-**Para jogar**, repare em quem deu a notícia do nascimento. Em **Família → Testamento**, você pode escolher esse filho ou filha. No fim da vida, toque em **Continuar como**. A idade da criança vai ser a mesma que o calendário da família conta. As despesas e as próximas fases da vida dela acompanham essa idade.
+**Para jogar**, abra **Família**, encontre um filho de 8 a 21 anos e toque em **Fazer algo com**. Escolha **bolo com**. Se ele topar, os ingredientes custam R$ 30. Se recusar, você pode tentar de novo dois anos depois. A convivência, inclusive a maneira de lidar com a adolescência, pesa na resposta.
 
-A lembrança pode voltar a partir dos sete anos. Leve a cantiga ao coral ou o bolo à festa da rua. Dois anos depois, se o vínculo continuar bom, seu filho pode chamar você para a primeira aula dele.
+A partir dos 16 anos, se já se passaram dois anos desde a aula e o vínculo continua bom, o filho pode ter uma ideia própria. A personalidade dele define se quer vender na feira ou reunir o bairro. Na feira, os R$ 50 da primeira compra vão para o bolso dele. Na praça, os R$ 50 compram café. Também dá para ajudar com seu tempo.
 
-São três cenas e seis escolhas novas. A família lembra o primeiro nascimento anunciado. O jogo ainda sorteia os parentes cuja história ninguém contou. Nos saves antigos, a lembrança depende de a escolha original estar registrada.
+Se você levar o crédito, ele pode cobrar a autoria anos depois. O nome pode ser corrigido mesmo se o perdão demorar. Abra **Menu → Efeito borboleta** para procurar essa sequência.
+
+A atualização traz uma ação, duas iniciativas e uma cobrança com oito escolhas ao todo. O bolo aprendido com os avós também vale. A banca é uma história de família e não gera renda automática nem cria uma empresa.
 
 [Histórico das atualizações](CHANGELOG.md) · [Métricas das simulações](docs/metricas.md) · [Relatório do observatório](docs/relatorio-etapa-03.md)
 

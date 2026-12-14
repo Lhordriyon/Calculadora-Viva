@@ -432,7 +432,7 @@ Guardar o ano e o tipo de cuidado no filho certo. Na geração seguinte, a crian
 
 No S5 a criança só pode ensinar se o adulto tiver levado a lembrança ao bairro. E o botão de passar tempo com um filho só enxerga o primeiro. Dar espaço a cada filho para decidir se quer aprender e o que fará com uma receita. A relação pesa no convite, o traço pesa na iniciativa e o adulto pode ajudar ou tomar o crédito. A mágoa pode voltar quando chegar a hora de dar o nome a quem trabalhou.
 
-A cozinha serve de encontro entre família, dinheiro, confiança e história. Uma ação que o jogador pode procurar, duas iniciativas diferentes e uma consequência anos depois. O teste precisa comparar irmãos na mesma casa, acompanhar o pagamento de uma compra nos dois bolsos e conferir a autoria da lembrança.
+A cozinha serve de encontro entre família, dinheiro, confiança e história. Uma ação que o jogador pode procurar, duas iniciativas diferentes e uma consequência anos depois. O teste precisa comparar irmãos na mesma casa, acompanhar o pagamento de uma compra nos dois bolsos e conferir a autoria da lembrança. Feita no S6.
 
 ## Índice
 
