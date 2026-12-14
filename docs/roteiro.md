@@ -193,7 +193,8 @@ Na construção, o projeto mudou em três pontos: a promessa da posse é cobrada
 Fora do S2, na fila: o sonho que passa para quem herda (S3, com a dinastia), a sorte grande (uma chance extraordinária por vida, ligada ao sonho), a despedida em várias cenas, e a rival que volta na vida seguinte.
 
 - [x] S3 (07/11): o sonho que passa adiante. Em "o sonho que ficou", contar o sonho a quem vem depois entrega o sonho que não veio ao filho mais velho vivo; enquanto quem joga vive, o filho aparece com ele nas mãos; e quem continua a história começa a vida com o sonho de pé e acha a pasta do sonho no primeiro ano; o cartão, a folha Planos e o fim do sonho dizem de quem ele era. E, para todo sonho, cada etapa nova vira uma linha ✦ na linha do tempo (o dono: "tem que ser divertida e legal e perceptível!") (I-143)
-- [ ] Na fila: a sorte grande (uma chance extraordinária por vida, ligada ao sonho), a despedida em várias cenas, ensinar o caminho a alguém, e a rival que volta na vida seguinte
+- [x] S4 (14/12) · A sorte grande e o efeito borboleta. O sonho de virar estrela, construir um império ou governar o país pode render uma oportunidade na TV. A promessa da oficina e o crachá assinado voltam pela agenda. O menu e o cartão permitem rever até três sequências reais da vida, cena a cena (I-201).
+- [ ] Na fila: a despedida em várias cenas, ensinar o caminho a alguém, e a rival que volta na vida seguinte
 
 O incremento 11 ("morar lá fora") ficou como rascunho e não foi publicado. Ele tem motor, 27 storylets, 15 linhas e 5 epitáfios, mas a emigração dos robôs saiu alta demais. Ele volta como a fatia 3.2 (I-23), depois da decisão sobre países reais.
 
@@ -207,7 +208,7 @@ O incremento 11 ("morar lá fora") ficou como rascunho e não foi publicado. Ele
 
 | Nível | Conteúdo | Estado |
 |---|---|---|
-| 1. Fundamentos | livro-razão causal; entidades com qualidades; storylets por saliência; validador (≥2 sistemas lendo cada campo, ações em ≥2 sistemas) | **feito** (incremento 1) |
+| 1. Fundamentos | livro-razão causal; entidades com qualidades; storylets por saliência; validador (≥2 sistemas lendo cada campo, ações em ≥2 sistemas) | **feito** (incremento 1). O menu e o cartão mostram os elos do livro no Efeito borboleta (S4) |
 | 2. Agência | fichas de ação por ano; origem procedural | feito: fichas por ano (1 criança, 2 adolescente, 3 adulto, 2 depois dos 65), cada verbo abre todas as ações possíveis, 8 classes × 4 tipos de família × traços × linhagens, criar o personagem escolhendo tudo. Falta: famílias artística e com doença hereditária |
 | 3. Mundo | balanço por entidade, setores por UF, jurisdição em dados | feito: o país vivo (dez estatísticas que se causam, o PIB, a população, o Gini e o IDH, a fase como o nome do crescimento, governos fictícios, eleição, políticas), quatro países de fora com economia e relação próprias, o dólar, 12 setores com sensibilidade ao ciclo, ao dólar e à tarifa, lugar com região, desemprego e custo de vida. Falta: setores por UF, morar em outro país |
 | 4. Pessoas | relações como arestas, NPCs com nível de detalhe, regras anuais, herdeiro | feito: família viva (regras anuais, traços, iniciativas, herança, viuvez), amor por regra, herdeiro e dinastia (filho, sobrinho, testamento). Falta: arestas entre NPCs, vários filhos, confiança e dívida |

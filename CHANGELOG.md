@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A sorte grande e o efeito borboleta · S4 · 14/12/2026
+
+- Três convites para a TV ligados aos sonhos de estrela, império e presidência. O desempenho ao vivo depende da fama, da qualidade da empresa ou da inteligência, respectivamente.
+- Duas histórias voltam pela agenda. A escola pode cobrar a oficina até de quem fracassou ao vivo. A repórter que ganhou espaço pode oferecer uma entrevista anos depois. Recusar o convite encerra a oportunidade.
+- O menu e o cartão mostram até três sequências do livro, com a idade e a autoria de cada passo. Abra uma cena para reler a escolha e o desfecho originais. A consulta funciona com o histórico dos saves antigos.
+- Seis testes cobrem as condições, a oportunidade única, os retornos depois de salvar, o custo da oficina e as ligações entre cenas. O túnel mede a frequência, a autoria dos retornos e a cobertura do Efeito borboleta.
+
 ## 🔭 O observatório de jogadores · Etapa 03 · 17/11/2026
 
 > [!NOTE]

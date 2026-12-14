@@ -2267,3 +2267,24 @@ O dono pediu um sistema que observe como os jogadores usam o jogo (a telemetria 
 
 - Se a observação começa ligada ou desligada no aparelho.
 - Se os limiares do esgotamento (0,7 por cinco anos) e dos extremos estão onde ele os poria: são escolhas de medida, com o porquê ao lado, e os números do relatório mudam com eles.
+
+## A sorte grande e o efeito borboleta · S4 · 14/12/2026
+
+A oportunidade do roteiro (I-201) entra na disputa normal do ano, com peso 2. Quem já escolheu um sonho ainda precisa construir o caminho até ela. Não há prêmio em dinheiro, ano obrigatório nem direito a uma segunda tentativa ao mudar de sonho.
+
+- A TV procura quem sonha em virar estrela, tem pelo menos 12 de fama e já passou pela música, pelo futebol ou pela criação de conteúdo. Para o sonho do império, a empresa precisa estar de pé há dois anos e ter qualidade de pelo menos 50. Para o da presidência, é preciso ocupar um cargo eletivo anterior à presidência e ter pelo menos 40 de popularidade. Esses cortes deixam espaço para a oportunidade no meio da carreira. A condição aponta ao sonho e à marca de experiência, à fundação da empresa ou à posse.
+- A decisão de prometer a oficina agenda a cobrança antes do teste de desempenho. Até uma entrevista ruim deixa a promessa gravada. Três anos depois, quem joga pode dar o próprio tempo, pagar R$ 6 mil da conta a professores ou lidar com a repercussão de desistir. Dividir a exposição com a repórter agenda a volta dela em seis anos. A pessoa pode morrer antes e uma cena já agendada pode adiar a outra.
+- A qualidade `sorte_grande` vale para os três convites e fica até quando se recusa. A agenda guarda a entrada que causou a volta. A consulta no menu e no cartão lê o livro dessa vida, inclusive em saves anteriores. Nenhum campo novo no save.
+- O Efeito borboleta mostra até três caminhos sem cenas em comum. Cada um tem três a cinco entradas, pelo menos uma ação ou escolha e ao menos um ano de distância entre as pontas. Cada passo cita o anterior como causa. Quando há vários antecedentes, mostramos um caminho, dando preferência ao mais longo. A volta da oficina ou da repórter tem prioridade, seguida pelos marcos da vida e pelo intervalo entre as pontas. O texto expandido é o que ficou registrado na ocasião.
+- A régua do S4 confere se houve oportunidade, se alguma vida teve duas, se os retornos têm causa e quantas vidas ganharam ao menos uma história consultável. A meta de cobertura de 80% deixa espaço para vidas muito curtas. A consulta é opcional e não entra na conta de toques do robô.
+- A letra 1,5 na tela de 360 × 780 fez a quarta opção do ENEM passar da área do cartão em 20 px. Em cartões estreitos com quatro respostas, o espaço interno vertical cai de 11 para 7 px de cada lado, sem reduzir a letra ou o alvo mínimo de 52 px.
+
+### Como reproduzir
+
+`npm run vida -- 19 aleatoria` joga a vida de Laura. A cantiga aos 3 anos (#10) abre o coral aos 12 (#45). O coral e o sonho de virar estrela aos 25 (#115) abrem o convite da TV aos 46 (#263). A repórter volta aos 52 (#311). Na mesma estratégia, a semente 14 dá o convite do mandato e a 56, o da empresa.
+
+### Conferências
+
+Os 633 testes passaram, incluindo os seis do S4. A auditoria não encontrou falha em 462 vidas de 160 dinastias, com 21.394 anos jogados. Na [bancada de 100 gerações](bancada/s4-100g.md), as nove famílias passaram pelos onze invariantes. Na comparação com a etapa 02, duas famílias já diferem na primeira geração (pobre cautelosa e sorteada aleatória), três ficam iguais nas métricas até o fim e nas outras quatro a primeira diferença aparece no resíduo da soma do dinheiro.
+
+No Chromium a 360 × 780, as 14 respostas novas foram jogadas com letra 1,45, com recarga depois da escolha. O menu e o cartão foram abertos nos dois temas com letras 1, 1,15 e 1,45. Reabrir as cenas mostrou o texto, a escolha e o resultado registrados. No teste acelerado em paralelo com as simulações, as oito vidas pararam na lista de ações. Rodando uma de cada vez, as oito passaram pelos 360 eventos.

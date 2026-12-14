@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Ascens%C3%A3o%20AAA-D9A321)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-903-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20sorte%20grande-D9A321)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1009-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,26 @@
 
 ---
 
-## 🆕 Novidades: O observatório de jogadores (17/11/2026)
+## 🆕 A sorte grande e o efeito borboleta · 14/12/2026
+
+Aos 3 anos, Laura dormia ouvindo as cantigas da avó. Aos 12, entrou para o coral. Aos 25, decidiu virar estrela. Aos 46, ganhou oito minutos na TV e deu quatro a uma repórter da escola. Seis anos depois, a repórter abriu a carteira e mostrou o crachá que Laura tinha assinado.
+
+Essa vida saiu do simulador. Para reproduzi-la nesta versão, rode `npm run vida -- 19 aleatoria`.
+
+**A sorte grande** pode aparecer uma vez na vida. A chance depende do sonho e do que você já fez para chegar lá. Quem quer virar estrela precisa de experiência e fama. Quem sonha com um império precisa de uma empresa com qualidade e tempo de estrada. Quem quer governar o país precisa de um mandato e de apoio popular.
+
+- Prometa uma oficina ao vivo e a escola pode cobrar a promessa três anos depois, mesmo que a entrevista dê errado.
+- Dê espaço à repórter da escola e ela pode voltar seis anos depois com uma proposta.
+- Recuse o convite e siga sua vida. A oportunidade não volta.
+
+**Para jogar**, abra **Menu → Efeito borboleta** quando já houver uma sequência de três cenas ligadas. Toque no **+** para reler o que aconteceu, sua escolha e o resultado. O cartão no fim da vida também mostra essas histórias. Dá para rever até três delas sem gastar escolhas.
+
+A atualização traz cinco cenas e 14 opções. Os outros seis sonhos continuam sem esse convite. Rever uma cena preserva a vida que você jogou. O experimento “E se tivesse escolhido outra coisa?” continua nos pontos de virada do cartão.
+
+[Histórico das atualizações](CHANGELOG.md) · [Métricas das simulações](docs/metricas.md) · [Relatório do observatório](docs/relatorio-etapa-03.md)
+
+<details>
+<summary>Atualização anterior · O observatório de jogadores (17/11/2026)</summary>
 
 > [!IMPORTANT]
 > **O que mudou:** você pediu um sistema que entenda como cada jogador usa o jogo e que perceba quando o mundo fica pequeno para quem chegou ao topo. O jogo agora observa o seu jeito de jogar. Ele faz isso sem mandar nada para lugar nenhum e sem mudar uma vírgula da simulação.
@@ -43,6 +62,8 @@
 No túnel de vento (10.000 vidas), as métricas saíram idênticas às da etapa 02, linha a linha: é a prova de que a observação não mexeu na simulação. Nenhuma história morta, saturação V5 53,6%, assinaturas 905, toques 485,2. Só a CPU por vida mudou (182 → 172 ms, que varia de máquina para máquina). São 627 testes (29 novos), a auditoria e a bancada sem problema e a régua de telas com 58 de 58.
 
 O relatório da etapa: [`docs/relatorio-etapa-03.md`](docs/relatorio-etapa-03.md).
+
+</details>
 
 ## 🗺️ Os blocos do dono
 
