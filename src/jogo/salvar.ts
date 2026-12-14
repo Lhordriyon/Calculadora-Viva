@@ -169,10 +169,16 @@ function lerGravacao(bruta: unknown): Gravacao | undefined {
   const inicio = Vida.safeParse(g.data.inicio);
   const memoria = Memoria.safeParse(g.data.memoria);
   if (!inicio.success || !memoria.success) return undefined;
+  // Nos comandos antigos, passar tempo com o filho e cuidar dos netos eram sempre sobre o primeiro filho.
+  const comandos = g.data.comandos as unknown as Comando[];
+  for (const cmd of comandos) {
+    if (cmd.t !== 'agir' || !cmd.escolha || cmd.escolha.ator) continue;
+    if (cmd.escolha.id === 'tempo_com_filho' || cmd.escolha.id === 'cuidar_netos') cmd.escolha.ator = 'filho';
+  }
   return {
     inicio: inicio.data as EstadoVida,
     memoria: { vidas: memoria.data.vidas, recencia: memoria.data.recencia, acoes: memoria.data.acoes ?? {} },
-    comandos: g.data.comandos as unknown as Comando[],
+    comandos,
   };
 }
 

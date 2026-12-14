@@ -428,6 +428,12 @@ Quando chega um neto, quem deu a notícia já tem uma criança. Em cem famílias
 
 Guardar o ano e o tipo de cuidado no filho certo. Na geração seguinte, a criança pode puxar uma cantiga de ninar ou perguntar quanto de farinha vai no bolo de sábado. A família escolhe o que fica em casa e o que ensina a outras pessoas. A ideia ganha em consequência, decisão, interação, história e reuso. A data muda as despesas e a agenda da família. O livro, os vínculos e a agenda já existem. Feita no S5.
 
+### I-203 · De quem é a receita? (S6, 14/12/2026)
+
+No S5 a criança só pode ensinar se o adulto tiver levado a lembrança ao bairro. E o botão de passar tempo com um filho só enxerga o primeiro. Dar espaço a cada filho para decidir se quer aprender e o que fará com uma receita. A relação pesa no convite, o traço pesa na iniciativa e o adulto pode ajudar ou tomar o crédito. A mágoa pode voltar quando chegar a hora de dar o nome a quem trabalhou.
+
+A cozinha serve de encontro entre família, dinheiro, confiança e história. Uma ação que o jogador pode procurar, duas iniciativas diferentes e uma consequência anos depois. O teste precisa comparar irmãos na mesma casa, acompanhar o pagamento de uma compra nos dois bolsos e conferir a autoria da lembrança.
+
 ## Índice
 
 | Id | Ideia | Fase | Prioridade | Estado |

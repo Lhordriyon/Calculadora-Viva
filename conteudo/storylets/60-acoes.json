@@ -561,12 +561,22 @@
     "id": "tempo_com_filho",
     "tipo": "acao",
     "verbo": "familia",
-    "rotulo": "tempo com {filho}",
+    "rotulo": "tempo com {ator}",
+    "ator": ["filho"],
+    "preferir": "-ator.vinculo",
     "idade": [18, 110],
-    "condicoes": { "marcas": ["pai_mae"], "filho.vivo": true },
-    "texto": "Você passou o ano mais perto de {filho}: [levou para a escola todo dia|aprendeu os nomes dos personagens do desenho|ouviu as dúvidas de adolescente sem dar sermão]. {filho} vai lembrar disso.",
-    "resumo": "passou mais tempo com {filho}",
-    "efeitos": { "filho.vinculo": 9, "felicidade": 0.6, "dinheiro": -300 }
+    "condicoes": { "marcas": ["pai_mae"], "semMarcas": ["ator.rompido"] },
+    "trechos": {
+      "programa": [
+        { "se": { "ator.idade": { "max": 3 } }, "texto": "[Você aprendeu a dobrar o carrinho com uma mão só.|Vocês descobriram que a caixa do presente era o melhor brinquedo.]" },
+        { "se": { "ator.idade": { "max": 11 } }, "texto": "[Você aprendeu o nome de cada personagem do desenho.|Vocês fizeram uma cabana na sala e jantaram lá dentro.]" },
+        { "se": { "ator.idade": { "max": 17 } }, "texto": "[Você ouviu uma hora de música de fone dividido.|Você ouviu as dúvidas de adolescente sem dar sermão.]" },
+        { "texto": "[Vocês marcaram um café e ficaram até o almoço.|Vocês passaram a tarde vendo fotos de quando você tinha a mesma idade.]" }
+      ]
+    },
+    "texto": "Você reservou mais tempo para {ator}. {programa}",
+    "resumo": "passou mais tempo com {ator}",
+    "efeitos": { "ator.vinculo": 9, "felicidade": 0.6, "dinheiro": -300 }
   },
   {
     "id": "cuidar_netos",

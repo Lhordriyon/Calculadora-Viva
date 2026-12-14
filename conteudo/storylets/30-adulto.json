@@ -942,7 +942,7 @@
         "resumo": "deu espaço para {ator} adolescente",
         "resultado": {
           "texto": "Vocês combinaram um jantar por semana sem celular. Às vezes, até acontece.",
-          "efeitos": { "felicidade": 2 }
+          "efeitos": { "felicidade": 2, "ator.confianca": 5 }
         }
       },
       {
@@ -950,7 +950,7 @@
         "resumo": "confiscou o celular de {ator}",
         "resultado": {
           "texto": "{ator} passou três dias sem falar com você. Depois, mais três por esporte.",
-          "efeitos": { "felicidade": -3, "inteligencia": 1 }
+          "efeitos": { "felicidade": -3, "inteligencia": 1, "ator.magoa": 6, "ator.confianca": -4 }
         }
       },
       {
@@ -958,7 +958,7 @@
         "resumo": "tentou usar gíria com {ator}",
         "resultado": {
           "texto": "{ator} morreu de vergonha. Vocês riram juntos depois. Bem depois.",
-          "efeitos": { "aparencia": -2, "felicidade": 3 }
+          "efeitos": { "aparencia": -2, "felicidade": 3, "ator.vinculo": 5 }
         }
       }
     ]

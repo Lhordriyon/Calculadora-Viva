@@ -38,7 +38,7 @@
         "resumo": "levou o bolo de sábado pra festa da rua",
         "resultado": {
           "texto": "Foram três fornadas. {ator} descobriu o ponto na segunda. Na terceira, a fila já dobrava a esquina.",
-          "efeitos": { "dinheiro": -120, "ator.vinculo": 6, "felicidade": 5, "agendar": [{ "evento": "quem_aprendeu_ensina", "em": 2 }] }
+          "efeitos": { "dinheiro": -120, "marcas": ["ator.receita_de_casa"], "ator.vinculo": 6, "felicidade": 5, "agendar": [{ "evento": "quem_aprendeu_ensina", "em": 2 }] }
         }
       },
       {
@@ -46,7 +46,7 @@
         "resumo": "passou a tarde acertando o ponto do bolo",
         "resultado": {
           "texto": "A primeira fatia desmanchou no prato. A segunda vocês comeram de colher, direto da forma. {ator} anotou a medida em mililitros.",
-          "efeitos": { "ator.confianca": 5, "ator.vinculo": 3, "inteligencia": 1, "felicidade": 2 }
+          "efeitos": { "marcas": ["ator.receita_de_casa"], "ator.confianca": 5, "ator.vinculo": 3, "inteligencia": 1, "felicidade": 2 }
         }
       }
     ]

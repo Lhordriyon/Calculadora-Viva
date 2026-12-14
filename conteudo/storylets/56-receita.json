@@ -1,0 +1,153 @@
+[
+  {
+    "id": "ensinar_o_bolo",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "bolo com {ator}, R$ 30",
+    "ator": ["filho"],
+    "idade": [18, 110],
+    "intervalo": 2,
+    "condicoes": {
+      "marcas": ["pai_mae"],
+      "dinheiro": { "min": 30 },
+      "semMarcas": ["ator.receita_de_casa", "ator.rompido"],
+      "ator.idade": { "min": 8, "max": 21 }
+    },
+    "texto": "Você chamou {ator} pra aprender a fazer bolo de fubá. Quem aprende tem direito a raspar a tigela.",
+    "resumo": "convidou {ator} para a cozinha",
+    "teste": { "decide": "aceitar", "ajuste": -0.65 },
+    "sucesso": {
+      "texto": "{ator} topou, {porque}. Você cuidou do forno. {ator} anotou a receita e desenhou uma estrela ao lado da erva-doce.",
+      "repete": "{ator} aceitou, {porque}. Vocês fizeram o bolo juntos.",
+      "resumo": "ensinou {ator} a fazer bolo de fubá",
+      "efeitos": { "dinheiro": -30, "felicidade": 2, "ator.vinculo": 4, "marcas": ["ator.receita_de_casa"] }
+    },
+    "fracasso": {
+      "texto": "{ator} preferiu ficar de fora, {porque}. Você guardou a tigela e deixou o convite de pé.",
+      "repete": "Ainda não, {porque}. Desta vez você deixou {ator} escolher o que fazer à tarde.",
+      "resumo": "respeitou a recusa de {ator}",
+      "efeitos": { "felicidade": -1, "ator.confianca": 2 }
+    }
+  },
+  {
+    "id": "a_banca_de_bolos",
+    "tipo": "npc",
+    "idade": [28, 110],
+    "ator": ["filho"],
+    "tensao": 2,
+    "condicoes": {
+      "marcaHa": [{ "marca": "ator.receita_de_casa", "min": 2 }],
+      "ator.idade": { "min": 16 },
+      "ator.traco": ["ambicioso", "trabalhador", "mao_fechada", "rigido", "brigao", "gastador"],
+      "ator.vinculo": { "min": 40 },
+      "semMarcas": ["ator.rompido"]
+    },
+    "texto": "{ator} fez as contas no verso da receita que você ensinou. “O bolo inteiro sai por cinquenta. Em fatias dá mais.” A primeira banca na feira do bairro já tem placa. Falta freguês.",
+    "resumo": "viu {ator} abrir uma banca de bolos",
+    "escolhas": [
+      {
+        "texto": "Comprar o primeiro bolo (R$ 50)",
+        "resumo": "fez a primeira compra na banca de {ator}",
+        "condicoes": { "dinheiro": { "min": 50 }, "patrimonio": { "min": 50 } },
+        "bloqueio": "faltam R$ 50 livres para a compra",
+        "resultado": {
+          "texto": "{ator} guardou os {transferido} num envelope e escreveu “cliente 001”. Você ganhou a fatia mais bonita de brinde.",
+          "efeitos": { "transferir": { "de": "eu", "para": "ator", "valor": 50 }, "ator.confianca": 5, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Passar a manhã oferecendo fatias",
+        "resumo": "foi trabalhar na banca de {ator}",
+        "resultado": {
+          "texto": "No terceiro grito de “olha o bolo”, {ator} te promoveu a gerente de guardanapos. Você voltou sem voz e com orgulho.",
+          "efeitos": { "ator.vinculo": 7, "felicidade": 4, "saude": -0.5 }
+        }
+      },
+      {
+        "texto": "Pôr seu nome na placa",
+        "resumo": "assinou a placa da banca de {ator}",
+        "resultado": {
+          "texto": "Você disse que o bairro conhece seu nome. {ator} virou a placa pra parede assim que você saiu.",
+          "efeitos": { "eu.fama": 1, "ator.magoa": 12, "ator.confianca": -6, "agendar": [{ "evento": "a_assinatura_na_receita", "em": 3 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_cafe_da_praca",
+    "tipo": "npc",
+    "idade": [28, 110],
+    "ator": ["filho"],
+    "tensao": 2,
+    "afinidade": "ajuda",
+    "condicoes": {
+      "marcaHa": [{ "marca": "ator.receita_de_casa", "min": 2 }],
+      "ator.idade": { "min": 16 },
+      "ator.traco": ["generoso", "carinhoso", "devoto", "piadista", "fragil", "ausente"],
+      "ator.vinculo": { "min": 40 },
+      "semMarcas": ["ator.rompido"]
+    },
+    "texto": "O bolo de fubá que você ensinou a {ator} vai render vinte fatias. “Se cortar fino, trinta.” {ator} juntou a vizinhança pra servir café na praça e te entregou uma lista de tarefas.",
+    "resumo": "recebeu de {ator} um convite pro café da praça",
+    "escolhas": [
+      {
+        "texto": "Levar o café (R$ 50)",
+        "resumo": "levou o café para acompanhar o bolo de {ator}",
+        "condicoes": { "dinheiro": { "min": 50 } },
+        "bloqueio": "faltam R$ 50 para o café",
+        "resultado": {
+          "texto": "A primeira garrafa acabou em cinco minutos. Na segunda, já tinha gente emprestando caneca e contando histórias.",
+          "efeitos": { "dinheiro": -50, "ator.confianca": 5, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Ficar na pia até o fim",
+        "resumo": "lavou a louça do café de {ator}",
+        "resultado": {
+          "texto": "Vocês voltaram com duas canecas a mais e um pano de prato a menos. {ator} te deu a última fatia, enrolada num guardanapo.",
+          "efeitos": { "ator.vinculo": 7, "felicidade": 4, "saude": -0.5 }
+        }
+      },
+      {
+        "texto": "Levar o crédito na foto do jornal",
+        "resumo": "levou o crédito pelo café de {ator}",
+        "resultado": {
+          "texto": "Seu nome saiu na legenda. O de {ator}, que acordou às cinco pra assar o bolo, ficou de fora.",
+          "efeitos": { "eu.fama": 1, "ator.magoa": 12, "ator.confianca": -6, "agendar": [{ "evento": "a_assinatura_na_receita", "em": 3 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_assinatura_na_receita",
+    "apenasAgendado": true,
+    "ator": ["filho"],
+    "condicoes": { "semMarcas": ["ator.rompido"] },
+    "texto": "O bairro vai imprimir um livro de receitas. {ator} pôs a prova na sua frente e apontou seu nome embaixo do bolo. “De novo? Você me ensinou. Mas quem levantou de madrugada pra fazer?”",
+    "resumo": "ouviu de {ator} a cobrança pelo crédito do bolo",
+    "escolhas": [
+      {
+        "texto": "Corrigir o nome e pedir desculpas",
+        "resumo": "devolveu a autoria do bolo a {ator}",
+        "efeitos": { "eu.fama": -1 },
+        "teste": { "decide": "perdao" },
+        "sucesso": {
+          "texto": "{ator} aceitou as desculpas, {porque}. A página saiu com a assinatura certa. Pra você, veio um exemplar com dedicatória.",
+          "efeitos": { "ator.magoa": -12, "ator.confianca": 6, "ator.vinculo": 5, "felicidade": 3 }
+        },
+        "fracasso": {
+          "texto": "O nome foi corrigido. {ator} ainda não quis te perdoar, {porque}. O exemplar chegou pelo correio.",
+          "efeitos": { "ator.magoa": -4, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Insistir que a receita é sua",
+        "resumo": "insistiu em assinar a receita de {ator}",
+        "resultado": {
+          "texto": "O livro saiu com seu nome. No sábado, {ator} fez um bolo de laranja. A receita, dessa vez, ficou em segredo.",
+          "efeitos": { "ator.vinculo": -9, "ator.magoa": 6, "felicidade": -2 }
+        }
+      }
+    ]
+  }
+]
