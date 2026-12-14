@@ -1109,6 +1109,19 @@ const portoesS4 = [
   ['Toda volta aponta a oportunidade que a causou', voltasS4.length > 0 && ligadasS4.length === voltasS4.length, `${ligadasS4.length} de ${voltasS4.length}`],
   ['Efeito borboleta em pelo menos 80% das vidas', historiasS4 >= vidas.length * 0.8, `${pct(historiasS4 / vidas.length)} (${historiasS4} vidas)`],
 ] as const;
+
+// S5. As mesmas dinastias do S3, sem contar as vidas de origem escolhida.
+const familiasS5 = geracoes.filter((g) => g.neto !== null);
+const certasS5 = familiasS5.filter((g) => g.neto).length;
+const cantigasS5 = geracoes.filter((g) => g.eventos.includes('o_bocejo_no_fim')).length;
+const bolosS5 = geracoes.filter((g) => g.eventos.includes('ate_dar_o_ponto')).length;
+const aulasS5 = geracoes.filter((g) => g.eventos.includes('quem_aprendeu_ensina')).length;
+const duplicadasS5 = vidas.filter((v) => v.eventos.filter((id) => id === 'netos' || id === 'o_primeiro_neto').length > 1).length;
+const portoesS5 = [
+  ['O primeiro neto é anunciado no máximo uma vez por vida', duplicadasS5 === 0, `${duplicadasS5} repetições em ${vidas.length} vidas`],
+  ['Quem deu a notícia e herdou mantém a criança, o ano e a lembrança', certasS5 > 0 && certasS5 === familiasS5.length, `${certasS5} de ${familiasS5.length} passagens`],
+  ['As duas lembranças voltam e alguém ensina o que aprendeu', cantigasS5 > 0 && bolosS5 > 0 && aulasS5 > 0, `${cantigasS5} cantigas, ${bolosS5} receitas, ${aulasS5} aulas`],
+] as const;
 /** Bloco H7 (pedido do dono em 03/11): a bolsa de verdade. */
 const somaBolsa = (f: (b: (typeof vidas)[number]['bolsa']) => number): number => vidas.reduce((s, v) => s + f(v.bolsa), 0);
 const ofertasH7 = somaBolsa((b) => b.ofertas);
@@ -1549,6 +1562,14 @@ l('| Portão | Situação | Valor |');
 l('|---|---|---|');
 for (const [nome, ok, detalhe] of portoesS4) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
 l();
+l('## A cantiga e o bolo de sábado (bloco S5)');
+l();
+l('Nas dinastias de origem sorteada, o túnel compara o ano e a escolha do anúncio com a abertura da vida seguinte quando quem deu a notícia herda diretamente. A cena espera a criança completar sete anos. A aula depende de uma escolha e do vínculo dois anos depois.');
+l();
+l('| Portão | Situação | Valor |');
+l('|---|---|---|');
+for (const [nome, ok, detalhe] of portoesS5) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
+l();
 l('## A bolsa de verdade (bloco H7)');
 l();
 l('A empresa na bolsa emite ações (o dinheiro vai para o caixa e a parte de quem joga encolhe), recompra a maioria e toma a concorrente numa oferta hostil, sem pedir ao dono; sem a maioria, alguém pode comprar o controle dela.');
@@ -1967,6 +1988,7 @@ for (const [nome, ok, detalhe] of portoesS1) console.log(`${ok ? '✓' : '·'} p
 for (const [nome, ok, detalhe] of portoesS2) console.log(`${ok ? '✓' : '·'} portão S2: ${nome} (${detalhe})`);
 for (const [nome, ok, detalhe] of portoesS3) console.log(`${ok ? '✓' : '·'} portão S3: ${nome} (${detalhe})`);
 for (const [nome, ok, detalhe] of portoesS4) console.log(`${ok ? '✓' : '·'} portão S4: ${nome} (${detalhe})`);
+for (const [nome, ok, detalhe] of portoesS5) console.log(`${ok ? '✓' : '·'} portão S5: ${nome} (${detalhe})`);
 console.log(`Perfis (aleatória): ${porPerfil.map((p) => `${p.perfil} n=${p.n} p10 ${formatarDinheiro(p.p10)} p50 ${formatarDinheiro(p.p50)} p90 ${formatarDinheiro(p.p90)}`).join(' · ')}`);
 console.log(`Origens escolhidas: ${porOrigem.map((o) => `${o.nome} ${formatarDinheiro(o.patrimonio)}`).join(' · ')}`);
 console.log(

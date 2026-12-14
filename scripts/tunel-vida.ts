@@ -1323,6 +1323,8 @@ export interface Geracao {
   poder: HistoriaDoPoder;
   /** O sonho que passa adiante (bloco S3): o que esta geração herdou (e se veio) e se ela passou um sonho adiante. */
   sonho: { herdado: string; veio: boolean; passou: boolean };
+  /** S5. Quando o filho do anúncio herdou, a abertura conservou a criança e a escolha? */
+  neto: boolean | null;
 }
 
 export type Tarefa =
@@ -1453,6 +1455,7 @@ function rodarDinastia(c: Conteudo, t: Extract<Tarefa, { tipo: 'dinastia' }>): D
   let e = nascer(c, { semente: t.semente, ano: ANO, ...(t.linhagem ? { origem: { linhagem: t.linhagem } } : {}) });
   const robo = criarRng(misturar(t.semente, 78));
   let anterior: number | null = null;
+  let neto: boolean | null = null;
   let g = 1;
   for (; g <= t.geracoes; g++) {
     const inicioVida = e.idade;
@@ -1481,10 +1484,26 @@ function rodarDinastia(c: Conteudo, t: Extract<Tarefa, { tipo: 'dinastia' }>): D
       jogadas: jogadasDaVida(e).jogadas,
       poder: poderDaVida(e),
       sonho: sonhoDaGeracao(e, c),
+      neto,
     });
-    if (!herdeiroPossivel(e, c) || g === t.geracoes) break;
+    const herdeiro = herdeiroPossivel(e, c);
+    if (!herdeiro || g === t.geracoes) break;
     anterior = patrimonio;
+    // A referência independente é o anúncio no livro de quem morreu, não a marca usada pela herança.
+    const anuncio = herdeiro.parentesco === 'filho'
+      ? e.historico.find((h) => (h.ref === 'netos' || h.ref === 'o_primeiro_neto') && h.ator === herdeiro.entidade?.id)
+      : undefined;
     e = continuarComoHerdeiro(e, c);
+    neto = null;
+    if (anuncio) {
+      const evento = anuncio.escolha?.indice === 0 ? 'o_bocejo_no_fim' : 'ate_dar_o_ponto';
+      neto = e.entidades['filho']?.nascimento === anuncio.ano && e.entidades['eu']!.q['pai_mae']?.ano === anuncio.ano
+        && e.agenda.some((a) => a.evento === evento && a.ator === 'filho' && a.origem === e.historico[0]!.id);
+      if (!neto) {
+        r.invariantes++;
+        if (!r.exemploDeInvariante) r.exemploDeInvariante = `geração ${g + 1}, a criança ou a lembrança do anúncio de ${anuncio.ano} se perdeu`;
+      }
+    }
   }
   r.tamanho = Math.min(g, t.geracoes);
   return r;
