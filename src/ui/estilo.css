@@ -1172,6 +1172,14 @@ button {
   transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
+/* Com letra grande e quatro opções, o motivo do bloqueio também precisa caber.
+   A margem interna cede antes do texto. O alvo de toque continua com pelo menos 52 px. */
+@container palco (max-width: 14em) {
+  .opcoes:has(> :nth-child(4)) .opcao {
+    padding-block: 7px;
+  }
+}
+
 .opcao:active:not(:disabled) {
   border-color: var(--texto-suave);
   background: var(--superficie-2);
@@ -1311,6 +1319,88 @@ button {
 .cartao-vida .causa {
   margin: 10px 0 0;
   font-style: italic;
+}
+
+.borboleta {
+  margin-top: 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  padding: 0 14px;
+}
+
+.borboleta summary {
+  cursor: pointer;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.borboleta > summary {
+  font-weight: 700;
+  color: var(--destaque-forte);
+  padding: 12px 0;
+}
+
+.borboleta ol {
+  list-style: none;
+  margin: 14px 0 16px 6px;
+  padding: 0;
+}
+
+.borboleta li {
+  position: relative;
+  padding: 0 0 14px 18px;
+  border-left: 2px solid var(--borda);
+}
+
+.borboleta li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+
+.borboleta li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0.35em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--destaque);
+}
+
+.borboleta li summary {
+  display: block;
+}
+
+.borboleta li summary::-webkit-details-marker {
+  display: none;
+}
+
+.borboleta li summary::before {
+  content: '+';
+  float: right;
+  font-weight: 700;
+}
+
+.borboleta li details[open] summary::before {
+  content: '−';
+}
+
+.borboleta li p {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.borboleta b {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.borboleta button {
+  width: 100%;
+  margin-bottom: 14px;
 }
 
 .viradas {

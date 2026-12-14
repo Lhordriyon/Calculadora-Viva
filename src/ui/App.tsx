@@ -314,6 +314,7 @@ export function App() {
       {folha === 'cartao' && resumo && (
         <CartaoVida
           resumo={resumo}
+          historico={vida.historico}
           endereco={endereco}
           aoFechar={() => {
             setFolha(null);

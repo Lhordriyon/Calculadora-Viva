@@ -3,6 +3,8 @@ import { formatarDinheiro } from '../motor/texto.ts';
 import type { ResumoVida } from '../motor/virada.ts';
 import { baixar, compartilhar, desenharCartao, nomeDoArquivo, podeCompartilharArquivo } from './cartaoImagem.ts';
 import { anos, parentesco } from './formato.ts';
+import type { Entrada } from '../motor/tipos.ts';
+import { EfeitoBorboleta } from './EfeitoBorboleta.tsx';
 import { Folha } from './Folha.tsx';
 
 /** A vida que não foi vivida (caminho.ts), já resumida para o cartão. */
@@ -21,6 +23,7 @@ export interface VidaNaoVivida {
 
 interface Props {
   resumo: ResumoVida;
+  historico: readonly Entrada[];
   endereco: string;
   aoFechar: () => void;
   aoNovaVida: () => void;
@@ -51,7 +54,7 @@ function NaoVivida({ v, genero }: { v: VidaNaoVivida | { erro: string }; genero:
   );
 }
 
-export function CartaoVida({ resumo, endereco, aoFechar, aoNovaVida, aoContinuar, gravadas, aoImaginar, despedida = false }: Props) {
+export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, aoContinuar, gravadas, aoImaginar, despedida = false }: Props) {
   const [naoVividas, setNaoVividas] = useState<Record<number, VidaNaoVivida | { erro: string }>>({});
   const [imagem, setImagem] = useState<{ blob: Blob; url: string } | null>(null);
   const [aviso, setAviso] = useState('');
@@ -106,6 +109,7 @@ export function CartaoVida({ resumo, endereco, aoFechar, aoNovaVida, aoContinuar
             Escolhas<b>{resumo.eventos}</b>
           </div>
         </div>
+        <EfeitoBorboleta historico={historico} />
         <ol class="viradas" aria-label="Pontos de virada">
           {resumo.pontos.length === 0 && <li>Uma vida curta demais para pontos de virada. Mas foi uma vida.</li>}
           {resumo.pontos.map((p) => (

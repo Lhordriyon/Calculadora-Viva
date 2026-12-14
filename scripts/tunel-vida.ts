@@ -26,7 +26,7 @@ import { decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/m
 import { aleatorio, criarRng, misturar, type Rng } from '../src/motor/rng.ts';
 import type { Entrada, EstadoVida, MemoriaJogador } from '../src/motor/tipos.ts';
 import { agir, avancarAno, escolher, nascer, observarOAno } from '../src/motor/vida.ts';
-import { pontosDeVirada, porqueDe } from '../src/motor/virada.ts';
+import { efeitosBorboleta, pontosDeVirada, porqueDe } from '../src/motor/virada.ts';
 import { alvoDaTracao, cargaDaMesa, empresaDe } from '../src/motor/empresa.ts';
 import { parceirosDe } from '../src/motor/diplomacia.ts';
 import { ameacaDeGuerra } from '../src/motor/guerra.ts';
@@ -330,6 +330,7 @@ export interface Vida {
   comCausa: number;
   pontos: number;
   pontosDoMundo: number;
+  historiasCausais: number;
   maiorDistancia: number;
   qualidadesVistas: Set<string>;
   qualidadesAtivas: Set<string>;
@@ -1136,6 +1137,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
     textos: e.historico.filter((h) => h.tipo === 'evento' || h.tipo === 'linha' || h.tipo === 'npc').map((h) => h.texto),
     comCausa: e.historico.filter((h) => h.tipo !== 'regra' && (h.causas?.length ?? 0) > 0).length,
     pontos: pontos.length,
+    historiasCausais: efeitosBorboleta(e.historico, c).length,
     pontosDoMundo: pontos.filter((p) => !p.doJogador).length,
     maiorDistancia,
     qualidadesVistas,

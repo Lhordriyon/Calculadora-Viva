@@ -1097,6 +1097,18 @@ const portoesS3 = [
   ['O sonho passa adiante: alguma geração herdeira começa a vida com o sonho de quem veio antes (≥ 2% das herdeiras)', herdeirasS3.length > 0 && comSonhoHerdado.length / herdeirasS3.length >= 0.02, `${pct(comSonhoHerdado.length / Math.max(1, herdeirasS3.length))} de ${herdeirasS3.length} gerações herdeiras (${passaramS3} gerações passaram um sonho adiante)`],
   ['O sonho herdado se realiza em alguma vida', comSonhoHerdado.some((g) => g.sonho.veio), `${comSonhoHerdado.filter((g) => g.sonho.veio).length} de ${comSonhoHerdado.length}`],
 ] as const;
+
+// S4. A oportunidade, a escolha que voltou e as histórias que o cartão pode mostrar.
+const chancesS4 = vidas.filter((v) => v.eventos.some((id) => id.startsWith('sorte_grande_')));
+const repetidasS4 = chancesS4.filter((v) => v.eventos.filter((id) => id.startsWith('sorte_grande_')).length > 1);
+const voltasS4 = vidas.filter((v) => v.eventos.includes('a_oficina_prometida') || v.eventos.includes('o_cracha_guardado'));
+const ligadasS4 = voltasS4.filter((v) => v.elos.some((elo) => /^sorte_grande_\w+>(a_oficina_prometida|o_cracha_guardado)$/.test(elo)));
+const historiasS4 = vidas.filter((v) => v.historiasCausais > 0).length;
+const portoesS4 = [
+  ['A sorte grande aparece e chega no máximo uma vez por vida', chancesS4.length > 0 && repetidasS4.length === 0, `${chancesS4.length} vidas, ${repetidasS4.length} com repetição`],
+  ['Toda volta aponta a oportunidade que a causou', voltasS4.length > 0 && ligadasS4.length === voltasS4.length, `${ligadasS4.length} de ${voltasS4.length}`],
+  ['Efeito borboleta em pelo menos 80% das vidas', historiasS4 >= vidas.length * 0.8, `${pct(historiasS4 / vidas.length)} (${historiasS4} vidas)`],
+] as const;
 /** Bloco H7 (pedido do dono em 03/11): a bolsa de verdade. */
 const somaBolsa = (f: (b: (typeof vidas)[number]['bolsa']) => number): number => vidas.reduce((s, v) => s + f(v.bolsa), 0);
 const ofertasH7 = somaBolsa((b) => b.ofertas);
@@ -1529,6 +1541,14 @@ l('| Portão | Situação | Valor |');
 l('|---|---|---|');
 for (const [nome, ok, detalhe] of portoesS3) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
 l();
+l('## A sorte grande e o efeito borboleta (bloco S4)');
+l();
+l('A oportunidade depende do sonho e do caminho percorrido. A oficina e a repórter só voltam por uma escolha. O menu e o cartão mostram até três histórias distintas de três a cinco cenas ligadas pelo livro.');
+l();
+l('| Portão | Situação | Valor |');
+l('|---|---|---|');
+for (const [nome, ok, detalhe] of portoesS4) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
+l();
 l('## A bolsa de verdade (bloco H7)');
 l();
 l('A empresa na bolsa emite ações (o dinheiro vai para o caixa e a parte de quem joga encolhe), recompra a maioria e toma a concorrente numa oferta hostil, sem pedir ao dono; sem a maioria, alguém pode comprar o controle dela.');
@@ -1946,6 +1966,7 @@ for (const [nome, ok, detalhe] of portoesH7) console.log(`${ok ? '✓' : '·'} p
 for (const [nome, ok, detalhe] of portoesS1) console.log(`${ok ? '✓' : '·'} portão S1: ${nome} (${detalhe})`);
 for (const [nome, ok, detalhe] of portoesS2) console.log(`${ok ? '✓' : '·'} portão S2: ${nome} (${detalhe})`);
 for (const [nome, ok, detalhe] of portoesS3) console.log(`${ok ? '✓' : '·'} portão S3: ${nome} (${detalhe})`);
+for (const [nome, ok, detalhe] of portoesS4) console.log(`${ok ? '✓' : '·'} portão S4: ${nome} (${detalhe})`);
 console.log(`Perfis (aleatória): ${porPerfil.map((p) => `${p.perfil} n=${p.n} p10 ${formatarDinheiro(p.p10)} p50 ${formatarDinheiro(p.p50)} p90 ${formatarDinheiro(p.p90)}`).join(' · ')}`);
 console.log(`Origens escolhidas: ${porOrigem.map((o) => `${o.nome} ${formatarDinheiro(o.patrimonio)}`).join(' · ')}`);
 console.log(

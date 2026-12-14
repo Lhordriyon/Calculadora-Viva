@@ -122,6 +122,42 @@ export function contaAVida(h: Entrada, c?: Conteudo): boolean {
   return false;
 }
 
+/**
+ * Efeito borboleta (S4). Um caminho de até cinco cenas por destino, só por ligações
+ * explícitas do livro. A ordem das entradas impede ciclos, inclusive num save antigo.
+ * Se houver várias causas, seguimos a que já tem mais história. Uma cena sem
+ * resumo interrompe o caminho, para não atribuir uma ligação direta que não houve.
+ */
+export function efeitosBorboleta(historico: readonly Entrada[], c: Conteudo): Entrada[][] {
+  const caminhos = new Map<number, Entrada[]>();
+  const candidatos: { cenas: Entrada[]; volta: boolean; marcos: number; anos: number }[] = [];
+  for (const h of historico) {
+    if (!h.escolha && !h.resumo) continue;
+    let anterior: Entrada[] = [];
+    for (const id of h.causas ?? []) {
+      const caminho = caminhos.get(id);
+      if (caminho && caminho.length > anterior.length) anterior = caminho;
+    }
+    const cenas = [...anterior.slice(-4), h];
+    caminhos.set(h.id, cenas);
+    const anos = h.idade - cenas[0]!.idade;
+    if (cenas.length < 3 || anos < 1 || !cenas.some((x) => x.causa === 'escolha' || x.causa === 'acao')) continue;
+    // A volta da sorte grande, os momentos marcantes, depois o alcance no tempo.
+    const volta = h.ref === 'a_oficina_prometida' || h.ref === 'o_cracha_guardado';
+    candidatos.push({ cenas, volta, marcos: cenas.filter((x) => contaAVida(x, c)).length, anos });
+  }
+  candidatos.sort((a, b) => Number(b.volta) - Number(a.volta) || b.marcos - a.marcos || b.anos - a.anos || b.cenas.length - a.cenas.length);
+  const usadas = new Set<number>();
+  const saida: Entrada[][] = [];
+  for (const { cenas } of candidatos) {
+    if (cenas.some((h) => usadas.has(h.id))) continue;
+    saida.push(cenas);
+    for (const h of cenas) usadas.add(h.id);
+    if (saida.length === 3) break;
+  }
+  return saida;
+}
+
 /** Quanto a mais pesa, no cartão, uma consequência que conta a vida (como um impacto de 20, no peso da causa). */
 const PESO_DO_QUE_CONTA = 4;
 /** Uma causa que já é, ela mesma, um desses momentos (o marco, a eleição, o casamento) pesa esta vez mais. */
