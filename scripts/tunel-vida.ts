@@ -331,6 +331,7 @@ export interface Vida {
   pontos: number;
   pontosDoMundo: number;
   historiasCausais: number;
+  receita: ReturnType<typeof receitaDaFamilia>;
   maiorDistancia: number;
   qualidadesVistas: Set<string>;
   qualidadesAtivas: Set<string>;
@@ -1062,6 +1063,36 @@ function sancoesDaVida(e: EstadoVida): Vida['sancoes'] {
   return saida;
 }
 
+/** S6. Lê as duas pontas de cada elo, inclusive em casas com vários filhos. */
+function receitaDaFamilia(historico: Entrada[], porId: Map<number, Entrada>) {
+  const r = { aceites: 0, recusas: 0, bancas: 0, cafes: 0, cobrancas: 0, perdoes: 0, semPerdao: 0, erros: 0 };
+  for (const h of historico) {
+    if (h.ref === 'ensinar_o_bolo') {
+      if (h.resposta === 'sim') r.aceites++;
+      if (h.resposta === 'nao') r.recusas++;
+    } else if (h.ref === 'a_banca_de_bolos' || h.ref === 'o_cafe_da_praca') {
+      if (h.ref === 'a_banca_de_bolos') r.bancas++;
+      else r.cafes++;
+      const aprendeu = h.causas?.some((id) => {
+        const aula = porId.get(id);
+        return aula && aula.ator === h.ator && h.ano - aula.ano >= 2
+          && ((aula.ref === 'ensinar_o_bolo' && aula.resposta === 'sim') || aula.ref === 'ate_dar_o_ponto');
+      });
+      if (!aprendeu || h.tipo !== 'npc') r.erros++;
+    } else if (h.ref === 'a_assinatura_na_receita') {
+      r.cobrancas++;
+      if (h.resposta === 'sim') r.perdoes++;
+      if (h.resposta === 'nao') r.semPerdao++;
+      if (!h.causas?.some((id) => {
+        const placa = porId.get(id);
+        return placa && placa.ator === h.ator && h.ano - placa.ano >= 3 && placa.escolha?.indice === 2
+          && (placa.ref === 'a_banca_de_bolos' || placa.ref === 'o_cafe_da_praca');
+      })) r.erros++;
+    }
+  }
+  return r;
+}
+
 export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
   const e = j.e;
   const eu = e.entidades['eu']!;
@@ -1138,6 +1169,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
     comCausa: e.historico.filter((h) => h.tipo !== 'regra' && (h.causas?.length ?? 0) > 0).length,
     pontos: pontos.length,
     historiasCausais: efeitosBorboleta(e.historico, c).length,
+    receita: receitaDaFamilia(e.historico, porId),
     pontosDoMundo: pontos.filter((p) => !p.doJogador).length,
     maiorDistancia,
     qualidadesVistas,

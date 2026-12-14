@@ -1122,6 +1122,15 @@ const portoesS5 = [
   ['Quem deu a notícia e herdou mantém a criança, o ano e a lembrança', certasS5 > 0 && certasS5 === familiasS5.length, `${certasS5} de ${familiasS5.length} passagens`],
   ['As duas lembranças voltam e alguém ensina o que aprendeu', cantigasS5 > 0 && bolosS5 > 0 && aulasS5 > 0, `${cantigasS5} cantigas, ${bolosS5} receitas, ${aulasS5} aulas`],
 ] as const;
+
+const somaS6 = (campo: keyof Vida['receita']) => vidas.reduce((n, v) => n + v.receita[campo], 0);
+const portoesS6 = [
+  ['Há convites aceitos e recusados', somaS6('aceites') > 0 && somaS6('recusas') > 0, `${somaS6('aceites')} aceites, ${somaS6('recusas')} recusas`],
+  ['Os filhos dão os dois destinos à receita', somaS6('bancas') > 0 && somaS6('cafes') > 0, `${somaS6('bancas')} bancas, ${somaS6('cafes')} cafés`],
+  ['As iniciativas e as cobranças têm a origem, a pessoa e o intervalo corretos', somaS6('cobrancas') > 0 && somaS6('erros') === 0, `${somaS6('cobrancas')} cobranças, ${somaS6('erros')} erros`],
+  ['Pedir desculpas pode dar certo ou não', somaS6('perdoes') > 0 && somaS6('semPerdao') > 0, `${somaS6('perdoes')} perdões, ${somaS6('semPerdao')} recusas`],
+] as const;
+
 /** Bloco H7 (pedido do dono em 03/11): a bolsa de verdade. */
 const somaBolsa = (f: (b: (typeof vidas)[number]['bolsa']) => number): number => vidas.reduce((s, v) => s + f(v.bolsa), 0);
 const ofertasH7 = somaBolsa((b) => b.ofertas);
@@ -1570,6 +1579,14 @@ l('| Portão | Situação | Valor |');
 l('|---|---|---|');
 for (const [nome, ok, detalhe] of portoesS5) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
 l();
+l('## De quem é a receita? (bloco S6)');
+l();
+l('Nas vidas de origem sorteada, a banca e o café do bairro precisam apontar para a aula do mesmo filho. Uma cobrança de autoria precisa apontar para quem tomou o crédito na placa ou na foto.');
+l();
+l('| Portão | Situação | Valor |');
+l('|---|---|---|');
+for (const [nome, ok, detalhe] of portoesS6) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
+l();
 l('## A bolsa de verdade (bloco H7)');
 l();
 l('A empresa na bolsa emite ações (o dinheiro vai para o caixa e a parte de quem joga encolhe), recompra a maioria e toma a concorrente numa oferta hostil, sem pedir ao dono; sem a maioria, alguém pode comprar o controle dela.');
@@ -1989,6 +2006,7 @@ for (const [nome, ok, detalhe] of portoesS2) console.log(`${ok ? '✓' : '·'} p
 for (const [nome, ok, detalhe] of portoesS3) console.log(`${ok ? '✓' : '·'} portão S3: ${nome} (${detalhe})`);
 for (const [nome, ok, detalhe] of portoesS4) console.log(`${ok ? '✓' : '·'} portão S4: ${nome} (${detalhe})`);
 for (const [nome, ok, detalhe] of portoesS5) console.log(`${ok ? '✓' : '·'} portão S5: ${nome} (${detalhe})`);
+for (const [nome, ok, detalhe] of portoesS6) console.log(`${ok ? '✓' : '·'} portão S6: ${nome} (${detalhe})`);
 console.log(`Perfis (aleatória): ${porPerfil.map((p) => `${p.perfil} n=${p.n} p10 ${formatarDinheiro(p.p10)} p50 ${formatarDinheiro(p.p50)} p90 ${formatarDinheiro(p.p90)}`).join(' · ')}`);
 console.log(`Origens escolhidas: ${porOrigem.map((o) => `${o.nome} ${formatarDinheiro(o.patrimonio)}`).join(' · ')}`);
 console.log(

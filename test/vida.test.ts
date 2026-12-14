@@ -61,8 +61,9 @@ describe('ciclo da vida', () => {
     expect(e.historico.at(-1)?.escolha?.indice).toBe(livre);
   });
 
-  it('toda vida termina e nunca repete storylet não-repetível', () => {
-    for (let i = 0; i < 200; i++) {
+  // As mesmas 200 vidas em lotes menores cabem no limite por teste mesmo em máquinas lentas.
+  it.each([0, 50, 100, 150])('toda vida termina e nunca repete storylet não-repetível (50 vidas a partir de %i)', (inicio) => {
+    for (let i = inicio; i < inicio + 50; i++) {
       const e = viverAteOFim(nascer(real, { semente: misturar(11, i), ano: 2026 }), real, i);
       expect(e.vivo).toBe(false);
       expect(e.morte).not.toBeNull();
