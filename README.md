@@ -31,6 +31,8 @@ Essa vida saiu do simulador. Para reproduzi-la nesta versão, rode `npm run vida
 
 A atualização traz cinco cenas e 14 opções. Os outros seis sonhos continuam sem esse convite. Rever uma cena preserva a vida que você jogou. O experimento “E se tivesse escolhido outra coisa?” continua nos pontos de virada do cartão.
 
+Em 10.000 vidas simuladas, 1.546 receberam o convite e nenhuma o recebeu duas vezes. Os 877 retornos apontaram para a decisão que os causou. O Efeito borboleta apareceu em 9.949 vidas.
+
 [Histórico das atualizações](CHANGELOG.md) · [Métricas das simulações](docs/metricas.md) · [Relatório do observatório](docs/relatorio-etapa-03.md)
 
 <details>
