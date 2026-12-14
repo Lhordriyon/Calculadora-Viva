@@ -2294,3 +2294,24 @@ A régua completa da interface, com uma página por vez, passou nos 58 critério
 Na rodada completa, nenhuma história ficou de fora. A oportunidade chegou a 1.546 vidas, uma vez em cada uma. Os 877 retornos citaram a oportunidade e 9.949 vidas tiveram sequências no Efeito borboleta. Da etapa 03 para o S4, as cadeias de três anos ou mais passaram de 189 a 201, os elos por vida de 51,6 a 52,0 e os sonhos realizados de 19,2% a 19,4%. A saturação na 20ª vida caiu de 86,8% a 86,6%.
 
 As metas permanentes e as do S4 passaram. Entre os indicadores de equilíbrio, os toques subiram de 485,2 a 485,9 (meta 480) e as assinaturas por mil vidas caíram de 905 a 899 (meta 918). A correlação entre o crescimento das empresas listadas e o humor da bolsa caiu de 0,39 para 0,18, com as fechadas perto de zero em ambas as rodadas. A diferença ficou abaixo do alvo de 0,20 do H7. A regra da bolsa não mudou. Como o conteúdo muda o caminho das vidas, uma rodada com a mesma semente não isola a causa dessa queda. As metas de CPU, correlação da herança, frequência de voto e expansão de subsidiárias seguem pendentes.
+
+## A cantiga e o bolo de sábado · S5 · 14/12/2026
+
+O pedido de continuar evoluindo o Trajetória levou ao primeiro neto (I-202). O sonho já contava dez anos desde a notícia, mas, ao herdar, o filho que a deu podia começar sem aquela criança ou com outra idade.
+
+### A data da família
+
+- Fiz a notícia coincidir com o nascimento, já que o ano da marca conta para o aniversário. Os dois anúncios se excluem. Entre os filhos vivos que já têm idade para a cena e mantêm contato, tem preferência quem tem mais vínculo. As férias escolares só aparecem dos cinco aos dezesseis anos da criança.
+- A cantiga ou o bolo fica com quem deu a notícia. A marca traz o ano e a entrada da escolha. A herança usa esse ano para os gastos, a adolescência e a formatura. Se o cônjuge herda antes, a marca segue com a pessoa mesmo se ela trocar de papel. Se outro filho herda, a criança é sobrinha. O sorteio ainda completa os ramos sem história conhecida.
+- Ao ler um save antigo, só recupero a escolha se o anúncio que deixou a marca de avô ou avó a registrou. Os dois textos antigos citavam o primeiro filho. A leitura preserva a semente e o ano do anúncio. Se a passagem de geração já ocorreu antes da atualização, a vida em andamento segue como foi salva.
+- A lembrança volta a partir dos sete anos e pelo menos um ano depois de herdar. A abertura da nova vida liga a lembrança ao livro novo. A decisão de levar o que se aprendeu para o bairro agenda a aula dali a dois anos. A aula exige vínculo de pelo menos 40, sem rompimento. Uma decisão de guardar a lembrança em família fortalece a confiança e encerra essa história em casa.
+
+### Evidência
+
+No teste controlado, o primeiro filho nasce quando quem joga tem 30 anos, dá a notícia aos 30 e herda aos 39. Em cem sementes, o S4 perdeu a criança em 39, trocou o ano em 55 e acertou seis. O S5 acertou as cem. O teste de regressão alterna os dois tipos de cuidado. O túnel compara de forma independente o anúncio e a escolha da vida anterior com a criança e o agendamento na abertura seguinte.
+
+Na semente 6, com a estratégia aleatória e a sequência de decisões de `scripts/uma-vida.ts` mantida entre gerações, João virou avô em 2093. Em 2107, Bruno guardou em família a gravação que Maria encontrou. Em 2118, foi a vez de Bruno virar avô. Maria levou a cantiga de Théo ao coral em 2150 e recebeu o convite para a aula em 2152.
+
+Os 641 testes passaram. A auditoria conferiu 150.561 entradas em 469 vidas, ao longo de 21.627 anos. Na [bancada de 100 gerações](bancada/s5-100g.md), os 11 invariantes se mantiveram nos nove cenários. A primeira diferença em relação à referência da etapa 02 aparece na geração 1 em três cenários, na 2 em quatro, na 3 em um e na 4 em um. A bancada prolonga dinastias que ficariam sem herdeiro. Das nove famílias, duas chegaram à oitava geração por conta própria, ante três no S4. Nenhuma chegou sozinha à 12ª, ante duas no S4.
+
+Em tela de 360 × 780 com fonte em 1,45 no Chromium, as 13 opções dos dois anúncios, das férias e das três cenas novas ficaram ao alcance do toque. Cada escolha foi conferida depois de recarregar a partida. Os testes usaram saves de simulações.

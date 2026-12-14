@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A cantiga e o bolo de sábado · S5 · 14/12/2026
+
+- Quem teve uma criança continua com ela se herdar, inclusive quando outro filho é mais velho. O ano do nascimento determina a idade, a despesa e as datas da adolescência e da formatura.
+- O primeiro neto é anunciado uma única vez. A notícia e as férias dependem da pessoa certa. O testamento pode levar a história pelo cônjuge ou pelo irmão de quem deu a notícia.
+- Três cenas com seis escolhas. O cuidado diário deixa uma cantiga. Os sábados deixam uma receita. Se a família partilhar a lembrança com o bairro, a criança pode reunir uma turma dois anos depois.
+- A leitura dos saves antigos recupera o primeiro anúncio quando há uma escolha registrada. Oito testes e uma conferência entre os livros de duas vidas cobrem a passagem de geração.
+
 ## A sorte grande e o efeito borboleta · S4 · 14/12/2026
 
 - Três convites para a TV ligados aos sonhos de estrela, império e presidência. O desempenho ao vivo depende da fama, da qualidade da empresa ou da inteligência, respectivamente.

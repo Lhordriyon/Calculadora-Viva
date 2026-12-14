@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20sorte%20grande-D9A321)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1009-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20cantiga%20e%20o%20bolo-D9A321)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1012-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,23 +15,17 @@
 
 ---
 
-## 🆕 A sorte grande e o efeito borboleta · 14/12/2026
+## 🆕 A cantiga e o bolo de sábado · 14/12/2026
 
-Aos 3 anos, Laura dormia ouvindo as cantigas da avó. Aos 12, entrou para o coral. Aos 25, decidiu virar estrela. Aos 46, ganhou oito minutos na TV e deu quatro a uma repórter da escola. Seis anos depois, a repórter abriu a carteira e mostrou o crachá que Laura tinha assinado.
+Aos 67 anos, João virou avô. Escolheu cuidar da neta e gravou uma cantiga de ninar. Quatorze anos depois, jogando como Bruno, o filho de João, você ouve a voz dele de novo. Maria encontrou a gravação. Quer levar a música pro coral do bairro, com o bocejo do avô no fim e tudo.
 
-Essa vida saiu do simulador. Para reproduzi-la nesta versão, rode `npm run vida -- 19 aleatoria`.
+Essa família apareceu na simulação. Dá para guardar a gravação entre vocês ou ensaiar pro coral. Se você preferiu os sábados em família, o que volta é uma receita de bolo de fubá no verso de uma conta de luz. A criança quer saber quanto leite é “até dar o ponto”.
 
-**A sorte grande** pode aparecer uma vez na vida. A chance depende do sonho e do que você já fez para chegar lá. Quem quer virar estrela precisa de experiência e fama. Quem sonha com um império precisa de uma empresa com qualidade e tempo de estrada. Quem quer governar o país precisa de um mandato e de apoio popular.
+**Para jogar**, repare em quem deu a notícia do nascimento. Em **Família → Testamento**, você pode escolher esse filho ou filha. No fim da vida, toque em **Continuar como**. A idade da criança vai ser a mesma que o calendário da família conta. As despesas e as próximas fases da vida dela acompanham essa idade.
 
-- Prometa uma oficina ao vivo e a escola pode cobrar a promessa três anos depois, mesmo que a entrevista dê errado.
-- Dê espaço à repórter da escola e ela pode voltar seis anos depois com uma proposta.
-- Recuse o convite e siga sua vida. A oportunidade não volta.
+A lembrança pode voltar a partir dos sete anos. Leve a cantiga ao coral ou o bolo à festa da rua. Dois anos depois, se o vínculo continuar bom, seu filho pode chamar você para a primeira aula dele.
 
-**Para jogar**, abra **Menu → Efeito borboleta** quando já houver uma sequência de três cenas ligadas. Toque no **+** para reler o que aconteceu, sua escolha e o resultado. O cartão no fim da vida também mostra essas histórias. Dá para rever até três delas sem gastar escolhas.
-
-A atualização traz cinco cenas e 14 opções. Os outros seis sonhos continuam sem esse convite. Rever uma cena preserva a vida que você jogou. O experimento “E se tivesse escolhido outra coisa?” continua nos pontos de virada do cartão.
-
-Em 10.000 vidas simuladas, 1.546 receberam o convite e nenhuma o recebeu duas vezes. Os 877 retornos apontaram para a decisão que os causou. O Efeito borboleta apareceu em 9.949 vidas.
+São três cenas e seis escolhas novas. A família lembra o primeiro nascimento anunciado. O jogo ainda sorteia os parentes cuja história ninguém contou. Nos saves antigos, a lembrança depende de a escolha original estar registrada.
 
 [Histórico das atualizações](CHANGELOG.md) · [Métricas das simulações](docs/metricas.md) · [Relatório do observatório](docs/relatorio-etapa-03.md)
 
