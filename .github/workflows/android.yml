@@ -1,30 +1,39 @@
 name: App Android
 
-# A cada atualização da main, gera o APK do jogo e troca o arquivo do link fixo:
-# https://github.com/<dono>/<repositório>/releases/download/android/Trajetoria.apk
-#
-# No disparo manual (em qualquer branch), o APK também é instalado num Android emulado: o jogo abre, começa uma vida,
-# o app é fechado à força e a vida continua lá (scripts/android-emulador.sh). Fora da main nada é publicado: serve para
-# conferir a build do Android antes de ela chegar a quem joga.
-
+# Só o fechamento explícito da entrega na main pode substituir o download.
+# Um teste pelo botão manual monta e joga no emulador, sem publicar.
 on:
-  push:
+  workflow_run:
+    workflows: ["CI e deploy"]
     branches: [main]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: android-${{ github.ref }}
+  group: android-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   apk:
-    name: Gerar o APK e atualizar o link de download
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       contains(github.event.workflow_run.head_commit.message, '[apk-final]'))
+    name: Preparar a versão Android validada
+    env:
+      REVISAO: ${{ github.event.workflow_run.head_sha || github.sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.REVISAO }}
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -34,6 +43,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
+      - name: Validar o jogo antes do teste manual
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run verificar
       - name: Montar o jogo dentro do projeto Android
         run: npm run build:android
       - name: Compilar o APK (assinado, versão = número da build)
@@ -65,12 +77,13 @@ jobs:
         timeout-minutes: 30
         run: bash scripts/android-emulador.sh android/app/build/outputs/apk/release/app-release.apk
       - name: Publicar no link fixo
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$REVISAO"
           cp android/app/build/outputs/apk/release/app-release.apk Trajetoria.apk
-          notas="Versão 1.${{ github.run_number }} (commit ${GITHUB_SHA::7}). No celular: toque em Trajetoria.apk, abra o arquivo e confirme a instalação. Para atualizar, baixe de novo e instale por cima: a vida salva continua."
+          notas="Versão 1.${{ github.run_number }} (commit ${REVISAO::7}). No celular: toque em Trajetoria.apk, abra o arquivo e confirme a instalação. Para atualizar, baixe de novo e instale por cima: a vida salva continua."
           if ! gh release view android > /dev/null 2>&1; then
             gh release create android --title "Trajetória para Android" --notes "$notas" --latest
           fi
