@@ -576,7 +576,7 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'economia',
     nome: 'a economia de quem joga: inflação, juros, salário, imposto, gastos',
-    le: ['ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
+    le: ['eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
       // O mercado comporta uma parte do PIB, dividida com o caixa que as holdings com a dupla do valor aplicam (campos.ts › parteQueCabe).
       'pais.pib', 'empresa.caixa', 'empresa.holding', 'empresa.dupla_do_valor', 'empresa.vivo'],
     escreve: ['ano.economia', 'ano.inflacao', ...BOLSO, 'ctr.*'],
@@ -587,7 +587,7 @@ export const ETAPAS_DO_ANO = [
     // A diretoria com carta branca (I-178) decide como quem joga decidiria pela folha: a compra da concorrente lê o
     // patrimônio, a influência, os bens e os segredos (como a folha), então a etapa lê qualquer coisa.
     le: ['*'],
-    escreve: [...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
+    escreve: ['eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
   },
   {
     id: 'bens',
@@ -638,7 +638,7 @@ export const ETAPAS_DO_ANO = [
       'ano.fase',
       'pessoa.*',
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)
-      'empresa.*', 'fora.*', 'bem.item', 'ctr.*', ...ESFERAS, 'eu.lobista', 'eu.influencia', 'pais.governo', 'pais.desemprego', 'pais.pol_impostos', 'pais.juros', 'pais.inflacao', 'pais.divida', 'pais.pib', 'lugar.desemprego', ...POLITICAS_DO_PAIS,
+      'eu.sisic', 'empresa.*', 'fora.*', 'bem.item', 'ctr.*', ...ESFERAS, 'eu.lobista', 'eu.influencia', 'pais.governo', 'pais.desemprego', 'pais.pol_impostos', 'pais.juros', 'pais.inflacao', 'pais.divida', 'pais.pib', 'lugar.desemprego', ...POLITICAS_DO_PAIS,
       ...BOLSO,
       'ctr.*',
       'eu.felicidade',
