@@ -124,8 +124,12 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     const aperto = lucro < 0 || caixa(x) < reserva(e, x);
     const qualidade = n['qualidade'] ?? 50;
     const marca = n['marca'] ?? 50;
-    const marketing = aperto ? 0 : (marca < 55 || piorou) && margem > 0.15 && fila < 1 ? 0.08 : 0.03;
-    const pd = aperto ? (perdas < 2 ? 0.03 : 0) : (qualidade < 70 || piorou) && margem > 0.11 ? 0.08 : 0.03;
+    // Sem escala para bancar o lançamento mínimo, desenvolver em etapas.
+    // Não deixar uma margem ainda pequena impedir que a qualidade suba.
+    const semEscala = custoDoLancamento(x) > caixa(x);
+    const podeTestar = !aperto && !crise && livre(e, x) > vendas * (semEscala ? 0.04 : 0.06);
+    const marketing = aperto ? 0 : podeTestar && (marca < 50 || (piorou && fila < 1) || (semEscala && fila < 1.1 && marca < 72)) ? 0.08 : 0.03;
+    const pd = aperto ? (perdas < 2 ? 0.03 : 0) : (podeTestar || margem > 0.11) && (qualidade < 70 || piorou) ? 0.08 : 0.03;
     operacao(x, { tipo: 'verbas', empresa: id, marketing, pd });
     operacao(x, { tipo: 'salario', empresa: id, nivel: perdas >= 2 ? 'piso' : margem > 0.16 && qualidade < 70 ? 'acima' : 'mercado' });
     const preco = melhorPreco(e, c, x);
@@ -137,7 +141,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
       operacao(x, { tipo: 'cortar', empresa: id, fracao: 0.15 });
       falas.push('Munger apontou ' + perdas + ' anos de prejuízo em ' + x.nome + '. Operações vendeu 15% da capacidade ociosa.');
     }
-    if (!x.t['pais'] && ocupacao < 0.92 && custoDeExportar(c, x) <= livre(e, x) * 0.35 && !x.t['exporta']) {
+    if (!x.t['pais'] && ocupacao < 0.92 && custoDeExportar(c, x) <= livre(e, x) * 0.6 && !x.t['exporta']) {
       const destino = paises.find(p => !motivoParaNaoOperarNegocio(e, c, { tipo: 'exportar', empresa: id, para: p.id }));
       if (destino) {
         operacao(x, { tipo: 'exportar', empresa: id, para: destino.id });
