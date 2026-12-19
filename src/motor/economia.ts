@@ -9,7 +9,8 @@
  * dívida é feita de contratos com o banco (contratos.ts): o saque no cheque
  * especial e o pagamento com o que sobra vão para eles também.
  */
-import { parteQueCabe, parteQueCabeNaClasse, valorDosTitulos } from './campos.ts';
+import { sisicAtivo } from './mandato-sisic.ts';
+import { empresasDe, parteQueCabe, parteQueCabeNaClasse, valorDosTitulos } from './campos.ts';
 import { ATIVOS, LIQUIDEZ, PADRAO_PADRAO, PADROES, type Ativo, type Padrao } from './constantes.ts';
 import { acompanharCaixa, creditoNovo, jurosDoAno, limiteDeCredito, rotativos, saldoDe } from './contratos.ts';
 import { anotar } from './livro.ts';
@@ -214,7 +215,10 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
       fluxos.push({ campo: a, d: -perde, p: 'reavaliacao', r: 'inflacao' });
     }
   }
-  const renda = n['renda'] ?? 0;
+  // Em histórias de empreendedores, a renda fixa representava o salário
+  // do dono. Durante o mandato ele passa a sair apenas do caixa da empresa.
+  const dono = sisicAtivo(e) && pagadorDaRenda(e).p === 'mercado' && empresasDe(e).some(x => x.q['sustenta']);
+  const renda = dono ? 0 : (n['renda'] ?? 0);
   // Os juros de cada contrato (contratos.ts): o do momento no cheque especial e nos empréstimos em dia, o do acordo e a
   // mora no que atrasou. O banco recebe.
   const { juros, mora } = jurosDoAno(e, reg, (1 + (pais.jurosDaDivida ?? JUROS_DIVIDA)) / (1 + inflacao) - 1);

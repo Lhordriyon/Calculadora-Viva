@@ -20,6 +20,7 @@
  * do mercado (ou do país de fora que compra), os custos vão para o mercado, o imposto para o Tesouro e os dividendos
  * para quem joga (a parte dele) e para os outros sócios.
  */
+import { distribuicao, remunerar, sisicAtivo } from './mandato-sisic.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import { influenciaNegocios, influenciaPolitica } from './influencia.ts';
 import { RIVAL, CADEIA, DESEMPREGO_NATURAL } from './regras.ts';
@@ -311,7 +312,7 @@ export function anoDoNegocio(e: EstadoVida, c: Conteudo, emp: Entidade, fase: Mo
   const juros = centavos((n['divida'] ?? 0) * jurosDaEmpresa(e));
   // Lá fora, o imposto é o de lá (mundo.json › estrangeiros › imposto) e vai para o governo de lá.
   const imposto = centavos(Math.max(0, ebit - juros) * (pais ? (defDoPais(c, pais)?.imposto ?? impostoDaEmpresa(e)) : impostoDaEmpresa(e)));
-  const lucro = ebit - juros - imposto;
+  let lucro = ebit - juros - imposto;
 
   // O caixa: entra o que vendeu (de fora, do país que comprou), saem os custos e o imposto.
   const exportou = pais ? 0 : centavos(vendas * fracaoFora);
@@ -330,8 +331,15 @@ export function anoDoNegocio(e: EstadoVida, c: Conteudo, emp: Entidade, fase: Mo
     // do grupo recebe de caixa para caixa (a consolidação elimina), o resto vai para o mercado.
     const naMidia = pais ? { pago: 0, imposto: 0 } : campanhaNaMidia(e, c, reg, emp, campanha);
     impostoDaMidia = naMidia.imposto;
-    if (variavel + campanha - naMidia.pago > 0) somar(e, reg, id, 'caixa', -(variavel + campanha - naMidia.pago), 'insumos', mercadoDela);
-    if (fixo + pesquisa > 0) somar(e, reg, id, 'caixa', -(fixo + pesquisa), 'custos', mercadoDela);
+    if (sisicAtivo(e)) {
+      somar(e, reg, id, 'caixa', -variavel, 'materiais', mercadoDela);
+      somar(e, reg, id, 'caixa', -Math.max(0, campanha - naMidia.pago), 'anuncios', mercadoDela);
+      somar(e, reg, id, 'caixa', -fixo, 'estrutura', mercadoDela);
+      somar(e, reg, id, 'caixa', -pesquisa, 'pesquisa', mercadoDela);
+    } else {
+      if (variavel + campanha - naMidia.pago > 0) somar(e, reg, id, 'caixa', -(variavel + campanha - naMidia.pago), 'insumos', mercadoDela);
+      if (fixo + pesquisa > 0) somar(e, reg, id, 'caixa', -(fixo + pesquisa), 'custos', mercadoDela);
+    }
   }
   if (imposto > 0) somar(e, reg, id, 'caixa', -imposto, 'imposto', pais ?? 'tesouro');
   // O banco recebe o juro e a parcela (o dinheiro que volta para ele deixa de existir).
@@ -345,7 +353,9 @@ export function anoDoNegocio(e: EstadoVida, c: Conteudo, emp: Entidade, fase: Mo
   // Os dividendos saem do lucro, na proporção que os donos decidiram, e do que há no caixa; sobem pelos sócios
   // (quem joga, a holding, a pessoa dona, o mercado), cada um pela parte dele (societario.ts).
   // Sob a sanção de lá, o dividendo da filial fica retido no país (a remessa está bloqueada).
-  const dividendos = lucro > 0 && !deLa?.q['sancao'] ? centavos(Math.min(Math.max(0, n['caixa'] ?? 0), lucro * (n['retirada'] ?? 0))) : 0;
+  const custos = vendas + publicidade - lucro;
+  if (doGrupo) lucro = remunerar(e, reg, emp, lucro, custos);
+  const dividendos = lucro > 0 && !deLa?.q['sancao'] ? centavos(doGrupo ? distribuicao(e, emp, lucro, custos) : Math.min(Math.max(0, n['caixa'] ?? 0), lucro * (n['retirada'] ?? 0))) : 0;
   pagarDividendos(e, reg, emp, dividendos);
 
   // O ano que não fecha: vende capacidade (pela metade do que custou) até o caixa voltar a zero, e demite junto.

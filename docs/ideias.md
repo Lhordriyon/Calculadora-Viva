@@ -2039,3 +2039,7 @@ Da auditoria de 12/10 (`docs/auditoria-universo.md`). Cada um é corrigido num c
 | D-10 | A chave de assinatura do APK está no repositório | `android/app/build.gradle` | Alta (segurança) | decisão do dono |
 | D-11 | O APK sai sem testes e antes do CI terminar | `.github/workflows/android.yml` | Média | aberto |
 | D-12 | O save sem cópia nem exportação: JSON corrompido apaga a memória | `src/jogo/salvar.ts` | Média | corrigido (fatia 1.3) |
+
+## Conselho SISIC · 19/12/2026
+
+Delegar o grupo inteiro desde a primeira empresa. Sete perspectivas avaliam o caixa, os produtos, os fornecedores, a escala e a expansão internacional. Mostrar o pró-labore, a origem das entradas, as despesas e as razões dos investimentos. Preservar o modo manual e validar o jogo antes do APK.

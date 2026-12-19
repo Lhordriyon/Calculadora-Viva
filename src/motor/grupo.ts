@@ -13,6 +13,7 @@
  *
  * As regras de cada uma estão em `motivoParaNaoOperarGrupo`; o que muda o estado, em `operarGrupo`.
  */
+import { sisicAtivo } from './mandato-sisic.ts';
 import { donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { aEmpresa, fundar, liquidoDe, lugarLivre, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
@@ -118,12 +119,14 @@ export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: Operaca
       return op.valor > (de.n['caixa'] ?? 0) + 0.5 ? `o caixa ${aEmpresa(de, 'da')} não tem tanto` : null;
     }
     case 'dividendosDaControlada': {
+      if (sisicAtivo(e)) return 'a distribuição está delegada ao SISIC';
       const emp = viva(e, op.empresa);
       if (!emp || !doGrupo(e, emp) || donaDe(emp) === 'eu') return 'essa empresa não é controlada por outra do seu grupo';
       if (!(op.fracao >= 0 && op.fracao <= 1)) return 'escolha a parte do lucro';
       return Math.abs((emp.n['retirada'] ?? 0) - op.fracao) < 1e-9 ? 'já é assim' : null;
     }
     case 'dupla': {
+      if (sisicAtivo(e)) return 'retome o comando no SISIC antes de contratar outra gestão';
       const h = viva(e, op.holding);
       if (!h || !h.q['holding']) return 'a dupla do valor dirige uma holding';
       if (donaDe(h) !== 'eu') return 'a holding precisa ser sua';

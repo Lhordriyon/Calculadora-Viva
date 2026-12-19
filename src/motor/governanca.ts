@@ -12,13 +12,15 @@
  * Os executivos com nome (o presidente do conselho, o diretor financeiro, o de operações, o de marketing, o de
  * tecnologia) não existem como pessoas: só o gestor da empresa de perto (diretoria.ts) tem rosto. Limite declarado.
  */
+import { delegar, sisicAtivo } from './mandato-sisic.ts';
+import { anoDoSisic } from './sisic.ts';
 import type { Conteudo } from './conteudo.ts';
 import { deFora } from './concorrentes.ts';
 import { jogadasDoNegocio } from './diretoria.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada } from './livro.ts';
 import { ehOperacaoDeNegocio, entradaQueMudou, motivoParaNaoOperarNegocio, operarNegocio, type OperacaoNegocio } from './negocio.ts';
 import { aleatorio, criarRng, misturar, sortear } from './rng.ts';
-import { donaDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
+import { donaDe, empresasDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
 import type { Ativo, Parceiro } from './constantes.ts';
 import { analiseDoCade } from './demonstracoes.ts';
 import { aEmpresa, alvoDaAquisicao, custoDaAquisicao, motivoParaNaoOperarEmpresa, operarEmpresa, precoDaAquisicao, type OperacaoEmpresa } from './empresa.ts';
@@ -298,6 +300,7 @@ export function jogadasDoConselho(e: EstadoVida, c: Conteudo, emp: Entidade, niv
  */
 export function anoDosConselhos(e: EstadoVida, c: Conteudo, empresas: readonly Entidade[], mercado?: Partial<Record<Ativo, number>>): void {
   // A dupla do valor decide primeiro (valor.ts): as diretorias do grupo dela se reportam a ela.
+  if (sisicAtivo(e)) return anoDoSisic(e, c, empresas);
   anoDaDupla(e, c, mercado);
   for (const emp of empresas) {
     // A dupla pode ter vendido a empresa neste ano: ela saiu do grupo (deFora) e segue com a diretoria de lá.
@@ -338,13 +341,19 @@ export function anoDosConselhos(e: EstadoVida, c: Conteudo, empresas: readonly E
 
 // ---------------------------------------------------------------- a decisão de quem joga (folha do grupo, sem ficha)
 
-export type OperacaoGovernanca = { tipo: 'governanca'; empresa: string; autonomia: Autonomia; mandato: Mandato };
+export type OperacaoGovernanca = { tipo: 'sisic'; ativo: boolean } | { tipo: 'governanca'; empresa: string; autonomia: Autonomia; mandato: Mandato };
 
 export function ehOperacaoDeGovernanca(op: { tipo: string }): op is OperacaoGovernanca {
-  return op.tipo === 'governanca';
+  return op.tipo === 'governanca' || op.tipo === 'sisic';
 }
 
 export function motivoParaNaoOperarGovernanca(e: EstadoVida, op: OperacaoGovernanca): string | null {
+  if (op.tipo === 'sisic') {
+    if (typeof op.ativo !== 'boolean' || sisicAtivo(e) === op.ativo) return 'mandato inválido ou já aplicado';
+    if (op.ativo && !empresasDe(e).length) return 'abra a primeira empresa';
+    return null;
+  }
+  if (sisicAtivo(e)) return 'retome o comando no SISIC para mudar a autonomia individual';
   const emp = e.entidades[op.empresa];
   if (!emp || emp.tipo !== 'empresa' || emp.vivo === false || deFora(emp)) return 'a empresa não é do seu grupo';
   if (emp.q['holding']) return 'a holding não tem negócio para o conselho tocar';
@@ -354,6 +363,7 @@ export function motivoParaNaoOperarGovernanca(e: EstadoVida, op: OperacaoGoverna
 }
 
 export function operarGovernanca(e: EstadoVida, op: OperacaoGovernanca, reg: Mudanca[]): { texto: string; resumo: string } {
+  if (op.tipo === 'sisic') return delegar(e, reg, op.ativo);
   const emp = e.entidades[op.empresa]!;
   if (autonomiaDe(emp) !== op.autonomia) definirTexto(e, reg, emp.id, 'autonomia', op.autonomia);
   if (mandatoDe(emp) !== op.mandato) definirTexto(e, reg, emp.id, 'mandato', op.mandato);

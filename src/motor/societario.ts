@@ -14,6 +14,7 @@
  *
  * Os campos e as leituras ficam em campos.ts (donaDe, parteEfetiva, valorDasParticipacoes); aqui, o que muda o estado.
  */
+import { distribuicao, remunerar } from './mandato-sisic.ts';
 import { donaDe, empresaDoRegistro, parteEfetiva, refDaEmpresa, todasAsEmpresas } from './campos.ts';
 import { movimentar } from './economia.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
@@ -171,11 +172,11 @@ export function anoDaHolding(e: EstadoVida, reg: Mudanca[], emp: Entidade): void
   const recebido = dividendosRecebidos(reg, id);
   const custo = Math.min(Math.max(0, emp.n['caixa'] ?? 0), HOLDING.estrutura);
   if (custo >= 1) somar(e, reg, id, 'caixa', -custo, 'custos', 'mercado');
-  const lucro = recebido - custo;
+  const lucro = remunerar(e, reg, emp, recebido - custo, custo);
   definirNumero(e, reg, id, 'receita', recebido, 'negocio');
   definirNumero(e, reg, id, 'lucro', lucro, 'empresa');
   definirNumero(e, reg, id, 'impostos', 0, 'negocio');
-  if (lucro > 0) pagarDividendos(e, reg, emp, Math.min(Math.max(0, emp.n['caixa'] ?? 0), lucro * (emp.n['retirada'] ?? 0)));
+  if (lucro > 0) pagarDividendos(e, reg, emp, distribuicao(e, emp, lucro, custo));
   definirNumero(e, reg, id, 'valor', Math.max(0, emp.n['caixa'] ?? 0), 'empresa');
 }
 

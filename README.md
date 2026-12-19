@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-De%20quem%20%C3%A9%20a%20receita%3F-D9A321)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Conselho%20SISIC-D9A321)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1016-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -11,11 +11,17 @@
 
 ## 🌐 [Jogar no navegador](https://lhordriyon.github.io/Calculadora-Viva/)
 
-**Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é gerado de novo a cada atualização do jogo ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
+**Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado no fechamento de uma versão aprovada pelos testes ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
 
-## 🆕 De quem é a receita? · 14/12/2026
+## 🆕 Quem comanda o grupo? · 19/12/2026
+
+Abra **Dinheiro → Empresas**. Desde a primeira empresa, **Delegar tudo ao conselho** entrega a gestão do grupo ao SISIC. O conselho decide o pró-labore, os repasses, o desenvolvimento de produtos e a expansão. Você pode retomar o comando a qualquer momento. Se a dupla do valor estiver contratada, a delegação encerra o contrato dela.
+
+Avance um ano. Veja o que entrou e saiu, abra o orçamento de cada empresa e confira os votos dos sete conselheiros. Os perfis são simulações por regras. Prejuízos, sanções e a falta de caixa podem interromper a expansão.
+
+## De quem é a receita? · 14/12/2026
 
 Rosângela ensinou Benedito a fazer bolo de fubá. Dois anos depois, ele abriu uma banca na feira. Ela pôs o próprio nome na placa. Passaram mais três anos. Quando o bairro preparou um livro de receitas, Benedito apareceu com a prova na mão. “De novo?”
 

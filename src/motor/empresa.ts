@@ -32,6 +32,7 @@
  * na medida em que elas dependem dele. Delegar (conselho, carta branca, sair
  * de cena, a bolsa) é decisão do jogador, com o que ela custa e o que causa.
  */
+import { sisicAtivo } from './mandato-sisic.ts';
 import { anoDaHolding, garantirRegistro, profundidade } from './societario.ts';
 import { fecharUnidadesDe, garantirUnidades, mudarCapacidade, moverUnidade, operarUnidade, produtivasDe, unidadesDe } from './unidades.ts';
 import { anoDasConcorrentes, mexerNaConcorrente, principalDe } from './concorrentes.ts';
@@ -116,6 +117,7 @@ export function descontoDaDependencia(e: EstadoVida, id = PRINCIPAL): number {
 
 /** A mesa de quem manda: quanto as empresas, somadas, dependem dele (1 = uma empresa que depende inteira dele). */
 export function cargaDaMesa(e: EstadoVida): number {
+  if (sisicAtivo(e)) return 0;
   let carga = 0;
   for (const emp of empresasDe(e)) carga += (emp.n['dependencia'] ?? 0) / 100;
   return carga;
@@ -352,7 +354,10 @@ function trocar(e: EstadoVida, reg: Mudanca[], a: string, b: string): void {
 export function reorganizarGrupo(e: EstadoVida, reg: Mudanca[], preferida?: string): void {
   if (empresaDe(e)) return;
   const outras = empresasDe(e);
-  if (outras.length === 0) return;
+  if (outras.length === 0) {
+    if (sisicAtivo(e)) definirTexto(e, reg, 'eu', 'sisic', '');
+    return;
+  }
   // A holding não opera: o lugar da que quem joga toca vai para a maior das que produzem (a holding só se não houver outra).
   const operam = outras.filter((x) => !x.q['holding']);
   const candidatas = operam.length > 0 ? operam : outras;
@@ -561,7 +566,7 @@ export function alvoDaTracao(e: EstadoVida, c: Conteudo, emp: Entidade, carga = 
   const setor = c.setores.get(emp.t['setor'] ?? '');
   // Quanto mais a empresa depende de quem manda, mais o talento dele (ou a falta) pesa; a que anda sozinha tem o ritmo da equipe.
   // A mesa tem tamanho: com várias empresas dependendo dele, o talento se divide entre elas.
-  const dependencia = (n['dependencia'] ?? 0) / 100;
+  const dependencia = sisicAtivo(e) ? 0 : (n['dependencia'] ?? 0) / 100;
   const inteligencia = (e.entidades['eu']!.n['inteligencia'] ?? 50) - 50;
   const talento = (inteligencia * TALENTO_TRACAO * (TALENTO_MINIMO + (1 - TALENTO_MINIMO) * dependencia)) / Math.max(1, carga);
   const equipe = TRACAO_DA_EQUIPE * (1 - dependencia);
@@ -659,7 +664,7 @@ function pesoNoPib(e: EstadoVida, reg: Mudanca[]): void {
     // O valor que a filial lá fora adiciona é do PIB de lá.
     if (emp.q['holding'] || emp.n['capacidade'] === undefined || emp.t['pais']) continue;
     let insumos = 0;
-    for (const m of reg) if (m.c === `${emp.id}.caixa` && (m.r === 'insumos' || m.r === 'publicidade') && (m.d ?? 0) < 0) insumos -= m.d!;
+    for (const m of reg) if (m.c === `${emp.id}.caixa` && (m.r === 'insumos' || m.r === 'publicidade' || m.r === 'materiais' || m.r === 'anuncios') && (m.d ?? 0) < 0) insumos -= m.d!;
     va += Math.max(0, (emp.n['receita'] ?? 0) - insumos);
   }
   const peso = Math.round(Math.min(100, (100 * va) / pib) * 10_000) / 10_000;
@@ -774,6 +779,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     if (!(op.valor >= 1)) return 'escolha quanto pôr';
     if (op.valor > liquidoDe(e) + 0.5) return 'não há tanto dinheiro';
   }
+  if (op.tipo === 'retirada' && sisicAtivo(e)) return 'a distribuição está delegada ao SISIC';
   if (op.tipo === 'retirada' && Math.abs((emp.n['retirada'] ?? 0) - op.fracao) < 1e-9) return 'já é assim';
   if (op.tipo === 'adquirir') {
     if ((emp.n['valor'] ?? 0) < MINIMO_AQUISICAO) return `a empresa precisa valer ${formatarDinheiro(MINIMO_AQUISICAO)}`;

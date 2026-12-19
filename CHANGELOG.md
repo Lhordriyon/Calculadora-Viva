@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## SISIC · 19/12/2026
+
+- Dinheiro agora separa Pessoal, Empresas e Investir. A visão do grupo reúne caixa, vendas, resultado e pró-labore, com detalhes sob demanda.
+- Uma delegação vale para as empresas atuais e futuras. O SISIC compara projetos, vota, registra o motivo e coordena reservas, dividendos e aportes. As concorrentes reagem à pressão do grupo.
+- Na simulação, o pró-labore anual por controladora direta fica limitado a 8% da parcela do dono no lucro após impostos e a 15% do caixa livre. O valor sai do caixa e reduz o resultado. A gestão manual preserva as preferências individuais.
+- A automação Android aguarda a validação da versão final marcada com `[apk-final]` na main. O teste manual não troca o download.
+
 ## De quem é a receita? · S6 · 14/12/2026
 
 - Em Família, cada filho pode receber companhia, com programas próprios da idade. Dar espaço, confiscar o celular ou fazer graça aos catorze afeta a relação com aquele adolescente.

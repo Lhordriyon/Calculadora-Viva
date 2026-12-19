@@ -36,6 +36,7 @@ export interface DefCampo {
 }
 
 const PESSOA: Record<string, DefCampo> = {
+  sisic: { tipo: 'texto', sistema: 'poder' },
   saude: { tipo: 'num', sistema: 'corpo', limites: [0, 100] },
   felicidade: { tipo: 'num', sistema: 'humor', limites: [0, 100] },
   inteligencia: { tipo: 'num', sistema: 'mente', limites: [0, 100] },
@@ -435,6 +436,8 @@ const EMPRESA: Record<string, DefCampo> = {
   caixa: { tipo: 'num', sistema: 'dinheiro', reais: true },
   /** O que ela vendeu no último ano. */
   receita: { tipo: 'num', sistema: 'dinheiro', reais: true },
+  sisic_receita: { tipo: 'num', sistema: 'dinheiro', reais: true },
+  sisic_perdas: { tipo: 'num', sistema: 'dinheiro', limites: [0, Infinity] },
   /** O imposto que ela pagou no último ano (vai para o Tesouro e baixa a dívida do país). */
   impostos: { tipo: 'num', sistema: 'dinheiro', reais: true },
   /** O que o mercado quer comprar dela por ano, ao preço médio: anda com a tração, o ciclo, a qualidade e a marca. */

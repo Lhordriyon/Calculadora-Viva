@@ -21,6 +21,8 @@
  *
  * Fora dos setores do grupo, o mercado continua agregado (o save e a CPU por vida têm teto; limite declarado em I-159).
  */
+import { melhorPreco } from './sisic.ts';
+import { reserva, sisicAtivo } from './mandato-sisic.ts';
 import { donaDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { jeitoDoGestor, jogadasDoNegocio } from './diretoria.ts';
@@ -202,6 +204,18 @@ function decidirConcorrente(e: EstadoVida, c: Conteudo, emp: Entidade, reg: Muda
   const melhor = doGrupo.reduce((m, x) => Math.max(m, atratividade(x)), 0);
   const atras = melhor - atratividade(emp);
   const garra = doGrupo.reduce((g, x) => Math.max(g, garraDaRival(e, c, x)), 1);
+  // A rival responde à nova gestão. Com caixa curto ela protege o giro
+  // antes de tentar acompanhar as verbas de uma marca maior.
+  if (sisicAtivo(e)) {
+    const apertada = (emp.n['lucro'] ?? 0) < 0 || (emp.n['caixa'] ?? 0) < reserva(e, emp);
+    fazer({ tipo: 'preco', empresa: id, nivel: melhorPreco(e, c, emp) });
+    if (apertada) {
+      fazer({ tipo: 'verbas', empresa: id, marketing: 0, pd: 0.03 });
+      definirNumero(e, reg, id, 'retirada', 0);
+      return;
+    }
+    if (atras > 0.05) fazer({ tipo: 'verbas', empresa: id, marketing: 0.03, pd: 0.08 });
+  }
   const mkt = emp.n['marketing'] ?? 0;
   const pd = emp.n['pd'] ?? 0;
   if (atras > 0.15 && aleatorio(rng) < Math.min(0.9, 0.5 * garra) && (mkt < 0.08 || pd < 0.08)) fazer({ tipo: 'verbas', empresa: id, marketing: Math.min(0.08, mkt + 0.03), pd: Math.min(0.08, pd + 0.03) });

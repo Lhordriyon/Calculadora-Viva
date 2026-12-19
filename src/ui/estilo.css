@@ -2195,3 +2195,71 @@ button {
   padding-top: 10px;
   border-top: 1px solid var(--borda);
 }
+
+/* Finanças: navegação curta, um destaque e detalhes sob demanda. */
+.financas-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--superficie-2);
+  border-radius: 16px;
+}
+.financas-nav button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--texto-suave);
+}
+.financas-nav button[aria-pressed=true] {
+  color: var(--texto);
+  background: var(--superficie);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.09);
+}
+.sisic {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.sisic-capa {
+  background: radial-gradient(ellipse at 95% 0%, #174e52, transparent 70%), #102433;
+  border: 1px solid #29505a;
+  border-radius: 20px;
+  padding: 16px;
+  color: #fff;
+}
+.sisic-marca, .sisic-pagamento, .sisic-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 8px;
+  font-size: 14px;
+}
+.sisic-marca strong { letter-spacing: 0.15em; color: #ffda86; }
+.sisic-marca span, .sisic-capa small, .sisic-pagamento { color: #c5dce3; }
+.sisic-caixa { margin: 16px 0; }
+.sisic-caixa b { display: block; font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; }
+.sisic-indices { display: flex; flex-wrap: wrap; gap: 10px; }
+.sisic-indices > div { flex: 1 1 7em; }
+.sisic-capa small { display: block; font-size: 13px; margin-bottom: 2px; }
+.sisic-ganho { color: #83ebc2; }
+.sisic-perda { color: #ffaaa1; }
+.sisic-pagamento { margin-top: 14px; padding-top: 12px; border-top: 1px solid #3d5663; }
+.sisic-pagamento b { color: #fff; }
+.sisic-foco { margin: 0; font-size: 15px; }
+.sisic details { border-top: 1px solid var(--borda); }
+.sisic summary { cursor: pointer; font-size: 16px; font-weight: 650; padding: 12px 0; }
+.sisic summary::marker { color: var(--turquesa); }
+.sisic-linha { padding-block: 5px; }
+.sisic-plano { margin-top: 10px; background: var(--superficie); padding: 12px; border-radius: 12px; }
+.sisic-fala { border-left: 3px solid var(--turquesa); padding-left: 12px; font-size: 15px; margin: 0 0 14px; }
+.sisic details .nota { margin-block: 6px; }
+.dinheiro-folha .grupo { min-inline-size: 0; grid-template-columns: minmax(0, 1fr); }

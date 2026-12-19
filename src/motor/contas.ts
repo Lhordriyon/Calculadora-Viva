@@ -258,6 +258,8 @@ const NOMES: Record<string, string> = {
   corretagem: 'Corretagem',
   quitacao: 'Quitação do financiamento',
   empresa: 'Retirada da empresa',
+  pro_labore: 'Pró-labore',
+  dividendos: 'Dividendos',
 };
 
 /** O nome de uma contraparte para a folha: a conta de fora, ou o nome da entidade. */

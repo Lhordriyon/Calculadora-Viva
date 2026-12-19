@@ -57,7 +57,7 @@ function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, ant
         ) : (
           verbo && <span class="etiqueta">{verbo}</span>
         )}
-        <p>{h.texto}</p>
+        <p>{h.ref === 'sisic:ano' ? h.resumo + '. Veja a ata em Dinheiro → Empresas.' : h.texto}</p>
         {h.escolha && <p class="escolhida">→ {h.escolha.texto}</p>}
         {h.resultado && <p class="resultado">{h.resultado}</p>}
         {capitulo && (

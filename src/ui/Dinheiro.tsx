@@ -1,9 +1,11 @@
+import { Sisic } from './Sisic.tsx';
+import { sisicAtivo } from '../motor/mandato-sisic.ts';
 import { ESTRATOS, lugarNoPais } from '../motor/lugar.ts';
 import { useEffect, useState } from 'preact/hooks';
 import { atratividade, forcaDaConcorrente, jurosDaEmpresa, limiteDeCredito as limiteDoBanco, custoDoLobby, fatiaDoMercado, ofertaDe, precoDoSetor, previsaoDoSetor, textoDaConcorrencia, textoDoSetor, textoDosCustos } from '../motor/negocio.ts';
 import { Folha } from './Folha.tsx';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
-import { bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
+import { bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
 import { ATIVOS, PADROES, PERFIS, RETIRADAS, type Ativo, type Padrao, type Perfil } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -239,12 +241,12 @@ function CartaoDaEmpresa({
   const parte = n['participacao'] ?? 1;
   const subs = n['subsidiarias'] ?? 0;
   const naBolsa = Boolean(emp.q['na_bolsa']);
-  const linha = `${capitalizar(ramoNome)} · ${formatarDinheiro(n['valor'] ?? 0)} · ${Math.round(parte * 100)}% seu${subs > 0 ? ` · ${subsidiariasTexto(subs)}` : ''}${naBolsa ? ' · na bolsa' : ''}`;
+  const linha = `${emp.q['holding'] ? 'Holding' : capitalizar(ramoNome)} · ${formatarDinheiro(n['valor'] ?? 0)} · ${Math.round(parteEfetiva(vida, emp) * 100)}% seu${subs > 0 ? ` · ${subsidiariasTexto(subs)}` : ''}${naBolsa ? ' · na bolsa' : ''}`;
   const cabeca = (
     <button type="button" class="vaga" aria-expanded={aberta} onClick={aoAlternar}>
       <b>
         {emp.nome}
-        {principal && grupo.length > 1 ? ' · você cuida desta' : ''}
+        {principal && grupo.length > 1 && !sisicAtivo(vida) ? ' · você cuida desta' : ''}
       </b>
       <small>{linha}</small>
     </button>
@@ -403,6 +405,7 @@ function CartaoDaEmpresa({
       )}
       <NegocioDaEmpresa vida={vida} conteudo={conteudo} emp={emp} aoOperar={aoOperar} />
       <CamadasDaEmpresa vida={vida} conteudo={conteudo} emp={emp} aoOperar={aoOperar} />
+      {!sisicAtivo(vida) && <>
       <p class="nota">
         <b>Dividendos.</b> Quanto do lucro do ano vai para os donos; o resto fica no caixa e paga as obras.
       </p>
@@ -424,6 +427,7 @@ function CartaoDaEmpresa({
           ? `Com o lucro do último ano, cairiam na sua conta uns ${formatarDinheiro(Math.max(0, lucro) * (n['retirada'] ?? 0) * parte)}; o caixa cresce menos.`
           : 'Todo o lucro fica no caixa da empresa, para as obras e para a crise.'}
       </p>
+      </>}
       <Quanto fracao={fracao} aoMudar={setFracao} rotulo="Quanto pôr" />
       <button class="botao" type="button" disabled={motivoAporte !== null} onClick={() => aoOperar(aporte)}>
         Pôr {formatarDinheiro(valor)} na empresa
@@ -543,7 +547,7 @@ function CartaoDaEmpresa({
 
 /** As empresas de quem joga: abrir a primeira, ou a árvore do grupo (cada empresa com as subsidiárias dela) e abrir mais uma. */
 function Grupo({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
-  const [aberta, setAberta] = useState<string | null>(PRINCIPAL);
+  const [aberta, setAberta] = useState<string | null>(null);
   const [abrindo, setAbrindo] = useState(false);
   const empresas = empresasDe(vida);
   // Abriu (ou vendeu, ou fundiu): o formulário de abrir fecha.
@@ -562,6 +566,7 @@ function Grupo({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   return (
     <fieldset class="grupo">
       <legend>{empresas.length > 1 ? `Grupo ${sobrenome}` : 'Empresa'}</legend>
+      <Sisic vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
       {empresas.length > 1 && (
         <p class="nota">
           {empresas.length} empresas · sua parte {formatarDinheiro(parteNasEmpresas(vida))}
@@ -1215,6 +1220,9 @@ function SeuLugar({ vida, conteudo }: { vida: EstadoVida; conteudo: Conteudo }) 
 }
 
 export function Dinheiro({ vida, conteudo, aoOperar, aoFechar }: Props) {
+  const temEmpresa = empresasDe(vida).length > 0;
+  const areas = vida.idade >= 18 || temEmpresa ? ['Pessoal', 'Empresas', 'Investir'] : ['Pessoal', 'Investir'];
+  const [aba, setAba] = useState(temEmpresa ? 'Empresas' : 'Pessoal');
 
   const eu = vida.entidades['eu']!;
   const conta = Math.max(0, eu.n['dinheiro'] ?? 0);
@@ -1222,22 +1230,30 @@ export function Dinheiro({ vida, conteudo, aoOperar, aoFechar }: Props) {
 
   return (
     <Folha id="titulo-dinheiro" titulo="Dinheiro" classe="dinheiro-folha" aoFechar={aoFechar}>
-        <p class="meta">
-          Patrimônio <b>{formatarDinheiro(patrimonioTotal(vida))}</b> · na conta {formatarDinheiro(conta)}
+      <nav class="financas-nav" aria-label="Áreas financeiras">
+        {areas.map(area => <button key={area} type="button" aria-pressed={aba === area} onClick={() => setAba(area)}>{area}</button>)}
+      </nav>
+      {aba === 'Pessoal' && <>
+        <p class="meta">Patrimônio <b>{formatarDinheiro(patrimonioTotal(vida))}</b> · na conta {formatarDinheiro(conta)}
           {divida >= 1 ? ` · dívida ${formatarDinheiro(divida)}` : ''}
           {eu.q['nome_sujo'] ? ' · nome sujo' : ''}
         </p>
         <SeuLugar vida={vida} conteudo={conteudo} />
         <Extrato vida={vida} />
         <Dividas vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+        <PadraoDeVida vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         <EntrePessoas vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         {vida.idade >= 18 && <BrincarDeDeus vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
-        {vida.idade >= 18 && <Grupo vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
+      </>}
+      {aba === 'Empresas' && <>
+        <Grupo vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         {vida.idade >= 18 && <OsMaisRicos vida={vida} conteudo={conteudo} />}
-        {vida.idade >= 18 && <Bens vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
+      </>}
+      {aba === 'Investir' && <>
         <Investimentos vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         {(vida.idade >= 18 || titulosDe(vida).length > 0) && <Tesouro vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
-        <PadraoDeVida vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+        {vida.idade >= 18 && <Bens vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
+      </>}
         <div class="acoes">
           <button class="botao secundario" type="button" onClick={aoFechar}>
             Voltar

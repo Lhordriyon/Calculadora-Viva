@@ -71,7 +71,7 @@ export function demonstracaoDe(e: EstadoVida, emp: Entidade, entrada = entradaDo
   // e da verba de marketing (uma estimativa declarada).
   const insumos = deFora(emp)
     ? receita * (1 - economiaDo(c?.setores.get(emp.t['setor'] ?? '')).margem + (emp.n['marketing'] ?? 0))
-    : noCaixa(entrada, id, 'insumos', -1) + noCaixa(entrada, id, 'publicidade', -1);
+    : noCaixa(entrada, id, 'insumos', -1) + noCaixa(entrada, id, 'materiais', -1) + noCaixa(entrada, id, 'anuncios', -1) + noCaixa(entrada, id, 'publicidade', -1);
   return {
     id,
     nome: emp.nome,
@@ -127,7 +127,7 @@ export function consolidada(e: EstadoVida, entrada = entradaDoAno(e)): Consolida
   let dividendosInternos = 0;
   for (const x of grupo) {
     receitaInterna += noCaixa(entrada, x.id, 'publicidade', 1, interno);
-    dividendosInternos += noCaixa(entrada, x.id, 'dividendos', 1, interno);
+    if (x.q['holding']) dividendosInternos += noCaixa(entrada, x.id, 'dividendos', 1, interno);
   }
   const somaDaReceita = individuais.reduce((s, d) => s + d.receita, 0);
   const somaDoLucro = individuais.reduce((s, d) => s + d.lucro, 0);
@@ -234,4 +234,36 @@ export function analiseDoCade(e: EstadoVida, c: Conteudo, setor: string, alvo: s
   const aumento = depois - antes;
   const decisao: DecisaoDoCade = depois < 1500 || aumento < 100 ? 'livre' : depois >= 5000 && aumento >= 200 ? 'barrada' : depois >= 2500 && aumento >= 200 ? 'condicao' : 'aprovada';
   return { antes, depois, decisao };
+}
+
+const rubricas: Record<string, string> = {
+  materiais: 'Insumos e frete', anuncios: 'Marketing externo', pesquisa: 'Pesquisa e desenvolvimento', estrutura: 'Equipe e estrutura',
+  vendas: 'Vendas', exportacao: 'Exportações', publicidade: 'Publicidade', insumos: 'Insumos e anúncios',
+  custos: 'Estrutura, equipe e pesquisa', imposto: 'Impostos', juros: 'Juros', amortizacao: 'Pagamento de dívida',
+  dividendos: 'Dividendos', pro_labore: 'Pró-labore', credito: 'Crédito bancário', obra: 'Obras',
+  lancamento: 'Lançamentos', capital: 'Capital de empresas', aporte: 'Aportes', aquisicao: 'Aquisições',
+  venda_de_ativos: 'Venda de ativos', inflacao: 'Efeito da inflação', exportar: 'Entrada no exterior',
+};
+
+// Fluxos registrados no fechamento, incluindo ordens das diretorias que ficam
+// fora da entrada "ano". Excluir as duas pontas de pagamentos internos.
+export function fluxoDoGrupo(e: EstadoVida) {
+  const ano = entradaDoAno(e);
+  const ids = new Set(doGrupo(e).map(x => x.id));
+  const linhas = new Map<string, number>();
+  let pago = 0;
+  for (const h of e.historico) {
+    if (!ano || h.ano !== ano.ano || (h !== ano && !['sisic:ano', 'conselho:decidiu', 'valor:decidiu'].includes(h.ref ?? ''))) continue;
+    for (const m of h.mudancas ?? []) {
+      if (!m.d || m.r === 'papel' || !m.c.endsWith('.caixa') || !ids.has(m.c.slice(0, -6)) || ids.has(m.p ?? '')) continue;
+      if (m.r === 'pro_labore' && m.p === 'eu') pago -= m.d;
+      const titulo = rubricas[m.r ?? ''] ?? (m.d > 0 ? 'Outras entradas' : 'Outras saídas');
+      const k = (m.d > 0 ? '+ ' : '− ') + titulo;
+      linhas.set(k, (linhas.get(k) ?? 0) + m.d);
+    }
+  }
+  const itens = [...linhas].sort((a, b) => b[1] - a[1]);
+  const entradas = itens.reduce((s, [, v]) => s + Math.max(0, v), 0);
+  const saidas = itens.reduce((s, [, v]) => s - Math.min(0, v), 0);
+  return { ano: ano?.ano, linhas: itens, pago, entradas, saidas, saldo: entradas - saidas };
 }

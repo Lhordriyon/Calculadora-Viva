@@ -1,3 +1,4 @@
+import { sisicAtivo } from '../motor/mandato-sisic.ts';
 /**
  * O grupo em camadas (missão Capitalismo vivo, I-165): dentro da folha Dinheiro, o que antes era uma lista de empresas
  * ganha a estrutura (a holding, quem é dona de quem e com quanto, a demonstração consolidada e o peso no PIB) e, em cada
@@ -284,7 +285,7 @@ function EstruturaDecisoes({ vida, conteudo, aoOperar, temSubsidiaria }: Base & 
               </>
             )}
             <MoverCaixa {...base} de={h} />
-            <DuplaDoValor {...base} h={h} />
+            {!sisicAtivo(vida) && <DuplaDoValor {...base} h={h} />}
           </div>
         ))
       )}
@@ -296,9 +297,9 @@ function EstruturaDecisoes({ vida, conteudo, aoOperar, temSubsidiaria }: Base & 
               <p class="nota">
                 <b>{x.nome}.</b> {donaEmPalavras(vida, x)}.
               </p>
-              <Acao {...base} op={{ tipo: 'dividendosDaControlada', empresa: x.id, fracao: (x.n['retirada'] ?? 0) > 0 ? 0 : 0.6 }} explica={(x.n['retirada'] ?? 0) > 0 ? 'Todo o lucro fica nela, para crescer; nada sobe para a controladora.' : 'Todo ano, 60% do lucro dela sobe para a controladora; o resto fica nela para crescer.'}>
+              {!sisicAtivo(vida) && <Acao {...base} op={{ tipo: 'dividendosDaControlada', empresa: x.id, fracao: (x.n['retirada'] ?? 0) > 0 ? 0 : 0.6 }} explica={(x.n['retirada'] ?? 0) > 0 ? 'Todo o lucro fica nela, para crescer; nada sobe para a controladora.' : 'Todo ano, 60% do lucro dela sobe para a controladora; o resto fica nela para crescer.'}>
                 {(x.n['retirada'] ?? 0) > 0 ? 'Reinvestir o lucro dela' : 'Mandar 60% do lucro dela para cima'}
-              </Acao>
+              </Acao>}
               <MoverCaixa {...base} de={x} />
               <Acao {...base} op={{ tipo: 'venderParticipacao', empresa: x.id, fracao: 0.25 }} explica="Investidores compram um quarto da parte da controladora pelo preço do dia: o dinheiro entra no caixa da controladora, e o grupo passa a mandar menos nela.">
                 Vender um quarto da parte da controladora
@@ -521,6 +522,7 @@ function ProdutoEMidia({ vida, conteudo, aoOperar, emp }: Base & { emp: Entidade
 }
 
 function Governanca({ vida, conteudo, aoOperar, emp }: Base & { emp: Entidade }) {
+  if (sisicAtivo(vida)) return <p class="nota">O SISIC coordena esta diretoria. Retome o comando para editar o mandato.</p>;
   const atual = autonomiaDe(emp);
   const mandato = mandatoDe(emp);
   const ceo = ceoDe(vida, conteudo, emp);

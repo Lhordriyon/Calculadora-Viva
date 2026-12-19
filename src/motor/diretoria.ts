@@ -6,6 +6,7 @@
  * familia.ts › gestorNoAno), e quem joga segue ou recusa (o efeito `proposta`); no ano seguinte, os números dizem quem
  * tinha razão (familia.ts › conferirGestor).
  */
+import { sisicAtivo } from './mandato-sisic.ts';
 import { motivoParaNaoOperar, type Operacao } from './carteira.ts';
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -99,7 +100,7 @@ export function propostaDoGestor(e: EstadoVida, c: Conteudo): Operacao | null {
   const emp = empresaDe(e);
   if (!g || g.vivo === false || !emp || emp.n['capacidade'] === undefined) return null;
   // Com o conselho tocando o dia a dia (governanca.ts), o gestor não propõe: quem decide é o mandato.
-  if (emp.t['autonomia'] === 'delegada' || emp.t['autonomia'] === 'autonoma') return null;
+  if (sisicAtivo(e) || emp.t['autonomia'] === 'delegada' || emp.t['autonomia'] === 'autonoma') return null;
   return jogadasDoNegocio(jeitoDoGestor(g), e, c, emp, sorteioDaProposta(e), (op) => motivoParaNaoOperar(e, c, op) === null)[0] ?? null;
 }
 
