@@ -17,6 +17,7 @@ import { mercadoDoAno } from './carteira.ts';
 import { anoDoPais, bolsoDoPais, escolaPublica, fatorDaSaudePublica, paisInicial, riscoDeViolencia, type Momento } from './pais.ts';
 import { economiaDoAno, padraoDe, type Ano as AnoEconomico } from './economia.ts';
 import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
+import { anoDosHorizontes } from './horizontes.ts';
 import { regraDaEmpresa } from './empresa.ts';
 import { confortoDosBens, regraDosBens } from './bens.ts';
 import { regraDasDividas } from './dividas.ts';
@@ -229,7 +230,10 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     x.economia = economiaDoAno(x.e, x.reg, bolsoDoPais(x.e, x.c), x.mercado);
     x.inflacao = x.economia.comida >= LIMITE_CHIP_INFLACAO ? x.economia.comida : undefined;
   },
-  empresa: (x) => regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado),
+  empresa: (x) => {
+    regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado);
+    anoDosHorizontes(x.e, x.c, x.reg);
+  },
   bens: (x) => regraDosBens(x.e, x.c, x.reg),
   // Os títulos do Tesouro: o cupom do ano cai na conta e o que venceu volta (tesouro.ts).
   tesouro: (x) => regraDoTesouro(x.e, x.reg),

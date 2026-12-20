@@ -1,0 +1,240 @@
+import { describe, expect, it } from 'vitest';
+import { carregarConteudo } from '../scripts/disco.ts';
+import { lerSave, escreverSave, saveVazio } from '../src/jogo/salvar.ts';
+import { empresasDe } from '../src/motor/campos.ts';
+import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
+import { conferirContas } from '../src/motor/contas.ts';
+import { fluxoDoGrupo } from '../src/motor/demonstracoes.ts';
+import { futuro, kardashev, WATTS_TERRA } from '../src/motor/eras.ts';
+import { ENSAIOS, RAMO_IDS } from '../src/motor/fronteiras.ts';
+import { continuarComoHerdeiro } from '../src/motor/herdeiro.ts';
+import { anoDosHorizontes, type EscolhaH } from '../src/motor/horizontes.ts';
+import { conferirEstado } from '../src/motor/invariantes.ts';
+import { candidatas, descobriu, eu, pais, passos, prontas, sorte, unidade } from '../src/motor/laboratorio.ts';
+import { lancar, novaEntrada } from '../src/motor/livro.ts';
+import { dinheiroDoMundo } from '../src/motor/moeda.ts';
+import { morrer } from '../src/motor/morte.ts';
+import { foraDa, gravarEtapas } from './gravador.ts';
+import { ETAPAS_DO_ANO } from '../src/motor/manifesto.ts';
+import { adesao, apoioLocal, anuidade, concierge, participacao, plano } from '../src/motor/rede.ts';
+import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
+import { avancarAno, nascer } from '../src/motor/vida.ts';
+
+const c = carregarConteudo();
+function inicio(semente = 1) {
+  const e = nascer(c, { semente, ano: 2026 });
+  e.ano += 27;
+  e.idade = 27;
+  eu(e).n['dinheiro'] = 2_000_000;
+  e.entidades['mercado']!.n['dinheiro']! -= dinheiroDoMundo(e);
+  operar(e, c, { tipo: 'abrir', setor: 'tecnologia', valor: 1_000_000 });
+  return e;
+}
+const h = (e: EstadoVida, op: EscolhaH) => operar(e, c, { tipo: 'horizonte', ...op });
+const trava = (e: EstadoVida, op: EscolhaH) => motivoParaNaoOperar(e, c, { tipo: 'horizonte', ...op });
+function rodada(e: EstadoVida) {
+  e.ano++;
+  e.idade++;
+  const antes = e.historico.length;
+  const reg: Mudanca[] = [];
+  const ano = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'ano', texto: '' });
+  anoDosHorizontes(e, c, reg);
+  lancar(e, ano, reg);
+  for (const x of e.historico.slice(antes)) expect(conferirContas(e, x)).toEqual([]);
+  expect(conferirEstado(e, c)).toEqual([]);
+}
+function pesquisar(e: EstadoVida, id: string) {
+  h(e, { acao: 'estudar', id });
+  for (let i = 0; i < 12 && !descobriu(e, id); i++) rodada(e);
+  expect(descobriu(e, id)).toBeTruthy();
+}
+function recarregar(e: EstadoVida) {
+  const salvo = escreverSave({ ...saveVazio(), vida: e });
+  return lerSave(salvo, c).vida!;
+}
+
+describe('Horizontes', () => {
+  it('o ano normal avança o ensaio e não há efeito sem adesão', () => {
+    const e = inicio();
+    const b = structuredClone(e);
+    h(e, { acao: 'estudar', id: 'tempo' });
+    avancarAno(e, c);
+    avancarAno(b, c);
+    expect(pais(e).n['investido_h']).toBeGreaterThan(0);
+    expect(pais(b).n['investido_h']).toBeUndefined();
+    expect(conferirEstado(e, c)).toEqual([]);
+    for (const x of e.historico) expect(conferirContas(e, x)).toEqual([]);
+  });
+  it('rejeita salto de etapa, preserva medições, reproduz o save e fecha os dois lados de uma assinatura', () => {
+    const e = inicio();
+    expect(trava(e, { acao: 'estudar', id: 'orbita' })).toBeTruthy();
+    expect(trava(e, { acao: 'era', opcao: 0 })).toBeTruthy();
+    expect(trava(e, { acao: 'abrir', ramo: 'vida', mae: 'empresa' })).toBeTruthy();
+    h(e, { acao: 'estudar', id: 'tempo' });
+    for (let i = 0; i < 10 && !passos(e, 'tempo'); i++) rodada(e);
+    h(e, { acao: 'estudar', id: '' });
+    rodada(e);
+    expect(passos(e, 'tempo')).toBe(1);
+    pesquisar(e, 'tempo');
+    h(e, { acao: 'abrir', ramo: 'vida', mae: 'empresa' });
+    expect(empresasDe(e)).toHaveLength(2);
+    expect(unidade(e, 'vida')!.t['dona']).toBeTruthy();
+    h(e, { acao: 'plano', ramo: 'vida', nivel: 3 });
+    h(e, { acao: 'rotina', estilo: 'aprender' });
+    expect(trava(e, { acao: 'passeio', junto: false })).toBeTruthy();
+    const saldo = eu(e).n['dinheiro']!;
+    const mensalidade = anuidade(e);
+    expect(concierge(e).idade).toBeGreaterThanOrEqual(24);
+    const lida = recarregar(e);
+    rodada(lida);
+    rodada(e);
+    expect(eu(e).n['dinheiro']).toBe(saldo - mensalidade);
+    expect(eu(e).n).toEqual(eu(lida).n);
+    h(e, { acao: 'passeio', junto: false });
+    expect(trava(e, { acao: 'passeio', junto: false })).toBeTruthy();
+    expect(fluxoDoGrupo(e).linhas).toContainEqual(['+ Serviços ao dono', mensalidade]);
+    h(e, { acao: 'plano', ramo: 'vida', nivel: 0 });
+    rodada(e);
+    expect(eu(e).n['dinheiro']).toBe(saldo - mensalidade);
+    expect(anuidade(e)).toBe(0);
+  });
+  it('não cria crédito para pagar a assinatura nem gasta a reserva ao pesquisar', () => {
+    const e = inicio();
+    pesquisar(e, 'tempo');
+    h(e, { acao: 'abrir', ramo: 'vida', mae: 'empresa' });
+    h(e, { acao: 'plano', ramo: 'vida', nivel: 2 });
+    h(e, { acao: 'estudar', id: 'iris' });
+    eu(e).n['dinheiro'] = 0;
+    for (const x of empresasDe(e)) x.n['receita'] = 1e8;
+    e.entidades['mercado']!.n['dinheiro']! -= dinheiroDoMundo(e);
+    rodada(e);
+    expect(plano(e, 'vida')).toBe(0);
+    expect(eu(e).n['divida'] ?? 0).toBe(0);
+    expect(passos(e, 'iris')).toBe(0);
+  });
+  it('respeita o teto, a revogação do SISIC e as cadeiras técnicas', () => {
+    const e = inicio();
+    expect(trava(e, { acao: 'mandato', teto: 2000 })).toBeTruthy();
+    operar(e, c, { tipo: 'sisic', ativo: true });
+    h(e, { acao: 'mandato', teto: 2000 });
+    const risco = candidatas(e)[0]!.risco;
+    h(e, { acao: 'cadeira', pasta: 'pesquisa' });
+    expect(candidatas(e)[0]!.risco).toBeLessThan(risco);
+    rodada(e);
+    const pago = pais(e).n['investido_h']!;
+    expect(pago).toBeGreaterThan(0);
+    expect(pago).toBeLessThanOrEqual(2000);
+    operar(e, c, { tipo: 'sisic', ativo: false });
+    rodada(e);
+    expect(pais(e).n['investido_h']).toBe(pago);
+  });
+  it('leva o consórcio da primeira pesquisa até o pós-entropia sem envelhecer quem joga', () => {
+    const e = inicio(23);
+    operar(e, c, { tipo: 'sisic', ativo: true });
+    h(e, { acao: 'mandato', teto: 12000 });
+    for (const pasta of ['pesquisa', 'auditoria', 'cuidado'] as const) h(e, { acao: 'cadeira', pasta });
+    for (let i = 0; i < 65 && prontas(e).length < ENSAIOS.length; i++) rodada(e);
+    expect(prontas(e)).toHaveLength(ENSAIOS.length);
+    for (const ramo of RAMO_IDS) {
+      h(e, { acao: 'abrir', ramo, mae: 'empresa' });
+      h(e, { acao: 'plano', ramo, nivel: 1 });
+    }
+    for (const local of ['pais', 'federacao'] as const) {
+      for (let i = 0; i < 6 && !adesao(e, local); i++) {
+        h(e, { acao: 'consulta', local });
+        rodada(e);
+      }
+      expect(adesao(e, local)).toBeGreaterThan(0);
+    }
+    for (let i = 0; i < 8 && !participacao(e); i++) {
+      if (adesao(e, 'pais') >= 25) h(e, { acao: 'consulta', local: 'carta' });
+      rodada(e);
+    }
+    expect(participacao(e)).toBeGreaterThan(0);
+    expect(kardashev(WATTS_TERRA)).toBeCloseTo(0.727, 3);
+    expect(kardashev(1e26)).toBe(2);
+    const dado = futuro(e).dados;
+    h(e, { acao: 'legado', id: 'ciclo', via: 1 });
+    expect(futuro(e).dados).toBe(dado + 3);
+    const presente = [e.ano, e.idade, dinheiroDoMundo(e), pais(e).n['pib']];
+    for (let i = 0; i < 25; i++) {
+      const opcao = (i % 2) as 0 | 1;
+      h(e, { acao: 'era', opcao: trava(e, { acao: 'era', opcao }) ? 2 : opcao });
+    }
+    expect(futuro(e).ciclo).toBeGreaterThan(8);
+    expect(futuro(recarregar(e))).toEqual(futuro(e));
+    expect([e.ano, e.idade, dinheiroDoMundo(e), pais(e).n['pib']]).toEqual(presente);
+    e.entidades['federacao']!.q['sancao'] = { v: 1, ano: e.ano, idade: e.idade, causa: null };
+    rodada(e);
+    expect(adesao(e, 'federacao')).toBe(0);
+  });
+  it('a adoção deixa uma pessoa com história e o legado científico passa sem o consentimento do dono', () => {
+    const e = inicio();
+    pesquisar(e, 'tempo');
+    expect(trava(e, { acao: 'familia', via: 'casal', anos: 1 })).toBeTruthy();
+    expect(trava(e, { acao: 'familia', via: 'assistida', anos: 2 })).toBeTruthy();
+    h(e, { acao: 'familia', via: 'adocao', anos: 2 });
+    h(e, { acao: 'familia', via: '', anos: 0 });
+    rodada(e);
+    expect(e.entidades['filho']).toBeUndefined();
+    for (let i = 0; i < 8 && !e.entidades['filho']; i++) {
+      h(e, { acao: 'familia', via: 'adocao', anos: 2 });
+      rodada(e);
+      rodada(e);
+    }
+    expect(eu(e).n['filhos']).toBe(1);
+    expect(e.agenda.some(x => x.evento === 'filho_formatura' && x.ator === 'filho')).toBe(true);
+    h(e, { acao: 'rosto' });
+    morrer(e, c);
+    const proxima = continuarComoHerdeiro(e, c);
+    expect(descobriu(proxima, 'tempo')).toBe(true);
+    expect(eu(proxima).t['rosto_h']).not.toBe('sim');
+    expect(eu(proxima).t['via_h']).toBeFalsy();
+  });
+  it('decidir o destino de Íris muda a adesão projetada e preserva a causa', () => {
+    const e = inicio();
+    expect(trava(e, { acao: 'legado', id: 'iris', via: 0 })).toBeTruthy();
+    pesquisar(e, 'iris');
+    const apoio = apoioLocal(e, 'pais');
+    const decisao = h(e, { acao: 'legado', id: 'iris', via: 0 });
+    expect(apoioLocal(e, 'pais')).toBe(apoio + 6);
+    expect(decisao.causas).toContain(e.historico.find(x => x.ref === 'descoberta:iris')!.id);
+    expect(trava(recarregar(e), { acao: 'legado', id: 'iris', via: 1 })).toBeTruthy();
+  });
+  it('o conselho abre uma linha por ano sem inscrever o dono nem aceitar convênios', () => {
+    const e = inicio();
+    pesquisar(e, 'tempo');
+    pesquisar(e, 'iris');
+    operar(e, c, { tipo: 'sisic', ativo: true });
+    h(e, { acao: 'incubar', permitir: true });
+    rodada(e);
+    expect(unidade(e, 'vida')).toBeTruthy();
+    expect(unidade(e, 'fabrica')).toBeFalsy();
+    rodada(e);
+    expect(unidade(e, 'fabrica')!.id).toBe('empresa');
+    expect(anuidade(e)).toBe(0);
+    expect(adesao(e, 'pais')).toBe(0);
+  });
+  it('as três novas cadeiras votam no fechamento e a chegada de um filho respeita o manifesto', () => {
+    const e = inicio(17);
+    operar(e, c, { tipo: 'sisic', ativo: true });
+    for (const pasta of ['pesquisa', 'auditoria', 'cuidado'] as const) h(e, { acao: 'cadeira', pasta });
+    h(e, { acao: 'familia', via: 'adocao', anos: 2 });
+    rodada(e);
+    const gravado = gravarEtapas(() => avancarAno(e, c)).get('empresa')!;
+    const declarados = ETAPAS_DO_ANO.find(x => x.id === 'empresa')!.escreve;
+    expect(foraDa(declarados, new Set([...gravado.escreve, ...gravado.livro]))).toEqual([]);
+    expect(e.historico.find(x => x.ref === 'sisic:ano')?.texto).toContain('de 10');
+    expect(e.entidades['filho']).toBeTruthy();
+    expect(conferirEstado(e, c)).toEqual([]);
+  });
+  it('uma falha é paga e registrada, sem dar a descoberta de graça', () => {
+    const e = inicio(2);
+    h(e, { acao: 'estudar', id: 'tempo' });
+    while (sorte({ ...e, ano: e.ano + 1 }, 500) >= 12) { e.ano++; e.idade++; }
+    rodada(e);
+    expect(passos(e, 'tempo')).toBe(0);
+    expect(pais(e).n['falhas_h']).toBe(1);
+    expect(fluxoDoGrupo(e).saidas).toBeGreaterThan(0);
+  });
+});

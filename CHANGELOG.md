@@ -4,6 +4,16 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Horizontes · 20/12/2026
+
+- Treze projetos de pesquisa conectam vida pessoal, IA, robótica, água, biodiversidade, atendimento público, energia e órbita. Os avanços ficam no país. As escolhas de quatro projetos deixam efeitos na geração seguinte.
+- O grupo pode operar quatro novos tipos de serviço. Há três planos de concierge, convites com resposta dos personagens e planejamento familiar com prazo e possibilidade de cancelamento.
+- O SISIC compara risco, custo, impacto e dependências. Ciência e segurança, Experiência e inclusão e Integridade e defesa são pastas opcionais com voto e efeito operacional. Autorizações de pesquisa e de abertura de serviços são separadas.
+- Os fluxos mostram protótipos, atendimento, assinaturas e licenças. Os planos pessoais não usam crédito automático. A empresa conserva sua reserva antes de financiar um ensaio.
+- O mapa reúne o Brasil e os quatro blocos da partida. A maioria decide os convênios e a participação local. Sanções, incidentes de segurança e falhas de atendimento podem custar adesão.
+- O futuro é uma simulação separada. Sete dilemas levam da órbita a um cenário ficcional além do último céu, seguido de outras combinações de mundos e decisões.
+- Testes cobrem transações, recusas, projetos, controle de gastos, votos, herança, acesso ao futuro e continuidade após a última era. A atualização pode ser aberta em vidas já salvas.
+
 ## SISIC · 19/12/2026
 
 - Dinheiro agora separa Pessoal, Empresas e Investir. A visão do grupo reúne caixa, vendas, resultado e pró-labore, com detalhes sob demanda.

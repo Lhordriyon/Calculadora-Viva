@@ -259,6 +259,7 @@ const NOMES: Record<string, string> = {
   quitacao: 'Quitação do financiamento',
   empresa: 'Retirada da empresa',
   pro_labore: 'Pró-labore',
+  assinatura: 'Serviços da holding',
   dividendos: 'Dividendos',
 };
 

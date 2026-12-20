@@ -1,3 +1,4 @@
+import { Portal } from './Horizontes.tsx';
 import { useState } from 'preact/hooks';
 import { Folha } from './Folha.tsx';
 import { NOMES_VERBO } from '../motor/acoes.ts';
@@ -29,6 +30,7 @@ function oQueAjuda(vida: EstadoVida, c: Conteudo, ajuda: readonly string[]): str
 }
 
 interface Props {
+  aoHorizonte?: () => void;
   vida: EstadoVida;
   conteudo: Conteudo;
   aoOperar: (op: Operacao) => void;
@@ -39,7 +41,7 @@ interface Props {
  * Os planos de quem joga (projetos.ts): os que estão de pé, com cada etapa feita ou por fazer e o que ajuda nela, e os
  * que dá para começar agora. Começar e desistir não gastam as escolhas do ano; o caminho até lá, sim.
  */
-export function Projetos({ vida, conteudo, aoOperar, aoFechar }: Props) {
+export function Projetos({ aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Props) {
   const ativos = projetosAtivos(vida, conteudo);
   const possiveis = projetosPossiveis(vida, conteudo);
   // Desistir pede um segundo toque: o plano de anos não some por um toque sem querer.
@@ -47,6 +49,7 @@ export function Projetos({ vida, conteudo, aoOperar, aoFechar }: Props) {
   const ctx = { ...contexto(vida), rng: criarRng(0) };
   return (
     <Folha id="titulo-projetos" titulo="Planos" classe="projetos" aoFechar={aoFechar}>
+      {aoHorizonte && <Portal vida={vida} abrir={aoHorizonte} />}
       <p class="meta">
         O que você quer da vida, até {MAX_PROJETOS} planos e {MAX_SONHOS} sonhos (✦) ao mesmo tempo. Começar não gasta as escolhas do ano; o caminho até lá, sim.
       </p>

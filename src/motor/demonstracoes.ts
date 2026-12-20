@@ -71,7 +71,7 @@ export function demonstracaoDe(e: EstadoVida, emp: Entidade, entrada = entradaDo
   // e da verba de marketing (uma estimativa declarada).
   const insumos = deFora(emp)
     ? receita * (1 - economiaDo(c?.setores.get(emp.t['setor'] ?? '')).margem + (emp.n['marketing'] ?? 0))
-    : noCaixa(entrada, id, 'insumos', -1) + noCaixa(entrada, id, 'materiais', -1) + noCaixa(entrada, id, 'anuncios', -1) + noCaixa(entrada, id, 'publicidade', -1);
+    : noCaixa(entrada, id, 'atendimento', -1) + noCaixa(entrada, id, 'insumos', -1) + noCaixa(entrada, id, 'materiais', -1) + noCaixa(entrada, id, 'anuncios', -1) + noCaixa(entrada, id, 'publicidade', -1);
   return {
     id,
     nome: emp.nome,
@@ -237,6 +237,7 @@ export function analiseDoCade(e: EstadoVida, c: Conteudo, setor: string, alvo: s
 }
 
 const rubricas: Record<string, string> = {
+  implantacao: 'Implantação de serviços', laboratorio: 'Protótipos', licencas: 'Licenças', atendimento: 'Atendimento', assinatura: 'Serviços ao dono',
   materiais: 'Insumos e frete', anuncios: 'Marketing externo', pesquisa: 'Pesquisa e desenvolvimento', estrutura: 'Equipe e estrutura',
   vendas: 'Vendas', exportacao: 'Exportações', publicidade: 'Publicidade', insumos: 'Insumos e anúncios',
   custos: 'Estrutura, equipe e pesquisa', imposto: 'Impostos', juros: 'Juros', amortizacao: 'Pagamento de dívida',
@@ -253,7 +254,7 @@ export function fluxoDoGrupo(e: EstadoVida) {
   const linhas = new Map<string, number>();
   let pago = 0;
   for (const h of e.historico) {
-    if (!ano || h.ano !== ano.ano || (h !== ano && !['sisic:ano', 'conselho:decidiu', 'valor:decidiu'].includes(h.ref ?? ''))) continue;
+    if (!ano || h.ano !== ano.ano || (h !== ano && !h.ref?.startsWith('descoberta:') && !h.ref?.startsWith('laboratorio:') && !['rede:servico', 'sisic:ano', 'conselho:decidiu', 'valor:decidiu'].includes(h.ref ?? ''))) continue;
     for (const m of h.mudancas ?? []) {
       if (!m.d || m.r === 'papel' || !m.c.endsWith('.caixa') || !ids.has(m.c.slice(0, -6)) || ids.has(m.p ?? '')) continue;
       if (m.r === 'pro_labore' && m.p === 'eu') pago -= m.d;

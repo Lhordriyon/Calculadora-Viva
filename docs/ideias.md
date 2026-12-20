@@ -2043,3 +2043,12 @@ Da auditoria de 12/10 (`docs/auditoria-universo.md`). Cada um é corrigido num c
 ## Conselho SISIC · 19/12/2026
 
 Delegar o grupo inteiro desde a primeira empresa. Sete perspectivas avaliam o caixa, os produtos, os fornecedores, a escala e a expansão internacional. Mostrar o pró-labore, a origem das entradas, as despesas e as razões dos investimentos. Preservar o modo manual e validar o jogo antes do APK.
+
+## Horizontes · 20/12/2026
+
+- Problema. Fazer a empresa mudar uma vida, depois uma cidade e, com gerações de trabalho, o futuro da civilização. Manter as decisões íntimas nas mãos de quem joga.
+- Módulos 1 a 8 e 10 a 13. Depende do livro, da família, da sucessão, das subsidiárias, do SISIC e da pesquisa pública.
+- Custo G. Carteira limitada de projetos, um ciclo anual por programa ativo, histórico de marcos e cenários futuros separados.
+- Consome caixa real do grupo, tempo, adesão voluntária e renda pessoal. Aplicações em cadeia abrem novos mercados, cuidados e dilemas.
+- Riscos de regressão. Dupla contagem de vendas, vazamento de escolhas pessoais entre gerações, decisões repetidas, saltos de tempo e falsa precisão científica.
+- Aceitação. Conferir partidas com e sem adesão, herança, falta de caixa, votos e desistência, ciclos de ficção, telas de celular e contas. Prioridade alta. Primeira versão jogável concluída em 20/12/2026.

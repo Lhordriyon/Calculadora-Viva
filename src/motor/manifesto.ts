@@ -7,6 +7,7 @@
  * Caminhos usam papéis genéricos: "pessoa.x" vale para mãe, pai, avó, amigo,
  * amor, filho, paixão e bicho.
  */
+import { ENSAIOS, RAMO_IDS } from './fronteiras.ts';
 import { ATIVOS, CONTAS, FILHOS, PARCEIROS, POLITICAS, SETORES } from './constantes.ts';
 
 /** Os mercados de cada setor (negocio.ts › anoDosSetores): a oferta e a obra; e o nome, para quem percorre as entidades. */
@@ -587,7 +588,10 @@ export const ETAPAS_DO_ANO = [
     // A diretoria com carta branca (I-178) decide como quem joga decidiria pela folha: a compra da concorrente lê o
     // patrimônio, a influência, os bens e os segredos (como a folha), então a etapa lê qualquer coisa.
     le: ['*'],
-    escreve: ['eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
+    escreve: [
+      ...['tecnologia', 'saude', 'educacao', 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(x => 'pais.' + x),
+      ...['via_h', 'ano_familia', 'filhos_inicio', 'par_h', 'consulta_h', 'projeto_h', 'relatorio_h', 'diario_h', 'ano_guia', 'filhos', 'pai_mae', 'sem_filhos', 'custo', 'saude', 'felicidade', 'aparencia', 'inteligencia', ...RAMO_IDS.map(x => 'plano_' + x)].map(x => 'eu.' + x),
+      'pessoa.saude', 'pessoa.traco', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
   },
   {
     id: 'bens',

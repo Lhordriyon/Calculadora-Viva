@@ -3,6 +3,7 @@
  * "lugar.desemprego", "fumante"). Sem ponto, o caminho é de quem joga (`eu`).
  * O que não é campo é qualidade (valor 0 quando não existe).
  */
+import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
 import { ATIVOS, CLASSES, CONTAS, ENTIDADES, FILHOS, PARCEIROS, POLITICAS, papelBase } from './constantes.ts';
 import { BOLSA, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
@@ -36,6 +37,8 @@ export interface DefCampo {
 }
 
 const PESSOA: Record<string, DefCampo> = {
+  ...Object.fromEntries(['projeto_h', 'incubar_h', 'relatorio_h', 'rosto_h', 'consulta_h', 'diario_h', 'rotina_h', 'via_h', 'par_h', ...PASTAS.map(x => 'pasta_' + x)].map(k => [k, { tipo: 'texto', sistema: 'historia' } satisfies DefCampo])),
+  ...Object.fromEntries(['ano_familia', 'filhos_inicio', 'teto_h', 'inicio_guia', 'ano_guia', 'convite_h', ...RAMO_IDS.map(x => 'plano_' + x)].map(k => [k, { tipo: 'num', sistema: 'historia' } satisfies DefCampo])),
   sisic: { tipo: 'texto', sistema: 'poder' },
   saude: { tipo: 'num', sistema: 'corpo', limites: [0, 100] },
   felicidade: { tipo: 'num', sistema: 'humor', limites: [0, 100] },
@@ -154,6 +157,9 @@ const LUGAR: Record<string, DefCampo> = {
 };
 
 const PAIS: Record<string, DefCampo> = {
+  ...Object.fromEntries(['falhas_h', 'investido_h', 'carta_h', 'habitat_h', 'era', 'margem_era', 'dados_era', 'eco_era', 'potencia_era', ...PERGUNTAS.map(x => 'via_' + x),
+    ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(k => [k, { tipo: 'num', sistema: 'mundo' } satisfies DefCampo])),
+  mensagem_era: { tipo: 'texto', sistema: 'historia' },
   nome: { tipo: 'texto', sistema: 'mundo', derivado: true },
   /** Inflação do último ano, em %. */
   inflacao: { tipo: 'num', sistema: 'mundo' },
@@ -415,6 +421,8 @@ const CONTA: Record<string, DefCampo> = {
 };
 
 const EMPRESA: Record<string, DefCampo> = {
+  nucleo: { tipo: 'texto', sistema: 'carreira' },
+  clientes_h: { tipo: 'num', sistema: 'dinheiro' },
   /** Recomprar a maioria cabe no bolso de quem joga? (1 ou 0; a história da oferta contra quem joga, bloco H7). */
   recompra_cabe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   /** A sobra (positiva) ou a falta de oferta no setor dela, em % (negocio.ts › anoDosSetores). */

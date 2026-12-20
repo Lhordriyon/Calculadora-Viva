@@ -1,3 +1,4 @@
+import { Portal } from './Horizontes.tsx';
 import { useState } from 'preact/hooks';
 import { Folha } from './Folha.tsx';
 import { acoesComPessoa, fichasUsadas } from '../motor/acoes.ts';
@@ -247,6 +248,7 @@ function Barra({ rotulo, valor, cor }: { rotulo: string; valor: number; cor: str
 }
 
 interface Props {
+  aoHorizonte?: () => void;
   vida: EstadoVida;
   conteudo: Conteudo;
   aoOperar: (op: Operacao) => void;
@@ -279,7 +281,7 @@ function Juntos({ vida, conteudo, id, nome, aoAgir }: { vida: EstadoVida; conteu
   );
 }
 
-export function Familia({ vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
+export function Familia({ aoHorizonte, vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
 
   const eu = vida.entidades['eu']!;
   const tipo = conteudo.mundo.familias.find((f) => f.id === eu.t['familia']);
@@ -292,6 +294,7 @@ export function Familia({ vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
 
   return (
     <Folha id="titulo-familia" titulo="Família" classe="familia" aoFechar={aoFechar}>
+      {aoHorizonte && <Portal vida={vida} abrir={aoHorizonte} />}
         <p class="meta">
           {capitalizar(descreverOrigem(classe?.nome, tipo?.nome))}
           {irmaos > 0 ? ` · ${irmaos === 1 ? '1 irmão' : `${irmaos} irmãos`}` : ' · filh' + (eu.genero === 'f' ? 'a' : 'o') + ' únic' + (eu.genero === 'f' ? 'a' : 'o')}

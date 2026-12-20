@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Conselho%20SISIC-D9A321)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Horizontes-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1016-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -15,7 +15,24 @@
 
 ---
 
-## 🆕 Quem comanda o grupo? · 19/12/2026
+## 🆕 Horizontes · 20/12/2026
+
+**Quanto do seu dia você gastou tentando organizar o próprio dia?** Essa é a primeira pergunta que sua empresa pode investigar.
+
+A partir dos 18 anos, abra **Dinheiro → Empresas → Horizontes**. Você também encontra a entrada em **Planos** e **Família**.
+
+1. Em **Ciência**, escolha **Uma hora de volta**. Avance os anos para medir resultados. A empresa paga cada tentativa com o dinheiro que sobra depois da reserva. Uma falha preserva as medições anteriores.
+2. Em **Vida**, abra **Gestão de vida**. Você pode ser cliente, escolher a rotina com seu concierge e convidar alguém do seu círculo. A cobrança é anual e sai da sua conta pessoal. O planejamento familiar funciona mesmo sem empresa.
+3. Em **Mundo**, uma subsidiária de serviços públicos pode propor um piloto. É a comunidade que aceita ou recusa. Com os projetos seguintes, o programa pode atravessar fronteiras.
+4. Em **Cosmos**, a estufa orbital e uma parceria internacional abrem um futuro possível. Cada decisão troca reservas por evidências ou protege a expedição. Anos da simulação não envelhecem o personagem.
+
+**Para delegar**, ative o SISIC em Empresas. Em **Horizontes → Ciência → Conselho**, escolha o teto anual e, se quiser, autorize a abertura automática dos serviços. Até três novas cadeiras podem se juntar às sete originais. A pesquisa atravessa gerações. O novo titular escolhe seus próprios mandatos, planos e assinaturas.
+
+**O alcance desta versão.** Os 13 projetos são protótipos de uma economia simulada. A IA usa regras, memória de falhas e dados da partida. Os perfis de governo, os quatro blocos parceiros e as consultas são ficcionais. As assembleias dizem respeito aos serviços locais. A empresa não recebe soberania sobre países. A física do futuro é especulativa e a travessia da morte térmica é fantasia.
+
+A costa do mapa vem de [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), via [world-atlas](https://github.com/topojson/world-atlas). A referência energética usa [592 EJ em 2024](https://www.energyinst.org/statistical-review/insights-by-source) e a [escala contínua de Kardashev](https://doi.org/10.3847/1538-3881/ab792b). Para a cena orbital, consulte a [anatomia dos buracos negros da NASA](https://science.nasa.gov/universe/black-holes/anatomy/).
+
+## Quem comanda o grupo? · 19/12/2026
 
 Abra **Dinheiro → Empresas**. Desde a primeira empresa, **Delegar tudo ao conselho** entrega a gestão do grupo ao SISIC. O conselho decide o pró-labore, os repasses, o desenvolvimento de produtos e a expansão. Você pode retomar o comando a qualquer momento. Se a dupla do valor estiver contratada, a delegação encerra o contrato dela.
 

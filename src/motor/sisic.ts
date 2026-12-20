@@ -3,6 +3,8 @@
  * concorrentes usando o caixa livre de cada pessoa jurídica, sem usar a conta pessoal.
  */
 
+import { PASTAS, CADEIRAS } from './fronteiras.ts';
+import { cadeira, descobriu } from './laboratorio.ts';
 import type { Conteudo } from './conteudo.ts';
 import { analiseDoCade } from './demonstracoes.ts';
 import { alvoDaAquisicao, custoDaAquisicao, lugarLivre, motivoParaNaoOperarEmpresa, operarEmpresa, precoDaAquisicao, setoresDeEmpresa } from './empresa.ts';
@@ -80,9 +82,17 @@ function deliberar(e: EstadoVida, p: Projeto, piso: number) {
     peso <= (e.entidades['pais']?.q['crise'] ? 0.35 : 0.7) && (n['divida'] ?? 0) < Math.max(1, caixa(p.x)),
     escalar || p.tipo === 'ramo' || peso <= 0.35,
   ];
+  const nomes: string[] = perspectivas.map(([nome]) => nome);
+  for (const pasta of PASTAS) {
+    if (!cadeira(e, pasta)) continue;
+    nomes.push(CADEIRAS[pasta].nome);
+    if (pasta === 'pesquisa') votos.push(inovar || (descobriu(e, 'atlas') && escalar) || (n['pd'] ?? 0) >= 0.03);
+    if (pasta === 'cuidado') votos.push(escalar || (n['qualidade'] ?? 50) >= 60 || p.x.t['preco'] === 'popular');
+    if (pasta === 'auditoria') votos.push(peso <= 0.5 && (p.tipo !== 'comprar' || (n['divida'] ?? 0) <= 0));
+  }
   const sim = votos.filter(Boolean).length;
-  const contra = perspectivas.filter((_, i) => !votos[i]).map(([nome]) => nome);
-  return { sim, contra, nota: p.retorno * (0.5 + sim / 14) };
+  const contra = nomes.filter((_, i) => !votos[i]);
+  return { sim, total: votos.length, contra, nota: p.retorno * (0.5 + sim / (2 * votos.length)) };
 }
 
 export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[]): void {
@@ -201,7 +211,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   const executados = new Set<string>();
   let recusada = '';
   const pauta = projetos.map(p => ({ p, ...deliberar(e, p, piso) })).sort((a, b) => b.nota - a.nota);
-  for (const { p, sim, contra } of pauta) {
+  for (const { p, sim, total, contra } of pauta) {
     if (executados.has(p.x.id)) continue;
     if (p.retorno < piso || p.custo > livre(e, p.x)) {
       recusada ||= p.proposta + '. ' + (p.retorno < piso
@@ -209,15 +219,15 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
         : 'Dalio vetou o gasto de ' + reais(p.custo) + ' para manter a reserva.');
       continue;
     }
-    if (sim < 4) {
-      recusada ||= p.proposta + '. Só ' + sim + ' de 7 aprovaram. Votaram contra ' + contra.join(', ') + '.';
+    if (sim * 2 <= total) {
+      recusada ||= p.proposta + '. Só ' + sim + ' de ' + total + ' aprovaram. Votaram contra ' + contra.join(', ') + '.';
       continue;
     }
     const feito = p.executar();
     if (feito) {
       executados.add(p.x.id);
       const parecer = contra.length ? ' Votaram contra ' + contra.join(', ') + '.' : '';
-      falas.push(p.proposta + '. Com ' + sim + ' de 7 votos, a direção ' + feito + ' (orçamento de ' + reais(p.custo) + ', retorno estimado de ' + pct(p.retorno) + ' ao ano).' + parecer);
+      falas.push(p.proposta + '. Com ' + sim + ' de ' + total + ' votos, a direção ' + feito + ' (orçamento de ' + reais(p.custo) + ', retorno estimado de ' + pct(p.retorno) + ' ao ano).' + parecer);
     }
   }
   if (recusada) falas.push(recusada);

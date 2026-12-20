@@ -1,3 +1,5 @@
+import { CADEIRAS, PASTAS, RAMOS, type Ramo } from '../motor/fronteiras.ts';
+import { cadeira } from '../motor/laboratorio.ts';
 import { empresasDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -20,6 +22,7 @@ function Linha({ nome, valor }: { nome: string; valor: number }) {
 
 export function Sisic({ vida, conteudo, aoOperar }: Props) {
   const ativo = sisicAtivo(vida);
+  const extras = PASTAS.filter(x => cadeira(vida, x));
   const op = { tipo: 'sisic' as const, ativo: !ativo };
   const motivo = motivoParaNaoOperar(vida, conteudo, op);
   const empresas = empresasDe(vida);
@@ -69,6 +72,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
         <Linha nome="Dívida atual" valor={g.divida} />
         {empresas.map(x => <div class="sisic-plano" key={x.id}>
           <strong>{x.nome}</strong>
+          {x.t['nucleo'] && <p class="nota">{RAMOS[x.t['nucleo'] as Ramo]?.nome} · {x.n['clientes_h'] ?? 0} clientes externos</p>}
           <Linha nome={x.q['holding'] ? 'Dividendos recebidos' : 'Receita'} valor={x.n['receita'] ?? 0} />
           <Linha nome="Lucro" valor={x.n['lucro'] ?? 0} />
           <Linha nome="Caixa" valor={x.n['caixa'] ?? 0} />
@@ -80,9 +84,10 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
         <summary>Conselho e decisões{ata ? ' · ' + ata.ano : ''}</summary>
         {ata && ata.texto.split('\n').map((fala, i) => <p class="sisic-fala" key={i}>{fala}</p>)}
         <p class="nota">O pró-labore anual chega a 8% da sua parte no lucro das empresas diretas. Sem lucro ou sem sobra após a reserva, o pagamento fica em zero.</p>
-        <p class="nota">Cada projeto precisa de pelo menos quatro votos, retorno estimado acima da meta e dinheiro livre depois da reserva.</p>
-        <h4>Sete estratégias simuladas</h4>
+        <p class="nota">Cada projeto precisa de maioria dos votos, retorno estimado acima da meta e dinheiro livre depois da reserva.</p>
+        <h4>{7 + extras.length} cadeiras simuladas</h4>
         {perspectivas.map(([nome, papel]) => <p class="nota" key={nome}><b>{nome}</b> · {papel}</p>)}
+        {extras.map(p => <p key={p} class="nota"><b>{CADEIRAS[p].nome}</b> · {CADEIRAS[p].pasta}</p>)}
       </details>
     </section>
   );

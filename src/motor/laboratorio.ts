@@ -1,0 +1,102 @@
+import { empresasDe } from './campos.ts';
+import { ENSAIOS, ensaio, type Cadeira, type Ensaio, type Ramo } from './fronteiras.ts';
+import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
+import { reserva, sisicAtivo } from './mandato-sisic.ts';
+import { misturar } from './rng.ts';
+import { formatarDinheiro as reais } from './texto.ts';
+import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
+
+export const pais = (e: EstadoVida) => e.entidades['pais']!;
+export const eu = (e: EstadoVida) => e.entidades['eu']!;
+export const cadeira = (e: EstadoVida, id: Cadeira) => eu(e).t['pasta_' + id] === 'sim';
+export const passos = (e: EstadoVida, id: string) => pais(e).n['estudo_' + id] ?? 0;
+export const descobriu = (e: EstadoVida, id: string) => passos(e, id) >= (ensaio(id)?.meta ?? Infinity);
+export const prontas = (e: EstadoVida) => ENSAIOS.filter(p => descobriu(e, p.id));
+export const faltam = (e: EstadoVida, p: Ensaio) => p.precisa.filter(x => !descobriu(e, x));
+export const dinheiroLivre = (e: EstadoVida, x: Entidade) => Math.max(0, (x.n['caixa'] ?? 0) - reserva(e, x));
+export const grupo = (e: EstadoVida) => empresasDe(e).filter(x => !x.q['holding']);
+export const unidade = (e: EstadoVida, r: Ramo) => grupo(e).find(x => x.t['nucleo'] === r);
+export const financiadora = (e: EstadoVida) => grupo(e).sort((a, b) => dinheiroLivre(e, b) - dinheiroLivre(e, a))[0];
+export const sorte = (e: EstadoVida, chave: number) => misturar(e.semente, e.ano, chave) % 100;
+export const causas = (e: EstadoVida, refs: string[]) => [...new Set(refs.map(ref => e.historico.findLast(h => h.ref === ref)?.id).filter((id): id is number => id !== undefined))];
+
+export function noticia(e: EstadoVida, ref: string, texto: string, por: string[], reg: Mudanca[] = []) {
+  const ids = causas(e, por);
+  const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref, texto, resumo: texto.split('.')[0]!, ...(ids.length ? { causas: ids } : {}) });
+  lancar(e, h, reg);
+}
+
+export function proposta(e: EstadoVida, p: Ensaio) {
+  const empresa = financiadora(e);
+  const disponivel = empresa ? dinheiroLivre(e, empresa) : 0;
+  const feitos = passos(e, p.id);
+  const apoio = (pais(e).n['tecnologia'] ?? 0) >= 65 || !!pais(e).q['patente'];
+  const cadeia = !!unidade(e, p.ramo);
+  const revisao = cadeira(e, 'pesquisa');
+  const custo = Math.round(p.custo * (1 - (cadeia ? 0.15 : 0) - (apoio ? 0.1 : 0)));
+  const n = pais(e).n;
+  const ia = descobriu(e, 'iris');
+  const memoria = Math.min(8, n['falhas_h'] ?? 0);
+  const risco = Math.max(2, Math.ceil((12 + (p.meta - 2) * 3 + (pais(e).q['crise'] ? 10 : 0) - (ia ? 5 + memoria : 0)) * (revisao ? 0.5 : 1)));
+  const passo = Math.min(p.meta - feitos, 1 + Number(descobriu(e, 'atlas')) + Number(apoio && ia));
+  const portas = ENSAIOS.filter(x => x.precisa.includes(p.id)).length;
+  const urgencia = (p.id === 'agua' && (n['saude'] ?? 50) < 55) || (p.id === 'pulso' && (eu(e).n['saude'] ?? 50) < 60);
+  const nota = (1 + portas + Number(cadeia) * 2 + Number(urgencia) * 5 + Number(p.id === 'iris') * 2) *
+    (100 - risco) / (custo * Math.ceil((p.meta - feitos) / Math.max(1, passo)));
+  const motivo = feitos >= p.meta ? 'já entregue' : faltam(e, p).length ? 'faltam descobertas anteriores' :
+    !empresa ? 'abra uma empresa operacional em Dinheiro' :
+    custo > disponivel ? 'faltam ' + reais(custo - disponivel) + ' acima da reserva' : '';
+  return { p, empresa, disponivel, custo, risco, passo, portas, urgencia, nota, motivo, apoio, cadeia };
+}
+
+export function candidatas(e: EstadoVida) {
+  return ENSAIOS.filter(p => !descobriu(e, p.id) && !faltam(e, p).length)
+    .map(p => proposta(e, p)).sort((a, b) => Number(!!a.motivo) - Number(!!b.motivo) || b.nota - a.nota);
+}
+export const teto = (e: EstadoVida) => eu(e).n['teto_h'] ?? 0;
+export function emCurso(e: EstadoVida) {
+  const p = ensaio(eu(e).t['projeto_h']);
+  if (p && !descobriu(e, p.id)) return proposta(e, p);
+  if (teto(e) && sisicAtivo(e)) return candidatas(e).find(x => x.custo <= teto(e) && !x.motivo);
+  return undefined;
+}
+
+export function anoDoLaboratorio(e: EstadoVida, reg: Mudanca[]) {
+  if (e.idade < 18 || (!eu(e).t['projeto_h'] && !teto(e))) return;
+  const a = emCurso(e);
+  const relatar = (s: string) => definirTexto(e, reg, 'eu', 'relatorio_h', s);
+  if (!a || a.motivo || !a.empresa) {
+    relatar(a?.motivo || (!sisicAtivo(e) ? 'O mandato do conselho está suspenso.' :
+      prontas(e).length === ENSAIOS.length ? 'O consórcio está pronto.' : 'Sem ensaio que caiba no teto e na reserva.'));
+    return;
+  }
+  const { p, custo, risco, passo, empresa } = a;
+  const falhou = sorte(e, 500 + ENSAIOS.indexOf(p)) < risco;
+  const r: Mudanca[] = [];
+  somar(e, r, empresa.id, 'caixa', -custo, 'laboratorio', 'mercado');
+  somar(e, r, empresa.id, 'lucro', -custo, 'laboratorio');
+  somar(e, r, empresa.id, 'valor', -custo, 'laboratorio');
+  somar(e, r, 'pais', 'investido_h', custo);
+  const origem = ['horizonte:estudar', 'horizonte:mandato', 'laboratorio:' + p.id, ...p.precisa.map(x => 'descoberta:' + x)];
+  const pago = empresa.nome + ' investiu ' + reais(custo) + '.';
+  if (falhou) {
+    somar(e, r, 'pais', 'falhas_h', 1);
+    const relato = p.nome + ' · Outra equipe não conseguiu reproduzir o resultado. ' + pago +
+      (descobriu(e, 'iris') ? ' Íris incorporou o erro à próxima revisão.' : ' O progresso anterior foi preservado.');
+    relatar(relato);
+    noticia(e, 'laboratorio:' + p.id, relato, origem, r);
+    return;
+  }
+  somar(e, r, 'pais', 'estudo_' + p.id, passo);
+  relatar(p.nome + ' · ' + passos(e, p.id) + ' de ' + p.meta + ' medições. ' + pago);
+  if (!descobriu(e, p.id)) {
+    // As medições rotineiras ficam no fechamento. Só a descoberta ganha uma cena.
+    reg.push(...r);
+    return;
+  }
+  definirTexto(e, r, 'eu', 'projeto_h', '');
+  definirNumero(e, r, 'pais', 'ano_' + p.id, e.ano);
+  somar(e, r, 'pais', 'tecnologia', 0.15);
+  if (p.id === 'agua') somar(e, r, 'pais', 'saude', 0.05);
+  noticia(e, 'descoberta:' + p.id, p.nome + '. ' + p.cena + ' Agora disponível · ' + p.entrega + '.', origem, r);
+}

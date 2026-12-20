@@ -1,3 +1,4 @@
+import { Portal } from './Horizontes.tsx';
 import { Sisic } from './Sisic.tsx';
 import { sisicAtivo } from '../motor/mandato-sisic.ts';
 import { ESTRATOS, lugarNoPais } from '../motor/lugar.ts';
@@ -38,6 +39,8 @@ import type { Entidade, EstadoVida } from '../motor/tipos.ts';
 import { anos } from './formato.ts';
 
 interface Props {
+  iniciarEmpresas?: boolean;
+  aoHorizonte?: () => void;
   vida: EstadoVida;
   conteudo: Conteudo;
   aoOperar: (op: Operacao) => void;
@@ -1219,10 +1222,10 @@ function SeuLugar({ vida, conteudo }: { vida: EstadoVida; conteudo: Conteudo }) 
   );
 }
 
-export function Dinheiro({ vida, conteudo, aoOperar, aoFechar }: Props) {
+export function Dinheiro({ iniciarEmpresas, aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Props) {
   const temEmpresa = empresasDe(vida).length > 0;
   const areas = vida.idade >= 18 || temEmpresa ? ['Pessoal', 'Empresas', 'Investir'] : ['Pessoal', 'Investir'];
-  const [aba, setAba] = useState(temEmpresa ? 'Empresas' : 'Pessoal');
+  const [aba, setAba] = useState(temEmpresa || iniciarEmpresas ? 'Empresas' : 'Pessoal');
 
   const eu = vida.entidades['eu']!;
   const conta = Math.max(0, eu.n['dinheiro'] ?? 0);
@@ -1246,6 +1249,7 @@ export function Dinheiro({ vida, conteudo, aoOperar, aoFechar }: Props) {
         {vida.idade >= 18 && <BrincarDeDeus vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
       </>}
       {aba === 'Empresas' && <>
+        {aoHorizonte && <Portal vida={vida} abrir={aoHorizonte} />}
         <Grupo vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         {vida.idade >= 18 && <OsMaisRicos vida={vida} conteudo={conteudo} />}
       </>}
