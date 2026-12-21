@@ -1,0 +1,402 @@
+[
+  {
+    "id": "o_onibus_das_dez",
+    "idade": [
+      17,
+      48
+    ],
+    "peso": 3,
+    "texto": "A aula acaba às dez. O último ônibus sai às dez para as dez. Na porta da escola, Joana guarda o alicate na mochila. “Aprendi a desmontar tudo. Na hora de montar, já estou no ponto.”",
+    "resumo": "conheceu Joana no ponto da escola",
+    "escolhas": [
+      {
+        "texto": "Anotar quem perde a última aula",
+        "resumo": "contou os passageiros da última aula",
+        "resultado": {
+          "texto": "Por três noites você ficou na calçada. Dezoito pessoas, duas bicicletas e um senhor que veio só conferir a conta.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -1,
+            "marcas": [
+              "contou_passageiros"
+            ],
+            "agendar": [
+              {
+                "evento": "dezoito_assinaturas",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dividir uma van por R$ 240",
+        "resumo": "dividiu a van com a turma",
+        "condicoes": {
+          "dinheiro": {
+            "min": 240
+          }
+        },
+        "bloqueio": "faltam R$ 240 disponíveis",
+        "resultado": {
+          "texto": "A van fez seis viagens. Na sexta, Joana trouxe o primeiro ventilador que consertou sem ajuda.",
+          "efeitos": {
+            "dinheiro": -240,
+            "felicidade": 3,
+            "marcas": [
+              "van_da_turma"
+            ],
+            "agendar": [
+              {
+                "evento": "a_conta_da_van",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Voltar a pé com Joana",
+        "resumo": "voltou a pé ouvindo histórias da turma",
+        "resultado": {
+          "texto": "No caminho ela explicou por que um motor ronca. No fim da ladeira, era você que estava roncando.",
+          "efeitos": {
+            "saude": 2,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "a_conta_da_van",
+                "em": 2
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dezoito_assinaturas",
+    "apenasAgendado": true,
+    "texto": "O mapa que você desenhou chegou à garagem. Cabe uma mudança. Atrasar a partida atende a turma. Fazer um desvio atende também o pessoal da lavanderia e aumenta o percurso.",
+    "resumo": "levou a lista da escola à garagem",
+    "escolhas": [
+      {
+        "texto": "Pedir vinte minutos a mais",
+        "resumo": "conseguiu a saída depois da aula",
+        "resultado": {
+          "texto": "Na primeira noite, Joana sentou na frente com o alicate no colo. Queria ver se era verdade.",
+          "efeitos": {
+            "felicidade": 2,
+            "marcas": [
+              "turno_da_escola"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Propor o desvio pela lavanderia",
+        "resumo": "incluiu o turno da lavanderia",
+        "resultado": {
+          "texto": "A viagem ficou mais longa. A turma passou a dividir o banco com gente que cheirava a roupa limpa.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.influencia": 2,
+            "marcas": [
+              "turno_da_fabrica"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_conta_da_van",
+    "apenasAgendado": true,
+    "texto": "A van ficou cara. Joana trouxe uma alternativa. A escola cede uma sala aos sábados se alguém organizar a lista e abrir a porta às sete.",
+    "resumo": "recebeu a chave da sala de sábado",
+    "escolhas": [
+      {
+        "texto": "Assumir os sábados",
+        "resumo": "abriu a escola aos sábados",
+        "resultado": {
+          "texto": "O primeiro café queimou. A segunda turma já chegou com garrafa térmica e um rádio para consertar.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": -1,
+            "marcas": [
+              "turno_da_escola"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Negociar a saída com a fábrica",
+        "resumo": "reuniu quem saía da fábrica",
+        "resultado": {
+          "texto": "Os turnos passaram a terminar juntos. O motorista ganhou passageiros e baixou o valor por pessoa.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 1,
+            "marcas": [
+              "turno_da_fabrica"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_chave_de_boca",
+    "apenasAgendado": true,
+    "texto": "“Agora eu fico até o fim.” Joana assina o diploma e põe uma chave de boca na sua mão. Ela alugou duas bancadas. Uma ainda está vazia.",
+    "resumo": "viu Joana abrir a primeira oficina",
+    "escolhas": [
+      {
+        "texto": "Reservar a bancada para aprendizes",
+        "resumo": "abriu espaço para a próxima turma",
+        "resultado": {
+          "texto": "A primeira turma aprendeu a reparar carregadores. Uma placa torta diz que todo aprendiz precisa ensinar alguém antes de sair.",
+          "efeitos": {
+            "felicidade": 3,
+            "marcas": [
+              "rede_de_aprendizes"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Levar encomendas e ganhar R$ 900",
+        "resumo": "levou o primeiro lote para a oficina",
+        "resultado": {
+          "texto": "Seu primeiro pagamento veio num envelope de peças. Joana ficou com a clientela e você com a rota dos fornecedores.",
+          "efeitos": {
+            "dinheiro": 900,
+            "marcas": [
+              "roteiro_de_pecas"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_radio_da_cozinha",
+    "idade": [
+      21,
+      68
+    ],
+    "peso": 3,
+    "texto": "Um rádio de madeira aparece na feira. Ao girar o botão, você escuta alguém chamar as ruas pelo nome. Bia, da barraca ao lado, sorri. “É meu pai. Ele ainda avisa onde a luz caiu.”",
+    "resumo": "ouviu um mapa da cidade no rádio",
+    "escolhas": [
+      {
+        "texto": "Comprar o rádio por R$ 180",
+        "resumo": "levou o rádio da feira para casa",
+        "condicoes": {
+          "dinheiro": {
+            "min": 180
+          }
+        },
+        "bloqueio": "faltam R$ 180 disponíveis",
+        "resultado": {
+          "texto": "Sob a tampa há um esquema feito à mão. No canto, a letra miúda de Bia explica como trocar a peça que mais quebra.",
+          "efeitos": {
+            "dinheiro": -180,
+            "inteligencia": 2,
+            "marcas": [
+              "radio_de_madeira"
+            ],
+            "agendar": [
+              {
+                "evento": "o_chiado_no_telescopio",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ajudar Bia a registrar as quedas",
+        "resumo": "anotou as ruas que ficaram no escuro",
+        "resultado": {
+          "texto": "Depois de uma noite sem dormir, duas ruas sempre aparecem juntas. Bia circula as duas no mapa.",
+          "efeitos": {
+            "saude": -1,
+            "inteligencia": 3,
+            "marcas": [
+              "mapa_das_quedas"
+            ],
+            "agendar": [
+              {
+                "evento": "o_arquivo_da_chuva",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ficar na feira ouvindo as histórias",
+        "resumo": "aprendeu os apelidos das ruas",
+        "resultado": {
+          "texto": "O mapa da prefeitura diz avenida. O rádio diz “depois da mangueira que o vento derrubou”. Você entendeu na hora.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_chiado_no_telescopio",
+    "apenasAgendado": true,
+    "texto": "Bia conseguiu uma noite de observação na universidade. O receptor captou um pulso exato a cada oito minutos. Você reconhece o mesmo chiado no rádio da cozinha.",
+    "resumo": "ouviu o pulso de oito minutos",
+    "escolhas": [
+      {
+        "texto": "Desligar os aparelhos um por um",
+        "resumo": "descobriu de onde vinha o sinal",
+        "resultado": {
+          "texto": "Era o termostato do freezer. Bia deu ao relatório o nome de A estrela que guardava picolé. O método ficou no laboratório.",
+          "efeitos": {
+            "inteligencia": 3,
+            "marcas": [
+              "ouvido_de_bancada"
+            ],
+            "agendar": [
+              {
+                "evento": "a_primeira_escuta",
+                "em": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir escutas em outros bairros",
+        "resumo": "organizou uma segunda medição",
+        "resultado": {
+          "texto": "Só a sua rua escutava o sinal. A turma encontrou o freezer e fez uma lista das interferências de cada bairro.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "marcas": [
+              "mapa_das_quedas"
+            ],
+            "agendar": [
+              {
+                "evento": "a_primeira_escuta",
+                "em": 4
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_arquivo_da_chuva",
+    "apenasAgendado": true,
+    "texto": "Na primeira chuva forte, o telefone da oficina toca sem parar. Bia tem o mapa das panes. A equipe tem uma caminhonete e três horas antes de escurecer.",
+    "resumo": "voltou ao mapa das quedas com Bia",
+    "escolhas": [
+      {
+        "texto": "Marcar as falhas que se repetem",
+        "resumo": "fez o mapa dos reparos repetidos",
+        "resultado": {
+          "texto": "Uma caixa alagava toda vez. A equipe mudou a caixa de lugar. A rua passou a ouvir o próprio silêncio nas noites de chuva.",
+          "efeitos": {
+            "inteligencia": 2,
+            "marcas": [
+              "ouvido_de_bancada"
+            ],
+            "agendar": [
+              {
+                "evento": "a_primeira_escuta",
+                "em": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Montar uma rede de avisos",
+        "resumo": "organizou os avisos do bairro",
+        "resultado": {
+          "texto": "Bia deixou uma lista de contatos em cada comércio. O primeiro aviso de pane veio de uma padaria, antes de o forno esfriar.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.influencia": 1,
+            "marcas": [
+              "alerta_do_bairro"
+            ],
+            "agendar": [
+              {
+                "evento": "a_primeira_escuta",
+                "em": 4
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_escuta",
+    "apenasAgendado": true,
+    "texto": "Bia abre uma maleta na mesa da cozinha. Lá dentro, uma antena que cabe na palma da mão. A escola pediu o protótipo. Uma empresa ofereceu dinheiro pela primeira série.",
+    "resumo": "recebeu uma proposta pela antena de Bia",
+    "escolhas": [
+      {
+        "texto": "Ensinar a escola a montar a antena",
+        "resumo": "deixou uma antena e um manual na escola",
+        "resultado": {
+          "texto": "Na semana seguinte, outra escola mandou uma gravação. A primeira aluna que montou a antena já corrigiu a página seis.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 2,
+            "marcas": [
+              "escuta_aberta"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Aceitar R$ 1.200 pela encomenda",
+        "resumo": "recebeu pela primeira série de antenas",
+        "resultado": {
+          "texto": "Bia acertou o preço da montagem. Você conferiu cada aparelho entregue. A oficina agora tem uma lista de fornecedores.",
+          "efeitos": {
+            "dinheiro": 1200,
+            "marcas": [
+              "roteiro_de_pecas"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

@@ -258,7 +258,7 @@ export function App() {
       return;
     }
     // A jogada conta uma história: a folha fecha para ela aparecer na linha do tempo (e uma ida à Lua pode acabar a vida).
-    if (op.tipo === 'jogada') setFolha(null);
+    if (op.tipo === 'jogada' || nova.pendente) setFolha(null);
     concluir(nova, { t: 'operar', op });
   }
 

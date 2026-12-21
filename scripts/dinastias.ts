@@ -33,7 +33,7 @@ import { PAIS_EM_2026 } from '../src/motor/regras.ts';
 import { decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
 import { criarRng, misturar } from '../src/motor/rng.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
-import { agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
+import { observarOAno, agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 const args = process.argv.slice(2);
 const texto = (nome: string): string | undefined => args.find((a) => a.startsWith(`--${nome}=`))?.slice(nome.length + 3);
@@ -204,7 +204,17 @@ function viverGeracao(d: Dinastia, e: EstadoVida, g: number, precos: { p: number
     }
     for (let a = decidirAcao(d.estrategia, e, c, robo); a && e.vivo && !e.pendente; a = jaAgiu(e) ? null : decidirAcao(d.estrategia, e, c, robo)) agir(e, c, a.verbo, a.escolha);
     if (!e.vivo || e.pendente) continue;
-    avancarAno(e, c, undefined);
+    // O grupo altera o PIB depois do rendimento da carteira. Comparar com
+    // a capacidade efetiva do instante da aplicação, em altas e em quedas.
+    let capacidadeNaAplicacao = 0;
+    observarOAno({ antes(id, estado) {
+      if (id === 'economia') capacidadeNaAplicacao = capacidadeDoMercado(estado);
+    } });
+    try {
+      avancarAno(e, c, undefined);
+    } finally {
+      observarOAno(null);
+    }
     anos++;
     const pais = e.entidades['pais']!.n;
     const pib = pais['pib'] ?? 1;
@@ -270,7 +280,7 @@ function viverGeracao(d: Dinastia, e: EstadoVida, g: number, precos: { p: number
     if (patrimonio > LIMITES.patrimonio * pib) quebrar('patrimonio', `patrimônio de ${(patrimonio / pib).toFixed(1)} PIBs`);
     // O teto do rendimento: o mercado de um dono vezes o melhor retorno do ano (os retornos vêm com uma casa: +0,05 ponto).
     const melhor = Math.max(0, ...Object.keys(pais).filter((k) => k.startsWith('ret_')).map((k) => pais[k] ?? 0)) / 100 + 0.0005;
-    const tetoDoRendimento = capacidadeDoMercado(e) * melhor + 1;
+    const tetoDoRendimento = capacidadeNaAplicacao * melhor + 1;
     if (rendeu + rendeuNaHolding > tetoDoRendimento) quebrar('rendimento', `o dinheiro aplicado rendeu R$ ${(rendeu + rendeuNaHolding).toExponential(3)}, mais que o mercado comporta vezes o melhor retorno do ano (R$ ${tetoDoRendimento.toExponential(3)})`);
     if (anual && rendeuSobrePib > 0.1) {
       const pais0 = e.entidades['pais']!.n;

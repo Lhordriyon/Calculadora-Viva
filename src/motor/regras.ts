@@ -495,7 +495,7 @@ export const GARGALO_DO_DONO = 0.8;
 // ---- o grupo de empresas (incremento 9: mais de uma empresa, subsidiárias, fusões e bolsa)
 
 /** Empresas de uma vez (a que quem joga toca e as outras); para abrir mais, venda ou junte duas. */
-export const MAX_EMPRESAS = 12;
+export const MAX_EMPRESAS = 24;
 
 /**
  * A holding (missão Capitalismo vivo): a estrutura dela por ano (o escritório, a auditoria, o conselho), paga do caixa,

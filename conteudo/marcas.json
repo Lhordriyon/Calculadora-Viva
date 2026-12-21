@@ -1,4 +1,15 @@
 {
+  "contou_passageiros": { "epitafio": "Passou três noites num ponto para provar que dezoito pessoas existiam." },
+  "van_da_turma": { "epitafio": "Pagou por seis viagens. Viu um ventilador voltar a girar." },
+  "turno_da_escola": { "epitafio": "Deu à última aula o direito de terminar." },
+  "turno_da_fabrica": { "epitafio": "Juntou no mesmo banco gente que nunca saía no mesmo horário." },
+  "rede_de_aprendizes": { "epitafio": "Deixou uma bancada em que todo aprendiz virava professor." },
+  "roteiro_de_pecas": { "epitafio": "Sempre sabia onde encontrar a peça que ninguém mais fazia." },
+  "radio_de_madeira": { "epitafio": "Guardou um mapa da cidade dentro de um rádio de madeira." },
+  "mapa_das_quedas": { "epitafio": "Ligou os pontos no mapa de uma cidade às escuras." },
+  "ouvido_de_bancada": { "epitafio": "Sabia distinguir o sinal do ruído." },
+  "alerta_do_bairro": { "epitafio": "Ensinou a rua a se avisar quando a luz caía." },
+  "escuta_aberta": { "epitafio": "A antena que deixou na escola nunca parou de escutar o céu." },
   "sorte_grande": { "epitafio": "A sorte grande ligou uma vez. O resto da história foi a resposta." },
   "fumante": {
     "porAno": { "saude": -0.5 },

@@ -101,7 +101,7 @@ describe('várias empresas', () => {
     // O dinheiro só trocou de lugar.
     expect(patrimonioTotal(e)).toBeCloseTo(1_040_000);
     expect(e.historico.some((h) => /quinta empresa/.test(h.texto))).toBe(true);
-    expect(e.historico.at(-1)!.texto).toMatch(/décima segunda empresa/);
+    expect(e.historico.at(-1)!.texto).toMatch(/vigésima quarta empresa/);
     // Toda empresa tem o número permanente dela, e nenhum se repete.
     expect(new Set(empresasDe(e).map((x) => x.registro)).size).toBe(MAX_EMPRESAS);
   });

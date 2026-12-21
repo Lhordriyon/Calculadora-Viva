@@ -1,5 +1,6 @@
 /** As escolhas da pessoa e da empresa têm mandatos distintos. O legado
  * científico e os convênios vivem no país. As autorizações vivem em quem joga. */
+import { anoDasConexoes, aplicarV, motivoV, type OrdemV } from './conexoes.ts';
 import { empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { lugarLivre } from './empresa.ts';
@@ -12,10 +13,16 @@ import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro
 import { sisicAtivo } from './mandato-sisic.ts';
 import { adesao, anoDaRede, anoDosServicos, anuidade, convite, convenios, motivoDoPacto, participacao, passeio, plano, preco, rosto, type Regiao } from './rede.ts';
 import { CAPITAL_MINIMO_EMPRESA } from './regras.ts';
+import { apresentarStorylet, elegivel } from './storylets.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
-export type EscolhaH =
+export const ENCONTROS = {
+  o_onibus_das_dez: {nome:'Encontrar Joana na escola', visita:'Você foi até o ponto da escola', arte:'joana'},
+  o_radio_da_cozinha: {nome:'Visitar a barraca de Bia', visita:'Você foi à feira do bairro', arte:'bia'},
+} as const;
+export type EscolhaH = OrdemV
+  | { acao: 'encontro'; id: keyof typeof ENCONTROS }
   | { acao: 'legado'; id: Dilema; via: 0 | 1 }
   | { acao: 'estudar'; id: string }
   | { acao: 'incubar'; permitir: boolean }
@@ -52,6 +59,11 @@ function fundacao(mae: string, ramo: Ramo) {
 export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null {
   if (e.idade < 18) return 'disponível aos 18 anos';
   switch (op.acao) {
+    case 'encontro': {
+      const cena = c.porId.get(op.id);
+      return Object.hasOwn(ENCONTROS,op.id) && cena?.escolhas && elegivel(cena,e,undefined)
+        ? null : 'encontro indisponível nesta fase da vida';
+    }
     case 'legado':
       if (!Object.hasOwn(DECISOES, op.id) || ![0, 1].includes(op.via) || !descobriu(e, op.id)) return 'falta a descoberta';
       if (pais(e).n['via_' + op.id]) return 'essa decisão já foi tomada';
@@ -99,13 +111,14 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
     case 'rosto': return empresasDe(e).length || rosto(e) ? null : 'abra uma empresa';
     case 'consulta':
       if (!op.local) return null;
+      if (eu(e).t.pauta_v) return 'já há uma votação no bairro';
       if (op.local !== 'carta') return motivoDoPacto(e, op.local);
       if (eu(e).t['consulta_h']) return 'há uma consulta em andamento';
       if (pais(e).q['regime']) return 'eleições suspensas';
       if (!descobriu(e, 'praca') || adesao(e, 'pais') < 25) return 'conclua A cadeira vazia e alcance 25% de adesão no piloto brasileiro';
       return participacao(e) >= 2 ? 'as duas etapas já foram aprovadas' : null;
     case 'era': return podeProjetar(e) ?? travaDaEra(e, op.opcao);
-    default: return 'escolha desconhecida';
+    default: return motivoV(e, op);
   }
 }
 
@@ -114,6 +127,9 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
   const numero = (k: string, v: number) => definirNumero(e, reg, 'eu', k, v);
   const relato = (resumo: string, refs: string[] = []) => ({ texto: resumo + '.', resumo, causas: causas(e, refs) });
   switch (op.acao) {
+    case 'encontro':
+      apresentarStorylet(e,c.porId.get(op.id)!,undefined,'diretor',[origem]);
+      return relato(ENCONTROS[op.id].visita, ['linha:viagem','rua:bairro']);
     case 'legado': {
       definirNumero(e, reg, 'pais', 'via_' + op.id, op.via + 1);
       const d = DECISOES[op.id];
@@ -168,6 +184,10 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
     case 'consulta':
       gravar('consulta_h', op.local);
       return relato(!op.local ? 'Você retirou a proposta' : op.local === 'carta' ? 'A comunidade vai votar a próxima etapa da gestão participativa' : 'Proposta aberta para ' + e.entidades[op.local]!.nome);
+    case 'linha': case 'assembleia': case 'oficina': case 'produzir': case 'bairro': case 'missao': case 'automatico': case 'porto': case 'prioridade':
+      return relato(aplicarV(e, op, reg), op.acao === 'linha' ? ['linha:viagem','rua:bairro','assembleia:entrega'] : op.acao === 'produzir' ? ['oficina:' + op.id] :
+        op.acao === 'missao' ? ['descoberta:orbita','rua:bairro','rede:decisao'] :
+        op.acao === 'bairro' ? ['rua:inicio','horizonte:bairro','descoberta:energia'] : ['sisic:ano']);
     case 'era': return { ...simularEra(e, reg, op.opcao), causas: causas(e, ['horizonte:era', 'descoberta:orbita']) };
   }
 }
@@ -176,6 +196,7 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
 // Não abre planos pessoais nem vota em nome da comunidade.
 function incubar(e: EstadoVida, c: Conteudo) {
   if (eu(e).t['incubar_h'] !== 'sim' || !sisicAtivo(e) || e.idade < 18) return;
+  if (eu(e).t.auto_v && (pais(e).q.crise || (pais(e).n.juros ?? 0) - (pais(e).n.inflacao ?? 0) >= 20)) return;
   const livres = empresasDe(e).sort((a, b) => dinheiroLivre(e, b) - dinheiroLivre(e, a));
   for (const ramo of RAMO_IDS) {
     if (motivoDoRamo(e, ramo)) continue;
@@ -200,9 +221,12 @@ function incubar(e: EstadoVida, c: Conteudo) {
 export function anoDosHorizontes(e: EstadoVida, c: Conteudo, reg: Mudanca[]) {
   const t = eu(e).t;
   if (t['via_h']) anoDaFamilia(e, c);
-  if (!t['projeto_h'] && !eu(e).n['teto_h'] && !pais(e).n['investido_h']) return;
-  anoDoLaboratorio(e, reg);
-  incubar(e, c);
-  anoDaRede(e, reg);
-  anoDosServicos(e, reg);
+  const antes = pais(e).n.investido_h ?? 0;
+  if (t.projeto_h || eu(e).n.teto_h || antes || t.incubar_h) {
+    anoDoLaboratorio(e, reg);
+    incubar(e, c);
+    anoDaRede(e, reg);
+    anoDosServicos(e, reg);
+  }
+  anoDasConexoes(e, reg, (pais(e).n.investido_h ?? 0) - antes);
 }

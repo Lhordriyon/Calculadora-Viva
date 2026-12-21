@@ -12,6 +12,7 @@ import { REGIOES, adesao, anuidade, apoioLocal, concierge, convite, convenios, f
 import { perspectivas } from '../motor/sisic.ts';
 import { formatarDinheiro as reais } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
+import { Assembleia, Bairro, Expedicao, Oficina } from './Impacto.tsx';
 import { Folha } from './Folha.tsx';
 
 const tarifa = (n: number) => 'R$ ' + n.toLocaleString('pt-BR');
@@ -66,8 +67,9 @@ function Ceu({ aba }: { aba: Aba }) {
 export function Horizontes(props: Props & { aoFechar: () => void; inicial: Aba; empresas: () => void }) {
   const e = props.vida;
   const [aba, ir] = useState<Aba>(props.inicial);
+  const [pagina, ver] = useState('Pesquisa');
   const menu = useRef<HTMLElement>(null);
-  useLayoutEffect(() => { menu.current?.parentElement?.scrollTo(0, 0); }, [aba]);
+  useLayoutEffect(() => { menu.current?.parentElement?.scrollTo(0, 0); }, [aba, pagina]);
   const total = prontas(e).length;
   const frase = {
     Ciência: total ? total + (total === 1 ? ' descoberta' : ' descobertas') : 'A primeira pista',
@@ -79,17 +81,29 @@ export function Horizontes(props: Props & { aoFechar: () => void; inicial: Aba; 
     <nav ref={menu} class="financas-nav" aria-label="Explorar Horizontes">{ABAS.map(a =>
       <button key={a} type="button" aria-pressed={aba === a} onClick={() => ir(a)}>{a}</button>)}</nav>
     <div class="hz" key={aba}>
-      <header class="hz-capa"><Ceu aba={aba} />
-        <small>{aba === 'Cosmos' ? 'Futuros possíveis' : 'SISIC · ' + e.ano}</small><h3>{frase}</h3>
+      {!(aba === 'Ciência' && pagina !== 'Pesquisa') && <header class="hz-capa"><Ceu aba={aba} />
+        <small>{aba === 'Cosmos' ? 'Missões e projeções' : 'SISIC · ' + e.ano}</small><h3>{frase}</h3>
         <span>{aba === 'Ciência' ? reais(pais(e).n['investido_h'] ?? 0) + ' em pesquisa' :
           aba === 'Vida' ? e.idade + ' anos · ' + e.entidades['lugar']?.nome :
-          aba === 'Mundo' ? 'Rede de serviços' : 'Simulação independente'}</span>
-      </header>
+          aba === 'Mundo' ? 'Rede de serviços' : 'Operação e cenários'}</span>
+      </header>}
       {e.pendente && <p role="status">Responda ao cartão do ano para tomar decisões.</p>}
-      {aba === 'Ciência' && <Ciencia {...props} ir={ir} />}
+      {aba === 'Ciência' && <>
+        <div class="v-abas" role="group" aria-label="Projetos">
+          {['Pesquisa','Oficina','Bairro'].map(k => <button key={k} type="button" aria-pressed={pagina === k} onClick={() => ver(k)}>{k}</button>)}
+        </div>
+        {pagina === 'Pesquisa' ? <Ciencia {...props} ir={ir} /> :
+          pagina === 'Oficina' ? <Oficina {...props} servicos={() => ir('Vida')} /> : <Bairro {...props} />}
+      </>}
       {aba === 'Vida' && <Vida {...props} ir={ir} />}
       {aba === 'Mundo' && <Mundo {...props} ir={ir} />}
-      {aba === 'Cosmos' && <Cosmos {...props} ir={ir} />}
+      {aba === 'Cosmos' && <>
+        <Expedicao {...props} />
+        <details class="hz-bloco"><summary>Arquivo de futuros possíveis</summary>
+          <p>Simule outras escolhas sem alterar a economia. As projeções antigas ficam aqui.</p>
+          <Cosmos {...props} ir={ir} />
+        </details>
+      </>}
     </div>
   </Folha>;
 }
@@ -336,6 +350,7 @@ function Mundo(props: Painel) {
         <p>Crescimento · {(local.n['crescimento'] ?? 0).toFixed(1).replace('.', ',')}%</p>
       </details>
     </section>
+    {id === 'pais' && <Assembleia {...props} />}
     <details class="hz-bloco"><summary>Decisões da comunidade</summary>
       <p>Etapa {participacao(e)} de 2. A primeira votação abre assembleias locais. A segunda permite decidir prioridades da educação. A empresa continua prestadora de serviços.</p>
       <p>O atendimento beneficia a saúde. As assembleias ampliam o efeito na educação conforme a adesão.</p>

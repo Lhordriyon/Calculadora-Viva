@@ -9,7 +9,17 @@ const base = android ? './' : (process.env['BASE_PATH'] ?? '/');
 export default defineConfig({
   base,
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
-  build: { target: 'es2022', outDir: android ? 'dist-android' : 'dist' },
+  build: {
+    target: 'es2022',
+    outDir: android ? 'dist-android' : 'dist',
+    // O acervo é estável entre atualizações do motor. Mantê-lo em um
+    // arquivo próprio permite reaproveitar o cache e jogar sem conexão.
+    rolldownOptions: {
+      output: {
+        codeSplitting: { groups: [{ name: 'historias', test: /[\\/]conteudo[\\/]storylets[\\/]/ }] },
+      },
+    },
+  },
   plugins: [
     !android &&
     VitePWA({
@@ -37,7 +47,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,webmanifest}'],
         cleanupOutdatedCaches: true,
       },
     }),

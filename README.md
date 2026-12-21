@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Horizontes-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1016-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Efeito%20em%20cadeia-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1024-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,22 @@
 
 ---
 
-## 🆕 Horizontes · 20/12/2026
+## 🆕 Efeito em cadeia · 20/12/2026
+
+**Uma padaria perde energia na terça-feira. Anos depois, quem vai manter as baterias de um observatório?**
+
+Aos 18 anos, entre em **Dinheiro → Empresas → Horizontes → Ciência → Bairro**. Ouça Helena e Caio. Você pode contratar um fornecedor, fabricar a instalação, disputar um edital ou deixar a cooperativa negociar. O resultado depende de caixa, prazo, confiança e formação profissional. A história fica disponível para quem herdar a partida.
+
+- Em **Bairro → Linha das Dez**, compare o horário da escola com o da fábrica. Há uma terceira rota que passa pelas duas. Nos **Encontros do bairro**, procure Joana e Bia. A lista de passageiros de uma e o mapa de quedas de energia da outra podem mudar a conta.
+- Em **SISIC**, toque em **Delegar tudo ao conselho**. O mandato inclui pró-labore, pesquisa, abertura de serviços e uma tesouraria que divide o limite do mercado com a carteira pessoal. Escolha **Proteger**, **Equilibrar** ou **Expandir**. Toque numa linha do fluxo para ver as empresas envolvidas.
+- Na **Oficina**, procure “padarias” ou um código entre 1 e 3.000. Verifique os requisitos, financie o ensaio, repita a medição e leve a solução ao mercado. Nem todo lançamento se paga.
+- Em **Mundo**, leve programas ao voto. Em **Cosmos**, financie um programa ano a ano. A falta de caixa suspende o trabalho. O arquivo reúne as projeções de futuro.
+
+O grupo comporta até 24 empresas. A Oficina combina 30 linhas de pesquisa com públicos e técnicas. Os oito países comerciais adicionais usam os blocos diplomáticos existentes. Os resultados do conselho variam com a conjuntura.
+
+[Ver os testes, as telas e os limites da simulação](docs/efeito-em-cadeia.md) · [Consultar o catálogo da Oficina](docs/oficina.csv)
+
+## Horizontes · 20/12/2026
 
 **Quanto do seu dia você gastou tentando organizar o próprio dia?** Essa é a primeira pergunta que sua empresa pode investigar.
 

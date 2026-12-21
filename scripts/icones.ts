@@ -10,8 +10,8 @@ import { deflateSync } from 'node:zlib';
 import { RAIZ } from './disco.ts';
 
 type Ponto = [number, number];
-const FUNDO: [number, number, number] = [0x0e, 0x14, 0x20];
-const TRACO: [number, number, number] = [0xe8, 0xb8, 0x4a];
+const FUNDO: [number, number, number] = [0x0c, 0x20, 0x32];
+const TRACO: [number, number, number] = [0xff, 0xcf, 0x79];
 
 function bezier(p0: Ponto, p1: Ponto, p2: Ponto, p3: Ponto, n: number): Ponto[] {
   const pts: Ponto[] = [];
@@ -27,11 +27,12 @@ function bezier(p0: Ponto, p1: Ponto, p2: Ponto, p3: Ponto, n: number): Ponto[] 
 }
 
 // Mesma trajetória de src/ui/Marca.tsx, no espaço 512×512.
-const CAMINHO = [...bezier([104, 404], [184, 404], [196, 268], [276, 244], 80), ...bezier([276, 244], [356, 220], [372, 168], [410, 108], 80)];
+const ORIGINAL = [...bezier([104, 404], [184, 404], [196, 268], [276, 244], 80), ...bezier([276, 244], [356, 220], [372, 168], [410, 108], 80)];
+const CAMINHO = ORIGINAL.map(([x,y]):Ponto=>[256 + (x-256)*.86,256 + (y-256)*.86]);
 const CIRCULOS: [number, number, number][] = [
-  [104, 404, 30],
-  [276, 244, 24],
-  [410, 108, 42],
+  [125, 383, 31],
+  [273, 246, 27],
+  [388, 129, 38],
 ];
 
 function distSegmento(px: number, py: number, a: Ponto, b: Ponto): number {
@@ -65,14 +66,18 @@ function desenhar(tamanho: number, opcoes: { raio: number; zoom: number; semFund
       let d = Infinity;
       for (let i = 1; i < CAMINHO.length; i++) d = Math.min(d, distSegmento(dx, dy, CAMINHO[i - 1]!, CAMINHO[i]!) - 17);
       for (const [cx, cy, r] of CIRCULOS) d = Math.min(d, Math.hypot(dx - cx, dy - cy) - r);
+      const arco = Math.abs(Math.hypot(dx - 256,dy - 256) - 183) - 6;
+      const planeta = Math.hypot(dx - 82,dy - 199) - 17;
+      const anel = Math.max(0, Math.min(1, .5 - Math.min(arco,planeta) * escala * opcoes.zoom));
+      const tinta = [94,214,197];
       const traco = Math.max(0, Math.min(1, 0.5 - d * escala * opcoes.zoom)) * fundo;
       const o = (py * tamanho + px) * 4;
       if (opcoes.semFundo) {
-        for (let c = 0; c < 3; c++) rgba[o + c] = TRACO[c]!;
-        rgba[o + 3] = Math.round(traco * 255);
+        for (let c = 0; c < 3; c++) rgba[o + c] = Math.round(TRACO[c]! * traco + tinta[c]! * (1-traco));
+        rgba[o + 3] = Math.round(Math.max(traco,anel) * 255);
         continue;
       }
-      for (let c = 0; c < 3; c++) rgba[o + c] = Math.round(FUNDO[c]! * (1 - traco / Math.max(fundo, 1e-9)) + TRACO[c]! * (traco / Math.max(fundo, 1e-9)));
+      for (let c = 0; c < 3; c++) rgba[o + c] = Math.round((FUNDO[c]! * (1-anel) + tinta[c]! * anel) * (1 - traco / Math.max(fundo, 1e-9)) + TRACO[c]! * (traco / Math.max(fundo, 1e-9)));
       rgba[o + 3] = Math.round(fundo * 255);
     }
   }

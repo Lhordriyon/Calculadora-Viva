@@ -67,13 +67,11 @@ jobs:
             fi
           done
       - name: Ligar a aceleração do emulador (KVM)
-        if: github.event_name == 'workflow_dispatch'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Instalar e jogar num Android emulado (abre, começa uma vida, fecha à força e a vida continua)
-        if: github.event_name == 'workflow_dispatch'
         timeout-minutes: 30
         run: bash scripts/android-emulador.sh android/app/build/outputs/apk/release/app-release.apk
       - name: Publicar no link fixo

@@ -341,7 +341,7 @@ export function anoDosConselhos(e: EstadoVida, c: Conteudo, empresas: readonly E
 
 // ---------------------------------------------------------------- a decisão de quem joga (folha do grupo, sem ficha)
 
-export type OperacaoGovernanca = { tipo: 'sisic'; ativo: boolean } | { tipo: 'governanca'; empresa: string; autonomia: Autonomia; mandato: Mandato };
+export type OperacaoGovernanca = { tipo: 'sisic'; ativo: boolean; completo?: boolean } | { tipo: 'governanca'; empresa: string; autonomia: Autonomia; mandato: Mandato };
 
 export function ehOperacaoDeGovernanca(op: { tipo: string }): op is OperacaoGovernanca {
   return op.tipo === 'governanca' || op.tipo === 'sisic';
@@ -363,7 +363,7 @@ export function motivoParaNaoOperarGovernanca(e: EstadoVida, op: OperacaoGoverna
 }
 
 export function operarGovernanca(e: EstadoVida, op: OperacaoGovernanca, reg: Mudanca[]): { texto: string; resumo: string } {
-  if (op.tipo === 'sisic') return delegar(e, reg, op.ativo);
+  if (op.tipo === 'sisic') return delegar(e, reg, op.ativo, op.completo === true);
   const emp = e.entidades[op.empresa]!;
   if (autonomiaDe(emp) !== op.autonomia) definirTexto(e, reg, emp.id, 'autonomia', op.autonomia);
   if (mandatoDe(emp) !== op.mandato) definirTexto(e, reg, emp.id, 'mandato', op.mandato);

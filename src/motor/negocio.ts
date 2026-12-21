@@ -389,7 +389,7 @@ export function anoDoNegocio(e: EstadoVida, c: Conteudo, emp: Entidade, fase: Mo
   // O valor vai para os fundamentos: o caixa e a obra, mais o maior entre os ativos a preço de venda e o lucro vezes o múltiplo.
   const ativos = (n['capacidade'] ?? 0) * eco.giro * VALOR_DE_VENDA_DOS_ATIVOS + estrutura.ativosDoApoio;
   const multiplo = eco.multiplo * (emp.q['na_bolsa'] ? 1 + PREMIO_DA_BOLSA : 1);
-  const alvo = Math.max(0, Math.max(0, n['caixa'] ?? 0) + (n['obra'] ?? 0) * eco.giro + Math.max(ativos, multiplo * Math.max(0, lucro)) - (n['divida'] ?? 0));
+  const alvo = Math.max(0, Math.max(0, n['caixa'] ?? 0) + (n.receber_v ?? 0) + (n['obra'] ?? 0) * eco.giro + Math.max(ativos, multiplo * Math.max(0, lucro)) - (n['divida'] ?? 0));
   definirNumero(e, reg, id, 'valor', Math.round((n['valor'] ?? 0) + (alvo - (n['valor'] ?? 0)) * 0.5), 'empresa');
   definirNumero(e, reg, id, 'lucro', Math.round(lucro), 'empresa');
   definirNumero(e, reg, id, 'receita', Math.round(vendas + publicidade), 'negocio');

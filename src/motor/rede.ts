@@ -56,7 +56,8 @@ export function apoioLocal(e: EstadoVida, id: Regiao) {
   const relacao = id === 'pais' ? pais(e).n['aprovacao'] ?? 50 : e.entidades[id]?.n['relacao'] ?? 50;
   const modelo = pais(e).n['via_iris'];
   const resultado = (modelo === 1 ? 6 : modelo === 2 ? -3 : 0) + (id === 'pais' && pais(e).n['via_mata'] === 2 ? 5 : 0);
-  const exemplo = Math.min(10, convenios(e).length * 2);
+  const exemplo = Math.min(10, convenios(e).length * 2) +
+    Math.min(3,Math.floor((pais(e).n.beneficio_v ?? 0) / 40)) + (pais(e).n.cap_auditoria ? 2 : 0);
   const crise = pais(e).q['crise'] ? 10 : 0;
   const imagem = rosto(e) ? ((eu(e).n['popularidade'] ?? 50) - 45) / 4 : 0;
   return Math.max(10, Math.min(90, Math.round(35 + relacao / 3 + resultado + exemplo + imagem - crise +
@@ -116,7 +117,9 @@ export function concierge(e: EstadoVida) {
     (n['saude'] ?? 50) < 60 ? 'repouso' : (n['felicidade'] ?? 50) < 60 ? 'passeio' :
     descobriu(e, 'pele') && (n['aparencia'] ?? 50) < 60 ? 'estilo' : e.ano % 2 ? 'aprender' : 'passeio';
   const lugar = e.entidades['lugar']?.nome ?? 'casa';
-  const novidade = pais(e).n['via_mata'] === 2 && e.ano % 3 === 0 ? 'um parque na nascente' : ['um cinema ao ar livre', 'uma oficina de fotografia', 'uma noite de jazz', 'um jardim de esculturas', 'um jantar às cegas', 'uma sessão de planetário'][(e.ano + turno) % 6];
+  const novidade = pais(e).n.caio_v === 2 && e.ano % 3 === 1 ? 'a oficina de Caio, o técnico da padaria' :
+    pais(e).n.cap_lazer && e.ano % 2 === 0 ? 'um concerto tátil criado pelo seu laboratório' :
+    pais(e).n['via_mata'] === 2 && e.ano % 3 === 0 ? 'um parque na nascente' : ['um cinema ao ar livre', 'uma oficina de fotografia', 'uma noite de jazz', 'um jardim de esculturas', 'um jantar às cegas', 'uma sessão de planetário'][(e.ano + turno) % 6];
   const texto = {
     repouso: 'Você parece sem fôlego. Reservei a manhã para uma caminhada leve e protegi a noite de reuniões.',
     passeio: 'Sábado em ' + lugar + '. Descobri ' + novidade + '. Deixei a tarde livre para você escolher com quem ir.',

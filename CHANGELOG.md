@@ -4,6 +4,19 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Efeito em cadeia · 20/12/2026
+
+- A Linha das Dez oferece três trajetos, com vagas, remuneração, panes, custos e gestão pelo conselho. Oito cenas com 18 escolhas ligam a escola de Joana e o rádio de Bia à economia do bairro.
+- A capa, a padaria, a escola e a feira ganharam ilustrações originais. O painel do SISIC compara visualmente o dinheiro que entrou e o que saiu. A linha do tempo identifica a variação anual do patrimônio.
+- Corrigida a contagem de atendimentos quando a assembleia aprova um programa no lugar de outro.
+- A rua de Helena liga uma venda a prazo, emprego, formação profissional, reserva elétrica e missões. Um registro de datas atravessa a sucessão.
+- O SISIC administra até 24 empresas, com reserva por estratégia, remuneração do dono, pesquisa, tesouraria, avaliação de aquisição parcial e revisão após a compra. Os mandatos antigos mantêm as autorizações anteriores.
+- O jogador consulta entradas e saídas por empresa. Vender, receber e recolher impostos são eventos diferentes.
+- A Oficina permite pesquisar 3.000 combinações. A implementação exige caixa, operação e clientes. O comércio ganhou oito destinos fictícios ligados aos blocos e a assembleia ganhou três programas.
+- Cosmos recebeu sete missões anuais e ciclos de ficção posteriores. O arquivo de projeções permanece acessível.
+- O acervo de histórias usa um arquivo próprio para o cache offline. Novo ícone e comparativo de telas no [relatório](docs/efeito-em-cadeia.md).
+- A verificação das dinastias usa a capacidade do mercado no momento da aplicação. A publicação de Android passa pela instalação, abertura e recuperação de uma vida no emulador.
+
 ## Horizontes · 20/12/2026
 
 - Treze projetos de pesquisa conectam vida pessoal, IA, robótica, água, biodiversidade, atendimento público, energia e órbita. Os avanços ficam no país. As escolhas de quatro projetos deixam efeitos na geração seguinte.

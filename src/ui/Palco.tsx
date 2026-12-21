@@ -77,9 +77,12 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
   }, [chave]);
 
   if (p) {
+    const ilustra = ['o_onibus_das_dez','dezoito_assinaturas','a_conta_da_van','a_chave_de_boca'].includes(p.storylet)
+      ? 'joana' : ['o_radio_da_cozinha','o_chiado_no_telescopio','o_arquivo_da_chuva','a_primeira_escuta'].includes(p.storylet) ? 'bia' : '';
     return (
       <div class="palco com-evento">
         <section class="cartao-evento" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
+          {ilustra && <img width="1152" height="384" class="v-panorama" alt="" src={import.meta.env.BASE_URL+'cenas/'+ilustra+'.webp'} />}
           <p class="quando">
             {anos(vida.idade)} · {vida.ano}
           </p>

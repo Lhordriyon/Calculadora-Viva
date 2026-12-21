@@ -63,6 +63,19 @@ function noCaixa(entrada: Entrada | undefined, id: string, r: string, sinal: 1 |
   return v;
 }
 
+// Fora da entrada 'ano', somente o insumo da operação efetivamente entregue.
+// Não tratar investimento, recebimento de fatura ou dividendos como insumos.
+export function custoAdicionalDoAno(e: EstadoVida, id: string, ano: number) {
+  let valor = 0;
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ano < ano) break;
+    if (h.ano !== ano || !/^(rua:|oferta:|assembleia:|linha:viagem)/.test(h.ref ?? '')) continue;
+    valor += noCaixa(h,id,'fretamento',-1) + noCaixa(h,id,'luz',-1) + noCaixa(h,id,'oferta_v',-1);
+  }
+  return valor;
+}
+
 /** A demonstração individual de uma pessoa jurídica, com os números do último ano fechado. */
 export function demonstracaoDe(e: EstadoVida, emp: Entidade, entrada = entradaDoAno(e), c?: Conteudo): Demonstracao {
   const id = emp.id;
@@ -71,7 +84,7 @@ export function demonstracaoDe(e: EstadoVida, emp: Entidade, entrada = entradaDo
   // e da verba de marketing (uma estimativa declarada).
   const insumos = deFora(emp)
     ? receita * (1 - economiaDo(c?.setores.get(emp.t['setor'] ?? '')).margem + (emp.n['marketing'] ?? 0))
-    : noCaixa(entrada, id, 'atendimento', -1) + noCaixa(entrada, id, 'insumos', -1) + noCaixa(entrada, id, 'materiais', -1) + noCaixa(entrada, id, 'anuncios', -1) + noCaixa(entrada, id, 'publicidade', -1);
+    : custoAdicionalDoAno(e,id,entrada?.ano ?? e.ano) + noCaixa(entrada,id,'oferta_v',-1) + noCaixa(entrada, id, 'atendimento', -1) + noCaixa(entrada, id, 'insumos', -1) + noCaixa(entrada, id, 'materiais', -1) + noCaixa(entrada, id, 'anuncios', -1) + noCaixa(entrada, id, 'publicidade', -1);
   return {
     id,
     nome: emp.nome,
@@ -237,7 +250,9 @@ export function analiseDoCade(e: EstadoVida, c: Conteudo, setor: string, alvo: s
 }
 
 const rubricas: Record<string, string> = {
-  implantacao: 'Implantação de serviços', laboratorio: 'Protótipos', licencas: 'Licenças', atendimento: 'Atendimento', assinatura: 'Serviços ao dono',
+  passagens: 'Passagens da linha noturna', fretamento: 'Transporte e manutenção',
+  carteira: 'Rendimento da tesouraria', servico_publico: 'Contratos públicos', integracao: 'Integração de aquisições', luz: 'Instalação de energia', fatura: 'Recebimento de venda anterior', missao: 'Missão orbital',
+  produto_v: 'Produtos da oficina', oferta_v: 'Produção e distribuição', implantacao: 'Implantação de serviços', laboratorio: 'Protótipos', licencas: 'Licenças', atendimento: 'Atendimento', assinatura: 'Serviços ao dono',
   materiais: 'Insumos e frete', anuncios: 'Marketing externo', pesquisa: 'Pesquisa e desenvolvimento', estrutura: 'Equipe e estrutura',
   vendas: 'Vendas', exportacao: 'Exportações', publicidade: 'Publicidade', insumos: 'Insumos e anúncios',
   custos: 'Estrutura, equipe e pesquisa', imposto: 'Impostos', juros: 'Juros', amortizacao: 'Pagamento de dívida',
@@ -252,19 +267,25 @@ export function fluxoDoGrupo(e: EstadoVida) {
   const ano = entradaDoAno(e);
   const ids = new Set(doGrupo(e).map(x => x.id));
   const linhas = new Map<string, number>();
-  let pago = 0;
+  let pago = 0, financeiro = 0;
+  const origem = new Map<string, { nome:string; valor:number; motivo:string }[]>();
   for (const h of e.historico) {
-    if (!ano || h.ano !== ano.ano || (h !== ano && !h.ref?.startsWith('descoberta:') && !h.ref?.startsWith('laboratorio:') && !['rede:servico', 'sisic:ano', 'conselho:decidiu', 'valor:decidiu'].includes(h.ref ?? ''))) continue;
+    if (!ano || h.ano !== ano.ano || (h !== ano && !/^(rua:|assembleia:|oficina:|oferta:|linha:|missao:|horizonte:produzir)/.test(h.ref ?? '') && !h.ref?.startsWith('descoberta:') && !h.ref?.startsWith('laboratorio:') && !['rede:servico', 'sisic:ano', 'conselho:decidiu', 'valor:decidiu'].includes(h.ref ?? ''))) continue;
     for (const m of h.mudancas ?? []) {
       if (!m.d || m.r === 'papel' || !m.c.endsWith('.caixa') || !ids.has(m.c.slice(0, -6)) || ids.has(m.p ?? '')) continue;
       if (m.r === 'pro_labore' && m.p === 'eu') pago -= m.d;
       const titulo = rubricas[m.r ?? ''] ?? (m.d > 0 ? 'Outras entradas' : 'Outras saídas');
       const k = (m.d > 0 ? '+ ' : '− ') + titulo;
+      if (m.r === 'carteira') financeiro += m.d;
+      const itens = origem.get(k) ?? [];
+      itens.push({ nome:e.entidades[m.c.slice(0,-6)]!.nome, valor:m.d,
+        motivo:h === ano ? '' : (h.resumo || h.texto.split('.')[0]!) });
+      origem.set(k,itens);
       linhas.set(k, (linhas.get(k) ?? 0) + m.d);
     }
   }
   const itens = [...linhas].sort((a, b) => b[1] - a[1]);
   const entradas = itens.reduce((s, [, v]) => s + Math.max(0, v), 0);
   const saidas = itens.reduce((s, [, v]) => s - Math.min(0, v), 0);
-  return { ano: ano?.ano, linhas: itens, pago, entradas, saidas, saldo: entradas - saidas };
+  return { ano: ano?.ano, linhas: itens, pago, financeiro, origem, entradas, saidas, saldo: entradas - saidas };
 }

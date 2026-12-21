@@ -3,9 +3,10 @@
  * "lugar.desemprego", "fumante"). Sem ponto, o caminho é de quem joga (`eu`).
  * O que não é campo é qualidade (valor 0 quando não existe).
  */
+import { PAIS_V, PESSOA_V, TEXTOS_V } from './atlas.ts';
 import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
 import { ATIVOS, CLASSES, CONTAS, ENTIDADES, FILHOS, PARCEIROS, POLITICAS, papelBase } from './constantes.ts';
-import { BOLSA, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, VALOR_POR_FUNCIONARIO } from './regras.ts';
+import { HOLDING, BOLSA, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
 import type { Entidade, EstadoVida, Qualidade } from './tipos.ts';
 
@@ -37,8 +38,8 @@ export interface DefCampo {
 }
 
 const PESSOA: Record<string, DefCampo> = {
-  ...Object.fromEntries(['projeto_h', 'incubar_h', 'relatorio_h', 'rosto_h', 'consulta_h', 'diario_h', 'rotina_h', 'via_h', 'par_h', ...PASTAS.map(x => 'pasta_' + x)].map(k => [k, { tipo: 'texto', sistema: 'historia' } satisfies DefCampo])),
-  ...Object.fromEntries(['ano_familia', 'filhos_inicio', 'teto_h', 'inicio_guia', 'ano_guia', 'convite_h', ...RAMO_IDS.map(x => 'plano_' + x)].map(k => [k, { tipo: 'num', sistema: 'historia' } satisfies DefCampo])),
+  ...Object.fromEntries([...TEXTOS_V, 'projeto_h', 'incubar_h', 'relatorio_h', 'rosto_h', 'consulta_h', 'diario_h', 'rotina_h', 'via_h', 'par_h', ...PASTAS.map(x => 'pasta_' + x)].map(k => [k, { tipo: 'texto', sistema: 'historia' } satisfies DefCampo])),
+  ...Object.fromEntries([...PESSOA_V, 'ano_familia', 'filhos_inicio', 'teto_h', 'inicio_guia', 'ano_guia', 'convite_h', ...RAMO_IDS.map(x => 'plano_' + x)].map(k => [k, { tipo: 'num', sistema: 'historia' } satisfies DefCampo])),
   sisic: { tipo: 'texto', sistema: 'poder' },
   saude: { tipo: 'num', sistema: 'corpo', limites: [0, 100] },
   felicidade: { tipo: 'num', sistema: 'humor', limites: [0, 100] },
@@ -157,8 +158,10 @@ const LUGAR: Record<string, DefCampo> = {
 };
 
 const PAIS: Record<string, DefCampo> = {
-  ...Object.fromEntries(['falhas_h', 'investido_h', 'carta_h', 'habitat_h', 'era', 'margem_era', 'dados_era', 'eco_era', 'potencia_era', ...PERGUNTAS.map(x => 'via_' + x),
+  ...Object.fromEntries([...PAIS_V, 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', 'era', 'margem_era', 'dados_era', 'eco_era', 'potencia_era', ...PERGUNTAS.map(x => 'via_' + x),
     ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(k => [k, { tipo: 'num', sistema: 'mundo' } satisfies DefCampo])),
+  patentes_v: { tipo: 'texto', sistema: 'historia' },
+  medidas_v: { tipo: 'texto', sistema: 'historia' },
   mensagem_era: { tipo: 'texto', sistema: 'historia' },
   nome: { tipo: 'texto', sistema: 'mundo', derivado: true },
   /** Inflação do último ano, em %. */
@@ -283,7 +286,7 @@ export function capacidadeDoMercado(e: EstadoVida): number {
 }
 
 /**
- * O dinheiro de quem joga que está no mercado: a carteira dele e o caixa das holdings que a dupla do valor aplica.
+ * O mercado é compartilhado pela carteira pessoal, pela dupla do valor e pela tesouraria do SISIC.
  * Acima do que o mercado comporta, só a parte que cabe rende (ou perde): `parteQueCabe` é essa fração, a mesma para a
  * carteira e para a holding (economia.ts e valor.ts).
  */
@@ -291,8 +294,31 @@ export function aplicadoNoMercado(e: EstadoVida): number {
   const n = e.entidades['eu']?.n ?? {};
   let total = 0;
   for (const a of ATIVOS) total += Math.max(0, n[a] ?? 0);
-  for (const emp of empresasDe(e)) if (emp.q['holding'] && emp.q['dupla_do_valor']) total += Math.max(0, emp.n['caixa'] ?? 0);
+  for (const emp of empresasDe(e)) {
+    if (emp.q['holding'] && emp.q['dupla_do_valor']) total += Math.max(0, emp.n['caixa'] ?? 0);
+    else total += caixaDeTesouraria(e,emp);
+  }
   return total;
+}
+export function reservaOperacional(e: EstadoVida, emp: Entidade, custos = (emp.n['receita'] ?? 0) - (emp.n['lucro'] ?? 0)): number {
+  if (emp.q['holding']) return HOLDING.estrutura * 1.25;
+  const pais = e.entidades['pais'];
+  const meses = pais?.q['crise'] ? 6 : pais?.q['recessao'] || (emp.n['divida'] ?? 0) > 0 ? 4 : 3;
+  const perfil = e.entidades.eu?.t.sisic === 'geral' && e.entidades.eu?.t.prioridade_v;
+  const creditoCaro = e.entidades.eu?.t.sisic === 'geral' && (pais?.n.juros ?? 0) - (pais?.n.inflacao ?? 0) >= 20;
+  const extra = perfil === 'caixa' ? 3 : creditoCaro ? 2 : perfil === 'crescer' && meses === 3 ? -1 : 0;
+  return Math.max(0, custos) * (meses + extra) / 12 + (emp.n.receber_v ?? 0) * .15;
+}
+
+// Tesouraria nacional de liquidez diária. Separa o giro, a dívida e
+// os recebíveis expostos a atrasos. A política só nasce no mandato amplo.
+export function caixaDeTesouraria(e:EstadoVida, x:Entidade):number {
+  const t = e.entidades.eu?.t;
+  if (t?.sisic !== 'geral' || t.tesouraria_v !== 'sim' || x.t.pais || x.q.dupla_do_valor) return 0;
+  const giro = reservaOperacional(e,x);
+  const livre = (x.n.caixa ?? 0) - giro - (x.n.divida ?? 0) - (x.n.receber_v ?? 0);
+  const fracao = t.prioridade_v === 'crescer' ? .45 : t.prioridade_v === 'caixa' ? .9 : .7;
+  return livre >= 10000 ? Math.floor(livre * fracao) : 0;
 }
 export function parteQueCabe(e: EstadoVida): number {
   const aplicado = aplicadoNoMercado(e);
@@ -422,6 +448,8 @@ const CONTA: Record<string, DefCampo> = {
 
 const EMPRESA: Record<string, DefCampo> = {
   nucleo: { tipo: 'texto', sistema: 'carreira' },
+  ...Object.fromEntries(['compra_v','ano_compra_v','esperado_v','receber_v','base_v','produto_v','idade_v','atendidos_v'].map(k => [k, { tipo: 'num', sistema: 'dinheiro' } satisfies DefCampo])),
+  modelo_v: { tipo: 'texto', sistema: 'dinheiro' },
   clientes_h: { tipo: 'num', sistema: 'dinheiro' },
   /** Recomprar a maioria cabe no bolso de quem joga? (1 ou 0; a história da oferta contra quem joga, bloco H7). */
   recompra_cabe: { tipo: 'num', sistema: 'dinheiro', derivado: true },

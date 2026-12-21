@@ -74,3 +74,19 @@ describe('o ano em etapas declaradas', () => {
     expect(cobre('eu.voto_*', 'eu.voto_centrao') && cobre('*', 'pais.juros') && !cobre('eu.renda', 'eu.renda_fixa')).toBe(true);
   });
 });
+
+it('todas as etapas do ano trocam informações observáveis no conjunto de vidas', () => {
+  // Usar leituras reais do gravador. Coringa no manifesto, por si só, não prova uma conexão.
+  const vizinhos = new Map<string, Set<string>>();
+  for (const [id,a] of gravado) {
+    const outros = new Set<string>();
+    for (const [outra,b] of gravado) {
+      if (id === outra) continue;
+      if ([...a.livro,...a.escreve].some(k=>b.le.has(k)) || [...b.livro,...b.escreve].some(k=>a.le.has(k))) outros.add(outra);
+    }
+    vizinhos.set(id,outros);
+  }
+  const alcancadas = new Set(['empresa']);
+  for (const etapa of alcancadas) for (const vizinha of vizinhos.get(etapa) ?? []) alcancadas.add(vizinha);
+  expect(ETAPAS_DO_ANO.filter(e=>!alcancadas.has(e.id)).map(x=>x.id)).toEqual([]);
+});

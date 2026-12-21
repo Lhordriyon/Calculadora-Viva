@@ -120,13 +120,14 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, escolherDeInicio = 
   });
 
   return (
-    <main class="abertura">
-      <Marca />
-      <h1>
-        Trajetória
-        <small>sua vida, suas escolhas</small>
-      </h1>
-      <p>Uma vida inteira em poucos minutos. Você pode tentar quase tudo; o mundo vai reagir.</p>
+    <main class={escolhendo ? 'abertura' : 'abertura v-inicio'}>
+      {escolhendo ? <header class="v-criar"><Marca /><h1>Criar o personagem</h1></header> : <>
+        <header class="v-capa">
+          <img src={import.meta.env.BASE_URL + 'cenas/trajetoria.webp'} alt="" />
+          <h1>Trajetória<small>sua vida, suas escolhas</small></h1>
+        </header>
+        <p class="v-lema">O que você faz hoje pode mudar a vida de quem vem depois.</p>
+      </>}
       {aviso && (
         <p class="aviso-save" role="status">
           {aviso}

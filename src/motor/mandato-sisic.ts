@@ -1,7 +1,6 @@
-import { donaDe, empresasDe } from './campos.ts';
+import { donaDe, empresasDe, reservaOperacional } from './campos.ts';
 import { movimentar } from './economia.ts';
-import { definirTexto, perder, somar } from './livro.ts';
-import { HOLDING } from './regras.ts';
+import { definirNumero, definirTexto, perder, somar } from './livro.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 // A preferência pertence ao proprietário. O mandato individual fica intacto ao delegar.
@@ -9,22 +8,24 @@ export function sisicAtivo(e: EstadoVida): boolean {
   return e.entidades['eu']?.t['sisic'] === 'geral';
 }
 
-export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean): { texto: string; resumo: string } {
+export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean, completo = false): { texto: string; resumo: string } {
   if (ativo) {
     for (const x of empresasDe(e)) if (x.q['dupla_do_valor']) perder(e, reg, x.id, 'dupla_do_valor', 'dupla');
   }
+  if (ativo && completo) {
+    definirTexto(e, reg, 'eu', 'tesouraria_v', 'sim');
+    definirTexto(e, reg, 'eu', 'auto_v', 'sim');
+    definirTexto(e, reg, 'eu', 'incubar_h', 'sim');
+    if (!e.entidades.eu!.t.projeto_h && !e.entidades.eu!.n.teto_h) definirNumero(e, reg, 'eu', 'teto_h', 12000);
+  }
+  if (!ativo && e.entidades.eu!.n.linha_v === 4) definirNumero(e,reg,'eu','linha_v',0);
   definirTexto(e, reg, 'eu', 'sisic', ativo ? 'geral' : '');
   return ativo
     ? { texto: 'Você delegou o grupo inteiro ao SISIC, inclusive o pró-labore e as próximas empresas. As diretorias prestarão contas a cada ano.', resumo: 'delegou o grupo ao SISIC' }
     : { texto: 'Você retomou o grupo. Voltam os mandatos e dividendos individuais. O pró-labore automático termina aqui.', resumo: 'retomou o comando do grupo' };
 }
 
-export function reserva(e: EstadoVida, emp: Entidade, custos = (emp.n['receita'] ?? 0) - (emp.n['lucro'] ?? 0)): number {
-  if (emp.q['holding']) return HOLDING.estrutura * 1.25;
-  const pais = e.entidades['pais'];
-  const meses = pais?.q['crise'] ? 6 : pais?.q['recessao'] || (emp.n['divida'] ?? 0) > 0 ? 4 : 3;
-  return Math.max(0, custos) * meses / 12;
-}
+export const reserva = reservaOperacional;
 
 // Remuneração variável após impostos no modelo anual. Só as controladoras diretas
 // pagam. O pró-labore é despesa, nunca uma segunda distribuição do mesmo lucro.

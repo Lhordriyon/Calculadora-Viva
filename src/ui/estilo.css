@@ -282,6 +282,73 @@ button {
   font-size: 16px;
 }
 
+.abertura.v-inicio {
+  padding-top: 0;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  gap: 11px;
+}
+
+.abertura .v-capa {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  flex: 1 0 auto;
+  margin: 0 -20px;
+  min-height: clamp(250px, 42dvh, 580px);
+  padding: calc(135px + env(safe-area-inset-top)) 10px 24px;
+  background: #081b25;
+}
+
+.v-capa img, .v-capa::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  z-index: -1;
+}
+
+.v-capa::after {
+  content: '';
+  background: linear-gradient(transparent 54%, #051721aa 76%, #061521 98%);
+}
+
+.v-capa h1 {
+  color: #fff3ce;
+  text-align: center;
+  letter-spacing: .09em;
+  font-size: clamp(28px, 9vw, 48px);
+  gap: 10px;
+  text-shadow: 0 2px 8px #061521;
+}
+
+.v-capa h1 small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #ffd07c;
+  letter-spacing: .2em;
+}
+
+.abertura .v-lema {
+  max-width: 34ch;
+  align-self: center;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 16px;
+  color: var(--texto);
+  margin: 5px auto;
+}
+
+.v-criar { display: flex; align-items: center; gap: 12px; }
+.v-criar .marca { width: 44px; height: 44px; flex-shrink: 0; }
+.v-criar h1 { font-size: 22px; letter-spacing: 0; text-transform: none; }
+.v-barra-caixa { height: 7px; margin: 0 0 12px; border-radius: 6px; background: var(--borda); }
+.v-barra-caixa i { display: block; height: 100%; border-radius: inherit; background: var(--turquesa); }
+.v-barra-caixa.saida i { background: var(--felicidade); }
+
 .origem {
   display: grid;
   gap: 12px;
@@ -2381,3 +2448,35 @@ button {
 .hz-opcoes button { flex: 1 1 102px; }
 .hz-mapa { width: 100%; background: #102436; border-radius: 12px; }
 .hz-item { padding-top: 10px; border-top: 1px solid var(--borda); }
+
+/* Efeito em cadeia */
+#mesa-do-sisic { scroll-margin-top: 84px; }
+.v-abas { display: flex; gap: 4px; flex-wrap: wrap; background: var(--superficie-2); padding: 4px; border-radius: 14px; }
+.v-abas button { min-height: 46px; min-width: 0; flex: 1 1 74px; font-size: 14px; width: auto; border: none; color: var(--texto); background: transparent; border-radius: 10px; padding: 7px 4px; font-weight: 650; }
+.v-abas button[aria-pressed=true] { color: white; background: #14645d; }
+.v-filtros { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,115px),1fr)); gap: 10px; }
+.v-select { min-width: 0; }
+.v-causas section { border-inline-start: 2px solid var(--turquesa); padding-inline-start: 12px; }
+.v-causas small { display: block; }
+.v-panorama { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; }
+.v-padaria > .v-panorama { width: calc(100% + 30px); max-width: none; margin: -15px -15px 2px; border-radius: 17px 17px 0 0; aspect-ratio: 2.3; object-position: 35% 48%; }
+.cartao-evento .v-panorama { margin: 0 0 10px; max-height: 15dvh; flex: none; }
+@media (max-height: 620px) { .cartao-evento .v-panorama { display: none; } }
+.hz .v-turno[open] > .v-turno-corpo { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr); }
+.v-bancos { display: grid; grid-template-columns: repeat(9,1fr); gap: 4px; }
+.v-bancos i { background: var(--superficie-2); border: 1px solid var(--borda); border-radius: 6px 6px 2px 2px; height: 14px; }
+.v-bancos .aluno { background: #2fae9e; border: none; }
+.v-bancos .turno { background: #e69b51; border: none; }
+.v-turno-corpo small { line-height: 1.45; }
+.hz button.v-encontro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+}
+.v-encontro img { width: 100%; aspect-ratio: 3/1; object-fit: cover; }
+.v-encontro span { padding: 12px; }
+.v-busca { color: inherit; background: var(--superficie-2); font: inherit; min-height: 46px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--turquesa); }
+.sisic .v-conta { margin: 0; padding: 0; border: none; background: transparent; overflow-wrap: anywhere; }
+.sisic .v-conta summary { font-weight: 500; min-height: 44px; padding: 10px 0; }

@@ -20,8 +20,8 @@ export const financiadora = (e: EstadoVida) => grupo(e).sort((a, b) => dinheiroL
 export const sorte = (e: EstadoVida, chave: number) => misturar(e.semente, e.ano, chave) % 100;
 export const causas = (e: EstadoVida, refs: string[]) => [...new Set(refs.map(ref => e.historico.findLast(h => h.ref === ref)?.id).filter((id): id is number => id !== undefined))];
 
-export function noticia(e: EstadoVida, ref: string, texto: string, por: string[], reg: Mudanca[] = []) {
-  const ids = causas(e, por);
+export function noticia(e: EstadoVida, ref: string, texto: string, por: string[], reg: Mudanca[] = [], extras: number[] = []) {
+  const ids = [...new Set([...causas(e, por), ...extras])];
   const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref, texto, resumo: texto.split('.')[0]!, ...(ids.length ? { causas: ids } : {}) });
   lancar(e, h, reg);
 }
@@ -38,7 +38,8 @@ export function proposta(e: EstadoVida, p: Ensaio) {
   const ia = descobriu(e, 'iris');
   const memoria = Math.min(8, n['falhas_h'] ?? 0);
   const risco = Math.max(2, Math.ceil((12 + (p.meta - 2) * 3 + (pais(e).q['crise'] ? 10 : 0) - (ia ? 5 + memoria : 0)) * (revisao ? 0.5 : 1)));
-  const passo = Math.min(p.meta - feitos, 1 + Number(descobriu(e, 'atlas')) + Number(apoio && ia));
+  const passo = Math.min(p.meta - feitos, 1 + Number(descobriu(e, 'atlas')) + Number(apoio && ia)
+    + Number(!!pais(e).n.cap_ensino && p.ramo === 'vida') + Number(!!pais(e).n.cap_robo && p.ramo === 'rede'));
   const portas = ENSAIOS.filter(x => x.precisa.includes(p.id)).length;
   const urgencia = (p.id === 'agua' && (n['saude'] ?? 50) < 55) || (p.id === 'pulso' && (eu(e).n['saude'] ?? 50) < 60);
   const nota = (1 + portas + Number(cadeia) * 2 + Number(urgencia) * 5 + Number(p.id === 'iris') * 2) *

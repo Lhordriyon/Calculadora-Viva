@@ -36,14 +36,14 @@ import { sisicAtivo } from './mandato-sisic.ts';
 import { anoDaHolding, garantirRegistro, profundidade } from './societario.ts';
 import { fecharUnidadesDe, garantirUnidades, mudarCapacidade, moverUnidade, operarUnidade, produtivasDe, unidadesDe } from './unidades.ts';
 import { anoDasConcorrentes, mexerNaConcorrente, principalDe } from './concorrentes.ts';
-import { analiseDoCade } from './demonstracoes.ts';
+import { analiseDoCade, custoAdicionalDoAno } from './demonstracoes.ts';
 import { anoDosConselhos } from './governanca.ts';
 import { caixaAplicado } from './valor.ts';
 import { diluirPeloAporte, liberarParticipadas, mudarDona, refDaPessoa } from './societario.ts';
 import { exteriorNaEmpresa } from './diplomacia.ts';
 import { influenciaNegocios } from './influencia.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
-import { parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
+import { caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
 import type { Ativo } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -85,7 +85,7 @@ import {
   volatilidadeDaEmpresa,
 } from './regras.ts';
 import { aleatorio, normal, sortear } from './rng.ts';
-import { anoDoNegocio, empregosNaCidade, funcionariosDe, entradaQueMudou, garantirFundamentos, garraDaRival, lobbyDoAno, ocupacaoDe, ofertaDe, precoDoSetor, somarDemanda, type AnoDoNegocio } from './negocio.ts';
+import { anoDoNegocio, impostoDaEmpresa, empregosNaCidade, funcionariosDe, entradaQueMudou, garantirFundamentos, garraDaRival, lobbyDoAno, ocupacaoDe, ofertaDe, precoDoSetor, somarDemanda, type AnoDoNegocio } from './negocio.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { Entidade, EstadoVida, Genero, Mudanca } from './tipos.ts';
 
@@ -584,7 +584,7 @@ export function alvoDaTracao(e: EstadoVida, c: Conteudo, emp: Entidade, carga = 
  * com a fundação como causa; se a que afunda não é a que quem joga toca, ela
  * vem para a mesa dele (é dela que o evento fala).
  */
-export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>): void {
+export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>, fecharServicos?: () => void, fracaoInicio = 0): void {
   reorganizarGrupo(e, reg);
   // O lobby contratado (ou a regra sob medida) pode baixar os impostos do país (negocio.ts).
   lobbyDoAno(e, c);
@@ -593,7 +593,12 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
   // antes, para o dividendo subir até a holding no mesmo ano.
   for (const emp of empresasDe(e)) garantirRegistro(e, emp);
   const empresas = empresasDe(e).sort((a, b) => profundidade(e, b) - profundidade(e, a));
-  if (empresas.length === 0) return;
+  if (empresas.length === 0) { fecharServicos?.(); return; }
+  const carteira = new Map<Entidade,number>();
+  if (fracaoInicio && mercado?.renda_fixa !== undefined) for (const x of empresas) {
+    const capital = caixaDeTesouraria(e,x) * fracaoInicio;
+    if (capital > 0) carteira.set(x,capital);
+  }
   const carga = cargaDaMesa(e);
   const humor = humorDaBolsa(c, fase, mercado);
   let antes = 0;
@@ -611,6 +616,9 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
     if (!emp.t['pais']) impostos += ano.imposto;
     exportacaoBarrada(e, emp);
   }
+  // Os contratos, impostos e ensaios entram no mesmo exercício. A diretoria
+  // delibera sobre a receita completa antes de prometer o capital restante.
+  fecharServicos?.();
   // As contas nacionais (I-161): o que o grupo adicionou ao PIB, e o crescimento que isso puxa (antes das concorrentes,
   // que fecham o ano fazendo a clientela do setor caber no mercado do PIB novo).
   pesoNoPib(e, reg);
@@ -619,6 +627,22 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
   impostos += anoDasConcorrentes(e, c, fase, reg).imposto;
   // Os empregos que as empresas abriram e fecharam mexem no desemprego da cidade (o trabalho de quem joga e o da família leem).
   empregosNaCidade(e, reg, antes, depois);
+  // O contrato é decidido antes da taxa. Novas receitas não rendem neste
+  // exercício. A parte resgatada para cobrir a operação perde o rendimento.
+  for (const [x,inicial] of carteira) {
+    const aplicado = Math.min(inicial, caixaDeTesouraria(e,x));
+    carteira.set(x,aplicado);
+    if (!aplicado) continue;
+    const juros = Math.trunc(aplicado * (mercado?.renda_fixa ?? 0));
+    const imposto = Math.max(0,Math.round(juros * impostoDaEmpresa(e)));
+    const liquido = juros - imposto;
+    somar(e,reg,x.id,'caixa',juros,'carteira','tesouro');
+    somar(e,reg,x.id,'caixa',-imposto,'imposto','tesouro');
+    somar(e,reg,x.id,'impostos',imposto);
+    somar(e,reg,x.id,'lucro',liquido);
+    somar(e,reg,x.id,'valor',Math.max(-(x.n.valor ?? 0),liquido),'empresa');
+    impostos -= liquido;
+  }
   // Os conselhos com autonomia decidem o ano que vem, dentro do mandato que quem joga deu (governanca.ts).
   anoDosConselhos(e, c, empresasDe(e), mercado);
   // O caixa parado perde para a inflação, como o dinheiro de quem joga (etapa 02): o que a dupla do valor deixou
@@ -628,7 +652,7 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
   if (inflacao > 0) {
     const cabe = parteQueCabe(e);
     for (const emp of todasAsEmpresas(e)) {
-      const parado = (emp.n['caixa'] ?? 0) - caixaAplicado(e, emp) * cabe;
+      const parado = (emp.n['caixa'] ?? 0) - caixaAplicado(e, emp) * cabe - (carteira.get(emp) ?? 0);
       if (parado >= 1) somar(e, reg, emp.id, 'caixa', -parado * (inflacao / (1 + inflacao)), 'inflacao', 'reavaliacao');
     }
   }
@@ -639,7 +663,7 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
   }
   // O imposto que elas pagaram entra no Tesouro e baixa a dívida pública (em pontos do PIB).
   const pib = e.entidades['pais']?.n['pib'] ?? 0;
-  if (impostos > 0 && pib > 0) somar(e, reg, 'pais', 'divida', -(impostos / pib) * 100, 'impostos_das_empresas');
+  if (impostos !== 0 && pib > 0) somar(e, reg, 'pais', 'divida', -(impostos / pib) * 100, 'impostos_das_empresas');
   if (!c.porId.has(QUEBRA) || e.agenda.some((a) => a.evento === QUEBRA)) return;
   // Afunda a empresa que não pagou as contas dois anos seguidos, a que ficou sem estrutura ou a que está abaixo do piso de valor.
   // A holding não afunda pelo valor: ele é o caixa que ela distribuiu (o que ela tem são as participações).
@@ -663,8 +687,8 @@ function pesoNoPib(e: EstadoVida, reg: Mudanca[]): void {
   for (const emp of empresasDe(e)) {
     // O valor que a filial lá fora adiciona é do PIB de lá.
     if (emp.q['holding'] || emp.n['capacidade'] === undefined || emp.t['pais']) continue;
-    let insumos = 0;
-    for (const m of reg) if (m.c === `${emp.id}.caixa` && (m.r === 'insumos' || m.r === 'publicidade' || m.r === 'materiais' || m.r === 'anuncios') && (m.d ?? 0) < 0) insumos -= m.d!;
+    let insumos = custoAdicionalDoAno(e, emp.id, e.ano);
+    for (const m of reg) if (m.c === `${emp.id}.caixa` && (m.r === 'insumos' || m.r === 'atendimento' || m.r === 'oferta_v' || m.r === 'publicidade' || m.r === 'materiais' || m.r === 'anuncios') && (m.d ?? 0) < 0) insumos -= m.d!;
     va += Math.max(0, (emp.n['receita'] ?? 0) - insumos);
   }
   const peso = Math.round(Math.min(100, (100 * va) / pib) * 10_000) / 10_000;
@@ -963,7 +987,7 @@ function porNaEmpresa(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, va
 const RETIRADA_TEXTO = (fracao: number): string =>
   fracao <= 0 ? 'reinvestir todo o lucro' : `tirar ${Math.round(fracao * 100)}% do lucro de dividendo`;
 
-const ORDINAL = ['', 'primeira', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta', 'sétima', 'oitava', 'nona', 'décima', 'décima primeira', 'décima segunda'];
+const ORDINAL = ['', 'primeira', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta', 'sétima', 'oitava', 'nona', 'décima', 'décima primeira', 'décima segunda', 'décima terceira', 'décima quarta', 'décima quinta', 'décima sexta', 'décima sétima', 'décima oitava', 'décima nona', 'vigésima', 'vigésima primeira', 'vigésima segunda', 'vigésima terceira', 'vigésima quarta'];
 
 const subsidiariasTexto = (n: number): string => (n === 1 ? 'uma subsidiária' : `${n.toLocaleString('pt-BR')} subsidiárias`);
 
@@ -1196,6 +1220,16 @@ function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorv
   definirNumero(e, reg, alvo, 'valor', soma * (1 + sinergia));
   // O negócio da absorvida vem junto: o caixa (dinheiro trocando de mão dentro do grupo), a estrutura, a obra e os
   // clientes (a sinergia mexe na demanda); a qualidade e a marca viram a média pelo valor.
+  // O recebível passa à sucessora. Baixar a fatura depois não repete a venda.
+  for (const k of ['receber_v','base_v']) if (b.n[k]) {
+    somar(e,reg,alvo,k,b.n[k]!,'fusao');
+    definirNumero(e,reg,absorvida,k,0,'fusao');
+  }
+  if (!a.t.nucleo && b.t.nucleo) {
+    definirTexto(e,reg,alvo,'nucleo',b.t.nucleo);
+    for (const k of ['produto_v','idade_v','atendidos_v','clientes_h']) definirNumero(e,reg,alvo,k,b.n[k] ?? 0,'fusao');
+  }
+  if (a.t.modelo_v) definirTexto(e,reg,alvo,'modelo_v','');
   const caixaDela = b.n['caixa'] ?? 0;
   if (caixaDela !== 0) {
     somar(e, reg, absorvida, 'caixa', -caixaDela, 'fusao', alvo);

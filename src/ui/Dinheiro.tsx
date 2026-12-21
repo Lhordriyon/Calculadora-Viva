@@ -299,6 +299,11 @@ function CartaoDaEmpresa({
     <>
       {cabeca}
       <div class="empresa-cartao">
+        <button class="botao secundario" type="button" onClick={() => {
+          const painel = document.getElementById('mesa-do-sisic');
+          painel?.focus({ preventScroll: true });
+          painel?.scrollIntoView({ block: 'start' });
+        }}>Abrir SISIC · grupo inteiro ↑</button>
         <p class="nota">
           {capitalizar(ramoNome)} · {idade === 0 ? 'aberta este ano' : `${anos(idade)} de vida`} · {pessoas === 1 ? 'só você' : `${pessoas.toLocaleString('pt-BR')} pessoas`}
         </p>

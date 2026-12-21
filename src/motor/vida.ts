@@ -8,7 +8,7 @@ import { regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
 import { abrirContas, anoDaMoeda } from './moeda.ts';
 import { AMIGOS, ATRIBUTOS, FILHOS, type Ativo } from './constantes.ts';
-import { patrimonioTotal } from './campos.ts';
+import { parteQueCabe, patrimonioTotal } from './campos.ts';
 import { atende } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
@@ -198,6 +198,7 @@ interface Ano {
   fase?: Momento;
   mercado?: Record<Ativo, number>;
   economia?: AnoEconomico;
+  fracaoInicio?: number;
   /** Quanto a inflação comeu, quando passa de LIMITE_CHIP_INFLACAO (o chip na linha do tempo). */
   inflacao?: number | undefined;
   dePersonagens: Candidato[];
@@ -227,12 +228,13 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     x.mercado = mercadoDoAno(x.e, x.c, x.fase!.id, x.reg, x.fase!.cambio);
   },
   economia: (x) => {
+    // A carteira pessoal e todas as empresas disputam o mesmo limite.
+    if (x.e.entidades.eu!.t.tesouraria_v === 'sim') x.fracaoInicio = parteQueCabe(x.e);
     x.economia = economiaDoAno(x.e, x.reg, bolsoDoPais(x.e, x.c), x.mercado);
     x.inflacao = x.economia.comida >= LIMITE_CHIP_INFLACAO ? x.economia.comida : undefined;
   },
   empresa: (x) => {
-    regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado);
-    anoDosHorizontes(x.e, x.c, x.reg);
+    regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado, () => anoDosHorizontes(x.e, x.c, x.reg), x.fracaoInicio);
   },
   bens: (x) => regraDosBens(x.e, x.c, x.reg),
   // Os títulos do Tesouro: o cupom do ano cai na conta e o que venceu volta (tesouro.ts).

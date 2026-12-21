@@ -195,7 +195,7 @@ export function chipDoBalanco(regra: Entrada | undefined, participacao: Particip
   if (!regra || regra.idade < 18) return null;
   const v = balancoDoAno(regra, participacao);
   if (Math.abs(v) < 1000) return null;
-  return { texto: `patrimônio ${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 };
+  return { texto: `patrimônio no ano ${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 };
 }
 
 /** Os aluguéis do ano, na linha do balanço. */
