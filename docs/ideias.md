@@ -2052,3 +2052,13 @@ Delegar o grupo inteiro desde a primeira empresa. Sete perspectivas avaliam o ca
 - Consome caixa real do grupo, tempo, adesão voluntária e renda pessoal. Aplicações em cadeia abrem novos mercados, cuidados e dilemas.
 - Riscos de regressão. Dupla contagem de vendas, vazamento de escolhas pessoais entre gerações, decisões repetidas, saltos de tempo e falsa precisão científica.
 - Aceitação. Conferir partidas com e sem adesão, herança, falta de caixa, votos e desistência, ciclos de ficção, telas de celular e contas. Prioridade alta. Primeira versão jogável concluída em 20/12/2026.
+
+## A história de volta · 25/12/2026
+
+O dono pediu para corrigir as causas e firmar o básico antes de crescer. Ficam para depois, nesta ordem:
+
+- **I-204 · A chave do app.** A chave que assina o APK e a senha dela estão no repositório público. Trocá-la pode pedir que cada pessoa exporte o save e reinstale: é decisão do dono.
+- **I-205 · Mais gente do bairro em cena.** Lúcia, Ravi e Bia só aparecem em falas soltas; cada um merece a própria cadeia, como a de Helena.
+- **I-206 · A pesquisa que muda a vida.** Cada descoberta devia abrir uma ação ou uma história, e não só um serviço.
+- **I-207 · Países, serviços e ciências novos.** Só depois que as três de cima estiverem firmes.
+- **I-208 · A CPU por vida.** O perfil de dezembro é plano: nenhuma função passa de 4% do tempo. Baixar pede guardar entre anos o que hoje se recalcula (as empresas de quem joga, o patrimônio).

@@ -100,7 +100,7 @@ function carregarPlaywright() {
 // ---------------------------------------------------------------------------------------------------------------
 // Saves
 
-const ARQUIVOS = { real: 'save-real.json', marco: 'save-marco.json', evento: 'save-evento.json', s75: 'save75.json', filhos: 'save-filhos.json', novos: 'save-real-novos.json' };
+const ARQUIVOS = { real: 'save-real.json', marco: 'save-marco.json', evento: 'save-evento.json', s75: 'save75.json', filhos: 'save-filhos.json', novos: 'save-real-novos.json', grupo: 'save-grupo.json', pesquisa: 'save-pesquisa.json' };
 const SUBPASTAS = ['', 'visual', 'ux', 'auditoria/interface-cores'];
 const saves = {};
 function lerSave(nome) {
@@ -1124,6 +1124,31 @@ async function tarefaFolhas(browser, c) {
   }
 }
 
+/** O conselho das empresas e a pesquisa, com tudo aberto: nada sai da largura, nada fica pequeno para o dedo. */
+async function tarefaEmpresas(browser, c) {
+  const { ctx, page, erros } = await abrir(browser, c);
+  try {
+    if (!(await abrirFolha(page, 'dinheiro'))) return { tipo: 'empresas', ...c, rotulo: rotulo(c), erros, semBotao: true };
+    await page.locator('.financas-nav button', { hasText: 'Empresas' }).click();
+    if (c.save === 'pesquisa') await page.locator('.hz-portal').click();
+    await espera(250);
+    const m = await page.evaluate(() => {
+      const raiz = [...document.querySelectorAll('[role=dialog]')].at(-1);
+      for (const d of raiz.querySelectorAll('details')) d.open = true;
+      const nome = (e) => (e.textContent || e.className || e.tagName).replace(/\s+/g, ' ').trim().slice(0, 40);
+      const visiveis = [...raiz.querySelectorAll('*')].filter((e) => e.getClientRects().length);
+      return {
+        fora: visiveis.filter((e) => e.getBoundingClientRect().right > innerWidth + 1).map(nome),
+        pequenos: visiveis.filter((e) => e.matches('button, summary') && e.getBoundingClientRect().height < 43.5).map(nome),
+        titulo: raiz.querySelector('h2')?.textContent.trim() ?? '',
+      };
+    });
+    return { tipo: 'empresas', ...c, rotulo: rotulo(c), erros, ...m };
+  } finally {
+    await ctx.close();
+  }
+}
+
 /**
  * As falhas tratadas (missão Ascensão AAA, I-150): o save que o esquema aceita e o desenho não aguenta, o motor que
  * lança um erro num toque e o armazenamento que recusa gravar. Em nenhuma o jogo fica mudo ou em branco.
@@ -1387,6 +1412,7 @@ function planejar() {
   }
   if (ativos.has('folhas')) {
     for (const save of ['real', 's75']) for (const k of [1.15, 1.45]) tarefa(2, `folhas ${save} k${k}`, (b) => tarefaFolhas(b, { save, w: 360, h: 780, k, tema: 'dark' }));
+    for (const save of ['grupo', 'pesquisa']) for (const tema of ['dark', 'light']) for (const k of [1, 1.15, 1.45]) tarefa(1, `empresas ${save} k${k} ${tema}`, (b) => tarefaEmpresas(b, { save, w: 360, h: 780, k, tema }));
     tarefa(1, 'voltar do sistema', (b) => tarefaVoltar(b, { save: 'real', w: 360, h: 780, k: 1, tema: 'dark' }));
   }
   if (ativos.has('falhas')) tarefa(3, 'falhas tratadas', (b) => tarefaFalhas(b));
@@ -1640,6 +1666,10 @@ function avaliar(res) {
       ok: !!piorVezes && piorVezes.cargoDePoder === 1,
       onde: piorVezes ? piorVezes.rotulo : '',
     });
+    const emp = de('empresas');
+    criterio(9, 'Conselho e Pesquisa abrem', emp, (x) => Number(!x.semBotao && (x.save === 'pesquisa' ? x.titulo === 'Pesquisa' : x.titulo === 'Dinheiro')), '≥', 1);
+    criterio(9, 'Conselho e Pesquisa: elementos fora da largura (tudo aberto; dois temas; 1,0, 1,15 e 1,45)', emp, (x) => x.fora?.length ?? null, '≤', 0, { porque: (x) => x.fora.slice(0, 4).join(', ') });
+    criterio(9, 'Conselho e Pesquisa: botões com menos de 44 px', emp, (x) => x.pequenos?.length ?? null, '≤', 0, { porque: (x) => x.pequenos.slice(0, 4).join(', ') });
     criterio(9, 'Menu: o título é "Menu"', linhas.filter((x) => x.f === 'menu' && !x.semBotao), (x) => Number(x.tituloMenu === 'Menu'), '≥', 1, { mostrar: (p) => `"${p.m.tituloMenu}"` });
   }
   if (est && ativos.has('estatico')) {
@@ -1673,7 +1703,7 @@ function detalhe(res) {
 async function main() {
   const inicio = Date.now();
   const navegador = NO_NAVEGADOR.some((g) => ativos.has(g));
-  const usados = navegador ? ['real', 'marco', 'evento', 's75', 'filhos', 'novos'] : [];
+  const usados = navegador ? ['real', 'marco', 'evento', 's75', 'filhos', 'novos', 'grupo', 'pesquisa'] : [];
   if (navegador) {
     try {
       const r = await fetch(URL_BASE);

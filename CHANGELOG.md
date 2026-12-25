@@ -4,6 +4,17 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A história de volta · 25/12/2026
+
+- Parte da versão "De volta ao controle" (21/12, que não foi ao ar) e corrige os defeitos de dezembro.
+- **Causa:** cada desfecho agenda só a continuação que ele torna verdadeira; a notícia cita a decisão que pesou; pedido, conversa e recusa contam como contato; Helena não começa nem acaba sem quem joga; os quatro dilemas da ciência chegam como história no ano seguinte à descoberta.
+- **Sorteio por ramo:** etapa, pessoa, empresa e comando sorteiam cada um do seu. Ligar o conselho não muda mais uma herança.
+- **Conselho:** três mandatos, meta de 51% (75% e 100% por escolha), ata em até três linhas, conselheiros fictícios. A holding zerada volta a receber das subsidiárias o caixa da recompra.
+- **Salário do dono** pelo lucro que lhe cabe no grupo. Serviço novo nasce com 5% da folga da mãe. A van é paga por uma empresa que tem folga.
+- **Telas:** a pesquisa substitui os painéis Horizontes, Bairro, Oficina, Mundo e Cosmos; quem manda em cada empresa em palavras; planejar um filho fica na Família. A régua da tela passou a abrir o conselho e a pesquisa.
+- **Validador:** recusa nome de gente ou empresa de verdade.
+- **Android:** todo push aprovado vira APK, depois de instalado por cima do publicado no emulador, com a vida conferida.
+
 ## De volta ao controle · 21/12/2026
 
 - O SISIC procura a origem da diluição, negocia com sócios e pode comprar blocos ou recomprar e cancelar ações. A delegação geral existente passa a buscar 100% em etapas. Pausa e metas ficam na partida.

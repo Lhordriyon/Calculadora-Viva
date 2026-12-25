@@ -833,7 +833,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     if (!(op.valor >= 1)) return 'escolha quanto pôr';
     if (op.valor > liquidoDe(e) + 0.5) return 'não há tanto dinheiro';
   }
-  if (op.tipo === 'retirada' && sisicAtivo(e)) return 'a distribuição está delegada ao SISIC';
+  if (op.tipo === 'retirada' && sisicAtivo(e)) return 'o conselho decide quanto do lucro sai';
   if (op.tipo === 'retirada' && Math.abs((emp.n['retirada'] ?? 0) - op.fracao) < 1e-9) return 'já é assim';
   if (op.tipo === 'adquirir') {
     if ((emp.n['valor'] ?? 0) < MINIMO_AQUISICAO) return `a empresa precisa valer ${formatarDinheiro(MINIMO_AQUISICAO)}`;
@@ -851,7 +851,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
   if (op.tipo === 'emitir' && fezNoAno(e, 'empresa:emitir')) return 'uma emissão por ano';
   if (op.tipo === 'recomprar') {
     if ((emp.n['participacao'] ?? 1) >= BOLSA.controle) return 'a maioria já é sua';
-    if ((emp.n.participacao_socia ?? 0) > 1-BOLSA.controle+1e-9 || custoDaRecompra(e,id)<=0) return 'a bolsa não tem o lote necessário. Negocie no SISIC';
+    if ((emp.n.participacao_socia ?? 0) > 1-BOLSA.controle+1e-9 || custoDaRecompra(e,id)<=0) return 'na bolsa não há ações que cheguem. Negocie com os sócios, em Quem manda em cada empresa';
     if (custoDaRecompra(e, id) > liquidoDe(e) + 0.5) return `precisa de ${formatarDinheiro(custoDaRecompra(e, id))}`;
   }
   if (op.tipo === 'opa') {
@@ -872,7 +872,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     if (donaDe(b)!=='eu' && donaDe(b)!==refDaEmpresa(emp)) return 'a outra empresa pertence a uma controladora diferente';
     if (b.t.pais !== emp.t.pais && (b.t.pais || emp.t.pais)) return 'a filial precisa permanecer no país de origem';
     if (b.t.nucleo && emp.t.nucleo && emp.t.nucleo!==b.t.nucleo) return 'as duas linhas de serviço precisam de sedes próprias';
-    if ((b.n.participacao_socia ?? 0)>0 && b.t.socia!==emp.t.socia && (emp.n.participacao_socia ?? 0)>0) return 'negocie as participações das duas sócias no SISIC antes de fundir';
+    if ((b.n.participacao_socia ?? 0)>0 && b.t.socia!==emp.t.socia && (emp.n.participacao_socia ?? 0)>0) return 'as duas têm sócias diferentes. Compre a parte de uma antes de juntar';
     if ([emp.t.socia,b.t.socia].some(v=>v?.startsWith('#'))) return 'resolva a participação cruzada antes de fundir';
     if (e.agenda.some((a) => a.evento === QUEBRA)) return 'uma das empresas está no osso';
   }

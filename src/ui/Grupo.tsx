@@ -523,7 +523,7 @@ function ProdutoEMidia({ vida, conteudo, aoOperar, emp }: Base & { emp: Entidade
 }
 
 function Governanca({ vida, conteudo, aoOperar, emp }: Base & { emp: Entidade }) {
-  if (sisicAtivo(vida)) return <p class="nota">O SISIC coordena esta diretoria. Retome o comando para editar o mandato.</p>;
+  if (sisicAtivo(vida)) return <p class="nota">Quem cuida desta empresa é o conselho. Para decidir você, escolha “Eu decido” lá em cima.</p>;
   const atual = autonomiaDe(emp);
   const mandato = mandatoDe(emp);
   const ceo = ceoDe(vida, conteudo, emp);

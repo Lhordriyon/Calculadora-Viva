@@ -80,7 +80,7 @@ A reconquista consome dinheiro da companhia. A gestão conservou menos caixa liv
 
 ## Revisão do jogo por proposta
 
-O quadro segue as 15 seções da [direção do projeto](controle/direcao-sisic.txt). “Verificado” inclui funções já existentes. As alterações desta revisão estão nas seções anteriores.
+O quadro segue as 15 seções da direção do projeto. “Verificado” inclui funções já existentes. As alterações desta revisão estão nas seções anteriores.
 
 | Frente | Evidência jogável ou técnica | Limite encontrado |
 |---|---|---|

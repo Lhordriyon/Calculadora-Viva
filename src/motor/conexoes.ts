@@ -37,7 +37,7 @@ export function barreira(e: EstadoVida, indice: number) {
   const bloco = m[1];
   if (bloco === 'pais') return null;
   return bloqueada(e, bloco) ? 'rota bloqueada por conflito ou sanção' :
-    !adesao(e, bloco) ? 'firme um convênio com ' + e.entidades[bloco]?.nome :
+    !adesao(e, bloco) ? 'primeiro, o voto de ' + e.entidades[bloco]?.nome :
     !unidade(e, 'rede') ? 'reative Serviços globais' : null;
 }
 
@@ -58,7 +58,7 @@ export function propostaV(e: EstadoVida, p: Projeto) {
     - Number(cadeira(e, 'pesquisa')) * 7 - Number(descobriu(e, 'iris')) * 4
     - Math.min(numero(e, 'falhas_h'), 6) - Math.min(4,numero(e,'dados_v')) - Number(p.tecnica === 'revisao') * 7);
   const motivo = falta.length ? 'conclua ' + falta.map(k => ensaio(k)?.nome).join(' e ') :
-    !x ? 'abra uma empresa operacional' : dinheiroLivre(e, x) < custo ? 'preserve a reserva de caixa' : '';
+    !x ? 'uma empresa sua' : dinheiroLivre(e, x) < custo ? 'caixa sobrando na empresa' : '';
   return { x, risco, custo, motivo, ciencia };
 }
 
@@ -103,15 +103,15 @@ export type OrdemV =
 export function memoriaDoBairro(e: EstadoVida) {
   const n = local(e);
   if (!n.ano_rua_v) return [];
-  const fatos = [n.ano_rua_v + ' · Uma queda de energia custou à padaria de Helena a produção do dia.'];
+  const fatos = [n.ano_rua_v + '. Uma queda de energia custou à padaria de Helena a produção do dia.'];
   if (n.ano_oficina_v) {
     const caminho = ['A cooperativa assumiu a negociação.', 'A empresa contratou um fornecedor.',
       'O grupo fabricou as baterias.', 'A prefeitura contratou a instalação.'][n.origem_rua_v ?? 0];
     const futuro = n.caio_v === 3 ? 'O crédito falhou e Caio deixou a cidade.' : n.caio_v === 2 ?
       'Caio estudou e abriu uma oficina. O bairro aprendeu a manter baterias.' : 'Caio manteve o emprego, mas adiou o curso.';
-    fatos.push(n.ano_oficina_v + ' · ' + caminho + ' ' + futuro);
+    fatos.push(n.ano_oficina_v + '. ' + caminho + ' ' + futuro);
   }
-  if (n.ano_missao_v) fatos.push(n.ano_missao_v + ' · A oficina de Caio manteve as baterias enquanto os instrumentos continuavam a colher dados.');
+  if (n.ano_missao_v) fatos.push(n.ano_missao_v + '. A oficina de Caio manteve as baterias enquanto os instrumentos continuavam a colher dados.');
   return fatos;
 }
 export function noBairro(e: EstadoVida) {
@@ -142,7 +142,7 @@ export function missao(e: EstadoVida) {
   const [nome, a, b, efeito, historia] = MARCOS[indice]!;
   const geracao = Math.floor(etapa / MARCOS.length);
   const titulo = !geracao ? nome : ['Arquivo do rio', 'Jardim de luas', 'Ponte de memória', 'Orquestra de relógios'][(geracao + indice + numero(e,'dados_v')) % 4]!;
-  const cena = !geracao ? historia : 'Ficção · geração ' + geracao + '. A rede herdou ' + numero(e,'dados_v') +
+  const cena = !geracao ? historia : 'Geração ' + geracao + '. A rede herdou ' + numero(e,'dados_v') +
     ' conjuntos de dados. ' + (numero(e,'potencia_v') > numero(e,'dados_v') * 300000 ?
       'Há energia, mas faltam medições para decidir o que preservar.' : 'Os dados se acumulam mais depressa que a capacidade de sustentá-los.');
   const x = unidade(e, 'rede') ?? financiadora(e);
@@ -163,7 +163,7 @@ export function motivoV(e: EstadoVida, op: OrdemV): string | null {
       if (!Number.isInteger(op.via) || op.via < 0 || op.via >= TURNOS.length) return 'trajeto desconhecido';
       if (op.via === (eu(e).n.linha_v ?? 0)) return 'esse horário já está selecionado';
       if (!op.via) return null;
-      if (op.via === 4 && !sisicAtivo(e)) return 'ative a delegação no SISIC';
+      if (op.via === 4 && !sisicAtivo(e)) return 'antes, entregue as empresas ao conselho';
       const {x,livre} = parecerDaLinha(e);
       if (!x) return 'abra uma operação no Brasil';
       if (op.via === 4) return null;
@@ -173,7 +173,7 @@ export function motivoV(e: EstadoVida, op: OrdemV): string | null {
       if (!Number.isInteger(op.via) || op.via < 0 || op.via >= PROGRAMAS.length) return 'proposta desconhecida';
       if (op.via === 0) return eu(e).t.pauta_v ? null : 'sem proposta';
       if (eu(e).t.pauta_v || eu(e).t.consulta_h) return 'já há uma votação pendente';
-      if (pais(e).q.regime || participacao(e) < 1 || adesao(e,'pais') < 25) return 'requer assembleia, eleições e 25% de adesão';
+      if (pais(e).q.regime || participacao(e) < 1 || adesao(e,'pais') < 25) return 'precisa de eleições, das assembleias de bairro e de 25 em cada 100 pessoas usando';
       if (op.via === 2 && participacao(e) < 2) return 'aprove a segunda etapa de gestão participativa';
       if (op.via === numero(e,'programa_v')) return 'programa em execução';
       return null;
@@ -195,7 +195,7 @@ export function motivoV(e: EstadoVida, op: OrdemV): string | null {
       return x.n.produto_v === p.id ? 'já em produção' : dinheiroLivre(e, x) < p.custo ? 'falta capital para implantação' : null;
     }
     case 'porto': return barreira(e, op.indice);
-    case 'automatico': return op.sim && !sisicAtivo(e) ? 'delegue ao SISIC' : typeof op.sim === 'boolean' ? null : 'escolha inválida';
+    case 'automatico': return op.sim && !sisicAtivo(e) ? 'antes, entregue as empresas ao conselho' : typeof op.sim === 'boolean' ? null : 'escolha inválida';
     case 'prioridade': return ['caixa', 'equilibrio', 'crescer'].includes(op.via) ? null : 'prioridade desconhecida';
     case 'bairro': {
       const { x, fase, custo, integrado, passa } = noBairro(e);
@@ -203,9 +203,9 @@ export function motivoV(e: EstadoVida, op: OrdemV): string | null {
       if (fase !== 1) return 'a seleção está encerrada';
       if (op.via === 'recusar') return null;
       if (!['integrar', 'contratar', 'publico'].includes(op.via)) return 'proposta desconhecida';
-      if (!x) return 'abra uma empresa operacional';
+      if (!x) return 'abra uma empresa';
       if (op.via === 'integrar' && !integrado) return 'conclua A noite acesa e obtenha produção própria';
-      if (op.via === 'publico' && !passa) return 'precisa de Serviços públicos e 15% de adesão no Brasil';
+      if (op.via === 'publico' && !passa) return 'precisa de uma empresa de serviços públicos e de 15 em cada 100 brasileiros usando';
       return dinheiroLivre(e, x) < (op.via === 'integrar' ? custo : 10000) ? 'o contrato consumiria a reserva' : null;
     }
     case 'missao': {
@@ -238,10 +238,10 @@ export function aplicarV(e: EstadoVida, op: OrdemV, r: Mudanca[]): string {
   switch (op.acao) {
     case 'linha':
       num('linha_v',op.via);
-      return op.via ? 'Linha das Dez · ' + TURNOS[op.via] + ' no próximo ano' : 'Você suspendeu a linha. Os alunos já formados mantêm o diploma';
+      return op.via ? 'Você combinou a van das dez (' + TURNOS[op.via]!.toLowerCase() + ') para o ano que vem' : 'Você parou a van das dez';
     case 'assembleia':
       texto('pauta_v', op.via ? String(op.via) : '');
-      return op.via ? 'A assembleia vai votar · ' + PROGRAMAS[op.via]![0] : 'Proposta retirada';
+      return op.via ? 'O bairro vota no ano que vem: ' + PROGRAMAS[op.via]![0] : 'Você retirou a proposta do bairro';
     case 'prioridade':
       texto('prioridade_v', op.via);
       return 'Nova prioridade do patrimônio · ' + ({caixa:'liquidez',equilibrio:'equilíbrio',crescer:'expansão'})[op.via];
@@ -255,7 +255,7 @@ export function aplicarV(e: EstadoVida, op: OrdemV, r: Mudanca[]): string {
       if (!op.id && mandato(e)) texto('auto_v','');
       num('oficina_v', op.id);
       num('escolha_v', 0);
-      return op.id ? 'Hipótese escolhida · ' + projeto(op.id)!.nome : 'Pesquisa suspensa. As medições ficam no laboratório';
+      return op.id ? 'O laboratório começou a testar ' + projeto(op.id)!.nome : 'Você parou o teste do laboratório';
     case 'produzir': {
       const p = projeto(op.id)!;
       const x = unidade(e, p.ramo)!;
@@ -263,7 +263,7 @@ export function aplicarV(e: EstadoVida, op: OrdemV, r: Mudanca[]): string {
       definirNumero(e, r, x.id, 'idade_v', 0);
       definirNumero(e, r, x.id, 'atendidos_v', 0);
       if (op.retirar && mandato(e)) texto('auto_v','');
-      if (op.retirar) return 'Linha retirada · ' + p.nome;
+      if (op.retirar) return 'Sua empresa parou de vender ' + p.nome;
       gasto(e, r, x, p.custo, 'implantacao');
       return x.nome + ' investiu ' + reais(p.custo) + ' para lançar ' + p.nome;
     }
@@ -285,7 +285,7 @@ export function aplicarV(e: EstadoVida, op: OrdemV, r: Mudanca[]): string {
     }
     case 'missao':
       texto('missao_v', op.via === 'pausa' ? '' : op.via);
-      return op.via === 'pausa' ? 'Missão em pausa. O trabalho realizado foi preservado' : 'Aporte anual autorizado · ' + missao(e).titulo;
+      return op.via === 'pausa' ? 'Você parou de pagar a missão. O que já subiu continua lá' : 'Você pôs a empresa para pagar a missão: ' + missao(e).titulo;
   }
 }
 
@@ -473,8 +473,7 @@ function operarLinhas(e: EstadoVida, reg: Mudanca[], teto: number) {
       if (melhor) {
         const r: Mudanca[] = [];
         const resumo = aplicarV(e, { acao:'produzir', id:melhor.id }, r);
-        noticia(e,'linha:' + melhor.id, resumo + '. O SISIC estima ' + reais(ganho) +
-          ' a mais em três anos, antes de impostos.', ['horizonte:automatico', 'governanca:sisic'],r);
+        noticia(e,'linha:' + melhor.id, resumo + '. O conselho espera ' + reais(ganho) + ' a mais em três anos.', ['horizonte:automatico', 'governanca:sisic'],r);
         teto -= melhor.custo;
         p = melhor;
       }
@@ -499,7 +498,7 @@ function operarLinhas(e: EstadoVida, reg: Mudanca[], teto: number) {
     if (m.procura > m.limite || (antes && !clientes)) somar(e,r,x.id,'marca',-1,'fila');
     if (!!antes !== !!clientes || x.n.idade_v === 1) {
       const texto = clientes ? clientes + ' contratos em ' + m.nome + '. Vendas de ' + reais(m.receita) + ', custo de ' + reais(m.despesa) + '.' :
-        'Entrega interrompida. ' + (m.falta || (falha ? 'Falha na operação' : !m.limite ? 'Capacidade insuficiente' : 'Capital de giro insuficiente')) + '.';
+        'A venda parou. ' + (m.falta || (falha ? 'A máquina falhou' : !m.limite ? 'A empresa não deu conta dos pedidos' : 'Faltou caixa')) + '.';
       noticia(e,'oferta:' + p.id,p.nome + '. ' + texto,['horizonte:produzir', 'horizonte:porto'],r);
     } else reg.push(...r);
   }
@@ -588,7 +587,7 @@ function assembleia(e: EstadoVida) {
       definirNumero(e,r,'pais','beneficio_v',0);
       definirNumero(e,r,'pais','exercicio_v',0);
     }
-    frases.push(PROGRAMAS[proposta]![0] + ' · ' + (legal ? votos + '% a favor. ' + (passou ? 'Aprovado.' : 'Rejeitado.') : 'Votação suspensa por falta de quórum ou de eleições.'));
+    frases.push('O bairro votou: ' + PROGRAMAS[proposta]![0] + '. ' + (legal ? votos + '% a favor. ' + (passou ? 'Passou.' : 'Não passou.') : 'A votação não valeu: falta gente ou faltam eleições.'));
     definirTexto(e,r,'eu','pauta_v','');
   }
   if (vigente) {
@@ -597,7 +596,7 @@ function assembleia(e: EstadoVida) {
     const pib = numero(e,'pib');
     if (!legal || !x || !atendidos || !pib || dinheiroLivre(e,x) < custos || numero(e,'exercicio_v') >= 3) {
       vigente = 0;
-      frases.push('O convênio terminou. Uma nova execução exige outra votação.');
+      frases.push('Acabaram os três anos. Para continuar, o bairro vota de novo.');
     } else {
       gasto(e,r,x,custos,'oferta_v');
       somar(e,r,x.id,'caixa',orcamento,'servico_publico','tesouro');
@@ -615,7 +614,7 @@ function assembleia(e: EstadoVida) {
       definirNumero(e,r,'pais','rede_pais',maximo(adesao(e,'pais') + (cobertura >= .8 ? 2 : -5),95));
       somar(e,r,'pais','exercicio_v',1);
       somar(e,r,'pais','beneficio_v',atendidos);
-      frases.push(PROGRAMAS[vigente]![0] + ' · ' + atendidos + ' de ' + inscritos + ' vagas atendidas. O Tesouro pagou ' + reais(orcamento) + ' a ' + x.nome + '.');
+      frases.push(PROGRAMAS[vigente]![0] + ' · ' + atendidos + ' de ' + inscritos + ' pessoas atendidas. O Tesouro pagou ' + reais(orcamento) + ' a ' + x.nome + '.');
     }
   }
   definirNumero(e,r,'pais','programa_v',vigente);

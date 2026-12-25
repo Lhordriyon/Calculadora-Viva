@@ -44,7 +44,7 @@ export const bloqueada = (e: EstadoVida, id: Regiao) => id !== 'pais' &&
   (!!e.entidades[id]?.q['sancao'] || !!e.entidades[id]?.q['guerra'] || (e.entidades[id]?.n['relacao'] ?? 0) < 30);
 export function motivoDoPacto(e: EstadoVida, id: Regiao) {
   if (!REGIOES.includes(id) || !e.entidades[id]) return 'escolha um território';
-  if (adesao(e, id)) return 'já há convênio';
+  if (adesao(e, id)) return 'já usam';
   if (bloqueada(e, id)) return 'relações externas interrompidas';
   if (!unidade(e, id === 'pais' ? 'cidade' : 'rede')) return id === 'pais' ? 'abra Serviços públicos' : 'abra Serviços globais';
   if (id !== 'pais' && !adesao(e, 'pais')) return 'faça o primeiro piloto no Brasil';
@@ -80,7 +80,7 @@ export function anoDaRede(e: EstadoVida, reg: Mudanca[]) {
       (apoio < 50 ? 10 : 0) - (pais(e).q['recessao'] ? 5 : 0);
     const novo = !fornecedor || bloqueada(e, id) ? 0 : Math.max(0, Math.min(95, adesao(e, id) + delta));
     definirNumero(e, reg, 'pais', 'rede_' + id, novo);
-    if (!novo) noticias.push(e.entidades[id]!.nome + ' saiu do convênio.');
+    if (!novo) noticias.push(e.entidades[id]!.nome + ' votou e saiu.');
   }
   if (consulta) {
     const reforma = consulta === 'carta';
@@ -91,7 +91,7 @@ export function anoDaRede(e: EstadoVida, reg: Mudanca[]) {
     if (passou && reforma) somar(e, reg, 'pais', 'carta_h', 1);
     if (passou && !reforma) definirNumero(e, reg, 'pais', 'rede_' + id, 10);
     const objeto = reforma ? 'Orçamento participativo' : 'Piloto em ' + e.entidades[id]!.nome;
-    noticias.push(objeto + ' · ' + voto + '% a favor. ' + (passou ? reforma ? 'A assembleia ganhou uma nova atribuição.' : 'A primeira turma aderiu.' :
+    noticias.push(objeto + ': ' + voto + '% a favor. ' + (passou ? reforma ? 'A assembleia ganhou uma nova atribuição.' : 'A primeira turma aderiu.' :
       voto <= 50 ? 'A comunidade recusou a proposta.' : 'As condições para o contrato mudaram. A execução foi suspensa.'));
   }
   if (adesao(e, 'pais') && !pais(e).q['regime']) {
@@ -212,7 +212,7 @@ export function anoDosServicos(e: EstadoVida, reg: Mudanca[]) {
       somar(e, reg, 'eu', atributo, nivel, 'assinatura');
       if (nivel >= 2 && descobriu(e, 'pulso')) somar(e, reg, 'eu', 'saude', pais(e).n['via_berco'] === 2 ? 2 : 1, 'assinatura');
       if (nivel === 3 && descobriu(e, 'pele')) somar(e, reg, 'eu', 'aparencia', 1, 'assinatura');
-      definirTexto(e, reg, 'eu', 'diario_h', guia.nome + ' · ' + guia.texto);
+      definirTexto(e, reg, 'eu', 'diario_h', guia.nome + ': ' + guia.texto);
     } else if (r === 'fabrica') {
       somar(e, reg, 'eu', 'inteligencia', 1, 'assinatura');
       if (descobriu(e, 'atlas')) somar(e, reg, 'eu', 'felicidade', 1, 'assinatura');

@@ -28,6 +28,10 @@ const LIMITE_ROTULO = 28;
 /** "Partido Fulano": nome próprio de partido (qualquer um pode existir de verdade). */
 const RE_PARTIDO_COM_NOME = /\b[Pp]artido (d[aeo]s? )?[A-ZÁÉÍÓÚÂÊÔÃÕ]/;
 
+/** Gente e empresa de verdade: o conselho e os rivais são personagens inventados, e nome real não entra em texto nenhum. */
+const RE_GENTE_DE_VERDADE = /\b(Musk|Rockefeller|Arnault|Buffett|Munger|Dalio|Bezos|Hassabis|Ostrom|Liskov|Berkshire|Bridgewater|LVMH)\b/i;
+export const nomeDeVerdade = (texto: string): string | undefined => RE_GENTE_DE_VERDADE.exec(texto)?.[0];
+
 type Reporter = (onde: string, mensagem: string) => void;
 
 export function validarConteudo(fontes: FontesConteudo): { conteudo: Conteudo | null; problemas: Problema[] } {
@@ -46,6 +50,8 @@ function verificarPolitica(fontes: FontesConteudo, problemas: Problema[]): void 
   const visitar = (v: unknown, onde: string): void => {
     if (typeof v === 'string') {
       if (RE_PARTIDO_COM_NOME.test(v)) problemas.push({ nivel: 'erro', onde, mensagem: 'partido com nome próprio; use algo genérico ("o partido do tio")' });
+      const real = nomeDeVerdade(v);
+      if (real) problemas.push({ nivel: 'erro', onde, mensagem: `nome de gente ou empresa de verdade (${real}); invente um` });
     } else if (Array.isArray(v)) {
       v.forEach((x, i) => visitar(x, `${onde}[${i}]`));
     } else if (v && typeof v === 'object') {

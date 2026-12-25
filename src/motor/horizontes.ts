@@ -71,12 +71,12 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
     case 'incubar': return op.permitir && mandatoDoConselho(e) !== 'geral' ? 'entregue o grupo inteiro ao conselho' : null;
     case 'mandato':
       if (![0, 2000, 6000, 12000].includes(op.teto)) return 'teto inválido';
-      return op.teto && !sisicAtivo(e) ? 'delegue o grupo ao SISIC em Dinheiro' : null;
+      return op.teto && !sisicAtivo(e) ? 'antes, entregue as empresas ao conselho' : null;
     case 'cadeira': return Object.hasOwn(CADEIRAS, op.pasta) && empresasDe(e).length ? null : 'abra uma empresa primeiro';
     case 'abrir': {
       const motivo = motivoDoRamo(e, op.ramo) ?? motivoParaNaoOperarGrupo(e, c, fundacao(op.mae, op.ramo));
       if (motivo) return motivo;
-      return dinheiroLivre(e, e.entidades[op.mae]!) < capital ? 'a abertura consumiria a reserva operacional' : null;
+      return dinheiroLivre(e, e.entidades[op.mae]!) < capital ? 'a empresa ficaria sem reserva' : null;
     }
     case 'especializar': {
       const motivo = motivoDoRamo(e, op.ramo);
@@ -85,7 +85,7 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       if (!x || x.q['holding'] || x.t['nucleo']) return 'escolha uma empresa sem especialidade';
       if (x.t['setor'] === RAMOS[op.ramo].setor) return null;
       if (lugarLivre(e)) return 'escolha uma empresa do mesmo setor';
-      return dinheiroLivre(e, x) < capital ? 'o departamento consumiria a reserva' : null;
+      return dinheiroLivre(e, x) < capital ? 'a empresa ficaria sem reserva' : null;
     }
     case 'plano': {
       if (!RAMO_IDS.includes(op.ramo) || !Number.isInteger(op.nivel) || op.nivel < 0 || op.nivel > (op.ramo === 'vida' ? 3 : 1)) return 'plano inválido';
@@ -109,7 +109,7 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       if (op.local !== 'carta') return motivoDoPacto(e, op.local);
       if (eu(e).t['consulta_h']) return 'há uma consulta em andamento';
       if (pais(e).q['regime']) return 'eleições suspensas';
-      if (!descobriu(e, 'praca') || adesao(e, 'pais') < 25) return 'conclua A cadeira vazia e alcance 25% de adesão no piloto brasileiro';
+      if (!descobriu(e, 'praca') || adesao(e, 'pais') < 25) return 'antes, descubra A cadeira vazia e chegue a 25 em cada 100 brasileiros usando';
       return participacao(e) >= 2 ? 'as duas etapas já foram aprovadas' : null;
     default: return motivoV(e, op);
   }
@@ -123,7 +123,7 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
     case 'uniao': return fecharUniao(e,c,op,reg,origem);
     case 'controle':
       gravar('controle_v',String(op.meta));
-      return relato(op.meta ? 'O SISIC buscará '+op.meta+'% em cada elo do grupo' : 'Você suspendeu as recompras automáticas');
+      return relato(op.meta ? 'O conselho vai comprar até você ter '+op.meta+'% de cada empresa' : 'O conselho não compra mais a parte dos sócios');
     case 'lote': {
       const feito = liquidar(e,reg,e.entidades[op.empresa]!,op.meta)!;
       return { texto:feito.texto, resumo:'Compra de participação', causas:causas(e,['sisic:ano','empresa:fundir','fusao_de_iguais']) };
@@ -142,7 +142,7 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
       numero('teto_h', op.teto);
       gravar('projeto_h', '');
       gravar('relatorio_h', '');
-      return relato(op.teto ? 'Você autorizou o SISIC a investir até ' + reais(op.teto) + ' por ano em protótipos' : 'A pesquisa automática foi suspensa');
+      return relato(op.teto ? 'Você deixou o conselho gastar até ' + reais(op.teto) + ' por ano em pesquisa' : 'Você voltou a escolher a pesquisa');
     case 'cadeira': {
       const sai = cadeira(e, op.pasta);
       gravar('pasta_' + op.pasta, sai ? '' : 'sim');
@@ -158,22 +158,22 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
         somar(e, reg, id, 'valor', -capital, 'implantacao');
       }
       definirTexto(e, reg, id, 'nucleo', op.ramo);
-      return relato(e.entidades[id]!.nome + ' assumiu ' + RAMOS[op.ramo].nome +
-        (op.acao === 'abrir' ? ' com ' + reais(investimento) + ' de ' + e.entidades[op.mae]!.nome : interno ? ' com um departamento de ' + reais(capital) : ''), ['descoberta:' + baseRamo[op.ramo]]);
+      return relato(e.entidades[id]!.nome + ' passou a oferecer ' + RAMOS[op.ramo].produto.toLowerCase() +
+        (op.acao === 'abrir' ? ' com ' + reais(investimento) + ' de ' + e.entidades[op.mae]!.nome : interno ? ' e gastou nisso ' + reais(capital) : ''), ['descoberta:' + baseRamo[op.ramo]]);
     }
     case 'plano':
       if (op.ramo === 'vida' && !plano(e, op.ramo) && op.nivel) numero('inicio_guia', e.ano);
       numero('plano_' + op.ramo, op.nivel);
-      return relato(RAMOS[op.ramo].produto + (op.nivel ? ' · ' + PLANOS[op.nivel] + ' por ' + reais(preco(op.ramo, op.nivel)) + ' ao ano' : ' · assinatura cancelada'), ['horizonte:abrir', 'horizonte:especializar']);
+      return relato((op.nivel ? 'Você assinou ' : 'Você cancelou ') + RAMOS[op.ramo].produto + (op.nivel ? ', o plano ' + PLANOS[op.nivel]!.toLowerCase() + ', por ' + reais(preco(op.ramo, op.nivel)) + ' ao ano' : ''), ['horizonte:abrir', 'horizonte:especializar']);
     case 'passeio':
       return { ...passeio(e, c, reg, op.junto), causas: causas(e, ['horizonte:plano', 'ano']) };
     case 'rotina':
       gravar('rotina_h', op.estilo);
-      return relato('Sua nova rotina · ' + ROTINAS[op.estilo]);
+      return relato('Você mudou a rotina: ' + ROTINAS[op.estilo]);
     case 'familia': return agendarFamilia(e, reg, op.via, op.anos);
     case 'rosto':
       gravar('rosto_h', rosto(e) ? '' : 'sim');
-      return relato(rosto(e) ? 'Você passou a representar o SISIC em público' : 'Você voltou aos bastidores');
+      return relato(rosto(e) ? 'Você virou o rosto público da pesquisa' : 'Você voltou aos bastidores');
     case 'consulta':
       gravar('consulta_h', op.local);
       return relato(!op.local ? 'Você retirou a proposta' : op.local === 'carta' ? 'A comunidade vai votar a próxima etapa da gestão participativa' : 'Proposta aberta para ' + e.entidades[op.local]!.nome);
@@ -205,7 +205,7 @@ function incubar(e: EstadoVida, c: Conteudo) {
     const reg: Mudanca[] = [];
     const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'rede:servico', texto: '' });
     const r = operarH(e, c, op, reg, h.id, verba);
-    h.texto = 'SISIC · ' + r.texto;
+    h.texto = 'O conselho decidiu. ' + r.texto;
     h.resumo = r.resumo;
     h.causas = causas(e, ['horizonte:incubar', 'descoberta:' + baseRamo[ramo]]);
     lancar(e, h, reg);

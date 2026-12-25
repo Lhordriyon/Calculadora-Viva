@@ -313,7 +313,7 @@ function CartaoDaEmpresa({
           const painel = document.getElementById('mesa-do-sisic');
           painel?.focus({ preventScroll: true });
           painel?.scrollIntoView({ block: 'start' });
-        }}>Abrir SISIC · grupo inteiro ↑</button>
+        }}>Ver o conselho do grupo ↑</button>
         <Posicao vida={vida} x={emp} aoOperar={aoOperar} />
         <p class="nota">
           {capitalizar(ramoNome)} · {idade === 0 ? 'aberta este ano' : `${anos(idade)} de vida`} · {pessoas === 1 ? 'só você' : `${pessoas.toLocaleString('pt-BR')} pessoas`}

@@ -353,7 +353,7 @@ export function motivoParaNaoOperarGovernanca(e: EstadoVida, op: OperacaoGoverna
     if (op.ativo && !empresasDe(e).length) return 'abra a primeira empresa';
     return null;
   }
-  if (sisicAtivo(e)) return 'retome o comando no SISIC para mudar a autonomia individual';
+  if (sisicAtivo(e)) return 'quem decide é o conselho. Escolha “Eu decido” antes';
   const emp = e.entidades[op.empresa];
   if (!emp || emp.tipo !== 'empresa' || emp.vivo === false || deFora(emp)) return 'a empresa não é do seu grupo';
   if (emp.q['holding']) return 'a holding não tem negócio para o conselho tocar';

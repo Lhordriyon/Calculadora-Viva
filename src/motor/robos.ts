@@ -20,6 +20,7 @@ import { motivoParaNaoOperar, perfilDe, type Operacao } from './carteira.ts';
 import { chanceDeEleicao } from './poder.ts';
 import { governoAtual, momentoDoPais, nivelDe } from './pais.ts';
 import { bensDe, devedorDe, empresasDe, entidadeDe, entreVoceE, investidoDe, parteNaEmpresa, patrimonioDe, promissoriasDe, separar, titulosDe } from './campos.ts';
+import { candidatas, emCurso } from './laboratorio.ts';
 import type { Conteudo } from './conteudo.ts';
 import { FORMAS_DA_COROA, PADROES, PERFIS, POLITICAS, RETIRADAS, VERBOS, type FormaDaCoroa, type Parceiro, type Politica, type Verbo } from './constantes.ts';
 import { propostaDeAcordo } from './dividas.ts';
@@ -296,6 +297,14 @@ export function decidirAcao(estrategia: Estrategia, e: EstadoVida, c: Conteudo, 
   return { verbo: a.verbo, escolha: { id: a.s.id, ator: a.ator } };
 }
 
+/** Quem tem empresa põe uma pergunta para o laboratório responder, uma de cada vez: a mais adiantada das que dá para começar. */
+function decidirPesquisa(e: EstadoVida, c: Conteudo): Operacao[] {
+  if (e.idade % 3 || !empresasDe(e).length || emCurso(e)) return [];
+  const p = candidatas(e)[0]?.p;
+  const op = p && ({ tipo: 'horizonte', acao: 'estudar', id: p.id } as const);
+  return op && pode(e, c, op) ? [op] : [];
+}
+
 /**
  * O que a estratégia faz com o dinheiro no começo do ano (sem gastar a ficha).
  * Aos 18, a cautelosa vira conservadora e vive simples; a arriscada vira
@@ -331,6 +340,7 @@ export function decidirDinheiro(estrategia: Estrategia, e: EstadoVida, c: Conteu
     ...decidirJogada(estrategia, e, c, rng),
     ...decidirQuemManda(estrategia, e, c, rng),
     ...decidirGolpe(estrategia, e, c, rng),
+    ...decidirPesquisa(e, c),
   );
   // Testamento: a aleatória, aos 50, às vezes deixa tudo para alguém fora da linha da lei (o bicho, se houver, tem a preferência,
   // e com bicho vivo ela pensa nisso mais vezes: o bicho morre cedo, e o storylet da herança dele precisa de vez).
@@ -843,8 +853,9 @@ function decidirEmpresa(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng:
   if (pode(e, c, { tipo: 'opa' }) && custoDaOpa(e) <= liquido * 0.5 && chanceDaOpa(e, c) >= (donoRecusou(e) ? 0.4 : 0.55)) return [{ tipo: 'opa' }];
   // Compra a concorrente quando ela sai perto do preço justo ou abaixo (a baixa do setor, a rival fraca).
   if (pode(e, c, { tipo: 'adquirir' }) && custoDaAquisicao(e) <= liquido * 0.5 && precoDaAquisicao(e) <= 1.15) return [{ tipo: 'adquirir' }];
-  // Na bolsa, com mais pedido que estrutura, emite ações em vez de esperar o caixa (bloco H7).
-  if ((emp.n['ocupacao'] ?? 1) > 1.1 && pode(e, c, { tipo: 'emitir', empresa: emp.id })) return [{ tipo: 'emitir', empresa: emp.id }];
+  // Na bolsa, com mais pedido que estrutura ou com a economia em alta, emite ações em vez de esperar o caixa (bloco H7): é
+  // quem perde a maioria, e quem recebe a oferta de fora.
+  if (((emp.n['ocupacao'] ?? 1) > 1.1 || momentoDoPais(e).id === 'expansao') && pode(e, c, { tipo: 'emitir', empresa: emp.id })) return [{ tipo: 'emitir', empresa: emp.id }];
   if (momentoDoPais(e).id === 'expansao') {
     const bolsa = grupo.find((x) => pode(e, c, { tipo: 'abrirCapital', empresa: x.id }));
     if (bolsa) return [{ tipo: 'abrirCapital', empresa: bolsa.id }];

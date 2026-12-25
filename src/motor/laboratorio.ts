@@ -53,7 +53,7 @@ export function proposta(e: EstadoVida, p: Ensaio) {
   const nota = (1 + portas + Number(cadeia) * 2 + Number(urgencia) * 5 + Number(p.id === 'iris') * 2) *
     (100 - risco) / (custo * Math.ceil((p.meta - feitos) / Math.max(1, passo)));
   const motivo = feitos >= p.meta ? 'já entregue' : faltam(e, p).length ? 'faltam descobertas anteriores' :
-    !empresa ? 'abra uma empresa operacional em Dinheiro' :
+    !empresa ? 'abra uma empresa' :
     custo > disponivel ? 'faltam ' + reais(custo - disponivel) + ' acima da reserva' : '';
   return { p, empresa, disponivel, custo, risco, passo, portas, urgencia, nota, motivo, apoio, cadeia };
 }
@@ -97,7 +97,7 @@ export function anoDoLaboratorio(e: EstadoVida, reg: Mudanca[]) {
     return;
   }
   somar(e, r, 'pais', 'estudo_' + p.id, passo);
-  relatar(p.nome + ' · ' + passos(e, p.id) + ' de ' + p.meta + ' etapas. ' + pago);
+  relatar(p.nome + ': ' + passos(e, p.id) + ' de ' + p.meta + ' etapas. ' + pago);
   if (!descobriu(e, p.id)) {
     // As medições rotineiras ficam no fechamento. Só a descoberta ganha uma cena.
     reg.push(...r);

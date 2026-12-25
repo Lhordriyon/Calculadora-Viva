@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-De%20volta%20ao%20controle-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1024-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20hist%C3%B3ria%20de%20volta-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1010-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -11,56 +11,26 @@
 
 ## 🌐 [Jogar no navegador](https://lhordriyon.github.io/Calculadora-Viva/)
 
-**Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado no fechamento de uma versão aprovada pelos testes ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
+**Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
 
-## 🆕 De volta ao controle · 21/12/2026
+## 🆕 A história de volta · 25/12/2026
 
-**Dinheiro → Empresas → Participação e controle.** Se uma fusão deixar você com 49%, o SISIC procura primeiro a empresa que diluiu o grupo. Com a gestão delegada, tenta recuperar a maioria no fechamento. A tela mostra quem paga, quanto custa, o que falta e o efeito sobre as outras empresas. Você pode negociar na hora, pausar ou escolher a meta de 51%, 75% ou 100% por empresa.
+Dezembro tinha enchido o jogo de painéis e deixado causas erradas. Esta versão conserta o que estava torto antes de crescer.
 
-- Abra uma subsidiária e confira a cadeia. Se você detém 49% da holding e ela detém 64% da operação, sua parte econômica é 31,36%. Comprar na holding muda as duas porcentagens.
-- Em **Fusão com as maiores do país**, compare a troca de ações com a oferta de ações e dinheiro antes de confirmar. O novo negócio tem estrutura, funcionários e despesas.
-- A tesouraria pode reunir excedentes, antecipar capital de giro e amortizar dívida. O conselho respeita a reserva e pode recusar preço alto. Seu dinheiro pessoal exige uma ordem sua.
-- [Veja as telas, os resultados lado a lado e as limitações](docs/controle-e-resiliencia.md).
+- **O que você faz é o que acontece.** Quem volta a pé com Joana não lê mais, dois anos depois, que a van ficou cara: vive a ladeira. O "por que isso aconteceu?" aponta a decisão que pesou, e não um palpite. Pedir algo e ouvir "não" também conta como se falar. Criança tem a própria Copa, sem bar.
+- **Helena espera por você.** A padaria sem luz chega como uma história da vida, com três saídas. Pagar o curso de Caio muda o que acontece com ele. A van das dez começa numa escolha, e a sua empresa pode pagar por ela.
+- **O conselho em três níveis:** você decide, ele cuida do dia a dia ou ele decide tudo. Ele conta o ano em até três linhas: o que fez, o que deu errado e quanto vale a sua parte. Nunca usa o seu dinheiro pessoal.
+- **Quem manda em cada empresa,** em português: quanto é seu, quem decide e de quem é o caixa. Com o conselho no comando, ele tenta voltar aos 51% com o caixa das empresas e, quando não dá, diz por quê.
+- **O seu salário segue o lucro do grupo inteiro,** e não só o que chegou à holding.
+- **A pesquisa cabe numa tela.** Uma pergunta por vez, os serviços que nasceram dela e o que está gastando dinheiro, tudo com um botão de parar. O catálogo de 3.000 combinações saiu da tela.
+- **Os conselheiros são personagens inventados.**
+- **Ligar o conselho não muda mais a herança de ninguém.** Cada parte da vida tem o próprio sorteio.
 
-## Efeito em cadeia · 20/12/2026
+**Para testar:** aos 18, abra uma empresa em **Dinheiro → Empresas**, entregue ao conselho e viva dez anos. Depois, tire uma das empresas das mãos dele. No fim da folha está a **Pesquisa**.
 
-**Uma padaria perde energia na terça-feira. Anos depois, quem vai manter as baterias de um observatório?**
-
-Aos 18 anos, entre em **Dinheiro → Empresas → Horizontes → Ciência → Bairro**. Ouça Helena e Caio. Você pode contratar um fornecedor, fabricar a instalação, disputar um edital ou deixar a cooperativa negociar. O resultado depende de caixa, prazo, confiança e formação profissional. A história fica disponível para quem herdar a partida.
-
-- Em **Bairro → Linha das Dez**, compare o horário da escola com o da fábrica. Há uma terceira rota que passa pelas duas. Nos **Encontros do bairro**, procure Joana e Bia. A lista de passageiros de uma e o mapa de quedas de energia da outra podem mudar a conta.
-- Em **SISIC**, toque em **Delegar tudo ao conselho**. O mandato inclui pró-labore, pesquisa, abertura de serviços e uma tesouraria que divide o limite do mercado com a carteira pessoal. Escolha **Proteger**, **Equilibrar** ou **Expandir**. Toque numa linha do fluxo para ver as empresas envolvidas.
-- Na **Oficina**, procure “padarias” ou um código entre 1 e 3.000. Verifique os requisitos, financie o ensaio, repita a medição e leve a solução ao mercado. Nem todo lançamento se paga.
-- Em **Mundo**, leve programas ao voto. Em **Cosmos**, financie um programa ano a ano. A falta de caixa suspende o trabalho. O arquivo reúne as projeções de futuro.
-
-O grupo comporta até 24 empresas. A Oficina combina 30 linhas de pesquisa com públicos e técnicas. Os oito países comerciais adicionais usam os blocos diplomáticos existentes. Os resultados do conselho variam com a conjuntura.
-
-[Ver os testes, as telas e os limites da simulação](docs/efeito-em-cadeia.md) · [Consultar o catálogo da Oficina](docs/oficina.csv)
-
-## Horizontes · 20/12/2026
-
-**Quanto do seu dia você gastou tentando organizar o próprio dia?** Essa é a primeira pergunta que sua empresa pode investigar.
-
-A partir dos 18 anos, abra **Dinheiro → Empresas → Horizontes**. Você também encontra a entrada em **Planos** e **Família**.
-
-1. Em **Ciência**, escolha **Uma hora de volta**. Avance os anos para medir resultados. A empresa paga cada tentativa com o dinheiro que sobra depois da reserva. Uma falha preserva as medições anteriores.
-2. Em **Vida**, abra **Gestão de vida**. Você pode ser cliente, escolher a rotina com seu concierge e convidar alguém do seu círculo. A cobrança é anual e sai da sua conta pessoal. O planejamento familiar funciona mesmo sem empresa.
-3. Em **Mundo**, uma subsidiária de serviços públicos pode propor um piloto. É a comunidade que aceita ou recusa. Com os projetos seguintes, o programa pode atravessar fronteiras.
-4. Em **Cosmos**, a estufa orbital e uma parceria internacional abrem um futuro possível. Cada decisão troca reservas por evidências ou protege a expedição. Anos da simulação não envelhecem o personagem.
-
-**Para delegar**, ative o SISIC em Empresas. Em **Horizontes → Ciência → Conselho**, escolha o teto anual e, se quiser, autorize a abertura automática dos serviços. Até três novas cadeiras podem se juntar às sete originais. A pesquisa atravessa gerações. O novo titular escolhe seus próprios mandatos, planos e assinaturas.
-
-**O alcance desta versão.** Os 13 projetos são protótipos de uma economia simulada. A IA usa regras, memória de falhas e dados da partida. Os perfis de governo, os quatro blocos parceiros e as consultas são ficcionais. As assembleias dizem respeito aos serviços locais. A empresa não recebe soberania sobre países. A física do futuro é especulativa e a travessia da morte térmica é fantasia.
-
-A costa do mapa vem de [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), via [world-atlas](https://github.com/topojson/world-atlas). A referência energética usa [592 EJ em 2024](https://www.energyinst.org/statistical-review/insights-by-source) e a [escala contínua de Kardashev](https://doi.org/10.3847/1538-3881/ab792b). Para a cena orbital, consulte a [anatomia dos buracos negros da NASA](https://science.nasa.gov/universe/black-holes/anatomy/).
-
-## Quem comanda o grupo? · 19/12/2026
-
-Abra **Dinheiro → Empresas**. Desde a primeira empresa, **Delegar tudo ao conselho** entrega a gestão do grupo ao SISIC. O conselho decide o pró-labore, os repasses, o desenvolvimento de produtos e a expansão. Você pode retomar o comando a qualquer momento. Se a dupla do valor estiver contratada, a delegação encerra o contrato dela.
-
-Avance um ano. Veja o que entrou e saiu, abra o orçamento de cada empresa e confira os votos dos sete conselheiros. Os perfis são simulações por regras. Prejuízos, sanções e a falta de caixa podem interromper a expansão.
+**O que ainda não veio:** países, serviços e ciências novos ficam para depois, com o básico firme. As metas do túnel que continuam em vermelho estão em [`docs/metricas.md`](docs/metricas.md). Sua partida continua: o que estava em andamento aparece na Pesquisa.
 
 ## De quem é a receita? · 14/12/2026
 

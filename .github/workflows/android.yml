@@ -1,6 +1,6 @@
 name: App Android
 
-# Só o fechamento explícito da entrega na main pode substituir o download.
+# Todo push na main que passa no CI vira o APK do link, depois de jogado no emulador e instalado por cima do publicado.
 # Um teste pelo botão manual monta e joga no emulador, sem publicar.
 on:
   workflow_run:
@@ -23,8 +23,7 @@ jobs:
       (github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository &&
        github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.conclusion == 'success' &&
-       contains(github.event.workflow_run.head_commit.message, '[apk-final]'))
+       github.event.workflow_run.conclusion == 'success')
     name: Preparar a versão Android validada
     env:
       REVISAO: ${{ github.event.workflow_run.head_sha || github.sha }}
@@ -71,9 +70,13 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Instalar e jogar num Android emulado (abre, começa uma vida, fecha à força e a vida continua)
+      - name: Instalar e jogar num Android emulado (atualiza por cima da publicada, abre, começa uma vida, fecha à força e a vida continua)
         timeout-minutes: 30
-        run: bash scripts/android-emulador.sh android/app/build/outputs/apk/release/app-release.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download android --pattern Trajetoria.apk --output anterior.apk || rm -f anterior.apk
+          bash scripts/android-emulador.sh android/app/build/outputs/apk/release/app-release.apk $([ -f anterior.apk ] && echo anterior.apk)
       - name: Publicar no link fixo
         if: github.event_name == 'workflow_run'
         env:

@@ -51,10 +51,14 @@ const RIVAL_E_GESTOR = ['rival.negocio', 'rival.setor', 'rival.quebrou', 'rival.
 const PESSOAS = [...PROXIMOS, ...DA_REDE] as const;
 
 /**
- * O andamento das histórias que atravessam anos (conexoes.ts): fases, prazos e contas da padaria de Helena, da van das
- * dez e do laboratório. São o diário do motor, não atributos: o conteúdo lê o desfecho (`pais.rua_v`, `pais.caio_v`).
+ * O andamento das histórias que atravessam anos (conexoes.ts, laboratorio.ts): fases, prazos e contas da padaria de Helena, da
+ * van das dez e da pesquisa. São o diário do motor, não atributos: o conteúdo lê o desfecho (`pais.rua_v`, `pais.caio_v`).
  */
-export const ANDAMENTO_DAS_HISTORIAS = [...PAIS_V.map((x) => `pais.${x}`), ...[...PESSOA_V, ...TEXTOS_V].map((x) => `eu.${x}`), 'empresa.receber_v', 'empresa.base_v'];
+export const ANDAMENTO_DAS_HISTORIAS = [
+  ...[...PAIS_V, 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', 'patentes_v', 'medidas_v', ...['pais', ...PARCEIROS].map((x) => `rede_${x}`), ...ENSAIOS.flatMap((x) => [`estudo_${x.id}`, `ano_${x.id}`])].map((x) => `pais.${x}`),
+  ...[...PESSOA_V, ...TEXTOS_V, 'projeto_h', 'relatorio_h', 'diario_h', 'consulta_h', 'ano_guia', 'convite_h', 'inicio_guia', ...RAMO_IDS.map((x) => `plano_${x}`)].map((x) => `eu.${x}`),
+  'empresa.receber_v', 'empresa.base_v',
+];
 
 export const ESCRITAS_DO_MOTOR: string[] = [
   // as unidades operacionais (unidades.ts): a sede que a empresa ganha, a obra que fica pronta e a capacidade que muda

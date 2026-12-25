@@ -153,8 +153,8 @@ export function avaliarCompra(e: EstadoVida, c: Conteudo, x: Entidade, alvo: Ent
   const fracao = parte ?? .51;
   const custo = custoDaAquisicao(e,x.id,fracao) + integracao;
   const retorno = lucro * fracao * Math.max(0,1 - .2 * endividamento - .18 * equipes) / Math.max(1,custo);
-  const motivo = cade.decisao === 'barrada' ? 'Concentração acima do limite.' : !parte ? 'Faltaria caixa para integrar o negócio.' :
-    precoDaAquisicao(e,x.id) > 1 || custo <= 0 ? 'Preço fora do intervalo de compra.' : lucro <= 0 || retorno <= 0 ? 'Resultado insuficiente após a dívida.' : '';
+  const motivo = cade.decisao === 'barrada' ? 'O Cade não deixaria.' : !parte ? 'Faltaria caixa depois da compra.' :
+    precoDaAquisicao(e,x.id) > 1 || custo <= 0 ? 'Estava cara.' : lucro <= 0 || retorno <= 0 ? 'O lucro não paga a dívida dela.' : '';
   return { custo, fracao, retorno, integracao, motivo };
 }
 
@@ -193,8 +193,8 @@ export function prepararGiro(e:EstadoVida,c:Conteudo,grupo:readonly Entidade[],f
     if(valor<1 || motivoParaNaoOperarGrupo(e,c,op))continue;
     const antes=x.n.participacao ?? 1;
     operarGrupo(e,c,op,reg,0);
-    decisoes.push('Antes das vendas · '+mae.nome+' adiantou '+reais(valor)+' para o giro de '+x.nome+
-      (antes<1 ? '. A participação da matriz passou de '+percentual(antes)+' para '+percentual(x.n.participacao ?? 1) : '')+'.');
+    decisoes.push(mae.nome+' adiantou '+reais(valor)+' para as contas de '+x.nome+
+      (antes<1 ? '. Em troca, a parte dela passou de '+percentual(antes)+' para '+percentual(x.n.participacao ?? 1) : '')+'.');
   }
   return decisoes;
 }
@@ -230,7 +230,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   // O spread do banco só incide em quem ainda precisa de crédito.
   const custoCapital = grupo.some(x => (x.n.divida ?? 0)>0) ? jurosDaEmpresa(e) : Math.max(.05,jurosDaEmpresa(e)-CREDITO_DA_EMPRESA.spread/100)*.8;
   const piso = Math.max(0.075, custoCapital + (crise ? 0.06 : 0.02) + premio);
-  if (perfil) falas.push('Patrimônio · retorno mínimo de ' + pct(piso) + ' ao ano. ' + (crise ? 'A crise reforçou a reserva.' : 'Inclui o custo do crédito e a prioridade do dono.'));
+  if (perfil) falas.push('O conselho só investe no que promete render ' + pct(piso) + ' ao ano. ' + (crise ? 'Na crise, guarda mais caixa.' : 'A conta inclui os juros do banco e o que você pôs na frente.'));
   const investir = (op: OperacaoGrupo): string | null => motivoParaNaoOperarGrupo(e, c, op) === null ? operarGrupo(e, c, op, reg, ata.id).resumo : null;
   const operacao = (x: Entidade, op: OperacaoNegocio): string | null =>
     motivoParaNaoOperarNegocio(e, c, op) === null ? operarNegocio(e, c, op, reg, x.nome).resumo : null;
@@ -243,7 +243,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     let integrando = false;
     if (n.ano_compra_v && n.ano_compra_v < e.ano && n.compra_v) {
       const realizado = lucro * (n.participacao ?? 1);
-      falas.push('Revisão de ' + x.nome + ' · a participação trouxe ' + reais(realizado) + ' de lucro ante ' + reais(n.esperado_v ?? 0) + ' previstos. ' +
+      falas.push('A compra de ' + x.nome + ' trouxe ' + reais(realizado) + ' de lucro. O conselho esperava ' + reais(n.esperado_v ?? 0) + '. ' +
         (realizado < (n.esperado_v ?? 0) ? 'O conselho adiou novos investimentos nesta unidade.' : 'A compra atingiu a meta.'));
       definirNumero(e,reg,id,'ano_compra_v',0);
       integrando = realizado < (n.esperado_v ?? 0);
@@ -259,7 +259,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     reservaTotal += reserva(e, x);
     if (x.q['holding'] || !n['capacidade']) continue;
     if(!controladaPor(e,x)) {
-      falas.push(x.nome+' · gestão local mantida até recuperar os votos.');
+      falas.push('O conselho não mexe na '+x.nome+' enquanto você não mandar nela.');
       const fraca = caminhoDoDono(e,x).fraca ?? x;
       if (fraca === x) alertas.push({peso: 3, texto: 'Você tem '+percentual(fraca.n.participacao ?? 1)+' de '+fraca.nome+' e não manda nela. '+(parcial ? 'Recuperar a maioria depende de você.' : cotar(e,fraca,51).motivo || 'O conselho segue comprando de volta.')});
       continue;
@@ -272,7 +272,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     if (mae && controladaPor(e,mae) && !bloqueada && falta >= 1 && perdas < 2 && (n['participacao'] ?? 1) === 1) {
       const valor = Math.floor(Math.min(falta, disponivelParaCapital(e, mae) * 0.25));
       const ok = valor >= 1 && investir({ tipo: 'transferirCaixa', de: mae.id, para: id, valor });
-      falas.push(ceo + ' pediu ' + reais(falta) + ' para o giro. Finanças ' + (ok ? 'liberou ' + reais(valor) : 'preservou a reserva da controladora') + '.');
+      falas.push(ceo + ' pediu ' + reais(falta) + ' para pagar as contas. ' + (ok ? 'O conselho liberou ' + reais(valor) : 'O conselho negou: a empresa que controla também está com o caixa contado') + '.');
     }
     const fila = ocupacaoDe(e, c, x);
     const margem = lucro / Math.max(1, vendas);
@@ -299,7 +299,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     const divida = n['divida'] ?? 0;
     const amortizar = Math.floor(Math.min(divida,livre(e,x)-Math.max(0,-lucro)));
     if (amortizar >= 1 && operacao(x,{tipo:'pagar',empresa:id,valor:amortizar})) {
-      falas.push('Finanças · '+x.nome+' amortizou '+reais(amortizar)+'. Juros evitados em um ano a esta taxa, '+reais(amortizar * jurosDaEmpresa(e))+'.');
+      falas.push(x.nome+' pagou '+reais(amortizar)+' da dívida e deixa de pagar '+reais(amortizar * jurosDaEmpresa(e))+' de juros por ano.');
     }
     const eco = economiaDo(c.setores.get(x.t.setor ?? ''));
     const tarifa = precoDoSetor(ofertaDe(e,x.t.setor)) * (x.q.guerra ? 1 - CONCORRENCIA.corteNaGuerra : 1) * PRECOS[preco].preco;
@@ -320,14 +320,14 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
       const destino = destinosViaveis[0];
       if(destino && destino.retorno > Math.max(.35,piso) && operacao(x,destino.op)) {
         ocupacao = ocupacaoDe(e,c,x);
-        falas.push('Direção regional · '+x.nome+' abriu a rota de '+destino.p.nome+' por '+reais(custoDeEntrada)+'. Pedidos estimados em '+pct(ocupacao)+' da capacidade.');
+        falas.push(x.nome+' passou a vender para '+destino.p.nome+'. Começar custou '+reais(custoDeEntrada)+'.');
       }
     }
     const pedidos = ocupacao * (1+tendencia);
     const corte = Math.min(.38,1-Math.max(ocupacao,pedidos)*1.22,1-6000/n.capacidade);
     if ((perdas >= 2 || (perdas && (crise || caixa(x)<reserva(e,x)))) && corte >= .08 && !n.obra &&
         operacao(x,{ tipo:'cortar', empresa:id, fracao:corte })) {
-      falas.push('Operações · '+x.nome+' vendeu '+pct(corte)+' da estrutura após prejuízo de '+reais(-lucro)+'. A capacidade restante comporta os pedidos atuais.');
+      falas.push(x.nome+' vendeu '+pct(corte)+' da estrutura depois de perder '+reais(-lucro)+'. O que ficou dá conta dos pedidos.');
       alertas.push({peso: 2, texto: x.nome+' perdeu '+reais(-lucro)+' e vendeu '+pct(corte)+' da estrutura para não quebrar.'});
     }
     if (desvio>0 && Math.abs(erro)>.18 && x===grupo[0]) falas.push(ceo+' revisou '+x.nome+'. Vendas de '+reais(vendas)+' ante '+reais(desvio)+' projetados. A diferença ajustou a demanda prevista.');
@@ -367,7 +367,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     if (!alvo || x.t['pais'] || !lugarLivre(e) || alvo.n['participacao_socia'] || (alvo.n['lucro'] ?? 0) <= 0) continue;
     const parecer = avaliarCompra(e, c, x, alvo);
     if (parecer.motivo) {
-      if (!falas.length) falas.push('Aquisições · ' + alvo.nome + ' ficou em espera. ' + parecer.motivo);
+      if (!falas.length) falas.push('O conselho olhou ' + alvo.nome + ' e não comprou. ' + parecer.motivo);
       continue;
     }
     const { custo, fracao, retorno } = parecer;

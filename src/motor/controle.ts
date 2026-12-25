@@ -169,15 +169,15 @@ export function deliberarControle(e:EstadoVida,reg:Mudanca[],grupo:readonly Enti
           somar(e,reg,x.id,'valor',v,'resgate_grupo');
           deficit-=v*.85;
           if(urgente) comprometidas.add(filha.id);
-          falas.push('Tesouraria · '+filha.nome+' transferiu '+reais(v)+' do excedente para '+x.nome+'.');
+          falas.push(filha.nome+' mandou '+reais(v)+' do que sobrava no caixa para '+x.nome+'.');
         }
       }
     }
     const feito=liquidar(e,reg,x,objetivo);
     if(feito) {
       if (parte(x)<.51-eps) comprometidas.add(feito.pagadora.id);
-      falas.push('Participações · '+feito.texto);
-    } else falas.push('Participações · '+x.nome+' em '+percentual(parte(x))+'. '+cotar(e,x,objetivo).motivo);
+      falas.push(feito.texto);
+    } else falas.push(x.nome+' continua em '+percentual(parte(x))+'. '+cotar(e,x,objetivo).motivo);
   }
   return comprometidas;
 }

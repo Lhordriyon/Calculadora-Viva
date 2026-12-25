@@ -929,6 +929,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
   if (!en) return undefined;
   const def = defCampo(ent, campo);
   if (!def) return en.q[campo]?.v ?? 0;
+  // A empresa que é de quem joga direto guarda a dona em branco: o conteúdo lê quem é, e não o branco.
+  if (campo === 'dona' && en.tipo === 'empresa') return donaDe(en);
   if (def.derivado) {
     switch (campo) {
       case 'idade':

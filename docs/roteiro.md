@@ -6,6 +6,15 @@ A visão: o jogador pensa "eu posso tentar qualquer coisa", e o jogo responde "p
 
 Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jogáveis, medidos, publicados); depois do primeiro, seguir para o próximo nível enquanto os portões passarem, sem esperar ordem. Ao fim de cada incremento, relatório curto: o que mudou, métricas antes e depois, decisões tomadas sozinho, link e o que jogar.
 
+## Onde estamos (25/12/2026)
+
+- [x] A história de volta: os defeitos de dezembro corrigidos sobre a versão de 21/12 (`CHANGELOG.md`)
+- [ ] O dono joga 3 vidas da versão nova e conta o que viu de inédito na 3ª
+- [ ] A próxima fatia: I-205 e I-206 (`docs/ideias.md`), mais gente do bairro em cena e a pesquisa que muda a vida
+- [ ] A decisão do dono sobre a chave do app (I-204)
+
+O que está abaixo é o histórico das missões anteriores.
+
 ## A missão "Universo de bolso" (12/10/2026)
 
 O dono pediu que o Trajetória vire um universo:
