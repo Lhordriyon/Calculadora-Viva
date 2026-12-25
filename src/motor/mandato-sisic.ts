@@ -1,4 +1,4 @@
-import { donaDe, empresasDe, reservaOperacional } from './campos.ts';
+import { donaDe, empresasDe, parteEfetiva, refDaEmpresa, reservaOperacional } from './campos.ts';
 import { movimentar } from './economia.ts';
 import { definirNumero, definirTexto, perder, somar } from './livro.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -48,12 +48,20 @@ export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean, completo 
 
 export const reserva = reservaOperacional;
 
-// Remuneração variável após impostos no modelo anual. Só as controladoras diretas
-// pagam. O pró-labore é despesa, nunca uma segunda distribuição do mesmo lucro.
+/** O lucro do ano que cabe a quem joga por esta empresa: o dela ou, se for maior, o das que ela controla (que fecham o
+ * ano antes). O maior dos dois, e não a soma: o dividendo que subiu já está no resultado dela. */
+function lucroDoDono(e: EstadoVida, x: Entidade, resultado: number): number {
+  const ref = refDaEmpresa(x);
+  const deBaixo = empresasDe(e).reduce((s, y) => s + (y === x || donaDe(y) === 'eu' ? 0 : (y.n['lucro'] ?? 0) * parteEfetiva(e, y, ref)), 0);
+  return Math.max(resultado, deBaixo) * (x.n['participacao'] ?? 1);
+}
+
+/** O salário de quem é dono, pago pela empresa que é dele direto: até 8% do lucro que lhe cabe e até 15% do que sobra no
+ * caixa depois da reserva. É despesa da empresa, não uma segunda distribuição do mesmo lucro. */
 export function remunerar(e: EstadoVida, reg: Mudanca[], x: Entidade, resultado: number, custos: number): number {
-  if (!sisicAtivo(e) || donaDe(x) !== 'eu' || resultado <= 0 || x.t['pais']) return resultado;
+  if (!sisicAtivo(e) || donaDe(x) !== 'eu' || x.t['pais']) return resultado;
   const livre = (x.n['caixa'] ?? 0) - reserva(e, x, custos);
-  const pago = Math.floor(Math.min(resultado * 0.08 * (x.n['participacao'] ?? 1), livre * 0.15));
+  const pago = Math.floor(Math.min(lucroDoDono(e, x, resultado) * 0.08, livre * 0.15));
   if (pago < 1) return resultado;
   somar(e, reg, x.id, 'caixa', -pago, 'pro_labore', 'eu');
   movimentar(e, reg, { dinheiro: pago, contraparte: x.id }, 'eu', 'pro_labore');

@@ -179,6 +179,12 @@ const EFEITOS_FIXOS = {
   passarSonho: z.literal(true).optional(),
   /** Larga o sonho que veio na herança (bloco S3): a pasta vai para a gaveta, e a vida é de quem herdou. */
   largarSonhoHerdado: z.literal(true).optional(),
+  /** A história da padaria de Helena (conexoes.ts › aplicarV): a proposta da empresa de quem joga, ou a cooperativa. */
+  bairro: z.enum(['contratar', 'recusar']).optional(),
+  /** A empresa de quem joga põe a van das dez para rodar (conexoes.ts › linhaNoturna), na escola. */
+  van: z.literal(true).optional(),
+  /** A resposta a um dilema da ciência (fronteiras.ts › PERGUNTAS): `via` é a escolha, 0 ou 1; o efeito dura gerações. */
+  legado: z.strictObject({ id: z.enum(['iris', 'mata', 'berco', 'ciclo']), via: z.union([z.literal(0), z.literal(1)]) }).optional(),
   /** Recompra a maioria da empresa de perto na bolsa (empresa.ts › recomprar, bloco H7): {custo} é o que custou. */
   recomprar: z.literal(true).optional(),
   /** A proposta do gestor (diretoria.ts): true segue a jogada que ele propôs, pela folha; false recusa. */

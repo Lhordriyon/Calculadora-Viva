@@ -20,9 +20,17 @@ export const financiadora = (e: EstadoVida) => grupo(e).sort((a, b) => dinheiroL
 export const sorte = (e: EstadoVida, chave: number) => misturar(e.semente, e.ano, chave) % 100;
 export const causas = (e: EstadoVida, refs: string[]) => [...new Set(refs.map(ref => e.historico.findLast(h => h.ref === ref)?.id).filter((id): id is number => id !== undefined))];
 
+/** O andamento de rotina: fica no livro, com as contas, e fora da linha do tempo. */
+const MIUDEZA = /^(oficina|linha|oferta):(?!viagem)/;
+/**
+ * O que aconteceu, com a causa de verdade. `por` são só decisões capazes de levar a isto, e quem conta é a última delas:
+ * o que veio antes foi trocado por ela. `extras` são entradas que pesaram na conta (uma marca lida na hora). Sem causa
+ * conhecida, a notícia sai sem porquê, em vez de apontar o assunto mais parecido.
+ */
 export function noticia(e: EstadoVida, ref: string, texto: string, por: string[], reg: Mudanca[] = [], extras: number[] = []) {
-  const ids = [...new Set([...causas(e, por), ...extras])];
-  const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref, texto, resumo: texto.split('.')[0]!, ...(ids.length ? { causas: ids } : {}) });
+  const decisao = Math.max(-1, ...causas(e, por));
+  const ids = [...new Set([...(decisao >= 0 ? [decisao] : []), ...extras])];
+  const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref, texto, resumo: texto.split('.')[0]!, ...(ids.length ? { causas: ids } : {}), ...(MIUDEZA.test(ref) ? { calada: true as const } : {}) });
   lancar(e, h, reg);
 }
 
@@ -68,7 +76,7 @@ export function anoDoLaboratorio(e: EstadoVida, reg: Mudanca[]) {
   const relatar = (s: string) => definirTexto(e, reg, 'eu', 'relatorio_h', s);
   if (!a || a.motivo || !a.empresa) {
     relatar(a?.motivo || (!sisicAtivo(e) ? 'O mandato do conselho está suspenso.' :
-      prontas(e).length === ENSAIOS.length ? 'O consórcio está pronto.' : 'Sem ensaio que caiba no teto e na reserva.'));
+      prontas(e).length === ENSAIOS.length ? 'O consórcio está pronto.' : 'Nenhuma pesquisa cabe no dinheiro que sobra.'));
     return;
   }
   const { p, custo, risco, passo, empresa } = a;
@@ -78,18 +86,18 @@ export function anoDoLaboratorio(e: EstadoVida, reg: Mudanca[]) {
   somar(e, r, empresa.id, 'lucro', -custo, 'laboratorio');
   somar(e, r, empresa.id, 'valor', -custo, 'laboratorio');
   somar(e, r, 'pais', 'investido_h', custo);
-  const origem = ['horizonte:estudar', 'horizonte:mandato', 'laboratorio:' + p.id, ...p.precisa.map(x => 'descoberta:' + x)];
+  const origem = eu(e).t['projeto_h'] === p.id ? ['horizonte:estudar'] : ['horizonte:mandato', 'governanca:sisic'];
   const pago = empresa.nome + ' investiu ' + reais(custo) + '.';
   if (falhou) {
     somar(e, r, 'pais', 'falhas_h', 1);
-    const relato = p.nome + ' · Outra equipe não conseguiu reproduzir o resultado. ' + pago +
-      (descobriu(e, 'iris') ? ' Íris incorporou o erro à próxima revisão.' : ' O progresso anterior foi preservado.');
+    const relato = p.nome + '. A experiência deu errado, e o ano se perdeu. ' + pago +
+      (descobriu(e, 'iris') ? ' Íris anotou o erro para não repetir.' : ' O que já estava pronto continua valendo.');
     relatar(relato);
     noticia(e, 'laboratorio:' + p.id, relato, origem, r);
     return;
   }
   somar(e, r, 'pais', 'estudo_' + p.id, passo);
-  relatar(p.nome + ' · ' + passos(e, p.id) + ' de ' + p.meta + ' medições. ' + pago);
+  relatar(p.nome + ' · ' + passos(e, p.id) + ' de ' + p.meta + ' etapas. ' + pago);
   if (!descobriu(e, p.id)) {
     // As medições rotineiras ficam no fechamento. Só a descoberta ganha uma cena.
     reg.push(...r);
@@ -99,5 +107,5 @@ export function anoDoLaboratorio(e: EstadoVida, reg: Mudanca[]) {
   definirNumero(e, r, 'pais', 'ano_' + p.id, e.ano);
   somar(e, r, 'pais', 'tecnologia', 0.15);
   if (p.id === 'agua') somar(e, r, 'pais', 'saude', 0.05);
-  noticia(e, 'descoberta:' + p.id, p.nome + '. ' + p.cena + ' Agora disponível · ' + p.entrega + '.', origem, r);
+  noticia(e, 'descoberta:' + p.id, p.nome + '. ' + p.cena, origem, r);
 }

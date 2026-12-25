@@ -100,7 +100,7 @@ export function anoDaRede(e: EstadoVida, reg: Mudanca[]) {
     somar(e, reg, 'pais', 'saude', (pais(e).n['via_berco'] === 1 ? 0.18 : 0.1) * fracao);
     somar(e, reg, 'pais', 'educacao', 0.08 * participacao(e) * fracao);
   }
-  if (noticias.length) noticia(e, 'rede:decisao', noticias.join(' '), ['horizonte:consulta', 'descoberta:praca']);
+  if (noticias.length) noticia(e, 'rede:decisao', noticias.join(' '), consulta ? ['horizonte:consulta'] : []);
 }
 
 export const plano = (e: EstadoVida, r: Ramo) => eu(e).n['plano_' + r] ?? 0;

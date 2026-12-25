@@ -127,32 +127,6 @@ export function noBairro(e: EstadoVida) {
   return { x, fase, formou, custo, risco, integrado, oferta, passa };
 }
 
-// A diretoria recebe só os dados disponíveis antes da concorrência.
-// Um voto dissidente pode reduzir o orçamento ou derrubar a proposta.
-export function conselhoDaRua(e: EstadoVida) {
-  const { x, risco, oferta, custo, integrado } = noBairro(e);
-  const livre = x ? dinheiroLivre(e,x) : 0;
-  const juro = Math.max(0, numero(e,'juros') - numero(e,'inflacao')) / 100;
-  const economia = integrado ? 10000 - custo : 0;
-  const retorno = Math.round(oferta / (1 + juro) - custo);
-  const suficiente = livre >= custo * (eu(e).t.prioridade_v === 'caixa' ? 2 : 1.25);
-  const votos: Array<[string, boolean, string]> = [
-    ['Engenharia', integrado || !numero(e,'cap_energia'), integrado ? 'O projeto local já está validado.' : 'Comprar agora permite testar a demanda.'],
-    ['Operações', integrado || !pais(e).q.crise, economia ? 'A oficina economiza ' + reais(economia) + '.' : 'A entrega depende do fornecedor externo.'],
-    ['Marca', (x?.n.qualidade ?? 50) > 42, 'A qualidade da equipe está em ' + Math.round(x?.n.qualidade ?? 50) + ' de 100.'],
-    ['Valor', retorno > custo * .08, 'Depois do custo do dinheiro, restam ' + reais(retorno) + '.'],
-    ['Risco', risco <= 22 && retorno > 0, 'A seleção pode recusar a proposta. Risco estimado de ' + risco + '%.'],
-    ['Tesouraria', suficiente, 'Caixa acima da reserva de ' + reais(livre) + '.'],
-    ['Clientes', !x || (x.n.demanda ?? 0) < (x.n.capacidade ?? 0) * 1.3, 'A fila da empresa também precisa ser atendida.'],
-  ];
-  if (cadeira(e,'pesquisa')) votos.push(['Ciência', integrado || descobriu(e,'iris'), 'Exigir revisão com a equipe de pesquisa.']);
-  if (cadeira(e,'auditoria')) votos.push(['Auditoria', risco < 20, 'Revisar a exposição contratual.']);
-  if (cadeira(e,'cuidado')) votos.push(['Acesso', numero(e,'caio_v') !== 2, 'A contratação pode devolver o curso a Caio.']);
-  const sim = votos.filter(v => v[1]).length;
-  const aprova = sim * 2 > votos.length && suficiente && retorno > 0;
-  return { votos, sim, aprova, retorno, via: integrado ? 'integrar' : 'contratar' };
-}
-
 export const MARCOS = [
   ['O último cabo', 'Baterias para a clínica', 'Observação de tempestades', 'energia', 'A estufa perde contato. A clínica e os instrumentos disputam a janela de lançamento.'],
   ['Um arquipélago de luz', 'Oficina de coletores', 'Escola de materiais', 'pecas', 'Coletores degradados concorrem com a formação de técnicos pela mesma oficina.'],
@@ -299,15 +273,15 @@ export function aplicarV(e: EstadoVida, op: OrdemV, r: Mudanca[]): string {
         definirNumero(e, r, 'pais', 'rua_v', 1);
         definirNumero(e, r, 'pais', 'ano_rua_v', e.ano);
         definirNumero(e, r, 'pais', 'prazo_v', e.ano + 2);
-        return 'A padaria de Helena perdeu o estoque. Sem a vaga prometida, Caio adiou o curso de eletrotécnica';
+        return 'Uma queda de luz levou a fornada de Helena, e a vaga prometida a Caio foi junto';
       }
       if (op.via === 'recusar') {
         texto('contrato_v', '');
         definirNumero(e, r, 'pais', 'rua_v', 4);
-        return 'A cooperativa do bairro vai procurar outro fornecedor';
+        return 'Helena vai procurar a cooperativa do bairro';
       }
       texto('contrato_v', op.via);
-      return 'Proposta em análise. Helena compara preço, risco e prazo no próximo ano';
+      return 'Helena vai comparar a sua proposta com a da cooperativa. A resposta sai no ano que vem';
     }
     case 'missao':
       texto('missao_v', op.via === 'pausa' ? '' : op.via);
@@ -319,31 +293,20 @@ function rua(e: EstadoVida) {
   const { x, fase, risco, oferta, integrado, passa } = noBairro(e);
   const n = local(e);
   const r: Mudanca[] = [];
-  const auto = mandato(e);
-  if (!fase && auto && x) {
-    const s = aplicarV(e, { acao:'bairro', via:'ouvir' }, r);
-    noticia(e, 'rua:inicio', s + '.', ['sisic:ano'], r);
-    return;
-  }
+  // Helena, Caio e o contrato só andam com quem joga: o conselho não começa nem decide esta história.
   if (!fase || fase >= 5) return;
-  const registro = (texto: string) => noticia(e, 'rua:bairro', texto, ['rua:inicio','rua:votos','horizonte:bairro','rua:bairro','descoberta:energia','rede:decisao','sisic:ano'], r);
+  const registro = (texto: string) => noticia(e, 'rua:bairro', texto, ['a_padaria_apagada','horizonte:bairro'], r);
   const campo = (k: string, v: number) => definirNumero(e, r, 'pais', k, v);
   if (fase === 1) {
-    const conselho = conselhoDaRua(e);
-    const via = eu(e).t.contrato_v || (auto && x && conselho.aprova ? conselho.via : '');
+    const via = eu(e).t.contrato_v || '';
     if (!via && e.ano < (n.prazo_v ?? 0)) return;
     const publica = via === 'publico';
     const custo = via === 'integrar' ? noBairro(e).custo : 10000;
     const recusa = sorte(e, 7501) < risco || (publica && !passa);
-    if (auto && !eu(e).t.contrato_v) {
-      noticia(e,'rua:votos','Luz de Reserva · ' + conselho.sim + ' de ' + conselho.votos.length +
-        ' votos a favor. ' + (conselho.aprova ? 'Proposta enviada.' : 'A direção preservou o caixa.') +
-        ' ' + conselho.votos.filter(v=>!v[1]).map(v=>v[0] + ' · ' + v[2]).join(' '), ['sisic:ano','rua:inicio']);
-    }
     definirTexto(e, r, 'eu', 'contrato_v', '');
     if (!x || !via || recusa || dinheiroLivre(e, x) < custo || (via === 'integrar' && !integrado)) {
       campo('rua_v', 4);
-      registro(!via ? 'O prazo passou. Helena chamou uma cooperativa.' : recusa ? 'A proposta perdeu na avaliação de risco. A cooperativa assumiu a negociação.' : 'Faltou capacidade para honrar a proposta. Helena procurou outra empresa.');
+      registro(!via ? 'Helena esperou, a proposta não veio, e ela procurou a cooperativa do bairro.' : recusa ? 'Helena leu a sua proposta duas vezes e ficou com a da cooperativa: era mais lenta e mais segura.' : 'Na hora de assinar, faltou caixa na sua empresa. Helena procurou a cooperativa do bairro.');
       return;
     }
     gasto(e, r, x, custo, 'luz');
@@ -358,14 +321,14 @@ function rua(e: EstadoVida) {
     campo('bateria_v', 1);
     campo('caio_v', 1);
     empregosNaCidade(e,r,0,1);
-    registro('Luz de Reserva · ' + x.nome + ' entregou a instalação. Saíram ' + reais(custo) + '. Lucro antes de impostos de ' + reais(oferta - custo) + '. Faltam receber ' + reais(oferta) + ' em 60 dias. A cobrança entra no próximo fechamento anual. Helena contratou Caio.');
+    registro('A bateria de ' + x.nome + ' ficou atrás do balcão, do tamanho de um freezer. Custou ' + reais(custo) + ' à empresa, e Helena paga ' + reais(oferta) + ' no ano que vem. Caio começou na segunda, com o avental do avesso.');
     return;
   }
   if (fase === 2) {
     const credor = empresasDe(e).find(y => y.n.receber_v);
     if (credor && !n.atraso_v && (pais(e).q.crise || sorte(e, 7502) < risco)) {
       campo('atraso_v', 1);
-      registro('O cliente atrasou. A fatura permanece em aberto e o conselho preservou capital de giro.');
+      registro('Helena pediu mais um ano para pagar a bateria. Mandou o pedido com um bolo de fubá.');
       return;
     }
     if (credor) {
@@ -378,12 +341,13 @@ function rua(e: EstadoVida) {
       somar(e, r, credor.id, 'marca', n.atraso_v ? 1 : 3);
     }
     campo('rua_v', 3);
-    registro(credor ? 'A fatura de Luz de Reserva foi paga. O caixa recebeu a venda anterior e recolheu o imposto, sem repetir a receita.' : 'A empresa saiu do grupo. O direito de cobrança acompanha a empresa.');
+    registro(credor ? 'Helena pagou a bateria inteira' + (n.atraso_v ? ', com um ano de atraso e um pedido de desculpas.' : ' no prazo.') : 'A empresa que instalou a bateria não é mais sua. Quem recebe de Helena é a dona nova.');
     return;
   }
   const sucesso = fase === 3 || sorte(e, 7520) < (pais(e).q.crise ? 30 : 68);
   if (sucesso && fase === 4) empregosNaCidade(e,r,0,1);
-  const curso = sucesso && sorte(e, 7521) < Math.min(97, 45 + (n.educacao ?? 50) / 2 + Number(!!n.cap_ensino) * 10 + (n.programa_v === 2 ? 12 : 0));
+  const bolsa = !!eu(e).q['matricula_do_caio'];
+  const curso = sucesso && sorte(e, 7521) < Math.min(97, 45 + (bolsa ? 40 : 0) + (n.educacao ?? 50) / 2 + Number(!!n.cap_ensino) * 10 + (n.programa_v === 2 ? 12 : 0));
   campo('ano_oficina_v', e.ano);
   campo('caio_v', curso ? 2 : sucesso ? 1 : 3);
   campo('rua_v', sucesso ? 5 : 6);
@@ -392,8 +356,8 @@ function rua(e: EstadoVida) {
     somar(e, r, 'pais', 'educacao', .005);
     empregosNaCidade(e,r,0,1);
   }
-  registro((fase === 4 ? 'A cooperativa ' + (sucesso ? 'instalou a reserva.' : 'não obteve crédito.') : 'Helena passou o verão sem perder o estoque.') +
-    (curso ? ' Caio se formou e abriu uma oficina. Agora há manutenção local para as baterias.' : sucesso ? ' Caio continuou na padaria e adiou o curso.' : ' Caio mudou de cidade à procura de uma vaga.'));
+  registro((fase === 4 ? (sucesso ? 'A cooperativa instalou a bateria da padaria.' : 'O banco negou o crédito da cooperativa, e a padaria de Helena continuou no escuro a cada chuva.') : 'Veio o verão, a luz caiu quatro vezes, e a padaria de Helena não perdeu um pão.') +
+    (curso ? (bolsa ? ' Caio terminou o curso que você ajudou a pagar e abriu uma oficina na mesma rua.' : ' Caio terminou o curso à noite e abriu uma oficina na mesma rua.') : sucesso ? ' Caio ficou no balcão. O curso ficou para o ano que vem, de novo.' : ' Caio esperou a vaga até onde deu e mudou de cidade.'));
 }
 
 // A disputa de orçamento é anual. A oficina automática só usa o teto que
@@ -450,7 +414,7 @@ function pesquisar(e: EstadoVida, teto: number) {
   const mensagem = !ok ? 'O ensaio falhou. O laboratório registrou o erro.' : pronta ?
     'O ensaio foi reproduzido. A linha pode ser lançada.' : 'Primeira medição aceita. Falta reproduzir o resultado.';
   noticia(e, 'oficina:' + p.id, p.nome + '. ' + mensagem + ' Investimento de ' + reais(custo) + '.',
-    ['horizonte:oficina', 'horizonte:automatico', 'oficina:' + p.id, ...p.precisa.map(x => 'descoberta:' + x)], r);
+    eu(e).n.escolha_v ? ['horizonte:automatico', 'governanca:sisic'] : ['horizonte:oficina'], r);
 }
 
 
@@ -510,7 +474,7 @@ function operarLinhas(e: EstadoVida, reg: Mudanca[], teto: number) {
         const r: Mudanca[] = [];
         const resumo = aplicarV(e, { acao:'produzir', id:melhor.id }, r);
         noticia(e,'linha:' + melhor.id, resumo + '. O SISIC estima ' + reais(ganho) +
-          ' a mais em três anos, antes de impostos.', ['oficina:' + melhor.id,'sisic:ano'],r);
+          ' a mais em três anos, antes de impostos.', ['horizonte:automatico', 'governanca:sisic'],r);
         teto -= melhor.custo;
         p = melhor;
       }
@@ -536,7 +500,7 @@ function operarLinhas(e: EstadoVida, reg: Mudanca[], teto: number) {
     if (!!antes !== !!clientes || x.n.idade_v === 1) {
       const texto = clientes ? clientes + ' contratos em ' + m.nome + '. Vendas de ' + reais(m.receita) + ', custo de ' + reais(m.despesa) + '.' :
         'Entrega interrompida. ' + (m.falta || (falha ? 'Falha na operação' : !m.limite ? 'Capacidade insuficiente' : 'Capital de giro insuficiente')) + '.';
-      noticia(e,'oferta:' + p.id,p.nome + '. ' + texto,['oficina:' + p.id,'linha:' + p.id,'horizonte:produzir','horizonte:porto','rede:decisao'],r);
+      noticia(e,'oferta:' + p.id,p.nome + '. ' + texto,['horizonte:produzir', 'horizonte:porto'],r);
     } else reg.push(...r);
   }
 }
@@ -583,8 +547,7 @@ function orbita(e: EstadoVida) {
   const relato = entregue ? 'Etapa concluída. ' + proxima : avancou ?
     (m.feitas + 1) + ' de ' + m.meta + ' etapas concluídas.' : 'Falha na verificação. Será preciso repetir o ensaio.';
   noticia(e,'missao:obra',m.titulo + ' · ' + reais(m.anual) + '. ' + relato,
-    ['horizonte:missao','descoberta:orbita','linha:viagem','rede:decisao','rua:bairro','missao:obra',
-      ...RAMO_IDS.map(k => 'oferta:' + unidade(e,k)?.n.produto_v)],r);
+    ['horizonte:missao'],r);
 }
 
 export const PROGRAMAS = [
@@ -656,7 +619,7 @@ function assembleia(e: EstadoVida) {
     }
   }
   definirNumero(e,r,'pais','programa_v',vigente);
-  noticia(e,'assembleia:entrega',frases.join(' '),['horizonte:assembleia','rede:decisao','assembleia:entrega','descoberta:praca'],r);
+  noticia(e,'assembleia:entrega',frases.join(' '),['horizonte:assembleia'],r);
 }
 
 function linhaNoturna(e: EstadoVida) {
@@ -667,15 +630,16 @@ function linhaNoturna(e: EstadoVida) {
   const {x,livre,melhor} = parecerDaLinha(e);
   const via = modo === 4 ? (sisicAtivo(e) ? melhor?.via : 0) : modo;
   const anterior = n.passageiros_v ?? 0;
-  const causas = ['horizonte:linha','assembleia:entrega','rua:bairro','linha:viagem'];
+  const causas = ['horizonte:linha','a_ladeira_das_dez','dezoito_assinaturas'];
   const memoria = memoriaDaLinha(e).flatMap(x=>x.causa == null ? [] : [x.causa]);
-  const relatar = (texto:string) => noticia(e,'linha:viagem',texto,causas,reg,memoria);
+  // O ano igual ao anterior fica no livro, sem notícia.
+  const relatar = (texto:string, rotina=false) => noticia(e,rotina ? 'linha:noite' : 'linha:viagem',texto,causas,reg,memoria);
   if (!via || !x || estimarLinha(e,via,true).custo > livre) {
     if (anterior) definirNumero(e,reg,'eu','passageiros_v',0);
     const anteriorAviso = e.historico.findLast(h=>h.ref==='linha:viagem' || h.ref==='horizonte:linha');
-    if (anterior || (modo && anteriorAviso?.ref==='horizonte:linha')) relatar(!modo ?
-      'A linha parou. A turma precisará de outro transporte.' : !x ? 'Linha suspensa. Falta uma empresa no Brasil.' :
-      !via ? 'O SISIC preservou o caixa. A linha aguarda um trajeto viável.' : 'A linha aguarda caixa para cobrir uma pane.');
+    if (anterior || (modo && anteriorAviso?.ref!=='linha:viagem')) relatar(!modo ?
+      'A van das dez parou. A turma de Joana voltou a descer a ladeira a pé.' : !x ? 'Sem a sua empresa, ninguém paga a van das dez.' :
+      !via ? 'O conselho cortou a van das dez: ela não se pagava.' : anterior ? 'A empresa ficou sem folga no caixa, e a van das dez parou.' : 'Faltou folga no caixa da empresa, e a van das dez ainda não saiu da garagem.');
     return;
   }
   const pane = sorte(e,7577) < estimarLinha(e,via).risco;
@@ -694,10 +658,9 @@ function linhaNoturna(e: EstadoVida) {
   const novas = Math.max(0, a.usuarios-anterior);
   if (novas && a.vagasPreenchidas) empregosNaCidade(e,reg,0,Math.min(novas,a.vagasPreenchidas));
   const marco = formados < 8 && formados + a.formados >= 8;
-  relatar('Linha das Dez · ' + TURNOS[via] + '. ' + x.nome + ' levou ' + a.usuarios +
-    ' passageiros. ' + (pane ? 'Uma pane custou dois meses de viagens. ' : '') + 'Resultado antes de impostos de ' +
-    reais(a.saldo) + '. ' + (a.formados ? a.formados + ' concluíram o curso. ' : '') +
-    (marco ? 'Oito técnicos já conseguem manter as baterias do observatório.' : ''));
+  relatar('A van das dez levou ' + a.usuarios + ' pessoas para casa este ano. ' + (pane ? 'Quebrou no meio da ladeira e ficou dois meses parada. ' : '') +
+    (a.formados ? a.formados + (a.formados === 1 ? ' aluno terminou o curso. ' : ' alunos terminaram o curso. ') : '') +
+    (a.saldo >= 0 ? 'Sobraram ' : 'Faltaram ') + reais(Math.abs(a.saldo)) + ' para ' + x.nome + '.' + (marco ? ' Oito deles já sabem cuidar das baterias do observatório.' : ''), anterior > 0 && !pane && !marco);
 }
 
 export function anoDasConexoes(e: EstadoVida, reg: Mudanca[], gastoBase: number) {

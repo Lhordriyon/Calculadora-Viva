@@ -80,8 +80,8 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
   }, [chave]);
 
   if (p) {
-    const ilustra = ['o_onibus_das_dez','dezoito_assinaturas','a_conta_da_van','a_chave_de_boca'].includes(p.storylet)
-      ? 'joana' : ['o_radio_da_cozinha','o_chiado_no_telescopio','o_arquivo_da_chuva','a_primeira_escuta'].includes(p.storylet) ? 'bia' : '';
+    const ilustra = ['o_onibus_das_dez','dezoito_assinaturas','a_conta_da_van','a_ladeira_das_dez','a_chave_de_boca'].includes(p.storylet)
+      ? 'joana' : ['o_radio_da_cozinha','o_chiado_no_telescopio','o_arquivo_da_chuva','a_primeira_escuta'].includes(p.storylet) ? 'bia' : ['a_padaria_apagada','a_visita_de_caio'].includes(p.storylet) ? 'helena' : '';
     return (
       <div class="palco com-evento">
         <section class="cartao-evento" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">

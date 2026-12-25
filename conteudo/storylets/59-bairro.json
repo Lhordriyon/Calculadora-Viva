@@ -65,8 +65,8 @@
             "inteligencia": 1,
             "agendar": [
               {
-                "evento": "a_conta_da_van",
-                "em": 2
+                "evento": "a_ladeira_das_dez",
+                "em": 1
               }
             ]
           }
@@ -118,13 +118,40 @@
             ]
           }
         }
+      },
+      {
+        "texto": "Pôr uma van da sua empresa na ladeira",
+        "resumo": "pôs uma van da empresa para levar a turma",
+        "condicoes": {
+          "empresa.caixa": {
+            "min": 60000
+          }
+        },
+        "bloqueio": "sua empresa não tem caixa para uma van",
+        "resultado": {
+          "texto": "Dezoito nomes, dezoito lugares. Joana conferiu a lista na porta e riscou o próprio nome por último.",
+          "efeitos": {
+            "van": true,
+            "eu.influencia": 1,
+            "felicidade": 2,
+            "marcas": [
+              "van_da_turma"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
       }
     ]
   },
   {
     "id": "a_conta_da_van",
     "apenasAgendado": true,
-    "texto": "A van ficou cara. Joana trouxe uma alternativa. A escola cede uma sala aos sábados se alguém organizar a lista e abrir a porta às sete.",
+    "texto": "A vaquinha da van não fechou este mês. Joana trouxe outra ideia: a escola cede uma sala aos sábados, se alguém organizar a lista e abrir a porta às sete.",
     "resumo": "recebeu a chave da sala de sábado",
     "escolhas": [
       {
@@ -157,6 +184,80 @@
             "felicidade": 1,
             "marcas": [
               "turno_da_fabrica"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ladeira_das_dez",
+    "apenasAgendado": true,
+    "texto": "Já são nove descendo a ladeira a pé depois da aula. Joana conta as cabeças e para embaixo do poste. “Nove não enchem um ônibus. Mas nove na porta da garagem, às dez da noite, alguém atende.”",
+    "resumo": "desceu a ladeira com a turma de Joana",
+    "escolhas": [
+      {
+        "texto": "Bater na porta da garagem com os nove",
+        "resumo": "bateu na porta da garagem com a turma",
+        "resultado": {
+          "texto": "O vigia abriu, ouviu e anotou no verso de um bilhete. Na outra semana, o último ônibus esperou a aula acabar.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "marcas": [
+              "turno_da_escola"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Continuar a pé, cada noite uma história",
+        "resumo": "desceu a ladeira a pé o ano inteiro",
+        "resultado": {
+          "texto": "A ladeira virou aula. Joana explicava motor na subida, e na descida ninguém tinha fôlego para discordar.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 3,
+            "marcas": [
+              "rede_de_aprendizes"
+            ],
+            "agendar": [
+              {
+                "evento": "a_chave_de_boca",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pôr uma van da sua empresa na ladeira",
+        "resumo": "pôs uma van da empresa para levar a turma",
+        "condicoes": {
+          "empresa.caixa": {
+            "min": 60000
+          }
+        },
+        "bloqueio": "sua empresa não tem caixa para uma van",
+        "resultado": {
+          "texto": "Na primeira noite, a van desceu a ladeira em ponto morto para economizar. Joana reclamou do barulho do motor e tinha razão.",
+          "efeitos": {
+            "van": true,
+            "eu.influencia": 1,
+            "felicidade": 2,
+            "marcas": [
+              "van_da_turma"
             ],
             "agendar": [
               {
@@ -394,6 +495,259 @@
             "marcas": [
               "roteiro_de_pecas"
             ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_padaria_apagada",
+    "idade": [
+      18,
+      72
+    ],
+    "peso": 3,
+    "condicoes": {
+      "pais.rua_v": {
+        "max": 0
+      }
+    },
+    "texto": "A luz caiu de madrugada e a padaria de Helena perdeu a fornada inteira. Caio ia começar no balcão na segunda, para pagar o curso de eletrotécnica. A vaga foi embora com o pão.",
+    "resumo": "viu a padaria de Helena no escuro",
+    "escolhas": [
+      {
+        "texto": "Oferecer uma bateria da sua empresa",
+        "resumo": "ofereceu uma bateria à padaria de Helena",
+        "condicoes": {
+          "empresa.caixa": {
+            "min": 40000
+          }
+        },
+        "bloqueio": "sua empresa não tem caixa para isso",
+        "resultado": {
+          "texto": "A proposta coube numa folha: preço e prazo. Helena guardou embaixo do caixa. Ela compara tudo antes de assinar, até farinha.",
+          "efeitos": {
+            "bairro": "contratar",
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Ir com Helena até a cooperativa",
+        "resumo": "levou Helena à cooperativa do bairro",
+        "resultado": {
+          "texto": "Vocês esperaram a tarde inteira por um carimbo. O pedido entrou. Se o crédito sai, ninguém soube dizer.",
+          "efeitos": {
+            "bairro": "recusar",
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Pagar a matrícula de Caio, R$ 900",
+        "resumo": "pagou a matrícula de Caio",
+        "condicoes": {
+          "dinheiro": {
+            "min": 900
+          }
+        },
+        "bloqueio": "faltam R$ 900",
+        "resultado": {
+          "texto": "Caio leu o recibo três vezes. Helena foi atrás da cooperativa para resolver a luz, e disse que o pão de sábado é por conta dela.",
+          "efeitos": {
+            "dinheiro": -900,
+            "felicidade": 2,
+            "marcas": [
+              "matricula_do_caio"
+            ],
+            "bairro": "recusar"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_visita_de_caio",
+    "idade": [
+      19,
+      95
+    ],
+    "peso": 5,
+    "condicoes": {
+      "marcas": [
+        "matricula_do_caio"
+      ],
+      "pais.caio_v": {
+        "min": 2,
+        "max": 2
+      }
+    },
+    "texto": "O chuveiro queimou, e quem veio foi Caio, de camisa com o próprio nome bordado. Trocou a resistência em seis minutos. Na hora de cobrar, abriu a carteira e mostrou um recibo dobrado: o da matrícula.",
+    "resumo": "recebeu Caio em casa, eletrotécnico formado",
+    "escolhas": [
+      {
+        "texto": "Aceitar o conserto de presente",
+        "resumo": "aceitou o conserto de presente de Caio",
+        "resultado": {
+          "texto": "“Estamos quites do chuveiro”, disse Caio. “Do resto, não.” Deixou o cartão na geladeira.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Pagar e indicar Caio ao prédio inteiro",
+        "resumo": "indicou a oficina de Caio ao prédio inteiro",
+        "resultado": {
+          "texto": "Caio saiu com onze chuveiros na agenda. O síndico ainda pergunta se você é parente.",
+          "efeitos": {
+            "dinheiro": -150,
+            "eu.influencia": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_ensina_iris",
+    "apenasAgendado": true,
+    "texto": "“Se outra cidade puder abrir Íris e olhar por dentro, também pode copiar.” A diretora de produto espera de pé. Na outra linha, uma escola pergunta se pode corrigir o que Íris erra.",
+    "resumo": "decidiu quem ensina Íris",
+    "escolhas": [
+      {
+        "texto": "Abrir Íris para todo mundo",
+        "resumo": "abriu Íris para quem quisesse corrigir",
+        "resultado": {
+          "texto": "A primeira correção veio de uma escola que nunca comprou nada. Mais gente apoia o projeto, e atender custa um pouco mais.",
+          "efeitos": {
+            "legado": {
+              "id": "iris",
+              "via": 0
+            },
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Vender licenças",
+        "resumo": "vendeu licenças de Íris",
+        "resultado": {
+          "texto": "Uma oficina comprou a primeira. Ficou mais barato manter Íris de pé. A escola pediu desconto, e não teve.",
+          "efeitos": {
+            "legado": {
+              "id": "iris",
+              "via": 1
+            },
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_da_nascente",
+    "apenasAgendado": true,
+    "texto": "“A mata volta se vocês derem espaço”, diz Ravi, com a mão na cerca. A prefeitura tem verba para uma coisa só: o corredor dos bichos ou o parque das crianças.",
+    "resumo": "decidiu o destino da nascente",
+    "escolhas": [
+      {
+        "texto": "O corredor dos bichos",
+        "resumo": "abriu caminho para os bichos na nascente",
+        "resultado": {
+          "texto": "Ravi arrancou a primeira cerca. Em três semanas, a câmera filmou uma família de capivaras em fila.",
+          "efeitos": {
+            "legado": {
+              "id": "mata",
+              "via": 0
+            },
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "O parque das crianças",
+        "resumo": "abriu um parque na nascente",
+        "resultado": {
+          "texto": "As crianças escolheram o nome da trilha: Trilha do Sapo Que Sumiu. Aos domingos, falta banco.",
+          "efeitos": {
+            "legado": {
+              "id": "mata",
+              "via": 1
+            },
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_cuida_de_quem_cuida",
+    "apenasAgendado": true,
+    "texto": "No fundo do auditório, uma mãe ergue uma pasta com anos de consultas. “E quem já nasceu com a doença rara? E quem cuida?”",
+    "resumo": "respondeu à mãe da pasta de exames",
+    "escolhas": [
+      {
+        "texto": "Apoiar as famílias",
+        "resumo": "pôs a pesquisa para cuidar das famílias",
+        "resultado": {
+          "texto": "A pasta inteira coube numa consulta só. Ela pediu para passar o próximo horário a outra família.",
+          "efeitos": {
+            "legado": {
+              "id": "berco",
+              "via": 0
+            },
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pesquisar a velhice",
+        "resumo": "pôs a pesquisa para cuidar da velhice",
+        "resultado": {
+          "texto": "A equipe parou de prometer juventude e passou a perguntar o que cada um quer continuar fazendo sem ajuda.",
+          "efeitos": {
+            "legado": {
+              "id": "berco",
+              "via": 1
+            },
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ultima_vaga",
+    "apenasAgendado": true,
+    "texto": "Sobrou um compartimento na estufa que vai para a órbita, e dois pedidos: as sementes ou a biblioteca. A capitã quer saber o que os filhos da tripulação vão herdar.",
+    "resumo": "escolheu a carga da última vaga",
+    "escolhas": [
+      {
+        "texto": "As sementes",
+        "resumo": "mandou sementes para a órbita",
+        "resultado": {
+          "texto": "No fundo da caixa, um pacote trazia a letra de Ravi: “regar sem dó”.",
+          "efeitos": {
+            "legado": {
+              "id": "ciclo",
+              "via": 0
+            },
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "A biblioteca",
+        "resumo": "mandou uma biblioteca para a órbita",
+        "resultado": {
+          "texto": "Entre os manuais foi um caderno de receitas. Ninguém assumiu, e ninguém tirou.",
+          "efeitos": {
+            "legado": {
+              "id": "ciclo",
+              "via": 1
+            },
+            "inteligencia": 1
           }
         }
       }

@@ -12,6 +12,8 @@ import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 export const METAS = [0,51,75,100] as const;
 export type Meta = typeof METAS[number];
 const eps = 1e-9;
+/** O motivo que se resolve com dinheiro de outra empresa do grupo ou com o de quem joga: as regras comparam com ele. */
+export const SEM_CAIXA = 'Não sobra caixa depois da reserva e das dívidas.';
 export const percentual = (n:number) => (n*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
 export const parte = (x:Entidade) => x.n.participacao ?? 1;
 export const precoIntegral = (e:EstadoVida,x:Entidade) => Math.max(0,x.n.valor ?? 0)+valorDasParticipacoes(e,x);
@@ -104,14 +106,14 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
   const motivo=!empresasDe(e).includes(x) ? 'Empresa fora do grupo.' :
     !habilitada ? 'Recuperar primeiro o controle da empresa acima.' :
     !objetivo ? 'Recompras suspensas.' : antes>=meta-eps ? 'Meta atingida.' :
-    !(antes>0) || !(base>1) ? 'Sem avaliação positiva para negociar.' :
+    !(antes>0) || !(base>1) ? 'A empresa não vale nada hoje: não há preço para negociar.' :
     n.ano_recompra_v===e.ano ? 'Já houve uma compra neste ano. A próxima, só no ano que vem.' :
     (x.t.pais && e.entidades[x.t.pais]?.q.sancao) ? 'Compra suspensa por sanção.' :
-    parceira && (x.t.socia?.startsWith('#') || x.t.socia==='eu') ? 'O bloco pertence ao grupo. Exige acordo entre as partes.' :
-    fator>maximo+eps ? vendedor+' pede '+percentual(fator)+' da avaliação. Limite de '+percentual(maximo)+'.' :
-    !direta && !acordo ? 'Os sócios recusaram o cancelamento nas condições atuais.' :
-    !urgente && (n.lucro ?? 0)<0 ? 'Primeiro recuperar a margem da operação.' :
-    preco<1 || lote<eps ? 'Sem saldo acima da reserva e das dívidas.' : '';
+    parceira && (x.t.socia?.startsWith('#') || x.t.socia==='eu') ? 'Essa parte já é do seu grupo.' :
+    fator>maximo+eps ? vendedor+' pede '+percentual(fator)+' do que a empresa vale. O conselho paga até '+percentual(maximo)+'.' :
+    !direta && !acordo ? 'Os outros sócios não aceitam vender à empresa agora.' :
+    !urgente && (n.lucro ?? 0)<0 ? 'A empresa está no prejuízo. Primeiro, voltar ao lucro.' :
+    preco<1 || lote<eps ? SEM_CAIXA : '';
   return {x,pagadora,modalidade:direta?'comprar':'cancelar',vendedor,preco,antes,depois,lote,
     daSocia:parceira?lote:0,fator,meta,falta,motivo};
 }
@@ -154,7 +156,7 @@ export function deliberarControle(e:EstadoVida,reg:Mudanca[],grupo:readonly Enti
       const ref=refDaEmpresa(x);
       const cotacao=cotar(e,x,objetivo);
       let deficit=cotacao.falta;
-      if ((urgente || x.q.holding) && (!cotacao.motivo || cotacao.motivo.startsWith('Sem saldo')) && cotacao.modalidade==='cancelar') {
+      if ((urgente || x.q.holding) && (!cotacao.motivo || cotacao.motivo===SEM_CAIXA) && cotacao.modalidade==='cancelar') {
         for(const filha of grupo) {
           if(deficit<=0 || donaDe(filha)!==ref || parte(filha)<1-eps || (filha.n.lucro ?? 0)<=0 ||
             (filha.t.pais && e.entidades[filha.t.pais]?.q.sancao))continue;

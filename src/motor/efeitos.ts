@@ -3,6 +3,7 @@
  * entrada que a causou (o livro-razão); `ator` resolve os caminhos "ator.x".
  */
 import { seguirProposta } from './diretoria.ts';
+import { aplicarV, motivoV } from './conexoes.ts';
 import { largarSonhoHerdado, passarSonho, sonhar } from './projetos.ts';
 import { ATIVOS, ATRIBUTOS, type PapelNovo } from './constantes.ts';
 import { pesosDoPerfil, realocar } from './carteira.ts';
@@ -215,6 +216,12 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.proposta !== undefined) seguirProposta(e, c, reg, ef.proposta, origem);
   if (ef.recomprar) ctx.valores['custo'] = recomprar(e, reg);
   if (ef.sonhar) sonhar(e, c, reg, ef.sonhar, origem);
+  if (ef.bairro) {
+    if (!e.entidades['pais']!.n['rua_v']) aplicarV(e, { acao: 'bairro', via: 'ouvir' }, reg);
+    aplicarV(e, { acao: 'bairro', via: ef.bairro }, reg);
+  }
+  if (ef.van && !motivoV(e, { acao: 'linha', via: 1 })) aplicarV(e, { acao: 'linha', via: 1 }, reg);
+  if (ef.legado) definirNumero(e, reg, 'pais', `via_${ef.legado.id}`, ef.legado.via + 1);
   if (ef.passarSonho) passarSonho(e, c, reg);
   if (ef.largarSonhoHerdado) largarSonhoHerdado(e, c, reg);
   if (ef.promover) {

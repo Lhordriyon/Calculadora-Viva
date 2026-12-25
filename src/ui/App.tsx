@@ -59,7 +59,7 @@ const endereco = (() => {
   }
 })();
 
-type Folha = 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'pessoal' | 'empresas' | null;
+type Folha = 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'empresas' | null;
 
 export function App() {
   const [save, setSave] = useState<Save>(() => carregar(conteudo));
@@ -330,7 +330,6 @@ export function App() {
       )}
       {folha === 'familia' && (
         <Familia
-          aoHorizonte={() => setFolha('pessoal')}
           vida={vida}
           conteudo={conteudo}
           aoOperar={operarDinheiro}
@@ -342,7 +341,7 @@ export function App() {
         />
       )}
       {(folha === 'dinheiro' || folha === 'empresas') && <Dinheiro iniciarEmpresas={folha === 'empresas'} aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {(folha === 'horizontes' || folha === 'pessoal') && <Horizontes vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} inicial={folha === 'pessoal' ? 'Vida' : 'Ciência'} aoFechar={() => setFolha(null)} empresas={() => setFolha('empresas')} />}
+      {folha === 'horizontes' && <Horizontes vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} empresas={() => setFolha('empresas')} />}
       {folha === 'carreira' && <Carreira vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'pais' && <Pais vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}

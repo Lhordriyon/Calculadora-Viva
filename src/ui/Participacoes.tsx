@@ -2,9 +2,9 @@ import { useState } from 'preact/hooks';
 import { donaDe, empresasDe, parteEfetiva } from '../motor/campos.ts';
 import type { Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
-import { caminhoDoDono, cotar, METAS, metaDoGrupo, parte, percentual, precoIntegral } from '../motor/controle.ts';
+import { caminhoDoDono, cotar, METAS, metaDoGrupo, parte, percentual, precoIntegral, SEM_CAIXA } from '../motor/controle.ts';
 import { liquidoDe } from '../motor/empresa.ts';
-import { sisicAtivo } from '../motor/mandato-sisic.ts';
+import { mandatoDoConselho } from '../motor/mandato-sisic.ts';
 import { maioresEmpresasDoPais } from '../motor/mundo-das-empresas.ts';
 import { controladaPor } from '../motor/societario.ts';
 import { formatarDinheiro as reais } from '../motor/texto.ts';
@@ -12,7 +12,6 @@ import type { Entidade, EstadoVida } from '../motor/tipos.ts';
 import { ofertaNacional, type Uniao } from '../motor/uniao.ts';
 
 type Props = { vida:EstadoVida; aoOperar:(op:Operacao)=>void };
-const moeda = (n:number)=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
 function Negociacao({vida,x,aoOperar}:Props & {x:Entidade}) {
   const [pedido,confirmar]=useState('');
@@ -31,29 +30,29 @@ function Negociacao({vida,x,aoOperar}:Props & {x:Entidade}) {
       <i style={{width:percentualCss(o.motivo ? o.antes : o.depois)}} />
       <i style={{width:percentualCss(o.antes)}} />
     </div>
-    <small>{direto ? 'Sua participação direta' : 'Fatia da controladora'}{efeito ? ' · afeta mais '+efeito+(efeito===1?' empresa':' empresas') : ''}</small>
+    <small>{direto ? 'Em seu nome' : 'Em nome da empresa que é dona dela'}{efeito ? '. Muda também '+efeito+(efeito===1?' empresa que ela tem':' empresas que ela tem') : ''}</small>
     {o.motivo ? <p class="nota">{o.motivo}</p> : <>
-      <p>{o.pagadora.nome} {o.modalidade==='comprar'?'compra':'cancela'} {percentual(o.lote)} do capital por <b>{moeda(o.preco)}</b>. Oferta de {o.vendedor}.</p>
+      <p>{o.pagadora.nome} compra {percentual(o.lote)} de volta por <b>{reais(o.preco)}</b>. Quem vende: {o.vendedor}.</p>
       {sim && <>
-        <p>O caixa de {o.pagadora.nome} cai para {moeda((o.pagadora.n.caixa ?? 0)-o.preco)}. Sua conta pessoal fica intacta.</p>
-        {o.modalidade==='cancelar' && <p class="nota">A quantidade de ações diminui. Você conserva seus papéis e passa a ter uma fração maior do capital restante.</p>}
-        {o.falta>0 && <p class="nota">Compra parcial. O orçamento desta rodada fica {reais(o.falta)} abaixo do necessário para {percentual(o.meta)}.</p>}
+        <p>Sobram {reais((o.pagadora.n.caixa ?? 0)-o.preco)} no caixa de {o.pagadora.nome}. Da sua conta não sai nada.</p>
+        {o.modalidade==='cancelar' && <p class="nota">A empresa compra as próprias ações e as rasga. As suas continuam as mesmas, e valem uma parte maior.</p>}
+        {o.falta>0 && <p class="nota">Para chegar a {percentual(o.meta)} ainda faltariam {reais(o.falta)}.</p>}
       </>}
       <button class="botao secundario" type="button" disabled={!!vida.pendente || vida.idade<18}
         onClick={()=>{ if(!sim)return confirmar(chave); confirmar(''); aoOperar({tipo:'horizonte',acao:'lote',empresa:x.id,meta:objetivo}); }}>
-        {sim ? 'Confirmar compra' : 'Negociar agora'}
+        {sim ? 'Confirmar compra' : 'Comprar esta parte'}
       </button>
       {sim && <button class="botao secundario" type="button" onClick={()=>confirmar('')}>Cancelar</button>}
     </>}
-    {aporte>0 && o.antes>0 && o.depois<.51-1e-9 && (!o.motivo || o.motivo.startsWith('Sem saldo')) &&
+    {aporte>0 && o.antes>0 && o.depois<.51-1e-9 && (!o.motivo || o.motivo===SEM_CAIXA) &&
       <details>
-        <summary>Alternativa com capital pessoal</summary>
-        <p>Aporte de {moeda(aporte)} em {x.nome} para alcançar 51%. A empresa recebe o dinheiro e emite ações em seu nome.</p>
-        {aporte>liquidoDe(vida) ? <p class="nota">Saldo pessoal insuficiente.</p> : <>
-          {pedido===chavePessoal && <p>Você autoriza usar seu dinheiro e, se preciso, resgatar aplicações pessoais?</p>}
+        <summary>Ou com o seu dinheiro</summary>
+        <p>{reais(aporte)} da sua conta para o caixa de {x.nome}, em troca de ações novas. Você chega a 51%.</p>
+        {aporte>liquidoDe(vida) ? <p class="nota">Você não tem esse dinheiro.</p> : <>
+          {pedido===chavePessoal && <p>O dinheiro sai da sua conta e, se faltar, do que você tem investido. Confirma?</p>}
           <button type="button" class="botao secundario" disabled={!!vida.pendente || vida.idade<18}
             onClick={()=>{if(pedido!==chavePessoal)return confirmar(chavePessoal); confirmar('');aoOperar({tipo:'aportar',empresa:x.id,valor:aporte})}}>
-            {pedido===chavePessoal ? 'Confirmar aporte pessoal' : 'Revisar aporte pessoal'}</button>
+            {pedido===chavePessoal ? 'Confirmar com o meu dinheiro' : 'Pôr o meu dinheiro'}</button>
           {pedido===chavePessoal && <button type="button" class="botao secundario" onClick={()=>confirmar('')}>Cancelar</button>}
         </>}
       </details>}
@@ -70,45 +69,48 @@ export function Posicao({vida,x,aoOperar}:Props & {x:Entidade}) {
   return <div class="posicao-dono">
     <h4>Como você chega a {percentual(efetiva)}</h4>
     <ol>{caminho.map((a,i)=><li key={a.id}><b>{percentual(parte(a))}</b> de {a.nome} {i===0?'em seu nome':'via '+caminho[i-1]!.nome}</li>)}</ol>
-    {efetiva-via>1e-7 && <small>Outros vínculos societários somam {percentual(efetiva-via)}.</small>}
-    <p>{controladaPor(vida,x) ? 'Você controla a cadeia de votos.' : fraca ? 'Falta maioria em '+fraca.nome+'.' : 'Você tem participação indireta.'}</p>
+    {efetiva-via>1e-7 && <small>Por outros caminhos, você tem mais {percentual(efetiva-via)}.</small>}
+    <p>{controladaPor(vida,x) ? 'Você manda nela.' : fraca ? 'Você não manda nela: falta maioria na '+fraca.nome+'.' : 'Você recebe parte do lucro, mas não manda.'}</p>
     {alvo && alvo!==x && proxima && !proxima.motivo && via>0 && Math.abs(efetiva-via)<1e-7 &&
       <p>Com a compra em {alvo.nome}, sua parte aqui vai a <b>{percentual(via*proxima.depois/proxima.antes)}</b>.</p>}
     {alvo && <Negociacao vida={vida} x={alvo} aoOperar={aoOperar} />}
   </div>;
 }
 
+/** Uma empresa com sócios, em palavras: quanto é seu, quem manda e de quem é o caixa. Comprar mais fica dentro. */
+function EmpresaComSocios({vida,x,aoOperar}:Props & {x:Entidade}) {
+  const manda=controladaPor(vida,x);
+  const seus=parteEfetiva(vida,x);
+  const {fraca}=caminhoDoDono(vida,x);
+  return <details>
+    <summary>{manda ? `Você manda na ${x.nome}` : `Você não manda na ${x.nome}`} · {percentual(seus)} seus</summary>
+    <p class="nota">De cada R$ 100 de lucro distribuído, {reais(seus*100)} chegam a você.{' '}
+      {manda ? 'Nas decisões, a sua palavra basta.' : fraca && fraca!==x ? `Quem decide são os outros sócios, porque falta maioria na ${fraca.nome}.` : 'Quem decide são os outros sócios, até você passar da metade.'}{' '}
+      O caixa, de {reais(x.n.caixa ?? 0)}, é da empresa, não seu.</p>
+    <Negociacao vida={vida} x={x} aoOperar={aoOperar} />
+  </details>;
+}
+
 export function Participacoes({vida,aoOperar}:Props) {
+  const geral=mandatoDoConselho(vida)==='geral';
   const meta=metaDoGrupo(vida);
-  const t=vida.entidades.eu!.t;
-  const [ano,,variacao,lotes]=(t.balanco_v ?? '').split('|').map(Number);
-  const grupo=empresasDe(vida);
-  const opcoes=grupo.filter(x=>parte(x)<1-1e-9).map(x=>({x,peso:precoIntegral(vida,x),espera:!!caminhoDoDono(vida,x).caminho.slice(0,-1).find(a=>parte(a)<=.5)}))
-    .sort((a,b)=> Number(a.espera)-Number(b.espera) || Number(parte(b.x)<=.5)-Number(parte(a.x)<=.5) || b.peso-a.peso);
-  const [escolha,selecionar]=useState('');
-  const alvo=opcoes.find(a=>String(a.x.registro)===escolha)?.x ?? opcoes[0]?.x;
-  const risco=opcoes.filter(a=>parte(a.x)<=.5).length;
+  const comSocios=empresasDe(vida).filter(x=>parteEfetiva(vida,x)<1-1e-9)
+    .sort((a,b)=>Number(controladaPor(vida,a))-Number(controladaPor(vida,b)) || precoIntegral(vida,b)-precoIntegral(vida,a));
+  if(!comSocios.length) return null;
+  const sem=comSocios.filter(x=>!controladaPor(vida,x));
   return <>
-    {risco>0 && <div class="posicao-alerta">
-      <strong>Sem maioria em {risco} {risco===1?'empresa':'empresas'}</strong>
-      <span>{opcoes[0]!.x.nome} · {percentual(parte(opcoes[0]!.x))}</span>
-      <small>{meta ? 'O conselho prioriza 51% no próximo fechamento, se houver acordo e caixa.' : 'Recompra automática desligada.'}</small>
+    {sem.length>0 && <div class="posicao-alerta">
+      <strong>{sem.length===1 ? `Você não manda na ${sem[0]!.nome}` : `Você não manda em ${sem.length} empresas`}</strong>
+      <small>{geral && meta ? 'O conselho compra de volta a maioria assim que houver caixa e quem venda.' : 'Para voltar a mandar, é preciso passar da metade.'}</small>
     </div>}
     <details>
-      <summary>Participação e controle · {meta ? 'meta de '+meta+'%' : 'manual'}</summary>
-      {sisicAtivo(vida) && <>
-        <div class="v-abas" role="group" aria-label="Meta por empresa">{METAS.map(p=>
-          <button type="button" key={p} aria-pressed={p===meta} disabled={!!vida.pendente} onClick={()=>aoOperar({tipo:'horizonte',acao:'controle',meta:p})}>{p?p+'%':'Pausar'}</button>)}</div>
-        <p class="nota">Meta em cada empresa. O conselho busca primeiro 51%, depois 75% e até 100%. Reserva, dívida e preço limitam cada compra.</p>
+      <summary>Quem manda em cada empresa</summary>
+      {geral && <>
+        <div class="v-abas" role="group" aria-label="Até quanto o conselho compra">{METAS.map(p=>
+          <button type="button" key={p} aria-pressed={p===meta} disabled={!!vida.pendente} onClick={()=>aoOperar({tipo:'horizonte',acao:'controle',meta:p})}>{p?p+'%':'Não comprar'}</button>)}</div>
+        <p class="nota">Até quanto de cada empresa o conselho compra para você. Com 51%, você já manda; o resto só aumenta a sua parte no lucro.</p>
       </>}
-      {ano===vida.ano && <p class="sisic-fala">Última reunião · {lotes || 0} {lotes===1?'compra':'compras'}{variacao ? ' · variação das suas participações '+(variacao>0?'+':'')+reais(variacao) : ''}</p>}
-      {alvo ? <>
-        {opcoes.length>1 && <label class="posicao-escolha">Empresa com sócios
-          <select value={String(alvo.registro)} onChange={ev=>selecionar(ev.currentTarget.value)}>{opcoes.map(({x})=>
-            <option key={x.id} value={String(x.registro)}>{x.nome} · {percentual(parte(x))}</option>)}</select></label>}
-        <Negociacao vida={vida} x={alvo} aoOperar={aoOperar} />
-        <small>Sua parte efetiva em {alvo.nome} · {percentual(parteEfetiva(vida,alvo))}</small>
-      </> : <p>Você detém todo o capital das empresas do grupo.</p>}
+      {comSocios.map(x=><EmpresaComSocios key={x.id} vida={vida} x={x} aoOperar={aoOperar} />)}
     </details>
   </>;
 }
@@ -130,26 +132,26 @@ export function UniaoNacional({vida,conteudo,aoOperar}:Props & {conteudo:Conteud
   return <details onToggle={ev=>{abrir(ev.currentTarget.open);confirmar('')}}>
     <summary>Fusão com as maiores do país</summary>
     {aberta && (p && x && alvo ? <>
-      <label class="posicao-escolha">Quem oferece ações
+      <label class="posicao-escolha">Qual empresa sua cresce
         <select value={x.id} onChange={ev=>{selecionar(ev.currentTarget.value);confirmar('')}}>{sedes.map(a=>
           <option key={a.id} value={a.id}>{a.nome} · {reais(precoIntegral(vida,a))}</option>)}</select></label>
-      <label class="posicao-escolha">Quem entra no grupo
+      <label class="posicao-escolha">Qual entra no grupo
         <select value={op.alvo} onChange={ev=>{negociar(ev.currentTarget.value);confirmar('')}}>{lista.map(a=>
           <option key={a.chave} value={a.chave}>{a.nome} · {reais(a.valor)}</option>)}</select></label>
       <div class="v-abas">{[false,true].map(v=><button type="button" key={String(v)} aria-pressed={v===mista} onClick={()=>{mudar(v);confirmar('')}}>{v?'Ações e caixa':'Só ações'}</button>)}</div>
       <div class="posicao-oferta">
         <div class="sisic-linha"><strong>Sua fatia</strong><b>{percentual(parte(x))} → {percentual(p.depois)}</b></div>
-        <p>{alvo.nome} entra como subsidiária de {x.nome}. Seus antigos sócios recebem {percentual(p.emitida)} da nova sociedade{mista?' e '+reais(p.dinheiro):''}.</p>
-        <p>Integração · {reais(p.custo)}. Saída total do caixa · {reais(p.custo+p.dinheiro)}.</p>
+        <p>{alvo.nome} passa a ser de {x.nome}. Os antigos donos ficam com {percentual(p.emitida)} de {x.nome}{mista?' e '+reais(p.dinheiro):''}.</p>
+        <p>Juntar as duas custa {reais(p.custo)}. Ao todo, saem {reais(p.custo+p.dinheiro)} do caixa.</p>
         {p.motivo ? <p class="nota">{p.motivo}</p> : <>
-          {p.depois<=.5 && <p class="ruim"><b>Você ficará sem maioria. A recompra depende de caixa e de acordo futuro.</b></p>}
-          {sim && <p>Confirmar a união com {alvo.nome} por {moeda(p.valor)}? A dívida e os custos da operação passam ao grupo.</p>}
+          {p.depois<=.5 && <p class="ruim"><b>Você deixa de mandar na empresa. Para voltar, vai precisar de caixa e de quem venda.</b></p>}
+          {sim && <p>Juntar com {alvo.nome} por {reais(p.valor)}? As dívidas dela vêm junto.</p>}
           <button class="botao" type="button" disabled={!!vida.pendente || vida.idade<18} onClick={()=>{
             if(!sim)return confirmar(chave); confirmar('');aoOperar({tipo:'horizonte',...op});
-          }}>{sim?'Confirmar fusão':'Revisar proposta'}</button>
-          {sim && <button type="button" class="botao secundario" onClick={()=>confirmar('')}>Recusar proposta</button>}
+          }}>{sim?'Confirmar fusão':'Propor a fusão'}</button>
+          {sim && <button type="button" class="botao secundario" onClick={()=>confirmar('')}>Deixar para lá</button>}
         </>}
       </div>
-    </> : <p class="nota">Não há empresa independente disponível entre as dez maiores.</p>)}
+    </> : <p class="nota">Nenhuma das dez maiores está à venda.</p>)}
   </details>;
 }

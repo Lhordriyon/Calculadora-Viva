@@ -30,7 +30,6 @@ const EXPLICA: Record<Mandato, string> = {
 export function Sisic({ vida, conteudo, aoOperar }: Props) {
   const mandato = mandatoDoConselho(vida);
   const ativo = mandato !== '';
-  const extras = PASTAS.filter(x => cadeira(vida, x));
   const empresas = empresasDe(vida);
   const g = consolidada(vida);
   const fluxo = fluxoDoGrupo(vida);
@@ -67,7 +66,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
         return <button key={nivel} type="button" aria-pressed={nivel === mandato} disabled={!!motivo} title={motivo ?? ''}
           onClick={() => nivel !== mandato && aoOperar(op)}>{NOMES[nivel]}</button>;
       })}</div>
-      <p class="nota">{EXPLICA[mandato]}{ativo && ` Você recebe até 8% da sua parte no lucro como salário${fluxo.pago >= 1 ? `: ${reais(fluxo.pago)} neste ano` : ', quando sobra caixa'}.`}</p>
+      <p class="nota">{EXPLICA[mandato]}{ativo && ` Você recebe até 8% da sua parte no lucro como salário${fluxo.pago >= 100 ? `: ${reais(fluxo.pago)} neste ano` : ', quando sobra caixa'}.`}</p>
       {dupla && <p class="nota">Chamar o conselho encerra o contrato da dupla do valor.</p>}
       <Participacoes vida={vida} aoOperar={aoOperar} />
       <UniaoNacional vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
@@ -99,7 +98,11 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
       <details>
         <summary>Quem senta no conselho</summary>
         {perspectivas.map(([nome, papel]) => <p class="nota" key={nome}><b>{nome}</b> · {papel}</p>)}
-        {extras.map(p => <p key={p} class="nota"><b>{CADEIRAS[p].nome}</b> · {CADEIRAS[p].pasta}</p>)}
+        {ativo && PASTAS.map(pasta => <div key={pasta}>
+          <p class="nota"><b>{CADEIRAS[pasta].nome}</b> · {CADEIRAS[pasta].pasta}. {CADEIRAS[pasta].efeito}</p>
+          <button class="botao secundario" type="button" disabled={!!motivoParaNaoOperar(vida, conteudo, { tipo: 'horizonte', acao: 'cadeira', pasta })}
+            onClick={() => aoOperar({ tipo: 'horizonte', acao: 'cadeira', pasta })}>{cadeira(vida, pasta) ? 'Dispensar' : 'Convidar para o conselho'}</button>
+        </div>)}
         <p class="nota">Cada investimento precisa da maioria dos votos. Os conselheiros são personagens inventados.</p>
       </details>
     </section>

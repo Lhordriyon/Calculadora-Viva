@@ -50,6 +50,12 @@ const RIVAL_E_GESTOR = ['rival.negocio', 'rival.setor', 'rival.quebrou', 'rival.
 /** O bicho não tem vínculo: a alegria dele já está na qualidade de ter um. */
 const PESSOAS = [...PROXIMOS, ...DA_REDE] as const;
 
+/**
+ * O andamento das histórias que atravessam anos (conexoes.ts): fases, prazos e contas da padaria de Helena, da van das
+ * dez e do laboratório. São o diário do motor, não atributos: o conteúdo lê o desfecho (`pais.rua_v`, `pais.caio_v`).
+ */
+export const ANDAMENTO_DAS_HISTORIAS = [...PAIS_V.map((x) => `pais.${x}`), ...[...PESSOA_V, ...TEXTOS_V].map((x) => `eu.${x}`), 'empresa.receber_v', 'empresa.base_v'];
+
 export const ESCRITAS_DO_MOTOR: string[] = [
   // as unidades operacionais (unidades.ts): a sede que a empresa ganha, a obra que fica pronta e a capacidade que muda
   ...['empresa', 'forma', 'cidade', 'capacidade', 'obra', 'porte', 'sede'].map((x) => `unidade.${x}`),
@@ -331,12 +337,13 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
+export const AGENDADOS_PELO_MOTOR = ['quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
     'eu.roteiro_de_pecas','eu.radio_de_madeira','eu.mapa_das_quedas','eu.ouvido_de_bancada','eu.alerta_do_bairro','eu.escuta_aberta'],
     'a linha noturna usa as listas da turma, os fornecedores e a experiência de manutenção para prever ocupação, custo, formação e falhas', true),
+  ...ler(['eu.matricula_do_caio'], 'a padaria de Helena: a matrícula paga leva Caio até o fim do curso', true),
   ...ler(['empresa.pais'], 'o grupo no mundo: a filial vende no mercado do país dela, com o ciclo, o imposto e as cidades de lá', true),
   ...ler(['empresa.dona'], 'societário: quem controla recebe os dividendos, decide pela empresa e conta no patrimônio de quem joga', true),
   ...ler(['empresa.lancamento'], 'produto: a geração que passou da idade puxa a qualidade para baixo, e quem decide troca por uma nova', true),

@@ -40,13 +40,13 @@ export function ofertaNacional(e:EstadoVida,c:Conteudo,op:Uniao) {
   const emitida=(valor-dinheiro)/Math.max(1,base+valor-dinheiro);
   const depois=Math.max(0,parte(x)*(1-emitida));
   const motivo=!lugarLivre(e) ? 'Abra espaço no grupo para a nova subsidiária.' :
-    e.historico.some(h=>h.ano===e.ano && h.ref==='horizonte:uniao') ? 'Aguarde o próximo exercício para integrar outra empresa.' :
-    existente && (donaDe(existente).startsWith('#') || existente.t.socia) ? 'O bloco exige acordo com outra controladora.' :
-    cade.decisao==='barrada' || cade.decisao==='condicao' ? 'Concentração excessiva. A união exige desinvestimento prévio.' :
-    !existente && demanda<capacidade*.6 ? 'A procura livre no setor não sustenta a operação proposta.' :
-    !valor || base<valor*.25 ? 'A contraparte exige que a compradora valha pelo menos um quarto do negócio.' :
-    custo>livre ? 'Sem caixa para a integração acima da reserva.' :
-    op.mista && !dinheiro ? 'Sem excedente para a parte em dinheiro.' : '';
+    e.historico.some(h=>h.ano===e.ano && h.ref==='horizonte:uniao') ? 'Já houve uma fusão neste ano. A próxima, só no ano que vem.' :
+    existente && (donaDe(existente).startsWith('#') || existente.t.socia) ? 'Essa empresa tem outra dona, e ela não quer conversa.' :
+    cade.decisao==='barrada' || cade.decisao==='condicao' ? 'O Cade barraria: as duas juntas mandariam no setor.' :
+    !existente && demanda<capacidade*.6 ? 'Não há cliente que chegue para as duas no setor.' :
+    !valor || base<valor*.25 ? 'A sua empresa é pequena demais: precisa valer um quarto da outra.' :
+    custo>livre ? 'Falta caixa para juntar as duas.' :
+    op.mista && !dinheiro ? 'Não sobra caixa para a parte em dinheiro.' : '';
   return {x,alvo,existente,valor,custo,dinheiro,emitida,depois,motivo,cade};
 }
 

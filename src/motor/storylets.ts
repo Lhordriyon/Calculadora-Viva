@@ -129,11 +129,12 @@ export interface Extras {
 
 /**
  * Contato é chegar perto: quem ganhou vínculo com o que aconteceu (a visita, a ligação, o almoço de domingo, o pedido de
- * desculpas aceito). Os anos sem se falar zeram, na mesma entrada. Ignorar a ligação não é contato; a briga, se for,
- * diz no conteúdo ("ator.sem_contato": { "definir": 0 }).
+ * desculpas aceito), e quem você procurou: a conversa, o pedido e a recusa também são se falar, mesmo quando dão errado
+ * (`procurado`). Os anos sem se falar zeram, na mesma entrada. Ignorar a ligação não é contato; a briga, se for, diz no
+ * conteúdo ("ator.sem_contato": { "definir": 0 }).
  */
-function contato(e: EstadoVida, reg: Mudanca[]): void {
-  const quem = new Set<string>();
+function contato(e: EstadoVida, reg: Mudanca[], procurado?: string): void {
+  const quem = new Set<string>(procurado ? [procurado] : []);
   for (const m of reg) if (m.d !== undefined && m.d > 0 && m.r !== 'papel' && m.c.endsWith('.vinculo')) quem.add(m.c.slice(0, -'.vinculo'.length));
   for (const id of quem) {
     const en = e.entidades[id];
@@ -193,7 +194,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, s: Storylet, ator: s
   if (extras.inflacao !== undefined) entrada.inflacao = extras.inflacao;
   // Depois do texto (que ainda fala da empresa que saiu), outra do grupo toma o lugar dela.
   reorganizarGrupo(e, reg);
-  contato(e, reg);
+  contato(e, reg, s.tipo === 'acao' || entrada.resposta ? op.ator : undefined);
   lancar(e, entrada, reg);
   morrerSePreciso(e, c, morte, entrada.id);
   return entrada;
@@ -306,7 +307,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   reorganizarGrupo(e, reg);
-  contato(e, reg);
+  contato(e, reg, s.tipo === 'acao' || entrada.resposta ? ator : undefined);
   lancar(e, entrada, reg);
   morrerSePreciso(e, c, resultado.efeitos?.morte ?? esc.efeitos?.morte, entrada.id);
   return entrada;

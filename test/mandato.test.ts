@@ -7,7 +7,7 @@ import { metaDoGrupo } from '../src/motor/controle.ts';
 import { regraDaEmpresa } from '../src/motor/empresa.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { lancar, novaEntrada } from '../src/motor/livro.ts';
-import { mandatoDoConselho } from '../src/motor/mandato-sisic.ts';
+import { mandatoDoConselho, remunerar } from '../src/motor/mandato-sisic.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import { momentoTipico } from '../src/motor/pais.ts';
 import { controladaPor } from '../src/motor/societario.ts';
@@ -74,6 +74,21 @@ describe('o mandato do conselho', () => {
     e.entidades['mercado']!.n['dinheiro']! -= 8e6;
     for (let i = 0; i < 4 && !controladaPor(e, h); i++) fechar(e);
     expect(controladaPor(e, h)).toBe(true);
+  });
+
+  it('o salário segue o lucro do grupo, não só o que as filhas mandaram para a holding', () => {
+    const { e, h, a } = grupo(true);
+    h.n['participacao'] = 0.51;
+    deixarCom(e, a.id, a.n['caixa']! + 5e6);
+    a.n['lucro'] = 1e6;
+    const reg: Mudanca[] = [];
+    const antes = eu(e)['dinheiro']!;
+    const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'ano', texto: '' });
+    remunerar(e, reg, h, 0, 0);
+    lancar(e, entrada, reg);
+    expect(eu(e)['dinheiro']! - antes).toBe(40800);
+    expect(conferirContas(e, entrada)).toEqual([]);
+    expect(conferirEstado(e, c)).toEqual([]);
   });
 
   it('com o grupo todo sem dinheiro, não compra, não mexe na sua conta e diz por quê', () => {

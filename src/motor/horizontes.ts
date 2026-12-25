@@ -6,28 +6,20 @@ import { cotar, liquidar, METAS, disponivelParaCapital, caminhoDoDono, metaDoGru
 import { empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { lugarLivre } from './empresa.ts';
-import { simularEra, travaDaEra } from './eras.ts';
 import { agendarFamilia, anoDaFamilia, motivoDaFamilia } from './escolhas-de-familia.ts';
-import { DECISOES, type Dilema, CADEIRAS, PLANOS, RAMOS, RAMO_IDS, ROTINAS, ensaio, type Cadeira, type Familia, type Ramo, type Rotina } from './fronteiras.ts';
+import { PERGUNTAS, type Dilema, CADEIRAS, PLANOS, RAMOS, RAMO_IDS, ROTINAS, ensaio, type Cadeira, type Familia, type Ramo, type Rotina } from './fronteiras.ts';
 import { motivoParaNaoOperarGrupo, operarGrupo } from './grupo.ts';
 import { anoDoLaboratorio, cadeira, causas, descobriu, dinheiroLivre, eu, pais, proposta, unidade } from './laboratorio.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
 import { sisicAtivo, mandatoDoConselho } from './mandato-sisic.ts';
-import { adesao, anoDaRede, anoDosServicos, anuidade, convite, convenios, motivoDoPacto, participacao, passeio, plano, preco, rosto, type Regiao } from './rede.ts';
+import { adesao, anoDaRede, anoDosServicos, anuidade, convite, motivoDoPacto, participacao, passeio, plano, preco, rosto, type Regiao } from './rede.ts';
 import { CAPITAL_MINIMO_EMPRESA } from './regras.ts';
-import { apresentarStorylet, elegivel } from './storylets.ts';
 import { formatarDinheiro as reais } from './texto.ts';
-import type { EstadoVida, Mudanca } from './tipos.ts';
+import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
-export const ENCONTROS = {
-  o_onibus_das_dez: {nome:'Encontrar Joana na escola', visita:'Você foi até o ponto da escola', arte:'joana'},
-  o_radio_da_cozinha: {nome:'Visitar a barraca de Bia', visita:'Você foi à feira do bairro', arte:'bia'},
-} as const;
 export type EscolhaH = OrdemV | Uniao
   | { acao: 'controle'; meta: Meta }
   | { acao: 'lote'; empresa: string; meta: Meta }
-  | { acao: 'encontro'; id: keyof typeof ENCONTROS }
-  | { acao: 'legado'; id: Dilema; via: 0 | 1 }
   | { acao: 'estudar'; id: string }
   | { acao: 'incubar'; permitir: boolean }
   | { acao: 'mandato'; teto: number }
@@ -39,11 +31,12 @@ export type EscolhaH = OrdemV | Uniao
   | { acao: 'rotina'; estilo: Rotina }
   | { acao: 'familia'; via: Familia | ''; anos: number }
   | { acao: 'rosto' }
-  | { acao: 'consulta'; local: Regiao | 'carta' | '' }
-  | { acao: 'era'; opcao: 0 | 1 | 2 };
+  | { acao: 'consulta'; local: Regiao | 'carta' | '' };
 
 export type OperacaoH = { tipo: 'horizonte' } & EscolhaH;
 export const capital = CAPITAL_MINIMO_EMPRESA;
+/** Com quanto a empresa-mãe abre um serviço: uma parte pequena da folga dela, para ele aguentar o primeiro ano ruim. */
+export const capitalDoServico = (e: EstadoVida, mae: Entidade) => Math.round(Math.max(capital, Math.min(250000, dinheiroLivre(e, mae) * 0.05)));
 export const baseRamo: Record<Ramo, string> = { vida: 'tempo', cidade: 'agua', rede: 'pontes', fabrica: 'iris' };
 export function motivoDoRamo(e: EstadoVida, ramo: Ramo) {
   if (!RAMO_IDS.includes(ramo)) return 'escolha um serviço';
@@ -51,11 +44,6 @@ export function motivoDoRamo(e: EstadoVida, ramo: Ramo) {
   const id = baseRamo[ramo];
   return descobriu(e, id) ? null : 'conclua ' + ensaio(id)!.nome;
 }
-export function podeProjetar(e: EstadoVida) {
-  return !descobriu(e, 'orbita') ? 'conclua Vista do lado de fora' :
-    !adesao(e, 'pais') || convenios(e).length < 2 ? 'reúna o Brasil e mais um território na rede' : null;
-}
-
 function fundacao(mae: string, ramo: Ramo) {
   return { tipo: 'fundarSubsidiaria' as const, controladora: mae, setor: RAMOS[ramo].setor, valor: capital };
 }
@@ -74,15 +62,6 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       if (!x || !METAS.includes(op.meta)) return 'oferta inválida';
       return cotar(e,x,op.meta).motivo || null;
     }
-    case 'encontro': {
-      const cena = c.porId.get(op.id);
-      return Object.hasOwn(ENCONTROS,op.id) && cena?.escolhas && elegivel(cena,e,undefined)
-        ? null : 'encontro indisponível nesta fase da vida';
-    }
-    case 'legado':
-      if (!Object.hasOwn(DECISOES, op.id) || ![0, 1].includes(op.via) || !descobriu(e, op.id)) return 'falta a descoberta';
-      if (pais(e).n['via_' + op.id]) return 'essa decisão já foi tomada';
-      return op.id === 'ciclo' && pais(e).n['era'] ? 'a expedição já partiu' : null;
     case 'estudar': {
       if (!op.id) return eu(e).t['projeto_h'] ? null : 'nenhuma pesquisa selecionada';
       if (eu(e).t['projeto_h'] === op.id) return 'já em curso';
@@ -132,12 +111,11 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       if (pais(e).q['regime']) return 'eleições suspensas';
       if (!descobriu(e, 'praca') || adesao(e, 'pais') < 25) return 'conclua A cadeira vazia e alcance 25% de adesão no piloto brasileiro';
       return participacao(e) >= 2 ? 'as duas etapas já foram aprovadas' : null;
-    case 'era': return podeProjetar(e) ?? travaDaEra(e, op.opcao);
     default: return motivoV(e, op);
   }
 }
 
-export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[], origem: number, investimento: number = capital) {
+export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[], origem: number, investimento: number = op.acao === 'abrir' ? capitalDoServico(e, e.entidades[op.mae]!) : capital) {
   const gravar = (k: string, v: string) => definirTexto(e, reg, 'eu', k, v);
   const numero = (k: string, v: number) => definirNumero(e, reg, 'eu', k, v);
   const relato = (resumo: string, refs: string[] = []) => ({ texto: resumo + '.', resumo, causas: causas(e, refs) });
@@ -150,20 +128,12 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
       const feito = liquidar(e,reg,e.entidades[op.empresa]!,op.meta)!;
       return { texto:feito.texto, resumo:'Compra de participação', causas:causas(e,['sisic:ano','empresa:fundir','fusao_de_iguais']) };
     }
-    case 'encontro':
-      apresentarStorylet(e,c.porId.get(op.id)!,undefined,'diretor',[origem]);
-      return relato(ENCONTROS[op.id].visita, ['linha:viagem','rua:bairro']);
-    case 'legado': {
-      definirNumero(e, reg, 'pais', 'via_' + op.id, op.via + 1);
-      const d = DECISOES[op.id];
-      return { texto: d.respostas[op.via], resumo: d.escolhas[op.via][0], causas: causas(e, ['descoberta:' + op.id]) };
-    }
     case 'estudar': {
       gravar('projeto_h', op.id);
       numero('teto_h', 0);
       gravar('relatorio_h', '');
       const p = ensaio(op.id);
-      return p ? relato('Você priorizou ' + p.nome, p.precisa.map(x => 'descoberta:' + x)) : relato('Pesquisa em pausa. As medições foram preservadas');
+      return p ? relato('Você pôs a empresa para pesquisar: ' + p.nome, p.precisa.map(x => 'descoberta:' + x)) : relato('Você parou a pesquisa. O que já estava pronto continua valendo');
     }
     case 'incubar':
       gravar('incubar_h', op.permitir ? 'sim' : '');
@@ -208,10 +178,9 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
       gravar('consulta_h', op.local);
       return relato(!op.local ? 'Você retirou a proposta' : op.local === 'carta' ? 'A comunidade vai votar a próxima etapa da gestão participativa' : 'Proposta aberta para ' + e.entidades[op.local]!.nome);
     case 'linha': case 'assembleia': case 'oficina': case 'produzir': case 'bairro': case 'missao': case 'automatico': case 'porto': case 'prioridade':
-      return relato(aplicarV(e, op, reg), op.acao === 'linha' ? ['linha:viagem','rua:bairro','assembleia:entrega'] : op.acao === 'produzir' ? ['oficina:' + op.id] :
-        op.acao === 'missao' ? ['descoberta:orbita','rua:bairro','rede:decisao'] :
-        op.acao === 'bairro' ? ['rua:inicio','horizonte:bairro','descoberta:energia'] : ['sisic:ano']);
-    case 'era': return { ...simularEra(e, reg, op.opcao), causas: causas(e, ['horizonte:era', 'descoberta:orbita']) };
+      return relato(aplicarV(e, op, reg), op.acao === 'linha' ? ['linha:viagem'] : op.acao === 'produzir' ? ['oficina:' + op.id] :
+        op.acao === 'missao' ? ['descoberta:orbita'] :
+        op.acao === 'bairro' ? ['a_padaria_apagada'] : ['governanca:sisic']);
   }
 }
 
@@ -244,6 +213,15 @@ function incubar(e: EstadoVida, c: Conteudo) {
   }
 }
 
+// A descoberta traz a pergunta no ano seguinte, como história, com a descoberta de causa. Uma por vez, e quem herda
+// encontra as que ficaram em aberto.
+export const PERGUNTA_EM_CENA: Record<Dilema, string> = { iris: 'quem_ensina_iris', mata: 'o_nome_da_nascente', berco: 'quem_cuida_de_quem_cuida', ciclo: 'a_ultima_vaga' };
+function perguntar(e: EstadoVida) {
+  if (e.idade < 18 || e.agenda.some(a => Object.values(PERGUNTA_EM_CENA).includes(a.evento))) return;
+  const id = PERGUNTAS.find(x => descobriu(e, x) && !pais(e).n['via_' + x] && !(x === 'ciclo' && pais(e).n['era']));
+  if (id) e.agenda.push({ evento: PERGUNTA_EM_CENA[id], ano: e.ano + 1, origem: causas(e, ['descoberta:' + id])[0] ?? null });
+}
+
 export function anoDosHorizontes(e: EstadoVida, c: Conteudo, reg: Mudanca[]) {
   const t = eu(e).t;
   if (t['via_h']) anoDaFamilia(e, c);
@@ -255,4 +233,5 @@ export function anoDosHorizontes(e: EstadoVida, c: Conteudo, reg: Mudanca[]) {
     anoDosServicos(e, reg);
   }
   anoDasConexoes(e, reg, (pais(e).n.investido_h ?? 0) - antes);
+  perguntar(e);
 }

@@ -1,10 +1,11 @@
 import { empresasDe } from './campos.ts';
 import { dinheiroLivre, eu, pais } from './laboratorio.ts';
-import type { EstadoVida } from './tipos.ts';
+import type { Entidade, EstadoVida } from './tipos.ts';
 
 // A turma compartilha uma van com trabalhadores do turno da noite.
 // Valores anuais em reais do jogo para um serviço fretado de dez meses.
 export const TURNOS = ['Parada','Escola','Fábrica','Duas paradas','Conselho'] as const;
+const CUSTO_DE_UM_ANO = 20000;
 export const MEMORIAS_DA_LINHA = {
   contou_passageiros: 'A lista de Joana trouxe três alunos.',
   van_da_turma: 'Duas famílias que dividiram a van voltaram a procurar a linha.',
@@ -26,9 +27,11 @@ export function memoriaDaLinha(e: EstadoVida) {
   });
 }
 
+/** Quem paga a van: a empresa de serviços da cidade, se tiver folga para um ano com pane; senão, a de maior folga. */
 export function operadora(e:EstadoVida) {
+  const cobre = (x:Entidade) => Number(x.t.nucleo === 'cidade' && dinheiroLivre(e,x) >= CUSTO_DE_UM_ANO);
   return empresasDe(e).filter(x=>!x.q.holding && !x.t.pais)
-    .sort((a,b)=>Number(b.t.nucleo === 'cidade') - Number(a.t.nucleo === 'cidade') ||
+    .sort((a,b)=>cobre(b) - cobre(a) ||
       dinheiroLivre(e,b) - dinheiroLivre(e,a))[0];
 }
 

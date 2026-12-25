@@ -1261,8 +1261,8 @@ export function Dinheiro({ iniciarEmpresas, aoHorizonte, vida, conteudo, aoOpera
         {vida.idade >= 18 && <BrincarDeDeus vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
       </>}
       {aba === 'Empresas' && <>
-        {aoHorizonte && <Portal vida={vida} abrir={aoHorizonte} />}
         <Grupo vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+        {aoHorizonte && <Portal vida={vida} abrir={aoHorizonte} />}
         {vida.idade >= 18 && <OsMaisRicos vida={vida} conteudo={conteudo} />}
       </>}
       {aba === 'Investir' && <>

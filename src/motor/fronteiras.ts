@@ -78,9 +78,9 @@ export const ENSAIOS: Ensaio[] = [
 export const ensaio = (id: string | undefined) => ENSAIOS.find(p => p.id === id);
 
 export const CADEIRAS = {
-  pesquisa: { nome: 'Denis Assis', pasta: 'Ciência e segurança', efeito: 'Repete a medição e reduz o risco de falha pela metade.' },
-  cuidado: { nome: 'Eleonor Ostrão', pasta: 'Experiência e inclusão', efeito: 'O atendimento presencial recupera 2 pontos de adesão por ano.' },
-  auditoria: { nome: 'Bárbara Lis', pasta: 'Integridade e defesa', efeito: 'Detecta vazamentos cedo e reduz a perda de confiança.' },
+  pesquisa: { nome: 'Denis Assis', pasta: 'Ciência e segurança', efeito: 'Repete cada experiência: metade dos erros.' },
+  cuidado: { nome: 'Eleonor Ostrão', pasta: 'Experiência e inclusão', efeito: 'Põe gente para atender gente: mais pessoas ficam.' },
+  auditoria: { nome: 'Bárbara Lis', pasta: 'Integridade e defesa', efeito: 'Acha o vazamento antes do jornal.' },
 } as const;
 export type Cadeira = keyof typeof CADEIRAS;
 export const PASTAS = Object.keys(CADEIRAS) as Cadeira[];
@@ -92,46 +92,7 @@ export const PLANOS = ['Sem assinatura', 'Essencial', 'Pessoal', 'Integral'] as 
 export const FAMILIAS = { casal: 'Tentar em casal', assistida: 'Reprodução assistida', adocao: 'Adoção' } as const;
 export type Familia = keyof typeof FAMILIAS;
 
-
-/** As respostas são políticas públicas do programa. Uma vez aplicadas, os
- * efeitos continuam na geração seguinte, inclusive no cenário orbital. */
-export const DECISOES = {
-  iris: {
-    titulo: 'Quem vai ensinar Íris?',
-    fala: '“Se outra cidade puder auditar o modelo, ela também pode competir conosco.” A diretora de produto espera sua resposta.',
-    escolhas: [
-      ['Abrir o modelo', 'Apoio nas consultas +6 pontos. O custo do atendimento sobe 5 pontos percentuais.'],
-      ['Licenciar o modelo', 'A operação fica 5 pontos percentuais mais barata. A rede recebe menos 3 pontos de apoio.'],
-    ],
-    respostas: ['A primeira correção veio de uma escola que nunca comprou o produto.', 'Uma oficina local comprou a primeira licença. A escola pediu uma versão aberta.'],
-  },
-  mata: {
-    titulo: 'Um nome para a nascente',
-    fala: '“A mata volta se você der espaço”, diz Ravi. A prefeitura quer dividir a verba entre um parque e um corredor para animais.',
-    escolhas: [
-      ['Proteger o corredor', 'Mais trechos recuperados por ano de convênio.'],
-      ['Abrir o parque', 'A rede de lazer ganha um passeio e o piloto brasileiro ganha apoio.'],
-    ],
-    respostas: ['Ravi arrancou a primeira cerca. A câmera registrou o retorno de uma família de capivaras.', 'A primeira trilha recebeu o nome que as crianças escolheram. Aos domingos, a entrada é livre.'],
-  },
-  berco: {
-    titulo: 'Quem cuida de quem cuida?',
-    fala: 'No fundo do auditório, Joana ergue uma pasta com anos de consultas. “E as famílias de quem já nasceu com uma condição rara?”',
-    escolhas: [
-      ['Apoiar famílias', 'O convênio brasileiro reforça a saúde pública.'],
-      ['Acompanhar a longevidade', 'Pulso acrescenta mais um ponto de saúde por ano para assinantes Pessoal e Integral.'],
-    ],
-    respostas: ['A pasta de Joana finalmente cabe em uma consulta. Ela pediu que o próximo horário fosse reservado a outra família.', 'A equipe trocou uma promessa de juventude por uma pergunta sobre o que cada pessoa quer continuar fazendo sozinha.'],
-  },
-  ciclo: {
-    titulo: 'A última vaga na nave',
-    fala: 'A estufa e a biblioteca disputam o mesmo compartimento. A capitã quer saber o que os filhos da tripulação vão herdar.',
-    escolhas: [
-      ['Levar sementes', 'A primeira expedição começa com mais 3 de reserva.'],
-      ['Levar arquivos', 'A primeira expedição começa com mais 3 de evidência.'],
-    ],
-    respostas: ['Dentro da cápsula, um pacote de sementes trazia a assinatura de Ravi.', 'Entre os manuais havia um livro escrito à mão. Era o diário da primeira cliente.'],
-  },
-} as const;
-export type Dilema = keyof typeof DECISOES;
-export const PERGUNTAS = Object.keys(DECISOES) as Dilema[];
+/** Os dilemas da ciência: chegam como história no ano seguinte à descoberta (conteudo/storylets/59-bairro.json), e a
+ * escolha (`via_<id>` no país, 1 ou 2) continua valendo na geração seguinte. */
+export const PERGUNTAS = ['iris', 'mata', 'berco', 'ciclo'] as const;
+export type Dilema = typeof PERGUNTAS[number];

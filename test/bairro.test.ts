@@ -43,23 +43,54 @@ function fechar(e:EstadoVida) {
   lancar(e,h,r);
 }
 
-it('visitar o bairro inicia a cena uma vez, preserva a escolha ao salvar e respeita idade e pendências',()=>{
-  const e=abrir();
-  const joana={tipo:'horizonte',acao:'encontro',id:'o_onibus_das_dez'} as const;
-  const bia={...joana,id:'o_radio_da_cozinha'} as const;
-  expect(motivoParaNaoOperar({...e,idade:49},c,joana)).toBeTruthy();
-  const visita=operar(e,c,joana);
-  expect(motivoParaNaoOperar(e,c,bia)).toBeTruthy();
-  const volta=lerSave(escreverSave({...saveVazio(),vida:e}),c).vida!;
-  expect(volta.pendente?.storylet).toBe(joana.id);
-  escolher(volta,c,0);
-  expect(volta.historico.find(h=>h.ref===joana.id)?.causas).toContain(visita.id);
-  expect(motivoParaNaoOperar(volta,c,joana)).toBeTruthy();
-  operar(volta,c,bia);
-  escolher(volta,c,1);
-  expect(motivoParaNaoOperar(volta,c,bia)).toBeTruthy();
-  expect(volta.agenda.map(a=>a.evento)).toEqual(expect.arrayContaining(['dezoito_assinaturas','o_arquivo_da_chuva']));
-  conferir(volta);
+it('cada desfecho de dezembro agenda só a continuação que ele torna verdadeira, e a cena sobrevive ao save', () => {
+  const e = abrir();
+  const naoFalaDeVan = (id: string) => !/\bvan\b/i.test(c.porId.get(id)!.texto as string);
+  const primeira = c.porId.get('o_onibus_das_dez')!;
+  expect(primeira.escolhas!.map(x => x.resultado!.efeitos!.agendar![0]!.evento)).toEqual(['dezoito_assinaturas', 'a_conta_da_van', 'a_ladeira_das_dez']);
+  expect(naoFalaDeVan('a_ladeira_das_dez')).toBe(true);
+  for (let i = 0; i < primeira.escolhas!.length; i++) {
+    const volta = structuredClone(e);
+    apresentarStorylet(volta, primeira, undefined, 'diretor', []);
+    const lida = lerSave(escreverSave({ ...saveVazio(), vida: volta }), c).vida!;
+    escolher(lida, c, i);
+    const proximo = lida.agenda.at(-1)!;
+    apresentarStorylet(lida, c.porId.get(proximo.evento)!, undefined, 'diretor', [proximo.origem!]);
+    escolher(lida, c, 0);
+    expect(lida.historico.find(h => h.ref === proximo.evento)?.causas).toContain(lida.historico.find(h => h.ref === primeira.id)!.id);
+    expect(lida.agenda.some(a => a.evento === 'a_chave_de_boca')).toBe(true);
+    conferir(lida);
+  }
+});
+
+it('a van da empresa começa por uma escolha da história e a notícia aponta para ela', () => {
+  const e = abrir();
+  decisao(e, 'a_ladeira_das_dez', 2);
+  expect(eu(e).n.linha_v).toBe(1);
+  avancarAno(e, c);
+  const viagem = e.historico.find(h => h.ref === 'linha:viagem')!;
+  expect(viagem.causas).toContain(e.historico.find(h => h.ref === 'a_ladeira_das_dez')!.id);
+  conferir(e);
+});
+
+it('Helena só anda com quem joga: o conselho sozinho não começa a história, e a matrícula paga volta', () => {
+  const e = abrir();
+  operar(e, c, { tipo: 'sisic', ativo: true, completo: true });
+  for (let i = 0; i < 6; i++) fechar(e);
+  expect(pais(e).n.rua_v ?? 0).toBe(0);
+  let formou = 0;
+  for (let s = 0; s < 40; s++) {
+    const w = nascer(c, { semente: 900 + s, ano: 2026 });
+    w.idade = 28; w.ano += 28;
+    eu(w).n.dinheiro = 5000;
+    w.entidades.mercado!.n.dinheiro! -= dinheiroDoMundo(w);
+    decisao(w, 'a_padaria_apagada', 2);
+    const id = w.historico.at(-1)!.id;
+    for (let i = 0; i < 4; i++) fechar(w);
+    expect(w.historico.find(h => h.ref === 'rua:bairro')!.causas).toEqual([id]);
+    if (pais(w).n.caio_v === 2) formou++;
+  }
+  expect(formou).toBeGreaterThan(15);
 });
 
 it('a lista da escola deixa lembrança, agenda o reencontro e altera a lotação do mesmo trajeto',()=>{
@@ -68,7 +99,7 @@ it('a lista da escola deixa lembrança, agenda o reencontro e altera a lotação
   decisao(e,'o_onibus_das_dez',0);
   decisao(outra,'o_onibus_das_dez',2);
   expect(e.agenda.some(a=>a.evento==='dezoito_assinaturas' && a.ano===e.ano+1)).toBe(true);
-  expect(outra.agenda.some(a=>a.evento==='a_conta_da_van')).toBe(true);
+  expect(outra.agenda.some(a=>a.evento==='a_ladeira_das_dez')).toBe(true);
   expect(estimarLinha(e,1).alunos-estimarLinha(outra,1).alunos).toBe(3);
   const id=memoriaDaLinha(e)[0]!.causa;
   expect(id).toBeTruthy();

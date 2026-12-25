@@ -5,12 +5,13 @@ import { empresasDe } from '../src/motor/campos.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
 import { conferirContas } from '../src/motor/contas.ts';
 import { fluxoDoGrupo } from '../src/motor/demonstracoes.ts';
-import { futuro, kardashev, WATTS_TERRA } from '../src/motor/eras.ts';
+import { apresentarStorylet } from '../src/motor/storylets.ts';
 import { ENSAIOS, RAMO_IDS } from '../src/motor/fronteiras.ts';
 import { continuarComoHerdeiro } from '../src/motor/herdeiro.ts';
-import { anoDosHorizontes, type EscolhaH } from '../src/motor/horizontes.ts';
+import { anoDosHorizontes, capital, capitalDoServico, type EscolhaH } from '../src/motor/horizontes.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { candidatas, descobriu, eu, pais, passos, prontas, sorte, unidade } from '../src/motor/laboratorio.ts';
+import { operadora } from '../src/motor/linha-noturna.ts';
 import { lancar, novaEntrada } from '../src/motor/livro.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import { morrer } from '../src/motor/morte.ts';
@@ -18,7 +19,7 @@ import { foraDa, gravarEtapas } from './gravador.ts';
 import { ETAPAS_DO_ANO } from '../src/motor/manifesto.ts';
 import { adesao, apoioLocal, anuidade, concierge, participacao, plano } from '../src/motor/rede.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
-import { avancarAno, nascer } from '../src/motor/vida.ts';
+import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 const c = carregarConteudo();
 function inicio(semente = 1) {
@@ -68,7 +69,6 @@ describe('Horizontes', () => {
   it('rejeita salto de etapa, preserva medições, reproduz o save e fecha os dois lados de uma assinatura', () => {
     const e = inicio();
     expect(trava(e, { acao: 'estudar', id: 'orbita' })).toBeTruthy();
-    expect(trava(e, { acao: 'era', opcao: 0 })).toBeTruthy();
     expect(trava(e, { acao: 'abrir', ramo: 'vida', mae: 'empresa' })).toBeTruthy();
     h(e, { acao: 'estudar', id: 'tempo' });
     for (let i = 0; i < 10 && !passos(e, 'tempo'); i++) rodada(e);
@@ -128,7 +128,7 @@ describe('Horizontes', () => {
     rodada(e);
     expect(pais(e).n['investido_h']).toBe(pago);
   });
-  it('leva o consórcio da primeira pesquisa até o pós-entropia sem envelhecer quem joga', () => {
+  it('leva da primeira pergunta à estufa em órbita, com convênios que a sanção desfaz', () => {
     const e = inicio(23);
     operar(e, c, { tipo: 'sisic', ativo: true });
     h(e, { acao: 'mandato', teto: 12000 });
@@ -151,19 +151,6 @@ describe('Horizontes', () => {
       rodada(e);
     }
     expect(participacao(e)).toBeGreaterThan(0);
-    expect(kardashev(WATTS_TERRA)).toBeCloseTo(0.727, 3);
-    expect(kardashev(1e26)).toBe(2);
-    const dado = futuro(e).dados;
-    h(e, { acao: 'legado', id: 'ciclo', via: 1 });
-    expect(futuro(e).dados).toBe(dado + 3);
-    const presente = [e.ano, e.idade, dinheiroDoMundo(e), pais(e).n['pib']];
-    for (let i = 0; i < 25; i++) {
-      const opcao = (i % 2) as 0 | 1;
-      h(e, { acao: 'era', opcao: trava(e, { acao: 'era', opcao }) ? 2 : opcao });
-    }
-    expect(futuro(e).ciclo).toBeGreaterThan(8);
-    expect(futuro(recarregar(e))).toEqual(futuro(e));
-    expect([e.ano, e.idade, dinheiroDoMundo(e), pais(e).n['pib']]).toEqual(presente);
     e.entidades['federacao']!.q['sancao'] = { v: 1, ano: e.ano, idade: e.idade, causa: null };
     rodada(e);
     expect(adesao(e, 'federacao')).toBe(0);
@@ -191,15 +178,39 @@ describe('Horizontes', () => {
     expect(eu(proxima).t['rosto_h']).not.toBe('sim');
     expect(eu(proxima).t['via_h']).toBeFalsy();
   });
-  it('decidir o destino de Íris muda a adesão projetada e preserva a causa', () => {
+  it('quem paga a van é uma empresa com folga, mesmo que a da cidade esteja quebrada', () => {
     const e = inicio();
-    expect(trava(e, { acao: 'legado', id: 'iris', via: 0 })).toBeTruthy();
+    const rica = empresasDe(e)[0]!;
+    const pobre = structuredClone(rica);
+    Object.assign(pobre, { id: 'empresa9' });
+    pobre.t['nucleo'] = 'cidade';
+    pobre.n['caixa'] = 100;
+    e.entidades['empresa9'] = pobre;
+    expect(operadora(e)!.id).toBe(rica.id);
+    pobre.n['caixa'] = 5e6;
+    expect(operadora(e)!.id).toBe('empresa9');
+  });
+  it('o serviço nasce com uma parte da folga da mãe, nunca abaixo do mínimo nem acima do teto', () => {
+    const e = inicio();
+    const x = empresasDe(e)[0]!;
+    x.n['caixa'] = 0;
+    expect(capitalDoServico(e, x)).toBe(capital);
+    x.n['caixa'] = 1e9;
+    expect(capitalDoServico(e, x)).toBe(250000);
+  });
+  it('a descoberta traz a pergunta no ano seguinte, e a resposta muda o apoio e guarda a causa', () => {
+    const e = inicio();
     pesquisar(e, 'iris');
+    const item = e.agenda.find(a => a.evento === 'quem_ensina_iris')!;
+    expect(item.ano).toBe(e.ano + 1);
+    expect(item.origem).toBe(e.historico.find(x => x.ref === 'descoberta:iris')!.id);
     const apoio = apoioLocal(e, 'pais');
-    const decisao = h(e, { acao: 'legado', id: 'iris', via: 0 });
+    apresentarStorylet(e, c.porId.get('quem_ensina_iris')!, undefined, 'diretor', [item.origem!]);
+    escolher(e, c, 0);
     expect(apoioLocal(e, 'pais')).toBe(apoio + 6);
-    expect(decisao.causas).toContain(e.historico.find(x => x.ref === 'descoberta:iris')!.id);
-    expect(trava(recarregar(e), { acao: 'legado', id: 'iris', via: 1 })).toBeTruthy();
+    e.agenda = [];
+    rodada(e);
+    expect(e.agenda.some(a => a.evento === 'quem_ensina_iris')).toBe(false);
   });
   it('o conselho abre uma linha por ano sem inscrever o dono nem aceitar convênios', () => {
     const e = inicio();

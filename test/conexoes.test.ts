@@ -163,7 +163,7 @@ describe('Efeito em cadeia', () => {
       const g=grava.get(etapa.id);
       if(g) expect(foraDa(etapa.escreve,new Set([...g.escreve,...g.livro]))).toEqual([]);
     }
-    expect(noBairro(e).fase).toBe(1);
+    expect(noBairro(e).fase).toBe(0);
     expect(eu(e).n.plano_vida).toBeUndefined();
     conferir(e);
   });

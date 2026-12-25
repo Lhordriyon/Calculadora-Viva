@@ -670,8 +670,43 @@
     ]
   },
   {
+    "id": "copa_na_infancia",
+    "idade": [6, 17],
+    "peso": 1,
+    "repetivel": true,
+    "intervalo": 4,
+    "texto": "É ano de Copa do Mundo. A rua amanheceu pintada, a escola solta mais cedo em dia de jogo e o álbum de figurinhas está com quatro buracos.",
+    "resumo": "viveu uma Copa do Mundo de camisa grande demais",
+    "escolhas": [
+      {
+        "texto": "Ver com a família toda",
+        "resumo": "viu a Copa com a família toda",
+        "resultado": {
+          "texto": "Pipoca no tapete, a tia rezando e um primo que sabe a escalação de 1994. No gol, o cachorro foi parar debaixo da cama.",
+          "efeitos": { "felicidade": 3, "mae.vinculo": 2 }
+        }
+      },
+      {
+        "texto": "Trocar figurinha na calçada",
+        "resumo": "completou o álbum da Copa na calçada",
+        "resultado": {
+          "texto": "Você deu três repetidas por uma brilhante. Foi um mau negócio e uma ótima tarde.",
+          "efeitos": { "felicidade": 2, "amigo.vinculo": 3 }
+        }
+      },
+      {
+        "texto": "Jogar bola na rua na hora do jogo",
+        "resumo": "jogou bola na rua enquanto o país via a Copa",
+        "resultado": {
+          "texto": "Rua vazia, gol de chinelo e grito de gol saindo de todas as janelas. Era como jogar com torcida.",
+          "efeitos": { "saude": 1.5, "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
     "id": "copa_do_mundo",
-    "idade": [6, 100],
+    "idade": [18, 100],
     "peso": 1,
     "repetivel": true,
     "intervalo": 4,

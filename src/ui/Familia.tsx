@@ -1,4 +1,4 @@
-import { Portal } from './Horizontes.tsx';
+import { PlanejarFamilia } from './PlanejarFamilia.tsx';
 import { useState } from 'preact/hooks';
 import { Folha } from './Folha.tsx';
 import { acoesComPessoa, fichasUsadas } from '../motor/acoes.ts';
@@ -248,7 +248,6 @@ function Barra({ rotulo, valor, cor }: { rotulo: string; valor: number; cor: str
 }
 
 interface Props {
-  aoHorizonte?: () => void;
   vida: EstadoVida;
   conteudo: Conteudo;
   aoOperar: (op: Operacao) => void;
@@ -281,7 +280,7 @@ function Juntos({ vida, conteudo, id, nome, aoAgir }: { vida: EstadoVida; conteu
   );
 }
 
-export function Familia({ aoHorizonte, vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
+export function Familia({ vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
 
   const eu = vida.entidades['eu']!;
   const tipo = conteudo.mundo.familias.find((f) => f.id === eu.t['familia']);
@@ -294,7 +293,6 @@ export function Familia({ aoHorizonte, vida, conteudo, aoOperar, aoAgir, aoFecha
 
   return (
     <Folha id="titulo-familia" titulo="Família" classe="familia" aoFechar={aoFechar}>
-      {aoHorizonte && <Portal vida={vida} abrir={aoHorizonte} />}
         <p class="meta">
           {capitalizar(descreverOrigem(classe?.nome, tipo?.nome))}
           {irmaos > 0 ? ` · ${irmaos === 1 ? '1 irmão' : `${irmaos} irmãos`}` : ' · filh' + (eu.genero === 'f' ? 'a' : 'o') + ' únic' + (eu.genero === 'f' ? 'a' : 'o')}
@@ -319,7 +317,7 @@ export function Familia({ aoHorizonte, vida, conteudo, aoOperar, aoAgir, aoFecha
                 {viva && itens.length > 0 && <p class="situacao">{itens.join(' · ')}</p>}
                 {viva && (
                   <div class="barras">
-                    <Barra rotulo="Saúde" valor={en.n['saude'] ?? 0} cor="var(--saude)" />
+                    {en.n['saude'] !== undefined && <Barra rotulo="Saúde" valor={en.n['saude'] ?? 0} cor="var(--saude)" />}
                     {id !== 'pet' && <Barra rotulo="Vínculo" valor={en.n['vinculo'] ?? 0} cor="var(--vinculo)" />}
                     {id !== 'pet' && <Barra rotulo="Confiança" valor={Number(lerCaminho(vida, `${id}.confianca`) ?? 60)} cor="var(--turquesa)" />}
                     {id !== 'pet' && <Barra rotulo="Mágoa" valor={en.n['magoa'] ?? 0} cor="var(--ruim)" />}
@@ -332,6 +330,7 @@ export function Familia({ aoHorizonte, vida, conteudo, aoOperar, aoAgir, aoFecha
           })}
         </ul>
         {vida.vivo && vida.idade >= 18 && <Testamento vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
+        <PlanejarFamilia vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         <div class="acoes">
           <button class="botao" type="button" onClick={aoFechar} autoFocus>
             Voltar
