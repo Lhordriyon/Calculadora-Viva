@@ -31,7 +31,7 @@ import {
   PISO_VEICULO,
   TETO_DO_BEM,
  INFLUENCIA_DA_MIDIA, PUBLICIDADE_DA_MIDIA } from './regras.ts';
-import { normal } from './rng.ts';
+import { normal, raiz, ramo } from './rng.ts';
 
 import { formatarDinheiro } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -238,6 +238,7 @@ export function regraDosBens(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   if (bens.length === 0) return;
   const mercado = (e.entidades['pais']?.n['ret_fii'] ?? 0) / 100;
   const medio = mercadoMedioDeImoveis(c);
+  const sorteio = raiz(e.rng);
   let aluguel = 0;
   let manutencao = 0;
   let publicidade = 0;
@@ -256,7 +257,7 @@ export function regraDosBens(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     // acima dele, o valor volta (etapa 02, TETO_DO_BEM).
     const acima = Math.log(Math.max(1, valor) / Math.max(1, def.preco * (fronteiraEm(e.ano) / fronteiraEm(ANO_DOS_PRECOS))));
     const propria = acima < TETO_DO_BEM.acima ? def.valorizacao : -TETO_DO_BEM.volta * (acima - TETO_DO_BEM.acima);
-    const anda = propria + (imovel ? (mercado - medio) * 0.8 : 0) + normal(e.rng, 0, def.desvio ?? (imovel ? 0.03 : 0.02));
+    const anda = propria + (imovel ? (mercado - medio) * 0.8 : 0) + normal(ramo(sorteio, b.id), 0, def.desvio ?? (imovel ? 0.03 : 0.02));
     let novo = Math.max(0, valor * (1 + anda));
     if (def.categoria === 'veiculo') novo = Math.max(novo, def.preco * PISO_VEICULO);
     somar(e, reg, b.id, 'valor', novo - valor, 'bens');

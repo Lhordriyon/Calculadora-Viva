@@ -85,7 +85,7 @@ import {
   subsidiariasPorVenda,
   volatilidadeDaEmpresa,
 } from './regras.ts';
-import { aleatorio, normal, sortear, criarRng, misturar } from './rng.ts';
+import { aleatorio, comRamo, normal, raiz, sortear } from './rng.ts';
 import { anoDoNegocio, impostoDaEmpresa, empregosNaCidade, funcionariosDe, entradaQueMudou, garantirFundamentos, garraDaRival, lobbyDoAno, ocupacaoDe, ofertaDe, precoDoSetor, somarDemanda, type AnoDoNegocio } from './negocio.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { Entidade, EstadoVida, Genero, Mudanca } from './tipos.ts';
@@ -609,17 +609,8 @@ export function alvoDaTracao(e: EstadoVida, c: Conteudo, emp: Entidade, carga = 
  * vem para a mesa dele (é dela que o evento fala).
  */
 export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>, fecharServicos?: () => void, fracaoInicio = 0): void {
-  // O volume de negócios não deve deslocar o sorteio de uma herança.
-  // Os efeitos reais continuam no estado, inclusive renda, emprego e PIB.
-  // A gestão manual conserva a sequência das partidas anteriores.
-  if(!sisicAtivo(e))return fecharGrupo(e,c,fase,reg,mercado,fecharServicos,fracaoInicio);
-  const anterior=e.rng;
-  e.rng=criarRng(misturar(e.semente,e.ano,73121));
-  try { fecharGrupo(e,c,fase,reg,mercado,fecharServicos,fracaoInicio); }
-  finally { e.rng=anterior; }
-}
-
-function fecharGrupo(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>, fecharServicos?: () => void, fracaoInicio = 0): void {
+  // Cada empresa sorteia do próprio ramo: comprar ou vender uma não muda a sorte das outras.
+  const sorteio = raiz(e.rng);
   reorganizarGrupo(e, reg);
   // O lobby contratado (ou a regra sob medida) pode baixar os impostos do país (negocio.ts).
   lobbyDoAno(e, c);
@@ -644,11 +635,7 @@ function fecharGrupo(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], 
   const insolventes = new Set<string>();
   for (const emp of empresas) {
     const noVermelho = emp.n['capacidade'] !== undefined && (emp.n['lucro'] ?? 0) < 0;
-    const grupoRng=e.rng;
-    if(sisicAtivo(e))e.rng=criarRng(misturar(e.semente,e.ano,73122,emp.registro!));
-    let ano:ReturnType<typeof anoDaEmpresa>;
-    try { ano=anoDaEmpresa(e,c,emp,fase,reg,carga,humor); }
-    finally { e.rng=grupoRng; }
+    const ano = comRamo(e, `empresa:${emp.registro ?? emp.id}`, () => anoDaEmpresa(e, c, emp, fase, reg, carga, humor), sorteio);
     if (noVermelho && ano.cortou > 0) insolventes.add(emp.id);
     antes += ano.empregosAntes;
     depois += ano.empregosDepois;

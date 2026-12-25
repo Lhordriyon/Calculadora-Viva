@@ -146,7 +146,8 @@ describe('o ano da empresa', () => {
   it('abaixo do piso, a quebra fica agendada com a fundação como causa', () => {
     const e = adulto();
     const abertura = operar(e, c, { tipo: 'abrir', setor: 'comercio', valor: 10000 });
-    empresaDe(e)!.n['valor'] = PISO_EMPRESA / 10;
+    // Sem estrutura, sem clientela e sem caixa: está abaixo do piso pelos fundamentos, em qualquer sorteio.
+    Object.assign(empresaDe(e)!.n, { valor: PISO_EMPRESA / 10, caixa: 0, capacidade: 100, demanda: 100 });
     regraDaEmpresa(e, c, momentoTipico('crise'), []);
     expect(e.agenda).toContainEqual({ evento: 'empresa_quebrou', ano: e.ano, origem: abertura.id });
   });

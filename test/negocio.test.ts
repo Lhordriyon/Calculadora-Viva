@@ -119,7 +119,7 @@ describe('o negócio de verdade (bloco H)', () => {
   });
 
   it('os empregos que a empresa abre baixam o desemprego da cidade; o imposto que ela paga baixa a dívida pública', () => {
-    const e = adulto(23, 2e9);
+    const e = adulto(1, 2e9);
     operar(e, c, { tipo: 'abrir', setor: 'servicos', valor: 1.5e9 });
     const lugar = e.entidades['lugar']!;
     const desemprego = lugar.n['desemprego']!;

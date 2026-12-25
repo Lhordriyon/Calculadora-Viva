@@ -61,7 +61,7 @@ import {
   riscoDeMorte,
 } from './regras.ts';
 import { convivem, temRelacao, visaoDe } from './relacoes.ts';
-import { aleatorio, inteiro, normal, sortear, sortearIndice } from './rng.ts';
+import { aleatorio, comRamo, inteiro, normal, raiz, ramo, sortear, sortearIndice } from './rng.ts';
 import { aplicarStorylet, atoresPossiveis, elegivel } from './storylets.ts';
 import { causaDaFase } from './trabalho.ts';
 import { capitalizar, renderizar } from './texto.ts';
@@ -292,11 +292,14 @@ export function regrasDosPersonagens(
   // O amor que foi embora (o namoro acabou e ninguém chegou no lugar) vira ex: continua existindo, com a memória dele.
   const amor = e.entidades['amor'];
   if (amor && amor.vivo !== false && (eu.q['namoro']?.v ?? 0) <= 0 && (eu.q['casado']?.v ?? 0) <= 0) arquivarEx(e, regAno);
-  genteDoTrabalho(e, c, regAno);
-  genteDaEmpresa(e, c, regAno);
+  // Cada pessoa sorteia do próprio ramo: o gestor que chega com a empresa não muda a saúde do pai.
+  const sorteio = raiz(e.rng);
+  comRamo(e, 'gente do trabalho', () => genteDoTrabalho(e, c, regAno));
+  comRamo(e, 'gente da empresa', () => genteDaEmpresa(e, c, regAno), sorteio);
   for (const papel of PAPEIS_COM_REGRAS) {
     const en = e.entidades[papel];
     if (!en || en.vivo === false) continue;
+    e.rng = ramo(sorteio, papel);
     const idade = idadeDe(e, en);
     const traco = c.tracos.get(en.t['traco'] ?? '');
     const setor = c.setores.get(en.t['setor'] ?? '');
@@ -748,6 +751,7 @@ function namoroEsfria(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
  */
 export function personagensAgem(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined): Candidato[] {
   const comEscolha: Candidato[] = [];
+  const sorteio = raiz(e.rng);
   for (const papel of PAPEIS_QUE_AGEM) {
     const lista = c.npcPorPapel.get(papelBase(papel));
     const en = e.entidades[papel];
@@ -755,6 +759,7 @@ export function personagensAgem(e: EstadoVida, c: Conteudo, memoria: MemoriaJoga
     const vivo = en.vivo !== false;
     const elegiveis = lista.filter((s) => (vivo || atoresPossiveis(s, e).includes(papel)) && elegivel(s, e, papel));
     if (elegiveis.length === 0) continue;
+    e.rng = ramo(sorteio, papel);
     // A chance de agir vem do storylet mais tenso e do traço; a saliência só é calculada se alguém age.
     const traco = c.tracos.get(en.t['traco'] ?? '');
     const visao = vivo ? visaoDe(e, papel, en) : '';

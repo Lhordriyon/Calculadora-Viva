@@ -276,11 +276,10 @@ describe('fusões',()=>{
   });
 });
 
-it('a rodada empresarial preserva o sorteio externo e conta uma saída por lote',()=>{
+// O sorteio de fora é da etapa do ano, com ou sem conselho (test/sorteio.test.ts).
+it('a rodada empresarial conta uma saída por lote',()=>{
   const {e}=grupo();
-  const sorte=structuredClone(e.rng);
   fechar(e);
-  expect(e.rng).toEqual(sorte);
   const ata=e.historico.findLast(x=>x.ref==='sisic:ano')!;
   expect(contarLotes(ata.mudancas,ata.ref)).toBeGreaterThan(0);
   expect(contarLotes([], 'empresa:recomprar')).toBe(1);

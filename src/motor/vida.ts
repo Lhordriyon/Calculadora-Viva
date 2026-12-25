@@ -54,7 +54,7 @@ import {
   dividaPesada,
   riscoDeMorte,
 } from './regras.ts';
-import { aleatorio, criarRng, normal, sortear, sortearIndice } from './rng.ts';
+import { aleatorio, comRamo, criarRng, normal, sortear, sortearIndice } from './rng.ts';
 import { aplicarStorylet, apresentarStorylet } from './storylets.ts';
 import { renderizar } from './texto.ts';
 import { VERSAO_ESTADO, type EstadoVida, type Genero, type MemoriaJogador, type Mudanca } from './tipos.ts';
@@ -337,7 +337,7 @@ export function avancarAno(e: EstadoVida, c: Conteudo, memoria?: MemoriaJogador)
   const x: Ano = { e, c, memoria, reg: [], inicio: e.historico.length, idRegras: -1, dePersonagens: [], fim: false };
   for (const { id } of ETAPAS_DO_ANO) {
     observador?.antes?.(id, e, x.reg);
-    ETAPAS[id](observador?.embrulhar ? (observador.embrulhar(id, x) as Ano) : x);
+    comRamo(e, `${e.ano}:${id}`, () => ETAPAS[id](observador?.embrulhar ? (observador.embrulhar(id, x) as Ano) : x));
     observador?.depois?.(id, e, x.reg);
     if (x.fim) return;
   }

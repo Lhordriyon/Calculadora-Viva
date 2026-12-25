@@ -16,7 +16,7 @@ import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { morrerSePreciso } from './morte.ts';
 import { VARIOS } from './constantes.ts';
 import { temRelacao } from './relacoes.ts';
-import { aleatorio } from './rng.ts';
+import { aleatorio, comRamo } from './rng.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
 import type { Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
 
@@ -326,7 +326,7 @@ export function escolher(e: EstadoVida, c: Conteudo, indice: number): void {
   const opcao = p.opcoes[indice];
   if (!esc || !opcao?.disponivel) throw new Error('Essa escolha não está disponível.');
   e.pendente = null;
-  aplicarEscolha(e, c, s, indice, {
+  comRamo(e, `${e.ano}:escolha:${p.instancia}`, () => aplicarEscolha(e, c, s, indice, {
     tipo: p.causa === 'npc' ? 'npc' : 'evento',
     ref: s.id,
     instancia: p.instancia,
@@ -336,5 +336,5 @@ export function escolher(e: EstadoVida, c: Conteudo, indice: number): void {
     causas: p.causas,
     inflacao: p.inflacao,
     fonte: p.fonte,
-  });
+  }));
 }

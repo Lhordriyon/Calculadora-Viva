@@ -132,7 +132,7 @@ describe('o cartão de uma vida com dinheiro, faculdade e empresa', () => {
 
 describe('a eleição no livro', () => {
   function candidato(): EstadoVida {
-    const e = nascer(c, { semente: 7, ano: 2026, origem: { classe: 3 } });
+    const e = nascer(c, { semente: 1, ano: 2026, origem: { classe: 3 } });
     e.idade = 30;
     e.ano += 30;
     Object.assign(e.entidades['eu']!.n, { dinheiro: 10_000_000, influencia: 60, aparencia: 70 });

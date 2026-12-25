@@ -216,7 +216,7 @@ describe('Horizontes', () => {
     expect(adesao(e, 'pais')).toBe(0);
   });
   it('as três novas cadeiras votam no fechamento e a chegada de um filho respeita o manifesto', () => {
-    const e = inicio(17);
+    const e = inicio(1);
     operar(e, c, { tipo: 'sisic', ativo: true });
     for (const pasta of ['pesquisa', 'auditoria', 'cuidado'] as const) h(e, { acao: 'cadeira', pasta });
     h(e, { acao: 'familia', via: 'adocao', anos: 2 });

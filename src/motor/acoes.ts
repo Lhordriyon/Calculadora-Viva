@@ -13,7 +13,7 @@ import { contexto } from './contexto.ts';
 import { preferidos } from './diretor.ts';
 import type { Storylet } from './esquema.ts';
 import { fichasDoAno } from './regras.ts';
-import { criarRng } from './rng.ts';
+import { comRamo, criarRng } from './rng.ts';
 import { aplicarStorylet, atoresPossiveis, decisaoDoTeste, elegivel, instanciaDe } from './storylets.ts';
 import { renderizar } from './texto.ts';
 import type { Entrada, EstadoVida, MemoriaJogador } from './tipos.ts';
@@ -198,5 +198,5 @@ export function agir(e: EstadoVida, c: Conteudo, verbo: Verbo, escolha?: { id: s
   const a = escolha ? acaoEscolhida(e, c, verbo, escolha) : acoesDoVerbo(e, c, verbo)[0];
   if (!a) throw new Error(`Não dá para ${verbo} agora.`);
   const repeticao = e.vistos[instanciaDe(a.s, a.ator)]?.at(-1) === e.idade - 1;
-  return aplicarStorylet(e, c, a.s, a.ator, 'acao', { causas: causasDe(a.s.condicoes, e, a.ator), repeticao });
+  return comRamo(e, `${e.ano}:acao:${instanciaDe(a.s, a.ator)}`, () => aplicarStorylet(e, c, a.s, a.ator, 'acao', { causas: causasDe(a.s.condicoes, e, a.ator), repeticao }));
 }

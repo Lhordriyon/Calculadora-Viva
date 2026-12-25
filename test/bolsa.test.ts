@@ -47,7 +47,7 @@ describe('a bolsa de verdade (bloco H7)', () => {
   });
 
   it('recomprar a maioria custa a quem joga e volta a 51%; com a maioria, não há o que recomprar', () => {
-    const e = naBolsa(72);
+    const e = naBolsa(1);
     const emp = empresaDe(e)!;
     expect(motivoParaNaoOperar(e, c, { tipo: 'recomprar' })).toBe('a maioria já é sua');
     emp.n['participacao'] = 0.4;

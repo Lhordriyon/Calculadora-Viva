@@ -68,3 +68,35 @@ export function misturar(...valores: number[]): number {
   }
   return h >>> 0;
 }
+
+/**
+ * Um sorteio à parte, derivado do estado de `rng` sem gastar nada dele. Cada etapa do ano, cada pessoa, cada empresa e cada
+ * comando sorteia do próprio ramo: abrir uma empresa muda a vida pelo que causa (a renda, os empregos), nunca por
+ * empurrar a fila de sorteios de uma herança.
+ */
+export function ramo(rng: Rng, chave: string): Rng {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < chave.length; i++) h = Math.imul(h ^ chave.charCodeAt(i), 0x01000193);
+  return criarRng(misturar(rng.s, h));
+}
+
+/**
+ * Faz `fazer` sorteando de um ramo, e devolve à vida o sorteio que ela tinha. Num laço, `de` é a cópia de antes dele: assim
+ * o ramo de cada um não depende de quanto os outros sortearam.
+ */
+export function comRamo<T>(e: { rng: Rng }, chave: string, fazer: () => T, de: Rng = e.rng): T {
+  const antes = e.rng;
+  e.rng = ramo(de, chave);
+  try {
+    return fazer();
+  } finally {
+    e.rng = antes;
+  }
+}
+
+/** A raiz dos ramos de um laço: uma cópia do sorteio, que anda um passo (a etapa chamada de novo sorteia outra vez). */
+export function raiz(rng: Rng): Rng {
+  const copia = { s: rng.s };
+  aleatorio(rng);
+  return copia;
+}

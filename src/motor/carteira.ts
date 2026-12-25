@@ -35,7 +35,7 @@ import { ehOperacaoDeNegocio, motivoParaNaoOperarNegocio, operarNegocio, type Op
 import { ehOperacaoDeDefesa, motivoParaNaoOperarDefesa, operarDefesa, REF_DA_ENCOMENDA, REF_DA_PAZ, type OperacaoDefesa } from './guerra.ts';
 import { anotar, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
 import { CORTE_DE_PADRAO_FELICIDADE, JURO_REAL_NEUTRO } from './regras.ts';
-import { normal } from './rng.ts';
+import { comRamo, normal } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { Entrada, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -178,6 +178,13 @@ export function motivoParaNaoOperar(e: EstadoVida, c: Conteudo, op: Operacao): s
 export function operar(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   const motivo = motivoParaNaoOperar(e, c, op);
   if (motivo) throw new Error(`Operação impossível: ${motivo}.`);
+  // Cada operação do ano tem o próprio sorteio: comprar um relógio não muda a resposta da vaga nem a herança.
+  let vez = 0;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) if (e.historico[i]!.ref?.endsWith(`:${op.tipo}`)) vez++;
+  return comRamo(e, `${e.ano}:${op.tipo}:${vez}`, () => executarOperacao(e, c, op));
+}
+
+function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   // A jogada é um storylet: a entrada leva a escolha e o desfecho, como um evento respondido.
   if (ehOperacaoDeJogada(op)) return jogar(e, c, op);
   const eu = e.entidades['eu']!;
