@@ -12,7 +12,7 @@ import { DECISOES, type Dilema, CADEIRAS, PLANOS, RAMOS, RAMO_IDS, ROTINAS, ensa
 import { motivoParaNaoOperarGrupo, operarGrupo } from './grupo.ts';
 import { anoDoLaboratorio, cadeira, causas, descobriu, dinheiroLivre, eu, pais, proposta, unidade } from './laboratorio.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
-import { sisicAtivo } from './mandato-sisic.ts';
+import { sisicAtivo, mandatoDoConselho } from './mandato-sisic.ts';
 import { adesao, anoDaRede, anoDosServicos, anuidade, convite, convenios, motivoDoPacto, participacao, passeio, plano, preco, rosto, type Regiao } from './rede.ts';
 import { CAPITAL_MINIMO_EMPRESA } from './regras.ts';
 import { apresentarStorylet, elegivel } from './storylets.ts';
@@ -68,7 +68,7 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       return !p ? 'a proposta mudou. Confira a nova cotação' : p.motivo || null;
     }
     case 'controle':
-      return !sisicAtivo(e) ? 'delegue a gestão ao SISIC' : METAS.includes(op.meta) ? null : 'meta inválida';
+      return mandatoDoConselho(e) !== 'geral' ? 'entregue o grupo inteiro ao conselho' : METAS.includes(op.meta) ? null : 'meta inválida';
     case 'lote': {
       const x = empresasDe(e).find(a => a.id === op.empresa);
       if (!x || !METAS.includes(op.meta)) return 'oferta inválida';
@@ -89,7 +89,7 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       const p = ensaio(op.id);
       return p ? proposta(e, p).motivo || null : 'projeto desconhecido';
     }
-    case 'incubar': return op.permitir && !sisicAtivo(e) ? 'delegue a gestão ao SISIC' : null;
+    case 'incubar': return op.permitir && mandatoDoConselho(e) !== 'geral' ? 'entregue o grupo inteiro ao conselho' : null;
     case 'mandato':
       if (![0, 2000, 6000, 12000].includes(op.teto)) return 'teto inválido';
       return op.teto && !sisicAtivo(e) ? 'delegue o grupo ao SISIC em Dinheiro' : null;

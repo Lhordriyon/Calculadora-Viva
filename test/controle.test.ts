@@ -78,7 +78,7 @@ describe('participação, controle e patrimônio são grandezas diferentes',()=>
     expect(controladaPor(e,b)).toBe(true);
     expect(Math.abs(patrimonioTotal(e)-antes)).toBeLessThan(1);
     expect(consolidada(e).valorParaQuemJoga).toBeCloseTo(parteNasEmpresas(e),4);
-    expect(motivoParaNaoOperar(e,c,lote(h.id))).toMatch(/próximo ano/);
+    expect(motivoParaNaoOperar(e,c,lote(h.id))).toMatch(/ano que vem/);
     expect(Math.abs(dinheiroDoMundo(e))).toBeLessThan(.01);
   });
   it('uma única recompra altera quatorze participações com valores entre bilhões e trilhões',()=>{
@@ -110,6 +110,7 @@ describe('participação, controle e patrimônio são grandezas diferentes',()=>
     expect(percentual(parteEfetiva(e,a))).toBe('49%');
     expect(controladaPor(e,a)).toBe(true);
     expect(caminhoDoDono(e,a).fraca).toBeUndefined();
+    fazer(e,{tipo:'horizonte',acao:'controle',meta:100});
     fechar(e);
     expect(parteEfetiva(e,a)).toBeGreaterThan(.49);
   });
@@ -179,10 +180,11 @@ describe('participação, controle e patrimônio são grandezas diferentes',()=>
     const {e}=grupo();
     delete e.entidades.eu!.t.tesouraria_v;
     const antiga=copiar(e);
-    expect(metaDoGrupo(antiga)).toBe(100);
+    // Sem escolha de quem joga, o conselho busca a maioria, não o capital inteiro.
+    expect(metaDoGrupo(antiga)).toBe(51);
     fechar(antiga);
     const ata=antiga.historico.findLast(a=>a.ref==='sisic:ano')!;
-    expect(ata.texto).toContain('49% para 51%');
+    expect(ata.detalhe).toContain('49% para 51%');
     const pago=ata.mudancas!.filter(m=>m.r==='recompra' && m.c.endsWith('.caixa')).reduce((s,m)=>s+(m.d ?? 0),0);
     expect(pago).toBeLessThan(0);
     expect(fluxoDoGrupo(antiga).linhas.find(([k])=>k.includes('Recompra'))?.[1]).toBeCloseTo(pago);

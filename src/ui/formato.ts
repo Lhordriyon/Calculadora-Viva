@@ -97,7 +97,7 @@ export function variacoes(h: Entrada): Map<string, number> {
  * carreira) aparecem, para a renda não mudar sem explicação.
  */
 export function visivel(h: Entrada): boolean {
-  return !(h.tipo === 'regra' && h.ref === 'ano');
+  return !(h.tipo === 'regra' && h.ref === 'ano') && !h.calada;
 }
 
 /** A idade em que o noticiário do país entra na história de quem joga. */

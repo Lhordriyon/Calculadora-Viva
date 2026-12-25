@@ -4,7 +4,7 @@
 import { donaDe, empresasDe, parteEfetiva, refDaEmpresa, valorDasParticipacoes } from './campos.ts';
 import { controladoraEmpresa } from './grupo.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
-import { reserva, sisicAtivo } from './mandato-sisic.ts';
+import { mandatoDoConselho, reserva } from './mandato-sisic.ts';
 import { controladaPor, entidadeDaDona } from './societario.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -17,8 +17,9 @@ export const parte = (x:Entidade) => x.n.participacao ?? 1;
 export const precoIntegral = (e:EstadoVida,x:Entidade) => Math.max(0,x.n.valor ?? 0)+valorDasParticipacoes(e,x);
 export function metaDoGrupo(e:EstadoVida): Meta {
   const t = e.entidades.eu!.t;
-  if (!sisicAtivo(e)) return 0;
-  const meta = Number(t.controle_v || 100);
+  if (mandatoDoConselho(e) !== 'geral') return 0;
+  // Quem joga precisa da maioria, não de tudo: 75% e 100% custam caixa que faria falta e só vêm por escolha.
+  const meta = Number(t.controle_v || 51);
   return METAS.find(v=>v===meta) ?? 0;
 }
 
@@ -104,7 +105,7 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
     !habilitada ? 'Recuperar primeiro o controle da empresa acima.' :
     !objetivo ? 'Recompras suspensas.' : antes>=meta-eps ? 'Meta atingida.' :
     !(antes>0) || !(base>1) ? 'Sem avaliação positiva para negociar.' :
-    n.ano_recompra_v===e.ano ? 'Lote liquidado. Nova rodada no próximo ano.' :
+    n.ano_recompra_v===e.ano ? 'Já houve uma compra neste ano. A próxima, só no ano que vem.' :
     (x.t.pais && e.entidades[x.t.pais]?.q.sancao) ? 'Compra suspensa por sanção.' :
     parceira && (x.t.socia?.startsWith('#') || x.t.socia==='eu') ? 'O bloco pertence ao grupo. Exige acordo entre as partes.' :
     fator>maximo+eps ? vendedor+' pede '+percentual(fator)+' da avaliação. Limite de '+percentual(maximo)+'.' :

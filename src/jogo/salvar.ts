@@ -94,6 +94,8 @@ const Entrada = z.object({
   causas: z.optional(z.array(z.number())),
   mudancas: z.optional(z.array(Mudanca)),
   variacaoEmpresarial: z.optional(z.number()),
+  detalhe: z.optional(z.string()),
+  calada: z.optional(z.literal(true)),
   inflacao: z.optional(z.number()),
 });
 

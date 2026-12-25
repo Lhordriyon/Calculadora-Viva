@@ -4,13 +4,34 @@ import { definirNumero, definirTexto, perder, somar } from './livro.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 // A preferência pertence ao proprietário. O mandato individual fica intacto ao delegar.
-export function sisicAtivo(e: EstadoVida): boolean {
-  return e.entidades['eu']?.t['sisic'] === 'geral';
+// Geral: o conselho decide tudo do grupo. Parcial: cuida do dia a dia e gasta até a alçada; compra, empresa nova e
+// recompra chegam a quem joga como proposta. Em nenhum dos dois ele mexe no dinheiro pessoal.
+export type Mandato = '' | 'parcial' | 'geral';
+export const NIVEIS: readonly Mandato[] = ['', 'parcial', 'geral'];
+/** No mandato parcial, a parte do caixa livre da empresa que o conselho gasta num projeto sem perguntar. */
+export const ALCADA = 0.25;
+
+export function mandatoDoConselho(e: EstadoVida): Mandato {
+  const t = e.entidades['eu']?.t['sisic'];
+  return t === 'geral' || t === 'parcial' ? t : '';
 }
 
-export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean, completo = false): { texto: string; resumo: string } {
+export function sisicAtivo(e: EstadoVida): boolean {
+  return mandatoDoConselho(e) !== '';
+}
+
+export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean, completo = false, parcial = false): { texto: string; resumo: string } {
   if (ativo) {
     for (const x of empresasDe(e)) if (x.q['dupla_do_valor']) perder(e, reg, x.id, 'dupla_do_valor', 'dupla');
+  }
+  if (ativo && parcial) {
+    for (const campo of ['auto_v', 'incubar_h']) if (e.entidades.eu!.t[campo] === 'sim') definirTexto(e, reg, 'eu', campo, '');
+    if (e.entidades.eu!.n.teto_h) definirNumero(e, reg, 'eu', 'teto_h', 0);
+    definirTexto(e, reg, 'eu', 'sisic', 'parcial');
+    return {
+      texto: 'O conselho cuida do dia a dia das empresas: preço, equipe, produto, dívida e o seu salário. Comprar, abrir empresa e recomprar ações continua com você.',
+      resumo: 'deixou o dia a dia das empresas com o conselho',
+    };
   }
   if (ativo && completo) {
     definirTexto(e, reg, 'eu', 'tesouraria_v', 'sim');
@@ -21,8 +42,8 @@ export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean, completo 
   if (!ativo && e.entidades.eu!.n.linha_v === 4) definirNumero(e,reg,'eu','linha_v',0);
   definirTexto(e, reg, 'eu', 'sisic', ativo ? 'geral' : '');
   return ativo
-    ? { texto: 'Você delegou o grupo inteiro ao SISIC, inclusive o pró-labore e as próximas empresas. As diretorias prestarão contas a cada ano.', resumo: 'delegou o grupo ao SISIC' }
-    : { texto: 'Você retomou o grupo. Voltam os mandatos e dividendos individuais. O pró-labore automático termina aqui.', resumo: 'retomou o comando do grupo' };
+    ? { texto: 'Você entregou o grupo ao conselho: as empresas de hoje, as próximas e o seu salário. A sua conta pessoal fica de fora, e dá para retomar quando quiser.', resumo: 'entregou o grupo ao conselho' }
+    : { texto: 'Você voltou a decidir tudo no grupo. O salário que o conselho pagava acaba aqui, e cada empresa volta a distribuir lucro do jeito que você tinha deixado.', resumo: 'retomou o comando do grupo' };
 }
 
 export const reserva = reservaOperacional;

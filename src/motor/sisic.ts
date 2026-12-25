@@ -3,7 +3,7 @@
  * concorrentes usando o caixa livre de cada pessoa jurídica, sem usar a conta pessoal.
  */
 
-import { contarLotes, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
+import { contarLotes, cotar, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
 import { parteNasEmpresas } from './campos.ts';
 import { PASTAS, CADEIRAS } from './fronteiras.ts';
 import { cadeira, descobriu } from './laboratorio.ts';
@@ -14,7 +14,7 @@ import { ceoDe } from './governanca.ts';
 import { controladoraEmpresa, motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
 import { lerHistorico, preverReceita } from './previsao.ts';
 import { definirTexto, definirNumero, lancar, novaEntrada, somar } from './livro.ts';
-import { reserva } from './mandato-sisic.ts';
+import { ALCADA, mandatoDoConselho, reserva } from './mandato-sisic.ts';
 import { controladaPor } from './societario.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
 import { cicloDoPais, paisDaEmpresa } from './mundo-das-empresas.ts';
@@ -25,13 +25,13 @@ import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const perspectivas = [
-  ['Musk', 'Pesquisa e renovação do produto'],
-  ['Rockefeller', 'Custos e produção de insumos'],
-  ['Arnault', 'Marca, qualidade e preço'],
-  ['Buffett', 'Lucro sobre o preço de compra'],
-  ['Munger', 'Risco de repetir perdas e de pagar caro'],
-  ['Dalio', 'Ciclo econômico, dívida e reserva'],
-  ['Bezos', 'Capacidade, clientes e novos países'],
+  ['Hélio Musgo', 'Pesquisa e renovação do produto'],
+  ['João Roquefé', 'Custos e produção de insumos'],
+  ['Bernardo Arnô', 'Marca, qualidade e preço'],
+  ['Valter Bufê', 'Lucro sobre o preço de compra'],
+  ['Carlinhos Mungue', 'Risco de repetir perdas e de pagar caro'],
+  ['Raí Dália', 'Ciclo econômico, dívida e reserva'],
+  ['Jeferson Bezerra', 'Capacidade, clientes e novos países'],
 ] as const;
 
 const caixa = (x: Entidade) => x.n['caixa'] ?? 0;
@@ -202,7 +202,11 @@ export function prepararGiro(e:EstadoVida,c:Conteudo,grupo:readonly Entidade[],f
 export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[], antecipadas:string[]=[]): void {
   const reg: Mudanca[] = [];
   const ata = novaEntrada(e, { tipo: 'dinheiro', causa: 'regra', ref: 'sisic:ano', texto: '' });
+  // As falas são os pareceres (a folha mostra num toque). A ata que se lê tem até três linhas: o que decidiram e por
+  // quê, o que deu errado ou espera quem joga, e quanto a parte dele vale.
   const falas: string[] = [...antecipadas];
+  const alertas: { peso: number; texto: string }[] = [];
+  const parcial = mandatoDoConselho(e) === 'parcial';
   const projetos: Projeto[] = [];
   const paises = destinos(e, c);
   const crise = Boolean(e.entidades.pais!.q.crise || e.entidades.pais!.q.recessao);
@@ -256,6 +260,8 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     if (x.q['holding'] || !n['capacidade']) continue;
     if(!controladaPor(e,x)) {
       falas.push(x.nome+' · gestão local mantida até recuperar os votos.');
+      const fraca = caminhoDoDono(e,x).fraca ?? x;
+      if (fraca === x) alertas.push({peso: 3, texto: 'Você tem '+percentual(fraca.n.participacao ?? 1)+' de '+fraca.nome+' e não manda nela. '+(parcial ? 'Recuperar a maioria depende de você.' : cotar(e,fraca,51).motivo || 'O conselho segue comprando de volta.')});
       continue;
     }
 
@@ -322,6 +328,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     if ((perdas >= 2 || (perdas && (crise || caixa(x)<reserva(e,x)))) && corte >= .08 && !n.obra &&
         operacao(x,{ tipo:'cortar', empresa:id, fracao:corte })) {
       falas.push('Operações · '+x.nome+' vendeu '+pct(corte)+' da estrutura após prejuízo de '+reais(-lucro)+'. A capacidade restante comporta os pedidos atuais.');
+      alertas.push({peso: 2, texto: x.nome+' perdeu '+reais(-lucro)+' e vendeu '+pct(corte)+' da estrutura para não quebrar.'});
     }
     if (desvio>0 && Math.abs(erro)>.18 && x===grupo[0]) falas.push(ceo+' revisou '+x.nome+'. Vendas de '+reais(vendas)+' ante '+reais(desvio)+' projetados. A diferença ajustou a demanda prevista.');
     const previstas = Math.round(Math.min(procura(e,c,x)*(1+tendencia),n.capacidade+(n.obra ?? 0))*tarifa);
@@ -335,7 +342,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     if (velhiceDoProduto(e, x) > 0 || qualidade < 72 || marca < 62 || (piorou && !crise)) {
       const custo = custoDoLancamento(x);
       propor({ tipo: 'lancar', empresa: id }, custo, vendas * (piorou ? 0.035 : 0.02) / Math.max(1, custo),
-        'Musk propôs renovar o produto de ' + x.nome + (piorou ? ' após queda nas vendas' : ' para recuperar qualidade'));
+        'Hélio Musgo quis renovar o produto de ' + x.nome + (piorou ? ' após queda nas vendas' : ' para recuperar qualidade'));
     }
     if (quedaPrevista && ocupacao > 1.05) falas.push('Íris projetou ' + reais(previsao!.valor) + ' em vendas para ' + x.nome +
       ' pelo método de ' + previsao!.metodo + '. A diretoria adiou a obra e vai reavaliar a fila no próximo ano.');
@@ -353,7 +360,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
       if (fracao) {
         const custo = custoDaObra(c, x, fracao, e);
         propor({ tipo: 'expandir', empresa: id, fracao }, custo, n.capacidade * (contribuicao * Math.min(fracao,filaSegura) - eco.fixo*fracao) * .75 / Math.max(1,custo),
-          ceo + ' informou pedidos de ' + pct(ocupacao) + ' da capacidade. Bezos propôs crescer ' + pct(fracao));
+          ceo + ' informou pedidos de ' + pct(ocupacao) + ' da capacidade. Jeferson Bezerra quis crescer ' + pct(fracao));
       }
     }
     const alvo = alvoDaAquisicao(e, id);
@@ -366,7 +373,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     const { custo, fracao, retorno } = parecer;
     const op = { tipo: 'adquirir' as const, empresa: id, fracao };
     projetos.push({ tipo: 'comprar', x, custo, retorno,
-      proposta: 'Buffett propôs comprar ' + pct(fracao) + ' de ' + alvo.nome + ' a ' + pct(precoDaAquisicao(e, id)) +
+      proposta: 'Valter Bufê quis comprar ' + pct(fracao) + ' de ' + alvo.nome + ' a ' + pct(precoDaAquisicao(e, id)) +
         ' do preço de referência. Finanças estimou ' + reais(parecer.integracao) + ' para integrar as equipes',
       executar: () => {
         if (alvoDaAquisicao(e, id) !== alvo || motivoParaNaoOperarEmpresa(e, c, op) ||
@@ -387,7 +394,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
 
   // Comparar os ramos abertos a empresas no jogo. A próxima filial ocupa também
   // um ramo ainda não atendido, para aproveitar as vagas limitadas do grupo.
-  if (!crise && !prioridade && lugarLivre(e)) {
+  if (!crise && (!prioridade || parcial) && lugarLivre(e)) {
     const ramos = new Set(grupo.filter(x => !x.q['holding']).map(x => x.t['setor']));
     const fornecedores = new Set([...ramos].map(s => c.setores.get(s ?? '')?.insumo));
     const destino = paises.find(p => !grupo.some(x => x.t['pais'] === p.id));
@@ -403,31 +410,42 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
         const excesso = Math.max(0, ofertaDe(e, s.id) / 100 - 1);
         const retorno = ((eco.margem - eco.fixo - 0.06) * (1 - (fora?.imposto ?? 0.25)) / eco.giro + (integrar ? 0.08 : 0) - excesso * 0.3) * (fora ? 0.85 : 1);
         const op: OperacaoGrupo = { tipo: 'fundarSubsidiaria', controladora: sede.id, setor: s.id, valor, ...(fora ? { pais: fora.id } : {}) };
-        projetos.push({ tipo: integrar ? 'fornecedor' : fora ? 'filial' : 'ramo', x: sede, custo: valor, retorno, proposta: (integrar ? 'Rockefeller propôs produzir insumos em ' : 'Bezos propôs entrar em ') + s.nome + (fora ? ' no mercado de ' + fora.nome : ''), executar: () => investir(op) });
+        projetos.push({ tipo: integrar ? 'fornecedor' : fora ? 'filial' : 'ramo', x: sede, custo: valor, retorno, proposta: (integrar ? 'João Roquefé quis produzir insumos em ' : 'Jeferson Bezerra quis entrar em ') + s.nome + (fora ? ' no mercado de ' + fora.nome : ''), executar: () => investir(op) });
       }
     }
   }
 
   const executados = new Set<string>();
   let recusada = '';
+  let feita: { texto: string; resumo: string } | null = null;
+  let espera = '';
   let comprou = false;
   const pauta = projetos.map(p => ({ p, ...deliberar(e, p, piso) })).sort((a, b) => b.nota - a.nota);
   for (const { p, sim, total, contra } of pauta) {
     if (executados.has(p.x.id) || (comprou && p.tipo === 'comprar')) continue;
     if (p.retorno < piso || p.custo > capital(p.x) * (creditoCaro || crise ? .5 : 1)) {
       recusada ||= p.proposta + '. ' + (p.retorno < piso
-        ? 'Munger recomendou esperar. Retorno estimado de ' + pct(p.retorno) + ', abaixo da meta de ' + pct(piso) + '.'
-        : 'Dalio vetou o gasto de ' + reais(p.custo) + ' para manter a reserva.');
+        ? 'Carlinhos Mungue pediu para esperar. Retorno estimado de ' + pct(p.retorno) + ', abaixo da meta de ' + pct(piso) + '.'
+        : 'Raí Dália vetou o gasto de ' + reais(p.custo) + ' para manter a reserva.');
       continue;
     }
     if (sim * 2 <= total) {
       recusada ||= p.proposta + '. Só ' + sim + ' de ' + total + ' aprovaram. Votaram contra ' + contra.join(', ') + '.';
       continue;
     }
+    // No mandato parcial, o conselho só gasta sozinho dentro da alçada, e no negócio que já existe.
+    if (parcial && ((p.tipo !== 'lancar' && p.tipo !== 'expandir') || p.custo > livre(e, p.x) * ALCADA)) {
+      if (!espera) {
+        espera = 'Espera por você: ' + p.proposta + ', por ' + reais(p.custo) + '. Deve render ' + pct(p.retorno) + ' ao ano.';
+        falas.push(espera);
+      }
+      continue;
+    }
     const feito = p.executar();
     if (feito) {
       executados.add(p.x.id);
       if (p.tipo === 'comprar') comprou = true;
+      feita ??= { texto: p.proposta + ', e o conselho topou. Custou ' + reais(p.custo) + ' e deve render ' + pct(p.retorno) + ' ao ano.', resumo: 'viu o conselho decidir: ' + feito };
       const parecer = contra.length ? ' Votaram contra ' + contra.join(', ') + '.' : '';
       falas.push(p.proposta + '. Com ' + sim + ' de ' + total + ' votos, a direção ' + feito + ' (orçamento de ' + reais(p.custo) + ', retorno estimado de ' + pct(p.retorno) + ' ao ano).' + parecer);
     }
@@ -435,16 +453,34 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   if (recusada) falas.push(recusada);
   if (!executados.size && !lotes && !prioridade) falas.push('A direção manteve o caixa livre para o próximo ano. Nenhum projeto de expansão passou pelos critérios de custo e retorno.');
   const lider = grupo.filter(x => !x.q['holding']).sort((a, b) => (b.n['receita'] ?? 0) - (a.n['receita'] ?? 0))[0];
-  if (lider) falas.push('Arnault avaliou a marca de ' + lider.nome + ' (' + Math.round(lider.n['marca'] ?? 50) + '/100). A diretoria escolheu preço ' +
+  if (lider) falas.push('Bernardo Arnô avaliou a marca de ' + lider.nome + ' (' + Math.round(lider.n['marca'] ?? 50) + '/100). A diretoria escolheu preço ' +
     (lider.t['preco'] === 'medio' || !lider.t['preco'] ? 'de mercado' : lider.t['preco']) + ', ' + pct(lider.n['marketing'] ?? 0) + ' para divulgação e ' + pct(lider.n['pd'] ?? 0) + ' para pesquisa.');
-  falas.push('Dalio recomendou reservar ' + reais(reservaTotal) + ' para operação e imprevistos.');
+  falas.push('Raí Dália pediu para guardar ' + reais(reservaTotal) + ' para operação e imprevistos.');
   const anterior = e.entidades.eu!.t.balanco_v;
   const patrimonio = parteNasEmpresas(e);
   const ultimo = Number(anterior?.split('|')[1]);
   const variacao = Number.isFinite(ultimo) ? patrimonio-ultimo : 0;
   definirTexto(e,reg,'eu','balanco_v',[e.ano,patrimonio,variacao,lotes].join('|'));
-  if (variacao) falas.unshift('Participações do dono · '+reais(patrimonio)+' ('+(variacao > 0 ? '+' : '')+reais(variacao)+' desde o fechamento anterior).');
-  ata.texto = falas.join('\n');
-  ata.resumo = 'SISIC · ' + (lotes ? lotes+(lotes===1 ? ' lote comprado · ' : ' lotes comprados · ') : '') + executados.size + (executados.size === 1 ? ' decisão de investimento' : ' decisões de investimento');
+  if (!parcial && prioridade) {
+    const presa = grupo.find(x => (x.n.participacao ?? 1) <= .5 && x.q.holding);
+    if (presa) alertas.push({peso: 3, texto: 'Você tem '+percentual(presa.n.participacao ?? 1)+' de '+presa.nome+' e não manda nela. '+(cotar(e,presa,51).motivo || 'O conselho segue comprando de volta.')});
+  }
+  const recompra = reg.find(m => m.r === 'recompra' && m.c.endsWith('.participacao'));
+  const dela = recompra && e.entidades[recompra.c.split('.')[0]!];
+  if (dela) feita = {
+    texto: 'O conselho comprou mais um pedaço de ' + dela.nome + ' por ' + reais(-reg.filter(m => m.r === 'recompra' && m.c.endsWith('.caixa')).reduce((t, m) => t + (m.d ?? 0), 0)) + ' do caixa do grupo. A fatia foi a ' + percentual(dela.n.participacao ?? 1) + '.',
+    resumo: 'viu o conselho recomprar uma parte de ' + dela.nome,
+  };
+  const alerta = espera || alertas.sort((a, b) => b.peso - a.peso)[0]?.texto || '';
+  const outras = executados.size + lotes - 1;
+  const decisao = feita ? feita.texto + (outras > 0 ? ' Fez mais ' + outras + (outras === 1 ? ' investimento.' : ' investimentos.') : '')
+    : alerta ? '' : 'O conselho não investiu neste ano: ' + (creditoCaro ? 'o crédito está caro, e a ordem foi pagar dívida.' : 'nada prometia render os ' + pct(piso) + ' que ele exige.');
+  ata.texto = [decisao, alerta, 'A sua parte nas empresas vale ' + reais(patrimonio) + (Math.abs(variacao) >= 1 ? ', ' + reais(Math.abs(variacao)) + (variacao > 0 ? ' a mais' : ' a menos') + ' que no ano passado.' : '.')].filter(Boolean).join('\n');
+  ata.resumo = feita?.resumo ?? (espera ? 'recebeu uma proposta do conselho' : 'viu o conselho segurar o caixa');
+  if (!feita && !alerta) ata.calada = true;
+  // Só a reunião mais recente guarda os pareceres: décadas deles pesavam no save e ninguém os relia.
+  const passada = e.historico.findLast(h => h.detalhe !== undefined);
+  if (passada) delete passada.detalhe;
+  ata.detalhe = falas.join('\n');
   lancar(e, ata, reg);
 }

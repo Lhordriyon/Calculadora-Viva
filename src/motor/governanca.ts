@@ -12,7 +12,7 @@
  * Os executivos com nome (o presidente do conselho, o diretor financeiro, o de operações, o de marketing, o de
  * tecnologia) não existem como pessoas: só o gestor da empresa de perto (diretoria.ts) tem rosto. Limite declarado.
  */
-import { delegar, sisicAtivo } from './mandato-sisic.ts';
+import { delegar, sisicAtivo, mandatoDoConselho } from './mandato-sisic.ts';
 import { anoDoSisic } from './sisic.ts';
 import type { Conteudo } from './conteudo.ts';
 import { deFora } from './concorrentes.ts';
@@ -341,7 +341,7 @@ export function anoDosConselhos(e: EstadoVida, c: Conteudo, empresas: readonly E
 
 // ---------------------------------------------------------------- a decisão de quem joga (folha do grupo, sem ficha)
 
-export type OperacaoGovernanca = { tipo: 'sisic'; ativo: boolean; completo?: boolean } | { tipo: 'governanca'; empresa: string; autonomia: Autonomia; mandato: Mandato };
+export type OperacaoGovernanca = { tipo: 'sisic'; ativo: boolean; completo?: boolean; parcial?: boolean } | { tipo: 'governanca'; empresa: string; autonomia: Autonomia; mandato: Mandato };
 
 export function ehOperacaoDeGovernanca(op: { tipo: string }): op is OperacaoGovernanca {
   return op.tipo === 'governanca' || op.tipo === 'sisic';
@@ -349,7 +349,7 @@ export function ehOperacaoDeGovernanca(op: { tipo: string }): op is OperacaoGove
 
 export function motivoParaNaoOperarGovernanca(e: EstadoVida, op: OperacaoGovernanca): string | null {
   if (op.tipo === 'sisic') {
-    if (typeof op.ativo !== 'boolean' || sisicAtivo(e) === op.ativo) return 'mandato inválido ou já aplicado';
+    if (typeof op.ativo !== 'boolean' || mandatoDoConselho(e) === (!op.ativo ? '' : op.parcial ? 'parcial' : 'geral')) return 'já é assim';
     if (op.ativo && !empresasDe(e).length) return 'abra a primeira empresa';
     return null;
   }
@@ -363,7 +363,7 @@ export function motivoParaNaoOperarGovernanca(e: EstadoVida, op: OperacaoGoverna
 }
 
 export function operarGovernanca(e: EstadoVida, op: OperacaoGovernanca, reg: Mudanca[]): { texto: string; resumo: string } {
-  if (op.tipo === 'sisic') return delegar(e, reg, op.ativo, op.completo === true);
+  if (op.tipo === 'sisic') return delegar(e, reg, op.ativo, op.completo === true, op.parcial === true);
   const emp = e.entidades[op.empresa]!;
   if (autonomiaDe(emp) !== op.autonomia) definirTexto(e, reg, emp.id, 'autonomia', op.autonomia);
   if (mandatoDe(emp) !== op.mandato) definirTexto(e, reg, emp.id, 'mandato', op.mandato);

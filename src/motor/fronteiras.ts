@@ -78,9 +78,9 @@ export const ENSAIOS: Ensaio[] = [
 export const ensaio = (id: string | undefined) => ENSAIOS.find(p => p.id === id);
 
 export const CADEIRAS = {
-  pesquisa: { nome: 'Demis Hassabis', pasta: 'Ciência e segurança', efeito: 'Repete a medição e reduz o risco de falha pela metade.' },
-  cuidado: { nome: 'Elinor Ostrom', pasta: 'Experiência e inclusão', efeito: 'O atendimento presencial recupera 2 pontos de adesão por ano.' },
-  auditoria: { nome: 'Barbara Liskov', pasta: 'Integridade e defesa', efeito: 'Detecta vazamentos cedo e reduz a perda de confiança.' },
+  pesquisa: { nome: 'Denis Assis', pasta: 'Ciência e segurança', efeito: 'Repete a medição e reduz o risco de falha pela metade.' },
+  cuidado: { nome: 'Eleonor Ostrão', pasta: 'Experiência e inclusão', efeito: 'O atendimento presencial recupera 2 pontos de adesão por ano.' },
+  auditoria: { nome: 'Bárbara Lis', pasta: 'Integridade e defesa', efeito: 'Detecta vazamentos cedo e reduz a perda de confiança.' },
 } as const;
 export type Cadeira = keyof typeof CADEIRAS;
 export const PASTAS = Object.keys(CADEIRAS) as Cadeira[];

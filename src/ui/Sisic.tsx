@@ -1,11 +1,11 @@
 import { Participacoes, UniaoNacional } from './Participacoes.tsx';
-import { CADEIRAS, PASTAS, RAMOS, type Ramo } from '../motor/fronteiras.ts';
+import { CADEIRAS, PASTAS } from '../motor/fronteiras.ts';
 import { cadeira } from '../motor/laboratorio.ts';
-import { caixaDeTesouraria, empresasDe } from '../motor/campos.ts';
+import { empresasDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { consolidada, fluxoDoGrupo } from '../motor/demonstracoes.ts';
-import { reserva, sisicAtivo } from '../motor/mandato-sisic.ts';
+import { mandatoDoConselho, NIVEIS, reserva, type Mandato } from '../motor/mandato-sisic.ts';
 import { perspectivas } from '../motor/sisic.ts';
 import { formatarDinheiro as reais } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
@@ -16,117 +16,91 @@ interface Props {
   aoOperar: (op: Operacao) => void;
 }
 
-const exato = (valor: number) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 function Linha({ nome, valor }: { nome: string; valor: number }) {
-  return <div class="sisic-linha"><span>{nome}</span><b>{exato(valor)}</b></div>;
+  return <div class="sisic-linha"><span>{nome}</span><b>{reais(valor)}</b></div>;
 }
 
+const NOMES: Record<Mandato, string> = { '': 'Eu decido', parcial: 'O dia a dia', geral: 'Tudo' };
+const EXPLICA: Record<Mandato, string> = {
+  '': 'Preço, equipe, obra e compra: nada acontece sem você.',
+  parcial: 'O conselho cuida de preço, equipe, produto e dívida, e gasta até um quarto do caixa livre de cada empresa. Compra, empresa nova e recompra de ações esperam você.',
+  geral: 'O conselho também abre e compra empresas e recompra ações até você ter a maioria. O que ele gasta sai do caixa das empresas, nunca da sua conta.',
+};
+
 export function Sisic({ vida, conteudo, aoOperar }: Props) {
-  const ativo = sisicAtivo(vida);
+  const mandato = mandatoDoConselho(vida);
+  const ativo = mandato !== '';
   const extras = PASTAS.filter(x => cadeira(vida, x));
-  const op = { tipo: 'sisic' as const, ativo: !ativo, completo: true };
-  const motivo = motivoParaNaoOperar(vida, conteudo, op);
   const empresas = empresasDe(vida);
   const g = consolidada(vida);
   const fluxo = fluxoDoGrupo(vida);
-  const escala = Math.max(1, fluxo.entradas, fluxo.saidas);
-  const ata = vida.historico.slice().reverse().find(h => h.ref === 'sisic:ano');
+  const ata = vida.historico.findLast(h => h.ref === 'sisic:ano');
   const dupla = empresas.some(x => x.q['dupla_do_valor']);
   const falta = empresas.reduce((s, x) => s + Math.max(0, reserva(vida, x) - (x.n['caixa'] ?? 0)), 0);
-  const tesouraria = empresas.reduce((s,x)=>s+caixaDeTesouraria(vida,x),0);
-  const totalReserva = empresas.reduce((s, x) => s + reserva(vida,x),0);
-  const receber = empresas.reduce((s,x) => s + (x.n.receber_v ?? 0),0);
-  const livre = empresas.reduce((s,x) => s + Math.max(0,(x.n.caixa ?? 0) - reserva(vida,x)),0);
+  const receber = empresas.reduce((s, x) => s + (x.n.receber_v ?? 0), 0);
+  const livre = empresas.reduce((s, x) => s + Math.max(0, (x.n.caixa ?? 0) - reserva(vida, x)), 0);
   const perfil = vida.entidades.eu!.t.prioridade_v || 'equilibrio';
-  const lider = g.individuais.filter(x => !x.holding).sort((a, b) => b.receita - a.receita)[0];
-  const margem = g.receita > 0 ? Math.round(g.lucro / g.receita * 100) : null;
-  const foco = falta >= 1 ? 'Repor ' + reais(falta) + ' nas empresas abaixo da reserva.'
-    : g.lucro < 0 ? 'Rever custos antes de investir.'
-    : lider?.receita ? lider.nome + ' lidera as vendas com ' + reais(lider.receita) + '.' : 'Avance um ano para ver as primeiras vendas.';
   return (
-    <section id="mesa-do-sisic" tabIndex={-1} class="sisic" aria-label="SISIC">
+    <section id="mesa-do-sisic" tabIndex={-1} class="sisic" aria-label="O conselho do grupo">
       <div class="sisic-capa">
-        <div class="sisic-marca"><strong>SISIC</strong><span>{ativo ? 'Conselho ativo' : 'Gestão individual'}</span></div>
-        <div class="sisic-caixa"><small>Caixa do grupo</small><b>{reais(g.caixa)}</b></div>
+        <div class="sisic-marca"><strong>SISIC</strong><span>{mandato === 'geral' ? 'O conselho decide' : ativo ? 'O conselho cuida do dia a dia' : 'Você decide'}</span></div>
+        <div class="sisic-caixa"><small>Caixa das empresas</small><b>{reais(g.caixa)}</b></div>
         <div class="sisic-indices">
-          <div><small>Receita anual</small><b>{reais(g.receita)}</b></div>
-          <div><small>{g.lucro < 0 ? 'Prejuízo' : 'Lucro'}{margem !== null ? ' · ' + margem + '%' : ''}</small><b class={g.lucro < 0 ? 'sisic-perda' : 'sisic-ganho'}>{reais(g.lucro)}</b></div>
+          <div><small>Vendas no ano</small><b>{reais(g.receita)}</b></div>
+          <div><small>{g.lucro < 0 ? 'Prejuízo' : 'Lucro'}</small><b class={g.lucro < 0 ? 'sisic-perda' : 'sisic-ganho'}>{reais(Math.abs(g.lucro))}</b></div>
         </div>
-        <div class="sisic-pagamento">Seu pró-labore no ano <b>{reais(fluxo.pago)}</b></div>
+        <div class="sisic-pagamento">A sua parte vale <b>{reais(g.valorParaQuemJoga)}</b></div>
       </div>
-      <p class="sisic-foco">{foco}</p>
-      <button class={ativo ? 'botao secundario' : 'botao'} type="button" disabled={!!motivo} onClick={() => aoOperar(op)}>
-        {ativo ? 'Retomar o comando' : 'Delegar tudo ao conselho'}
-      </button>
-      <p class="nota">{motivo || (ativo ? 'O conselho cuida do grupo, das novas empresas e do seu pró-labore.' : 'Inclui pró-labore, tesouraria, expansão, serviços e pesquisa de até R$ 12 mil/ano. Mantém tetos menores e ensaios manuais. Decisões pessoais continuam suas.')}</p>
+      {ativo && ata && <div class="sisic-ata">
+        <h4>O que o conselho fez em {ata.ano}</h4>
+        {ata.texto.split('\n').slice(0, 3).map((fala, i) => <p key={i}>{fala}</p>)}
+        {ata.detalhe && <details>
+          <summary>Os pareceres da reunião</summary>
+          {ata.detalhe.split('\n').map((fala, i) => <p class="sisic-fala" key={i}>{fala}</p>)}
+        </details>}
+      </div>}
+      {falta >= 1 && <p class="sisic-foco">Faltam {reais(falta)} no caixa das empresas para aguentar três meses de custos{vida.entidades.pais!.q.crise || vida.entidades.pais!.q.recessao ? ' com folga para a crise' : ''}.</p>}
+      <h4>O que o conselho pode decidir</h4>
+      <div class="v-abas" role="group" aria-label="O que o conselho pode decidir">{NIVEIS.map(nivel => {
+        const op = { tipo: 'sisic' as const, ativo: nivel !== '', completo: nivel === 'geral', parcial: nivel === 'parcial' };
+        const motivo = nivel === mandato ? null : motivoParaNaoOperar(vida, conteudo, op);
+        return <button key={nivel} type="button" aria-pressed={nivel === mandato} disabled={!!motivo} title={motivo ?? ''}
+          onClick={() => nivel !== mandato && aoOperar(op)}>{NOMES[nivel]}</button>;
+      })}</div>
+      <p class="nota">{EXPLICA[mandato]}{ativo && ` Você recebe até 8% da sua parte no lucro como salário${fluxo.pago >= 1 ? `: ${reais(fluxo.pago)} neste ano` : ', quando sobra caixa'}.`}</p>
+      {dupla && <p class="nota">Chamar o conselho encerra o contrato da dupla do valor.</p>}
       <Participacoes vida={vida} aoOperar={aoOperar} />
-      {dupla && <p class="nota">Delegar encerra o contrato da dupla do valor.</p>}
-      {!!receber && <p class="sisic-fala">A receber · {reais(receber)}. Essa venda já entrou no resultado. O dinheiro só chega na liquidação.</p>}
       <UniaoNacional vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
       <details>
-        <summary>Patrimônio do fundador</summary>
-        <Linha nome="Sua parte no grupo" valor={g.valorParaQuemJoga} />
-        <Linha nome="Sua parte no lucro" valor={g.lucroDeQuemJoga} />
-        <Linha nome="Dinheiro pessoal" valor={vida.entidades.eu!.n.dinheiro ?? 0} />
-        <Linha nome="Dívida empresarial" valor={g.divida} />
-        <Linha nome="Reserva operacional" valor={totalReserva} />
-        <Linha nome="Caixa livre nas empresas" valor={livre} />
-        <p class="nota">A reserva é calculada por empresa. As subsidiárias não podem gastar o caixa umas das outras sem transferência.</p>
-        {ativo && vida.entidades.eu!.t.tesouraria_v === 'sim' && <>
-          <Linha nome="Elegível para renda fixa" valor={tesouraria} />
-          <p class="nota">Parte do caixa livre nacional. O retorno pode ser negativo. Reservas e dívidas ficam de fora. O limite do mercado é compartilhado com a carteira pessoal.</p>
-        </>}
-        <h4>Prioridade do conselho</h4>
-        <div class="v-abas">{(['caixa','equilibrio','crescer'] as const).map((via,i) =>
-          <button key={via} type="button" disabled={!ativo || !!vida.pendente} aria-pressed={perfil === via} onClick={() => aoOperar({tipo:'horizonte',acao:'prioridade',via})}>{['Proteger','Equilibrar','Expandir'][i]}</button>)}</div>
-        <p class="nota">{!ativo ? 'Ative a delegação para orientar o conselho.' : perfil === 'caixa' ? 'Três meses adicionais de reserva e retorno mínimo mais alto.' : perfil === 'crescer' ? 'Libera um mês de reserva em tempos estáveis. Maior risco de falta de caixa.' : 'De três a seis meses de custos, conforme dívidas e crise.'}</p>
-      </details>
-      <details>
-        <summary>Por onde passou o dinheiro</summary>
+        <summary>Para onde foi o dinheiro</summary>
         {fluxo.linhas.length ? <>
-          <p class="nota">Fechamento de {fluxo.ano} · sem repasses internos</p>
-          <Linha nome="Entrou" valor={fluxo.entradas} />
-          <div class="v-barra-caixa" aria-hidden="true"><i style={{width: 100 * fluxo.entradas / escala + '%'}} /></div>
+          <Linha nome={`Entrou em ${fluxo.ano}`} valor={fluxo.entradas} />
           <Linha nome="Saiu" valor={fluxo.saidas} />
-          <div class="v-barra-caixa saida" aria-hidden="true"><i style={{width: 100 * fluxo.saidas / escala + '%'}} /></div>
-          <Linha nome="Variação no fechamento" valor={fluxo.saldo} />
+          <Linha nome="Mudou no caixa" valor={fluxo.saldo} />
           {fluxo.linhas.map(([k, v]) => <details key={k} class="v-conta">
-            <summary>{k} · {exato(Math.abs(v))}</summary>
-            {fluxo.origem.get(k)?.map(({nome,valor,motivo},i)=><div key={i}>
+            <summary>{k} · {reais(Math.abs(v))}</summary>
+            {fluxo.origem.get(k)?.map(({ nome, valor, motivo }, i) => <div key={i}>
               <Linha nome={nome} valor={valor} />
               {motivo && <small>{motivo}</small>}
             </div>)}
           </details>)}
-          <p class="nota">Obras e parcelas consomem caixa. O lucro mede o resultado das vendas após despesas e impostos.</p>
-        </> : <p class="nota">Os movimentos aparecem após fechar o ano.</p>}
+        </> : <p class="nota">As contas aparecem depois do primeiro ano.</p>}
+        <Linha nome="Livre, acima da reserva" valor={livre} />
+        {g.divida >= 1 && <Linha nome="Dívida das empresas" valor={g.divida} />}
+        {receber >= 1 && <Linha nome="Já vendido, ainda a receber" valor={receber} />}
+        <p class="nota">Cada empresa tem o próprio caixa. Obra e dívida tiram dinheiro do caixa sem mexer no lucro.</p>
       </details>
+      {ativo && <details>
+        <summary>O que o conselho põe na frente</summary>
+        <div class="v-abas">{(['caixa', 'equilibrio', 'crescer'] as const).map((via, i) =>
+          <button key={via} type="button" disabled={!!vida.pendente} aria-pressed={perfil === via} onClick={() => aoOperar({ tipo: 'horizonte', acao: 'prioridade', via })}>{['Proteger', 'Equilibrar', 'Crescer'][i]}</button>)}</div>
+        <p class="nota">{perfil === 'caixa' ? 'Mais três meses de custos guardados, e só entra em negócio que renda bem.' : perfil === 'crescer' ? 'Guarda menos e aceita render menos para crescer. Um ano ruim pega o caixa mais vazio.' : 'Guarda uns meses de custos e investe o resto no que paga o próprio risco.'}</p>
+      </details>}
       <details>
-        <summary>Resultado e orçamento</summary>
-        <Linha nome="Receita consolidada" valor={g.receita} />
-        {!!fluxo.financeiro && <Linha nome="Resultado da tesouraria" valor={fluxo.financeiro} />}
-        <Linha nome="Custos e despesas" valor={g.receita + fluxo.financeiro - g.lucro} />
-        <Linha nome="Resultado líquido" valor={g.lucro} />
-        <Linha nome="Dívida atual" valor={g.divida} />
-        {empresas.map(x => <div class="sisic-plano" key={x.id}>
-          <strong>{x.nome}</strong>
-          {x.t['nucleo'] && <p class="nota">{RAMOS[x.t['nucleo'] as Ramo]?.nome} · {x.n['clientes_h'] ?? 0} clientes externos</p>}
-          <Linha nome={x.q['holding'] ? 'Dividendos recebidos' : 'Receita'} valor={x.n['receita'] ?? 0} />
-          <Linha nome="Lucro" valor={x.n['lucro'] ?? 0} />
-          <Linha nome="Caixa" valor={x.n['caixa'] ?? 0} />
-          {Number(x.t.plano_v)>0 && <Linha nome="Vendas previstas no próximo ano" valor={Number(x.t.plano_v)} />}
-          <Linha nome="Reserva sugerida" valor={reserva(vida, x)} />
-          {!x.q['holding'] && <p class="nota">Próximo ano · {Math.round((x.n['marketing'] ?? 0) * 100)}% das vendas para marketing e {Math.round((x.n['pd'] ?? 0) * 100)}% para pesquisa.</p>}
-        </div>)}
-      </details>
-      <details>
-        <summary>Conselho e decisões{ata ? ' · ' + ata.ano : ''}</summary>
-        {ata && ata.texto.split('\n').map((fala, i) => <p class="sisic-fala" key={i}>{fala}</p>)}
-        <p class="nota">O pró-labore anual chega a 8% da sua parte no lucro das empresas diretas. Sem lucro ou sem sobra após a reserva, o pagamento fica em zero.</p>
-        <p class="nota">Cada projeto precisa de maioria dos votos, retorno estimado acima da meta e dinheiro livre depois da reserva.</p>
-        <p class="nota">Perfis inspirados em práticas públicas. As decisões e falas são ficção da partida.</p>
-        <h4>{7 + extras.length} cadeiras simuladas</h4>
+        <summary>Quem senta no conselho</summary>
         {perspectivas.map(([nome, papel]) => <p class="nota" key={nome}><b>{nome}</b> · {papel}</p>)}
         {extras.map(p => <p key={p} class="nota"><b>{CADEIRAS[p].nome}</b> · {CADEIRAS[p].pasta}</p>)}
+        <p class="nota">Cada investimento precisa da maioria dos votos. Os conselheiros são personagens inventados.</p>
       </details>
     </section>
   );

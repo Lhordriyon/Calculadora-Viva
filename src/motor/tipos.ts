@@ -120,6 +120,10 @@ export interface Entrada {
   mudancas?: Mudanca[];
   /** Valor líquido das participações ao sair da etapa empresarial menos o de entrada. */
   variacaoEmpresarial?: number;
+  /** Os pareceres e os números por trás do texto (a ata do conselho), só da reunião mais recente: a folha mostra num toque. */
+  detalhe?: string;
+  /** Fica no livro e fora da linha do tempo: não decidiu nada nem pede nada de quem joga. */
+  calada?: true;
   /** Quanto a inflação comeu do dinheiro parado neste ano. */
   inflacao?: number;
 }

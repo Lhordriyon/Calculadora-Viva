@@ -224,7 +224,7 @@ describe('Horizontes', () => {
     const gravado = gravarEtapas(() => avancarAno(e, c)).get('empresa')!;
     const declarados = ETAPAS_DO_ANO.find(x => x.id === 'empresa')!.escreve;
     expect(foraDa(declarados, new Set([...gravado.escreve, ...gravado.livro]))).toEqual([]);
-    expect(e.historico.find(x => x.ref === 'sisic:ano')?.texto).toContain('de 10');
+    expect(e.historico.find(x => x.ref === 'sisic:ano')?.detalhe).toContain('de 10');
     expect(e.entidades['filho']).toBeTruthy();
     expect(conferirEstado(e, c)).toEqual([]);
   });
