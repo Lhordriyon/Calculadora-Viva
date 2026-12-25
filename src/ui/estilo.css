@@ -2480,3 +2480,28 @@ button {
 .v-busca { color: inherit; background: var(--superficie-2); font: inherit; min-height: 46px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--turquesa); }
 .sisic .v-conta { margin: 0; padding: 0; border: none; background: transparent; overflow-wrap: anywhere; }
 .sisic .v-conta summary { font-weight: 500; min-height: 44px; padding: 10px 0; }
+
+/* A faixa clara mostra a oferta. A marca central separa metade e maioria. */
+.posicao-alerta, .posicao-dono, .posicao-oferta, .posicao-escolha {
+  display:grid; min-width:0; gap:8px; overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+}
+.posicao-alerta {
+  background:linear-gradient(125deg,#332619,#1e2835); border:1px solid #8e6f3d;
+  color:#fff6db; border-radius:16px; padding:14px 16px; gap:4px;
+}
+.posicao-alerta strong { color:#ffdb94; }
+.posicao-alerta small { color:#f3e0c5; line-height:1.4; }
+.posicao-dono, .posicao-oferta { padding:12px; margin:10px 0; border:1px solid var(--borda); border-radius:15px; background:var(--superficie-2); }
+.posicao-dono .posicao-oferta { margin:0; border:none; padding:5px 0 0; }
+.posicao-dono h4, .posicao-dono ol, .posicao-dono p, .posicao-oferta p { margin:0; }
+.posicao-dono ol { padding-left:20px; }
+.posicao-dono li { padding-block:3px; }
+.posicao-escolha { margin-block:12px; font-size:14px; font-weight:600; }
+.posicao-escolha select {
+  min-width:0; width:100%; min-height:48px; border-radius:12px; font-size:16px;
+  padding:8px; color:var(--texto); background:var(--superficie-2); border:1px solid var(--borda);
+}
+.posicao-barra { position:relative; height:11px; background:#35485c; border-radius:8px; overflow:hidden; }
+.posicao-barra i { position:absolute; inset:0 auto 0 0; background:#fed285; }
+.posicao-barra i + i { background:#41b6ac; }
+.posicao-barra::after { content:""; position:absolute; inset:0 auto 0 50%; width:2px; background:#fcfcfc; }

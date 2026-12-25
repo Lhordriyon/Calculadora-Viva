@@ -118,6 +118,8 @@ export interface Entrada {
   /** Entradas anteriores que tornaram esta possível (qualidades consultadas, agendamentos). */
   causas?: number[];
   mudancas?: Mudanca[];
+  /** Valor líquido das participações ao sair da etapa empresarial menos o de entrada. */
+  variacaoEmpresarial?: number;
   /** Quanto a inflação comeu do dinheiro parado neste ano. */
   inflacao?: number;
 }

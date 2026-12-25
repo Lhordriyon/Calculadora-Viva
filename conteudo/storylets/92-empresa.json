@@ -38,10 +38,8 @@
       {
         "texto": "Pôr dinheiro do bolso",
         "resumo": "pôs dinheiro do bolso para salvar a empresa",
-        "condicoes": { "empresa.dona": "eu" },
-        "bloqueio": "a empresa é de outra empresa do grupo: o dinheiro teria de vir da controladora",
-        "condicoes": { "dinheiro": { "min": 20000 } },
-        "bloqueio": "não tem R$ 20 mil na conta",
+        "condicoes": { "empresa.dona": "eu", "dinheiro": { "min": 20000 } },
+        "bloqueio": "exige propriedade direta e R$ 20 mil na conta pessoal",
         "efeitos": { "negocio": { "aporte": 20000 } },
         "teste": { "chance": 0.5 },
         "sucesso": {

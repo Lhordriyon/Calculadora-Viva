@@ -1,3 +1,4 @@
+import { Participacoes, UniaoNacional } from './Participacoes.tsx';
 import { CADEIRAS, PASTAS, RAMOS, type Ramo } from '../motor/fronteiras.ts';
 import { cadeira } from '../motor/laboratorio.ts';
 import { caixaDeTesouraria, empresasDe } from '../motor/campos.ts';
@@ -58,8 +59,10 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
         {ativo ? 'Retomar o comando' : 'Delegar tudo ao conselho'}
       </button>
       <p class="nota">{motivo || (ativo ? 'O conselho cuida do grupo, das novas empresas e do seu pró-labore.' : 'Inclui pró-labore, tesouraria, expansão, serviços e pesquisa de até R$ 12 mil/ano. Mantém tetos menores e ensaios manuais. Decisões pessoais continuam suas.')}</p>
+      <Participacoes vida={vida} aoOperar={aoOperar} />
       {dupla && <p class="nota">Delegar encerra o contrato da dupla do valor.</p>}
       {!!receber && <p class="sisic-fala">A receber · {reais(receber)}. Essa venda já entrou no resultado. O dinheiro só chega na liquidação.</p>}
+      <UniaoNacional vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
       <details>
         <summary>Patrimônio do fundador</summary>
         <Linha nome="Sua parte no grupo" valor={g.valorParaQuemJoga} />
@@ -110,6 +113,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
           <Linha nome={x.q['holding'] ? 'Dividendos recebidos' : 'Receita'} valor={x.n['receita'] ?? 0} />
           <Linha nome="Lucro" valor={x.n['lucro'] ?? 0} />
           <Linha nome="Caixa" valor={x.n['caixa'] ?? 0} />
+          {Number(x.t.plano_v)>0 && <Linha nome="Vendas previstas no próximo ano" valor={Number(x.t.plano_v)} />}
           <Linha nome="Reserva sugerida" valor={reserva(vida, x)} />
           {!x.q['holding'] && <p class="nota">Próximo ano · {Math.round((x.n['marketing'] ?? 0) * 100)}% das vendas para marketing e {Math.round((x.n['pd'] ?? 0) * 100)}% para pesquisa.</p>}
         </div>)}

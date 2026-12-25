@@ -294,12 +294,12 @@
     "resumo": "recebeu uma proposta de fusão da maior rival",
     "escolhas": [
       {
-        "texto": "Aceitar a fusão",
+        "texto": "Aceitar em ações · minha participação cai pela metade",
         "resumo": "fundiu a própria empresa com a maior rival",
         "resultado": {
-          "texto": "Agora são uma só: {empresa:o|a} {empresa} dobrou de tamanho, com metade dela sua, a rival virou subsidiária e o conselho discorda de tudo em dobro.",
+          "texto": "As fábricas e os pedidos da rival entraram na operação. Os antigos sócios ficaram com metade da participação que tinham. O caixa não recebeu dinheiro pela troca.",
           "efeitos": {
-            "rodada": { "parte": 0.5 },
+            "unirRival": true,
             "empresa.subsidiarias": 1,
             "empresa.tracao": 2,
             "empresa.dependencia": -10

@@ -264,6 +264,7 @@ const EFEITOS_FIXOS = {
     })
     .optional(),
   /** Investidores compram esta parte da empresa pelo valor de agora: o dinheiro deles entra na empresa e a parte de quem joga encolhe. */
+  unirRival: z.literal(true).optional(),
   rodada: z.strictObject({ parte: z.number().gt(0).lt(1) }).optional(),
   /** Vende esta fração da parte de quem joga (1 = tudo), pelo valor de agora vezes o prêmio (1,5 = 50% acima do que vale). */
   venderEmpresa: z.strictObject({ fracao: z.number().gt(0).max(1), premio: z.number().gt(0).max(5).optional() }).optional(),

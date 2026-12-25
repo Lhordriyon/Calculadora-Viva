@@ -4,6 +4,15 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## De volta ao controle · 21/12/2026
+
+- O SISIC procura a origem da diluição, negocia com sócios e pode comprar blocos ou recomprar e cancelar ações. A delegação geral existente passa a buscar 100% em etapas. Pausa e metas ficam na partida.
+- A mesma tela mostra o valor que cabe ao dono, o controle dos votos, o custo da operação e o efeito na cadeia. Há uma rota de aporte pessoal com confirmação separada.
+- A fusão interna leva dívida, caixa, recebíveis, clientes e participações. A proposta de iguais deixou de virar uma rodada de caixa. As dez maiores agora permitem propostas de união, com contrapartida em ações ou mista, custos de integração, limites de mercado e diluição visível.
+- Antes das vendas, a matriz pode financiar o giro de uma operação viável. Preço, investimento, capacidade, rotas internacionais, juros e vendas previstas entram na revisão anual. Novos serviços recebem margem para operar.
+- A variação do valor das participações fica registrada a cada novo fechamento. O fluxo empresarial mostra também ordens manuais. Três condições duplicadas foram corrigidas e a validação de conteúdo passou a detectar chaves repetidas.
+- [Comparação com a versão anterior e revisão das propostas](docs/controle-e-resiliencia.md).
+
 ## Efeito em cadeia · 20/12/2026
 
 - A Linha das Dez oferece três trajetos, com vagas, remuneração, panes, custos e gestão pelo conselho. Oito cenas com 18 escolhas ligam a escola de Joana e o rádio de Bia à economia do bairro.

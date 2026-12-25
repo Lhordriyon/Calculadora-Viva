@@ -20,6 +20,7 @@
  * do mercado (ou do país de fora que compra), os custos vão para o mercado, o imposto para o Tesouro e os dividendos
  * para quem joga (a parte dele) e para os outros sócios.
  */
+import { valorDasParticipacoes } from './campos.ts';
 import { distribuicao, remunerar, sisicAtivo } from './mandato-sisic.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import { influenciaNegocios, influenciaPolitica } from './influencia.ts';
@@ -149,12 +150,12 @@ export function atratividade(emp: Entidade): number {
 }
 
 /** O que o mercado quer comprar dela neste preço (em reais ao preço médio), aqui e lá fora. */
-export function procura(e: EstadoVida, c: Conteudo, emp: Entidade): number {
+export function procura(e: EstadoVida, c: Conteudo, emp: Entidade, espaco = espacoNoMercado(e,c,emp)): number {
   const p = PRECOS[preco(emp)];
   // Premium sem qualidade espanta cliente.
   const semQualidade = preco(emp) === 'premium' && (emp.n['qualidade'] ?? 50) < 60 ? (emp.n['qualidade'] ?? 50) / 60 : 1;
   // O que o país compra dela não passa do que ele compra do setor (o preço popular e o produto que atrai vendem mais, até aí).
-  const aqui = Math.min((emp.n['demanda'] ?? 0) * p.volume * (0.8 + 0.2 * atratividade(emp)) * semQualidade, espacoNoMercado(e, c, emp));
+  const aqui = Math.min((emp.n['demanda'] ?? 0) * p.volume * (0.8 + 0.2 * atratividade(emp)) * semQualidade, espaco);
   return aqui + exportacaoDe(e, emp);
 }
 
@@ -531,7 +532,7 @@ export type OperacaoNegocio =
   | { tipo: 'salario'; empresa?: string; nivel: Salario }
   | { tipo: 'exportar'; empresa?: string; para: Parceiro | '' }
   | { tipo: 'emprestimo'; empresa?: string; valor: number }
-  | { tipo: 'pagar'; empresa?: string }
+  | { tipo: 'pagar'; empresa?: string; valor?: number }
   | { tipo: 'lobby'; empresa?: string }
   /** Onde a empresa põe a campanha: na mídia do grupo (o id dela) ou no mercado (''). */
   | { tipo: 'anunciar'; empresa?: string; midia: string }
@@ -597,6 +598,7 @@ export function motivoParaNaoOperarNegocio(e: EstadoVida, c: Conteudo, op: Opera
       if (nivelDe(e, 'impostos') === 0) return 'os impostos já estão baixos';
       return custoDoLobby(emp) > (n['caixa'] ?? 0) ? 'o caixa não paga o lobby' : null;
     case 'pagar':
+      if (op.valor !== undefined && (!Number.isFinite(op.valor) || op.valor < 1)) return 'valor de amortização inválido';
       if ((n['divida'] ?? 0) < 1) return 'ela não deve nada';
       return (n['caixa'] ?? 0) < 1 ? 'o caixa não tem para pagar' : null;
     case 'exportar': {
@@ -680,7 +682,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       };
     }
     case 'pagar': {
-      const v = Math.min(emp.n['caixa'] ?? 0, emp.n['divida'] ?? 0);
+      const v = Math.min(emp.n['caixa'] ?? 0, emp.n['divida'] ?? 0, op.valor ?? Infinity);
       somar(e, reg, id, 'caixa', -v, 'amortizacao', 'banco');
       somar(e, reg, id, 'divida', -v, 'amortizacao');
       return { texto: `${nomeDaEmpresa} pagou ${Math.round(v).toLocaleString('pt-BR')} reais da dívida com o banco.`, resumo: `pagou a dívida de ${nomeDaEmpresa}` };
@@ -747,7 +749,7 @@ export function decidirNoNegocio(
 /** O dinheiro do bolso de quem joga entra no caixa (o aporte do conteúdo): o valor cresce e, com sócios, a parte dele também. */
 function aportarNoNegocio(e: EstadoVida, reg: Mudanca[], emp: Entidade, valor: number): void {
   const id = emp.id;
-  const antes = emp.n['valor'] ?? 0;
+  const antes = Math.max(0,emp.n.valor ?? 0) + valorDasParticipacoes(e,emp);
   const parte = emp.n['participacao'] ?? 1;
   movimentar(e, reg, { dinheiro: -valor, contraparte: id }, 'eu', 'aporte');
   somar(e, reg, id, 'caixa', valor, 'aporte', 'eu');

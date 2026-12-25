@@ -9,6 +9,7 @@ import { sisicAtivo } from '../motor/mandato-sisic.ts';
 import { CRIVO, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA, sobADupla } from '../motor/valor.ts';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
+import { percentual } from '../motor/controle.ts';
 import { donaDe, empresaDoRegistro, empresasDe, parteEfetiva, refDaEmpresa } from '../motor/campos.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import { concorrentesNoSetor, partesDoMercado } from '../motor/concorrentes.ts';
@@ -153,7 +154,7 @@ function MoverCaixa({ vida, conteudo, aoOperar, de }: Base & { de: Entidade }) {
 /** Quem é dona da empresa, em palavras: você, outra empresa do grupo (com a parte), uma pessoa ou o mercado. */
 function donaEmPalavras(vida: EstadoVida, emp: Entidade): string {
   const d = donaDe(emp);
-  const parte = pct(emp.n['participacao'] ?? 1, 0);
+  const parte = percentual(emp.n.participacao ?? 1);
   if (d === 'eu') return `${parte} seus`;
   if (d[0] === '#') {
     const mae = empresaDoRegistro(vida, d);
@@ -198,7 +199,7 @@ export function EstruturaDoGrupo({ vida, conteudo, aoOperar }: Base) {
                 <b>{emp.nome}</b>
                 <small>
                   {emp.q['holding'] ? 'holding · ' : `${capitalizar(conteudo.setores.get(emp.t['setor'] ?? '')?.nome ?? '')}${paisDaEmpresa(emp) ? ` ${defDoPais(conteudo, paisDaEmpresa(emp))?.genero === 'f' ? 'na' : 'no'} ${nomeDoPais(conteudo, paisDaEmpresa(emp)!)}` : ''} · `}
-                  {donaEmPalavras(vida, emp)} · sua parte {pct(parteEfetiva(vida, emp), 0)}
+                  {donaEmPalavras(vida, emp)} · sua parte {percentual(parteEfetiva(vida,emp))}
                 </small>
               </li>
             ))}

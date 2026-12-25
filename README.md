@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Efeito%20em%20cadeia-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-De%20volta%20ao%20controle-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1024-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -15,7 +15,16 @@
 
 ---
 
-## 🆕 Efeito em cadeia · 20/12/2026
+## 🆕 De volta ao controle · 21/12/2026
+
+**Dinheiro → Empresas → Participação e controle.** Se uma fusão deixar você com 49%, o SISIC procura primeiro a empresa que diluiu o grupo. Com a gestão delegada, tenta recuperar a maioria no fechamento. A tela mostra quem paga, quanto custa, o que falta e o efeito sobre as outras empresas. Você pode negociar na hora, pausar ou escolher a meta de 51%, 75% ou 100% por empresa.
+
+- Abra uma subsidiária e confira a cadeia. Se você detém 49% da holding e ela detém 64% da operação, sua parte econômica é 31,36%. Comprar na holding muda as duas porcentagens.
+- Em **Fusão com as maiores do país**, compare a troca de ações com a oferta de ações e dinheiro antes de confirmar. O novo negócio tem estrutura, funcionários e despesas.
+- A tesouraria pode reunir excedentes, antecipar capital de giro e amortizar dívida. O conselho respeita a reserva e pode recusar preço alto. Seu dinheiro pessoal exige uma ordem sua.
+- [Veja as telas, os resultados lado a lado e as limitações](docs/controle-e-resiliencia.md).
+
+## Efeito em cadeia · 20/12/2026
 
 **Uma padaria perde energia na terça-feira. Anos depois, quem vai manter as baterias de um observatório?**
 

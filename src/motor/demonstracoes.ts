@@ -250,6 +250,7 @@ export function analiseDoCade(e: EstadoVida, c: Conteudo, setor: string, alvo: s
 }
 
 const rubricas: Record<string, string> = {
+  recompra: 'Recompra de ações', negociacao: 'Participação negociada', resgate_grupo: 'Excedente das controladas',
   passagens: 'Passagens da linha noturna', fretamento: 'Transporte e manutenção',
   carteira: 'Rendimento da tesouraria', servico_publico: 'Contratos públicos', integracao: 'Integração de aquisições', luz: 'Instalação de energia', fatura: 'Recebimento de venda anterior', missao: 'Missão orbital',
   produto_v: 'Produtos da oficina', oferta_v: 'Produção e distribuição', implantacao: 'Implantação de serviços', laboratorio: 'Protótipos', licencas: 'Licenças', atendimento: 'Atendimento', assinatura: 'Serviços ao dono',
@@ -265,14 +266,17 @@ const rubricas: Record<string, string> = {
 // fora da entrada "ano". Excluir as duas pontas de pagamentos internos.
 export function fluxoDoGrupo(e: EstadoVida) {
   const ano = entradaDoAno(e);
+  const exercicio=ano?.ano ?? e.ano;
   const ids = new Set(doGrupo(e).map(x => x.id));
   const linhas = new Map<string, number>();
   let pago = 0, financeiro = 0;
   const origem = new Map<string, { nome:string; valor:number; motivo:string }[]>();
   for (const h of e.historico) {
-    if (!ano || h.ano !== ano.ano || (h !== ano && !/^(rua:|assembleia:|oficina:|oferta:|linha:|missao:|horizonte:produzir)/.test(h.ref ?? '') && !h.ref?.startsWith('descoberta:') && !h.ref?.startsWith('laboratorio:') && !['rede:servico', 'sisic:ano', 'conselho:decidiu', 'valor:decidiu'].includes(h.ref ?? ''))) continue;
+    // Incluir as ordens feitas pelo jogador também no primeiro exercício.
+    // Os lançamentos sem caixa empresarial são descartados abaixo.
+    if (h.ano!==exercicio) continue;
     for (const m of h.mudancas ?? []) {
-      if (!m.d || m.r === 'papel' || !m.c.endsWith('.caixa') || !ids.has(m.c.slice(0, -6)) || ids.has(m.p ?? '')) continue;
+      if (!m.d || m.r === 'papel' || (m.r==='negocio' && m.p==='reavaliacao') || !m.c.endsWith('.caixa') || !ids.has(m.c.slice(0, -6)) || ids.has(m.p ?? '')) continue;
       if (m.r === 'pro_labore' && m.p === 'eu') pago -= m.d;
       const titulo = rubricas[m.r ?? ''] ?? (m.d > 0 ? 'Outras entradas' : 'Outras saídas');
       const k = (m.d > 0 ? '+ ' : '− ') + titulo;
@@ -287,5 +291,5 @@ export function fluxoDoGrupo(e: EstadoVida) {
   const itens = [...linhas].sort((a, b) => b[1] - a[1]);
   const entradas = itens.reduce((s, [, v]) => s + Math.max(0, v), 0);
   const saidas = itens.reduce((s, [, v]) => s - Math.min(0, v), 0);
-  return { ano: ano?.ano, linhas: itens, pago, financeiro, origem, entradas, saidas, saldo: entradas - saidas };
+  return { ano: exercicio, linhas: itens, pago, financeiro, origem, entradas, saidas, saldo: entradas - saidas };
 }

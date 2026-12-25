@@ -7,9 +7,26 @@ import { montarConteudo, type FontesConteudo } from '../src/motor/leitura.ts';
 
 export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+// JSON.parse descarta silenciosamente as primeiras condições com a mesma chave.
+// Ler os tokens de string inteiros ignora pontuação, aspas e variáveis no texto.
+export function conferirChaves(texto:string):void {
+  const pilha:Set<string>[]=[];
+  for (const [token] of texto.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}]/g)) {
+    if (token==='{') pilha.push(new Set());
+    else if (token==='}') pilha.pop();
+    else if (token.endsWith(':')) {
+      const k=JSON.parse(token.slice(0,-1)) as string;
+      const chaves=pilha.at(-1);
+      if(chaves?.has(k)) throw new Error('chave repetida no mesmo objeto: '+k);
+      chaves?.add(k);
+    }
+  }
+}
+
 function lerJson(caminho: string): unknown {
   const texto = readFileSync(caminho, 'utf8');
   try {
+    conferirChaves(texto);
     return JSON.parse(texto);
   } catch (e) {
     throw new Error(`JSON inválido em ${caminho}: ${(e as Error).message}`);

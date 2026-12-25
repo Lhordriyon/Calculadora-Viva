@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
 import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
@@ -37,16 +37,19 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
   const chave = p ? `${vida.idade}:${p.instancia}` : '';
   const primeira = useRef(true);
   // O verbo aberto (a lista das ações dele); fecha quando o ano ou a ficha mudam.
-  const [aberto, setAberto] = useState<Verbo | null>(null);
-  useEffect(() => {
+  // A lista pertence à ficha em que foi aberta. Um efeito atrasado do ano
+  // anterior não pode fechar uma escolha que o jogador acabou de abrir.
+  const momento = `${vida.idade}:${vida.historico.length}`;
+  const [menu, setMenu] = useState<{verbo:Verbo; momento:string} | null>(null);
+  const aberto = menu?.momento===momento ? menu.verbo : null;
+  const setAberto = (verbo:Verbo|null) => setMenu(verbo ? {verbo,momento} : null);
+  useLayoutEffect(() => {
     if (primeira.current) {
       primeira.current = false;
       return;
     }
     mudouEm.current = performance.now();
   }, [chave, aberto]);
-  const momento = `${vida.idade}:${vida.historico.length}`;
-  useEffect(() => setAberto(null), [momento]);
   // O voltar do celular fecha a lista do verbo.
   useVoltar(aberto !== null, () => setAberto(null));
   // O evento é o que se lê agora: as opções nunca saem da tela, e o texto dele só rola por dentro quando a história

@@ -1,7 +1,11 @@
+import { regraDaEmpresa } from '../src/motor/empresa.ts';
+import { momentoTipico } from '../src/motor/pais.ts';
+import { lancar,novaEntrada } from '../src/motor/livro.ts';
+import type { Mudanca } from '../src/motor/tipos.ts';
 /** Bancada do SISIC. Executar no mesmo computador e com a mesma versão deste
  * arquivo em cada revisão. Os choques são intervenções do cenário. */
 import { carregarConteudo } from './disco.ts';
-import { empresasDe, patrimonioTotal } from '../src/motor/campos.ts';
+import { empresasDe, parteNasEmpresas, patrimonioTotal } from '../src/motor/campos.ts';
 import { operar } from '../src/motor/carteira.ts';
 import { conferirContas } from '../src/motor/contas.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
@@ -13,6 +17,9 @@ import { consolidada } from '../src/motor/demonstracoes.ts';
 import { escreverSave, lerSave, saveVazio } from '../src/jogo/salvar.ts';
 const c = carregarConteudo();
 const modos = ['normal','crédito caro','recessão','oferta'];
+const inicioDasSementes=Number(process.argv[3] || 1);
+const detalhar=process.argv.includes('--detalhar');
+if (!Number.isSafeInteger(inicioDasSementes) || inicioDasSementes<1) throw Error('Primeira semente inválida.');
 const amostra = Number(process.argv[2] || 10);
 if (!Number.isSafeInteger(amostra) || amostra < 1) throw Error('Indique quantas vidas por cenário.');
 function ordem(xs:number[], quantil=.5) {
@@ -27,7 +34,7 @@ const aberturas:number[] = [], gravacoes:number[] = [], consultas:number[] = [];
 let anos = 0, lancamentos = 0, maior = 0;
 for (const modo of modos) {
   const linhas = [];
-  for(let semente=1; semente<=amostra; semente++) {
+  for(let semente=inicioDasSementes; semente<inicioDasSementes+amostra; semente++) {
     const abertura = performance.now();
     let e = nascer(c,{semente,ano:2026});
     aberturas.push(performance.now()-abertura);
@@ -50,11 +57,28 @@ for (const modo of modos) {
       }
       const inicio = performance.now();
       const ponto = e.historico.length;
-      avancarAno(e,c);
+      if(process.argv.includes('--isolado')){
+        const fase=i>=5 && i<8 && modo==='recessão'?'recessao':'normal';
+        delete n.q.expansao; delete n.q.crise; delete n.q.recessao;
+        if(fase==='recessao')n.q.recessao={v:1,ano:e.ano,idade:e.idade,causa:null};
+        n.n.juros=i>=5 && i<8 && modo==='crédito caro'?39:9.2;
+        n.n.crescimento=fase==='recessao'?-1.5:2;
+        n.n.inflacao=4.5;
+        e.ano++;e.idade++;
+        const reg:Mudanca[]=[];
+        const h=novaEntrada(e,{tipo:'regra',causa:'regra',ref:'ano',texto:''});
+        regraDaEmpresa(e,c,momentoTipico(fase),reg);
+        lancar(e,h,reg);
+      }else avancarAno(e,c);
       if (e.pendente) escolher(e,c,decidir('cautelosa',e,c,robo));
       tempos.push(performance.now()-inicio);
       anos++;
       const entradas=e.historico.slice(ponto);
+      if(process.argv.includes('--anual')){
+        const g=consolidada(e);
+        console.log(JSON.stringify({modo,semente,ano:e.ano,total:patrimonioTotal(e),ativos:parteNasEmpresas(e),caixa:g.caixa,lucro:g.lucro,vendas:g.receita,
+          eventos:entradas.map(h=>h.ref),fluxos:entradas.flatMap(h=>(h.mudancas??[]).filter(m=>m.d && /\.(caixa|dinheiro|divida|participacao)$/.test(m.c)).map(m=>[m.c,m.r,m.d]))}));
+      }
       lancamentos+=entradas.length;
       const erros=[...conferirEstado(e,c),...entradas.flatMap(h=>conferirContas(e,h))];
       if(erros.length) throw Error([modo,semente,i,...erros].join(' '));
@@ -74,6 +98,7 @@ for (const modo of modos) {
       quebras:e.historico.filter(h=>h.ref==='empresa_quebrou').length, lucro:g.lucro, perda:!empresasDe(e).length, vendas:g.receita,
       tecnologias:e.entidades.pais!.t.patentes_v?.split(',').length ?? 0 });
   }
+  if(detalhar)console.log(JSON.stringify({modo,inicioDasSementes,linhas}));
   const capital = linhas.map(x=>Math.round(x.fortuna));
   console.log(modo, JSON.stringify({ vidas:linhas.length, semEmpresas:linhas.filter(x=>x.perda).length,
     vidasComQuebra:linhas.filter(x=>x.quebras>0).length, abaixoDoInicial:capital.filter(x=>x<2200000).length, noVermelho:linhas.filter(x=>x.lucro<0).length,

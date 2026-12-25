@@ -93,6 +93,7 @@ const Entrada = z.object({
   resposta: z.optional(z.enum(['sim', 'nao'])),
   causas: z.optional(z.array(z.number())),
   mudancas: z.optional(z.array(Mudanca)),
+  variacaoEmpresarial: z.optional(z.number()),
   inflacao: z.optional(z.number()),
 });
 

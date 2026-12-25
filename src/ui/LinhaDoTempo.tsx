@@ -1,5 +1,6 @@
 import { memo } from 'preact/compat';
 import { useMemo } from 'preact/hooks';
+import { parteEfetiva } from '../motor/campos.ts';
 import { NOMES_VERBO } from '../motor/acoes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
@@ -149,7 +150,7 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
   // A parte de quem joga em cada empresa (a chave muda só quando alguma parte muda).
   const partes = Object.values(vida.entidades)
     .filter((x) => x.tipo === 'empresa')
-    .map((x) => `${x.id}:${x.n['participacao'] ?? 1}`)
+    .map((x) => `${x.id}:${parteEfetiva(vida,x)}`)
     .join(',');
   const participacao = useMemo(() => Object.fromEntries(partes.split(',').filter(Boolean).map((p) => [p.split(':')[0]!, Number(p.split(':')[1])])), [partes]);
   const porId = useMemo(() => new Map(historico.map((h) => [h.id, h])), [historico]);

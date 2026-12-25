@@ -90,4 +90,4 @@ export const PRESSOES = [
 
 export const PAIS_V = ['formados_v','programa_v','exercicio_v','beneficio_v','rua_v','ano_rua_v','ano_oficina_v','ano_missao_v','origem_rua_v','prazo_v','edital_v','caio_v','bateria_v','atraso_v','pecas_v','marco_v','obra_v','dados_v','potencia_v',...[...new Set(LINHAS.map(l => l[4]))].map(k => 'cap_' + k)];
 export const PESSOA_V = ['linha_v','passageiros_v','oficina_v','porto_v','escolha_v'];
-export const TEXTOS_V = ['pauta_v','tesouraria_v','auto_v','prioridade_v','contrato_v','missao_v'];
+export const TEXTOS_V = ['pauta_v','tesouraria_v','auto_v','prioridade_v','contrato_v','missao_v','controle_v','balanco_v'];

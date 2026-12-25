@@ -32,6 +32,7 @@
  * na medida em que elas dependem dele. Delegar (conselho, carta branca, sair
  * de cena, a bolsa) é decisão do jogador, com o que ela custa e o que causa.
  */
+import { prepararGiro } from './sisic.ts';
 import { sisicAtivo } from './mandato-sisic.ts';
 import { anoDaHolding, garantirRegistro, profundidade } from './societario.ts';
 import { fecharUnidadesDe, garantirUnidades, mudarCapacidade, moverUnidade, operarUnidade, produtivasDe, unidadesDe } from './unidades.ts';
@@ -43,7 +44,7 @@ import { diluirPeloAporte, liberarParticipadas, mudarDona, refDaPessoa } from '.
 import { exteriorNaEmpresa } from './diplomacia.ts';
 import { influenciaNegocios } from './influencia.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
-import { caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
+import { valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
 import type { Ativo } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -84,7 +85,7 @@ import {
   subsidiariasPorVenda,
   volatilidadeDaEmpresa,
 } from './regras.ts';
-import { aleatorio, normal, sortear } from './rng.ts';
+import { aleatorio, normal, sortear, criarRng, misturar } from './rng.ts';
 import { anoDoNegocio, impostoDaEmpresa, empregosNaCidade, funcionariosDe, entradaQueMudou, garantirFundamentos, garraDaRival, lobbyDoAno, ocupacaoDe, ofertaDe, precoDoSetor, somarDemanda, type AnoDoNegocio } from './negocio.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { Entidade, EstadoVida, Genero, Mudanca } from './tipos.ts';
@@ -203,6 +204,7 @@ interface Fundacao {
   dona?: string | undefined;
   /** Uma holding: pessoa jurídica sem operação própria, que vive das participações. */
   holding?: boolean | undefined;
+  madura?: boolean;
   /** O país de fora da filial (mundo-das-empresas.ts): ela vende lá, com as unidades nas cidades de lá. */
   pais?: string | undefined;
 }
@@ -238,7 +240,7 @@ export function fundar(e: EstadoVida, c: Conteudo, reg: Mudanca[], f: Fundacao, 
   // A primeira geração do produto chega com ela (I-160).
   ganhar(e, reg, id, 'lancamento', origem);
   // O capital vira negócio: uma parte compra a estrutura (a loja, a máquina), o resto fica no caixa.
-  garantirFundamentos(e, c, reg, emp, f.valor, f.de ?? 'mercado');
+  garantirFundamentos(e, c, reg, emp, f.madura ? undefined : f.valor, f.de ?? 'mercado');
   return emp;
 }
 
@@ -286,15 +288,34 @@ function crescerNegocio(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, 
 }
 
 /** Investidores compram `parte` da empresa pelo valor de agora: o dinheiro deles entra nela, e a parte de quem joga encolhe. Devolve quanto entrou. */
+export function diluirAcionistas(e:EstadoVida,reg:Mudanca[],x:Entidade,parteNova:number) {
+  definirNumero(e,reg,x.id,'participacao',(x.n.participacao ?? 1)*(1-parteNova));
+  if(x.n.participacao_socia) definirNumero(e,reg,x.id,'participacao_socia',x.n.participacao_socia*(1-parteNova));
+}
+
+// Na cena as duas operações valem o mesmo. A rival entrega ativos e
+// clientela em troca de ações. Uma emissão a dinheiro é outra operação.
+export function unirRival(e:EstadoVida,c:Conteudo,reg:Mudanca[],origem:number) {
+  const x=empresaDe(e);
+  if(!x || x.q.holding || !(x.n.valor!>0))return;
+  const valor=x.n.valor!+valorDasParticipacoes(e,x);
+  crescerNegocio(e,c,reg,x.id,valor/x.n.valor!);
+  somar(e,reg,x.id,'valor',valor,'fusao');
+  diluirAcionistas(e,reg,x,.5);
+  perder(e,reg,x.id,'fundiu');
+  ganhar(e,reg,x.id,'fundiu',origem);
+}
+
 export function rodadaDeInvestimento(e: EstadoVida, reg: Mudanca[], parte: number, id = PRINCIPAL): number {
   const emp = empresaDe(e, id);
   if (!emp) return 0;
-  const valor = emp.n['valor'] ?? 0;
+  const valor = Math.max(0,emp.n.valor ?? 0)+valorDasParticipacoes(e,emp);
+  if (!(parte>0 && parte<1 && valor>0)) return 0;
   const entrou = valor * (parte / (1 - parte));
   somar(e, reg, id, 'valor', entrou);
   // O dinheiro dos investidores entra no caixa: é dele que sai a obra que a rodada promete.
   somar(e, reg, id, 'caixa', entrou, 'rodada', 'mercado');
-  somar(e, reg, id, 'participacao', -(emp.n['participacao'] ?? 1) * parte);
+  diluirAcionistas(e,reg,emp,parte);
   return entrou;
 }
 
@@ -409,7 +430,10 @@ export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premi
   if (!emp) return 0;
   const parte = emp.n['participacao'] ?? 1;
   const vendida = parte * Math.min(1, Math.max(0, fracao));
-  const preco = Math.max(0, emp.n['valor'] ?? 0) * vendida * premio * (1 - descontoDaDependencia(e, id));
+  // Na saída integral as filhas passam aos sócios. Na parcial, a fração
+  // indireta vendida com a controladora também precisa ser paga.
+  const base = Math.max(0,emp.n.valor ?? 0) + (parte-vendida < .005 ? 0 : valorDasParticipacoes(e,emp));
+  const preco = base * vendida * premio * (1 - descontoDaDependencia(e, id));
   if (preco > 0) movimentar(e, reg, { dinheiro: preco, contraparte: 'mercado' });
   if (parte - vendida < 0.005) encerrar(e, reg, id);
   else somar(e, reg, id, 'participacao', -vendida);
@@ -585,6 +609,17 @@ export function alvoDaTracao(e: EstadoVida, c: Conteudo, emp: Entidade, carga = 
  * vem para a mesa dele (é dela que o evento fala).
  */
 export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>, fecharServicos?: () => void, fracaoInicio = 0): void {
+  // O volume de negócios não deve deslocar o sorteio de uma herança.
+  // Os efeitos reais continuam no estado, inclusive renda, emprego e PIB.
+  // A gestão manual conserva a sequência das partidas anteriores.
+  if(!sisicAtivo(e))return fecharGrupo(e,c,fase,reg,mercado,fecharServicos,fracaoInicio);
+  const anterior=e.rng;
+  e.rng=criarRng(misturar(e.semente,e.ano,73121));
+  try { fecharGrupo(e,c,fase,reg,mercado,fecharServicos,fracaoInicio); }
+  finally { e.rng=anterior; }
+}
+
+function fecharGrupo(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>, fecharServicos?: () => void, fracaoInicio = 0): void {
   reorganizarGrupo(e, reg);
   // O lobby contratado (ou a regra sob medida) pode baixar os impostos do país (negocio.ts).
   lobbyDoAno(e, c);
@@ -599,6 +634,7 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
     const capital = caixaDeTesouraria(e,x) * fracaoInicio;
     if (capital > 0) carteira.set(x,capital);
   }
+  const antecipadas=sisicAtivo(e) ? prepararGiro(e,c,empresas,fase,reg) : [];
   const carga = cargaDaMesa(e);
   const humor = humorDaBolsa(c, fase, mercado);
   let antes = 0;
@@ -608,7 +644,11 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
   const insolventes = new Set<string>();
   for (const emp of empresas) {
     const noVermelho = emp.n['capacidade'] !== undefined && (emp.n['lucro'] ?? 0) < 0;
-    const ano = anoDaEmpresa(e, c, emp, fase, reg, carga, humor);
+    const grupoRng=e.rng;
+    if(sisicAtivo(e))e.rng=criarRng(misturar(e.semente,e.ano,73122,emp.registro!));
+    let ano:ReturnType<typeof anoDaEmpresa>;
+    try { ano=anoDaEmpresa(e,c,emp,fase,reg,carga,humor); }
+    finally { e.rng=grupoRng; }
     if (noVermelho && ano.cortou > 0) insolventes.add(emp.id);
     antes += ano.empregosAntes;
     depois += ano.empregosDepois;
@@ -644,7 +684,7 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
     impostos -= liquido;
   }
   // Os conselhos com autonomia decidem o ano que vem, dentro do mandato que quem joga deu (governanca.ts).
-  anoDosConselhos(e, c, empresasDe(e), mercado);
+  anoDosConselhos(e, c, empresasDe(e), mercado, antecipadas);
   // O caixa parado perde para a inflação, como o dinheiro de quem joga (etapa 02): o que a dupla do valor deixou
   // aplicado, e que cabe no mercado, já rendeu acima dela. Sem isto, o caixa das empresas era um abrigo contra a inflação
   // que a conta de ninguém mais tinha, e a bancada achou caixa parado de cinco PIBs.
@@ -774,7 +814,10 @@ export function vendaDeSubsidiarias(e: EstadoVida, id = PRINCIPAL): { preco: num
 
 /** O que a venda de um pedaço da parte de quem joga na estreia da bolsa renderia agora. */
 export function vendaNaEstreia(e: EstadoVida, id = PRINCIPAL): number {
-  return parteNaEmpresa(e, id) * (1 + PREMIO_DA_BOLSA) * FRACAO_NA_ESTREIA * precoDeVenda(momentoDoPais(e).empresa);
+  const x=empresaDe(e,id);
+  if(!x)return 0;
+  return (parteNaEmpresa(e,id)*(1+PREMIO_DA_BOLSA) + (x.n.participacao ?? 1)*valorDasParticipacoes(e,x)) *
+    FRACAO_NA_ESTREIA * precoDeVenda(momentoDoPais(e).empresa);
 }
 
 /** Na recessão e na crise, ninguém compra ação nova. */
@@ -821,6 +864,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
   if (op.tipo === 'emitir' && fezNoAno(e, 'empresa:emitir')) return 'uma emissão por ano';
   if (op.tipo === 'recomprar') {
     if ((emp.n['participacao'] ?? 1) >= BOLSA.controle) return 'a maioria já é sua';
+    if ((emp.n.participacao_socia ?? 0) > 1-BOLSA.controle+1e-9 || custoDaRecompra(e,id)<=0) return 'a bolsa não tem o lote necessário. Negocie no SISIC';
     if (custoDaRecompra(e, id) > liquidoDe(e) + 0.5) return `precisa de ${formatarDinheiro(custoDaRecompra(e, id))}`;
   }
   if (op.tipo === 'opa') {
@@ -835,7 +879,14 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
   }
   if (op.tipo === 'venderSubsidiaria' && (emp.n['subsidiarias'] ?? 0) < 1) return 'ela não tem subsidiárias';
   if (op.tipo === 'fundir') {
-    if (op.com === id || !empresaDe(e, op.com)) return 'escolha outra empresa sua';
+    const b = empresaDe(e,op.com);
+    if (op.com === id || !b) return 'escolha outra empresa sua';
+    if (b.q.holding) return 'uma holding não pode ser absorvida por uma operação';
+    if (donaDe(b)!=='eu' && donaDe(b)!==refDaEmpresa(emp)) return 'a outra empresa pertence a uma controladora diferente';
+    if (b.t.pais !== emp.t.pais && (b.t.pais || emp.t.pais)) return 'a filial precisa permanecer no país de origem';
+    if (b.t.nucleo && emp.t.nucleo && emp.t.nucleo!==b.t.nucleo) return 'as duas linhas de serviço precisam de sedes próprias';
+    if ((b.n.participacao_socia ?? 0)>0 && b.t.socia!==emp.t.socia && (emp.n.participacao_socia ?? 0)>0) return 'negocie as participações das duas sócias no SISIC antes de fundir';
+    if ([emp.t.socia,b.t.socia].some(v=>v?.startsWith('#'))) return 'resolva a participação cruzada antes de fundir';
     if (e.agenda.some((a) => a.evento === QUEBRA)) return 'uma das empresas está no osso';
   }
   if (op.tipo === 'abrirCapital') {
@@ -981,7 +1032,7 @@ function porNaEmpresa(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, va
   if (noCaixa) somar(e, reg, id, 'caixa', valor, 'aporte', 'eu');
   else crescerNegocio(e, c, reg, id, antes > 0 ? ganho / antes : 0);
   // A parte de quem pôs cresce; a de quem não pôs (a sócia, o mercado) encolhe na mesma proporção (societario.ts).
-  if (parte < 1 || (emp.n['participacao_socia'] ?? 0) > 0) diluirPeloAporte(e, reg, emp, valor, antes, ganho);
+  if (parte < 1 || (emp.n['participacao_socia'] ?? 0) > 0) diluirPeloAporte(e, reg, emp, valor, antes+valorDasParticipacoes(e,emp), ganho);
 }
 
 const RETIRADA_TEXTO = (fracao: number): string =>
@@ -996,14 +1047,14 @@ const subsidiariasTexto = (n: number): string => (n === 1 ? 'uma subsidiária' :
 export function custoDaRecompra(e: EstadoVida, id = PRINCIPAL): number {
   const emp = empresaDe(e, id);
   if (!emp) return 0;
-  return Math.max(0, emp.n['valor'] ?? 0) * Math.max(0, BOLSA.controle - (emp.n['participacao'] ?? 1)) * (1 + BOLSA.premioRecompra);
+  return (Math.max(0,emp.n.valor ?? 0)+valorDasParticipacoes(e,emp)) * Math.max(0, BOLSA.controle - (emp.n['participacao'] ?? 1)) * (1 + BOLSA.premioRecompra);
 }
 
 /** Quem joga compra de volta, de quem tem as ações, o que falta para a maioria; o valor da empresa não muda, só o dono. Devolve o que pagou. */
 export function recomprar(e: EstadoVida, reg: Mudanca[], id = PRINCIPAL): number {
   const emp = empresaDe(e, id);
   const falta = Math.max(0, BOLSA.controle - (emp?.n['participacao'] ?? 1));
-  if (!emp || falta <= 0) return 0;
+  if (!emp || falta <= 0 || (emp.n.participacao_socia ?? 0)>1-BOLSA.controle+1e-9 || custoDaRecompra(e,id)<=0 || custoDaRecompra(e,id)>liquidoDe(e)+.5) return 0;
   const pago = tirarDeQuemJoga(e, reg, custoDaRecompra(e, id), 'mercado');
   somar(e, reg, id, 'participacao', Math.min(falta, 1 - (emp.n['participacao_socia'] ?? 0) - (emp.n['participacao'] ?? 1)));
   return pago;
@@ -1203,6 +1254,18 @@ export function operarEmpresa(e: EstadoVida, c: Conteudo, op: OperacaoEmpresa, r
  * dependência e a tração viram a média pelo valor. Em ramos diferentes, a
  * empresa vira o grupo da família.
  */
+export function previaDaFusao(e:EstadoVida,a:Entidade,b:Entidade) {
+  const va=Math.max(0,a.n.valor ?? 0)+valorDasParticipacoes(e,a);
+  const vb=Math.max(0,b.n.valor ?? 0)+valorDasParticipacoes(e,b);
+  const interna=donaDe(b)===refDaEmpresa(a);
+  // Se A já possui B, só a fração externa de B é paga com ações de A.
+  const total=va+vb*(interna ? 1-(b.n.participacao ?? 1) : 1);
+  const dono=va*(a.n.participacao ?? 1)+(interna ? 0 : vb*(b.n.participacao ?? 1));
+  const socia=va*(a.n.participacao_socia ?? 0)+vb*(b.n.participacao_socia ?? 0);
+  return { parte:total>0 ? dono/total : a.n.participacao ?? 1, socia:total>0 ? socia/total : 0,
+    divida:(a.n.divida ?? 0)+(b.n.divida ?? 0) };
+}
+
 function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorvida: string, origem: number): { texto: string; resumo: string } {
   const a = empresaDe(e, alvo)!;
   const b = empresaDe(e, absorvida)!;
@@ -1214,14 +1277,19 @@ function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorv
   const media = (campo: string, padrao: number): number => (soma > 0 ? ((a.n[campo] ?? padrao) * va + (b.n[campo] ?? padrao) * vb) / soma : (a.n[campo] ?? padrao));
   const mesmoRamo = a.t['setor'] === b.t['setor'];
   const sinergia = (mesmoRamo ? SINERGIA_DA_FUSAO.mesmoRamo : SINERGIA_DA_FUSAO.outroRamo) + normal(e.rng, 0, SINERGIA_DA_FUSAO.desvio);
-  definirNumero(e, reg, alvo, 'participacao', media('participacao', 1));
+  const oferta=previaDaFusao(e,a,b);
+  definirNumero(e,reg,alvo,'participacao',oferta.parte);
+  if(oferta.socia>0 || a.n.participacao_socia) {
+    definirNumero(e,reg,alvo,'participacao_socia',oferta.socia);
+    definirTexto(e,reg,alvo,'socia',oferta.socia ? a.t.socia || b.t.socia || '' : '');
+  }
   definirNumero(e, reg, alvo, 'dependencia', media('dependencia', 0));
   definirNumero(e, reg, alvo, 'tracao', media('tracao', 0) + (mesmoRamo ? TRACAO_DA_FUSAO : 0));
   definirNumero(e, reg, alvo, 'valor', soma * (1 + sinergia));
   // O negócio da absorvida vem junto: o caixa (dinheiro trocando de mão dentro do grupo), a estrutura, a obra e os
   // clientes (a sinergia mexe na demanda); a qualidade e a marca viram a média pelo valor.
   // O recebível passa à sucessora. Baixar a fatura depois não repete a venda.
-  for (const k of ['receber_v','base_v']) if (b.n[k]) {
+  for (const k of ['receber_v','base_v','divida']) if (b.n[k]) {
     somar(e,reg,alvo,k,b.n[k]!,'fusao');
     definirNumero(e,reg,absorvida,k,0,'fusao');
   }

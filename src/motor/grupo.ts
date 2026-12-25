@@ -14,7 +14,7 @@
  * As regras de cada uma estão em `motivoParaNaoOperarGrupo`; o que muda o estado, em `operarGrupo`.
  */
 import { sisicAtivo } from './mandato-sisic.ts';
-import { donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
+import { valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { aEmpresa, fundar, liquidoDe, lugarLivre, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
 import { definirNumero, ganhar, perder, somar } from './livro.ts';
@@ -175,6 +175,10 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
     case 'paraAHolding': {
       const emp = e.entidades[op.empresa]!;
       const holding = e.entidades[op.holding]!;
+      // A holding remunera o aporte de ações com novas cotas. Assim os
+      // demais sócios não recebem parte da empresa transferida de graça.
+      const aporte = parteNaEmpresa(e,emp.id) + (emp.n.participacao ?? 1) * valorDasParticipacoes(e,emp);
+      if ((holding.n.participacao ?? 1)<1) diluirPeloAporte(e,reg,holding,aporte,(holding.n.valor ?? 0)+valorDasParticipacoes(e,holding));
       mudarDona(e, reg, emp, refDaEmpresa(holding), emp.n['participacao'] ?? 1);
       return {
         texto: `A sua parte ${aEmpresa(emp, 'da')} passou para ${aEmpresa(holding)}. Os dividendos ${aEmpresa(emp, 'da')} sobem para a holding agora, e ela decide o que sobe para você.`,
@@ -213,7 +217,7 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
     case 'aportarNaControlada': {
       const de = e.entidades[op.de]!;
       const para = e.entidades[op.para]!;
-      const antes = Math.max(0, para.n['valor'] ?? 0);
+      const antes = Math.max(0, para.n['valor'] ?? 0) + valorDasParticipacoes(e,para);
       const parte = para.n['participacao'] ?? 1;
       somar(e, reg, de.id, 'caixa', -op.valor, 'aporte', para.id);
       somar(e, reg, de.id, 'valor', -Math.min(op.valor, Math.max(0, de.n['valor'] ?? 0)), 'empresa');

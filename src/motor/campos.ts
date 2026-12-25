@@ -160,6 +160,7 @@ const LUGAR: Record<string, DefCampo> = {
 const PAIS: Record<string, DefCampo> = {
   ...Object.fromEntries([...PAIS_V, 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', 'era', 'margem_era', 'dados_era', 'eco_era', 'potencia_era', ...PERGUNTAS.map(x => 'via_' + x),
     ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(k => [k, { tipo: 'num', sistema: 'mundo' } satisfies DefCampo])),
+  integradas_v: { tipo:'texto', sistema:'historia' },
   patentes_v: { tipo: 'texto', sistema: 'historia' },
   medidas_v: { tipo: 'texto', sistema: 'historia' },
   mensagem_era: { tipo: 'texto', sistema: 'historia' },
@@ -450,6 +451,8 @@ const EMPRESA: Record<string, DefCampo> = {
   nucleo: { tipo: 'texto', sistema: 'carreira' },
   ...Object.fromEntries(['compra_v','ano_compra_v','esperado_v','receber_v','base_v','produto_v','idade_v','atendidos_v'].map(k => [k, { tipo: 'num', sistema: 'dinheiro' } satisfies DefCampo])),
   modelo_v: { tipo: 'texto', sistema: 'dinheiro' },
+  ano_recompra_v: { tipo: 'num', sistema: 'dinheiro' },
+  plano_v: { tipo: 'texto', sistema: 'dinheiro' },
   clientes_h: { tipo: 'num', sistema: 'dinheiro' },
   /** Recomprar a maioria cabe no bolso de quem joga? (1 ou 0; a história da oferta contra quem joga, bloco H7). */
   recompra_cabe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
@@ -971,9 +974,9 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return visaoDe(e, ent, en);
       case 'recompra_cabe': {
         const falta = Math.max(0, BOLSA.controle - (en.n['participacao'] ?? 1));
-        const custo = Math.max(0, en.n['valor'] ?? 0) * falta * (1 + BOLSA.premioRecompra);
+        const custo = (Math.max(0, en.n['valor'] ?? 0)+valorDasParticipacoes(e,en)) * falta * (1 + BOLSA.premioRecompra);
         const eu = e.entidades['eu'];
-        return falta > 0 && eu !== undefined && custo <= Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu) ? 1 : 0;
+        return falta > 0 && custo > 0 && donaDe(en)==='eu' && (en.n.participacao_socia ?? 0)<=1-BOLSA.controle && eu !== undefined && custo <= Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu) ? 1 : 0;
       }
       case 'sobra_no_setor':
         return (e.entidades[`setor_${en.t['setor'] ?? ''}`]?.n['oferta'] ?? 100) - 100;

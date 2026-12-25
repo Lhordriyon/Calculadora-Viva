@@ -3,6 +3,8 @@
  * concorrentes usando o caixa livre de cada pessoa jurídica, sem usar a conta pessoal.
  */
 
+import { contarLotes, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
+import { parteNasEmpresas } from './campos.ts';
 import { PASTAS, CADEIRAS } from './fronteiras.ts';
 import { cadeira, descobriu } from './laboratorio.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -13,9 +15,12 @@ import { controladoraEmpresa, motivoParaNaoOperarGrupo, operarGrupo, type Operac
 import { lerHistorico, preverReceita } from './previsao.ts';
 import { definirTexto, definirNumero, lancar, novaEntrada, somar } from './livro.ts';
 import { reserva } from './mandato-sisic.ts';
-import { alcanceDaCampanha, atratividade, fatorDoInsumo, forcaDaConcorrente, precoDoSetor, temMidia, custoDaObra, custoDeExportar, custoDoLancamento, economiaDo, jurosDaEmpresa, motivoParaNaoOperarNegocio, ocupacaoDe, ofertaDe, operarNegocio, PRECOS, procura, velhiceDoProduto, type OperacaoNegocio, type Preco } from './negocio.ts';
+import { controladaPor } from './societario.ts';
+import { momentoDoPais, type Momento } from './pais.ts';
+import { cicloDoPais, paisDaEmpresa } from './mundo-das-empresas.ts';
+import { fatorDaMaoDeObra, SALARIOS, type Salario, exportacaoDe, alcanceDaCampanha, atratividade, fatorDoInsumo, forcaDaConcorrente, precoDoSetor, temMidia, custoDaObra, custoDeExportar, custoDoLancamento, economiaDo, jurosDaEmpresa, motivoParaNaoOperarNegocio, ocupacaoDe, ofertaDe, operarNegocio, PRECOS, espacoNoMercado, procura, velhiceDoProduto, type OperacaoNegocio, type Preco } from './negocio.ts';
 import { estruturaDe } from './unidades.ts';
-import { ATRATIVIDADE_NO_CRESCIMENTO, CONCORRENCIA, CAPITAL_MINIMO_EMPRESA } from './regras.ts';
+import { CREDITO_DA_EMPRESA, ATRATIVIDADE_NO_CRESCIMENTO, CONCORRENCIA, CAPITAL_MINIMO_EMPRESA } from './regras.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -48,15 +53,16 @@ export function melhorPreco(e: EstadoVida, c: Conteudo, x: Entidade): Preco {
   const eco = economiaDo(c.setores.get(x.t['setor'] ?? ''));
   const margem = precoDoSetor(ofertaDe(e,x.t.setor)) * (x.q.guerra ? 1 - CONCORRENCIA.corteNaGuerra : 1);
   const insumo = (1 - eco.margem) * fatorDoInsumo(e,c,x) * estruturaDe(e,c,x).fatorDoCentro;
+  const espaco = espacoNoMercado(e,c,x);
   const ganho = (nivel: Preco) => {
     const p = PRECOS[nivel];
     const sim = { ...x, t: { ...x.t, preco: nivel } };
-    const volume = Math.min(x.n['capacidade'] ?? 0, procura(e, c, sim));
+    const volume = Math.min(x.n['capacidade'] ?? 0, procura(e, c, sim, espaco));
     return volume * (margem * p.preco * (1 - (x.n['marketing'] ?? 0) - (x.n['pd'] ?? 0)) - insumo * p.custo);
   };
   const niveis: Preco[] = ['medio', 'popular', 'premium'];
-  if ((x.n['qualidade'] ?? 50) < 55 || (x.n['marca'] ?? 50) < 45) niveis.pop();
-  return niveis.sort((a, b) => ganho(b) - ganho(a))[0]!;
+  // O prêmio só vence quando o preço cobre a perda de volume e o custo superior.
+  return niveis.map(nivel=>({nivel,valor:ganho(nivel)})).sort((a,b)=>b.valor-a.valor)[0]!.nivel;
 }
 
 // Quatro planos a preços constantes. A simulação não lança nada no livro.
@@ -152,18 +158,74 @@ export function avaliarCompra(e: EstadoVida, c: Conteudo, x: Entidade, alvo: Ent
   return { custo, fracao, retorno, integracao, motivo };
 }
 
-export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[]): void {
+// O orçamento precisa chegar antes de uma venda forçada de máquinas.
+// Usar dados de abertura e o ciclo já publicado, sem sortear o ano futuro.
+// A diretoria local estima as obrigações. A matriz só aporta numa operação
+// com contribuição positiva e toma ações pelo dinheiro que efetivamente põe.
+export function prepararGiro(e:EstadoVida,c:Conteudo,grupo:readonly Entidade[],fase:Momento,reg:Mudanca[]) {
+  const decisoes:string[]=[];
+  const pedidos=[];
+  for (const x of grupo) {
+    const n=x.n;
+    if (x.q.holding || !n.capacidade || (x.t.pais && e.entidades[x.t.pais]?.q.sancao))continue;
+    const mae=controladoraEmpresa(e,x);
+    if(!mae || !controladaPor(e,mae) || mae.t.pais || (n.sisic_perdas ?? 0)>=2)continue;
+    const setor=c.setores.get(x.t.setor ?? '');
+    const eco=economiaDo(setor);
+    const estrutura=estruturaDe(e,c,x);
+    const p=PRECOS[(x.t.preco as Preco) || 'medio'];
+    const fixo=(estrutura.capacidadePelaCidade*eco.fixo+estrutura.porteDoApoio) *
+      SALARIOS[(x.t.salario as Salario) || 'mercado'].fixo * (x.t.pais ? 1 : fatorDaMaoDeObra(e));
+    const obrigacoes=fixo+(n.divida ?? 0)*(jurosDaEmpresa(e)+CREDITO_DA_EMPRESA.amortizacao);
+    if(caixa(x)>=obrigacoes+reserva(e,x))continue;
+    const margem=precoDoSetor(ofertaDe(e,x.t.setor))*p.preco*(x.q.guerra ? 1-CONCORRENCIA.corteNaGuerra : 1)*
+      (1-(n.marketing ?? 0)-(n.pd ?? 0))-(1-eco.margem)*p.custo*fatorDoInsumo(e,c,x)*estrutura.fatorDoCentro;
+    if(margem<=0)continue;
+    const local=paisDaEmpresa(x);
+    const ciclo=(local ? cicloDoPais(e,c,local) : fase.empresa)*(setor?.ciclo ?? 1);
+    const volume=Math.min(n.capacidade,procura(e,c,x)*Math.max(.4,1+Math.min(0,ciclo)-.12));
+    const falta=Math.ceil(obrigacoes+reserva(e,x)-volume*margem-caixa(x));
+    if(falta>0)pedidos.push({x,mae,falta,risco:(obrigacoes-volume*margem-caixa(x))/Math.max(1,obrigacoes)});
+  }
+  for(const {x,mae,falta} of pedidos.sort((a,b)=>b.risco-a.risco)) {
+    const valor=Math.floor(Math.min(falta,disponivelParaCapital(e,mae)*.25));
+    const op={tipo:'aportarNaControlada' as const,de:mae.id,para:x.id,valor};
+    if(valor<1 || motivoParaNaoOperarGrupo(e,c,op))continue;
+    const antes=x.n.participacao ?? 1;
+    operarGrupo(e,c,op,reg,0);
+    decisoes.push('Antes das vendas · '+mae.nome+' adiantou '+reais(valor)+' para o giro de '+x.nome+
+      (antes<1 ? '. A participação da matriz passou de '+percentual(antes)+' para '+percentual(x.n.participacao ?? 1) : '')+'.');
+  }
+  return decisoes;
+}
+
+export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[], antecipadas:string[]=[]): void {
   const reg: Mudanca[] = [];
   const ata = novaEntrada(e, { tipo: 'dinheiro', causa: 'regra', ref: 'sisic:ano', texto: '' });
-  const falas: string[] = [];
+  const falas: string[] = [...antecipadas];
   const projetos: Projeto[] = [];
   const paises = destinos(e, c);
-  const crise = Boolean(e.entidades['pais']?.q['crise']);
+  const crise = Boolean(e.entidades.pais!.q.crise || e.entidades.pais!.q.recessao);
+  const comprometidas = deliberarControle(e,reg,grupo,falas);
+  const prioridade = !!metaDoGrupo(e) && grupo.some(x => (x.n.participacao ?? 1) <= .5);
+  const capital = (x:Entidade) => comprometidas.has(x.id) || !controladaPor(e,x) || (prioridade && caminhoDoDono(e,x).fraca)
+    ? 0 : disponivelParaCapital(e,x);
+  const lotes = contarLotes(reg);
+  if(lotes || prioridade) {
+    const ultima=e.historico.findLast(h=>h.ref==='horizonte:controle' || h.ref==='horizonte:uniao' ||
+      h.ref==='empresa:fundir' || h.ref==='fusao_de_iguais' ||
+      h.mudancas?.some(m=>m.c.endsWith('.participacao') && (m.d ?? 0)<0));
+    if(ultima) ata.causas=[ultima.id];
+  }
+  const nacional = momentoDoPais(e);
   const creditoCaro = jurosDaEmpresa(e) >= .25;
-  if (creditoCaro) falas.push('Crédito caro. Finanças priorizou quitar dívidas e manter a operação. Projetos devem se pagar com caixa próprio e superar os juros.');
+  if (creditoCaro) falas.push('Crédito caro. Finanças priorizou quitar dívidas e manter a operação. Projetos devem se pagar com caixa próprio e superar o retorno mínimo.');
   const perfil = e.entidades.eu!.t.prioridade_v;
   const premio = perfil === 'caixa' ? 0.065 : perfil === 'crescer' && !crise ? -0.02 : 0;
-  const piso = Math.max(0.075, jurosDaEmpresa(e) + (crise ? 0.06 : 0.02) + premio);
+  // Sem empréstimo novo, a alternativa é aplicar o capital próprio.
+  // O spread do banco só incide em quem ainda precisa de crédito.
+  const custoCapital = grupo.some(x => (x.n.divida ?? 0)>0) ? jurosDaEmpresa(e) : Math.max(.05,jurosDaEmpresa(e)-CREDITO_DA_EMPRESA.spread/100)*.8;
+  const piso = Math.max(0.075, custoCapital + (crise ? 0.06 : 0.02) + premio);
   if (perfil) falas.push('Patrimônio · retorno mínimo de ' + pct(piso) + ' ao ano. ' + (crise ? 'A crise reforçou a reserva.' : 'Inclui o custo do crédito e a prioridade do dono.'));
   const investir = (op: OperacaoGrupo): string | null => motivoParaNaoOperarGrupo(e, c, op) === null ? operarGrupo(e, c, op, reg, ata.id).resumo : null;
   const operacao = (x: Entidade, op: OperacaoNegocio): string | null =>
@@ -192,18 +254,27 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     definirNumero(e, reg, id, 'sisic_receita', vendas);
     reservaTotal += reserva(e, x);
     if (x.q['holding'] || !n['capacidade']) continue;
+    if(!controladaPor(e,x)) {
+      falas.push(x.nome+' · gestão local mantida até recuperar os votos.');
+      continue;
+    }
 
     const bloqueada = Boolean(x.t['pais'] && e.entidades[x.t['pais']]?.q['sancao']);
     const ceo = ceoDe(e, c, x)?.nome ?? x.nome;
     const mae = controladoraEmpresa(e, x);
     const falta = reserva(e, x) - caixa(x);
-    if (mae && !bloqueada && falta >= 1 && perdas < 2 && (n['participacao'] ?? 1) === 1) {
-      const valor = Math.floor(Math.min(falta, livre(e, mae) * 0.25));
+    if (mae && controladaPor(e,mae) && !bloqueada && falta >= 1 && perdas < 2 && (n['participacao'] ?? 1) === 1) {
+      const valor = Math.floor(Math.min(falta, disponivelParaCapital(e, mae) * 0.25));
       const ok = valor >= 1 && investir({ tipo: 'transferirCaixa', de: mae.id, para: id, valor });
       falas.push(ceo + ' pediu ' + reais(falta) + ' para o giro. Finanças ' + (ok ? 'liberou ' + reais(valor) : 'preservou a reserva da controladora') + '.');
     }
     const fila = ocupacaoDe(e, c, x);
     const margem = lucro / Math.max(1, vendas);
+    const pais = paisDaEmpresa(x);
+    const ciclo = (pais ? cicloDoPais(e,c,pais) : nacional.empresa) * (c.setores.get(x.t.setor ?? '')?.ciclo ?? 1);
+    const desvio = Number(x.t.plano_v);
+    const erro = desvio > 0 ? Math.max(-.3,Math.min(.3,vendas/desvio-1)) : 0;
+    const tendencia = Math.max(-.4,Math.min(.35,(n.tracao ?? 0)/100 + ciclo + (atratividade(x)-forcaDaConcorrente(x))*ATRATIVIDADE_NO_CRESCIMENTO + erro * .25));
     const aperto = lucro < 0 || caixa(x) < reserva(e, x);
     const qualidade = n['qualidade'] ?? 50;
     const marca = n['marca'] ?? 50;
@@ -212,44 +283,76 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     const semEscala = custoDoLancamento(x) > caixa(x);
     const podeTestar = !aperto && !crise && livre(e, x) > vendas * (semEscala ? 0.04 : 0.06);
     const plano = podeTestar && margem > .08 && marca >= 50 && qualidade >= 60 && !piorou ? planejarVerbas(e,c,x) : null;
-    const marketing = plano?.marketing ?? (aperto ? 0 : podeTestar && (marca < 50 || (piorou && fila < 1) || (semEscala && fila < 1.1 && marca < 72)) ? 0.08 : 0.03);
-    const pd = plano?.pd ?? (aperto ? (perdas < 2 ? 0.03 : 0) : (podeTestar || margem > 0.11) && (qualidade < 70 || piorou) ? 0.08 : 0.03);
+    const marketing = !aperto && marca<66 && margem>.11 && fila<1.2 ? .08 : plano?.marketing ?? (aperto ? (marca < 52 || fila < 1 ? .03 : 0) : podeTestar && (marca < 50 || (piorou && fila < 1) || (semEscala && fila < 1.1 && marca < 72)) ? 0.08 : 0.03);
+    const pd = !aperto && qualidade<76 && margem>.11 ? .08 : plano?.pd ?? (aperto ? (qualidade < 75 ? .03 : 0) : (podeTestar || margem > 0.11) && (qualidade < 70 || piorou) ? 0.08 : 0.03);
     operacao(x, { tipo: 'verbas', empresa: id, marketing, pd });
     operacao(x, { tipo: 'salario', empresa: id, nivel: perdas >= 2 ? 'piso' : margem > 0.16 && qualidade < 70 ? 'acima' : 'mercado' });
     const preco = melhorPreco(e, c, x);
     operacao(x, { tipo: 'preco', empresa: id, nivel: preco });
-    const ocupacao = ocupacaoDe(e, c, x);
+    let ocupacao = ocupacaoDe(e, c, x);
     const divida = n['divida'] ?? 0;
-    if (divida >= 1 && divida <= livre(e, x)) operacao(x, { tipo: 'pagar', empresa: id });
-    if (perdas >= 2 && ocupacao < 0.7 && !n['obra']) {
-      operacao(x, { tipo: 'cortar', empresa: id, fracao: 0.15 });
-      falas.push('Munger apontou ' + perdas + ' anos de prejuízo em ' + x.nome + '. Operações vendeu 15% da capacidade ociosa.');
+    const amortizar = Math.floor(Math.min(divida,livre(e,x)-Math.max(0,-lucro)));
+    if (amortizar >= 1 && operacao(x,{tipo:'pagar',empresa:id,valor:amortizar})) {
+      falas.push('Finanças · '+x.nome+' amortizou '+reais(amortizar)+'. Juros evitados em um ano a esta taxa, '+reais(amortizar * jurosDaEmpresa(e))+'.');
     }
-    if (!x.t['pais'] && ocupacao < 0.92 && custoDeExportar(c, x) <= livre(e, x) * 0.6 && !x.t['exporta']) {
-      const destino = paises.find(p => !motivoParaNaoOperarNegocio(e, c, { tipo: 'exportar', empresa: id, para: p.id }));
-      if (destino) {
-        operacao(x, { tipo: 'exportar', empresa: id, para: destino.id });
-        falas.push('Comercial encontrou clientes para ' + x.nome + ' em ' + destino.nome + ' para ocupar a estrutura parada.');
+    const eco = economiaDo(c.setores.get(x.t.setor ?? ''));
+    const tarifa = precoDoSetor(ofertaDe(e,x.t.setor)) * (x.q.guerra ? 1 - CONCORRENCIA.corteNaGuerra : 1) * PRECOS[preco].preco;
+    const contribuicao = tarifa*(1-marketing-pd) - (1-eco.margem)*fatorDoInsumo(e,c,x)*estruturaDe(e,c,x).fatorDoCentro*PRECOS[preco].custo;
+    // A direção regional compara o volume adicional de cada destino com o
+    // custo de entrada. Uma sanção força reavaliação mesmo com rota aberta.
+    const custoDeEntrada = custoDeExportar(c,x);
+    if (!pais && contribuicao > 0 && custoDeEntrada <= capital(x)*.7 &&
+        (!x.t.exporta || e.entidades[x.t.exporta]?.q.sancao || ocupacao < .9)) {
+      const atual = exportacaoDe(e,x);
+      const destinosViaveis = paises.flatMap(p => {
+        const op = {tipo:'exportar' as const,empresa:id,para:p.id};
+        if(motivoParaNaoOperarNegocio(e,c,op)) return [];
+        const ganho = exportacaoDe(e,{...x,t:{...x.t,exporta:p.id}})-atual;
+        const atende = Math.min(ganho,Math.max(0,n.capacidade!*(1-ocupacao)) + (lucro>0 && !crise ? .22*n.capacidade! : 0));
+        return [{op,p,ganho,retorno:atende*contribuicao/Math.max(1,custoDeEntrada)}];
+      }).sort((a,b)=>b.retorno-a.retorno || b.ganho-a.ganho);
+      const destino = destinosViaveis[0];
+      if(destino && destino.retorno > Math.max(.35,piso) && operacao(x,destino.op)) {
+        ocupacao = ocupacaoDe(e,c,x);
+        falas.push('Direção regional · '+x.nome+' abriu a rota de '+destino.p.nome+' por '+reais(custoDeEntrada)+'. Pedidos estimados em '+pct(ocupacao)+' da capacidade.');
       }
     }
+    const pedidos = ocupacao * (1+tendencia);
+    const corte = Math.min(.38,1-Math.max(ocupacao,pedidos)*1.22,1-6000/n.capacidade);
+    if ((perdas >= 2 || (perdas && (crise || caixa(x)<reserva(e,x)))) && corte >= .08 && !n.obra &&
+        operacao(x,{ tipo:'cortar', empresa:id, fracao:corte })) {
+      falas.push('Operações · '+x.nome+' vendeu '+pct(corte)+' da estrutura após prejuízo de '+reais(-lucro)+'. A capacidade restante comporta os pedidos atuais.');
+    }
+    if (desvio>0 && Math.abs(erro)>.18 && x===grupo[0]) falas.push(ceo+' revisou '+x.nome+'. Vendas de '+reais(vendas)+' ante '+reais(desvio)+' projetados. A diferença ajustou a demanda prevista.');
+    const previstas = Math.round(Math.min(procura(e,c,x)*(1+tendencia),n.capacidade+(n.obra ?? 0))*tarifa);
+    definirTexto(e,reg,id,'plano_v',String(previstas));
     // Uma aquisição abaixo da meta ainda precisa de gestão de preço,
     // pessoal e caixa. Só os investimentos aguardam a revisão.
-    if (aperto || bloqueada || integrando || (creditoCaro && (n.divida ?? 0) > 0)) continue;
+    if (!capital(x) || aperto || bloqueada || integrando || (creditoCaro && (n.divida ?? 0) > 0)) continue;
     const propor = (op: Extract<OperacaoNegocio, { tipo: 'expandir' | 'lancar' }>, custo: number, retorno: number, proposta: string) => {
       if (motivoParaNaoOperarNegocio(e, c, op) === null) projetos.push({ tipo: op.tipo, x, custo, retorno, proposta, executar: () => operacao(x, op) });
     };
-    if (velhiceDoProduto(e, x) > 0 || qualidade < 55 || piorou) {
+    if (velhiceDoProduto(e, x) > 0 || qualidade < 72 || marca < 62 || (piorou && !crise)) {
       const custo = custoDoLancamento(x);
       propor({ tipo: 'lancar', empresa: id }, custo, vendas * (piorou ? 0.035 : 0.02) / Math.max(1, custo),
         'Musk propôs renovar o produto de ' + x.nome + (piorou ? ' após queda nas vendas' : ' para recuperar qualidade'));
     }
     if (quedaPrevista && ocupacao > 1.05) falas.push('Íris projetou ' + reais(previsao!.valor) + ' em vendas para ' + x.nome +
       ' pelo método de ' + previsao!.metodo + '. A diretoria adiou a obra e vai reavaliar a fila no próximo ano.');
-    if (ocupacao > 1.05 && !quedaPrevista) {
-      const fracao = [0.5, 0.25, 0.1].find(f => f <= (ocupacao - 1) * 1.4 && custoDaObra(c, x, f, e) <= livre(e, x));
+    const filaSegura = Math.min(ocupacao * 1.18,pedidos) - 1;
+    if (filaSegura > .06 && !quedaPrevista) {
+      // Uma obra maior pode destruir margem com capacidade ociosa.
+      // Comparar o ganho incremental líquido das três escalas viáveis.
+      const limite = capital(x)*(crise || creditoCaro ? .5 : 1);
+      const fracao = ([.5,.25,.1] as const).map(f=>{
+        const custo=custoDaObra(c,x,f,e);
+        const ganho=n.capacidade!*(contribuicao*Math.min(f,filaSegura)-eco.fixo*f)*.75;
+        return {f,custo,saldo:ganho-piso*custo};
+      }).filter(o=>o.f<=filaSegura*1.32 && o.custo<=limite && o.saldo>=0)
+        .sort((a,b)=>b.saldo-a.saldo)[0]?.f;
       if (fracao) {
         const custo = custoDaObra(c, x, fracao, e);
-        propor({ tipo: 'expandir', empresa: id, fracao }, custo, lucro * Math.min(fracao, ocupacao - 1) / Math.max(1, custo),
+        propor({ tipo: 'expandir', empresa: id, fracao }, custo, n.capacidade * (contribuicao * Math.min(fracao,filaSegura) - eco.fixo*fracao) * .75 / Math.max(1,custo),
           ceo + ' informou pedidos de ' + pct(ocupacao) + ' da capacidade. Bezos propôs crescer ' + pct(fracao));
       }
     }
@@ -284,14 +387,14 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
 
   // Comparar os ramos abertos a empresas no jogo. A próxima filial ocupa também
   // um ramo ainda não atendido, para aproveitar as vagas limitadas do grupo.
-  if (lugarLivre(e)) {
+  if (!crise && !prioridade && lugarLivre(e)) {
     const ramos = new Set(grupo.filter(x => !x.q['holding']).map(x => x.t['setor']));
     const fornecedores = new Set([...ramos].map(s => c.setores.get(s ?? '')?.insumo));
     const destino = paises.find(p => !grupo.some(x => x.t['pais'] === p.id));
-    const sedes = grupo.filter(x => !x.t['pais'] && (!creditoCaro || !(x.n.divida ?? 0)) && (x.q['holding'] || (x.n['lucro'] ?? 0) > 0) && livre(e, x) >= CAPITAL_MINIMO_EMPRESA * 3);
+    const sedes = grupo.filter(x => !x.t['pais'] && (!creditoCaro || !(x.n.divida ?? 0)) && (x.q['holding'] || (x.n['lucro'] ?? 0) > 0) && capital(x) >= CAPITAL_MINIMO_EMPRESA * (creditoCaro ? 28 : 16));
     const sede = sedes.sort((a, b) => Number(!!b.q['holding']) - Number(!!a.q['holding']) || livre(e, b) - livre(e, a))[0];
     if (sede) {
-      const valor = Math.floor(livre(e, sede) * (creditoCaro ? .18 : .34));
+      const valor = Math.floor(capital(sede) * (creditoCaro ? .35 : perfil==='caixa' ? .36 : .62));
       const fora = destino && ramos.size >= 2 && !crise ? destino : undefined;
       for (const s of setoresDeEmpresa(c)) {
         if (ramos.has(s.id) && (!fora || ramos.size < setoresDeEmpresa(c).length)) continue;
@@ -311,7 +414,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   const pauta = projetos.map(p => ({ p, ...deliberar(e, p, piso) })).sort((a, b) => b.nota - a.nota);
   for (const { p, sim, total, contra } of pauta) {
     if (executados.has(p.x.id) || (comprou && p.tipo === 'comprar')) continue;
-    if (p.retorno < piso || p.custo > livre(e, p.x) * (creditoCaro ? .5 : 1)) {
+    if (p.retorno < piso || p.custo > capital(p.x) * (creditoCaro || crise ? .5 : 1)) {
       recusada ||= p.proposta + '. ' + (p.retorno < piso
         ? 'Munger recomendou esperar. Retorno estimado de ' + pct(p.retorno) + ', abaixo da meta de ' + pct(piso) + '.'
         : 'Dalio vetou o gasto de ' + reais(p.custo) + ' para manter a reserva.');
@@ -330,12 +433,18 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     }
   }
   if (recusada) falas.push(recusada);
-  if (!executados.size) falas.unshift('A direção manteve o caixa livre para o próximo ano. Nenhum projeto de expansão passou pelos critérios de custo e retorno.');
+  if (!executados.size && !lotes && !prioridade) falas.push('A direção manteve o caixa livre para o próximo ano. Nenhum projeto de expansão passou pelos critérios de custo e retorno.');
   const lider = grupo.filter(x => !x.q['holding']).sort((a, b) => (b.n['receita'] ?? 0) - (a.n['receita'] ?? 0))[0];
   if (lider) falas.push('Arnault avaliou a marca de ' + lider.nome + ' (' + Math.round(lider.n['marca'] ?? 50) + '/100). A diretoria escolheu preço ' +
     (lider.t['preco'] === 'medio' || !lider.t['preco'] ? 'de mercado' : lider.t['preco']) + ', ' + pct(lider.n['marketing'] ?? 0) + ' para divulgação e ' + pct(lider.n['pd'] ?? 0) + ' para pesquisa.');
   falas.push('Dalio recomendou reservar ' + reais(reservaTotal) + ' para operação e imprevistos.');
+  const anterior = e.entidades.eu!.t.balanco_v;
+  const patrimonio = parteNasEmpresas(e);
+  const ultimo = Number(anterior?.split('|')[1]);
+  const variacao = Number.isFinite(ultimo) ? patrimonio-ultimo : 0;
+  definirTexto(e,reg,'eu','balanco_v',[e.ano,patrimonio,variacao,lotes].join('|'));
+  if (variacao) falas.unshift('Participações do dono · '+reais(patrimonio)+' ('+(variacao > 0 ? '+' : '')+reais(variacao)+' desde o fechamento anterior).');
   ata.texto = falas.join('\n');
-  ata.resumo = 'SISIC · ' + executados.size + (executados.size === 1 ? ' decisão de investimento' : ' decisões de investimento');
+  ata.resumo = 'SISIC · ' + (lotes ? lotes+(lotes===1 ? ' lote comprado · ' : ' lotes comprados · ') : '') + executados.size + (executados.size === 1 ? ' decisão de investimento' : ' decisões de investimento');
   lancar(e, ata, reg);
 }

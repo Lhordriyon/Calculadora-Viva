@@ -8,7 +8,7 @@ import { regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
 import { abrirContas, anoDaMoeda } from './moeda.ts';
 import { AMIGOS, ATRIBUTOS, FILHOS, type Ativo } from './constantes.ts';
-import { parteQueCabe, patrimonioTotal } from './campos.ts';
+import { parteNasEmpresas, parteQueCabe, patrimonioTotal } from './campos.ts';
 import { atende } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
@@ -199,6 +199,7 @@ interface Ano {
   mercado?: Record<Ativo, number>;
   economia?: AnoEconomico;
   fracaoInicio?: number;
+  variacaoEmpresarial?: number;
   /** Quanto a inflação comeu, quando passa de LIMITE_CHIP_INFLACAO (o chip na linha do tempo). */
   inflacao?: number | undefined;
   dePersonagens: Candidato[];
@@ -234,7 +235,13 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     x.inflacao = x.economia.comida >= LIMITE_CHIP_INFLACAO ? x.economia.comida : undefined;
   },
   empresa: (x) => {
+    // O valor da participação deve ficar no ano em que foi medido.
+    // Multiplicar a alta passada pela participação de hoje reescreve a
+    // história a cada fusão e perde as ordens lançadas em atas separadas.
+    const temGrupo=x.e.entidades.empresa?.vivo !== false && !!x.e.entidades.empresa;
+    const antes=temGrupo ? parteNasEmpresas(x.e) : 0;
     regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado, () => anoDosHorizontes(x.e, x.c, x.reg), x.fracaoInicio);
+    if(temGrupo) x.variacaoEmpresarial=parteNasEmpresas(x.e)-antes;
   },
   bens: (x) => regraDosBens(x.e, x.c, x.reg),
   // Os títulos do Tesouro: o cupom do ano cai na conta e o que venceu volta (tesouro.ts).
@@ -271,7 +278,8 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   // As regras miúdas do ano (economia, idade, vínculos) ficam numa entrada invisível do livro.
   regras: (x) => {
     x.e.somaFelicidade += x.e.entidades['eu']!.n['felicidade'] ?? 0;
-    lancar(x.e, { id: x.idRegras, idade: x.e.idade, ano: x.e.ano, tipo: 'regra', causa: 'regra', ref: 'ano', texto: '' }, x.reg);
+    lancar(x.e, { id: x.idRegras, idade: x.e.idade, ano: x.e.ano, tipo: 'regra', causa: 'regra', ref: 'ano', texto: '',
+      ...(x.variacaoEmpresarial===undefined ? {} : {variacaoEmpresarial:x.variacaoEmpresarial}) }, x.reg);
   },
   morte: (x) => {
     const chance = chanceDeMorrer(x.e);

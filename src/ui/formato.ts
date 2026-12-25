@@ -170,13 +170,13 @@ export type Participacoes = number | Readonly<Record<string, number>>;
 
 /** O balanço de um ano (a entrada invisível das regras): salário guardado, rendimentos, inflação, empresas. */
 export function balancoDoAno(regra: Entrada, participacao: Participacoes): number {
-  let total = 0;
+  let total = regra.variacaoEmpresarial ?? 0;
   for (const m of regra.mudancas ?? []) {
     if (m.d === undefined) continue;
     const empresa = /^(empresa\d*)\.valor$/.exec(m.c)?.[1];
     if (m.c === 'eu.dinheiro' || ATIVOS.some((a) => m.c === `eu.${a}`)) total += m.d;
     else if (m.c === 'eu.divida') total -= m.d;
-    else if (empresa) total += m.d * (typeof participacao === 'number' ? participacao : (participacao[empresa] ?? 1));
+    else if (empresa && regra.variacaoEmpresarial===undefined) total += m.d * (typeof participacao === 'number' ? participacao : (participacao[empresa] ?? 1));
     // Os bens também: o imóvel que valorizou e a dívida do financiamento que diminuiu.
     else if (/^bem\d+\.valor$/.test(m.c)) total += m.d;
     else if (/^bem\d+\.financiado$/.test(m.c)) total -= m.d;
@@ -195,7 +195,7 @@ export function chipDoBalanco(regra: Entrada | undefined, participacao: Particip
   if (!regra || regra.idade < 18) return null;
   const v = balancoDoAno(regra, participacao);
   if (Math.abs(v) < 1000) return null;
-  return { texto: `patrimônio no ano ${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 };
+  return { texto: `patrimônio ${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 };
 }
 
 /** Os aluguéis do ano, na linha do balanço. */

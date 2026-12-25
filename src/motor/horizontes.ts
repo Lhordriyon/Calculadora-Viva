@@ -1,6 +1,8 @@
 /** As escolhas da pessoa e da empresa têm mandatos distintos. O legado
  * científico e os convênios vivem no país. As autorizações vivem em quem joga. */
 import { anoDasConexoes, aplicarV, motivoV, type OrdemV } from './conexoes.ts';
+import { ofertaNacional, fecharUniao, type Uniao } from './uniao.ts';
+import { cotar, liquidar, METAS, disponivelParaCapital, caminhoDoDono, metaDoGrupo, type Meta } from './controle.ts';
 import { empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { lugarLivre } from './empresa.ts';
@@ -21,7 +23,9 @@ export const ENCONTROS = {
   o_onibus_das_dez: {nome:'Encontrar Joana na escola', visita:'Você foi até o ponto da escola', arte:'joana'},
   o_radio_da_cozinha: {nome:'Visitar a barraca de Bia', visita:'Você foi à feira do bairro', arte:'bia'},
 } as const;
-export type EscolhaH = OrdemV
+export type EscolhaH = OrdemV | Uniao
+  | { acao: 'controle'; meta: Meta }
+  | { acao: 'lote'; empresa: string; meta: Meta }
   | { acao: 'encontro'; id: keyof typeof ENCONTROS }
   | { acao: 'legado'; id: Dilema; via: 0 | 1 }
   | { acao: 'estudar'; id: string }
@@ -59,6 +63,17 @@ function fundacao(mae: string, ramo: Ramo) {
 export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null {
   if (e.idade < 18) return 'disponível aos 18 anos';
   switch (op.acao) {
+    case 'uniao': {
+      const p=ofertaNacional(e,c,op);
+      return !p ? 'a proposta mudou. Confira a nova cotação' : p.motivo || null;
+    }
+    case 'controle':
+      return !sisicAtivo(e) ? 'delegue a gestão ao SISIC' : METAS.includes(op.meta) ? null : 'meta inválida';
+    case 'lote': {
+      const x = empresasDe(e).find(a => a.id === op.empresa);
+      if (!x || !METAS.includes(op.meta)) return 'oferta inválida';
+      return cotar(e,x,op.meta).motivo || null;
+    }
     case 'encontro': {
       const cena = c.porId.get(op.id);
       return Object.hasOwn(ENCONTROS,op.id) && cena?.escolhas && elegivel(cena,e,undefined)
@@ -122,11 +137,19 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
   }
 }
 
-export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[], origem: number) {
+export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[], origem: number, investimento: number = capital) {
   const gravar = (k: string, v: string) => definirTexto(e, reg, 'eu', k, v);
   const numero = (k: string, v: number) => definirNumero(e, reg, 'eu', k, v);
   const relato = (resumo: string, refs: string[] = []) => ({ texto: resumo + '.', resumo, causas: causas(e, refs) });
   switch (op.acao) {
+    case 'uniao': return fecharUniao(e,c,op,reg,origem);
+    case 'controle':
+      gravar('controle_v',String(op.meta));
+      return relato(op.meta ? 'O SISIC buscará '+op.meta+'% em cada elo do grupo' : 'Você suspendeu as recompras automáticas');
+    case 'lote': {
+      const feito = liquidar(e,reg,e.entidades[op.empresa]!,op.meta)!;
+      return { texto:feito.texto, resumo:'Compra de participação', causas:causas(e,['sisic:ano','empresa:fundir','fusao_de_iguais']) };
+    }
     case 'encontro':
       apresentarStorylet(e,c.porId.get(op.id)!,undefined,'diretor',[origem]);
       return relato(ENCONTROS[op.id].visita, ['linha:viagem','rua:bairro']);
@@ -158,7 +181,7 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
     case 'abrir':
     case 'especializar': {
       const id = op.acao === 'abrir' ? lugarLivre(e)! : op.empresa;
-      if (op.acao === 'abrir') operarGrupo(e, c, fundacao(op.mae, op.ramo), reg, origem);
+      if (op.acao === 'abrir') operarGrupo(e, c, { ...fundacao(op.mae, op.ramo), valor: investimento }, reg, origem);
       const interno = op.acao === 'especializar' && e.entidades[id]!.t['setor'] !== RAMOS[op.ramo].setor;
       if (interno) {
         somar(e, reg, id, 'caixa', -capital, 'implantacao', 'mercado');
@@ -166,7 +189,7 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
       }
       definirTexto(e, reg, id, 'nucleo', op.ramo);
       return relato(e.entidades[id]!.nome + ' assumiu ' + RAMOS[op.ramo].nome +
-        (op.acao === 'abrir' ? ' com ' + reais(capital) + ' de ' + e.entidades[op.mae]!.nome : interno ? ' com um departamento de ' + reais(capital) : ''), ['descoberta:' + baseRamo[op.ramo]]);
+        (op.acao === 'abrir' ? ' com ' + reais(investimento) + ' de ' + e.entidades[op.mae]!.nome : interno ? ' com um departamento de ' + reais(capital) : ''), ['descoberta:' + baseRamo[op.ramo]]);
     }
     case 'plano':
       if (op.ramo === 'vida' && !plano(e, op.ramo) && op.nivel) numero('inicio_guia', e.ano);
@@ -196,20 +219,23 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
 // Não abre planos pessoais nem vota em nome da comunidade.
 function incubar(e: EstadoVida, c: Conteudo) {
   if (eu(e).t['incubar_h'] !== 'sim' || !sisicAtivo(e) || e.idade < 18) return;
-  if (eu(e).t.auto_v && (pais(e).q.crise || (pais(e).n.juros ?? 0) - (pais(e).n.inflacao ?? 0) >= 20)) return;
-  const livres = empresasDe(e).sort((a, b) => dinheiroLivre(e, b) - dinheiroLivre(e, a));
+  if (eu(e).t.auto_v && (pais(e).q.crise || pais(e).q.recessao || (pais(e).n.juros ?? 0) - (pais(e).n.inflacao ?? 0) >= 20)) return;
+  // Uma abertura financiada no piso pode quebrar antes da segunda venda.
+  const livres = empresasDe(e).filter(x => (!eu(e).t.auto_v || (x.n.lucro ?? 0) >= 0) && !x.t.pais &&
+    (!metaDoGrupo(e) || !caminhoDoDono(e,x).fraca)).sort((a,b) => disponivelParaCapital(e,b) - disponivelParaCapital(e,a));
   for (const ramo of RAMO_IDS) {
     if (motivoDoRamo(e, ramo)) continue;
     const doRamo = livres.find(x => !x.t['nucleo'] && !x.q['holding'] && x.t['setor'] === RAMOS[ramo].setor);
     const sede = livres.find(x => !x.q['holding'] && !x.t['nucleo'] && dinheiroLivre(e, x) >= 2 * capital);
-    const mae = livres.find(x => dinheiroLivre(e, x) >= 2 * capital);
+    const mae = livres.find(x => disponivelParaCapital(e,x) >= 12 * capital);
+    const verba = mae ? Math.max(5 * capital, Math.min(100000,Math.floor(disponivelParaCapital(e,mae) * .06))) : capital;
     const existente = doRamo ?? (!lugarLivre(e) ? sede : undefined);
     const op: EscolhaH | undefined = existente ? { acao: 'especializar', ramo, empresa: existente.id }
       : mae ? { acao: 'abrir', ramo, mae: mae.id } : undefined;
     if (!op || motivoH(e, c, op)) continue;
     const reg: Mudanca[] = [];
     const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'rede:servico', texto: '' });
-    const r = operarH(e, c, op, reg, h.id);
+    const r = operarH(e, c, op, reg, h.id, verba);
     h.texto = 'SISIC · ' + r.texto;
     h.resumo = r.resumo;
     h.causas = causas(e, ['horizonte:incubar', 'descoberta:' + baseRamo[ramo]]);

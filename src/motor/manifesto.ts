@@ -596,7 +596,7 @@ export const ETAPAS_DO_ANO = [
     escreve: [
       ...[...PAIS_V, 'patentes_v', 'medidas_v', 'tecnologia', 'saude', 'educacao', 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(x => 'pais.' + x),
       ...[...PESSOA_V, ...TEXTOS_V, 'via_h', 'ano_familia', 'filhos_inicio', 'par_h', 'consulta_h', 'projeto_h', 'relatorio_h', 'diario_h', 'ano_guia', 'filhos', 'pai_mae', 'sem_filhos', 'custo', 'saude', 'felicidade', 'aparencia', 'inteligencia', ...RAMO_IDS.map(x => 'plano_' + x)].map(x => 'eu.' + x),
-      'pessoa.saude', 'pessoa.traco', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
+      'ano.variacaoEmpresarial', 'pessoa.saude', 'pessoa.traco', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
   },
   {
     id: 'bens',
@@ -756,7 +756,7 @@ export const ETAPAS_DO_ANO = [
     id: 'regras',
     nome: 'fecha as regras do ano numa entrada invisível do livro',
     // O livro acerta o valor da holding pelo caixa dela em toda entrada que mexe num dos dois (livro.ts › lancar).
-    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'eu.felicidade', 'empresa.caixa', 'empresa.valor', 'empresa.holding', 'empresa.vivo'],
+    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'ano.variacaoEmpresarial', 'eu.felicidade', 'empresa.caixa', 'empresa.valor', 'empresa.holding', 'empresa.vivo'],
     escreve: [...LADO_DE_LA, ],
   },
   {

@@ -149,6 +149,8 @@ export function grupoNoMundo(e: EstadoVida, c: Conteudo): GrupoNoMundo {
 // ---------------------------------------------------------------- os 10 mais ricos e as 10 maiores
 
 export interface NoRanking {
+  /** Identidade estável para não negociar outra companhia após uma troca de posição. */
+  chave?: string;
   nome: string;
   valor: number;
   /** De onde vem (o setor da fortuna ou o da empresa). */
@@ -236,6 +238,7 @@ export function maisRicosDoPais(e: EstadoVida, c: Conteudo): { lista: NoRanking[
   const outros: NoRanking[] = ricos.map((r, i) => {
     const g = grandes[i]!;
     const valor = pib * r.base * doAno(e, i) * Math.pow(precoDoAno(e, g.setor.id), 1.2);
+    if (incorporadas(e).includes('n'+i)) return {nome:r.nome,valor,de:'ex-acionista de '+g.nome,seu:false,setor:g.setor.id};
     return { nome: r.nome, valor, de: `${r.genero === 'f' ? 'dona' : 'dono'} de ${g.nome}`, seu: false, setor: g.setor.id };
   });
   const voce = e.entidades['eu']!;
@@ -250,20 +253,24 @@ export function maisRicosDoPais(e: EstadoVida, c: Conteudo): { lista: NoRanking[
  * do PIB, andando com o preço do setor), as concorrentes de verdade e as do grupo de quem joga no Brasil; as filiais
  * lá fora não entram.
  */
+export function incorporadas(e:EstadoVida) {
+  return e.entidades.pais!.t.integradas_v?.split(',').filter(Boolean) ?? [];
+}
 export function maioresEmpresasDoPais(e: EstadoVida, c: Conteudo): NoRanking[] {
+  const baixadas=incorporadas(e);
   const pib = pibDoPais(e, c);
   const lista: NoRanking[] = sorteioDoPais(e, c).grandes.map((g, i) => ({
-    nome: g.nome,
+    chave:'n'+i, nome: g.nome,
     valor: pib * g.base * doAno(e, 100 + i) * Math.pow(precoDoAno(e, g.setor.id), 1.5),
     de: g.setor.nome,
     seu: false,
     setor: g.setor.id,
-  }));
+  })).filter(x=>!baixadas.includes(x.chave));
   for (const x of Object.values(e.entidades)) {
     if (x.tipo !== 'empresa' || x.vivo === false || x.q['holding'] || paisDaEmpresa(x)) continue;
     const seu = !x.id.startsWith('empresaR');
     if (!seu && x.n['capacidade'] === undefined) continue;
-    lista.push({ nome: x.nome, valor: Math.max(0, x.n['valor'] ?? 0), de: c.setores.get(x.t['setor'] ?? '')?.nome ?? '', seu, ...(x.t['setor'] ? { setor: x.t['setor'] } : {}) });
+    lista.push({ chave:'r'+(x.registro ?? x.id), nome: x.nome, valor: Math.max(0, x.n['valor'] ?? 0), de: c.setores.get(x.t['setor'] ?? '')?.nome ?? '', seu, ...(x.t['setor'] ? { setor: x.t['setor'] } : {}) });
   }
   return lista.sort((a, b) => b.valor - a.valor).slice(0, 10);
 }

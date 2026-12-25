@@ -1,3 +1,4 @@
+import { contarLotes } from '../src/motor/controle.ts';
 /**
  * Uma vida do túnel e as tarefas que um trabalhador roda (scripts/tunel-trabalhador.ts): o jogador com as 20 vidas
  * seguidas, a vida de origem escolhida e a dinastia. Cada tarefa depende só da semente: o resultado é o mesmo rodando
@@ -1293,7 +1294,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
     sonhos: sonhosDoLivro(e, c),
     bolsa: {
       emissoes: e.historico.filter((h) => h.ref === 'empresa:emitir').length,
-      recompras: e.historico.filter((h) => h.ref === 'empresa:recomprar').length,
+      recompras: e.historico.reduce((n,h)=>n+contarLotes(h.mudancas,h.ref),0),
       ofertas: e.historico.filter((h) => h.ref === 'empresa:opa').length,
       passaram: e.historico.filter((h) => h.ref === 'empresa:opa' && h.texto.startsWith('A oferta hostil deu certo')).length,
       contra: e.historico.filter((h) => CONTRA.has(h.ref ?? '')).length,

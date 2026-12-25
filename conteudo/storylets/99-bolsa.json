@@ -75,6 +75,7 @@
     "id": "a_opa_do_fundo",
     "apenasAgendado": true,
     "condicoes": {
+      "marcas": ["empresa.na_bolsa"],
       "empresa.dona": "eu"
     },
     "texto": "Um fundo de fora, com nome de três letras e escritório em lugar nenhum, lançou uma oferta pelas ações da sua empresa: 30% acima da cotação. Com menos da metade das ações nas suas mãos, o controle está à venda, queira você ou não.",
@@ -132,11 +133,6 @@
           }
         }
       }
-    ],
-    "condicoes": {
-      "marcas": [
-        "empresa.na_bolsa"
-      ]
-    }
+    ]
   }
 ]

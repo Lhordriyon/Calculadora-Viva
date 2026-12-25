@@ -1,12 +1,14 @@
 import { Portal } from './Horizontes.tsx';
 import { Sisic } from './Sisic.tsx';
+import { Posicao } from './Participacoes.tsx';
+import { percentual } from '../motor/controle.ts';
 import { sisicAtivo } from '../motor/mandato-sisic.ts';
 import { ESTRATOS, lugarNoPais } from '../motor/lugar.ts';
 import { useEffect, useState } from 'preact/hooks';
 import { atratividade, forcaDaConcorrente, jurosDaEmpresa, limiteDeCredito as limiteDoBanco, custoDoLobby, fatiaDoMercado, ofertaDe, precoDoSetor, previsaoDoSetor, textoDaConcorrencia, textoDoSetor, textoDosCustos } from '../motor/negocio.ts';
 import { Folha } from './Folha.tsx';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
-import { bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
+import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
 import { ATIVOS, PADROES, PERFIS, RETIRADAS, type Ativo, type Padrao, type Perfil } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -16,7 +18,7 @@ import { naMao, propostaDeAcordo, taxaRealDe } from '../motor/dividas.ts';
 import { padraoDe } from '../motor/economia.ts';
 import { dicaDaChance } from '../motor/acoes.ts';
 import { decidir } from '../motor/decisao.ts';
-import { aEmpresa, ajusteDaVenda, alvoDaAquisicao, cargaDaMesa, chanceDaOpa, custoDaAquisicao, custoDaOpa, custoDaRecompra, liquidoDe, lugarLivre, precoDaAquisicao, PRINCIPAL, setoresDeEmpresa, vendaDaParte, vendaDeSubsidiarias, vendaNaEstreia } from '../motor/empresa.ts';
+import { previaDaFusao, aEmpresa, ajusteDaVenda, alvoDaAquisicao, cargaDaMesa, chanceDaOpa, custoDaAquisicao, custoDaOpa, custoDaRecompra, liquidoDe, lugarLivre, precoDaAquisicao, PRINCIPAL, setoresDeEmpresa, vendaDaParte, vendaDeSubsidiarias, vendaNaEstreia } from '../motor/empresa.ts';
 import { custoDaObra, custoDeExportar, NIVEIS_DE_PRECO, NIVEIS_DE_SALARIO, ocupacaoDe, procura, VERBAS, type Preco, type Salario } from '../motor/negocio.ts';
 import { PARCEIROS } from '../motor/constantes.ts';
 import { comArtigo, custoDaCompra, defDoBem, ehImovel, parcelaDe, taxaDeAluguel } from '../motor/bens.ts';
@@ -244,7 +246,7 @@ function CartaoDaEmpresa({
   const parte = n['participacao'] ?? 1;
   const subs = n['subsidiarias'] ?? 0;
   const naBolsa = Boolean(emp.q['na_bolsa']);
-  const linha = `${emp.q['holding'] ? 'Holding' : capitalizar(ramoNome)} · ${formatarDinheiro(n['valor'] ?? 0)} · ${Math.round(parteEfetiva(vida, emp) * 100)}% seu${subs > 0 ? ` · ${subsidiariasTexto(subs)}` : ''}${naBolsa ? ' · na bolsa' : ''}`;
+  const linha = `${emp.q['holding'] ? 'Holding' : capitalizar(ramoNome)} · ${formatarDinheiro(n['valor'] ?? 0)} · ${percentual(parteEfetiva(vida,emp))} ${donaDe(emp)==='eu'?'diretos':'efetivos'}${subs > 0 ? ` · ${subsidiariasTexto(subs)}` : ''}${naBolsa ? ' · na bolsa' : ''}`;
   const cabeca = (
     <button type="button" class="vaga" aria-expanded={aberta} onClick={aoAlternar}>
       <b>
@@ -276,7 +278,15 @@ function CartaoDaEmpresa({
   const motivoEmitir = naBolsa ? motivoParaNaoOperar(vida, conteudo, { tipo: 'emitir', empresa: id }) : null;
   const motivoRecompra = naBolsa && minhaParte < BOLSA.controle ? motivoParaNaoOperar(vida, conteudo, { tipo: 'recomprar', empresa: id }) : null;
   const motivoOpa = naBolsa && dono ? motivoParaNaoOperar(vida, conteudo, { tipo: 'opa', empresa: id }) : null;
-  const outras = grupo.filter((x) => x.id !== id);
+  const outras = grupo.filter((x) => x.id !== id && !x.q.holding);
+  const confirmarFusao = (x:Entidade) => {
+    const op={tipo:'fundir' as const,empresa:id,com:x.id};
+    const motivo=motivoParaNaoOperar(vida,conteudo,op);
+    if (motivo) return <p class="nota" key={x.id}>{motivo}</p>;
+    const previa=previaDaFusao(vida,emp,x);
+    return confirmar('Absorver '+aEmpresa(x)+'? Sua participação passa de '+percentual(parte)+' para '+percentual(previa.parte)+
+      '. Dívida conjunta de '+formatarDinheiro(previa.divida)+'.'+(previa.parte<=.5?' Você ficará sem maioria.':''),'Fundir','Deixar separadas',op);
+  };
   const sobrenome = vida.sobrenome.split(' ').at(-1) ?? vida.sobrenome;
   const operar = (op: Operacao) => {
     setConfirmando(null);
@@ -304,6 +314,7 @@ function CartaoDaEmpresa({
           painel?.focus({ preventScroll: true });
           painel?.scrollIntoView({ block: 'start' });
         }}>Abrir SISIC · grupo inteiro ↑</button>
+        <Posicao vida={vida} x={emp} aoOperar={aoOperar} />
         <p class="nota">
           {capitalizar(ramoNome)} · {idade === 0 ? 'aberta este ano' : `${anos(idade)} de vida`} · {pessoas === 1 ? 'só você' : `${pessoas.toLocaleString('pt-BR')} pessoas`}
         </p>
@@ -312,7 +323,7 @@ function CartaoDaEmpresa({
           <dd>{formatarDinheiro(n['valor'] ?? 0)}</dd>
           <dt>Sua parte</dt>
           <dd>
-            {Math.round(minhaParte * 100)}% · {formatarDinheiro(parteNaEmpresa(vida, id))}
+            {percentual(parteEfetiva(vida,emp))} · {formatarDinheiro(parteNaEmpresa(vida, id))}
           </dd>
           {idade > 0 && (
             <>
@@ -486,11 +497,11 @@ function CartaoDaEmpresa({
       {naBolsa && (
         <>
           <p class="nota">
-            Na bolsa, a sua parte é {Math.round(minhaParte * 100)}%: {minhaParte >= 0.5 ? 'a maioria é sua.' : 'sem a maioria, alguém pode comprar o controle.'}
+            Na bolsa, sua parte efetiva é {percentual(parteEfetiva(vida,emp))}. {parteEfetiva(vida,emp) > 0.5 ? 'a maioria é sua.' : 'sem a maioria, alguém pode comprar o controle.'}
           </p>
           <button class="botao secundario" type="button" disabled={motivoEmitir !== null || vida.pendente !== null} onClick={() => aoOperar({ tipo: 'emitir', empresa: id })}>
             Emitir ações (+{formatarDinheiro(((n['valor'] ?? 0) * BOLSA.emissao) / (1 - BOLSA.emissao))} no caixa)
-            <small>a sua parte vai a {Math.round(minhaParte * (1 - BOLSA.emissao) * 100)}%</small>
+            <small>a sua parte vai a {percentual(parteEfetiva(vida,emp) * (1-BOLSA.emissao))}</small>
           </button>
           {minhaParte < BOLSA.controle && (
             <button class="botao secundario" type="button" disabled={motivoRecompra !== null || vida.pendente !== null} onClick={() => aoOperar({ tipo: 'recomprar', empresa: id })}>
@@ -509,7 +520,7 @@ function CartaoDaEmpresa({
       {outras.length > 0 && (
         <>
           <p class="nota">
-            <b>Fundir.</b> A outra vira subsidiária desta. No mesmo ramo, a fusão corta custos e fecha o mercado; em ramos diferentes, vira o Grupo {sobrenome}, e o mercado desconta conglomerado.
+            <b>Fundir.</b> A outra empresa é absorvida com suas operações e dívidas. Em ramos diferentes, nasce o Grupo {sobrenome}. Confira a participação antes de aceitar.
           </p>
           <div class="escolhas-origem" role="group" aria-label="Fundir com">
             {outras.map((x) => (
@@ -520,11 +531,7 @@ function CartaoDaEmpresa({
           </div>
           {outras.map((x) =>
             confirmando === `fundir:${x.id}`
-              ? confirmar(`Trazer ${aEmpresa(x)} para dentro ${aEmpresa(emp, 'da')}? Ela deixa de ser uma empresa à parte e vira subsidiária.`, 'Fundir', 'Deixar separadas', {
-                  tipo: 'fundir',
-                  empresa: id,
-                  com: x.id,
-                })
+              ? confirmarFusao(x)
               : null,
           )}
         </>
