@@ -2023,6 +2023,9 @@ for (const r of porEstrategia) {
   console.log(`  ${r.estrategia.padEnd(10)} idade ${num(r.idade)} · patrimônio ${formatarDinheiro(r.patrimonio)} · felicidade ${num(r.felicidade)} · storylets ${num(r.eventos)} · ações ${num(r.acoes)} · V5 ${pct(r.saturacaoV5, 0)}`);
 }
 if (mortos.length) console.log(`Mortos: ${mortos.join(', ')}`);
+// A margem da meta "zero mortos": quem apareceu até 5 vezes pode sumir na próxima mudança, sem ninguém ter mexido nele.
+const porUmFio = c.storylets.map((x) => [x.id, ocorrencias.get(x.id) ?? 0] as const).filter(([, n]) => n <= 5).sort((a, b) => a[1] - b[1]);
+if (porUmFio.length) console.log(`Por um fio (vezes): ${porUmFio.map(([id, n]) => `${id} ${n}`).join(', ')}`);
 if (raros.length) console.log(`Raros: ${raros.join(', ')}`);
 if (inertes.length) console.log(`Qualidades inertes: ${inertes.join(', ')}`);
 process.exit(metas.every(([, ok]) => ok) ? 0 : 1);
