@@ -4,6 +4,18 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O mundo inteiro · 26/12/2026
+
+- **As frentes** (`conteudo/frentes.json`, `src/motor/frentes.ts`): um estado e um caminho só para países, pesquisa, espaço, feitos, licitações, nichos e planos das pessoas. Cada ação diz por que não dá, quem paga e o que muda no país.
+- **194 países** em 9 regiões (`nacoes.ts`), com três alçadas (local, regional, global) e limite de gasto. Regimes mudam, com efeito no risco.
+- **Pesquisa** (`ciencia.ts`): 300 linhas escritas, dez passos cada, verba, foco, patente ou aberto, falhas e gerações.
+- **Espaço e feitos** (`alem.ts`), **ministérios e licitações** (`estado.ts`), **salário e bônus do dono** (`salario.ts`), **planos das pessoas** (`ambicoes.ts`), **96 nichos** (`negocios.ts`), **próximos passos** (`proximos.ts`).
+- **Política:** blocos verde, do trabalho e dos costumes; políticas de obras, ambiente, trabalho e cultura; `60-politicas.json`.
+- **Os limites da economia:** o preço das frentes anda com o que cada pessoa produz; a renda do espaço, das patentes e das operações satura numa parte do PIB; o país constrói até 20% do PIB por ano; o caixa parado acima de 35% do PIB paga imposto; escola, ciência e obra somam com retorno decrescente no crescimento; e o dinheiro que sobra ou falta só move a produção enquanto há folga (`pais.ts › moedaNaProducao`): depois vira preço. A bancada de 100 gerações voltou a zero quebras.
+- **Bens:** carro, moto e cavalo acabam pela idade; imóvel e mídia não caem abaixo de um piso.
+- **Telas:** Expansão, Dinheiro e Brasil em abas; explicações recolhidas a partir da terceira vida (`explicar.ts`), com chave no menu; notícia dos conselhos só quando o mapa muda ou de cinco em cinco anos.
+- **Segurança:** ações do GitHub travadas por commit, atestado de origem e SHA-256 do APK, política de conteúdo no site, bibliotecas de build atualizadas, `LICENSE`, `SECURITY.md`, `CODEOWNERS` e Dependabot mensal.
+
 ## A sua partida num arquivo · 26/12/2026
 
 - **Android:** `ArquivoPlugin.java` grava o save na pasta escolhida; a área de transferência aguenta cerca de 1 MB. O jogo só diz que guardou depois que o Android gravou.

@@ -6,6 +6,17 @@ import { VitePWA } from 'vite-plugin-pwa';
 const android = process.env['ALVO'] === 'android';
 const base = android ? './' : (process.env['BASE_PATH'] ?? '/');
 
+/**
+ * O que a página publicada pode carregar: só o que é dela. Um texto estranho num save importado não vira programa, e nada
+ * sai do aparelho para outro endereço. Só no site: no app, a ponte do Capacitor entra na página por um script embutido.
+ */
+const POLITICA = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const politica = {
+  name: 'politica-de-conteudo',
+  apply: 'build' as const,
+  transformIndexHtml: (html: string) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${POLITICA}" />`),
+};
+
 export default defineConfig({
   base,
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
@@ -21,6 +32,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    !android && politica,
     !android &&
     VitePWA({
       registerType: 'autoUpdate',

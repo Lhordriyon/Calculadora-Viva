@@ -163,3 +163,9 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Todo push na `main` aprovado vira APK, depois de instalado por cima do publicado no emulador, com a vida conferida | agente (25/12; o dono pediu o APK a cada push) | é o que o jogador faz ao atualizar |
 | As decisões das diretorias de um ano viram uma linha na tela, e o livro guarda cada uma | agente (26/12) | na partida do dono, dez parágrafos de relatório por ano escondiam a vida |
 | A partir de R$ 20 milhões de patrimônio, a demissão, o casamento e a viagem dos sonhos mudam de história ou não vêm | agente (26/12) | um trilionário ouvia que a festa custava R$ 35 mil |
+| O preço das frentes (países, pesquisa, espaço, feitos) anda com o que cada pessoa produz no país, e não com o índice dos salários | agente (26/12) | o índice para em 30 vezes, e num país mil vezes mais rico um país inteiro custava troco |
+| A renda do espaço cabe em 4% do PIB, as patentes em 1,5% e as obras do ano em 20%; o caixa acima de 35% do PIB paga 30% do excesso ao Tesouro | agente (26/12) | a renda sem limite ficou maior que a economia e levou o PIB a zero em cinco de nove dinastias |
+| Acima de 0,6 ponto, cada empurrão a mais no potencial do país vale um quinto | agente (26/12) | todas as políticas boas somadas passavam de 50 vezes a renda de 2026 |
+| O dinheiro que sobra ou falta para de mover a produção quando o PIB por pessoa chega ao dobro (ou à metade) do potencial | agente (26/12) | o caixa de um grupo enorme levava o país a zero ou a cinco vezes o que ele pode produzir |
+| As explicações se recolhem a partir da terceira vida, com chave no menu; preço, risco e motivo nunca somem | agente (26/12; o dono: "para quem está retornando ensina demais") | quem volta não precisa da aula |
+| As ações do GitHub são travadas por commit, e o APK sai com atestado e SHA-256 | agente (26/12; o dono pediu todas as medidas) | uma ação trocada por outra pessoa teria acesso à publicação |

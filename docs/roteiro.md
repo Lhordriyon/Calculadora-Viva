@@ -10,8 +10,9 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 
 - [x] A história de volta: os defeitos de dezembro corrigidos sobre a versão de 21/12 (`CHANGELOG.md`)
 - [x] Teste antes, escale depois (26/12): a partida do dono na geração 12, o relatório que virou uma linha e a jogada do teste no bairro
+- [x] O mundo inteiro (26/12): as frentes (194 países, 300 linhas de pesquisa, espaço, feitos, licitações, ministérios, nichos, planos das pessoas), as telas em abas e os limites da economia (I-214 a I-229)
 - [ ] O dono joga 3 vidas da versão nova e conta o que viu de inédito na 3ª
-- [ ] A próxima fatia: I-205 e I-206 (`docs/ideias.md`), mais gente do bairro em cena e a pesquisa que muda a vida
+- [ ] A próxima fatia: I-205 e I-206 (`docs/ideias.md`), mais gente do bairro em cena, e as descobertas como cenas da vida
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20hist%C3%B3ria%20de%20volta-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1010-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20mundo%20inteiro-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1053-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,27 @@
 
 ---
 
-## 🆕 A sua partida num arquivo · 26/12/2026
+## 🆕 O mundo inteiro · 26/12/2026
+
+Quem já tinha tudo não tinha mais o que fazer. Agora tem, e o mundo responde.
+
+- **194 países, além do Brasil.** Cada um tem governo, ideologia, religião e coisas que o Estado não entrega: água, luz, escola, remédio, internet. A sua empresa leva, cobra pouco de muita gente e cresce. Governos caem, tronos mudam de humor e tomam operações.
+- **As subsidiárias crescem sozinhas.** Gerência local, conselho regional e conselho global: você liga cada nível e põe um limite de gasto, e eles entram em países, ampliam e abrem regiões sem perguntar.
+- **300 linhas de pesquisa em 12 áreas, com dez descobertas cada.** Partem da ciência de hoje. Cada passo pode falhar, e o que dá certo muda o país: a saúde, a energia, o preço das obras. Depois da décima vem uma geração nova, mais difícil: a pesquisa não acaba.
+- **Além da Terra.** Da estação em órbita à sonda para a estrela vizinha, em 14 lugares. Marte cresce e um dia pede para se governar.
+- **Brincar de deus voltou.** Doze feitos que se repetem, maiores e mais caros, e o país reage a quem pode tanto.
+- **O Estado por dentro.** Ministérios e autarquias, licitações com contrato protegido da concorrência, três blocos políticos novos e quatro políticas novas: obras, ambiente, trabalho e cultura.
+- **O seu salário é decisão sua.** Quanto a empresa paga, e se você aceita o bônus, divide com quem trabalha ou deixa no caixa.
+- **As pessoas têm planos.** Cada adulto quer alguma coisa, junta dinheiro, tenta e às vezes erra. Você pode ajudar.
+- **Mais negócios:** 96 nichos para as empresas entrarem. Imóvel se reforma ou se abre para o bairro, e o empréstimo ao Tesouro tem destino.
+- **Telas em abas**, uma pergunta por vez, com o próximo passo em cima. Quem já viveu três vidas joga sem as explicações; a chave fica no menu.
+- **Download mais seguro:** a [página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android) mostra a impressão digital do APK ([como conferir](SECURITY.md)).
+
+**Para testar:** em **Dinheiro → Empresas**, toque em **Expansão**. A aba **Agora** mostra três coisas que já dá para fazer. Empresa pequena começa pelos nichos; com uns R$ 5 milhões em caixa, abre o primeiro país.
+
+**O que ainda não veio:** a troca da chave do app, e as metas do túnel que continuam em vermelho em [`docs/metricas.md`](docs/metricas.md).
+
+## A sua partida num arquivo · 26/12/2026
 
 **O que trouxe (app Android):**
 - Exportar a partida agora grava um arquivo na pasta que você escolher. Antes o app copiava o texto, e uma dinastia longa podia não caber.

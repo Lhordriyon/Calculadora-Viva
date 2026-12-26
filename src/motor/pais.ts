@@ -249,7 +249,7 @@ export function potencialDe(e: EstadoVida, c: Conteudo): number {
     Math.min(1, 0.02 * Math.max(0, (n['violencia'] ?? 22) - 25))
   );
 }
-const PORTA_DO_CRESCIMENTO = 0.7;
+const PORTA_DO_CRESCIMENTO = 0.6;
 
 /** Quanto o governo arrecada a mais do que gasta (pontos do PIB), antes dos juros: positivo paga a dívida. A guerra custa. */
 export function primarioDe(e: EstadoVida, c: Conteudo, impulso = e.entidades['pais']?.n['impulso'] ?? 0): number {
@@ -376,6 +376,20 @@ export function tendenciaDe(e: EstadoVida): number {
   const fronteira = 100 * (fronteiraEm(e.ano) / fronteiraEm(e.ano - 1) - 1);
   const convergencia = limitar(LONGO_PRAZO.convergencia * Math.log(potencial / Math.max(1, porPessoa)), -LONGO_PRAZO.tetoDaConvergencia, LONGO_PRAZO.tetoDaConvergencia);
   return fronteira + taxaDaPopulacao(e.ano, n['saude'], n['pobreza'], n['populacao']) + convergencia;
+}
+
+/**
+ * O dinheiro que sobra (ou falta) move a produção só enquanto há gente e máquina paradas (ou de sobra). Com o país já
+ * produzindo o dobro do que pode, mais dinheiro vira só preço; com ele na metade, a falta já não derruba mais nada. Sem
+ * isto, o caixa de um grupo enorme levava o PIB a zero ou a cinco vezes o potencial.
+ */
+const FOLGA_DA_MOEDA = Math.log(2);
+function moedaNaProducao(e: EstadoVida): number {
+  const n = e.entidades['pais']!.n;
+  const moeda = n['moeda'] ?? 0;
+  if (!n['pib'] || !n['populacao'] || !n['renda_potencial']) return moeda;
+  const acima = Math.log(Math.max(1, n['pib'] / n['populacao']) / n['renda_potencial']) / FOLGA_DA_MOEDA;
+  return moeda * limitar(1 - Math.sign(moeda) * acima, 0, 1);
 }
 
 /**
@@ -784,7 +798,7 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
 
   // Crescimento: volta para o potencial, com a sorte, o empurrão e o freio do juro real alto.
   // O dinheiro que sobra na economia (moeda.ts) aquece o ano; o que falta esfria.
-  const g = limitar(pot + PERSISTENCIA_DO_CRESCIMENTO * (g0 - pot) + choque + 0.6 * impulso - 0.12 * (i0 - pi0 - JURO_REAL_NEUTRO - 0.5) + MOEDA.noCrescimento * (n['moeda'] ?? 0), -9, 12);
+  const g = limitar(pot + PERSISTENCIA_DO_CRESCIMENTO * (g0 - pot) + choque + 0.6 * impulso - 0.12 * (i0 - pi0 - JURO_REAL_NEUTRO - 0.5) + MOEDA.noCrescimento * moedaNaProducao(e), -9, 12);
   const hiato = g - pot;
   // Desemprego: volta para o natural (menor com escola boa) e cai quando a economia cresce acima do potencial.
   const natural = DESEMPREGO_NATURAL - 0.03 * (edu0 - 50);

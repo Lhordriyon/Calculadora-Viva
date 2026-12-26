@@ -1,0 +1,11 @@
+# Uma vez por mês, um pedido só com as atualizações das ações do GitHub e das bibliotecas. Nada entra sem passar no CI e sem o dono aceitar.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { acoes: { patterns: ['*'] } }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups: { bibliotecas: { patterns: ['*'] } }

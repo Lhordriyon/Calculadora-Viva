@@ -2090,3 +2090,6 @@ O dono pediu, de uma vez, conteúdo para quem já joga há séculos e clareza pa
 - **I-224 · Emprestar com destino, reformar e abrir.** O empréstimo ao Tesouro com destino e o imóvel que se reforma ou se abre ao povo.
 - **I-225 · Telas em abas.** Uma pergunta por aba, o próximo passo em cima, o detalhe num toque; explicação completa só para quem está começando.
 - **I-226 · Mais governos e mais políticas.** Blocos com outras ideias (verde, trabalho, costumes) e políticas de obras, ambiente, trabalho e cultura.
+- **I-227 · Os limites da economia.** A bancada de 100 gerações mostrou a renda do espaço maior que o país, e o PIB indo a zero. O que o mercado compra, o que o país constrói num ano e o dinheiro parado têm limite.
+- **I-228 · O que se gasta acaba.** Carro, moto e cavalo têm idade; imóvel e mídia têm piso.
+- **I-229 · Explicar só para quem chega.** A partir da terceira vida, as explicações se recolhem; o preço e o risco nunca somem.
