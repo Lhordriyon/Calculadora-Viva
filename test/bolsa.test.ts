@@ -86,7 +86,7 @@ describe('a bolsa de verdade (bloco H7)', () => {
   });
 
   it('sem a maioria na bolsa, a oferta contra quem joga chega pela agenda, com a entrada que a deixou sem maioria', () => {
-    const base = naBolsa(74);
+    const base = naBolsa(76);
     operar(base, c, { tipo: 'emitir' });
     const diluiu = ultima(base).id;
     empresaDe(base)!.n['participacao'] = 0.45;

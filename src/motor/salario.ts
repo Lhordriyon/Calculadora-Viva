@@ -79,7 +79,6 @@ export function responderAoBonus(e: EstadoVida, reg: Mudanca[], resposta: Respos
     if (empresa.n['qualidade'] !== undefined) somar(e, reg, empresa.id, 'qualidade', Math.min(4, 100 - empresa.n['qualidade']!));
     if (empresa.n['marca'] !== undefined) somar(e, reg, empresa.id, 'marca', Math.min(3, 100 - empresa.n['marca']!));
     if (comGestor) {
-      somar(e, reg, 'gestor', 'vinculo', 6);
       somar(e, reg, 'gestor', 'confianca', 5);
     }
     return { texto: `Você dividiu os ${reais(valor)} com quem trabalha na ${empresa.nome}. Teve gente que conferiu o extrato três vezes.`, resumo: 'dividiu o bônus com a equipe' };

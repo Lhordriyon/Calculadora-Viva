@@ -72,12 +72,13 @@ describe('a política de ciência', () => {
 describe('o estoque de tecnologia', () => {
   const tecnologiaCom = (nivel: number, anos: number): number => {
     const e = adulto(10);
-    e.entidades['pais']!.n['pol_pesquisa'] = nivel;
+    // A escola também puxa a tecnologia: fica no meio, para o teste medir só a ciência.
+    Object.assign(e.entidades['pais']!.n, { pol_pesquisa: nivel, pol_educacao: 1, educacao: 50 });
     for (let i = 0; i < anos; i++) {
       e.ano++;
       anoDoPais(e, c, []);
       // As eleições do caminho trocam o governo: a ciência fica onde o teste a pôs.
-      e.entidades['pais']!.n['pol_pesquisa'] = nivel;
+      Object.assign(e.entidades['pais']!.n, { pol_pesquisa: nivel, pol_educacao: 1 });
     }
     return e.entidades['pais']!.n['tecnologia']!;
   };

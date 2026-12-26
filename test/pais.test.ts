@@ -71,7 +71,7 @@ describe('o país em que se nasce', () => {
       expect(faseDe(e)).toBe(faseDoCrescimento(pais.n['crescimento']!, 'normal', CRESCIMENTO_POTENCIAL + efeitoDasPoliticas(e, c, 'potencial')));
       governos.add(def.id);
     }
-    expect(governos.size).toBe(4);
+    expect(governos.size).toBe(7);
   });
 
   it('quem nasce no regime nasce governado pelo regime', () => {

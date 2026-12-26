@@ -46,6 +46,8 @@ const TRABALHAM = ['mae', 'pai', 'irmao'] as const;
  */
 const DO_TRABALHO = ['colega', 'chefe'] as const;
 /** O que o motor escreve na rival e no gestor (bloco H6): o negócio e o setor do dono, a quebra, e a proposta do gestor com a resposta. */
+/** A marca de cada bem que acaba pela idade (bens.ts): some com o último da espécie. */
+const BENS_QUE_ACABAM = ['eu.carro', 'eu.carro_de_luxo', 'eu.moto', 'eu.helicoptero', 'eu.iate', 'eu.jatinho', 'eu.cavalo'];
 const RIVAL_E_GESTOR = ['rival.negocio', 'rival.setor', 'rival.quebrou', 'rival.magoa', 'rival.vinculo', 'rival.confianca', 'gestor.proposta', 'gestor.confianca', 'gestor.magoa'];
 /** O bicho não tem vínculo: a alegria dele já está na qualidade de ter um. */
 const PESSOAS = [...PROXIMOS, ...DA_REDE] as const;
@@ -61,6 +63,7 @@ export const ANDAMENTO_DAS_HISTORIAS = [
 ];
 
 export const ESCRITAS_DO_MOTOR: string[] = [
+  ...BENS_QUE_ACABAM,
   // as unidades operacionais (unidades.ts): a sede que a empresa ganha, a obra que fica pronta e a capacidade que muda
   ...['empresa', 'forma', 'cidade', 'capacidade', 'obra', 'porte', 'sede'].map((x) => `unidade.${x}`),
   // as concorrentes de verdade (concorrentes.ts): empresas do motor fora do grupo, como os contratos e as unidades; o
@@ -620,8 +623,8 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'bens',
     nome: 'os bens: valor, manutenção, aluguel e o financiamento',
-    le: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'ctr.*', 'eu.renda', 'eu.custo', 'eu.nome_sujo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia', 'pais.desemprego', 'pais.crescimento', ...RETORNOS],
-    escreve: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'ctr.*', 'eu.custo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia'],
+    le: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'ctr.*', 'eu.renda', 'eu.custo', 'eu.nome_sujo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia', 'pais.desemprego', 'pais.crescimento', ...BENS_QUE_ACABAM, ...RETORNOS],
+    escreve: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'ctr.*', 'eu.custo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia', ...BENS_QUE_ACABAM],
   },
   {
     id: 'tesouro',
