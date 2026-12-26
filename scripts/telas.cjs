@@ -1149,6 +1149,49 @@ async function tarefaEmpresas(browser, c) {
   }
 }
 
+/** As folhas em abas (Expansão, País e Bens): cada aba com os dois primeiros itens e todo detalhe aberto; nada sai da largura nem fica pequeno. */
+async function tarefaAbas(browser, c) {
+  const { ctx, page, erros } = await abrir(browser, c);
+  try {
+    if (c.folha === 'pais') await page.locator('.selo-pais').first().click();
+    else {
+      if (!(await abrirFolha(page, 'dinheiro'))) return { tipo: 'abas', ...c, rotulo: rotulo(c), erros, abas: 0, fora: [], pequenos: [] };
+      if (c.folha === 'expansao') {
+        await page.locator('.financas-nav button', { hasText: 'Empresas' }).click();
+        await page.locator('.expansao-portal').click();
+      }
+    }
+    await espera(250);
+    const abas = page.locator('.financas-nav button');
+    const total = await abas.count();
+    const fora = [];
+    const pequenos = [];
+    for (let i = 0; i < total; i++) {
+      await abas.nth(i).click();
+      for (const seletor of ['.folha .vaga', '.folha .regiao .vaga']) {
+        const v = page.locator(seletor);
+        if ((await v.count()) && i > (c.folha === 'expansao' ? 0 : -1)) await v.first().click();
+      }
+      await espera(60);
+      const m = await page.evaluate(() => {
+        const raiz = [...document.querySelectorAll('[role=dialog]')].at(-1);
+        for (const d of raiz.querySelectorAll('details')) d.open = true;
+        const nome = (e) => (e.textContent || e.className || e.tagName).replace(/\s+/g, ' ').trim().slice(0, 40);
+        const visiveis = [...raiz.querySelectorAll('*')].filter((e) => e.getClientRects().length);
+        return {
+          fora: visiveis.filter((e) => e.getBoundingClientRect().right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && e.clientWidth > 0 && getComputedStyle(e).overflowX === 'visible').map(nome),
+          pequenos: visiveis.filter((e) => e.matches('button, summary') && e.getBoundingClientRect().height < 43.5).map(nome),
+        };
+      });
+      fora.push(...m.fora);
+      pequenos.push(...m.pequenos);
+    }
+    return { tipo: 'abas', ...c, rotulo: `${c.folha} ${rotulo(c)}`, erros, abas: total, fora, pequenos };
+  } finally {
+    await ctx.close();
+  }
+}
+
 /**
  * As falhas tratadas (missão Ascensão AAA, I-150): o save que o esquema aceita e o desenho não aguenta, o motor que
  * lança um erro num toque e o armazenamento que recusa gravar. Em nenhuma o jogo fica mudo ou em branco.
@@ -1413,6 +1456,7 @@ function planejar() {
   if (ativos.has('folhas')) {
     for (const save of ['real', 's75']) for (const k of [1.15, 1.45]) tarefa(2, `folhas ${save} k${k}`, (b) => tarefaFolhas(b, { save, w: 360, h: 780, k, tema: 'dark' }));
     for (const save of ['grupo', 'pesquisa']) for (const tema of ['dark', 'light']) for (const k of [1, 1.15, 1.45]) tarefa(1, `empresas ${save} k${k} ${tema}`, (b) => tarefaEmpresas(b, { save, w: 360, h: 780, k, tema }));
+    for (const folha of ['expansao', 'pais', 'bens']) for (const tema of ['dark', 'light']) for (const k of [1, 1.15, 1.45]) tarefa(1, `abas ${folha} k${k} ${tema}`, (b) => tarefaAbas(b, { save: 'grupo', folha, w: 360, h: 780, k, tema }));
     tarefa(1, 'voltar do sistema', (b) => tarefaVoltar(b, { save: 'real', w: 360, h: 780, k: 1, tema: 'dark' }));
   }
   if (ativos.has('falhas')) tarefa(3, 'falhas tratadas', (b) => tarefaFalhas(b));
@@ -1670,6 +1714,10 @@ function avaliar(res) {
     criterio(9, 'Conselho e Laboratório abrem', emp, (x) => Number(!x.semBotao && (x.save === 'pesquisa' ? x.titulo === 'Laboratório da cidade' : x.titulo === 'Dinheiro')), '≥', 1);
     criterio(9, 'Conselho e Laboratório: elementos fora da largura (tudo aberto; dois temas; 1,0, 1,15 e 1,45)', emp, (x) => x.fora?.length ?? null, '≤', 0, { porque: (x) => x.fora.slice(0, 4).join(', ') });
     criterio(9, 'Conselho e Laboratório: botões com menos de 44 px', emp, (x) => x.pequenos?.length ?? null, '≤', 0, { porque: (x) => x.pequenos.slice(0, 4).join(', ') });
+    const abas = de('abas');
+    criterio(9, 'Expansão, País e Dinheiro: abas que abrem', abas, (x) => x.abas, '≥', 4);
+    criterio(9, 'Expansão, País e Dinheiro: elementos fora da largura, em toda aba (dois temas; 1,0, 1,15 e 1,45)', abas, (x) => x.fora.length, '≤', 0, { porque: (x) => x.fora.slice(0, 4).join(', ') });
+    criterio(9, 'Expansão, País e Dinheiro: botões com menos de 44 px', abas, (x) => x.pequenos.length, '≤', 0, { porque: (x) => x.pequenos.slice(0, 4).join(', ') });
     criterio(9, 'Menu: o título é "Menu"', linhas.filter((x) => x.f === 'menu' && !x.semBotao), (x) => Number(x.tituloMenu === 'Menu'), '≥', 1, { mostrar: (p) => `"${p.m.tituloMenu}"` });
   }
   if (est && ativos.has('estatico')) {

@@ -1,7 +1,7 @@
 /** As frentes (I-214 a I-224): o mundo, a pesquisa, o espaço, os feitos, o Estado, o salário, os negócios e os planos das pessoas. */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
-import { FEITOS, marteEspera, nivelNoEspaco } from '../src/motor/alem.ts';
+import { FEITOS, marteEspera, nivelNoEspaco, rendaDoEspaco } from '../src/motor/alem.ts';
 import { chanceDoPlano, faltaNoPlano, planoDe } from '../src/motor/ambicoes.ts';
 import { regraDosBens } from '../src/motor/bens.ts';
 import { empresasDe } from '../src/motor/campos.ts';
@@ -12,7 +12,7 @@ import { conferirContas } from '../src/motor/contas.ts';
 import { editaisDoAno, emContrato, MINISTERIOS } from '../src/motor/estado.ts';
 import type { EscolhaDeFrente } from '../src/motor/frente-operar.ts';
 import { anoDasFrentes } from '../src/motor/frente-operar.ts';
-import { livreDe, num, operadora, orgao } from '../src/motor/frentes.ts';
+import { impostoDoParado, livreDe, num, operadora, orgao } from '../src/motor/frentes.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import { daNacao, passoEm, retratoDoMundo } from '../src/motor/nacoes.ts';
@@ -131,7 +131,11 @@ describe('além', () => {
     const e = dono(5e15);
     expect(pode(e, { acao: 'espaco', id: 'marte' })).toContain('pesquisa do espaço');
     for (let i = 0; i < 25; i++) e.entidades['pais']!.n[`fr_pq_espaco_${i}`] = 10;
-    for (let i = 0; i < 4; i++) faz(e, { acao: 'espaco', id: 'marte' });
+    // Uma ampliação por ano: o país só constrói até certo ponto.
+    for (let i = 0; i < 4; i++) {
+      faz(e, { acao: 'espaco', id: 'marte' });
+      if (i < 3) umAno(e);
+    }
     expect(nivelNoEspaco(e, 'marte')).toBe(4);
     expect(marteEspera(e)).toBe(true);
     umAno(e);
@@ -149,6 +153,23 @@ describe('além', () => {
       expect(custo(dois), f.id).toBeGreaterThan(custo(um) * 1.5);
       expect((um.mudancas ?? []).some((m) => /fr_obra|fr_cie|relacao|fama|influencia/.test(m.c)), f.id).toBe(true);
     }
+    inteiro(e);
+  });
+});
+
+describe('a economia aguenta as frentes', () => {
+  it('o espaço nunca rende mais de 4% do PIB, a obra do ano tem limite e o dinheiro parado paga imposto', () => {
+    const e = dono(9e12);
+    const p = e.entidades['pais']!;
+    for (const d of c.frentes.espaco) p.n[`fr_esp_${d.id}`] = 40;
+    expect(c.frentes.espaco.reduce((s, d) => s + rendaDoEspaco(e, c, d), 0)).toBeLessThanOrEqual(p.n['pib']! * 0.0401);
+    for (const d of c.frentes.espaco) p.n[`fr_esp_${d.id}`] = 0;
+    let motivo: string | null = null;
+    for (const f of FEITOS) for (let i = 0; i < 6 && !(motivo = pode(e, { acao: 'feito', id: f.id })); i++) faz(e, { acao: 'feito', id: f.id });
+    expect(motivo).toContain('o país só dá conta');
+    const antes = operadora(e)!.n['caixa']!;
+    impostoDoParado(e);
+    expect(operadora(e)!.n['caixa']!).toBeLessThan(antes);
     inteiro(e);
   });
 });

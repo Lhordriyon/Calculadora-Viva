@@ -7,9 +7,10 @@
  * O que é do mundo mora no país (`pais.fr_…` para número, `pais.ft_…` para texto) e passa a quem herda, como a sanção
  * e a dívida. O que é da pessoa mora nela.
  */
-import { empresasDe, indiceDeSalarios, refDaEmpresa, reservaOperacional } from './campos.ts';
+import { empresasDe, refDaEmpresa, reservaOperacional } from './campos.ts';
 import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
+import { PAIS_EM_2026 } from './regras.ts';
 import type { Entidade, Entrada, EstadoVida, Mudanca } from './tipos.ts';
 
 export const paisDe = (e: EstadoVida): Entidade => e.entidades['pais']!;
@@ -18,9 +19,42 @@ export const txt = (e: EstadoVida, chave: string): string => e.entidades['pais']
 export const porNum = (e: EstadoVida, reg: Mudanca[], chave: string, valor: number): void => void definirNumero(e, reg, 'pais', `fr_${chave}`, valor);
 export const porTxt = (e: EstadoVida, reg: Mudanca[], chave: string, valor: string): void => definirTexto(e, reg, 'pais', `ft_${chave}`, valor);
 
-/** Quanto a economia do mundo cresceu desde o começo do jogo (1 em 2026): os custos das frentes andam com ela. */
-export const escala = (e: EstadoVida): number => Math.max(0.5, indiceDeSalarios(e));
+/**
+ * Quanto a economia cresceu desde 2026 (1 naquele ano), pelo que cada pessoa produz de verdade: o preço de uma obra anda
+ * com a economia que vai construí-la. O índice dos salários para em 30 vezes; num país mil vezes mais rico, ele fazia um
+ * país inteiro custar troco.
+ */
+export const escala = (e: EstadoVida): number => {
+  const n = paisDe(e).n;
+  const porPessoa = (n['pib'] ?? PAIS_EM_2026.pib) / Math.max(1, n['populacao'] ?? PAIS_EM_2026.populacao);
+  return Math.max(0.5, porPessoa / (PAIS_EM_2026.pib / PAIS_EM_2026.populacao));
+};
 export const pibDaqui = (e: EstadoVida): number => Math.max(1e9, paisDe(e).n['pib'] ?? 1e13);
+
+/** O que o mercado compra de uma coisa num ano: a renda cresce quase igual no começo e nunca passa desta parte do PIB. */
+export function cabe(e: EstadoVida, valor: number, parte: number): number {
+  const teto = pibDaqui(e) * parte;
+  return teto * (1 - Math.exp(-valor / teto));
+}
+/** Quanto o país consegue construir para as frentes num ano: gente, cimento e foguete não aparecem só com dinheiro. */
+const OBRA_POR_ANO = 0.2;
+const gastoNoAno = (e: EstadoVida): number => (num(e, 'gasto_ano') === e.ano ? num(e, 'gasto') : 0);
+export const cabeConstruir = (e: EstadoVida): number => Math.max(0, pibDaqui(e) * OBRA_POR_ANO - gastoNoAno(e));
+
+/** Dinheiro parado paga imposto: o que passa desta parte do PIB no caixa de uma empresa, e quanto disso sai por ano. */
+const PARADO = { acima: 0.4, taxa: 0.25 } as const;
+export function impostoDoParado(e: EstadoVida): void {
+  const livre = pibDaqui(e) * PARADO.acima;
+  for (const x of empresasDe(e)) {
+    const passa = (x.n['caixa'] ?? 0) - livre;
+    if (passa < 1 || x.t['pais']) continue;
+    const reg: Mudanca[] = [];
+    pagar(e, reg, x, passa * PARADO.taxa, 'tesouro', 'parado');
+    const novo = e.ano - num(e, 'parado') > 10;
+    porNum(e, reg, 'parado', e.ano);
+    contar(e, 'parado', `${x.nome} guarda no caixa mais de 40% de tudo o que o Brasil produz num ano. O Congresso criou o imposto do dinheiro parado: quem usa não paga.`, 'pagou o imposto do dinheiro parado', reg, [], !novo);
+  }
+}
 
 /** O que uma empresa pode gastar sem mexer na reserva dela. */
 export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x));
@@ -40,12 +74,20 @@ export function faltaCaixa(e: EstadoVida, custo: number, formatar: (v: number) =
   const x = operadora(e);
   if (!x) return 'você precisa de uma empresa no Brasil';
   const livre = livreDe(e, x);
+  if (custo > cabeConstruir(e)) return `o país só dá conta de mais ${formatar(cabeConstruir(e))} em obras neste ano`;
   return livre + 0.5 >= custo ? null : `faltam ${formatar(custo - livre)} no caixa livre da empresa que paga`;
 }
 
 /** O caixa sai da empresa para quem recebeu (o mercado, o governo, lá fora). */
 export function pagar(e: EstadoVida, reg: Mudanca[], x: Entidade, valor: number, para: string, r = 'frente'): void {
-  if (valor >= 1) somar(e, reg, x.id, 'caixa', -Math.round(valor), r, para);
+  if (valor < 1) return;
+  // Só o que pesa na economia conta para o limite do ano: o livro não precisa de um registro por cafezinho.
+  if (para !== 'tesouro' && valor > pibDaqui(e) * 0.002) {
+    const antes = gastoNoAno(e);
+    porNum(e, reg, 'gasto', Math.round(antes + valor));
+    porNum(e, reg, 'gasto_ano', e.ano);
+  }
+  somar(e, reg, x.id, 'caixa', -Math.round(valor), r, para);
 }
 export function receber(e: EstadoVida, reg: Mudanca[], x: Entidade, valor: number, de: string, r = 'frente'): void {
   if (valor >= 1) somar(e, reg, x.id, 'caixa', Math.round(valor), r, de);
@@ -99,7 +141,7 @@ export function efeitoNoPais(e: EstadoVida, k: 'saude' | 'educacao' | 'pobreza' 
     case 'tecnologia':
       return 8 * a('computacao') + 4 * a('materiais') + 3 * a('espaco') + 6 * obrasEm(e, 'tecnologia') + 3 * orgao(e, 'ciencia');
     case 'potencial':
-      return 0.3 * a('energia') + 0.25 * a('robotica') + 0.3 * obrasEm(e, 'renda') + 0.15 * orgao(e, 'obras');
+      return 0.2 * a('energia') + 0.15 * a('robotica') + 0.15 * obrasEm(e, 'renda') + 0.1 * orgao(e, 'obras');
     case 'defesa':
       return 3 * a('materiais') + 2 * a('espaco');
   }

@@ -7,7 +7,7 @@ import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { linhasProntas } from './ciencia.ts';
 import type { AreaDaCiencia, AreaDaObra, DefEspaco } from './esquema.ts';
-import { contar, decisao, escala, faltaCaixa, num, operadora, pagar, pibDaqui, porNum, porTxt, receber, txt } from './frentes.ts';
+import { contar, decisao, escala, faltaCaixa, num, operadora, pagar, pibDaqui, porNum, porTxt, receber, txt, cabe } from './frentes.ts';
 import { somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
@@ -17,17 +17,23 @@ import type { EstadoVida, Mudanca } from './tipos.ts';
 
 export const nivelNoEspaco = (e: EstadoVida, id: string): number => num(e, `esp_${id}`);
 export const defEspaco = (c: Conteudo, id: string): DefEspaco | undefined => c.frentes.espaco.find((x) => x.id === id);
-export const custoNoEspaco = (e: EstadoVida, d: DefEspaco): number => Math.round(d.custo * 1.8 ** nivelNoEspaco(e, d.id) * escala(e));
+export const custoNoEspaco = (e: EstadoVida, d: DefEspaco): number => Math.round(d.custo * 1.5 ** nivelNoEspaco(e, d.id) * escala(e));
 /** Quanto do que foi posto volta por ano: o cinturão e a refinaria vendem; o telescópio, não. */
 const VOLTA: Record<string, number> = { orbita: 0.05, estufa: 0.03, lua: 0.05, oculto: 0, orbital: 0.07, cinturao: 0.12, marte: 0.04, fobos: 0.08, venus: 0.04, europa: 0, tita: 0.1, habitat: 0.05, netuno: 0, estrela: 0 };
 /** Quem mora em cada lugar, no primeiro nível. */
 const MORADORES: Record<string, number> = { orbita: 6, estufa: 2, lua: 40, oculto: 4, orbital: 30, cinturao: 12, marte: 120, fobos: 25, venus: 80, europa: 3, tita: 16, habitat: 10_000, netuno: 2, estrela: 0 };
 
 export const moradoresDe = (e: EstadoVida, id: string): number => Math.round((MORADORES[id] ?? 0) * (nivelNoEspaco(e, id) === 0 ? 0 : 2.2 ** (nivelNoEspaco(e, id) - 1)));
-export function rendaDoEspaco(e: EstadoVida, d: DefEspaco): number {
+/** O que os lugares do espaço vendem à Terra num ano, juntos, até 4% do PIB: o minério não vale nada sem quem compre. */
+const ESPACO_NO_PIB = 0.04;
+export function rendaDoEspaco(e: EstadoVida, c: Conteudo, d: DefEspaco): number {
+  const total = c.frentes.espaco.reduce((s, x) => s + brutoDoEspaco(e, x), 0);
+  return total > 0 ? (brutoDoEspaco(e, d) / total) * cabe(e, total, ESPACO_NO_PIB) : 0;
+}
+function brutoDoEspaco(e: EstadoVida, d: DefEspaco): number {
   const n = nivelNoEspaco(e, d.id);
   if (n === 0) return 0;
-  const posto = (d.custo * escala(e) * (1.8 ** n - 1)) / 0.8;
+  const posto = (d.custo * escala(e) * (1.5 ** n - 1)) / 0.5;
   return posto * (VOLTA[d.id] ?? 0) * (d.id === 'marte' && txt(e, 'marte') === 'livre' ? 0.5 : 1);
 }
 export function motivoEspaco(e: EstadoVida, c: Conteudo, id: string): string | null {
@@ -70,7 +76,7 @@ export function anoDoEspaco(e: EstadoVida, c: Conteudo): void {
   const reg: Mudanca[] = [];
   // A colônia que pediu autonomia e ouviu não faz greve de tempos em tempos.
   const greve = txt(e, 'marte') === 'presa' && aleatorio(e.rng) < 0.25;
-  const total = la.reduce((s, d) => s + (greve && d.id === 'marte' ? 0 : rendaDoEspaco(e, d)), 0);
+  const total = la.reduce((s, d) => s + (greve && d.id === 'marte' ? 0 : rendaDoEspaco(e, c, d)), 0);
   receber(e, reg, x, total, 'mercado', 'espaco');
   if (greve) {
     contar(e, 'marte', 'A colônia de Marte parou por um ano. Ninguém de lá explicou nada: ligaram a música alto e desligaram o rádio.', 'Marte parou contra a sua recusa', reg, decisao(e, 'frente:marte'));

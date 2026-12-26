@@ -239,16 +239,17 @@ export function proximaEleicaoGeral(ano: number): number {
 /** Crescimento para onde a economia volta: as políticas, a escola de uma geração, a tecnologia de uma década, a dívida e a violência. */
 export function potencialDe(e: EstadoVida, c: Conteudo): number {
   const n = e.entidades['pais']!.n;
+  const impulsos = efeitoDasPoliticas(e, c, 'potencial') + efeitoNoPais(e, 'potencial') + 0.015 * ((n['educacao'] ?? 50) - 50) + PESQUISA.potencial * ((n['tecnologia'] ?? 50) - 50);
+  // Escola, ciência, obra e imposto baixo empurram a mesma porta: depois de um ponto, cada empurrão a mais vale um quinto.
+  const estrutura = impulsos <= PORTA_DO_CRESCIMENTO ? impulsos : PORTA_DO_CRESCIMENTO + (impulsos - PORTA_DO_CRESCIMENTO) / 5;
   return (
     tendenciaDe(e) +
-    efeitoDasPoliticas(e, c, 'potencial') +
-    efeitoNoPais(e, 'potencial') +
-    0.015 * ((n['educacao'] ?? 50) - 50) +
-    PESQUISA.potencial * ((n['tecnologia'] ?? 50) - 50) -
+    estrutura -
     Math.min(1.5, 0.03 * Math.max(0, (n['divida'] ?? DIVIDA_DE_EQUILIBRIO) - 90)) -
     Math.min(1, 0.02 * Math.max(0, (n['violencia'] ?? 22) - 25))
   );
 }
+const PORTA_DO_CRESCIMENTO = 0.9;
 
 /** Quanto o governo arrecada a mais do que gasta (pontos do PIB), antes dos juros: positivo paga a dívida. A guerra custa. */
 export function primarioDe(e: EstadoVida, c: Conteudo, impulso = e.entidades['pais']?.n['impulso'] ?? 0): number {

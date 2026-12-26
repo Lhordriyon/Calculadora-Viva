@@ -12,7 +12,7 @@ import { movimentar } from './economia.ts';
 import { AREAS_DA_CIENCIA, AREAS_DA_OBRA } from './constantes.ts';
 import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
 import { anoDoEstado, darAutonomia, disputar, ehAutonoma, motivoDoLance, motivoDoOrgao, nomear, PERFIS_DE_MINISTRO, PRECOS_DO_LANCE, type PerfilDeMinistro, type PrecoDoLance } from './estado.ts';
-import { num, operadora, pibDaqui, porNum, porTxt, txt } from './frentes.ts';
+import { num, operadora, pibDaqui, porNum, porTxt, txt, impostoDoParado } from './frentes.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
 import { ALCADAS, anoDasNacoes, chefeDa, fazerNacao, motivoNacao, passoEm, podemComandar, posturaDe, POSTURAS, sairDa, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from './nacoes.ts';
 import { abrirNegocio, motivoDoNegocio } from './negocios.ts';
@@ -256,6 +256,7 @@ export function anoDasFrentes(e: EstadoVida, c: Conteudo): void {
   anoDasNacoes(e, c);
   anoDoEspaco(e, c);
   anoDoEstado(e, c);
+  impostoDoParado(e);
   anoDasAmbicoes(e, c);
 }
 

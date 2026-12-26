@@ -9,7 +9,7 @@
 import type { Conteudo } from './conteudo.ts';
 import { AREAS_DA_CIENCIA } from './constantes.ts';
 import type { AreaDaCiencia, DefArea } from './esquema.ts';
-import { avancoDa, contar, decisao, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe } from './frentes.ts';
+import { avancoDa, contar, decisao, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe, cabe, pibDaqui } from './frentes.ts';
 import { perder, somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
@@ -71,7 +71,7 @@ export interface AnoDaCiencia {
 export function verbaDoAno(e: EstadoVida): number {
   const x = operadora(e);
   if (!x) return 0;
-  return Math.min(livreDe(e, x), livreDe(e, x) * verbaDaCiencia(e) + num(e, 'ciencia_extra'));
+  return Math.min(livreDe(e, x), livreDe(e, x) * verbaDaCiencia(e) + num(e, 'ciencia_extra'), pibDaqui(e) * 0.05);
 }
 
 export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
@@ -127,7 +127,7 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   if (gasto <= 0) return soPatentes();
   pagar(e, reg, x, gasto, 'mercado', 'pesquisa');
   for (const [a, v] of peso) porNum(e, reg, `cie_${a}`, Math.round((num(e, `cie_${a}`) + v) * 100) / 100);
-  if (novas >= 1) porNum(e, reg, 'royalties', Math.round(num(e, 'royalties') + novas));
+  if (novas >= 1) porNum(e, reg, 'royalties', Math.round(cabe(e, num(e, 'royalties') + novas, 0.015)));
   const causas = decisao(e, 'frente:ciencia');
   if (chegaram.length === 0) {
     contar(e, 'pesquisa', `Os laboratórios deram ${deramCerto} ${deramCerto === 1 ? 'passo' : 'passos'} com ${reais(gasto)}${falharam > 0 ? `, e ${falharam === 1 ? 'um teste não deu' : `${falharam} testes não deram`} certo` : ''}.`, 'pagou um ano de pesquisa', reg, causas, true);

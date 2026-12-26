@@ -33,6 +33,7 @@ const RAZOES: Record<string, [entra: string, sai: string]> = {
   espaco: ['Operações no espaço', 'Obras no espaço'],
   licitacao: ['Contratos com o governo', 'Fazer as obras públicas'],
   feito: ['Feitos', 'Grandes feitos'],
+  parado: ['Imposto', 'Imposto do dinheiro parado'],
   salario: ['Salários', 'Quem comanda as regiões'],
 };
 function dinheiroDoAno(vida: EstadoVida, id: string): { nome: string; valor: number }[] {
@@ -423,9 +424,9 @@ function Espaco(p: PropsDaFrente) {
               {aberto === d.id && (
                 <div class="empresa-cartao">
                   <p>{d.frase}</p>
-                  {n > 0 && rendaDoEspaco(vida, d) >= 1 && (
+                  {n > 0 && rendaDoEspaco(vida, conteudo, d) >= 1 && (
                     <p>
-                      Rende <b>{reais(rendaDoEspaco(vida, d))}</b> por ano.
+                      Rende <b>{reais(rendaDoEspaco(vida, conteudo, d))}</b> por ano.
                     </p>
                   )}
                   {espera && <p class="nota">Ponha a área do espaço no foco da pesquisa para chegar lá.</p>}

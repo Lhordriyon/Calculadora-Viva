@@ -1867,11 +1867,7 @@
           0,
           0.9
         ],
-        "potencial": [
-          -0.3,
-          0,
-          0.35
-        ],
+        "potencial": [-0.2, 0, 0.2],
         "aprovacao": [
           -1,
           0,
@@ -1902,11 +1898,7 @@
           0,
           0.2
         ],
-        "potencial": [
-          0.2,
-          0,
-          -0.2
-        ],
+        "potencial": [0.08, 0, -0.08],
         "saude": [
           -5,
           0,
@@ -1937,11 +1929,7 @@
       ],
       "descricao": "Mais proteção põe salário e descanso na conta de quem trabalha e tira gente da pobreza; contratar fica mais caro e a economia anda um pouco mais devagar.",
       "efeitos": {
-        "potencial": [
-          0.25,
-          0,
-          -0.25
-        ],
+        "potencial": [0.1, 0, -0.1],
         "pobreza": [
           3,
           0,

@@ -5,12 +5,13 @@
  *
  * Na pessoa: `ft_plano` é o que ela quer, `fr_plano_ano` quando começou, `fr_plano_ajuda` quanto recebeu de quem joga.
  */
+import { indiceDeSalarios } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { acertarNome } from './frase.ts';
 import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
-import { decisao, escala } from './frentes.ts';
+import { decisao } from './frentes.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
@@ -21,7 +22,7 @@ const papelDe = (id: string): string => id.replace(/\d+$/, '');
 const idadeDe = (e: EstadoVida, x: Entidade): number => e.ano - (x.nascimento ?? e.ano);
 
 export const planoDe = (c: Conteudo, x: Entidade): DefPlano | undefined => c.frentes.planos.find((p) => p.id === x.t['ft_plano']);
-export const custoDoPlano = (e: EstadoVida, p: DefPlano): number => Math.round(p.custo * escala(e));
+export const custoDoPlano = (e: EstadoVida, p: DefPlano): number => Math.round(p.custo * indiceDeSalarios(e));
 export const terminaEm = (p: DefPlano, x: Entidade): number => (x.n['fr_plano_ano'] ?? 0) + p.anos;
 
 /** O quanto um plano serve a esta pessoa agora: o jeito, a idade, o bolso, o emprego do país e a relação com quem joga. */

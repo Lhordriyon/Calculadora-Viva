@@ -6,9 +6,10 @@
  * No país (`pais`): `fr_nac_<id>` é o passo (0 a 6), `ft_mae_<id>` a operação vizinha que abriu esta (a subsidiária da
  * subsidiária), `ft_reg_<id>` o regime novo de quem mudou, `ft_chefe_<regiao>` quem da família comanda a região.
  */
+import { indiceDeSalarios } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { Carencia, DefNacao, Ideologia, RegimeDeNacao } from './esquema.ts';
-import { avancoDa, contar, decisao, escala, faltaCaixa, livreDe, num, operadora, paisDe, pagar, porNum, porTxt, receber, txt } from './frentes.ts';
+import { avancoDa, contar, decisao, escala, faltaCaixa, livreDe, num, operadora, paisDe, pagar, porNum, porTxt, receber, txt, cabeConstruir } from './frentes.ts';
 import { somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
@@ -246,7 +247,7 @@ function conselhosExpandem(e: EstadoVida, c: Conteudo): void {
   const x = operadora(e);
   if (ativas.length === 0 || !x || e.idade < 18) return;
   const medo = paisDe(e).q['crise'] ? 0.33 : 1;
-  const total = livreDe(e, x) * tetoDaExpansao(e) * medo;
+  const total = Math.min(cabeConstruir(e), livreDe(e, x) * tetoDaExpansao(e) * medo);
   const soma = ativas.reduce((s, a) => s + PARTE[a], 0);
   const reg: Mudanca[] = [];
   const feitos: { d: DefNacao; quem: Alcada; conta: ContaDaNacao }[] = [];
@@ -351,7 +352,7 @@ export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
   for (const r of c.frentes.regioes) {
     const chefe = chefeDa(e, r.id);
     if (chefe) {
-      const pago = Math.min((comando.get(r.id) ?? 0) * 0.01, 1_500_000 * escala(e));
+      const pago = Math.min((comando.get(r.id) ?? 0) * 0.01, 1_500_000 * indiceDeSalarios(e));
       if (pago >= 1) {
         pagar(e, reg, x, pago, chefe.id, 'salario');
         somar(e, reg, chefe.id, 'dinheiro', Math.round(pago), 'salario', x.id);
