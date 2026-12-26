@@ -49,6 +49,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # As bibliotecas do Android ficam guardadas: sem isso, o Maven às vezes recusa a build por excesso de pedidos (429).
+          cache: gradle
       - run: npm ci
       - name: Validar o jogo antes do teste manual
         if: github.event_name == 'workflow_dispatch'
@@ -57,7 +59,15 @@ jobs:
         run: npm run build:android
       - name: Compilar o APK (assinado, versão = número da build)
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.${{ github.run_number }}
+        run: |
+          # As bibliotecas primeiro, com novas tentativas; um erro do código falha logo, na linha de baixo.
+          for espera in 60 180 300 0; do
+            ./gradlew :app:dependencies --no-daemon > bibliotecas.log 2>&1 && break
+            grep -q -E "status code (429|5[0-9][0-9])|timed out" bibliotecas.log || break
+            echo "o repositório de bibliotecas recusou; nova tentativa em $espera s"
+            sleep "$espera"
+          done
+          ./gradlew assembleRelease --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.${{ github.run_number }}
       - name: Passar a assinatura para a chave nova
         if: env.TROCAR_A_CHAVE == 'sim' || inputs.ensaio
         env:
