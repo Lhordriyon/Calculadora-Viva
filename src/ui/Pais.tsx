@@ -1,4 +1,7 @@
 import { useState } from 'preact/hooks';
+import { PortalDaExpansao } from './Dono.tsx';
+import { Licitacoes, Ministerios } from './Estado.tsx';
+import { ProximosPassos } from './Fazer.tsx';
 import { Folha } from './Folha.tsx';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -9,7 +12,7 @@ import { indicadoresDoPais, inimigoDe, valorDosTitulos } from '../motor/campos.t
 import { ameacaDeGuerra, chancesDoFim, encomendasPendentes } from '../motor/guerra.ts';
 import { chanceDeCalote, dividaEmReais } from '../motor/tesouro.ts';
 import { gastoEmPesquisa } from '../motor/pesquisa.ts';
-import { defFase, defGoverno, ESTATISTICAS, faseDe, governoAtual, jogadorGoverna, motivoParaNaoGovernar, nivelDe, nomeDoGoverno, proximaEleicaoGeral, rumoDoPais, type Estatistica } from '../motor/pais.ts';
+import { defFase, defGoverno, faseDe, governoAtual, jogadorGoverna, motivoParaNaoGovernar, nivelDe, nomeDoGoverno, proximaEleicaoGeral, rumoDoPais, type Estatistica } from '../motor/pais.ts';
 import { ACORDO, ATO, DEFESA, META_DE_INFLACAO, SANCAO } from '../motor/regras.ts';
 import { capitalizar, formatarDinheiro } from '../motor/texto.ts';
 import { dinheiroDoAno } from '../motor/moeda.ts';
@@ -84,6 +87,32 @@ function efeitosDaMudanca(def: DefPolitica, de: number, para: number): string {
   return partes.join('; ');
 }
 
+/** As estatísticas por assunto, para achar sem procurar. */
+const GRUPOS: { nome: string; campos: Estatistica[] }[] = [
+  { nome: 'A vida das pessoas', campos: ['desemprego', 'pobreza', 'violencia', 'saude', 'educacao'] },
+  { nome: 'A economia', campos: ['crescimento', 'inflacao', 'juros', 'divida'] },
+  { nome: 'O Estado', campos: ['aprovacao', 'tecnologia', 'defesa'] },
+];
+/** De 0 (ruim) a 1 (bom), para dizer em uma frase o que mais aperta e o que vai melhor. */
+const NOTA: Partial<Record<Estatistica, [ruim: number, bom: number]>> = {
+  desemprego: [18, 4],
+  pobreza: [45, 5],
+  violencia: [45, 5],
+  saude: [20, 90],
+  educacao: [20, 90],
+  crescimento: [-3, 4],
+  inflacao: [15, 3],
+  divida: [130, 40],
+  tecnologia: [20, 90],
+};
+function extremosDoPais(n: Record<string, number>): [Estatistica | undefined, Estatistica | undefined] {
+  const notas = (Object.entries(NOTA) as [Estatistica, [number, number]][])
+    .filter(([k]) => n[k] !== undefined)
+    .map(([k, [ruim, bom]]) => ({ k, v: (n[k]! - ruim) / (bom - ruim) }))
+    .sort((a, b) => a.v - b.v);
+  return [notas[0]?.k, notas.at(-1)?.k];
+}
+
 /** As estatísticas: o valor, a seta do último ano e para onde caminham com as políticas de agora. */
 function Estatisticas({ vida, conteudo }: Pick<Props, 'vida' | 'conteudo'>) {
   const n = vida.entidades['pais']!.n;
@@ -103,10 +132,20 @@ function Estatisticas({ vida, conteudo }: Pick<Props, 'vida' | 'conteudo'>) {
     tecnologia: `vai para ${inteiro(rumo.tecnologia)}`,
     defesa: `vai para ${inteiro(rumo.defesa)}`,
   };
+  const [aperta, alivia] = extremosDoPais(n);
   return (
+    <>
+    {aperta && alivia && (
+      <p class="resumo-do-pais">
+        O que mais aperta: <b>{ESTATISTICA[aperta].nome.toLowerCase()}</b>. O que vai melhor: <b>{ESTATISTICA[alivia].nome.toLowerCase()}</b>.
+      </p>
+    )}
+    {GRUPOS.map((g) => (
+    <section key={g.nome}>
+    <h4 class="subtitulo">{g.nome}</h4>
     <dl class="estatisticas">
       {/* Num save de antes da pesquisa (ou da defesa), a tecnologia (a defesa) nasce no primeiro ano: até lá, ela não aparece. */}
-      {ESTATISTICAS.filter((k) => n[k] !== undefined).map((k) => {
+      {g.campos.filter((k) => n[k] !== undefined).map((k) => {
         const def = ESTATISTICA[k];
         const d = variou.get(k) ?? 0;
         const seta = Math.abs(d) < 0.05 ? '' : d > 0 ? '▲' : '▼';
@@ -128,6 +167,9 @@ function Estatisticas({ vida, conteudo }: Pick<Props, 'vida' | 'conteudo'>) {
         );
       })}
     </dl>
+    </section>
+    ))}
+    </>
   );
 }
 
@@ -476,10 +518,13 @@ function Politicas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
         const motivo = op ? motivoParaNaoOperar(vida, conteudo, op) : null;
         return (
           <div class="politica" key={def.id}>
-            <div class="politica-topo">
-              <b>{def.nome}</b>
-              <span>{def.niveis[nivel]}</span>
-            </div>
+            <details>
+              <summary class="politica-topo">
+                <b>{def.nome}</b>
+                <span>{def.niveis[nivel]}</span>
+              </summary>
+              <p class="nota">{def.descricao}</p>
+            </details>
             {governa && (
               <div class="escolhas-origem" role="group" aria-label={def.nome}>
                 {def.niveis.map((nome, k) => (
@@ -489,7 +534,6 @@ function Politicas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                 ))}
               </div>
             )}
-            <p class="nota">{def.descricao}</p>
             {aberta && op && (
               <div class="confirmar">
                 <p>
@@ -520,9 +564,11 @@ function Politicas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   );
 }
 
-/** A folha País: quem governa, como está o país, para onde ele vai e (para quem governa) as políticas. */
-export function Pais({ vida, conteudo, aoOperar, aoFechar }: Props) {
+const ABAS = ['Hoje', 'Governo', 'Licitações', 'Lá fora'] as const;
 
+/** A folha País: quem governa, como está o país, para onde ele vai e (para quem governa) as políticas. */
+export function Pais({ vida, conteudo, aoOperar, aoFechar, aoExpansao }: Props & { aoExpansao?: () => void }) {
+  const [aba, setAba] = useState<(typeof ABAS)[number]>('Hoje');
   const pais = vida.entidades['pais']!;
   const fase = faseDe(vida);
   const id = governoAtual(vida);
@@ -536,11 +582,32 @@ export function Pais({ vida, conteudo, aoOperar, aoFechar }: Props) {
 
   return (
     <Folha id="titulo-pais" titulo={pais.nome} classe="dinheiro-folha" aoFechar={aoFechar}>
+        <nav class="financas-nav" aria-label="Assuntos do país">
+          {ABAS.map((a) => (
+            <button key={a} type="button" aria-pressed={aba === a} onClick={() => setAba(a)}>
+              {a}
+            </button>
+          ))}
+        </nav>
         <p class="meta">
           {fase === 'normal' ? 'Economia normal' : capitalizar(defFase(conteudo, fase).nome)} · governo: <b>{nomeDoGoverno(vida, conteudo)}</b>
           {inimigoDe(vida) ? ` · em guerra com ${oPais(inimigoDe(vida)!)}` : ''}
           {bloco?.eleito !== false && !governa ? (eleicao === vida.ano ? ' · eleição para presidente neste ano' : ` · próxima eleição para presidente em ${eleicao}`) : ''}
         </p>
+        {aba === 'Hoje' && (
+          <>
+            <fieldset class="grupo">
+              <legend>Como está</legend>
+              <Estatisticas vida={vida} conteudo={conteudo} />
+            </fieldset>
+            <details class="grupo">
+              <summary>O tamanho do país, em números</summary>
+              <Numeros vida={vida} conteudo={conteudo} />
+            </details>
+          </>
+        )}
+        {aba === 'Governo' && (
+          <>
         {governa ? (
           <p class="nota">Você governa o país. A aprovação do governo é a sua popularidade: abaixo de 30%, o cargo balança.</p>
         ) : saindo ? (
@@ -556,26 +623,31 @@ export function Pais({ vida, conteudo, aoOperar, aoFechar }: Props) {
             Seu último voto: {votouEm.nome}, em {voto[1].ano}.
           </p>
         )}
-        <fieldset class="grupo">
-          <legend>Em números</legend>
-          <Numeros vida={vida} conteudo={conteudo} />
-        </fieldset>
-        <fieldset class="grupo">
-          <legend>Como está</legend>
-          <Estatisticas vida={vida} conteudo={conteudo} />
-        </fieldset>
-        <fieldset class="grupo">
-          <legend>Lá fora</legend>
-          <LaFora vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
-        </fieldset>
-        <fieldset class="grupo">
-          <legend>Defesa</legend>
-          <Defesa vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
-        </fieldset>
-        <fieldset class="grupo">
-          <legend>Políticas</legend>
-          <Politicas vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
-        </fieldset>
+            <ProximosPassos vida={vida} conteudo={conteudo} aoOperar={aoOperar} abas={['governo']} quantos={1} />
+            <fieldset class="grupo">
+              <legend>Políticas</legend>
+              <Politicas vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+            </fieldset>
+            <fieldset class="grupo">
+              <legend>Ministérios</legend>
+              <Ministerios vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+            </fieldset>
+            <fieldset class="grupo">
+              <legend>Defesa</legend>
+              <Defesa vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+            </fieldset>
+          </>
+        )}
+        {aba === 'Licitações' && <Licitacoes vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
+        {aba === 'Lá fora' && (
+          <>
+            <fieldset class="grupo">
+              <legend>Os blocos e o dólar</legend>
+              <LaFora vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+            </fieldset>
+            {aoExpansao && <PortalDaExpansao vida={vida} abrir={aoExpansao} />}
+          </>
+        )}
         <div class="acoes">
           <button class="botao secundario" type="button" onClick={aoFechar}>
             Voltar

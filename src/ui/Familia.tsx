@@ -1,5 +1,7 @@
 import { PlanejarFamilia } from './PlanejarFamilia.tsx';
 import { useState } from 'preact/hooks';
+import { chanceDoPlano, faltaNoPlano, planoDe, terminaEm } from '../motor/ambicoes.ts';
+import { Fazer } from './Fazer.tsx';
 import { Folha } from './Folha.tsx';
 import { acoesComPessoa, fichasUsadas } from '../motor/acoes.ts';
 import { fichasDoAno } from '../motor/regras.ts';
@@ -202,7 +204,7 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
   const itens: string[] = [];
   const traco = c.tracos.get(en.t['traco'] ?? '');
   if (traco) itens.push(f ? traco.nome.f : traco.nome.m);
-  const ocupacao = en.t['ocupacao'];
+  const ocupacao = en.t['ft_trabalho'] ?? en.t['ocupacao'];
   if (en.q['aposentado']) itens.push(o('aposentado', 'aposentada'));
   else if (en.q['desempregado']) itens.push(o('desempregado', 'desempregada'));
   else if (ocupacao) itens.push(ocupacao);
@@ -230,6 +232,28 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
     if (gosto) itens.push(`ama ${gosto}`);
   }
   return itens;
+}
+
+/** O que a pessoa está tentando (ambicoes.ts), a chance de dar certo e a ajuda de quem joga. */
+function Plano({ vida, conteudo, en, aoOperar }: { vida: EstadoVida; conteudo: Conteudo; en: Entidade; aoOperar: (op: Operacao) => void }) {
+  const plano = planoDe(conteudo, en);
+  if (!plano) return null;
+  const falta = faltaNoPlano(vida, conteudo, en);
+  const faltam = Math.max(0, terminaEm(plano, en) - vida.ano);
+  return (
+    <div class="plano-da-pessoa">
+      <p class="vontade">
+        Está tentando {plano.quer}: {Math.round(chanceDoPlano(vida, plano, en) * 100)}% de chance, {faltam === 0 ? 'e a resposta vem neste ano' : faltam === 1 ? 'e a resposta vem no ano que vem' : `e a resposta vem em ${faltam} anos`}.
+      </p>
+      {falta >= 1 ? (
+        <Fazer vida={vida} conteudo={conteudo} aoOperar={aoOperar} op={{ acao: 'apoiar', quem: en.id }} secundario>
+          Ajudar com {formatarDinheiro(falta)}
+        </Fazer>
+      ) : (
+        <p class="situacao">Você já ajudou com tudo o que custa.</p>
+      )}
+    </div>
+  );
 }
 
 function Barra({ rotulo, valor, cor }: { rotulo: string; valor: number; cor: string }) {
@@ -324,6 +348,7 @@ export function Familia({ vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
                   </div>
                 )}
                 {viva && dinheiro !== null && dinheiro >= 1 && <p class="situacao">Guardado: {formatarDinheiro(dinheiro)}</p>}
+                {viva && vida.vivo && id !== 'pet' && <Plano vida={vida} conteudo={conteudo} en={en} aoOperar={aoOperar} />}
                 {viva && id !== 'pet' && <Juntos vida={vida} conteudo={conteudo} id={id} nome={en.nome} aoAgir={aoAgir} />}
               </li>
             );

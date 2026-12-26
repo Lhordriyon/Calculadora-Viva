@@ -148,7 +148,7 @@ export const FASES = ['normal', 'expansao', 'recessao', 'crise'] as const;
 export type Fase = (typeof FASES)[number];
 
 /** As políticas do governo (pais.pol_impostos…), cada uma em três níveis: 0 baixo, 1 médio, 2 alto. */
-export const POLITICAS = ['impostos', 'social', 'saude', 'educacao', 'seguranca', 'comercio', 'pesquisa', 'defesa', 'moeda'] as const;
+export const POLITICAS = ['impostos', 'social', 'saude', 'educacao', 'seguranca', 'comercio', 'pesquisa', 'defesa', 'moeda', 'infraestrutura', 'ambiente', 'trabalho', 'cultura'] as const;
 export type Politica = (typeof POLITICAS)[number];
 export type CategoriaMorte = (typeof CATEGORIAS_MORTE)[number];
 
@@ -168,3 +168,11 @@ export const PADRAO_PADRAO: Padrao = 'confortavel';
 /** Quanto do valor da empresa vira dinheiro na conta de quem joga, por ano (reinvestir tudo, tirar um pouco, tirar bastante). */
 /** Quanto do lucro do ano vira dividendo para os donos (negocio.ts): reinvestir tudo, um terço, mais da metade, quase tudo. */
 export const RETIRADAS = [0, 0.3, 0.6, 0.9] as const;
+
+/** As listas das frentes (frentes.json): os governos, as ideologias e as fés do mundo, o que falta num país, as áreas da pesquisa e das obras. */
+export const REGIMES = ['democracia', 'parlamento', 'monarquia', 'partido', 'militar', 'teocracia', 'federacao'] as const;
+export const IDEOLOGIAS = ['liberal', 'conservadora', 'social', 'trabalhista', 'verde', 'nacionalista', 'tecnocrata', 'comunitaria'] as const;
+export const FES = ['crista', 'muculmana', 'hindu', 'budista', 'tradicional', 'varias', 'nenhuma'] as const;
+export const CARENCIAS = ['agua', 'energia', 'saude', 'escola', 'rede', 'transporte', 'comida', 'credito'] as const;
+export const AREAS_DA_CIENCIA = ['saude', 'vida', 'energia', 'alimento', 'clima', 'computacao', 'robotica', 'materiais', 'mente', 'cidades', 'sociedade', 'espaco'] as const;
+export const AREAS_DA_OBRA = ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const;

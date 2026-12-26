@@ -6,7 +6,12 @@ import { sisicAtivo } from '../motor/mandato-sisic.ts';
 import { ESTRATOS, lugarNoPais } from '../motor/lugar.ts';
 import { useEffect, useState } from 'preact/hooks';
 import { atratividade, forcaDaConcorrente, jurosDaEmpresa, limiteDeCredito as limiteDoBanco, custoDoLobby, fatiaDoMercado, ofertaDe, precoDoSetor, previsaoDoSetor, textoDaConcorrencia, textoDoSetor, textoDosCustos } from '../motor/negocio.ts';
+import { BonusDoDono, NegociosDaEmpresa, PortalDaExpansao, SalarioDoDono } from './Dono.tsx';
+import { ProximosPassos } from './Fazer.tsx';
 import { Folha } from './Folha.tsx';
+import { custoDaReforma, custoDeAbrir, NOME_DA_AREA } from '../motor/frente-operar.ts';
+import { AREAS_DA_OBRA } from '../motor/constantes.ts';
+import type { AreaDaObra } from '../motor/esquema.ts';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
 import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
@@ -43,6 +48,8 @@ import { anos } from './formato.ts';
 interface Props {
   iniciarEmpresas?: boolean;
   aoHorizonte?: () => void;
+  /** Abre a folha Expansão (o mundo, a ciência, o espaço e os feitos). */
+  aoExpansao?: () => void;
   vida: EstadoVida;
   conteudo: Conteudo;
   aoOperar: (op: Operacao) => void;
@@ -423,6 +430,7 @@ function CartaoDaEmpresa({
         </>
       )}
       <NegocioDaEmpresa vida={vida} conteudo={conteudo} emp={emp} aoOperar={aoOperar} />
+      <NegociosDaEmpresa vida={vida} conteudo={conteudo} emp={emp} aoOperar={aoOperar} />
       <CamadasDaEmpresa vida={vida} conteudo={conteudo} emp={emp} aoOperar={aoOperar} />
       {!sisicAtivo(vida) && <>
       <p class="nota">
@@ -750,7 +758,8 @@ function Tesouro({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   const eu = vida.entidades['eu']!;
   const conta = Math.max(0, eu.n['dinheiro'] ?? 0);
   const valor = Math.floor(conta * fracao);
-  const op: Operacao = { tipo: 'comprarTitulo', valor, prazo };
+  const [area, setArea] = useState<AreaDaObra | ''>('');
+  const op: Operacao = area ? { tipo: 'frente', acao: 'emprestar', valor, prazo, area } : { tipo: 'comprarTitulo', valor, prazo };
   const motivo = motivoParaNaoOperar(vida, conteudo, op);
   const titulos = titulosDe(vida);
   const divida = vida.entidades['pais']?.n['divida'] ?? 0;
@@ -769,6 +778,14 @@ function Tesouro({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             {PRAZOS_DO_TITULO.map((p) => (
               <button type="button" class="chip-origem" key={p} aria-pressed={prazo === p} onClick={() => setPrazo(p)}>
                 {p} anos · {taxaTexto(taxaDoTitulo(vida, p))}
+              </button>
+            ))}
+          </div>
+          <p class="nota">Para onde vai o dinheiro (o contrato rende o mesmo; com destino, a obra melhora o país):</p>
+          <div class="escolhas-origem" role="group" aria-label="Para onde vai o dinheiro">
+            {(['', ...AREAS_DA_OBRA] as const).map((a) => (
+              <button type="button" class="chip-origem" key={a} aria-pressed={area === a} onClick={() => setArea(a)}>
+                {a ? capitalizar(NOME_DA_AREA[a]) : 'O governo decide'}
               </button>
             ))}
           </div>
@@ -892,6 +909,7 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
     <fieldset class="grupo">
       <legend>Imóveis e bens</legend>
       {meus.length === 0 && <p class="nota">Nada no seu nome ainda. Casa própria corta o aluguel; imóvel alugado paga todo mês; iate, jatinho e jornal dão influência.</p>}
+      {meus.length > 0 && <p class="nota">Reformar aumenta o valor e o aluguel (de oito em oito anos). Abrir para o bairro dá fama, influência e uma casa cheia.</p>}
       {meus.map((b) => {
         const d = defDoBem(conteudo, b);
         if (!d) return null;
@@ -902,7 +920,7 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
         return (
           <div class="bem-meu" key={b.id}>
             <p>
-              <b>{d.nome}</b> · {formatarDinheiro(valor)}
+              <b>{capitalizar(d.nome)}</b> · {formatarDinheiro(valor)}
               {desdeACompra(vida, b.id, valor)}
               {deve >= 1 ? ` (faltam ${formatarDinheiro(deve)})` : ''}
               {mora ? ' · você mora aqui' : alugado ? ` · alugado, rende ${formatarDinheiro((valor * taxaDeAluguel(d)) / 12)}/mês` : ''}
@@ -927,6 +945,16 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                   <button type="button" class="chip-origem" aria-pressed={alugado} onClick={() => aoOperar({ tipo: 'alugar', id: b.id, alugar: !alugado })}>
                     {alugado ? 'Parar de alugar' : 'Alugar'}
                   </button>
+                )}
+                {ehImovel(d) && (
+                  <>
+                    <button type="button" class="chip-origem" disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'reformar', bem: b.id }) !== null} onClick={() => aoOperar({ tipo: 'frente', acao: 'reformar', bem: b.id })}>
+                      Reformar ({formatarDinheiro(custoDaReforma(b))})
+                    </button>
+                    <button type="button" class="chip-origem" disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'abrir', bem: b.id }) !== null} onClick={() => aoOperar({ tipo: 'frente', acao: 'abrir', bem: b.id })}>
+                      Abrir para o bairro ({formatarDinheiro(custoDeAbrir(b))})
+                    </button>
+                  </>
                 )}
                 <button type="button" class="chip-origem" onClick={() => setVendendo(b.id)}>
                   Vender
@@ -1204,7 +1232,7 @@ function EntrePessoas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   );
 }
 
-function BrincarDeDeus({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
+export function BrincarDeDeus({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   // As do poder (o golpe, a coroa) ficam na folha Carreira e poder.
   const lista = jogadasDe(vida, conteudo).filter((j) => !ehDaEmpresa(j.s) && !ehDoPoder(j.s));
   if (lista.length === 0) return null;
@@ -1234,9 +1262,9 @@ function SeuLugar({ vida, conteudo }: { vida: EstadoVida; conteudo: Conteudo }) 
   );
 }
 
-export function Dinheiro({ iniciarEmpresas, aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Props) {
+export function Dinheiro({ iniciarEmpresas, aoHorizonte, aoExpansao, vida, conteudo, aoOperar, aoFechar }: Props) {
   const temEmpresa = empresasDe(vida).length > 0;
-  const areas = vida.idade >= 18 || temEmpresa ? ['Pessoal', 'Empresas', 'Investir'] : ['Pessoal', 'Investir'];
+  const areas = vida.idade >= 18 || temEmpresa ? ['Pessoal', 'Empresas', 'Investir', 'Bens'] : ['Pessoal', 'Investir'];
   const [aba, setAba] = useState(temEmpresa || iniciarEmpresas ? 'Empresas' : 'Pessoal');
 
   const eu = vida.entidades['eu']!;
@@ -1258,18 +1286,22 @@ export function Dinheiro({ iniciarEmpresas, aoHorizonte, vida, conteudo, aoOpera
         <Dividas vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         <PadraoDeVida vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         <EntrePessoas vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
-        {vida.idade >= 18 && <BrincarDeDeus vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
+        {aoExpansao && <PortalDaExpansao vida={vida} abrir={aoExpansao} />}
       </>}
       {aba === 'Empresas' && <>
+        <BonusDoDono vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+        <ProximosPassos vida={vida} conteudo={conteudo} aoOperar={aoOperar} abas={['empresas']} quantos={1} />
         <Grupo vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+        <SalarioDoDono vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+        {aoExpansao && temEmpresa && <PortalDaExpansao vida={vida} abrir={aoExpansao} />}
         {aoHorizonte && <Portal vida={vida} abrir={aoHorizonte} />}
         {vida.idade >= 18 && <OsMaisRicos vida={vida} conteudo={conteudo} />}
       </>}
       {aba === 'Investir' && <>
         <Investimentos vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         {(vida.idade >= 18 || titulosDe(vida).length > 0) && <Tesouro vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
-        {vida.idade >= 18 && <Bens vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
       </>}
+      {aba === 'Bens' && <Bens vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
         <div class="acoes">
           <button class="botao secundario" type="button" onClick={aoFechar}>
             Voltar

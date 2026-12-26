@@ -10,15 +10,21 @@
  * (saúde perdida, dívida contraída, chance de morrer). Gastar dinheiro ou
  * perder felicidade com certeza é custo, não risco.
  */
+import { marteEspera } from './alem.ts';
+import { editaisDoAno, MINISTERIOS } from './estado.ts';
+import type { EscolhaDeFrente } from './frente-operar.ts';
+import { passoEm, podemComandar } from './nacoes.ts';
+import { proximosPassos } from './proximos.ts';
+import { bonusNaMesa, SALARIOS_DO_DONO } from './salario.ts';
 import { donaDe } from './campos.ts';
 import { formaQueProduz } from './unidades.ts';
-import { PARCEIROS } from './constantes.ts';
+import { AREAS_DA_CIENCIA, AREAS_DA_OBRA, PARCEIROS } from './constantes.ts';
 import { acoesDoVerbo, jaAgiu } from './acoes.ts';
 import { defBem, defDoBem, moradiaDe } from './bens.ts';
 import { carreiraDe, chanceDeEntrar, salarioDoCargo } from './carreira.ts';
 import { motivoParaNaoOperar, perfilDe, type Operacao } from './carteira.ts';
 import { chanceDeEleicao } from './poder.ts';
-import { governoAtual, momentoDoPais, nivelDe } from './pais.ts';
+import { jogadorGoverna, governoAtual, momentoDoPais, nivelDe } from './pais.ts';
 import { bensDe, devedorDe, empresasDe, entidadeDe, entreVoceE, investidoDe, parteNaEmpresa, patrimonioDe, promissoriasDe, separar, titulosDe } from './campos.ts';
 import { candidatas, emCurso } from './laboratorio.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -306,6 +312,58 @@ function decidirPesquisa(e: EstadoVida, c: Conteudo): Operacao[] {
 }
 
 /**
+ * As frentes (I-214 a I-224): o robô faz como quem abre a aba de vez em quando e segue o próximo passo; a aleatória também
+ * mexe no resto (o preço do lance, o ministro, o salário, a reforma), para o túnel passar por todos os caminhos.
+ */
+function decidirFrentes(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {
+  const ops: Operacao[] = [];
+  const por = (op: EscolhaDeFrente): void => {
+    if (pode(e, c, { tipo: 'frente', ...op })) ops.push({ tipo: 'frente', ...op });
+  };
+  if (bonusNaMesa(e)) por({ acao: 'bonus', resposta: estrategia === 'arriscada' ? 'aceitar' : estrategia === 'cautelosa' ? 'empresa' : sortear(rng, ['aceitar', 'equipe', 'empresa', 'ciencia'] as const) });
+  if (marteEspera(e)) por({ acao: 'marte', livre: aleatorio(rng) < 0.6 });
+  if (aleatorio(rng) < 0.25) {
+    const passo = proximosPassos(e, c, 9).filter((x) => x.op);
+    if (passo.length > 0) por(sortear(rng, passo).op!);
+  }
+  if (estrategia !== 'aleatoria' || aleatorio(rng) > 0.2) return ops;
+  const da = e.entidades;
+  switch (Math.floor(aleatorio(rng) * 8)) {
+    case 0:
+      por({ acao: 'salario', parte: sortear(rng, SALARIOS_DO_DONO) });
+      break;
+    case 1: {
+      const bem = Object.values(da).find((x) => x.tipo === 'bem');
+      if (bem) por({ acao: aleatorio(rng) < 0.5 ? 'reformar' : 'abrir', bem: bem.id });
+      break;
+    }
+    case 2:
+      if (jogadorGoverna(e, c)) por(aleatorio(rng) < 0.7 ? { acao: 'ministro', orgao: sortear(rng, MINISTERIOS).id, perfil: sortear(rng, ['tecnico', 'politico', 'aliado'] as const) } : { acao: 'autonomia', orgao: sortear(rng, MINISTERIOS).id, sim: aleatorio(rng) < 0.7 });
+      break;
+    case 3: {
+      const quem = podemComandar(e);
+      const regiao = c.frentes.nacoes.find((d) => passoEm(e, d.id) > 0)?.regiao;
+      if (quem.length > 0 && regiao) por({ acao: 'chefe', regiao, quem: sortear(rng, quem).id });
+      break;
+    }
+    case 4:
+      por({ acao: 'postura', postura: sortear(rng, ['escuta', 'padrao', 'pressa'] as const) });
+      break;
+    case 5:
+      por({ acao: 'ciencia', area: sortear(rng, AREAS_DA_CIENCIA), aberta: aleatorio(rng) < 0.5, verba: sortear(rng, [0.02, 0.05, 0.15, 0.3] as const) });
+      break;
+    case 6:
+      por({ acao: 'emprestar', valor: Math.max(1000, Math.round((da['eu']!.n['dinheiro'] ?? 0) * 0.2)), prazo: 10, area: sortear(rng, AREAS_DA_OBRA) });
+      break;
+    default: {
+      const edital = editaisDoAno(e, c)[0];
+      if (edital) por({ acao: 'lance', id: edital.obra.id, preco: sortear(rng, ['baixo', 'justo', 'alto'] as const) });
+    }
+  }
+  return ops;
+}
+
+/**
  * O que a estratégia faz com o dinheiro no começo do ano (sem gastar a ficha).
  * Aos 18, a cautelosa vira conservadora e vive simples; a arriscada vira
  * arrojada e vive no luxo; a aleatória sorteia os dois. De três em três anos,
@@ -341,6 +399,7 @@ export function decidirDinheiro(estrategia: Estrategia, e: EstadoVida, c: Conteu
     ...decidirQuemManda(estrategia, e, c, rng),
     ...decidirGolpe(estrategia, e, c, rng),
     ...decidirPesquisa(e, c),
+    ...decidirFrentes(estrategia, e, c, rng),
   );
   // Testamento: a aleatória, aos 50, às vezes deixa tudo para alguém fora da linha da lei (o bicho, se houver, tem a preferência,
   // e com bicho vivo ela pensa nisso mais vezes: o bicho morre cedo, e o storylet da herança dele precisa de vez).
@@ -466,8 +525,8 @@ function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng
  * de vez em quando.
  */
 const GOVERNO_DOS_ROBOS: Record<'cautelosa' | 'arriscada', Record<Politica, number>> = {
-  cautelosa: { impostos: 1, social: 1, saude: 2, educacao: 2, seguranca: 1, comercio: 1, pesquisa: 2, defesa: 1, moeda: 1 },
-  arriscada: { impostos: 0, social: 2, saude: 1, educacao: 1, seguranca: 2, comercio: 2, pesquisa: 0, defesa: 2, moeda: 2 },
+  cautelosa: { impostos: 1, social: 1, saude: 2, educacao: 2, seguranca: 1, comercio: 1, pesquisa: 2, defesa: 1, moeda: 1, infraestrutura: 1, ambiente: 2, trabalho: 1, cultura: 2 },
+  arriscada: { impostos: 0, social: 2, saude: 1, educacao: 1, seguranca: 2, comercio: 2, pesquisa: 0, defesa: 2, moeda: 2, infraestrutura: 2, ambiente: 0, trabalho: 0, cultura: 1 },
 };
 
 function decidirGoverno(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {

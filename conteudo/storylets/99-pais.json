@@ -5,7 +5,7 @@
     "marco": true,
     "condicoes": {
       "pais.eleicao": true,
-      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao"]
+      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao", "corrente_verde", "bloco_do_trabalho", "coalizao_dos_costumes"]
     },
     "trechos": {
       "governo": [
@@ -13,6 +13,9 @@
         { "se": { "pais.governo": "bloco_liberal" }, "texto": "o bloco liberal" },
         { "se": { "pais.governo": "alianca_da_ordem" }, "texto": "a aliança da ordem" },
         { "se": { "pais.governo": "centrao" }, "texto": "o centrão" },
+        { "se": { "pais.governo": "corrente_verde" }, "texto": "a corrente verde" },
+        { "se": { "pais.governo": "bloco_do_trabalho" }, "texto": "o bloco do trabalho" },
+        { "se": { "pais.governo": "coalizao_dos_costumes" }, "texto": "a coalizão dos costumes" },
         { "texto": "o governo" }
       ],
       "pauta": [
@@ -39,7 +42,7 @@
         "resultado": {
           "texto": "Você votou na frente popular, pela comida no prato e pelo posto de saúde. O tio do churrasco já sabe e já reclamou.",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_frente_popular"]
           }
         }
@@ -50,7 +53,7 @@
         "resultado": {
           "texto": "Você votou no bloco liberal, pelo imposto menor e por um Estado do tamanho de uma quitinete. A prima mandou um áudio de dez minutos no grupo da família.",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_bloco_liberal"]
           }
         }
@@ -61,7 +64,7 @@
         "resultado": {
           "texto": "Você votou na aliança da ordem, pela polícia na rua e pelas contas em dia. Saiu da seção eleitoral olhando para os lados, por via das dúvidas.",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_alianca_da_ordem"]
           }
         }
@@ -72,7 +75,7 @@
         "resultado": {
           "texto": "Você votou no centrão, que promete um pouco de tudo para todo mundo. Eles sempre ganham alguma coisa; agora você também, talvez.",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_centrao"]
           }
         }
@@ -84,7 +87,7 @@
     "idade": [20, 90],
     "condicoes": {
       "pais.eleicao": true,
-      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao"]
+      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao", "corrente_verde", "bloco_do_trabalho", "coalizao_dos_costumes"]
     },
     "repetivel": true,
     "intervalo": 4,
@@ -96,6 +99,9 @@
         { "se": { "pais.governo": "bloco_liberal" }, "texto": "o bloco liberal" },
         { "se": { "pais.governo": "alianca_da_ordem" }, "texto": "a aliança da ordem" },
         { "se": { "pais.governo": "centrao" }, "texto": "o centrão" },
+        { "se": { "pais.governo": "corrente_verde" }, "texto": "a corrente verde" },
+        { "se": { "pais.governo": "bloco_do_trabalho" }, "texto": "o bloco do trabalho" },
+        { "se": { "pais.governo": "coalizao_dos_costumes" }, "texto": "a coalizão dos costumes" },
         { "texto": "o governo" }
       ],
       "pauta": [
@@ -123,7 +129,7 @@
           "texto": "Você votou na frente popular, pela comida no prato e pelo posto de saúde. O tio do churrasco já sabe e já reclamou.",
           "repete": "[De novo na frente popular. O tio do churrasco já nem reclama.|Frente popular outra vez, pela comida e pelo posto.|Mais uma vez na frente popular.]",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_frente_popular"]
           }
         }
@@ -135,7 +141,7 @@
           "texto": "Você votou no bloco liberal, pelo imposto menor e por um Estado do tamanho de uma quitinete. A prima mandou um áudio de dez minutos no grupo da família.",
           "repete": "[De novo no bloco liberal. A prima já nem manda áudio.|Bloco liberal outra vez, pelo imposto menor.|Mais uma vez no bloco liberal.]",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_bloco_liberal"]
           }
         }
@@ -147,7 +153,7 @@
           "texto": "Você votou na aliança da ordem, pela polícia na rua e pelas contas em dia. Saiu da seção eleitoral olhando para os lados, por via das dúvidas.",
           "repete": "[De novo na aliança da ordem, e de novo olhando para os lados.|Aliança da ordem outra vez, pela polícia na rua.|Mais uma vez na aliança da ordem.]",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_alianca_da_ordem"]
           }
         }
@@ -159,8 +165,243 @@
           "texto": "Você votou no centrão, que promete um pouco de tudo para todo mundo. Eles sempre ganham alguma coisa; agora você também, talvez.",
           "repete": "[De novo no centrão. Eles ganham alguma coisa; você, talvez.|Centrão outra vez: um pouco de tudo.|Mais uma vez no centrão.]",
           "efeitos": {
-            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao"],
+            "removerMarcas": ["voto_frente_popular", "voto_bloco_liberal", "voto_alianca_da_ordem", "voto_centrao", "voto_corrente_verde", "voto_bloco_do_trabalho", "voto_coalizao_dos_costumes"],
             "marcas": ["voto_centrao"]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "eleicao_das_bandeiras",
+    "idade": [
+      20,
+      90
+    ],
+    "condicoes": {
+      "pais.eleicao": true,
+      "pais.governo": [
+        "frente_popular",
+        "bloco_liberal",
+        "alianca_da_ordem",
+        "centrao",
+        "corrente_verde",
+        "bloco_do_trabalho",
+        "coalizao_dos_costumes"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 4,
+    "peso": 16,
+    "tensao": 2,
+    "trechos": {
+      "governo": [
+        {
+          "se": {
+            "pais.governo": "frente_popular"
+          },
+          "texto": "a frente popular"
+        },
+        {
+          "se": {
+            "pais.governo": "bloco_liberal"
+          },
+          "texto": "o bloco liberal"
+        },
+        {
+          "se": {
+            "pais.governo": "alianca_da_ordem"
+          },
+          "texto": "a aliança da ordem"
+        },
+        {
+          "se": {
+            "pais.governo": "centrao"
+          },
+          "texto": "o centrão"
+        },
+        {
+          "se": {
+            "pais.governo": "corrente_verde"
+          },
+          "texto": "a corrente verde"
+        },
+        {
+          "se": {
+            "pais.governo": "bloco_do_trabalho"
+          },
+          "texto": "o bloco do trabalho"
+        },
+        {
+          "se": {
+            "pais.governo": "coalizao_dos_costumes"
+          },
+          "texto": "a coalizão dos costumes"
+        },
+        {
+          "texto": "o governo"
+        }
+      ],
+      "pauta": [
+        {
+          "se": {
+            "pais.violencia": {
+              "min": 25
+            }
+          },
+          "texto": "a violência"
+        },
+        {
+          "se": {
+            "pais.desemprego": {
+              "min": 10.5
+            }
+          },
+          "texto": "o desemprego"
+        },
+        {
+          "se": {
+            "pais.inflacao": {
+              "min": 7
+            }
+          },
+          "texto": "a inflação"
+        },
+        {
+          "se": {
+            "pais.pobreza": {
+              "min": 30
+            }
+          },
+          "texto": "a fome"
+        },
+        {
+          "se": {
+            "pais.saude": {
+              "max": 40
+            }
+          },
+          "texto": "a fila do posto"
+        },
+        {
+          "se": {
+            "pais.divida": {
+              "min": 95
+            }
+          },
+          "texto": "a dívida do governo"
+        },
+        {
+          "texto": "a economia"
+        }
+      ],
+      "clima": [
+        {
+          "se": {
+            "pais.aprovacao": {
+              "min": 58
+            }
+          },
+          "texto": "chega em alta, com {pais.aprovacao}% de aprovação"
+        },
+        {
+          "se": {
+            "pais.aprovacao": {
+              "max": 42
+            }
+          },
+          "texto": "chega em baixa, com {pais.aprovacao}% de aprovação"
+        },
+        {
+          "texto": "chega dividindo o país, com {pais.aprovacao}% de aprovação"
+        }
+      ]
+    },
+    "texto": "Eleição para presidente, e desta vez os blocos menores cresceram. O assunto é {pauta}; {governo} {clima}. [No debate, falaram de rio, de fábrica e de família, todos ao mesmo tempo.|O vizinho trocou a bandeira da janela pela terceira vez no mês.|O santinho novo veio impresso em papel reciclado, em capacete e em terço.]",
+    "resumo": "votou para presidente",
+    "escolhas": [
+      {
+        "texto": "A corrente verde: rio limpo",
+        "resumo": "votou na corrente verde",
+        "resultado": {
+          "texto": "Voto na corrente verde. Na saída, você juntou três santinhos do chão e se sentiu parte do plano.",
+          "efeitos": {
+            "removerMarcas": [
+              "voto_frente_popular",
+              "voto_bloco_liberal",
+              "voto_alianca_da_ordem",
+              "voto_centrao",
+              "voto_corrente_verde",
+              "voto_bloco_do_trabalho",
+              "voto_coalizao_dos_costumes"
+            ],
+            "marcas": [
+              "voto_corrente_verde"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "O bloco do trabalho: vaga e salário",
+        "resumo": "votou no bloco do trabalho",
+        "resultado": {
+          "texto": "Voto no bloco do trabalho. Na fila, falaram de vaga, de obra e de quanto está o quilo da carne.",
+          "efeitos": {
+            "removerMarcas": [
+              "voto_frente_popular",
+              "voto_bloco_liberal",
+              "voto_alianca_da_ordem",
+              "voto_centrao",
+              "voto_corrente_verde",
+              "voto_bloco_do_trabalho",
+              "voto_coalizao_dos_costumes"
+            ],
+            "marcas": [
+              "voto_bloco_do_trabalho"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "A coalizão dos costumes: família e fé",
+        "resumo": "votou na coalizão dos costumes",
+        "resultado": {
+          "texto": "Voto na coalizão dos costumes. O porteiro piscou para você; a sobrinha, não.",
+          "efeitos": {
+            "removerMarcas": [
+              "voto_frente_popular",
+              "voto_bloco_liberal",
+              "voto_alianca_da_ordem",
+              "voto_centrao",
+              "voto_corrente_verde",
+              "voto_bloco_do_trabalho",
+              "voto_coalizao_dos_costumes"
+            ],
+            "marcas": [
+              "voto_coalizao_dos_costumes"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "O centrão: um pouco de tudo",
+        "resumo": "votou no centrão",
+        "resultado": {
+          "texto": "Voto no centrão. Entre três bandeiras novas, você escolheu quem já sabe onde fica o banheiro do Congresso.",
+          "repete": "[De novo no centrão. Eles ganham alguma coisa; você, talvez.|Centrão outra vez: um pouco de tudo.|Mais uma vez no centrão.]",
+          "efeitos": {
+            "removerMarcas": [
+              "voto_frente_popular",
+              "voto_bloco_liberal",
+              "voto_alianca_da_ordem",
+              "voto_centrao",
+              "voto_corrente_verde",
+              "voto_bloco_do_trabalho",
+              "voto_coalizao_dos_costumes"
+            ],
+            "marcas": [
+              "voto_centrao"
+            ]
           }
         }
       }
@@ -248,6 +489,178 @@
         "fracasso": {
           "texto": "O chefe concordou que a economia vai bem. A da empresa, segundo ele, nem tanto.",
           "efeitos": { "felicidade": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "governo_que_voce_elegeu_corrente_verde",
+    "idade": [
+      18,
+      95
+    ],
+    "condicoes": {
+      "pais.governo": "corrente_verde",
+      "marcaHa": [
+        {
+          "marca": "voto_corrente_verde",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 8,
+    "peso": 6,
+    "texto": "A corrente verde, em que você votou, pôs fiscal no rio e painel de sol na escola. O peixe voltou ao córrego do bairro; a conta do imposto veio junto.",
+    "resumo": "viu de perto o governo em que votou",
+    "escolhas": [
+      {
+        "texto": "Plantar a árvore da calçada",
+        "resumo": "plantou uma árvore na calçada",
+        "resultado": {
+          "texto": "Um ipê, do tamanho de um guarda-chuva. Dá sombra daqui a dez anos, para quem estiver aqui.",
+          "efeitos": {
+            "felicidade": 3,
+            "dinheiro": -120
+          }
+        }
+      },
+      {
+        "texto": "Pôr painel de sol em casa",
+        "resumo": "pôs painel de sol em casa",
+        "resultado": {
+          "texto": "A conta de luz encolheu tanto que você guardou a primeira de lembrança.",
+          "efeitos": {
+            "dinheiro": -3000,
+            "felicidade": 2,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Reclamar do imposto no grupo",
+        "resumo": "reclamou do imposto do governo em que votou",
+        "resultado": {
+          "texto": "Você escreveu um textão. A prima respondeu com a foto do peixe.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.popularidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "governo_que_voce_elegeu_bloco_do_trabalho",
+    "idade": [
+      18,
+      95
+    ],
+    "condicoes": {
+      "pais.governo": "bloco_do_trabalho",
+      "marcaHa": [
+        {
+          "marca": "voto_bloco_do_trabalho",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 8,
+    "peso": 6,
+    "texto": "O bloco do trabalho, em que você votou, abriu canteiro de obra em todo canto. O desemprego está em {pais.desemprego}%, a sua rua está em buracos e a placa promete para março.",
+    "resumo": "viu de perto o governo em que votou",
+    "escolhas": [
+      {
+        "texto": "Vender almoço para a obra",
+        "resumo": "vendeu almoço para os operários da obra",
+        "resultado": {
+          "texto": "Trinta marmitas por dia, durante seis meses. O mestre de obras repetia o feijão.",
+          "efeitos": {
+            "dinheiro": 2600,
+            "saude": -1,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Entrar no sindicato",
+        "resumo": "entrou no sindicato",
+        "resultado": {
+          "texto": "A reunião começa às sete e termina quando acaba o café. Você aprendeu a pedir a palavra.",
+          "efeitos": {
+            "eu.popularidade": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Esperar o março da placa",
+        "resumo": "esperou a obra ficar pronta",
+        "resultado": {
+          "texto": "Março veio. A placa trocou para setembro.",
+          "efeitos": {
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "governo_que_voce_elegeu_coalizao_dos_costumes",
+    "idade": [
+      18,
+      95
+    ],
+    "condicoes": {
+      "pais.governo": "coalizao_dos_costumes",
+      "marcaHa": [
+        {
+          "marca": "voto_coalizao_dos_costumes",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 8,
+    "peso": 6,
+    "texto": "A coalizão dos costumes, em que você votou, trouxe viatura para a praça e tirou a verba da biblioteca. O domingo ficou mais calmo; a tarde de terça, mais comprida.",
+    "resumo": "viu de perto o governo em que votou",
+    "escolhas": [
+      {
+        "texto": "Abrir a garagem para as crianças lerem",
+        "resumo": "abriu uma biblioteca na garagem",
+        "resultado": {
+          "texto": "Sessenta livros, dois tapetes e um cartaz torto. Na segunda semana, faltou tapete.",
+          "efeitos": {
+            "felicidade": 3,
+            "dinheiro": -400,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Aproveitar o domingo na praça",
+        "resumo": "voltou a passar o domingo na praça",
+        "resultado": {
+          "texto": "Cadeira de praia, garrafa de café e a conversa que o portão fechado tinha interrompido.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Discutir com a sobrinha no almoço",
+        "resumo": "discutiu política no almoço de domingo",
+        "resultado": {
+          "texto": "Ela trouxe dados. Você trouxe a sobremesa. Ninguém convenceu ninguém, e o pudim acabou.",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 1
+          }
         }
       }
     ]
@@ -987,7 +1400,7 @@
     "idade": [16, 75],
     "condicoes": {
       "pais.aprovacao": { "max": 34 },
-      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao", "regime"]
+      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao", "corrente_verde", "bloco_do_trabalho", "coalizao_dos_costumes", "regime"]
     },
     "repetivel": true,
     "intervalo": 6,
@@ -998,6 +1411,9 @@
         { "se": { "pais.governo": "bloco_liberal" }, "texto": "o bloco liberal" },
         { "se": { "pais.governo": "alianca_da_ordem" }, "texto": "a aliança da ordem" },
         { "se": { "pais.governo": "centrao" }, "texto": "o centrão" },
+        { "se": { "pais.governo": "corrente_verde" }, "texto": "a corrente verde" },
+        { "se": { "pais.governo": "bloco_do_trabalho" }, "texto": "o bloco do trabalho" },
+        { "se": { "pais.governo": "coalizao_dos_costumes" }, "texto": "a coalizão dos costumes" },
         { "texto": "o governo" }
       ]
     },

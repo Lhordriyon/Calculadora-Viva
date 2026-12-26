@@ -1239,9 +1239,9 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
       }
       return t;
     })(),
-    votos: e.historico.filter((h) => h.ref === 'primeiro_voto' || h.ref === 'eleicao_geral').length,
+    votos: e.historico.filter((h) => h.ref === 'primeiro_voto' || h.ref === 'eleicao_geral' || h.ref === 'eleicao_das_bandeiras').length,
     votosQueElegeram: (() => {
-      const votos = new Set(e.historico.filter((h) => h.ref === 'primeiro_voto' || h.ref === 'eleicao_geral').map((h) => h.id));
+      const votos = new Set(e.historico.filter((h) => h.ref === 'primeiro_voto' || h.ref === 'eleicao_geral' || h.ref === 'eleicao_das_bandeiras').map((h) => h.id));
       return e.historico.filter((h) => h.ref?.startsWith('governo:') && (h.causas ?? []).some((id) => votos.has(id))).length;
     })(),
     viradas: e.historico.filter((h) => h.ref?.startsWith('ciclo:')).length,

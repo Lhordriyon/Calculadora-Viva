@@ -19,6 +19,7 @@ import type { DefBem } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { FREQUENCIA_DAS_FASES } from './pais.ts';
 import { novaEntidade } from './pessoas.ts';
+import { CHAO_DO_BEM, VIDA_DO_BEM } from './regras.ts';
 import {
   ALUGUEL_DA_MORADIA,
   ANOS_PARA_LEILAO,
@@ -256,7 +257,9 @@ export function regraDosBens(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     // A valorização própria vale até o teto do bem diante do preço justo (o do catálogo andando com a fronteira do mundo);
     // acima dele, o valor volta (etapa 02, TETO_DO_BEM).
     const acima = Math.log(Math.max(1, valor) / Math.max(1, def.preco * (fronteiraEm(e.ano) / fronteiraEm(ANO_DOS_PRECOS))));
-    const propria = acima < TETO_DO_BEM.acima ? def.valorizacao : -TETO_DO_BEM.volta * (acima - TETO_DO_BEM.acima);
+    // Do outro lado há o chão: nem trezentos anos de mercado ruim fazem uma sala comercial valer menos que o terreno.
+    const chao = (imovel || def.categoria === 'midia') && acima < -CHAO_DO_BEM.abaixo ? CHAO_DO_BEM.volta * (-CHAO_DO_BEM.abaixo - acima) : 0;
+    const propria = chao + (acima < TETO_DO_BEM.acima ? def.valorizacao : -TETO_DO_BEM.volta * (acima - TETO_DO_BEM.acima));
     const anda = propria + (imovel ? (mercado - medio) * 0.8 : 0) + normal(ramo(sorteio, b.id), 0, def.desvio ?? (imovel ? 0.03 : 0.02));
     let novo = Math.max(0, valor * (1 + anda));
     if (def.categoria === 'veiculo') novo = Math.max(novo, def.preco * PISO_VEICULO);
@@ -275,6 +278,34 @@ export function regraDosBens(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   if (midias > 0 && influencia < 100) somar(e, reg, 'eu', 'influencia', Math.min(100 - influencia, INFLUENCIA_DA_MIDIA * midias), 'midia');
   if (manutencao >= 1) movimentar(e, reg, { dinheiro: -manutencao, contraparte: 'mercado' }, 'eu', 'manutencao');
   regraDosFinanciamentos(e, c, reg);
+  acabarOsVelhos(e, c, sorteio);
+}
+
+/** Carro e cavalo não duram para sempre: depois de certa idade, cada ano pode ser o último, e o que sobra não vale venda. */
+function acabarOsVelhos(e: EstadoVida, c: Conteudo, sorteio: ReturnType<typeof raiz>): void {
+  const acabou: { b: Entidade; def: DefBem }[] = [];
+  for (const b of bensDe(e)) {
+    const def = defDoBem(c, b);
+    const limite = def?.id === 'cavalo' ? VIDA_DO_BEM.cavalo : def?.categoria === 'veiculo' ? VIDA_DO_BEM.veiculo : 0;
+    if (!def || limite === 0 || e.ano - (b.nascimento ?? e.ano) < limite || financiamentoDe(e, b.id)) continue;
+    if (Math.abs(normal(ramo(sorteio, `fim:${b.id}`), 0, 1)) < 1.34) continue;
+    acabou.push({ b, def });
+  }
+  if (acabou.length === 0) return;
+  const r: Mudanca[] = [];
+  const cavalos = acabou.filter((x) => x.def.id === 'cavalo');
+  const carros = acabou.filter((x) => x.def.id !== 'cavalo');
+  const frases = [
+    cavalos.length > 0 ? (cavalos.length === 1 ? 'O cavalo de raça morreu de velho, no pasto que era só dele.' : `${cavalos.length} cavalos de raça morreram de velhos.`) : '',
+    carros.length > 0 ? `${carros.map((x) => comDefinido(x.def)).join(', ').replace(/^./, (l) => l.toUpperCase())} ${carros.length === 1 ? 'não pega mais: foi para o ferro-velho.' : 'não pegam mais: foram para o ferro-velho.'}` : '',
+  ].filter(Boolean);
+  const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'bem:fim', texto: frases.join(' '), resumo: `perdeu ${acabou.map((x) => comDefinido(x.def)).join(', ')} pela idade` });
+  for (const { b, def } of acabou) {
+    somar(e, r, b.id, 'valor', -(b.n['valor'] ?? 0), 'bens');
+    delete e.entidades[b.id];
+    if (!bensDe(e).some((x) => defDoBem(c, x)?.marca === def.marca)) perder(e, r, 'eu', def.marca);
+  }
+  lancar(e, entrada, r);
 }
 
 /**

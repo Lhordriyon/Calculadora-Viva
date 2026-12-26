@@ -3,7 +3,7 @@
  * governa nomeia e decide se a autarquia é autônoma; a autonomia sobrevive ao mandato, a nomeação não. As licitações
  * nascem do que o país tem de pior, e quem ganha tem contrato de oito anos, com proteção contra a concorrência.
  */
-import { empresasDe, refDaEmpresa } from './campos.ts';
+import { donaDe, empresaDoRegistro, empresasDe, refDaEmpresa } from './campos.ts';
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { AreaDaObra, DefObra } from './esquema.ts';
@@ -160,12 +160,18 @@ export function chanceDoLance(e: EstadoVida, c: Conteudo, x: Entidade, preco: Pr
   const p = 0.42 + PRECOS_DO_LANCE[preco].chance * (tecnico ? 1.2 : 1) + ((x.n['qualidade'] ?? 50) - 50) / 220 + ((x.n['marca'] ?? 50) - 50) / 400 + influenciaPolitica(e, c) / (tecnico ? 1000 : 450) + (jogadorGoverna(e, c) ? 0.25 : 0);
   return Math.max(0.05, Math.min(0.95, p));
 }
+/** Quem põe a garantia: a empresa que disputa ou, se o caixa dela não alcança, a controladora (a do grupo com o dinheiro). */
+export function fiadora(e: EstadoVida, x: Entidade, garantia: number): Entidade | null {
+  if (livreDe(e, x) >= garantia) return x;
+  const dona = empresaDoRegistro(e, donaDe(x));
+  return dona && dona.vivo !== false && (x.n['participacao'] ?? 1) > 0.5 && livreDe(e, dona) >= garantia ? dona : null;
+}
 export function motivoDoLance(e: EstadoVida, c: Conteudo, id: string): string | null {
   const ed = editaisDoAno(e, c).find((x) => x.obra.id === id);
   if (!ed) return 'este edital já fechou';
   if (!ed.empresa) return `precisa de uma empresa de ${c.setores.get(ed.obra.setor)?.nome ?? ed.obra.setor}`;
   if (num(e, `lance_${id}`) === e.ano) return 'você já disputou este edital';
-  return livreDe(e, ed.empresa) >= ed.garantia ? null : `faltam ${reais(ed.garantia - livreDe(e, ed.empresa))} no caixa dela para a garantia`;
+  return fiadora(e, ed.empresa, ed.garantia) ? null : `faltam ${reais(ed.garantia - livreDe(e, ed.empresa))} no caixa dela para a garantia`;
 }
 export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, preco: PrecoDoLance): { texto: string; resumo: string } {
   const { obra, valor, garantia, empresa } = editaisDoAno(e, c).find((x) => x.obra.id === id)!;
@@ -173,7 +179,7 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
   porNum(e, reg, `lance_${id}`, e.ano);
   const chance = chanceDoLance(e, c, x, preco);
   if (aleatorio(e.rng) >= chance) {
-    pagar(e, reg, x, garantia * 0.2, 'mercado', 'licitacao');
+    pagar(e, reg, fiadora(e, x, garantia)!, garantia * 0.2, 'mercado', 'licitacao');
     const porque = preco === 'alto' ? 'A proposta vencedora era bem mais barata.' : (x.n['qualidade'] ?? 50) < 50 ? 'A comissão achou a qualidade abaixo do pedido.' : 'Outra empresa fez a mesma conta e tirou um pouco mais.';
     return { texto: `${x.nome} perdeu a licitação (${obra.nome}). ${porque} Ficaram ${reais(garantia * 0.2)} em papelada.`, resumo: `perdeu uma licitação (${obra.nome})` };
   }
@@ -219,14 +225,15 @@ function anoDosContratos(e: EstadoVida, c: Conteudo): void {
     const margem = preco.margem + ((x.n['qualidade'] ?? 50) - 50) / 1500 - (atrasa ? 0.18 : 0);
     receber(e, reg, x, valor, 'tesouro', 'licitacao');
     pagar(e, reg, x, Math.min(valor * (1 - margem), Math.max(0, x.n['caixa'] ?? 0)), 'mercado', 'licitacao');
-    const peso = Math.min(1.5, valor / (pibDaqui(e) * 0.0005));
-    porNum(e, reg, `obra_${o.area}`, Math.round((num(e, `obra_${o.area}`) + peso * (atrasa ? 0.2 : 0.35 + (x.n['qualidade'] ?? 50) / 200)) * 100) / 100);
+    // O contrato pequeno melhora uma cidade, e o grande, o país: nunca some na conta.
+    const peso = Math.max(0.05, Math.min(1.5, valor / (pibDaqui(e) * 0.0005)));
+    porNum(e, reg, `obra_${o.area}`, Math.round((num(e, `obra_${o.area}`) + peso * (atrasa ? 0.2 : 0.35 + (x.n['qualidade'] ?? 50) / 200)) * 1000) / 1000);
     if (!atrasa) somar(e, reg, x.id, 'concorrente', -1, 'licitacao');
   }
   // O que foi construído envelhece: sem obra nova, some em algumas décadas.
   for (const a of ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const) {
     const v = num(e, `obra_${a}`);
-    if (v > 0) porNum(e, reg, `obra_${a}`, v < 0.05 ? 0 : Math.round(v * 97) / 100);
+    if (v > 0) porNum(e, reg, `obra_${a}`, v < 0.005 ? 0 : Math.round(v * 970) / 1000);
   }
   if (reg.length === 0) return;
   if (atrasos.length > 0) contar(e, 'atraso', `A obra atrasou (${atrasos[0]}). O custo subiu, a empresa pagou a diferença, e a placa com a data de entrega ganhou um adesivo.`, `atrasou uma obra pública (${atrasos[0]})`, reg, decisao(e, 'frente:lance'));

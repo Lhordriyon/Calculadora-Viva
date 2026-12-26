@@ -24,6 +24,7 @@ import {
   TIPOS_FAMILIA,
   TIPOS_STORYLET,
   VERBOS,
+  REGIMES, IDEOLOGIAS, FES, CARENCIAS, AREAS_DA_CIENCIA, AREAS_DA_OBRA,
 } from './constantes.ts';
 
 export { ATRIBUTOS, PAPEIS, PAPEIS_FIXOS, PAPEIS_NOVOS, VERBOS, type Papel, type Verbo } from './constantes.ts';
@@ -877,6 +878,10 @@ export const DefGoverno = z.strictObject({
     comercio: z.number().int().min(0).max(2),
     pesquisa: z.number().int().min(0).max(2),
     defesa: z.number().int().min(0).max(2),
+    infraestrutura: z.number().int().min(0).max(2),
+    ambiente: z.number().int().min(0).max(2),
+    trabalho: z.number().int().min(0).max(2),
+    cultura: z.number().int().min(0).max(2),
   }),
   /** Os países de fora de quem o bloco se aproxima no governo (a relação com eles sobe, com os rivais deles cai). */
   aproxima: z.array(z.enum(PARCEIROS)).optional(),
@@ -1062,19 +1067,13 @@ export type DefSegredo = Mundo['segredos'][number];
 // ---------------------------------------------------------------- as frentes (frentes.json): o mundo que não se esgota
 
 /** Como um país se governa (nacoes.ts): decide a velocidade, o preço e o risco de trabalhar lá. */
-export const REGIMES = ['democracia', 'parlamento', 'monarquia', 'partido', 'militar', 'teocracia', 'federacao'] as const;
 export type RegimeDeNacao = (typeof REGIMES)[number];
-export const IDEOLOGIAS = ['liberal', 'conservadora', 'social', 'trabalhista', 'verde', 'nacionalista', 'tecnocrata', 'comunitaria'] as const;
 export type Ideologia = (typeof IDEOLOGIAS)[number];
-export const FES = ['crista', 'muculmana', 'hindu', 'budista', 'tradicional', 'varias', 'nenhuma'] as const;
 export type Fe = (typeof FES)[number];
 /** O que falta ao povo de um país, e uma empresa pode oferecer. */
-export const CARENCIAS = ['agua', 'energia', 'saude', 'escola', 'rede', 'transporte', 'comida', 'credito'] as const;
 export type Carencia = (typeof CARENCIAS)[number];
-export const AREAS_DA_CIENCIA = ['saude', 'vida', 'energia', 'alimento', 'clima', 'computacao', 'robotica', 'materiais', 'mente', 'cidades', 'sociedade', 'espaco'] as const;
 export type AreaDaCiencia = (typeof AREAS_DA_CIENCIA)[number];
 /** A área do país que uma obra pública melhora. */
-export const AREAS_DA_OBRA = ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const;
 export type AreaDaObra = (typeof AREAS_DA_OBRA)[number];
 
 const frase = z.string().min(2);

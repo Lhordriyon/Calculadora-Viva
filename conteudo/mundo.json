@@ -1851,6 +1851,166 @@
       "efeitos": {},
       "subir": { "texto": "O Banco Central ligou a impressora para o governo pagar as contas. Hoje sobra dinheiro; o preço do pão fica sabendo amanhã.", "resumo": "mandou o Banco Central imprimir mais dinheiro" },
       "baixar": { "texto": "O Banco Central desligou a impressora e passou a enxugar o que sobra. A inflação vai ceder, devagar, e o crédito some antes dela.", "resumo": "segurou a emissão de dinheiro" }
+    },
+    {
+      "id": "infraestrutura",
+      "nome": "Obras e transporte",
+      "niveis": [
+        "paradas",
+        "regulares",
+        "aceleradas"
+      ],
+      "descricao": "Estrada, porto, metrô e esgoto. A obra custa agora, atrapalha o trânsito e faz a economia andar por muitos anos.",
+      "efeitos": {
+        "gasto": [
+          -0.8,
+          0,
+          0.9
+        ],
+        "potencial": [
+          -0.3,
+          0,
+          0.35
+        ],
+        "aprovacao": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "subir": {
+        "texto": "Canteiro de obra em todo estado. O trânsito piora hoje para melhorar um dia, e a placa com o seu nome já está pronta.",
+        "resumo": "acelerou as obras do país"
+      },
+      "baixar": {
+        "texto": "As obras pararam no meio. O viaduto liga a avenida a coisa nenhuma, mas a conta fechou.",
+        "resumo": "parou as obras do país"
+      }
+    },
+    {
+      "id": "ambiente",
+      "nome": "Meio ambiente",
+      "niveis": [
+        "liberado",
+        "regular",
+        "protegido"
+      ],
+      "descricao": "Fiscal na floresta e limite para a chaminé: o ar e a água melhoram, adoece menos gente e o mundo aprova. Parte da indústria cresce mais devagar.",
+      "efeitos": {
+        "gasto": [
+          -0.1,
+          0,
+          0.2
+        ],
+        "potencial": [
+          0.2,
+          0,
+          -0.2
+        ],
+        "saude": [
+          -5,
+          0,
+          6
+        ],
+        "relacao": [
+          -6,
+          0,
+          5
+        ]
+      },
+      "subir": {
+        "texto": "Fiscal com barco, drone e caneta. O rio melhora, a chaminé reclama e o mundo manda parabéns.",
+        "resumo": "passou a proteger o meio ambiente"
+      },
+      "baixar": {
+        "texto": "A licença sai no mesmo dia. A indústria comemora, o rio muda de cor e os parceiros mandam carta.",
+        "resumo": "afrouxou a proteção do meio ambiente"
+      }
+    },
+    {
+      "id": "trabalho",
+      "nome": "Leis do trabalho",
+      "niveis": [
+        "flexíveis",
+        "regulares",
+        "protegidas"
+      ],
+      "descricao": "Mais proteção põe salário e descanso na conta de quem trabalha e tira gente da pobreza; contratar fica mais caro e a economia anda um pouco mais devagar.",
+      "efeitos": {
+        "potencial": [
+          0.25,
+          0,
+          -0.25
+        ],
+        "pobreza": [
+          3,
+          0,
+          -4
+        ],
+        "renda": [
+          -0.02,
+          0,
+          0.03
+        ],
+        "inflacao": [
+          -0.2,
+          0,
+          0.3
+        ],
+        "aprovacao": [
+          -2,
+          0,
+          2
+        ]
+      },
+      "subir": {
+        "texto": "Salário maior e domingo em casa. As empresas fizeram conta, e quem trabalha fez churrasco.",
+        "resumo": "protegeu mais quem trabalha"
+      },
+      "baixar": {
+        "texto": "Contratar ficou mais barato, e demitir também. Abriram vagas; o domingo virou dia útil.",
+        "resumo": "flexibilizou as leis do trabalho"
+      }
+    },
+    {
+      "id": "cultura",
+      "nome": "Cultura e esporte",
+      "niveis": [
+        "sem verba",
+        "regular",
+        "em toda praça"
+      ],
+      "descricao": "Quadra aberta, biblioteca e oficina de música: menos jovem sozinho na rua, mais gente aprendendo. Custa pouco e aparece devagar.",
+      "efeitos": {
+        "gasto": [
+          -0.1,
+          0,
+          0.2
+        ],
+        "violencia": [
+          3,
+          0,
+          -4
+        ],
+        "educacao": [
+          -3,
+          0,
+          4
+        ],
+        "aprovacao": [
+          0,
+          0,
+          1
+        ]
+      },
+      "subir": {
+        "texto": "Quadra iluminada até as dez e oficina de música no sábado. A praça voltou a ter dono: todo mundo.",
+        "resumo": "levou cultura e esporte às praças"
+      },
+      "baixar": {
+        "texto": "A quadra ganhou um cadeado, e a biblioteca, um horário que ninguém consegue cumprir.",
+        "resumo": "cortou a verba da cultura e do esporte"
+      }
     }
   ],
   "governos": [
@@ -1858,7 +2018,7 @@
       "id": "frente_popular",
       "nome": "a frente popular",
       "promessa": "comida no prato, posto de saúde e escola boa, pagos por quem pode mais",
-      "politicas": { "moeda": 1, "impostos": 2, "social": 2, "saude": 2, "educacao": 2, "seguranca": 1, "comercio": 1, "pesquisa": 2, "defesa": 0 },
+      "politicas": { "moeda": 1, "impostos": 2, "social": 2, "saude": 2, "educacao": 2, "seguranca": 1, "comercio": 1, "pesquisa": 2, "defesa": 0, "infraestrutura": 1, "ambiente": 1, "trabalho": 2, "cultura": 2 },
       "eleito": true,
       "aproxima": ["pacto", "celeste"]
     },
@@ -1866,7 +2026,7 @@
       "id": "bloco_liberal",
       "nome": "o bloco liberal",
       "promessa": "menos imposto, menos Estado e a economia andando com as próprias pernas",
-      "politicas": { "moeda": 0, "impostos": 0, "social": 0, "saude": 0, "educacao": 1, "seguranca": 1, "comercio": 0, "pesquisa": 0, "defesa": 1 },
+      "politicas": { "moeda": 0, "impostos": 0, "social": 0, "saude": 0, "educacao": 1, "seguranca": 1, "comercio": 0, "pesquisa": 0, "defesa": 1, "infraestrutura": 1, "ambiente": 0, "trabalho": 0, "cultura": 0 },
       "eleito": true,
       "aproxima": ["federacao", "liga"]
     },
@@ -1874,7 +2034,7 @@
       "id": "alianca_da_ordem",
       "nome": "a aliança da ordem",
       "promessa": "polícia na rua, contas em dia e o resto depois",
-      "politicas": { "moeda": 1, "impostos": 1, "social": 0, "saude": 1, "educacao": 0, "seguranca": 2, "comercio": 2, "pesquisa": 1, "defesa": 2 },
+      "politicas": { "moeda": 1, "impostos": 1, "social": 0, "saude": 1, "educacao": 0, "seguranca": 2, "comercio": 2, "pesquisa": 1, "defesa": 2, "infraestrutura": 1, "ambiente": 1, "trabalho": 1, "cultura": 0 },
       "eleito": true,
       "aproxima": ["federacao"]
     },
@@ -1882,16 +2042,88 @@
       "id": "centrao",
       "nome": "o centrão",
       "promessa": "um pouco de tudo para todo mundo, desde que sobrem cargos",
-      "politicas": { "moeda": 1, "impostos": 1, "social": 1, "saude": 1, "educacao": 1, "seguranca": 1, "comercio": 1, "pesquisa": 1, "defesa": 1 },
+      "politicas": { "moeda": 1, "impostos": 1, "social": 1, "saude": 1, "educacao": 1, "seguranca": 1, "comercio": 1, "pesquisa": 1, "defesa": 1, "infraestrutura": 2, "ambiente": 1, "trabalho": 1, "cultura": 1 },
       "gasto": 1,
       "aprovacao": 4,
       "eleito": true
     },
     {
+      "id": "corrente_verde",
+      "nome": "a corrente verde",
+      "promessa": "rio limpo, energia do sol e uma economia que não come a própria casa",
+      "politicas": {
+        "moeda": 1,
+        "impostos": 2,
+        "social": 1,
+        "saude": 1,
+        "educacao": 2,
+        "seguranca": 1,
+        "comercio": 1,
+        "pesquisa": 2,
+        "defesa": 0,
+        "infraestrutura": 1,
+        "ambiente": 2,
+        "trabalho": 1,
+        "cultura": 1
+      },
+      "eleito": true,
+      "aproxima": [
+        "liga"
+      ]
+    },
+    {
+      "id": "bloco_do_trabalho",
+      "nome": "o bloco do trabalho",
+      "promessa": "fábrica aberta, obra na rua e salário que chega ao fim do mês",
+      "politicas": {
+        "moeda": 1,
+        "impostos": 1,
+        "social": 1,
+        "saude": 1,
+        "educacao": 1,
+        "seguranca": 1,
+        "comercio": 2,
+        "pesquisa": 1,
+        "defesa": 1,
+        "infraestrutura": 2,
+        "ambiente": 0,
+        "trabalho": 2,
+        "cultura": 1
+      },
+      "eleito": true,
+      "aproxima": [
+        "pacto"
+      ]
+    },
+    {
+      "id": "coalizao_dos_costumes",
+      "nome": "a coalizão dos costumes",
+      "promessa": "família, fé e rua tranquila, com pouco imposto",
+      "politicas": {
+        "moeda": 1,
+        "impostos": 0,
+        "social": 1,
+        "saude": 1,
+        "educacao": 0,
+        "seguranca": 2,
+        "comercio": 1,
+        "pesquisa": 0,
+        "defesa": 2,
+        "infraestrutura": 1,
+        "ambiente": 0,
+        "trabalho": 1,
+        "cultura": 0
+      },
+      "eleito": true,
+      "aproxima": [
+        "federacao"
+      ]
+    },
+    {
       "id": "regime",
       "nome": "o regime",
       "promessa": "ordem, progresso e nenhuma pergunta",
-      "politicas": { "moeda": 2, "impostos": 1, "social": 0, "saude": 0, "educacao": 0, "seguranca": 2, "comercio": 2, "pesquisa": 2, "defesa": 2 },
+      "politicas": { "moeda": 2, "impostos": 1, "social": 0, "saude": 0, "educacao": 0, "seguranca": 2, "comercio": 2, "pesquisa": 2, "defesa": 2, "infraestrutura": 2, "ambiente": 0, "trabalho": 0, "cultura": 0 },
       "eleito": false,
       "aproxima": ["celeste"]
     }

@@ -23,7 +23,7 @@ export function Portal({ abrir, vida }: { abrir: () => void; vida: EstadoVida })
   if (!vida.vivo || vida.idade < 18 || (!empresasDe(vida).length && !prontas(vida).length)) return null;
   const atual = emCurso(vida);
   return <button type="button" class="hz-portal" onClick={abrir}>
-    <span><b>Pesquisa</b>
+    <span><b>Laboratório da cidade</b>
       <small>{atual ? `Em curso: ${atual.p.nome}` : prontas(vida).length ? 'O que já se descobriu, e o que vem depois' : 'Pôr uma pergunta para alguém responder'}</small>
     </span><span aria-hidden="true">›</span>
   </button>;
@@ -40,7 +40,7 @@ export function Fazer({ vida, conteudo, aoOperar, op, texto, principal }: Props 
 
 export function Horizontes(props: Props & { aoFechar: () => void; empresas: () => void }) {
   const e = props.vida;
-  return <Folha id="titulo-horizontes" titulo="Pesquisa" aoFechar={props.aoFechar}>
+  return <Folha id="titulo-horizontes" titulo="Laboratório da cidade" aoFechar={props.aoFechar}>
     <div class="hz">
       {e.pendente && <p role="status">Responda primeiro ao que aconteceu este ano.</p>}
       <Pergunta {...props} />

@@ -7,7 +7,8 @@
  * o que as patentes rendem por ano.
  */
 import type { Conteudo } from './conteudo.ts';
-import { AREAS_DA_CIENCIA, type AreaDaCiencia, type DefArea } from './esquema.ts';
+import { AREAS_DA_CIENCIA } from './constantes.ts';
+import type { AreaDaCiencia, DefArea } from './esquema.ts';
 import { avancoDa, contar, decisao, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe } from './frentes.ts';
 import { perder, somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
@@ -84,10 +85,11 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   }
   let verba = verbaDoAno(e);
   if (num(e, 'ciencia_extra') > 0) porNum(e, reg, 'ciencia_extra', 0);
-  if (!(verba > 0)) {
+  // Num ano sem passo nenhum, o que as patentes renderam ainda vai para o livro.
+  const soPatentes = (): void => {
     if (reg.length > 0) contar(e, 'patentes', `As patentes renderam ${reais(royalties)}.`, 'recebeu das patentes', reg, decisao(e, 'frente:ciencia'), true);
-    return;
-  }
+  };
+  if (!(verba > 0)) return soPatentes();
   const foco = txt(e, 'ciencia_area');
   const areas = AREAS_DA_CIENCIA.filter((a) => !foco || a === foco);
   const escolhida = chaveDaLinha(e);
@@ -122,7 +124,7 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
     if (!aberta) novas += p.custo * 0.14;
     if (passos % 10 === 0) chegaram.push({ a: p.a, i: p.i, geracao: passos / 10 });
   }
-  if (gasto <= 0) return;
+  if (gasto <= 0) return soPatentes();
   pagar(e, reg, x, gasto, 'mercado', 'pesquisa');
   for (const [a, v] of peso) porNum(e, reg, `cie_${a}`, Math.round((num(e, `cie_${a}`) + v) * 100) / 100);
   if (novas >= 1) porNum(e, reg, 'royalties', Math.round(num(e, 'royalties') + novas));

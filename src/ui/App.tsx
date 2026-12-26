@@ -15,6 +15,7 @@ import { caminhoNaoTomado, escolhasGravadas, novaGravacao, type Comando } from '
 import { Abertura } from './Abertura.tsx';
 import { Cabecalho } from './Cabecalho.tsx';
 import { Carreira } from './Carreira.tsx';
+import { Expansao } from './Expansao.tsx';
 import { Horizontes } from './Horizontes.tsx';
 import { Dinheiro } from './Dinheiro.tsx';
 import { CartaoVida, type VidaNaoVivida } from './CartaoVida.tsx';
@@ -61,7 +62,7 @@ const endereco = (() => {
   }
 })();
 
-type Folha = 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'empresas' | null;
+type Folha = 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | null;
 
 export function App() {
   const [save, setSave] = useState<Save>(() => carregar(conteudo));
@@ -344,10 +345,11 @@ export function App() {
           aoFechar={() => setFolha(null)}
         />
       )}
-      {(folha === 'dinheiro' || folha === 'empresas') && <Dinheiro iniciarEmpresas={folha === 'empresas'} aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {(folha === 'dinheiro' || folha === 'empresas') && <Dinheiro iniciarEmpresas={folha === 'empresas'} aoExpansao={() => setFolha('expansao')} aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {folha === 'expansao' && <Expansao abrirCidade={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'horizontes' && <Horizontes vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} empresas={() => setFolha('empresas')} />}
       {folha === 'carreira' && <Carreira vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'pais' && <Pais vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {folha === 'pais' && <Pais aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={conteudo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} />}
       {tropeco && (

@@ -1,0 +1,387 @@
+[
+  {
+    "id": "rua_em_obra",
+    "idade": [
+      20,
+      85
+    ],
+    "condicoes": {
+      "pais.pol_infraestrutura": {
+        "min": 2
+      }
+    },
+    "peso": 3,
+    "texto": "A obra do governo chegou à sua rua: esgoto novo, calçada nova e uma retroescavadeira às seis da manhã, todo dia, menos quando combinam.",
+    "resumo": "viveu meses com a rua em obra",
+    "escolhas": [
+      {
+        "texto": "Levar café para a turma",
+        "resumo": "levou café para a turma da obra",
+        "resultado": {
+          "texto": "No terceiro café, perguntaram se a sua calçada precisava de rampa. Precisava.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.popularidade": 2,
+            "dinheiro": -90
+          }
+        }
+      },
+      {
+        "texto": "Alugar a garagem para o material",
+        "resumo": "alugou a garagem para o material da obra",
+        "resultado": {
+          "texto": "Quatro meses de aluguel e um pó que ainda sai do sofá.",
+          "efeitos": {
+            "dinheiro": 2800,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Ligar para a ouvidoria",
+        "resumo": "reclamou da obra na ouvidoria",
+        "resultado": {
+          "texto": "Protocolo de dezoito números. A retroescavadeira passou a chegar às seis e quinze.",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "viaduto_pela_metade",
+    "idade": [
+      18,
+      85
+    ],
+    "condicoes": {
+      "pais.pol_infraestrutura": {
+        "max": 0
+      }
+    },
+    "peso": 3,
+    "texto": "A obra do viaduto parou. A pista sobe, faz uma curva bonita e termina no ar, com um cone de cada lado.",
+    "resumo": "viu a obra do bairro parar pela metade",
+    "escolhas": [
+      {
+        "texto": "Fazer uma feira embaixo dele",
+        "resumo": "ajudou a montar uma feira embaixo do viaduto parado",
+        "resultado": {
+          "texto": "Sombra grátis, público garantido. Aos sábados, o viaduto finalmente serve para alguma coisa.",
+          "efeitos": {
+            "felicidade": 3,
+            "dinheiro": 700,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Cobrar a prefeitura com os vizinhos",
+        "resumo": "cobrou a prefeitura pela obra parada",
+        "resultado": {
+          "texto": "Foram doze à reunião. Saíram com uma data e a desconfiança de sempre.",
+          "efeitos": {
+            "eu.popularidade": 3,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Achar outro caminho",
+        "resumo": "mudou de caminho por causa da obra parada",
+        "resultado": {
+          "texto": "Vinte minutos a mais por dia. Você conheceu três padarias.",
+          "efeitos": {
+            "felicidade": -1,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rio_do_bairro",
+    "idade": [
+      12,
+      85
+    ],
+    "condicoes": {
+      "pais.pol_ambiente": {
+        "min": 2
+      }
+    },
+    "peso": 3,
+    "texto": "O córrego atrás da escola foi fechado aos canos clandestinos. Em um ano, apareceu um peixe. Pequeno, mas deu notícia.",
+    "resumo": "viu o rio do bairro voltar",
+    "escolhas": [
+      {
+        "texto": "Entrar no mutirão da margem",
+        "resumo": "entrou no mutirão da margem do rio",
+        "resultado": {
+          "texto": "Saíram do mato dois pneus, uma geladeira e um sofá em bom estado. O sofá alguém levou.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Levar alguém para ver",
+        "resumo": "levou a família para ver o rio",
+        "resultado": {
+          "texto": "Ficaram olhando a água dez minutos, sem celular. O peixe não apareceu, e ninguém achou ruim.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cheiro_da_fabrica",
+    "idade": [
+      16,
+      85
+    ],
+    "condicoes": {
+      "pais.pol_ambiente": {
+        "max": 0
+      }
+    },
+    "peso": 3,
+    "texto": "Com a fiscalização frouxa, a fábrica perto de casa trocou o filtro por uma promessa. À tarde, o bairro inteiro sente o cheiro.",
+    "resumo": "viveu com a fumaça da fábrica",
+    "escolhas": [
+      {
+        "texto": "Juntar assinaturas",
+        "resumo": "juntou assinaturas contra a fumaça",
+        "resultado": {
+          "texto": "Quatrocentos nomes e uma reunião. A fábrica instalou meio filtro.",
+          "efeitos": {
+            "eu.popularidade": 4,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Fechar as janelas",
+        "resumo": "passou a tarde de janela fechada",
+        "resultado": {
+          "texto": "O ventilador gira o mesmo ar. A tosse começou em agosto.",
+          "efeitos": {
+            "saude": -3
+          }
+        }
+      },
+      {
+        "texto": "Pedir emprego lá",
+        "resumo": "pediu emprego na fábrica da fumaça",
+        "condicoes": {
+          "idade": {
+            "min": 18
+          }
+        },
+        "resultado": {
+          "texto": "Pagam bem. De dentro, o cheiro é menor: você está acostumad{o|a} com ele em casa.",
+          "efeitos": {
+            "dinheiro": 3200,
+            "saude": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "domingo_de_folga",
+    "idade": [
+      18,
+      68
+    ],
+    "condicoes": {
+      "pais.pol_trabalho": {
+        "min": 2
+      },
+      "renda": {
+        "min": 1
+      }
+    },
+    "peso": 3,
+    "texto": "A lei nova garantiu dois domingos de folga por mês. O chefe leu em voz alta, como quem lê bula.",
+    "resumo": "ganhou dois domingos de folga por mês",
+    "escolhas": [
+      {
+        "texto": "Dormir até tarde",
+        "resumo": "dormiu até tarde no domingo de folga",
+        "resultado": {
+          "texto": "Acordou às dez, sem culpa. O corpo achou que era feriado.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Usar o dia com a família",
+        "resumo": "passou o domingo de folga com a família",
+        "resultado": {
+          "texto": "Macarrão, louça dividida e uma conversa que há meses ficava para depois.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Fazer um bico",
+        "resumo": "fez um bico no domingo de folga",
+        "resultado": {
+          "texto": "A folga rendeu. O descanso ficou para o outro domingo.",
+          "efeitos": {
+            "dinheiro": 1300,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "contrato_por_hora",
+    "idade": [
+      18,
+      60
+    ],
+    "condicoes": {
+      "pais.pol_trabalho": {
+        "max": 0
+      }
+    },
+    "peso": 3,
+    "texto": "Com as leis mais frouxas, a vaga agora é por hora: chamam quando precisam e param de chamar quando não precisam. O aplicativo da escala toca às cinco da manhã.",
+    "resumo": "encarou o trabalho por hora",
+    "escolhas": [
+      {
+        "texto": "Aceitar todas as horas",
+        "resumo": "aceitou todas as horas que ofereceram",
+        "resultado": {
+          "texto": "Entrou dinheiro em cinco semanas seguidas. Na sexta, você dormiu em pé no ônibus.",
+          "efeitos": {
+            "dinheiro": 5200,
+            "saude": -3
+          }
+        }
+      },
+      {
+        "texto": "Escolher só as boas",
+        "resumo": "escolheu as horas que valiam a pena",
+        "resultado": {
+          "texto": "Menos dinheiro e uma vida. O aplicativo passou a chamar menos.",
+          "efeitos": {
+            "dinheiro": 1800,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Estudar no tempo que sobra",
+        "resumo": "estudou entre um turno e outro",
+        "resultado": {
+          "texto": "Nas semanas sem chamada, você fez o curso inteiro. Ninguém chama por hora quem sabe isso.",
+          "efeitos": {
+            "inteligencia": 3,
+            "dinheiro": -300
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quadra_iluminada",
+    "idade": [
+      10,
+      60
+    ],
+    "condicoes": {
+      "pais.pol_cultura": {
+        "min": 2
+      }
+    },
+    "peso": 3,
+    "texto": "A quadra da praça ganhou luz, tinta e horário até as dez. Na primeira noite, tinha time esperando do lado de fora.",
+    "resumo": "ganhou uma quadra iluminada no bairro",
+    "escolhas": [
+      {
+        "texto": "Entrar no time",
+        "resumo": "entrou no time da praça",
+        "resultado": {
+          "texto": "Você joga na posição que ninguém queria. Ninguém reclama, porque você vai sempre.",
+          "efeitos": {
+            "saude": 3,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Fazer a oficina de música",
+        "resumo": "fez a oficina de música da praça",
+        "resultado": {
+          "texto": "Três acordes. Dá para tocar metade do rádio.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Olhar da arquibancada",
+        "resumo": "virou plateia da quadra",
+        "resultado": {
+          "texto": "A arquibancada tem fofoca, pipoca e opinião sobre o juiz.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "biblioteca_fechada",
+    "idade": [
+      8,
+      70
+    ],
+    "condicoes": {
+      "pais.pol_cultura": {
+        "max": 0
+      }
+    },
+    "peso": 3,
+    "texto": "A biblioteca do bairro fechou por falta de verba. Deixaram na porta três caixas de livros e um bilhete pedindo desculpa.",
+    "resumo": "viu a biblioteca do bairro fechar",
+    "escolhas": [
+      {
+        "texto": "Levar uma caixa para casa",
+        "resumo": "levou para casa os livros da biblioteca",
+        "resultado": {
+          "texto": "Quarenta livros. Dentro de um deles, uma lista de compras de 1998 e uma flor seca.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Montar uma estante no ponto de ônibus",
+        "resumo": "montou uma estante no ponto de ônibus",
+        "resultado": {
+          "texto": "Pegue um, deixe um. Em um mês, sumiram dez e apareceram catorze.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.popularidade": 3
+          }
+        }
+      }
+    ]
+  }
+]

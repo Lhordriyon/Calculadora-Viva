@@ -75,6 +75,10 @@ export const PISO_VEICULO = 0.12;
  * bens tirava do mercado mais dinheiro do que circulava. Numa vida, nenhum bem chega perto do teto.
  */
 export const TETO_DO_BEM = { acima: 1.5, volta: 0.05 } as const;
+/** O chão do imóvel e da mídia: abaixo de um terço do preço justo, o terreno e a concessão puxam de volta 5% da distância por ano. */
+export const CHAO_DO_BEM = { abaixo: 1.1, volta: 0.05 } as const;
+/** A idade a partir da qual um veículo ou um cavalo pode acabar, e a chance por ano. */
+export const VIDA_DO_BEM = { cavalo: 22, veiculo: 25, chance: 0.18 } as const;
 
 /** Poder: quanto a influência anda por ano na direção do alvo, e a popularidade de quem governa. */
 export const RITMO_INFLUENCIA = 0.25;

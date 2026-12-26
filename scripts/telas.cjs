@@ -1130,7 +1130,7 @@ async function tarefaEmpresas(browser, c) {
   try {
     if (!(await abrirFolha(page, 'dinheiro'))) return { tipo: 'empresas', ...c, rotulo: rotulo(c), erros, semBotao: true };
     await page.locator('.financas-nav button', { hasText: 'Empresas' }).click();
-    if (c.save === 'pesquisa') await page.locator('.hz-portal').click();
+    if (c.save === 'pesquisa') await page.locator('.hz-portal:not(.expansao-portal)').click();
     await espera(250);
     const m = await page.evaluate(() => {
       const raiz = [...document.querySelectorAll('[role=dialog]')].at(-1);
@@ -1667,9 +1667,9 @@ function avaliar(res) {
       onde: piorVezes ? piorVezes.rotulo : '',
     });
     const emp = de('empresas');
-    criterio(9, 'Conselho e Pesquisa abrem', emp, (x) => Number(!x.semBotao && (x.save === 'pesquisa' ? x.titulo === 'Pesquisa' : x.titulo === 'Dinheiro')), '≥', 1);
-    criterio(9, 'Conselho e Pesquisa: elementos fora da largura (tudo aberto; dois temas; 1,0, 1,15 e 1,45)', emp, (x) => x.fora?.length ?? null, '≤', 0, { porque: (x) => x.fora.slice(0, 4).join(', ') });
-    criterio(9, 'Conselho e Pesquisa: botões com menos de 44 px', emp, (x) => x.pequenos?.length ?? null, '≤', 0, { porque: (x) => x.pequenos.slice(0, 4).join(', ') });
+    criterio(9, 'Conselho e Laboratório abrem', emp, (x) => Number(!x.semBotao && (x.save === 'pesquisa' ? x.titulo === 'Laboratório da cidade' : x.titulo === 'Dinheiro')), '≥', 1);
+    criterio(9, 'Conselho e Laboratório: elementos fora da largura (tudo aberto; dois temas; 1,0, 1,15 e 1,45)', emp, (x) => x.fora?.length ?? null, '≤', 0, { porque: (x) => x.fora.slice(0, 4).join(', ') });
+    criterio(9, 'Conselho e Laboratório: botões com menos de 44 px', emp, (x) => x.pequenos?.length ?? null, '≤', 0, { porque: (x) => x.pequenos.slice(0, 4).join(', ') });
     criterio(9, 'Menu: o título é "Menu"', linhas.filter((x) => x.f === 'menu' && !x.semBotao), (x) => Number(x.tituloMenu === 'Menu'), '≥', 1, { mostrar: (p) => `"${p.m.tituloMenu}"` });
   }
   if (est && ativos.has('estatico')) {

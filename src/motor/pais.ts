@@ -455,6 +455,8 @@ function desejo(e: EstadoVida, c: Conteudo, g: DefGoverno): number {
   if (g.politicas.social === 2) w += 0.15 * Math.max(0, (n['desemprego'] ?? 8.5) - 9) + 0.04 * Math.max(0, (n['pobreza'] ?? 25) - 25);
   const gasto = c.mundo.politicas.reduce((s, p) => s + (p.efeitos.gasto?.[g.politicas[p.id]] ?? 0), 0) + (g.gasto ?? 0);
   if (gasto <= -1) w += 0.2 * Math.max(0, (n['inflacao'] ?? 4.5) - 6) + 0.02 * Math.max(0, (n['divida'] ?? 75) - 90);
+  if (g.politicas.trabalho === 2) w += 0.1 * Math.max(0, (n['desemprego'] ?? 8.5) - 8);
+  if (g.politicas.ambiente === 2) w += 0.03 * Math.max(0, 50 - (n['saude'] ?? 50));
   if (g.politicas.seguranca === 2) w += 0.08 * Math.max(0, (n['violencia'] ?? 22) - 25);
   return w;
 }

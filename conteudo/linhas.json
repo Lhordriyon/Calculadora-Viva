@@ -967,6 +967,21 @@
   },
   {
     "idade": [18, 95],
+    "condicoes": { "pais.governo": "corrente_verde" },
+    "texto": "Ano de corrente verde no governo: multa para a chaminé, painel de sol na escola e o rio de volta à cor de rio."
+  },
+  {
+    "idade": [18, 95],
+    "condicoes": { "pais.governo": "bloco_do_trabalho" },
+    "texto": "Ano de bloco do trabalho no governo: carteira assinada, capacete na cabeça e desvio na avenida."
+  },
+  {
+    "idade": [18, 95],
+    "condicoes": { "pais.governo": "coalizao_dos_costumes" },
+    "texto": "Ano de coalizão dos costumes no governo: praça vigiada, sermão no horário nobre e biblioteca de portas fechadas."
+  },
+  {
+    "idade": [18, 95],
     "condicoes": { "pais.governo": "centrao" },
     "texto": "Ano de centrão no governo: um pouco de tudo para todo mundo e uma ponte nova na cidade do relator."
   },
@@ -974,7 +989,7 @@
     "idade": [18, 95],
     "condicoes": {
       "pais.aprovacao": { "max": 30 },
-      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao"]
+      "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao", "corrente_verde", "bloco_do_trabalho", "coalizao_dos_costumes"]
     },
     "texto": "O governo está com {pais.aprovacao}% de aprovação. No bar, ninguém conhece quem votou neles."
   },

@@ -177,7 +177,7 @@ export function faltaNoPlano(e: EstadoVida, c: Conteudo, x: Entidade): number {
 }
 export function motivoDoApoio(e: EstadoVida, c: Conteudo, quem: string): string | null {
   const x = e.entidades[quem];
-  if (!x || x.vivo === false || !planoDe(c, x)) return 'essa pessoa não tem um plano em curso';
+  if (!x || x.tipo !== 'pessoa' || x.vivo === false || !planoDe(c, x)) return 'essa pessoa não tem um plano em curso';
   if (e.idade < 16) return 'só a partir dos 16 anos';
   const falta = faltaNoPlano(e, c, x);
   if (falta < 1) return 'você já ajudou com tudo o que o plano custa';
