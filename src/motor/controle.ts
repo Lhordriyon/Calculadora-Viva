@@ -138,7 +138,10 @@ export function liquidar(e:EstadoVida,reg:Mudanca[],x:Entidade,objetivo:Meta) {
   return {texto,preco,pagadora};
 }
 
-export function deliberarControle(e:EstadoVida,reg:Mudanca[],grupo:readonly Entidade[],falas:string[]) {
+/** Cada recompra do ano com o preço dela: quem conta o ano não precisa adivinhar pelo livro. */
+export interface Compra { x:Entidade; preco:number }
+
+export function deliberarControle(e:EstadoVida,reg:Mudanca[],grupo:readonly Entidade[],falas:string[],compras:Compra[]=[]) {
   const objetivo=metaDoGrupo(e);
   const comprometidas=new Set<string>();
   if(!objetivo)return comprometidas;
@@ -176,6 +179,7 @@ export function deliberarControle(e:EstadoVida,reg:Mudanca[],grupo:readonly Enti
     const feito=liquidar(e,reg,x,objetivo);
     if(feito) {
       if (parte(x)<.51-eps) comprometidas.add(feito.pagadora.id);
+      compras.push({x,preco:feito.preco});
       falas.push(feito.texto);
     } else falas.push(x.nome+' continua em '+percentual(parte(x))+'. '+cotar(e,x,objetivo).motivo);
   }

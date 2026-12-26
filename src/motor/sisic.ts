@@ -3,7 +3,7 @@
  * concorrentes usando o caixa livre de cada pessoa jurídica, sem usar a conta pessoal.
  */
 
-import { contarLotes, cotar, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
+import { type Compra, contarLotes, cotar, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
 import { parteNasEmpresas } from './campos.ts';
 import { PASTAS, CADEIRAS } from './fronteiras.ts';
 import { cadeira, descobriu } from './laboratorio.ts';
@@ -210,7 +210,8 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   const projetos: Projeto[] = [];
   const paises = destinos(e, c);
   const crise = Boolean(e.entidades.pais!.q.crise || e.entidades.pais!.q.recessao);
-  const comprometidas = deliberarControle(e,reg,grupo,falas);
+  const compras: Compra[] = [];
+  const comprometidas = deliberarControle(e,reg,grupo,falas,compras);
   const prioridade = !!metaDoGrupo(e) && grupo.some(x => (x.n.participacao ?? 1) <= .5);
   const capital = (x:Entidade) => comprometidas.has(x.id) || !controladaPor(e,x) || (prioridade && caminhoDoDono(e,x).fraca)
     ? 0 : disponivelParaCapital(e,x);
@@ -465,12 +466,21 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     const presa = grupo.find(x => (x.n.participacao ?? 1) <= .5 && x.q.holding);
     if (presa) alertas.push({peso: 3, texto: 'Você tem '+percentual(presa.n.participacao ?? 1)+' de '+presa.nome+' e não manda nela. '+(cotar(e,presa,51).motivo || 'O conselho segue comprando de volta.')});
   }
-  const recompra = reg.find(m => m.r === 'recompra' && m.c.endsWith('.participacao'));
-  const dela = recompra && e.entidades[recompra.c.split('.')[0]!];
-  if (dela) feita = {
-    texto: 'O conselho comprou mais um pedaço de ' + dela.nome + ' por ' + reais(-reg.filter(m => m.r === 'recompra' && m.c.endsWith('.caixa')).reduce((t, m) => t + (m.d ?? 0), 0)) + ' do caixa do grupo. A fatia foi a ' + percentual(dela.n.participacao ?? 1) + '.',
-    resumo: 'viu o conselho recomprar uma parte de ' + dela.nome,
-  };
+  if (compras.length === 1) {
+    const { x: dela, preco } = compras[0]!;
+    feita = {
+      texto: 'O conselho comprou mais um pedaço de ' + dela.nome + ' por ' + reais(preco) + ' do caixa do grupo. A fatia foi a ' + percentual(dela.n.participacao ?? 1) + '.',
+      resumo: 'viu o conselho recomprar uma parte de ' + dela.nome,
+    };
+  } else if (compras.length > 1) {
+    const [a, b, ...resto] = [...compras].sort((p, q) => q.preco - p.preco);
+    const total = compras.reduce((t, q) => t + q.preco, 0);
+    feita = {
+      texto: 'O conselho recomprou partes de ' + compras.length + ' empresas com o caixa do grupo: ' + reais(a!.preco) + ' de ' + a!.x.nome + (resto.length ? ', ' : ' e ') + reais(b!.preco) + ' de ' + b!.x.nome +
+        (resto.length ? ' e o resto em ' + (resto.length === 1 ? 'mais uma' : 'mais ' + resto.length) + '. Ao todo, ' + reais(total) : '') + '.',
+      resumo: 'viu o conselho recomprar partes de ' + compras.length + ' empresas',
+    };
+  }
   const alerta = espera || alertas.sort((a, b) => b.peso - a.peso)[0]?.texto || '';
   const outras = executados.size + lotes - 1;
   const decisao = feita ? feita.texto + (outras > 0 ? ' Fez mais ' + outras + (outras === 1 ? ' investimento.' : ' investimentos.') : '')

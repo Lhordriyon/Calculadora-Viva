@@ -394,6 +394,8 @@ function pesquisar(e: EstadoVida, teto: number) {
   }
   if (!p) return;
   const { x, custo, motivo, risco } = propostaV(e, p);
+  // Quem mandou fazer este ensaio. Guardar antes: a conclusão limpa a ordem, e a notícia precisa dizer de quem foi.
+  const doConselho = !!eu(e).n.escolha_v;
   if (!x || motivo || (eu(e).n.escolha_v && (!auto || custo > teto))) return;
   gasto(e, r, x, custo, 'laboratorio');
   somar(e, r, 'pais', 'investido_h', custo);
@@ -414,7 +416,7 @@ function pesquisar(e: EstadoVida, teto: number) {
   const mensagem = !ok ? 'O ensaio falhou. O laboratório registrou o erro.' : pronta ?
     'O ensaio foi reproduzido. A linha pode ser lançada.' : 'Primeira medição aceita. Falta reproduzir o resultado.';
   noticia(e, 'oficina:' + p.id, p.nome + '. ' + mensagem + ' Investimento de ' + reais(custo) + '.',
-    eu(e).n.escolha_v ? ['horizonte:automatico', 'governanca:sisic'] : ['horizonte:oficina'], r);
+    doConselho ? ['horizonte:automatico', 'governanca:sisic'] : ['horizonte:oficina'], r);
 }
 
 
@@ -594,9 +596,17 @@ function assembleia(e: EstadoVida) {
     const { x, orcamento, inscritos, atendidos } = simularPrograma(e,vigente);
     const custos = Math.ceil(orcamento * (descobriu(e,'atlas') ? .68 : .8));
     const pib = numero(e,'pib');
-    if (!legal || !x || !atendidos || !pib || dinheiroLivre(e,x) < custos || numero(e,'exercicio_v') >= 3) {
+    const nome = PROGRAMAS[vigente]![0];
+    // O primeiro motivo que vale, do que acaba por si ao que impediu a entrega.
+    const fim = numero(e,'exercicio_v') >= 3 ? 'Acabaram os três anos. Para continuar, o bairro vota de novo.' :
+      !legal ? nome + ' parou: ' + (pais(e).q.regime ? 'sem eleições, o voto do bairro não vale.' : 'pouca gente ainda usa a rede, e o voto do bairro perdeu a validade.') :
+      !x ? nome + ' parou: não há mais empresa sua para prestar o serviço.' :
+      !atendidos ? nome + ' parou: ' + x.nome + ' não tinha uma vaga para oferecer.' :
+      !pib ? nome + ' parou: o Tesouro não tinha de onde pagar.' :
+      dinheiroLivre(e,x) < custos ? nome + ' parou: faltou caixa a ' + x.nome + ' para bancar o ano antes de receber.' : '';
+    if (fim || !x) {
       vigente = 0;
-      frases.push('Acabaram os três anos. Para continuar, o bairro vota de novo.');
+      frases.push(fim);
     } else {
       gasto(e,r,x,custos,'oferta_v');
       somar(e,r,x.id,'caixa',orcamento,'servico_publico','tesouro');
