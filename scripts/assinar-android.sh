@@ -33,10 +33,12 @@ else
   printf '%s' "$CHAVE_NOVA" | tr -d ' \r\n' | base64 -d > "$PASTA/nova.p12"
 fi
 
-# Da antiga só passa o que a atualização precisa (os dados do app). Voltar para ela, não.
+# Da antiga só passa o que a atualização precisa: os dados do app e a permissão interna que ele declara (a das
+# mensagens só dele). Sem a permissão, o Android recusa a atualização (INSTALL_FAILED_DUPLICATE_PERMISSION: o ensaio
+# de 26/12 mostrou). Voltar para a antiga, não.
 "$APKSIGNER" rotate --out "$PASTA/passagem" \
   --old-signer --ks "$ANTIGA" --ks-key-alias trajetoria --ks-pass env:SENHA_ANTIGA \
-  --set-installed-data true --set-shared-uid false --set-permission false --set-rollback false --set-auth false \
+  --set-installed-data true --set-shared-uid false --set-permission true --set-rollback false --set-auth false \
   --new-signer --ks "$PASTA/nova.p12" --ks-key-alias nova --ks-pass env:CHAVE_NOVA_SENHA
 "$APKSIGNER" sign --ks "$ANTIGA" --ks-key-alias trajetoria --ks-pass env:SENHA_ANTIGA \
   --next-signer --ks "$PASTA/nova.p12" --ks-key-alias nova --ks-pass env:CHAVE_NOVA_SENHA \
