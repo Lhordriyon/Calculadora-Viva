@@ -73,9 +73,12 @@ export function herdarACoroa(e: EstadoVida, morto: Entidade, abertura: number): 
   return menor ? `${ilha} será sua aos ${MAIORIDADE}; até lá, um conselho cuida dela.` : '';
 }
 
+/** O storylet é a resposta de uma sucessão: vem no ano marcado, na frente das outras histórias. */
+export const respostaDaSucessao = (evento: string): boolean => evento === SUCESSOES.coroa.evento || evento === SUCESSOES.regime.evento;
+
 /** A resposta da sucessão está marcada para este ano (ou atrasada): quem governava espera por ela (pais.ts). */
 export function sucessaoPendente(e: EstadoVida): boolean {
-  return e.agenda.some((a) => (a.evento === SUCESSOES.coroa.evento || a.evento === SUCESSOES.regime.evento) && a.ano <= e.ano);
+  return e.agenda.some((a) => respostaDaSucessao(a.evento) && a.ano <= e.ano);
 }
 
 /** "2.300": com ponto de milhar. */

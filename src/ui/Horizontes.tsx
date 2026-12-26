@@ -40,7 +40,7 @@ export function Fazer({ vida, conteudo, aoOperar, op, texto, principal }: Props 
 
 export function Horizontes(props: Props & { aoFechar: () => void; empresas: () => void }) {
   const e = props.vida;
-  return <Folha id="titulo-horizontes" titulo="Pesquisa" classe="pesquisa" aoFechar={props.aoFechar}>
+  return <Folha id="titulo-horizontes" titulo="Pesquisa" aoFechar={props.aoFechar}>
     <div class="hz">
       {e.pendente && <p role="status">Responda primeiro ao que aconteceu este ano.</p>}
       <Pergunta {...props} />

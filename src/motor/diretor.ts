@@ -11,6 +11,7 @@
  * passam na frente; personagens que agem entram na disputa.
  */
 import { causasDe, clausulas, idadeDaCausaMaisRecente } from './condicoes.ts';
+import { respostaDaSucessao } from './sucessao.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { Storylet } from './esquema.ts';
 import { fatorNovidade } from './memoria.ts';
@@ -126,8 +127,8 @@ function sortearPorSaliencia(e: EstadoVida, lista: Candidato[]): Candidato | nul
  * personagens tomaram neste ano (as sem escolha já aconteceram).
  */
 export function escolherDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
-  // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano.
-  const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => x.ano - y.ano);
+  // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
+  const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => Number(respostaDaSucessao(y.evento)) - Number(respostaDaSucessao(x.evento)) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
     const s = c.porId.get(item.evento);

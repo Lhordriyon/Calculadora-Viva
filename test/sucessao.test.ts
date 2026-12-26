@@ -101,6 +101,14 @@ function comDesfecho(base: () => EstadoVida, op: { id: string; escolha: number }
 }
 
 describe('a sucessão em vida', () => {
+  it('a coroa não espera na fila: vem no ano marcado, na frente das histórias agendadas antes', () => {
+    const e = daLinhagem(1, 'realeza', 30);
+    e.agenda.push({ evento: 'namoro', ano: e.ano - 1, origem: null }, { evento: 'filho_formatura', ano: e.ano - 1, origem: null });
+    morrerPersonagem(e, quemReina(e, 'monarca'), [], 0);
+    avancarAno(e, c);
+    expect(e.pendente?.storylet).toBe('sucessao_coroa');
+  });
+
   it('quem reinava morre: a resposta vem no mesmo ano, com o nome de quem morreu, e a coroa vira o cargo', () => {
     const e = daLinhagem(1, 'realeza', 30);
     const p = quemReina(e, 'monarca');
