@@ -105,13 +105,14 @@ centro() {
   ' "$1"
 }
 
-# O começo da tela da vida (o nome, a idade e a cidade), do jeito que a árvore diz, até o primeiro indicador.
+# O começo da tela da vida, do jeito que a árvore diz: o nome, os botões, o dinheiro e a linha do tempo.
 cabecalho() {
   node -e '
     const xml = require("node:fs").readFileSync("tela.xml", "utf8");
-    const textos = [...xml.matchAll(/ text="([^"]*)"/g)].map((m) => m[1].trim()).filter(Boolean);
-    const fim = textos.findIndex((t) => t.startsWith("Saúde"));
-    console.log((fim < 0 ? textos.slice(0, 12) : textos.slice(0, fim)).join(" | "));
+    const textos = [...xml.matchAll(/<node [^>]*>/g)]
+      .map((m) => (/ text="([^"]*)"/.exec(m[0])?.[1] || / content-desc="([^"]*)"/.exec(m[0])?.[1] || "").trim())
+      .filter(Boolean);
+    console.log(textos.slice(0, 14).join(" | "));
   '
 }
 
@@ -127,18 +128,18 @@ if [ -n "$ANTERIOR" ]; then
   # shellcheck disable=SC2046
   "$ADB" shell input tap $(centro "Viver mais 1 ano")
   sleep 6
-  arvore 'Saúde' || { echo "✗ a vida na versão publicada não mostrou os indicadores"; exit 1; }
+  arvore '(text|content-desc)="Família' || { echo "✗ a vida na versão publicada não mostrou o cabeçalho"; head -c 1500 tela.xml || true; exit 1; }
   antes="$(cabecalho)"
   "$ADB" shell input keyevent 3
   sleep 4
   "$ADB" shell am force-stop "$PACOTE"
   timeout 180 "$ADB" install -r "$APK"
   abrir 25
-  arvore 'Saúde' || { echo "✗ depois de atualizar, a vida não abriu"; head -c 1500 tela.xml || true; exit 1; }
+  arvore '(text|content-desc)="Família' || { echo "✗ depois de atualizar, a vida não abriu"; head -c 1500 tela.xml || true; exit 1; }
   depois="$(cabecalho)"
   echo "antes:  $antes"
   echo "depois: $depois"
-  [ "$antes" = "$depois" ] || { echo "✗ a vida mudou com a atualização"; exit 1; }
+  [ -n "$antes" ] && [ "$antes" = "$depois" ] || { echo "✗ a vida mudou com a atualização"; exit 1; }
   echo "✓ a atualização instalou por cima e a vida é a mesma"
   "$ADB" shell pm clear "$PACOTE" > /dev/null
 fi
