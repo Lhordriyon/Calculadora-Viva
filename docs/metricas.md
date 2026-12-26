@@ -314,44 +314,44 @@ O ano é uma lista de 30 etapas, cada uma com o que lê e escreve declarado (`ma
 
 | Etapa | CPU por vida | Da CPU | Livro por vida | Lê deste ano, de | Lê do ano passado, de |
 |---|---|---|---|---|---|
-| exterior (o mundo lá fora: a economia de cada país, a relação, sanções e acordos) | 2,42 ms | 1,5% | 32,7 KB | — | guerra, pais, moeda, pesquisa, empresa, frentes, poder, coroa, iniciativas, diretor |
-| guerra (a defesa: o armamento encomendado chega, e a guerra começa, segue ou acaba) | 0,59 ms | 0,4% | 0,0 KB | exterior | pais, moeda, pesquisa, empresa, frentes, personagens, poder, coroa, iniciativas, diretor |
-| pais (o país: as estatísticas, a eleição, quem governa, a fase do ciclo e o calote) | 6,13 ms | 3,7% | 64,8 KB | exterior, guerra | moeda, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens, poder, coroa, regras, iniciativas, diretor |
+| exterior (o mundo lá fora: a economia de cada país, a relação, sanções e acordos) | 2,34 ms | 1,4% | 32,7 KB | — | guerra, pais, moeda, pesquisa, empresa, frentes, poder, coroa, iniciativas, diretor |
+| guerra (a defesa: o armamento encomendado chega, e a guerra começa, segue ou acaba) | 0,58 ms | 0,4% | 0,0 KB | exterior | pais, moeda, pesquisa, empresa, frentes, personagens, poder, coroa, iniciativas, diretor |
+| pais (o país: as estatísticas, a eleição, quem governa, a fase do ciclo e o calote) | 6,03 ms | 3,7% | 64,8 KB | exterior, guerra | moeda, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens, poder, coroa, regras, iniciativas, diretor |
 | moeda (o dinheiro: a inflação que vai para quem emitiu, o caixa do governo, o câmbio, o crédito dos bancos e a emissão do Banco Central) | 0,65 ms | 0,4% | 31,5 KB | guerra, pais | empresa, frentes, bens, tesouro, dividas, personagens, regras, iniciativas, diretor |
-| setores (os mercados de cada setor: a obra que fica pronta, a procura do ano e o preço que decide a obra do ano que vem) | 2,18 ms | 1,3% | 92,3 KB | pais | empresa, iniciativas, diretor |
-| pesquisa (a pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros) | 0,22 ms | 0,1% | 0,5 KB | guerra, pais | empresa, frentes, poder, coroa, iniciativas, diretor |
-| mercado (o mercado do ano: quanto cada classe de investimento rendeu) | 0,63 ms | 0,4% | 18,5 KB | pais | iniciativas, diretor |
-| economia (a economia de quem joga: inflação, juros, salário, imposto, gastos) | 2,08 ms | 1,3% | 29,2 KB | pais, mercado | empresa, frentes, bens, tesouro, dividas, promissorias, personagens, trabalho, carreira, poder, coroa, iniciativas, diretor |
-| empresa (as empresas: o negócio do ano (vendas, custos, imposto, caixa, dividendos, obra), os empregos da cidade e a quebra) | 11,55 ms | 6,9% | 52,5 KB | tudo o que veio antes | frentes, bens, tesouro, dividas, promissorias, privacao, corpo, personagens, trabalho, carreira, poder, coroa, padrao, projetos, segredos, lugar, regras, morte, amor, iniciativas, diretor |
-| frentes (as frentes: o bônus de quem é dono, a pesquisa, as operações lá fora, o espaço, os ministérios, as licitações e os planos das pessoas) | 7,85 ms | 4,7% | 16,8 KB | tudo o que veio antes | bens, tesouro, dividas, promissorias, privacao, corpo, personagens, trabalho, carreira, poder, coroa, padrao, projetos, segredos, lugar, regras, morte, amor, iniciativas, diretor |
-| bens (os bens: valor, manutenção, aluguel e o financiamento) | 1,56 ms | 0,9% | 15,9 KB | pais, moeda, mercado, economia, empresa, frentes | tesouro, dividas, promissorias, personagens, trabalho, carreira, poder, coroa, regras, iniciativas, diretor |
+| setores (os mercados de cada setor: a obra que fica pronta, a procura do ano e o preço que decide a obra do ano que vem) | 2,23 ms | 1,4% | 92,3 KB | pais | empresa, iniciativas, diretor |
+| pesquisa (a pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros) | 0,21 ms | 0,1% | 0,5 KB | guerra, pais | empresa, frentes, poder, coroa, iniciativas, diretor |
+| mercado (o mercado do ano: quanto cada classe de investimento rendeu) | 0,61 ms | 0,4% | 18,5 KB | pais | iniciativas, diretor |
+| economia (a economia de quem joga: inflação, juros, salário, imposto, gastos) | 2,05 ms | 1,2% | 29,2 KB | pais, mercado | empresa, frentes, bens, tesouro, dividas, promissorias, personagens, trabalho, carreira, poder, coroa, iniciativas, diretor |
+| empresa (as empresas: o negócio do ano (vendas, custos, imposto, caixa, dividendos, obra), os empregos da cidade e a quebra) | 11,43 ms | 6,9% | 52,5 KB | tudo o que veio antes | frentes, bens, tesouro, dividas, promissorias, privacao, corpo, personagens, trabalho, carreira, poder, coroa, padrao, projetos, segredos, lugar, regras, morte, amor, iniciativas, diretor |
+| frentes (as frentes: o bônus de quem é dono, a pesquisa, as operações lá fora, o espaço, os ministérios, as licitações e os planos das pessoas) | 7,95 ms | 4,8% | 16,8 KB | tudo o que veio antes | bens, tesouro, dividas, promissorias, privacao, corpo, personagens, trabalho, carreira, poder, coroa, padrao, projetos, segredos, lugar, regras, morte, amor, iniciativas, diretor |
+| bens (os bens: valor, manutenção, aluguel e o financiamento) | 1,55 ms | 0,9% | 15,9 KB | pais, moeda, mercado, economia, empresa, frentes | tesouro, dividas, promissorias, personagens, trabalho, carreira, poder, coroa, regras, iniciativas, diretor |
 | tesouro (os títulos do Tesouro: o cupom do ano e o que venceu) | 0,36 ms | 0,2% | 2,9 KB | pais, moeda, economia, empresa, frentes, bens | dividas, promissorias, personagens, regras, iniciativas, diretor |
-| dividas (as dívidas: a parcela do acordo, o limite, o que caduca e o nome) | 0,41 ms | 0,2% | 0,2 KB | pais, moeda, economia, empresa, frentes, bens, tesouro | promissorias, personagens, trabalho, carreira, poder, coroa, regras, iniciativas, diretor |
-| promissorias (os empréstimos entre pessoas: a parcela, o atraso que magoa, a quitação e o calote) | 0,40 ms | 0,2% | 2,4 KB | pais, economia, empresa, frentes, bens, tesouro, dividas | personagens, segredos, iniciativas, diretor |
-| privacao (a privação: o buraco que nem o crédito cobriu) | 0,06 ms | 0,0% | 0,0 KB | economia, empresa | corpo, personagens, projetos, iniciativas, diretor |
-| corpo (o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto) | 2,11 ms | 1,3% | 21,7 KB | guerra, pais, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, privacao | personagens, trabalho, carreira, poder, coroa, projetos, lugar, morte, iniciativas, diretor |
-| personagens (a família e os amigos: saúde, vínculo, dinheiro, trabalho, morte) | 5,38 ms | 3,2% | 78,7 KB | exterior, guerra, pais, moeda, setores, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, privacao, corpo | trabalho, carreira, poder, coroa, projetos, segredos, regras, morte, iniciativas, diretor |
-| trabalho (o trabalho de quem joga: salário e demissão) | 0,23 ms | 0,1% | 1,4 KB | pais, setores, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens | carreira, poder, coroa, morte, iniciativas, diretor |
-| carreira (a carreira: promoção, fama e o fim da carreira) | 0,40 ms | 0,2% | 2,1 KB | guerra, pais, pesquisa, empresa, frentes, bens, promissorias, corpo, personagens, trabalho | poder, coroa, projetos, morte, iniciativas, diretor |
-| poder (o poder: influência, popularidade, mandato e queda) | 2,10 ms | 1,3% | 4,8 KB | guerra, pais, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens, trabalho, carreira | coroa, morte, iniciativas, diretor |
-| coroa (a coroa: a ilha anda e quem tem coroa recebe a dotação da forma) | 0,15 ms | 0,1% | 0,0 KB | guerra, pais, pesquisa, empresa, frentes, trabalho, carreira, poder | iniciativas, diretor |
-| padrao (o padrão de vida: a conta que chega quando a reserva acaba) | 0,04 ms | 0,0% | 0,0 KB | pais, economia, empresa, bens, tesouro, dividas, promissorias, personagens | iniciativas, diretor |
+| dividas (as dívidas: a parcela do acordo, o limite, o que caduca e o nome) | 0,40 ms | 0,2% | 0,2 KB | pais, moeda, economia, empresa, frentes, bens, tesouro | promissorias, personagens, trabalho, carreira, poder, coroa, regras, iniciativas, diretor |
+| promissorias (os empréstimos entre pessoas: a parcela, o atraso que magoa, a quitação e o calote) | 0,42 ms | 0,3% | 2,4 KB | pais, economia, empresa, frentes, bens, tesouro, dividas | personagens, segredos, iniciativas, diretor |
+| privacao (a privação: o buraco que nem o crédito cobriu) | 0,07 ms | 0,0% | 0,0 KB | economia, empresa | corpo, personagens, projetos, iniciativas, diretor |
+| corpo (o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto) | 2,14 ms | 1,3% | 21,7 KB | guerra, pais, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, privacao | personagens, trabalho, carreira, poder, coroa, projetos, lugar, morte, iniciativas, diretor |
+| personagens (a família e os amigos: saúde, vínculo, dinheiro, trabalho, morte) | 5,44 ms | 3,3% | 78,7 KB | exterior, guerra, pais, moeda, setores, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, privacao, corpo | trabalho, carreira, poder, coroa, projetos, segredos, regras, morte, iniciativas, diretor |
+| trabalho (o trabalho de quem joga: salário e demissão) | 0,27 ms | 0,2% | 1,4 KB | pais, setores, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens | carreira, poder, coroa, morte, iniciativas, diretor |
+| carreira (a carreira: promoção, fama e o fim da carreira) | 0,39 ms | 0,2% | 2,1 KB | guerra, pais, pesquisa, empresa, frentes, bens, promissorias, corpo, personagens, trabalho | poder, coroa, projetos, morte, iniciativas, diretor |
+| poder (o poder: influência, popularidade, mandato e queda) | 2,11 ms | 1,3% | 4,8 KB | guerra, pais, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens, trabalho, carreira | coroa, morte, iniciativas, diretor |
+| coroa (a coroa: a ilha anda e quem tem coroa recebe a dotação da forma) | 0,13 ms | 0,1% | 0,0 KB | guerra, pais, pesquisa, empresa, frentes, trabalho, carreira, poder | iniciativas, diretor |
+| padrao (o padrão de vida: a conta que chega quando a reserva acaba) | 0,05 ms | 0,0% | 0,0 KB | pais, economia, empresa, bens, tesouro, dividas, promissorias, personagens | iniciativas, diretor |
 | projetos (os projetos: a meta alcançada vira conquista, o prazo passado vira fracasso) | 1,72 ms | 1,0% | 2,4 KB | tudo o que veio antes | segredos, lugar, regras, morte, amor, iniciativas, diretor |
-| segredos (os segredos: quem sabe pode contar, e a notícia que chega ao alvo agenda a revelação) | 2,45 ms | 1,5% | 0,0 KB | tudo o que veio antes | lugar, regras, morte, amor, iniciativas, diretor |
-| lugar (o lugar no país e os marcos do grupo: a faixa nova, a volta e a queda, com o porquê) | 4,46 ms | 2,7% | 1,5 KB | exterior, guerra, pais, moeda, setores, pesquisa, mercado, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens, projetos, segredos | morte, iniciativas, diretor |
-| regras (fecha as regras do ano numa entrada invisível do livro) | 3,65 ms | 2,2% | 17,6 KB | pais, moeda, setores, empresa, frentes, bens, tesouro, dividas, privacao, corpo, personagens, projetos | morte, iniciativas, diretor |
-| morte (a morte: a do corpo e a da violência) | 0,91 ms | 0,5% | 0,4 KB | guerra, pais, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, privacao, corpo, personagens, trabalho, carreira, poder, coroa, projetos, lugar | iniciativas, diretor |
+| segredos (os segredos: quem sabe pode contar, e a notícia que chega ao alvo agenda a revelação) | 2,46 ms | 1,5% | 0,0 KB | tudo o que veio antes | lugar, regras, morte, amor, iniciativas, diretor |
+| lugar (o lugar no país e os marcos do grupo: a faixa nova, a volta e a queda, com o porquê) | 4,39 ms | 2,7% | 1,5 KB | exterior, guerra, pais, moeda, setores, pesquisa, mercado, economia, empresa, frentes, bens, tesouro, dividas, promissorias, personagens, projetos, segredos | morte, iniciativas, diretor |
+| regras (fecha as regras do ano numa entrada invisível do livro) | 3,64 ms | 2,2% | 17,6 KB | pais, moeda, setores, empresa, frentes, bens, tesouro, dividas, privacao, corpo, personagens, projetos | morte, iniciativas, diretor |
+| morte (a morte: a do corpo e a da violência) | 0,85 ms | 0,5% | 0,4 KB | guerra, pais, pesquisa, economia, empresa, frentes, bens, tesouro, dividas, promissorias, privacao, corpo, personagens, trabalho, carreira, poder, coroa, projetos, lugar | iniciativas, diretor |
 | amor (o amor que aparece e o namoro que esfria) | 0,13 ms | 0,1% | 0,0 KB | empresa, frentes, promissorias, corpo, personagens | iniciativas, diretor |
-| iniciativas (o que os personagens resolvem fazer (o conteúdo)) | 25,22 ms | 15,1% | 2,2 KB | tudo o que veio antes | diretor |
-| diretor (o storylet do ano, o agendado ou a linha curta (o conteúdo)) | 16,61 ms | 10,0% | 1,3 KB | tudo o que veio antes | — |
-| fora das etapas (nascer, escolher, agir, operar e os robôs) | 63,88 ms | 38,4% | — | — | — |
+| iniciativas (o que os personagens resolvem fazer (o conteúdo)) | 25,09 ms | 15,2% | 2,2 KB | tudo o que veio antes | diretor |
+| diretor (o storylet do ano, o agendado ou a linha curta (o conteúdo)) | 16,27 ms | 9,9% | 1,3 KB | tudo o que veio antes | — |
+| fora das etapas (nascer, escolher, agir, operar e os robôs) | 62,92 ms | 38,2% | — | — | — |
 
 O save de uma vida (amostra de 1040): mediana 574 KB, p90 712 KB, máximo 1241 KB; o livro é 97,2% dele. A vida de quem herda começa um livro novo, então o save de uma dinastia é o da geração que está viva.
 
 | Portão | Situação | Valor |
 |---|---|---|
 | O save de uma vida cabe no orçamento: o maior da amostra ≤ 1 MB | ❌ | 1241 KB (mediana 574 KB, 1040 vidas) |
-| A CPU por vida não passa de +10% da fatia 1.2 sem decisão registrada | ❌ | 166,54 ms (base 43,74 ms, teto 48,11 ms) |
+| A CPU por vida não passa de +10% da fatia 1.2 sem decisão registrada | ❌ | 164,88 ms (base 43,74 ms, teto 48,11 ms) |
 
 ## Os filhos (fatia 1.4a)
 
@@ -387,7 +387,7 @@ Entre as vidas com filhos (42,5%), a média é de 1,54 filhos.
 | Mobilidade nem determinista nem aleatória (Spearman entre 0,3 e 0,7) | ✅ | 0,33 |
 | Saturação V20 ≤ 95% | ✅ | 86,4% (base 95,9%) |
 | Assinaturas sem regressão | ✅ | 899 (base 893) |
-| CPU por vida ≤ 30 ms | ❌ | 166,54 ms (base 14,5 ms) |
+| CPU por vida ≤ 30 ms | ❌ | 164,88 ms (base 14,5 ms) |
 
 ## Portões do incremento 3
 
@@ -404,7 +404,7 @@ Entre as vidas com filhos (42,5%), a média é de 1,54 filhos.
 | Saturação V20 sem regressão (≤ 95%) | ✅ | 86,4% |
 | Assinaturas sem regressão (≥ 918) | ❌ | 899 |
 | Toques por vida ≤ 480 (três ações escolhidas por ano, cada uma em dois toques) | ❌ | 508,9 |
-| CPU por vida ≤ 30 ms | ❌ | 166,54 ms |
+| CPU por vida ≤ 30 ms | ❌ | 164,88 ms |
 
 ## Portões do incremento 5 (brincar de deus)
 
@@ -481,7 +481,7 @@ Entre as vidas com filhos (42,5%), a média é de 1,54 filhos.
 | A crise lá fora chega aqui: ≥ 10% das viradas para recessão ou crise apontam a crise de um país de fora como causa | ✅ | 37,9% de 64413 viradas |
 | O dólar anda e volta: p90 ≥ 1,3× o p10, com a mediana entre R$ 4 e R$ 6 | ✅ | p10 R$ 4,05 · mediana R$ 5,02 · p90 R$ 6,27 |
 | O dólar pesa na inflação: nos anos em que ele sobe 10% ou mais, a inflação é ≥ 1 ponto maior do que nos anos em que cai 10% ou mais | ✅ | 6,3% × 3,9% |
-| O dólar divide os setores: na alta do dólar, a empresa do agro cresce mais e a do comércio menos | ❌ | 0,52 no agro (4789 empresas-ano) × 1,69 no comércio (22073), por ponto de alta |
+| O dólar divide os setores: na alta do dólar, a empresa do agro cresce mais e a do comércio menos | ✅ | 0,52 no agro (4789 empresas-ano) × -0,45 no comércio (22072), por ponto de alta (fora da conta: 1 com dinheiro de fora do negócio) |
 | Sanções e acordos acontecem e acabam: sanção em 5% a 40% das vidas, acordo em ≥ 30%, e ≥ 90% das sanções acabam em até 15 anos | ❌ | sanção em 40,6%, acordo em 60,6%; 94,5% das sanções acabam em até 15 anos (mediana 4, p90 10) |
 | Toda sanção tem um porquê: ≥ 80% apontam a decisão que esfriou a relação (a posse de um governo, a tarifa, o ato de quem governa, uma escolha) | ✅ | 84,6% de 6794 sanções |
 | Alinhar-se tem preço e abrir tem prêmio: as 2 direções certas | ✅ | ✓ a Celeste sanciona mais com a aliança da ordem (amiga da rival dela) que com a frente popular (amiga dela) (2,22% × 0,12% por ano); ✓ mais acordos com a fronteira aberta (bloco liberal) que fechada (aliança da ordem) (1,56% × 0,18% por ano) |
@@ -530,7 +530,7 @@ Entre as vidas com filhos (42,5%), a média é de 1,54 filhos.
 | Vidas com patrimônio negativo ao morrer | 0,9% |
 | Mudanças de estado causadas pelo jogador | 43,5% |
 | Toques por vida | 508,9 |
-| Tempo de CPU por vida | 166,54 ms |
+| Tempo de CPU por vida | 164,88 ms |
 | Ações (fichas usadas) por vida | 155,3 |
 | Mortes na família por vida | 5,0 |
 | Pontos de virada que vêm do mundo (não do jogador) | 11,6% |
