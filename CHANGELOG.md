@@ -10,6 +10,8 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **Causa:** cada desfecho agenda só a continuação que ele torna verdadeira; a notícia cita a decisão que pesou; pedido, conversa e recusa contam como contato; Helena não começa nem acaba sem quem joga; os quatro dilemas da ciência chegam como história no ano seguinte à descoberta.
 - **Sorteio por ramo:** etapa, pessoa, empresa e comando sorteiam cada um do seu. Ligar o conselho não muda mais uma herança.
 - **Conselho:** três mandatos, meta de 51% (75% e 100% por escolha), ata em até três linhas, conselheiros fictícios. A holding zerada volta a receber das subsidiárias o caixa da recompra.
+- **Histórias presas:** o conteúdo lia em branco a dona da empresa de quem joga, e 21 condições (`empresa.dona`) nunca eram verdade; a leitura agora diz de quem ela é.
+- **Sucessão:** a resposta da coroa e do Regime passa na frente da agenda; antes esperava até quatro anos, e às vezes a vida acabava antes.
 - **Salário do dono** pelo lucro que lhe cabe no grupo. Serviço novo nasce com 5% da folga da mãe. A van é paga por uma empresa que tem folga.
 - **Telas:** a pesquisa substitui os painéis Horizontes, Bairro, Oficina, Mundo e Cosmos; quem manda em cada empresa em palavras; planejar um filho fica na Família. A régua da tela passou a abrir o conselho e a pesquisa.
 - **Validador:** recusa nome de gente ou empresa de verdade.

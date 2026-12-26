@@ -24,6 +24,8 @@ Dezembro tinha enchido o jogo de painéis e deixado causas erradas. Esta versão
 - **O conselho em três níveis:** você decide, ele cuida do dia a dia ou ele decide tudo. Ele conta o ano em até três linhas: o que fez, o que deu errado e quanto vale a sua parte. Nunca usa o seu dinheiro pessoal.
 - **Quem manda em cada empresa,** em português: quanto é seu, quem decide e de quem é o caixa. Com o conselho no comando, ele tenta voltar aos 51% com o caixa das empresas e, quando não dá, diz por quê.
 - **O seu salário segue o lucro do grupo inteiro,** e não só o que chegou à holding.
+- **Histórias de empresa que estavam presas voltaram.** A oferta pelo controle, a sócia, a venda: 21 cenas e escolhas não reconheciam a empresa que é sua.
+- **A coroa vem no ano certo.** Quem herda não espera mais até quatro anos atrás de outras histórias.
 - **A pesquisa cabe numa tela.** Uma pergunta por vez, os serviços que nasceram dela e o que está gastando dinheiro, tudo com um botão de parar. O catálogo de 3.000 combinações saiu da tela.
 - **Os conselheiros são personagens inventados.**
 - **Ligar o conselho não muda mais a herança de ninguém.** Cada parte da vida tem o próprio sorteio.
