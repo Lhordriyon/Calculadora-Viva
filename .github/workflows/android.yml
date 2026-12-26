@@ -8,6 +8,11 @@ on:
     branches: [main]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      ensaio:
+        description: Ensaiar a troca da chave com uma chave descartável (não publica)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +31,9 @@ jobs:
        github.event.workflow_run.conclusion == 'success')
     name: Preparar a versão Android validada
     env:
+      # A troca da chave do app (scripts/assinar-android.sh). Só vira "sim" com a decisão do dono, depois que os segredos
+      # CHAVE_NOVA e CHAVE_NOVA_SENHA estiverem no repositório. Depois da primeira publicação com ela, não volta atrás.
+      TROCAR_A_CHAVE: nao
       REVISAO: ${{ github.event.workflow_run.head_sha || github.sha }}
     runs-on: ubuntu-latest
     steps:
@@ -50,6 +58,16 @@ jobs:
       - name: Compilar o APK (assinado, versão = número da build)
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.${{ github.run_number }}
+      - name: Passar a assinatura para a chave nova
+        if: env.TROCAR_A_CHAVE == 'sim' || inputs.ensaio
+        env:
+          ENSAIO: ${{ inputs.ensaio && 'sim' || '' }}
+          CHAVE_NOVA: ${{ secrets.CHAVE_NOVA }}
+          CHAVE_NOVA_SENHA: ${{ secrets.CHAVE_NOVA_SENHA }}
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          cp "$APK" so-antiga.apk
+          bash scripts/assinar-android.sh so-antiga.apk "$APK"
       - name: Conferir o APK (o pacote, a versão, as permissões e o jogo desta build dentro dele)
         run: |
           APK=android/app/build/outputs/apk/release/app-release.apk
@@ -76,7 +94,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download android --pattern Trajetoria.apk --output anterior.apk || rm -f anterior.apk
+          if [ -f so-antiga.apk ]; then export FALSO=so-antiga.apk; fi
           bash scripts/android-emulador.sh android/app/build/outputs/apk/release/app-release.apk $([ -f anterior.apk ] && echo anterior.apk)
+      - name: Ensaiar a troca nos Androids antigos (9 e 8)
+        if: inputs.ensaio
+        timeout-minutes: 30
+        run: |
+          for api in 28 26; do
+            rm -rf avd
+            SO_ASSINATURA=sim API=$api FALSO=so-antiga.apk bash scripts/android-emulador.sh android/app/build/outputs/apk/release/app-release.apk anterior.apk
+          done
       - name: Publicar no link fixo
         if: github.event_name == 'workflow_run'
         env:

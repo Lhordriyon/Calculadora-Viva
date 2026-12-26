@@ -9,3 +9,7 @@ dist-android
 dist-tunel.md
 dist-dinastias*
 dist-observatorio*
+
+# A chave nova do app nunca entra no repositório
+*.p12
+*.jks

@@ -26,7 +26,9 @@ import { LinhaDoTempo } from './LinhaDoTempo.tsx';
 import { Menu } from './Menu.tsx';
 import { Palco } from './Palco.tsx';
 import { ehMarco, naLinhaDoTempo, NO_APP } from './formato.ts';
+import { pedirACopia } from '../jogo/aviso-da-copia.ts';
 import { exportarSave } from './exportar.ts';
+import { GuardarCopia } from './GuardarCopia.tsx';
 import { comecarPartida, observarVidaQueAcabou } from '../jogo/observacao.ts';
 import { vibrar } from './vibrar.ts';
 import { useVoltar } from './voltar.ts';
@@ -143,6 +145,8 @@ export function App() {
 
   // O save que não grava (armazenamento cheio ou bloqueado) avisa uma vez por sessão: o jogo continua, mas a vida pode
   // se perder ao fechar, e exportar é a saída.
+  // O pedido da cópia antes da troca da chave do app: decidido uma vez, ao abrir com uma vida em andamento.
+  const [pedeCopia, setPedeCopia] = useState(() => pedirACopia(NO_APP, Boolean(save.vida)));
   const avisouDoSave = useRef(false);
   useEffect(() => {
     avisarSeNaoGravar(() => {
@@ -377,6 +381,7 @@ export function App() {
           {tropeco.erro && <p class="meta tropeco-erro">O erro: {tropeco.erro}</p>}
         </Folha>
       )}
+      {pedeCopia && !save.aviso && folha === null && !tropeco && <GuardarCopia texto={() => escreverSave(save)} aoFechar={() => setPedeCopia(false)} />}
       {save.aviso && folha === null && !tropeco && (
         <Folha id="titulo-aviso" titulo="Aviso" aoFechar={entendiAviso}>
           <p class="meta">{save.aviso}</p>

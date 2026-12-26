@@ -4,6 +4,9 @@
 # Uso: bash scripts/android-emulador.sh CAMINHO_DO_APK [APK_ANTERIOR]
 # Com o APK anterior (o publicado), começa uma vida nele, instala o novo por cima e confere que a vida é a mesma.
 #
+# Com FALSO=apk (o mesmo jogo assinado só com a chave antiga), confere que o aparelho o recusa depois da troca da chave.
+# Com SO_ASSINATURA=sim, só instala um por cima do outro (para os Androids antigos, onde a WebView não abre o jogo).
+#
 # Roda no CI (.github/workflows/android.yml, no disparo manual), numa máquina com o SDK do Android e KVM. Sem janela.
 # Confere, nesta ordem, e sai com 1 no primeiro que falhar:
 #   1. o APK instala e a atividade do jogo abre e fica na frente, sem exceção fatal no log;
@@ -45,6 +48,7 @@ ls -l /dev/kvm || true
 timeout 60 "$SDK/emulator/emulator" -accel-check 2>&1 | tail -3 || true
 "$SDK/emulator/emulator" -avd trajetoria -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none -memory 3072 > emulador.log 2>&1 &
 EMULADOR=$!
+trap '"$ADB" emu kill > /dev/null 2>&1 || true; wait "$EMULADOR" 2> /dev/null || true' EXIT
 # Até 8 minutos para ligar, vigiando o processo: se o emulador cai, o log dele explica por quê (antes, o script
 # esperava o aparelho para sempre e o passo estourava o tempo sem dizer nada).
 ligou=""
@@ -116,6 +120,36 @@ cabecalho() {
   '
 }
 
+# Tocar no texto que está na tela.
+tocar() {
+  # shellcheck disable=SC2046
+  "$ADB" shell input tap $(centro "$1")
+}
+
+# Instalar por cima o APK assinado só com a chave antiga: o Android tem de recusar pela assinatura.
+recusar_falso() {
+  local resposta
+  resposta="$(timeout 180 "$ADB" install -r "$FALSO" 2>&1 || true)"
+  if echo "$resposta" | grep -q -E "INSTALL_FAILED_UPDATE_INCOMPATIBLE|signatures do not match"; then
+    echo "✓ o app assinado só com a chave antiga foi recusado"
+  else
+    echo "✗ o app assinado só com a chave antiga não foi recusado: $resposta"
+    exit 1
+  fi
+}
+
+if [ "${SO_ASSINATURA:-}" = "sim" ]; then
+  desde() { "$ADB" shell dumpsys package "$PACOTE" | grep -m1 firstInstallTime | tr -d '\r'; }
+  timeout 180 "$ADB" install -r "$ANTERIOR"
+  antes="$(desde)"
+  sleep 5
+  timeout 180 "$ADB" install -r "$APK"
+  [ -n "$antes" ] && [ "$antes" = "$(desde)" ] || { echo "✗ a atualização não foi por cima"; exit 1; }
+  echo "✓ a API $API atualizou por cima, sem desinstalar"
+  if [ -n "${FALSO:-}" ] && [ "$API" -ge 28 ]; then recusar_falso; fi
+  exit 0
+fi
+
 if [ -n "$ANTERIOR" ]; then
   echo "== 0. atualizar por cima da versão publicada"
   timeout 180 "$ADB" install -r "$ANTERIOR"
@@ -135,12 +169,25 @@ if [ -n "$ANTERIOR" ]; then
   "$ADB" shell am force-stop "$PACOTE"
   timeout 180 "$ADB" install -r "$APK"
   abrir 25
+  # O pedido da cópia (src/ui/GuardarCopia.tsx) abre uma vez sobre a vida: guarda o arquivo e confere que ele existe.
+  if arvore '(text|content-desc)="(Guardar a cópia|Família)' && grep -q 'Guardar a cópia' tela.xml; then
+    tocar "Guardar a cópia"
+    arvore 'text="(SAVE|Save|SALVAR|Salvar)"' || { echo "✗ a tela de salvar do Android não abriu"; head -c 1500 tela.xml || true; exit 1; }
+    tocar "$(grep -o -E 'text="(SAVE|Save|SALVAR|Salvar)"' tela.xml | head -1 | cut -d'"' -f2)"
+    arvore 'Save guardado no arquivo' || { echo "✗ o jogo não confirmou a cópia"; head -c 2500 tela.xml || true; exit 1; }
+    copia="$("$ADB" shell 'cat /sdcard/Download/trajetoria-save-*.txt' | head -c 12)"
+    [ "${copia:0:10}" = '{"versao":' ] || { echo "✗ o arquivo guardado não é um save: $copia"; exit 1; }
+    echo "✓ a cópia da partida foi guardada em Download, e é um save"
+    tocar "Continuar jogando"
+    sleep 3
+  fi
   arvore '(text|content-desc)="Família' || { echo "✗ depois de atualizar, a vida não abriu"; head -c 1500 tela.xml || true; exit 1; }
   depois="$(cabecalho)"
   echo "antes:  $antes"
   echo "depois: $depois"
   [ -n "$antes" ] && [ "$antes" = "$depois" ] || { echo "✗ a vida mudou com a atualização"; exit 1; }
   echo "✓ a atualização instalou por cima e a vida é a mesma"
+  if [ -n "${FALSO:-}" ]; then recusar_falso; fi
   "$ADB" shell pm clear "$PACOTE" > /dev/null
 fi
 
@@ -200,7 +247,7 @@ sleep 3
 sleep 2
 abrir 20
 # A vida em andamento tem o cabeçalho com as folhas (com evento esperando ou não); a tela de nascer não tem.
-if ! arvore '(text|content-desc)="(Família|Viver mais 1 ano)'; then
+if ! arvore '(text|content-desc)="(Família|Viver mais 1 ano|Guardar a cópia)'; then
   if grep -q -E '(text|content-desc)="Nascer"' tela.xml 2> /dev/null; then
     echo "✗ o jogo abriu na tela de nascer: a vida não ficou guardada"
   else
