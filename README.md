@@ -15,7 +15,15 @@
 
 ---
 
-## 🆕 Teste antes, escale depois · 26/12/2026
+## 🆕 A sua partida num arquivo · 26/12/2026
+
+**O que trouxe (app Android):**
+- Exportar a partida agora grava um arquivo na pasta que você escolher. Antes o app copiava o texto, e uma dinastia longa podia não caber.
+- Um aviso pede para guardar uma cópia. Uma das próximas atualizações troca a chave que protege o app contra versões falsas ([como vai ser](docs/chave-do-app.md)).
+
+**O que não trouxe:** a troca da chave ainda não aconteceu. Atualize sempre por cima, sem desinstalar o jogo: desinstalar apaga a partida.
+
+## Teste antes, escale depois · 26/12/2026
 
 Uma dinastia de doze gerações mostrou o que os testes não mostravam: num grupo grande, a vida virava relatório.
 

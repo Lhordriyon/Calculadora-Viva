@@ -2057,7 +2057,7 @@ Delegar o grupo inteiro desde a primeira empresa. Sete perspectivas avaliam o ca
 
 O dono pediu para corrigir as causas e firmar o básico antes de crescer. Ficam para depois, nesta ordem:
 
-- **I-204 · A chave do app.** A chave que assina o APK e a senha dela estão no repositório público. Trocá-la pode pedir que cada pessoa exporte o save e reinstale: é decisão do dono.
+- **I-204 · A chave do app.** A chave que assina o APK e a senha dela estão no repositório público. Trocá-la pode pedir que cada pessoa exporte o save e reinstale: é decisão do dono. *(26/12: o dono disse sim à preparação. A passagem de chave do Android evita reinstalar; ver `docs/chave-do-app.md`.)*
 - **I-205 · Mais gente do bairro em cena.** Lúcia, Ravi e Bia só aparecem em falas soltas; cada um merece a própria cadeia, como a de Helena.
 - **I-206 · A pesquisa que muda a vida.** Cada descoberta devia abrir uma ação ou uma história, e não só um serviço.
 - **I-207 · Países, serviços e ciências novos.** Só depois que as três de cima estiverem firmes.

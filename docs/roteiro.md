@@ -12,7 +12,8 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Teste antes, escale depois (26/12): a partida do dono na geração 12, o relatório que virou uma linha e a jogada do teste no bairro
 - [ ] O dono joga 3 vidas da versão nova e conta o que viu de inédito na 3ª
 - [ ] A próxima fatia: I-205 e I-206 (`docs/ideias.md`), mais gente do bairro em cena e a pesquisa que muda a vida
-- [ ] A decisão do dono sobre a chave do app (I-204)
+- [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
+- [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 
 O que está abaixo é o histórico das missões anteriores.
 

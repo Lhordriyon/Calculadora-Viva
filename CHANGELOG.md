@@ -4,6 +4,12 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A sua partida num arquivo · 26/12/2026
+
+- **Android:** `ArquivoPlugin.java` grava o save na pasta escolhida; a área de transferência aguenta cerca de 1 MB. O jogo só diz que guardou depois que o Android gravou.
+- **Aviso da cópia** (`GuardarCopia.tsx`), só no app: volta uma vez por semana até a cópia ser guardada.
+- **A troca da chave** está preparada e desligada: `scripts/assinar-android.sh`, o ensaio no workflow "App Android" e `docs/chave-do-app.md`.
+
 ## Teste antes, escale depois · 26/12/2026
 
 - **Linha do tempo:** as entradas `conselho:decidiu` e `valor:decidiu` do mesmo ano viram uma na tela (`formato.ts` › `resumirDiretorias`), com os detalhes a um toque. O livro não muda, e vale para os saves antigos.
