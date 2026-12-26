@@ -72,6 +72,7 @@ function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
         {minhas.length > 1 && (
           <details>
             <summary>Trocar quem paga</summary>
+            {m.paises > 0 && <p class="nota ensina">A rede de países é desta empresa: se ela for vendida, a rede vai junto. Trocar passa a rede para a outra.</p>}
             <Escolha {...p} titulo="Empresa que paga e recebe" atual={x.id} opcoes={minhas.map((y) => ({ valor: y.id, nome: `${y.nome} (${reais(livreDe(vida, y))})` }))} op={(empresa) => ({ acao: 'operadora', empresa })} />
           </details>
         )}

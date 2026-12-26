@@ -13,7 +13,7 @@ import { custoDaReforma, custoDeAbrir, NOME_DA_AREA } from '../motor/frente-oper
 import { AREAS_DA_OBRA } from '../motor/constantes.ts';
 import type { AreaDaObra } from '../motor/esquema.ts';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
-import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
+import { valorDaRede, donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
 import { ATIVOS, PADROES, PERFIS, RETIRADAS, type Ativo, type Padrao, type Perfil } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -332,6 +332,12 @@ function CartaoDaEmpresa({
           <dd>
             {percentual(parteEfetiva(vida,emp))} · {formatarDinheiro(parteNaEmpresa(vida, id))}
           </dd>
+          {valorDaRede(emp) > 0 && (
+            <>
+              <dt>Rede de países</dt>
+              <dd>{formatarDinheiro(valorDaRede(emp))}</dd>
+            </>
+          )}
           {idade > 0 && (
             <>
               <dt>Vendas no ano</dt>
@@ -1025,9 +1031,11 @@ function nivelDeDependencia(d: number): string {
 }
 
 /** Por que o preço da venda não é o valor: a fase do país e o desconto da dependência. */
-function porQueOPreco(venda: { fase: number; desconto: number }, preco: number, vale: number): string {
-  if (Math.abs(preco - vale) < 1) return '';
+function porQueOPreco(venda: { fase: number; desconto: number; rede?: number }, preco: number, vale: number): string {
+  const rede = venda.rede ?? 0;
+  if (rede < 1 && Math.abs(preco - vale) < 1) return '';
   const razoes = [
+    rede >= 1 ? `a rede de países vai junto e vale mais ${formatarDinheiro(rede)}` : '',
     venda.fase < 0.999 ? 'o país está mal' : venda.fase > 1.001 ? 'o país está aquecido' : '',
     venda.desconto >= 0.01 ? `quem compra desconta ${Math.round(venda.desconto * 100)}% porque ela depende de você` : '',
   ].filter(Boolean);

@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A rede tem dona · 26/12/2026
+
+- **A causa:** `frentes.ts › operadora` escolhia a empresa de mais caixa livre sempre que a escolhida saía do grupo, e a rede de países pagava a ela.
+- **A rede é da empresa que a montou:** o valor mora em `empresa.fr_rede` (`nacoes.ts › atualizarRede`) e vai com ela na venda, na fusão e na herança. Fechou ou foi vendida: os países, as alçadas e os comandos saem do grupo, com a causa no livro (`frentes.ts › redeSaiu`).
+- **No preço:** venda inteira ou em parte, estreia na bolsa, recompra, rodada, fusão, sobra do fechamento.
+- **Trocar a empresa que paga** passa a rede; com sócios em alguma das duas, a que recebe paga o valor do caixa livre.
+- **Save antigo:** a rede fica com a empresa que já recebia. Invariante novo: uma dona só, do grupo.
+
 ## O que fica · 26/12/2026
 
 - **Conteúdo novo:** `59-o-que-fica.json`, quinze cenas em quatro histórias (Lúcia, Bia, Ravi, Odete). Todos os caminhos são percorridos no teste, com o save aberto no meio de cada cena.

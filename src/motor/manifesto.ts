@@ -610,14 +610,14 @@ export const ETAPAS_DO_ANO = [
     escreve: [
       ...[...PAIS_V, 'patentes_v', 'medidas_v', 'tecnologia', 'saude', 'educacao', 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(x => 'pais.' + x),
       ...[...PESSOA_V, ...TEXTOS_V, 'via_h', 'ano_familia', 'filhos_inicio', 'par_h', 'consulta_h', 'projeto_h', 'relatorio_h', 'diario_h', 'ano_guia', 'filhos', 'pai_mae', 'sem_filhos', 'custo', 'saude', 'felicidade', 'aparencia', 'inteligencia', ...RAMO_IDS.map(x => 'plano_' + x)].map(x => 'eu.' + x),
-      'ano.variacaoEmpresarial', 'pessoa.saude', 'pessoa.traco', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
+      'ano.variacaoEmpresarial', 'pais.fr_*', 'pais.ft_*', 'pessoa.saude', 'pessoa.traco', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
   },
   {
     id: 'frentes',
     nome: 'as frentes: o bônus de quem é dono, a pesquisa, as operações lá fora, o espaço, os ministérios, as licitações e os planos das pessoas',
     // Os conselhos e a pesquisa olham o grupo inteiro, o país e o mundo; as pessoas, tudo o que pesa num plano.
     le: ['*'],
-    escreve: [...LADO_DE_LA, 'pais.fr_*', 'pais.ft_*', 'eu.fr_*', 'eu.ft_*', 'pessoa.fr_*', 'pessoa.ft_*', 'empresa.caixa', 'empresa.valor', 'empresa.concorrente', 'empresa.marca', 'fora.relacao', 'pais.aprovacao', 'pais.violencia', 'eu.popularidade',
+    escreve: [...LADO_DE_LA, 'pais.fr_*', 'pais.ft_*', 'eu.fr_*', 'eu.ft_*', 'pessoa.fr_*', 'pessoa.ft_*', 'empresa.fr_*', 'empresa.caixa', 'empresa.valor', 'empresa.concorrente', 'empresa.marca', 'fora.relacao', 'pais.aprovacao', 'pais.violencia', 'eu.popularidade',
       'pessoa.dinheiro', 'pessoa.ocupacao', 'pessoa.setor', 'pessoa.vinculo', 'pessoa.saude', 'pessoa.magoa', 'pessoa.doente', 'pessoa.rompido'],
   },
   {

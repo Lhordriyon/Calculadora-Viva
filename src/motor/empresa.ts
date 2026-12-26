@@ -44,7 +44,8 @@ import { diluirPeloAporte, liberarParticipadas, mudarDona, refDaPessoa } from '.
 import { exteriorNaEmpresa } from './diplomacia.ts';
 import { influenciaNegocios } from './influencia.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
-import { valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
+import { valorDaRede, valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
+import { porTxt, redeSaiu } from './frentes.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
 import type { Ativo } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -406,6 +407,7 @@ function encerrar(e: EstadoVida, reg: Mudanca[], id = PRINCIPAL, sustento?: { pa
   // Os estabelecimentos fecham junto (os que a fusão levou já são da que ficou), e as participações dela não ficam sem
   // dono: vão para a que absorveu, na fusão, ou sobem para quem era dona dela (societario.ts).
   fecharUnidadesDe(e, reg, emp);
+  redeSaiu(e, reg, emp);
   liberarParticipadas(e, reg, emp, sustento ? e.entidades[sustento.para] : undefined);
   // O caixa que sobrou paga quem a empresa devia (a rescisão, o fornecedor) ou vai junto com quem a comprou.
   const caixa = emp.n['caixa'] ?? 0;
@@ -431,8 +433,8 @@ export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premi
   const parte = emp.n['participacao'] ?? 1;
   const vendida = parte * Math.min(1, Math.max(0, fracao));
   // Na saída integral as filhas passam aos sócios. Na parcial, a fração
-  // indireta vendida com a controladora também precisa ser paga.
-  const base = Math.max(0,emp.n.valor ?? 0) + (parte-vendida < .005 ? 0 : valorDasParticipacoes(e,emp));
+  // indireta vendida com a controladora também precisa ser paga. A rede de países vai com a empresa, e entra nos dois.
+  const base = Math.max(0,emp.n.valor ?? 0) + (parte-vendida < .005 ? valorDaRede(emp) : valorDasParticipacoes(e,emp));
   const preco = base * vendida * premio * (1 - descontoDaDependencia(e, id));
   if (preco > 0) movimentar(e, reg, { dinheiro: preco, contraparte: 'mercado' });
   if (parte - vendida < 0.005) encerrar(e, reg, id);
@@ -449,6 +451,12 @@ export function fecharEmpresa(e: EstadoVida, reg: Mudanca[], sobra: number, id =
   const acima = donaDe(emp)[0] === '#' ? empresaDoRegistro(e, donaDe(emp)) : undefined;
   if (acima && acima.vivo !== false) {
     const volta = Math.min(Math.max(0, emp.n['caixa'] ?? 0), Math.max(0, emp.n['valor'] ?? 0) * (emp.n['participacao'] ?? 1) * sobra);
+    // A rede lá fora é liquidada junto: quem compra paga à controladora.
+    const daRede = valorDaRede(emp) * (emp.n['participacao'] ?? 1) * sobra;
+    if (daRede >= 1) {
+      somar(e, reg, acima.id, 'caixa', daRede, 'encerramento', 'mercado');
+      somar(e, reg, acima.id, 'valor', daRede, 'empresa');
+    }
     if (volta > 0) {
       somar(e, reg, id, 'caixa', -volta, 'encerramento', acima.id);
       somar(e, reg, acima.id, 'caixa', volta, 'encerramento', id);
@@ -457,7 +465,7 @@ export function fecharEmpresa(e: EstadoVida, reg: Mudanca[], sobra: number, id =
     encerrar(e, reg, id);
     return 0;
   }
-  const volta = parteNaEmpresa(e, id) * sobra;
+  const volta = (parteNaEmpresa(e, id) + valorDaRede(emp) * (emp.n['participacao'] ?? 1)) * sobra;
   if (volta > 0) {
     // A sobra sai do caixa da empresa e, no que faltar, de quem compra o que ela tinha (o mercado).
     const doCaixa = Math.min(volta, Math.max(0, empresaDe(e, id)!.n['caixa'] ?? 0));
@@ -784,10 +792,12 @@ export function ehOperacaoDeEmpresa(op: { tipo: string }): op is OperacaoEmpresa
 }
 
 /** O preço da parte de quem joga se vender agora, e por quê: o prêmio (ou o desconto) da fase do país e o desconto da dependência. */
-export function vendaDaParte(e: EstadoVida, id = PRINCIPAL): { preco: number; fase: number; desconto: number } {
+export function vendaDaParte(e: EstadoVida, id = PRINCIPAL): { preco: number; fase: number; desconto: number; rede: number } {
   const fase = precoDeVenda(momentoDoPais(e).empresa);
   const desconto = descontoDaDependencia(e, id);
-  return { preco: parteNaEmpresa(e, id) * fase * (1 - desconto), fase, desconto };
+  const emp = empresaDe(e, id);
+  const rede = emp ? valorDaRede(emp) * (emp.n['participacao'] ?? 1) : 0;
+  return { preco: (parteNaEmpresa(e, id) + rede) * fase * (1 - desconto), fase, desconto, rede };
 }
 
 /** O que a venda das próximas subsidiárias renderia agora, e quantas sairiam. */
@@ -1227,11 +1237,14 @@ export function operarEmpresa(e: EstadoVida, c: Conteudo, op: OperacaoEmpresa, r
     return { texto: `Decidiu ${RETIRADA_TEXTO(op.fracao)} ${aEmpresa(emp, 'da')}.`, resumo: `decidiu ${RETIRADA_TEXTO(op.fracao)} da empresa` };
   }
   const vendida = aEmpresa(emp);
+  const comRede = valorDaRede(emp) > 0;
   const preco = venderParte(e, reg, 1, precoDeVenda(momentoDoPais(e).empresa), id);
   ganhar(e, reg, 'eu', 'vendeu_empresa', origem);
   reorganizarGrupo(e, reg);
   const agora = id === PRINCIPAL && empresaDe(e) ? ` Agora você cuida de perto ${aEmpresa(empresaDe(e)!, 'da')}.` : '';
-  return { texto: `Vendeu ${vendida} por ${formatarDinheiro(preco)}.${agora}`, resumo: `vendeu ${vendida} por ${formatarDinheiro(preco)}` };
+  // A venda já contou que a rede foi junto: o ano não precisa repetir.
+  if (comRede) porTxt(e, reg, 'rede_foi', '');
+  return { texto: `Vendeu ${vendida} por ${formatarDinheiro(preco)}.${comRede ? ' A rede de países foi junto, e entrou no preço.' : ''}${agora}`, resumo: `vendeu ${vendida} por ${formatarDinheiro(preco)}` };
 }
 
 /**
@@ -1310,6 +1323,11 @@ function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorv
   if (mesmoRamo) {
     somarQualidade(e, reg, alvo, 'aquisicoes', 1 + (b.q['aquisicoes']?.v ?? 0), origem);
     truste = (a.q['aquisicoes']?.v ?? 0) >= AQUISICOES_TRUSTE && ganhar(e, reg, alvo, 'truste', origem);
+  }
+  // A rede de países da absorvida passa a ser da que fica.
+  if (valorDaRede(b) > 0) {
+    somar(e, reg, alvo, 'fr_rede', valorDaRede(b), 'fusao');
+    definirNumero(e, reg, absorvida, 'fr_rede', 0, 'fusao');
   }
   perder(e, reg, alvo, 'fundiu');
   ganhar(e, reg, alvo, 'fundiu', origem);

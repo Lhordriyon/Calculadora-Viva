@@ -7,7 +7,7 @@
  * O que é do mundo mora no país (`pais.fr_…` para número, `pais.ft_…` para texto) e passa a quem herda, como a sanção
  * e a dívida. O que é da pessoa mora nela.
  */
-import { empresasDe, refDaEmpresa, reservaOperacional } from './campos.ts';
+import { empresasDe, refDaEmpresa, reservaOperacional, valorDaRede } from './campos.ts';
 import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
 import { PAIS_EM_2026 } from './regras.ts';
@@ -59,11 +59,29 @@ export function impostoDoParado(e: EstadoVida): void {
 /** O que uma empresa pode gastar sem mexer na reserva dela. */
 export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x));
 
+/** A dona da rede de países: a empresa que a montou, enquanto for do grupo (I-251). */
+export const donaDaRede = (e: EstadoVida): Entidade | undefined => empresasDe(e).find((x) => valorDaRede(x) > 0);
+
 /**
- * A empresa que paga e recebe pelas frentes: a que quem joga escolheu ou, sem escolha (ou se ela saiu do grupo), a do
- * Brasil com mais dinheiro livre.
+ * A rede saiu do grupo com a empresa que a tocava: os países, as alçadas e quem comandava vão junto. O nome da empresa
+ * fica guardado para o ano contar (nacoes.ts), quando a operação que a levou não contou na hora.
+ */
+export function redeSaiu(e: EstadoVida, reg: Mudanca[], x: Entidade): void {
+  if (valorDaRede(x) <= 0) return;
+  const pais = paisDe(e);
+  definirNumero(e, reg, x.id, 'fr_rede', 0);
+  for (const k of Object.keys(pais.n)) if (/^fr_(nac_|alc_|rede_dona$)/.test(k)) definirNumero(e, reg, 'pais', k, 0);
+  for (const k of Object.keys(pais.t)) if (/^ft_(mae|chefe|nome)_/.test(k) && pais.t[k]) definirTexto(e, reg, 'pais', k, '');
+  porTxt(e, reg, 'rede_foi', x.nome);
+}
+
+/**
+ * A empresa que paga e recebe pelas frentes: a dona da rede de países; sem rede, a que quem joga escolheu ou, sem
+ * escolha (ou se ela saiu do grupo), a do Brasil com mais dinheiro livre.
  */
 export function operadora(e: EstadoVida): Entidade | undefined {
+  const dona = donaDaRede(e);
+  if (dona) return dona;
   const minhas = empresasDe(e).filter((x) => !x.t['pais']);
   const escolhida = txt(e, 'operadora');
   return minhas.find((x) => escolhida !== '' && refDaEmpresa(x) === escolhida) ?? minhas.sort((a, b) => livreDe(e, b) - livreDe(e, a))[0];

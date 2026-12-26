@@ -5,14 +5,14 @@
 import { anoDoEspaco, fazerEspaco, fazerFeito, marteEspera, motivoEspaco, motivoFeito, responderAMarte } from './alem.ts';
 import { anoDasAmbicoes, apoiar, motivoDoApoio } from './ambicoes.ts';
 import { defDoBem, ehImovel } from './bens.ts';
-import { empresasDe, refDaEmpresa } from './campos.ts';
+import { empresasDe, parteEfetiva, refDaEmpresa, valorDaRede } from './campos.ts';
 import { anoDaCiencia, defArea, minuscula, O_QUE_MUDA, VERBAS } from './ciencia.ts';
 import type { Conteudo } from './conteudo.ts';
 import { movimentar } from './economia.ts';
 import { AREAS_DA_CIENCIA, AREAS_DA_OBRA } from './constantes.ts';
 import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
 import { anoDoEstado, darAutonomia, disputar, ehAutonoma, motivoDoLance, motivoDoOrgao, nomear, PERFIS_DE_MINISTRO, PRECOS_DO_LANCE, type PerfilDeMinistro, type PrecoDoLance } from './estado.ts';
-import { num, operadora, pibDaqui, porNum, porTxt, txt, impostoDoParado } from './frentes.ts';
+import { donaDaRede, livreDe, num, operadora, pibDaqui, porNum, porTxt, txt, impostoDoParado } from './frentes.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
 import { ALCADAS, anoDasNacoes, chefeDa, fazerNacao, motivoNacao, passoEm, podemComandar, posturaDe, POSTURAS, sairDa, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from './nacoes.ts';
 import { abrirNegocio, motivoDoNegocio } from './negocios.ts';
@@ -79,7 +79,11 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
     }
     case 'operadora': {
       const x = empresasDe(e).find((y) => y.id === op.empresa && !y.t['pais']);
-      return !x ? 'escolha uma empresa sua no Brasil' : txt(e, 'operadora') === refDaEmpresa(x) ? 'já é ela' : null;
+      if (!x) return 'escolha uma empresa sua no Brasil';
+      const dona = donaDaRede(e);
+      if (dona ? dona.id === x.id : txt(e, 'operadora') === refDaEmpresa(x)) return 'já é ela';
+      const falta = precoDaTroca(e, x) - livreDe(e, x);
+      return falta > 0.5 ? `a rede de países também é dos sócios: ${x.nome} precisa comprá-la, e faltam ${reais(falta)} no caixa livre` : null;
     }
     case 'ciencia': {
       if (!operadora(e)) return 'você precisa de uma empresa no Brasil';
@@ -129,6 +133,12 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
 const NOME_DA_AREA: Record<AreaDaObra, string> = { saude: 'hospitais e postos', educacao: 'escolas', pobreza: 'moradia e saneamento', violencia: 'segurança e praças', renda: 'estradas e energia', tecnologia: 'laboratórios' };
 export { NOME_DA_AREA };
 
+/** Passar a rede de uma empresa a outra: de graça quando as duas são só suas; com sócios em alguma, a que recebe paga o valor. */
+export function precoDaTroca(e: EstadoVida, x: Entidade): number {
+  const dona = donaDaRede(e);
+  return !dona || dona.id === x.id || (parteEfetiva(e, dona) > 0.995 && parteEfetiva(e, x) > 0.995) ? 0 : Math.round(valorDaRede(dona));
+}
+
 export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, reg: Mudanca[], origem: number): { texto: string; resumo: string } {
   const relato = (resumo: string, texto = `Você ${resumo}.`): { texto: string; resumo: string } => ({ texto, resumo });
   switch (op.acao) {
@@ -171,8 +181,19 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
     }
     case 'operadora': {
       const x = e.entidades[op.empresa]!;
+      const dona = donaDaRede(e);
+      const preco = precoDaTroca(e, x);
+      if (dona) {
+        if (preco > 0) {
+          somar(e, reg, x.id, 'caixa', -preco, 'rede', dona.id);
+          somar(e, reg, dona.id, 'caixa', preco, 'rede', x.id);
+        }
+        definirNumero(e, reg, x.id, 'fr_rede', valorDaRede(dona));
+        definirNumero(e, reg, dona.id, 'fr_rede', 0);
+      }
       porTxt(e, reg, 'operadora', refDaEmpresa(x));
-      return relato(`escolheu quem paga as grandes obras (${x.nome})`, `${x.nome} passa a pagar e a receber pelas operações lá fora, pela pesquisa e pelo espaço.`);
+      const rede = !dona ? '' : preco > 0 ? ` Comprou a rede de países (era ${dona.nome}) por ${reais(preco)}: os sócios receberam a parte deles.` : ` A rede de países, que era tocada por ${dona.nome}, passou para ela.`;
+      return relato(`escolheu quem paga as grandes obras (${x.nome})`, `${x.nome} passa a pagar e a receber pelas operações lá fora, pela pesquisa e pelo espaço.${rede}`);
     }
     case 'ciencia': {
       const partes: string[] = [];

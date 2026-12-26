@@ -11,7 +11,8 @@
  * Não muda nada: devolve os problemas (vazio quando tudo vale). Quem usa: a auditoria (`npm run auditoria`, ano a ano,
  * em dinastias), o túnel (no fim de toda vida) e os testes. O jogo não a chama.
  */
-import { defCampo } from './campos.ts';
+import { defCampo, valorDaRede } from './campos.ts';
+import { donaDaRede } from './frentes.ts';
 import { ATIVOS } from './constantes.ts';
 import { conferirDividas } from './contas.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -92,6 +93,10 @@ export function conferirEstado(e: EstadoVida, c?: Conteudo): string[] {
 
   // ---- as empresas: a propriedade (o registro, as partes, a dona viva, nenhum ciclo) e o negócio
   problemas.push(...conferirPropriedade(e));
+  // A rede de países tem uma dona só, do grupo (I-251).
+  const comRede = Object.values(e.entidades).filter((x) => x.tipo === 'empresa' && valorDaRede(x) > 0);
+  if (comRede.length > 1) problemas.push(`a rede de países tem ${comRede.length} donas (${comRede.map((x) => x.id).join(', ')})`);
+  if (comRede.length === 1 && comRede[0] !== donaDaRede(e)) problemas.push(`a rede de países está com ${comRede[0]!.id}, que não é do grupo`);
   for (const en of Object.values(e.entidades)) {
     if (en.tipo !== 'empresa') continue;
     if ((en.n['caixa'] ?? 0) < -0.5) problemas.push(`${en.id}: caixa negativo (${(en.n['caixa'] ?? 0).toFixed(2)})`);

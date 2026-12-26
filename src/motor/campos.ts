@@ -713,12 +713,15 @@ export function todasAsEmpresas(e: EstadoVida): Entidade[] {
   return saida;
 }
 
-/** O que as participações de uma empresa em outras valem (a holding), de baixo para cima e pela parte de cada uma. */
+/** Quanto vale a rede de países que esta empresa montou (nacoes.ts › atualizarRede): mora nela, e vai aonde ela for. */
+export const valorDaRede = (emp: Entidade): number => Math.max(0, emp.n['fr_rede'] ?? 0);
+
+/** O que a empresa tem além do negócio dela: a rede lá fora e as participações em outras (a holding), de baixo para cima e pela parte de cada uma. */
 export function valorDasParticipacoes(e: EstadoVida, emp: Entidade, visitadas: ReadonlySet<string> = new Set()): number {
   if (visitadas.has(emp.id)) return 0;
   const vistas = new Set(visitadas).add(emp.id);
   const ref = refDaEmpresa(emp);
-  let total = 0;
+  let total = valorDaRede(emp);
   for (const x of todasAsEmpresas(e)) {
     let parte = 0;
     if (donaDe(x) === ref) parte += x.n['participacao'] ?? 1;
