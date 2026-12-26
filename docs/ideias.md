@@ -2058,7 +2058,7 @@ Delegar o grupo inteiro desde a primeira empresa. Sete perspectivas avaliam o ca
 O dono pediu para corrigir as causas e firmar o básico antes de crescer. Ficam para depois, nesta ordem:
 
 - **I-204 · A chave do app.** A chave que assina o APK e a senha dela estão no repositório público. Trocá-la pode pedir que cada pessoa exporte o save e reinstale: é decisão do dono. *(26/12: o dono disse sim à preparação. A passagem de chave do Android evita reinstalar; ver `docs/chave-do-app.md`.)*
-- **I-205 · Mais gente do bairro em cena.** Lúcia, Ravi e Bia só aparecem em falas soltas; cada um merece a própria cadeia, como a de Helena.
+- **I-205 · Mais gente do bairro em cena.** Lúcia, Ravi e Bia só aparecem em falas soltas; cada um merece a própria cadeia, como a de Helena. *(26/12: feita na I-230.)*
 - **I-206 · A pesquisa que muda a vida.** Cada descoberta devia abrir uma ação ou uma história, e não só um serviço.
 - **I-207 · Países, serviços e ciências novos.** Só depois que as três de cima estiverem firmes.
 - **I-208 · A CPU por vida.** O perfil de dezembro é plano: nenhuma função passa de 4% do tempo. Baixar pede guardar entre anos o que hoje se recalcula (as empresas de quem joga, o patrimônio).
@@ -2093,3 +2093,29 @@ O dono pediu, de uma vez, conteúdo para quem já joga há séculos e clareza pa
 - **I-227 · Os limites da economia.** A bancada de 100 gerações mostrou a renda do espaço maior que o país, e o PIB indo a zero. O que o mercado compra, o que o país constrói num ano e o dinheiro parado têm limite.
 - **I-228 · O que se gasta acaba.** Carro, moto e cavalo têm idade; imóvel e mídia têm piso.
 - **I-229 · Explicar só para quem chega.** A partir da terceira vida, as explicações se recolhem; o preço e o risco nunca somem.
+
+## O que fica · 26/12/2026
+
+De um pacote de 36 capítulos que o dono trouxe. Ele deu autonomia com um limite: nada que acrescente de verdade ao jogo se perde. O que não entrou agora fica aqui, com a ordem em que rende mais.
+
+- **I-230 · Quinze cenas em quatro histórias.** Feita: Lúcia e as sextas da escola, Bia e a voz na gravação, Ravi e a cerca da mata, Odete e os sessenta pares (`59-o-que-fica.json`). Um favor que vira obrigação, uma medida que esconde quem sumiu.
+- **I-231 · Quatro defeitos de causa.** Feita: o preço do teste no bairro só aparecia depois de pago; a pesquisa do conselho terminava como sua; duas recompras viravam uma na ata; o programa do bairro parava sempre pelo mesmo motivo (`test/causas-verdadeiras.test.ts`).
+- **I-232 · Envelhecer com escolha.** Quem criou a van não consegue mais subir o degrau. “Se eu quisesse ficar em casa, tinha mandado entregar o pão.” A disputa é por continuar indo à praça, e a pessoa pode recusar toda ajuda.
+- **I-233 · Cinco pilotos com prejuízos diferentes (abre a I-210).** Moradia (o aluguel expulsa), água (a parte baixa perde o que a alta ganha), árvores (a sombra tira lugar da feira), língua (nove jovens não se reconhecem na escrita escolhida) e preparo para catástrofe.
+- **I-234 · Herdeiros e objetos.** A herança separa dinheiro, promessa, saber e lembrança: a caixa de formas de sapato vai para alguém; o turno voluntário acaba; o projeto aberto pergunta se continua, muda ou fecha.
+- **I-235 · Infância com ofício.** Aos oito, desmontar o sapato para descobrir por que molha; aos 14, levar à feira da escola um projeto que ainda não funciona. A caixa volta décadas depois.
+- **I-236 · Voltar a estudar.** O curso noturno de quem parou: presença, prova e um trabalho em dupla, com o último ônibus no caminho.
+- **I-237 · A sociedade entre irmãos.** A irmã salvou a primeira venda e quer sair para estudar. A dívida paga em dinheiro continua aberta na memória.
+- **I-238 · Tempo livre sem virar carreira.** Roda de canto, estrelas, conserto de brinquedo, costura, cozinha de domingo. Parar não é fracasso.
+- **I-239 · A notícia errada.** Uma foto da fila diz que ninguém se formou. A correção só chega a quem ouviu a primeira versão, e a vaga perdida não volta com desculpa.
+- **I-240 · Nova Serrana, MG.** O polo de calçados como cidade de origem e de mudança; mexe no sorteio do nascimento, e por isso pede medida própria.
+- **I-241 · A encomenda como contrato.** Pares aceitos, adiantamento e vencimento dentro da empresa: é Odete no simulador de empresas.
+- **I-242 · Dois usos para a mesma máquina.** A encomenda e a pesquisa querem o mesmo turno: reduzir, terceirizar ou adiar a manutenção.
+- **I-243 · Vender a conta a receber e a cooperativa de garantia.** Quem compra a dívida assume o atraso; o fundo divide o que tem quando a perda é maior que ele.
+- **I-244 · O que custa caro depois do primeiro bilhão (completa a I-211).** A caça ao tesouro, a plateia que não se compra, o controle que se perde ao dividir a autoria.
+- **I-245 · Treze descobertas, treze consequências (abre a I-206).** Quatro já têm pergunta em cena. Faltam nove: a tarde livre, a torneira da última casa, a roupa sem a foto, a companhia para a praça, o objeto que a moradora quer montar sozinha, o guichê que fechou, a bateria disputada, o diploma que só vale de um lado, a placa ou a bolsa.
+- **I-246 · Os sete marcos da órbita, revistos.** Cada volta nova da missão começa pelo que faltou na anterior.
+- **I-247 · Robôs que param.** Manutenção, peça e gente treinada: a máquina parada e a peça atrasada no mesmo dia são uma parada só.
+- **I-248 · Duna e Vale de Vidro.** Um porto que fecha parte do ano; um país de duas línguas em que o diploma exige prova em praça pública. Cabem nas 194 nações como histórias próprias.
+- **I-249 · Emendar o que se vota.** O programa do bairro com proposta, emenda, prazo e quem responde pela última entrega.
+- **I-250 · Quarenta e nove profissões em cena.** Uma cena por ofício, com um dilema que só ele tem.

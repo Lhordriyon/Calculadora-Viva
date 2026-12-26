@@ -810,7 +810,7 @@
     ]
   },
   {
-    "id": "proposta_pelo_negocio",
+    "id": "proposta_pelo_negocio", "peso": 12,
     "idade": [35, 80],
     "condicoes": { "marcas": ["herdeiro_negocio"] },
     "texto": "Uma rede grande quer comprar o negócio da família. A proposta vem num envelope pardo e tem mais zeros do que você esperava.",

@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O que fica · 26/12/2026
+
+- **Conteúdo novo:** `59-o-que-fica.json`, quinze cenas em quatro histórias (Lúcia, Bia, Ravi, Odete). Todos os caminhos são percorridos no teste, com o save aberto no meio de cada cena.
+- **Preço:** `storylets.ts › custoDaEscolha` conta o que se paga num desfecho sem sorte. Uma jogada sem o dinheiro na mão fica bloqueada.
+- **Causas:** a conclusão de uma pesquisa automática aponta o conselho (`conexoes.ts › pesquisar`); a ata lista cada recompra com o seu preço (`controle.ts › Compra`); o fim do programa do bairro diz o motivo que valeu (`assembleia`).
+- **Cenas raras:** peso maior para as que apareciam cinco vezes ou menos em 10.000 vidas.
+
 ## O mundo inteiro · 26/12/2026
 
 - **As frentes** (`conteudo/frentes.json`, `src/motor/frentes.ts`): um estado e um caminho só para países, pesquisa, espaço, feitos, licitações, nichos e planos das pessoas. Cada ação diz por que não dá, quem paga e o que muda no país.

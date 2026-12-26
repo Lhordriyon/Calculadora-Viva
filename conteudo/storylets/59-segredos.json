@@ -170,7 +170,7 @@
     "id": "a_divida_escondida",
     "ator": ["amor"],
     "idade": [20, 75],
-    "peso": 7,
+    "peso": 16,
     "condicoes": { "marcas": ["namoro"], "semMarcas": ["ator.escondido_divida"], "divida": { "min": 5000 } },
     "texto": "A fatura chegou, e o número era maior do que o seu salário. {ator} perguntou, de passagem, se estava tudo certo com as contas.",
     "resumo": "ouviu {ator.quem} perguntar das contas",
@@ -193,7 +193,7 @@
         "resumo": "escondeu a dívida de {ator.quem}",
         "resultado": {
           "texto": "\"Tudo sob controle\", você disse, e guardou a fatura dentro do livro que ninguém lê. Por enquanto, funcionou.",
-          "efeitos": { "felicidade": 2, "marcas": ["ator.escondido_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [2, 6] }] }
+          "efeitos": { "felicidade": 2, "marcas": ["ator.escondido_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [3, 6] }] }
         }
       },
       {
@@ -203,7 +203,7 @@
         "bloqueio": "a sua mãe já não está aqui para isso",
         "resultado": {
           "texto": "{mae} ouviu a história inteira, suspirou e disse que não ia contar a ninguém. Você dormiu melhor, mesmo sem pagar nada.",
-          "efeitos": { "felicidade": 3, "mae.vinculo": 3, "marcas": ["ator.escondido_divida", "mae.sabe_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [2, 6] }] }
+          "efeitos": { "felicidade": 3, "mae.vinculo": 3, "marcas": ["ator.escondido_divida", "mae.sabe_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [3, 6] }] }
         }
       }
     ]
@@ -235,7 +235,7 @@
         "resumo": "escondeu de {ator.quem} a dívida da bet",
         "resultado": {
           "texto": "\"Esse banco vive errando\", você disse, e pagou o mercado no Pix de um amigo. Em casa, apagou o aplicativo. Por uma semana.",
-          "efeitos": { "divida": 3000, "felicidade": 1, "marcas": ["ator.escondido_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [2, 6] }] }
+          "efeitos": { "divida": 3000, "felicidade": 1, "marcas": ["ator.escondido_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [3, 6] }] }
         }
       },
       {
@@ -245,7 +245,7 @@
         "bloqueio": "a sua mãe já não está aqui para isso",
         "resultado": {
           "texto": "{mae} ouviu tudo, fez o sinal da cruz e prometeu não contar a ninguém. Também prometeu rezar, o que ninguém pediu.",
-          "efeitos": { "divida": 3000, "felicidade": 2, "mae.vinculo": 2, "marcas": ["ator.escondido_divida", "mae.sabe_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [2, 6] }] }
+          "efeitos": { "divida": 3000, "felicidade": 2, "mae.vinculo": 2, "marcas": ["ator.escondido_divida", "mae.sabe_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [3, 6] }] }
         }
       }
     ]

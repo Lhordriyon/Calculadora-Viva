@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20mundo%20inteiro-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1053-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20fica-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1068-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,23 @@
 
 ---
 
-## 🆕 O mundo inteiro · 26/12/2026
+## 🆕 O que fica · 26/12/2026
+
+Depois do mundo inteiro, a volta ao bairro: quatro histórias de gente comum, em que a ajuda também tem consequência.
+
+- **Lúcia, no portão da escola.** Você cobre uma sexta só, de favor. Um ano depois, a cadeira tem o seu nome e ninguém perguntou.
+- **Bia e a voz na gravação.** O aviso de queda de luz funcionou, mas gravou o endereço de uma mãe. Para quem já ajudou Bia com o rádio.
+- **Ravi e a cerca da mata.** Agora todos chegam a tempo: quinze de quinze. Eram vinte.
+- **Odete e os sessenta pares.** Couro para 48, seis devolvidos, e uma conta que alguém vai ter de contar certo.
+- **O preço aparece antes.** Testar uma ideia no bairro custa R$ 1,5 milhão, e agora o jogo diz isso antes do toque.
+- **O porquê está certo.** A pesquisa que o conselho escolheu termina como decisão dele. Duas recompras no mesmo ano aparecem com o valor de cada uma. O programa votado pelo bairro diz por que parou: o prazo, a falta de caixa, a falta de vaga ou o fim das eleições.
+- **Histórias raras aparecem mais.** Dezesseis cenas que quase ninguém encontrava ganharam mais chance.
+
+**Para testar:** viva um adulto comum, dos 18 aos 40. Lúcia e Odete podem aparecer em qualquer vida; Bia, só depois do rádio da cozinha.
+
+**O que ainda não veio:** vinte e uma ideias novas, anotadas em [`docs/ideias.md`](docs/ideias.md) (envelhecer com escolha, mais testes no bairro e a herança dos objetos são as primeiras), a troca da chave do app e as metas do túnel em vermelho.
+
+## O mundo inteiro · 26/12/2026
 
 Quem já tinha tudo não tinha mais o que fazer. Agora tem, e o mundo responde.
 

@@ -934,7 +934,7 @@
     ]
   },
   {
-    "id": "reencontro_amigo_brigado",
+    "id": "reencontro_amigo_brigado", "peso": 10,
     "idade": [30, 80],
     "condicoes": { "marcas": ["brigou_com_amigo"] },
     "texto": "Num enterro de um conhecido em comum, você encontrou o ex-sócio com quem brigou feio. Ele está mais velho e parece cansado.",
@@ -999,7 +999,7 @@
     "id": "bolsa_na_faculdade",
     "idade": [17, 20],
     "condicoes": { "marcas": ["bolsista"], "semMarcas": ["cursando", "formado"] },
-    "peso": 10,
+    "peso": 24,
     "texto": "Com o histórico de ex-bolsista, apareceu a chance de uma bolsa integral pelo programa do governo numa faculdade que você só via da janela do ônibus.",
     "resumo": "conseguiu bolsa integral na faculdade",
     "trechos": {
