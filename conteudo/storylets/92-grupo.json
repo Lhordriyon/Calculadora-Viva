@@ -184,8 +184,8 @@
   {
     "id": "conglomerado_com_desconto",
     "idade": [25, 95],
-    "condicoes": { "marcas": ["empresa.na_bolsa"], "empresa.subsidiarias_do_grupo": { "min": 10 } },
-    "peso": 9,
+    "condicoes": { "marcas": ["empresa.na_bolsa"], "empresa.subsidiarias_do_grupo": { "min": 5 } },
+    "peso": 16,
     "texto": "Um analista de banco de [vinte e quatro|vinte e seis] anos publicou que {empresa:o|a} {empresa} vale menos que a soma das partes: \"um conglomerado sem foco\". A ação caiu; o seu almoço de domingo também.",
     "resumo": "viu um analista chamar o próprio grupo de conglomerado sem foco",
     "escolhas": [
