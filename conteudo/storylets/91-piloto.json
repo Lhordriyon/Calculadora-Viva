@@ -1,0 +1,696 @@
+[
+  {
+    "id": "testar_uma_ideia",
+    "tipo": "jogada",
+    "rotulo": "Testar uma ideia no bairro",
+    "idade": [
+      22,
+      95
+    ],
+    "condicoes": {
+      "patrimonio": {
+        "min": 50000000
+      },
+      "semMarcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "intervalo": 4,
+    "texto": "Você tem dinheiro para mudar uma cidade e nenhuma prova de que sabe como. Uma engenheira de {cidade} propõe começar por um bairro, medir e só depois falar em cidade.",
+    "resumo": "testou uma ideia num bairro antes de falar em cidade",
+    "escolhas": [
+      {
+        "texto": "Ônibus que passa a cada cinco minutos",
+        "resumo": "pagou um bairro com ônibus a cada cinco minutos",
+        "resultado": {
+          "texto": "Doze ônibus, três faixas pintadas e uma prancheta em cada ponto. A engenheira só responde por números daqui a dois anos.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_dos_onibus",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Uma escola sem turma de repetentes",
+        "resumo": "pagou uma escola em que cada um anda no seu ritmo",
+        "resultado": {
+          "texto": "Cada aluno avança quando aprende, não quando o ano acaba. A diretora pediu dois anos e nenhuma visita com fotógrafo.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "inteligencia": 1,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_da_escola",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Enfermeiras que batem de porta em porta",
+        "resumo": "pagou enfermeiras para visitar um bairro inteiro",
+        "resultado": {
+          "texto": "Vinte enfermeiras, vinte bicicletas e a ordem de chegar antes da doença. O posto promete contar tudo em dois anos.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_das_visitas",
+                "em": 2
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_dos_onibus",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "A engenheira abre a planilha na sua mesa. A ida ao trabalho caiu de uma hora e quarenta para trinta e cinco minutos. E o aluguel do bairro dobrou: quem mais precisava do ônibus está se mudando para longe dele.",
+    "resumo": "viu o ônibus do bairro funcionar e o aluguel subir junto",
+    "escolhas": [
+      {
+        "texto": "Levar para dez bairros, já",
+        "resumo": "levou os ônibus para dez bairros sem resolver o aluguel",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "Em dez bairros de uma vez, o aluguel não teve para onde correr. A cidade chega mais cedo em casa.",
+          "resumo": "levou os ônibus para dez bairros, e deu certo",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 10,
+            "lugar.desemprego": -0.01,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Dez bairros com ônibus bom e dez levas de mudança. O caminhão da mudança também passa a cada cinco minutos.",
+          "resumo": "espalhou os ônibus, e o aluguel expulsou quem usava",
+          "efeitos": {
+            "felicidade": -5,
+            "eu.popularidade": -6,
+            "lugar.custo_vida": 0.03,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Resolver o aluguel e medir de novo",
+        "resumo": "segurou a expansão para resolver o aluguel do bairro",
+        "resultado": {
+          "texto": "Metade das casas novas vai para quem já morava ali. A engenheira volta para a prancheta, e desta vez sorri.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "agendar": [
+              {
+                "evento": "os_onibus_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Parar e contar o que deu errado",
+        "resumo": "parou os ônibus e publicou o que deu errado",
+        "resultado": {
+          "texto": "O relatório tem quarenta páginas e nenhuma desculpa. Três prefeitos pediram cópia; os passageiros pediram o ônibus.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 3,
+            "eu.popularidade": -2,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_onibus_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Segunda medição: trinta e oito minutos até o trabalho, e as mesmas famílias nas mesmas casas. Uma passageira mandou um bilhete: \"cheguei a tempo da janta\".",
+    "resumo": "viu o ônibus funcionar sem expulsar ninguém",
+    "escolhas": [
+      {
+        "texto": "Agora sim, a cidade inteira",
+        "resumo": "levou os ônibus à cidade depois de resolver o aluguel",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "A cidade inteira janta mais cedo. Ninguém sabe o seu nome no ponto, e o ônibus passa mesmo assim.",
+          "resumo": "levou à cidade os ônibus que testou num bairro",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.popularidade": 14,
+            "lugar.desemprego": -0.01,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Funcionou no bairro e emperrou na garagem da empresa antiga. Metade da cidade ganhou o ônibus; a outra metade, uma liminar.",
+          "resumo": "levou os ônibus a meia cidade",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entregar tudo à prefeitura",
+        "resumo": "entregou à prefeitura os ônibus que testou",
+        "resultado": {
+          "texto": "Você entregou as chaves, as contas e a prancheta. A placa tem o nome do bairro, não o seu.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 6,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_da_escola",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "A diretora mostra dois gráficos. Os alunos leem dois anos à frente da rede. E um em cada cinco professores pediu demissão: ensinar trinta ritmos ao mesmo tempo esgota qualquer um.",
+    "resumo": "viu a escola funcionar e os professores se esgotarem",
+    "escolhas": [
+      {
+        "texto": "Abrir trinta escolas iguais",
+        "resumo": "abriu trinta escolas sem resolver o cansaço dos professores",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "Trinta escolas, e gente boa fazendo fila para dar aula. O cansaço se dividiu por mais mãos.",
+          "resumo": "abriu trinta escolas em que cada um anda no seu ritmo",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 8,
+            "pais.educacao": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Trinta prédios lindos e professor para doze. Nas outras dezoito, a aula é um vídeo e um cadeado.",
+          "resumo": "abriu escolas demais para professores de menos",
+          "efeitos": {
+            "felicidade": -5,
+            "eu.popularidade": -6,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dois professores por sala, e medir de novo",
+        "resumo": "pôs dois professores em cada sala e mediu de novo",
+        "resultado": {
+          "texto": "Custa o dobro e parece óbvio depois que alguém faz. A diretora pediu mais dois anos.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 2,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "a_escola_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Parar e contar o que deu errado",
+        "resumo": "fechou o teste da escola e publicou o que deu errado",
+        "resultado": {
+          "texto": "Os alunos voltaram para a rede lendo melhor que os livros de lá. O relatório virou aula em três faculdades.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 3,
+            "eu.popularidade": -1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_escola_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Dois professores por sala, dois anos depois: ninguém pediu demissão, e um menino que não lia aos nove leu o discurso da formatura. Errou uma palavra e riu.",
+    "resumo": "viu a escola funcionar sem esgotar ninguém",
+    "escolhas": [
+      {
+        "texto": "Agora sim, trinta escolas",
+        "resumo": "abriu trinta escolas com dois professores por sala",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "Trinta escolas, sessenta diretoras exigentes e uma geração que não sabe o que é repetir de ano.",
+          "resumo": "abriu as escolas que testou num bairro",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.popularidade": 10,
+            "pais.educacao": 2,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Vinte abriram bem. Dez pararam no alvará, e o alvará não tem ritmo nenhum.",
+          "resumo": "abriu vinte das trinta escolas",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "pais.educacao": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ensinar as escolas públicas a fazer",
+        "resumo": "ensinou as escolas públicas a fazer o que deu certo",
+        "resultado": {
+          "texto": "A diretora agora viaja com um caderno e dorme em pensão. Cada escola copia do seu jeito, e é assim que pega.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 5,
+            "pais.educacao": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_das_visitas",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "O posto entrega a conta: as internações caíram pela metade. E a fila do hospital cresceu, porque as enfermeiras acharam doença que ninguém sabia que tinha.",
+    "resumo": "viu as visitas funcionarem e a fila do hospital crescer",
+    "escolhas": [
+      {
+        "texto": "Contratar duas mil enfermeiras",
+        "resumo": "contratou duas mil enfermeiras sem mexer no hospital",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "O hospital rangeu um ano e aguentou. Doença achada cedo ocupa leito por menos tempo.",
+          "resumo": "contratou enfermeiras para a cidade toda, e deu certo",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 10,
+            "pais.saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Duas mil enfermeiras acham doença, e um hospital só para tratar. Saber cedo e esperar igual é uma crueldade nova.",
+          "resumo": "achou mais doença do que o hospital podia tratar",
+          "efeitos": {
+            "felicidade": -6,
+            "eu.popularidade": -6,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Abrir leitos primeiro e medir de novo",
+        "resumo": "abriu leitos antes de contratar mais enfermeiras",
+        "resultado": {
+          "texto": "Quarenta leitos e um cirurgião que não reclama do café. As bicicletas continuam no mesmo bairro, por enquanto.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "agendar": [
+              {
+                "evento": "as_visitas_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Parar e contar o que deu errado",
+        "resumo": "encerrou as visitas e publicou o que deu errado",
+        "resultado": {
+          "texto": "O relatório diz, com todas as letras, que achar a doença é só metade. Uma enfermeira ficou com a bicicleta.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 3,
+            "eu.popularidade": -2,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_visitas_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Com os leitos abertos, a fila sumiu e as internações caíram de vez. Dona Zuleide, 81 anos, reclama que a enfermeira \"só vem para medir pressão e tomar café\".",
+    "resumo": "viu as visitas e os leitos funcionarem juntos",
+    "escolhas": [
+      {
+        "texto": "Agora sim, a cidade inteira",
+        "resumo": "levou as enfermeiras à cidade depois de abrir os leitos",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "Duas mil bicicletas na rua. O cardiologista do hospital, com tempo livre, aprendeu violão.",
+          "resumo": "levou à cidade as visitas que testou num bairro",
+          "efeitos": {
+            "felicidade": 9,
+            "saude": 1,
+            "eu.popularidade": 14,
+            "pais.saude": 2,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Meia cidade atendida, meia cidade em edital. O que funcionou continua funcionando.",
+          "resumo": "levou as visitas a meia cidade",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "pais.saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entregar ao posto público",
+        "resumo": "entregou ao posto público as visitas que testou",
+        "resultado": {
+          "texto": "O SUS ficou com as bicicletas, os leitos e a Dona Zuleide. Você ficou com um bilhete dela, em letra tremida.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 6,
+            "pais.saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "casamento_de_fortuna",
+    "tipo": "npc",
+    "ator": [
+      "amor"
+    ],
+    "idade": [
+      20,
+      80
+    ],
+    "condicoes": {
+      "patrimonio": {
+        "min": 20000000
+      },
+      "marcas": [
+        "namoro"
+      ],
+      "marcaHa": [
+        {
+          "marca": "namoro",
+          "min": 2
+        }
+      ],
+      "semMarcas": [
+        "casado"
+      ]
+    },
+    "tensao": 2,
+    "texto": "{amor} quer casar. A festa você paga sem olhar a conta; o que trava a conversa é a pasta que o advogado deixou na mesa, com \"separação total de bens\" na capa.",
+    "resumo": "foi pedid{o|a} em casamento por {amor}, com o advogado na sala",
+    "escolhas": [
+      {
+        "texto": "Rasgar a pasta e casar",
+        "resumo": "casou com {amor} sem contrato nenhum",
+        "resultado": {
+          "texto": "O advogado juntou os pedaços do chão, calado. {amor} guardou um deles na carteira.",
+          "efeitos": {
+            "dinheiro": -600,
+            "felicidade": 10,
+            "amor.vinculo": 10,
+            "amor.confianca": 10,
+            "marcas": [
+              "casado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir que {amor} assine",
+        "resumo": "casou com {amor} com separação de bens",
+        "resultado": {
+          "texto": "{amor} assinou sem ler e devolveu a caneta sem olhar. A festa foi linda, e a caneta ficou na conversa.",
+          "efeitos": {
+            "dinheiro": -600,
+            "felicidade": 4,
+            "amor.confianca": -12,
+            "marcas": [
+              "casado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Terminar",
+        "resumo": "terminou com {amor} antes do casamento",
+        "resultado": {
+          "texto": "Nem a pasta nem a festa. O advogado foi o único que cobrou pela noite.",
+          "efeitos": {
+            "felicidade": -6,
+            "removerMarcas": [
+              "namoro"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "demissao_com_fortuna",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 3,
+    "condicoes": {
+      "renda": {
+        "min": 15000
+      },
+      "patrimonio": {
+        "min": 20000000
+      },
+      "cargo": false,
+      "semMarcas": [
+        "servidor",
+        "empreendedor",
+        "aposentado",
+        "influencer",
+        "profissional"
+      ]
+    },
+    "texto": "Você foi cortad{o|a} numa reunião de quinze minutos. O salário não paga nem o seu jardim, e mesmo assim a orelha esquentou: fazia tempo que ninguém dizia \"não\" para você.",
+    "resumo": "foi demitid{o|a} de um emprego de que não precisava",
+    "escolhas": [
+      {
+        "texto": "Agradecer e cuidar do que é seu",
+        "resumo": "deixou o emprego para cuidar do que é seu",
+        "resultado": {
+          "texto": "Você entregou o crachá e atravessou a rua a pé. Faz falta o café ruim das dez, e isso ninguém explica.",
+          "efeitos": {
+            "dinheiro": 12000,
+            "renda": {
+              "definir": 0
+            },
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir para ficar, sem salário maior",
+        "resumo": "pediu para ficar no emprego de que não precisava",
+        "efeitos": {},
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "O chefe coçou a cabeça e aceitou. Agora a equipe inteira sabe que você vem porque quer.",
+          "resumo": "ficou no emprego porque quis",
+          "efeitos": {
+            "felicidade": 4,
+            "renda": -5000
+          }
+        },
+        "fracasso": {
+          "texto": "\"Não é pessoal\", disse o chefe. Foi a coisa mais pessoal que você ouviu no ano.",
+          "resumo": "pediu para ficar no emprego, e ouviu não",
+          "efeitos": {
+            "renda": {
+              "definir": 0
+            },
+            "felicidade": -4
+          }
+        }
+      }
+    ]
+  }
+]

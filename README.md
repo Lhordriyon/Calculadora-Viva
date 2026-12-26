@@ -15,7 +15,21 @@
 
 ---
 
-## 🆕 A história de volta · 25/12/2026
+## 🆕 Teste antes, escale depois · 26/12/2026
+
+Uma dinastia de doze gerações mostrou o que os testes não mostravam: num grupo grande, a vida virava relatório.
+
+- **A história voltou a caber na tela.** As decisões das diretorias de um ano viram uma linha ("7 diretorias cuidaram do grupo sem você"). O que cada uma decidiu fica a um toque.
+- **Uma ideia nova: testar num bairro.** Com R$ 50 milhões, escolha ônibus, escola ou enfermeiras. Dois anos depois vem a medida, com o que funcionou e o que piorou. Espalhar assim mesmo, consertar e medir de novo ou parar: cada caminho dá em outro lugar.
+- **O jogo percebe que você é rico.** O pedido de casamento traz o contrato na mesa, e perder o emprego vira questão de orgulho, não de rescisão.
+- **Números que se leem.** "R$ 6,6 quatrilhões" no lugar de "R$ 6638 trilhões". "9,6% não pagam os 10%" no lugar de "10% não pagam os 10%".
+- **A tela das empresas parou de se contradizer.** Diz quando as diretorias decidem sozinhas, e só avisa que falta caixa quando a holding não cobre.
+
+**Para testar:** abra a sua dinastia, viva um ano e toque em "O que cada uma decidiu". Depois, em **Dinheiro**, procure **Testar uma ideia no bairro** entre as jogadas.
+
+**O que ainda não veio:** mais ideias para testar (são três) e as metas do túnel que continuam em vermelho.
+
+## A história de volta · 25/12/2026
 
 Dezembro tinha enchido o jogo de painéis e deixado causas erradas. Esta versão conserta o que estava torto antes de crescer.
 

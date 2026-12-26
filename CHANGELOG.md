@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Teste antes, escale depois · 26/12/2026
+
+- **Linha do tempo:** as entradas `conselho:decidiu` e `valor:decidiu` do mesmo ano viram uma na tela (`formato.ts` › `resumirDiretorias`), com os detalhes a um toque. O livro não muda, e vale para os saves antigos.
+- **Conteúdo novo:** `91-piloto.json`, com a jogada `testar_uma_ideia` e as medidas de três testes (ônibus, escola, enfermeiras), `casamento_de_fortuna` e `demissao_com_fortuna`. Cinco histórias em que o dinheiro era o dilema agora param em R$ 20 milhões de patrimônio.
+- **Números:** quatrilhões, porcentagens comparadas que não se contradizem, e a fila de pedidos em vezes.
+- **Conselho:** a tela diz quem decide quando o conselho está fora, e o aviso de caixa desconta o que a holding cobre.
+
 ## A história de volta · 25/12/2026
 
 - Parte da versão "De volta ao controle" (21/12, que não foi ao ar) e corrige os defeitos de dezembro.

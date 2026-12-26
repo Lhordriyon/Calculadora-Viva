@@ -255,7 +255,7 @@
   {
     "id": "viagem_dos_sonhos",
     "idade": [24, 70],
-    "condicoes": { "patrimonio": { "min": 25000 }, "semMarcas": ["viajou_longe"] },
+    "condicoes": { "patrimonio": { "min": 25000, "max": 19999999 }, "semMarcas": ["viajou_longe"] },
     "peso": 2,
     "texto": "Você vive dizendo que um dia vai [conhecer a Europa|ver a neve em Bariloche|fazer o Caminho de Santiago|conhecer o Japão|ver as cataratas]. O \"um dia\" está ficando velho.",
     "resumo": "pensou na viagem dos sonhos",
@@ -532,6 +532,7 @@
   {
     "id": "bolao_do_trabalho",
     "idade": [18, 90],
+    "condicoes": { "patrimonio": { "max": 19999999 } },
     "peso": 1,
     "repetivel": true,
     "intervalo": 10,

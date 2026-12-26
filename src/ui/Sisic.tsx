@@ -5,6 +5,7 @@ import { empresasDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { consolidada, fluxoDoGrupo } from '../motor/demonstracoes.ts';
+import { autonomiaDe } from '../motor/governanca.ts';
 import { mandatoDoConselho, NIVEIS, reserva, type Mandato } from '../motor/mandato-sisic.ts';
 import { perspectivas } from '../motor/sisic.ts';
 import { formatarDinheiro as reais } from '../motor/texto.ts';
@@ -35,14 +36,18 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
   const fluxo = fluxoDoGrupo(vida);
   const ata = vida.historico.findLast(h => h.ref === 'sisic:ano');
   const dupla = empresas.some(x => x.q['dupla_do_valor']);
-  const falta = empresas.reduce((s, x) => s + Math.max(0, reserva(vida, x) - (x.n['caixa'] ?? 0)), 0);
+  // Sem o conselho, as diretorias com autonomia decidem sozinhas: a tela não pode dizer que nada acontece sem você.
+  const sozinhas = ativo ? 0 : empresas.filter((x) => ['delegada', 'autonoma', 'carta_branca'].includes(autonomiaDe(x))).length;
+  // O caixa que sobra na holding cobre a empresa que está com pouco: só falta o que ela não cobre.
+  const cobertura = empresas.reduce((s, x) => s + (x.q['holding'] ? Math.max(0, (x.n['caixa'] ?? 0) - reserva(vida, x)) : 0), 0);
+  const falta = empresas.reduce((s, x) => s + Math.max(0, reserva(vida, x) - (x.n['caixa'] ?? 0)), 0) - cobertura;
   const receber = empresas.reduce((s, x) => s + (x.n.receber_v ?? 0), 0);
   const livre = empresas.reduce((s, x) => s + Math.max(0, (x.n.caixa ?? 0) - reserva(vida, x)), 0);
   const perfil = vida.entidades.eu!.t.prioridade_v || 'equilibrio';
   return (
     <section id="mesa-do-sisic" tabIndex={-1} class="sisic" aria-label="O conselho do grupo">
       <div class="sisic-capa">
-        <div class="sisic-marca"><strong>SISIC</strong><span>{mandato === 'geral' ? 'O conselho decide' : ativo ? 'O conselho cuida do dia a dia' : 'Você decide'}</span></div>
+        <div class="sisic-marca"><strong>SISIC</strong><span>{mandato === 'geral' ? 'O conselho decide' : ativo ? 'O conselho cuida do dia a dia' : dupla ? 'A dupla do valor decide' : sozinhas > 0 ? 'As diretorias decidem' : 'Você decide'}</span></div>
         <div class="sisic-caixa"><small>Caixa das empresas</small><b>{reais(g.caixa)}</b></div>
         <div class="sisic-indices">
           <div><small>Vendas no ano</small><b>{reais(g.receita)}</b></div>
@@ -66,7 +71,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
         return <button key={nivel} type="button" aria-pressed={nivel === mandato} disabled={!!motivo} title={motivo ?? ''}
           onClick={() => nivel !== mandato && aoOperar(op)}>{NOMES[nivel]}</button>;
       })}</div>
-      <p class="nota">{EXPLICA[mandato]}{ativo && ` Você recebe até 8% da sua parte no lucro como salário${fluxo.pago >= 100 ? `: ${reais(fluxo.pago)} neste ano` : ', quando sobra caixa'}.`}</p>
+      <p class="nota">{sozinhas > 0 ? `O conselho está fora. ${sozinhas === 1 ? 'Uma empresa tem diretoria que decide' : `${sozinhas} empresas têm diretoria que decide`} sozinha: para mudar, abra a empresa na estrutura do grupo.` : EXPLICA[mandato]}{ativo && ` Você recebe até 8% da sua parte no lucro como salário${fluxo.pago >= 100 ? `: ${reais(fluxo.pago)} neste ano` : ', quando sobra caixa'}.`}</p>
       {dupla && <p class="nota">Chamar o conselho encerra o contrato da dupla do valor.</p>}
       <Participacoes vida={vida} aoOperar={aoOperar} />
       <UniaoNacional vida={vida} conteudo={conteudo} aoOperar={aoOperar} />

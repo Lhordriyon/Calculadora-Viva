@@ -7,7 +7,7 @@ import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { capitulosDe, type Capitulo } from '../motor/capitulos.ts';
 import { porqueDe } from '../motor/virada.ts';
 import { conteudo } from '../conteudo.ts';
-import { avisosDeInflacao, chipDoBalanco, chipDosAlugueis, chipsDe, ehMarco, naLinhaDoTempo, visivel, type Chip } from './formato.ts';
+import { avisosDeInflacao, chipDoBalanco, chipDosAlugueis, chipsDe, ehMarco, naLinhaDoTempo, resumirDiretorias, visivel, type Chip } from './formato.ts';
 import { Icone } from './Icones.tsx';
 
 /** O verbo de uma ação ("Estudar"), para a etiqueta da entrada. */
@@ -18,7 +18,7 @@ function verboDe(h: Entrada, c: Conteudo): string | undefined {
 }
 
 /** Operações da folha (e regras que contam algo) pelo grupo do ref: "empresa:abrir" → Empresa. */
-const GRUPOS: Record<string, string> = { horizonte: 'Horizontes', descoberta: 'Descoberta', rede: 'Comunidade', laboratorio: 'Ciência', empresa: 'Empresa', bens: 'Compra', carreira: 'Carreira', poder: 'Política', carteira: 'Dinheiro', testamento: 'Testamento', jogada: 'Fortuna', lugar: 'No país', porte: 'Grupo' };
+const GRUPOS: Record<string, string> = { horizonte: 'Horizontes', descoberta: 'Descoberta', rede: 'Comunidade', laboratorio: 'Ciência', empresa: 'Empresa', bens: 'Compra', carreira: 'Carreira', poder: 'Política', carteira: 'Dinheiro', testamento: 'Testamento', jogada: 'Fortuna', lugar: 'No país', porte: 'Grupo', conselho: 'Grupo', valor: 'Grupo' };
 function etiquetaDoGrupo(ref: string | undefined): string | undefined {
   const grupo = ref?.split(':')[0] ?? '';
   return GRUPOS[grupo];
@@ -37,9 +37,11 @@ interface PropsItem {
   capitulo: Capitulo | undefined;
   /** Longe do fim do livro: só é desenhada perto da tela (estilo.css › .ano.antiga). */
   antiga: boolean;
+  /** O ano das diretorias (formato.ts › resumirDiretorias): o que cada uma decidiu, a um toque. */
+  detalhes?: string[] | undefined;
 }
 
-function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, antiga }: PropsItem) {
+function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, antiga, detalhes }: PropsItem) {
   const chips = chipsDe(h, nomeDe, inflacao);
   const verbo = h.tipo === 'mundo' ? 'Economia' : h.tipo === 'dinheiro' || h.tipo === 'regra' ? etiquetaDoGrupo(h.ref) : verboDe(h, conteudo);
   // Os marcos da vida (o ENEM, o primeiro emprego, a aposentadoria…) ganham o destaque dourado.
@@ -59,6 +61,14 @@ function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, ant
           verbo && <span class="etiqueta">{verbo}</span>
         )}
         <p>{h.ref === 'sisic:ano' ? h.texto.split('\n')[0] : h.texto}</p>
+        {detalhes && (
+          <details class="diretorias">
+            <summary>O que cada uma decidiu</summary>
+            {detalhes.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </details>
+        )}
         {h.escolha && <p class="escolhida">→ {h.escolha.texto}</p>}
         {h.resultado && <p class="resultado">{h.resultado}</p>}
         {capitulo && (
@@ -170,12 +180,14 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
     }
     return m;
   }, [historico, partes, participacao]);
+  const { resumos, dentro } = useMemo(() => resumirDiretorias(historico), [historico]);
   return (
     <ol class="linha-do-tempo" aria-label="Linha do tempo da vida">
       {historico.map((h, i) =>
-        !naLinhaDoTempo(h) ? null : (
+        !naLinhaDoTempo(h) || dentro.has(h.id) ? null : (
           <Item
-            h={h}
+            h={resumos.get(h.id)?.entrada ?? h}
+            detalhes={resumos.get(h.id)?.detalhes}
             nova={i >= novasDesde}
             inflacao={inflacao.has(h.id)}
             nomeDe={nomeDe}

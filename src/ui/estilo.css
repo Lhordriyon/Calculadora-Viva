@@ -807,6 +807,23 @@ button {
   margin-top: 4px;
 }
 
+/* O ano das diretorias, numa linha: o que cada uma decidiu fica a um toque. */
+.entrada .diretorias summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.entrada .diretorias p {
+  padding-block: 8px;
+  border-top: 1px solid var(--borda);
+  font-size: 15px;
+}
+
 /* O porquê: a causa de um ano anterior, discreta, abaixo do que aconteceu. */
 .entrada .porque {
   margin-top: 4px;

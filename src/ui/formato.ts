@@ -24,6 +24,7 @@ export function dinheiroCurto(valor: number): string {
   const sinal = valor < 0 ? '−' : '';
   const v = Math.abs(valor);
   for (const [base, nome] of [
+    [1e15, 'quatri'],
     [1e12, 'tri'],
     [1e9, 'bi'],
     [1e6, 'mi'],
@@ -111,6 +112,52 @@ export const IDADE_DO_NOTICIARIO = 13;
  */
 export function naLinhaDoTempo(h: Entrada): boolean {
   return visivel(h) && !(h.tipo === 'mundo' && h.idade < IDADE_DO_NOTICIARIO);
+}
+
+const DAS_DIRETORIAS: ReadonlySet<string> = new Set(['conselho:decidiu', 'valor:decidiu']);
+
+/** O ano das diretorias numa entrada só: a frase que resume e o que cada uma decidiu, a um toque. */
+export interface AnoDasDiretorias {
+  entrada: Entrada;
+  detalhes: string[];
+}
+
+/** Os anos já resumidos, pela primeira entrada de cada um (o livro só cresce: com o mesmo número de entradas, é o mesmo ano). */
+const anosDasDiretorias = new WeakMap<Entrada, { n: number; ano: AnoDasDiretorias }>();
+
+/**
+ * Num grupo grande, cada diretoria lançava a linha dela, e um ano da vida virava dez parágrafos de relatório. As decisões
+ * do mesmo ano (duas ou mais) viram uma linha, no lugar da primeira. O livro não muda: cada decisão continua lá, com a
+ * causa dela. Devolve o resumo pelo id da primeira entrada e os ids das que ele guarda.
+ */
+export function resumirDiretorias(historico: readonly Entrada[]): { resumos: Map<number, AnoDasDiretorias>; dentro: Set<number> } {
+  const resumos = new Map<number, AnoDasDiretorias>();
+  const dentro = new Set<number>();
+  const porAno = new Map<number, Entrada[]>();
+  for (const h of historico) if (h.ref && DAS_DIRETORIAS.has(h.ref) && visivel(h)) porAno.set(h.ano, [...(porAno.get(h.ano) ?? []), h]);
+  for (const grupo of porAno.values()) {
+    if (grupo.length < 2) continue;
+    const primeira = grupo[0]!;
+    for (const h of grupo.slice(1)) dentro.add(h.id);
+    const guardado = anosDasDiretorias.get(primeira);
+    if (guardado?.n === grupo.length) {
+      resumos.set(primeira.id, guardado.ano);
+      continue;
+    }
+    const empresas = grupo.filter((h) => h.ref === 'conselho:decidiu');
+    const pedidos = empresas.filter((h) => h.texto.includes('pediu à dupla do valor'));
+    const sim = pedidos.filter((h) => h.texto.includes(' e levou: ')).length;
+    const nao = pedidos.length - sim;
+    const quem = empresas.length === 0 ? 'A dupla do valor cuidou' : empresas.length === 1 ? 'Uma diretoria cuidou' : `${empresas.length} diretorias cuidaram`;
+    const resposta = pedidos.length === 0 ? '' : ` A dupla do valor ${[sim > 0 && `aprovou ${sim === 1 ? 'um pedido' : `${sim} pedidos`}`, nao > 0 && `negou ${nao === 1 ? (sim > 0 ? 'um' : 'um pedido') : sim > 0 ? nao : `${nao} pedidos`}`].filter(Boolean).join(' e ')}.`;
+    const ano: AnoDasDiretorias = {
+      entrada: { ...primeira, texto: `${quem} do grupo sem você.${resposta}`, mudancas: grupo.flatMap((h) => h.mudancas ?? []) },
+      detalhes: grupo.map((h) => h.texto),
+    };
+    anosDasDiretorias.set(primeira, { n: grupo.length, ano });
+    resumos.set(primeira.id, ano);
+  }
+  return { resumos, dentro };
 }
 
 /** Os sonhos de vida (bloco S1): a conquista de um sonho é marco dourado; a de um plano comum, não. */

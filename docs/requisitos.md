@@ -161,3 +161,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Um serviço novo nasce com 5% da folga da empresa-mãe (de R$ 5 mil a R$ 250 mil), e quem paga a van é uma empresa com folga para um ano com pane | agente (25/12) | com R$ 5 mil fixos, o serviço quebrava no primeiro ano |
 | Pedir e ouvir "não" conta como contato | agente (25/12) | a pessoa reclamava de anos sem falar com você um ano depois de negar um empréstimo |
 | Todo push na `main` aprovado vira APK, depois de instalado por cima do publicado no emulador, com a vida conferida | agente (25/12; o dono pediu o APK a cada push) | é o que o jogador faz ao atualizar |
+| As decisões das diretorias de um ano viram uma linha na tela, e o livro guarda cada uma | agente (26/12) | na partida do dono, dez parágrafos de relatório por ano escondiam a vida |
+| A partir de R$ 20 milhões de patrimônio, a demissão, o casamento e a viagem dos sonhos mudam de história ou não vêm | agente (26/12) | um trilionário ouvia que a festa custava R$ 35 mil |

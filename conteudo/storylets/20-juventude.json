@@ -510,6 +510,7 @@
     "ator": ["amor"],
     "idade": [20, 80],
     "condicoes": {
+      "patrimonio": { "max": 19999999 },
       "marcas": ["namoro"],
       "marcaHa": [{ "marca": "namoro", "min": 2 }],
       "semMarcas": ["casado"],
@@ -677,7 +678,7 @@
     "peso": 4,
     "repetivel": true,
     "intervalo": 5,
-    "condicoes": { "dinheiro": { "min": 5000 }, "semMarcas": ["investidor"] },
+    "condicoes": { "patrimonio": { "max": 19999999 }, "dinheiro": { "min": 5000 }, "semMarcas": ["investidor"] },
     "texto": "Sobrou dinheiro: {dinheiro} parados na conta, encolhendo um pouco a cada ano com a inflação. [O gerente do banco liga oferecendo \"uma oportunidade\".|Um vídeo na internet jura que você está perdendo dinheiro.|{pergunta_parado}]",
     "resumo": "decidiu o que fazer com o dinheiro parado",
     "trechos": {

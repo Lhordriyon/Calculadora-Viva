@@ -141,8 +141,31 @@ export function formatarDinheiro(valor: number): string {
     return `${sinal}R$ ${txt} ${bi < 2 ? 'bilhão' : 'bilhões'}`;
   }
   const tri = v / 1e12;
-  const txt = tri < 10 ? umaCasa(tri) : String(Math.round(tri));
-  return `${sinal}R$ ${txt} ${tri < 2 ? 'trilhão' : 'trilhões'}`;
+  if (Math.round(tri) < 1000) {
+    const txt = tri < 10 ? umaCasa(tri) : String(Math.round(tri));
+    return `${sinal}R$ ${txt} ${tri < 2 ? 'trilhão' : 'trilhões'}`;
+  }
+  // As dinastias longas chegam lá: "R$ 6638 trilhões" ninguém lê.
+  const quatri = v / 1e15;
+  return `${sinal}R$ ${quatri < 10 ? umaCasa(quatri) : Math.round(quatri).toLocaleString('pt-BR')} ${quatri < 2 ? 'quatrilhão' : 'quatrilhões'}`;
+}
+
+/**
+ * Duas porcentagens que o texto compara ("9,6% não pagam os 10%"): inteiras quando a diferença aparece; se o
+ * arredondamento as igualasse, com uma casa e para o lado certo, para a frase não se contradizer.
+ */
+export function porcentagensComparadas(x: number, minimo: number): [string, string] {
+  const inteiro = (v: number): string => `${Math.round(v * 100)}%`;
+  if (x === minimo || inteiro(x) !== inteiro(minimo)) return [inteiro(x), inteiro(minimo)];
+  const casa = (x < minimo ? Math.floor(x * 1000 + 1e-9) : Math.ceil(x * 1000 - 1e-9)) / 10;
+  return casa === Math.round(minimo * 1000) / 10 ? [x < minimo ? `quase ${inteiro(minimo)}` : inteiro(x), inteiro(minimo)] : [`${umaCasa(casa)}%`, inteiro(minimo)];
+}
+
+/** Os pedidos diante do que a empresa entrega (1 = o que ela dá conta): "os pedidos passam 30% do que ela entrega", "são 10 vezes o que ela entrega". */
+export function pedidosDiante(ocupacao: number): string {
+  if (ocupacao >= 100) return 'os pedidos são mais de cem vezes o que ela entrega';
+  if (ocupacao >= 1.95) return `os pedidos são ${umaCasa(ocupacao < 10 ? ocupacao : Math.round(ocupacao))} vezes o que ela entrega`;
+  return `os pedidos passam ${Math.round(Math.max(0, ocupacao - 1) * 100)}% do que ela entrega`;
 }
 
 /** Primeira letra maiúscula (para resumos que abrem frase). */

@@ -21,7 +21,7 @@ import { cicloDoPais, paisDaEmpresa } from './mundo-das-empresas.ts';
 import { fatorDaMaoDeObra, SALARIOS, type Salario, exportacaoDe, alcanceDaCampanha, atratividade, fatorDoInsumo, forcaDaConcorrente, precoDoSetor, temMidia, custoDaObra, custoDeExportar, custoDoLancamento, economiaDo, jurosDaEmpresa, motivoParaNaoOperarNegocio, ocupacaoDe, ofertaDe, operarNegocio, PRECOS, espacoNoMercado, procura, velhiceDoProduto, type OperacaoNegocio, type Preco } from './negocio.ts';
 import { estruturaDe } from './unidades.ts';
 import { CREDITO_DA_EMPRESA, ATRATIVIDADE_NO_CRESCIMENTO, CONCORRENCIA, CAPITAL_MINIMO_EMPRESA } from './regras.ts';
-import { formatarDinheiro as reais } from './texto.ts';
+import { formatarDinheiro as reais, pedidosDiante } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const perspectivas = [
@@ -360,7 +360,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
       if (fracao) {
         const custo = custoDaObra(c, x, fracao, e);
         propor({ tipo: 'expandir', empresa: id, fracao }, custo, n.capacidade * (contribuicao * Math.min(fracao,filaSegura) - eco.fixo*fracao) * .75 / Math.max(1,custo),
-          ceo + ' informou pedidos de ' + pct(ocupacao) + ' da capacidade. Jeferson Bezerra quis crescer ' + pct(fracao));
+          ceo + ' informou que ' + pedidosDiante(ocupacao) + '. Jeferson Bezerra quis crescer ' + pct(fracao));
       }
     }
     const alvo = alvoDaAquisicao(e, id);

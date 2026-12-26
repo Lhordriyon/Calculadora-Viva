@@ -2062,3 +2062,13 @@ O dono pediu para corrigir as causas e firmar o básico antes de crescer. Ficam 
 - **I-206 · A pesquisa que muda a vida.** Cada descoberta devia abrir uma ação ou uma história, e não só um serviço.
 - **I-207 · Países, serviços e ciências novos.** Só depois que as três de cima estiverem firmes.
 - **I-208 · A CPU por vida.** O perfil de dezembro é plano: nenhuma função passa de 4% do tempo. Baixar pede guardar entre anos o que hoje se recalcula (as empresas de quem joga, o patrimônio).
+
+## Teste antes, escale depois · 26/12/2026
+
+De um catálogo de mil ideias do dono (40 temas × 25 formas de gastar) e da partida dele na geração 12. O catálogo repete a mesma frase com o tema trocado; o que vale é a regra: teste pequeno, medida, conserto, e só então escala.
+
+- **I-209 · Testar uma ideia no bairro.** Feita: três temas (`91-piloto.json`). A medida traz sempre um ganho e um estrago, e espalhar sem consertar costuma espalhar o estrago.
+- **I-210 · Mais temas para o teste.** Candidatos do catálogo: moradia, água, floresta urbana, línguas ameaçadas, preparação para catástrofe. Um tema só entra com um efeito ruim próprio, que mude a decisão.
+- **I-211 · As formas que são histórias.** Do catálogo, três viram cena e não só gasto: a caça ao tesouro, o desafio de 24 horas e o campeonato estranho.
+- **I-212 · As partidas de séculos.** Os saves de antes da etapa 02 têm um PIB que passa de 2^53 reais: a conta segue, sem o último real. Uma reforma da moeda que corte zeros resolveria, mas muda os números de quem joga: é decisão do dono.
+- **I-213 · Mais escolhas para quem já ganhou.** Na partida do dono foram onze escolhas em onze anos, com 156 histórias possíveis. Medir no túnel quantas escolhas por ano tem quem passa de R$ 1 bilhão antes de mexer no ritmo.

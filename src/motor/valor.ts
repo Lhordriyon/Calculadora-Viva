@@ -32,7 +32,7 @@ import { aEmpresa } from './empresa.ts';
 import { motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
 import { lancar, novaEntrada, somar } from './livro.ts';
 import { motivoParaNaoOperarNegocio, operarNegocio } from './negocio.ts';
-import { formatarDinheiro } from './texto.ts';
+import { formatarDinheiro, porcentagensComparadas } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 /** A dupla (fictícia): quem preside o conselho e quem faz as contas. */
@@ -133,8 +133,9 @@ export function pedirADupla(e: EstadoVida, c: Conteudo, emp: Entidade, pedido: {
   const h = holdingDaDupla(e);
   if (!h) return { aprovado: true, texto: '' };
   const quanto = formatarDinheiro(pedido.custo);
+  const [espera, pede] = porcentagensComparadas(pedido.retorno, pedido.minimo);
   if (pedido.retorno < pedido.minimo) {
-    return { aprovado: false, texto: `pediu à dupla do valor ${quanto} para ${pedido.oQue} e ouviu não: ${pct(pedido.retorno)} de retorno esperado não pagam os ${pct(pedido.minimo)} que ela pede` };
+    return { aprovado: false, texto: `pediu à dupla do valor ${quanto} para ${pedido.oQue} e ouviu não: ${espera} de retorno esperado não pagam os ${pede} que ela pede` };
   }
   const disponivel = Math.max(0, (emp.n['caixa'] ?? 0) - custoDoAno(emp) * CRIVO.reserva);
   const falta = Math.ceil(Math.max(0, pedido.custo - disponivel));
@@ -157,7 +158,7 @@ export function pedirADupla(e: EstadoVida, c: Conteudo, emp: Entidade, pedido: {
       de = para;
     }
   }
-  return { aprovado: true, texto: `pediu à dupla do valor ${quanto} para ${pedido.oQue} e levou: ${pct(pedido.retorno)} de retorno esperado, acima dos ${pct(pedido.minimo)} que ela pede${falta > 0 ? `, com ${formatarDinheiro(falta)} da holding` : ''}` };
+  return { aprovado: true, texto: `pediu à dupla do valor ${quanto} para ${pedido.oQue} e levou: ${espera} de retorno esperado, e ela pede ${pede}${falta > 0 ? `, com ${formatarDinheiro(falta)} da holding` : ''}` };
 }
 
 function lista(itens: string[]): string {

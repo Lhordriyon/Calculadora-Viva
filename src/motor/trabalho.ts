@@ -13,7 +13,7 @@
 import type { Conteudo } from './conteudo.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { faseDe, tendenciaDe, taxaDaPopulacao, type Momento } from './pais.ts';
-import { patrimonioDe } from './campos.ts';
+import { patrimonioDe, patrimonioTotal } from './campos.ts';
 import { somar } from './livro.ts';
 import { ANOS_DE_RESERVA, CHANCE_APERTO_NEGOCIO, DEMISSAO_JOGADOR, fatorDoChefe, IDADE_APOSENTADORIA, VARIACAO_NEGOCIO } from './regras.ts';
 import { aleatorio, normal } from './rng.ts';
@@ -32,6 +32,9 @@ function agendarJa(e: EstadoVida, c: Conteudo, evento: string, origem: number | 
 
 /** O ganho de salário por ano que os setores davam, na média, antes de a produtividade vir do país (mundo.json › setores). */
 const PRODUTIVIDADE_DE_ANTES = 0.008;
+
+/** O patrimônio (com as empresas) a partir do qual perder o emprego não é perder o sustento. */
+const FORTUNA_PARA_NAO_PRECISAR = 20_000_000;
 
 export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[]): void {
   const eu = e.entidades['eu']!;
@@ -69,7 +72,7 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
   const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).demissao : 1;
   // O setor que construiu demais demite mais (negocio.ts › anoDosSetores).
   const chance = DEMISSAO_JOGADOR * lugar * (1 + (fase.desemprego - 1) * sente) * doChefe * apertoDoSetor(e, eu.t['setor']);
-  if (aleatorio(e.rng) < chance) agendarJa(e, c, 'demissao', causaDaFase(e));
+  if (aleatorio(e.rng) < chance) agendarJa(e, c, patrimonioTotal(e) >= FORTUNA_PARA_NAO_PRECISAR ? 'demissao_com_fortuna' : 'demissao', causaDaFase(e));
 }
 
 /** O padrão de vida comendo a reserva: déficit no ano e reserva para menos de ANOS_DE_RESERVA anos. */

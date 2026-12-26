@@ -16,7 +16,7 @@ import { custoDaObra, ehOperacaoDeNegocio, idadeDoProduto, NIVEIS_DE_PRECO, NIVE
 import { nivelDe } from './pais.ts';
 import { BOLSA, GESTOR, PRODUTO } from './regras.ts';
 import { aleatorio, criarRng, misturar, sortear, type Rng } from './rng.ts';
-import { formatarDinheiro } from './texto.ts';
+import { formatarDinheiro, pedidosDiante } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 const ARROJADOS: ReadonlySet<string> = new Set(GESTOR.arrojados);
@@ -111,7 +111,7 @@ export function textoDaProposta(e: EstadoVida, op: Operacao): string {
   const n = empresaDe(e)?.n ?? {};
   switch (op.tipo) {
     case 'expandir':
-      return `ampliar a estrutura em ${pct(op.fracao)}, porque os pedidos já passam ${pct(Math.max(0, (n['ocupacao'] ?? 1) - 1))} do que ela entrega`;
+      return `ampliar a estrutura em ${pct(op.fracao)}, porque ${pedidosDiante(n['ocupacao'] ?? 1)}`;
     case 'cortar':
       return `fechar ${pct(op.fracao)} da estrutura, porque ${pct(Math.max(0, 1 - (n['ocupacao'] ?? 1)))} dela está parada`;
     case 'pagar':
