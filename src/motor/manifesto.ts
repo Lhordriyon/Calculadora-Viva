@@ -547,7 +547,7 @@ export const ETAPAS_DO_ANO = [
     id: 'exterior',
     nome: 'o mundo lá fora: a economia de cada país, a relação, sanções e acordos',
     // Sob o Regime, quem joga governa com a postura dele lá fora (diplomacia.ts › posturaDoGoverno).
-    le: ['fora.*', 'eu.cargo', 'eu.genero', 'eu.mandato', 'pais.cambio', 'pais.crescimento', 'pais.divida', 'pais.educacao', 'pais.governo', 'pais.inflacao', 'pais.juros', 'pais.regime', 'pais.tecnologia', 'pais.violencia', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza', ...POLITICAS_DO_PAIS],
+    le: ['fora.*', 'eu.cargo', 'eu.genero', 'eu.mandato', 'pais.cambio', 'pais.crescimento', 'pais.divida', 'pais.educacao', 'pais.governo', 'pais.inflacao', 'pais.juros', 'pais.regime', 'pais.tecnologia', 'pais.violencia', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza', 'pais.fr_*', ...POLITICAS_DO_PAIS],
     escreve: ['ano.exterior', 'fora.*', 'pais.cambio'],
   },
   {
@@ -561,7 +561,7 @@ export const ETAPAS_DO_ANO = [
     id: 'pais',
     nome: 'o país: as estatísticas, a eleição, quem governa, a fase do ciclo e o calote',
     // O calote (tesouro.ts › darCalote): quem tem título e renda fixa perde, e a dívida encolhe. A guerra (fora.guerra) custa no ano.
-    le: [...LADO_DE_LA, 'ano.exterior', 'pais.moeda', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
+    le: [...LADO_DE_LA, 'ano.exterior', 'pais.moeda', 'pais.fr_*', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
     escreve: [...LADO_DE_LA, 'ano.fase', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'pais.governo', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'eu.popularidade', 'tit.valor', 'eu.renda_fixa', 'agenda'],
   },
   {
@@ -608,6 +608,14 @@ export const ETAPAS_DO_ANO = [
       ...[...PAIS_V, 'patentes_v', 'medidas_v', 'tecnologia', 'saude', 'educacao', 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(x => 'pais.' + x),
       ...[...PESSOA_V, ...TEXTOS_V, 'via_h', 'ano_familia', 'filhos_inicio', 'par_h', 'consulta_h', 'projeto_h', 'relatorio_h', 'diario_h', 'ano_guia', 'filhos', 'pai_mae', 'sem_filhos', 'custo', 'saude', 'felicidade', 'aparencia', 'inteligencia', ...RAMO_IDS.map(x => 'plano_' + x)].map(x => 'eu.' + x),
       'ano.variacaoEmpresarial', 'pessoa.saude', 'pessoa.traco', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
+  },
+  {
+    id: 'frentes',
+    nome: 'as frentes: o bônus de quem é dono, a pesquisa, as operações lá fora, o espaço, os ministérios, as licitações e os planos das pessoas',
+    // Os conselhos e a pesquisa olham o grupo inteiro, o país e o mundo; as pessoas, tudo o que pesa num plano.
+    le: ['*'],
+    escreve: [...LADO_DE_LA, 'pais.fr_*', 'pais.ft_*', 'eu.fr_*', 'eu.ft_*', 'pessoa.fr_*', 'pessoa.ft_*', 'empresa.caixa', 'empresa.valor', 'empresa.concorrente', 'empresa.marca', 'fora.relacao', 'pais.aprovacao', 'pais.violencia', 'eu.popularidade',
+      'pessoa.dinheiro', 'pessoa.ocupacao', 'pessoa.setor', 'pessoa.vinculo', 'pessoa.saude', 'pessoa.magoa', 'pessoa.doente', 'pessoa.rompido'],
   },
   {
     id: 'bens',
@@ -775,7 +783,7 @@ export const ETAPAS_DO_ANO = [
     id: 'morte',
     nome: 'a morte: a do corpo e a da violência',
     // As causas de morte (mortes.json) leem as qualidades de quem joga e se quem elas citam ainda vive; a empresa sente a falta de quem mandava.
-    le: ['eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.violencia', 'pessoa.nome', 'pessoa.vivo'],
+    le: ['eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
     escreve: ['eu.vivo', 'eu.morte', 'empresa.valor', 'empresa.demanda'],
   },
   {

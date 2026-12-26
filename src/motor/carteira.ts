@@ -10,6 +10,7 @@
  * disparou. Toda operação vira uma entrada do livro (tipo "dinheiro", causa "acao"):
  * é decisão do jogador, mas não gasta a ficha do ano.
  */
+import { motivoFrente, operarFrente, type OperacaoFrente } from './frente-operar.ts';
 import { motivoH, operarH, type OperacaoH } from './horizontes.ts';
 import { ehOperacaoDeGrupo, motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
 import { ehOperacaoDeUnidade, motivoParaNaoOperarUnidade, operarUnidade, type OperacaoUnidade } from './unidades.ts';
@@ -94,6 +95,7 @@ function nomeDaEmpresaDe(e: EstadoVida, id?: string): string {
 
 export type Operacao =
   | OperacaoH
+  | OperacaoFrente
   | OperacaoGrupo
   | OperacaoUnidade
   | OperacaoGovernanca
@@ -137,6 +139,7 @@ export function motivoParaNaoOperar(e: EstadoVida, c: Conteudo, op: Operacao): s
   if (!e.vivo) return 'esta vida já terminou';
   if (e.pendente) return 'responda o cartão do ano primeiro';
   if (op.tipo === 'horizonte') return motivoH(e, c, op);
+  if (op.tipo === 'frente') return motivoFrente(e, c, op);
   if (ehOperacaoDeGrupo(op)) return motivoParaNaoOperarGrupo(e, c, op);
   if (ehOperacaoDeUnidade(op)) return motivoParaNaoOperarUnidade(e, c, op);
   if (ehOperacaoDeGovernanca(op)) return motivoParaNaoOperarGovernanca(e, op);
@@ -199,6 +202,11 @@ function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
     if (causas && causas.length > 0) entrada.causas = causas;
     return lancar(e, entrada, reg);
   };
+  if (op.tipo === 'frente') {
+    const entrada = lancarCom('frente', (id) => operarFrente(e, c, op, reg, id), 'frente:' + op.acao);
+    if (op.acao === 'apoiar') entrada.ator = op.quem;
+    return entrada;
+  }
   if (op.tipo === 'horizonte') return lancarCom('horizonte', id => operarH(e, c, op, reg, id), 'horizonte:' + op.acao);
   if (ehOperacaoDeGrupo(op)) return lancarCom('grupo', (id) => operarGrupo(e, c, op, reg, id));
   if (ehOperacaoDeUnidade(op)) return lancarCom('unidade', (id) => operarUnidade(e, c, op, reg, id));

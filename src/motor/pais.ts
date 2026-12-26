@@ -20,6 +20,7 @@ import { classeDoPatrimonio, indicadoresDoPais, inimigoDe, patrimonioTotal } fro
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import type { DefFase, DefGoverno, EfeitoDePolitica } from './esquema.ts';
+import { efeitoNoPais } from './frentes.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import type { Exterior } from './diplomacia.ts';
 import {
@@ -241,6 +242,7 @@ export function potencialDe(e: EstadoVida, c: Conteudo): number {
   return (
     tendenciaDe(e) +
     efeitoDasPoliticas(e, c, 'potencial') +
+    efeitoNoPais(e, 'potencial') +
     0.015 * ((n['educacao'] ?? 50) - 50) +
     PESQUISA.potencial * ((n['tecnologia'] ?? 50) - 50) -
     Math.min(1.5, 0.03 * Math.max(0, (n['divida'] ?? DIVIDA_DE_EQUILIBRIO) - 90)) -
@@ -646,16 +648,16 @@ export function alvosDoPais(
 ): { pobreza: number; violencia: number; saude: number; educacao: number; tecnologia: number; defesa: number } {
   const efeito = (k: EfeitoDePolitica): number => efeitoDasPoliticas(e, c, k);
   return {
-    pobreza: 25 + efeito('pobreza') + 1.2 * (desemprego - DESEMPREGO_NATURAL),
+    pobreza: 25 + efeito('pobreza') + efeitoNoPais(e, 'pobreza') + 1.2 * (desemprego - DESEMPREGO_NATURAL),
     // A violência anda com a desigualdade (o Gini resume a pobreza e a escola).
-    violencia: 22 + 60 * (indicadoresDoPais({ id: 'pais', tipo: 'jurisdicao', nome: '', n: { pobreza, educacao }, t: {}, q: {} }).gini - 0.52) + efeito('violencia'),
+    violencia: 22 + 60 * (indicadoresDoPais({ id: 'pais', tipo: 'jurisdicao', nome: '', n: { pobreza, educacao }, t: {}, q: {} }).gini - 0.52) + efeito('violencia') + efeitoNoPais(e, 'violencia'),
     // A pesquisa cura: a tecnologia acima de 50 puxa a saúde pública junto.
-    saude: 50 + efeito('saude') - 0.2 * Math.max(0, divida - 100) + PESQUISA.saude * (tecnologia - 50),
-    educacao: 50 + efeito('educacao'),
+    saude: 50 + efeito('saude') + efeitoNoPais(e, 'saude') - 0.2 * Math.max(0, divida - 100) + PESQUISA.saude * (tecnologia - 50),
+    educacao: 50 + efeito('educacao') + efeitoNoPais(e, 'educacao'),
     // Escola boa forma quem pesquisa: a ciência do governo e a escola levam a tecnologia.
-    tecnologia: 50 + efeito('tecnologia') + PESQUISA.educacao * (educacao - 50),
+    tecnologia: 50 + efeito('tecnologia') + efeitoNoPais(e, 'tecnologia') + PESQUISA.educacao * (educacao - 50),
     // O quartel equipado: a defesa do governo e a tecnologia, que arma melhor.
-    defesa: 50 + efeito('defesa') + DEFESA.tecnologia * (tecnologia - 50),
+    defesa: 50 + efeito('defesa') + efeitoNoPais(e, 'defesa') + DEFESA.tecnologia * (tecnologia - 50),
   };
 }
 

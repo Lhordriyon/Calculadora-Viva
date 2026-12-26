@@ -4,7 +4,7 @@
  * já validou e só indexa.
  */
 import { VERBOS, type TipoStorylet, type Verbo } from './constantes.ts';
-import type { CausaMorte, DefSetor, InfoMarca, Linha, Mundo, Storylet, Traco, TracoJogador } from './esquema.ts';
+import type { CausaMorte, DefSetor, Frentes, InfoMarca, Linha, Mundo, Storylet, Traco, TracoJogador } from './esquema.ts';
 import { IDADE_MAXIMA } from './regras.ts';
 
 export interface Problema {
@@ -20,6 +20,8 @@ export interface DadosConteudo {
   mortes: CausaMorte[];
   marcas: Record<string, InfoMarca>;
   mundo: Mundo;
+  /** As frentes (frentes.json): as nações, as linhas de pesquisa, os negócios de cada setor, o espaço e as obras públicas. */
+  frentes: Frentes;
 }
 
 export interface Conteudo {
@@ -41,6 +43,7 @@ export interface Conteudo {
   mortes: CausaMorte[];
   marcas: Record<string, InfoMarca>;
   mundo: Mundo;
+  frentes: Frentes;
   tracos: Map<string, Traco>;
   tracosJogador: Map<string, TracoJogador>;
   setores: Map<string, DefSetor>;
@@ -116,6 +119,7 @@ export function indexarConteudo(dados: DadosConteudo, problemas: Problema[] = []
     mortes: dados.mortes,
     marcas: dados.marcas,
     mundo: dados.mundo,
+    frentes: dados.frentes,
     tracos: new Map(dados.mundo.tracos.map((t) => [t.id, t])),
     tracosJogador: new Map(dados.mundo.tracosJogador.map((t) => [t.id, t])),
     setores: new Map(dados.mundo.setores.map((s) => [s.id, s])),

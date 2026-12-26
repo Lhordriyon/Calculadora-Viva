@@ -1,0 +1,197 @@
+/**
+ * Gente com planos (I-222). Cada adulto perto de quem joga quer alguma coisa que combina com o jeito dele, com o bolso,
+ * com o país e com o que ele acha de quem joga; junta dinheiro, tenta e consegue ou não. Quem joga pode ajudar, e a
+ * ajuda pesa. Quem é dono da concorrente também tem plano, e o plano dele é você.
+ *
+ * Na pessoa: `ft_plano` é o que ela quer, `fr_plano_ano` quando começou, `fr_plano_ajuda` quanto recebeu de quem joga.
+ */
+import type { Conteudo } from './conteudo.ts';
+import { contexto } from './contexto.ts';
+import { acertarNome } from './frase.ts';
+import { movimentar } from './economia.ts';
+import type { DefPlano } from './esquema.ts';
+import { decisao, escala } from './frentes.ts';
+import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
+import { aleatorio } from './rng.ts';
+import { formatarDinheiro as reais, renderizar } from './texto.ts';
+import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
+
+const COM_PLANO = /^(mae|pai|avo|irmao|filho|amigo|amor|ex)\d*$/;
+const papelDe = (id: string): string => id.replace(/\d+$/, '');
+const idadeDe = (e: EstadoVida, x: Entidade): number => e.ano - (x.nascimento ?? e.ano);
+
+export const planoDe = (c: Conteudo, x: Entidade): DefPlano | undefined => c.frentes.planos.find((p) => p.id === x.t['ft_plano']);
+export const custoDoPlano = (e: EstadoVida, p: DefPlano): number => Math.round(p.custo * escala(e));
+export const terminaEm = (p: DefPlano, x: Entidade): number => (x.n['fr_plano_ano'] ?? 0) + p.anos;
+
+/** O quanto um plano serve a esta pessoa agora: o jeito, a idade, o bolso, o emprego do país e a relação com quem joga. */
+function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
+  if (!p.papeis.includes(papelDe(x.id))) return 0;
+  const idade = idadeDe(e, x);
+  if (idade < p.idade[0] || idade > p.idade[1] || x.t['ft_feito'] === p.id) return 0;
+  const n = e.entidades['pais']?.n ?? {};
+  let v = p.tracos.includes(x.t['traco'] ?? '') ? 3 : 1;
+  const magoa = x.n['magoa'] ?? 0;
+  if (p.id === 'perdoar') return magoa >= 20 ? 4 * v : 0;
+  if (p.id === 'mudar') v *= 0.6 + magoa / 30;
+  if (p.id === 'corpo') v *= (x.n['saude'] ?? 70) < 55 ? 3 : 0.7;
+  if (p.id === 'poupar') v *= (x.n['dinheiro'] ?? 0) < custoDoPlano(e, p) ? 1.8 : 0.2;
+  if (p.id === 'faculdade' || p.id === 'oficina') v *= (n['desemprego'] ?? 9) > 11 ? 1.6 : 1;
+  if (p.id === 'faculdade') v *= idade < 30 ? 1.8 : 0.7;
+  if (p.id === 'bairro') v *= (n['violencia'] ?? 22) > 24 ? 1.7 : 0.8;
+  if (p.id === 'politica') v *= (n['aprovacao'] ?? 50) < 40 ? 1.8 : 0.6;
+  if (p.id === 'casa') v *= (x.n['dinheiro'] ?? 0) > custoDoPlano(e, p) * 0.3 ? 1.6 : 0.8;
+  if (p.ocupacao && x.q['aposentado']) return 0;
+  return v;
+}
+
+/** A chance de dar certo, com o que pesa nela (a tela mostra). */
+export function chanceDoPlano(e: EstadoVida, p: DefPlano, x: Entidade): number {
+  const custo = custoDoPlano(e, p);
+  const bolso = Math.min(1, Math.max(0, x.n['dinheiro'] ?? 0) / custo);
+  const ajuda = Math.min(1, (x.n['fr_plano_ajuda'] ?? 0) / custo);
+  const crescimento = e.entidades['pais']?.n['crescimento'] ?? 2;
+  const v = 0.3 + 0.25 * bolso + 0.25 * ajuda + (p.tracos.includes(x.t['traco'] ?? '') ? 0.12 : 0) + Math.max(-0.1, Math.min(0.1, (crescimento - 1.5) * 0.03)) + ((x.n['saude'] ?? 70) < 40 ? -0.15 : 0);
+  return Math.max(0.05, Math.min(0.95, v));
+}
+
+function escreve(e: EstadoVida, modelo: string, papel: string): string {
+  return acertarNome(renderizar(modelo, contexto(e, { ator: papel })));
+}
+
+export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
+  if (e.idade < 14) return;
+  let contou = 0;
+  for (const x of Object.values(e.entidades)) {
+    if (x.tipo !== 'pessoa' || x.vivo === false || x.q['ausente'] || !COM_PLANO.test(x.id) || idadeDe(e, x) < 16) continue;
+    const p = planoDe(c, x);
+    const reg: Mudanca[] = [];
+    if (!p) {
+      if (aleatorio(e.rng) > 0.1) continue;
+      const mesa = c.frentes.planos.map((y) => ({ y, v: vontadeDe(e, y, x) * (0.6 + 0.8 * aleatorio(e.rng)) })).filter((y) => y.v > 0).sort((a, b) => b.v - a.v);
+      const novo = mesa[0]?.y;
+      if (!novo) continue;
+      definirTexto(e, reg, x.id, 'ft_plano', novo.id);
+      definirNumero(e, reg, x.id, 'fr_plano_ano', e.ano);
+      definirNumero(e, reg, x.id, 'fr_plano_ajuda', 0);
+      // Só quem é próximo conta o plano na mesa; do resto, a folha Família mostra.
+      const perto = (x.n['vinculo'] ?? 0) >= 72 && contou === 0 && aleatorio(e.rng) < 0.5;
+      if (perto) contou++;
+      lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: escreve(e, novo.comeco, x.id), resumo: escreve(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
+      continue;
+    }
+    if (e.ano < terminaEm(p, x)) continue;
+    const custo = custoDoPlano(e, p);
+    const certo = aleatorio(e.rng) < chanceDoPlano(e, p, x);
+    const gasto = Math.min(custo, Math.max(0, x.n['dinheiro'] ?? 0)) * (certo ? 1 : 0.6);
+    if (gasto >= 1) somar(e, reg, x.id, 'dinheiro', -Math.round(gasto), 'plano', 'mercado');
+    const ajuda = x.n['fr_plano_ajuda'] ?? 0;
+    if (certo) {
+      if (p.ganho > 0) somar(e, reg, x.id, 'dinheiro', Math.round(custo * p.ganho), 'plano', 'mercado');
+      if (p.ocupacao && !x.q['desempregado']) {
+        const trabalho = p.ocupacao[x.genero === 'f' ? 1 : 0];
+        // Pai, mãe e irmãos têm emprego que o país atinge (trabalho.ts); o dos outros aparece na folha Família.
+        if (/^(mae|pai|irmao)/.test(x.id)) {
+          definirTexto(e, reg, x.id, 'ocupacao', trabalho);
+          definirTexto(e, reg, x.id, 'setor', p.setor ?? 'servicos');
+        } else definirTexto(e, reg, x.id, 'ft_trabalho', trabalho);
+      }
+      for (const k of ['vinculo', 'saude', 'magoa'] as const) if (p.efeito[k]) somar(e, reg, x.id, k, p.efeito[k]!, 'plano');
+      if (p.efeito.violencia) somar(e, reg, 'pais', 'violencia', p.efeito.violencia, 'plano');
+      if (ajuda > 0) somar(e, reg, x.id, 'vinculo', 6, 'plano');
+      if (p.id === 'perdoar' && x.q['rompido']) perder(e, reg, x.id, 'rompido', 'plano');
+    } else somar(e, reg, x.id, 'saude', -2, 'plano');
+    definirTexto(e, reg, x.id, 'ft_plano', '');
+    definirTexto(e, reg, x.id, 'ft_feito', p.id);
+    definirNumero(e, reg, x.id, 'fr_plano_ajuda', 0);
+    const lista = certo ? p.deu : p.nao;
+    const texto = escreve(e, lista[Math.floor(aleatorio(e.rng) * lista.length)]!, x.id);
+    // Um desfecho por ano na linha do tempo; o de quem recebeu ajuda sempre aparece.
+    const mostra = ajuda > 0 || (contou === 0 && (x.n['vinculo'] ?? 0) >= 50);
+    if (mostra) contou++;
+    const causas = ajuda > 0 ? ultimaAjuda(e, x.id) : [];
+    lancar(
+      e,
+      novaEntrada(e, {
+        tipo: 'npc',
+        causa: 'regra',
+        ref: certo ? 'regra:plano_deu' : 'regra:plano_nao',
+        ator: x.id,
+        texto: `${texto}${ajuda > 0 ? (certo ? ' A sua ajuda estava em cada pedaço.' : ' A sua ajuda não bastou, mas ninguém esqueceu dela.') : ''}`,
+        resumo: escreve(e, `{ator.quem} ${certo ? 'conseguiu' : 'tentou e não conseguiu'} ${p.quer}`, x.id),
+        ...(causas.length > 0 ? { causas } : {}),
+        ...(mostra ? {} : { calada: true as const }),
+      }),
+      reg,
+    );
+  }
+  aRivalAge(e);
+}
+
+function ultimaAjuda(e: EstadoVida, papel: string): number[] {
+  for (let i = e.historico.length - 1; i >= 0; i--) if (e.historico[i]!.ref === 'frente:apoiar' && e.historico[i]!.ator === papel) return [e.historico[i]!.id];
+  return [];
+}
+
+/** Quem é dono da concorrente olha o que você fez no ano e responde: copia, corteja o seu cliente ou recua. */
+function aRivalAge(e: EstadoVida): void {
+  const r = e.entidades['rival'];
+  const emp = e.entidades['empresa'];
+  if (!r || r.vivo === false || !emp || emp.vivo === false || emp.n['concorrente'] === undefined || aleatorio(e.rng) > 0.22) return;
+  const reg: Mudanca[] = [];
+  const magoa = r.n['magoa'] ?? 0;
+  const ganhouObra = decisao(e, 'frente:lance');
+  const forte = (emp.n['qualidade'] ?? 50) + (emp.n['marca'] ?? 50) > 2 * (emp.n['concorrente'] ?? 50) + 10;
+  let texto: string;
+  let resumo: string;
+  let causas: number[] = [];
+  const cauteloso = ['mao_fechada', 'rigido', 'fragil'].includes(r.t['traco'] ?? '');
+  if (magoa >= 25) {
+    somar(e, reg, 'empresa', 'concorrente', 3, 'rival');
+    somar(e, reg, 'empresa', 'marca', -Math.min(2, emp.n['marca'] ?? 0), 'rival');
+    texto = `${r.nome} contou para os seus clientes uma versão da história em que você é ${r.genero === 'f' ? 'o problema dela' : 'o problema dele'}. Alguns acreditaram.`;
+    resumo = `${r.nome} falou mal da sua empresa`;
+    causas = ganhouObra;
+  } else if (forte && cauteloso) {
+    somar(e, reg, 'empresa', 'concorrente', -3, 'rival');
+    texto = `${r.nome} fechou uma loja e culpou o mercado. O mercado, no caso, é você.`;
+    resumo = `${r.nome} recuou diante da sua empresa`;
+  } else if (forte) {
+    somar(e, reg, 'empresa', 'concorrente', 4, 'rival');
+    texto = `${r.nome} copiou o que você faz melhor: o mesmo prazo, a mesma embalagem, quase o mesmo sorriso. Copiar também é elogio.`;
+    resumo = `${r.nome} copiou a sua empresa`;
+  } else {
+    somar(e, reg, 'empresa', 'concorrente', 2, 'rival');
+    texto = `${r.nome} abriu um ponto bem na frente do seu. A vitrine dá para a sua porta, de propósito.`;
+    resumo = `${r.nome} avançou sobre a sua clientela`;
+  }
+  lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:rival_age', ator: 'rival', texto, resumo, ...(causas.length > 0 ? { causas } : {}) }), reg);
+}
+
+// ---------------------------------------------------------------- a ajuda de quem joga
+
+/** O que falta para o plano caber no bolso da pessoa. */
+export function faltaNoPlano(e: EstadoVida, c: Conteudo, x: Entidade): number {
+  const p = planoDe(c, x);
+  return p ? Math.max(0, Math.round(custoDoPlano(e, p) - (x.n['fr_plano_ajuda'] ?? 0))) : 0;
+}
+export function motivoDoApoio(e: EstadoVida, c: Conteudo, quem: string): string | null {
+  const x = e.entidades[quem];
+  if (!x || x.vivo === false || !planoDe(c, x)) return 'essa pessoa não tem um plano em curso';
+  if (e.idade < 16) return 'só a partir dos 16 anos';
+  const falta = faltaNoPlano(e, c, x);
+  if (falta < 1) return 'você já ajudou com tudo o que o plano custa';
+  if ((x.n['magoa'] ?? 0) >= 60) return `${x.nome} não aceita nada de você agora`;
+  return (e.entidades['eu']!.n['dinheiro'] ?? 0) >= falta ? null : `você precisa de ${reais(falta)} na conta`;
+}
+export function apoiar(e: EstadoVida, c: Conteudo, reg: Mudanca[], quem: string): { texto: string; resumo: string } {
+  const x = e.entidades[quem]!;
+  const p = planoDe(c, x)!;
+  const falta = faltaNoPlano(e, c, x);
+  movimentar(e, reg, { dinheiro: -falta, contraparte: quem }, 'eu', 'apoio');
+  somar(e, reg, quem, 'dinheiro', falta, 'apoio', 'eu');
+  somar(e, reg, quem, 'fr_plano_ajuda', falta);
+  somar(e, reg, quem, 'vinculo', 5);
+  somar(e, reg, quem, 'confianca', 4);
+  return { texto: `Você deu ${reais(falta)} para ${x.nome} ${p.quer.replace('com você', 'com você, o que é um jeito estranho de pagar por uma conversa')}. Agora depende de ${x.genero === 'f' ? 'ela' : 'ele'}, e de um pouco de sorte.`, resumo: `ajudou ${x.nome} a ${p.quer}` };
+}

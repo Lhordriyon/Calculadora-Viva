@@ -423,6 +423,8 @@ describe('uma vida com guerra', () => {
       for (const m of h.mudancas ?? []) {
         // Mudar de lugar no grupo não é escrever estado novo (o que vai junto já estava lá).
         if (m.r === 'papel') continue;
+        // Os campos das frentes têm nome saído do conteúdo; a etapa `frentes` os declara pelo prefixo (test/ano.test.ts confere).
+        if (/\.f[rt]_/.test(m.c)) continue;
         const [ent, campo] = m.c.split('.') as [string, string];
         const chave = `${ent.replace(/^empresaR\d+$/, 'empresaR').replace(/^(bem|empresa|filho|irmao|ex|amigo|unidade)\d+$/, '$1').replace(/^(ctr|tit|prm)\d+[a-z]?$/, '$1')}.${campo}`;
         if (!declaradas.has(chave) && !declaradas.has(`${chave.split('.')[0]}.*`)) fora.add(chave);

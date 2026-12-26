@@ -135,9 +135,11 @@ describe('o capitalismo com rosto (bloco H6)', () => {
     // Sem confiança em quem joga, ele vai embora, e a concorrência fica mais forte.
     const quem = e.entidades['gestor']!.pessoa;
     e.entidades['gestor']!.n['confianca'] = -40;
+    // Com folga na escala da força: o quanto ela ganha depende da garra de quem é dono.
+    empresaDe(e)!.n['concorrente'] = 40;
     passarAno(e);
     const saiu = e.historico.find((h) => h.ref === 'regra:gestor_saiu');
-    expect(saiu?.mudancas?.some((m) => m.c === 'empresa.concorrente' && m.d === 8)).toBe(true);
+    expect(saiu?.mudancas?.some((m) => m.c === 'empresa.concorrente' && (m.d ?? 0) >= 6)).toBe(true);
     // A empresa continua grande: chega outro gestor, outra pessoa.
     expect(e.entidades['gestor']?.pessoa).not.toBe(quem);
   });

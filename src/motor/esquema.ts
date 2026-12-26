@@ -20,6 +20,7 @@ import {
   PAPEIS_QUE_CHEGAM,
   PEDIDOS,
   POLITICAS,
+  SETORES,
   TIPOS_FAMILIA,
   TIPOS_STORYLET,
   VERBOS,
@@ -1057,3 +1058,80 @@ export const Mundo = z.strictObject({
 export type Mundo = z.infer<typeof Mundo>;
 export type DefProjeto = Mundo['projetos'][number];
 export type DefSegredo = Mundo['segredos'][number];
+
+// ---------------------------------------------------------------- as frentes (frentes.json): o mundo que não se esgota
+
+/** Como um país se governa (nacoes.ts): decide a velocidade, o preço e o risco de trabalhar lá. */
+export const REGIMES = ['democracia', 'parlamento', 'monarquia', 'partido', 'militar', 'teocracia', 'federacao'] as const;
+export type RegimeDeNacao = (typeof REGIMES)[number];
+export const IDEOLOGIAS = ['liberal', 'conservadora', 'social', 'trabalhista', 'verde', 'nacionalista', 'tecnocrata', 'comunitaria'] as const;
+export type Ideologia = (typeof IDEOLOGIAS)[number];
+export const FES = ['crista', 'muculmana', 'hindu', 'budista', 'tradicional', 'varias', 'nenhuma'] as const;
+export type Fe = (typeof FES)[number];
+/** O que falta ao povo de um país, e uma empresa pode oferecer. */
+export const CARENCIAS = ['agua', 'energia', 'saude', 'escola', 'rede', 'transporte', 'comida', 'credito'] as const;
+export type Carencia = (typeof CARENCIAS)[number];
+export const AREAS_DA_CIENCIA = ['saude', 'vida', 'energia', 'alimento', 'clima', 'computacao', 'robotica', 'materiais', 'mente', 'cidades', 'sociedade', 'espaco'] as const;
+export type AreaDaCiencia = (typeof AREAS_DA_CIENCIA)[number];
+/** A área do país que uma obra pública melhora. */
+export const AREAS_DA_OBRA = ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const;
+export type AreaDaObra = (typeof AREAS_DA_OBRA)[number];
+
+const frase = z.string().min(2);
+export const ArquivoFrentes = z.strictObject({
+  regioes: z.array(z.strictObject({ id, nome: frase })).min(1),
+  nacoes: z.array(
+    z.strictObject({
+      id,
+      nome: frase,
+      genero: z.enum(['f', 'm']),
+      regiao: id,
+      bloco: z.enum(PARCEIROS),
+      /** Em milhões de pessoas e em mil reais por pessoa ao ano, no começo do jogo. */
+      populacao: z.number().positive(),
+      renda: z.number().positive(),
+      regime: z.enum(REGIMES),
+      ideologia: z.enum(IDEOLOGIAS),
+      fe: z.enum(FES),
+      carencias: z.array(z.enum(CARENCIAS)).length(3),
+    }),
+  ).length(194),
+  areas: z.array(
+    z.strictObject({
+      id: z.enum(AREAS_DA_CIENCIA),
+      nome: frase,
+      frase,
+      linhas: z.array(z.strictObject({ nome: frase, pergunta: frase, muda: frase })).length(25),
+    }),
+  ).length(AREAS_DA_CIENCIA.length),
+  negocios: z.array(z.strictObject({ id, setor: z.enum(SETORES), nome: frase, frase, custo: z.number().positive() })),
+  espaco: z.array(z.strictObject({ id, nome: frase, curto: frase, precisa: z.number().int().min(0).max(25), frase, custo: z.number().positive() })).min(1),
+  obras: z.array(z.strictObject({ id, nome: frase, setor: z.enum(SETORES), area: z.enum(AREAS_DA_OBRA), falta: frase })).min(6),
+  /** O que a gente da vida quer e tenta (ambicoes.ts): o texto vê a pessoa como {ator}, como nas histórias. */
+  planos: z.array(
+    z.strictObject({
+      id,
+      papeis: z.array(z.string()).min(1),
+      idade: z.tuple([z.number(), z.number()]),
+      quer: frase,
+      custo: z.number().positive(),
+      anos: z.number().int().min(1),
+      tracos: z.array(z.string()).min(1),
+      /** Quando dá certo, quantas vezes o custo volta para a pessoa (0 = o ganho é outro). */
+      ganho: z.number().min(0),
+      efeito: z.strictObject({ vinculo: z.number().optional(), saude: z.number().optional(), magoa: z.number().optional(), violencia: z.number().optional() }),
+      ocupacao: z.tuple([frase, frase]).optional(),
+      setor: z.enum(SETORES).optional(),
+      comeco: frase,
+      deu: z.array(frase).min(2),
+      nao: z.array(frase).min(2),
+    }),
+  ).min(8),
+});
+export type Frentes = z.infer<typeof ArquivoFrentes>;
+export type DefNacao = Frentes['nacoes'][number];
+export type DefArea = Frentes['areas'][number];
+export type DefNegocio = Frentes['negocios'][number];
+export type DefEspaco = Frentes['espaco'][number];
+export type DefObra = Frentes['obras'][number];
+export type DefPlano = Frentes['planos'][number];

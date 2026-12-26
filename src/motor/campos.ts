@@ -574,7 +574,13 @@ export function separar(caminho: string): Caminho {
 }
 
 /** Definição do campo, ou undefined quando o nome é de uma qualidade. */
+/** Os campos das frentes (frentes.ts): um por país, pesquisa, obra e órgão, com o nome saído do conteúdo. `fr_` é número, `ft_`, texto. */
+const FRENTE_NUMERO: DefCampo = { tipo: 'num', sistema: 'mundo', limites: [-Infinity, Infinity] };
+const FRENTE_TEXTO: DefCampo = { tipo: 'texto', sistema: 'mundo' };
+
 export function defCampo(ent: string, campo: string): DefCampo | undefined {
+  if (campo.startsWith('fr_')) return FRENTE_NUMERO;
+  if (campo.startsWith('ft_')) return FRENTE_TEXTO;
   return camposDe(ent)[campo];
 }
 

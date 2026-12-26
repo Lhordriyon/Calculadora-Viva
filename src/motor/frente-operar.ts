@@ -1,0 +1,262 @@
+/**
+ * As operações e o ano das frentes (I-214 a I-224): uma porta só para a interface, os robôs e o motor. Cada frente faz a
+ * conta no arquivo dela.
+ */
+import { anoDoEspaco, fazerEspaco, fazerFeito, marteEspera, motivoEspaco, motivoFeito, responderAMarte } from './alem.ts';
+import { anoDasAmbicoes, apoiar, motivoDoApoio } from './ambicoes.ts';
+import { defDoBem, ehImovel } from './bens.ts';
+import { empresasDe, refDaEmpresa } from './campos.ts';
+import { anoDaCiencia, defArea, minuscula, O_QUE_MUDA, VERBAS } from './ciencia.ts';
+import type { Conteudo } from './conteudo.ts';
+import { movimentar } from './economia.ts';
+import { AREAS_DA_CIENCIA, AREAS_DA_OBRA, type AreaDaCiencia, type AreaDaObra } from './esquema.ts';
+import { anoDoEstado, darAutonomia, disputar, ehAutonoma, motivoDoLance, motivoDoOrgao, nomear, PERFIS_DE_MINISTRO, PRECOS_DO_LANCE, type PerfilDeMinistro, type PrecoDoLance } from './estado.ts';
+import { num, operadora, pibDaqui, porNum, porTxt, txt } from './frentes.ts';
+import { definirNumero, definirTexto, somar } from './livro.ts';
+import { ALCADAS, anoDasNacoes, chefeDa, fazerNacao, motivoNacao, passoEm, podemComandar, posturaDe, POSTURAS, sairDa, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from './nacoes.ts';
+import { abrirNegocio, motivoDoNegocio } from './negocios.ts';
+import { anoDoSalario, bonusNaMesa, RESPOSTAS_AO_BONUS, responderAoBonus, salarioDoDono, SALARIOS_DO_DONO, type RespostaAoBonus } from './salario.ts';
+import { motivoParaNaoOperarTesouro, operarTesouro, type Prazo } from './tesouro.ts';
+import { formatarDinheiro as reais } from './texto.ts';
+import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
+
+export type EscolhaDeFrente =
+  /** Mais um passo num país (abre a operação, se ainda não há), ou vender o que há lá. */
+  | { acao: 'nacao'; id: string }
+  | { acao: 'sair'; id: string }
+  | { acao: 'postura'; postura: Postura }
+  /** A alçada de cada nível da hierarquia e a parte do caixa livre que os conselhos podem usar por ano. */
+  | { acao: 'alcada'; nivel: Alcada; sim: boolean }
+  | { acao: 'teto'; teto: number }
+  | { acao: 'chefe'; regiao: string; quem: string }
+  | { acao: 'operadora'; empresa: string }
+  | { acao: 'ciencia'; verba?: number; area?: AreaDaCiencia | ''; linha?: string; aberta?: boolean }
+  | { acao: 'espaco'; id: string }
+  | { acao: 'marte'; livre: boolean }
+  | { acao: 'feito'; id: string }
+  | { acao: 'ministro'; orgao: string; perfil: PerfilDeMinistro }
+  | { acao: 'autonomia'; orgao: string; sim: boolean }
+  | { acao: 'lance'; id: string; preco: PrecoDoLance }
+  | { acao: 'salario'; parte: number }
+  | { acao: 'bonus'; resposta: RespostaAoBonus }
+  | { acao: 'negocio'; empresa: string; id: string }
+  | { acao: 'apoiar'; quem: string }
+  | { acao: 'reformar'; bem: string }
+  | { acao: 'abrir'; bem: string }
+  | { acao: 'emprestar'; valor: number; prazo: Prazo; area: AreaDaObra };
+export type OperacaoFrente = { tipo: 'frente' } & EscolhaDeFrente;
+
+/** Entre uma reforma (ou uma temporada de portas abertas) e outra, em anos. */
+const ESPERA = { reforma: 8, aberto: 4 } as const;
+export const custoDaReforma = (b: Entidade): number => Math.round((b.n['valor'] ?? 0) * 0.09);
+export const custoDeAbrir = (b: Entidade): number => Math.round((b.n['valor'] ?? 0) * 0.02);
+
+export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): string | null {
+  if (op.acao === 'apoiar') return motivoDoApoio(e, c, op.quem);
+  if (e.idade < 18) return 'só a partir dos 18 anos';
+  switch (op.acao) {
+    case 'nacao':
+      return motivoNacao(e, c, op.id);
+    case 'sair':
+      return passoEm(e, op.id) > 0 ? null : 'você não tem operação lá';
+    case 'postura':
+      return !(op.postura in POSTURAS) ? 'jeito desconhecido' : posturaDe(e) === op.postura ? 'já é assim' : null;
+    case 'alcada':
+      if (!ALCADAS.includes(op.nivel)) return 'nível desconhecido';
+      if (num(e, `alc_${op.nivel}`) > 0 === op.sim) return 'já é assim';
+      return operadora(e) ? null : 'você precisa de uma empresa no Brasil';
+    case 'teto':
+      return !(TETOS as readonly number[]).includes(op.teto) ? 'escolha uma das partes' : tetoDaExpansao(e) === op.teto ? 'já é assim' : null;
+    case 'chefe': {
+      if (!c.frentes.regioes.some((r) => r.id === op.regiao)) return 'região desconhecida';
+      if (!op.quem) return chefeDa(e, op.regiao) ? null : 'ninguém comanda essa região';
+      const x = podemComandar(e).find((y) => y.id === op.quem);
+      if (!x) return 'essa pessoa não pode agora';
+      if ((x.n['magoa'] ?? 0) >= 45) return `${x.nome} está com muita mágoa de você para aceitar`;
+      if (chefeDa(e, op.regiao)?.id === op.quem) return 'já comanda essa região';
+      return c.frentes.nacoes.some((d) => d.regiao === op.regiao && passoEm(e, d.id) > 0) ? null : 'abra um país dessa região primeiro';
+    }
+    case 'operadora': {
+      const x = empresasDe(e).find((y) => y.id === op.empresa && !y.t['pais']);
+      return !x ? 'escolha uma empresa sua no Brasil' : txt(e, 'operadora') === refDaEmpresa(x) ? 'já é ela' : null;
+    }
+    case 'ciencia': {
+      if (!operadora(e)) return 'você precisa de uma empresa no Brasil';
+      if (op.verba !== undefined && !(VERBAS as readonly number[]).includes(op.verba)) return 'escolha uma das partes';
+      if (op.area && !(AREAS_DA_CIENCIA as readonly string[]).includes(op.area)) return 'área desconhecida';
+      if (op.linha) {
+        const [a, i] = op.linha.split('-');
+        if (!defArea(c, a ?? '')?.linhas[Number(i)]) return 'pesquisa desconhecida';
+      }
+      return null;
+    }
+    case 'espaco':
+      return motivoEspaco(e, c, op.id);
+    case 'marte':
+      return marteEspera(e) ? null : 'Marte não pediu nada';
+    case 'feito':
+      return motivoFeito(e, op.id);
+    case 'ministro':
+      return op.perfil in PERFIS_DE_MINISTRO ? motivoDoOrgao(e, c, op.orgao, op.perfil) : 'perfil desconhecido';
+    case 'autonomia':
+      return motivoDoOrgao(e, c, op.orgao) ?? (ehAutonoma(e, op.orgao) === op.sim ? 'já é assim' : null);
+    case 'lance':
+      return op.preco in PRECOS_DO_LANCE ? motivoDoLance(e, c, op.id) : 'escolha o preço';
+    case 'salario':
+      if (!(SALARIOS_DO_DONO as readonly number[]).includes(op.parte)) return 'escolha uma das partes';
+      if (!empresasDe(e).some((x) => x.t['dona'] === undefined || x.t['dona'] === 'eu' || x.t['dona'] === '')) return 'você precisa de uma empresa sua';
+      return salarioDoDono(e) === op.parte && e.entidades['eu']!.t['ft_salario'] ? 'já é assim' : null;
+    case 'bonus':
+      return !(op.resposta in RESPOSTAS_AO_BONUS) ? 'resposta desconhecida' : bonusNaMesa(e) ? null : 'não há bônus na mesa';
+    case 'negocio':
+      return motivoDoNegocio(e, c, empresasDe(e).find((x) => x.id === op.empresa), op.id);
+    case 'reformar':
+    case 'abrir': {
+      const b = e.entidades[op.bem];
+      const def = b && b.tipo === 'bem' ? defDoBem(c, b) : undefined;
+      if (!b || !def || !ehImovel(def)) return 'só imóvel seu';
+      const [campo, espera, custo] = op.acao === 'reformar' ? (['fr_reforma', ESPERA.reforma, custoDaReforma(b)] as const) : (['fr_aberto', ESPERA.aberto, custoDeAbrir(b)] as const);
+      const falta = (b.n[campo] ?? -99) + espera - e.ano;
+      if (falta > 0) return `de novo só daqui a ${falta === 1 ? 'um ano' : `${falta} anos`}`;
+      return (e.entidades['eu']!.n['dinheiro'] ?? 0) >= custo ? null : `você precisa de ${reais(custo)} na conta`;
+    }
+    case 'emprestar':
+      return (AREAS_DA_OBRA as readonly string[]).includes(op.area) ? motivoParaNaoOperarTesouro(e, { tipo: 'comprarTitulo', valor: op.valor, prazo: op.prazo }) : 'escolha o destino';
+  }
+}
+
+const NOME_DA_AREA: Record<AreaDaObra, string> = { saude: 'hospitais e postos', educacao: 'escolas', pobreza: 'moradia e saneamento', violencia: 'segurança e praças', renda: 'estradas e energia', tecnologia: 'laboratórios' };
+export { NOME_DA_AREA };
+
+export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, reg: Mudanca[], origem: number): { texto: string; resumo: string } {
+  const relato = (resumo: string, texto = `Você ${resumo}.`): { texto: string; resumo: string } => ({ texto, resumo });
+  switch (op.acao) {
+    case 'nacao':
+      return fazerNacao(e, c, reg, op.id);
+    case 'sair':
+      return sairDa(e, c, reg, op.id);
+    case 'postura':
+      porTxt(e, reg, 'postura', op.postura);
+      return relato('mudou o jeito de chegar aos outros países', `Agora a ordem lá fora é outra: ${POSTURAS[op.postura].nome.toLowerCase()}. ${POSTURAS[op.postura].frase}`);
+    case 'alcada': {
+      porNum(e, reg, `alc_${op.nivel}`, op.sim ? 1 : 0);
+      const quem = { local: 'As gerências de cada país', regional: 'Os conselhos regionais', global: 'O conselho global' }[op.nivel];
+      const faz = { local: 'ampliar o que já existe', regional: 'entrar nos países vizinhos', global: 'abrir regiões novas' }[op.nivel];
+      const plural = op.nivel !== 'global';
+      return op.sim
+        ? relato(`deu alçada para decidir lá fora (${op.nivel})`, `${quem} ${plural ? 'podem' : 'pode'} ${faz} sem perguntar, até ${Math.round(tetoDaExpansao(e) * 100)}% do caixa livre por ano, somando todos os níveis.`)
+        : relato(`tirou a alçada de decidir lá fora (${op.nivel})`, `${quem} ${plural ? 'voltam' : 'volta'} a perguntar antes de ${faz}.`);
+    }
+    case 'teto':
+      porNum(e, reg, 'teto', op.teto);
+      return relato(`deixou os conselhos usarem ${Math.round(op.teto * 100)}% do caixa livre por ano`);
+    case 'chefe': {
+      const regiao = c.frentes.regioes.find((r) => r.id === op.regiao)!.nome;
+      if (!op.quem) {
+        const sai = chefeDa(e, op.regiao)!;
+        porTxt(e, reg, `chefe_${op.regiao}`, '');
+        somar(e, reg, sai.id, 'magoa', 14);
+        return relato(`tirou ${sai.nome} do comando de uma região`, `${sai.nome} deixou o comando da região ${regiao}. Entregou o crachá sem dizer nada, o que disse bastante.`);
+      }
+      const x = e.entidades[op.quem]!;
+      // Quem perde a cadeira para outro parente também sente.
+      const antes = chefeDa(e, op.regiao);
+      if (antes) somar(e, reg, antes.id, 'magoa', 14);
+      porTxt(e, reg, `chefe_${op.regiao}`, x.id);
+      porTxt(e, reg, `nome_${op.regiao}`, x.nome);
+      somar(e, reg, x.id, 'vinculo', 5);
+      somar(e, reg, x.id, 'confianca', 6);
+      return relato(`entregou uma região do mundo a ${x.nome}`, `${x.nome} agora comanda a região ${regiao}. Comprou uma mala boa e um caderno, e perguntou se você confia mesmo.`);
+    }
+    case 'operadora': {
+      const x = e.entidades[op.empresa]!;
+      porTxt(e, reg, 'operadora', refDaEmpresa(x));
+      return relato(`escolheu quem paga as grandes obras (${x.nome})`, `${x.nome} passa a pagar e a receber pelas operações lá fora, pela pesquisa e pelo espaço.`);
+    }
+    case 'ciencia': {
+      const partes: string[] = [];
+      if (op.verba !== undefined) {
+        porNum(e, reg, 'ciencia_verba', op.verba);
+        partes.push(op.verba > 0 ? `${String(Math.round(op.verba * 100))}% do caixa livre vai para a pesquisa todo ano` : 'a pesquisa parou de receber dinheiro');
+      }
+      if (op.area !== undefined) {
+        porTxt(e, reg, 'ciencia_area', op.area);
+        partes.push(op.area ? `o foco agora é ${defArea(c, op.area)!.nome.toLowerCase()}: ${O_QUE_MUDA[op.area]}` : 'todas as áreas dividem a verba');
+      }
+      if (op.linha !== undefined) {
+        porTxt(e, reg, 'ciencia_linha', op.linha);
+        if (op.linha) {
+          const [a, i] = op.linha.split('-');
+          const l = defArea(c, a!)!.linhas[Number(i)]!;
+          partes.push(`os laboratórios começam por ${minuscula(l.nome)}. ${l.pergunta}`);
+        } else partes.push('os laboratórios escolhem a ordem');
+      }
+      if (op.aberta !== undefined) {
+        porTxt(e, reg, 'ciencia_destino', op.aberta ? 'aberta' : '');
+        partes.push(op.aberta ? 'o que for descoberto fica aberto: muda o país mais depressa e não rende patente' : 'o que for descoberto vira patente e rende por alguns anos');
+      }
+      const s = partes.join('; ');
+      return relato('mexeu na pesquisa da empresa', `${s.charAt(0).toUpperCase()}${s.slice(1)}${/[.?!]$/.test(s) ? '' : '.'}`);
+    }
+    case 'espaco':
+      return fazerEspaco(e, c, reg, op.id);
+    case 'marte':
+      return responderAMarte(e, reg, op.livre);
+    case 'feito':
+      return fazerFeito(e, reg, op.id);
+    case 'ministro':
+      return nomear(e, reg, op.orgao, op.perfil);
+    case 'autonomia':
+      return darAutonomia(e, reg, op.orgao, op.sim);
+    case 'lance':
+      return disputar(e, c, reg, op.id, op.preco);
+    case 'salario':
+      definirTexto(e, reg, 'eu', 'ft_salario', String(op.parte));
+      return op.parte === 0
+        ? relato('abriu mão do salário de dono', 'Você abriu mão do salário de dono. O lucro fica na empresa ou sai como dividendo, do jeito que você deixou.')
+        : relato(`fixou o próprio salário em ${op.parte}% do lucro`, `Seu salário de dono passa a ser ${op.parte}% do lucro que cabe a você, todo ano que houver lucro e caixa.${op.parte >= 15 ? ' É menos dinheiro para a empresa crescer.' : ''}`);
+    case 'bonus':
+      return responderAoBonus(e, reg, op.resposta);
+    case 'negocio':
+      return abrirNegocio(e, c, reg, e.entidades[op.empresa]!, op.id);
+    case 'apoiar':
+      return apoiar(e, c, reg, op.quem);
+    case 'reformar': {
+      const b = e.entidades[op.bem]!;
+      const custo = custoDaReforma(b);
+      movimentar(e, reg, { dinheiro: -custo, contraparte: 'mercado' }, 'eu', 'reforma');
+      somar(e, reg, b.id, 'valor', Math.round(custo * 1.25), 'reforma');
+      definirNumero(e, reg, b.id, 'fr_reforma', e.ano);
+      somar(e, reg, 'eu', 'felicidade', 1);
+      return relato('reformou um imóvel', `Reforma pronta (${b.nome}): ${reais(custo)} e três prazos furados. O imóvel vale ${reais(custo * 1.25)} a mais, e o aluguel vai junto.`);
+    }
+    case 'abrir': {
+      const b = e.entidades[op.bem]!;
+      const custo = custoDeAbrir(b);
+      movimentar(e, reg, { dinheiro: -custo, contraparte: 'mercado' }, 'eu', 'portas_abertas');
+      definirNumero(e, reg, b.id, 'fr_aberto', e.ano);
+      somar(e, reg, 'eu', 'fama', 2);
+      somar(e, reg, 'eu', 'influencia', 1);
+      somar(e, reg, 'eu', 'felicidade', 2);
+      return relato('abriu as portas de um imóvel para o bairro', `Você abriu as portas (${b.nome}) por uma temporada: cursinho de manhã, baile à noite. Sumiram duas colheres e apareceram trinta amigos.`);
+    }
+    case 'emprestar': {
+      const r = operarTesouro(e, { tipo: 'comprarTitulo', valor: op.valor, prazo: op.prazo }, reg, origem);
+      porNum(e, reg, `obra_${op.area}`, Math.round((num(e, `obra_${op.area}`) + Math.min(3, op.valor / (pibDaqui(e) * 0.0008))) * 100) / 100);
+      return relato(`emprestou dinheiro ao governo para ${NOME_DA_AREA[op.area]}`, `${r.texto} O contrato diz para onde vai: ${NOME_DA_AREA[op.area]}.`);
+    }
+  }
+}
+
+/** O ano das frentes, depois do ano das empresas (o caixa que sobrou é o que se decide). */
+export function anoDasFrentes(e: EstadoVida, c: Conteudo): void {
+  anoDoSalario(e);
+  anoDaCiencia(e, c);
+  anoDasNacoes(e, c);
+  anoDoEspaco(e, c);
+  anoDoEstado(e, c);
+  anoDasAmbicoes(e, c);
+}
+
+/** Quanto a operação de um país vale se vendida (a tela confirma antes). */
+export { vendaDa };

@@ -2072,3 +2072,21 @@ De um catálogo de mil ideias do dono (40 temas × 25 formas de gastar) e da par
 - **I-211 · As formas que são histórias.** Do catálogo, três viram cena e não só gasto: a caça ao tesouro, o desafio de 24 horas e o campeonato estranho.
 - **I-212 · As partidas de séculos.** Os saves de antes da etapa 02 têm um PIB que passa de 2^53 reais: a conta segue, sem o último real. Uma reforma da moeda que corte zeros resolveria, mas muda os números de quem joga: é decisão do dono.
 - **I-213 · Mais escolhas para quem já ganhou.** Na partida do dono foram onze escolhas em onze anos, com 156 histórias possíveis. Medir no túnel quantas escolhas por ano tem quem passa de R$ 1 bilhão antes de mexer no ritmo.
+
+## As frentes · 26/12/2026
+
+O dono pediu, de uma vez, conteúdo para quem já joga há séculos e clareza para quem chega. A causa comum do tédio: a riqueza cresce para sempre, e o que ela decide acaba. Regra desta leva: cada frente gasta dinheiro de verdade, muda o país, o mundo ou uma pessoa, e nenhuma se esgota.
+
+- **I-214 · O salário e o bônus de quem é dono.** Quem joga escolhe quanto a empresa lhe paga, com ou sem conselho, e responde ao bônus dos anos bons: aceitar, dividir com a equipe, deixar na empresa ou mandar para a ciência. Cada resposta muda gente, marca e caixa.
+- **I-215 · Um mundo de 195 países.** 194 nações fictícias mais o Brasil, cada uma com gente, renda, governo, ideologia, fé e o que falta ao povo dela. As empresas entram onde o Estado não chega (água, energia, saúde, escola, rede, transporte, comida, crédito).
+- **I-216 · A hierarquia que decide sozinha.** Gerência local, conselho regional e conselho global, cada um com a sua alçada, a sua parte do caixa e, se quem joga quiser, alguém da família no comando.
+- **I-217 · A pesquisa que não acaba.** 300 linhas escritas uma a uma, dez passos em cada (3.000 passos), e depois gerações sem fim. Cada área muda uma coisa medida: a saúde pública, a idade em que se morre, o crescimento, o custo de entrar num país, o caminho para o espaço.
+- **I-218 · O espaço além da Terra.** Da órbita baixa à estrela vizinha, dependendo da pesquisa, com receita, gente morando lá e níveis sem teto.
+- **I-219 · O Estado com órgãos.** Oito ministérios com secretarias e autarquias; quem governa nomeia e dá autonomia, e a autonomia sobrevive ao mandato.
+- **I-220 · Licitações.** Obras que nascem do que falta ao país, preço escolhido por quem disputa, contrato com proteção para quem ganha, entrega que muda a estatística e o escândalo de quem governa e ganha a própria licitação.
+- **I-221 · Negócios dentro do negócio.** 96 frentes (oito por setor), da carrocinha ao centro de dados, que a empresa abre uma a uma.
+- **I-222 · Gente com planos.** Cada adulto da vida de quem joga quer alguma coisa, junta dinheiro, tenta, consegue ou não; quem joga pode ajudar.
+- **I-223 · Os grandes feitos.** O que fazer com trilhões parados: obras que se repetem em escala crescente, com reação do mundo.
+- **I-224 · Emprestar com destino, reformar e abrir.** O empréstimo ao Tesouro com destino e o imóvel que se reforma ou se abre ao povo.
+- **I-225 · Telas em abas.** Uma pergunta por aba, o próximo passo em cima, o detalhe num toque; explicação completa só para quem está começando.
+- **I-226 · Mais governos e mais políticas.** Blocos com outras ideias (verde, trabalho, costumes) e políticas de obras, ambiente, trabalho e cultura.

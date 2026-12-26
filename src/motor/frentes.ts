@@ -1,0 +1,109 @@
+/**
+ * As frentes: o que a fortuna, as empresas e quem governa fazem no mundo depois que o básico está de pé (I-214 a I-224).
+ * Aqui fica a base que todas usam: onde cada número mora, o tamanho do mundo, o caixa que paga e o que as frentes
+ * mudam no país. Cada frente tem o seu arquivo (nacoes, ciencia, alem, estado, salario, ambicoes); a operação e o ano
+ * delas saem de `frente-operar.ts`.
+ *
+ * O que é do mundo mora no país (`pais.fr_…` para número, `pais.ft_…` para texto) e passa a quem herda, como a sanção
+ * e a dívida. O que é da pessoa mora nela.
+ */
+import { empresasDe, indiceDeSalarios, refDaEmpresa, reservaOperacional } from './campos.ts';
+import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
+import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
+import type { Entidade, Entrada, EstadoVida, Mudanca } from './tipos.ts';
+
+export const paisDe = (e: EstadoVida): Entidade => e.entidades['pais']!;
+export const num = (e: EstadoVida, chave: string): number => e.entidades['pais']?.n[`fr_${chave}`] ?? 0;
+export const txt = (e: EstadoVida, chave: string): string => e.entidades['pais']?.t[`ft_${chave}`] ?? '';
+export const porNum = (e: EstadoVida, reg: Mudanca[], chave: string, valor: number): void => void definirNumero(e, reg, 'pais', `fr_${chave}`, valor);
+export const porTxt = (e: EstadoVida, reg: Mudanca[], chave: string, valor: string): void => definirTexto(e, reg, 'pais', `ft_${chave}`, valor);
+
+/** Quanto a economia do mundo cresceu desde o começo do jogo (1 em 2026): os custos das frentes andam com ela. */
+export const escala = (e: EstadoVida): number => Math.max(0.5, indiceDeSalarios(e));
+export const pibDaqui = (e: EstadoVida): number => Math.max(1e9, paisDe(e).n['pib'] ?? 1e13);
+
+/** O que uma empresa pode gastar sem mexer na reserva dela. */
+export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x));
+
+/**
+ * A empresa que paga e recebe pelas frentes: a que quem joga escolheu ou, sem escolha (ou se ela saiu do grupo), a do
+ * Brasil com mais dinheiro livre.
+ */
+export function operadora(e: EstadoVida): Entidade | undefined {
+  const minhas = empresasDe(e).filter((x) => !x.t['pais']);
+  const escolhida = txt(e, 'operadora');
+  return minhas.find((x) => escolhida !== '' && refDaEmpresa(x) === escolhida) ?? minhas.sort((a, b) => livreDe(e, b) - livreDe(e, a))[0];
+}
+
+/** Por que a operadora não paga isto agora (null se paga). */
+export function faltaCaixa(e: EstadoVida, custo: number, formatar: (v: number) => string): string | null {
+  const x = operadora(e);
+  if (!x) return 'você precisa de uma empresa no Brasil';
+  const livre = livreDe(e, x);
+  return livre + 0.5 >= custo ? null : `faltam ${formatar(custo - livre)} no caixa livre da empresa que paga`;
+}
+
+/** O caixa sai da empresa para quem recebeu (o mercado, o governo, lá fora). */
+export function pagar(e: EstadoVida, reg: Mudanca[], x: Entidade, valor: number, para: string, r = 'frente'): void {
+  if (valor >= 1) somar(e, reg, x.id, 'caixa', -Math.round(valor), r, para);
+}
+export function receber(e: EstadoVida, reg: Mudanca[], x: Entidade, valor: number, de: string, r = 'frente'): void {
+  if (valor >= 1) somar(e, reg, x.id, 'caixa', Math.round(valor), r, de);
+}
+
+/** A última decisão com uma destas referências (o porquê de uma notícia); vazio quando não houve, nunca inventa. */
+export function decisao(e: EstadoVida, ...refs: string[]): number[] {
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ref !== undefined && refs.some((r) => (r.endsWith('*') ? h.ref!.startsWith(r.slice(0, -1)) : h.ref === r))) return [h.id];
+  }
+  return [];
+}
+
+/** O que aconteceu numa frente, na linha do tempo. */
+export function contar(e: EstadoVida, ref: string, texto: string, resumo: string, reg: Mudanca[], causas: number[] = [], calada = false): Entrada {
+  const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `frente:${ref}`, texto, resumo, ...(causas.length > 0 ? { causas } : {}), ...(calada ? { calada: true as const } : {}) });
+  return lancar(e, h, reg);
+}
+
+/** Escolhe um texto sem gastar sorteio: pela vida, pelo ano e pela chave. */
+export function umDe<T>(e: EstadoVida, lista: readonly T[], chave: number): T {
+  return lista[Math.abs((e.semente ^ (e.ano * 2654435761) ^ (chave * 40503)) >>> 7) % lista.length]!;
+}
+
+// ---------------------------------------------------------------- o que as frentes mudam no país
+
+/** De 0 a 1: quanto uma área da ciência já mudou o mundo (os primeiros passos pesam mais, e nunca chega ao fim). */
+export function avancoDa(e: EstadoVida, area: AreaDaCiencia): number {
+  return 1 - Math.exp(-num(e, `cie_${area}`) / 90);
+}
+/** De 0 a 1: quanto as obras entregues ainda sustentam uma área do país (elas envelhecem). */
+export function obrasEm(e: EstadoVida, area: AreaDaObra): number {
+  return 1 - Math.exp(-num(e, `obra_${area}`) / 6);
+}
+/** De −1 a 1: como o ministério de uma área está sendo tocado, quando quem joga já mexeu nele. */
+export const orgao = (e: EstadoVida, id: string): number => num(e, `org_${id}`);
+
+/** O que as frentes somam a cada alvo do país (pais.ts › alvosDoPais e potencialDe). Sem frente nenhuma, zero. */
+export function efeitoNoPais(e: EstadoVida, k: 'saude' | 'educacao' | 'pobreza' | 'violencia' | 'tecnologia' | 'potencial' | 'defesa'): number {
+  const a = (x: AreaDaCiencia): number => avancoDa(e, x);
+  switch (k) {
+    case 'saude':
+      return 12 * a('saude') + 4 * a('vida') + 3 * a('clima') + 8 * obrasEm(e, 'saude') + 4 * orgao(e, 'saude');
+    case 'educacao':
+      return 12 * a('mente') + 3 * a('computacao') + 8 * obrasEm(e, 'educacao') + 4 * orgao(e, 'educacao');
+    case 'pobreza':
+      return -(5 * a('alimento') + 4 * a('sociedade') + 5 * obrasEm(e, 'pobreza') + 2 * orgao(e, 'trabalho'));
+    case 'violencia':
+      return -(5 * a('cidades') + 2 * a('sociedade') + 5 * obrasEm(e, 'violencia') + 3 * orgao(e, 'justica'));
+    case 'tecnologia':
+      return 8 * a('computacao') + 4 * a('materiais') + 3 * a('espaco') + 6 * obrasEm(e, 'tecnologia') + 3 * orgao(e, 'ciencia');
+    case 'potencial':
+      return 0.3 * a('energia') + 0.25 * a('robotica') + 0.3 * obrasEm(e, 'renda') + 0.15 * orgao(e, 'obras');
+    case 'defesa':
+      return 3 * a('materiais') + 2 * a('espaco');
+  }
+}
+
+/** Quanto a pesquisa da vida longa tira do risco de morrer do corpo (1 = nada). */
+export const fatorDaVidaLonga = (e: EstadoVida): number => 1 - 0.3 * avancoDa(e, 'vida') - 0.08 * avancoDa(e, 'saude');

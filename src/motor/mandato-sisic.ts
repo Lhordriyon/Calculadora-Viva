@@ -56,12 +56,16 @@ function lucroDoDono(e: EstadoVida, x: Entidade, resultado: number): number {
   return Math.max(resultado, deBaixo) * (x.n['participacao'] ?? 1);
 }
 
-/** O salário de quem é dono, pago pela empresa que é dele direto: até 8% do lucro que lhe cabe e até 15% do que sobra no
- * caixa depois da reserva. É despesa da empresa, não uma segunda distribuição do mesmo lucro. */
+/** O salário de quem é dono, pago pela empresa que é dele direto: a parte do lucro que quem joga escolheu (salario.ts;
+ * sem escolha, 8% com o conselho e nada sem ele), e nunca mais que uma fatia do que sobra no caixa depois da reserva. É
+ * despesa da empresa, não uma segunda distribuição do mesmo lucro. */
 export function remunerar(e: EstadoVida, reg: Mudanca[], x: Entidade, resultado: number, custos: number): number {
-  if (!sisicAtivo(e) || donaDe(x) !== 'eu' || x.t['pais']) return resultado;
+  if (donaDe(x) !== 'eu' || x.t['pais']) return resultado;
+  const escolha = e.entidades['eu']?.t['ft_salario'];
+  const parte = escolha ? (Number(escolha) || 0) / 100 : sisicAtivo(e) ? 0.08 : 0;
+  if (parte <= 0) return resultado;
   const livre = (x.n['caixa'] ?? 0) - reserva(e, x, custos);
-  const pago = Math.floor(Math.min(lucroDoDono(e, x, resultado) * 0.08, livre * 0.15));
+  const pago = Math.floor(Math.min(lucroDoDono(e, x, resultado) * parte, livre * Math.max(0.15, parte * 1.6)));
   if (pago < 1) return resultado;
   somar(e, reg, x.id, 'caixa', -pago, 'pro_labore', 'eu');
   movimentar(e, reg, { dinheiro: pago, contraparte: x.id }, 'eu', 'pro_labore');

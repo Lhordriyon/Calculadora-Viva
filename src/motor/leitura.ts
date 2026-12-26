@@ -1,7 +1,7 @@
 /** Lê o conteúdo cru (JSON já carregado) com os esquemas Zod e indexa. Usado no Node. */
 import type { z } from 'zod';
 import { indexarConteudo, type Conteudo, type DadosConteudo, type Problema } from './conteudo.ts';
-import { ArquivoLinhas, ArquivoMarcas, ArquivoMortes, ArquivoStorylets, Mundo } from './esquema.ts';
+import { ArquivoFrentes, ArquivoLinhas, ArquivoMarcas, ArquivoMortes, ArquivoStorylets, Mundo } from './esquema.ts';
 
 export interface FontesConteudo {
   storylets: { arquivo: string; dados: unknown }[];
@@ -9,6 +9,7 @@ export interface FontesConteudo {
   mortes: unknown;
   marcas: unknown;
   mundo: unknown;
+  frentes: unknown;
 }
 
 export class ErroConteudo extends Error {
@@ -45,10 +46,11 @@ export function lerConteudo(fontes: FontesConteudo): { conteudo: Conteudo | null
   const mortes = analisar(ArquivoMortes, fontes.mortes, 'mortes.json', problemas);
   const marcas = analisar(ArquivoMarcas, fontes.marcas, 'marcas.json', problemas);
   const mundo = analisar(Mundo, fontes.mundo, 'mundo.json', problemas);
-  if (!linhas || !mortes || !marcas || !mundo || problemas.some((p) => p.nivel === 'erro')) {
+  const frentes = analisar(ArquivoFrentes, fontes.frentes, 'frentes.json', problemas);
+  if (!frentes || !linhas || !mortes || !marcas || !mundo || problemas.some((p) => p.nivel === 'erro')) {
     return { conteudo: null, problemas };
   }
-  const conteudo = indexarConteudo({ storylets, linhas, mortes, marcas, mundo }, problemas);
+  const conteudo = indexarConteudo({ storylets, linhas, mortes, marcas, mundo, frentes }, problemas);
   return { conteudo: problemas.some((p) => p.nivel === 'erro') ? null : conteudo, problemas };
 }
 

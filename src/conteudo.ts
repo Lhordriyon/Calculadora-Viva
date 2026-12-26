@@ -3,7 +3,8 @@
  * antes do build; aqui só indexamos, sem carregar o Zod no celular.
  */
 import { indexarConteudo, type Conteudo } from './motor/conteudo.ts';
-import type { CausaMorte, InfoMarca, Linha, Mundo, Storylet } from './motor/esquema.ts';
+import type { CausaMorte, Frentes, InfoMarca, Linha, Mundo, Storylet } from './motor/esquema.ts';
+import frentes from '../conteudo/frentes.json';
 import linhas from '../conteudo/linhas.json';
 import marcas from '../conteudo/marcas.json';
 import mortes from '../conteudo/mortes.json';
@@ -19,4 +20,5 @@ export const conteudo: Conteudo = indexarConteudo({
   mortes: mortes as unknown as CausaMorte[],
   marcas: marcas as unknown as Record<string, InfoMarca>,
   mundo: mundo as unknown as Mundo,
+  frentes: frentes as unknown as Frentes,
 });

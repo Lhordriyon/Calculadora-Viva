@@ -45,6 +45,7 @@ export function lerFontes(raiz = RAIZ): FontesConteudo {
     mortes: lerJson(join(dir, 'mortes.json')),
     marcas: lerJson(join(dir, 'marcas.json')),
     mundo: lerJson(join(dir, 'mundo.json')),
+    frentes: lerJson(join(dir, 'frentes.json')),
   };
 }
 

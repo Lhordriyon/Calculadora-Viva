@@ -17,6 +17,8 @@ import { mercadoDoAno } from './carteira.ts';
 import { anoDoPais, bolsoDoPais, escolaPublica, fatorDaSaudePublica, paisInicial, riscoDeViolencia, type Momento } from './pais.ts';
 import { economiaDoAno, padraoDe, type Ano as AnoEconomico } from './economia.ts';
 import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
+import { anoDasFrentes } from './frente-operar.ts';
+import { fatorDaVidaLonga } from './frentes.ts';
 import { anoDosHorizontes } from './horizontes.ts';
 import { regraDaEmpresa } from './empresa.ts';
 import { confortoDosBens, regraDosBens } from './bens.ts';
@@ -180,7 +182,9 @@ function envelhecer(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
  * zero, nada salva) e a da violência do país.
  */
 export function chanceDeMorrer(e: EstadoVida): { corpo: number; violencia: number } {
-  const corpo = riscoDeMorte(e.idade, e.entidades['eu']!.n['saude'] ?? 0);
+  const risco = riscoDeMorte(e.idade, e.entidades['eu']!.n['saude'] ?? 0);
+  // O que a pesquisa da vida longa já entregou (com a saúde zerada, nada salva).
+  const corpo = risco >= 1 ? 1 : risco * fatorDaVidaLonga(e);
   return { corpo: corpo >= 1 ? 1 : Math.min(1, corpo * fatorDaSaudePublica(e)), violencia: riscoDeViolencia(e) };
 }
 
@@ -243,6 +247,8 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado, () => anoDosHorizontes(x.e, x.c, x.reg), x.fracaoInicio);
     if(temGrupo) x.variacaoEmpresarial=parteNasEmpresas(x.e)-antes;
   },
+  // As frentes (frente-operar.ts): o bônus, a pesquisa, o mundo, o espaço, o Estado e os planos das pessoas.
+  frentes: (x) => anoDasFrentes(x.e, x.c),
   bens: (x) => regraDosBens(x.e, x.c, x.reg),
   // Os títulos do Tesouro: o cupom do ano cai na conta e o que venceu volta (tesouro.ts).
   tesouro: (x) => regraDoTesouro(x.e, x.reg),
