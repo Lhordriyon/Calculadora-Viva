@@ -5,13 +5,14 @@
  *
  * No país (`pais`): `fr_nac_<id>` é o passo (0 a 6), `ft_mae_<id>` a operação vizinha que abriu esta (a subsidiária da
  * subsidiária), `ft_reg_<id>` o regime novo de quem mudou, `ft_chefe_<regiao>` quem da família comanda a região. A rede é
- * de uma empresa (I-251): o valor dela mora em `empresa.fr_rede` e vai com ela na venda, na fusão e na herança.
+ * de uma empresa (dona.ts).
  */
 import { indiceDeSalarios } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
+import { atualizarDona } from './dona.ts';
 import type { Carencia, DefNacao, Ideologia, RegimeDeNacao } from './esquema.ts';
-import { avancoDa, contar, decisao, donaDaRede, escala, faltaCaixa, livreDe, num, operadora, paisDe, pagar, porNum, porTxt, receber, txt, cabeConstruir } from './frentes.ts';
-import { definirNumero, somar } from './livro.ts';
+import { avancoDa, contar, decisao, escala, faltaCaixa, livreDe, num, operadora, paisDe, pagar, porNum, porTxt, receber, txt, cabeConstruir } from './frentes.ts';
+import { somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -178,13 +179,6 @@ export function avancarNa(e: EstadoVida, c: Conteudo, reg: Mudanca[], d: DefNaca
   return conta;
 }
 
-/** O valor da rede fica na empresa que a toca: o que a venda de todas as operações traria hoje (vendaDa). */
-export function atualizarRede(e: EstadoVida, c: Conteudo, reg: Mudanca[], x: Entidade): void {
-  const la = presentes(e, c);
-  definirNumero(e, reg, x.id, 'fr_rede', la.length === 0 ? 0 : Math.max(1, la.reduce((s, d) => s + vendaDa(e, d), 0)));
-  porNum(e, reg, 'rede_dona', la.length === 0 ? 0 : 1);
-}
-
 const milhoes = (v: number): string => (v >= 1 ? `${v.toFixed(v < 10 ? 1 : 0).replace('.', ',').replace(',0', '')} ${v < 2 ? 'milhão' : 'milhões'}` : `${Math.max(1, Math.round(v * 1000))} mil`);
 export const gente = milhoes;
 
@@ -192,7 +186,7 @@ export function fazerNacao(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: strin
   const d = nacao(c, id)!;
   const x = operadora(e)!;
   const conta = avancarNa(e, c, reg, d, x);
-  atualizarRede(e, c, reg, x);
+  atualizarDona(e, c, reg, x);
   const leva = SERVICO[conta.servico].leva;
   const onde = daNacao(d, 'na');
   const completo = (conta.passo + 1) % 2 === 0;
@@ -215,7 +209,7 @@ export function sairDa(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string): 
   porNum(e, reg, `nac_${id}`, 0);
   if (txt(e, `mae_${id}`)) porTxt(e, reg, `mae_${id}`, '');
   if (e.entidades[d.bloco]) somar(e, reg, d.bloco, 'relacao', -2, 'frente');
-  atualizarRede(e, c, reg, x);
+  atualizarDona(e, c, reg, x);
   return { texto: `Você vendeu a operação ${daNacao(d, 'na')} por ${reais(valor)}. Quem dependia dela espera que o comprador também apareça nos dias ruins.`, resumo: `vendeu a operação ${daNacao(d, 'na')}` };
 }
 
@@ -293,7 +287,7 @@ function conselhosExpandem(e: EstadoVida, c: Conteudo): void {
     sobra = verba;
   }
   if (feitos.length === 0) return;
-  atualizarRede(e, c, reg, x);
+  atualizarDona(e, c, reg, x);
   const frase = ({ d, quem, conta }: (typeof feitos)[number]): string => {
     const leva = SERVICO[conta.servico].leva;
     const chefe = chefeDa(e, d.regiao);
@@ -334,28 +328,12 @@ function umPaisMuda(e: EstadoVida, c: Conteudo): void {
 }
 
 export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
-  const foi = txt(e, 'rede_foi');
-  if (foi) {
-    const reg: Mudanca[] = [];
-    // A causa é a entrada que levou a empresa.
-    const levou = e.historico.findLast((h) => h.mudancas?.some((m) => m.c === 'pais.ft_rede_foi' && m.t));
-    porTxt(e, reg, 'rede_foi', '');
-    contar(e, 'fim', `A rede de países era da empresa ${foi} e saiu do grupo com ela. Quem é atendido lá fora agora liga para outro dono.`, 'ficou sem a rede lá fora', reg, levou ? [levou.id] : []);
-  }
   const algo = c.frentes.nacoes.some((d) => passoEm(e, d.id) > 0);
   if (!algo && !ALCADAS.some((a) => num(e, `alc_${a}`) > 0)) return;
   umPaisMuda(e, c);
-  // A rede paga à empresa que a montou. O save de antes não dizia qual era: fica com a que recebia.
-  const x = algo && num(e, 'rede_dona') > 0 ? donaDaRede(e) : operadora(e);
-  if (!x) {
-    // Sem a empresa que respondia por elas, as operações ficam com quem está lá: nunca caem no colo de outra do grupo.
-    if (!algo) return;
-    const reg: Mudanca[] = [];
-    for (const d of presentes(e, c)) porNum(e, reg, `nac_${d.id}`, 0);
-    porNum(e, reg, 'rede_dona', 0);
-    contar(e, 'fim', 'Sem a empresa que respondia por elas, as operações lá fora foram assumidas pelos governos e pelos sócios de cada país.', 'perdeu as operações lá fora', reg);
-    return;
-  }
+  // A rede paga à empresa que a montou (dona.ts).
+  const x = operadora(e);
+  if (!x) return;
   const reg: Mudanca[] = [];
   let rendeu = 0;
   const perdas: { d: DefNacao; volta: number }[] = [];
@@ -385,7 +363,7 @@ export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
   }
   const pior = perdas.sort((a, b) => pibDaNacao(e, b.d) - pibDaNacao(e, a.d))[0];
   for (const p of perdas) receber(e, reg, x, p.volta, 'exterior', 'indenizacao');
-  atualizarRede(e, c, reg, x);
+  atualizarDona(e, c, reg, x);
   const atendidas = c.frentes.nacoes.reduce((s, d) => s + genteAtendida(e, d), 0);
   const marco = MARCOS_DE_GENTE.filter((m) => atendidas >= m).at(-1) ?? 0;
   const novoMarco = marco > num(e, 'marco_gente');

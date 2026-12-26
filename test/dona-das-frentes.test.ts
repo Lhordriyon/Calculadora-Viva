@@ -1,4 +1,4 @@
-/** A rede de países é da empresa que a montou (I-251): paga a ela, vai com ela e não sobra para uma mercearia. */
+/** O que as frentes rendem (a rede de países, o espaço, as patentes) é da empresa que o montou (I-251, I-252): paga a ela, vai com ela e não sobra para uma mercearia. */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { empresasDe, refDaEmpresa } from '../src/motor/campos.ts';
@@ -115,7 +115,7 @@ describe('a rede de países tem dona', () => {
     const { e, grande, mercearia } = duas();
     const antigo = structuredClone(e);
     chamada(antigo, grande)!.n['fr_rede'] = 0;
-    antigo.entidades['pais']!.n['fr_rede_dona'] = 0;
+    antigo.entidades['pais']!.n['fr_tem_dona'] = 0;
     umAno(antigo);
     expect(chamada(antigo, mercearia)!.n['fr_rede']).toBeGreaterThan(0);
     expect(passoEm(antigo, PAIS)).toBe(1);
@@ -175,5 +175,65 @@ describe('a rede de países tem dona', () => {
     const hs = umAno(h);
     expect(recebido(hs, chamada(h, grande)!.id)).toBe(1);
     expect(recebido(hs, chamada(h, mercearia)!.id)).toBe(0);
+  });
+});
+
+describe('o espaço e as patentes têm a mesma dona', () => {
+  /** A grande tem também uma estação que rende e patentes; a mercearia continua com mais caixa. */
+  function comTudo(semRede = false) {
+    const x = duas();
+    if (semRede) faz(x.e, { acao: 'sair', id: PAIS });
+    const n = x.e.entidades['pais']!.n;
+    n['fr_royalties'] = 1e9;
+    for (let i = 0; i < 25; i++) n[`fr_pq_espaco_${i}`] = 10;
+    if (semRede) chamada(x.e, x.mercearia)!.n['caixa'] = 0;
+    faz(x.e, { acao: 'espaco', id: 'orbita' });
+    chamada(x.e, x.mercearia)!.n['caixa'] = 5e12;
+    x.e.entidades['mercado']!.n['dinheiro']! -= dinheiroDoMundo(x.e);
+    return x;
+  }
+  const entrou = (hs: EstadoVida['historico'], id: string, r: string) => hs.flatMap((h) => h.mudancas ?? []).filter((m) => m.r === r && m.c === `${id}.caixa` && (m.d ?? 0) > 0).length;
+
+  it.each([false, true])('pagam a quem montou, mesmo com outra mais rica no grupo (sem rede: %s)', (semRede) => {
+    const { e, grande, mercearia } = comTudo(semRede);
+    expect(chamada(e, grande)!.n['fr_espaco']).toBeGreaterThan(0);
+    expect(chamada(e, grande)!.n['fr_patentes']).toBeGreaterThan(0);
+    const hs = umAno(e);
+    for (const r of ['espaco', 'patente']) {
+      expect(entrou(hs, chamada(e, grande)!.id, r), r).toBe(1);
+      expect(entrou(hs, chamada(e, mercearia)!.id, r), r).toBe(0);
+    }
+    inteiro(e);
+  });
+
+  it('vão junto na venda e entram no preço; o que a ciência descobriu fica no país', () => {
+    const { e, grande, mercearia } = comTudo();
+    const x = chamada(e, grande)!;
+    const sem = structuredClone(e);
+    for (const k of ['fr_rede', 'fr_espaco', 'fr_patentes']) chamada(sem, grande)!.n[k] = 0;
+    expect(vendaDaParte(e, x.id).preco).toBeGreaterThan(vendaDaParte(sem, x.id).preco);
+    const h = operar(e, c, { tipo: 'vender', empresa: x.id } as never);
+    expect(h.resultado ?? h.texto).toMatch(/a rede de países, as operações no espaço e as patentes/);
+    const n = e.entidades['pais']!.n;
+    expect([n['fr_esp_orbita'], n['fr_royalties']]).toEqual([0, 0]);
+    expect(n['fr_pq_espaco_0']).toBe(10);
+    const hs = umAno(e);
+    for (const r of ['espaco', 'patente', 'nacao']) expect(entrou(hs, chamada(e, mercearia)!.id, r), r).toBe(0);
+    inteiro(e);
+  });
+
+  it('trocar quem paga passa as três, e o save de antes fica com quem recebia', () => {
+    const { e, grande, mercearia } = comTudo();
+    const antigo = structuredClone(e);
+    for (const k of ['fr_rede', 'fr_espaco', 'fr_patentes']) chamada(antigo, grande)!.n[k] = 0;
+    antigo.entidades['pais']!.n['fr_tem_dona'] = 0;
+    umAno(antigo);
+    expect(chamada(antigo, mercearia)!.n['fr_espaco']).toBeGreaterThan(0);
+    faz(e, { acao: 'operadora', empresa: chamada(e, mercearia)!.id });
+    const de = chamada(e, grande)!.n;
+    expect([de['fr_rede'], de['fr_espaco'], de['fr_patentes']]).toEqual([0, 0, 0]);
+    const hs = umAno(e);
+    for (const r of ['espaco', 'patente', 'nacao']) expect(entrou(hs, chamada(e, mercearia)!.id, r), r).toBe(1);
+    inteiro(e);
   });
 });

@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { Portal } from './Horizontes.tsx';
 import { Sisic } from './Sisic.tsx';
 import { Posicao } from './Participacoes.tsx';
@@ -13,7 +14,7 @@ import { custoDaReforma, custoDeAbrir, NOME_DA_AREA } from '../motor/frente-oper
 import { AREAS_DA_OBRA } from '../motor/constantes.ts';
 import type { AreaDaObra } from '../motor/esquema.ts';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
-import { valorDaRede, donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
+import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
 import { ATIVOS, PADROES, PERFIS, RETIRADAS, type Ativo, type Padrao, type Perfil } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -332,11 +333,14 @@ function CartaoDaEmpresa({
           <dd>
             {percentual(parteEfetiva(vida,emp))} · {formatarDinheiro(parteNaEmpresa(vida, id))}
           </dd>
-          {valorDaRede(emp) > 0 && (
-            <>
-              <dt>Rede de países</dt>
-              <dd>{formatarDinheiro(valorDaRede(emp))}</dd>
-            </>
+          {([['fr_rede', 'Rede de países'], ['fr_espaco', 'No espaço'], ['fr_patentes', 'Patentes']] as const).map(
+            ([k, nome]) =>
+              (n[k] ?? 0) >= 1 && (
+                <Fragment key={k}>
+                  <dt>{nome}</dt>
+                  <dd>{formatarDinheiro(n[k]!)}</dd>
+                </Fragment>
+              ),
           )}
           {idade > 0 && (
             <>
@@ -1035,7 +1039,7 @@ function porQueOPreco(venda: { fase: number; desconto: number; rede?: number }, 
   const rede = venda.rede ?? 0;
   if (rede < 1 && Math.abs(preco - vale) < 1) return '';
   const razoes = [
-    rede >= 1 ? `a rede de países vai junto e vale mais ${formatarDinheiro(rede)}` : '',
+    rede >= 1 ? `o que ela tem lá fora, no espaço e em patentes vai junto e vale mais ${formatarDinheiro(rede)}` : '',
     venda.fase < 0.999 ? 'o país está mal' : venda.fase > 1.001 ? 'o país está aquecido' : '',
     venda.desconto >= 0.01 ? `quem compra desconta ${Math.round(venda.desconto * 100)}% porque ela depende de você` : '',
   ].filter(Boolean);

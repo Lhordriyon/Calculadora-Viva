@@ -713,15 +713,16 @@ export function todasAsEmpresas(e: EstadoVida): Entidade[] {
   return saida;
 }
 
-/** Quanto vale a rede de países que esta empresa montou (nacoes.ts › atualizarRede): mora nela, e vai aonde ela for. */
-export const valorDaRede = (emp: Entidade): number => Math.max(0, emp.n['fr_rede'] ?? 0);
+/** O que esta empresa montou nas frentes (dona.ts): a rede de países, o espaço e as patentes. O valor mora nela, e vai aonde ela for. */
+export const VALORES_DAS_FRENTES = ['fr_rede', 'fr_espaco', 'fr_patentes'] as const;
+export const valorDasFrentes = (emp: Entidade): number => VALORES_DAS_FRENTES.reduce((s, k) => s + Math.max(0, emp.n[k] ?? 0), 0);
 
-/** O que a empresa tem além do negócio dela: a rede lá fora e as participações em outras (a holding), de baixo para cima e pela parte de cada uma. */
+/** O que a empresa tem além do negócio dela: o que montou nas frentes e as participações em outras (a holding), de baixo para cima e pela parte de cada uma. */
 export function valorDasParticipacoes(e: EstadoVida, emp: Entidade, visitadas: ReadonlySet<string> = new Set()): number {
   if (visitadas.has(emp.id)) return 0;
   const vistas = new Set(visitadas).add(emp.id);
   const ref = refDaEmpresa(emp);
-  let total = valorDaRede(emp);
+  let total = valorDasFrentes(emp);
   for (const x of todasAsEmpresas(e)) {
     let parte = 0;
     if (donaDe(x) === ref) parte += x.n['participacao'] ?? 1;

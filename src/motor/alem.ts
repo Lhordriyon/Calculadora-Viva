@@ -5,6 +5,7 @@
  */
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
+import { atualizarDona } from './dona.ts';
 import { linhasProntas } from './ciencia.ts';
 import type { AreaDaCiencia, AreaDaObra, DefEspaco } from './esquema.ts';
 import { contar, decisao, escala, faltaCaixa, num, operadora, pagar, pibDaqui, porNum, porTxt, receber, txt, cabe } from './frentes.ts';
@@ -51,6 +52,7 @@ export function fazerEspaco(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: stri
   pagar(e, reg, x, custo, 'mercado', 'espaco');
   porNum(e, reg, `esp_${id}`, n + 1);
   porNum(e, reg, 'cie_espaco', num(e, 'cie_espaco') + 3);
+  atualizarDona(e, c, reg, x);
   const gente = moradoresDe(e, id);
   return n === 0
     ? { texto: `${d.nome}: pronto. ${d.frase} Custou ${reais(custo)}, e o nome da ${x.nome} está pintado do lado de fora.`, resumo: `abriu ${d.curto} no espaço` }
@@ -78,6 +80,7 @@ export function anoDoEspaco(e: EstadoVida, c: Conteudo): void {
   const greve = txt(e, 'marte') === 'presa' && aleatorio(e.rng) < 0.25;
   const total = la.reduce((s, d) => s + (greve && d.id === 'marte' ? 0 : rendaDoEspaco(e, c, d)), 0);
   receber(e, reg, x, total, 'mercado', 'espaco');
+  atualizarDona(e, c, reg, x);
   if (greve) {
     contar(e, 'marte', 'A colônia de Marte parou por um ano. Ninguém de lá explicou nada: ligaram a música alto e desligaram o rádio.', 'Marte parou contra a sua recusa', reg, decisao(e, 'frente:marte'));
     return;

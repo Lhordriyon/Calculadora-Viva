@@ -15,19 +15,19 @@
 
 ---
 
-## 🆕 A rede tem dona · 26/12/2026
+## 🆕 Cada renda na empresa certa · 26/12/2026
 
-A sua rede de países pagava à empresa errada: quem vendia a empresa que montou tudo via o dinheiro cair no caixa de outra do grupo, até no de uma mercearia.
+A rede de países, o espaço e as patentes pagavam à empresa errada: quem vendia a empresa que montou tudo via o dinheiro cair no caixa de outra do grupo, até no de uma mercearia.
 
-- **A rede é da empresa que a montou.** Só ela paga e recebe.
-- **Vendeu a empresa, vendeu a rede.** O valor dela entra no preço, e o botão de vender mostra quanto.
-- **Fusão e herança levam a rede junto.** Se a empresa fecha, a rede acaba, e a história diz por quê.
-- **Trocar de empresa é decisão sua.** Em Expansão › Trocar quem paga. Se alguma das duas tem sócios, a que recebe compra a rede.
-- **Partida antiga:** a rede fica com a empresa que já recebia.
+- **A renda é da empresa que montou.** Vale para os países, para o espaço e para as patentes. Só ela recebe.
+- **Vendeu a empresa, foi tudo junto.** O valor entra no preço, e o botão de vender mostra quanto. O que a ciência descobriu continua mudando o país.
+- **Fusão e herança levam junto.** Se a empresa fecha, a renda acaba, e a história diz por quê.
+- **Trocar de empresa é decisão sua,** em Expansão › Trocar quem paga. Se alguma das duas tem sócios, a que recebe compra pelo valor.
+- **Partida antiga:** fica tudo com a empresa que já recebia.
 
 **Para testar:** abra um país em Expansão › Mundo e olhe a empresa em Dinheiro › Empresas: a rede aparece com o valor dela.
 
-**O que ainda não veio:** a renda do espaço e das patentes tem o mesmo defeito e é a próxima correção. O valor da rede ainda não entra no seu patrimônio, só no preço de venda.
+**O que ainda não veio:** esse valor aparece na empresa e no preço de venda, mas ainda não soma no seu patrimônio.
 
 ## O que fica · 26/12/2026
 

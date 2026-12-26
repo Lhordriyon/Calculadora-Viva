@@ -14,10 +14,10 @@
  * As regras de cada uma estão em `motivoParaNaoOperarGrupo`; o que muda o estado, em `operarGrupo`.
  */
 import { sisicAtivo } from './mandato-sisic.ts';
-import { valorDaRede, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
+import { valorDasFrentes, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { aEmpresa, fundar, liquidoDe, lugarLivre, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
-import { porTxt, redeSaiu } from './frentes.ts';
+import { frentesSairam, jaContou, oQueTemNasFrentes } from './frentes.ts';
 import { definirNumero, ganhar, perder, somar } from './livro.ts';
 import { holdingDaDupla, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA } from './valor.ts';
 import { ceoDe } from './governanca.ts';
@@ -75,7 +75,7 @@ export function controladoraEmpresa(e: EstadoVida, emp: Entidade): Entidade | un
 /** O preço de uma fração da parte da controladora, pelo valor da empresa e pela fase do país (o mesmo da venda de quem joga). */
 export function precoDaParticipacao(e: EstadoVida, emp: Entidade, fracao: number): number {
   const parte = emp.n['participacao'] ?? 1;
-  return (Math.max(0, emp.n['valor'] ?? 0) + valorDaRede(emp)) * parte * Math.max(0, Math.min(1, fracao)) * precoDeVenda(momentoDoPais(e).empresa);
+  return (Math.max(0, emp.n['valor'] ?? 0) + valorDasFrentes(emp)) * parte * Math.max(0, Math.min(1, fracao)) * precoDeVenda(momentoDoPais(e).empresa);
 }
 
 export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo): string | null {
@@ -288,17 +288,17 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
       if (parte - vendida < 0.005) {
         // A empresa continua existindo, fora do grupo: com o nome, o caixa, a clientela e a história (missão Capitalismo vivo).
         // O que ela controlava fica no grupo: o preço foi o do negócio dela sozinha.
-        // A rede de países vai com ela, já no preço.
-        const comRede = valorDaRede(emp) > 0;
-        redeSaiu(e, reg, emp);
-        if (comRede) porTxt(e, reg, 'rede_foi', '');
+        // O que ela montou nas frentes vai com ela, já no preço.
+        const junto = oQueTemNasFrentes(emp);
+        frentesSairam(e, reg, emp);
+        if (junto) jaContou(e, reg);
         liberarParticipadas(e, reg, emp);
         definirNumero(e, reg, emp.id, 'participacao', 1 - (emp.n['participacao_socia'] ?? 0));
         mudarDona(e, reg, emp, 'mercado', 1 - (emp.n['participacao_socia'] ?? 0));
         const nome = emp.nome;
         moverEmpresa(e, reg, emp.id, idForaDoGrupo(emp));
         return {
-          texto: `${aEmpresa(mae, 'A')} vendeu a parte inteira ${aEmpresa({ nome, genero: emp.genero }, 'da')} por ${formatarDinheiro(preco)}. A empresa segue a vida dela, com dono novo, fora do grupo.${comRede ? ' A rede de países foi junto.' : ''}`,
+          texto: `${aEmpresa(mae, 'A')} vendeu a parte inteira ${aEmpresa({ nome, genero: emp.genero }, 'da')} por ${formatarDinheiro(preco)}. A empresa segue a vida dela, com dono novo, fora do grupo.${junto ? ` Foi junto, e entrou no preço: ${junto}.` : ''}`,
           resumo: `vendeu ${nome} inteira`,
         };
       }

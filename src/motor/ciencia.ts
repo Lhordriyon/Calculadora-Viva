@@ -7,6 +7,7 @@
  * o que as patentes rendem por ano.
  */
 import type { Conteudo } from './conteudo.ts';
+import { atualizarDona } from './dona.ts';
 import { AREAS_DA_CIENCIA } from './constantes.ts';
 import type { AreaDaCiencia, DefArea } from './esquema.ts';
 import { avancoDa, contar, decisao, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe, cabe, pibDaqui } from './frentes.ts';
@@ -82,6 +83,7 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   if (royalties >= 1) {
     receber(e, reg, x, royalties, 'mercado', 'patente');
     porNum(e, reg, 'royalties', Math.round(royalties * 0.9));
+    atualizarDona(e, c, reg, x);
   }
   let verba = verbaDoAno(e);
   if (num(e, 'ciencia_extra') > 0) porNum(e, reg, 'ciencia_extra', 0);
@@ -127,7 +129,10 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   if (gasto <= 0) return soPatentes();
   pagar(e, reg, x, gasto, 'mercado', 'pesquisa');
   for (const [a, v] of peso) porNum(e, reg, `cie_${a}`, Math.round((num(e, `cie_${a}`) + v) * 100) / 100);
-  if (novas >= 1) porNum(e, reg, 'royalties', Math.round(cabe(e, num(e, 'royalties') + novas, 0.015)));
+  if (novas >= 1) {
+    porNum(e, reg, 'royalties', Math.round(cabe(e, num(e, 'royalties') + novas, 0.015)));
+    atualizarDona(e, c, reg, x);
+  }
   const causas = decisao(e, 'frente:ciencia');
   if (chegaram.length === 0) {
     contar(e, 'pesquisa', `Os laboratórios deram ${deramCerto} ${deramCerto === 1 ? 'passo' : 'passos'} com ${reais(gasto)}${falharam > 0 ? `, e ${falharam === 1 ? 'um teste não deu' : `${falharam} testes não deram`} certo` : ''}.`, 'pagou um ano de pesquisa', reg, causas, true);

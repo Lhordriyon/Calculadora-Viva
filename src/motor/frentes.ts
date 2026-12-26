@@ -7,7 +7,7 @@
  * O que é do mundo mora no país (`pais.fr_…` para número, `pais.ft_…` para texto) e passa a quem herda, como a sanção
  * e a dívida. O que é da pessoa mora nela.
  */
-import { empresasDe, refDaEmpresa, reservaOperacional, valorDaRede } from './campos.ts';
+import { empresasDe, refDaEmpresa, reservaOperacional, valorDasFrentes, VALORES_DAS_FRENTES } from './campos.ts';
 import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
 import { PAIS_EM_2026 } from './regras.ts';
@@ -59,28 +59,54 @@ export function impostoDoParado(e: EstadoVida): void {
 /** O que uma empresa pode gastar sem mexer na reserva dela. */
 export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x));
 
-/** A dona da rede de países: a empresa que a montou, enquanto for do grupo (I-251). */
-export const donaDaRede = (e: EstadoVida): Entidade | undefined => empresasDe(e).find((x) => valorDaRede(x) > 0);
+/** A dona do que as frentes montaram (a rede de países, o espaço, as patentes), enquanto for do grupo (I-251, I-252). */
+export const donaDasFrentes = (e: EstadoVida): Entidade | undefined => empresasDe(e).find((x) => valorDasFrentes(x) > 0);
 
-/**
- * A rede saiu do grupo com a empresa que a tocava: os países, as alçadas e quem comandava vão junto. O nome da empresa
- * fica guardado para o ano contar (nacoes.ts), quando a operação que a levou não contou na hora.
- */
-export function redeSaiu(e: EstadoVida, reg: Mudanca[], x: Entidade): void {
-  if (valorDaRede(x) <= 0) return;
-  const pais = paisDe(e);
-  definirNumero(e, reg, x.id, 'fr_rede', 0);
-  for (const k of Object.keys(pais.n)) if (/^fr_(nac_|alc_|rede_dona$)/.test(k)) definirNumero(e, reg, 'pais', k, 0);
-  for (const k of Object.keys(pais.t)) if (/^ft_(mae|chefe|nome)_/.test(k) && pais.t[k]) definirTexto(e, reg, 'pais', k, '');
-  porTxt(e, reg, 'rede_foi', x.nome);
+/** "a rede de países, as operações no espaço e as patentes": o que esta empresa tem nas frentes. */
+export function oQueTemNasFrentes(x: Entidade): string {
+  const lista = VALORES_DAS_FRENTES.filter((k) => (x.n[k] ?? 0) > 0).map((k) => ({ fr_rede: 'a rede de países', fr_espaco: 'as operações no espaço', fr_patentes: 'as patentes' })[k]);
+  return lista.length > 1 ? `${lista.slice(0, -1).join(', ')} e ${lista.at(-1)}` : (lista[0] ?? '');
 }
 
 /**
- * A empresa que paga e recebe pelas frentes: a dona da rede de países; sem rede, a que quem joga escolheu ou, sem
+ * O que as frentes montaram saiu do grupo com a empresa: os países, os lugares do espaço, as patentes e as ordens que ela
+ * cumpria (as alçadas, a verba da pesquisa) vão junto. O que a ciência já descobriu fica no país. O nome dela fica
+ * guardado para o ano contar (dona.ts), quando a operação que a levou não contou na hora.
+ */
+export function frentesSairam(e: EstadoVida, reg: Mudanca[], x?: Entidade): void {
+  if (x) {
+    if (valorDasFrentes(x) <= 0) return;
+    porTxt(e, reg, 'foi', x.nome);
+    porTxt(e, reg, 'foi_o', oQueTemNasFrentes(x));
+    for (const k of VALORES_DAS_FRENTES) definirNumero(e, reg, x.id, k, 0);
+  }
+  const pais = paisDe(e);
+  for (const k of Object.keys(pais.n)) if (/^fr_(nac_|alc_|esp_|(tem_dona|royalties|ciencia_verba|marte_pediu)$)/.test(k)) definirNumero(e, reg, 'pais', k, 0);
+  for (const k of Object.keys(pais.t)) if (/^ft_((mae|chefe|nome)_|marte$)/.test(k) && pais.t[k]) definirTexto(e, reg, 'pais', k, '');
+}
+
+/** A venda já disse o que foi junto: o ano não repete. */
+export function jaContou(e: EstadoVida, reg: Mudanca[]): void {
+  porTxt(e, reg, 'foi', '');
+  porTxt(e, reg, 'foi_o', '');
+}
+
+/** Tudo o que uma empresa montou nas frentes passa a ser de outra (a fusão, a troca de quem paga). */
+export function passarFrentes(e: EstadoVida, reg: Mudanca[], de: Entidade, para: Entidade, r?: string): void {
+  for (const k of VALORES_DAS_FRENTES) {
+    const v = de.n[k] ?? 0;
+    if (v <= 0) continue;
+    somar(e, reg, para.id, k, v, r);
+    definirNumero(e, reg, de.id, k, 0, r);
+  }
+}
+
+/**
+ * A empresa que paga e recebe pelas frentes: a dona do que elas montaram; sem nada montado, a que quem joga escolheu ou, sem
  * escolha (ou se ela saiu do grupo), a do Brasil com mais dinheiro livre.
  */
 export function operadora(e: EstadoVida): Entidade | undefined {
-  const dona = donaDaRede(e);
+  const dona = donaDasFrentes(e);
   if (dona) return dona;
   const minhas = empresasDe(e).filter((x) => !x.t['pais']);
   const escolhida = txt(e, 'operadora');

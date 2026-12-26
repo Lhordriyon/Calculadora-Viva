@@ -4,13 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
-## A rede tem dona · 26/12/2026
+## Cada renda na empresa certa · 26/12/2026
 
-- **A causa:** `frentes.ts › operadora` escolhia a empresa de mais caixa livre sempre que a escolhida saía do grupo, e a rede de países pagava a ela.
-- **A rede é da empresa que a montou:** o valor mora em `empresa.fr_rede` (`nacoes.ts › atualizarRede`) e vai com ela na venda, na fusão e na herança. Fechou ou foi vendida: os países, as alçadas e os comandos saem do grupo, com a causa no livro (`frentes.ts › redeSaiu`).
-- **No preço:** venda inteira ou em parte, estreia na bolsa, recompra, rodada, fusão, sobra do fechamento.
-- **Trocar a empresa que paga** passa a rede; com sócios em alguma das duas, a que recebe paga o valor do caixa livre.
-- **Save antigo:** a rede fica com a empresa que já recebia. Invariante novo: uma dona só, do grupo.
+- **A causa:** `frentes.ts › operadora` escolhia a empresa de mais caixa livre sempre que a escolhida saía do grupo, e a rede de países, o espaço e as patentes pagavam a ela.
+- **Uma dona só** (`dona.ts`): o valor de cada coisa mora na empresa que montou (`empresa.fr_rede`, `fr_espaco`, `fr_patentes`) e vai com ela na venda, na fusão e na herança. Fechou ou foi vendida: os países, o espaço, as patentes, as alçadas e a verba da pesquisa saem do grupo, com a causa no livro. O que a ciência descobriu fica no país.
+- **Quanto vale:** a rede, o que a venda das operações traria; o espaço, 7 anos de renda; as patentes, 4. Entra na venda inteira ou em parte, na estreia na bolsa, na recompra, na rodada, na fusão e na sobra do fechamento.
+- **Trocar a empresa que paga** passa tudo; com sócios em alguma das duas, a que recebe paga o valor do caixa livre.
+- **Save antigo:** fica com a empresa que já recebia. Invariante novo: uma dona só, do grupo.
 
 ## O que fica · 26/12/2026
 

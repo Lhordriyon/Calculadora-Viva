@@ -12,9 +12,9 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Teste antes, escale depois (26/12): a partida do dono na geração 12, o relatório que virou uma linha e a jogada do teste no bairro
 - [x] O mundo inteiro (26/12): as frentes (194 países, 300 linhas de pesquisa, espaço, feitos, licitações, ministérios, nichos, planos das pessoas), as telas em abas e os limites da economia (I-214 a I-229)
 - [x] O que fica (26/12): quatro histórias do bairro (I-230) e quatro defeitos de causa (I-231)
-- [x] A rede de países tem dono (26/12, I-251)
+- [x] A rede de países, o espaço e as patentes têm dona (26/12, I-251 e I-252)
 - [ ] O dono joga 3 vidas da versão nova e conta o que viu de inédito na 3ª
-- [ ] A próxima fatia, uma de cada vez: o espaço e as patentes com dono (I-252); envelhecer com escolha (I-232), os cinco pilotos (I-233), herdeiros e objetos (I-234); depois, as nove descobertas em cena (I-245)
+- [ ] A próxima fatia, uma de cada vez: envelhecer com escolha (I-232), os cinco pilotos (I-233), herdeiros e objetos (I-234); depois, as nove descobertas em cena (I-245)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

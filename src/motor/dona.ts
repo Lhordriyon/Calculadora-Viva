@@ -1,0 +1,55 @@
+/**
+ * De quem é o que as frentes rendem (I-251, I-252): a rede de países, o que há no espaço e as patentes são da empresa que
+ * os montou. O valor de cada um mora nela (`empresa.fr_rede`, `fr_espaco`, `fr_patentes`), entra no preço e vai com ela
+ * na venda, na fusão e na herança. As três têm a mesma dona, a que paga e recebe (frentes.ts › operadora).
+ */
+import { rendaDoEspaco } from './alem.ts';
+import { VALORES_DAS_FRENTES } from './campos.ts';
+import type { Conteudo } from './conteudo.ts';
+import { contar, donaDasFrentes, frentesSairam, num, operadora, porNum, porTxt, txt } from './frentes.ts';
+import { definirNumero } from './livro.ts';
+import { passoEm, vendaDa } from './nacoes.ts';
+import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
+
+/** Quantos anos de renda quem compra paga: o espaço, como a rede (7); a patente vence um pouco todo ano, e vale menos. */
+const ANOS_DE_RENDA = { espaco: 7, patentes: 4 } as const;
+
+/** Quanto vale cada coisa hoje. Existe e não rende (o telescópio): vale R$ 1, só para ter dona. */
+function valores(e: EstadoVida, c: Conteudo): Record<(typeof VALORES_DAS_FRENTES)[number], number> {
+  const la = c.frentes.nacoes.filter((d) => passoEm(e, d.id) > 0);
+  const fora = c.frentes.espaco.filter((d) => num(e, `esp_${d.id}`) > 0);
+  const royalties = num(e, 'royalties');
+  return {
+    fr_rede: la.length === 0 ? 0 : Math.max(1, la.reduce((s, d) => s + vendaDa(e, d), 0)),
+    fr_espaco: fora.length === 0 ? 0 : Math.max(1, Math.round(fora.reduce((s, d) => s + rendaDoEspaco(e, c, d), 0) * ANOS_DE_RENDA.espaco)),
+    fr_patentes: royalties < 1 ? 0 : Math.round(royalties * ANOS_DE_RENDA.patentes),
+  };
+}
+
+/** Depois de qualquer mudança no que as frentes têm: o valor fica na empresa que as toca. */
+export function atualizarDona(e: EstadoVida, c: Conteudo, reg: Mudanca[], x: Entidade): void {
+  const v = valores(e, c);
+  for (const k of VALORES_DAS_FRENTES) definirNumero(e, reg, x.id, k, v[k]);
+  porNum(e, reg, 'tem_dona', VALORES_DAS_FRENTES.some((k) => v[k] > 0) ? 1 : 0);
+}
+
+/** No começo do ano das frentes: conta o que saiu com a empresa, e nunca deixa a renda cair no colo de outra do grupo. */
+export function conferirDona(e: EstadoVida): void {
+  const foi = txt(e, 'foi');
+  if (foi) {
+    const reg: Mudanca[] = [];
+    const o = txt(e, 'foi_o');
+    // A causa é a entrada que levou a empresa.
+    const levou = e.historico.findLast((h) => h.mudancas?.some((m) => m.c === 'pais.ft_foi' && m.t));
+    porTxt(e, reg, 'foi', '');
+    porTxt(e, reg, 'foi_o', '');
+    contar(e, 'fim', `${foi} saiu do grupo e levou o que era dela: ${o}. O que rendia agora rende para outro dono.`, `ficou sem ${o}`, reg, levou ? [levou.id] : []);
+  }
+  // Sem a empresa (quem herdou sem ela), não há a quem pagar. O save de antes, sem a marca, fica com a que já recebia.
+  const algo = Object.entries(e.entidades['pais']?.n ?? {}).some(([k, v]) => v > 0 && /^fr_(nac_|esp_|royalties$)/.test(k));
+  if (algo && !(num(e, 'tem_dona') > 0 ? donaDasFrentes(e) : operadora(e))) {
+    const reg: Mudanca[] = [];
+    frentesSairam(e, reg);
+    contar(e, 'fim', 'Sem a empresa que respondia por elas, as operações lá fora, as do espaço e as patentes ficaram com quem já tocava cada uma.', 'perdeu o que a empresa tinha lá fora', reg);
+  }
+}

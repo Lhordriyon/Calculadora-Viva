@@ -8,7 +8,7 @@ import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEs
 import { empresasDe } from '../motor/campos.ts';
 import { custoDoPasso, geracaoDa, linhaEscolhida, linhasProntas, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
-import { avancoDa, livreDe, num, operadora, txt } from '../motor/frentes.ts';
+import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, chefeDa, contaDa, daNacao, FE, gente, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
 import type { Proximo } from '../motor/proximos.ts';
 import { capitalizar, formatarDinheiro as reais } from '../motor/texto.ts';
@@ -72,7 +72,7 @@ function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
         {minhas.length > 1 && (
           <details>
             <summary>Trocar quem paga</summary>
-            {m.paises > 0 && <p class="nota ensina">A rede de países é desta empresa: se ela for vendida, a rede vai junto. Trocar passa a rede para a outra.</p>}
+            {donaDasFrentes(vida) && <p class="nota ensina">É de {x.nome}: {oQueTemNasFrentes(x)}. Se ela for vendida, vai tudo junto. Trocar passa tudo para a outra.</p>}
             <Escolha {...p} titulo="Empresa que paga e recebe" atual={x.id} opcoes={minhas.map((y) => ({ valor: y.id, nome: `${y.nome} (${reais(livreDe(vida, y))})` }))} op={(empresa) => ({ acao: 'operadora', empresa })} />
           </details>
         )}
