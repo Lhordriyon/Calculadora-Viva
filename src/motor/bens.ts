@@ -281,6 +281,8 @@ export function regraDosBens(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   acabarOsVelhos(e, c, sorteio);
 }
 
+const emLista = (l: string[]): string => (l.length < 2 ? (l[0] ?? '') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
+
 /** Carro e cavalo não duram para sempre: depois de certa idade, cada ano pode ser o último, e o que sobra não vale venda. */
 function acabarOsVelhos(e: EstadoVida, c: Conteudo, sorteio: ReturnType<typeof raiz>): void {
   const acabou: { b: Entidade; def: DefBem }[] = [];
@@ -297,9 +299,9 @@ function acabarOsVelhos(e: EstadoVida, c: Conteudo, sorteio: ReturnType<typeof r
   const carros = acabou.filter((x) => x.def.id !== 'cavalo');
   const frases = [
     cavalos.length > 0 ? (cavalos.length === 1 ? 'O cavalo de raça morreu de velho, no pasto que era só dele.' : `${cavalos.length} cavalos de raça morreram de velhos.`) : '',
-    carros.length > 0 ? `${carros.map((x) => comDefinido(x.def)).join(', ').replace(/^./, (l) => l.toUpperCase())} ${carros.length === 1 ? 'não pega mais: foi para o ferro-velho.' : 'não pegam mais: foram para o ferro-velho.'}` : '',
+    carros.length > 0 ? `${emLista(carros.map((x) => comDefinido(x.def))).replace(/^./, (l) => l.toUpperCase())} ${carros.length === 1 ? 'não pega mais: foi para o ferro-velho.' : 'não pegam mais: foram para o ferro-velho.'}` : '',
   ].filter(Boolean);
-  const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'bem:fim', texto: frases.join(' '), resumo: `perdeu ${acabou.map((x) => comDefinido(x.def)).join(', ')} pela idade` });
+  const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'bem:fim', texto: frases.join(' '), resumo: `perdeu ${emLista(acabou.map((x) => comDefinido(x.def)))} pela idade` });
   for (const { b, def } of acabou) {
     somar(e, r, b.id, 'valor', -(b.n['valor'] ?? 0), 'bens');
     delete e.entidades[b.id];

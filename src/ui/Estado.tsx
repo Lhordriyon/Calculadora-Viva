@@ -18,7 +18,7 @@ export function Ministerios(p: PropsDaFrente) {
   const [aberto, setAberto] = useState<string | null>(null);
   return (
     <>
-      <p class="nota">
+      <p class="nota ensina">
         {governa
           ? 'Você nomeia quem cuida de cada área. O técnico entrega mais, o político dá votos, o de confiança obedece. Uma autarquia autônoma continua boa depois que você sai.'
           : 'Quem governa nomeia os ministros. As autarquias autônomas não trocam de mãos com a eleição.'}
@@ -82,7 +82,7 @@ export function Licitacoes(p: PropsDaFrente) {
   const contratos = conteudo.frentes.obras.filter((o) => emContrato(vida, o.id));
   return (
     <>
-      <p class="nota">
+      <p class="nota ensina">
         O governo paga empresas para fazer o que falta ao país. Quem ganha recebe por {ANOS_DE_CONTRATO} anos, e a concorrência perde espaço enquanto o contrato durar. A obra entregue melhora o país.
       </p>
       {contratos.length > 0 && (
@@ -109,7 +109,8 @@ export function Licitacoes(p: PropsDaFrente) {
       {editais.map((x) => (
         <div class="bem-meu" key={x.obra.id}>
           <p>
-            <b>{x.obra.nome}</b> · {reais(x.valor)} por ano
+            <b>{x.obra.nome}</b>
+            {x.empresa && <> · {reais(x.valor)} por ano</>}
           </p>
           <p class="nota">
             Para acabar com {x.obra.falta}.{x.empresa ? ` ${x.empresa.nome} disputa, com ${Math.round(chanceDoLance(vida, conteudo, x.empresa, preco) * 100)}% de chance. Garantia de ${reais(x.garantia)}, posta por ${fiadora(vida, x.empresa, x.garantia)?.nome ?? x.empresa.nome}; quem perde deixa um quinto dela em papelada.` : ''}

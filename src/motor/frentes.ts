@@ -42,7 +42,7 @@ const gastoNoAno = (e: EstadoVida): number => (num(e, 'gasto_ano') === e.ano ? n
 export const cabeConstruir = (e: EstadoVida): number => Math.max(0, pibDaqui(e) * OBRA_POR_ANO - gastoNoAno(e));
 
 /** Dinheiro parado paga imposto: o que passa desta parte do PIB no caixa de uma empresa, e quanto disso sai por ano. */
-const PARADO = { acima: 0.4, taxa: 0.25 } as const;
+const PARADO = { acima: 0.35, taxa: 0.3 } as const;
 export function impostoDoParado(e: EstadoVida): void {
   const livre = pibDaqui(e) * PARADO.acima;
   for (const x of empresasDe(e)) {
@@ -52,7 +52,7 @@ export function impostoDoParado(e: EstadoVida): void {
     pagar(e, reg, x, passa * PARADO.taxa, 'tesouro', 'parado');
     const novo = e.ano - num(e, 'parado') > 10;
     porNum(e, reg, 'parado', e.ano);
-    contar(e, 'parado', `${x.nome} guarda no caixa mais de 40% de tudo o que o Brasil produz num ano. O Congresso criou o imposto do dinheiro parado: quem usa não paga.`, 'pagou o imposto do dinheiro parado', reg, [], !novo);
+    contar(e, 'parado', `${x.nome} guarda no caixa mais de um terço de tudo o que o Brasil produz num ano. O Congresso criou o imposto do dinheiro parado: quem usa não paga.`, 'pagou o imposto do dinheiro parado', reg, [], !novo);
   }
 }
 

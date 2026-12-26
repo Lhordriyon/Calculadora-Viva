@@ -4,6 +4,7 @@ import { escreverSave, importarSave, type Save } from '../jogo/salvar.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { exportarSave } from './exportar.ts';
 import { anos, LINK_APK, NO_APP } from './formato.ts';
+import { explica, ligarExplicacoes } from './explicar.ts';
 import { ligarVibracao, podeVibrar, vibracaoLigada, vibrar } from './vibrar.ts';
 import { EfeitoBorboleta } from './EfeitoBorboleta.tsx';
 import { JeitoDeJogar } from './Observacao.tsx';
@@ -31,6 +32,7 @@ export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar }:
   const [colando, setColando] = useState(false);
   const [trazido, setTrazido] = useState<Save | null>(null);
   const [vibra, setVibra] = useState(vibracaoLigada);
+  const [aula, setAula] = useState(() => explica(save.vidas));
   const arquivo = useRef<HTMLInputElement>(null);
   const colado = useRef<HTMLTextAreaElement>(null);
   const resposta = useRef<HTMLDivElement>(null);
@@ -71,9 +73,23 @@ export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar }:
             </a>
           )}
         </div>
+        <h3 class="menu-save">O aparelho</h3>
+        <div class="acoes">
+          <button
+            class="botao secundario"
+            type="button"
+            role="switch"
+            aria-checked={aula}
+            onClick={() => {
+              ligarExplicacoes(!aula);
+              setAula(!aula);
+            }}
+          >
+            Explicações nas telas: {aula ? 'ligadas' : 'recolhidas'}
+          </button>
+        </div>
         {podeVibrar() && (
           <>
-            <h3 class="menu-save">O aparelho</h3>
             <div class="acoes">
               <button
                 class="botao secundario"

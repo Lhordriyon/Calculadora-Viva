@@ -7,7 +7,7 @@ import { donaDe, empresaDoRegistro, empresasDe, refDaEmpresa } from './campos.ts
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { AreaDaObra, DefObra } from './esquema.ts';
-import { contar, decisao, livreDe, num, orgao, paisDe, pagar, pibDaqui, porNum, porTxt, receber, txt } from './frentes.ts';
+import { contar, decisao, livreDe, num, orgao, paisDe, pagar, pibDaqui, porNum, porTxt, receber, txt, umDe } from './frentes.ts';
 import { influenciaPolitica } from './influencia.ts';
 import { somar } from './livro.ts';
 import { jogadorGoverna, motivoParaNaoGovernar } from './pais.ts';
@@ -58,9 +58,9 @@ export function nomear(e: EstadoVida, reg: Mudanca[], id: string, perfil: Perfil
   if (perfil === 'politico') somar(e, reg, 'eu', 'popularidade', 2);
   if (perfil === 'aliado') somar(e, reg, 'eu', 'influencia', 2);
   const texto = {
-    tecnico: `O ministério (${m.nome}) ficou com quem entende do assunto. A imprensa procurou uma foto e não achou.`,
-    politico: `O ministério (${m.nome}) foi para o partido que faltava na conta. A votação de quinta passou.`,
-    aliado: `O ministério (${m.nome}) ficou com gente sua. Os servidores antigos trocaram um olhar.`,
+    tecnico: `O ministério (${m.nome}) ficou com quem entende do assunto. ${daVez(e, m.id, ['A imprensa procurou uma foto e não achou.', 'Chegou de ônibus no primeiro dia.', 'Pediu os números antes de pedir o gabinete.', 'O discurso de posse teve onze palavras e uma tabela.'])}`,
+    politico: `O ministério (${m.nome}) foi para o partido que faltava na conta. ${daVez(e, m.id, ['A votação de quinta passou.', 'O partido mandou flores.', 'A sala ganhou três assessores antes de ganhar uma mesa.'])}`,
+    aliado: `O ministério (${m.nome}) ficou com gente sua. ${daVez(e, m.id, ['Os servidores antigos trocaram um olhar.', 'Você não precisou explicar duas vezes.', 'O telefone de lá atende no primeiro toque.'])}`,
   }[perfil];
   return { texto, resumo: `nomeou um ministro ${{ tecnico: 'técnico', politico: 'político', aliado: 'de confiança' }[perfil]} (${m.nome})` };
 }
@@ -166,6 +166,8 @@ export function fiadora(e: EstadoVida, x: Entidade, garantia: number): Entidade 
   const dona = empresaDoRegistro(e, donaDe(x));
   return dona && dona.vivo !== false && (x.n['participacao'] ?? 1) > 0.5 && livreDe(e, dona) >= garantia ? dona : null;
 }
+/** Uma frase da lista, que muda com o ano e com o assunto, sem gastar sorteio. */
+const daVez = (e: EstadoVida, assunto: string, frases: readonly string[]): string => umDe(e, frases, [...assunto].reduce((s, l) => s * 31 + l.charCodeAt(0), 7) % 9973);
 export function motivoDoLance(e: EstadoVida, c: Conteudo, id: string): string | null {
   const ed = editaisDoAno(e, c).find((x) => x.obra.id === id);
   if (!ed) return 'este edital já fechou';
@@ -236,7 +238,7 @@ function anoDosContratos(e: EstadoVida, c: Conteudo): void {
     if (v > 0) porNum(e, reg, `obra_${a}`, v < 0.005 ? 0 : Math.round(v * 970) / 1000);
   }
   if (reg.length === 0) return;
-  if (atrasos.length > 0) contar(e, 'atraso', `A obra atrasou (${atrasos[0]}). O custo subiu, a empresa pagou a diferença, e a placa com a data de entrega ganhou um adesivo.`, `atrasou uma obra pública (${atrasos[0]})`, reg, decisao(e, 'frente:lance'));
+  if (atrasos.length > 0) contar(e, 'atraso', `A obra atrasou (${atrasos[0]}). O custo subiu, e a empresa pagou a diferença. ${daVez(e, atrasos[0]!, ['A placa com a data de entrega ganhou um adesivo.', 'Culparam a chuva. Não choveu.', 'O engenheiro parou de atender no terceiro mês.', 'O prefeito inaugurou a metade que ficou pronta.'])}`, `atrasou uma obra pública (${atrasos[0]})`, reg, decisao(e, 'frente:lance'));
   else if (fins.length > 0) contar(e, 'entrega', `Contrato cumprido (${fins[0]}). A proteção acaba aqui: no próximo edital, a concorrência volta a entrar pela porta da frente.`, `entregou uma obra pública (${fins[0]})`, reg, decisao(e, 'frente:lance'));
   else contar(e, 'contratos', perdidos.length > 0 ? 'O contrato público seguiu com quem ficou com a empresa.' : 'Os contratos com o governo andaram.', 'os contratos com o governo andaram', reg, decisao(e, 'frente:lance'), true);
 }

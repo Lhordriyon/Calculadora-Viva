@@ -31,6 +31,7 @@ import { pedirACopia } from '../jogo/aviso-da-copia.ts';
 import { exportarSave } from './exportar.ts';
 import { GuardarCopia } from './GuardarCopia.tsx';
 import { comecarPartida, observarVidaQueAcabou } from '../jogo/observacao.ts';
+import { aplicarExplicacoes, explica } from './explicar.ts';
 import { vibrar } from './vibrar.ts';
 import { useVoltar } from './voltar.ts';
 
@@ -76,6 +77,8 @@ export function App() {
   const vistas = useRef(save.vida?.historico.length ?? 0);
   const novasDesde = vistas.current;
   const vida = save.vida;
+
+  useEffect(() => aplicarExplicacoes(explica(save.vidas)), [save.vidas]);
 
   useEffect(() => {
     vistas.current = vida?.historico.length ?? 0;

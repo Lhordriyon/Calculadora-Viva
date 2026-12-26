@@ -767,7 +767,7 @@ function Tesouro({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   return (
     <fieldset class="grupo">
       <legend>Tesouro</legend>
-      <p class="nota">
+      <p class="nota ensina">
         Emprestar ao governo: o cupom cai na conta todo ano e o dinheiro volta no vencimento. A taxa (acima da inflação, já sem o imposto) fica travada na compra; vender antes é
         pelo preço do dia.
       </p>
@@ -909,7 +909,7 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
     <fieldset class="grupo">
       <legend>Imóveis e bens</legend>
       {meus.length === 0 && <p class="nota">Nada no seu nome ainda. Casa própria corta o aluguel; imóvel alugado paga todo mês; iate, jatinho e jornal dão influência.</p>}
-      {meus.length > 0 && <p class="nota">Reformar aumenta o valor e o aluguel (de oito em oito anos). Abrir para o bairro dá fama, influência e uma casa cheia.</p>}
+      {meus.length > 0 && <p class="nota ensina">Reformar aumenta o valor e o aluguel (de oito em oito anos). Abrir para o bairro dá fama, influência e uma casa cheia.</p>}
       {meus.map((b) => {
         const d = defDoBem(conteudo, b);
         if (!d) return null;
@@ -1239,7 +1239,7 @@ export function BrincarDeDeus({ vida, conteudo, aoOperar }: Omit<Props, 'aoFecha
   return (
     <fieldset class="grupo">
       <legend>Brincar de deus</legend>
-      <p class="nota">O que só dá para fazer com muito dinheiro. Não gasta a ficha do ano, e o mundo vai reagir.</p>
+      <p class="nota ensina">O que só dá para fazer com muito dinheiro. Não gasta a ficha do ano, e o mundo vai reagir.</p>
       <ListaDeJogadas lista={lista} aoOperar={aoOperar} rotulo="Jogadas" />
     </fieldset>
   );

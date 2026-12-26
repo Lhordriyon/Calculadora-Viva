@@ -75,7 +75,7 @@ export const posturaDe = (e: EstadoVida): Postura => {
 
 /** "na Bálcia", "no Alto Hudson", "nas Ilhas Fiéis", "em San Telmo". */
 export function daNacao(d: Pick<DefNacao, 'nome' | 'genero'>, forma: 'a' | 'da' | 'na' | 'pela' = 'a'): string {
-  if (d.nome.startsWith('San ')) return forma === 'a' ? d.nome : `${forma === 'da' ? 'de' : forma === 'na' ? 'em' : 'por'} ${d.nome}`;
+  if (/^(San|Santa) /.test(d.nome)) return forma === 'a' ? d.nome : `${forma === 'da' ? 'de' : forma === 'na' ? 'em' : 'por'} ${d.nome}`;
   const artigo = (d.genero === 'f' ? 'a' : 'o') + (/^(Ilhas|Mil) /.test(d.nome) ? 's' : '');
   return `${{ a: '', da: 'd', na: 'n', pela: 'pel' }[forma]}${artigo} ${d.nome}`;
 }
@@ -190,7 +190,7 @@ export function fazerNacao(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: strin
   return {
     texto:
       conta.passo === 0
-        ? `${x.nome} chegou ${onde} com ${leva}. Custou ${reais(conta.custo)} e deve render ${reais(conta.rende)} por ano. ${REGIME[regimeDe(e, d)].jeito}`
+        ? `${x.nome} entrou ${onde} com ${leva}. Custou ${reais(conta.custo)} e deve render ${reais(conta.rende)} por ano. ${REGIME[regimeDe(e, d)].jeito}`
         : `${x.nome} ${completo ? `levou ${leva} ao resto do país` : `passou a oferecer ${leva}`} ${onde}, por ${reais(conta.custo)}. São ${milhoes(genteAtendida(e, d))} de pessoas atendidas onde o Estado não chegava.`,
     resumo: conta.passo === 0 ? `levou ${leva} para ${daNacao(d)}` : `ampliou a operação ${onde}`,
   };
@@ -301,6 +301,8 @@ function conselhosExpandem(e: EstadoVida, c: Conteudo): void {
     feitos.length === 1 ? 'os conselhos levaram a empresa a mais um lugar' : `os conselhos tomaram ${feitos.length} decisões pelo mundo`,
     reg,
     decisao(e, 'frente:alcada'),
+    // Vira notícia quando o mapa muda (uma região nova) ou de cinco em cinco anos; no resto, a aba Mundo mostra.
+    !(feitos.some((f) => f.quem === 'global') || e.ano % 5 === 0 || decisao(e, 'frente:conselhos').length === 0),
   );
 }
 

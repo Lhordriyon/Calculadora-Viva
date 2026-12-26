@@ -121,13 +121,16 @@ button {
   padding: 12px 18px;
   border: 0;
   border-radius: 14px;
-  background: var(--destaque);
-  color: var(--destaque-texto);
   font-weight: 700;
   font-size: 18px;
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 0.08s ease, background 0.15s ease;
+}
+.botao,
+.chip-origem.forte {
+  background: var(--destaque);
+  color: var(--destaque-texto);
 }
 
 a.botao {
@@ -2011,7 +2014,9 @@ button {
 }
 
 .vaga[aria-pressed='true'],
-.vaga[aria-expanded='true'] {
+.vaga[aria-expanded='true'],
+.degraus li.atual,
+.proximos article {
   border-color: var(--destaque);
   background: var(--destaque-suave);
 }
@@ -2038,8 +2043,6 @@ button {
 }
 
 .degraus li.atual {
-  border-color: var(--destaque);
-  background: var(--destaque-suave);
   color: var(--texto);
   font-weight: 700;
 }
@@ -2458,13 +2461,16 @@ button {
 .posicao-barra i + i { background:#41b6ac; }
 .posicao-barra::after { content:""; position:absolute; inset:0 auto 0 50%; width:2px; background:#fcfcfc; }
 
+/* Quem já viveu algumas vidas não precisa da aula (explicar.ts). */
+.sem-aula .ensina { display: none; }
+
 /* As frentes: o botão com o porquê, a escolha única, o próximo passo, o fluxo do dinheiro e os passos. */
 .fazer { display: grid; gap: 4px; margin-block: 8px; }
 .fazer .botao { width: 100%; }
 .fazer .nota, .escolha-unica .nota { margin: 0; }
 .escolha-unica { display: grid; gap: 6px; margin-block: 14px; }
 .escolha-unica h4, .negocios h4, .subtitulo { margin: 0; font-size: 16px; line-height: 1.3; }
-.subtitulo { margin-block: 14px 4px; color: var(--destaque-forte); }
+.subtitulo { margin-block: 14px 4px; }
 .resumo-do-pais { margin: 4px 0; line-height: 1.45; }
 .proximos { display: grid; gap: 10px; margin-block: 12px; }
 .proximos h3 { margin: 0; font-size: 17px; }
@@ -2472,13 +2478,13 @@ button {
   display: grid;
   gap: 6px;
   padding: 12px 14px;
-  background: var(--destaque-suave);
-  border: 1px solid color-mix(in srgb, var(--destaque) 45%, var(--borda));
+  border-style: solid;
+  border-width: 1px;
   border-radius: 14px;
   overflow-wrap: anywhere;
 }
 .proximos article p { margin: 0; line-height: 1.45; }
-.chip-origem.forte { color: var(--destaque-texto); background: var(--destaque); border-color: var(--destaque); }
+.chip-origem.forte { border-color: transparent; }
 .fluxo { display: grid; gap: 6px; margin: 10px 0 4px; }
 .fluxo > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-block: 4px; border-bottom: 1px solid var(--borda); }
 .fluxo dt { color: var(--texto-suave); }
@@ -2487,18 +2493,19 @@ button {
 .fluxo dd.ruim { color: var(--ruim); }
 .passos { display: flex; gap: 4px; margin-block: 8px; }
 .passos span { flex: 1 1 0; height: 8px; background: var(--borda); border-radius: 4px; }
-.passos span.feito { background: var(--destaque); }
+.passos span.feito,
+.fio > span { background: var(--destaque); }
 .fio { display: block; height: 4px; margin-top: 6px; background: var(--borda); border-radius: 2px; overflow: hidden; }
-.fio > span { display: block; height: 100%; background: var(--destaque); }
+.fio > span { display: block; height: 100%; }
 .regiao { padding: 8px 0 12px 10px; border-left: 2px solid var(--borda); }
-.nivel { padding-left: 10px; border-left: 3px solid var(--destaque); }
-.nivel-1 { margin-left: 12px; }
-.nivel-2 { margin-left: 24px; }
+.nivel { padding-left: 10px; border-left: 3px solid var(--borda); }
+.expansao-portal { margin-block: 12px; }
 .dinheiro-folha summary { min-height: 44px; padding-block: 11px; font-weight: 650; cursor: pointer; }
 .dinheiro-folha .politica summary { display: flex; align-items: center; border-bottom: 1px solid var(--borda); }
-.politica summary::before { content: '›'; width: 16px; flex: none; color: var(--destaque-forte); }
+.politica summary::before { content: '›'; width: 16px; flex: none; }
 .politica details[open] summary::before { transform: rotate(90deg); }
 .politica summary b { flex: 1; }
+.financas-nav { margin-bottom: 14px; }
 .financas-nav + * { margin-top: 14px; }
 .dinheiro-folha .meta { font-size: 16px; line-height: 1.4; }
 .financas-nav.cinco button { padding-inline: 4px; font-size: 13px; }

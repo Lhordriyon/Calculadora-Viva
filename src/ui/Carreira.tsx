@@ -91,7 +91,7 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             Pedir demissão
           </button>
         ))}
-      {vagas.some((v) => v.motivo === null) && <p class="nota">Uma tentativa por ano; quem conhece gente entra mais fácil.</p>}
+      {vagas.some((v) => v.motivo === null) && <p class="nota ensina">Uma tentativa por ano; quem conhece gente entra mais fácil.</p>}
       {sel && (
         <div class="confirmar">
           <p>
@@ -211,7 +211,7 @@ function Poder({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
           </>
         )}
       </dl>
-      <p class="nota">
+      <p class="nota ensina">
         Eleições municipais nos anos múltiplos de 4; gerais, dois anos depois.
       </p>
       {sel && (
@@ -268,7 +268,7 @@ function TomarOPoder({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   return (
     <fieldset class="grupo">
       <legend>Tomar o poder</legend>
-      <p class="nota">O que não passa pela urna: não gasta a ficha do ano, e o mundo reage.</p>
+      <p class="nota ensina">O que não passa pela urna: não gasta a ficha do ano, e o mundo reage.</p>
       <ListaDeJogadas lista={lista} aoOperar={aoOperar} rotulo="Jogadas do poder" />
     </fieldset>
   );

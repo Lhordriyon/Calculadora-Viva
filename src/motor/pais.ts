@@ -249,7 +249,7 @@ export function potencialDe(e: EstadoVida, c: Conteudo): number {
     Math.min(1, 0.02 * Math.max(0, (n['violencia'] ?? 22) - 25))
   );
 }
-const PORTA_DO_CRESCIMENTO = 0.9;
+const PORTA_DO_CRESCIMENTO = 0.7;
 
 /** Quanto o governo arrecada a mais do que gasta (pontos do PIB), antes dos juros: positivo paga a dívida. A guerra custa. */
 export function primarioDe(e: EstadoVida, c: Conteudo, impulso = e.entidades['pais']?.n['impulso'] ?? 0): number {

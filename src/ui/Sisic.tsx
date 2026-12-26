@@ -92,7 +92,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
         <Linha nome="Livre, acima da reserva" valor={livre} />
         {g.divida >= 1 && <Linha nome="Dívida das empresas" valor={g.divida} />}
         {receber >= 1 && <Linha nome="Já vendido, ainda a receber" valor={receber} />}
-        <p class="nota">Cada empresa tem o próprio caixa. Obra e dívida tiram dinheiro do caixa sem mexer no lucro.</p>
+        <p class="nota ensina">Cada empresa tem o próprio caixa. Obra e dívida tiram dinheiro do caixa sem mexer no lucro.</p>
       </details>
       {ativo && <details>
         <summary>O que o conselho põe na frente</summary>
@@ -108,7 +108,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
           <button class="botao secundario" type="button" disabled={!!motivoParaNaoOperar(vida, conteudo, { tipo: 'horizonte', acao: 'cadeira', pasta })}
             onClick={() => aoOperar({ tipo: 'horizonte', acao: 'cadeira', pasta })}>{cadeira(vida, pasta) ? 'Dispensar' : 'Convidar para o conselho'}</button>
         </div>)}
-        <p class="nota">Cada investimento precisa da maioria dos votos. Os conselheiros são personagens inventados.</p>
+        <p class="nota ensina">Cada investimento precisa da maioria dos votos. Os conselheiros são personagens inventados.</p>
       </details>
     </section>
   );

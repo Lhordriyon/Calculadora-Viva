@@ -68,7 +68,7 @@ function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
         <p class="meta">
           Quem paga: <b>{x.nome}</b> · livre para gastar <b>{reais(livreDe(vida, x))}</b>
         </p>
-        <p class="nota">O que está livre é o caixa menos a reserva que mantém a empresa de pé. Nada aqui sai da sua conta.</p>
+        <p class="nota ensina">O que está livre é o caixa menos a reserva que mantém a empresa de pé. Nada aqui sai da sua conta.</p>
         {minhas.length > 1 && (
           <details>
             <summary>Trocar quem paga</summary>
@@ -87,7 +87,7 @@ function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
             ))}
           </dl>
         )}
-        {contas.length > 0 && <p class="nota">Do ano passado para cá.</p>}
+        {contas.length > 0 && <p class="nota ensina">Do ano passado para cá.</p>}
       </fieldset>
       <ul class="vagas" aria-label="Assuntos">
         {(
@@ -231,7 +231,7 @@ function Mundo(p: PropsDaFrente) {
           </>
         )}
       </p>
-      <p class="nota">Em cada país falta alguma coisa que o Estado não entrega. A empresa leva, cobra pouco de muita gente e cresce em seis passos.</p>
+      <p class="nota ensina">Em cada país falta alguma coisa que o Estado não entrega. A empresa leva, cobra pouco de muita gente e cresce em seis passos.</p>
       <ul class="vagas" aria-label="Regiões">
         {m.regioes.map((r) => (
           <li key={r.id}>
@@ -248,9 +248,9 @@ function Mundo(p: PropsDaFrente) {
       </ul>
       <fieldset class="grupo">
         <legend>Quem decide sem perguntar</legend>
-        <p class="nota">Cada nível da empresa pode expandir sozinho. Você liga, põe o limite e lê o que fizeram na linha do tempo.</p>
+        <p class="nota ensina">Cada nível da empresa pode expandir sozinho. Você liga, põe o limite e lê o que fizeram na linha do tempo.</p>
         {[...ALCADAS].reverse().map((a, i) => (
-          <div class={`nivel nivel-${i}`} key={a}>
+          <div class="nivel" style={{ marginLeft: `${i * 12}px` }} key={a}>
             <Escolha
               {...p}
               titulo={ALCADA[a].nome}
@@ -450,7 +450,7 @@ function Feitos(p: PropsDaFrente) {
     <>
       <fieldset class="grupo">
         <legend>Com o caixa da empresa</legend>
-        <p class="nota">Cada feito muda o país de verdade e pode ser repetido, maior e mais caro. A cada três, o mundo reage a quem pode tanto.</p>
+        <p class="nota ensina">Cada feito muda o país de verdade e pode ser repetido, maior e mais caro. A cada três, o mundo reage a quem pode tanto.</p>
         <ul class="vagas" aria-label="Grandes feitos">
           {FEITOS.map((f) => {
             const n = vezesDoFeito(vida, f.id);
