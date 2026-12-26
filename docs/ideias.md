@@ -2119,3 +2119,4 @@ De um pacote de 36 capítulos que o dono trouxe. Ele deu autonomia com um limite
 - **I-248 · Duna e Vale de Vidro.** Um porto que fecha parte do ano; um país de duas línguas em que o diploma exige prova em praça pública. Cabem nas 194 nações como histórias próprias.
 - **I-249 · Emendar o que se vota.** O programa do bairro com proposta, emenda, prazo e quem responde pela última entrega.
 - **I-250 · Quarenta e nove profissões em cena.** Uma cena por ofício, com um dilema que só ele tem.
+- **I-251 · A rede de países tem dono (defeito, a próxima correção).** As operações lá fora são de quem joga e pagam à empresa que tiver mais caixa livre. Quem vende ou perde a empresa que montou a rede continua com ela, e uma mercearia de R$ 182 mil recebeu R$ 2 bilhões num ano (semente 3559097140). A rede devia ir com a empresa vendida, entrar no preço dela e passar a quem herda junto com ela.

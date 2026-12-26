@@ -611,14 +611,20 @@ const dolarP90 = percentil(dolares, 90);
 const repasse = vidas.flatMap((v) => v.fora.repasse);
 const inflacaoNaAlta = media(repasse.filter(([d]) => d >= 0.1).map(([, i]) => i));
 const inflacaoNaQueda = media(repasse.filter(([d]) => d <= -0.1).map(([, i]) => i));
-/** Quanto o crescimento das empresas do setor anda por ponto de alta do dólar (a inclinação da reta). */
-const inclinacao = (setor: string): { valor: number; n: number } => {
-  const pares = todasAsVidas.flatMap((v) => v.fora.setores.filter((x) => x[0] === setor));
+/**
+ * Quanto o crescimento das empresas do setor anda por ponto de alta do dólar (a inclinação da reta). A empresa que
+ * vale mais de 10 vezes o que valia um ano antes recebeu dinheiro de fora do negócio (a rede de países, um aporte):
+ * uma só, 5.549 vezes maior, virava o sinal de 22 mil empresas-ano. Fica fora da reta e aparece na contagem.
+ */
+const SALTO_DE_FORA = 10;
+const inclinacao = (setor: string): { valor: number; n: number; fora: number } => {
+  const todos = todasAsVidas.flatMap((v) => v.fora.setores.filter((x) => x[0] === setor));
+  const pares = todos.filter((x) => x[1] <= SALTO_DE_FORA);
   const mx = media(pares.map((x) => x[2]));
   const my = media(pares.map((x) => x[1]));
   const sxy = pares.reduce((s, x) => s + (x[2] - mx) * (x[1] - my), 0);
   const sxx = pares.reduce((s, x) => s + (x[2] - mx) ** 2, 0);
-  return { valor: sxx > 0 ? sxy / sxx : 0, n: pares.length };
+  return { valor: sxx > 0 ? sxy / sxx : 0, n: pares.length, fora: todos.length - pares.length };
 };
 const noAgro = inclinacao('agro');
 const noComercio = inclinacao('comercio');
@@ -702,7 +708,7 @@ const portoes10 = [
   [
     'O dólar divide os setores: na alta do dólar, a empresa do agro cresce mais e a do comércio menos',
     noAgro.valor > 0 && noComercio.valor < 0 && noAgro.n >= 100 && noComercio.n >= 100,
-    `${num(noAgro.valor, 2)} no agro (${noAgro.n} empresas-ano) × ${num(noComercio.valor, 2)} no comércio (${noComercio.n}), por ponto de alta`,
+    `${num(noAgro.valor, 2)} no agro (${noAgro.n} empresas-ano) × ${num(noComercio.valor, 2)} no comércio (${noComercio.n}), por ponto de alta${noAgro.fora + noComercio.fora ? ` (fora da conta: ${noAgro.fora + noComercio.fora} com dinheiro de fora do negócio)` : ''}`,
   ],
   [
     'Sanções e acordos acontecem e acabam: sanção em 5% a 40% das vidas, acordo em ≥ 30%, e ≥ 90% das sanções acabam em até 15 anos',
