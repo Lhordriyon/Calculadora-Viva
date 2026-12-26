@@ -2014,7 +2014,7 @@
       "id": "bloco_liberal",
       "nome": "o bloco liberal",
       "promessa": "menos imposto, menos Estado e a economia andando com as próprias pernas",
-      "politicas": { "moeda": 0, "impostos": 0, "social": 0, "saude": 0, "educacao": 1, "seguranca": 1, "comercio": 0, "pesquisa": 0, "defesa": 1, "infraestrutura": 1, "ambiente": 0, "trabalho": 0, "cultura": 0 },
+      "politicas": { "moeda": 0, "impostos": 0, "social": 0, "saude": 0, "educacao": 1, "seguranca": 1, "comercio": 0, "pesquisa": 0, "defesa": 1, "infraestrutura": 0, "ambiente": 0, "trabalho": 0, "cultura": 0 },
       "eleito": true,
       "aproxima": ["federacao", "liga"]
     },
@@ -2031,7 +2031,7 @@
       "nome": "o centrão",
       "promessa": "um pouco de tudo para todo mundo, desde que sobrem cargos",
       "politicas": { "moeda": 1, "impostos": 1, "social": 1, "saude": 1, "educacao": 1, "seguranca": 1, "comercio": 1, "pesquisa": 1, "defesa": 1, "infraestrutura": 2, "ambiente": 1, "trabalho": 1, "cultura": 1 },
-      "gasto": 1,
+      "gasto": 0.1,
       "aprovacao": 4,
       "eleito": true
     },
@@ -2086,10 +2086,10 @@
     {
       "id": "coalizao_dos_costumes",
       "nome": "a coalizão dos costumes",
-      "promessa": "família, fé e rua tranquila, com pouco imposto",
+      "promessa": "família, fé, rua tranquila e quartel cheio",
       "politicas": {
         "moeda": 1,
-        "impostos": 0,
+        "impostos": 1,
         "social": 1,
         "saude": 1,
         "educacao": 0,
