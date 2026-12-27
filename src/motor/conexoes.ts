@@ -15,14 +15,14 @@ import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const MERCADOS = [
   ['Brasil', 'pais', 1, 0, 'mercado interno'],
-  ['Aurélia', 'federacao', 1.4, 15, 'polos industriais'],
-  ['Vale Norte', 'liga', 1.25, 12, 'redes de cuidado'],
-  ['Arcos', 'pacto', .95, 17, 'ilhas agrícolas'],
-  ['Merídia', 'celeste', 1.6, 24, 'portos automatizados'],
-  ['Costa Serena', 'liga', 1.1, 10, 'centros turísticos'],
-  ['Nascente', 'pacto', .85, 7, 'cooperativas rurais'],
-  ['Península de Jade', 'celeste', 1.3, 16, 'materiais avançados'],
-  ['Estrela do Sul', 'federacao', 1.5, 22, 'pesquisa espacial'],
+  ['México', 'federacao', 1.4, 15, 'polos industriais'],
+  ['Suécia', 'liga', 1.25, 12, 'redes de cuidado'],
+  ['Argentina', 'pacto', .95, 17, 'campos agrícolas'],
+  ['China', 'celeste', 1.6, 24, 'portos automatizados'],
+  ['Espanha', 'liga', 1.1, 10, 'centros turísticos'],
+  ['Paraguai', 'pacto', .85, 7, 'cooperativas rurais'],
+  ['Índia', 'celeste', 1.3, 16, 'materiais avançados'],
+  ['Estados Unidos', 'federacao', 1.5, 22, 'pesquisa espacial'],
 ] as const;
 
 export const validar = (e: EstadoVida) => new Set((pais(e).t['patentes_v'] || '').split(',').filter(Boolean).map(Number));
@@ -250,7 +250,7 @@ export function aplicarV(e: EstadoVida, op: OrdemV, r: Mudanca[]): string {
       return op.sim ? 'O conselho pode propor ensaios e implantar soluções no orçamento autorizado' : 'A seleção de novos protótipos voltou para você';
     case 'porto':
       num('porto_v', op.indice);
-      return 'Produtos direcionados a ' + destino(e)[0];
+      return 'Novo destino dos produtos: ' + destino(e)[0];
     case 'oficina':
       if (!op.id && mandato(e)) texto('auto_v','');
       num('oficina_v', op.id);

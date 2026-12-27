@@ -56,7 +56,7 @@ function conferir(e: EstadoVida): void {
   expect(conferirEstado(e, c)).toEqual([]);
 }
 
-/** Uma indústria no Brasil e a filial dela na Liga Atlântica. */
+/** Uma indústria no Brasil e a filial dela na União Europeia. */
 function comFilial(semente: number): { e: EstadoVida; filial: string } {
   const e = adulto(semente, 400_000_000);
   fazer(e, { tipo: 'abrir', setor: 'industria', valor: 50_000_000 });
@@ -71,7 +71,7 @@ describe('a filial lá fora (I-166)', () => {
     const { e, filial } = comFilial(1);
     const f = e.entidades[filial]!;
     expect(paisDaEmpresa(f)).toBe('liga');
-    expect(f.nome).toMatch(/Liga Atlântica/);
+    expect(f.nome).toMatch(/União Europeia/);
     const liga = c.mundo.estrangeiros.find((x) => x.id === 'liga')!;
     expect(liga.cidades).toContain(unidadesDe(e, f)[0]!.t['cidade']);
     // O mercado dela é o de lá: o PIB do Brasil vezes o tamanho da Liga, na parte do setor.
@@ -103,7 +103,7 @@ describe('a filial lá fora (I-166)', () => {
     const { e, filial } = comFilial(4);
     fazer(e, { tipo: 'aportarNaControlada', de: 'empresa', para: filial, valor: 30_000_000 });
     expect(motivoParaNaoOperar(e, c, { tipo: 'construirUnidade', empresa: filial, forma: 'fabrica', cidade: 'Campinas' })).toMatch(/cidade do país/);
-    fazer(e, { tipo: 'construirUnidade', empresa: filial, forma: 'fabrica', cidade: 'Baía das Ligas' });
+    fazer(e, { tipo: 'construirUnidade', empresa: filial, forma: 'fabrica', cidade: 'Hamburgo' });
     const daqui = unidadesDe(e, e.entidades['empresa']!)[0]!;
     expect(motivoParaNaoOperar(e, c, { tipo: 'transferirUnidade', unidade: daqui.id, para: filial })).toMatch(/país dela/);
     conferir(e);
@@ -158,7 +158,7 @@ describe('os 10 mais ricos e as 10 maiores (I-169)', () => {
     emp.n['valor'] = lista[0]!.valor * 2;
     const topo = maioresEmpresasDoPais(e, c);
     expect(topo[0]!.seu).toBe(true);
-    expect(topo.some((x) => x.nome.includes('Liga Atlântica'))).toBe(false);
+    expect(topo.some((x) => x.nome.includes('União Europeia'))).toBe(false);
     expect(empresasDe(e).length).toBeGreaterThanOrEqual(2);
   });
 });

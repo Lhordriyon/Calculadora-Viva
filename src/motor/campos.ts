@@ -336,11 +336,14 @@ export function parteQueCabeNaClasse(e: EstadoVida, classe: string, geral = part
   return Math.min(geral, tamanho / naClasse);
 }
 
-/** Um país de fora (mundo.json › estrangeiros): a economia dele e a relação com o Brasil. */
+/** Um bloco de fora (mundo.json › estrangeiros): a economia dele e a relação com o Brasil. */
 const ESTRANGEIRO: Record<string, DefCampo> = {
   nome: { tipo: 'texto', sistema: 'mundo', derivado: true },
   /** O que ele compra do Brasil ("soja, minério e carne"), para o texto. */
   produtos: { tipo: 'texto', sistema: 'mundo' },
+  /** Quem está no bloco ("países da OCX") e a cidade em que se trabalha, estuda e negocia lá, para o texto. */
+  paises: { tipo: 'texto', sistema: 'mundo' },
+  cidade: { tipo: 'texto', sistema: 'mundo' },
   /** Quanto a economia dele cresceu no último ano (%): puxa o que o Brasil vende para lá. */
   crescimento: { tipo: 'num', sistema: 'mundo', limites: [-15, 15] },
   /** A relação com o Brasil (0 hostil, 100 aliado): abaixo de 35, o risco de sanção cresce; acima de 70, o acordo fica à vista. */

@@ -1051,42 +1051,42 @@
   {
     "idade": [16, 95],
     "condicoes": { "marcas": ["celeste.sancao"] },
-    "texto": "Com a República Celeste sem comprar soja do Brasil, o caminhoneiro da sua rua está parado na porta de casa."
+    "texto": "Com a China sem comprar soja do Brasil, o caminhoneiro da sua rua está parado na porta de casa."
   },
   {
     "idade": [16, 95],
     "condicoes": { "marcas": ["federacao.sancao"] },
-    "texto": "A Federação do Norte cortou o crédito e os voos. No jornal, a palavra do ano é \"sanção\"."
+    "texto": "Washington cortou o crédito e os voos. No jornal, a palavra do ano é \"sanção\"."
   },
   {
     "idade": [16, 95],
     "condicoes": { "marcas": ["liga.acordo"] },
-    "texto": "Por causa do acordo com a Liga Atlântica, o queijo de lá chegou mais barato; o café daqui foi para lá mais caro."
+    "texto": "Por causa do acordo com a União Europeia, o queijo de lá chegou mais barato; o café daqui foi para lá mais caro."
   },
   {
     "idade": [16, 95],
     "condicoes": { "marcas": ["pacto.crise"] },
-    "texto": "Crise de novo no Pacto do Sul: as lojas da fronteira estão cheias de vizinhos procurando o que lá ficou caro."
+    "texto": "Crise de novo no Mercosul: as lojas da fronteira estão cheias de vizinhos procurando o que lá ficou caro."
   },
   {
     "idade": [16, 95],
     "condicoes": { "marcas": ["federacao.crise"] },
-    "texto": "A crise na Federação do Norte é o assunto da padaria. Ninguém entende, todo mundo tem opinião."
+    "texto": "A crise nos Estados Unidos, no México e no Canadá é o assunto da padaria. Ninguém entende, todo mundo tem opinião."
   },
   {
     "idade": [16, 95],
-    "condicoes": { "celeste.crescimento": { "min": 6 } },
-    "texto": "A República Celeste cresce sem parar e compra soja sem pechinchar. No interior, ninguém reclama do preço do adubo."
+    "condicoes": { "celeste.crescimento": { "min": 7 } },
+    "texto": "A Ásia da OCX cresce sem parar e compra soja sem pechinchar. No interior, ninguém reclama do preço do adubo."
   },
   {
     "idade": [16, 95],
     "condicoes": { "marcas": ["pacto.acordo"] },
-    "texto": "Com o acordo do Pacto do Sul, carro feito aqui atravessa a fronteira sem tarifa e volta cheio de vinho."
+    "texto": "Com o acordo novo do Mercosul, carro feito aqui atravessa a fronteira sem tarifa e volta cheio de vinho."
   },
   {
     "idade": [16, 95],
     "condicoes": { "marcas": ["liga.sancao"] },
-    "texto": "A Liga Atlântica suspendeu as compras e mandou um relatório sobre a floresta. O café ficou no armazém."
+    "texto": "A União Europeia suspendeu as compras e mandou um relatório sobre a floresta. O café ficou no armazém."
   },
   {
     "idade": [14, 95],

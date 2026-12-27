@@ -7,6 +7,10 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 ## Países de verdade · 27/12/2026
 
 - **Os 194 países** (`frentes.json › nacoes`): nome, código ISO, artigo, população, renda, governo, religião e o que falta, com as fontes em `docs/paises.md`. Os ids continuam os mesmos.
+- **Os quatro blocos** (`mundo.json › estrangeiros`): USMCA, OCX, União Europeia e Mercosul, com PIB, crescimento, preços e a parte nas vendas do Brasil de verdade. Só os 44 membros têm `bloco`; fora deles, conta a média das quatro relações, e nenhuma sanção de bloco os alcança.
+- **Quem age é gente:** sanção, acordo, guerra e visita falam dos "países da OCX" e dos "vizinhos do Mercosul"; viagem, bolsa e trabalho, de uma cidade de lá.
+- **A crise de fora** chega pela venda para lá ou pelo tamanho da economia deles, o maior dos dois.
+- **Save antigo dos blocos** (`diplomacia.ts › batizarBlocos`): bloco, filial e cidade ganham o nome de agora; o que já foi escrito na linha do tempo fica.
 - **Artigo certo:** "em Portugal", "nos Estados Unidos", "pelo Japão", e o plural no verbo.
 - **Governo com pouca eleição livre:** regime novo, definido por um índice do Banco Mundial.
 - **Troca de governo sorteada:** só entre formas que um país de hoje adota (voto, eleição de fachada ou farda), e nunca no Vaticano.

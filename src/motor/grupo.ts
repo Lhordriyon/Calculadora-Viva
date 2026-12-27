@@ -104,7 +104,7 @@ export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: Operaca
       if (!(op.valor >= CAPITAL_MINIMO_EMPRESA)) return `o mínimo para abrir é ${formatarDinheiro(CAPITAL_MINIMO_EMPRESA)}`;
       if (op.pais) {
         const la = e.entidades[op.pais];
-        if (!la || !c.mundo.estrangeiros.some((x) => x.id === op.pais)) return 'escolha o país';
+        if (!la || !c.mundo.estrangeiros.some((x) => x.id === op.pais)) return 'escolha o bloco';
         if (la.q['sancao']) return `sob sanção, ${oPais(c, op.pais)} não deixa empresa brasileira abrir filial`;
         if ((la.n['relacao'] ?? 50) < 30) return `com a relação fria, ${oPais(c, op.pais)} não aprova a filial`;
       }

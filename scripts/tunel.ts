@@ -650,7 +650,7 @@ for (const v of todasAsVidas) {
 const porAnoDe = (g: string, k: 'sancoes' | 'acordos' | 'sancoesDaCeleste'): number => (foraPorGoverno.get(g)?.[k] ?? 0) / Math.max(1, foraPorGoverno.get(g)?.anos ?? 0);
 const alinhamento = [
   [
-    'a Celeste sanciona mais com a aliança da ordem (amiga da rival dela) que com a frente popular (amiga dela)',
+    'a OCX sanciona mais com a aliança da ordem (amiga da rival dela) que com a frente popular (amiga dela)',
     porAnoDe('alianca_da_ordem', 'sancoesDaCeleste') > porAnoDe('frente_popular', 'sancoesDaCeleste'),
     `${pct(porAnoDe('alianca_da_ordem', 'sancoesDaCeleste'), 2)} × ${pct(porAnoDe('frente_popular', 'sancoesDaCeleste'), 2)} por ano`,
   ],
@@ -663,8 +663,8 @@ const alinhamento = [
 const governantes = governaram.filter((v) => v.estrategia !== 'primeira');
 const fizeramAto = governantes.filter((v) => v.atos > 0).length / Math.max(1, governantes.length);
 /**
- * Laboratório do ato lá fora: quem governa rompe com a Celeste (ou faz uma visita de Estado), com o país em ordem,
- * e o mundo anda cinco anos. Mede a chance de a Celeste sancionar o Brasil depois (as mesmas sementes para os dois atos).
+ * Laboratório do ato lá fora: quem governa rompe com a OCX (ou faz uma visita de Estado), com o país em ordem,
+ * e o mundo anda cinco anos. Mede a chance de a OCX sancionar o Brasil depois (as mesmas sementes para os dois atos).
  */
 const LAB_DIPLOMATICO = Math.max(200, JOGADORES * 2);
 const laboratorioDiplomatico = (acao: 'romper' | 'aproximar'): number => {

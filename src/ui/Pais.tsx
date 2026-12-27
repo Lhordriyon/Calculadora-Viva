@@ -75,7 +75,7 @@ const EFEITO: Record<EfeitoDePolitica, (d: number) => string> = {
   renda: (d) => `renda de quem não é pobre ${d > 0 ? '+' : '−'}${inteiro(Math.abs(d) * 100)}%`,
   auxilio: (d) => `auxílio de quem é pobre ${d > 0 ? '+' : '−'}${formatarDinheiro(Math.abs(d) / 12)} por mês`,
   inflacao: (d) => `inflação ${d > 0 ? '+' : '−'}${num(Math.abs(d))} ponto`,
-  relacao: (d) => `relação com os países de fora ${d > 0 ? '+' : '−'}${inteiro(Math.abs(d))}, com o tempo`,
+  relacao: (d) => `relação com os blocos de fora ${d > 0 ? '+' : '−'}${inteiro(Math.abs(d))}, com o tempo`,
 };
 
 function efeitosDaMudanca(def: DefPolitica, de: number, para: number): string {
@@ -271,7 +271,7 @@ function variacaoDoCambio(vida: EstadoVida): number {
   return 0;
 }
 
-/** A relação com um país de fora, em palavras, no gênero dele ("a Celeste é amiga", "o Pacto é frio"). */
+/** A relação com um bloco de fora, em palavras, no gênero dele ("a OCX é amiga", "o Mercosul é frio"). */
 function nivelDaRelacao(r: number, genero: 'm' | 'f'): string {
   const [m, f] = r >= 75 ? ['aliado', 'aliada'] : r >= 55 ? ['amigo', 'amiga'] : r >= 35 ? ['neutro', 'neutra'] : r >= 20 ? ['frio', 'fria'] : ['hostil', 'hostil'];
   return genero === 'm' ? m : f;
@@ -305,7 +305,7 @@ function LaFora({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
           </dd>
         </div>
       </dl>
-      <ul class="vagas" aria-label="Países de fora">
+      <ul class="vagas" aria-label="Blocos de países lá fora">
         {paises.map((en) => {
           const def = defEstrangeiro(conteudo, en.id);
           if (!def) return null;
@@ -347,7 +347,7 @@ function LaFora({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                     (rompendo ? (
                       <div class="confirmar">
                         <p>
-                          Romper com {oPais(en)}? A sua popularidade sobe {ATO.popularidade} pontos agora; a relação cai para {inteiro(Math.max(0, rel + ATO.romper))}
+                          Romper com os {en.t['paises']}? A sua popularidade sobe {ATO.popularidade} pontos agora; a relação cai para {inteiro(Math.max(0, rel + ATO.romper))}
                           {en.q['acordo'] ? ', o acordo acaba' : ''} e a chance de uma sanção deles passa a {inteiro(100 * chanceDeSancao(Math.max(0, rel + ATO.romper)))}% ao ano.
                         </p>
                         <div class="escolhas-origem">
@@ -421,13 +421,13 @@ function Defesa({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
     <>
       {inimigo && chances ? (
         <p class="nota">
-          Em guerra com {oPais(inimigo)} desde {inimigo.q['guerra']!.ano}. Cada ano custa crescimento (−{curto(-ano.choque)} ponto, que se acumula), inflação (+{curto(ano.inflacao)}) e gasto (+
+          Em guerra com os {inimigo.t['paises']} desde {inimigo.q['guerra']!.ano}. Cada ano custa crescimento (−{curto(-ano.choque)} ponto, que se acumula), inflação (+{curto(ano.inflacao)}) e gasto (+
           {curto(ano.gasto)} pontos do PIB). A partir do segundo ano, ela pode acabar: {inteiro(100 * fim.chance)}% ao ano, {inteiro(100 * (fim.chance + fim.paz))}% depois de um pedido de paz. Pela
           capacidade daqui contra a força de lá: vitória {inteiro(100 * chances.vitoria)}%, derrota {inteiro(100 * chances.derrota)}%, cessar-fogo {inteiro(100 * chances.cessarFogo)}%.
         </p>
       ) : ameaca ? (
         <p class="nota">
-          {capitalizar(oPais(ameaca.pais))} sanciona o Brasil, e a relação está no chão: a chance de uma guerra neste ano é de {inteiro(100 * ameaca.chance)}%. Quanto mais forte a defesa,
+          Os {ameaca.pais.t['paises']} sancionam o Brasil, e a relação está no chão: a chance de uma guerra neste ano é de {inteiro(100 * ameaca.chance)}%. Quanto mais forte a defesa,
           menor ela fica.
         </p>
       ) : (
@@ -591,7 +591,7 @@ export function Pais({ vida, conteudo, aoOperar, aoFechar, aoExpansao }: Props &
         </nav>
         <p class="meta">
           {fase === 'normal' ? 'Economia normal' : capitalizar(defFase(conteudo, fase).nome)} · governo: <b>{nomeDoGoverno(vida, conteudo)}</b>
-          {inimigoDe(vida) ? ` · em guerra com ${oPais(inimigoDe(vida)!)}` : ''}
+          {inimigoDe(vida) ? ` · em guerra com os ${inimigoDe(vida)!.t['paises']}` : ''}
           {bloco?.eleito !== false && !governa ? (eleicao === vida.ano ? ' · eleição para presidente neste ano' : ` · próxima eleição para presidente em ${eleicao}`) : ''}
         </p>
         {aba === 'Hoje' && (

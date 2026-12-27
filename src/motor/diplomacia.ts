@@ -46,6 +46,7 @@ import {
   META_DE_INFLACAO,
   PERSISTENCIA_DE_FORA,
   PESO_CHEIO,
+  TAMANHO_CHEIO,
   PESO_DA_DEMANDA_EXTERNA,
   PESOS_DO_CAMBIO,
   POSTURA,
@@ -73,7 +74,7 @@ export function parceirosDe(e: EstadoVida): Entidade[] {
   return PARCEIROS.map((id) => e.entidades[id]).filter((x): x is Entidade => x !== undefined);
 }
 
-/** "a Federação do Norte", "do Pacto do Sul": o país com o artigo certo. */
+/** "a União Europeia", "do Mercosul": o bloco com o artigo certo. */
 export function oPais(en: Pick<Entidade, 'nome' | 'genero'>, forma: 'a' | 'A' | 'da' | 'na' = 'a'): string {
   const artigos = { a: ['o', 'a'], A: ['O', 'A'], da: ['do', 'da'], na: ['no', 'na'] } as const;
   return `${artigos[forma][en.genero === 'm' ? 0 : 1]} ${en.nome}`;
@@ -81,6 +82,9 @@ export function oPais(en: Pick<Entidade, 'nome' | 'genero'>, forma: 'a' | 'A' | 
 
 /** O peso do país no que chega aqui: quem vende muito para ele sente inteiro; o menor, uma parte. */
 const pesoDoChoque = (def: DefEstrangeiro): number => Math.min(1, def.peso / PESO_CHEIO);
+
+/** A crise e o boom chegam pelo comércio e pelo dinheiro: conta o que o Brasil vende para lá ou o tamanho da economia deles, o que pesar mais. */
+const pesoDaCrise = (def: DefEstrangeiro): number => Math.min(1, Math.max(def.peso / PESO_CHEIO, def.tamanho / TAMANHO_CHEIO));
 
 /** Para onde a relação com um país anda: a de sempre, a postura de quem governa (de quem ele se aproxima) e a tarifa na fronteira. */
 export function alvoDaRelacao(e: EstadoVida, c: Conteudo, def: DefEstrangeiro): number {
@@ -110,12 +114,21 @@ export function chanceDeSancao(relacao: number): number {
   return SANCAO.chance * x * x;
 }
 
+/** O nome e os textos do bloco, como os dados os descrevem. */
+function textosDo(en: Entidade, def: DefEstrangeiro): void {
+  en.nome = def.nome;
+  en.genero = def.genero;
+  en.t['produtos'] = def.produtos;
+  en.t['paises'] = def.paises;
+  en.t['cidade'] = def.cidades[0]!;
+}
+
 /** O mundo em que se nasce: a economia e a relação de cada país e o dólar, perto de onde o governo de agora os leva. */
 export function exteriorInicial(e: EstadoVida, c: Conteudo): void {
   const r = e.rng;
   for (const def of c.mundo.estrangeiros) {
     const en = novaEntidade({ id: def.id, tipo: 'jurisdicao', nome: def.nome, genero: def.genero, vivo: true });
-    en.t['produtos'] = def.produtos;
+    textosDo(en, def);
     en.n['crescimento'] = arred(def.crescimento + normal(r, 0, def.desvio));
     en.n['relacao'] = Math.round(limitar(alvoDaRelacao(e, c, def) + normal(r, 0, 6), 5, 95));
     e.entidades[def.id] = en;
@@ -123,12 +136,38 @@ export function exteriorInicial(e: EstadoVida, c: Conteudo): void {
   e.entidades['pais']!.n['cambio'] = centavos(CAMBIO_BASE * Math.exp(normal(r, 0, 0.12)));
 }
 
+/** Os nomes dos blocos até 27/12/2026 (eram fictícios) e as cidades deles, na ordem das de agora: só para reconhecer o save antigo. */
+const ANTES: Record<Parceiro, { nome: string; cidades: readonly string[] }> = {
+  federacao: { nome: 'Federação do Norte', cidades: ['Porto Norte', 'Nova Albion', 'Vale do Ferro'] },
+  celeste: { nome: 'República Celeste', cidades: ['Cidade Celeste', 'Porto Jade', 'Monte Seda'] },
+  liga: { nome: 'Liga Atlântica', cidades: ['Ponta Atlântica', 'Baía das Ligas', 'Velha Hansa'] },
+  pacto: { nome: 'Pacto do Sul', cidades: ['Porto Austral', 'Rio do Pacto', 'Alto Andino'] },
+};
+
+/** O save de antes dos blocos de verdade (I-256, 27/12/2026): o bloco, a filial e a cidade de cada unidade ganham o nome de agora. O livro fica como foi escrito. */
+function batizarBlocos(e: EstadoVida, c: Conteudo): void {
+  for (const def of c.mundo.estrangeiros) {
+    const en = e.entidades[def.id];
+    if (!en) continue;
+    const antes = ANTES[def.id];
+    const eraAntigo = en.nome === antes.nome;
+    textosDo(en, def);
+    if (!eraAntigo) continue;
+    for (const x of Object.values(e.entidades)) {
+      if (x.nome.endsWith(` ${antes.nome}`)) x.nome = `${x.nome.slice(0, -antes.nome.length)}${def.nome}`;
+      const i = antes.cidades.indexOf(x.t['cidade'] ?? '');
+      if (i >= 0) x.t['cidade'] = def.cidades[i] ?? def.cidades[0]!;
+    }
+  }
+}
+
 /** Uma vida de antes do mundo lá fora (save antigo): os países como os dados os descrevem e o dólar no lugar de sempre, sem sorteio. */
 export function migrarExterior(e: EstadoVida, c: Conteudo): void {
+  batizarBlocos(e, c);
   for (const def of c.mundo.estrangeiros) {
     if (e.entidades[def.id]) continue;
     const en = novaEntidade({ id: def.id, tipo: 'jurisdicao', nome: def.nome, genero: def.genero, vivo: true });
-    en.t['produtos'] = def.produtos;
+    textosDo(en, def);
     en.n['crescimento'] = def.crescimento;
     en.n['relacao'] = Math.round(limitar(def.relacao, 5, 95));
     e.entidades[def.id] = en;
@@ -258,7 +297,7 @@ export function anoDoExterior(e: EstadoVida, c: Conteudo, reg: Mudanca[]): Exter
       const mud: Mudanca[] = [];
       if (tipo === 'crise') ganhar(e, mud, def.id, 'crise', ent.id);
       lancar(e, ent, mud);
-      choque += (tipo === 'crise' ? CHOQUE_DA_CRISE : CHOQUE_DO_BOOM) * pesoDoChoque(def);
+      choque += (tipo === 'crise' ? CHOQUE_DA_CRISE : CHOQUE_DO_BOOM) * pesoDaCrise(def);
       // A crise manda na história do ano; o boom, só se não houve crise.
       if (tipo === 'crise' && deFora !== 'crise') {
         deFora = 'crise';
@@ -338,7 +377,7 @@ export function motivoParaNaoOperarDiplomacia(e: EstadoVida, c: Conteudo, op: Op
   const naoGoverna = motivoParaNaoGovernar(e, c, 'só quem governa o país fala por ele lá fora');
   if (naoGoverna) return naoGoverna;
   const en = e.entidades[op.parceiro];
-  if (!en || !(PARCEIROS as readonly string[]).includes(op.parceiro)) return 'escolha o país';
+  if (!en || !(PARCEIROS as readonly string[]).includes(op.parceiro)) return 'escolha o bloco';
   if (!(ACOES_DIPLOMATICAS as readonly string[]).includes(op.acao)) return 'escolha o que fazer';
   if (en.q['guerra']) return 'em guerra: só cabe pedir a paz';
   if (atoNoAno(e)) return 'um ato lá fora por ano';

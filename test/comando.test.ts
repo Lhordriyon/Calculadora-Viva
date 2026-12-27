@@ -181,7 +181,7 @@ describe('a diretoria com carta branca cresce sozinha (I-178)', () => {
       filial = empresasDe(e).some((x) => x.t['pais'] === 'celeste');
     }
     expect(filial).toBe(true);
-    expect(e.historico.some((h) => h.ref === 'conselho:decidiu' && h.texto.includes('abriu uma filial na República Celeste'))).toBe(true);
+    expect(e.historico.some((h) => h.ref === 'conselho:decidiu' && h.texto.includes('abriu uma filial na OCX'))).toBe(true);
   });
 });
 

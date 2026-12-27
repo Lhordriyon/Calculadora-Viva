@@ -609,14 +609,16 @@ export const DefAtivo = z.strictObject({
 });
 export type DefAtivo = z.infer<typeof DefAtivo>;
 
-/** Um país de fora: quanto pesa no comércio do Brasil, como a economia dele anda, o que ele compra daqui e a relação de partida. */
+/** Um bloco de países de fora, de verdade (docs/paises.md): quanto pesa no comércio do Brasil, como a economia dele anda, o que ele compra daqui e a relação de partida. */
 export const DefEstrangeiro = z.strictObject({
   id: z.enum(PARCEIROS),
-  /** Sem artigo ("Federação do Norte"); o gênero dá o artigo no texto ({ator:o|a}). */
+  /** Sem artigo ("União Europeia"); o gênero dá o artigo no texto ({ator:o|a}). */
   nome: z.string().min(3),
   genero: z.enum(['f', 'm']),
   /** Para a folha País: quem é, numa frase. */
   descricao: z.string().min(3),
+  /** Quem está nele, no plural e sem artigo ("países da OCX", "vizinhos do Mercosul"), para o texto (os {ator.paises}). */
+  paises: z.string().min(3),
   /** O que ele compra do Brasil ("soja, minério e carne"), para o texto ({ator.produtos}). */
   produtos: z.string().min(3),
   /** A parte dele no comércio do Brasil (os pesos somam até 1). */
@@ -1088,7 +1090,8 @@ export const ArquivoFrentes = z.strictObject({
       /** O artigo do nome em português; vazio quando não leva ("em Portugal"). */
       artigo: z.enum(['o', 'a', 'os', 'as', '']),
       regiao: id,
-      bloco: z.enum(PARCEIROS),
+      /** O bloco de que o país é membro de verdade (docs/paises.md); sem ele, não há sanção de bloco. */
+      bloco: z.enum(PARCEIROS).optional(),
       /** Em milhões de pessoas e em mil reais por pessoa ao ano, no começo do jogo. */
       populacao: z.number().positive(),
       renda: z.number().positive(),

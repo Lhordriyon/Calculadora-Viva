@@ -158,7 +158,7 @@ function NegocioDaEmpresa({ vida, conteudo, emp, aoOperar }: { vida: EstadoVida;
         </button>
       </div>
       <p class="nota">
-        <b>Lá fora.</b> {exporta ? `Vende para ${vida.entidades[exporta]?.nome ?? exporta}: a relação, o crescimento de lá e o acordo puxam a demanda; uma sanção fecha a porta.` : `Abrir um mercado custa ${formatarDinheiro(custoDeExportar(conteudo, emp))} e pede uma relação morna com o país.`}
+        <b>Lá fora.</b> {exporta ? `Vende para ${vida.entidades[exporta]?.nome ?? exporta}: a relação, o crescimento de lá e o acordo puxam a demanda; uma sanção fecha a porta.` : `Abrir um mercado custa ${formatarDinheiro(custoDeExportar(conteudo, emp))} e pede uma relação morna com o bloco.`}
       </p>
       <div class="escolhas-origem" role="group" aria-label="Exportar">
         {PARCEIROS.map((p) => (

@@ -22,11 +22,12 @@ Os 194 países da aba Mundo tinham nomes e números inventados. Agora são os do
 - **Nome de verdade.** Os 193 membros da ONU e os dois observadores (Vaticano e Palestina), menos o Brasil.
 - **Gente e renda de verdade.** População e renda por pessoa de 2025, do Banco Mundial. A Índia tem 1,5 bilhão de pessoas; o Vaticano, 882.
 - **O que falta em cada um** também vem de dados: água, luz, médicos, escola, internet, transporte, comida e conta em banco. Em país rico, a tela diz onde dá para melhorar.
-- **Partida antiga continua.** As suas operações ficam de pé. Se a rede passou a valer menos na conta certa, a diferença volta para o caixa.
+- **Blocos de verdade.** Lá fora agora estão o USMCA (Estados Unidos, México e Canadá), a Organização de Xangai (OCX), a União Europeia e o Mercosul, com o tamanho, o comércio com o Brasil e as cidades reais. A sanção de um bloco só alcança quem é membro.
+- **Partida antiga continua.** As suas operações e filiais ficam de pé, com os nomes novos. Se a rede passou a valer menos na conta certa, a diferença volta para o caixa.
 
-**Para testar:** abra Expansão › Mundo, escolha uma região e toque num país.
+**Para testar:** abra Expansão › Mundo, escolha uma região e toque num país. Depois abra a folha País e veja os quatro blocos.
 
-**O que ainda não veio:** histórias próprias de cada país. A linha política de cada governo é um resumo do jogo, e os quatro blocos do mundo lá fora continuam fictícios. As fontes e as exceções estão em [`docs/paises.md`](docs/paises.md).
+**O que ainda não veio:** histórias próprias de cada país. A linha política de cada governo é um resumo do jogo, e um bloco inteiro agir junto (sanção, guerra) também é. As fontes e as exceções estão em [`docs/paises.md`](docs/paises.md).
 
 ## Uma vida inteira · 27/12/2026
 
@@ -233,7 +234,7 @@ flowchart LR
 | 🟢 **H** · A empresa de verdade | o caixa da empresa, o lucro com origem, a pesquisa e desenvolvimento, as fábricas e lojas | ✅ feito (01/11, antes do F2, a seu pedido): o caixa, o produto, o mercado e a quebra por causa |
 | 🟣 **J** · A vida longa | a ciência da longevidade, com etapas até a reversão do envelhecimento e a continuidade do eu | depois |
 | 🟣 **G**, **L**, **M**, **P**, **N** | os impostos um por um; a escola inteira e mais profissões; a civilização; os gráficos; as formas de governo | depois |
-| ⚪ **O** · O mundo | o mapa-múndi e os países de verdade | pede a sua decisão: hoje governos, partidos e países são fictícios por requisito seu |
+| ⚪ **O** · O mundo | o mapa-múndi e os países de verdade | pede a sua decisão: os países já são de verdade; governos e partidos são fictícios por requisito seu |
 
 ## 🎮 O que o jogo tem
 
@@ -274,7 +275,7 @@ flowchart LR
 - Quatro blocos políticos fictícios e o Regime; eleições a cada quatro anos; o seu voto pesa
 - Ser vereador, prefeito, deputado, governador, senador, presidente, monarca ou chefe do Regime; quem governa muda as políticas do país
 - A coroa, o Regime e a ilha passam a quem herda (com a regência até os 18); o poder também se toma: o autogolpe, o golpe e a coroa restaurada no plebiscito
-- Quatro países fictícios lá fora, com o dólar, sanções, acordos e atos de quem governa
+- Quatro blocos de verdade lá fora (USMCA, OCX, União Europeia e Mercosul), com o dólar, sanções, acordos e atos de quem governa
 </details>
 
 <details>

@@ -8,6 +8,7 @@
  * de uma empresa (dona.ts).
  */
 import { indiceDeSalarios } from './campos.ts';
+import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { atualizarDona } from './dona.ts';
 import type { Carencia, DefNacao, Ideologia, RegimeDeNacao } from './esquema.ts';
@@ -144,12 +145,20 @@ function fatorDeRenda(e: EstadoVida, d: DefNacao): number {
   const chefe = chefeDa(e, d.regiao);
   return RENDE * REGIME[regimeDe(e, d)].rende * IDEOLOGIA[d.ideologia].rende * (COMANDO[chefe?.t['traco'] ?? '']?.[0] ?? 1);
 }
+/** O bloco de que o país é membro, nesta vida (ou nada: a maioria dos países não está em nenhum dos quatro). */
+export const blocoDa = (e: EstadoVida, d: DefNacao): Entidade | undefined => (d.bloco ? e.entidades[d.bloco] : undefined);
+/** A relação que conta lá: a do bloco do país; fora dos blocos, a imagem do Brasil no mundo (a média dos quatro). */
+function relacaoCom(e: EstadoVida, d: DefNacao): number {
+  const daqui = blocoDa(e, d)?.n['relacao'];
+  if (daqui !== undefined) return daqui;
+  return PARCEIROS.reduce((s, p) => s + (e.entidades[p]?.n['relacao'] ?? 50), 0) / PARCEIROS.length;
+}
 export function riscoDa(e: EstadoVida, d: DefNacao): number {
-  const relacao = e.entidades[d.bloco]?.n['relacao'] ?? 50;
+  const relacao = relacaoCom(e, d);
   return Math.min(0.2, REGIME[regimeDe(e, d)].risco * POSTURAS[posturaDe(e)].risco * (COMANDO[chefeDa(e, d.regiao)?.t['traco'] ?? '']?.[1] ?? 1) * (relacao < 35 ? 1.6 : 1));
 }
 const posto = (e: EstadoVida, d: DefNacao, passo: number): number => pibDaNacao(e, d) * PRECO.slice(0, passo).reduce((s, x) => s + x, 0);
-export const rendimentoDa = (e: EstadoVida, d: DefNacao): number => (e.entidades[d.bloco]?.q['sancao'] ? 0 : posto(e, d, passoEm(e, d.id)) * fatorDeRenda(e, d));
+export const rendimentoDa = (e: EstadoVida, d: DefNacao): number => (blocoDa(e, d)?.q['sancao'] ? 0 : posto(e, d, passoEm(e, d.id)) * fatorDeRenda(e, d));
 
 export function contaDa(e: EstadoVida, c: Conteudo, d: DefNacao, la = presentes(e, c)): ContaDaNacao {
   const passo = passoEm(e, d.id);
@@ -170,7 +179,7 @@ export function motivoNacao(e: EstadoVida, c: Conteudo, id: string): string | nu
   const d = nacao(c, id);
   if (!d) return 'país desconhecido';
   if (passoEm(e, id) >= PASSOS) return 'a operação lá já está completa';
-  if (e.entidades[d.bloco]?.q['sancao']) return `há sanção ${e.entidades[d.bloco]!.genero === 'f' ? 'da' : 'do'} ${e.entidades[d.bloco]!.nome}, o bloco dela`;
+  if (blocoDa(e, d)?.q['sancao']) return `há sanção ${blocoDa(e, d)!.genero === 'f' ? 'da' : 'do'} ${blocoDa(e, d)!.nome}, o bloco do país`;
   return faltaCaixa(e, contaDa(e, c, d).custo, reais);
 }
 
@@ -180,7 +189,7 @@ export function avancarNa(e: EstadoVida, c: Conteudo, reg: Mudanca[], d: DefNaca
   pagar(e, reg, x, conta.custo, 'exterior', 'nacao');
   porNum(e, reg, `nac_${d.id}`, conta.passo + 1);
   if (conta.passo === 0 && conta.mae) porTxt(e, reg, `mae_${d.id}`, conta.mae);
-  if (e.entidades[d.bloco]) somar(e, reg, d.bloco, 'relacao', 0.4, 'frente');
+  if (d.bloco && e.entidades[d.bloco]) somar(e, reg, d.bloco, 'relacao', 0.4, 'frente');
   return conta;
 }
 
@@ -220,7 +229,7 @@ export function sairDa(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string): 
   receber(e, reg, x, valor, 'exterior', 'nacao');
   porNum(e, reg, `nac_${id}`, 0);
   if (txt(e, `mae_${id}`)) porTxt(e, reg, `mae_${id}`, '');
-  if (e.entidades[d.bloco]) somar(e, reg, d.bloco, 'relacao', -2, 'frente');
+  if (d.bloco && e.entidades[d.bloco]) somar(e, reg, d.bloco, 'relacao', -2, 'frente');
   atualizarDona(e, c, reg, x);
   return { texto: `Você vendeu a operação ${daNacao(d, 'na')} por ${reais(valor)}. Quem dependia dela espera que o comprador também apareça nos dias ruins.`, resumo: `vendeu a operação ${daNacao(d, 'na')}` };
 }
@@ -277,7 +286,7 @@ function conselhosExpandem(e: EstadoVida, c: Conteudo): void {
     const mesa = c.frentes.nacoes
       .filter((d) => {
         const p = passoEm(e, d.id);
-        if (p >= PASSOS || e.entidades[d.bloco]?.q['sancao']) return false;
+        if (p >= PASSOS || blocoDa(e, d)?.q['sancao']) return false;
         if (quem === 'local') return p > 0;
         if (quem === 'regional') return p === 0 && regioes.has(d.regiao);
         return regioes.size < c.frentes.regioes.length ? !regioes.has(d.regiao) : p === 0;

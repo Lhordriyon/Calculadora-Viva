@@ -1469,31 +1469,33 @@
   "estrangeiros": [
     {
       "id": "federacao",
-      "nome": "Federação do Norte",
-      "genero": "f",
-      "descricao": "a superpotência rica do norte, dona do dinheiro do mundo",
+      "nome": "USMCA",
+      "genero": "m",
+      "descricao": "o acordo dos Estados Unidos, do México e do Canadá, a maior economia do mundo e dona do dólar",
+      "paises": "países do USMCA",
       "produtos": "aviões, aço e suco de laranja",
-      "peso": 0.3,
-      "crescimento": 2.2,
+      "peso": 0.15,
+      "crescimento": 2.3,
       "desvio": 1.3,
       "crise": 0.015,
       "rival": "celeste",
       "compra": ["industria", "agro"],
       "relacao": 52,
       "forca": 90,
-      "tamanho": 12.5,
-      "imposto": 0.21,
-      "custoDeVida": 1.9,
-      "cidades": ["Porto Norte", "Nova Albion", "Vale do Ferro"]
+      "tamanho": 15.3,
+      "imposto": 0.26,
+      "custoDeVida": 2.1,
+      "cidades": ["Nova York", "Toronto", "Monterrey"]
     },
     {
       "id": "celeste",
-      "nome": "República Celeste",
+      "nome": "OCX",
       "genero": "f",
-      "descricao": "o gigante industrial do Oriente, que compra tudo o que a terra dá",
+      "descricao": "a Organização para a Cooperação de Xangai: China, Índia, Rússia e mais sete países, com quase metade da população do planeta",
+      "paises": "países da OCX",
       "produtos": "soja, minério e carne",
-      "peso": 0.35,
-      "crescimento": 4.5,
+      "peso": 0.31,
+      "crescimento": 5.2,
       "desvio": 1.5,
       "crise": 0.015,
       "boom": 0.03,
@@ -1501,53 +1503,55 @@
       "compra": ["agro"],
       "relacao": 50,
       "forca": 85,
-      "tamanho": 8.5,
+      "tamanho": 12,
       "imposto": 0.25,
       "custoDeVida": 0.8,
-      "cidades": ["Cidade Celeste", "Porto Jade", "Monte Seda"]
+      "cidades": ["Xangai", "Shenzhen", "Mumbai"]
     },
     {
       "id": "liga",
-      "nome": "Liga Atlântica",
+      "nome": "União Europeia",
       "genero": "f",
-      "descricao": "as velhas democracias do outro lado do oceano, que pagam bem e cobram floresta em pé",
+      "descricao": "vinte e sete democracias do outro lado do oceano, que pagam bem e cobram floresta em pé",
+      "paises": "países da União Europeia",
       "produtos": "café, frutas e celulose",
-      "peso": 0.2,
-      "crescimento": 1.5,
+      "peso": 0.14,
+      "crescimento": 1.8,
       "desvio": 1,
       "crise": 0.01,
       "compra": ["agro", "industria"],
       "relacao": 50,
       "forca": 70,
-      "tamanho": 8.5,
-      "imposto": 0.28,
-      "custoDeVida": 1.7,
-      "cidades": ["Ponta Atlântica", "Baía das Ligas", "Velha Hansa"]
+      "tamanho": 9.4,
+      "imposto": 0.25,
+      "custoDeVida": 1.6,
+      "cidades": ["Lisboa", "Hamburgo", "Milão"]
     },
     {
       "id": "pacto",
-      "nome": "Pacto do Sul",
+      "nome": "Mercosul",
       "genero": "m",
-      "descricao": "os vizinhos do continente, sócios de longa data e de crises frequentes",
+      "descricao": "os vizinhos que dividem o bloco com o Brasil: Argentina, Paraguai, Uruguai e Bolívia",
+      "paises": "vizinhos do Mercosul",
       "produtos": "carros, máquinas e calçados",
-      "peso": 0.15,
-      "crescimento": 2.5,
+      "peso": 0.08,
+      "crescimento": 0.7,
       "desvio": 2,
       "crise": 0.02,
       "compra": ["industria", "comercio"],
       "relacao": 55,
       "forca": 45,
-      "tamanho": 1.5,
-      "imposto": 0.3,
-      "custoDeVida": 0.7,
-      "cidades": ["Porto Austral", "Rio do Pacto", "Alto Andino"]
+      "tamanho": 0.39,
+      "imposto": 0.33,
+      "custoDeVida": 1,
+      "cidades": ["Buenos Aires", "Montevidéu", "Assunção"]
     }
   ],
   "noticias": {
     "crise": {
       "textos": [
         "{ator:O|A} {ator} entrou em crise: [bancos quebrando|a bolsa derretendo|fila no seguro-desemprego de lá]. Aqui, [o dólar acordou nervoso e o noticiário aprendeu a pronunciar o nome do ministro de lá|a bolsa caiu antes do café e o dólar subiu antes do almoço|quem tem dívida em dólar parou de dormir].",
-        "A crise começou n{ator:o|a} {ator} e atravessou o oceano em uma semana: [quem vendia para lá parou de vender|o dólar subiu antes do café|a bolsa daqui caiu por solidariedade]."
+        "A crise começou n{ator:o|a} {ator} e chegou aqui em uma semana: [quem vendia para lá parou de vender|o dólar subiu antes do café|a bolsa daqui caiu por solidariedade]."
       ],
       "resumo": "{ator:o|a} {ator} entrou em crise"
     },
@@ -1559,46 +1563,46 @@
     },
     "sancao": {
       "textos": [
-        "{ator:O|A} {ator} impôs sanções ao Brasil: [{ator.produtos} parados no porto|contas congeladas e voos cancelados|uma lista de empresas proibidas de vender para lá]. O dólar subiu antes da coletiva acabar."
+        "Os {ator.paises} impuseram sanções ao Brasil: [{ator.produtos} parados no porto|contas congeladas e voos cancelados|uma lista de empresas proibidas de vender para lá]. O dólar subiu antes da coletiva acabar."
       ],
-      "resumo": "{ator:o|a} {ator} impôs sanções ao Brasil"
+      "resumo": "os {ator.paises} impuseram sanções ao Brasil"
     },
     "fimDaSancao": {
       "textos": [
-        "{ator:O|A} {ator} suspendeu as sanções: os navios com {ator.produtos} voltaram a sair do porto, e os diplomatas voltaram a sorrir nas fotos.",
-        "{ator:O|A} {ator} suspendeu as sanções sem dizer por quê: [o mercado de lá sentiu falta de {ator.produtos}|os importadores de lá ameaçaram parar o país|a sanção virou piada nos jornais de lá]. O Brasil comemorou como se tivesse ganhado alguma coisa."
+        "Os {ator.paises} suspenderam as sanções: os navios com {ator.produtos} voltaram a sair do porto, e os diplomatas voltaram a sorrir nas fotos.",
+        "Os {ator.paises} suspenderam as sanções sem dizer por quê: [o mercado de lá sentiu falta de {ator.produtos}|os importadores de lá ameaçaram parar o país|a sanção virou piada nos jornais de lá]. O Brasil comemorou como se tivesse ganhado alguma coisa."
       ],
-      "resumo": "{ator:o|a} {ator} suspendeu as sanções ao Brasil"
+      "resumo": "os {ator.paises} suspenderam as sanções ao Brasil"
     },
     "acordo": {
       "textos": [
-        "O Brasil assinou um acordo comercial com {ator:o|a} {ator}: tarifa menor dos dois lados, mais {ator.produtos} indo para lá e [importado mais barato chegando|uma cerimônia com caneta de ouro|um discurso de duas horas sobre \"nova era\"]."
+        "O Brasil assinou um acordo comercial com os {ator.paises}: tarifa menor dos dois lados, mais {ator.produtos} indo para lá e [importado mais barato chegando|uma cerimônia com caneta de ouro|um discurso de duas horas sobre \"nova era\"]."
       ],
-      "resumo": "o Brasil assinou um acordo comercial com {ator:o|a} {ator}"
+      "resumo": "o Brasil assinou um acordo comercial com os {ator.paises}"
     },
     "fimDoAcordo": {
       "textos": [
-        "O acordo com {ator:o|a} {ator} acabou: a relação azedou, as tarifas voltaram e quem vendia {ator.produtos} para lá ficou com o estoque."
+        "O acordo com os {ator.paises} acabou: a relação azedou, as tarifas voltaram e quem vendia {ator.produtos} para lá ficou com o estoque."
       ],
-      "resumo": "o acordo comercial com {ator:o|a} {ator} acabou"
+      "resumo": "o acordo comercial com os {ator.paises} acabou"
     },
     "aproximar": {
       "textos": [
-        "Fez uma visita de Estado {ator:ao|à} {ator}: [tapete vermelho na pista|banquete de doze pratos e nenhum que você reconhecesse|foto apertando a mão por um minuto inteiro]. A relação esquentou, e quem é rival del{ator:e|a} anotou o nome do restaurante."
+        "Fez uma visita de Estado aos {ator.paises}: [tapete vermelho na pista|banquete de doze pratos e nenhum que você reconhecesse|foto apertando a mão por um minuto inteiro]. A relação esquentou, e quem é rival deles anotou o nome do restaurante."
       ],
-      "resumo": "fez uma visita de Estado {ator:ao|à} {ator}"
+      "resumo": "fez uma visita de Estado aos {ator.paises}"
     },
     "assinar": {
       "textos": [
-        "Assinou um acordo comercial com {ator:o|a} {ator}: tarifa menor dos dois lados, mais {ator.produtos} indo para lá e uma caneta de ouro que a assessoria jura que é emprestada."
+        "Assinou um acordo comercial com os {ator.paises}: tarifa menor dos dois lados, mais {ator.produtos} indo para lá e uma caneta de ouro que a assessoria jura que é emprestada."
       ],
-      "resumo": "assinou um acordo comercial com {ator:o|a} {ator}"
+      "resumo": "assinou um acordo comercial com os {ator.paises}"
     },
     "romper": {
       "textos": [
-        "Rompeu com {ator:o|a} {ator}: embaixador chamado de volta, discurso em rede nacional e a bandeira em todas as janelas. A popularidade subiu; a conta, que vem em dólar, chega depois."
+        "Rompeu com os {ator.paises}: embaixadores chamados de volta, discurso em rede nacional e a bandeira em todas as janelas. A popularidade subiu; a conta, que vem em dólar, chega depois."
       ],
-      "resumo": "rompeu relações com {ator:o|a} {ator}"
+      "resumo": "rompeu relações com os {ator.paises}"
     },
     "cura": {
       "textos": [
@@ -1626,33 +1630,33 @@
     },
     "guerra": {
       "textos": [
-        "Depois de [meses de sanção e ameaça|um incidente na fronteira que cada lado conta de um jeito|um navio parado no lugar errado], o Brasil está em guerra com {ator:o|a} {ator}. Ninguém sabe quanto vai durar; o noticiário já tem vinheta."
+        "Depois de [meses de sanção e ameaça|um incidente na fronteira que cada lado conta de um jeito|um navio parado no lugar errado], o Brasil está em guerra com os {ator.paises}. Ninguém sabe quanto vai durar; o noticiário já tem vinheta."
       ],
-      "resumo": "o Brasil entrou em guerra com {ator:o|a} {ator}"
+      "resumo": "o Brasil entrou em guerra com os {ator.paises}"
     },
     "vitoria": {
       "textos": [
-        "{ator:O|A} {ator} recuou: a guerra acabou com o Brasil de pé, a dívida mais alta e [muita gente que não voltou|cidades inteiras esperando a reconstrução]. Ninguém soltou fogos por muito tempo."
+        "Os {ator.paises} recuaram: a guerra acabou com o Brasil de pé, a dívida mais alta e [muita gente que não voltou|cidades inteiras esperando a reconstrução]. Ninguém soltou fogos por muito tempo."
       ],
-      "resumo": "a guerra com {ator:o|a} {ator} acabou com o outro lado recuando"
+      "resumo": "a guerra com os {ator.paises} acabou com o outro lado recuando"
     },
     "derrota": {
       "textos": [
-        "A guerra com {ator:o|a} {ator} acabou mal: o acordo de paz custa uma reparação bilionária, e [o governo fala em \"página virada\"|a oposição fala em \"humilhação\"]. A conta vai para a dívida, e a dívida vai para os netos."
+        "A guerra com os {ator.paises} acabou mal: o acordo de paz custa uma reparação bilionária, e [o governo fala em \"página virada\"|a oposição fala em \"humilhação\"]. A conta vai para a dívida, e a dívida vai para os netos."
       ],
-      "resumo": "a guerra com {ator:o|a} {ator} acabou com uma reparação"
+      "resumo": "a guerra com os {ator.paises} acabou com uma reparação"
     },
     "cessarFogo": {
       "textos": [
-        "Cessar-fogo com {ator:o|a} {ator}: as armas param, as sanções continuam e ninguém assina nada. [A fronteira virou um corredor de diplomatas.|Os dois lados dizem que ganharam.]"
+        "Cessar-fogo com os {ator.paises}: as armas param, as sanções continuam e ninguém assina nada. [A fronteira virou um corredor de diplomatas.|Os dois lados dizem que ganharam.]"
       ],
-      "resumo": "o Brasil e {ator:o|a} {ator} pararam a guerra num cessar-fogo"
+      "resumo": "o Brasil e os {ator.paises} pararam a guerra num cessar-fogo"
     },
     "paz": {
       "textos": [
-        "Pediu a paz {ator:ao|à} {ator}: [uma carta levada pelo embaixador de um país neutro|um discurso em rede nacional pedindo negociação|uma ligação de madrugada para o outro palácio]. A resposta vem em semanas; a guerra, enquanto isso, continua."
+        "Pediu a paz aos {ator.paises}: [uma carta levada pelo embaixador de um país neutro|um discurso em rede nacional pedindo negociação|uma ligação de madrugada para o outro lado]. A resposta vem em semanas; a guerra, enquanto isso, continua."
       ],
-      "resumo": "pediu a paz {ator:ao|à} {ator}"
+      "resumo": "pediu a paz aos {ator.paises}"
     }
   },
   "fases": [

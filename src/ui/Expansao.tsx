@@ -9,7 +9,7 @@ import { empresasDe } from '../motor/campos.ts';
 import { custoDoPasso, geracaoDa, linhaEscolhida, linhasProntas, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
-import { ALCADAS, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
+import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
 import type { Proximo } from '../motor/proximos.ts';
 import { capitalizar, formatarDinheiro as reais } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
@@ -125,12 +125,12 @@ function CartaoDoPais({ d, ...p }: PropsDaFrente & { d: DefNacao }) {
   const conta = contaDa(vida, conteudo, d);
   const r = REGIME[regimeDe(vida, d)];
   const mae = conteudo.frentes.nacoes.find((x) => x.id === txt(vida, `mae_${d.id}`));
-  const bloco = vida.entidades[d.bloco];
+  const bloco = blocoDa(vida, d);
   return (
     <div class="empresa-cartao">
       <p class="nota">
         {pessoas(d.populacao)} · renda de {reais(d.renda * 1000)} por pessoa ao ano · {r.nome}, de linha {IDEOLOGIA[d.ideologia].nome} · {FE[d.fe]}
-        {bloco ? ` · bloco: ${bloco.nome}` : ''}. {r.jeito}
+        {bloco ? ` · membro ${bloco.genero === 'f' ? 'da' : 'do'} ${bloco.nome}` : ''}. {r.jeito}
       </p>
       <p class="nota">
         {paisRico(d) ? 'Onde dá para melhorar' : 'O que o Estado não entrega'}: {d.carencias.map((x) => (paisRico(d) ? SERVICO[x].leva : SERVICO[x].falta)).join(', ')}.{mae ? ` Quem abriu foi a operação ${daNacao(mae, 'da')}.` : ''}

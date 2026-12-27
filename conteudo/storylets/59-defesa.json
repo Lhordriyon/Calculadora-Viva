@@ -4,12 +4,12 @@
     "apenasAgendado": true,
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.guerra"] },
-    "texto": "Com a guerra contra {ator:o|a} {ator}, chegou a carta da convocação: quartel em quinze dias, documento, roupa de frio e nenhuma pergunta. Veio com carimbo vermelho e um formulário em três vias.",
+    "texto": "Com a guerra contra os {ator.paises}, chegou a carta da convocação: quartel em quinze dias, documento, roupa de frio e nenhuma pergunta. Veio com carimbo vermelho e um formulário em três vias.",
     "resumo": "recebeu a carta da convocação para a guerra",
     "escolhas": [
       {
         "texto": "Se apresentar no quartel",
-        "resumo": "se apresentou no quartel para a guerra contra {ator:o|a} {ator}",
+        "resumo": "se apresentou no quartel para a guerra contra os {ator.paises}",
         "resultado": {
           "texto": "Meses de farda, frio e espera. Você voltou inteiro por fora, com um apelido que ninguém em casa entende e o sono mais leve do que antes.",
           "efeitos": { "marcas": ["veterano"], "saude": -4, "felicidade": -4, "eu.influencia": 2 }
@@ -83,7 +83,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.guerra"] },
     "peso": 10,
-    "texto": "Com a guerra contra {ator:o|a} {ator}, o mercado limitou o arroz, o óleo e a gasolina: duas unidades por CPF e fila desde as cinco da manhã. O vizinho do 302 já tem um quartinho só de lata.",
+    "texto": "Com a guerra contra os {ator.paises}, o mercado limitou o arroz, o óleo e a gasolina: duas unidades por CPF e fila desde as cinco da manhã. O vizinho do 302 já tem um quartinho só de lata.",
     "resumo": "viveu o racionamento da guerra",
     "escolhas": [
       {
@@ -118,7 +118,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.guerra"], "cargo": false, "renda": { "min": 1 }, "patrimonio": { "max": 3000000 }, "semMarcas": ["aposentado"] },
     "peso": 10,
-    "texto": "A fábrica de [panelas|autopeças|geladeiras] da cidade virou fábrica de munição para a guerra contra {ator:o|a} {ator}: hora extra em dobro, turno da noite e ninguém fala do que sai pelo portão dos fundos.",
+    "texto": "A fábrica de [panelas|autopeças|geladeiras] da cidade virou fábrica de munição para a guerra contra os {ator.paises}: hora extra em dobro, turno da noite e ninguém fala do que sai pelo portão dos fundos.",
     "resumo": "teve a chance de um turno extra numa fábrica de munição",
     "escolhas": [
       {
@@ -145,7 +145,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.guerra"] },
     "peso": 10,
-    "texto": "Por causa da guerra contra {ator:o|a} {ator}, a escola fez um simulado de abrigo: todo mundo embaixo da carteira, contando até cem. O professor de história ficou mais sério do que o normal.",
+    "texto": "Por causa da guerra contra os {ator.paises}, a escola fez um simulado de abrigo: todo mundo embaixo da carteira, contando até cem. O professor de história ficou mais sério do que o normal.",
     "resumo": "fez um simulado de abrigo na escola por causa da guerra",
     "escolhas": [
       {

@@ -15,7 +15,19 @@ Os países de `conteudo/frentes.json › nacoes` são os de verdade desde 27/12/
 ## O que não é dado, é leitura
 
 - **A linha do governo** (liberal, conservadora, social…) resume um governo inteiro numa palavra. Os que trocaram em 2026 e apareceram nas buscas (Colômbia, Peru, Hungria, Eslovênia, Bulgária, Israel, Nepal, Bangladesh, Cabo Verde) estão atualizados; os outros não foram conferidos um a um. Ela muda pouco a conta.
-- **O bloco** é do jogo. Os quatro blocos do mundo lá fora (`mundo.json › estrangeiros`) são fictícios.
+- **O bloco** é o de verdade, e só para quem é membro: USMCA (3 países), Organização para a Cooperação de Xangai, a OCX (10), União Europeia (27) e Mercosul (Argentina, Paraguai, Uruguai e Bolívia, além do Brasil; a Venezuela está suspensa). Os outros 150 não estão em nenhum dos quatro: a sanção de um bloco não os alcança, e lá conta a imagem do Brasil no mundo (a média das quatro relações).
+
+## Os quatro blocos (`mundo.json › estrangeiros`)
+
+| Dado | De onde vem |
+|---|---|
+| Tamanho (PIB do bloco ÷ PIB do Brasil) e resto do mundo | Banco Mundial, `NY.GDP.MKTP.CD`, último ano publicado: USMCA 15,3; OCX 12,0; União Europeia 9,4; Mercosul sem o Brasil 0,39; o resto, 14 |
+| Crescimento de sempre | Banco Mundial, `NY.GDP.MKTP.KD.ZG`, média de 2016 a 2025 pesada pelo PIB: 2,3; 5,2; 1,8; 0,7 |
+| Custo de vida | Banco Mundial, nível de preços (PIB em dólar ÷ PIB em paridade de compra) diante do Brasil: 2,1; 0,8; 1,6; 1,0 |
+| Parte do que o Brasil vende lá fora | MDIC/Secex e Comtrade, 2025, sobre US$ 348,7 bilhões. USMCA 15% (Estados Unidos 10,8, México 2,2, Canadá 2,1). OCX 31% (China 28,7 e Índia 2; os outros oito são uma estimativa por baixo). União Europeia 14%. Mercosul 8% (US$ 25,7 bilhões, mais uma estimativa para a Bolívia) |
+| Imposto das empresas | Aproximação das alíquotas nominais dos maiores países de cada bloco: 26%, 25%, 25% e 33% |
+
+O que é do jogo: a relação de partida, a força militar, a chance de crise e a ideia de um bloco inteiro agir junto (sanção, acordo, guerra). Na vida real, quem sanciona e declara guerra são os países; por isso os textos falam dos "países do USMCA" e dos "vizinhos do Mercosul". A crise de um bloco chega aqui pelo que o Brasil vende para lá ou pelo tamanho da economia dele, o que pesar mais.
 - **Depois de 2026** o mundo é o da partida: governos mudam por sorteio, e nada ali é previsão.
 
 ## Exceções

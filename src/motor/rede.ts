@@ -5,37 +5,11 @@ import { movimentar } from './economia.ts';
 import { ENSAIOS, RAMOS, RAMO_IDS, type Ramo, type Rotina } from './fronteiras.ts';
 import { cadeira, descobriu, eu, noticia, pais, prontas, sorte, unidade } from './laboratorio.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
-import { governoAtual, jogadorGoverna, nomeDoGoverno } from './pais.ts';
 import { impostoDaEmpresa } from './negocio.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const REGIOES = ['pais', ...PARCEIROS] as const;
 export type Regiao = 'pais' | Parceiro;
-const blocos = {
-  pais: ['Presidência', 'República', 'Pluralismo', 'Tradições cristãs, afro-brasileiras e outras'],
-  federacao: ['Presidência', 'Federação', 'Liberalismo', 'Comunidades cristãs e seculares'],
-  celeste: ['Conselho de Estado', 'República', 'Desenvolvimentismo', 'Tradições orientais e seculares'],
-  liga: ['Chancelaria', 'União parlamentar', 'Social-democracia', 'Comunidades religiosas e seculares'],
-  pacto: ['Secretaria rotativa', 'Confederação', 'Cooperativismo', 'Tradições locais e cristãs'],
-};
-const representantes = [
-  ['Rosa Freire', 'Levi Campos', 'Eva Luz'], ['Maya Wells', 'Sam Foster', 'Ali Reed'],
-  ['Lin Wei', 'Jin Wang', 'Min Li'], ['Elisa Klein', 'Davi Morel', 'Sofia Costa'], ['Luz Rocha', 'Mila Cruz', 'Caio Reis'],
-];
-export function ficha(e: EstadoVida, c: Conteudo, id: Regiao) {
-  const [cargo, forma, linha, cultura] = blocos[id];
-  const br = id === 'pais';
-  const lider = representantes[REGIOES.indexOf(id)]![(Math.floor(e.ano / 4) + e.semente % 3 + 3) % 3];
-  const regime = br && pais(e).q['regime'];
-  const voce = br && jogadorGoverna(e, c) && governoAtual(e) === 'voce';
-  const eleicao = br && !voce ? e.historico.findLast(h => h.ref?.startsWith('governo:')) : undefined;
-  return {
-    cargo: voce ? c.mundo.cargos.find(x => x.id === eu(e).t['cargo'])?.nome.split('|')[eu(e).genero === 'f' ? 1 : 0] ?? cargo : regime ? 'Chefia de Estado' : cargo,
-    forma: regime ? 'Regime' : br && eu(e).t['cargo'] === 'rei' && voce ? 'Monarquia' : forma,
-    linha: br ? nomeDoGoverno(e, c) : linha,
-    cultura, lider: voce ? eu(e).nome : lider, eleicao: eleicao?.ano,
-  };
-}
 export const adesao = (e: EstadoVida, id: Regiao) => pais(e).n['rede_' + id] ?? 0;
 export const convenios = (e: EstadoVida) => REGIOES.filter(id => adesao(e, id) > 0);
 export const participacao = (e: EstadoVida) => pais(e).n['carta_h'] ?? 0;

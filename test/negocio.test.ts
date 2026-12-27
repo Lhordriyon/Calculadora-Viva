@@ -107,7 +107,7 @@ describe('o negócio de verdade (bloco H)', () => {
     const comExportacao = empresaDe(e)!.n['receita']!;
     expect(e.historico.at(-1)!.mudancas?.some((m) => m.r === 'exportacao' && m.p === 'federacao')).toBe(true);
     // A sanção chega (com a entrada que a causou), e a porta fecha.
-    const sancao = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: 'teste:sancao', texto: 'sanção', resumo: 'a Federação sancionou o Brasil' });
+    const sancao = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: 'teste:sancao', texto: 'sanção', resumo: 'o USMCA sancionou o Brasil' });
     const reg: Mudanca[] = [];
     ganhar(e, reg, 'federacao', 'sancao', sancao.id);
     lancar(e, sancao, reg);

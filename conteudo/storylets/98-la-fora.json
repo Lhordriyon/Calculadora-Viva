@@ -137,7 +137,7 @@
       "semMarcas": ["salario_em_dolar", "aposentado", "servidor", "empreendedor", "socio", "herdeiro_negocio"]
     },
     "peso": 2,
-    "texto": "Uma empresa d{ator:o|a} {ator} quer você em trabalho remoto, pagando em dólar: [reunião às seis da manhã|um chefe que diz \"awesome\" para tudo|plano de saúde que só vale lá].",
+    "texto": "Uma empresa de {ator.cidade} quer você em trabalho remoto, pagando em dólar: [reunião às seis da manhã|um chefe que diz \"awesome\" para tudo|plano de saúde que só vale lá].",
     "resumo": "recebeu proposta de trabalho remoto em dólar",
     "escolhas": [
       {
@@ -281,7 +281,7 @@
       "semMarcas": ["aposentado", "servidor"]
     },
     "peso": 4,
-    "texto": "Com a sanção d{ator:o|a} {ator}, {ator.produtos} estão parados no porto, e o seu trabalho parou junto: [férias coletivas sem data para acabar|turno cortado pela metade|o patrão fala em \"reestruturação\"].",
+    "texto": "Com a sanção dos {ator.paises}, {ator.produtos} estão parados no porto, e o seu trabalho parou junto: [férias coletivas sem data para acabar|turno cortado pela metade|o patrão fala em \"reestruturação\"].",
     "resumo": "viu a sanção de fora parar o próprio trabalho",
     "escolhas": [
       {
@@ -328,7 +328,7 @@
       "semMarcas": ["aposentado"]
     },
     "peso": 3,
-    "texto": "O acordo com {ator:o|a} {ator} abriu mercado: a sua firma começou a vender {ator.produtos} para lá, e [o chefe aprendeu duas palavras na língua deles|chegou um contêiner de pedidos|a planilha ganhou uma coluna em dólar].",
+    "texto": "O acordo com os {ator.paises} abriu mercado: a sua firma começou a vender {ator.produtos} para lá, e [o chefe aprendeu duas palavras na língua deles|chegou um contêiner de pedidos|a planilha ganhou uma coluna em dólar].",
     "resumo": "viu o acordo de fora abrir mercado para a firma",
     "escolhas": [
       {
@@ -363,7 +363,7 @@
     "preferir": "+ator.relacao",
     "condicoes": { "ator.relacao": { "min": 55 }, "patrimonio": { "min": 80000 }, "semMarcas": ["viajou_para_fora"] },
     "peso": 2,
-    "texto": "O visto para {ator:o|a} {ator} saiu, as passagens estão em promoção e [a sua amiga já montou o roteiro|o hotel tem foto bonita demais para ser verdade|o guia de viagem pesa mais que a mala].",
+    "texto": "As passagens para {ator.cidade} estão em promoção, o passaporte está em dia e [a sua amiga já montou o roteiro|o hotel tem foto bonita demais para ser verdade|o guia de viagem pesa mais que a mala].",
     "resumo": "teve a chance de viajar para fora",
     "escolhas": [
       {
@@ -419,7 +419,7 @@
     "preferir": "+ator.relacao",
     "condicoes": { "inteligencia": { "min": 58 }, "ator.relacao": { "min": 40 }, "semMarcas": ["fala_ingles"] },
     "peso": 2,
-    "texto": "Abriu uma bolsa de estudos n{ator:o|a} {ator}: um ano de faculdade lá, [casa de família incluída|com uma prova em língua estrangeira|e um formulário de vinte páginas].",
+    "texto": "Abriu uma bolsa de estudos em {ator.cidade}: um ano de faculdade lá, [casa de família incluída|com uma prova em língua estrangeira|e um formulário de vinte páginas].",
     "resumo": "teve a chance de estudar fora",
     "escolhas": [
       {
@@ -452,7 +452,7 @@
     "peso": 3,
     "repetivel": true,
     "intervalo": 6,
-    "texto": "A cúpula internacional deste ano é n{ator:o|a} {ator}, e o anfitrião quer [uma foto apertando a sua mão|o seu apoio numa votação que ninguém entende|que o Brasil compre mais {ator.produtos} deles].",
+    "texto": "A cúpula internacional deste ano é em {ator.cidade}, e o anfitrião quer [uma foto apertando a sua mão|o seu apoio numa votação que ninguém entende|que o Brasil compre mais {ator.produtos} deles].",
     "resumo": "foi à cúpula internacional",
     "escolhas": [
       {
@@ -487,7 +487,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 30 } },
     "peso": 3,
-    "texto": "O embaixador d{ator:o|a} {ator} pede uma audiência e um favor: [tarifa menor para os produtos deles|que o Brasil vote com eles no conselho internacional|uma base de pesquisa no litoral, \"só para ciência\"].",
+    "texto": "O embaixador que fala pelos {ator.paises} pede uma audiência e um favor: [tarifa menor para os produtos deles|que o Brasil vote com eles no conselho internacional|uma base de pesquisa no litoral, \"só para ciência\"].",
     "resumo": "recebeu um pedido de um embaixador",
     "escolhas": [
       {
@@ -530,7 +530,7 @@
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "max": 32 }, "semMarcas": ["ator.sancao"] },
     "peso": 5,
     "tensao": 2,
-    "texto": "{ator:O|A} {ator} ameaça sanções se o Brasil não [baixar as tarifas|mudar de lado na votação internacional|soltar um navio deles retido no porto]. O dólar já subiu de nervoso.",
+    "texto": "Os {ator.paises} ameaçam impor sanções se o Brasil não [baixar as tarifas|mudar de lado na votação internacional|soltar um navio deles retido no porto]. O dólar já subiu de nervoso.",
     "resumo": "recebeu uma ameaça de sanções de fora",
     "escolhas": [
       {
@@ -572,22 +572,22 @@
     "condicoes": { "pais.governo": "voce", "federacao.relacao": { "min": 30 }, "celeste.relacao": { "min": 30 } },
     "peso": 2,
     "tensao": 2,
-    "texto": "A Federação do Norte e a República Celeste entraram em guerra comercial, e as duas querem o Brasil do seu lado: uma compra o aço, a outra, a soja. O telefone toca de hora em hora, em dois fusos.",
+    "texto": "Os Estados Unidos e a China entraram em guerra comercial, e cada um puxou o seu bloco: o USMCA compra o aço do Brasil; a OCX, a soja. Os dois querem você do lado deles. O telefone toca de hora em hora, em dois fusos.",
     "resumo": "viu duas potências disputarem o Brasil",
     "escolhas": [
       {
-        "texto": "Ficar com a Federação do Norte",
-        "resumo": "ficou do lado da Federação do Norte na guerra comercial",
+        "texto": "Ficar com os Estados Unidos e o USMCA",
+        "resumo": "ficou do lado dos Estados Unidos na guerra comercial",
         "resultado": {
-          "texto": "A Federação agradeceu com investimento; a Celeste, com silêncio e menos navio de soja.",
+          "texto": "Washington agradeceu com investimento; Pequim, com silêncio e menos navio de soja.",
           "efeitos": { "federacao.relacao": 15, "celeste.relacao": -15 }
         }
       },
       {
-        "texto": "Ficar com a República Celeste",
-        "resumo": "ficou do lado da República Celeste na guerra comercial",
+        "texto": "Ficar com a China e a OCX",
+        "resumo": "ficou do lado da China na guerra comercial",
         "resultado": {
-          "texto": "A Celeste dobrou a compra de soja; a Federação passou a olhar o aço daqui com lupa.",
+          "texto": "Pequim dobrou a compra de soja; Washington passou a olhar o aço daqui com lupa.",
           "efeitos": { "celeste.relacao": 15, "federacao.relacao": -15 }
         }
       },
@@ -595,7 +595,7 @@
         "texto": "Não escolher lado",
         "resumo": "ficou neutr{o|a} na guerra comercial entre potências",
         "resultado": {
-          "texto": "Vendeu para as duas e não agradou nenhuma. Na diplomacia, isso tem nome: tradição.",
+          "texto": "Vendeu para os dois e não agradou nenhum. Na diplomacia, isso tem nome: tradição.",
           "efeitos": { "federacao.relacao": -3, "celeste.relacao": -3, "eu.popularidade": 1 }
         }
       }

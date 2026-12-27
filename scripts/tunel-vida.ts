@@ -107,7 +107,7 @@ export interface ForaDaVida {
   repasse: [number, number][];
   /** Por empresa e ano: [setor, crescimento do valor, quanto o dólar andou]. */
   setores: [string, number, number][];
-  /** Por governo: anos e as sanções e os acordos que começaram (os da Celeste à parte: a rival dela é a Federação). */
+  /** Por governo: anos e as sanções e os acordos que começaram (os da OCX à parte: a rival dela é o USMCA). */
   porGoverno: Record<string, { anos: number; sancoes: number; acordos: number; sancoesDaCeleste: number }>;
 }
 

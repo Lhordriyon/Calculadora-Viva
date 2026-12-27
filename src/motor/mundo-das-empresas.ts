@@ -61,7 +61,7 @@ export function custoDaCidadeDeFora(c: Conteudo, cidade: string | undefined): nu
   return c.mundo.estrangeiros.find((x) => x.cidades.includes(cidade))?.custoDeVida;
 }
 
-/** O nome do país com o artigo: "a Liga Atlântica", "o Pacto do Sul". */
+/** O nome do país com o artigo: "a União Europeia", "o Mercosul". */
 export function oPais(c: Conteudo, pais: Parceiro, forma: 'a' | 'da' | 'na' = 'a'): string {
   const def = defDoPais(c, pais);
   const f = def?.genero === 'f';

@@ -520,7 +520,7 @@ export const HOLDING = { estrutura: 150_000 } as const;
  */
 export const PRODUTO = { envelhece: 8, porAno: 1.5, maximo: 10, custo: 0.04, minimo: 20_000, qualidade: 6, marca: 4, intervalo: 2 } as const;
 /** O resto do mundo, fora do Brasil e dos quatro países de fora: quantas vezes o PIB do Brasil (o planeta dá umas 50). */
-export const RESTO_DO_MUNDO = 19;
+export const RESTO_DO_MUNDO = 14;
 export const UNIDADES = {
   maximo: 8,
   pesoDaCidade: 0.4,
@@ -675,9 +675,11 @@ export const PERSISTENCIA_DE_FORA = 0.6;
 export const CHOQUE_LA_FORA = { crise: -4, boom: 3 } as const;
 /** Um país de fora com este peso no comércio passa o choque inteiro ao Brasil; os menores, uma parte. */
 export const PESO_CHEIO = 0.3;
+/** A economia (em PIBs do Brasil) cuja crise chega inteira aqui, mesmo comprando pouco: os Estados Unidos em 2008. */
+export const TAMANHO_CHEIO = 12;
 /** Quanto do que o mundo compra a mais (ou a menos) vira crescimento aqui: por ponto de crescimento lá, vezes o peso dele. */
 export const PESO_DA_DEMANDA_EXTERNA = 0.15;
-/** Sanção e acordo: pontos de crescimento por ano aqui, vezes o peso do país (a Celeste pesa 0,35). */
+/** Sanção e acordo: pontos de crescimento por ano aqui, vezes o peso do país (a OCX pesa 0,31). */
 export const CUSTO_DA_SANCAO = 1.2;
 export const GANHO_DO_ACORDO = 0.5;
 /** A relação anda este tanto do caminho até o alvo por ano, com sorte (pontos). */

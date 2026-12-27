@@ -606,9 +606,9 @@ function AbrirFilial({ vida, conteudo, aoOperar }: Base) {
   return (
     <>
       <p class="nota camadas">
-        <b>Uma filial lá fora.</b> É uma empresa do grupo noutro país: vende no mercado de lá, paga o imposto de lá ({Math.round((def?.imposto ?? 0) * 100)}%), ganha com o dólar alto e sente a relação com o Brasil. {capitalizar(def?.descricao ?? '')}; a economia de lá é {def?.tamanho.toLocaleString('pt-BR')} vezes a do Brasil.
+        <b>Uma filial lá fora.</b> É uma empresa do grupo num bloco de países: vende no mercado de lá, paga o imposto de lá ({Math.round((def?.imposto ?? 0) * 100)}%), ganha com o dólar alto e sente a relação com o Brasil. {capitalizar(def?.descricao ?? '')}; a economia de lá é {def?.tamanho.toLocaleString('pt-BR')} vezes a do Brasil.
       </p>
-      <div class="escolhas-origem" role="group" aria-label="O país da filial">
+      <div class="escolhas-origem" role="group" aria-label="O bloco da filial">
         {PARCEIROS.map((p) => (
           <button type="button" class="chip-origem" key={p} aria-pressed={pais === p} onClick={() => setPais(p)}>
             {nomeDoPais(conteudo, p)}

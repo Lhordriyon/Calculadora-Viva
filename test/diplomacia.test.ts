@@ -112,8 +112,8 @@ describe('a relação, as sanções e os acordos', () => {
 
   it('relação no chão vira sanção: uma notícia do mundo com o país como ator, que aponta a decisão que esfriou a relação; e acaba quando a relação volta', () => {
     const e = adulto(2);
-    // A decisão: quem governava rompeu com a Celeste (o ato da folha País), e a relação ficou no chão.
-    const ato = lancar(e, novaEntrada(e, { tipo: 'dinheiro', causa: 'acao', ref: 'pais:diplomacia', texto: 'Rompeu.', resumo: 'rompeu relações com a República Celeste' }), [{ c: 'celeste.relacao', d: -50 }]);
+    // A decisão: quem governava rompeu com a OCX (o ato da folha País), e a relação ficou no chão.
+    const ato = lancar(e, novaEntrada(e, { tipo: 'dinheiro', causa: 'acao', ref: 'pais:diplomacia', texto: 'Rompeu.', resumo: 'rompeu relações com os países da OCX' }), [{ c: 'celeste.relacao', d: -50 }]);
     let sancao: number | undefined;
     for (let ano = 0; ano < 15 && sancao === undefined; ano++) {
       e.entidades['celeste']!.n['relacao'] = 0;
@@ -126,7 +126,7 @@ describe('a relação, as sanções e os acordos', () => {
     const noticia = e.historico.find((h) => h.id === sancao)!;
     expect(noticia).toMatchObject({ tipo: 'mundo', ref: 'exterior:sancao:celeste', ator: 'celeste' });
     expect(noticia.causas).toContain(ato.id);
-    expect(porqueDe(noticia, new Map(e.historico.map((h) => [h.id, h])))?.texto).toBe('você rompeu relações com a República Celeste');
+    expect(porqueDe(noticia, new Map(e.historico.map((h) => [h.id, h])))?.texto).toBe('você rompeu relações com os países da OCX');
     // A relação volta para o alvo (o centrão não puxa para nenhum lado) e a sanção acaba.
     for (let ano = 0; ano < 30 && e.entidades['celeste']!.q['sancao']; ano++) {
       e.ano++;
@@ -174,7 +174,7 @@ describe('o que chega aqui', () => {
 
   it('a crise de fora que vira a fase daqui é a primeira causa da virada', () => {
     const e = adulto(5);
-    const noticia = lancar(e, novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: 'exterior:crise:federacao', ator: 'federacao', texto: 'Crise lá.', resumo: 'a Federação do Norte entrou em crise' }), []);
+    const noticia = lancar(e, novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: 'exterior:crise:federacao', ator: 'federacao', texto: 'Crise lá.', resumo: 'o USMCA entrou em crise' }), []);
     anoDoPais(e, c, [], { choque: -9, deFora: 'crise', origem: noticia.id, cambio: 0 });
     expect(['recessao', 'crise']).toContain(faseDe(e));
     const virada = e.historico.findLast((h) => h.ref?.startsWith('ciclo:'))!;

@@ -312,7 +312,7 @@ describe('a guerra', () => {
     expect(desfechos.vitoria).toBeGreaterThan(10);
     expect(desfechos.derrota).toBeGreaterThan(10);
     expect(desfechos.cessarFogo).toBeGreaterThan(10);
-    // Com 60 de capacidade contra os 85 da Celeste, a derrota é mais provável que a vitória.
+    // Com 60 de capacidade contra os 85 da OCX, a derrota é mais provável que a vitória.
     expect(desfechos.derrota).toBeGreaterThan(desfechos.vitoria);
   });
 
@@ -338,7 +338,7 @@ describe('a guerra', () => {
     const pedido = operar(e, c, { tipo: 'paz' });
     expect(pedido.ref).toBe('defesa:paz');
     expect(pedido.causas).toEqual([comeco.id]);
-    expect(pedido.texto).toContain('Celeste');
+    expect(pedido.texto).toContain('OCX');
     expect(e.entidades['celeste']!.n['relacao']! - rel).toBeCloseTo(DEFESA.paz.relacao, 5);
     expect(motivoParaNaoOperar(e, c, { tipo: 'paz' })).toBe('um pedido de paz por ano');
     // Visitar ou romper com quem está em guerra com o Brasil não cabe.
@@ -381,7 +381,7 @@ describe('a guerra', () => {
 });
 
 describe('uma vida com guerra', () => {
-  /** Uma vida que nasce com a Celeste sancionando e o quartel vazio, jogada até o fim (o começo é o retrato depois disso). */
+  /** Uma vida que nasce com a OCX sancionando e o quartel vazio, jogada até o fim (o começo é o retrato depois disso). */
   function vidaComGuerra(): { e: EstadoVida; inicio: Map<string, Record<string, number>> } {
     for (let k = 0; k < 40; k++) {
       const e = nascer(c, { semente: misturar(4040, k), ano: 2026 });

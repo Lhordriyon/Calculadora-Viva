@@ -11,7 +11,7 @@ import type { Conteudo } from './conteudo.ts';
 import { editaisDoAno, ministroDe, MINISTERIOS, motivoDoLance } from './estado.ts';
 import { motivoFrente, type EscolhaDeFrente } from './frente-operar.ts';
 import { livreDe, num, operadora } from './frentes.ts';
-import { ALCADAS, contaDa, daNacao, passoEm, oQueFalta } from './nacoes.ts';
+import { ALCADAS, blocoDa, contaDa, daNacao, passoEm, oQueFalta } from './nacoes.ts';
 import { custoDoNegocio, negociosDo, temNegocio } from './negocios.ts';
 import { jogadorGoverna } from './pais.ts';
 import { bonusNaMesa } from './salario.ts';
@@ -61,7 +61,7 @@ export function proximosPassos(e: EstadoVida, c: Conteudo, quantos = 3): Proximo
   const la = c.frentes.nacoes.filter((d) => passoEm(e, d.id) > 0);
   let melhor: { d: (typeof la)[number]; conta: ReturnType<typeof contaDa>; nota: number } | undefined;
   for (const d of c.frentes.nacoes) {
-    if (passoEm(e, d.id) > 0 || e.entidades[d.bloco]?.q['sancao']) continue;
+    if (passoEm(e, d.id) > 0 || blocoDa(e, d)?.q['sancao']) continue;
     const conta = contaDa(e, c, d, la);
     if (conta.custo > livre / 3) continue;
     const nota = (conta.rende / conta.custo) * (1 - Math.min(0.9, conta.risco * 6)) * Math.log10(conta.custo);
