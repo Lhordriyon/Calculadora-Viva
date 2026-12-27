@@ -129,7 +129,7 @@ function CartaoDoPais({ d, ...p }: PropsDaFrente & { d: DefNacao }) {
   return (
     <div class="empresa-cartao">
       <p class="nota">
-        {pessoas(d.populacao)} · renda de {reais(d.renda * 1000)} por pessoa ao ano · {r.nome}, governo de linha {IDEOLOGIA[d.ideologia].nome} · {FE[d.fe]}
+        {pessoas(d.populacao)} · renda de {reais(d.renda * 1000)} por pessoa ao ano · {r.nome}, de linha {IDEOLOGIA[d.ideologia].nome} · {FE[d.fe]}
         {bloco ? ` · bloco: ${bloco.nome}` : ''}. {r.jeito}
       </p>
       <p class="nota">
