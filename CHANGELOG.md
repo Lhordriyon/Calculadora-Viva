@@ -11,6 +11,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **Quem age é gente:** sanção, acordo, guerra e visita falam dos "países da OCX" e dos "vizinhos do Mercosul"; viagem, bolsa e trabalho, de uma cidade de lá.
 - **A crise de fora** chega pela venda para lá ou pelo tamanho da economia deles, o maior dos dois.
 - **Save antigo dos blocos** (`diplomacia.ts › batizarBlocos`): bloco, filial e cidade ganham o nome de agora; o que já foi escrito na linha do tempo fica.
+- **Metas em 10.000 vidas:** nenhuma conta quebrou. Voltaram ao verde a duração das crises e a bolsa que anda com o mercado (0,27). Ficaram por um triz no vermelho os segredos (14,8% de 15%), a subida do mais rico ao mais pobre (2,9% de 3,0%) e as assinaturas (892 de 893). O maior save da amostra foi a 1.241 KB (a mediana, 572 KB, não mudou).
 - **Artigo certo:** "em Portugal", "nos Estados Unidos", "pelo Japão", e o plural no verbo.
 - **Governo com pouca eleição livre:** regime novo, definido por um índice do Banco Mundial.
 - **Troca de governo sorteada:** só entre formas que um país de hoje adota (voto, eleição de fachada ou farda), e nunca no Vaticano.
