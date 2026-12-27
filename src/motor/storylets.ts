@@ -227,6 +227,25 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
   });
 }
 
+/** Um número das opções como estão no conteúdo, na ordem (o texto e o que cada uma faz). */
+export function marcaDasOpcoes(s: Storylet): number {
+  const t = JSON.stringify(s.escolhas ?? []);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193);
+  return h >>> 0;
+}
+/** O cartão aberto num save de antes de uma atualização que mexeu nas opções dele: mostra as de agora, sem cobrar nada. */
+export function refazerSeMudou(e: EstadoVida, c: Conteudo): void {
+  const p = e.pendente;
+  const s = p && c.porId.get(p.storylet);
+  if (!p || !s || p.marca === undefined || p.marca === marcaDasOpcoes(s)) return;
+  const ctx = contexto(e, { ator: p.ator, valores: s.valores, trechos: s.trechos, apelidos: p.fonte ? { fonte: p.fonte } : undefined });
+  p.texto = capitalizar(renderizar(s.texto, ctx));
+  p.opcoes = opcoesDe(e, s, p.ator, ctx);
+  if (!p.opcoes.some((o) => o.disponivel)) e.pendente = null;
+  else p.marca = marcaDasOpcoes(s);
+}
+
 /** Storylet com escolha: vira a pendência que o jogador responde. */
 export function apresentarStorylet(
   e: EstadoVida,
@@ -248,6 +267,7 @@ export function apresentarStorylet(
     texto: capitalizar(renderizar(s.texto, ctx)),
     causas: [...new Set(causas)],
     opcoes,
+    marca: marcaDasOpcoes(s),
     ...(ator ? { ator } : {}),
     ...(inflacao !== undefined ? { inflacao } : {}),
     ...(fonte ? { fonte } : {}),

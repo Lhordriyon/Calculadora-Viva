@@ -182,8 +182,13 @@ export function operar(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   const motivo = motivoParaNaoOperar(e, c, op);
   if (motivo) throw new Error(`Operação impossível: ${motivo}.`);
   // Cada operação do ano tem o próprio sorteio: comprar um relógio não muda a resposta da vaga nem a herança.
+  // Cada edital tem o dele, em qualquer ordem: disputar um não decide o outro.
+  if (op.tipo === 'frente' && op.acao === 'lance') return comRamo(e, `${e.ano}:lance:${op.id}`, () => executarOperacao(e, c, op));
   let vez = 0;
-  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) if (e.historico[i]!.ref?.endsWith(`:${op.tipo}`)) vez++;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) {
+    const ref = e.historico[i]!.ref;
+    if (ref?.endsWith(`:${op.tipo}`) || ref?.startsWith(`${op.tipo}:`)) vez++;
+  }
   return comRamo(e, `${e.ano}:${op.tipo}:${vez}`, () => executarOperacao(e, c, op));
 }
 

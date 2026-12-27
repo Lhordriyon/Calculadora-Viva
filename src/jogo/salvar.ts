@@ -13,6 +13,8 @@ import type { Comando, Gravacao } from '../motor/caminho.ts';
 import { migrarFinanciamentos } from '../motor/bens.ts';
 import { migrarNetos } from '../motor/netos.ts';
 import { migrarExterior } from '../motor/diplomacia.ts';
+import { refazerSeMudou } from '../motor/storylets.ts';
+import { acertarMapa } from '../motor/dona.ts';
 import { migrarDividaSemContrato } from '../motor/dividas.ts';
 import { generoDoNome } from '../motor/empresa.ts';
 import { iniciarNumeros, migrarPais } from '../motor/pais.ts';
@@ -132,6 +134,7 @@ const Vida = z.object({
       texto: z.string(),
       causas: z.array(z.number()),
       opcoes: z.array(z.object({ texto: z.string(), disponivel: z.boolean(), motivo: z.optional(z.string()) })),
+      marca: z.optional(z.number()),
       inflacao: z.optional(z.number()),
       fonte: z.optional(z.string()),
     }),
@@ -248,8 +251,12 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
   }
   for (const a of v.agenda) if ((a.evento === 'filho_adolescente' || a.evento === 'filho_formatura') && !(a.ator && ehFilho(a.ator)) && v.entidades['filho']) a.ator = 'filho';
   migrarNetos(v);
+  // O mapa de antes: a conta fecha na abertura, antes de qualquer compra ou venda.
+  acertarMapa(v, conteudo);
   // O conteúdo pode ter mudado desde o save: uma pendência que não bate mais com o storylet é descartada.
   if (v.pendente && conteudo.porId.get(v.pendente.storylet)?.escolhas?.length !== v.pendente.opcoes.length) v.pendente = null;
+  // A mesma quantidade não garante as mesmas opções: se mudaram, o cartão mostra as de agora, e nada foi cobrado.
+  if (v.pendente) refazerSeMudou(v, conteudo);
   // A gravação é da mesma vida (a mesma semente e o mesmo nascimento); senão, fica de fora.
   const gravacao = lerGravacao(casca.gravacao);
   const daVida = gravacao && gravacao.inicio.semente === v.semente && gravacao.inicio.anoNascimento === v.anoNascimento;

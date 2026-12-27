@@ -20,6 +20,12 @@ export function sisicAtivo(e: EstadoVida): boolean {
   return mandatoDoConselho(e) !== '';
 }
 
+/** O que retomar o grupo não desfaz: a alçada lá fora é outra ordem, com botão próprio na aba Mundo. */
+function continua(e: EstadoVida): string {
+  const n = e.entidades['pais']?.n ?? {};
+  return ['local', 'regional', 'global'].some((a) => (n[`fr_alc_${a}`] ?? 0) > 0) ? ' As alçadas que você deu lá fora continuam valendo: dá para tirar na aba Mundo.' : '';
+}
+
 export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean, completo = false, parcial = false): { texto: string; resumo: string } {
   if (ativo) {
     for (const x of empresasDe(e)) if (x.q['dupla_do_valor']) perder(e, reg, x.id, 'dupla_do_valor', 'dupla');
@@ -43,7 +49,7 @@ export function delegar(e: EstadoVida, reg: Mudanca[], ativo: boolean, completo 
   definirTexto(e, reg, 'eu', 'sisic', ativo ? 'geral' : '');
   return ativo
     ? { texto: 'Você entregou o grupo ao conselho: as empresas de hoje, as próximas e o seu salário. A sua conta pessoal fica de fora, e dá para retomar quando quiser.', resumo: 'entregou o grupo ao conselho' }
-    : { texto: 'Você voltou a decidir tudo no grupo. O salário que o conselho pagava acaba aqui, e cada empresa volta a distribuir lucro do jeito que você tinha deixado.', resumo: 'retomou o comando do grupo' };
+    : { texto: `Você voltou a decidir tudo no grupo. ${e.entidades.eu!.t['ft_salario'] ? 'O salário que você mesmo escolheu continua' : 'O salário que o conselho pagava acaba aqui'}, e cada empresa volta a distribuir lucro do jeito que você tinha deixado.${continua(e)}`, resumo: 'retomou o comando do grupo' };
 }
 
 export const reserva = reservaOperacional;

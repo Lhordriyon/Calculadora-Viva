@@ -14,7 +14,7 @@ import { atualizarDona } from './dona.ts';
 import type { Carencia, DefNacao, Ideologia, RegimeDeNacao } from './esquema.ts';
 import { avancoDa, contar, decisao, escala, faltaCaixa, livreDe, num, operadora, paisDe, pagar, porNum, porTxt, receber, txt, cabeConstruir } from './frentes.ts';
 import { somar } from './livro.ts';
-import { aleatorio } from './rng.ts';
+import { aleatorio, comRamo, raiz } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -97,7 +97,8 @@ export function regimeDe(e: EstadoVida, d: DefNacao): RegimeDeNacao {
 export const pibDaNacao = (e: EstadoVida, d: DefNacao): number => d.populacao * d.renda * 1e9 * escala(e);
 /** O serviço que o passo `n` (1 a 6) leva: dois passos para cada falta. */
 export const servicoDoPasso = (d: DefNacao, n: number): Carencia => d.carencias[Math.min(2, Math.floor((n - 1) / 2))]!;
-export const genteAtendida = (e: EstadoVida, d: DefNacao): number => (d.populacao * passoEm(e, d.id)) / PASSOS;
+/** Quem recebe ao menos um serviço: o primeiro passo chega a metade do país, o segundo ao resto; os outros levam mais a quem já tem. */
+export const genteAtendida = (e: EstadoVida, d: DefNacao): number => (d.populacao * Math.min(2, passoEm(e, d.id))) / 2;
 
 // ---------------------------------------------------------------- quem comanda cada região
 
@@ -158,6 +159,10 @@ export function riscoDa(e: EstadoVida, d: DefNacao): number {
   return Math.min(0.2, REGIME[regimeDe(e, d)].risco * POSTURAS[posturaDe(e)].risco * (COMANDO[chefeDa(e, d.regiao)?.t['traco'] ?? '']?.[1] ?? 1) * (relacao < 35 ? 1.6 : 1));
 }
 const posto = (e: EstadoVida, d: DefNacao, passo: number): number => pibDaNacao(e, d) * PRECO.slice(0, passo).reduce((s, x) => s + x, 0);
+/** O preço de um passo pelo que o país é (o governo, a ideologia, a ciência que barateia o serviço), sem o jeito de chegar nem o caminho. */
+const fatorDoPreco = (e: EstadoVida, d: DefNacao, n: number): number => REGIME[regimeDe(e, d)].custo * IDEOLOGIA[d.ideologia].custo * (1 - 0.3 * avancoDa(e, SERVICO[servicoDoPasso(d, n)].area));
+/** O que a operação de um país custaria hoje, com contrato padrão. */
+const reposicaoDa = (e: EstadoVida, d: DefNacao): number => PRECO.slice(0, passoEm(e, d.id)).reduce((s, p, i) => s + pibDaNacao(e, d) * p * fatorDoPreco(e, d, i + 1), 0);
 export const rendimentoDa = (e: EstadoVida, d: DefNacao): number => (blocoDa(e, d)?.q['sancao'] ? 0 : posto(e, d, passoEm(e, d.id)) * fatorDeRenda(e, d));
 
 export function contaDa(e: EstadoVida, c: Conteudo, d: DefNacao, la = presentes(e, c)): ContaDaNacao {
@@ -168,7 +173,7 @@ export function contaDa(e: EstadoVida, c: Conteudo, d: DefNacao, la = presentes(
   const base = pibDaNacao(e, d) * PRECO[n - 1]!;
   // Longe de tudo custa mais; ao lado de uma operação completa, menos.
   const caminho = passo > 0 ? 1 : vizinhas.length === 0 ? 1.25 : passoEm(e, vizinhas[0]!.id) >= PASSOS ? 0.9 : 1;
-  const custo = Math.max(20_000, base * REGIME[regimeDe(e, d)].custo * IDEOLOGIA[d.ideologia].custo * POSTURAS[posturaDe(e)].custo * caminho * (1 - 0.3 * avancoDa(e, SERVICO[servico].area)));
+  const custo = Math.max(20_000, base * fatorDoPreco(e, d, n) * POSTURAS[posturaDe(e)].custo * caminho);
   return { passo, custo: Math.round(custo), rende: base * fatorDeRenda(e, d), risco: riscoDa(e, d), servico, mae: vizinhas[0]?.id ?? '' };
 }
 
@@ -181,6 +186,12 @@ export function motivoNacao(e: EstadoVida, c: Conteudo, id: string): string | nu
   if (passoEm(e, id) >= PASSOS) return 'a operação lá já está completa';
   if (blocoDa(e, d)?.q['sancao']) return `há sanção ${blocoDa(e, d)!.genero === 'f' ? 'da' : 'do'} ${blocoDa(e, d)!.nome}, o bloco do país`;
   return faltaCaixa(e, contaDa(e, c, d).custo, reais);
+}
+
+/** Passar a rede inteira para um jeito mais cuidadoso custa a diferença: gente de lá na direção de quem já abriu com pressa. */
+export function custoDaPostura(e: EstadoVida, c: Conteudo, nova: Postura): number {
+  const mais = POSTURAS[nova].custo - POSTURAS[posturaDe(e)].custo;
+  return mais > 0 ? Math.round(mais * presentes(e, c).reduce((s, d) => s + reposicaoDa(e, d), 0)) : 0;
 }
 
 /** Um passo a mais num país: paga, sobe o passo, lembra quem abriu e aproxima o bloco dele. */
@@ -220,8 +231,15 @@ export function fazerNacao(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: strin
   };
 }
 
-/** Vender a operação de um país: volta uma parte do que ela custaria hoje, e o povo de lá sente a saída. */
-export const vendaDa = (e: EstadoVida, d: DefNacao): number => Math.round(posto(e, d, passoEm(e, d.id)) * 0.7);
+/**
+ * Vender a operação de um país: volta uma parte do que ela custaria hoje, e o povo de lá sente a saída. Os 70% ficam abaixo
+ * do maior desconto da compra (a pressa e a vizinha completa: 0,85 × 0,9), então comprar e vender na hora nunca dá lucro.
+ */
+export const vendaDa = (e: EstadoVida, d: DefNacao): number => Math.round(reposicaoDa(e, d) * 0.7);
+/** Quem foi aberta por uma operação que fechou responde à sede: reabrir a primeira não refaz o laço. */
+function soltarFilhas(e: EstadoVida, reg: Mudanca[], id: string): void {
+  for (const [k, v] of Object.entries(paisDe(e).t)) if (v === id && k.startsWith('ft_mae_')) porTxt(e, reg, k.slice(3), '');
+}
 export function sairDa(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string): { texto: string; resumo: string } {
   const d = nacao(c, id)!;
   const valor = vendaDa(e, d);
@@ -229,6 +247,7 @@ export function sairDa(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string): 
   receber(e, reg, x, valor, 'exterior', 'nacao');
   porNum(e, reg, `nac_${id}`, 0);
   if (txt(e, `mae_${id}`)) porTxt(e, reg, `mae_${id}`, '');
+  soltarFilhas(e, reg, id);
   if (d.bloco && e.entidades[d.bloco]) somar(e, reg, d.bloco, 'relacao', -2, 'frente');
   atualizarDona(e, c, reg, x);
   return { texto: `Você vendeu a operação ${daNacao(d, 'na')} por ${reais(valor)}. Quem dependia dela espera que o comprador também apareça nos dias ruins.`, resumo: `vendeu a operação ${daNacao(d, 'na')}` };
@@ -353,7 +372,8 @@ function umPaisMuda(e: EstadoVida, c: Conteudo): void {
 export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
   const algo = c.frentes.nacoes.some((d) => passoEm(e, d.id) > 0);
   if (!algo && !ALCADAS.some((a) => num(e, `alc_${a}`) > 0)) return;
-  umPaisMuda(e, c);
+  const sorteio = raiz(e.rng);
+  comRamo(e, 'regime', () => umPaisMuda(e, c), sorteio);
   // A rede paga à empresa que a montou (dona.ts).
   const x = operadora(e);
   if (!x) return;
@@ -365,10 +385,12 @@ export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
     const v = rendimentoDa(e, d);
     rendeu += v;
     comando.set(d.regiao, (comando.get(d.regiao) ?? 0) + v);
-    if (aleatorio(e.rng) < riscoDa(e, d)) {
+    // A sorte de um país não depende de quantos outros a empresa tem.
+    if (comRamo(e, d.id, () => aleatorio(e.rng), sorteio) < riscoDa(e, d)) {
       // Onde há juiz, a perda é indenizada em parte.
       const antes = posto(e, d, passoEm(e, d.id));
       porNum(e, reg, `nac_${d.id}`, passoEm(e, d.id) - 1);
+      if (passoEm(e, d.id) === 0) soltarFilhas(e, reg, d.id);
       const r = regimeDe(e, d);
       perdas.push({ d, volta: (antes - posto(e, d, passoEm(e, d.id))) * (r === 'militar' || r === 'partido' ? 0.1 : 0.5) });
     }
@@ -393,9 +415,9 @@ export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
   if (novoMarco) porNum(e, reg, 'marco_gente', marco);
   const causas = pior ? decisao(e, 'frente:postura', 'frente:nacao') : decisao(e, 'frente:nacao', 'frente:alcada');
   const texto = pior
-    ? `${REGIME[regimeDe(e, pior.d)].golpe} ${daNacao(pior.d, 'na')}. Voltaram ${reais(pior.volta)} de indenização${perdas.length > 1 ? `, e outros ${perdas.length - 1} ${perdas.length === 2 ? 'país fez' : 'países fizeram'} parecido` : ''}. O resto da rede rendeu ${reais(rendeu)} no ano.`
+    ? `${REGIME[regimeDe(e, pior.d)].golpe} ${daNacao(pior.d, 'na')}. Voltaram ${reais(pior.volta)} de indenização${perdas.length > 1 ? `, e outros ${perdas.length - 1} ${perdas.length === 2 ? 'país fez' : 'países fizeram'} parecido` : ''}. Até aí, a rede tinha rendido ${reais(rendeu)} no ano.`
     : novoMarco
-      ? `As suas empresas já atendem ${pessoas(marco)} onde o Estado não chegava. No mapa, é um ponto; na casa de cada uma, é água, luz, escola ou remédio.`
+      ? `As suas empresas já atendem ${pessoas(marco)} fora do Brasil. No mapa, é um ponto; na casa de cada uma, é água, luz, escola ou remédio.`
       : `A rede lá fora rendeu ${reais(rendeu)} no ano.`;
   contar(e, pior ? 'perda' : novoMarco ? 'marco' : 'rede', texto.replace(/outros 1 país/, 'outro país'), pior ? `perdeu parte da operação ${daNacao(pior.d, 'na')}` : novoMarco ? `levou serviço a ${pessoas(marco)} pelo mundo` : `recebeu ${reais(rendeu)} da rede lá fora`, reg, causas, !pior && !novoMarco);
   conselhosExpandem(e, c);

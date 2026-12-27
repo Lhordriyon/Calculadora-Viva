@@ -24,7 +24,9 @@ describe('os blocos lá de fora são os do mundo', () => {
     delete liga.t['cidade'];
     liga.n['relacao'] = 63;
     e.entidades['empresa2'] = novaEntidade({ id: 'empresa2', tipo: 'empresa', nome: 'Doces Aurora Liga Atlântica', genero: 'f', vivo: true });
-    e.entidades['empresa2']!.t['cidade'] = 'Baía das Ligas';
+    Object.assign(e.entidades['empresa2']!.t, { cidade: 'Baía das Ligas', pais: 'liga' });
+    // Uma empresa daqui com nome parecido não é filial de ninguém.
+    e.entidades['empresa3'] = novaEntidade({ id: 'empresa3', tipo: 'empresa', nome: 'Futebol da Liga Atlântica', genero: 'm', vivo: true });
     const livro = JSON.stringify(e.historico);
     migrarExterior(e, c);
     expect(liga.nome).toBe('União Europeia');
@@ -32,6 +34,7 @@ describe('os blocos lá de fora são os do mundo', () => {
     expect(liga.n['relacao']).toBe(63);
     expect(e.entidades['empresa2']!.nome).toBe('Doces Aurora União Europeia');
     expect(e.entidades['empresa2']!.t['cidade']).toBe('Hamburgo');
+    expect(e.entidades['empresa3']!.nome).toBe('Futebol da Liga Atlântica');
     expect(JSON.stringify(e.historico)).toBe(livro);
     const uma = JSON.stringify(e);
     migrarExterior(e, c);

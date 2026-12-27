@@ -11,7 +11,6 @@ import { contexto } from './contexto.ts';
 import { acertarNome } from './frase.ts';
 import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
-import { decisao } from './frentes.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
@@ -134,6 +133,12 @@ function ultimaAjuda(e: EstadoVida, papel: string): number[] {
   return [];
 }
 
+/** A última coisa que você fez e que magoou esta pessoa. */
+function oQueMagoou(e: EstadoVida, id: string): number[] {
+  const h = e.historico.findLast((x) => (x.causa === 'escolha' || x.causa === 'acao') && x.mudancas?.some((m) => m.c === `${id}.magoa` && (m.d ?? 0) > 0));
+  return h ? [h.id] : [];
+}
+
 /** Quem é dono da concorrente olha o que você fez no ano e responde: copia, corteja o seu cliente ou recua. */
 function aRivalAge(e: EstadoVida): void {
   const r = e.entidades['rival'];
@@ -141,7 +146,6 @@ function aRivalAge(e: EstadoVida): void {
   if (!r || r.vivo === false || !emp || emp.vivo === false || emp.n['concorrente'] === undefined || aleatorio(e.rng) > 0.22) return;
   const reg: Mudanca[] = [];
   const magoa = r.n['magoa'] ?? 0;
-  const ganhouObra = decisao(e, 'frente:lance');
   const forte = (emp.n['qualidade'] ?? 50) + (emp.n['marca'] ?? 50) > 2 * (emp.n['concorrente'] ?? 50) + 10;
   let texto: string;
   let resumo: string;
@@ -152,7 +156,8 @@ function aRivalAge(e: EstadoVida): void {
     somar(e, reg, 'empresa', 'marca', -Math.min(2, emp.n['marca'] ?? 0), 'rival');
     texto = `${r.nome} contou para os seus clientes uma versão da história em que você é ${r.genero === 'f' ? 'o problema dela' : 'o problema dele'}. Alguns acreditaram.`;
     resumo = `${r.nome} falou mal da sua empresa`;
-    causas = ganhouObra;
+    // O que magoou é a causa, e não a última licitação.
+    causas = oQueMagoou(e, r.id);
   } else if (forte && cauteloso) {
     somar(e, reg, 'empresa', 'concorrente', -3, 'rival');
     texto = `${r.nome} fechou uma loja e culpou o mercado. O mercado, no caso, é você.`;

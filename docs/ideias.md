@@ -2125,3 +2125,10 @@ De um pacote de 36 capítulos que o dono trouxe. Ele deu autonomia com um limite
 - **I-254 · A medida da bolsa pela ordem.** A correlação linear entre o crescimento da empresa na bolsa e o humor do mercado oscilou de 0,12 a 0,39 em 10.000 vidas, conforme a versão. Em 2.000 vidas, pela ordem dos valores, ela deu 0,54 antes e 0,49 depois de "Uma vida inteira". Hipótese a conferir nas 10.000: poucos saltos enormes puxam a conta. Trocar a medida pede conferir a meta com ela.
 - **I-255 · Os 194 países de verdade.** Pedido do dono em 27/12: os nomes e os dados eram inventados. Nome, gente, renda e o que falta saem de fontes públicas (`docs/paises.md`); a mecânica e os saves ficam como estavam. Feito em 27/12.
 - **I-256 · Os blocos lá de fora são de verdade.** Pedido do dono em 27/12: USMCA, OCX, União Europeia e Mercosul no lugar dos quatro inventados, com PIB, crescimento, preços e comércio de verdade (`docs/paises.md`). Os ids e a mecânica ficam; o save antigo ganha os nomes. Só os 44 países membros têm bloco. Feito em 27/12.
+
+## Depois da entrega · 27/12/2026
+
+De um pacote de auditoria da versão dos países de verdade, com 36 cenas. Os defeitos foram reproduzidos em teste antes de mexer (22 falhavam).
+
+- **I-257 · Trinta e tantos defeitos de causa e de conta.** O contrato dava garantia com o mesmo caixa várias vezes, o bônus de um ano valia para outra empresa, sair de um país rendia mais do que entrar, a multa do atraso sumia quando faltava caixa, o sorteio de um lance mudava o de outro. Cada um tem teste em `test/depois-da-entrega.test.ts`. O mercado e o território continuam medidas diferentes, de propósito: população atendida é gente, presença é lugar.
+- **I-258 · Seis histórias que continuam as sextas.** Odete e a encomenda da escola, a chave de Lúcia, a cadeira a menos na mesa de quem perdeu a maioria, a obra e os dois inauguradores, o que a rádio não gravou, a caixa que volta da estação. Cada uma anda sozinha, tem saída sem dinheiro e só cita o que aconteceu.

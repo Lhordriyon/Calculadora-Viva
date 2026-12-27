@@ -6,7 +6,7 @@
 import { useState } from 'preact/hooks';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEspaco, nivelNoEspaco, rendaDoEspaco, vezesDoFeito } from '../motor/alem.ts';
 import { empresasDe } from '../motor/campos.ts';
-import { custoDoPasso, geracaoDa, linhaEscolhida, linhasProntas, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
+import { bonusDaPesquisa, custoDoPasso, geracaoDa, linhaEscolhida, linhasProntas, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
@@ -338,6 +338,7 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
   const aberta = txt(vida, 'ciencia_destino') === 'aberta';
   const dados = passosDados(vida);
   const royalties = num(vida, 'royalties');
+  const bonus = bonusDaPesquisa(vida);
   return (
     <>
       <p class="meta">
@@ -350,7 +351,7 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
         atual={verba}
         opcoes={VERBAS.map((v) => ({ valor: v as number, nome: v === 0 ? 'Nada' : pct(v) }))}
         op={(v) => ({ acao: 'ciencia', verba: v })}
-        frase={verba > 0 ? `Neste ano, até ${reais(verbaDoAno(vida))}. Os laboratórios do país dão conta de ${ritmoDosLaboratorios(vida)} passos por ano: mais dinheiro que isso paga passos mais difíceis, não mais rápidos.` : 'Sem verba, ninguém pesquisa.'}
+        frase={bonus >= 1 && verba === 0 ? `Sem verba de todo ano, a pesquisa usa só o bônus reservado: ${reais(bonus)}. Quando ele acabar, ela para.` : verba > 0 ? `Neste ano, até ${reais(verbaDoAno(vida))}${bonus >= 1 ? `, com ${reais(bonus)} do bônus reservado` : ''}. Os laboratórios do país dão conta de ${ritmoDosLaboratorios(vida)} passos por ano: mais dinheiro que isso paga passos mais difíceis, não mais rápidos.` : 'Sem verba, ninguém pesquisa.'}
       />
       <Escolha
         {...p}

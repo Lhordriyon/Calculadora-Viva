@@ -28,7 +28,7 @@ export function metaDoGrupo(e:EstadoVida): Meta {
 export function caminhoDoDono(e:EstadoVida,x:Entidade) {
   const caminho:Entidade[]=[];
   for(let atual:Entidade|undefined=x; atual && !caminho.includes(atual); atual=controladoraEmpresa(e,atual)) caminho.unshift(atual);
-  const fraca = caminho.find(a=>parte(a)<=.5);
+  const fraca = caminho.find(a=>parte(a)<=.5 && !a.q.acordo_de_acionistas);
   const origem = caminho.find(a=>parte(a)<1-eps);
   return {caminho,fraca,origem,efetiva:parteEfetiva(e,x)};
 }
@@ -54,6 +54,8 @@ export interface Oferta {
   fator:number;
   meta:number;
   falta:number;
+  /** A parte do caixa livre da pagadora que cabe nesta compra. */
+  fracao:number;
   motivo:string;
 }
 
@@ -114,7 +116,7 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
     !direta && !acordo ? 'Os outros sócios não aceitam vender à empresa agora.' :
     !urgente && (n.lucro ?? 0)<0 ? 'A empresa está no prejuízo. Primeiro, voltar ao lucro.' :
     preco<1 || lote<eps ? SEM_CAIXA : '';
-  return {x,pagadora,modalidade:direta?'comprar':'cancelar',vendedor,preco,antes,depois,lote,
+  return {x,pagadora,modalidade:direta?'comprar':'cancelar',vendedor,preco,antes,depois,lote,fracao,
     daSocia:parceira?lote:0,fator,meta,falta,motivo};
 }
 
@@ -164,13 +166,13 @@ export function deliberarControle(e:EstadoVida,reg:Mudanca[],grupo:readonly Enti
           if(deficit<=0 || donaDe(filha)!==ref || parte(filha)<1-eps || (filha.n.lucro ?? 0)<=0 ||
             (filha.t.pais && e.entidades[filha.t.pais]?.q.sancao))continue;
           const expandindo=(filha.n.demanda ?? 0)>(filha.n.capacidade ?? 0);
-          const v=Math.floor(Math.min(disponivelParaCapital(e,filha)*(urgente ? .45 : expandindo ? .08 : .25),deficit/.85));
+          const v=Math.floor(Math.min(disponivelParaCapital(e,filha)*(urgente ? .45 : expandindo ? .08 : .25),deficit/cotacao.fracao));
           if(v<1)continue;
           somar(e,reg,filha.id,'caixa',-v,'resgate_grupo',x.id);
           somar(e,reg,filha.id,'valor',-v,'resgate_grupo');
           somar(e,reg,x.id,'caixa',v,'resgate_grupo',filha.id);
           somar(e,reg,x.id,'valor',v,'resgate_grupo');
-          deficit-=v*.85;
+          deficit-=v*cotacao.fracao;
           if(urgente) comprometidas.add(filha.id);
           falas.push(filha.nome+' mandou '+reais(v)+' do que sobrava no caixa para '+x.nome+'.');
         }

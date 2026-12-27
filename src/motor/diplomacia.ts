@@ -18,6 +18,7 @@
  * do Regime) faz um ato por ano lá fora, pela folha País: aproximar-se de um
  * país (a relação sobe, a do rival dele cai), assinar um acordo ou romper.
  */
+import { empresaDoRegistro } from './campos.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
@@ -154,6 +155,9 @@ function batizarBlocos(e: EstadoVida, c: Conteudo): void {
     textosDo(en, def);
     if (!eraAntigo) continue;
     for (const x of Object.values(e.entidades)) {
+      // Só a filial que está neste bloco (e as unidades dela): outra coisa com um nome parecido não muda.
+      const filial = x.tipo === 'unidade' ? empresaDoRegistro(e, x.t['empresa']) : x.tipo === 'empresa' ? x : undefined;
+      if (filial?.t['pais'] !== def.id) continue;
       if (x.nome.endsWith(` ${antes.nome}`)) x.nome = `${x.nome.slice(0, -antes.nome.length)}${def.nome}`;
       const i = antes.cidades.indexOf(x.t['cidade'] ?? '');
       if (i >= 0) x.t['cidade'] = def.cidades[i] ?? def.cidades[0]!;

@@ -6,11 +6,12 @@
  * No país: `fr_pq_<area>_<i>` são os passos de uma linha, `fr_cie_<area>` o peso do que a área já entregou, `fr_royalties`
  * o que as patentes rendem por ano.
  */
+import { refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { atualizarDona } from './dona.ts';
 import { AREAS_DA_CIENCIA } from './constantes.ts';
 import type { AreaDaCiencia, DefArea } from './esquema.ts';
-import { avancoDa, contar, decisao, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe, cabe, pibDaqui } from './frentes.ts';
+import { avancoDa, contar, decisaoSobre, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe, cabe, pibDaqui } from './frentes.ts';
 import { perder, somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
@@ -68,11 +69,17 @@ export interface AnoDaCiencia {
   verba: number;
   passos: number;
 }
+/** O bônus reservado para a pesquisa, enquanto a empresa que o guarda for a que paga os laboratórios. */
+export function bonusDaPesquisa(e: EstadoVida): number {
+  const x = operadora(e);
+  const de = txt(e, 'extra_de');
+  return x && (de === '' || de === refDaEmpresa(x)) ? num(e, 'ciencia_extra') : 0;
+}
 /** Quanto a pesquisa pode gastar neste ano: a parte do caixa livre mais o bônus que quem joga mandou para ela. */
 export function verbaDoAno(e: EstadoVida): number {
   const x = operadora(e);
   if (!x) return 0;
-  return Math.min(livreDe(e, x), livreDe(e, x) * verbaDaCiencia(e) + num(e, 'ciencia_extra'), pibDaqui(e) * 0.05);
+  return Math.min(livreDe(e, x), livreDe(e, x) * verbaDaCiencia(e) + bonusDaPesquisa(e), pibDaqui(e) * 0.05);
 }
 
 export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
@@ -82,19 +89,21 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   const reg: Mudanca[] = [];
   if (royalties >= 1) {
     receber(e, reg, x, royalties, 'mercado', 'patente');
-    porNum(e, reg, 'royalties', Math.round(royalties * 0.9));
+    porNum(e, reg, 'royalties', Math.floor(royalties * 0.9));
     atualizarDona(e, c, reg, x);
   }
   let verba = verbaDoAno(e);
-  if (num(e, 'ciencia_extra') > 0) porNum(e, reg, 'ciencia_extra', 0);
+  const recorrente = Math.min(verba, livreDe(e, x) * verbaDaCiencia(e));
   // Num ano sem passo nenhum, o que as patentes renderam ainda vai para o livro.
   const soPatentes = (): void => {
-    if (reg.length > 0) contar(e, 'patentes', `As patentes renderam ${reais(royalties)}.`, 'recebeu das patentes', reg, decisao(e, 'frente:ciencia'), true);
+    if (reg.length > 0) contar(e, 'patentes', `As patentes renderam ${reais(royalties)}.`, 'recebeu das patentes', reg, decisaoSobre(e, 'frente:ciencia', 'pais.fr_ciencia_verba'), true);
   };
   if (!(verba > 0)) return soPatentes();
   const foco = txt(e, 'ciencia_area');
   const areas = AREAS_DA_CIENCIA.filter((a) => !foco || a === foco);
-  const escolhida = chaveDaLinha(e);
+  const marcada = chaveDaLinha(e);
+  // Um save de antes pode ter a linha de uma área e o foco em outra: o foco manda.
+  const escolhida = marcada && areas.includes(marcada[0]) ? marcada : null;
   // A fila: a linha escolhida primeiro, depois a mais barata das áreas em foco (um passo por linha e por ano).
   const fila = areas.flatMap((a) => Array.from({ length: 25 }, (_, i) => ({ a, i, custo: custoDoPasso(e, i, passosDa(e, a, i)) }))).sort((p, q) => p.custo - q.custo);
   if (escolhida) fila.unshift({ a: escolhida[0], i: escolhida[1], custo: custoDoPasso(e, escolhida[1], passosDa(e, escolhida[0], escolhida[1])) });
@@ -128,12 +137,17 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   }
   if (gasto <= 0) return soPatentes();
   pagar(e, reg, x, gasto, 'mercado', 'pesquisa');
+  // Do bônus sai só o que passou da verba de todo ano; o resto continua reservado.
+  const doBonus = Math.min(bonusDaPesquisa(e), Math.max(0, gasto - recorrente));
+  if (doBonus > 0) porNum(e, reg, 'ciencia_extra', Math.round(num(e, 'ciencia_extra') - doBonus));
   for (const [a, v] of peso) porNum(e, reg, `cie_${a}`, Math.round((num(e, `cie_${a}`) + v) * 100) / 100);
   if (novas >= 1) {
     porNum(e, reg, 'royalties', Math.round(cabe(e, num(e, 'royalties') + novas, 0.015)));
     atualizarDona(e, c, reg, x);
   }
-  const causas = decisao(e, 'frente:ciencia');
+  // Quem mandou pesquisar: a verba de todo ano ou, sem ela, o bônus.
+  const daVerba = decisaoSobre(e, 'frente:ciencia', 'pais.fr_ciencia_verba');
+  const causas = verbaDaCiencia(e) > 0 && daVerba.length > 0 ? daVerba : decisaoSobre(e, 'frente:bonus', 'pais.fr_ciencia_extra');
   if (chegaram.length === 0) {
     contar(e, 'pesquisa', `Os laboratórios deram ${deramCerto} ${deramCerto === 1 ? 'passo' : 'passos'} com ${reais(gasto)}${falharam > 0 ? `, e ${falharam === 1 ? 'um teste não deu' : `${falharam} testes não deram`} certo` : ''}.`, 'pagou um ano de pesquisa', reg, causas, true);
     return;
@@ -149,7 +163,8 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
     maior.geracao === 1
       ? `${abre}: ${minuscula(def.nome)}. Agora ${def.muda}.${curado}${aberta ? ' Você deixou a descoberta aberta, e qualquer um pode copiar.' : ''}`
       : `${def.nome}, ${maior.geracao}ª geração: o que já funcionava ficou melhor e mais barato.${curado}`;
-  contar(e, 'descoberta', `${texto}${chegaram.length > 1 ? ` No mesmo ano, mais ${chegaram.length - 1 === 1 ? 'uma linha chegou' : `${chegaram.length - 1} linhas chegaram`} ao fim.` : ''}`, `a pesquisa que você pagou entregou: ${minuscula(def.nome)}`, reg, causas);
+  const daFila = de(maior) ? decisaoSobre(e, 'frente:ciencia', 'pais.ft_ciencia_linha') : [];
+  contar(e, 'descoberta', `${texto}${chegaram.length > 1 ? ` No mesmo ano, mais ${chegaram.length - 1 === 1 ? 'uma linha chegou' : `${chegaram.length - 1} linhas chegaram`} ao fim.` : ''}`, `a pesquisa que você pagou entregou: ${minuscula(def.nome)}`, reg, daFila.length > 0 ? daFila : causas);
 }
 
 /** "Vacina de RNA…" vira "vacina de RNA…" no meio da frase; a sigla fica como está. */

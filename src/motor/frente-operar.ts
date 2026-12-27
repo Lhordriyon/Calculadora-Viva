@@ -13,11 +13,12 @@ import { movimentar } from './economia.ts';
 import { AREAS_DA_CIENCIA, AREAS_DA_OBRA } from './constantes.ts';
 import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
 import { anoDoEstado, darAutonomia, disputar, ehAutonoma, motivoDoLance, motivoDoOrgao, nomear, PERFIS_DE_MINISTRO, PRECOS_DO_LANCE, type PerfilDeMinistro, type PrecoDoLance } from './estado.ts';
-import { donaDasFrentes, livreDe, num, operadora, oQueTemNasFrentes, passarFrentes, pibDaqui, porNum, porTxt, txt, impostoDoParado } from './frentes.ts';
+import { donaDasFrentes, faltaCaixa, livreDe, pagar, num, operadora, oQueTemNasFrentes, passarFrentes, pibDaqui, porNum, porTxt, txt, impostoDoParado } from './frentes.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
-import { ALCADAS, anoDasNacoes, chefeDa, fazerNacao, motivoNacao, passoEm, podemComandar, posturaDe, POSTURAS, sairDa, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from './nacoes.ts';
+import { comRamo, raiz } from './rng.ts';
+import { ALCADAS, anoDasNacoes, chefeDa, custoDaPostura, fazerNacao, motivoNacao, passoEm, podemComandar, posturaDe, POSTURAS, sairDa, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from './nacoes.ts';
 import { abrirNegocio, motivoDoNegocio } from './negocios.ts';
-import { anoDoSalario, bonusNaMesa, RESPOSTAS_AO_BONUS, responderAoBonus, salarioDoDono, SALARIOS_DO_DONO, type RespostaAoBonus } from './salario.ts';
+import { anoDoSalario, bonusNaMesa, podePagarSalario, RESPOSTAS_AO_BONUS, responderAoBonus, salarioDoDono, SALARIOS_DO_DONO, type RespostaAoBonus } from './salario.ts';
 import { motivoParaNaoOperarTesouro, operarTesouro, type Prazo } from './tesouro.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -62,7 +63,7 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
     case 'sair':
       return passoEm(e, op.id) > 0 ? null : 'você não tem operação lá';
     case 'postura':
-      return !(op.postura in POSTURAS) ? 'jeito desconhecido' : posturaDe(e) === op.postura ? 'já é assim' : null;
+      return !(op.postura in POSTURAS) ? 'jeito desconhecido' : posturaDe(e) === op.postura ? 'já é assim' : faltaCaixa(e, custoDaPostura(e, c, op.postura), reais, true);
     case 'alcada':
       if (!ALCADAS.includes(op.nivel)) return 'nível desconhecido';
       if (num(e, `alc_${op.nivel}`) > 0 === op.sim) return 'já é assim';
@@ -110,7 +111,7 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
       return op.preco in PRECOS_DO_LANCE ? motivoDoLance(e, c, op.id) : 'escolha o preço';
     case 'salario':
       if (!(SALARIOS_DO_DONO as readonly number[]).includes(op.parte)) return 'escolha uma das partes';
-      if (!empresasDe(e).some((x) => x.t['dona'] === undefined || x.t['dona'] === 'eu' || x.t['dona'] === '')) return 'você precisa de uma empresa sua';
+      if (!empresasDe(e).some(podePagarSalario)) return 'você precisa de uma empresa sua, direto e no Brasil: é ela que paga';
       return salarioDoDono(e) === op.parte && e.entidades['eu']!.t['ft_salario'] ? 'já é assim' : null;
     case 'bonus':
       return !(op.resposta in RESPOSTAS_AO_BONUS) ? 'resposta desconhecida' : bonusNaMesa(e) ? null : 'não há bônus na mesa';
@@ -137,7 +138,7 @@ export { NOME_DA_AREA };
 /** Passar o que as frentes montaram de uma empresa a outra: de graça quando as duas são só suas; com sócios em alguma, a que recebe paga o valor. */
 export function precoDaTroca(e: EstadoVida, x: Entidade): number {
   const dona = donaDasFrentes(e);
-  return !dona || dona.id === x.id || (parteEfetiva(e, dona) > 0.995 && parteEfetiva(e, x) > 0.995) ? 0 : Math.round(valorDasFrentes(dona));
+  return !dona || dona.id === x.id || (parteEfetiva(e, dona) > 0.99999 && parteEfetiva(e, x) > 0.99999) ? 0 : Math.round(valorDasFrentes(dona));
 }
 
 export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, reg: Mudanca[], origem: number): { texto: string; resumo: string } {
@@ -147,9 +148,12 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       return fazerNacao(e, c, reg, op.id);
     case 'sair':
       return sairDa(e, c, reg, op.id);
-    case 'postura':
+    case 'postura': {
+      const custo = custoDaPostura(e, c, op.postura);
+      if (custo >= 1) pagar(e, reg, operadora(e)!, custo, 'exterior', 'nacao');
       porTxt(e, reg, 'postura', op.postura);
-      return relato('mudou o jeito de chegar aos outros países', `Agora a ordem lá fora é outra: ${POSTURAS[op.postura].nome.toLowerCase()}. ${POSTURAS[op.postura].frase}`);
+      return relato('mudou o jeito de chegar aos outros países', `Agora a ordem lá fora é outra: ${POSTURAS[op.postura].nome.toLowerCase()}. ${POSTURAS[op.postura].frase}${custo >= 1 ? ` Adaptar o que já estava aberto custou ${reais(custo)}.` : ''}`);
+    }
     case 'alcada': {
       porNum(e, reg, `alc_${op.nivel}`, op.sim ? 1 : 0);
       const quem = { local: 'As gerências de cada país', regional: 'Os conselhos regionais', global: 'O conselho global' }[op.nivel];
@@ -204,6 +208,8 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       }
       if (op.area !== undefined) {
         porTxt(e, reg, 'ciencia_area', op.area);
+        // A linha marcada em outra área sai da frente da fila: toda a verba vai para esta.
+        if (op.area && op.linha === undefined && txt(e, 'ciencia_linha') && !txt(e, 'ciencia_linha').startsWith(`${op.area}-`)) porTxt(e, reg, 'ciencia_linha', '');
         partes.push(op.area ? `o foco agora é ${defArea(c, op.area)!.nome.toLowerCase()}: ${O_QUE_MUDA[op.area]}` : 'todas as áreas dividem a verba');
       }
       if (op.linha !== undefined) {
@@ -211,6 +217,10 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
         if (op.linha) {
           const [a, i] = op.linha.split('-');
           const l = defArea(c, a!)!.linhas[Number(i)]!;
+          if (txt(e, 'ciencia_area') && txt(e, 'ciencia_area') !== a) {
+            porTxt(e, reg, 'ciencia_area', a!);
+            partes.push(`o foco passa para ${defArea(c, a!)!.nome.toLowerCase()}`);
+          }
           partes.push(`os laboratórios começam por ${minuscula(l.nome)}. ${l.pergunta}`);
         } else partes.push('os laboratórios escolhem a ordem');
       }
@@ -224,7 +234,7 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
     case 'espaco':
       return fazerEspaco(e, c, reg, op.id);
     case 'marte':
-      return responderAMarte(e, reg, op.livre);
+      return responderAMarte(e, c, reg, op.livre);
     case 'feito':
       return fazerFeito(e, reg, op.id);
     case 'ministro':
@@ -273,14 +283,16 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
 
 /** O ano das frentes, depois do ano das empresas (o caixa que sobrou é o que se decide). */
 export function anoDasFrentes(e: EstadoVida, c: Conteudo): void {
+  // Cada assunto sorteia do próprio ramo: um passo a mais na pesquisa não muda a obra nem o plano de um irmão.
+  const sorteio = raiz(e.rng);
   conferirDona(e, c);
   anoDoSalario(e);
-  anoDaCiencia(e, c);
-  anoDasNacoes(e, c);
-  anoDoEspaco(e, c);
-  anoDoEstado(e, c);
+  comRamo(e, 'ciencia', () => anoDaCiencia(e, c), sorteio);
+  comRamo(e, 'nacoes', () => anoDasNacoes(e, c), sorteio);
+  comRamo(e, 'espaco', () => anoDoEspaco(e, c), sorteio);
+  comRamo(e, 'estado', () => anoDoEstado(e, c), sorteio);
   impostoDoParado(e);
-  anoDasAmbicoes(e, c);
+  comRamo(e, 'planos', () => anoDasAmbicoes(e, c), sorteio);
 }
 
 /** Quanto a operação de um país vale se vendida (a tela confirma antes). */

@@ -7,11 +7,11 @@ import { donaDe, empresaDoRegistro, empresasDe, refDaEmpresa } from './campos.ts
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { AreaDaObra, DefObra } from './esquema.ts';
-import { contar, decisao, livreDe, num, orgao, paisDe, pagar, pibDaqui, porNum, porTxt, receber, txt, umDe } from './frentes.ts';
+import { contar, decisao, decisaoSobre, GARANTIA, livreDe, num, orgao, paisDe, pagar, pibDaqui, porNum, porTxt, receber, txt, umDe } from './frentes.ts';
 import { influenciaPolitica } from './influencia.ts';
 import { somar } from './livro.ts';
 import { jogadorGoverna, motivoParaNaoGovernar } from './pais.ts';
-import { aleatorio, misturar } from './rng.ts';
+import { aleatorio, comRamo, misturar, raiz } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -139,12 +139,14 @@ export interface Edital {
   valor: number;
   garantia: number;
 }
+/** Um número do nome da obra: a nota dela não muda quando outra sai da lista. */
+const marcaDa = (id: string): number => [...id].reduce((s, l) => (Math.imul(s, 31) + l.charCodeAt(0)) >>> 0, 7);
 /** Os três editais do ano: o que mais falta ao país, com um pouco de acaso no que chega à mesa. */
 export function editaisDoAno(e: EstadoVida, c: Conteudo): Edital[] {
   const pib = pibDaqui(e);
   return c.frentes.obras
     .filter((o) => !emContrato(e, o.id))
-    .map((o, i) => ({ o, nota: faltaEm(e, o.area) + (misturar(e.semente, e.ano, 700 + i) % 100) / 60 + (empresasDe(e).some((x) => !x.t['pais'] && x.t['setor'] === o.setor) ? 0.7 : 0) }))
+    .map((o) => ({ o, nota: faltaEm(e, o.area) + (misturar(e.semente, e.ano, marcaDa(o.id)) % 100) / 60 + (empresasDe(e).some((x) => !x.t['pais'] && x.t['setor'] === o.setor) ? 0.7 : 0) }))
     .sort((a, b) => b.nota - a.nota)
     .slice(0, 3)
     .map(({ o }) => {
@@ -152,7 +154,7 @@ export function editaisDoAno(e: EstadoVida, c: Conteudo): Edital[] {
         .filter((x) => !x.t['pais'] && !x.q['holding'] && x.t['setor'] === o.setor)
         .sort((a, b) => (b.n['receita'] ?? 0) - (a.n['receita'] ?? 0))[0];
       const valor = Math.round(Math.min(pib * 0.0005, Math.max(150_000, (empresa?.n['receita'] ?? 0) * 0.35)));
-      return { obra: o, valor, garantia: Math.round(valor * 0.05), ...(empresa ? { empresa } : {}) };
+      return { obra: o, valor, garantia: Math.round(valor * GARANTIA), ...(empresa ? { empresa } : {}) };
     });
 }
 export function chanceDoLance(e: EstadoVida, c: Conteudo, x: Entidade, preco: PrecoDoLance): number {
@@ -180,8 +182,9 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
   const x = empresa!;
   porNum(e, reg, `lance_${id}`, e.ano);
   const chance = chanceDoLance(e, c, x, preco);
+  const fiador = fiadora(e, x, garantia)!;
   if (aleatorio(e.rng) >= chance) {
-    pagar(e, reg, fiadora(e, x, garantia)!, garantia * 0.2, 'mercado', 'licitacao');
+    pagar(e, reg, fiador, garantia * 0.2, 'mercado', 'licitacao');
     const porque = preco === 'alto' ? 'A proposta vencedora era bem mais barata.' : (x.n['qualidade'] ?? 50) < 50 ? 'A comissão achou a qualidade abaixo do pedido.' : 'Outra empresa fez a mesma conta e tirou um pouco mais.';
     return { texto: `${x.nome} perdeu a licitação (${obra.nome}). ${porque} Ficaram ${reais(garantia * 0.2)} em papelada.`, resumo: `perdeu uma licitação (${obra.nome})` };
   }
@@ -189,6 +192,7 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
   porNum(e, reg, `licv_${id}`, valor);
   porTxt(e, reg, `licd_${id}`, refDaEmpresa(x));
   porTxt(e, reg, `licp_${id}`, preco);
+  porTxt(e, reg, `licg_${id}`, refDaEmpresa(fiador));
   somar(e, reg, x.id, 'concorrente', -4, 'licitacao');
   let extra = '';
   if (jogadorGoverna(e, c)) {
@@ -196,7 +200,7 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
     extra = ' Quem governa é você, e a manchete escreveu isso com letras grandes.';
   }
   return {
-    texto: `${x.nome} ganhou a licitação (${obra.nome}): ${reais(valor)} por ano até ${e.ano + ANOS_DE_CONTRATO}, com o contrato protegido da concorrência. Agora é entregar o que falta: acabar com ${obra.falta}.${extra}`,
+    texto: `${x.nome} ganhou a licitação (${obra.nome}): ${reais(valor)} por ano até ${e.ano + ANOS_DE_CONTRATO}, com o contrato protegido da concorrência. A garantia de ${reais(garantia)} fica presa no caixa ${fiador === x ? 'dela' : `da ${fiador.nome}`} até o fim. Agora é entregar o que falta: acabar com ${obra.falta}.${extra}`,
     resumo: `ganhou uma licitação (${obra.nome})`,
   };
 }
@@ -204,29 +208,50 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
 /** O ano dos contratos: o governo paga, a empresa entrega (ou atrasa), e o país sente. */
 function anoDosContratos(e: EstadoVida, c: Conteudo): void {
   const reg: Mudanca[] = [];
-  const atrasos: string[] = [];
-  const fins: string[] = [];
-  const perdidos: string[] = [];
+  const atrasos: DefObra[] = [];
+  const fins: DefObra[] = [];
+  const andaram: DefObra[] = [];
+  let noBanco = 0;
+  const sorteio = raiz(e.rng);
+  const perdidos: DefObra[] = [];
   const minhas = empresasDe(e);
   for (const o of c.frentes.obras) {
     const ate = contratoAte(e, o.id);
     if (ate === 0) continue;
     const x = minhas.find((y) => refDaEmpresa(y) === txt(e, `licd_${o.id}`));
     if (!x || ate < e.ano) {
-      (x ? fins : perdidos).push(o.nome);
+      (x ? fins : perdidos).push(o);
       porNum(e, reg, `lic_${o.id}`, 0);
       porNum(e, reg, `licv_${o.id}`, 0);
       porTxt(e, reg, `licd_${o.id}`, '');
       porTxt(e, reg, `licp_${o.id}`, '');
+      porTxt(e, reg, `licg_${o.id}`, '');
       continue;
     }
     const valor = num(e, `licv_${o.id}`);
-    const atrasa = aleatorio(e.rng) < 0.12 - 0.08 * orgao(e, 'obras');
-    if (atrasa) atrasos.push(o.nome);
+    const atrasa = comRamo(e, o.id, () => aleatorio(e.rng), sorteio) < 0.12 - 0.08 * orgao(e, 'obras');
+    (atrasa ? atrasos : andaram).push(o);
     const preco = PRECOS_DO_LANCE[(txt(e, `licp_${o.id}`) as PrecoDoLance) || 'justo'] ?? PRECOS_DO_LANCE.justo;
     const margem = preco.margem + ((x.n['qualidade'] ?? 50) - 50) / 1500 - (atrasa ? 0.18 : 0);
     receber(e, reg, x, valor, 'tesouro', 'licitacao');
-    pagar(e, reg, x, Math.min(valor * (1 - margem), Math.max(0, x.n['caixa'] ?? 0)), 'mercado', 'licitacao');
+    // Quem forneceu recebe tudo: o que o caixa não cobre, a garantia cobre, e o resto a empresa pega no banco.
+    const custo = Math.round(valor * (1 - margem));
+    let falta = Math.max(0, custo - Math.floor(Math.max(0, x.n['caixa'] ?? 0)));
+    const fiador = empresaDoRegistro(e, txt(e, `licg_${o.id}`));
+    if (falta > 0 && fiador && fiador !== x && fiador.vivo !== false) {
+      const cobre = Math.min(falta, Math.round(valor * GARANTIA), Math.floor(Math.max(0, fiador.n['caixa'] ?? 0)));
+      if (cobre >= 1) {
+        somar(e, reg, fiador.id, 'caixa', -cobre, 'garantia', x.id);
+        somar(e, reg, x.id, 'caixa', cobre, 'garantia', fiador.id);
+        falta -= cobre;
+      }
+    }
+    if (falta >= 1) {
+      somar(e, reg, x.id, 'caixa', falta, 'credito', 'banco');
+      somar(e, reg, x.id, 'divida', falta, 'credito');
+      noBanco += falta;
+    }
+    pagar(e, reg, x, custo, 'mercado', 'licitacao');
     // O contrato pequeno melhora uma cidade, e o grande, o país: nunca some na conta.
     const peso = Math.max(0.05, Math.min(1.5, valor / (pibDaqui(e) * 0.0005)));
     porNum(e, reg, `obra_${o.area}`, Math.round((num(e, `obra_${o.area}`) + peso * (atrasa ? 0.2 : 0.35 + (x.n['qualidade'] ?? 50) / 200)) * 1000) / 1000);
@@ -235,12 +260,16 @@ function anoDosContratos(e: EstadoVida, c: Conteudo): void {
   // O que foi construído envelhece: sem obra nova, some em algumas décadas.
   for (const a of ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const) {
     const v = num(e, `obra_${a}`);
-    if (v > 0) porNum(e, reg, `obra_${a}`, v < 0.005 ? 0 : Math.round(v * 970) / 1000);
+    if (v > 0) porNum(e, reg, `obra_${a}`, v < 0.005 ? 0 : Math.floor(v * 970) / 1000);
   }
   if (reg.length === 0) return;
-  if (atrasos.length > 0) contar(e, 'atraso', `A obra atrasou (${atrasos[0]}). O custo subiu, e a empresa pagou a diferença. ${daVez(e, atrasos[0]!, ['A placa com a data de entrega ganhou um adesivo.', 'Culparam a chuva. Não choveu.', 'O engenheiro parou de atender no terceiro mês.', 'O prefeito inaugurou a metade que ficou pronta.'])}`, `atrasou uma obra pública (${atrasos[0]})`, reg, decisao(e, 'frente:lance'));
-  else if (fins.length > 0) contar(e, 'entrega', `Contrato cumprido (${fins[0]}). A proteção acaba aqui: no próximo edital, a concorrência volta a entrar pela porta da frente.`, `entregou uma obra pública (${fins[0]})`, reg, decisao(e, 'frente:lance'));
-  else contar(e, 'contratos', perdidos.length > 0 ? 'O contrato público seguiu com quem ficou com a empresa.' : 'Os contratos com o governo andaram.', 'os contratos com o governo andaram', reg, decisao(e, 'frente:lance'), true);
+  // Cada notícia aponta o lance que pôs aquela obra no ano, e não o último lance dado.
+  const lances = (l: readonly DefObra[]): number[] => [...new Set(l.flatMap((o) => decisaoSobre(e, 'frente:lance', `pais.fr_lic_${o.id}`)))];
+  if (atrasos.length > 0) {
+    const nome = atrasos[0]!.nome;
+    contar(e, 'atraso', `A obra atrasou (${nome}). O custo subiu, e ${noBanco >= 1 ? `faltou caixa: ${reais(noBanco)} viraram dívida no banco` : 'a empresa pagou a diferença'}. ${daVez(e, nome, ['A placa com a data de entrega ganhou um adesivo.', 'Culparam a chuva. Não choveu.', 'O engenheiro parou de atender no terceiro mês.', 'O prefeito inaugurou a metade que ficou pronta.'])}`, `atrasou uma obra pública (${nome})`, reg, lances(atrasos));
+  } else if (fins.length > 0) contar(e, 'entrega', `Contrato cumprido (${fins[0]!.nome}). A proteção acaba aqui: no próximo edital, a concorrência volta a entrar pela porta da frente.`, `entregou uma obra pública (${fins[0]!.nome})`, reg, lances(fins));
+  else contar(e, 'contratos', perdidos.length > 0 ? 'O contrato público seguiu com quem ficou com a empresa.' : 'Os contratos com o governo andaram.', 'os contratos com o governo andaram', reg, lances(perdidos.length > 0 ? perdidos : andaram), true);
 }
 
 export function anoDoEstado(e: EstadoVida, c: Conteudo): void {

@@ -56,8 +56,18 @@ export function impostoDoParado(e: EstadoVida): void {
   }
 }
 
-/** O que uma empresa pode gastar sem mexer na reserva dela. */
-export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x));
+/** Quanto do que uma licitação paga por ano fica de garantia, presa até o contrato acabar. */
+export const GARANTIA = 0.05;
+/** O caixa desta empresa preso como garantia de contratos públicos (dela ou de quem ela afiançou). */
+export function garantiasDe(e: EstadoVida, x: Entidade): number {
+  const t = paisDe(e).t;
+  const ref = refDaEmpresa(x);
+  let v = 0;
+  for (const k in t) if (k.startsWith('ft_licg_') && t[k] === ref) v += Math.round(num(e, `licv_${k.slice(8)}`) * GARANTIA);
+  return v;
+}
+/** O que uma empresa pode gastar sem mexer na reserva dela nem nas garantias. */
+export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x) - garantiasDe(e, x));
 
 /** A dona do que as frentes montaram (a rede de países, o espaço, as patentes), enquanto for do grupo (I-251, I-252). */
 export const donaDasFrentes = (e: EstadoVida): Entidade | undefined => empresasDe(e).find((x) => valorDasFrentes(x) > 0);
@@ -81,7 +91,7 @@ export function frentesSairam(e: EstadoVida, reg: Mudanca[], x?: Entidade): void
     for (const k of VALORES_DAS_FRENTES) definirNumero(e, reg, x.id, k, 0);
   }
   const pais = paisDe(e);
-  for (const k of Object.keys(pais.n)) if (/^fr_(nac_|alc_|esp_|(tem_dona|royalties|ciencia_verba|marte_pediu)$)/.test(k)) definirNumero(e, reg, 'pais', k, 0);
+  for (const k of Object.keys(pais.n)) if (/^fr_(nac_|alc_|esp_|(tem_dona|royalties|ciencia_verba|ciencia_extra|marte_pediu)$)/.test(k)) definirNumero(e, reg, 'pais', k, 0);
   for (const k of Object.keys(pais.t)) if (/^ft_((mae|chefe|nome)_|marte$)/.test(k) && pais.t[k]) definirTexto(e, reg, 'pais', k, '');
 }
 
@@ -114,7 +124,8 @@ export function operadora(e: EstadoVida): Entidade | undefined {
 }
 
 /** Por que a operadora não paga isto agora (null se paga). */
-export function faltaCaixa(e: EstadoVida, custo: number, formatar: (v: number) => string): string | null {
+export function faltaCaixa(e: EstadoVida, custo: number, formatar: (v: number) => string, semEmpresa = false): string | null {
+  if (semEmpresa && custo < 1) return null;
   const x = operadora(e);
   if (!x) return 'você precisa de uma empresa no Brasil';
   const livre = livreDe(e, x);
@@ -125,8 +136,8 @@ export function faltaCaixa(e: EstadoVida, custo: number, formatar: (v: number) =
 /** O caixa sai da empresa para quem recebeu (o mercado, o governo, lá fora). */
 export function pagar(e: EstadoVida, reg: Mudanca[], x: Entidade, valor: number, para: string, r = 'frente'): void {
   if (valor < 1) return;
-  // Só o que pesa na economia conta para o limite do ano: o livro não precisa de um registro por cafezinho.
-  if (para !== 'tesouro' && valor > pibDaqui(e) * 0.002) {
+  // O cafezinho não conta (um centésimo de milésimo do PIB): mesmo mil deles num ano não chegam a 1% do PIB.
+  if (para !== 'tesouro' && valor > pibDaqui(e) * 1e-5) {
     const antes = gastoNoAno(e);
     porNum(e, reg, 'gasto', Math.round(antes + valor));
     porNum(e, reg, 'gasto_ano', e.ano);
@@ -142,6 +153,15 @@ export function decisao(e: EstadoVida, ...refs: string[]): number[] {
   for (let i = e.historico.length - 1; i >= 0; i--) {
     const h = e.historico[i]!;
     if (h.ref !== undefined && refs.some((r) => (r.endsWith('*') ? h.ref!.startsWith(r.slice(0, -1)) : h.ref === r))) return [h.id];
+  }
+  return [];
+}
+
+/** A última decisão com esta referência que mexeu nisto (`pais.fr_…`): a causa de verdade, e não só a mais recente do assunto. */
+export function decisaoSobre(e: EstadoVida, ref: string, ...campos: string[]): number[] {
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ref === ref && h.mudancas?.some((m) => campos.includes(m.c))) return [h.id];
   }
   return [];
 }

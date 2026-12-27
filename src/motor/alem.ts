@@ -8,7 +8,7 @@ import type { Conteudo } from './conteudo.ts';
 import { atualizarDona } from './dona.ts';
 import { linhasProntas } from './ciencia.ts';
 import type { AreaDaCiencia, AreaDaObra, DefEspaco } from './esquema.ts';
-import { contar, decisao, escala, faltaCaixa, num, operadora, pagar, pibDaqui, porNum, porTxt, receber, txt, cabe } from './frentes.ts';
+import { contar, decisao, decisaoSobre, escala, faltaCaixa, num, operadora, pagar, pibDaqui, porNum, porTxt, receber, txt, cabe } from './frentes.ts';
 import { somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
@@ -60,12 +60,15 @@ export function fazerEspaco(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: stri
 }
 
 export const marteEspera = (e: EstadoVida): boolean => nivelNoEspaco(e, 'marte') >= 4 && txt(e, 'marte') === '';
-export function responderAMarte(e: EstadoVida, reg: Mudanca[], livre: boolean): { texto: string; resumo: string } {
+export function responderAMarte(e: EstadoVida, c: Conteudo, reg: Mudanca[], livre: boolean): { texto: string; resumo: string } {
   porTxt(e, reg, 'marte', livre ? 'livre' : 'presa');
+  // A colônia rende outra coisa a partir de agora, e a empresa que a tem vale outra coisa também.
+  const x = operadora(e);
+  if (x) atualizarDona(e, c, reg, x);
   if (livre) {
     somar(e, reg, 'eu', 'influencia', 6);
     for (const p of PARCEIROS) if (e.entidades[p]) somar(e, reg, p, 'relacao', 3, 'frente');
-    return { texto: 'Você assinou a carta de Marte. A colônia passa a decidir o próprio destino e manda para cá metade do que mandava. A primeira lei deles proíbe cobrar pelo ar.', resumo: 'reconheceu a autonomia de Marte' };
+    return { texto: 'Você assinou a carta de Marte. A colônia passa a decidir o próprio destino e fica com metade do que produz. A primeira lei deles proíbe cobrar pelo ar.', resumo: 'reconheceu a autonomia de Marte' };
   }
   somar(e, reg, 'eu', 'influencia', -4);
   return { texto: 'Você recusou a carta de Marte. A colônia continua sua. O recado de volta levou catorze minutos para chegar e tinha uma palavra só: "entendido".', resumo: 'recusou a autonomia de Marte' };
@@ -87,7 +90,7 @@ export function anoDoEspaco(e: EstadoVida, c: Conteudo): void {
   }
   if (marteEspera(e) && num(e, 'marte_pediu') === 0) {
     porNum(e, reg, 'marte_pediu', e.ano);
-    contar(e, 'marte', 'Chegou uma carta de Marte. Já há gente que nasceu lá e nunca viu o mar, e ela quer votar, cobrar imposto e escolher o próprio nome para as montanhas. A resposta está na aba Espaço.', 'Marte pediu autonomia', reg, decisao(e, 'frente:espaco'));
+    contar(e, 'marte', 'Chegou uma carta de Marte. Já há gente que nasceu lá e nunca viu o mar, e ela quer votar, cobrar imposto e escolher o próprio nome para as montanhas. A resposta está na aba Espaço.', 'Marte pediu autonomia', reg, decisaoSobre(e, 'frente:espaco', 'pais.fr_esp_marte'));
     return;
   }
   const moradores = la.reduce((s, d) => s + moradoresDe(e, d.id), 0);

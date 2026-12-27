@@ -44,7 +44,7 @@ export function BonusDoDono(p: PropsDaFrente) {
   return (
         <div class="confirmar">
           <p>
-            <b>{bonus.empresa.nome} oferece um bônus de {reais(bonus.valor)}.</b> Foi o melhor ano dela. A oferta vale até o fim do ano; sem resposta, o dinheiro fica no caixa.
+            <b>{bonus.empresa.nome} oferece um bônus de {reais(bonus.valor)}.</b> A oferta vale até o fim do ano; sem resposta, o dinheiro fica no caixa.
           </p>
           {(Object.keys(RESPOSTAS_AO_BONUS) as RespostaAoBonus[]).map((r) => (
             <div key={r}>

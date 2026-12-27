@@ -30,12 +30,8 @@ function valores(e: EstadoVida, c: Conteudo): Record<(typeof VALORES_DAS_FRENTES
 /** Depois de qualquer mudança no que as frentes têm: o valor fica na empresa que as toca. */
 export function atualizarDona(e: EstadoVida, c: Conteudo, reg: Mudanca[], x: Entidade): void {
   const v = valores(e, c);
-  if (num(e, 'mapa') === 0) {
-    // Quem abre o primeiro país já entra pelo mapa certo; a rede de um save de antes guarda o valor até o acerto do ano.
-    const antes = redeDeAntes(e, x);
-    if (antes === 0 && v.fr_rede > 0) porNum(e, reg, 'mapa', 1);
-    else v.fr_rede = Math.max(v.fr_rede, antes);
-  }
+  // Quem abre o primeiro país já entra pelo mapa certo; o save de antes acertou a conta dele ao abrir.
+  if (num(e, 'mapa') === 0 && v.fr_rede > 0) porNum(e, reg, 'mapa', 1);
   for (const k of VALORES_DAS_FRENTES) definirNumero(e, reg, x.id, k, v[k]);
   porNum(e, reg, 'tem_dona', VALORES_DAS_FRENTES.some((k) => v[k] > 0) ? 1 : 0);
 }
@@ -44,13 +40,30 @@ export function atualizarDona(e: EstadoVida, c: Conteudo, reg: Mudanca[], x: Ent
 function redeDeAntes(e: EstadoVida, x: Entidade): number {
   if ((x.n['fr_rede'] ?? 0) > 0) return x.n['fr_rede']!;
   if (num(e, 'tem_dona') > 0) return 0;
-  let pago = 0;
-  for (const h of e.historico) for (const m of h.mudancas ?? []) if (m.r === 'nacao' && m.c.endsWith('.caixa') && ((m.d ?? 0) < 0 || h.ref === 'frente:sair')) pago -= m.d ?? 0;
-  return Math.max(0, Math.round(pago * 0.7));
+  // País por país: no livro, o passo vem logo depois do pagamento dele. O que já foi vendido não conta.
+  const pago = new Map<string, number>();
+  for (const h of e.historico) {
+    let ultimo = 0;
+    for (const m of h.mudancas ?? []) {
+      if (m.r === 'nacao' && m.c.endsWith('.caixa') && (m.d ?? 0) < 0) ultimo = -m.d!;
+      else if (m.c.startsWith('pais.fr_nac_')) {
+        const id = m.c.slice(12);
+        if (h.ref === 'frente:sair') pago.delete(id);
+        else if ((m.d ?? 0) > 0) pago.set(id, (pago.get(id) ?? 0) + ultimo);
+        ultimo = 0;
+      }
+    }
+  }
+  let v = 0;
+  for (const [id, p] of pago) if (passoEm(e, id) > 0) v += p;
+  return Math.round(v * 0.7);
 }
 
-/** O save de antes tinha países inventados: com os de verdade, a operação que passou a valer menos é devolvida em dinheiro. */
-function acertarMapa(e: EstadoVida, c: Conteudo): void {
+/**
+ * O save de antes tinha países inventados: com os de verdade, a operação que passou a valer menos é devolvida em dinheiro.
+ * Roda ao abrir o save, antes de qualquer ordem: uma compra ou uma venda no meio mudava a conta.
+ */
+export function acertarMapa(e: EstadoVida, c: Conteudo): void {
   const x = donaDasFrentes(e) ?? operadora(e);
   if (num(e, 'mapa') > 0 || !x || !Object.entries(e.entidades['pais']?.n ?? {}).some(([k, v]) => v > 0 && k.startsWith('fr_nac_'))) return;
   const reg: Mudanca[] = [];

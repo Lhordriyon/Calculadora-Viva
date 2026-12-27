@@ -11,7 +11,7 @@ import { misturar } from '../src/motor/rng.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 import { porqueDe } from '../src/motor/virada.ts';
-import { alugueisDoAno, balancoDoAno, visivel } from '../src/ui/formato.ts';
+import { alugueisDoAno, balancoDoAno } from '../src/ui/formato.ts';
 
 const c = carregarConteudo();
 
@@ -149,7 +149,7 @@ describe('aluguéis à vista', () => {
     expect(bensDe(e).some((b) => b.q['alugado'])).toBe(true);
     const n = e.historico.length;
     avancarAno(e, c);
-    const ano = e.historico.slice(n).find((h) => !visivel(h))!;
+    const ano = e.historico.slice(n).find((h) => h.ref === 'ano')!;
     // A sala rende 6,5% do valor por ano, menos a vacância do desemprego (com dívida, parte do aluguel vai direto para ela e conta igual).
     const vacancia = Math.max(0, Math.min(0.3, ((e.entidades['pais']!.n['desemprego'] ?? 8) - 6) / 30));
     expect(alugueisDoAno(ano)).toBeCloseTo((bensDe(e)[0]!.n['valor'] ?? 0) * 0.065 * (1 - vacancia), -1);

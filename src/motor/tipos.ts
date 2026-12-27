@@ -143,6 +143,8 @@ export interface Pendente {
   texto: string;
   causas: number[];
   opcoes: OpcaoPendente[];
+  /** A marca das opções no conteúdo: se uma atualização trocar ou reordenar uma delas, o cartão é refeito ao abrir. */
+  marca?: number;
   inflacao?: number;
   /** Quem contou, na revelação de um segredo ({fonte} no texto do desfecho). */
   fonte?: string;
