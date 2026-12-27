@@ -10,7 +10,8 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **A pessoa decide:** aceitar o carro, perdoar e ficar na empresa passam pelo `decide`, com o porquê.
 - **Teste:** `vida-inteira.test.ts` percorre todos os caminhos com o save aberto no meio, confere as contas e garante que nenhum fim de teste de bairro trava o próximo.
 - **Túnel:** `--cenas=arquivo,arquivo` mostra quantas vezes cada cena aconteceu.
-- **Cenas raras:** peso maior para oito que quase não apareciam.
+- **A continuação de quem se foi** (`diretor.ts`): a agenda descartava toda cena cuja pessoa tinha morrido, mesmo quando a cena é sobre isso. Agora ela chega.
+- **Cenas raras:** peso maior para catorze que quase não apareciam.
 
 ## Cada renda na empresa certa · 26/12/2026
 

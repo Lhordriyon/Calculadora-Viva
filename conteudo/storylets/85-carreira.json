@@ -1087,6 +1087,7 @@
   },
   {
     "id": "ex_aluno",
+    "peso": 4,
     "idade": [30, 90],
     "condicoes": { "setor": "educacao" },
     "repetivel": true,

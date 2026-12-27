@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { escreverSave, lerSave, saveVazio } from '../src/jogo/salvar.ts';
 import { conferirContas } from '../src/motor/contas.ts';
+import { escolherDoAno } from '../src/motor/diretor.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { eu } from '../src/motor/laboratorio.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
@@ -57,6 +58,10 @@ function caminhos(e: EstadoVida, id: string, ator?: string, causas: number[] = [
     expect(proximo.ator ?? undefined).toBe(ator);
     lida.idade += proximo.ano - lida.ano;
     lida.ano = proximo.ano;
+    // A continuação precisa chegar pelo diretor, inclusive a de quem já morreu.
+    const vez = structuredClone(lida);
+    vez.agenda = [proximo];
+    expect(escolherDoAno(vez, c, undefined, [])?.s.id, `${id} → ${proximo.evento}`).toBe(proximo.evento);
     fins.push(...caminhos(lida, proximo.evento, ator, [proximo.origem!], [...trilha, id]));
   });
   return fins;

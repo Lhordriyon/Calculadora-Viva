@@ -545,6 +545,14 @@
   {
     "id": "o_sapato_de_volta",
     "apenasAgendado": true,
+    "ator": [
+      "avo",
+      "pai",
+      "mae"
+    ],
+    "condicoes": {
+      "ator.vivo": false
+    },
     "texto": "Chegou uma caixa pequena, sem remetente. Dentro, um par de sapatos do seu número e um bilhete de Odete: “feito na forma mais gasta. Era a de quem me ensinou”.",
     "resumo": "recebeu um par de sapatos feito nas formas da família",
     "escolhas": [

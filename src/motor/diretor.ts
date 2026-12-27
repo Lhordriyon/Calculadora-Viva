@@ -17,7 +17,7 @@ import type { Storylet } from './esquema.ts';
 import { fatorNovidade } from './memoria.ts';
 import { PESO_DO_ANO_PESADO, PESO_DO_PROJETO, RESPIRO_LEVE, RESPIRO_PESADO, ritmo } from './regras.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
-import { atoresPossiveis, elegivel, instanciaDe } from './storylets.ts';
+import { aceitaMorto, atoresPossiveis, elegivel, instanciaDe } from './storylets.ts';
 import type { EstadoVida, MemoriaJogador } from './tipos.ts';
 
 export interface Candidato {
@@ -135,7 +135,7 @@ export function escolherDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogado
     const ator = item.ator;
     // Quem contou o segredo precisa ainda estar na vida para a revelação falar dela; sem isso, ela não acontece.
     const comFonte = !item.fonte || e.entidades[item.fonte] !== undefined;
-    if (!agendado && s && comFonte && elegivel(s, e, ator) && (!ator || e.entidades[ator]?.vivo !== false)) {
+    if (!agendado && s && comFonte && elegivel(s, e, ator) && (!ator || e.entidades[ator]?.vivo !== false || aceitaMorto(s))) {
       e.agenda.splice(e.agenda.indexOf(item), 1);
       const causas = causasDe(s.condicoes, e, ator);
       if (item.origem !== null) causas.unshift(item.origem);

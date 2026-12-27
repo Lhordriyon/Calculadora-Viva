@@ -41,7 +41,7 @@ export function instanciaDe(s: Storylet, ator?: string): string {
 const aceitaMortoCache = new WeakMap<Storylet, boolean>();
 
 /** Storylets que falam de quem já morreu pedem isso nas condições; os outros exigem o ator vivo. */
-function aceitaMorto(s: Storylet): boolean {
+export function aceitaMorto(s: Storylet): boolean {
   let r = aceitaMortoCache.get(s);
   if (r === undefined) {
     const cond = s.condicoes;

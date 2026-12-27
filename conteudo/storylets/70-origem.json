@@ -557,6 +557,7 @@
   },
   {
     "id": "negocio_em_crise",
+    "peso": 4,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
