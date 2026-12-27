@@ -5,7 +5,7 @@
     "peso": 3,
     "repetivel": true,
     "intervalo": 6,
-    "condicoes": { "pais.moeda": { "min": 6 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "min": 6 } },
     "texto": "O mercado remarcou de novo: o arroz, o gás e o aluguel subiram juntos. No jornal, um economista explica que tem dinheiro demais correndo atrás de coisa de menos; na fila do caixa, ninguém precisou da explicação.",
     "resumo": "viu os preços subirem com o dinheiro sobrando no país",
     "escolhas": [
@@ -63,7 +63,7 @@
     "peso": 14,
     "repetivel": true,
     "intervalo": 6,
-    "condicoes": { "pais.moeda": { "max": -6 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "max": -6 } },
     "texto": "O dinheiro ficou curto na praça: o gerente que te ligava toda semana parou de ligar, e a loja do bairro já não parcela em dez vezes. Quem tem dinheiro na mão manda na conversa.",
     "resumo": "viveu o ano em que o crédito sumiu",
     "escolhas": [

@@ -124,6 +124,8 @@
   },
   {
     "id": "concorrente_quebrou",
+    "escala": { "referencia": 500000, "teto": 200000000 },
+    "valores": { "preco": 5000 },
     "idade": [
       18,
       95
@@ -159,7 +161,7 @@
         }
       },
       {
-        "texto": "Comprar a carteira de clientes",
+        "texto": "Comprar a carteira de clientes: {preco}",
         "resumo": "comprou a carteira de clientes da concorrente que quebrou",
         "resultado": {
           "texto": "O administrador da massa falida vendeu a lista de clientes por um preço que dava dó. Dó dele.",
@@ -186,6 +188,8 @@
   },
   {
     "id": "a_parcela_do_banco",
+    "escala": { "base": "empresa", "referencia": 1000000, "teto": 20000000000 },
+    "valores": { "preco": 20000 },
     "idade": [
       18,
       95
@@ -205,14 +209,14 @@
     "resumo": "viu a dívida da empresa ficar cara com o juro alto",
     "escolhas": [
       {
-        "texto": "Pôr dinheiro do bolso no caixa",
+        "texto": "Pôr dinheiro do bolso no caixa: {preco}",
         "resumo": "pôs dinheiro do bolso no caixa para aguentar a parcela",
         "condicoes": {
           "dinheiro": {
             "min": 20000
           }
         },
-        "bloqueio": "não tem R$ 20 mil na conta",
+        "bloqueio": "não tem {preco} na conta",
         "resultado": {
           "texto": "Você tirou da conta e pôs na empresa. A parcela sai do caixa este ano, e você dorme um pouco melhor.",
           "efeitos": {
@@ -252,6 +256,8 @@
   },
   {
     "id": "faltou_gente",
+    "escala": { "referencia": 500000, "teto": 100000000 },
+    "valores": { "preco": 2000 },
     "idade": [
       18,
       95
@@ -286,7 +292,7 @@
         }
       },
       {
-        "texto": "Treinar quem chega",
+        "texto": "Treinar quem chega: {preco}",
         "resumo": "treinou gente sem experiência quando faltou mão de obra",
         "resultado": {
           "texto": "Você contratou quem nunca tinha feito aquilo e ensinou. Demora, mas fica.",

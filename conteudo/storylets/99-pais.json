@@ -750,6 +750,7 @@
     "id": "desemprego_em_alta",
     "idade": [18, 64],
     "condicoes": {
+      "patrimonio": { "max": 20000000 },
       "renda": { "min": 1 },
       "semMarcas": ["servidor", "aposentado", "empreendedor", "socio", "herdeiro_negocio"],
       "pais.desemprego": { "min": 11 }
@@ -872,7 +873,7 @@
   {
     "id": "juros_altos_na_fatura",
     "idade": [18, 90],
-    "condicoes": { "pais.juros": { "min": 13 }, "divida": { "min": 3000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.juros": { "min": 13 }, "divida": { "min": 3000 } },
     "repetivel": true,
     "intervalo": 6,
     "peso": 4,
@@ -1307,7 +1308,7 @@
   {
     "id": "imposto_alto_no_contracheque",
     "idade": [22, 90],
-    "condicoes": { "pais.pol_impostos": { "min": 2 }, "renda": { "min": 70000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.pol_impostos": { "min": 2 }, "renda": { "min": 70000 } },
     "repetivel": true,
     "intervalo": 10,
     "peso": 3,
@@ -1342,7 +1343,7 @@
   {
     "id": "imposto_baixo_sobrou",
     "idade": [22, 90],
-    "condicoes": { "pais.pol_impostos": { "max": 0 }, "renda": { "min": 70000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.pol_impostos": { "max": 0 }, "renda": { "min": 70000 } },
     "repetivel": true,
     "intervalo": 10,
     "peso": 3,

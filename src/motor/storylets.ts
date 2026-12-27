@@ -11,6 +11,7 @@ import { contexto } from './contexto.ts';
 import { comRepeticao, decidir, porqueDaResposta, valorDoPedido, type Decisao } from './decisao.ts';
 import { aplicarEfeitos, type ContextoEfeito } from './efeitos.ts';
 import { reorganizarGrupo } from './empresa.ts';
+import { escalaDe, naEscala } from './escala.ts';
 import type { Escolha, Resultado, Storylet, Teste } from './esquema.ts';
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { morrerSePreciso } from './morte.ts';
@@ -244,26 +245,32 @@ export function marcaDasOpcoes(s: Storylet): number {
 /** O cartão aberto num save de antes de uma atualização que mexeu nas opções dele: mostra as de agora, sem cobrar nada. */
 export function refazerSeMudou(e: EstadoVida, c: Conteudo): void {
   const p = e.pendente;
-  const s = p && c.porId.get(p.storylet);
-  if (!p || !s || p.marca === undefined || p.marca === marcaDasOpcoes(s)) return;
+  const escrito = p && c.porId.get(p.storylet);
+  if (!p || !escrito || p.marca === undefined || p.marca === marcaDasOpcoes(escrito)) return;
+  const fator = escalaDe(e, escrito);
+  const s = naEscala(escrito, fator);
+  if (fator > 1) p.escala = fator;
+  else delete p.escala;
   const ctx = contexto(e, { ator: p.ator, valores: s.valores, trechos: s.trechos, apelidos: p.fonte ? { fonte: p.fonte } : undefined });
   p.texto = capitalizar(renderizar(s.texto, ctx));
   p.opcoes = opcoesDe(e, s, p.ator, ctx);
   if (!p.opcoes.some((o) => o.disponivel)) e.pendente = null;
-  else p.marca = marcaDasOpcoes(s);
+  else p.marca = marcaDasOpcoes(escrito);
 }
 
 /** Storylet com escolha: vira a pendência que o jogador responde. */
 export function apresentarStorylet(
   e: EstadoVida,
-  s: Storylet,
+  escrito: Storylet,
   ator: string | undefined,
   causa: 'diretor' | 'npc',
   causas: number[],
   inflacao?: number,
   fonte?: string,
 ): void {
-  marcarVisto(e, s, ator);
+  marcarVisto(e, escrito, ator);
+  const fator = escalaDe(e, escrito);
+  const s = naEscala(escrito, fator);
   const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined });
   const opcoes = opcoesDe(e, s, ator, ctx);
   if (opcoes.length > 0 && !opcoes.some((o) => o.disponivel)) opcoes[0]!.disponivel = true;
@@ -274,7 +281,8 @@ export function apresentarStorylet(
     texto: capitalizar(renderizar(s.texto, ctx)),
     causas: [...new Set(causas)],
     opcoes,
-    marca: marcaDasOpcoes(s),
+    marca: marcaDasOpcoes(escrito),
+    ...(fator > 1 ? { escala: fator } : {}),
     ...(ator ? { ator } : {}),
     ...(inflacao !== undefined ? { inflacao } : {}),
     ...(fonte ? { fonte } : {}),
@@ -345,7 +353,8 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
 export function escolher(e: EstadoVida, c: Conteudo, indice: number): void {
   const p = e.pendente;
   if (!p) throw new Error('Nenhuma escolha pendente.');
-  const s = c.porId.get(p.storylet);
+  const escrito = c.porId.get(p.storylet);
+  const s = escrito && naEscala(escrito, p.escala);
   if (!s?.escolhas) {
     // O conteúdo mudou desde o save: deixa a vida seguir.
     e.pendente = null;

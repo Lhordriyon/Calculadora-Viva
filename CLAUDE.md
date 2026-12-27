@@ -114,6 +114,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   diretor.ts           saliência e o storylet do ano
   acoes.ts             a ficha do ano: verbos e a ação de cada um
   efeitos.ts           efeitos de storylets (caminhos, transferências, personagens)
+  escala.ts            o tamanho da conta: o preço de um acontecimento cresce com a fortuna ou a empresa, até o teto
   condicoes.ts         condições compiladas e causas (qualidades consultadas)
   contexto.ts          variáveis de texto lidas do estado ({mae.ocupacao}, {ator.quem}, trechos)
   economia.ts          dinheiro em reais de hoje, inflação, juros, crédito, padrão de vida, gasto da velhice

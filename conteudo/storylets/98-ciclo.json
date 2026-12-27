@@ -59,7 +59,7 @@
     "peso": 3,
     "repetivel": true,
     "intervalo": 6,
-    "condicoes": { "eu.sobra_no_setor": { "min": 12 }, "renda": { "min": 1 }, "semMarcas": ["empreendedor", "socio", "herdeiro_negocio", "servidor", "aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "eu.sobra_no_setor": { "min": 12 }, "renda": { "min": 1 }, "semMarcas": ["empreendedor", "socio", "herdeiro_negocio", "servidor", "aposentado"] },
     "texto": "O seu ramo construiu demais e agora demite: na firma, a palavra \"reestruturação\" aparece em toda reunião, e o café ficou mais fraco.",
     "resumo": "viu o próprio ramo entrar em crise de sobra",
     "escolhas": [

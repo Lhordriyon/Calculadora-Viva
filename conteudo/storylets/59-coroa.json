@@ -1,6 +1,8 @@
 [
   {
     "id": "rua_contra_a_taxa_da_coroa",
+    "escala": { "referencia": 40000000000, "teto": 60000000000 },
+    "valores": { "preco": 2000000000 },
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 4,
@@ -36,7 +38,7 @@
         }
       },
       {
-        "texto": "Doar a taxa do ano aos hospitais",
+        "texto": "Doar a taxa do ano aos hospitais: {preco}",
         "resumo": "doou a taxa da coroa do ano para os hospitais públicos",
         "condicoes": {
           "dinheiro": {
@@ -45,7 +47,7 @@
         },
         "bloqueio": "a taxa deste ano já foi gasta",
         "resultado": {
-          "texto": "Dois bilhões para os hospitais, com foto e placa. A taxa continua, mas hoje ninguém fala dela.",
+          "texto": "Foram {preco} para os hospitais, com foto e placa. A taxa continua, mas hoje ninguém fala dela.",
           "efeitos": {
             "dinheiro": -2000000000,
             "eu.popularidade": 5,
@@ -57,6 +59,8 @@
   },
   {
     "id": "a_conta_da_coroa",
+    "escala": { "referencia": 5000000000, "teto": 10000000000 },
+    "valores": { "preco": 100000000 },
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 6,
@@ -91,7 +95,7 @@
     },
     "escolhas": [
       {
-        "texto": "Pôr a sobra em escolas",
+        "texto": "Pôr a sobra em escolas: {preco}",
         "resumo": "pôs a sobra da coroa em escolas",
         "condicoes": {
           "dinheiro": {
@@ -100,7 +104,7 @@
         },
         "bloqueio": "a sobra ainda não caiu na conta",
         "resultado": {
-          "texto": "Cem escolas reformadas com o brasão na fachada. A oposição diz que é propaganda; as crianças não leem a oposição.",
+          "texto": "Escolas reformadas de norte a sul, com o brasão na fachada. A oposição diz que é propaganda; as crianças não leem a oposição.",
           "efeitos": {
             "dinheiro": -100000000,
             "eu.popularidade": 4,
@@ -133,6 +137,8 @@
   },
   {
     "id": "a_ilha_cresceu",
+    "escala": { "referencia": 20000000000, "teto": 20000000000 },
+    "valores": { "preco": 500000000 },
     "apenasAgendado": true,
     "condicoes": {
       "marcas": [
@@ -143,14 +149,14 @@
     "resumo": "viu a ilha que fundou passar de 2.600 habitantes",
     "escolhas": [
       {
-        "texto": "Construir porto e escola",
+        "texto": "Construir porto e escola: {preco}",
         "resumo": "construiu um porto e uma escola na ilha que fundou",
         "condicoes": {
           "dinheiro": {
             "min": 500000000
           }
         },
-        "bloqueio": "precisa de R$ 500 milhões na conta",
+        "bloqueio": "precisa de {preco} na conta",
         "resultado": {
           "texto": "Porto novo, escola nova e uma festa de inauguração com o hino que você escreveu. Chegou mais gente.",
           "efeitos": {

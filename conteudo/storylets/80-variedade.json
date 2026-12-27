@@ -274,7 +274,7 @@
   {
     "id": "transito_de_sp",
     "idade": [22, 60],
-    "condicoes": { "lugar.cidade_sp": true, "renda": { "min": 15000 }, "semMarcas": ["motoqueiro"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.cidade_sp": true, "renda": { "min": 15000 }, "semMarcas": ["motoqueiro"] },
     "texto": "Você passa três horas por dia no trânsito. Já ouviu todos os podcasts do mundo e dois audiolivros sobre produtividade, o que é irônico.",
     "resumo": "perdeu três horas por dia no trânsito de São Paulo",
     "escolhas": [
@@ -359,7 +359,7 @@
   {
     "id": "mutirao_da_laje",
     "idade": [22, 55],
-    "condicoes": { "classe_origem": { "max": 1 }, "semMarcas": ["casa_propria"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "classe_origem": { "max": 1 }, "semMarcas": ["casa_propria"] },
     "texto": "Os vizinhos toparam um mutirão para bater a laje da sua casa no sábado. Você entra com o cimento, a carne e a cerveja; eles entram com as costas.",
     "resumo": "chamou os vizinhos para bater a laje da casa",
     "escolhas": [
@@ -479,7 +479,7 @@
   {
     "id": "plano_de_saude_subiu",
     "idade": [45, 90],
-    "condicoes": { "renda": { "min": 30000 }, "custo": { "min": 15000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 30000 }, "custo": { "min": 15000 } },
     "texto": "O plano de saúde subiu 23% no aniversário do contrato. A carta explica o reajuste em quatro páginas e nenhuma frase.",
     "resumo": "viu o plano de saúde subir de novo",
     "escolhas": [
@@ -512,7 +512,7 @@
   {
     "id": "casa_na_praia",
     "idade": [35, 75],
-    "condicoes": { "classe": { "min": 4 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "classe": { "min": 4 } },
     "texto": "Um corretor apareceu com uma casa de praia \"abaixo do preço de mercado\", com varanda, rede e uma infiltração que ele chamou de charme.",
     "resumo": "pensou em comprar uma casa na praia",
     "escolhas": [

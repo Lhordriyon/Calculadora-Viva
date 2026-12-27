@@ -43,6 +43,7 @@ Evento, ação e iniciativa de personagem têm o mesmo formato. O `tipo` diz que
 | `repetivel` / `intervalo` | pode voltar na mesma vida, com intervalo mínimo em anos (padrão 5); ações sempre podem repetir, respeitando `intervalo` |
 | `condicoes` | ver abaixo |
 | `valores` | quantias em reais de hoje, usadas no texto como `{nome}` |
+| `escala` | `{ "base": "fortuna" ou "empresa", "referencia": …, "teto": … }`: acima da referência, o que se paga, o mínimo na conta e os `valores` crescem juntos, até o teto (e até 1% do PIB). Ponha o preço no botão com `{preco}`. Só em acontecimento com escolhas |
 | `trechos` | pedaços de texto escolhidos pelo estado (ver Texto) |
 | `texto` | o cartão (até ~300 caracteres) |
 | `resumo` | frase no passado que completa "aos 34, …" no cartão da vida; em iniciativa sem escolha, começa pelo sujeito (`{ator} …`) |

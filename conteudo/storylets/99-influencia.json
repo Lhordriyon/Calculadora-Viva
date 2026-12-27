@@ -20,7 +20,7 @@
     "peso": 3,
     "repetivel": true,
     "intervalo": 8,
-    "condicoes": { "marcas": ["conquista_voz"] },
+    "condicoes": { "patrimonio": { "max": 1000000000 }, "marcas": ["conquista_voz"] },
     "texto": "Três partidos ligaram na mesma semana: todos querem o seu apoio na campanha, e um deles quer você na chapa.",
     "resumo": "viu os partidos disputarem o seu apoio",
     "escolhas": [
@@ -35,7 +35,7 @@
     "peso": 3,
     "repetivel": true,
     "intervalo": 8,
-    "condicoes": { "marcas": ["conquista_mercado"], "empresa.valor": true },
+    "condicoes": { "patrimonio": { "max": 1000000000 }, "marcas": ["conquista_mercado"], "empresa.valor": true },
     "texto": "Duas companhias querem você no conselho. O jeton paga bem, a agenda nem tanto, e o mercado lê cada cadeira sua como um sinal.",
     "resumo": "foi chamado para conselhos de outras empresas",
     "escolhas": [

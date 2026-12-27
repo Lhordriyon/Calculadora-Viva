@@ -605,7 +605,7 @@
   {
     "id": "compra_por_impulso",
     "idade": [22, 75],
-    "condicoes": { "padrao": ["confortavel", "luxo"], "dinheiro": { "min": 10000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "padrao": ["confortavel", "luxo"], "dinheiro": { "min": 10000 } },
     "peso": 2,
     "repetivel": true,
     "intervalo": 8,
@@ -641,7 +641,7 @@
   {
     "id": "reforma_da_casa",
     "idade": [28, 75],
-    "condicoes": { "marcas": ["casa_propria"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["casa_propria"] },
     "peso": 2,
     "texto": "A casa está pedindo reforma: [o banheiro é de 1990|a cozinha não fecha a porta do armário|o piso range em três lugares|a infiltração tem nome e personalidade].",
     "resumo": "teve que decidir uma reforma em casa",
@@ -905,7 +905,7 @@
   {
     "id": "bloco_de_carnaval",
     "idade": [18, 70],
-    "condicoes": { "lugar.capital": true },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true },
     "peso": 1.5,
     "repetivel": true,
     "intervalo": 5,

@@ -253,6 +253,8 @@
   },
   {
     "id": "jubileu",
+    "escala": { "referencia": 200000000, "teto": 2000000000 },
+    "valores": { "preco": 2000000 },
     "idade": [30, 99],
     "condicoes": { "marcaHa": [{ "marca": "monarca", "min": 10, "max": 30 }], "cargo": "rei" },
     "peso": 4,
@@ -260,7 +262,7 @@
     "resumo": "comemorou os dez anos de reinado",
     "escolhas": [
       {
-        "texto": "Festa nacional",
+        "texto": "Festa nacional: {preco}",
         "resumo": "deu uma festa nacional pelo jubileu",
         "resultado": {
           "texto": "Desfile, fogos e feriado. O país ficou de ressaca e de bom humor.",
@@ -268,7 +270,7 @@
         }
       },
       {
-        "texto": "Doar a festa a hospitais",
+        "texto": "Doar a festa a hospitais: {preco}",
         "resumo": "trocou a festa do jubileu por doações a hospitais",
         "resultado": {
           "texto": "Três alas novas com o seu nome. Ninguém dançou, mas muita gente foi atendida.",

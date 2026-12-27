@@ -1,0 +1,604 @@
+[
+  {
+    "id": "trabalhar_para_que",
+    "idade": [
+      18,
+      24
+    ],
+    "marco": true,
+    "condicoes": {
+      "patrimonio": {
+        "min": 20000000
+      },
+      "renda": {
+        "max": 0
+      },
+      "semMarcas": [
+        "cursando",
+        "formado",
+        "concurseiro",
+        "profissional",
+        "influencer"
+      ]
+    },
+    "texto": "Todo mundo da sua idade está mandando currículo. Você abriu o aplicativo do banco, viu {patrimonio} e fechou. Ninguém te perguntou no que quer trabalhar; perguntaram por quê.",
+    "resumo": "teve que decidir se trabalharia sem precisar",
+    "escolhas": [
+      {
+        "texto": "Começar de baixo, sem contar o sobrenome",
+        "resumo": "foi trabalhar de carteira assinada sem contar que era ric{o|a}",
+        "resultado": {
+          "texto": "Fone na orelha e crachá com foto ruim. Descobriram no terceiro mês, pela internet. Uma colega ficou brava; outra guardou o seu lugar no almoço.",
+          "efeitos": {
+            "renda": {
+              "definir": 26000
+            },
+            "marcas": [
+              "clt"
+            ],
+            "eu.setor": {
+              "definir": "servicos"
+            },
+            "inteligencia": 2,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Aprender a cuidar do que é seu",
+        "resumo": "passou um ano aprendendo a cuidar da própria fortuna",
+        "resultado": {
+          "texto": "Um ano sentad{o|a} ao lado de contadores. Você aprendeu a perguntar “e se der errado?”, e eles aprenderam que você lê as notas de rodapé.",
+          "efeitos": {
+            "inteligencia": 4,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Viver um ano sem horário",
+        "resumo": "viveu um ano sem horário nenhum",
+        "resultado": {
+          "texto": "Praia numa terça, avião numa quinta. Em setembro, os amigos só podiam no sábado, e você passou a gostar de sábado.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cidade_sem_onibus",
+    "idade": [
+      25,
+      95
+    ],
+    "peso": 12,
+    "repetivel": true,
+    "intervalo": 12,
+    "condicoes": {
+      "patrimonio": {
+        "min": 20000000
+      },
+      "lugar.capital": true,
+      "empresa.funcionarios": {
+        "min": 30
+      }
+    },
+    "escala": {
+      "base": "empresa",
+      "referencia": 200000000,
+      "teto": 300000000
+    },
+    "valores": {
+      "preco": 400000
+    },
+    "texto": "Greve de ônibus, no quarto dia. Você só soube porque metade da equipe {empresa:do|da} {empresa} não chegou. A moça da limpeza chegou: saiu de casa às três e meia, a pé.",
+    "resumo": "viu a greve de ônibus pela porta da própria empresa",
+    "escolhas": [
+      {
+        "texto": "Fretar ônibus para todo mundo: {preco}",
+        "resumo": "fretou ônibus para os funcionários na greve",
+        "resultado": {
+          "texto": "Os ônibus rodaram até o acordo. O motorista de um deles estava em greve do outro emprego, e contou isso rindo.",
+          "efeitos": {
+            "empresa.valor": -400000,
+            "empresa.tracao": 1,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pagar os dias e mandar ficar em casa",
+        "resumo": "pagou os dias parados na greve dos ônibus",
+        "resultado": {
+          "texto": "Três dias de portas fechadas e nenhum desconto. A moça da limpeza ganhou uma folga e perguntou, desconfiada, quando ia ter que repor.",
+          "efeitos": {
+            "empresa.tracao": -1,
+            "eu.popularidade": 3,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Descontar de quem faltou",
+        "resumo": "descontou o dia de quem não chegou na greve",
+        "resultado": {
+          "texto": "A folha fechou certinha. Quem andou três horas para chegar também achou injusto, e isso você não esperava.",
+          "efeitos": {
+            "eu.popularidade": -4,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_sala_das_cartas",
+    "idade": [
+      25,
+      95
+    ],
+    "peso": 3,
+    "condicoes": {
+      "patrimonio": {
+        "min": 1000000000
+      }
+    },
+    "escala": {
+      "referencia": 5000000000,
+      "teto": 20000000000
+    },
+    "valores": {
+      "preco": 50000000
+    },
+    "texto": "Chegam quatrocentas cartas por dia. Uma cirurgia, um telhado, uma prótese, um violino. Uma funcionária lê todas e separa em caixas. Hoje ela pediu para mudar de função.",
+    "resumo": "teve que decidir o que fazer com as cartas de quem pedia ajuda",
+    "escolhas": [
+      {
+        "texto": "Atender as que ela separou como urgentes: {preco}",
+        "resumo": "pagou os pedidos urgentes que chegaram por carta",
+        "resultado": {
+          "texto": "Em três meses, as urgentes acabaram. Aí a notícia correu, e passaram a chegar quatro mil por dia. Ela ficou, com uma equipe.",
+          "efeitos": {
+            "dinheiro": -50000000,
+            "eu.popularidade": 5,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "a_caixa_dos_nao",
+                "em": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ler cem delas, você",
+        "resumo": "leu cem cartas de quem pedia ajuda",
+        "resultado": {
+          "texto": "Demorou uma semana. Uma menina não pedia nada: queria saber se dá para gastar tudo antes de morrer. Você ainda não respondeu.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 2,
+            "agendar": [
+              {
+                "evento": "a_caixa_dos_nao",
+                "em": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Responder a todas com a mesma carta",
+        "resumo": "mandou a mesma resposta para todas as cartas",
+        "resultado": {
+          "texto": "“Agradecemos o contato.” A funcionária assinou quatrocentas por dia até a caneta acabar, e não pediu outra.",
+          "efeitos": {
+            "eu.popularidade": -3,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_dos_nao",
+    "apenasAgendado": true,
+    "condicoes": {
+      "patrimonio": {
+        "min": 1000000000
+      }
+    },
+    "escala": {
+      "referencia": 20000000000,
+      "teto": 20000000000
+    },
+    "valores": {
+      "preco": 200000000
+    },
+    "texto": "A funcionária das cartas pôs uma caixa na sua mesa. São os pedidos que receberam um não. Ela fez a conta: seis em cada dez pediam uma coisa que o posto ou a escola já deviam dar.",
+    "resumo": "viu o que havia na caixa dos pedidos recusados",
+    "escolhas": [
+      {
+        "texto": "Equipar os postos de onde vieram mais cartas: {preco}",
+        "resumo": "equipou os postos de saúde de onde vinham as cartas",
+        "resultado": {
+          "texto": "No ano seguinte, chegaram menos cartas daquelas cidades. Ela disse que era a melhor notícia que o correio não trouxe.",
+          "efeitos": {
+            "dinheiro": -200000000,
+            "pais.saude": 1,
+            "eu.popularidade": 4,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Entregar a caixa à prefeitura, com a imprensa junto",
+        "resumo": "entregou à prefeitura os pedidos que eram dever dela",
+        "resultado": {
+          "texto": "O prefeito prometeu tudo na frente das câmeras. Metade saiu. A outra metade virou carta de novo.",
+          "efeitos": {
+            "eu.influencia": 3,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Guardar a caixa",
+        "resumo": "guardou a caixa dos pedidos recusados",
+        "resultado": {
+          "texto": "Está no armário, atrás dos casacos. Você sabe exatamente onde.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ninguem_diz_nao",
+    "idade": [
+      25,
+      99
+    ],
+    "peso": 8,
+    "condicoes": {
+      "patrimonio": {
+        "min": 5000000000
+      }
+    },
+    "texto": "Você contou uma piada ruim na reunião, de propósito. Todos riram. Contou outra pior. Um homem de terno enxugou os olhos.",
+    "resumo": "percebeu que ninguém mais lhe dizia não",
+    "escolhas": [
+      {
+        "texto": "Contratar alguém só para discordar",
+        "resumo": "contratou uma pessoa só para discordar",
+        "resultado": {
+          "texto": "O nome dela é Dalva, professora aposentada. No primeiro dia, disse que o contrato que a contratava estava mal escrito. Estava.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "dalva_disse_nao",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Almoçar com quem te conheceu antes",
+        "resumo": "foi almoçar com quem o dinheiro não impressionava",
+        "resultado": {
+          "texto": "Ninguém riu da piada. Alguém disse que ela já era ruim na escola. Foi a melhor refeição do ano.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Continuar contando piadas",
+        "resumo": "continuou contando piadas ruins para quem sempre ria",
+        "resultado": {
+          "texto": "Você testou o limite durante um mês. Não achou.",
+          "efeitos": {
+            "felicidade": -2,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dalva_disse_nao",
+    "apenasAgendado": true,
+    "condicoes": {
+      "patrimonio": {
+        "min": 1000000000
+      }
+    },
+    "texto": "Dalva leu o maior negócio do seu ano e escreveu uma palavra na capa: “não”. Quatorze pessoas da sala já tinham dito sim. Ela pôs a bolsa no ombro, para o caso de ser demitida.",
+    "resumo": "ouviu um não de quem foi contratada para isso",
+    "escolhas": [
+      {
+        "texto": "Desistir do negócio",
+        "resumo": "desistiu de um negócio porque Dalva disse não",
+        "resultado": {
+          "texto": "Oito meses depois, quem comprou no seu lugar apareceu no jornal, na página errada. Dalva não comentou. Só mudou a bolsa de ombro.",
+          "efeitos": {
+            "inteligencia": 2,
+            "eu.influencia": 2,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir que ela explique às quatorze pessoas",
+        "resumo": "fez Dalva explicar o não diante de todos",
+        "resultado": {
+          "texto": "Ela explicou em seis minutos. Na semana seguinte, outras duas pessoas disseram não para você, e uma delas tinha razão.",
+          "efeitos": {
+            "inteligencia": 1,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Fechar o negócio mesmo assim",
+        "resumo": "fechou o negócio contra o não de Dalva",
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "Deu certo. Ela leu o resultado, disse “desta vez” e guardou a palavra para o próximo.",
+          "efeitos": {
+            "patrimonioFator": 1.01,
+            "felicidade": 1
+          }
+        },
+        "fracasso": {
+          "texto": "Deu errado do jeito que ela tinha escrito na página nove. Ninguém na sala lembrava da página nove.",
+          "resumo": "perdeu dinheiro no negócio a que Dalva disse não",
+          "efeitos": {
+            "patrimonioFator": 0.97,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quando_voce_vende",
+    "idade": [
+      25,
+      99
+    ],
+    "peso": 8,
+    "condicoes": {
+      "patrimonio": {
+        "min": 50000000000
+      },
+      "investido": {
+        "min": 1000000000
+      }
+    },
+    "texto": "Você pediu para vender umas ações e comprar outra coisa. O corretor desligou, ligou de volta e baixou a voz: “Se vendermos isso num dia, não é uma venda. É um acontecimento.”",
+    "resumo": "descobriu que mexer no próprio dinheiro mexia com o país",
+    "escolhas": [
+      {
+        "texto": "Vender aos poucos, ao longo do ano",
+        "resumo": "vendeu ações devagar para não derrubar a bolsa",
+        "resultado": {
+          "texto": "Ninguém notou, e esse era o plano. Você passou o ano fazendo uma coisa enorme em pedaços pequenos.",
+          "efeitos": {
+            "patrimonioFator": 0.998,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Avisar o mercado antes",
+        "resumo": "avisou o país antes de vender",
+        "resultado": {
+          "texto": "Uma frase sua às dez da manhã, e às dez e cinco havia um gráfico dela. Uma professora aposentada escreveu agradecendo o aviso.",
+          "efeitos": {
+            "eu.popularidade": 4,
+            "eu.fama": 3,
+            "patrimonioFator": 0.99
+          }
+        }
+      },
+      {
+        "texto": "Vender tudo na segunda-feira",
+        "resumo": "vendeu tudo num dia só e assustou a bolsa",
+        "resultado": {
+          "texto": "A bolsa parou por meia hora. Você vendeu cada vez mais barato, para si mesm{o|a}. No elevador, um estagiário perguntou o que estava acontecendo.",
+          "efeitos": {
+            "patrimonioFator": 0.95,
+            "eu.popularidade": -8,
+            "eu.fama": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ministro_na_sala",
+    "idade": [
+      30,
+      99
+    ],
+    "peso": 8,
+    "condicoes": {
+      "patrimonio": {
+        "min": 20000000000
+      },
+      "cargo": false
+    },
+    "texto": "O ministro da Saúde veio de avião de carreira. Faltam leitos, e o seu patrimônio é de {patrimonio}. Ele não pediu nada. Só pôs os dois números lado a lado na mesa.",
+    "resumo": "recebeu o ministro da Saúde com dois números na mão",
+    "escolhas": [
+      {
+        "texto": "Pôr 3% do que você tem nos hospitais",
+        "resumo": "pôs 3% da fortuna nos hospitais públicos",
+        "resultado": {
+          "texto": "Os leitos abriram em dois anos. Num deles, uma senhora perguntou quem tinha pagado. A enfermeira disse “todo mundo”, e não estava errada.",
+          "efeitos": {
+            "patrimonioFator": 0.97,
+            "pais.saude": 4,
+            "eu.popularidade": 10,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Pôr 1%, se as contas forem públicas",
+        "resumo": "pôs 1% da fortuna nos hospitais com as contas abertas",
+        "resultado": {
+          "texto": "As contas foram para a internet, item por item. Alguém achou um lençol caro demais. O lençol foi trocado, e os leitos também abriram.",
+          "efeitos": {
+            "patrimonioFator": 0.99,
+            "pais.saude": 1,
+            "eu.influencia": 4,
+            "eu.popularidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Dizer que imposto existe para isso",
+        "resumo": "disse ao ministro que imposto existe para isso",
+        "resultado": {
+          "texto": "“Existe”, ele disse, e olhou para o seu contador, que olhou para a janela.",
+          "efeitos": {
+            "eu.popularidade": -5,
+            "eu.influencia": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quanto_e_isso",
+    "idade": [
+      30,
+      99
+    ],
+    "peso": 3,
+    "condicoes": {
+      "patrimonio": {
+        "min": 10000000000
+      }
+    },
+    "texto": "Numa visita a uma escola, uma menina levanta a mão: “Se você gastasse mil reais por dia, quando acabava?” A professora faz a conta no quadro. O giz chega ao fim antes dos zeros.",
+    "resumo": "ouviu de uma criança a conta da própria fortuna",
+    "escolhas": [
+      {
+        "texto": "Fazer a conta com ela, até o fim",
+        "resumo": "fez no quadro, com uma aluna, a conta da própria fortuna",
+        "resultado": {
+          "texto": "Deu mais anos do que existe gente. A turma ficou em silêncio. A menina perguntou: “Então por que você ainda trabalha?”",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 2,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Perguntar o que ela faria",
+        "resumo": "perguntou a uma aluna o que ela faria com a sua fortuna",
+        "resultado": {
+          "texto": "Ela pensou bastante. Conserto da quadra, óculos para a colega da frente e um dia inteiro no parque, com a turma. Sobrou quase tudo, e ela achou estranho.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que dinheiro não é tudo",
+        "resumo": "disse a uma sala de aula que dinheiro não é tudo",
+        "resultado": {
+          "texto": "“É o que todo mundo que tem diz”, respondeu ela. A professora pediu desculpas. Não precisava.",
+          "efeitos": {
+            "eu.popularidade": -2,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_partidos_na_sua_sala",
+    "idade": [
+      25,
+      90
+    ],
+    "peso": 3,
+    "condicoes": {
+      "patrimonio": {
+        "min": 1000000000
+      },
+      "marcas": [
+        "conquista_voz"
+      ]
+    },
+    "escala": {
+      "referencia": 5000000000,
+      "teto": 3000000000
+    },
+    "valores": {
+      "preco": 40000000
+    },
+    "texto": "Três partidos marcaram hora no mesmo dia, e a secretária os pôs em três salas. Todos querem o seu dinheiro na campanha. Um deles também quer que ninguém saiba.",
+    "resumo": "recebeu três partidos no mesmo dia",
+    "escolhas": [
+      {
+        "texto": "Doar o mesmo aos três, à vista de todos: {preco}",
+        "resumo": "doou o mesmo valor a três partidos, em público",
+        "resultado": {
+          "texto": "Os três agradeceram e os três desconfiaram. No debate, foi a única coisa em que concordaram.",
+          "efeitos": {
+            "dinheiro": -40000000,
+            "eu.influencia": 4,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Juntar os três na mesma sala",
+        "resumo": "pôs três partidos rivais na mesma sala",
+        "resultado": {
+          "texto": "Ninguém pediu dinheiro na frente dos outros. Sem isso, a conversa durou quatro minutos, e o café foi elogiado.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Não doar a nenhum",
+        "resumo": "não deu dinheiro a partido nenhum",
+        "resultado": {
+          "texto": "Os três saíram pela mesma porta. Cada um contou à imprensa que você era do outro.",
+          "efeitos": {
+            "eu.popularidade": 3,
+            "eu.influencia": -2
+          }
+        }
+      }
+    ]
+  }
+]

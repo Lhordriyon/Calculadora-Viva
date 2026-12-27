@@ -410,6 +410,8 @@
   },
   {
     "id": "festa_no_iate",
+    "escala": { "referencia": 10000000, "teto": 30000000 },
+    "valores": { "preco": 60000 },
     "peso": 3, "idade": [20, 99],
     "condicoes": { "marcas": ["iate"] },
     "repetivel": true,
@@ -418,7 +420,7 @@
     "resumo": "deu uma festa no iate",
     "escolhas": [
       {
-        "texto": "Festa grande",
+        "texto": "Festa grande: {preco}",
         "resumo": "deu uma festa grande no iate",
         "resultado": {
           "texto": "Fotos em todo lugar e um político devendo um favor. A tripulação vai precisar de um mês para esquecer.",
@@ -544,6 +546,8 @@
   },
   {
     "id": "dono_do_clube",
+    "escala": { "referencia": 1000000000, "teto": 1500000000 },
+    "valores": { "preco": 20000000 },
     "peso": 3, "idade": [25, 99],
     "condicoes": { "marcas": ["clube_de_futebol"] },
     "repetivel": true,
@@ -552,7 +556,7 @@
     "resumo": "decidiu o rumo do clube de futebol",
     "escolhas": [
       {
-        "texto": "Contratar o craque",
+        "texto": "Contratar o craque: {preco}",
         "resumo": "contratou um craque caro para salvar o clube",
         "teste": { "chance": 0.6 },
         "sucesso": {

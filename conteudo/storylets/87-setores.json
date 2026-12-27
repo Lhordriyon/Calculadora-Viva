@@ -76,7 +76,7 @@
   {
     "id": "filial_fechando",
     "idade": [18, 64],
-    "condicoes": { "setor": "comercio", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 3,
     "texto": "Na crise, a rede de lojas onde você trabalha vai fechar a sua filial. O gerente oferece duas opções: transferência para o outro lado da cidade ou o acerto.",
     "resumo": "viu a loja onde trabalhava fechar na crise",
@@ -102,7 +102,7 @@
   {
     "id": "vendas_recorde",
     "idade": [18, 64],
-    "condicoes": { "setor": "comercio", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 2,
     "repetivel": true,
     "intervalo": 6,
@@ -130,7 +130,7 @@
   {
     "id": "turno_extra_na_fabrica",
     "idade": [18, 64],
-    "condicoes": { "setor": "industria", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 2,
     "texto": "A fábrica abriu um terceiro turno com a economia aquecida. A hora extra paga em dobro, e o seu corpo cobra em triplo.",
     "resumo": "foi chamad{o|a} para o turno extra na fábrica",
@@ -156,7 +156,7 @@
   {
     "id": "segundo_carro",
     "idade": [20, 64],
-    "condicoes": { "setor": "transporte", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 2,
     "texto": "Com a economia aquecida, sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
     "resumo": "pensou em montar uma pequena frota",
@@ -254,6 +254,7 @@
     "id": "salario_parcelado",
     "idade": [22, 64],
     "condicoes": {
+      "patrimonio": { "max": 20000000 },
       "marcas": ["servidor"],
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["aposentado"]
@@ -316,7 +317,7 @@
   {
     "id": "gorjeta_boa",
     "idade": [18, 64],
-    "condicoes": { "setor": "servicos", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "repetivel": true,
     "intervalo": 6,
     "texto": "Com a economia aquecida, o restaurante lotou todos os dias e as gorjetas dobraram. Um cliente fixo deixou um bilhete: \"o melhor atendimento da cidade\".",
@@ -326,7 +327,7 @@
   {
     "id": "pedreiro_vale_ouro",
     "idade": [18, 64],
-    "condicoes": { "setor": "construcao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "construcao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 2,
     "texto": "Com o boom de obras, quem sabe assentar tijolo virou disputado: três construtoras querem você para ontem, e uma oferece carro da empresa.",
     "resumo": "foi disputad{o|a} pelas construtoras no boom",
@@ -466,7 +467,7 @@
   {
     "id": "ferias_coletivas",
     "idade": [18, 64],
-    "condicoes": { "setor": "industria", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 3,
     "texto": "A fábrica deu férias coletivas de um mês, depois de dois. No terceiro, veio a proposta do RH: reduzir jornada e salário, ou entrar na lista do programa de demissão voluntária.",
     "resumo": "viu a fábrica parar na recessão",
@@ -507,7 +508,7 @@
   {
     "id": "frete_sumiu",
     "idade": [18, 64],
-    "condicoes": { "setor": "transporte", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 3,
     "texto": "Com a economia parada, o frete sumiu e o diesel subiu. [O caminhão parado custa mais que o caminhão andando.|Os aplicativos baixaram a tarifa de novo.|O posto da estrada aceita fiado só de quem é conhecido.]",
     "resumo": "viu o trabalho no transporte minguar na recessão",
@@ -621,7 +622,7 @@
   {
     "id": "clientes_sumiram",
     "idade": [18, 64],
-    "condicoes": { "setor": "servicos", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 3,
     "texto": "Na crise, os clientes cortaram primeiro o que dá para fazer em casa: [o salão|a academia|o restaurante|o estúdio de unhas] está às moscas e o aluguel, em dia só por teimosia.",
     "resumo": "viu os clientes sumirem na recessão",

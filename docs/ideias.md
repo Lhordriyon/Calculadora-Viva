@@ -2142,4 +2142,4 @@ De uma vida exportada pelo dono (um grupo de 24 empresas, sexta geração).
 - **I-261 · Evento com uma opção só.** As ofertas pela empresa da holding, o "e agora?" de quem já tem fortuna e a vaga negada por quem tem 24 empresas. Feito em 27/12.
 - **I-262 · O observador separa o que se faz com o dinheiro.** Doar, governar e planejar filhos contavam como empresa. Feito em 27/12.
 - **I-263 · Uma ordem para a lista.** Quarenta e dois lances e dezessete vendas de bens, um por um. Feito em 27/12.
-- **I-264 · Acontecimentos na escala da fortuna.** De 44 escolhas, 5 mexeram menos de 0,001% do patrimônio. Rever quais ainda têm peso na história e quais deviam parar de aparecer para quem tem trilhões.
+- **I-264 · Acontecimentos na escala da fortuna.** De 44 escolhas, 5 mexeram menos de 0,001% do patrimônio. Rever quais ainda têm peso na história e quais deviam parar de aparecer para quem tem trilhões. Feito em 27/12: 43 cenas com a conta que cresce (`escala`), 56 do dia a dia com limite de patrimônio e 10 cenas novas do tamanho da fortuna.

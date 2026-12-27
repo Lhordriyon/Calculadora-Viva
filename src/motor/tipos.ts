@@ -145,6 +145,8 @@ export interface Pendente {
   opcoes: OpcaoPendente[];
   /** A marca das opções no conteúdo: se uma atualização trocar ou reordenar uma delas, o cartão é refeito ao abrir. */
   marca?: number;
+  /** Quantas vezes o valor escrito (escala.ts), fixado quando o cartão abriu: o preço lido é o preço pago. */
+  escala?: number;
   inflacao?: number;
   /** Quem contou, na revelação de um segredo ({fonte} no texto do desfecho). */
   fonte?: string;

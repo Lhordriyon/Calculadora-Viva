@@ -819,7 +819,7 @@
   {
     "id": "aperto_do_mes",
     "idade": [18, 80],
-    "condicoes": { "marcas": ["privacao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["privacao"] },
     "tensao": 2,
     "repetivel": true,
     "intervalo": 3,
@@ -877,7 +877,7 @@
   {
     "id": "aluguel_caro",
     "idade": [20, 60],
-    "condicoes": { "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
     "texto": "O aluguel em {cidade} subiu de novo. O que você paga num quarto daria uma casa inteira no interior.",
     "resumo": "sentiu o aluguel da cidade grande pesar",
     "escolhas": [
@@ -1062,7 +1062,7 @@
   {
     "id": "oportunidade_de_negocio",
     "idade": [24, 55],
-    "condicoes": { "semMarcas": ["empreendedor", "socio"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["empreendedor", "socio"] },
     "peso": 2,
     "texto": "Um conhecido quer abrir [uma hamburgueria artesanal|uma loja de açaí|uma empresa de energia solar|um aplicativo de entrega de marmita] e precisa de um sócio. \"Não tem como dar errado\", ele diz, o que sempre preocupa.",
     "resumo": "teve a chance de virar sócio num negócio",

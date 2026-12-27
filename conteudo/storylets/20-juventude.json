@@ -4,6 +4,7 @@
     "idade": [18, 24],
     "marco": true,
     "condicoes": {
+      "patrimonio": { "max": 20000000 },
       "renda": { "max": 0 },
       "semMarcas": ["cursando", "formado", "concurseiro", "profissional", "influencer"]
     },
@@ -276,7 +277,7 @@
   {
     "id": "entregador_chuva",
     "idade": [18, 50],
-    "condicoes": { "marcas": ["entregador"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["entregador"] },
     "peso": 4,
     "repetivel": true,
     "intervalo": 8,
@@ -322,6 +323,7 @@
   },
   {
     "id": "cartao_credito",
+    "condicoes": { "patrimonio": { "max": 20000000 } },
     "idade": [18, 26],
     "peso": 3,
     "valores": { "limite": 3000 },
@@ -388,7 +390,7 @@
     "id": "bet",
     "idade": [18, 50],
     "peso": 2,
-    "condicoes": { "semMarcas": ["apostador"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["apostador"] },
     "valores": { "aposta": 500 },
     "texto": "Um anúncio garante que dá para ficar rico apostando em [escanteio de jogo da segunda divisão da Bulgária|cartão amarelo de jogo do Cazaquistão|placar exato de um campeonato que você nem sabia que existia]. [O jogador do anúncio sorri demais.|O bônus de boas-vindas pisca em verde.]",
     "resumo": "viu um anúncio de apostas online",
@@ -596,7 +598,7 @@
     "id": "carro",
     "idade": [20, 55],
     "peso": 3,
-    "condicoes": { "semMarcas": ["carro"], "renda": { "min": 20000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["carro"], "renda": { "min": 20000 } },
     "valores": { "usado": 25000 },
     "texto": "O carro dos sonhos está em sessenta parcelas \"que cabem no seu bolso\". O vendedor tem [um dente de ouro e muita certeza|um sorriso de propaganda e pouca paciência|uma gravata estampada e uma calculadora suspeita].",
     "resumo": "pensou em comprar um carro",
@@ -632,6 +634,7 @@
   },
   {
     "id": "criptomoeda",
+    "condicoes": { "patrimonio": { "max": 20000000 } },
     "idade": [20, 55],
     "peso": 2,
     "valores": { "aposta": 3000 },
@@ -751,7 +754,7 @@
   {
     "id": "mei_negocio",
     "idade": [20, 55],
-    "condicoes": { "marcas": ["vendedor_nato"], "semMarcas": ["empreendedor"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["vendedor_nato"], "semMarcas": ["empreendedor"] },
     "peso": 4,
     "texto": "Aquela vontade de vender que você tem desde criança voltou. [Bolo de pote|Marmita fitness|Capinha de celular|Açaí no copo] dá dinheiro, dizem.",
     "resumo": "pensou em abrir o próprio negócio",

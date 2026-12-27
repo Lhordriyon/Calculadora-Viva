@@ -366,6 +366,9 @@
   },
   {
     "id": "o_diploma_de_um_lado_so",
+    "escala": { "referencia": 1000000, "teto": 400000000 },
+    "valores": { "preco": 4000 },
+    "trechos": {"de_quem": [{"se": {"dinheiro": {"min": 100000000}}, "texto": "dela e de quem mais está na fila"}, {"texto": "dela"}], "e_as_outras": [{"se": {"dinheiro": {"min": 100000000}}, "texto": ", e a fila inteira passou atrás"}, {"texto": ""}]},
     "idade": [
       18,
       95
@@ -380,16 +383,16 @@
     "resumo": "descobriu que o diploma de Lia só valia de um lado",
     "escolhas": [
       {
-        "texto": "Bancar a prova dela: R$ 4 mil",
+        "texto": "Bancar a prova {de_quem}: {preco}",
         "resumo": "pagou a prova para o diploma de Lia valer dos dois lados",
         "condicoes": {
           "dinheiro": {
             "min": 4000
           }
         },
-        "bloqueio": "faltam R$ 4 mil na conta",
+        "bloqueio": "faltam {preco} na conta",
         "resultado": {
-          "texto": "Ela passou com a maior nota do ano. O examinador perguntou onde tinha estudado. Ela disse, devagar, para ele anotar.",
+          "texto": "Ela passou com a maior nota do ano{e_as_outras}. O examinador perguntou onde tinha estudado. Ela disse, devagar, para ele anotar.",
           "efeitos": {
             "dinheiro": -4000,
             "felicidade": 3,
@@ -943,6 +946,8 @@
   },
   {
     "id": "cento_e_vinte_dias",
+    "escala": { "base": "empresa", "referencia": 2000000, "teto": 1000000000 },
+    "valores": { "preco": 15000 },
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 1,
@@ -953,7 +958,7 @@
     "resumo": "esperou o pagamento atrasado da encomenda grande",
     "escolhas": [
       {
-        "texto": "Vender a dívida ao banco",
+        "texto": "Vender a dívida ao banco, com {preco} de desconto",
         "resumo": "vendeu ao banco o que a rede de lojas devia",
         "resultado": {
           "texto": "O dinheiro caiu na mesma tarde, menor. Agora o atraso é problema de alguém que tem advogado.",

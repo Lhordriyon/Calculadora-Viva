@@ -135,6 +135,7 @@ const Vida = z.object({
       causas: z.array(z.number()),
       opcoes: z.array(z.object({ texto: z.string(), disponivel: z.boolean(), motivo: z.optional(z.string()) })),
       marca: z.optional(z.number()),
+      escala: z.optional(z.number()),
       inflacao: z.optional(z.number()),
       fonte: z.optional(z.string()),
     }),

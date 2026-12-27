@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Partida%20observada-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1149-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Tamanho%20da%20fortuna-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1159-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,19 @@
 
 ---
 
-## 🆕 A partida observada · 27/12/2026
+## 🆕 O tamanho da fortuna · 27/12/2026
+
+Quem tinha trilhões ainda decidia sobre R$ 150 de aplicativo na greve de ônibus. Agora os acontecimentos acompanham quem você é.
+
+- **A conta cresce com você.** Em 43 acontecimentos, o preço sobe com a sua fortuna ou com o valor da empresa: a floresta invadida, o foguete, o lobby, o processo na Justiça, a ajuda ao amigo que perdeu o emprego. Quem tem menos paga o de sempre. O preço aparece no botão, antes do toque.
+- **O dia a dia de quem trabalha fica com quem trabalha.** A partir de R$ 20 milhões, você não recebe mais a vaga no telemarketing nem o reajuste do plano de saúde. Para todas as outras vidas, essas cenas continuam iguais.
+- **Dez cenas novas de quem tem muito.** As cartas de quem pede ajuda, Dalva (contratada só para dizer não), o ministro que põe dois números na mesa, o dia em que vender ações derruba a bolsa, a greve de ônibus vista da porta da sua empresa.
+
+**Para testar:** numa vida com mais de R$ 5 bilhões, espere a reunião da piada ruim e contrate Dalva. Um a três anos depois, ela diz não.
+
+**O que ainda não veio:** histórias próprias de cada país, robôs que quebram e uma cena para cada profissão.
+
+## A partida observada · 27/12/2026
 
 O dono jogou uma vida de fortuna e mandou o arquivo de "O seu jeito de jogar". Ele mostrou onde o jogo travava, e cada causa foi corrigida.
 
@@ -28,8 +40,6 @@ O dono jogou uma vida de fortuna e mandou o arquivo de "O seu jeito de jogar". E
 - **O seu jeito de jogar** reconhece doações, política e família, que antes contavam como empresa.
 
 **Para testar:** com uma holding, aceite uma oferta de compra e veja o caixa dela. Na folha País, use "Disputar os 3 de uma vez".
-
-**O que ainda não veio:** alguns acontecimentos de quem tem trilhões ainda falam de valores pequenos demais para essa fortuna. Histórias próprias de cada país, robôs que quebram e uma cena para cada profissão também esperam.
 
 ## Portas abertas · 27/12/2026
 

@@ -6,6 +6,7 @@
       80
     ],
     "condicoes": {
+      "patrimonio": { "max": 1000000000 },
       "eu.estrato": {
         "min": 4
       }
@@ -41,6 +42,8 @@
   },
   {
     "id": "a_lista_da_revista",
+    "escala": { "referencia": 20000000, "teto": 20000000 },
+    "valores": { "preco": 60000 },
     "idade": [
       30,
       92
@@ -67,7 +70,7 @@
         }
       },
       {
-        "texto": "Pagar um advogado para ficar de fora",
+        "texto": "Pagar um advogado para ficar de fora: {preco}",
         "resumo": "pagou um advogado para ficar fora da lista das maiores fortunas",
         "resultado": {
           "texto": "Você saiu da lista com um parágrafo: \"fortuna estimada, dono discreto\". Discreto e mais pobre o valor do advogado.",
@@ -245,6 +248,8 @@
   },
   {
     "id": "a_avenida_com_o_seu_nome",
+    "escala": { "referencia": 100000000, "teto": 60000000 },
+    "valores": { "preco": 1500000 },
     "idade": [
       30,
       90
@@ -271,7 +276,7 @@
         }
       },
       {
-        "texto": "Recusar e pagar a reforma da escola",
+        "texto": "Recusar e pagar a reforma da escola: {preco}",
         "resumo": "recusou a avenida e pagou a reforma da escola",
         "resultado": {
           "texto": "A avenida continua com o nome de um coronel; a escola, sem goteira. Na formatura, a turma inteira falou de você no discurso.",
@@ -370,6 +375,8 @@
   },
   {
     "id": "a_seguranca_da_lista",
+    "escala": { "referencia": 300000000, "teto": 120000000 },
+    "valores": { "preco": 900000 },
     "idade": [
       25,
       95
@@ -384,7 +391,7 @@
     "resumo": "sentiu o peso de estar entre os bilionários do país",
     "escolhas": [
       {
-        "texto": "Carro blindado e quatro seguranças",
+        "texto": "Carro blindado e quatro seguranças: {preco}",
         "resumo": "passou a andar de carro blindado e com seguranças",
         "resultado": {
           "texto": "A padaria agora vem até você, e o mundo fica do outro lado de um vidro de quatro centímetros. Seguro, e um pouco sozinho.",

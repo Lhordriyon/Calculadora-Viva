@@ -638,6 +638,7 @@
     "id": "importado_invadiu",
     "idade": [18, 64],
     "condicoes": {
+      "patrimonio": { "max": 20000000 },
       "pais.pol_comercio": { "max": 0 },
       "setor": "industria",
       "renda": { "min": 1 },

@@ -216,6 +216,8 @@
   },
   {
     "id": "irmao_desempregado",
+    "escala": { "referencia": 200000, "teto": 300000 },
+    "valores": { "preco": 2000 },
     "tipo": "npc",
     "ator": ["irmao"],
     "idade": [20, 85],
@@ -233,7 +235,7 @@
     "resumo": "recebeu um pedido de ajuda de {ator}, que perdeu o emprego",
     "escolhas": [
       {
-        "texto": "Ajudar com dinheiro",
+        "texto": "Ajudar com dinheiro: {preco}",
         "resumo": "ajudou {ator} com dinheiro depois da demissão",
         "condicoes": { "dinheiro": { "min": 2000 } },
         "bloqueio": "o mês também está apertado para você",

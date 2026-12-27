@@ -488,6 +488,8 @@
   },
   {
     "id": "o_seu_sonho_nas_maos",
+    "escala": { "referencia": 2000000, "teto": 5000000 },
+    "valores": { "preco": 20000 },
     "ator": [
       "filho"
     ],
@@ -514,7 +516,7 @@
         }
       },
       {
-        "texto": "Dar o dinheiro do começo",
+        "texto": "Dar o dinheiro do começo: {preco}",
         "resumo": "deu o dinheiro do começo para o sonho que passou adiante",
         "condicoes": {
           "dinheiro": {

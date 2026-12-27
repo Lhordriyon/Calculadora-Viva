@@ -194,7 +194,7 @@
     "id": "casa_propria",
     "idade": [27, 55],
     "peso": 3,
-    "condicoes": { "semMarcas": ["casa_propria"], "renda": { "min": 25000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["casa_propria"], "renda": { "min": 25000 } },
     "valores": { "avista": 200000 },
     "texto": "O programa habitacional abriu inscrições: casa de dois quartos, [longe de tudo, perto de nada|no fim da última linha de ônibus|num conjunto onde todas as casas são iguais]. Mas sua.",
     "resumo": "pensou em comprar a casa própria",
@@ -476,6 +476,7 @@
   },
   {
     "id": "golpe_pix",
+    "condicoes": { "patrimonio": { "max": 20000000 } },
     "idade": [30, 90],
     "peso": 2,
     "valores": { "valor": 1500 },

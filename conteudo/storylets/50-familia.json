@@ -56,6 +56,8 @@
   },
   {
     "id": "pede_ajuda",
+    "escala": { "referencia": 400000, "teto": 240000 },
+    "valores": { "preco": 4000, "uma_vez": 1200 },
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [20, 80],
@@ -67,7 +69,7 @@
     "resumo": "{ator.quem} precisou de ajuda com dinheiro",
     "escolhas": [
       {
-        "texto": "Mandar dinheiro todo mês",
+        "texto": "Mandar dinheiro todo mês: {preco}",
         "resumo": "passou a ajudar a família todo mês",
         "condicoes": { "dinheiro": { "min": 4000 } },
         "bloqueio": "o dinheiro não dá nem para você",
@@ -82,7 +84,7 @@
         }
       },
       {
-        "texto": "Ajudar uma vez",
+        "texto": "Ajudar uma vez: {uma_vez}",
         "resumo": "ajudou a família uma vez",
         "resultado": {
           "texto": "Você mandou o que dava. {ator} agradeceu e prometeu devolver, coisa que os dois sabem que não vai acontecer.",
@@ -524,6 +526,8 @@
   },
   {
     "id": "amigo_em_apuros",
+    "escala": { "referencia": 300000, "teto": 200000 },
+    "valores": { "preco": 3000 },
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [20, 70],
@@ -533,7 +537,7 @@
     "resumo": "{ator.quem} pediu ajuda numa fase ruim",
     "escolhas": [
       {
-        "texto": "Emprestar dinheiro",
+        "texto": "Emprestar dinheiro: {preco}",
         "resumo": "emprestou dinheiro para {ator}",
         "condicoes": { "dinheiro": { "min": 3000 } },
         "bloqueio": "não tem dinheiro sobrando",

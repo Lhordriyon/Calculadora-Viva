@@ -201,6 +201,8 @@
   },
   {
     "id": "perdeu_emprego_na_crise",
+    "escala": { "referencia": 500000, "teto": 300000 },
+    "valores": { "preco": 5000 },
     "tipo": "npc",
     "ator": ["amigo", "amor", "filho"],
     "idade": [20, 80],
@@ -238,7 +240,7 @@
         }
       },
       {
-        "texto": "Emprestar um dinheiro",
+        "texto": "Emprestar um dinheiro: {preco}",
         "resumo": "emprestou dinheiro para {ator.quem} na crise",
         "condicoes": { "dinheiro": { "min": 5000 } },
         "bloqueio": "não sobra para emprestar",

@@ -332,6 +332,8 @@
   },
   {
     "id": "processo_trabalhista",
+    "escala": { "base": "empresa", "referencia": 5000000, "teto": 500000000 },
+    "valores": { "preco": 30000 },
     "idade": [20, 85],
     "condicoes": { "empresa.valor": { "min": 100000 } },
     "repetivel": true,
@@ -354,7 +356,7 @@
         }
       },
       {
-        "texto": "Fazer acordo",
+        "texto": "Fazer acordo: {preco}",
         "resumo": "fez acordo num processo trabalhista",
         "resultado": {
           "texto": "Acordo na primeira audiência. O cheque saiu do caixa, e a dor de cabeça também.",
@@ -362,7 +364,7 @@
         }
       },
       {
-        "texto": "Acordo e mudar as regras",
+        "texto": "Acordo e mudar as regras: {preco}",
         "resumo": "fez acordo e mudou o jeito de tratar a equipe",
         "resultado": {
           "texto": "Você fez o acordo e mudou o resto: banco de horas, equipamento novo, gerente novo. O clima melhorou, e a produtividade também.",
@@ -373,6 +375,8 @@
   },
   {
     "id": "fiscalizacao",
+    "escala": { "base": "empresa", "referencia": 2000000, "teto": 1000000000 },
+    "valores": { "preco": 12000 },
     "idade": [22, 85],
     "condicoes": { "empresa.valor": { "min": 20000 } },
     "repetivel": true,
@@ -394,7 +398,7 @@
         }
       },
       {
-        "texto": "Pagar e acertar tudo",
+        "texto": "Pagar e acertar tudo: {preco}",
         "resumo": "pagou a multa e acertou a empresa",
         "resultado": {
           "texto": "Você pagou, trocou de contador e nunca mais deixou uma nota para depois.",
@@ -441,6 +445,8 @@
   },
   {
     "id": "dez_anos_de_empresa",
+    "escala": { "referencia": 2000000, "teto": 50000000 },
+    "valores": { "preco": 10000 },
     "idade": [25, 95],
     "condicoes": {
       "marcaHa": [{ "marca": "empresa.fundada", "min": 10, "max": 12 }],
@@ -459,7 +465,7 @@
         }
       },
       {
-        "texto": "Dar uma festa para a equipe",
+        "texto": "Dar uma festa para a equipe: {preco}",
         "resumo": "deu uma festa de dez anos da empresa",
         "resultado": {
           "texto": "Teve churrasco, sorteio de brindes e um discurso seu que fez gente chorar. Inclusive você.",
@@ -522,6 +528,8 @@
   },
   {
     "id": "ano_de_prejuizo",
+    "escala": { "base": "empresa", "referencia": 1000000, "teto": 20000000000 },
+    "valores": { "preco": 20000 },
     "idade": [22, 85],
     "condicoes": { "empresa.lucro": { "max": -1 }, "empresa.valor": { "min": 20000 } },
     "peso": 2,
@@ -547,10 +555,10 @@
         }
       },
       {
-        "texto": "Pôr dinheiro seu",
+        "texto": "Pôr dinheiro seu: {preco}",
         "resumo": "pôs dinheiro do bolso na empresa no prejuízo",
         "condicoes": { "dinheiro": { "min": 20000 } },
-        "bloqueio": "não tem R$ 20 mil na conta",
+        "bloqueio": "não tem {preco} na conta",
         "resultado": {
           "texto": "Você tirou da conta e pôs no caixa. Dinheiro de dono, risco de dono.",
           "efeitos": { "negocio": { "aporte": 20000 }, "felicidade": -1 }
@@ -560,6 +568,8 @@
   },
   {
     "id": "funcionario_genial",
+    "escala": { "base": "empresa", "referencia": 2000000, "teto": 50000000 },
+    "valores": { "preco": 20000 },
     "idade": [22, 80],
     "condicoes": { "empresa.valor": { "min": 200000 }, "empresa.participacao": { "min": 0.3 } },
     "texto": "A melhor pessoa d{empresa:o|a} {empresa} é [uma engenheira|um vendedor|uma programadora|um gerente de loja] que entende do negócio mais do que você. Um concorrente ofereceu o dobro do salário.",
@@ -574,7 +584,7 @@
         }
       },
       {
-        "texto": "Cobrir a oferta",
+        "texto": "Cobrir a oferta: {preco}",
         "resumo": "cobriu a oferta do concorrente",
         "resultado": {
           "texto": "Você cobriu a oferta. Ficou, mas agora sabe quanto vale.",
@@ -593,6 +603,8 @@
   },
   {
     "id": "expandir_na_alta",
+    "escala": { "base": "empresa", "referencia": 10000000, "teto": 5000000000 },
+    "valores": { "preco": 100000, "emprestimo": 150000 },
     "idade": [22, 72],
     "condicoes": {
       "empresa.valor": { "min": 500000, "max": 2000000000 },
@@ -612,7 +624,7 @@
         }
       },
       {
-        "texto": "Expandir com empréstimo",
+        "texto": "Expandir com empréstimo: {emprestimo}",
         "resumo": "expandiu a empresa com dinheiro do banco",
         "efeitos": { "divida": 150000, "empresa.valor": 150000 },
         "teste": { "chance": 0.55 },
@@ -628,10 +640,10 @@
         }
       },
       {
-        "texto": "Expandir com dinheiro próprio",
+        "texto": "Expandir com dinheiro próprio: {preco}",
         "resumo": "expandiu a empresa com dinheiro próprio",
         "condicoes": { "dinheiro": { "min": 100000 } },
-        "bloqueio": "não tem R$ 100 mil na conta",
+        "bloqueio": "não tem {preco} na conta",
         "resultado": {
           "texto": "A filial abriu com fila na porta. Você decorou o caminho do aeroporto.",
           "efeitos": { "dinheiro": -100000, "empresa.valor": 100000, "empresa.tracao": 4 }
@@ -641,6 +653,8 @@
   },
   {
     "id": "crise_no_setor",
+    "escala": { "base": "empresa", "referencia": 5000000, "teto": 30000000000 },
+    "valores": { "preco": 100000 },
     "idade": [20, 85],
     "condicoes": { "empresa.valor": { "min": 30000 }, "algumaMarca": ["pais.recessao", "pais.crise"] },
     "tensao": 2,
@@ -667,10 +681,10 @@
         }
       },
       {
-        "texto": "Comprar concorrentes quebrados",
+        "texto": "Comprar concorrentes quebrados: {preco}",
         "resumo": "comprou concorrentes quebrados na crise",
         "condicoes": { "dinheiro": { "min": 100000 } },
-        "bloqueio": "não tem R$ 100 mil na conta",
+        "bloqueio": "não tem {preco} na conta",
         "resultado": {
           "texto": "Você comprou dois concorrentes pela metade do preço. Crise para uns, liquidação para outros.",
           "efeitos": { "dinheiro": -100000, "empresa.valor": 140000, "empresa.tracao": 3 }

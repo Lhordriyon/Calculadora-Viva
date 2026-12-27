@@ -175,3 +175,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Recessão é cair abaixo da tendência; um país que volta devagar ao próprio tamanho não está em uma | agente (27/12) | vinte anos seguidos de recessão com o desemprego normal |
 | A venda de uma empresa paga a quem é dono dela: quem joga ou a holding | agente (27/12) | a oferta chegava com a única opção de verdade travada |
 | A lista de ordens num toque grava um comando por ordem | agente (27/12) | a gravação e o caminho não tomado refazem a vida igual |
+| O preço de um acontecimento cresce com a fortuna (ou a empresa) de quem o vive, a partir de uma referência, até um teto por cena e 1% do PIB; quem está abaixo paga o escrito | agente (27/12, sobre o pedido do dono) | multiplicar sem teto daria um jogador de futebol de centenas de bilhões |
+| Cena do dia a dia para de chegar com R$ 20 milhões; as de família, saúde e amor chegam a todos | agente (27/12) | o reajuste do plano de saúde não é problema de quem tem trilhões, e o velório da mãe é |

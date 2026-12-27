@@ -199,7 +199,7 @@
   {
     "id": "montadora_vai_fechar",
     "idade": [18, 64],
-    "condicoes": { "lugar.regiao": "sudeste", "lugar.interior": true, "marcas": ["pais.crise"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.regiao": "sudeste", "lugar.interior": true, "marcas": ["pais.crise"] },
     "peso": 3,
     "texto": "A montadora da região anunciou que vai fechar. A cidade inteira vive dela, direta ou indiretamente: o restaurante, a oficina, o aluguel e o time de futebol.",
     "resumo": "viu a fábrica da cidade anunciar o fechamento",
@@ -354,7 +354,7 @@
     "idade": [25, 60],
     "condicoes": {
       "marcas": ["pais.expansao"],
-      "patrimonio": { "min": 60000 },
+      "patrimonio": { "min": 60000, "max": 20000000 },
       "semMarcas": ["casa_propria", "apartamento_na_planta"]
     },
     "peso": 3,

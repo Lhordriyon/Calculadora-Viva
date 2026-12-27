@@ -682,6 +682,7 @@
     "id": "corte_de_salario",
     "idade": [20, 64],
     "condicoes": {
+      "patrimonio": { "max": 20000000 },
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "renda": { "min": 20000 },
       "semMarcas": [
@@ -824,7 +825,7 @@
   {
     "id": "dolar_disparou",
     "idade": [20, 80],
-    "condicoes": { "pais.ret_dolar": { "min": 12 }, "patrimonio": { "min": 30000 } },
+    "condicoes": { "pais.ret_dolar": { "min": 12 }, "patrimonio": { "min": 30000, "max": 20000000 } },
     "peso": 2,
     "texto": "O dólar subiu {pais.ret_dolar}% no ano e a viagem dos sonhos, comprada em parcelas, ficou com cara de pesadelo cambial. {quem}",
     "resumo": "viu o dólar disparar antes da viagem dos sonhos",
@@ -1136,7 +1137,7 @@
   {
     "id": "black_friday",
     "idade": [18, 64],
-    "condicoes": { "setor": "comercio", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 2,
     "repetivel": true,
     "intervalo": 6,
@@ -1164,7 +1165,7 @@
   {
     "id": "robos_na_fabrica",
     "idade": [22, 64],
-    "condicoes": { "setor": "industria", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 2,
     "texto": "A fábrica comprou robôs e metade do setor vai ser \"realocada\". Ninguém sabe para onde; os robôs também não.",
     "resumo": "viu a fábrica trocar gente por robôs",
@@ -1213,6 +1214,7 @@
     "id": "obra_parada",
     "idade": [20, 64],
     "condicoes": {
+      "patrimonio": { "max": 20000000 },
       "setor": "construcao",
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "renda": { "min": 12000 },
@@ -1266,7 +1268,7 @@
   {
     "id": "tarifa_do_app",
     "idade": [18, 64],
-    "condicoes": { "setor": "transporte", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 2,
     "repetivel": true,
     "intervalo": 6,
@@ -1421,7 +1423,7 @@
   {
     "id": "atendimento_robo",
     "idade": [20, 64],
-    "condicoes": { "setor": "servicos", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 2,
     "texto": "A empresa trocou metade do atendimento por um robô que pede desculpas melhor que você. A outra metade vai \"treinar o robô\".",
     "resumo": "viu o atendimento ser trocado por um robô",
