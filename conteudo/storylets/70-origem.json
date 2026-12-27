@@ -1062,7 +1062,7 @@
   {
     "id": "oportunidade_de_negocio",
     "idade": [24, 55],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["empreendedor", "socio"] },
+    "condicoes": { "semMarcas": ["empreendedor", "socio"] },
     "peso": 2,
     "texto": "Um conhecido quer abrir [uma hamburgueria artesanal|uma loja de açaí|uma empresa de energia solar|um aplicativo de entrega de marmita] e precisa de um sócio. \"Não tem como dar errado\", ele diz, o que sempre preocupa.",
     "resumo": "teve a chance de virar sócio num negócio",

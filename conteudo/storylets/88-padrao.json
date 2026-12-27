@@ -262,7 +262,7 @@
     "id": "franquia",
     "idade": [28, 62],
     "condicoes": {
-      "patrimonio": { "min": 300000, "max": 20000000 },
+      "patrimonio": { "min": 300000 },
       "semMarcas": ["empreendedor", "socio", "herdeiro_negocio", "aposentado"]
     },
     "texto": "Na feira de franquias, um rapaz de crachá jura que [uma loja de açaí|uma hamburgueria artesanal|uma lavanderia de autoatendimento|uma escola de inglês] se paga em dezoito meses. O investimento é quase metade do que você tem.",
@@ -302,7 +302,7 @@
   {
     "id": "moeda_digital",
     "idade": [20, 60],
-    "condicoes": { "patrimonio": { "min": 50000, "max": 20000000 } },
+    "condicoes": { "patrimonio": { "min": 50000 } },
     "texto": "Um colega jura que uma moeda digital nova vai [multiplicar por dez|chegar à Lua|aposentar o dólar] até o fim do ano. Ele já comprou um carro com o lucro, segundo ele mesmo.",
     "resumo": "pensou em apostar numa moeda digital",
     "escolhas": [

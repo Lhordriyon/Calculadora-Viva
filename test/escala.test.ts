@@ -86,6 +86,8 @@ describe('o dia a dia de cada um', () => {
     expect(patrimonioTotal(rico)).toBeGreaterThan(1e12);
     for (const id of ['greve_dos_onibus', 'plano_de_saude_subiu', 'o_convite_do_clube', 'compra_por_impulso']) expect(elegivel(de(id), rico, undefined), id).toBe(false);
     for (const id of ['ninguem_diz_nao', 'a_sala_das_cartas', 'o_ministro_na_sala', 'quanto_e_isso']) expect(elegivel(de(id), rico, undefined), id).toBe(true);
+    // Aposta que leva metade do que se tem pesa para qualquer fortuna.
+    for (const id of ['moeda_digital', 'franquia', 'oportunidade_de_negocio']) expect(elegivel(de(id), rico, undefined), id).toBe(true);
     const comum = com(3e4);
     rico.idade = comum.idade = 20;
     rico.entidades['eu']!.n['renda'] = comum.entidades['eu']!.n['renda'] = 0;

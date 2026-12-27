@@ -10,7 +10,7 @@ Os acontecimentos pequenos demais para quem tem trilhões (I-264).
 
 - **`escala` (`src/motor/escala.ts`):** o que se paga, o mínimo na conta e os valores do texto crescem juntos acima de uma referência, até um teto por cena e nunca acima de 1% do PIB. O tamanho é fixado quando o cartão abre e vai no save (`pendente.escala`). 43 cenas antigas e 4 novas usam.
 - **Preço no botão** nas cenas com escala; antes, quem escolhia só via o custo depois.
-- **Limite de patrimônio** em 53 cenas do dia a dia (R$ 20 milhões) e em 3 de quem está chegando ao topo (R$ 1 bilhão).
+- **Limite de patrimônio** em 50 cenas do dia a dia (R$ 20 milhões) e em 3 de quem está chegando ao topo (R$ 1 bilhão). Aposta que leva metade do que se tem (moeda digital, franquia, sociedade) continua chegando a todos.
 - **Dez cenas novas** em `93-tamanho-da-fortuna.json`, duas delas continuações (a caixa dos pedidos recusados e o não de Dalva).
 
 ---
