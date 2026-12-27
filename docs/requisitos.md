@@ -169,3 +169,6 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O dinheiro que sobra ou falta para de mover a produção quando o PIB por pessoa chega ao dobro (ou à metade) do potencial | agente (26/12) | o caixa de um grupo enorme levava o país a zero ou a cinco vezes o que ele pode produzir |
 | As explicações se recolhem a partir da terceira vida, com chave no menu; preço, risco e motivo nunca somem | agente (26/12; o dono: "para quem está retornando ensina demais") | quem volta não precisa da aula |
 | As ações do GitHub são travadas por commit, e o APK sai com atestado e SHA-256 | agente (26/12; o dono pediu todas as medidas) | uma ação trocada por outra pessoa teria acesso à publicação |
+| Cada contrato de obra prende 5% do valor no caixa de quem ganhou até a entrega; a multa do atraso é paga inteira: caixa, fiadora, dívida no banco | agente (27/12) | o mesmo caixa garantia todas as obras, e a multa sumia quando faltava dinheiro |
+| Vender a operação num país devolve 70% do que custaria montá-la hoje | agente (27/12) | entrar barato e sair pelo preço cheio era lucro sem risco |
+| Território e mercado continuam medidas diferentes: presença é lugar, população atendida é gente | agente (27/12) | um país pequeno conta igual no mapa e pouco no mercado |

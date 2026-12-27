@@ -4,7 +4,7 @@ import { escreverSave, lerSave, saveVazio } from '../src/jogo/salvar.ts';
 import { operar } from '../src/motor/carteira.ts';
 import { conferirContas } from '../src/motor/contas.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
-import { eu, pais } from '../src/motor/laboratorio.ts';
+import { eu } from '../src/motor/laboratorio.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import { apresentarStorylet, elegivel } from '../src/motor/storylets.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
@@ -56,8 +56,8 @@ function caminhos(e: EstadoVida, id: string, trilha: string[] = []): string[][] 
 }
 
 describe('a escola de portas abertas', () => {
-  it('Odete, Lúcia, a oficina-escola, Bia e a correia terminam por qualquer caminho, sem um real', () => {
-    for (const [raiz, cenas] of [['a_folha_rosa', 6], ['dezessete_minutos', 4], ['dois_cartazes', 5], ['antes_do_sinal', 5], ['a_correia', 3]] as const) {
+  it('Odete, Lúcia, a oficina-escola, Iara e Bia terminam por qualquer caminho, sem um real', () => {
+    for (const [raiz, cenas] of [['a_folha_rosa', 6], ['dezessete_minutos', 4], ['dois_cartazes', 8], ['antes_do_sinal', 5]] as const) {
       const vistas = new Set<string>();
       for (const t of [...caminhos(abrir(0), raiz), ...caminhos(abrir(5_000), raiz)]) {
         expect(new Set(t).size).toBe(t.length);
@@ -81,15 +81,12 @@ describe('a escola de portas abertas', () => {
     }
   });
 
-  it('a assembleia só chama quem tem menos da metade, e a correia só quem viu uma estação subir', () => {
+  it('a assembleia só chama quem tem menos da metade', () => {
     const e = abrir(0, true);
     const pode = (id: string) => elegivel(c.porId.get(id)!, e, undefined);
     expect(pode('quarenta_e_nove')).toBe(true);
     e.entidades['empresa']!.n['participacao'] = 0.8;
     expect(pode('quarenta_e_nove')).toBe(false);
-    expect(pode('a_correia')).toBe(false);
-    pais(e).n['fr_esp_orbita'] = 1;
-    expect(pode('a_correia')).toBe(true);
   });
 
   it('a garantia só se cobra de quem a deu, e o acordo só vale assinado', () => {

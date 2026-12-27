@@ -725,16 +725,16 @@
         "texto": "Procurar os nomes riscados antes",
         "resumo": "foi atrás dos nomes riscados do livro de chamada",
         "resultado": {
-          "texto": "Dois tinham arranjado emprego por causa da oficina. Estavam riscados como desistentes.",
-          "efeitos": { "felicidade": 2, "inteligencia": 1 }
+          "texto": "Dois tinham arranjado emprego por causa da oficina. Estavam riscados como desistentes. Uma terceira, Iara, só tinha mudado de horário.",
+          "efeitos": { "felicidade": 2, "inteligencia": 1, "agendar": [{ "evento": "a_correia", "em": 12 }] }
         }
       },
       {
         "texto": "Entregar o livro à turma",
         "resumo": "deixou a turma responder pela oficina-escola",
         "resultado": {
-          "texto": "Eles votaram um número, e não era nenhum dos três. Era o dos que já tinham consertado alguma coisa em casa.",
-          "efeitos": { "eu.influencia": -1, "felicidade": 3 }
+          "texto": "Eles votaram um número, e não era nenhum dos três. Era o dos que já tinham consertado alguma coisa em casa. Quem contou foi Iara, de dezessete anos.",
+          "efeitos": { "eu.influencia": -1, "felicidade": 3, "agendar": [{ "evento": "a_correia", "em": 12 }] }
         }
       }
     ]
@@ -901,34 +901,32 @@
   },
   {
     "id": "a_correia",
-    "idade": [20, 100],
-    "peso": 8,
-    "condicoes": { "pais.fr_esp_orbita": { "min": 1 } },
-    "texto": "O depósito da estação em órbita abre uma caixa de correias de máquina. Uma delas tem dois carimbos de inspeção. O terceiro, que libera o uso lá em cima, ficou na Terra. A técnica de plantão flutua e espera a sua resposta.",
-    "resumo": "recebeu da estação em órbita a pergunta sobre uma correia",
+    "apenasAgendado": true,
+    "texto": "Doze anos depois, chega uma mensagem de Iara, da primeira turma da oficina-escola. Ela trabalha numa estação em órbita. Uma correia de máquina subiu com dois carimbos, e o terceiro, que libera o uso, ficou na Terra. “O que você faria?”",
+    "resumo": "recebeu da órbita uma pergunta de Iara, da oficina-escola",
     "escolhas": [
       {
-        "texto": "Suspender a tarefa e esperar",
-        "resumo": "parou uma tarefa em órbita por falta de um carimbo",
+        "texto": "“Para a máquina e espera”",
+        "resumo": "aconselhou Iara a parar a máquina e esperar",
         "resultado": {
-          "texto": "A bancada quatro parou, e o resto da estação seguiu. A técnica usou a tarde para ver a chuva por cima.",
+          "texto": "A bancada quatro parou, e o resto da estação seguiu. Iara usou a tarde para ver a chuva por cima.",
           "efeitos": { "felicidade": 1, "inteligencia": 1, "agendar": [{ "evento": "a_janela_das_onze", "em": 1 }] }
         }
       },
       {
-        "texto": "Procurar o papel do terceiro carimbo",
+        "texto": "Procurar aqui o terceiro carimbo",
         "resumo": "procurou na Terra o papel de uma peça em órbita",
         "resultado": {
-          "texto": "O arquivo mudou de sala e a sala mudou de prédio. O papel estava calçando uma porta.",
+          "texto": "O arquivo mudou de sala, e a sala mudou de prédio. O papel estava calçando uma porta.",
           "efeitos": { "inteligencia": 3, "felicidade": -1, "agendar": [{ "evento": "a_janela_das_onze", "em": 1 }] }
         }
       },
       {
-        "texto": "Aceitar a correia que eles fizeram lá",
-        "resumo": "deixou a estação usar a correia feita a bordo",
+        "texto": "“Você não aprendeu a fazer uma?”",
+        "resumo": "lembrou Iara de que ela sabia fazer a própria correia",
         "resultado": {
-          "texto": "Fizeram uma com o que tinham e funcionou. Em troca, a técnica pediu que o desenho fosse para a oficina onde ela aprendeu.",
-          "efeitos": { "eu.influencia": 2, "marcas": ["desenho_da_correia"], "agendar": [{ "evento": "a_janela_das_onze", "em": 1 }] }
+          "texto": "Ela fez, com o que havia a bordo, e funcionou. Mandou o desenho para a oficina-escola, com a letra de sempre.",
+          "efeitos": { "eu.influencia": 2, "felicidade": 1, "marcas": ["desenho_da_correia"], "agendar": [{ "evento": "a_janela_das_onze", "em": 1 }] }
         }
       }
     ]
@@ -936,30 +934,30 @@
   {
     "id": "a_janela_das_onze",
     "apenasAgendado": true,
-    "texto": "A cápsula que volta da estação tem lugar para uma coisa só: a caixa da correia, que a escola da técnica espera, ou uma amostra que se estraga amanhã. As duas equipes olham para a mesma balança.",
-    "resumo": "escolheu o que voltaria da estação na cápsula",
+    "texto": "Iara volta para casa. Na cápsula só cabe mais uma coisa: a caixa da correia, que ela prometeu à oficina-escola, ou uma amostra que se estraga amanhã. Ela liga de novo, com a balança ao lado.",
+    "resumo": "ajudou Iara a escolher o que trazer da órbita",
     "escolhas": [
       {
-        "texto": "Mandar a amostra e atrasar a caixa",
-        "resumo": "deu à amostra o lugar da caixa na cápsula",
+        "texto": "“Traz a amostra. A turma espera”",
+        "resumo": "aconselhou Iara a trazer a amostra e atrasar a caixa",
         "resultado": {
-          "texto": "A amostra chegou fria, e o laboratório trabalhou a noite toda. Na escola, a prateleira da caixa ganhou um bilhete: “semana que vem”.",
+          "texto": "A amostra chegou fria, e o laboratório trabalhou a noite toda. Na oficina, a prateleira da caixa ganhou um bilhete: “no próximo voo”.",
           "efeitos": { "inteligencia": 3, "agendar": [{ "evento": "a_caixa_na_prateleira", "em": 2 }] }
         }
       },
       {
-        "texto": "Cumprir o que foi prometido à escola",
-        "resumo": "mandou a caixa para a escola, como estava prometido",
+        "texto": "“Você prometeu à turma”",
+        "resumo": "lembrou Iara da promessa feita à turma",
         "resultado": {
-          "texto": "A amostra se perdeu, e com ela seis meses de alguém. Esse alguém mandou um e-mail educado, o que foi pior.",
+          "texto": "A amostra se perdeu, e com ela seis meses de um colega. Ele mandou a Iara um e-mail educado, o que foi pior.",
           "efeitos": { "felicidade": -2, "eu.influencia": 2, "agendar": [{ "evento": "a_caixa_na_prateleira", "em": 1 }] }
         }
       },
       {
-        "texto": "Tirar peso de outro lugar",
-        "resumo": "tirou da cápsula o que ninguém queria deixar",
+        "texto": "“O que mais tem aí que ninguém usa?”",
+        "resumo": "ajudou Iara a achar espaço na cápsula",
         "resultado": {
-          "texto": "Ficaram em órbita um violão, dois travesseiros e a balança. Coube tudo, e o astronauta do violão ainda não fala com você.",
+          "texto": "Ficaram em órbita um violão, dois travesseiros e a balança. Coube tudo, e o dono do violão ainda não fala com ela.",
           "efeitos": { "eu.influencia": 1, "felicidade": 1, "inteligencia": 1, "agendar": [{ "evento": "a_caixa_na_prateleira", "em": 1 }] }
         }
       }
@@ -976,15 +974,15 @@
               "desenho_da_correia"
             ]
           },
-          "texto": "O desenho da correia feita a bordo já está na parede da oficina-escola da técnica."
+          "texto": "O desenho que Iara mandou já está na parede da oficina-escola."
         },
         {
-          "texto": "Na escola da técnica, a prateleira já estava limpa."
+          "texto": "Na oficina-escola, a prateleira já estava limpa."
         }
       ]
     },
-    "texto": "{chegada} A turma abre a caixa que veio da estação e acha a correia, com dois carimbos gastos. Uma aluna vira a peça contra a luz e pergunta: “E quem fez a primeira?”",
-    "resumo": "viu uma turma abrir a caixa que voltou da órbita",
+    "texto": "{chegada} A turma abre a caixa que Iara trouxe da órbita e acha a correia, com dois carimbos gastos. Uma aluna vira a peça contra a luz e pergunta: “E quem fez a primeira?”",
+    "resumo": "viu a turma abrir a caixa que voltou da órbita",
     "escolhas": [
       {
         "texto": "“Ainda não sabemos”",
@@ -995,28 +993,28 @@
         }
       },
       {
-        "texto": "Ler os carimbos, um por um",
+        "texto": "Seguir os carimbos, um por um",
         "resumo": "seguiu os carimbos da correia até onde deu",
         "resultado": {
-          "texto": "O primeiro levava a uma firma, e a firma, a uma rua. Na rua havia uma oficina e, nela, uma senhora que perguntou se vocês queriam café.",
+          "texto": "O primeiro levava a uma firma, e a firma, a uma rua. Na rua havia uma oficina e, nela, uma senhora que ofereceu café antes de ouvir a pergunta.",
           "efeitos": { "felicidade": 3, "eu.influencia": -1 }
         }
       },
       {
-        "texto": "Deixar a turma pôr a correia para rodar",
+        "texto": "Pôr a correia para rodar",
         "resumo": "deixou a turma usar a correia que veio do espaço",
         "resultado": {
-          "texto": "Rodou na máquina da escola, com um chiado. Depois de dar a volta ao mundo dezesseis vezes por dia, ela agora afia lápis.",
+          "texto": "Rodou na máquina da oficina, com um chiado. Ela dava dezesseis voltas na Terra por dia; agora afia ferramenta.",
           "efeitos": { "felicidade": 2, "inteligencia": 1, "eu.influencia": 1 }
         }
       },
       {
-        "texto": "Comparar com o desenho feito a bordo",
-        "resumo": "comparou a correia com o desenho feito em órbita",
+        "texto": "Comparar com o desenho de Iara",
+        "resumo": "comparou a correia com o desenho que Iara fez em órbita",
         "condicoes": { "marcas": ["desenho_da_correia"] },
-        "bloqueio": "o desenho feito a bordo não veio para a escola",
+        "bloqueio": "Iara não desenhou correia nenhuma",
         "resultado": {
-          "texto": "Lá em cima tinham feito dois dentes a menos. A turma discutiu se era erro ou ideia, e o debate saiu da sala e foi parar no recreio.",
+          "texto": "No desenho havia dois dentes a menos. A turma discutiu se era erro ou ideia, e Iara, da porta, não contou.",
           "efeitos": { "inteligencia": 2, "felicidade": 2 }
         }
       }

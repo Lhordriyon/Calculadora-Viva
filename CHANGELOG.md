@@ -4,6 +4,18 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Portas abertas · 27/12/2026
+
+- **Conteúdo** (`59-portas-abertas.json`, 28 cenas, I-258): Odete e a escola, a chave de Lúcia, a oficina-escola e Iara, a fita da rádio, a assembleia de quem perdeu a maioria. Três delas continuam `59-o-que-fica.json`. `portas-abertas.test.ts` percorre todos os caminhos, sem dinheiro e com, salvando no meio.
+- **Contas (I-257):** garantia de 5% por contrato (`frentes.ts › garantiasDe`), multa do atraso paga por caixa, fiadora e banco, nessa ordem (`estado.ts`), venda da operação por 70% da reposição (`nacoes.ts › vendaDa`), custo da postura, teto anual do que o mercado compra sem brecha nos valores pequenos.
+- **Bônus:** é de quem ofereceu (`salario.ts › quemOfereceu`), o recorde é por empresa e a parte da ciência sai do caixa na hora.
+- **De quem é:** a rede conta país por país, a operação vendida não volta, e o save antigo é acertado ao abrir (`dona.ts › acertarMapa`).
+- **Sorteio por ramo:** cada lance, obra, país e operação das frentes sorteia do seu.
+- **Causas:** a notícia cita a decisão que mexeu naquele campo (`frentes.ts › decisaoSobre`).
+- **Pergunta aberta no save:** se o conteúdo mudou, ela é refeita ao abrir (`storylets.ts › refazerSeMudou`).
+- **Blocos:** só a filial de verdade ganha o nome novo; empresa daqui com nome parecido fica como estava.
+- **Teste:** `depois-da-entrega.test.ts`, 25 casos; 22 falhavam na versão anterior.
+
 ## Países de verdade · 27/12/2026
 
 - **Os 194 países** (`frentes.json › nacoes`): nome, código ISO, artigo, população, renda, governo, religião e o que falta, com as fontes em `docs/paises.md`. Os ids continuam os mesmos.

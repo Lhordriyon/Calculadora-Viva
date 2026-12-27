@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Pa%C3%ADses%20de%20verdade-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1120-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Portas%20abertas-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1148-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,31 @@
 
 ---
 
-## 🆕 Países de verdade · 27/12/2026
+## 🆕 Portas abertas · 27/12/2026
+
+Vinte e oito cenas em seis histórias que duram anos, e mais de trinta defeitos corrigidos na causa.
+
+**Histórias novas**
+
+- **Odete e a encomenda da escola.** Conserto conta como sapato novo? A sua resposta decide quem paga quando a primeira sola abre.
+- **Lúcia e a cadeira vazia.** Um pai chega dezessete minutos depois do portão. O ônibus é que atrasou.
+- **A oficina-escola de dois inauguradores.** Um prédio, duas fitas e nenhum professor. Doze anos depois, uma aluna pode escrever de muito longe.
+- **Bia e o minuto de silêncio.** A gravação foi desligada, e cada um lembra de uma coisa.
+- **Uma cadeira a menos.** Você tem menos da metade da própria empresa: comprar de volta, combinar votos ou só ouvir.
+
+**O que estava errado e foi corrigido**
+
+- **Licitações:** o mesmo caixa garantia várias obras. Agora 5% de cada contrato ficam presos até a entrega, e a multa por atraso é paga inteira, nem que vire dívida.
+- **Países:** entrar e sair dava lucro. Vender devolve 70% do que a operação custaria hoje, e trocar o jeito de atuar tem preço.
+- **Salário e bônus:** a oferta de um ano podia ser cobrada de outra empresa. Agora quem oferece é quem paga.
+- **Sorte:** mexer numa área não muda mais o resultado de outra.
+- **Marte:** a sua resposta à colônia passa a valer na hora.
+
+**Para testar:** viva um adulto comum dos 18 aos 50 e procure os dois cartazes da oficina-escola. Com empresa na bolsa e menos da metade das ações, espere o envelope da assembleia.
+
+**O que ainda não veio:** histórias próprias de cada país, robôs que quebram e uma cena para cada profissão.
+
+## Países de verdade · 27/12/2026
 
 Os 194 países da aba Mundo tinham nomes e números inventados. Agora são os do mundo real.
 
