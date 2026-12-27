@@ -9,7 +9,7 @@ import { empresasDe } from '../motor/campos.ts';
 import { custoDoPasso, geracaoDa, linhaEscolhida, linhasProntas, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
-import { ALCADAS, chefeDa, contaDa, daNacao, FE, gente, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
+import { ALCADAS, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
 import type { Proximo } from '../motor/proximos.ts';
 import { capitalizar, formatarDinheiro as reais } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
@@ -93,7 +93,7 @@ function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
       <ul class="vagas" aria-label="Assuntos">
         {(
           [
-            ['Mundo', m.paises > 0 ? `${quantos(m.paises, 'país', 'países')} de 194 · ${gente(m.gente)} de pessoas atendidas` : 'Levar serviço a quem o Estado não alcança'],
+            ['Mundo', m.paises > 0 ? `${quantos(m.paises, 'país', 'países')} de 194 · ${pessoas(m.gente)} atendidas` : 'Levar serviço a quem o Estado não alcança'],
             ['Ciência', passosDados(vida) > 0 ? `${passosDados(vida).toLocaleString('pt-BR')} descobertas de 3.000` : '300 linhas de pesquisa, e nenhuma acaba'],
             ['Espaço', fora > 0 ? `${quantos(fora, 'lugar', 'lugares')} fora da Terra` : 'Começa pela pesquisa do espaço'],
             ['Feitos', num(vida, 'feitos') > 0 ? `${quantos(num(vida, 'feitos'), 'feito', 'feitos')} até aqui` : 'O que só muito dinheiro faz'],
@@ -129,16 +129,16 @@ function CartaoDoPais({ d, ...p }: PropsDaFrente & { d: DefNacao }) {
   return (
     <div class="empresa-cartao">
       <p class="nota">
-        {gente(d.populacao)} de pessoas · {r.nome}, governo de linha {IDEOLOGIA[d.ideologia].nome} · {FE[d.fe]}
+        {pessoas(d.populacao)} · renda de {reais(d.renda * 1000)} por pessoa ao ano · {r.nome}, governo de linha {IDEOLOGIA[d.ideologia].nome} · {FE[d.fe]}
         {bloco ? ` · bloco: ${bloco.nome}` : ''}. {r.jeito}
       </p>
       <p class="nota">
-        O que o Estado não entrega: {d.carencias.map((x) => SERVICO[x].falta).join(', ')}.{mae ? ` Quem abriu foi a operação ${daNacao(mae, 'da')}.` : ''}
+        {paisRico(d) ? 'Onde dá para melhorar' : 'O que o Estado não entrega'}: {d.carencias.map((x) => (paisRico(d) ? SERVICO[x].leva : SERVICO[x].falta)).join(', ')}.{mae ? ` Quem abriu foi a operação ${daNacao(mae, 'da')}.` : ''}
       </p>
       <Passos feitos={conta.passo} total={PASSOS} rotulo="Operação" />
       {conta.passo > 0 && (
         <p>
-          Atende <b>{gente(genteAtendida(vida, d))}</b> de pessoas e rende <b>{reais(rendimentoDa(vida, d))}</b> por ano.
+          Atende <b>{pessoas(genteAtendida(vida, d))}</b> e rende <b>{reais(rendimentoDa(vida, d))}</b> por ano.
         </p>
       )}
       {conta.passo < PASSOS && (
@@ -202,7 +202,7 @@ function Regiao({ id, nome, ...p }: PropsDaFrente & { id: string; nome: string }
             <button type="button" class="vaga" aria-expanded={aberto === d.id} onClick={() => setAberto(aberto === d.id ? null : d.id)}>
               <b>{d.nome}</b>
               <small>
-                {conta.passo > 0 ? `${conta.passo} de ${PASSOS} passos · rende ${reais(rendimentoDa(vida, d))} por ano` : `Falta ${SERVICO[conta.servico].falta} · entrar custa ${reais(conta.custo)}`}
+                {conta.passo > 0 ? `${conta.passo} de ${PASSOS} passos · rende ${reais(rendimentoDa(vida, d))} por ano` : `${oQueFalta(d, conta.servico)} · entrar custa ${reais(conta.custo)}`}
               </small>
             </button>
             {aberto === d.id && <CartaoDoPais {...p} d={d} />}
@@ -227,12 +227,12 @@ function Mundo(p: PropsDaFrente) {
           'Você ainda não chegou a nenhum país por aqui.'
         ) : (
           <>
-            <b>{quantos(m.paises, 'país', 'países')}</b> · {gente(m.gente)} de pessoas atendidas · rende <b>{reais(m.rende)}</b> por ano
+            <b>{quantos(m.paises, 'país', 'países')}</b> · {pessoas(m.gente)} atendidas · rende <b>{reais(m.rende)}</b> por ano
             {m.netas > 0 ? ` · ${quantos(m.netas, 'operação aberta', 'operações abertas')} por outra operação, sem passar pela sede` : ''}
           </>
         )}
       </p>
-      <p class="nota ensina">Em cada país falta alguma coisa que o Estado não entrega. A empresa leva, cobra pouco de muita gente e cresce em seis passos.</p>
+      <p class="nota ensina">São os 194 países do mundo além do Brasil, com a população e a renda de 2025. Em cada um falta alguma coisa, ou dá para fazer melhor. A empresa leva, cobra pouco de muita gente e cresce em seis passos.</p>
       <ul class="vagas" aria-label="Regiões">
         {m.regioes.map((r) => (
           <li key={r.id}>

@@ -15,7 +15,7 @@ import { anoDasFrentes } from '../src/motor/frente-operar.ts';
 import { impostoDoParado, livreDe, num, operadora, orgao } from '../src/motor/frentes.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
-import { daNacao, passoEm, retratoDoMundo } from '../src/motor/nacoes.ts';
+import { daNacao, passoEm, pessoas, retratoDoMundo } from '../src/motor/nacoes.ts';
 import { negociosDo, quantosNegocios } from '../src/motor/negocios.ts';
 import { proximosPassos } from '../src/motor/proximos.ts';
 import { bonusNaMesa } from '../src/motor/salario.ts';
@@ -52,7 +52,7 @@ const inteiro = (e: EstadoVida): void => {
 };
 
 describe('o conteúdo das frentes', () => {
-  it('194 países fictícios com o Brasil, 300 pesquisas e negócios para todo setor privado, sem nada repetido', () => {
+  it('194 países de verdade além do Brasil, 300 pesquisas e negócios para todo setor privado, sem nada repetido', () => {
     const f = c.frentes;
     expect(f.nacoes.length + 1).toBe(195);
     expect(f.areas.map((a) => a.id)).toEqual([...AREAS_DA_CIENCIA]);
@@ -61,10 +61,29 @@ describe('o conteúdo das frentes', () => {
     for (const lista of [f.nacoes.map((x) => x.nome), linhas.map((x) => x.nome), linhas.map((x) => x.pergunta), f.negocios.map((x) => x.nome), f.negocios.map((x) => x.frase)]) expect(new Set(lista).size).toBe(lista.length);
     for (const s of SETORES) if (s !== 'publico') expect(negociosDo(c, s).length, s).toBeGreaterThanOrEqual(8);
   });
+  it('os 194 são os da ONU e os dois observadores, com gente e renda de verdade', () => {
+    const f = c.frentes.nacoes;
+    const de = (iso: string) => f.find((x) => x.iso === iso)!;
+    expect(new Set(f.map((x) => x.iso)).size).toBe(194);
+    // Os territórios e o Brasil ficam fora; os dois observadores entram.
+    for (const iso of ['BRA', 'HKG', 'MAC', 'TWN', 'GRL', 'PRI']) expect(de(iso), iso).toBeUndefined();
+    for (const iso of ['VAT', 'PSE']) expect(de(iso), iso).toBeDefined();
+    const gente = f.reduce((s, x) => s + x.populacao, 0);
+    expect(gente).toBeGreaterThan(7800);
+    expect(gente).toBeLessThan(8200);
+    expect(de('USA').nome).toBe('Estados Unidos');
+    expect(de('IND').populacao).toBeGreaterThan(de('CHN').populacao);
+    expect(de('CHE').renda).toBeGreaterThan(de('PRT').renda);
+    expect(de('PRT').renda).toBeGreaterThan(de('MOZ').renda * 10);
+    // As regiões continuam todas com país.
+    for (const r of c.frentes.regioes) expect(f.some((x) => x.regiao === r.id), r.id).toBe(true);
+  });
   it('o artigo do país segue o nome dele', () => {
-    expect(daNacao({ nome: 'San Telmo', genero: 'm' }, 'na')).toBe('em San Telmo');
-    expect(daNacao({ nome: 'Ilhas Fiéis', genero: 'f' }, 'na')).toBe('nas Ilhas Fiéis');
-    expect(daNacao({ nome: 'Bálcia', genero: 'f' }, 'pela')).toBe('pela Bálcia');
+    const diz = (iso: string, forma: 'a' | 'da' | 'na' | 'pela') => daNacao(c.frentes.nacoes.find((x) => x.iso === iso)!, forma);
+    expect([diz('PRT', 'na'), diz('USA', 'da'), diz('JPN', 'pela'), diz('PHL', 'na'), diz('ITA', 'a'), diz('CUB', 'pela')]).toEqual(['em Portugal', 'dos Estados Unidos', 'pelo Japão', 'nas Filipinas', 'a Itália', 'por Cuba']);
+  });
+  it('a gente de cada país sai por extenso, do Vaticano à Índia', () => {
+    expect([0.000882, 0.34, 1.4, 12.3, 1460, 8000].map(pessoas)).toEqual(['882 pessoas', '340 mil pessoas', '1,4 milhão de pessoas', '12 milhões de pessoas', '1,5 bilhão de pessoas', '8 bilhões de pessoas']);
   });
 });
 

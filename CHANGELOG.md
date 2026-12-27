@@ -4,6 +4,15 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Países de verdade · 27/12/2026
+
+- **Os 194 países** (`frentes.json › nacoes`): nome, código ISO, artigo, população, renda, governo, religião e o que falta, com as fontes em `docs/paises.md`. Os ids continuam os mesmos.
+- **Artigo certo:** "em Portugal", "nos Estados Unidos", "pelo Japão", e o plural no verbo.
+- **Governo com pouca eleição livre:** regime novo, definido por um índice do Banco Mundial.
+- **Troca de governo sorteada:** só entre formas que um país de hoje adota (voto, eleição de fachada ou farda), e nunca no Vaticano.
+- **Gente por extenso:** bilhões, milhões, milhares e unidades ("882 pessoas").
+- **Save antigo** (`dona.ts › acertarMapa`): a rede que passou a valer menos volta em dinheiro, uma vez, com a causa.
+
 ## Uma vida inteira · 27/12/2026
 
 - **Conteúdo novo:** `59-vida-inteira.json` (17 cenas: o degrau do ônibus, o sapato, a turma da noite, as três noites do irmão, a terça livre), `59-o-que-se-descobre.json` (23 cenas: nove descobertas em cena, os objetos de quem se foi, a foto da fila, a encomenda grande, os desafios) e 12 cenas em `91-piloto.json` (cinco testes de bairro novos).

@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Uma%20vida%20inteira-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Pa%C3%ADses%20de%20verdade-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1120-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -15,7 +15,20 @@
 
 ---
 
-## 🆕 Uma vida inteira · 27/12/2026
+## 🆕 Países de verdade · 27/12/2026
+
+Os 194 países da aba Mundo tinham nomes e números inventados. Agora são os do mundo real.
+
+- **Nome de verdade.** Os 193 membros da ONU e os dois observadores (Vaticano e Palestina), menos o Brasil.
+- **Gente e renda de verdade.** População e renda por pessoa de 2025, do Banco Mundial. A Índia tem 1,5 bilhão de pessoas; o Vaticano, 882.
+- **O que falta em cada um** também vem de dados: água, luz, médicos, escola, internet, transporte, comida e conta em banco. Em país rico, a tela diz onde dá para melhorar.
+- **Partida antiga continua.** As suas operações ficam de pé. Se a rede passou a valer menos na conta certa, a diferença volta para o caixa.
+
+**Para testar:** abra Expansão › Mundo, escolha uma região e toque num país.
+
+**O que ainda não veio:** histórias próprias de cada país. A linha política de cada governo é um resumo do jogo, e os quatro blocos do mundo lá fora continuam fictícios. As fontes e as exceções estão em [`docs/paises.md`](docs/paises.md).
+
+## Uma vida inteira · 27/12/2026
 
 Cinquenta e duas histórias novas, da infância à velhice, para quem está começando e para quem já tem bilhões.
 

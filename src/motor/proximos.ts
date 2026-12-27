@@ -11,7 +11,7 @@ import type { Conteudo } from './conteudo.ts';
 import { editaisDoAno, ministroDe, MINISTERIOS, motivoDoLance } from './estado.ts';
 import { motivoFrente, type EscolhaDeFrente } from './frente-operar.ts';
 import { livreDe, num, operadora } from './frentes.ts';
-import { ALCADAS, contaDa, daNacao, passoEm, SERVICO } from './nacoes.ts';
+import { ALCADAS, contaDa, daNacao, passoEm, oQueFalta } from './nacoes.ts';
 import { custoDoNegocio, negociosDo, temNegocio } from './negocios.ts';
 import { jogadorGoverna } from './pais.ts';
 import { bonusNaMesa } from './salario.ts';
@@ -67,7 +67,7 @@ export function proximosPassos(e: EstadoVida, c: Conteudo, quantos = 3): Proximo
     const nota = (conta.rende / conta.custo) * (1 - Math.min(0.9, conta.risco * 6)) * Math.log10(conta.custo);
     if (!melhor || nota > melhor.nota) melhor = { d, conta, nota };
   }
-  if (melhor && la.length < 5) por({ id: 'nacao', aba: 'mundo', titulo: `Entrar ${daNacao(melhor.d, 'na')}`, porque: `Falta ${SERVICO[melhor.conta.servico].falta} lá. Custa ${reais(melhor.conta.custo)} e rende ${reais(melhor.conta.rende)} por ano.`, op: { acao: 'nacao', id: melhor.d.id } });
+  if (melhor && la.length < 5) por({ id: 'nacao', aba: 'mundo', titulo: `Entrar ${daNacao(melhor.d, 'na')}`, porque: `${oQueFalta(melhor.d, melhor.conta.servico)} lá. Custa ${reais(melhor.conta.custo)} e rende ${reais(melhor.conta.rende)} por ano.`, op: { acao: 'nacao', id: melhor.d.id } });
   if (la.length >= 2) {
     const nivel = ALCADAS.find((a) => num(e, `alc_${a}`) === 0);
     if (nivel) por({ id: 'alcada', aba: 'mundo', titulo: { local: 'Deixar as gerências ampliarem', regional: 'Deixar os conselhos regionais abrirem países', global: 'Deixar o conselho global abrir regiões' }[nivel], porque: `Você já está em ${la.length} países. Com um limite de gasto, eles decidem sem você.`, op: { acao: 'alcada', nivel, sim: true } });

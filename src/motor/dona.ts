@@ -6,9 +6,10 @@
 import { rendaDoEspaco } from './alem.ts';
 import { VALORES_DAS_FRENTES } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
-import { contar, donaDasFrentes, frentesSairam, num, operadora, porNum, porTxt, txt } from './frentes.ts';
+import { contar, donaDasFrentes, frentesSairam, num, operadora, porNum, porTxt, receber, txt, decisao } from './frentes.ts';
 import { definirNumero } from './livro.ts';
 import { passoEm, vendaDa } from './nacoes.ts';
+import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 /** Quantos anos de renda quem compra paga: o espaço, como a rede (7); a patente vence um pouco todo ano, e vale menos. */
@@ -29,12 +30,42 @@ function valores(e: EstadoVida, c: Conteudo): Record<(typeof VALORES_DAS_FRENTES
 /** Depois de qualquer mudança no que as frentes têm: o valor fica na empresa que as toca. */
 export function atualizarDona(e: EstadoVida, c: Conteudo, reg: Mudanca[], x: Entidade): void {
   const v = valores(e, c);
+  if (num(e, 'mapa') === 0) {
+    // Quem abre o primeiro país já entra pelo mapa certo; a rede de um save de antes guarda o valor até o acerto do ano.
+    const antes = redeDeAntes(e, x);
+    if (antes === 0 && v.fr_rede > 0) porNum(e, reg, 'mapa', 1);
+    else v.fr_rede = Math.max(v.fr_rede, antes);
+  }
   for (const k of VALORES_DAS_FRENTES) definirNumero(e, reg, x.id, k, v[k]);
   porNum(e, reg, 'tem_dona', VALORES_DAS_FRENTES.some((k) => v[k] > 0) ? 1 : 0);
 }
 
+/** Quanto valia a rede no mapa de antes (I-255): o valor guardado na dona ou, no save sem ele, o que foi pago, pela régua da venda. */
+function redeDeAntes(e: EstadoVida, x: Entidade): number {
+  if ((x.n['fr_rede'] ?? 0) > 0) return x.n['fr_rede']!;
+  if (num(e, 'tem_dona') > 0) return 0;
+  let pago = 0;
+  for (const h of e.historico) for (const m of h.mudancas ?? []) if (m.r === 'nacao' && m.c.endsWith('.caixa') && ((m.d ?? 0) < 0 || h.ref === 'frente:sair')) pago -= m.d ?? 0;
+  return Math.max(0, Math.round(pago * 0.7));
+}
+
+/** O save de antes tinha países inventados: com os de verdade, a operação que passou a valer menos é devolvida em dinheiro. */
+function acertarMapa(e: EstadoVida, c: Conteudo): void {
+  const x = donaDasFrentes(e) ?? operadora(e);
+  if (num(e, 'mapa') > 0 || !x || !Object.entries(e.entidades['pais']?.n ?? {}).some(([k, v]) => v > 0 && k.startsWith('fr_nac_'))) return;
+  const reg: Mudanca[] = [];
+  const causas = decisao(e, 'frente:nacao');
+  const volta = Math.max(0, redeDeAntes(e, x) - valores(e, c).fr_rede);
+  porNum(e, reg, 'mapa', 1);
+  receber(e, reg, x, volta, 'exterior', 'nacao');
+  definirNumero(e, reg, x.id, 'fr_rede', valores(e, c).fr_rede);
+  const sobra = volta >= 1 ? ` A rede ${x.genero === 'm' ? 'do' : 'da'} ${x.nome} vale menos na conta certa, e a diferença, ${reais(volta)}, voltou para o caixa.` : '';
+  contar(e, 'mapa', `O mapa do mundo foi corrigido: cada país agora tem o nome, a gente e a renda de verdade. As suas operações continuam de pé.${sobra}`, 'viu o mapa do mundo ser corrigido', reg, causas);
+}
+
 /** No começo do ano das frentes: conta o que saiu com a empresa, e nunca deixa a renda cair no colo de outra do grupo. */
-export function conferirDona(e: EstadoVida): void {
+export function conferirDona(e: EstadoVida, c: Conteudo): void {
+  acertarMapa(e, c);
   const foi = txt(e, 'foi');
   if (foi) {
     const reg: Mudanca[] = [];

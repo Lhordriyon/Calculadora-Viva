@@ -273,7 +273,7 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
 
 /** O ano das frentes, depois do ano das empresas (o caixa que sobrou é o que se decide). */
 export function anoDasFrentes(e: EstadoVida, c: Conteudo): void {
-  conferirDona(e);
+  conferirDona(e, c);
   anoDoSalario(e);
   anoDaCiencia(e, c);
   anoDasNacoes(e, c);

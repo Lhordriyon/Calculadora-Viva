@@ -1082,8 +1082,11 @@ export const ArquivoFrentes = z.strictObject({
   nacoes: z.array(
     z.strictObject({
       id,
+      /** O código ISO do país de verdade: é por ele que os dados se conferem (docs/paises.md). */
+      iso: z.string().regex(/^[A-Z]{3}$/),
       nome: frase,
-      genero: z.enum(['f', 'm']),
+      /** O artigo do nome em português; vazio quando não leva ("em Portugal"). */
+      artigo: z.enum(['o', 'a', 'os', 'as', '']),
       regiao: id,
       bloco: z.enum(PARCEIROS),
       /** Em milhões de pessoas e em mil reais por pessoa ao ano, no começo do jogo. */

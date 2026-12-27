@@ -1,5 +1,5 @@
 /**
- * O mundo de 195 países (I-215) e a hierarquia que decide sozinha (I-216). Cada nação tem gente, renda, um jeito de se
+ * O mundo de 195 países, os de verdade (I-215, I-255; fontes em docs/paises.md) e a hierarquia que decide sozinha (I-216). Cada nação tem gente, renda, um jeito de se
  * governar, uma ideologia, uma fé e três coisas que o Estado não entrega. A empresa entra por aí: cada passo leva um
  * serviço a mais gente, custa uma parte do PIB de lá e rende todo ano, com o risco do regime.
  *
@@ -25,12 +25,13 @@ const RENDE = 0.1;
 
 /** O jeito de cada governo: o que cobra a mais para abrir, o quanto deixa render, o risco do ano e o que ele faz. */
 export const REGIME: Record<RegimeDeNacao, { nome: string; custo: number; rende: number; risco: number; jeito: string; golpe: string }> = {
-  democracia: { nome: 'democracia', custo: 1, rende: 1, risco: 0.012, jeito: 'Contrato vale, até a próxima eleição.', golpe: 'O governo novo renegociou o contrato' },
-  parlamento: { nome: 'parlamento', custo: 1.12, rende: 1, risco: 0.006, jeito: 'Demora para aprovar, e depois ninguém mexe.', golpe: 'O parlamento apertou a tarifa' },
+  democracia: { nome: 'presidencialismo', custo: 1, rende: 1, risco: 0.012, jeito: 'Contrato vale, até a próxima eleição.', golpe: 'O governo novo renegociou o contrato' },
+  parlamento: { nome: 'parlamentarismo', custo: 1.12, rende: 1, risco: 0.006, jeito: 'Demora para aprovar, e depois ninguém mexe.', golpe: 'O parlamento apertou a tarifa' },
   monarquia: { nome: 'monarquia', custo: 0.92, rende: 1.05, risco: 0.016, jeito: 'Tudo anda rápido enquanto o trono sorri.', golpe: 'O trono mudou de humor e tomou parte da operação' },
   partido: { nome: 'partido único', custo: 0.95, rende: 0.82, risco: 0.008, jeito: 'Quase metade do lucro fica com um sócio do governo.', golpe: 'O partido decidiu que parte da operação era dele' },
   militar: { nome: 'junta militar', custo: 0.8, rende: 1.15, risco: 0.045, jeito: 'Rende muito, até o dia em que o quartel quer a chave.', golpe: 'A junta estatizou parte da operação' },
   teocracia: { nome: 'Estado religioso', custo: 1, rende: 0.95, risco: 0.02, jeito: 'Quem respeita o costume trabalha em paz.', golpe: 'O conselho religioso mandou fechar parte da operação' },
+  autoritario: { nome: 'governo com pouca eleição livre', custo: 0.9, rende: 1.02, risco: 0.026, jeito: 'Quem decide é pouca gente, e a regra muda sem aviso.', golpe: 'O governo mudou a regra e ficou com parte da operação' },
   federacao: { nome: 'federação', custo: 1.05, rende: 1, risco: 0.01, jeito: 'Cada estado quer a sua inauguração.', golpe: 'Os estados brigaram pela receita e levaram parte dela' },
 };
 export const IDEOLOGIA: Record<Ideologia, { nome: string; custo: number; rende: number }> = {
@@ -46,10 +47,11 @@ export const IDEOLOGIA: Record<Ideologia, { nome: string; custo: number; rende: 
 export const FE: Record<DefNacao['fe'], string> = {
   crista: 'maioria cristã',
   muculmana: 'maioria muçulmana',
+  judaica: 'maioria judaica',
   hindu: 'maioria hindu',
   budista: 'maioria budista',
   tradicional: 'religiões tradicionais',
-  varias: 'muitas religiões',
+  varias: 'nenhuma religião com maioria folgada',
   nenhuma: 'maioria sem religião',
 };
 /** O serviço que cobre cada falta e a ciência que o deixa mais barato. */
@@ -75,12 +77,15 @@ export const posturaDe = (e: EstadoVida): Postura => {
   return p === 'escuta' || p === 'pressa' ? p : 'padrao';
 };
 
-/** "na Bálcia", "no Alto Hudson", "nas Ilhas Fiéis", "em San Telmo". */
-export function daNacao(d: Pick<DefNacao, 'nome' | 'genero'>, forma: 'a' | 'da' | 'na' | 'pela' = 'a'): string {
-  if (/^(San|Santa) /.test(d.nome)) return forma === 'a' ? d.nome : `${forma === 'da' ? 'de' : forma === 'na' ? 'em' : 'por'} ${d.nome}`;
-  const artigo = (d.genero === 'f' ? 'a' : 'o') + (/^(Ilhas|Mil) /.test(d.nome) ? 's' : '');
-  return `${{ a: '', da: 'd', na: 'n', pela: 'pel' }[forma]}${artigo} ${d.nome}`;
+/** "na Itália", "no Japão", "nos Estados Unidos", "em Portugal". */
+export function daNacao(d: Pick<DefNacao, 'nome' | 'artigo'>, forma: 'a' | 'da' | 'na' | 'pela' = 'a'): string {
+  if (!d.artigo) return `${{ a: '', da: 'de ', na: 'em ', pela: 'por ' }[forma]}${d.nome}`;
+  return `${{ a: '', da: 'd', na: 'n', pela: 'pel' }[forma]}${d.artigo} ${d.nome}`;
 }
+/** Onde a renda é baixa, falta o serviço; onde é alta, ele existe e dá para ser melhor (mil reais por pessoa ao ano). */
+const RENDA_DE_PAIS_RICO = 80;
+export const paisRico = (d: DefNacao): boolean => d.renda >= RENDA_DE_PAIS_RICO;
+export const oQueFalta = (d: DefNacao, s: Carencia): string => (paisRico(d) ? `Há espaço para ${SERVICO[s].leva}` : `Falta ${SERVICO[s].falta}`);
 
 export const nacao = (c: Conteudo, id: string): DefNacao | undefined => c.frentes.nacoes.find((x) => x.id === id);
 export const passoEm = (e: EstadoVida, id: string): number => num(e, `nac_${id}`);
@@ -179,8 +184,15 @@ export function avancarNa(e: EstadoVida, c: Conteudo, reg: Mudanca[], d: DefNaca
   return conta;
 }
 
-const milhoes = (v: number): string => (v >= 1 ? `${v.toFixed(v < 10 ? 1 : 0).replace('.', ',').replace(',0', '')} ${v < 2 ? 'milhão' : 'milhões'}` : `${Math.max(1, Math.round(v * 1000))} mil`);
-export const gente = milhoes;
+/** Gente em milhões, por extenso: "1,4 bilhão de pessoas", "340 mil pessoas", "882 pessoas". */
+export function pessoas(v: number): string {
+  const curto = (x: number): string => x.toFixed(x < 10 ? 1 : 0).replace('.', ',').replace(',0', '');
+  if (v >= 1000) return `${curto(v / 1000)} ${v < 2000 ? 'bilhão' : 'bilhões'} de pessoas`;
+  if (v >= 0.9995) return `${curto(v)} ${v < 1.95 ? 'milhão' : 'milhões'} de pessoas`;
+  if (v >= 0.001) return `${Math.round(v * 1000)} mil pessoas`;
+  const n = Math.max(1, Math.round(v * 1e6));
+  return `${n} ${n === 1 ? 'pessoa' : 'pessoas'}`;
+}
 
 export function fazerNacao(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string): { texto: string; resumo: string } {
   const d = nacao(c, id)!;
@@ -194,7 +206,7 @@ export function fazerNacao(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: strin
     texto:
       conta.passo === 0
         ? `${x.nome} entrou ${onde} com ${leva}. Custou ${reais(conta.custo)} e deve render ${reais(conta.rende)} por ano. ${REGIME[regimeDe(e, d)].jeito}`
-        : `${x.nome} ${completo ? `levou ${leva} ao resto do país` : `passou a oferecer ${leva}`} ${onde}, por ${reais(conta.custo)}. São ${milhoes(genteAtendida(e, d))} de pessoas atendidas onde o Estado não chegava.`,
+        : `${x.nome} ${completo ? `levou ${leva} ao resto do país` : `passou a oferecer ${leva}`} ${onde}, por ${reais(conta.custo)}. São ${pessoas(genteAtendida(e, d))} atendidas${paisRico(d) ? '' : ' onde o Estado não chegava'}.`,
     resumo: conta.passo === 0 ? `levou ${leva} para ${daNacao(d)}` : `ampliou a operação ${onde}`,
   };
 }
@@ -317,14 +329,16 @@ function umPaisMuda(e: EstadoVida, c: Conteudo): void {
   if (aleatorio(e.rng) > 0.6) return;
   const d = c.frentes.nacoes[Math.floor(aleatorio(e.rng) * c.frentes.nacoes.length)]!;
   const antes = regimeDe(e, d);
-  const lista = (Object.keys(REGIME) as RegimeDeNacao[]).filter((x) => x !== antes);
-  // A maior parte das mudanças termina em voto; o resto, em farda ou trono.
+  const lista = (['democracia', 'parlamento', 'federacao', 'autoritario', 'militar'] as RegimeDeNacao[]).filter((x) => x !== antes);
+  // A maior parte das mudanças termina em voto; o resto, em eleição de fachada ou em farda.
   const novo = aleatorio(e.rng) < 0.55 && antes !== 'democracia' ? 'democracia' : lista[Math.floor(aleatorio(e.rng) * lista.length)]!;
+  // O Vaticano não tem eleitor nem quartel.
+  if (d.iso === 'VAT') return;
   const la = passoEm(e, d.id) > 0;
   const reg: Mudanca[] = [];
   porTxt(e, reg, `reg_${d.id}`, novo);
-  const texto = `${daNacao(d).replace(/^./, (x) => x.toUpperCase())} mudou: era ${REGIME[antes].nome}, agora é ${REGIME[novo].nome}.${la ? ` A sua operação lá continua, com outra regra. ${REGIME[novo].jeito}` : ''}`;
-  contar(e, 'regime', texto, `${daNacao(d)} mudou de governo`, reg, [], !la);
+  const texto = `${daNacao(d).replace(/^./, (x) => x.toUpperCase())} ${d.artigo.endsWith('s') ? 'mudaram' : 'mudou'} de governo. Era ${REGIME[antes].nome}, agora é ${REGIME[novo].nome}.${la ? ` A sua operação lá continua, com outra regra. ${REGIME[novo].jeito}` : ''}`;
+  contar(e, 'regime', texto, `${daNacao(d)} ${d.artigo.endsWith('s') ? 'mudaram' : 'mudou'} de governo`, reg, [], !la);
 }
 
 export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
@@ -372,8 +386,8 @@ export function anoDasNacoes(e: EstadoVida, c: Conteudo): void {
   const texto = pior
     ? `${REGIME[regimeDe(e, pior.d)].golpe} ${daNacao(pior.d, 'na')}. Voltaram ${reais(pior.volta)} de indenização${perdas.length > 1 ? `, e outros ${perdas.length - 1} ${perdas.length === 2 ? 'país fez' : 'países fizeram'} parecido` : ''}. O resto da rede rendeu ${reais(rendeu)} no ano.`
     : novoMarco
-      ? `As suas empresas já atendem ${milhoes(marco)} de pessoas onde o Estado não chegava. No mapa, é um ponto; na casa de cada uma, é água, luz, escola ou remédio.`
+      ? `As suas empresas já atendem ${pessoas(marco)} onde o Estado não chegava. No mapa, é um ponto; na casa de cada uma, é água, luz, escola ou remédio.`
       : `A rede lá fora rendeu ${reais(rendeu)} no ano.`;
-  contar(e, pior ? 'perda' : novoMarco ? 'marco' : 'rede', texto.replace(/outros 1 país/, 'outro país'), pior ? `perdeu parte da operação ${daNacao(pior.d, 'na')}` : novoMarco ? `levou serviço a ${milhoes(marco)} de pessoas pelo mundo` : `recebeu ${reais(rendeu)} da rede lá fora`, reg, causas, !pior && !novoMarco);
+  contar(e, pior ? 'perda' : novoMarco ? 'marco' : 'rede', texto.replace(/outros 1 país/, 'outro país'), pior ? `perdeu parte da operação ${daNacao(pior.d, 'na')}` : novoMarco ? `levou serviço a ${pessoas(marco)} pelo mundo` : `recebeu ${reais(rendeu)} da rede lá fora`, reg, causas, !pior && !novoMarco);
   conselhosExpandem(e, c);
 }

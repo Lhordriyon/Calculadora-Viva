@@ -15,7 +15,8 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] A rede de países, o espaço e as patentes têm dona (26/12, I-251 e I-252)
 - [ ] O dono joga 3 vidas da versão nova e conta o que viu de inédito na 3ª
 - [x] Uma vida inteira (27/12): 52 cenas (I-232 a I-239, I-241 a I-245 e os desafios da I-211)
-- [ ] A próxima fatia: histórias próprias dentro das 194 nações (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
+- [x] Os 194 países de verdade (27/12, I-255; fontes em `docs/paises.md`)
+- [ ] A próxima fatia: histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

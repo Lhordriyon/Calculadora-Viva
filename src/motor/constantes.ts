@@ -170,9 +170,9 @@ export const PADRAO_PADRAO: Padrao = 'confortavel';
 export const RETIRADAS = [0, 0.3, 0.6, 0.9] as const;
 
 /** As listas das frentes (frentes.json): os governos, as ideologias e as fés do mundo, o que falta num país, as áreas da pesquisa e das obras. */
-export const REGIMES = ['democracia', 'parlamento', 'monarquia', 'partido', 'militar', 'teocracia', 'federacao'] as const;
+export const REGIMES = ['democracia', 'parlamento', 'monarquia', 'partido', 'militar', 'teocracia', 'federacao', 'autoritario'] as const;
 export const IDEOLOGIAS = ['liberal', 'conservadora', 'social', 'trabalhista', 'verde', 'nacionalista', 'tecnocrata', 'comunitaria'] as const;
-export const FES = ['crista', 'muculmana', 'hindu', 'budista', 'tradicional', 'varias', 'nenhuma'] as const;
+export const FES = ['crista', 'muculmana', 'judaica', 'hindu', 'budista', 'tradicional', 'varias', 'nenhuma'] as const;
 export const CARENCIAS = ['agua', 'energia', 'saude', 'escola', 'rede', 'transporte', 'comida', 'credito'] as const;
 export const AREAS_DA_CIENCIA = ['saude', 'vida', 'energia', 'alimento', 'clima', 'computacao', 'robotica', 'materiais', 'mente', 'cidades', 'sociedade', 'espaco'] as const;
 export const AREAS_DA_OBRA = ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const;

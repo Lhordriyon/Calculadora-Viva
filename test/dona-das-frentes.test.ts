@@ -54,6 +54,28 @@ function inteiro(e: EstadoVida) {
 }
 const recebido = (hs: EstadoVida['historico'], id: string) => hs.flatMap((h) => h.mudancas ?? []).filter((m) => m.r === 'nacao' && m.c === `${id}.caixa` && (m.d ?? 0) > 0).length;
 
+describe('o mapa corrigido (I-255) não tira nada de quem já jogava', () => {
+  it('a rede de um save de antes que passa a valer menos volta em dinheiro, uma vez só', () => {
+    const { e, grande } = duas();
+    const x = chamada(e, grande)!;
+    const certo = x.n['fr_rede']!;
+    delete e.entidades['pais']!.n['fr_mapa'];
+    x.n['fr_rede'] = certo + 7e9;
+    const reg = umAno(e).filter((h) => h.ref === 'frente:mapa');
+    expect(reg.length).toBe(1);
+    const entrou = reg[0]!.mudancas!.find((m) => m.c === `${x.id}.caixa`)!.d!;
+    expect(entrou).toBeGreaterThan(6.9e9);
+    expect(entrou).toBeLessThanOrEqual(7e9 + 1);
+    expect(passoEm(e, PAIS)).toBeGreaterThan(0);
+    expect(umAno(e).some((h) => h.ref === 'frente:mapa')).toBe(false);
+    inteiro(e);
+  });
+  it('quem abre o primeiro país agora já está no mapa certo', () => {
+    const { e } = duas();
+    expect(umAno(e).some((h) => h.ref === 'frente:mapa')).toBe(false);
+  });
+});
+
 describe('a rede de países tem dona', () => {
   it('paga à empresa que a montou, mesmo com outra mais rica no grupo', () => {
     const { e, grande, mercearia } = duas();
