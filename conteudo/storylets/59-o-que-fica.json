@@ -131,7 +131,7 @@
         "resumo": "ouviu a funcionária que fechava a escola por último",
         "resultado": {
           "texto": "Ela tirou da gaveta seis bilhetes de ônibus: um para cada vez que perdeu o último. Vocês contaram juntos.",
-          "efeitos": { "inteligencia": 3, "felicidade": -1 }
+          "efeitos": { "inteligencia": 3, "felicidade": -1, "agendar": [{ "evento": "as_duas_conducoes", "em": 1 }] }
         }
       },
       {
@@ -139,7 +139,7 @@
         "resumo": "devolveu às famílias a decisão sobre as sextas",
         "resultado": {
           "texto": "A reunião levou a tarde toda, e o portão agora fecha às cinco e meia para todo mundo. Lúcia ficou até o fim, porque quis.",
-          "efeitos": { "eu.influencia": -1, "felicidade": 3 }
+          "efeitos": { "eu.influencia": -1, "felicidade": 3, "agendar": [{ "evento": "dezessete_minutos", "em": 1 }] }
         }
       }
     ]
@@ -213,7 +213,7 @@
         "resumo": "usou as anotações sem dizer de quem eram",
         "resultado": {
           "texto": "No mapa de Bia, a rua dela ganhou uma linha e nenhum nome. No mês seguinte veio outro envelope.",
-          "efeitos": { "inteligencia": 1, "felicidade": 2 }
+          "efeitos": { "inteligencia": 1, "felicidade": 2, "agendar": [{ "evento": "antes_do_sinal", "em": 2 }] }
         }
       },
       {
@@ -221,7 +221,7 @@
         "resumo": "conferiu as anotações com o comércio da rua",
         "resultado": {
           "texto": "O açougueiro tinha as mesmas horas num caderno. Na conta da companhia, a luz sempre voltava oito minutos antes.",
-          "efeitos": { "inteligencia": 3, "felicidade": -1 }
+          "efeitos": { "inteligencia": 3, "felicidade": -1, "agendar": [{ "evento": "antes_do_sinal", "em": 2 }] }
         }
       }
     ]
@@ -237,7 +237,7 @@
         "resumo": "convenceu a rádio do bairro a interromper o programa",
         "resultado": {
           "texto": "O aviso entrou na hora, no meio de uma entrevista. O entrevistado reclamou; a geladeira do posto de saúde, não.",
-          "efeitos": { "eu.influencia": 2, "felicidade": -1 }
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "antes_do_sinal", "em": 2 }] }
         }
       },
       {
@@ -382,7 +382,7 @@
         "resumo": "mandou à loja a conta certa, contra Odete",
         "resultado": {
           "texto": "A loja agradeceu e descontou os quatro. A equipe de Odete ganhou menos no mês, e a loja nunca mais conferiu uma nota dela.",
-          "efeitos": { "inteligencia": 2, "felicidade": -1 }
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_folha_rosa", "em": 2 }] }
         }
       },
       {
@@ -390,7 +390,7 @@
         "resumo": "contou as caixas junto com a loja",
         "resultado": {
           "texto": "A compradora contou duas vezes e deu mais prazo. A etiqueta nova tem um espaço grande para o número do lote.",
-          "efeitos": { "eu.influencia": 1, "felicidade": 1 }
+          "efeitos": { "eu.influencia": 1, "felicidade": 1, "agendar": [{ "evento": "a_folha_rosa", "em": 2 }] }
         }
       }
     ]
@@ -406,7 +406,7 @@
         "resumo": "juntou as duas oficinas na mesma tarde",
         "resultado": {
           "texto": "Odete levou as etiquetas. A rival levou a régua que faltava. No fim, dividiram o próximo pedido e a conta do café.",
-          "efeitos": { "inteligencia": 2, "eu.influencia": 1, "felicidade": -1 }
+          "efeitos": { "inteligencia": 2, "eu.influencia": 1, "felicidade": -1, "agendar": [{ "evento": "dois_nomes_no_pedido", "em": 2 }] }
         }
       },
       {

@@ -1,0 +1,1025 @@
+[
+  {
+    "id": "a_folha_rosa",
+    "apenasAgendado": true,
+    "texto": "A escola quer encomendar 40 pares com Odete e pediu uma referência. A loja mandou uma folha rosa: “52 pares entregues”. Odete vira o papel. Foram 48 novos e 4 consertados, e alguém somou tudo numa coluna só. “Você assinaria?”",
+    "resumo": "leu a folha rosa que somava conserto com sapato novo",
+    "escolhas": [
+      {
+        "texto": "Separar as colunas e depois assinar",
+        "resumo": "separou sapato novo de sapato consertado antes de assinar",
+        "resultado": {
+          "texto": "A soma bonita sumiu, e a folha ficou com duas linhas honestas. A escola leu as duas e fez uma pergunta sobre a segunda.",
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "quatro_consertos", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Pedir que a oficina rival assine junto",
+        "resumo": "chamou a oficina rival para assinar com Odete",
+        "resultado": {
+          "texto": "A dona da oficina rival leu a folha de pé, sem tirar o avental. Disse que voltava com uma condição.",
+          "efeitos": { "eu.influencia": 2, "agendar": [{ "evento": "dois_nomes_no_pedido", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Não assinar e deixar a escola conferir",
+        "resumo": "deixou a escola fazer a própria conferência",
+        "resultado": {
+          "texto": "Odete dobrou a folha rosa e calçou com ela a perna bamba da mesa. A escola vai contar par por par.",
+          "efeitos": { "felicidade": 1, "eu.influencia": -1, "agendar": [{ "evento": "o_numero_que_faltou", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quatro_consertos",
+    "apenasAgendado": true,
+    "texto": "A escola gostou dos 48 pares novos e empacou nos 4 consertados. “Se um conserto abrir de novo, quem responde?” Odete olha para a linha, para a sola e para você.",
+    "resumo": "teve de dizer quem responde por um conserto",
+    "escolhas": [
+      {
+        "texto": "Tirar os quatro da referência",
+        "resumo": "tirou os consertos da referência de Odete",
+        "resultado": {
+          "texto": "A escola encomendou menos do que pretendia. Odete pregou a folha na parede mesmo assim: era a primeira sem nenhum asterisco.",
+          "efeitos": { "felicidade": 1, "inteligencia": 1, "agendar": [{ "evento": "o_numero_que_faltou", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Dar garantia também ao conserto",
+        "resumo": "pôs garantia no conserto de Odete",
+        "resultado": {
+          "texto": "Odete escreveu o prazo com a letra que usa para os recados sérios. A escola assinou embaixo.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "marcas": ["garantia_no_conserto"], "agendar": [{ "evento": "o_numero_que_faltou", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Pagar uma vistoria: R$ 80",
+        "resumo": "pagou a vistoria dos sapatos de Odete",
+        "condicoes": { "dinheiro": { "min": 80 } },
+        "bloqueio": "faltam R$ 80 disponíveis",
+        "resultado": {
+          "texto": "O homem da vistoria dobrou cada sola até a ponta tocar o calcanhar. Aprovou os quatro e perguntou se ela fazia tamanho 43.",
+          "efeitos": { "dinheiro": -80, "inteligencia": 1, "felicidade": 1, "agendar": [{ "evento": "a_sola_que_abriu", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dois_nomes_no_pedido",
+    "apenasAgendado": true,
+    "texto": "O pedido da escola está na mesa: 40 pares. A dona da oficina rival chega com um carimbo sem almofada. “Assino o que eu fizer. E quero ver o meu nome no pedido, não no rodapé.” Odete finge que não ouviu.",
+    "resumo": "ouviu a oficina rival pedir o nome no pedido",
+    "escolhas": [
+      {
+        "texto": "Pôr os dois nomes e dividir os pares",
+        "resumo": "dividiu o pedido da escola entre as duas oficinas",
+        "resultado": {
+          "texto": "Vinte pares para cada uma, cada caixa com o seu carimbo. Odete emprestou a almofada e pediu de volta no mesmo dia.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "o_numero_que_faltou", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Oferecer a ela os consertos",
+        "resumo": "deixou os consertos com a oficina rival",
+        "resultado": {
+          "texto": "Ela aceitou, contrariada. Em um mês descobriu que conserto dá mais freguês do que sapato novo, e parou de reclamar.",
+          "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "a_sola_que_abriu", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Desistir da segunda assinatura",
+        "resumo": "deixou a referência só com o nome de Odete",
+        "resultado": {
+          "texto": "A rival guardou o carimbo e foi embora sem bater a porta. Odete reparou nisso: “Ela sempre bate.”",
+          "efeitos": { "felicidade": -1, "inteligencia": 1, "agendar": [{ "evento": "o_numero_que_faltou", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_numero_que_faltou",
+    "apenasAgendado": true,
+    "texto": "Dia da entrega na escola. A fila anda até a menina que calça 36, e ela volta para o fim: vieram duas caixas de 32 e nenhuma de 36. A professora segura a caneta sobre o recibo e olha para você.",
+    "resumo": "viu uma menina voltar para o fim da fila sem o seu número",
+    "escolhas": [
+      {
+        "texto": "Assinar só pelo que serviu",
+        "resumo": "assinou o recibo só pelos pares que serviram",
+        "resultado": {
+          "texto": "No recibo, a caixa a mais ficou de fora, e a menina também. Ela perguntou se aquilo era o nome dela ou o que faltava.",
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_sola_que_abriu", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Trocar a caixa com a escola vizinha",
+        "resumo": "trocou uma caixa de sapatos com a escola do outro bairro",
+        "resultado": {
+          "texto": "Lá sobrava 36 e faltava 32. As duas diretoras assinaram a troca no portão, e a menina foi para casa calçada, devagar, para não sujar.",
+          "efeitos": { "eu.influencia": 1, "felicidade": 2, "agendar": [{ "evento": "a_sola_que_abriu", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Parar tudo até amanhã",
+        "resumo": "segurou a entrega da escola por um dia",
+        "resultado": {
+          "texto": "A fila foi embora de chinelo. No dia seguinte voltaram todos, menos dois, e Odete levou os pares dos dois até a porta.",
+          "efeitos": { "felicidade": -1, "eu.influencia": 1, "agendar": [{ "evento": "uma_assinatura_curta", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_sola_que_abriu",
+    "apenasAgendado": true,
+    "trechos": {
+      "garantia": [
+        {
+          "se": {
+            "marcas": [
+              "garantia_no_conserto"
+            ]
+          },
+          "texto": "A garantia que você escreveu cobre a sola; falta ele voltar para casa."
+        },
+        {
+          "texto": "Ninguém combinou quem paga a sola, e ele ainda precisa voltar para casa."
+        }
+      ]
+    },
+    "texto": "Um ano de sapatos da escola, e o primeiro abre na hora da foto da turma. O fotógrafo pergunta se é para esperar. {garantia} O menino segura a sola com a mão e continua sorrindo.",
+    "resumo": "viu uma sola abrir na hora da foto da turma",
+    "escolhas": [
+      {
+        "texto": "Emprestar o par de reserva",
+        "resumo": "emprestou o par de reserva ao menino da foto",
+        "resultado": {
+          "texto": "Ele saiu na foto com um sapato de cada cor. Odete quis a foto para pôr na vitrine.",
+          "efeitos": { "felicidade": 2, "agendar": [{ "evento": "uma_assinatura_curta", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Pagar a volta dele: R$ 18",
+        "resumo": "pagou a volta do menino para casa",
+        "condicoes": { "dinheiro": { "min": 18 } },
+        "bloqueio": "faltam R$ 18 disponíveis",
+        "resultado": {
+          "texto": "Ele foi para casa sentado. O recibo do transporte entrou na pasta, separado do sapato: uma coisa não paga a outra.",
+          "efeitos": { "dinheiro": -18, "felicidade": 1, "inteligencia": 1, "agendar": [{ "evento": "uma_assinatura_curta", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Combinar com a mãe o dia do conserto",
+        "resumo": "combinou com a mãe do menino a data do conserto",
+        "resultado": {
+          "texto": "A mãe escolheu o sábado, porque durante a semana é o único par. Odete abriu a oficina só para isso.",
+          "efeitos": { "eu.influencia": 1, "felicidade": 1, "agendar": [{ "evento": "uma_assinatura_curta", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Cobrar a garantia do conserto",
+        "resumo": "cobrou de Odete a garantia que ela assinou",
+        "condicoes": { "marcas": ["garantia_no_conserto"] },
+        "bloqueio": "ninguém pôs garantia no conserto",
+        "resultado": {
+          "texto": "Odete leu a própria letra, o prazo e o nome. Consertou na hora, com o fotógrafo segurando a lanterna.",
+          "efeitos": { "eu.influencia": 1, "felicidade": 2, "agendar": [{ "evento": "uma_assinatura_curta", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "uma_assinatura_curta",
+    "apenasAgendado": true,
+    "texto": "Na prestação de contas da escola, Odete risca “entrega integral” e deixa o espaço em branco. “O que você acha que eu escrevo aqui?”",
+    "resumo": "ajudou Odete a fechar as contas da escola",
+    "escolhas": [
+      {
+        "texto": "“Recebido o que passou na conferência”",
+        "resumo": "escreveu na conta de Odete só o que foi conferido",
+        "resultado": {
+          "texto": "A frase coube na linha com folga. A escola já marcou a próxima encomenda, com os números escritos por extenso.",
+          "efeitos": { "inteligencia": 2 }
+        }
+      },
+      {
+        "texto": "“Ainda tem gente esperando”",
+        "resumo": "escreveu na conta que ainda havia gente esperando",
+        "resultado": {
+          "texto": "A associação pôs uma mãe para cuidar da lista. Ela risca um nome por vez e não aceita elogio antes do último.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Devolver a caneta a Odete",
+        "resumo": "deixou Odete escolher a própria frase",
+        "resultado": {
+          "texto": "Ela pensou bastante e escreveu: “O que voltar, eu conserto.” Depois assinou o nome inteiro, pela primeira vez.",
+          "efeitos": { "felicidade": 3, "eu.influencia": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dezessete_minutos",
+    "apenasAgendado": true,
+    "texto": "Um pai chega à escola às cinco e quarenta e sete, com a camisa da fábrica pelo avesso. O portão fechou às cinco e meia, como as famílias votaram, e o filho espera na calçada com o porteiro. “Eu saí às cinco. O ônibus é que não.”",
+    "resumo": "viu um pai chegar dezessete minutos depois do portão",
+    "escolhas": [
+      {
+        "texto": "Manter o horário votado",
+        "resumo": "manteve o horário que as famílias votaram",
+        "resultado": {
+          "texto": "No mês seguinte ele trocou de turno com um colega. O colega também tem filho na escola.",
+          "efeitos": { "inteligencia": 1, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Anotar o atraso e de quem foi",
+        "resumo": "anotou o atraso do ônibus que deixou um pai do lado de fora",
+        "resultado": {
+          "texto": "Em duas semanas a folha tinha nove atrasos, todos do mesmo ônibus e nenhum do mesmo pai.",
+          "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "as_duas_conducoes", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Revezar quem espera os atrasados",
+        "resumo": "montou um revezamento para esperar os pais atrasados",
+        "resultado": {
+          "texto": "Seis pessoas toparam uma sexta cada uma. O porteiro foi para casa na hora e ligou para perguntar se estava tudo bem.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_primeira_cadeira_vazia", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_duas_conducoes",
+    "apenasAgendado": true,
+    "texto": "Lúcia abre o mapa da linha da noite na mesa da escola. O ônibus chega “ao terminal”, e o terminal não é a casa de ninguém: dali ainda são duas conduções. Ela desenhou o resto do caminho no verso da escala.",
+    "resumo": "viu Lúcia desenhar o pedaço do caminho que faltava no mapa",
+    "escolhas": [
+      {
+        "texto": "Levar o desenho à empresa de ônibus",
+        "resumo": "levou o desenho de Lúcia à empresa de ônibus",
+        "resultado": {
+          "texto": "O gerente procurou o terminal no desenho e não achou: ela tinha começado pela porta de casa. Uma das conduções mudou de horário.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_primeira_cadeira_vazia", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Fechar a escola quinze minutos antes",
+        "resumo": "adiantou o fechamento da escola para caber o ônibus",
+        "resultado": {
+          "texto": "A sala termina às cinco e quinze. A última conta do quadro fica sem resposta, e na segunda alguém sempre chega com ela pronta.",
+          "efeitos": { "felicidade": 2, "inteligencia": -1, "agendar": [{ "evento": "a_primeira_cadeira_vazia", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Perguntar a quem pega o ônibus",
+        "resumo": "deixou a decisão com quem pega o ônibus",
+        "resultado": {
+          "texto": "A funcionária que fecha o portão recusou os dois planos. Quer sair na hora e ir à missa das seis, que fica no caminho.",
+          "efeitos": { "felicidade": 1, "eu.influencia": -1, "agendar": [{ "evento": "sem_lista_de_presenca", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_cadeira_vazia",
+    "apenasAgendado": true,
+    "texto": "A escala nova das sextas chega com uma cadeira vazia. Pela primeira vez, o nome de quem saiu não apareceu escrito de novo no mês seguinte. Lúcia não sabe se isso é um problema ou uma conquista.",
+    "resumo": "viu a primeira cadeira vazia na escala da escola",
+    "escolhas": [
+      {
+        "texto": "Pedir à prefeitura alguém fixo",
+        "resumo": "pediu à prefeitura um funcionário para as sextas",
+        "resultado": {
+          "texto": "O pedido ganhou número, carimbo e um prazo de noventa dias. A cadeira continua vazia, agora com protocolo.",
+          "efeitos": { "eu.influencia": 2, "inteligencia": 1, "felicidade": -1, "agendar": [{ "evento": "sem_lista_de_presenca", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Abrir vagas com data para acabar",
+        "resumo": "abriu vagas de voluntário com data para acabar",
+        "resultado": {
+          "texto": "Com o fim escrito na ficha, apareceu gente que nunca tinha se oferecido. Dois quiseram saber se podia ser menos ainda.",
+          "efeitos": { "eu.influencia": 1, "felicidade": 1, "agendar": [{ "evento": "sem_lista_de_presenca", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Deixar vazia e juntar as turmas",
+        "resumo": "juntou as turmas da sexta em vez de preencher a cadeira",
+        "resultado": {
+          "texto": "Os pequenos aprenderam palavrão em jogo de damas. Os grandes aprenderam a perder para gente de seis anos.",
+          "efeitos": { "felicidade": 2, "inteligencia": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sem_lista_de_presenca",
+    "apenasAgendado": true,
+    "texto": "É sexta de novo. Do lado de fora da escola, uma mulher amarra o cadarço do filho no banco. O seu nome não está em escala nenhuma, e o telefone não toca. O que você faz com a tarde?",
+    "resumo": "teve uma sexta inteira sem lista de presença",
+    "escolhas": [
+      {
+        "texto": "Voltar para casa",
+        "resumo": "voltou para casa numa sexta sem compromisso",
+        "resultado": {
+          "texto": "Você dormiu de tarde, de sapato e tudo. Ninguém precisou de você, e isso deu mais trabalho do que parecia.",
+          "efeitos": { "felicidade": 3, "eu.influencia": -1 }
+        }
+      },
+      {
+        "texto": "Entrar na aula aberta",
+        "resumo": "entrou na aula aberta da escola e ficou",
+        "resultado": {
+          "texto": "A aula era sobre frações, com uma pizza de papelão. Você errou a primeira e ficou para a segunda.",
+          "efeitos": { "inteligencia": 3 }
+        }
+      },
+      {
+        "texto": "Olhar o quadro, só por curiosidade",
+        "resumo": "leu a escala da escola sem pôr o nome nela",
+        "resultado": {
+          "texto": "Faltava gente em duas sextas. Você leu, não pegou a caneta e saiu. A caneta estava bem ali.",
+          "efeitos": { "inteligencia": 1, "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quarenta_e_nove",
+    "idade": [24, 88],
+    "peso": 6,
+    "condicoes": { "empresa.valor": { "min": 200000 }, "empresa.participacao": { "min": 0.03, "max": 0.5 } },
+    "texto": "O envelope da assembleia traz dois papéis. Num, está a sua parte {empresa:do|da} {empresa}: menos da metade. No outro, a linha de quem preside a reunião está em branco. A secretária continua de pé.",
+    "resumo": "abriu o envelope da assembleia com menos da metade da empresa",
+    "escolhas": [
+      {
+        "texto": "Perguntar quanto custa voltar à maioria",
+        "resumo": "perguntou o preço de voltar a mandar na empresa",
+        "resultado": {
+          "texto": "A corretora anotou o pedido e não prometeu nada. “Quem sabe que você precisa cobra mais.” Você corrigiu: precisar é uma palavra forte.",
+          "efeitos": { "inteligencia": 1, "agendar": [{ "evento": "comprar_de_quem", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Ler o acordo de sócios até o fim",
+        "resumo": "leu o acordo de sócios até a última página",
+        "resultado": {
+          "texto": "Eram quarenta páginas. A secretária ficou até as sete da noite e trouxe água duas vezes.",
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_ultima_pagina", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Sentar na cadeira dos sócios e ouvir",
+        "resumo": "assistiu à reunião da empresa na cadeira dos sócios",
+        "resultado": {
+          "texto": "É outra reunião, vista daqui. Descobriu-se que o ar-condicionado aponta para esta cadeira há anos.",
+          "efeitos": { "felicidade": -1, "eu.influencia": 1, "agendar": [{ "evento": "oito_segundos", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ultima_pagina",
+    "apenasAgendado": true,
+    "condicoes": { "empresa.valor": true },
+    "texto": "A última página do acordo de sócios {empresa:do|da} {empresa} diz que vender um pedaço da empresa exige o voto de todos. Embaixo, as linhas de assinatura estão em branco há anos. A secretária sempre soube.",
+    "resumo": "descobriu que o acordo de sócios nunca foi assinado",
+    "escolhas": [
+      {
+        "texto": "Chamar alguém de fora para presidir",
+        "resumo": "chamou um conselheiro de fora para presidir as reuniões",
+        "condicoes": { "empresa.valor": true },
+        "bloqueio": "a empresa já não é sua",
+        "resultado": {
+          "texto": "Ele não é seu amigo nem dos outros. Na primeira reunião, cortou a sua fala e a do sócio maior com o mesmo gesto.",
+          "efeitos": { "empresa.qualidade": 2, "empresa.dependencia": -6, "eu.influencia": -1, "agendar": [{ "evento": "oito_segundos", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Votar com o que cada um tem hoje",
+        "resumo": "levou a questão a voto sem acordo nenhum",
+        "resultado": {
+          "texto": "Você perdeu por pouco e com ata. Na saída, um sócio pequeno disse que da próxima vez vota com você.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -2, "agendar": [{ "evento": "depois_da_assembleia", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Convencer os sócios a assinar agora",
+        "resumo": "conseguiu as assinaturas que faltavam no acordo de sócios",
+        "resultado": {
+          "texto": "Demorou oito almoços. O último sócio assinou no guardanapo e depois, por insistência da secretária, no papel.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "marcas": ["acordo_assinado"], "agendar": [{ "evento": "oito_segundos", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "comprar_de_quem",
+    "apenasAgendado": true,
+    "condicoes": { "empresa.valor": true },
+    "texto": "A corretora liga de novo. “O bloco de ações que eu achei não é do tamanho que você pediu. Mas dá para juntar o resto no mercado, com um prêmio.” Ela espera na linha, e se ouve um teclado do outro lado.",
+    "resumo": "recebeu a proposta de recomprar o controle da empresa",
+    "escolhas": [
+      {
+        "texto": "Recusar o preço de hoje",
+        "resumo": "recusou o preço para voltar a mandar na empresa",
+        "resultado": {
+          "texto": "A corretora disse que entendia. Na semana seguinte o preço mudou, e ninguém ligou para contar para que lado.",
+          "efeitos": { "inteligencia": 1, "agendar": [{ "evento": "depois_da_assembleia", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Recomprar até passar da metade",
+        "resumo": "recomprou as ações e voltou a ter a maioria da empresa",
+        "condicoes": { "empresa.recompra_cabe": true },
+        "bloqueio": "não há dinheiro para recomprar a maioria",
+        "resultado": {
+          "texto": "Custou {custo}. A secretária trocou de lugar a plaquinha com o seu nome antes mesmo de a reunião começar.",
+          "efeitos": { "recomprar": true, "eu.influencia": 2, "felicidade": 1, "agendar": [{ "evento": "depois_da_assembleia", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Combinar o voto com um sócio pequeno",
+        "resumo": "combinou o voto com um sócio pequeno da empresa",
+        "resultado": {
+          "texto": "Juntos, vocês passam da metade quando concordam. Ele tem 4%, opinião sobre tudo e horário livre.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "oito_segundos", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "oito_segundos",
+    "apenasAgendado": true,
+    "condicoes": { "empresa.valor": true },
+    "trechos": {
+      "maquina": [
+        {
+          "se": {
+            "empresa.setor": "industria"
+          },
+          "texto": "a caldeira"
+        },
+        {
+          "se": {
+            "empresa.setor": "tecnologia"
+          },
+          "texto": "o ventilador da sala dos servidores"
+        },
+        {
+          "se": {
+            "empresa.setor": "agro"
+          },
+          "texto": "a bomba do poço"
+        },
+        {
+          "texto": "o motor da câmara fria"
+        }
+      ]
+    },
+    "texto": "Um áudio de oito segundos da operação {empresa:do|da} {empresa}. Nos últimos cinco, só se ouve {maquina}. O diretor diz que a verba da manutenção é a mesma que os sócios pediram para distribuir.",
+    "resumo": "ouviu num áudio a máquina que pedia manutenção",
+    "escolhas": [
+      {
+        "texto": "Distribuir aos sócios, como pediram",
+        "resumo": "preferiu distribuir o dinheiro a consertar a máquina",
+        "resultado": {
+          "texto": "Os sócios agradeceram por mensagem. O áudio seguinte tinha doze segundos, e em nenhum deles alguém falava.",
+          "efeitos": { "empresa.qualidade": -5, "empresa.tracao": -1, "eu.influencia": 2, "agendar": [{ "evento": "depois_da_assembleia", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Defender a manutenção",
+        "resumo": "defendeu a manutenção contra a vontade dos sócios",
+        "resultado": {
+          "texto": "Pararam três dias. No quarto, o diretor mandou outro áudio de oito segundos, e você precisou aumentar o volume para ouvir a máquina.",
+          "efeitos": { "empresa.qualidade": 4, "eu.influencia": -1, "agendar": [{ "evento": "depois_da_assembleia", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Ir lá ouvir de perto",
+        "resumo": "foi ouvir a máquina de perto antes de votar",
+        "resultado": {
+          "texto": "O mecânico encostou uma chave de fenda na carcaça e a outra ponta no seu ouvido. Era um rolamento só, e custava menos do que a reunião.",
+          "efeitos": { "empresa.qualidade": 2, "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "depois_da_assembleia", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "depois_da_assembleia",
+    "apenasAgendado": true,
+    "condicoes": { "empresa.valor": true },
+    "trechos": {
+      "onde": [
+        {
+          "se": {
+            "empresa.participacao": {
+              "min": 0.505
+            }
+          },
+          "texto": "“Aqui você assina como presidente da mesa.”"
+        },
+        {
+          "se": {
+            "marcas": [
+              "acordo_assinado"
+            ]
+          },
+          "texto": "“Aqui você assina como sóci{o|a}. E aqui, pelo acordo, também.”"
+        },
+        {
+          "texto": "“Aqui você assina como sóci{o|a}. A outra linha é de quem presidiu.”"
+        }
+      ]
+    },
+    "texto": "A assembleia {empresa:do|da} {empresa} acabou, e a secretária traz a ata. {onde} Lá fora já estão empilhando as cadeiras.",
+    "resumo": "assinou a ata da assembleia da empresa",
+    "escolhas": [
+      {
+        "texto": "Pedir para incluir o que ficou de fora",
+        "resumo": "fez a ata registrar o que ninguém queria escrever",
+        "resultado": {
+          "texto": "Entrou uma linha a mais, com a sua discordância. Daqui a dez anos alguém vai achar graça, ou vai agradecer.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Ler tudo antes de assinar",
+        "resumo": "leu a ata inteira antes de assinar",
+        "resultado": {
+          "texto": "Havia um erro na terceira página: trocaram o seu voto pelo do sócio ao lado. Foi sem querer. Provavelmente.",
+          "efeitos": { "inteligencia": 2 }
+        }
+      },
+      {
+        "texto": "Assinar e ir almoçar com a secretária",
+        "resumo": "trocou o fim da assembleia por um almoço com a secretária",
+        "condicoes": { "empresa.valor": true },
+        "bloqueio": "a empresa já não é sua",
+        "resultado": {
+          "texto": "Ela contou trinta anos {empresa:do|da} {empresa} em dois pratos e uma sobremesa. Nada daquilo estava em ata.",
+          "efeitos": { "felicidade": 3, "empresa.dependencia": -2 }
+        }
+      },
+      {
+        "texto": "Exigir o voto de todos, pelo acordo",
+        "resumo": "exigiu na assembleia o voto de todos os sócios",
+        "condicoes": { "empresa.valor": true, "marcas": ["acordo_assinado"] },
+        "bloqueio": "o acordo de sócios não foi assinado",
+        "resultado": {
+          "texto": "A venda que ia passar calada voltou para a gaveta. Levou oito almoços para existir essa frase, e um minuto para usá-la.",
+          "efeitos": { "eu.influencia": 3, "empresa.tracao": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dois_cartazes",
+    "idade": [18, 85],
+    "peso": 3,
+    "texto": "Dois cartazes anunciam a inauguração da mesma oficina-escola no bairro. O mais bonito tem a data errada. O outro traz um número de contrato que ninguém sabe ler. Cada um tem a foto de um inaugurador diferente.",
+    "resumo": "viu dois cartazes inaugurarem o mesmo prédio",
+    "escolhas": [
+      {
+        "texto": "Procurar o contrato pelo número",
+        "resumo": "foi atrás do contrato da oficina-escola",
+        "resultado": {
+          "texto": "No portal, o contrato tinha nome, valor e uma palavra que não estava em cartaz nenhum: “parcial”.",
+          "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "a_diferenca", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Ir ao prédio no dia marcado",
+        "resumo": "foi à oficina-escola no dia da inauguração",
+        "resultado": {
+          "texto": "O portão estava aberto e a tinta, fresca. Você saiu com a mão esquerda azul.",
+          "efeitos": { "felicidade": 1, "agendar": [{ "evento": "a_primeira_turma", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Perguntar aos dois quem vai dar aula",
+        "resumo": "perguntou aos dois inauguradores quem daria as aulas",
+        "resultado": {
+          "texto": "Os dois responderam “ótima pergunta”. Um deles anotou, na mão.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_primeira_turma", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_diferenca",
+    "apenasAgendado": true,
+    "texto": "O empreiteiro da oficina-escola está sentado no chão, encostado à porta. Fez as contas duas vezes. “O repasse veio. Paguei o que dava. Ficou faltando isto aqui.” Ele mostra a tela da calculadora, que já apagou.",
+    "resumo": "ouviu do empreiteiro o que faltava para acabar a obra",
+    "escolhas": [
+      {
+        "texto": "Pedir uma medição nova da obra",
+        "resumo": "pediu que medissem a obra de novo",
+        "resultado": {
+          "texto": "A fiscal contou as tomadas. O contrato pagava quarenta, a parede tinha vinte e seis, e o empreiteiro tinha recebido por vinte e seis.",
+          "efeitos": { "inteligencia": 3, "felicidade": -1, "agendar": [{ "evento": "a_fita_na_porta", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Negociar com quem forneceu o material",
+        "resumo": "negociou o prazo com a loja de material da obra",
+        "resultado": {
+          "texto": "O dono da loja deu noventa dias. Disse que preferia a porta aberta e devendo à porta fechada e devendo.",
+          "efeitos": { "eu.influencia": 2, "agendar": [{ "evento": "a_primeira_turma", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Ajudar a terminar no fim de semana",
+        "resumo": "ajudou a terminar a obra da oficina-escola",
+        "resultado": {
+          "texto": "Vocês assentaram a última fileira de piso no domingo. A sua é a que faz barulho quando se pisa.",
+          "efeitos": { "saude": -1, "felicidade": 3, "agendar": [{ "evento": "a_primeira_turma", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_turma",
+    "apenasAgendado": true,
+    "texto": "As máquinas da oficina-escola chegaram, e as chaves também. O quadro de professores é uma folha em branco presa por dois ímãs. Na porta, onze pessoas perguntam que horas começa.",
+    "resumo": "achou a oficina-escola pronta e sem professor",
+    "escolhas": [
+      {
+        "texto": "Dar a primeira aula você",
+        "resumo": "deu a primeira aula da oficina-escola",
+        "resultado": {
+          "texto": "Você ensinou o que sabia, que acabou em quarenta minutos. Um senhor da segunda fila sabia o resto e foi para a frente.",
+          "efeitos": { "felicidade": 2, "inteligencia": 1, "eu.influencia": 1, "agendar": [{ "evento": "o_livro_de_chamada", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Pedir professores à escola técnica",
+        "resumo": "pediu à escola técnica professores para a oficina",
+        "resultado": {
+          "texto": "A escola técnica topou para agosto. Das onze pessoas, oito deixaram o telefone.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_fita_na_porta", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Avisar que ainda não há aula",
+        "resumo": "avisou o bairro de que a oficina ainda não tinha aula",
+        "resultado": {
+          "texto": "Você escreveu “sem previsão” e pregou na porta. Alguém pôs embaixo, a lápis: “obrigado por dizer”.",
+          "efeitos": { "inteligencia": 1, "eu.influencia": 1, "felicidade": -1, "agendar": [{ "evento": "a_fita_na_porta", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fita_na_porta",
+    "apenasAgendado": true,
+    "texto": "Desta vez a oficina-escola inaugura mesmo. Um vereador segura uma ponta da fita. Uma professora segura as fichas de inscrição e pergunta: “Quantos vão entrar quando vocês cortarem?”",
+    "resumo": "esteve na inauguração de verdade da oficina-escola",
+    "escolhas": [
+      {
+        "texto": "Mostrar o prédio e a lista do que falta",
+        "resumo": "inaugurou a oficina-escola com a lista do que faltava",
+        "resultado": {
+          "texto": "A visita terminou diante da lista. O vereador saiu na foto apontando para o item três, sorrindo.",
+          "efeitos": { "eu.influencia": 1, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Deixar entrar só a turma que cabe",
+        "resumo": "abriu a oficina-escola só para a turma que cabia",
+        "resultado": {
+          "texto": "Entraram quatorze. O vereador ficou do lado de fora com a fita na mão, e um aluno a usou para marcar o corte na madeira.",
+          "efeitos": { "inteligencia": 2, "eu.influencia": -1, "felicidade": 1, "agendar": [{ "evento": "o_livro_de_chamada", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Pedir que a professora corte a fita",
+        "resumo": "deixou a professora cortar a fita da oficina-escola",
+        "resultado": {
+          "texto": "Ela cortou com o alicate da bancada três e chamou o primeiro nome da lista antes das palmas.",
+          "efeitos": { "felicidade": 3, "eu.influencia": -1, "agendar": [{ "evento": "o_livro_de_chamada", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_livro_de_chamada",
+    "apenasAgendado": true,
+    "texto": "Fim do primeiro ano da oficina-escola. O livro de chamada tem nomes escritos, nomes riscados e duas folhas soltas. A prefeitura quer saber quantas vagas a obra criou. Dá para responder de três jeitos.",
+    "resumo": "contou quantas vagas a oficina-escola criou de verdade",
+    "escolhas": [
+      {
+        "texto": "Vagas, inscritos e quem veio, separados",
+        "resumo": "separou as vagas, os inscritos e quem foi à aula",
+        "resultado": {
+          "texto": "Quarenta, trinta e um, dezenove. A prefeitura publicou só o primeiro número. O jornal do bairro publicou os três.",
+          "efeitos": { "inteligencia": 2, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Procurar os nomes riscados antes",
+        "resumo": "foi atrás dos nomes riscados do livro de chamada",
+        "resultado": {
+          "texto": "Dois tinham arranjado emprego por causa da oficina. Estavam riscados como desistentes.",
+          "efeitos": { "felicidade": 2, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Entregar o livro à turma",
+        "resumo": "deixou a turma responder pela oficina-escola",
+        "resultado": {
+          "texto": "Eles votaram um número, e não era nenhum dos três. Era o dos que já tinham consertado alguma coisa em casa.",
+          "efeitos": { "eu.influencia": -1, "felicidade": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "antes_do_sinal",
+    "apenasAgendado": true,
+    "texto": "Bia conseguiu a fita da rádio na noite do apagão. Antes do aviso, há um minuto de silêncio. “Olha aqui. Alguém desligou a gravação. Quem estava ouvindo continuou ouvindo.”",
+    "resumo": "ouviu com Bia um minuto de silêncio na fita da rádio",
+    "escolhas": [
+      {
+        "texto": "Procurar quem estava ouvindo",
+        "resumo": "procurou os ouvintes do minuto que não foi gravado",
+        "resultado": {
+          "texto": "Quatro pessoas lembravam da noite. Duas lembravam do minuto, e não do mesmo minuto.",
+          "efeitos": { "eu.influencia": 1, "inteligencia": 1, "agendar": [{ "evento": "o_caderno_molhado", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Marcar o silêncio e não adivinhar",
+        "resumo": "marcou na fita o silêncio, sem inventar o que faltava",
+        "resultado": {
+          "texto": "No mapa de Bia entrou uma faixa cinza de cinquenta e oito segundos. É a única parte sem legenda.",
+          "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "so_por_hoje", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Deixar quieto o que desligaram",
+        "resumo": "respeitou o minuto que alguém quis apagar",
+        "resultado": {
+          "texto": "Bia rebobinou e guardou. Disse que, se fosse a voz dela, também queria.",
+          "efeitos": { "felicidade": 2, "agendar": [{ "evento": "a_manchete_do_onibus", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_caderno_molhado",
+    "apenasAgendado": true,
+    "texto": "Um morador jura que, naquele minuto da rádio, prometeram um ônibus para o bairro. Uma vizinha mostra o caderno em que anotou na hora: “consultar ônibus”. O resto da página molhou.",
+    "resumo": "ouviu duas versões do minuto que a rádio não gravou",
+    "escolhas": [
+      {
+        "texto": "Guardar as duas versões",
+        "resumo": "guardou as duas versões do minuto que faltava",
+        "resultado": {
+          "texto": "Ficaram lado a lado no arquivo, cada uma com o seu dono. A vizinha pediu para a dela ficar por cima.",
+          "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "so_por_hoje", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Perguntar a quem operava a mesa",
+        "resumo": "perguntou ao operador da rádio por que ele desligou",
+        "resultado": {
+          "texto": "Ele não lembra de promessa nenhuma. Lembra que desligou porque alguém chorou no estúdio.",
+          "efeitos": { "inteligencia": 1, "felicidade": -1, "agendar": [{ "evento": "a_manchete_do_onibus", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Juntar os dois para um café",
+        "resumo": "juntou para um café os dois que discordavam",
+        "resultado": {
+          "texto": "Eles não chegaram a um acordo sobre o ônibus. Descobriram que pegavam o mesmo, há vinte anos, em pontos diferentes.",
+          "efeitos": { "felicidade": 3, "agendar": [{ "evento": "so_por_hoje", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "so_por_hoje",
+    "apenasAgendado": true,
+    "texto": "Um museu quer a fita da rádio para uma exposição. No fundo da caixa, o responsável acha o papel que os moradores assinaram para falar no ar. Na última linha está escrito: “só para a transmissão desta noite”.",
+    "resumo": "achou o limite da autorização na caixa da fita",
+    "escolhas": [
+      {
+        "texto": "Pedir autorização de novo, um por um",
+        "resumo": "pediu de novo autorização a cada voz da fita",
+        "resultado": {
+          "texto": "Sete disseram sim, um disse não e dois não responderam. No museu, quem não respondeu também ficou de fora.",
+          "efeitos": { "eu.influencia": 2, "felicidade": -1, "agendar": [{ "evento": "um_minuto_em_branco", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Mandar só os horários e o mapa",
+        "resumo": "mandou ao museu os horários da noite, sem as vozes",
+        "resultado": {
+          "texto": "O museu pôs o mapa de Bia numa moldura. Uma senhora parou diante da faixa cinza e disse ao neto: “Aí era eu.”",
+          "efeitos": { "felicidade": 2, "inteligencia": 1, "agendar": [{ "evento": "um_minuto_em_branco", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Dizer não ao museu",
+        "resumo": "disse não ao museu e ficou com a fita na rádio",
+        "resultado": {
+          "texto": "O museu lamentou por escrito. A fita voltou para a prateleira, com o papel colado do lado de fora da caixa.",
+          "efeitos": { "inteligencia": 1, "eu.influencia": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_manchete_do_onibus",
+    "apenasAgendado": true,
+    "texto": "A história da fita correu, e o jornal do bairro deu na capa: “Prefeitura prometeu ônibus e apagou a gravação”. Bia tem a fita, o silêncio e nenhuma promessa. O telefone da rádio não para.",
+    "resumo": "viu o silêncio de uma fita virar manchete",
+    "escolhas": [
+      {
+        "texto": "Pedir correção com o que se sabe",
+        "resumo": "pediu ao jornal a correção da manchete",
+        "resultado": {
+          "texto": "A correção saiu na página nove. Metade do bairro ainda espera o ônibus prometido, e a outra metade reclama da página nove.",
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "um_minuto_em_branco", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Fazer o pedido do ônibus agora",
+        "resumo": "transformou a promessa que ninguém provou num pedido de verdade",
+        "resultado": {
+          "texto": "Você escreveu “solicitamos”, com a data de hoje. Trezentas pessoas assinaram uma coisa que, desta vez, existe.",
+          "efeitos": { "eu.influencia": 3, "felicidade": -1, "agendar": [{ "evento": "um_minuto_em_branco", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Não responder a ninguém",
+        "resumo": "deixou a manchete da rádio sem resposta",
+        "resultado": {
+          "texto": "Em um mês a capa embrulhava peixe. Bia guardou um exemplar, dentro da caixa da fita.",
+          "efeitos": { "felicidade": 1, "eu.influencia": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "um_minuto_em_branco",
+    "apenasAgendado": true,
+    "texto": "A rádio do bairro prepara um especial sobre a noite do apagão. Entre a chuva e a primeira condução da manhã continua lá o minuto em branco. O locutor detesta silêncio e pergunta o que põe no lugar.",
+    "resumo": "decidiu o que tocar no minuto que a rádio não gravou",
+    "escolhas": [
+      {
+        "texto": "Dar o horário do próximo ônibus",
+        "resumo": "pôs no minuto vazio o horário do próximo ônibus",
+        "resultado": {
+          "texto": "Foi o trecho mais ouvido do programa. Muita gente saiu correndo.",
+          "efeitos": { "eu.influencia": 1, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Deixar o silêncio no ar",
+        "resumo": "deixou um minuto de silêncio inteiro no rádio",
+        "resultado": {
+          "texto": "Aos quarenta segundos, três pessoas ligaram para avisar que a rádio tinha caído. Bia atendeu: “Não caiu. É assim mesmo.”",
+          "efeitos": { "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Explicar por que falta um pedaço",
+        "resumo": "explicou no rádio o pedaço que faltava",
+        "resultado": {
+          "texto": "“Aqui alguém desligou a gravação.” O locutor leu devagar, e o bairro inteiro tentou lembrar onde estava.",
+          "efeitos": { "inteligencia": 2, "eu.influencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_correia",
+    "idade": [20, 100],
+    "peso": 8,
+    "condicoes": { "pais.fr_esp_orbita": { "min": 1 } },
+    "texto": "O depósito da estação em órbita abre uma caixa de correias de máquina. Uma delas tem dois carimbos de inspeção. O terceiro, que libera o uso lá em cima, ficou na Terra. A técnica de plantão flutua e espera a sua resposta.",
+    "resumo": "recebeu da estação em órbita a pergunta sobre uma correia",
+    "escolhas": [
+      {
+        "texto": "Suspender a tarefa e esperar",
+        "resumo": "parou uma tarefa em órbita por falta de um carimbo",
+        "resultado": {
+          "texto": "A bancada quatro parou, e o resto da estação seguiu. A técnica usou a tarde para ver a chuva por cima.",
+          "efeitos": { "felicidade": 1, "inteligencia": 1, "agendar": [{ "evento": "a_janela_das_onze", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Procurar o papel do terceiro carimbo",
+        "resumo": "procurou na Terra o papel de uma peça em órbita",
+        "resultado": {
+          "texto": "O arquivo mudou de sala e a sala mudou de prédio. O papel estava calçando uma porta.",
+          "efeitos": { "inteligencia": 3, "felicidade": -1, "agendar": [{ "evento": "a_janela_das_onze", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Aceitar a correia que eles fizeram lá",
+        "resumo": "deixou a estação usar a correia feita a bordo",
+        "resultado": {
+          "texto": "Fizeram uma com o que tinham e funcionou. Em troca, a técnica pediu que o desenho fosse para a oficina onde ela aprendeu.",
+          "efeitos": { "eu.influencia": 2, "marcas": ["desenho_da_correia"], "agendar": [{ "evento": "a_janela_das_onze", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_janela_das_onze",
+    "apenasAgendado": true,
+    "texto": "A cápsula que volta da estação tem lugar para uma coisa só: a caixa da correia, que a escola da técnica espera, ou uma amostra que se estraga amanhã. As duas equipes olham para a mesma balança.",
+    "resumo": "escolheu o que voltaria da estação na cápsula",
+    "escolhas": [
+      {
+        "texto": "Mandar a amostra e atrasar a caixa",
+        "resumo": "deu à amostra o lugar da caixa na cápsula",
+        "resultado": {
+          "texto": "A amostra chegou fria, e o laboratório trabalhou a noite toda. Na escola, a prateleira da caixa ganhou um bilhete: “semana que vem”.",
+          "efeitos": { "inteligencia": 3, "agendar": [{ "evento": "a_caixa_na_prateleira", "em": 2 }] }
+        }
+      },
+      {
+        "texto": "Cumprir o que foi prometido à escola",
+        "resumo": "mandou a caixa para a escola, como estava prometido",
+        "resultado": {
+          "texto": "A amostra se perdeu, e com ela seis meses de alguém. Esse alguém mandou um e-mail educado, o que foi pior.",
+          "efeitos": { "felicidade": -2, "eu.influencia": 2, "agendar": [{ "evento": "a_caixa_na_prateleira", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Tirar peso de outro lugar",
+        "resumo": "tirou da cápsula o que ninguém queria deixar",
+        "resultado": {
+          "texto": "Ficaram em órbita um violão, dois travesseiros e a balança. Coube tudo, e o astronauta do violão ainda não fala com você.",
+          "efeitos": { "eu.influencia": 1, "felicidade": 1, "inteligencia": 1, "agendar": [{ "evento": "a_caixa_na_prateleira", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_na_prateleira",
+    "apenasAgendado": true,
+    "trechos": {
+      "chegada": [
+        {
+          "se": {
+            "marcas": [
+              "desenho_da_correia"
+            ]
+          },
+          "texto": "O desenho da correia feita a bordo já está na parede da oficina-escola da técnica."
+        },
+        {
+          "texto": "Na escola da técnica, a prateleira já estava limpa."
+        }
+      ]
+    },
+    "texto": "{chegada} A turma abre a caixa que veio da estação e acha a correia, com dois carimbos gastos. Uma aluna vira a peça contra a luz e pergunta: “E quem fez a primeira?”",
+    "resumo": "viu uma turma abrir a caixa que voltou da órbita",
+    "escolhas": [
+      {
+        "texto": "“Ainda não sabemos”",
+        "resumo": "respondeu a uma aluna que ainda não se sabia",
+        "resultado": {
+          "texto": "A turma achou a resposta ótima. Dividiram-se em grupos para descobrir, e um deles já estava errado de um jeito interessante.",
+          "efeitos": { "inteligencia": 3, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Ler os carimbos, um por um",
+        "resumo": "seguiu os carimbos da correia até onde deu",
+        "resultado": {
+          "texto": "O primeiro levava a uma firma, e a firma, a uma rua. Na rua havia uma oficina e, nela, uma senhora que perguntou se vocês queriam café.",
+          "efeitos": { "felicidade": 3, "eu.influencia": -1 }
+        }
+      },
+      {
+        "texto": "Deixar a turma pôr a correia para rodar",
+        "resumo": "deixou a turma usar a correia que veio do espaço",
+        "resultado": {
+          "texto": "Rodou na máquina da escola, com um chiado. Depois de dar a volta ao mundo dezesseis vezes por dia, ela agora afia lápis.",
+          "efeitos": { "felicidade": 2, "inteligencia": 1, "eu.influencia": 1 }
+        }
+      },
+      {
+        "texto": "Comparar com o desenho feito a bordo",
+        "resumo": "comparou a correia com o desenho feito em órbita",
+        "condicoes": { "marcas": ["desenho_da_correia"] },
+        "bloqueio": "o desenho feito a bordo não veio para a escola",
+        "resultado": {
+          "texto": "Lá em cima tinham feito dois dentes a menos. A turma discutiu se era erro ou ideia, e o debate saiu da sala e foi parar no recreio.",
+          "efeitos": { "inteligencia": 2, "felicidade": 2 }
+        }
+      }
+    ]
+  }
+]
