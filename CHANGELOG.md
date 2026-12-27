@@ -15,6 +15,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **Pergunta aberta no save:** se o conteúdo mudou, ela é refeita ao abrir (`storylets.ts › refazerSeMudou`).
 - **Blocos:** só a filial de verdade ganha o nome novo; empresa daqui com nome parecido fica como estava.
 - **Teste:** `depois-da-entrega.test.ts`, 25 casos; 22 falhavam na versão anterior.
+- **Metas em 10.000 vidas:** nenhuma cena morta e nenhuma conta quebrada; 14 metas no vermelho, como antes. As assinaturas (894) e os segredos voltaram ao verde. Foram ao vermelho a duração das crises (p99 de 9 anos, meta 8) e a bolsa que anda com o mercado (0,10, meta 0,2; a medida oscila de versão para versão, I-254). A descida do mais rico ao mais pobre foi de 2,9% a 2,6% (meta 3,0%), e o maior save, de 1.241 a 1.356 KB (a mediana, de 572 a 579 KB).
 
 ## Países de verdade · 27/12/2026
 
