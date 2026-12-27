@@ -550,6 +550,974 @@
     ]
   },
   {
+    "id": "testar_onde_se_mora",
+    "tipo": "jogada",
+    "rotulo": "Testar um jeito de morar",
+    "idade": [
+      22,
+      95
+    ],
+    "condicoes": {
+      "patrimonio": {
+        "min": 50000000
+      },
+      "semMarcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "intervalo": 4,
+    "texto": "A engenheira de {cidade} voltou com o mapa de outro bairro e três alfinetes: a casa, a água e a rua. “Um de cada vez. E me deixe medir antes do discurso.”",
+    "resumo": "testou num bairro um jeito melhor de morar",
+    "escolhas": [
+      {
+        "texto": "Casa com escritura para quem paga aluguel",
+        "resumo": "pagou casas com escritura para um bairro inteiro",
+        "resultado": {
+          "texto": "Duzentas famílias, duzentas chaves e um cartório que abriu no sábado. A engenheira volta em dois anos.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_das_casas",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Água limpa na ladeira, até a última casa",
+        "resumo": "levou água limpa ao alto da ladeira",
+        "resultado": {
+          "texto": "A bomba nova empurra a água até lá em cima. No primeiro banho, dona Ivone deixou a torneira aberta só para ouvir.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_da_agua",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Duas mil árvores nas calçadas",
+        "resumo": "plantou duas mil árvores num bairro sem sombra",
+        "resultado": {
+          "texto": "Cada muda tem um nome de criança na estaca. O calor não leu as estacas ainda.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "inteligencia": 1,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_das_arvores",
+                "em": 2
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_das_casas",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Quem ficou na casa nova falta menos ao trabalho, e as crianças faltam menos à escola. Mas uma em cada três famílias vendeu a chave: um comprador de fora pagava à vista, em dia de conta atrasada.",
+    "resumo": "viu as casas mudarem vidas e um terço delas ser vendido",
+    "escolhas": [
+      {
+        "texto": "Construir dez mil casas, já",
+        "resumo": "construiu dez mil casas sem resolver a venda das chaves",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "Dez mil de uma vez, e o comprador não teve bolso para todas. O bairro novo tem gente na janela.",
+          "resumo": "construiu dez mil casas, e as famílias ficaram",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 10,
+            "lugar.custo_vida": -0.02,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Dez mil chaves, e seis mil no mesmo escritório. Quem vendeu paga aluguel ao comprador, na própria casa.",
+          "resumo": "construiu casas que acabaram na mão de um comprador só",
+          "efeitos": {
+            "felicidade": -6,
+            "eu.popularidade": -7,
+            "lugar.custo_vida": 0.02,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Criar um fundo para o mês apertado, e medir de novo",
+        "resumo": "criou um fundo para ninguém vender a casa no aperto",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3000000
+          }
+        },
+        "bloqueio": "precisa de R$ 3 milhões na conta",
+        "resultado": {
+          "texto": "A família em aperto pega emprestado do fundo e fica com a chave. O comprador de fora mandou um cartão de visita, e só.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "agendar": [
+              {
+                "evento": "as_casas_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Parar e contar o que deu errado",
+        "resumo": "parou as casas e publicou por que tanta gente vendeu",
+        "resultado": {
+          "texto": "O relatório começa com a frase de uma moradora: “eu não vendi a casa, vendi o mês”.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 3,
+            "eu.popularidade": -1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_casas_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Dois anos depois, só quatro casas mudaram de dono, e três foram para os filhos. O fundo emprestou para noventa famílias e recebeu de oitenta e seis.",
+    "resumo": "viu as famílias ficarem nas casas que receberam",
+    "escolhas": [
+      {
+        "texto": "Agora sim, dez mil casas",
+        "resumo": "levou à cidade as casas com escritura e o fundo do aperto",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "Dez mil janelas acesas. O cartório passou a abrir todo sábado.",
+          "resumo": "levou à cidade as casas que testou num bairro",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.popularidade": 14,
+            "lugar.custo_vida": -0.03,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Seis mil ficaram prontas. As outras esperam um carimbo que mora em outra cidade.",
+          "resumo": "construiu seis das dez mil casas",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entregar o fundo aos moradores",
+        "resumo": "entregou aos moradores o fundo do aperto",
+        "resultado": {
+          "texto": "A tesoureira é a moça que ia vender a casa. Ninguém atrasa com ela.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 5,
+            "inteligencia": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_da_agua",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "No alto da ladeira, a diarreia das crianças caiu a quase nada. Embaixo, a torneira virou um fio: a bomba leva para cima a pressão que era de quem mora no pé do morro.",
+    "resumo": "viu a água chegar ao alto e faltar embaixo",
+    "escolhas": [
+      {
+        "texto": "Pôr bombas em todas as ladeiras",
+        "resumo": "pôs bombas em todas as ladeiras sem cuidar da parte baixa",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "O reservatório da cidade aguentou, por pouco. No alto e embaixo, a mesma água.",
+          "resumo": "levou água às ladeiras da cidade, e ela não faltou",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 9,
+            "pais.saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "A cidade aprendeu a encher balde embaixo para ter água em cima. Os dois lados da ladeira pararam de se falar.",
+          "resumo": "levou água para o alto tirando de quem morava embaixo",
+          "efeitos": {
+            "felicidade": -6,
+            "eu.popularidade": -7,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Fazer um reservatório para os dois lados, e medir de novo",
+        "resumo": "construiu um reservatório para o alto e a parte baixa",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3000000
+          }
+        },
+        "bloqueio": "precisa de R$ 3 milhões na conta",
+        "resultado": {
+          "texto": "A obra fechou a rua por meses. Os de cima levaram café; os de baixo, reclamação e pá.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 1,
+            "eu.popularidade": 1,
+            "agendar": [
+              {
+                "evento": "a_agua_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Desligar a bomba e contar o motivo",
+        "resumo": "desligou a bomba da ladeira e explicou o motivo",
+        "resultado": {
+          "texto": "Embaixo, agradeceram. No alto, dona Ivone voltou a guardar água em garrafa e parou de atender à porta.",
+          "efeitos": {
+            "felicidade": -4,
+            "inteligencia": 3,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_agua_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Com o reservatório cheio, a água chega igual às duas pontas da ladeira. Dona Ivone abriu uma lavanderia no alto, e a melhor cliente mora embaixo.",
+    "resumo": "viu a água chegar igual às duas pontas da ladeira",
+    "escolhas": [
+      {
+        "texto": "Agora sim, a cidade inteira",
+        "resumo": "levou à cidade os reservatórios das ladeiras",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "Quarenta reservatórios. O posto de saúde pediu menos soro e mais cadeira, porque agora dá tempo de conversar.",
+          "resumo": "levou à cidade a água que testou numa ladeira",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.popularidade": 12,
+            "pais.saude": 2,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Metade ficou pronta. A outra metade achou uma rocha, um rio enterrado e um dono de terreno.",
+          "resumo": "levou água a meia cidade",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "pais.saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entregar à companhia de água da cidade",
+        "resumo": "entregou à companhia de água o reservatório que testou",
+        "resultado": {
+          "texto": "A companhia pôs um uniforme no homem que cuidava da bomba. Ele já sabia o serviço.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 5,
+            "pais.saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_das_arvores",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "A calçada está quatro graus mais fresca, e os velhos voltaram a sentar na porta. Só que os canteiros tomaram a rua da feira: das sessenta barracas, sobraram trinta e uma.",
+    "resumo": "viu a sombra chegar e a feira encolher",
+    "escolhas": [
+      {
+        "texto": "Plantar na cidade toda",
+        "resumo": "plantou na cidade toda sem achar lugar para as feiras",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "As feiras acharam as praças, e as praças gostaram. A sombra ficou com todos.",
+          "resumo": "cobriu a cidade de sombra, e as feiras se mudaram",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 8,
+            "saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "A cidade ficou linda e com fome de pastel. Os feirantes plantaram uma muda na porta da prefeitura, de protesto.",
+          "resumo": "plantou sombra onde a cidade fazia feira",
+          "efeitos": {
+            "felicidade": -4,
+            "eu.popularidade": -6,
+            "lugar.desemprego": 0.005,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Mudar os canteiros com os feirantes, e medir de novo",
+        "resumo": "redesenhou os canteiros junto com os feirantes",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3000000
+          }
+        },
+        "bloqueio": "precisa de R$ 3 milhões na conta",
+        "resultado": {
+          "texto": "O peixeiro escolheu a primeira árvore: a que dá sombra ao peixe às dez da manhã. Tinha razão.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 2,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "as_arvores_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Arrancar os canteiros da feira",
+        "resumo": "arrancou os canteiros para devolver a rua à feira",
+        "resultado": {
+          "texto": "As sessenta barracas voltaram, no sol. Um feirante levou a muda para casa e não contou a ninguém.",
+          "efeitos": {
+            "felicidade": -3,
+            "eu.popularidade": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_arvores_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "A feira tem sessenta e quatro barracas, e a fila agora anda pela sombra. Um termômetro na banca do coco marca cinco graus a menos que o da avenida.",
+    "resumo": "viu a feira crescer debaixo das árvores",
+    "escolhas": [
+      {
+        "texto": "Agora sim, todos os bairros quentes",
+        "resumo": "levou aos bairros quentes as árvores desenhadas com a feira",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "Cem mil árvores e nenhuma barraca a menos. O próximo verão chegou e achou a cidade ocupada.",
+          "resumo": "levou à cidade a sombra que testou num bairro",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.popularidade": 12,
+            "saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "As mudas pegaram em metade dos bairros. Na outra, a fiação ganhou a discussão.",
+          "resumo": "levou sombra a metade dos bairros quentes",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Deixar as árvores com os feirantes",
+        "resumo": "deixou as árvores aos cuidados dos feirantes",
+        "resultado": {
+          "texto": "Cada barraca rega a sua. A do peixeiro é a maior, e ele jura que não é o peixe.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 5,
+            "saude": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "testar_o_que_se_perde",
+    "tipo": "jogada",
+    "rotulo": "Guardar o que se perde",
+    "idade": [
+      22,
+      95
+    ],
+    "condicoes": {
+      "patrimonio": {
+        "min": 50000000
+      },
+      "semMarcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "intervalo": 4,
+    "texto": "Duas pessoas esperam na sua sala. Uma professora traz a gravação de uma língua que só quarenta velhos falam. Um bombeiro traz a foto de uma encosta. “Isto também some de um dia para o outro”, dizem quase juntos.",
+    "resumo": "testou num lugar pequeno um jeito de não perder tudo",
+    "escolhas": [
+      {
+        "texto": "Uma escola na língua dos avós",
+        "resumo": "pagou uma escola na língua dos avós",
+        "resultado": {
+          "texto": "A professora gravou os quarenta velhos, um por um. O mais novo tem 71 anos e corrige os outros.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "inteligencia": 1,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_da_lingua",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Sirene, rota e ensaio na encosta",
+        "resumo": "pagou sirene, rota de fuga e ensaio numa encosta",
+        "resultado": {
+          "texto": "A sirene foi testada às dez de um sábado. Desceram todos, dois cachorros e uma panela de feijão.",
+          "efeitos": {
+            "dinheiro": -1500000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "marcas": [
+              "piloto_em_curso"
+            ],
+            "agendar": [
+              {
+                "evento": "a_medida_da_sirene",
+                "em": 2
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_da_lingua",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "As crianças já contam piada na língua dos avós. O problema está no livro: os linguistas escolheram um jeito só de escrever, e nove jovens da outra margem do rio não reconhecem nele a fala da própria casa.",
+    "resumo": "viu uma língua voltar e nove jovens ficarem de fora dela",
+    "escolhas": [
+      {
+        "texto": "Imprimir o livro para todas as escolas da região",
+        "resumo": "imprimiu o livro da língua com a escrita de uma margem só",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "As duas margens brigaram com o livro e, para brigar, escreveram. Nunca se escreveu tanto naquela língua.",
+          "resumo": "imprimiu o livro da língua, e as duas margens passaram a escrever",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 6,
+            "pais.educacao": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "O livro é bonito e fala por metade. Na outra margem, os avós pararam de ensinar: “a escola disse que é errado”.",
+          "resumo": "imprimiu um livro que calou metade dos falantes",
+          "efeitos": {
+            "felicidade": -6,
+            "eu.popularidade": -4,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Chamar os nove para refazer o livro, e medir de novo",
+        "resumo": "chamou os nove jovens para refazer o livro da língua",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3000000
+          }
+        },
+        "bloqueio": "precisa de R$ 3 milhões na conta",
+        "resultado": {
+          "texto": "A reunião durou três dias. Cada palavra com dois jeitos ganhou duas linhas e uma história.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 2,
+            "inteligencia": 2,
+            "agendar": [
+              {
+                "evento": "a_lingua_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Guardar as gravações e fechar a escola",
+        "resumo": "fechou a escola da língua e guardou as gravações",
+        "resultado": {
+          "texto": "Quarenta vozes numa sala refrigerada. Dá para ouvir com hora marcada, e ninguém responde.",
+          "efeitos": {
+            "felicidade": -4,
+            "inteligencia": 3,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_lingua_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "O livro novo tem duas colunas, uma por margem. Uma menina de oito anos lê as duas em voz alta e muda a voz, como quem faz os dois avós.",
+    "resumo": "viu o livro da língua servir às duas margens",
+    "escolhas": [
+      {
+        "texto": "Agora sim, uma escola para cada língua",
+        "resumo": "abriu escolas para outras línguas em risco",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "Doze línguas, doze escolas e nenhuma igual à outra. O corretor do celular desistiu, com respeito.",
+          "resumo": "levou a outras línguas o que aprendeu com uma",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.popularidade": 8,
+            "pais.educacao": 2,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Sete escolas abriram. Em cinco lugares, você chegou depois do último falante.",
+          "resumo": "abriu sete escolas de línguas em risco",
+          "efeitos": {
+            "felicidade": 1,
+            "eu.popularidade": 3,
+            "pais.educacao": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Deixar tudo com a comunidade",
+        "resumo": "deixou a escola da língua com a comunidade",
+        "resultado": {
+          "texto": "Trocaram a placa, o horário e metade do que você sugeriu. A escola está cheia.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 3,
+            "inteligencia": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_medida_da_sirene",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Na chuva de março, a encosta desceu e não levou ninguém. Depois disso, a sirene tocou três vezes à toa. Na última, metade das pessoas virou para o outro lado e dormiu.",
+    "resumo": "viu a sirene salvar todos uma vez e cansar metade depois",
+    "escolhas": [
+      {
+        "texto": "Pôr sirenes em todas as encostas",
+        "resumo": "pôs sirenes em todas as encostas da cidade",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "A chuva seguinte foi forte e curta, e ninguém tinha tido tempo de se cansar da sirene.",
+          "resumo": "pôs sirenes nas encostas da cidade, e elas foram ouvidas",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 10,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "São duzentas sirenes e ninguém mais desce. Na noite que valia, os vizinhos foram de porta em porta, no grito.",
+          "resumo": "encheu a cidade de sirenes que ninguém mais ouvia",
+          "efeitos": {
+            "felicidade": -6,
+            "eu.popularidade": -7,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Medir a terra e só tocar quando ela anda, e medir de novo",
+        "resumo": "pôs sensores na encosta para a sirene não tocar à toa",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3000000
+          }
+        },
+        "bloqueio": "precisa de R$ 3 milhões na conta",
+        "resultado": {
+          "texto": "Agora há um sensor em cada degrau. O bombeiro prega na associação o aviso de cada alarme: por que tocou e por que não.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "felicidade": 2,
+            "eu.popularidade": 2,
+            "agendar": [
+              {
+                "evento": "a_sirene_de_novo",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Construir casas fora da encosta",
+        "resumo": "tirou as famílias da encosta em vez de tocar a sirene",
+        "condicoes": {
+          "dinheiro": {
+            "min": 6000000
+          }
+        },
+        "bloqueio": "precisa de R$ 6 milhões na conta",
+        "resultado": {
+          "texto": "Quem saiu dorme na chuva sem acordar. Quem ficou diz que lá de cima se vê o mar.",
+          "efeitos": {
+            "dinheiro": -6000000,
+            "felicidade": 3,
+            "eu.popularidade": -2,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Desligar a sirene e contar o motivo",
+        "resumo": "desligou a sirene da encosta e explicou o motivo",
+        "resultado": {
+          "texto": "O bombeiro guardou o megafone no carro. Na chuva seguinte, foi ele quem não dormiu.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 3,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_sirene_de_novo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "piloto_em_curso"
+      ]
+    },
+    "texto": "Em dois anos, a sirene tocou duas vezes e, nas duas, a terra andou. Desceram todos. Na segunda, o feijão já estava numa panela com tampa.",
+    "resumo": "viu a encosta inteira confiar na sirene",
+    "escolhas": [
+      {
+        "texto": "Agora sim, todas as encostas",
+        "resumo": "levou a todas as encostas a sirene que não toca à toa",
+        "condicoes": {
+          "dinheiro": {
+            "min": 15000000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -15000000
+        },
+        "teste": {
+          "chance": 0.85
+        },
+        "sucesso": {
+          "texto": "A pior chuva em trinta anos passou no jornal como chuva. Foi o melhor silêncio da sua vida.",
+          "resumo": "levou às encostas a sirene que testou num bairro",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.popularidade": 14,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Os sensores chegaram a meia cidade. Na outra metade, o bombeiro ainda sobe com uma régua.",
+          "resumo": "levou a sirene a metade das encostas",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 4,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entregar à defesa civil",
+        "resumo": "entregou à defesa civil a sirene que testou",
+        "resultado": {
+          "texto": "O bombeiro foi junto, com a régua. Ele não confia em nada que não caiba na mão.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 6,
+            "inteligencia": 1,
+            "removerMarcas": [
+              "piloto_em_curso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "casamento_de_fortuna",
     "tipo": "npc",
     "ator": [

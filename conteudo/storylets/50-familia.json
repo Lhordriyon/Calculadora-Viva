@@ -261,6 +261,7 @@
   },
   {
     "id": "pressao_carreira",
+    "peso": 4, "tensao": 2,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [15, 19],

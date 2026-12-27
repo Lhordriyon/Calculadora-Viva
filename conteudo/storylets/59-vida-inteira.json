@@ -1,0 +1,1025 @@
+[
+  {
+    "id": "o_degrau_do_onibus",
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "idade": [
+      20,
+      85
+    ],
+    "peso": 4,
+    "tensao": 1,
+    "condicoes": {
+      "ator.idade": {
+        "min": 74
+      },
+      "semMarcas": [
+        "ator.rompido",
+        "ator.ausente"
+      ]
+    },
+    "texto": "{ator.quem} parou de ir à praça: o joelho não sobe mais o degrau do ônibus. Você ofereceu a entrega da padaria. “Se eu quisesse ficar em casa, tinha mandado trazer o pão faz tempo.”",
+    "resumo": "soube por que {ator} parou de ir à praça",
+    "escolhas": [
+      {
+        "texto": "Pedir à prefeitura ônibus de piso baixo",
+        "resumo": "pediu à prefeitura um ônibus sem degrau",
+        "resultado": {
+          "texto": "O protocolo tem dezessete números. {ator} colou o papel na geladeira e assinou embaixo, por conta própria.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "inteligencia": 1,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "o_ponto_com_rampa",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Insistir para {ator} ficar em casa",
+        "resumo": "insistiu para {ator} ficar em casa",
+        "resultado": {
+          "texto": "A casa ficou segura e muito quieta. O pão chega às sete, quente, e {ator} come sem sentar.",
+          "efeitos": {
+            "ator.magoa": 9,
+            "ator.vinculo": -4,
+            "ator.saude": 1,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "a_janela_da_sala",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ir junto à praça, toda quinta",
+        "resumo": "passou a levar {ator} à praça toda quinta",
+        "resultado": {
+          "texto": "{ator} apoia no seu braço para subir e solta assim que senta. Você já sabe o nome de seis aposentados e de um pombo.",
+          "efeitos": {
+            "ator.vinculo": 9,
+            "ator.sem_contato": {
+              "definir": 0
+            },
+            "felicidade": -1,
+            "marcas": [
+              "foi_junto_a_praca"
+            ],
+            "agendar": [
+              {
+                "evento": "o_banco_da_praca",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pagar um carro de porta larga: R$ 2,4 mil",
+        "resumo": "quis pagar um carro para {ator} ir à praça",
+        "condicoes": {
+          "dinheiro": {
+            "min": 2400
+          }
+        },
+        "bloqueio": "faltam R$ 2,4 mil na conta",
+        "teste": {
+          "decide": "aceitar"
+        },
+        "sucesso": {
+          "texto": "{ator} topou, {porque}. Escolheu o horário, o caminho e a estação do rádio.",
+          "resumo": "pagou um carro para {ator} voltar à praça",
+          "efeitos": {
+            "dinheiro": -2400,
+            "ator.vinculo": 5,
+            "ator.saude": 2,
+            "agendar": [
+              {
+                "evento": "o_banco_da_praca",
+                "em": 2
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} recusou, {porque}. “Obrigad{ator:o|a}. Quando eu quiser carro, eu chamo.”",
+          "resumo": "ouviu um não de {ator}, que não quis o carro",
+          "efeitos": {
+            "ator.confianca": -3,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_banco_da_praca",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "texto": "Quinta-feira, praça. {ator} apresenta você a todo mundo como “quem me trouxe de volta”. No banco cabem quatro, e hoje são três: dona Célia não vem faz duas semanas, e ninguém tem o telefone dela.",
+    "resumo": "sentou com {ator} no banco da praça",
+    "escolhas": [
+      {
+        "texto": "Bater na porta de dona Célia com {ator}",
+        "resumo": "foi com {ator} procurar dona Célia, que sumiu da praça",
+        "resultado": {
+          "texto": "Ela abriu de chinelo. O elevador do prédio quebrou, e são quatro andares. Na outra quinta, o banco inteiro subiu com o café.",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "felicidade": 2,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Deixar que a turma da praça resolva",
+        "resumo": "deixou a turma da praça procurar dona Célia",
+        "resultado": {
+          "texto": "{ator} organizou tudo: um liga, outro vai, outro reclama com o síndico. Fazia anos que ninguém pedia a {ator:ele|ela} para resolver alguma coisa.",
+          "efeitos": {
+            "ator.confianca": 6,
+            "ator.saude": 2,
+            "felicidade": 1,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_janela_da_sala",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "texto": "{ator} sabe de cor o horário de cada ônibus que passa na janela da sala. Não pediu mais para sair e não reclamou nenhuma vez. É isso que preocupa.",
+    "resumo": "percebeu {ator} quiet{ator:o|a} demais na janela da sala",
+    "escolhas": [
+      {
+        "texto": "Chamar os amigos da praça para um café",
+        "resumo": "levou os amigos da praça ao café na casa de {ator}",
+        "resultado": {
+          "texto": "Vieram cinco, com bolo. Discutiram o mesmo jogo de 1982 até escurecer, e {ator} acompanhou cada um ao portão.",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "ator.magoa": -5,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir desculpas por ter decidido no lugar de {ator}",
+        "resumo": "pediu desculpas a {ator} por decidir no lugar {ator:dele|dela}",
+        "teste": {
+          "decide": "perdao"
+        },
+        "sucesso": {
+          "texto": "{ator} perdoou, {porque}. Na mesma tarde, estava de sapato, esperando no portão.",
+          "resumo": "pediu desculpas a {ator}, e os dois voltaram à praça",
+          "efeitos": {
+            "ator.magoa": -14,
+            "ator.vinculo": 8,
+            "felicidade": 2
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} não aceitou, {porque}. Aumentou o volume da televisão, que estava desligada.",
+          "resumo": "pediu desculpas a {ator} e não ouviu resposta",
+          "efeitos": {
+            "ator.magoa": 3,
+            "ator.vinculo": -2,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ponto_com_rampa",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "texto": "O ponto ganhou uma rampa, e um ônibus de piso baixo passa duas vezes por dia. {ator} agora sai sem avisar ninguém. Ontem voltou às oito da noite, com um pastel e nenhuma explicação.",
+    "resumo": "viu {ator} pegar o ônibus sem pedir ajuda a ninguém",
+    "escolhas": [
+      {
+        "texto": "Pedir uma mensagem na saída e na volta",
+        "resumo": "combinou com {ator} uma mensagem na saída e outra na volta",
+        "resultado": {
+          "texto": "A primeira mensagem foi “saí”. A segunda, três horas depois: “não me espere para jantar”.",
+          "efeitos": {
+            "ator.confianca": 3,
+            "ator.vinculo": 2,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Só perguntar como foi",
+        "resumo": "perguntou a {ator} como tinha sido o passeio",
+        "resultado": {
+          "texto": "Foi ótimo, e durou quarenta minutos de história. O pastel era de queijo.",
+          "efeitos": {
+            "ator.vinculo": 6,
+            "ator.saude": 1,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_pasta_dos_filhos",
+    "ator": [
+      "filho"
+    ],
+    "idade": [
+      74,
+      100
+    ],
+    "peso": 4,
+    "tensao": 1,
+    "condicoes": {
+      "ator.idade": {
+        "min": 25
+      },
+      "semMarcas": [
+        "ator.rompido"
+      ]
+    },
+    "texto": "{ator} chegou com uma pasta: cama no térreo, alguém para dormir na casa, o pão entregue às sete. Está tudo combinado, com telefone e preço. Só faltou perguntar a você.",
+    "resumo": "recebeu de {ator} a velhice já decidida, numa pasta",
+    "escolhas": [
+      {
+        "texto": "Assinar tudo, para {ator} dormir tranquil{ator:o|a}",
+        "resumo": "aceitou de {ator} tudo o que havia na pasta",
+        "resultado": {
+          "texto": "{ator} respirou aliviad{ator:o|a}. A cama é boa. A janela dá para um muro.",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "saude": 2,
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Ficar com a cama e buscar o próprio pão",
+        "resumo": "aceitou a cama de {ator} e continuou buscando o próprio pão",
+        "resultado": {
+          "texto": "A padaria fica a duzentos metros, e você leva vinte minutos. Dezenove são conversa.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": 2,
+            "ator.vinculo": -1
+          }
+        }
+      },
+      {
+        "texto": "Contar a {ator} sobre as quintas na praça",
+        "resumo": "contou a {ator} por que ia à praça toda quinta",
+        "condicoes": {
+          "marcas": [
+            "foi_junto_a_praca"
+          ]
+        },
+        "bloqueio": "só quem já acompanhou alguém até a praça",
+        "resultado": {
+          "texto": "Você contou do degrau, do braço e do banco para quatro. {ator} fechou a pasta e perguntou o que você queria.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.confianca": 6,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Mandar {ator} cuidar da própria vida",
+        "resumo": "mandou {ator} cuidar da própria vida",
+        "resultado": {
+          "texto": "{ator} esqueceu a pasta na mesa. Ou deixou.",
+          "efeitos": {
+            "ator.magoa": 10,
+            "felicidade": 2,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sapato_que_molha",
+    "idade": [
+      7,
+      9
+    ],
+    "peso": 3,
+    "texto": "Choveu, e o seu sapato da escola bebeu a rua inteira. O do colega, igualzinho, chegou seco. Na gaveta da cozinha há uma faca sem ponta e muita curiosidade.",
+    "resumo": "descobriu que o sapato da escola molhava por dentro",
+    "escolhas": [
+      {
+        "texto": "Pôr uma sacola por cima da meia",
+        "resumo": "foi à escola com uma sacola dentro do sapato",
+        "resultado": {
+          "texto": "Funcionou. Cada passo fazia barulho de feira, e a turma inteira ouviu você chegar.",
+          "efeitos": {
+            "felicidade": -1,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Desmontar o sapato para ver por dentro",
+        "resumo": "desmontou o próprio sapato para saber por que molhava",
+        "resultado": {
+          "texto": "Eram onze peças e um furo do tamanho de um grão de arroz. Montar de volta foi outra história: sobraram três.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "onze_passos_secos",
+                "em": [
+                  5,
+                  6
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Trocar de sapato com o colega por um dia",
+        "resumo": "trocou de sapato com um colega num dia de chuva",
+        "resultado": {
+          "texto": "O dele era um número menor. Você voltou com o pé seco, uma bolha e um amigo que agora entendia o problema.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "onze_passos_secos",
+    "apenasAgendado": true,
+    "texto": "Feira da escola. A sola que você inventou depois daquele sapato aberto segura a água por onze passos. Da sua mesa até a dos jurados são trinta.",
+    "resumo": "levou à feira da escola uma sola que ainda não funcionava",
+    "escolhas": [
+      {
+        "texto": "Mostrar os onze e dizer que faltam dezenove",
+        "resumo": "mostrou aos jurados o que a sola fazia e o que faltava",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 48
+        },
+        "sucesso": {
+          "texto": "Uma jurada anotou “faltam 19” e desenhou uma estrela do lado. Você ganhou o segundo lugar e uma lista de perguntas.",
+          "resumo": "ficou em segundo na feira com uma sola que não funcionava",
+          "efeitos": {
+            "inteligencia": 4,
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "a_caixa_do_sapato",
+                "em": [
+                  22,
+                  28
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "“Volte quando estiver pronto”, disse o jurado, com o sapato molhado na mão. Você escreveu “faltam 19” na tampa da caixa.",
+          "resumo": "ouviu na feira que voltasse com a sola pronta",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": -3,
+            "agendar": [
+              {
+                "evento": "a_caixa_do_sapato",
+                "em": [
+                  22,
+                  28
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Empurrar a mesa até a distância certa",
+        "resumo": "empurrou a mesa para a sola aguentar o caminho",
+        "resultado": {
+          "texto": "Onze passos exatos, aplausos, medalha. À noite, você tirou a medalha do pescoço e contou os dezenove que faltavam.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": -1,
+            "agendar": [
+              {
+                "evento": "a_caixa_do_sapato",
+                "em": [
+                  22,
+                  28
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_do_sapato",
+    "apenasAgendado": true,
+    "texto": "No fundo de um armário apareceu a caixa: um sapato aberto, três peças que sobraram e uma conta na tampa, com a sua letra de criança: “faltam 19”.",
+    "resumo": "achou a caixa do sapato que desmontou na infância",
+    "escolhas": [
+      {
+        "texto": "Terminar os dezenove passos",
+        "resumo": "terminou a sola que tinha começado na escola",
+        "resultado": {
+          "texto": "Levou quatro fins de semana. Trinta passos, meia seca. Você atravessou a sala de novo, só para ter certeza.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Dar a caixa a uma criança da rua",
+        "resumo": "deu a caixa do sapato a uma criança da rua",
+        "resultado": {
+          "texto": "A menina olhou o furo, olhou você e pediu uma faca sem ponta. A mãe dela ainda não decidiu se agradece.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Fechar a tampa e guardar de volta",
+        "resumo": "guardou de volta a caixa do sapato, sem terminar",
+        "resultado": {
+          "texto": "Nem tudo que começou precisa acabar. A caixa voltou para o armário, agora na prateleira da frente.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carteira_do_fundo",
+    "idade": [
+      22,
+      62
+    ],
+    "peso": 4,
+    "condicoes": {
+      "algumaMarca": [
+        "largou_faculdade",
+        "trabalhou_cedo"
+      ],
+      "semMarcas": [
+        "cursando",
+        "formado"
+      ]
+    },
+    "texto": "A escola da avenida abriu uma turma à noite para quem parou. Sobrou a carteira do fundo, ao lado de um pedreiro que lê a apostila com o dedo e não pula linha.",
+    "resumo": "achou uma carteira vaga na turma da noite",
+    "escolhas": [
+      {
+        "texto": "Deixar para o ano que vem",
+        "resumo": "deixou a turma da noite para o ano que vem",
+        "resultado": {
+          "texto": "Você guardou o papel da matrícula na gaveta das coisas do ano que vem. Está cheia.",
+          "efeitos": {
+            "felicidade": -1,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Ir todas as noites, até com sono",
+        "resumo": "voltou a estudar à noite, depois do trabalho",
+        "resultado": {
+          "texto": "Na terceira semana, você dormiu sobre a tabela periódica. Seu Edmilson, da carteira do lado, copiou a matéria para os dois.",
+          "efeitos": {
+            "inteligencia": 3,
+            "saude": -2,
+            "felicidade": -1,
+            "qualidades": {
+              "estudo": 1
+            },
+            "agendar": [
+              {
+                "evento": "o_trabalho_em_dupla",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ir quando der",
+        "resumo": "passou a ir à turma da noite quando dava",
+        "resultado": {
+          "texto": "Deu para ir às terças. Às terças, você sabe tudo de história do Brasil até 1822.",
+          "efeitos": {
+            "inteligencia": 1,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_trabalho_em_dupla",
+    "apenasAgendado": true,
+    "texto": "O trabalho em dupla é para amanhã. A sua dupla é seu Edmilson, que saiu de uma laje às sete e adormeceu em pé na fila da cantina, com a cartolina debaixo do braço.",
+    "resumo": "ficou com seu Edmilson para o trabalho em dupla da turma da noite",
+    "escolhas": [
+      {
+        "texto": "Fazer sozinh{o|a} e pôr os dois nomes",
+        "resumo": "fez sozinh{o|a} o trabalho e pôs os dois nomes",
+        "resultado": {
+          "texto": "Nota nove. Seu Edmilson riscou o nome dele da capa e pediu outra data à professora.",
+          "efeitos": {
+            "inteligencia": 2,
+            "saude": -1,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "a_prova_da_noite",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Fazer com ele, no ônibus, até o ponto final",
+        "resumo": "fez o trabalho em dupla dentro do ônibus, até o ponto final",
+        "resultado": {
+          "texto": "Ele desenhou a viga, você escreveu o porquê. O motorista leu no espelho e corrigiu uma vírgula.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 2,
+            "saude": -2,
+            "agendar": [
+              {
+                "evento": "a_prova_da_noite",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entregar em branco e contar o motivo",
+        "resumo": "entregou a cartolina em branco e explicou o motivo",
+        "resultado": {
+          "texto": "A professora leu a cartolina vazia por um bom tempo. Na semana seguinte, os trabalhos passaram a ser feitos na aula.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 1,
+            "inteligencia": -1,
+            "agendar": [
+              {
+                "evento": "a_prova_da_noite",
+                "em": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_prova_da_noite",
+    "apenasAgendado": true,
+    "texto": "É a última prova da turma da noite. Começaram trinta e quatro, e restam doze. Seu Edmilson trouxe duas canetas, porque a sua sempre falha.",
+    "resumo": "chegou à última prova da turma da noite",
+    "escolhas": [
+      {
+        "texto": "Virar a noite estudando",
+        "resumo": "virou a noite para a última prova da turma",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 45
+        },
+        "sucesso": {
+          "texto": "Você passou. No mural, o seu nome ficou logo abaixo do dele. O trabalho pagou a diferença no mês seguinte.",
+          "resumo": "terminou os estudos na turma da noite",
+          "efeitos": {
+            "rendaFator": 1.08,
+            "felicidade": 5,
+            "saude": -2,
+            "inteligencia": 2
+          }
+        },
+        "fracasso": {
+          "texto": "O sono respondeu duas questões por você, e errou as duas. A professora marcou outra data e deixou a carteira reservada.",
+          "resumo": "não passou na última prova da turma da noite",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": -2,
+            "inteligencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Dormir bem e confiar no que aprendeu",
+        "resumo": "dormiu antes da última prova da turma da noite",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 52
+        },
+        "sucesso": {
+          "texto": "Oito horas de sono e uma prova limpa. Seu Edmilson chorou primeiro, e você diz que foi só ele.",
+          "resumo": "terminou os estudos na turma da noite",
+          "efeitos": {
+            "rendaFator": 1.08,
+            "felicidade": 5,
+            "saude": 1
+          }
+        },
+        "fracasso": {
+          "texto": "Faltou um ponto. Seu Edmilson passou e apareceu no sábado com a apostila: “agora eu ensino”.",
+          "resumo": "ficou a um ponto de passar na turma da noite",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 2,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_tres_noites_do_irmao",
+    "ator": [
+      "irmao"
+    ],
+    "idade": [
+      20,
+      65
+    ],
+    "peso": 4,
+    "tensao": 1,
+    "condicoes": {
+      "empresa.valor": true,
+      "ator.idade": {
+        "min": 18,
+        "max": 50
+      },
+      "semMarcas": [
+        "ator.rompido"
+      ]
+    },
+    "texto": "A maior venda do ano estava perdida até {ator} aparecer, virar três noites n{empresa:o|a} {empresa} e entregar tudo no prazo. No quarto dia, avisou: vai sair para estudar.",
+    "resumo": "viu {ator} salvar a maior venda da empresa e avisar que ia embora",
+    "escolhas": [
+      {
+        "texto": "Pagar pelas noites: R$ 6 mil",
+        "resumo": "pagou a {ator} pelas três noites que salvaram a venda",
+        "condicoes": {
+          "dinheiro": {
+            "min": 6000
+          }
+        },
+        "bloqueio": "faltam R$ 6 mil na conta",
+        "resultado": {
+          "texto": "{ator} olhou o comprovante, agradeceu e guardou o celular. Era muito dinheiro. Não era bem isso.",
+          "efeitos": {
+            "transferir": {
+              "de": "eu",
+              "para": "ator",
+              "valor": 6000
+            },
+            "ator.vinculo": 1,
+            "ator.confianca": -2,
+            "agendar": [
+              {
+                "evento": "a_historia_no_almoco",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir só mais um ano",
+        "resumo": "pediu a {ator} mais um ano na empresa",
+        "teste": {
+          "decide": "favor"
+        },
+        "sucesso": {
+          "texto": "{ator} ficou, {porque}. A vaga na faculdade ficou para outra pessoa.",
+          "resumo": "convenceu {ator} a ficar mais um ano na empresa",
+          "efeitos": {
+            "empresa.tracao": 2,
+            "ator.magoa": 8,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "o_ano_a_mais",
+                "em": 2
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} disse não, {porque}. Deixou a senha do computador num papel e um abraço rápido.",
+          "resumo": "pediu mais um ano a {ator} e ouviu um não",
+          "efeitos": {
+            "ator.vinculo": -3,
+            "felicidade": -2,
+            "empresa.tracao": -1
+          }
+        }
+      },
+      {
+        "texto": "Agradecer diante de todos e abrir a porta",
+        "resumo": "agradeceu a {ator} diante da equipe e abriu a porta",
+        "resultado": {
+          "texto": "Você contou à equipe inteira quem tinha salvado o ano. {ator} ficou vermelh{ator:o|a} e levou a caneca de lembrança.",
+          "efeitos": {
+            "ator.vinculo": 10,
+            "ator.confianca": 6,
+            "empresa.tracao": -1,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_historia_no_almoco",
+    "apenasAgendado": true,
+    "ator": [
+      "irmao"
+    ],
+    "texto": "No almoço de família, {ator} conta a história das três noites. Todo mundo ri na parte do café frio. No fim, diz: “e aí eu recebi um Pix”. Ninguém ri dessa parte.",
+    "resumo": "ouviu {ator} contar a história das três noites no almoço",
+    "escolhas": [
+      {
+        "texto": "Dizer ali mesmo o que faltou dizer",
+        "resumo": "agradeceu a {ator} no almoço, anos depois",
+        "resultado": {
+          "texto": "“Eu tinha perdido aquela venda. Foi você.” {ator} pediu para repetir, porque a tia estava com o liquidificador ligado.",
+          "efeitos": {
+            "ator.vinculo": 9,
+            "ator.magoa": -6,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Lembrar que foram R$ 6 mil",
+        "resumo": "lembrou a {ator} quanto tinha pagado pelas três noites",
+        "resultado": {
+          "texto": "Os números estavam certos. A sobremesa foi servida em silêncio.",
+          "efeitos": {
+            "ator.magoa": 7,
+            "ator.vinculo": -4,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ano_a_mais",
+    "apenasAgendado": true,
+    "ator": [
+      "irmao"
+    ],
+    "texto": "{ator} cumpriu o ano combinado, dia por dia. Hoje deixou o crachá na sua mesa. A faculdade abriu inscrição outra vez, e agora {ator:ele|ela} seria {ator:o mais velho|a mais velha} da turma.",
+    "resumo": "recebeu de volta o crachá de {ator}, no fim do ano combinado",
+    "escolhas": [
+      {
+        "texto": "Pagar o primeiro ano da faculdade: R$ 9 mil",
+        "resumo": "pagou a {ator} o primeiro ano da faculdade",
+        "condicoes": {
+          "dinheiro": {
+            "min": 9000
+          }
+        },
+        "bloqueio": "faltam R$ 9 mil na conta",
+        "resultado": {
+          "texto": "“Agora estamos quites?”, você perguntou. “Agora estamos conversando”, disse {ator}.",
+          "efeitos": {
+            "transferir": {
+              "de": "eu",
+              "para": "ator",
+              "valor": 9000
+            },
+            "ator.vinculo": 8,
+            "ator.magoa": -8
+          }
+        }
+      },
+      {
+        "texto": "Pedir mais seis meses",
+        "resumo": "pediu a {ator} mais seis meses além do ano combinado",
+        "resultado": {
+          "texto": "{ator} não respondeu. O crachá continuou na mesa, e a cadeira amanheceu vazia.",
+          "efeitos": {
+            "ator.magoa": 14,
+            "ator.vinculo": -8,
+            "empresa.tracao": -1
+          }
+        }
+      },
+      {
+        "texto": "Levar {ator} até o portão da faculdade",
+        "resumo": "levou {ator} até o portão da faculdade",
+        "resultado": {
+          "texto": "Vocês chegaram duas horas antes. {ator} pediu que você não descesse do carro e, na esquina, acenou.",
+          "efeitos": {
+            "ator.vinculo": 6,
+            "ator.magoa": -4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "uma_terca_sem_nada",
+    "idade": [
+      24,
+      85
+    ],
+    "peso": 3,
+    "texto": "Terça à noite. Nenhuma conta vence, ninguém ligou e o celular está em 4%. Faz tempo que uma noite não era só sua.",
+    "resumo": "ganhou uma terça-feira à noite sem nada para fazer",
+    "escolhas": [
+      {
+        "texto": "Consertar o brinquedo quebrado do vizinho",
+        "resumo": "consertou o brinquedo do filho do vizinho numa terça",
+        "resultado": {
+          "texto": "O robô voltou a andar, para trás. O menino achou melhor assim e contou para a rua toda.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "a_fila_dos_brinquedos",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entrar na roda de canto da pracinha",
+        "resumo": "entrou na roda de canto da pracinha",
+        "resultado": {
+          "texto": "Você não sabia a letra, e ninguém sabia. A segunda voz era de uma senhora que cantava só as vogais.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1,
+            "inteligencia": -1,
+            "agendar": [
+              {
+                "evento": "o_convite_da_roda",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Subir na laje para olhar o céu",
+        "resumo": "passou uma noite na laje olhando o céu",
+        "resultado": {
+          "texto": "Você contou dezessete estrelas, dois aviões e uma pipa esquecida no fio. Não rendeu nada, e foi ótimo.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Adiantar o trabalho de quarta",
+        "resumo": "usou a terça livre para adiantar trabalho",
+        "resultado": {
+          "texto": "A quarta chegou pronta, e com ela a quinta, que não estava.",
+          "efeitos": {
+            "dinheiro": 180,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fila_dos_brinquedos",
+    "apenasAgendado": true,
+    "texto": "O robô que anda para trás fez propaganda. São onze brinquedos na sua porta, e um vizinho já fez a conta: “cobrando trinta por conserto, isto vira negócio”.",
+    "resumo": "encontrou onze brinquedos quebrados na porta de casa",
+    "escolhas": [
+      {
+        "texto": "Cobrar trinta reais e pôr uma placa",
+        "resumo": "passou a cobrar para consertar brinquedos",
+        "resultado": {
+          "texto": "Entraram R$ 1,1 mil no ano. Na primeira reclamação, você sentiu falta de quando era só um robô.",
+          "efeitos": {
+            "dinheiro": 1100,
+            "felicidade": -2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Consertar um por semana, de graça",
+        "resumo": "manteve o conserto de brinquedos como passatempo",
+        "resultado": {
+          "texto": "A fila dura três meses. As crianças aprenderam a esperar e, duas delas, a segurar a chave de fenda.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Ensinar os donos a consertar",
+        "resumo": "ensinou as crianças da rua a consertar os brinquedos",
+        "resultado": {
+          "texto": "Sobrou parafuso, faltou roda. Um urso agora acende o olho sem ninguém ter pedido.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 1,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_convite_da_roda",
+    "apenasAgendado": true,
+    "texto": "A roda da pracinha foi chamada para abrir a festa da cidade: palco, uniforme e ensaio três vezes por semana. A senhora das vogais perguntou se, no palco, vai precisar saber a letra.",
+    "resumo": "viu a roda de canto da pracinha ser convidada para um palco",
+    "escolhas": [
+      {
+        "texto": "Subir ao palco com a roda",
+        "resumo": "cantou com a roda da pracinha na festa da cidade",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Ninguém acertou a letra, e a praça inteira cantou junto a parte errada. Virou a versão oficial.",
+          "resumo": "cantou no palco da festa da cidade com a roda da pracinha",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.fama": 1,
+            "saude": -1
+          }
+        },
+        "fracasso": {
+          "texto": "O microfone pegou só as vogais. No ensaio seguinte vieram cinco pessoas, e na outra semana, três.",
+          "resumo": "viu a roda de canto encolher depois do palco",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Agradecer e continuar na pracinha",
+        "resumo": "recusou o palco para a roda continuar na pracinha",
+        "resultado": {
+          "texto": "A roda continua às terças, sem uniforme. Quem passa entra, canta uma e vai comprar pão.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  }
+]

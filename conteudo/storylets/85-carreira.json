@@ -1110,7 +1110,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 3,
+    "peso": 6,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1314,7 +1314,7 @@
       "renda": { "min": 40000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 3,
+    "peso": 6,
     "repetivel": true,
     "intervalo": 5,
     "texto": "Ano bom no mercado: o bônus caiu na conta e o colega da mesa ao lado já trocou de carro, de relógio e de opinião política.",

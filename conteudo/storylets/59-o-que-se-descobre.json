@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "a_tarde_que_sobrou",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_tempo": {
+        "min": 2
+      }
+    },
+    "texto": "A agenda que a sua pesquisa criou devolveu a você uma tarde inteira. São três horas, o sol está bonito, e um aplicativo já sugeriu quatro jeitos de preencher.",
+    "resumo": "ganhou uma tarde livre com a própria pesquisa",
+    "escolhas": [
+      {
+        "texto": "Aceitar as quatro sugestões",
+        "resumo": "encheu a tarde livre com quatro compromissos",
+        "resultado": {
+          "texto": "Você fez tudo e terminou às nove da noite. O aplicativo deu parabéns pela tarde livre.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Desligar o aviso e sair andando",
+        "resumo": "passou a tarde livre andando sem destino",
+        "resultado": {
+          "texto": "Você achou uma rua que não conhecia, a três quadras de casa. Tinha uma goiabeira na calçada.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Dar a tarde a quem cobre os outros",
+        "resumo": "deu a tarde livre a quem sempre cobria os outros",
+        "resultado": {
+          "texto": "Lúcia recusou duas vezes e aceitou na terceira. Dormiu. Disse que foi a melhor invenção da sua empresa.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 2,
+            "inteligencia": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_torneira_da_ultima_casa",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_agua": {
+        "min": 3
+      }
+    },
+    "texto": "O sensor achou o vazamento, e a água chegou à última casa do morro. Com ela, chegou a primeira conta: o dobro do que dona Ivone pagava ao carro-pipa.",
+    "resumo": "viu a água chegar à última casa, com a conta junto",
+    "escolhas": [
+      {
+        "texto": "Pagar a conta dela, em segredo: R$ 600",
+        "resumo": "pagou em segredo a conta de água de dona Ivone",
+        "condicoes": {
+          "dinheiro": {
+            "min": 600
+          }
+        },
+        "bloqueio": "faltam R$ 600 na conta",
+        "resultado": {
+          "texto": "Ela descobriu em uma semana e mandou um bolo com o recibo dobrado embaixo. No mês seguinte, pagou ela mesma.",
+          "efeitos": {
+            "dinheiro": -600,
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Brigar por uma tarifa para o morro",
+        "resumo": "brigou por uma tarifa de água para o morro",
+        "resultado": {
+          "texto": "Foram sete reuniões. A tarifa saiu, e o morro inteiro aprendeu a ler a conta, linha por linha.",
+          "efeitos": {
+            "eu.influencia": 3,
+            "felicidade": -1,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pedir que ela use menos",
+        "resumo": "pediu a dona Ivone que gastasse menos água",
+        "resultado": {
+          "texto": "“Menos do que nada?”, ela perguntou. Você ficou olhando para a torneira.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_roupa_sem_a_foto",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_pele": {
+        "min": 3
+      }
+    },
+    "texto": "O estúdio de Ana acerta a roupa de todo mundo, desde que tenha uma foto. Hoje chegou uma cliente que não quer ser fotografada. Não explicou, e Ana não perguntou.",
+    "resumo": "recebeu no estúdio uma cliente que não queria foto",
+    "escolhas": [
+      {
+        "texto": "Atender com fita métrica e conversa",
+        "resumo": "mandou o estúdio atender sem foto",
+        "resultado": {
+          "texto": "Levou uma tarde em vez de quatro minutos. A cliente saiu de vermelho e voltou com três amigas.",
+          "efeitos": {
+            "felicidade": 3,
+            "empresa.marca": 1
+          }
+        }
+      },
+      {
+        "texto": "Explicar que sem foto não dá",
+        "resumo": "recusou a cliente que não queria foto",
+        "resultado": {
+          "texto": "A regra era clara. Ana cumpriu e, no fim do dia, tirou da parede a frase “feito para cada pessoa”.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir que Ana desenhe a cliente à mão",
+        "resumo": "pediu a Ana que desenhasse a cliente",
+        "resultado": {
+          "texto": "O desenho ficou torto e parecido. A cliente pediu para levar. Foi a primeira imagem dela que quis guardar.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "companhia_para_a_praca",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_pulso": {
+        "min": 4
+      }
+    },
+    "texto": "O aparelho que mede os passos avisa: seu Osvaldo parou de andar. O fisioterapeuta foi ver. O joelho está ótimo. “Andar até onde? Os meus amigos morreram.”",
+    "resumo": "descobriu por que seu Osvaldo parou de andar",
+    "escolhas": [
+      {
+        "texto": "Mandar lembretes para ele caminhar",
+        "resumo": "mandou lembretes para seu Osvaldo caminhar",
+        "resultado": {
+          "texto": "Quatro avisos por dia. No quinto dia, o aparelho registrou dois mil passos: quem usava era o cachorro.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Juntar quem parou de andar na mesma rua",
+        "resumo": "juntou os vizinhos que tinham parado de andar",
+        "resultado": {
+          "texto": "Eram cinco, a duas portas de distância, sem saber. Agora andam devagar e falam rápido.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 2,
+            "pais.saude": 0.1
+          }
+        }
+      },
+      {
+        "texto": "Ir com ele, uma vez",
+        "resumo": "foi até a praça com seu Osvaldo",
+        "resultado": {
+          "texto": "Ele mostrou o banco de cada um dos quatro amigos. No fim, sentou no quinto e apontou o do lado para você.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_moradora_e_o_robo",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_atlas": {
+        "min": 5
+      }
+    },
+    "texto": "O robô monta uma estante em seis minutos. Dona Marli pediu que ele parasse no terceiro. “Esta eu quero montar. É a primeira desde a cirurgia da mão.”",
+    "resumo": "viu dona Marli pedir ao robô que parasse",
+    "escolhas": [
+      {
+        "texto": "Ensinar o robô a esperar",
+        "resumo": "ensinou o robô a esperar quem quer fazer sozinho",
+        "resultado": {
+          "texto": "Agora, antes de ajudar, ele pergunta. Metade das pessoas diz não, e é a metade que mais gosta dele.",
+          "efeitos": {
+            "empresa.qualidade": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Deixar que ele termine: há fila de entrega",
+        "resumo": "deixou o robô terminar a estante de dona Marli",
+        "resultado": {
+          "texto": "A estante ficou perfeita. Dona Marli assinou o recibo com a outra mão.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_guiche_fechado",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_praca": {
+        "min": 4
+      }
+    },
+    "texto": "A prefeitura fechou o último guichê: agora tudo se resolve no seu aplicativo. Davi chegou cedo com uma pasta. O segurança aponta um cartaz com um código para ler no celular. Davi não tem celular.",
+    "resumo": "encontrou Davi diante do guichê que o aplicativo fechou",
+    "escolhas": [
+      {
+        "texto": "Reabrir o guichê, com gente",
+        "resumo": "fez reabrir o guichê que o aplicativo tinha fechado",
+        "resultado": {
+          "texto": "Uma funcionária, uma cadeira e uma fila que anda. O aplicativo perdeu 11% dos usuários, todos aliviados.",
+          "efeitos": {
+            "eu.influencia": 3,
+            "eu.popularidade": 2,
+            "empresa.tracao": -1
+          }
+        }
+      },
+      {
+        "texto": "Fazer o pedido dele no seu celular",
+        "resumo": "fez no próprio celular o pedido de Davi",
+        "resultado": {
+          "texto": "Levou três minutos. Quando você levantou a cabeça, havia mais nove pessoas com pasta.",
+          "efeitos": {
+            "felicidade": 1,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que o futuro é assim",
+        "resumo": "disse a Davi que o futuro era assim",
+        "resultado": {
+          "texto": "“Então me avise quando ele chegar”, disse Davi, e sentou para esperar.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 1,
+            "eu.popularidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_bateria_disputada",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_energia": {
+        "min": 4
+      }
+    },
+    "texto": "Faltou luz no bairro, e a bateria da sua empresa segura um prédio só até de manhã. A clínica tem duas pessoas no aparelho de respirar. A padaria tem o pão de quatrocentas famílias no forno.",
+    "resumo": "teve de escolher que prédio a bateria acenderia",
+    "escolhas": [
+      {
+        "texto": "Acender a clínica",
+        "resumo": "deixou a bateria com a clínica durante o apagão",
+        "resultado": {
+          "texto": "As duas pessoas passaram a noite. De manhã não havia pão, e o padeiro foi à clínica dizer que tinha entendido.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Dividir: a clínica, e o forno por uma hora",
+        "resumo": "dividiu a bateria entre a clínica e o forno da padaria",
+        "teste": {
+          "chance": 0.7
+        },
+        "sucesso": {
+          "texto": "Sobraram quatro minutos de carga quando a luz voltou. O pão saiu meio cru, e ninguém reclamou.",
+          "resumo": "fez a bateria durar para a clínica e para o pão",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 4,
+            "inteligencia": 1
+          }
+        },
+        "fracasso": {
+          "texto": "Às cinco, a bateria acabou. Uma enfermeira bombeou ar com a mão por quarenta minutos. Os dois pacientes estão vivos, e ela pediu para não falar com você.",
+          "resumo": "arriscou a clínica para salvar o pão",
+          "efeitos": {
+            "felicidade": -7,
+            "eu.popularidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Carregar os doentes para o hospital",
+        "resumo": "levou os doentes para o hospital e acendeu a padaria",
+        "resultado": {
+          "texto": "A viagem levou vinte minutos e envelheceu todo mundo. O pão saiu às seis, e o primeiro foi para o motorista.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 1,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_diploma_de_um_lado_so",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_pontes": {
+        "min": 4
+      }
+    },
+    "texto": "A sua ponte de cadastros atravessa o oceano em segundos. O diploma de enfermeira de Lia, não: de um lado, ela salva gente; do outro, precisa provar que sabe aplicar injeção.",
+    "resumo": "descobriu que o diploma de Lia só valia de um lado",
+    "escolhas": [
+      {
+        "texto": "Bancar a prova dela: R$ 4 mil",
+        "resumo": "pagou a prova para o diploma de Lia valer dos dois lados",
+        "condicoes": {
+          "dinheiro": {
+            "min": 4000
+          }
+        },
+        "bloqueio": "faltam R$ 4 mil na conta",
+        "resultado": {
+          "texto": "Ela passou com a maior nota do ano. O examinador perguntou onde tinha estudado. Ela disse, devagar, para ele anotar.",
+          "efeitos": {
+            "dinheiro": -4000,
+            "felicidade": 3,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir um acordo entre os dois países",
+        "resumo": "pediu aos dois países que aceitassem o diploma um do outro",
+        "resultado": {
+          "texto": "O acordo leva anos. Lia passou a primeira parte deles limpando o hospital em que devia trabalhar.",
+          "efeitos": {
+            "eu.influencia": 4,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Oferecer a ela uma vaga do lado de cá",
+        "resumo": "ofereceu a Lia uma vaga onde o diploma dela valia",
+        "resultado": {
+          "texto": "Ela aceitou e voltou. O outro lado continua com falta de enfermeira e com uma prova excelente.",
+          "efeitos": {
+            "empresa.qualidade": 1,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_placa_ou_a_bolsa",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 8,
+    "condicoes": {
+      "pais.estudo_ciclo": {
+        "min": 5
+      }
+    },
+    "texto": "O jardim fechado funcionou, e sobrou dinheiro para uma homenagem só. A diretoria quer uma placa de bronze com o seu nome. A engenheira que achou o filtro saturado quer uma bolsa para alguém da rua dela.",
+    "resumo": "teve de escolher entre uma placa e uma bolsa de estudos",
+    "escolhas": [
+      {
+        "texto": "Pôr a placa na entrada",
+        "resumo": "pôs uma placa com o próprio nome no jardim fechado",
+        "resultado": {
+          "texto": "O bronze brilha às quatro da tarde. A engenheira passa por ela todo dia e nunca lê em voz alta.",
+          "efeitos": {
+            "eu.fama": 2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Dar a bolsa",
+        "resumo": "trocou a placa por uma bolsa de estudos",
+        "resultado": {
+          "texto": "A bolsista tem dezessete anos e já achou um erro no manual. Assinou a correção com letra bem grande.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 1,
+            "pais.educacao": 0.1
+          }
+        }
+      },
+      {
+        "texto": "Fazer a placa com o nome do filtro",
+        "resumo": "fez uma placa para o filtro que falhou",
+        "resultado": {
+          "texto": "“Aqui, no dia 143, um filtro saturou.” É a única placa do prédio que as visitas fotografam.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_de_formas",
+    "ator": [
+      "avo",
+      "pai",
+      "mae"
+    ],
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 5,
+    "condicoes": {
+      "ator.vivo": false,
+      "marcaHa": [
+        {
+          "marca": "ator.faleceu",
+          "min": 1,
+          "max": 5
+        }
+      ],
+      "semMarcas": [
+        "ator.ausente"
+      ]
+    },
+    "texto": "Na partilha das coisas de {ator}, sobrou uma caixa que ninguém disputou: formas de sapato, de madeira, cada uma com o nome de um vizinho escrito a lápis. Metade deles ainda mora na rua.",
+    "resumo": "achou a caixa de formas de sapato que era de {ator}",
+    "escolhas": [
+      {
+        "texto": "Dar a quem ainda faz sapato",
+        "resumo": "deu as formas de {ator} a uma sapateira da rua",
+        "resultado": {
+          "texto": "Odete passou o dedo em cada nome, em silêncio. Na semana seguinte, a oficina tinha cheiro de cola outra vez.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.influencia": 1,
+            "agendar": [
+              {
+                "evento": "o_sapato_de_volta",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ficar com a caixa",
+        "resumo": "ficou com a caixa de formas que era de {ator}",
+        "resultado": {
+          "texto": "Pesa mais do que parece. Você achou a sua, tamanho 27, e não lembrava de ter tido um pé daquele tamanho.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Devolver cada forma ao dono do nome",
+        "resumo": "devolveu cada forma ao vizinho com o nome escrito nela",
+        "resultado": {
+          "texto": "Você bateu em onze portas. Em quatro, quem abriu foi o filho. Em todas, alguém contou uma história de {ator} que você não sabia.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": -1,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sapato_de_volta",
+    "apenasAgendado": true,
+    "texto": "Chegou uma caixa pequena, sem remetente. Dentro, um par de sapatos do seu número e um bilhete de Odete: “feito na forma mais gasta. Era a de quem me ensinou”.",
+    "resumo": "recebeu um par de sapatos feito nas formas da família",
+    "escolhas": [
+      {
+        "texto": "Usar todo dia, até gastar",
+        "resumo": "usou os sapatos de Odete até gastar",
+        "resultado": {
+          "texto": "Fazem um barulho antigo no corredor. No segundo ano, você levou para trocar a sola e ficou para o café.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Guardar para um dia importante",
+        "resumo": "guardou os sapatos de Odete para um dia importante",
+        "resultado": {
+          "texto": "O dia importante ainda não veio, ou já passou e era uma terça. Os sapatos seguem novos.",
+          "efeitos": {
+            "felicidade": 1,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_caderno_de_fiado",
+    "ator": [
+      "avo",
+      "pai",
+      "mae"
+    ],
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 4,
+    "condicoes": {
+      "ator.vivo": false,
+      "marcaHa": [
+        {
+          "marca": "ator.faleceu",
+          "min": 1,
+          "max": 6
+        }
+      ],
+      "classe_origem": {
+        "max": 3
+      },
+      "semMarcas": [
+        "ator.ausente"
+      ]
+    },
+    "texto": "Numa gaveta de {ator} havia um caderno: trinta e um nomes, valores em centavos e uma coluna chamada “quando der”. Somando tudo, dá R$ 3,2 mil. Sete nomes têm um risco e a palavra “deixa”.",
+    "resumo": "achou o caderno de fiado de {ator}",
+    "escolhas": [
+      {
+        "texto": "Cobrar quem pode pagar",
+        "resumo": "cobrou o fiado anotado no caderno de {ator}",
+        "resultado": {
+          "texto": "Entraram R$ 1,4 mil. Dona Célia pagou em moedas e perguntou se agora podia ficar com a página.",
+          "efeitos": {
+            "dinheiro": 1400,
+            "felicidade": -3,
+            "eu.influencia": -1
+          }
+        }
+      },
+      {
+        "texto": "Escrever “deixa” nos outros vinte e quatro",
+        "resumo": "perdoou o fiado do caderno de {ator}",
+        "resultado": {
+          "texto": "A caneta acabou no décimo nono, e um vizinho emprestou outra. O nome dele era o vigésimo.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Ler o caderno e guardar de novo",
+        "resumo": "leu o caderno de fiado de {ator} e guardou de novo",
+        "resultado": {
+          "texto": "Pelas compras, dava para saber quem tinha bebê, quem adoeceu e quem se mudou de madrugada. Ninguém tinha escrito a história da rua, só {ator:ele|ela}.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_foto_da_fila",
+    "idade": [
+      20,
+      85
+    ],
+    "peso": 3,
+    "texto": "A foto correu a cidade: uma fila enorme na porta da escola da noite, com a legenda “ninguém se formou”. Você estava lá. A fila era para buscar o diploma.",
+    "resumo": "viu uma foto da escola da noite virar notícia errada",
+    "escolhas": [
+      {
+        "texto": "Escrever o que era a fila",
+        "resumo": "publicou o que era de verdade a fila da foto",
+        "resultado": {
+          "texto": "A correção teve quarenta leituras. A mentira, quarenta mil. Trinta e oito das quarenta já sabiam.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "a_vaga_que_ja_foi",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ir falar com quem publicou",
+        "resumo": "foi procurar quem publicou a foto da fila",
+        "resultado": {
+          "texto": "Era um rapaz de vinte anos, com três celulares e nenhuma má intenção. Apagou na hora. As cópias, ninguém apaga.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "saude": -1,
+            "agendar": [
+              {
+                "evento": "a_vaga_que_ja_foi",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Deixar passar",
+        "resumo": "deixou passar a notícia errada sobre a escola",
+        "resultado": {
+          "texto": "Em três dias, a cidade falava de outra coisa. A escola, não.",
+          "efeitos": {
+            "felicidade": -1,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vaga_que_ja_foi",
+    "apenasAgendado": true,
+    "texto": "Um ano depois, uma moça da fila procura você. O dono da loja viu a foto, achou que o diploma era falso e deu a vaga a outra pessoa. Já pediu desculpas. A vaga continua com a outra pessoa.",
+    "resumo": "soube que a foto da fila tinha custado uma vaga a uma moça",
+    "escolhas": [
+      {
+        "texto": "Escrever uma recomendação com o seu nome",
+        "resumo": "assinou uma recomendação para a moça da fila",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Ela começou na segunda, numa loja maior. A foto do crachá está na parede da escola, com a legenda certa.",
+          "resumo": "ajudou a moça da fila a achar outra vaga",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": 1
+          }
+        },
+        "fracasso": {
+          "texto": "Leram a sua carta e a foto antiga, nessa ordem. Ficou a foto.",
+          "resumo": "recomendou a moça da fila, e não bastou",
+          "efeitos": {
+            "felicidade": -2,
+            "eu.influencia": -1
+          }
+        }
+      },
+      {
+        "texto": "Levar o dono da loja à escola",
+        "resumo": "levou o dono da loja para assistir a uma aula",
+        "resultado": {
+          "texto": "Ele ficou no fundo até as dez da noite. Não tinha vaga para dar. Saiu com uma ficha de matrícula.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não há o que fazer",
+        "resumo": "disse à moça da fila que não havia o que fazer",
+        "resultado": {
+          "texto": "Ela já sabia. Queria só que alguém que estava lá dissesse que ela também estava.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_encomenda_grande",
+    "idade": [
+      20,
+      90
+    ],
+    "peso": 3,
+    "repetivel": true,
+    "intervalo": 15,
+    "condicoes": {
+      "empresa.valor": {
+        "min": 200000
+      }
+    },
+    "texto": "Uma rede de lojas quer comprar d{empresa:o|a} {empresa} tudo o que ela fizer em três meses. O contrato tem quarenta páginas. Na trigésima oitava, em letra pequena: “pagamento em cento e vinte dias”.",
+    "resumo": "recebeu uma encomenda enorme, com pagamento em cento e vinte dias",
+    "escolhas": [
+      {
+        "texto": "Assinar do jeito que veio",
+        "resumo": "assinou a encomenda grande sem mudar o prazo",
+        "resultado": {
+          "texto": "A equipe comemorou com pizza. A pizza foi à vista.",
+          "efeitos": {
+            "empresa.tracao": 4,
+            "negocio": {
+              "demanda": 0.15
+            },
+            "agendar": [
+              {
+                "evento": "o_turno_disputado",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir metade adiantado",
+        "resumo": "pediu metade da encomenda grande adiantado",
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "Eles riram, consultaram alguém e pagaram um terço. A compradora anotou o nome da sua empresa numa lista menor.",
+          "resumo": "conseguiu parte da encomenda grande adiantada",
+          "efeitos": {
+            "empresa.tracao": 3,
+            "negocio": {
+              "demanda": 0.1
+            },
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "o_turno_disputado",
+                "em": 1
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Eles agradeceram e ligaram para a concorrente. Na mesma semana, você comeu a pizza em silêncio.",
+          "resumo": "perdeu a encomenda grande por pedir adiantado",
+          "efeitos": {
+            "empresa.tracao": -2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Aceitar um terço do pedido",
+        "resumo": "aceitou só um terço da encomenda grande",
+        "resultado": {
+          "texto": "Cabe na semana e no caixa. A rede dividiu o resto entre duas concorrentes, que agora também não dormem.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_turno_disputado",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "A encomenda grande precisa da melhor máquina d{empresa:o|a} {empresa} à noite. A equipe de pesquisa também. E o mecânico avisa que, à noite, a máquina devia estar parada para revisão.",
+    "resumo": "teve uma máquina só para a encomenda, a pesquisa e a revisão",
+    "escolhas": [
+      {
+        "texto": "Adiar a revisão",
+        "resumo": "adiou a revisão da máquina para dar conta da encomenda",
+        "resultado": {
+          "texto": "O mecânico escreveu a data num papel e colou na máquina, na altura dos seus olhos.",
+          "efeitos": {
+            "empresa.tracao": 2,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "a_maquina_parou",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Mandar parte da encomenda para outra fábrica",
+        "resumo": "mandou parte da encomenda para outra fábrica",
+        "resultado": {
+          "texto": "Uma fábrica menor, do outro lado da cidade, fez metade. Fez melhor, e a rede de lojas reparou.",
+          "efeitos": {
+            "empresa.marca": -1,
+            "empresa.tracao": 1,
+            "agendar": [
+              {
+                "evento": "cento_e_vinte_dias",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Parar a pesquisa por um ano",
+        "resumo": "parou a pesquisa por um ano para entregar a encomenda",
+        "resultado": {
+          "texto": "A engenheira guardou o protótipo num armário e escreveu na porta: “não é sucata”.",
+          "efeitos": {
+            "negocio": {
+              "pd": 0
+            },
+            "empresa.tracao": 2,
+            "agendar": [
+              {
+                "evento": "cento_e_vinte_dias",
+                "em": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_maquina_parou",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "A máquina parou às três da manhã, na véspera da última entrega. O papel do mecânico ainda está colado nela. A peça vem de navio.",
+    "resumo": "viu parar a máquina cuja revisão tinha adiado",
+    "escolhas": [
+      {
+        "texto": "Ligar para a rede e dizer a verdade",
+        "resumo": "avisou a rede de lojas que ia atrasar, e por quê",
+        "resultado": {
+          "texto": "A compradora ficou calada, depois agradeceu: das três fornecedoras atrasadas, só você ligou antes.",
+          "efeitos": {
+            "empresa.tracao": -2,
+            "empresa.marca": 2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Terminar à mão, com todo mundo",
+        "resumo": "terminou a encomenda à mão, com a equipe inteira",
+        "resultado": {
+          "texto": "Vinte e duas horas, sete pessoas e a mãe do mecânico. A entrega saiu. Dois pediram férias, e um pediu demissão.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "saude": -3,
+            "empresa.qualidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cento_e_vinte_dias",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "A encomenda foi entregue faz cento e trinta dias, e o pagamento não chegou. Um banco compra a dívida hoje, com desconto. As outras fornecedoras têm outra ideia: um fundo em que uma cobre o atraso da outra.",
+    "resumo": "esperou o pagamento atrasado da encomenda grande",
+    "escolhas": [
+      {
+        "texto": "Vender a dívida ao banco",
+        "resumo": "vendeu ao banco o que a rede de lojas devia",
+        "resultado": {
+          "texto": "O dinheiro caiu na mesma tarde, menor. Agora o atraso é problema de alguém que tem advogado.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "empresa.valor": -15000,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Entrar no fundo das fornecedoras",
+        "resumo": "entrou no fundo das fornecedoras contra o atraso",
+        "teste": {
+          "chance": 0.65
+        },
+        "sucesso": {
+          "texto": "O fundo adiantou a sua parte. Três meses depois, a rede pagou: doze fornecedoras cobrando juntas fazem outro barulho.",
+          "resumo": "recebeu a encomenda com a ajuda das outras fornecedoras",
+          "efeitos": {
+            "empresa.tracao": 3,
+            "eu.influencia": 2,
+            "felicidade": 2
+          }
+        },
+        "fracasso": {
+          "texto": "Cinco atrasaram no mesmo mês, e o fundo só tinha para duas. Dividiram o que havia, com a conta escrita na parede, à vista de todas.",
+          "resumo": "viu o fundo das fornecedoras não dar para todas",
+          "efeitos": {
+            "empresa.valor": -25000,
+            "eu.influencia": 1,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Ir cobrar pessoalmente",
+        "resumo": "foi cobrar a encomenda na porta da rede de lojas",
+        "resultado": {
+          "texto": "Você esperou quatro horas numa sala com revistas de 2019. Pagaram, e não ligaram nunca mais.",
+          "efeitos": {
+            "empresa.tracao": -1,
+            "saude": -1,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "inventar_um_desafio",
+    "tipo": "jogada",
+    "rotulo": "Inventar um desafio",
+    "idade": [
+      22,
+      95
+    ],
+    "condicoes": {
+      "patrimonio": {
+        "min": 50000000
+      }
+    },
+    "intervalo": 6,
+    "texto": "Dinheiro compra quase tudo o que está à venda. Você quer ver o que acontece com o que não está. Na mesa, quatro folhas em branco e um orçamento.",
+    "resumo": "inventou um desafio para a cidade",
+    "escolhas": [
+      {
+        "texto": "Esconder um tesouro no país",
+        "resumo": "escondeu um tesouro e espalhou doze pistas",
+        "resultado": {
+          "texto": "São doze pistas, uma por biblioteca pública. No primeiro dia, faltou senha para entrar em nove delas.",
+          "efeitos": {
+            "dinheiro": -5000000,
+            "eu.fama": 3,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "quem_achou_o_tesouro",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dar à cidade 24 horas para resolver um problema",
+        "resumo": "deu à cidade 24 horas para resolver um problema só",
+        "resultado": {
+          "texto": "Venceu, por votação, o problema mais votado e menos bonito: o banheiro da rodoviária.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "eu.influencia": 2,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "a_vigesima_quinta_hora",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Abrir um teatro e não pagar plateia",
+        "resumo": "abriu um teatro sem comprar plateia",
+        "resultado": {
+          "texto": "Oitocentas cadeiras, uma companhia nova e nenhum convite. O bilheteiro levou um livro grosso.",
+          "efeitos": {
+            "dinheiro": -12000000,
+            "eu.fama": 2,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "oitocentas_cadeiras",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pagar um livro escrito por mil pessoas",
+        "resumo": "pagou um livro escrito por mil pessoas",
+        "resultado": {
+          "texto": "Você escreveu a primeira frase. A segunda já discordava dela.",
+          "efeitos": {
+            "dinheiro": -4000000,
+            "inteligencia": 2,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "a_primeira_frase",
+                "em": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_achou_o_tesouro",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "texto": "O tesouro apareceu. Quem achou não foi o caçador famoso, com drone e patrocínio: foram as onze pessoas que dividiam a mesma mesa numa biblioteca. O regulamento diz “um vencedor”.",
+    "resumo": "viu onze pessoas acharem juntas o tesouro que escondeu",
+    "escolhas": [
+      {
+        "texto": "Cumprir o regulamento",
+        "resumo": "entregou o tesouro a uma pessoa só, como dizia o regulamento",
+        "resultado": {
+          "texto": "Tiraram no palito. O vencedor dividiu em onze antes de sair do palco e devolveu a você o palito.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.fama": 1
+          }
+        }
+      },
+      {
+        "texto": "Pagar onze prêmios inteiros",
+        "resumo": "pagou onze prêmios inteiros pelo mesmo tesouro",
+        "condicoes": {
+          "dinheiro": {
+            "min": 9000000
+          }
+        },
+        "bloqueio": "precisa de R$ 9 milhões na conta",
+        "resultado": {
+          "texto": "A mesa da biblioteca virou ponto turístico. Agora ninguém consegue lugar para ler.",
+          "efeitos": {
+            "dinheiro": -9000000,
+            "felicidade": 4,
+            "eu.popularidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Trocar o prêmio por bibliotecas abertas à noite",
+        "resumo": "deixou os onze trocarem o prêmio por bibliotecas abertas à noite",
+        "resultado": {
+          "texto": "Foi ideia deles, e um votou contra. As luzes ficam acesas até a meia-noite, e o que votou contra é quem fecha.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 2,
+            "pais.educacao": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vigesima_quinta_hora",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "texto": "Em 24 horas, a cidade fez o banheiro mais bonito do país. Um ano depois, a torneira pinga, a lâmpada queimou, e ninguém sabe de quem é a chave. O desafio não tinha previsto a vigésima quinta hora.",
+    "resumo": "voltou ao banheiro que a cidade fez em 24 horas",
+    "escolhas": [
+      {
+        "texto": "Fazer outro desafio, maior",
+        "resumo": "repetiu o desafio das 24 horas, maior",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3000000
+          }
+        },
+        "bloqueio": "precisa de R$ 3 milhões na conta",
+        "resultado": {
+          "texto": "Desta vez foi um parque. A inauguração foi linda, e a rodoviária continua pingando.",
+          "efeitos": {
+            "dinheiro": -3000000,
+            "eu.fama": 3,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Contratar quem cuide, por dez anos",
+        "resumo": "pagou dez anos de cuidado para o banheiro da rodoviária",
+        "condicoes": {
+          "dinheiro": {
+            "min": 900000
+          }
+        },
+        "bloqueio": "precisa de R$ 900 mil na conta",
+        "resultado": {
+          "texto": "O nome dela é Neusa. Pôs uma planta e um espelho e não deixa ninguém tirar foto com o pé na parede.",
+          "efeitos": {
+            "dinheiro": -900000,
+            "felicidade": 3,
+            "eu.popularidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Entregar a chave a quem usa",
+        "resumo": "entregou a chave do banheiro a quem trabalha na rodoviária",
+        "resultado": {
+          "texto": "Os motoristas fizeram uma escala. Tem uma briga por semana e papel todos os dias.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "oitocentas_cadeiras",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "texto": "Na estreia, vieram dezenove pessoas para oitocentas cadeiras. Um produtor oferece “público animado, com ônibus e lanche”. No palco, uma atriz de setenta anos espia pela cortina e diz que dezenove é gente.",
+    "resumo": "contou dezenove pessoas nas oitocentas cadeiras do teatro",
+    "escolhas": [
+      {
+        "texto": "Comprar a plateia",
+        "resumo": "comprou uma plateia para o teatro que abriu",
+        "condicoes": {
+          "dinheiro": {
+            "min": 200000
+          }
+        },
+        "bloqueio": "precisa de R$ 200 mil na conta",
+        "resultado": {
+          "texto": "Aplaudiram de pé, na deixa errada. A atriz agradeceu às dezenove, pelo lugar em que cada uma estava sentada.",
+          "efeitos": {
+            "dinheiro": -200000,
+            "eu.fama": 1,
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Subir as dezenove cadeiras para o palco",
+        "resumo": "pôs as dezenove pessoas da plateia em cima do palco",
+        "teste": {
+          "chance": 0.7
+        },
+        "sucesso": {
+          "texto": "Quem estava no palco contou a noite para todo mundo. No fim do ano, há fila, e ainda só dezenove lugares lá em cima.",
+          "resumo": "encheu o teatro começando por dezenove cadeiras no palco",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.fama": 4,
+            "eu.influencia": 2
+          }
+        },
+        "fracasso": {
+          "texto": "Foram meses de noites pequenas e perfeitas. A temporada acabou, o teatro virou estacionamento, e dezenove pessoas nunca estacionam lá.",
+          "resumo": "viu o teatro fechar, com dezenove pessoas na última noite",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 2,
+            "eu.fama": -1
+          }
+        }
+      },
+      {
+        "texto": "Levar a peça para a praça",
+        "resumo": "tirou a peça do teatro e levou para a praça",
+        "resultado": {
+          "texto": "Choveu no segundo ato. Ninguém saiu, e um cachorro ganhou papel fixo.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.popularidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_frase",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "texto": "O livro de mil autores ficou pronto. É bom, é estranho, e a sua primeira frase foi cortada na votação, por seiscentos a quatrocentos. O contrato, que você pagou, permite devolvê-la ao lugar.",
+    "resumo": "descobriu que os mil autores cortaram a sua primeira frase",
+    "escolhas": [
+      {
+        "texto": "Usar o contrato",
+        "resumo": "devolveu a própria frase ao livro, pelo contrato",
+        "resultado": {
+          "texto": "A frase voltou. Na edição seguinte, trezentos autores tiraram o nome da capa, e a capa ficou mais limpa.",
+          "efeitos": {
+            "felicidade": -3,
+            "eu.fama": 2,
+            "eu.influencia": -2
+          }
+        }
+      },
+      {
+        "texto": "Aceitar o corte",
+        "resumo": "aceitou que os mil autores cortassem a sua frase",
+        "resultado": {
+          "texto": "O livro agora começa com a frase de uma cobradora de ônibus. Você leu em voz alta e, com alguma dor, concordou.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir uma nota de rodapé",
+        "resumo": "pediu que a sua frase virasse nota de rodapé",
+        "resultado": {
+          "texto": "Aprovado por quinhentos e um. É a nota de rodapé mais discutida da história da nota de rodapé.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.fama": 1
+          }
+        }
+      }
+    ]
+  }
+]

@@ -511,6 +511,7 @@
   },
   {
     "id": "cliente_perdeu_tudo",
+    "peso": 4,
     "idade": [22, 75],
     "condicoes": { "carreira": ["analista_investimentos", "bancario", "contador"] },
     "repetivel": true,
@@ -538,6 +539,7 @@
   },
   {
     "id": "noite_de_corridas",
+    "peso": 4,
     "idade": [16, 65],
     "condicoes": { "carreira": ["entregador", "motorista_app"] },
     "repetivel": true,

@@ -8,7 +8,7 @@
  * Sai com código 1 se uma meta quebrar: storylet morto, storylet
  * não-repetível repetido na mesma vida ou estratégia fixa dominante.
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import { join } from 'node:path';
@@ -2031,6 +2031,12 @@ for (const r of porEstrategia) {
 if (mortos.length) console.log(`Mortos: ${mortos.join(', ')}`);
 // A margem da meta "zero mortos": quem apareceu até 5 vezes pode sumir na próxima mudança, sem ninguém ter mexido nele.
 const porUmFio = c.storylets.map((x) => [x.id, ocorrencias.get(x.id) ?? 0] as const).filter(([, n]) => n <= 5).sort((a, b) => a[1] - b[1]);
+// `--cenas=59-vida-inteira,91-piloto`: quantas vezes cada cena desses arquivos aconteceu.
+const arquivos = process.argv.find((a) => a.startsWith('--cenas='))?.slice(8).split(',') ?? [];
+for (const f of arquivos) {
+  const ids = (JSON.parse(readFileSync(`conteudo/storylets/${f}.json`, 'utf8')) as { id: string }[]).map((x) => x.id);
+  console.log(`Cenas de ${f}: ${ids.map((id) => `${id} ${ocorrencias.get(id) ?? 0}`).join(', ')}`);
+}
 if (porUmFio.length) console.log(`Por um fio (vezes): ${porUmFio.map(([id, n]) => `${id} ${n}`).join(', ')}`);
 if (raros.length) console.log(`Raros: ${raros.join(', ')}`);
 if (inertes.length) console.log(`Qualidades inertes: ${inertes.join(', ')}`);

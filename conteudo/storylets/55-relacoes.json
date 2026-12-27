@@ -1,6 +1,7 @@
 [
   {
     "id": "amor_gastador",
+    "peso": 4, "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [20, 80],
@@ -82,6 +83,7 @@
   },
   {
     "id": "amor_igreja",
+    "peso": 4, "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [20, 75],
