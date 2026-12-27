@@ -17,7 +17,7 @@ Uma vida observada, exportada pelo dono. É uma vida só: serve para achar defei
 - **Toques (I-263):** a tela aceita uma lista de ordens num toque; cada uma continua sendo um comando na gravação.
 - **Observatório (I-262):** a área das frentes e do laboratório sai da ação.
 - **Teste:** `vida-observada.test.ts`.
-@@METAS@@
+- **Metas em 10.000 vidas:** nenhuma cena morta e nenhuma conta quebrada; 16 metas no vermelho, contra 14. As duas novas ficaram por um triz: os segredos (14,8%, meta 15%) e as assinaturas (892, meta 893). O maior save caiu de 1.356 a 1.219 KB, e a descida do mais rico ao mais pobre foi de 2,6% a 2,9% (meta 3,0%). As crises (p99 de 9 anos, meta 8) e a bolsa (0,11, meta 0,2) seguem fora.
 
 ## Portas abertas · 27/12/2026
 
