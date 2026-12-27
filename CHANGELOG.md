@@ -12,6 +12,8 @@ Uma vida observada, exportada pelo dono. É uma vida só: serve para achar defei
 - **Fases (I-259):** com a tendência negativa, os limites de recessão e crise descem junto (`pais.ts › faseDoCrescimento`).
 - **Vendas pela holding (I-261):** `empresa.ts › receberPelaVenda` paga a quem é dono; 15 opções deixaram de ser bloqueadas e o desfecho diz para onde foi o dinheiro.
 - **Cenas:** a vaga em `perdeu_emprego_na_crise` e `e_agora_com_tudo` (acima de R$ 50 milhões).
+- **Coroa:** quem herdou um trono responde a ele antes de tentar um golpe (`fortuna.ts`). O túnel achou o caso.
+- **Assembleia:** recusar o preço da recompra leva à última página do acordo de sócios, uma cena que quase nunca aparecia.
 - **Toques (I-263):** a tela aceita uma lista de ordens num toque; cada uma continua sendo um comando na gravação.
 - **Observatório (I-262):** a área das frentes e do laboratório sai da ação.
 - **Teste:** `vida-observada.test.ts`.

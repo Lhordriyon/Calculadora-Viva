@@ -429,7 +429,7 @@
         "resumo": "recusou o preço para voltar a mandar na empresa",
         "resultado": {
           "texto": "A corretora disse que entendia. Na semana seguinte o preço mudou, e ninguém ligou para contar para que lado.",
-          "efeitos": { "inteligencia": 1, "agendar": [{ "evento": "depois_da_assembleia", "em": 1 }] }
+          "efeitos": { "inteligencia": 1, "agendar": [{ "evento": "a_ultima_pagina", "em": 1 }] }
         }
       },
       {

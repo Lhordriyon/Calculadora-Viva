@@ -313,6 +313,16 @@ describe('tomar o poder', () => {
     expect(e.entidades['pais']!.q['regime']).toBeUndefined();
   });
 
+  it('quem herdou a coroa responde a ela antes de tentar um golpe', () => {
+    const h = herdar(noCargo(adulto(44), 'rei'), 30);
+    Object.assign(h.entidades['eu']!.n, { influencia: 60, dinheiro: 3e10 });
+    h.pendente = null;
+    const golpe = { tipo: 'jogada', id: 'tomar_o_poder', escolha: 1 } as const;
+    expect(motivoParaNaoOperar(h, c, golpe)).toBe('antes, responda se quer o trono que herdou');
+    h.agenda = [];
+    expect(motivoParaNaoOperar(h, c, golpe)).toBeNull();
+  });
+
   it('liderar os quartéis pede coronel ou general', () => {
     const e = adulto(42);
     e.entidades['eu']!.n['influencia'] = 80;

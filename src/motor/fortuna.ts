@@ -16,6 +16,7 @@ import { tipoDe } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { empresaDe } from './empresa.ts';
 import type { Storylet } from './esquema.ts';
+import { sucessaoPendente } from './sucessao.ts';
 import { aplicarEscolha, custoDaEscolha, elegivel, marcarVisto, opcoesDe } from './storylets.ts';
 import { capitalizar, renderizar } from './texto.ts';
 import type { Entrada, EstadoVida, OpcaoPendente } from './tipos.ts';
@@ -56,8 +57,9 @@ export function precoDe(s: Storylet): number {
 /** As jogadas que valem agora, da mais barata à mais cara. */
 export function jogadasDe(e: EstadoVida, c: Conteudo): JogadaDisponivel[] {
   if (!e.vivo || e.pendente) return [];
+  const espera = sucessaoPendente(e);
   return c.jogadas
-    .filter((s) => elegivel(s, e, undefined))
+    .filter((s) => elegivel(s, e, undefined) && !(espera && ehDoPoder(s)))
     .map((s) => {
       const ctx = contexto(e, { ator: undefined, valores: s.valores, trechos: s.trechos });
       const valor = empresaDe(e)?.n['valor'] ?? 0;
@@ -71,6 +73,8 @@ export function motivoParaNaoOperarJogada(e: EstadoVida, c: Conteudo, op: Operac
   const s = c.porId.get(op.id);
   if (!s || tipoDe(s) !== 'jogada') return 'essa jogada não existe';
   if (!elegivel(s, e, undefined)) return 'agora não dá';
+  // Quem herdou um trono responde a ele antes: sem isto, dava para financiar um golpe contra a própria coroa.
+  if (ehDoPoder(s) && sucessaoPendente(e)) return 'antes, responda se quer o trono que herdou';
   const opcao = opcoesDe(e, s, undefined)[op.escolha];
   if (!opcao) return 'escolha uma opção';
   return opcao.disponivel ? null : (opcao.motivo ?? 'agora não dá');
