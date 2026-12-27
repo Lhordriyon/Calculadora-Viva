@@ -6,7 +6,7 @@ A visão: o jogador pensa "eu posso tentar qualquer coisa", e o jogo responde "p
 
 Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jogáveis, medidos, publicados); depois do primeiro, seguir para o próximo nível enquanto os portões passarem, sem esperar ordem. Ao fim de cada incremento, relatório curto: o que mudou, métricas antes e depois, decisões tomadas sozinho, link e o que jogar.
 
-## Onde estamos (26/12/2026)
+## Onde estamos (27/12/2026)
 
 - [x] A história de volta: os defeitos de dezembro corrigidos sobre a versão de 21/12 (`CHANGELOG.md`)
 - [x] Teste antes, escale depois (26/12): a partida do dono na geração 12, o relatório que virou uma linha e a jogada do teste no bairro
@@ -14,7 +14,8 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] O que fica (26/12): quatro histórias do bairro (I-230) e quatro defeitos de causa (I-231)
 - [x] A rede de países, o espaço e as patentes têm dona (26/12, I-251 e I-252)
 - [ ] O dono joga 3 vidas da versão nova e conta o que viu de inédito na 3ª
-- [ ] A próxima fatia, uma de cada vez: envelhecer com escolha (I-232), os cinco pilotos (I-233), herdeiros e objetos (I-234); depois, as nove descobertas em cena (I-245)
+- [x] Uma vida inteira (27/12): 52 cenas (I-232 a I-239, I-241 a I-245 e os desafios da I-211)
+- [ ] A próxima fatia: histórias próprias dentro das 194 nações (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

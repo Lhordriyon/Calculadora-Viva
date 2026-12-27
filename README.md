@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20fica-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1068-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Uma%20vida%20inteira-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1120-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,23 @@
 
 ---
 
-## 🆕 Cada renda na empresa certa · 26/12/2026
+## 🆕 Uma vida inteira · 27/12/2026
+
+Cinquenta e duas histórias novas, da infância à velhice, para quem está começando e para quem já tem bilhões.
+
+- **Envelhecer com escolha.** Sua mãe, seu pai ou sua avó não sobe mais o degrau do ônibus e não quer ficar em casa. Um dia, quem decide por você é o seu filho.
+- **O sapato que molha.** Aos oito, você desmonta um sapato para ver por dentro. A caixa volta décadas depois.
+- **A turma da noite.** Voltar a estudar com sono, trabalho em dupla e uma prova final, ao lado de seu Edmilson.
+- **Na empresa.** Seu irmão salva a maior venda e avisa que vai embora. Uma encomenda enorme paga só em cento e vinte dias, e uma máquina só tem três trabalhos na mesma noite.
+- **O que fica de quem se foi.** Uma caixa de formas de sapato e um caderno de fiado.
+- **A descoberta que bate na porta.** Nove pesquisas suas agora viram uma pergunta: a água chegou à última casa, e a conta também.
+- **Para quem tem fortuna.** Mais cinco testes de bairro (moradia, água, árvores, língua e encosta), cada um com um estrago próprio. E quatro desafios: um tesouro escondido, 24 horas para resolver um problema, um teatro sem plateia comprada e um livro de mil autores.
+
+**Para testar:** viva um adulto com a mãe ou o pai depois dos 74 anos. Com R$ 50 milhões, abra Dinheiro › Brincar de deus e procure “Testar um jeito de morar” e “Inventar um desafio”.
+
+**O que ainda não veio:** robôs que quebram, histórias próprias para os países, uma cena para cada profissão e o valor da rede de países no patrimônio.
+
+## Cada renda na empresa certa · 26/12/2026
 
 A rede de países, o espaço e as patentes pagavam à empresa errada: quem vendia a empresa que montou tudo via o dinheiro cair no caixa de outra do grupo, até no de uma mercearia.
 

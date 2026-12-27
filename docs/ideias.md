@@ -2069,7 +2069,7 @@ De um catálogo de mil ideias do dono (40 temas × 25 formas de gastar) e da par
 
 - **I-209 · Testar uma ideia no bairro.** Feita: três temas (`91-piloto.json`). A medida traz sempre um ganho e um estrago, e espalhar sem consertar costuma espalhar o estrago.
 - **I-210 · Mais temas para o teste.** Candidatos do catálogo: moradia, água, floresta urbana, línguas ameaçadas, preparação para catástrofe. Um tema só entra com um efeito ruim próprio, que mude a decisão.
-- **I-211 · As formas que são histórias.** Do catálogo, três viram cena e não só gasto: a caça ao tesouro, o desafio de 24 horas e o campeonato estranho.
+- **I-211 · As formas que são histórias.** Do catálogo, três viram cena e não só gasto: a caça ao tesouro, o desafio de 24 horas e o campeonato estranho. *(27/12: feita, 59-o-que-se-descobre.json; falta o campeonato estranho.)*
 - **I-212 · As partidas de séculos.** Os saves de antes da etapa 02 têm um PIB que passa de 2^53 reais: a conta segue, sem o último real. Uma reforma da moeda que corte zeros resolveria, mas muda os números de quem joga: é decisão do dono.
 - **I-213 · Mais escolhas para quem já ganhou.** Na partida do dono foram onze escolhas em onze anos, com 156 histórias possíveis. Medir no túnel quantas escolhas por ano tem quem passa de R$ 1 bilhão antes de mexer no ritmo.
 
@@ -2100,20 +2100,20 @@ De um pacote de 36 capítulos que o dono trouxe. Ele deu autonomia com um limite
 
 - **I-230 · Quinze cenas em quatro histórias.** Feita: Lúcia e as sextas da escola, Bia e a voz na gravação, Ravi e a cerca da mata, Odete e os sessenta pares (`59-o-que-fica.json`). Um favor que vira obrigação, uma medida que esconde quem sumiu.
 - **I-231 · Quatro defeitos de causa.** Feita: o preço do teste no bairro só aparecia depois de pago; a pesquisa do conselho terminava como sua; duas recompras viravam uma na ata; o programa do bairro parava sempre pelo mesmo motivo (`test/causas-verdadeiras.test.ts`).
-- **I-232 · Envelhecer com escolha.** Quem criou a van não consegue mais subir o degrau. “Se eu quisesse ficar em casa, tinha mandado entregar o pão.” A disputa é por continuar indo à praça, e a pessoa pode recusar toda ajuda.
-- **I-233 · Cinco pilotos com prejuízos diferentes (abre a I-210).** Moradia (o aluguel expulsa), água (a parte baixa perde o que a alta ganha), árvores (a sombra tira lugar da feira), língua (nove jovens não se reconhecem na escrita escolhida) e preparo para catástrofe.
-- **I-234 · Herdeiros e objetos.** A herança separa dinheiro, promessa, saber e lembrança: a caixa de formas de sapato vai para alguém; o turno voluntário acaba; o projeto aberto pergunta se continua, muda ou fecha.
-- **I-235 · Infância com ofício.** Aos oito, desmontar o sapato para descobrir por que molha; aos 14, levar à feira da escola um projeto que ainda não funciona. A caixa volta décadas depois.
-- **I-236 · Voltar a estudar.** O curso noturno de quem parou: presença, prova e um trabalho em dupla, com o último ônibus no caminho.
-- **I-237 · A sociedade entre irmãos.** A irmã salvou a primeira venda e quer sair para estudar. A dívida paga em dinheiro continua aberta na memória.
-- **I-238 · Tempo livre sem virar carreira.** Roda de canto, estrelas, conserto de brinquedo, costura, cozinha de domingo. Parar não é fracasso.
-- **I-239 · A notícia errada.** Uma foto da fila diz que ninguém se formou. A correção só chega a quem ouviu a primeira versão, e a vaga perdida não volta com desculpa.
+- **I-232 · Envelhecer com escolha.** Quem criou a van não consegue mais subir o degrau. “Se eu quisesse ficar em casa, tinha mandado entregar o pão.” A disputa é por continuar indo à praça, e a pessoa pode recusar toda ajuda. *(27/12: feita, 59-vida-inteira.json.)*
+- **I-233 · Cinco pilotos com prejuízos diferentes (abre a I-210).** Moradia (o aluguel expulsa), água (a parte baixa perde o que a alta ganha), árvores (a sombra tira lugar da feira), língua (nove jovens não se reconhecem na escrita escolhida) e preparo para catástrofe. *(27/12: feita, 91-piloto.json.)*
+- **I-234 · Herdeiros e objetos.** A herança separa dinheiro, promessa, saber e lembrança: a caixa de formas de sapato vai para alguém; o turno voluntário acaba; o projeto aberto pergunta se continua, muda ou fecha. *(27/12: feita em parte, 59-o-que-se-descobre.json: a caixa e o caderno; faltam o turno voluntário e o projeto aberto.)*
+- **I-235 · Infância com ofício.** Aos oito, desmontar o sapato para descobrir por que molha; aos 14, levar à feira da escola um projeto que ainda não funciona. A caixa volta décadas depois. *(27/12: feita, 59-vida-inteira.json.)*
+- **I-236 · Voltar a estudar.** O curso noturno de quem parou: presença, prova e um trabalho em dupla, com o último ônibus no caminho. *(27/12: feita, 59-vida-inteira.json.)*
+- **I-237 · A sociedade entre irmãos.** A irmã salvou a primeira venda e quer sair para estudar. A dívida paga em dinheiro continua aberta na memória. *(27/12: feita, 59-vida-inteira.json.)*
+- **I-238 · Tempo livre sem virar carreira.** Roda de canto, estrelas, conserto de brinquedo, costura, cozinha de domingo. Parar não é fracasso. *(27/12: feita, 59-vida-inteira.json; estrelas, brinquedo e canto; faltam costura e cozinha.)*
+- **I-239 · A notícia errada.** Uma foto da fila diz que ninguém se formou. A correção só chega a quem ouviu a primeira versão, e a vaga perdida não volta com desculpa. *(27/12: feita, 59-o-que-se-descobre.json.)*
 - **I-240 · Nova Serrana, MG.** O polo de calçados como cidade de origem e de mudança; mexe no sorteio do nascimento, e por isso pede medida própria.
-- **I-241 · A encomenda como contrato.** Pares aceitos, adiantamento e vencimento dentro da empresa: é Odete no simulador de empresas.
-- **I-242 · Dois usos para a mesma máquina.** A encomenda e a pesquisa querem o mesmo turno: reduzir, terceirizar ou adiar a manutenção.
-- **I-243 · Vender a conta a receber e a cooperativa de garantia.** Quem compra a dívida assume o atraso; o fundo divide o que tem quando a perda é maior que ele.
-- **I-244 · O que custa caro depois do primeiro bilhão (completa a I-211).** A caça ao tesouro, a plateia que não se compra, o controle que se perde ao dividir a autoria.
-- **I-245 · Treze descobertas, treze consequências (abre a I-206).** Quatro já têm pergunta em cena. Faltam nove: a tarde livre, a torneira da última casa, a roupa sem a foto, a companhia para a praça, o objeto que a moradora quer montar sozinha, o guichê que fechou, a bateria disputada, o diploma que só vale de um lado, a placa ou a bolsa.
+- **I-241 · A encomenda como contrato.** Pares aceitos, adiantamento e vencimento dentro da empresa: é Odete no simulador de empresas. *(27/12: feita, como cena, em 59-o-que-se-descobre.json; o contrato dentro do simulador continua aberto.)*
+- **I-242 · Dois usos para a mesma máquina.** A encomenda e a pesquisa querem o mesmo turno: reduzir, terceirizar ou adiar a manutenção. *(27/12: feita, 59-o-que-se-descobre.json.)*
+- **I-243 · Vender a conta a receber e a cooperativa de garantia.** Quem compra a dívida assume o atraso; o fundo divide o que tem quando a perda é maior que ele. *(27/12: feita, como cena, em 59-o-que-se-descobre.json.)*
+- **I-244 · O que custa caro depois do primeiro bilhão (completa a I-211).** A caça ao tesouro, a plateia que não se compra, o controle que se perde ao dividir a autoria. *(27/12: feita, 59-o-que-se-descobre.json.)*
+- **I-245 · Treze descobertas, treze consequências (abre a I-206).** Quatro já têm pergunta em cena. Faltam nove: a tarde livre, a torneira da última casa, a roupa sem a foto, a companhia para a praça, o objeto que a moradora quer montar sozinha, o guichê que fechou, a bateria disputada, o diploma que só vale de um lado, a placa ou a bolsa. *(27/12: feita, 59-o-que-se-descobre.json.)*
 - **I-246 · Os sete marcos da órbita, revistos.** Cada volta nova da missão começa pelo que faltou na anterior.
 - **I-247 · Robôs que param.** Manutenção, peça e gente treinada: a máquina parada e a peça atrasada no mesmo dia são uma parada só.
 - **I-248 · Duna e Vale de Vidro.** Um porto que fecha parte do ano; um país de duas línguas em que o diploma exige prova em praça pública. Cabem nas 194 nações como histórias próprias.

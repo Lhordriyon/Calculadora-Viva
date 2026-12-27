@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Uma vida inteira · 27/12/2026
+
+- **Conteúdo novo:** `59-vida-inteira.json` (17 cenas: o degrau do ônibus, o sapato, a turma da noite, as três noites do irmão, a terça livre), `59-o-que-se-descobre.json` (23 cenas: nove descobertas em cena, os objetos de quem se foi, a foto da fila, a encomenda grande, os desafios) e 12 cenas em `91-piloto.json` (cinco testes de bairro novos).
+- **A pessoa decide:** aceitar o carro, perdoar e ficar na empresa passam pelo `decide`, com o porquê.
+- **Teste:** `vida-inteira.test.ts` percorre todos os caminhos com o save aberto no meio, confere as contas e garante que nenhum fim de teste de bairro trava o próximo.
+- **Túnel:** `--cenas=arquivo,arquivo` mostra quantas vezes cada cena aconteceu.
+- **Cenas raras:** peso maior para oito que quase não apareciam.
+
 ## Cada renda na empresa certa · 26/12/2026
 
 - **A causa:** `frentes.ts › operadora` escolhia a empresa de mais caixa livre sempre que a escolhida saía do grupo, e a rede de países, o espaço e as patentes pagavam a ela.
