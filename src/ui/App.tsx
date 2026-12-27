@@ -3,7 +3,7 @@ import { conteudo } from '../conteudo.ts';
 import { avisarSeNaoGravar, carregar, confirmarAbertura, escreverSave, gravarJa, salvarDepois, type Save } from '../jogo/salvar.ts';
 import { copiarVida } from '../motor/livro.ts';
 import type { Verbo } from '../motor/constantes.ts';
-import { operar, type Operacao } from '../motor/carteira.ts';
+import { motivoParaNaoOperar, operar, type Operacao } from '../motor/carteira.ts';
 import { lembrarVida } from '../motor/memoria.ts';
 import type { EscolhaOrigem } from '../motor/origem.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
@@ -217,8 +217,8 @@ export function App() {
   }
 
   /** Guarda a vida e o comando que a levou até ali (a gravação do caminho não tomado; caminho.ts). */
-  function concluir(nova: EstadoVida, comando: Comando) {
-    const gravacao = save.gravacao ? { ...save.gravacao, comandos: [...save.gravacao.comandos, comando] } : undefined;
+  function concluir(nova: EstadoVida, comando: Comando, ...mais: Comando[]) {
+    const gravacao = save.gravacao ? { ...save.gravacao, comandos: [...save.gravacao.comandos, comando, ...mais] } : undefined;
     const comGravacao = gravacao ? { gravacao } : {};
     if (!nova.vivo && save.vida?.vivo) {
       guardar({ ...save, vida: nova, memoria: lembrarVida(save.memoria, nova), vidas: save.vidas + 1, ...comGravacao });
@@ -257,17 +257,27 @@ export function App() {
   }
 
   /** Mexer no dinheiro, comprar, tentar vaga e se candidatar não gastam a ficha do ano nem passam o tempo. */
-  function operarDinheiro(op: Operacao) {
+  function operarDinheiro(pedido: Operacao | Operacao[]) {
     if (!vida?.vivo) return;
+    // Uma lista de ordens num toque só (os três editais, os bens parados): cada uma é um comando, como se fosse tocada.
+    const ops = Array.isArray(pedido) ? pedido : [pedido];
     const nova = copiarVida(vida);
+    const feitas: Operacao[] = [];
     try {
-      operar(nova, conteudo, op);
+      for (const op of ops) {
+        // A ordem que não cabe mais (o caixa acabou na anterior) fica de fora; as outras valem.
+        if (motivoParaNaoOperar(nova, conteudo, op)) continue;
+        operar(nova, conteudo, op);
+        feitas.push(op);
+      }
     } catch {
       return;
     }
+    const [primeira, ...outras] = feitas.map((op): Comando => ({ t: 'operar', op }));
+    if (!primeira) return;
     // A jogada conta uma história: a folha fecha para ela aparecer na linha do tempo (e uma ida à Lua pode acabar a vida).
-    if (op.tipo === 'jogada' || nova.pendente) setFolha(null);
-    concluir(nova, { t: 'operar', op });
+    if (feitas.some((op) => op.tipo === 'jogada') || nova.pendente) setFolha(null);
+    concluir(nova, primeira, ...outras);
   }
 
   function responder(indice: number) {

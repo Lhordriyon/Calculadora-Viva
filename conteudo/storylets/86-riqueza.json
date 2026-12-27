@@ -152,8 +152,6 @@
       {
         "texto": "Vender a preço de banana",
         "resumo": "vendeu o negócio da família na crise",
-        "condicoes": { "empresa.dona": "eu" },
-        "bloqueio": "a empresa é da holding: quem vende é a controladora dela",
         "resultado": {
           "texto": "Um grupo grande comprou tudo por {venda}, uma fração do que valia. Você ficou com o dinheiro e com a culpa dos almoços de domingo.",
           "efeitos": {
@@ -212,6 +210,16 @@
     "texto": "{ator.quem} perdeu o emprego na {fase} e está mandando currículo até para vaga que nem existe.",
     "resumo": "viu {ator.quem} perder o emprego na crise",
     "escolhas": [
+      {
+        "texto": "Dar uma vaga na sua empresa",
+        "resumo": "deu a {ator.quem} uma vaga na própria empresa",
+        "condicoes": { "empresa.valor": { "min": 100000 } },
+        "bloqueio": "você não tem empresa",
+        "resultado": {
+          "texto": "{ator} começou na segunda. Na primeira semana, chamou você pelo apelido no meio de uma reunião.",
+          "efeitos": { "ator.vinculo": 8, "empresa.tracao": -1, "felicidade": 2 }
+        }
+      },
       {
         "texto": "Indicar para uma vaga",
         "resumo": "indicou {ator.quem} para uma vaga",

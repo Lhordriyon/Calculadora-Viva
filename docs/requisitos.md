@@ -172,3 +172,6 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Cada contrato de obra prende 5% do valor no caixa de quem ganhou até a entrega; a multa do atraso é paga inteira: caixa, fiadora, dívida no banco | agente (27/12) | o mesmo caixa garantia todas as obras, e a multa sumia quando faltava dinheiro |
 | Vender a operação num país devolve 70% do que custaria montá-la hoje | agente (27/12) | entrar barato e sair pelo preço cheio era lucro sem risco |
 | Território e mercado continuam medidas diferentes: presença é lugar, população atendida é gente | agente (27/12) | um país pequeno conta igual no mapa e pouco no mercado |
+| Recessão é cair abaixo da tendência; um país que volta devagar ao próprio tamanho não está em uma | agente (27/12) | vinte anos seguidos de recessão com o desemprego normal |
+| A venda de uma empresa paga a quem é dono dela: quem joga ou a holding | agente (27/12) | a oferta chegava com a única opção de verdade travada |
+| A lista de ordens num toque grava um comando por ordem | agente (27/12) | a gravação e o caminho não tomado refazem a vida igual |

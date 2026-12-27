@@ -53,7 +53,7 @@ interface Props {
   aoExpansao?: () => void;
   vida: EstadoVida;
   conteudo: Conteudo;
-  aoOperar: (op: Operacao) => void;
+  aoOperar: (op: Operacao | Operacao[]) => void;
   aoFechar: () => void;
 }
 
@@ -908,6 +908,9 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   const [item, setItem] = useState<string | null>(null);
   const [vendendo, setVendendo] = useState<string | null>(null);
   const meus = bensDe(vida);
+  // Quem herda um armário cheio vendia peça por peça (numa partida de verdade, dezessete toques): tudo o que não é a casa sai de uma vez.
+  const soltos = meus.filter((b) => !b.q['moradia'] && defDoBem(conteudo, b) && (b.n['financiado'] ?? 0) < 1);
+  const porTodos = soltos.reduce((s, b) => s + (b.n['valor'] ?? 0) * (ehImovel(defDoBem(conteudo, b)!) ? 0.94 : 1), 0);
   const loja = conteudo.mundo.bens.filter((b) => b.categoria === categoria);
   const def = conteudo.mundo.bens.find((b) => b.id === item);
   const aVista: Operacao | null = def ? { tipo: 'comprar', item: def.id } : null;
@@ -920,6 +923,23 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
       <legend>Imóveis e bens</legend>
       {meus.length === 0 && <p class="nota">Nada no seu nome ainda. Casa própria corta o aluguel; imóvel alugado paga todo mês; iate, jatinho e jornal dão influência.</p>}
       {meus.length > 0 && <p class="nota ensina">Reformar aumenta o valor e o aluguel (de oito em oito anos). Abrir para o bairro dá fama, influência e uma casa cheia.</p>}
+      {soltos.length >= 3 &&
+        (vendendo === 'todos' ? (
+          <div class="escolhas-origem">
+            <button type="button" class="botao" onClick={() => { setVendendo(null); aoOperar(soltos.map((b) => ({ tipo: 'venderBem', id: b.id }))); }}>
+              Vender os {soltos.length} por {formatarDinheiro(porTodos)}
+            </button>
+            <button type="button" class="botao secundario" onClick={() => setVendendo(null)}>
+              Ficar
+            </button>
+          </div>
+        ) : (
+          <div class="escolhas-origem">
+            <button type="button" class="chip-origem" onClick={() => setVendendo('todos')}>
+              Vender tudo, menos {meus.some((b) => b.q['moradia']) ? 'a casa' : 'o financiado'}
+            </button>
+          </div>
+        ))}
       {meus.map((b) => {
         const d = defDoBem(conteudo, b);
         if (!d) return null;

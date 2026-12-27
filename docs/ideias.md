@@ -2132,3 +2132,14 @@ De um pacote de auditoria da versão dos países de verdade, com 36 cenas. Os de
 
 - **I-257 · Trinta e tantos defeitos de causa e de conta.** O contrato dava garantia com o mesmo caixa várias vezes, o bônus de um ano valia para outra empresa, sair de um país rendia mais do que entrar, a multa do atraso sumia quando faltava caixa, o sorteio de um lance mudava o de outro. Cada um tem teste em `test/depois-da-entrega.test.ts`. O mercado e o território continuam medidas diferentes, de propósito: população atendida é gente, presença é lugar.
 - **I-258 · Seis histórias que continuam as sextas.** Odete e a encomenda da escola, a chave de Lúcia, a cadeira a menos na mesa de quem perdeu a maioria, a obra e os dois inauguradores, o que a rádio não gravou, a aluna da oficina que escreve da órbita. Cada uma anda sozinha, tem saída sem dinheiro e só cita o que aconteceu. Feito em 27/12, 28 cenas em `59-portas-abertas.json`.
+
+## A partida observada · 27/12/2026
+
+De uma vida exportada pelo dono (um grupo de 24 empresas, sexta geração).
+
+- **I-259 · A volta ao tamanho não é recessão.** Com a produção acima da renda potencial, a tendência fica negativa e os limites fixos chamavam vinte anos de recessão. A fase passa a olhar o desvio da tendência quando ela é negativa. Feito em 27/12.
+- **I-260 · O emprego anda com a produtividade.** Vendas pela produtividade de 2026 davam um quarto do país empregado por 6% do PIB. Feito em 27/12.
+- **I-261 · Evento com uma opção só.** As ofertas pela empresa da holding, o "e agora?" de quem já tem fortuna e a vaga negada por quem tem 24 empresas. Feito em 27/12.
+- **I-262 · O observador separa o que se faz com o dinheiro.** Doar, governar e planejar filhos contavam como empresa. Feito em 27/12.
+- **I-263 · Uma ordem para a lista.** Quarenta e dois lances e dezessete vendas de bens, um por um. Feito em 27/12.
+- **I-264 · Acontecimentos na escala da fortuna.** De 44 escolhas, 5 mexeram menos de 0,001% do patrimônio. Rever quais ainda têm peso na história e quais deviam parar de aparecer para quem tem trilhões.

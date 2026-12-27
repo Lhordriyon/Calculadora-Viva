@@ -22,7 +22,7 @@ import type { EstadoVida } from '../motor/tipos.ts';
 interface Props {
   vida: EstadoVida;
   conteudo: Conteudo;
-  aoOperar: (op: Operacao) => void;
+  aoOperar: (op: Operacao | Operacao[]) => void;
   aoFechar: () => void;
 }
 
@@ -590,7 +590,7 @@ export function Pais({ vida, conteudo, aoOperar, aoFechar, aoExpansao }: Props &
           ))}
         </nav>
         <p class="meta">
-          {fase === 'normal' ? 'Economia normal' : capitalizar(defFase(conteudo, fase).nome)} · governo: <b>{nomeDoGoverno(vida, conteudo)}</b>
+          {fase === 'normal' ? ((vida.entidades['pais']?.n['crescimento'] ?? 0) < 0 ? 'O país encolhe devagar' : 'Economia normal') : capitalizar(defFase(conteudo, fase).nome)} · governo: <b>{nomeDoGoverno(vida, conteudo)}</b>
           {inimigoDe(vida) ? ` · em guerra com os ${inimigoDe(vida)!.t['paises']}` : ''}
           {bloco?.eleito !== false && !governa ? (eleicao === vida.ano ? ' · eleição para presidente neste ano' : ` · próxima eleição para presidente em ${eleicao}`) : ''}
         </p>

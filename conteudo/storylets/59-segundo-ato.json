@@ -370,6 +370,52 @@
     "intervalo": 2
   },
   {
+    "id": "e_agora_com_tudo",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 2,
+    "texto": "Faz um ano que o sonho chegou, e dinheiro nunca foi o que faltou. Na festa, alguém pergunta qual é o próximo. A mesa fica quieta, e você percebe que a pergunta era de verdade.",
+    "resumo": "se perguntou o que ainda queria, já tendo quase tudo",
+    "escolhas": [
+      {
+        "texto": "Dar a volta ao mundo, sem comitiva",
+        "resumo": "pôs na cabeça dar a volta ao mundo sem comitiva",
+        "resultado": {
+          "texto": "Você comprou uma mochila. A segurança comprou onze iguais, para disfarçar.",
+          "efeitos": { "sonhar": "volta_ao_mundo" }
+        }
+      },
+      {
+        "texto": "Governar o país",
+        "resumo": "pôs na cabeça governar o país",
+        "condicoes": { "cargo": false },
+        "bloqueio": "você já tem um cargo",
+        "resultado": {
+          "texto": "Você perguntou quanto custava. Pela primeira vez em anos, a resposta foi que não estava à venda, e isso deu vontade.",
+          "efeitos": { "sonhar": "presidencia" }
+        }
+      },
+      {
+        "texto": "Ver os netos crescerem",
+        "resumo": "pôs na cabeça ver os netos crescerem",
+        "condicoes": { "filhos": { "min": 1 } },
+        "bloqueio": "sem filhos, não há netos",
+        "resultado": {
+          "texto": "Você mandou baixar uma prateleira da biblioteca até a altura do joelho.",
+          "efeitos": { "sonhar": "os_netos" }
+        }
+      },
+      {
+        "texto": "Não querer nada por um tempo",
+        "resumo": "passou um tempo sem querer nada",
+        "resultado": {
+          "texto": "Foi mais difícil do que construir tudo. Na terceira semana, você aprendeu a fazer pão.",
+          "efeitos": { "felicidade": 5, "saude": 2 }
+        }
+      }
+    ]
+  },
+  {
     "id": "o_sonho_que_ficou",
     "apenasAgendado": true,
     "texto": "O sonho que você carregou por tanto tempo ainda aparece de vez em quando: [numa música no rádio, numa vitrine, numa conversa|no álbum de fotos, na gaveta, no nome de uma rua|num cheiro, num programa de TV, na pergunta de um sobrinho]. Ele não veio. A pergunta é o que fazer com o espaço que ficou.",

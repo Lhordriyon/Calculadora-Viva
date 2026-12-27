@@ -18,7 +18,7 @@ import { descreverOrigem } from '../motor/virada.ts';
 import { anos } from './formato.ts';
 
 /** Para quem vai tudo: a escolha do testamento (sem ficha, a qualquer hora). */
-function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: Conteudo; aoOperar: (op: Operacao) => void }) {
+function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: Conteudo; aoOperar: (op: Operacao | Operacao[]) => void }) {
   const eu = vida.entidades['eu']!;
   const atual = (eu.t['testamento'] ?? '') as Destino;
   const nome = (id: string): string => vida.entidades[id]?.nome ?? '';
@@ -235,7 +235,7 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
 }
 
 /** O que a pessoa está tentando (ambicoes.ts), a chance de dar certo e a ajuda de quem joga. */
-function Plano({ vida, conteudo, en, aoOperar }: { vida: EstadoVida; conteudo: Conteudo; en: Entidade; aoOperar: (op: Operacao) => void }) {
+function Plano({ vida, conteudo, en, aoOperar }: { vida: EstadoVida; conteudo: Conteudo; en: Entidade; aoOperar: (op: Operacao | Operacao[]) => void }) {
   const plano = planoDe(conteudo, en);
   if (!plano) return null;
   const falta = faltaNoPlano(vida, conteudo, en);
@@ -274,7 +274,7 @@ function Barra({ rotulo, valor, cor }: { rotulo: string; valor: number; cor: str
 interface Props {
   vida: EstadoVida;
   conteudo: Conteudo;
-  aoOperar: (op: Operacao) => void;
+  aoOperar: (op: Operacao | Operacao[]) => void;
   /** Fazer algo com uma pessoa: gasta uma ficha do ano, como o verbo (e a folha fecha para a história contar). */
   aoAgir: (verbo: Verbo, escolha: { id: string; ator: string }) => void;
   aoFechar: () => void;

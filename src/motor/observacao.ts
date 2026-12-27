@@ -243,8 +243,15 @@ const VERBO_AREA: Record<string, Area> = { estudar: 'estudo', trabalhar: 'carrei
 /** Os storylets e as operações de doação (a fundação, a cura, a cozinha, o testamento para uma causa). */
 const FILANTROPICO = /fundacao|cura_de_doenca|caridade|doa(r|cao)|hospital_da|cozinha_da|solidari/;
 
-/** A área de uma operação da folha, pelo tipo dela. */
-export function areaDaOperacao(tipo: string): Area {
+/** As frentes e o laboratório são muitas decisões num tipo só: a área sai da ação (I-262). */
+const ACAO_AREA: Record<string, Area> = {
+  feito: 'filantropia', apoiar: 'relacoes', reformar: 'bens', ministro: 'politica', autonomia: 'politica', emprestar: 'investimentos',
+  chefe: 'grupo', operadora: 'grupo', postura: 'diplomacia', salario: 'carreira', bonus: 'carreira', familia: 'familia',
+};
+
+/** A área de uma operação da folha, pelo tipo dela (e pela ação, nas frentes e no laboratório). */
+export function areaDaOperacao(tipo: string, acao = ''): Area {
+  if (tipo === 'frente' || tipo === 'horizonte') return tipo === 'frente' && acao === 'abrir' ? 'filantropia' : (ACAO_AREA[acao] ?? 'empresa');
   if (['aplicar', 'resgatar', 'perfil', 'comprarTitulo', 'venderTitulo', 'titulo'].includes(tipo)) return 'investimentos';
   if (tipo === 'padrao') return 'dinheiro';
   if (['quitar', 'renegociar', 'emprestimo', 'pagar'].includes(tipo)) return 'dividas';
@@ -567,7 +574,7 @@ export function observarComando(o: Observando, e: EstadoVida, c: Conteudo, memor
   }
   const tipo = cmd.t === 'escolher' ? 'escolha' : cmd.t === 'agir' ? 'acao' : cmd.t === 'operar' ? 'operacao' : 'ano';
   const ref = cmd.t === 'escolher' ? (refDoEvento ?? '?') : cmd.t === 'agir' ? `${cmd.verbo}:${cmd.escolha?.id ?? ''}` : cmd.t === 'operar' ? cmd.op.tipo : 'ano';
-  const area: Area = cmd.t === 'escolher' ? 'evento' : cmd.t === 'agir' ? (VERBO_AREA[cmd.verbo] ?? 'evento') : cmd.t === 'operar' ? areaDaOperacao(cmd.op.tipo) : 'evento';
+  const area: Area = cmd.t === 'escolher' ? 'evento' : cmd.t === 'agir' ? (VERBO_AREA[cmd.verbo] ?? 'evento') : cmd.t === 'operar' ? areaDaOperacao(cmd.op.tipo, 'acao' in cmd.op ? String(cmd.op.acao) : '') : 'evento';
   const registro: Registro = {
     n: o.vida.registros.length,
     ano: anoAntes,

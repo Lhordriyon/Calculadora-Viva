@@ -426,6 +426,18 @@ function encerrar(e: EstadoVida, reg: Mudanca[], id = PRINCIPAL, sustento?: { pa
   }
 }
 
+/** O dinheiro da venda vai para quem é dono: a conta de quem joga ou o caixa da controladora (que vale o que tem). */
+function receberPelaVenda(e: EstadoVida, reg: Mudanca[], emp: Entidade, preco: number): void {
+  if (!(preco > 0)) return;
+  const acima = donaDe(emp)[0] === '#' ? empresaDoRegistro(e, donaDe(emp)) : undefined;
+  if (!acima || acima.vivo === false) {
+    movimentar(e, reg, { dinheiro: preco, contraparte: 'mercado' });
+    return;
+  }
+  somar(e, reg, acima.id, 'caixa', preco, 'venda', 'mercado');
+  somar(e, reg, acima.id, 'valor', preco, 'empresa');
+}
+
 /** Vende esta fração da parte de quem joga, pelo valor de agora vezes o prêmio, menos o desconto da dependência. Vendeu tudo, a empresa sai da vida. Devolve o preço. */
 export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premio = 1, id = PRINCIPAL): number {
   const emp = empresaDe(e, id);
@@ -436,7 +448,7 @@ export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premi
   // indireta vendida com a controladora também precisa ser paga. O que ela montou nas frentes vai com ela, e entra nos dois.
   const base = Math.max(0,emp.n.valor ?? 0) + (parte-vendida < .005 ? valorDasFrentes(emp) : valorDasParticipacoes(e,emp));
   const preco = base * vendida * premio * (1 - descontoDaDependencia(e, id));
-  if (preco > 0) movimentar(e, reg, { dinheiro: preco, contraparte: 'mercado' });
+  receberPelaVenda(e, reg, emp, preco);
   if (parte - vendida < 0.005) encerrar(e, reg, id);
   else somar(e, reg, id, 'participacao', -vendida);
   return preco;
@@ -484,7 +496,8 @@ export function fecharEmpresa(e: EstadoVida, reg: Mudanca[], sobra: number, id =
  * alguma; senão, a que tiver mais (a concorrente comprada vem com as dela).
  */
 export function empresaComSubsidiarias(e: EstadoVida): string | undefined {
-  const minhas = empresasDe(e).filter((x) => donaDe(x) === 'eu' && (x.n['subsidiarias'] ?? 0) >= 1);
+  // As da holding também são do grupo: a venda delas paga à holding.
+  const minhas = empresasDe(e).filter((x) => donaDe(x) !== 'mercado' && (x.n['subsidiarias'] ?? 0) >= 1);
   if (minhas.some((x) => x.id === PRINCIPAL)) return PRINCIPAL;
   return minhas.sort((a, b) => (b.n['subsidiarias'] ?? 0) - (a.n['subsidiarias'] ?? 0))[0]?.id;
 }
@@ -503,7 +516,7 @@ export function venderSubsidiarias(e: EstadoVida, c: Conteudo, reg: Mudanca[], p
   if (emp.n['demanda'] !== undefined) somar(e, reg, id, 'demanda', -(emp.n['demanda'] ?? 0) * Math.min(1, fracao), 'negocio');
   somar(e, reg, id, 'subsidiarias', -vendidas);
   const preco = fatia * (emp.n['participacao'] ?? 1) * premio;
-  if (preco > 0) movimentar(e, reg, { dinheiro: preco, contraparte: 'mercado' });
+  receberPelaVenda(e, reg, emp, preco);
   return { preco, vendidas };
 }
 

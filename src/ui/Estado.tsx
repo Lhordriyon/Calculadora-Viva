@@ -2,6 +2,7 @@
 import { useState } from 'preact/hooks';
 import { ANOS_DE_CONTRATO, chanceDoLance, contratoAte, editaisDoAno, ehAutonoma, emContrato, fiadora, MINISTERIOS, ministroDe, PERFIS_DE_MINISTRO, PRECOS_DO_LANCE, type PerfilDeMinistro, type PrecoDoLance } from '../motor/estado.ts';
 import { empresasDe, refDaEmpresa } from '../motor/campos.ts';
+import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import { num, orgao, txt } from '../motor/frentes.ts';
 import { motivoParaNaoGovernar } from '../motor/pais.ts';
 import { formatarDinheiro as reais } from '../motor/texto.ts';
@@ -80,6 +81,7 @@ export function Licitacoes(p: PropsDaFrente) {
   const [preco, setPreco] = useState<PrecoDoLance>('justo');
   const editais = editaisDoAno(vida, conteudo);
   const contratos = conteudo.frentes.obras.filter((o) => emContrato(vida, o.id));
+  const abertos = editais.filter((x) => motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'lance', id: x.obra.id, preco }) === null);
   return (
     <>
       <p class="nota ensina">
@@ -106,6 +108,11 @@ export function Licitacoes(p: PropsDaFrente) {
         </div>
         <p class="nota">{PRECOS_DO_LANCE[preco].frase}</p>
       </div>
+      {abertos.length > 1 && (
+        <button type="button" class="botao" style="margin-bottom: 10px" onClick={() => p.aoOperar(abertos.map((x): Operacao => ({ tipo: 'frente', acao: 'lance', id: x.obra.id, preco })))}>
+          Disputar os {abertos.length} de uma vez
+        </button>
+      )}
       {editais.map((x) => (
         <div class="bem-meu" key={x.obra.id}>
           <p>

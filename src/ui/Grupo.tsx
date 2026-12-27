@@ -356,7 +356,7 @@ function Unidades({ vida, conteudo, aoOperar, emp }: Base & { emp: Entidade }) {
       </p>
       <ul class="arvore" aria-label="Unidades">
         {lista.map((u) => {
-          const conta = contaDaUnidade(vida, conteudo, u, eco.giro, eco.fixo, eco.margem, empregosDe(conteudo, emp));
+          const conta = contaDaUnidade(vida, conteudo, u, eco.giro, eco.fixo, eco.margem, empregosDe(conteudo, emp, vida.ano));
           return (
             <li key={u.id}>
               <b>

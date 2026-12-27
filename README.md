@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Portas%20abertas-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1148-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Partida%20observada-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1149-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,23 @@
 
 ---
 
-## 🆕 Portas abertas · 27/12/2026
+## 🆕 A partida observada · 27/12/2026
+
+O dono jogou uma vida de fortuna e mandou o arquivo de "O seu jeito de jogar". Ele mostrou onde o jogo travava, e cada causa foi corrigida.
+
+- **Empregos do tamanho do país.** Um grupo empregava um quarto do Brasil para produzir 6% dele. Agora cada pessoa produz mais conforme o mundo avança, e a mesma venda pede menos gente.
+- **Recessão que não acabava.** Vinte anos seguidos de "recessão" eram um país rico voltando devagar ao tamanho normal. Recessão agora é cair abaixo do esperado, e a folha País diz quando ele só encolhe devagar.
+- **Empresa da holding pode ser vendida.** As ofertas chegavam com o botão travado. Agora você decide, e o dinheiro entra no caixa da holding.
+- **Vaga para quem perdeu o emprego.** Dono de empresa pode contratar a pessoa.
+- **E agora, com tudo?** Quem realiza um sonho já sendo muito rico recebe uma pergunta feita para ele.
+- **Menos toques.** Um botão disputa todas as licitações do ano, e um botão para vender os bens parados de uma vez, menos a casa.
+- **O seu jeito de jogar** reconhece doações, política e família, que antes contavam como empresa.
+
+**Para testar:** com uma holding, aceite uma oferta de compra e veja o caixa dela. Na folha País, use "Disputar os 3 de uma vez".
+
+**O que ainda não veio:** alguns acontecimentos de quem tem trilhões ainda falam de valores pequenos demais para essa fortuna. Histórias próprias de cada país, robôs que quebram e uma cena para cada profissão também esperam.
+
+## Portas abertas · 27/12/2026
 
 Vinte e oito cenas em seis histórias que duram anos, e mais de trinta defeitos corrigidos na causa.
 

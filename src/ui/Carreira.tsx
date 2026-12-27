@@ -18,7 +18,7 @@ import type { EstadoVida } from '../motor/tipos.ts';
 interface Props {
   vida: EstadoVida;
   conteudo: Conteudo;
-  aoOperar: (op: Operacao) => void;
+  aoOperar: (op: Operacao | Operacao[]) => void;
   aoFechar: () => void;
 }
 

@@ -9,7 +9,7 @@ import type { EstadoVida } from '../motor/tipos.ts';
 export interface PropsDaFrente {
   vida: EstadoVida;
   conteudo: Conteudo;
-  aoOperar: (op: Operacao) => void;
+  aoOperar: (op: Operacao | Operacao[]) => void;
 }
 
 export function Fazer({ vida, conteudo, aoOperar, op, children, secundario = false }: PropsDaFrente & { op: EscolhaDeFrente; children: ComponentChildren; secundario?: boolean }) {

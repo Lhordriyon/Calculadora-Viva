@@ -18,6 +18,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Os 194 países de verdade (27/12, I-255; fontes em `docs/paises.md`)
 - [x] Os quatro blocos lá de fora de verdade (27/12, I-256)
 - [x] Portas abertas (27/12): 28 cenas (I-258) e os defeitos da auditoria das frentes (I-257)
+- [x] A partida observada (27/12, I-259 a I-263): o que o arquivo do dono mostrou, corrigido na causa
 - [ ] A próxima fatia: histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)

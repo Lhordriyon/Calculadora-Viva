@@ -20,7 +20,7 @@
  * do mercado (ou do país de fora que compra), os custos vão para o mercado, o imposto para o Tesouro e os dividendos
  * para quem joga (a parte dele) e para os outros sócios.
  */
-import { valorDasParticipacoes } from './campos.ts';
+import { fronteiraEm, valorDasParticipacoes } from './campos.ts';
 import { distribuicao, remunerar, sisicAtivo } from './mandato-sisic.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import { influenciaNegocios, influenciaPolitica } from './influencia.ts';
@@ -177,22 +177,26 @@ export function exportacaoDe(e: EstadoVida, emp: Entidade): number {
   return (emp.n['demanda'] ?? 0) * FATIA_DA_EXPORTACAO * Math.sqrt(relacao) * crescimento * (pais.q['acordo'] ? 1.3 : 1);
 }
 
-/** Pessoas trabalhando lá: as vendas (ou a capacidade, no ano em que ainda não vendeu) pela produtividade do setor. */
-export function empregosDe(c: Conteudo, emp: Entidade): number {
+/**
+ * Pessoas trabalhando lá: as vendas (ou a capacidade, no ano em que ainda não vendeu) pela produtividade do setor, que
+ * anda com a fronteira do mundo (campos.ts). Com a de 2026 para sempre, um grupo de 2390 empregava um quarto do país
+ * para produzir 6% dele (I-260).
+ */
+export function empregosDe(c: Conteudo, emp: Entidade, ano: number): number {
   const eco = economiaDo(c.setores.get(emp.t['setor'] ?? ''));
   const base = Math.max(emp.n['receita'] ?? 0, (emp.n['capacidade'] ?? 0) * 0.5);
-  return Math.max(1, Math.round(base / eco.produtividade));
+  return Math.max(1, Math.round(base / (eco.produtividade * Math.max(1, fronteiraEm(ano)))));
 }
 
 /** Os empregos de todas as unidades: as que produzem (pelas vendas) e as de apoio (pelo porte). */
 export function funcionariosDe(e: EstadoVida, c: Conteudo, emp: Entidade): number {
-  return Math.round(empregosDe(c, emp) + equipeDoApoio(e, emp));
+  return Math.round(empregosDe(c, emp, e.ano) + equipeDoApoio(e, emp) / Math.max(1, fronteiraEm(e.ano)));
 }
 
 /** Os empregos que a empresa tem na cidade de quem joga (as unidades que ficam nela). */
 export function empregosNaCidadeDe(e: EstadoVida, c: Conteudo, emp: Entidade): number {
   const cidade = e.entidades['lugar']?.nome ?? '';
-  return empregosDe(c, emp) * parteNaCidade(e, emp, cidade) + equipeDoApoio(e, emp, cidade);
+  return empregosDe(c, emp, e.ano) * parteNaCidade(e, emp, cidade) + equipeDoApoio(e, emp, cidade) / Math.max(1, fronteiraEm(e.ano));
 }
 
 // ---------------------------------------------------------------- o começo do negócio

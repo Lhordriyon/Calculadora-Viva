@@ -492,8 +492,6 @@
       {
         "texto": "Vender uma parte para encerrar o caso",
         "resumo": "vendeu parte da empresa para encerrar uma investigação de monopólio",
-        "condicoes": { "empresa.dona": "eu" },
-        "bloqueio": "a empresa é da holding: quem vende é a controladora dela",
         "resultado": {
           "texto": "Você vendeu uma fatia para um concorrente e o caso foi arquivado. O truste encolheu, mas ficou seu.",
           "efeitos": { "venderEmpresa": { "fracao": 0.25, "premio": 0.9 }, "empresa.tracao": -3 }

@@ -95,11 +95,14 @@ export function defFase(c: Conteudo, fase: Fase): DefFase {
 /** O nome do crescimento: expansão, normal, recessão ou crise. Sair da fase em que se está pede uma folga. */
 export function faseDoCrescimento(g: number, atual: Fase = 'normal', potencial: number = CRESCIMENTO_POTENCIAL): Fase {
   // Aquecida é crescer acima do potencial (etapa 02); com o potencial de 2%, os 4% de sempre. Encolhendo, nunca.
+  // Um país que volta devagar ao próprio tamanho encolhe um pouco todo ano: isso é a tendência dele, e não uma recessão
+  // de vinte anos (I-259). Recessão é cair abaixo do que já se esperava; crise, muito abaixo.
+  const tendencia = Math.min(0, potencial);
   const expansao = Math.max(0, potencial + AQUECIDA_ACIMA_DO_POTENCIAL) - (atual === 'expansao' ? FOLGA_DAS_FASES.expansao : 0);
   const folga = atual === 'recessao' ? FOLGA_DAS_FASES.recessao : atual === 'crise' ? FOLGA_DAS_FASES.crise : 0;
   if (g >= expansao && g >= 0) return 'expansao';
-  if (g >= LIMITES_DAS_FASES.normal + folga) return 'normal';
-  if (g >= LIMITES_DAS_FASES.recessao + (atual === 'crise' ? FOLGA_DAS_FASES.crise : 0)) return 'recessao';
+  if (g >= LIMITES_DAS_FASES.normal + tendencia + folga) return 'normal';
+  if (g >= LIMITES_DAS_FASES.recessao + tendencia + (atual === 'crise' ? FOLGA_DAS_FASES.crise : 0)) return 'recessao';
   return 'crise';
 }
 

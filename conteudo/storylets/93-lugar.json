@@ -603,11 +603,7 @@
             },
             "felicidade": 2
           }
-        },
-        "condicoes": {
-          "empresa.dona": "eu"
-        },
-        "bloqueio": "a empresa é da holding: quem vende é a controladora dela"
+        }
       },
       {
         "texto": "Vender metade e virar sócio dele",
@@ -621,11 +617,7 @@
             },
             "eu.influencia": 2
           }
-        },
-        "condicoes": {
-          "empresa.dona": "eu"
-        },
-        "bloqueio": "a empresa é da holding: quem vende é a controladora dela"
+        }
       },
       {
         "texto": "Dizer que não está à venda",

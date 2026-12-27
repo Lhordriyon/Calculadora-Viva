@@ -142,6 +142,13 @@ function contato(e: EstadoVida, reg: Mudanca[], procurado?: string): void {
   }
 }
 
+/** A venda de uma empresa da holding paga à holding (empresa.ts › receberPelaVenda): o desfecho diz onde o dinheiro caiu. */
+function paraOndeFoi(e: EstadoVida, reg: readonly Mudanca[]): string {
+  const m = reg.find((x) => x.r === 'venda' && x.c.endsWith('.caixa') && (x.d ?? 0) > 0);
+  const nome = m && e.entidades[m.c.split('.')[0]!]?.nome;
+  return nome ? ` O dinheiro foi para o caixa da ${nome}, a dona dela.` : '';
+}
+
 /**
  * Storylet sem escolha: aplica os efeitos (e o teste, se houver) e lança a
  * entrada no livro com a causa dada (diretor, personagem ou ação).
@@ -183,7 +190,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, s: Storylet, ator: s
       entrada.resposta = sim ? 'sim' : 'nao';
     }
     aplicarEfeitos(e, c, r.efeitos, ef);
-    entrada.resultado = textoDoDesfecho(e, r, contexto(e, op));
+    entrada.resultado = textoDoDesfecho(e, r, contexto(e, op)) + paraOndeFoi(e, reg);
     if (r.resumo) resumo = r.resumo;
     morte ??= r.efeitos?.morte;
   }
@@ -324,7 +331,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   const ctx = contexto(e, { ator, valores: ef.valores, trechos: s.trechos, apelidos, ...(porque ? { textos: { porque: porque.texto } } : {}) });
   entrada.resumo = renderizar(s.resumo, ctx);
   entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx) };
-  entrada.resultado = textoDoDesfecho(e, resultado, ctx);
+  entrada.resultado = textoDoDesfecho(e, resultado, ctx) + paraOndeFoi(e, reg);
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   reorganizarGrupo(e, reg);

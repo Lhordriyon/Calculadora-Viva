@@ -15,7 +15,7 @@ import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import type { DefProjeto } from './esquema.ts';
 import { definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
-import { filhosVivos } from './campos.ts';
+import { filhosVivos, patrimonioTotal } from './campos.ts';
 import { FELICIDADE_DA_CONQUISTA, FELICIDADE_DA_DESISTENCIA, FELICIDADE_DO_PRAZO_VENCIDO, MAX_PROJETOS, MAX_SONHOS } from './regras.ts';
 import { temRelacao } from './relacoes.ts';
 import { capitalizar, renderizar } from './texto.ts';
@@ -31,6 +31,8 @@ export const qualidadeDoProjeto = (id: string): string => `projeto_${id}`;
  */
 export const diaDoSonho = (id: string): string => `o_dia_do_sonho_${id}`;
 export const E_AGORA = 'e_agora';
+/** A mesma pergunta para quem já tem a fortuna: a de sempre chegava com uma opção só aberta (I-261). */
+export const E_AGORA_COM_TUDO = 'e_agora_com_tudo';
 export const SONHO_QUE_FICOU = 'o_sonho_que_ficou';
 /** A pasta do sonho (bloco S3): a cena do primeiro ano de quem herdou um sonho. */
 export const PASTA_DO_SONHO = 'a_pasta_do_sonho';
@@ -188,7 +190,7 @@ function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
   lancar(e, entrada, reg);
   if (!p.def.sonho) return;
   if (fim === 'conquista' && c.porId.has(diaDoSonho(p.def.id))) e.agenda.push({ evento: diaDoSonho(p.def.id), ano: e.ano, origem: entrada.id });
-  e.agenda.push({ evento: fim === 'conquista' ? E_AGORA : SONHO_QUE_FICOU, ano: e.ano + 1, origem: entrada.id });
+  e.agenda.push({ evento: fim === 'conquista' ? (patrimonioTotal(e) >= 50_000_000 ? E_AGORA_COM_TUDO : E_AGORA) : SONHO_QUE_FICOU, ano: e.ano + 1, origem: entrada.id });
 }
 
 /**

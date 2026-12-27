@@ -4,6 +4,19 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A partida observada · 27/12/2026
+
+Uma vida observada, exportada pelo dono. É uma vida só: serve para achar defeito, não para dizer como os jogadores jogam.
+
+- **Empregos (I-260):** a produtividade do setor anda com a fronteira do mundo (`negocio.ts › empregosDe`); vale para funcionários, empregos da cidade e unidades de apoio.
+- **Fases (I-259):** com a tendência negativa, os limites de recessão e crise descem junto (`pais.ts › faseDoCrescimento`).
+- **Vendas pela holding (I-261):** `empresa.ts › receberPelaVenda` paga a quem é dono; 15 opções deixaram de ser bloqueadas e o desfecho diz para onde foi o dinheiro.
+- **Cenas:** a vaga em `perdeu_emprego_na_crise` e `e_agora_com_tudo` (acima de R$ 50 milhões).
+- **Toques (I-263):** a tela aceita uma lista de ordens num toque; cada uma continua sendo um comando na gravação.
+- **Observatório (I-262):** a área das frentes e do laboratório sai da ação.
+- **Teste:** `vida-observada.test.ts`.
+@@METAS@@
+
 ## Portas abertas · 27/12/2026
 
 - **Conteúdo** (`59-portas-abertas.json`, 28 cenas, I-258): Odete e a escola, a chave de Lúcia, a oficina-escola e Iara, a fita da rádio, a assembleia de quem perdeu a maioria. Três delas continuam `59-o-que-fica.json`. `portas-abertas.test.ts` percorre todos os caminhos, sem dinheiro e com, salvando no meio.
