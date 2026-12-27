@@ -195,6 +195,12 @@ echo "== 1. instalar e abrir"
 timeout 180 "$ADB" install -r "$APK"
 "$ADB" logcat -c
 abrir 25
+# O emulador às vezes perde a ordem de abrir logo depois de instalar ("Launch timeout"), e o processo nem nasce. Repete uma
+# vez, e só se o jogo não caiu: queda (do Java ou nativa) reprova na hora.
+if ! "$ADB" shell pidof "$PACOTE" > /dev/null && ! "$ADB" logcat -d -b all | grep -qE "FATAL EXCEPTION|Fatal signal|Process $PACOTE .*has died"; then
+  echo "o Android não chegou a abrir o jogo; repetindo a ordem uma vez"
+  abrir 25
+fi
 if ! "$ADB" shell pidof "$PACOTE" > /dev/null; then
   echo "✗ o processo do jogo não está de pé"
   "$ADB" logcat -d -t 200 | tail -60
