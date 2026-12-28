@@ -281,6 +281,29 @@ export function jogar(c: Conteudo, estrategia: Estrategia, semente: number, memo
 // ---------------------------------------------------------------- medidas de uma vida
 
 /** Storylets que o mundo apresentou (diretor e personagens). Ações do jogador e narrativas de regra não contam. */
+/** Um número para cada texto (duas contas de 26 bits juntas: colisão desprezível entre milhões de textos). */
+function numeroDoTexto(t: string): number {
+  let a = 5381;
+  let b = 52711;
+  for (let i = 0; i < t.length; i++) {
+    const x = t.charCodeAt(i);
+    a = (Math.imul(a, 33) ^ x) >>> 0;
+    b = (Math.imul(b, 31) + x) >>> 0;
+  }
+  return (a & 0x3ffffff) * 0x4000000 + (b & 0x3ffffff);
+}
+
+/** O texto sem o que só troca de valor: os números e os nomes no meio da frase. Sobra a versão que se lê diferente. */
+const semNomesNemNumeros = (t: string): string => t.replace(/\d[\d.,]*/g, '#').replace(/(?<=[\p{L},;#] )\p{Lu}[\p{L}]+(?: (?:d[aeo]s? )?\p{Lu}\p{L}+)*/gu, '@');
+
+/** Uma cena da vida para o medidor de variedade: [a cena, o texto, o texto sem nomes nem números, a escolha, o desfecho sem nomes nem números]. */
+export type CenaMedida = [string, number, number, number, number];
+export function cenasMedidas(e: EstadoVida): CenaMedida[] {
+  return e.historico
+    .filter((h) => (h.tipo === 'evento' || h.tipo === 'npc' || h.tipo === 'acao') && h.ref && !h.ref.startsWith('regra:') && !h.calada)
+    .map((h) => [h.ref!, numeroDoTexto(h.texto), numeroDoTexto(semNomesNemNumeros(h.texto)), h.escolha?.indice ?? -1, h.resultado ? numeroDoTexto(semNomesNemNumeros(h.resultado)) : 0]);
+}
+
 export function apresentados(e: EstadoVida): Entrada[] {
   return e.historico.filter((h) => (h.tipo === 'evento' || h.tipo === 'npc') && h.instancia && !h.ref?.startsWith('regra:'));
 }
@@ -333,6 +356,8 @@ export interface Vida {
   comRegras: string[];
   acoes: string[];
   textos: string[];
+  /** As cenas da vida, para a variedade (I-295). */
+  cenas: CenaMedida[];
   comCausa: number;
   pontos: number;
   pontosDoMundo: number;
@@ -1192,6 +1217,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
     instancias,
     comRegras,
     acoes,
+    cenas: cenasMedidas(e),
     textos: e.historico.filter((h) => h.tipo === 'evento' || h.tipo === 'linha' || h.tipo === 'npc').map((h) => h.texto),
     comCausa: e.historico.filter((h) => h.tipo !== 'regra' && (h.causas?.length ?? 0) > 0).length,
     pontos: pontos.length,

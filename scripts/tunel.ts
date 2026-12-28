@@ -1865,6 +1865,38 @@ l('## Repetição');
 l();
 l(`- **Dentro de uma vida:** ${pct(media(repeticaoInterna))} das aparições repetem uma instância já vista na mesma vida; pior vida: ${pct(Math.max(...repeticaoInterna))}.`);
 l(`- **Texto repetido entre vidas:** ${pct(repTextos)} dos textos de uma vida (eventos, personagens e linhas, já renderizados) são idênticos a algum texto de uma vida anterior.`);
+// ---- a variedade (I-295): quanto do jogo é diferente de verdade, contado no que apareceu nas vidas jogadas
+const cenasVistas = new Map<string, { vezes: number; textos: Set<number>; versoes: Set<number>; caminhos: Set<string> }>();
+for (const v of vidas) {
+  for (const [ref, texto, versao, escolha, desfecho] of v.cenas) {
+    let x = cenasVistas.get(ref);
+    if (!x) cenasVistas.set(ref, (x = { vezes: 0, textos: new Set(), versoes: new Set(), caminhos: new Set() }));
+    x.vezes++;
+    x.textos.add(texto);
+    x.versoes.add(versao);
+    x.caminhos.add(`${escolha}|${desfecho}`);
+  }
+}
+const deCenas = [...cenasVistas.values()];
+const somaDe = (f: (x: (typeof deCenas)[number]) => number): number => deCenas.reduce((s, x) => s + f(x), 0);
+const versoesPorCena = ordenar(deCenas.map((x) => x.versoes.size));
+const porVida = media(vidas.map((v) => v.cenas.length));
+const distintasPorVida = media(vidas.map((v) => new Set(v.cenas.map((x) => x[0])).size));
+const inteiro = (n: number): string => Math.round(n).toLocaleString('pt-BR');
+l();
+l('### Quanto do jogo é diferente de verdade (I-295)');
+l();
+l(`Contado no que apareceu em ${inteiro(vidas.length)} vidas (eventos, iniciativas das pessoas e ações). "Versão" é o texto que se lê diferente: trocar só um nome ou um valor não conta.`);
+l();
+l('| Medida | Valor |');
+l('|---|---|');
+l(`| Cenas distintas que apareceram | ${inteiro(deCenas.length)} |`);
+l(`| Versões por cena (média · mediana · 10% mais variadas) | ${num(somaDe((x) => x.versoes.size) / deCenas.length)} · ${inteiro(percentil(versoesPorCena, 50))} · ${inteiro(percentil(versoesPorCena, 90))} |`);
+l(`| Versões de cena ao todo | ${inteiro(somaDe((x) => x.versoes.size))} (${inteiro(somaDe((x) => x.textos.size))} contando nomes e valores) |`);
+l(`| Combinações de cena, escolha e desfecho | ${inteiro(somaDe((x) => x.caminhos.size))} |`);
+l(`| Cenas numa vida | ${num(porVida)}, das quais ${num(distintasPorVida)} diferentes |`);
+l(`| Cenas com uma versão só | ${inteiro(deCenas.filter((x) => x.versoes.size === 1).length)} |`);
+l();
 const maisRepetidos = [...repetidosNaVida].sort((a, b) => b[1] - a[1]).slice(0, 6);
 l(`- **Mais repetidos na mesma vida** (repetições a cada 100 aparições): ${maisRepetidos.map(([id, n]) => `\`${id}\` ${num((n / Math.max(1, totalAparicoes)) * 100)}`).join(' · ')}`);
 l();

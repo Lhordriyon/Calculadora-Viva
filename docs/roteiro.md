@@ -31,7 +31,14 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Velhice com mais escolhas (28/12, I-91): a última das cinco frentes
 - [x] A visão no repositório (`docs/visao/`) e o caçador noturno (I-291)
 - [x] Os sete buracos (28/12, I-292), as leis de base como fiscais (I-293) e as dez mecânicas (I-294); o que cada uma faz está em `docs/visao/panteao.md`
-- [ ] **A próxima fatia:** quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241)
+- [x] A visão inteira no repositório, com o mapa de quem mora onde (`docs/visao/arquitetura.md`), e o medidor de variedade no túnel (I-295)
+- [ ] **A próxima fatia (I-296):** todo o panteão funcionando, uma frente por vez, cada uma com as 10.000 vidas e no ar na web e no APK:
+  1. as entidades que faltam ou valem em parte (`docs/visao/panteao.md`);
+  2. um robô de tensão para cada lei (`docs/visao/convivio.md`), e os erros plantados na Petra;
+  3. as eras de antes, a começar pela indústria;
+  4. o retorno da Psyche;
+  5. o Daimon jogando os herdeiros que ninguém controla (I-289), com pesos fixos.
+- [ ] Depois: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

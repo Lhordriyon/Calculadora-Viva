@@ -188,7 +188,7 @@ android/               app Android (Capacitor): o jogo vai dentro do APK, offlin
 test/                  Vitest
 ```
 
-Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteudo.md`; estado dos níveis em `docs/roteiro.md`; a arquitetura do universo de bolso (os 13 módulos e as fases) em `docs/arquitetura.md`, sobre a auditoria de `docs/auditoria-universo.md`. As leis do jogo, do dono, em `docs/visao/` (`constituicao.md`, `convivio.md` e `panteao.md`, que diz onde mora cada lei e o que falta).
+Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteudo.md`; estado dos níveis em `docs/roteiro.md`; a arquitetura do universo de bolso (os 13 módulos e as fases) em `docs/arquitetura.md`, sobre a auditoria de `docs/auditoria-universo.md`. As leis do jogo, do dono, em `docs/visao/` (`constituicao.md`, `convivio.md`, `genese-e-retorno.md`, `panteao.md`, que diz o que falta, e `arquitetura.md`, que diz onde mora cada lei).
 
 ## Comandos
 

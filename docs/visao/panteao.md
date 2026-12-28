@@ -1,50 +1,80 @@
 # O panteão: um nome para cada lei
 
-Os nomes são apelidos de **regras e medidas do motor**. Nenhum é uma IA, e nenhum aparece no jogo. Servem para saber de que lei se fala e onde ela mora.
+Toda entidade é uma regra ou uma medida do motor. Nenhuma é uma IA, e nenhum nome aparece no jogo. Só entra a que cobre uma função que nenhuma outra cobre. Onde cada uma mora, de que dado é dona e com quem conversa: [arquitetura.md](arquitetura.md).
 
 Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 
-## As leis de base
+**Patente 0, o Autor.** Cria a lei, julga o gosto e grava os precedentes.
 
-| Nome | Lei | Onde mora | |
-|---|---|---|---|
-| Logos | Toda mudança tem causa | `livro.ts`, `invariantes.ts` | ✅ |
-| Ananke | Todo crédito tem débito; o dinheiro do mundo soma zero | `contas.ts`, `moeda.ts` | ✅ |
-| Taxis | O ano tem ordem fixa; a morte vem antes do casamento | `manifesto.ts › ETAPAS_DO_ANO` | ✅ |
-| Nomos | Há um teto de histórias por pessoa por ano | `diretor.ts`, `scripts/auditoria.ts` | ✅ |
-| Nêmesis | O que se acumula devagar também é medido | `scripts/dinastias.ts`, `scripts/auditoria.ts` | ✅ |
-| Petra | Robôs que forçam as leis até quebrar | `scripts/auditoria.ts`, `scripts/catraca.json` | ✅ |
+## I · Primordiais: são a lei
 
-## Os sete buracos
-
-| Nome | Buraco | |
+| Nome | O que é | |
 |---|---|---|
-| Mirmídones | As pessoas do mundo agem pelo que querem; falta a rede (I-289) | 🟡 `familia.ts` |
-| Ergane | Emprego sem vaga | ✅ `vagas.ts` |
-| Nornas | Herança com soma zero e causa | ✅ `herdeiro.ts` |
-| Nornas | Quem herda sai da árvore da família, não de um sorteio | ✅ `herdeiro.ts` |
-| Cloto | Gente demais morre sem filhos | ✅ `familia.ts` |
-| Chronos | O mundo não muda de época | ✅ `eras.ts` |
-| Pênia | A pobreza quase não pesa na saúde nem nos anos de vida | ✅ `morte.ts` |
+| Logos | A causalidade | ✅ |
+| Ananke | Os limites duros: o corpo, a idade, a morte, o dinheiro que soma zero | ✅ |
+| Chronos | Passa o ano e vira a era por causa; comprime gerações por era | 🟡 falta o resumo das gerações |
+| Kanon | O texto da Constituição | ✅ |
+| Taxis | A ordem fixa de quem age no ano | ✅ |
 
-## O que dá vida
+## II · Guardiões: barram, nunca criam
 
-| Nome | Mecânica | |
+| Nome | O que é | |
 |---|---|---|
-| Kairós | A decisão grande tem prazo, e "não decidiu" vira causa | ✅ `prazos.ts` |
-| Hermes | Mudar de cidade ou de país custa dinheiro e enfraquece laços | ✅ `mudanca.ts`, `fora.ts` |
-| Ploutos | A inflação corrói o dinheiro parado | ✅ `economia.ts` |
-| Philia | O vínculo sem atenção enfraquece | ✅ `relacoes.ts` |
-| Dike | Todo crime deixa rastro, e a chance de ser pego sobe | ✅ `dike.ts` |
-| Láquesis | O talento tem soma fixa por pessoa | ✅ `origem.ts` |
-| Átropos | O epitáfio conta também o que não se fez | ✅ `virada.ts` |
-| Gaia | Seca, colheita e epidemia por região, com causa | ✅ `gaia.ts` |
-| Métis e Prometeu | A pesquisa acumulada libera a invenção, com pré-requisitos | ✅ `pesquisa.ts`, `ciencia.ts` |
-| Kratos | O poder se gasta com o tempo | ✅ `poder.ts` |
+| Nomos | Confere as leis antes de cada história | 🟡 confere no teste e na escolha; falta o portão no jogo |
+| Nêmesis | Caça o abuso e mede o acumulado | ✅ |
+| Mnemósine | O diário; decide o que vira resumo, sem reescrever o vivido | 🟡 faltam as lacunas |
+| Petra | Os testes trancados, com erro plantado de propósito | 🟡 faltam os erros plantados e os robôs de tensão |
+| Themis | Anota quem tentou mexer na lei e conta ao Autor | ⬜ |
+| Nornas | A árvore da família; a herança e quem herda saem dela | ✅ |
+| Aidos | O consentimento | 🟡 no menu; falta na abertura |
 
-## Ideias ligadas
+O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de tudo fica a Petra.
 
-- I-288 (as camadas do dinheiro) é de Ananke e Ploutos.
-- I-289 (a rede dentro do jogo) é dos Mirmídones; antes dela, cada pessoa age por regra.
-- I-290 (o observatório que ensina) fica sem servidor, pela lei 10.
-- As frentes estão em `docs/ideias.md`, I-291 a I-294.
+## III · Medidores: só leem
+
+| Nome | O que é | |
+|---|---|---|
+| Krisis | O cansaço e o vício, pelo comportamento | 🟡 mede no observatório; falta agir na chance da história |
+| Tyche | O sorteio por semente, ano e evento; o peso da sorte contra a escolha | 🟡 falta medir |
+| Eco | Os padrões entre gerações | 🟡 |
+| Pronoia | Os futuros em faixas; avisa o beco sem saída | 🟡 |
+
+## IV · Artífices: agem com causa
+
+| Nome | O que é | |
+|---|---|---|
+| Kairós | A decisão grande com prazo; "não decidiu" vira causa | ✅ |
+| Pheme | O boato e quem sabe o quê | 🟡 |
+| Lete | A mágoa esfria; só ofensa nova reaquece | ✅ |
+| Éris | O conflito com causa | 🟡 |
+| Hermes | Mover pessoas e coisas custa e enfraquece laços | ✅ |
+| Ploutos | O dinheiro circula; a inflação corrói o parado | 🟡 faltam as camadas do dinheiro (I-288) |
+| Demiurgo | Histórias novas com peças de pelo menos três motores | ⬜ |
+| Philia | O laço sem atenção enfraquece | ✅ |
+| Mímesis | A imitação de quem está perto | ⬜ |
+| Thymos | Cada pessoa tem um desejo próprio e age por ele | ✅ |
+| Dike | O crime deixa rastro | ✅ |
+| Cloto | O nascimento, com causa | ✅ |
+| Láquesis | O talento com soma fixa | ✅ |
+| Átropos | O epitáfio, inclusive o silêncio | ✅ |
+| Ergane | As vagas e a fila | ✅ |
+| Pênia | A pobreza que pesa no corpo | ✅ |
+| Prometeu | A invenção com pré-requisitos | ✅ |
+| Kratos | O poder que se gasta | ✅ |
+| Ethnos | Os povos que nascem devagar | ⬜ |
+| Agon | Dosa ritmo e tensão pelo jeito recente de quem joga; nunca o resultado | ⬜ |
+| Métis | A pesquisa acumulada por povo; copiar o vizinho pede contato | 🟡 falta o contato |
+| Gaia | A natureza por região, com causa; obra muda a chance, nunca zera | 🟡 faltam as obras |
+| Doxa | A crença que muda devagar; nunca a fé | ⬜ |
+| Daimon | A rede pequena que joga os herdeiros não controlados (I-289) | ⬜ na bancada |
+
+## V · Quem vive
+
+| Nome | O que é | |
+|---|---|---|
+| Mirmídones | As pessoas do mundo, sob as mesmas regras | 🟡 |
+| Psyche | Quem joga, a única que escolhe além da lei | ✅ |
+
+## As eras
+
+Cada uma é um pacote de regras que o Chronos troca: bando, tribo, aldeia agrícola, reinos e impérios, senhores e cidades livres, Estado-nação, revoluções, indústria, era digital (a de hoje) e o futuro aberto. O jogo de hoje começa na era digital, e o futuro já tem seis épocas (`eras.ts`). A primeira de antes a provar é a indústria.
