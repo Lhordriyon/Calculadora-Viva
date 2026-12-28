@@ -1,0 +1,185 @@
+[
+  {
+    "id": "a_maquina_da_sala",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Você passou a noite numa carta difícil. De brincadeira, pediu à máquina uma versão dela. Ficou pronta antes de o café esfriar, e a terceira frase era melhor que a sua.",
+    "resumo": "viu a máquina escrever melhor que você",
+    "escolhas": [
+      {
+        "texto": "Aprender a trabalhar com ela",
+        "resumo": "aprendeu a trabalhar com a máquina",
+        "resultado": {
+          "texto": "Levou um mês para você descobrir a graça: ela responde qualquer coisa, e quem faz a pergunta certa ainda é gente. Você ficou {bom|boa} em perguntar.",
+          "efeitos": { "inteligencia": 4, "felicidade": -1, "eu.nome_no_oficio": 3 }
+        }
+      },
+      {
+        "texto": "Mandar a sua versão, com o defeito",
+        "resumo": "mandou a própria carta, com defeito e tudo",
+        "resultado": {
+          "texto": "A resposta veio à mão, num papel dobrado: \"dava para ouvir a sua voz\". Está guardada na gaveta das meias.",
+          "efeitos": { "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "Desligar a máquina e pôr um pano em cima",
+        "resumo": "cobriu a máquina com um pano",
+        "resultado": {
+          "texto": "Durou até quinta. Na sexta, você precisou saber quanto tempo cozinha o grão-de-bico.",
+          "efeitos": { "felicidade": 2, "inteligencia": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_joelho_da_vizinha",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "A clínica nova oferece um pacote: joelho, audição e um remendo no coração, tudo na mesma semana. Na parede, a foto de um senhor de noventa anos em cima de uma bicicleta. Ele está sem capacete.",
+    "resumo": "recebeu a oferta de consertar o corpo",
+    "escolhas": [
+      {
+        "texto": "Fazer a revisão inteira",
+        "resumo": "consertou o que o corpo pedia",
+        "condicoes": { "dinheiro": { "min": 12000 } },
+        "bloqueio": "a revisão custa mais do que há na conta",
+        "resultado": {
+          "texto": "Na volta, você subiu a escada do prédio sem pensar nela. Só percebeu no quarto andar. Você mora no segundo.",
+          "efeitos": { "dinheiro": -12000, "saude": 9, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Entrar na fila do posto",
+        "resumo": "entrou na fila do posto para o conserto",
+        "resultado": {
+          "texto": "A fila andou devagar e fez amizades: três pessoas, um baralho e uma garrafa térmica. Quando chamaram o seu nome, elas bateram palmas.",
+          "efeitos": { "saude": 4, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Ficar com as peças de fábrica",
+        "resumo": "ficou com o corpo de fábrica",
+        "resultado": {
+          "texto": "Seu joelho continua avisando quando vai chover. O aplicativo da previsão erra mais.",
+          "efeitos": { "felicidade": 3, "saude": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_conta_de_luz",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Com a luz quase de graça, sobrou um dinheiro no fim do mês que não tinha destino. Na rua, cada casa resolveu de um jeito: uma encheu a varanda de lâmpadas, outra comprou um forno, e a da esquina dorme com tudo aceso.",
+    "resumo": "viu a conta de luz quase sumir",
+    "escolhas": [
+      {
+        "texto": "Baixar o custo da casa de vez",
+        "resumo": "refez a casa para a luz barata",
+        "condicoes": { "dinheiro": { "min": 3000 } },
+        "bloqueio": "falta dinheiro para a reforma",
+        "resultado": {
+          "texto": "Fogão, chuveiro e carro na mesma tomada. No primeiro mês, você conferiu a fatura três vezes, desconfiando da própria sorte.",
+          "efeitos": { "dinheiro": -3000, "custo": -1200 }
+        }
+      },
+      {
+        "texto": "Puxar uma tomada para a rua",
+        "resumo": "pôs uma tomada na calçada para quem precisasse",
+        "resultado": {
+          "texto": "Apareceu um banco, depois uma mesa, depois um dominó. Quem entrega comida para ali para carregar a bateria e fica dez minutos a mais do que precisa.",
+          "efeitos": { "felicidade": 4, "custo": 120 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_rua_sem_barulho",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "A prefeitura vai tirar o asfalto da sua rua. No lugar, vem terra, e cada morador pode pedir uma coisa para o primeiro metro quadrado em frente de casa.",
+    "resumo": "ganhou um pedaço da rua para escolher",
+    "escolhas": [
+      {
+        "texto": "Pedir uma árvore de fruta",
+        "resumo": "pediu uma jabuticabeira na porta de casa",
+        "resultado": {
+          "texto": "Veio uma jabuticabeira da altura do seu joelho. O técnico avisou: a primeira fruta demora uns dez anos. Você assinou o recibo assim mesmo.",
+          "efeitos": { "felicidade": 3, "agendar": [{ "evento": "a_primeira_jabuticaba", "em": [9, 12] }] }
+        }
+      },
+      {
+        "texto": "Pedir um banco, com encosto",
+        "resumo": "pediu um banco na porta de casa",
+        "resultado": {
+          "texto": "No primeiro sábado sentou um desconhecido. No segundo, vocês já discordavam sobre o tempo.",
+          "efeitos": { "felicidade": 2, "saude": 2 }
+        }
+      },
+      {
+        "texto": "Pedir a vaga do carro de volta",
+        "resumo": "brigou pela vaga do carro",
+        "resultado": {
+          "texto": "Deram a vaga. É a única da rua. As crianças usam de gol.",
+          "efeitos": { "felicidade": -1, "custo": -300 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_jabuticaba",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Amanheceu preta de fruta. A jabuticabeira que você pediu à prefeitura passou o muro, e tem duas crianças que você não conhece em cima dela, com a boca roxa, fingindo que são galho.",
+    "resumo": "viu a jabuticabeira dar a primeira fruta",
+    "escolhas": [
+      {
+        "texto": "Fingir que não viu",
+        "resumo": "fingiu que não viu as crianças na jabuticabeira",
+        "resultado": {
+          "texto": "Você regou a calçada bem devagar. Quando olhou de novo, tinham ido embora e deixado meia dúzia em cima do muro, em fila.",
+          "efeitos": { "felicidade": 5 }
+        }
+      },
+      {
+        "texto": "Subir também",
+        "resumo": "subiu na jabuticabeira",
+        "teste": { "atributo": "saude", "dificuldade": 50 },
+        "sucesso": {
+          "texto": "O galho aguentou os três. A menina disse que você sobe bem para a sua idade. Você não perguntou qual idade.",
+          "efeitos": { "felicidade": 7, "saude": 1 }
+        },
+        "fracasso": {
+          "texto": "O galho não concordou. Você caiu sentad{o|a}, com uma jabuticaba inteira na mão, e as crianças aplaudiram a pontaria.",
+          "efeitos": { "saude": -4, "felicidade": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_janela_acesa_la_em_cima",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Sortearam conversas de dez minutos com quem mora lá em cima, e saiu o seu número. A tela abriu num quarto pequeno, com uma camiseta secando no ar. A pessoa do outro lado perguntou primeiro: \"está chovendo aí?\".",
+    "resumo": "conversou com quem mora em órbita",
+    "escolhas": [
+      {
+        "texto": "Pôr o telefone para fora da janela",
+        "resumo": "mostrou a chuva a quem mora em órbita",
+        "resultado": {
+          "texto": "Vocês passaram oito dos dez minutos sem falar. No fim, ela disse que tinha esquecido o som na telha.",
+          "efeitos": { "felicidade": 6 }
+        }
+      },
+      {
+        "texto": "Perguntar como se vai para lá",
+        "resumo": "perguntou como se trabalha em órbita",
+        "resultado": {
+          "texto": "Ela falou de exame, de prova e de um enjoo que dura uma semana. Depois mostrou a janela: \"mas tem isto\". Você anotou o nome do curso.",
+          "efeitos": { "inteligencia": 3, "saude": 1 }
+        }
+      }
+    ]
+  }
+]

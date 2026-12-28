@@ -813,6 +813,18 @@ export const DefBem = z.strictObject({
 });
 export type DefBem = z.infer<typeof DefBem>;
 
+/** Uma época (eras.ts): o saber que a abre, o que muda nas vagas e no corpo, a notícia e a história do ano seguinte. */
+export const DefEra = z.strictObject({
+  id,
+  nome: z.string(),
+  saber: z.number().min(0),
+  chegada: z.string(),
+  /** O que muda para quem joga, em uma frase (a folha País). */
+  muda: z.string(),
+  evento: id.optional(),
+});
+export type DefEra = z.infer<typeof DefEra>;
+
 /** Uma profissão que se tenta pela folha Carreira: requisitos, salário por cargo, chance de subir, fama. */
 export const DefCarreira = z.strictObject({
   id,
@@ -828,6 +840,8 @@ export const DefCarreira = z.strictObject({
   /** Salário anual no primeiro e no último cargo (reais de hoje). */
   salario: Intervalo,
   cargos: z.array(TextoGenero).min(2).max(6),
+  /** Quanto cada época multiplica as vagas deste ofício (eras.ts), da de 2026 em diante; a última vale dali para a frente. */
+  eras: z.array(z.number().min(0.1).max(3)).min(2).optional(),
   /** Chance anual de subir de cargo (antes do talento). */
   promocao: z.number().min(0).max(1),
   /** Fama no último cargo (0 a 100). */
@@ -984,6 +998,8 @@ export const Mundo = z.strictObject({
   bens: z.array(DefBem).min(5),
   carreiras: z.array(DefCarreira).min(10),
   cargos: z.array(DefCargo).min(3),
+  /** As épocas, na ordem em que chegam (a primeira é a de 2026). */
+  eras: z.array(DefEra).min(2),
   linhagens: z.array(DefLinhagem).min(1),
   /** Textos da primeira linha da vida (sorteado entre os que a origem permite). */
   nascimento: z.array(z.strictObject({ se: Condicoes.optional(), texto: z.string() })).min(1),

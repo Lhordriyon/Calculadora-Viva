@@ -19,6 +19,7 @@ import { anoDoPais, bolsoDoPais, escolaPublica, fatorDaSaudePublica, paisInicial
 import { economiaDoAno, padraoDe, type Ano as AnoEconomico } from './economia.ts';
 import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
 import { anoDasFrentes } from './frente-operar.ts';
+import { anoDoSaber, corpoNaEra } from './eras.ts';
 import { fatorDaVidaLonga } from './frentes.ts';
 import { anoDosHorizontes } from './horizontes.ts';
 import { regraDaEmpresa } from './empresa.ts';
@@ -211,7 +212,7 @@ function envelhecer(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
 export function chanceDeMorrer(e: EstadoVida): { corpo: number; violencia: number } {
   const risco = riscoDeMorte(e.idade, e.entidades['eu']!.n['saude'] ?? 0);
   // O que a pesquisa da vida longa já entregou (com a saúde zerada, nada salva).
-  const corpo = risco >= 1 ? 1 : risco * fatorDaVidaLonga(e);
+  const corpo = risco >= 1 ? 1 : risco * fatorDaVidaLonga(e) * corpoNaEra(e);
   return { corpo: corpo >= 1 ? 1 : Math.min(1, corpo * fatorDaSaudePublica(e)), violencia: riscoDeViolencia(e) };
 }
 
@@ -255,7 +256,10 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   // Os mercados de cada setor (negocio.ts): a teia de aranha da oferta e do preço.
   setores: (x) => anoDosSetores(x.e, x.c, x.reg),
   // A pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros (pesquisa.ts).
-  pesquisa: (x) => regraDaPesquisa(x.e, x.c),
+  pesquisa: (x) => {
+    regraDaPesquisa(x.e, x.c);
+    anoDoSaber(x.e, x.c);
+  },
   mercado: (x) => {
     x.mercado = mercadoDoAno(x.e, x.c, x.fase!.id, x.reg, x.fase!.cambio);
   },

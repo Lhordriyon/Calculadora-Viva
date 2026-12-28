@@ -96,6 +96,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   coroa.ts             a coroa recebe: a forma (salário, parte dos impostos, taxa), a dotação e o preço na aprovação; a ilha que quem joga fundou
   sucessao.ts          a coroa, o Regime e a ilha passam a quem herda: a fila, a resposta agendada (agora ou aos 18, a regência) e a ilha que passa sozinha, sem interregno
   pesquisa.ts          o Estado pesquisa: o gasto da ciência em reais, a verba das carreiras, as descobertas (a cura, o satélite, a patente) e a fuga de cérebros, com a decisão de causa
+  eras.ts              as épocas: o saber que se acumula, a época que ele abre (mundo.json › eras), as vagas de cada ofício nela e o corpo
   guerra.ts            a defesa: os sistemas de armamento (encomenda e entrega), a ameaça e a dissuasão, a guerra que começa, custa e acaba (vitória, derrota, cessar-fogo) e o pedido de paz
   origem.ts            origem procedural: classe × tipo de família × traços, linhagem, cidade e família (os irmãos: os mais velhos já nascidos, os mais novos agendados)
   familia.ts           regras anuais dos personagens (e a relação no ano), regra do amor (e o namoro que esfria), iniciativas; a rede: a vida dos irmãos ao fundo, o colega e o chefe que vêm com o trabalho, a rival e o gestor que vêm com a empresa

@@ -4,6 +4,7 @@
  * Tudo sai do estado e da semente (a mesma cidade tem as mesmas vagas no mesmo ano): não gasta sorteio nem campo no save.
  */
 import type { Conteudo } from './conteudo.ts';
+import { vagasNaEra } from './eras.ts';
 import type { DefCarreira } from './esquema.ts';
 import { moraFora } from './fora.ts';
 import { ANOS_NA_FILA, FILA_ANDA, FORCA_DO_RAMO, TAMANHO_DA_CIDADE, VAGA_NO_BOLSO, VAGAS_DO_OFICIO } from './regras.ts';
@@ -33,7 +34,7 @@ export function vagasDe(e: EstadoVida, def: DefCarreira): number {
   const doAno = misturar(e.semente, numeroDe(def.estavel ? '' : cidade), numeroDe(def.id), e.ano);
   // O concurso vem de fora da cidade; o resto depende do tamanho dela, do ramo e de quanta gente procura.
   const local = def.estavel ? 1 : tamanho(Object.keys(lugar?.q ?? {})) * ramoNaCidade(e, cidade, def.setor) * aperto(e);
-  const n = Math.floor(VAGAS_DO_OFICIO * def.chance ** 2 * local * entre(doAno, [0.5, 1.5]) + aleatorio(criarRng(misturar(doAno, 1))));
+  const n = Math.floor(VAGAS_DO_OFICIO * def.chance ** 2 * local * vagasNaEra(e, def) * entre(doAno, [0.5, 1.5]) + aleatorio(criarRng(misturar(doAno, 1))));
   return def.requisitos ? n : Math.max(1, n);
 }
 
@@ -57,8 +58,10 @@ export function vezesNaFila(e: EstadoVida, resumoDeQuemNaoPassou: string): numbe
 /** O que a cidade e a fila fazem com a chance de entrar. Lá fora, a vaga segue as regras de fora.ts. */
 export function fatorDaVaga(e: EstadoVida, def: DefCarreira, vezes: number): number {
   const fila = 1 + FILA_ANDA * Math.min(3, vezes);
-  if (moraFora(e)) return fila;
-  return limitar(ramoNaCidade(e, e.entidades['lugar']?.nome ?? '', def.setor) * aperto(e), VAGA_NO_BOLSO[0], VAGA_NO_BOLSO[1]) * fila;
+  // A época vale em qualquer lugar: o ofício que a máquina levou fica difícil aqui e lá fora.
+  const epoca = Math.sqrt(vagasNaEra(e, def));
+  if (moraFora(e)) return fila * epoca;
+  return epoca * limitar(ramoNaCidade(e, e.entidades['lugar']?.nome ?? '', def.setor) * aperto(e), VAGA_NO_BOLSO[0], VAGA_NO_BOLSO[1]) * fila;
 }
 
 /** Não abriu vaga neste ano, na cidade onde você mora. */

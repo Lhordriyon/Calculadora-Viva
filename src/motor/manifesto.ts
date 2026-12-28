@@ -431,6 +431,8 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['pais.violencia'], 'país: chance de morrer de violência, crescimento e aprovação', true),
   ...ler(['pais.saude'], 'país: mortalidade de quem depende do SUS e aprovação', true),
   ...ler(['pais.educacao'], 'país: inteligência de quem estuda na escola pública, desemprego e crescimento', true),
+  ...ler(['pais.saber'], 'eras: a marca que muda a época', false),
+  ...ler(['pais.era'], 'eras: as vagas de cada ofício e o quanto o corpo aguenta', true),
   ...ler(['pais.tecnologia'], 'pesquisa: o crescimento potencial, a saúde pública, a tração das empresas e a chance de descoberta', true),
   ...ler(['pais.tecnologia'], 'defesa: o armamento moderno (o alvo da capacidade e o satélite militar)', true),
   ...ler(['pais.defesa'], 'defesa: a chance de a guerra começar e o desfecho dela', true),
@@ -608,10 +610,10 @@ export const ETAPAS_DO_ANO = [
   },
   {
     id: 'pesquisa',
-    nome: 'a pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros',
+    nome: 'a pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros, e o que se inventou, somado, muda a época',
     // O texto da notícia concorda com quem joga (eu.genero).
-    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
-    escreve: ['pais.tecnologia', 'pais.saude', 'pais.aprovacao', 'eu.popularidade', 'agenda'],
+    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.era', 'pais.fr_*', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
+    escreve: ['pais.tecnologia', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.era', 'eu.popularidade', 'agenda'],
   },
   {
     id: 'mercado',
@@ -814,7 +816,7 @@ export const ETAPAS_DO_ANO = [
     id: 'morte',
     nome: 'a morte: a do corpo e a da violência',
     // As causas de morte (mortes.json) leem as qualidades de quem joga e se quem elas citam ainda vive; a empresa sente a falta de quem mandava.
-    le: ['lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
+    le: ['lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.era', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
     escreve: ['eu.vivo', 'eu.morte', 'empresa.valor', 'empresa.demanda'],
   },
   {

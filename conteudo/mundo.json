@@ -2653,7 +2653,7 @@
         "entregador de elite|entregadora de elite",
         "dono de três motos|dona de três motos"
       ],
-      "promocao": 0.12,
+      "promocao": 0.12, "eras": [1, 0.9, 0.9, 0.4, 0.3, 0.3],
       "idade": [16, 60]
     },
     {
@@ -2666,7 +2666,7 @@
       "talento": "saude",
       "salario": [30000, 62000],
       "cargos": ["motorista", "motorista nota cinco", "dono de frota pequena|dona de frota pequena"],
-      "promocao": 0.1
+      "promocao": 0.1, "eras": [1, 0.9, 0.8, 0.3, 0.2, 0.2]
     },
     {
       "id": "vendedor",
@@ -2677,7 +2677,7 @@
       "talento": "aparencia",
       "salario": [24000, 96000],
       "cargos": ["vendedor|vendedora", "vendedor do mês|vendedora do mês", "gerente de loja", "gerente regional"],
-      "promocao": 0.17
+      "promocao": 0.17, "eras": [1, 0.85, 0.85, 0.7, 0.7, 0.7]
     },
     {
       "id": "garcom",
@@ -2711,7 +2711,7 @@
       "talento": "inteligencia",
       "salario": [26000, 72000],
       "cargos": ["auxiliar de cozinha", "cozinheiro|cozinheira", "chefe de cozinha"],
-      "promocao": 0.15
+      "promocao": 0.15, "eras": [1, 1, 1, 1, 1.1, 1.1]
     },
     {
       "id": "telemarketing",
@@ -2722,7 +2722,7 @@
       "talento": "inteligencia",
       "salario": [20000, 36000],
       "cargos": ["atendente", "supervisor de turno|supervisora de turno"],
-      "promocao": 0.12
+      "promocao": 0.12, "eras": [1, 0.35, 0.3, 0.25, 0.2, 0.2]
     },
     {
       "id": "rural",
@@ -2734,7 +2734,7 @@
       "talento": "saude",
       "salario": [20000, 46000],
       "cargos": ["safrista", "tratorista", "capataz"],
-      "promocao": 0.1
+      "promocao": 0.1, "eras": [1, 0.9, 0.8, 0.6, 0.5, 0.5]
     },
     {
       "id": "operario",
@@ -2749,7 +2749,7 @@
         "operador líder|operadora líder",
         "supervisor de produção|supervisora de produção"
       ],
-      "promocao": 0.14
+      "promocao": 0.14, "eras": [1, 0.9, 0.8, 0.5, 0.4, 0.4]
     },
     {
       "id": "seguranca",
@@ -2794,7 +2794,7 @@
         "eletricista industrial",
         "dono de empresa de instalação|dona de empresa de instalação"
       ],
-      "promocao": 0.15
+      "promocao": 0.15, "eras": [1, 1.1, 1.2, 1.8, 1.6, 1.5]
     },
     {
       "id": "mecanico",
@@ -2818,7 +2818,7 @@
       "talento": "inteligencia",
       "salario": [36000, 72000],
       "cargos": ["técnico de enfermagem|técnica de enfermagem", "técnico de UTI|técnica de UTI"],
-      "promocao": 0.12
+      "promocao": 0.12, "eras": [1, 1, 1.5, 1.5, 1.4, 1.4]
     },
     {
       "id": "policial",
@@ -2896,7 +2896,7 @@
         "coordenador pedagógico|coordenadora pedagógica",
         "diretor de escola|diretora de escola"
       ],
-      "promocao": 0.12
+      "promocao": 0.12, "eras": [1, 1.1, 1.1, 1.1, 1.2, 1.2]
     },
     {
       "id": "professor_universitario",
@@ -2926,7 +2926,7 @@
       "talento": "inteligencia",
       "salario": [55000, 160000],
       "cargos": ["enfermeiro|enfermeira", "enfermeiro-chefe|enfermeira-chefe", "gerente de enfermagem"],
-      "promocao": 0.12
+      "promocao": 0.12, "eras": [1, 1, 1.3, 1.3, 1.3, 1.3]
     },
     {
       "id": "medico",
@@ -2966,7 +2966,7 @@
         "psicólogo de agenda cheia|psicóloga de agenda cheia",
         "supervisor clínico|supervisora clínica"
       ],
-      "promocao": 0.12
+      "promocao": 0.12, "eras": [1, 1.3, 1.4, 1.4, 1.6, 1.6]
     },
     {
       "id": "advogado",
@@ -3046,7 +3046,7 @@
         "gerente de obras",
         "diretor de engenharia|diretora de engenharia"
       ],
-      "promocao": 0.15
+      "promocao": 0.15, "eras": [1, 1, 1, 1.3, 1.3, 1.4]
     },
     {
       "id": "arquiteto",
@@ -3062,7 +3062,7 @@
         "arquiteto de grife|arquiteta de grife",
         "dono de escritório|dona de escritório"
       ],
-      "promocao": 0.12
+      "promocao": 0.12, "eras": [1, 0.9, 0.9, 1, 1.6, 1.6]
     },
     {
       "id": "programador",
@@ -3080,7 +3080,7 @@
         "tech lead",
         "diretor de tecnologia|diretora de tecnologia"
       ],
-      "promocao": 0.2
+      "promocao": 0.2, "eras": [1, 0.8, 0.8, 0.7, 0.7, 0.7]
     },
     {
       "id": "cientista_dados",
@@ -3101,7 +3101,7 @@
         "líder de dados",
         "diretor de dados|diretora de dados"
       ],
-      "promocao": 0.16
+      "promocao": 0.16, "eras": [1, 1.6, 1.5, 1.4, 1.3, 1.3]
     },
     {
       "id": "contador",
@@ -3113,7 +3113,7 @@
       "talento": "inteligencia",
       "salario": [50000, 240000],
       "cargos": ["assistente contábil", "contador|contadora", "dono de escritório contábil|dona de escritório contábil"],
-      "promocao": 0.12
+      "promocao": 0.12, "eras": [1, 0.6, 0.55, 0.5, 0.45, 0.45]
     },
     {
       "id": "analista_investimentos",
@@ -3146,7 +3146,7 @@
       "talento": "inteligencia",
       "salario": [55000, 260000],
       "cargos": ["caixa", "gerente de contas", "gerente de agência", "superintendente regional"],
-      "promocao": 0.13
+      "promocao": 0.13, "eras": [1, 0.5, 0.45, 0.4, 0.35, 0.35]
     },
     {
       "id": "jornalista",
@@ -3158,7 +3158,7 @@
       "talento": "inteligencia",
       "salario": [45000, 420000],
       "cargos": ["repórter", "editor|editora", "colunista", "âncora do jornal da noite"],
-      "promocao": 0.12,
+      "promocao": 0.12, "eras": [1, 0.7, 0.7, 0.7, 0.8, 0.8],
       "fama": 35
     },
     {
@@ -3171,7 +3171,7 @@
       "talento": "inteligencia",
       "salario": [55000, 500000],
       "cargos": ["redator|redatora", "diretor de criação|diretora de criação", "dono de agência|dona de agência"],
-      "promocao": 0.14
+      "promocao": 0.14, "eras": [1, 0.7, 0.7, 0.7, 0.7, 0.7]
     },
     {
       "id": "veterinario",
@@ -3211,7 +3211,7 @@
       "talento": "inteligencia",
       "salario": [100000, 660000],
       "cargos": ["copiloto", "comandante", "comandante de voo internacional", "chefe de pilotos"],
-      "promocao": 0.14
+      "promocao": 0.14, "eras": [1, 1, 1, 0.9, 0.8, 1.6]
     },
     {
       "id": "pesquisador",
@@ -3228,7 +3228,7 @@
         "chefe de laboratório",
         "cientista premiado|cientista premiada"
       ],
-      "promocao": 0.1,
+      "promocao": 0.1, "eras": [1, 1.2, 1.4, 1.4, 1.4, 1.6],
       "fama": 25,
       "verba": "pesquisa"
     },
@@ -3367,7 +3367,20 @@
       "fama": 70,
       "idade": [16, 34],
       "fim": 36
-    }
+    },
+    {"id": "treinador_de_maquinas", "nome": "treinador de máquinas|treinadora de máquinas", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 50}, "pais.era": {"min": 1}}, "exige": "inteligência 50 e a época das máquinas que respondem", "chance": 0.5, "talento": "inteligencia", "salario": [44000, 240000], "cargos": ["anotador|anotadora", "treinador de máquinas|treinadora de máquinas", "auditor de máquinas|auditora de máquinas"], "promocao": 0.15},
+    {"id": "tecnico_de_proteses", "nome": "técnico de próteses|técnica de próteses", "setor": "saude", "requisitos": {"inteligencia": {"min": 48}, "pais.era": {"min": 2}}, "exige": "inteligência 48 e a época do corpo consertado", "chance": 0.55, "talento": "inteligencia", "salario": [50000, 200000], "cargos": ["ajustador de próteses|ajustadora de próteses", "técnico de próteses|técnica de próteses", "chefe da oficina de corpos"], "promocao": 0.14},
+    {"id": "mecanico_de_baterias", "nome": "mecânico de baterias|mecânica de baterias", "setor": "industria", "requisitos": {"saude": {"min": 45}, "pais.era": {"min": 3}}, "exige": "saúde 45 e a época da luz barata", "chance": 0.65, "talento": "saude", "salario": [40000, 130000], "cargos": ["ajudante de bateria", "mecânico de baterias|mecânica de baterias", "dono da estação de troca|dona da estação de troca"], "promocao": 0.14},
+    {"id": "zelador_de_rua", "nome": "zelador de rua|zeladora de rua", "setor": "servicos", "requisitos": {"pais.era": {"min": 4}}, "exige": "a época das ruas quietas", "chance": 0.7, "talento": "aparencia", "salario": [34000, 96000], "cargos": ["zelador de rua|zeladora de rua", "zelador de praça|zeladora de praça", "coordenador do bairro|coordenadora do bairro"], "promocao": 0.13},
+    {"id": "tecnico_de_orbita", "nome": "técnico de órbita|técnica de órbita", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 60}, "saude": {"min": 60}, "pais.era": {"min": 5}}, "exige": "inteligência 60, saúde 60 e a época do céu habitado", "chance": 0.35, "talento": "inteligencia", "salario": [120000, 560000], "cargos": ["aprendiz de órbita", "técnico de órbita|técnica de órbita", "chefe de estação"], "promocao": 0.12}
+  ],
+  "eras": [
+    {"id": "telas", "nome": "a época das telas", "saber": 0, "chegada": "Todo mundo olha para baixo, e o mundo cabe no bolso.", "muda": "O celular está em tudo, e quase todo ofício ainda é de gente."},
+    {"id": "maquinas", "nome": "a época das máquinas que respondem", "saber": 18, "chegada": "Ninguém marcou o dia. Só que, em algum momento deste ano, as pessoas pararam de perguntar umas às outras e passaram a perguntar à máquina. Ela responde na hora, com educação, e às vezes está certa.", "muda": "Atendimento, texto e conta perdem vaga; ensinar a máquina vira ofício.", "evento": "a_maquina_da_sala"},
+    {"id": "corpo", "nome": "a época do corpo consertado", "saber": 42, "chegada": "A vizinha de oitenta anos trocou o joelho na quinta e desceu a ladeira no domingo. Virou notícia por uma semana. No mês seguinte, já não era notícia.", "muda": "O corpo aguenta mais, e quem conserta gente tem fila de propostas.", "evento": "o_joelho_da_vizinha"},
+    {"id": "luz", "nome": "a época da luz barata", "saber": 70, "chegada": "A conta de luz veio com um número tão pequeno que muita gente ligou para reclamar do erro. Não era erro.", "muda": "Dirigir, entregar e apertar parafuso perdem vaga; cuidar de bateria vira ofício.", "evento": "a_conta_de_luz"},
+    {"id": "silencio", "nome": "a época das ruas quietas", "saber": 105, "chegada": "O último ônibus a diesel saiu de linha com banda de música. Quando a banda parou, deu para ouvir os passarinhos, e uma criança perguntou o que era aquilo.", "muda": "A cidade se refaz: menos carro, mais praça, e alguém precisa cuidar dela.", "evento": "a_rua_sem_barulho"},
+    {"id": "ceu", "nome": "a época do céu habitado", "saber": 150, "chegada": "Numa noite limpa, dá para ver uma luz que não pisca passando devagar. Mora gente ali. Alguém deixou a janela acesa.", "muda": "Há trabalho fora da Terra, e o corpo aguenta quase um século.", "evento": "a_janela_acesa_la_em_cima"}
   ],
   "cargos": [
     {

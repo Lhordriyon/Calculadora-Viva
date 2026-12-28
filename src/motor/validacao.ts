@@ -354,7 +354,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   // ---- personagens que um efeito cria e as qualidades que os garantem
   const marcasDoPapel = new Map<string, Set<string>>();
   // A revelação de cada segredo: o motor agenda quando a notícia chega ao alvo.
-  const agendados = new Set<string>([...AGENDADOS_PELO_MOTOR, ...c.mundo.segredos.map((x) => x.revelacao)]);
+  const agendados = new Set<string>([...AGENDADOS_PELO_MOTOR, ...c.mundo.segredos.map((x) => x.revelacao), ...c.mundo.eras.flatMap((x) => x.evento ?? [])]);
   /** Quem agenda cada storylet: o storylet e o bloco de efeitos do agendamento. */
   const agendadoPor = new Map<string, { s: Storylet; ef: Efeitos }[]>();
   for (const s of c.storylets) {

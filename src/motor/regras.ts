@@ -132,6 +132,14 @@ export const RESERVA_DO_APERTO = 20_000;
 export const APERTO_NO_CORPO = 0.5;
 export const FOME_NO_CORPO = 1.8;
 
+/**
+ * As épocas (eras.ts): o que o país aprende por ano. Com a tecnologia em 50 e sem laboratório de quem joga, é 1 por ano,
+ * e as marcas de mundo.json › eras são anos. `ritmoDeAntes` é do save de antes delas.
+ */
+export const SABER = { base: 0.4, porTecnologia: 83, maximoDosLaboratorios: 0.8, porEntrega: 600, comeco: 2026, ritmoDeAntes: 1 } as const;
+/** A chance de o corpo falhar em cada época, diante da de 2026 (a do corpo consertado é a que mais muda). */
+export const CORPO_NA_ERA = [1, 0.98, 0.88, 0.86, 0.82, 0.78] as const;
+
 /** A vontade própria das pessoas (ambicoes.ts), por ano: começar um plano, um da família bancar o do outro, e o fim do plano voltar a quem joga. */
 export const VONTADE_DE_COMECAR = 0.15;
 export const AJUDA_ENTRE_ELES = 0.1;

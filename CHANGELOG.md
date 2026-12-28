@@ -4,6 +4,18 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O mundo muda de época · 28/12/2026
+
+- **As épocas (I-292, `eras.ts`):** o que o país inventa se acumula. Quando passa da marca, o mundo muda de época: das telas às máquinas que respondem, ao corpo consertado, à luz barata, às ruas quietas e ao céu habitado. O país com mais ciência chega antes, e a decisão de investir nela fica como causa.
+- **O que muda:** os ofícios que têm vaga (24 deles), cinco ofícios novos que só existem depois de uma época e o quanto o corpo aguenta. A folha País diz em que época você está e em quantos anos vem a próxima.
+- **Conteúdo (`78-epocas.json`):** seis cenas e dez linhas curtas de época.
+
+## Gente com vontade própria · 28/12/2026
+
+- **Uma pessoa banca o plano da outra (I-292, `ambicoes.ts`):** quem tem dinheiro sobrando ajuda alguém da família, sem perguntar a você. Sai de um bolso e entra no outro.
+- **O fim do plano volta:** quem conseguiu chama você; quem não conseguiu aparece no domingo e olha para o sofá. O que você faz ali volta anos depois.
+- **Medida (160 vidas):** um adulto perto de você tem um plano em 25% dos anos (era 19%), e cada vida ganha umas duas cenas e meia que nascem da vontade dos outros.
+
 ## Emprego com vaga · 28/12/2026
 
 - **Vagas por ofício e por cidade (I-292, `vagas.ts`):** cada profissão abre um tanto de vagas por ano onde você mora, pelo tamanho da cidade, pelo ramo que é forte nela e pelo desemprego do lugar. Antes o desemprego da cidade demitia, mas não atrapalhava quem procurava.

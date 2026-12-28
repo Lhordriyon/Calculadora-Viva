@@ -203,6 +203,9 @@ const PAIS: Record<string, DefCampo> = {
   educacao: { tipo: 'num', sistema: 'mundo', limites: [0, 100] },
   /** A tecnologia do país (0 a 100): o estoque que a ciência paga pelo Tesouro e a escola constroem devagar (pesquisa.ts). */
   tecnologia: { tipo: 'num', sistema: 'mundo', limites: [0, 100] },
+  /** O que já se inventou, somado, e a época que isso abriu (eras.ts › o número em mundo.json › eras). */
+  saber: { tipo: 'num', sistema: 'mundo', limites: [0, Infinity] },
+  era: { tipo: 'num', sistema: 'mundo', limites: [0, 20] },
   /** A capacidade das Forças Armadas (0 a 100): anda com a política de defesa e a tecnologia, e os sistemas encomendados somam (guerra.ts). */
   defesa: { tipo: 'num', sistema: 'poder', limites: [0, 100] },
   /** O Brasil está em guerra: algum país de fora tem a qualidade `guerra` (guerra.ts). */

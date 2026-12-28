@@ -24,7 +24,7 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 | Nornas | Herança com soma zero e causa | 🟡 |
 | Nornas | Quem herda sai da árvore da família, não de um sorteio | 🟡 |
 | Cloto | Gente demais morre sem filhos | 🟡 |
-| Chronos | O mundo não muda de época | ⬜ |
+| Chronos | O mundo não muda de época | 🟡 `eras.ts` |
 | Pênia | A pobreza quase não pesa na saúde nem nos anos de vida | 🟡 |
 
 ## O que dá vida
