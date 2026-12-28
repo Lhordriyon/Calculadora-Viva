@@ -3375,6 +3375,11 @@
     {"id": "tecnico_de_orbita", "nome": "técnico de órbita|técnica de órbita", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 52}, "saude": {"min": 50}, "pais.epoca": {"min": 5}}, "exige": "inteligência 52, saúde 50 e a época do céu habitado", "chance": 0.75, "talento": "inteligencia", "salario": [120000, 560000], "cargos": ["aprendiz de órbita", "técnico de órbita|técnica de órbita", "chefe de estação"], "promocao": 0.12}
   ],
   "inventos": [
+    { "desde": 2010, "nomes": ["hashtags?", "timeline", "views", "visualizações", "stor(?:y|ies)", "postou", "postava", "postar", "perfil profissional", "grupos? de mensage(?:m|ns)", "sinergia", "happy hours?", "emojis?", "reunião de quinze minutos por vídeo"] },
+    { "desde": 1995, "nomes": ["personal", "burnout", "crise de ansiedade", "bullying"] },
+    { "desde": 1988, "nomes": ["ressonância", "tomografia", "telão"] },
+    { "desde": 1980, "nomes": ["vídeos?", "fones? de ouvido", "terapia", "terapeuta"] },
+    { "desde": 1968, "nomes": ["ar-condicionado"] },
     { "desde": 2026, "nomes": ["técnic[oa] de órbita", "treinador[a]? de máquinas", "zelador[a]? de rua", "mecânic[oa] de baterias", "técnic[oa] de próteses"] },
     { "desde": 2012, "nomes": ["cientistas? de dados"] },
     { "desde": 1988, "nomes": ["telemarketing"] },
@@ -3416,6 +3421,16 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1980, "de": "editar vídeo", "por": "montar filme" },
+    { "ate": 1980, "de": "fins de semana de vídeo", "por": "fins de semana de apostila" },
+    { "ate": 1980, "de": "mandou um vídeo", "por": "mandou uma fotografia" },
+    { "ate": 1980, "de": "mandar um vídeo", "por": "mandar uma fotografia" },
+    { "ate": 1998, "de": "mandou uma mensagem", "por": "mandou uma carta" },
+    { "ate": 1998, "de": "mandou mensagem", "por": "mandou carta" },
+    { "ate": 1998, "de": "chegou uma mensagem", "por": "chegou uma carta" },
+    { "ate": 1998, "de": "perfil profissional atualizado", "por": "currículo batido à máquina" },
+    { "ate": 1968, "de": "marketing", "por": "propaganda" },
+    { "ate": 1968, "de": "ar-condicionado", "por": "ventilador de teto" },
     { "ate": 2010, "de": "barco, drone e caneta", "por": "barco, binóculo e caneta" },
     { "ate": 1995, "de": "energia do sol", "por": "mata em pé" },
     { "ate": 1955, "de": "maratonaram a novela inteira", "por": "ouviram a novela do rádio até o último capítulo" },

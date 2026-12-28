@@ -2142,7 +2142,8 @@ button {
   font-weight: 600;
 }
 
-.nota-origem {
+.nota-origem,
+.abertura .nota-origem {
   margin: 8px 0 0;
   color: var(--texto-suave);
   font-size: 14px;
