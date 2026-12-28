@@ -3,6 +3,9 @@
  * com o país e com o que ele acha de quem joga; junta dinheiro, tenta e consegue ou não. Quem joga pode ajudar, e a
  * ajuda pesa. Quem é dono da concorrente também tem plano, e o plano dele é você.
  *
+ * E uma ajuda a outra: quem tem dinheiro sobrando e gosta de dar banca o plano de alguém da família, sem perguntar a quem
+ * joga. O fim do plano volta: quem conseguiu chama você, quem não conseguiu aparece (as histórias de `57-vontade.json`).
+ *
  * Na pessoa: `ft_plano` é o que ela quer, `fr_plano_ano` quando começou, `fr_plano_ajuda` quanto recebeu de quem joga.
  */
 import { indiceDeSalarios } from './campos.ts';
@@ -12,6 +15,7 @@ import { acertarNome } from './frase.ts';
 import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
+import { AJUDA_ENTRE_ELES, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -67,7 +71,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     const p = planoDe(c, x);
     const reg: Mudanca[] = [];
     if (!p) {
-      if (aleatorio(e.rng) > 0.1) continue;
+      if (aleatorio(e.rng) > VONTADE_DE_COMECAR) continue;
       const mesa = c.frentes.planos.map((y) => ({ y, v: vontadeDe(e, y, x) * (0.6 + 0.8 * aleatorio(e.rng)) })).filter((y) => y.v > 0).sort((a, b) => b.v - a.v);
       const novo = mesa[0]?.y;
       if (!novo) continue;
@@ -80,12 +84,17 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: escreve(e, novo.comeco, x.id), resumo: escreve(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
       continue;
     }
-    if (e.ano < terminaEm(p, x)) continue;
+    if (e.ano < terminaEm(p, x)) {
+      contou += alguemAjuda(e, c, p, x, contou === 0);
+      continue;
+    }
     const custo = custoDoPlano(e, p);
     const certo = aleatorio(e.rng) < chanceDoPlano(e, p, x);
     const gasto = Math.min(custo, Math.max(0, x.n['dinheiro'] ?? 0)) * (certo ? 1 : 0.6);
     if (gasto >= 1) somar(e, reg, x.id, 'dinheiro', -Math.round(gasto), 'plano', 'mercado');
-    const ajuda = x.n['fr_plano_ajuda'] ?? 0;
+    const causas = ultimaAjuda(e, x);
+    // A ajuda de quem joga; a de outra pessoa da família conta na chance, mas não é sua.
+    const ajuda = causas.length;
     if (certo) {
       if (p.ganho > 0) somar(e, reg, x.id, 'dinheiro', Math.round(custo * p.ganho), 'plano', 'mercado');
       if (p.ocupacao && !x.q['desempregado']) {
@@ -109,28 +118,58 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     // Um desfecho por ano na linha do tempo; o de quem recebeu ajuda sempre aparece.
     const mostra = ajuda > 0 || (contou === 0 && (x.n['vinculo'] ?? 0) >= 50);
     if (mostra) contou++;
-    const causas = ajuda > 0 ? ultimaAjuda(e, x.id) : [];
-    lancar(
-      e,
-      novaEntrada(e, {
-        tipo: 'npc',
-        causa: 'regra',
-        ref: certo ? 'regra:plano_deu' : 'regra:plano_nao',
-        ator: x.id,
-        texto: `${texto}${ajuda > 0 ? (certo ? ' A sua ajuda estava em cada pedaço.' : ' A sua ajuda não bastou, mas ninguém esqueceu dela.') : ''}`,
-        resumo: escreve(e, `{ator.quem} ${certo ? 'conseguiu' : 'tentou e não conseguiu'} ${p.quer}`, x.id),
-        ...(causas.length > 0 ? { causas } : {}),
-        ...(mostra ? {} : { calada: true as const }),
-      }),
-      reg,
-    );
+    const fim = novaEntrada(e, {
+      tipo: 'npc',
+      causa: 'regra',
+      ref: certo ? 'regra:plano_deu' : 'regra:plano_nao',
+      ator: x.id,
+      texto: `${texto}${ajuda > 0 ? (certo ? ' A sua ajuda estava em cada pedaço.' : ' A sua ajuda não bastou, mas ninguém esqueceu dela.') : ''}`,
+      resumo: escreve(e, `{ator.quem} ${certo ? 'conseguiu' : 'tentou e não conseguiu'} ${p.quer}`, x.id),
+      ...(causas.length > 0 ? { causas } : {}),
+      ...(mostra ? {} : { calada: true as const }),
+    });
+    lancar(e, fim, reg);
+    // O que aparece na história volta no ano seguinte, com o fim do plano de causa.
+    const volta = certo ? 'o_convite_de_quem_conseguiu' : 'a_volta_de_quem_tentou';
+    if (mostra && c.porId.has(volta) && !x.q['rompido'] && (x.n['magoa'] ?? 0) < 45 && !e.vistos[`${volta}#${x.id}`] && !e.agenda.some((a) => a.evento === volta) && aleatorio(e.rng) < VOLTA_DO_PLANO)
+      e.agenda.push({ evento: volta, ano: e.ano + 1, origem: fim.id, ator: x.id });
   }
   aRivalAge(e);
 }
 
-function ultimaAjuda(e: EstadoVida, papel: string): number[] {
-  for (let i = e.historico.length - 1; i >= 0; i--) if (e.historico[i]!.ref === 'frente:apoiar' && e.historico[i]!.ator === papel) return [e.historico[i]!.id];
+/** A última ajuda de quem joga a este plano. */
+function ultimaAjuda(e: EstadoVida, x: Entidade): number[] {
+  const desde = x.n['fr_plano_ano'] ?? e.ano;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano >= desde; i--) if (e.historico[i]!.ref === 'frente:apoiar' && e.historico[i]!.ator === x.id) return [e.historico[i]!.id];
   return [];
+}
+
+/** Quem é da mesma casa que quem: a família de sangue de quem joga, e o par com os filhos. */
+const FAMILIA = /^(mae|pai|avo|irmao|filho|amor)\d*$/;
+const GOSTA_DE_DAR = ['generoso', 'carinhoso', 'devoto'];
+
+/** Alguém da família banca parte do plano de outro, com o próprio dinheiro. Devolve 1 se a cena apareceu. */
+function alguemAjuda(e: EstadoVida, c: Conteudo, p: DefPlano, x: Entidade, cabe: boolean): number {
+  if (p.id === 'perdoar' || !FAMILIA.test(x.id) || (x.n['fr_plano_ajuda'] ?? 0) > 0 || aleatorio(e.rng) > AJUDA_ENTRE_ELES) return 0;
+  const falta = faltaNoPlano(e, c, x);
+  const quem = Object.values(e.entidades)
+    .filter((y) => y.tipo === 'pessoa' && y !== x && y.vivo !== false && !y.q['ausente'] && FAMILIA.test(y.id) && (y.id.startsWith('amor') || x.id.startsWith('amor') ? /^(amor|filho)/.test(y.id) && /^(amor|filho)/.test(x.id) : true) && idadeDe(e, y) >= 21 && (y.n['dinheiro'] ?? 0) >= falta * (GOSTA_DE_DAR.includes(y.t['traco'] ?? '') ? 1 : 3))
+    .sort((a, b) => (b.n['dinheiro'] ?? 0) - (a.n['dinheiro'] ?? 0))[0];
+  const valor = Math.round(falta * 0.6);
+  if (!quem || valor < 100) return 0;
+  const reg: Mudanca[] = [];
+  somar(e, reg, quem.id, 'dinheiro', -valor, 'apoio', x.id);
+  somar(e, reg, x.id, 'dinheiro', valor, 'apoio', quem.id);
+  somar(e, reg, x.id, 'fr_plano_ajuda', valor);
+  const comeco = e.historico.findLast((h) => h.ref === 'regra:plano_comeca' && h.ator === x.id);
+  const mostra = cabe && (x.n['vinculo'] ?? 0) >= 50;
+  const cenas = [
+    `${quem.nome} pôs ${reais(valor)} no plano de ${x.nome} e pediu segredo. Durou até o almoço de domingo.`,
+    `${quem.nome} vendeu o que estava parado e deu ${reais(valor)} para ${x.nome} ${p.quer}. Disse que era empréstimo, rindo.`,
+    `${x.nome} achou ${reais(valor)} num envelope sem nome. A letra de ${quem.nome} todo mundo conhece.`,
+  ];
+  lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:um_ajuda_o_outro', ator: x.id, texto: acertarNome(cenas[Math.floor(aleatorio(e.rng) * cenas.length)]!), resumo: `${quem.nome} ajudou ${x.nome} ${p.quer}`, ...(comeco ? { causas: [comeco.id] } : {}), ...(mostra ? {} : { calada: true as const }) }), reg);
+  return mostra ? 1 : 0;
 }
 
 /** A última coisa que você fez e que magoou esta pessoa. */

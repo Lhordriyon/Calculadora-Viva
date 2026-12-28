@@ -132,6 +132,11 @@ export const RESERVA_DO_APERTO = 20_000;
 export const APERTO_NO_CORPO = 0.5;
 export const FOME_NO_CORPO = 1.8;
 
+/** A vontade própria das pessoas (ambicoes.ts), por ano: começar um plano, um da família bancar o do outro, e o fim do plano voltar a quem joga. */
+export const VONTADE_DE_COMECAR = 0.15;
+export const AJUDA_ENTRE_ELES = 0.1;
+export const VOLTA_DO_PLANO = 0.25;
+
 /**
  * As vagas (vagas.ts): quantas um ofício fácil abre por ano numa capital média, o tamanho da cidade, a força do ramo
  * nela, o limite do que a cidade faz com a chance, e o quanto cada ano na fila adianta (até três).

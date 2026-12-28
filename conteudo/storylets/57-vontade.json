@@ -1,0 +1,125 @@
+[
+  {
+    "id": "o_convite_de_quem_conseguiu",
+    "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 4,
+    "onde": "qualquer",
+    "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "trechos": {
+      "motivo": [
+        { "se": { "ator.ft_feito": "oficina" }, "texto": "O negócio completou um ano. {ator} quer cortar o bolo com você do lado do balcão." },
+        { "se": { "ator.ft_feito": "faculdade" }, "texto": "{ator} vai receber uma homenagem da turma e só tem direito a dois convites. Um é seu." },
+        { "se": { "ator.ft_feito": "casa" }, "texto": "O quarto de visitas da casa nova ficou pronto. {ator} quer que você seja a primeira pessoa a dormir nele." },
+        { "se": { "ator.ft_feito": "musica" }, "texto": "{ator} vai tocar o disco inteiro num bar, numa terça. Pediu para você sentar na mesa da frente." },
+        { "se": { "ator.ft_feito": "corpo" }, "texto": "{ator} se inscreveu numa caminhada de cinco quilômetros e pôs o seu nome na ficha, sem perguntar." },
+        { "se": { "ator.ft_feito": "mudar" }, "texto": "{ator} chamou você para conhecer a cidade nova: \"tem um rio, e um pastel que você precisa provar\"." },
+        { "texto": "{ator} quer comemorar o que conseguiu e disse que sem você não tem graça." }
+      ]
+    },
+    "texto": "{motivo}",
+    "resumo": "foi chamad{o|a} por {ator.quem} para comemorar",
+    "escolhas": [
+      {
+        "texto": "Ir e ficar até o fim",
+        "resumo": "ficou até o fim da festa de {ator.quem}",
+        "resultado": {
+          "texto": "[Você foi a última pessoa a sair e ajudou a empilhar as cadeiras. {ator} não agradeceu: só encostou o ombro no seu.|No meio da noite, {ator} contou a história toda de novo para quem chegou atrasado, e você corrigiu as datas.]",
+          "efeitos": { "ator.vinculo": 8, "felicidade": 3, "ator.magoa": -5 }
+        }
+      },
+      {
+        "texto": "Ir e perguntar como se faz",
+        "resumo": "perguntou a {ator.quem} como se consegue",
+        "resultado": {
+          "texto": "{ator} pegou um guardanapo e desenhou os três anos: onde quase desistiu, quem emprestou dinheiro, o dia em que chorou no banheiro. Você guardou o guardanapo.",
+          "efeitos": { "inteligencia": 2, "ator.confianca": 6, "ator.vinculo": 3 }
+        }
+      },
+      {
+        "texto": "Mandar um presente e uma desculpa",
+        "resumo": "mandou um presente e não foi à festa de {ator.quem}",
+        "resultado": {
+          "texto": "O presente chegou antes da desculpa. {ator} mandou uma foto: a festa inteira e, no canto, uma cadeira vazia.",
+          "efeitos": { "dinheiro": -150, "ator.vinculo": -4, "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_volta_de_quem_tentou",
+    "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 4,
+    "onde": "qualquer",
+    "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "trechos": {
+      "sinal": [
+        { "se": { "ator.ft_feito": "oficina" }, "texto": "Na mala do carro tinha uma placa de loja, virada para baixo." },
+        { "se": { "ator.ft_feito": "faculdade" }, "texto": "Na mochila ainda tinha o caderno do quarto período." },
+        { "se": { "ator.ft_feito": "musica" }, "texto": "O violão veio junto e não saiu da capa." },
+        { "se": { "ator.ft_feito": "casa" }, "texto": "No bolso da camisa, um chaveiro novo sem chave nenhuma." },
+        { "texto": "Falou do tempo, do trânsito e do preço do tomate." }
+      ]
+    },
+    "texto": "{ator} apareceu [no domingo|numa quarta à noite] sem avisar e perguntou se tinha café. {sinal} Do plano que não deu certo, não disse nada. Olhou para o sofá duas vezes.",
+    "resumo": "recebeu {ator.quem} depois do plano que não deu certo",
+    "escolhas": [
+      {
+        "texto": "Abrir o sofá e não perguntar",
+        "resumo": "abriu o sofá para {ator.quem}",
+        "resultado": {
+          "texto": "Era para ser uma noite e foram seis semanas. {ator} lavava a louça sem ninguém pedir. Um dia o lençol amanheceu dobrado, com um bilhete em cima: \"já dá\".",
+          "efeitos": { "dinheiro": -600, "ator.vinculo": 11, "ator.saude": 4, "agendar": [{ "evento": "o_sofa_novo", "em": [4, 9] }] }
+        }
+      },
+      {
+        "texto": "Bancar mais uma tentativa",
+        "resumo": "bancou outra tentativa de {ator.quem}",
+        "condicoes": { "dinheiro": { "min": 6000 } },
+        "bloqueio": "não sobra dinheiro para isso agora",
+        "resultado": {
+          "texto": "{ator} olhou o valor, devolveu metade e ficou com a outra. Fez a conta em voz alta, com a caneta na boca, e pela primeira vez no dia sorriu.",
+          "efeitos": { "transferir": { "de": "eu", "para": "ator", "valor": 4000 }, "ator.vinculo": 7, "ator.confianca": 5 }
+        }
+      },
+      {
+        "texto": "Dizer onde estava o buraco do plano",
+        "resumo": "disse a {ator.quem} onde o plano furou",
+        "resultado": {
+          "texto": "{ator} ouviu até o fim, pôs a xícara na pia e foi embora. Três meses depois, mandou uma mensagem: \"você tinha razão. Não era o dia de ter\".",
+          "efeitos": { "ator.magoa": 9, "ator.confianca": 5, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sofa_novo",
+    "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "texto": "Buzinaram. Era {ator}, em cima de uma caminhonete emprestada, com um sofá novo amarrado com corda. \"O outro ficou com a marca das minhas costas\", disse. Já estava procurando a tomada.",
+    "resumo": "ganhou um sofá novo de {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Ficar com o novo e guardar o velho",
+        "resumo": "guardou o sofá velho por causa de {ator.quem}",
+        "resultado": {
+          "texto": "O velho foi para o quarto dos fundos. Ninguém senta nele, e ninguém deixa levar embora.",
+          "efeitos": { "felicidade": 4, "ator.vinculo": 6 }
+        }
+      },
+      {
+        "texto": "Dar o velho a quem está precisando",
+        "resumo": "deu o sofá velho a uma vizinha que recomeçava",
+        "resultado": {
+          "texto": "Uma vizinha recém-separada levou o sofá pela escada, com a sua ajuda e a de {ator}. No terceiro andar, as duas pontas pararam para rir.",
+          "efeitos": { "felicidade": 2, "saude": 1, "ator.vinculo": 4, "ator.confianca": 5 }
+        }
+      }
+    ]
+  }
+]
