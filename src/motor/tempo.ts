@@ -89,12 +89,16 @@ export function anoDaPeca(peca: object): number {
 /** Esta peça já pode acontecer no ano em que a vida está? */
 export const jaExiste = (e: EstadoVida, peca: object): boolean => e.ano >= HOJE || anoDaPeca(peca) <= e.ano;
 
+/** As ordens ao conselho e aos sócios que sempre se puderam dar (I-315). */
+const SEM_IDADE = new Set(['controle', 'lote', 'uniao', 'prioridade', 'cadeira']);
+
 /**
  * O ano a partir do qual uma ordem de quem joga faz sentido: a moeda digital, o fundo de imóveis, a máquina que pesquisa,
  * o foguete. As frentes com nome (o nicho, a linha de pesquisa) têm a data do próprio texto. O resto sempre se pôde fazer.
  */
-export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unknown; id?: unknown; sistema?: unknown }, c: Conteudo): number {
-  if (op.tipo === 'horizonte') return 2022;
+export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unknown; via?: unknown; id?: unknown; sistema?: unknown }, c: Conteudo): number {
+  // O serviço por assinatura e a pesquisa com máquina que conversa são de agora. Mandar no conselho, comprar ação, juntar empresas e planejar filho, não.
+  if (op.tipo === 'horizonte') return SEM_IDADE.has(String(op.acao)) ? 0 : op.acao === 'familia' ? (op.via === 'assistida' ? 1984 : 0) : 2022;
   if (op.tipo === 'comprarTitulo') return 1964;
   if (op.tipo === 'sistema') {
     const arma = c.mundo.sistemas.find((x) => x.id === op.sistema);
@@ -102,7 +106,8 @@ export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unk
   }
   if (op.tipo === 'frente') {
     if (op.acao === 'emprestar') return 1964;
-    if (op.acao === 'espaco' || op.acao === 'marte' || op.acao === 'feito' || op.acao === 'geracao') return 1970;
+    if (op.acao === 'espaco' || op.acao === 'marte' || op.acao === 'feito') return 1970;
+    if (op.acao === 'geracao') return op.id === 'luz' ? 1990 : 0;
     if (op.acao === 'ciencia' || op.acao === 'laboratorio') return 1950;
     const nicho = op.acao === 'negocio' ? c.frentes.negocios.find((x) => x.id === op.id) : undefined;
     return nicho ? desdeQuando(c.mundo.inventos, JSON.stringify(nicho)).ano : 0;

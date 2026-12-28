@@ -52,7 +52,10 @@ describe('Cada coisa tem o seu ano', () => {
     e.idade = 30;
     e.ano = 1970;
     e.entidades['eu']!.n['dinheiro'] = 1e6;
-    expect(motivoParaNaoOperar(e, c, { tipo: 'horizonte' } as never)).toMatch(/não existe em 1970/);
+    expect(motivoParaNaoOperar(e, c, { tipo: 'horizonte', acao: 'estudar', id: 'iris' } as never)).toMatch(/não existe em 1970/);
+    // Mandar no conselho não tem idade: em 1960, 75%, Crescer e Convidar não faziam nada (o dono, 28/12, I-315).
+    for (const op of [{ acao: 'controle', meta: 75 }, { acao: 'prioridade', via: 'crescer' }, { acao: 'cadeira', pasta: 'auditoria' }, { acao: 'lote' }, { acao: 'uniao' }])
+      expect(motivoParaNaoOperar(e, c, { tipo: 'horizonte', ...op } as never) ?? '', op.acao).not.toMatch(/não existe em/);
     expect(acoesDisponiveis(e, c).length).toBeGreaterThanOrEqual(5);
     expect(eraDe(e, c).id).toBe('chamines');
   });
