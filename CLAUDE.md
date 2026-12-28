@@ -105,6 +105,12 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   agon.ts              o ritmo: quantas histórias chegam no ano e quais ganham a vez (nunca o resultado)
   krisis.ts            o cansaço, medido pelo comportamento (a resposta sem dar tempo de ler), só com a permissão de quem joga
   doxa.ts              a crença do país em quem manda: anda devagar, pesa no voto e na epidemia
+  retorno.ts           as lacunas (alguém ajuda e some) e a vida nova que as ocupa, em laço fechado: o que foi vivido não muda
+  eco.ts               o que cada antepassado deixou (a escolha que mais pesou, o costume) e quem percebe a repetição
+  eris.ts              a briga entre duas pessoas da vida, sempre com um motivo do livro; a cena fala de {ator} e {fonte}
+  pronoia.ts           aonde o ritmo de hoje leva cada plano, em faixas, e a conta que chega antes do prazo
+  ethnos.ts            o costume de rua que atravessa as gerações (`e.povo`), com marcos aos 10, 30, 60 e 100 anos
+  camadas.ts           o dinheiro em M1 a M4, tirado do estado: o preço, o crédito das empresas e a taxa do título
   eras.ts              as épocas: o saber que se acumula, a época que ele abre (mundo.json › eras), as vagas de cada ofício nela e o corpo
   guerra.ts            a defesa: os sistemas de armamento (encomenda e entrega), a ameaça e a dissuasão, a guerra que começa, custa e acaba (vitória, derrota, cessar-fogo) e o pedido de paz
   origem.ts            origem procedural: classe × tipo de família × traços, linhagem, cidade e família (os irmãos: os mais velhos já nascidos, os mais novos agendados)

@@ -31,14 +31,14 @@ O motor raiz é o Logos (`src/motor/vida.ts`): ele roda o ano. Cada patente é u
 | Aidos | `src/ui/Abertura.tsx`, `src/jogo/observacao.ts`, `src/ui/Observacao.tsx` | a permissão de observar e de exportar | Krisis |
 | Krisis | `krisis.ts`, `observacao.ts`, `perfis.ts`, `saturacao.ts` | o jeito de jogar e o cansaço | Agon, Aidos |
 | Tyche | `rng.ts`, `caminho.ts` | o sorteio e o caminho não tomado | Taxis, Pronoia |
-| Eco | `capitulos.ts`, `scripts/dinastias.ts` | os padrões entre gerações | Nornas, Mnemósine |
-| Pronoia | `previsao.ts`, `caminho.ts`, `virada.ts` | a previsão conferida com o que veio | Tyche |
+| Eco | `eco.ts`, `capitulos.ts`, `scripts/dinastias.ts` | os padrões entre gerações | Nornas, Mnemósine |
+| Pronoia | `pronoia.ts`, `previsao.ts`, `caminho.ts`, `virada.ts` | a previsão conferida com o que veio | Tyche |
 | Kairós | `prazos.ts` | a espera na agenda | Nomos, Átropos |
 | Pheme | `segredos.ts`, `relacoes.ts` (a opinião) | quem sabe o quê | Éris, Dike, Philia |
 | Lete | `relacoes.ts` | a mágoa que passa | Philia, Éris |
-| Éris | `familia.ts`, `concorrentes.ts`, `guerra.ts` | o conflito e a causa dele | Lete, Pheme, Kratos |
+| Éris | `eris.ts`, `familia.ts`, `concorrentes.ts`, `guerra.ts` | o conflito e a causa dele | Lete, Pheme, Kratos |
 | Hermes | `mudanca.ts`, `fora.ts` | o lugar de cada um e o custo de mudar | Ploutos, Philia, Métis |
-| Ploutos | `economia.ts`, `moeda.ts`, `carteira.ts`, `negocio.ts` | o dinheiro que circula | Ergane, Hermes, Ananke |
+| Ploutos | `camadas.ts`, `economia.ts`, `moeda.ts`, `carteira.ts`, `negocio.ts` | o dinheiro que circula | Ergane, Hermes, Ananke |
 | Demiurgo | `demiurgo.ts`, `conteudo/demiurgo.json` | as histórias que ele montou | Nomos, Mnemósine |
 | Philia | `relacoes.ts` | o vínculo | Lete, Hermes, Mímesis |
 | Mímesis | `mimesis.ts` | o que se aprendeu de quem está perto | Philia, Cloto |
@@ -51,12 +51,12 @@ O motor raiz é o Logos (`src/motor/vida.ts`): ele roda o ano. Cada patente é u
 | Pênia | `morte.ts`, `economia.ts` (a privação) | os anos de pobreza no corpo | Ananke, Ploutos |
 | Prometeu | `ciencia.ts` (`faltaAntes`) | a invenção que abre | Métis, Chronos |
 | Kratos | `poder.ts`, `coroa.ts`, `estado.ts` | o cargo e o desgaste | Dike, Éris, Doxa |
-| Ethnos | a fazer | os povos | Doxa, Chronos |
+| Ethnos | `ethnos.ts` | os povos | Doxa, Chronos |
 | Agon | `agon.ts` | o ritmo do ano | Krisis |
 | Métis | `pesquisa.ts`, `ciencia.ts`, `laboratorio.ts` | a pesquisa acumulada | Prometeu, Ergane, Hermes |
 | Gaia | `gaia.ts` | o clima de cada região | Ananke, Chronos, Ploutos, Kratos |
-| Doxa | a fazer: `doxa.ts` | a crença, com teto por geração | Ethnos, Pheme, Kratos, Philia |
+| Doxa | `doxa.ts` | a crença, com teto por geração | Ethnos, Pheme, Kratos, Philia |
 | Daimon | a fazer, na bancada (`scripts/neural/`) | os pesos da rede | Mirmídones |
 | Mirmídones | `pessoas.ts`, `familia.ts`, `decisao.ts` | as pessoas | Thymos, Philia |
-| Psyche | `src/ui/`, `escolher` em `storylets.ts` | a escolha | ninguém decide por ela |
+| Psyche | `retorno.ts`, `src/ui/`, `escolher` em `storylets.ts` | a escolha | ninguém decide por ela |
 | Themis | `scripts/themis.ts` | o registro de quem tentou mexer na lei | Kanon, Petra |

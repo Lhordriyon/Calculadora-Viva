@@ -669,7 +669,8 @@
         "resultado": {
           "texto": "Vizinhos, o porteiro, a moça da farmácia: todo mundo escreveu uma lista de compras para você naquela semana. Nenhuma letra bateu. Você ficou com onze listas de compras.",
           "efeitos": {
-            "felicidade": 4
+            "felicidade": 3,
+            "eu.influencia": 2
           }
         }
       },
@@ -762,7 +763,8 @@
         "resultado": {
           "texto": "Duas linhas, um selo, nenhum nome. Na semana seguinte, a pessoa que a recebeu passou por você na padaria, rindo sozinha para o pão.",
           "efeitos": {
-            "felicidade": 5
+            "felicidade": 4,
+            "eu.influencia": 2
           }
         }
       }
@@ -1095,7 +1097,8 @@
         "resultado": {
           "texto": "Ela ouviu com educação. “A minha avó conta diferente”, disse, e embrulhou o pão. A versão da avó tinha uma enchente.",
           "efeitos": {
-            "felicidade": 2
+            "felicidade": 2,
+            "eu.influencia": 3
           }
         }
       },

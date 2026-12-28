@@ -22,7 +22,7 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 |---|---|---|
 | Nomos | Confere as leis antes de cada história | ✅ o portão antes de cada história (`nomos.ts`) |
 | Nêmesis | Caça o abuso e mede o acumulado | ✅ |
-| Mnemósine | O diário; decide o que vira resumo, sem reescrever o vivido | 🟡 faltam as lacunas |
+| Mnemósine | O diário; decide o que vira resumo, sem reescrever o vivido | ✅ as lacunas ficam em `e.lacunas` (`retorno.ts`) |
 | Petra | Os testes trancados, com erro plantado de propósito | 🟡 erros plantados (`test/petra.test.ts`); faltam os robôs de tensão |
 | Themis | Anota quem tentou mexer na lei e conta ao Autor | ✅ `npm run selar`, `registro-da-lei.md` |
 | Nornas | A árvore da família; a herança e quem herda saem dela | ✅ |
@@ -36,19 +36,19 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 |---|---|---|
 | Krisis | O cansaço e o vício, pelo comportamento | ✅ `krisis.ts` |
 | Tyche | O sorteio por semente, ano e evento; o peso da sorte contra a escolha | ✅ `npm run sorte` |
-| Eco | Os padrões entre gerações | 🟡 |
-| Pronoia | Os futuros em faixas; avisa o beco sem saída | 🟡 |
+| Eco | Os padrões entre gerações | ✅ `eco.ts` |
+| Pronoia | Os futuros em faixas; avisa o beco sem saída | ✅ `pronoia.ts` |
 
 ## IV · Artífices: agem com causa
 
 | Nome | O que é | |
 |---|---|---|
 | Kairós | A decisão grande com prazo; "não decidiu" vira causa | ✅ |
-| Pheme | O boato e quem sabe o quê | 🟡 |
+| Pheme | O boato e quem sabe o quê | ✅ `segredos.ts` |
 | Lete | A mágoa esfria; só ofensa nova reaquece | ✅ |
-| Éris | O conflito com causa | 🟡 |
+| Éris | O conflito com causa | ✅ `eris.ts` |
 | Hermes | Mover pessoas e coisas custa e enfraquece laços | ✅ |
-| Ploutos | O dinheiro circula; a inflação corrói o parado | 🟡 faltam as camadas do dinheiro (I-288) |
+| Ploutos | O dinheiro circula; a inflação corrói o parado | ✅ `camadas.ts` (I-288) |
 | Demiurgo | Histórias novas com peças de pelo menos três motores | ✅ `demiurgo.ts` |
 | Philia | O laço sem atenção enfraquece | ✅ |
 | Mímesis | A imitação de quem está perto | ✅ `mimesis.ts` |
@@ -61,7 +61,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Pênia | A pobreza que pesa no corpo | ✅ |
 | Prometeu | A invenção com pré-requisitos | ✅ |
 | Kratos | O poder que se gasta | ✅ |
-| Ethnos | Os povos que nascem devagar | ⬜ |
+| Ethnos | Os povos que nascem devagar | ✅ `ethnos.ts` |
 | Agon | Dosa ritmo e tensão pelo jeito recente de quem joga; nunca o resultado | ✅ `agon.ts` |
 | Métis | A pesquisa acumulada por povo; copiar o vizinho pede contato | ✅ |
 | Gaia | A natureza por região, com causa; obra muda a chance, nunca zera | ✅ |

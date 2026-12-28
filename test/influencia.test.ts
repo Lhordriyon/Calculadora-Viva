@@ -1,3 +1,4 @@
+import { pesoNoCredito } from '../src/motor/camadas.ts';
 import { describe, expect, it } from 'vitest';
 import { conteudo } from '../src/conteudo.ts';
 import { operar } from '../src/motor/carteira.ts';
@@ -47,7 +48,7 @@ describe('a influência (bloco ★)', () => {
     const emp = empresaDe(e)!;
     emp.n['lucro'] = 1e8;
     expect(influenciaNegocios(e)).toBeGreaterThan(40);
-    expect(limiteDeCredito(c, emp, e)).toBeCloseTo(limiteDeCredito(c, emp) * (1 + influenciaNegocios(e) / 100), 0);
+    expect(limiteDeCredito(c, emp, e)).toBeCloseTo(limiteDeCredito(c, emp) * (1 + influenciaNegocios(e) / 100) * pesoNoCredito(e), 0);
   });
 
   it('cada degrau vira conquista uma vez só, com a entrada na linha do tempo e a qualidade que o epitáfio lê', () => {

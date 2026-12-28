@@ -4,6 +4,17 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A porta ficou aberta · 28/12/2026
+
+- **O retorno (I-296, Mnemósine e Psyche, `retorno.ts`):** quatro cenas em que alguém ajuda e some guardam uma lacuna. No fim da vida, o jogo oferece até três vidas nascidas antes daquele dia, e a cena do outro lado fecha o laço. A vida antiga não muda (há teste). Metade das vidas deixa uma lacuna.
+- **O que se repete na família (Eco e Chronos, `eco.ts`):** cada antepassado guarda a escolha que mais mudou a vida dele e o costume; o cartão mostra. Quem herda e repete o costume ouve isso de alguém, uma vez.
+- **O conflito com causa (Éris, `eris.ts`):** duas cenas com duas pessoas, sempre com o motivo de causa (o plano pago que não deu, o rompimento). A escolha mexe com as duas.
+- **A previsão (Pronoia, `pronoia.ts`):** a faixa de cada plano, pelo ritmo dos últimos cinco anos do livro, e a conta que chega de dois a cinco anos antes do prazo.
+- **O boato (Pheme):** depois de duas bocas, o segredo volta aumentado.
+- **O povo que nasce devagar (Ethnos, `ethnos.ts`):** um costume de rua com marcos aos 10, 30, 60 e 100 anos. Atravessa as gerações e pesa na crença e no humor de quem mora perto.
+- **As camadas do dinheiro (Ploutos, I-288, `camadas.ts`):** M1 a M4 saem do estado. A conta pesa na inflação; a poupança, no crédito das empresas; a procura por título, na taxa dele.
+- **Conserto:** duas cenas montadas pelo Demiurgo nunca apareciam, porque só valiam para um segredo raro. Agora valem para qualquer segredo.
+
 ## A terra, a crença e o contato · 28/12/2026
 
 - **A obra segura a terra (Gaia):** açudes, poços e drenagem entram nas licitações e no destino do título do Tesouro. Tiram até metade da chance de seca e de cheia, e nunca toda. Os postos de saúde fazem o mesmo, em menor grau, com a epidemia.

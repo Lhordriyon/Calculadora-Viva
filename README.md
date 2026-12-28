@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20fam%C3%ADlia%20que%20cresce-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1430-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20porta%20aberta-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1450-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,24 @@
 
 ---
 
-## 🆕 A família que cresce · 28/12/2026
+## 🆕 A porta ficou aberta · 28/12/2026
+
+Às vezes alguém ajuda você e vai embora sem dizer o nome. Agora dá para descobrir quem era.
+
+- **O retorno.** Quando a vida acaba, o jogo pode oferecer até três outras, nascidas antes de um dia que ninguém entendeu. Você cresce em outra família e, se chegar até lá, um dia está na esquina certa. Nada do que já foi vivido muda.
+- **O jeito da família.** Quem veio antes deixa o que fez e como era. Se você repete, alguém bem velho no fundo do almoço percebe.
+- **Gente que briga por um motivo.** Quem pagou o plano do outro e não viu o dinheiro voltar para de passar o sal. E você está na mesma mesa.
+- **A conta do plano.** A folha Planos diz aonde o ritmo de hoje leva. Se não fecha, você fica sabendo antes do prazo, e decide se dá mais tempo, corta o resto ou larga.
+- **O boato cresce.** O segredo que passa de boca em boca volta maior do que saiu.
+- **Uma rua pode virar um povo.** A sopa que você marcou numa noite sem luz atravessa as gerações. Aos sessenta anos, ninguém sabe quem começou.
+- **O país acredita ou cansa.** A crença anda devagar e pesa no voto e no posto de saúde. Açude e drenagem seguram a seca e a cheia, mas nunca de todo.
+- **Onde o dinheiro dorme.** A folha País mostra as quatro camadas do dinheiro. Juro alto põe para dormir, juro baixo põe na rua, e na rua vira preço.
+
+**Para testar:** termine uma vida e procure "A porta ficou aberta" no cartão ou em "Nova vida". Nem toda vida deixa uma.
+
+**O que ainda não veio:** nascer em outra época do passado. O país da vida nova também não repete ano a ano o da anterior.
+
+## A família que cresce · 28/12/2026
 
 Seis em cada dez vidas chegavam aos 45 sem filhos, e quase nunca por escolha: ninguém perguntava. Agora são três em cada dez.
 

@@ -462,3 +462,11 @@ Uma linha de `frentes.json › areas` pode pedir outras prontas: `"depois": ["en
 ## A terra e a época nas condições
 
 `"marcas": ["lugar.seca"]` (ou `cheia`, `safra`, `epidemia`) vale enquanto a região de quem joga vive aquilo. `"pais.epoca": { "min": 2 }` pede a época (`mundo.json › eras`, a partir de 0), nas histórias, nas linhas e nos requisitos de um ofício.
+
+## As peças do panteão
+
+- **`conteudo/demiurgo.json`:** motivos, mundos e pedidos em frases inteiras. `demiurgo.ts` junta um de cada, de três motores diferentes. O motivo raro pode trazer `atores`, `idade` e `peso` próprios.
+- **`lacuna: { volta, feito }`:** a cena em que alguém ajuda e some. `volta` é a cena do outro lado (só agendada, em `AGENDADOS_PELO_MOTOR`), e `feito` completa "alguém … Ana". Na volta, o texto usa `{eu.laco_nome}` e `{eu.laco_cidade}`, e todas as escolhas levam ao mesmo fato: o que muda é o jeito.
+- **`aoOutro: { vinculo, magoa, confianca }`:** o efeito na segunda pessoa da cena, a que o texto chama de `{fonte}` (`eris.ts`, o boato).
+- **`eu.sem_arriscar`** conta os anos adultos sem tentar nada que pode dar errado, e **`pais.crenca`** vai de 0 a 100: as duas servem de condição.
+- **`eu.povo_costume`, `eu.povo_anos` e `eu.povo_por`:** o costume da rua, a idade dele e quem começou.
