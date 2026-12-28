@@ -2143,3 +2143,12 @@ De uma vida exportada pelo dono (um grupo de 24 empresas, sexta geração).
 - **I-262 · O observador separa o que se faz com o dinheiro.** Doar, governar e planejar filhos contavam como empresa. Feito em 27/12.
 - **I-263 · Uma ordem para a lista.** Quarenta e dois lances e dezessete vendas de bens, um por um. Feito em 27/12.
 - **I-264 · Acontecimentos na escala da fortuna.** De 44 escolhas, 5 mexeram menos de 0,001% do patrimônio. Rever quais ainda têm peso na história e quais deviam parar de aparecer para quem tem trilhões. Feito em 27/12: 43 cenas com a conta que cresce (`escala`), 53 do dia a dia com limite de patrimônio e 10 cenas novas do tamanho da fortuna.
+
+## O Observatório que acha erros · 28/12/2026
+
+Pedido do dono: "expandir o algoritmo de observação do player e do game com IA neural generativa, usar o que aprendemos e ensinar o Observatório a encontrar erros de todos os tipos".
+
+- **I-265 · O inspetor.** Os erros achados à mão em dezembro (preço escondido, número que não bate com a conta, causa que não existe, botão que não faz nada, opção única, recessão sem fim, lucro sem risco, comando repetido, frase quebrada) viram detectores que olham cada comando da vida. Só leem.
+- **I-266 · A rede do mundo.** Uma rede neural generativa pequena aprende, com vidas observadas, como um ano vira o outro; imagina futuros e aponta o ano que ela não geraria, dizendo qual número. Só vale se achar, em vidas que ela nunca viu, erros plantados que a régua simples não acha.
+- **I-267 · O jogador neural.** Outra rede aprende a sequência das decisões e o gosto nas escolhas (de robôs, ou do arquivo que quem joga exporta) e joga vidas novas: no jeito aprendido, ou curiosa, indo aonde ninguém vai. O inspetor vê tudo.
+- **I-268 · A vida de quem joga também é inspecionada.** No aparelho, sem nomes nem textos: o que o inspetor achou vai junto quando a pessoa exporta.

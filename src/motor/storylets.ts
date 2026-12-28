@@ -3,7 +3,7 @@
  * escolha e apresentação com escolha. Evento, ação e ação de personagem
  * passam todos por aqui.
  */
-import { investidoDe, lerCaminho } from './campos.ts';
+import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
 import { atende, motivoBloqueio } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { tipoDe } from './conteudo.ts';
@@ -12,7 +12,7 @@ import { comRepeticao, decidir, porqueDaResposta, valorDoPedido, type Decisao } 
 import { aplicarEfeitos, type ContextoEfeito } from './efeitos.ts';
 import { reorganizarGrupo } from './empresa.ts';
 import { escalaDe, naEscala } from './escala.ts';
-import type { Escolha, Resultado, Storylet, Teste } from './esquema.ts';
+import type { Efeitos, Escolha, Resultado, Storylet, Teste } from './esquema.ts';
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { morrerSePreciso } from './morte.ts';
 import { VARIOS } from './constantes.ts';
@@ -211,7 +211,37 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, s: Storylet, ator: s
 /** O que a escolha custa na hora: o dinheiro que sai e o capital de uma empresa aberta com ela. */
 export function custoDaEscolha(esc: Escolha): number {
   // Sem sorte, o que se paga no desfecho é certo: é preço, e aparece antes do toque.
-  return Math.max(0, -(esc.efeitos?.dinheiro ?? 0)) + Math.max(0, -(esc.resultado?.efeitos?.dinheiro ?? 0)) + (esc.efeitos?.abrirEmpresa?.capital ?? 0) + (esc.efeitos?.comprarTitulo?.valor ?? 0);
+  return saiDaConta(esc.efeitos) + saiDaConta(esc.resultado?.efeitos) + (esc.efeitos?.abrirEmpresa?.capital ?? 0) + (esc.efeitos?.comprarTitulo?.valor ?? 0);
+}
+
+/** O que um bloco de efeitos tira da conta de quem joga: o gasto e o que vai para outra pessoa. */
+function saiDaConta(ef: Efeitos | undefined): number {
+  return Math.max(0, -(ef?.dinheiro ?? 0)) + (ef?.transferir?.de === 'eu' ? (ef.transferir.valor ?? 0) : 0);
+}
+
+/**
+ * O preço escrito no botão (I-265): 341 opções cobravam sem dizer quanto. O que sai em qualquer desfecho é preço; o que só
+ * some quando dá errado, e é grande diante do que se tem, é risco. Quem tem fortuna não lê o preço que não pesa na decisão.
+ */
+function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number): string {
+  if (texto.includes('R$')) return texto;
+  // A parte da conta e dos investimentos que vai embora ("doar um décimo da fortuna").
+  const parte = (ef: Efeitos | undefined): number => naMao * Math.max(0, 1 - (ef?.patrimonioFator ?? 1));
+  const sai = (ef: Efeitos | undefined): number => saiDaConta(ef) + parte(ef);
+  const seErrar = esc.teste ? sai(esc.fracasso?.efeitos) : 0;
+  const naHora = custoDaEscolha(esc) + parte(esc.efeitos) + parte(esc.resultado?.efeitos) + (esc.teste ? Math.min(sai(esc.sucesso?.efeitos), seErrar) : 0);
+  const fiado = Math.max(0, esc.efeitos?.divida ?? 0) + Math.max(0, esc.resultado?.efeitos?.divida ?? 0);
+  const total = naHora + fiado;
+  if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : ''})`;
+  return seErrar >= 1000 && seErrar >= patrimonio * 0.2 ? `${texto} (risco de ${formatarDinheiro(seErrar)})` : texto;
+}
+
+/** As opções de um cartão do ano: as de `opcoesDe`, com o preço no botão. A folha das jogadas mostra o preço do jeito dela. */
+function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ctx: ContextoTexto): OpcaoPendente[] {
+  const eu = e.entidades['eu']!;
+  const patrimonio = Math.max(0, patrimonioTotal(e));
+  const naMao = Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu);
+  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naMao) }));
 }
 
 /**
@@ -253,7 +283,7 @@ export function refazerSeMudou(e: EstadoVida, c: Conteudo): void {
   else delete p.escala;
   const ctx = contexto(e, { ator: p.ator, valores: s.valores, trechos: s.trechos, apelidos: p.fonte ? { fonte: p.fonte } : undefined });
   p.texto = capitalizar(renderizar(s.texto, ctx));
-  p.opcoes = opcoesDe(e, s, p.ator, ctx);
+  p.opcoes = opcoesDoCartao(e, s, p.ator, ctx);
   if (!p.opcoes.some((o) => o.disponivel)) e.pendente = null;
   else p.marca = marcaDasOpcoes(escrito);
 }
@@ -272,7 +302,7 @@ export function apresentarStorylet(
   const fator = escalaDe(e, escrito);
   const s = naEscala(escrito, fator);
   const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined });
-  const opcoes = opcoesDe(e, s, ator, ctx);
+  const opcoes = opcoesDoCartao(e, s, ator, ctx);
   if (opcoes.length > 0 && !opcoes.some((o) => o.disponivel)) opcoes[0]!.disponivel = true;
   e.pendente = {
     storylet: s.id,

@@ -40,6 +40,7 @@ import { atoresPossiveis, elegivel } from './storylets.ts';
 import type { Entrada, EstadoVida, MemoriaJogador } from './tipos.ts';
 import { motivoParaNaoOperar } from './carteira.ts';
 import { jaAgiu } from './acoes.ts';
+import { achadosDe, antesDoComando, comecarInspecao, depoisDoComando, type Achado, type Inspecao } from './inspetor.ts';
 
 export const VERSAO_DA_OBSERVACAO = 1;
 
@@ -203,6 +204,8 @@ export interface VidaObservada {
   registros: Registro[];
   anos: FotoDoAno[];
   fim?: FimDaVida;
+  /** O que o inspetor achou de errado no jogo durante a vida (I-265); a vida lida só do livro não tem. */
+  achados?: Achado[];
 }
 
 export interface Rotulo {
@@ -248,6 +251,11 @@ const ACAO_AREA: Record<string, Area> = {
   feito: 'filantropia', apoiar: 'relacoes', reformar: 'bens', ministro: 'politica', autonomia: 'politica', emprestar: 'investimentos',
   chefe: 'grupo', operadora: 'grupo', postura: 'diplomacia', salario: 'carreira', bonus: 'carreira', familia: 'familia',
 };
+
+/** Como a operação aparece no registro: o tipo; nas frentes e no laboratório, também a ação. */
+export function refDaOperacao(op: { tipo: string; acao?: unknown }): string {
+  return op.tipo === 'frente' || op.tipo === 'horizonte' ? `${op.tipo}:${String(op.acao ?? '')}` : op.tipo;
+}
 
 /** A área de uma operação da folha, pelo tipo dela (e pela ação, nas frentes e no laboratório). */
 export function areaDaOperacao(tipo: string, acao = ''): Area {
@@ -467,6 +475,7 @@ export interface Observando {
   repetidos: number;
   recebido: number;
   entradas: Partial<Record<OrigemDoDinheiro, number>>;
+  inspecao: Inspecao;
 }
 
 /** De onde vem o dinheiro que entra na conta: as contas de fora, as pessoas, as empresas e os bens. */
@@ -528,7 +537,7 @@ export function comecarObservacao(e: EstadoVida, c: Conteudo, rotulo: Rotulo, me
     registros: [],
     anos: [],
   };
-  const o: Observando = { vida, memoria, mostrados: 0, repetidos: 0, recebido: 0, entradas: {} };
+  const o: Observando = { vida, memoria, mostrados: 0, repetidos: 0, recebido: 0, entradas: {}, inspecao: comecarInspecao(e) };
   vida.anos.push(fotografar(e, c, { fichas: 0, fichasLivres: 0, mostrados: 0, repetidos: 0, recebido: 0 }));
   return o;
 }
@@ -557,6 +566,7 @@ export function observarComando(o: Observando, e: EstadoVida, c: Conteudo, memor
         }
       : undefined;
   const refDoEvento = pendente?.storylet;
+  const antes = antesDoComando(e, patrimonio);
 
   aplicarComando(e, c, memoria, cmd);
 
@@ -573,7 +583,7 @@ export function observarComando(o: Observando, e: EstadoVida, c: Conteudo, memor
     somarEntradas(o.entradas, e, h);
   }
   const tipo = cmd.t === 'escolher' ? 'escolha' : cmd.t === 'agir' ? 'acao' : cmd.t === 'operar' ? 'operacao' : 'ano';
-  const ref = cmd.t === 'escolher' ? (refDoEvento ?? '?') : cmd.t === 'agir' ? `${cmd.verbo}:${cmd.escolha?.id ?? ''}` : cmd.t === 'operar' ? cmd.op.tipo : 'ano';
+  const ref = cmd.t === 'escolher' ? (refDoEvento ?? '?') : cmd.t === 'agir' ? `${cmd.verbo}:${cmd.escolha?.id ?? ''}` : cmd.t === 'operar' ? refDaOperacao(cmd.op) : 'ano';
   const area: Area = cmd.t === 'escolher' ? 'evento' : cmd.t === 'agir' ? (VERBO_AREA[cmd.verbo] ?? 'evento') : cmd.t === 'operar' ? areaDaOperacao(cmd.op.tipo, 'acao' in cmd.op ? String(cmd.op.acao) : '') : 'evento';
   const registro: Registro = {
     n: o.vida.registros.length,
@@ -593,6 +603,7 @@ export function observarComando(o: Observando, e: EstadoVida, c: Conteudo, memor
     refs: doComando.map((h) => h.ref ?? h.tipo).slice(0, 6),
   };
   if (opcoes) registro.opcoes = opcoes;
+  depoisDoComando(o.inspecao, antes, e, c, tipo, ref, cmd.t === 'escolher' ? cmd.i : undefined);
   if (cmd.t === 'ano') registro.fichasLivres = Math.max(0, fichasDoAno(idadeAntes) - usadas);
   // Uma ficha que passou o ano (a última) também conta o ano.
   if (e.ano !== anoAntes || !e.vivo) {
@@ -610,6 +621,7 @@ export function observarComando(o: Observando, e: EstadoVida, c: Conteudo, memor
 
 function terminar(o: Observando, e: EstadoVida): void {
   if (o.vida.fim) return;
+  guardarAchados(o);
   const ultima = o.vida.anos.at(-1);
   o.vida.fim = {
     ano: e.ano,
@@ -621,8 +633,13 @@ function terminar(o: Observando, e: EstadoVida): void {
   };
 }
 
+function guardarAchados(o: Observando): void {
+  o.vida.achados = achadosDe(o.inspecao);
+}
+
 export function terminarObservacao(o: Observando, e: EstadoVida): VidaObservada {
   if (!e.vivo) terminar(o, e);
+  else guardarAchados(o);
   return o.vida;
 }
 

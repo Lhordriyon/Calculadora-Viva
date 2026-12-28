@@ -128,6 +128,8 @@ export function compactar(v: VidaObservada): VidaObservada {
   return {
     ...v,
     registros: v.registros.map(compactarRegistro),
+    // O trecho do texto é da bancada: do aparelho só saem a classe do erro, onde e a medida.
+    ...(v.achados ? { achados: v.achados.map(({ trecho: _, ...a }) => a) } : {}),
     anos: v.anos.map((f) => Object.fromEntries(Object.entries(f).map(([k, x]) => [k, typeof x === 'number' ? redondo(x) : x])) as typeof f),
   };
 }

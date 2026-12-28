@@ -17,117 +17,20 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { carregarConteudo } from './disco.ts';
-import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
 import { dec, emMarkdown, exemplo, numero, relatorioDe } from '../src/motor/inteligencia.ts';
-import { lembrarVida, novaMemoria } from '../src/motor/memoria.ts';
-import { jogarObservando, type VidaObservada } from '../src/motor/observacao.ts';
-import type { EscolhaOrigem } from '../src/motor/origem.ts';
+import { type VidaObservada } from '../src/motor/observacao.ts';
 import { NOMES_DOS_PERFIS, perfisDaVida, perfisFortes } from '../src/motor/perfis.ts';
-import { ESTRATEGIAS, type Estrategia } from '../src/motor/robos.ts';
-import { criarRng, misturar } from '../src/motor/rng.ts';
 import { saturacaoDaVida } from '../src/motor/saturacao.ts';
 import { extremosDaVida } from '../src/motor/extremos.ts';
-import type { MemoriaJogador } from '../src/motor/tipos.ts';
-import { nascer } from '../src/motor/vida.ts';
 import { formatarDinheiro } from '../src/motor/texto.ts';
+import { emParalelo } from './neural/paralelo.ts';
+import { jogarTrilha, plano } from './neural/trilhas.ts';
 import { lerArquivoDeObservacao } from '../src/jogo/formato-da-observacao.ts';
 
 const args = process.argv.slice(2);
 const texto = (nome: string): string | undefined => args.find((a) => a.startsWith(`--${nome}=`))?.slice(nome.length + 3);
 const RAPIDO = args.includes('--rapido');
 const c = carregarConteudo();
-
-interface Trilha {
-  cenario: string;
-  estrategia: Estrategia;
-  origem: EscolhaOrigem;
-  /** A semente de cada vida (comuns) ou a da primeira geração (dinastias). */
-  sementes: number[];
-  dinastia: boolean;
-  geracoes: number;
-}
-
-function plano(): Trilha[] {
-  const trilhas: Trilha[] = [];
-  const jogadores = RAPIDO ? 3 : 12;
-  ESTRATEGIAS.forEach((estrategia, i) => {
-    for (let j = 0; j < jogadores; j++) {
-      const base = 10_000 + 1_000 * i + 10 * j;
-      trilhas.push({ cenario: 'comum', estrategia, origem: {}, sementes: [base, base + 1, base + 2, base + 3], dinastia: false, geracoes: 1 });
-    }
-  });
-  const extremos: [string, EscolhaOrigem][] = [
-    ['bilionaria', { classe: 6 }],
-    ['trilionaria', { classe: 7 }],
-    ['realeza', { linhagem: 'realeza' }],
-    ['regime', { linhagem: 'regime' }],
-  ];
-  const porCenario = RAPIDO ? 2 : 8;
-  extremos.forEach(([cenario, origem], i) => {
-    for (const estrategia of ['arriscada', 'cautelosa'] as const) {
-      for (let k = 0; k < porCenario; k++) trilhas.push({ cenario, estrategia, origem, sementes: [20_000 + 1_000 * i + (estrategia === 'arriscada' ? 0 : 500) + k], dinastia: false, geracoes: 1 });
-    }
-  });
-  const dinastias: [string, Estrategia, EscolhaOrigem][] = [
-    ['dinastia-rica-arriscada', 'arriscada', { classe: 5 }],
-    ['dinastia-rica-cautelosa', 'cautelosa', { classe: 5 }],
-    ['dinastia-bilionaria-arriscada', 'arriscada', { classe: 6 }],
-    ['dinastia-trilionaria-cautelosa', 'cautelosa', { classe: 7 }],
-    ['dinastia-media-arriscada', 'arriscada', { classe: 2 }],
-    ['dinastia-pobre-cautelosa', 'cautelosa', { classe: 0 }],
-    ['dinastia-realeza-cautelosa', 'cautelosa', { linhagem: 'realeza' }],
-    ['dinastia-regime-arriscada', 'arriscada', { linhagem: 'regime' }],
-    ['dinastia-sorteada-aleatoria', 'aleatoria', {}],
-  ];
-  for (const [cenario, estrategia, origem] of dinastias.slice(0, RAPIDO ? 3 : dinastias.length)) {
-    trilhas.push({ cenario, estrategia, origem, sementes: [101], dinastia: true, geracoes: RAPIDO ? 3 : 8 });
-  }
-  return trilhas;
-}
-
-/** Joga uma trilha observando cada vida; para em `ate` (a semente e a geração pedidas), se houver. */
-function jogarTrilha(t: Trilha, ate?: { semente: number; geracao: number }): VidaObservada[] {
-  const saida: VidaObservada[] = [];
-  let memoria: MemoriaJogador = novaMemoria();
-  if (!t.dinastia) {
-    for (const semente of t.sementes) {
-      const e = nascer(c, { semente, ano: 2026, origem: t.origem });
-      const partida = `${t.cenario}-${semente}`;
-      const { vida } = jogarObservando(c, e, t.estrategia, criarRng(misturar(semente, 77)), memoria, { fonte: 'robo', partida, cenario: t.cenario, estrategia: t.estrategia });
-      saida.push(vida);
-      memoria = lembrarVida(memoria, e);
-      if (ate && ate.semente === semente) break;
-    }
-    return saida;
-  }
-  const semente = t.sementes[0]!;
-  let e = nascer(c, { semente, ano: 2026, origem: t.origem });
-  let intervencao = false;
-  for (let g = 1; g <= t.geracoes; g++) {
-    const robo = criarRng(misturar(semente, 77, g));
-    const { vida } = jogarObservando(c, e, t.estrategia, robo, memoria, {
-      fonte: 'robo',
-      partida: `${t.cenario}-${semente}`,
-      cenario: t.cenario,
-      estrategia: t.estrategia,
-      ...(intervencao ? { intervencao: true } : {}),
-    });
-    saida.push(vida);
-    memoria = lembrarVida(memoria, e);
-    if ((ate && ate.semente === semente && ate.geracao === g) || g === t.geracoes) break;
-    intervencao = false;
-    if (!herdeiroPossivel(e, c)) {
-      // A intervenção da bancada: um sobrinho distante leva a família adiante.
-      const eu = e.entidades['eu']!;
-      eu.n['irmaos'] = Math.max(1, eu.n['irmaos'] ?? 0);
-      delete eu.t['testamento'];
-      intervencao = true;
-      if (!herdeiroPossivel(e, c)) break;
-    }
-    e = continuarComoHerdeiro(e, c);
-  }
-  return saida;
-}
 
 /** A parte do PIB com casas que bastem para não virar zero (0,0013% do PIB). */
 const doPib = (x: number): string => (x >= 0.1 ? dec(100 * x, 1) : x >= 0.001 ? dec(100 * x, 2) : (100 * x).toPrecision(2).replace('.', ','));
@@ -159,9 +62,9 @@ const pedida = texto('vida');
 const t0 = performance.now();
 if (pedida) {
   const [s, g] = pedida.split(':').map(Number);
-  const trilha = plano().find((t) => t.sementes.includes(s!));
+  const trilha = plano(RAPIDO).find((t) => t.sementes.includes(s!));
   if (!trilha) throw new Error(`nenhuma trilha tem a semente ${s}`);
-  const vidas = jogarTrilha(trilha, { semente: s!, geracao: g ?? 1 });
+  const vidas = jogarTrilha(c, trilha, { semente: s!, geracao: g ?? 1 });
   console.log(vidaEmDetalhe(vidas.at(-1)!).join('\n'));
 } else {
   let vidas: VidaObservada[];
@@ -181,7 +84,7 @@ if (pedida) {
       deRobo > 0 ? 'As vidas de robôs medem o jogo diante das regras deles, não o comportamento de pessoas.' : '',
     ].filter(Boolean).join(' ');
   } else {
-    vidas = plano().flatMap((t) => jogarTrilha(t));
+    vidas = await emParalelo<VidaObservada[]>(plano(RAPIDO).map((trilha) => ({ t: 'trilha', trilha }))).then((x) => x.flat());
     fonte = 'robôs (não são jogadores)';
     descricao = [
       `**Estas vidas são de robôs.** Os quatro robôs do túnel (primeira opção, cautelosa, arriscada e aleatória) decidem por regras fixas: o que eles fazem mede o jogo diante dessas regras, não o comportamento de pessoas. Nenhum dado de jogador real entrou aqui.`,

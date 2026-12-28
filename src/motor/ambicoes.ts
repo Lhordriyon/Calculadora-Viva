@@ -150,25 +150,49 @@ function aRivalAge(e: EstadoVida): void {
   let texto: string;
   let resumo: string;
   let causas: number[] = [];
+  // Quantas vezes ele já agiu diz qual das cenas é a de agora: a mesma só volta depois das outras (I-265).
+  const vez = e.historico.reduce((n, h) => n + (h.ref === 'regra:rival_age' ? 1 : 0), 0);
+  const cena = (...cenas: string[]): string => cenas[vez % cenas.length]!;
+  const ela = r.genero === 'f';
   const cauteloso = ['mao_fechada', 'rigido', 'fragil'].includes(r.t['traco'] ?? '');
   if (magoa >= 25) {
     somar(e, reg, 'empresa', 'concorrente', 3, 'rival');
     somar(e, reg, 'empresa', 'marca', -Math.min(2, emp.n['marca'] ?? 0), 'rival');
-    texto = `${r.nome} contou para os seus clientes uma versão da história em que você é ${r.genero === 'f' ? 'o problema dela' : 'o problema dele'}. Alguns acreditaram.`;
+    texto = cena(
+      `${r.nome} contou para os seus clientes uma versão da história em que você é o problema ${ela ? 'dela' : 'dele'}. Alguns acreditaram.`,
+      `Um cliente antigo perguntou se era verdade o que ${r.nome} anda dizendo. Não era. Ele já tinha assinado com ${ela ? 'ela' : 'ele'}.`,
+      `${r.nome} respondeu às avaliações da sua empresa, uma por uma, com o telefone ${ela ? 'dela' : 'dele'} no fim.`,
+      `No almoço do setor, ${r.nome} contou a briga de vocês como piada. Riram. Dois compradores pararam de ligar para você.`,
+    );
     resumo = `${r.nome} falou mal da sua empresa`;
     // O que magoou é a causa, e não a última licitação.
     causas = oQueMagoou(e, r.id);
   } else if (forte && cauteloso) {
     somar(e, reg, 'empresa', 'concorrente', -3, 'rival');
-    texto = `${r.nome} fechou uma loja e culpou o mercado. O mercado, no caso, é você.`;
+    texto = cena(
+      `${r.nome} fechou uma loja e culpou o mercado. O mercado, no caso, é você.`,
+      `${r.nome} desistiu da entrega no mesmo dia. O aviso no site diz "por enquanto" há três meses.`,
+      `${r.nome} vendeu dois caminhões. Um deles agora trabalha para você, com a marca antiga aparecendo por baixo da tinta.`,
+    );
     resumo = `${r.nome} recuou diante da sua empresa`;
   } else if (forte) {
     somar(e, reg, 'empresa', 'concorrente', 4, 'rival');
-    texto = `${r.nome} copiou o que você faz melhor: o mesmo prazo, a mesma embalagem, quase o mesmo sorriso. Copiar também é elogio.`;
+    texto = cena(
+      `${r.nome} copiou o que você faz melhor: o mesmo prazo, a mesma embalagem, quase o mesmo sorriso. Copiar também é elogio.`,
+      `${r.nome} comprou o seu produto, desmontou numa mesa e chamou a equipe inteira para olhar. Em seis meses, tinha um igual.`,
+      `${r.nome} contratou o seu fornecedor de embalagem e pediu "a mesma, noutra cor". A cor é quase a mesma.`,
+      `${r.nome} pôs no ar uma campanha com a sua frase, trocando duas palavras. Uma delas era melhor que a sua.`,
+    );
     resumo = `${r.nome} copiou a sua empresa`;
   } else {
     somar(e, reg, 'empresa', 'concorrente', 2, 'rival');
-    texto = `${r.nome} abriu um ponto bem na frente do seu. A vitrine dá para a sua porta, de propósito.`;
+    texto = cena(
+      `${r.nome} abriu um ponto bem na frente do seu. A vitrine dá para a sua porta, de propósito.`,
+      `${r.nome} ligou para os seus vinte maiores clientes na mesma semana. Quatro aceitaram conversar.`,
+      `${r.nome} passou a abrir uma hora antes de você. Quem chega cedo agora compra lá.`,
+      `${r.nome} ofereceu o primeiro mês de graça a quem saísse da sua empresa. Saiu gente que você conhecia pelo nome.`,
+      `${r.nome} patrocinou a festa do bairro, com faixa e som. A sua empresa foi convidada a assistir.`,
+    );
     resumo = `${r.nome} avançou sobre a sua clientela`;
   }
   lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:rival_age', ator: 'rival', texto, resumo, ...(causas.length > 0 ? { causas } : {}) }), reg);
