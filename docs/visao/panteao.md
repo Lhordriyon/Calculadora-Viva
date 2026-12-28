@@ -8,12 +8,12 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 
 | Nome | Lei | Onde mora | |
 |---|---|---|---|
-| Logos | Toda mudança tem causa | `livro.ts`, `invariantes.ts` | 🟡 |
+| Logos | Toda mudança tem causa | `livro.ts`, `invariantes.ts` | ✅ |
 | Ananke | Todo crédito tem débito; o dinheiro do mundo soma zero | `contas.ts`, `moeda.ts` | ✅ |
-| Taxis | O ano tem ordem fixa; a morte vem antes do casamento | `manifesto.ts › ETAPAS_DO_ANO` | 🟡 |
-| Nomos | Há um teto de histórias por pessoa por ano | `diretor.ts` | 🟡 |
-| Nêmesis | O que se acumula devagar também é medido | `scripts/dinastias.ts` | 🟡 |
-| Petra | Robôs que forçam as leis até quebrar | `scripts/auditoria.ts`, `scripts/catraca.json` | 🟡 |
+| Taxis | O ano tem ordem fixa; a morte vem antes do casamento | `manifesto.ts › ETAPAS_DO_ANO` | ✅ |
+| Nomos | Há um teto de histórias por pessoa por ano | `diretor.ts`, `scripts/auditoria.ts` | ✅ |
+| Nêmesis | O que se acumula devagar também é medido | `scripts/dinastias.ts`, `scripts/auditoria.ts` | ✅ |
+| Petra | Robôs que forçam as leis até quebrar | `scripts/auditoria.ts`, `scripts/catraca.json` | ✅ |
 
 ## Os sete buracos
 

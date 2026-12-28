@@ -4,6 +4,11 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## As leis de base viram fiscais · 28/12/2026
+
+- **A auditoria confere cada lei (I-293):** a causa de toda mudança (Logos), o dinheiro do mundo somando zero a cada ano (Ananke), a morte antes do casamento (Taxis), no máximo duas cenas que o mundo traz da mesma pessoa por ano (Nomos) e quanto tempo um atributo fica colado no limite (Nêmesis).
+- **Petra, o robô que força a barra:** escolhe às cegas e aperta tudo o que há nas folhas, até oito vezes por ano. As primeiras vidas são jogadas duas vezes e têm de sair iguais. 60 vidas, nenhum problema.
+
 ## O mundo muda de época · 28/12/2026
 
 - **As épocas (I-292, `eras.ts`):** o que o país inventa se acumula. Quando passa da marca, o mundo muda de época: das telas às máquinas que respondem, ao corpo consertado, à luz barata, às ruas quietas e ao céu habitado. O país com mais ciência chega antes, e a decisão de investir nela fica como causa.

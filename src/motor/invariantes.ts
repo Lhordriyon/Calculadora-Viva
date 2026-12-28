@@ -91,6 +91,9 @@ export function conferirEstado(e: EstadoVida, c?: Conteudo): string[] {
     }
   }
 
+  // Taxis: a morte vem antes do casamento no ano, e ninguém segue casado com quem morreu.
+  if (eu.q['casado'] && e.entidades['amor']?.vivo === false) problemas.push('quem joga segue casado com quem já morreu');
+
   // ---- as empresas: a propriedade (o registro, as partes, a dona viva, nenhum ciclo) e o negócio
   problemas.push(...conferirPropriedade(e));
   // A rede de países, o espaço e as patentes têm uma dona só, do grupo (I-251, I-252).

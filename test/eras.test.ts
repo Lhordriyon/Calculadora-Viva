@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { motivoParaNaoOperarCarreira } from '../src/motor/carreira.ts';
 import { anoDoSaber, anosAteAProximaEra, corpoNaEra, eraDe, vagasNaEra } from '../src/motor/eras.ts';
+import { conferirEstado } from '../src/motor/invariantes.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
 import { nascer } from '../src/motor/vida.ts';
 
@@ -55,5 +56,15 @@ describe('as épocas (I-292, Chronos)', () => {
     expect(e.historico.at(-1)!.calada).toBe(true);
     expect(e.agenda.length).toBe(antes);
     expect(anosAteAProximaEra(e, c)).toBeGreaterThan(20);
+  });
+});
+
+describe('as leis de base (I-293)', () => {
+  it('Taxis: quem segue casado com quem morreu é um erro que a conferência acha', () => {
+    const e = nascer(c, { semente: 8, ano: 2026 });
+    expect(conferirEstado(e, c)).toEqual([]);
+    e.entidades['eu']!.q['casado'] = { ano: e.ano, causa: null };
+    e.entidades['amor'] = { ...structuredClone(e.entidades['mae']!), id: 'amor', vivo: false, morte: e.ano };
+    expect(conferirEstado(e, c)).toContain('quem joga segue casado com quem já morreu');
   });
 });
