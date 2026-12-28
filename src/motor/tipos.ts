@@ -126,6 +126,8 @@ export interface Entrada {
   variacaoEmpresarial?: number;
   /** Os pareceres e os números por trás do texto (a ata do conselho), só da reunião mais recente: a folha mostra num toque. */
   detalhe?: string;
+  /** Quem joga respondeu sem dar tempo de ler (krisis.ts); só com a observação ligada. */
+  pressa?: boolean;
   /** Fica no livro e fora da linha do tempo: não decidiu nada nem pede nada de quem joga. */
   calada?: true;
   /** Quanto a inflação comeu do dinheiro parado neste ano. */
@@ -224,6 +226,8 @@ export interface Dinastia {
 export interface MemoriaJogador {
   vidas: number;
   recencia: Record<string, number>;
+  /** Quantas vezes seguidas cada história foi respondida sem dar tempo de ler (krisis.ts). */
+  pressa?: Record<string, number>;
   /** Ações (storylets) já feitas em alguma vida: as outras aparecem como "novo". */
   acoes: Record<string, number>;
 }

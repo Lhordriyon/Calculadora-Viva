@@ -22,7 +22,7 @@ export type Comando =
   | { t: 'ano' }
   | { t: 'agir'; verbo: Verbo; escolha?: { id: string; ator?: string | undefined } }
   | { t: 'operar'; op: Operacao }
-  | { t: 'escolher'; i: number; entrada: number };
+  | { t: 'escolher'; i: number; entrada: number; pressa?: boolean };
 
 export interface Gravacao {
   /** A vida como começou (o nascimento, ou a abertura da vida do herdeiro), antes de qualquer comando. */
@@ -50,7 +50,7 @@ export function aplicarComando(e: EstadoVida, c: Conteudo, memoria: MemoriaJogad
       if (motivoParaNaoOperar(e, c, cmd.op) === null) operar(e, c, cmd.op);
       return;
     case 'escolher':
-      escolher(e, c, cmd.i);
+      escolher(e, c, cmd.i, cmd.pressa);
   }
 }
 

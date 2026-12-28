@@ -368,6 +368,8 @@ export interface Vida {
   qualidadesAtivas: Set<string>;
   causaMorte: string;
   duplicadosProibidos: string[];
+  /** O que o portão do Nomos barrou: cada um é um defeito de história. */
+  barradas: string[];
   assinatura: string;
   destino: string;
   origem: number;
@@ -1218,6 +1220,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
     comRegras,
     acoes,
     cenas: cenasMedidas(e),
+    barradas: e.historico.filter((h) => h.ref === 'nomos:barrou').map((h) => h.texto),
     textos: e.historico.filter((h) => h.tipo === 'evento' || h.tipo === 'linha' || h.tipo === 'npc').map((h) => h.texto),
     comCausa: e.historico.filter((h) => h.tipo !== 'regra' && (h.causas?.length ?? 0) > 0).length,
     pontos: pontos.length,

@@ -377,6 +377,13 @@ export const PESO_DO_ANO_PESADO = 8;
 export const RESPIRO_LEVE = 1.6;
 export const RESPIRO_PESADO = 0.6;
 /**
+ * Agon (agon.ts): a partir de três anos sem decisão, cada ano calmo soma 6 pontos à chance de o ano ter história (até
+ * 18, e nunca acima de 95%). A pressa conta as últimas doze decisões dos últimos quinze anos, com pelo menos quatro.
+ */
+export const AGON = { calmaria: 3, memoria: 4, porAnoCalmo: 0.06, maximo: 0.18, teto: 0.95, decisoes: 12, minimo: 4, anosDaPressa: 15, menosComPressa: 0.2 } as const;
+/** Krisis (krisis.ts): menos de 8 ms por letra (até 2,5 s) não dá para ler; a partir da segunda vez, a chance cai 30% por vez, até um terço. */
+export const KRISIS = { msPorLetra: 8, tetoMs: 2500, vezes: 2, fator: 0.7, piso: 0.35 } as const;
+/**
  * Os segredos (segredos.ts): a chance anual de quem sabe contar a alguém (antes do traço, da mágoa e do vínculo), o
  * teto dela, a idade a partir da qual se conta e se ouve, e a mágoa com que quem sabe conta direto ao alvo, mesmo fora
  * do círculo (a vingança).

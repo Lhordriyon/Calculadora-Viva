@@ -4,6 +4,7 @@
  * vida. No sorteio, instâncias recentes perdem peso: não somem, só cedem a
  * vez. Também guarda as ações já feitas (as outras aparecem como "novo").
  */
+import { pressasDepoisDe } from './krisis.ts';
 import type { EstadoVida, MemoriaJogador } from './tipos.ts';
 
 export const DECAIMENTO_MEMORIA = 0.5;
@@ -31,5 +32,6 @@ export function lembrarVida(memoria: MemoriaJogador, vida: EstadoVida): MemoriaJ
     if (h.tipo === 'acao') acoes[h.ref ?? h.instancia] = (acoes[h.ref ?? h.instancia] ?? 0) + 1;
   }
   for (const instancia of Object.keys(vida.vistos)) recencia[instancia] = (recencia[instancia] ?? 0) + 1;
-  return { vidas: memoria.vidas + 1, recencia, acoes };
+  const pressa = pressasDepoisDe(memoria.pressa, vida);
+  return { vidas: memoria.vidas + 1, recencia, acoes, ...(Object.keys(pressa).length > 0 ? { pressa } : {}) };
 }

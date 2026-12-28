@@ -17,6 +17,8 @@ interface Props {
   aoNovaVida: () => void;
   /** Troca o save do aparelho pelo que veio de fora (a vida e a memória entre vidas). */
   aoImportar: (save: Save) => void;
+  /** Quem joga apagou a observação: o que ele pulou é esquecido também. */
+  aoEsquecerPressa: () => void;
 }
 
 /** O que o save trazido tem, para quem vai trocar saber o que está trocando. */
@@ -27,7 +29,7 @@ function descrever(s: Save): string {
   return `${vida}; ${terminadas} neste save.`;
 }
 
-export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar }: Props) {
+export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, aoEsquecerPressa }: Props) {
   const [mensagem, setMensagem] = useState('');
   const [colando, setColando] = useState(false);
   const [trazido, setTrazido] = useState<Save | null>(null);
@@ -108,7 +110,7 @@ export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar }:
           </>
         )}
         {save.vida && <EfeitoBorboleta historico={save.vida.historico} />}
-        <JeitoDeJogar vida={save.vida ?? null} conteudo={conteudo} aoMensagem={setMensagem} />
+        <JeitoDeJogar vida={save.vida ?? null} conteudo={conteudo} memoria={save.memoria} aoApagar={aoEsquecerPressa} aoMensagem={setMensagem} />
         <h3 class="menu-save">O save</h3>
         <p class="meta">Fica neste aparelho. Exporte para guardar uma cópia ou levar para outro aparelho.</p>
         <div class="acoes">

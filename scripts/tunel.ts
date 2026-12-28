@@ -244,6 +244,7 @@ const raros = c.storylets
     return n > 0 && n / vidas.length < 0.005;
   })
   .map((s) => s.id);
+const barradas = vidas.flatMap((v) => v.barradas);
 const duplicados = vidas.flatMap((v) => v.duplicadosProibidos);
 
 const repeticaoInterna = vidas.map((v) => (v.instancias.length ? 1 - new Set(v.instancias).size / v.instancias.length : 0));
@@ -1248,6 +1249,7 @@ const metas = [
     filhosApagados.length === 0,
     filhosApagados.length === 0 ? `0 em ${num(todasAsVidas.length, 0)} vidas` : `${filhosApagados.length} vidas; ex.: ${filhosApagados[0]}`,
   ],
+  ['Nenhuma história barrada pelo portão (sem causa, com quem não existe ou já morreu)', barradas.length === 0, barradas.length === 0 ? 'nenhuma' : `${barradas.length}: ${[...new Set(barradas)].slice(0, 5).join('; ')}`],
   ['Nenhum storylet não-repetível repetido na mesma vida', duplicados.length === 0, `${duplicados.length} repetições`],
   ['Nenhuma estratégia fixa domina', dominantes.length === 0, dominantes.length ? `domina: ${dominantes.join(', ')}` : 'nenhuma domina'],
 ] as const;

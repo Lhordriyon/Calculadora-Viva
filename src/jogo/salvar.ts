@@ -97,6 +97,7 @@ const Entrada = z.object({
   resposta: z.optional(z.enum(['sim', 'nao'])),
   causas: z.optional(z.array(z.number())),
   mudancas: z.optional(z.array(Mudanca)),
+  pressa: z.optional(z.boolean()),
   variacaoEmpresarial: z.optional(z.number()),
   detalhe: z.optional(z.string()),
   calada: z.optional(z.literal(true)),
@@ -153,7 +154,9 @@ const Vida = z.object({
 });
 
 /** A memória da versão 1 não tinha `acoes`: lê as duas. */
-const Memoria = z.object({ vidas: z.number(), recencia: Numeros, acoes: z.optional(Numeros) });
+const Memoria = z.object({ vidas: z.number(), recencia: Numeros, acoes: z.optional(Numeros), pressa: z.optional(Numeros) });
+/** A memória lida, com o que os saves de antes não tinham. */
+const comoMemoria = (m: z.infer<typeof Memoria>): MemoriaJogador => ({ vidas: m.vidas, recencia: m.recencia, acoes: m.acoes ?? {}, ...(m.pressa ? { pressa: m.pressa } : {}) });
 
 const EsquemaSave = z.object({
   versao: z.number(),
@@ -186,7 +189,7 @@ function lerGravacao(bruta: unknown): Gravacao | undefined {
   }
   return {
     inicio: inicio.data as EstadoVida,
-    memoria: { vidas: memoria.data.vidas, recencia: memoria.data.recencia, acoes: memoria.data.acoes ?? {} },
+    memoria: comoMemoria(memoria.data),
     comandos,
   };
 }
@@ -217,7 +220,7 @@ export function lerSave(texto: string | null, conteudo: Conteudo): Save {
 
 function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save {
   const lida = Memoria.safeParse(casca.memoria);
-  const memoria: MemoriaJogador = lida.success ? { vidas: lida.data.vidas, recencia: lida.data.recencia, acoes: lida.data.acoes ?? {} } : novaMemoria();
+  const memoria: MemoriaJogador = lida.success ? comoMemoria(lida.data) : novaMemoria();
   const base: Save = { ...saveVazio(), memoria, vidas: casca.vidas ?? 0 };
   const tinhaVida = casca.vida !== null && casca.vida !== undefined;
   if (casca.versao !== VERSAO_SAVE) return tinhaVida ? { ...base, aviso: AVISO_SAVE_ANTIGO } : base;

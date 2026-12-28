@@ -30,7 +30,8 @@ import { ehMarco, naLinhaDoTempo, NO_APP } from './formato.ts';
 import { pedirACopia } from '../jogo/aviso-da-copia.ts';
 import { exportarSave } from './exportar.ts';
 import { GuardarCopia } from './GuardarCopia.tsx';
-import { comecarPartida, observarVidaQueAcabou } from '../jogo/observacao.ts';
+import { semLer, semPressa } from '../motor/krisis.ts';
+import { comecarPartida, lerObservacao, observarVidaQueAcabou } from '../jogo/observacao.ts';
 import { aplicarExplicacoes, explica } from './explicar.ts';
 import { vibrar } from './vibrar.ts';
 import { useVoltar } from './voltar.ts';
@@ -90,6 +91,12 @@ export function App() {
   const [linha, setLinha] = useState<HTMLElement | null>(null);
   const tamanho = vida?.historico.length ?? 0;
   const ancora = useRef<number | null>(null);
+  // Quando a história que espera resposta apareceu na tela.
+  const mostrouEm = useRef(0);
+  const naTela = save.vida?.pendente ? `${save.vida.semente}:${save.vida.ano}:${save.vida.pendente.instancia}` : '';
+  useEffect(() => {
+    mostrouEm.current = performance.now();
+  }, [naTela]);
   const contados = useRef(tamanho);
   useEffect(() => {
     if (!linha || !vida) return;
@@ -286,8 +293,10 @@ export function App() {
       const nova = copiarVida(vida);
       // A entrada que a escolha vai fazer: o ponto em que o caminho não tomado troca a opção.
       const entrada = nova.proximoId;
-      escolher(nova, conteudo, indice);
-      concluir(nova, { t: 'escolher', i: indice, entrada });
+      // Sem tempo de ler, a história aparece menos para quem joga; só com a observação ligada (krisis.ts).
+      const pressa = semLer(performance.now() - mostrouEm.current, vida.pendente!.texto) && lerObservacao().ligada;
+      escolher(nova, conteudo, indice, pressa);
+      concluir(nova, { t: 'escolher', i: indice, entrada, ...(pressa ? { pressa } : {}) });
     });
   }
 
@@ -365,7 +374,7 @@ export function App() {
       {folha === 'carreira' && <Carreira vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'pais' && <Pais aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={conteudo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} />}
+      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={conteudo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} />}
       {tropeco && (
         <Folha id="titulo-tropeco" titulo={tropeco.tipo === 'motor' ? 'O jogo tropeçou' : 'O save não gravou'} aoFechar={() => setTropeco(null)}>
           {tropeco.tipo === 'motor' ? (

@@ -4,6 +4,7 @@ import type { Conteudo } from '../motor/conteudo.ts';
 import { cidadesPorRegiao, TALENTOS_DA_CRIACAO, type EscolhaOrigem, type Gosto, type Talento, type Talentos } from '../motor/origem.ts';
 import type { Genero } from '../motor/tipos.ts';
 import { Marca } from './Marca.tsx';
+import { Consentimento } from './Observacao.tsx';
 import { LINK_APK, NO_APP } from './formato.ts';
 
 interface Props {
@@ -245,6 +246,7 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, escolherDeInicio = 
           Baixar o app para Android
         </a>
       )}
+      {!escolhendo && <Consentimento />}
     </main>
   );
 }

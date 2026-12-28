@@ -335,6 +335,35 @@ button {
   letter-spacing: .2em;
 }
 
+.consentimento {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 26rem;
+  margin: 0.5rem auto 0;
+  text-align: left;
+}
+.consentimento p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.consentimento button {
+  flex: none;
+  min-height: 44px;
+  min-width: 5.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+.consentimento button[aria-checked='true'] {
+  font-weight: 700;
+}
 .abertura .v-lema {
   max-width: 34ch;
   align-self: center;

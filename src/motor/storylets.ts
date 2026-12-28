@@ -379,6 +379,8 @@ export interface BaseDaEscolha {
   inflacao?: number | undefined;
   /** Quem contou o segredo, na revelação ({fonte} no desfecho). */
   fonte?: string | undefined;
+  /** Respondida sem dar tempo de ler (krisis.ts). */
+  pressa?: boolean;
 }
 
 /** Aplica a escolha (efeitos certos, teste e desfecho) e lança a entrada no livro, com a causa do jogador. */
@@ -394,6 +396,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
     ...(ator ? { ator } : {}),
     ...(base.causas?.length ? { causas: base.causas } : {}),
     ...(base.inflacao !== undefined ? { inflacao: base.inflacao } : {}),
+    ...(base.pressa ? { pressa: true } : {}),
   });
   const reg: Mudanca[] = [];
   const ef: ContextoEfeito = { origem: entrada.id, ator, reg, valores: { ...s.valores } };
@@ -430,7 +433,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
 }
 
 /** O jogador responde à pendência: efeitos da escolha, teste, desfecho e entrada no livro. */
-export function escolher(e: EstadoVida, c: Conteudo, indice: number): void {
+export function escolher(e: EstadoVida, c: Conteudo, indice: number, pressa = false): void {
   const p = e.pendente;
   if (!p) throw new Error('Nenhuma escolha pendente.');
   const escrito = c.porId.get(p.storylet);
@@ -454,5 +457,6 @@ export function escolher(e: EstadoVida, c: Conteudo, indice: number): void {
     causas: p.causas,
     inflacao: p.inflacao,
     fonte: p.fonte,
+    pressa,
   }));
 }
