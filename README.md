@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Tamanho%20da%20fortuna-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20jogo%20que%20se%20examina-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1159-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -15,7 +15,21 @@
 
 ---
 
-## 🆕 O tamanho da fortuna · 27/12/2026
+## 🆕 O jogo que se examina · 28/12/2026
+
+O Observatório olhava como se joga. Agora ele também procura erros: um inspetor lê cada toque, e uma rede neural aprende a jogar e vai aonde quase ninguém vai. O que eles acharam já está consertado.
+
+- **O preço está no botão.** Centenas de escolhas cobravam sem dizer quanto. Agora aparece o valor, o quanto você fica devendo ou o risco de perder. Só some quando não faz diferença para o seu tamanho.
+- **O patrimônio conta tudo.** A rede de países, o espaço e as patentes entravam no preço da venda da empresa, mas não no seu patrimônio. Agora entram nos dois.
+- **Vender não cria dinheiro.** Dava para criar uma holding e vendê-la no mesmo dia com lucro. O dinheiro do caixa agora sai pelo que é.
+- **Mais de uma saída.** Oito cenas que deixavam quem tem pouco com uma opção só ganharam outra: a vizinha enfermeira, os papéis da cidadania por conta própria, a viagem em doze vezes.
+- **Frases que não se repetem tanto.** Crises, sanções, o rival e os empregos da família ganharam variações, e frases quebradas como "perdeu o emprego de ." acabaram.
+
+**Para testar:** no menu, em "O seu jeito de jogar", termine uma vida e veja o que o inspetor achou nela. Nada sai do aparelho sem você exportar.
+
+**O que ainda não veio:** histórias próprias de cada país, robôs que quebram e uma cena para cada profissão.
+
+## O tamanho da fortuna · 27/12/2026
 
 Quem tinha trilhões ainda decidia sobre R$ 150 de aplicativo na greve de ônibus. Agora os acontecimentos acompanham quem você é.
 
@@ -24,8 +38,6 @@ Quem tinha trilhões ainda decidia sobre R$ 150 de aplicativo na greve de ônibu
 - **Dez cenas novas de quem tem muito.** As cartas de quem pede ajuda, Dalva (contratada só para dizer não), o ministro que põe dois números na mesa, o dia em que vender ações derruba a bolsa, a greve de ônibus vista da porta da sua empresa.
 
 **Para testar:** numa vida com mais de R$ 5 bilhões, espere a reunião da piada ruim e contrate Dalva. Um a três anos depois, ela diz não.
-
-**O que ainda não veio:** histórias próprias de cada país, robôs que quebram e uma cena para cada profissão.
 
 ## A partida observada · 27/12/2026
 

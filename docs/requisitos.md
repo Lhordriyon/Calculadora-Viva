@@ -177,3 +177,9 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | A lista de ordens num toque grava um comando por ordem | agente (27/12) | a gravação e o caminho não tomado refazem a vida igual |
 | O preço de um acontecimento cresce com a fortuna (ou a empresa) de quem o vive, a partir de uma referência, até um teto por cena e 1% do PIB; quem está abaixo paga o escrito | agente (27/12, sobre o pedido do dono) | multiplicar sem teto daria um jogador de futebol de centenas de bilhões |
 | Cena do dia a dia para de chegar com R$ 20 milhões; as de família, saúde e amor chegam a todos | agente (27/12) | o reajuste do plano de saúde não é problema de quem tem trilhões, e o velório da mãe é |
+| As redes do Observatório treinam e rodam só no computador de quem desenvolve, sem biblioteca nem serviço de fora; o aparelho leva só o inspetor | agente (28/12, sobre o pedido do dono) | "nada para serviços externos", e o jogo não pode pesar mais |
+| Uma rede só fica se achar, em vidas que nunca viu, erros plantados que a régua simples não acha; o relatório mostra os dois números a cada rodada | agente (28/12) | rede que não ganha de uma conta é enfeite; duas partes saíram por isso |
+| O que está errado em qualquer leitura é fato; o resto é hipótese, com a vida para refazer | agente (28/12) | pão de R$ 18 não é erro para quem tem bilhões, e estranho não é errado |
+| O preço da opção aparece no botão (o que sai, o que se fica devendo, o risco de perder 20% ou mais), e some abaixo de 0,001% do patrimônio | agente (28/12) | centenas de opções cobravam sem dizer |
+| Na venda de uma empresa, a fase e a dependência mexem no preço do negócio, não no do caixa | agente (28/12) | criar e vender uma holding no mesmo dia dava lucro |
+| O que a empresa montou nas frentes conta no patrimônio de quem joga, pela parte dele | agente (28/12) | R$ 685 bilhões de rede não apareciam em lugar nenhum |

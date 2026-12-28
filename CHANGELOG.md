@@ -4,6 +4,28 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O jogo que se examina · 28/12/2026
+
+O Observatório passa a procurar erros (I-265 a I-268).
+
+- **O inspetor (`src/motor/inspetor.ts`):** 21 tipos de erro conferidos em cada toque e em cada ano, dos fatos (a conta que não fecha, a frase quebrada, a causa que não existe) às hipóteses (o preço escondido, a opção única, a frase que volta). Só lê: a vida inspecionada sai igual.
+- **O jogador neural (`scripts/neural/jogador.ts`, `explorador.ts`, `operacoes.ts`):** duas redes pequenas aprendem com vidas observadas, geram as decisões e jogam vidas novas. O jeito curioso prefere o que quase ninguém faz e alcança quase todos os 99 tipos de operação das folhas. Com `--arquivo`, aprende a jogar como quem exportou. Também tenta comprar e vender na hora, e salvar e abrir no meio.
+- **A rede do mundo (`mundo.ts`, `prova.ts`):** uma rede generativa que aprende como um ano vira o outro e aponta o ano que não geraria. A cada rodada, erros são plantados em vidas que ela nunca viu, e o relatório mostra o que ela achou ao lado do que uma régua simples acha. Imaginar décadas e comparar versões com a rede não ganhou da conta simples: saiu.
+- **`--comparar=ANTES.json`:** o que mudou no jogo entre duas rodadas, com a vida como unidade.
+- **Tudo roda no computador de quem desenvolve.** Nenhuma rede vai no jogo, nada é enviado. No aparelho, só o inspetor, e o que ele acha vai sem textos quando a pessoa exporta.
+
+O que eles acharam, corrigido na causa:
+
+- **Venda (`empresa.ts › precoSemOCaixa`):** a fase do país e a dependência mexem no preço do negócio; cada real do caixa sai por um real.
+- **Patrimônio (`campos.ts › parteNasEmpresas`):** inclui a rede de países, o espaço e as patentes. A partilha e o imposto da herança também.
+- **Preço no botão (`storylets.ts › precoNoBotao`):** gasto, parte da conta, empréstimo a alguém, dívida e risco.
+- **Cartões de uma saída só:** oito ganharam outra opção sem condição, e o bloqueio dos pilotos diz o preço. A mesma ideia não se testa duas vezes na vida (`umaVez`).
+- **Regras:** quem não tem ocupação não é demitido; cancelar o que não existe deixou de ser um toque que não faz nada; a etapa das frentes declara a dívida que escreve.
+- **Textos:** "1 anos", "1 pessoas", "Cia..", o prejuízo com sinal de menos e a frase sem sujeito.
+- **Teste:** `inspetor.test.ts`.
+
+---
+
 ## O tamanho da fortuna · 27/12/2026
 
 Os acontecimentos pequenos demais para quem tem trilhões (I-264).

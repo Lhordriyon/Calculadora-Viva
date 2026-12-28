@@ -2152,3 +2152,5 @@ Pedido do dono: "expandir o algoritmo de observação do player e do game com IA
 - **I-266 · A rede do mundo.** Uma rede neural generativa pequena aprende, com vidas observadas, como um ano vira o outro; imagina futuros e aponta o ano que ela não geraria, dizendo qual número. Só vale se achar, em vidas que ela nunca viu, erros plantados que a régua simples não acha.
 - **I-267 · O jogador neural.** Outra rede aprende a sequência das decisões e o gosto nas escolhas (de robôs, ou do arquivo que quem joga exporta) e joga vidas novas: no jeito aprendido, ou curiosa, indo aonde ninguém vai. O inspetor vê tudo.
 - **I-268 · A vida de quem joga também é inspecionada.** No aparelho, sem nomes nem textos: o que o inspetor achou vai junto quando a pessoa exporta.
+
+Feito em 28/12: as quatro. A rede do mundo ganhou da régua na dívida e na empresa e empatou no resto; imaginar décadas e comparar versões não ganharam e saíram.

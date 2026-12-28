@@ -6,7 +6,7 @@ A visão: o jogador pensa "eu posso tentar qualquer coisa", e o jogo responde "p
 
 Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jogáveis, medidos, publicados); depois do primeiro, seguir para o próximo nível enquanto os portões passarem, sem esperar ordem. Ao fim de cada incremento, relatório curto: o que mudou, métricas antes e depois, decisões tomadas sozinho, link e o que jogar.
 
-## Onde estamos (27/12/2026)
+## Onde estamos (28/12/2026)
 
 - [x] A história de volta: os defeitos de dezembro corrigidos sobre a versão de 21/12 (`CHANGELOG.md`)
 - [x] Teste antes, escale depois (26/12): a partida do dono na geração 12, o relatório que virou uma linha e a jogada do teste no bairro
@@ -20,6 +20,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Portas abertas (27/12): 28 cenas (I-258) e os defeitos da auditoria das frentes (I-257)
 - [x] A partida observada (27/12, I-259 a I-263): o que o arquivo do dono mostrou, corrigido na causa
 - [x] O tamanho da fortuna (27/12, I-264): a conta que cresce com quem paga e dez cenas de quem tem muito
+- [x] O jogo que se examina (28/12, I-265 a I-268): o inspetor, o jogador neural e a rede do mundo no Observatório, e os defeitos que eles acharam
 - [ ] A próxima fatia: histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)

@@ -51,6 +51,7 @@ export function secaoDeErros(vidas: readonly VidaObservada[], n?: Neural): strin
   l.push(`Duas redes pequenas aprenderam a jogar com as vidas observadas: uma gera a próxima decisão, a outra escolhe nos eventos. Uma parte joga como as vidas que viu; a outra é curiosa e procura o que quase ninguém faz. Rodou ${exploradas.length} vidas e fez ${TIPOS_DE_OPERACAO.length - nunca.length} dos ${TIPOS_DE_OPERACAO.length} tipos de operação do jogo${nunca.length > 0 ? ` (faltaram: ${nunca.map((k) => `\`${k}\``).join(', ')})` : ''}.`, '');
   l.push(`- A próxima decisão: a rede dá a ela, em média, ${pct(Math.exp(-a.perdaSequencia))} de chance; ao acaso seria ${pct(Math.exp(-a.aoAcaso.sequencia))}. Nos eventos, ${pct(Math.exp(-a.perdaGosto))} contra ${pct(Math.exp(-a.aoAcaso.gosto))}. (Medido nas vidas em que aprendeu.)`);
   l.push(`- O que mais pesou nas escolhas: ${a.pesos.slice(0, 5).map((p) => `${p.traco} (${p.peso > 0 ? '+' : '−'}${dec(Math.abs(p.peso), 1)})`).join(', ')}.`, '');
+  if (vidas.length < 10) l.push(`${vidas.length === 1 ? 'Uma vida só ensina' : `${vidas.length} vidas ensinam`} pouco: o jeito aprendido ainda é quase o acaso. Vale a parte curiosa, que não depende disso.`, '');
   if (n.mundo) {
     const m = n.mundo;
     l.push('## A rede do mundo', '');
