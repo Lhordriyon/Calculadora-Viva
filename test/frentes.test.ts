@@ -12,6 +12,7 @@ import { conferirContas } from '../src/motor/contas.ts';
 import { editaisDoAno, emContrato, MINISTERIOS } from '../src/motor/estado.ts';
 import type { EscolhaDeFrente } from '../src/motor/frente-operar.ts';
 import { anoDasFrentes } from '../src/motor/frente-operar.ts';
+import { anoDaGeracao, anosPagos, OBRAS_DE_GERACAO, obraDePe, obraPronta } from '../src/motor/geracao.ts';
 import { impostoDoParado, livreDe, num, operadora, orgao } from '../src/motor/frentes.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
@@ -161,6 +162,35 @@ describe('além', () => {
     expect(e.historico.some((h) => h.ref === 'frente:marte')).toBe(true);
     faz(e, { acao: 'marte', livre: true });
     expect(marteEspera(e)).toBe(false);
+    inteiro(e);
+  });
+  it('a obra de geração é paga ano a ano, para sem dinheiro, volta sozinha e termina com o país mudado', () => {
+    const e = dono(5e15);
+    const o = OBRAS_DE_GERACAO[0]!;
+    faz(e, { acao: 'geracao', id: o.id, sim: true });
+    expect(pode(e, { acao: 'geracao', id: o.id, sim: true })).toMatch(/andamento/);
+    umAno(e);
+    expect(anosPagos(e, o.id)).toBe(1);
+    const x = operadora(e)!;
+    const caixa = x.n['caixa']!;
+    x.n['caixa'] = 0;
+    e.entidades['mercado']!.n['dinheiro']! += caixa;
+    anoDaGeracao(e);
+    expect(obraDePe(e, o.id)).toBe('parada');
+    expect(anosPagos(e, o.id)).toBe(1);
+    x.n['caixa'] = caixa;
+    e.entidades['mercado']!.n['dinheiro']! -= caixa;
+    for (let i = 0; i < 20 && !obraPronta(e, o); i++) {
+      e.ano++;
+      e.idade++;
+      anoDaGeracao(e);
+    }
+    expect(obraPronta(e, o)).toBe(true);
+    expect(num(e, 'obra_saude')).toBeGreaterThanOrEqual(13);
+    const fim = e.historico.findLast((h) => h.ref === 'frente:geracao_ano')!;
+    expect(fim.texto).toBe(o.fim);
+    expect(e.historico.find((h) => h.id === fim.causas![0])!.ref).toBe('frente:geracao');
+    expect(pode(e, { acao: 'geracao', id: o.id, sim: true })).toMatch(/pronta/);
     inteiro(e);
   });
   it('todo grande feito muda alguma coisa e fica mais caro na segunda vez', () => {

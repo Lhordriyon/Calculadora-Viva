@@ -8,6 +8,7 @@ import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEs
 import { empresasDe } from '../motor/campos.ts';
 import { bonusDaPesquisa, contatoNoCusto, custoDoLaboratorio, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, maisAdiantada, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, PASSOS_POR_LABORATORIO, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, previsaoDaCiencia } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
+import { anosPagos, OBRAS_DE_GERACAO, obraDePe, obraPronta, parcelaDaObra } from '../motor/geracao.ts';
 import { caixaParaJuntar } from '../motor/capital.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
@@ -494,6 +495,39 @@ function Espaco(p: PropsDaFrente) {
   );
 }
 
+/** As obras que uma pessoa começa e uma geração termina: a parcela do ano, o andamento e o que muda. */
+function ObrasDeGeracao(p: PropsDaFrente) {
+  const { vida } = p;
+  return (
+    <fieldset class="grupo">
+      <legend>Obras de uma geração</legend>
+      <p class="nota ensina">São pagas ano a ano, com o caixa livre da empresa que paga. Cada ano já muda um pedaço do país. Se faltar dinheiro, a obra para e espera.</p>
+      {OBRAS_DE_GERACAO.map((o) => {
+        const feitos = anosPagos(vida, o.id);
+        const estado = obraDePe(vida, o.id);
+        const pronta = obraPronta(vida, o);
+        return (
+          <details key={o.id} open={estado !== 'nao'}>
+            <summary>
+              {o.nome} · {pronta ? 'pronta' : estado === 'andando' ? `${feitos} de ${o.anos} anos` : estado === 'parada' ? 'parada, esperando dinheiro' : `${o.anos} anos`}
+            </summary>
+            <p>{pronta ? o.fim : o.frase}</p>
+            <p class="nota">
+              O que muda: {o.muda}.{!pronta && ` Custa ${reais(parcelaDaObra(vida, o))} por ano, ${reais(parcelaDaObra(vida, o) * (o.anos - feitos))} até o fim.`}
+            </p>
+            {(feitos > 0 || estado !== 'nao') && <Passos feitos={feitos} total={o.anos} rotulo="Anos de obra prontos" />}
+            {!pronta && (
+              <Fazer {...p} op={{ acao: 'geracao', id: o.id, sim: estado === 'nao' }} secundario={estado !== 'nao'}>
+                {estado !== 'nao' ? 'Parar a obra' : feitos > 0 ? 'Retomar a obra' : 'Começar a obra'}
+              </Fazer>
+            )}
+          </details>
+        );
+      })}
+    </fieldset>
+  );
+}
+
 function Feitos(p: PropsDaFrente) {
   const { vida } = p;
   const [aberto, setAberto] = useState<string | null>(null);
@@ -529,6 +563,7 @@ function Feitos(p: PropsDaFrente) {
           })}
         </ul>
       </fieldset>
+      <ObrasDeGeracao {...p} />
       <BrincarDeDeus {...p} />
     </>
   );

@@ -102,7 +102,7 @@ export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unk
   }
   if (op.tipo === 'frente') {
     if (op.acao === 'emprestar') return 1964;
-    if (op.acao === 'espaco' || op.acao === 'marte' || op.acao === 'feito') return 1970;
+    if (op.acao === 'espaco' || op.acao === 'marte' || op.acao === 'feito' || op.acao === 'geracao') return 1970;
     if (op.acao === 'ciencia' || op.acao === 'laboratorio') return 1950;
     const nicho = op.acao === 'negocio' ? c.frentes.negocios.find((x) => x.id === op.id) : undefined;
     return nicho ? desdeQuando(c.mundo.inventos, JSON.stringify(nicho)).ano : 0;

@@ -3,6 +3,7 @@
  * vê primeiro, o que o robô segue e o que evita que alguém com dinheiro parado ache que o jogo acabou. Só entra o que é
  * possível neste ano; a ordem é a da folga (o que pede resposta, o que falta ao país, o que o caixa já paga).
  */
+import { anosPagos, motivoGeracao, OBRAS_DE_GERACAO, parcelaDaObra } from './geracao.ts';
 import { caixaParaJuntar } from './capital.ts';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, motivoEspaco, motivoFeito, nivelNoEspaco, vezesDoFeito } from './alem.ts';
 import { faltaNoPlano, motivoDoApoio, planoDe } from './ambicoes.ts';
@@ -79,6 +80,8 @@ export function proximosPassos(e: EstadoVida, c: Conteudo, quantos = 3): Proximo
   }
   const espaco = c.frentes.espaco.filter((d) => custoNoEspaco(e, d) <= livre / 3 && motivoEspaco(e, c, d.id) === null).sort((a, b) => nivelNoEspaco(e, a.id) - nivelNoEspaco(e, b.id) || b.custo - a.custo)[0];
   if (espaco) por({ id: 'espaco', aba: 'espaco', titulo: nivelNoEspaco(e, espaco.id) > 0 ? `Ampliar ${espaco.curto}` : espaco.nome, porque: `${espaco.frase} Custa ${reais(custoNoEspaco(e, espaco))}, menos de um terço do caixa livre.`, op: { acao: 'espaco', id: espaco.id } });
+  const obra = OBRAS_DE_GERACAO.find((o) => anosPagos(e, o.id) === 0 && parcelaDaObra(e, o) * 5 <= livre && motivoGeracao(e, o.id, true) === null);
+  if (obra) por({ id: 'geracao', aba: 'feitos', titulo: obra.nome, porque: `${obra.frase} São ${obra.anos} anos de obra, e o caixa livre já paga cinco.`, op: { acao: 'geracao', id: obra.id, sim: true } });
   const feito = FEITOS.filter((f) => custoDoFeito(e, f) <= livre / 5 && motivoFeito(e, f.id) === null).sort((a, b) => vezesDoFeito(e, a.id) - vezesDoFeito(e, b.id))[0];
   if (feito) por({ id: 'feito', aba: 'feitos', titulo: feito.nome, porque: `${feito.frase} Custa ${reais(custoDoFeito(e, feito))}, menos de um quinto do caixa livre.`, op: { acao: 'feito', id: feito.id } });
   return saida.slice(0, quantos);

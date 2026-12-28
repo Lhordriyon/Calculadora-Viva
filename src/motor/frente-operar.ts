@@ -12,6 +12,7 @@ import type { Conteudo } from './conteudo.ts';
 import { conferirDona } from './dona.ts';
 import { movimentar } from './economia.ts';
 import { AREAS_DA_CIENCIA, AREAS_DA_OBRA } from './constantes.ts';
+import { anoDaGeracao, motivoGeracao, operarGeracao } from './geracao.ts';
 import type { AreaDaCiencia, AreaDaObra } from './esquema.ts';
 import { anoDoEstado, darAutonomia, disputar, ehAutonoma, motivoDoLance, motivoDoOrgao, nomear, PERFIS_DE_MINISTRO, PRECOS_DO_LANCE, type PerfilDeMinistro, type PrecoDoLance } from './estado.ts';
 import { donaDasFrentes, faltaCaixa, livreDe, pagar, num, operadora, oQueTemNasFrentes, passarFrentes, pibDaqui, porNum, porTxt, txt, impostoDoParado } from './frentes.ts';
@@ -41,6 +42,8 @@ export type EscolhaDeFrente =
   | { acao: 'espaco'; id: string }
   | { acao: 'marte'; livre: boolean }
   | { acao: 'feito'; id: string }
+  /** Uma obra de geração (geracao.ts): começar ou retomar (sim), ou parar. */
+  | { acao: 'geracao'; id: string; sim: boolean }
   | { acao: 'ministro'; orgao: string; perfil: PerfilDeMinistro }
   | { acao: 'autonomia'; orgao: string; sim: boolean }
   | { acao: 'lance'; id: string; preco: PrecoDoLance }
@@ -111,6 +114,8 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
       return marteEspera(e) ? null : 'Marte não pediu nada';
     case 'feito':
       return motivoFeito(e, op.id);
+    case 'geracao':
+      return motivoGeracao(e, op.id, op.sim);
     case 'ministro':
       return op.perfil in PERFIS_DE_MINISTRO ? motivoDoOrgao(e, c, op.orgao, op.perfil) : 'perfil desconhecido';
     case 'autonomia':
@@ -251,6 +256,8 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       return responderAMarte(e, c, reg, op.livre);
     case 'feito':
       return fazerFeito(e, reg, op.id);
+    case 'geracao':
+      return operarGeracao(e, reg, op.id, op.sim);
     case 'ministro':
       return nomear(e, reg, op.orgao, op.perfil);
     case 'autonomia':
@@ -305,6 +312,7 @@ export function anoDasFrentes(e: EstadoVida, c: Conteudo): void {
   comRamo(e, 'nacoes', () => anoDasNacoes(e, c), sorteio);
   comRamo(e, 'espaco', () => anoDoEspaco(e, c), sorteio);
   comRamo(e, 'estado', () => anoDoEstado(e, c), sorteio);
+  anoDaGeracao(e);
   impostoDoParado(e);
   comRamo(e, 'planos', () => anoDasAmbicoes(e, c), sorteio);
 }

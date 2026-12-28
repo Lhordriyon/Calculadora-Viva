@@ -10,6 +10,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **O conselho e o capital (`capital.ts`):** o caixa do ano sai do livro (a operação e o que foi para crescer), a empresa nova nasce do tamanho dos clientes que dá para disputar, a estrutura parada é vendida, o caixa que sobra sobe para a holding e desce para quem tem fila de pedidos. Num grupo de R$ 2 trilhões, o crescimento foi de 6,3% para 10,7% ao ano, e o dinheiro parado caiu de metade para pouco mais de um quarto do valor.
 - **O edital reconhece a construtora lá de fora** (`estado.ts › podeDisputar`), com 8% a mais pelo consórcio; a de casa vai na frente.
 - **A fila da pesquisa** termina o que está mais perto de funcionar, com as áreas se revezando, e as duas telas mostram a mesma conta (`previsaoDaCiencia`). O laboratório custa o que os passos dele gastam em dez anos; o preço em parte do PIB pedia R$ 36 trilhões por quatro passos de R$ 2,4 bilhões.
+- **As obras de uma geração** (`geracao.ts`, I-313): cinco obras de 3% a 6% do PIB, com a parcela do ano, a obra que para sem dinheiro e volta sozinha, e o país que muda a cada ano pago.
 - **A gestora do patrimônio** (`gestora.ts`, I-310): uma empresa de finanças do grupo cuida dos bens e dos investimentos, com duas ordens e duas histórias novas.
 - **A holding do tamanho do grupo** (I-311): entrada de R$ 10 mil (era R$ 200 mil) e estrutura de 1% do que ela junta, entre R$ 6 mil e R$ 150 mil por ano; criar já põe as empresas dentro.
 - **Todo toque responde** (I-312): a ordem que não cabe mostra o motivo por cima da folha.

@@ -142,6 +142,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   carteira.ts          investimentos por classe, mercado do ano, perfil, operações da folha Dinheiro
   empresa.ts           o grupo de quem joga (até 60 empresas): abrir, crescer, retirar, aportar, vender, comprar a concorrente (o controle, sem fundir; o Cade), fundir, bolsa (emitir, recomprar, a oferta hostil e a oferta contra quem perdeu a maioria), a mesa de quem manda, quebrar
   societario.ts        a empresa como pessoa jurídica: o número permanente, a dona e a sócia, a parte efetiva, nenhum ciclo, os dividendos que sobem pela propriedade, a holding, a diluição pelo aporte e as participações que sobem quando a dona sai
+  geracao.ts           as obras de uma geração (I-313): cinco obras de 3% a 6% do PIB, pagas ano a ano, que param sem dinheiro e passam a quem herda
   gestora.ts           a gestora do patrimônio (I-310): a empresa de finanças que aluga o imóvel parado, aplica a sobra da conta, compra para alugar com ordem e cobra o serviço
   grupo.ts             as decisões de estrutura: criar a holding, pôr uma empresa nela, fundar a subsidiária, aportar nela, mandar o lucro para cima, vender parte ou a subsidiária inteira (que continua viva fora do grupo)
   unidades.ts          as unidades operacionais (a fábrica, a loja, o laboratório, o centro de distribuição): a capacidade da empresa como soma das que produzem, a cidade, a obra, e construir, fechar, vender e transferir
