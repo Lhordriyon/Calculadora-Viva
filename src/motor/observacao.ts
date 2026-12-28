@@ -232,7 +232,7 @@ export function areaDoCaminho(caminho: string): Area | null {
   if (/^pais\.(pol_\w+|governo|impulso|regime)$/.test(caminho) || /^eu\.(cargo|mandato|voto_\w+|politico|ex_politico)$/.test(caminho)) return 'politica';
   if (/^pais\.(defesa|sistema_\w+)$/.test(caminho)) return 'defesa';
   if (PAPEIS_DE_GENTE.test(caminho) || /^prm\w*\./.test(caminho)) return 'relacoes';
-  if (/^eu\.(carreira|nivel|nome_no_oficio|ocupacao|fama|setor|renda)$/.test(caminho)) return 'carreira';
+  if (/^eu\.(notas|carreira|nivel|nome_no_oficio|ocupacao|fama|setor|renda)$/.test(caminho)) return 'carreira';
   if (/^eu\.(inteligencia|escolaridade|diploma\w*|faculdade\w*)$/.test(caminho)) return 'estudo';
   if (caminho === 'eu.saude') return 'corpo';
   if (/^eu\.(projeto_\w+|sonho\w*)$/.test(caminho)) return 'planos';

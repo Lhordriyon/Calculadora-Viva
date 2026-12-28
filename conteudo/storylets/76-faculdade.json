@@ -1,0 +1,1846 @@
+[
+  {
+    "id": "como_pagar_a_faculdade",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 6,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando",
+        "particular"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "valores": {
+      "mensalidade": 12000
+    },
+    "texto": "A aula é ótima, a cadeira é estofada e o boleto vence dia dez. A mensalidade come {mensalidade} por ano, e são mais alguns anos disso.",
+    "resumo": "fez as contas da mensalidade da faculdade",
+    "escolhas": [
+      {
+        "texto": "Financiar e pagar depois de formado",
+        "resumo": "financiou a faculdade",
+        "costume": "risco",
+        "resultado": {
+          "texto": "O contrato tem quarenta páginas e uma promessa: só começa a doer depois do diploma. Você assinou com a caneta do banco.",
+          "efeitos": {
+            "divida": 24000,
+            "dinheiro": 24000,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Trabalhar de dia, estudar à noite",
+        "resumo": "passou a trabalhar de dia para pagar a faculdade",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Você conhece a cidade em dois horários: escura de manhã e escura de noite. O boleto, pago, na porta da geladeira.",
+          "efeitos": {
+            "renda": 14000,
+            "eu.notas": -9,
+            "saude": -2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Disputar a bolsa por nota",
+        "resumo": "disputou uma bolsa por nota",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 68
+        },
+        "sucesso": {
+          "texto": "Primeiro lugar por três centésimos. A mensalidade sumiu, e o colega do segundo lugar também, do seu grupo.",
+          "efeitos": {
+            "removerMarcas": [
+              "particular"
+            ],
+            "eu.notas": 8,
+            "felicidade": 6
+          },
+          "resumo": "ganhou a bolsa integral por nota"
+        },
+        "fracasso": {
+          "texto": "Segundo lugar por três centésimos. Você sabe exatamente qual questão.",
+          "efeitos": {
+            "felicidade": -3,
+            "eu.notas": 4
+          },
+          "resumo": "perdeu a bolsa por três centésimos"
+        }
+      },
+      {
+        "texto": "Mudar para uma pública",
+        "resumo": "tentou transferência para uma universidade pública",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 80
+        },
+        "sucesso": {
+          "texto": "Uma vaga, quarenta candidatos, você. O teto tem goteira e o professor escreveu o livro.",
+          "efeitos": {
+            "removerMarcas": [
+              "particular"
+            ],
+            "felicidade": 5,
+            "inteligencia": 2
+          },
+          "resumo": "conseguiu transferência para uma pública"
+        },
+        "fracasso": {
+          "texto": "Uma vaga, quarenta candidatos, outra pessoa. A goteira continua lá, sem você.",
+          "efeitos": {
+            "felicidade": -2
+          },
+          "resumo": "não conseguiu a transferência"
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_primeira_semana",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 3,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Primeira semana. Você já se perdeu no campus duas vezes, e uma delas acabou numa aula de geologia. Alguém pinta a sua testa. Alguém pergunta de onde você é, e espera mesmo a resposta.",
+    "resumo": "viveu a primeira semana de faculdade",
+    "escolhas": [
+      {
+        "texto": "Ir a tudo",
+        "resumo": "foi a todas as festas de calouro",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Você conheceu oitenta pessoas e guardou três. As três sabem o seu telefone de cor até hoje.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.notas": -3,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Procurar a biblioteca",
+        "resumo": "trocou a festa de calouro pela biblioteca",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Terceiro andar, janela, tomada que funciona. Você não contou a ninguém e virou a pessoa que sempre tem lugar.",
+          "efeitos": {
+            "eu.notas": 8,
+            "felicidade": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Sentar com quem está sozinho",
+        "resumo": "sentou com quem estava sozinh{o|a} na faculdade",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Vinha de uma cidade de quatro mil habitantes e nunca tinha visto escada rolante. Vocês andaram nela seis vezes.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.notas": 2,
+            "eu.popularidade": 1
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_republica",
+    "idade": [
+      17,
+      28
+    ],
+    "peso": 3,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ],
+      "semMarcas": [
+        "mora_com_pais"
+      ]
+    },
+    "texto": "Seis pessoas, dois quartos, uma panela. A república tem ata de reunião e uma geladeira dividida por fita crepe. A sua prateleira amanheceu vazia.",
+    "resumo": "descobriu que comeram a sua comida na república",
+    "escolhas": [
+      {
+        "texto": "Convocar a assembleia",
+        "resumo": "convocou uma assembleia sobre a geladeira",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Durou três horas. Criaram um cargo, Ministro da Geladeira, e elegeram o ladrão. Nunca mais faltou nada.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.notas": -1,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Cozinhar para todos aos domingos",
+        "resumo": "passou a cozinhar para a república",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Macarrão com o que houvesse. O ladrão lavava a louça e, numa quarta, repôs o seu iogurte, com um bilhete.",
+          "efeitos": {
+            "felicidade": 4,
+            "dinheiro": -600
+          }
+        }
+      },
+      {
+        "texto": "Voltar para um lugar só seu",
+        "resumo": "saiu da república para estudar em paz",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Silêncio, contas e uma panela inteira. As notas subiram, e você passou a falar com a panela.",
+          "efeitos": {
+            "eu.notas": 7,
+            "dinheiro": -4000,
+            "felicidade": -1.5
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_dp",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 6,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "eu.notas": {
+        "max": 58
+      },
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Três e nove. A média é cinco, e a matéria é a que todo mundo repete. O professor atende às quintas, das sete às sete e quinze.",
+    "resumo": "reprovou numa matéria da faculdade",
+    "escolhas": [
+      {
+        "texto": "Ir na quinta",
+        "resumo": "foi à sala do professor na quinta",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele não mudou a nota. Mostrou onde você se perdia, em seis minutos, e era o mesmo lugar desde a sétima série.",
+          "efeitos": {
+            "eu.notas": 12,
+            "inteligencia": 1.5,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Fazer tudo de novo",
+        "resumo": "refez a matéria inteira",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Na segunda vez, você explicava para os calouros. Descobriu que entender é isso.",
+          "efeitos": {
+            "eu.notas": 9,
+            "felicidade": -1,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Colar no exame",
+        "resumo": "colou no exame da faculdade",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Passou com sete. Um dia, no trabalho, vão pedir justo aquilo.",
+          "efeitos": {
+            "eu.notas": 10,
+            "felicidade": -1,
+            "marcas": [
+              "colou_na_faculdade"
+            ]
+          },
+          "resumo": "passou colando"
+        },
+        "fracasso": {
+          "texto": "Pegaram o papel na sua manga. Um semestre suspens{o|a}, e a história chegou em casa antes de você.",
+          "efeitos": {
+            "eu.notas": -15,
+            "felicidade": -6,
+            "eu.popularidade": -3
+          },
+          "resumo": "foi peg{o|a} colando na faculdade"
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_curso_errado",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 3,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ],
+      "felicidade": {
+        "max": 72
+      }
+    },
+    "texto": "Terceira aula de sexta, e você entendeu, sem drama, que não quer fazer isso pelo resto da vida. Nem pelo resto da sexta.",
+    "resumo": "percebeu que estava no curso errado",
+    "escolhas": [
+      {
+        "texto": "Mudar para artes e comunicação",
+        "resumo": "mudou de curso para artes",
+        "costume": "risco",
+        "condicoes": {
+          "curso": [
+            "saude",
+            "tecnologia",
+            "educacao",
+            "negocios",
+            "engenharia"
+          ]
+        },
+        "resultado": {
+          "texto": "Perdeu dois anos e ganhou as sextas. A família mandou uma mensagem que terminava com \"mas a vida é sua\".",
+          "efeitos": {
+            "eu.curso": {
+              "definir": "artes"
+            },
+            "removerMarcas": [
+              "medicina"
+            ],
+            "eu.notas": 6,
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Mudar para licenciatura",
+        "resumo": "mudou de curso para ser professor{|a}",
+        "condicoes": {
+          "curso": [
+            "saude",
+            "tecnologia",
+            "artes",
+            "negocios",
+            "engenharia"
+          ]
+        },
+        "resultado": {
+          "texto": "Na primeira aula de estágio, uma criança levantou a mão. Você sentiu o que as sextas não davam.",
+          "efeitos": {
+            "eu.curso": {
+              "definir": "educacao"
+            },
+            "removerMarcas": [
+              "medicina"
+            ],
+            "eu.notas": 6,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Terminar assim mesmo",
+        "resumo": "decidiu terminar o curso de que não gostava",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Um diploma é um diploma. Você repetiu isso nas sextas, com cada vez menos vírgulas.",
+          "efeitos": {
+            "eu.notas": 3,
+            "felicidade": -3.5
+          }
+        }
+      },
+      {
+        "texto": "Trancar e respirar",
+        "resumo": "trancou a faculdade",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Seis meses numa livraria, desempacotando caixas. Um dia, você se pegou lendo, em pé, um livro da matéria que tinha trancado.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.notas": 5,
+            "dinheiro": 2500
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_professor_que_viu",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 3,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "eu.notas": {
+        "min": 62
+      },
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "texto": "O professor devolveu o seu trabalho sem nota. No lugar dela, uma frase: \"isto não é um trabalho de graduação\". Você leu quatro vezes sem saber se era bom.",
+    "resumo": "recebeu um trabalho sem nota",
+    "escolhas": [
+      {
+        "texto": "Perguntar",
+        "resumo": "perguntou ao professor o que a frase queria dizer",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Quer dizer que eu queria ter escrito.\" Ele emprestou três livros anotados. Você ainda tem um.",
+          "efeitos": {
+            "eu.notas": 10,
+            "inteligencia": 2,
+            "felicidade": 4,
+            "marcas": [
+              "pesquisador"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Achar que era crítica e refazer",
+        "resumo": "refez um trabalho que já estava ótimo",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Ele recebeu a segunda versão, riu e disse que a primeira era melhor. A segunda ganhou dez.",
+          "efeitos": {
+            "eu.notas": 7,
+            "saude": -1,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Guardar na pasta e não comentar",
+        "resumo": "guardou o elogio do professor sem entender",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Doze anos depois, numa mudança, a folha caiu da pasta. Aí você entendeu.",
+          "efeitos": {
+            "felicidade": -0.5,
+            "eu.notas": 2
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_grupo_do_trabalho",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 3,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Trabalho em grupo: cinco nomes na capa. Um fez, um formatou, um trouxe salgadinho, um sumiu. O quinto pediu para tirar o nome do que sumiu. O que fez foi você.",
+    "resumo": "carregou um trabalho em grupo",
+    "escolhas": [
+      {
+        "texto": "Tirar o nome",
+        "resumo": "tirou da capa o nome de quem sumiu",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele soube pela nota. Meses depois contou, no ônibus, que a mãe estava internada naquela semana. Você desceu dois pontos depois do seu.",
+          "efeitos": {
+            "eu.notas": 4,
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Ligar para quem sumiu",
+        "resumo": "ligou para o colega que tinha sumido",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Atendeu num corredor de hospital. O nome ficou, a turma soube, e o do salgadinho foi levar salgadinho.",
+          "efeitos": {
+            "eu.notas": 3,
+            "felicidade": 3,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Deixar e reclamar para sempre",
+        "resumo": "deixou o nome de quem não fez nada",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Está na sua lista de coisas que você conta em festa. A festa muda de assunto.",
+          "efeitos": {
+            "eu.notas": 3,
+            "felicidade": -0.5
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_estagio",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 6,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "texto": "Duas vagas de estágio. Uma paga bem e pede para imprimir papel. A outra não paga quase nada, e a chefe tem fama de ensinar gritando.",
+    "resumo": "escolheu entre dois estágios",
+    "escolhas": [
+      {
+        "texto": "A que paga",
+        "resumo": "fez um estágio que pagava bem",
+        "resultado": {
+          "texto": "Você sabe tudo sobre bandeja de impressora e guardou o primeiro dinheiro da vida. No currículo, a impressora virou \"processos\".",
+          "efeitos": {
+            "dinheiro": 9000,
+            "felicidade": 1,
+            "eu.notas": -1
+          }
+        }
+      },
+      {
+        "texto": "A que ensina",
+        "resumo": "fez um estágio duro com quem sabia ensinar",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Ela gritou até outubro. Em novembro, perguntou a sua opinião na frente do cliente, e concordou.",
+          "efeitos": {
+            "eu.notas": 3,
+            "marcas": [
+              "bom_estagio"
+            ],
+            "inteligencia": 1.5,
+            "felicidade": -1,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Nenhuma: notas primeiro",
+        "resumo": "recusou os estágios para cuidar das notas",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A sua média ficou linda. Na entrevista, perguntaram de experiência, e você falou da média.",
+          "efeitos": {
+            "eu.notas": 11,
+            "felicidade": 0.5
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_semestre_la_fora",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 3,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "eu.notas": {
+        "min": 50
+      },
+      "lugar.exterior": false,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "texto": "Um cartaz torto no corredor: seis meses numa universidade de outro país, com bolsa. Prazo: amanhã. O cartaz está ali desde agosto.",
+    "resumo": "achou um cartaz de intercâmbio na véspera do prazo",
+    "escolhas": [
+      {
+        "texto": "Virar a noite e mandar",
+        "resumo": "tentou o intercâmbio na última hora",
+        "costume": "risco",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 70
+        },
+        "sucesso": {
+          "texto": "Você voltou com um sotaque emprestado, uma receita de sopa e a certeza de que o mundo cabe em duas malas.",
+          "efeitos": {
+            "marcas": [
+              "fala_ingles"
+            ],
+            "eu.notas": 4,
+            "felicidade": 7,
+            "inteligencia": 2
+          },
+          "resumo": "passou seis meses estudando fora"
+        },
+        "fracasso": {
+          "texto": "Faltou um carimbo. O cartaz do ano seguinte, você viu em agosto, mas já era para outro ano.",
+          "efeitos": {
+            "felicidade": -2
+          },
+          "resumo": "perdeu o intercâmbio por um carimbo"
+        }
+      },
+      {
+        "texto": "Avisar quem sonha com isso",
+        "resumo": "avisou uma colega do intercâmbio",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ela foi. Mandou um cartão com neve e só uma palavra: \"agosto\". Está na sua parede.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Endireitar o cartaz e seguir",
+        "resumo": "deixou passar o intercâmbio",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Ficou retinho. Alguém vai ver a tempo.",
+          "efeitos": {
+            "eu.notas": 2,
+            "felicidade": -1
+          }
+        }
+      }
+    ],
+    "marco": true
+  },
+  {
+    "id": "estudar_com_crianca_no_colo",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "ator.idade": {
+        "max": 8
+      },
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "ator": [
+      "filho"
+    ],
+    "texto": "A prova é às sete, {ator} tem febre, e quem ia ficar com {ator:ele|ela} desmarcou às seis e dez. A portaria da faculdade não sabe o que fazer com uma mochila, um termômetro e um urso.",
+    "resumo": "levou uma criança doente para a prova",
+    "escolhas": [
+      {
+        "texto": "Entrar com a criança",
+        "resumo": "fez a prova com a criança no colo",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O professor leu a prova em voz baixa, para não acordar. Você tirou oito. O urso, dez.",
+          "efeitos": {
+            "eu.notas": 6,
+            "ator.vinculo": 5,
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Voltar para casa",
+        "resumo": "perdeu uma prova para cuidar da criança",
+        "costume": "presente",
+        "resultado": {
+          "texto": "A febre baixou às nove. Vocês viram o mesmo desenho três vezes, e a matéria ficou para o ano que vem.",
+          "efeitos": {
+            "eu.notas": -8,
+            "ator.vinculo": 7,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir a uma vizinha",
+        "resumo": "deixou a criança doente com uma vizinha para fazer a prova",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Você fez a prova olhando o telefone. Sete e meio. Ele não tocou, o que também doeu.",
+          "efeitos": {
+            "eu.notas": 3,
+            "ator.vinculo": -4,
+            "felicidade": -2,
+            "dinheiro": -100
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_turma_de_vinte_anos",
+    "idade": [
+      32,
+      75
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Você é a pessoa mais velha da sala. No primeiro dia, levantaram achando que era a professora. No segundo, pediram conselho amoroso. No terceiro, copiaram a sua matéria.",
+    "resumo": "voltou a estudar entre gente de vinte anos",
+    "escolhas": [
+      {
+        "texto": "Virar a pessoa dos conselhos",
+        "resumo": "virou conselheir{o|a} da turma de vinte anos",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Dois namoros desfeitos a tempo e um casamento mantido por engano. Na formatura, gritaram o seu nome mais alto.",
+          "efeitos": {
+            "felicidade": 4.5,
+            "eu.popularidade": 3,
+            "eu.notas": 1
+          }
+        }
+      },
+      {
+        "texto": "Ensinar a estudar",
+        "resumo": "ensinou a turma mais nova a estudar",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Desliga o telefone.\" Acharam radical. A média da sala subiu, e o coordenador quis saber que método era aquele.",
+          "efeitos": {
+            "eu.notas": 10,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Sentar no fundo e trabalhar",
+        "resumo": "estudou calad{o|a} no fundo da sala",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Você tinha emprego às seis, casa às onze e trinta anos de atraso. Ninguém no fundo falou, e ninguém precisou.",
+          "efeitos": {
+            "eu.notas": 7,
+            "saude": -1
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_primeira_autopsia",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 6,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": "saude",
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Sala fria, cheiro de química e uma mulher de uns oitenta anos, com as unhas pintadas. A turma faz piada, baixinho, para não chorar.",
+    "resumo": "viu um corpo pela primeira vez no curso de saúde",
+    "escolhas": [
+      {
+        "texto": "Reparar nas unhas",
+        "resumo": "reparou nas unhas pintadas de quem estava na mesa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Alguém pintou para ela.\" A sala ficou quieta. O professor disse que ali tinha começado a aula.",
+          "efeitos": {
+            "eu.notas": 8,
+            "felicidade": -1,
+            "inteligencia": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Sair para respirar",
+        "resumo": "saiu da sala de anatomia para respirar",
+        "resultado": {
+          "texto": "No corredor já havia quatro. O melhor aluno da turma era um deles.",
+          "efeitos": {
+            "felicidade": 1,
+            "eu.notas": -2,
+            "saude": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Fazer a piada",
+        "resumo": "fez piada na aula de anatomia",
+        "resultado": {
+          "texto": "Riram. À noite, você sonhou com esmalte.",
+          "efeitos": {
+            "felicidade": -2,
+            "eu.notas": 1,
+            "eu.popularidade": 1
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_ponte_de_macarrao",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": "engenharia",
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Projeto do semestre: uma ponte de macarrão que aguente cinco quilos. A sua equipe tem cola, um engenheiro teórico e muita fome.",
+    "resumo": "construiu uma ponte de macarrão",
+    "escolhas": [
+      {
+        "texto": "Calcular tudo",
+        "resumo": "calculou cada fio de uma ponte de macarrão",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 66
+        },
+        "sucesso": {
+          "texto": "Aguentou onze quilos. Quebrou com o professor em cima da balança, rindo.",
+          "efeitos": {
+            "eu.notas": 12,
+            "felicidade": 4
+          },
+          "resumo": "fez a ponte de macarrão que aguentou onze quilos"
+        },
+        "fracasso": {
+          "texto": "Quebrou com três quilos e seiscentos, exatamente onde o cálculo dizia que não quebraria.",
+          "efeitos": {
+            "eu.notas": -3,
+            "inteligencia": 1.5,
+            "felicidade": -1
+          },
+          "resumo": "viu a ponte de macarrão quebrar"
+        }
+      },
+      {
+        "texto": "Fazer no olho",
+        "resumo": "fez no olho uma ponte de macarrão",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Aguentou cinco quilos e dez gramas. Um colega chorou. O professor pediu para não perguntarem como.",
+          "efeitos": {
+            "eu.notas": 4,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Jantar a ponte",
+        "resumo": "comeu o projeto do semestre",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Com molho. A nota foi dois, pelo molho.",
+          "efeitos": {
+            "eu.notas": -9,
+            "felicidade": 5,
+            "saude": 0.5
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_programa_que_ninguem_pediu",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": "tecnologia",
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Você fez, numa madrugada, um programa que mostra em que fila do restaurante universitário tem menos gente. De manhã, dois mil alunos usavam.",
+    "resumo": "fez um programa usado pela faculdade inteira",
+    "escolhas": [
+      {
+        "texto": "Deixar de graça",
+        "resumo": "deixou de graça um programa que todos usavam",
+        "costume": "rua",
+        "resultado": {
+          "texto": "O reitor citou num discurso. Anos depois, um recrutador disse: \"foi você?\", e fechou o seu currículo sem ler.",
+          "efeitos": {
+            "eu.notas": 4,
+            "eu.popularidade": 3,
+            "felicidade": 3,
+            "marcas": [
+              "bom_estagio"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Vender para o restaurante",
+        "resumo": "vendeu um programa ao restaurante universitário",
+        "resultado": {
+          "texto": "Pagaram em dinheiro e em bandejões vitalícios. Você ainda tem crédito.",
+          "efeitos": {
+            "dinheiro": 8000,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Tirar do ar e estudar",
+        "resumo": "tirou do ar o programa para estudar",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Reclamaram com cartazes. As provas foram ótimas, e a fila voltou a ser uma surpresa.",
+          "efeitos": {
+            "eu.notas": 10,
+            "felicidade": -1,
+            "eu.popularidade": -2
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_juri_de_mentira",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": "negocios",
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Júri simulado: você defende um homem que roubou um queijo. A acusação é a melhor aluna da turma, e ela trouxe o queijo.",
+    "resumo": "defendeu num júri simulado o ladrão de um queijo",
+    "escolhas": [
+      {
+        "texto": "Apelar para a fome",
+        "resumo": "apelou para a fome num júri simulado",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 64
+        },
+        "sucesso": {
+          "texto": "Absolvido por seis a um. O voto contra foi de um professor alérgico a leite.",
+          "efeitos": {
+            "eu.notas": 11,
+            "felicidade": 4,
+            "eu.popularidade": 1
+          },
+          "resumo": "absolveu o ladrão do queijo"
+        },
+        "fracasso": {
+          "texto": "\"E por que ele levou o importado?\", ela perguntou. O júri riu, e o homem foi condenado com sobremesa.",
+          "efeitos": {
+            "eu.notas": 2,
+            "felicidade": -1.5
+          },
+          "resumo": "perdeu o caso do queijo"
+        }
+      },
+      {
+        "texto": "Propor um acordo com ela",
+        "resumo": "fez acordo no júri simulado",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Dividiram o queijo e o caso. O professor deu dez e disse que a vida real era aquilo, sem o queijo.",
+          "efeitos": {
+            "eu.notas": 8,
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Provar que o queijo estava vencido",
+        "resumo": "achou uma falha na prova do queijo",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "A data, embaixo, em letra miúda. Ela aplaudiu devagar. Vocês trocaram telefone.",
+          "efeitos": {
+            "eu.notas": 9,
+            "felicidade": 2,
+            "saude": -0.5
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_aula_que_desandou",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": "educacao",
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "Primeira aula de estágio, trinta e quatro crianças. Você preparou quarenta minutos sobre vulcões. Aos seis minutos, acabou o material e começou uma guerra de borracha.",
+    "resumo": "deu a primeira aula de estágio",
+    "escolhas": [
+      {
+        "texto": "Entrar na guerra",
+        "resumo": "entrou numa guerra de borracha com a turma",
+        "costume": "risco",
+        "resultado": {
+          "texto": "\"Erupção!\" Trinta e quatro vulcões. A professora da sala fechou a porta para o corredor não ver e anotou uma coisa no caderno: \"nasceu\".",
+          "efeitos": {
+            "eu.notas": 9,
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Esperar em silêncio",
+        "resumo": "esperou a turma em silêncio",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Quatro minutos. O silêncio é uma coisa que eles não conheciam e pararam para olhar.",
+          "efeitos": {
+            "eu.notas": 7,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Gritar",
+        "resumo": "gritou com a turma na primeira aula",
+        "resultado": {
+          "texto": "Funcionou. Uma menina de trança ficou quieta até o fim do ano, e isso não era o que você queria.",
+          "efeitos": {
+            "eu.notas": 2,
+            "felicidade": -3.5
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "a_mostra_no_corredor",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": "artes",
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "max": 2
+        }
+      ]
+    },
+    "texto": "A sua foto está na mostra do corredor, entre o extintor e o banheiro. Um homem parou diante dela por onze minutos. É o zelador, e a foto é das mãos dele.",
+    "resumo": "expôs uma foto na mostra da faculdade",
+    "escolhas": [
+      {
+        "texto": "Dar a foto a ele",
+        "resumo": "deu ao zelador a foto das mãos dele",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele levou embrulhada na camisa. A parede ficou com um prego, e a crítica achou o prego muito forte.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.notas": 4
+          }
+        }
+      },
+      {
+        "texto": "Mandar para um concurso",
+        "resumo": "mandou para um concurso a foto das mãos do zelador",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.45
+        },
+        "sucesso": {
+          "texto": "Ganhou. No discurso, você chamou o zelador ao palco. Ele não sabia o que fazer com as mãos.",
+          "efeitos": {
+            "eu.notas": 8,
+            "dinheiro": 4000,
+            "eu.fama": 2,
+            "felicidade": 4
+          },
+          "resumo": "ganhou um concurso com a foto do zelador"
+        },
+        "fracasso": {
+          "texto": "Não passou da primeira fase. O zelador disse que o júri não entendia de mãos.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.notas": 3
+          },
+          "resumo": "não ganhou o concurso de fotografia"
+        }
+      },
+      {
+        "texto": "Perguntar o que ele viu",
+        "resumo": "perguntou ao zelador o que ele via na foto",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Vi que eu tenho a mão do meu pai.\" Você mudou o tema do seu trabalho final naquela noite.",
+          "efeitos": {
+            "eu.notas": 10,
+            "felicidade": 2.5,
+            "inteligencia": 1
+          }
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "o_trabalho_de_conclusao",
+    "idade": [
+      17,
+      70
+    ],
+    "peso": 6,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "curso": true,
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "texto": "Faltam onze dias para entregar o trabalho de conclusão. O arquivo se chama \"final_agora_vai_3\" e tem quatro páginas, uma delas de agradecimentos.",
+    "resumo": "chegou a onze dias do prazo com quatro páginas",
+    "escolhas": [
+      {
+        "texto": "Escrever até sangrar",
+        "resumo": "escreveu o trabalho de conclusão em onze dias",
+        "costume": "trabalho",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 62
+        },
+        "sucesso": {
+          "texto": "Noventa páginas. A banca discutiu se era brilhante ou insônia e decidiu que era dez.",
+          "efeitos": {
+            "eu.notas": 12,
+            "saude": -2,
+            "felicidade": 3
+          },
+          "resumo": "tirou dez no trabalho de conclusão"
+        },
+        "fracasso": {
+          "texto": "Noventa páginas. A banca achou a décima primeira ótima e perguntou do resto com delicadeza. Sete.",
+          "efeitos": {
+            "eu.notas": 3,
+            "saude": -2,
+            "felicidade": -1
+          },
+          "resumo": "passou com sete no trabalho de conclusão"
+        }
+      },
+      {
+        "texto": "Pedir mais seis meses",
+        "resumo": "pediu mais prazo para o trabalho de conclusão",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "O orientador assinou sem levantar a cabeça: tinha uma pilha de pedidos iguais. Você entregou no prazo, e no dia.",
+          "efeitos": {
+            "eu.notas": 6,
+            "felicidade": -0.5,
+            "dinheiro": -1500
+          }
+        }
+      },
+      {
+        "texto": "Comprar pronto",
+        "resumo": "comprou o trabalho de conclusão",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Oitenta páginas que você leu no ônibus. Passou. A capa tem o seu nome, e é só ela.",
+          "efeitos": {
+            "dinheiro": -1800,
+            "eu.notas": 4,
+            "felicidade": -2,
+            "marcas": [
+              "colou_na_faculdade"
+            ]
+          },
+          "resumo": "entregou um trabalho de conclusão comprado"
+        },
+        "fracasso": {
+          "texto": "O professor reconheceu: tinha escrito metade daquilo, em 2009. Ele pediu para você ler em voz alta.",
+          "efeitos": {
+            "dinheiro": -1800,
+            "eu.notas": -22,
+            "felicidade": -7,
+            "eu.popularidade": -4
+          },
+          "resumo": "foi peg{o|a} com um trabalho comprado"
+        }
+      }
+    ],
+    "marco": true,
+    "onde": "qualquer"
+  },
+  {
+    "id": "jubilamento",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "condicoes": {
+      "marcas": [
+        "cursando"
+      ],
+      "eu.notas": {
+        "max": 26
+      }
+    },
+    "texto": "Carta da faculdade, com brasão. As notas ficaram abaixo do mínimo por tempo demais, e o seu nome está numa lista que não é a de formandos. Dão uma última chance, por escrito.",
+    "resumo": "recebeu o último aviso da faculdade",
+    "escolhas": [
+      {
+        "texto": "Agarrar a última chance",
+        "resumo": "agarrou a última chance na faculdade",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Você colou o horário na parede e tirou a televisão da tomada. Em dezembro, passou em tudo com a nota mais baixa possível e o maior orgulho disponível.",
+          "efeitos": {
+            "eu.notas": 24,
+            "saude": -2,
+            "felicidade": 1,
+            "dinheiro": -800
+          }
+        }
+      },
+      {
+        "texto": "Sair pela porta da frente",
+        "resumo": "largou a faculdade antes de ser jubilad{o|a}",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você devolveu os livros, a carteirinha e o armário. A moça da secretaria disse \"boa sorte\" como quem já viu dar certo.",
+          "efeitos": {
+            "removerMarcas": [
+              "cursando",
+              "medicina"
+            ],
+            "marcas": [
+              "largou_faculdade"
+            ],
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Fazer as pazes com um curso mais leve",
+        "resumo": "trocou de curso para não perder a faculdade",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A transferência interna aceitou o que sobrou do seu histórico. A primeira nota boa em dois anos você mandou para a família, sem legenda.",
+          "efeitos": {
+            "eu.curso": {
+              "definir": "artes"
+            },
+            "removerMarcas": [
+              "medicina"
+            ],
+            "eu.notas": 18,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "formatura_de_medicina",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      85
+    ],
+    "marco": true,
+    "condicoes": {
+      "curso": "saude",
+      "marcas": [
+        "medicina"
+      ],
+      "marcaHa": [
+        {
+          "marca": "cursando",
+          "min": 6
+        }
+      ]
+    },
+    "texto": "Seis anos. A turma jura em voz alta não fazer mal a ninguém, e metade da turma chora na palavra \"ninguém\". O jaleco tem o seu nome bordado.",
+    "resumo": "chegou ao fim da faculdade de medicina",
+    "escolhas": [
+      {
+        "texto": "Vestir o jaleco em quem criou você",
+        "resumo": "se formou em medicina",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você tirou o jaleco e pôs em outros ombros, na foto. Ficou grande. Ninguém quis tirar.",
+          "efeitos": {
+            "felicidade": 7,
+            "mae.vinculo": 4,
+            "pai.vinculo": 4,
+            "removerMarcas": [
+              "cursando"
+            ],
+            "marcas": [
+              "formado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ir direto para o plantão",
+        "resumo": "se formou em medicina e foi direto para o plantão",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "A festa era às oito, e a emergência, também. Às nove você assinou o primeiro atendimento com o nome inteiro, devagar.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.notas": 3,
+            "removerMarcas": [
+              "cursando"
+            ],
+            "marcas": [
+              "formado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Descobrir que não quer",
+        "resumo": "largou a medicina na véspera de se formar",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Seis anos para dizer uma frase de quatro palavras. Disse no estacionamento, para o carro, e depois em casa.",
+          "efeitos": {
+            "felicidade": 3,
+            "removerMarcas": [
+              "cursando",
+              "medicina"
+            ],
+            "marcas": [
+              "largou_faculdade"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_chefe_do_estagio_ligou",
+    "onde": "qualquer",
+    "idade": [
+      22,
+      45
+    ],
+    "peso": 30,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "bom_estagio",
+        "formado"
+      ],
+      "marcaHa": [
+        {
+          "marca": "bom_estagio",
+          "min": 3
+        }
+      ],
+      "semMarcas": [
+        "aposentado"
+      ],
+      "cargo": false
+    },
+    "texto": "A chefe do estágio, a que gritava, ligou. Está saindo para abrir o próprio negócio e quer saber de uma pessoa só. Gritou o seu nome antes de dizer alô.",
+    "resumo": "recebeu uma ligação da antiga chefe do estágio",
+    "escolhas": [
+      {
+        "texto": "Ir trabalhar com ela",
+        "resumo": "foi trabalhar com a antiga chefe do estágio",
+        "costume": "risco",
+        "condicoes": {
+          "renda": {
+            "min": 15000
+          }
+        },
+        "bloqueio": "você precisaria já estar trabalhando na área",
+        "resultado": {
+          "texto": "Quatro mesas, um ventilador e a melhor professora que você teve. Ela só grita às sextas, por tradição.",
+          "efeitos": {
+            "rendaFator": 1.15,
+            "felicidade": 3,
+            "eu.nome_no_oficio": 8
+          }
+        }
+      },
+      {
+        "texto": "Indicar alguém que você ensinou",
+        "resumo": "indicou à antiga chefe alguém que precisava",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Aguenta grito?\" \"Aguenta.\" Seis meses depois, os dois mandaram uma foto do ventilador.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "eu.popularidade": 2,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Agradecer pelo grito de novembro",
+        "resumo": "agradeceu à antiga chefe do estágio",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Silêncio na linha. \"Eu gritava porque gritaram comigo\", ela disse, baixinho, pela primeira vez.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_mestrado",
+    "onde": "qualquer",
+    "idade": [
+      22,
+      60
+    ],
+    "peso": 22,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "formado"
+      ],
+      "marcaHa": [
+        {
+          "marca": "formado",
+          "max": 5
+        }
+      ],
+      "eu.notas": {
+        "min": 74
+      },
+      "semMarcas": [
+        "pesquisador"
+      ],
+      "cargo": false
+    },
+    "texto": "Com as suas notas, o programa de mestrado ligou primeiro. A bolsa é menor que o aluguel, e o tema seria só seu: uma pergunta que ninguém no mundo respondeu ainda.",
+    "resumo": "foi convidad{o|a} para um mestrado pelas notas",
+    "escolhas": [
+      {
+        "texto": "Aceitar",
+        "resumo": "fez mestrado",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Dois anos com uma pergunta. No fim, você tinha meia resposta e três perguntas melhores. É assim que se mede.",
+          "efeitos": {
+            "marcas": [
+              "pesquisador"
+            ],
+            "inteligencia": 4,
+            "dinheiro": -5000,
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Fazer e trabalhar ao mesmo tempo",
+        "resumo": "fez mestrado trabalhando",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Você escreveu no metrô, no almoço e uma vez num velório. A dedicatória é para o cobrador da linha quatro.",
+          "efeitos": {
+            "marcas": [
+              "pesquisador"
+            ],
+            "inteligencia": 3,
+            "saude": -3,
+            "dinheiro": 2000
+          }
+        }
+      },
+      {
+        "texto": "Agradecer e ir ganhar a vida",
+        "resumo": "recusou o mestrado para trabalhar",
+        "costume": "firme",
+        "resultado": {
+          "texto": "A pergunta ficou sem você. Às vezes, no banho, você tem uma ideia sobre ela.",
+          "efeitos": {
+            "dinheiro": 3000,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_que_voce_colou",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      60
+    ],
+    "peso": 30,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "colou_na_faculdade",
+        "formado"
+      ],
+      "marcaHa": [
+        {
+          "marca": "colou_na_faculdade",
+          "min": 3
+        }
+      ],
+      "renda": {
+        "min": 20000
+      }
+    },
+    "texto": "O cliente fez uma pergunta simples, e a sala olhou para você. Era aquilo. Exatamente a matéria que você passou sem saber, com nome, sobrenome e página.",
+    "resumo": "ouviu no trabalho a pergunta que tinha colado na faculdade",
+    "escolhas": [
+      {
+        "texto": "Dizer que não sabe",
+        "resumo": "admitiu no trabalho que não sabia",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Não sei. Amanhã eu sei.\" E no dia seguinte sabia, com olheiras. O cliente passou a pedir por você.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "inteligencia": 1.5,
+            "saude": -1,
+            "removerMarcas": [
+              "colou_na_faculdade"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Inventar com voz firme",
+        "resumo": "inventou uma resposta no trabalho",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "Colou, como da outra vez. Você já não sabe quantas vezes é \"da outra vez\".",
+          "efeitos": {
+            "dinheiro": 2000,
+            "felicidade": -1
+          },
+          "resumo": "inventou uma resposta e ninguém notou"
+        },
+        "fracasso": {
+          "texto": "O cliente era professor aposentado. Corrigiu você com carinho, o que levou a tarde inteira.",
+          "efeitos": {
+            "eu.nome_no_oficio": -14,
+            "felicidade": -4
+          },
+          "resumo": "foi corrigid{o|a} pelo cliente na frente de todos"
+        }
+      },
+      {
+        "texto": "Passar a pergunta a um colega",
+        "resumo": "passou a um colega a pergunta que não sabia",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ele respondeu em duas frases e olhou para você um segundo a mais.",
+          "efeitos": {
+            "eu.nome_no_oficio": -5,
+            "colega.vinculo": -2,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_reencontro_da_turma",
+    "onde": "qualquer",
+    "idade": [
+      34,
+      70
+    ],
+    "peso": 14,
+    "tensao": 2,
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "formado",
+          "min": 12
+        }
+      ]
+    },
+    "texto": "Dez anos e pouco de formatura. O churrasco é na casa do que sumia nos trabalhos em grupo, que virou dono de rede de farmácia. Ninguém lembra as notas. {notas}",
+    "resumo": "reencontrou a turma da faculdade no churrasco",
+    "trechos": {
+      "notas": [
+        {
+          "se": {
+            "eu.notas": {
+              "min": 78
+            }
+          },
+          "texto": "Só as suas: ainda chamam você de Dez."
+        },
+        {
+          "se": {
+            "eu.notas": {
+              "max": 40
+            }
+          },
+          "texto": "Só as suas, e com carinho: ninguém entende como você passou."
+        },
+        {
+          "texto": "Lembram das festas, e das suas desculpas."
+        }
+      ]
+    },
+    "escolhas": [
+      {
+        "texto": "Contar a verdade sobre como está",
+        "resumo": "contou à turma como a vida estava de verdade",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Um por um, os outros também contaram. O churrasco acabou às três, com dez pessoas sentadas na calçada.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Levar a foto do primeiro dia",
+        "resumo": "levou ao churrasco a foto do primeiro dia de aula",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Faltava um, que morreu cedo demais. Puseram a foto na churrasqueira, longe do fogo, e brindaram para ela.",
+          "efeitos": {
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Procurar quem está contratando",
+        "resumo": "procurou emprego no churrasco da turma",
+        "resultado": {
+          "texto": "Três cartões e uma farofa. Um dos cartões ligou na segunda.",
+          "efeitos": {
+            "renda": 4000,
+            "felicidade": -1,
+            "eu.popularidade": -1
+          }
+        }
+      }
+    ]
+  }
+]

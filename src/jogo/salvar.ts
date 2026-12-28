@@ -237,6 +237,7 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
   const quemJoga = v.entidades['eu'];
   if (quemJoga && quemJoga.n['popularidade'] === undefined) quemJoga.n['popularidade'] = 50;
   if (quemJoga && quemJoga.n['nome_no_oficio'] === undefined) quemJoga.n['nome_no_oficio'] = 50;
+  if (quemJoga && quemJoga.n['notas'] === undefined) quemJoga.n['notas'] = 50;
   // Save de antes do país em números: o PIB e a população do ano, projetados sem sorteio.
   iniciarNumeros(v);
   // Antes do mundo lá fora, não havia países de fora nem dólar: eles chegam como os dados os descrevem.

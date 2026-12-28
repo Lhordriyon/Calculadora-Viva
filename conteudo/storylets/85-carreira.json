@@ -135,7 +135,7 @@
         "resumo": "escolheu comunicação",
         "resultado": {
           "texto": "Você aprendeu a editar vídeo, escrever legenda e defender um trabalho de última hora como se fosse planejado.",
-          "efeitos": { "felicidade": 2, "eu.curso": { "definir": "artes" } }
+          "efeitos": { "felicidade": 2, "marcas": ["particular"], "eu.curso": { "definir": "artes" } }
         }
       },
       {
@@ -143,7 +143,7 @@
         "resumo": "escolheu um curso de saúde",
         "resultado": {
           "texto": "Curso curto, estágio puxado e emprego garantido em qualquer cidade do país.",
-          "efeitos": { "inteligencia": 1, "saude": -1, "eu.curso": { "definir": "saude" } }
+          "efeitos": { "inteligencia": 1, "saude": -1, "marcas": ["particular"], "eu.curso": { "definir": "saude" } }
         }
       }
     ]

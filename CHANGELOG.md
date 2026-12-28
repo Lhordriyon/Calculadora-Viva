@@ -4,6 +4,16 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A faculdade por dentro · 28/12/2026
+
+- **As notas (`eu.notas`, 0 a 100, `faculdade.ts`):** andam todo ano para o talento, menos 12 pontos de quem trabalha junto; as escolhas e a ação de estudar mexem nelas.
+- **O que elas mudam:** a chance e o nome no primeiro emprego que pede diploma (até quatro anos depois de formado), o convite para o mestrado, o último aviso da faculdade e o reencontro da turma. O estágio que ensina soma; ter colado tira.
+- **A mensalidade** (R$ 9 mil por ano) sai da conta de quem estuda em faculdade paga por conta própria.
+- **Voltar a estudar depois dos 30** dava o diploma na hora, sem estudar. Agora abre a matrícula, e a formatura tardia vira marco: ela quase nunca acontecia (1 em 1.600 vidas).
+- **Medicina leva seis anos**, como a cena já dizia; antes, quatro.
+- **Conteúdo (`76-faculdade.json`):** 24 histórias, com uma cena para cada um dos seis cursos. As cenas têm anos próprios, porque os da faculdade eram ocupados quase só por marcos de outras coisas.
+- **Medida (1.600 vidas):** quem passa pela faculdade vive em média 3,5 histórias dela, da entrada ao reencontro. Testes em `test/faculdade.test.ts`.
+
 ## Um ofício de verdade · 28/12/2026
 
 - **O emprego da história é profissão (I-250):** o efeito novo `emprego` põe quem joga numa das 49 carreiras, com cargo, promoção e fim. Antes, a cena só dava o salário, e 37% dos anos de trabalho não tinham profissão. São 41 desfechos corrigidos, do primeiro emprego à residência médica.

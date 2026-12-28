@@ -15,6 +15,7 @@ import { momentoDoPais } from './pais.ts';
 import type { DefCarreira } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { verbaDe } from './pesquisa.ts';
+import { nomeDoDiploma } from './faculdade.ts';
 import { fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA } from './regras.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
@@ -73,7 +74,7 @@ export function chanceDeEntrar(e: EstadoVida, def: DefCarreira): number {
   const talento = e.entidades['eu']!.n[def.talento] ?? 50;
   const fase = momentoDoPais(e);
   // Quem conhece gente entra mais fácil: a influência pessoal (os laços fortes e a fama) abre a porta.
-  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * (e.entidades['eu']!.t['setor'] === def.setor ? fatorDoNome(e.entidades['eu']!.n['nome_no_oficio'] ?? 50).vaga : 1) * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1)));
+  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * fatorDoNome(Math.max(0, Math.min(100, (e.entidades['eu']!.t['setor'] === def.setor ? (e.entidades['eu']!.n['nome_no_oficio'] ?? 50) : 50) + (def.requisitos ? nomeDoDiploma(e) : 0)))).vaga * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1)));
 }
 
 /** Já tentou uma vaga neste ano (as tentativas ficam no livro). */
@@ -118,6 +119,7 @@ function entrarNaProfissao(e: EstadoVida, reg: Mudanca[], def: DefCarreira, seto
   const eu = e.entidades['eu']!;
   // O nome é da área: quem muda de ramo começa quase do zero, para o bem e para o mal.
   if (setorAntes !== def.setor) somar(e, reg, 'eu', 'nome_no_oficio', (50 - (eu.n['nome_no_oficio'] ?? 50)) * (1 - NOME_QUE_VAI_JUNTO));
+  if (def.requisitos) somar(e, reg, 'eu', 'nome_no_oficio', nomeDoDiploma(e), 'faculdade');
   largarEmprego(e, reg);
   definirTexto(e, reg, 'eu', 'ocupacao', noGenero(def.nome, eu.genero));
   definirTexto(e, reg, 'eu', 'setor', def.setor);

@@ -38,7 +38,7 @@
         "resumo": "estudou por conta própria durante a greve da faculdade",
         "resultado": {
           "texto": "Biblioteca vazia, apostila emprestada e vídeo-aula em velocidade dobrada. Você voltou da greve sabendo mais do que a ementa.",
-          "efeitos": { "inteligencia": 2, "felicidade": -2 }
+          "efeitos": { "inteligencia": 2, "eu.notas": 6, "felicidade": -2 }
         }
       },
       {
@@ -54,7 +54,7 @@
         "resumo": "aproveitou a greve da faculdade como férias",
         "resultado": {
           "texto": "Praia, série e um curso de violão que durou duas semanas. Quando a aula voltou, você tinha esquecido a senha do portal.",
-          "efeitos": { "felicidade": 3, "inteligencia": -1 }
+          "efeitos": { "felicidade": 3, "eu.notas": -6 }
         }
       }
     ]

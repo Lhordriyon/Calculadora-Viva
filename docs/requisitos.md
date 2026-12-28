@@ -205,3 +205,6 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O nome no ofício é um só, da área atual, volta ao meio 7% ao ano e aparece em palavras, sem número | agente (28/12, I-250) | é o que falta entre a escolha no trabalho e a promoção; um número na tela viraria barra para encher |
 | Quem muda de área leva 30% do nome | agente (28/12, I-250) | recomeçar precisa custar, e também aliviar quem tem fama ruim |
 | Os robôs do túnel têm vocação tirada da semente | agente (28/12, I-250) | escolhendo só pelo salário, 13 das 49 profissões nunca eram jogadas |
+| As notas da faculdade só valem até quatro anos depois do diploma | agente (28/12, I-287) | depois disso, quem contrata pergunta do trabalho, e o nome no ofício assume |
+| As cenas de faculdade têm vaga garantida nos anos de curso | agente (28/12, I-287) | sem isso, elas perdiam a vez para marcos e quase ninguém vivia a faculdade |
+| Só paga mensalidade quem estuda por conta própria; a faculdade paga pela família continua paga por ela | agente (28/12, I-287) | a conta tem dono, e quem tem 17 anos não assina boleto |

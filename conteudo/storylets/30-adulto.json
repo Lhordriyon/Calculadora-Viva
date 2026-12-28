@@ -742,9 +742,9 @@
       },
       {
         "texto": "Encarar",
-        "resumo": "voltou a estudar depois dos trinta e se formou",
+        "resumo": "voltou a estudar depois dos trinta",
         "resultado": {
-          "texto": "Quatro anos de café, sono atrasado e prova online. Na colação, sua torcida gritou mais alto que todas.",
+          "texto": "A primeira aula foi às onze da noite, na mesa da cozinha. Você anotou tudo, até a piada do professor.",
           "efeitos": {
             "dinheiro": -14000,
             "inteligencia": 6,

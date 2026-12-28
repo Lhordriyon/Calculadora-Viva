@@ -636,6 +636,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   // A imagem pública começa no meio (quem nasce também): sem ela, o primeiro ano a levava para perto de zero.
   eu.n['popularidade'] = 50;
   eu.n['nome_no_oficio'] = 50;
+  eu.n['notas'] = 50;
 
   // ---- o que a história lembra
   const reg: Mudanca[] = [];

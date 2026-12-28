@@ -866,3 +866,19 @@ export const NOME_ESFRIA = 0.07;
 
 /** Quanto do nome vai junto quando se troca de profissão fora do setor. */
 export const NOME_QUE_VAI_JUNTO = 0.3;
+
+/** A faculdade (faculdade.ts): o piso das notas, quanto elas andam por ano, o peso de trabalhar junto e a linha do último aviso. */
+export const NOTAS_PARADAS = 5;
+export const NOTAS_POR_ANO = 0.3;
+export const PESO_DO_TRABALHO_NAS_NOTAS = 12;
+export const AVISO_DE_JUBILAMENTO = 32;
+
+/** A mensalidade de um ano, em reais de 2026. */
+export const MENSALIDADE = 9000;
+
+/** O histórico no primeiro emprego: quanto das notas vira nome, o peso do estágio e por quantos anos ainda perguntam. */
+export const NOTAS_NO_NOME = 0.4;
+export const PESO_DO_BOM_ESTAGIO = 8;
+/** Quem colou chega ao primeiro emprego sem saber aquilo. */
+export const PESO_DE_TER_COLADO = 8;
+export const ANOS_DO_DIPLOMA_NOVO = 4;

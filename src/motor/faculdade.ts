@@ -1,0 +1,44 @@
+/**
+ * A faculdade por dentro: as notas de cada ano (o talento, o trabalho e as escolhas), a mensalidade de quem paga, o
+ * último aviso de quem vai mal e o que o histórico leva para o primeiro emprego. Não sorteia nada.
+ */
+import type { Conteudo } from './conteudo.ts';
+import { somar } from './livro.ts';
+import { ANOS_DO_DIPLOMA_NOVO, AVISO_DE_JUBILAMENTO, MENSALIDADE, NOTAS_NO_NOME, NOTAS_PARADAS, NOTAS_POR_ANO, PESO_DE_TER_COLADO, PESO_DO_BOM_ESTAGIO, PESO_DO_TRABALHO_NAS_NOTAS } from './regras.ts';
+import type { EstadoVida, Mudanca } from './tipos.ts';
+
+/** As notas para onde o ano puxa: o talento, menos o cansaço de quem trabalha e estuda. */
+export function alvoDasNotas(e: EstadoVida): number {
+  const eu = e.entidades['eu']!;
+  return Math.max(0, Math.min(100, NOTAS_PARADAS + (eu.n['inteligencia'] ?? 50) * 0.7 - ((eu.n['renda'] ?? 0) > 0 ? PESO_DO_TRABALHO_NAS_NOTAS : 0)));
+}
+
+export function anoDaFaculdade(e: EstadoVida, _c: Conteudo, reg: Mudanca[]): void {
+  const eu = e.entidades['eu']!;
+  const cursando = eu.q['cursando'];
+  if (!cursando || !eu.t['curso']) return;
+  const notas = eu.n['notas'] ?? 50;
+  somar(e, reg, 'eu', 'notas', (alvoDasNotas(e) - notas) * NOTAS_POR_ANO, 'faculdade');
+  if (eu.q['particular']) somar(e, reg, 'eu', 'dinheiro', -MENSALIDADE, 'faculdade', 'mercado');
+  // O último aviso vem uma vez por curso, com a matrícula de causa.
+  const avisado = e.agenda.some((a) => a.evento === 'jubilamento') || e.historico.some((h) => h.ref === 'jubilamento' && h.ano >= cursando.ano);
+  if (!avisado && e.ano - cursando.ano >= 2 && (eu.n['notas'] ?? 50) < AVISO_DE_JUBILAMENTO) {
+    e.agenda.push({ evento: 'jubilamento', ano: e.ano, origem: cursando.causa });
+  }
+}
+
+/** Com o diploma novo, quem contrata ainda pergunta das notas e do estágio: elas são o nome de quem não tem nome. */
+export function nomeDoDiploma(e: EstadoVida): number {
+  const eu = e.entidades['eu']!;
+  const formado = eu.q['formado'];
+  if (!formado || eu.t['carreira'] || e.ano - formado.ano > ANOS_DO_DIPLOMA_NOVO) return 0;
+  return ((eu.n['notas'] ?? 50) - 50) * NOTAS_NO_NOME + (eu.q['bom_estagio'] ? PESO_DO_BOM_ESTAGIO : 0) - (eu.q['colou_na_faculdade'] ? PESO_DE_TER_COLADO : 0);
+}
+
+/** O que falam das suas notas, em palavras (a folha Carreira). */
+export function fraseDasNotas(notas: number): string {
+  if (notas >= 78) return 'As suas notas viraram assunto de corredor.';
+  if (notas >= 60) return 'As notas vão bem.';
+  if (notas >= 40) return 'As notas passam, sem folga.';
+  return 'As notas vão mal, e a faculdade já percebeu.';
+}

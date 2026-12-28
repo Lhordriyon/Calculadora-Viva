@@ -1,3 +1,4 @@
+import { fraseDasNotas } from '../motor/faculdade.ts';
 import { useState } from 'preact/hooks';
 import { Cidade } from './Cidade.tsx';
 import { esferas, proximaConquista, type Esfera } from '../motor/influencia.ts';
@@ -84,6 +85,7 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
       ) : (
         <p class="nota">{renda >= 1 ? `Você ganha ${porMes(renda)}${eu.t['ocupacao'] ? ` como ${eu.t['ocupacao']}` : ''}.` : 'Sem emprego agora.'}</p>
       )}
+      {eu.q['cursando'] && eu.t['curso'] && <p class="nota">Você está na faculdade. {fraseDasNotas(eu.n['notas'] ?? 50)}</p>}
       {motivoDemissao === null &&
         (saindo ? (
           <div class="confirmar">

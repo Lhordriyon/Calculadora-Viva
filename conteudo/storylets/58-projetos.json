@@ -78,7 +78,7 @@
       "texto": "Passou. A turma tem gente de vinte e de sessenta anos, e todo mundo chega cansado e sai mais acordado.",
       "repete": "Passou de novo, agora sem nervoso.",
       "resumo": "entrou na faculdade à noite",
-      "efeitos": { "marcas": ["cursando"], "inteligencia": 1, "dinheiro": -1500 }
+      "efeitos": { "marcas": ["cursando", "particular"], "inteligencia": 1, "dinheiro": -500 }
     },
     "fracasso": {
       "texto": "Não passou dessa vez. A redação pediu um tema que você não lia desde a escola.",
@@ -88,6 +88,7 @@
   },
   {
     "id": "formatura_tardia",
+    "marco": true,
     "idade": [31, 85],
     "condicoes": { "curso": true, "marcaHa": [{ "marca": "cursando", "min": 4 }], "semMarcas": ["formado"] },
     "texto": "A turma da noite se formou. Você subiu no palco de beca, e a família gritou o seu nome como em final de campeonato.",

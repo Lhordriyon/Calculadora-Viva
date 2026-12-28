@@ -187,7 +187,7 @@
     "id": "formatura",
     "idade": [21, 30],
     "marco": true,
-    "condicoes": { "curso": true, "marcaHa": [{ "marca": "cursando", "min": 4 }] },
+    "condicoes": { "curso": true, "semMarcas": ["medicina"], "marcaHa": [{ "marca": "cursando", "min": 4 }] },
     "valores": { "festa": 5000 },
     "texto": "Formatura! A comissão quer {festa} pela festa com DJ, fotógrafo e um bolo de cinco andares.",
     "resumo": "chegou ao fim da faculdade",

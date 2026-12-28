@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Um%20of%C3%ADcio%20de%20verdade-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1301-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20faculdade%20por%20dentro-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1325-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,23 @@
 
 ---
 
-## 🆕 Um ofício de verdade · 28/12/2026
+## 🆕 A faculdade por dentro · 28/12/2026
+
+Você escolhia o curso e, quatro anos depois, era formatura. O meio não existia. Agora existe.
+
+- **Anos de faculdade com história.** A primeira semana, a república com a geladeira dividida por fita crepe, a matéria que todo mundo repete, o grupo em que só você trabalha, o trabalho final a onze dias do prazo.
+- **Cada curso tem a sua cena.** A primeira aula de anatomia, a ponte de macarrão, o júri do queijo roubado, a primeira turma de trinta e quatro crianças.
+- **As notas contam.** Elas andam com o seu talento e com o que você faz; trabalhar junto pesa. Notas boas ajudam na primeira vaga e podem render um convite para o mestrado. Notas muito baixas trazem uma carta com brasão.
+- **O estágio é uma escolha.** O que paga ou o que ensina. Anos depois, a chefe que gritava pode ligar.
+- **Quem estuda no particular paga por ano.** Dá para financiar, trabalhar de dia, disputar a bolsa ou tentar uma pública.
+- **Colar tem volta.** Um dia, a pergunta que você colou aparece no trabalho.
+- **Voltar a estudar depois dos trinta agora é estudar.** Antes, o diploma chegava no mesmo toque. E medicina leva seis anos.
+
+**Para testar:** entre na faculdade, escolha o estágio que ensina e veja a folha Carreira antes da primeira vaga.
+
+**O que ainda não veio:** o curso técnico separado da faculdade. A próxima frente é a velhice.
+
+## Um ofício de verdade · 28/12/2026
 
 A história dava o emprego, mas ele não virava profissão. Você se formava em medicina, fazia a residência e continuava sem cargo e sem promoção. Agora todo trabalho leva a algum lugar.
 

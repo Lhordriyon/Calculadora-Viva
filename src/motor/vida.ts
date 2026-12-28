@@ -32,6 +32,7 @@ import { regraDaCoroa } from './coroa.ts';
 import { regraDaPesquisa } from './pesquisa.ts';
 import { regraDaGuerra } from './guerra.ts';
 import { regraDaCarreira } from './carreira.ts';
+import { anoDaFaculdade } from './faculdade.ts';
 import { regraDoPoder } from './poder.ts';
 import { personagensAgem, regraDoAmor, regrasDosPersonagens } from './familia.ts';
 import { ganhar, lancar, perder, somar } from './livro.ts';
@@ -268,7 +269,10 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   corpo: (x) => envelhecer(x.e, x.c, x.reg),
   personagens: (x) => regrasDosPersonagens(x.e, x.c, x.reg, x.fase!, x.idRegras),
   trabalho: (x) => regraDoTrabalho(x.e, x.c, x.fase!, x.reg),
-  carreira: (x) => regraDaCarreira(x.e, x.c, x.reg),
+  carreira: (x) => {
+    anoDaFaculdade(x.e, x.c, x.reg);
+    regraDaCarreira(x.e, x.c, x.reg);
+  },
   poder: (x) => regraDoPoder(x.e, x.c, x.fase!, x.reg),
   // A coroa: a ilha anda e quem tem coroa recebe a dotação da forma escolhida (coroa.ts).
   coroa: (x) => regraDaCoroa(x.e, x.c, x.reg),
