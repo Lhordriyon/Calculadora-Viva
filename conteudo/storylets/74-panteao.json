@@ -1,0 +1,96 @@
+[
+  {
+    "id": "o_seu_jeito_nele",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "marcas": [
+        "pai_mae"
+      ]
+    },
+    "trechos": {
+      "gesto": [
+        {
+          "se": {
+            "ator.traco": "carinhoso"
+          },
+          "texto": "{ator} sentou no chão ao lado de um colega que chorava e não disse nada, só ficou. Você conhece esse silêncio: é o seu"
+        },
+        {
+          "se": {
+            "ator.traco": "ausente"
+          },
+          "texto": "Você chamou para jantar. {ator} respondeu \"já vou\", sem tirar os olhos da tela, no tom exato em que você diz isso"
+        },
+        {
+          "se": {
+            "ator.traco": "trabalhador"
+          },
+          "texto": "{ator} arrumou um bico no sábado sem avisar e chegou em casa com o cansaço que você traz na sexta. Até a mochila largou no mesmo lugar"
+        },
+        {
+          "se": {
+            "ator.traco": "rigido"
+          },
+          "texto": "{ator} disse a uma prima que combinado é combinado, com o dedo na mesa. Você olhou para a sua mão e recolheu o dedo"
+        },
+        {
+          "se": {
+            "ator.traco": "ambicioso"
+          },
+          "texto": "{ator} apostou a mesada num plano que tinha tudo para dar errado e veio contar com os olhos acesos. São os seus olhos, num dia que você lembra bem"
+        },
+        {
+          "se": {
+            "ator.traco": "mao_fechada"
+          },
+          "texto": "{ator} guarda o troco num pote com data e assunto. Ninguém ensinou. No armário de cima, o seu pote tem a mesma etiqueta"
+        },
+        {
+          "texto": "{ator} fez uma piada na hora errada, a sala inteira riu, e você reconheceu a piada, a hora e o sorriso de lado"
+        }
+      ]
+    },
+    "texto": "{gesto}. Dizem que filho não faz o que se manda. Faz o que se vê.",
+    "resumo": "viu o próprio jeito em {ator}",
+    "escolhas": [
+      {
+        "texto": "Contar de onde veio",
+        "resumo": "contou a {ator} de onde vinha aquele jeito",
+        "resultado": {
+          "texto": "Você contou de quem tinha puxado, e que essa pessoa também tinha puxado de alguém. {ator} fez as contas nos dedos e parou na bisavó, que ninguém sabia que era assim.",
+          "efeitos": {
+            "ator.vinculo": 6,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir que faça diferente",
+        "resumo": "pediu que {ator} não repetisse o seu jeito",
+        "resultado": {
+          "texto": "{ator} ouviu até o fim, coisa que você também faz quando já decidiu. \"Então por que você faz?\" Ficou sem resposta, e a pergunta ficou na casa.",
+          "efeitos": {
+            "ator.vinculo": -3,
+            "ator.confianca": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Só reparar",
+        "resumo": "reparou no próprio jeito em {ator} e não disse nada",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você guardou para si. À noite, no espelho, tentou descobrir com quem tinha aprendido.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  }
+]
