@@ -181,7 +181,7 @@ android/               app Android (Capacitor): o jogo vai dentro do APK, offlin
 test/                  Vitest
 ```
 
-Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteudo.md`; estado dos níveis em `docs/roteiro.md`; a arquitetura do universo de bolso (os 13 módulos e as fases) em `docs/arquitetura.md`, sobre a auditoria de `docs/auditoria-universo.md`.
+Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteudo.md`; estado dos níveis em `docs/roteiro.md`; a arquitetura do universo de bolso (os 13 módulos e as fases) em `docs/arquitetura.md`, sobre a auditoria de `docs/auditoria-universo.md`. As leis do jogo, do dono, em `docs/visao/` (`constituicao.md`, `convivio.md` e `panteao.md`, que diz onde mora cada lei e o que falta).
 
 ## Comandos
 
@@ -190,7 +190,7 @@ Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteud
 | `npm run dev` | jogo local com recarga |
 | `npm run verificar` | tudo que o CI roda: tipos, testes, validador, auditoria, túnel, build |
 | `npm run validar` | só o conteúdo (esquema, ids, caminhos, leitores, personagens, cadeias) |
-| `npm run auditoria` | a integridade da simulação: dinastias de até 4 gerações com o estado conferido depois de cada ano (os invariantes, as contas de cada entrada, o velório no tempo, quem age vivo, o livro fechando); `--dinastias=N --geracoes=G --extremos`; falha se achar problema |
+| `npm run auditoria` | a integridade da simulação: dinastias de até 4 gerações com o estado conferido depois de cada ano (os invariantes, as contas de cada entrada, o velório no tempo, quem age vivo, o livro fechando); `--dinastias=N --geracoes=G --extremos`; falha se achar problema; `--semente=N` joga outras (o caçador noturno, `.github/workflows/noite.yml`), e `scripts/catraca.json` guarda as dinastias que já quebraram |
 | `npm run dinastias` | a bancada de longo prazo: a mesma família por até 100 gerações em nove cenários e sementes fixas, métricas por geração e onze invariantes de escala com limites absolutos; `--geracoes=N --sementes=S --comparar=ARQ.json --reproduzir=cenario:semente --estrito`; `dinastias:ci` (12 gerações) roda no `verificar` e no CI; as rodadas de referência ficam em `docs/bancada/` |
 | `npm run observatorio` | o observatório: vidas de robôs em trilhas (comuns, ricas, dinastia de 8 gerações) observadas comando a comando → `docs/observatorio.md` (perfis, extremos, saturação, gargalos, incoerências, anomalias, com exemplos reproduzíveis); `--rapido`, `--vida=SEMENTE[:GERACAO]`, `--arquivo=OBSERVACAO.json` (o que o menu exporta → `dist-observatorio.md`), `--json=ARQ`, `--comparar=ANTES.json` (o que mudou desde outra rodada), `--sem-neural`; a seção "Erros encontrados" junta o inspetor, o jogador neural e a rede do mundo |
 | `npm run tunel` | 10.000 vidas simuladas, um trabalhador por núcleo → `docs/metricas.md`; falha se uma meta quebrar (inclusive um invariante do estado em qualquer ano de qualquer vida) |

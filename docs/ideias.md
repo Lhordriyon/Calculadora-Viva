@@ -493,7 +493,7 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
 | I-83 | Orçamento de CPU e de save por módulo no túnel | 9 | Alta | parcial (fatia 1.3) |
 | I-84 | Interface sem regra copiada do motor | 9 | Média | proposta (auditoria de 11/10) |
 | I-90 | Crime com consequência | — | Baixa | proposta (roteiro) |
-| I-91 | Velhice com mais escolhas | — | Baixa | proposta (roteiro) |
+| I-91 | Velhice com mais escolhas | — | Baixa | feita (28/12) |
 | I-92 | Setores por UF | — | Baixa | proposta (roteiro) |
 | I-93 | Famílias artística e com doença hereditária | — | Baixa | proposta (roteiro) |
 | I-94 | Narradores | — | Baixa | proposta (roteiro) |
@@ -1716,7 +1716,7 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
 - **Riscos:** os portões de saturação.
 - **Aceitação:** os anos depois dos 65 sem acontecimento abaixo de 20%.
 - **Prioridade:** Baixa.
-- **Estado:** proposta (roteiro).
+- **Estado:** feita (28/12): de 35,0% para 19,7% dos anos sem acontecimento.
 
 ### I-92 · Setores por UF
 - **Problema:** o setor da economia não varia por estado.
@@ -2184,3 +2184,22 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-285 · Toda decisão com a causa certa (feita, 28/12).** O lobby, o produto novo, a doença do colega, a aposentadoria do irmão, os convites e a sede criada depois apontam a entrada que os causou; a troca de papel leva traço, trabalho e qualidades para o livro.
 - **I-286 · A escolha que se sente (feita, 28/12).** Medido em 400 vidas: 21,3% das escolhas voltavam como causa em até 15 anos; agora, 31,7% (nas cenas com pessoas, de 15,9% a 48,3%). O costume (`costumes.ts`) junta as escolhas pequenas, e 26 cenas citam duas delas; 17 continuações cuidam do que ficava no ar. Fica para depois: as cenas de empresa e de investimento, que respondem em números e não em cena.
 - **I-287 · A faculdade por dentro (feita, 28/12).** As notas de cada ano, a mensalidade, o estágio, uma cena por curso, o último aviso e o que o histórico leva para a primeira vaga (`faculdade.ts`). Falta: o curso técnico separado da faculdade.
+- **I-288 · M1, M2, M3 e M4 separados (proposta do dono, 28/12).** O dinheiro que circula vira camadas: a conta corrente e o papel-moeda (M1), a poupança e os títulos dos bancos (M2), os fundos (M3) e os títulos públicos com o público (M4).
+  - **Motivo:** hoje `moeda.ts` tem duas camadas, a base e o circulante que o crédito cria. O juro muda quanto se empresta, mas não de onde o dinheiro sai: guardar na poupança e deixar na conta são a mesma coisa para o país.
+  - **Depende de:** `moeda.ts` (a soma do mundo dá zero), `carteira.ts` (o que cada um guarda), `tesouro.ts` (os títulos) e a Selic de `pais.ts`.
+  - **Riscos:** criar números que nada lê. Cada camada precisa mudar uma decisão (o crédito, a inflação ou o preço do título), pela regra das variáveis. Mexe na economia, então pede a bancada de 100 gerações.
+  - **Estado:** registrada; não começa antes das correções em andamento.
+- **I-289 · A rede neural dentro do jogo (proposta do dono, 28/12).** Quem continua a história sem ser jogado passa a viver por uma rede, cada um com o seu jeito.
+  - **Motivo:** o jogador neural (I-267) e a rede do mundo (I-266) só existem na bancada. No jogo, a rede jogaria os herdeiros que quem joga não controla depois da morte, e tornaria possível passar gerações rápido, em eras, com quem joga acompanhando.
+  - **Tamanho:** o que limita é o treino, não o espaço. A rede do jogador é pequena perto do conteúdo; um milhão de pesos ocuparia cerca de 4 MB. O tempo no celular ainda não foi medido.
+  - **Determinismo:** com pesos fixos por versão, a mesma vida sai igual. A versão dos pesos entra no save, senão uma atualização muda a gravação e o caminho não tomado.
+  - **Qualidade:** hoje ela imita os robôs. Para jogar melhor que eles, precisa aprender jogando, com um objetivo (a felicidade, o legado).
+  - **Depende de:** `scripts/neural/`, `robos.ts`, `herdeiro.ts` e `caminho.ts`.
+- **I-290 · O observatório que ensina a rede (proposta do dono, 28/12).** O jogo colhe o que o observatório já registra, um servidor treina a rede e separa o que parece defeito, e a rede nova chega na atualização seguinte. Usar a rede roda no celular; treinar roda fora.
+  - **Decidido (28/12):** sem servidor. O registro só sai do aparelho quando quem joga exporta, com a permissão visível desde a abertura; a rede segue na bancada (`docs/visao/constituicao.md`, lei 10).
+  - **Cuidados:** consentimento claro, sem nomes nem texto da vida, com como apagar.
+  - **Primeiro passo:** treinar com os arquivos que quem joga já pode exportar pelo menu.
+- **I-291 · O caçador noturno (feita, 28/12).** Toda noite, 800 dinastias na auditoria e 10.000 vidas no túnel com a semente da data (`.github/workflows/noite.yml`). O que quebra abre uma issue com o comando que reproduz; o que se corrige entra na catraca (`scripts/catraca.json`) e ganha teste.
+- **I-292 · Os sete buracos (pedido do dono, 28/12).** As pessoas do mundo agem por desejo próprio (Mirmídones), emprego com vaga (Ergane), herança com causa e quem herda pela árvore (Nornas), filhos (Cloto), eras (Chronos) e a pobreza que pesa (Pênia). Cada um com o número antes e depois. Medido em 28/12 (800 vidas): 59,6% chegam aos 45 anos sem filho, mas um dos quatro robôs nunca tem filho (100%), e os outros ficam entre 21,6% e 71,1%; por isso o sobrinho herda mais que o filho (378 contra 295). Quem nasce na extrema pobreza vive 70,9 anos, e quem nasce rico, 72,7.
+- **I-293 · As leis de base como checagem do motor (pedido do dono, 28/12).** Causa em toda mudança, soma zero no fim do ano, ordem fixa, teto de histórias, o acumulado e a mesma semente (`docs/visao/panteao.md`).
+- **I-294 · O que dá vida (pedido do dono, 28/12).** Dez mecânicas, uma por vez: Kairós, Hermes, Ploutos, Philia, Dike, Láquesis, Átropos, Gaia, Métis com Prometeu e Kratos.

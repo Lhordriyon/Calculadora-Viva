@@ -1465,7 +1465,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -3325,7 +3325,7 @@
       24,
       62
     ],
-    "peso": 14,
+    "peso": 5,
     "tensao": 2,
     "condicoes": {
       "carreira": true,

@@ -208,3 +208,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | As notas da faculdade só valem até quatro anos depois do diploma | agente (28/12, I-287) | depois disso, quem contrata pergunta do trabalho, e o nome no ofício assume |
 | As cenas de faculdade têm vaga garantida nos anos de curso | agente (28/12, I-287) | sem isso, elas perdiam a vez para marcos e quase ninguém vivia a faculdade |
 | Só paga mensalidade quem estuda por conta própria; a faculdade paga pela família continua paga por ela | agente (28/12, I-287) | a conta tem dono, e quem tem 17 anos não assina boleto |
+| Nenhum lugar para envelhecer é melhor em tudo: o repouso cuida mais da saúde e custa, os amigos dão alegria, o filho dá companhia e tensão | agente (28/12, I-91) | uma moradia que vencesse as outras viraria escolha sem escolha |
+| O ritmo depois dos 65 é 0,8 | agente (28/12, I-91) | com 0,52, um terço dos anos da velhice passava em branco |

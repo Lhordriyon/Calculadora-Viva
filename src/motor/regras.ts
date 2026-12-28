@@ -16,7 +16,7 @@ export function ritmo(idade: number): number {
   if (idade <= 29) return 0.85;
   if (idade <= 49) return 0.78;
   if (idade <= 64) return 0.68;
-  return 0.52;
+  return 0.8;
 }
 
 /**
