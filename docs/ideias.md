@@ -1026,7 +1026,7 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
 - **Riscos:** os storylets que leem `lugar` precisam do lugar novo; a causa é a entrada da mudança.
 - **Aceitação:** mudar de cidade muda emprego e custo, com causa no livro.
 - **Prioridade:** Média · Fase 3.
-- **Estado:** proposta.
+- **Estado:** feita (28/12, `src/motor/mudanca.ts`).
 
 
 ### I-118 · O mapa-múndi e os países de verdade

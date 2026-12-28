@@ -13,7 +13,7 @@ O lugar de quem joga era fixo do nascimento à morte, e a marca `mudou_sp` fingi
 - **As pessoas:** quem mora na casa vai junto; o par decide (`decisao.ts`, pedido `aceitar`); os outros ganham `mora_longe` e a cidade deles. O filho adulto longe também esfria mais rápido.
 - **A casa:** o imóvel guarda a cidade, e só se mora nele estando nela. A casa própria sem imóvel fica em `eu.casa_em`, e a volta a devolve.
 - **A herança:** quem herda e morava em outra cidade começa a vida lá, e as distâncias são refeitas a partir dela.
-- **Conteúdo:** onze histórias em `71-mudanca.json`; dez cenas antigas passam a mudar a cidade; "viajar para ver" vale para mãe, pai, avó, irmão, filho e amigo que moram longe.
+- **Conteúdo:** onze histórias em `71-mudanca.json`; nove cenas antigas passam a mudar a cidade; "viajar para ver" vale para mãe, pai, avó, irmão, filho e amigo que moram longe.
 - **Save antigo:** abre igual. Quem tinha a marca `mudou_sp` continua com ela, e a cidade de nascimento só é guardada na primeira mudança de verdade.
 
 ## Dinheiro com dono · 28/12/2026

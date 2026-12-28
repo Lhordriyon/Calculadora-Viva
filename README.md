@@ -24,7 +24,7 @@ Você nascia numa cidade e morria nela. As cenas de "ir para São Paulo" mudavam
 - **Quem vive com você decide se vai.** Se não quiser, diz por quê, e a mudança não acontece.
 - **Quem fica, fica longe.** A relação esfria mais rápido, e a pessoa aparece com a cidade dela. Dá para visitar, receber visita, trazer a mãe para perto ou voltar para a sua terra.
 - **A casa fica.** O imóvel continua seu, na cidade dele: alugue, venda ou volte para ele.
-- **Onze histórias novas:** o primeiro domingo na cidade nova, o filho sozinho na escola, o telefonema das seis da manhã, a casa que ficou fechada. Dez cenas antigas que só falavam em mudança agora mudam você de cidade.
+- **Onze histórias novas:** o primeiro domingo na cidade nova, o filho sozinho na escola, o telefonema das seis da manhã, a casa que ficou fechada. Nove cenas antigas que só falavam em mudança agora mudam você de cidade.
 - **Quem herda começa na cidade em que morava.**
 
 **Para testar:** aos 20 e poucos, mude de cidade na folha Carreira e veja o que acontece com a sua mãe nos anos seguintes.
