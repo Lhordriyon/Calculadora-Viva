@@ -3,6 +3,8 @@
  * último aviso de quem vai mal e o que o histórico leva para o primeiro emprego. Não sorteia nada.
  */
 import type { Conteudo } from './conteudo.ts';
+import { movimentar } from './economia.ts';
+import { moraFora } from './fora.ts';
 import { somar } from './livro.ts';
 import { ANOS_DO_DIPLOMA_NOVO, AVISO_DE_JUBILAMENTO, MENSALIDADE, NOTAS_NO_NOME, NOTAS_PARADAS, NOTAS_POR_ANO, PESO_DE_TER_COLADO, PESO_DO_BOM_ESTAGIO, PESO_DO_TRABALHO_NAS_NOTAS } from './regras.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
@@ -19,7 +21,7 @@ export function anoDaFaculdade(e: EstadoVida, _c: Conteudo, reg: Mudanca[]): voi
   if (!cursando || !eu.t['curso']) return;
   const notas = eu.n['notas'] ?? 50;
   somar(e, reg, 'eu', 'notas', (alvoDasNotas(e) - notas) * NOTAS_POR_ANO, 'faculdade');
-  if (eu.q['particular']) somar(e, reg, 'eu', 'dinheiro', -MENSALIDADE, 'faculdade', 'mercado');
+  if (eu.q['particular']) movimentar(e, reg, { dinheiro: -MENSALIDADE, contraparte: moraFora(e) ? 'exterior' : 'mercado' }, 'eu', 'faculdade');
   // O último aviso vem uma vez por curso, com a matrícula de causa.
   const avisado = e.agenda.some((a) => a.evento === 'jubilamento') || e.historico.some((h) => h.ref === 'jubilamento' && h.ano >= cursando.ano);
   if (!avisado && e.ano - cursando.ano >= 2 && (eu.n['notas'] ?? 50) < AVISO_DE_JUBILAMENTO) {

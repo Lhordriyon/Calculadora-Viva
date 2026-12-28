@@ -525,10 +525,15 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   const antes = e.entidades['rival'];
   // Quem sai do lugar sai na entrada de quem chega: no livro, a saída vem antes da chegada.
   const saida: Mudanca[] = [];
+  // O que o ano já tinha escrito no rival (concorrentes.ts) vai junto: a entrada do ano fecha depois da de quem chega.
+  const recolher = (): void => {
+    const doAno: Mudanca[] = [];
+    for (let i = regAno.length - 1; i >= 0; i--) if (regAno[i]!.c.startsWith('rival.')) doAno.unshift(...regAno.splice(i, 1));
+    saida.push(...doAno);
+  };
   const quebrou = antes?.q['quebrou'];
   if (antes && (!emp || antes.vivo === false || antes.t['setor'] !== setor || (quebrou && e.ano - quebrou.ano >= 2) || nova || idadeDe(e, antes) >= RIVAL.idadeDeSair)) {
-    // O que o ano já tinha escrito nele (concorrentes.ts) vai junto: a entrada do ano fecha depois da de quem chega.
-    for (let i = regAno.length - 1; i >= 0; i--) if (regAno[i]!.c.startsWith('rival.')) saida.unshift(...regAno.splice(i, 1));
+    recolher();
     partir(e, 'rival', saida);
     // O acordo de preços era com quem saiu: acaba com ele.
     if (emp?.q['cartel']) perder(e, regAno, emp.id, 'cartel', 'negocio');
@@ -540,6 +545,8 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
     if (quebra?.ano === e.ano && !rival.q['quebrou']) ganhar(e, regAno, 'rival', 'quebrou', quebra.causa ?? null, 'negocio');
     return;
   }
+  // Quem era rival pode ter mudado de papel neste mesmo ano, sem passar pela saída daqui.
+  recolher();
   // A concorrente de verdade sem dono à vista (concorrentes.ts) ganha o dono que chega: o nome é o dela.
   const real = principalDe(e, emp);
   const semDono = real && donaDe(real) === 'mercado' && real.t['socia'] === undefined ? real : undefined;
