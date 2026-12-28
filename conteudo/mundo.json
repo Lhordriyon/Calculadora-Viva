@@ -3389,7 +3389,7 @@
   ],
   "inventos": [
     { "desde": 2005, "exato": true, "nomes": ["A Nuvem", "Nuvem"] },
-    { "desde": 1992, "nomes": ["cidadania italiana", "bisavô italiano"] },
+    { "desde": 1992, "nomes": ["cidadania italiana", "cidadania europeia"] },
     { "desde": 1970, "nomes": ["centro de convenções", "grupo de corrida"] },
     { "desde": 1938, "nomes": ["(?:estudou |estudar |estudando )?para concurso", "concurso lotado"] },
     { "desde": 1935, "nomes": ["férias em Porto Seguro"] },

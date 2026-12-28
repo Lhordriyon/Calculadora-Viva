@@ -111,7 +111,7 @@
     ]
   },
   {
-    "id": "negocio_da_familia_quebra",
+    "id": "negocio_da_familia_quebra", "marco": true,
     "idade": [25, 75],
     "condicoes": { "marcas": ["herdeiro_negocio", "pais.crise"] },
     "tensao": 2,

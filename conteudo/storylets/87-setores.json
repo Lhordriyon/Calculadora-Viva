@@ -157,7 +157,7 @@
     "id": "segundo_carro",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 2,
+    "peso": 60,
     "texto": "Com a economia aquecida, sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
     "resumo": "pensou em montar uma pequena frota",
     "escolhas": [

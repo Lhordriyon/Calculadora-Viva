@@ -13,6 +13,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **A pobreza que pesa (Pênia):** 16 histórias (`78-pobreza.json`) e as marcas `soube_a_fome` e `sorriso_fechado`; quem esconde o sorriso tem 15% a menos de chance numa vaga, até a prótese.
 - **O ano de aperto marca a própria cena** (`vida.ts › cenaDoAperto`): entre o namoro e a faculdade, ela nunca tinha a vez. Quem tem a casa da família por trás não conta mais como pobre só por não ter salário aos 19.
 - **Trocar de época ficou de 10 a 50 vezes mais rápido** (`tempo.ts`): cada peça já traduzida fica guardada, e só muda a que tem data naquele ano. As 87 épocas saem idênticas às de antes.
+- **Vinte e tantas histórias raras voltaram a ter vez.** A greve da federal aparecia em uma de cada 10.000 vidas, e o analista que critica o grupo, em nenhuma: nunca sobrava um ano para elas.
 - "Deu calote em ela" virou "não pagou o que devia a ela".
 
 ## O berço e o Império · 28/12/2026

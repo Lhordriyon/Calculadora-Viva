@@ -267,7 +267,7 @@
     "id": "a_casa_que_ficou",
     "idade": [19, 90],
     "condicoes": { "eu.casa_em": true },
-    "peso": 10,
+    "peso": 60,
     "texto": "A sua casa em {eu.casa_em} está fechada, e a vizinha ligou: [tem uma telha solta e um gato que se acha dono|o mato passou do muro|alguém pintou o portão, e ficou melhor]. \"Casa vazia envelhece\", ela disse.",
     "resumo": "decidiu o que fazer com a casa que ficou para trás",
     "escolhas": [

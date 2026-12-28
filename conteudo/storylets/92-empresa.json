@@ -197,7 +197,7 @@
     ]
   },
   {
-    "id": "abrir_capital",
+    "id": "abrir_capital", "marco": true,
     "idade": [25, 85],
     "condicoes": {
       "empresa.valor": { "min": 200000000 },
@@ -226,7 +226,7 @@
     ]
   },
   {
-    "id": "acionistas_furiosos",
+    "id": "acionistas_furiosos", "marco": true,
     "peso": 90,
     "idade": [25, 90],
     "condicoes": { "marcas": ["empresa.na_bolsa"], "pais.ret_acoes": { "max": -5 } },

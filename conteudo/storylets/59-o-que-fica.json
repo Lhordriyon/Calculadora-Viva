@@ -171,7 +171,7 @@
   {
     "id": "seis_minutos_antes",
     "idade": [22, 85],
-    "peso": 6,
+    "peso": 40,
     "condicoes": { "algumaMarca": ["escuta_aberta", "ouvido_de_bancada", "alerta_do_bairro"] },
     "texto": "O receptor de Bia funcionou: a escola soube da queda de luz seis minutos antes. Mas a gravação pegou também a voz de uma mãe dizendo o próprio endereço. Ela está na porta e quer a fita de volta.",
     "resumo": "ouviu uma voz que não devia estar na gravação de Bia",

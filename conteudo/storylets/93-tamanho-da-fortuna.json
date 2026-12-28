@@ -1,6 +1,6 @@
 [
   {
-    "id": "trabalhar_para_que",
+    "id": "trabalhar_para_que", "peso": 60,
     "idade": [
       18,
       24
@@ -271,7 +271,7 @@
       25,
       99
     ],
-    "peso": 7,
+    "peso": 40,
     "condicoes": {
       "patrimonio": {
         "min": 5000000000
@@ -443,7 +443,7 @@
       30,
       99
     ],
-    "peso": 24,
+    "peso": 90,
     "condicoes": {
       "patrimonio": {
         "min": 20000000000

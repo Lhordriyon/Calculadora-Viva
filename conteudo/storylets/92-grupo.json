@@ -1,6 +1,6 @@
 [
   {
-    "id": "o_grupo_no_pib",
+    "id": "o_grupo_no_pib", "marco": true,
     "idade": [25, 90],
     "condicoes": { "pais.peso_do_grupo": { "min": 0.02 }, "empresa.valor": true },
     "peso": 90,
@@ -178,7 +178,7 @@
     ]
   },
   {
-    "id": "conglomerado_com_desconto",
+    "id": "conglomerado_com_desconto", "marco": true,
     "idade": [25, 95],
     "condicoes": { "marcas": ["empresa.na_bolsa"], "empresa.subsidiarias_do_grupo": { "min": 5 } },
     "peso": 90,

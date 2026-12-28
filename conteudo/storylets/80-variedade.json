@@ -359,7 +359,7 @@
     ]
   },
   {
-    "id": "vaga_na_capital",
+    "id": "vaga_na_capital", "peso": 30,
     "idade": [18, 32],
     "condicoes": { "lugar.interior": true, "renda": { "max": 40000 }, "semMarcas": ["mudou_sp"] },
     "texto": "Abriu uma vaga boa na capital do estado. Lá tem metrô, show internacional e um aluguel que custa o salário de um primo.",

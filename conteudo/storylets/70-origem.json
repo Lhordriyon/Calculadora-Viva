@@ -252,7 +252,7 @@
     ]
   },
   {
-    "id": "apartamento_de_presente",
+    "id": "apartamento_de_presente", "peso": 60,
     "idade": [22, 32],
     "condicoes": { "classe_origem": { "min": 5 }, "semMarcas": ["casa_propria"], "mae.vivo": true },
     "texto": "Os pais acharam que estava na hora: um apartamento [na planta|perto do metrô|com varanda gourmet], no seu nome. A única condição é almoço de domingo garantido.",
@@ -1013,7 +1013,7 @@
     "efeitos": { "felicidade": 1 }
   },
   {
-    "id": "bolsa_na_faculdade",
+    "id": "bolsa_na_faculdade", "marco": true,
     "idade": [17, 20],
     "condicoes": { "marcas": ["bolsista"], "semMarcas": ["cursando", "formado"] },
     "peso": 90,

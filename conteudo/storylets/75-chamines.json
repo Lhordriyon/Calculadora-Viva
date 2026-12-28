@@ -484,7 +484,7 @@
   },
   {
     "id": "a_fila_do_telefone",
-    "peso": 7,
+    "peso": 60,
     "idade": [24, 60],
     "epoca": [1972, 1995],
     "condicoes": { "dinheiro": { "min": 4000 } },

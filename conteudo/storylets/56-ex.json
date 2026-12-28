@@ -308,7 +308,7 @@
     ]
   },
   {
-    "id": "segunda_chance", "peso": 40,
+    "id": "segunda_chance", "peso": 90,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],
