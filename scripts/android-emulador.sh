@@ -120,6 +120,16 @@ cabecalho() {
   '
 }
 
+# Leva a tela ao topo e espera o cabeçalho com a idade e a cidade. Sem isso, a rolagem decidia o que a árvore mostrava:
+# a mesma vida saía com textos diferentes antes e depois de atualizar.
+ao_topo() {
+  for _ in 1 2 3; do
+    "$ADB" shell input swipe 540 900 540 2000 200
+    sleep 1
+  done
+  arvore '(text|content-desc)="[0-9]+ anos? · '
+}
+
 # Tocar no texto que está na tela.
 tocar() {
   # shellcheck disable=SC2046
@@ -163,6 +173,7 @@ if [ -n "$ANTERIOR" ]; then
   "$ADB" shell input tap $(centro "Viver mais 1 ano")
   sleep 6
   arvore '(text|content-desc)="Família' || { echo "✗ a vida na versão publicada não mostrou o cabeçalho"; head -c 1500 tela.xml || true; exit 1; }
+  ao_topo || { echo "✗ a versão publicada não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
   antes="$(cabecalho)"
   "$ADB" shell input keyevent 3
   sleep 4
@@ -182,6 +193,7 @@ if [ -n "$ANTERIOR" ]; then
     sleep 3
   fi
   arvore '(text|content-desc)="Família' || { echo "✗ depois de atualizar, a vida não abriu"; head -c 1500 tela.xml || true; exit 1; }
+  ao_topo || { echo "✗ depois de atualizar, a idade e a cidade não apareceram"; head -c 1500 tela.xml || true; exit 1; }
   depois="$(cabecalho)"
   echo "antes:  $antes"
   echo "depois: $depois"

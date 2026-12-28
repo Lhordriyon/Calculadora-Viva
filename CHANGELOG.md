@@ -14,6 +14,8 @@ O lugar de quem joga era fixo do nascimento à morte, e a marca `mudou_sp` fingi
 - **A casa:** o imóvel guarda a cidade, e só se mora nele estando nela. A casa própria sem imóvel fica em `eu.casa_em`, e a volta a devolve.
 - **A herança:** quem herda e morava em outra cidade começa a vida lá, e as distâncias são refeitas a partir dela.
 - **Conteúdo:** onze histórias em `71-mudanca.json`; nove cenas antigas passam a mudar a cidade; "viajar para ver" vale para mãe, pai, avó, irmão, filho e amigo que moram longe.
+- **Quem compra uma empresa tem o dinheiro (I-283, `empresa.ts › semComprador`):** a bancada de 100 gerações achou "um grupo de São Paulo" pagando 1,4 PIB. Um comprador junta até 20% do PIB, e nunca mais que metade do que as empresas e as famílias têm. Acima disso, a oferta não chega, e a venda diz por que não dá.
+- **O teste do APK (`scripts/android-emulador.sh`)** comparava a tela onde ela estivesse rolada, e a mesma vida parecia outra. Agora leva a tela ao topo antes de comparar.
 - **Save antigo:** abre igual. Quem tinha a marca `mudou_sp` continua com ela, e a cidade de nascimento só é guardada na primeira mudança de verdade.
 
 ## Dinheiro com dono · 28/12/2026

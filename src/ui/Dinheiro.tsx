@@ -280,6 +280,7 @@ function CartaoDaEmpresa({
   const dono = id === PRINCIPAL && vida.entidades['rival']?.vivo !== false ? vida.entidades['rival'] : undefined;
   const gestor = id === PRINCIPAL ? vida.entidades['gestor'] : undefined;
   const subsidiarias = vendaDeSubsidiarias(vida, id);
+  const motivoVenda = motivoParaNaoOperar(vida, conteudo, { tipo: 'vender', empresa: id });
   const motivoBolsa = naBolsa ? null : motivoParaNaoOperar(vida, conteudo, { tipo: 'abrirCapital', empresa: id });
   // A bolsa de verdade (bloco H7): emitir, recomprar a maioria e a oferta hostil pela concorrente.
   const minhaParte = n['participacao'] ?? 1;
@@ -570,9 +571,12 @@ function CartaoDaEmpresa({
       {confirmando === 'vender' ? (
         confirmar(`Vender a sua parte por ${formatarDinheiro(venda.preco)}${porQueOPreco(venda, venda.preco, parteNaEmpresa(vida, id))}?`, 'Vender', 'Ficar com ela', { tipo: 'vender', empresa: id })
       ) : (
-        <button class="botao secundario" type="button" disabled={vida.pendente !== null} onClick={() => setConfirmando('vender')}>
-          Vender a empresa
-        </button>
+        <>
+          <button class="botao secundario" type="button" disabled={motivoVenda !== null || vida.pendente !== null} onClick={() => setConfirmando('vender')}>
+            Vender a empresa
+          </button>
+          {motivoVenda && <p class="nota">Agora não: {motivoVenda}.</p>}
+        </>
       )}
     </>
   );

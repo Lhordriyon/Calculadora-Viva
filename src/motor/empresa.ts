@@ -85,6 +85,9 @@ import {
   subsidiariasDoRival,
   subsidiariasPorVenda,
   volatilidadeDaEmpresa,
+  PAIS_EM_2026,
+  PARTE_DO_COMPRADOR_NO_MERCADO,
+  PARTE_DO_COMPRADOR_NO_PIB,
 } from './regras.ts';
 import { aleatorio, comRamo, normal, raiz, sortear } from './rng.ts';
 import { anoDoNegocio, impostoDaEmpresa, empregosNaCidade, funcionariosDe, entradaQueMudou, garantirFundamentos, garraDaRival, lobbyDoAno, ocupacaoDe, ofertaDe, precoDoSetor, somarDemanda, type AnoDoNegocio } from './negocio.ts';
@@ -451,16 +454,30 @@ export function precoSemOCaixa(emp: Entidade, base: number, fator: number): numb
 /** Vender esta fração leva a empresa inteira? Sobrar menos de meio por cento é não sobrar nada. */
 export const vendeInteira = (parte: number, fracao: number): boolean => parte * (1 - Math.min(1, Math.max(0, fracao))) < 0.005;
 
+/** Por que ninguém paga tanto por uma empresa (null = há quem pague): o comprador usa dinheiro que o país tem. */
+export function semComprador(e: EstadoVida, preco: number): string | null {
+  const teto = Math.min(PARTE_DO_COMPRADOR_NO_PIB * (e.entidades['pais']?.n['pib'] ?? PAIS_EM_2026.pib), PARTE_DO_COMPRADOR_NO_MERCADO * Math.max(0, e.entidades['mercado']?.n['dinheiro'] ?? Infinity));
+  return preco <= teto ? null : `ninguém tem ${formatarDinheiro(preco)} para pagar: tire o dinheiro do caixa ou venda um pedaço menor`;
+}
+
+/** Quanto se paga por esta fração da parte de quem joga, pelo valor de agora vezes o prêmio, menos o desconto da dependência. */
+export function precoDaVenda(e: EstadoVida, fracao: number, premio = 1, id = PRINCIPAL): number {
+  const emp = empresaDe(e, id);
+  if (!emp) return 0;
+  const parte = emp.n['participacao'] ?? 1;
+  // Na saída integral as filhas passam aos sócios. Na parcial, a fração
+  // indireta vendida com a controladora também precisa ser paga. O que ela montou nas frentes vai com ela, e entra nos dois.
+  const base = Math.max(0,emp.n.valor ?? 0) + (vendeInteira(parte, fracao) ? valorDasFrentes(emp) : valorDasParticipacoes(e,emp));
+  return precoSemOCaixa(emp, base, premio * (1 - descontoDaDependencia(e, id))) * parte * Math.min(1, Math.max(0, fracao));
+}
+
 /** Vende esta fração da parte de quem joga, pelo valor de agora vezes o prêmio, menos o desconto da dependência. Vendeu tudo, a empresa sai da vida. Devolve o preço. */
 export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premio = 1, id = PRINCIPAL): number {
   const emp = empresaDe(e, id);
   if (!emp) return 0;
   const parte = emp.n['participacao'] ?? 1;
   const vendida = parte * Math.min(1, Math.max(0, fracao));
-  // Na saída integral as filhas passam aos sócios. Na parcial, a fração
-  // indireta vendida com a controladora também precisa ser paga. O que ela montou nas frentes vai com ela, e entra nos dois.
-  const base = Math.max(0,emp.n.valor ?? 0) + (vendeInteira(parte, fracao) ? valorDasFrentes(emp) : valorDasParticipacoes(e,emp));
-  const preco = precoSemOCaixa(emp, base, premio * (1 - descontoDaDependencia(e, id))) * vendida;
+  const preco = precoDaVenda(e, fracao, premio, id);
   receberPelaVenda(e, reg, emp, preco);
   if (vendeInteira(parte, fracao)) encerrar(e, reg, id);
   else somar(e, reg, id, 'participacao', -vendida);
@@ -902,6 +919,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     if (alvo && !lugarLivre(e)) return `o grupo já tem ${MAX_EMPRESAS} empresas: a comprada continua sendo uma empresa`;
     if (ofertaRecente(e)) return `uma oferta a cada ${BOLSA.anosEntreOfertas} anos`;
   }
+  if (op.tipo === 'vender') return semComprador(e, precoDaVenda(e, 1, precoDeVenda(momentoDoPais(e).empresa), emp.id));
   if (op.tipo === 'venderSubsidiaria' && (emp.n['subsidiarias'] ?? 0) < 1) return 'ela não tem subsidiárias';
   if (op.tipo === 'fundir') {
     const b = empresaDe(e,op.com);

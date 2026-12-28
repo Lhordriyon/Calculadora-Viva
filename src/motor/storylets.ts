@@ -10,7 +10,7 @@ import { tipoDe } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { comRepeticao, decidir, porqueDaResposta, valorDoPedido, type Decisao } from './decisao.ts';
 import { aplicarEfeitos, type ContextoEfeito } from './efeitos.ts';
-import { custoDaRecompra, reorganizarGrupo } from './empresa.ts';
+import { custoDaRecompra, precoDaVenda, reorganizarGrupo, semComprador } from './empresa.ts';
 import { escalaDe, naEscala } from './escala.ts';
 import type { Efeitos, Escolha, Resultado, Storylet, Teste } from './esquema.ts';
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
@@ -77,8 +77,26 @@ export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): 
       if (e.idade - ultima < (s.intervalo ?? INTERVALO_PADRAO)) return false;
     }
   }
-  return atende(s.condicoes, e, ator);
+  return atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
 }
+
+/** As vendas da empresa que cada escolha faz (em qualquer desfecho dela). */
+const vendasCache = new WeakMap<Escolha, { fracao: number; premio: number }[]>();
+function vendasDa(esc: Escolha): { fracao: number; premio: number }[] {
+  let v = vendasCache.get(esc);
+  if (!v) {
+    const achadas: { fracao: number; premio: number }[] = [];
+    JSON.stringify(esc, (k, x) => {
+      if (k === 'venderEmpresa' && x) achadas.push({ fracao: x.fracao, premio: x.premio ?? 1 });
+      return x;
+    });
+    vendasCache.set(esc, (v = achadas));
+  }
+  return v;
+}
+const semQuemPague = (e: EstadoVida, v: { fracao: number; premio: number }): string | null => (e.entidades['empresa'] ? semComprador(e, precoDaVenda(e, v.fracao, v.premio)) : null);
+/** Uma oferta (alguém paga acima do valor) só chega de quem tem o dinheiro. */
+const ofertaSemDinheiro = (s: Storylet, e: EstadoVida): boolean => (s.escolhas ?? []).some((esc) => vendasDa(esc).some((v) => v.premio > 1 && semQuemPague(e, v) !== null));
 
 export function marcarVisto(e: EstadoVida, s: Storylet, ator: string | undefined): void {
   (e.vistos[instanciaDe(s, ator)] ??= []).push(e.idade);
@@ -261,7 +279,7 @@ function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ct
 export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos })): OpcaoPendente[] {
   const eu = e.entidades['eu']!;
   const naMao = tipoDe(s) === 'jogada' ? Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu) : Infinity;
-  return (s.escolhas ?? []).map((esc, i) => {
+  const opcoes = (s.escolhas ?? []).map((esc, i) => {
     const opcao: OpcaoPendente = { texto: capitalizar(renderizar(esc.texto, ctx)), disponivel: atende(esc.condicoes, e, ator) };
     if (!opcao.disponivel) {
       const motivo = esc.bloqueio ? renderizar(esc.bloqueio, ctx) : motivoBloqueio(esc.condicoes, e);
@@ -275,6 +293,15 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
     }
     return opcao;
   });
+  // Vender por mais do que qualquer um pode pagar não é opção (a não ser que fosse a única).
+  (s.escolhas ?? []).forEach((esc, i) => {
+    const motivo = opcoes[i]!.disponivel ? vendasDa(esc).map((v) => semQuemPague(e, v)).find((m) => m !== null) : undefined;
+    if (motivo && opcoes.some((o, j) => j !== i && o.disponivel)) {
+      opcoes[i]!.disponivel = false;
+      opcoes[i]!.motivo = motivo;
+    }
+  });
+  return opcoes;
 }
 
 /** Um número das opções como estão no conteúdo, na ordem (o texto e o que cada uma faz). */

@@ -36,7 +36,8 @@ function duas(): { e: EstadoVida; grande: string; mercearia: string } {
   grande.n['caixa'] = 1e12;
   faz(e, { acao: 'nacao', id: PAIS });
   mercearia.n['caixa'] = 5e12;
-  e.entidades['mercado']!.n['dinheiro']! -= dinheiroDoMundo(e);
+  // O banco cobre o caixa posto à mão: o mercado precisa do dinheiro dele para comprar.
+  e.entidades['banco']!.n['dinheiro']! -= dinheiroDoMundo(e);
   return { e, grande: grande.nome, mercearia: mercearia.nome };
 }
 const chamada = (e: EstadoVida, nome: string) => empresasDe(e).find((x) => x.nome === nome);

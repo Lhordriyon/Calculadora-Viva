@@ -16,7 +16,7 @@
 import { sisicAtivo } from './mandato-sisic.ts';
 import { caixaSolto, presoDe, valorDasFrentes, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
-import { aEmpresa, vendeInteira, fundar, liquidoDe, lugarLivre, precoSemOCaixa, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
+import { aEmpresa, vendeInteira, fundar, liquidoDe, lugarLivre, precoSemOCaixa, semComprador, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
 import { frentesSairam, jaContou, oQueTemNasFrentes } from './frentes.ts';
 import { definirNumero, ganhar, perder, somar } from './livro.ts';
 import { holdingDaDupla, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA } from './valor.ts';
@@ -167,7 +167,8 @@ export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: Operaca
       const emp = viva(e, op.empresa);
       if (!emp || !doGrupo(e, emp) || !controladoraEmpresa(e, emp)) return 'essa empresa não é controlada por outra do seu grupo';
       if (!(op.fracao > 0 && op.fracao <= 1)) return 'escolha quanto vender';
-      return precoDaParticipacao(e, emp, op.fracao) < 1 ? 'essa participação não vale nada agora' : null;
+      const preco = precoDaParticipacao(e, emp, op.fracao);
+      return preco < 1 ? 'essa participação não vale nada agora' : semComprador(e, preco);
     }
   }
 }

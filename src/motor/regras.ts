@@ -468,6 +468,12 @@ export function precoDeVenda(faseEmpresa: number): number {
 export const CAPACIDADE_DO_MERCADO = 5e12;
 export const PARTE_DO_MERCADO_NO_PIB = 5e12 / 1.17e13;
 /**
+ * Quem compra uma empresa paga com dinheiro que existe: um comprador só junta, no máximo, 20% do PIB, e nunca mais que
+ * metade do que as empresas e as famílias têm. A bancada achou "um grupo de São Paulo" pagando 1,4 PIB por uma empresa.
+ */
+export const PARTE_DO_COMPRADOR_NO_PIB = 0.2;
+export const PARTE_DO_COMPRADOR_NO_MERCADO = 0.5;
+/**
  * As classes pequenas têm o tamanho delas (etapa 02): o mercado de cripto e o de fundos imobiliários do Brasil somam uns
  * 2% a 3% do PIB cada. Um dono só não aplica mais que 3% do PIB em cada uma; o excedente fica parado. A bancada achou
  * uma dinastia com 39% do PIB em cripto rendendo 53% do PIB num ano, que o mercado pagava sem ter o dinheiro.
