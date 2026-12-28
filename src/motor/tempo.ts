@@ -57,10 +57,15 @@ export const jaExiste = (e: EstadoVida, peca: object): boolean => e.ano >= HOJE 
  * O ano a partir do qual uma ordem de quem joga faz sentido: a moeda digital, o fundo de imóveis, a máquina que pesquisa,
  * o foguete. As frentes com nome (o nicho, a linha de pesquisa) têm a data do próprio texto. O resto sempre se pôde fazer.
  */
-export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unknown; id?: unknown }, c: Conteudo): number {
+export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unknown; id?: unknown; sistema?: unknown }, c: Conteudo): number {
   if (op.tipo === 'horizonte') return 2022;
   if (op.tipo === 'comprarTitulo') return 1964;
+  if (op.tipo === 'sistema') {
+    const arma = c.mundo.sistemas.find((x) => x.id === op.sistema);
+    return arma ? desdeQuando(c.mundo.inventos, JSON.stringify(arma)).ano : 0;
+  }
   if (op.tipo === 'frente') {
+    if (op.acao === 'emprestar') return 1964;
     if (op.acao === 'espaco' || op.acao === 'marte' || op.acao === 'feito') return 1970;
     if (op.acao === 'ciencia') return 1950;
     const nicho = op.acao === 'negocio' ? c.frentes.negocios.find((x) => x.id === op.id) : undefined;
