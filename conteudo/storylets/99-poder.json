@@ -183,7 +183,7 @@
     ]
   },
   {
-    "id": "vida_depois_da_condenacao",
+    "id": "vida_depois_da_condenacao", "peso": 4,
     "idade": [25, 95],
     "condicoes": { "marcas": ["condenado"] },
     "texto": "Anos depois da condenação, um canal de podcast convida você para \"contar tudo\". O cachê é bom, e a audiência, enorme.",
@@ -295,7 +295,7 @@
     ]
   },
   {
-    "id": "crise_internacional",
+    "id": "crise_internacional", "peso": 2,
     "idade": [35, 99],
     "condicoes": { "cargo": ["presidente", "rei", "ditador"] },
     "repetivel": true,

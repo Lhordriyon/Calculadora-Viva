@@ -140,7 +140,7 @@
     ]
   },
   {
-    "id": "vaga_no_agro", "peso": 6,
+    "id": "vaga_no_agro", "peso": 5,
     "idade": [18, 45],
     "condicoes": {
       "lugar.regiao": "centro_oeste",
@@ -298,7 +298,7 @@
     ]
   },
   {
-    "id": "transito_de_sp",
+    "id": "transito_de_sp", "peso": 2,
     "idade": [22, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.cidade_sp": true, "renda": { "min": 15000 }, "semMarcas": ["motoqueiro"] },
     "texto": "Você passa três horas por dia no trânsito. Já ouviu todos os podcasts do mundo e dois audiolivros sobre produtividade, o que é irônico.",

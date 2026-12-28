@@ -44,20 +44,18 @@ function causaDaEra(e: EstadoVida): number[] {
 }
 
 /** O ano do saber: soma, e a época muda quando ele passa da marca. */
-export function anoDoSaber(e: EstadoVida, c: Conteudo): void {
+export function anoDoSaber(e: EstadoVida, c: Conteudo, doAno: Mudanca[]): void {
   const pais = e.entidades['pais'];
   if (!pais) return;
-  const reg: Mudanca[] = [];
+  // O saber anda na entrada invisível das regras do ano; só a época nova tem entrada própria.
   // O save de antes das épocas começa na que o ano pede, sem anunciar as que já passaram.
   const novo = pais.n['saber'] === undefined;
-  somar(e, reg, 'pais', 'saber', novo ? Math.max(0, e.ano - SABER.comeco) * SABER.ritmoDeAntes + saberDoAno(e) : saberDoAno(e), 'pesquisa');
+  somar(e, doAno, 'pais', 'saber', Math.round(100 * (novo ? Math.max(0, e.ano - SABER.comeco) * SABER.ritmoDeAntes + saberDoAno(e) : saberDoAno(e))) / 100, 'pesquisa');
   const saber = pais.n['saber']!;
   const indice = c.mundo.eras.findLastIndex((x) => x.saber <= saber);
   const antes = pais.n['era'] ?? 0;
-  if (indice <= antes) {
-    lancar(e, novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: 'era:saber', texto: '', calada: true }), reg);
-    return;
-  }
+  if (indice <= antes) return;
+  const reg: Mudanca[] = [];
   definirNumero(e, reg, 'pais', 'era', novo ? indice : antes + 1);
   const era = c.mundo.eras[novo ? indice : antes + 1]!;
   const causas = causaDaEra(e);

@@ -46,7 +46,7 @@
   {
     "id": "chefe_elogia",
     "onde": "qualquer",
-    "peso": 3,
+    "peso": 4,
     "tipo": "npc",
     "ator": ["chefe"],
     "afinidade": "ajuda",

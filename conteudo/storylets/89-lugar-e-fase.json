@@ -200,7 +200,7 @@
     "id": "montadora_vai_fechar",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.regiao": "sudeste", "lugar.interior": true, "marcas": ["pais.crise"] },
-    "peso": 4,
+    "peso": 3,
     "texto": "A montadora da região anunciou que vai fechar. A cidade inteira vive dela, direta ou indiretamente: o restaurante, a oficina, o aluguel e o time de futebol.",
     "resumo": "viu a fábrica da cidade anunciar o fechamento",
     "escolhas": [

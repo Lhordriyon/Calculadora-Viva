@@ -31,7 +31,7 @@
   {
     "id": "a_impressora_ligada",
     "idade": [18, 99],
-    "peso": 5,
+    "peso": 4,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "pais.pol_moeda": { "min": 2 } },

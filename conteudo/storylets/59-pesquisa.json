@@ -29,7 +29,7 @@
     "id": "greve_da_federal",
     "idade": [18, 24],
     "condicoes": { "marcas": ["cursando"], "pais.pol_pesquisa": { "max": 0 } },
-    "peso": 28,
+    "peso": 24,
     "texto": "Sem verba, a federal entrou em greve: o laboratório fechou, a bolsa acabou e o restaurante universitário serve arroz com esperança. Ninguém sabe quando a aula volta.",
     "resumo": "viu a faculdade parar por falta de verba",
     "escolhas": [

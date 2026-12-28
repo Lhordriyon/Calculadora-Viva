@@ -44,7 +44,7 @@
     "id": "giz_do_proprio_bolso",
     "idade": [22, 64],
     "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 11,
+    "peso": 22,
     "texto": "Corte de verba na educação: a escola pediu para os professores \"economizarem material\". Você já compra o giz, o papel e o lanche de um aluno.",
     "resumo": "deu aula na escola com corte de verba",
     "escolhas": [
@@ -228,7 +228,7 @@
     "id": "clientes_em_panico",
     "idade": [22, 64],
     "condicoes": { "setor": "financas", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 6,
+    "peso": 12,
     "texto": "Na crise, os clientes do banco entraram em pânico: todo mundo quer sacar tudo, agora, e quem atende é você.",
     "resumo": "atendeu clientes em pânico na crise",
     "escolhas": [
@@ -366,7 +366,7 @@
     "id": "quebra_de_safra",
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 6,
+    "peso": 5,
     "texto": "A seca na hora errada quebrou a safra pela metade. Na fazenda, o patrão fala em \"ano perdido\" e olha para a lista de funcionários.",
     "resumo": "viu a safra quebrar",
     "escolhas": [

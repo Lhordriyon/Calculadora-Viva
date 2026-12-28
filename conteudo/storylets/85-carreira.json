@@ -1224,7 +1224,7 @@
       "renda": { "min": 12000 },
       "semMarcas": ["empreendedor", "aposentado"]
     },
-    "peso": 3,
+    "peso": 4,
     "texto": "A obra parou: a construtora atrasou o pagamento de todo mundo e o mestre de obras sumiu com a betoneira.",
     "resumo": "viu a obra parar na recessão",
     "escolhas": [
@@ -1322,7 +1322,7 @@
       "renda": { "min": 40000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 14,
+    "peso": 28,
     "repetivel": true,
     "intervalo": 5,
     "texto": "Ano bom no mercado: o bônus caiu na conta e o colega da mesa ao lado já trocou de carro, de relógio e de opinião política.",

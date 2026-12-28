@@ -241,7 +241,7 @@
     "id": "uma_vida_menor",
     "idade": [35, 75],
     "condicoes": { "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 24000 }, "eu.cargo": false },
-    "peso": 3,
+    "peso": 4,
     "texto": "Você passou [duas horas|uma hora e quarenta] parad{o|a} no trânsito de {cidade}, atrás de um caminhão com a frase \"devagar também é pressa\". Um conhecido se mudou para o interior e manda foto da varanda. Todo dia. Da mesma varanda.",
     "resumo": "pensou em trocar {cidade} pelo interior",
     "escolhas": [
@@ -267,7 +267,7 @@
     "id": "a_casa_que_ficou",
     "idade": [19, 90],
     "condicoes": { "eu.casa_em": true },
-    "peso": 8,
+    "peso": 10,
     "texto": "A sua casa em {eu.casa_em} está fechada, e a vizinha ligou: [tem uma telha solta e um gato que se acha dono|o mato passou do muro|alguém pintou o portão, e ficou melhor]. \"Casa vazia envelhece\", ela disse.",
     "resumo": "decidiu o que fazer com a casa que ficou para trás",
     "escolhas": [

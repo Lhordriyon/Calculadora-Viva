@@ -181,7 +181,7 @@
     "id": "conglomerado_com_desconto",
     "idade": [25, 95],
     "condicoes": { "marcas": ["empresa.na_bolsa"], "empresa.subsidiarias_do_grupo": { "min": 5 } },
-    "peso": 60,
+    "peso": 90,
     "texto": "Um analista de banco de [vinte e quatro|vinte e seis] anos publicou que {empresa:o|a} {empresa} vale menos que a soma das partes: \"um conglomerado sem foco\". A ação caiu; o seu almoço de domingo também.",
     "resumo": "viu um analista chamar o próprio grupo de conglomerado sem foco",
     "escolhas": [
@@ -281,7 +281,7 @@
     "id": "fusao_de_iguais",
     "idade": [25, 90],
     "condicoes": { "empresa.valor": { "min": 50000000 }, "empresa.tracao": { "min": 4 } },
-    "peso": 48,
+    "peso": 58,
     "repetivel": true,
     "intervalo": 15,
     "texto": "A maior rival d{empresa:o|a} {empresa} propôs uma fusão de iguais: [as duas marcas juntas|um nome novo que ninguém vai lembrar|a sede na cidade dela e a presidência com você]. Juntas, seriam o dobro; separadas, seguem brigando por cliente.",

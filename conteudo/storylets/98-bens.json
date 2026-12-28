@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "shopping_lotado", "peso": 8,
+    "id": "shopping_lotado", "peso": 10,
     "idade": [25, 99],
     "condicoes": { "marcas": ["shopping"] },
     "texto": "Natal no seu shopping: estacionamento lotado, fila no cinema e um lojista histórico pedindo desconto no aluguel para não fechar.",
@@ -239,7 +239,7 @@
     ]
   },
   {
-    "id": "safra_ou_geada", "peso": 6,
+    "id": "safra_ou_geada", "peso": 5,
     "idade": [20, 99],
     "condicoes": { "marcas": ["fazenda"] },
     "repetivel": true,
@@ -269,7 +269,7 @@
   },
   {
     "id": "ilha_particular",
-    "peso": 54, "idade": [25, 99],
+    "peso": 65, "idade": [25, 99],
     "condicoes": { "marcas": ["ilha"] },
     "texto": "Na sua ilha, o único barulho é o mar. Um velejador perdido pede para atracar no seu píer durante a tempestade.",
     "resumo": "recebeu um visitante inesperado na ilha particular",
@@ -412,7 +412,7 @@
     "id": "festa_no_iate",
     "escala": { "referencia": 10000000, "teto": 30000000 },
     "valores": { "preco": 60000 },
-    "peso": 22, "idade": [20, 99],
+    "peso": 44, "idade": [20, 99],
     "condicoes": { "marcas": ["iate"] },
     "repetivel": true,
     "intervalo": 3,
@@ -439,7 +439,7 @@
   },
   {
     "id": "jatinho_para_onde",
-    "peso": 18, "idade": [20, 99],
+    "peso": 72, "idade": [20, 99],
     "condicoes": { "marcas": ["jatinho"] },
     "repetivel": true,
     "intervalo": 3,
@@ -490,7 +490,7 @@
     ]
   },
   {
-    "id": "leilao_da_obra", "peso": 6,
+    "id": "leilao_da_obra", "peso": 7,
     "idade": [25, 99],
     "condicoes": { "marcas": ["obra_de_arte"] },
     "texto": "Uma casa de leilões estrangeira avalia a sua obra de arte pelo triplo do que você pagou. Um museu público quer a mesma obra emprestada por dois anos.",
@@ -548,7 +548,7 @@
     "id": "dono_do_clube",
     "escala": { "referencia": 1000000000, "teto": 1500000000 },
     "valores": { "preco": 20000000 },
-    "peso": 90, "idade": [25, 99],
+    "peso": 77, "idade": [25, 99],
     "condicoes": { "marcas": ["clube_de_futebol"] },
     "repetivel": true,
     "intervalo": 2,

@@ -148,7 +148,7 @@
     "id": "obra_do_predio",
     "idade": [25, 90],
     "condicoes": { "marcas": ["sindico"] },
-    "peso": 8,
+    "peso": 10,
     "texto": "Como síndic{o|a}, você precisa decidir a obra da [fachada|garagem|caixa d'água|piscina que ninguém usa]. O orçamento mais barato é de um primo do porteiro; o mais caro tem logotipo e capacete branco.",
     "resumo": "teve que decidir a obra do prédio como síndic{o|a}",
     "escolhas": [

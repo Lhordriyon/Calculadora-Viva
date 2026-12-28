@@ -16,7 +16,7 @@ function passar(e: EstadoVida, anos: number, tecnologia: number): number[] {
     e.idade++;
     e.entidades['pais']!.n['tecnologia'] = tecnologia;
     const antes = eraDe(e, c).id;
-    anoDoSaber(e, c);
+    anoDoSaber(e, c, []);
     if (eraDe(e, c).id !== antes) mudou.push(e.ano);
   }
   return mudou;
@@ -51,7 +51,7 @@ describe('as épocas (I-292, Chronos)', () => {
     const e = nascer(c, { semente: 7, ano: 2026 });
     e.ano = 2100;
     const antes = e.agenda.length;
-    anoDoSaber(e, c);
+    anoDoSaber(e, c, []);
     expect(eraDe(e, c).id).toBe('luz');
     expect(e.historico.at(-1)!.calada).toBe(true);
     expect(e.agenda.length).toBe(antes);

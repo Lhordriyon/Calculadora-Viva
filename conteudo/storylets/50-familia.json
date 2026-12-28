@@ -423,7 +423,7 @@
   {
     "id": "reconciliacao",
     "onde": "qualquer",
-    "peso": 4,
+    "peso": 5,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [25, 75],

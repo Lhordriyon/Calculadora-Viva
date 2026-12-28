@@ -84,7 +84,7 @@
     ]
   },
   {
-    "id": "casamento_real", "peso": 4,
+    "id": "casamento_real", "peso": 8,
     "idade": [22, 40],
     "condicoes": { "algumaMarca": ["principe", "monarca"], "semMarcas": ["casado"] },
     "texto": "Chegou o assunto que o Palácio adia há anos: casamento. Há um nobre estrangeiro de boa família e um acordo comercial esperando a assinatura. E há o seu coração, que não foi consultado.",
@@ -311,7 +311,7 @@
     ]
   },
   {
-    "id": "conta_na_suica", "peso": 12,
+    "id": "conta_na_suica", "peso": 24,
     "idade": [18, 35],
     "condicoes": { "marcas": ["herdeiro_regime"] },
     "texto": "O tesoureiro do Regime pede uma reunião a portas fechadas e mostra um extrato: uma conta em Genebra, no seu nome, \"para emergências\".",
@@ -472,7 +472,7 @@
     ]
   },
   {
-    "id": "eleicao_de_fachada", "peso": 6,
+    "id": "eleicao_de_fachada", "peso": 5,
     "idade": [18, 99],
     "condicoes": { "cargo": "ditador" },
     "repetivel": true,
@@ -545,7 +545,7 @@
   },
   {
     "id": "teste_por_indicacao",
-    "peso": 5,
+    "peso": 4,
     "idade": [16, 24],
     "condicoes": { "marcas": ["filho_de_famoso"], "carreira": "" },
     "texto": "Uma diretora de elenco liga: tem um papel na próxima novela, e o seu sobrenome ajuda muito. Os colegas de teatro que fazem teste há anos ficaram sabendo.",
@@ -759,7 +759,7 @@
     ]
   },
   {
-    "id": "assumir_a_fazenda", "peso": 4,
+    "id": "assumir_a_fazenda", "peso": 8,
     "ator": ["mae", "pai"],
     "idade": [20, 40],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"], "empresa.valor": false },
@@ -953,7 +953,7 @@
   },
   {
     "id": "anos_depois_do_poder",
-    "peso": 8, "idade": [25, 99],
+    "peso": 10, "idade": [25, 99],
     "condicoes": { "algumaMarca": ["abdicou", "redemocratizou", "exilado", "ex_ditador"] },
     "texto": "Anos depois, um documentário sobre a sua família estreia num canal de streaming. Pedem uma entrevista: você conta a sua versão ou deixa os outros contarem?",
     "resumo": "contou a própria versão da história da família",
@@ -1031,7 +1031,7 @@
   {
     "id": "acusado_de_nepotismo",
     "idade": [18, 60],
-    "peso": 29,
+    "peso": 58,
     "condicoes": { "marcas": ["nepotismo"], "fama": { "min": 15 } },
     "texto": "Uma reportagem lista todos os papéis, vagas e contratos que você conseguiu por causa do sobrenome. A hashtag está em primeiro lugar.",
     "resumo": "foi acusad{o|a} de nepotismo",

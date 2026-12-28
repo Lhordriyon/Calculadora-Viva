@@ -264,7 +264,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   // A pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros (pesquisa.ts).
   pesquisa: (x) => {
     regraDaPesquisa(x.e, x.c);
-    anoDoSaber(x.e, x.c);
+    anoDoSaber(x.e, x.c, x.reg);
   },
   mercado: (x) => {
     x.mercado = mercadoDoAno(x.e, x.c, x.fase!.id, x.reg, x.fase!.cambio);

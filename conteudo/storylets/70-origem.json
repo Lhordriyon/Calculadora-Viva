@@ -468,7 +468,7 @@
     ]
   },
   {
-    "id": "sair_de_casa_cedo",
+    "id": "sair_de_casa_cedo", "peso": 2,
     "idade": [16, 19],
     "condicoes": { "familia": "conflituosa", "semMarcas": ["independente"] },
     "texto": "Em casa, cada jantar vira briga. Um amigo oferece o quarto dos fundos por um preço camarada.",
@@ -924,7 +924,7 @@
     ]
   },
   {
-    "id": "recaida_cigarro",
+    "id": "recaida_cigarro", "peso": 2,
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },

@@ -1,6 +1,6 @@
 [
   {
-    "id": "carona_de_madrugada",
+    "id": "carona_de_madrugada", "peso": 2,
     "tipo": "npc",
     "ator": ["mae", "pai", "amigo", "filho"],
     "idade": [20, 75],
@@ -281,7 +281,7 @@
     "ator": ["amigo"],
     "idade": [22, 75],
     "condicoes": { "ator.vinculo": { "min": 35 } },
-    "peso": 1.5,
+    "peso": 2,
     "texto": "{ator} sumiu por quase um ano: não respondia, não aparecia, não postava. Hoje mandou uma mensagem curta: \"tô melhor. dá pra gente conversar?\"",
     "resumo": "recebeu {ator} de volta depois de um ano sumido",
     "escolhas": [

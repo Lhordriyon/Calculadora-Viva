@@ -114,7 +114,7 @@
   {
     "id": "ano_no_prejuizo",
     "idade": [18, 95],
-    "peso": 4,
+    "peso": 8,
     "repetivel": true,
     "intervalo": 3,
     "condicoes": { "empresa.lucro": { "max": -3000 } },
@@ -307,7 +307,7 @@
   {
     "id": "imposto_do_ano",
     "idade": [20, 95],
-    "peso": 8,
+    "peso": 16,
     "repetivel": true,
     "intervalo": 10,
     "condicoes": { "empresa.impostos": { "min": 500000 } },
@@ -366,7 +366,7 @@
   {
     "id": "receita_recorde",
     "idade": [20, 95],
-    "peso": 24,
+    "peso": 29,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "empresa.receita": { "min": 20000000 }, "empresa.lucro": { "min": 1 } },

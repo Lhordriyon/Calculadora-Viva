@@ -452,7 +452,7 @@
     "condicoes": { "pais.governo": "bloco_liberal", "marcaHa": [{ "marca": "voto_bloco_liberal", "min": 2, "max": 4 }] },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 6,
+    "peso": 7,
     "texto": "O bloco liberal, em que você votou, cortou impostos e programas sociais. A economia cresceu {pais.crescimento}% no ano; a fila do posto e o pedinte no sinal também.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -569,7 +569,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 6,
+    "peso": 12,
     "texto": "O bloco do trabalho, em que você votou, abriu canteiro de obra em todo canto. O desemprego está em {pais.desemprego}%, a sua rua está em buracos e a placa promete para março.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -674,7 +674,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 10,
+    "peso": 9,
     "texto": "A aliança da ordem, em que você votou, encheu as ruas de viatura: a violência está em {pais.violencia} homicídios por 100 mil. A escola do bairro, em compensação, ficou sem professor de matemática.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -710,7 +710,7 @@
     "condicoes": { "pais.governo": "centrao", "marcaHa": [{ "marca": "voto_centrao", "min": 2, "max": 4 }] },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 6,
+    "peso": 5,
     "texto": "O centrão, em que você votou, fez o que sempre faz: um pouco de tudo para todo mundo e uma ponte na cidade do relator do orçamento. A dívida do governo chegou a {pais.divida}% do PIB.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -876,7 +876,7 @@
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.juros": { "min": 13 }, "divida": { "min": 3000 } },
     "repetivel": true,
     "intervalo": 6,
-    "peso": 4,
+    "peso": 8,
     "texto": "A Selic foi a {pais.juros}% e a fatura do cartão virou um bicho com vida própria: a dívida já está em {divida} e cresce sozinha.",
     "resumo": "viu a dívida crescer com os juros altos",
     "escolhas": [
@@ -1589,7 +1589,7 @@
     "condicoes": { "pais.governo": "voce", "pais.violencia": { "min": 21 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 5,
+    "peso": 6,
     "texto": "Uma chacina virou manchete no mundo inteiro: o país tem {pais.violencia} homicídios por 100 mil, e todo mundo quer saber o que você vai fazer.",
     "resumo": "teve que responder à violência que virou manchete",
     "escolhas": [
@@ -1658,7 +1658,7 @@
     "condicoes": { "pais.governo": "voce", "pais.crescimento": { "min": 3 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 4,
+    "peso": 16,
     "texto": "O PIB cresceu {pais.crescimento}% e a sua foto está em todo outdoor. Os aliados já sabem onde gastar a bonança.",
     "resumo": "decidiu o que fazer com a bonança no governo",
     "escolhas": [

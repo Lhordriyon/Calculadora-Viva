@@ -2,7 +2,7 @@
   {
     "id": "cobranca_no_telefone",
     "idade": [18, 90],
-    "peso": 4,
+    "peso": 3,
     "repetivel": true,
     "intervalo": 3,
     "condicoes": { "marcas": ["nome_sujo"] },
@@ -30,7 +30,7 @@
   {
     "id": "aluguel_com_nome_sujo",
     "idade": [20, 75],
-    "peso": 7,
+    "peso": 6,
     "condicoes": { "marcas": ["nome_sujo"], "semMarcas": ["casa_propria"] },
     "texto": "A imobiliária consultou o seu CPF. O apartamento que você queria \"acabou de ser alugado\", cinco minutos depois da consulta.",
     "resumo": "perdeu um aluguel por causa do nome sujo",

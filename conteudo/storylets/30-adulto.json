@@ -812,7 +812,7 @@
     "id": "fim_carreira",
     "idade": [32, 37],
     "condicoes": { "marcas": ["profissional"] },
-    "peso": 90,
+    "peso": 77,
     "texto": "Seu joelho começou a reclamar mais que a torcida adversária. Talvez seja hora de pendurar as chuteiras.",
     "resumo": "chegou ao fim da carreira no futebol",
     "escolhas": [
@@ -1023,7 +1023,7 @@
   {
     "id": "renegociar_divida",
     "idade": [20, 90],
-    "peso": 5,
+    "peso": 4,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "divida": { "min": 30000 } },
