@@ -1,5 +1,6 @@
 import { useRef } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
+import { paisDeLa } from '../motor/la-fora.ts';
 import { defFase, faseDe } from '../motor/pais.ts';
 import { patrimonioTotal } from '../motor/campos.ts';
 import { carreiraDe, noGenero, nomeDoCargo } from '../motor/carreira.ts';
@@ -49,7 +50,9 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
   const patrimonio = patrimonioTotal(vida);
   const divida = n['divida'] ?? 0;
   const renda = n['renda'] ?? 0;
-  const fase = faseDe(vida);
+  // Morando fora, o selo é do país onde se vive (la-fora.ts); a folha abre nele.
+  const la = paisDeLa(vida, conteudo);
+  const fase = la?.fase ?? faseDe(vida);
   const nomeFase = fase === 'normal' ? '' : defFase(conteudo, fase).nome;
   const carreira = carreiraDe(vida, conteudo);
   const cargo = cargoDe(vida, conteudo);
@@ -75,7 +78,7 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
           : '';
   const icoFase = fase === 'expansao' ? 'sobe' : fase === 'normal' ? 'estavel' : 'desce';
   const nomeDaFase = nomeFase ? capitalizar(nomeFase) : 'Economia normal';
-  const pais = vida.entidades['pais']?.nome ?? 'país';
+  const pais = la?.d.nome ?? vida.entidades['pais']?.nome ?? 'país';
   return (
     <header class={`cabecalho${compacto ? ' compacto' : ''}`}>
       <div class="topo">

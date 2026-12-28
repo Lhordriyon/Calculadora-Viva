@@ -16,6 +16,7 @@
 import { credorDe, devedorDe, investidoDe, numeroDaPessoa, promissoriasDe, quemE } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { idLivre } from './contratos.ts';
+import { faltaNaMao } from './bolso.ts';
 import { movimentar } from './economia.ts';
 import { acontecer } from './familia.ts';
 import { definirTexto, somar } from './livro.ts';
@@ -108,8 +109,7 @@ export function motivoParaNaoOperarPromissoria(e: EstadoVida, op: OperacaoPromis
   const ct = e.entidades[op.id];
   if (!ct || ct.tipo !== 'promissoria') return 'esse empréstimo não existe';
   if (devedorDe(e, ct) !== 'eu') return 'quem deve é a outra pessoa';
-  if (Math.max(0, e.entidades['eu']!.n['dinheiro'] ?? 0) + 0.5 < (ct.n['saldo'] ?? 0)) return 'não há tanto dinheiro na conta';
-  return null;
+  return faltaNaMao(e, ct.n['saldo'] ?? 0);
 }
 
 /** Paga tudo, fecha e devolve a confiança de quem emprestou, como a última parcela. */

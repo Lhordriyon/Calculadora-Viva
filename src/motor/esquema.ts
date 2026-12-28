@@ -602,6 +602,7 @@ export const GATILHOS = [
   'casou',
   'teve_filho',
   'mudou_de_cidade',
+  'voltou_para_o_brasil',
   'separou',
   // o colega que virou amigo quando o emprego acabou
   'virou_amigo',
@@ -1158,6 +1159,8 @@ export const ArquivoFrentes = z.strictObject({
       nome: frase,
       /** Onde se mora lá: a capital, ou a cidade em que os brasileiros se juntam. */
       cidade: frase,
+      /** As outras cidades de lá, e quantas vezes o custo de vida de `cidade` elas custam (leitura do jogo, não dado). */
+      cidades: z.array(z.strictObject({ nome: frase, custo: z.number().min(0.5).max(1.5).optional() })).min(1).optional(),
       /** Tem uma comunidade brasileira grande. */
       brasileiros: z.literal(true).optional(),
       /** O artigo do nome em português; vazio quando não leva ("em Portugal"). */

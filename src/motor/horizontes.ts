@@ -3,6 +3,7 @@
 import { anoDasConexoes, aplicarV, motivoV, type OrdemV } from './conexoes.ts';
 import { ofertaNacional, fecharUniao, type Uniao } from './uniao.ts';
 import { cotar, liquidar, METAS, disponivelParaCapital, caminhoDoDono, metaDoGrupo, type Meta, type Pagadora } from './controle.ts';
+import { faltaNaMao } from './bolso.ts';
 import { empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { lugarLivre } from './empresa.ts';
@@ -96,7 +97,7 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       if (!op.nivel) return null;
       if (!unidade(e, op.ramo)) return 'abra o serviço';
       const total = anuidade(e) - preco(op.ramo, plano(e, op.ramo)) + preco(op.ramo, op.nivel);
-      return (eu(e).n['dinheiro'] ?? 0) < total ? 'saldo pessoal insuficiente para as anuidades' : null;
+      return faltaNaMao(e, total);
     }
     case 'passeio':
       if (!plano(e, 'vida') || eu(e).n['ano_guia'] !== e.ano) return 'aguarde o primeiro ano de serviço';

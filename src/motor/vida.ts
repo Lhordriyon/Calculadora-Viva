@@ -6,6 +6,7 @@
  */
 import { anoDaTerra, corpoNaEpidemia } from './gaia.ts';
 import { moraFora } from './fora.ts';
+import { anoDeLa } from './la-fora.ts';
 import { regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
 import { abrirContas, anoDaMoeda } from './moeda.ts';
@@ -286,6 +287,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   guerra: (x) => regraDaGuerra(x.e, x.c),
   pais: (x) => {
     x.fase = anoDoPais(x.e, x.c, x.reg, x.exterior);
+    anoDeLa(x.e, x.c, x.reg);
     x.idRegras = x.e.proximoId++;
   },
   // O dinheiro do ano (moeda.ts): a inflação que vai para quem emitiu, o caixa do governo, o câmbio, o crédito e a emissão.

@@ -4,6 +4,7 @@
  * ("fumante", "mae.doente"). Compiladas uma vez por objeto.
  */
 import { anosDaMarca, defCampo, entidadeDe, entradaQueDecidiu, entradaQueDefiniu, ler, patrimonioTotal, separar } from './campos.ts';
+import { naMao } from './bolso.ts';
 import type { Condicoes, ValorCondicao } from './esquema.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Qualidade } from './tipos.ts';
@@ -47,6 +48,8 @@ function caminhoDaChave(chave: string): string {
 }
 
 function testarCaminho(caminho: string, pedido: ValorCondicao): Teste {
+  // O dinheiro que uma escolha pede é o que se tem à mão (bolso.ts): o aplicado se vende na hora de pagar.
+  if (caminho === 'dinheiro') return (e) => compara(naMao(e), pedido);
   const { ent, campo } = separar(caminho);
   return (e, ator) => compara(ler(e, entidadeDe(ent, ator), campo), pedido);
 }
@@ -112,7 +115,7 @@ export function atendeDireto(cond: Condicoes | undefined, e: EstadoVida, ator?: 
   for (const [chave, pedido] of Object.entries(cond)) {
     if (pedido === undefined || (ESPECIAIS.has(chave) && chave !== 'inflacao')) continue;
     const { ent, campo } = separar(caminhoDaChave(chave));
-    if (!compara(ler(e, entidadeDe(ent, ator), campo), pedido as ValorCondicao)) return false;
+    if (!compara(chave === 'dinheiro' ? naMao(e) : ler(e, entidadeDe(ent, ator), campo), pedido as ValorCondicao)) return false;
   }
   return true;
 }
@@ -184,8 +187,8 @@ export function idadeDaCausaMaisRecente(cond: Condicoes | undefined, e: EstadoVi
 export function motivoBloqueio(cond: Condicoes | undefined, e: EstadoVida): string | undefined {
   if (!cond) return undefined;
   const eu = e.entidades['eu']!;
-  if (cond.dinheiro?.min !== undefined && (eu.n['dinheiro'] ?? 0) < cond.dinheiro.min) {
-    return `precisa de ${formatarDinheiro(cond.dinheiro.min)}`;
+  if (cond.dinheiro?.min !== undefined && naMao(e) < cond.dinheiro.min) {
+    return `precisa de ${formatarDinheiro(cond.dinheiro.min)}, e você tem ${formatarDinheiro(naMao(e))}`;
   }
   if (cond.patrimonio?.min !== undefined) {
     if (patrimonioTotal(e) < cond.patrimonio.min) return `precisa de ${formatarDinheiro(cond.patrimonio.min)} de patrimônio`;

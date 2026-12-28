@@ -603,6 +603,9 @@ const FASE = ['pais.expansao', 'pais.recessao', 'pais.crise'];
 /** As estatísticas do país que anoDoPais faz andar. */
 const ESTATISTICAS = ['pais.aprovacao', 'pais.crescimento', 'pais.defesa', 'pais.desemprego', 'pais.divida', 'pais.educacao', 'pais.impulso', 'pais.inflacao', 'pais.juros', 'pais.pobreza', 'pais.saude', 'pais.tecnologia', 'pais.violencia'];
 
+/** O que o ano do país de fora consulta (la-fora.ts): a cidade, o bloco, o regime que mudou e a família, que dá a semente dele. */
+const PAIS_DE_LA = ['eu.nome', 'lugar.nome', 'lugar.desemprego', 'fora.crescimento', 'pais.ft_*'] as const;
+
 /**
  * As etapas do ano, na ordem em que vida.ts › avancarAno roda. test/ano.test.ts joga vidas com um gravador e falha se
  * uma etapa lê ou escreve o que não declarou; o túnel mede o custo de cada uma.
@@ -626,8 +629,9 @@ export const ETAPAS_DO_ANO = [
     id: 'pais',
     nome: 'o país: as estatísticas, a eleição, quem governa, a fase do ciclo e o calote',
     // O calote (tesouro.ts › darCalote): quem tem título e renda fixa perde, e a dívida encolhe. A guerra (fora.guerra) custa no ano.
-    le: [...LADO_DE_LA, 'ano.exterior', 'pais.moeda', 'pais.fr_*', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.sem_voto', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
-    escreve: [...LADO_DE_LA, 'ano.fase', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'pais.governo', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'eu.popularidade', 'tit.valor', 'eu.renda_fixa', 'eu.sem_voto', 'agenda'],
+    // Quem mora fora sente o ano do país de lá (la-fora.ts): o desemprego da cidade, o governo novo e a crise de lá.
+    le: [...PAIS_DE_LA, 'lugar.exterior', 'eu.mora_fora', ...LADO_DE_LA, 'ano.exterior', 'pais.moeda', 'pais.fr_*', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.sem_voto', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
+    escreve: ['lugar.desemprego', ...LADO_DE_LA, 'ano.fase', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'pais.governo', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'eu.popularidade', 'tit.valor', 'eu.renda_fixa', 'eu.sem_voto', 'agenda'],
   },
   {
     id: 'moeda',
@@ -734,7 +738,7 @@ export const ETAPAS_DO_ANO = [
     // A morte de quem reinava (o pai ou a mãe de quem é príncipe ou herdeiro do Regime) agenda a sucessão (sucessao.ts).
     // O colega e o chefe vêm com o trabalho de quem joga (a ocupação, a renda, o negócio, o cargo), e quem chega ganha um
     // nome que ninguém da vida tem.
-    le: ['lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
+    le: ['eu.mora_fora', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
       'ano.fase',
       'pessoa.*',
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)
@@ -789,7 +793,7 @@ export const ETAPAS_DO_ANO = [
     // Quem tem cargo (mandato, coroa, Regime) vive do cargo: nem o setor nem a demissão o alcançam.
     // Quem tem fortuna perde o emprego sem perder o sustento: a história é outra (o patrimônio).
     // O chefe magoado demite mais fácil.
-    le: [...TERRA_AQUI, 'eu.custo', 'eu.nome_no_oficio', 'eu.carreira', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
+    le: [...PAIS_DE_LA, ...TERRA_AQUI, 'eu.custo', 'eu.nome_no_oficio', 'eu.carreira', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
       // O salário anda com o que cada pessoa do país produz (a tendência sem a gente a mais: pais.ts › tendenciaDe).
       'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza'],
     escreve: ['eu.custo', 'eu.renda', 'agenda'],

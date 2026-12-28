@@ -10,6 +10,7 @@ import { anoDaCiencia, construirLaboratorio, defArea, motivoDoLaboratorio, minus
 import { caixaParaJuntar, juntarCaixa } from './capital.ts';
 import type { Conteudo } from './conteudo.ts';
 import { conferirDona } from './dona.ts';
+import { faltaNaMao } from './bolso.ts';
 import { movimentar } from './economia.ts';
 import { AREAS_DA_CIENCIA, AREAS_DA_OBRA } from './constantes.ts';
 import { anoDaGeracao, motivoGeracao, operarGeracao } from './geracao.ts';
@@ -138,7 +139,7 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
       const [campo, espera, custo] = op.acao === 'reformar' ? (['fr_reforma', ESPERA.reforma, custoDaReforma(b)] as const) : (['fr_aberto', ESPERA.aberto, custoDeAbrir(b)] as const);
       const falta = (b.n[campo] ?? -99) + espera - e.ano;
       if (falta > 0) return `de novo só daqui a ${falta === 1 ? 'um ano' : `${falta} anos`}`;
-      return (e.entidades['eu']!.n['dinheiro'] ?? 0) >= custo ? null : `você precisa de ${reais(custo)} na conta`;
+      return faltaNaMao(e, custo);
     }
     case 'emprestar':
       return (AREAS_DA_OBRA as readonly string[]).includes(op.area) ? motivoParaNaoOperarTesouro(e, { tipo: 'comprarTitulo', valor: op.valor, prazo: op.prazo }) : 'escolha o destino';

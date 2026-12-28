@@ -14,7 +14,7 @@ import { atualizarDona } from './dona.ts';
 import type { Carencia, DefNacao, Ideologia, RegimeDeNacao } from './esquema.ts';
 import { avancoDa, contar, decisao, escala, faltaCaixa, livreDe, num, operadora, paisDe, pagar, porNum, porTxt, receber, txt, cabeConstruir } from './frentes.ts';
 import { somar } from './livro.ts';
-import { aleatorio, comRamo, raiz } from './rng.ts';
+import { aleatorio, comRamo, criarRng, misturar, raiz } from './rng.ts';
 import { formatarDinheiro as reais, plural } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -94,6 +94,43 @@ export function regimeDe(e: EstadoVida, d: DefNacao): RegimeDeNacao {
   const novo = txt(e, `reg_${d.id}`);
   return novo in REGIME ? (novo as RegimeDeNacao) : d.regime;
 }
+/** A família de quem joga, igual em todas as gerações: o mundo lá fora não muda de história quando a vida passa ao herdeiro. */
+function raizDaFamilia(e: EstadoVida): number {
+  const nome = e.dinastia?.antepassados[0]?.nome ?? `${e.entidades['eu']!.nome} ${e.sobrenome}`;
+  let h = e.dinastia?.antepassados[0]?.anoNascimento ?? e.anoNascimento;
+  for (let i = 0; i < nome.length; i++) h = Math.imul(h ^ nome.charCodeAt(i), 0x01000193);
+  return h >>> 0;
+}
+/** Um número de 0 a 1 do país num ano, para um assunto: sempre o mesmo, sem gastar o sorteio da vida. */
+export function sorteDaNacao(e: EstadoVida, d: DefNacao, ano: number, assunto: number): number {
+  const iso = d.iso.charCodeAt(0) * 65536 + d.iso.charCodeAt(1) * 256 + d.iso.charCodeAt(2);
+  return aleatorio(criarRng(misturar(raizDaFamilia(e), iso, ano, assunto)));
+}
+/** De quantos em quantos anos se vota; onde não há eleição de verdade, quem manda continua. */
+const MANDATO: Partial<Record<RegimeDeNacao, number>> = { democracia: 4, federacao: 4, parlamento: 5 };
+/** O mandato do ano e quando se vota de novo. O governo de 2026 é o de verdade, na leitura de docs/paises.md. */
+export function mandatoDe(e: EstadoVida, d: DefNacao, ano = e.ano): { numero: number; proxima: number | null } {
+  const anos = MANDATO[regimeDe(e, d)];
+  if (!anos) return { numero: 0, proxima: null };
+  const numero = Math.floor((ano - 2026) / anos);
+  return { numero, proxima: 2026 + (numero + 1) * anos };
+}
+/** De cada dez eleições, em seis quem está no poder fica. */
+const REELEICAO = 0.6;
+/** A linha de quem governa e o ano em que ela chegou: a de 2026 e, a cada eleição que troca o poder, outra (a de sempre do país, em metade das trocas). */
+export function governoDe(e: EstadoVida, d: DefNacao, ano = e.ano): { linha: Ideologia; desde: number } {
+  const anos = MANDATO[regimeDe(e, d)];
+  const { numero } = mandatoDe(e, d, ano);
+  // Volta às eleições anteriores até achar a que trocou o poder.
+  for (let n = numero; anos && n !== 0; n -= Math.sign(n)) {
+    if (sorteDaNacao(e, d, n, 3) < REELEICAO) continue;
+    const s = sorteDaNacao(e, d, n, 4);
+    const outras = (Object.keys(IDEOLOGIA) as Ideologia[]).filter((x) => x !== d.ideologia);
+    return { linha: s < 0.5 ? d.ideologia : outras[Math.min(outras.length - 1, Math.floor((s - 0.5) * 2 * outras.length))]!, desde: 2026 + n * anos };
+  }
+  return { linha: d.ideologia, desde: 2026 };
+}
+export const ideologiaDe = (e: EstadoVida, d: DefNacao, ano = e.ano): Ideologia => governoDe(e, d, ano).linha;
 export const pibDaNacao = (e: EstadoVida, d: DefNacao): number => d.populacao * d.renda * 1e9 * escala(e);
 /** O serviço que o passo `n` (1 a 6) leva: dois passos para cada falta. */
 export const servicoDoPasso = (d: DefNacao, n: number): Carencia => d.carencias[Math.min(2, Math.floor((n - 1) / 2))]!;
@@ -144,7 +181,7 @@ const presentes = (e: EstadoVida, c: Conteudo): DefNacao[] => c.frentes.nacoes.f
 
 function fatorDeRenda(e: EstadoVida, d: DefNacao): number {
   const chefe = chefeDa(e, d.regiao);
-  return RENDE * REGIME[regimeDe(e, d)].rende * IDEOLOGIA[d.ideologia].rende * (COMANDO[chefe?.t['traco'] ?? '']?.[0] ?? 1);
+  return RENDE * REGIME[regimeDe(e, d)].rende * IDEOLOGIA[ideologiaDe(e, d)].rende * (COMANDO[chefe?.t['traco'] ?? '']?.[0] ?? 1);
 }
 /** O bloco de que o país é membro, nesta vida (ou nada: a maioria dos países não está em nenhum dos quatro). */
 export const blocoDa = (e: EstadoVida, d: DefNacao): Entidade | undefined => (d.bloco ? e.entidades[d.bloco] : undefined);
@@ -160,7 +197,7 @@ export function riscoDa(e: EstadoVida, d: DefNacao): number {
 }
 const posto = (e: EstadoVida, d: DefNacao, passo: number): number => pibDaNacao(e, d) * PRECO.slice(0, passo).reduce((s, x) => s + x, 0);
 /** O preço de um passo pelo que o país é (o governo, a ideologia, a ciência que barateia o serviço), sem o jeito de chegar nem o caminho. */
-const fatorDoPreco = (e: EstadoVida, d: DefNacao, n: number): number => REGIME[regimeDe(e, d)].custo * IDEOLOGIA[d.ideologia].custo * (1 - 0.3 * avancoDa(e, SERVICO[servicoDoPasso(d, n)].area));
+const fatorDoPreco = (e: EstadoVida, d: DefNacao, n: number): number => REGIME[regimeDe(e, d)].custo * IDEOLOGIA[ideologiaDe(e, d)].custo * (1 - 0.3 * avancoDa(e, SERVICO[servicoDoPasso(d, n)].area));
 /** O que a operação de um país custaria hoje, com contrato padrão. */
 const reposicaoDa = (e: EstadoVida, d: DefNacao): number => PRECO.slice(0, passoEm(e, d.id)).reduce((s, p, i) => s + pibDaNacao(e, d) * p * fatorDoPreco(e, d, i + 1), 0);
 export const rendimentoDa = (e: EstadoVida, d: DefNacao): number => (blocoDa(e, d)?.q['sancao'] ? 0 : posto(e, d, passoEm(e, d.id)) * fatorDeRenda(e, d));

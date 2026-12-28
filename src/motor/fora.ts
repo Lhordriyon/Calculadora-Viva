@@ -8,6 +8,7 @@
  */
 import type { Conteudo } from './conteudo.ts';
 import type { DefNacao } from './esquema.ts';
+import { ideologiaDe } from './nacoes.ts';
 import type { EstadoVida } from './tipos.ts';
 
 /** O PIB por pessoa do Brasil no começo do jogo, em mil reais (a mesma fonte dos países). */
@@ -19,7 +20,18 @@ export const MARCAS_DE_FORA: readonly string[] = ['exterior', 'pais_rico', 'comu
 
 /** Quantas vezes a renda por pessoa de lá é a do Brasil. */
 export const vezesOBrasil = (d: DefNacao): number => d.renda / RENDA_DO_BRASIL;
-export const nacaoDaCidade = (c: Conteudo, cidade: string | undefined): DefNacao | undefined => c.frentes.nacoes.find((d) => d.cidade === cidade);
+const porCidade = new WeakMap<readonly DefNacao[], Map<string, DefNacao>>();
+/** O país de uma cidade de fora: a principal ou qualquer outra de lá. */
+export function nacaoDaCidade(c: Conteudo, cidade: string | undefined): DefNacao | undefined {
+  let mapa = porCidade.get(c.frentes.nacoes);
+  if (!mapa) {
+    mapa = new Map(c.frentes.nacoes.flatMap((d) => cidadesDaNacao(d).map((x) => [x.nome, d] as const)));
+    porCidade.set(c.frentes.nacoes, mapa);
+  }
+  return mapa.get(cidade ?? '');
+}
+/** As cidades de um país de fora, com quantas vezes o custo da principal cada uma custa; a principal primeiro. */
+export const cidadesDaNacao = (d: DefNacao): { nome: string; custo: number }[] => [{ nome: d.cidade, custo: 1 }, ...(d.cidades ?? []).map((x) => ({ nome: x.nome, custo: x.custo ?? 1 }))];
 /** O país em que quem joga mora (nenhum, no Brasil). */
 export const nacaoOndeMora = (e: EstadoVida, c: Conteudo): DefNacao | undefined => (moraFora(e) ? nacaoDaCidade(c, e.entidades['lugar']!.nome) : undefined);
 export const moraFora = (e: EstadoVida): boolean => Boolean(e.entidades['lugar']?.q['exterior']);
@@ -36,7 +48,7 @@ export const primeiroSalarioDaNacao = (d: DefNacao): number => Math.round(24000 
 /** Sem número por país no jogo: o desemprego de quem chega é menor onde sobra vaga (leitura, não dado). */
 export const desempregoDaNacao = (d: DefNacao): number => (vezesOBrasil(d) >= 2 ? 0.05 : vezesOBrasil(d) >= 0.8 ? 0.08 : 0.12);
 
-const falaPortugues = (d: DefNacao): boolean => ['PRT', 'AGO', 'MOZ', 'CPV', 'GNB', 'STP', 'TLS'].includes(d.iso);
+export const falaPortugues = (d: DefNacao): boolean => ['PRT', 'AGO', 'MOZ', 'CPV', 'GNB', 'STP', 'TLS'].includes(d.iso);
 
 export function marcasDaNacao(d: DefNacao): string[] {
   return ['exterior', ...(falaPortugues(d) ? ['fala_portugues'] : []), ...(vezesOBrasil(d) >= 2 ? ['pais_rico'] : []), ...(d.brasileiros ? ['comunidade'] : [])];
@@ -56,13 +68,14 @@ export function vistoPara(e: EstadoVida, d: DefNacao, patrimonio: number): Visto
   if (d.bloco === 'pacto') return { chance: 1, porque: 'o Mercosul dá residência a brasileiro' };
   const relacao = d.bloco ? (e.entidades[d.bloco]?.n['relacao'] ?? 50) : 50;
   const sancao = d.bloco ? Boolean(e.entidades[d.bloco]?.q['sancao']) : false;
+  const governo = ideologiaDe(e, d);
   const pesos: [number, string][] = [
     [vezesOBrasil(d) >= 3 ? -0.12 : vezesOBrasil(d) < 0.8 ? 0.2 : 0, vezesOBrasil(d) >= 3 ? 'todo mundo quer entrar lá' : 'pouca gente disputa a vaga'],
     [eu.q['formado'] ? 0.16 : -0.08, eu.q['formado'] ? 'o seu diploma ajuda' : 'sem diploma, é mais difícil'],
     [eu.q['fala_ingles'] ? 0.1 : 0, 'você fala inglês'],
     [patrimonio >= 5e6 ? 0.4 : patrimonio >= 3e5 ? 0.15 : 0, 'o seu dinheiro abre a porta'],
     [e.idade > 55 ? -0.18 : e.idade <= 35 ? 0.06 : 0, e.idade > 55 ? 'a idade pesa contra' : 'a idade ajuda'],
-    [d.ideologia === 'nacionalista' ? -0.1 : 0, 'o governo de lá fechou a porta'],
+    [governo === 'nacionalista' ? -0.1 : governo === 'social' || governo === 'liberal' ? 0.05 : 0, governo === 'nacionalista' ? 'o governo de lá fechou a porta' : 'o governo de lá abriu a porta'],
     [sancao ? -0.35 : relacao < 30 ? -0.2 : 0, 'o país de lá brigou com o Brasil'],
   ];
   const chance = limitar(0.46 + pesos.reduce((s, [x]) => s + x, 0), 0.06, 0.96);

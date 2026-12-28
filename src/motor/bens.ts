@@ -15,7 +15,8 @@ import type { Conteudo } from './conteudo.ts';
 import { abrirContrato, contratosDe, fecharContrato, fecharSePago, financiamentoDe, mexerNoSaldo, modalidadeDe, origemDe } from './contratos.ts';
 import { atrasar, pagarComOQueHouver, porEmDia } from './dividas.ts';
 import { movimentar } from './economia.ts';
-import { liquidoDe, tirarDeQuemJoga } from './empresa.ts';
+import { faltaNaMao } from './bolso.ts';
+import { tirarDeQuemJoga } from './empresa.ts';
 import type { DefBem } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { FREQUENCIA_DAS_FASES } from './pais.ts';
@@ -104,8 +105,7 @@ export function motivoParaNaoOperarBem(e: EstadoVida, c: Conteudo, op: OperacaoB
     if (financiar && eu.q['nome_sujo']) return 'com o nome sujo, o banco não financia';
     if (financiar && parcelaDe(def) > (eu.n['renda'] ?? 0) * 0.4) return `a parcela (${formatarDinheiro(parcelaDe(def) / 12)} por mês) passa de 40% da sua renda`;
     const custo = custoDaCompra(def, financiar);
-    if (custo > liquidoDe(e) + 0.5) return `precisa de ${formatarDinheiro(custo)}`;
-    return null;
+    return faltaNaMao(e, custo);
   }
   const b = e.entidades[op.id];
   const def = b && b.tipo === 'bem' ? defDoBem(c, b) : undefined;

@@ -13,7 +13,9 @@ import { type Capitulo, capitulosDe, capitulosDoCartao } from './capitulos.ts';
 import { diaDoSonho } from './projetos.ts';
 import { conquistasDaVida } from './influencia.ts';
 import { defCampo, patrimonioTotal } from './campos.ts';
+import { moraFora } from './fora.ts';
 import { herdeiroPossivel, type Parentesco } from './herdeiro.ts';
+import { ondeMoraOHerdeiro } from './mudanca.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { aleatorio, criarRng, misturar, sortear } from './rng.ts';
@@ -381,7 +383,8 @@ export interface ResumoVida {
   geracao: number;
   antepassados: Antepassado[];
   /** Quem pode continuar a história (filho ou filha viva; sem filho, sobrinho ou sobrinha), com a idade de agora. */
-  herdeiro: { nome: string; idade: number; genero: Genero; parentesco: Parentesco } | null;
+  /** `onde`: a cidade de quem herda, dita quando a família já se mudou alguma vez. */
+  herdeiro: { nome: string; idade: number; genero: Genero; parentesco: Parentesco; onde?: string } | null;
   /** Os capítulos que o cartão conta (capitulos.ts): os arcos mais longos, um de cada tipo antes de repetir. */
   capitulos: Capitulo[];
 }
@@ -492,7 +495,10 @@ export function resumirVida(e: EstadoVida, c: Conteudo): ResumoVida {
     antepassados: e.dinastia?.antepassados ?? [],
     herdeiro: (() => {
       const h = herdeiroPossivel(e, c);
-      return h ? { nome: h.nome, idade: e.ano - h.nascimento, genero: h.genero, parentesco: h.parentesco } : null;
+      if (!h) return null;
+      const longe = ondeMoraOHerdeiro(e, c, h.entidade, h.de);
+      const onde = longe ?? (e.entidades['eu']!.q['mudou_de_cidade'] && !(moraFora(e) && e.ano - h.nascimento < 18) ? e.entidades['lugar']?.nome : undefined);
+      return { nome: h.nome, idade: e.ano - h.nascimento, genero: h.genero, parentesco: h.parentesco, ...(onde ? { onde } : {}) };
     })(),
     capitulos: capitulosDoCartao(capitulosDe(e, c)),
   };

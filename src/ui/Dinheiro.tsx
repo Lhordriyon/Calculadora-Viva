@@ -15,13 +15,14 @@ import { custoDaReforma, custoDeAbrir, NOME_DA_AREA } from '../motor/frente-oper
 import { AREAS_DA_OBRA } from '../motor/constantes.ts';
 import type { AreaDaObra } from '../motor/esquema.ts';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
+import { naMao } from '../motor/bolso.ts';
 import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
 import { ATIVOS, PADROES, PERFIS, RETIRADAS, type Ativo, type Padrao, type Perfil } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { comPreposicao, extrato } from '../motor/contas.ts';
 import { contratosDe, emAtraso, limiteDeCredito, modalidadeDe, origemDe } from '../motor/contratos.ts';
-import { naMao, propostaDeAcordo, taxaRealDe } from '../motor/dividas.ts';
+import { propostaDeAcordo, taxaRealDe } from '../motor/dividas.ts';
 import { padraoDe } from '../motor/economia.ts';
 import { dicaDaChance } from '../motor/acoes.ts';
 import { decidir } from '../motor/decisao.ts';
@@ -770,9 +771,7 @@ function deOndeVeioOTitulo(vida: EstadoVida, tit: Entidade): string {
 function Tesouro({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   const [fracao, setFracao] = useState(0.25);
   const [prazo, setPrazo] = useState<Prazo>(10);
-  const eu = vida.entidades['eu']!;
-  const conta = Math.max(0, eu.n['dinheiro'] ?? 0);
-  const valor = Math.floor(conta * fracao);
+  const valor = Math.floor(naMao(vida) * fracao);
   const [area, setArea] = useState<AreaDaObra | ''>('');
   const op: Operacao = area ? { tipo: 'frente', acao: 'emprestar', valor, prazo, area } : { tipo: 'comprarTitulo', valor, prazo };
   const motivo = motivoParaNaoOperar(vida, conteudo, op);

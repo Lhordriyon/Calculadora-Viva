@@ -637,13 +637,15 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   }
   c.mundo.nascimento.forEach((n, i) => verificarModelo(n.texto, `mundo.json › nascimento[${i}]`, new Set(), new Set(todosVivos), marcasDoPapel, erro, undefined));
   c.mundo.epitafios.forEach((t, i) => verificarModelo(t, `mundo.json › epitafios[${i}]`, new Set(), new Set(todosVivos), marcasDoPapel, erro, undefined));
-  // Os textos que a regra passa para a notícia: o como e o fecho (a morte), a parcela e o saldo (o empréstimo entre pessoas).
+  // Os textos que a regra passa para a notícia: o como e o fecho (a morte), a parcela e o saldo (o empréstimo entre pessoas), a cidade (quem se muda).
   const DA_REGRA: Partial<Record<string, readonly string[]>> = {
     parcela_atrasada: ['parcela'],
     devedor_atrasou: ['parcela'],
     calote: ['saldo'],
     divida_foi_junto: ['saldo'],
     morreu_devendo: ['saldo'],
+    mudou_de_cidade: ['para'],
+    voltou_para_o_brasil: ['para'],
   };
   for (const [g, ac] of Object.entries(c.mundo.acontecimentos)) {
     const extras = new Set(['como', 'fecho', ...(DA_REGRA[g] ?? []), ...Object.keys(ac.trechos ?? {})]);

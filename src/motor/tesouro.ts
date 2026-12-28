@@ -13,6 +13,7 @@ import { procuraPorTitulo } from './camadas.ts';
 import { titulosDe, valorDosTitulos } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { idLivre } from './contratos.ts';
+import { faltaNaMao } from './bolso.ts';
 import { anotarCaixa, caixaDe, movimentar, resgatarDe } from './economia.ts';
 import { definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { faseDe, governoAtual, juroReal } from './pais.ts';
@@ -104,7 +105,8 @@ export function motivoParaNaoOperarTesouro(e: EstadoVida, op: OperacaoTesouro): 
   if (e.idade < 18) return 'só a partir dos 18 anos';
   if (!(PRAZOS_DO_TITULO as readonly number[]).includes(op.prazo)) return 'escolha o prazo';
   if (!(op.valor >= COMPRA_MINIMA_DE_TITULO)) return `a compra mínima é de ${formatarDinheiro(COMPRA_MINIMA_DE_TITULO)}`;
-  if (op.valor > Math.max(0, e.entidades['eu']!.n['dinheiro'] ?? 0) + 0.5) return 'não há tanto dinheiro na conta';
+  const falta = faltaNaMao(e, op.valor);
+  if (falta) return falta;
   if (titulosDe(e).length >= MAX_TITULOS) return `já são ${MAX_TITULOS} títulos: venda um ou espere vencer`;
   if (op.valor > espacoNoTesouro(e) + 0.5) return 'o Tesouro não vende tanto para uma pessoa só';
   return null;
@@ -147,6 +149,8 @@ function abrirTitulo(e: EstadoVida, reg: Mudanca[], quanto: number, prazo: Prazo
   const id = idLivre(e, `tit${origem}`);
   const eu = e.entidades['eu']!.n;
   const antes = caixaDe(eu);
+  // O que falta na conta sai dos investimentos, do mais fácil de vender para o menos.
+  if (quanto > Math.max(0, eu['dinheiro'] ?? 0)) eu['dinheiro'] = (eu['dinheiro'] ?? 0) + resgatarDe(eu, quanto - Math.max(0, eu['dinheiro'] ?? 0));
   const valor = Math.min(quanto, Math.max(0, eu['dinheiro'] ?? 0));
   eu['dinheiro'] = (eu['dinheiro'] ?? 0) - valor;
   anotarCaixa(reg, 'eu', antes, eu, 'compra_de_titulo', [{ campo: 'dinheiro', d: -valor, p: 'tesouro' }]);

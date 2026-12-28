@@ -120,7 +120,12 @@ export function faltaCaixa(e: EstadoVida, custo: number, formatar: (v: number) =
   if (!x) return 'você precisa de uma empresa no Brasil';
   const livre = livreDe(e, x);
   if (custo > cabeConstruir(e)) return `o país só dá conta de mais ${formatar(cabeConstruir(e))} em obras neste ano`;
-  return livre + 0.5 >= custo ? null : `faltam ${formatar(custo - livre)} no caixa livre da empresa que paga`;
+  if (livre + 0.5 >= custo) return null;
+  // O dinheiro pode estar noutra empresa do grupo: o jogo diz em qual, em vez de só recusar.
+  const falta = custo - livre;
+  const outra = empresasDe(e).filter((y) => y !== x).sort((a, b) => livreDe(e, b) - livreDe(e, a))[0];
+  const onde = outra && livreDe(e, outra) >= falta ? `; ${outra.genero === 'm' ? 'o' : 'a'} ${outra.nome} tem ${formatar(livreDe(e, outra))} livres, e o caixa passa de uma para a outra em Dinheiro › Empresas` : '';
+  return `quem paga é ${x.genero === 'm' ? 'o' : 'a'} ${x.nome}, e faltam ${formatar(falta)} no caixa livre dela${onde}`;
 }
 
 /** O caixa sai da empresa para quem recebeu (o mercado, o governo, lá fora). */

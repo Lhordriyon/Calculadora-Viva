@@ -1,7 +1,10 @@
 import { agregados } from '../motor/camadas.ts';
 import { crencaDe, fraseDaCrenca } from '../motor/doxa.ts';
 import { anosAteAProximaEra, eraDe } from '../motor/eras.ts';
+import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
+import { paisDeLa } from '../motor/la-fora.ts';
+import { PaisDeLa } from './PaisDeLa.tsx';
 import { PortalDaExpansao } from './Dono.tsx';
 import { Licitacoes, Ministerios } from './Estado.tsx';
 import { ProximosPassos } from './Fazer.tsx';
@@ -574,7 +577,37 @@ function Politicas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
 const ABAS = ['Hoje', 'Governo', 'Licitações', 'Lá fora'] as const;
 
 /** A folha País: quem governa, como está o país, para onde ele vai e (para quem governa) as políticas. */
-export function Pais({ vida, conteudo, aoOperar, aoFechar, aoExpansao }: Props & { aoExpansao?: () => void }) {
+export function Pais({ aoCarreira, ...p }: Props & { aoExpansao?: () => void; aoCarreira?: () => void }) {
+  const { vida, conteudo, aoFechar } = p;
+  // Quem mora fora abre a folha no país onde vive; o Brasil fica a um toque (I-319).
+  const la = paisDeLa(vida, conteudo);
+  const [vendoLa, setVendoLa] = useState(true);
+  if (!la) return <Brasil {...p} />;
+  const escolha = (
+    <div class="escolhas-origem" role="group" aria-label="O país onde você mora, ou o Brasil">
+      <button type="button" class="chip-origem" aria-pressed={vendoLa} onClick={() => setVendoLa(true)}>
+        {la.d.nome}
+      </button>
+      <button type="button" class="chip-origem" aria-pressed={!vendoLa} onClick={() => setVendoLa(false)}>
+        Brasil
+      </button>
+    </div>
+  );
+  if (!vendoLa) return <Brasil {...p} escolha={escolha} />;
+  return (
+    <Folha id="titulo-pais" titulo={la.d.nome} classe="dinheiro-folha" aoFechar={aoFechar}>
+      {escolha}
+      <PaisDeLa vida={vida} conteudo={conteudo} la={la} aoCarreira={aoCarreira} />
+      <div class="acoes">
+        <button class="botao secundario" type="button" onClick={aoFechar}>
+          Voltar
+        </button>
+      </div>
+    </Folha>
+  );
+}
+
+function Brasil({ vida, conteudo, aoOperar, aoFechar, aoExpansao, escolha }: Props & { aoExpansao?: () => void; escolha?: ComponentChildren }) {
   const [aba, setAba] = useState<(typeof ABAS)[number]>('Hoje');
   const pais = vida.entidades['pais']!;
   const fase = faseDe(vida);
@@ -589,6 +622,7 @@ export function Pais({ vida, conteudo, aoOperar, aoFechar, aoExpansao }: Props &
 
   return (
     <Folha id="titulo-pais" titulo={pais.nome} classe="dinheiro-folha" aoFechar={aoFechar}>
+        {escolha}
         <nav class="financas-nav" aria-label="Assuntos do país">
           {ABAS.map((a) => (
             <button key={a} type="button" aria-pressed={aba === a} onClick={() => setAba(a)}>

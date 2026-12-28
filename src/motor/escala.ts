@@ -3,7 +3,7 @@
  * vale até a referência, e dali em diante sobe na mesma proporção, até um teto que ainda faz sentido na história. Quem tem
  * menos que a referência paga o que está escrito, sempre. O número que o texto diz ({preco}) é o mesmo que sai da conta.
  */
-import { investidoDe } from './campos.ts';
+import { naMao } from './bolso.ts';
 import type { Efeitos, Escolha, Resultado, Storylet } from './esquema.ts';
 import type { EstadoVida } from './tipos.ts';
 
@@ -69,11 +69,8 @@ function maiorValor(s: Storylet): number {
 /** Quantas vezes o valor escrito, para quem vive isto agora. Sem `escala`, ou abaixo da referência, é 1. */
 export function escalaDe(e: EstadoVida, s: Storylet): number {
   if (!s.escala) return 1;
-  const eu = e.entidades['eu']!;
-  const conta = Math.max(0, eu.n['dinheiro'] ?? 0);
-  // A opção que pede dinheiro na conta mede pela conta: quem tem tudo aplicado não pode achar a porta fechada pelo tamanho.
-  const pelaConta = s.escolhas?.some((x) => x.condicoes?.dinheiro?.min !== undefined) ?? false;
-  const tem = s.escala.base === 'empresa' ? (e.entidades['empresa']?.n['valor'] ?? 0) : conta + (pelaConta ? 0 : investidoDe(eu));
+  // A porta da escolha e o preço dela medem a mesma coisa: o que se tem à mão (bolso.ts).
+  const tem = s.escala.base === 'empresa' ? (e.entidades['empresa']?.n['valor'] ?? 0) : naMao(e);
   const pib = e.entidades['pais']?.n['pib'];
   const teto = Math.min(s.escala.teto, pib ? pib * PARTE_DO_PIB : Infinity);
   return Math.max(1, Math.min(tem / s.escala.referencia, teto / Math.max(1, maiorValor(s))));

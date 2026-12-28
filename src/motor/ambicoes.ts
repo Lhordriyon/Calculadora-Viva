@@ -12,6 +12,7 @@ import { indiceDeSalarios } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { acertarNome } from './frase.ts';
+import { faltaNaMao } from './bolso.ts';
 import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
@@ -251,7 +252,7 @@ export function motivoDoApoio(e: EstadoVida, c: Conteudo, quem: string): string 
   const falta = faltaNoPlano(e, c, x);
   if (falta < 1) return 'você já ajudou com tudo o que o plano custa';
   if ((x.n['magoa'] ?? 0) >= 60) return `${x.nome} não aceita nada de você agora`;
-  return (e.entidades['eu']!.n['dinheiro'] ?? 0) >= falta ? null : `você precisa de ${reais(falta)} na conta`;
+  return faltaNaMao(e, falta);
 }
 export function apoiar(e: EstadoVida, c: Conteudo, reg: Mudanca[], quem: string): { texto: string; resumo: string } {
   const x = e.entidades[quem]!;

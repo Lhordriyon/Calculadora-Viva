@@ -66,7 +66,7 @@ describe('abrir e tocar a empresa pela folha Dinheiro', () => {
     expect(motivoParaNaoOperar(jovem, c, { tipo: 'abrir', setor: 'comercio', valor: 10000 })).toMatch(/18/);
     const e = adulto();
     expect(motivoParaNaoOperar(e, c, { tipo: 'abrir', setor: 'comercio', valor: 1000 })).toMatch(/mínimo/);
-    expect(motivoParaNaoOperar(e, c, { tipo: 'abrir', setor: 'comercio', valor: 500000 })).toMatch(/dinheiro/);
+    expect(motivoParaNaoOperar(e, c, { tipo: 'abrir', setor: 'comercio', valor: 500000 })).toMatch(/custa R\$ 500 mil/);
     expect(motivoParaNaoOperar(e, c, { tipo: 'abrir', setor: 'publico', valor: 10000 })).toMatch(/ramo/);
     operar(e, c, { tipo: 'abrir', setor: 'comercio', valor: 10000 });
     // A segunda empresa pode (o grupo vai até cinco: test/grupo.test.ts).

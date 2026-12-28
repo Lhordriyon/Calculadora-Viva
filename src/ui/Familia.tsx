@@ -14,6 +14,7 @@ import { convivem, gostoDe, humorDe, lembrancasDe, porqueDe, ROTULO_DA_VISAO, se
 import { segredosDaPessoa } from '../motor/segredos.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { capitalizar, formatarDinheiro } from '../motor/texto.ts';
+import { cidadeDeQuemMoraLonge } from '../motor/mudanca.ts';
 import type { Entidade, EstadoVida } from '../motor/tipos.ts';
 import { descreverOrigem } from '../motor/virada.ts';
 import { anos } from './formato.ts';
@@ -222,7 +223,9 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
   const sobrinhos = filhos > 0 && ehIrmao(id) ? sobrinhosDe(vida, c).filter((x) => x.de === id) : [];
   if (sobrinhos.length > 0) itens.push(`${sobrinhos.length === 1 ? (sobrinhos[0]!.genero === 'f' ? 'filha' : 'filho') : 'filhos'}: ${sobrinhos.map((x) => `${x.nome} (${vida.ano - x.nascimento})`).join(', ')}`);
   else if (filhos > 0 && id !== 'eu') itens.push(filhos === 1 ? '1 filho' : `${filhos} filhos`);
-  if (en.q['mora_longe']) itens.push(en.t['cidade'] ? `mora em ${en.t['cidade']}` : 'mora longe');
+  // Onde a pessoa mora: a de longe, sempre; a de perto, quando você já se mudou (é onde ela abre a história se herdar).
+  if (en.q['mora_longe']) itens.push(`mora em ${cidadeDeQuemMoraLonge(vida, c, en)}`);
+  else if (en.tipo === 'pessoa' && vida.entidades['eu']!.q['mudou_de_cidade'] && !en.q['ausente']) itens.push(`mora em ${vida.entidades['lugar']!.nome}, como você`);
   // O que corre entre vocês (as promissórias).
   const entre = entreVoceE(vida, id);
   if (entre.voceDeve >= 1) itens.push(`você deve ${formatarDinheiro(entre.voceDeve)}${entre.atraso > 0 ? ', atrasado' : ''}`);

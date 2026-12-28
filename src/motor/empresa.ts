@@ -44,7 +44,8 @@ import { diluirPeloAporte, liberarParticipadas, mudarDona, refDaPessoa } from '.
 import { exteriorNaEmpresa } from './diplomacia.ts';
 import { influenciaNegocios } from './influencia.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
-import { caixaSolto, valorDasFrentes, valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
+import { faltaNaMao, naMao } from './bolso.ts';
+import { caixaSolto, valorDasFrentes, valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
 import { frentesSairam, jaContou, oQueTemNasFrentes, passarFrentes } from './frentes.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
 import type { Ativo } from './constantes.ts';
@@ -178,10 +179,7 @@ export function aEmpresa(emp: { nome: string; genero?: Genero | undefined }, for
 }
 
 /** Dinheiro de quem joga, fora de empresa: o que dá para pôr numa (conta e investimentos). */
-export function liquidoDe(e: EstadoVida): number {
-  const eu = e.entidades['eu']!;
-  return Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu);
-}
+export const liquidoDe = (e: EstadoVida): number => naMao(e);
 
 /**
  * Tira até `valor` de quem joga e paga a `para` (a empresa, o mercado): da conta e depois dos investimentos (o mais
@@ -874,8 +872,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     if (!lugarLivre(e)) return `já são ${MAX_EMPRESAS} empresas; venda ou junte duas antes`;
     if (!setoresDeEmpresa(c).some((s) => s.id === op.setor)) return 'escolha o ramo';
     if (!(op.valor >= CAPITAL_MINIMO_EMPRESA)) return `o mínimo para abrir é ${formatarDinheiro(CAPITAL_MINIMO_EMPRESA)}`;
-    if (op.valor > liquidoDe(e) + 0.5) return 'não há tanto dinheiro';
-    return null;
+    return faltaNaMao(e, op.valor);
   }
   const id = op.empresa ?? PRINCIPAL;
   const emp = empresaDe(e, id);
@@ -886,7 +883,8 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
   if (donaDe(emp) !== 'eu' && ['aportar', 'vender', 'retirada', 'emitir', 'recomprar', 'abrirCapital', 'fundir', 'venderSubsidiaria'].includes(op.tipo)) return 'essa empresa é de outra empresa do grupo: decida pela controladora dela';
   if (op.tipo === 'aportar') {
     if (!(op.valor >= 1)) return 'escolha quanto pôr';
-    if (op.valor > liquidoDe(e) + 0.5) return 'não há tanto dinheiro';
+    const falta = faltaNaMao(e, op.valor);
+    if (falta) return falta;
   }
   if (op.tipo === 'retirada' && sisicAtivo(e)) return 'o conselho decide quanto do lucro sai';
   if (op.tipo === 'retirada' && Math.abs((emp.n['retirada'] ?? 0) - op.fracao) < 1e-9) return 'já é assim';
@@ -907,7 +905,8 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
   if (op.tipo === 'recomprar') {
     if ((emp.n['participacao'] ?? 1) >= BOLSA.controle) return 'a maioria já é sua';
     if ((emp.n.participacao_socia ?? 0) > 1-BOLSA.controle+1e-9 || custoDaRecompra(e,id)<=0) return 'na bolsa não há ações que cheguem. Negocie com os sócios, em Quem manda em cada empresa';
-    if (custoDaRecompra(e, id) > liquidoDe(e) + 0.5) return `precisa de ${formatarDinheiro(custoDaRecompra(e, id))}`;
+    const falta = faltaNaMao(e, custoDaRecompra(e, id));
+    if (falta) return falta;
   }
   if (op.tipo === 'opa') {
     const dono = e.entidades['rival'];

@@ -12,6 +12,7 @@
  */
 import { campoNaTerra } from './gaia.ts';
 import { moraFora } from './fora.ts';
+import { momentoOndeVive } from './la-fora.ts';
 import type { Conteudo } from './conteudo.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { faseDe, tendenciaDe, taxaDaPopulacao, type Momento } from './pais.ts';
@@ -63,11 +64,13 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
   // Quem ganha em dólar (o trabalho remoto para fora) vê o salário andar com o dólar, não com o país daqui, e não é demitido pela crise daqui.
   const fora = moraFora(e);
   const emDolar = Boolean(eu.q['salario_em_dolar']) || (fora && !dono);
-  if (emDolar) variacao = crescimento + (fase.cambio ?? 0);
+  // Morando fora, quem manda no salário e na demissão é a economia de lá (la-fora.ts).
+  const la = fora ? momentoOndeVive(e, c) : undefined;
+  if (emDolar) variacao = crescimento + (fase.cambio ?? 0) + (la ? la.salario * sente : 0);
   somar(e, reg, 'eu', 'renda', renda * Math.max(-0.25, variacao), 'carreira');
   // Lá fora, o câmbio mexe também no que se gasta; a crise daqui não demite, mas o contrato de lá acaba.
   if (fora && fase.cambio) somar(e, reg, 'eu', 'custo', (eu.n['custo'] ?? 0) * Math.max(-0.25, fase.cambio), 'carreira');
-  if (fora && !dono && aleatorio(e.rng) < DEMISSAO_JOGADOR * (eu.q['papeis_em_dia'] || eu.q['jurou_la'] ? 1 : DEMISSAO_LA_FORA)) agendarJa(e, c, 'o_contrato_de_la', eu.q['mora_fora']?.causa ?? null);
+  if (fora && !dono && aleatorio(e.rng) < DEMISSAO_JOGADOR * (la?.desemprego ?? 1) * (eu.q['papeis_em_dia'] || eu.q['jurou_la'] ? 1 : DEMISSAO_LA_FORA)) agendarJa(e, c, 'o_contrato_de_la', eu.q['mora_fora']?.causa ?? null);
   if (estavel || emDolar) return;
 
   const piora = Math.max(0, fase.desemprego - 1) * sente;

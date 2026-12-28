@@ -37,6 +37,7 @@ import {
 } from './contratos.ts';
 import { movimentar } from './economia.ts';
 import { ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
+import { naMao } from './bolso.ts';
 import { bolsoDoPais } from './pais.ts';
 import {
   ACORDO_REAL,
@@ -317,12 +318,6 @@ export function taxaRealDe(e: EstadoVida, c: Conteudo, ct: Entidade): number {
   if (m === 'acordo') return ACORDO_REAL;
   const bolso = bolsoDoPais(e, c);
   return (1 + bolso.jurosDaDivida) / (1 + bolso.inflacao) - 1;
-}
-
-/** O que dá para pagar agora: a conta e os investimentos. */
-export function naMao(e: EstadoVida): number {
-  const eu = e.entidades['eu']!;
-  return Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu);
 }
 
 export function motivoParaNaoOperarDivida(e: EstadoVida, op: OperacaoDivida): string | null {

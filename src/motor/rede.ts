@@ -1,6 +1,7 @@
 import { AMIGOS, FILHOS, IRMAOS, PARCEIROS, type Parceiro } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { decidir } from './decisao.ts';
+import { naMao } from './bolso.ts';
 import { movimentar } from './economia.ts';
 import { ENSAIOS, RAMOS, RAMO_IDS, type Ramo, type Rotina } from './fronteiras.ts';
 import { cadeira, descobriu, eu, noticia, pais, prontas, sorte, unidade } from './laboratorio.ts';
@@ -165,13 +166,12 @@ function vender(e: EstadoVida, reg: Mudanca[], x: Entidade, r: Ramo, pessoal: nu
 }
 
 export function anoDosServicos(e: EstadoVida, reg: Mudanca[]) {
-  const n = eu(e).n;
   const pausas: string[] = [];
   for (const r of RAMO_IDS) {
     const x = unidade(e, r);
     const nivel = plano(e, r);
     let valor = preco(r, nivel);
-    if (nivel && (!x || e.idade < 18 || (n['dinheiro'] ?? 0) < valor)) {
+    if (nivel && (!x || e.idade < 18 || naMao(e) < valor)) {
       definirNumero(e, reg, 'eu', 'plano_' + r, 0);
       pausas.push(RAMOS[r].produto);
       valor = 0;

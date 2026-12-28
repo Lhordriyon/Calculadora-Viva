@@ -16,7 +16,8 @@ import { CONQUISTAS, esferas, influenciaPolitica } from './influencia.ts';
 import { statusDosBens } from './bens.ts';
 import { noGenero, largarEmprego, tentouEsteAno } from './carreira.ts';
 import type { Conteudo } from './conteudo.ts';
-import { liquidoDe, tirarDeQuemJoga } from './empresa.ts';
+import { faltaNaMao } from './bolso.ts';
+import { tirarDeQuemJoga } from './empresa.ts';
 import type { DefCargo } from './esquema.ts';
 import type { Momento } from './pais.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
@@ -102,7 +103,8 @@ export function motivoParaNaoOperarPoder(e: EstadoVida, c: Conteudo, op: Operaca
   if (def.seguidos !== undefined && mandatosSeguidos(e, def) >= def.seguidos) return `já foram ${def.seguidos} mandatos seguidos`;
   if ((eu.n['influencia'] ?? 0) < def.influencia) return `precisa de influência ${def.influencia}`;
   if (tentouEsteAno(e, 'poder:candidatarCargo')) return 'uma candidatura por eleição';
-  if (def.campanha > liquidoDe(e) + 0.5) return `a campanha custa ${formatarDinheiro(def.campanha)}`;
+  const falta = faltaNaMao(e, def.campanha);
+  if (falta) return `a campanha ${falta}`;
   return null;
 }
 

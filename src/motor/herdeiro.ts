@@ -508,7 +508,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   if (avo) {
     const copia = structuredClone(avo);
     copia.id = 'avo';
-    copia.q = Object.fromEntries(Object.entries(avo.q).filter(([k]) => k === 'faleceu' || k === 'doente'));
+    copia.q = Object.fromEntries(Object.entries(avo.q).filter(([k]) => k === 'faleceu' || k === 'doente' || k === 'aposentado'));
     copia.n['vinculo'] = Math.round(limitar((avo.n['vinculo'] ?? 60) * 0.8 + 10, 5, 95));
     e.entidades['avo'] = recausar(copia, abertura.id);
   }
@@ -541,7 +541,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     const en = antiga.entidades[id];
     if (en) e.entidades[id] = recausar(copiaDe(en), abertura.id);
   }
-  assentarHerdeiro(e, c, antiga, comoPersonagem, abertura.id);
+  const ondeMora = assentarHerdeiro(e, c, antiga, comoPersonagem, abertura.id, filho.de);
   // O armamento que quem governava encomendou e ainda não chegou entra na capacidade do país herdado: o livro novo não
   // tem a encomenda, e o que foi pago não se perde (guerra.ts).
   const pais = e.entidades['pais'];
@@ -743,7 +743,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   }
   const herdouSonho = sonhoHerdado ? ` E deixou um sonho para você terminar: ${sonhoHerdado.objetivo}.` : '';
   const memoria = lembranca && neto ? ` Ficou na família ${lembranca.objeto} da infância de ${neto.nome}.` : '';
-  abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${memoria}${herdouSonho} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
+  abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${memoria}${herdouSonho}${ondeMora ? ` ${ondeMora}` : ''} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
   abertura.resumo = espolio.deixou >= 1 ? `herdou ${formatarDinheiro(espolio.deixou)} da família` : 'começou sem herança';
   // Quem está na vida nova ganha número e ocupação desde o começo dela (a identidade de pessoas).
   // Na vida nova, cada pessoa ganha número de novo (o livro antigo ficou para trás, e com ele quem ocupou cada papel).

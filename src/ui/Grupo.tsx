@@ -10,6 +10,7 @@ import { CRIVO, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA, sobADupla 
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { percentual } from '../motor/controle.ts';
+import { naMao } from '../motor/bolso.ts';
 import { caixaSolto, presoDe, donaDe, empresaDoRegistro, empresasDe, parteEfetiva, refDaEmpresa } from '../motor/campos.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import { concorrentesNoSetor, partesDoMercado } from '../motor/concorrentes.ts';
@@ -246,7 +247,7 @@ function EstruturaDecisoes({ vida, conteudo, aoOperar, temSubsidiaria }: Base & 
   const diretas = empresas.filter((x) => !x.q['holding'] && donaDe(x) === 'eu');
   const [setor, setSetor] = useState(setoresDeEmpresa(conteudo)[0]?.id ?? 'comercio');
   const base = { vida, conteudo, aoOperar };
-  const capitalDaHolding = Math.max(CAPITAL_MINIMO_HOLDING, Math.round(((vida.entidades['eu']?.n['dinheiro'] ?? 0) * 0.3) / 1000) * 1000);
+  const capitalDaHolding = Math.max(CAPITAL_MINIMO_HOLDING, Math.round((naMao(vida) * 0.3) / 1000) * 1000);
   return (
     <>
       {holdings.length === 0 ? (

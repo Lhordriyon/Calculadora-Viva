@@ -153,7 +153,7 @@ describe('o empréstimo entre pessoas (Ω2)', () => {
     escolha(e, 'pegou dinheiro emprestado com sua mãe', { emprestar: { de: 'ator', para: 'eu', valor: 6_000, anos: 3 } });
     const [ct] = promissoriasDe(e);
     e.entidades['eu']!.n['dinheiro'] = 1_000;
-    expect(motivoParaNaoOperar(e, c, { tipo: 'quitar_promissoria', id: ct!.id })).toBe('não há tanto dinheiro na conta');
+    expect(motivoParaNaoOperar(e, c, { tipo: 'quitar_promissoria', id: ct!.id })).toMatch(/custa R\$ 6 mil, e você tem R\$ 1 mil entre conta e investimentos/);
     e.entidades['eu']!.n['dinheiro'] = 10_000;
     const confianca = Number(lerCaminho(e, 'mae.confianca'));
     const h = operar(e, c, { tipo: 'quitar_promissoria', id: ct!.id });

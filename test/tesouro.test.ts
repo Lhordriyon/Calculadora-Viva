@@ -127,7 +127,7 @@ describe('o título do Tesouro', () => {
     const e = adulto(6);
     const comprar = (valor: number) => motivoParaNaoOperar(e, c, { tipo: 'comprarTitulo', valor, prazo: 10 });
     expect(comprar(COMPRA_MINIMA_DE_TITULO - 1)).toMatch(/compra mínima/);
-    expect(comprar(600_000)).toBe('não há tanto dinheiro na conta');
+    expect(comprar(600_000)).toMatch(/custa R\$ 600 mil/);
     for (let i = 0; i < MAX_TITULOS; i++) operar(e, c, { tipo: 'comprarTitulo', valor: 1000, prazo: 10 });
     expect(comprar(1000)).toMatch(/já são 5 títulos/);
     const jovem = adulto(7);

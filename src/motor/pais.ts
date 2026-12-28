@@ -129,7 +129,7 @@ export interface Momento {
   potencial?: number;
 }
 
-function momentoDe(id: Fase, crescimento: number, desemprego: number, tendencia: number = CRESCIMENTO_POTENCIAL): Momento {
+export function momentoDe(id: Fase, crescimento: number, desemprego: number, tendencia: number = CRESCIMENTO_POTENCIAL): Momento {
   // O ciclo é o crescimento diante da tendência do país (etapa 02): num país que envelheceu e cresce 0,8% ao ano, crescer
   // 0,8% é um ano normal, não uma recessão nos salários e nas empresas.
   const desvio = crescimento - tendencia;
@@ -956,11 +956,11 @@ function rico(e: EstadoVida): boolean {
   return classeDoPatrimonio(patrimonioTotal(e)) >= 5;
 }
 
-/** A saúde pública multiplica a mortalidade de quem depende dela. */
-/** A saúde e a violência de quem mora fora: o posto de lá não é o SUS (leitura do jogo, não dado de cada país). */
-const SAUDE_LA_FORA = { rico: 0.92, resto: 1.12 } as const;
-const VIOLENCIA_LA_FORA = { rico: 0.12, resto: 0.7 } as const;
+/** Quem mora fora: o posto de lá não é o SUS, e os homicídios por 100 mil são os de lá (leitura do jogo, não dado de cada país). */
+export const SAUDE_LA_FORA = { rico: 0.92, resto: 1.12 } as const;
+export const VIOLENCIA_LA_FORA = { rico: 3, resto: 15 } as const;
 
+/** A saúde pública multiplica a mortalidade de quem depende dela. */
 export function fatorDaSaudePublica(e: EstadoVida): number {
   return rico(e) ? 1 : postoDeSaude(e);
 }
@@ -975,9 +975,9 @@ export function postoDeSaude(e: EstadoVida): number {
 export function riscoDeViolencia(e: EstadoVida): number {
   const faixa = PERFIL_DA_VIOLENCIA.find(([de, ate]) => e.idade >= de && e.idade <= ate);
   if (!faixa) return 0;
-  const violencia = e.entidades['pais']?.n['violencia'] ?? 22;
+  const violencia = moraFora(e) ? (e.entidades['lugar']!.q['pais_rico'] ? VIOLENCIA_LA_FORA.rico : VIOLENCIA_LA_FORA.resto) : (e.entidades['pais']?.n['violencia'] ?? 22);
   const genero = e.entidades['eu']?.genero ?? 'm';
-  return (violencia / 100_000) * faixa[2] * VIOLENCIA_POR_GENERO[genero] * (rico(e) ? VIOLENCIA_DOS_RICOS : 1) * (moraFora(e) ? (e.entidades['lugar']!.q['pais_rico'] ? VIOLENCIA_LA_FORA.rico : VIOLENCIA_LA_FORA.resto) : 1);
+  return (violencia / 100_000) * faixa[2] * VIOLENCIA_POR_GENERO[genero] * (rico(e) ? VIOLENCIA_DOS_RICOS : 1);
 }
 
 /** O que a escola pública soma à inteligência de quem estuda nela (dos 6 aos 17, de família até a classe 3). */

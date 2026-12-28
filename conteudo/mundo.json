@@ -839,9 +839,15 @@
     },
     "mudou_de_cidade": {
       "textos": [
-        "{ator.quem} se mudou para [outra cidade|outro estado|o interior|a capital|Portugal, \"só por uns anos\"], [atrás de um emprego melhor|atrás de um amor|para fugir do aluguel|sem explicar direito por quê]. [Agora vocês se falam por áudio de três minutos.|A despedida foi na rodoviária, com pão de queijo e choro.|Ficou a promessa de visitar no feriado.]"
+        "{ator.quem} se mudou para {para}, [atrás de um emprego melhor|atrás de um amor|para fugir do aluguel|sem explicar direito por quê]. [Agora vocês se falam por áudio de três minutos.|A despedida foi na rodoviária, com pão de queijo e choro.|Ficou a promessa de visitar no feriado.]"
       ],
-      "resumo": "{ator.quem} se mudou para longe"
+      "resumo": "{ator.quem} foi morar em {para}"
+    },
+    "voltou_para_o_brasil": {
+      "textos": [
+        "{ator.quem} voltou para o Brasil. [\"Lá eu sou de fora, e aqui também, mas lá ninguém me pergunta de onde eu sou.\"|Comprou a passagem primeiro e contou depois, com a mala já na sala.|Disse que ia só ver como estava, e levou os documentos todos.] Agora mora em {para}[, a cidade de onde vocês saíram|, e você, não|]."
+      ],
+      "resumo": "{ator.quem} voltou para o Brasil"
     },
     "separou": {
       "textos": [

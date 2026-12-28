@@ -6,7 +6,9 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
-import { moraFora } from './fora.ts';
+import { cidadeNoBrasil, moraFora } from './fora.ts';
+import { daNacao } from './nacoes.ts';
+import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
 import { mexerNaConcorrente, principalDe } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
@@ -425,7 +427,7 @@ export function regrasDosPersonagens(
         }
       } else if (!en.q['ausente'] && !en.q['dono_do_negocio'] && !setor?.estavel && idade >= 18) {
         // Desemprego do lugar (relativo a 8%) vezes o momento do país, conforme o setor sente o ciclo.
-        const desemprego = ((lugar?.n['desemprego'] ?? 0.08) / 0.08) * (1 + (fase.desemprego - 1) * (setor?.ciclo ?? 1));
+        const desemprego = (desempregoOndeMora(e, c, en) / 0.08) * (1 + (fase.desemprego - 1) * (setor?.ciclo ?? 1));
         // Quem vivia sem emprego (o ex-dono, quem passou a vida anterior numa coroa) não tem de onde ser demitido.
         if (!en.q['desempregado'] && en.t['ocupacao'] && aleatorio(e.rng) < DEMISSAO_BASE * desemprego * (traco?.emprego ?? 1) * epocaNoSetor(e, c, en.t['setor']) * apertoDoSetor(e, en.t['setor'])) {
           // Numa recessão ou crise, a fase do país entra como causa da demissão (ela aumentou a chance).
@@ -494,6 +496,7 @@ export function regrasDosPersonagens(
 
     // ---- a vida do irmão ao fundo: casar, ter filho, separar, se mudar (chega como notícia)
     if (irmao) vidaDoIrmao(e, c, papel, en, idade, regAno, idDoAno);
+    if (ehFilho(papel)) filhoVoltaParaOBrasil(e, c, papel, en, idade);
   }
 }
 
@@ -684,10 +687,10 @@ function lugarDeAmigo(e: EstadoVida): string | undefined {
   );
 }
 
-/** Uma pessoa do trabalho novo: o colega da idade de quem joga, o chefe mais velho; o traço é sorteado. */
+/** Uma pessoa do trabalho novo: o colega da idade de quem joga, o chefe mais velho, e todos com idade de trabalhar (quem joga pode ter 110); o traço é sorteado. */
 export function pessoaDoTrabalho(e: EstadoVida, c: Conteudo, papel: string, trabalho: string): Entidade {
   const genero: Genero = aleatorio(e.rng) < 0.5 ? 'f' : 'm';
-  const idade = papel === 'chefe' ? Math.max(25, Math.min(70, e.idade + inteiro(e.rng, 4, 22))) : Math.max(18, e.idade + inteiro(e.rng, -6, 8));
+  const idade = papel === 'chefe' ? Math.max(25, Math.min(IDADE_DE_SAIR_DO_TRABALHO - 3, e.idade + inteiro(e.rng, 4, 22))) : Math.max(18, Math.min(IDADE_DE_SAIR_DO_TRABALHO - 9, e.idade) + inteiro(e.rng, -6, 8));
   const en = novaEntidade({ id: papel, tipo: 'pessoa', nome: nomeLivre(e, c, genero), genero, nascimento: e.ano - idade, vivo: true });
   const traco = sortear(e.rng, c.mundo.tracos);
   en.t['traco'] = traco.id;
@@ -746,8 +749,45 @@ function vidaDoIrmao(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, id
     });
   }
   if (!en.q['mora_longe'] && idade >= 20 && idade <= 45 && aleatorio(e.rng) < IRMAO_MUDA) {
-    acontecer(e, c, papel, 'mudou_de_cidade', (reg, id) => ganhar(e, reg, papel, 'mora_longe', id));
+    const { cidade, onde } = paraOndeVai(e, c);
+    acontecer(e, c, papel, 'mudou_de_cidade', (reg, id) => {
+      definirTexto(e, reg, papel, 'cidade', cidade);
+      ganhar(e, reg, papel, 'mora_longe', id);
+    }, { para: onde });
   }
+}
+
+/** Para onde vai quem se muda: uma cidade de verdade daqui e, de vez em quando, uma de fora onde já há brasileiros. */
+function paraOndeVai(e: EstadoVida, c: Conteudo): { cidade: string; onde: string } {
+  const aqui = e.entidades['lugar']?.nome;
+  const fora = e.ano >= 1985 && aleatorio(e.rng) < 0.1;
+  if (fora) {
+    const d = sortear(e.rng, c.frentes.nacoes.filter((x) => x.brasileiros && x.cidade !== aqui));
+    return { cidade: d.cidade, onde: `${d.cidade}, ${daNacao(d, 'na')}` };
+  }
+  const { nome } = sortear(e.rng, c.mundo.cidades.filter((x) => x.nome !== aqui));
+  return { cidade: nome, onde: nome };
+}
+
+/** A chance por ano de o filho que cresceu no Brasil e virou adulto lá fora voltar, e quanto ela sobe quando vocês não se falam. */
+const FILHO_VOLTA = 0.03;
+const FILHO_VOLTA_SEM_CONTATO = 0.07;
+/** Com menos idade do que isso na mudança, a terra dele já é a de lá. */
+const IDADE_DE_LEMBRAR = 8;
+
+/** O filho que foi levado para outro país escolhe, já adulto, onde é a casa dele. */
+function filhoVoltaParaOBrasil(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, idade: number): void {
+  const chegada = e.entidades['eu']!.q['mora_fora'];
+  if (!moraFora(e) || !chegada || idade < 20 || idade > 55 || en.q['mora_longe'] || en.q['ausente']) return;
+  if (chegada.ano - (en.nascimento ?? e.ano) < IDADE_DE_LEMBRAR) return;
+  const magoado = (en.n['sem_contato'] ?? 0) >= 3 || (en.n['magoa'] ?? 0) >= 30;
+  if (aleatorio(e.rng) >= FILHO_VOLTA + (magoado ? FILHO_VOLTA_SEM_CONTATO : 0)) return;
+  const cidade = cidadeNoBrasil(e);
+  acontecer(e, c, papel, 'voltou_para_o_brasil', (reg, id) => {
+    definirTexto(e, reg, papel, 'cidade', cidade);
+    ganhar(e, reg, papel, 'mora_longe', id);
+    somar(e, reg, 'eu', 'felicidade', -(en.n['vinculo'] ?? 50) * 0.05);
+  }, { para: cidade }, typeof chegada.causa === 'number' ? [chegada.causa] : []);
 }
 
 /**

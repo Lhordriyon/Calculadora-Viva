@@ -193,6 +193,11 @@ export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, 
               Continuar como {resumo.herdeiro.nome}, {parentesco(resumo.herdeiro)} ({anos(resumo.herdeiro.idade)})
             </button>
           )}
+          {resumo.herdeiro?.onde && (
+            <p class="nota">
+              {resumo.herdeiro.nome} mora em {resumo.herdeiro.onde}, e é lá que a história continua.
+            </p>
+          )}
           {resumo.herdeiro && (
             <>
               <button class="botao secundario" type="button" disabled={vivendo} aria-describedby="nota-sozinho" onClick={deixar}>
