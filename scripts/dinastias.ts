@@ -286,10 +286,10 @@ function viverGeracao(d: Dinastia, e: EstadoVida, g: number, precos: { p: number
       const pais0 = e.entidades['pais']!.n;
       console.log(`  >> rendeu ${(100 * rendeuSobrePib).toFixed(1)}% do PIB: ${[...porCampo].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 5).map(([k, v]) => `${k} ${(v / pib).toFixed(3)} PIB`).join(', ')} | retornos do ano: ${Object.keys(pais0).filter((k) => k.startsWith('ret_')).map((k) => `${k.slice(4)} ${pais0[k]}%`).join(' ')}`);
     }
-    // O grupo sem contar duas vezes: a parte de quem joga é a soma, empresa por empresa, da parte efetiva vezes o valor;
+    // O grupo sem contar duas vezes: a parte de quem joga é a soma, empresa por empresa, da parte efetiva vezes o valor e o que ela montou nas frentes;
     // e a holding vale o caixa dela (o que ela tem nas filhas já está nas filhas).
     let soma = 0;
-    for (const emp of todasAsEmpresas(e)) soma += parteEfetiva(e, emp) * Math.max(0, emp.n['valor'] ?? 0);
+    for (const emp of todasAsEmpresas(e)) soma += parteEfetiva(e, emp) * ['valor', 'fr_rede', 'fr_espaco', 'fr_patentes'].reduce((s, k) => s + Math.max(0, emp.n[k] ?? 0), 0);
     const noPatrimonio = parteNasEmpresas(e);
     if (Math.abs(soma - noPatrimonio) > 1) quebrar('consolidado', `as empresas somam R$ ${Math.round(soma)} e o patrimônio conta R$ ${Math.round(noPatrimonio)}`);
     for (const emp of empresasDe(e)) {
