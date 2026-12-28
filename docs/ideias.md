@@ -493,7 +493,7 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
 | I-83 | Orçamento de CPU e de save por módulo no túnel | 9 | Alta | parcial (fatia 1.3) |
 | I-84 | Interface sem regra copiada do motor | 9 | Média | proposta (auditoria de 11/10) |
 | I-90 | Crime com consequência | — | Baixa | proposta (roteiro) |
-| I-91 | Velhice com mais escolhas | — | Baixa | proposta (roteiro) |
+| I-91 | Velhice com mais escolhas | — | Baixa | feita (28/12) |
 | I-92 | Setores por UF | — | Baixa | proposta (roteiro) |
 | I-93 | Famílias artística e com doença hereditária | — | Baixa | proposta (roteiro) |
 | I-94 | Narradores | — | Baixa | proposta (roteiro) |
@@ -1716,7 +1716,7 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
 - **Riscos:** os portões de saturação.
 - **Aceitação:** os anos depois dos 65 sem acontecimento abaixo de 20%.
 - **Prioridade:** Baixa.
-- **Estado:** proposta (roteiro).
+- **Estado:** feita (28/12): de 35,0% para 19,7% dos anos sem acontecimento.
 
 ### I-92 · Setores por UF
 - **Problema:** o setor da economia não varia por estado.

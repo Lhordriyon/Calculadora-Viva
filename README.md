@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20faculdade%20por%20dentro-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1325-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Envelhecer%20com%20escolha-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1353-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,21 @@
 
 ---
 
-## 🆕 A faculdade por dentro · 28/12/2026
+## 🆕 Envelhecer com escolha · 28/12/2026
+
+Depois dos 65, um ano em cada três passava em branco. Agora é um em cada cinco, e o que sobra para decidir é o que mais pesa.
+
+- **Onde e com quem envelhecer.** Com um filho, numa casa de repouso, com amigos da sua idade ou na sua casa, reformada. Cada uma muda a despesa, a saúde e o humor de todo ano, e tem história própria: o quarto azul, a pianista que esqueceu a música, a assembleia sobre o gás ligado.
+- **O corpo faz perguntas.** Operar ou viajar com o coração que tem. Entregar a chave do carro. Contar que está esquecendo as coisas, ou pôr etiquetas.
+- **O que você fez volta.** A barra que você mandou pôr no banheiro é a que segura o tombo das três da manhã.
+- **Ainda dá para começar.** Um namoro na fila do posto, um palco, aprender a nadar, salvar a praça, uma cadeira na calçada que vira onze.
+- **O fim também se escolhe.** Dizer à família como você quer que seja, dar as coisas em vida, ligar para quem falta.
+
+**Para testar:** chegue aos 70 sem filhos e ponha uma cadeira na calçada.
+
+**O que ainda não veio:** netos com nome próprio. As cinco frentes da vida comum estão no ar.
+
+## A faculdade por dentro · 28/12/2026
 
 Você escolhia o curso e, quatro anos depois, era formatura. O meio não existia. Agora existe.
 

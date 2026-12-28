@@ -1,0 +1,1767 @@
+[
+  {
+    "id": "a_casa_ficou_grande",
+    "onde": "qualquer",
+    "idade": [
+      67,
+      92
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "ator.idade": {
+        "min": 25
+      },
+      "ator.vinculo": {
+        "min": 35
+      },
+      "semMarcas": [
+        "mora_com_filho",
+        "casa_de_idosos",
+        "republica_de_velhos",
+        "casa_adaptada"
+      ]
+    },
+    "marco": true,
+    "texto": "A casa ficou grande. Você descobriu isso com a luz do corredor: apagou às nove e só foi acender de novo às nove do outro dia. Os degraus da entrada, que eram três, viraram três assuntos.",
+    "resumo": "pensou em onde envelhecer",
+    "escolhas": [
+      {
+        "texto": "Ir morar com {ator}",
+        "resumo": "foi morar com {ator}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "O quarto era o das caixas. {ator} pintou de azul e deixou uma campainha na cabeceira, \"só para o caso\". No primeiro domingo, tocaram juntos, por graça.",
+          "efeitos": {
+            "marcas": [
+              "mora_com_filho"
+            ],
+            "custo": -5000,
+            "felicidade": 2,
+            "ator.vinculo": 5,
+            "agendar": [
+              {
+                "evento": "o_quarto_azul",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Procurar uma casa de repouso boa",
+        "resumo": "se mudou para uma casa de repouso",
+        "resultado": {
+          "texto": "Jardim, enfermeira de noite e um piano que só uma pessoa sabe tocar. Você levou a sua cadeira. A cadeira fez amigos antes de você.",
+          "efeitos": {
+            "marcas": [
+              "casa_de_idosos"
+            ],
+            "custo": 22000,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "o_piano_da_casa",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Reformar para ficar",
+        "resumo": "adaptou a casa para envelhecer nela",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Barra no banheiro, luz que acende sozinha, rampa no lugar dos degraus. O vizinho perguntou se era para skate.",
+          "efeitos": {
+            "marcas": [
+              "casa_adaptada"
+            ],
+            "dinheiro": -9000,
+            "felicidade": 2,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Chamar gente da sua idade",
+        "resumo": "juntou amigos da mesma idade para morar na mesma casa",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Quatro pessoas, trezentos e doze anos somados. Uma lista na geladeira diz quem lembra o remédio de quem. A luz do corredor não apaga mais às nove.",
+          "efeitos": {
+            "marcas": [
+              "republica_de_velhos"
+            ],
+            "custo": -4000,
+            "felicidade": 4,
+            "eu.popularidade": 2,
+            "agendar": [
+              {
+                "evento": "a_assembleia_dos_velhos",
+                "em": 2
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_casa_em_silencio",
+    "onde": "qualquer",
+    "idade": [
+      69,
+      94
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "semMarcas": [
+        "mora_com_filho",
+        "casa_de_idosos",
+        "republica_de_velhos",
+        "casa_adaptada",
+        "pai_mae",
+        "casado",
+        "namoro"
+      ]
+    },
+    "marco": true,
+    "texto": "Hoje, à tarde, você percebeu que a última voz que ouviu foi a do elevador, e foi ontem. A casa está limpa. É isso que assusta: ninguém para sujar.",
+    "resumo": "percebeu o silêncio da casa na velhice",
+    "escolhas": [
+      {
+        "texto": "Juntar gente da sua idade",
+        "resumo": "juntou conhecidos para dividir a casa na velhice",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Três telefonemas, dois sins. No primeiro mês sumiram as chaves, os óculos e o silêncio.",
+          "efeitos": {
+            "marcas": [
+              "republica_de_velhos"
+            ],
+            "custo": -4000,
+            "felicidade": 4,
+            "agendar": [
+              {
+                "evento": "a_assembleia_dos_velhos",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Visitar a casa de repouso da rua de cima",
+        "resumo": "se mudou para a casa de repouso da rua de cima",
+        "resultado": {
+          "texto": "Você foi só olhar. Uma senhora perguntou se sabia jogar buraco. Sabia. Ficou.",
+          "efeitos": {
+            "marcas": [
+              "casa_de_idosos"
+            ],
+            "custo": 22000,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "o_piano_da_casa",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pôr uma cadeira na calçada",
+        "resumo": "pôs uma cadeira na calçada",
+        "costume": "rua",
+        "resultado": {
+          "texto": "No primeiro dia, ninguém. No terceiro, um menino. No fim do mês, seis cadeiras e uma garrafa térmica com dono incerto.",
+          "efeitos": {
+            "marcas": [
+              "cadeira_na_calcada"
+            ],
+            "felicidade": 3.5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Ligar o rádio e ficar",
+        "resumo": "ficou na casa em silêncio, com o rádio",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O locutor diz boa tarde. Você responde. É um acordo.",
+          "efeitos": {
+            "marcas": [
+              "casa_adaptada"
+            ],
+            "dinheiro": -2500,
+            "felicidade": -0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_quarto_azul",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "marcas": [
+        "mora_com_filho"
+      ]
+    },
+    "texto": "Pela parede do quarto azul, você ouviu {ator} dizer ao telefone que estava cansad{ator:o|a}. Não disse de quê. Você ficou olhando a campainha.",
+    "resumo": "ouviu {ator} dizer que estava cansad{ator:o|a}",
+    "escolhas": [
+      {
+        "texto": "Perguntar no café da manhã",
+        "resumo": "perguntou a {ator} se morar juntos cansava",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Do trabalho\", disse {ator}. Depois, com sinceridade: \"e um pouco disto também\". Combinaram as terças: um dia seu na rua, um dia de {ator} em casa, em silêncio.",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "ator.confianca": 5,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Fazer as malas sem dizer por quê",
+        "resumo": "saiu da casa de {ator} sem explicar",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você disse que era saudade da sua cozinha. {ator} levou as caixas e, na volta, sentou no quarto azul com a luz apagada.",
+          "efeitos": {
+            "removerMarcas": [
+              "mora_com_filho"
+            ],
+            "custo": 5000,
+            "ator.vinculo": -3,
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Assumir o jantar",
+        "resumo": "assumiu o jantar da casa de {ator}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Às sete, mesa posta. {ator} chegou, olhou, e comeu sem falar, como comia aos nove anos. O telefone, naquela noite, não ouviu queixa.",
+          "efeitos": {
+            "ator.vinculo": 4,
+            "felicidade": 3,
+            "saude": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_piano_da_casa",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "casa_de_idosos"
+      ]
+    },
+    "texto": "Dona Odete, a que toca o piano, trocou o seu nome três vezes esta semana. Hoje sentou ao piano, pôs as mãos nas teclas e ficou esperando a música chegar.",
+    "resumo": "viu a pianista da casa de repouso esquecer a música",
+    "escolhas": [
+      {
+        "texto": "Cantar o começo",
+        "resumo": "cantou para a pianista lembrar a música",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você desafina desde sempre. No segundo verso, as mãos dela acharam o caminho. O refeitório inteiro parou de mastigar.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pedir que ela ensine você",
+        "resumo": "pediu à pianista que ensinasse piano",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Ela esquece o seu nome e lembra a sua mão esquerda. Em seis meses, você toca meia valsa. A meia que ela sabe é a outra.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 2,
+            "saude": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Fechar a tampa devagar",
+        "resumo": "fechou o piano da casa de repouso",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ela agradeceu com a cabeça. À noite, pelo corredor, alguém assobiou a música inteira. Era ela.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_assembleia_dos_velhos",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "republica_de_velhos"
+      ]
+    },
+    "texto": "Assembleia na casa. Pauta única: Seu Lázaro deixou o gás ligado pela segunda vez. Seu Lázaro está presente e fez os bolinhos.",
+    "resumo": "discutiu o futuro de um morador da casa",
+    "escolhas": [
+      {
+        "texto": "Trocar o fogão por um elétrico",
+        "resumo": "trocou o fogão para ninguém precisar sair",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Rachado em quatro. Seu Lázaro queimou o primeiro bolinho em trinta anos e disse que o fogão novo não tinha caráter. Ficou.",
+          "efeitos": {
+            "dinheiro": -700,
+            "felicidade": 4,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Ligar para a família dele",
+        "resumo": "ligou para a família de um morador da casa",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A filha veio no sábado e achou o pai rindo. Levou assim mesmo. A cadeira dele continua na mesa, com um bolinho.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Fazer escala: ninguém cozinha sozinho",
+        "resumo": "criou uma escala de cozinha na casa dos amigos",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Dupla para o almoço, dupla para o jantar, e uma briga por semana sobre coentro. Ninguém mais come sozinho, nem se queima.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mudar_de_teto_de_novo",
+    "onde": "qualquer",
+    "idade": [
+      73,
+      97
+    ],
+    "peso": 14,
+    "tensao": 2,
+    "condicoes": {
+      "algumaMarca": [
+        "mora_com_filho",
+        "casa_de_idosos",
+        "republica_de_velhos"
+      ]
+    },
+    "trechos": {
+      "teto": [
+        {
+          "se": {
+            "marcas": [
+              "mora_com_filho"
+            ]
+          },
+          "texto": "Na casa da família, todo mundo anda na ponta dos pés, inclusive você."
+        },
+        {
+          "se": {
+            "marcas": [
+              "casa_de_idosos"
+            ]
+          },
+          "texto": "Na casa de repouso, trocaram a enfermeira da noite pela que tem pressa."
+        },
+        {
+          "texto": "Na casa dos amigos, já faltam dois à mesa."
+        }
+      ]
+    },
+    "texto": "O arranjo que dava certo parou de dar. {teto} Você está com a mala aberta em cima da cama e ainda não sabe se é para pôr ou para tirar.",
+    "resumo": "repensou onde morar na velhice",
+    "escolhas": [
+      {
+        "texto": "Voltar para um canto só seu",
+        "resumo": "voltou a morar sozinh{o|a} na velhice",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Um cômodo, uma janela para o leste, a sua xícara. Você dormiu na diagonal, porque podia.",
+          "efeitos": {
+            "removerMarcas": [
+              "mora_com_filho",
+              "casa_de_idosos",
+              "republica_de_velhos"
+            ],
+            "marcas": [
+              "casa_adaptada"
+            ],
+            "dinheiro": -4000,
+            "felicidade": 2,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Tirar tudo da mala e conversar",
+        "resumo": "resolveu ficar e conversar",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Demorou uma tarde e dois cafés. Mudaram o lugar da sua cama, o horário da televisão e quem abre a janela. Era só isso, e era muito.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Passar um mês fora e decidir depois",
+        "resumo": "passou um mês fora de casa para pensar",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Praia fora de temporada, chinelo e um caderno. Na volta, alguém tinha regado a sua planta. Você tirou a mala de cima da cama.",
+          "efeitos": {
+            "dinheiro": -3500,
+            "felicidade": 3.5,
+            "saude": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_receita_de_sete_linhas",
+    "onde": "qualquer",
+    "idade": [
+      66,
+      95
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "texto": "A receita tem sete linhas. Você toma o terceiro remédio por causa do segundo e o quinto por causa do terceiro. A médica nova leu tudo e perguntou uma coisa que ninguém tinha perguntado: \"e o que você quer fazer da vida?\"",
+    "resumo": "ouviu da médica uma pergunta sobre a vida",
+    "escolhas": [
+      {
+        "texto": "Dançar sem ficar tont{o|a}",
+        "resumo": "disse à médica que queria dançar",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Ela riscou duas linhas. No sábado, você rodou uma vez inteira, segurou no balcão e rodou outra.",
+          "efeitos": {
+            "saude": 3,
+            "felicidade": 3.5,
+            "marcas": [
+              "baile"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Viver muito",
+        "resumo": "pediu à médica para viver muito",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "\"Então anda.\" Quarenta minutos, todo dia, faça sol ou faça bico. O padeiro acerta o relógio por você.",
+          "efeitos": {
+            "saude": 4,
+            "marcas": [
+              "ativo"
+            ],
+            "felicidade": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Não dar trabalho",
+        "resumo": "disse à médica que não queria dar trabalho",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ela largou a caneta. \"Quem disse que você dá?\" Você não soube responder e pensou em três pessoas no elevador.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_chave_do_carro",
+    "onde": "qualquer",
+    "idade": [
+      72,
+      95
+    ],
+    "peso": 9,
+    "tensao": 2,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "ator.idade": {
+        "min": 20
+      },
+      "semMarcas": [
+        "parou_de_dirigir"
+      ],
+      "patrimonio": {
+        "min": 25000
+      }
+    },
+    "texto": "Você subiu na calçada. Devagar, sem ninguém perto, e a única vítima foi uma lixeira. Mas {ator} estava no banco do lado e não disse nada até em casa.",
+    "resumo": "subiu na calçada com o carro",
+    "escolhas": [
+      {
+        "texto": "Entregar a chave",
+        "resumo": "entregou a chave do carro a {ator}",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você pôs na mão de {ator:dele|dela} e fechou os dedos. Agora descobriu o ônibus, que é de graça, e o motorista Valdir, que espera você sentar.",
+          "efeitos": {
+            "marcas": [
+              "parou_de_dirigir"
+            ],
+            "custo": -3000,
+            "felicidade": -1.5,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Dirigir só de dia e perto",
+        "resumo": "passou a dirigir só de dia",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Mercado, farmácia, e a praia uma vez por ano, com o vento e {ator} dizendo \"olha a seta\".",
+          "efeitos": {
+            "felicidade": 1,
+            "ator.vinculo": 1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que a calçada é que é larga",
+        "resumo": "brigou para continuar dirigindo",
+        "costume": "risco",
+        "teste": {
+          "atributo": "saude",
+          "dificuldade": 58
+        },
+        "sucesso": {
+          "texto": "Passou no exame com a melhor nota do dia. A examinadora tinha setenta e um.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.vinculo": -2
+          },
+          "resumo": "passou no exame e continuou dirigindo"
+        },
+        "fracasso": {
+          "texto": "Dois meses depois, um poste. Você está bem. O carro e a sua palavra, não.",
+          "efeitos": {
+            "saude": -9,
+            "dinheiro": -6000,
+            "felicidade": -4,
+            "ator.vinculo": -4,
+            "marcas": [
+              "parou_de_dirigir"
+            ]
+          },
+          "resumo": "bateu o carro num poste"
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_que_nao_veio",
+    "onde": "qualquer",
+    "idade": [
+      68,
+      94
+    ],
+    "peso": 9,
+    "tensao": 2,
+    "condicoes": {
+      "semMarcas": [
+        "memoria_falha"
+      ]
+    },
+    "texto": "Você abriu a porta do armário e esqueceu o quê. Isso é de todo mundo. Mas ontem foi o nome da rua. A sua.",
+    "resumo": "esqueceu o nome da própria rua",
+    "escolhas": [
+      {
+        "texto": "Ir ao médico e contar a verdade",
+        "resumo": "procurou um médico por causa da memória",
+        "costume": "firme",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Era o remédio da pressão. Trocaram, e a rua voltou com o número e o CEP.",
+          "efeitos": {
+            "saude": 3,
+            "felicidade": 4
+          },
+          "resumo": "descobriu que o esquecimento era do remédio"
+        },
+        "fracasso": {
+          "texto": "É o começo de uma coisa que tem nome. Pegaram cedo. Você anotou o nome dela, com raiva, para não esquecer.",
+          "efeitos": {
+            "marcas": [
+              "memoria_falha"
+            ],
+            "saude": 1,
+            "felicidade": -4
+          },
+          "resumo": "descobriu cedo que a memória estava falhando"
+        }
+      },
+      {
+        "texto": "Pôr etiquetas e não contar",
+        "resumo": "escondeu que estava esquecendo as coisas",
+        "costume": "calado",
+        "resultado": {
+          "texto": "\"Açúcar.\" \"Contas.\" \"Dia de remédio.\" A visita achou organizado. Uma etiqueta, dentro da carteira, diz onde você mora.",
+          "efeitos": {
+            "marcas": [
+              "memoria_falha"
+            ],
+            "felicidade": -2.5
+          }
+        }
+      },
+      {
+        "texto": "Aprender uma língua por teimosia",
+        "resumo": "começou uma língua nova por medo de esquecer",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "A turma chama você de senhor{|a} verbo irregular. O médico disse que é a melhor coisa que você podia fazer, e que o seu italiano é péssimo.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 2.5,
+            "dinheiro": -800
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_para_depois",
+    "onde": "qualquer",
+    "idade": [
+      70,
+      99
+    ],
+    "peso": 60,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "memoria_falha"
+      ]
+    },
+    "texto": "Você lembra das coisas antigas com nitidez e das de ontem com esforço. Sobrou uma manhã boa. Dá para fazer uma coisa com ela, inteira.",
+    "resumo": "usou uma manhã boa de memória",
+    "escolhas": [
+      {
+        "texto": "Escrever a cada um, com nome",
+        "resumo": "escreveu uma carta para cada pessoa da família",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Sete envelopes, com instrução: \"abra quando eu não souber quem você é\". Um deles foi aberto em segredo, no carro, no mesmo dia.",
+          "efeitos": {
+            "felicidade": 4,
+            "filho.vinculo": 5,
+            "irmao.vinculo": 4,
+            "amor.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Gravar receitas",
+        "resumo": "gravou as receitas de cabeça",
+        "resultado": {
+          "texto": "\"Farinha até dar ponto.\" \"Que ponto?\" \"O ponto.\" Nove minutos de discussão, para sempre.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "filho.vinculo": 3
+          }
+        }
+      },
+      {
+        "texto": "Sentar ao sol",
+        "resumo": "passou uma manhã boa ao sol",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Não rendeu nada. Foi a melhor manhã do ano.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "como_eu_quero_o_fim",
+    "onde": "qualquer",
+    "idade": [
+      71,
+      99
+    ],
+    "peso": 9,
+    "tensao": 2,
+    "condicoes": {
+      "semMarcas": [
+        "vontade_escrita"
+      ]
+    },
+    "texto": "No consultório há um formulário que ninguém pega. É sobre o fim: o que você aceita, o que não aceita, quem decide se você não puder. A caneta está presa por um barbante, como se alguém quisesse fugir com ela.",
+    "resumo": "achou um formulário sobre o próprio fim",
+    "escolhas": [
+      {
+        "texto": "Preencher e ler em voz alta para a família",
+        "resumo": "decidiu e contou à família como quer o próprio fim",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Silêncio, depois uma pergunta prática, depois choro, depois pizza. Ninguém vai ter de adivinhar.",
+          "efeitos": {
+            "marcas": [
+              "vontade_escrita"
+            ],
+            "felicidade": 2.5,
+            "filho.confianca": 6,
+            "amor.confianca": 6
+          }
+        }
+      },
+      {
+        "texto": "Preencher e guardar na gaveta",
+        "resumo": "escreveu como quer o próprio fim e guardou",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Na gaveta das pilhas. Um dia alguém vai procurar pilha.",
+          "efeitos": {
+            "marcas": [
+              "vontade_escrita"
+            ],
+            "felicidade": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Levar a caneta",
+        "resumo": "levou a caneta do consultório sem preencher o formulário",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Com barbante e tudo. A recepcionista viu e deixou: é a terceira do mês.",
+          "efeitos": {
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "operar_ou_nao",
+    "onde": "qualquer",
+    "idade": [
+      74,
+      98
+    ],
+    "peso": 16,
+    "tensao": 2,
+    "condicoes": {
+      "saude": {
+        "max": 60
+      }
+    },
+    "texto": "Dá para operar. O cirurgião tem trinta e oito anos e fala em porcentagem. Você tem o coração cansado, uma viagem marcada e uma porcentagem sua, que não disse.",
+    "resumo": "ouviu que dava para operar o coração",
+    "escolhas": [
+      {
+        "texto": "Operar",
+        "resumo": "operou o coração",
+        "costume": "risco",
+        "teste": {
+          "atributo": "saude",
+          "dificuldade": 38
+        },
+        "sucesso": {
+          "texto": "Acordou com sede, com raiva e com uns bons anos a mais. A enfermeira disse que você cantou.",
+          "efeitos": {
+            "saude": 14,
+            "dinheiro": -3000,
+            "felicidade": 2,
+            "custo": 600
+          },
+          "resumo": "operou o coração e ganhou anos"
+        },
+        "fracasso": {
+          "texto": "Você voltou, mas uma parte ficou naquela sala: a que subia escada.",
+          "efeitos": {
+            "saude": -9,
+            "dinheiro": -3000,
+            "felicidade": -3
+          },
+          "resumo": "operou o coração e saiu mais fraco"
+        }
+      },
+      {
+        "texto": "Viajar com o coração que tem",
+        "resumo": "trocou a cirurgia por uma viagem",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Você viu o mar por um lado que não conhecia. Subiu devagar. Lá em cima, o coração batia do jeito dele, e bastava.",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": 8,
+            "dinheiro": -7000
+          }
+        }
+      },
+      {
+        "texto": "Pedir outra opinião",
+        "resumo": "pediu outra opinião antes de operar",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A segunda médica tem setenta anos. \"Remédio, caminhada e menos sal. E viaje.\" Você quis abraçar a porcentagem dela.",
+          "efeitos": {
+            "saude": 4,
+            "felicidade": 2,
+            "dinheiro": -900,
+            "marcas": [
+              "ativo"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_tombo_e_a_casa",
+    "onde": "qualquer",
+    "idade": [
+      70,
+      99
+    ],
+    "peso": 9,
+    "tensao": 2,
+    "trechos": {
+      "barra": [
+        {
+          "se": {
+            "marcas": [
+              "casa_adaptada"
+            ]
+          },
+          "texto": "A barra que você mandou instalar está a um palmo."
+        },
+        {
+          "se": {
+            "marcas": [
+              "casa_de_idosos"
+            ]
+          },
+          "texto": "A barra está a um palmo, e o botão vermelho, a dois."
+        },
+        {
+          "texto": "A toalha não segura ninguém. Nunca segurou."
+        }
+      ]
+    },
+    "texto": "Três da manhã, banheiro. O pé escorregou. {barra}",
+    "resumo": "escorregou no banheiro de madrugada",
+    "escolhas": [
+      {
+        "texto": "Segurar e voltar para a cama",
+        "resumo": "se segurou num escorregão de madrugada",
+        "condicoes": {
+          "algumaMarca": [
+            "casa_adaptada",
+            "casa_de_idosos"
+          ]
+        },
+        "bloqueio": "não há onde segurar",
+        "resultado": {
+          "texto": "A mão achou a barra antes de você pensar nela. No escuro, você agradeceu a uma peça de metal.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Chamar alguém",
+        "resumo": "chamou por ajuda no meio da noite",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Vieram em um minuto, de pijama e com cara de quem já ensaiou isso. Um roxo e um chá.",
+          "efeitos": {
+            "saude": -2,
+            "felicidade": 1.5
+          },
+          "resumo": "foi socorrid{o|a} de madrugada"
+        },
+        "fracasso": {
+          "texto": "Você gritou até as cinco. Quem ouviu foi o entregador de jornal.",
+          "efeitos": {
+            "saude": -11,
+            "felicidade": -4
+          },
+          "resumo": "esperou horas por socorro no chão do banheiro"
+        }
+      },
+      {
+        "texto": "Esperar o dia sentad{o|a} no chão",
+        "resumo": "esperou o amanhecer no chão do banheiro",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O azulejo é frio, e a janelinha dá para o leste. Você viu o dia nascer de um ângulo que ninguém procura.",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "alguem_no_baile",
+    "onde": "qualquer",
+    "idade": [
+      66,
+      90
+    ],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "semMarcas": [
+        "casado",
+        "namoro",
+        "amor_tardio"
+      ]
+    },
+    "texto": "Tem alguém que guarda o seu lugar na fila do posto de saúde. Faz três semanas. Hoje trouxe dois cafés, um sem açúcar, porque reparou.",
+    "resumo": "recebeu um café de alguém na fila do posto",
+    "escolhas": [
+      {
+        "texto": "Aceitar o café e o convite",
+        "resumo": "começou a namorar na velhice",
+        "costume": "risco",
+        "resultado": {
+          "texto": "No cinema, a sessão das duas, quinze lugares ocupados. Vocês deram a mão no comercial. O seu coração, segundo o relógio, fez exercício.",
+          "efeitos": {
+            "felicidade": 7,
+            "saude": 1,
+            "marcas": [
+              "amor_tardio"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dizer que já teve o seu amor",
+        "resumo": "recusou um romance por fidelidade a uma lembrança",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Eu também tive\", respondeu. \"Era bom, não era?\" Tomaram o café falando deles dois. Virou toda quinta.",
+          "efeitos": {
+            "felicidade": 4,
+            "marcas": [
+              "amizade_de_fila"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Trocar o dia do posto",
+        "resumo": "evitou quem gostava de você",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Agora você vai às terças. O café das terças é de máquina, com açúcar.",
+          "efeitos": {
+            "felicidade": -2.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "contar_do_namoro",
+    "onde": "qualquer",
+    "idade": [
+      66,
+      92
+    ],
+    "peso": 60,
+    "tensao": 2,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "marcas": [
+        "amor_tardio"
+      ],
+      "ator.idade": {
+        "min": 18
+      }
+    },
+    "texto": "Você contou do namoro no almoço. {ator} parou com o garfo no ar. \"Na sua idade?\" A pessoa em questão está na sala, vendo as fotos da parede, e ouve bem.",
+    "resumo": "contou à família um namoro na velhice",
+    "escolhas": [
+      {
+        "texto": "\"Principalmente na minha idade\"",
+        "resumo": "defendeu o próprio namoro na mesa do almoço",
+        "costume": "firme",
+        "resultado": {
+          "texto": "{ator} riu sem querer. Na sobremesa, já mostrava as fotos de quando era criança para a visita, e pediu para repetir a do balde.",
+          "efeitos": {
+            "ator.vinculo": 3,
+            "felicidade": 4,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Assinar um papel para acalmar todo mundo",
+        "resumo": "assinou um contrato para acalmar a família",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Separação de bens, três testemunhas e bolo. Depois da assinatura, a pessoa tirou do bolso duas alianças de coco. \"Isto não está no papel.\"",
+          "efeitos": {
+            "ator.confianca": 4,
+            "felicidade": 3,
+            "dinheiro": -1200
+          }
+        }
+      },
+      {
+        "texto": "Terminar para não dar briga",
+        "resumo": "terminou um namoro para não brigar em casa",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Voltou a ser o almoço de sempre. {ator} só notou em agosto que você parou de cantar na cozinha.",
+          "efeitos": {
+            "removerMarcas": [
+              "amor_tardio"
+            ],
+            "felicidade": -6,
+            "ator.vinculo": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_da_turma",
+    "onde": "qualquer",
+    "idade": [
+      74,
+      99
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "texto": "A foto tem nove pessoas. Você passou o dedo de rosto em rosto, contando. Sobraram duas: você e Nelson, com quem não fala desde uma dívida de 1.200 reais.",
+    "resumo": "contou quem restava da turma antiga",
+    "escolhas": [
+      {
+        "texto": "Ligar para Nelson",
+        "resumo": "fez as pazes com o último amigo da turma",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"São mil e trezentos\", ele disse, no lugar de alô. Passaram a tarde corrigindo os juros, bebendo o que não deviam e chorando de rir.",
+          "efeitos": {
+            "felicidade": 5.5,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Mandar o dinheiro",
+        "resumo": "pagou uma dívida de décadas",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Uma transferência de 1.200, com a mensagem \"da pescaria\". Voltaram 600, com a mensagem \"você também remou\".",
+          "efeitos": {
+            "dinheiro": -600,
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Virar a foto",
+        "resumo": "virou a foto da turma antiga para a parede",
+        "costume": "calado",
+        "resultado": {
+          "texto": "No obituário de março, na página oito, o nome completo dele. Você nunca soube que era Nelson Aparecido.",
+          "efeitos": {
+            "felicidade": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vaga_no_banco",
+    "onde": "qualquer",
+    "idade": [
+      65,
+      90
+    ],
+    "peso": 9,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "aposentado"
+      ],
+      "patrimonio": {
+        "max": 800000
+      }
+    },
+    "texto": "O supermercado do bairro abriu vagas \"para a melhor idade\". O gerente, de vinte e seis anos, explicou devagar o que é um código de barras.",
+    "resumo": "viu uma vaga de trabalho para a terceira idade",
+    "escolhas": [
+      {
+        "texto": "Aceitar, por gosto",
+        "resumo": "voltou a trabalhar depois de aposentad{o|a}",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Quatro horas por dia, avental verde. Em um mês, a sua fila é a mais lenta e a mais comprida, e ninguém troca.",
+          "efeitos": {
+            "dinheiro": 9000,
+            "felicidade": 3,
+            "saude": -1,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Ensinar o gerente",
+        "resumo": "ensinou o trabalho a um gerente jovem",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você contou como se segura um cliente bravo: pelo nome. Ele anotou no telefone. No fim do ano, mandou um panetone, com o seu nome certo.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Comprar o que veio comprar",
+        "resumo": "recusou voltar a trabalhar",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Arroz, sabão, um chocolate. Você já bateu ponto o bastante para uma vida e meia.",
+          "efeitos": {
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_neto_do_telefone",
+    "onde": "qualquer",
+    "idade": [
+      68,
+      96
+    ],
+    "peso": 8,
+    "tensao": 2,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "ator.idade": {
+        "min": 12
+      }
+    },
+    "texto": "{ator} pôs um telefone novo na sua mão, com letra grande, e disse que era \"só arrastar\". Você arrastou. Ligou para Portugal, comprou um aspirador e mandou um coração para o síndico.",
+    "resumo": "aprendeu a usar o telefone novo",
+    "escolhas": [
+      {
+        "texto": "Pedir aula toda semana",
+        "resumo": "teve aula de telefone com {ator} toda semana",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Dez minutos de telefone e uma hora de conversa. Os dois sabem que você já aprendeu. Nenhum dos dois comenta.",
+          "efeitos": {
+            "ator.vinculo": 7,
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Virar o terror do grupo",
+        "resumo": "virou a alma do grupo da família",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Bom dia com flor às cinco e quarenta. Figurinha própria. Um sobrinho pediu para sair e foi posto de volta, por você.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Devolver",
+        "resumo": "devolveu o telefone novo",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Quem quiser falar comigo toca a campainha.\" Vieram menos. Os que vieram ficaram mais.",
+          "efeitos": {
+            "felicidade": 0.5,
+            "ator.vinculo": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "repartir_em_vida",
+    "onde": "qualquer",
+    "idade": [
+      70,
+      97
+    ],
+    "peso": 8,
+    "tensao": 2,
+    "condicoes": {
+      "semMarcas": [
+        "repartiu_em_vida"
+      ]
+    },
+    "texto": "Você abriu o armário das coisas que \"um dia vão ser de alguém\": o relógio que atrasa, a louça das visitas, uma ferramenta que ninguém sabe para que serve. Um dia pode ser sábado.",
+    "resumo": "abriu o armário das coisas que ficam",
+    "escolhas": [
+      {
+        "texto": "Dar tudo agora, com a história junto",
+        "resumo": "distribuiu as próprias coisas em vida, com a história de cada uma",
+        "costume": "presente",
+        "resultado": {
+          "texto": "O relógio foi para quem sempre chega atrasado. A louça estreou no mesmo dia e perdeu um prato. Você bateu palmas.",
+          "efeitos": {
+            "felicidade": 5,
+            "filho.vinculo": 5,
+            "irmao.vinculo": 4,
+            "marcas": [
+              "repartiu_em_vida"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Usar a louça das visitas todo dia",
+        "resumo": "passou a usar a louça das visitas todo dia",
+        "costume": "folga",
+        "resultado": {
+          "texto": "A visita é você. O café na xícara de borda dourada tem outro gosto, e é de propósito.",
+          "efeitos": {
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Fechar: ainda não",
+        "resumo": "fechou de novo o armário das coisas guardadas",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Você deu corda no relógio. Ele atrasou de alívio.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "voltar_ao_lugar",
+    "onde": "qualquer",
+    "idade": [
+      68,
+      96
+    ],
+    "peso": 8,
+    "tensao": 2,
+    "texto": "O ônibus de excursão para a cidade onde você nasceu sai às seis. São onze horas de estrada, com parada para banheiro a cada duas, votadas em assembleia.",
+    "resumo": "pensou em voltar à cidade onde nasceu",
+    "escolhas": [
+      {
+        "texto": "Ir",
+        "resumo": "voltou à cidade onde nasceu",
+        "costume": "risco",
+        "resultado": {
+          "texto": "A escola virou farmácia, a farmácia virou igreja, e a árvore em que você caiu continua lá, baixinha. Você jurava que era enorme.",
+          "efeitos": {
+            "felicidade": 5.5,
+            "dinheiro": -700,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Levar alguém para mostrar",
+        "resumo": "mostrou a alguém a cidade da infância",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Aqui eu caí.\" \"Aqui eu beijei.\" \"Aqui eu menti.\" Quem foi com você desceu do ônibus conhecendo outra pessoa.",
+          "efeitos": {
+            "felicidade": 5,
+            "filho.vinculo": 6,
+            "amor.vinculo": 5,
+            "dinheiro": -1400
+          }
+        }
+      },
+      {
+        "texto": "Guardar como estava",
+        "resumo": "preferiu lembrar da cidade como era",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Na sua cabeça, a padaria ainda está aberta, e o pão sai às cinco.",
+          "efeitos": {
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ultima_teimosia",
+    "onde": "qualquer",
+    "idade": [
+      78,
+      100
+    ],
+    "peso": 14,
+    "tensao": 2,
+    "texto": "Fizeram uma lista do que você não deve mais fazer. Está na geladeira, com ímã: escada, sal, vinho, discussão, banho frio, dança. Faltou o item sete, e deixaram a linha em branco.",
+    "resumo": "leu a lista do que não devia mais fazer",
+    "escolhas": [
+      {
+        "texto": "Preencher a linha sete",
+        "resumo": "escreveu na lista a própria regra",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"7. Obedecer.\" Alguém riu na cozinha, alguém fotografou. Você tomou meia taça e discutiu política, sentad{o|a}, sem sal.",
+          "efeitos": {
+            "felicidade": 5.5,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Cumprir a lista",
+        "resumo": "cumpriu a lista de proibições da família",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Você ganhou meses. Eles são compridos, sem sal, e têm gente em volta.",
+          "efeitos": {
+            "saude": 4,
+            "felicidade": -2.5
+          }
+        }
+      },
+      {
+        "texto": "Negociar item por item",
+        "resumo": "negociou as proibições da família",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Escada, não. Dança, sim. Vinho, aos domingos. Discussão, só com quem aguenta. Assinaram as partes, e o ímã ficou de testemunha.",
+          "efeitos": {
+            "saude": 1.5,
+            "felicidade": 3.5,
+            "filho.vinculo": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_que_eu_ainda_nao_fiz",
+    "onde": "qualquer",
+    "idade": [
+      67,
+      93
+    ],
+    "peso": 9,
+    "tensao": 2,
+    "texto": "No verso de uma conta de luz, você escreveu: \"o que eu ainda não fiz\". Pensou que seria uma lista triste. Deu três itens, e dois são possíveis.",
+    "resumo": "escreveu o que ainda não tinha feito",
+    "escolhas": [
+      {
+        "texto": "Fazer o primeiro: subir num palco",
+        "resumo": "subiu num palco pela primeira vez na velhice",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Teatro do bairro, papel de árvore, uma fala. A árvore disse a fala e depois improvisou. Voltaram a cortina só para ela.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 3,
+            "eu.fama": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Fazer o segundo: aprender a nadar",
+        "resumo": "aprendeu a nadar depois dos sessenta e cinco",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Professora de vinte e dois anos, boia de jacaré. Em março, você atravessou a piscina. Ela chorou mais que você.",
+          "efeitos": {
+            "saude": 4,
+            "felicidade": 4.5,
+            "dinheiro": -900
+          }
+        }
+      },
+      {
+        "texto": "Ligar por causa do terceiro",
+        "resumo": "ligou para pedir desculpa a alguém depois de décadas",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O terceiro era um nome. Tocou seis vezes. \"Eu sabia que era você\", disse a voz, \"só não sabia quando\".",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_conselho_da_rua",
+    "onde": "qualquer",
+    "idade": [
+      66,
+      95
+    ],
+    "peso": 8,
+    "tensao": 2,
+    "texto": "A prefeitura quer derrubar a praça para fazer um estacionamento. Os mais velhos da rua foram chamados para \"tirar a foto\". Alguém deixou um microfone ligado.",
+    "resumo": "foi chamad{o|a} para posar na obra que derrubaria a praça",
+    "escolhas": [
+      {
+        "texto": "Falar no microfone",
+        "resumo": "defendeu a praça num microfone aberto",
+        "costume": "rua",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Quatro minutos sem papel. O vídeo correu a cidade, e o estacionamento, para longe. O banco da praça tem o seu apelido riscado.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.influencia": 4,
+            "eu.popularidade": 5
+          },
+          "resumo": "salvou a praça do bairro com um discurso"
+        },
+        "fracasso": {
+          "texto": "Desligaram no segundo minuto. Você terminou no grito. A praça caiu em junho, com a sua cadeira no meio até o último dia.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.popularidade": 3
+          },
+          "resumo": "perdeu a praça, mas fez barulho"
+        }
+      },
+      {
+        "texto": "Sair da foto",
+        "resumo": "saiu da foto da prefeitura",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Saiu você, depois Dona Cida, depois todo mundo. A foto ficou ótima: o prefeito, sozinho, com o microfone ligado.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Posar: a praça já era",
+        "resumo": "posou para a foto da obra",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ganhou um boné. Numa tarde de sol, você parou no estacionamento e procurou, com o pé, onde ficava a sombra.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_cuida_do_par",
+    "onde": "qualquer",
+    "idade": [
+      66,
+      96
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "ator": [
+      "amor"
+    ],
+    "condicoes": {
+      "marcas": [
+        "casado"
+      ],
+      "ator.saude": {
+        "max": 55
+      }
+    },
+    "texto": "{ator} precisa de ajuda para calçar o sapato. Você ajoelha, com o joelho reclamando, e pensa que já fez isso uma vez, com um anel na mão.",
+    "resumo": "passou a cuidar de {ator}",
+    "escolhas": [
+      {
+        "texto": "Cuidar sozinh{o|a}",
+        "resumo": "cuidou sozinh{o|a} de {ator}",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Banho, remédio, sopa, travesseiro. Às vezes você chora na lavanderia, que faz barulho. {ator} sabe e pede para lavar mais roupa.",
+          "efeitos": {
+            "ator.saude": 6,
+            "ator.vinculo": 8,
+            "saude": -4,
+            "felicidade": -1.5
+          }
+        }
+      },
+      {
+        "texto": "Contratar ajuda",
+        "resumo": "contratou uma cuidadora para {ator}",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Marlene chega às oito. Às oito e cinco você sai para andar. Às nove volta com pão e com paciência.",
+          "efeitos": {
+            "ator.saude": 5,
+            "ator.vinculo": 4,
+            "custo": 9000,
+            "felicidade": 1.5,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Chamar a família para a escala",
+        "resumo": "fez a família dividir o cuidado de {ator}",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Reunião com planilha. Um faltou; os outros não deixaram passar. Terça é seu dia de folga, e na primeira terça você não soube o que fazer com as mãos.",
+          "efeitos": {
+            "ator.saude": 5,
+            "ator.vinculo": 5,
+            "filho.vinculo": 3,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cadeira_vazia_na_calcada",
+    "onde": "qualquer",
+    "idade": [
+      70,
+      100
+    ],
+    "peso": 50,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "cadeira_na_calcada"
+      ]
+    },
+    "texto": "Chegou carta da prefeitura: cadeiras na calçada \"obstruem o passeio\". A sua foi a primeira. Hoje são onze, contando a do menino, que é de plástico e tem um dinossauro.",
+    "resumo": "recebeu uma multa pela cadeira na calçada",
+    "escolhas": [
+      {
+        "texto": "Pagar a multa e pôr mais uma",
+        "resumo": "pagou a multa e pôs mais uma cadeira na calçada",
+        "costume": "rua",
+        "resultado": {
+          "texto": "A décima segunda tem uma placa: \"fiscal\". Ele parou no terceiro dia, leu, e sentou.",
+          "efeitos": {
+            "dinheiro": -180,
+            "felicidade": 5,
+            "eu.popularidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Levar as cadeiras para a prefeitura",
+        "resumo": "levou onze cadeiras para a porta da prefeitura",
+        "costume": "firme",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Onze pessoas sentadas na recepção, com garrafa térmica. Às quatro, a multa foi cancelada. Às cinco, ninguém queria ir embora.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.influencia": 3
+          },
+          "resumo": "derrubou a multa das cadeiras"
+        },
+        "fracasso": {
+          "texto": "Pediram para esperar sentados. Era o que vocês sabiam fazer. A multa ficou.",
+          "efeitos": {
+            "dinheiro": -180,
+            "felicidade": 2,
+            "eu.popularidade": 2
+          },
+          "resumo": "protestou sentad{o|a} e pagou a multa"
+        }
+      },
+      {
+        "texto": "Recolher a sua",
+        "resumo": "recolheu a cadeira da calçada",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Você guardou a cadeira. No outro dia, o menino tocou a campainha com a dele embaixo do braço: \"a gente pode aqui dentro?\"",
+          "efeitos": {
+            "removerMarcas": [
+              "cadeira_na_calcada"
+            ],
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_quinta_sem_cafe",
+    "onde": "qualquer",
+    "idade": [
+      67,
+      99
+    ],
+    "peso": 50,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "amizade_de_fila"
+      ],
+      "semMarcas": [
+        "casado",
+        "namoro",
+        "amor_tardio"
+      ]
+    },
+    "texto": "Quinta-feira, fila do posto, e o lugar ao lado do seu ficou vazio. Dois cafés na sua mão, um deles com o nome que você sabe de cor. O telefone de lá só chama.",
+    "resumo": "sentiu falta de alguém na fila do posto",
+    "escolhas": [
+      {
+        "texto": "Ir até a casa",
+        "resumo": "foi procurar a companhia da fila em casa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Tornozelo torcido, orgulho intacto. Vocês tomaram o café frio na cama de visita, falando dos mortos como se estivessem na sala.",
+          "efeitos": {
+            "felicidade": 4.5
+          }
+        }
+      },
+      {
+        "texto": "Esperar a outra quinta",
+        "resumo": "esperou uma semana por notícia de alguém",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Na quinta seguinte, veio de bengala nova, reclamando do seu café. Você nunca ficou tão feliz com uma reclamação.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Dizer que era mais do que café",
+        "resumo": "se declarou para a companhia da fila do posto",
+        "costume": "risco",
+        "resultado": {
+          "texto": "\"Demorou\", ouviu. O tornozelo não deixou dançar. Dançaram sentados.",
+          "efeitos": {
+            "removerMarcas": [
+              "amizade_de_fila"
+            ],
+            "marcas": [
+              "amor_tardio"
+            ],
+            "felicidade": 7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "andar_ate_a_padaria",
+    "onde": "qualquer",
+    "tipo": "acao",
+    "verbo": "saude",
+    "rotulo": "andar até a padaria",
+    "idade": [
+      65,
+      110
+    ],
+    "texto": "Você foi a pé até a padaria todo dia, [pelo caminho comprido|parando em cada portão|com o guarda-chuva de bengala]. [O pão era pretexto.|Dona Cida já marca o tempo.|O cachorro da esquina parou de latir para você.]",
+    "resumo": "andou até a padaria todos os dias",
+    "efeitos": {
+      "saude": 1,
+      "felicidade": 0.5
+    }
+  },
+  {
+    "id": "ensinar_o_que_sabe",
+    "onde": "qualquer",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "ensinar uma receita",
+    "idade": [
+      65,
+      110
+    ],
+    "condicoes": {
+      "marcas": [
+        "pai_mae"
+      ]
+    },
+    "texto": "Você ensinou a família a fazer [o feijão|o pão de queijo|o doce de abóbora] sem medida nenhuma. [Queimou.|Ficou quase igual.|Alguém filmou as suas mãos.]",
+    "resumo": "ensinou uma receita à família",
+    "efeitos": {
+      "felicidade": 0.8,
+      "filho.vinculo": 1.5
+    }
+  }
+]

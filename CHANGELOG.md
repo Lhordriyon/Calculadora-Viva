@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Envelhecer com escolha · 28/12/2026
+
+- **Onde morar na velhice (I-91):** quatro arranjos (com um filho, casa de repouso, com amigos, casa adaptada), cada um com efeito anual em saúde e felicidade (`marcas.json › porAno`), despesa própria e continuação.
+- **O ritmo dos anos depois dos 65** passou de 0,52 para 0,8.
+- **Conteúdo (`77-velhice.json`):** 26 histórias, duas ações e 11 epitáfios. A casa adaptada decide o tombo; a memória que falha, a carteira, o namoro tardio e a cadeira na calçada têm sequência.
+- **Medida (800 vidas):** anos sem nada depois dos 65 de 35,0% para 19,7% (a meta era 20%); anos com escolha de 64% para 80%. Testes em `test/velhice.test.ts`.
+
 ## A faculdade por dentro · 28/12/2026
 
 - **As notas (`eu.notas`, 0 a 100, `faculdade.ts`):** andam todo ano para o talento, menos 12 pontos de quem trabalha junto; as escolhas e a ação de estudar mexem nelas.

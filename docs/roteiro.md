@@ -28,7 +28,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Morar em outro país (28/12, I-23): a segunda das cinco frentes
 - [x] Carreira e profissões (28/12, I-250): a terceira das cinco frentes
 - [x] A faculdade por dentro (28/12, I-287): a quarta das cinco frentes
-- [ ] A última: velhice com mais escolhas (I-91)
+- [x] Velhice com mais escolhas (28/12, I-91): a última das cinco frentes
 - [ ] Depois delas: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
