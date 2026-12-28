@@ -285,6 +285,7 @@ export function regrasDosPersonagens(
   c: Conteudo,
   regAno: Mudanca[],
   fase: Pick<Momento, 'desemprego' | 'retorno'> = { desemprego: 1, retorno: 0 },
+  idDoAno: number | null = null,
 ): void {
   const eu = e.entidades['eu']!;
   const lugar = e.entidades['lugar'];
@@ -467,7 +468,7 @@ export function regrasDosPersonagens(
     somar(e, regAno, papel, 'vinculo', dv, 'vinculo');
 
     // ---- a vida do irmão ao fundo: casar, ter filho, separar, se mudar (chega como notícia)
-    if (irmao) vidaDoIrmao(e, c, papel, en, idade, regAno);
+    if (irmao) vidaDoIrmao(e, c, papel, en, idade, regAno, idDoAno);
   }
 }
 
@@ -517,13 +518,17 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   const setor = emp?.t['setor'] ?? '';
   const nova = emp?.q['concorrente_novo']?.ano === e.ano;
   const antes = e.entidades['rival'];
+  // Quem sai do lugar sai na entrada de quem chega: no livro, a saída vem antes da chegada.
+  const saida: Mudanca[] = [];
   const quebrou = antes?.q['quebrou'];
   if (antes && (!emp || antes.vivo === false || antes.t['setor'] !== setor || (quebrou && e.ano - quebrou.ano >= 2) || nova || idadeDe(e, antes) >= RIVAL.idadeDeSair)) {
-    partir(e, 'rival', regAno);
+    // O que o ano já tinha escrito nele (concorrentes.ts) vai junto: a entrada do ano fecha depois da de quem chega.
+    for (let i = regAno.length - 1; i >= 0; i--) if (regAno[i]!.c.startsWith('rival.')) saida.unshift(...regAno.splice(i, 1));
+    partir(e, 'rival', saida);
     // O acordo de preços era com quem saiu: acaba com ele.
     if (emp?.q['cartel']) perder(e, regAno, emp.id, 'cartel', 'negocio');
   }
-  if (!emp) return;
+  if (!emp) return void regAno.push(...saida);
   const rival = e.entidades['rival'];
   if (rival) {
     const quebra = emp.q['concorrente_quebrou'];
@@ -542,6 +547,7 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   const conhecido = nova ? conhecidoQueConcorre(e) : undefined;
   if (conhecido && aleatorio(e.rng) < RIVAL.conhecido) {
     acontecer(e, c, 'rival', 'rival_conhecido', (reg) => {
+      reg.push(...saida);
       levarParaAEmpresa(e, conhecido, 'rival', reg);
       definirTexto(e, reg, 'rival', 'negocio', negocio);
       definirTexto(e, reg, 'rival', 'setor', setor);
@@ -555,6 +561,7 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   en.t['negocio'] = negocio;
   en.t['setor'] = setor;
   acontecer(e, c, 'rival', 'rival_chegou', (reg) => {
+    reg.push(...saida);
     chegar(e, 'rival', en, reg);
     assumir(reg);
   });
@@ -676,13 +683,13 @@ const VINCULO_DE_QUEM_CHAMA = 30;
  * sobrinhos), separa, se muda para longe. Com quem está perto, o casamento e o primeiro filho chegam como convite (os
  * storylets agendados "casamento_do_irmao" e "padrinho_do_sobrinho", com escolha); com quem está longe, como notícia.
  */
-function vidaDoIrmao(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, idade: number, regAno: Mudanca[]): void {
+function vidaDoIrmao(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, idade: number, regAno: Mudanca[], idDoAno: number | null): void {
   const casado = (en.q['casado']?.v ?? 0) > 0;
   const filhos = en.n['filhos'] ?? 0;
   const perto = (en.n['vinculo'] ?? 0) >= VINCULO_DE_QUEM_CHAMA && !en.q['rompido'] && e.idade >= 12;
   const convidar = (evento: string): boolean => {
     if (!perto || !c.porId.has(evento)) return false;
-    if (!e.agenda.some((a) => a.evento === evento && a.ator === papel)) e.agenda.push({ evento, ano: e.ano, origem: null, ator: papel });
+    if (!e.agenda.some((a) => a.evento === evento && a.ator === papel)) e.agenda.push({ evento, ano: e.ano, origem: idDoAno, ator: papel });
     return true;
   };
   if (!casado && idade >= 21 && idade <= 45 && aleatorio(e.rng) < IRMAO_CASA) {

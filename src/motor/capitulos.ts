@@ -10,6 +10,7 @@
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { FEITOS_DA_REGRA, quemOcupava } from './relacoes.ts';
+import { TROCA_DE_PAPEL } from './livro.ts';
 import { criarRng } from './rng.ts';
 import { capitalizar, renderizar } from './texto.ts';
 import type { Entrada, EstadoVida } from './tipos.ts';
@@ -131,7 +132,7 @@ export function capitulosDe(e: EstadoVida, c: Conteudo): Capitulo[] {
       }
     }
     for (const m of h.mudancas ?? []) {
-      if (m.q === undefined) continue;
+      if (m.q === undefined || TROCA_DE_PAPEL.has(m.r ?? '')) continue;
       const i = m.c.indexOf('.escondido_');
       if (i > 0 && !m.c.startsWith('eu.')) {
         const tema = m.c.slice(i + '.escondido_'.length);

@@ -125,7 +125,7 @@ function nomeDaConcorrente(e: EstadoVida, c: Conteudo, setor: string, rng: Rng):
  * `forca` (a qualidade e a marca), o capital vindo do mercado, a sede numa cidade do catálogo e o dono `dona` (a pessoa
  * da rival ou o mercado). O livro anota tudo, como na fundação de quem joga.
  */
-export function abrirConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], setor: string, forca: number, origem: number, dona = 'mercado'): Entidade | null {
+export function abrirConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], setor: string, forca: number, origem: number | null, dona = 'mercado'): Entidade | null {
   const s = c.setores.get(setor);
   if (!s) return null;
   const eco = economiaDo(s);
@@ -267,7 +267,7 @@ export function anoDasConcorrentes(e: EstadoVida, c: Conteudo, fase: Momento, re
     // fundação da empresa do grupo no setor (foi quando quem joga entrou na briga).
     const daqui = grupo.filter((x) => x.t['setor'] === s);
     const forca = Math.round(daqui.reduce((m, x) => Math.max(m, x.n['concorrente'] ?? 50), 0) || 50);
-    abrirConcorrente(e, c, reg, s, forca, daqui[0]?.q['fundada']?.causa ?? 0, donaDaRival(e, s));
+    abrirConcorrente(e, c, reg, s, forca, daqui[0]?.q['fundada']?.causa ?? null, donaDaRival(e, s));
   }
   donosEmDia(e, reg);
   let imposto = 0;

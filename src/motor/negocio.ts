@@ -901,7 +901,7 @@ function disputaComAConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp:
   }
   if (vendas > 0 && lucro / vendas > CONCORRENCIA.margemQueAtrai && !recente('concorrente_novo', 5) && concorrentesNoSetor(e, emp.t['setor']).length < CONCORRENTES_POR_SETOR && aleatorio(e.rng) < CONCORRENCIA.chanceDeEntrar * (1 + 3 * Math.max(0, -sobra))) {
     const causa = entradaQueMudou(e, `${id}.preco`);
-    const nova = abrirConcorrente(e, c, reg, emp.t['setor'] ?? '', 65, causa ?? 0);
+    const nova = abrirConcorrente(e, c, reg, emp.t['setor'] ?? '', 65, causa);
     if (nova) ganhar(e, reg, id, 'concorrente_novo', causa);
   }
 }

@@ -214,7 +214,7 @@ interface Fundacao {
 }
 
 /** A empresa nasce no lugar `id` (o valor já veio de algum lugar): tudo vai para o livro, e a fundação vira a causa do que ela causar. */
-export function fundar(e: EstadoVida, c: Conteudo, reg: Mudanca[], f: Fundacao, origem: number, id: string, nomeDado?: string): Entidade | null {
+export function fundar(e: EstadoVida, c: Conteudo, reg: Mudanca[], f: Fundacao, origem: number | null, id: string, nomeDado?: string): Entidade | null {
   if (empresaDe(e, id) || !(f.valor > 0)) return null;
   const setor = c.setores.get(f.setor);
   const nome = nomeDado ?? nomeNovo(e, setor);

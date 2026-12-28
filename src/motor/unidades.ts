@@ -259,7 +259,7 @@ function idDaUnidade(e: EstadoVida): string {
 }
 
 /** Abre uma unidade na empresa (a capacidade e a obra entram depois, por mudarCapacidade e mudarObra). */
-export function abrirUnidade(e: EstadoVida, reg: Mudanca[], emp: Entidade, forma: string, cidade: string, origem: number, sede = false): Entidade {
+export function abrirUnidade(e: EstadoVida, reg: Mudanca[], emp: Entidade, forma: string, cidade: string, origem: number | null, sede = false): Entidade {
   const id = idDaUnidade(e);
   const un = novaEntidade({ id, tipo: 'unidade', nome: '', nascimento: e.ano, vivo: true });
   e.entidades[id] = un;
@@ -282,7 +282,7 @@ export function apagarUnidade(e: EstadoVida, reg: Mudanca[], un: Entidade): void
  * da forma do setor, na cidade de quem joga, com a capacidade e a obra que a empresa já tinha. Não inventa nada: a
  * estrutura existia, faltava dizer onde.
  */
-export function garantirUnidades(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: Entidade, origem = 0, cidade?: string): void {
+export function garantirUnidades(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: Entidade, origem: number | null = null, cidade?: string): void {
   if (emp.q['holding'] || emp.vivo === false || emp.n['capacidade'] === undefined || emp.registro === undefined) return;
   if (produtivasDe(e, emp).length > 0) return;
   // A filial lá fora abre a sede na primeira cidade do país dela.

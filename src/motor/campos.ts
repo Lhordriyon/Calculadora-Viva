@@ -1079,7 +1079,7 @@ export function entradaQueDefiniu(e: EstadoVida, ent: string, campo: string): nu
     const mudancas = h.mudancas ?? [];
     for (let j = mudancas.length - 1; j >= 0; j--) {
       const m = mudancas[j]!;
-      if (m.c === caminho && m.t !== undefined) return m.t === valor ? h.id : null;
+      if (m.c === caminho && m.t !== undefined) return m.t === valor && m.r !== 'papel' ? h.id : null;
     }
   }
   return null;

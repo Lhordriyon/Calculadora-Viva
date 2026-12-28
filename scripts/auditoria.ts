@@ -71,6 +71,8 @@ let lutosNaHora = 0;
 
 interface Foto {
   inicio: Map<string, Record<string, number>>;
+  /** Os textos e as qualidades (1) de cada entidade no começo. */
+  marcas: Map<string, string | number>;
   conferidas: number;
 }
 
@@ -136,11 +138,24 @@ function conferirOLivro(e: EstadoVida, foto: Foto, onde: string): void {
       if (Math.abs(esperado - fim) > Math.max(2, Math.abs(fim) * 1e-9)) achar(`o livro não fecha: ${tipoDe(`${en.id}.${campo}`)}`, `${onde}: ${en.id}.${campo} deveria ser ${esperado.toFixed(2)} e é ${fim.toFixed(2)}`);
     }
   }
+  // As pessoas: o jeito, o trabalho e as qualidades também vêm do livro, e o que se ganhou em vida tem causa que existe.
+  const marca = new Map<string, string | number>();
+  for (const h of e.historico) for (const m of h.mudancas ?? []) if (m.t !== undefined) marca.set(m.c, m.t); else if (m.q !== undefined) marca.set(m.c, m.q);
+  const ids = new Set(e.historico.map((h) => h.id));
+  for (const en of Object.values(e.entidades)) {
+    for (const [nome, q] of Object.entries(en.q)) {
+      const doComeco = foto.marcas.has(`${en.id}.${nome}`);
+      if (q.causa === null ? !doComeco : !ids.has(q.causa)) achar(`qualidade sem causa: ${tipoDe(`${en.id}.${nome}`)}`, `${onde}: ${en.id}.${nome}, de ${q.ano}, aponta ${q.causa}`);
+    }
+    if (en.tipo !== 'pessoa') continue;
+    for (const [campo, v] of Object.entries(en.t)) if (v && (marca.get(`${en.id}.${campo}`) ?? foto.marcas.get(`${en.id}.${campo}`)) !== v) achar(`texto fora do livro: ${tipoDe(`${en.id}.${campo}`)}`, `${onde}: ${en.id}.${campo} é "${v}" e o livro diz "${marca.get(`${en.id}.${campo}`)}"`);
+    for (const nome of Object.keys(en.q)) if ((marca.get(`${en.id}.${nome}`) ?? foto.marcas.get(`${en.id}.${nome}`)) !== 1) achar(`qualidade fora do livro: ${tipoDe(`${en.id}.${nome}`)}`, `${onde}: ${en.id}.${nome}`);
+  }
 }
 
 function viver(e: EstadoVida, estrategia: Estrategia, semente: number, onde: string): void {
   const robo = criarRng(semente * 31 + 77);
-  const foto: Foto = { inicio: new Map(Object.values(e.entidades).map((en) => [en.id, { ...en.n }])), conferidas: 0 };
+  const foto: Foto = { inicio: new Map(Object.values(e.entidades).map((en) => [en.id, { ...en.n }])), marcas: new Map<string, string | number>(Object.values(e.entidades).flatMap((en) => [...Object.entries(en.t), ...Object.keys(en.q).map((k) => [k, 1] as const)].map(([k, v]): [string, string | number] => [`${en.id}.${k}`, v]))), conferidas: 0 };
   conferirAno(e, foto, `${onde}, no começo`);
   while (e.vivo) {
     if (e.pendente) {

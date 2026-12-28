@@ -5,6 +5,7 @@
  * mostra as regras que contam algo.
  */
 import { describe, expect, it } from 'vitest';
+import { TROCA_DE_PAPEL } from '../src/motor/livro.ts';
 import { economiaDo, mercadoDoSetor } from '../src/motor/negocio.ts';
 import { FATIA_MAXIMA_DO_MERCADO } from '../src/motor/regras.ts';
 import { carregarConteudo } from '../scripts/disco.ts';
@@ -64,7 +65,7 @@ describe('livro-razão', () => {
         if (h.causa !== 'regra') continue;
         for (const m of h.mudancas ?? []) {
           // Mudar de lugar no grupo não é escrever estado novo (o que vai junto já estava lá).
-          if (m.r === 'papel') continue;
+          if (m.d === undefined ? TROCA_DE_PAPEL.has(m.r ?? '') : m.r === 'papel') continue;
           // Os campos das frentes têm nome saído do conteúdo; a etapa `frentes` os declara pelo prefixo (test/ano.test.ts confere).
           if (/\.f[rt]_/.test(m.c)) continue;
           const [ent, campo] = m.c.split('.') as [string, string];

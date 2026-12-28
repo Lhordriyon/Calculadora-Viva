@@ -265,7 +265,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     }
   },
   corpo: (x) => envelhecer(x.e, x.c, x.reg),
-  personagens: (x) => regrasDosPersonagens(x.e, x.c, x.reg, x.fase!),
+  personagens: (x) => regrasDosPersonagens(x.e, x.c, x.reg, x.fase!, x.idRegras),
   trabalho: (x) => regraDoTrabalho(x.e, x.c, x.fase!, x.reg),
   carreira: (x) => regraDaCarreira(x.e, x.c, x.reg),
   poder: (x) => regraDoPoder(x.e, x.c, x.fase!, x.reg),

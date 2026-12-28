@@ -130,6 +130,9 @@ export function novaEntrada(e: EstadoVida, parcial: Omit<Entrada, 'id' | 'idade'
   return { id: e.proximoId++, idade: e.idade, ano: e.ano, ...parcial };
 }
 
+/** Quem entra, sai ou troca de papel: o que a pessoa já tinha muda de lugar no livro, e não é acontecimento. */
+export const TROCA_DE_PAPEL: ReadonlySet<string> = new Set(['saida', 'nascimento', 'papel']);
+
 const E_FRACAO = /\.participacao(_socia)?$/;
 /** Arredonda as variações (o save fica menor) e descarta as que viraram zero. */
 export function fecharMudancas(reg: Mudanca[]): Mudanca[] {
@@ -238,6 +241,13 @@ export function lancar(e: EstadoVida, entrada: Entrada, reg: Mudanca[]): Entrada
   espelhar(e, reg);
   const mudancas = fecharMudancas(reg);
   if (mudancas.length > 0) entrada.mudancas = mudancas;
+  // Quem ganhou uma qualidade aqui sem dizer por quê ganhou por esta entrada: a decisão (o lobby, o produto novo) ou a regra (a doença).
+  for (const m of mudancas) {
+    if (m.q !== 1 || TROCA_DE_PAPEL.has(m.r ?? '')) continue;
+    const ponto = m.c.indexOf('.');
+    const q = e.entidades[m.c.slice(0, ponto)]?.q[m.c.slice(ponto + 1)];
+    if (q && q.causa === null && q.ano === entrada.ano) q.causa = entrada.id;
+  }
   // O nome que acaba em ponto ("Ramos & Cia.") no fim da frase não ganha outro.
   entrada.texto = entrada.texto.replace(DOIS_PONTOS_SEGUIDOS, '.');
   if (entrada.resultado) entrada.resultado = entrada.resultado.replace(DOIS_PONTOS_SEGUIDOS, '.');

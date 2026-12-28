@@ -11,7 +11,7 @@
  */
 import { quemE } from './campos.ts';
 import { ATIVOS, CONTAS_DE_FORA } from './constantes.ts';
-import { emDinheiro, tipoDe } from './livro.ts';
+import { emDinheiro, tipoDe, TROCA_DE_PAPEL } from './livro.ts';
 import type { Entrada, EstadoVida } from './tipos.ts';
 
 /** Contraparte que o código esqueceu de dizer (economia.ts › SEM_CONTRAPARTE): a conferência acusa. */
@@ -19,7 +19,6 @@ const SEM_CONTRAPARTE = 'desconhecida';
 const REAVALIACAO = 'reavaliacao';
 const CAMPOS_DE_CAIXA = new Set<string>(['dinheiro', ...ATIVOS, 'divida', 'caixa']);
 /** Quem chega a um papel entra com os números dele, quem sai leva os seus e quem troca de papel leva os dele (pessoas.ts › ocuparPapel, moverPessoa): não é dinheiro trocando de mão. */
-const TROCA_DE_PAPEL = new Set(['saida', 'nascimento', 'papel']);
 const DE_FORA = new Set<string>(CONTAS_DE_FORA);
 
 function separar(c: string): [string, string] {

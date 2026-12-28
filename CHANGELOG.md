@@ -4,6 +4,17 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Cada decisão com a sua causa · 28/12/2026
+
+Correção por baixo do capô (I-285), achada numa auditoria de causas.
+
+- **A qualidade ganha sem causa aponta a entrada que a deu (`livro.ts › lancar`):** o lobby, o produto lançado, a doença do colega, a aposentadoria do irmão e a quebra da concorrente ficavam sem origem.
+- **O convite do irmão** (o casamento, o sobrinho) nasce do ano que o causou.
+- **Nenhuma causa inventada:** a sede criada depois e a concorrente nova apontavam a entrada 0, o nascimento de quem joga.
+- **A troca de papel leva a pessoa inteira (`pessoas.ts`):** quem vira ex, sócio ou rival leva para o livro o jeito, o trabalho e as qualidades, e não só os números.
+- **Quem sai sai antes de quem chega:** o dono da concorrente trocava na ordem inversa, e o livro dizia que o novo não tinha nome de negócio.
+- **A auditoria** confere, no fim de cada vida, que toda qualidade tem causa que existe e que o texto e as qualidades de cada pessoa são os do livro. `test/causa-certa.test.ts` trava os cinco casos.
+
 ## Mudar de cidade · 28/12/2026
 
 O lugar de quem joga era fixo do nascimento à morte, e a marca `mudou_sp` fingia a mudança (I-25).

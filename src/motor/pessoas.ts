@@ -68,17 +68,20 @@ export function registrarPessoas(e: EstadoVida, desde: number): void {
   }
 }
 
-/** Os números da pessoa saem de um papel (`saida`) e entram noutro (`nascimento`, o vínculo como o chip mostra). */
-function sairDoPapel(papel: string, en: Entidade, reg: Mudanca[]): void {
-  for (const [campo, v] of Object.entries(en.n)) if (v) reg.push({ c: `${papel}.${campo}`, d: -v, r: 'saida' });
+/** A pessoa deixa o papel com tudo o que tem (os números, o jeito, o trabalho, as qualidades): o lugar fica vazio no livro. */
+function deixar(papel: string, en: Entidade, reg: Mudanca[], r: string): void {
+  for (const [campo, v] of Object.entries(en.n)) if (v) reg.push({ c: `${papel}.${campo}`, d: -v, r });
+  for (const [campo, v] of Object.entries(en.t)) if (v) reg.push({ c: `${papel}.${campo}`, t: '', r });
+  for (const q of Object.keys(en.q)) reg.push({ c: `${papel}.${q}`, q: -1, r });
 }
-function entrarNoPapel(papel: string, en: Entidade, reg: Mudanca[]): void {
-  for (const [campo, v] of Object.entries(en.n)) if (v) reg.push({ c: `${papel}.${campo}`, d: v, ...(campo === 'vinculo' ? {} : { r: 'nascimento' }) });
+/** A pessoa assume o papel com tudo o que tem (na chegada, o vínculo aparece como o chip mostra). */
+function assumir(papel: string, en: Entidade, reg: Mudanca[], r: string): void {
+  for (const [campo, v] of Object.entries(en.n)) if (v) reg.push({ c: `${papel}.${campo}`, d: v, ...(campo === 'vinculo' && r === 'nascimento' ? {} : { r }) });
+  for (const [campo, v] of Object.entries(en.t)) if (v) reg.push({ c: `${papel}.${campo}`, t: v, r });
+  for (const q of Object.keys(en.q)) reg.push({ c: `${papel}.${q}`, q: 1, r });
 }
-/** A mesma pessoa troca de papel: os números saem de um e entram no outro, marcados `papel` (não é chegada nem afeto). */
-function trocarDePapel(de: string, para: string, en: Entidade, reg: Mudanca[]): void {
-  for (const [campo, v] of Object.entries(en.n)) if (v) reg.push({ c: `${de}.${campo}`, d: -v, r: 'papel' }, { c: `${para}.${campo}`, d: v, r: 'papel' });
-}
+const sairDoPapel = (papel: string, en: Entidade, reg: Mudanca[]): void => deixar(papel, en, reg, 'saida');
+const entrarNoPapel = (papel: string, en: Entidade, reg: Mudanca[]): void => assumir(papel, en, reg, 'nascimento');
 
 /**
  * A mesma pessoa muda de papel (o amor que vira ex, o ex que volta a ser o amor), com tudo no livro, e a ocupação
@@ -89,7 +92,8 @@ export function moverPessoa(e: EstadoVida, de: string, para: string, reg: Mudanc
   if (!en || de === para || e.entidades[para]) return;
   const desde = daqui(e);
   const pessoa = garantirPessoa(e, de, en);
-  trocarDePapel(de, para, en, reg);
+  deixar(de, en, reg, 'papel');
+  assumir(para, en, reg, 'papel');
   delete e.entidades[de];
   en.id = para;
   e.entidades[para] = en;
@@ -179,8 +183,11 @@ function voltarComOEx(e: EstadoVida, de: string, reg: Mudanca[]): void {
   const desde = daqui(e);
   const quemVolta = garantirPessoa(e, de, volta);
   const quemSai = garantirPessoa(e, 'amor', antes);
-  trocarDePapel(de, 'amor', volta, reg);
-  trocarDePapel('amor', de, antes, reg);
+  // Os dois saem antes de os dois entrarem: o que um deixa não apaga o que o outro traz.
+  deixar(de, volta, reg, 'papel');
+  deixar('amor', antes, reg, 'papel');
+  assumir('amor', volta, reg, 'papel');
+  assumir(de, antes, reg, 'papel');
   volta.id = 'amor';
   antes.id = de;
   e.entidades['amor'] = volta;

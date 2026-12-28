@@ -16,6 +16,7 @@ import { herdeiroPossivel, type Parentesco } from './herdeiro.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { aleatorio, criarRng, misturar, sortear } from './rng.ts';
+import { TROCA_DE_PAPEL } from './livro.ts';
 import { renderizar } from './texto.ts';
 import type { Antepassado, Entrada, EstadoVida, Genero } from './tipos.ts';
 
@@ -76,6 +77,7 @@ export function impacto(h: Entrada): number {
   let patrimonio = 0;
   let fluxo = 0;
   for (const m of h.mudancas ?? []) {
+    if (m.d === undefined && TROCA_DE_PAPEL.has(m.r ?? '')) continue;
     if (m.d === undefined || m.q !== undefined) {
       if (m.q !== undefined) x += 0.5;
       continue;
@@ -114,7 +116,7 @@ export function contaAVida(h: Entrada, c?: Conteudo): boolean {
   // O que acontece com a empresa (o produto que viraliza, o concorrente, a crise) é a história dela; tocá-la todo ano, não.
   const historiaDaEmpresa = h.tipo === 'evento' || h.tipo === 'npc';
   for (const m of h.mudancas ?? []) {
-    if (m.q === 1 && (QUALIDADES_QUE_CONTAM.has(m.c) || EMPRESA_FUNDADA.test(m.c))) return true;
+    if (m.q === 1 && !TROCA_DE_PAPEL.has(m.r ?? '') && (QUALIDADES_QUE_CONTAM.has(m.c) || EMPRESA_FUNDADA.test(m.c))) return true;
     if (m.c === 'eu.filhos' && (m.d ?? 0) > 0) return true;
     if (m.c === 'eu.cargo' && m.t) return true;
     if (historiaDaEmpresa && DA_EMPRESA.test(m.c) && (m.d ?? 0) !== 0) return true;

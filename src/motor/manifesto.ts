@@ -795,7 +795,8 @@ export const ETAPAS_DO_ANO = [
     id: 'regras',
     nome: 'fecha as regras do ano numa entrada invisível do livro',
     // O livro acerta o valor da holding pelo caixa dela em toda entrada que mexe num dos dois (livro.ts › lancar).
-    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'ano.variacaoEmpresarial', 'eu.felicidade', 'empresa.caixa', 'empresa.valor', 'empresa.holding', 'empresa.vivo'],
+    // E a qualidade ganha no ano sem causa própria (a doença, a quebra) ganha a entrada do ano: por isso lê as qualidades.
+    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'ano.variacaoEmpresarial', 'eu.*', 'empresa.*', 'pessoa.*', 'unidade.*', 'lugar.*', 'pais.*'],
     escreve: [...LADO_DE_LA, ],
   },
   {

@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
+import { TROCA_DE_PAPEL } from '../src/motor/livro.ts';
 import { inimigoDe } from '../src/motor/campos.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
 import { defCarreira, chanceDeEntrar } from '../src/motor/carreira.ts';
@@ -422,7 +423,7 @@ describe('uma vida com guerra', () => {
       if (h.causa !== 'regra') continue;
       for (const m of h.mudancas ?? []) {
         // Mudar de lugar no grupo não é escrever estado novo (o que vai junto já estava lá).
-        if (m.r === 'papel') continue;
+        if (m.d === undefined ? TROCA_DE_PAPEL.has(m.r ?? '') : m.r === 'papel') continue;
         // Os campos das frentes têm nome saído do conteúdo; a etapa `frentes` os declara pelo prefixo (test/ano.test.ts confere).
         if (/\.f[rt]_/.test(m.c)) continue;
         const [ent, campo] = m.c.split('.') as [string, string];
