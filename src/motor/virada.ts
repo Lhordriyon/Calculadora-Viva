@@ -456,7 +456,8 @@ export function resumirVida(e: EstadoVida, c: Conteudo): ResumoVida {
 
   const classe = c.mundo.classes[eu.n['classe_origem'] ?? 2];
   const familia = c.mundo.familias.find((f) => f.id === eu.t['familia']);
-  const anos = Math.max(1, e.idade);
+  // Quem herda começa a contar da idade em que herdou: a média é dos anos vividos aqui.
+  const anos = Math.max(1, e.idade - (e.historico[0]?.idade ?? 0));
   return {
     nome: eu.nome,
     nomeCompleto: `${eu.nome} ${e.sobrenome}`,
@@ -470,7 +471,7 @@ export function resumirVida(e: EstadoVida, c: Conteudo): ResumoVida {
     causa: e.morte?.causa ?? null,
     saude: Math.round(eu.n['saude'] ?? 0),
     patrimonio: patrimonioTotal(e),
-    felicidadeMedia: e.idade > 0 ? e.somaFelicidade / anos : (eu.n['felicidade'] ?? 0),
+    felicidadeMedia: e.somaFelicidade > 0 ? e.somaFelicidade / anos : (eu.n['felicidade'] ?? 0),
     eventos: e.historico.filter((h) => h.tipo === 'evento' || h.tipo === 'npc' || h.tipo === 'acao').length,
     origem: descreverOrigem(classe?.nome, familia?.nome),
     pontos,

@@ -7,6 +7,7 @@ import { conferirEstado } from '../src/motor/invariantes.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
+import { resumirVida } from '../src/motor/virada.ts';
 import { viverAteOFim } from './apoio.ts';
 
 const c = carregarConteudo();
@@ -67,6 +68,8 @@ describe('o Daimon (I-289)', () => {
       expect(nova.vivo).toBe(false);
       expect(nova.dinastia?.geracao).toBe(2);
       expect(conferirEstado(nova, c)).toEqual([]);
+      // A alegria média é dos anos que esta pessoa viveu aqui, não dos que vieram antes da herança.
+      expect(resumirVida(nova, c).felicidadeMedia).toBeGreaterThan(30);
       gente++;
     }
     expect(gente).toBe(3);
