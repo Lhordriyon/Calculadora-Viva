@@ -42,7 +42,6 @@ export function Horizontes(props: Props & { aoFechar: () => void; empresas: () =
   const e = props.vida;
   return <Folha id="titulo-horizontes" titulo="Laboratório da cidade" aoFechar={props.aoFechar}>
     <div class="hz">
-      {e.pendente && <p role="status">Responda primeiro ao que aconteceu este ano.</p>}
       <Pergunta {...props} />
       <Servicos {...props} />
       <Cidades {...props} />

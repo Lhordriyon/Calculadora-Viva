@@ -580,7 +580,6 @@ export function Expansao({ aoFechar, abrirCidade, inicio, ...p }: PropsDaFrente 
           </button>
         ))}
       </nav>
-      {p.vida.pendente && <p role="status">Responda primeiro ao que aconteceu este ano.</p>}
       {aba === 'Agora' && <Agora {...p} irPara={setAba} />}
       {aba === 'Mundo' && <Mundo {...p} />}
       {aba === 'Ciência' && <Ciencia {...p} abrirCidade={abrirCidade} />}

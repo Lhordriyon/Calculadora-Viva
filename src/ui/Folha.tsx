@@ -1,6 +1,9 @@
-import type { ComponentChildren, Ref } from 'preact';
-import { useEffect } from 'preact/hooks';
+import { createContext, type ComponentChildren, type Ref } from 'preact';
+import { useContext, useEffect } from 'preact/hooks';
 import { Icone } from './Icones.tsx';
+
+/** Como ir até a pergunta do ano, que a folha cobre (null: não há pergunta esperando, ou a folha não depende dela). */
+export const IrAPergunta = createContext<(() => void) | null>(null);
 
 interface Props {
   /** O id do título (o diálogo é rotulado por ele). */
@@ -19,6 +22,7 @@ interface Props {
  * leitura (a mesma regra das faixas da tela: nada fica grudado, cada parte rola por dentro).
  */
 export function Folha({ id, titulo, classe = '', aoFechar, tituloRef, children }: Props) {
+  const irAPergunta = useContext(IrAPergunta);
   useEffect(() => {
     const fechar = (e: KeyboardEvent) => e.key === 'Escape' && aoFechar();
     window.addEventListener('keydown', fechar);
@@ -39,6 +43,11 @@ export function Folha({ id, titulo, classe = '', aoFechar, tituloRef, children }
             <Icone nome="fechar" />
           </button>
         </div>
+        {irAPergunta && (
+          <button type="button" class="pergunta-espera" onClick={irAPergunta}>
+            <span>Uma pergunta espera a sua resposta.</span> <b>Responder</b>
+          </button>
+        )}
         <div class="folha-corpo">{children}</div>
       </div>
     </div>

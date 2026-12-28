@@ -1409,6 +1409,28 @@ button {
   color: var(--texto);
 }
 
+.pergunta-espera {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--borda);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pergunta-espera b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .folha-corpo {
   flex: 0 1 auto;
   min-height: 0;

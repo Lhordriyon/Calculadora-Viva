@@ -24,7 +24,7 @@ import { Horizontes } from './Horizontes.tsx';
 import { Dinheiro } from './Dinheiro.tsx';
 import { CartaoVida, type VidaNaoVivida } from './CartaoVida.tsx';
 import { Familia } from './Familia.tsx';
-import { Folha } from './Folha.tsx';
+import { Folha, IrAPergunta } from './Folha.tsx';
 import { Pais } from './Pais.tsx';
 import { Projetos } from './Projetos.tsx';
 import { LinhaDoTempo } from './LinhaDoTempo.tsx';
@@ -364,7 +364,7 @@ export function App() {
   }
 
   return (
-    <>
+    <IrAPergunta.Provider value={vida.pendente && folha !== null && folha !== 'menu' && folha !== 'cartao' ? () => setFolha(null) : null}>
       <Cabecalho
         vida={vida}
         aoAbrirFamilia={() => setFolha('familia')}
@@ -479,6 +479,6 @@ export function App() {
           </div>
         </Folha>
       )}
-    </>
+    </IrAPergunta.Provider>
   );
 }

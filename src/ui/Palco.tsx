@@ -91,7 +91,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
         <section class="cartao-evento" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
           {ilustra && <img width="1152" height="384" class="v-panorama" alt="" src={import.meta.env.BASE_URL+'cenas/'+ilustra+'.webp'} />}
           <p class="quando">
-            {anos(vida.idade)} · {vida.ano}
+            {anos(vida.idade)} · {vida.ano} · <b>o que você faz?</b>
           </p>
           <p class="texto" id="texto-evento">
             {p.texto}

@@ -23,7 +23,7 @@ O dono jogou, e várias coisas prontas não apareciam. Agora cada regra é confe
 - **O conselho faz o dinheiro trabalhar.** Ele vende estrutura parada, financia a empresa que tem fila, compra e abre negócios. Na linha do tempo, toque em "As contas do ano" para ver quanto as empresas geraram e para onde foi.
 - **Todo botão responde.** O que não dá para fazer agora diz por quê, na hora do toque. Antes, a escolha só ficava apagada.
 - **Holding para quem está começando.** Custa a partir de R$ 10 mil, a estrutura cresce com o grupo, e um toque cria a holding e põe todas as suas empresas dentro.
-- **Todo botão responde.** Com uma pergunta do ano aberta, os botões do conselho e das empresas ficavam desligados sem dizer nada. Agora as preferências do conselho valem na hora, e o resto diz o motivo e leva até a pergunta.
+- **Todo botão responde.** Com uma pergunta do ano aberta, os botões do conselho e das empresas ficavam desligados sem dizer nada. Agora as preferências do conselho valem na hora, e o resto diz o motivo e leva até a pergunta. Uma faixa no alto das folhas avisa que há uma pergunta esperando.
 - **Obras de uma geração.** Água em toda casa, uma escola boa em cada bairro, ninguém sem teto, o rio no sertão e o último apagão: dez a quinze anos de obra, pagos ano a ano. Quem começa pode não ver o fim; quem herda continua.
 - **Gestora do patrimônio.** Uma empresa sua que aluga o imóvel parado, aplica o que sobra na conta e, se você deixar, compra imóveis para alugar.
 - **O caixa do grupo num toque.** Em Expansão, "Juntar" traz o que está livre em todas as empresas para a que paga as grandes obras.
