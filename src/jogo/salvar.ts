@@ -117,6 +117,8 @@ const Antepassado = z.object({
   jeito: z.optional(z.string()),
 });
 
+const Lacuna = { cena: z.string(), ano: z.number(), cidade: z.string(), nome: z.string(), genero: Genero };
+
 const Vida = z.object({
   versao: z.literal(VERSAO_ESTADO),
   semente: z.number(),
@@ -149,6 +151,8 @@ const Vida = z.object({
   morte: z.nullable(z.object({ idade: z.number(), ano: z.number(), causa: z.string(), categoria: z.string(), fonte: z.optional(z.number()) })),
   somaFelicidade: z.number(),
   proximoId: z.number(),
+  lacunas: z.optional(z.array(z.object(Lacuna))),
+  retorno: z.optional(z.object({ ...Lacuna, nasce: z.number(), volta: z.string(), feito: z.string() })),
   dinastia: z.optional(z.object({ geracao: z.number(), antepassados: z.array(Antepassado) })),
   ocupacoes: z.optional(z.array(z.object({ papel: z.string(), pessoa: z.number(), desde: z.number() }))),
   proximaPessoa: z.optional(z.number()),

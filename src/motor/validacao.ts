@@ -582,6 +582,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   for (const s of c.storylets) {
     const onde = nomeDe(s);
     const tipo = tipoDe(s);
+    if (s.lacuna && !c.porId.get(s.lacuna.volta)?.apenasAgendado) erro(onde, `a volta "${s.lacuna.volta}" não existe ou não é apenasAgendado`);
     if (s.apenasAgendado && !agendados.has(s.id)) erro(onde, 'é apenasAgendado, mas ninguém o agenda (storylet morto)');
     if (s.ator && s.ator.some((a) => PAIS_DE_FORA.has(a)) && !s.ator.every((a) => PAIS_DE_FORA.has(a))) erro(onde, 'atores de um tipo só: pessoas ou países de fora');
     if (s.idade && s.idade[1] > IDADE_MAXIMA) erro(onde, `idade máxima acima de ${IDADE_MAXIMA}`);

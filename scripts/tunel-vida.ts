@@ -1,3 +1,5 @@
+import { nascerDeRetorno, vidasDeRetorno } from '../src/motor/retorno.ts';
+import type { Retorno } from '../src/motor/tipos.ts';
 import { retomada } from '../src/motor/prazos.ts';
 import { compactarVida } from '../src/jogo/compacto.ts';
 import { contarLotes } from '../src/motor/controle.ts';
@@ -270,9 +272,9 @@ export function viver(c: Conteudo, e: EstadoVida, estrategia: Estrategia, robo: 
   return { toques, anosPorFase, operacoes, pais, grupo, fora, invariantes, exemploDeInvariante, msDaConferencia };
 }
 
-export function jogar(c: Conteudo, estrategia: Estrategia, semente: number, memoria: MemoriaJogador | undefined, origem?: EscolhaOrigem): Jogada {
+export function jogar(c: Conteudo, estrategia: Estrategia, semente: number, memoria: MemoriaJogador | undefined, origem?: EscolhaOrigem, retorno?: Retorno): Jogada {
   const t0 = performance.now();
-  const e = nascer(c, { semente, ano: ANO, ...(origem ? { origem } : {}) });
+  const e = retorno ? nascerDeRetorno(c, semente, retorno) : nascer(c, { semente, ano: ANO, ...(origem ? { origem } : {}) });
   const riquezaOrigem = (e.entidades['mae']?.n['dinheiro'] ?? 0) + (e.entidades['pai']?.n['dinheiro'] ?? 0);
   const r = viver(c, e, estrategia, criarRng(misturar(semente, 77)), memoria);
   return { e, toques: r.toques + 1, ms: performance.now() - t0 - r.msDaConferencia, riquezaOrigem, anosPorFase: r.anosPorFase, operacoes: r.operacoes, pais: r.pais, grupo: r.grupo, fora: r.fora, invariantes: r.invariantes, exemploDeInvariante: r.exemploDeInvariante, msDaConferencia: r.msDaConferencia };
@@ -1508,9 +1510,12 @@ function rodarJogador(c: Conteudo, t: Extract<Tarefa, { tipo: 'jogador' }>): DoJ
   const r: DoJogador = { tipo: 'jogador', vidas: [], seq: [], seqRegras: [], textos: [], saves: [], medido: medirBytes, ...etapas };
   let memoria = novaMemoria();
   const textosVistos = new Set<string>();
+  let porta: Retorno | undefined;
   try {
     for (let k = 0; k < t.vidas; k++) {
-      const j = jogar(c, t.estrategia, misturar(t.semente, t.idEstrategia, t.jogador, k), t.usarMemoria ? memoria : undefined);
+      const j = jogar(c, t.estrategia, misturar(t.semente, t.idEstrategia, t.jogador, k), t.usarMemoria ? memoria : undefined, undefined, porta);
+      // Uma em cada cinco vidas volta por uma lacuna da anterior, quando houve uma (retorno.ts).
+      porta = k % 5 === 3 ? vidasDeRetorno(j.e, c)[0] : undefined;
       if (medirBytes) {
         // O tamanho é o do texto que o jogo grava (compacto.ts), não o do estado na memória.
         const gravada = compactarVida(j.e) as { historico: unknown; nomes: unknown };

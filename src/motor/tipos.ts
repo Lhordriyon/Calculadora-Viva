@@ -190,6 +190,9 @@ export interface EstadoVida {
   proximoId: number;
   /** Quem veio antes, quando a vida continua a de um pai ou mãe (sem isso, é a primeira geração). */
   dinastia?: Dinastia;
+  /** As lacunas guardadas nesta família e, na vida que voltou, a que ela ocupa (retorno.ts). */
+  lacunas?: Lacuna[];
+  retorno?: Retorno;
   /** Quem ocupou cada papel (a identidade de pessoas), em ordem; o save de antes não tem. */
   ocupacoes?: Ocupacao[];
   /** O número da próxima pessoa que entrar na vida. */
@@ -214,6 +217,22 @@ export interface Antepassado {
   feito?: string;
   /** O costume que mais repetiu (costumes.ts). */
   jeito?: string;
+}
+
+/** O que quem viveu nunca soube: alguém ajudou e foi embora sem nome (retorno.ts). */
+export interface Lacuna {
+  cena: string;
+  ano: number;
+  cidade: string;
+  /** De quem é a lacuna. */
+  nome: string;
+  genero: Genero;
+}
+/** A vida que volta para ocupar uma lacuna: o ano em que nasce, a cena do encontro e o que ela já fez. */
+export interface Retorno extends Lacuna {
+  nasce: number;
+  volta: string;
+  feito: string;
 }
 
 export interface Dinastia {

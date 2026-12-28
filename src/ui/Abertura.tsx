@@ -1,3 +1,5 @@
+import { Retornos } from './Retornos.tsx';
+import type { Retorno } from '../motor/tipos.ts';
 import { useState } from 'preact/hooks';
 import type { TipoFamilia } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -12,6 +14,9 @@ interface Props {
   vidas: number;
   aviso: string | undefined;
   aoNascer: (origem?: EscolhaOrigem) => void;
+  /** As vidas que a anterior deixou em aberto (retorno.ts). */
+  retornos: readonly Retorno[];
+  aoVoltarNoTempo: (r: Retorno) => void;
   /** Vindo de "Nova vida": a escolha da origem já aberta. */
   escolherDeInicio?: boolean;
   /** Voltar para a vida que estava em andamento. */
@@ -91,7 +96,7 @@ function EscolherTalentos({ talentos, aoMudar }: { talentos: Talentos | undefine
 }
 
 /** Um toque para nascer; criar o personagem é opcional e fica recolhido. O que não for escolhido é sorteado. */
-export function Abertura({ conteudo, vidas, aviso, aoNascer, escolherDeInicio = false, aoVoltar }: Props) {
+export function Abertura({ conteudo, vidas, aviso, aoNascer, retornos, aoVoltarNoTempo, escolherDeInicio = false, aoVoltar }: Props) {
   const [escolhendo, setEscolhendo] = useState(escolherDeInicio);
   const [nome, setNome] = useState('');
   const [sobrenome, setSobrenome] = useState('');
@@ -136,6 +141,7 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, escolherDeInicio = 
           {aviso}
         </p>
       )}
+      <Retornos vidas={retornos} aoVoltar={aoVoltarNoTempo} />
       {escolhendo && (
         <section class="origem" aria-label="Criar o personagem">
           <fieldset>

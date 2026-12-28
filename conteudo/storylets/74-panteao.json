@@ -592,5 +592,302 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_conta_ja_paga",
+    "onde": "qualquer",
+    "idade": [
+      20,
+      80
+    ],
+    "peso": 26,
+    "tensao": 2,
+    "lacuna": {
+      "volta": "retorno_conta",
+      "feito": "pagou a conta de"
+    },
+    "condicoes": {
+      "patrimonio": {
+        "max": 60000
+      }
+    },
+    "texto": "Você contou o dinheiro duas vezes no corredor do pronto-socorro e faltava nas duas. Na janela, a atendente empurrou o papel de volta: “Já está pago.” Quem? Ela olhou para a porta, que ainda balançava.",
+    "resumo": "teve a conta paga por alguém que não deixou o nome",
+    "escolhas": [
+      {
+        "texto": "Correr até a rua",
+        "resumo": "correu atrás de quem pagou a conta",
+        "resultado": {
+          "texto": "Havia um ponto cheio, gente de costas e um ônibus fechando a porta. Você agradeceu em voz alta, para o ponto inteiro. Duas pessoas disseram “de nada”.",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Guardar o recibo",
+        "resumo": "guardou o recibo de uma conta que não pagou",
+        "resultado": {
+          "texto": "O recibo foi para a carteira. O nome de quem pagou está borrado, e você já tentou ler contra a lâmpada, contra o sol e de cabeça para baixo.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Pagar a conta do próximo",
+        "resumo": "pagou a conta de quem vinha atrás na fila",
+        "resultado": {
+          "texto": "Você pôs o dinheiro contado na janela para quem viesse depois e saiu depressa. Do lado de fora, entendeu por que a porta balançava.",
+          "efeitos": {
+            "felicidade": 7,
+            "dinheiro": -200
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carteira_devolvida",
+    "onde": "qualquer",
+    "idade": [
+      16,
+      85
+    ],
+    "peso": 4,
+    "tensao": 2,
+    "lacuna": {
+      "volta": "retorno_carteira",
+      "feito": "devolveu a carteira de"
+    },
+    "texto": "A carteira que você tinha dado por perdida apareceu na caixa do correio, com tudo dentro e uma coisa a mais: um papel dobrado, com uma letra que você não conhece. “Vai dar certo.”",
+    "resumo": "recebeu de volta a carteira, com um bilhete a mais",
+    "escolhas": [
+      {
+        "texto": "Comparar a letra com a de todo mundo",
+        "resumo": "procurou a letra do bilhete",
+        "resultado": {
+          "texto": "Vizinhos, o porteiro, a moça da farmácia: todo mundo escreveu uma lista de compras para você naquela semana. Nenhuma letra bateu. Você ficou com onze listas de compras.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Deixar o bilhete na carteira",
+        "resumo": "ficou com o bilhete na carteira",
+        "resultado": {
+          "texto": "Ele foi ficando mole nas dobras. Em certos dias, você abre a carteira só para conferir se ainda está escrito a mesma coisa.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mao_na_mochila",
+    "onde": "qualquer",
+    "idade": [
+      14,
+      80
+    ],
+    "peso": 4,
+    "tensao": 2,
+    "lacuna": {
+      "volta": "retorno_calcada",
+      "feito": "evitou o acidente de"
+    },
+    "texto": "O sinal abriu e você já estava com um pé na rua quando alguém puxou a sua mochila. O caminhão passou onde a sua cabeça ia estar. Quando você se virou, a calçada inteira olhava para o caminhão.",
+    "resumo": "escapou de um caminhão pela mão de alguém",
+    "escolhas": [
+      {
+        "texto": "Perguntar a um por um",
+        "resumo": "perguntou a cada um quem tinha puxado a mochila",
+        "resultado": {
+          "texto": "Ninguém tinha sido. Um menino disse que viu, e descreveu a pessoa com tantos detalhes que você percebeu que ele estava descrevendo você.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Sentar no meio-fio",
+        "resumo": "sentou no meio-fio até as pernas voltarem",
+        "resultado": {
+          "texto": "Alguém trouxe água com açúcar. As mãos demoraram a parar. A alça da mochila ficou torta para sempre, e você nunca mandou consertar.",
+          "efeitos": {
+            "felicidade": -1,
+            "saude": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_sem_nome",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      90
+    ],
+    "peso": 22,
+    "tensao": 2,
+    "lacuna": {
+      "volta": "retorno_carta",
+      "feito": "mandou a carta sem nome para"
+    },
+    "condicoes": {
+      "felicidade": {
+        "max": 62
+      }
+    },
+    "texto": "Chegou uma carta sem remetente. Duas linhas: “Naquele dia, eu estava lá. Você foi melhor do que lembra.” Você leu em pé, depois sentou, e passou a tarde tentando descobrir que dia era aquele.",
+    "resumo": "recebeu uma carta sem remetente",
+    "escolhas": [
+      {
+        "texto": "Decidir que dia era",
+        "resumo": "escolheu o dia de que a carta falava",
+        "resultado": {
+          "texto": "Você escolheu um. Talvez não fosse aquele. Mas você nunca mais se lembrou dele do jeito antigo.",
+          "efeitos": {
+            "felicidade": 7
+          }
+        }
+      },
+      {
+        "texto": "Escrever uma igual para alguém",
+        "resumo": "mandou uma carta sem nome",
+        "resultado": {
+          "texto": "Duas linhas, um selo, nenhum nome. Na semana seguinte, a pessoa que a recebeu passou por você na padaria, rindo sozinha para o pão.",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "retorno_conta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "Você estava em {eu.laco_cidade}, num corredor de pronto-socorro, por um corte à toa. Na sua frente, alguém contava o dinheiro pela segunda vez. Na ficha da janela, um nome: {eu.laco_nome}. Você não conhecia aquele rosto. A mão, sim, contava igual à sua.",
+    "resumo": "pagou no pronto-socorro a conta de {eu.laco_nome}",
+    "escolhas": [
+      {
+        "texto": "Pagar e sair pela porta de vaivém",
+        "resumo": "pagou a conta de {eu.laco_nome} e saiu sem dizer o nome",
+        "resultado": {
+          "texto": "A porta ainda balançava quando você ouviu passos correndo. Você entrou no primeiro ônibus. Pela janela, alguém agradecia ao ponto inteiro, e você disse “de nada” baixinho, para o vidro.",
+          "efeitos": {
+            "felicidade": 14,
+            "dinheiro": -400
+          }
+        }
+      },
+      {
+        "texto": "Pagar e borrar a assinatura",
+        "resumo": "borrou o próprio nome no recibo de {eu.laco_nome}",
+        "resultado": {
+          "texto": "Você passou o dedo na tinta fresca. A atendente viu e não disse nada. Era um borrão pequeno, do tamanho exato de um nome.",
+          "efeitos": {
+            "felicidade": 14,
+            "dinheiro": -400
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "retorno_carteira",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "Numa calçada de {eu.laco_cidade}, você quase pisou numa carteira. Dentro, documentos de {eu.laco_nome} e pouco dinheiro. O endereço ficava a três quadras. Por um instante você teve certeza de saber como era a caixa do correio.",
+    "resumo": "achou a carteira de {eu.laco_nome}",
+    "escolhas": [
+      {
+        "texto": "Escrever um bilhete e pôr dentro",
+        "resumo": "deixou um bilhete na carteira de {eu.laco_nome}",
+        "resultado": {
+          "texto": "Você escreveu a primeira coisa que veio: “Vai dar certo.” A caixa do correio era do jeito que você sabia que era.",
+          "efeitos": {
+            "felicidade": 14
+          }
+        }
+      },
+      {
+        "texto": "Devolver, com a letra disfarçada",
+        "resumo": "disfarçou a letra no bilhete para {eu.laco_nome}",
+        "resultado": {
+          "texto": "Você escreveu com a mão esquerda. “Vai dar certo.” Ficou uma letra que ninguém no mundo ia reconhecer, e era essa a letra certa.",
+          "efeitos": {
+            "felicidade": 14
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "retorno_calcada",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "Esquina cheia em {eu.laco_cidade}. O sinal abriu, e uma pessoa pôs o pé na rua sem olhar. Uma voz gritou “{eu.laco_nome}!” do outro lado. Você ouviu o caminhão antes de todo mundo, como quem já ouviu.",
+    "resumo": "puxou {eu.laco_nome} de volta para a calçada",
+    "escolhas": [
+      {
+        "texto": "Puxar pela mochila",
+        "resumo": "puxou {eu.laco_nome} pela mochila",
+        "resultado": {
+          "texto": "A alça entortou na sua mão. O caminhão passou, a calçada inteira olhou para ele, e você também olhou, para ser mais um.",
+          "efeitos": {
+            "felicidade": 14
+          }
+        }
+      },
+      {
+        "texto": "Puxar e trocar de calçada",
+        "resumo": "salvou {eu.laco_nome} e atravessou sem olhar para trás",
+        "resultado": {
+          "texto": "Você já estava na outra esquina quando as suas pernas perceberam. Um menino apontava para você. Você pôs o dedo na boca, e ele fez que sim.",
+          "efeitos": {
+            "felicidade": 14
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "retorno_carta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "Fazia semanas que um nome não saía da sua cabeça: {eu.laco_nome}, de {eu.laco_cidade}. Você nunca viu essa pessoa. Mesmo assim, lembrava de um dia dela inteiro, com o barulho da rua e tudo. Havia papel na gaveta, e um selo.",
+    "resumo": "escreveu a {eu.laco_nome} sem assinar",
+    "escolhas": [
+      {
+        "texto": "Escrever duas linhas",
+        "resumo": "mandou duas linhas a {eu.laco_nome}",
+        "resultado": {
+          "texto": "“Naquele dia, eu estava lá. Você foi melhor do que lembra.” Você ia assinar. A caneta falhou bem ali, e você deixou.",
+          "efeitos": {
+            "felicidade": 14
+          }
+        }
+      },
+      {
+        "texto": "Escrever dez páginas e mandar duas linhas",
+        "resumo": "rasgou dez páginas e mandou duas linhas a {eu.laco_nome}",
+        "resultado": {
+          "texto": "As dez páginas contavam tudo, e ninguém acreditaria. Você guardou só o que cabia: “Naquele dia, eu estava lá. Você foi melhor do que lembra.”",
+          "efeitos": {
+            "felicidade": 14
+          }
+        }
+      }
+    ]
   }
 ]

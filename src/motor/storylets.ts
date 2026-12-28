@@ -3,6 +3,7 @@
  * escolha e apresentação com escolha. Evento, ação e ação de personagem
  * passam todos por aqui.
  */
+import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
 import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
 import { atende, motivoBloqueio } from './condicoes.ts';
@@ -421,6 +422,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   entrada.resumo = renderizar(s.resumo, ctx);
   entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
   if (s.cobra) entrada.cobra = s.cobra;
+  guardarLacuna(e, s);
   // Pedir um tempo: a pergunta fica aberta até o prazo, e o silêncio também é uma resposta (prazos.ts).
   if (esc.espera) e.agenda.push({ evento: esc.espera.silencio, ano: e.ano + esc.espera.anos, origem: entrada.id, ...(ator ? { ator } : {}), responde: s.id });
   entrada.resultado = textoDoDesfecho(e, resultado, ctx) + paraOndeFoi(e, reg);

@@ -45,6 +45,9 @@ const PESSOA: Record<string, DefCampo> = {
   felicidade: { tipo: 'num', sistema: 'humor', limites: [0, 100] },
   inteligencia: { tipo: 'num', sistema: 'mente', limites: [0, 100] },
   aparencia: { tipo: 'num', sistema: 'corpo', limites: [0, 100] },
+  /** De quem é a lacuna que esta vida ocupa, e onde foi (retorno.ts). */
+  laco_nome: { tipo: 'texto', sistema: 'historia', derivado: true },
+  laco_cidade: { tipo: 'texto', sistema: 'historia', derivado: true },
   /** O plano que ganhou mais tempo (projetos.ts › responderAoPrazo). */
   plano_esticado: { tipo: 'texto', sistema: 'historia' },
   /** O plano cuja conta não fecha (pronoia.ts): o objetivo, para o texto. */
@@ -1042,6 +1045,10 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return en.tipo === 'pessoa' && ent !== 'eu' ? gostoDe(en) : '';
       case 'humor':
         return humorDe(e, ent, en);
+      case 'laco_nome':
+        return e.retorno?.nome ?? '';
+      case 'laco_cidade':
+        return e.retorno?.cidade ?? '';
       case 'plano_apertado':
         return e.historico.findLast((h) => h.ref === 'pronoia:avisou')?.texto ?? '';
       case 'eco':

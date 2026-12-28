@@ -163,6 +163,8 @@ export const GAIA = {
 } as const;
 /** Métis: o quanto cada bloco com acordo barateia a primeira geração de uma pesquisa, e o quanto cada sanção encarece. */
 export const CONTATO = { acordo: 0.07, sancao: 0.1 } as const;
+/** O retorno: quantas lacunas a família guarda, quantas vidas a porta oferece e a idade de quem volta no dia do encontro. */
+export const RETORNO = { guarda: 8, oferece: 3, idade: [18, 34] } as const;
 /** Pronoia: quantos anos do livro fazem o ritmo, quanto antes do prazo o aviso chega, o intervalo entre avisos e quanto o prazo estica. */
 export const PRONOIA = { olha: 5, avisa: [2, 5], intervalo: 8, estica: 1.6 } as const;
 /** Éris: até quantos anos atrás um motivo ainda acende uma briga, quanto dura o plano que alguém pagou, o intervalo entre brigas e a chance por ano. */

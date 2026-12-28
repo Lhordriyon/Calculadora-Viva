@@ -1,3 +1,5 @@
+import { nascerDeRetorno, vidasDeRetorno } from '../motor/retorno.ts';
+import type { Retorno } from '../motor/tipos.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
 import { avisarSeNaoGravar, carregar, confirmarAbertura, escreverSave, gravarJa, salvarDepois, type Save } from '../jogo/salvar.ts';
@@ -194,6 +196,18 @@ export function App() {
     setFolha(null);
   }
 
+  /** Quem joga volta por uma lacuna da vida que acabou (retorno.ts): outra família, antes daquele dia. */
+  function voltar(r: Retorno) {
+    tentar(() => {
+      const nova = nascerDeRetorno(conteudo, sementeNova(), r);
+      setEscolhendoVida(false);
+      vistas.current = 0;
+      guardar({ versao: save.versao, vida: nova, memoria: save.memoria, vidas: save.vidas, gravacao: novaGravacao(nova, save.memoria) });
+      comecarPartida(nova);
+      setFolha(null);
+    });
+  }
+
   /** O save que veio de fora (o menu confirma antes): a vida e a memória dele passam a ser as deste aparelho. */
   function importar(novo: Save) {
     vistas.current = novo.vida?.historico.length ?? 0;
@@ -307,6 +321,8 @@ export function App() {
         vidas={save.vidas}
         aviso={save.aviso}
         aoNascer={novaVida}
+        retornos={vida && !vida.vivo ? vidasDeRetorno(vida, conteudo) : []}
+        aoVoltarNoTempo={voltar}
         escolherDeInicio={escolhendoVida}
         {...(vida && escolhendoVida ? { aoVoltar: () => setEscolhendoVida(false) } : {})}
       />
@@ -351,6 +367,7 @@ export function App() {
           }}
           aoNovaVida={pedirNovaVida}
           aoContinuar={continuar}
+          aoVoltarNoTempo={voltar}
           gravadas={gravadas}
           aoImaginar={imaginar}
           despedida={despedida}

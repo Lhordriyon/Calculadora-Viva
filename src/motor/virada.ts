@@ -19,7 +19,8 @@ import { contexto } from './contexto.ts';
 import { aleatorio, criarRng, misturar, sortear } from './rng.ts';
 import { TROCA_DE_PAPEL } from './livro.ts';
 import { renderizar } from './texto.ts';
-import type { Antepassado, Entrada, EstadoVida, Genero } from './tipos.ts';
+import { vidasDeRetorno } from './retorno.ts';
+import type { Antepassado, Entrada, EstadoVida, Genero, Retorno } from './tipos.ts';
 
 export interface PontoDeVirada {
   origemId: number;
@@ -349,6 +350,9 @@ export interface ResumoVida {
   sonhos?: string[];
   /** Do berço ao fim, pelo lugar no país (lugar.ts): "Nasceu na metade de baixo do país e terminou no 1% mais rico". */
   lugar?: string;
+  /** O laço que esta vida fechou, e as vidas que a porta oferece (retorno.ts). */
+  laco?: string;
+  retornos: Retorno[];
   nome: string;
   nomeCompleto: string;
   genero: Genero;
@@ -478,6 +482,8 @@ export function resumirVida(e: EstadoVida, c: Conteudo): ResumoVida {
       const l = lugarNaVida(e);
       return l ? { lugar: l } : {};
     })(),
+    ...(e.retorno && e.historico.some((h) => h.ref === e.retorno!.volta) ? { laco: `Foi você quem ${e.retorno.feito} ${e.retorno.nome}, em ${e.retorno.ano}. ${e.retorno.nome} nunca soube.` } : {}),
+    retornos: vidasDeRetorno(e, c),
     geracao: e.dinastia?.geracao ?? 1,
     antepassados: e.dinastia?.antepassados ?? [],
     herdeiro: (() => {

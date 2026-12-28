@@ -1,3 +1,5 @@
+import { Retornos } from './Retornos.tsx';
+import type { Retorno } from '../motor/tipos.ts';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { formatarDinheiro } from '../motor/texto.ts';
 import type { ResumoVida } from '../motor/virada.ts';
@@ -28,6 +30,7 @@ interface Props {
   aoFechar: () => void;
   aoNovaVida: () => void;
   aoContinuar: () => void;
+  aoVoltarNoTempo: (r: Retorno) => void;
   /** As entradas das escolhas gravadas: só elas têm caminho não tomado. */
   gravadas?: ReadonlySet<number>;
   aoImaginar?: (entrada: number) => VidaNaoVivida | { erro: string };
@@ -54,7 +57,7 @@ function NaoVivida({ v, genero }: { v: VidaNaoVivida | { erro: string }; genero:
   );
 }
 
-export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, aoContinuar, gravadas, aoImaginar, despedida = false }: Props) {
+export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, aoContinuar, aoVoltarNoTempo, gravadas, aoImaginar, despedida = false }: Props) {
   const [naoVividas, setNaoVividas] = useState<Record<number, VidaNaoVivida | { erro: string }>>({});
   const [imagem, setImagem] = useState<{ blob: Blob; url: string } | null>(null);
   const [aviso, setAviso] = useState('');
@@ -159,6 +162,8 @@ export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, 
             ))}
           </ol>
         )}
+        {resumo.laco && <p class="nota">{resumo.laco}</p>}
+        {!resumo.herdeiro && <Retornos vidas={resumo.retornos} aoVoltar={aoVoltarNoTempo} />}
         {imagem && <img class="previa" src={imagem.url} alt="O cartão da vida em imagem, pronto para compartilhar" />}
         <div class="acoes">
           <button class="botao" type="button" disabled={!imagem} onClick={aoCompartilhar}>
