@@ -22,7 +22,7 @@ import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import type { DefSegredo } from './esquema.ts';
 import { ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
-import { CHANCE_DE_CONTAR, IDADE_DE_CONTAR, MAGOA_DA_VINGANCA, MAX_CHANCE_DE_CONTAR, PESO_DE_QUEM_NAO_E_O_ALVO } from './regras.ts';
+import { BOATO, CHANCE_DE_CONTAR, IDADE_DE_CONTAR, MAGOA_DA_VINGANCA, MAX_CHANCE_DE_CONTAR, PESO_DE_QUEM_NAO_E_O_ALVO } from './regras.ts';
 import { temRelacao } from './relacoes.ts';
 import { aleatorio, sortear, sortearIndice } from './rng.ts';
 import { capitalizar, renderizar } from './texto.ts';
@@ -124,7 +124,7 @@ function ouvintesDe(e: EstadoVida, def: DefSegredo, quem: string, alvo: string):
 }
 
 /** Quem ficou sabendo pela boca de outra pessoa: a entrada (com a de quando a outra soube de causa), a marca e a confiança. */
-function contar(e: EstadoVida, def: DefSegredo, fonte: string, ouvinte: string, origem: number | null | undefined): void {
+function contar(e: EstadoVida, c: Conteudo, def: DefSegredo, fonte: string, ouvinte: string, origem: number | null | undefined): void {
   const entrada = novaEntrada(e, {
     tipo: 'npc',
     causa: 'regra',
@@ -141,6 +141,10 @@ function contar(e: EstadoVida, def: DefSegredo, fonte: string, ouvinte: string, 
   entrada.texto = capitalizar(renderizar(sortear(e.rng, def.soube.textos), ctx)).trim();
   entrada.resumo = renderizar(def.soube.resumo, ctx);
   lancar(e, entrada, reg);
+  // Depois de algumas bocas, a história volta maior do que saiu (Pheme): uma vez por segredo.
+  const instancia = `${REF_SOUBE}#${def.id}`;
+  const bocas = e.historico.filter((h) => h.instancia === instancia).length;
+  if (bocas === BOATO.bocas && c.porId.has('o_boato_cresceu') && !e.agenda.some((a) => a.evento === 'o_boato_cresceu')) e.agenda.push({ evento: 'o_boato_cresceu', ano: e.ano + 1, origem: entrada.id, ator: ouvinte, fonte });
 }
 
 /** Quem sabe pela circunstância (a condição `sabem` do tema, com a pessoa de ator) passa a saber, numa entrada calada. */
@@ -197,7 +201,7 @@ export function anoDosSegredos(e: EstadoVida, c: Conteudo): void {
         e.agenda.push({ evento: def.revelacao, ano: e.ano, origem: origem ?? null, ator: alvo, fonte: quem });
         break;
       }
-      contar(e, def, quem, ouvinte, origem);
+      contar(e, c, def, quem, ouvinte, origem);
     }
   }
 }

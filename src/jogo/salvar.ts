@@ -153,6 +153,7 @@ const Vida = z.object({
   proximoId: z.number(),
   lacunas: z.optional(z.array(z.object(Lacuna))),
   retorno: z.optional(z.object({ ...Lacuna, nasce: z.number(), volta: z.string(), feito: z.string() })),
+  povo: z.optional(z.object({ costume: z.string(), cidade: z.string(), desde: z.number(), por: z.string(), origem: z.number(), marco: z.number() })),
   dinastia: z.optional(z.object({ geracao: z.number(), antepassados: z.array(Antepassado) })),
   ocupacoes: z.optional(z.array(z.object({ papel: z.string(), pessoa: z.number(), desde: z.number() }))),
   proximaPessoa: z.optional(z.number()),

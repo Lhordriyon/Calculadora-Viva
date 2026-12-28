@@ -14,6 +14,7 @@
  * quem joga escolhe as políticas pela folha País. Cada mudança fica no livro
  * com a causa: o voto, a eleição, a reforma, o decreto, o choque de fora.
  */
+import { pesoNoPreco } from './camadas.ts';
 import { desgasteDoPoder } from './poder.ts';
 import { moraFora } from './fora.ts';
 import { POLITICAS, type Fase, type Politica } from './constantes.ts';
@@ -821,7 +822,7 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
       REPASSE_DO_CAMBIO * 100 * fora.cambio +
       0.5 * efeito('inflacao') +
       // Dinheiro demais atrás de coisa de menos (moeda.ts): a emissão e o crédito fácil viram preço.
-      MOEDA.naInflacao * (n['moeda'] ?? 0),
+      MOEDA.naInflacao * (n['moeda'] ?? 0) * pesoNoPreco(e),
     0.5,
     30,
   );

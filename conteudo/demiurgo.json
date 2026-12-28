@@ -77,11 +77,22 @@
       "id": "sabe",
       "motor": "Pheme",
       "se": {
-        "marcas": [
-          "ator.sabe_divida"
+        "algumaMarca": [
+          "ator.sabe_divida",
+          "ator.sabe_caso",
+          "ator.sabe_festa",
+          "ator.sabe_esquema"
         ]
       },
-      "texto": "{ator} sabe da sua dívida e falou do tempo duas vezes antes de sentar, como quem não sabe."
+      "texto": "{ator} sabe de uma coisa sua que você nunca contou, e falou do tempo duas vezes antes de sentar, como quem não sabe.",
+      "atores": [
+        "colega"
+      ],
+      "idade": [
+        17,
+        92
+      ],
+      "peso": 70
     },
     {
       "id": "plano",
@@ -304,7 +315,7 @@
           "resumo": "recusou assinar para {ator} o que não tinha visto",
           "costume": "firme",
           "resultado": {
-            "texto": "\"Era só uma assinatura\", disse {ator}. Era. Você pensou no seu nome, que são só dezesseis letras, e no quanto elas pesam juntas.",
+            "texto": "\"Era só uma assinatura\", disse {ator}. Era. Você pensou no seu nome, que cabe em meia linha, e no quanto ele pesa inteiro.",
             "efeitos": {
               "ator.vinculo": -4,
               "ator.magoa": 4,

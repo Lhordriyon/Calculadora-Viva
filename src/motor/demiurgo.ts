@@ -12,7 +12,8 @@ export interface PecasDoDemiurgo {
   atores: NonNullable<Storylet['ator']>;
   idade: [number, number];
   peso: number;
-  motivos: { id: string; motor: string; se: Condicoes; texto: string }[];
+  /** O motivo raro pode trazer quem mais chega por ele, a idade e o peso dele. */
+  motivos: { id: string; motor: string; se: Condicoes; texto: string; atores?: NonNullable<Storylet['ator']>; idade?: [number, number]; peso?: number }[];
   mundos: { id: string; motor: string; se?: Condicoes; texto: string }[];
   pedidos: { id: string; motor: string; combina: string[]; texto: string; resumo: string; escolhas: NonNullable<Storylet['escolhas']> }[];
 }
@@ -31,10 +32,10 @@ export function comporCenas(p: PecasDoDemiurgo): Storylet[] {
       return {
         id: `demiurgo_${pedido.id}_${motivo.id}`,
         onde: 'qualquer',
-        ator: p.atores,
-        idade: p.idade,
+        ator: [...p.atores, ...(motivo.atores ?? [])],
+        idade: motivo.idade ?? p.idade,
         condicoes: motivo.se,
-        peso: p.peso,
+        peso: motivo.peso ?? p.peso,
         trechos: { mundo: mundos.map((m) => ({ ...(m.se ? { se: m.se } : {}), texto: m.texto })) },
         texto: `${motivo.texto} {mundo} ${pedido.texto}`,
         resumo: pedido.resumo,

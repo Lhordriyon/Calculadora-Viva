@@ -674,6 +674,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     ...lembradoPor(antiga, c),
   };
   e.dinastia = { geracao, antepassados: [...(antiga.dinastia?.antepassados ?? []), antepassado] };
+  if (antiga.povo) e.povo = antiga.povo;
   if (antiga.lacunas) e.lacunas = antiga.lacunas;
 
   const ela = velho.genero === 'f';

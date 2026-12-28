@@ -37,6 +37,7 @@ import { regraDaPesquisa } from './pesquisa.ts';
 import { regraDaGuerra } from './guerra.ts';
 import { regraDaCarreira } from './carreira.ts';
 import { anoDosConflitos } from './eris.ts';
+import { anoDosPovos, povoNoHumor } from './ethnos.ts';
 import { anoDoEco } from './eco.ts';
 import { anoDaImitacao } from './mimesis.ts';
 import { anoDaFaculdade } from './faculdade.ts';
@@ -168,7 +169,7 @@ export function felicidadeDeBase(e: EstadoVida, c: Conteudo): number {
   const padrao = e.idade >= 18 ? FELICIDADE_DO_PADRAO[padraoDe(e)] : 0;
   // A casa onde mora, o carro, o iate: os bens de quem joga deixam a vida mais confortável (com teto).
   const bens = PESO_CONFORTO_BENS * confortoDosBens(e, c);
-  return FELICIDADE_BASE + (traco?.base ?? 0) + padrao + bens - rotinaNoHumor(e) + (Math.min(media, TETO_VINCULO_FELICIDADE) - 50) * PESO_VINCULO_FELICIDADE;
+  return FELICIDADE_BASE + (traco?.base ?? 0) + padrao + bens + povoNoHumor(e) - rotinaNoHumor(e) + (Math.min(media, TETO_VINCULO_FELICIDADE) - 50) * PESO_VINCULO_FELICIDADE;
 }
 
 /** Até onde o corpo cresce na casa em que se cresceu. O posto de saúde que funciona encolhe a diferença da casa pobre. */
@@ -317,6 +318,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     anoDaImitacao(x.e, x.c);
     anoDoEco(x.e, x.c);
     anoDosConflitos(x.e, x.c);
+    anoDosPovos(x.e, x.c);
   },
   trabalho: (x) => regraDoTrabalho(x.e, x.c, x.fase!, x.reg),
   carreira: (x) => {

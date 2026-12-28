@@ -165,6 +165,12 @@ export const GAIA = {
 export const CONTATO = { acordo: 0.07, sancao: 0.1 } as const;
 /** O retorno: quantas lacunas a família guarda, quantas vidas a porta oferece e a idade de quem volta no dia do encontro. */
 export const RETORNO = { guarda: 8, oferece: 3, idade: [18, 34] } as const;
+/** As camadas do dinheiro (camadas.ts): as partes com o juro neutro, o quanto cada ponto de juro real move, o alcance e o peso na taxa do título. */
+export const CAMADAS = { conta: 0.3, fundos: 0.3, titulos: 0.6, passo: 0.02, alcance: 5, noTitulo: 5 } as const;
+/** Ethnos: as idades de um costume em que ele muda de tamanho, e o que ele soma à crença e ao dia de quem mora perto. */
+export const ETHNOS = { marcos: [10, 30, 60, 100], naCrenca: 4, noHumor: 2 } as const;
+/** Pheme: quantas bocas até a história voltar maior. */
+export const BOATO = { bocas: 2 } as const;
 /** Pronoia: quantos anos do livro fazem o ritmo, quanto antes do prazo o aviso chega, o intervalo entre avisos e quanto o prazo estica. */
 export const PRONOIA = { olha: 5, avisa: [2, 5], intervalo: 8, estica: 1.6 } as const;
 /** Éris: até quantos anos atrás um motivo ainda acende uma briga, quanto dura o plano que alguém pagou, o intervalo entre brigas e a chance por ano. */

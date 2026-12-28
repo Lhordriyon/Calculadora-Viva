@@ -9,6 +9,7 @@
  * (pais.ts › anoDoPais sorteia e sente na economia; aqui, quem perde). Quem tem título perde parte do valor, a renda
  * fixa também, a dívida do país encolhe e a notícia aponta quem a levou até ali.
  */
+import { procuraPorTitulo } from './camadas.ts';
 import { titulosDe, valorDosTitulos } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { idLivre } from './contratos.ts';
@@ -45,7 +46,7 @@ function riscoDaDivida(e: EstadoVida): number {
  * do prazo e o risco da dívida, menos o imposto de renda do cupom.
  */
 export function taxaDoTitulo(e: EstadoVida, anos: number): number {
-  const bruta = juroReal(e) + TAXA_DO_TITULO.premioPorAno * anos + riscoDaDivida(e);
+  const bruta = juroReal(e) + TAXA_DO_TITULO.premioPorAno * anos + riscoDaDivida(e) + procuraPorTitulo(e);
   return Math.max(TAXA_DO_TITULO.piso, Math.round(bruta * (1 - TAXA_DO_TITULO.imposto) * 10) / 10);
 }
 

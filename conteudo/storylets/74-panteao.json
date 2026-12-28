@@ -889,5 +889,286 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_boato_cresceu",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "irmao",
+      "amigo",
+      "amor",
+      "filho",
+      "colega",
+      "chefe",
+      "ex"
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "ator.rompido"
+      ]
+    },
+    "texto": "{ator} contou para você a história que ouviu de {fonte}. Era sobre você. Tinha saído de um tamanho e voltou de outro: agora havia uma mala, uma moto e uma frase que você nunca disse, e que era melhor do que a sua.",
+    "resumo": "ouviu de {ator} a própria história, aumentada",
+    "escolhas": [
+      {
+        "texto": "Tirar só a mala e a moto",
+        "resumo": "tirou do boato a mala e a moto",
+        "resultado": {
+          "texto": "Você corrigiu os enfeites. No silêncio que veio, {ator} contou o que tinha sobrado da história, e era a parte verdadeira.",
+          "efeitos": {
+            "ator.confianca": 4,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Ficar com a versão da moto",
+        "resumo": "deixou o boato correr com a moto",
+        "resultado": {
+          "texto": "A moto pegou. Meses depois, um desconhecido perguntou de que cor ela era. Você respondeu sem pensar.",
+          "efeitos": {
+            "ator.confianca": -4,
+            "felicidade": 3
+          }
+        },
+        "costume": "folga"
+      },
+      {
+        "texto": "Perguntar a {fonte} de onde veio a mala",
+        "resumo": "foi perguntar da mala a {fonte}",
+        "resultado": {
+          "texto": "“Ficava melhor com a mala”, disse {fonte}, sem vergonha nenhuma. Desde então, você conta as coisas a {fonte} já sem mala.",
+          "efeitos": {
+            "aoOutro": {
+              "confianca": -6,
+              "magoa": 4
+            },
+            "ator.confianca": 3
+          }
+        },
+        "costume": "firme"
+      }
+    ]
+  },
+  {
+    "id": "a_panela_na_calcada",
+    "idade": [
+      18,
+      75
+    ],
+    "condicoes": {
+      "lugar.exterior": false,
+      "semMarcas": [
+        "comecou_um_costume"
+      ]
+    },
+    "peso": 14,
+    "tensao": 1,
+    "texto": "Acabou a luz na rua inteira. Aos poucos, as pessoas puseram cadeira na calçada. Alguém trouxe uma panela, alguém trouxe um violão com cinco cordas, e um menino riscou um campo no asfalto com um pedaço de tijolo. Quando a luz voltou, ninguém entrou.",
+    "resumo": "ficou na calçada quando a luz voltou",
+    "escolhas": [
+      {
+        "texto": "Marcar a panela para o ano que vem",
+        "resumo": "marcou uma sopa na rua para o ano seguinte",
+        "resultado": {
+          "texto": "No ano seguinte vieram onze pessoas e três panelas. Uma era a mesma, com um amassado que todo mundo passou a procurar.",
+          "efeitos": {
+            "felicidade": 5,
+            "marcas": [
+              "comecou_um_costume"
+            ],
+            "eu.costume_da_rua": {
+              "definir": "a sopa da rua"
+            }
+          }
+        }
+      },
+      {
+        "texto": "Marcar a cantoria, com cinco cordas",
+        "resumo": "marcou uma cantoria na rua para o ano seguinte",
+        "resultado": {
+          "texto": "Alguém ofereceu a sexta corda. A rua votou e recusou. Desde aquela noite, o violão da calçada tem cinco.",
+          "efeitos": {
+            "felicidade": 5,
+            "marcas": [
+              "comecou_um_costume"
+            ],
+            "eu.costume_da_rua": {
+              "definir": "a cantoria das cinco cordas"
+            }
+          }
+        }
+      },
+      {
+        "texto": "Marcar o jogo no campo de tijolo",
+        "resumo": "marcou um jogo na rua para o ano seguinte",
+        "resultado": {
+          "texto": "O campo tem um poste no meio. O poste joga para os dois times, e já fez mais gols que você.",
+          "efeitos": {
+            "felicidade": 5,
+            "marcas": [
+              "comecou_um_costume"
+            ],
+            "eu.costume_da_rua": {
+              "definir": "o jogo do poste"
+            }
+          }
+        }
+      },
+      {
+        "texto": "Entrar e aproveitar a luz",
+        "resumo": "entrou quando a luz voltou",
+        "resultado": {
+          "texto": "Da janela, você ouviu a rua por mais uma hora. No outro dia havia um risco de tijolo na sua calçada, apontando para a porta.",
+          "efeitos": {
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_povo_da_rua_1",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "texto": "Faz mais de dez anos que existe: {eu.povo_costume}. Este ano choveu, e você foi até a calçada só para avisar que não ia ter. Havia vinte pessoas debaixo de uma lona, esperando, {espera}.",
+    "resumo": "viu o costume da rua passar dos dez anos",
+    "escolhas": [
+      {
+        "texto": "Entrar debaixo da lona",
+        "resumo": "ficou na chuva pelo costume da rua",
+        "resultado": {
+          "texto": "Coube. Sempre cabia mais um, e o último ficava com a goteira. Você ficou com a goteira.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Trazer mais uma lona",
+        "resumo": "levou uma lona para o costume da rua",
+        "resultado": {
+          "texto": "Era uma lona azul. Dois anos depois, alguém explicou a uma visita que tinha de ser azul, que sempre foi.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": 1,
+            "dinheiro": -150
+          }
+        }
+      }
+    ],
+    "trechos": {
+      "espera": [
+        {
+          "se": {
+            "eu.costume_da_rua": "a sopa da rua"
+          },
+          "texto": "com onze panelas tampadas e uma colher só"
+        },
+        {
+          "se": {
+            "eu.costume_da_rua": "o jogo do poste"
+          },
+          "texto": "já divididas em dois times, com o poste no meio"
+        },
+        {
+          "texto": "em silêncio, como se o silêncio também fizesse parte"
+        }
+      ]
+    }
+  },
+  {
+    "id": "o_povo_da_rua_2",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "texto": "Há mais de trinta anos existe: {eu.povo_costume}. A linha do ônibus muda de rua nesse dia, sem ninguém pedir. Na padaria, uma moça contou a você como tudo começou. Não foi nada daquilo.",
+    "resumo": "ouviu uma versão nova de como o costume da rua começou",
+    "escolhas": [
+      {
+        "texto": "Contar como foi de verdade",
+        "resumo": "contou a versão verdadeira do costume",
+        "resultado": {
+          "texto": "Ela ouviu com educação. “A minha avó conta diferente”, disse, e embrulhou o pão. A versão da avó tinha uma enchente.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pedir que ela conte de novo",
+        "resumo": "pediu para ouvir de novo a história do costume",
+        "resultado": {
+          "texto": "Da segunda vez havia uma enchente e um cavalo branco. Você achou o cavalo melhor que a verdade, e foi com ele para casa.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_povo_da_rua_3",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "texto": "Sessenta anos: {eu.povo_costume}. A prefeitura quis pôr no calendário e precisava do nome de quem começou. Perguntaram na rua inteira. Todo mundo sabia, e cada um sabia de uma pessoa diferente.",
+    "resumo": "viu a cidade procurar quem tinha começado o costume",
+    "escolhas": [
+      {
+        "texto": "Dizer o nome de {eu.povo_por}",
+        "resumo": "pôs um nome no costume da rua",
+        "resultado": {
+          "texto": "Fizeram uma placa. Na semana seguinte, alguém pôs uma planta na frente dela, sem maldade, porque ali batia sol.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que foi a rua",
+        "resumo": "disse que foi a rua que começou",
+        "resultado": {
+          "texto": "O funcionário escreveu “a rua” no campo do nome e pediu o documento. Você apontou para o chão, e ele carimbou.",
+          "efeitos": {
+            "felicidade": 7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_povo_da_rua_4",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Cem anos: {eu.povo_costume}. Numa cidade longe, um desconhecido ouviu você falar duas frases e perguntou se era de lá. Você disse que sim. Ele não perguntou a cidade: perguntou se ainda tinha lona azul.",
+    "resumo": "descobriu que a gente da sua rua se reconhece longe",
+    "escolhas": [
+      {
+        "texto": "Responder com a história do cavalo",
+        "resumo": "contou longe de casa a história da rua",
+        "resultado": {
+          "texto": "Ele conhecia a do cavalo. Conhecia também um verso que se perdeu na sua rua antes de você nascer, e cantou baixo, para você levar de volta.",
+          "efeitos": {
+            "felicidade": 9
+          }
+        }
+      },
+      {
+        "texto": "Convidar para o próximo",
+        "resumo": "convidou um desconhecido para o costume da rua",
+        "resultado": {
+          "texto": "Ele veio, com a filha. Ela perguntou onde ficava o amassado da panela, e três pessoas apontaram para três panelas.",
+          "efeitos": {
+            "felicidade": 9,
+            "eu.influencia": 2
+          }
+        }
+      }
+    ]
   }
 ]

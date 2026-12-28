@@ -1,3 +1,4 @@
+import { agregados } from '../motor/camadas.ts';
 import { crencaDe, fraseDaCrenca } from '../motor/doxa.ts';
 import { anosAteAProximaEra, eraDe } from '../motor/eras.ts';
 import { useState } from 'preact/hooks';
@@ -259,9 +260,11 @@ function linhasDaMoeda(vida: EstadoVida): { nome: string; valor: string; nota: s
   const { emitido, inflacao } = dinheiroDoAno(vida);
   const medida = x >= 6 ? `${num(x)}% acima do que a economia precisa: os preços sobem` : x <= -6 ? `${num(-x)}% abaixo do que a economia precisa: o crédito some` : 'na medida do que a economia precisa';
   const bc = emitido > 0 ? `emitiu ${formatarDinheiro(emitido)}` : emitido < 0 ? `enxugou ${formatarDinheiro(-emitido)}` : 'não emitiu';
+  const k = agregados(vida);
   return [
     { nome: 'Dinheiro circulando', valor: formatarDinheiro(vida.entidades['mercado']!.n['dinheiro'] ?? 0), nota: `nas mãos das empresas e das famílias; ${medida}` },
     { nome: 'Banco Central', valor: `${bc} no ano`, nota: `a inflação levou ${formatarDinheiro(inflacao)} do dinheiro de todo mundo, e foi para quem emitiu` },
+    { nome: 'Onde o dinheiro dorme', valor: `M1 ${formatarDinheiro(k.m1)} · M2 ${formatarDinheiro(k.m2)}`, nota: `M3 ${formatarDinheiro(k.m3)} · M4 ${formatarDinheiro(k.m4)}. Da conta à poupança, aos fundos e aos títulos: juro alto põe para dormir, juro baixo põe na rua, e na rua vira preço` },
   ];
 }
 

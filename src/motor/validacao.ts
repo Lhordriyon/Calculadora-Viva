@@ -801,7 +801,7 @@ function verificarTextos(
 ): void {
   const extras = new Set([...Object.keys(s.valores ?? {}), ...Object.keys(s.trechos ?? {})]);
   // A revelação de um segredo sabe quem contou: o texto chama essa pessoa de {fonte}.
-  if (c.mundo.segredos.some((x) => x.revelacao === s.id) || CENAS_DE_DOIS.has(s.id)) extras.add(FONTE);
+  if (c.mundo.segredos.some((x) => x.revelacao === s.id) || CENAS_DE_DOIS.has(s.id) || s.id === 'o_boato_cresceu') extras.add(FONTE);
   const blocos = blocosDe(s, onde);
   if (blocos.some((b) => b.efeitos.transferir)) extras.add('transferido');
   // O empréstimo entre pessoas: quanto foi emprestado, acertado ou perdoado.

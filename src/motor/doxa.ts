@@ -4,6 +4,7 @@
  * medo, a pobreza e a escola; a queda de quem joga por escândalo pesa também. Quem está no poder ganha voto num país que
  * acredita; quem vem de fora ganha num país que cansou. Na epidemia, quem não acredita no posto não vai ao posto.
  */
+import { povoNaCrenca } from './ethnos.ts';
 import { definirNumero } from './livro.ts';
 import { DOXA } from './regras.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
@@ -15,7 +16,7 @@ export function alvoDaCrenca(e: EstadoVida): number {
   const n = e.entidades['pais']?.n ?? {};
   const escandalo = e.historico.some((h) => h.ref === 'queda_do_cargo' && e.ano - h.ano <= DOXA.memoria) ? DOXA.escandalo : 0;
   const alvo =
-    50 + ((n['aprovacao'] ?? 50) - 50) * 1.1 - ((n['inflacao'] ?? 4) - 4) * 3 - ((n['violencia'] ?? 22) - 20) * 1.2 - ((n['pobreza'] ?? 25) - 22) * 0.8 + ((n['educacao'] ?? 50) - 55) * 0.4 - escandalo;
+    50 + ((n['aprovacao'] ?? 50) - 50) * 1.1 - ((n['inflacao'] ?? 4) - 4) * 3 - ((n['violencia'] ?? 22) - 20) * 1.2 - ((n['pobreza'] ?? 25) - 22) * 0.8 + ((n['educacao'] ?? 50) - 55) * 0.4 - escandalo + povoNaCrenca(e);
   return Math.max(0, Math.min(100, alvo));
 }
 

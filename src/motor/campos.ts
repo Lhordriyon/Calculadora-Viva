@@ -48,6 +48,11 @@ const PESSOA: Record<string, DefCampo> = {
   /** De quem é a lacuna que esta vida ocupa, e onde foi (retorno.ts). */
   laco_nome: { tipo: 'texto', sistema: 'historia', derivado: true },
   laco_cidade: { tipo: 'texto', sistema: 'historia', derivado: true },
+  /** O costume que quem joga começou na rua (ethnos.ts), e o que o texto diz dele: o nome, os anos e quem começou. */
+  costume_da_rua: { tipo: 'texto', sistema: 'historia' },
+  povo_costume: { tipo: 'texto', sistema: 'historia', derivado: true },
+  povo_anos: { tipo: 'num', sistema: 'historia', derivado: true },
+  povo_por: { tipo: 'texto', sistema: 'historia', derivado: true },
   /** O plano que ganhou mais tempo (projetos.ts › responderAoPrazo). */
   plano_esticado: { tipo: 'texto', sistema: 'historia' },
   /** O plano cuja conta não fecha (pronoia.ts): o objetivo, para o texto. */
@@ -1045,6 +1050,12 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return en.tipo === 'pessoa' && ent !== 'eu' ? gostoDe(en) : '';
       case 'humor':
         return humorDe(e, ent, en);
+      case 'povo_costume':
+        return e.povo?.costume ?? '';
+      case 'povo_anos':
+        return e.povo ? e.ano - e.povo.desde : 0;
+      case 'povo_por':
+        return e.povo?.por ?? '';
       case 'laco_nome':
         return e.retorno?.nome ?? '';
       case 'laco_cidade':

@@ -20,6 +20,7 @@
  * do mercado (ou do país de fora que compra), os custos vão para o mercado, o imposto para o Tesouro e os dividendos
  * para quem joga (a parte dele) e para os outros sócios.
  */
+import { pesoNoCredito } from './camadas.ts';
 import { moraFora } from './fora.ts';
 import { caixaSolto, fronteiraEm, valorDasParticipacoes } from './campos.ts';
 import { distribuicao, remunerar, sisicAtivo } from './mandato-sisic.ts';
@@ -807,7 +808,7 @@ export function limiteDeCredito(c: Conteudo, emp: Entidade, e?: EstadoVida): num
   const estrutura = (emp.n['capacidade'] ?? 0) * economiaDo(c.setores.get(emp.t['setor'] ?? '')).giro;
   // A influência de negócios (o tamanho do grupo, o truste) faz o banco emprestar mais.
   const nome = e ? 1 + influenciaNegocios(e) / 100 : 1;
-  return Math.max(0, nome * (CREDITO_DA_EMPRESA.vezesOLucro * Math.max(0, emp.n['lucro'] ?? 0) + CREDITO_DA_EMPRESA.daEstrutura * estrutura) - (emp.n['divida'] ?? 0));
+  return Math.max(0, nome * (e ? pesoNoCredito(e) : 1) * (CREDITO_DA_EMPRESA.vezesOLucro * Math.max(0, emp.n['lucro'] ?? 0) + CREDITO_DA_EMPRESA.daEstrutura * estrutura) - (emp.n['divida'] ?? 0));
 }
 
 /** A disputa em palavras (a folha Dinheiro). */
