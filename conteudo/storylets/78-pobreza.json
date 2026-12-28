@@ -299,7 +299,7 @@
       18,
       75
     ],
-    "peso": 65,
+    "peso": 200,
     "condicoes": {
       "patrimonio": {
         "max": 20000
@@ -405,7 +405,7 @@
       18,
       60
     ],
-    "peso": 60,
+    "peso": 160,
     "condicoes": {
       "patrimonio": {
         "max": 40000
@@ -460,7 +460,7 @@
       18,
       60
     ],
-    "peso": 60,
+    "peso": 200,
     "condicoes": {
       "patrimonio": {
         "max": 20000
@@ -585,17 +585,21 @@
     "onde": "qualquer",
     "tipo": "npc",
     "ator": [
-      "filho"
+      "filho",
+      "irmao"
     ],
     "idade": [
-      20,
+      12,
       60
     ],
-    "peso": 95,
+    "peso": 120,
     "condicoes": {
+      "classe_origem": {
+        "max": 2
+      },
       "ator.idade": {
-        "min": 4,
-        "max": 10
+        "min": 3,
+        "max": 11
       },
       "patrimonio": {
         "max": 20000
@@ -667,7 +671,8 @@
     "apenasAgendado": true,
     "tipo": "npc",
     "ator": [
-      "filho"
+      "filho",
+      "irmao"
     ],
     "texto": "{ator} apagou todas as luzes da casa de propósito e acendeu uma vela. “É a melhor lembrança que eu tenho.” Para você, foi uma das piores noites da vida. {ator} faz um elefante na parede e espera.",
     "resumo": "passou outra noite de vela com {ator}",
@@ -868,7 +873,7 @@
       19,
       60
     ],
-    "peso": 55,
+    "peso": 120,
     "condicoes": {
       "classe_origem": {
         "max": 2

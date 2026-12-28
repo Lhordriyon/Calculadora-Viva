@@ -131,6 +131,12 @@ export const CASA_SEM_TRABALHO = 3;
 export const RESERVA_DO_APERTO = 20_000;
 export const APERTO_NO_CORPO = 0.5;
 export const FOME_NO_CORPO = 1.8;
+/** Até esta idade, a casa de quem nasceu desta classe para cima ainda segura as contas. */
+export const IDADE_SEM_A_CASA = 25;
+export const CLASSE_QUE_SUSTENTA = 3;
+/** A cada ano de aperto, a chance de ele virar cena, e as cenas, na ordem em que têm a vez. */
+export const CHANCE_DA_CENA_DO_APERTO = 0.35;
+export const CENAS_DO_APERTO: readonly string[] = ['a_noite_da_vela', 'o_dente_da_frente', 'o_pacote_pequeno', 'a_caminhada_ate_a_vaga'];
 
 /**
  * As épocas (eras.ts): o que o país aprende por ano. Com a tecnologia em 50 e sem laboratório de quem joga, é 1 por ano,

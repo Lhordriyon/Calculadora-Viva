@@ -13,19 +13,55 @@ export const HOJE = 2026;
 
 interface Invento {
   desde: number;
+  pistas: Pista[];
   re: RegExp;
 }
 type Inventos = Mundo['inventos'];
 const PRONTOS = new WeakMap<Inventos, Invento[]>();
+/**
+ * O pedaço fixo mais comprido de uma expressão ("bondes?" → "bonde"): se ele não está no texto, a expressão não casa, e
+ * nem é testada. Sem pedaço fixo (a alternativa solta), devolve o vazio, que está em todo texto.
+ */
+export function pistaDe(expressao: string): string {
+  let s = expressao;
+  for (let antes = ''; antes !== s; ) s = (antes = s).replace(/\((?:[^()\\]|\\.)*\)[?*]?|\[[^\]]*\][?*]?/g, '\0');
+  s = s.replace(/\\[pP]\{[^}]*\}[?*]?|\\.[?*]?|.[?*]|\{[^}]*\}/gu, '\0');
+  if (s.includes('|')) return '';
+  return s.split(/[\0.+^$]/).reduce((a, b) => (b.length > a.length ? b : a), '').toLowerCase();
+}
+/** As pistas são centenas e os textos, milhares: antes de procurar a palavra, confere se as três primeiras letras dela passam pelo texto. */
+interface Pista {
+  texto: string;
+  marca: number;
+}
+const marcaEm = (s: string, i: number): number => (s.charCodeAt(i) * 961 + s.charCodeAt(i + 1) * 31 + s.charCodeAt(i + 2)) & 65535;
+const pista = (expressao: string): Pista => {
+  const texto = pistaDe(expressao);
+  return { texto, marca: texto.length < 3 ? -1 : marcaEm(texto, 0) };
+};
+const CARIMBOS = new Uint32Array(65536);
+let carimbo = 0;
+/** O texto em minúsculas, com as letras dele carimbadas (vale até o próximo texto). */
+function carimbar(texto: string): string {
+  const baixo = texto.toLowerCase();
+  carimbo++;
+  for (let i = baixo.length - 3; i >= 0; i--) CARIMBOS[marcaEm(baixo, i)] = carimbo;
+  return baixo;
+}
+const tem = (x: Pista, baixo: string): boolean => (x.marca < 0 || CARIMBOS[x.marca] === carimbo) && baixo.includes(x.texto);
+const temPista = (pistas: readonly Pista[], baixo: string): boolean => pistas.some((x) => tem(x, baixo));
+
 function prontos(lista: Inventos): Invento[] {
   let v = PRONTOS.get(lista);
-  if (!v) PRONTOS.set(lista, (v = lista.map((x) => ({ desde: x.desde, re: new RegExp(`(?<![\\p{L}\\d])(?:${x.nomes.join('|')})(?![\\p{L}\\d])`, x.exato ? 'u' : 'iu') })).sort((a, b) => b.desde - a.desde)));
+  if (!v) PRONTOS.set(lista, (v = lista.map((x) => ({ desde: x.desde, pistas: x.nomes.map(pista), re: new RegExp(`(?<![\\p{L}\\d])(?:${x.nomes.join('|')})(?![\\p{L}\\d])`, x.exato ? 'u' : 'iu') })).sort((a, b) => b.desde - a.desde)));
   return v;
 }
 
 /** O ano a partir do qual um texto faz sentido, e o que o prende a ele. */
 export function desdeQuando(inventos: Inventos, texto: string): { ano: number; oque: string } {
+  const baixo = carimbar(texto);
   for (const x of prontos(inventos)) {
+    if (!temPista(x.pistas, baixo)) continue;
     const achou = x.re.exec(texto);
     if (achou) return { ano: x.desde, oque: achou[0] };
   }
@@ -76,6 +112,8 @@ export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unk
 
 /** As listas de onde o motor tira um ao acaso (ou o primeiro que cabe): o que ainda não existe sai, se sobrar alguém. */
 const LISTAS = new Set(['textos', 'choque', 'realizada', 'magoa', 'longe', 'perto', 'de_longe', 'm', 'f', 'ocupacoes', 'cidades', 'carreiras', 'mortesPersonagem', 'empresas', 'nascimento', 'epitafios', 'bens', 'obras', 'negocios', 'planos']);
+/** Cada peça como era em cada época dela. */
+const FEITAS = new WeakMap<object, Map<number, object>>();
 const PASSADOS = new WeakMap<Conteudo, Map<number, Conteudo>>();
 /** De que conteúdo cada mundo antigo saiu: quem recebe um já no tempo pode pedir outro ano. */
 const DE_HOJE = new WeakMap<Conteudo, Conteudo>();
@@ -85,34 +123,50 @@ const DATAS = new WeakMap<object, readonly number[]>();
 function datasDe(c: Conteudo, peca: object): readonly number[] {
   let v = DATAS.get(peca);
   if (!v) {
-    const texto = porExtenso(peca);
-    const trocas = trocasDe(c.mundo.antes);
-    DATAS.set(peca, (v = [...prontos(c.mundo.inventos).filter((x) => x.re.test(texto)).map((x) => x.desde), ...trocas.filter((x) => texto.search(x.re) >= 0).map((x) => x.ate)]));
+    const texto = porExtenso(peca).replaceAll('\\"', '"');
+    // Uma troca pode trazer outra palavra com data (o ônibus vira bonde, e o bonde é de 1868): as datas dela também contam.
+    const usadas = new Set<Troca>();
+    let tudo = texto;
+    for (let novo = texto; novo; ) {
+      const baixo = carimbar(novo);
+      const achou = trocasDe(c.mundo.antes).filter((x) => !usadas.has(x) && tem(x.pista, baixo) && novo.search(x.re) >= 0);
+      for (const x of achou) usadas.add(x);
+      novo = achou.map((x) => x.por).join(' · ');
+      if (novo) tudo += ` · ${novo}`;
+    }
+    const baixo = carimbar(tudo);
+    DATAS.set(peca, (v = [...prontos(c.mundo.inventos).filter((x) => temPista(x.pistas, baixo) && x.re.test(tudo)).map((x) => x.desde), ...[...usadas].map((x) => x.ate)]));
   }
   return v;
 }
 
 interface Troca {
   ate: number;
+  pista: Pista;
   re: RegExp;
   por: string;
 }
 const TROCAS = new WeakMap<Mundo['antes'], Troca[]>();
 function trocasDe(antes: Mundo['antes']): Troca[] {
   let v = TROCAS.get(antes);
-  if (!v) TROCAS.set(antes, (v = antes.map((x) => ({ ate: x.ate, re: new RegExp(`(?<![\\p{L}\\d])(?:${x.de})(?![\\p{L}\\d])`, 'giu'), por: x.por }))));
+  if (!v) TROCAS.set(antes, (v = antes.map((x) => ({ ate: x.ate, pista: pista(x.de), re: new RegExp(`(?<![\\p{L}\\d])(?:${x.de})(?![\\p{L}\\d])`, 'giu'), por: x.por }))));
   return v;
 }
 
 function trocar(s: string, trocas: readonly Troca[]): string {
   let t = s;
-  for (const { re, por } of trocas)
+  let baixo = carimbar(t);
+  for (const { re, por, pista } of trocas) {
+    if (!tem(pista, baixo)) continue;
+    const antes = t;
     t = t.replace(re, (...m) => {
       const grupos = m.at(-1) as unknown;
       const dito = typeof grupos === 'object' && grupos !== null ? por.replace(/\$<(\w+)>/g, (_, g: string) => (grupos as Record<string, string>)[g] ?? '') : por;
       const achado = m[0] as string;
       return achado[0] !== achado[0]!.toLowerCase() ? dito[0]!.toUpperCase() + dito.slice(1) : dito;
     });
+    if (t !== antes) baixo = carimbar(t);
+  }
   return t;
 }
 
@@ -164,14 +218,27 @@ export function doTempo(dado: Conteudo, ano: number): Conteudo {
       return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, k === 'inventos' || k === 'antes' ? y : ver(y, LISTAS.has(k) || naLista, k === 'trechos')]));
     return x;
   };
-  const peca = <T extends object>(x: T): T => (datasDe(c, x).some((d) => d > ano) ? (ver(x, false, false) as T) : x);
+  // Entre duas datas da própria peça ela é a mesma: guardada, só se refaz a que muda neste ano.
+  const parte = (x: unknown, lista: boolean, naLista: boolean): unknown => {
+    if (typeof x !== 'object' || x === null) return ver(x, lista, naLista);
+    const datas = datasDe(c, x);
+    if (!datas.some((d) => d > ano)) return x;
+    let feitas = FEITAS.get(x);
+    if (!feitas) FEITAS.set(x, (feitas = new Map()));
+    const daPeca = Math.max(0, ...datas.filter((d) => d <= ano));
+    let y = feitas.get(daPeca);
+    if (!y) feitas.set(daPeca, (y = ver(x, lista, naLista) as object));
+    return y;
+  };
+  const peca = <T extends object>(x: T): T => parte(x, false, false) as T;
+  const porChave = <T extends object>(x: T): T => Object.fromEntries(Object.entries(x).map(([k, y]) => [k, k === 'inventos' || k === 'antes' ? y : parte(y, LISTAS.has(k), k === 'trechos')])) as T;
   const v = indexarConteudo({
     storylets: [{ arquivo: '', lista: c.storylets.map(peca) }],
     linhas: c.linhas.map(peca),
     mortes: c.mortes.map(peca),
-    marcas: ver(c.marcas, false, false) as Conteudo['marcas'],
-    mundo: ver(c.mundo, false, false) as Mundo,
-    frentes: ver(c.frentes, false, false) as Conteudo['frentes'],
+    marcas: porChave(c.marcas),
+    mundo: porChave(c.mundo),
+    frentes: porChave(c.frentes),
   });
   DE_HOJE.set(v, c);
   porAno.set(degrau, v);

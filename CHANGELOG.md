@@ -11,6 +11,8 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **O país de antes de 1872** usa a renda de Maddison (1820 e 1850) e uma população estimada (`docs/paises.md`). A pobreza do país não passa mais de 100%: o teto agora é 92.
 - **Cerca de 50 palavras e nomes de empresa datados**, inclusive seis cidades fundadas depois de 1840 e o ônibus que virava bonde antes do bonde.
 - **A pobreza que pesa (Pênia):** 16 histórias (`78-pobreza.json`) e as marcas `soube_a_fome` e `sorriso_fechado`; quem esconde o sorriso tem 15% a menos de chance numa vaga, até a prótese.
+- **O ano de aperto marca a própria cena** (`vida.ts › cenaDoAperto`): entre o namoro e a faculdade, ela nunca tinha a vez. Quem tem a casa da família por trás não conta mais como pobre só por não ter salário aos 19.
+- **Trocar de época ficou de 10 a 50 vezes mais rápido** (`tempo.ts`): cada peça já traduzida fica guardada, e só muda a que tem data naquele ano. As 87 épocas saem idênticas às de antes.
 - "Deu calote em ela" virou "não pagou o que devia a ela".
 
 ## O berço e o Império · 28/12/2026

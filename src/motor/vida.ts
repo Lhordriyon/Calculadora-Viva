@@ -60,6 +60,10 @@ import {
   PESO_VINCULO_FELICIDADE,
   TETO_VINCULO_FELICIDADE,
   APERTO_NO_CORPO,
+  CENAS_DO_APERTO,
+  CLASSE_QUE_SUSTENTA,
+  IDADE_SEM_A_CASA,
+  CHANCE_DA_CENA_DO_APERTO,
   CASA_SEM_TRABALHO,
   FOME_NO_CORPO,
   LINHA_DA_POBREZA,
@@ -75,7 +79,7 @@ import {
   riscoDeMorte,
 } from './regras.ts';
 import { aleatorio, comRamo, criarRng, normal, sortear, sortearIndice } from './rng.ts';
-import { aplicarStorylet, apresentarStorylet } from './storylets.ts';
+import { aplicarStorylet, apresentarStorylet, atoresPossiveis, elegivel, instanciaDe } from './storylets.ts';
 import { renderizar } from './texto.ts';
 import { VERSAO_ESTADO, type EstadoVida, type Genero, type MemoriaJogador, type Mudanca } from './tipos.ts';
 
@@ -188,7 +192,25 @@ export function pobrezaNoCorpo(e: EstadoVida): number {
   const eu = e.entidades['eu']!;
   if (e.idade < 18) return 0;
   if (eu.q['privacao']) return FOME_NO_CORPO;
+  // Quem ainda vive da casa dos pais só passa aperto se a casa passa: sem salário aos 19, o filho de quem tem não é pobre.
+  if (e.idade < IDADE_SEM_A_CASA && (eu.n['classe_origem'] ?? 0) >= CLASSE_QUE_SUSTENTA) return 0;
   return (eu.n['renda'] ?? 0) < LINHA_DA_POBREZA && patrimonioTotal(e) < RESERVA_DO_APERTO ? APERTO_NO_CORPO * fatorDaSaudePublica(e) : 0;
+}
+
+/**
+ * O aperto não espera vez entre o namoro e a faculdade: o ano pobre pode marcar uma das cenas dele (78-pobreza.json),
+ * com o próprio ano de causa, uma de cada vez e cada uma uma vez só.
+ */
+function cenaDoAperto(e: EstadoVida, c: Conteudo, origem: number): void {
+  if (origem < 0 || pobrezaNoCorpo(e) <= 0 || e.agenda.some((a) => CENAS_DO_APERTO.includes(a.evento)) || aleatorio(e.rng) >= CHANCE_DA_CENA_DO_APERTO) return;
+  for (const id of CENAS_DO_APERTO) {
+    const s = c.porId.get(id);
+    if (!s) continue;
+    const ator = atoresPossiveis(s, e).find((a) => elegivel(s, e, a));
+    if ((s.ator && !ator) || !elegivel(s, e, ator) || e.vistos[instanciaDe(s, ator)]) continue;
+    e.agenda.push({ evento: id, ano: e.ano, origem, ...(ator ? { ator } : {}) });
+    return;
+  }
 }
 
 function envelhecer(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
@@ -314,7 +336,10 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
       perder(x.e, x.reg, 'eu', 'privacao', 'economia');
     }
   },
-  corpo: (x) => envelhecer(x.e, x.c, x.reg),
+  corpo: (x) => {
+    envelhecer(x.e, x.c, x.reg);
+    cenaDoAperto(x.e, x.c, x.idRegras);
+  },
   personagens: (x) => {
     regrasDosPersonagens(x.e, x.c, x.reg, x.fase!, x.idRegras);
     anoDaImitacao(x.e, x.c);
