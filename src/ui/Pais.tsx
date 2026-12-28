@@ -128,12 +128,12 @@ function Estatisticas({ vida, conteudo }: Pick<Props, 'vida' | 'conteudo'>) {
     inflacao: `meta: ${num(META_DE_INFLACAO)}%`,
     juros: `juro real: ${num(juroReal)}%`,
     divida: rumo.primario >= 0 ? `arrecada ${num(rumo.primario)} ponto do PIB a mais do que gasta` : `gasta ${num(-rumo.primario)} ponto do PIB a mais do que arrecada`,
-    pobreza: `vai para ${inteiro(rumo.pobreza)}%`,
-    violencia: `vai para ${inteiro(rumo.violencia)}`,
-    saude: `vai para ${inteiro(rumo.saude)}`,
-    educacao: `vai para ${inteiro(rumo.educacao)}`,
-    tecnologia: `vai para ${inteiro(rumo.tecnologia)}`,
-    defesa: `vai para ${inteiro(rumo.defesa)}`,
+    pobreza: `vai para ${inteiro(Math.max(0, rumo.pobreza))}%`,
+    violencia: `vai para ${inteiro(Math.max(0, rumo.violencia))}`,
+    saude: `vai para ${inteiro(Math.max(0, rumo.saude))}`,
+    educacao: `vai para ${inteiro(Math.max(0, rumo.educacao))}`,
+    tecnologia: `vai para ${inteiro(Math.max(0, rumo.tecnologia))}`,
+    defesa: `vai para ${inteiro(Math.max(0, rumo.defesa))}`,
   };
   const [aperta, alivia] = extremosDoPais(n);
   return (

@@ -120,7 +120,8 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, retornos, aoVoltarN
   const [traco, setTraco] = useState<string | undefined>(undefined);
   const [ano, setAno] = useState<number | undefined>(undefined);
   const [talentos, setTalentos] = useState<Talentos | undefined>(undefined);
-  const { classes, familias, linhagens, tracosJogador } = conteudo.mundo;
+  const { classes, familias, tracosJogador } = conteudo.mundo;
+  const { linhagens } = doTempo(conteudo, ano ?? HOJE).mundo;
   const defLinhagem = linhagens.find((l) => l.id === linhagem);
   const f = genero === 'f';
 

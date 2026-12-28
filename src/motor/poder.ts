@@ -94,7 +94,7 @@ export function motivoParaNaoOperarPoder(e: EstadoVida, c: Conteudo, op: Operaca
   if (atual?.esfera === 'vitalicio') return 'quem tem coroa não disputa eleição';
   // Sob o Regime, não há eleição geral; a municipal continua, de fachada (D-03).
   if (e.entidades['pais']?.q['regime'] && def.esfera === 'geral') return 'sob o Regime, não há eleição';
-  if (eu.q['sem_voto']) return `a lei de ${e.ano} não deixa mulher votar nem se candidatar`;
+  if (eu.q['sem_voto'] || (eu.genero === 'f' && e.ano < VOTO_DA_MULHER)) return `a lei de ${e.ano} não deixa mulher votar nem se candidatar`;
   if (e.idade < def.idade) return `só a partir dos ${def.idade} anos`;
   const ano = proximaEleicao(e.ano, def);
   if (ano !== e.ano) return `a próxima eleição é em ${ano}`;
