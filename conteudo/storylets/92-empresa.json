@@ -197,13 +197,13 @@
     ]
   },
   {
-    "id": "abrir_capital", "marco": true,
+    "id": "abrir_capital",
     "idade": [25, 85],
     "condicoes": {
       "empresa.valor": { "min": 200000000 },
       "semMarcas": ["empresa.na_bolsa", "pais.recessao", "pais.crise"]
     },
-    "peso": 90,
+    "peso": 300,
     "texto": "Os bancos dizem que {empresa:o|a} {empresa} já pode abrir capital: [sino tocado na bolsa|foto da família no telão|um prospecto de quatrocentas páginas]. Vender ações ao público rende uma fortuna, e um mundo de olhos em cima.",
     "resumo": "teve a chance de levar a própria empresa para a bolsa",
     "escolhas": [
