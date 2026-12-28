@@ -9,7 +9,7 @@ import { IRMAOS, TIPOS_FAMILIA, type TipoFamilia } from './constantes.ts';
 import type { Classe, TipoFamilia as DefFamilia, Traco } from './esquema.ts';
 import { noGenero } from './carreira.ts';
 import { nomeLivre, novaEntidade } from './pessoas.ts';
-import { CHANCE_LINHAGEM } from './regras.ts';
+import { CHANCE_LINHAGEM, MESMO_GENERO, TODOS_OS_GENEROS } from './regras.ts';
 import { aleatorio, criarRng, inteiro, misturar, normal, sortear, sortearIndice, type Rng } from './rng.ts';
 import type { Entidade, EstadoVida, Genero } from './tipos.ts';
 
@@ -23,6 +23,8 @@ export interface EscolhaOrigem {
   nome?: string;
   sobrenome?: string;
   genero?: Genero;
+  /** De quem você gosta (quem pode virar paixão ou amor). */
+  gosta?: Gosto;
   /** Cidade (pelo nome, de mundo.json › cidades). */
   cidade?: string;
   /** Temperamento (id de mundo.json › tracosJogador). */
@@ -31,6 +33,19 @@ export interface EscolhaOrigem {
   irmaos?: number;
   /** Talentos: 0 (pouco), 1 (médio) ou 2 (muito) em cada atributo, somando no máximo TALENTOS_DA_CRIACAO. */
   talentos?: Talentos;
+}
+
+export type Gosto = Genero | 'todos';
+/**
+ * De quem a pessoa gosta, quando ninguém escolheu: sai da semente (e do nome, para quem herda), sem gastar sorteio.
+ * As partes são as de quem vive em casal no Brasil, arredondadas para cima: a vida de todo mundo tem de caber no jogo.
+ */
+export function gostoSorteado(semente: number, genero: Genero, nome: string): Gosto {
+  let h = (semente ^ 0x5bd1e995) >>> 0;
+  for (let i = 0; i < nome.length; i++) h = Math.imul(h ^ nome.charCodeAt(i), 0x01000193) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  const r = ((h ^ (h >>> 13)) >>> 0) / 4294967296;
+  return r < MESMO_GENERO ? genero : r < MESMO_GENERO + TODOS_OS_GENEROS ? 'todos' : genero === 'f' ? 'm' : 'f';
 }
 
 export type Talento = 'saude' | 'inteligencia' | 'aparencia' | 'felicidade';
@@ -128,6 +143,8 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   const tipo: DefFamilia =
     mundo.familias.find((f) => f.id === op.familia) ?? mundo.familias[sortearIndice(rng, mundo.familias.map((f) => f.peso))]!;
   const eu = e.entidades['eu']!;
+
+  eu.t['gosta'] = op.gosta === 'f' || op.gosta === 'm' || op.gosta === 'todos' ? op.gosta : gostoSorteado(e.semente, eu.genero ?? 'm', eu.nome);
 
   // ---- lugar e país
   const cidade = mundo.cidades.find((x) => x.nome === op.cidade) ?? sortear(rng, mundo.cidades);

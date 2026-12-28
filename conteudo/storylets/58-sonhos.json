@@ -694,7 +694,7 @@
     "resumo": "conversou sobre encher o quarto vazio de casa",
     "escolhas": [
       {
-        "texto": "Encher o quarto: vamos ter um filho",
+        "texto": "Encher o quarto: vamos ter um filho", "condicoes": { "amor.mesmo_genero": false },
         "resumo": "decidiu ter o primeiro filho",
         "resultado": {
           "texto": "Nove meses depois, o quarto vazio ganhou um berço, um móbile torto e um choro às três da manhã. Ninguém dormiu, e ninguém se arrependeu.",
@@ -852,7 +852,7 @@
     "resumo": "pensou em mais um filho para a mesa",
     "escolhas": [
       {
-        "texto": "Mais um, sim",
+        "texto": "Mais um, sim", "condicoes": { "amor.mesmo_genero": false },
         "resumo": "teve mais um filho para encher a mesa",
         "resultado": {
           "texto": "Mais um berço, mais um apelido, mais uma cadeira na mesa. A casa ficou menor e a vida, maior.",

@@ -24,7 +24,10 @@ import type { Momento } from './pais.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { arquivarEx, chegar, levarParaAEmpresa, morrerPersonagem, nomeLivre, novaEntidade, partir, promover } from './pessoas.ts';
 import {
+  ANOS_ATE_O_ASSUNTO_DO_FILHO,
   ATIVIDADE_PERSONAGEM,
+  CHANCE_DE_GRAVIDEZ_SURPRESA,
+  CHANCE_DO_ASSUNTO_DO_FILHO,
   CHANCE_FALENCIA,
   CHANCE_CURA,
   CHANCE_PERDA_PATRIMONIO,
@@ -738,13 +741,41 @@ function vidaDoIrmao(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, id
 export function regraDoAmor(e: EstadoVida, c: Conteudo): void {
   const eu = e.entidades['eu']!;
   const namoro = eu.q['namoro'];
-  if (namoro && namoro.v > 0) return namoroEsfria(e, c, namoro);
+  if (namoro && namoro.v > 0) {
+    assuntoDoFilho(e, c, namoro);
+    return namoroEsfria(e, c, namoro);
+  }
   if (namoro || !c.porId.has('namoro') || e.agenda.some((a) => a.evento === 'namoro')) return;
   const paquera = eu.q['paquera'];
   const traco = c.tracosJogador.get(eu.t['traco'] ?? '');
   const aparencia = 0.6 + (eu.n['aparencia'] ?? 50) / 125;
   const chance = chanceDeAmor(e.idade) * (1 + PAQUERA_AMOR * Math.min(3, paquera?.v ?? 0)) * aparencia * (traco?.amor ?? 1);
   if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro', ano: e.ano, origem: paquera?.causa ?? null });
+}
+
+/**
+ * O assunto do filho chega a todo casal: depois de dois anos juntos, a conversa pode vir em qualquer ano (e volta a cada
+ * quatro, se ficou para depois). Antes ela dependia de o par ganhar a vez no ano, e um terço dos casais passava vinte
+ * anos sem ouvir a pergunta. O casal que gera também pode ter a surpresa. O começo do namoro é a causa; ter ou não ter
+ * continua sendo de quem joga.
+ */
+function assuntoDoFilho(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
+  const eu = e.entidades['eu']!;
+  const amor = e.entidades['amor'];
+  if (!amor || amor.vivo === false || eu.q['pai_mae'] || eu.q['sem_filhos'] || eu.q['fila_adocao']) return;
+  const dela = e.ano - (amor.nascimento ?? e.ano);
+  const gera = amor.genero !== eu.genero;
+  if (e.idade < 18 || dela < 18 || e.idade > 44 || dela > 44) return;
+  const conversa = gera ? 'filho' : 'filho_dos_dois';
+  if (e.agenda.some((a) => a.evento === conversa || a.evento === 'gravidez_surpresa' || a.evento === 'o_bebe_chegou' || a.evento === 'adocao_chegou')) return;
+  const sorteio = aleatorio(e.rng);
+  if (gera && sorteio < CHANCE_DE_GRAVIDEZ_SURPRESA && c.porId.has('gravidez_surpresa')) {
+    e.agenda.push({ evento: 'gravidez_surpresa', ano: e.ano, origem: namoro.causa, ator: 'amor' });
+    return;
+  }
+  const ultima = e.vistos[`${conversa}#amor`]?.at(-1);
+  if (e.idade < 22 || e.idade - namoro.idade < ANOS_ATE_O_ASSUNTO_DO_FILHO || (ultima !== undefined && e.idade - ultima < 4)) return;
+  if (sorteio < CHANCE_DE_GRAVIDEZ_SURPRESA + CHANCE_DO_ASSUNTO_DO_FILHO && c.porId.has(conversa)) e.agenda.push({ evento: conversa, ano: e.ano, origem: namoro.causa, ator: 'amor' });
 }
 
 /**

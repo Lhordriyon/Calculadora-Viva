@@ -395,6 +395,16 @@ export const PESO_DO_SEGREDO = 24;
 /** A vontade realizada: o afeto que ela traz e a mágoa que ela leva. */
 export const VINCULO_DA_VONTADE = 8;
 export const MAGOA_DA_VONTADE = 10;
+/** De quem se gosta quando a origem não diz: só do mesmo gênero e de todos. O resto gosta do outro gênero. */
+export const MESMO_GENERO = 0.08;
+export const TODOS_OS_GENEROS = 0.07;
+/**
+ * O assunto do filho (familia.ts › assuntoDoFilho): depois de dois anos juntos, a chance por ano de a conversa chegar.
+ * Em dez anos de casal, nove em cada dez já conversaram. E a chance por ano da gravidez que ninguém planejou.
+ */
+export const ANOS_ATE_O_ASSUNTO_DO_FILHO = 2;
+export const CHANCE_DO_ASSUNTO_DO_FILHO = 0.2;
+export const CHANCE_DE_GRAVIDEZ_SURPRESA = 0.025;
 /** Chance anual de alguém aparecer na vida de quem está sem namoro (antes de paquera, aparência e traço). */
 export function chanceDeAmor(idade: number): number {
   if (idade < 16) return 0;

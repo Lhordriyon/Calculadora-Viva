@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A família que cresce · 28/12/2026
+
+- **O assunto do filho (I-292, `familia.ts › assuntoDoFilho`):** a conversa chega a quase todo casal em dez anos. Antes ela dependia de o par ganhar a vez, e um terço dos casais que diziam sim a tudo passava vinte anos sem ouvir a pergunta. A gravidez sem plano também tem chance própria.
+- **De quem você gosta (`eu.gosta`):** dá para escolher na origem. Antes o par nascia homem ou mulher em cara ou coroa. O casal do mesmo gênero tem a própria conversa (adoção ou clínica) e não vê mais o teste de farmácia.
+- **A árvore (`arvore.ts`):** o sobrinho nasce no ano que o livro diz, tem nome na folha Família e é a mesma pessoa no testamento. Ninguém mais inventa um sobrinho na hora da herança; sem filho nem sobrinho, o par continua a história.
+- **O robô cauteloso** tem medo de perder, não de ouvir um "não": ele nunca namorava, e um quarto do túnel nunca formava família.
+- **Medida (800 vidas):** quem chega aos 45 sem filho cai de 59,6% para 30,7% (18%, sem o robô que sorteia tudo; no Brasil, perto de 16%). O filho herda em 515 vidas e o sobrinho em 164 (eram 295 e 378). A partilha soma zero, com teste.
+
 ## Envelhecer com escolha · 28/12/2026
 
 - **Onde morar na velhice (I-91):** quatro arranjos (com um filho, casa de repouso, com amigos, casa adaptada), cada um com efeito anual em saúde e felicidade (`marcas.json › porAno`), despesa própria e continuação.

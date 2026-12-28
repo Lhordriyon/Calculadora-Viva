@@ -146,7 +146,7 @@
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 60],
-    "condicoes": { "marcas": ["namoro", "ator.quer_um_filho"], "marcaHa": [{ "marca": "ator.quer_um_filho", "min": 2 }], "semMarcas": ["pai_mae", "sem_filhos"], "ator.idade": { "max": 46 } },
+    "condicoes": { "ator.mesmo_genero": false, "marcas": ["namoro", "ator.quer_um_filho"], "marcaHa": [{ "marca": "ator.quer_um_filho", "min": 2 }], "semMarcas": ["pai_mae", "sem_filhos"], "ator.idade": { "max": 46 } },
     "tensao": 2,
     "repetivel": true,
     "intervalo": 3,

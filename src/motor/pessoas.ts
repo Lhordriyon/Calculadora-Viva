@@ -263,7 +263,10 @@ export function criarPersonagem(e: EstadoVida, c: Conteudo, papel: PapelQueChega
     en = novaEntidade({ id, tipo: 'animal', nome: pet.nome, genero: pet.genero, nascimento: e.ano, vivo: true });
     en.n['saude'] = 85;
   } else {
-    const genero: Genero = aleatorio(e.rng) < 0.5 ? 'f' : 'm';
+    const sorteado: Genero = aleatorio(e.rng) < 0.5 ? 'f' : 'm';
+    // Quem vira paixão ou amor é de quem você gosta (save de antes do campo: cara ou coroa, como era).
+    const gosta = e.entidades['eu']!.t['gosta'];
+    const genero: Genero = (papel === 'amor' || papel === 'paixao') && (gosta === 'f' || gosta === 'm') ? gosta : sorteado;
     // Gente da turma de quem joga: até quatro anos de diferença entre adultos (e adulto só com adulto); antes dos 18,
     // um ano a menos ou dois a mais (o par de quem tinha 14 nascia com 16 a 18, e o de quem tinha 19 podia ter 17).
     let nascimento = e.ano;

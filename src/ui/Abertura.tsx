@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { TipoFamilia } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
-import { cidadesPorRegiao, TALENTOS_DA_CRIACAO, type EscolhaOrigem, type Talento, type Talentos } from '../motor/origem.ts';
+import { cidadesPorRegiao, TALENTOS_DA_CRIACAO, type EscolhaOrigem, type Gosto, type Talento, type Talentos } from '../motor/origem.ts';
 import type { Genero } from '../motor/tipos.ts';
 import { Marca } from './Marca.tsx';
 import { LINK_APK, NO_APP } from './formato.ts';
@@ -95,6 +95,7 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, escolherDeInicio = 
   const [nome, setNome] = useState('');
   const [sobrenome, setSobrenome] = useState('');
   const [genero, setGenero] = useState<Genero | undefined>(undefined);
+  const [gosta, setGosta] = useState<Gosto | undefined>(undefined);
   const [cidade, setCidade] = useState('');
   const [classe, setClasse] = useState<number | undefined>(undefined);
   const [familia, setFamilia] = useState<TipoFamilia | undefined>(undefined);
@@ -110,6 +111,7 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, escolherDeInicio = 
     ...(nome.trim() ? { nome } : {}),
     ...(sobrenome.trim() ? { sobrenome } : {}),
     ...(genero ? { genero } : {}),
+    ...(gosta ? { gosta } : {}),
     ...(cidade ? { cidade } : {}),
     ...(classe !== undefined ? { classe } : {}),
     ...(familia ? { familia } : {}),
@@ -157,6 +159,16 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, escolherDeInicio = 
                 { id: 'm', nome: 'Menino' },
               ]}
               aoMudar={setGenero}
+            />
+            <Opcoes
+              rotulo="No amor, gosta de"
+              valor={gosta}
+              opcoes={[
+                { id: 'f', nome: 'Mulheres' },
+                { id: 'm', nome: 'Homens' },
+                { id: 'todos', nome: 'Todos' },
+              ]}
+              aoMudar={setGosta}
             />
           </fieldset>
           <fieldset>

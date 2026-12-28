@@ -11,6 +11,7 @@
  */
 import { assentarHerdeiro } from './mudanca.ts';
 import { ATIVOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
+import { sobrinhosDe } from './arvore.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { abrirContas } from './moeda.ts';
 import { indiceDeSalarios, bensDe, classeDoPatrimonio, empresasDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
@@ -26,6 +27,7 @@ import { lugarAoNascer } from './lugar.ts';
 import { definirTexto, ganhar, lancar, novaEntrada } from './livro.ts';
 import { PASTA_DO_SONHO, qualidadeDoProjeto } from './projetos.ts';
 import { criarPersonagem, nomeLivre, novaEntidade, registrarPessoas } from './pessoas.ts';
+import { gostoSorteado } from './origem.ts';
 import { ANOS_UNIAO, PERDA_SEM_DONO } from './regras.ts';
 import { aleatorio, criarRng, inteiro, misturar, normal, sortear, sortearIndice } from './rng.ts';
 import { capitalizar, formatarDinheiro } from './texto.ts';
@@ -60,9 +62,8 @@ export interface Herdeiro {
 }
 
 /**
- * O filho ou a filha viva; sem filho, um sobrinho ou uma sobrinha, se quem
- * morreu tinha irmãos. Puro (o sobrinho sai de uma semente da própria vida,
- * sem gastar o sorteio dela): a interface pode perguntar quantas vezes quiser.
+ * O filho ou a filha viva; sem filho, o sobrinho mais velho da árvore (arvore.ts); sem sobrinho, o par. Puro (nada
+ * gasta o sorteio da vida): a interface pode perguntar quantas vezes quiser.
  */
 export function herdeiroPossivel(e: EstadoVida, c: Conteudo): Herdeiro | null {
   if (e.vivo) return null;
@@ -82,21 +83,31 @@ export function herdeiroPossivel(e: EstadoVida, c: Conteudo): Herdeiro | null {
   const escolhido = ehFilho(destino) ? vivo(destino) : undefined;
   const f = destino === 'sobrinho' ? undefined : (escolhido ?? filhosVivos(e)[0]);
   if (f) return { parentesco: 'filho', nome: f.nome, genero: f.genero ?? 'm', nascimento: f.nascimento!, entidade: f };
-  if ((eu.n['irmaos'] ?? 0) < 1) return null;
+  // Sem filho, a árvore anda para o lado: o sobrinho mais velho, que é gente da vida desde que nasceu (arvore.ts).
+  const [sobrinho] = sobrinhosDe(e, c);
+  if (sobrinho) return { parentesco: 'sobrinho', ...sobrinho };
+  // Os sobrinhos do testamento nunca nasceram: vale a lei, e o filho herda.
+  const daLei = filhosVivos(e)[0];
+  if (daLei) return { parentesco: 'filho', nome: daLei.nome, genero: daLei.genero ?? 'm', nascimento: daLei.nascimento!, entidade: daLei };
+  // Sem ninguém da família depois de você, quem dividia a vida com você continua a história.
+  const par = vivo('amor');
+  if (par && ehCasal(e)) return { parentesco: 'amor', nome: par.nome, genero: par.genero ?? 'm', nascimento: par.nascimento!, entidade: par };
+  // O save de antes dos irmãos sabe quantos são, mas não quem são: o sobrinho tem pais que ninguém conheceu.
+  if ((eu.n['irmaos'] ?? 0) < 1 || IRMAOS.some((id) => e.entidades[id])) return null;
   const rng = criarRng(misturar(e.semente, e.ano, 7019));
   const genero: Genero = aleatorio(rng) < 0.5 ? 'f' : 'm';
   const usados = new Set(Object.values(e.entidades).map((x) => x.nome));
   let nome = sortear(rng, c.mundo.nomes[genero]);
   for (let i = 0; i < 30 && usados.has(nome); i++) nome = sortear(rng, c.mundo.nomes[genero]);
-  // O sobrinho é filho de um dos irmãos: o que teve filhos e está vivo, senão o vivo, senão qualquer um (o save de
-  // antes dos irmãos não tem nenhum, e o sobrinho tem pais que ninguém conheceu).
-  // Sem nascimento conhecido, só se sorteia um sobrinho para irmãos de 23 anos ou mais.
-  const irmaos = IRMAOS.map((id) => e.entidades[id]).filter((x): x is Entidade => x !== undefined && x.nascimento !== undefined && (e.ano - x.nascimento >= 23 || !!lembrancaDosAvos(x)));
-  const vivoComFilhos = irmaos.find((x) => x.vivo !== false && (x.n['filhos'] ?? 0) > 0);
-  const de = vivoComFilhos ?? irmaos.find((x) => x.vivo !== false) ?? irmaos.find((x) => (x.n['filhos'] ?? 0) > 0) ?? irmaos[0];
-  const idadeDoPai = de?.nascimento !== undefined ? e.ano - de.nascimento : Math.max(23, e.idade);
-  const nascimento = lembrancaDosAvos(de)?.nascimento ?? e.ano - Math.max(1, idadeDoPai - inteiro(rng, 22, Math.min(38, idadeDoPai - 1)));
-  return { parentesco: 'sobrinho', nome, genero, nascimento, ...(de ? { de: de.id } : {}) };
+  const idadeDoPai = Math.max(23, e.idade);
+  return { parentesco: 'sobrinho', nome, genero, nascimento: e.ano - Math.max(1, idadeDoPai - inteiro(rng, 22, Math.min(38, idadeDoPai - 1))) };
+}
+
+/** Quem dividia a vida com você: o casamento, ou o namoro que já durava o bastante para ser união. */
+function ehCasal(e: EstadoVida): boolean {
+  const eu = e.entidades['eu']!;
+  const namoro = eu.q['namoro'];
+  return e.entidades['amor']?.vivo !== false && e.entidades['amor'] !== undefined && (eu.q['casado'] !== undefined || (namoro !== undefined && e.idade - namoro.idade >= ANOS_UNIAO));
 }
 
 // ---------------------------------------------------------------- o testamento, escolhido em vida
@@ -121,6 +132,8 @@ export function motivoParaNaoOperarTestamento(e: EstadoVida, op: OperacaoTestame
   if (op.para === 'amigo' && !vivo('amigo')) return 'seu melhor amigo não está mais aqui';
   if (op.para === 'pet' && !vivo('pet')) return 'você não tem bicho';
   if (op.para === 'sobrinho' && (eu.n['irmaos'] ?? 0) < 1) return 'você não tem irmãos';
+  // O save de antes dos irmãos sabe quantos são, mas não quem são.
+  if (op.para === 'sobrinho' && IRMAOS.some((id) => e.entidades[id]) && !IRMAOS.some((id) => (e.entidades[id]?.n['filhos'] ?? 0) > 0)) return 'você ainda não tem sobrinhos';
   return null;
 }
 
@@ -207,10 +220,7 @@ function partilhar(antiga: EstadoVida, herdeiroEhOPar = false, irmaos = 0): Espo
   const naEmpresa = parteNasEmpresas(antiga);
   const emBens = valorDosBens(antiga);
   const total = bruto + naEmpresa + emBens;
-  const amor = antiga.entidades['amor'];
-  const namoro = velho.q['namoro'];
-  const casal = amor?.vivo !== false && amor !== undefined && (velho.q['casado'] !== undefined || (namoro !== undefined && antiga.idade - namoro.idade >= ANOS_UNIAO));
-  const conjuge = casal && !herdeiroEhOPar ? 0.5 : 0;
+  const conjuge = ehCasal(antiga) && !herdeiroEhOPar ? 0.5 : 0;
   const doacao = velho.q['testamento_solidario'] ? total * PARTE_SOLIDARIA : 0;
   const doConjuge = (total - doacao) * conjuge;
   const imposto = (total - doacao - doConjuge) * (velho.q['lei_da_heranca'] ? IMPOSTO_HERANCA_DA_LEI : IMPOSTO_HERANCA);
@@ -337,6 +347,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   const vinculo = comoPersonagem?.n['vinculo'] ?? 45;
   eu.t['traco'] = traco.id;
   eu.t['familia'] = familiaDoHerdeiro(antiga, vinculo);
+  eu.t['gosta'] = gostoSorteado(e.semente, filho.genero, filho.nome);
   eu.t['ocupacao'] = '';
   eu.t['perfil'] = velho.t['perfil'] ?? '';
   if (!eu.t['perfil']) delete eu.t['perfil'];

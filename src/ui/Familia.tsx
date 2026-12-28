@@ -8,6 +8,7 @@ import { fichasDoAno } from '../motor/regras.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Destino } from '../motor/herdeiro.ts';
 import { AMIGOS, EXES, FILHOS, IRMAOS, VISOES_RUINS, ehAmigo, ehEx, ehFilho, ehIrmao, type Humor, type Verbo } from '../motor/constantes.ts';
+import { sobrinhosDe } from '../motor/arvore.ts';
 import { anosDaMarca, entreVoceE, idadeDe, lerCaminho, patrimonioDe } from '../motor/campos.ts';
 import { convivem, gostoDe, humorDe, lembrancasDe, porqueDe, ROTULO_DA_VISAO, semONome, visoesDe } from '../motor/relacoes.ts';
 import { segredosDaPessoa } from '../motor/segredos.ts';
@@ -22,6 +23,7 @@ function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: 
   const eu = vida.entidades['eu']!;
   const atual = (eu.t['testamento'] ?? '') as Destino;
   const nome = (id: string): string => vida.entidades[id]?.nome ?? '';
+  const sobrinhos = sobrinhosDe(vida, conteudo);
   // Um botão por filho que existe (o primeiro aparece mesmo antes de nascer, desabilitado com o motivo).
   const filhos = FILHOS.filter((id, i) => i === 0 || vida.entidades[id]);
   const opcoes: { para: Destino; rotulo: string }[] = [
@@ -29,20 +31,20 @@ function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: 
     ...filhos.map((id) => ({ para: id, rotulo: nome(id) ? `${nome(id)} (${vida.entidades[id]?.genero === 'f' ? 'filha' : 'filho'})` : 'Filho' })),
     { para: 'amor', rotulo: nome('amor') ? `${nome('amor')} (par)` : 'Par' },
     { para: 'amigo', rotulo: nome('amigo') ? `${nome('amigo')} (amizade)` : 'Melhor amigo' },
-    { para: 'sobrinho', rotulo: 'Os sobrinhos' },
+    { para: 'sobrinho', rotulo: sobrinhos[0] ? `${sobrinhos[0].nome} (${sobrinhos[0].genero === 'f' ? 'sobrinha' : 'sobrinho'})` : 'Os sobrinhos' },
     { para: 'causa', rotulo: 'Uma causa' },
     { para: 'pet', rotulo: nome('pet') ? `${nome('pet')} (o bicho)` : 'O bicho' },
   ];
   const umFilho = 'Tudo para este filho, sem dividir com os irmãos: a história continua com ele.';
   const explica: Record<Destino, string> = {
-    '': 'Sem testamento, vale a lei: os filhos dividem a herança, e o mais velho continua a história; sem filho, um sobrinho.',
+    '': 'Sem testamento, vale a lei: os filhos dividem a herança, e o mais velho continua a história; sem filho, o sobrinho mais velho; sem sobrinho, o par.',
     filho: umFilho,
     filho2: umFilho,
     filho3: umFilho,
     filho4: umFilho,
     amor: 'Tudo para o par, sem dividir: a história continua com quem dividiu a vida com você.',
     amigo: 'Tudo para o melhor amigo. A família vai estranhar; a história continua com ele.',
-    sobrinho: 'Tudo para os sobrinhos: um deles continua a história.',
+    sobrinho: 'Tudo para os sobrinhos: o mais velho continua a história.',
     causa: 'Tudo para hospitais e escolas. A fortuna sai da família e a história termina com você.',
     pet: 'Tudo para o bicho, com tutor e fundo. A história termina com você, e ele vive como rei.',
   };
@@ -216,7 +218,10 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
   if (en.q['casado']) itens.push(o('casado', 'casada'));
   else if (en.q['separado']) itens.push(o('separado', 'separada'));
   const filhos = en.n['filhos'] ?? 0;
-  if (filhos > 0 && id !== 'eu') itens.push(filhos === 1 ? '1 filho' : `${filhos} filhos`);
+  // Os filhos dos irmãos são gente: nome e idade (arvore.ts); o mais velho pode continuar a história.
+  const sobrinhos = filhos > 0 && ehIrmao(id) ? sobrinhosDe(vida, c).filter((x) => x.de === id) : [];
+  if (sobrinhos.length > 0) itens.push(`${sobrinhos.length === 1 ? (sobrinhos[0]!.genero === 'f' ? 'filha' : 'filho') : 'filhos'}: ${sobrinhos.map((x) => `${x.nome} (${vida.ano - x.nascimento})`).join(', ')}`);
+  else if (filhos > 0 && id !== 'eu') itens.push(filhos === 1 ? '1 filho' : `${filhos} filhos`);
   if (en.q['mora_longe']) itens.push(en.t['cidade'] ? `mora em ${en.t['cidade']}` : 'mora longe');
   // O que corre entre vocês (as promissórias).
   const entre = entreVoceE(vida, id);

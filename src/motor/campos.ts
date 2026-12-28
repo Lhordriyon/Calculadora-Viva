@@ -144,6 +144,10 @@ const PESSOA: Record<string, DefCampo> = {
   classe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   nome: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   genero: { tipo: 'texto', sistema: 'relacoes', derivado: true },
+  /** De quem você gosta: 'f', 'm' ou 'todos' (vem da origem; decide quem pode virar paixão ou amor). */
+  gosta: { tipo: 'texto', sistema: 'relacoes' },
+  /** A pessoa é do mesmo gênero que você: o casal não gera sozinho, e o filho vem da adoção ou da clínica. */
+  mesmo_genero: { tipo: 'bool', sistema: 'relacoes', derivado: true },
   /** "sua mãe", "seu pai", "sua amiga Ana": o personagem como sujeito de uma frase. */
   quem: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /**
@@ -1000,6 +1004,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return en.nome;
       case 'genero':
         return en.genero ?? 'm';
+      case 'mesmo_genero':
+        return en.tipo === 'pessoa' && en.genero !== undefined && en.genero === e.entidades['eu']?.genero;
       case 'quem':
         return quemE(ent, en);
       case 'participacoes':

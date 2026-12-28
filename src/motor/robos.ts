@@ -52,6 +52,10 @@ export type Estrategia = (typeof ESTRATEGIAS)[number];
 const HORIZONTE_MARCA = 10;
 /** Quanto o gosto pesa na escolha do curso e do primeiro emprego, na mesma nota das outras coisas. */
 const PESO_DA_VOCACAO = 14;
+/** Quanto vale um filho para quem o quer (vezes a vontade da vida, de 0,2 a 1,8), nos pontos dos atributos. */
+const PESO_DO_FILHO = 60;
+/** O que ninguém chama de perda: três pontos de felicidade, ou o dinheiro que vale isso. */
+const TOLERANCIA = 3;
 const HORIZONTE_RENDA = 5;
 const REAIS_POR_PONTO = 2000;
 const VINCULO_POR_PONTO = 3;
@@ -197,6 +201,8 @@ export function valorEfeitos(ef: Efeitos | undefined, e: EstadoVida, c: Conteudo
   const curso = ef['eu.curso'];
   if (curso && typeof curso === 'object' && 'definir' in curso) v += (vocacao(e.semente, String(curso.definir)) - 1) * PESO_DA_VOCACAO;
   if (ef.emprego) v += (vocacao(e.semente, typeof ef.emprego === 'string' ? ef.emprego : ef.emprego[0]!) - 1) * PESO_DA_VOCACAO;
+  // Ter filho é vontade, não conta: em cada vida ela é maior ou menor, e paga o que o bebê custa em quem quer.
+  if (ef.personagens?.includes('filho')) v += vocacao(e.semente, 'ter um filho') * PESO_DO_FILHO;
   if (ef.morte) v -= 200;
   return v;
 }
@@ -204,6 +210,8 @@ export function valorEfeitos(ef: Efeitos | undefined, e: EstadoVida, c: Conteudo
 export interface Avaliacao {
   esperado: number;
   risco: number;
+  /** O que dá para perder de verdade: o pior lado da escolha, sem o susto pequeno (TOLERANCIA). É o que a cautelosa evita. */
+  perda: number;
 }
 
 /** O que um efeito `emprestar` move: valor fixo, ou fração do dinheiro de quem empresta, com teto. */
@@ -245,11 +253,14 @@ export function avaliarEscolha(esc: Corpo, e: EstadoVida, c: Conteudo, ator?: st
   const esperado = desfechos.reduce((s, d) => s + d.p * d.v, 0);
   const variancia = desfechos.reduce((s, d) => s + d.p * (d.v - esperado) ** 2, 0);
   const expo = desfechos.reduce((s, d) => s + d.p * d.x, 0);
-  return { esperado, risco: Math.sqrt(variancia) + expo };
+  // Um "não" num encontro ou um domingo ruim não é perda para ninguém: cautela é medo de perder, não de variar. A saúde
+  // e a dívida contam sempre, menos quando o que vem com elas vale muito mais (as noites sem dormir de quem quer o filho).
+  const perda = desfechos.reduce((s, d) => s + d.p * (Math.max(0, -d.v - TOLERANCIA) + (d.v > TOLERANCIA * d.x ? 0 : d.x)), 0);
+  return { esperado, risco: Math.sqrt(variancia) + expo, perda };
 }
 
 /**
- * A melhor opção para a estratégia: o menor (cautelosa) ou o maior (arriscada) risco e, no mesmo risco, o maior
+ * A melhor opção para a estratégia: a que menos tem a perder (cautelosa) ou o maior risco (arriscada) e, no mesmo risco, o maior
  * valor esperado. Empate em tudo (o voto, o amigo em apuros) se resolve no sorteio do robô, como quem joga escolhe
  * entre opções que valem o mesmo; sem isso, o robô levava sempre a primeira e votava 100% num bloco só.
  */
@@ -258,7 +269,7 @@ function melhorPor(estrategia: 'cautelosa' | 'arriscada', avaliacoes: Avaliacao[
   for (let i = 1; i < avaliacoes.length; i++) {
     const a = avaliacoes[i]!;
     const m = avaliacoes[melhores[0]!]!;
-    const dif = estrategia === 'cautelosa' ? m.risco - a.risco : a.risco - m.risco;
+    const dif = estrategia === 'cautelosa' ? m.perda - a.perda : a.risco - m.risco;
     if (dif > 1e-9 || (Math.abs(dif) <= 1e-9 && a.esperado > m.esperado + 1e-9)) melhores = [i];
     else if (Math.abs(dif) <= 1e-9 && Math.abs(a.esperado - m.esperado) <= 1e-9) melhores.push(i);
   }
@@ -312,7 +323,8 @@ export function decidirAcao(estrategia: Estrategia, e: EstadoVida, c: Conteudo, 
     const a = sortear(rng, todas);
     return { verbo: a.verbo, escolha: { id: a.s.id, ator: a.ator } };
   }
-  const av = [{ esperado: 0, risco: 0 }, ...todas.map((a) => avaliarEscolha(corpoDaAcao(a.s), e, c, a.ator))];
+  // Na ficha do ano, a cautelosa fica com o certo: ali não é "sim ou não", é onde gastar o ano.
+  const av = [{ esperado: 0, risco: 0, perda: 0 }, ...todas.map((a) => avaliarEscolha(corpoDaAcao(a.s), e, c, a.ator)).map((a) => ({ ...a, perda: a.risco }))];
   const i = melhorPor(estrategia, av, rng);
   if (i === 0) return null;
   const a = todas[i - 1]!;

@@ -6,7 +6,7 @@
     "rotulo": "um filho com {ator}",
     "ator": ["amor"],
     "idade": [20, 44],
-    "condicoes": { "marcas": ["namoro", "projeto_ter_um_filho"], "semMarcas": ["pai_mae", "sem_filhos"], "ator.idade": { "max": 50 } },
+    "condicoes": { "ator.mesmo_genero": false, "marcas": ["namoro", "projeto_ter_um_filho"], "semMarcas": ["pai_mae", "sem_filhos"], "ator.idade": { "max": 50 } },
     "intervalo": 1,
     "texto": "Você puxou o assunto de ter um filho com {ator}, num domingo à noite. [Sem rodeio.|Com uma lista de nomes pronta.|Depois de ensaiar no espelho do banheiro.]",
     "resumo": "falou de ter um filho com {ator}",

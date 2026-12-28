@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Envelhecer%20com%20escolha-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1353-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20fam%C3%ADlia%20que%20cresce-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1354-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,20 @@
 
 ---
 
-## 🆕 Envelhecer com escolha · 28/12/2026
+## 🆕 A família que cresce · 28/12/2026
+
+Seis em cada dez vidas chegavam aos 45 sem filhos, e quase nunca por escolha: ninguém perguntava. Agora são três em cada dez.
+
+- **A conversa chega.** Depois de uns anos juntos, o assunto do filho aparece. Dá para dizer sim, pedir tempo ou dizer que não quer. Às vezes a vida não pergunta: são dois risquinhos numa terça-feira.
+- **De quem você gosta.** Dá para escolher na origem: mulheres, homens ou todos. O casal do mesmo gênero tem a própria conversa, com a fila da adoção e a clínica.
+- **Os sobrinhos são gente.** Os filhos dos seus irmãos têm nome e idade na folha Família. Sem filhos, o mais velho deles continua a história, e é a mesma pessoa que você viu nascer.
+- **O dinheiro da herança fecha.** O que você deixa é a soma do que cada um recebe, mais o imposto.
+
+**Para testar:** escolha na origem de quem você gosta, namore cedo e espere a conversa. Depois abra a folha Família e veja os filhos dos seus irmãos.
+
+**O que ainda não veio:** o neto como herdeiro, e irmãos que continuam a história.
+
+## Envelhecer com escolha · 28/12/2026
 
 Depois dos 65, um ano em cada três passava em branco. Agora é um em cada cinco, e o que sobra para decidir é o que mais pesa.
 

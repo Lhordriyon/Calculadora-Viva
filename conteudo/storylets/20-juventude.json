@@ -556,7 +556,7 @@
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [20, 46],
-    "condicoes": { "marcas": ["namoro"], "semMarcas": ["pai_mae", "sem_filhos"] },
+    "condicoes": { "ator.mesmo_genero": false, "marcas": ["namoro"], "semMarcas": ["pai_mae", "sem_filhos"] },
     "tensao": 2,
     "repetivel": true,
     "intervalo": 4,

@@ -4,7 +4,7 @@
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [24, 45],
-    "condicoes": { "marcas": ["namoro", "pai_mae"], "semMarcas": ["sem_filhos", "familia_completa"], "filhos": { "max": 3 } },
+    "condicoes": { "ator.mesmo_genero": false, "marcas": ["namoro", "pai_mae"], "semMarcas": ["sem_filhos", "familia_completa"], "filhos": { "max": 3 } },
     "tensao": 2,
     "repetivel": true,
     "intervalo": 5,
@@ -148,6 +148,134 @@
         "resultado": {
           "texto": "O barulho, a louça, a briga pela última rabanada: você não trocaria por nada.",
           "efeitos": { "felicidade": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "filho_dos_dois",
+    "onde": "qualquer",
+    "tipo": "npc",
+    "ator": [
+      "amor"
+    ],
+    "idade": [
+      20,
+      46
+    ],
+    "condicoes": {
+      "ator.mesmo_genero": true,
+      "marcas": [
+        "namoro"
+      ],
+      "semMarcas": [
+        "pai_mae",
+        "sem_filhos",
+        "fila_adocao"
+      ]
+    },
+    "tensao": 2,
+    "repetivel": true,
+    "intervalo": 4,
+    "texto": "{ator} deixou o notebook aberto numa página com duas abas: \"como adotar\" e \"quanto custa a clínica\". Não disse nada. [Fez café para dois e ficou esperando você ler.|Só perguntou se o quartinho dos fundos pega sol de manhã.|Quando você olhou, já tinha uma lista de nomes no celular.]",
+    "resumo": "conversou com {ator} sobre ter um filho",
+    "escolhas": [
+      {
+        "texto": "Entrar na fila da adoção",
+        "resumo": "entrou na fila da adoção com {ator}",
+        "resultado": {
+          "texto": "Entrevista, curso, visita em casa. {ator} arrumou a estante por ordem de altura antes de a assistente social chegar. Agora é esperar o telefone.",
+          "efeitos": {
+            "marcas": [
+              "fila_adocao"
+            ],
+            "felicidade": 3,
+            "ator.vinculo": 4,
+            "agendar": [
+              {
+                "evento": "adocao_chegou",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Tentar pela clínica (R$ 25 mil)",
+        "resumo": "tentou ter um filho pela clínica, com {ator}",
+        "condicoes": {
+          "dinheiro": {
+            "min": 25000
+          }
+        },
+        "efeitos": {
+          "dinheiro": -25000
+        },
+        "teste": {
+          "atributo": "saude",
+          "dificuldade": 55
+        },
+        "sucesso": {
+          "texto": "O telefone da clínica tocou no meio do expediente, e vocês dois choraram em lugares diferentes da cidade. Meses depois, nasceu {filho}.",
+          "resumo": "teve {filho} com {ator}, pela clínica",
+          "efeitos": {
+            "felicidade": 8,
+            "custo": 12000,
+            "personagens": [
+              "filho"
+            ],
+            "marcas": [
+              "pai_mae"
+            ],
+            "agendar": [
+              {
+                "evento": "filho_adolescente",
+                "em": 14
+              },
+              {
+                "evento": "filho_formatura",
+                "em": [
+                  21,
+                  24
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Não deu. O médico falou em estatística, e {ator} segurou a sua mão até o estacionamento. A lista de nomes continua no celular.",
+          "resumo": "viu a tentativa na clínica não dar certo",
+          "efeitos": {
+            "felicidade": -5,
+            "ator.vinculo": 3
+          }
+        }
+      },
+      {
+        "texto": "Esperar mais um pouco",
+        "resumo": "adiou com {ator} a decisão de ter um filho",
+        "resultado": {
+          "texto": "{ator} fechou as duas abas. No dia seguinte, elas estavam abertas de novo.",
+          "efeitos": {
+            "felicidade": 1,
+            "ator.magoa": 2
+          }
+        }
+      },
+      {
+        "texto": "Decidir não ter filhos",
+        "resumo": "decidiu com {ator} não ter filhos",
+        "resultado": {
+          "texto": "O quartinho dos fundos virou escritório, depois depósito, depois o quarto onde os sobrinhos dormem quando vêm. {ator} escolheu a cor da parede.",
+          "efeitos": {
+            "felicidade": 2,
+            "marcas": [
+              "sem_filhos"
+            ]
+          }
         }
       }
     ]

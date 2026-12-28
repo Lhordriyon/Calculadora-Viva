@@ -137,6 +137,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   fora.ts              morar em outro país: a cidade, o custo de vida, o salário e o desemprego de lá pela renda real por pessoa, o visto, a vaga na área e as marcas do lugar (`exterior`, `pais_rico`, `comunidade`, `fala_portugues`); a mudança em si é de `mudanca.ts`
   poder.ts             influência, eleições, mandato, popularidade, queda do cargo
   influencia.ts        as três esferas da influência (pessoal, política, negócios), tiradas do estado, e as nove conquistas
+  arvore.ts            a árvore da família: os sobrinhos com nome, pai ou mãe e nascimento, tirados do livro
   herdeiro.ts          dinastia e testamento: partilha, quem herda (filho, sobrinho, par, amigo) e a vida nova (com o sonho que passou adiante)
   fortuna.ts           brincar de deus e quem manda na empresa: as jogadas (storylets "jogada") e a operação da folha
   diretoria.ts         o gestor e as jogadas do negócio: a heurística pelo jeito de quem decide (os robôs e o gestor), a proposta do ano em palavras e o efeito de seguir ou recusar
