@@ -715,7 +715,7 @@ export const ETAPAS_DO_ANO = [
     // A morte de quem reinava (o pai ou a mãe de quem é príncipe ou herdeiro do Regime) agenda a sucessão (sucessao.ts).
     // O colega e o chefe vêm com o trabalho de quem joga (a ocupação, a renda, o negócio, o cargo), e quem chega ganha um
     // nome que ninguém da vida tem.
-    le: ['lugar.exterior', 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
+    le: ['lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
       'ano.fase',
       'pessoa.*',
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)

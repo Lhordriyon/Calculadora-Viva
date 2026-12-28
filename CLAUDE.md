@@ -110,6 +110,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   eris.ts              a briga entre duas pessoas da vida, sempre com um motivo do livro; a cena fala de {ator} e {fonte}
   pronoia.ts           aonde o ritmo de hoje leva cada plano, em faixas, e a conta que chega antes do prazo
   ethnos.ts            o costume de rua que atravessa as gerações (`e.povo`), com marcos aos 10, 30, 60 e 100 anos
+  mirmidones.ts        as outras pessoas sob as mesmas regras: a epidemia, a época, o posto de saúde e o aperto, com o bolso de cada uma
   camadas.ts           o dinheiro em M1 a M4, tirado do estado: o preço, o crédito das empresas e a taxa do título
   eras.ts              as épocas: o saber que se acumula, a época que ele abre (mundo.json › eras), as vagas de cada ofício nela e o corpo
   guerra.ts            a defesa: os sistemas de armamento (encomenda e entrega), a ameaça e a dissuasão, a guerra que começa, custa e acaba (vitória, derrota, cessar-fogo) e o pedido de paz

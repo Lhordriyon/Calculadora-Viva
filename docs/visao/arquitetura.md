@@ -57,6 +57,6 @@ O motor raiz é o Logos (`src/motor/vida.ts`): ele roda o ano. Cada patente é u
 | Gaia | `gaia.ts` | o clima de cada região | Ananke, Chronos, Ploutos, Kratos |
 | Doxa | `doxa.ts` | a crença, com teto por geração | Ethnos, Pheme, Kratos, Philia |
 | Daimon | a fazer, na bancada (`scripts/neural/`) | os pesos da rede | Mirmídones |
-| Mirmídones | `pessoas.ts`, `familia.ts`, `decisao.ts` | as pessoas | Thymos, Philia |
+| Mirmídones | `mirmidones.ts`, `pessoas.ts`, `familia.ts`, `decisao.ts` | as pessoas | Thymos, Philia |
 | Psyche | `retorno.ts`, `src/ui/`, `escolher` em `storylets.ts` | a escolha | ninguém decide por ela |
 | Themis | `scripts/themis.ts` | o registro de quem tentou mexer na lei | Kanon, Petra |

@@ -12,7 +12,7 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 |---|---|---|
 | Logos | A causalidade | ✅ |
 | Ananke | Os limites duros: o corpo, a idade, a morte, o dinheiro que soma zero | ✅ |
-| Chronos | Passa o ano e vira a era por causa; comprime gerações por era | 🟡 falta o resumo das gerações |
+| Chronos | Passa o ano e vira a era por causa; comprime gerações por era | ✅ o resumo das gerações (`eco.ts`) |
 | Kanon | O texto da Constituição | ✅ |
 | Taxis | A ordem fixa de quem age no ano | ✅ |
 
@@ -23,7 +23,7 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 | Nomos | Confere as leis antes de cada história | ✅ o portão antes de cada história (`nomos.ts`) |
 | Nêmesis | Caça o abuso e mede o acumulado | ✅ |
 | Mnemósine | O diário; decide o que vira resumo, sem reescrever o vivido | ✅ as lacunas ficam em `e.lacunas` (`retorno.ts`) |
-| Petra | Os testes trancados, com erro plantado de propósito | 🟡 erros plantados (`test/petra.test.ts`); faltam os robôs de tensão |
+| Petra | Os testes trancados, com erro plantado de propósito | ✅ erros plantados (`test/petra.test.ts`) e os vinte robôs de tensão (`test/tensao.test.ts`) |
 | Themis | Anota quem tentou mexer na lei e conta ao Autor | ✅ `npm run selar`, `registro-da-lei.md` |
 | Nornas | A árvore da família; a herança e quem herda saem dela | ✅ |
 | Aidos | O consentimento | ✅ na abertura e no menu |
@@ -72,7 +72,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 
 | Nome | O que é | |
 |---|---|---|
-| Mirmídones | As pessoas do mundo, sob as mesmas regras | 🟡 |
+| Mirmídones | As pessoas do mundo, sob as mesmas regras | ✅ `mirmidones.ts` |
 | Psyche | Quem joga, a única que escolhe além da lei | ✅ |
 
 ## As eras

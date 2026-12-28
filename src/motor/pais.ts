@@ -936,7 +936,11 @@ const SAUDE_LA_FORA = { rico: 0.92, resto: 1.12 } as const;
 const VIOLENCIA_LA_FORA = { rico: 0.12, resto: 0.7 } as const;
 
 export function fatorDaSaudePublica(e: EstadoVida): number {
-  if (rico(e)) return 1;
+  return rico(e) ? 1 : postoDeSaude(e);
+}
+
+/** O posto onde quem joga mora, para quem depende dele. */
+export function postoDeSaude(e: EstadoVida): number {
   if (moraFora(e)) return e.entidades['lugar']!.q['pais_rico'] ? SAUDE_LA_FORA.rico : SAUDE_LA_FORA.resto;
   return Math.max(0.6, 1 + (50 - (e.entidades['pais']?.n['saude'] ?? 50)) / PESO_DA_SAUDE_PUBLICA);
 }

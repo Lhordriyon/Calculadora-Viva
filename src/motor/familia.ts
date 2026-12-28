@@ -14,6 +14,7 @@ import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaPro
 import { empresaDe, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, RIVAL } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
+import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { AMIGOS, EXES, FILHOS, IRMAOS, ehAmigo, ehEx, ehFilho, ehIrmao, papelBase, type Visao } from './constantes.ts';
@@ -318,7 +319,7 @@ export function regrasDosPersonagens(
 
     // ---- saúde, doença, morte
     const deriva = derivaSaude(papel === 'pet' ? idade * 6 : idade, en.n['saude'] ?? 70);
-    somar(e, regAno, papel, 'saude', (deriva < 0 ? deriva * fatorDoenca : deriva) + normal(e.rng, 0, 1.5) - (en.q['doente'] ? DOENCA_POR_ANO : 0), 'saude');
+    somar(e, regAno, papel, 'saude', (deriva < 0 ? deriva * fatorDoenca : deriva) + normal(e.rng, 0, 1.5) - (en.q['doente'] ? DOENCA_POR_ANO : 0) - (papel === 'pet' ? 0 : apertoDaPessoa(e, en, idade)), 'saude');
     if (papel !== 'pet') {
       if (!en.q['doente'] && aleatorio(e.rng) < chanceDoenca(idade) * fatorDoenca) {
         if (DO_TRABALHO.has(papel)) {
@@ -345,12 +346,16 @@ export function regrasDosPersonagens(
         }
       }
     }
-    const risco = papel === 'pet' ? riscoDeMorte(idade * 6, en.n['saude'] ?? 80) : riscoDeMorte(idade, en.n['saude'] ?? 70);
+    const risco = papel === 'pet' ? riscoDeMorte(idade * 6, en.n['saude'] ?? 80) : Math.min(1, riscoDeMorte(idade, en.n['saude'] ?? 70) * corpoDaPessoa(e, en));
     if (aleatorio(e.rng) < risco) {
       // O jeito de morrer combina com a idade (a do bicho conta em anos de gente).
       const idadeGente = papel === 'pet' ? idade * 6 : idade;
       const jeitos = c.mundo.mortesPersonagem.filter((m) => !m.idade || (idadeGente >= m.idade[0] && idadeGente <= m.idade[1]));
-      acontecer(e, c, papel, 'faleceu', (reg, id) => morrerPersonagem(e, papel, reg, id), { como: sortear(e.rng, jeitos).texto, fecho: fechoDaMorte(e, c, papel, en) });
+      // A epidemia só assina a morte na parte do risco que ela trouxe, e aí quem a causou também é a causa desta.
+      const peste = papel === 'pet' ? 1 : riscoDaEpidemia(e, en);
+      const daPeste = peste > 1 && aleatorio(e.rng) < 1 - 1 / peste;
+      const origem = daPeste ? lugar?.q['epidemia']?.causa : null;
+      acontecer(e, c, papel, 'faleceu', (reg, id) => morrerPersonagem(e, papel, reg, id), { como: daPeste ? 'na epidemia, numa semana em que o hospital não tinha mais corredor' : sortear(e.rng, jeitos).texto, fecho: fechoDaMorte(e, c, papel, en) }, origem ? [origem] : []);
       continue;
     }
 
@@ -410,7 +415,7 @@ export function regrasDosPersonagens(
         // Desemprego do lugar (relativo a 8%) vezes o momento do país, conforme o setor sente o ciclo.
         const desemprego = ((lugar?.n['desemprego'] ?? 0.08) / 0.08) * (1 + (fase.desemprego - 1) * (setor?.ciclo ?? 1));
         // Quem vivia sem emprego (o ex-dono, quem passou a vida anterior numa coroa) não tem de onde ser demitido.
-        if (!en.q['desempregado'] && en.t['ocupacao'] && aleatorio(e.rng) < DEMISSAO_BASE * desemprego * (traco?.emprego ?? 1) * apertoDoSetor(e, en.t['setor'])) {
+        if (!en.q['desempregado'] && en.t['ocupacao'] && aleatorio(e.rng) < DEMISSAO_BASE * desemprego * (traco?.emprego ?? 1) * epocaNoSetor(e, c, en.t['setor']) * apertoDoSetor(e, en.t['setor'])) {
           // Numa recessão ou crise, a fase do país entra como causa da demissão (ela aumentou a chance).
           const pelaFase = fase.desemprego > 1 && (setor?.ciclo ?? 1) > 0 ? causaDaFase(e) : null;
           acontecer(
