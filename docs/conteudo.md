@@ -463,6 +463,12 @@ Uma linha de `frentes.json › areas` pode pedir outras prontas: `"depois": ["en
 
 `"marcas": ["lugar.seca"]` (ou `cheia`, `safra`, `epidemia`) vale enquanto a região de quem joga vive aquilo. `"pais.epoca": { "min": 2 }` pede a época (`mundo.json › eras`, a partir de 0), nas histórias, nas linhas e nos requisitos de um ofício.
 
+## A encomenda no conteúdo
+
+`"negocio": { "encomenda": { "parte": 0.25, "adiantado": 0.33 } }` faz a empresa produzir agora (custa 65% do que paga) e deixa o resto a receber em `empresa.fatura`. `"negocio": { "cobrar": 0.88 }` recebe essa fração, e o que não veio se perde. Uma encomenda por vez.
+
+A história de um país usa `"onde": "fora"` com `"lugar.uf": ["Paraguai", "Uruguai"]`. O fato tem de ser verdade em todos os países da lista, e a lista precisa de pelo menos três, para não morrer no túnel.
+
 ## Escrever para uma época
 
 - **`"epoca": [1950, 1989]`** limita os anos em que a cena cabe. Use só no que de fato existiu naquele tempo.

@@ -283,6 +283,10 @@ const EFEITOS_FIXOS = {
       aporte: z.number().positive().optional(),
       /** Lança a geração nova do produto (negocio.ts, I-160), se o caixa pagar. */
       lancar: z.literal(true).optional(),
+      /** Uma encomenda: a parte das vendas de um ano, produzida agora, e a fração paga adiantada (0 a 1). O resto fica a receber (`empresa.fatura`). */
+      encomenda: z.strictObject({ parte: z.number().gt(0).max(1), adiantado: z.number().min(0).max(1).optional() }).optional(),
+      /** Recebe a encomenda: esta fração do que falta (1 = tudo; 0,9 = o banco, com desconto). O que não veio se perde. */
+      cobrar: z.number().min(0).max(1).optional(),
     })
     .optional(),
   /** Investidores compram esta parte da empresa pelo valor de agora: o dinheiro deles entra na empresa e a parte de quem joga encolhe. */

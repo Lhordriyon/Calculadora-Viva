@@ -16,7 +16,8 @@
     "escolhas": [
       {
         "texto": "Aceitar as quatro sugestões",
-        "resumo": "encheu a tarde livre com quatro compromissos", "costume": "trabalho",
+        "resumo": "encheu a tarde livre com quatro compromissos",
+        "costume": "trabalho",
         "resultado": {
           "texto": "Você fez tudo e terminou às nove da noite. O aplicativo deu parabéns pela tarde livre.",
           "efeitos": {
@@ -27,7 +28,8 @@
       },
       {
         "texto": "Desligar o aviso e sair andando",
-        "resumo": "passou a tarde livre andando sem destino", "costume": "folga",
+        "resumo": "passou a tarde livre andando sem destino",
+        "costume": "folga",
         "resultado": {
           "texto": "Você achou uma rua que não conhecia, a três quadras de casa. Tinha uma goiabeira na calçada.",
           "efeitos": {
@@ -38,7 +40,8 @@
       },
       {
         "texto": "Dar a tarde a quem cobre os outros",
-        "resumo": "deu a tarde livre a quem sempre cobria os outros", "costume": "rua",
+        "resumo": "deu a tarde livre a quem sempre cobria os outros",
+        "costume": "rua",
         "resultado": {
           "texto": "Lúcia recusou duas vezes e aceitou na terceira. Dormiu. Disse que foi a melhor invenção da sua empresa.",
           "efeitos": {
@@ -67,7 +70,8 @@
     "escolhas": [
       {
         "texto": "Pagar a conta dela, em segredo: R$ 600",
-        "resumo": "pagou em segredo a conta de água de dona Ivone", "costume": "rua",
+        "resumo": "pagou em segredo a conta de água de dona Ivone",
+        "costume": "rua",
         "condicoes": {
           "dinheiro": {
             "min": 600
@@ -85,7 +89,8 @@
       },
       {
         "texto": "Brigar por uma tarifa para o morro",
-        "resumo": "brigou por uma tarifa de água para o morro", "costume": "firme",
+        "resumo": "brigou por uma tarifa de água para o morro",
+        "costume": "firme",
         "resultado": {
           "texto": "Foram sete reuniões. A tarifa saiu, e o morro inteiro aprendeu a ler a conta, linha por linha.",
           "efeitos": {
@@ -186,7 +191,8 @@
       },
       {
         "texto": "Juntar quem parou de andar na mesma rua",
-        "resumo": "juntou os vizinhos que tinham parado de andar", "costume": "rua",
+        "resumo": "juntou os vizinhos que tinham parado de andar",
+        "costume": "rua",
         "resultado": {
           "texto": "Eram cinco, a duas portas de distância, sem saber. Agora andam devagar e falam rápido.",
           "efeitos": {
@@ -198,7 +204,8 @@
       },
       {
         "texto": "Ir com ele, uma vez",
-        "resumo": "foi até a praça com seu Osvaldo", "costume": "rua",
+        "resumo": "foi até a praça com seu Osvaldo",
+        "costume": "rua",
         "resultado": {
           "texto": "Ele mostrou o banco de cada um dos quatro amigos. No fim, sentou no quinto e apontou o do lado para você.",
           "efeitos": {
@@ -366,9 +373,41 @@
   },
   {
     "id": "o_diploma_de_um_lado_so",
-    "escala": { "referencia": 1000000, "teto": 400000000 },
-    "valores": { "preco": 4000 },
-    "trechos": {"de_quem": [{"se": {"dinheiro": {"min": 100000000}}, "texto": "dela e de quem mais está na fila"}, {"texto": "dela"}], "e_as_outras": [{"se": {"dinheiro": {"min": 100000000}}, "texto": ", e a fila inteira passou atrás"}, {"texto": ""}]},
+    "escala": {
+      "referencia": 1000000,
+      "teto": 400000000
+    },
+    "valores": {
+      "preco": 4000
+    },
+    "trechos": {
+      "de_quem": [
+        {
+          "se": {
+            "dinheiro": {
+              "min": 100000000
+            }
+          },
+          "texto": "dela e de quem mais está na fila"
+        },
+        {
+          "texto": "dela"
+        }
+      ],
+      "e_as_outras": [
+        {
+          "se": {
+            "dinheiro": {
+              "min": 100000000
+            }
+          },
+          "texto": ", e a fila inteira passou atrás"
+        },
+        {
+          "texto": ""
+        }
+      ]
+    },
     "idade": [
       18,
       95
@@ -628,7 +667,8 @@
       },
       {
         "texto": "Escrever “deixa” nos outros vinte e quatro",
-        "resumo": "perdoou o fiado do caderno de {ator}", "costume": "rua",
+        "resumo": "perdoou o fiado do caderno de {ator}",
+        "costume": "rua",
         "resultado": {
           "texto": "A caneta acabou no décimo nono, e um vizinho emprestou outra. O nome dele era o vigésimo.",
           "efeitos": {
@@ -696,7 +736,8 @@
       },
       {
         "texto": "Deixar passar",
-        "resumo": "deixou passar a notícia errada sobre a escola", "costume": "calado",
+        "resumo": "deixou passar a notícia errada sobre a escola",
+        "costume": "calado",
         "resultado": {
           "texto": "Em três dias, a cidade falava de outra coisa. A escola, não.",
           "efeitos": {
@@ -715,7 +756,8 @@
     "escolhas": [
       {
         "texto": "Escrever uma recomendação com o seu nome",
-        "resumo": "assinou uma recomendação para a moça da fila", "costume": "rua",
+        "resumo": "assinou uma recomendação para a moça da fila",
+        "costume": "rua",
         "teste": {
           "chance": 0.6
         },
@@ -738,7 +780,8 @@
       },
       {
         "texto": "Levar o dono da loja à escola",
-        "resumo": "levou o dono da loja para assistir a uma aula", "costume": "rua",
+        "resumo": "levou o dono da loja para assistir a uma aula",
+        "costume": "rua",
         "resultado": {
           "texto": "Ele ficou no fundo até as dez da noite. Não tinha vaga para dar. Saiu com uma ficha de matrícula.",
           "efeitos": {
@@ -785,7 +828,9 @@
           "efeitos": {
             "empresa.tracao": 4,
             "negocio": {
-              "demanda": 0.15
+              "encomenda": {
+                "parte": 0.25
+              }
             },
             "agendar": [
               {
@@ -808,7 +853,10 @@
           "efeitos": {
             "empresa.tracao": 3,
             "negocio": {
-              "demanda": 0.1
+              "encomenda": {
+                "parte": 0.25,
+                "adiantado": 0.33
+              }
             },
             "felicidade": 2,
             "agendar": [
@@ -835,7 +883,12 @@
           "texto": "Cabe na semana e no caixa. A rede dividiu o resto entre duas concorrentes, que agora também não dormem.",
           "efeitos": {
             "empresa.tracao": 1,
-            "felicidade": 2
+            "felicidade": 2,
+            "negocio": {
+              "encomenda": {
+                "parte": 0.08
+              }
+            }
           }
         }
       }
@@ -946,26 +999,29 @@
   },
   {
     "id": "cento_e_vinte_dias",
-    "escala": { "base": "empresa", "referencia": 2000000, "teto": 1000000000 },
-    "valores": { "preco": 15000 },
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 1,
     "condicoes": {
-      "empresa.valor": true
+      "empresa.valor": true,
+      "empresa.fatura": {
+        "min": 1
+      }
     },
     "texto": "A encomenda foi entregue faz cento e trinta dias, e o pagamento não chegou. Um banco compra a dívida hoje, com desconto. As outras fornecedoras têm outra ideia: um fundo em que uma cobre o atraso da outra.",
     "resumo": "esperou o pagamento atrasado da encomenda grande",
     "escolhas": [
       {
-        "texto": "Vender a dívida ao banco, com {preco} de desconto",
+        "texto": "Vender a dívida ao banco, com 12% de desconto",
         "resumo": "vendeu ao banco o que a rede de lojas devia",
         "resultado": {
           "texto": "O dinheiro caiu na mesma tarde, menor. Agora o atraso é problema de alguém que tem advogado.",
           "efeitos": {
             "empresa.tracao": 1,
-            "empresa.valor": -15000,
-            "felicidade": 1
+            "felicidade": 1,
+            "negocio": {
+              "cobrar": 0.88
+            }
           }
         }
       },
@@ -981,16 +1037,21 @@
           "efeitos": {
             "empresa.tracao": 3,
             "eu.influencia": 2,
-            "felicidade": 2
+            "felicidade": 2,
+            "negocio": {
+              "cobrar": 1
+            }
           }
         },
         "fracasso": {
           "texto": "Cinco atrasaram no mesmo mês, e o fundo só tinha para duas. Dividiram o que havia, com a conta escrita na parede, à vista de todas.",
           "resumo": "viu o fundo das fornecedoras não dar para todas",
           "efeitos": {
-            "empresa.valor": -25000,
             "eu.influencia": 1,
-            "felicidade": -2
+            "felicidade": -2,
+            "negocio": {
+              "cobrar": 0.5
+            }
           }
         }
       },
@@ -1002,7 +1063,10 @@
           "efeitos": {
             "empresa.tracao": -1,
             "saude": -1,
-            "inteligencia": 1
+            "inteligencia": 1,
+            "negocio": {
+              "cobrar": 1
+            }
           }
         }
       }
@@ -1160,7 +1224,8 @@
     "escolhas": [
       {
         "texto": "Fazer outro desafio, maior",
-        "resumo": "repetiu o desafio das 24 horas, maior", "costume": "risco",
+        "resumo": "repetiu o desafio das 24 horas, maior",
+        "costume": "risco",
         "condicoes": {
           "dinheiro": {
             "min": 3000000
@@ -1178,7 +1243,8 @@
       },
       {
         "texto": "Contratar quem cuide, por dez anos",
-        "resumo": "pagou dez anos de cuidado para o banheiro da rodoviária", "costume": "rua",
+        "resumo": "pagou dez anos de cuidado para o banheiro da rodoviária",
+        "costume": "rua",
         "condicoes": {
           "dinheiro": {
             "min": 900000
@@ -1196,7 +1262,8 @@
       },
       {
         "texto": "Entregar a chave a quem usa",
-        "resumo": "entregou a chave do banheiro a quem trabalha na rodoviária", "costume": "rua",
+        "resumo": "entregou a chave do banheiro a quem trabalha na rodoviária",
+        "costume": "rua",
         "resultado": {
           "texto": "Os motoristas fizeram uma escala. Tem uma briga por semana e papel todos os dias.",
           "efeitos": {

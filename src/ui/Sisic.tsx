@@ -41,7 +41,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
   // O caixa que sobra na holding cobre a empresa que está com pouco: só falta o que ela não cobre.
   const cobertura = empresas.reduce((s, x) => s + (x.q['holding'] ? Math.max(0, (x.n['caixa'] ?? 0) - reserva(vida, x)) : 0), 0);
   const falta = empresas.reduce((s, x) => s + Math.max(0, reserva(vida, x) - (x.n['caixa'] ?? 0)), 0) - cobertura;
-  const receber = empresas.reduce((s, x) => s + (x.n.receber_v ?? 0), 0);
+  const receber = empresas.reduce((s, x) => s + (x.n.receber_v ?? 0) + (x.n.fatura ?? 0), 0);
   const livre = empresas.reduce((s, x) => s + Math.max(0, (x.n.caixa ?? 0) - reserva(vida, x)), 0);
   const perfil = vida.entidades.eu!.t.prioridade_v || 'equilibrio';
   return (

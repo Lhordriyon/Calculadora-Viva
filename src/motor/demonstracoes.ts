@@ -252,7 +252,7 @@ export function analiseDoCade(e: EstadoVida, c: Conteudo, setor: string, alvo: s
 const rubricas: Record<string, string> = {
   recompra: 'Recompra de ações', negociacao: 'Participação negociada', resgate_grupo: 'Excedente das controladas',
   passagens: 'Passagens da linha noturna', fretamento: 'Transporte e manutenção',
-  carteira: 'Rendimento da tesouraria', servico_publico: 'Contratos públicos', integracao: 'Integração de aquisições', luz: 'Instalação de energia', fatura: 'Recebimento de venda anterior', missao: 'Missão orbital',
+  carteira: 'Rendimento da tesouraria', servico_publico: 'Contratos públicos', integracao: 'Integração de aquisições', luz: 'Instalação de energia', fatura: 'Recebimento de venda anterior', encomenda: 'Encomendas', missao: 'Missão orbital',
   produto_v: 'Produtos da oficina', oferta_v: 'Produção e distribuição', implantacao: 'Implantação de serviços', laboratorio: 'Protótipos', licencas: 'Licenças', atendimento: 'Atendimento', assinatura: 'Serviços ao dono',
   materiais: 'Insumos e frete', anuncios: 'Marketing externo', pesquisa: 'Pesquisa e desenvolvimento', estrutura: 'Equipe e estrutura',
   vendas: 'Vendas', exportacao: 'Exportações', publicidade: 'Publicidade', insumos: 'Insumos e anúncios',

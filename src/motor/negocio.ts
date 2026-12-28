@@ -365,6 +365,9 @@ export function anoDoNegocio(e: EstadoVida, c: Conteudo, emp: Entidade, fase: Mo
   const dividendos = lucro > 0 && !deLa?.q['sancao'] ? centavos(doGrupo ? distribuicao(e, emp, lucro, custos) : Math.min(Math.max(0, n['caixa'] ?? 0), lucro * (n['retirada'] ?? 0))) : 0;
   pagarDividendos(e, reg, emp, dividendos);
 
+  // A encomenda que ninguém cobrou: a rede paga no terceiro ano.
+  if ((n['fatura'] ?? 0) > 0 && e.ano >= (n['fatura_ano'] ?? 0) + ANOS_DA_FATURA) receberEncomenda(e, reg, emp, 1);
+
   // O ano que não fecha: vende capacidade (pela metade do que custou) até o caixa voltar a zero, e demite junto.
   let cortou = 0;
   const caixa = n['caixa'] ?? 0;
@@ -396,7 +399,7 @@ export function anoDoNegocio(e: EstadoVida, c: Conteudo, emp: Entidade, fase: Mo
   // O valor vai para os fundamentos: o caixa e a obra, mais o maior entre os ativos a preço de venda e o lucro vezes o múltiplo.
   const ativos = (n['capacidade'] ?? 0) * eco.giro * VALOR_DE_VENDA_DOS_ATIVOS + estrutura.ativosDoApoio;
   const multiplo = eco.multiplo * (emp.q['na_bolsa'] ? 1 + PREMIO_DA_BOLSA : 1);
-  const alvo = Math.max(0, Math.max(0, n['caixa'] ?? 0) + (n.receber_v ?? 0) + (n['obra'] ?? 0) * eco.giro + Math.max(ativos, multiplo * Math.max(0, lucro)) - (n['divida'] ?? 0));
+  const alvo = Math.max(0, Math.max(0, n['caixa'] ?? 0) + (n.receber_v ?? 0) + (n['fatura'] ?? 0) + (n['obra'] ?? 0) * eco.giro + Math.max(ativos, multiplo * Math.max(0, lucro)) - (n['divida'] ?? 0));
   definirNumero(e, reg, id, 'valor', Math.round((n['valor'] ?? 0) + (alvo - (n['valor'] ?? 0)) * 0.5), 'empresa');
   definirNumero(e, reg, id, 'lucro', Math.round(lucro), 'empresa');
   definirNumero(e, reg, id, 'receita', Math.round(vendas + publicidade), 'negocio');
@@ -707,6 +710,43 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
 }
 
 /** A decisão de negócio que um storylet tomou (o efeito `negocio`), na empresa que quem joga cuida de perto. */
+/** O que uma encomenda custa para fazer, diante do que ela paga. */
+const CUSTO_DA_ENCOMENDA = 0.65;
+/** Sem ninguém cobrar, a rede paga no terceiro ano. */
+const ANOS_DA_FATURA = 3;
+
+/**
+ * A encomenda como contrato (I-241): a empresa paga para produzir agora e recebe depois. O caixa manda no tamanho: ela só
+ * aceita o que consegue bancar. O que falta receber é `fatura`, vale no preço da empresa e pesa na reserva dela.
+ */
+function aceitarEncomenda(e: EstadoVida, reg: Mudanca[], emp: Entidade, parte: number, adiantado: number): void {
+  if ((emp.n['fatura'] ?? 0) > 0) return;
+  const cheia = (emp.n['receita'] ?? 0) * parte;
+  const valor = Math.round(Math.min(cheia, caixaSolto(e, emp) / Math.max(0.05, CUSTO_DA_ENCOMENDA - adiantado)));
+  if (!(valor >= 100)) return;
+  const custo = Math.round(valor * CUSTO_DA_ENCOMENDA);
+  const entrada = Math.round(valor * adiantado);
+  if (entrada > 0) somar(e, reg, emp.id, 'caixa', entrada, 'encomenda', 'mercado');
+  somar(e, reg, emp.id, 'caixa', -custo, 'encomenda', 'mercado');
+  definirNumero(e, reg, emp.id, 'fatura', valor - entrada, 'encomenda');
+  definirNumero(e, reg, emp.id, 'fatura_custo', custo - entrada, 'encomenda');
+  definirNumero(e, reg, emp.id, 'fatura_ano', e.ano, 'encomenda');
+}
+
+export function receberEncomenda(e: EstadoVida, reg: Mudanca[], emp: Entidade, fracao: number): void {
+  const falta = emp.n['fatura'] ?? 0;
+  if (!(falta > 0)) return;
+  const veio = Math.round(falta * fracao);
+  const imposto = Math.max(0, Math.round((veio - (emp.n['fatura_custo'] ?? 0)) * impostoDaEmpresa(e)));
+  if (veio > 0) somar(e, reg, emp.id, 'caixa', veio, 'encomenda', 'mercado');
+  if (imposto > 0) {
+    somar(e, reg, emp.id, 'caixa', -imposto, 'imposto', 'tesouro');
+    const pib = e.entidades['pais']?.n['pib'] ?? 0;
+    if (pib > 0) somar(e, reg, 'pais', 'divida', (-100 * imposto) / pib, 'impostos_das_empresas');
+  }
+  for (const k of ['fatura', 'fatura_custo', 'fatura_ano']) definirNumero(e, reg, emp.id, k, 0, 'encomenda');
+}
+
 export function decidirNoNegocio(
   e: EstadoVida,
   c: Conteudo,
@@ -721,6 +761,8 @@ export function decidirNoNegocio(
     demanda?: number | undefined;
     aporte?: number | undefined;
     lancar?: true | undefined;
+    encomenda?: { parte: number; adiantado?: number | undefined } | undefined;
+    cobrar?: number | undefined;
   },
   causa: number | null = null,
 ): void {
@@ -728,6 +770,8 @@ export function decidirNoNegocio(
   if (!emp || emp.tipo !== 'empresa' || emp.vivo === false || emp.n['capacidade'] === undefined) return;
   const id = emp.id;
   if (d.aporte !== undefined && d.aporte > 0) aportarNoNegocio(e, reg, emp, d.aporte);
+  if (d.encomenda) aceitarEncomenda(e, reg, emp, d.encomenda.parte, d.encomenda.adiantado ?? 0);
+  if (d.cobrar !== undefined) receberEncomenda(e, reg, emp, d.cobrar);
   if (d.preco) definirTexto(e, reg, id, 'preco', d.preco);
   if (d.salario) definirTexto(e, reg, id, 'salario', d.salario);
   if (d.marketing !== undefined) somar(e, reg, id, 'marketing', d.marketing - (emp.n['marketing'] ?? 0), 'negocio');

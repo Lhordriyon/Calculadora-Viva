@@ -61,7 +61,7 @@ const PESSOAS = [...PROXIMOS, ...DA_REDE] as const;
 export const ANDAMENTO_DAS_HISTORIAS = [
   ...[...PAIS_V, 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', 'patentes_v', 'medidas_v', ...['pais', ...PARCEIROS].map((x) => `rede_${x}`), ...ENSAIOS.flatMap((x) => [`estudo_${x.id}`, `ano_${x.id}`])].map((x) => `pais.${x}`),
   ...[...PESSOA_V, ...TEXTOS_V, 'projeto_h', 'relatorio_h', 'diario_h', 'consulta_h', 'ano_guia', 'convite_h', 'inicio_guia', ...RAMO_IDS.map((x) => `plano_${x}`)].map((x) => `eu.${x}`),
-  'empresa.receber_v', 'empresa.base_v',
+  'empresa.receber_v', 'empresa.base_v', 'empresa.fatura', 'empresa.fatura_custo', 'empresa.fatura_ano',
 ];
 
 export const ESCRITAS_DO_MOTOR: string[] = [
@@ -378,6 +378,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
     'eu.roteiro_de_pecas','eu.radio_de_madeira','eu.mapa_das_quedas','eu.ouvido_de_bancada','eu.alerta_do_bairro','eu.escuta_aberta'],
     'a linha noturna usa as listas da turma, os fornecedores e a experiência de manutenção para prever ocupação, custo, formação e falhas', true),
   ...ler(['eu.matricula_do_caio'], 'a padaria de Helena: a matrícula paga leva Caio até o fim do curso', true),
+  ...ler(['empresa.fatura', 'empresa.fatura_ano', 'empresa.fatura_custo'], 'negócio: o que falta receber da encomenda entra no valor e na reserva, e a rede paga no terceiro ano', true),
   ...ler(['empresa.pais'], 'o grupo no mundo: a filial vende no mercado do país dela, com o ciclo, o imposto e as cidades de lá', true),
   ...ler(['empresa.dona'], 'societário: quem controla recebe os dividendos, decide pela empresa e conta no patrimônio de quem joga', true),
   ...ler(['empresa.lancamento'], 'produto: a geração que passou da idade puxa a qualidade para baixo, e quem decide troca por uma nova', true),

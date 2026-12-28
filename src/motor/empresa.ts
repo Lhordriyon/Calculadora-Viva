@@ -1335,7 +1335,7 @@ function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorv
   // O negócio da absorvida vem junto: o caixa (dinheiro trocando de mão dentro do grupo), a estrutura, a obra e os
   // clientes (a sinergia mexe na demanda); a qualidade e a marca viram a média pelo valor.
   // O recebível passa à sucessora. Baixar a fatura depois não repete a venda.
-  for (const k of ['receber_v','base_v','divida','fr_bonus_ciencia']) if (b.n[k]) {
+  for (const k of ['receber_v','base_v','fatura','fatura_custo','divida','fr_bonus_ciencia']) if (b.n[k]) {
     somar(e,reg,alvo,k,b.n[k]!,'fusao');
     definirNumero(e,reg,absorvida,k,0,'fusao');
   }

@@ -372,7 +372,7 @@ export function reservaOperacional(e: EstadoVida, emp: Entidade, custos = (emp.n
   const perfil = e.entidades.eu?.t.sisic === 'geral' && e.entidades.eu?.t.prioridade_v;
   const creditoCaro = e.entidades.eu?.t.sisic === 'geral' && (pais?.n.juros ?? 0) - (pais?.n.inflacao ?? 0) >= 20;
   const extra = perfil === 'caixa' ? 3 : creditoCaro ? 2 : perfil === 'crescer' && meses === 3 ? -1 : 0;
-  return Math.max(0, custos) * (meses + extra) / 12 + (emp.n.receber_v ?? 0) * .15 + preso;
+  return Math.max(0, custos) * (meses + extra) / 12 + ((emp.n.receber_v ?? 0) + (emp.n.fatura ?? 0)) * .15 + preso;
 }
 
 // Tesouraria nacional de liquidez diária. Separa o giro, a dívida e
@@ -516,7 +516,7 @@ const CONTA: Record<string, DefCampo> = {
 
 const EMPRESA: Record<string, DefCampo> = {
   nucleo: { tipo: 'texto', sistema: 'carreira' },
-  ...Object.fromEntries(['compra_v','ano_compra_v','esperado_v','receber_v','base_v','produto_v','idade_v','atendidos_v'].map(k => [k, { tipo: 'num', sistema: 'dinheiro' } satisfies DefCampo])),
+  ...Object.fromEntries(['compra_v','ano_compra_v','esperado_v','receber_v','base_v','fatura','fatura_custo','fatura_ano','produto_v','idade_v','atendidos_v'].map(k => [k, { tipo: 'num', sistema: 'dinheiro' } satisfies DefCampo])),
   modelo_v: { tipo: 'texto', sistema: 'dinheiro' },
   ano_recompra_v: { tipo: 'num', sistema: 'dinheiro' },
   plano_v: { tipo: 'texto', sistema: 'dinheiro' },
