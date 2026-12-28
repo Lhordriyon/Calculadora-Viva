@@ -30,6 +30,10 @@ interface Props {
   aoFechar: () => void;
   aoNovaVida: () => void;
   aoContinuar: () => void;
+  /** Quem herda vive a vida inteira por conta própria, e o cartão dele chega pronto. */
+  aoDeixarViver: () => void;
+  /** Esta vida ninguém jogou. */
+  porConta?: boolean;
   aoVoltarNoTempo: (r: Retorno) => void;
   /** As entradas das escolhas gravadas: só elas têm caminho não tomado. */
   gravadas?: ReadonlySet<number>;
@@ -57,12 +61,21 @@ function NaoVivida({ v, genero }: { v: VidaNaoVivida | { erro: string }; genero:
   );
 }
 
-export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, aoContinuar, aoVoltarNoTempo, gravadas, aoImaginar, despedida = false }: Props) {
+export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, aoContinuar, aoDeixarViver, porConta = false, aoVoltarNoTempo, gravadas, aoImaginar, despedida = false }: Props) {
   const [naoVividas, setNaoVividas] = useState<Record<number, VidaNaoVivida | { erro: string }>>({});
   const [imagem, setImagem] = useState<{ blob: Blob; url: string } | null>(null);
   const [aviso, setAviso] = useState('');
   const titulo = useRef<HTMLHeadingElement>(null);
   const compartilha = podeCompartilharArquivo();
+  const [vivendo, setVivendo] = useState(false);
+  /** A vida inteira leva um ou dois segundos no celular: o botão avisa antes de o jogo se ocupar com ela. */
+  function deixar() {
+    setVivendo(true);
+    setTimeout(() => {
+      aoDeixarViver();
+      setVivendo(false);
+    }, 60);
+  }
 
   useEffect(() => {
     titulo.current?.focus();
@@ -101,6 +114,7 @@ export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, 
         )}
         {resumo.lugar && <p class="meta">{resumo.lugar}</p>}
         {resumo.causa && <p class="causa">Morreu {resumo.causa}.</p>}
+        {porConta && <p class="nota">Esta vida você não jogou: {resumo.nomeCompleto.split(' ')[0]} viveu por conta própria, do jeito {resumo.genero === 'f' ? 'dela' : 'dele'}.</p>}
         <div class="numeros">
           <div>
             Felicidade média<b>{Math.round(resumo.felicidadeMedia)}</b>
@@ -178,6 +192,16 @@ export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, 
             <button class="botao" type="button" onClick={aoContinuar}>
               Continuar como {resumo.herdeiro.nome}, {parentesco(resumo.herdeiro)} ({anos(resumo.herdeiro.idade)})
             </button>
+          )}
+          {resumo.herdeiro && (
+            <>
+              <button class="botao secundario" type="button" disabled={vivendo} aria-describedby="nota-sozinho" onClick={deixar}>
+                {vivendo ? 'Os anos estão passando…' : `Deixar ${resumo.herdeiro.nome} viver por conta própria`}
+              </button>
+              <p class="nota" id="nota-sozinho">
+                A vida inteira passa de uma vez, com as escolhas {resumo.herdeiro.genero === 'f' ? 'dela' : 'dele'}. Você lê o cartão no fim e pode seguir com a geração depois. Não dá para voltar.
+              </p>
+            </>
           )}
           <button class="botao secundario" type="button" onClick={aoNovaVida}>
             Nova vida

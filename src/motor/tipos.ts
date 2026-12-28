@@ -193,6 +193,8 @@ export interface EstadoVida {
   /** As lacunas guardadas nesta família e, na vida que voltou, a que ela ocupa (retorno.ts). */
   lacunas?: Lacuna[];
   retorno?: Retorno;
+  /** Esta vida foi vivida por conta própria (daimon.ts): quem joga só leu. */
+  porConta?: boolean;
   /** O costume de uma rua que virou gente (ethnos.ts): atravessa as gerações; `marco` é o último já contado. */
   povo?: { costume: string; cidade: string; desde: number; por: string; origem: number; marco: number };
   /** Quem ocupou cada papel (a identidade de pessoas), em ordem; o save de antes não tem. */

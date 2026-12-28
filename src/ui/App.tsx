@@ -11,6 +11,7 @@ import type { EscolhaOrigem } from '../motor/origem.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { jaAgiu } from '../motor/acoes.ts';
 import { acoesDisponiveis, agir, avancarAno, escolher, nascer } from '../motor/vida.ts';
+import { geracaoSozinha } from '../motor/daimon.ts';
 import { continuarComoHerdeiro } from '../motor/herdeiro.ts';
 import { resumirVida } from '../motor/virada.ts';
 import { caminhoNaoTomado, escolhasGravadas, novaGravacao, type Comando } from '../motor/caminho.ts';
@@ -237,6 +238,21 @@ export function App() {
     });
   }
 
+  /**
+   * Quem herda vive por conta própria, até o fim (daimon.ts), e o cartão dele abre no lugar deste. A memória entre vidas
+   * não conta as histórias dela (quem joga não as leu), e não há gravação: ninguém escolheu nada.
+   */
+  function deixarViver() {
+    if (!vida || vida.vivo) return;
+    tentar(() => {
+      const nova = geracaoSozinha(vida, conteudo, save.memoria);
+      vistas.current = nova.historico.length;
+      guardar({ versao: save.versao, vida: nova, memoria: save.memoria, vidas: save.vidas });
+      setDespedida(false);
+      setFolha('cartao');
+    });
+  }
+
   /** Guarda a vida e o comando que a levou até ali (a gravação do caminho não tomado; caminho.ts). */
   function concluir(nova: EstadoVida, comando: Comando, ...mais: Comando[]) {
     const gravacao = save.gravacao ? { ...save.gravacao, comandos: [...save.gravacao.comandos, comando, ...mais] } : undefined;
@@ -358,6 +374,7 @@ export function App() {
       />
       {folha === 'cartao' && resumo && (
         <CartaoVida
+          key={vida.semente}
           resumo={resumo}
           historico={vida.historico}
           endereco={endereco}
@@ -367,6 +384,8 @@ export function App() {
           }}
           aoNovaVida={pedirNovaVida}
           aoContinuar={continuar}
+          aoDeixarViver={deixarViver}
+          porConta={vida.porConta === true}
           aoVoltarNoTempo={voltar}
           gravadas={gravadas}
           aoImaginar={imaginar}

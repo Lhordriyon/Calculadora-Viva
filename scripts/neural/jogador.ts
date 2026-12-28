@@ -7,48 +7,17 @@
  * Aprende do que o registro guarda: ids e números, nenhum nome.
  */
 import type { Conteudo } from '../../src/motor/conteudo.ts';
-import type { Escolha, Resultado, Storylet } from '../../src/motor/esquema.ts';
+import { TRACOS, tracosDaOpcao, zeros } from '../../src/motor/daimon.ts';
+import type { Storylet } from '../../src/motor/esquema.ts';
 import type { FotoDoAno, Registro, VidaObservada } from '../../src/motor/observacao.ts';
 import { criarRng, misturar, type Rng } from '../../src/motor/rng.ts';
 import { lerFoto } from './mundo.ts';
 import { embaralhar, Rede, softmax, sortearPeso, type Pesos } from './rede.ts';
 
-const slog = (x: number): number => Math.sign(x) * Math.log10(1 + Math.abs(x));
 const LEMBRA = 3;
 
 /** A decisão como palavra: `agir:estudar`, `aplicar`, `frente:nacao`, `ano`. */
 export const palavraDe = (r: Pick<Registro, 'tipo' | 'ref'>): string | null => (r.tipo === 'escolha' ? null : r.tipo === 'acao' ? `agir:${r.ref.split(':')[0]}` : r.tipo === 'ano' ? 'ano' : r.ref);
-
-/** O que uma opção costuma fazer, lido do conteúdo. */
-export const TRACOS = ['dinheiro', 'fortuna', 'renda', 'felicidade', 'saúde', 'estudo', 'influência', 'laços', 'mágoa', 'risco', 'cadeia', 'posição'] as const;
-export function tracosDaOpcao(s: Storylet, i: number): number[] {
-  const esc = s.escolhas![i]!;
-  const t = new Array<number>(TRACOS.length).fill(0);
-  const somar = (r: Resultado | Escolha | undefined, peso: number): void => {
-    for (const [k, v] of Object.entries(r?.efeitos ?? {})) {
-      if (k === 'agendar') t[10]! += peso;
-      if (k === 'transferir') t[0]! -= peso * 2;
-      if (typeof v !== 'number') continue;
-      if (k === 'dinheiro') t[0]! += peso * slog(v / 100);
-      else if (k === 'divida') t[0]! -= peso * slog(v / 100);
-      else if (k === 'patrimonioFator') t[1]! += peso * (v - 1) * 4;
-      else if (k === 'renda') t[2]! += peso * slog(v / 100);
-      else if (k === 'felicidade') t[3]! += (peso * v) / 4;
-      else if (k === 'saude') t[4]! += (peso * v) / 4;
-      else if (k === 'inteligencia') t[5]! += (peso * v) / 4;
-      else if (/influencia|popularidade|fama/.test(k)) t[6]! += (peso * v) / 6;
-      else if (/\.(vinculo|confianca)$/.test(k)) t[7]! += (peso * v) / 8;
-      else if (/\.magoa$/.test(k)) t[8]! += (peso * v) / 8;
-    }
-  };
-  somar(esc, 1);
-  somar(esc.resultado, 1);
-  somar(esc.sucesso, 0.5);
-  somar(esc.fracasso, 0.5);
-  t[9] = esc.teste ? 1 : 0;
-  t[11] = s.escolhas!.length > 1 ? i / (s.escolhas!.length - 1) : 0;
-  return t;
-}
 
 interface Passo {
   x: number[];
@@ -59,7 +28,7 @@ interface Dilema {
   escolhida: number;
 }
 
-const situacao = (f: FotoDoAno): number[] => [f.idade / 50 - 1, slog(f.patrimonio / 1000) / 8, f.felicidade / 50 - 1, f.nEmpresas > 0 ? 1 : 0];
+const situacao = (f: FotoDoAno): number[] => [f.idade / 50 - 1, zeros(f.patrimonio / 1000) / 8, f.felicidade / 50 - 1, f.nEmpresas > 0 ? 1 : 0];
 
 export interface PesosDoJogador {
   palavras: string[];
