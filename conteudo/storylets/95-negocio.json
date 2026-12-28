@@ -150,7 +150,7 @@
   {
     "id": "greve_do_piso",
     "idade": [20, 95],
-    "peso": 9,
+    "peso": 40,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "empresa.salario": "piso", "empresa.funcionarios": { "min": 12 } },

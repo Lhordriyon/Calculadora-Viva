@@ -17,7 +17,7 @@
  * Uso: npm run auditoria -- [--dinastias=160] [--geracoes=4] [--extremos] [--md=ARQUIVO]
  *   --extremos  imprime o mínimo e o máximo de cada campo do país, das contas, de quem joga e das empresas
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { carregarConteudo } from './disco.ts';
 import { jaAgiu } from '../src/motor/acoes.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
@@ -35,6 +35,8 @@ const args = process.argv.slice(2);
 const opcao = (nome: string, padrao: number): number => Number(args.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1] ?? padrao);
 const DINASTIAS = opcao('dinastias', 160);
 const GERACOES = opcao('geracoes', 4);
+/** A primeira semente das dinastias: o caçador noturno passa uma nova a cada noite; sem ela, são sempre as mesmas. */
+const SEMENTE = opcao('semente', 900_000);
 const EXTREMOS = args.includes('--extremos');
 const MD = args.find((a) => a.startsWith('--md='))?.slice(5);
 
@@ -177,10 +179,18 @@ const t0 = performance.now();
 let vidas = 0;
 let anos = 0;
 const quemHerda: Record<string, number> = {};
-for (let i = 0; i < DINASTIAS; i++) {
-  const estrategia = ESTRATEGIAS[i % ESTRATEGIAS.length]!;
-  const origem = ORIGENS[Math.floor(i / ESTRATEGIAS.length) % ORIGENS.length];
-  const semente = 900_000 + i * 7919;
+/** A catraca: as dinastias que já quebraram uma vez voltam em toda auditoria, antes das outras. */
+interface Dinastia { semente: number; estrategia: Estrategia; origem?: EscolhaOrigem | undefined }
+const CATRACA = JSON.parse(readFileSync(new URL('./catraca.json', import.meta.url), 'utf8')) as (Dinastia & { achou: string })[];
+const lista: Dinastia[] = [
+  ...CATRACA,
+  ...Array.from({ length: DINASTIAS }, (_, i) => ({
+    semente: SEMENTE + i * 7919,
+    estrategia: ESTRATEGIAS[i % ESTRATEGIAS.length]!,
+    origem: ORIGENS[Math.floor(i / ESTRATEGIAS.length) % ORIGENS.length],
+  })),
+];
+for (const { semente, estrategia, origem } of lista) {
   let e = nascer(c, { semente, ano: 2026, ...(origem ? { origem } : {}) });
   for (let g = 1; g <= GERACOES; g++) {
     const onde = `semente ${semente}, ${estrategia}${origem ? `, ${JSON.stringify(origem)}` : ''}, geração ${g}`;
@@ -211,7 +221,7 @@ const num = (n: number): string => n.toLocaleString('pt-BR');
 const linhas: string[] = [];
 linhas.push(`# Auditoria da simulação`);
 linhas.push('');
-linhas.push(`${num(DINASTIAS)} dinastias de até ${GERACOES} gerações: ${num(vidas)} vidas, ${num(anos)} anos jogados, ${num(anosConferidos)} conferências do estado e ${num(entradasConferidas)} entradas do livro, em ${seg.toFixed(0)} s.`);
+linhas.push(`${num(lista.length)} dinastias (${num(CATRACA.length)} da catraca) de até ${GERACOES} gerações: ${num(vidas)} vidas, ${num(anos)} anos jogados, ${num(anosConferidos)} conferências do estado e ${num(entradasConferidas)} entradas do livro, em ${seg.toFixed(0)} s.`);
 linhas.push('');
 linhas.push(`| Medida | Valor |`);
 linhas.push(`|---|---|`);

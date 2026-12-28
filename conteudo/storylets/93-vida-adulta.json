@@ -852,7 +852,7 @@
     "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
-    "peso": 45,
+    "peso": 90,
     "texto": "O nome de quem já não está na sua vida continua no seu braço, em letra cursiva. Toda vez que você pega o ônibus de manga curta, alguém pergunta.",
     "resumo": "teve que decidir o que fazer com a tatuagem do ex",
     "escolhas": [
@@ -1118,7 +1118,7 @@
     "id": "convite_para_o_palco_grande",
     "idade": [22, 60],
     "condicoes": { "marcaHa": [{ "marca": "comediante", "min": 1 }] },
-    "peso": 3,
+    "peso": 40,
     "texto": "Aquele produtor do bar ligou: tem um festival de humor e sobrou uma vaga. É num teatro de verdade, com ingresso e tudo.",
     "resumo": "foi chamad{o|a} para um festival de humor",
     "escolhas": [

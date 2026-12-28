@@ -148,6 +148,7 @@
   },
   {
     "id": "carro_de_presente",
+    "peso": 40,
     "idade": [18, 19],
     "condicoes": { "classe_origem": { "min": 4 }, "pai.dinheiro": { "min": 150000 }, "pai.ausente": false, "pai.vivo": true },
     "texto": "Dezoito anos. Na garagem, um carro com laço vermelho. Na porta, {pai} filmando sua reação para o grupo da família.",
@@ -178,6 +179,7 @@
   },
   {
     "id": "estagio_do_pai",
+    "peso": 40,
     "idade": [18, 24],
     "condicoes": {
       "pai.ocupacao": [
@@ -570,7 +572,7 @@
   },
   {
     "id": "negocio_em_crise",
-    "peso": 4,
+    "peso": 40,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
@@ -676,7 +678,7 @@
   },
   {
     "id": "cofrinho_cheio",
-    "peso": 3, "idade": [9, 15],
+    "peso": 40, "idade": [9, 15],
     "condicoes": { "cofrinho": { "min": 3 } },
     "texto": "O cofrinho de porquinho não fecha mais. Você chacoalha e ouve o barulho mais bonito do mundo.",
     "resumo": "encheu o primeiro cofrinho",
@@ -735,7 +737,7 @@
   {
     "id": "vestibular_preparado",
     "idade": [17, 19],
-    "peso": 4,
+    "peso": 40,
     "condicoes": { "estudo": { "min": 4 }, "semMarcas": ["cursando", "formado"] },
     "trechos": { "estudo_anos": [{ "se": { "estudo": { "min": 7 } }, "texto": "muitos" }, { "texto": "alguns" }] },
     "texto": "Você chegou ao ENEM com {estudo_anos} anos de estudo nas costas e um caderno de redações corrigidas.",

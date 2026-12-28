@@ -3,7 +3,7 @@
     "id": "bolsa_de_iniciacao",
     "idade": [18, 24],
     "condicoes": { "marcas": ["cursando"], "pais.pol_pesquisa": { "min": 2 }, "semMarcas": ["pesquisador"] },
-    "peso": 3,
+    "peso": 40,
     "texto": "Com a ciência como prioridade, a faculdade abriu bolsas de iniciação científica: R$ 700 por mês, uma bancada no laboratório e um orientador que responde e-mail.",
     "resumo": "teve a chance de uma bolsa de iniciação científica",
     "escolhas": [
