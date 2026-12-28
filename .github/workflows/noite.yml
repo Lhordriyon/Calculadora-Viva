@@ -1,0 +1,88 @@
+# O caçador noturno: toda noite, vidas com sementes que ninguém jogou. Se algo quebra, abre uma issue com o exemplo
+# que reproduz. Não muda o jogo nem publica nada.
+name: Caçador noturno
+
+on:
+  schedule:
+    - cron: '17 6 * * *' # 3h17 em Brasília
+  workflow_dispatch:
+    inputs:
+      semente:
+        description: 'Semente (vazio: a da data)'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cacador-noturno
+
+jobs:
+  cacar:
+    name: Caçar com sementes novas
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Escolher a semente
+        env:
+          PEDIDA: ${{ inputs.semente }}
+        run: |
+          case "$PEDIDA" in
+            ''|*[!0-9]*) semente="$(date -u +%Y%m%d)" ;;
+            *) semente="$PEDIDA" ;;
+          esac
+          echo "SEMENTE=$semente" >> "$GITHUB_ENV"
+      - name: Auditoria (800 dinastias)
+        id: auditoria
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm run -s auditoria -- --dinastias=800 --semente="$SEMENTE" 2>&1 | tee auditoria.log
+      - name: Túnel (10.000 vidas)
+        id: tunel
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm run -s tunel -- --sem-arquivo --semente="$SEMENTE" 2>&1 | tee tunel.log
+      - name: Abrir a issue
+        if: steps.auditoria.outcome == 'failure' || steps.tunel.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDITORIA: ${{ steps.auditoria.outcome }}
+          TUNEL: ${{ steps.tunel.outcome }}
+          RODADA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "O caçador noturno achou algo com a semente \`$SEMENTE\`, no commit \`$GITHUB_SHA\`."
+            echo
+            echo "- Auditoria: $AUDITORIA (\`npm run auditoria -- --dinastias=800 --semente=$SEMENTE\`)"
+            echo "- Túnel: $TUNEL (\`npm run tunel -- --sem-arquivo --semente=$SEMENTE\`)"
+            echo "- [A rodada inteira]($RODADA)"
+            echo
+            echo "Corrigiu? O exemplo entra em \`scripts/catraca.json\`, e o defeito ganha um teste."
+            echo
+            echo '```'
+            sed -n '/## Problemas/,$p' auditoria.log | head -c 12000
+            grep -E '✗|Mortos:' tunel.log | head -c 12000 || true
+            echo
+            echo '```'
+          } > issue.md
+          # Uma issue aberta por vez: a noite seguinte comenta na mesma.
+          aberta="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Caçador noturno"' --json number --jq '.[0].number // empty')"
+          if [ -n "$aberta" ]; then
+            gh issue comment "$aberta" --repo "$GITHUB_REPOSITORY" --body-file issue.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Caçador noturno: algo quebrou (semente $SEMENTE)" --body-file issue.md
+          fi
+          exit 1
