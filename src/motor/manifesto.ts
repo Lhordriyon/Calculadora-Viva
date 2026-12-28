@@ -682,7 +682,7 @@ export const ETAPAS_DO_ANO = [
     id: 'corpo',
     nome: 'o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto',
     // As marcas (marcas.json) leem as qualidades de quem joga, todas.
-    le: ['eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pessoa.ausente', 'pessoa.vinculo', 'pessoa.vivo'],
+    le: ['eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.vinculo', 'pessoa.vivo'],
     escreve: ['eu.saude', 'eu.felicidade', 'eu.inteligencia', 'eu.aparencia'],
   },
   {

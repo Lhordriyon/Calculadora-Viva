@@ -182,5 +182,19 @@
     "condicoes": { "semMarcas": ["lugar.exterior"], "classe": { "min": 3 } },
     "peso": 1,
     "daViolencia": true
+  },
+  {
+    "causa": "de uma pressão alta que ninguém mediu, porque o dia de consulta era dia de diária",
+    "categoria": "coracao",
+    "idade": [35, 85],
+    "condicoes": { "classe_origem": { "max": 1 }, "patrimonio": { "max": 60000 } },
+    "peso": 3
+  },
+  {
+    "causa": "de uma doença que tinha remédio, na semana em que não tinha dinheiro para ele",
+    "categoria": "doenca",
+    "idade": [25, 90],
+    "condicoes": { "marcas": ["privacao"] },
+    "peso": 6
   }
 ]

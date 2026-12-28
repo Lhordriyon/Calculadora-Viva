@@ -113,13 +113,24 @@ export function riscoDeMorte(idade: number, saude: number): number {
 export const IDADE_MAXIMA = 120;
 
 /** Deriva anual da saúde só pela idade (antes de ruído, marcas e eventos). */
-export function derivaSaude(idade: number, saude: number): number {
-  if (idade < 25) return (85 - saude) * 0.15;
+export function derivaSaude(idade: number, saude: number, alvoDoCorpo = 85): number {
+  if (idade < 25) return (alvoDoCorpo - saude) * 0.15;
   if (idade < 45) return -0.4;
   if (idade < 60) return -0.9;
   if (idade < 75) return -1.4;
   return -2.2;
 }
+
+/**
+ * A pobreza no corpo (Pênia, `docs/visao/panteao.md`). Até os 25 o corpo cresce até onde a casa deixou: cada ponto de
+ * saúde da classe de origem (mundo.json) vale isto no alvo, e o pai ou a mãe sem trabalho tira mais. Depois dos 18, o
+ * ano de aperto (sem reserva e com renda de pobre) e o ano em que faltou comida cobram do corpo.
+ */
+export const PESO_DA_CASA_NO_CORPO = 1.7;
+export const CASA_SEM_TRABALHO = 3;
+export const RESERVA_DO_APERTO = 20_000;
+export const APERTO_NO_CORPO = 0.5;
+export const FOME_NO_CORPO = 1.8;
 
 /** A felicidade volta devagar para a linha de base: ninguém vive de pico. */
 export const FELICIDADE_BASE = 60;

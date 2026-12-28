@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20fam%C3%ADlia%20que%20cresce-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1354-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1355-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -23,6 +23,7 @@ Seis em cada dez vidas chegavam aos 45 sem filhos, e quase nunca por escolha: ni
 - **De quem você gosta.** Dá para escolher na origem: mulheres, homens ou todos. O casal do mesmo gênero tem a própria conversa, com a fila da adoção e a clínica.
 - **Os sobrinhos são gente.** Os filhos dos seus irmãos têm nome e idade na folha Família. Sem filhos, o mais velho deles continua a história, e é a mesma pessoa que você viu nascer.
 - **O dinheiro da herança fecha.** O que você deixa é a soma do que cada um recebe, mais o imposto.
+- **Nascer pobre pesa.** O corpo cresce até onde a casa deixou, e o ano em que falta comida cobra depois. Quem nasce na extrema pobreza vive uns oito anos menos que quem nasce muito rico. O posto que funciona, o salário e a reserva encurtam a distância.
 
 **Para testar:** escolha na origem de quem você gosta, namore cedo e espere a conversa. Depois abra a folha Família e veja os filhos dos seus irmãos.
 

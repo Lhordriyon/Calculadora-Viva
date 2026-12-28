@@ -1201,5 +1201,60 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_corpo_lembra",
+    "idade": [
+      32,
+      58
+    ],
+    "peso": 36,
+    "condicoes": {
+      "classe_origem": {
+        "max": 1
+      },
+      "saude": {
+        "max": 64
+      }
+    },
+    "texto": "[A médica do posto|O médico do postinho|A enfermeira da campanha] olhou os exames, olhou para você e fez uma pergunta que ninguém tinha feito: \"o que tinha para comer na sua casa quando você era criança?\". Você riu. Depois lembrou, e parou de rir.",
+    "resumo": "ouviu que o corpo lembra da infância pobre",
+    "escolhas": [
+      {
+        "texto": "Fazer o tratamento inteiro",
+        "resumo": "levou o tratamento até o fim",
+        "resultado": {
+          "texto": "Foram meses de fila às seis da manhã, de comprimido com o café e de faltar meio período. A médica anotou \"melhorou\" e sublinhou duas vezes.",
+          "efeitos": {
+            "saude": 9,
+            "dinheiro": -900,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Mudar o que se come em casa",
+        "resumo": "mudou o que se come em casa",
+        "resultado": {
+          "texto": "Entrou feijão de verdade, entrou verdura da feira de sábado, no fim da xepa. Você demorou a parar de guardar comida \"para o caso de faltar\".",
+          "efeitos": {
+            "saude": 6,
+            "custo": 600,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Guardar o exame na gaveta",
+        "resumo": "guardou o exame na gaveta",
+        "resultado": {
+          "texto": "Você dobrou o papel em quatro. Quem cresceu contando moeda aprende a só ir ao médico quando cai.",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
   }
 ]

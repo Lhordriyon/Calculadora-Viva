@@ -50,7 +50,13 @@ import {
   PESO_CONFORTO_BENS,
   PESO_VINCULO_FELICIDADE,
   TETO_VINCULO_FELICIDADE,
+  APERTO_NO_CORPO,
+  CASA_SEM_TRABALHO,
+  FOME_NO_CORPO,
+  LINHA_DA_POBREZA,
+  PESO_DA_CASA_NO_CORPO,
   PRIVACAO_FELICIDADE,
+  RESERVA_DO_APERTO,
   RETORNO_FELICIDADE,
   derivaAparencia,
   derivaInteligencia,
@@ -154,11 +160,30 @@ export function felicidadeDeBase(e: EstadoVida, c: Conteudo): number {
   return FELICIDADE_BASE + (traco?.base ?? 0) + padrao + bens + (Math.min(media, TETO_VINCULO_FELICIDADE) - 50) * PESO_VINCULO_FELICIDADE;
 }
 
+/** Até onde o corpo cresce na casa em que se cresceu. O posto de saúde que funciona encolhe a diferença da casa pobre. */
+export function alvoDoCorpo(e: EstadoVida, c: Conteudo): number {
+  const eu = e.entidades['eu']!;
+  let casa = (c.mundo.classes[eu.n['classe_origem'] ?? 2]?.saude ?? 0) * PESO_DA_CASA_NO_CORPO;
+  const semTrabalho = (['mae', 'pai'] as const).some((id) => e.entidades[id]?.vivo !== false && e.entidades[id]?.q['desempregado']);
+  if (e.idade < 18 && semTrabalho && (eu.n['classe_origem'] ?? 2) <= 2) casa -= CASA_SEM_TRABALHO;
+  return 85 + (casa < 0 ? casa * fatorDaSaudePublica(e) : casa);
+}
+
+/** O que a falta de dinheiro cobra do corpo de quem já se sustenta, no ano (a fome cobra mais que o aperto). */
+export function pobrezaNoCorpo(e: EstadoVida): number {
+  const eu = e.entidades['eu']!;
+  if (e.idade < 18) return 0;
+  if (eu.q['privacao']) return FOME_NO_CORPO;
+  return (eu.n['renda'] ?? 0) < LINHA_DA_POBREZA && patrimonioTotal(e) < RESERVA_DO_APERTO ? APERTO_NO_CORPO * fatorDaSaudePublica(e) : 0;
+}
+
 function envelhecer(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const eu = e.entidades['eu']!;
   const a = eu.n;
   const r = e.rng;
-  somar(e, reg, 'eu', 'saude', derivaSaude(e.idade, a['saude'] ?? 70) + normal(r, 0, 1.2), 'idade');
+  somar(e, reg, 'eu', 'saude', derivaSaude(e.idade, a['saude'] ?? 70, e.idade < 25 ? alvoDoCorpo(e, c) : 85) + normal(r, 0, 1.2), 'idade');
+  const pobreza = pobrezaNoCorpo(e);
+  if (pobreza > 0) somar(e, reg, 'eu', 'saude', -pobreza, 'pobreza');
   somar(e, reg, 'eu', 'felicidade', (felicidadeDeBase(e, c) - (a['felicidade'] ?? 60)) * RETORNO_FELICIDADE + normal(r, 0, 2.5), 'humor');
   somar(e, reg, 'eu', 'inteligencia', derivaInteligencia(e.idade), 'idade');
   // A escola pública que o país mantém (dos 6 aos 17, para quem não está na particular).

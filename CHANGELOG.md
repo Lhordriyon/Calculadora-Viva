@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A pobreza pesa no corpo · 28/12/2026
+
+- **O corpo de quem cresceu sem (I-292, `vida.ts › alvoDoCorpo`):** até os 25, a saúde cresce até onde a casa deixou. O pai ou a mãe sem trabalho tira mais; a saúde pública do país encolhe a diferença.
+- **O ano de aperto e o ano de fome (`pobrezaNoCorpo`):** sem reserva e com renda de pobre, o corpo paga; quando falta comida, paga mais. Um salário ou uma reserva de R$ 20 mil livram.
+- **Uma cena e duas mortes:** "o corpo lembra", na consulta de quem cresceu pobre, e duas causas de morte que o dinheiro explica.
+- **Medida (1.200 vidas por versão, 300 por origem):** a extrema pobreza vivia 69,7 anos e a família muito rica, 70,1. Agora são 64,9 e 73,3.
+
 ## A família que cresce · 28/12/2026
 
 - **O assunto do filho (I-292, `familia.ts › assuntoDoFilho`):** a conversa chega a quase todo casal em dez anos. Antes ela dependia de o par ganhar a vez, e um terço dos casais que diziam sim a tudo passava vinte anos sem ouvir a pergunta. A gravidez sem plano também tem chance própria.
