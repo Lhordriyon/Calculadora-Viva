@@ -108,7 +108,7 @@ describe('o empréstimo entre pessoas (Ω2)', () => {
     const d = decidir(e, c, 'mae', 'dinheiro', 5_000);
     expect(d.chance).toBeLessThan(0.3);
     const p = porqueDaResposta(e, c, 'mae', 'dinheiro', d, false);
-    expect(p.texto).toMatch(/calote|confia|magoad/);
+    expect(p.texto).toMatch(/não pagou|confia|magoad/);
     contasFecham(e);
   });
 

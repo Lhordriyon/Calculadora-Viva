@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1510-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1530-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,19 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## A época da vela · 28/12/2026
+
+Agora dá para nascer em 1822, no ano da Independência.
+
+- **Você cresce com um país menor que você:** o imperador tem cinco anos, a carta quem paga é quem recebe, e o sino da igreja é o único relógio.
+- **Vinte histórias novas.** Joana, que criou você e não podia sentar à mesa. O navio sem luz na praia. O papel que o delegado procura e ninguém sabe ler. O primeiro trem, que uma vaca quase vence. Várias voltam anos depois, com quem você ajudou ou deixou de ajudar.
+- **A lei de cada ano vale para o trabalho:** mulher não entrava no Exército em 1842, e o jogo diz isso. Em 1879, a porta da faculdade abre.
+- **Mais palavras no tempo certo:** nada de trem, telegrama ou retrato antes de existirem, e nenhuma cidade antes de ser fundada.
+
+**Para testar:** nasça em 1822 numa família de posses, pergunte o nome inteiro de Joana e espere.
+
+**O que ainda não veio:** o Brasil de antes da Independência. O jogo é feito de emprego, banco, eleição e empresa, e essas épocas pedem outras regras.
 
 ## O berço e o Império · 28/12/2026
 
@@ -26,8 +39,6 @@ Agora dá para nascer em 1872, e o tamanho da sua família depende de quando e d
 - **Um erro sério corrigido.** Quando um vereador ou delegado perdia o cargo, a monarquia inteira acabava junto. Agora só cai quem caiu.
 
 **Para testar:** nasça em 1872 numa família pobre e dê a moringa inteira.
-
-**O que ainda não veio:** épocas antes de 1872.
 
 ## 🆕 A faculdade por dentro · 28/12/2026
 

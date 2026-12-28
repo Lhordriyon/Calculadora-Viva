@@ -91,6 +91,11 @@ export function faixaDeIdade(def: DefCarreira): readonly [number, number] {
   return def.idade ?? [18, 64];
 }
 
+/** A profissão que ainda não deixava mulher entrar no ano (mundo.json › carreiras › mulherDesde). */
+function portaFechada(e: EstadoVida, def: DefCarreira): boolean {
+  return def.mulherDesde !== undefined && e.ano < def.mulherDesde && e.entidades['eu']!.genero === 'f';
+}
+
 export function motivoParaNaoOperarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira): string | null {
   const eu = e.entidades['eu']!;
   if (e.idade < 16) return 'só a partir dos 16 anos';
@@ -102,6 +107,7 @@ export function motivoParaNaoOperarCarreira(e: EstadoVida, c: Conteudo, op: Oper
   if (e.idade < min || e.idade > max) return `só entre ${min} e ${max} anos`;
   if (eu.t['carreira'] === def.id) return 'já é o seu trabalho';
   if (eu.t['cargo']) return 'você tem um cargo de poder';
+  if (portaFechada(e, def)) return `em ${e.ano}, nenhuma mulher tinha entrado nesta profissão`;
   if (def.estavel && moraFora(e)) return 'é concurso, e só no Brasil';
   if (tentouEsteAno(e, 'carreira:candidatar')) return 'uma tentativa por ano';
   if (def.requisitos && !atende(def.requisitos, e)) return `exige ${def.exige}`;

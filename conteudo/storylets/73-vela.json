@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "quem_criou_voce",
+    "onde": "qualquer",
+    "epoca": [
+      1826,
+      1836
+    ],
+    "idade": [
+      4,
+      12
+    ],
+    "peso": 90,
+    "condicoes": {
+      "classe_origem": {
+        "min": 3
+      }
+    },
+    "texto": "Quem acorda você, penteia, canta e sabe onde dói é Joana. Ela dorme no chão do seu quarto. Hoje você perguntou por que ela não senta à mesa. O barulho dos talheres parou.",
+    "resumo": "perguntou por que Joana não sentava à mesa",
+    "escolhas": [
+      {
+        "texto": "Levar o seu prato para a cozinha",
+        "resumo": "foi comer na cozinha com Joana",
+        "resultado": {
+          "texto": "Ela mandou você voltar. Você ficou. Ela então soprou a sua sopa, como fazia quando você era menor, e contou que tinha uma filha da sua idade. Você nunca tinha ouvido falar da filha.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 2,
+            "agendar": [
+              {
+                "evento": "a_filha_de_joana",
+                "em": [
+                  14,
+                  22
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Perguntar o nome inteiro dela",
+        "resumo": "perguntou o nome inteiro de Joana",
+        "resultado": {
+          "texto": "Ela olhou para os lados e disse um nome comprido, numa língua que você não conhecia. Depois pediu que você esquecesse. Você treinou baixinho até dormir, para não esquecer.",
+          "efeitos": {
+            "inteligencia": 3,
+            "agendar": [
+              {
+                "evento": "a_filha_de_joana",
+                "em": [
+                  14,
+                  22
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Comer calado e olhar o prato",
+        "resumo": "ficou em silêncio à mesa",
+        "resultado": {
+          "texto": "Ninguém brigou com você. Foi pior: elogiaram os seus modos.",
+          "efeitos": {
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_filha_de_joana",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Uma mulher espera no portão. Tem a sua idade e as mãos de Joana. Ela comprou a própria liberdade vendendo doce, tostão por tostão, e agora junta para a da mãe. Falta um terço. Joana ainda está na casa da sua família.",
+    "resumo": "recebeu a filha de Joana no portão",
+    "escolhas": [
+      {
+        "texto": "Pagar o que falta e exigir o papel hoje (R$ 6 mil)",
+        "resumo": "pagou o que faltava pela liberdade de Joana",
+        "condicoes": {
+          "dinheiro": {
+            "min": 6000
+          }
+        },
+        "bloqueio": "falta dinheiro na conta",
+        "resultado": {
+          "texto": "O escrivão levou a tarde inteira para escrever cinco linhas. Joana leu com o dedo, porque a filha tinha ensinado. Na saída, parou na porta e disse o nome comprido em voz alta. Você sabia de cor.",
+          "efeitos": {
+            "dinheiro": -6000,
+            "felicidade": 7,
+            "eu.influencia": -1
+          }
+        }
+      },
+      {
+        "texto": "Enfrentar a família até ela sair sem preço",
+        "resumo": "brigou com a família pela liberdade de Joana",
+        "resultado": {
+          "texto": "Foram três almoços em silêncio e um primo que nunca mais apareceu. No quarto, assinaram. Joana saiu pela porta da frente, que ela tinha lavado por trinta anos.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.influencia": -2,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que isso não é com você",
+        "resumo": "não ajudou a filha de Joana",
+        "resultado": {
+          "texto": "Ela não discutiu. Disse: “Minha mãe contava que você treinava o nome dela no escuro.” E desceu a rua, com o tabuleiro na cabeça, para vender mais dois anos de doce.",
+          "efeitos": {
+            "felicidade": -7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_lousa_de_areia",
+    "onde": "qualquer",
+    "epoca": [
+      1827,
+      1838
+    ],
+    "idade": [
+      5,
+      11
+    ],
+    "peso": 60,
+    "texto": "A escola é um salão com cem crianças e um professor. Papel é caro: vocês escrevem com o dedo, numa caixa de areia. Quem aprende a letra do dia ensina a fila de trás. Você aprendeu.",
+    "resumo": "aprendeu a escrever numa caixa de areia",
+    "escolhas": [
+      {
+        "texto": "Ensinar a fila de trás com paciência",
+        "resumo": "ensinou a fila de trás a escrever",
+        "resultado": {
+          "texto": "O menino do canto errou o A onze vezes. Na décima segunda, assoprou a areia de contente e apagou a lição de vocês dois.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Escrever um recado para o vento",
+        "resumo": "escreveu na areia uma coisa que ninguém leu",
+        "resultado": {
+          "texto": "Você escreveu o maior segredo da sua vida, leu uma vez e alisou com a mão. Nenhum caderno guardou melhor.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Desenhar o professor",
+        "resumo": "desenhou o professor na areia",
+        "resultado": {
+          "texto": "Ficou muito parecido. Ele viu antes de você alisar. Olhou, corrigiu o nariz com o dedo e seguiu andando.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_imperador_tem_cinco_anos",
+    "onde": "qualquer",
+    "epoca": [
+      1831,
+      1832
+    ],
+    "idade": [
+      6,
+      14
+    ],
+    "peso": 80,
+    "texto": "O imperador foi embora de navio e deixou o trono para o filho. O novo imperador tem cinco anos. Na rua, os adultos discutem quem manda até ele crescer. Você tem {eu.idade} e ninguém pediu a sua opinião.",
+    "resumo": "soube que o novo imperador era uma criança",
+    "escolhas": [
+      {
+        "texto": "Escrever uma carta para ele",
+        "resumo": "escreveu para o imperador menino",
+        "resultado": {
+          "texto": "Você contou do seu cachorro e perguntou se ele podia brincar na segunda. Ninguém respondeu. Anos depois, você entendeu que talvez tenha sido a única carta que não pedia cargo.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Brincar de regente",
+        "resumo": "brincou de regente do império",
+        "resultado": {
+          "texto": "Você governou o quintal por uma tarde. Aboliu o banho, declarou guerra às galinhas e perdeu o trono na hora do jantar.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Ficar perto dos adultos e escutar",
+        "resumo": "escutou os adultos discutirem o país",
+        "resultado": {
+          "texto": "Você descobriu que, quando gente grande diz “o povo quer”, quase sempre está falando de si.",
+          "efeitos": {
+            "inteligencia": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_papel_que_ninguem_le",
+    "onde": "qualquer",
+    "epoca": [
+      1835,
+      1837
+    ],
+    "idade": [
+      8,
+      40
+    ],
+    "peso": 75,
+    "texto": "Depois da noite dos tiros, você achou na calçada um papel dobrado em tira fina, costurado num saquinho de couro. Está escrito da direita para a esquerda, com uma letra linda. O delegado procura papéis assim. Quem escreve melhor que o delegado assusta o delegado.",
+    "resumo": "achou um papel que o delegado procurava",
+    "escolhas": [
+      {
+        "texto": "Esconder atrás de um tijolo",
+        "resumo": "escondeu o papel do delegado",
+        "resultado": {
+          "texto": "Bateram em todas as casas da rua. Na sua, olharam embaixo da cama e dentro do pote de farinha. O tijolo não disse nada, e você aprendeu com ele.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "o_tijolo_solto",
+                "em": [
+                  18,
+                  28
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Procurar quem saiba ler",
+        "resumo": "achou quem sabia ler o papel",
+        "resultado": {
+          "texto": "O vendedor de azeite leu mexendo só os lábios. “É uma reza. Pede para voltar para casa.” Dobrou nas mesmas marcas e perguntou, muito baixo, se podia ficar com ela.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 3
+          }
+        }
+      },
+      {
+        "texto": "Entregar ao delegado",
+        "resumo": "entregou o papel ao delegado",
+        "resultado": {
+          "texto": "Ele agradeceu, guardou na gaveta e trancou. Prenderam onze pessoas naquela semana. Ninguém soube explicar o que o papel dizia, e isso serviu de prova.",
+          "efeitos": {
+            "felicidade": -6,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_tijolo_solto",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Você voltou à casa onde cresceu, e o tijolo continua solto. O papel também está lá. Na rua, há um professor que lê aquela letra. Ele traz a lupa, e a sala inteira chega mais perto.",
+    "resumo": "descobriu o que dizia o papel guardado",
+    "escolhas": [
+      {
+        "texto": "Pedir que leia em voz alta",
+        "resumo": "ouviu o papel ser lido depois de tantos anos",
+        "resultado": {
+          "texto": "Era uma lista de nomes, cada um com o nome da mãe. Só isso. Alguém quis que, se desse tudo errado, soubessem que cada um tinha mãe.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 3
+          }
+        }
+      },
+      {
+        "texto": "Copiar os nomes e procurar as famílias",
+        "resumo": "procurou as famílias da lista",
+        "resultado": {
+          "texto": "De catorze nomes, você achou dois netos. Um chorou. O outro perguntou se podia segurar o papel sozinho por um minuto. Foram vinte.",
+          "efeitos": {
+            "felicidade": 7,
+            "saude": -1,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_guerra_do_limao_de_cheiro",
+    "onde": "qualquer",
+    "epoca": [
+      1828,
+      1853
+    ],
+    "idade": [
+      8,
+      35
+    ],
+    "peso": 45,
+    "texto": "Três dias por ano, a cidade enlouquece: gente séria joga água na cabeça de gente séria. Os limões de cera têm perfume. Os baldes, não. O juiz de paz vem descendo a rua, de casaca nova.",
+    "resumo": "viu o juiz passar de casaca nova no entrudo",
+    "escolhas": [
+      {
+        "texto": "Acertar o juiz",
+        "resumo": "acertou o juiz com um limão de cheiro",
+        "resultado": {
+          "texto": "Bem no peito, com perfume de canela. Ele parou, tirou o chapéu devagar e sacou do bolso um limão muito maior que o seu.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Vender limões para os dois lados",
+        "resumo": "vendeu limões de cheiro na guerra da rua",
+        "resultado": {
+          "texto": "Você armou metade da rua contra a outra metade e fechou o caixa seco. Os países grandes fazem igual, só que sem perfume.",
+          "efeitos": {
+            "dinheiro": 400,
+            "inteligencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Avisar o juiz",
+        "resumo": "avisou o juiz da emboscada",
+        "resultado": {
+          "texto": "Ele agradeceu e deu a volta pela outra rua, onde estavam os baldes.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_que_quem_recebe_paga",
+    "onde": "qualquer",
+    "epoca": [
+      1838,
+      1843
+    ],
+    "idade": [
+      14,
+      60
+    ],
+    "peso": 60,
+    "texto": "O carteiro está na porta com uma carta para você. Quem recebe é que paga, e esta veio de longe: custa dois dias de trabalho. Não diz de quem é. Se você não pagar, ela volta.",
+    "resumo": "precisou pagar para saber quem escrevia",
+    "escolhas": [
+      {
+        "texto": "Pagar para ler (R$ 200)",
+        "resumo": "pagou para ler uma carta sem remetente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 200
+          }
+        },
+        "bloqueio": "falta dinheiro na conta",
+        "resultado": {
+          "texto": "“Estou bem. Se você pagou por isto, é porque ainda sente falta. Eu também.” Era de um amigo que você julgava morto.",
+          "efeitos": {
+            "dinheiro": -200,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Olhar contra o sol e devolver",
+        "resumo": "leu uma carta contra o sol para não pagar",
+        "resultado": {
+          "texto": "Deu para ler três palavras: “bem”, “você” e “sempre”. O carteiro já conhecia o truque e segurou a carta no alto o tempo que precisou.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Recusar",
+        "resumo": "recusou uma carta sem saber de quem era",
+        "resultado": {
+          "texto": "A carta voltou por onde veio, quarenta dias de mula. De vez em quando, em dia de chuva, você ainda se pergunta.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quero_ja",
+    "onde": "qualquer",
+    "epoca": [
+      1840,
+      1841
+    ],
+    "idade": [
+      8,
+      40
+    ],
+    "peso": 70,
+    "texto": "O imperador tem catorze anos, e a lei diz dezoito. Perguntaram se ele queria esperar. “Quero já”, respondeu, e virou adulto por decreto. No mesmo dia, meia cidade de catorze anos tentou a mesma frase em casa.",
+    "resumo": "viu o imperador virar adulto por decreto aos catorze",
+    "escolhas": [
+      {
+        "texto": "Exigir a sua própria maioridade",
+        "resumo": "exigiu mais respeito em casa e perdeu a votação",
+        "resultado": {
+          "texto": "Você fez um discurso na cozinha. Ouviram até o fim, aplaudiram e entregaram a lenha para rachar. Adulto racha lenha.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Apostar quanto tempo ele dura",
+        "resumo": "apostou contra o imperador menino",
+        "resultado": {
+          "texto": "Você deu dois anos. Ele ficou quarenta e nove. Quem ganhou a aposta passou a vida cobrando, com juros e com gosto.",
+          "efeitos": {
+            "dinheiro": -100,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Ir à praça ver a cara dele",
+        "resumo": "foi ver o imperador de catorze anos",
+        "resultado": {
+          "texto": "De longe, era um menino comprido com medo de tropeçar na própria capa. Você quase gritou “calma”. Alguém gritou “viva”.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_namoro_de_leque",
+    "onde": "qualquer",
+    "epoca": [
+      1838,
+      1871
+    ],
+    "idade": [
+      16,
+      30
+    ],
+    "peso": 45,
+    "texto": "No baile, ninguém pode conversar sozinho. Usam o leque. Aberto é sim, fechado é não, e encostado no queixo ninguém sabe, mas todo mundo diz que sabe. Do outro lado do salão, um leque acabou de fazer as três coisas.",
+    "resumo": "recebeu um recado de leque num baile",
+    "escolhas": [
+      {
+        "texto": "Responder no mesmo idioma",
+        "resumo": "respondeu a um recado de leque",
+        "resultado": {
+          "texto": "Você abriu, fechou e derrubou. Derrubar não significava nada, e foi justamente o que funcionou: precisaram pegar juntos.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Atravessar o salão e perguntar em português",
+        "resumo": "atravessou o salão e perguntou em voz alta",
+        "resultado": {
+          "texto": "O salão inteiro parou. A resposta veio: “Eu só estava com calor.” Riram os dois. Dançaram quatro músicas, e a cidade falou por quatro meses.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Consultar a tia que entende",
+        "resumo": "consultou a tia sobre o leque",
+        "resultado": {
+          "texto": "Ela estudou o caso com os olhos apertados. “Ou é amor, ou é mosquito.” Era mosquito.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_navio_sem_luz",
+    "onde": "qualquer",
+    "epoca": [
+      1846,
+      1853
+    ],
+    "idade": [
+      14,
+      60
+    ],
+    "peso": 85,
+    "texto": "A lei proibiu trazer gente presa em navio. Nesta madrugada, há um navio sem luz perto da praia e vinte homens esperando na areia. Você viu. Eles ainda não viram você.",
+    "resumo": "viu um navio proibido chegar de madrugada",
+    "escolhas": [
+      {
+        "texto": "Tocar o sino da capela",
+        "resumo": "tocou o sino e acordou a vila para o navio",
+        "resultado": {
+          "texto": "Tocou até a corda cortar a mão. As janelas acenderam uma a uma, e o que é feito no escuro não gosta de janela. O navio foi pego na barra, com trezentas pessoas vivas.",
+          "efeitos": {
+            "felicidade": 6,
+            "saude": -2,
+            "eu.influencia": 1,
+            "agendar": [
+              {
+                "evento": "o_homem_que_ouviu_o_sino",
+                "em": [
+                  12,
+                  20
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Abrir a trilha do mato para quem conseguir correr",
+        "resumo": "abriu uma trilha para quem fugiu do navio",
+        "resultado": {
+          "texto": "Passaram onze. O último carregava uma criança que não era dele. Ele pôs a mão no seu ombro, sem uma palavra que os dois conhecessem, e sumiu entre as folhas.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": -1,
+            "agendar": [
+              {
+                "evento": "o_homem_que_ouviu_o_sino",
+                "em": [
+                  12,
+                  20
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Voltar para casa sem barulho",
+        "resumo": "viu o navio e não contou a ninguém",
+        "resultado": {
+          "texto": "De manhã, a praia estava lisa, varrida com galho. No armazém, falaram do tempo. Você também.",
+          "efeitos": {
+            "felicidade": -8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_homem_que_ouviu_o_sino",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Na feira da capital, um homem de cabelo branco parou no meio da rua ao ver você. Segurou as suas duas mãos e procurou uma coisa nelas. Depois chamou os filhos. São cinco, e o menor tem o nome da sua vila.",
+    "resumo": "encontrou de novo alguém do navio",
+    "escolhas": [
+      {
+        "texto": "Almoçar com a família dele",
+        "resumo": "almoçou com a família do homem do navio",
+        "resultado": {
+          "texto": "Ele contou a história para os netos do jeito dele, em que você era bem mais alt{o|a}. Você não corrigiu.",
+          "efeitos": {
+            "felicidade": 9
+          }
+        }
+      },
+      {
+        "texto": "Perguntar pelos outros",
+        "resumo": "perguntou pelos outros do navio",
+        "resultado": {
+          "texto": "Ele sabia de quarenta. Tinha procurado um por um, a pé, durante anos. Disse os quarenta nomes sem parar para respirar. Você decorou o que pôde.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_bandeira_amarela_no_cais",
+    "onde": "qualquer",
+    "epoca": [
+      1849,
+      1856
+    ],
+    "idade": [
+      14,
+      60
+    ],
+    "peso": 70,
+    "texto": "A febre desembarcou com os marinheiros. Penduraram um pano amarelo no cais, e quem pode subiu a serra. O médico ficou, com dois ajudantes. Hoje são um. Ele perguntou quem sabe ferver água.",
+    "resumo": "viu a febre esvaziar a cidade",
+    "escolhas": [
+      {
+        "texto": "Ficar e ferver água",
+        "resumo": "cuidou de doentes na epidemia de febre",
+        "resultado": {
+          "texto": "Você ferveu água por sete semanas. Ninguém sabia ainda por que ajudava. A sua fila perdeu metade do que as outras perderam, e o médico anotou isso sublinhado.",
+          "efeitos": {
+            "saude": -6,
+            "felicidade": 4,
+            "eu.influencia": 3
+          }
+        }
+      },
+      {
+        "texto": "Levar comida às portas marcadas",
+        "resumo": "levou comida às casas da febre",
+        "resultado": {
+          "texto": "Você batia duas vezes, deixava a panela e recuava dez passos. Numa das casas, a panela voltava sempre lavada e com uma flor dentro.",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": 5,
+            "dinheiro": -300
+          }
+        }
+      },
+      {
+        "texto": "Subir a serra com quem pode",
+        "resumo": "subiu a serra para fugir da febre",
+        "resultado": {
+          "texto": "O ar era ótimo. À noite, dava para ver a cidade lá embaixo, e vocês contavam as luzes. Todo dia eram menos.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_fumaca",
+    "onde": "qualquer",
+    "epoca": [
+      1854,
+      1868
+    ],
+    "idade": [
+      6,
+      70
+    ],
+    "peso": 60,
+    "texto": "O trem corre a trinta e cinco quilômetros por hora. Um doutor escreveu que o corpo não aguenta e que as senhoras podem perder o juízo. Os trilhos têm catorze quilômetros e acabam num brejo. Todo mundo veio ver.",
+    "resumo": "viu o primeiro trem partir",
+    "escolhas": [
+      {
+        "texto": "Comprar bilhete (R$ 150)",
+        "resumo": "andou no primeiro trem da região",
+        "condicoes": {
+          "dinheiro": {
+            "min": 150
+          }
+        },
+        "bloqueio": "falta dinheiro na conta",
+        "resultado": {
+          "texto": "Vinte e três minutos. O chapéu de um barão voou, uma vaca foi mais rápida por um trecho, e você desceu com fuligem no dente e a certeza de que o mundo tinha encolhido.",
+          "efeitos": {
+            "dinheiro": -150,
+            "felicidade": 7
+          }
+        }
+      },
+      {
+        "texto": "Correr ao lado",
+        "resumo": "apostou corrida com o trem",
+        "resultado": {
+          "texto": "Você ganhou os primeiros cem metros. Contou isso a vida inteira, e era verdade.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Perguntar quem pôs os trilhos",
+        "resumo": "perguntou quem tinha construído a ferrovia",
+        "resultado": {
+          "texto": "O engenheiro apontou para a placa com o nome dele. Depois, mais baixo, disse que no brejo ficaram quarenta e oito, e que a placa não tinha espaço.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_fio_que_fala",
+    "onde": "qualquer",
+    "epoca": [
+      1858,
+      1871
+    ],
+    "idade": [
+      10,
+      65
+    ],
+    "peso": 55,
+    "texto": "Esticaram um fio de cobre até a capital. Dizem que uma notícia chega em um minuto. Dona Eulália trouxe um par de meias para o filho e quer que mandem pelo fio.",
+    "resumo": "conheceu o telégrafo",
+    "escolhas": [
+      {
+        "texto": "Explicar com cuidado",
+        "resumo": "explicou o telégrafo a dona Eulália",
+        "resultado": {
+          "texto": "Ela ouviu tudo. “Então vai só a palavra?” Pensou bastante. Mandou dizer: “Meias prontas.” O filho respondeu em um minuto: “Pés também.”",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Pendurar as meias no fio",
+        "resumo": "pendurou as meias no fio do telégrafo",
+        "resultado": {
+          "texto": "De noite, você trocou por um bilhete do filho, que o telegrafista ajudou a pedir. De manhã, ela contou para a rua inteira que funcionava.",
+          "efeitos": {
+            "felicidade": 6,
+            "dinheiro": -50
+          }
+        }
+      },
+      {
+        "texto": "Aprender o código",
+        "resumo": "aprendeu o código do telégrafo",
+        "resultado": {
+          "texto": "Ponto e traço. Em um mês, você batucava recados na mesa do jantar. Só o telegrafista entendia, do outro lado da rua, e às vezes respondia na grade da janela.",
+          "efeitos": {
+            "inteligencia": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_voluntario",
+    "onde": "qualquer",
+    "epoca": [
+      1865,
+      1869
+    ],
+    "idade": [
+      15,
+      65
+    ],
+    "peso": 85,
+    "texto": "Há guerra no sul. Um cartaz chama voluntários e, na mesma tarde, um cabo passa laçando quem não leu o cartaz. Vieram buscar Tomás, filho da lavadeira. O filho do coronel está na lista, mas pode mandar alguém no lugar. O coronel ofereceu o lugar do filho a você, com paga.",
+    "resumo": "foi chamad{o|a} pela guerra no sul",
+    "escolhas": [
+      {
+        "texto": "Esconder Tomás no forro",
+        "resumo": "escondeu Tomás da guerra",
+        "resultado": {
+          "texto": "Quatro noites no forro, e na quinta ele espirrou bem na hora da visita. Você espirrou logo depois, mais alto, e passou a semana de cama para sustentar a mentira.",
+          "efeitos": {
+            "felicidade": 5,
+            "saude": -1,
+            "agendar": [
+              {
+                "evento": "tomas_no_portao",
+                "em": [
+                  5,
+                  9
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Escrever o nome do filho do coronel, sem apagar",
+        "resumo": "deixou o nome do filho do coronel na lista da guerra",
+        "resultado": {
+          "texto": "Você passou a lista a limpo e “esqueceu” a troca. O rapaz foi. Voltou calado, sem dois dedos e contra todas as guerras. O coronel nunca soube quem tinha a letra tão boa.",
+          "efeitos": {
+            "felicidade": 1,
+            "eu.influencia": 1,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Aceitar a paga e ir (R$ 8 mil)",
+        "resumo": "foi para a guerra no lugar de outro",
+        "condicoes": {
+          "genero": "m",
+          "idade": {
+            "min": 18,
+            "max": 45
+          }
+        },
+        "bloqueio": "só levam homens de 18 a 45 anos",
+        "resultado": {
+          "texto": "Dois anos de lama, cólera e carta que não chegava. Você voltou com uma medalha de latão. O filho do coronel fez um discurso muito bonito sobre coragem na sua chegada.",
+          "efeitos": {
+            "dinheiro": 8000,
+            "saude": -14,
+            "felicidade": -8,
+            "eu.popularidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tomas_no_portao",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Tomás está no portão, com bigode e um filho no colo. Dos rapazes que levaram naquele dia, voltaram três. Ele não sabe o que fazer com isso, e veio perguntar a você, que também não sabe.",
+    "resumo": "recebeu Tomás anos depois da guerra",
+    "escolhas": [
+      {
+        "texto": "Pôr mais água no feijão",
+        "resumo": "chamou Tomás para jantar",
+        "resultado": {
+          "texto": "O menino dormiu no seu colo no meio da conversa. Vocês dois falaram mais baixo, e foi assim que, enfim, falaram.",
+          "efeitos": {
+            "felicidade": 7
+          }
+        }
+      },
+      {
+        "texto": "Ir com ele à casa das mães",
+        "resumo": "visitou com Tomás as mães de quem não voltou",
+        "resultado": {
+          "texto": "Foram a nove casas. Em todas, ele disse o nome do filho dela e contou uma coisa engraçada que ele fazia. Era o que elas queriam. Ninguém mais lembrava de coisa engraçada.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": -1,
+            "eu.influencia": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_lei_do_ventre",
+    "onde": "qualquer",
+    "epoca": [
+      1871,
+      1872
+    ],
+    "idade": [
+      16,
+      75
+    ],
+    "peso": 85,
+    "texto": "A lei nova diz que quem nascer de hoje em diante nasce livre. A mãe, não. O padre precisa de alguém que escreva o registro dos bebês da freguesia, um por um. Hoje há três na fila, e a primeira mãe perguntou se pode ler antes.",
+    "resumo": "viu nascer livre o primeiro bebê de mãe escravizada",
+    "escolhas": [
+      {
+        "texto": "Ler em voz alta para ela",
+        "resumo": "leu para a mãe o registro do filho livre",
+        "resultado": {
+          "texto": "Você leu “livre”. Ela pediu de novo. Você leu quatro vezes, e o bebê, que não entendia nada, dormiu na terceira.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Escrever o dia e a hora, para ninguém mudar",
+        "resumo": "registrou cada criança com dia e hora",
+        "resultado": {
+          "texto": "Um fazendeiro veio semanas depois jurar que o menino tinha nascido antes da lei. Você abriu o livro. Estava lá: terça-feira, dez e quinze, chovendo.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 2,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Perguntar ao padre quando chega a vez da mãe",
+        "resumo": "perguntou quando a mãe seria livre",
+        "resultado": {
+          "texto": "Ele molhou a pena, escreveu, enxugou. “Essa lei ainda não veio.” Demorou dezessete anos. A mãe voltou para perguntar em cada um deles.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -2,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sineiro_doente",
+    "onde": "qualquer",
+    "epoca": [
+      1830,
+      1865
+    ],
+    "idade": [
+      7,
+      50
+    ],
+    "peso": 45,
+    "texto": "A cidade tem um relógio só, e ele é o seu Anselmo: ele olha o sol e toca o sino. Hoje ele está de cama. São mais ou menos dez horas. Ou onze.",
+    "resumo": "ficou com o sino da cidade por um dia",
+    "escolhas": [
+      {
+        "texto": "Tocar as horas no palpite",
+        "resumo": "tocou as horas da cidade no palpite",
+        "resultado": {
+          "texto": "O almoço saiu às dez, a missa durou duas horas e um casamento quase começou sem o noivo. Seu Anselmo melhorou de susto.",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Tocar o fim do trabalho uma hora mais cedo",
+        "resumo": "tocou o fim do trabalho uma hora antes",
+        "resultado": {
+          "texto": "A cidade inteira foi para casa com o sol alto e achou o dia curto. Ninguém reclamou. Seu Anselmo percebeu, contou nos dedos e nunca disse nada. Às vezes ele fazia igual.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Sentar com ele e aprender a sombra",
+        "resumo": "aprendeu a ler as horas na sombra",
+        "resultado": {
+          "texto": "“Quando a sombra do muro toca o tanque, são três. No inverno, você perdoa meia hora.” Você nunca mais precisou perguntar as horas, só o mês.",
+          "efeitos": {
+            "inteligencia": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_porta_da_faculdade",
+    "onde": "qualquer",
+    "epoca": [
+      1879,
+      1886
+    ],
+    "idade": [
+      14,
+      40
+    ],
+    "peso": 80,
+    "condicoes": {
+      "genero": "f"
+    },
+    "texto": "Saiu no jornal: mulher já pode entrar na faculdade. A lei cabe em duas linhas. Uma senhora respondeu com uma coluna inteira, dizendo que moça de anel de doutora fica sem marido. O jornal está na mesa, e alguém marcou a notícia a lápis.",
+    "resumo": "leu que mulher podia entrar na faculdade",
+    "escolhas": [
+      {
+        "texto": "Pedir os livros emprestados",
+        "resumo": "pediu livros de medicina emprestados",
+        "resultado": {
+          "texto": "O boticário emprestou três, embrulhados em papel de pão, para a rua não ver. Você devolveu cada um com as perguntas dentro. No terceiro, ele respondeu: “Isso eu também queria saber.”",
+          "efeitos": {
+            "inteligencia": 5,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Descobrir quem marcou a lápis",
+        "resumo": "descobriu quem marcou a notícia da faculdade",
+        "resultado": {
+          "texto": "Foi dona Quitéria, a vizinha, que assinava com uma cruz. Ela tinha pedido ao carteiro que lesse o jornal inteiro até achar alguma coisa para você.",
+          "efeitos": {
+            "felicidade": 6,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Responder à senhora da coluna",
+        "resumo": "respondeu à coluna do jornal",
+        "resultado": {
+          "texto": "Você escreveu: “Senhora, com o anel eu compro o jantar. O marido, se vier, que traga a sobremesa.” Publicaram na página dos anúncios. Recortaram em mais cozinhas do que a coluna.",
+          "efeitos": {
+            "eu.popularidade": 2,
+            "eu.influencia": 1,
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  }
+]

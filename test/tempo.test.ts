@@ -12,7 +12,7 @@ const c = carregarConteudo();
 
 describe('Cada coisa tem o seu ano', () => {
   it('quem nasce antes de hoje não lê nada que ainda não existia, e o estado continua íntegro', () => {
-    for (const ano of [1872, 1900, 1940, 1970, 1990]) {
+    for (const ano of [1822, 1872, 1900, 1940, 1970, 1990]) {
       for (const [i, estrategia] of (['primeira', 'cautelosa', 'arriscada', 'aleatoria'] as const).entries()) {
         const { e } = jogar(c, estrategia, 7 * ano + i, undefined, undefined, undefined, ano);
         expect(foraDoTempo(e, c)).toEqual([]);

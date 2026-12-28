@@ -870,6 +870,8 @@ export const DefCarreira = z.strictObject({
   fim: z.number().int().optional(),
   /** A política que paga a vaga (a ciência paga quem é cientista): a vaga e a promoção andam com o nível dela (regras.ts › VERBA_DA_CARREIRA). */
   verba: z.enum(POLITICAS).optional(),
+  /** O ano em que a lei ou o costume deixou a primeira mulher entrar (docs/paises.md). */
+  mulherDesde: z.number().int().min(1822).max(2026).optional(),
 });
 export type DefCarreira = z.infer<typeof DefCarreira>;
 
@@ -1024,7 +1026,7 @@ export const Mundo = z.strictObject({
   /** Como se dizia antes: até o ano `ate`, a expressão `de` vira `por` nos textos do mundo (tempo.ts). */
   antes: z.array(z.strictObject({ ate: z.number().int(), de: z.string(), por: z.string() })),
   /** O ano em que cada coisa passou a existir no Brasil (tempo.ts): expressões que o texto cita; `exato` respeita a maiúscula. */
-  inventos: z.array(z.strictObject({ desde: z.number().int().min(1860).max(2100), exato: z.boolean().optional(), nomes: z.array(z.string()).min(1) })).min(5),
+  inventos: z.array(z.strictObject({ desde: z.number().int().min(1820).max(2100), exato: z.boolean().optional(), nomes: z.array(z.string()).min(1) })).min(5),
   linhagens: z.array(DefLinhagem).min(1),
   /** Textos da primeira linha da vida (sorteado entre os que a origem permite). */
   nascimento: z.array(z.strictObject({ se: Condicoes.optional(), texto: z.string() })).min(1),

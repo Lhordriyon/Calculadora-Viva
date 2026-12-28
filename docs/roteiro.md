@@ -35,7 +35,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [ ] **A próxima fatia (I-296):** todo o panteão funcionando, uma frente por vez, cada uma com as 10.000 vidas e no ar na web e no APK:
   1. as entidades que faltam ou valem em parte (`docs/visao/panteao.md`): feitas em 28/12;
   2. um robô de tensão para cada lei (`docs/visao/convivio.md`), e os erros plantados na Petra: feito em 28/12 (`test/tensao.test.ts`);
-  3. as eras de antes: a indústria feita em 28/12 (`tempo.ts`, nascer em 1940, 1970 ou 1990); o lampião (1900) e o Império (1872), também; faltam as anteriores ao Império;
+  3. as eras de antes: a indústria feita em 28/12 (`tempo.ts`, nascer em 1940, 1970 ou 1990); o lampião (1900) e o Império (1872), também; a vela (1822), também em 28/12; antes da Independência, o jogo pediria outras regras (I-302);
   4. o retorno da Psyche: feito em 28/12 (`retorno.ts`), com o país da vida nova repetindo o da anterior;
   5. o Daimon jogando os herdeiros que ninguém controla (I-289), com pesos fixos: feito em 28/12 (`daimon.ts`).
 - [x] Quem paga as ações (I-273) e o conselho que presta contas (I-275), em 28/12

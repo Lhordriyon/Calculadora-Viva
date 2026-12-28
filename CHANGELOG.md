@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A época da vela · 28/12/2026
+
+- **Nascer em 1822**, com a época da vela até 1871 (`mundo.json › erasDeAntes`) e 20 histórias (`73-vela.json`), quatro delas com volta marcada anos depois.
+- **A profissão tem o ano em que a mulher pôde entrar (`carreiras › mulherDesde`).** Uma recruta do Exército aparecia em 1841.
+- **O país de antes de 1872** usa a renda de Maddison (1820 e 1850) e uma população estimada (`docs/paises.md`). A pobreza do país não passa mais de 100%: o teto agora é 92.
+- **Cerca de 50 palavras e nomes de empresa datados**, inclusive seis cidades fundadas depois de 1840 e o ônibus que virava bonde antes do bonde.
+- "Deu calote em ela" virou "não pagou o que devia a ela".
+
 ## O berço e o Império · 28/12/2026
 
 - **Nascer em 1872**, com a época do Império (`mundo.json › erasDeAntes` e `governos`, com `ate`), 16 histórias (`74-imperio.json`) e a passagem para a República em 1889, sem eleição geral antes de 1890.

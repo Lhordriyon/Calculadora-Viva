@@ -116,7 +116,7 @@ const LINHAGENS_DE_COROA = ['realeza', 'regime'];
 
 // As vidas que nascem antes de hoje (a lei do tempo, I-296): contam para storylet morto e têm meta própria, fora das outras métricas.
 const VIDAS_DE_ANTES = Math.max(4, Math.round(JOGADORES / 5));
-const ANOS_DE_ANTES = [1872, 1900, 1940, 1970, 1990];
+const ANOS_DE_ANTES = [1822, 1872, 1900, 1940, 1970, 1990];
 type ComoEntra = { em: 'antes' } | { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
 const fila: { t: Tarefa; como: ComoEntra }[] = [];
 ESTRATEGIAS.forEach((estrategia, s) => {
@@ -1264,7 +1264,7 @@ const metas = [
   ],
   ['Nenhuma história barrada pelo portão (sem causa, com quem não existe ou já morreu)', barradas.length === 0, barradas.length === 0 ? 'nenhuma' : `${barradas.length}: ${[...new Set(barradas)].slice(0, 5).join('; ')}`],
   [
-    'Cada coisa tem o seu ano: quem nasce em 1872, 1900, 1940, 1970 ou 1990 não lê nada que ainda não existia (I-296)',
+    'Cada coisa tem o seu ano: quem nasce em 1822, 1872, 1900, 1940, 1970 ou 1990 não lê nada que ainda não existia (I-296)',
     foraDoTempo.length === 0,
     foraDoTempo.length === 0 ? `0 em ${num(antigas.length, 0)} vidas` : `${foraDoTempo.length}; ex.: ${[...new Set(foraDoTempo)].slice(0, 6).join(' · ')}`,
   ],

@@ -894,7 +894,7 @@
       "textos": [
         "Faz três anos que você não paga {ator.quem}. {ator:Ele|Ela} parou de cobrar os {saldo} que faltavam. [Não tocou mais no assunto, o que é pior do que tocar.|No Natal, sentou do outro lado da mesa.|Disse para a família que \"dinheiro a gente perdoa, o resto a gente lembra\".]"
       ],
-      "resumo": "você deu calote em {ator.quem}"
+      "resumo": "você não pagou o que devia a {ator.quem}"
     },
     "quitou_com_voce": {
       "textos": [
@@ -2834,7 +2834,7 @@
       "promocao": 0.12, "eras": [1, 1, 1.5, 1.5, 1.4, 1.4]
     },
     {
-      "id": "policial",
+      "id": "policial", "mulherDesde": 1955,
       "nome": "policial militar",
       "setor": "publico",
       "requisitos": { "saude": { "min": 60 } },
@@ -2862,7 +2862,7 @@
       "idade": [18, 30]
     },
     {
-      "id": "militar",
+      "id": "militar", "mulherDesde": 1992,
       "nome": "militar do Exército",
       "setor": "publico",
       "requisitos": { "saude": { "min": 55 } },
@@ -2942,7 +2942,7 @@
       "promocao": 0.12, "eras": [1, 1, 1.3, 1.3, 1.3, 1.3]
     },
     {
-      "id": "medico",
+      "id": "medico", "mulherDesde": 1887,
       "nome": "médico|médica",
       "setor": "saude",
       "requisitos": { "marcas": ["formado", "medicina"], "curso": "saude" },
@@ -2982,7 +2982,7 @@
       "promocao": 0.12, "eras": [1, 1.3, 1.4, 1.4, 1.6, 1.6]
     },
     {
-      "id": "advogado",
+      "id": "advogado", "mulherDesde": 1899,
       "nome": "advogado|advogada",
       "setor": "servicos",
       "requisitos": { "marcas": ["formado"], "curso": "negocios" },
@@ -2999,7 +2999,7 @@
       "promocao": 0.15
     },
     {
-      "id": "juiz",
+      "id": "juiz", "mulherDesde": 1954,
       "nome": "juiz|juíza",
       "setor": "publico",
       "requisitos": { "marcas": ["formado"], "curso": "negocios", "inteligencia": { "min": 82 } },
@@ -3026,7 +3026,7 @@
       "estavel": true
     },
     {
-      "id": "diplomata",
+      "id": "diplomata", "mulherDesde": 1918,
       "nome": "diplomata",
       "setor": "publico",
       "requisitos": { "marcas": ["formado", "fala_ingles"], "inteligencia": { "min": 80 } },
@@ -3044,7 +3044,7 @@
       "estavel": true
     },
     {
-      "id": "engenheiro",
+      "id": "engenheiro", "mulherDesde": 1917,
       "nome": "engenheiro|engenheira",
       "setor": "construcao",
       "requisitos": { "marcas": ["formado"], "curso": "engenharia" },
@@ -3388,6 +3388,26 @@
     {"id": "tecnico_de_orbita", "nome": "técnico de órbita|técnica de órbita", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 52}, "saude": {"min": 50}, "pais.epoca": {"min": 5}}, "exige": "inteligência 52, saúde 50 e a época do céu habitado", "chance": 0.75, "talento": "inteligencia", "salario": [120000, 560000], "cargos": ["aprendiz de órbita", "técnico de órbita|técnica de órbita", "chefe de estação"], "promocao": 0.12}
   ],
   "inventos": [
+    { "desde": 2005, "exato": true, "nomes": ["A Nuvem", "Nuvem"] },
+    { "desde": 1992, "nomes": ["cidadania italiana", "bisavô italiano"] },
+    { "desde": 1970, "nomes": ["centro de convenções", "grupo de corrida"] },
+    { "desde": 1938, "nomes": ["(?:estudou |estudar |estudando )?para concurso", "concurso lotado"] },
+    { "desde": 1935, "nomes": ["férias em Porto Seguro"] },
+    { "desde": 1850, "nomes": ["operári[oa]s?"] },
+    { "desde": 1870, "exato": true, "nomes": ["Petrolina"] },
+    { "desde": 1868, "nomes": ["máquinas? de costura", "bondes?"] },
+    { "desde": 1857, "exato": true, "nomes": ["Caruaru"] },
+    { "desde": 1856, "exato": true, "nomes": ["Ribeirão Preto"] },
+    { "desde": 1855, "exato": true, "nomes": ["Aracaju"] },
+    { "desde": 1854, "nomes": ["trem", "trens", "trilhos?", "ferrovias?", "ferroviári[oa]s?", "maquinistas?", "estação de trem", "lampi(?:ão|ões) da rua", "acendedor(?:es)?"] },
+    { "desde": 1852, "exato": true, "nomes": ["Teresina", "Imperatriz"] },
+    { "desde": 1852, "nomes": ["telégrafo", "telegramas?", "telegrafistas?"] },
+    { "desde": 1851, "exato": true, "nomes": ["Joinville"] },
+    { "desde": 1850, "exato": true, "nomes": ["Blumenau", "Juiz de Fora"] },
+    { "desde": 1845, "nomes": ["fotografias?", "fotógraf[oa]s?", "fotos?", "retratistas?"] },
+    { "desde": 1843, "nomes": ["selos? (?:do correio|de carta)"] },
+    { "desde": 1840, "exato": true, "nomes": ["Vitória da Conquista"] },
+    { "desde": 1840, "nomes": ["fósforos?", "ferrovia"] },
     { "desde": 1911, "exato": true, "nomes": ["Juazeiro do Norte"] },
     { "desde": 1903, "exato": true, "nomes": ["Rio Branco"] },
     { "desde": 1899, "exato": true, "nomes": ["Campo Grande"] },
@@ -3478,6 +3498,66 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1868, "de": "a linha de ônibus que o bairro pedia", "por": "a ponte que o bairro pedia" },
+    { "ate": 1935, "de": "O convite tem foto dos noivos na praia, de costas, olhando o horizonte", "por": "O convite veio escrito à mão, com um borrão bem no nome da noiva" },
+    { "ate": 1950, "de": "mandou 41 fotos no primeiro dia, todas iguais", "por": "escreveu sete páginas no primeiro dia, todas sobre o nariz" },
+    { "ate": 1934, "de": "os laboratórios da federal", "por": "os gabinetes de ciência" },
+    { "ate": 1934, "de": "metade dos doutores foram trabalhar", "por": "metade dos doutores foi trabalhar" },
+    { "ate": 1940, "de": "A empresa chamou de reestruturação", "por": "O patrão chamou de tempos difíceis" },
+    { "ate": 1990, "de": "A planilha, pelo menos, ficou ótima", "por": "O caderno, pelo menos, ficou ótimo" },
+    { "ate": 1955, "de": "e voou para ver", "por": "e foi ver" },
+    { "ate": 1955, "de": "Foram duas conexões e um abraço que atrasou a fila do desembarque", "por": "Foram seis dias de viagem e um abraço que atrasou a fila do cais" },
+    { "ate": 1980, "de": "Você ouviu uma hora de música de fone dividido", "por": "Vocês cantaram a mesma música uma hora inteira" },
+    { "ate": 1950, "de": "o nome de cada personagem do desenho", "por": "o nome de cada boneco de pano" },
+    { "ate": 1888, "de": "quatrocentas fotos, trezentas do próprio dedo", "por": "quatrocentas histórias, trezentas do próprio pé" },
+    { "ate": 1888, "de": "tirou quatrocentas fotos, todas com o dedo na frente", "por": "fez quarenta desenhos, todos do mesmo morro" },
+    { "ate": 1888, "de": "vendo fotos de quando", "por": "lembrando de quando" },
+    { "ate": 1888, "de": "olhando fotos da rua", "por": "olhando um desenho da rua" },
+    { "ate": 1868, "de": "de ônibus", "por": "a pé" },
+    { "ate": 1868, "de": "do ônibus", "por": "da carroça" },
+    { "ate": 1868, "de": "no ônibus", "por": "na carroça" },
+    { "ate": 1868, "de": "o ônibus", "por": "a carroça" },
+    { "ate": 2010, "de": "só mandou um joinha", "por": "só fez que sim com a cabeça" },
+    { "ate": 1978, "de": "A fatura chegou", "por": "A conta do armazém chegou" },
+    { "ate": 1950, "de": "voltou a ser área de serviço", "por": "voltou a ser quintal" },
+    { "ate": 1950, "de": "com faixa e som", "por": "com faixa e sanfona" },
+    { "ate": 1910, "de": "numa construtora que mudou de nome", "por": "numa sociedade que mudou de nome" },
+    { "ate": 1850, "de": "tirou foto antes", "por": "copiou num caderno antes" },
+    { "ate": 1850, "de": "a foto", "por": "a pintura" },
+    { "ate": 1850, "de": "foto", "por": "pintura" },
+    { "ate": 1850, "de": "fotos", "por": "pinturas" },
+    { "ate": 1950, "de": "voos cancelados", "por": "navios parados" },
+    { "ate": 1918, "de": "O primo mudou de número", "por": "O primo mudou de cidade" },
+    { "ate": 1950, "de": "com som alugado e gambiarra de luz", "por": "com sanfona e vela no pote" },
+    { "ate": 2005, "de": "Você respondeu com \"haha\" e a conversa morreu ali", "por": "Você respondeu com meio sorriso e a conversa morreu ali" },
+    { "ate": 2005, "de": "Outro \"haha\", outra conversa morta", "por": "Outro meio sorriso, outra conversa morta" },
+    { "ate": 1969, "de": "O jornal da noite agora tem um gráfico vermelho fixo", "por": "O jornal repete a mesma palavra na primeira página, todo dia" },
+    { "ate": 1930, "de": "um congresso em outra cidade", "por": "um negócio em outra cidade" },
+    { "ate": 1980, "de": "trufa de maracujá", "por": "cocada de fita" },
+    { "ate": 1950, "de": "a área de serviço", "por": "o quintal dos fundos" },
+    { "ate": 1915, "de": "num bloquinho de carnaval", "por": "num baile de máscaras" },
+    { "ate": 1890, "de": "teve parque de diversões com a mesma roda-gigante de sempre e você foi em todas as noites", "por": "teve leilão, foguete e a mesma banda de sempre, e você foi em todas as noites" },
+    { "ate": 1908, "de": "o amor de cinema. Passou a gostar mais dos filmes do que dos roteiros da vida", "por": "o amor de romance. Passou a gostar mais dos livros do que dos capítulos da vida" },
+    { "ate": 1868, "de": "Chegou de ônibus", "por": "Chegou a pé" },
+    { "ate": 1925, "de": "garagem", "por": "cocheira" },
+    { "ate": 1922, "de": "foi à TV anunciar", "por": "foi à sacada anunciar" },
+    { "ate": 1922, "de": "foi à televisão anunciar", "por": "foi à sacada anunciar" },
+    { "ate": 1975, "de": "\\{sobrenome\\} Tech", "por": "Oficina {sobrenome}" },
+    { "ate": 1975, "de": "\\{sobrenome\\} Labs", "por": "Casa de Inventos {sobrenome}" },
+    { "ate": 2005, "de": "Nuvem \\{sobrenome\\}", "por": "Casa de Máquinas {sobrenome}" },
+    { "ate": 1912, "de": "já torce para algum time", "por": "já sabe assobiar" },
+    { "ate": 1975, "de": ", de tecnologia,", "por": ", de máquinas e inventos," },
+    { "ate": 1975, "de": "com tecnologia", "por": "com inventos" },
+    { "ate": 1852, "de": "por um telegrama", "por": "por um viajante" },
+    { "ate": 1905, "de": "dos holofotes", "por": "dos aplausos" },
+    { "ate": 1905, "de": "carreira de holofote", "por": "carreira de palco" },
+    { "ate": 1845, "de": "Ficaram as fotos, as músicas", "por": "Ficaram as cartas, as músicas" },
+    { "ate": 1908, "de": "o amor de cinema", "por": "o amor de romance" },
+    { "ate": 1908, "de": "no meio do filme", "por": "no meio do livro" },
+    { "ate": 1915, "de": "a obra do estúdio", "por": "a obra da oficina" },
+    { "ate": 1922, "de": "foi à rádio anunciar", "por": "foi à sacada anunciar" },
+    { "ate": 1922, "de": "no microfone", "por": "na sacada" },
+    { "ate": 1868, "de": "Chegou de bonde", "por": "Chegou a pé" },
     { "ate": 1960, "de": "Menos viatura na rua", "por": "Menos guarda na rua" },
     { "ate": 1889, "de": "Neste mundo, o plebiscito de 1993 deu monarquia.", "por": "Quem reina é da sua família." },
     { "ate": 1993, "de": "o plebiscito de 1993 deu monarquia", "por": "a coroa voltou" },
@@ -3651,6 +3731,13 @@
     { "ate": 1994, "de": "USMCA", "por": "Pacto Norte-Americano" }
   ],
   "erasDeAntes": [
+    {
+      "id": "vela",
+      "nome": "a época da vela",
+      "ate": 1871,
+      "chegada": "Às sete da noite, a rua some. Quem precisa sair leva a própria luz na mão.",
+      "muda": "Uma em cada três pessoas vive escravizada, uma carta leva quarenta dias, e o rio é a estrada."
+    },
     {
       "id": "imperio",
       "nome": "a época do Império",

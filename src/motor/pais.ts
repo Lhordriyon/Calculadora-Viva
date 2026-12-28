@@ -312,7 +312,7 @@ export function paisInicial(e: EstadoVida, c: Conteudo): void {
   const primario = efeito('receita') - efeito('gasto') - (gov.gasto ?? 0);
   const divida = limitar(DIVIDA_DE_EQUILIBRIO - primario / REACAO_FISCAL + normal(r, 0, 8), 20, 160);
   const antes = atrasoDaEpoca(e.ano);
-  const pobreza = limitar(25 + antes.pobreza + efeito('pobreza') + 1.2 * (u - DESEMPREGO_NATURAL), 5, 60 + antes.pobreza);
+  const pobreza = limitar(25 + antes.pobreza + efeito('pobreza') + 1.2 * (u - DESEMPREGO_NATURAL), 5, Math.min(92, 60 + antes.pobreza));
   Object.assign(n, {
     crescimento: arred(g),
     desemprego: arred(u),
@@ -890,7 +890,7 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
     inflacao: pi,
     juros: i,
     divida: d,
-    pobreza: limitar(pob, 2, 70 + atrasoDaEpoca(e.ano).pobreza / 2),
+    pobreza: limitar(pob, 2, Math.min(92, 70 + atrasoDaEpoca(e.ano).pobreza / 2)),
     violencia: limitar(vio, 2, 80),
     saude: limitar(sau, 5, 95),
     educacao: limitar(edu, 5, 95),
