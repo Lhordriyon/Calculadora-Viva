@@ -48,7 +48,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 8,
+    "peso": 18,
     "texto": "Com o dólar a {pais.cambio}, a firma em que você trabalha bate recorde de exportação. [O chefe comprou um carro novo.|Tem bolo no refeitório.|O caminhão sai do pátio de madrugada.]",
     "resumo": "viu a firma bater recorde de exportação",
     "escolhas": [
@@ -404,7 +404,7 @@
     "id": "saudade_de_la",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "viajou_para_fora", "min": 3, "max": 20 }] },
-    "peso": 2,
+    "peso": 7,
     "texto": "Anos depois da viagem para fora, você ainda [conta a história do metrô em toda festa|tem o ímã na geladeira|compara o café de lá com o daqui, sempre em desvantagem para o de lá].",
     "resumo": "lembrou da viagem para fora",
     "escolhas": [

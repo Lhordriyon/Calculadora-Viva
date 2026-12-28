@@ -211,7 +211,7 @@
     ]
   },
   {
-    "id": "proposta_em_dolar", "peso": 2,
+    "id": "proposta_em_dolar", "peso": 4,
     "idade": [22, 60],
     "condicoes": {
       "carreira": ["programador", "cientista_dados", "engenheiro", "arquiteto"],
@@ -591,7 +591,7 @@
     ]
   },
   {
-    "id": "obra_atrasada", "peso": 2,
+    "id": "obra_atrasada", "peso": 8,
     "idade": [20, 70],
     "condicoes": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] },
     "repetivel": true,
@@ -618,7 +618,7 @@
     ]
   },
   {
-    "id": "promocao_em_outra_cidade", "peso": 2,
+    "id": "promocao_em_outra_cidade", "peso": 6,
     "idade": [25, 60],
     "condicoes": {
       "carreira": [

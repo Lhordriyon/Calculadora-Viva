@@ -328,7 +328,7 @@
     "id": "pedreiro_vale_ouro",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "construcao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 3,
+    "peso": 7,
     "texto": "Com o boom de obras, quem sabe assentar tijolo virou disputado: três construtoras querem você para ontem, e uma oferece carro da empresa.",
     "resumo": "foi disputad{o|a} pelas construtoras no boom",
     "escolhas": [
@@ -366,7 +366,7 @@
     "id": "quebra_de_safra",
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 5,
+    "peso": 14,
     "texto": "A seca na hora errada quebrou a safra pela metade. Na fazenda, o patrão fala em \"ano perdido\" e olha para a lista de funcionários.",
     "resumo": "viu a safra quebrar",
     "escolhas": [

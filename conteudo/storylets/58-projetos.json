@@ -113,7 +113,7 @@
     "onde": "qualquer",
     "idade": [18, 90],
     "condicoes": { "marcas": ["projeto_sair_das_dividas"], "divida": { "min": 1 } },
-    "peso": 2,
+    "peso": 4,
     "texto": "Num domingo, você sentou com todas as faturas, uma planilha e um café forte. A soma do fim deu um susto, e depois um plano.",
     "resumo": "fez a planilha de todas as dívidas",
     "escolhas": [

@@ -453,7 +453,7 @@
     "condicoes": { "pais.governo": "bloco_liberal", "marcaHa": [{ "marca": "voto_bloco_liberal", "min": 2, "max": 4 }] },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 7,
+    "peso": 26,
     "texto": "O bloco liberal, em que você votou, cortou impostos e programas sociais. A economia cresceu {pais.crescimento}% no ano; a fila do posto e o pedinte no sinal também.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -570,7 +570,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 12,
+    "peso": 26,
     "texto": "O bloco do trabalho, em que você votou, abriu canteiro de obra em todo canto. O desemprego está em {pais.desemprego}%, a sua rua está em buracos e a placa promete para março.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -877,7 +877,7 @@
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.juros": { "min": 13 }, "divida": { "min": 3000 } },
     "repetivel": true,
     "intervalo": 6,
-    "peso": 8,
+    "peso": 18,
     "texto": "A Selic foi a {pais.juros}% e a fatura do cartão virou um bicho com vida própria: a dívida já está em {divida} e cresce sozinha.",
     "resumo": "viu a dívida crescer com os juros altos",
     "escolhas": [

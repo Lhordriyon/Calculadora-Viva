@@ -260,7 +260,7 @@
   },
   {
     "id": "o_banco_do_portao",
-    "peso": 7,
+    "peso": 15,
     "idade": [16, 32],
     "epoca": [1955, 1980],
     "tensao": 4,

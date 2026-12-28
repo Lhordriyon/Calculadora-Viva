@@ -1170,7 +1170,7 @@
     "id": "robos_na_fabrica",
     "idade": [22, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 2,
+    "peso": 4,
     "texto": "A fábrica comprou robôs e metade do setor vai ser \"realocada\". Ninguém sabe para onde; os robôs também não.",
     "resumo": "viu a fábrica trocar gente por robôs",
     "escolhas": [

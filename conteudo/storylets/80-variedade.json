@@ -140,7 +140,7 @@
     ]
   },
   {
-    "id": "vaga_no_agro", "peso": 5,
+    "id": "vaga_no_agro", "peso": 11,
     "idade": [18, 45],
     "condicoes": {
       "lugar.regiao": "centro_oeste",
