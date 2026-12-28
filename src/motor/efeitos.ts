@@ -47,6 +47,12 @@ function qualidade(caminho: string, ator: string | undefined): { ent: string; no
   return { ent: entidadeDe(ent, ator), nome: campo };
 }
 
+/** A pessoa (ou o bicho) deste papel já morreu? */
+const jaMorreu = (e: EstadoVida, id: string): boolean => {
+  const en = e.entidades[id];
+  return en !== undefined && id !== 'eu' && en.vivo === false && (en.tipo === 'pessoa' || en.tipo === 'animal');
+};
+
 export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefined, ctx: ContextoEfeito): void {
   if (!ef) return;
   const { reg, ator, origem } = ctx;
@@ -91,7 +97,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     if (!chave.includes('.') || valor === undefined) continue;
     const { ent: bruto, campo } = separar(chave);
     const ent = entidadeDe(bruto, ator);
-    if (!e.entidades[ent]) continue;
+    // Quem morreu não sente mais nada: o almoço de domingo aproxima a mãe, não o pai que se foi.
+    if (!e.entidades[ent] || jaMorreu(e, ent)) continue;
     const def = defCampo(ent, campo);
     if (!def || def.derivado) continue;
     // Dinheiro, investimento e dívida de alguém por caminho ("mae.dinheiro": 5000) também têm contraparte.
@@ -132,7 +139,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     const de = entidadeDe(t.de, ator);
     const para = entidadeDe(t.para, ator);
     const quem = e.entidades[de];
-    if (quem && e.entidades[para]) {
+    if (quem && e.entidades[para] && !jaMorreu(e, de) && !jaMorreu(e, para)) {
       const disponivel = Math.max(0, de === 'eu' ? patrimonioDe(quem) : (quem.n['dinheiro'] ?? 0));
       let valor = t.valor ?? disponivel * (t.fracao ?? 0);
       if (t.max !== undefined) valor = Math.min(valor, t.max);
@@ -153,7 +160,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     const de = entidadeDe(t.de, ator);
     const para = entidadeDe(t.para, ator);
     const quem = e.entidades[de];
-    if (quem && e.entidades[para]) {
+    if (quem && e.entidades[para] && !jaMorreu(e, de) && !jaMorreu(e, para)) {
       const disponivel = Math.max(0, de === 'eu' ? patrimonioDe(quem) : (quem.n['dinheiro'] ?? 0));
       let valor = t.valor ?? disponivel * (t.fracao ?? 0);
       if (t.max !== undefined) valor = Math.min(valor, t.max);
@@ -206,11 +213,11 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   }
   for (const caminho of ef.marcas ?? []) {
     const q = qualidade(caminho, ator);
-    ganhar(e, reg, q.ent, q.nome, origem);
+    if (q.ent === ator || !jaMorreu(e, q.ent)) ganhar(e, reg, q.ent, q.nome, origem);
   }
   for (const [caminho, delta] of Object.entries(ef.qualidades ?? {})) {
     const q = qualidade(caminho, ator);
-    somarQualidade(e, reg, q.ent, q.nome, delta, origem);
+    if (q.ent === ator || !jaMorreu(e, q.ent)) somarQualidade(e, reg, q.ent, q.nome, delta, origem);
   }
   for (const papel of ef.personagens ?? []) {
     const id = criarPersonagem(e, c, papel as PapelNovo, reg);

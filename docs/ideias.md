@@ -2179,3 +2179,6 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-281 · A última janela de abastecimento.** Manter a base distante com peça de reserva, remessa periódica ou menos serviço.
 - **I-282 · O custo de prometer.** Quem ganhou uma obra pública e quer o dinheiro para outra coisa ouve a diretora da escola: pagar mais gente, subcontratar ou negociar o prazo. O efeito no bairro só chega com a obra entregue.
 - **I-283 · Quem compra tem o dinheiro.** Feita (28/12): a venda de uma empresa cabe no que um comprador junta (20% do PIB, metade do mercado). Falta o mesmo limite na estreia da bolsa e na liquidação das frentes.
+- **I-284 · Quem morreu não sente mais nada.** Feita (28/12): os efeitos pulam quem morreu, com o validador e a auditoria de guarda.
+- **I-285 · Toda decisão com a causa certa.** O lobby, o produto novo, a doença do colega, a aposentadoria do irmão, os convites e a sede criada depois apontam a entrada que os causou; a troca de papel leva traço, trabalho e qualidades para o livro.
+- **I-286 · A escolha que se sente.** Medir, por escolha, o que muda em 15 anos entre uma opção e outra, e dar consequência em cena às que não mudam nada perceptível.

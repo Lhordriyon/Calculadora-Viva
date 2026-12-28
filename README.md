@@ -26,6 +26,7 @@ Você nascia numa cidade e morria nela. As cenas de "ir para São Paulo" mudavam
 - **A casa fica.** O imóvel continua seu, na cidade dele: alugue, venda ou volte para ele.
 - **Onze histórias novas:** o primeiro domingo na cidade nova, o filho sozinho na escola, o telefonema das seis da manhã, a casa que ficou fechada. Nove cenas antigas que só falavam em mudança agora mudam você de cidade.
 - **Quem herda começa na cidade em que morava.**
+- **Quem morreu não entra mais na conta.** O almoço de domingo ainda aproximava você do pai que já tinha partido.
 - **Quem compra a sua empresa tem o dinheiro.** Um grupo chegou a pagar mais do que o Brasil inteiro produz num ano. Agora a empresa grande demais se vende aos pedaços.
 
 **Para testar:** aos 20 e poucos, mude de cidade na folha Carreira e veja o que acontece com a sua mãe nos anos seguintes.

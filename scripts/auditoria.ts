@@ -84,6 +84,12 @@ function conferirAno(e: EstadoVida, foto: Foto, onde: string): void {
     entradasConferidas++;
     for (const p of conferirContas(e, h)) achar(`contas da entrada: ${tipoDe(p)}`, `${onde} (${h.tipo} ${h.ref ?? ''}): ${p}`);
     for (const m of h.mudancas ?? []) if (m.d !== undefined && !Number.isFinite(m.d)) achar('variação não finita no livro', `${onde}: ${m.c}`);
+    // Quem morreu não sente nem ganha nada depois (a troca de papel e a partilha da herança são da regra).
+    for (const m of h.mudancas ?? []) {
+      const quem = e.entidades[m.c.split('.')[0]!];
+      if (m.d === undefined || !quem || quem.id === 'eu' || quem.vivo !== false || quem.tipo !== 'pessoa' || quem.morte === undefined || quem.morte >= h.ano) continue;
+      if (m.r !== 'papel' && m.r !== 'saida') achar(`mudança em quem já morreu: ${h.ref ?? h.tipo}`, `${onde}: ${m.c} ${m.d} (${m.r ?? ''}) em ${h.ano}, e a morte foi em ${quem.morte}`);
+    }
     if (h.idade > e.idade) achar('entrada do futuro', `${onde}: a entrada ${h.id} diz ${h.idade} anos`);
     if (i > 0 && e.historico[i - 1]!.ano > h.ano) achar('anos fora de ordem no livro', `${onde}: ${e.historico[i - 1]!.ano} antes de ${h.ano}`);
     // Quem age num storylet de personagem está vivo; o velório vem no ano da morte ou no seguinte.

@@ -10,6 +10,7 @@ import { camposDe, defCampo, entidadeValida, separar, type Sistema } from './cam
 import { ATIVOS, ATRIBUTOS, CACULA, FONTE, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPEIS_NOVOS, PARCEIROS, PERFIS, TIPOS_FAMILIA, VARIOS, VERBOS, papelBase } from './constantes.ts';
 import { REGIOES_DO_BRASIL } from './origem.ts';
 import { tipoDe, type Conteudo, type Problema } from './conteudo.ts';
+import { aceitaMorto } from './storylets.ts';
 import { CAMPOS_DA_DECISAO } from './decisao.ts';
 import { CHAVES_CONDICAO, type Condicoes, type Efeitos, type Resultado, type Storylet, type Teste } from './esquema.ts';
 import { lerConteudo, type FontesConteudo } from './leitura.ts';
@@ -591,6 +592,11 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
       if (!VARIOS[papel] || (papel === 'filho' && doIrmaoNovo(s))) continue;
       const citados = citacoesDoPapel(s, papel);
       if (citados.length > 0) erro(onde, `com ator ${papel}, "${papel}" é o primeiro, não o ator (${citados.slice(0, 3).join(', ')}): use {ator} e "ator.x"`);
+    }
+    // A cena sobre quem morreu não muda o que essa pessoa sente ou tem (efeitos.ts pula quem morreu: o efeito seria mentira).
+    if (s.ator && aceitaMorto(s)) {
+      const noMorto = blocosDe(s, onde).flatMap((b) => Object.keys(b.efeitos).filter((k) => k.startsWith('ator.')));
+      if (noMorto.length > 0) erro(onde, `fala de quem morreu e muda ${[...new Set(noMorto)].join(', ')}: quem morreu não sente mais nada`);
     }
     verificarTextos(c, s, onde, marcasDoPapel, erro, aviso);
     verificarRepete(s, onde, erro);

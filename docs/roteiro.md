@@ -23,6 +23,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] O jogo que se examina (28/12, I-265 a I-268): o inspetor, o jogador neural e a rede do mundo no Observatório, e os defeitos que eles acharam
 - [x] Dinheiro com dono (28/12, I-269 a I-272): os 13 defeitos da auditoria externa
 - [x] Mudar de cidade (28/12, I-25): a primeira das cinco frentes da vida comum que o dono pediu
+- [ ] Antes das outras frentes: a causa certa em cada decisão (I-285) e a escolha que se sente (I-286)
 - [ ] As outras quatro, uma por vez, cada uma publicada antes da seguinte: morar em outro país (I-23), carreira e profissões (I-250), faculdade completa, velhice com mais escolhas (I-91)
 - [ ] Depois delas: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
