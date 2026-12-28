@@ -3388,6 +3388,14 @@
     {"id": "tecnico_de_orbita", "nome": "técnico de órbita|técnica de órbita", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 52}, "saude": {"min": 50}, "pais.epoca": {"min": 5}}, "exige": "inteligência 52, saúde 50 e a época do céu habitado", "chance": 0.75, "talento": "inteligencia", "salario": [120000, 560000], "cargos": ["aprendiz de órbita", "técnico de órbita|técnica de órbita", "chefe de estação"], "promocao": 0.12}
   ],
   "inventos": [
+    { "desde": 1911, "exato": true, "nomes": ["Juazeiro do Norte"] },
+    { "desde": 1903, "exato": true, "nomes": ["Rio Branco"] },
+    { "desde": 1899, "exato": true, "nomes": ["Campo Grande"] },
+    { "desde": 1897, "exato": true, "nomes": ["Belo Horizonte"] },
+    { "desde": 1894, "exato": true, "nomes": ["Florianópolis"] },
+    { "desde": 1890, "exato": true, "nomes": ["Boa Vista", "Caxias do Sul"] },
+    { "desde": 1888, "exato": true, "nomes": ["Uberlândia"] },
+    { "desde": 1887, "exato": true, "nomes": ["Anápolis"] },
     { "desde": 1950, "nomes": ["modelos? de passarela", "top model"] },
     { "desde": 1920, "nomes": ["atletas? olímpic[oa]s?"] },
     { "desde": 2014, "exato": true, "nomes": ["Uber"] },
@@ -3470,6 +3478,7 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1960, "de": "Menos viatura na rua", "por": "Menos guarda na rua" },
     { "ate": 1889, "de": "Neste mundo, o plebiscito de 1993 deu monarquia.", "por": "Quem reina é da sua família." },
     { "ate": 1993, "de": "o plebiscito de 1993 deu monarquia", "por": "a coroa voltou" },
     { "ate": 1950, "de": "aparece na TV toda noite", "por": "enche o circo toda noite" },
