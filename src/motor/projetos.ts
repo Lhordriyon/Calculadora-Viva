@@ -16,7 +16,8 @@ import { contexto } from './contexto.ts';
 import type { DefProjeto } from './esquema.ts';
 import { definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { filhosVivos, patrimonioTotal } from './campos.ts';
-import { FELICIDADE_DA_CONQUISTA, FELICIDADE_DA_DESISTENCIA, FELICIDADE_DO_PRAZO_VENCIDO, MAX_PROJETOS, MAX_SONHOS } from './regras.ts';
+import { futuroDaMeta, planoAvisado, prazoDe } from './pronoia.ts';
+import { PRONOIA, FELICIDADE_DA_CONQUISTA, FELICIDADE_DA_DESISTENCIA, FELICIDADE_DO_PRAZO_VENCIDO, MAX_PROJETOS, MAX_SONHOS } from './regras.ts';
 import { temRelacao } from './relacoes.ts';
 import { capitalizar, renderizar } from './texto.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
@@ -144,6 +145,7 @@ export function operarProjeto(e: EstadoVida, c: Conteudo, op: OperacaoProjeto, r
   const q = qualidadeDoProjeto(def.id);
   if (op.tipo === 'comecar_projeto') {
     ganhar(e, reg, 'eu', q, origem);
+    if (e.entidades['eu']!.t['plano_esticado'] === def.id) definirTexto(e, reg, 'eu', 'plano_esticado', '');
     if (op.com) ganhar(e, reg, op.com, q, origem);
     const { objetivo } = nomeDoProjeto(e, def, op.com);
     return { texto: `Você pôs na cabeça ${objetivo}, e deu a si mesm${e.entidades['eu']!.genero === 'f' ? 'a' : 'o'} ${def.prazo} anos.`, resumo: `pôs na cabeça ${objetivo}` };
@@ -275,6 +277,29 @@ function anunciarEtapas(e: EstadoVida, p: ProjetoAtivo): void {
   lancar(e, entrada, []);
 }
 
+/** O beco sem saída (pronoia.ts): perto do prazo, com o ritmo de hoje sem chegar, a conta aparece enquanto dá para mudar. */
+function avisarDoPrazo(e: EstadoVida, c: Conteudo, p: ProjetoAtivo): void {
+  const falta = prazoDe(e, p.def) - (e.ano - p.desde);
+  if (falta < PRONOIA.avisa[0] || falta > PRONOIA.avisa[1] || !c.porId.has('a_conta_do_plano')) return;
+  if (e.historico.some((h) => h.ref === 'pronoia:avisou' && e.ano - h.ano < PRONOIA.intervalo)) return;
+  const futuro = futuroDaMeta(e, p.def.meta, falta);
+  if (futuro?.faixa !== 'fechado') return;
+  const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'pronoia:avisou', instancia: `projeto:${p.def.id}#aviso`, texto: nomeDoProjeto(e, p.def, p.com).objetivo, ...(p.causa !== null ? { causas: [p.causa] } : {}) });
+  entrada.calada = true;
+  lancar(e, entrada, []);
+  e.agenda.push({ evento: 'a_conta_do_plano', ano: e.ano + 1, origem: entrada.id });
+}
+
+/** A resposta à conta do plano: mais tempo (uma vez por plano) ou a desistência. */
+export function responderAoPrazo(e: EstadoVida, c: Conteudo, reg: Mudanca[], resposta: 'esticar' | 'largar'): void {
+  const id = planoAvisado(e);
+  if (!id) return;
+  if (resposta === 'esticar') return definirTexto(e, reg, 'eu', 'plano_esticado', id);
+  const p = projetosAtivos(e, c).find((x) => x.def.id === id);
+  perder(e, reg, 'eu', qualidadeDoProjeto(id));
+  if (p?.com) perder(e, reg, p.com, qualidadeDoProjeto(id));
+}
+
 export function anoDosProjetos(e: EstadoVida, c: Conteudo): void {
   if (!e.vivo) return;
   for (const p of projetosAtivos(e, c)) {
@@ -287,6 +312,7 @@ export function anoDosProjetos(e: EstadoVida, c: Conteudo): void {
     if (p.def.sonho && !atende(p.def.meta, e, p.com)) anunciarEtapas(e, p);
     if (p.com && e.entidades[p.com]!.vivo === false) terminar(e, c, p, 'semTempo');
     else if (atende(p.def.meta, e, p.com)) terminar(e, c, p, 'conquista');
-    else if (e.ano - p.desde >= p.def.prazo) terminar(e, c, p, 'vencido');
+    else if (e.ano - p.desde >= prazoDe(e, p.def)) terminar(e, c, p, 'vencido');
+    else avisarDoPrazo(e, c, p);
   }
 }

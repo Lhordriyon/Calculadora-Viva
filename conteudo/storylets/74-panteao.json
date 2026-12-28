@@ -548,5 +548,49 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_conta_do_plano",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Você achou o papel onde tinha anotado o plano: {eu.plano_apertado}. Do lado, com a letra de anos atrás, um prazo. Você fez a conta no verso, com o ritmo de agora. Fez de novo, devagar, e deu a mesma coisa.",
+    "resumo": "fez a conta do plano, e ela não fechou",
+    "escolhas": [
+      {
+        "texto": "Riscar o prazo e pôr outro",
+        "resumo": "deu mais tempo ao plano",
+        "resultado": {
+          "texto": "Você escreveu a data nova por cima da velha. O papel voltou para a gaveta mais pesado do que saiu, e ainda era o mesmo papel.",
+          "efeitos": {
+            "planoAvisado": "esticar",
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Cortar tudo o que não é o plano",
+        "resumo": "cortou o resto da vida pelo plano",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Saíram a pizza de sexta, o conserto do rádio e uma viagem que já tinha nome. Na geladeira ficou só o papel, preso por um ímã de uma pizzaria.",
+          "efeitos": {
+            "custoFator": 0.82,
+            "felicidade": -5
+          }
+        }
+      },
+      {
+        "texto": "Dobrar o papel e soltar",
+        "resumo": "largou o plano antes que ele acabasse sozinho",
+        "resultado": {
+          "texto": "Você dobrou o papel até ele não dobrar mais. À noite dormiu cedo, e acordou sem lembrar em que estava pensando.",
+          "efeitos": {
+            "planoAvisado": "largar",
+            "felicidade": 2
+          }
+        }
+      }
+    ]
   }
 ]

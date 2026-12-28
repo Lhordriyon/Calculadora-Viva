@@ -7,6 +7,7 @@ import { VERBOS, type Verbo } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { contexto } from '../motor/contexto.ts';
 import { deQuemEraOSonho, etapasDe, nomeDoProjeto, projetosAtivos, projetosPossiveis } from '../motor/projetos.ts';
+import { futuroDaMeta, prazoDe } from '../motor/pronoia.ts';
 import { MAX_PROJETOS, MAX_SONHOS } from '../motor/regras.ts';
 import { renderizar } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
@@ -59,7 +60,8 @@ export function Projetos({ aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Pr
           {ativos.map((p) => {
             const { nome } = nomeDoProjeto(vida, p.def, p.com);
             const etapas = etapasDe(vida, p);
-            const falta = p.def.prazo - (vida.ano - p.desde);
+            const falta = prazoDe(vida, p.def) - (vida.ano - p.desde);
+            const futuro = futuroDaMeta(vida, p.def.meta, falta);
             return (
               <div class="projeto" key={p.def.id}>
                 <p>
@@ -70,6 +72,7 @@ export function Projetos({ aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Pr
                     {deQuemEraOSonho(vida, p.def.id) ? `O sonho de ${deQuemEraOSonho(vida, p.def.id)}, que agora é seu.` : 'O sonho da sua vida.'} {renderizar(p.def.descricao, ctx)}
                   </p>
                 )}
+                {futuro && <p class="meta">{futuro.frase}</p>}
                 <ul class="etapas">
                   {etapas.map((x, i) => (
                     <li key={i} class={x.feita ? 'feita' : ''}>
