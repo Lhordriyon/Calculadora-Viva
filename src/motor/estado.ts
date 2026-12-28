@@ -183,7 +183,7 @@ export function motivoDoLance(e: EstadoVida, c: Conteudo, id: string): string | 
   if (disputado(e, id)) return emContrato(e, id) ? 'este contrato já é seu' : 'você já disputou este edital';
   return fiadora(e, ed.empresa, ed.garantia) ? null : `faltam ${reais(ed.garantia - livreDe(e, ed.empresa))} no caixa dela para a garantia`;
 }
-export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, preco: PrecoDoLance): { texto: string; resumo: string } {
+export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, preco: PrecoDoLance, origem: number): { texto: string; resumo: string } {
   const { obra, valor, garantia, empresa } = editaisDoAno(e, c).find((x) => x.obra.id === id)!;
   const x = empresa!;
   porNum(e, reg, `lance_${id}`, e.ano);
@@ -200,6 +200,8 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
   porTxt(e, reg, `licp_${id}`, preco);
   porTxt(e, reg, `licg_${id}`, refDaEmpresa(fiador));
   somar(e, reg, x.id, 'concorrente', -4, 'licitacao');
+  // A primeira obra ganha: no ano seguinte, quem espera por ela aparece.
+  if (!e.agenda.some((a) => a.evento === 'a_diretora_e_a_obra') && !e.historico.some((h) => h.ref === 'a_diretora_e_a_obra')) e.agenda.push({ evento: 'a_diretora_e_a_obra', ano: e.ano + 1, origem });
   let extra = '';
   if (jogadorGoverna(e, c)) {
     somar(e, reg, 'eu', 'popularidade', -6);

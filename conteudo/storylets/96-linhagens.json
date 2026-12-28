@@ -868,6 +868,7 @@
   },
   {
     "id": "naturalizacao",
+    "peso": 40,
     "idade": [16, 30],
     "condicoes": { "marcas": ["filho_de_imigrantes"] },
     "texto": "Os papéis da naturalização dos seus pais finalmente saíram. A cerimônia é sexta-feira, com hino e bandeira, e a família quer você lá de roupa nova.",

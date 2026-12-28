@@ -146,7 +146,7 @@
   {
     "id": "chefe_magoado_cobra",
     "onde": "qualquer",
-    "peso": 24,
+    "peso": 60,
     "tipo": "npc",
     "ator": ["chefe"],
     "afinidade": "briga",

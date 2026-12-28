@@ -2170,16 +2170,16 @@ Feito em 28/12: as quatro.
 Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo responde, sem motor novo):
 
 - **I-273 · Quem paga as ações.** Escolher, antes de confirmar, entre a empresa e a dona dela, com o voto de cada caminho lado a lado.
-- **I-274 · A cisão.** Separar uma empresa em duas e, um ano depois, a antiga subsidiária decide se continua comprando de quem a vendeu.
+- **I-274 · A cisão (feita, 28/12).** Separar uma empresa em duas e, um ano depois, a antiga subsidiária decide se continua comprando de quem a vendeu.
 - **I-275 · O conselho presta contas.** Cada proposta com a previsão, e um ano depois o que se previu ao lado do que aconteceu.
-- **I-276 · Quem fica com a descoberta.** Uma empresa financia, outra opera, e uma comunidade pede acesso: vender só numa região, abrir ou esperar.
-- **I-277 · A herança que ninguém quer tocar.** Um filho recusa o cargo, o outro sabe tocar a fábrica e precisa de renda. Treinar, contratar gestão ou vender uma parte.
-- **I-278 · O turno da noite.** Alguém da família trabalha à noite e quer estudar: mudar a escala, aceitar prazo maior, contratar ou perder a matrícula.
-- **I-279 · O boato que volta corrigido.** Uma notícia pela metade corre pelos círculos; corrigir em particular, abrir os papéis ou calar para proteger alguém.
-- **I-280 · A cadeia de fornecedores.** Peça importada, contrato em real e venda a prazo: outro fornecedor, estoque ou renegociar o prazo.
-- **I-281 · A última janela de abastecimento.** Manter a base distante com peça de reserva, remessa periódica ou menos serviço.
-- **I-282 · O custo de prometer.** Quem ganhou uma obra pública e quer o dinheiro para outra coisa ouve a diretora da escola: pagar mais gente, subcontratar ou negociar o prazo. O efeito no bairro só chega com a obra entregue.
-- **I-283 · Quem compra tem o dinheiro.** Feita (28/12): a venda de uma empresa cabe no que um comprador junta (20% do PIB, metade do mercado). Falta o mesmo limite na estreia da bolsa e na liquidação das frentes.
+- **I-276 · Quem fica com a descoberta (feita, 28/12).** Uma empresa financia, outra opera, e uma comunidade pede acesso: vender só numa região, abrir ou esperar.
+- **I-277 · A herança que ninguém quer tocar (feita, 28/12).** Um filho recusa o cargo, o outro sabe tocar a fábrica e precisa de renda. Treinar, contratar gestão ou vender uma parte.
+- **I-278 · O turno da noite (feita, 28/12).** Alguém da família trabalha à noite e quer estudar: mudar a escala, aceitar prazo maior, contratar ou perder a matrícula.
+- **I-279 · O boato que volta corrigido (feita, 28/12).** Uma notícia pela metade corre pelos círculos; corrigir em particular, abrir os papéis ou calar para proteger alguém.
+- **I-280 · A cadeia de fornecedores (feita, 28/12).** Peça importada, contrato em real e venda a prazo: outro fornecedor, estoque ou renegociar o prazo.
+- **I-281 · A última janela de abastecimento (feita, 28/12).** Manter a base distante com peça de reserva, remessa periódica ou menos serviço.
+- **I-282 · O custo de prometer (feita, 28/12).** Quem ganhou uma obra pública e quer o dinheiro para outra coisa ouve a diretora da escola: pagar mais gente, subcontratar ou negociar o prazo. O efeito no bairro só chega com a obra entregue.
+- **I-283 · Quem compra tem o dinheiro.** Feita (28/12): a venda de uma empresa cabe no que um comprador junta (20% do PIB, metade do mercado). O mesmo limite vale na estreia da bolsa. Falta na liquidação das frentes, que hoje quem paga é de fora do país.
 - **I-284 · Quem morreu não sente mais nada.** Feita (28/12): os efeitos pulam quem morreu, com o validador e a auditoria de guarda.
 - **I-285 · Toda decisão com a causa certa (feita, 28/12).** O lobby, o produto novo, a doença do colega, a aposentadoria do irmão, os convites e a sede criada depois apontam a entrada que os causou; a troca de papel leva traço, trabalho e qualidades para o livro.
 - **I-286 · A escolha que se sente (feita, 28/12).** Medido em 400 vidas: 21,3% das escolhas voltavam como causa em até 15 anos; agora, 31,7% (nas cenas com pessoas, de 15,9% a 48,3%). O costume (`costumes.ts`) junta as escolhas pequenas, e 26 cenas citam duas delas; 17 continuações cuidam do que ficava no ar. Fica para depois: as cenas de empresa e de investimento, que respondem em números e não em cena.

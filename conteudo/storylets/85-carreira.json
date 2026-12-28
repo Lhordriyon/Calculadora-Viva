@@ -1092,7 +1092,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 4,
+    "peso": 14,
     "idade": [30, 90],
     "condicoes": { "setor": "educacao" },
     "repetivel": true,
@@ -1142,7 +1142,7 @@
     "id": "black_friday",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 2,
+    "peso": 12,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Semana de liquidação: catorze horas de pé, cliente brigando por televisão e um gerente que fala \"bater meta\" como quem reza.",

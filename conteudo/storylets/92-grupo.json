@@ -2,8 +2,8 @@
   {
     "id": "o_grupo_no_pib",
     "idade": [25, 90],
-    "condicoes": { "pais.peso_do_grupo": { "min": 0.05 }, "empresa.valor": true },
-    "peso": 9,
+    "condicoes": { "pais.peso_do_grupo": { "min": 0.02 }, "empresa.valor": true },
+    "peso": 90,
     "texto": "Um economista mostrou na TV um gráfico de barras: o que o seu grupo produz, tirando o que compra dos outros, já é {pais.peso_do_grupo}% do PIB do Brasil. [No bar da esquina, o garçom perguntou se você era o dono do PIB|O seu tio mandou o print no grupo da família com três pontos de exclamação|Um deputado citou o número num discurso, sem dizer se era elogio].",
     "resumo": "viu o próprio grupo virar uma fatia do PIB",
     "escolhas": [

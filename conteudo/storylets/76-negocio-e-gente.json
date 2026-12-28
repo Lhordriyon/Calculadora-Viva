@@ -1,0 +1,766 @@
+[
+  {
+    "id": "duas_empresas_numa_so",
+    "idade": [
+      22,
+      90
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "condicoes": {
+      "empresa.valor": {
+        "min": 1500000
+      },
+      "empresa.funcionarios": {
+        "min": 12
+      }
+    },
+    "texto": "N{empresa:o|a} {empresa}, a turma que faz e a turma que entrega pararam de almoçar juntas. Quem faz diz que o frete come o lucro. Quem entrega diz que sem frete não há lucro para comer. Lúcia, da entrega, aparece com uma folha escrita à mão: “e se a gente fosse outra empresa?”.",
+    "resumo": "ouviu a turma da entrega pedir para virar outra empresa",
+    "escolhas": [
+      {
+        "texto": "Separar, com Lúcia no comando da outra",
+        "resumo": "separou a entrega e deixou Lúcia tocar a empresa nova",
+        "resultado": {
+          "texto": "Vocês dividiram os caminhões, as dívidas e a cafeteira. A cafeteira deu mais trabalho. No primeiro dia, ela mandou uma nota fiscal para você, com o logotipo torto e muito orgulho.",
+          "efeitos": {
+            "negocio": {
+              "cortar": 0.1
+            },
+            "empresa.dependencia": -4,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "a_antiga_metade",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Manter tudo junto e misturar as equipes",
+        "resumo": "manteve a entrega dentro da empresa e misturou as equipes",
+        "resultado": {
+          "texto": "Quem faz passou uma semana no caminhão, e quem entrega, uma semana na bancada. Ninguém pediu desculpa. Voltaram a almoçar juntos, reclamando de você.",
+          "efeitos": {
+            "empresa.qualidade": 2,
+            "empresa.tracao": -1,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Fechar a entrega e contratar de fora",
+        "resumo": "fechou a entrega própria e contratou uma de fora",
+        "resultado": {
+          "texto": "Saiu mais barato no primeiro mês. Lúcia recolheu os coletes, contou um por um e deixou a folha escrita à mão na sua mesa.",
+          "efeitos": {
+            "negocio": {
+              "cortar": 0.1
+            },
+            "empresa.tracao": 2,
+            "felicidade": -3,
+            "eu.influencia": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_antiga_metade",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "A empresa de Lúcia completou um ano e mandou a proposta nova: 8% mais cara que a da concorrente. Embaixo, uma linha: “a gente sabe em qual portaria o interfone não funciona”.",
+    "resumo": "recebeu a proposta mais cara da empresa que já tinha sido parte da sua",
+    "escolhas": [
+      {
+        "texto": "Continuar com ela",
+        "resumo": "continuou comprando a entrega de quem saiu da empresa",
+        "resultado": {
+          "texto": "O interfone quebrado existe mesmo, e ela sabe o nome do porteiro. As entregas atrasadas caíram pela metade. A conta é 8% maior e chega sempre no dia.",
+          "efeitos": {
+            "empresa.qualidade": 2,
+            "empresa.marca": 2,
+            "empresa.tracao": -1
+          }
+        }
+      },
+      {
+        "texto": "Trocar pela mais barata",
+        "resumo": "trocou a empresa de Lúcia pela concorrente mais barata",
+        "resultado": {
+          "texto": "Lúcia agradeceu o ano e fechou com a sua concorrente. Três meses depois, os caminhões dela passam na sua rua, cheios.",
+          "efeitos": {
+            "empresa.tracao": 2,
+            "empresa.marca": -2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Dar metade a cada uma",
+        "resumo": "dividiu as entregas entre Lúcia e a concorrente",
+        "resultado": {
+          "texto": "As duas se comportam muito bem quando sabem uma da outra. Você também aprendeu alguma coisa sobre isso.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_filtro_de_barro",
+    "idade": [
+      22,
+      90
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "condicoes": {
+      "empresa.valor": {
+        "min": 3000000
+      },
+      "empresa.qualidade": {
+        "min": 50
+      }
+    },
+    "texto": "Um técnico d{empresa:o|a} {empresa}, mexendo numa coisa que ninguém pediu, fez um filtro de barro que tira o sal da água de poço. Custa pouco e funciona. No interior há uma vila em que todo mundo bebe água salgada, e a associação de lá já ligou duas vezes.",
+    "resumo": "viu a empresa descobrir um filtro que tira o sal da água",
+    "escolhas": [
+      {
+        "texto": "Vender só para as cidades que pagam bem",
+        "resumo": "vendeu o filtro de barro só para as cidades que pagavam bem",
+        "resultado": {
+          "texto": "O filtro ganhou uma caixa bonita e um preço que combina com a caixa. A associação ligou a terceira vez. Atenderam e anotaram.",
+          "efeitos": {
+            "empresa.tracao": 4,
+            "empresa.marca": -1,
+            "agendar": [
+              {
+                "evento": "a_vila_do_poco",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Abrir a receita para quem quiser fazer",
+        "resumo": "abriu a receita do filtro de barro para quem quisesse",
+        "resultado": {
+          "texto": "O desenho cabe numa folha, e a folha correu. O técnico assinou no canto, com letra miúda, e perguntou se podia ficar com uma cópia.",
+          "efeitos": {
+            "empresa.tracao": -1,
+            "empresa.marca": 4,
+            "eu.influencia": 3,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "a_folha_que_correu",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Esperar e testar mais um ano",
+        "resumo": "segurou o filtro de barro por mais um ano de testes",
+        "resultado": {
+          "texto": "O segundo teste achou uma rachadura que o primeiro não viu. O técnico ficou aliviado. A associação, com sede.",
+          "efeitos": {
+            "empresa.qualidade": 3,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "a_vila_do_poco",
+                "em": 2
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vila_do_poco",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "A vila do poço salgado aparece na televisão. Uma senhora mostra o copo para a câmera e diz o nome da sua empresa sem raiva, como quem diz o nome de um parente que não vem.",
+    "resumo": "viu na televisão a vila que esperava o filtro",
+    "escolhas": [
+      {
+        "texto": "Mandar os filtros, sem câmera",
+        "resumo": "mandou os filtros para a vila do poço, sem avisar ninguém",
+        "resultado": {
+          "texto": "Foram num caminhão comum. A senhora mandou um pote de doce, com uma etiqueta: “feito com a água”.",
+          "efeitos": {
+            "negocio": {
+              "demanda": -0.01
+            },
+            "empresa.tracao": -1,
+            "empresa.marca": 1,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Mandar os filtros, com câmera",
+        "resumo": "levou os filtros à vila do poço com a televisão junto",
+        "resultado": {
+          "texto": "A reportagem ficou linda, e as vendas subiram. A senhora perguntou se era para agradecer antes ou depois do corte.",
+          "efeitos": {
+            "empresa.marca": 4,
+            "empresa.tracao": 2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que isso é trabalho do governo",
+        "resumo": "respondeu que água na vila era trabalho do governo",
+        "resultado": {
+          "texto": "É verdade, e o governo disse o mesmo de você. A senhora continuou com o copo na mão.",
+          "efeitos": {
+            "empresa.marca": -3,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_folha_que_correu",
+    "apenasAgendado": true,
+    "texto": "Chega pelo correio um filtro de barro torto, feito por alunos de uma escola a dois mil quilômetros. Eles mudaram uma peça, e o deles pinga mais depressa. Querem saber se podem pôr o próprio nome.",
+    "resumo": "recebeu de volta, melhorado, o filtro que tinha aberto",
+    "escolhas": [
+      {
+        "texto": "Dizer que sim e contratar a professora",
+        "resumo": "deixou os alunos assinarem o filtro e chamou a professora",
+        "resultado": {
+          "texto": "A professora veio duas vezes por mês e não aceitou crachá. O filtro novo tem dois nomes no canto: o do técnico e o da turma.",
+          "efeitos": {
+            "empresa.qualidade": 3,
+            "eu.influencia": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pedir para fazerem um lote a mais",
+        "resumo": "comprou dos alunos um lote do filtro melhorado",
+        "resultado": {
+          "texto": "Vieram quarenta, cada um torto de um jeito. A escola comprou um bebedouro. Ele também tem o filtro.",
+          "efeitos": {
+            "empresa.marca": 3,
+            "felicidade": 3,
+            "empresa.tracao": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cadeira_que_ninguem_quer",
+    "ator": [
+      "filho"
+    ],
+    "idade": [
+      48,
+      90
+    ],
+    "peso": 24,
+    "tensao": 3,
+    "condicoes": {
+      "empresa.valor": {
+        "min": 500000
+      },
+      "ator.idade": {
+        "min": 20
+      }
+    },
+    "texto": "Você mostrou a {ator} a sala do fundo, com a cadeira que um dia seria {ator:dele|dela}. {ator:Ele|Ela} passou a mão no encosto e disse, sem levantar a voz: “eu não quero”. No corredor, Lúcia, que toca o turno há nove anos, fingiu que lia um aviso.",
+    "resumo": "ouviu de {ator} que não queria a empresa",
+    "escolhas": [
+      {
+        "texto": "Pedir um ano de experiência",
+        "resumo": "pediu a {ator} um ano na empresa antes de decidir",
+        "resultado": {
+          "texto": "{ator:Ele|Ela} veio todos os dias, às oito, e foi embora todos os dias às cinco. Aprendeu tudo. Continuou não querendo, agora com conhecimento de causa.",
+          "efeitos": {
+            "ator.confianca": -3,
+            "ator.vinculo": -2,
+            "empresa.dependencia": -5
+          }
+        }
+      },
+      {
+        "texto": "Preparar Lúcia para a cadeira",
+        "resumo": "preparou Lúcia para a cadeira que {ator} não quis",
+        "resultado": {
+          "texto": "Lúcia pediu três coisas: o salário por escrito, um curso de finanças e que ninguém dissesse “da família”. {ator} mandou flores para as duas mesas, a dela e a sua.",
+          "efeitos": {
+            "empresa.dependencia": -15,
+            "empresa.tracao": 1,
+            "ator.vinculo": 4,
+            "ator.confianca": 4,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Vender um pedaço a quem saiba tocar",
+        "resumo": "vendeu um pedaço da empresa a quem soubesse tocar",
+        "resultado": {
+          "texto": "Você assinou e {venda} caíram na conta. {ator} perguntou se você estava triste. A cadeira foi para a sala de reunião, e agora senta quem chega primeiro.",
+          "efeitos": {
+            "venderEmpresa": {
+              "fracao": 0.3
+            },
+            "empresa.dependencia": -10,
+            "ator.vinculo": 3,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_matricula_e_o_turno",
+    "idade": [
+      24,
+      85
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "condicoes": {
+      "empresa.valor": {
+        "min": 200000
+      },
+      "empresa.funcionarios": {
+        "min": 5
+      }
+    },
+    "texto": "Ravi, do turno da noite, passou no curso técnico. A aula é às sete da noite, e o turno também. Ele não pediu nada. Só deixou o papel da matrícula em cima da bancada, onde você passa.",
+    "resumo": "achou na bancada a matrícula de quem trabalhava à noite",
+    "escolhas": [
+      {
+        "texto": "Mudar a escala inteira",
+        "resumo": "mudou a escala da empresa para Ravi estudar",
+        "resultado": {
+          "texto": "Mexeu com onze pessoas para caber uma. Duas reclamaram, e uma delas perguntou, baixinho, se ainda havia vaga no curso.",
+          "efeitos": {
+            "empresa.tracao": -2,
+            "empresa.qualidade": 2,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "o_que_ravi_aprendeu",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pagar alguém para cobrir a noite",
+        "resumo": "contratou alguém para cobrir a noite de Ravi",
+        "resultado": {
+          "texto": "Custou um salário a mais. Ravi levou marmita para quem ficou no lugar dele, a primeira semana inteira.",
+          "efeitos": {
+            "negocio": {
+              "demanda": -0.02
+            },
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "o_que_ravi_aprendeu",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Explicar que neste ano não dá",
+        "resumo": "disse a Ravi que naquele ano não dava para mudar o turno",
+        "resultado": {
+          "texto": "Ele disse que entendia. O papel ficou mais uma semana na bancada e depois virou calço de mesa.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "felicidade": -3,
+            "agendar": [
+              {
+                "evento": "o_turno_sem_ravi",
+                "em": 2
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_que_ravi_aprendeu",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "Ravi terminou o curso. Na segunda-feira, desmontou uma máquina sem perguntar, trocou uma mola de lugar e montou de novo. Ela faz menos barulho e 6% mais peças. Uma empresa maior também já sabe disso.",
+    "resumo": "viu Ravi voltar do curso e consertar a máquina",
+    "escolhas": [
+      {
+        "texto": "Dar a ele a manutenção e o salário dela",
+        "resumo": "deu a Ravi o comando da manutenção",
+        "resultado": {
+          "texto": "Ele aceitou e pediu uma coisa: que o próximo papel na bancada fosse lido mais depressa.",
+          "efeitos": {
+            "empresa.qualidade": 4,
+            "empresa.tracao": 1,
+            "empresa.dependencia": -3,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Deixar que vá, com uma carta sua",
+        "resumo": "deixou Ravi ir para uma empresa maior, com uma carta",
+        "resultado": {
+          "texto": "A carta tinha quatro linhas. Ele manda notícias em dezembro, e sempre pergunta da mola.",
+          "efeitos": {
+            "empresa.qualidade": 1,
+            "eu.influencia": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_turno_sem_ravi",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "Ravi pediu as contas numa terça, com educação. Vai trabalhar de dia noutro lugar e estudar à noite. O turno tem um buraco do tamanho dele, e a máquina, um barulho que só ele sabia calar.",
+    "resumo": "perdeu Ravi, que foi estudar em outro lugar",
+    "escolhas": [
+      {
+        "texto": "Oferecer agora o que ele pediu antes",
+        "resumo": "ofereceu a Ravi, tarde, o turno que ele tinha pedido",
+        "resultado": {
+          "texto": "Ele agradeceu de verdade e não voltou. Você ficou com a escala nova pronta, sem ninguém dentro.",
+          "efeitos": {
+            "felicidade": -2,
+            "empresa.qualidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Usar a escala nova para os outros",
+        "resumo": "criou um turno para quem estuda, depois de perder Ravi",
+        "resultado": {
+          "texto": "No ano seguinte, três se matricularam. Chamam o horário de “o turno do Ravi”. Ele nunca soube.",
+          "efeitos": {
+            "empresa.qualidade": 2,
+            "empresa.tracao": -1,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_metade_da_historia",
+    "ator": [
+      "amigo",
+      "irmao",
+      "colega"
+    ],
+    "idade": [
+      20,
+      85
+    ],
+    "peso": 5,
+    "condicoes": {
+      "ator.idade": {
+        "min": 18
+      }
+    },
+    "texto": "Voltou a correr pela rua que {ator}, anos atrás, saiu de uma loja por mexer no caixa. Você sabe o resto da história: faltou dinheiro porque o dono errou a conta, e {ator} prometeu a ele não contar.",
+    "resumo": "ouviu pela metade uma história sobre {ator}",
+    "escolhas": [
+      {
+        "texto": "Corrigir um por um, em particular",
+        "resumo": "corrigiu o boato sobre {ator} de conversa em conversa",
+        "resultado": {
+          "texto": "Foram onze cafés. O boato voltou quase certo: agora dizem que foi o dono, mas em outra loja. {ator} achou graça pela primeira vez no mês.",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "ator.confianca": 4,
+            "eu.influencia": 1,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Contar tudo de uma vez, com o dono junto",
+        "resumo": "contou a história inteira sobre {ator} na frente do dono",
+        "resultado": {
+          "texto": "O dono ficou vermelho e confirmou. O nome de {ator} ficou limpo antes do almoço. A promessa, não.",
+          "efeitos": {
+            "ator.vinculo": 1,
+            "ator.confianca": -6,
+            "eu.influencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Calar, porque a promessa não é sua",
+        "resumo": "calou sobre {ator}, para não quebrar a promessa",
+        "resultado": {
+          "texto": "{ator} percebeu que você sabia e que tinha ficado em silêncio. Agradeceu com a cabeça e atravessou a rua para não passar na frente da loja.",
+          "efeitos": {
+            "ator.confianca": 5,
+            "ator.vinculo": 1,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_peca_que_vem_de_navio",
+    "idade": [
+      22,
+      90
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "condicoes": {
+      "empresa.valor": {
+        "min": 400000
+      },
+      "empresa.setor": [
+        "industria",
+        "comercio",
+        "saude",
+        "tecnologia",
+        "construcao",
+        "transporte"
+      ]
+    },
+    "texto": "Uma peça d{empresa:o|a} {empresa} vem de navio e é paga em dólar. O cliente paga em real, daqui a três meses. O navio atrasou, o dólar não. Há uma oficina na cidade vizinha que jura fazer igual.",
+    "resumo": "ficou entre o navio atrasado e a oficina da cidade vizinha",
+    "escolhas": [
+      {
+        "texto": "Testar a oficina da cidade vizinha",
+        "resumo": "trocou a peça do navio pela da oficina vizinha",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "A primeira saiu torta, a segunda quase, a terceira ficou melhor que a do navio. O dono da oficina mandou emoldurar a torta.",
+          "resumo": "achou na cidade vizinha uma peça melhor que a do navio",
+          "efeitos": {
+            "empresa.qualidade": 3,
+            "empresa.tracao": 2,
+            "felicidade": 1
+          }
+        },
+        "fracasso": {
+          "texto": "Eram iguais por fora. Voltaram quarenta, com quarenta clientes. O navio chegou na semana seguinte.",
+          "resumo": "trocou a peça do navio por uma que quebrava",
+          "efeitos": {
+            "empresa.qualidade": -3,
+            "empresa.marca": -2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Encher o estoque e dormir tranquilo",
+        "resumo": "encheu o estoque da peça que vinha de navio",
+        "resultado": {
+          "texto": "O galpão ficou sem corredor. Você dormiu bem até descobrir que a peça nova, do ano que vem, é de outro tamanho.",
+          "efeitos": {
+            "negocio": {
+              "demanda": 0.02
+            },
+            "empresa.tracao": -1,
+            "empresa.marca": 2
+          }
+        }
+      },
+      {
+        "texto": "Ligar para o cliente e pedir prazo",
+        "resumo": "pediu mais prazo ao cliente por causa da peça",
+        "resultado": {
+          "texto": "O cliente também espera um navio. Vocês combinaram uma data que os dois vão cumprir e que os dois acham ruim.",
+          "efeitos": {
+            "empresa.marca": 1,
+            "empresa.tracao": -1,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_navio_do_ano",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "O porto que abastece a sua operação lá fora fecha por três meses, na época do vento. Sai um navio amanhã, e nele cabe uma coisa só. A gerente de lá mandou uma lista de quarenta itens e, no fim: “escolha você, porque eu já escolhi e me arrependi três vezes”.",
+    "resumo": "escolheu o que ia no último navio antes de o porto fechar",
+    "escolhas": [
+      {
+        "texto": "Peças de reserva para tudo que quebra",
+        "resumo": "mandou peças de reserva no último navio",
+        "resultado": {
+          "texto": "Quebraram duas coisas, e as duas estavam na caixa. Faltou café, e isso ela contou primeiro.",
+          "efeitos": {
+            "empresa.qualidade": 2,
+            "empresa.tracao": 1
+          }
+        }
+      },
+      {
+        "texto": "Gente: a equipe que faltava",
+        "resumo": "mandou no último navio a equipe que faltava lá",
+        "resultado": {
+          "texto": "Chegaram seis, enjoados, com violão. Consertaram com arame o que as peças consertariam. Em março, nenhum quis voltar no primeiro navio.",
+          "efeitos": {
+            "empresa.dependencia": -3,
+            "empresa.qualidade": -1,
+            "felicidade": 2,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Remédio e livro para a cidade de lá",
+        "resumo": "mandou remédio e livros no último navio",
+        "resultado": {
+          "texto": "O serviço parou onze dias por falta de uma peça. Ninguém da cidade reclamou. Quando o porto abriu, havia fila para ajudar a descarregar.",
+          "efeitos": {
+            "empresa.tracao": -1,
+            "empresa.marca": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_diretora_e_a_obra",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "A obra que você ganhou está no prazo no papel e atrasada no barro. Seu gerente quer pôr o dinheiro em outra coisa. A diretora da escola em frente vem com uma foto: oitenta crianças pulando a vala, em fila, com o material na cabeça.",
+    "resumo": "recebeu a diretora da escola que esperava a obra",
+    "escolhas": [
+      {
+        "texto": "Pagar mais gente e terminar",
+        "resumo": "pagou mais gente para terminar a obra prometida",
+        "resultado": {
+          "texto": "O lucro da obra foi embora em hora extra. As crianças continuam pulando no mesmo lugar, agora por costume.",
+          "efeitos": {
+            "empresa.tracao": -2,
+            "empresa.marca": 4,
+            "eu.influencia": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Passar o trecho a uma empresa menor",
+        "resumo": "passou um trecho da obra a uma empresa menor",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Eram quatro primos e uma retroescavadeira velha. Terminaram antes, e um deles tinha estudado naquela escola.",
+          "resumo": "terminou a obra com a ajuda de uma empresa menor",
+          "efeitos": {
+            "empresa.marca": 2,
+            "empresa.tracao": 1,
+            "felicidade": 1
+          }
+        },
+        "fracasso": {
+          "texto": "A empresa menor passou o trecho a uma menor ainda. Quando você chegou lá, só havia um cachorro e um cone.",
+          "resumo": "perdeu o controle da obra que tinha repassado",
+          "efeitos": {
+            "empresa.marca": -3,
+            "empresa.tracao": -1,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Pedir prazo e dizer isso à diretora",
+        "resumo": "pediu mais prazo para a obra e avisou a diretora",
+        "resultado": {
+          "texto": "Ela ouviu até o fim e pediu a data por escrito. Colou o papel na porta da escola, com o seu nome embaixo.",
+          "efeitos": {
+            "empresa.tracao": 2,
+            "empresa.marca": -2,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "a_data_na_porta",
+                "em": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_data_na_porta",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "É a data que está escrita na porta da escola, com o seu nome embaixo. A vala fechou ontem. Falta a calçada. A diretora está no portão, olhando para o papel e para a rua.",
+    "resumo": "chegou ao dia que tinha prometido à diretora",
+    "escolhas": [
+      {
+        "texto": "Ir lá e fazer a calçada com a equipe",
+        "resumo": "fez com a equipe a calçada que faltava na escola",
+        "resultado": {
+          "texto": "Ficou pronta às dez da noite, com faróis de caminhão. Uma criança escreveu o nome no cimento, e ninguém viu, inclusive você.",
+          "efeitos": {
+            "empresa.marca": 4,
+            "saude": -1,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Lembrar que a calçada não estava no contrato",
+        "resumo": "lembrou à diretora que a calçada não estava no contrato",
+        "resultado": {
+          "texto": "Não estava mesmo. Ela tirou o papel da porta com cuidado, dobrou e guardou.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "empresa.marca": -2,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  }
+]

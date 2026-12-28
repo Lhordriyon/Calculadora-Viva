@@ -936,6 +936,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     if (emp.q['na_bolsa']) return 'ela já está na bolsa';
     if ((emp.n['valor'] ?? 0) < MINIMO_BOLSA) return `a empresa precisa valer ${formatarDinheiro(MINIMO_BOLSA)}`;
     if (!janelaDaBolsa(e)) return 'na recessão, ninguém compra ação nova';
+    return semComprador(e, vendaNaEstreia(e, emp.id));
   }
   if (op.tipo === 'cuidar') {
     if (id === PRINCIPAL) return 'você já cuida desta';

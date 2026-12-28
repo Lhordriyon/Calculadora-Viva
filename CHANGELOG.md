@@ -11,6 +11,9 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **21 histórias novas (`75-chamines.json`)**, com `epoca`: os anos em que cabem.
 - **As épocas de antes (`erasDeAntes`):** chaminés até 1989, botões até 2009. O corpo aguentava menos.
 - **Duas metas novas no túnel:** 300 vidas nascidas no passado não leem nada que ainda não existia, e as contas delas fecham. A auditoria também joga dinastias que começam em 1940.
+- **Quatorze histórias (`76-negocio-e-gente.json`, I-274 e I-276 a I-282):** a cisão, a descoberta aberta ou vendida, a herança recusada, a matrícula e o turno, o boato pela metade, a peça que vem de navio, o último navio e a obra prometida. As duas últimas nascem da ordem que você deu: o primeiro país da rede e a primeira licitação ganha.
+- **A estreia na bolsa também precisa de quem pague (I-283):** o limite de quem compra vale para ela.
+- **Oito histórias quase nunca apareciam** em 10.000 vidas, e uma não apareceu nenhuma vez. Ganharam mais vez.
 - **O país da vida nova repete o da anterior (`retorno.ts › paisVivido`):** crescimento, inflação, fase e quem ganhou cada eleição, lidos do livro, até quem joga governar.
 - **Quem nasce hoje vive a mesma vida de antes**, byte a byte, em 40 sementes.
 

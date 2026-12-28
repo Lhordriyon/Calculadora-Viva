@@ -145,6 +145,8 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
   const relato = (resumo: string, texto = `Você ${resumo}.`): { texto: string; resumo: string } => ({ texto, resumo });
   switch (op.acao) {
     case 'nacao':
+      // O primeiro país da rede: dois anos depois, o porto que a abastece fecha na época do vento.
+      if (c.frentes.nacoes.every((d) => passoEm(e, d.id) === 0)) e.agenda.push({ evento: 'o_ultimo_navio_do_ano', ano: e.ano + 2, origem });
       return fazerNacao(e, c, reg, op.id);
     case 'sair':
       return sairDa(e, c, reg, op.id);
@@ -242,7 +244,7 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
     case 'autonomia':
       return darAutonomia(e, reg, op.orgao, op.sim);
     case 'lance':
-      return disputar(e, c, reg, op.id, op.preco);
+      return disputar(e, c, reg, op.id, op.preco, origem);
     case 'salario':
       definirTexto(e, reg, 'eu', 'ft_salario', String(op.parte));
       return op.parte === 0

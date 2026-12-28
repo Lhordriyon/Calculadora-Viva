@@ -265,7 +265,7 @@
     ]
   },
   {
-    "id": "pane_no_voo", "peso": 4,
+    "id": "pane_no_voo", "peso": 40,
     "idade": [24, 65],
     "condicoes": { "carreira": "piloto" },
     "texto": "Pane num motor a trinta e cinco mil pés, com duzentas pessoas a bordo. O copiloto olha para você.",
