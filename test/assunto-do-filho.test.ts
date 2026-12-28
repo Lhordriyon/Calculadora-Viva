@@ -50,8 +50,22 @@ describe('o assunto do filho (I-292)', () => {
     expect(new Set(vistos)).toEqual(new Set(['filho_dos_dois']));
   });
 
-  it('quem já tem filho, ou decidiu não ter, não ouve a pergunta de novo', () => {
-    for (const marca of ['pai_mae', 'sem_filhos', 'fila_adocao']) {
+  it('depois do primeiro filho vem a conversa sobre mais um, até a família se dar por completa (I-316)', () => {
+    const pais = (i: number): EstadoVida => {
+      const e = casal(700 + i, false);
+      ganhar(e, [], 'eu', 'pai_mae', null);
+      return e;
+    };
+    const vistos = Array.from({ length: 200 }, (_, i) => conversaEmDezAnos(pais(i))).filter(Boolean);
+    expect(vistos.length).toBeGreaterThanOrEqual(160);
+    expect(new Set(vistos)).toEqual(new Set(['mais_um_filho', 'gravidez_surpresa']));
+    const completa = pais(9);
+    ganhar(completa, [], 'eu', 'familia_completa', null);
+    expect(conversaEmDezAnos(completa)).toBeUndefined();
+  });
+
+  it('quem decidiu não ter não ouve a pergunta de novo', () => {
+    for (const marca of ['sem_filhos', 'fila_adocao']) {
       const e = casal(9, false);
       ganhar(e, [], 'eu', marca, null);
       expect(conversaEmDezAnos(e), marca).toBeUndefined();

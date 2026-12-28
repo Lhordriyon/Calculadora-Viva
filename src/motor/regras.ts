@@ -502,6 +502,8 @@ export const TODOS_OS_GENEROS = 0.07;
 export const ANOS_ATE_O_ASSUNTO_DO_FILHO = 2;
 export const CHANCE_DO_ASSUNTO_DO_FILHO = 0.2;
 export const CHANCE_DE_GRAVIDEZ_SURPRESA = 0.025;
+/** Depois do primeiro filho, o descuido é mais raro. */
+export const CHANCE_DE_OUTRA_SURPRESA = 0.012;
 /** Chance anual de alguém aparecer na vida de quem está sem namoro (antes de paquera, aparência e traço). */
 export function chanceDeAmor(idade: number): number {
   if (idade < 16) return 0;

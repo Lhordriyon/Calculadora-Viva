@@ -29,6 +29,7 @@ import {
   ANOS_ATE_O_ASSUNTO_DO_FILHO,
   ATIVIDADE_PERSONAGEM,
   CHANCE_DE_GRAVIDEZ_SURPRESA,
+  CHANCE_DE_OUTRA_SURPRESA,
   CHANCE_DO_ASSUNTO_DO_FILHO,
   CHANCE_FALENCIA,
   CHANCE_CURA,
@@ -782,7 +783,7 @@ function assuntoDoFilho(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
   const dela = e.ano - (amor.nascimento ?? e.ano);
   const gera = amor.genero !== eu.genero;
   if (e.ano < SABER.comeco && gera && maisUmDaEpoca(e, c, amor, namoro)) return;
-  if (eu.q['pai_mae']) return;
+  if (eu.q['pai_mae']) return assuntoDoSegundo(e, c, amor, namoro, gera);
   if (e.idade < 18 || dela < 18 || e.idade > 44 || dela > 44) return;
   const conversa = gera ? 'filho' : 'filho_dos_dois';
   if (e.agenda.some((a) => a.evento === conversa || a.evento === 'gravidez_surpresa' || a.evento === 'o_bebe_chegou' || a.evento === 'adocao_chegou')) return;
@@ -794,6 +795,25 @@ function assuntoDoFilho(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
   const ultima = e.vistos[`${conversa}#amor`]?.at(-1);
   if (e.idade < 22 || e.idade - namoro.idade < ANOS_ATE_O_ASSUNTO_DO_FILHO || (ultima !== undefined && e.idade - ultima < 4)) return;
   if (sorteio < CHANCE_DE_GRAVIDEZ_SURPRESA + CHANCE_DO_ASSUNTO_DO_FILHO && c.porId.has(conversa)) e.agenda.push({ evento: conversa, ano: e.ano, origem: namoro.causa, ator: 'amor' });
+}
+
+/**
+ * Depois do primeiro filho (I-316): a regra parava ali, e a conversa sobre mais um dependia de ganhar a vez no ano. Ela
+ * chega a todo casal, com o caçula crescido, e o descuido continua possível até a família se dar por completa.
+ */
+function assuntoDoSegundo(e: EstadoVida, c: Conteudo, amor: Entidade, namoro: Qualidade, gera: boolean): void {
+  const eu = e.entidades['eu']!;
+  const dela = e.ano - (amor.nascimento ?? e.ano);
+  if (!gera || eu.q['familia_completa'] || (eu.n['filhos'] ?? 0) > 3 || e.idade < 18 || dela < 18 || e.idade > 44 || dela > 44) return;
+  if (e.agenda.some((a) => ['mais_um_filho', 'gravidez_surpresa', 'o_bebe_chegou', 'mais_um_a_caminho'].includes(a.evento))) return;
+  const cacula = Math.max(0, ...Object.values(e.entidades).filter((x) => ehFilho(x.id)).map((x) => x.nascimento ?? 0));
+  if (e.ano - cacula < ANOS_ATE_O_ASSUNTO_DO_FILHO) return;
+  const sorteio = aleatorio(e.rng);
+  const agendar = (evento: string): void => void e.agenda.push({ evento, ano: e.ano, origem: namoro.causa, ator: 'amor' });
+  if (sorteio < CHANCE_DE_OUTRA_SURPRESA && c.porId.has('gravidez_surpresa')) return agendar('gravidez_surpresa');
+  const ultima = e.vistos['mais_um_filho#amor']?.at(-1);
+  if (e.idade < 24 || (ultima !== undefined && e.idade - ultima < 5)) return;
+  if (sorteio < CHANCE_DE_OUTRA_SURPRESA + CHANCE_DO_ASSUNTO_DO_FILHO && c.porId.has('mais_um_filho')) agendar('mais_um_filho');
 }
 
 /** Antes da pílula, a criança vinha sem perguntar: a chance do ano é a da época (cloto.ts), até a família se dar por completa. */
