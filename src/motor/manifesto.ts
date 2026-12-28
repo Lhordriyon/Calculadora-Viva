@@ -309,6 +309,9 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   ...de(TRABALHAM, 'setor'),
   ...de(['mae', 'pai'], 'dono_do_negocio'),
   'irmao.gemeo',
+  'mae.perdeu_crianca',
+  'eu.perdeu_crianca',
+  'eu.sem_voto',
   'amigo.de_infancia',
   'pai.ausente',
   'avo.mora_junto',
@@ -371,7 +374,7 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
+export const AGENDADOS_PELO_MOTOR = ['mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
@@ -536,6 +539,8 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'cidade'), 'mudar de cidade: quem fica longe e quem volta a ficar perto', true),
   ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'mora_longe'), 'quem mora longe esfria mais rápido e não divide a casa', true),
   ...ler(['irmao.gemeo'], 'o gêmeo fica mais perto', false),
+  ...ler(['eu.sem_voto'], 'eleição: antes de 1932, a mulher não vota nem se candidata', true),
+  ...ler(['mae.perdeu_crianca'], 'a mãe que perdeu uma criança segura as outras mais forte', false),
   ...ler(['amigo.de_infancia'], 'o amigo de infância fica mais perto do que o da vida adulta', true),
   ...ler(['chefe.vinculo', 'chefe.magoa'], 'o chefe pesa na promoção e na demissão de quem joga', true),
   ...ler(['colega.vinculo'], 'o colega muito próximo vira o melhor amigo quando o emprego acaba', true),
@@ -615,8 +620,8 @@ export const ETAPAS_DO_ANO = [
     id: 'pais',
     nome: 'o país: as estatísticas, a eleição, quem governa, a fase do ciclo e o calote',
     // O calote (tesouro.ts › darCalote): quem tem título e renda fixa perde, e a dívida encolhe. A guerra (fora.guerra) custa no ano.
-    le: [...LADO_DE_LA, 'ano.exterior', 'pais.moeda', 'pais.fr_*', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
-    escreve: [...LADO_DE_LA, 'ano.fase', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'pais.governo', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'eu.popularidade', 'tit.valor', 'eu.renda_fixa', 'agenda'],
+    le: [...LADO_DE_LA, 'ano.exterior', 'pais.moeda', 'pais.fr_*', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.sem_voto', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
+    escreve: [...LADO_DE_LA, 'ano.fase', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'pais.governo', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'eu.popularidade', 'tit.valor', 'eu.renda_fixa', 'eu.sem_voto', 'agenda'],
   },
   {
     id: 'moeda',
@@ -763,7 +768,7 @@ export const ETAPAS_DO_ANO = [
       'lugar.desemprego',
       ...FASE,
     ],
-    escreve: [...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
+    escreve: [...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
   },
   {
     id: 'trabalho',
@@ -844,7 +849,7 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'amor',
     nome: 'o amor que aparece e o namoro que esfria',
-    le: ['eu.paquera', 'eu.namoro', 'eu.casado', 'eu.aparencia', 'eu.traco', 'eu.pai_mae', 'eu.sem_filhos', 'eu.fila_adocao', 'eu.genero', 'pessoa.genero', 'pessoa.nascimento', 'pessoa.vinculo', 'pessoa.vivo'],
+    le: ['eu.paquera', 'eu.namoro', 'eu.casado', 'eu.aparencia', 'eu.traco', 'eu.pai_mae', 'eu.sem_filhos', 'eu.familia_completa', 'eu.filhos', 'eu.fila_adocao', 'eu.genero', 'pessoa.genero', 'pessoa.nascimento', 'pessoa.vinculo', 'pessoa.vivo'],
     escreve: ['agenda'],
   },
   { id: 'iniciativas', nome: 'o que os personagens resolvem fazer (o conteúdo)', le: ['*'], escreve: ['*'] },

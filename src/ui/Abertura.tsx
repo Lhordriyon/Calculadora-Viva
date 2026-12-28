@@ -36,6 +36,7 @@ const MEDIOS: Record<Talento, number> = { saude: 1, inteligencia: 1, aparencia: 
 
 /** Os anos em que dá para nascer antes de hoje (tempo.ts): cada um começa numa época. */
 const ANOS_DE_ANTES: { id: number; nome: string; nota: string }[] = [
+  { id: 1872, nome: '1872', nota: 'A época do Império: o ano em que o Brasil se contou pela primeira vez. Você vê a escravidão acabar aos 16, a República chegar aos 17 e o lampião virar luz.' },
   { id: 1900, nome: '1900', nota: 'A época do lampião: o bonde, o telegrama e a rua que acaba onde acaba a luz. Quem atravessa o século inteiro chega às chaminés, e com sorte aos botões.' },
   { id: 1940, nome: '1940', nota: 'A época das chaminés: rádio na janela, carta que demora e o apito da fábrica. Você chega aos dias de hoje com 86 anos, se chegar.' },
   { id: 1970, nome: '1970', nota: 'O fim das chaminés: televisão na sala, fila do telefone e preço que muda no meio da compra.' },

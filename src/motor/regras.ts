@@ -699,6 +699,24 @@ export const GENTE_DE_ANTES: readonly (readonly [number, number])[] = [
 export const RENDA_DE_ANTES: readonly (readonly [number, number])[] = [
   [1870, 0.09], [1900, 0.085], [1930, 0.132], [1950, 0.21], [1960, 0.263], [1970, 0.364], [1980, 0.655], [1991, 0.618], [2000, 0.69], [2010, 0.89], [2014, 0.945], [2020, 0.853], [2025, 0.98609754], [2026, 1],
 ];
+/**
+ * Os filhos por mulher e as crianças que morriam antes dos cinco anos, por mil nascidas (cloto.ts). Desde 1960, Banco
+ * Mundial (SP.DYN.TFRT.IN e SH.DYN.MORT). Antes disso não há série por ano: os valores são uma leitura do jogo, que
+ * continua para trás o nível de 1960.
+ */
+export const FILHOS_POR_MULHER: readonly (readonly [number, number])[] = [
+  [1870, 6.3], [1940, 6.2], [1960, 6.05], [1965, 5.68], [1970, 4.93], [1975, 4.42], [1980, 4.04], [1985, 3.48], [1990, 2.9], [1995, 2.57], [2000, 2.25], [2005, 1.94], [2010, 1.79], [2020, 1.65], [2026, 1.6],
+];
+export const MORTES_ATE_OS_CINCO: readonly (readonly [number, number])[] = [
+  [1870, 270], [1900, 250], [1940, 210], [1960, 169.8], [1965, 148.5], [1970, 132.1], [1975, 115.4], [1980, 95.8], [1985, 76.5], [1990, 62.8], [1995, 47.7], [2000, 34.4], [2005, 24.6], [2010, 18.6], [2020, 14.9], [2026, 14],
+];
+/** O tamanho da família e o risco do berço por classe de origem, a parte do risco que é do primeiro ano, e a chance anual de gravidez de um casal em 1940. */
+export const BERCO = {
+  casaCheia: [1, 0.95, 0.9, 0.8, 0.7, 0.65, 0.6, 0.6],
+  porClasse: [1.4, 1.2, 1, 0.75, 0.5, 0.35, 0.3, 0.3],
+  primeiroAno: 0.75,
+  gravidez: 0.24,
+} as const;
 export const DEMOGRAFIA = { taxa2026: 0.45, porAno: 0.022, piso: -0.35, porSaude: 0.01, porPobreza: 0.006, porEspaco: 0.5 } as const;
 /**
  * O crescimento de longo prazo (etapa 02, I-183): o PIB é gente vezes o que cada pessoa produz. O que cada pessoa

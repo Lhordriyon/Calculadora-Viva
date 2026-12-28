@@ -117,6 +117,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   eras.ts              as épocas: o saber que se acumula, a época que ele abre (mundo.json › eras), as vagas de cada ofício nela e o corpo
   guerra.ts            a defesa: os sistemas de armamento (encomenda e entrega), a ameaça e a dissuasão, a guerra que começa, custa e acaba (vitória, derrota, cessar-fogo) e o pedido de paz
   origem.ts            origem procedural: classe × tipo de família × traços, linhagem, cidade e família (os irmãos: os mais velhos já nascidos, os mais novos agendados)
+  cloto.ts             o nascimento na época: quantos irmãos e filhos, e o risco do berço, pelo ano e pela classe (zero de 2026 em diante)
   familia.ts           regras anuais dos personagens (e a relação no ano), regra do amor (e o namoro que esfria), iniciativas; a rede: a vida dos irmãos ao fundo, o colega e o chefe que vêm com o trabalho, a rival e o gestor que vêm com a empresa
   relacoes.ts          a relação com cada pessoa: o gosto, o humor, a convivência, as lembranças e o que a pessoa acha de você (do livro, somado pela pessoa que ocupava o papel)
   decisao.ts           a pessoa decide: o pedido (dinheiro, favor, perdão, outra chance, pagar, prazo, aceitar, ouvir) pelo estado e pela memória dela, e o porquê, que aponta a entrada que pesou

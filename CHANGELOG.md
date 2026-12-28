@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O berço e o Império · 28/12/2026
+
+- **Nascer em 1872**, com a época do Império (`mundo.json › erasDeAntes` e `governos`, com `ate`), 16 histórias (`74-imperio.json`) e a passagem para a República em 1889, sem eleição geral antes de 1890.
+- **O nascimento tem época e classe (`cloto.ts`):** irmãos, filhos e a morte no berço seguem os filhos por mulher e a mortalidade até os cinco anos (Banco Mundial desde 1960; antes, leitura do jogo). De 2026 em diante, tudo é zero e nada muda. Nove histórias (`79-berco.json`) e a marca `perdeu_crianca`.
+- **O voto das mulheres (`poder.ts › oVotoDela`):** `eu.sem_voto` até 1932, lido pela candidatura e pelas histórias de eleição, com três cenas (`74-voto.json`).
+- **A queda do cargo não derruba mais a monarquia nem o Regime.** A queda de quem reina é outra história, `queda_do_trono`. O túnel mostrou um príncipe sem resposta da coroa, e a causa era essa.
+- **Mais de cem palavras ganharam data ou jeito antigo de dizer**, inclusive nas linhas do próprio motor. Os planos das pessoas também seguem o ano.
+
 ## Ajustes da faculdade · 28/12/2026
 
 - **O voto aparece mais:** o primeiro voto tem a vez no ano dele, e a eleição geral pesa mais no sorteio. Em 200 vidas, de 0,3 para 1 voto por vida.

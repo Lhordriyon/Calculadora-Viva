@@ -2207,3 +2207,7 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-295 · Medir a variedade (pedido do dono, feita, 28/12).** O túnel conta as cenas distintas que aparecem, as versões de cada uma (sem contar troca de nome ou de valor), as combinações de cena, escolha e desfecho, e quantas cabem numa vida. Roda de novo a cada motor, para mostrar o ganho.
 - **I-296 · O panteão inteiro funcionando (pedido do dono, 28/12).** Tudo o que está em `docs/visao/` vira regra no jogo, na ordem do roteiro. Ficam de fora só o servidor e a fé, que o dono já decidiu.
 - **I-297 · A faculdade que se vive (feita, 28/12, do teste do dono).** As cenas do curso ficavam na fila atrás das lembranças e sumiam em ano de eleição: 0,75 por curso virou 2,9. A prova volta para quem não passou, a renda da casa soma mãe e pai, e as notas aparecem na linha do tempo.
+
+- **I-298 · O berço da época (feita, 28/12).** A família tinha dois irmãos em qualquer ano, e nenhuma criança morria. O nascimento agora segue a época e a classe (`cloto.ts`): quase cinco irmãos em 1900, dois hoje, e a perda pesa na mãe e em quem joga.
+- **I-299 · Nascer no Império (feita, 28/12).** 1872 é o primeiro censo, e por isso o começo mais antigo com número de verdade. A escravidão aparece com seriedade: gente com nome, vontade e ofício, e uma abolição que não resolve o dia seguinte.
+- **I-300 · O voto das mulheres (feita, 28/12).** Uma mulher era eleita prefeita em 1896. A lei de cada ano vale para quem joga, com um jeito de brigar com ela.

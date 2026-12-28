@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1481-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1510-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,20 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## O berço e o Império · 28/12/2026
+
+Agora dá para nascer em 1872, e o tamanho da sua família depende de quando e de onde você nasceu.
+
+- **O começo mais antigo.** A seca de 1877 na porta de casa, o bonde puxado por um burro chamado Doutor, a abolição vista da rua, a República que o padeiro soube ao meio-dia. São dezesseis histórias, e várias voltam décadas depois.
+- **A abolição não acaba no dia.** O que você fez por alguém escravizado, criança, volta quando essa pessoa já tem nome na placa. Dois anos depois da festa, a estrada continua cheia.
+- **Famílias do tamanho da época.** Quem nasce em 1900 tem quase cinco irmãos; hoje, dois. Muita criança não passava dos cinco anos, e a casa pobre perdia mais. Isso pesa na mãe, em você e em nove histórias.
+- **O voto delas.** Antes de 1932, a mulher não vota nem se candidata. Dá para pedir o título ao juiz mesmo assim, e a resposta dele volta em 1932.
+- **Um erro sério corrigido.** Quando um vereador ou delegado perdia o cargo, a monarquia inteira acabava junto. Agora só cai quem caiu.
+
+**Para testar:** nasça em 1872 numa família pobre e dê a moringa inteira.
+
+**O que ainda não veio:** épocas antes de 1872.
 
 ## 🆕 A faculdade por dentro · 28/12/2026
 

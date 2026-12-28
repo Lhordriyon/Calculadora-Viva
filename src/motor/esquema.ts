@@ -592,6 +592,7 @@ export const GATILHOS = [
   'empregado',
   'aposentou',
   'faleceu',
+  'nao_vingou',
   'faliu',
   'nao_apareceu',
   'perdeu_patrimonio',
@@ -939,6 +940,8 @@ export const DefGoverno = z.strictObject({
     trabalho: z.number().int().min(0).max(2),
     cultura: z.number().int().min(0).max(2),
   }),
+  /** O último ano em que este governo existiu: até lá é ele que manda, sem eleição (o Império). */
+  ate: z.number().int().optional(),
   /** Os países de fora de quem o bloco se aproxima no governo (a relação com eles sobe, com os rivais deles cai). */
   aproxima: z.array(z.enum(PARCEIROS)).optional(),
   /** Gasto a mais (pontos do PIB): as emendas de quem negocia apoio. */
@@ -1021,7 +1024,7 @@ export const Mundo = z.strictObject({
   /** Como se dizia antes: até o ano `ate`, a expressão `de` vira `por` nos textos do mundo (tempo.ts). */
   antes: z.array(z.strictObject({ ate: z.number().int(), de: z.string(), por: z.string() })),
   /** O ano em que cada coisa passou a existir no Brasil (tempo.ts): expressões que o texto cita; `exato` respeita a maiúscula. */
-  inventos: z.array(z.strictObject({ desde: z.number().int().min(1900).max(2100), exato: z.boolean().optional(), nomes: z.array(z.string()).min(1) })).min(5),
+  inventos: z.array(z.strictObject({ desde: z.number().int().min(1860).max(2100), exato: z.boolean().optional(), nomes: z.array(z.string()).min(1) })).min(5),
   linhagens: z.array(DefLinhagem).min(1),
   /** Textos da primeira linha da vida (sorteado entre os que a origem permite). */
   nascimento: z.array(z.strictObject({ se: Condicoes.optional(), texto: z.string() })).min(1),

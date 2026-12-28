@@ -14,7 +14,7 @@ export const crencaDe = (e: EstadoVida): number => 50 + (e.entidades['pais']?.n[
 /** Para onde a crença vai, pelo que o país vê hoje. */
 export function alvoDaCrenca(e: EstadoVida): number {
   const n = e.entidades['pais']?.n ?? {};
-  const escandalo = e.historico.some((h) => h.ref === 'queda_do_cargo' && e.ano - h.ano <= DOXA.memoria) ? DOXA.escandalo : 0;
+  const escandalo = e.historico.some((h) => (h.ref === 'queda_do_cargo' || h.ref === 'queda_do_trono') && e.ano - h.ano <= DOXA.memoria) ? DOXA.escandalo : 0;
   const alvo =
     50 + ((n['aprovacao'] ?? 50) - 50) * 1.1 - ((n['inflacao'] ?? 4) - 4) * 3 - ((n['violencia'] ?? 22) - 20) * 1.2 - ((n['pobreza'] ?? 25) - 22) * 0.8 + ((n['educacao'] ?? 50) - 55) * 0.4 - escandalo + povoNaCrenca(e);
   return Math.max(0, Math.min(100, alvo));

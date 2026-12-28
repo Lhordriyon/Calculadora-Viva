@@ -1,0 +1,784 @@
+[
+  {
+    "id": "o_retirante_na_porta",
+    "onde": "qualquer",
+    "epoca": [
+      1877,
+      1880
+    ],
+    "idade": [
+      4,
+      9
+    ],
+    "peso": 80,
+    "texto": "Três anos sem chuva no sertão. As famílias chegam a pé, com a panela na cabeça e nada na panela. Uma menina do seu tamanho parou na sua porta e não pediu. Ficou olhando a moringa.",
+    "resumo": "encontrou uma menina que fugia da seca na porta de casa",
+    "escolhas": [
+      {
+        "texto": "Dar a moringa inteira",
+        "resumo": "deu a moringa a uma menina que fugia da seca",
+        "resultado": {
+          "texto": "Ela bebeu metade, tampou com a mão e levou o resto para alguém que você não via. Em casa perguntaram da moringa. Você disse que quebrou, e era a primeira mentira de que não se arrependia.",
+          "efeitos": {
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "a_moringa_de_volta",
+                "em": [
+                  18,
+                  26
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Chamar {mae}",
+        "resumo": "chamou {mae} para a família que fugia da seca",
+        "resultado": {
+          "texto": "{mae} olhou a rua, contou quantos eram e pôs mais água no feijão. Contou de novo e pôs mais água.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 2,
+            "mae.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Fechar a porta devagar",
+        "resumo": "fechou a porta para quem fugia da seca",
+        "resultado": {
+          "texto": "Devagar, para não fazer barulho. Fez.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 1
+          }
+        }
+      }
+    ],
+    "condicoes": {
+      "mae.vivo": true
+    }
+  },
+  {
+    "id": "a_moringa_de_volta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Uma mulher de chapéu bom bateu na porta e perguntou se era aqui que morava a criança da moringa. Trouxe outra, de barro novo, embrulhada em pano. Disse que levou vinte anos para achar a rua.",
+    "resumo": "recebeu de volta a moringa que deu na infância",
+    "escolhas": [
+      {
+        "texto": "Perguntar quem bebeu o resto",
+        "resumo": "ouviu a história de quem bebeu o resto da água",
+        "resultado": {
+          "texto": "“O menino que vinha atrás de mim. Hoje ele tem oficina, mulher e um riso que incomoda a vizinhança.” Ela riu para mostrar como era. Incomodava mesmo.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Encher as duas e sentar na calçada",
+        "resumo": "sentou na calçada com a mulher da moringa",
+        "resultado": {
+          "texto": "Vocês não tinham assunto. Ficaram até escurecer sem assunto, e foi uma das melhores conversas da sua vida.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_burro_do_bonde",
+    "onde": "qualquer",
+    "epoca": [
+      1878,
+      1891
+    ],
+    "idade": [
+      5,
+      12
+    ],
+    "peso": 60,
+    "texto": "O bonde é puxado por um burro chamado Doutor. Ele sabe todas as paradas, sabe quem paga e quem pula, e não anda se tiver gente demais. O condutor obedece.",
+    "resumo": "ficou amig{o|a} do burro do bonde",
+    "escolhas": [
+      {
+        "texto": "Levar uma cenoura todo dia",
+        "resumo": "levou cenoura ao burro do bonde",
+        "resultado": {
+          "texto": "O Doutor passou a fazer uma parada que não existia, na frente da sua casa. A companhia mandou uma carta. Ninguém soube a quem endereçar.",
+          "efeitos": {
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "o_burro_sem_bonde",
+                "em": [
+                  9,
+                  14
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Aprender o ofício com o condutor",
+        "resumo": "aprendeu a conduzir o bonde de burro",
+        "resultado": {
+          "texto": "“Você não manda”, explicou o condutor. “Você combina.” Muita gente chegou a chefe sem aprender isso.",
+          "efeitos": {
+            "inteligencia": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_burro_sem_bonde",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Puseram um fio em cima da rua, e o bonde anda sozinho. O Doutor está à venda na cocheira, com um preço de quem não pretende discutir. Às seis e dez, ele ainda vira a cabeça para a rua.",
+    "resumo": "achou à venda o burro do bonde da infância",
+    "escolhas": [
+      {
+        "texto": "Comprar o Doutor (R$ 800)",
+        "resumo": "comprou o burro do bonde",
+        "resultado": {
+          "texto": "Ele faz o caminho inteiro toda manhã, sem bonde. Para nas nove paradas, espera um pouco em cada uma e volta satisfeito.",
+          "efeitos": {
+            "dinheiro": -800,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Dar a última volta com ele",
+        "resumo": "deu uma última volta com o burro do bonde",
+        "resultado": {
+          "texto": "Na parada que não existia, ele parou. Você não morava mais ali. Vocês dois ficaram olhando a porta.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_saquinho_no_pescoco",
+    "onde": "qualquer",
+    "epoca": [
+      1879,
+      1887
+    ],
+    "idade": [
+      7,
+      14
+    ],
+    "peso": 90,
+    "condicoes": {
+      "avo.vivo": true,
+      "classe_origem": {
+        "max": 2
+      }
+    },
+    "texto": "{avo} usa um saquinho de pano no pescoço e não tira nem para o banho. Hoje a linha arrebentou. Caiu um papel dobrado em oito: uma carta de alforria, com o nome dela e um preço.",
+    "resumo": "viu a carta de alforria de {avo}",
+    "escolhas": [
+      {
+        "texto": "Perguntar quem pagou",
+        "resumo": "soube quem pagou a liberdade de {avo}",
+        "resultado": {
+          "texto": "“Eu”, disse {avo}. “Dezenove anos de quitanda aos domingos.” Contou nos dedos quanto rendia cada domingo. Você nunca mais achou caro nada que não fosse gente.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 3,
+            "avo.vinculo": 8,
+            "agendar": [
+              {
+                "evento": "o_papel_da_avo",
+                "em": [
+                  24,
+                  36
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Costurar o saquinho de novo",
+        "resumo": "costurou o saquinho de {avo}",
+        "resultado": {
+          "texto": "Você deu ponto miúdo, com linha dobrada. {avo} puxou para testar. “Este aguenta”, disse, e foi a única coisa que disse o dia inteiro.",
+          "efeitos": {
+            "felicidade": 1,
+            "avo.vinculo": 10,
+            "agendar": [
+              {
+                "evento": "o_papel_da_avo",
+                "em": [
+                  24,
+                  36
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_papel_da_avo",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "O saquinho agora está com você. Um homem que compra papel velho viu, ofereceu dinheiro e explicou que é uma peça rara. Você explicou que não é uma peça.",
+    "resumo": "decidiu o destino da carta de alforria da avó",
+    "escolhas": [
+      {
+        "texto": "Pôr numa moldura, na sala",
+        "resumo": "pôs a carta da avó na parede da sala",
+        "resultado": {
+          "texto": "As visitas perguntam. Você conta sempre do mesmo jeito: primeiro o nome dela, depois a quitanda, e só no fim o preço.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Entregar ao arquivo da cidade",
+        "resumo": "entregou a carta da avó ao arquivo",
+        "resultado": {
+          "texto": "A moça do arquivo escreveu o nome dela num livro grande. Era a primeira vez que alguém escrevia aquele nome sem pôr um valor do lado.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Continuar usando no pescoço",
+        "resumo": "passou a usar o saquinho da avó no pescoço",
+        "resultado": {
+          "texto": "O ponto miúdo aguentou. Aguenta até hoje.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "livre_no_papel",
+    "onde": "qualquer",
+    "epoca": [
+      1880,
+      1887
+    ],
+    "idade": [
+      8,
+      15
+    ],
+    "peso": 90,
+    "texto": "Bento tem a sua idade e trabalha na casa da esquina. Pela lei, nasceu livre. Pela mesma lei, o dono da mãe dele pode ficar com o trabalho dele até os vinte e um anos. Ninguém contou a Bento a primeira parte.",
+    "resumo": "conheceu Bento, livre no papel",
+    "escolhas": [
+      {
+        "texto": "Contar a primeira parte",
+        "resumo": "contou a Bento que ele tinha nascido livre",
+        "resultado": {
+          "texto": "Ele pediu para você repetir. Depois pediu para você mostrar onde estava escrito. Depois não pediu mais nada, e na semana seguinte a casa da esquina procurava um menino.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 2,
+            "agendar": [
+              {
+                "evento": "a_oficina_de_bento",
+                "em": [
+                  14,
+                  22
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ensinar as letras, no muro, com carvão",
+        "resumo": "ensinou Bento a ler no muro",
+        "resultado": {
+          "texto": "Uma letra por noite. No fim do mês, o muro dizia BENTO, torto, com o N ao contrário. O dono da casa mandou pintar. No outro dia, estava lá de novo, com o N certo.",
+          "efeitos": {
+            "inteligencia": 1,
+            "felicidade": 4,
+            "agendar": [
+              {
+                "evento": "a_oficina_de_bento",
+                "em": [
+                  14,
+                  22
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Não se meter",
+        "resumo": "não contou nada a Bento",
+        "resultado": {
+          "texto": "Você passou a ir pela outra calçada. A outra calçada também dava para a janela dele.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_oficina_de_bento",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Na placa está escrito BENTO & FILHAS, TIPOGRAFIA. O N está ao contrário. O homem no balcão limpou a mão no avental, olhou bem para você e disse que a letra virada é de propósito.",
+    "resumo": "achou a tipografia de Bento",
+    "escolhas": [
+      {
+        "texto": "Encomendar mil folhetos que você não precisa",
+        "resumo": "encomendou folhetos na tipografia de Bento",
+        "resultado": {
+          "texto": "Ele cobrou o preço de tabela. “Desconto é para estranho”, explicou. Num canto, a filha mais velha montava uma página inteira de trás para frente, sem olhar.",
+          "efeitos": {
+            "dinheiro": -150,
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Perguntar o que ele imprime de noite",
+        "resumo": "ajudou a tipografia de Bento a distribuir cartilhas",
+        "resultado": {
+          "texto": "Cartilhas. De noite ele imprime cartilhas, e de manhã elas aparecem nas portas de quem não sabe ler. Você passou aquele inverno distribuindo papel no escuro.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": -1,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_da_liberdade",
+    "onde": "qualquer",
+    "epoca": [
+      1882,
+      1887
+    ],
+    "idade": [
+      12,
+      70
+    ],
+    "peso": 45,
+    "texto": "Tem uma caixa de madeira na porta do teatro. O dinheiro compra liberdades, uma por vez. Esta noite falta pouco para a de uma lavadeira chamada Joaquina, e o dono avisou que amanhã o preço sobe.",
+    "resumo": "encontrou a caixa que comprava liberdades",
+    "escolhas": [
+      {
+        "texto": "Completar o que falta (R$ 500)",
+        "resumo": "completou a caixa que libertou Joaquina",
+        "resultado": {
+          "texto": "Leram o nome dela no intervalo da peça. Ela estava na última fila, de pé. Todo mundo se virou para aplaudir, e ela olhou para trás para ver quem tinha entrado.",
+          "efeitos": {
+            "dinheiro": -500,
+            "felicidade": 7
+          }
+        }
+      },
+      {
+        "texto": "Passar o chapéu na plateia",
+        "resumo": "passou o chapéu pela liberdade de Joaquina",
+        "resultado": {
+          "texto": "Na fileira da frente, um homem de cartola contou as moedas de volta. Você parou na frente dele até a peça recomeçar, e ainda um pouco depois.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Escrever para o jornal",
+        "resumo": "escreveu ao jornal sobre a caixa da liberdade",
+        "resultado": {
+          "texto": "Publicaram na quarta página, entre um xarope e um piano usado. A carta fazia uma pergunta só: quem é que recebe o troco.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "treze_de_maio",
+    "onde": "qualquer",
+    "epoca": [
+      1888,
+      1888
+    ],
+    "marco": true,
+    "peso": 60,
+    "tensao": 2,
+    "texto": "Os sinos começaram às três da tarde e não pararam. A lei tem dois artigos e cabe num cartão. Levou mais de trezentos anos para caber.",
+    "resumo": "viu a escravidão acabar no papel",
+    "escolhas": [
+      {
+        "texto": "Ir para a rua",
+        "resumo": "foi para a rua no dia da abolição",
+        "resultado": {
+          "texto": "Uma velha dançava sozinha na frente da igreja, de olho fechado, sem música que servisse para aquilo. Ninguém chegou perto. Abriram um círculo do tamanho que ela precisasse.",
+          "efeitos": {
+            "felicidade": 7,
+            "agendar": [
+              {
+                "evento": "o_dia_seguinte",
+                "em": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Perguntar para onde vão amanhã",
+        "resumo": "perguntou o que viria no dia seguinte à abolição",
+        "resultado": {
+          "texto": "Você perguntou a três pessoas importantes. A primeira disse que era hora de festa. A segunda disse que era assunto de amanhã. A terceira olhou para o relógio.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "o_dia_seguinte",
+                "em": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Levar água para quem está na praça",
+        "resumo": "levou água à praça no dia da abolição",
+        "resultado": {
+          "texto": "Uma moça bebeu, devolveu a caneca e perguntou quanto era. Você disse que nada. Ela ficou um tempo com a palavra na boca, como quem prova.",
+          "efeitos": {
+            "felicidade": 5,
+            "saude": -1,
+            "agendar": [
+              {
+                "evento": "o_dia_seguinte",
+                "em": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "idade": [
+      8,
+      95
+    ]
+  },
+  {
+    "id": "o_dia_seguinte",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "A festa passou faz dois anos, e a estrada continua cheia. Gente que plantou a terra inteira anda ao lado da cerca, do lado de fora. Não teve terra, não teve salário, não teve carta. Os antigos donos, esses, pediram indenização.",
+    "resumo": "viu a estrada cheia depois da abolição",
+    "escolhas": [
+      {
+        "texto": "Abrir uma escola noturna no galpão",
+        "resumo": "abriu uma escola noturna depois da abolição",
+        "resultado": {
+          "texto": "Na primeira noite vieram quatro. Na décima, faltou banco, e um avô aprendeu a escrever o próprio nome em pé. Fez questão do sobrenome. Tinha escolhido naquela tarde.",
+          "efeitos": {
+            "dinheiro": -300,
+            "felicidade": 6,
+            "inteligencia": 1,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Assinar a petição por terra",
+        "resumo": "assinou uma petição por terra para os libertos",
+        "resultado": {
+          "texto": "Tinha duas mil assinaturas, muitas delas uma cruz. Foi recebida com respeito, numerada e guardada. Está guardada até hoje.",
+          "efeitos": {
+            "felicidade": 1,
+            "inteligencia": 2,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Dar carona na carroça até a cidade",
+        "resumo": "levou uma família de libertos até a cidade",
+        "resultado": {
+          "texto": "O menino ia na frente, segurando a rédea com você. Perguntou de quem era a carroça, de quem era o burro e de quem era ele. Você respondeu as duas primeiras. A terceira, a mãe dele respondeu.",
+          "efeitos": {
+            "felicidade": 5,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quinze_de_novembro",
+    "onde": "qualquer",
+    "epoca": [
+      1889,
+      1889
+    ],
+    "marco": true,
+    "peso": 60,
+    "texto": "O padeiro soube ao meio-dia, por um freguês: agora é República. Perguntou se o preço da farinha mudava. O freguês não sabia. Ninguém sabia. Parte do povo achou que era parada militar.",
+    "resumo": "soube da República na padaria",
+    "escolhas": [
+      {
+        "texto": "Guardar a moeda antiga",
+        "resumo": "guardou uma moeda do Império",
+        "resultado": {
+          "texto": "Você pôs na gaveta uma moeda com a cara do velho. Não por saudade. Por achar que alguém, um dia, ia perguntar se era verdade.",
+          "efeitos": {
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "a_moeda_na_gaveta",
+                "em": [
+                  28,
+                  36
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Perguntar quem votou nisso",
+        "resumo": "perguntou quem tinha votado na República",
+        "resultado": {
+          "texto": "Fez-se um silêncio educado. O padeiro embrulhou o seu pão, pensou e disse que, na terra dele, essa pergunta vinha com desconto.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Ajudar a trocar a placa da praça",
+        "resumo": "ajudou a trocar o nome da praça",
+        "resultado": {
+          "texto": "Era Largo do Imperador. Raspou-se o Imperador, e, como não veio ordem do que pôr no lugar, a praça passou dois anos se chamando Largo do.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      }
+    ],
+    "idade": [
+      8,
+      95
+    ]
+  },
+  {
+    "id": "a_moeda_na_gaveta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Uma criança da rua achou a moeda na sua gaveta e perguntou se era de brinquedo. Você disse que aquele homem mandava no país. Ela olhou o barbudo de um lado, o número do outro, e perguntou o que ele fez de errado.",
+    "resumo": "mostrou a uma criança a moeda do Império",
+    "escolhas": [
+      {
+        "texto": "Contar do que demorou demais",
+        "resumo": "contou a uma criança a história da abolição",
+        "resultado": {
+          "texto": "Você contou do que ele demorou para assinar, e quem assinou por ele. A criança fez a conta de quantos anos. Fez de novo, achando que tinha errado.",
+          "efeitos": {
+            "inteligencia": 1,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dar a moeda e a história junto",
+        "resumo": "deu a moeda do Império a uma criança",
+        "resultado": {
+          "texto": "“Isto não compra nada”, avisou você. Ela fechou a mão. “Comprou uma história”, disse.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_le_a_carta",
+    "onde": "qualquer",
+    "epoca": [
+      1880,
+      1915
+    ],
+    "idade": [
+      10,
+      60
+    ],
+    "peso": 40,
+    "condicoes": {
+      "inteligencia": {
+        "min": 40
+      }
+    },
+    "texto": "Na sua rua, de cada dez pessoas, oito não leem. Trazem a carta para você. A de hoje é do filho da dona Rosa, e a segunda linha diz que ele não volta. Ela está de pé, torcendo o pano, esperando você começar.",
+    "resumo": "leu a carta do filho da dona Rosa",
+    "escolhas": [
+      {
+        "texto": "Ler tudo, devagar",
+        "resumo": "leu a carta inteira para a dona Rosa",
+        "resultado": {
+          "texto": "Ela pediu para ouvir de novo só a parte da saudade. Depois dobrou o papel e perguntou quanto você cobrava para escrever “está bem”.",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 1,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pular a segunda linha",
+        "resumo": "escondeu da dona Rosa o que a carta dizia",
+        "resultado": {
+          "texto": "Você leu a primeira e a terceira. Ela sorriu e foi arrumar o quarto dele. Continua arrumado. Você nunca achou o dia certo para a segunda linha.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Ensinar a dona Rosa a ler",
+        "resumo": "ensinou a dona Rosa a ler",
+        "resultado": {
+          "texto": "Levou sete meses. A primeira coisa que ela leu sozinha foi aquela carta. Parou na segunda linha, olhou para você e continuou. “Eu já sabia”, disse. “Você respira diferente quando mente.”",
+          "efeitos": {
+            "felicidade": 5,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_retrato_sem_respirar",
+    "onde": "qualquer",
+    "epoca": [
+      1880,
+      1912
+    ],
+    "idade": [
+      5,
+      45
+    ],
+    "peso": 40,
+    "condicoes": {
+      "mae.vivo": true
+    },
+    "texto": "O fotógrafo veio à cidade. Um retrato custa um mês de feira, e ninguém pode se mexer por oito segundos. {mae} arrumou a gola de todo mundo e mandou prender a respiração.",
+    "resumo": "posou para o retrato da família",
+    "escolhas": [
+      {
+        "texto": "Ficar imóvel",
+        "resumo": "ficou imóvel no retrato da família",
+        "resultado": {
+          "texto": "Todos saíram sérios como dívida. Não era tristeza: era o medo de estragar. Daqui a cem anos, vão achar que naquele tempo ninguém ria.",
+          "efeitos": {
+            "inteligencia": 1,
+            "mae.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Rir no sétimo segundo",
+        "resumo": "riu no retrato da família",
+        "resultado": {
+          "texto": "Oito pessoas nítidas e um borrão. {mae} ficou uma semana sem falar com o borrão. Depois pendurou na sala, e é para o borrão que todo mundo olha.",
+          "efeitos": {
+            "felicidade": 6,
+            "mae.vinculo": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_bola_no_bau",
+    "onde": "qualquer",
+    "epoca": [
+      1895,
+      1908
+    ],
+    "idade": [
+      10,
+      40
+    ],
+    "peso": 45,
+    "texto": "Um rapaz voltou dos estudos na Inglaterra com uma bola de couro, uma bomba de ar e um livrinho de regras. Reuniu vinte e um conhecidos num terreno baldio. Falta um.",
+    "resumo": "foi chamad{o|a} para completar um jogo que ninguém conhecia",
+    "escolhas": [
+      {
+        "texto": "Entrar sem saber as regras",
+        "resumo": "jogou bola antes de quase todo mundo",
+        "resultado": {
+          "texto": "Você pegou a bola com a mão e correu. Pararam tudo para explicar. Você ouviu com atenção e disse que assim era mais difícil. “Pois é”, disse o rapaz, encantado.",
+          "efeitos": {
+            "felicidade": 5,
+            "saude": 2
+          }
+        }
+      },
+      {
+        "texto": "Ficar de fora e apitar",
+        "resumo": "apitou um jogo que ninguém conhecia",
+        "resultado": {
+          "texto": "Com o livrinho numa mão e o apito na outra, você foi xingad{o|a} por vinte e duas pessoas em português e uma em inglês. Uma tradição começou ali.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Achar que não vai pegar",
+        "resumo": "achou que aquele jogo não ia pegar",
+        "resultado": {
+          "texto": "“Vinte e dois homens e uma bola só?”, disse você. “Que comprem mais bolas.” Citaram a frase no seu aniversário de sessenta anos.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  }
+]

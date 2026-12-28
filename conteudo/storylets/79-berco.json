@@ -1,0 +1,603 @@
+[
+  {
+    "id": "mais_um_a_caminho",
+    "onde": "qualquer",
+    "tipo": "npc",
+    "ator": [
+      "amor"
+    ],
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 2,
+    "condicoes": {
+      "ator.mesmo_genero": false,
+      "marcas": [
+        "namoro"
+      ],
+      "semMarcas": [
+        "sem_filhos",
+        "familia_completa"
+      ],
+      "filhos": {
+        "max": 3
+      }
+    },
+    "tensao": 1.5,
+    "trechos": {
+      "aviso": [
+        {
+          "se": {
+            "filhos": {
+              "max": 0
+            }
+          },
+          "texto": "A vizinha soube antes de vocês. Olhou o varal, fez uma conta nos dedos e deu os parabéns por cima do muro."
+        },
+        {
+          "texto": "O berço nem tinha esfriado. {ator} olhou para a mesa e contou os lugares outra vez."
+        }
+      ]
+    },
+    "texto": "Vem criança aí. {aviso}",
+    "resumo": "soube que vinha criança com {ator}",
+    "escolhas": [
+      {
+        "texto": "Chamar a parteira da rua",
+        "resumo": "teve {filho}, com a parteira",
+        "resultado": {
+          "texto": "Ela veio a pé, lavou as mãos três vezes e pôs todo mundo para ferver água. Às quatro da manhã, {filho} chorou. A parteira não quis café: tinha outra casa antes de o sol sair.",
+          "efeitos": {
+            "personagens": [
+              "filho"
+            ],
+            "marcas": [
+              "pai_mae"
+            ],
+            "custo": 6000,
+            "agendar": [
+              {
+                "evento": "filho_adolescente",
+                "em": 14
+              },
+              {
+                "evento": "filho_formatura",
+                "em": [
+                  21,
+                  24
+                ]
+              }
+            ],
+            "felicidade": 6,
+            "saude": -2
+          }
+        }
+      },
+      {
+        "texto": "Ir para a Santa Casa (R$ 3 mil)",
+        "resumo": "teve {filho}, na Santa Casa",
+        "resultado": {
+          "texto": "Vocês foram com uma trouxa e um nome escolhido. Passaram a noite num corredor comprido, com uma freira que mandava calar a boca em voz baixa. {filho} nasceu com ela segurando a lâmpada.",
+          "efeitos": {
+            "personagens": [
+              "filho"
+            ],
+            "marcas": [
+              "pai_mae"
+            ],
+            "custo": 6000,
+            "agendar": [
+              {
+                "evento": "filho_adolescente",
+                "em": 14
+              },
+              {
+                "evento": "filho_formatura",
+                "em": [
+                  21,
+                  24
+                ]
+              }
+            ],
+            "felicidade": 5,
+            "dinheiro": -3000,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Prometer que este é o último",
+        "resumo": "teve {filho} e deu a família por completa",
+        "resultado": {
+          "texto": "{ator} riu. A sua sogra também, e mais alto. Nasceu {filho}, e vocês cumpriram a promessa, o que na rua foi tratado como um tipo de avareza.",
+          "efeitos": {
+            "personagens": [
+              "filho"
+            ],
+            "marcas": [
+              "pai_mae",
+              "familia_completa"
+            ],
+            "custo": 6000,
+            "agendar": [
+              {
+                "evento": "filho_adolescente",
+                "em": 14
+              },
+              {
+                "evento": "filho_formatura",
+                "em": [
+                  21,
+                  24
+                ]
+              }
+            ],
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_berco_vazio",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "condicoes": {
+      "marcas": [
+        "perdeu_crianca"
+      ]
+    },
+    "tensao": 2,
+    "texto": "O berço continua no quarto. Ninguém tem coragem de desmontar, e ninguém tem coragem de entrar. As visitas perguntam pela casa, pelo trabalho, pela chuva.",
+    "resumo": "olhou para o berço vazio",
+    "escolhas": [
+      {
+        "texto": "Dar o berço à vizinha que espera",
+        "resumo": "deu o berço à vizinha",
+        "resultado": {
+          "texto": "Ela chorou mais do que você. Anos depois, um menino que você mal conhece ainda passa na sua porta e cumprimenta como se devesse alguma coisa.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Desmontar sem ninguém ver",
+        "resumo": "desmontou o berço sozinh{o|a}, de madrugada",
+        "resultado": {
+          "texto": "Oito parafusos. Você contou, para ter alguma coisa que contar. As tábuas viraram prateleira, e a prateleira nunca teve nada em cima.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Dizer o nome em voz alta, no jantar",
+        "resumo": "disse o nome da criança no jantar",
+        "resultado": {
+          "texto": "Os talheres pararam. Depois alguém lembrou de um soluço engraçado, e alguém lembrou de outro. Foi a primeira vez que a casa fez barulho naquele ano.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_certidao_na_gaveta",
+    "onde": "qualquer",
+    "epoca": [
+      1878,
+      1990
+    ],
+    "idade": [
+      7,
+      13
+    ],
+    "peso": 70,
+    "condicoes": {
+      "mae.vivo": true,
+      "marcas": [
+        "mae.perdeu_crianca"
+      ]
+    },
+    "texto": "No fundo da cômoda, embaixo das toalhas boas, tem uma certidão com o seu sobrenome e um nome que ninguém diz em casa. A data é de antes de você.",
+    "resumo": "achou a certidão de uma criança que a casa perdeu",
+    "escolhas": [
+      {
+        "texto": "Perguntar a {mae}",
+        "resumo": "perguntou a {mae} pelo nome da certidão",
+        "resultado": {
+          "texto": "{mae} dobrou o papel nas dobras antigas. “Andou com nove meses”, disse. “Você demorou mais.” E ficou com você na cozinha até o café esfriar no bule.",
+          "efeitos": {
+            "mae.vinculo": 7,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "a_data_na_folhinha",
+                "em": [
+                  14,
+                  22
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pôr de volta e não dizer nada",
+        "resumo": "guardou o segredo da certidão",
+        "resultado": {
+          "texto": "Você aprendeu que uma casa pode ter um quarto a mais, sem porta. Passou a contar os pratos de outro jeito.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Dar o nome a um brinquedo",
+        "resumo": "deu o nome da certidão a um brinquedo",
+        "resultado": {
+          "texto": "{mae} ouviu você chamar o cavalo de pau por aquele nome e saiu da sala. Voltou com um pano, limpou o cavalo inteiro e devolveu para você.",
+          "efeitos": {
+            "felicidade": 2,
+            "mae.vinculo": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_data_na_folhinha",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": {
+      "mae.vivo": true
+    },
+    "texto": "Todo ano, {mae} risca um dia na folhinha da cozinha e não explica. Este ano você lembrou da certidão, fez a conta e apareceu na hora do café.",
+    "resumo": "entendeu o dia riscado na folhinha de {mae}",
+    "escolhas": [
+      {
+        "texto": "Ir com ela até o cemitério",
+        "resumo": "foi com {mae} ao cemitério",
+        "resultado": {
+          "texto": "Era uma cruz pequena, com tinta nova. Você perguntou quem pintava. “Eu”, disse {mae}, “desde que você aprendeu a andar.”",
+          "efeitos": {
+            "felicidade": -1,
+            "saude": 1,
+            "mae.vinculo": 8
+          }
+        }
+      },
+      {
+        "texto": "Só passar o café e ficar",
+        "resumo": "passou o café para {mae} no dia riscado",
+        "resultado": {
+          "texto": "Vocês falaram do preço do açúcar. Na saída, {mae} segurou a sua manga um segundo a mais do que precisava.",
+          "efeitos": {
+            "felicidade": 2,
+            "mae.vinculo": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "menos_ovo_que_prato",
+    "onde": "qualquer",
+    "epoca": [
+      1872,
+      1995
+    ],
+    "idade": [
+      6,
+      12
+    ],
+    "peso": 60,
+    "condicoes": {
+      "mae.vivo": true,
+      "irmao.vivo": true,
+      "irmaos": {
+        "min": 3
+      },
+      "classe_origem": {
+        "max": 1
+      }
+    },
+    "texto": "Tem mais prato do que ovo. {mae} serve todo mundo, encosta na pia e diz que está sem fome. É a terceira noite seguida que ela está sem fome.",
+    "resumo": "viu {mae} dizer que não tinha fome",
+    "escolhas": [
+      {
+        "texto": "Dizer que você também está sem fome",
+        "resumo": "dividiu o ovo com {mae}",
+        "resultado": {
+          "texto": "{mae} cortou o seu em dois, com a colher. A sua metade ficou maior. Vocês dois sabiam, e nenhum dos dois era bom em mentir.",
+          "efeitos": {
+            "saude": -2,
+            "felicidade": 1,
+            "mae.vinculo": 7
+          }
+        }
+      },
+      {
+        "texto": "Ir com {irmao} ao fim da feira",
+        "resumo": "foi buscar comida no fim da feira com {irmao}",
+        "resultado": {
+          "texto": "Às duas da tarde, o que está machucado muda de preço, e às três não tem preço nenhum. Vocês voltaram com um saco de tomate e a certeza de que ninguém tinha visto. A rua inteira tinha visto. Metade estava lá.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": -1,
+            "irmao.vinculo": 6
+          }
+        }
+      },
+      {
+        "texto": "Comer depressa, antes que mude",
+        "resumo": "comeu depressa e não olhou para a pia",
+        "resultado": {
+          "texto": "Estava bom. É disso que você lembra: que estava bom. E que nunca mais comeu ovo devagar.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_manda_e_quem_criou",
+    "onde": "qualquer",
+    "epoca": [
+      1872,
+      1995
+    ],
+    "idade": [
+      4,
+      9
+    ],
+    "peso": 60,
+    "condicoes": {
+      "irmao.vivo": true,
+      "irmao.idade": {
+        "min": 11,
+        "max": 17
+      },
+      "irmaos": {
+        "min": 3
+      }
+    },
+    "texto": "Em casa, quem manda em você é {irmao}: {irmao.idade} anos, uma criança no quadril e outra na barra da roupa. Dá banho, dá bronca e corta o seu cabelo com a tesoura do peixe.",
+    "resumo": "foi criad{o|a} por {irmao}",
+    "escolhas": [
+      {
+        "texto": "Obedecer, que é mais seguro",
+        "resumo": "obedeceu a {irmao}",
+        "resultado": {
+          "texto": "Aos seis minutos de atraso, {irmao} já estava na esquina com a mão na cintura. Você nunca se perdeu na vida, e a culpa é dessa mão.",
+          "efeitos": {
+            "saude": 2,
+            "irmao.vinculo": 5,
+            "agendar": [
+              {
+                "evento": "a_vez_de_quem_criou",
+                "em": [
+                  26,
+                  34
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Aprender a fazer, para ajudar",
+        "resumo": "aprendeu a cuidar da casa com {irmao}",
+        "resultado": {
+          "texto": "Você aprendeu a dar nó em fralda antes de dar nó em sapato. {irmao} dormiu uma tarde inteira pela primeira vez, e você ficou olhando para ver se respirava.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -1,
+            "irmao.vinculo": 8,
+            "agendar": [
+              {
+                "evento": "a_vez_de_quem_criou",
+                "em": [
+                  26,
+                  34
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Lembrar que {irmao} não é sua mãe",
+        "resumo": "disse a {irmao} que não era sua mãe",
+        "resultado": {
+          "texto": "Saiu alto. {irmao} pôs a criança no chão, com cuidado, e foi para o quintal. Voltou para fazer a janta, porque alguém tinha de fazer.",
+          "efeitos": {
+            "felicidade": 1,
+            "irmao.vinculo": -6,
+            "irmao.magoa": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vez_de_quem_criou",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": {
+      "irmao.vivo": true
+    },
+    "texto": "{irmao} nunca pediu nada. Hoje veio até a sua porta, sentou na ponta da cadeira e falou do tempo por vinte minutos. No vigésimo primeiro, disse que a perna não anda boa e que não quer incomodar.",
+    "resumo": "recebeu {irmao}, que nunca tinha pedido nada",
+    "escolhas": [
+      {
+        "texto": "Dar um quarto na sua casa",
+        "resumo": "deu um quarto a {irmao}",
+        "resultado": {
+          "texto": "{irmao} chegou com uma mala só e, no segundo dia, já mandava na cozinha. Quando você se atrasa, tem uma mão na cintura na esquina.",
+          "efeitos": {
+            "felicidade": 4,
+            "custo": 3000,
+            "irmao.vinculo": 10,
+            "irmao.saude": 6
+          }
+        }
+      },
+      {
+        "texto": "Pagar o tratamento (R$ 4 mil)",
+        "resumo": "pagou o tratamento de {irmao}",
+        "resultado": {
+          "texto": "{irmao} guardou cada recibo numa lata. Na alta, quis acertar as contas. Você perguntou quanto custava um corte de cabelo com tesoura de peixe.",
+          "efeitos": {
+            "dinheiro": -4000,
+            "felicidade": 3,
+            "irmao.vinculo": 7,
+            "irmao.saude": 10
+          }
+        }
+      },
+      {
+        "texto": "Prometer que passa lá no domingo",
+        "resumo": "prometeu visitar {irmao}",
+        "resultado": {
+          "texto": "Você foi no primeiro domingo e no segundo. No terceiro choveu. {irmao} deixou o café pronto nos três.",
+          "efeitos": {
+            "felicidade": -2,
+            "irmao.vinculo": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cartela_de_21",
+    "onde": "qualquer",
+    "epoca": [
+      1963,
+      1978
+    ],
+    "idade": [
+      20,
+      42
+    ],
+    "peso": 60,
+    "tipo": "npc",
+    "ator": [
+      "amor"
+    ],
+    "condicoes": {
+      "ator.mesmo_genero": false,
+      "marcas": [
+        "namoro"
+      ],
+      "semMarcas": [
+        "familia_completa",
+        "sem_filhos"
+      ]
+    },
+    "texto": "A vizinha voltou do doutor com vinte e um comprimidos numa cartela e um segredo. Às cinco da tarde, a rua inteira já sabia dos dois. À noite, {ator} apagou a luz e perguntou o que você achava.",
+    "resumo": "conversou com {ator} sobre a pílula",
+    "escolhas": [
+      {
+        "texto": "Decidir a dois quando parar",
+        "resumo": "decidiu com {ator} o tamanho da família",
+        "resultado": {
+          "texto": "Pela primeira vez na história das duas famílias, alguém escolheu um número. A sua avó teve onze. Ela perguntou se podia ver a cartela, ficou olhando e disse: “Era só isso?”",
+          "efeitos": {
+            "felicidade": 4,
+            "marcas": [
+              "familia_completa"
+            ],
+            "ator.vinculo": 5
+          }
+        }
+      },
+      {
+        "texto": "Deixar vir quem quiser vir",
+        "resumo": "deixou a família crescer sem conta",
+        "resultado": {
+          "texto": "Vocês dormiram em paz com isso. No domingo, a mesa ganhou uma tábua no meio, por precaução.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que isso é assunto {ator:dele|dela}",
+        "resumo": "fugiu da conversa sobre a pílula",
+        "resultado": {
+          "texto": "{ator} acendeu a luz de novo, só para você ver a cara. A decisão foi tomada naquela noite, por uma pessoa, e valeu para duas.",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 1,
+            "marcas": [
+              "familia_completa"
+            ],
+            "ator.magoa": 7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_soro_da_colherinha",
+    "onde": "qualquer",
+    "epoca": [
+      1981,
+      1994
+    ],
+    "idade": [
+      15,
+      65
+    ],
+    "peso": 45,
+    "texto": "O bebê da casa ao lado parou de chorar, e isso é pior. A moça da saúde passou na rua ontem e deixou uma colherinha de duas pontas: uma mede o açúcar, a outra, o sal. A mãe está com ela na mão e não sabe ler o papel.",
+    "resumo": "acudiu o bebê da casa ao lado com a colherinha do soro",
+    "escolhas": [
+      {
+        "texto": "Passar a noite com ela, de colher em colher",
+        "resumo": "passou a noite dando soro ao bebê da vizinha",
+        "resultado": {
+          "texto": "Um gole a cada poucos minutos, até clarear. Às seis, o bebê chorou de raiva, com lágrima e tudo. Ninguém na sala nunca tinha achado um choro tão bonito.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Ler o papel para a rua inteira",
+        "resumo": "ensinou a rua a fazer o soro",
+        "resultado": {
+          "texto": "Você leu em pé, em cima de um caixote. No verão seguinte, a rua não enterrou ninguém. Foi a primeira vez, e quase ninguém reparou, porque o que não acontece não faz barulho.",
+          "efeitos": {
+            "eu.popularidade": 4,
+            "eu.influencia": 1,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Levar os dois ao pronto-socorro (R$ 200)",
+        "resumo": "levou o bebê da vizinha ao pronto-socorro",
+        "resultado": {
+          "texto": "O médico mandou continuar com a colherinha. “Isto aqui”, disse, mostrando o corredor cheio, “é o que acontece quando ela não chega.”",
+          "efeitos": {
+            "dinheiro": -200,
+            "felicidade": 4,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  }
+]

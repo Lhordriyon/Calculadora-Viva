@@ -15,7 +15,7 @@
  * com a causa: o voto, a eleição, a reforma, o decreto, o choque de fora.
  */
 import { pesoNoPreco } from './camadas.ts';
-import { desgasteDoPoder } from './poder.ts';
+import { desgasteDoPoder, oVotoDela } from './poder.ts';
 import { moraFora } from './fora.ts';
 import { POLITICAS, type Fase, type Politica } from './constantes.ts';
 import { MOEDA } from './regras.ts';
@@ -236,10 +236,13 @@ export function motivoParaNaoGovernar(e: EstadoVida, c: Conteudo, quem = 'só qu
 }
 
 /** Eleição geral nos anos que deixam resto 2 na divisão por 4 (2026, 2030…); a posse é no ano seguinte. */
-export const anoDeEleicao = (ano: number): boolean => ano % 4 === 2;
-const anoDePosse = (ano: number): boolean => ano % 4 === 3;
+export const anoDeEleicao = (ano: number): boolean => ano % 4 === 2 && ano >= 1890;
+const anoDePosse = (ano: number): boolean => ano % 4 === 3 && ano >= 1891;
+/** O governo que manda sem eleição porque o ano é dele (o Império, até 1889). */
+const governoDoTempo = (c: Conteudo, ano: number): DefGoverno | undefined => c.mundo.governos.find((g) => g.ate !== undefined && ano <= g.ate);
 export function proximaEleicaoGeral(ano: number): number {
-  return ano + ((2 - (ano % 4) + 4) % 4);
+  const desde = Math.max(ano, 1890);
+  return desde + ((2 - (desde % 4) + 4) % 4);
 }
 
 /** Crescimento para onde a economia volta: as políticas, a escola de uma geração, a tecnologia de uma década, a dívida e a violência. */
@@ -297,7 +300,8 @@ export function paisInicial(e: EstadoVida, c: Conteudo): void {
   const n = pais.n;
   const r = e.rng;
   const eleitos = c.mundo.governos.filter((g) => g.eleito);
-  const gov = (pais.q['regime'] && defGoverno(c, 'regime')) || eleitos[sortearIndice(r, eleitos.map(() => 1))]!;
+  const sorteado = eleitos[sortearIndice(r, eleitos.map(() => 1))]!;
+  const gov = (pais.q['regime'] && defGoverno(c, 'regime')) || governoDoTempo(c, e.ano) || sorteado;
   pais.t['governo'] = gov.id;
   for (const p of POLITICAS) n[`pol_${p}`] = gov.politicas[p];
   const efeito = (k: EfeitoDePolitica): number => efeitoDasPoliticas(e, c, k);
@@ -641,6 +645,11 @@ function quemGoverna(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     if (atual !== 'regime') posse(e, regime, 'O regime tomou o governo. [Os jornais ficaram mais finos.|A televisão passou a só dar boas notícias.]', 'o regime tomou o governo', [], 50);
     return;
   }
+  const doTempo = governoDoTempo(c, e.ano);
+  if (doTempo) {
+    if (atual !== doTempo.id) posse(e, doTempo, 'O império retomou o governo. Os retratos voltaram para a parede, no mesmo prego.', 'o império retomou o governo', [], 50);
+    return;
+  }
   const def = defGoverno(c, atual);
   const eleito = def?.eleito === true ? def : undefined;
   const saiu = atual === 'voce' ? causaDaSaida(e) : null;
@@ -655,7 +664,9 @@ function quemGoverna(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const nome = capitalizar(vencedor.nome);
   // Quem governava era quem joga (saiu do cargo) ou quem veio antes na dinastia (morreu no poder); ou o regime caiu.
   const texto =
-    atual !== 'voce'
+    def?.ate !== undefined
+      ? `O império acabou numa sexta-feira. ${nome} assumiu um governo de transição e marcou eleições. Quase ninguém pode votar, mas agora se pode reclamar disso.`
+      : atual !== 'voce'
       ? `O regime caiu. ${nome} assumiu um governo de transição e marcou eleições; na rua, gente que não se conhecia se abraçava.`
       : saiu !== null
         ? `Sem você no poder, ${vencedor.nome} assumiu o governo até a próxima eleição. A primeira medida foi trocar as fotos dos ministérios.`
@@ -773,6 +784,7 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
   if (n['tecnologia'] === undefined) migrarPesquisa(e, c);
   if (n['defesa'] === undefined) migrarDefesa(e, c);
   quemGoverna(e, c, reg);
+  oVotoDela(e, reg);
   const r = e.rng;
   const efeito = (k: EfeitoDePolitica): number => efeitoDasPoliticas(e, c, k);
   const gov = defGoverno(c, governoAtual(e));

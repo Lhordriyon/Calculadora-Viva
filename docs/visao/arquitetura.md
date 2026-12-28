@@ -44,7 +44,7 @@ O motor raiz é o Logos (`src/motor/vida.ts`): ele roda o ano. Cada patente é u
 | Mímesis | `mimesis.ts` | o que se aprendeu de quem está perto | Philia, Cloto |
 | Thymos | `familia.ts` (as vontades), `ambicoes.ts` | o que cada pessoa quer | Mirmídones, Philia |
 | Dike | `dike.ts` | `eu.rastro` | Pheme, Kratos |
-| Cloto | `origem.ts`, `familia.ts`, `escolhas-de-familia.ts` | o nascimento | Nornas, Láquesis |
+| Cloto | `cloto.ts`, `origem.ts`, `familia.ts`, `escolhas-de-familia.ts` | o nascimento | Nornas, Láquesis |
 | Láquesis | `origem.ts` | a sorte dos talentos | Cloto |
 | Átropos | `morte.ts`, `virada.ts` | o epitáfio e o que ficou por fazer | Mnemósine |
 | Ergane | `vagas.ts`, `carreira.ts`, `trabalho.ts` | as vagas e a fila | Ploutos, Chronos, Métis |

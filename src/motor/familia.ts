@@ -7,17 +7,18 @@
  * situação, saliência).
  */
 import { moraFora } from './fora.ts';
+import { bercoNoAno, maisUmACaminho } from './cloto.ts';
 import { mexerNaConcorrente, principalDe } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
 import { anosDaMarca, donaDe, idadeDe, ler } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { empresaDe, nomeDaEmpresa } from './empresa.ts';
-import { GESTOR, RIVAL } from './regras.ts';
+import { GESTOR, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
-import { AMIGOS, EXES, FILHOS, IRMAOS, ehAmigo, ehEx, ehFilho, ehIrmao, papelBase, type Visao } from './constantes.ts';
+import { AMIGOS, EXES, FILHOS, IRMAOS, MAX_FILHOS, ehAmigo, ehEx, ehFilho, ehIrmao, papelBase, type Visao } from './constantes.ts';
 import { contexto } from './contexto.ts';
 import { saliencia, type Candidato } from './diretor.ts';
 import type { Gatilho, Mundo } from './esquema.ts';
@@ -149,7 +150,8 @@ function equilibrioVinculo(e: EstadoVida, c: Conteudo, papel: string): number {
   // O colega é de todo dia, sem ser da família; o chefe, um pouco mais longe.
   if (papel === 'colega') return 40 + (traco?.vinculo ?? 0);
   if (papel === 'chefe') return 34 + (traco?.vinculo ?? 0);
-  return (tipo?.vinculo ?? 60) + (traco?.vinculo ?? 0);
+  // A mãe que já perdeu uma criança segura as outras mais forte.
+  return (tipo?.vinculo ?? 60) + (traco?.vinculo ?? 0) + (papel === 'mae' && en.q['perdeu_crianca'] ? 5 : 0);
 }
 
 /**
@@ -345,6 +347,15 @@ export function regrasDosPersonagens(
           });
         }
       }
+    }
+    const berco = bercoNoAno(e, papel, en);
+    if (berco > 0 && aleatorio(e.rng) < berco) {
+      acontecer(e, c, papel, 'nao_vingou', (reg, id) => {
+        morrerPersonagem(e, papel, reg, id);
+        ganhar(e, reg, ehFilho(papel) ? 'eu' : 'mae', 'perdeu_crianca', id);
+        if (ehFilho(papel) && c.porId.has('o_berco_vazio')) e.agenda.push({ evento: 'o_berco_vazio', ano: e.ano + 1, origem: id });
+      });
+      continue;
     }
     const risco = papel === 'pet' ? riscoDeMorte(idade * 6, en.n['saude'] ?? 80) : Math.min(1, riscoDeMorte(idade, en.n['saude'] ?? 70) * corpoDaPessoa(e, en));
     if (aleatorio(e.rng) < risco) {
@@ -767,9 +778,11 @@ export function regraDoAmor(e: EstadoVida, c: Conteudo): void {
 function assuntoDoFilho(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
   const eu = e.entidades['eu']!;
   const amor = e.entidades['amor'];
-  if (!amor || amor.vivo === false || eu.q['pai_mae'] || eu.q['sem_filhos'] || eu.q['fila_adocao']) return;
+  if (!amor || amor.vivo === false || eu.q['sem_filhos'] || eu.q['fila_adocao']) return;
   const dela = e.ano - (amor.nascimento ?? e.ano);
   const gera = amor.genero !== eu.genero;
+  if (e.ano < SABER.comeco && gera && maisUmDaEpoca(e, c, amor, namoro)) return;
+  if (eu.q['pai_mae']) return;
   if (e.idade < 18 || dela < 18 || e.idade > 44 || dela > 44) return;
   const conversa = gera ? 'filho' : 'filho_dos_dois';
   if (e.agenda.some((a) => a.evento === conversa || a.evento === 'gravidez_surpresa' || a.evento === 'o_bebe_chegou' || a.evento === 'adocao_chegou')) return;
@@ -781,6 +794,18 @@ function assuntoDoFilho(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
   const ultima = e.vistos[`${conversa}#amor`]?.at(-1);
   if (e.idade < 22 || e.idade - namoro.idade < ANOS_ATE_O_ASSUNTO_DO_FILHO || (ultima !== undefined && e.idade - ultima < 4)) return;
   if (sorteio < CHANCE_DE_GRAVIDEZ_SURPRESA + CHANCE_DO_ASSUNTO_DO_FILHO && c.porId.has(conversa)) e.agenda.push({ evento: conversa, ano: e.ano, origem: namoro.causa, ator: 'amor' });
+}
+
+/** Antes da pílula, a criança vinha sem perguntar: a chance do ano é a da época (cloto.ts), até a família se dar por completa. */
+function maisUmDaEpoca(e: EstadoVida, c: Conteudo, amor: Entidade, namoro: Qualidade): boolean {
+  const eu = e.entidades['eu']!;
+  const mulher = amor.genero === 'f' ? e.ano - (amor.nascimento ?? e.ano) : e.idade;
+  if (e.idade < 18 || e.ano - (amor.nascimento ?? e.ano) < 18 || mulher > 43 || e.idade - namoro.idade < 1) return false;
+  if (eu.q['familia_completa'] || (eu.n['filhos'] ?? 0) >= MAX_FILHOS || !c.porId.has('mais_um_a_caminho')) return false;
+  if (e.agenda.some((a) => a.evento === 'mais_um_a_caminho' || a.evento === 'gravidez_surpresa' || a.evento === 'o_bebe_chegou')) return true;
+  if (e.idade - (e.vistos['mais_um_a_caminho#amor']?.at(-1) ?? -9) < 2 || aleatorio(e.rng) >= maisUmACaminho(e.ano)) return false;
+  e.agenda.push({ evento: 'mais_um_a_caminho', ano: e.ano, origem: namoro.causa, ator: 'amor' });
+  return true;
 }
 
 /**

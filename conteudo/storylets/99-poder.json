@@ -332,16 +332,12 @@
         "vereador",
         "deputado_estadual",
         "deputado_federal",
-        "senador",
-        "rei",
-        "ditador"
+        "senador"
       ]
     },
     "tensao": 3,
     "trechos": {
       "queda": [
-        { "se": { "cargo": "ditador" }, "texto": "a praça está tomada por gente que não tem mais medo" },
-        { "se": { "cargo": "rei" }, "texto": "o Parlamento marcou um plebiscito sobre a monarquia" },
         { "se": { "cargo": ["prefeito", "governador", "presidente"] }, "texto": "o pedido de impeachment foi aceito" },
         { "texto": "o seu mandato vai ser julgado no plenário" }
       ]
@@ -363,7 +359,7 @@
             "eu.cargo": { "definir": "" },
             "renda": { "definir": 0 },
             "marcas": ["derrubado"],
-            "removerMarcas": ["politico", "monarca", "ditador", "pais.monarquia", "pais.regime"],
+            "removerMarcas": ["politico"],
             "eu.influencia": -20,
             "felicidade": -10
           }
@@ -372,6 +368,73 @@
       {
         "texto": "Renunciar com dignidade",
         "resumo": "renunciou ao cargo",
+        "resultado": {
+          "texto": "Uma carta curta, lida em rede nacional. Você saiu antes de ser tirad{o|a}, e a história lembra disso.",
+          "efeitos": {
+            "eu.cargo": { "definir": "" },
+            "renda": { "definir": 0 },
+            "marcas": ["renunciou"],
+            "removerMarcas": ["politico"],
+            "eu.influencia": -10,
+            "felicidade": -2,
+            "eu.fama": 5
+          }
+        }
+      },
+      {
+        "texto": "Apelar ao povo",
+        "resumo": "apelou diretamente ao povo e salvou o cargo",
+        "condicoes": { "algumaMarca": ["realeza_do_povo", "casou_por_amor", "herdeiro_humano", "filantropo"] },
+        "bloqueio": "o povo precisa lembrar de algo bom seu",
+        "resultado": {
+          "texto": "Você foi às ruas sem seguranças. O povo lembrou de quem você era antes do cargo. Ficou.",
+          "efeitos": { "eu.popularidade": 20, "felicidade": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "queda_do_trono",
+    "apenasAgendado": true,
+    "condicoes": {
+      "cargo": [
+        "rei",
+        "ditador"
+      ]
+    },
+    "tensao": 3,
+    "trechos": {
+      "queda": [
+        { "se": { "cargo": "ditador" }, "texto": "a praça está tomada por gente que não tem mais medo" },
+        { "texto": "o Parlamento marcou um plebiscito sobre a monarquia" }
+      ]
+    },
+    "texto": "A sua aprovação despencou e {queda}. No palácio, os retratos continuam sorrindo e os ministros começaram a levar coisas para casa.",
+    "resumo": "viu o próprio trono balançar",
+    "escolhas": [
+      {
+        "texto": "Resistir até o fim",
+        "resumo": "resistiu até o fim para manter o poder",
+        "teste": { "atributo": "influencia", "dificuldade": 55 },
+        "sucesso": {
+          "texto": "Você cedeu dois ministérios, um feriado e metade do orgulho. Ficou no palácio, com menos salas e mais janelas.",
+          "efeitos": { "eu.popularidade": 15, "eu.influencia": -5 }
+        },
+        "fracasso": {
+          "texto": "Não deu. Você saiu do palácio pela porta da cozinha, de sapato trocado, enquanto a multidão cantava na porta da frente. O que você governava acabou com você.",
+          "efeitos": {
+            "eu.cargo": { "definir": "" },
+            "renda": { "definir": 0 },
+            "marcas": ["derrubado"],
+            "removerMarcas": ["politico", "monarca", "ditador", "pais.monarquia", "pais.regime"],
+            "eu.influencia": -20,
+            "felicidade": -10
+          }
+        }
+      },
+      {
+        "texto": "Renunciar com dignidade",
+        "resumo": "renunciou ao poder",
         "resultado": {
           "texto": "Uma carta curta, lida em rede nacional. Você saiu antes de ser tirad{o|a}, e a história lembra disso.",
           "efeitos": {
@@ -387,11 +450,11 @@
       },
       {
         "texto": "Apelar ao povo",
-        "resumo": "apelou diretamente ao povo e salvou o cargo",
+        "resumo": "apelou diretamente ao povo e salvou o trono",
         "condicoes": { "algumaMarca": ["realeza_do_povo", "casou_por_amor", "herdeiro_humano", "filantropo"] },
         "bloqueio": "o povo precisa lembrar de algo bom seu",
         "resultado": {
-          "texto": "Você foi às ruas sem seguranças. O povo lembrou de quem você era antes do cargo. Ficou.",
+          "texto": "Você foi às ruas sem seguranças. O povo lembrou de quem você era antes do palácio. Ficou.",
           "efeitos": { "eu.popularidade": 20, "felicidade": 4 }
         }
       }

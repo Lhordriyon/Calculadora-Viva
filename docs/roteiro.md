@@ -35,14 +35,15 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [ ] **A próxima fatia (I-296):** todo o panteão funcionando, uma frente por vez, cada uma com as 10.000 vidas e no ar na web e no APK:
   1. as entidades que faltam ou valem em parte (`docs/visao/panteao.md`): feitas em 28/12;
   2. um robô de tensão para cada lei (`docs/visao/convivio.md`), e os erros plantados na Petra: feito em 28/12 (`test/tensao.test.ts`);
-  3. as eras de antes: a indústria feita em 28/12 (`tempo.ts`, nascer em 1940, 1970 ou 1990); faltam as anteriores;
+  3. as eras de antes: a indústria feita em 28/12 (`tempo.ts`, nascer em 1940, 1970 ou 1990); o lampião (1900) e o Império (1872), também; faltam as anteriores ao Império;
   4. o retorno da Psyche: feito em 28/12 (`retorno.ts`), com o país da vida nova repetindo o da anterior;
   5. o Daimon jogando os herdeiros que ninguém controla (I-289), com pesos fixos: feito em 28/12 (`daimon.ts`).
 - [x] Quem paga as ações (I-273) e o conselho que presta contas (I-275), em 28/12
 - [x] Histórias próprias de países de verdade (I-248), a parada dos robôs (I-247) e a encomenda como contrato (I-241), em 28/12
 - [x] A medida da bolsa pela ordem (I-254) e a emenda do bairro como história (I-249), em 28/12
 - [x] A época do lampião: nascer em 1900, com o Brasil dos censos, em 28/12
-- [ ] Depois: épocas antes de 1900
+- [x] O berço da época e o Império: nascer em 1872 (28/12, I-298 a I-300)
+- [ ] Depois: épocas antes de 1872
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

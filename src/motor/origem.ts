@@ -9,7 +9,8 @@ import { IRMAOS, TIPOS_FAMILIA, type TipoFamilia } from './constantes.ts';
 import type { Classe, TipoFamilia as DefFamilia, Traco } from './esquema.ts';
 import { noGenero } from './carreira.ts';
 import { nomeLivre, novaEntidade } from './pessoas.ts';
-import { CHANCE_LINHAGEM, MESMO_GENERO, TODOS_OS_GENEROS } from './regras.ts';
+import { irmaosAMais, riscoDoBerco } from './cloto.ts';
+import { CHANCE_LINHAGEM, MESMO_GENERO, SABER, TODOS_OS_GENEROS } from './regras.ts';
 import { aleatorio, criarRng, inteiro, misturar, normal, sortear, sortearIndice, type Rng } from './rng.ts';
 import type { Entidade, EstadoVida, Genero } from './tipos.ts';
 
@@ -267,8 +268,8 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   const escolheuIrmaos = op.irmaos !== undefined && Number.isInteger(op.irmaos);
   const irmaos = escolheuIrmaos
     ? limitar(op.irmaos!, 0, IRMAOS.length)
-    : Math.max(0, Math.min(6, Math.round(normal(rng, [2.6, 2, 1.5, 1.1, 1, 1.2, 1.4, 1.3][iClasse] ?? 1.5, 1.1))));
-  eu.n['irmaos'] = gerarIrmaos(e, c, Math.min(irmaos, IRMAOS.length), idadeMae, tipo, classe, escolheuIrmaos);
+    : Math.max(0, Math.min(6 + Math.round(irmaosAMais(e.ano, iClasse)), Math.round(normal(rng, [2.6, 2, 1.5, 1.1, 1, 1.2, 1.4, 1.3][iClasse] ?? 1.5, 1.1) + irmaosAMais(e.ano, iClasse))));
+  eu.n['irmaos'] = gerarIrmaos(e, c, irmaos, idadeMae, tipo, classe, escolheuIrmaos);
   eu.n['riqueza_origem'] = riqueza;
   // Talento escolhido: o nível dá a média, e sobra um pouco de sorte; sem escolha, o atributo é sorteado como sempre.
   const talentos = talentosValidos(op.talentos);
@@ -311,15 +312,21 @@ const CHANCE_GEMEO = 0.03;
 function gerarIrmaos(e: EstadoVida, c: Conteudo, quantos: number, idadeMae: number, tipo: DefFamilia, classe: Classe, escolhido: boolean): number {
   const rng = criarRng(misturar(e.semente, 5309));
   const gemeo = quantos > 0 && aleatorio(rng) < CHANCE_GEMEO;
-  const resto = quantos - (gemeo ? 1 : 0);
+  const noAno = e.ano < SABER.comeco && !escolhido;
+  const resto = (noAno ? quantos : Math.min(quantos, IRMAOS.length)) - (gemeo ? 1 : 0);
+  // Na casa cheia de antes, as crianças vinham mais juntas, e nem todas chegavam até aqui (cloto.ts).
+  const intervalo = noAno && resto > 4 ? 2 : 4;
+  const risco = noAno ? riscoDoBerco(e.ano, e.entidades['eu']!.n['classe_origem'] ?? 2) : 0;
+  let perdidos = 0;
   // As idades dos mais velhos quando quem joga nasce (a mãe tinha pelo menos 15 em cada parto).
   const idades: number[] = [];
   let anos = 0;
   const maisUmVelho = (): boolean => {
-    const a = anos + inteiro(rng, 1, 4);
+    const a = anos + inteiro(rng, 1, intervalo);
     if (idadeMae - a < 15) return false;
     anos = a;
-    idades.push(a);
+    if (risco > 0 && aleatorio(rng) < risco) perdidos++;
+    else idades.push(a);
     return true;
   };
   const velhos = inteiro(rng, 0, resto);
@@ -328,8 +335,11 @@ function gerarIrmaos(e: EstadoVida, c: Conteudo, quantos: number, idadeMae: numb
   const limite = escolhido ? 46 : 43;
   const novos: number[] = [];
   let depois = 0;
-  for (let j = idades.length; j < resto; j++) {
-    const d = depois + inteiro(rng, 1, 4);
+  // A casa guarda cinco irmãos: os mais velhos entram primeiro.
+  const cabem = IRMAOS.length - (gemeo ? 1 : 0);
+  if (idades.length > cabem) idades.length = cabem;
+  for (let j = idades.length + perdidos; j < resto && idades.length + novos.length < cabem; j++) {
+    const d = depois + inteiro(rng, 1, intervalo);
     if (idadeMae + d > limite) break;
     depois = d;
     novos.push(d);
@@ -337,6 +347,7 @@ function gerarIrmaos(e: EstadoVida, c: Conteudo, quantos: number, idadeMae: numb
   // Quem escolheu quantos irmãos tem todos: o que não coube depois vem antes, se a mãe tinha idade para isso.
   if (escolhido) while (idades.length + novos.length < resto && maisUmVelho());
   if (gemeo) idades.push(0);
+  if (perdidos > 0) e.entidades['mae']!.q['perdeu_crianca'] = { v: perdidos, ano: e.ano, idade: 0, causa: null };
   // Do mais velho ao mais novo.
   idades.sort((a, b) => b - a);
   idades.forEach((idade, i) => {

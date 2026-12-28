@@ -253,7 +253,7 @@ const lista: Dinastia[] = [
     semente: SEMENTE + 13 + i * 7919,
     estrategia: ESTRATEGIAS[i % ESTRATEGIAS.length]!,
     origem: ORIGENS[i % ORIGENS.length],
-    ano: [1900, 1940, 1970, 1990][i % 4]!,
+    ano: [1872, 1900, 1940, 1970, 1990][i % 5]!,
   })),
 ];
 for (const { semente, estrategia, origem, ano = 2026 } of lista) {

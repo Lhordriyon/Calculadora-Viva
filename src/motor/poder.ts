@@ -19,7 +19,7 @@ import type { Conteudo } from './conteudo.ts';
 import { liquidoDe, tirarDeQuemJoga } from './empresa.ts';
 import type { DefCargo } from './esquema.ts';
 import type { Momento } from './pais.ts';
-import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, somar } from './livro.ts';
+import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { influenciaDoPatrimonio, KRATOS, POPULARIDADE_CRITICA, RITMO_INFLUENCIA, RITMO_POPULARIDADE, SUBSIDIARIAS_DO_CONGLOMERADO } from './regras.ts';
 import { custoDaCoroa } from './coroa.ts';
 import { aleatorio, normal } from './rng.ts';
@@ -49,7 +49,31 @@ export function ondeDoCargo(e: EstadoVida, def: DefCargo): string {
 /** O ano da próxima eleição para o cargo (eleição municipal nos anos múltiplos de 4; geral, dois anos depois). */
 export function proximaEleicao(ano: number, def: DefCargo): number {
   const resto = def.esfera === 'municipal' ? 0 : 2;
-  return ano + ((resto - (ano % 4) + 4) % 4);
+  const desde = def.esfera === 'municipal' ? ano : Math.max(ano, 1890);
+  return desde + ((resto - (desde % 4) + 4) % 4);
+}
+
+/** O ano em que o Código Eleitoral deu o voto às mulheres. */
+export const VOTO_DA_MULHER = 1932;
+
+/**
+ * O voto das mulheres, antes e depois de 1932: a mulher adulta não vota nem se candidata (`eu.sem_voto`), e no ano do
+ * Código Eleitoral a marca sai com uma linha própria. De 1932 em diante, nada muda.
+ */
+export function oVotoDela(e: EstadoVida, reg: Mudanca[]): void {
+  const eu = e.entidades['eu']!;
+  if (eu.genero !== 'f') return;
+  if (e.ano < VOTO_DA_MULHER) {
+    if (e.idade >= 18) ganhar(e, reg, 'eu', 'sem_voto', null);
+    return;
+  }
+  const antes = eu.q['sem_voto'];
+  if (!antes) return;
+  const mud: Mudanca[] = [];
+  perder(e, mud, 'eu', 'sem_voto');
+  const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'pais:voto', texto: 'O Código Eleitoral saiu em fevereiro, e a mulher vota. Você leu a linha duas vezes, em voz alta, para a casa inteira ouvir.' });
+  entrada.resumo = 'ganhou o direito de votar';
+  lancar(e, entrada, mud);
 }
 
 /** Chance de ganhar: influência contra a dificuldade do cargo, a imagem pública (na reeleição, a aprovação do mandato) e a aparência. */
@@ -70,6 +94,7 @@ export function motivoParaNaoOperarPoder(e: EstadoVida, c: Conteudo, op: Operaca
   if (atual?.esfera === 'vitalicio') return 'quem tem coroa não disputa eleição';
   // Sob o Regime, não há eleição geral; a municipal continua, de fachada (D-03).
   if (e.entidades['pais']?.q['regime'] && def.esfera === 'geral') return 'sob o Regime, não há eleição';
+  if (eu.q['sem_voto']) return `a lei de ${e.ano} não deixa mulher votar nem se candidatar`;
   if (e.idade < def.idade) return `só a partir dos ${def.idade} anos`;
   const ano = proximaEleicao(e.ano, def);
   if (ano !== e.ano) return `a próxima eleição é em ${ano}`;
@@ -217,7 +242,7 @@ export function regraDoPoder(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mud
   // A coroa da ilha cobra do povo de lá: a parte dos impostos e a taxa puxam a popularidade de quem é soberano (coroa.ts).
   if (!def.governa) somar(e, reg, 'eu', 'popularidade', (50 + (BONUS_DA_FASE[fase.id] ?? 0) - custoDaCoroa(e, 'ilha') - desgasteDoPoder(e, c) - pop) * RITMO_POPULARIDADE + normal(e.rng, 0, 3), 'poder');
   // Abaixo do ponto crítico, o cargo balança: na ilha, a greve geral; nos outros, a queda do cargo.
-  const queda = def.id === 'soberano' ? 'greve_na_ilha' : 'queda_do_cargo';
+  const queda = def.id === 'soberano' ? 'greve_na_ilha' : def.esfera === 'vitalicio' ? 'queda_do_trono' : 'queda_do_cargo';
   if ((eu.n['popularidade'] ?? 50) < POPULARIDADE_CRITICA && c.porId.has(queda) && !e.agenda.some((a) => a.evento === queda)) {
     e.agenda.push({ evento: queda, ano: e.ano, origem: eu.q['politico']?.causa ?? eu.q['monarca']?.causa ?? eu.q['ditador']?.causa ?? eu.q['micronacao']?.causa ?? null });
   }

@@ -54,11 +54,11 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Mímesis | A imitação de quem está perto | ✅ `mimesis.ts` |
 | Thymos | Cada pessoa tem um desejo próprio e age por ele | ✅ |
 | Dike | O crime deixa rastro | ✅ |
-| Cloto | O nascimento, com causa | ✅ |
+| Cloto | O nascimento, com causa | ✅ `cloto.ts`: a época e a classe decidem o tamanho da família e o risco do berço |
 | Láquesis | O talento com soma fixa | ✅ |
 | Átropos | O epitáfio, inclusive o silêncio | ✅ |
 | Ergane | As vagas e a fila | ✅ |
-| Pênia | A pobreza que pesa no corpo | ✅ |
+| Pênia | A pobreza que pesa no corpo | ✅ e no berço (`cloto.ts`) |
 | Prometeu | A invenção com pré-requisitos | ✅ |
 | Kratos | O poder que se gasta | ✅ |
 | Ethnos | Os povos que nascem devagar | ✅ `ethnos.ts` |

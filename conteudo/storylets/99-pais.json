@@ -5,7 +5,7 @@
     "idade": [18, 21],
     "marco": true,
     "condicoes": {
-      "pais.eleicao": true,
+      "semMarcas": ["sem_voto"], "pais.eleicao": true,
       "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao", "corrente_verde", "bloco_do_trabalho", "coalizao_dos_costumes"]
     },
     "trechos": {
@@ -87,7 +87,7 @@
     "id": "eleicao_geral",
     "idade": [20, 90],
     "condicoes": {
-      "pais.eleicao": true,
+      "semMarcas": ["sem_voto"], "pais.eleicao": true,
       "pais.governo": ["frente_popular", "bloco_liberal", "alianca_da_ordem", "centrao", "corrente_verde", "bloco_do_trabalho", "coalizao_dos_costumes"]
     },
     "repetivel": true,
@@ -180,7 +180,7 @@
       90
     ],
     "condicoes": {
-      "pais.eleicao": true,
+      "semMarcas": ["sem_voto"], "pais.eleicao": true,
       "pais.governo": [
         "frente_popular",
         "bloco_liberal",

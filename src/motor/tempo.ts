@@ -75,7 +75,7 @@ export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unk
 }
 
 /** As listas de onde o motor tira um ao acaso (ou o primeiro que cabe): o que ainda não existe sai, se sobrar alguém. */
-const LISTAS = new Set(['textos', 'choque', 'realizada', 'magoa', 'longe', 'perto', 'de_longe', 'm', 'f', 'ocupacoes', 'cidades', 'carreiras', 'mortesPersonagem', 'empresas', 'nascimento', 'epitafios', 'bens', 'obras', 'negocios']);
+const LISTAS = new Set(['textos', 'choque', 'realizada', 'magoa', 'longe', 'perto', 'de_longe', 'm', 'f', 'ocupacoes', 'cidades', 'carreiras', 'mortesPersonagem', 'empresas', 'nascimento', 'epitafios', 'bens', 'obras', 'negocios', 'planos']);
 const PASSADOS = new WeakMap<Conteudo, Map<number, Conteudo>>();
 /** De que conteúdo cada mundo antigo saiu: quem recebe um já no tempo pode pedir outro ano. */
 const DE_HOJE = new WeakMap<Conteudo, Conteudo>();

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "o_dia_de_votar_dos_outros",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      70
+    ],
+    "epoca": [
+      1890,
+      1931
+    ],
+    "peso": 60,
+    "condicoes": {
+      "marcas": [
+        "sem_voto"
+      ],
+      "pais.eleicao": true
+    },
+    "texto": "Dia de eleição. Os homens da rua passaram de chapéu escovado, com a cédula já pronta no bolso. Você sabe o nome dos candidatos, o que cada um prometeu e o que cada um deve ao armazém. A lei diz que o voto não é para você.",
+    "resumo": "viu a eleição passar sem poder votar",
+    "escolhas": [
+      {
+        "texto": "Pedir o alistamento ao juiz, por escrito",
+        "resumo": "pediu ao juiz o direito de votar",
+        "resultado": {
+          "texto": "O juiz leu até o fim. Procurou na lei a palavra que proibia e não achou; escreveu “indeferido” assim mesmo. Você pediu uma cópia, com carimbo.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.influencia": 3,
+            "marcas": [
+              "pediu_o_titulo"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Escrever uma carta para o jornal",
+        "resumo": "escreveu ao jornal sobre o voto das mulheres",
+        "resultado": {
+          "texto": "Saiu na página quatro, embaixo do anúncio de espartilho, assinada só com as iniciais. Na feira, três senhoras que você mal conhecia seguraram a sua mão um segundo a mais.",
+          "efeitos": {
+            "inteligencia": 2,
+            "eu.influencia": 2,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Juntar as vizinhas para conferir as promessas",
+        "resumo": "juntou as vizinhas para cobrar os candidatos",
+        "resultado": {
+          "texto": "Um caderno, onze mulheres e tudo o que cada um prometeu desde a última vez. Quando o vencedor veio agradecer à rua, encontrou o caderno aberto no portão.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Passar a manhã com a janela fechada",
+        "resumo": "fechou a janela no dia da eleição",
+        "resultado": {
+          "texto": "A banda passou, os foguetes também. Você adiantou a costura da semana e errou a mesma casa três vezes.",
+          "efeitos": {
+            "felicidade": -2,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_titulo_de_1932",
+    "onde": "qualquer",
+    "idade": [
+      21,
+      95
+    ],
+    "epoca": [
+      1932,
+      1935
+    ],
+    "peso": 90,
+    "condicoes": {
+      "genero": "f"
+    },
+    "trechos": {
+      "juiz": [
+        {
+          "se": {
+            "marcas": [
+              "pediu_o_titulo"
+            ]
+          },
+          "texto": "Na gaveta, dobrada em quatro, está a cópia do pedido antigo, com o “indeferido” e o carimbo. "
+        },
+        {
+          "texto": ""
+        }
+      ]
+    },
+    "texto": "O cartório abriu uma fila para as mulheres. Ela dá a volta na praça, com sombrinha, criança no colo e almoço no embornal. {juiz}O funcionário pergunta a profissão de cada uma e escreve “do lar” antes da resposta.",
+    "resumo": "foi à fila do primeiro título das mulheres",
+    "escolhas": [
+      {
+        "texto": "Levar a cópia do pedido antigo",
+        "resumo": "mostrou ao cartório o pedido que tinham negado",
+        "condicoes": {
+          "marcas": [
+            "pediu_o_titulo"
+          ]
+        },
+        "bloqueio": "você nunca fez o pedido por escrito",
+        "resultado": {
+          "texto": "O funcionário leu o carimbo, leu a data e chamou o chefe. O chefe tirou o chapéu. Você saiu com o título numa mão e o “indeferido” na outra, e emoldurou os dois juntos.",
+          "efeitos": {
+            "felicidade": 8,
+            "eu.influencia": 3
+          }
+        }
+      },
+      {
+        "texto": "Tirar o título e corrigir a profissão",
+        "resumo": "tirou o título de eleitora",
+        "resultado": {
+          "texto": "“Do lar, não.” Ele molhou a pena de novo e escreveu o que você ditou, devagar, letra por letra. A fila atrás de você começou a ditar também.",
+          "efeitos": {
+            "felicidade": 5,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Ajudar quem não sabe assinar",
+        "resumo": "ensinou mulheres da fila a assinar o nome",
+        "resultado": {
+          "texto": "A lei pede que a eleitora saiba ler e escrever. Você sentou no degrau com um lápis. Até as cinco da tarde, nove nomes saíram tortos e inteiros.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": 2,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Voltar para casa e pensar mais um ano",
+        "resumo": "deixou o título para depois",
+        "resultado": {
+          "texto": "Disseram que política não era assunto seu, e a frase coube em você por mais um tempo. Uma vizinha guardou o seu lugar na fila até escurecer.",
+          "efeitos": {
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_voto_que_ela_nao_contou",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      90
+    ],
+    "epoca": [
+      1932,
+      1936
+    ],
+    "peso": 70,
+    "condicoes": {
+      "genero": "m",
+      "mae.vivo": true
+    },
+    "texto": "Sua mãe votou pela primeira vez na vida. Foi de vestido escuro e brinco, como em dia de batizado, e voltou com uma cara que você nunca tinha visto nela. No almoço, seu tio perguntou em quem. Ela serviu o arroz.",
+    "resumo": "viu a mãe votar pela primeira vez",
+    "escolhas": [
+      {
+        "texto": "Perguntar como foi, e não em quem",
+        "resumo": "ouviu a mãe contar como é votar",
+        "resultado": {
+          "texto": "“É uma cortina e um silêncio.” Ela pensou um pouco. “Fazia anos que ninguém me deixava sozinha para decidir.”",
+          "efeitos": {
+            "mae.vinculo": 6,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Defender o segredo dela na mesa",
+        "resumo": "defendeu o segredo do voto da mãe",
+        "resultado": {
+          "texto": "Você disse que o voto é secreto, está na lei. O tio reclamou que lei demais estraga a família. Ela pôs o maior pedaço de carne no seu prato.",
+          "efeitos": {
+            "mae.vinculo": 4,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Insistir para saber o nome",
+        "resumo": "insistiu para a mãe contar o voto",
+        "resultado": {
+          "texto": "Ela respondeu um nome que nem candidato era. Você só descobriu na semana seguinte, e metade da rua já sabia da piada.",
+          "efeitos": {
+            "mae.vinculo": -2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  }
+]

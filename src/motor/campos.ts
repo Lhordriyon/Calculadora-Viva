@@ -296,7 +296,7 @@ export function indicadoresDoPais(pais: Entidade): { pibPerCapita: number; gini:
 }
 
 /** O valor de uma série de verdade num ano, com o ritmo constante entre dois pontos (e o do trecho da ponta, fora deles). */
-function naSerie(serie: readonly (readonly [number, number])[], ano: number): number {
+export function naSerie(serie: readonly (readonly [number, number])[], ano: number): number {
   let i = serie.findIndex(([a]) => a >= ano);
   i = i < 0 ? serie.length - 1 : Math.max(1, i);
   const [a0, v0] = serie[i - 1]!;

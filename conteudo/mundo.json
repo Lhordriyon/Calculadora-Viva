@@ -788,6 +788,13 @@
       ],
       "resumo": "{ator.quem} morreu"
     },
+    "nao_vingou": {
+      "textos": [
+        "{ator.quem} teve febre na terça, e na sexta a casa ficou quieta. [O doutor veio no sábado.|A benzedeira disse que já não havia o que fazer.|A vizinha levou as panelas para lavar, porque alguém precisava fazer alguma coisa.]",
+        "{ator.quem} não passou do inverno. [Alguém guardou o sapatinho e nunca disse onde.|Na família, quase toda casa tinha uma história igual, e isso não ajudou.|O caixão era branco e cabia num braço.]"
+      ],
+      "resumo": "{ator.quem} morreu ainda criança"
+    },
     "faliu": {
       "textos": [
         "O negócio de {ator.quem} quebrou na crise: [o banco cortou o crédito e os fornecedores cobraram tudo de uma vez|o movimento caiu pela metade e o aluguel, não|um concorrente grande abriu do lado e baixou os preços até o fim]. Foi junto boa parte do que a família tinha guardado.",
@@ -2011,6 +2018,7 @@
     }
   ],
   "governos": [
+    { "id": "imperio", "nome": "o império", "promessa": "que tudo continue como está, com mais trilhos", "politicas": { "moeda": 1, "impostos": 0, "social": 0, "saude": 0, "educacao": 0, "seguranca": 1, "comercio": 2, "pesquisa": 0, "defesa": 1, "infraestrutura": 1, "ambiente": 0, "trabalho": 0, "cultura": 1 }, "eleito": false, "ate": 1889 },
     {
       "id": "frente_popular",
       "nome": "a frente popular",
@@ -3380,6 +3388,23 @@
     {"id": "tecnico_de_orbita", "nome": "técnico de órbita|técnica de órbita", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 52}, "saude": {"min": 50}, "pais.epoca": {"min": 5}}, "exige": "inteligência 52, saúde 50 e a época do céu habitado", "chance": 0.75, "talento": "inteligencia", "salario": [120000, 560000], "cargos": ["aprendiz de órbita", "técnico de órbita|técnica de órbita", "chefe de estação"], "promocao": 0.12}
   ],
   "inventos": [
+    { "desde": 2014, "exato": true, "nomes": ["Uber"] },
+    { "desde": 2008, "exato": true, "nomes": ["LinkedIn"] },
+    { "desde": 2008, "nomes": ["memes?", "kkkk+", "rolê", "coaches"] },
+    { "desde": 2016, "nomes": ["slime", "videoaulas?", "cafeteria de bairro com senha"] },
+    { "desde": 2000, "nomes": ["stand-up", "chef", "sous-chef", "gastronômic[oa]", "portf[óo]lio", "airfryer"] },
+    { "desde": 1995, "nomes": ["premium", "holding do agro", "hemocentro", "catálogo no celular"] },
+    { "desde": 1985, "nomes": ["post-its?", "pula-pula", "jeans", "skate", "minhocão", "logotipos?", "marketing", "cursinho particular", "ecstasy", "pagode"] },
+    { "desde": 1979, "exato": true, "nomes": ["Selic"] },
+    { "desde": 1975, "exato": true, "nomes": ["Tech", "Labs", "Log"] },
+    { "desde": 1972, "nomes": ["chips?", "miojo", "raio-x do aeroporto", "jatinhos?", "eletrônicos", "congelador(?:es)?", "bebê-conforto", "móbile", "helicópteros?", "tatuador\\p{L}*", "tatuagens?", "sirene de viatura"] },
+    { "desde": 1960, "nomes": ["kitnets?", "viadutos?", "viaturas?", "margarina", "iogurtes?", "seguro-desemprego", "contracheques?", "handebol", "futsal", "betoneiras?", "isopor", "jingles?", "discoteca"] },
+    { "desde": 1950, "nomes": ["paraquedas", "aviões", "avião", "judô", "campeonato de natação", "videogames?", "rodízio", "dieta", "cadastro de devedores"] },
+    { "desde": 1939, "nomes": ["gibis?", "lancheiras?", "mochilas?", "merenda", "merendeir[oa]s?", "férias coletivas", "trapézio de lona", "raio-x"] },
+    { "desde": 1928, "nomes": ["ginástica olímpica", "maiô", "corrida de carro", "sinaleir[oa]", "engarrafamentos?", "sorveteria", "gorjeta do frentista"] },
+    { "desde": 1915, "nomes": ["estádios?", "gravação", "estúdios?", "campeonatos?", "basquete", "vôlei", "tênis", "geladinho"] },
+    { "desde": 1905, "nomes": ["eletricistas?", "holofotes?", "chuveiros?", "interruptor(?:es)?", "discos?", "sindicatos?", "natação"] },
+    { "desde": 1898, "nomes": ["bicicletas?", "fotografia de jornal", "ping-pong"] },
     { "desde": 1950, "nomes": ["flanelinha", "Maringá", "Rondonópolis"] },
     { "desde": 1925, "nomes": ["caminhoneir[oa]", "mecânic[oa]"] },
     { "desde": 1917, "nomes": ["Porto Velho", "Chapecó"], "exato": true },
@@ -3443,6 +3468,52 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1985, "de": "de marketing", "por": "de anúncio" },
+    { "ate": 1930, "de": "serviço de postos de saúde", "por": "serviço de casas de saúde" },
+    { "ate": 1930, "de": "A fila do posto", "por": "A fila da enfermaria" },
+    { "ate": 1918, "de": "laboratório com ventilador", "por": "laboratório com janela" },
+    { "ate": 1918, "de": "telefonar para lá", "por": "mandar bilhete para lá" },
+    { "ate": 1918, "de": "telefonar", "por": "mandar bilhete" },
+    { "ate": 1928, "de": "O tênis de corrida", "por": "O sapato de corrida" },
+    { "ate": 1995, "de": "o preço premium", "por": "o preço de luxo" },
+    { "ate": 1995, "de": "premium", "por": "de luxo" },
+    { "ate": 1950, "de": "no cadastro de devedores", "por": "no livro dos devedores" },
+    { "ate": 1950, "de": "para o cadastro de devedores", "por": "para o livro dos devedores" },
+    { "ate": 1950, "de": "do cadastro de devedores", "por": "do livro dos devedores" },
+    { "ate": 1972, "de": "jantou miojo", "por": "jantou pão com ovo" },
+    { "ate": 1985, "de": "em marketing", "por": "em anúncio" },
+    { "ate": 1950, "de": "mais aviões", "por": "mais máquinas" },
+    { "ate": 1950, "de": "aviões, aço", "por": "máquinas, aço" },
+    { "ate": 1925, "de": "dois caminhões. Um deles", "por": "duas carroças. Uma delas" },
+    { "ate": 1918, "de": "O telefone tocou bem menos", "por": "A campainha tocou bem menos" },
+    { "ate": 1918, "de": "de cinema. Passou a gostar mais dos filmes do que dos roteiros da vida", "por": "de romance. Passou a gostar mais dos livros do que dos capítulos da vida" },
+    { "ate": 1918, "de": "ligou para os seus", "por": "escreveu para os seus" },
+    { "ate": 1915, "de": "um estúdio", "por": "uma oficina" },
+    { "ate": 1939, "de": "Escola com professor e merenda", "por": "Escola com professor e lousa" },
+    { "ate": 1960, "de": "Viatura em toda esquina", "por": "Guarda em toda esquina" },
+    { "ate": 1925, "de": "petróleo valendo", "por": "café valendo" },
+    { "ate": 1918, "de": "Você ligou para", "por": "Você escreveu para" },
+    { "ate": 1918, "de": "te ligou com", "por": "te procurou com" },
+    { "ate": 1920, "de": "o trânsito", "por": "a distância" },
+    { "ate": 1920, "de": "do trânsito", "por": "da poeira" },
+    { "ate": 1950, "de": "shows", "por": "espetáculos" },
+    { "ate": 1950, "de": "show", "por": "espetáculo" },
+    { "ate": 1915, "de": "num estádio", "por": "num teatro" },
+    { "ate": 1928, "de": "O tênis durou", "por": "O sapato durou" },
+    { "ate": 1905, "de": "Consertou o chuveiro", "por": "Consertou a cerca" },
+    { "ate": 1905, "de": "no chuveiro", "por": "no banho" },
+    { "ate": 1939, "de": "na sua lancheira", "por": "na sua trouxinha do almoço" },
+    { "ate": 1939, "de": "mochila", "por": "trouxa" },
+    { "ate": 1939, "de": "uma pilha de gibis", "por": "uma pilha de almanaques" },
+    { "ate": 1939, "de": "gibi", "por": "almanaque" },
+    { "ate": 1970, "de": "a fatura do cartão", "por": "a conta do armazém" },
+    { "ate": 1979, "de": "Com a Selic em", "por": "Com o juro em" },
+    { "ate": 1975, "de": "setor de tecnologia", "por": "setor de máquinas" },
+    { "ate": 1892, "de": "o concurso da prefeitura", "por": "o concurso da câmara" },
+    { "ate": 1892, "de": "a prefeitura", "por": "a câmara" },
+    { "ate": 1892, "de": "da prefeitura", "por": "da câmara" },
+    { "ate": 1892, "de": "na prefeitura", "por": "na câmara" },
+    { "ate": 1892, "de": "o prefeito", "por": "o presidente da câmara" },
     { "ate": 1940, "de": "levou postos de saúde", "por": "levou enfermarias" },
     { "ate": 1940, "de": "Posto com médico", "por": "Enfermaria com médico" },
     { "ate": 1997, "de": "num Tesouro IPCA\\+", "por": "num título do Tesouro para" },
@@ -3562,6 +3633,13 @@
     { "ate": 1994, "de": "USMCA", "por": "Pacto Norte-Americano" }
   ],
   "erasDeAntes": [
+    {
+      "id": "imperio",
+      "nome": "a época do Império",
+      "ate": 1899,
+      "chegada": "O sino da igreja diz a hora, o nome de quem nasceu e o nome de quem morreu.",
+      "muda": "Oito em cada dez pessoas não leem, a rua acaba no mato, e a notícia anda no passo do burro."
+    },
     {
       "id": "lampiao",
       "nome": "a época do lampião",

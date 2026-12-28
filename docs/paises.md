@@ -295,5 +295,6 @@ Quem nasce no passado vive num país do tamanho do de verdade (`src/motor/regras
 
 - **Gente:** a população de cada censo do IBGE, de 1872 a 2022. Entre dois censos, o ritmo é constante.
 - **Renda por pessoa:** Banco Mundial, PIB por pessoa em dólares constantes (`NY.GDP.PCAP.KD`), de 1960 em diante. Antes, a série de Maddison em dólares de 1990 (1900: 678; 1930: 1.048; 1950: 1.672), emendada em 1980. O valor de 1870 é estimativa e só serve para o ritmo de antes de 1900.
+- **Filhos por mulher e mortes até os cinco anos:** Banco Mundial (`SP.DYN.TFRT.IN` e `SH.DYN.MORT`), de 1960 em diante (`FILHOS_POR_MULHER` e `MORTES_ATE_OS_CINCO`). Antes, leitura do jogo.
 - **Saúde, escola e pobreza:** leitura do jogo, na escala das folhas (`pais.ts › atrasoDaEpoca`), e não um dado do ano.
 - **O dinheiro da vida** aparece em reais de hoje, com cada classe do tamanho de hoje. Por isso o lugar da família no país usa a régua da época.
