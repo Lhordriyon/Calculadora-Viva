@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { explorar } from '../scripts/neural/explorador.ts';
@@ -158,6 +159,16 @@ describe('as redes', () => {
     const errada = { ...v, anos: v.anos.slice(0, 32).map((f, i) => (i >= 30 ? pib.mudar(f) : f)) };
     const j = 14;
     expect(m.estranheza(transicoesDe([errada]).at(-1)!).notas[j]).toBeGreaterThan(m.estranheza(transicoesDe([{ ...v, anos: v.anos.slice(0, 32) }]).at(-1)!).notas[j]!);
+  });
+
+  it('o explorador conhece toda ordem que existe no motor', () => {
+    const pasta = new URL('../src/motor/', import.meta.url);
+    const fontes = readdirSync(pasta).filter((f) => f.endsWith('.ts')).map((f) => readFileSync(new URL(f, pasta), 'utf8'));
+    const deTipo = fontes.flatMap((t) => [...t.matchAll(/^ {2}\| \{ tipo: '(\w+)'(?:; acao: '(\w+)')?/gm)].map((m) => (m[2] ? `${m[1]}:${m[2]}` : m[1]!)));
+    const acoes = (arquivo: string, familia: string): string[] => [...readFileSync(new URL(arquivo, pasta), 'utf8').matchAll(/^ {2}\| \{ acao: '(\w+)'/gm)].map((m) => `${familia}:${m[1]}`);
+    const todas = [...deTipo, ...acoes('frente-operar.ts', 'frente'), ...acoes('horizontes.ts', 'horizonte')];
+    expect(todas.length).toBeGreaterThan(60);
+    expect(todas.filter((x) => !TIPOS_DE_OPERACAO.includes(x))).toEqual([]);
   });
 
   it('o explorador só sorteia o que o jogo aceita', () => {

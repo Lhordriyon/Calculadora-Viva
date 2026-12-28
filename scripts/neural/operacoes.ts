@@ -4,6 +4,7 @@
  * jogo (`motivoParaNaoOperar`).
  */
 import { ACOES_DIPLOMATICAS } from '../../src/motor/diplomacia.ts';
+import { FEITOS } from '../../src/motor/alem.ts';
 import { empresasDe, todasAsEmpresas } from '../../src/motor/campos.ts';
 import { motivoParaNaoOperar, type Operacao } from '../../src/motor/carteira.ts';
 import { AREAS_DA_CIENCIA, AREAS_DA_OBRA, ATIVOS, FORMAS_DA_COROA, PADROES, PARCEIROS, PERFIS, POLITICAS, RETIRADAS } from '../../src/motor/constantes.ts';
@@ -11,6 +12,8 @@ import type { Conteudo } from '../../src/motor/conteudo.ts';
 import { METAS } from '../../src/motor/controle.ts';
 import { editaisDoAno, MINISTERIOS, PERFIS_DE_MINISTRO, PRECOS_DO_LANCE } from '../../src/motor/estado.ts';
 import { CADEIRAS, FAMILIAS, RAMO_IDS, ROTINAS } from '../../src/motor/fronteiras.ts';
+import { OBRAS_DE_GERACAO } from '../../src/motor/geracao.ts';
+import { ORDENS_DA_GESTORA } from '../../src/motor/gestora.ts';
 import { AUTONOMIAS, MANDATOS } from '../../src/motor/governanca.ts';
 import { DESTINOS } from '../../src/motor/herdeiro.ts';
 import { candidatas } from '../../src/motor/laboratorio.ts';
@@ -176,6 +179,16 @@ const FRENTES: Record<string, Sorteio> = {
   reformar: (e, _c, r) => ({ bem: sortear(r, doTipo(e, 'bem')) }),
   abrir: (e, _c, r) => ({ bem: sortear(r, doTipo(e, 'bem')) }),
   emprestar: (e, _c, r) => ({ valor: parteDaConta(e, r), prazo: sortear(r, PRAZOS_DO_TITULO), area: sortear(r, AREAS_DA_OBRA) }),
+  juntar: () => ({}),
+  laboratorio: () => ({}),
+  feito: (_e, _c, r) => ({ id: sortear(r, FEITOS).id }),
+  geracao: (_e, _c, r) => ({ id: sortear(r, OBRAS_DE_GERACAO).id, sim: aleatorio(r) < 0.8 }),
+};
+
+/** A gestora do patrimônio (I-310): abrir uma, ou dar a ordem a uma empresa de finanças do grupo. */
+const GESTORA: Record<string, Sorteio> = {
+  abrir: (e, _c, r) => ({ valor: parteDaConta(e, r) }),
+  ordem: (e, _c, r) => (empresasDe(e).length > 0 ? { empresa: emp(e, r), ordem: sortear(r, chaves(ORDENS_DA_GESTORA)) } : null),
 };
 
 const HORIZONTES: Record<string, Sorteio> = {
@@ -191,6 +204,9 @@ const HORIZONTES: Record<string, Sorteio> = {
   especializar: (e, _c, r) => ({ ramo: sortear(r, RAMO_IDS), empresa: emp(e, r) }),
   plano: (_e, _c, r) => ({ ramo: sortear(r, RAMO_IDS), nivel: Math.floor(aleatorio(r) * 4) }),
   passeio: (_e, _c, r) => ({ junto: aleatorio(r) < 0.5 }),
+  mandato: (_e, _c, r) => ({ teto: sortear(r, [0.02, 0.05, 0.1, 0.2]) }),
+  rosto: () => ({}),
+  consulta: (_e, _c, r) => ({ local: sortear(r, ['', 'carta', 'pais', ...PARCEIROS]) }),
   rotina: (_e, _c, r) => ({ estilo: sortear(r, chaves(ROTINAS)) }),
   familia: (_e, _c, r) => ({ via: sortear(r, ['', ...chaves(FAMILIAS)]), anos: sortear(r, [0, 2, 5]) }),
   linha: (_e, _c, r) => ({ via: Math.floor(aleatorio(r) * 5) }),
@@ -208,6 +224,7 @@ const HORIZONTES: Record<string, Sorteio> = {
 export const TIPOS_DE_OPERACAO: readonly string[] = [
   ...Object.keys(DE_QUALQUER_UM), ...Object.keys(DE_COISA), ...Object.keys(EMPRESAS), ...Object.keys(UNIDADES),
   ...Object.keys(FRENTES).map((k) => `frente:${k}`), ...Object.keys(HORIZONTES).map((k) => `horizonte:${k}`),
+  ...Object.keys(GESTORA).map((k) => `gestora:${k}`),
 ];
 
 /** Uma operação desse tipo que o jogo aceita agora, em até `tentativas` sorteios; nada se não achar. */
@@ -220,7 +237,7 @@ export function sortearOperacao(e: EstadoVida, c: Conteudo, r: Rng, tipo: string
     let args: unknown;
     if (acao !== undefined) {
       if (familia === 'frente' && ['reformar', 'abrir'].includes(acao) && doTipo(e, 'bem').length === 0) return null;
-      args = (familia === 'frente' ? FRENTES : HORIZONTES)[acao]?.(e, c, r);
+      args = (familia === 'frente' ? FRENTES : familia === 'gestora' ? GESTORA : HORIZONTES)[acao]?.(e, c, r);
       if (args) args = { ...args, acao };
     } else if (DE_COISA[tipo]) {
       const [t, campo] = DE_COISA[tipo];

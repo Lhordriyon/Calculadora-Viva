@@ -26,6 +26,7 @@ import { empresaDe, regraDaEmpresa } from '../src/motor/empresa.ts';
 import { anoDoExterior } from '../src/motor/diplomacia.ts';
 import { formatarDinheiro } from '../src/motor/texto.ts';
 import { DEFESA, PESQUISA } from '../src/motor/regras.ts';
+import { ROBOS } from './tensao.ts';
 import { ANO, executar, QUARTEL_FRACO, type DoJogador, type Geracao, type HistoriaDasDividas, type Resultado, type Tarefa, type Vida } from './tunel-vida.ts';
 import { assinaturasPorBloco, correlacao, postos, desvio, media, mobilidade, ordenar, percentil, saturacao } from './medidas.ts';
 
@@ -117,7 +118,7 @@ const LINHAGENS_DE_COROA = ['realeza', 'regime'];
 // As vidas que nascem antes de hoje (a lei do tempo, I-296): contam para storylet morto e têm meta própria, fora das outras métricas.
 const VIDAS_DE_ANTES = Math.max(4, Math.round(JOGADORES / 5));
 const ANOS_DE_ANTES = [1822, 1872, 1900, 1940, 1970, 1990];
-type ComoEntra = { em: 'antes' } | { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
+type ComoEntra = { em: 'antes' } | { em: 'tensao' } | { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
 const fila: { t: Tarefa; como: ComoEntra }[] = [];
 ESTRATEGIAS.forEach((estrategia, s) => {
   for (let j = 0; j < JOGADORES; j++)
@@ -156,6 +157,11 @@ ANOS_DE_ANTES.forEach((ano, a) => {
     for (let k = 0; k < VIDAS_DE_ANTES; k++) fila.push({ t: { tipo: 'antes', semente: misturar(SEMENTE, 1940, a, s, k), estrategia, ano }, como: { em: 'antes' } });
   });
 });
+// Os robôs de tensão e os jogadores extremos (tensao.ts, I-317): cada um força uma lei com muitas sementes. Não entram nas
+// outras métricas; uma lei quebrada reprova a rodada. Os que comparam muitas vidas de uma vez rodam menos.
+const SEMENTES_DE_TENSAO = Math.max(3, Math.round(JOGADORES / 4));
+for (const [i, robo] of ROBOS.entries())
+  for (let k = 0; k < (robo.pesado ? Math.max(1, Math.round(SEMENTES_DE_TENSAO / 10)) : SEMENTES_DE_TENSAO); k++) fila.push({ t: { tipo: 'tensao', robo: robo.nome, semente: 1 + (misturar(SEMENTE, 2017, i, k) % 1_000_000) }, como: { em: 'tensao' } });
 
 const resultados = await executarTodas(fila.map((x) => x.t));
 
@@ -233,6 +239,11 @@ fila.forEach(({ t, como }, i) => {
     if (!exemploDeInvarianteNasDinastias) exemploDeInvarianteNasDinastias = r.exemploDeInvariante;
   }
 });
+const tensoes = ROBOS.map((robo) => {
+  const rodadas = resultados.flatMap((r, i) => (r.tipo === 'tensao' && r.robo === robo.nome ? [{ quebras: r.quebras, semente: (fila[i]!.t as { semente: number }).semente }] : []));
+  return { robo, rodadas: rodadas.length, quebradas: rodadas.filter((r) => r.quebras.length > 0) };
+});
+const leisQuebradas = tensoes.flatMap((t) => t.quebradas.map((q) => `${t.robo.nome} (semente ${q.semente}): ${q.quebras[0]}`));
 const antigas = resultados.flatMap((r) => (r.tipo === 'antes' ? [r] : []));
 const foraDoTempo = antigas.flatMap((r) => r.foraDoTempo);
 const problemasDeAntes = antigas.flatMap((r) => [...r.vida.barradas, ...(r.vida.invariantes ? [r.vida.exemploDeInvariante] : []), ...(r.vida.contasErradas ? [r.vida.exemploDeConta] : []), ...(r.vida.dividasErradas ? [r.vida.exemploDeDivida] : [])]);
@@ -1268,6 +1279,7 @@ const metas = [
     foraDoTempo.length === 0,
     foraDoTempo.length === 0 ? `0 em ${num(antigas.length, 0)} vidas` : `${foraDoTempo.length}; ex.: ${[...new Set(foraDoTempo)].slice(0, 6).join(' · ')}`,
   ],
+  ['Nenhum robô de tensão nem jogador extremo quebra uma lei (I-317)', leisQuebradas.length === 0, leisQuebradas.length === 0 ? `0 em ${num(tensoes.reduce((t, x) => t + x.rodadas, 0), 0)} tentativas de ${tensoes.length} robôs` : `${leisQuebradas.length}; ex.: ${leisQuebradas[0]}`],
   ['O passado também é íntegro: contas, dívidas, invariantes e portão nas vidas que nascem antes de hoje', problemasDeAntes.length === 0, problemasDeAntes.length === 0 ? `0 em ${num(antigas.length, 0)} vidas` : `${problemasDeAntes.length}; ex.: ${problemasDeAntes[0]}`],
   ['Nenhum storylet não-repetível repetido na mesma vida', duplicados.length === 0, `${duplicados.length} repetições`],
   ['Nenhuma estratégia fixa domina', dominantes.length === 0, dominantes.length ? `domina: ${dominantes.join(', ')}` : 'nenhuma domina'],
@@ -1962,6 +1974,14 @@ l('|---|---|---|');
 for (const [id, f] of freq) l(`| \`${id}\` | ${tipoDe(c.porId.get(id)!)} | ${pct(f)} |`);
 l();
 l('</details>');
+l();
+l('## Os robôs que tentam quebrar as leis');
+l();
+l('Cada um joga só para derrubar uma lei do jogo (`scripts/tensao.ts`); os extremos levam um jeito de jogar ao limite. O que se confere é a lei.');
+l();
+l('| Robô | A lei que ele força | Tentativas | Quebrou |');
+l('|---|---|---|---|');
+for (const t of tensoes) l(`| ${t.robo.nome}${t.robo.familia === 'extremo' ? ' (extremo)' : ''} | ${t.robo.lei} | ${t.rodadas} | ${t.quebradas.length} |`);
 l();
 l('## Qualidades');
 l();
