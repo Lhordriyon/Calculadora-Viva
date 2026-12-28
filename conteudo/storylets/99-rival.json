@@ -327,7 +327,7 @@
       },
       {
         "texto": "Ligar para {ator} e tirar satisfação",
-        "resumo": "ligou para {ator.quem} para tirar satisfação pelo gerente",
+        "resumo": "ligou para {ator.quem} para tirar satisfação pelo gerente", "costume": "firme",
         "resultado": {
           "texto": "\"Mercado livre, querido\", disse {ator}, e você ouviu a risada antes de a ligação cair. Desabafar fez bem; ao gerente, não fez diferença.",
           "efeitos": {

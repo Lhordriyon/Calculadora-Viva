@@ -340,7 +340,7 @@
     "escolhas": [
       {
         "texto": "Aparecer no domingo",
-        "resumo": "apareceu para ver {ator.quem} no domingo",
+        "resumo": "apareceu para ver {ator.quem} no domingo", "costume": "presente",
         "resultado": {
           "texto": "Você chegou sem avisar. {ator:Ele|Ela} fingiu que não estava {ator:emocionado|emocionada} por exatamente dois minutos.",
           "efeitos": { "dinheiro": -150, "ator.vinculo": 6, "ator.magoa": -10 }
@@ -348,7 +348,7 @@
       },
       {
         "texto": "Ligar e prometer ir",
-        "resumo": "ligou para {ator.quem} e prometeu ir",
+        "resumo": "ligou para {ator.quem} e prometeu ir", "costume": "ausente",
         "resultado": {
           "texto": "{ator:Ele|Ela} disse que vai esperar. Disse também que já esperou outras vezes.",
           "efeitos": { "ator.vinculo": 2, "ator.magoa": -3, "ator.confianca": -2 }
@@ -417,7 +417,7 @@
     "escolhas": [
       {
         "texto": "Ajudar de novo",
-        "resumo": "ajudou {ator} de novo",
+        "resumo": "ajudou {ator} de novo", "costume": "presente",
         "condicoes": { "dinheiro": { "min": 1500 } },
         "resultado": {
           "texto": "{ator} jurou que paga. Você já conhece a história, e ajudou mesmo assim.",
@@ -456,7 +456,7 @@
     "escolhas": [
       {
         "texto": "Perguntar o que houve",
-        "resumo": "perguntou a {ator} o que estava errado",
+        "resumo": "perguntou a {ator} o que estava errado", "costume": "firme",
         "resultado": {
           "texto": "{ator} demorou, mas falou. Era você. Era o jeito que você fala quando está com raiva.",
           "efeitos": { "ator.magoa": -10, "ator.confianca": 5 }
@@ -495,7 +495,7 @@
     "escolhas": [
       {
         "texto": "Cumprir dessa vez",
-        "resumo": "cumpriu o que prometeu a {ator}",
+        "resumo": "cumpriu o que prometeu a {ator}", "costume": "presente",
         "resultado": {
           "texto": "Você apareceu na hora, do jeito combinado. {ator} ficou {ator:desconfiado|desconfiada} do mesmo jeito, mas sorriu.",
           "efeitos": { "ator.confianca": 10, "ator.vinculo": 4, "felicidade": -1 }
@@ -511,7 +511,7 @@
       },
       {
         "texto": "Parar de prometer",
-        "resumo": "parou de prometer coisas a {ator}",
+        "resumo": "parou de prometer coisas a {ator}", "costume": "ausente",
         "resultado": {
           "texto": "Sem promessa, ninguém se decepciona. {ator} achou estranho, depois achou melhor.",
           "efeitos": { "ator.confianca": 2 }
@@ -533,7 +533,7 @@
     "escolhas": [
       {
         "texto": "Voltar ao lugar de sempre",
-        "resumo": "voltou ao boteco de sempre com {ator}",
+        "resumo": "voltou ao boteco de sempre com {ator}", "costume": "presente",
         "resultado": {
           "texto": "O boteco é o mesmo, o pastel é o mesmo e, por umas horas, você também.",
           "efeitos": { "ator.vinculo": 6, "ator.magoa": -8 }
@@ -610,7 +610,7 @@
     "escolhas": [
       {
         "texto": "Buscar na escola a semana toda",
-        "resumo": "buscou {ator} na escola a semana inteira",
+        "resumo": "buscou {ator} na escola a semana inteira", "costume": "presente",
         "resultado": {
           "texto": "No terceiro dia, {ator} contou uma história inteira do recreio, com personagens e reviravolta.",
           "efeitos": { "ator.vinculo": 8, "ator.magoa": -8, "felicidade": 1 }
@@ -618,7 +618,7 @@
       },
       {
         "texto": "Perguntar no jantar, sem celular",
-        "resumo": "conversou com {ator} no jantar, sem celular",
+        "resumo": "conversou com {ator} no jantar, sem celular", "costume": "presente",
         "resultado": {
           "texto": "Saiu pouco, mas saiu. {ator} contou de um amigo novo e de um professor chato.",
           "efeitos": { "ator.vinculo": 4, "ator.confianca": 4 }
@@ -626,7 +626,7 @@
       },
       {
         "texto": "Achar que é a idade",
-        "resumo": "achou que o silêncio de {ator} era só a idade",
+        "resumo": "achou que o silêncio de {ator} era só a idade", "costume": "ausente",
         "resultado": {
           "texto": "Era a idade também. Mas não era só.",
           "efeitos": { "ator.vinculo": -3, "ator.magoa": 4 }
@@ -668,7 +668,7 @@
       },
       {
         "texto": "Responder com um obrigado",
-        "resumo": "respondeu {ator} com um {obrigado|obrigada}",
+        "resumo": "respondeu {ator} com um {obrigado|obrigada}", "costume": "ausente",
         "resultado": {
           "texto": "{Obrigado|Obrigada}. Ponto final. Os dois sabem o que ficou de fora.",
           "efeitos": { "ator.vinculo": -1 }
@@ -797,7 +797,7 @@
     "escolhas": [
       {
         "texto": "Ir agora, mesmo atrasado",
-        "resumo": "foi ver {ator.quem}, mesmo {atrasado|atrasada}",
+        "resumo": "foi ver {ator.quem}, mesmo {atrasado|atrasada}", "costume": "presente",
         "resultado": {
           "texto": "Você chegou tarde, e {ator:ele|ela} disse que antes tarde. O abraço foi o mesmo de sempre, só que mais demorado.",
           "efeitos": { "dinheiro": -200, "ator.vinculo": 6, "ator.magoa": -12 }
@@ -805,7 +805,7 @@
       },
       {
         "texto": "Mandar um presente",
-        "resumo": "mandou um presente para {ator.quem} no lugar da visita",
+        "resumo": "mandou um presente para {ator.quem} no lugar da visita", "costume": "ausente",
         "resultado": {
           "texto": "O presente chegou bonito, embrulhado. {ator:Ele|Ela} agradeceu por mensagem.",
           "efeitos": { "dinheiro": -300, "ator.magoa": -3 }
@@ -813,7 +813,7 @@
       },
       {
         "texto": "Explicar a correria",
-        "resumo": "explicou a correria para {ator.quem}",
+        "resumo": "explicou a correria para {ator.quem}", "costume": "ausente",
         "resultado": {
           "texto": "Você explicou. {ator:Ele|Ela} disse que entende. Já tinha entendido da outra vez.",
           "efeitos": { "ator.magoa": 4, "ator.confianca": -3 }

@@ -7,7 +7,7 @@
     "escolhas": [
       {
         "texto": "Ligar para casa e contar tudo",
-        "resumo": "ligou para casa no primeiro domingo em {cidade}",
+        "resumo": "ligou para casa no primeiro domingo em {cidade}", "costume": "presente",
         "resultado": {
           "texto": "Uma hora e meia de conversa, metade dela sobre o que você está comendo. Quando desligou, a cidade pareceu um pouco menor.",
           "efeitos": { "mae.vinculo": 4, "pai.vinculo": 3, "felicidade": 0.5 }
@@ -15,7 +15,7 @@
       },
       {
         "texto": "Andar sem rumo até conhecer alguém",
-        "resumo": "saiu andando por {cidade} até conhecer alguém",
+        "resumo": "saiu andando por {cidade} até conhecer alguém", "costume": "folga",
         "resultado": {
           "texto": "Você se perdeu duas vezes e acabou numa feira. O rapaz do pastel perguntou de onde era esse sotaque, e a conversa durou três pastéis.",
           "efeitos": { "felicidade": 2.5, "dinheiro": -80, "saude": 0.5 }
@@ -23,7 +23,7 @@
       },
       {
         "texto": "Trabalhar um pouco, já que não tem nada para fazer",
-        "resumo": "passou o primeiro domingo em {cidade} trabalhando",
+        "resumo": "passou o primeiro domingo em {cidade} trabalhando", "costume": "trabalho",
         "resultado": {
           "texto": "Na segunda, você chegou com tudo pronto. Notaram o serviço. Do domingo, ninguém perguntou.",
           "efeitos": { "dinheiro": 900, "felicidade": -1.5 }
@@ -39,7 +39,7 @@
     "escolhas": [
       {
         "texto": "Procurar quem ficou",
-        "resumo": "procurou quem tinha ficado em {cidade}",
+        "resumo": "procurou quem tinha ficado em {cidade}", "costume": "presente",
         "resultado": {
           "texto": "Uns tinham mudado muito, outros nada, e os dois casos assustaram. No fim da noite, alguém contou uma história em que você tinha 12 anos.",
           "efeitos": { "amigo.vinculo": 8, "felicidade": 3 }
@@ -64,7 +64,7 @@
     "escolhas": [
       {
         "texto": "Fazer uma festa e chamar a turma inteira",
-        "resumo": "chamou a turma nova de {ator} para uma festa",
+        "resumo": "chamou a turma nova de {ator} para uma festa", "costume": "presente",
         "resultado": {
           "texto": "Vieram onze, sujaram o sofá e quebraram um copo. Na segunda, {ator} pediu para levar lanche para dois.",
           "efeitos": { "dinheiro": -700, "ator.vinculo": 8, "felicidade": 2 }
@@ -72,7 +72,7 @@
       },
       {
         "texto": "Sentar no chão do quarto e escutar",
-        "resumo": "escutou {ator} falar da mudança",
+        "resumo": "escutou {ator} falar da mudança", "costume": "presente",
         "resultado": {
           "texto": "Demorou quarenta minutos para sair a primeira frase. {ator} não queria outra escola: queria que alguém dissesse que a mudança também doeu em você.",
           "efeitos": { "ator.vinculo": 6, "ator.magoa": -5, "felicidade": 0.5 }
@@ -80,7 +80,7 @@
       },
       {
         "texto": "Dizer que passa",
-        "resumo": "disse a {ator} que a saudade da escola passava",
+        "resumo": "disse a {ator} que a saudade da escola passava", "costume": "ausente",
         "resultado": {
           "texto": "Passou, mais ou menos em agosto. {ator} parou de reclamar, e de contar também.",
           "efeitos": { "ator.vinculo": -5, "ator.magoa": 5 }
@@ -126,7 +126,7 @@
     "escolhas": [
       {
         "texto": "Ir hoje, do jeito que der",
-        "resumo": "largou tudo e foi ver {ator.quem} no hospital",
+        "resumo": "largou tudo e foi ver {ator.quem} no hospital", "costume": "presente",
         "resultado": {
           "texto": "Você chegou com a roupa do corpo. {ator} reclamou do preço da passagem durante dez minutos, sem soltar a sua mão.",
           "efeitos": { "dinheiro": -2600, "rendaFator": 0.98, "ator.vinculo": 14, "ator.saude": 4, "ator.sem_contato": { "definir": 0 } }
@@ -134,7 +134,7 @@
       },
       {
         "texto": "Mandar dinheiro para uma cuidadora",
-        "resumo": "pagou uma cuidadora para {ator.quem}, de longe",
+        "resumo": "pagou uma cuidadora para {ator.quem}, de longe", "costume": "ausente",
         "condicoes": { "dinheiro": { "min": 6000 } },
         "bloqueio": "a cuidadora custa uns R$ 6 mil",
         "resultado": {
@@ -144,7 +144,7 @@
       },
       {
         "texto": "Ligar toda noite",
-        "resumo": "acompanhou {ator.quem} no hospital pelo telefone",
+        "resumo": "acompanhou {ator.quem} no hospital pelo telefone", "costume": "ausente",
         "resultado": {
           "texto": "Você decorou o horário da visita e o nome da enfermeira. {ator} disse que estava tudo bem, todas as noites, no mesmo tom.",
           "efeitos": { "ator.vinculo": -4, "ator.magoa": 4, "felicidade": -2 }
@@ -227,7 +227,7 @@
       },
       {
         "texto": "Recusar e ficar",
-        "resumo": "recusou uma transferência para ficar em {cidade}",
+        "resumo": "recusou uma transferência para ficar em {cidade}", "costume": "cauteloso",
         "resultado": {
           "texto": "Você ficou com a sua rua, os seus domingos e um chefe que passou a chamar você de \"enraizad{o|a}\".",
           "efeitos": { "felicidade": 1.5, "chefe.vinculo": -6, "mae.vinculo": 2 }
@@ -324,7 +324,7 @@
     "escolhas": [
       {
         "texto": "Tirar folga e mostrar tudo",
-        "resumo": "tirou folga para mostrar {cidade} a {ator.quem}",
+        "resumo": "tirou folga para mostrar {cidade} a {ator.quem}", "costume": "presente",
         "resultado": {
           "texto": "Vocês andaram até o pé doer e tiraram a mesma foto de todo mundo. Na despedida, {ator} disse que agora entendia por que você ficou.",
           "efeitos": { "dinheiro": -900, "ator.vinculo": 12, "ator.sem_contato": { "definir": 0 }, "felicidade": 3 }
@@ -332,7 +332,7 @@
       },
       {
         "texto": "Deixar a chave e ir trabalhar",
-        "resumo": "deixou {ator.quem} conhecer {cidade} sem companhia",
+        "resumo": "deixou {ator.quem} conhecer {cidade} sem companhia", "costume": "ausente",
         "resultado": {
           "texto": "{ator} voltou contando de uma rua que você não conhece. Vocês jantaram duas vezes, uma delas em pé.",
           "efeitos": { "rendaFator": 1.01, "ator.vinculo": -2, "ator.sem_contato": { "definir": 0 } }

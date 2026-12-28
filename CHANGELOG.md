@@ -4,6 +4,15 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O que você fez volta · 28/12/2026
+
+De 57 escolhas por vida, só 21,3% voltavam como causa de alguma coisa em até 15 anos, e 70% não gravavam nada (I-286). Agora voltam 31,7% (400 vidas, mesmas sementes).
+
+- **O costume (`src/motor/costumes.ts`):** 360 opções dizem que jeito de viver alimentam (`costume`), e a entrada do livro guarda. Uma cena com `cobra` só chega quando há duas escolhas daquele costume, de anos e histórias diferentes, que nenhuma cena lembrou. O texto as cita (`{antes}`), e elas são a causa. Nenhum estado novo: tudo sai do livro.
+- **Conteúdo:** 26 cenas que cobram (`72-costumes.json`) e 17 continuações (`73-o-que-ficou.json`), entre elas o luto adiado, a briga do biscoito, o celular confiscado, a indicação que volta e a primeira segunda-feira de aposentadoria. A medicina, a terapia, a doação de sangue e as memórias escritas ganharam cenas próprias.
+- **Quem não trabalha não foge para o trabalho:** a opção do luto pede renda e não aparece para criança nem aposentado.
+- **O validador** recusa costume que nenhuma cena cobra e cena que cobra costume que ninguém alimenta. `test/costumes.test.ts` confere que toda citação é verdadeira e que nenhuma se repete.
+
 ## Cada decisão com a sua causa · 28/12/2026
 
 Correção por baixo do capô (I-285), achada numa auditoria de causas.

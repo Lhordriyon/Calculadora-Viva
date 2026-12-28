@@ -43,7 +43,7 @@
       },
       {
         "texto": "Dividir a semana ao meio",
-        "resumo": "dividiu a semana entre duas empresas",
+        "resumo": "dividiu a semana entre duas empresas", "costume": "trabalho",
         "resultado": {
           "texto": "Segunda a quarta numa, quinta a sábado na outra, domingo no médico. As duas andam; você, menos.",
           "efeitos": { "empresa.tracao": 1, "saude": -2, "felicidade": -2 }

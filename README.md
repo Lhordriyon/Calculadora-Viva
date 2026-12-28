@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Mudar%20de%20cidade-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1170-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20voc%C3%AA%20fez%20volta-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1213-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,20 @@
 
 ---
 
-## 🆕 Mudar de cidade · 28/12/2026
+## 🆕 O que você fez volta · 28/12/2026
+
+Muita escolha acabava na frase do resultado e nunca mais aparecia. Agora o que você faz vira o seu jeito, e um dia alguém cobra ou agradece.
+
+- **A vida lembra das escolhas pequenas.** Faltou a um almoço e deixou uma ligação para depois? Anos mais tarde chega a foto de um almoço sem você, e o texto diz quais foram os dois dias.
+- **Dez jeitos de levar a vida.** Aparecer, faltar, trabalhar demais, engolir, falar na cara, arriscar, se guardar, cuidar da rua, folgar e o que você aprontou criança. São 26 histórias novas, e cada uma cita o que você fez de verdade.
+- **O que ficou no ar tem continuação.** Quem se joga no trabalho para fugir do luto encontra o luto depois. A vaga que você arrumou para um amigo volta, com ele do outro lado da mesa. Mais 17 histórias assim.
+- **Toda causa é a certa.** O "por que isso aconteceu?" aponta sempre a decisão que pesou, nunca uma inventada.
+
+**Para testar:** falte aos convites da família por alguns anos e espere.
+
+**O que ainda não veio:** morar em outro país. É a próxima frente; depois vêm carreira, faculdade e velhice.
+
+## Mudar de cidade · 28/12/2026
 
 Você nascia numa cidade e morria nela. As cenas de "ir para São Paulo" mudavam uma marca, e o resto do jogo continuava em casa. Agora a mudança é de verdade.
 
@@ -30,8 +43,6 @@ Você nascia numa cidade e morria nela. As cenas de "ir para São Paulo" mudavam
 - **Quem compra a sua empresa tem o dinheiro.** Um grupo chegou a pagar mais do que o Brasil inteiro produz num ano. Agora a empresa grande demais se vende aos pedaços.
 
 **Para testar:** aos 20 e poucos, mude de cidade na folha Carreira e veja o que acontece com a sua mãe nos anos seguintes.
-
-**O que ainda não veio:** morar em outro país. É a próxima frente; depois vêm carreira, faculdade e velhice.
 
 ## Dinheiro com dono · 28/12/2026
 

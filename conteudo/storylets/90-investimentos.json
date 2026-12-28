@@ -49,7 +49,7 @@
     "escolhas": [
       {
         "texto": "Entrar com o que está na conta",
-        "resumo": "entrou na cripto com o dinheiro da conta",
+        "resumo": "entrou na cripto com o dinheiro da conta", "costume": "risco",
         "condicoes": { "dinheiro": { "min": 500 } },
         "bloqueio": "não há dinheiro parado na conta",
         "resultado": {
@@ -59,7 +59,7 @@
       },
       {
         "texto": "Tirar da renda fixa para entrar",
-        "resumo": "tirou da renda fixa para comprar cripto",
+        "resumo": "tirou da renda fixa para comprar cripto", "costume": "risco",
         "condicoes": { "renda_fixa": { "min": 10000 } },
         "bloqueio": "não há renda fixa para tirar",
         "resultado": {
@@ -69,7 +69,7 @@
       },
       {
         "texto": "Ficar de fora",
-        "resumo": "ficou de fora da febre da cripto",
+        "resumo": "ficou de fora da febre da cripto", "costume": "cauteloso",
         "resultado": {
           "texto": "Você não entrou. Daqui a um ano vai se achar um gênio ou um bobo, e só o gráfico sabe qual.",
           "efeitos": { "felicidade": -1, "inteligencia": 0.5 }
@@ -175,7 +175,7 @@
       },
       {
         "texto": "Gastar numa viagem",
-        "resumo": "gastou os aluguéis dos fundos numa viagem",
+        "resumo": "gastou os aluguéis dos fundos numa viagem", "costume": "folga",
         "resultado": {
           "texto": "Os aluguéis viraram uma semana na praia. Imóvel bom é imóvel que leva você para passear.",
           "efeitos": { "dinheiro": -4000, "felicidade": 3 }
@@ -245,7 +245,7 @@
       },
       {
         "texto": "Continuar conservador{|a}",
-        "resumo": "continuou conservador{|a} mesmo com a bolsa subindo",
+        "resumo": "continuou conservador{|a} mesmo com a bolsa subindo", "costume": "cauteloso",
         "resultado": {
           "texto": "Você ficou onde estava. A bolsa sobe de escada e desce de elevador, e você não tem pressa.",
           "efeitos": { "inteligencia": 1, "felicidade": -1 }

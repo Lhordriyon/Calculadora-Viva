@@ -5,6 +5,7 @@
  * (caminhos, leitores, variáveis).
  */
 import { z } from 'zod';
+import { COSTUMES } from './costumes.ts';
 import {
   ATIVOS,
   ATRIBUTOS,
@@ -376,6 +377,8 @@ export const Escolha = z
     condicoes: Condicoes.optional(),
     /** Texto mostrado quando as condições não deixam escolher. */
     bloqueio: z.string().min(3).optional(),
+    /** O costume que esta opção alimenta (costumes.ts): repetido, ele volta numa cena que cita a escolha. */
+    costume: z.enum(COSTUMES).optional(),
     /** Só uma vez por vida, mesmo que o storylet volte: a mesma ideia não se testa duas vezes. */
     umaVez: z.literal(true).optional(),
     efeitos: Efeitos.optional(),
@@ -409,6 +412,8 @@ export const Storylet = z
     idade: FaixaIdade.optional(),
     /** Só acontece quando outro efeito o agenda. */
     apenasAgendado: z.boolean().optional(),
+    /** A cena que cobra um costume: só chega com duas escolhas dele ainda não lembradas, que o texto cita em {antes}. */
+    cobra: z.enum(COSTUMES).optional(),
     /** Marco da vida: quando elegível, acontece sem depender do ritmo. */
     marco: z.boolean().optional(),
     condicoes: Condicoes.optional(),
@@ -444,6 +449,7 @@ export const Storylet = z
     if (s.idade && s.idade[0] > s.idade[1]) erro('idade mínima maior que a máxima', 'idade');
     if (s.escolhas && (s.efeitos || s.teste)) erro('use escolhas ou efeitos/teste, não os dois');
     if (s.intervalo && !s.repetivel && tipo !== 'acao' && tipo !== 'jogada') erro('intervalo só vale para storylet repetível', 'intervalo');
+    if (s.cobra && (tipo !== 'evento' || !s.escolhas || !s.texto.includes('{antes}'))) erro('a cena que cobra um costume é evento com escolhas e cita {antes} no texto', 'cobra');
     if (s.marco && s.apenasAgendado) erro('marco não combina com apenasAgendado', 'marco');
     if (!s.escolhas) conferirDesfechos({ ...s, resultado: undefined }, ctx, false);
     if (tipo === 'acao') {

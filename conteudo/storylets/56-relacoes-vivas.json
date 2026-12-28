@@ -212,17 +212,17 @@
     "escolhas": [
       {
         "texto": "Ligar na hora",
-        "resumo": "ligou para {ator} depois de anos",
+        "resumo": "ligou para {ator} depois de anos", "costume": "presente",
         "resultado": { "texto": "{ator} atendeu no primeiro toque e chorou no segundo minuto. Vocês combinaram de se ver, e dessa vez é sério.", "efeitos": { "ator.vinculo": 10, "ator.magoa": -6, "felicidade": 3 } }
       },
       {
         "texto": "Responder com um emoji",
-        "resumo": "respondeu {ator} com um emoji",
+        "resumo": "respondeu {ator} com um emoji", "costume": "ausente",
         "resultado": { "texto": "Um coraçãozinho. {ator} visualizou, e ficou nisso.", "efeitos": { "ator.vinculo": 1, "ator.magoa": 3 } }
       },
       {
         "texto": "Deixar para depois",
-        "resumo": "deixou para depois a saudade de {ator}",
+        "resumo": "deixou para depois a saudade de {ator}", "costume": "ausente",
         "resultado": { "texto": "Depois é uma palavra que dura anos.", "efeitos": { "ator.magoa": 8, "ator.vinculo": -3, "felicidade": -1 } }
       }
     ]
@@ -256,14 +256,14 @@
       },
       {
         "texto": "Escrever uma carta",
-        "resumo": "escreveu uma carta para quem já tinha partido",
+        "resumo": "escreveu uma carta para quem já tinha partido", "costume": "firme",
         "teste": { "chance": 0.5 },
         "sucesso": { "texto": "Você escreveu tudo o que não disse. Guardou a carta numa caixa, e dormiu bem pela primeira vez em meses.", "efeitos": { "felicidade": 3, "removerMarcas": ["remorso"] } },
         "fracasso": { "texto": "Você escreveu três linhas e rasgou. Ainda não.", "efeitos": { "felicidade": -1 } }
       },
       {
         "texto": "Engolir e seguir",
-        "resumo": "engoliu o remorso e seguiu",
+        "resumo": "engoliu o remorso e seguiu", "costume": "calado",
         "resultado": { "texto": "Você seguiu. O remorso foi junto, quieto, como sempre.", "efeitos": { "felicidade": -2 } }
       }
     ]
@@ -285,12 +285,12 @@
     "escolhas": [
       {
         "texto": "Juntar a família para lembrar",
-        "resumo": "juntou a família para lembrar de quem se foi",
+        "resumo": "juntou a família para lembrar de quem se foi", "costume": "presente",
         "resultado": { "texto": "Teve foto antiga, história repetida e uma risada no meio do choro. Ninguém foi embora cedo.", "efeitos": { "felicidade": 3, "dinheiro": -200 } }
       },
       {
         "texto": "Passar o dia quieto",
-        "resumo": "passou quieto o dia da partida",
+        "resumo": "passou quieto o dia da partida", "costume": "calado",
         "resultado": { "texto": "Você desligou o celular e ficou com a lembrança. Às vezes é o que dá.", "efeitos": { "felicidade": -1, "saude": 1 } }
       }
     ]

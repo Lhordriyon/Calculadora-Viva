@@ -57,7 +57,7 @@
     "escolhas": [
       {
         "texto": "Reservar os sábados para {filho}",
-        "resumo": "reservou os sábados para {filho}",
+        "resumo": "reservou os sábados para {filho}", "costume": "presente",
         "resultado": {
           "texto": "Sábado virou o dia de {filho}: sorvete, praça e nenhum bebê. A birra diminuiu; o sorvete, não.",
           "efeitos": { "felicidade": 3, "filho.vinculo": 6, "dinheiro": -300 }
@@ -73,7 +73,7 @@
       },
       {
         "texto": "Esperar passar",
-        "resumo": "esperou o ciúme de {filho} passar",
+        "resumo": "esperou o ciúme de {filho} passar", "costume": "ausente",
         "resultado": {
           "texto": "Passou. Levou um ano e dois desenhos em que o bebê saía de cena, mas passou.",
           "efeitos": { "felicidade": -1, "filho.vinculo": -3 }

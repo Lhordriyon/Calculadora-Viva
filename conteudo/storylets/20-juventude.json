@@ -159,7 +159,7 @@
     "escolhas": [
       {
         "texto": "Arrumar um estágio remunerado",
-        "resumo": "fez estágio remunerado na faculdade",
+        "resumo": "fez estágio remunerado na faculdade", "costume": "trabalho",
         "resultado": {
           "texto": "Você aprendeu a fazer café, planilha e contatos, nessa ordem.",
           "efeitos": { "renda": { "definir": 12000 }, "inteligencia": 2 }
@@ -295,7 +295,7 @@
       },
       {
         "texto": "Fazer a entrega",
-        "resumo": "fez entrega debaixo de temporal",
+        "resumo": "fez entrega debaixo de temporal", "costume": "trabalho",
         "teste": { "chance": 0.8 },
         "sucesso": {
           "texto": "Chegou encharcad{o|a}, com o lanche intacto e o bônus dobrado no bolso.",
@@ -333,7 +333,7 @@
     "escolhas": [
       {
         "texto": "Usar com juízo",
-        "resumo": "usou o primeiro cartão com juízo",
+        "resumo": "usou o primeiro cartão com juízo", "costume": "cauteloso",
         "resultado": {
           "texto": "Você pagou a fatura inteira todo mês. O banco te achou sem graça.",
           "efeitos": { "inteligencia": 2 }
@@ -413,7 +413,7 @@
       },
       {
         "texto": "Fechar o anúncio",
-        "resumo": "fechou o anúncio de apostas",
+        "resumo": "fechou o anúncio de apostas", "costume": "firme",
         "resultado": {
           "texto": "Você fechou o anúncio. Apareceram outros quatro, todos com o mesmo jogador sorrindo.",
           "efeitos": { "inteligencia": 1 }
@@ -498,7 +498,7 @@
       },
       {
         "texto": "Deixar a conversa morrer",
-        "resumo": "deixou um flerte morrer na conversa",
+        "resumo": "deixou um flerte morrer na conversa", "costume": "calado",
         "resultado": {
           "texto": "Você respondeu com \"haha\" e a conversa morreu ali, como a maioria das conversas.",
           "repete": "[Outro \"haha\", outra conversa morta.|De novo, o \"haha\" encerrou o assunto.]",
@@ -625,7 +625,7 @@
       },
       {
         "texto": "Seguir de ônibus",
-        "resumo": "seguiu de ônibus e guardou o dinheiro",
+        "resumo": "seguiu de ônibus e guardou o dinheiro", "costume": "cauteloso",
         "resultado": {
           "texto": "Você leu dois livros por mês no trajeto e conheceu todos os motoristas da linha.",
           "efeitos": { "saude": 1, "inteligencia": 1 }
@@ -644,7 +644,7 @@
     "escolhas": [
       {
         "texto": "Ignorar o primo",
-        "resumo": "ignorou o conselho financeiro do primo",
+        "resumo": "ignorou o conselho financeiro do primo", "costume": "cauteloso",
         "resultado": {
           "texto": "Você deixou o primo no vácuo. No Natal, ele chegou de tênis novo e humor ruim.",
           "efeitos": {}
@@ -702,7 +702,7 @@
       },
       {
         "texto": "Gastar numa viagem",
-        "resumo": "gastou a sobra numa viagem",
+        "resumo": "gastou a sobra numa viagem", "costume": "folga",
         "resultado": {
           "texto": "Água de coco, protetor vencido e uma semana sem olhar o celular. Valeu cada centavo.",
           "efeitos": { "dinheiro": -4000, "felicidade": 6 }
@@ -710,7 +710,7 @@
       },
       {
         "texto": "Deixar na conta",
-        "resumo": "deixou o dinheiro parado na conta",
+        "resumo": "deixou o dinheiro parado na conta", "costume": "cauteloso",
         "resultado": { "texto": "O dinheiro ficou lá, quietinho, encolhendo um pouco por mês.", "efeitos": {} }
       },
       {
@@ -762,7 +762,7 @@
     "escolhas": [
       {
         "texto": "Deixar como ideia",
-        "resumo": "deixou a ideia de negócio na gaveta",
+        "resumo": "deixou a ideia de negócio na gaveta", "costume": "cauteloso",
         "resultado": {
           "texto": "A ideia ficou na gaveta, ao lado do violão que você ia aprender a tocar.",
           "efeitos": { "felicidade": -1 }
@@ -852,7 +852,7 @@
     "escolhas": [
       {
         "texto": "Largar a banda",
-        "resumo": "largou a banda",
+        "resumo": "largou a banda", "costume": "cauteloso",
         "resultado": {
           "texto": "Você vendeu a guitarra para pagar uma conta. Às vezes ainda sonha com o refrão.",
           "efeitos": { "felicidade": -2, "removerMarcas": ["banda"] }

@@ -48,7 +48,7 @@
       },
       {
         "texto": "Ainda não sei, e tudo bem",
-        "resumo": "deixou o sonho para depois",
+        "resumo": "deixou o sonho para depois", "costume": "cauteloso",
         "resultado": {
           "texto": "Você virou de lado e dormiu ali mesmo, no chão. O sonho pode esperar; a vida ainda nem começou."
         }
@@ -333,7 +333,7 @@
     "escolhas": [
       {
         "texto": "Assinar e apostar tudo",
-        "resumo": "apostou a empresa no contrato grande",
+        "resumo": "apostou a empresa no contrato grande", "costume": "risco",
         "teste": {
           "chance": 0.55
         },
@@ -365,7 +365,7 @@
       },
       {
         "texto": "Recusar e crescer no seu ritmo",
-        "resumo": "recusou o contrato grande e cresceu no seu ritmo",
+        "resumo": "recusou o contrato grande e cresceu no seu ritmo", "costume": "cauteloso",
         "resultado": {
           "texto": "Você recusou, e o cliente foi para a concorrência. Seis meses depois, ela estava atrasando salário; a sua, não.",
           "efeitos": {
@@ -571,7 +571,7 @@
       },
       {
         "texto": "Seguir sem padrinho",
-        "resumo": "recusou o padrinho político e seguiu sozinh{o|a}",
+        "resumo": "recusou o padrinho político e seguiu sozinh{o|a}", "costume": "firme",
         "resultado": {
           "texto": "Você agradeceu o café e pagou a sua parte. A estrada ficou mais longa, mas é só sua.",
           "efeitos": {
@@ -619,7 +619,7 @@
     "escolhas": [
       {
         "texto": "Desmontar a mentira com números",
-        "resumo": "desmontou a mentira do adversário com números",
+        "resumo": "desmontou a mentira do adversário com números", "costume": "firme",
         "teste": {
           "chance": 0.55
         },
@@ -788,7 +788,7 @@
     "escolhas": [
       {
         "texto": "Cozinhar para todo mundo",
-        "resumo": "cozinhou o Natal inteiro para a família",
+        "resumo": "cozinhou o Natal inteiro para a família", "costume": "presente",
         "resultado": {
           "texto": "Você passou o dia na cozinha e comeu em pé. Valeu cada prato que voltou vazio.",
           "efeitos": {
@@ -800,7 +800,7 @@
       },
       {
         "texto": "Pedir que cada um traga um prato",
-        "resumo": "fez o Natal em que cada um trouxe um prato",
+        "resumo": "fez o Natal em que cada um trouxe um prato", "costume": "presente",
         "resultado": {
           "texto": "Vieram três maioneses e nenhuma sobremesa. Foi o melhor Natal em anos.",
           "efeitos": {
@@ -810,7 +810,7 @@
       },
       {
         "texto": "Fugir para a varanda por um minuto",
-        "resumo": "fugiu para a varanda no meio do Natal",
+        "resumo": "fugiu para a varanda no meio do Natal", "costume": "ausente",
         "resultado": {
           "texto": "Lá fora, sozinh{o|a} com o barulho de dentro, você entendeu que era exatamente o que queria da vida.",
           "efeitos": {
@@ -949,7 +949,7 @@
     "escolhas": [
       {
         "texto": "Contar o que sentiu naquela noite",
-        "resumo": "contou a {amor} o que sentiu no primeiro encontro",
+        "resumo": "contou a {amor} o que sentiu no primeiro encontro", "costume": "presente",
         "resultado": {
           "texto": "Você contou do nervoso, da camisa errada e da vontade de ficar. {amor} riu e disse que lembrava de tudo diferente, e melhor.",
           "efeitos": {
@@ -1011,7 +1011,7 @@
     "escolhas": [
       {
         "texto": "Terapia de casal, toda quinta",
-        "resumo": "levou o casamento com {amor} para a terapia",
+        "resumo": "levou o casamento com {amor} para a terapia", "costume": "presente",
         "resultado": {
           "texto": "Na terceira sessão, vocês brigaram. Na quarta, riram da briga. Na décima, voltaram a se olhar no jantar.",
           "efeitos": {
@@ -1023,7 +1023,7 @@
       },
       {
         "texto": "Uma viagem só dos dois",
-        "resumo": "fez uma viagem só com {amor} para salvar a rotina",
+        "resumo": "fez uma viagem só com {amor} para salvar a rotina", "costume": "presente",
         "resultado": {
           "texto": "Uma pousada sem televisão e uma estrada de terra. Na volta, vocês tinham assunto para o resto do ano.",
           "efeitos": {
@@ -1035,7 +1035,7 @@
       },
       {
         "texto": "Deixar a rotina como está",
-        "resumo": "deixou o casamento com {amor} na rotina",
+        "resumo": "deixou o casamento com {amor} na rotina", "costume": "ausente",
         "resultado": {
           "texto": "A rotina é confortável, como um sofá velho. O problema dos sofás velhos é que ninguém se senta neles de propósito.",
           "efeitos": {

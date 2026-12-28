@@ -145,7 +145,7 @@
     "escolhas": [
       {
         "texto": "Dinossauro",
-        "resumo": "fez festa de dinossauro e rugiu para os convidados",
+        "resumo": "fez festa de dinossauro e rugiu para os convidados", "costume": "crianca",
         "resultado": {
           "texto": "Você rugiu para cada convidado na porta. Três primos choraram.",
           "efeitos": { "felicidade": 3, "inteligencia": 1 }
@@ -161,7 +161,7 @@
       },
       {
         "texto": "Super-herói",
-        "resumo": "fez festa de super-herói, de capa e tudo",
+        "resumo": "fez festa de super-herói, de capa e tudo", "costume": "crianca",
         "teste": { "chance": 0.7 },
         "sucesso": {
           "texto": "Você passou a festa inteira de capa, pulando do sofá. Os convidados juram que você voou.",
@@ -217,7 +217,7 @@
       },
       {
         "texto": "Dizer que trouxe o seu",
-        "resumo": "recusou o biscoito de {amigo} no primeiro dia de aula",
+        "resumo": "recusou o biscoito de {amigo} no primeiro dia de aula", "costume": "crianca",
         "resultado": {
           "texto": "Você comeu seu lanche sozinh{o|a}, com dignidade. {amigo} fez amizade com a turma do fundão.",
           "efeitos": { "inteligencia": 1, "felicidade": -1 }
@@ -241,7 +241,7 @@
     "escolhas": [
       {
         "texto": "Dar comida e deixar ir",
-        "resumo": "deu comida a um vira-lata e deixou ele seguir",
+        "resumo": "deu comida a um vira-lata e deixou ele seguir", "costume": "crianca",
         "resultado": {
           "texto": "Ele comeu, abanou o rabo e foi seguir outra criança. Sem ressentimento.",
           "efeitos": { "felicidade": 1 }
@@ -279,7 +279,7 @@
     "escolhas": [
       {
         "texto": "Vulcão de bicarbonato",
-        "resumo": "fez o vulcão de bicarbonato, como manda a tradição",
+        "resumo": "fez o vulcão de bicarbonato, como manda a tradição", "costume": "crianca",
         "resultado": {
           "texto": "O vulcão entrou em erupção na hora certa. Nota oito e uma mancha eterna na toalha da mesa.",
           "efeitos": { "inteligencia": 1, "felicidade": 1 }
@@ -358,7 +358,7 @@
       },
       {
         "texto": "Videogame agora",
-        "resumo": "trocou a mesada por um videogame usado",
+        "resumo": "trocou a mesada por um videogame usado", "costume": "crianca",
         "resultado": {
           "texto": "Você zerou dois jogos e esqueceu que existia sol.",
           "efeitos": { "felicidade": 5, "saude": -1 }
@@ -366,7 +366,7 @@
       },
       {
         "texto": "Mesada, e gastar em figurinha",
-        "resumo": "gastou a mesada inteira em figurinhas",
+        "resumo": "gastou a mesada inteira em figurinhas", "costume": "crianca",
         "resultado": {
           "texto": "Completou o álbum quase todo. Faltou uma. Sempre falta uma.",
           "efeitos": { "felicidade": 3 }
@@ -434,7 +434,7 @@
       },
       {
         "texto": "Só lamber a colher",
-        "resumo": "preferiu lamber a colher a aprender a receita da vó",
+        "resumo": "preferiu lamber a colher a aprender a receita da vó", "costume": "crianca",
         "resultado": {
           "texto": "Você comeu metade da massa crua. A vó fingiu não ver, como sempre.",
           "efeitos": { "felicidade": 3 }
@@ -462,7 +462,7 @@
     "escolhas": [
       {
         "texto": "Ser noiv{o|a} da quadrilha",
-        "resumo": "foi noiv{o|a} na quadrilha da escola",
+        "resumo": "foi noiv{o|a} na quadrilha da escola", "costume": "crianca",
         "resultado": {
           "texto": "Casou de mentirinha, levou bronca do padre de mentirinha e comeu paçoca de verdade.",
           "efeitos": { "felicidade": 4, "aparencia": 1 }
@@ -478,7 +478,7 @@
       },
       {
         "texto": "Passar a noite na pescaria",
-        "resumo": "passou a festa junina na barraca de pescaria",
+        "resumo": "passou a festa junina na barraca de pescaria", "costume": "crianca",
         "resultado": {
           "texto": "Pescou um chaveiro, um apito e um pente. Noite de sucesso.",
           "efeitos": { "felicidade": 2 }
@@ -496,7 +496,7 @@
     "escolhas": [
       {
         "texto": "Chamar a professora",
-        "resumo": "chamou a professora em vez de entrar na briga",
+        "resumo": "chamou a professora em vez de entrar na briga", "costume": "crianca",
         "resultado": {
           "texto": "A professora resolveu. {amigo} achou justo, mas esperava um pouco mais de você.",
           "efeitos": { "inteligencia": 1 }

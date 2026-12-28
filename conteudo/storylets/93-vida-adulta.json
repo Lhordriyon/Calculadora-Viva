@@ -15,7 +15,7 @@
     "escolhas": [
       {
         "texto": "Ficar em casa",
-        "resumo": "não quis entrar na pelada de quinta",
+        "resumo": "não quis entrar na pelada de quinta", "costume": "calado",
         "resultado": {
           "texto": "Você agradeceu e ficou no sofá. Às quintas, o grupo manda foto do placar; você manda joinha.",
           "efeitos": { "felicidade": -0.5 }
@@ -31,7 +31,7 @@
       },
       {
         "texto": "Ir só para o churrasco depois",
-        "resumo": "virou sóci{o|a} só do churrasco da pelada",
+        "resumo": "virou sóci{o|a} só do churrasco da pelada", "costume": "folga",
         "resultado": {
           "texto": "Você não toca na bola, mas a carne é com você. O time te considera o melhor reforço do ano.",
           "efeitos": { "felicidade": 2, "amigo.vinculo": 3, "saude": -0.5 }
@@ -97,7 +97,7 @@
       },
       {
         "texto": "Subir e conversar",
-        "resumo": "subiu para conversar com o vizinho barulhento",
+        "resumo": "subiu para conversar com o vizinho barulhento", "costume": "firme",
         "teste": { "atributo": "aparencia", "dificuldade": 45 },
         "sucesso": {
           "texto": "Ele pediu desculpas, baixou o som e no fim de semana mandou um pedaço de bolo. Vizinhança é isso.",
@@ -110,7 +110,7 @@
       },
       {
         "texto": "Entrar na festa",
-        "resumo": "entrou na festa do vizinho barulhento",
+        "resumo": "entrou na festa do vizinho barulhento", "costume": "folga",
         "resultado": {
           "texto": "Se não pode vencê-los, junte-se a eles. Você dormiu às cinco, cantou mal e ganhou um amigo.",
           "efeitos": { "felicidade": 3, "saude": -1 }
@@ -278,7 +278,7 @@
       },
       {
         "texto": "Deixar para depois",
-        "resumo": "deixou a viagem dos sonhos para depois",
+        "resumo": "deixou a viagem dos sonhos para depois", "costume": "cauteloso",
         "resultado": {
           "texto": "O \"um dia\" continua lá, na lista, entre arrumar o armário e aprender a nadar.",
           "efeitos": { "felicidade": -1 }
@@ -451,7 +451,7 @@
       },
       {
         "texto": "Esquecer o assunto",
-        "resumo": "esqueceu a ideia de mudar de profissão",
+        "resumo": "esqueceu a ideia de mudar de profissão", "costume": "cauteloso",
         "resultado": {
           "texto": "Você fechou o site do curso e abriu a planilha do trabalho. Segunda-feira chegou de novo.",
           "efeitos": { "felicidade": -1 }
@@ -469,7 +469,7 @@
     "escolhas": [
       {
         "texto": "Ser a pessoa das metas",
-        "resumo": "virou braço direito do chefe novo",
+        "resumo": "virou braço direito do chefe novo", "costume": "trabalho",
         "resultado": {
           "texto": "Você entregou tudo antes do prazo e virou referência. Ganhou aumento e perdeu o almoço de sexta com a turma.",
           "efeitos": { "rendaFator": 1.12, "felicidade": -1 }
@@ -508,7 +508,7 @@
     "escolhas": [
       {
         "texto": "Recusar",
-        "resumo": "recusou palestrar para calouros",
+        "resumo": "recusou palestrar para calouros", "costume": "calado",
         "resultado": {
           "texto": "Você disse que estava sem agenda. Estava, de verdade, sem coragem.",
           "efeitos": { "felicidade": -0.5 }
@@ -516,7 +516,7 @@
       },
       {
         "texto": "Aceitar e preparar",
-        "resumo": "deu uma palestra para calouros",
+        "resumo": "deu uma palestra para calouros", "costume": "rua",
         "teste": { "atributo": "inteligencia", "dificuldade": 50 },
         "sucesso": {
           "texto": "No fim, uma fila de calouros quis tirar foto e pedir estágio. Você saiu se sentindo velh{o|a} do melhor jeito.",
@@ -541,7 +541,7 @@
     "escolhas": [
       {
         "texto": "Entrar no bolão",
-        "resumo": "entrou no bolão da loteria da virada",
+        "resumo": "entrou no bolão da loteria da virada", "costume": "risco",
         "efeitos": { "dinheiro": -50 },
         "teste": { "chance": 0.02 },
         "sucesso": {
@@ -556,7 +556,7 @@
       },
       {
         "texto": "Não entrar",
-        "resumo": "não entrou no bolão da loteria da virada",
+        "resumo": "não entrou no bolão da loteria da virada", "costume": "cauteloso",
         "teste": { "chance": 0.02 },
         "sucesso": {
           "texto": "O bolão ganhou. Sem você. Os colegas foram embora de carro novo, e você ficou para apagar a luz do escritório.",
@@ -614,7 +614,7 @@
     "escolhas": [
       {
         "texto": "Comprar à vista",
-        "resumo": "comprou à vista uma coisa que queria muito",
+        "resumo": "comprou à vista uma coisa que queria muito", "costume": "folga",
         "resultado": {
           "texto": "Chegou numa caixa linda. A felicidade durou três semanas; o objeto, bem mais.",
           "efeitos": { "dinheiro": -8000, "felicidade": 3 }
@@ -832,7 +832,7 @@
       },
       {
         "texto": "Desistir na porta",
-        "resumo": "desistiu da tatuagem na porta do estúdio",
+        "resumo": "desistiu da tatuagem na porta do estúdio", "costume": "cauteloso",
         "resultado": {
           "texto": "Você viu a agulha e lembrou de um compromisso urgente. O estúdio ficou com o sinal.",
           "efeitos": { "dinheiro": -200 }
@@ -878,7 +878,7 @@
     "escolhas": [
       {
         "texto": "Dançar quadrilha",
-        "resumo": "dançou quadrilha no São João",
+        "resumo": "dançou quadrilha no São João", "costume": "folga",
         "resultado": {
           "texto": "Você foi noiv{o|a} da quadrilha, errou o passo do túnel e foi o melhor momento do ano.",
           "efeitos": { "felicidade": 4, "saude": 0.5 }
@@ -886,7 +886,7 @@
       },
       {
         "texto": "Vender comida na festa",
-        "resumo": "vendeu comida na festa de São João",
+        "resumo": "vendeu comida na festa de São João", "costume": "trabalho",
         "resultado": {
           "texto": "Canjica, pamonha e bolo de milho. Voltou para casa com o bolso cheio e os braços doendo de mexer panela.",
           "efeitos": { "dinheiro": 3000, "felicidade": 1, "saude": -0.5 }
@@ -894,7 +894,7 @@
       },
       {
         "texto": "Ver de longe",
-        "resumo": "viu o São João de longe",
+        "resumo": "viu o São João de longe", "costume": "ausente",
         "resultado": {
           "texto": "Você viu os fogos da janela e comeu um milho cozido. Tem ano que é assim.",
           "efeitos": { "felicidade": 0.5 }
@@ -914,7 +914,7 @@
     "escolhas": [
       {
         "texto": "Sair no bloco fantasiad{o|a}",
-        "resumo": "saiu fantasiad{o|a} no bloco de carnaval",
+        "resumo": "saiu fantasiad{o|a} no bloco de carnaval", "costume": "folga",
         "resultado": {
           "texto": "Quatro dias de bloco, purpurina até no ouvido e uma rouquidão que durou até a Páscoa.",
           "efeitos": { "felicidade": 4, "saude": -1, "amigo.vinculo": 3 }
@@ -922,7 +922,7 @@
       },
       {
         "texto": "Trabalhar no carnaval",
-        "resumo": "trabalhou no carnaval",
+        "resumo": "trabalhou no carnaval", "costume": "trabalho",
         "resultado": {
           "texto": "Você vendeu água e gelo no bloco e voltou com o bolso pesado e a fantasia de vendedor.",
           "efeitos": { "dinheiro": 2500, "saude": -0.5 }
@@ -930,7 +930,7 @@
       },
       {
         "texto": "Fugir para o interior",
-        "resumo": "fugiu do carnaval para o interior",
+        "resumo": "fugiu do carnaval para o interior", "costume": "folga",
         "resultado": {
           "texto": "Rede, silêncio e um rádio tocando marchinha bem longe. Paz custa uma rodoviária.",
           "efeitos": { "felicidade": 2, "dinheiro": -1000 }
@@ -950,7 +950,7 @@
     "escolhas": [
       {
         "texto": "Ir ver a neve na serra",
-        "resumo": "subiu a serra para ver a neve",
+        "resumo": "subiu a serra para ver a neve", "costume": "folga",
         "resultado": {
           "texto": "Caíram três flocos e você fotografou todos. A estrada lotou, o chocolate quente acabou e valeu cada minuto.",
           "efeitos": { "felicidade": 3, "dinheiro": -1500 }
@@ -958,7 +958,7 @@
       },
       {
         "texto": "Comprar cobertores para o abrigo",
-        "resumo": "comprou cobertores para um abrigo no inverno",
+        "resumo": "comprou cobertores para um abrigo no inverno", "costume": "rua",
         "resultado": {
           "texto": "Você encheu o carro de cobertores e levou ao abrigo do bairro. Uma família inteira passou o inverno mais quente.",
           "efeitos": { "felicidade": 2, "dinheiro": -400 }
@@ -966,7 +966,7 @@
       },
       {
         "texto": "Ficar debaixo das cobertas",
-        "resumo": "passou o inverno debaixo das cobertas",
+        "resumo": "passou o inverno debaixo das cobertas", "costume": "folga",
         "resultado": {
           "texto": "Pinhão, novela e três cobertores. O inverno passou, e você descansou como não descansava havia anos.",
           "efeitos": { "felicidade": 1.5, "saude": 0.5 }
@@ -986,7 +986,7 @@
     "escolhas": [
       {
         "texto": "Desfilar no boi da família",
-        "resumo": "desfilou no boi-bumbá da família",
+        "resumo": "desfilou no boi-bumbá da família", "costume": "folga",
         "resultado": {
           "texto": "Você dançou na arena até a perna tremer. O seu boi ganhou, ou perdeu por um ponto injusto, depende de quem conta.",
           "efeitos": { "felicidade": 4, "saude": 0.5, "mae.vinculo": 3 }
@@ -1002,7 +1002,7 @@
       },
       {
         "texto": "Ver pela televisão",
-        "resumo": "viu o festival de boi-bumbá pela televisão",
+        "resumo": "viu o festival de boi-bumbá pela televisão", "costume": "ausente",
         "resultado": {
           "texto": "Você torceu do sofá e discutiu com o cunhado do outro boi. Tradição é tradição.",
           "efeitos": { "felicidade": 1 }
@@ -1050,7 +1050,7 @@
     "escolhas": [
       {
         "texto": "Ajudar no mutirão",
-        "resumo": "ajudou no mutirão depois da ressaca do mar",
+        "resumo": "ajudou no mutirão depois da ressaca do mar", "costume": "rua",
         "resultado": {
           "texto": "Você passou o sábado tirando areia da rua com vizinhos que nunca tinha visto. A orla voltou; os vizinhos ficaram.",
           "efeitos": { "felicidade": 3, "saude": -0.5 }
@@ -1058,7 +1058,7 @@
       },
       {
         "texto": "Cobrar a prefeitura",
-        "resumo": "cobrou a prefeitura depois da ressaca do mar",
+        "resumo": "cobrou a prefeitura depois da ressaca do mar", "costume": "firme",
         "resultado": {
           "texto": "Você mandou reclamação, foi na audiência pública e saiu na rádio local. A obra começou, devagar, como toda obra.",
           "efeitos": { "inteligencia": 1, "felicidade": 1 }
@@ -1098,7 +1098,7 @@
       },
       {
         "texto": "Ficar na plateia",
-        "resumo": "ficou na plateia do stand-up",
+        "resumo": "ficou na plateia do stand-up", "costume": "calado",
         "resultado": {
           "texto": "Você riu de todo mundo, comentou as piadas no carro e não subiu. Ainda.",
           "efeitos": { "felicidade": 1 }
@@ -1245,7 +1245,7 @@
       },
       {
         "texto": "Apadrinhar uma criança do abrigo",
-        "resumo": "apadrinhou uma criança de um abrigo",
+        "resumo": "apadrinhou uma criança de um abrigo", "costume": "rua",
         "resultado": {
           "texto": "Fim de semana sim, fim de semana não, você leva uma criança para tomar sorvete e voltar com histórias. Ela te chama de dind{o|a}.",
           "efeitos": { "felicidade": 4, "dinheiro": -2000 }

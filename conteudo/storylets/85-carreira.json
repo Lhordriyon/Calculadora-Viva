@@ -701,7 +701,7 @@
     "escolhas": [
       {
         "texto": "Aceitar o corte",
-        "resumo": "aceitou um corte de salário para manter o emprego",
+        "resumo": "aceitou um corte de salário para manter o emprego", "costume": "calado",
         "resultado": {
           "texto": "Você apertou o cinto e manteve o crachá. Metade dos colegas fez o mesmo; a outra metade foi embora.",
           "efeitos": { "rendaFator": 0.8, "felicidade": -2 }
@@ -724,7 +724,7 @@
       },
       {
         "texto": "Pedir as contas e procurar outra coisa",
-        "resumo": "pediu demissão no meio da crise",
+        "resumo": "pediu demissão no meio da crise", "costume": "risco",
         "resultado": {
           "texto": "Você saiu de cabeça erguida para o pior mercado de trabalho em anos. A cabeça continua erguida; a conta, nem tanto.",
           "efeitos": { "renda": { "definir": 0 }, "felicidade": -1 }
@@ -755,7 +755,7 @@
     "escolhas": [
       {
         "texto": "Aceitar a proposta",
-        "resumo": "trocou de emprego por um salário maior",
+        "resumo": "trocou de emprego por um salário maior", "costume": "risco",
         "resultado": {
           "texto": "Crachá novo, colegas novos e o mesmo café ruim. O salário, esse sim, mudou.",
           "efeitos": { "rendaFator": 1.3, "felicidade": 1, "amigo.vinculo": -2 }
@@ -778,7 +778,7 @@
       },
       {
         "texto": "Ficar onde está",
-        "resumo": "recusou uma proposta melhor por lealdade",
+        "resumo": "recusou uma proposta melhor por lealdade", "costume": "cauteloso",
         "resultado": {
           "texto": "Você ficou. Lealdade não paga boleto, mas paga uma certa paz.",
           "efeitos": { "felicidade": 0.5 }
@@ -916,7 +916,7 @@
       },
       {
         "texto": "Ficar na casa",
-        "resumo": "não vendeu a casa",
+        "resumo": "não vendeu a casa", "costume": "cauteloso",
         "resultado": {
           "texto": "Você agradeceu, fechou o portão e foi regar as plantas. Tem coisa que não está à venda, mesmo estando.",
           "efeitos": { "felicidade": 1.5 }
@@ -945,7 +945,7 @@
       },
       {
         "texto": "Não é para mim",
-        "resumo": "decidiu não entrar na corrida dos concursos",
+        "resumo": "decidiu não entrar na corrida dos concursos", "costume": "cauteloso",
         "resultado": {
           "texto": "Você deixou a vaga para a prima. Ela passou e agora te manda foto do crachá.",
           "efeitos": { "felicidade": 0.5 }
@@ -1028,7 +1028,7 @@
     "escolhas": [
       {
         "texto": "Pagar o aluguel por uns meses",
-        "resumo": "ajudou a pagar o aluguel de {ator.quem}",
+        "resumo": "ajudou a pagar o aluguel de {ator.quem}", "costume": "presente",
         "condicoes": { "patrimonio": { "min": 6000 } },
         "bloqueio": "não sobra para o aluguel de ninguém",
         "resultado": {
@@ -1042,7 +1042,7 @@
       },
       {
         "texto": "Ajudar a procurar vaga",
-        "resumo": "ajudou {ator.quem} a procurar emprego",
+        "resumo": "ajudou {ator.quem} a procurar emprego", "costume": "presente",
         "resultado": {
           "texto": "Você atualizou o currículo, criou um e-mail e explicou o que é \"vaga híbrida\". Foi a tarde mais longa e mais bonita do ano.",
           "efeitos": { "ator.vinculo": 5, "felicidade": 0.5 }
@@ -1050,7 +1050,7 @@
       },
       {
         "texto": "Dizer que agora não dá",
-        "resumo": "disse que não podia ajudar na crise",
+        "resumo": "disse que não podia ajudar na crise", "costume": "ausente",
         "resultado": {
           "texto": "Você explicou as suas contas. {ator.quem} disse que entendia, e entendia mesmo. Doeu nos dois.",
           "efeitos": { "ator.vinculo": -5, "felicidade": -1 }

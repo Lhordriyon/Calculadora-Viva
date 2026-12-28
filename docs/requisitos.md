@@ -193,3 +193,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Quem tem cargo eletivo ou coroa não se muda; entre uma mudança e outra passam dois anos | agente (28/12) | o cargo é do lugar, e pular de cidade todo ano viraria renda |
 | Quem herda e morava longe começa a vida na cidade dele | agente (28/12) | a história continua com a pessoa, onde ela está |
 | Um comprador paga até 20% do PIB por uma empresa, e nunca mais que metade do dinheiro do mercado | agente (28/12, I-283) | "um grupo de São Paulo" pagou 1,4 PIB, dinheiro que o país não tinha |
+| A escolha pequena alimenta um costume, e a cena que cobra cita duas escolhas reais, sem repetir nenhuma | agente (28/12, I-286) | 70% das escolhas não gravavam nada; sai tudo do livro, sem atributo novo nem medidor na tela |
+| O costume não aparece como número nem barra | agente (28/12, I-286) | vida contada, não jogo de gestão |

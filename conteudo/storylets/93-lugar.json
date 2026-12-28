@@ -498,7 +498,7 @@
     "escolhas": [
       {
         "texto": "Acordar às quatro no dia seguinte",
-        "resumo": "tentou acordar às quatro como a pessoa mais rica do país",
+        "resumo": "tentou acordar às quatro como a pessoa mais rica do país", "costume": "trabalho",
         "resultado": {
           "texto": "Você acordou às quatro, tomou banho gelado e às dez estava dormindo na cadeira. Rico não ficou; com frio, sim.",
           "efeitos": {
@@ -545,7 +545,7 @@
     "escolhas": [
       {
         "texto": "Mandar o currículo",
-        "resumo": "mandou o currículo para a maior empresa do país",
+        "resumo": "mandou o currículo para a maior empresa do país", "costume": "trabalho",
         "teste": {
           "atributo": "inteligencia",
           "dificuldade": 60
@@ -568,7 +568,7 @@
       },
       {
         "texto": "Ficar onde está",
-        "resumo": "ficou no emprego quando a maior empresa do país chegou à cidade",
+        "resumo": "ficou no emprego quando a maior empresa do país chegou à cidade", "costume": "cauteloso",
         "resultado": {
           "texto": "Você ficou com o chefe que conhece e o caminho que sabe de cor. Na hora do rush, agradeceu a cada sinal fechado da obra nova.",
           "efeitos": {

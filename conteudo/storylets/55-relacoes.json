@@ -14,7 +14,7 @@
     "escolhas": [
       {
         "texto": "Devolver a TV",
-        "resumo": "fez {amor} devolver a TV parcelada",
+        "resumo": "fez {amor} devolver a TV parcelada", "costume": "firme",
         "resultado": {
           "texto": "A loja aceitou de volta. {amor} ficou dois dias sem falar com você e com a TV antiga.",
           "efeitos": { "ator.vinculo": -8, "felicidade": -1 }
@@ -101,7 +101,7 @@
       },
       {
         "texto": "Respeitar, mas ficar em casa",
-        "resumo": "preferiu não ir à igreja com {amor}",
+        "resumo": "preferiu não ir à igreja com {amor}", "costume": "firme",
         "resultado": {
           "texto": "Domingo virou dia de você fazer o almoço e de {amor} voltar contando as novidades da comunidade.",
           "efeitos": { "ator.vinculo": -2 }
@@ -248,7 +248,7 @@
     "escolhas": [
       {
         "texto": "Ir junto numa viagem",
-        "resumo": "foi junto numa viagem de trabalho de {amor}",
+        "resumo": "foi junto numa viagem de trabalho de {amor}", "costume": "presente",
         "resultado": {
           "texto": "Você conheceu o hotel, o centro de convenções e um restaurante ótimo na última noite. Valeu pelo restaurante.",
           "efeitos": { "dinheiro": -2500, "ator.vinculo": 8, "felicidade": 1 }
@@ -256,7 +256,7 @@
       },
       {
         "texto": "Ocupar a agenda com os amigos",
-        "resumo": "encheu a agenda com os amigos enquanto {amor} viajava",
+        "resumo": "encheu a agenda com os amigos enquanto {amor} viajava", "costume": "ausente",
         "resultado": {
           "texto": "Você voltou a jogar bola, a ir a aniversários e a ter assunto. Quando {amor} volta, vocês têm novidade para contar.",
           "efeitos": { "amigo.vinculo": 6, "ator.vinculo": -4, "felicidade": 1.5 }
@@ -275,7 +275,7 @@
     "escolhas": [
       {
         "texto": "Ir em todas as consultas",
-        "resumo": "acompanhou {amor} em todas as consultas",
+        "resumo": "acompanhou {amor} em todas as consultas", "costume": "presente",
         "resultado": {
           "texto": "Você virou especialista em sala de espera e em nome de remédio. {amor} nunca esqueceu.",
           "efeitos": { "ator.vinculo": 8, "ator.saude": 4, "felicidade": -1, "dinheiro": -1500 }
@@ -283,7 +283,7 @@
       },
       {
         "texto": "Confiar que vai dar tudo certo",
-        "resumo": "deixou {amor} cuidar dos exames sozinh{ator:o|a}",
+        "resumo": "deixou {amor} cuidar dos exames sozinh{ator:o|a}", "costume": "ausente",
         "resultado": {
           "texto": "Deu tudo certo, dessa vez. {amor} comentou, sem olhar para você, que a sala de espera é fria.",
           "efeitos": { "ator.vinculo": -5 }
@@ -464,7 +464,7 @@
     "escolhas": [
       {
         "texto": "Fazer um plano de saúde",
-        "resumo": "fez um plano de saúde para {ator}",
+        "resumo": "fez um plano de saúde para {ator}", "costume": "presente",
         "condicoes": { "renda": { "min": 30000 } },
         "bloqueio": "o plano não cabe na renda",
         "resultado": {
@@ -482,7 +482,7 @@
       },
       {
         "texto": "Tirar o mofo da parede e a poeira do quarto",
-        "resumo": "passou o fim de semana tirando o mofo do quarto de {ator}",
+        "resumo": "passou o fim de semana tirando o mofo do quarto de {ator}", "costume": "presente",
         "resultado": {
           "texto": "Um sábado de água sanitária, balde e janela aberta. A bronquite não foi embora, mas passou a avisar antes de chegar.",
           "efeitos": {

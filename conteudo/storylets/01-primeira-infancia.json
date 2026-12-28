@@ -245,7 +245,7 @@
         "resumo": "passou a noite no pronto-socorro depois de uma queimadura",
         "resultado": {
           "texto": "Seis horas de espera, um enfermeiro gentil e uma pomada. Fica uma marquinha no braço.",
-          "efeitos": { "saude": -3, "aparencia": -1, "mae.vinculo": 2 }
+          "efeitos": { "agendar": [{"evento": "a_marquinha_no_braco", "em": [12, 15]}], "saude": -3, "aparencia": -1, "mae.vinculo": 2 }
         }
       },
       {
@@ -263,7 +263,7 @@
         "resumo": "foi {atendido|atendida} pela vizinha depois de uma queimadura",
         "resultado": {
           "texto": "Dez minutos de água corrente e nenhuma pasta de dente, por ordem da vizinha. Ela passou dois dias de curativo e não aceitou nem o bolo.",
-          "efeitos": {
+          "efeitos": { "agendar": [{"evento": "a_vizinha_do_curativo", "em": [11, 15]}],
             "saude": -2,
             "mae.vinculo": 1
           }
@@ -315,7 +315,7 @@
     "escolhas": [
       {
         "texto": "Pedir mais livros",
-        "resumo": "virou {leitor|leitora} de biblioteca antes dos sete anos",
+        "resumo": "virou {leitor|leitora} de biblioteca antes dos sete anos", "costume": "crianca",
         "resultado": {
           "texto": "A biblioteca da escola vira o seu lugar favorito. A bibliotecária guarda os lançamentos para você.",
           "efeitos": { "inteligencia": 4, "felicidade": 1 }
@@ -323,7 +323,7 @@
       },
       {
         "texto": "Ler os gibis do primo",
-        "resumo": "aprendeu a ler e foi direto para os gibis",
+        "resumo": "aprendeu a ler e foi direto para os gibis", "costume": "crianca",
         "resultado": {
           "texto": "Os gibis do primo duram uma semana. Você aprende o que é uma onomatopeia antes de saber o que é uma vírgula.",
           "efeitos": { "inteligencia": 2, "felicidade": 3 }
@@ -348,7 +348,7 @@
     "escolhas": [
       {
         "texto": "Reforço com a professora depois da aula",
-        "resumo": "fez reforço de leitura e alcançou a turma",
+        "resumo": "fez reforço de leitura e alcançou a turma", "costume": "crianca",
         "resultado": {
           "texto": "Três tardes por semana, sílaba por sílaba. No fim do ano, você lê a lista de chamada para a professora.",
           "efeitos": { "inteligencia": 3, "felicidade": -1, "mae.dinheiro": -1500 }
@@ -472,7 +472,7 @@
       },
       {
         "texto": "Preferir o futebol do recreio",
-        "resumo": "trocou o coral pelo futebol do recreio",
+        "resumo": "trocou o coral pelo futebol do recreio", "costume": "crianca",
         "resultado": {
           "texto": "O professor insiste uma vez, depois desiste. Você canta só no chuveiro, e muito bem.",
           "efeitos": { "saude": 1, "felicidade": 1 }

@@ -62,7 +62,7 @@
     "escolhas": [
       {
         "texto": "Ajudar o sábado inteiro",
-        "resumo": "ajudou {ator.quem} na mudança o sábado inteiro",
+        "resumo": "ajudou {ator.quem} na mudança o sábado inteiro", "costume": "presente",
         "resultado": {
           "texto": "Você carregou caixa até as costas pedirem arrego. No fim, pizza no chão da casa nova, sem cadeira, e {ator} dizendo que nunca ia esquecer.",
           "efeitos": { "saude": -1, "felicidade": -1, "ator.vinculo": 6, "ator.confianca": 3 }
@@ -80,7 +80,7 @@
       },
       {
         "texto": "Dizer que não vai dar",
-        "resumo": "disse a {ator.quem} que não dava para ajudar na mudança",
+        "resumo": "disse a {ator.quem} que não dava para ajudar na mudança", "costume": "ausente",
         "resultado": {
           "texto": "Você disse que tinha compromisso. {ator} disse \"tranquilo\", e a palavra ficou meio torta no ar.",
           "efeitos": { "ator.magoa": 7, "ator.vinculo": -2 }

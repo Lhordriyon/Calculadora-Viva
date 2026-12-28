@@ -9,8 +9,8 @@
     "texto": "No bairro, ninguém decide nada sem ouvir você: o padre quer saber da reforma da igreja, a vizinha do negócio do filho, e o vereador, discretamente, da próxima eleição.",
     "resumo": "viu o bairro inteiro pedir a sua opinião",
     "escolhas": [
-      { "texto": "Abrir a casa para quem pede", "resumo": "abriu a casa para quem pedia conselho", "resultado": { "texto": "Café passado, porta aberta e uma fila educada na calçada. O bairro saiu mais calmo; a sua tarde, nem tanto.", "efeitos": { "felicidade": 2, "eu.fama": 2, "dinheiro": -1000 } } },
-      { "texto": "Indicar quem você confia", "resumo": "indicou gente de confiança para quem pedia", "resultado": { "texto": "Você passou nomes e telefones. Quem foi bem indicado agradece; quem não foi, cobra.", "efeitos": { "eu.popularidade": 2, "felicidade": -1 } } },
+      { "texto": "Abrir a casa para quem pede", "resumo": "abriu a casa para quem pedia conselho", "costume": "rua", "resultado": { "texto": "Café passado, porta aberta e uma fila educada na calçada. O bairro saiu mais calmo; a sua tarde, nem tanto.", "efeitos": { "felicidade": 2, "eu.fama": 2, "dinheiro": -1000 } } },
+      { "texto": "Indicar quem você confia", "resumo": "indicou gente de confiança para quem pedia", "costume": "rua", "resultado": { "texto": "Você passou nomes e telefones. Quem foi bem indicado agradece; quem não foi, cobra.", "efeitos": { "eu.popularidade": 2, "felicidade": -1 } } },
       { "texto": "Pedir para ninguém contar que veio de você", "resumo": "aconselhou sem querer aparecer", "resultado": { "texto": "Você ajudou de longe. O conselho circulou; o seu nome, menos.", "efeitos": { "felicidade": 1, "eu.fama": -1 } } }
     ]
   },

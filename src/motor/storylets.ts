@@ -17,6 +17,7 @@ import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { morrerSePreciso } from './morte.ts';
 import { VARIOS } from './constantes.ts';
 import { temRelacao } from './relacoes.ts';
+import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
 import { aleatorio, comRamo } from './rng.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
 import type { Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
@@ -77,7 +78,7 @@ export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): 
       if (e.idade - ultima < (s.intervalo ?? INTERVALO_PADRAO)) return false;
     }
   }
-  return atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
+  return (!s.cobra || escolhasQueVoltam(e, s.cobra) !== null) && atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
 }
 
 /** As vendas da empresa que cada escolha faz (em qualquer desfecho dela). */
@@ -340,7 +341,9 @@ export function apresentarStorylet(
   marcarVisto(e, escrito, ator);
   const fator = escalaDe(e, escrito);
   const s = naEscala(escrito, fator);
-  const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined });
+  // A cena que cobra um costume cita as escolhas que o fizeram, e elas são a causa.
+  const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra) : null;
+  const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, ...(voltam ? { textos: { antes: textoDasEscolhas(voltam) } } : {}) });
   const opcoes = opcoesDoCartao(e, s, ator, ctx);
   if (opcoes.length > 0 && !opcoes.some((o) => o.disponivel)) opcoes[0]!.disponivel = true;
   e.pendente = {
@@ -348,7 +351,7 @@ export function apresentarStorylet(
     instancia: instanciaDe(s, ator),
     causa,
     texto: capitalizar(renderizar(s.texto, ctx)),
-    causas: [...new Set(causas)],
+    causas: [...new Set([...(voltam ?? []).map((h) => h.id), ...causas])],
     opcoes,
     marca: marcaDasOpcoes(escrito),
     ...(fator > 1 ? { escala: fator } : {}),
@@ -407,7 +410,8 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   const apelidos = base.fonte ? { fonte: base.fonte, ...ef.criados } : ef.criados;
   const ctx = contexto(e, { ator, valores: ef.valores, trechos: s.trechos, apelidos, ...(porque ? { textos: { porque: porque.texto } } : {}) });
   entrada.resumo = renderizar(s.resumo, ctx);
-  entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx) };
+  entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
+  if (s.cobra) entrada.cobra = s.cobra;
   entrada.resultado = textoDoDesfecho(e, resultado, ctx) + paraOndeFoi(e, reg);
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];

@@ -119,7 +119,7 @@
       },
       {
         "texto": "Recusar",
-        "resumo": "recusou propina de uma empreiteira",
+        "resumo": "recusou propina de uma empreiteira", "costume": "firme",
         "resultado": {
           "texto": "Ele saiu sorrindo do mesmo jeito. Na eleição seguinte, financiou o seu adversário.",
           "efeitos": { "eu.influencia": -3, "felicidade": 2 }
@@ -127,7 +127,7 @@
       },
       {
         "texto": "Denunciar à polícia",
-        "resumo": "denunciou uma oferta de propina",
+        "resumo": "denunciou uma oferta de propina", "costume": "firme",
         "resultado": {
           "texto": "Gravação, prisão do empresário e entrevista coletiva. Metade do Congresso parou de te cumprimentar.",
           "efeitos": { "eu.popularidade": 8, "eu.fama": 8, "eu.influencia": -6 }
@@ -226,7 +226,7 @@
       },
       {
         "texto": "Votar com a base",
-        "resumo": "votou com a base contra o partido",
+        "resumo": "votou com a base contra o partido", "costume": "firme",
         "resultado": {
           "texto": "O partido te tirou da comissão. A base encheu a sua caixa de mensagens de coração.",
           "efeitos": { "eu.influencia": -4, "eu.popularidade": 7 }

@@ -64,7 +64,7 @@
     "escolhas": [
       {
         "texto": "Ajudar os vizinhos de canoa",
-        "resumo": "ajudou os vizinhos na cheia do rio",
+        "resumo": "ajudou os vizinhos na cheia do rio", "costume": "rua",
         "resultado": {
           "texto": "Você passou a semana levando colchão, geladeira e uma avó brava de canoa. Voltou com o braço doendo e metade do bairro te devendo um favor.",
           "efeitos": { "saude": -1, "felicidade": 2 }
@@ -339,7 +339,7 @@
     "escolhas": [
       {
         "texto": "Ajudar a tirar a lama das casas",
-        "resumo": "ajudou os vizinhos depois da enchente",
+        "resumo": "ajudou os vizinhos depois da enchente", "costume": "rua",
         "resultado": {
           "texto": "Você passou o fim de semana de bota e rodo. A dona Cida da esquina te deu um bolo de fubá por mês durante um ano.",
           "efeitos": { "saude": -1, "felicidade": 2 }
@@ -448,7 +448,7 @@
     "escolhas": [
       {
         "texto": "Assinar a carteira",
-        "resumo": "assinou a carteira da diarista",
+        "resumo": "assinou a carteira da diarista", "costume": "rua",
         "resultado": {
           "texto": "Férias, décimo terceiro e FGTS. Custa mais, e ela passou a chegar cantando.",
           "efeitos": { "custo": 9000, "felicidade": 1 }
@@ -584,7 +584,7 @@
       },
       {
         "texto": "Respirar fundo e seguir",
-        "resumo": "respirou fundo e seguiu sem tratar a ansiedade",
+        "resumo": "respirou fundo e seguiu sem tratar a ansiedade", "costume": "calado",
         "resultado": {
           "texto": "Você foi assim mesmo e deu tudo certo. Na próxima, o coração disparou de novo, só que mais cedo.",
           "efeitos": { "felicidade": -3, "saude": -1 }

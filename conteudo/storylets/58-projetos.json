@@ -136,7 +136,7 @@
     "escolhas": [
       {
         "texto": "Fazer as contas com calma",
-        "resumo": "fez as contas do apartamento com calma",
+        "resumo": "fez as contas do apartamento com calma", "costume": "cauteloso",
         "resultado": { "texto": "Em casa, com a calculadora do celular, a varanda encolheu e o financiamento cresceu. Melhor saber agora.", "efeitos": { "inteligencia": 1, "felicidade": 1 } }
       },
       {
@@ -168,7 +168,7 @@
       },
       {
         "texto": "Guardar na gaveta mais um pouco",
-        "resumo": "guardou o plano de negócios na gaveta",
+        "resumo": "guardou o plano de negócios na gaveta", "costume": "cauteloso",
         "resultado": { "texto": "O plano foi para a gaveta, ao lado do manual da geladeira. Os dois esperam.", "efeitos": { "felicidade": -1 } }
       }
     ]
@@ -260,7 +260,7 @@
     "escolhas": [
       {
         "texto": "Arriscar mais nos investimentos",
-        "resumo": "arriscou mais nos investimentos atrás do primeiro milhão",
+        "resumo": "arriscou mais nos investimentos atrás do primeiro milhão", "costume": "risco",
         "resultado": { "texto": "Metade da renda fixa foi para as ações. Agora você confere o mercado antes do café, e às vezes no lugar dele.", "efeitos": { "realocar": { "de": "renda_fixa", "para": "acoes", "fracao": 0.5 } } }
       },
       {
@@ -270,7 +270,7 @@
       },
       {
         "texto": "Seguir no ritmo",
-        "resumo": "seguiu no ritmo atrás do primeiro milhão",
+        "resumo": "seguiu no ritmo atrás do primeiro milhão", "costume": "cauteloso",
         "resultado": { "texto": "Você decidiu que o milhão vem quando vier, e que até lá dá para viver.", "efeitos": { "felicidade": 1 } }
       }
     ]

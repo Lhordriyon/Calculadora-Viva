@@ -13,7 +13,7 @@
     "escolhas": [
       {
         "texto": "Ficar até terminar",
-        "resumo": "ficou até tarde para terminar o relatório de {ator.quem}",
+        "resumo": "ficou até tarde para terminar o relatório de {ator.quem}", "costume": "trabalho",
         "resultado": {
           "texto": "Você saiu às onze, com o prédio apagado e o vigia te chamando pelo nome. Na segunda, {ator} lembrou do seu nome também.",
           "efeitos": { "saude": -1, "felicidade": -2, "ator.vinculo": 6, "ator.confianca": 5 }
@@ -21,7 +21,7 @@
       },
       {
         "texto": "Negociar uma folga em troca",
-        "resumo": "trocou a hora extra por uma folga com {ator.quem}",
+        "resumo": "trocou a hora extra por uma folga com {ator.quem}", "costume": "folga",
         "teste": { "decide": "favor", "ajuste": 0.3 },
         "sucesso": {
           "texto": "{ator} topou, {porque}: relatório na segunda e folga na outra sexta. Você ainda não sabe se ganhou ou perdeu.",
@@ -34,7 +34,7 @@
       },
       {
         "texto": "Dizer que tem compromisso",
-        "resumo": "recusou a hora extra de {ator.quem}",
+        "resumo": "recusou a hora extra de {ator.quem}", "costume": "firme",
         "resultado": {
           "texto": "Você disse que tinha compromisso e foi para casa. {ator} disse \"claro, claro\", do jeito que quer dizer o contrário.",
           "efeitos": { "felicidade": 1, "ator.magoa": 6, "ator.confianca": -3 }
@@ -106,7 +106,7 @@
     "escolhas": [
       {
         "texto": "Mostrar o histórico de versões ali mesmo",
-        "resumo": "mostrou, na reunião, que o erro era de {ator.quem}",
+        "resumo": "mostrou, na reunião, que o erro era de {ator.quem}", "costume": "firme",
         "teste": { "atributo": "inteligencia", "dificuldade": 55 },
         "sucesso": {
           "texto": "Você mostrou a data, a hora e o nome. A sala ficou em silêncio, e {ator} pediu desculpas, baixinho, olhando para a planilha.",
@@ -119,7 +119,7 @@
       },
       {
         "texto": "Procurar o RH",
-        "resumo": "foi ao RH contra {ator.quem}",
+        "resumo": "foi ao RH contra {ator.quem}", "costume": "firme",
         "teste": { "chance": 0.4 },
         "sucesso": {
           "texto": "O RH ouviu, anotou e chamou {ator} para conversar. Na semana seguinte, a bronca virou bom-dia.",
@@ -132,7 +132,7 @@
       },
       {
         "texto": "Engolir em seco",
-        "resumo": "engoliu a culpa pelo erro de {ator.quem}",
+        "resumo": "engoliu a culpa pelo erro de {ator.quem}", "costume": "calado",
         "resultado": {
           "texto": "Você engoliu, e engolir dá azia. {ator} nunca tocou no assunto, mas te tratou melhor o resto do mês.",
           "efeitos": { "felicidade": -3, "saude": -1, "ator.vinculo": 3 }
@@ -197,7 +197,7 @@
     "escolhas": [
       {
         "texto": "Mandar um e-mail com cópia para a chefia",
-        "resumo": "mandou um e-mail à chefia sobre a ideia roubada por {ator.quem}",
+        "resumo": "mandou um e-mail à chefia sobre a ideia roubada por {ator.quem}", "costume": "firme",
         "teste": { "chance": 0.6 },
         "sucesso": {
           "texto": "O e-mail tinha o rascunho com data de três semanas antes. A chefia respondeu \"bem lembrado\", e {ator} parou de te dar bom-dia.",
@@ -210,7 +210,7 @@
       },
       {
         "texto": "Confrontar depois da reunião",
-        "resumo": "confrontou {ator.quem} pela ideia roubada",
+        "resumo": "confrontou {ator.quem} pela ideia roubada", "costume": "firme",
         "resultado": {
           "texto": "Você falou na copa, baixo e firme. {ator} jurou que foi coincidência e, na reunião seguinte, citou o seu nome duas vezes.",
           "efeitos": { "ator.magoa": 10, "ator.confianca": -8, "felicidade": 1 }
@@ -218,7 +218,7 @@
       },
       {
         "texto": "Deixar pra lá",
-        "resumo": "deixou pra lá a ideia roubada por {ator.quem}",
+        "resumo": "deixou pra lá a ideia roubada por {ator.quem}", "costume": "calado",
         "resultado": {
           "texto": "Você deixou pra lá. A ideia deu certo, e {ator} ganhou um troféu de acrílico com o seu raciocínio dentro.",
           "efeitos": { "felicidade": -3, "ator.vinculo": 2 }
@@ -341,7 +341,7 @@
       },
       {
         "texto": "Fingir que não entendeu",
-        "resumo": "fingiu não entender o convite de {ator.quem}",
+        "resumo": "fingiu não entender o convite de {ator.quem}", "costume": "calado",
         "resultado": {
           "texto": "Você respondeu \"jantar de equipe? Boa ideia!\" e chamou mais seis pessoas. {ator} pagou a sua parte, por vingança.",
           "efeitos": { "ator.vinculo": -2, "felicidade": 1 }
@@ -456,7 +456,7 @@
       },
       {
         "texto": "Rir e mudar de assunto",
-        "resumo": "riu e mudou de assunto quando {ator.quem} se declarou",
+        "resumo": "riu e mudou de assunto quando {ator.quem} se declarou", "costume": "calado",
         "resultado": {
           "texto": "Você riu, disse que era a caipirinha falando e foi buscar mais gelo. Na segunda, os dois fingiram que nada tinha acontecido, com muito talento.",
           "efeitos": { "ator.vinculo": 1, "felicidade": -1, "ator.magoa": 2 }

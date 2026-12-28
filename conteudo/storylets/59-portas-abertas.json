@@ -324,7 +324,7 @@
     "escolhas": [
       {
         "texto": "Voltar para casa",
-        "resumo": "voltou para casa numa sexta sem compromisso",
+        "resumo": "voltou para casa numa sexta sem compromisso", "costume": "folga",
         "resultado": {
           "texto": "Você dormiu de tarde, de sapato e tudo. Ninguém precisou de você, e isso deu mais trabalho do que parecia.",
           "efeitos": { "felicidade": 3, "eu.influencia": -1 }

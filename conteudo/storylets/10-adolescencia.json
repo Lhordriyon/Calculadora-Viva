@@ -23,7 +23,7 @@
       },
       {
         "texto": "Entrar em todos os grupos da turma",
-        "resumo": "entrou em todos os grupos da turma",
+        "resumo": "entrou em todos os grupos da turma", "costume": "crianca",
         "resultado": {
           "texto": "Você virou especialista em figurinha, fofoca e em responder \"kkkkk\" sem rir.",
           "efeitos": { "felicidade": 4, "inteligencia": -1 }
@@ -31,7 +31,7 @@
       },
       {
         "texto": "Baixar um aplicativo de estudo",
-        "resumo": "baixou um aplicativo de estudo e usou duas vezes",
+        "resumo": "baixou um aplicativo de estudo e usou duas vezes", "costume": "crianca",
         "resultado": {
           "texto": "Usou duas vezes. Mas usou, e isso já é mais do que a média.",
           "efeitos": { "inteligencia": 3 }
@@ -56,7 +56,7 @@
       },
       {
         "texto": "Recusar",
-        "resumo": "recusou o vape na festa",
+        "resumo": "recusou o vape na festa", "costume": "firme",
         "resultado": {
           "texto": "Alguém te chamou de careta. Você sobreviveu muito bem a isso.",
           "efeitos": { "felicidade": -1 }
@@ -84,7 +84,7 @@
         "resumo": "pediu verdade e se arrependeu",
         "resultado": {
           "texto": "Você contou que ainda dorme com um bicho de pelúcia. A escola inteira soube até segunda.",
-          "efeitos": { "felicidade": -1 }
+          "efeitos": { "agendar": [{"evento": "o_segredo_da_pelucia", "em": [6, 12]}], "felicidade": -1 }
         }
       },
       {
@@ -104,7 +104,7 @@
       },
       {
         "texto": "Fugir para o banheiro",
-        "resumo": "fugiu da brincadeira para o banheiro",
+        "resumo": "fugiu da brincadeira para o banheiro", "costume": "calado",
         "resultado": {
           "texto": "Ficou vinte minutos encarando o espelho e voltou quando o assunto já era outro.",
           "efeitos": { "felicidade": -2 }
@@ -250,7 +250,7 @@
     "escolhas": [
       {
         "texto": "Preferir só ouvir",
-        "resumo": "preferiu ouvir a banda a tocar nela",
+        "resumo": "preferiu ouvir a banda a tocar nela", "costume": "cauteloso",
         "resultado": {
           "texto": "Você virou {o|a} fã número um. Também {o único|a única}, mas isso é detalhe.",
           "efeitos": { "felicidade": 1 }
@@ -321,7 +321,7 @@
     "escolhas": [
       {
         "texto": "Maratonar séries",
-        "resumo": "passou o fim de semana maratonando séries",
+        "resumo": "passou o fim de semana maratonando séries", "costume": "folga",
         "resultado": {
           "texto": "Três temporadas, duas pizzas e nenhum arrependimento.",
           "efeitos": { "felicidade": 2 }
@@ -329,7 +329,7 @@
       },
       {
         "texto": "Dar uma festa",
-        "resumo": "deu uma festa com os pais viajando",
+        "resumo": "deu uma festa com os pais viajando", "costume": "risco",
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "A festa foi lendária. A casa sobreviveu. Quase toda.",

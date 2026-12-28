@@ -166,7 +166,7 @@
     "escolhas": [
       {
         "texto": "Ouvir as histórias dos mais velhos",
-        "resumo": "ouviu as histórias dos vizinhos no apagão",
+        "resumo": "ouviu as histórias dos vizinhos no apagão", "costume": "crianca",
         "resultado": {
           "texto": "Seu Zé contou da enchente de 1988 pela décima vez. Você descobriu que gostava de histórias.",
           "efeitos": { "inteligencia": 2, "felicidade": 2 }
@@ -174,7 +174,7 @@
       },
       {
         "texto": "Brincar de pique-esconde no escuro",
-        "resumo": "brincou de pique-esconde no apagão",
+        "resumo": "brincou de pique-esconde no apagão", "costume": "crianca",
         "resultado": {
           "texto": "Melhor pique-esconde da história do bairro. Um joelho ralado, zero arrependimentos.",
           "efeitos": { "felicidade": 3, "saude": -1, "amigo.vinculo": 3 }
@@ -203,7 +203,7 @@
     "escolhas": [
       {
         "texto": "Convidar a turma toda",
-        "resumo": "chamou a turma toda para o aniversário",
+        "resumo": "chamou a turma toda para o aniversário", "costume": "crianca",
         "resultado": {
           "texto": "Teve choro, briga por bexiga e o melhor parabéns da sua vida.",
           "efeitos": { "felicidade": 4, "amigo.vinculo": 3 }
@@ -211,7 +211,7 @@
       },
       {
         "texto": "Pedir só um presente grande",
-        "resumo": "trocou a festa por um presente grande",
+        "resumo": "trocou a festa por um presente grande", "costume": "crianca",
         "resultado": {
           "texto": "Sem festa, mas com a bicicleta dos sonhos. Você pedalou até o pôr do sol.",
           "efeitos": { "felicidade": 2, "saude": 2 }
@@ -265,7 +265,7 @@
       },
       {
         "texto": "Fazer o vulcão",
-        "resumo": "fez o vulcão de bicarbonato como todo mundo",
+        "resumo": "fez o vulcão de bicarbonato como todo mundo", "costume": "crianca",
         "resultado": {
           "texto": "O vulcão explodiu na hora certa e sujou a primeira fila. Sucesso garantido.",
           "efeitos": { "felicidade": 2 }
@@ -287,7 +287,7 @@
     "escolhas": [
       {
         "texto": "Deixar o dente",
-        "resumo": "deixou o dente para a fada",
+        "resumo": "deixou o dente para a fada", "costume": "crianca",
         "resultado": {
           "texto": "A fada pagou {pagamento}. Você ficou ric{o|a} por um dia.",
           "efeitos": { "dinheiro": 10, "felicidade": 2 }
@@ -295,7 +295,7 @@
       },
       {
         "texto": "Guardar o dente numa caixinha",
-        "resumo": "guardou o dente de leite numa caixinha",
+        "resumo": "guardou o dente de leite numa caixinha", "costume": "crianca",
         "resultado": {
           "texto": "Você guardou o dente \"para sempre\". Sumiu numa mudança, como tudo que é para sempre.",
           "efeitos": { "felicidade": 1, "mae.vinculo": 1 }
@@ -311,7 +311,7 @@
     "escolhas": [
       {
         "texto": "Coçar escondido",
-        "resumo": "coçou a catapora escondido",
+        "resumo": "coçou a catapora escondido", "costume": "crianca",
         "resultado": {
           "texto": "Ficou uma cicatriz na testa, em formato de bolinha. Você ainda olha para ela no espelho.",
           "efeitos": { "aparencia": -2, "felicidade": 1 }
@@ -319,7 +319,7 @@
       },
       {
         "texto": "Aguentar firme",
-        "resumo": "aguentou a catapora sem coçar",
+        "resumo": "aguentou a catapora sem coçar", "costume": "crianca",
         "resultado": {
           "texto": "Luva de meia, desenho animado e muita força de vontade. Saiu sem nenhuma marca.",
           "efeitos": { "saude": 1, "felicidade": -1 }
@@ -342,7 +342,7 @@
     "escolhas": [
       {
         "texto": "Aumentar o volume da TV",
-        "resumo": "aumentou a TV para não ouvir a briga dos pais",
+        "resumo": "aumentou a TV para não ouvir a briga dos pais", "costume": "crianca",
         "resultado": {
           "texto": "O desenho ficou alto demais. Funcionou mais ou menos.",
           "efeitos": { "felicidade": -2, "saude": -1 }
@@ -350,7 +350,7 @@
       },
       {
         "texto": "Entrar na cozinha",
-        "resumo": "entrou na cozinha no meio da briga dos pais",
+        "resumo": "entrou na cozinha no meio da briga dos pais", "costume": "crianca",
         "resultado": {
           "texto": "Eles pararam na hora. Ninguém explicou nada, mas a noite foi calma.",
           "efeitos": { "mae.vinculo": 2, "pai.vinculo": 2, "felicidade": -1 }
@@ -423,7 +423,7 @@
     "escolhas": [
       {
         "texto": "Ir para a escola puxada",
-        "resumo": "mudou para uma escola mais puxada",
+        "resumo": "mudou para uma escola mais puxada", "costume": "crianca",
         "resultado": {
           "texto": "Matemática mais difícil, uniforme mais caro e amigos novos que demoraram a chegar.",
           "efeitos": { "inteligencia": 4, "felicidade": -2, "amigo.vinculo": -6 }
@@ -431,7 +431,7 @@
       },
       {
         "texto": "Implorar para ficar",
-        "resumo": "implorou para ficar na escola dos amigos",
+        "resumo": "implorou para ficar na escola dos amigos", "costume": "crianca",
         "resultado": {
           "texto": "Funcionou. Você ficou com os amigos e com a sensação de ter ganhado uma guerra.",
           "efeitos": { "felicidade": 3, "amigo.vinculo": 4 }

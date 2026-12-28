@@ -16,7 +16,7 @@
     "escolhas": [
       {
         "texto": "Aceitar as quatro sugestões",
-        "resumo": "encheu a tarde livre com quatro compromissos",
+        "resumo": "encheu a tarde livre com quatro compromissos", "costume": "trabalho",
         "resultado": {
           "texto": "Você fez tudo e terminou às nove da noite. O aplicativo deu parabéns pela tarde livre.",
           "efeitos": {
@@ -27,7 +27,7 @@
       },
       {
         "texto": "Desligar o aviso e sair andando",
-        "resumo": "passou a tarde livre andando sem destino",
+        "resumo": "passou a tarde livre andando sem destino", "costume": "folga",
         "resultado": {
           "texto": "Você achou uma rua que não conhecia, a três quadras de casa. Tinha uma goiabeira na calçada.",
           "efeitos": {
@@ -38,7 +38,7 @@
       },
       {
         "texto": "Dar a tarde a quem cobre os outros",
-        "resumo": "deu a tarde livre a quem sempre cobria os outros",
+        "resumo": "deu a tarde livre a quem sempre cobria os outros", "costume": "rua",
         "resultado": {
           "texto": "Lúcia recusou duas vezes e aceitou na terceira. Dormiu. Disse que foi a melhor invenção da sua empresa.",
           "efeitos": {
@@ -67,7 +67,7 @@
     "escolhas": [
       {
         "texto": "Pagar a conta dela, em segredo: R$ 600",
-        "resumo": "pagou em segredo a conta de água de dona Ivone",
+        "resumo": "pagou em segredo a conta de água de dona Ivone", "costume": "rua",
         "condicoes": {
           "dinheiro": {
             "min": 600
@@ -85,7 +85,7 @@
       },
       {
         "texto": "Brigar por uma tarifa para o morro",
-        "resumo": "brigou por uma tarifa de água para o morro",
+        "resumo": "brigou por uma tarifa de água para o morro", "costume": "firme",
         "resultado": {
           "texto": "Foram sete reuniões. A tarifa saiu, e o morro inteiro aprendeu a ler a conta, linha por linha.",
           "efeitos": {
@@ -186,7 +186,7 @@
       },
       {
         "texto": "Juntar quem parou de andar na mesma rua",
-        "resumo": "juntou os vizinhos que tinham parado de andar",
+        "resumo": "juntou os vizinhos que tinham parado de andar", "costume": "rua",
         "resultado": {
           "texto": "Eram cinco, a duas portas de distância, sem saber. Agora andam devagar e falam rápido.",
           "efeitos": {
@@ -198,7 +198,7 @@
       },
       {
         "texto": "Ir com ele, uma vez",
-        "resumo": "foi até a praça com seu Osvaldo",
+        "resumo": "foi até a praça com seu Osvaldo", "costume": "rua",
         "resultado": {
           "texto": "Ele mostrou o banco de cada um dos quatro amigos. No fim, sentou no quinto e apontou o do lado para você.",
           "efeitos": {
@@ -628,7 +628,7 @@
       },
       {
         "texto": "Escrever “deixa” nos outros vinte e quatro",
-        "resumo": "perdoou o fiado do caderno de {ator}",
+        "resumo": "perdoou o fiado do caderno de {ator}", "costume": "rua",
         "resultado": {
           "texto": "A caneta acabou no décimo nono, e um vizinho emprestou outra. O nome dele era o vigésimo.",
           "efeitos": {
@@ -696,7 +696,7 @@
       },
       {
         "texto": "Deixar passar",
-        "resumo": "deixou passar a notícia errada sobre a escola",
+        "resumo": "deixou passar a notícia errada sobre a escola", "costume": "calado",
         "resultado": {
           "texto": "Em três dias, a cidade falava de outra coisa. A escola, não.",
           "efeitos": {
@@ -715,7 +715,7 @@
     "escolhas": [
       {
         "texto": "Escrever uma recomendação com o seu nome",
-        "resumo": "assinou uma recomendação para a moça da fila",
+        "resumo": "assinou uma recomendação para a moça da fila", "costume": "rua",
         "teste": {
           "chance": 0.6
         },
@@ -738,7 +738,7 @@
       },
       {
         "texto": "Levar o dono da loja à escola",
-        "resumo": "levou o dono da loja para assistir a uma aula",
+        "resumo": "levou o dono da loja para assistir a uma aula", "costume": "rua",
         "resultado": {
           "texto": "Ele ficou no fundo até as dez da noite. Não tinha vaga para dar. Saiu com uma ficha de matrícula.",
           "efeitos": {
@@ -1160,7 +1160,7 @@
     "escolhas": [
       {
         "texto": "Fazer outro desafio, maior",
-        "resumo": "repetiu o desafio das 24 horas, maior",
+        "resumo": "repetiu o desafio das 24 horas, maior", "costume": "risco",
         "condicoes": {
           "dinheiro": {
             "min": 3000000
@@ -1178,7 +1178,7 @@
       },
       {
         "texto": "Contratar quem cuide, por dez anos",
-        "resumo": "pagou dez anos de cuidado para o banheiro da rodoviária",
+        "resumo": "pagou dez anos de cuidado para o banheiro da rodoviária", "costume": "rua",
         "condicoes": {
           "dinheiro": {
             "min": 900000
@@ -1196,7 +1196,7 @@
       },
       {
         "texto": "Entregar a chave a quem usa",
-        "resumo": "entregou a chave do banheiro a quem trabalha na rodoviária",
+        "resumo": "entregou a chave do banheiro a quem trabalha na rodoviária", "costume": "rua",
         "resultado": {
           "texto": "Os motoristas fizeram uma escala. Tem uma briga por semana e papel todos os dias.",
           "efeitos": {

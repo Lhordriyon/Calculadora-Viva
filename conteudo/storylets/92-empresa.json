@@ -58,7 +58,7 @@
         "resumo": "fechou a própria empresa",
         "resultado": {
           "texto": "Você baixou a porta, devolveu a chave do ponto e guardou o carimbo numa gaveta. Empresa fechada não manda boleto; a saudade manda.",
-          "efeitos": { "fecharEmpresa": { "sobra": 0 }, "felicidade": -4 }
+          "efeitos": { "agendar": [{"evento": "o_carimbo_na_gaveta", "em": [2, 7]}], "fecharEmpresa": { "sobra": 0 }, "felicidade": -4 }
         }
       },
       {
@@ -153,7 +153,7 @@
       },
       {
         "texto": "Recusar e crescer devagar",
-        "resumo": "recusou um investidor-anjo",
+        "resumo": "recusou um investidor-anjo", "costume": "cauteloso",
         "resultado": {
           "texto": "Você agradeceu e seguiu com o próprio dinheiro. Cresce mais devagar, mas a empresa é toda sua.",
           "efeitos": { "felicidade": 1 }
@@ -299,7 +299,7 @@
     "escolhas": [
       {
         "texto": "Apostar no que ela não faz",
-        "resumo": "apostou no que o concorrente gigante não fazia",
+        "resumo": "apostou no que o concorrente gigante não fazia", "costume": "risco",
         "teste": { "atributo": "inteligencia", "dificuldade": 55 },
         "sucesso": {
           "texto": "Atendimento pelo nome, entrega no mesmo dia, cafezinho de cortesia: {empresa:o|a} {empresa} virou o lugar onde o gigante não chega.",
@@ -511,7 +511,7 @@
     "escolhas": [
       {
         "texto": "Continuar tirando",
-        "resumo": "continuou tirando dinheiro da empresa",
+        "resumo": "continuou tirando dinheiro da empresa", "costume": "risco",
         "resultado": {
           "texto": "Você disse que empresa existe para dar lucro ao dono. O financeiro anotou e foi atualizar o currículo.",
           "efeitos": { "felicidade": 1, "empresa.tracao": -2 }
@@ -683,7 +683,7 @@
       },
       {
         "texto": "Comprar concorrentes quebrados: {preco}",
-        "resumo": "comprou concorrentes quebrados na crise",
+        "resumo": "comprou concorrentes quebrados na crise", "costume": "risco",
         "condicoes": { "dinheiro": { "min": 100000 } },
         "bloqueio": "não tem {preco} na conta",
         "resultado": {
@@ -714,7 +714,7 @@
       },
       {
         "texto": "Virar a noite para aguentar",
-        "resumo": "virou noites para aguentar o produto que viralizou",
+        "resumo": "virou noites para aguentar o produto que viralizou", "costume": "trabalho",
         "resultado": {
           "texto": "Você e a equipe viraram três noites seguidas. O site aguentou; a sua coluna, não.",
           "efeitos": { "empresa.tracao": 6, "saude": -2 }

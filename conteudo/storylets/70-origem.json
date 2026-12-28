@@ -57,7 +57,7 @@
       },
       {
         "texto": "Dormir cedo para não sentir fome",
-        "resumo": "dormiu cedo para não sentir fome",
+        "resumo": "dormiu cedo para não sentir fome", "costume": "calado",
         "resultado": {
           "texto": "Funcionou até as três da manhã. Você nunca esqueceu esse barulho do estômago.",
           "efeitos": { "saude": -2, "felicidade": -3, "mae.vinculo": 3 }
@@ -402,7 +402,7 @@
     "escolhas": [
       {
         "texto": "Se esconder debaixo da coberta",
-        "resumo": "se escondeu das brigas dos pais",
+        "resumo": "se escondeu das brigas dos pais", "costume": "calado",
         "resultado": {
           "texto": "A coberta virou forte. O barulho, não.",
           "efeitos": { "felicidade": -3, "saude": -0.5 }
@@ -410,7 +410,7 @@
       },
       {
         "texto": "Ir para a casa da avó",
-        "resumo": "fugiu das brigas para a casa da avó",
+        "resumo": "fugiu das brigas para a casa da avó", "costume": "calado",
         "condicoes": { "avo.vivo": true },
         "bloqueio": "a avó não está mais aqui",
         "resultado": {
@@ -420,7 +420,7 @@
       },
       {
         "texto": "Ir até a sala e pedir que parem",
-        "resumo": "entrou no meio da briga dos pais e pediu que parassem",
+        "resumo": "entrou no meio da briga dos pais e pediu que parassem", "costume": "firme",
         "resultado": {
           "texto": "Os dois se calaram ao mesmo tempo, com vergonha. Naquela noite, funcionou. Você cresceu achando que era seu trabalho.",
           "efeitos": {
@@ -1125,7 +1125,7 @@
       },
       {
         "texto": "Recusar",
-        "resumo": "recusou sociedade num negócio",
+        "resumo": "recusou sociedade num negócio", "costume": "cauteloso",
         "resultado": {
           "texto": "Você agradeceu e seguiu. Às vezes passa na frente do lugar e confere se ainda está aberto.",
           "efeitos": { "felicidade": -0.5 }
@@ -1149,7 +1149,7 @@
     "escolhas": [
       {
         "texto": "Fazer um acordo de paz",
-        "resumo": "fez um acordo de paz com os irmãos",
+        "resumo": "fez um acordo de paz com os irmãos", "costume": "crianca",
         "resultado": {
           "texto": "Vocês dividiram as gavetas com fita crepe e nomes. Durou três semanas, um recorde.",
           "efeitos": { "felicidade": 1, "inteligencia": 1 }
@@ -1157,7 +1157,7 @@
       },
       {
         "texto": "Brigar pela cama de cima",
-        "resumo": "brigou com os irmãos pela cama de cima",
+        "resumo": "brigou com os irmãos pela cama de cima", "costume": "crianca",
         "resultado": {
           "texto": "Você ganhou a cama de cima e um galo na testa, nessa ordem.",
           "efeitos": { "felicidade": 2, "saude": -1 }

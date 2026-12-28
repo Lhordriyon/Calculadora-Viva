@@ -9,7 +9,7 @@
     "escolhas": [
       {
         "texto": "Alavancar",
-        "resumo": "alavancou os investimentos",
+        "resumo": "alavancou os investimentos", "costume": "risco",
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "O mercado subiu como o gestor prometeu. Você vendeu no topo e nunca mais atendeu a ligação dele, por superstição.",
@@ -24,7 +24,7 @@
       },
       {
         "texto": "Ficar como está",
-        "resumo": "recusou alavancar os investimentos",
+        "resumo": "recusou alavancar os investimentos", "costume": "cauteloso",
         "resultado": {
           "texto": "Você agradeceu, desligou e foi fazer café. O gestor mandou um áudio de quatro minutos que você nunca ouviu.",
           "efeitos": { "felicidade": 0.5 }
@@ -229,7 +229,7 @@
         "sucesso": {
           "texto": "A vaga saiu. {ator.quem} te mandou uma cesta de café da manhã e a frase \"te devo uma, para sempre\".",
           "resumo": "arrumou emprego para {ator.quem} na crise",
-          "efeitos": { "ator.vinculo": 10, "felicidade": 2 }
+          "efeitos": { "agendar": [{"evento": "a_vaga_que_volta", "em": [3, 8]}], "ator.vinculo": 10, "felicidade": 2 }
         },
         "fracasso": {
           "texto": "A empresa congelou as contratações no dia seguinte. Pelo menos {ator.quem} viu que você tentou.",
@@ -249,7 +249,7 @@
       },
       {
         "texto": "Dar força e pagar um almoço",
-        "resumo": "deu força para {ator.quem} na crise",
+        "resumo": "deu força para {ator.quem} na crise", "costume": "presente",
         "resultado": {
           "texto": "Um almoço longo, uma conversa franca e a promessa de que vai passar. Passou, mais devagar do que vocês queriam.",
           "efeitos": { "ator.vinculo": 3, "dinheiro": -150 }
@@ -313,7 +313,7 @@
     "escolhas": [
       {
         "texto": "Completar a renda todo mês",
-        "resumo": "passou a completar a aposentadoria de {ator.quem}",
+        "resumo": "passou a completar a aposentadoria de {ator.quem}", "costume": "presente",
         "condicoes": { "patrimonio": { "min": 8000 } },
         "bloqueio": "não sobra para completar a renda de ninguém",
         "resultado": {
@@ -327,7 +327,7 @@
       },
       {
         "texto": "Ajudar com as contas da casa",
-        "resumo": "ajudou {ator.quem} a organizar as contas na crise",
+        "resumo": "ajudou {ator.quem} a organizar as contas na crise", "costume": "presente",
         "resultado": {
           "texto": "Você sentou na mesa da cozinha, trocou a operadora, o plano do celular e a marca do café. Sobrou um pouco no fim do mês.",
           "efeitos": { "ator.vinculo": 5, "ator.saude": 2 }
@@ -335,7 +335,7 @@
       },
       {
         "texto": "Dizer que agora não dá",
-        "resumo": "disse que não podia ajudar com a aposentadoria de {ator.quem}",
+        "resumo": "disse que não podia ajudar com a aposentadoria de {ator.quem}", "costume": "ausente",
         "resultado": {
           "texto": "{ator.quem} disse que se vira, e se virou: voltou a costurar para fora, aos setenta e tantos.",
           "efeitos": { "ator.vinculo": -5, "felicidade": -1 }

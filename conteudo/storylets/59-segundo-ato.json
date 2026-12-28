@@ -356,7 +356,7 @@
       },
       {
         "texto": "Aproveitar o que construiu",
-        "resumo": "resolveu aproveitar o que tinha construído",
+        "resumo": "resolveu aproveitar o que tinha construído", "costume": "folga",
         "resultado": {
           "texto": "Você decidiu que o próximo sonho pode esperar. Dormiu até tarde numa terça-feira e não pediu desculpa a ninguém.",
           "efeitos": {
@@ -710,7 +710,7 @@
     "escolhas": [
       {
         "texto": "Entrar com tudo",
-        "resumo": "entrou com tudo no negócio que dobrava o dinheiro",
+        "resumo": "entrou com tudo no negócio que dobrava o dinheiro", "costume": "risco",
         "teste": {
           "chance": 0.45
         },
@@ -752,7 +752,7 @@
       },
       {
         "texto": "Recusar e seguir no seu ritmo",
-        "resumo": "recusou o negócio que dobrava o dinheiro",
+        "resumo": "recusou o negócio que dobrava o dinheiro", "costume": "cauteloso",
         "resultado": {
           "texto": "Você agradeceu e voltou para a renda fixa. A fortuna vem devagar, mas vem com nota fiscal.",
           "efeitos": {
@@ -793,7 +793,7 @@
       },
       {
         "texto": "Conversar com os garçons na cozinha",
-        "resumo": "passou o jantar dos ricos conversando com os garçons",
+        "resumo": "passou o jantar dos ricos conversando com os garçons", "costume": "rua",
         "resultado": {
           "texto": "Você acabou na cozinha, rindo com os garçons e comendo a sobremesa direto da travessa. Foi o melhor jantar da sua vida.",
           "efeitos": {
@@ -861,7 +861,7 @@
       },
       {
         "texto": "Tirar uma foto e seguir viagem",
-        "resumo": "tirou uma foto do lugar que viu e seguiu viagem",
+        "resumo": "tirou uma foto do lugar que viu e seguiu viagem", "costume": "cauteloso",
         "resultado": {
           "texto": "Você tirou a foto e seguiu. Lugar bonito tem em todo canto; o difícil é o lugar que é seu.",
           "efeitos": {
@@ -907,7 +907,7 @@
       },
       {
         "texto": "Sentir inveja, só um pouco",
-        "resumo": "sentiu um pouco de inveja do sítio do amigo",
+        "resumo": "sentiu um pouco de inveja do sítio do amigo", "costume": "calado",
         "resultado": {
           "texto": "Você sentiu inveja, só um pouco, e voltou para casa com mais vontade ainda. A inveja também serve de motor.",
           "efeitos": {
@@ -918,7 +918,7 @@
       },
       {
         "texto": "Aproveitar a rede, que é de graça",
-        "resumo": "aproveitou a rede do sítio do amigo",
+        "resumo": "aproveitou a rede do sítio do amigo", "costume": "folga",
         "resultado": {
           "texto": "Você dormiu na rede, acordou com um bem-te-vi e decidiu que o seu lugar pode esperar mais um pouco.",
           "efeitos": {

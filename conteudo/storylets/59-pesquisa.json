@@ -200,7 +200,7 @@
       },
       {
         "texto": "Ser voluntário na fila do posto",
-        "resumo": "foi voluntário na fila da vacina feita aqui",
+        "resumo": "foi voluntário na fila da vacina feita aqui", "costume": "rua",
         "resultado": {
           "texto": "Você perdeu um dia de trabalho distribuindo senha e água. Tomou a vacina no fim do turno, com a enfermeira do isopor.",
           "efeitos": { "saude": 3, "felicidade": 3, "dinheiro": -200 }
@@ -251,7 +251,7 @@
       },
       {
         "texto": "Ajudar nas horas vagas, sem dinheiro",
-        "resumo": "ajudou de graça a empresa nascida de uma patente daqui",
+        "resumo": "ajudou de graça a empresa nascida de uma patente daqui", "costume": "rua",
         "resultado": {
           "texto": "Você passou as noites de quinta montando planilha e testando protótipo na garagem. Ganhou um crachá de \"conselheiro\" e muito sono.",
           "efeitos": { "inteligencia": 2, "felicidade": -1, "eu.influencia": 1 }

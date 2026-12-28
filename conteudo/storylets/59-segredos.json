@@ -177,7 +177,7 @@
     "escolhas": [
       {
         "texto": "Abrir o jogo",
-        "resumo": "abriu o jogo sobre a dívida com {ator.quem}",
+        "resumo": "abriu o jogo sobre a dívida com {ator.quem}", "costume": "firme",
         "teste": { "decide": "ouvir" },
         "sucesso": {
           "texto": "{ator} pegou papel e caneta e fez as contas com você até meia-noite, {porque}. A dívida continuou do mesmo tamanho; o peso, não.",
@@ -219,7 +219,7 @@
     "escolhas": [
       {
         "texto": "Contar da bet",
-        "resumo": "contou da bet a {ator.quem}",
+        "resumo": "contou da bet a {ator.quem}", "costume": "firme",
         "teste": { "decide": "ouvir", "ajuste": -0.5 },
         "sucesso": {
           "texto": "{ator} pediu para ver o aplicativo e apagou junto com você, {porque}. Ficou a dívida e um pouco mais de vergonha.",
@@ -437,7 +437,7 @@
     "escolhas": [
       {
         "texto": "Contar a verdade",
-        "resumo": "contou a verdade da festa a {ator.quem}",
+        "resumo": "contou a verdade da festa a {ator.quem}", "costume": "firme",
         "resultado": {
           "texto": "Um mês sem celular e sem sábado. {ator} disse que o pior não foi a festa, foi a mentira, e você entendeu as duas coisas.",
           "efeitos": { "removerMarcas": ["ator.escondido_festa"], "ator.confianca": -5, "felicidade": -2 }
@@ -445,7 +445,7 @@
       },
       {
         "texto": "Dizer que a foto é antiga",
-        "resumo": "disse a {ator.quem} que a foto da festa era antiga",
+        "resumo": "disse a {ator.quem} que a foto da festa era antiga", "costume": "calado",
         "teste": { "chance": 0.3 },
         "sucesso": {
           "texto": "{ator} olhou a foto, olhou para você e deixou passar. Desta vez.",
@@ -509,7 +509,7 @@
       },
       {
         "texto": "Recusar",
-        "resumo": "recusou o esquema de {ator.quem}",
+        "resumo": "recusou o esquema de {ator.quem}", "costume": "firme",
         "resultado": {
           "texto": "{ator} riu, disse que era brincadeira e nunca mais te chamou para café.",
           "efeitos": { "ator.vinculo": -4, "felicidade": 1 }
@@ -517,7 +517,7 @@
       },
       {
         "texto": "Contar ao chefe",
-        "resumo": "contou ao chefe o esquema de {ator.quem}",
+        "resumo": "contou ao chefe o esquema de {ator.quem}", "costume": "firme",
         "resultado": {
           "texto": "{chefe} agradeceu e chamou {ator} para uma conversa de portas fechadas. {ator} continuou na firma e nunca mais te olhou do mesmo jeito.",
           "efeitos": { "chefe.confianca": 8, "chefe.vinculo": 4, "ator.magoa": 20, "ator.vinculo": -15 }

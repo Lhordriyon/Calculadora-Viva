@@ -37,7 +37,7 @@
       },
       {
         "texto": "Terminar numa conversa honesta",
-        "resumo": "terminou o namoro com {ator} numa conversa honesta",
+        "resumo": "terminou o namoro com {ator} numa conversa honesta", "costume": "firme",
         "resultado": {
           "texto": "Vocês conversaram até a pizza acabar, choraram um pouco e combinaram de não virar inimigos. Por enquanto, deu certo.",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 8, "felicidade": -4 }
@@ -45,7 +45,7 @@
       },
       {
         "texto": "Deixar morrer devagar",
-        "resumo": "deixou o namoro com {ator} morrer devagar",
+        "resumo": "deixou o namoro com {ator} morrer devagar", "costume": "ausente",
         "resultado": {
           "texto": "Ninguém terminou. Vocês pararam de marcar, depois de responder, depois de lembrar. Um dia, já tinha acabado.",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 14, "ator.confianca": -8, "felicidade": -3 }
@@ -87,7 +87,7 @@
       },
       {
         "texto": "Fingir que não viu",
-        "resumo": "fingiu não ver {ator.quem} no mercado",
+        "resumo": "fingiu não ver {ator.quem} no mercado", "costume": "calado",
         "resultado": {
           "texto": "Você deu meia-volta e passou dez minutos escolhendo tomate. {ator:Ele|Ela} viu você fingindo, claro.",
           "efeitos": { "ator.magoa": 3, "felicidade": -1 }
@@ -95,7 +95,7 @@
       },
       {
         "texto": "Pedir desculpas pelo que passou",
-        "resumo": "pediu desculpas a {ator.quem} pelo que passou",
+        "resumo": "pediu desculpas a {ator.quem} pelo que passou", "costume": "firme",
         "condicoes": { "ator.magoa": { "min": 15 } },
         "bloqueio": "não sobrou mágoa para desculpar",
         "teste": { "decide": "perdao" },
@@ -372,7 +372,7 @@
       },
       {
         "texto": "Passar a madrugada vendo as fotos",
-        "resumo": "passou a madrugada vendo as fotos de {ator.quem}",
+        "resumo": "passou a madrugada vendo as fotos de {ator.quem}", "costume": "calado",
         "resultado": {
           "texto": "Três anos de fotos depois, você sabia o nome do cachorro novo e da sogra. Acordou com olheira e sem orgulho nenhum.",
           "efeitos": { "felicidade": -2, "saude": -1 }

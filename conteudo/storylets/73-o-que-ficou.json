@@ -1,0 +1,873 @@
+[
+  {
+    "id": "o_luto_que_esperou",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "amigo",
+      "amor",
+      "filho"
+    ],
+    "condicoes": {
+      "ator.vivo": false
+    },
+    "texto": "[Domingo, fila do mercado. Tocou uma música que era {ator:dele|dela}, e você largou o carrinho no corredor do arroz.|Num domingo qualquer, você pôs um prato a mais na mesa: o de {ator}. Ficou olhando para ele até a comida esfriar.] O luto que você adiou tinha guardado o lugar na fila.",
+    "resumo": "encontrou o luto que tinha adiado por {ator}",
+    "escolhas": [
+      {
+        "texto": "Chorar ali mesmo",
+        "resumo": "chorou por {ator} no meio de um domingo",
+        "resultado": {
+          "texto": "Uma desconhecida ofereceu um lenço e não perguntou nada. Você dormiu a noite inteira pela primeira vez em muito tempo.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": 2
+          }
+        }
+      },
+      {
+        "texto": "Levar flores",
+        "resumo": "levou flores para {ator}",
+        "resultado": {
+          "texto": "Você contou as novidades em voz baixa. Eram muitas. Devia ter começado antes.",
+          "efeitos": {
+            "felicidade": 2.5,
+            "dinheiro": -80
+          }
+        }
+      },
+      {
+        "texto": "Voltar ao trabalho mais cedo",
+        "resumo": "fugiu de novo do luto por {ator}",
+        "costume": "trabalho",
+        "condicoes": {
+          "renda": {
+            "min": 1
+          },
+          "semMarcas": [
+            "aposentado"
+          ]
+        },
+        "bloqueio": "não há trabalho para onde voltar",
+        "resultado": {
+          "texto": "Na segunda, às seis, a sua luz já estava acesa. O luto é paciente e sabe o endereço da firma.",
+          "efeitos": {
+            "dinheiro": 1500,
+            "felicidade": -3.5,
+            "saude": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_que_ficou_no_armario",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "amigo",
+      "amor",
+      "filho"
+    ],
+    "condicoes": {
+      "ator.vivo": false
+    },
+    "texto": "Procurando um cobertor, você achou {ator:o casaco dele|o lenço dela}. [Ainda tem cheiro.|No bolso da memória, tudo no lugar.] O frio esperou um pouco.",
+    "resumo": "achou no armário o que guardou de {ator}",
+    "escolhas": [
+      {
+        "texto": "Usar num dia importante",
+        "resumo": "usou num dia importante o que era de {ator}",
+        "resultado": {
+          "texto": "Ninguém notou. Você notou o tempo todo, e o dia foi melhor por isso.",
+          "efeitos": {
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Dar a quem está com frio",
+        "resumo": "deu a quem tinha frio o que era de {ator}",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Serviu direitinho em alguém que nunca {ator:o|a} conheceu. {ator} teria dado antes.",
+          "efeitos": {
+            "felicidade": 2.5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Guardar de novo",
+        "resumo": "guardou de novo o que era de {ator}",
+        "resultado": {
+          "texto": "Voltou para o mesmo cabide. Há coisas que a gente não guarda: visita.",
+          "efeitos": {
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_dito_rindo",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "amigo",
+      "amor",
+      "filho"
+    ],
+    "condicoes": {
+      "ator.vivo": false
+    },
+    "texto": "\"Você reparou\", disse a terapeuta, \"que hoje falou de {ator} rindo?\" Você não tinha reparado. A quinta-feira ficou mais clara.",
+    "resumo": "falou de {ator} rindo na terapia",
+    "escolhas": [
+      {
+        "texto": "Agradecer e ter alta",
+        "resumo": "teve alta da terapia do luto",
+        "resultado": {
+          "texto": "Ela apertou a sua mão e disse que a porta não tinha tranca. A saudade foi com você, no banco do carona, de cinto.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Continuar indo",
+        "resumo": "continuou na terapia depois do luto",
+        "condicoes": {
+          "dinheiro": {
+            "min": 2400
+          },
+          "semMarcas": [
+            "faz_terapia"
+          ]
+        },
+        "bloqueio": "não cabe no bolso, ou você já faz",
+        "resultado": {
+          "texto": "Agora vocês falam de você, que era o assunto que faltava.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 1,
+            "dinheiro": -2400,
+            "marcas": [
+              "faz_terapia"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Contar a história que fez rir",
+        "resumo": "contou em casa a história engraçada de {ator}",
+        "resultado": {
+          "texto": "Riram alto demais para um jantar de semana. Pediram a outra, a do guarda-chuva.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "mae.vinculo": 3,
+            "irmao.vinculo": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_biscoito",
+    "apenasAgendado": true,
+    "ator": [
+      "irmao"
+    ],
+    "texto": "Sobrou um biscoito no prato. {ator} empurrou para o seu lado: \"vai, antes que vire guerra\". Vocês dois lembraram da mesma briga ao mesmo tempo.",
+    "resumo": "dividiu com {ator} a memória de uma briga",
+    "escolhas": [
+      {
+        "texto": "Partir ao meio",
+        "resumo": "dividiu o último biscoito com {ator}",
+        "resultado": {
+          "texto": "A metade maior ficou com {ator:ele|ela}. Você viu. {ator:Ele|Ela} viu que você viu.",
+          "efeitos": {
+            "ator.vinculo": 7,
+            "ator.magoa": -5,
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Comer inteiro, olhando nos olhos",
+        "resumo": "comeu o último biscoito na frente de {ator}",
+        "resultado": {
+          "texto": "Foi a melhor piada do almoço, e {ator} já planeja a vingança para o Natal.",
+          "efeitos": {
+            "ator.vinculo": 4,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir desculpas pela briga antiga",
+        "resumo": "pediu desculpas a {ator} pela briga de criança",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Que briga?\", mentiu {ator}, e passou o café.",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "ator.magoa": -10,
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_marquinha_no_braco",
+    "apenasAgendado": true,
+    "texto": "Perguntaram da marquinha no seu braço. Você não lembra do dia, só da história: a toalha, a garrafa de café e a noite no pronto-socorro.",
+    "resumo": "contou de onde veio a marca no braço",
+    "escolhas": [
+      {
+        "texto": "Contar a verdade",
+        "resumo": "contou a verdade sobre a marca no braço",
+        "resultado": {
+          "texto": "\"Puxei a toalha para ver o que tinha em cima.\" Disseram que você não mudou nada.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que foi um tubarão",
+        "resumo": "disse que a marca no braço era de tubarão",
+        "resultado": {
+          "texto": "Um tubarão pequeno, você explicou, para ser honest{o|a}. A história correu mais que o tubarão.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.popularidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Perguntar à sua mãe como foi",
+        "resumo": "perguntou à mãe sobre a noite no pronto-socorro",
+        "costume": "presente",
+        "condicoes": {
+          "mae.vivo": true
+        },
+        "bloqueio": "ela não está mais aqui para contar",
+        "resultado": {
+          "texto": "Ela contou as seis horas de espera, minuto a minuto. No fim, segurou o seu braço, bem ali.",
+          "efeitos": {
+            "mae.vinculo": 7,
+            "felicidade": 2.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vizinha_do_curativo",
+    "apenasAgendado": true,
+    "texto": "A vizinha enfermeira, que cuidou da sua queimadura quando você era pequen{o|a}, torceu o pé na escada. Ela ainda lembra que você não chorou. Você não lembra de nada, e o pé dela está do tamanho de um melão.",
+    "resumo": "soube que a vizinha do curativo se machucou",
+    "escolhas": [
+      {
+        "texto": "Fazer o curativo dela",
+        "resumo": "fez o curativo da vizinha que tinha cuidado de você",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Sem pasta de dente\", ela mandou, trinta vezes. O curativo ficou torto e aprovado.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2,
+            "inteligencia": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Levar um bolo",
+        "resumo": "levou o bolo que a vizinha não tinha aceitado",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Desta vez ela aceitou. \"Demorou\", disse, já cortando.",
+          "efeitos": {
+            "felicidade": 3,
+            "dinheiro": -40
+          }
+        }
+      },
+      {
+        "texto": "Mandar melhoras pela sua mãe",
+        "resumo": "mandou melhoras para a vizinha do curativo",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "O recado chegou. Ela disse que mandava um beijo para \"aquele bracinho\".",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_segredo_da_pelucia",
+    "apenasAgendado": true,
+    "texto": "Anos depois do verdade ou consequência, você ganhou um presente anônimo: um bicho de pelúcia, com um bilhete. \"Eu também dormia com um. Nunca tive coragem de dizer.\"",
+    "resumo": "recebeu uma pelúcia de alguém que guardou o seu segredo",
+    "escolhas": [
+      {
+        "texto": "Descobrir quem mandou",
+        "resumo": "descobriu quem mandou a pelúcia",
+        "resultado": {
+          "texto": "Era a pessoa que mais tinha rido. Pediu desculpas com dez anos de atraso, e valeram do mesmo jeito.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Pôr na estante, à vista",
+        "resumo": "pôs a pelúcia na estante",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Quem repara, pergunta. Quem pergunta acaba contando a sua própria.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Passar adiante",
+        "resumo": "deu a pelúcia a uma criança",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Ela já escolheu o nome e o lado da cama.",
+          "efeitos": {
+            "felicidade": 2.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_segunda_feira",
+    "apenasAgendado": true,
+    "texto": "Primeira segunda-feira de aposentadoria. Você acordou às seis, fez o café e sentou, pront{o|a}. Às sete, percebeu que não havia para o quê.",
+    "resumo": "viveu a primeira segunda-feira de aposentadoria",
+    "escolhas": [
+      {
+        "texto": "Voltar para a cama, de propósito",
+        "resumo": "dormiu até tarde na primeira segunda de aposentadoria",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Foi o melhor sono em quarenta anos. Na terça, você já tinha técnica.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Sair para andar e ver no que dá",
+        "resumo": "saiu para andar na primeira segunda de aposentadoria",
+        "costume": "rua",
+        "resultado": {
+          "texto": "O bairro tem uma vida inteira às dez da manhã, e ninguém tinha avisado. Voltou com pão e dois nomes novos.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "saude": 2,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Passar no trabalho para um café",
+        "resumo": "voltou ao trabalho para um café na primeira segunda",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Foram gentis. Sua mesa já tinha a caneca de outra pessoa. O café continuava ruim, e isso ajudou.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tem_medico_a_bordo",
+    "idade": [
+      25,
+      88
+    ],
+    "condicoes": {
+      "marcas": [
+        "medicina"
+      ]
+    },
+    "peso": 6,
+    "tensao": 2,
+    "texto": "\"Tem algum médico aí?\", gritaram no ônibus parado. Você olhou em volta, esperando que alguém se levantasse. Depois lembrou do que estudou.",
+    "resumo": "foi chamad{o|a} para uma emergência na rua",
+    "escolhas": [
+      {
+        "texto": "Levantar e assumir",
+        "resumo": "atendeu uma emergência dentro do ônibus",
+        "resultado": {
+          "texto": "Era o coração, e deu tempo. O ônibus inteiro bateu palmas, e o motorista desviou a rota até o hospital sem perguntar a ninguém.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Orientar por quem está perto",
+        "resumo": "orientou de longe uma emergência no ônibus",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Você deu as ordens, e uma moça de quinze anos cumpriu todas. Ela disse que agora sabe o que quer ser.",
+          "efeitos": {
+            "felicidade": 4.5,
+            "eu.popularidade": 2,
+            "inteligencia": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Esperar o SAMU em silêncio",
+        "resumo": "não disse que era da medicina numa emergência",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Chegaram em nove minutos, e deu tudo certo. Os nove minutos ainda não acabaram para você.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cadeira_da_quinta",
+    "idade": [
+      20,
+      85
+    ],
+    "ator": [
+      "amigo",
+      "irmao",
+      "colega"
+    ],
+    "condicoes": {
+      "marcas": [
+        "faz_terapia"
+      ],
+      "ator.vinculo": {
+        "min": 25
+      }
+    },
+    "peso": 6,
+    "tensao": 2,
+    "texto": "Na sala de espera da terapia, alguém que você conhece fingia ler uma revista de cabeça para baixo. Era a primeira vez {ator:dele|dela}. Era {ator}.",
+    "resumo": "encontrou {ator.quem} na sala de espera da terapia",
+    "escolhas": [
+      {
+        "texto": "Sentar do lado",
+        "resumo": "sentou ao lado de {ator.quem} na sala de espera",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Funciona?\", perguntou. \"Às quintas\", você respondeu. Vocês riram, e a revista desvirou.",
+          "efeitos": {
+            "ator.vinculo": 8,
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Fingir que também lê",
+        "resumo": "fingiu não ver {ator.quem} na sala de espera",
+        "resultado": {
+          "texto": "Por delicadeza. À noite chegou uma mensagem: \"obrigad{ator:o|a} por não perguntar. Agora pode perguntar\".",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Oferecer uma carona de volta",
+        "resumo": "deu carona a {ator.quem} depois da terapia",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ninguém falou nada por oito quarteirões. No nono, falaram de tudo.",
+          "efeitos": {
+            "ator.vinculo": 7,
+            "ator.magoa": -6,
+            "felicidade": 2.5,
+            "dinheiro": -20
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_do_hemocentro",
+    "idade": [
+      20,
+      80
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "doador",
+          "min": 3
+        }
+      ]
+    },
+    "peso": 6,
+    "tensao": 2,
+    "texto": "Chegou uma carta do hemocentro, sem nome, como manda a regra: \"a bolsa daquele dia foi para uma cirurgia. Hoje fiz sete anos. A minha mãe que está escrevendo\".",
+    "resumo": "recebeu a carta de quem ganhou o seu sangue",
+    "escolhas": [
+      {
+        "texto": "Doar de novo na mesma tarde",
+        "resumo": "doou sangue de novo por causa de uma carta",
+        "costume": "rua",
+        "resultado": {
+          "texto": "A enfermeira perguntou o motivo. Você mostrou a carta, e ela precisou sair um minuto.",
+          "efeitos": {
+            "felicidade": 5,
+            "saude": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Levar a turma do trabalho",
+        "resumo": "levou um grupo para doar sangue",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Foram onze. Dois desmaiaram, um deles o que mais tinha feito piada no caminho.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 4,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Guardar a carta na carteira",
+        "resumo": "guardou na carteira a carta do hemocentro",
+        "resultado": {
+          "texto": "Nos dias ruins, ela pesa um pouco. Para o lado bom.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_caderno_lido",
+    "idade": [
+      61,
+      99
+    ],
+    "condicoes": {
+      "marcas": [
+        "escreveu_memorias"
+      ]
+    },
+    "peso": 8,
+    "tensao": 2,
+    "texto": "Alguém da família achou o caderno das suas memórias e leu inteiro, numa noite. De manhã, veio com uma pergunta só: \"por que você nunca me contou a página quarenta?\"",
+    "resumo": "teve as próprias memórias lidas pela família",
+    "escolhas": [
+      {
+        "texto": "Contar agora, com calma",
+        "resumo": "contou à família a página quarenta das memórias",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Levou dois cafés e uma caixa de lenços. A página quarenta agora tem duas pessoas.",
+          "efeitos": {
+            "felicidade": 5,
+            "filho.vinculo": 6,
+            "irmao.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Pedir que escreva a próxima",
+        "resumo": "passou o caderno das memórias a quem o leu",
+        "resultado": {
+          "texto": "A letra muda na página noventa e três. A história, não.",
+          "efeitos": {
+            "felicidade": 4.5,
+            "filho.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Dizer que ali exagerou",
+        "resumo": "disse que tinha exagerado nas memórias",
+        "costume": "calado",
+        "resultado": {
+          "texto": "\"Tudo bem\", respondeu, e não acreditou. A página ficou com uma orelha dobrada.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_jantar_sem_celular",
+    "apenasAgendado": true,
+    "ator": [
+      "filho"
+    ],
+    "texto": "{ator} apareceu na cozinha às onze da noite, sem fone e sem celular, e sentou. Não disse nada. Aos catorze eram monossílabos; agora é um silêncio com assunto dentro.",
+    "resumo": "viu {ator} sentar na cozinha com assunto",
+    "escolhas": [
+      {
+        "texto": "Esquentar comida e esperar",
+        "resumo": "esquentou comida e esperou {ator} falar",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Falou no segundo prato. Era sobre a vida, disfarçada de pergunta sobre a faculdade. Foram dormir às duas.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 7,
+            "ator.confianca": 8
+          }
+        }
+      },
+      {
+        "texto": "Perguntar o que houve",
+        "resumo": "perguntou a {ator} o que tinha acontecido",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Nada.\" Depois de um minuto: \"tudo\". E veio tudo.",
+          "efeitos": {
+            "felicidade": 2.5,
+            "ator.vinculo": 5,
+            "ator.confianca": 3
+          }
+        }
+      },
+      {
+        "texto": "Dar boa-noite e subir",
+        "resumo": "deu boa-noite a {ator} e foi dormir",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "De manhã, o prato estava lavado, e a cadeira, no lugar. O assunto subiu com {ator:ele|ela}.",
+          "efeitos": {
+            "ator.vinculo": -5,
+            "ator.confianca": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_celular_na_gaveta",
+    "apenasAgendado": true,
+    "ator": [
+      "filho"
+    ],
+    "texto": "{ator} achou na gaveta o celular que você confiscou anos atrás. Carregou, ligou e ficou lendo as mensagens que chegaram naqueles três dias. Havia uma, de alguém que se mudou, perguntando por que {ator:ele|ela} não respondia.",
+    "resumo": "viu {ator} achar o celular confiscado",
+    "escolhas": [
+      {
+        "texto": "Pedir desculpas",
+        "resumo": "pediu desculpas a {ator} pelo celular",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Você não tinha como saber.\" Não tinha mesmo. Pediu desculpas assim mesmo, e isso contou.",
+          "efeitos": {
+            "ator.magoa": -12,
+            "ator.vinculo": 5,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Ajudar a achar a pessoa",
+        "resumo": "ajudou {ator} a achar quem tinha mandado a mensagem",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Uma tarde de busca e um \"oi, desculpa a demora\". A resposta veio em dois minutos, com anos de assunto.",
+          "efeitos": {
+            "ator.vinculo": 8,
+            "ator.magoa": -10,
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que foi para o bem",
+        "resumo": "disse a {ator} que o confisco tinha sido para o bem",
+        "resultado": {
+          "texto": "{ator} guardou o aparelho no bolso. \"Eu sei\", disse, do jeito de quem ainda está decidindo.",
+          "efeitos": {
+            "ator.magoa": 5,
+            "ator.confianca": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_giria_de_volta",
+    "apenasAgendado": true,
+    "ator": [
+      "filho"
+    ],
+    "texto": "{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. Os amigos {ator:dele|dela} agora falam assim. Ninguém sabe de onde veio.",
+    "resumo": "viu a própria gíria errada voltar por {ator}",
+    "escolhas": [
+      {
+        "texto": "Exigir os direitos autorais",
+        "resumo": "cobrou de {ator} os direitos autorais da gíria",
+        "resultado": {
+          "texto": "Foram pagos em pizza, no domingo, com todos os amigos juntos. Você foi apresentad{o|a} como \"a fonte\".",
+          "efeitos": {
+            "felicidade": 4.5,
+            "ator.vinculo": 7,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Usar outra, pior",
+        "resumo": "respondeu a {ator} com uma gíria ainda pior",
+        "resultado": {
+          "texto": "{ator} saiu do grupo. Voltou em quatro minutos, só para usar a nova.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 5
+          }
+        }
+      },
+      {
+        "texto": "Fingir que não lembra",
+        "resumo": "fingiu para {ator} não lembrar da gíria",
+        "costume": "calado",
+        "resultado": {
+          "texto": "{ator} mandou o vídeo daquele dia. Tinha guardado todo esse tempo.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.vinculo": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vaga_que_volta",
+    "apenasAgendado": true,
+    "ator": [
+      "amigo",
+      "amor",
+      "filho"
+    ],
+    "texto": "Lembra da vaga que você conseguiu para {ator.quem} na crise? {ator:Ele|Ela} agora contrata. E ligou: \"tem um lugar aqui com a sua cara, e desta vez sou eu que indico\".",
+    "resumo": "recebeu de {ator.quem} a indicação de volta",
+    "escolhas": [
+      {
+        "texto": "Aceitar a indicação",
+        "resumo": "aceitou a vaga indicada por {ator.quem}",
+        "condicoes": {
+          "renda": {
+            "min": 1
+          },
+          "semMarcas": [
+            "aposentado"
+          ]
+        },
+        "bloqueio": "você não está mais nessa corrida",
+        "resultado": {
+          "texto": "No primeiro dia, {ator} apresentou você como \"a pessoa por quem eu estou aqui\". O crachá veio com o nome certo.",
+          "efeitos": {
+            "rendaFator": 1.08,
+            "felicidade": 4,
+            "ator.vinculo": 6
+          }
+        }
+      },
+      {
+        "texto": "Passar a vaga adiante",
+        "resumo": "passou adiante a vaga que {ator.quem} ofereceu",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Foi para a filha de um vizinho. {ator} riu: \"é assim que essa história começou\".",
+          "efeitos": {
+            "felicidade": 3.5,
+            "eu.popularidade": 3,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Cobrar só o almoço",
+        "resumo": "trocou por um almoço a dívida de {ator.quem}",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Durou três horas, e {ator:ele|ela} pagou. Vocês combinaram de dever de novo no mês que vem.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.vinculo": 7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_carimbo_na_gaveta",
+    "apenasAgendado": true,
+    "texto": "No fundo da gaveta, o carimbo da empresa que você fechou, com um resto de tinta. Você carimbou um papel só para ver. Saiu inteiro, com CNPJ e tudo.",
+    "resumo": "achou o carimbo da empresa que tinha fechado",
+    "escolhas": [
+      {
+        "texto": "Ligar para quem trabalhava lá",
+        "resumo": "ligou para quem trabalhava na empresa fechada",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Um abriu a própria loja, com o que aprendeu ali. \"Lá eu aprendi até a fechar direito\", disse, e era elogio.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Anotar o que faria diferente",
+        "resumo": "anotou o que faria diferente na empresa fechada",
+        "resultado": {
+          "texto": "Deu página e meia. A meia página era sobre dinheiro; a página, sobre ouvir o contador.",
+          "efeitos": {
+            "inteligencia": 2.5,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Carimbar a caixa e guardar",
+        "resumo": "guardou de vez o carimbo da empresa fechada",
+        "resultado": {
+          "texto": "A caixa ficou com cara de coisa importante. Foi o último documento que ela emitiu.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  }
+]

@@ -265,7 +265,7 @@
       },
       {
         "texto": "Procurar uma casa de repouso",
-        "resumo": "levou {ator} para uma casa de repouso",
+        "resumo": "levou {ator} para uma casa de repouso", "costume": "ausente",
         "resultado": {
           "texto": "Um lugar bom, com jardim e bingo às quintas. {ator} ficou magoad{ator:o|a} no primeiro mês e fez amizades no segundo.",
           "efeitos": { "dinheiro": -15000, "ator.vinculo": -6 }
@@ -645,7 +645,7 @@
     "escolhas": [
       {
         "texto": "Ir a pé",
-        "resumo": "foi a pé para o trabalho na greve de ônibus",
+        "resumo": "foi a pé para o trabalho na greve de ônibus", "costume": "trabalho",
         "resultado": {
           "texto": "Uma hora e meia de caminhada e uma bolha no calcanhar. Você chegou suad{o|a} e herói{|na} da firma.",
           "efeitos": { "saude": 0.5, "felicidade": -1 }
@@ -680,7 +680,7 @@
     "escolhas": [
       {
         "texto": "Ver com a família toda",
-        "resumo": "viu a Copa com a família toda",
+        "resumo": "viu a Copa com a família toda", "costume": "crianca",
         "resultado": {
           "texto": "Pipoca no tapete, a tia rezando e um primo que sabe a escalação de 1994. No gol, o cachorro foi parar debaixo da cama.",
           "efeitos": { "felicidade": 3, "mae.vinculo": 2 }
@@ -688,7 +688,7 @@
       },
       {
         "texto": "Trocar figurinha na calçada",
-        "resumo": "completou o álbum da Copa na calçada",
+        "resumo": "completou o álbum da Copa na calçada", "costume": "crianca",
         "resultado": {
           "texto": "Você deu três repetidas por uma brilhante. Foi um mau negócio e uma ótima tarde.",
           "efeitos": { "felicidade": 2, "amigo.vinculo": 3 }
@@ -696,7 +696,7 @@
       },
       {
         "texto": "Jogar bola na rua na hora do jogo",
-        "resumo": "jogou bola na rua enquanto o país via a Copa",
+        "resumo": "jogou bola na rua enquanto o país via a Copa", "costume": "crianca",
         "resultado": {
           "texto": "Rua vazia, gol de chinelo e grito de gol saindo de todas as janelas. Era como jogar com torcida.",
           "efeitos": { "saude": 1.5, "felicidade": 1 }
@@ -715,7 +715,7 @@
     "escolhas": [
       {
         "texto": "Ver com a família toda",
-        "resumo": "viu a Copa com a família toda",
+        "resumo": "viu a Copa com a família toda", "costume": "presente",
         "resultado": {
           "texto": "Churrasco, gritaria e um tio que comenta mais que o narrador. O resultado foi o de sempre: alguém chorou.",
           "efeitos": { "felicidade": 3, "mae.vinculo": 2 }
@@ -723,7 +723,7 @@
       },
       {
         "texto": "Ver no bar com os amigos",
-        "resumo": "viu a Copa no bar com os amigos",
+        "resumo": "viu a Copa no bar com os amigos", "costume": "folga",
         "resultado": {
           "texto": "Telão, cerveja e um abraço em desconhecidos no gol. A rouquidão durou a semana.",
           "efeitos": { "felicidade": 3, "amigo.vinculo": 3, "saude": -0.3 }
@@ -731,7 +731,7 @@
       },
       {
         "texto": "Ignorar e trabalhar",
-        "resumo": "trabalhou enquanto o país via a Copa",
+        "resumo": "trabalhou enquanto o país via a Copa", "costume": "trabalho",
         "resultado": {
           "texto": "Você foi a única pessoa no escritório. O silêncio era tão grande que dava para ouvir os fogos de três bairros.",
           "efeitos": { "dinheiro": 500, "felicidade": -1 }
@@ -792,7 +792,7 @@
     "escolhas": [
       {
         "texto": "Doar e compartilhar",
-        "resumo": "doou e compartilhou a vaquinha do vizinho",
+        "resumo": "doou e compartilhou a vaquinha do vizinho", "costume": "rua",
         "resultado": {
           "texto": "Você mandou um valor que doeu um pouco e compartilhou com todo mundo. A vaquinha bateu a meta em três dias.",
           "efeitos": { "dinheiro": -300, "felicidade": 2 }
@@ -800,7 +800,7 @@
       },
       {
         "texto": "Organizar uma rifa",
-        "resumo": "organizou uma rifa para ajudar o vizinho",
+        "resumo": "organizou uma rifa para ajudar o vizinho", "costume": "rua",
         "resultado": {
           "texto": "Você rifou uma cesta, um vale-churrasco e uma garrafa misteriosa. Arrecadou o dobro, e ganhou o respeito da rua.",
           "efeitos": { "felicidade": 3, "inteligencia": 0.5, "saude": -0.3 }

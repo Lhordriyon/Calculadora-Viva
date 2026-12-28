@@ -49,7 +49,7 @@
       },
       {
         "texto": "Dar desconto no aluguel",
-        "resumo": "deu desconto no aluguel para um inquilino exemplar",
+        "resumo": "deu desconto no aluguel para um inquilino exemplar", "costume": "rua",
         "resultado": {
           "texto": "Ele chorou ao telefone. Você perdeu um pouco por mês e ganhou alguém que cuida do imóvel como se fosse dele.",
           "efeitos": { "felicidade": 3, "dinheiro": -2000 }
@@ -68,7 +68,7 @@
     "escolhas": [
       {
         "texto": "Virar síndic{o|a}",
-        "resumo": "virou síndic{o|a} do prédio",
+        "resumo": "virou síndic{o|a} do prédio", "costume": "rua",
         "resultado": {
           "texto": "Você ganhou isenção da taxa e um grupo de mensagens que apita às duas da manhã.",
           "efeitos": { "dinheiro": 4000, "felicidade": -3, "inteligencia": 1 }
@@ -303,7 +303,7 @@
     "escolhas": [
       {
         "texto": "Costurar entre os carros",
-        "resumo": "costurou o trânsito de moto na chuva",
+        "resumo": "costurou o trânsito de moto na chuva", "costume": "risco",
         "teste": { "chance": 0.85 },
         "sucesso": { "texto": "Chegou na hora, molhado e vitorioso.", "efeitos": { "felicidade": 2 } },
         "fracasso": {
@@ -313,7 +313,7 @@
       },
       {
         "texto": "Parar num posto e esperar",
-        "resumo": "esperou a chuva passar num posto",
+        "resumo": "esperou a chuva passar num posto", "costume": "cauteloso",
         "resultado": {
           "texto": "Café de posto e meia hora de atraso. Chegou sec{o|a} e com desculpa pronta.",
           "efeitos": { "felicidade": -1 }

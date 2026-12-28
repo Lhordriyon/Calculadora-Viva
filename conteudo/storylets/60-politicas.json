@@ -16,7 +16,7 @@
     "escolhas": [
       {
         "texto": "Levar café para a turma",
-        "resumo": "levou café para a turma da obra",
+        "resumo": "levou café para a turma da obra", "costume": "rua",
         "resultado": {
           "texto": "No terceiro café, perguntaram se a sua calçada precisava de rampa. Precisava.",
           "efeitos": {
@@ -67,7 +67,7 @@
     "escolhas": [
       {
         "texto": "Fazer uma feira embaixo dele",
-        "resumo": "ajudou a montar uma feira embaixo do viaduto parado",
+        "resumo": "ajudou a montar uma feira embaixo do viaduto parado", "costume": "rua",
         "resultado": {
           "texto": "Sombra grátis, público garantido. Aos sábados, o viaduto finalmente serve para alguma coisa.",
           "efeitos": {
@@ -79,7 +79,7 @@
       },
       {
         "texto": "Cobrar a prefeitura com os vizinhos",
-        "resumo": "cobrou a prefeitura pela obra parada",
+        "resumo": "cobrou a prefeitura pela obra parada", "costume": "firme",
         "resultado": {
           "texto": "Foram doze à reunião. Saíram com uma data e a desconfiança de sempre.",
           "efeitos": {
@@ -118,7 +118,7 @@
     "escolhas": [
       {
         "texto": "Entrar no mutirão da margem",
-        "resumo": "entrou no mutirão da margem do rio",
+        "resumo": "entrou no mutirão da margem do rio", "costume": "rua",
         "resultado": {
           "texto": "Saíram do mato dois pneus, uma geladeira e um sofá em bom estado. O sofá alguém levou.",
           "efeitos": {
@@ -129,7 +129,7 @@
       },
       {
         "texto": "Levar alguém para ver",
-        "resumo": "levou a família para ver o rio",
+        "resumo": "levou a família para ver o rio", "costume": "folga",
         "resultado": {
           "texto": "Ficaram olhando a água dez minutos, sem celular. O peixe não apareceu, e ninguém achou ruim.",
           "efeitos": {
@@ -156,7 +156,7 @@
     "escolhas": [
       {
         "texto": "Juntar assinaturas",
-        "resumo": "juntou assinaturas contra a fumaça",
+        "resumo": "juntou assinaturas contra a fumaça", "costume": "firme",
         "resultado": {
           "texto": "Quatrocentos nomes e uma reunião. A fábrica instalou meio filtro.",
           "efeitos": {
@@ -214,7 +214,7 @@
     "escolhas": [
       {
         "texto": "Dormir até tarde",
-        "resumo": "dormiu até tarde no domingo de folga",
+        "resumo": "dormiu até tarde no domingo de folga", "costume": "folga",
         "resultado": {
           "texto": "Acordou às dez, sem culpa. O corpo achou que era feriado.",
           "efeitos": {
@@ -225,7 +225,7 @@
       },
       {
         "texto": "Usar o dia com a família",
-        "resumo": "passou o domingo de folga com a família",
+        "resumo": "passou o domingo de folga com a família", "costume": "presente",
         "resultado": {
           "texto": "Macarrão, louça dividida e uma conversa que há meses ficava para depois.",
           "efeitos": {
@@ -235,7 +235,7 @@
       },
       {
         "texto": "Fazer um bico",
-        "resumo": "fez um bico no domingo de folga",
+        "resumo": "fez um bico no domingo de folga", "costume": "trabalho",
         "resultado": {
           "texto": "A folga rendeu. O descanso ficou para o outro domingo.",
           "efeitos": {
@@ -264,7 +264,7 @@
     "escolhas": [
       {
         "texto": "Aceitar todas as horas",
-        "resumo": "aceitou todas as horas que ofereceram",
+        "resumo": "aceitou todas as horas que ofereceram", "costume": "trabalho",
         "resultado": {
           "texto": "Entrou dinheiro em cinco semanas seguidas. Na sexta, você dormiu em pé no ônibus.",
           "efeitos": {
@@ -314,7 +314,7 @@
     "escolhas": [
       {
         "texto": "Entrar no time",
-        "resumo": "entrou no time da praça",
+        "resumo": "entrou no time da praça", "costume": "folga",
         "resultado": {
           "texto": "Você joga na posição que ninguém queria. Ninguém reclama, porque você vai sempre.",
           "efeitos": {
@@ -375,7 +375,7 @@
       },
       {
         "texto": "Montar uma estante no ponto de ônibus",
-        "resumo": "montou uma estante no ponto de ônibus",
+        "resumo": "montou uma estante no ponto de ônibus", "costume": "rua",
         "resultado": {
           "texto": "Pegue um, deixe um. Em um mês, sumiram dez e apareceram catorze.",
           "efeitos": {

@@ -223,7 +223,8 @@ export function porqueDe(h: Entrada, porId: ReadonlyMap<number, Entrada>): { ida
     const causa = porId.get(id);
     if (!causa || causa.idade >= h.idade) continue;
     const f = frase(causa);
-    if (!f) continue;
+    // O que o texto já lembrou (a cena que cobra um costume) não se repete embaixo.
+    if (!f || (h.cobra && h.texto.includes(causa.escolha?.resumo ?? f.texto))) continue;
     const melhorQue = !melhor || (f.doJogador && !melhor.doJogador) || (f.doJogador === melhor.doJogador && causa.idade > melhor.idade);
     if (melhorQue) melhor = { idade: causa.idade, texto: f.texto, doJogador: f.doJogador };
   }

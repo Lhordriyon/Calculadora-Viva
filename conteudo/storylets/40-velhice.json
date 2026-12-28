@@ -37,7 +37,7 @@
     "escolhas": [
       {
         "texto": "Ficar e visitar nas férias",
-        "resumo": "ficou longe e matou a saudade de {cidade_natal} nas férias",
+        "resumo": "ficou longe e matou a saudade de {cidade_natal} nas férias", "costume": "ausente",
         "resultado": {
           "texto": "Duas semanas por ano de comida de mãe e sotaque de casa. Dá para aguentar o resto.",
           "efeitos": { "dinheiro": -2000, "felicidade": 2 }
@@ -70,7 +70,7 @@
         "bloqueio": "só para quem passou em concurso",
         "resultado": {
           "texto": "Festa de despedida com bolo de padaria e um discurso do chefe que errou seu nome.",
-          "efeitos": { "renda": { "definir": 60000 }, "felicidade": 6, "marcas": ["aposentado"] }
+          "efeitos": { "agendar": [{"evento": "a_primeira_segunda_feira", "em": 1}], "renda": { "definir": 60000 }, "felicidade": 6, "marcas": ["aposentado"] }
         }
       },
       {
@@ -80,7 +80,7 @@
         "bloqueio": "faltam anos de contribuição",
         "resultado": {
           "texto": "Depois de três perícias e uma fila que deu volta no quarteirão, o benefício saiu.",
-          "efeitos": { "renda": { "definir": 26000 }, "felicidade": 5, "marcas": ["aposentado"] }
+          "efeitos": { "agendar": [{"evento": "a_primeira_segunda_feira", "em": 1}], "renda": { "definir": 26000 }, "felicidade": 5, "marcas": ["aposentado"] }
         }
       },
       {
@@ -88,12 +88,12 @@
         "resumo": "se aposentou com um salário mínimo",
         "resultado": {
           "texto": "Um salário mínimo por mês e todo o tempo do mundo. O tempo, pelo menos, é farto.",
-          "efeitos": { "renda": { "definir": 20000 }, "felicidade": 2, "marcas": ["aposentado"] }
+          "efeitos": { "agendar": [{"evento": "a_primeira_segunda_feira", "em": 1}], "renda": { "definir": 20000 }, "felicidade": 2, "marcas": ["aposentado"] }
         }
       },
       {
         "texto": "Continuar trabalhando enquanto der",
-        "resumo": "adiou a aposentadoria para continuar trabalhando",
+        "resumo": "adiou a aposentadoria para continuar trabalhando", "costume": "trabalho",
         "resultado": {
           "texto": "Você disse que vai parar \"daqui a pouco\". Os colegas já fizeram um bolão.",
           "repete": "[Adiou de novo. O bolão segue aberto.|De novo, \"daqui a pouco\".]",
@@ -161,7 +161,7 @@
     "escolhas": [
       {
         "texto": "Fazer as pazes de vez",
-        "resumo": "fez as pazes com {amigo}",
+        "resumo": "fez as pazes com {amigo}", "costume": "presente",
         "condicoes": { "marcas": ["brigou_com_amigo"] },
         "bloqueio": "não há briga nenhuma para resolver",
         "resultado": {
@@ -171,7 +171,7 @@
       },
       {
         "texto": "Ir ao café",
-        "resumo": "reencontrou {amigo} para um café de quatro horas",
+        "resumo": "reencontrou {amigo} para um café de quatro horas", "costume": "presente",
         "resultado": {
           "texto": "O café durou quatro horas. Vocês falaram do biscoito do primeiro dia de escola como se fosse ontem.",
           "efeitos": { "felicidade": 6 }
@@ -179,7 +179,7 @@
       },
       {
         "texto": "Desmarcar",
-        "resumo": "desmarcou o café com {amigo}",
+        "resumo": "desmarcou o café com {amigo}", "costume": "ausente",
         "resultado": {
           "texto": "\"Fica para a próxima\", vocês disseram, como quem não acredita.",
           "efeitos": { "felicidade": -2 }
@@ -274,7 +274,7 @@
       },
       {
         "texto": "Dançar até o fim",
-        "resumo": "dançou na própria festa de oitenta anos",
+        "resumo": "dançou na própria festa de oitenta anos", "costume": "folga",
         "teste": { "atributo": "saude", "dificuldade": 40 },
         "sucesso": {
           "texto": "Você dançou até a última música e ainda pediu bis.",

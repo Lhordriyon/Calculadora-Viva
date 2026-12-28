@@ -27,7 +27,7 @@
     "escolhas": [
       {
         "texto": "Ajudar a cuidar de {ator}",
-        "resumo": "ajudou a cuidar de {ator} bebê",
+        "resumo": "ajudou a cuidar de {ator} bebê", "costume": "crianca",
         "resultado": {
           "texto": "Você aprendeu a trocar fralda (mal) e a cantar a música que faz {ator} dormir (bem). {mae} contou para a família inteira.",
           "efeitos": { "ator.vinculo": 10, "mae.vinculo": 3, "felicidade": 1 }
@@ -35,7 +35,7 @@
       },
       {
         "texto": "Fazer birra até alguém olhar",
-        "resumo": "fez birra por ciúme de {ator}",
+        "resumo": "fez birra por ciúme de {ator}", "costume": "crianca",
         "resultado": {
           "texto": "Você chorou, gritou e derrubou um copo de propósito. Funcionou por dez minutos, que é o que birra dura.",
           "efeitos": { "felicidade": 1, "ator.vinculo": -4, "mae.magoa": 4 }
@@ -75,7 +75,7 @@
         "resumo": "fez as pazes com {ator} dividindo o último biscoito",
         "resultado": {
           "texto": "Você dividiu o biscoito no meio, do jeito mais justo que existe: um parte, o outro escolhe. {ator} escolheu o maior, claro.",
-          "efeitos": { "ator.vinculo": 6, "ator.magoa": -8 }
+          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [9, 15]}], "ator.vinculo": 6, "ator.magoa": -8 }
         }
       },
       {
@@ -83,7 +83,7 @@
         "resumo": "brigou com {ator} até o fim",
         "resultado": {
           "texto": "Você ganhou a briga e perdeu o resto da semana: {ator} passou a fingir que você não existe, com muito talento.",
-          "efeitos": { "ator.magoa": 12, "ator.vinculo": -5, "felicidade": 1 }
+          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [9, 15]}], "ator.magoa": 12, "ator.vinculo": -5, "felicidade": 1 }
         }
       },
       {
@@ -91,7 +91,7 @@
         "resumo": "dedurou {ator} para a família",
         "resultado": {
           "texto": "{ator} ficou de castigo, e você ficou com o controle. {ator:Ele|Ela} jurou vingança, e irmão cumpre.",
-          "efeitos": { "ator.magoa": 10, "ator.confianca": -10, "felicidade": 1 }
+          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [9, 15]}], "ator.magoa": 10, "ator.confianca": -10, "felicidade": 1 }
         }
       }
     ]
@@ -114,7 +114,7 @@
       },
       {
         "texto": "Resolver sozinh{o|a}",
-        "resumo": "encarou sozinh{o|a} o valentão da escola",
+        "resumo": "encarou sozinh{o|a} o valentão da escola", "costume": "firme",
         "teste": { "atributo": "saude", "dificuldade": 72 },
         "sucesso": {
           "texto": "Você encarou o garoto antes de {ator} chegar perto. Ele recuou, e a escola inteira soube no dia seguinte.",
@@ -127,7 +127,7 @@
       },
       {
         "texto": "Pedir para {ator} não contar em casa",
-        "resumo": "fez {ator} jurar segredo sobre a briga na escola",
+        "resumo": "fez {ator} jurar segredo sobre a briga na escola", "costume": "calado",
         "resultado": {
           "texto": "{ator} jurou segredo, e cumpriu. Foi o primeiro segredo de vocês dois.",
           "efeitos": { "ator.confianca": 8, "ator.vinculo": 4, "felicidade": 1 }
@@ -188,7 +188,7 @@
     "escolhas": [
       {
         "texto": "Fazer o seu plantão",
-        "resumo": "passou a noite no hospital com {ator}",
+        "resumo": "passou a noite no hospital com {ator}", "costume": "presente",
         "resultado": {
           "texto": "Você passou a noite na poltrona do acompanhante, que não reclina. {ator} acordou às três, e vocês conversaram como na época do beliche.",
           "efeitos": { "ator.vinculo": 8, "ator.magoa": -10, "felicidade": 1, "saude": -1 }
@@ -196,7 +196,7 @@
       },
       {
         "texto": "Pagar um quarto melhor",
-        "resumo": "pagou um quarto particular para {ator} no hospital",
+        "resumo": "pagou um quarto particular para {ator} no hospital", "costume": "presente",
         "condicoes": { "dinheiro": { "min": 3000 } },
         "bloqueio": "o quarto particular custa o que você não tem",
         "resultado": {
@@ -206,7 +206,7 @@
       },
       {
         "texto": "Trocar o seu dia e não ir",
-        "resumo": "trocou o plantão no hospital de {ator} e não foi",
+        "resumo": "trocou o plantão no hospital de {ator} e não foi", "costume": "ausente",
         "resultado": {
           "texto": "Você trocou com um primo e depois não apareceu em dia nenhum. A família reparou, e {ator} também.",
           "efeitos": { "ator.magoa": 12, "ator.confianca": -6 }
@@ -370,7 +370,7 @@
     "escolhas": [
       {
         "texto": "Ficar com os sobrinhos em casa",
-        "resumo": "passou o sábado com os sobrinhos",
+        "resumo": "passou o sábado com os sobrinhos", "costume": "presente",
         "resultado": {
           "texto": "Você assistiu ao mesmo desenho quatro vezes, perdeu no jogo da memória e foi ensinad{o|a} a fazer slime. Saiu um pouco mais {tio|tia}.",
           "efeitos": { "ator.vinculo": 8, "felicidade": 1, "saude": -1 }
@@ -378,7 +378,7 @@
       },
       {
         "texto": "Levar os sobrinhos ao parque",
-        "resumo": "levou os sobrinhos ao parque",
+        "resumo": "levou os sobrinhos ao parque", "costume": "presente",
         "condicoes": { "dinheiro": { "min": 80 } },
         "bloqueio": "pipoca, sorvete e algodão-doce não cabem no mês",
         "resultado": {
@@ -388,7 +388,7 @@
       },
       {
         "texto": "Dizer que tem compromisso",
-        "resumo": "disse que tinha compromisso no sábado dos sobrinhos",
+        "resumo": "disse que tinha compromisso no sábado dos sobrinhos", "costume": "ausente",
         "resultado": {
           "texto": "Você disse que tinha compromisso. Tinha: o sofá, o controle e um cochilo de três horas.",
           "efeitos": { "ator.magoa": 5, "felicidade": 1 }
@@ -414,7 +414,7 @@
     "escolhas": [
       {
         "texto": "Comprar a passagem e ir",
-        "resumo": "foi visitar {ator}, que mora longe",
+        "resumo": "foi visitar {ator}, que mora longe", "costume": "presente",
         "condicoes": { "dinheiro": { "min": 900 } },
         "bloqueio": "a promoção ainda custa mais do que você tem",
         "resultado": {
@@ -424,7 +424,7 @@
       },
       {
         "texto": "Chamar {ator} para o Natal",
-        "resumo": "chamou {ator} para passar o Natal",
+        "resumo": "chamou {ator} para passar o Natal", "costume": "presente",
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "{ator} veio, com duas malas de presente. A ceia acabou às três da manhã.",
@@ -437,7 +437,7 @@
       },
       {
         "texto": "Mandar um áudio de dez minutos",
-        "resumo": "mandou um áudio comprido para {ator}",
+        "resumo": "mandou um áudio comprido para {ator}", "costume": "ausente",
         "resultado": {
           "texto": "Você contou o ano inteiro num áudio só. A resposta veio dois dias depois: \"kkkk que saudade\".",
           "efeitos": { "ator.vinculo": 3 }
@@ -510,7 +510,7 @@
       },
       {
         "texto": "Contar a verdade sobre o seu ano",
-        "resumo": "contou a {ator} a verdade sobre o seu ano",
+        "resumo": "contou a {ator} a verdade sobre o seu ano", "costume": "firme",
         "resultado": {
           "texto": "Você contou o que deu certo e o que não deu. {ator} ficou até a louça acabar, conversando.",
           "efeitos": { "ator.confianca": 6, "ator.vinculo": 4, "felicidade": -1 }

@@ -52,7 +52,7 @@
     "escolhas": [
       {
         "texto": "Pagar a mensalidade de um cursinho popular",
-        "resumo": "bancou um aluno num cursinho popular",
+        "resumo": "bancou um aluno num cursinho popular", "costume": "rua",
         "resultado": {
           "texto": "O aluno passou no ENEM no ano seguinte e mandou foto da lista. Você imprimiu.",
           "efeitos": { "dinheiro": -1500, "felicidade": 3, "eu.popularidade": 1 }
@@ -125,7 +125,7 @@
       },
       {
         "texto": "Cobrar o vereador na rede social",
-        "resumo": "cobrou o vereador pelo posto sem médico",
+        "resumo": "cobrou o vereador pelo posto sem médico", "costume": "firme",
         "resultado": {
           "texto": "O vereador respondeu com um vídeo de meio minuto e uma promessa. O posto ganhou um médico às terças.",
           "efeitos": { "eu.popularidade": 2, "eu.influencia": 1, "felicidade": -1 }
@@ -155,7 +155,7 @@
       },
       {
         "texto": "Dar aula de reforço de graça na escola que sobrou",
-        "resumo": "deu aula de reforço na escola que sobrou",
+        "resumo": "deu aula de reforço na escola que sobrou", "costume": "rua",
         "resultado": {
           "texto": "Sobraram poucas crianças, e cada uma ganhou atenção de sobra. Uma delas agora quer ser você quando crescer.",
           "efeitos": { "felicidade": 4, "eu.popularidade": 1, "saude": -1 }

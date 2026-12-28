@@ -235,7 +235,7 @@
     "escolhas": [
       {
         "texto": "Comprar a fazenda",
-        "resumo": "comprou uma fazenda com quase tudo o que tinha",
+        "resumo": "comprou uma fazenda com quase tudo o que tinha", "costume": "risco",
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "Duas safras boas, preço lá em cima e a terra valorizou. Você aprendeu a falar de chuva com autoridade.",
@@ -250,7 +250,7 @@
       },
       {
         "texto": "Deixar o dinheiro onde está",
-        "resumo": "recusou comprar uma fazenda",
+        "resumo": "recusou comprar uma fazenda", "costume": "cauteloso",
         "resultado": {
           "texto": "Você ficou com o dinheiro rendendo no banco, sem chuva nem praga. O corretor saiu cantando pneu.",
           "efeitos": { "felicidade": 0.5 }
@@ -291,7 +291,7 @@
       },
       {
         "texto": "Guardar o folheto",
-        "resumo": "desistiu de comprar uma franquia",
+        "resumo": "desistiu de comprar uma franquia", "costume": "cauteloso",
         "resultado": {
           "texto": "O folheto foi para a gaveta. Quando você passa na frente de uma loja da rede, calcula quanto teria perdido. Ou ganhado.",
           "efeitos": { "felicidade": -0.5 }
@@ -308,7 +308,7 @@
     "escolhas": [
       {
         "texto": "Pôr metade do que tem",
-        "resumo": "pôs metade do patrimônio numa moeda digital",
+        "resumo": "pôs metade do patrimônio numa moeda digital", "costume": "risco",
         "teste": { "chance": 0.4 },
         "sucesso": {
           "texto": "A moeda subiu como um foguete e você vendeu antes do pouso. Não sabe explicar como, e nem tenta.",
@@ -337,7 +337,7 @@
       },
       {
         "texto": "Passar",
-        "resumo": "não entrou na moeda digital",
+        "resumo": "não entrou na moeda digital", "costume": "cauteloso",
         "resultado": {
           "texto": "Você não entrou. A moeda [subiu, caiu e sumiu|nunca mais foi notícia|virou piada no grupo do trabalho].",
           "efeitos": { "inteligencia": 0.5 }
@@ -358,7 +358,7 @@
     "escolhas": [
       {
         "texto": "Ir, claro",
-        "resumo": "foi na viagem cara com os amigos",
+        "resumo": "foi na viagem cara com os amigos", "costume": "folga",
         "resultado": {
           "texto": "Foram {preco} em sete dias, fotos para um ano inteiro e uma ressaca que só passou no avião.",
           "efeitos": { "dinheiro": -25000, "felicidade": 4, "aparencia": 1 }
@@ -406,7 +406,7 @@
       },
       {
         "texto": "Se dar um presente",
-        "resumo": "se deu um presente depois de anos vivendo simples",
+        "resumo": "se deu um presente depois de anos vivendo simples", "costume": "folga",
         "resultado": {
           "texto": "Você comprou [um sofá decente|um celular novo|uma viagem curta] à vista e não sentiu culpa nenhuma. Quase nenhuma.",
           "efeitos": { "dinheiro": -8000, "felicidade": 3 }

@@ -76,7 +76,7 @@
       },
       {
         "texto": "Ficar e esperar passar",
-        "resumo": "ficou no Brasil esperando a crise passar",
+        "resumo": "ficou no Brasil esperando a crise passar", "costume": "cauteloso",
         "resultado": {
           "texto": "Você ficou. A crise passou devagar, como passa tudo por aqui, e o churrasco de domingo continuou no mesmo lugar.",
           "efeitos": { "felicidade": 0.5 }
@@ -172,7 +172,7 @@
     "escolhas": [
       {
         "texto": "Trabalhar na obra",
-        "resumo": "foi trabalhar na obra grande da região",
+        "resumo": "foi trabalhar na obra grande da região", "costume": "trabalho",
         "resultado": {
           "texto": "Capacete, marmita às dez da manhã e salário que a cidade nunca tinha visto. Até a obra acabar.",
           "efeitos": { "renda": 12000, "saude": -2, "felicidade": 1 }
@@ -188,7 +188,7 @@
       },
       {
         "texto": "Ficar de fora",
-        "resumo": "ficou de fora da obra grande",
+        "resumo": "ficou de fora da obra grande", "costume": "cauteloso",
         "resultado": {
           "texto": "Você assistiu à cidade mudar da janela. Algumas coisas melhoraram; o trânsito, não.",
           "efeitos": { "felicidade": 0.5 }
@@ -280,7 +280,7 @@
     "escolhas": [
       {
         "texto": "Comprar na baixa",
-        "resumo": "comprou um imóvel pela metade do preço na crise",
+        "resumo": "comprou um imóvel pela metade do preço na crise", "costume": "risco",
         "teste": { "chance": 0.6 },
         "sucesso": {
           "texto": "A crise passou e o imóvel voltou a valer o que valia. Você não conta como comprou; conta só que comprou.",
@@ -295,7 +295,7 @@
       },
       {
         "texto": "Esperar a poeira baixar",
-        "resumo": "esperou a crise passar antes de comprar",
+        "resumo": "esperou a crise passar antes de comprar", "costume": "cauteloso",
         "resultado": {
           "texto": "Você esperou. Quando a poeira baixou, os preços já tinham subido de novo, mas você dormiu tranquil{o|a}.",
           "efeitos": { "felicidade": 0.5 }

@@ -24,7 +24,7 @@
       },
       {
         "texto": "Ver as fotos no grupo",
-        "resumo": "viu o reencontro da turma pelas fotos",
+        "resumo": "viu o reencontro da turma pelas fotos", "costume": "ausente",
         "resultado": {
           "texto": "Você curtiu as fotos e comentou \"que saudade\" em todas. Era verdade, mas não o bastante para ir.",
           "efeitos": { "felicidade": 0.5 }
@@ -84,7 +84,7 @@
       },
       {
         "texto": "Descansar, finalmente",
-        "resumo": "decidiu descansar de verdade na aposentadoria",
+        "resumo": "decidiu descansar de verdade na aposentadoria", "costume": "folga",
         "resultado": {
           "texto": "Você dormiu até tarde por um ano inteiro, sem culpa. Depois começou a sentir falta de ter culpa.",
           "efeitos": { "felicidade": 1, "saude": -0.5 }

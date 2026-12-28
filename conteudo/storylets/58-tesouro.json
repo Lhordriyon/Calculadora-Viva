@@ -25,7 +25,7 @@
       },
       {
         "texto": "Fingir que não viu",
-        "resumo": "deixou o cupom do Tesouro quieto na conta",
+        "resumo": "deixou o cupom do Tesouro quieto na conta", "costume": "cauteloso",
         "resultado": {
           "texto": "Dinheiro que não se vê não se gasta. Você aprendeu isso com a sua avó, que guardava nota de cem no congelador.",
           "efeitos": { "inteligencia": 0.3 }

@@ -92,7 +92,7 @@
     "escolhas": [
       {
         "texto": "Levar o café (R$ 50)",
-        "resumo": "levou o café para acompanhar o bolo de {ator}",
+        "resumo": "levou o café para acompanhar o bolo de {ator}", "costume": "presente",
         "condicoes": { "dinheiro": { "min": 50 } },
         "bloqueio": "faltam R$ 50 para o café",
         "resultado": {
@@ -102,7 +102,7 @@
       },
       {
         "texto": "Ficar na pia até o fim",
-        "resumo": "lavou a louça do café de {ator}",
+        "resumo": "lavou a louça do café de {ator}", "costume": "presente",
         "resultado": {
           "texto": "Vocês voltaram com duas canecas a mais e um pano de prato a menos. {ator} te deu a última fatia, enrolada num guardanapo.",
           "efeitos": { "ator.vinculo": 7, "felicidade": 4, "saude": -0.5 }

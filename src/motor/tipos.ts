@@ -111,7 +111,9 @@ export interface Entrada {
   texto: string;
   /** Frase para o cartão da vida ("aos 34, <resumo>"); nas entradas de personagem já vem com sujeito. */
   resumo?: string;
-  escolha?: { indice: number; texto: string; resumo: string };
+  escolha?: { indice: number; texto: string; resumo: string; costume?: string };
+  /** O costume que esta cena cobrou (costumes.ts): as causas são as escolhas que ela lembrou. */
+  cobra?: string;
   resultado?: string;
   /** A resposta da pessoa, quando ela decidiu (o teste "decide", decisao.ts): o porquê é a primeira causa, se tiver entrada. */
   resposta?: 'sim' | 'nao';

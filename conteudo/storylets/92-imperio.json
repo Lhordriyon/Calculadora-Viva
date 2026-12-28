@@ -455,7 +455,7 @@
       },
       {
         "texto": "Aguentar, como sempre",
-        "resumo": "aguentou o peso da própria empresa sem dividir com ninguém",
+        "resumo": "aguentou o peso da própria empresa sem dividir com ninguém", "costume": "trabalho",
         "efeitos": { "saude": -4, "felicidade": -3, "empresa.tracao": 1 },
         "resultado": {
           "texto": "O exame fica para março, depois para abril. O cachorro da recepção ganha o nome que você escolheu: Março."

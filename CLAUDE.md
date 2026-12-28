@@ -111,6 +111,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   trabalho.ts          salário e demissão pelo setor e pela fase; a conta do padrão de vida
   pessoas.ts           criar, promover e matar personagens (luto, herança, viuvez); a identidade de pessoas (o número e quem ocupou cada papel) e a troca de papel (o amor que vira ex, o colega que vira amigo)
   storylets.ts         elegibilidade, aplicar e apresentar storylets, escolher
+  costumes.ts          o costume: as escolhas pequenas que voltam (duas do livro, citadas em `{antes}` pela cena com `cobra`)
   diretor.ts           saliência e o storylet do ano
   acoes.ts             a ficha do ano: verbos e a ação de cada um
   efeitos.ts           efeitos de storylets (caminhos, transferências, personagens)

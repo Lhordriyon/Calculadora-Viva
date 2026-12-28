@@ -93,7 +93,7 @@
       },
       {
         "texto": "Dizer que não dá agora",
-        "resumo": "disse à família que não podia ajudar",
+        "resumo": "disse à família que não podia ajudar", "costume": "ausente",
         "resultado": {
           "texto": "{ator} disse que entendia. O silêncio depois do \"tudo bem\" durou uns três segundos a mais.",
           "efeitos": { "ator.vinculo": -7, "felicidade": -2 }
@@ -129,7 +129,7 @@
       },
       {
         "texto": "Pagar um tratamento particular",
-        "resumo": "pagou um tratamento particular para {ator.quem}",
+        "resumo": "pagou um tratamento particular para {ator.quem}", "costume": "presente",
         "condicoes": { "patrimonio": { "min": 15000 } },
         "bloqueio": "o tratamento custa mais do que você tem",
         "resultado": {
@@ -139,7 +139,7 @@
       },
       {
         "texto": "Confiar no SUS e seguir a vida",
-        "resumo": "confiou no SUS e seguiu a vida",
+        "resumo": "confiou no SUS e seguiu a vida", "costume": "ausente",
         "resultado": {
           "texto": "O SUS fez o que podia, e podia bastante. Você ligou toda semana.",
           "efeitos": { "ator.saude": 3, "felicidade": -1, "ator.vinculo": -2 }
@@ -173,7 +173,7 @@
     "escolhas": [
       {
         "texto": "Levar ao médico na marra",
-        "resumo": "levou {ator.quem} ao médico na marra",
+        "resumo": "levou {ator.quem} ao médico na marra", "costume": "presente",
         "resultado": {
           "texto": "Três horas de espera, dois exames e uma bronca do médico em {ator}. Valeu.",
           "efeitos": { "dinheiro": -400, "ator.saude": 5, "ator.vinculo": 5 }
@@ -181,7 +181,7 @@
       },
       {
         "texto": "Pedir para alguém da família levar",
-        "resumo": "pediu para outra pessoa levar {ator.quem} ao médico",
+        "resumo": "pediu para outra pessoa levar {ator.quem} ao médico", "costume": "ausente",
         "resultado": {
           "texto": "Um primo levou. {ator} comentou isso em três almoços.",
           "efeitos": { "ator.vinculo": -3 }
@@ -209,7 +209,7 @@
     "escolhas": [
       {
         "texto": "Bater de frente",
-        "resumo": "bateu de frente com {ator.quem}",
+        "resumo": "bateu de frente com {ator.quem}", "costume": "firme",
         "resultado": {
           "texto": "A discussão durou até o jantar. Ninguém ganhou, mas os dois saíram com razão.",
           "efeitos": { "ator.vinculo": -9, "felicidade": -1 }
@@ -217,7 +217,7 @@
       },
       {
         "texto": "Engolir em seco",
-        "resumo": "engoliu em seco numa briga em casa",
+        "resumo": "engoliu em seco numa briga em casa", "costume": "calado",
         "resultado": {
           "texto": "Você ficou quiet{o|a}. A raiva foi junto para o quarto e dormiu com você.",
           "efeitos": { "felicidade": -2.5, "ator.vinculo": 1 }
@@ -225,7 +225,7 @@
       },
       {
         "texto": "Sair para esfriar a cabeça",
-        "resumo": "saiu de casa para esfriar a cabeça",
+        "resumo": "saiu de casa para esfriar a cabeça", "costume": "calado",
         "resultado": {
           "texto": "{refugio} Voltou mais calm{o|a}, e {ator} também.",
           "efeitos": { "felicidade": 1, "amigo.vinculo": 3, "ator.vinculo": -2 }
@@ -245,7 +245,7 @@
     "escolhas": [
       {
         "texto": "Prometer melhorar",
-        "resumo": "prometeu melhorar as notas",
+        "resumo": "prometeu melhorar as notas", "costume": "calado",
         "resultado": {
           "texto": "Você estudou mais, e ouviu menos. Um bom negócio.",
           "efeitos": { "inteligencia": 1.5, "felicidade": -1.5, "ator.vinculo": 3 }
@@ -253,7 +253,7 @@
       },
       {
         "texto": "Retrucar",
-        "resumo": "retrucou a cobrança das notas",
+        "resumo": "retrucou a cobrança das notas", "costume": "firme",
         "resultado": {
           "texto": "\"E você, que nunca fez faculdade?\" Saiu antes de você pensar. Ficou um clima.",
           "efeitos": { "ator.vinculo": -7, "felicidade": 0.5 }
@@ -273,7 +273,7 @@
     "escolhas": [
       {
         "texto": "Aceitar o plano da família",
-        "resumo": "aceitou a carreira que a família escolheu",
+        "resumo": "aceitou a carreira que a família escolheu", "costume": "calado",
         "resultado": {
           "texto": "Você pôs o curso dos sonhos de {ator} no ENEM. Quem sabe você aprende a gostar.",
           "efeitos": { "ator.vinculo": 8, "felicidade": -3, "inteligencia": 1 }
@@ -281,7 +281,7 @@
       },
       {
         "texto": "Escolher o próprio caminho",
-        "resumo": "bancou a própria escolha de carreira",
+        "resumo": "bancou a própria escolha de carreira", "costume": "firme",
         "resultado": {
           "texto": "Você disse que ia escolher sozinh{o|a}. {ator} ficou uma semana sem falar com você e depois perguntou se queria bolo.",
           "efeitos": { "ator.vinculo": -6, "felicidade": 2 }
@@ -552,7 +552,7 @@
       },
       {
         "texto": "Oferecer o sofá e ouvir",
-        "resumo": "ofereceu o sofá e ouviu {ator}",
+        "resumo": "ofereceu o sofá e ouviu {ator}", "costume": "presente",
         "resultado": {
           "texto": "{ator} ficou duas semanas no seu sofá. Vocês conversaram como nos tempos de escola.",
           "efeitos": { "felicidade": -0.5, "ator.vinculo": 7 }
@@ -560,7 +560,7 @@
       },
       {
         "texto": "Sumir por uns tempos",
-        "resumo": "sumiu quando {ator} precisou",
+        "resumo": "sumiu quando {ator} precisou", "costume": "ausente",
         "resultado": {
           "texto": "Você visualizou e não respondeu. {ator} entendeu, e lembra.",
           "efeitos": { "ator.vinculo": -15, "felicidade": -1 }
@@ -598,7 +598,7 @@
     "escolhas": [
       {
         "texto": "Pedir desculpas de verdade",
-        "resumo": "pediu desculpas pela zoeira de criança",
+        "resumo": "pediu desculpas pela zoeira de criança", "costume": "firme",
         "resultado": {
           "texto": "Demorou vinte anos, mas saiu. {ator} riu de nervoso e aceitou.",
           "efeitos": { "ator.vinculo": 12, "felicidade": 2 }
@@ -660,20 +660,22 @@
     "escolhas": [
       {
         "texto": "Tirar uns dias para chorar",
-        "resumo": "tirou uns dias para viver o luto",
+        "resumo": "tirou uns dias para viver o luto", "costume": "folga",
         "resultado": {
           "texto": "Você chorou tudo, arrumou as coisas devagar e guardou {ator:um casaco dele|um lenço dela} no armário.",
           "repete": "Chorou de novo, e o armário ganhou mais uma lembrança.",
-          "efeitos": { "felicidade": 1.5, "dinheiro": -800 }
+          "efeitos": { "agendar": [{"evento": "o_que_ficou_no_armario", "em": [2, 6]}], "felicidade": 1.5, "dinheiro": -800 }
         }
       },
       {
         "texto": "Se jogar no trabalho",
-        "resumo": "se jogou no trabalho para não pensar no luto",
+        "resumo": "se jogou no trabalho para não pensar no luto", "costume": "trabalho",
+        "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
+        "bloqueio": "não há trabalho onde se esconder",
         "resultado": {
           "texto": "Você não parou um dia. O luto esperou, paciente, e voltou num domingo qualquer.",
           "repete": "De novo, o trabalho no lugar do luto. Ele espera.",
-          "efeitos": { "felicidade": -0.5, "dinheiro": 3000, "saude": -0.5 }
+          "efeitos": { "agendar": [{"evento": "o_luto_que_esperou", "em": [1, 4]}], "felicidade": -0.5, "dinheiro": 3000, "saude": -0.5 }
         }
       },
       {
@@ -684,7 +686,7 @@
         "resultado": {
           "texto": "Toda quinta, cinquenta minutos. Você aprendeu que saudade não se resolve, se carrega melhor.",
           "repete": "De volta à terapia de quinta, com outro nome na conversa.",
-          "efeitos": { "felicidade": 2.5, "dinheiro": -2400 }
+          "efeitos": { "agendar": [{"evento": "o_nome_dito_rindo", "em": [1, 2]}], "felicidade": 2.5, "dinheiro": -2400 }
         }
       }
     ]

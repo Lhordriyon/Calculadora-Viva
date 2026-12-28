@@ -11,6 +11,7 @@ import { ATIVOS, ATRIBUTOS, CACULA, FONTE, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPE
 import { REGIOES_DO_BRASIL } from './origem.ts';
 import { tipoDe, type Conteudo, type Problema } from './conteudo.ts';
 import { aceitaMorto } from './storylets.ts';
+import { COSTUMES } from './costumes.ts';
 import { CAMPOS_DA_DECISAO } from './decisao.ts';
 import { CHAVES_CONDICAO, type Condicoes, type Efeitos, type Resultado, type Storylet, type Teste } from './esquema.ts';
 import { lerConteudo, type FontesConteudo } from './leitura.ts';
@@ -560,6 +561,12 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     if (!s.apenasAgendado || AGENDADOS_PELO_MOTOR.includes(s.id) || quem.length === 0) return false;
     return quem.every(({ s: t, ef }) => (ef.personagens ?? []).includes('filho') && qualidadesGarantidas(t.condicoes).some((m) => doPrimeiro.has(m)));
   };
+  for (const costume of COSTUMES) {
+    const alimenta = c.storylets.filter((s) => s.escolhas?.some((x) => x.costume === costume));
+    const cobra = c.storylets.filter((s) => s.cobra === costume);
+    if (alimenta.length > 0 && cobra.length === 0) erro(nomeDe(alimenta[0]!), `alimenta o costume "${costume}", que nenhuma cena cobra`);
+    if (cobra.length > 0 && alimenta.length < 2) erro(nomeDe(cobra[0]!), `cobra o costume "${costume}", que menos de duas histórias alimentam (nunca chegaria)`);
+  }
   for (const s of c.storylets) {
     const onde = nomeDe(s);
     const tipo = tipoDe(s);
@@ -790,6 +797,8 @@ function verificarTextos(
   if (blocos.some((b) => b.efeitos.perdoar)) extras.add('perdoado');
   // Valores calculados pelos efeitos da empresa: com quanto ela abriu, quanto a rodada pôs, por quanto vendeu, o que sobrou.
   if (blocos.some((b) => b.efeitos.abrirEmpresa)) extras.add('capital');
+  // As duas escolhas que a cena lembra (costumes.ts).
+  if (s.cobra) extras.add('antes');
   if (blocos.some((b) => b.efeitos.rodada)) extras.add('rodada');
   if (blocos.some((b) => b.efeitos.venderEmpresa || b.efeitos.venderSubsidiarias || b.efeitos.abrirCapital)) extras.add('venda');
   if (blocos.some((b) => b.efeitos.fecharEmpresa)) extras.add('sobra');

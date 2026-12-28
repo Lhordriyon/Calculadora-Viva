@@ -337,7 +337,7 @@
     "escolhas": [
       {
         "texto": "Pôr uma sacola por cima da meia",
-        "resumo": "foi à escola com uma sacola dentro do sapato",
+        "resumo": "foi à escola com uma sacola dentro do sapato", "costume": "crianca",
         "resultado": {
           "texto": "Funcionou. Cada passo fazia barulho de feira, e a turma inteira ouviu você chegar.",
           "efeitos": {
@@ -368,7 +368,7 @@
       },
       {
         "texto": "Trocar de sapato com o colega por um dia",
-        "resumo": "trocou de sapato com um colega num dia de chuva",
+        "resumo": "trocou de sapato com um colega num dia de chuva", "costume": "crianca",
         "resultado": {
           "texto": "O dele era um número menor. Você voltou com o pé seco, uma bolha e um amigo que agora entendia o problema.",
           "efeitos": {
@@ -468,7 +468,7 @@
       },
       {
         "texto": "Dar a caixa a uma criança da rua",
-        "resumo": "deu a caixa do sapato a uma criança da rua",
+        "resumo": "deu a caixa do sapato a uma criança da rua", "costume": "rua",
         "resultado": {
           "texto": "A menina olhou o furo, olhou você e pediu uma faca sem ponta. A mãe dela ainda não decidiu se agradece.",
           "efeitos": {
@@ -762,7 +762,7 @@
       },
       {
         "texto": "Agradecer diante de todos e abrir a porta",
-        "resumo": "agradeceu a {ator} diante da equipe e abriu a porta",
+        "resumo": "agradeceu a {ator} diante da equipe e abriu a porta", "costume": "presente",
         "resultado": {
           "texto": "Você contou à equipe inteira quem tinha salvado o ano. {ator} ficou vermelh{ator:o|a} e levou a caneca de lembrança.",
           "efeitos": {
@@ -821,7 +821,7 @@
     "escolhas": [
       {
         "texto": "Pagar o primeiro ano da faculdade: R$ 9 mil",
-        "resumo": "pagou a {ator} o primeiro ano da faculdade",
+        "resumo": "pagou a {ator} o primeiro ano da faculdade", "costume": "presente",
         "condicoes": {
           "dinheiro": {
             "min": 9000
@@ -855,7 +855,7 @@
       },
       {
         "texto": "Levar {ator} até o portão da faculdade",
-        "resumo": "levou {ator} até o portão da faculdade",
+        "resumo": "levou {ator} até o portão da faculdade", "costume": "presente",
         "resultado": {
           "texto": "Vocês chegaram duas horas antes. {ator} pediu que você não descesse do carro e, na esquina, acenou.",
           "efeitos": {
@@ -914,7 +914,7 @@
       },
       {
         "texto": "Subir na laje para olhar o céu",
-        "resumo": "passou uma noite na laje olhando o céu",
+        "resumo": "passou uma noite na laje olhando o céu", "costume": "folga",
         "resultado": {
           "texto": "Você contou dezessete estrelas, dois aviões e uma pipa esquecida no fio. Não rendeu nada, e foi ótimo.",
           "efeitos": {
@@ -925,7 +925,7 @@
       },
       {
         "texto": "Adiantar o trabalho de quarta",
-        "resumo": "usou a terça livre para adiantar trabalho",
+        "resumo": "usou a terça livre para adiantar trabalho", "costume": "trabalho",
         "resultado": {
           "texto": "A quarta chegou pronta, e com ela a quinta, que não estava.",
           "efeitos": {

@@ -425,3 +425,13 @@ O que só dá para fazer com muito dinheiro. Uma jogada é um storylet `"tipo": 
 - **Jogadas na empresa:** uma jogada cuja condição exige a empresa (`"empresa.valor": { "min": … }`) aparece na seção Empresa da folha, em "Quem manda", não em Brincar de deus. O custo pode sair da própria empresa (`empresaFator: 0.995`): a opção mostra "R$ X da empresa", não bloqueia pelo dinheiro na mão e não sai da conta.
 - **Quem manda (`empresa.dependencia`, de 0 a 100):** quanto a empresa depende de quem manda nela. Nasce em 80 (com sócios, 80 × a parte de quem joga). Só muda por decisão: escolhas e jogadas escrevem `"empresa.dependencia": -25` (delegar) ou `+20` (centralizar), ou `{ "definir": 5 }` (sair de cena). Condições como `"empresa.dependencia": { "min": 70 }` dão os eventos de quem centraliza (férias que param a empresa, tudo pela sua mesa); `{ "max": 25 }`, os de quem delegou (a empresa atravessa a crise sem você). O motor lê a dependência no ritmo, na morte e na venda (ver `docs/motor.md`).
 
+## O costume: a escolha pequena que volta
+
+Uma opção que não muda a vida sozinha pode dizer que jeito de viver alimenta: `"costume": "ausente"`. Os costumes são `crianca`, `presente`, `ausente`, `trabalho`, `calado`, `firme`, `risco`, `cauteloso`, `rua` e `folga` (`src/motor/costumes.ts`).
+
+Um evento com `"cobra": "ausente"` só chega quando há duas escolhas desse costume, de anos e histórias diferentes, que nenhuma cena citou. O texto precisa de `{antes}`, que vira "Aos 22, você …; aos 34, …." com o `resumo` das duas, e elas viram a causa.
+
+- O `resumo` da opção é lido fora de contexto, anos depois. Escreva inteiro: "não foi ao almoço de domingo", e não "não foi".
+- A cena não explica a moral. Mostra uma coisa concreta (a cadeira vazia, a fatura, o carimbo) e deixa quem joga ligar os pontos.
+- Marque só a opção que é mesmo daquele jeito. Na dúvida, não marque.
+- Se a opção merece resposta própria, use `agendar` com uma continuação: vale mais que o costume.

@@ -763,7 +763,7 @@
     "escolhas": [
       {
         "texto": "Fazer hora extra para não ser a próxima",
-        "resumo": "fez hora extra para não ser demitid{o|a}",
+        "resumo": "fez hora extra para não ser demitid{o|a}", "costume": "trabalho",
         "resultado": {
           "texto": "Você virou a primeira a chegar e a última a sair. A lista de cortes passou por cima do seu nome; a sua coluna, não.",
           "efeitos": { "saude": -3, "felicidade": -2, "rendaFator": 1.03 }
@@ -779,7 +779,7 @@
       },
       {
         "texto": "Abrir um bico por fora",
-        "resumo": "abriu um bico por fora",
+        "resumo": "abriu um bico por fora", "costume": "trabalho",
         "resultado": {
           "texto": "Bolo de pote no fim de semana. Não é um plano de carreira, mas é um plano.",
           "efeitos": { "dinheiro": 2500, "felicidade": -1, "saude": -1 }
@@ -818,7 +818,7 @@
       },
       {
         "texto": "Trocar de emprego",
-        "resumo": "trocou de emprego por um salário maior",
+        "resumo": "trocou de emprego por um salário maior", "costume": "risco",
         "resultado": {
           "texto": "Crachá novo, salário maior e um chefe que manda mensagem no domingo. Tudo tem preço.",
           "efeitos": { "rendaFator": 1.15, "felicidade": -1 }
@@ -826,7 +826,7 @@
       },
       {
         "texto": "Ficar onde está",
-        "resumo": "preferiu ficar no emprego de sempre",
+        "resumo": "preferiu ficar no emprego de sempre", "costume": "cauteloso",
         "resultado": {
           "texto": "Você gosta do cafezinho, da cadeira e da janela. Isso também é salário.",
           "efeitos": { "felicidade": 2 }
@@ -943,7 +943,7 @@
     "escolhas": [
       {
         "texto": "Pôr uma parte em ações",
-        "resumo": "trocou renda fixa por ações com os juros baixos",
+        "resumo": "trocou renda fixa por ações com os juros baixos", "costume": "risco",
         "resultado": {
           "texto": "Você comprou ações de três empresas cujo ramo não sabe explicar direito. O gráfico, por enquanto, sobe.",
           "efeitos": { "realocar": { "de": "renda_fixa", "para": "acoes", "fracao": 0.4 }, "felicidade": 1 }
@@ -979,7 +979,7 @@
       },
       {
         "texto": "Esconder o celular na meia",
-        "resumo": "escondeu o celular na meia durante um assalto",
+        "resumo": "escondeu o celular na meia durante um assalto", "costume": "risco",
         "teste": { "chance": 0.55 },
         "sucesso": {
           "texto": "Ele levou a carteira e não viu a meia. Você contou a história por meses, cada vez com mais detalhes.",
@@ -993,7 +993,7 @@
       },
       {
         "texto": "Reagir",
-        "resumo": "reagiu a um assalto",
+        "resumo": "reagiu a um assalto", "costume": "risco",
         "teste": { "atributo": "saude", "dificuldade": 80 },
         "sucesso": {
           "texto": "Você e mais dois passageiros desarmaram o sujeito. O vídeo rodou o país; a sua mãe não gostou nada.",
@@ -1027,7 +1027,7 @@
       },
       {
         "texto": "Pagar o vigia da rua",
-        "resumo": "rachou o vigia da rua com os vizinhos",
+        "resumo": "rachou o vigia da rua com os vizinhos", "costume": "rua",
         "resultado": {
           "texto": "Um senhor de guarda-chuva e apito, das dez às seis. Ninguém sabe o que ele faria num assalto, mas ninguém testou.",
           "efeitos": { "dinheiro": -2400, "felicidade": 2, "eu.popularidade": 1 }
@@ -1061,7 +1061,7 @@
     "escolhas": [
       {
         "texto": "Puxar uma cadeira também",
-        "resumo": "voltou a conversar na calçada",
+        "resumo": "voltou a conversar na calçada", "costume": "rua",
         "resultado": {
           "texto": "Você conheceu três vizinhos de vinte anos de rua. Um deles empresta furadeira.",
           "efeitos": { "felicidade": 3, "eu.popularidade": 1 }
@@ -1317,7 +1317,7 @@
     "escolhas": [
       {
         "texto": "Pagar e reclamar no grupo da família",
-        "resumo": "pagou o imposto alto e reclamou",
+        "resumo": "pagou o imposto alto e reclamou", "costume": "calado",
         "resultado": {
           "texto": "Você mandou um textão. A tia respondeu com uma figurinha de bom dia.",
           "efeitos": { "felicidade": -1 }
@@ -1360,7 +1360,7 @@
       },
       {
         "texto": "Viajar",
-        "resumo": "viajou com o que o imposto menor deixou sobrar",
+        "resumo": "viajou com o que o imposto menor deixou sobrar", "costume": "folga",
         "resultado": {
           "texto": "Uma semana de praia, protetor solar e uma foto que virou fundo de tela.",
           "efeitos": { "felicidade": 4 }
@@ -1459,7 +1459,7 @@
     "escolhas": [
       {
         "texto": "Ajudar o vizinho",
-        "resumo": "ajudou o vizinho que perdeu o emprego",
+        "resumo": "ajudou o vizinho que perdeu o emprego", "costume": "rua",
         "resultado": {
           "texto": "Uma compra de mercado e uma indicação de emprego. Ele não esquece; você também não.",
           "efeitos": { "dinheiro": -1200, "felicidade": 3, "eu.popularidade": 1 }
@@ -1467,7 +1467,7 @@
       },
       {
         "texto": "Doar para a campanha da igreja",
-        "resumo": "doou para uma campanha contra a fome",
+        "resumo": "doou para uma campanha contra a fome", "costume": "rua",
         "resultado": {
           "texto": "Duas cestas básicas e a sensação de ter feito alguma coisa, que já é alguma coisa.",
           "efeitos": { "dinheiro": -400, "felicidade": 1 }
@@ -1500,7 +1500,7 @@
       },
       {
         "texto": "Arriscar com o carro",
-        "resumo": "arriscou passar de carro pela blitz",
+        "resumo": "arriscou passar de carro pela blitz", "costume": "risco",
         "teste": { "chance": 0.6 },
         "sucesso": {
           "texto": "Documento em dia, bafômetro zerado e um \"boa noite, cidadã{o|}\" de brinde.",

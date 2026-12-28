@@ -17,7 +17,7 @@
     "escolhas": [
       {
         "texto": "Recusar e manter a sanidade",
-        "resumo": "recusou uma promoção para ter vida própria",
+        "resumo": "recusou uma promoção para ter vida própria", "costume": "cauteloso",
         "resultado": {
           "texto": "Você continua no mesmo cargo, saindo às seis em ponto. Tem colega que te inveja em silêncio.",
           "efeitos": { "felicidade": 2 }
@@ -132,7 +132,7 @@
       },
       {
         "texto": "Tirar um ano sabático",
-        "resumo": "tirou um ano sabático depois de ser demitid{o|a}",
+        "resumo": "tirou um ano sabático depois de ser demitid{o|a}", "costume": "risco",
         "resultado": {
           "texto": "Você viajou, dormiu, leu e descobriu que o tédio também cansa.",
           "efeitos": { "dinheiro": 12000, "renda": { "definir": 0 }, "felicidade": 3 }
@@ -171,7 +171,7 @@
       },
       {
         "texto": "Fazer corridas de aplicativo",
-        "resumo": "virou motorista de aplicativo",
+        "resumo": "virou motorista de aplicativo", "costume": "trabalho",
         "resultado": {
           "texto": "Você conhece agora a cidade inteira e o humor de cada passageiro.",
           "efeitos": { "renda": { "definir": 28000 }, "saude": -2, "eu.setor": { "definir": "transporte" } }
@@ -238,7 +238,7 @@
     "escolhas": [
       {
         "texto": "Recusar com carinho",
-        "resumo": "recusou a sociedade com {amigo}",
+        "resumo": "recusou a sociedade com {amigo}", "costume": "cauteloso",
         "resultado": {
           "texto": "{amigo} entendeu. Abriu sozinh{amigo:o|a} e te convidou para a inauguração.",
           "efeitos": { "felicidade": -1 }
@@ -612,7 +612,7 @@
       },
       {
         "texto": "Mudar de carreira",
-        "resumo": "mudou de carreira aos quarenta",
+        "resumo": "mudou de carreira aos quarenta", "costume": "risco",
         "teste": { "atributo": "inteligencia", "dificuldade": 50 },
         "sucesso": {
           "texto": "Você virou [chef de cozinha|professor{|a} de ioga|designer] e não se arrependeu nem nas segundas-feiras.",
@@ -627,7 +627,7 @@
       },
       {
         "texto": "Aceitar a idade e fazer um churrasco",
-        "resumo": "comemorou os quarenta com um churrasco",
+        "resumo": "comemorou os quarenta com um churrasco", "costume": "folga",
         "resultado": {
           "texto": "Picanha, pagode e um discurso emocionado sobre o tempo. Ninguém lembra do discurso.",
           "efeitos": { "felicidade": 3 }
@@ -728,7 +728,7 @@
     "escolhas": [
       {
         "texto": "Não é para mim",
-        "resumo": "desistiu de voltar a estudar",
+        "resumo": "desistiu de voltar a estudar", "costume": "cauteloso",
         "resultado": {
           "texto": "Você fechou a aba do anúncio. Ele te perseguiu por três semanas em todos os sites.",
           "efeitos": {}
@@ -891,7 +891,7 @@
       },
       {
         "texto": "Torrar uma parte numa viagem",
-        "resumo": "torrou parte dos investimentos numa viagem",
+        "resumo": "torrou parte dos investimentos numa viagem", "costume": "risco",
         "resultado": {
           "texto": "Primeira classe não, mas janela, sim. E um hotel com café da manhã que você ainda comenta.",
           "efeitos": { "dinheiro": -15000, "felicidade": 7 }
@@ -919,7 +919,7 @@
       },
       {
         "texto": "Gastar com a família",
-        "resumo": "gastou a sobra com a família",
+        "resumo": "gastou a sobra com a família", "costume": "presente",
         "resultado": {
           "texto": "Rodízio, cinema e sorvete para todo mundo. Investimento em memória também rende.",
           "efeitos": { "dinheiro": -5000, "felicidade": 5 }
@@ -927,7 +927,7 @@
       },
       {
         "texto": "Deixar como está",
-        "resumo": "deixou o dinheiro parado",
+        "resumo": "deixou o dinheiro parado", "costume": "cauteloso",
         "resultado": { "texto": "Você fechou o aplicativo. A inflação agradece a preferência.", "efeitos": {} }
       }
     ]
@@ -945,7 +945,7 @@
         "resumo": "deu espaço para {ator} adolescente",
         "resultado": {
           "texto": "Vocês combinaram um jantar por semana sem celular. Às vezes, até acontece.",
-          "efeitos": { "felicidade": 2, "ator.confianca": 5 }
+          "efeitos": { "agendar": [{"evento": "o_jantar_sem_celular", "em": [2, 5]}], "felicidade": 2, "ator.confianca": 5 }
         }
       },
       {
@@ -953,7 +953,7 @@
         "resumo": "confiscou o celular de {ator}",
         "resultado": {
           "texto": "{ator} passou três dias sem falar com você. Depois, mais três por esporte.",
-          "efeitos": { "felicidade": -3, "inteligencia": 1, "ator.magoa": 6, "ator.confianca": -4 }
+          "efeitos": { "agendar": [{"evento": "o_celular_na_gaveta", "em": [3, 8]}], "felicidade": -3, "inteligencia": 1, "ator.magoa": 6, "ator.confianca": -4 }
         }
       },
       {
@@ -961,7 +961,7 @@
         "resumo": "tentou usar gíria com {ator}",
         "resultado": {
           "texto": "{ator} morreu de vergonha. Vocês riram juntos depois. Bem depois.",
-          "efeitos": { "aparencia": -2, "felicidade": 3, "ator.vinculo": 5 }
+          "efeitos": { "agendar": [{"evento": "a_giria_de_volta", "em": [1, 3]}], "aparencia": -2, "felicidade": 3, "ator.vinculo": 5 }
         }
       }
     ]
@@ -986,7 +986,7 @@
       },
       {
         "texto": "Dar um abraço demorado",
-        "resumo": "abraçou {ator} na formatura até amassar a beca",
+        "resumo": "abraçou {ator} na formatura até amassar a beca", "costume": "presente",
         "resultado": {
           "texto": "Um abraço de um minuto inteiro. {ator} fingiu que achou exagero.",
           "efeitos": { "felicidade": 6, "custo": -12000 }

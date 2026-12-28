@@ -517,7 +517,7 @@
     "escolhas": [
       {
         "texto": "Oferecer uma bateria da sua empresa",
-        "resumo": "ofereceu uma bateria à padaria de Helena",
+        "resumo": "ofereceu uma bateria à padaria de Helena", "costume": "rua",
         "condicoes": {
           "empresa.caixa": {
             "min": 40000
@@ -534,7 +534,7 @@
       },
       {
         "texto": "Ir com Helena até a cooperativa",
-        "resumo": "levou Helena à cooperativa do bairro",
+        "resumo": "levou Helena à cooperativa do bairro", "costume": "rua",
         "resultado": {
           "texto": "Vocês esperaram a tarde inteira por um carimbo. O pedido entrou. Se o crédito sai, ninguém soube dizer.",
           "efeitos": {
@@ -597,7 +597,7 @@
       },
       {
         "texto": "Pagar e indicar Caio ao prédio inteiro",
-        "resumo": "indicou a oficina de Caio ao prédio inteiro",
+        "resumo": "indicou a oficina de Caio ao prédio inteiro", "costume": "rua",
         "resultado": {
           "texto": "Caio saiu com onze chuveiros na agenda. O síndico ainda pergunta se você é parente.",
           "efeitos": {
@@ -617,7 +617,7 @@
     "escolhas": [
       {
         "texto": "Abrir Íris para todo mundo",
-        "resumo": "abriu Íris para quem quisesse corrigir",
+        "resumo": "abriu Íris para quem quisesse corrigir", "costume": "rua",
         "resultado": {
           "texto": "A primeira correção veio de uma escola que nunca comprou nada. Mais gente apoia o projeto, e atender custa um pouco mais.",
           "efeitos": {

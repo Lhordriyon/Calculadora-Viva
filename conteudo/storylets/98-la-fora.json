@@ -21,7 +21,7 @@
       },
       {
         "texto": "Comprar o importado",
-        "resumo": "comprou um importado com o dólar barato",
+        "resumo": "comprou um importado com o dólar barato", "costume": "folga",
         "condicoes": { "dinheiro": { "min": 4000 } },
         "bloqueio": "não há R$ 4 mil na conta",
         "resultado": {
@@ -150,7 +150,7 @@
       },
       {
         "texto": "Ficar no emprego daqui",
-        "resumo": "recusou o salário em dólar",
+        "resumo": "recusou o salário em dólar", "costume": "cauteloso",
         "resultado": {
           "texto": "Preferiu o chefe que fala português e o fuso daqui. A conversão de moeda, você faz de cabeça quando dá saudade.",
           "efeitos": { "felicidade": 1 }
@@ -197,7 +197,7 @@
     "escolhas": [
       {
         "texto": "Segurar os gastos",
-        "resumo": "segurou os gastos quando a crise lá fora chegou",
+        "resumo": "segurou os gastos quando a crise lá fora chegou", "costume": "cauteloso",
         "resultado": {
           "texto": "Cancelou duas assinaturas e um sonho. A conta respirou.",
           "efeitos": { "dinheiro": 3000, "felicidade": -1 }
@@ -205,7 +205,7 @@
       },
       {
         "texto": "Comprar ações na baixa",
-        "resumo": "comprou ações na baixa da crise lá fora",
+        "resumo": "comprou ações na baixa da crise lá fora", "costume": "risco",
         "condicoes": { "dinheiro": { "min": 10000 } },
         "bloqueio": "não há R$ 10 mil na conta",
         "resultado": {
@@ -239,7 +239,7 @@
     "escolhas": [
       {
         "texto": "Pegar o turno a mais",
-        "resumo": "pegou o turno a mais no ano em que o mundo comprou tudo",
+        "resumo": "pegou o turno a mais no ano em que o mundo comprou tudo", "costume": "trabalho",
         "resultado": {
           "texto": "Trabalhou dobrado enquanto o mundo comprava. O dinheiro veio; as costas reclamaram.",
           "efeitos": { "dinheiro": 7000, "saude": -1.5 }
@@ -262,7 +262,7 @@
       },
       {
         "texto": "Não mudar nada",
-        "resumo": "seguiu na mesma enquanto o mundo comprava",
+        "resumo": "seguiu na mesma enquanto o mundo comprava", "costume": "cauteloso",
         "resultado": {
           "texto": "O mundo comprou, o patrão lucrou e você ganhou uma camiseta comemorativa.",
           "efeitos": { "felicidade": 0.5 }
@@ -378,7 +378,7 @@
       },
       {
         "texto": "Deixar para o ano que vem",
-        "resumo": "adiou a viagem para fora",
+        "resumo": "adiou a viagem para fora", "costume": "cauteloso",
         "resultado": {
           "texto": "O roteiro ficou salvo no celular, ao lado de outros três.",
           "efeitos": { "dinheiro": 1000 }
@@ -453,7 +453,7 @@
       },
       {
         "texto": "Ficar por aqui",
-        "resumo": "preferiu não estudar fora",
+        "resumo": "preferiu não estudar fora", "costume": "cauteloso",
         "resultado": { "texto": "O mundo pode esperar; a turma daqui, não.", "efeitos": { "felicidade": 1 } }
       }
     ]

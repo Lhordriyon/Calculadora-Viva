@@ -144,7 +144,7 @@
     "escolhas": [
       {
         "texto": "Dar a oficina durante seis sábados",
-        "resumo": "passou seis sábados ensinando na escola do bairro",
+        "resumo": "passou seis sábados ensinando na escola do bairro", "costume": "rua",
         "resultado": {
           "texto": "No último sábado você chegou de olheiras. A turma já tinha aberto a sala, feito café e montado uma aula para a próxima turma.",
           "efeitos": { "saude": -2, "felicidade": 6, "eu.popularidade": 5 }
@@ -152,7 +152,7 @@
       },
       {
         "texto": "Pagar professores e abrir mais uma turma",
-        "resumo": "pagou professores para duas turmas da escola",
+        "resumo": "pagou professores para duas turmas da escola", "costume": "rua",
         "condicoes": { "dinheiro": { "min": 6000 } },
         "bloqueio": "precisa de R$ 6 mil na conta",
         "resultado": {
