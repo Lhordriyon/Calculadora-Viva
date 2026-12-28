@@ -1,0 +1,180 @@
+[
+  {
+    "id": "a_sola_na_cozinha",
+    "idade": [
+      6,
+      11
+    ],
+    "peso": 300,
+    "epoca": [
+      1965,
+      2400
+    ],
+    "condicoes": {
+      "lugar.polo_calcado": true,
+      "classe_origem": {
+        "max": 4
+      },
+      "mae.vivo": true
+    },
+    "texto": "Na sua rua, toda casa cheira a cola. {mae} trouxe um saco de cabedais para costurar em casa e pôs a pilha onde ficava o jantar. São sessenta pares até sexta. Você sabe contar até sessenta.",
+    "resumo": "viu a cozinha de casa virar oficina de calçado",
+    "escolhas": [
+      {
+        "texto": "Contar os pares e amarrar de dois em dois",
+        "resumo": "ajudou a contar os pares na cozinha",
+        "resultado": {
+          "texto": "Faltou um. Você contou de novo e achou o pé esquerdo debaixo do fogão. {mae} disse que você tinha mais olho que o fiscal da fábrica. Pagaram os sessenta.",
+          "efeitos": {
+            "inteligencia": 2,
+            "mae.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Fazer um par para você com as sobras",
+        "resumo": "fez um sapato com as sobras da fábrica",
+        "resultado": {
+          "texto": "Cada pé saiu de uma cor. Na escola, riram na segunda. Na quarta, três colegas queriam um igual. Você cobrou em figurinha.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": 1,
+            "agendar": [
+              {
+                "evento": "o_pe_de_cada_cor",
+                "em": [
+                  9,
+                  16
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir a mesa de volta",
+        "resumo": "pediu a mesa do jantar de volta",
+        "resultado": {
+          "texto": "{mae} olhou para a pilha, olhou para você e forrou o chão. Jantaram os dois num canto livre, como num piquenique. Depois ela costurou até tarde.",
+          "efeitos": {
+            "mae.vinculo": 3,
+            "felicidade": 2,
+            "mae.saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_pe_de_cada_cor",
+    "apenasAgendado": true,
+    "condicoes": {
+      "lugar.polo_calcado": true
+    },
+    "texto": "Na vitrine da feira, um sapato com um pé de cada cor. Você parou. Não era o seu, claro. Mas o dono da banca disse que a ideia veio de uma criança da cidade, anos atrás, que vendia por figurinha.",
+    "resumo": "viu a ideia da infância na vitrine",
+    "escolhas": [
+      {
+        "texto": "Contar que a criança era você",
+        "resumo": "contou de quem era a ideia",
+        "resultado": {
+          "texto": "Ele riu, até você descrever a costura torta do calcanhar. Então pagou um café, pediu três desenhos e, dessa vez, pagou em dinheiro.",
+          "efeitos": {
+            "dinheiro": 1500,
+            "eu.influencia": 3,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Comprar o par e não dizer nada",
+        "resumo": "comprou o par sem contar nada",
+        "resultado": {
+          "texto": "Você calçou ali mesmo. No caminho, uma criança apontou para os seus pés e disse que estava errado. Você respondeu que não estava.",
+          "efeitos": {
+            "dinheiro": -120,
+            "felicidade": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_sirene_das_sete",
+    "idade": [
+      25,
+      60
+    ],
+    "peso": 60,
+    "epoca": [
+      1975,
+      2400
+    ],
+    "condicoes": {
+      "lugar.polo_calcado": true,
+      "renda": {
+        "min": 1
+      },
+      "patrimonio": {
+        "max": 3000000
+      }
+    },
+    "texto": "Às sete, a cidade inteira entra na fábrica. Às cinco, sai inteira. Este mês, a sirene tocou às duas: acabou a encomenda. A padaria já fez metade do pão. A sua rua ficou cheia de gente na calçada no meio da tarde.",
+    "resumo": "viu a cidade parar quando faltou encomenda de calçado",
+    "escolhas": [
+      {
+        "texto": "Juntar as oficinas para vender direto",
+        "resumo": "juntou as oficinas da rua para vender sem a fábrica",
+        "resultado": {
+          "texto": "Onze oficinas, uma marca que ninguém gostou e um caminhão emprestado. Voltaram sem um par. A marca ficou, porque já estava pintada no caminhão.",
+          "efeitos": {
+            "dinheiro": 2500,
+            "eu.influencia": 4,
+            "agendar": [
+              {
+                "evento": "o_caminhao_pintado",
+                "em": [
+                  3,
+                  7
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pagar o pão de quem não pode",
+        "resumo": "pagou o pão da rua por um mês",
+        "resultado": {
+          "texto": "O padeiro anotou tudo num caderno e não cobrou a última semana. Quando a sirene voltou a tocar às cinco, você ganhou bom-dia de gente que nem conhecia.",
+          "efeitos": {
+            "dinheiro": -900,
+            "eu.popularidade": 3,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Apertar o cinto e esperar",
+        "resumo": "esperou a encomenda voltar",
+        "resultado": {
+          "texto": "Foram sete semanas. Você descobriu que dá para medir o dinheiro de uma cidade pela fila da padaria. A encomenda voltou, e a fila também.",
+          "efeitos": {
+            "dinheiro": -300,
+            "inteligencia": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_caminhao_pintado",
+    "apenasAgendado": true,
+    "texto": "O caminhão das onze oficinas passou por você na estrada, com a marca que ninguém gostou ainda pintada na porta. Agora são trinta oficinas. O motorista não conhece você, mas o sapato dele, sim.",
+    "resumo": "reencontrou o caminhão das oficinas",
+    "efeitos": {
+      "felicidade": 4,
+      "eu.influencia": 2
+    }
+  }
+]

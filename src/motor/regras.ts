@@ -201,6 +201,8 @@ export const VOLTA_DO_PLANO = 0.25;
 export const VAGAS_DO_OFICIO = 40;
 export const TAMANHO_DA_CIDADE = { maior: 2, capital: 1, interior: 0.45 };
 export const FORCA_DO_RAMO: readonly [number, number] = [0.55, 1.55];
+/** A indústria no polo de calçados (Nova Serrana). */
+export const FORCA_DO_POLO = 3;
 export const VAGA_NO_BOLSO: readonly [number, number] = [0.6, 1.4];
 export const FILA_ANDA = 0.2;
 export const ANOS_NA_FILA = 4;

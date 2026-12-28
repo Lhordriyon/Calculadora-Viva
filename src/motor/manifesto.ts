@@ -457,6 +457,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['pais.saber'], 'eras: a marca que muda a época', false),
   ...ler(PARCEIROS.flatMap((p) => [`${p}.acordo`, `${p}.sancao`]), 'ciencia: o que se aprende de quem já sabe', true),
   ...ler(['pais.saber'], 'ciencia: quanto custa o próximo passo de uma linha de pesquisa', true),
+  ...ler(['lugar.polo_calcado'], 'as vagas: no polo de calçados, a indústria contrata mais', true),
   ...ler(['pais.epoca'], 'eras: as vagas de cada ofício e o quanto o corpo aguenta', true),
   ...ler(['pais.tecnologia'], 'pesquisa: o crescimento potencial, a saúde pública, a tração das empresas e a chance de descoberta', true),
   ...ler(['pais.tecnologia'], 'defesa: o armamento moderno (o alvo da capacidade e o satélite militar)', true),

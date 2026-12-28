@@ -4,6 +4,11 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Nova Serrana · 28/12/2026
+
+- **Nova Serrana, MG, entrou no mapa**, para nascer e para se mudar, de 1954 em diante (até ali ela tinha outro nome). A indústria abre três vezes mais vaga lá (`vagas.ts`), e quatro histórias são só dela (`79-calcado.json`).
+- **Quem compra a sua operação num país tem o dinheiro:** um teste confere os 194 (a venda fica perto de 1% do PIB de cada um).
+
 ## A época da vela · 28/12/2026
 
 - **Nascer em 1822**, com a época da vela até 1871 (`mundo.json › erasDeAntes`) e 20 histórias (`73-vela.json`), quatro delas com volta marcada anos depois.

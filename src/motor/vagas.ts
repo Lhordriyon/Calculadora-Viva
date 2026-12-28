@@ -7,7 +7,7 @@ import type { Conteudo } from './conteudo.ts';
 import { vagasNaEra } from './eras.ts';
 import type { DefCarreira } from './esquema.ts';
 import { moraFora } from './fora.ts';
-import { ANOS_NA_FILA, FILA_ANDA, FORCA_DO_RAMO, TAMANHO_DA_CIDADE, VAGA_NO_BOLSO, VAGAS_DO_OFICIO } from './regras.ts';
+import { ANOS_NA_FILA, FILA_ANDA, FORCA_DO_POLO, FORCA_DO_RAMO, TAMANHO_DA_CIDADE, VAGA_NO_BOLSO, VAGAS_DO_OFICIO } from './regras.ts';
 import { aleatorio, criarRng, misturar } from './rng.ts';
 import type { EstadoVida } from './tipos.ts';
 
@@ -25,6 +25,9 @@ export function ramoNaCidade(e: EstadoVida, cidade: string, setor: string): numb
   return entre(misturar(e.semente, numeroDe(cidade), numeroDe(setor)), FORCA_DO_RAMO);
 }
 
+/** O polo de calçados vive da fábrica: lá, a indústria sempre abre mais vaga que em qualquer cidade do tamanho dela. */
+const ramo = (e: EstadoVida, cidade: string, marcas: readonly string[], setor: string): number => (setor === 'industria' && marcas.includes('polo_calcado') ? FORCA_DO_POLO : ramoNaCidade(e, cidade, setor));
+
 const tamanho = (marcas: readonly string[]): number => (marcas.includes('cidade_sp') ? TAMANHO_DA_CIDADE.maior : marcas.includes('capital') ? TAMANHO_DA_CIDADE.capital : TAMANHO_DA_CIDADE.interior);
 
 /** Quantas vagas o ofício abre neste ano onde você mora. O trabalho que não exige nada sempre tem uma. */
@@ -33,7 +36,7 @@ export function vagasDe(e: EstadoVida, def: DefCarreira): number {
   const cidade = lugar?.nome ?? '';
   const doAno = misturar(e.semente, numeroDe(def.estavel ? '' : cidade), numeroDe(def.id), e.ano);
   // O concurso vem de fora da cidade; o resto depende do tamanho dela, do ramo e de quanta gente procura.
-  const local = def.estavel ? 1 : tamanho(Object.keys(lugar?.q ?? {})) * ramoNaCidade(e, cidade, def.setor) * aperto(e);
+  const local = def.estavel ? 1 : tamanho(Object.keys(lugar?.q ?? {})) * ramo(e, cidade, Object.keys(lugar?.q ?? {}), def.setor) * aperto(e);
   const n = Math.floor(VAGAS_DO_OFICIO * def.chance ** 2 * local * vagasNaEra(e, def) * entre(doAno, [0.5, 1.5]) + aleatorio(criarRng(misturar(doAno, 1))));
   return def.requisitos ? n : Math.max(1, n);
 }
@@ -61,7 +64,7 @@ export function fatorDaVaga(e: EstadoVida, def: DefCarreira, vezes: number): num
   // A época vale em qualquer lugar: o ofício que a máquina levou fica difícil aqui e lá fora.
   const epoca = Math.sqrt(vagasNaEra(e, def));
   if (moraFora(e)) return fila * epoca;
-  return epoca * limitar(ramoNaCidade(e, e.entidades['lugar']?.nome ?? '', def.setor) * aperto(e), VAGA_NO_BOLSO[0], VAGA_NO_BOLSO[1]) * fila;
+  return epoca * limitar(ramo(e, e.entidades['lugar']?.nome ?? '', Object.keys(e.entidades['lugar']?.q ?? {}), def.setor) * aperto(e), VAGA_NO_BOLSO[0], VAGA_NO_BOLSO[1]) * fila;
 }
 
 /** Não abriu vaga neste ano, na cidade onde você mora. */
@@ -84,7 +87,7 @@ export function lugarNaFila(sorteio: number, chance: number, vagas: number, cand
 export function ondeAbreMais(e: EstadoVida, c: Conteudo, def: DefCarreira): string | null {
   if (moraFora(e)) return null;
   const aqui = e.entidades['lugar'];
-  const nota = (nome: string, marcas: readonly string[]): number => tamanho(marcas) * ramoNaCidade(e, nome, def.setor);
+  const nota = (nome: string, marcas: readonly string[]): number => tamanho(marcas) * ramo(e, nome, marcas, def.setor);
   const daqui = nota(aqui?.nome ?? '', Object.keys(aqui?.q ?? {}));
   const melhor = c.mundo.cidades.map((x) => ({ nome: x.nome, n: nota(x.nome, x.marcas) })).sort((a, b) => b.n - a.n)[0];
   return melhor && melhor.nome !== aqui?.nome && melhor.n > daqui * 1.5 ? melhor.nome : null;
