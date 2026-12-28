@@ -267,6 +267,9 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   ...POLITICAS.map((p) => `pais.pol_${p}`),
   // o Estado pesquisa (pesquisa.ts): o estoque de tecnologia anda com a ciência e a escola, e a descoberta e a fuga mexem nele
   'pais.tecnologia',
+  // as épocas (eras.ts): o que já se inventou, somado, e a época que isso abriu
+  'pais.saber',
+  'pais.era',
   // a defesa (guerra.ts): a capacidade anda com a política e a tecnologia, e a entrega dos sistemas soma; a guerra é uma qualidade do país de fora
   'pais.defesa',
   ...de(PARCEIROS, 'guerra'),
@@ -432,6 +435,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['pais.saude'], 'país: mortalidade de quem depende do SUS e aprovação', true),
   ...ler(['pais.educacao'], 'país: inteligência de quem estuda na escola pública, desemprego e crescimento', true),
   ...ler(['pais.saber'], 'eras: a marca que muda a época', false),
+  ...ler(['pais.saber'], 'ciencia: quanto custa o próximo passo de uma linha de pesquisa', true),
   ...ler(['pais.era'], 'eras: as vagas de cada ofício e o quanto o corpo aguenta', true),
   ...ler(['pais.tecnologia'], 'pesquisa: o crescimento potencial, a saúde pública, a tração das empresas e a chance de descoberta', true),
   ...ler(['pais.tecnologia'], 'defesa: o armamento moderno (o alvo da capacidade e o satélite militar)', true),

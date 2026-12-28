@@ -4157,5 +4157,299 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_maquina_que_pede_desculpa",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 40,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "treinador_de_maquinas"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "onde": "qualquer",
+    "texto": "A máquina que você treina aprendeu a pedir desculpas. Pede por tudo. Ontem, uma cliente contou a ela que o pai tinha morrido, e a máquina respondeu: \"lamento pelo transtorno\".",
+    "resumo": "viu a máquina errar com quem estava de luto",
+    "escolhas": [
+      {
+        "texto": "Ensinar a máquina a ficar calada",
+        "resumo": "ensinou a máquina a ficar em silêncio",
+        "resultado": {
+          "texto": "Foram três semanas para ela aprender a esperar. O chefe perguntou o que tinha mudado, porque não aparecia no gráfico. Uma cliente escreveu: \"obrigada por não dizer nada\".",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "felicidade": 2,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Passar essas conversas para gente",
+        "resumo": "fez as conversas de luto irem para gente",
+        "resultado": {
+          "texto": "A empresa topou, com um limite: seis minutos por ligação. A primeira durou quarenta, e ninguém teve coragem de desligar.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "eu.popularidade": 3,
+            "dinheiro": -300
+          }
+        }
+      },
+      {
+        "texto": "Trocar \"transtorno\" por \"perda\"",
+        "resumo": "trocou uma palavra e entregou no prazo",
+        "resultado": {
+          "texto": "Entregou na sexta, no prazo. Funciona em nove de cada dez casos. Você ganhou o bônus e pensa no décimo.",
+          "efeitos": {
+            "dinheiro": 1800,
+            "eu.nome_no_oficio": -3,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mao_que_acena_sozinha",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 40,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "tecnico_de_proteses"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "onde": "qualquer",
+    "texto": "O pedreiro voltou à oficina com a mão nova. Funciona perfeitamente, disse ele, menos numa coisa: quando a neta vai embora, a mão não acena. Ela segura.",
+    "resumo": "recebeu de volta uma mão que não sabia acenar",
+    "escolhas": [
+      {
+        "texto": "Refazer o pulso, sem cobrar",
+        "resumo": "refez o pulso de uma mão, sem cobrar",
+        "resultado": {
+          "texto": "Você passou dois domingos no pulso. Na semana seguinte chegou um vídeo de onze segundos: um portão, um carro indo embora e uma mão meio torta, acenando.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 4,
+            "dinheiro": -500
+          }
+        }
+      },
+      {
+        "texto": "Ensinar o movimento a ele",
+        "resumo": "ensinou o pedreiro a acenar de novo",
+        "resultado": {
+          "texto": "Vocês dois acenaram um para o outro durante uma hora, na oficina, sérios. Quem passava na calçada acenava de volta.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": 3,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Explicar que acenar não está no contrato",
+        "resumo": "negou o conserto que não estava no contrato",
+        "resultado": {
+          "texto": "Ele agradeceu e guardou a mão no bolso. A oficina fechou o mês no azul.",
+          "efeitos": {
+            "dinheiro": 900,
+            "eu.nome_no_oficio": -5,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_bateria_do_hospital",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 45,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "mecanico_de_baterias"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "onde": "qualquer",
+    "texto": "Duas baterias na bancada, e tempo para uma até o anoitecer. A primeira é do trio elétrico, que paga o triplo. A segunda é da geladeira de vacina de um posto a quarenta quilômetros.",
+    "resumo": "teve de escolher qual bateria consertar primeiro",
+    "escolhas": [
+      {
+        "texto": "A da vacina",
+        "resumo": "consertou primeiro a bateria do posto de saúde",
+        "resultado": {
+          "texto": "A enfermeira veio buscar de moto e assinou o recibo no tanque. O trio desfilou no dia seguinte, com um violão e trezentas pessoas cantando mais alto.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "dinheiro": -900,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "A do trio, e virar a noite na outra",
+        "resumo": "consertou as duas baterias numa noite",
+        "resultado": {
+          "texto": "Às cinco da manhã, as duas funcionavam e você não. Dormiu sentad{o|a}, com a chave de fenda na mão, e sonhou com carnaval.",
+          "efeitos": {
+            "dinheiro": 2200,
+            "saude": -4,
+            "eu.nome_no_oficio": 6
+          }
+        }
+      },
+      {
+        "texto": "A do trio, que paga",
+        "resumo": "consertou a bateria do trio e mandou o posto esperar",
+        "resultado": {
+          "texto": "A festa foi linda. Na segunda, o posto jogou fora uma caixa de vacinas e não reclamou com ninguém. Foi a cunhada da enfermeira que contou.",
+          "efeitos": {
+            "dinheiro": 2600,
+            "eu.nome_no_oficio": -6,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_buraco_de_estimacao",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 45,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "zelador_de_rua"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "onde": "qualquer",
+    "texto": "Na sua rua tem um buraco que ninguém deixa tapar. Quando chove, vira lago, e as crianças apostam corrida de barquinho. A coordenadora mandou fechar até sexta. Um senhor de oitenta anos tropeçou nele na terça.",
+    "resumo": "teve de decidir o destino de um buraco querido",
+    "escolhas": [
+      {
+        "texto": "Fechar e fazer um laguinho ao lado",
+        "resumo": "trocou o buraco da rua por um laguinho",
+        "resultado": {
+          "texto": "O laguinho tem borda, bomba e uma placa. As crianças olharam a placa e foram procurar outro buraco. Em um mês, voltaram com os barquinhos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "dinheiro": -250,
+            "eu.popularidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Pôr um corrimão e deixar o buraco",
+        "resumo": "deixou o buraco e pôs um corrimão",
+        "resultado": {
+          "texto": "O senhor que caiu virou juiz de largada. Apita com dois dedos na boca. A coordenadora recebeu um relatório que diz \"em estudo\".",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "felicidade": 4,
+            "saude": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Fechar na quinta à noite",
+        "resumo": "fechou o buraco da rua à noite",
+        "resultado": {
+          "texto": "De manhã, alguém tinha desenhado um lago de giz no cimento novo, com barquinhos. Você pulou por cima para não pisar.",
+          "efeitos": {
+            "dinheiro": 600,
+            "eu.nome_no_oficio": 3,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_parafuso_de_reserva",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 60,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "tecnico_de_orbita"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "onde": "qualquer",
+    "texto": "No meio do conserto, sobrou um parafuso. Lá fora, com a Terra passando embaixo dos seus pés, você contou de novo: doze furos, treze parafusos. A janela para voltar fecha em nove minutos.",
+    "resumo": "achou um parafuso a mais em órbita",
+    "escolhas": [
+      {
+        "texto": "Abrir tudo e conferir",
+        "resumo": "reabriu o painel em órbita para conferir um parafuso",
+        "resultado": {
+          "texto": "Era mesmo reserva. Você voltou com dois minutos de ar e levou bronca em três línguas. Desde então, o manual diz \"treze\" em negrito.",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "saude": -3,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Avisar a base e seguir a ordem dela",
+        "resumo": "avisou a base sobre o parafuso e seguiu a ordem",
+        "resultado": {
+          "texto": "A base ficou em silêncio por quarenta segundos, que lá em cima são uma vida. Mandaram voltar. Era reserva, e todo mundo riu alto demais.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Guardar no bolso e não contar",
+        "resumo": "escondeu um parafuso que sobrou em órbita",
+        "resultado": {
+          "texto": "O painel aguentou. O parafuso está numa caixinha, em casa, e você nunca explicou para ninguém por que confere as portas três vezes.",
+          "efeitos": {
+            "eu.nome_no_oficio": -4,
+            "dinheiro": 3000,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
   }
 ]

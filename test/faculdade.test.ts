@@ -73,7 +73,9 @@ it('quem não tem o dinheiro da mensalidade fica devendo ao banco, e a conta nun
 
 describe('o primeiro emprego', () => {
   const formado = (notas: number, ...marcas: string[]): EstadoVida => {
-    const e = estudante({ notas, inteligencia: 60 });
+    const e = estudante({ notas, inteligencia: 45 });
+    // Uma cidade com gente procurando emprego: a chance fica longe do teto, e a diferença aparece.
+    e.entidades['lugar']!.n['desemprego'] = 0.14;
     e.idade = 23;
     delete e.entidades['eu']!.q['cursando'];
     for (const m of ['formado', ...marcas]) ganhar(e, [], 'eu', m, null);

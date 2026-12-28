@@ -136,7 +136,7 @@ export const FOME_NO_CORPO = 1.8;
  * As épocas (eras.ts): o que o país aprende por ano. Com a tecnologia em 50 e sem laboratório de quem joga, é 1 por ano,
  * e as marcas de mundo.json › eras são anos. `ritmoDeAntes` é do save de antes delas.
  */
-export const SABER = { base: 0.4, porTecnologia: 83, maximoDosLaboratorios: 0.8, porEntrega: 600, comeco: 2026, ritmoDeAntes: 1 } as const;
+export const SABER = { base: 0.4, porTecnologia: 83, maximoDosLaboratorios: 0.8, porEntrega: 600, comeco: 2026, ritmoDeAntes: 1, barateia: 150, barateiaAte: 2 } as const;
 /** A chance de o corpo falhar em cada época, diante da de 2026 (a do corpo consertado é a que mais muda). */
 export const CORPO_NA_ERA = [1, 0.98, 0.88, 0.86, 0.82, 0.78] as const;
 

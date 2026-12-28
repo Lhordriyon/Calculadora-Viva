@@ -8,7 +8,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 - **As épocas (I-292, `eras.ts`):** o que o país inventa se acumula. Quando passa da marca, o mundo muda de época: das telas às máquinas que respondem, ao corpo consertado, à luz barata, às ruas quietas e ao céu habitado. O país com mais ciência chega antes, e a decisão de investir nela fica como causa.
 - **O que muda:** os ofícios que têm vaga (24 deles), cinco ofícios novos que só existem depois de uma época e o quanto o corpo aguenta. A folha País diz em que época você está e em quantos anos vem a próxima.
-- **Conteúdo (`78-epocas.json`):** seis cenas e dez linhas curtas de época.
+- **Conteúdo (`78-epocas.json`, `75-oficios.json`):** sete cenas e dez linhas curtas de época, e um dilema para cada ofício novo. O que já se inventou barateia a pesquisa seguinte.
 
 ## Gente com vontade própria · 28/12/2026
 

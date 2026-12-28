@@ -181,5 +181,57 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_museu_do_que_era_novo",
+    "idade": [
+      30,
+      95
+    ],
+    "peso": 16,
+    "onde": "qualquer",
+    "condicoes": {
+      "pais.saber": {
+        "min": 26
+      }
+    },
+    "texto": "No museu da cidade abriram uma sala com objetos do tempo em que você era criança. Numa vitrine, com luz só para ele, está um celular [com a tela trincada|igual ao seu primeiro]. A placa diz: \"uso desconhecido\".",
+    "resumo": "viu o celular da infância numa vitrine de museu",
+    "escolhas": [
+      {
+        "texto": "Explicar para as crianças em volta",
+        "resumo": "explicou às crianças para que servia um celular",
+        "resultado": {
+          "texto": "Você explicou por vinte minutos. Um menino resumiu para a mãe: \"era para olhar enquanto as pessoas falavam\". A monitora anotou e trocou a placa.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Doar o que ainda tem na gaveta",
+        "resumo": "doou ao museu uma gaveta de carregadores",
+        "resultado": {
+          "texto": "Foram onze carregadores, nenhum igual ao outro. Ganharam uma parede só deles. A obra se chama \"Esperança\".",
+          "efeitos": {
+            "felicidade": 3,
+            "custo": -60
+          }
+        }
+      },
+      {
+        "texto": "Sair sem dizer nada",
+        "resumo": "saiu do museu calad{o|a}",
+        "resultado": {
+          "texto": "Na loja do museu vendiam uma réplica de sabonete. Você comprou. O cheiro está certo, e isso foi pior.",
+          "efeitos": {
+            "dinheiro": -60,
+            "felicidade": -1,
+            "saude": 1
+          }
+        }
+      }
+    ]
   }
 ]

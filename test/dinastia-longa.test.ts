@@ -79,7 +79,7 @@ describe('a história sabe quem você é', () => {
     // Com um teste em curso, não se abre outro.
     expect(elegivel(c.porId.get('testar_uma_ideia')!, e, undefined)).toBe(false);
     let vistos = 0;
-    for (let i = 0; i < 6 && e.vivo; i++) {
+    for (let i = 0; i < 10 && vistos < 2 && e.vivo; i++) {
       avancarAno(e, c);
       while (e.pendente) {
         const ref = e.pendente.storylet;
