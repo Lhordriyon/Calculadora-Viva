@@ -406,6 +406,15 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
         const daEscolha = s.escolhas?.find((esc) => [esc.efeitos, esc.resultado?.efeitos, esc.sucesso?.efeitos, esc.fracasso?.efeitos].includes(ef));
         if (!ler(s.condicoes) && !ler(daEscolha?.condicoes)) erro(b.onde, `acertar, perdoar ou prorrogar com ${com} pede "${com}.te_deve" ou "${com}.voce_deve" na condição`);
       }
+      // Pedir um tempo (prazos.ts): o silêncio é um storylet só dele, sem escolha, com a mesma gente.
+      const espera = s.escolhas?.find((x) => x.espera && [x.efeitos, x.resultado?.efeitos].includes(ef))?.espera;
+      if (espera) {
+        agendados.add(espera.silencio);
+        const alvo = c.porId.get(espera.silencio);
+        if (!alvo) erro(b.onde, `o silêncio "${espera.silencio}" não existe`);
+        else if (alvo.escolhas) erro(b.onde, `o silêncio "${espera.silencio}" tem escolha, e o prazo já passou`);
+        else if (JSON.stringify(alvo.ator ?? null) !== JSON.stringify(s.ator ?? null)) erro(b.onde, `o silêncio "${espera.silencio}" precisa do mesmo ator`);
+      }
       for (const ag of ef.agendar ?? []) {
         agendados.add(ag.evento);
         agendadoPor.set(ag.evento, [...(agendadoPor.get(ag.evento) ?? []), { s, ef }]);
@@ -946,6 +955,7 @@ export function listarCadeias(c: Conteudo): Cadeia[] {
   const criadores = new Map<string, Storylet[]>();
   const cadeias: Cadeia[] = [];
   for (const s of c.storylets) {
+    for (const x of s.escolhas ?? []) if (x.espera) cadeias.push({ de: s.id, para: x.espera.silencio, via: 'agenda', anosMin: x.espera.anos });
     for (const b of blocosDe(s, s.id)) {
       for (const m of [...(b.efeitos.marcas ?? []), ...Object.keys(b.efeitos.qualidades ?? {})]) {
         const l = criadores.get(m) ?? [];

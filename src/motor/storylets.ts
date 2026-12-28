@@ -290,9 +290,9 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
     if (!opcao.disponivel) {
       const motivo = esc.bloqueio ? renderizar(esc.bloqueio, ctx) : motivoBloqueio(esc.condicoes, e);
       if (motivo) opcao.motivo = motivo;
-    } else if (esc.umaVez && e.historico.some((h) => h.escolha?.indice === i && (h.ref === s.id || h.ref === `jogada:${s.id}`))) {
+    } else if ((esc.umaVez || esc.espera) && e.historico.some((h) => h.escolha?.indice === i && (h.ref === s.id || h.ref === `jogada:${s.id}`))) {
       opcao.disponivel = false;
-      opcao.motivo = 'você já testou esta ideia nesta vida';
+      opcao.motivo = esc.espera ? 'você já pediu um tempo' : 'você já testou esta ideia nesta vida';
     } else if (custoDaEscolha(esc) > naMao + 0.5) {
       opcao.disponivel = false;
       opcao.motivo = `precisa de ${formatarDinheiro(custoDaEscolha(esc))} na mão`;
@@ -417,6 +417,8 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   entrada.resumo = renderizar(s.resumo, ctx);
   entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
   if (s.cobra) entrada.cobra = s.cobra;
+  // Pedir um tempo: a pergunta fica aberta até o prazo, e o silêncio também é uma resposta (prazos.ts).
+  if (esc.espera) e.agenda.push({ evento: esc.espera.silencio, ano: e.ano + esc.espera.anos, origem: entrada.id, ...(ator ? { ator } : {}), responde: s.id });
   entrada.resultado = textoDoDesfecho(e, resultado, ctx) + paraOndeFoi(e, reg);
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];

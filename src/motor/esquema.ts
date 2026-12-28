@@ -388,6 +388,8 @@ export const Escolha = z
     costume: z.enum(COSTUMES).optional(),
     /** Só uma vez por vida, mesmo que o storylet volte: a mesma ideia não se testa duas vezes. */
     umaVez: z.literal(true).optional(),
+    /** Pedir um tempo (prazos.ts): a pergunta espera `anos`; sem resposta até lá, acontece o storylet `silencio`, com esta escolha de causa. */
+    espera: z.strictObject({ anos: z.number().int().min(1).max(10), assunto: z.string().min(3), silencio: id }).optional(),
     efeitos: Efeitos.optional(),
     teste: Teste.optional(),
     sucesso: Resultado.optional(),

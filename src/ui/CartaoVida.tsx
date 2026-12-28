@@ -147,6 +147,7 @@ export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, 
           </ol>
         )}
         <p class="epitafio">“{resumo.epitafio}”</p>
+        {resumo.ficou.length > 0 && <p class="nota">O que ficou por fazer: {resumo.ficou.join(' · ')}</p>}
         {(resumo.sonhos?.length ?? 0) > 0 && <p class="nota">{resumo.sonhos!.length > 1 ? 'Os sonhos' : 'O sonho'}: {resumo.sonhos!.join(' · ')}</p>}
         {resumo.conquistas.length > 0 && <p class="nota">Conquistas: {resumo.conquistas.join(' · ')}</p>}
         {resumo.antepassados.length > 0 && (

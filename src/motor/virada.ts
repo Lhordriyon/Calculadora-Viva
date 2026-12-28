@@ -7,6 +7,7 @@
  * Causas podem ser do jogador (escolha, ação) ou do mundo (o pai que perdeu o
  * emprego, a avó que morreu).
  */
+import { esperasDe } from './prazos.ts';
 import { lugarNaVida } from './lugar.ts';
 import { type Capitulo, capitulosDe, capitulosDoCartao } from './capitulos.ts';
 import { diaDoSonho } from './projetos.ts';
@@ -367,6 +368,8 @@ export interface ResumoVida {
   origem: string;
   pontos: PontoDeVirada[];
   epitafio: string;
+  /** O que ficou por fazer (Átropos): até duas frases no passado, sem sujeito. */
+  ficou: string[];
   /** Geração da família (1 = quem nasceu do zero) e quem veio antes. */
   geracao: number;
   antepassados: Antepassado[];
@@ -414,6 +417,25 @@ export function sonhosDaVida(e: EstadoVida, c: Conteudo): string[] {
   return saida;
 }
 
+/** Quantos anos sem se falar já são um silêncio que o epitáfio conta. */
+const ANOS_DE_SILENCIO = 10;
+
+/**
+ * Átropos (I-294): o que não se fez também é a vida. A resposta que nunca veio (prazos.ts), a pergunta aberta na hora
+ * da morte e a pessoa da família com quem não se falou por dez anos ou mais, tudo lido do estado e do livro.
+ */
+export function ficouPorFazer(e: EstadoVida, c: Conteudo, quantos = 2): string[] {
+  const saida: string[] = [];
+  if (!e.vivo) for (const x of esperasDe(e, c)) saida.push(`ficou devendo uma resposta sobre ${x.assunto}`);
+  const longe = Object.values(e.entidades)
+    .filter((x) => x.tipo === 'pessoa' && /^(mae|pai|irmao|filho)\d*$/.test(x.id) && (x.n['sem_contato'] ?? 0) >= ANOS_DE_SILENCIO)
+    .sort((a, b) => (b.n['sem_contato'] ?? 0) - (a.n['sem_contato'] ?? 0))[0];
+  if (longe) saida.push(renderizar(`passou ${longe.n['sem_contato']} anos sem falar com {ator.quem}`, contexto(e, { ator: longe.id })));
+  const silencios = new Set(c.storylets.flatMap((s) => (s.escolhas ?? []).flatMap((x) => (x.espera ? [x.espera.silencio] : []))));
+  for (const h of e.historico.filter((x) => x.ref && silencios.has(x.ref) && x.resumo).reverse()) saida.push(`${h.resumo}, aos ${h.idade}`);
+  return saida.slice(0, quantos);
+}
+
 export function resumirVida(e: EstadoVida, c: Conteudo): ResumoVida {
   const pontos = pontosDeVirada(e, c);
   const ctx = { ...contexto(e), rng: criarRng(misturar(e.semente, 0x5eed)) };
@@ -449,6 +471,7 @@ export function resumirVida(e: EstadoVida, c: Conteudo): ResumoVida {
     origem: descreverOrigem(classe?.nome, familia?.nome),
     pontos,
     epitafio: renderizar(modelo, ctx),
+    ficou: ficouPorFazer(e, c),
     conquistas: conquistasDaVida(e),
     sonhos: sonhosDaVida(e, c),
     ...(() => {

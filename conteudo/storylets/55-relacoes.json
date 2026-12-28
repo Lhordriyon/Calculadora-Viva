@@ -78,6 +78,21 @@
           "texto": "{amor} ficou. Nos primeiros anos, falou da proposta só de vez em quando. Depois, só nas brigas.",
           "efeitos": { "ator.vinculo": -10, "felicidade": 1 }
         }
+      },
+      {
+        "texto": "Pedir um ano para pensar",
+        "resumo": "pediu um ano para pensar na mudança de {amor}",
+        "espera": {
+          "anos": 1,
+          "assunto": "a mudança de {ator}",
+          "silencio": "a_mala_no_corredor"
+        },
+        "resultado": {
+          "texto": "{amor} pediu à empresa que esperasse. A empresa esperou. A mala ficou no corredor, vazia, e vocês passaram a desviar dela.",
+          "efeitos": {
+            "ator.vinculo": -2
+          }
+        }
       }
     ]
   },

@@ -266,6 +266,21 @@
           "resumo": "abriu um negócio com {amigo} que quebrou",
           "efeitos": { "divida": 25000, "felicidade": -6, "marcas": ["brigou_com_amigo"] }
         }
+      },
+      {
+        "texto": "Pedir um tempo para pensar",
+        "resumo": "pediu um tempo para pensar na sociedade",
+        "espera": {
+          "anos": 2,
+          "assunto": "a sociedade com {amigo}",
+          "silencio": "a_porta_que_abriu_sem_voce"
+        },
+        "resultado": {
+          "texto": "{amigo} disse que tudo bem, sem pressa. Deixou um guardanapo com a conta feita, dobrado embaixo do seu copo.",
+          "efeitos": {
+            "felicidade": -0.5
+          }
+        }
       }
     ]
   },

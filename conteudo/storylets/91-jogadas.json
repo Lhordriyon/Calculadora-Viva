@@ -3166,6 +3166,21 @@
             "felicidade": 2
           }
         }
+      },
+      {
+        "texto": "Pedir um tempo ao presidente",
+        "resumo": "pediu um tempo ao presidente",
+        "espera": {
+          "anos": 1,
+          "assunto": "o convite para o ministério",
+          "silencio": "o_ministro_que_nao_foi"
+        },
+        "resultado": {
+          "texto": "O presidente riu e disse que Brasília não espera ninguém. Esperou. O seu telefone passou a tocar com gente que você não via desde a escola.",
+          "efeitos": {
+            "eu.influencia": 2
+          }
+        }
       }
     ]
   },

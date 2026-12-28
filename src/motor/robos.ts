@@ -41,6 +41,7 @@ import type { Efeitos, Escolha, Storylet } from './esquema.ts';
 import { ESCOLHA_RECUSAR, jogadasDoNegocio, PROPOSTA } from './diretoria.ts';
 import { aleatorio, sortear, type Rng } from './rng.ts';
 import { chanceDeSucesso, custoDaEscolha, elegivel, instanciaDe, opcoesDe } from './storylets.ts';
+import { esperasDe } from './prazos.ts';
 import { etapasDe, projetosAtivos, projetosPossiveis } from './projetos.ts';
 import { precoDoTitulo, taxaDoTitulo, type Prazo } from './tesouro.ts';
 import { formaDaCoroa, paisDaCoroa } from './coroa.ts';
@@ -430,6 +431,9 @@ export function decidirDinheiro(estrategia: Estrategia, e: EstadoVida, c: Conteu
     ...decidirPesquisa(e, c),
     ...decidirFrentes(estrategia, e, c, rng),
   );
+  // A pergunta que espera (prazos.ts): cada um responde no seu tempo, e a aleatória às vezes deixa vencer.
+  const espera = esperasDe(e, c)[0];
+  if (espera && pode(e, c, { tipo: 'responder', evento: espera.evento }) && (estrategia === 'cautelosa' ? espera.ano - e.ano <= 1 : estrategia === 'arriscada' || aleatorio(rng) < 0.25)) ops.push({ tipo: 'responder', evento: espera.evento });
   // Testamento: a aleatória, aos 50, às vezes deixa tudo para alguém fora da linha da lei (o bicho, se houver, tem a preferência,
   // e com bicho vivo ela pensa nisso mais vezes: o bicho morre cedo, e o storylet da herança dele precisa de vez).
   const temBicho = e.entidades['pet'] !== undefined && e.entidades['pet']!.vivo !== false;

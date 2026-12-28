@@ -1,0 +1,76 @@
+[
+  {
+    "id": "a_porta_que_abriu_sem_voce",
+    "apenasAgendado": true,
+    "condicoes": { "amigo.vivo": true },
+    "texto": "{amigo} abriu a porta sem você. Passou o prazo, passou o ponto, e apareceu um cunhado com metade do dinheiro. Na inauguração, {amigo:ele|ela} te deu o primeiro pedaço de bolo e não falou no guardanapo.",
+    "resumo": "deixou a sociedade com {amigo} passar em silêncio",
+    "efeitos": {
+      "amigo.vinculo": -5,
+      "felicidade": -2
+    }
+  },
+  {
+    "id": "a_mala_no_corredor",
+    "apenasAgendado": true,
+    "ator": [
+      "amor"
+    ],
+    "texto": "A empresa cansou de esperar e chamou outra pessoa. {ator} guardou a mala do corredor em cima do armário. Não brigou com você. Disse só que queria ter ouvido um não.",
+    "resumo": "deixou {ator} sem resposta sobre a mudança",
+    "efeitos": {
+      "ator.magoa": 14,
+      "ator.confianca": -6,
+      "felicidade": -2
+    }
+  },
+  {
+    "id": "o_voto_que_faltou",
+    "apenasAgendado": true,
+    "condicoes": { "irmaos": { "min": 1 } },
+    "texto": "O fundo estrangeiro desistiu. Compraram a holding do vizinho, pelo mesmo preço, e a foto do aperto de mãos saiu no jornal. Seu irmão recortou a notícia e pôs na sua cadeira, no almoço de domingo.",
+    "resumo": "segurou o voto da holding até o fundo desistir",
+    "efeitos": {
+      "felicidade": -3
+    }
+  },
+  {
+    "id": "a_loja_da_rede_na_esquina",
+    "apenasAgendado": true,
+    "texto": "A rede cansou de esperar e abriu uma loja do outro lado da rua, com ar-condicionado. O envelope continua na gaveta. Você o abriu de novo, para ver os zeros.",
+    "resumo": "deixou vencer a proposta pelo negócio da família",
+    "efeitos": {
+      "felicidade": -3,
+      "empresa.marca": -6
+    }
+  },
+  {
+    "id": "o_ministro_que_nao_foi",
+    "apenasAgendado": true,
+    "texto": "Nomearam outro. Você soube pelo rádio, no trânsito. O novo ministro usa, nas entrevistas, uma frase que era sua.",
+    "resumo": "perdeu um ministério por não responder",
+    "efeitos": {
+      "eu.influencia": -5,
+      "felicidade": -2
+    }
+  },
+  {
+    "id": "a_janela_fechou",
+    "apenasAgendado": true,
+    "texto": "A janela de transferências fechou à meia-noite, e você ainda estava pensando. O clube europeu contratou um garoto de dezessete anos. Você viu a apresentação dele pela televisão, até o fim.",
+    "resumo": "deixou a janela da Europa fechar",
+    "efeitos": {
+      "felicidade": -4
+    }
+  },
+  {
+    "id": "a_oferta_que_esfriou",
+    "apenasAgendado": true,
+    "texto": "A oferta esfriou. {pais.mais_rico} comprou uma empresa parecida com a sua, por menos, e deu entrevista dizendo que nunca pensou em outra. O advogado mandou um cartão de fim de ano.",
+    "resumo": "deixou esfriar a oferta de {pais.mais_rico}",
+    "efeitos": {
+      "felicidade": -1,
+      "empresa.marca": -3
+    }
+  }
+]

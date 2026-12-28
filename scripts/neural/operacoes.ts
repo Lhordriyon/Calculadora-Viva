@@ -97,6 +97,7 @@ const UNIDADES: Record<string, Sorteio> = {
 };
 
 const DE_QUALQUER_UM: Record<string, Sorteio> = {
+  responder: (e) => ({ evento: e.agenda.find((a) => a.responde)?.responde ?? '' }),
   aplicar: (e, _c, r) => ({ valor: parteDaConta(e, r), ...(aleatorio(r) < 0.6 ? { ativo: sortear(r, ATIVOS) } : {}) }),
   resgatar: (e, _c, r) => {
     const ativo = sortear(r, ATIVOS);

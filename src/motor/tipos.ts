@@ -66,6 +66,8 @@ export interface ItemAgenda {
   ator?: string;
   /** Quem contou (a revelação de um segredo, segredos.ts): o texto do storylet chama essa pessoa de {fonte}. */
   fonte?: string;
+  /** O storylet que espera a resposta de quem joga até este ano (prazos.ts); responder tira o item da agenda. */
+  responde?: string;
 }
 
 /** Quem causou as mudanças de uma entrada do livro-razão. */

@@ -32,6 +32,7 @@ import { ehOperacaoDeTestamento, motivoParaNaoOperarTestamento, operarTestamento
 import { ehOperacaoDeTesouro, motivoParaNaoOperarTesouro, operarTesouro, type OperacaoTesouro } from './tesouro.ts';
 import { ehOperacaoDeCoroa, motivoParaNaoOperarCoroa, operarCoroa, type OperacaoCoroa } from './coroa.ts';
 import { ehOperacaoDePromissoria, motivoParaNaoOperarPromissoria, operarPromissoria, type OperacaoPromissoria } from './promissorias.ts';
+import { ehOperacaoDePrazo, motivoParaNaoResponder, responder, type OperacaoPrazo } from './prazos.ts';
 import { ehOperacaoDeProjeto, motivoParaNaoOperarProjeto, operarProjeto, type OperacaoProjeto } from './projetos.ts';
 import { ehOperacaoDeNegocio, motivoParaNaoOperarNegocio, operarNegocio, type OperacaoNegocio } from './negocio.ts';
 import { ehOperacaoDeDefesa, motivoParaNaoOperarDefesa, operarDefesa, REF_DA_ENCOMENDA, REF_DA_PAZ, type OperacaoDefesa } from './guerra.ts';
@@ -123,7 +124,8 @@ export type Operacao =
   | OperacaoDefesa
   | OperacaoCoroa
   | OperacaoPromissoria
-  | OperacaoProjeto;
+  | OperacaoProjeto
+  | OperacaoPrazo;
 
 /** Como cada padrão aparece no texto ("viver com um padrão simples"). */
 export const NOMES_PADRAO: Record<Padrao, string> = { simples: 'simples', confortavel: 'confortável', luxo: 'de luxo' };
@@ -160,6 +162,7 @@ export function motivoParaNaoOperar(e: EstadoVida, c: Conteudo, op: Operacao): s
   if (ehOperacaoDeDefesa(op)) return motivoParaNaoOperarDefesa(e, c, op);
   if (ehOperacaoDeCoroa(op)) return motivoParaNaoOperarCoroa(e, op);
   if (ehOperacaoDePromissoria(op)) return motivoParaNaoOperarPromissoria(e, op);
+  if (ehOperacaoDePrazo(op)) return motivoParaNaoResponder(e, c, op);
   if (ehOperacaoDeProjeto(op)) return motivoParaNaoOperarProjeto(e, c, op);
   if (e.idade < 16) return 'só a partir dos 16 anos';
   const eu = e.entidades['eu']!;
@@ -198,6 +201,7 @@ export function operar(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
 function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   // A jogada é um storylet: a entrada leva a escolha e o desfecho, como um evento respondido.
   if (ehOperacaoDeJogada(op)) return jogar(e, c, op);
+  if (ehOperacaoDePrazo(op)) return responder(e, c, op);
   const eu = e.entidades['eu']!;
   const n = eu.n;
   const reg: Mudanca[] = [];

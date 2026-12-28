@@ -636,6 +636,21 @@
             "felicidade": 2
           }
         }
+      },
+      {
+        "texto": "Dizer que vai pensar",
+        "resumo": "fez a pessoa mais rica do país esperar",
+        "espera": {
+          "anos": 2,
+          "assunto": "a oferta de {pais.mais_rico}",
+          "silencio": "a_oferta_que_esfriou"
+        },
+        "resultado": {
+          "texto": "O advogado repetiu a palavra: \"pensar?\". Anotou devagar, como quem anota um nome estrangeiro. Por uns meses, você foi assunto em três jantares.",
+          "efeitos": {
+            "eu.influencia": 1
+          }
+        }
       }
     ]
   }

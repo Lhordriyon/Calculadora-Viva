@@ -1,4 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { conteudo } from '../conteudo.ts';
+import type { Operacao } from '../motor/carteira.ts';
+import { esperasDe, motivoParaNaoResponder } from '../motor/prazos.ts';
 import { fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
 import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
@@ -25,9 +28,10 @@ interface Props {
   /** Quem pode continuar a história depois da morte (filho ou filha viva; sem filho, sobrinho ou sobrinha). */
   herdeiro: { nome: string; idade: number; genero: 'f' | 'm'; parentesco: Parentesco } | null;
   aoContinuar: () => void;
+  aoOperar: (op: Operacao) => void;
 }
 
-export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao, aoNovaVida, aoAbrirPlanos, herdeiro, aoContinuar }: Props) {
+export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao, aoNovaVida, aoAbrirPlanos, herdeiro, aoContinuar, aoOperar }: Props) {
   const p = vida.pendente;
   // A carência: logo depois que um evento aparece ou fecha, ou que a lista de um verbo abre ou fecha, os toques
   // são ignorados (o segundo toque de um toque duplo não pode escolher nem passar o ano por você). Um ano novo
@@ -154,6 +158,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
   }
 
   if (vida.vivo) {
+    const espera = esperasDe(vida, conteudo).find((x) => motivoParaNaoResponder(vida, conteudo, { tipo: 'responder', evento: x.evento }) === null);
     return (
       <div class="palco">
         {acoes.length > 0 && (
@@ -196,6 +201,15 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
               ))}
             </div>
           </section>
+        )}
+        {/* A pergunta que espera resposta (prazos.ts): a de prazo mais curto, com o ano em que a vida responde sozinha. */}
+        {espera && (
+          <button class="botao secundario espera" type="button" onClick={() => {
+            if (cedo()) return;
+            aoOperar({ tipo: 'responder', evento: espera.evento });
+          }}>
+            Responder: {espera.assunto} <small>até {espera.ano}</small>
+          </button>
         )}
         {/* Com escolhas sobrando, viver o ano é a opção secundária; sem nenhuma (o bebê), é a principal. */}
         <button

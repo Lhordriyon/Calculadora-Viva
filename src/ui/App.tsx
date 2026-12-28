@@ -329,6 +329,7 @@ export function App() {
         aoAbrirPlanos={() => setFolha('planos')}
         herdeiro={resumo?.herdeiro ?? null}
         aoContinuar={continuar}
+        aoOperar={operarDinheiro}
       />
       {folha === 'cartao' && resumo && (
         <CartaoVida

@@ -355,6 +355,21 @@
           "resumo": "comprou a parte dos irmãos e viu a holding encolher",
           "efeitos": { "patrimonioFator": 0.7, "felicidade": -5 }
         }
+      },
+      {
+        "texto": "Pedir vista dos papéis",
+        "resumo": "pediu vista dos papéis da holding",
+        "espera": {
+          "anos": 2,
+          "assunto": "o voto na holding da família",
+          "silencio": "o_voto_que_faltou"
+        },
+        "resultado": {
+          "texto": "Você levou três caixas para casa. Seus irmãos param de falar quando você entra na cozinha.",
+          "efeitos": {
+            "felicidade": -1
+          }
+        }
       }
     ]
   },

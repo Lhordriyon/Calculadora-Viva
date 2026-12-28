@@ -63,7 +63,7 @@ describe('as leis de base (I-293)', () => {
   it('Taxis: quem segue casado com quem morreu é um erro que a conferência acha', () => {
     const e = nascer(c, { semente: 8, ano: 2026 });
     expect(conferirEstado(e, c)).toEqual([]);
-    e.entidades['eu']!.q['casado'] = { ano: e.ano, causa: null };
+    e.entidades['eu']!.q['casado'] = { v: 1, ano: e.ano, idade: e.idade, causa: null };
     e.entidades['amor'] = { ...structuredClone(e.entidades['mae']!), id: 'amor', vivo: false, morte: e.ano };
     expect(conferirEstado(e, c)).toContain('quem joga segue casado com quem já morreu');
   });

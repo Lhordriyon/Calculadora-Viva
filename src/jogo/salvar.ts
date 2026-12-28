@@ -122,7 +122,7 @@ const Vida = z.object({
   idade: z.number(),
   ano: z.number(),
   entidades: z.record(z.string(), Entidade),
-  agenda: z.array(z.object({ evento: z.string(), ano: z.number(), origem: z.nullable(z.number()), ator: z.optional(z.string()), fonte: z.optional(z.string()) })),
+  agenda: z.array(z.object({ evento: z.string(), ano: z.number(), origem: z.nullable(z.number()), ator: z.optional(z.string()), fonte: z.optional(z.string()), responde: z.optional(z.string()) })),
   vistos: z.record(z.string(), z.array(z.number())),
   linhasRecentes: z.array(z.number()),
   historico: z.array(Entrada),

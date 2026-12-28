@@ -347,6 +347,21 @@
           "texto": "A torcida cantou o seu nome por noventa minutos. O presidente do clube cobriu metade da proposta.",
           "efeitos": { "renda": 300000, "felicidade": 5, "eu.fama": 6, "eu.influencia": 3 }
         }
+      },
+      {
+        "texto": "Deixar para o fim da temporada",
+        "resumo": "deixou a proposta da Europa para o fim da temporada",
+        "espera": {
+          "anos": 1,
+          "assunto": "a proposta da Europa",
+          "silencio": "a_janela_fechou"
+        },
+        "resultado": {
+          "texto": "O empresário passou mal no telefone. A torcida achou que era um sim e dobrou a faixa, por via das dúvidas.",
+          "efeitos": {
+            "eu.fama": 2
+          }
+        }
       }
     ]
   },
