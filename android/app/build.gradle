@@ -25,9 +25,6 @@ android {
             storePassword 'trajetoria'
             keyAlias 'trajetoria'
             keyPassword 'trajetoria'
-            // A v2 basta do Android 7 em diante; a v1 vai junto, com a mesma chave, para o instalador que ainda a procura.
-            enableV1Signing true
-            enableV2Signing true
         }
     }
     buildTypes {
