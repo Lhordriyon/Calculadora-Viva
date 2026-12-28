@@ -1,6 +1,7 @@
 [
   {
     "id": "primeiro_voto",
+    "peso": 8,
     "idade": [18, 21],
     "marco": true,
     "condicoes": {
@@ -91,7 +92,7 @@
     },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 16,
+    "peso": 60,
     "tensao": 2,
     "trechos": {
       "governo": [

@@ -128,7 +128,8 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
   // 0. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera. Em ano de eleição, o
   //    primeiro voto disputa com ela.
-  if (e.entidades['eu']?.q['cursando'] && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+  const cursando = Boolean(e.entidades['eu']?.q['cursando']);
+  if ((cursando || daIdade.some((s) => s.id === 'primeiro_voto' && elegivel(s, e, undefined))) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
     const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto' || s.id === 'formatura' || s.id === 'formatura_tardia'), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }

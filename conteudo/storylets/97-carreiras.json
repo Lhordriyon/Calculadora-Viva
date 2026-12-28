@@ -147,6 +147,7 @@
   },
   {
     "id": "ocorrencia_perigosa",
+    "peso": 6,
     "idade": [18, 60],
     "condicoes": { "carreira": ["policial", "bombeiro", "militar"] },
     "repetivel": true,

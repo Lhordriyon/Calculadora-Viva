@@ -151,9 +151,10 @@
   },
   {
     "id": "faculdade_vida",
+    "marco": true,
     "idade": [18, 23],
-    "peso": 16,
-    "condicoes": { "marcas": ["cursando"] },
+    "peso": 4,
+    "condicoes": { "marcas": ["cursando"], "curso": true, "marcaHa": [{ "marca": "cursando", "max": 4 }] },
     "texto": "Faculdade: trabalhos em grupo em que só você trabalha, um professor que não usa slides e um bar que já sabe o seu pedido.",
     "resumo": "viveu a vida de faculdade",
     "escolhas": [

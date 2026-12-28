@@ -285,6 +285,12 @@ export function regraDasDividas(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
     contar(e, 'divida:nome_limpo', 'Seu nome saiu do cadastro de devedores. O banco voltou a sorrir para você, com juros.', 'limpou o nome', desde !== null ? [desde] : [], (r) => {
       perder(e, r, 'eu', 'nome_sujo', 'divida');
     });
+  } else if (atrasados.length === 0 && e.idade >= 18) {
+    // A primeira vez que a conta não fecha o ano: sem esta linha, a dívida aparecia no extrato sem ninguém ter contado.
+    const cheque = contratosDe(e).find((ct) => ct.id === CHEQUE_ESPECIAL && (ct.n['saldo'] ?? 0) >= 50);
+    if (cheque && !e.historico.some((h) => h.ref === 'divida:primeira')) {
+      contar(e, 'divida:primeira', `O ano custou mais do que entrou. O cheque especial cobriu ${formatarDinheiro(cheque.n['saldo'] ?? 0)}, e o banco cobra juros por isso.`, 'entrou no cheque especial pela primeira vez', causasDe(e, cheque), () => undefined);
+    }
   }
 }
 

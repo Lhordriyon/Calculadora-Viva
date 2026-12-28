@@ -896,7 +896,7 @@
     "texto": "Dorme com a luz do corredor acesa. Diz que é por causa do escuro."
   },
   {
-    "idade": [4, 9],
+    "idade": [6, 7],
     "condicoes": { "marcas": ["pre_escola"] },
     "texto": "Chegou ao primeiro ano sabendo escrever o próprio nome, e o de três colegas."
   },

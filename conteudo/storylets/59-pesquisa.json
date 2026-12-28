@@ -1,9 +1,10 @@
 [
   {
     "id": "bolsa_de_iniciacao",
+    "marco": true,
     "idade": [18, 24],
-    "condicoes": { "marcas": ["cursando"], "pais.pol_pesquisa": { "min": 2 }, "semMarcas": ["pesquisador"] },
-    "peso": 40,
+    "condicoes": { "marcas": ["cursando"], "curso": true, "marcaHa": [{ "marca": "cursando", "max": 4 }], "pais.pol_pesquisa": { "min": 2 }, "semMarcas": ["pesquisador"] },
+    "peso": 12,
     "texto": "Com a ciência como prioridade, a faculdade abriu bolsas de iniciação científica: R$ 700 por mês, uma bancada no laboratório e um orientador que responde e-mail.",
     "resumo": "teve a chance de uma bolsa de iniciação científica",
     "escolhas": [
@@ -29,7 +30,7 @@
     "id": "greve_da_federal",
     "idade": [18, 24],
     "condicoes": { "marcas": ["cursando"], "pais.pol_pesquisa": { "max": 0 } },
-    "peso": 24,
+    "peso": 90,
     "texto": "Sem verba, a federal entrou em greve: o laboratório fechou, a bolsa acabou e o restaurante universitário serve arroz com esperança. Ninguém sabe quando a aula volta.",
     "resumo": "viu a faculdade parar por falta de verba",
     "escolhas": [
@@ -211,7 +212,7 @@
   {
     "id": "satelite_na_tv",
     "apenasAgendado": true,
-    "texto": "A escola parou para ver na TV o lançamento do satélite feito aqui. Na contagem regressiva, a sala inteira gritou junto; no \"zero\", a professora chorou e disse que era alergia.",
+    "texto": "A escola parou para ver na TV, um ano depois, o lançamento do satélite feito aqui. Todo mundo já sabia o fim. Na contagem regressiva, a sala gritou junto mesmo assim; no \"zero\", a professora chorou e disse que era alergia.",
     "resumo": "viu o satélite daqui subir na TV da escola",
     "escolhas": [
       {
