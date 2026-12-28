@@ -268,7 +268,7 @@ function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: nu
   // O empréstimo que entra na conta: o que importa é quanto fica devendo.
   if (fiado >= 1 && (esc.efeitos?.dinheiro ?? 0) + (esc.resultado?.efeitos?.dinheiro ?? 0) > 0) return `${texto} (fica devendo ${formatarDinheiro(fiado)})`;
   const total = naHora + fiado;
-  if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : ''})`;
+  if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : naHora > naMao + 1 ? `, e ${formatarDinheiro(naHora - naMao)} viram dívida` : ''})`;
   return seErrar >= 1000 && seErrar >= patrimonio * 0.2 ? `${texto} (risco de ${formatarDinheiro(seErrar)})` : texto;
 }
 

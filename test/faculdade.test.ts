@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { conteudo as c } from '../src/conteudo.ts';
 import { chanceDeEntrar, defCarreira, empregarPorEfeito } from '../src/motor/carreira.ts';
+import { escolherDoAno } from '../src/motor/diretor.ts';
 import { anoDaFaculdade } from '../src/motor/faculdade.ts';
 import { ganhar } from '../src/motor/livro.ts';
 import { MENSALIDADE } from '../src/motor/regras.ts';
@@ -22,6 +23,32 @@ function estudante(n: Record<string, number> = {}): EstadoVida {
 const passar = (e: EstadoVida, anos: number): void => {
   for (let i = 0; i < anos; i++, e.ano++, e.idade++) anoDaFaculdade(e, c, []);
 };
+
+describe('as cenas do curso', () => {
+  it('têm a vez nos anos da faculdade, inclusive no de eleição, e a lembrança marcada espera', () => {
+    const e = estudante();
+    passar(e, 2);
+    expect(e.ano % 4).toBe(2);
+    e.idade = 25;
+    e.agenda = [];
+    e.agenda.push({ evento: 'a_maquina_da_sala', ano: e.ano, origem: null });
+    const x = escolherDoAno(e, c, undefined, []);
+    expect(x?.s.condicoes?.marcas).toContain('cursando');
+    expect(e.agenda.some((a) => a.evento === 'a_maquina_da_sala')).toBe(true);
+  });
+
+  it('quem não passou vê a prova voltar no ano seguinte', () => {
+    for (const id of ['enem', 'o_vestibular']) {
+      const falhas = c.porId.get(id)!.escolhas!.flatMap((o) => (o.fracasso ? [o.fracasso] : []));
+      expect(falhas.length).toBeGreaterThan(0);
+      for (const f of falhas) expect(f.efeitos?.agendar?.[0]?.evento).toBe('a_prova_de_novo');
+    }
+  });
+
+  it('a mensalidade da cena é a que sai da conta', () => {
+    expect(c.porId.get('como_pagar_a_faculdade')!.valores?.['mensalidade']).toBe(MENSALIDADE);
+  });
+});
 
 describe('as notas', () => {
   it('sobem com o talento e caem para quem trabalha e estuda', () => {

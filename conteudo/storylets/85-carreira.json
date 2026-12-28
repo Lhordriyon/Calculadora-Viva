@@ -10,7 +10,7 @@
       "curso": "",
       "inteligencia": { "min": 75 }
     },
-    "texto": "Com a nota do ENEM, quase toda porta abre. A família tem opinião sobre todas; o mercado, sobre algumas.",
+    "texto": "Com a sua nota, quase toda porta abre. A família tem opinião sobre todas; o mercado, sobre algumas.",
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {
@@ -61,7 +61,7 @@
       "marcas": ["cursando"],
       "marcaHa": [{ "marca": "cursando", "max": 12 }],
       "curso": "",
-      "inteligencia": { "min": 55, "max": 75 }
+      "inteligencia": { "min": 55.01, "max": 74.99 }
     },
     "texto": "A nota dá para muita coisa, mas não para tudo. Na lista de cursos, cada linha é uma vida diferente.",
     "resumo": "escolheu o curso da faculdade",

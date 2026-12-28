@@ -119,9 +119,23 @@ export function quemEsperava(e: EstadoVida, s: Storylet | undefined, item: ItemA
   return sem;
 }
 
+/** A cena de dentro da faculdade (a escolha do curso inclusive): só cabe nos poucos anos dele. */
+const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('cursando');
+/** A história marcada que aguenta mais um ano: nem aperto, nem gente chegando, nem a coroa, nem o laço com a outra vida, que tem ano certo. */
+const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
+
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
+  const daIdade = c.eventosPorIdade[e.idade] ?? [];
+  // 0. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera. Em ano de eleição, o
+  //    primeiro voto disputa com ela.
+  if (e.entidades['eu']?.q['cursando'] && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+    const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto' || s.id === 'formatura' || s.id === 'formatura_tardia'), e, memoria, 'diretor', () => true);
+    if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
+  }
   // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
-  const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => Number(respostaDaSucessao(y.evento)) - Number(respostaDaSucessao(x.evento)) || x.ano - y.ano);
+  //    Nem o laço com a outra vida: ele tem ano certo.
+  const naFrente = (a: ItemAgenda): number => Number(respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta);
+  const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
     const s = c.porId.get(item.evento);
@@ -148,7 +162,6 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if (agendado) return agendado;
 
   // 2. Marcos da vida elegíveis acontecem sem sorteio de ritmo.
-  const daIdade = c.eventosPorIdade[e.idade] ?? [];
   const marcos = candidatosDe(daIdade.filter((s) => s.marco), e, memoria, 'diretor', () => true);
   if (marcos.length > 0) return sortearPorSaliencia(e, marcos);
 

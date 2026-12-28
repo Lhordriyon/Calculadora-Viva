@@ -2206,3 +2206,4 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 
 - **I-295 · Medir a variedade (pedido do dono, feita, 28/12).** O túnel conta as cenas distintas que aparecem, as versões de cada uma (sem contar troca de nome ou de valor), as combinações de cena, escolha e desfecho, e quantas cabem numa vida. Roda de novo a cada motor, para mostrar o ganho.
 - **I-296 · O panteão inteiro funcionando (pedido do dono, 28/12).** Tudo o que está em `docs/visao/` vira regra no jogo, na ordem do roteiro. Ficam de fora só o servidor e a fé, que o dono já decidiu.
+- **I-297 · A faculdade que se vive (feita, 28/12, do teste do dono).** As cenas do curso ficavam na fila atrás das lembranças e sumiam em ano de eleição: 0,75 por curso virou 2,9. A prova volta para quem não passou, a renda da casa soma mãe e pai, e as notas aparecem na linha do tempo.

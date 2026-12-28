@@ -591,7 +591,7 @@ function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined,
   const parte = partes[eleitos.indexOf(vencedor)]!;
   const votos = Math.round(limitar(50 + 30 * (parte - 0.5) + normal(e.rng, 0, 3), 50.6, 72));
   const ficou = vencedor === incumbente;
-  const texto = `Eleições gerais: ${anuncioDaEleicao(e, vencedor, ficou, votos, saiu !== null)}${voto ? ` ${fraseDoVoto(voto.governo, vencedor, ficou)}` : ''}`;
+  const texto = `A posse, depois das eleições: ${anuncioDaEleicao(e, vencedor, ficou, votos, saiu !== null)}${voto ? ` ${fraseDoVoto(voto.governo, vencedor, ficou)}` : ''}`;
   const causas: number[] = [];
   if (voto?.governo === vencedor && voto.entrada !== null) causas.push(voto.entrada);
   // Quem governava e perdeu numa recessão ou numa crise: a fase pesou no voto.

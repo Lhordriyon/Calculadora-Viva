@@ -245,7 +245,7 @@
         "fracasso": {
           "texto": "Você procurou na sua letra, na de antes e na de depois. Leu a lista até o Z. O jornaleiro não cobrou o jornal.",
           "resumo": "não achou o próprio nome na lista do vestibular",
-          "efeitos": { "felicidade": -5, "marcas": ["trabalhou_cedo"] }
+          "efeitos": { "felicidade": -5, "marcas": ["trabalhou_cedo"], "agendar": [{ "evento": "a_prova_de_novo", "em": 1 }] }
         }
       },
       {

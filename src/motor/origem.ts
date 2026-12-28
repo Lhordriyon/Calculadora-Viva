@@ -283,8 +283,8 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   };
   eu.n['saude'] = Math.round(limitar(base('saude', 80, 7) + classe.saude + traco.saude, 40, 99));
   eu.n['felicidade'] = Math.round(limitar(base('felicidade', 65, 8) + traco.felicidade, 25, 97));
-  eu.n['inteligencia'] = Math.round(limitar(base('inteligencia', 30, 10) + traco.inteligencia, 5, 80));
-  eu.n['aparencia'] = Math.round(limitar(base('aparencia', 50, 14) + traco.aparencia, 8, 97));
+  eu.n['inteligencia'] = Math.round(limitar(base('inteligencia', 30, 10) + traco.inteligencia, traco.inteligencia > 0 ? 30 + traco.inteligencia / 2 : 5, 80));
+  eu.n['aparencia'] = Math.round(limitar(base('aparencia', 50, 14) + traco.aparencia, traco.aparencia > 0 ? 50 + traco.aparencia / 2 : 8, 97));
   // A imagem pública nasce no meio: quem a lê conta 50 quando ela falta, e a primeira mudança partia do zero.
   eu.n['popularidade'] = 50;
   eu.n['nome_no_oficio'] = 50;

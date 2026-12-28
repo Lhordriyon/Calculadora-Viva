@@ -183,6 +183,8 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
     const v = Math.round(d.get(`eu.${a}`) ?? 0);
     if (v !== 0) chips.push({ texto: `${sinal(v)}${Math.abs(v)} ${NOMES[a]}`, cor: CORES[a] });
   }
+  const notas = Math.round(d.get('eu.notas') ?? 0);
+  if (notas !== 0) chips.push({ texto: `notas ${sinal(notas)}${Math.abs(notas)}`, cor: 'var(--turquesa)', ruim: notas < 0 });
   const caixa = d.get('eu.dinheiro') ?? 0;
   const investido = ATIVOS.reduce((s, a) => s + (d.get(`eu.${a}`) ?? 0), 0);
   const divida = d.get('eu.divida') ?? 0;

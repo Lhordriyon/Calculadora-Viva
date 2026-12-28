@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1480-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1481-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,16 @@
 
 ---
 
-## 🆕 A época do lampião · 28/12/2026
+## 🆕 A faculdade por dentro · 28/12/2026
+
+- **O curso virou história.** Antes, a maioria se formava tendo visto uma cena, ou nenhuma. Agora são três por curso, em média: a primeira semana, a república, a DP, o estágio, o trabalho de conclusão.
+- **Não passou? A prova volta.** Com um ano de cursinho, trabalhando de dia e estudando de noite, ou não: você decide.
+- **A ordem faz sentido.** O curso é escolhido logo no ano seguinte, o trabalho de conclusão vem no fim, e a formatura, em seguida. Só pensa em largar no último semestre quem vai mal.
+- **Contas às claras.** A mudança nas notas aparece na linha do tempo, a mensalidade da cena é a que sai da conta, e o botão avisa quando a escolha vai virar dívida. A família paga a particular com a renda da mãe e a do pai.
+
+**Para testar:** faça o ENEM de qualquer jeito, não passe, e tente de novo no ano seguinte.
+
+## A época do lampião · 28/12/2026
 
 Agora dá para nascer em 1900 e atravessar o século inteiro.
 

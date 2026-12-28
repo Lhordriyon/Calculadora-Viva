@@ -384,7 +384,7 @@
         "fracasso": {
           "texto": "Faltaram poucos pontos. Você chorou, comeu um pote de sorvete e decidiu que a vida tem outros caminhos.",
           "resumo": "estudou meses e ficou a poucos pontos da federal",
-          "efeitos": { "felicidade": -5, "marcas": ["trabalhou_cedo"] }
+          "efeitos": { "felicidade": -5, "marcas": ["trabalhou_cedo"], "agendar": [{ "evento": "a_prova_de_novo", "em": 1 }] }
         }
       },
       {
@@ -399,7 +399,7 @@
         "fracasso": {
           "texto": "Você cochilou na prova de matemática e acordou com o fiscal recolhendo o caderno.",
           "resumo": "cochilou no ENEM",
-          "efeitos": { "felicidade": -2, "marcas": ["trabalhou_cedo"] }
+          "efeitos": { "felicidade": -2, "marcas": ["trabalhou_cedo"], "agendar": [{ "evento": "a_prova_de_novo", "em": 1 }] }
         }
       },
       {
@@ -413,7 +413,7 @@
       {
         "texto": "Faculdade particular, paga pela família",
         "resumo": "foi para uma faculdade particular paga pela família",
-        "condicoes": { "mae.renda": { "min": 90000 } },
+        "condicoes": { "eu.renda_da_casa": { "min": 90000 } },
         "bloqueio": "a mensalidade não cabe no orçamento de casa",
         "resultado": {
           "texto": "{quem_assina} fez as contas, suspirou e assinou o contrato. Você ganhou um campus com wi-fi e lanchonete cara.",

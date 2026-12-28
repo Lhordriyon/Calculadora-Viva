@@ -219,7 +219,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             if (cedo()) return;
             aoAvancar();
           }}
-          aria-label={acoes.length > 0 ? `Viver mais 1 ano, sem as ${restantes === 1 ? 'uma escolha que sobra' : `${restantes} escolhas que sobram`}` : `Viver mais 1 ano: fazer ${vida.idade + 1}`}
+          aria-label={acoes.length > 0 ? `Viver mais 1 ano, ${restantes === 1 ? 'sem usar a escolha que sobra' : `sem usar as ${restantes} escolhas que sobram`}` : `Viver mais 1 ano: fazer ${vida.idade + 1}`}
         >
           <span class="rotulo-viver">
             Viver mais 1 ano

@@ -755,10 +755,15 @@
       "resumo": "{ator.quem} se recuperou"
     },
     "demitido": {
-      "textos": ["{ator.quem} perdeu o emprego de {ator.ocupacao}. {despedida}"],
+      "textos": ["{perda} {despedida}"],
       "resumo": "{ator.quem} perdeu o emprego",
       "trechos": {
+        "perda": [
+          { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "{ator.quem} ficou sem trabalho de {ator.ocupacao}." },
+          { "texto": "{ator.quem} perdeu o emprego de {ator.ocupacao}." }
+        ],
         "despedida": [
+          { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "[O movimento sumiu, e o ponto foi junto.|Chegou um dia e já tinha outra pessoa no lugar.|Foram doze anos sem um papel assinado, nem no fim.]" },
           { "se": { "classe_origem": { "min": 4 } }, "texto": "[Saiu com um pacote de rescisão e uma carta de recomendação em papel timbrado.|O conselho chamou de reestruturação, num e-mail com três anexos.|Foram doze anos, uma festa de despedida no bufê e um bônus de saída.]" },
           { "texto": "[A empresa chamou de reestruturação.|A notícia veio por mensagem, numa sexta-feira.|Foram doze anos e uma cesta básica de despedida.]" }
         ]
@@ -798,8 +803,8 @@
     },
     "nao_apareceu": {
       "textos": [
-        "{ator.quem} passou o ano doente, e você não apareceu. [{ator:Ele|Ela} perguntou de você duas vezes, depois parou de perguntar.|A vizinha levou sopa; você mandou um áudio.|Ninguém comentou na sua frente, o que diz tudo.|{ator:Ele|Ela} disse para todo mundo que entendia a sua correria. Entendia, mas contou os dias.]",
-        "Foi um ano de hospital para {ator.quem}, e de desculpas para você. [Cada semana tinha um motivo.|O trabalho, o trânsito, a vida: tudo era mais urgente.|Você ia no fim de semana. Foram muitos fins de semana.]"
+        "Enquanto {ator.quem} esteve doente, você não apareceu. [{ator:Ele|Ela} perguntou de você duas vezes, depois parou de perguntar.|A vizinha levou sopa; você mandou um áudio.|Ninguém comentou na sua frente, o que diz tudo.|{ator:Ele|Ela} disse para todo mundo que entendia a sua correria. Entendia, mas contou os dias.]",
+        "Foram meses de hospital para {ator.quem}, e de desculpas para você. [Cada semana tinha um motivo.|O trabalho, o trânsito, a vida: tudo era mais urgente.|Você ia no fim de semana. Foram muitos fins de semana.]"
       ],
       "resumo": "você não apareceu quando {ator.quem} estava doente"
     },

@@ -187,7 +187,7 @@
     "id": "formatura",
     "idade": [21, 30],
     "marco": true,
-    "condicoes": { "curso": true, "semMarcas": ["medicina"], "marcaHa": [{ "marca": "cursando", "min": 4 }] },
+    "condicoes": { "curso": true, "semMarcas": ["medicina"], "marcaHa": [{ "marca": "cursando", "min": 5 }] },
     "valores": { "festa": 5000 },
     "texto": "Formatura! A comissão quer {festa} pela festa com DJ, fotógrafo e um bolo de cinco andares.",
     "resumo": "chegou ao fim da faculdade",
@@ -217,6 +217,8 @@
       },
       {
         "texto": "Largar no último semestre",
+        "condicoes": { "eu.notas": { "max": 45 } },
+        "bloqueio": "as notas estão em dia, e só falta colar grau",
         "resumo": "largou a faculdade no último semestre",
         "resultado": {
           "texto": "Faltava o trabalho de conclusão. Você decidiu que a vida seria o seu trabalho de conclusão.",

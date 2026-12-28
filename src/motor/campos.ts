@@ -149,6 +149,8 @@ const PESSOA: Record<string, DefCampo> = {
   sonho: { tipo: 'texto', sistema: 'historia' },
   /** Origem de quem joga: classe (0 a 7), riqueza da família ao nascer e tipo de família. */
   classe_origem: { tipo: 'num', sistema: 'origem', limites: [0, 7] },
+  /** O que a mãe e o pai de casa ganham por ano, juntos, mais 5% do que têm guardado: o que a família consegue pagar. */
+  renda_da_casa: { tipo: 'num', sistema: 'origem', reais: true, derivado: true },
   riqueza_origem: { tipo: 'num', sistema: 'origem', reais: true },
   familia: { tipo: 'texto', sistema: 'origem' },
   /** Irmãos de quem joga: dividem a herança dos pais. */
@@ -1095,6 +1097,11 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return entreVoceE(e, ent).voceDeve;
       case 'atraso_da_divida':
         return entreVoceE(e, ent).atraso;
+      case 'renda_da_casa':
+        return ['mae', 'pai'].reduce((s, p) => {
+          const quem = e.entidades[p];
+          return quem?.vivo && !quem.q['ausente'] ? s + (quem.n['renda'] ?? 0) + 0.05 * Math.max(0, quem.n['dinheiro'] ?? 0) : s;
+        }, 0);
       case 'eleicao':
         return e.ano % 4 === 2;
       case 'guerra':

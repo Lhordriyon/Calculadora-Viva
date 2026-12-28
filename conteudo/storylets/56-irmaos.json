@@ -9,7 +9,7 @@
     "trechos": {
       "reacao": [
         { "se": { "idade": { "max": 2 } }, "texto": "Você ainda não entende direito, mas a casa mudou: tem um berço novo no quarto e {mae} dorme ainda menos." },
-        { "se": { "idade": { "max": 6 } }, "texto": "Você foi apresentad{o|a} ao bebê e perguntou, com toda a educação, quando ele ia embora." },
+        { "se": { "idade": { "max": 6 } }, "texto": "Você foi apresentad{o|a} ao bebê e perguntou, com toda a educação, quando acabava a visita." },
         { "texto": "Você segurou o bebê no colo com os dois braços duros, como quem segura uma bomba, e não quis devolver." }
       ]
     },

@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A faculdade por dentro · 28/12/2026
+
+- **As cenas do curso têm a vez (`diretor.ts › daFaculdade`)**, antes das lembranças marcadas que podem esperar, e também em ano de eleição. Em 240 vidas, de 0,75 para 2,9 cenas por curso.
+- **`a_prova_de_novo`:** quem não passa no ENEM ou no vestibular tenta de novo, até os 23.
+- **A renda da casa (`renda_da_casa`)** soma mãe e pai para a faculdade particular. A mensalidade da cena é a do motor (R$ 9 mil por ano).
+- **Fora da faculdade:** quem trabalha na rua fica sem trabalho, e não é "demitido pela empresa"; a notícia do ano da posse fala em posse; o jeito escolhido na criação (esperta, bonita) não se perde mais no sorteio; a irmã que nasce não vira "ele".
+
 ## A época do lampião · 28/12/2026
 
 - **Nascer em 1900**, com a época do lampião até 1929 (`mundo.json › erasDeAntes`) e dez histórias (`77-lampiao.json`).

@@ -130,7 +130,7 @@ describe('o anúncio da eleição', () => {
     let emPalavras = 0;
     for (let i = 0; i < 200; i++) {
       const { texto } = posse(misturar(41, i), 'centrao', 20 + (i % 60));
-      expect(texto).toMatch(/^Eleições gerais: [a-zà-ú]/);
+      expect(texto).toMatch(/^A posse, depois das eleições: [a-zà-ú]/);
       expect(texto).not.toMatch(/: [AO] /);
       if (apertado.test(texto)) {
         expect(texto).not.toMatch(/%/);
