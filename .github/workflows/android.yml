@@ -87,6 +87,14 @@ jobs:
           AAPT2="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
           "$AAPT2" dump badging "$APK" | grep -E "^package|^sdkVersion|^targetSdkVersion|^uses-permission|^launchable-activity|^application-label:"
           ls -l "$APK"
+          # Sem assinatura, ou com outra chave, o celular recusa o arquivo ou não atualiza por cima: aqui a publicação para.
+          APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)"
+          "$APKSIGNER" verify --verbose --print-certs --min-sdk-version 21 "$APK" | tee assinatura.txt
+          grep -q "v1 scheme (JAR signing): true" assinatura.txt
+          grep -q "v2 scheme (APK Signature Scheme v2): true" assinatura.txt
+          if [ "$TROCAR_A_CHAVE" != sim ] && [ "${{ inputs.ensaio }}" != true ]; then
+            grep -q "0a0f826079a8fa2474aae6d4bd49aebfe4ed78929d4d842e325c90401e62d27c" assinatura.txt
+          fi
           for f in dist-android/index.html dist-android/assets/*; do
             dentro="assets/public/${f#dist-android/}"
             if [ "$(sha256sum < "$f")" = "$(unzip -p "$APK" "$dentro" | sha256sum)" ]; then
