@@ -1897,5 +1897,278 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_cuia_que_nao_voltou",
+    "onde": "fora",
+    "idade": [
+      16,
+      95
+    ],
+    "peso": 90,
+    "condicoes": {
+      "lugar.uf": [
+        "Paraguai",
+        "Argentina",
+        "Uruguai"
+      ]
+    },
+    "texto": "A cuia de mate deu a volta na roda e chegou a você. Você bebeu, devolveu e disse “obrigado”, porque foi assim que a sua mãe ensinou. A cuia passou por você mais quatro vezes e nunca mais parou.",
+    "resumo": "descobriu que agradecer o mate era pedir para sair da roda",
+    "escolhas": [
+      {
+        "texto": "Perguntar o que você fez de errado",
+        "resumo": "perguntou por que a cuia não voltava",
+        "resultado": {
+          "texto": "Riram com carinho. Aqui, “obrigado” quer dizer “não quero mais”. A cuia voltou na hora, e você bebeu sete vezes, em silêncio.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Ficar quieto e observar a roda",
+        "resumo": "aprendeu a roda do mate olhando",
+        "resultado": {
+          "texto": "Você levou três domingos para entender. No quarto, bebeu sem dizer nada, e o mais velho fez que sim com a cabeça.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Trazer o seu café no domingo seguinte",
+        "resumo": "levou o próprio café para a roda de mate",
+        "resultado": {
+          "texto": "O café acabou antes do mate. Ninguém agradeceu, e desta vez você soube que era elogio.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_propina_da_escola",
+    "onde": "fora",
+    "idade": [
+      16,
+      95
+    ],
+    "peso": 90,
+    "condicoes": {
+      "lugar.uf": [
+        "Portugal",
+        "Angola",
+        "Moçambique",
+        "Cabo Verde"
+      ]
+    },
+    "texto": "Você se matriculou num curso à noite, e a carta da faculdade diz que a sua propina está em atraso e que, sem propina, não há exame. Você leu duas vezes, foi até a secretaria e perguntou, bem baixo, quanto exatamente eles queriam. E para quem.",
+    "resumo": "descobriu que a propina da faculdade era só a mensalidade",
+    "escolhas": [
+      {
+        "texto": "Contar a história no almoço",
+        "resumo": "contou a todos a história da propina",
+        "resultado": {
+          "texto": "Propina, aqui, é a mensalidade. A moça da secretaria riu até chorar, e hoje cumprimenta você pelo nome.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Fazer uma lista das palavras que enganam",
+        "resumo": "fez um caderno das palavras que mudavam de sentido",
+        "resultado": {
+          "texto": "A lista tem duzentas linhas. Outra brasileira pediu uma cópia, e depois a prima dela.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_lado_errado_da_rua",
+    "onde": "fora",
+    "idade": [
+      16,
+      95
+    ],
+    "peso": 90,
+    "condicoes": {
+      "lugar.uf": [
+        "Suriname",
+        "Guiana",
+        "Japão",
+        "Reino Unido",
+        "Irlanda",
+        "Austrália",
+        "Nova Zelândia",
+        "África do Sul",
+        "Moçambique",
+        "Índia",
+        "Malta",
+        "Chipre",
+        "Jamaica",
+        "Quênia",
+        "Tailândia",
+        "Indonésia",
+        "Malásia"
+      ]
+    },
+    "texto": "Aqui se dirige pela esquerda. Você olhou para o lado de sempre, pôs o pé na rua, e um senhor segurou a sua mochila. O ônibus passou onde você estaria.",
+    "resumo": "quase foi pego por um ônibus que vinha do outro lado",
+    "escolhas": [
+      {
+        "texto": "Pagar um café ao senhor",
+        "resumo": "pagou um café a quem o segurou na calçada",
+        "resultado": {
+          "texto": "Ele não quis café, quis saber do Brasil. Todo dia, no mesmo cruzamento, aponta para a direita e levanta a sobrancelha.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Escrever “direita” na mão por um mês",
+        "resumo": "andou um mês com a palavra direita escrita na mão",
+        "resultado": {
+          "texto": "A tinta saía no banho e voltava de manhã. No Brasil, nas férias, você olhou para o lado errado de novo.",
+          "efeitos": {
+            "inteligencia": 2,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_meia_furada",
+    "onde": "fora",
+    "idade": [
+      16,
+      95
+    ],
+    "peso": 90,
+    "condicoes": {
+      "lugar.uf": [
+        "Japão",
+        "Coreia do Sul",
+        "Noruega",
+        "Suécia",
+        "Finlândia",
+        "Islândia",
+        "Dinamarca",
+        "Canadá",
+        "Estônia",
+        "Letônia",
+        "Lituânia",
+        "Turquia",
+        "Tailândia",
+        "Áustria"
+      ]
+    },
+    "texto": "Primeiro jantar na casa de um colega. Na porta, uma fila de sapatos muito bem arrumada. Todo mundo entra de meia. A sua, a esquerda, tem um furo do tamanho do dedão.",
+    "resumo": "descobriu na porta de um jantar que ali se entrava de meia",
+    "escolhas": [
+      {
+        "texto": "Entrar assim mesmo e mostrar o dedão",
+        "resumo": "entrou no jantar com a meia furada",
+        "resultado": {
+          "texto": "A filha do colega apontou, ele ficou vermelho, e a avó trouxe um par de lã feito por ela. Você nunca devolveu, e ela nunca pediu.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Passar a noite com um pé em cima do outro",
+        "resumo": "passou o jantar escondendo o furo da meia",
+        "resultado": {
+          "texto": "Você ganhou uma cãibra e a fama de ter ótima postura.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que está com frio e ficar de sapato",
+        "resumo": "ficou de sapato na casa de quem tirava o sapato",
+        "resultado": {
+          "texto": "Ninguém disse nada. Ninguém dizer nada, aqui, é uma frase inteira.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "noite_as_quatro_da_tarde",
+    "onde": "fora",
+    "idade": [
+      16,
+      95
+    ],
+    "peso": 90,
+    "condicoes": {
+      "lugar.uf": [
+        "Noruega",
+        "Suécia",
+        "Finlândia",
+        "Islândia",
+        "Dinamarca",
+        "Estônia",
+        "Letônia",
+        "Lituânia"
+      ]
+    },
+    "texto": "Dezembro. Antes das quatro da tarde já é noite, e às oito da manhã ainda é. Você foi trabalhar no escuro, voltou no escuro e percebeu que faz dez dias que não vê a própria sombra.",
+    "resumo": "passou o primeiro dezembro quase sem ver o sol",
+    "escolhas": [
+      {
+        "texto": "Sair no almoço, nem que seja para andar",
+        "resumo": "passou a sair todo meio-dia para achar o sol",
+        "resultado": {
+          "texto": "Vinte minutos, com o rosto virado para um sol baixo que não esquenta. No parque, uma dúzia de desconhecidos fazia a mesma coisa, de olhos fechados.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Encher a casa de vela e de gente",
+        "resumo": "encheu a casa de velas e de vizinhos no escuro",
+        "resultado": {
+          "texto": "Você pôs seis velas na janela, como todo mundo. A vizinha da frente respondeu com sete.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Fechar a cortina e esperar março",
+        "resumo": "esperou o fim do inverno de cortina fechada",
+        "resultado": {
+          "texto": "Março demorou. Quando a luz voltou, a poeira da sala inteira apareceu de uma vez.",
+          "efeitos": {
+            "felicidade": -4,
+            "inteligencia": 2
+          }
+        }
+      }
+    ]
   }
 ]

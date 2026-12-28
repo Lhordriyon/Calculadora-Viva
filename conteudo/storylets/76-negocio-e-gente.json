@@ -762,5 +762,115 @@
         }
       }
     ]
+  },
+  {
+    "id": "duas_paradas_no_mesmo_dia",
+    "idade": [
+      22,
+      90
+    ],
+    "peso": 24,
+    "tensao": 2,
+    "condicoes": {
+      "empresa.valor": {
+        "min": 3000000
+      },
+      "empresa.setor": [
+        "industria",
+        "comercio",
+        "agro",
+        "tecnologia",
+        "transporte"
+      ]
+    },
+    "texto": "Os robôs d{empresa:o|a} {empresa} pararam às dez da manhã, todos juntos, com o braço no ar. A peça que falta está num caminhão que quebrou. O único que sabe abrir a máquina está de férias, sem sinal, pescando.",
+    "resumo": "viu todos os robôs da empresa pararem no mesmo dia",
+    "escolhas": [
+      {
+        "texto": "Mandar buscar o pescador",
+        "resumo": "mandou buscar na beira do rio o único que sabia abrir os robôs",
+        "resultado": {
+          "texto": "Acharam o homem às quatro da tarde, com dois peixes. Ele consertou em doze minutos e cobrou o dia inteiro. Na segunda-feira, pediu aumento, com toda a razão.",
+          "efeitos": {
+            "empresa.tracao": 1,
+            "empresa.dependencia": 2,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "quem_sabe_abrir",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Voltar a fazer à mão até a peça chegar",
+        "resumo": "fez à mão o trabalho dos robôs por uma semana",
+        "resultado": {
+          "texto": "Os mais velhos lembravam como era. Os mais novos filmaram. Saiu um terço do pedido, e a semana mais animada em anos.",
+          "efeitos": {
+            "empresa.tracao": -1,
+            "empresa.qualidade": 2,
+            "empresa.marca": 1,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "quem_sabe_abrir",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Parar uma vez por mês, de propósito",
+        "resumo": "criou um dia de parada por mês para cuidar dos robôs",
+        "resultado": {
+          "texto": "O gerente chamou de desperdício. No terceiro mês, acharam uma correia por um fio. O gerente passou a chamar de ideia dele.",
+          "efeitos": {
+            "empresa.tracao": -1,
+            "empresa.qualidade": 3,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_sabe_abrir",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "Continua havendo uma pessoa só que sabe abrir os robôs. Ela faz sessenta e quatro anos em maio. Na parede da oficina há um desenho da máquina, feito por ela, com setas que só ela entende.",
+    "resumo": "percebeu que só uma pessoa sabia abrir os robôs",
+    "escolhas": [
+      {
+        "texto": "Pagar para que ela ensine três pessoas",
+        "resumo": "pagou a quem sabia abrir os robôs para ensinar outras três",
+        "resultado": {
+          "texto": "Ela ensina como cozinha: “até ficar no ponto”. Os três anotaram tudo, inclusive a pausa.",
+          "efeitos": {
+            "empresa.qualidade": 3,
+            "empresa.dependencia": -4,
+            "empresa.tracao": -1,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Contratar a assistência do fabricante",
+        "resumo": "contratou a assistência do fabricante dos robôs",
+        "resultado": {
+          "texto": "Eles chegam em dois dias úteis, de terno. Ela foi embora em maio e levou o desenho.",
+          "efeitos": {
+            "empresa.tracao": 2,
+            "empresa.qualidade": -1,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
   }
 ]
