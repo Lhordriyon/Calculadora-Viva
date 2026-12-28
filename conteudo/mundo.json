@@ -4352,6 +4352,50 @@
         ],
         "resumo": "você viu o esquema chegar aos ouvidos de {ator.quem}"
       }
+    },
+    {
+      "id": "exame",
+      "nome": "o exame",
+      "de": "do exame",
+      "alvos": [
+        "amor",
+        "filho"
+      ],
+      "gravidade": 5,
+      "revelacao": "contaram_do_exame",
+      "fofoca": 1.6,
+      "aoAlvo": 3,
+      "soube": {
+        "textos": [
+          "{ator} ficou sabendo do seu exame. Quem contou foi {fonte.quem}, [baixinho, no corredor|numa ligação que começou com \"não conta que fui eu\"].",
+          "{fonte} contou do exame a {ator}. {ator} [passou a perguntar da sua saúde no meio de qualquer assunto|mandou um chá, sem dizer por quê]."
+        ],
+        "resumo": "você viu o exame chegar aos ouvidos de {ator.quem}"
+      }
+    },
+    {
+      "id": "boletim",
+      "nome": "o boletim",
+      "de": "do boletim",
+      "alvos": [
+        "mae"
+      ],
+      "gravidade": 3,
+      "revelacao": "contaram_do_boletim",
+      "fofoca": 2,
+      "aoAlvo": 2,
+      "acaba": {
+        "idade": {
+          "min": 19
+        }
+      },
+      "soube": {
+        "textos": [
+          "{ator} ficou sabendo da nota de matemática. {fonte} contou [rindo|em troca de nada, o que foi pior].",
+          "{fonte} contou do boletim a {ator}. {ator} [ofereceu ajuda com as contas|perguntou se a sua letra tinha melhorado]."
+        ],
+        "resumo": "você viu a história do boletim chegar a {ator.quem}"
+      }
     }
   ]
 }

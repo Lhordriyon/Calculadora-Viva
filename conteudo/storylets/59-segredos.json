@@ -670,5 +670,516 @@
       "repete": "{ator} ouviu de novo, {porque}, e pensou de novo, por mais tempo.",
       "efeitos": { "ator.confianca": -22, "ator.magoa": 15, "ator.vinculo": -8, "felicidade": -2 }
     }
+  },
+  {
+    "id": "o_exame_na_gaveta",
+    "onde": "qualquer",
+    "ator": [
+      "amor",
+      "filho"
+    ],
+    "idade": [
+      42,
+      82
+    ],
+    "peso": 9,
+    "condicoes": {
+      "semMarcas": [
+        "ator.escondido_exame",
+        "amor.escondido_exame",
+        "ator.rompido"
+      ],
+      "ator.idade": {
+        "min": 16
+      },
+      "saude": {
+        "max": 85
+      }
+    },
+    "texto": "O médico leu o exame duas vezes, e na segunda parou de sorrir. Pediu outro, sem pressa na voz e com pressa no papel. Em casa, {ator} perguntou como tinha sido.",
+    "resumo": "recebeu um exame que pedia outro",
+    "escolhas": [
+      {
+        "texto": "Contar na hora",
+        "resumo": "contou do exame a {ator.quem}",
+        "costume": "firme",
+        "resultado": {
+          "texto": "{ator} marcou o outro exame antes de você terminar a frase, e foi junto. Pegaram no começo, que é quando dá para pegar.",
+          "efeitos": {
+            "saude": 2,
+            "ator.vinculo": 4,
+            "ator.confianca": 3,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que deu tudo certo",
+        "resumo": "escondeu o exame de {ator.quem}",
+        "costume": "calado",
+        "resultado": {
+          "texto": "\"Tudo ótimo\", você disse. O papel foi para a gaveta das pilhas velhas, onde ninguém procura nada.",
+          "efeitos": {
+            "saude": -2,
+            "felicidade": 1,
+            "marcas": [
+              "ator.escondido_exame"
+            ],
+            "agendar": [
+              {
+                "evento": "o_exame_vem_a_tona",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Esconder, mas contar a um amigo",
+        "resumo": "escondeu o exame de {ator.quem} e contou a {amigo}",
+        "condicoes": {
+          "amigo.vivo": true
+        },
+        "bloqueio": "não há um amigo para ouvir isso",
+        "resultado": {
+          "texto": "{amigo} ouviu tudo no portão, com o motor ligado, e desligou o motor. Prometeu não contar, e fez você prometer que ia ao médico.",
+          "efeitos": {
+            "saude": -1,
+            "amigo.vinculo": 3,
+            "marcas": [
+              "ator.escondido_exame",
+              "amigo.sabe_exame"
+            ],
+            "agendar": [
+              {
+                "evento": "o_exame_vem_a_tona",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_exame_vem_a_tona",
+    "onde": "qualquer",
+    "ator": [
+      "amor",
+      "filho"
+    ],
+    "peso": 1,
+    "apenasAgendado": true,
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_exame"
+      ]
+    },
+    "texto": "Você sentou no chão da fila do mercado, sem escolher sentar. No pronto-socorro, perguntaram pelo último exame. {ator} respondeu que tinha dado tudo certo, e olhou para você no meio da frase.",
+    "resumo": "passou mal, e {ator} soube do exame escondido",
+    "escolhas": [
+      {
+        "texto": "Contar da gaveta",
+        "resumo": "contou a {ator.quem} do exame na gaveta",
+        "efeitos": {
+          "saude": -3,
+          "removerMarcas": [
+            "ator.escondido_exame"
+          ]
+        },
+        "teste": {
+          "decide": "perdao",
+          "ajuste": 1
+        },
+        "sucesso": {
+          "texto": "{ator} ficou um tempo sem falar e depois perguntou o nome do remédio, {porque}. Agora a caixinha dos comprimidos tem duas pessoas tomando conta.",
+          "efeitos": {
+            "saude": 2,
+            "ator.magoa": 6,
+            "ator.vinculo": 2
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que aguentava a doença, e que não aguentava era saber por último, {porque}.",
+          "efeitos": {
+            "ator.magoa": 16,
+            "ator.confianca": -10,
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que foi só o calor",
+        "resumo": "disse a {ator.quem} que tinha sido só o calor",
+        "costume": "calado",
+        "resultado": {
+          "texto": "{ator} achou o papel na gaveta três dias depois, procurando pilha. Não brigou. Deixou o exame aberto em cima da mesa, do lado do seu prato.",
+          "efeitos": {
+            "saude": -5,
+            "ator.magoa": 14,
+            "ator.confianca": -12,
+            "felicidade": -3,
+            "removerMarcas": [
+              "ator.escondido_exame"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "contaram_do_exame",
+    "onde": "qualquer",
+    "ator": [
+      "amor",
+      "filho"
+    ],
+    "peso": 1,
+    "apenasAgendado": true,
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_exame"
+      ]
+    },
+    "texto": "{ator} entrou sem tirar o sapato. {fonte.quem} tinha contado do exame, com medo de ficar calad{fonte:o|a} e ser tarde.",
+    "resumo": "viu {fonte.quem} contar do exame a {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Ir ao médico com {ator:ele|ela}",
+        "resumo": "foi ao médico com {ator.quem} depois do segredo do exame",
+        "resultado": {
+          "texto": "Na sala de espera, {ator} segurou o papel o tempo inteiro, como quem não confia mais na gaveta. O tratamento começou naquela semana.",
+          "efeitos": {
+            "saude": 3,
+            "ator.magoa": 6,
+            "ator.confianca": -4,
+            "removerMarcas": [
+              "ator.escondido_exame"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Reclamar de quem contou",
+        "resumo": "reclamou de quem contou do exame",
+        "resultado": {
+          "texto": "Você passou a tarde falando de confiança. {ator} esperou você acabar e disse que também queria falar de confiança.",
+          "efeitos": {
+            "saude": -2,
+            "ator.magoa": 15,
+            "ator.confianca": -8,
+            "felicidade": -2,
+            "removerMarcas": [
+              "ator.escondido_exame"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "confessar_o_exame",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "contar do exame",
+    "ator": [
+      "amor",
+      "filho"
+    ],
+    "idade": [
+      42,
+      90
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_exame"
+      ]
+    },
+    "texto": "Você tirou o exame da gaveta das pilhas, alisou o papel na mesa e chamou {ator}.",
+    "resumo": "contou a {ator.quem} do exame que escondia",
+    "efeitos": {
+      "saude": 2,
+      "removerMarcas": [
+        "ator.escondido_exame"
+      ]
+    },
+    "teste": {
+      "decide": "perdao",
+      "ajuste": 1
+    },
+    "sucesso": {
+      "texto": "{ator} leu até o fim, {porque}, e só perguntou a que horas abria o laboratório.",
+      "repete": "{ator} leu até o fim de novo, {porque}.",
+      "efeitos": {
+        "ator.vinculo": 3,
+        "ator.magoa": 3,
+        "felicidade": 2
+      }
+    },
+    "fracasso": {
+      "texto": "{ator} olhou primeiro a data do exame, {porque}. Depois olhou para você.",
+      "repete": "{ator} olhou a data de novo, {porque}.",
+      "efeitos": {
+        "ator.magoa": 11,
+        "ator.confianca": -6,
+        "felicidade": -1
+      }
+    }
+  },
+  {
+    "id": "o_boletim_na_mochila",
+    "ator": [
+      "mae"
+    ],
+    "idade": [
+      10,
+      16
+    ],
+    "peso": 5,
+    "condicoes": {
+      "semMarcas": [
+        "ator.escondido_boletim"
+      ],
+      "inteligencia": {
+        "max": 62
+      }
+    },
+    "texto": "Matemática veio com um número só, e ele não chegava a quatro. O boletim precisava voltar assinado até sexta. {ator} perguntou se já tinha saído a nota.",
+    "resumo": "recebeu um boletim com nota vermelha",
+    "escolhas": [
+      {
+        "texto": "Mostrar o boletim",
+        "resumo": "mostrou a nota vermelha a {ator.quem}",
+        "costume": "firme",
+        "teste": {
+          "decide": "ouvir"
+        },
+        "sucesso": {
+          "texto": "{ator} assinou, {porque}, e pôs o caderno na mesa da cozinha. Toda noite, meia hora de conta com cheiro de feijão.",
+          "efeitos": {
+            "inteligencia": 3,
+            "ator.vinculo": 2,
+            "ator.confianca": 3
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} assinou sem olhar para você, {porque}. A televisão ficou desligada até as férias.",
+          "efeitos": {
+            "inteligencia": 2,
+            "ator.magoa": 2,
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que ainda não saiu",
+        "resumo": "escondeu o boletim de {ator.quem}",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O boletim ficou no fundo da mochila, dobrado em oito, embaixo de um lanche antigo. A assinatura, você mesm{o|a} fez. Ficou parecida, para quem não conhecesse a letra.",
+          "efeitos": {
+            "felicidade": 2,
+            "marcas": [
+              "ator.escondido_boletim"
+            ],
+            "agendar": [
+              {
+                "evento": "o_boletim_vem_a_tona",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Esconder com a ajuda de um cúmplice",
+        "resumo": "escondeu o boletim de {ator.quem} com a ajuda de {irmao}",
+        "condicoes": {
+          "irmao.vivo": true,
+          "irmao.idade": {
+            "min": 10
+          }
+        },
+        "bloqueio": "isso pede um cúmplice em casa, com mais de dez anos",
+        "resultado": {
+          "texto": "{irmao} estudou com você a semana inteira, cobrando em sobremesa. O segredo passou a valer dois pudins por mês.",
+          "efeitos": {
+            "inteligencia": 2,
+            "irmao.vinculo": 4,
+            "marcas": [
+              "ator.escondido_boletim",
+              "irmao.sabe_boletim"
+            ],
+            "agendar": [
+              {
+                "evento": "o_boletim_vem_a_tona",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_boletim_vem_a_tona",
+    "ator": [
+      "mae"
+    ],
+    "peso": 1,
+    "apenasAgendado": true,
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_boletim"
+      ]
+    },
+    "texto": "Reunião na escola. A professora elogiou a assinatura caprichada de {ator} no boletim. {ator:Ele|Ela} não tinha assinado boletim nenhum.",
+    "resumo": "teve o boletim descoberto por {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Contar tudo no caminho de casa",
+        "resumo": "contou a {ator.quem} do boletim no caminho de casa",
+        "resultado": {
+          "texto": "{ator} andou dois quarteirões em silêncio. No terceiro, disse que nota se recupera, e que assinatura {ator:dele|dela} só existe uma.",
+          "efeitos": {
+            "inteligencia": 2,
+            "ator.confianca": -5,
+            "felicidade": -2,
+            "removerMarcas": [
+              "ator.escondido_boletim"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Culpar a professora",
+        "resumo": "culpou a professora pelo boletim",
+        "teste": {
+          "chance": 0.25
+        },
+        "sucesso": {
+          "texto": "{ator} foi reclamar na escola, e voltou de lá com a dúvida que você plantou. A nota continuou vermelha.",
+          "efeitos": {
+            "ator.confianca": -2,
+            "felicidade": -1
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} pôs o boletim e o seu caderno lado a lado. A letra era a mesma, e o castigo foi até o fim do bimestre.",
+          "efeitos": {
+            "ator.confianca": -10,
+            "ator.magoa": 5,
+            "felicidade": -4,
+            "removerMarcas": [
+              "ator.escondido_boletim"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "contaram_do_boletim",
+    "ator": [
+      "mae"
+    ],
+    "peso": 1,
+    "apenasAgendado": true,
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_boletim"
+      ]
+    },
+    "texto": "{ator} esperou você na cozinha com o boletim desdobrado, ainda com cheiro de lanche. {fonte.quem} tinha contado onde procurar.",
+    "resumo": "viu {fonte.quem} contar do boletim a {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Pedir desculpa",
+        "resumo": "pediu desculpa a {ator.quem} pelo boletim escondido",
+        "resultado": {
+          "texto": "{ator} aceitou a desculpa e não aceitou a nota. Tiveram conta toda noite até você passar.",
+          "efeitos": {
+            "inteligencia": 2,
+            "ator.confianca": -4,
+            "felicidade": -1,
+            "removerMarcas": [
+              "ator.escondido_boletim"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Brigar com quem contou",
+        "resumo": "brigou com quem contou do boletim",
+        "resultado": {
+          "texto": "A briga foi ouvida pelo prédio. {ator} separou, assinou o boletim e deixou os dois sem sobremesa.",
+          "efeitos": {
+            "ator.confianca": -7,
+            "felicidade": -3,
+            "removerMarcas": [
+              "ator.escondido_boletim"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "confessar_o_boletim",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "mostrar o boletim",
+    "ator": [
+      "mae"
+    ],
+    "idade": [
+      10,
+      18
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_boletim"
+      ]
+    },
+    "texto": "Você desdobrou o boletim, tirou o farelo e entregou a {ator} antes da reunião na escola.",
+    "resumo": "mostrou a {ator.quem} o boletim que escondia",
+    "efeitos": {
+      "removerMarcas": [
+        "ator.escondido_boletim"
+      ]
+    },
+    "teste": {
+      "decide": "perdao",
+      "ajuste": 1
+    },
+    "sucesso": {
+      "texto": "{ator} riu da assinatura falsa, {porque}, e disse que a dela tinha mais voltas.",
+      "repete": "{ator} riu de novo da assinatura, {porque}.",
+      "efeitos": {
+        "ator.vinculo": 2,
+        "ator.confianca": 2,
+        "felicidade": 1
+      }
+    },
+    "fracasso": {
+      "texto": "{ator} não achou graça na assinatura, {porque}.",
+      "repete": "{ator} continuou sem achar graça, {porque}.",
+      "efeitos": {
+        "ator.confianca": -5,
+        "felicidade": -1
+      }
+    }
   }
 ]
