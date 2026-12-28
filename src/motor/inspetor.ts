@@ -14,6 +14,9 @@ import type { Entrada, EstadoVida, OpcaoPendente } from './tipos.ts';
 
 /** As classes de erro, o que cada uma quer dizer e a gravidade (1 leve, 3 grave). */
 export const ERROS = {
+  excecao: { nome: 'O motor quebrou no toque', natureza: 'fato', peso: 3 },
+  save: { nome: 'Salvar e abrir muda a vida', natureza: 'fato', peso: 3 },
+  ida_e_volta: { nome: 'Comprar e vender na hora dá lucro', natureza: 'hipotese', peso: 3 },
   estado: { nome: 'O estado ficou impossível', natureza: 'fato', peso: 3 },
   conta: { nome: 'A conta não fecha', natureza: 'fato', peso: 3 },
   causa: { nome: 'A causa citada não existe', natureza: 'fato', peso: 3 },

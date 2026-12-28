@@ -9,7 +9,7 @@
  * imaginados alcança (`imaginarDecada`), que pega a deriva lenta, em que cada ano sozinho parece normal.
  * Estranho não é errado: o relatório trata como hipótese.
  */
-import { AREAS, type FotoDoAno, type VidaObservada } from '../../src/motor/observacao.ts';
+import { AREAS, ORIGENS_DO_DINHEIRO, type FotoDoAno, type VidaObservada } from '../../src/motor/observacao.ts';
 import { criarRng, misturar, type Rng } from '../../src/motor/rng.ts';
 import { embaralhar, normal, Rede, softmax, sortearPeso, type Pesos } from './rede.ts';
 
@@ -37,12 +37,16 @@ export const VARIAVEIS: readonly { id: string; nome: string; ler: (f: FotoDoAno)
 ];
 const N = VARIAVEIS.length;
 const FASES = ['normal', 'expansao', 'recessao', 'crise'] as const;
-/** Quantas normais na mistura. */
-const K = 5;
+/** Quantas normais na mistura de cada número. */
+const K = 4;
 /** O menor desvio (na escala de cada variável): "não mudou nada" não pode valer certeza infinita. */
-const DESVIO_MINIMO = 0.03;
-const ENTRADAS = N + 1 + FASES.length + AREAS.length + 3;
-const SAIDAS = K * (1 + 2 * N);
+const DESVIO_MINIMO = 0.12;
+/** O que aconteceu no ano, pelo nome: cada storylet, operação e regra cai numa de tantas gavetas (a soma do nome escolhe qual). */
+const GAVETAS = 64;
+const ENTRADAS = N + 1 + FASES.length + AREAS.length + 5 + ORIGENS_DO_DINHEIRO.length + GAVETAS;
+/** Para cada número: o peso, a média e o desvio de cada normal. */
+const SAIDAS = N * K * 3;
+const OCULTAS = [96, 64];
 
 export interface Transicao {
   /** Onde: a vida (índice) e o ano de chegada. */
@@ -58,13 +62,28 @@ function entradaDe(numeros: readonly number[], idade: number, fase: string, deci
   return [...numeros.map((v) => v / 5), idade / 50 - 1, ...FASES.map((k) => (k === fase ? 1 : 0)), ...decisoes, ...outros];
 }
 
+const somaDoNome = (t: string): number => [...t].reduce((s, x) => (s * 31 + x.charCodeAt(0)) >>> 0, 7);
+
 /** O que quem joga fez no ano, por área, e o que chegou de fora (a herança, a parte do dinheiro que ainda rende). */
 function doAno(v: VidaObservada, i: number): { decisoes: number[]; outros: number[] } {
   const a = v.anos[i - 1]!;
   const b = v.anos[i]!;
   const n = new Map<string, number>();
   for (const r of v.registros) if (r.ano === a.ano) for (const k of new Set([r.area, ...r.areas])) n.set(k, (n.get(k) ?? 0) + 1);
-  return { decisoes: AREAS.map((k) => Math.log2(1 + (n.get(k) ?? 0)) / 2), outros: [slog((b.recebido ?? 0) / 1000) / 5, a.mercadoCabe ?? 1, a.cargo || a.coroa || a.regime ? 1 : 0] };
+  const gavetas = new Array<number>(GAVETAS).fill(0);
+  let ganhou = 0;
+  let perdeu = 0;
+  for (const r of v.registros) {
+    if (r.ano !== a.ano) continue;
+    if (r.tipo !== 'ano') {
+      if (r.efeito.patrimonio > 0) ganhou += r.efeito.patrimonio;
+      else perdeu -= r.efeito.patrimonio;
+    }
+    // A opção escolhida também diz: aceitar e recusar a mesma proposta são anos diferentes.
+    for (const nome of [r.opcoes ? `${r.ref}#${r.opcoes.escolhida}` : r.ref, ...r.refs]) if (nome !== 'ano') gavetas[somaDoNome(nome) % GAVETAS] = 1;
+  }
+  const veio = ORIGENS_DO_DINHEIRO.map((k) => slog((b.entradas?.[k] ?? 0) / 1000) / 5);
+  return { decisoes: AREAS.map((k) => Math.log2(1 + (n.get(k) ?? 0)) / 2), outros: [slog((b.recebido ?? 0) / 1000) / 5, a.mercadoCabe ?? 1, a.cargo || a.coroa || a.regime ? 1 : 0, slog(ganhou / 1000) / 5, slog(perdeu / 1000) / 5, ...veio, ...gavetas] };
 }
 
 /** As transições de um conjunto de vidas: cada ano e o que mudou nele. O ano da morte fica de fora (a herança reparte tudo). */
@@ -91,84 +110,106 @@ function acumulada(z: number): number {
 }
 
 export interface Estranheza {
-  /** O log da chance do ano inteiro (quanto menor, mais estranho). */
-  log: number;
-  /** A variável que menos cabe no que a rede esperava, a chance de um valor tão longe e a faixa em que ela apostava. */
+  /** O quanto cada variável fugiu: −log10 da chance de um valor tão longe (2 é um ano em cem). */
+  notas: number[];
+  /** A que mais fugiu, depois do corte de cada uma (`cortes`). */
   variavel: number;
-  chance: number;
+  nota: number;
 }
 
 export interface PesosDoMundo {
   rede: Pesos;
   escala: number[];
+  cortes: number[];
 }
 
 export class ModeloDoMundo {
   rede: Rede;
   /** O tamanho típico da mudança de cada variável (o treino e a saída usam a mudança dividida por ele). */
   escala: number[];
+  /** A nota a partir da qual cada variável apita, medida em vidas normais que não entraram no treino. */
+  cortes: number[] = VARIAVEIS.map(() => 3);
 
-  constructor(escala: number[], rede = new Rede([ENTRADAS, 64, 64, SAIDAS], 266)) {
+  constructor(escala: number[], rede = new Rede([ENTRADAS, ...OCULTAS, SAIDAS], 266)) {
     this.escala = escala;
     this.rede = rede;
   }
 
-  private mistura(x: readonly number[]): { p: number[]; z: Float64Array } {
-    const z = this.rede.prever(x);
-    return { p: softmax(z, 0, K), z };
+  /** A mistura de um número: os pesos, as médias e os desvios das normais (na escala dele). */
+  private static ler(z: ArrayLike<number>, j: number): { p: number[]; m: number[]; d: number[] } {
+    const o = j * K * 3;
+    const p = softmax(z, o, o + K);
+    const m: number[] = [];
+    const d: number[] = [];
+    for (let k = 0; k < K; k++) {
+      m.push(z[o + K + k]!);
+      d.push(DESVIO_MINIMO + Math.exp(Math.max(-8, Math.min(5, z[o + 2 * K + k]! - 1))));
+    }
+    return { p, m, d };
   }
 
-  private static media = (k: number, j: number): number => K + k * 2 * N + 2 * j;
-  private static desvio = (z: ArrayLike<number>, k: number, j: number): number => DESVIO_MINIMO + Math.exp(Math.max(-8, Math.min(5, z[K + k * 2 * N + 2 * j + 1]! - 1)));
-
-  static treinar(dados: readonly Transicao[], epocas = 14, semente = 266): ModeloDoMundo {
+  /**
+   * Treina com `dados` e, a cada época, confere em `fora` (vidas que não ensinam nada): fica a rede que melhor previu o que
+   * não viu, e o treino para quando ela só decora. Os cortes também saem de `fora`.
+   */
+  static treinar(dados: readonly Transicao[], fora: readonly Transicao[], epocas = 24, semente = 266): ModeloDoMundo {
     const escala = Array.from({ length: N }, (_, j) => Math.max(0.02, Math.sqrt(dados.reduce((s, t) => s + Math.min(4, t.y[j]! ** 2), 0) / Math.max(1, dados.length))));
-    const m = new ModeloDoMundo(escala, new Rede([ENTRADAS, 64, 64, SAIDAS], semente));
+    const m = new ModeloDoMundo(escala, new Rede([ENTRADAS, ...OCULTAS, SAIDAS], semente));
     const r = criarRng(misturar(semente, 9));
     const ordem = dados.map((_, i) => i);
     const g = new Float64Array(SAIDAS);
+    const x = new Array<number>(ENTRADAS);
     const lote = 32;
-    for (let ep = 0; ep < epocas; ep++) {
+    let melhor = { perda: Infinity, rede: m.rede.guardar() };
+    let piorou = 0;
+    for (let ep = 0; ep < epocas && piorou < 4; ep++) {
       embaralhar(ordem, r);
-      const taxa = 0.003 * (1 - ep / epocas) + 0.0002;
+      const taxa = 0.002 * (1 - ep / epocas) + 0.0002;
       ordem.forEach((i, n) => {
-        m.gradiente(dados[i]!, g);
+        const t = dados[i]!;
+        // Um pouco de ruído na entrada: a rede aprende a vizinhança do ano, não o ano.
+        for (let j = 0; j < ENTRADAS; j++) x[j] = t.x[j]! + (j <= N ? 0.03 * normal(r) : 0);
+        m.gradiente({ ...t, x }, g);
         m.rede.corrigir(g);
-        if (n % lote === lote - 1) m.rede.passo(taxa);
+        if (n % lote === lote - 1) m.rede.passo(taxa, 0.002);
       });
-      m.rede.passo(taxa);
+      m.rede.passo(taxa, 0.002);
+      const perda = m.perda(fora);
+      piorou = perda < melhor.perda ? 0 : piorou + 1;
+      if (perda < melhor.perda) melhor = { perda, rede: m.rede.guardar() };
     }
+    m.rede = Rede.de(melhor.rede);
+    m.calibrar(fora);
     return m;
   }
 
-  /** O gradiente de −log da mistura; devolve a perda. */
+  /** Os cortes: cada variável apita uma vez em `cada` anos normais (um apito por cem anos, somadas todas). */
+  calibrar(normais: readonly Transicao[], alarmeFalso = 0.01): void {
+    const notas = normais.map((t) => this.estranheza(t).notas);
+    this.cortes = cortesDe(notas, alarmeFalso);
+  }
+
+  /** O gradiente de −log da mistura de cada número; devolve a perda somada. */
   private gradiente(t: Transicao, g: Float64Array): number {
-    const { p, z } = this.mistura(t.x);
-    const logs = p.map((pk, k) => {
-      let l = Math.log(Math.max(1e-12, pk));
-      for (let j = 0; j < N; j++) {
-        const d = ModeloDoMundo.desvio(z, k, j);
-        const e = (t.y[j]! / this.escala[j]! - z[ModeloDoMundo.media(k, j)]!) / d;
-        // A cauda é cortada em 8 desvios: o ano absurdo ensina pouco, e não arrasta a rede inteira.
-        l -= 0.5 * Math.min(64, e * e) + Math.log(d) + 0.5 * LOG2PI;
+    const z = this.rede.prever(t.x);
+    let perda = 0;
+    for (let j = 0; j < N; j++) {
+      const { p, m, d } = ModeloDoMundo.ler(z, j);
+      const o = j * K * 3;
+      const e = m.map((mk, k) => (t.y[j]! / this.escala[j]! - mk) / d[k]!);
+      // A cauda é cortada em 8 desvios: o ano absurdo ensina pouco, e não arrasta a rede inteira.
+      const logs = p.map((pk, k) => Math.log(Math.max(1e-12, pk)) - 0.5 * Math.min(64, e[k]! ** 2) - Math.log(d[k]!) - 0.5 * LOG2PI);
+      const resp = softmax(logs);
+      for (let k = 0; k < K; k++) {
+        const s = z[o + 2 * K + k]!;
+        g[o + k] = p[k]! - resp[k]!;
+        g[o + K + k] = (-resp[k]! * Math.max(-8, Math.min(8, e[k]!))) / d[k]!;
+        g[o + 2 * K + k] = s <= -7 || s >= 6 ? 0 : (resp[k]! * (1 - Math.min(64, e[k]! ** 2)) * (d[k]! - DESVIO_MINIMO)) / d[k]!;
       }
-      return l;
-    });
-    const resp = softmax(logs);
-    for (let k = 0; k < K; k++) {
-      g[k] = p[k]! - resp[k]!;
-      for (let j = 0; j < N; j++) {
-        const im = ModeloDoMundo.media(k, j);
-        const d = ModeloDoMundo.desvio(z, k, j);
-        const e = (t.y[j]! / this.escala[j]! - z[im]!) / d;
-        const preso = e * e > 64;
-        const s = z[im + 1]!;
-        g[im] = preso ? (-resp[k]! * Math.sign(e) * 8) / d : (-resp[k]! * e) / d;
-        g[im + 1] = s <= -7 || s >= 6 ? 0 : (resp[k]! * (1 - Math.min(64, e * e)) * (d - DESVIO_MINIMO)) / d;
-      }
+      const maior = Math.max(...logs);
+      perda -= maior + Math.log(logs.reduce((s2, l) => s2 + Math.exp(l - maior), 0));
     }
-    const maior = Math.max(...logs);
-    return -(maior + Math.log(logs.reduce((s2, l) => s2 + Math.exp(l - maior), 0)));
+    return perda;
   }
 
   perda(dados: readonly Transicao[]): number {
@@ -176,32 +217,45 @@ export class ModeloDoMundo {
     return dados.reduce((s, t) => s + this.gradiente(t, g), 0) / Math.max(1, dados.length);
   }
 
-  /** O quanto um ano foge do que a rede geraria. */
+  /** O quanto um ano foge do que a rede geraria, número por número. */
   estranheza(t: Transicao): Estranheza {
-    const { p, z } = this.mistura(t.x);
-    const logs = p.map((pk) => Math.log(Math.max(1e-12, pk)));
-    let pior = { variavel: 0, chance: 1 };
-    for (let j = 0; j < N; j++) {
+    const z = this.rede.prever(t.x);
+    const notas = VARIAVEIS.map((_, j) => {
+      const { p, m, d } = ModeloDoMundo.ler(z, j);
       const y = t.y[j]! / this.escala[j]!;
-      let abaixo = 0;
-      for (let k = 0; k < K; k++) {
-        const d = ModeloDoMundo.desvio(z, k, j);
-        const e = (y - z[ModeloDoMundo.media(k, j)]!) / d;
-        abaixo += p[k]! * acumulada(e);
-        logs[k]! -= 0.5 * e * e + Math.log(d);
+      const abaixo = p.reduce((s, pk, k) => s + pk * acumulada((y - m[k]!) / d[k]!), 0);
+      const perto = p.reduce((s, pk, k) => s + pk * m[k]!, 0);
+      // Uma cauda larga por baixo de tudo: além do que a rede conhece, o que ordena é a distância, não o zero da máquina.
+      return -Math.log10(0.99 * 2 * Math.min(abaixo, 1 - abaixo) + 0.01 / (1 + (y - perto) ** 2));
+    });
+    let variavel = 0;
+    let nota = -Infinity;
+    notas.forEach((x, j) => {
+      if (x - this.cortes[j]! > nota) {
+        nota = x - this.cortes[j]!;
+        variavel = j;
       }
-      const chance = 2 * Math.min(abaixo, 1 - abaixo);
-      if (chance < pior.chance) pior = { variavel: j, chance: Math.max(1e-9, chance) };
-    }
-    const maior = Math.max(...logs);
-    return { log: maior + Math.log(logs.reduce((s, l) => s + Math.exp(l - maior), 0)), ...pior };
+    });
+    return { notas, variavel, nota };
   }
 
-  /** Imagina o que muda em um ano: sorteia da mistura. */
+  /** A mudança que a rede espera de cada número (a média da mistura). */
+  esperado(x: readonly number[]): number[] {
+    const z = this.rede.prever(x);
+    return this.escala.map((s, j) => {
+      const { p, m } = ModeloDoMundo.ler(z, j);
+      return s * p.reduce((soma, pk, k) => soma + pk * m[k]!, 0);
+    });
+  }
+
+  /** Imagina o que muda em um ano: sorteia cada número da mistura dele. */
   gerar(x: readonly number[], r: Rng): number[] {
-    const { p, z } = this.mistura(x);
-    const k = sortearPeso(r, p);
-    return this.escala.map((s, j) => (z[ModeloDoMundo.media(k, j)]! + normal(r) * ModeloDoMundo.desvio(z, k, j)) * s);
+    const z = this.rede.prever(x);
+    return this.escala.map((s, j) => {
+      const { p, m, d } = ModeloDoMundo.ler(z, j);
+      const k = sortearPeso(r, p);
+      return (m[k]! + normal(r) * d[k]!) * s;
+    });
   }
 
   /**
@@ -235,18 +289,33 @@ export class ModeloDoMundo {
   }
 
   guardar(): PesosDoMundo {
-    return { rede: this.rede.guardar(), escala: this.escala };
+    return { rede: this.rede.guardar(), escala: this.escala, cortes: this.cortes };
   }
   static de(p: PesosDoMundo): ModeloDoMundo {
-    return new ModeloDoMundo(p.escala, Rede.de(p.rede));
+    const m = new ModeloDoMundo(p.escala, Rede.de(p.rede));
+    m.cortes = p.cortes;
+    return m;
   }
 }
 
-/** A régua simples, para comparar: a maior distância da média, em desvios, sem olhar o contexto. */
-export function reguaSimples(dados: readonly Transicao[]): (t: Transicao) => number {
+/** O corte de cada variável para que, somadas, apitem numa parte `alarmeFalso` dos anos normais. */
+export function cortesDe(notas: readonly number[][], alarmeFalso: number): number[] {
+  const colunas = VARIAVEIS.map((_, j) => notas.map((n) => n[j]!).sort((a, b) => b - a));
+  let quantos = 1;
+  let cortes = colunas.map((c) => c[0] ?? 0);
+  for (; quantos < notas.length; quantos++) {
+    const tentativa = colunas.map((c) => c[quantos]!);
+    if (notas.filter((n) => n.some((x, j) => x > tentativa[j]!)).length > alarmeFalso * notas.length) break;
+    cortes = tentativa;
+  }
+  return cortes;
+}
+
+/** A régua simples, para comparar: a distância da média, em desvios, número por número, sem olhar o contexto. */
+export function reguaSimples(dados: readonly Transicao[]): (t: Transicao) => number[] {
   const media = VARIAVEIS.map((_, j) => dados.reduce((s, t) => s + t.y[j]!, 0) / dados.length);
   const desvio = VARIAVEIS.map((_, j) => Math.max(1e-6, Math.sqrt(dados.reduce((s, t) => s + (t.y[j]! - media[j]!) ** 2, 0) / dados.length)));
-  return (t) => Math.max(...t.y.map((y, j) => Math.abs(y - media[j]!) / desvio[j]!));
+  return (t) => t.y.map((y, j) => Math.abs(y - media[j]!) / desvio[j]!);
 }
 
 /** Volta da escala da rede para um número que se lê. */
