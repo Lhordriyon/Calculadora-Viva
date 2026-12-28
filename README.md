@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1471-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1470-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -23,6 +23,7 @@ Agora dá para nascer em 1940 e chegar aos dias de hoje com 86 anos.
 - **Cada coisa tem o seu ano.** Ninguém manda mensagem em 1950, nem é atendido no SUS antes de 1988. A televisão chega, a carta demora, o shopping ainda não existe. A regra vale para as histórias, as profissões, as cidades, os nomes e os investimentos.
 - **Vinte e uma histórias da época:** a cartilha dividida, a luz que chega ao último poste, o rádio na janela, o namoro no portão, o apito da fábrica, a greve, a fila do telefone, a etiqueta por cima da etiqueta. Algumas voltam décadas depois.
 - **O mundo muda na sua frente.** A época das chaminés acaba em 1990, a dos botões em 2010, e depois vêm as que você já conhecia.
+- **O país do retorno é o mesmo.** Quem volta para fechar uma lacuna atravessa as mesmas eleições, as mesmas crises e os mesmos preços que a outra vida viu. Só muda se você governar.
 - **Quem nasce hoje não muda nada.** A mesma vida continua igual.
 
 **Para testar:** Nova vida, 1940, e veja quem ainda está na rua quando a avenida chegar.
@@ -55,8 +56,6 @@ Você morre, e a família segue. Agora ela pode seguir sozinha.
 - **Onde o dinheiro dorme.** A folha País mostra as quatro camadas do dinheiro. Juro alto põe para dormir, juro baixo põe na rua, e na rua vira preço.
 
 **Para testar:** termine uma vida e procure "A porta ficou aberta" no cartão ou em "Nova vida". Nem toda vida deixa uma.
-
-**O que ainda não veio:** o país da vida nova não repete ano a ano o da anterior.
 
 ## A família que cresce · 28/12/2026
 

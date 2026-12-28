@@ -237,6 +237,8 @@ export interface Retorno extends Lacuna {
   nasce: number;
   volta: string;
   feito: string;
+  /** O país que a outra vida viveu, por ano: [crescimento, inflação, fase, quem ganhou a eleição (ou vazio)]. */
+  pais?: Record<string, [number, number, string, string]>;
 }
 
 export interface Dinastia {

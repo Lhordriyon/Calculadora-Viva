@@ -36,3 +36,34 @@ it('o retorno: a vida nova ocupa a lacuna, e nada do que foi vivido muda', () =>
   expect(comLacuna).toBeGreaterThan(1);
   expect(fechou).toBeGreaterThan(1);
 });
+
+it('o país da vida nova é o mesmo: o crescimento, a inflação, a fase e quem ganhou cada eleição', () => {
+  let conferidos = 0;
+  let eleicoes = 0;
+  for (let s = 1; s <= 40 && conferidos < 60; s++) {
+    const antes = nascer(c, { semente: s, ano: 2026 });
+    const r = criarRng(s);
+    while (antes.vivo) passo(antes, c, r, 'aleatoria');
+    const volta = vidasDeRetorno(antes, c)[0];
+    if (!volta) continue;
+    const ganhou = (e: typeof antes, ano: number): string | undefined => e.historico.findLast((h) => h.ano === ano && h.ref?.startsWith('governo:'))?.ref;
+    const e = nascerDeRetorno(c, s + 1000, volta);
+    let governou = false;
+    while (e.vivo && !governou) {
+      const ano = e.ano;
+      passo(e, c, r, 'cautelosa');
+      governou ||= e.entidades['pais']!.t['governo'] === 'voce';
+      const vivido = volta.pais![e.ano];
+      if (e.ano === ano || !vivido || governou) continue;
+      expect(e.entidades['pais']!.n['crescimento']).toBeCloseTo(vivido[0], 1);
+      expect(e.entidades['pais']!.n['inflacao']).toBeCloseTo(vivido[1], 1);
+      conferidos++;
+      if (vivido[3] && vivido[3] !== 'regime' && ganhou(e, e.ano)) {
+        eleicoes++;
+        expect(ganhou(e, e.ano)).toBe(ganhou(antes, e.ano));
+      }
+    }
+  }
+  expect(conferidos).toBeGreaterThan(30);
+  expect(eleicoes).toBeGreaterThan(3);
+});

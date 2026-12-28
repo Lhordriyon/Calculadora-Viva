@@ -562,6 +562,9 @@ function fraseDoVoto(voto: DefGoverno, vencedor: DefGoverno, ficou: boolean): st
  * desejo do eleitor. O voto de quem joga (e de quem vai atrás dele, pela
  * influência) puxa a parte do escolhido.
  */
+/** O ano como a outra vida o viveu (retorno.ts): vale até quem joga governar, porque aí o país passa a ser outro. */
+const anoVivido = (e: EstadoVida): [number, number, string, string] | undefined => (governoAtual(e) === 'voce' ? undefined : e.retorno?.pais?.[e.ano]);
+
 function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined, saiu: number | null): void {
   const n = e.entidades['pais']!.n;
   const eleitos = c.mundo.governos.filter((g) => g.eleito);
@@ -575,7 +578,8 @@ function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined,
     const peso = PESO_DO_VOTO + (e.entidades['eu']?.n['influencia'] ?? 0) / INFLUENCIA_POR_VOTO;
     partes = partes.map((p, j) => (j === k ? p + peso * (1 - p) : p * (1 - peso)));
   }
-  const vencedor = eleitos[sortearIndice(e.rng, partes)]!;
+  const sorteado = eleitos[sortearIndice(e.rng, partes)]!;
+  const vencedor = eleitos.find((g) => g.id === anoVivido(e)?.[3]) ?? sorteado;
   const parte = partes[eleitos.indexOf(vencedor)]!;
   const votos = Math.round(limitar(50 + 30 * (parte - 0.5) + normal(e.rng, 0, 3), 50.6, 72));
   const ficou = vencedor === incumbente;
@@ -804,14 +808,15 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
 
   // Crescimento: volta para o potencial, com a sorte, o empurrão e o freio do juro real alto.
   // O dinheiro que sobra na economia (moeda.ts) aquece o ano; o que falta esfria.
-  const g = limitar(pot + PERSISTENCIA_DO_CRESCIMENTO * (g0 - pot) + choque + 0.6 * impulso - 0.12 * (i0 - pi0 - JURO_REAL_NEUTRO - 0.5) + MOEDA.noCrescimento * moedaNaProducao(e), -9, 12);
+  const vivido = anoVivido(e);
+  const g = vivido?.[0] ?? limitar(pot + PERSISTENCIA_DO_CRESCIMENTO * (g0 - pot) + choque + 0.6 * impulso - 0.12 * (i0 - pi0 - JURO_REAL_NEUTRO - 0.5) + MOEDA.noCrescimento * moedaNaProducao(e), -9, 12);
   const hiato = g - pot;
   // Desemprego: volta para o natural (menor com escola boa) e cai quando a economia cresce acima do potencial.
   const natural = DESEMPREGO_NATURAL - 0.03 * (edu0 - 50);
   const u = limitar(natural + 0.6 * (u0 - natural) - 0.45 * hiato, 3, 25);
   // Inflação: metade da do ano passado, metade da meta, mais a economia quente, o empurrão e a dívida que ninguém acredita.
   // E o dólar que subiu (o importado fica caro) e a tarifa na fronteira.
-  const pi = limitar(
+  const pi = vivido?.[1] ?? limitar(
     0.5 * pi0 +
       0.5 * META_DE_INFLACAO +
       0.35 * hiato +
@@ -889,7 +894,7 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
   if (Math.abs(sobra) >= 0.05) somar(e, reg, 'pais', 'impulso', -sobra * (1 - MEMORIA_DO_IMPULSO), 'pais');
 
   const antes = faseDe(e);
-  const nova = faseDoCrescimento(n['crescimento']!, antes, pot);
+  const nova = (vivido?.[2] as Fase | undefined) ?? faseDoCrescimento(n['crescimento']!, antes, pot);
   // A virada só aponta para a notícia de fora se o choque veio de lá (a fuga de capitais é daqui).
   if (nova !== antes) virarFase(e, c, antes, nova, deFora, pot - tendencia, deFora === fora.deFora ? fora.origem : null);
   return { ...momentoDoPais(e), cambio: fora.cambio, potencial: pot };

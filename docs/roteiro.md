@@ -36,7 +36,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
   1. as entidades que faltam ou valem em parte (`docs/visao/panteao.md`): feitas em 28/12;
   2. um robô de tensão para cada lei (`docs/visao/convivio.md`), e os erros plantados na Petra: feito em 28/12 (`test/tensao.test.ts`);
   3. as eras de antes: a indústria feita em 28/12 (`tempo.ts`, nascer em 1940, 1970 ou 1990); faltam as anteriores;
-  4. o retorno da Psyche: feito em 28/12 (`retorno.ts`); falta o país da vida nova repetir o da anterior;
+  4. o retorno da Psyche: feito em 28/12 (`retorno.ts`), com o país da vida nova repetindo o da anterior;
   5. o Daimon jogando os herdeiros que ninguém controla (I-289), com pesos fixos: feito em 28/12 (`daimon.ts`).
 - [ ] Depois: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12

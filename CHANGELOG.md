@@ -11,6 +11,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **21 histórias novas (`75-chamines.json`)**, com `epoca`: os anos em que cabem.
 - **As épocas de antes (`erasDeAntes`):** chaminés até 1989, botões até 2009. O corpo aguentava menos.
 - **Duas metas novas no túnel:** 300 vidas nascidas no passado não leem nada que ainda não existia, e as contas delas fecham. A auditoria também joga dinastias que começam em 1940.
+- **O país da vida nova repete o da anterior (`retorno.ts › paisVivido`):** crescimento, inflação, fase e quem ganhou cada eleição, lidos do livro, até quem joga governar.
 - **Quem nasce hoje vive a mesma vida de antes**, byte a byte, em 40 sementes.
 
 ## Quem continua sem você · 28/12/2026
