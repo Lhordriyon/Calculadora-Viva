@@ -757,8 +757,8 @@ export const ETAPAS_DO_ANO = [
     nome: 'a faculdade (notas, mensalidade, o último aviso) e a carreira: promoção, fama e o fim da carreira',
     // No cargo, a carreira para; com a coroa ou o Regime, ela fica para trás (o cargo vitalício vira o trabalho).
     // O chefe que gosta de quem joga promove mais; o sonho de virar estrela dá a garra no palco (bloco S1).
-    le: [...ESFERAS, 'eu.notas', 'eu.cursando', 'eu.curso', 'eu.formado', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular', 'eu.dinheiro', 'agenda', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
-    escreve: [...BOLSO, 'agenda', 'eu.notas', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor'],
+    le: [...ESFERAS, 'eu.notas', 'eu.cursando', 'eu.curso', 'eu.formado', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular', 'lugar.exterior', ...BOLSO, 'ctr.*', 'eu.nome_sujo', 'agenda', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
+    escreve: [...BOLSO, 'ctr.*', 'agenda', 'eu.notas', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor'],
   },
   {
     id: 'poder',

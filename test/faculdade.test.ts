@@ -62,6 +62,15 @@ it('a mensalidade sai da conta todo ano de quem está na particular', () => {
   expect(e.entidades['eu']!.n['dinheiro']).toBe(50_000 - 2 * MENSALIDADE);
 });
 
+it('quem não tem o dinheiro da mensalidade fica devendo ao banco, e a conta nunca fica negativa sem contrato', () => {
+  const e = estudante({ dinheiro: 1000 });
+  ganhar(e, [], 'eu', 'particular', null);
+  passar(e, 1);
+  const n = e.entidades['eu']!.n;
+  expect(n['dinheiro']).toBeGreaterThanOrEqual(0);
+  expect(n['divida']).toBeCloseTo(MENSALIDADE - 1000, 0);
+});
+
 describe('o primeiro emprego', () => {
   const formado = (notas: number, ...marcas: string[]): EstadoVida => {
     const e = estudante({ notas, inteligencia: 60 });
