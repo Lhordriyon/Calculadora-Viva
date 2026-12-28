@@ -40,7 +40,7 @@ describe('Mímesis: o filho pega o jeito que viu', () => {
       comFilho(['trabalho', 'trabalho', 'trabalho'], { vinculo: 30, magoa: 0 }),
       comFilho(['trabalho', 'trabalho', 'trabalho'], { vinculo: 70, magoa: 40 }),
       comFilho(['trabalho', 'trabalho', 'trabalho', 'risco', 'risco', 'risco']),
-      comFilho(['trabalho', 'trabalho']),
+      comFilho(['trabalho']),
     ]) {
       anoDaImitacao(e, c);
       expect(e.entidades['filho']!.t['traco']).toBe('brigao');

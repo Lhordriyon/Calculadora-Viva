@@ -1,0 +1,661 @@
+{
+  "atores": [
+    "mae",
+    "pai",
+    "irmao",
+    "amigo",
+    "filho",
+    "ex"
+  ],
+  "idade": [
+    20,
+    92
+  ],
+  "peso": 3,
+  "motivos": [
+    {
+      "id": "magoa",
+      "motor": "Lete",
+      "se": {
+        "ator.magoa": {
+          "min": 22
+        }
+      },
+      "texto": "{ator} ainda não esqueceu o que ficou entre vocês, e entrou sem olhar direito."
+    },
+    {
+      "id": "longe",
+      "motor": "Philia",
+      "se": {
+        "ator.sem_contato": {
+          "min": 3
+        }
+      },
+      "texto": "Fazia anos que {ator} não aparecia. Chegou com um bolo comprado e uma desculpa pela metade."
+    },
+    {
+      "id": "sem_trabalho",
+      "motor": "Ergane",
+      "se": {
+        "marcas": [
+          "ator.desempregado"
+        ]
+      },
+      "texto": "{ator} perdeu o trabalho e continua acordando no horário de antes."
+    },
+    {
+      "id": "doente",
+      "motor": "Ananke",
+      "se": {
+        "marcas": [
+          "ator.doente"
+        ]
+      },
+      "texto": "{ator} chegou com um envelope de exames debaixo do braço e não disse o que tinha dentro."
+    },
+    {
+      "id": "casa",
+      "motor": "Thymos",
+      "se": {
+        "marcas": [
+          "ator.quer_a_casa"
+        ]
+      },
+      "texto": "{ator} anda com a foto de uma casa no celular e mostra a qualquer um que pare."
+    },
+    {
+      "id": "viagem",
+      "motor": "Thymos",
+      "se": {
+        "marcas": [
+          "ator.quer_a_viagem"
+        ]
+      },
+      "texto": "{ator} trouxe um mapa dobrado tantas vezes que duas cidades já sumiram no vinco."
+    },
+    {
+      "id": "sabe",
+      "motor": "Pheme",
+      "se": {
+        "marcas": [
+          "ator.sabe_divida"
+        ]
+      },
+      "texto": "{ator} sabe da sua dívida e falou do tempo duas vezes antes de sentar, como quem não sabe."
+    },
+    {
+      "id": "plano",
+      "motor": "Mímesis",
+      "se": {
+        "ator.traco": "ambicioso"
+      },
+      "texto": "{ator} chegou com um plano em três folhas, e a última só tinha números."
+    },
+    {
+      "id": "perto",
+      "motor": "Philia",
+      "se": {
+        "ator.vinculo": {
+          "min": 78
+        }
+      },
+      "texto": "{ator} entrou sem bater, como entra quem tem a chave."
+    }
+  ],
+  "mundos": [
+    {
+      "id": "rastro",
+      "motor": "Dike",
+      "se": {
+        "eu.rastro": {
+          "min": 12
+        }
+      },
+      "texto": "Do outro lado da rua, um carro parado fez você perder metade da frase."
+    },
+    {
+      "id": "epidemia",
+      "motor": "Gaia",
+      "se": {
+        "marcas": [
+          "lugar.epidemia"
+        ]
+      },
+      "texto": "Vocês conversaram de janela aberta e máscara no queixo, porque a cidade inteira tossia."
+    },
+    {
+      "id": "cheia",
+      "motor": "Gaia",
+      "se": {
+        "marcas": [
+          "lugar.cheia"
+        ]
+      },
+      "texto": "Na parede do corredor, a linha da água ainda estava úmida, e a conversa foi de pé."
+    },
+    {
+      "id": "seca",
+      "motor": "Gaia",
+      "se": {
+        "marcas": [
+          "lugar.seca"
+        ]
+      },
+      "texto": "A água só chegava de madrugada, e você ofereceu café pela metade."
+    },
+    {
+      "id": "safra",
+      "motor": "Gaia",
+      "se": {
+        "marcas": [
+          "lugar.safra"
+        ]
+      },
+      "texto": "A cidade cheirava a fruta madura, e havia caixa de manga até na portaria."
+    },
+    {
+      "id": "fila",
+      "motor": "Ergane",
+      "se": {
+        "pais.desemprego": {
+          "min": 10.5
+        }
+      },
+      "texto": "Na esquina, a fila por trabalho dobrava o quarteirão, e vocês dois fingiram não ver."
+    },
+    {
+      "id": "preco",
+      "motor": "Ploutos",
+      "se": {
+        "pais.inflacao": {
+          "min": 7
+        }
+      },
+      "texto": "O café tinha mudado de preço entre a ida e a volta do mercado, e foi por aí que a conversa começou."
+    },
+    {
+      "id": "maquina",
+      "motor": "Chronos",
+      "se": {
+        "pais.era": {
+          "min": 1
+        }
+      },
+      "texto": "Lá embaixo, uma máquina varria a calçada e pedia licença a quem passava."
+    },
+    {
+      "id": "tranca",
+      "motor": "Dike",
+      "se": {
+        "pais.violencia": {
+          "min": 27
+        }
+      },
+      "texto": "A vizinha tinha posto a terceira tranca no portão, e o barulho dela marcou a conversa inteira."
+    },
+    {
+      "id": "obra",
+      "motor": "Ploutos",
+      "se": {
+        "marcas": [
+          "pais.expansao"
+        ]
+      },
+      "texto": "A rua estava em obra, e todo mundo tinha um primo contratando."
+    },
+    {
+      "id": "foto",
+      "motor": "Mnemósine",
+      "texto": "Na estante, uma foto de quando vocês eram outros ouviu tudo."
+    },
+    {
+      "id": "rua",
+      "motor": "Chronos",
+      "texto": "As crianças da rua já eram outras e gritavam os mesmos gritos."
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "quarto",
+      "motor": "Hermes",
+      "combina": [
+        "magoa",
+        "longe",
+        "sem_trabalho",
+        "doente",
+        "sabe",
+        "perto"
+      ],
+      "texto": "Só na porta, já de saída, pediu para ficar uns meses.",
+      "resumo": "recebeu de {ator} o pedido para morar junto por uns meses",
+      "escolhas": [
+        {
+          "texto": "Abrir o quarto dos fundos",
+          "resumo": "abriu o quarto dos fundos para {ator}",
+          "costume": "presente",
+          "resultado": {
+            "texto": "Foram sete meses. Você descobriu que {ator} canta baixo ao lavar louça e que a casa fazia menos barulho do que você pensava.",
+            "efeitos": {
+              "dinheiro": -2400,
+              "ator.vinculo": 9,
+              "ator.magoa": -10,
+              "felicidade": 2
+            }
+          }
+        },
+        {
+          "texto": "Pagar um lugar perto",
+          "resumo": "pagou um quarto perto de casa para {ator}",
+          "condicoes": {
+            "dinheiro": {
+              "min": 5200
+            }
+          },
+          "bloqueio": "falta dinheiro para isso",
+          "resultado": {
+            "texto": "Um quarto a três quadras, com janela para um muro. {ator} agradeceu e contou os passos entre as duas portas: quatrocentos e doze.",
+            "efeitos": {
+              "dinheiro": -5200,
+              "ator.vinculo": 3
+            }
+          }
+        },
+        {
+          "texto": "Dizer que não cabe",
+          "resumo": "disse a {ator} que não cabia mais ninguém",
+          "costume": "firme",
+          "resultado": {
+            "texto": "Você disse que não cabia. {ator} olhou para o quarto dos fundos, que tinha a porta aberta, e fechou a porta antes de ir.",
+            "efeitos": {
+              "ator.vinculo": -6,
+              "ator.magoa": 9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "papel",
+      "motor": "Dike",
+      "combina": [
+        "magoa",
+        "sem_trabalho",
+        "casa",
+        "sabe",
+        "plano"
+      ],
+      "texto": "Então tirou da bolsa um papel: precisava que você assinasse ter visto uma coisa que você não viu.",
+      "resumo": "recebeu de {ator} um papel para assinar sem ter visto nada",
+      "escolhas": [
+        {
+          "texto": "Assinar",
+          "resumo": "assinou para {ator} o que não tinha visto",
+          "resultado": {
+            "texto": "A caneta falhou na primeira letra, e você insistiu. {ator} dobrou o papel em quatro. Agora são dois a lembrar de uma coisa que não aconteceu.",
+            "efeitos": {
+              "eu.rastro": 7,
+              "ator.vinculo": 5,
+              "ator.confianca": -3
+            }
+          }
+        },
+        {
+          "texto": "Recusar",
+          "resumo": "recusou assinar para {ator} o que não tinha visto",
+          "costume": "firme",
+          "resultado": {
+            "texto": "\"Era só uma assinatura\", disse {ator}. Era. Você pensou no seu nome, que são só dezesseis letras, e no quanto elas pesam juntas.",
+            "efeitos": {
+              "ator.vinculo": -4,
+              "ator.magoa": 4,
+              "eu.influencia": 1
+            }
+          }
+        },
+        {
+          "texto": "Ir junto contar a verdade",
+          "resumo": "foi com {ator} contar a verdade",
+          "costume": "presente",
+          "resultado": {
+            "texto": "A moça do balcão ouviu a verdade inteira sem levantar os olhos e carimbou. Na calçada, {ator} riu até precisar encostar na parede.",
+            "efeitos": {
+              "ator.confianca": 9,
+              "ator.vinculo": 4,
+              "felicidade": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "barraca",
+      "motor": "Ploutos",
+      "combina": [
+        "longe",
+        "sem_trabalho",
+        "casa",
+        "viagem",
+        "plano",
+        "perto"
+      ],
+      "texto": "A ideia era uma barraca no fim de semana: metade sua, metade de {ator}.",
+      "resumo": "ouviu de {ator} a ideia de uma barraca meio a meio",
+      "escolhas": [
+        {
+          "texto": "Pôr dinheiro na metade",
+          "resumo": "entrou com dinheiro na barraca de {ator}",
+          "condicoes": {
+            "dinheiro": {
+              "min": 4000
+            }
+          },
+          "bloqueio": "falta dinheiro para a metade",
+          "costume": "risco",
+          "teste": {
+            "chance": 0.52
+          },
+          "sucesso": {
+            "texto": "No terceiro mês, a barraca tinha fila. No quinto, {ator} pagou a sua parte em notas miúdas, todas viradas para o mesmo lado.",
+            "efeitos": {
+              "dinheiro": 4100,
+              "ator.vinculo": 6,
+              "felicidade": 3
+            }
+          },
+          "fracasso": {
+            "texto": "Choveu em nove dos doze sábados. Vocês comeram o estoque em silêncio, e a lona virou cortina na área de serviço.",
+            "efeitos": {
+              "dinheiro": -4000,
+              "ator.vinculo": -2,
+              "ator.magoa": 3
+            }
+          }
+        },
+        {
+          "texto": "Entrar só com os braços",
+          "resumo": "trabalhou de graça na barraca de {ator}",
+          "costume": "trabalho",
+          "resultado": {
+            "texto": "Você montou, cobrou e desmontou, dezoito sábados. {ator} aprendeu a dar troco sem olhar, e você, a dormir em pé.",
+            "efeitos": {
+              "ator.vinculo": 7,
+              "saude": -2,
+              "dinheiro": 600
+            }
+          }
+        },
+        {
+          "texto": "Torcer de longe",
+          "resumo": "desejou sorte à barraca de {ator}",
+          "costume": "cauteloso",
+          "resultado": {
+            "texto": "A barraca abriu sem você. Um dia você passou, comprou uma coisa e pagou o preço cheio. {ator} fez questão de dar o recibo.",
+            "efeitos": {
+              "ator.vinculo": -2,
+              "dinheiro": -40
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chaves",
+      "motor": "Philia",
+      "combina": [
+        "viagem",
+        "doente",
+        "casa",
+        "sem_trabalho",
+        "magoa"
+      ],
+      "texto": "Queria deixar com você as chaves e a lista: três plantas, um peixe e a conta que vence dia dez.",
+      "resumo": "ficou com as chaves da casa de {ator}",
+      "escolhas": [
+        {
+          "texto": "Cuidar de tudo",
+          "resumo": "cuidou da casa de {ator}",
+          "costume": "presente",
+          "resultado": {
+            "texto": "O peixe viveu. Uma das plantas deu uma flor que {ator} nunca tinha visto, e você mandou a foto sem escrever nada.",
+            "efeitos": {
+              "ator.confianca": 8,
+              "ator.vinculo": 4,
+              "felicidade": 2
+            }
+          }
+        },
+        {
+          "texto": "Cuidar quando desse",
+          "resumo": "cuidou da casa de {ator} quando dava",
+          "costume": "ausente",
+          "resultado": {
+            "texto": "Na volta, o peixe era outro. Parecido. {ator} olhou para o aquário um tempo comprido e agradeceu do mesmo jeito.",
+            "efeitos": {
+              "ator.confianca": -6,
+              "ator.vinculo": -1
+            }
+          }
+        },
+        {
+          "texto": "Devolver as chaves na hora",
+          "resumo": "devolveu a {ator} as chaves",
+          "costume": "firme",
+          "resultado": {
+            "texto": "Você disse que ia acabar esquecendo, e era verdade. {ator} levou o peixe para a vizinha, que passou a contar a todos o nome dele.",
+            "efeitos": {
+              "ator.vinculo": -2,
+              "ator.confianca": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "palavra",
+      "motor": "Kratos",
+      "combina": [
+        "sem_trabalho",
+        "magoa",
+        "plano",
+        "casa",
+        "longe"
+      ],
+      "texto": "Pediu uma palavra sua. Você conhecia quem decidia, e {ator} conhecia você.",
+      "resumo": "foi procurado por {ator} para dar uma palavra com quem decide",
+      "escolhas": [
+        {
+          "texto": "Dar a palavra",
+          "resumo": "usou o próprio nome para ajudar {ator}",
+          "resultado": {
+            "texto": "Um telefonema de quatro minutos. A vaga saiu na quinta. Na sexta, quem decidia ligou para você, e dessa vez era ele quem precisava de uma palavra.",
+            "efeitos": {
+              "eu.influencia": -3,
+              "ator.vinculo": 7,
+              "eu.rastro": 2
+            }
+          }
+        },
+        {
+          "texto": "Dizer por onde se entra",
+          "resumo": "ensinou a {ator} o caminho da porta da frente",
+          "costume": "presente",
+          "resultado": {
+            "texto": "Você explicou o edital, o prazo e o erro que todos cometem na página três. {ator} não cometeu, e ficou em quarto lugar.",
+            "efeitos": {
+              "ator.confianca": 5,
+              "ator.vinculo": 2,
+              "eu.nome_no_oficio": 1
+            }
+          }
+        },
+        {
+          "texto": "Negar a palavra",
+          "resumo": "negou uma palavra a {ator}",
+          "costume": "firme",
+          "resultado": {
+            "texto": "\"Então para que serve conhecer gente?\", perguntou {ator}. Você não respondeu. Serve para não ter de fazer aquilo, e isso é difícil de explicar com café na mesa.",
+            "efeitos": {
+              "ator.magoa": 7,
+              "ator.vinculo": -4,
+              "eu.popularidade": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gravador",
+      "motor": "Mnemósine",
+      "combina": [
+        "longe",
+        "doente",
+        "viagem",
+        "perto",
+        "magoa"
+      ],
+      "texto": "Pôs o celular na mesa, gravando, e pediu que você contasse uma história da família.",
+      "resumo": "contou uma história da família para {ator} gravar",
+      "escolhas": [
+        {
+          "texto": "Contar a que todo mundo conta",
+          "resumo": "contou a {ator} a história de sempre",
+          "resultado": {
+            "texto": "Você contou a do casamento na chuva. {ator} já sabia de cor, e mexia a boca junto, meio segundo antes.",
+            "efeitos": {
+              "ator.vinculo": 3,
+              "felicidade": 2
+            }
+          }
+        },
+        {
+          "texto": "Contar a que ninguém conta",
+          "resumo": "contou a {ator} a história que ninguém contava",
+          "costume": "presente",
+          "resultado": {
+            "texto": "Foram onze minutos, com dois silêncios no meio. {ator} não apagou nenhum dos dois. Um dia alguém vai ouvir e achar que a gravação falhou.",
+            "efeitos": {
+              "ator.confianca": 8,
+              "ator.vinculo": 5,
+              "ator.magoa": -6
+            }
+          }
+        },
+        {
+          "texto": "Pedir que desligue",
+          "resumo": "pediu a {ator} que desligasse o gravador",
+          "costume": "calado",
+          "resultado": {
+            "texto": "{ator} desligou. Vocês falaram mais uma hora, do que nunca se fala, e nada ficou guardado além de vocês dois.",
+            "efeitos": {
+              "ator.vinculo": 2,
+              "felicidade": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oficio",
+      "motor": "Métis",
+      "combina": [
+        "sem_trabalho",
+        "plano",
+        "perto",
+        "viagem"
+      ],
+      "texto": "Queria aprender o que você sabe fazer. Trouxe caderno.",
+      "resumo": "recebeu {ator} de caderno na mão, querendo aprender",
+      "escolhas": [
+        {
+          "texto": "Ensinar com calma",
+          "resumo": "ensinou a {ator} o que sabia",
+          "costume": "presente",
+          "resultado": {
+            "texto": "Na terceira semana, {ator} perguntou por que você faz de um jeito, e não do outro. Você fez do outro. Era melhor.",
+            "efeitos": {
+              "inteligencia": 2,
+              "eu.nome_no_oficio": 2,
+              "ator.vinculo": 5,
+              "ator.confianca": 3
+            }
+          }
+        },
+        {
+          "texto": "Mostrar uma vez, depressa",
+          "resumo": "mostrou depressa a {ator} o que fazia",
+          "costume": "ausente",
+          "resultado": {
+            "texto": "O caderno ficou com duas páginas escritas e uma seta que ninguém mais entende, nem quem a desenhou.",
+            "efeitos": {
+              "ator.vinculo": -1
+            }
+          }
+        },
+        {
+          "texto": "Dizer que se aprende errando",
+          "resumo": "mandou {ator} aprender errando",
+          "costume": "firme",
+          "resultado": {
+            "texto": "{ator} errou por quatro meses. Depois acertou de um jeito que não é o seu, e fez questão de vir mostrar.",
+            "efeitos": {
+              "ator.confianca": 2,
+              "ator.magoa": 3,
+              "inteligencia": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "visita",
+      "motor": "Pheme",
+      "combina": [
+        "magoa",
+        "doente",
+        "longe",
+        "plano",
+        "casa"
+      ],
+      "texto": "Ao levantar, pediu uma coisa só: que ninguém soubesse daquela visita.",
+      "resumo": "ouviu de {ator} o pedido para não contar da visita",
+      "escolhas": [
+        {
+          "texto": "Guardar para si",
+          "resumo": "guardou segredo da visita de {ator}",
+          "costume": "calado",
+          "resultado": {
+            "texto": "Perguntaram por {ator} no jantar. Você passou o arroz e disse que devia estar bem. Era a primeira vez que o arroz ajudava.",
+            "efeitos": {
+              "ator.confianca": 8,
+              "ator.vinculo": 3
+            }
+          }
+        },
+        {
+          "texto": "Perguntar o porquê",
+          "resumo": "perguntou a {ator} o porquê do segredo",
+          "resultado": {
+            "texto": "{ator} contou metade. A outra metade você entendeu pelo jeito de guardar o copo na pia, lavado, seco, no lugar errado.",
+            "efeitos": {
+              "ator.confianca": 3,
+              "ator.vinculo": 2,
+              "inteligencia": 1
+            }
+          }
+        },
+        {
+          "texto": "Avisar que não promete",
+          "resumo": "avisou {ator} de que não prometia segredo",
+          "costume": "firme",
+          "resultado": {
+            "texto": "\"Obrigad{ator:o|a} por dizer antes\", disse {ator}, e não voltou a falar daquilo com você. Nem com ninguém, até onde se sabe.",
+            "efeitos": {
+              "ator.confianca": -3,
+              "ator.vinculo": -3
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

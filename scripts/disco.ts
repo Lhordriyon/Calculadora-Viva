@@ -1,4 +1,5 @@
 /** Lê o conteúdo do disco (scripts e testes). O navegador usa src/conteudo.ts. */
+import { comporCenas, type PecasDoDemiurgo } from '../src/motor/demiurgo.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +40,8 @@ export function lerFontes(raiz = RAIZ): FontesConteudo {
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map((f) => ({ arquivo: `storylets/${f}`, dados: lerJson(join(dir, 'storylets', f)) }));
+  // O Demiurgo monta as dele com as peças; o esquema e o validador conferem como as outras.
+  storylets.push({ arquivo: 'demiurgo.json', dados: comporCenas(lerJson(join(dir, 'demiurgo.json')) as PecasDoDemiurgo) });
   return {
     storylets,
     linhas: lerJson(join(dir, 'linhas.json')),

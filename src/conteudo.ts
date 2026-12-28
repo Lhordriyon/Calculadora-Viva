@@ -4,6 +4,8 @@
  */
 import { indexarConteudo, type Conteudo } from './motor/conteudo.ts';
 import type { CausaMorte, Frentes, InfoMarca, Linha, Mundo, Storylet } from './motor/esquema.ts';
+import { comporCenas, type PecasDoDemiurgo } from './motor/demiurgo.ts';
+import pecas from '../conteudo/demiurgo.json';
 import frentes from '../conteudo/frentes.json';
 import linhas from '../conteudo/linhas.json';
 import marcas from '../conteudo/marcas.json';
@@ -15,7 +17,8 @@ const arquivos = import.meta.glob<Storylet[]>('../conteudo/storylets/*.json', { 
 export const conteudo: Conteudo = indexarConteudo({
   storylets: Object.keys(arquivos)
     .sort()
-    .map((caminho) => ({ arquivo: caminho.replace('../conteudo/', ''), lista: arquivos[caminho]! })),
+    .map((caminho) => ({ arquivo: caminho.replace('../conteudo/', ''), lista: arquivos[caminho]! }))
+    .concat({ arquivo: 'demiurgo.json', lista: comporCenas(pecas as unknown as PecasDoDemiurgo) }),
   linhas: linhas as unknown as Linha[],
   mortes: mortes as unknown as CausaMorte[],
   marcas: marcas as unknown as Record<string, InfoMarca>,

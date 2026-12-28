@@ -381,8 +381,8 @@ export const RESPIRO_PESADO = 0.6;
  * 18, e nunca acima de 95%). A pressa conta as últimas doze decisões dos últimos quinze anos, com pelo menos quatro.
  */
 export const AGON = { calmaria: 3, memoria: 4, porAnoCalmo: 0.06, maximo: 0.18, teto: 0.95, decisoes: 12, minimo: 4, anosDaPressa: 15, menosComPressa: 0.2 } as const;
-/** Mímesis (mimesis.ts): aos 15, o filho com vínculo de 50 ou mais e pouca mágoa pega o costume que viu três vezes ou mais, desde os 4 anos, se ele foi ao menos um terço dos exemplos. */
-export const MIMESIS = { idade: 15, desde: 4, vinculo: 50, magoa: 25, vezes: 3, parte: 0.34 } as const;
+/** Mímesis (mimesis.ts): aos 15, o filho com vínculo de 45 ou mais e pouca mágoa pega o costume que viu duas vezes ou mais, desde o nascimento, se ele foi ao menos um terço dos exemplos. */
+export const MIMESIS = { idade: 15, desde: 0, vinculo: 45, magoa: 25, vezes: 2, parte: 0.3 } as const;
 /** Krisis (krisis.ts): menos de 8 ms por letra (até 2,5 s) não dá para ler; a partir da segunda vez, a chance cai 30% por vez, até um terço. */
 export const KRISIS = { msPorLetra: 8, tetoMs: 2500, vezes: 2, fator: 0.7, piso: 0.35 } as const;
 /**
