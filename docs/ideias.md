@@ -2177,3 +2177,4 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-279 · O boato que volta corrigido.** Uma notícia pela metade corre pelos círculos; corrigir em particular, abrir os papéis ou calar para proteger alguém.
 - **I-280 · A cadeia de fornecedores.** Peça importada, contrato em real e venda a prazo: outro fornecedor, estoque ou renegociar o prazo.
 - **I-281 · A última janela de abastecimento.** Manter a base distante com peça de reserva, remessa periódica ou menos serviço.
+- **I-282 · O custo de prometer.** Quem ganhou uma obra pública e quer o dinheiro para outra coisa ouve a diretora da escola: pagar mais gente, subcontratar ou negociar o prazo. O efeito no bairro só chega com a obra entregue.
