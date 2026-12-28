@@ -6,7 +6,7 @@
  */
 import { defCampo } from './campos.ts';
 import { ATIVOS, CONTAS, PARCEIROS } from './constantes.ts';
-import type { Entrada, EstadoVida, Mudanca, TipoEntidade } from './tipos.ts';
+import type { Entrada, EstadoVida, Mudanca, Qualidade, TipoEntidade } from './tipos.ts';
 
 function limitar(v: number, limites: readonly [number, number] | undefined): number {
   if (!limites) return v;
@@ -245,8 +245,12 @@ export function lancar(e: EstadoVida, entrada: Entrada, reg: Mudanca[]): Entrada
   for (const m of mudancas) {
     if (m.q !== 1 || TROCA_DE_PAPEL.has(m.r ?? '')) continue;
     const ponto = m.c.indexOf('.');
-    const q = e.entidades[m.c.slice(0, ponto)]?.q[m.c.slice(ponto + 1)];
-    if (q && q.causa === null && q.ano === entrada.ano) q.causa = entrada.id;
+    const nome = m.c.slice(ponto + 1);
+    const nova = (q: Qualidade | undefined): q is Qualidade => q !== undefined && q.causa === null && q.ano === entrada.ano;
+    const q = e.entidades[m.c.slice(0, ponto)]?.q[nome];
+    if (nova(q)) q.causa = entrada.id;
+    // A empresa que trocou de lugar no grupo neste mesmo ano leva a qualidade para o número novo dela.
+    else if (!q && m.c.startsWith('empresa')) for (const en of Object.values(e.entidades)) if (en.tipo === 'empresa' && nova(en.q[nome])) en.q[nome]!.causa = entrada.id;
   }
   // O nome que acaba em ponto ("Ramos & Cia.") no fim da frase não ganha outro.
   entrada.texto = entrada.texto.replace(DOIS_PONTOS_SEGUIDOS, '.');
