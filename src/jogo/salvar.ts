@@ -113,6 +113,8 @@ const Antepassado = z.object({
   causa: z.string(),
   patrimonio: z.number(),
   deixou: z.number(),
+  feito: z.optional(z.string()),
+  jeito: z.optional(z.string()),
 });
 
 const Vida = z.object({

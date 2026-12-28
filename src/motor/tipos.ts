@@ -210,6 +210,10 @@ export interface Antepassado {
   patrimonio: number;
   /** O que chegou ao herdeiro. */
   deixou: number;
+  /** "aos 34, abriu a padaria": a escolha que mais mudou a vida dele (eco.ts). */
+  feito?: string;
+  /** O costume que mais repetiu (costumes.ts). */
+  jeito?: string;
 }
 
 export interface Dinastia {

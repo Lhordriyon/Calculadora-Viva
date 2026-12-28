@@ -36,6 +36,7 @@ import { regraDaCoroa } from './coroa.ts';
 import { regraDaPesquisa } from './pesquisa.ts';
 import { regraDaGuerra } from './guerra.ts';
 import { regraDaCarreira } from './carreira.ts';
+import { anoDoEco } from './eco.ts';
 import { anoDaImitacao } from './mimesis.ts';
 import { anoDaFaculdade } from './faculdade.ts';
 import { regraDoPoder } from './poder.ts';
@@ -313,6 +314,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   personagens: (x) => {
     regrasDosPersonagens(x.e, x.c, x.reg, x.fase!, x.idRegras);
     anoDaImitacao(x.e, x.c);
+    anoDoEco(x.e, x.c);
   },
   trabalho: (x) => regraDoTrabalho(x.e, x.c, x.fase!, x.reg),
   carreira: (x) => {

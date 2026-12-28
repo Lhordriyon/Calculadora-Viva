@@ -45,6 +45,8 @@ const PESSOA: Record<string, DefCampo> = {
   felicidade: { tipo: 'num', sistema: 'humor', limites: [0, 100] },
   inteligencia: { tipo: 'num', sistema: 'mente', limites: [0, 100] },
   aparencia: { tipo: 'num', sistema: 'corpo', limites: [0, 100] },
+  /** Quem da família já tinha o jeito de quem joga (eco.ts). */
+  eco: { tipo: 'texto', sistema: 'historia', derivado: true },
   /** Vínculo com quem joga (o afeto). */
   vinculo: { tipo: 'num', sistema: 'relacoes', limites: [0, 100] },
   /** A mágoa com quem joga (0 a 100): sobe com o que machucou, passa com o tempo no ritmo do perdão do traço e com desculpa, e puxa o vínculo para baixo. */
@@ -1036,6 +1038,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return en.tipo === 'pessoa' && ent !== 'eu' ? gostoDe(en) : '';
       case 'humor':
         return humorDe(e, ent, en);
+      case 'eco':
+        return e.historico.findLast((h) => h.ref === 'eco:percebeu')?.texto ?? '';
       case 'lembranca':
         return deQuando(e, ent, en, 'boa');
       case 'magoa_de':

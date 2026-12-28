@@ -154,7 +154,7 @@ export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, 
           <ol class="dinastia" aria-label="A família, de geração em geração">
             {[...resumo.antepassados].reverse().map((a) => (
               <li key={`${a.nome}-${a.anoNascimento}`}>
-                <b>{a.nome}</b> ({a.anoNascimento}–{a.anoMorte}) deixou {formatarDinheiro(a.deixou)}
+                <b>{a.nome}</b> ({a.anoNascimento}–{a.anoMorte}) deixou {formatarDinheiro(a.deixou)}{a.feito ? `; ${a.feito}` : ''}
               </li>
             ))}
           </ol>

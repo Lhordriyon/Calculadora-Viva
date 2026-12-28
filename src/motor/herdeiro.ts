@@ -9,6 +9,7 @@
  * construíram. Cada geração guarda as anteriores, e o cartão da vida conta a
  * fortuna da família de geração em geração.
  */
+import { lembradoPor } from './eco.ts';
 import { assentarHerdeiro } from './mudanca.ts';
 import { ATIVOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
 import { sobrinhosDe } from './arvore.ts';
@@ -670,6 +671,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     causa: antiga.morte?.causa ?? '',
     patrimonio: Math.round(patrimonioVelho),
     deixou: Math.round(espolio.deixou),
+    ...lembradoPor(antiga, c),
   };
   e.dinastia = { geracao, antepassados: [...(antiga.dinastia?.antepassados ?? []), antepassado] };
 

@@ -337,5 +337,56 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_mesmo_gesto",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Uma pessoa bem velha, dessas que toda família tem no fundo da foto, ficou olhando você no meio de um almoço. Depois disse, para ninguém: “{eu.eco}.” E voltou a comer.",
+    "resumo": "ouviu que tinha o jeito de alguém da família",
+    "escolhas": [
+      {
+        "texto": "Pedir que conte mais",
+        "resumo": "pediu histórias de quem veio antes",
+        "resultado": {
+          "texto": "Foram duas horas e uma caixa de fotos. Numa delas, uma pessoa que você não conheceu está de braços cruzados do jeito que você cruza.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Continuar igual, agora de propósito",
+        "resumo": "assumiu o jeito da família",
+        "resultado": {
+          "texto": "No espelho do corredor você ensaiou o gesto. Saiu pior. Só funcionava quando ninguém estava olhando, inclusive você.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Fazer diferente uma vez",
+        "resumo": "fez diferente do que a família fazia",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Na semana seguinte, na mesma situação, você fez o contrário. O teto não caiu. Alguém do fundo da foto teria achado graça.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        },
+        "fracasso": {
+          "texto": "Você tentou o contrário e saiu exatamente igual, só que com mais trabalho.",
+          "efeitos": {
+            "felicidade": -1
+          }
+        }
+      }
+    ]
   }
 ]
