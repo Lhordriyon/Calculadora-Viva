@@ -250,7 +250,7 @@ export function lancar(e: EstadoVida, entrada: Entrada, reg: Mudanca[]): Entrada
     const q = e.entidades[m.c.slice(0, ponto)]?.q[nome];
     if (nova(q)) q.causa = entrada.id;
     // A empresa que trocou de lugar no grupo neste mesmo ano leva a qualidade para o número novo dela.
-    else if (!q && m.c.startsWith('empresa')) for (const en of Object.values(e.entidades)) if (en.tipo === 'empresa' && nova(en.q[nome])) en.q[nome]!.causa = entrada.id;
+    else if (m.c.startsWith('empresa')) for (const en of Object.values(e.entidades)) if (en.tipo === 'empresa' && nova(en.q[nome])) en.q[nome]!.causa = entrada.id;
   }
   // O nome que acaba em ponto ("Ramos & Cia.") no fim da frase não ganha outro.
   entrada.texto = entrada.texto.replace(DOIS_PONTOS_SEGUIDOS, '.');
