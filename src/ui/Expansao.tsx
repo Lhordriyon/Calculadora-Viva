@@ -6,7 +6,7 @@
 import { useState } from 'preact/hooks';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEspaco, nivelNoEspaco, rendaDoEspaco, vezesDoFeito } from '../motor/alem.ts';
 import { empresasDe } from '../motor/campos.ts';
-import { bonusDaPesquisa, contatoNoCusto, custoDoLaboratorio, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, PASSOS_POR_LABORATORIO, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, previsaoDaCiencia } from '../motor/ciencia.ts';
+import { bonusDaPesquisa, contatoNoCusto, custoDoLaboratorio, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, maisAdiantada, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, PASSOS_POR_LABORATORIO, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, previsaoDaCiencia } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
@@ -339,6 +339,7 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
   const verba = verbaDaCiencia(vida);
   const aberta = txt(vida, 'ciencia_destino') === 'aberta';
   const dados = passosDados(vida);
+  const chegando = maisAdiantada(vida);
   const royalties = num(vida, 'royalties');
   const bonus = bonusDaPesquisa(vida);
   const plano = previsaoDaCiencia(vida, conteudo);
@@ -351,6 +352,11 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
         <b>{dados.toLocaleString('pt-BR')}</b> passos dados · <b>{conteudo.frentes.areas.reduce((t, a) => t + linhasProntas(vida, a.id), 0)}</b> de 300 pesquisas já funcionam
         {royalties >= 1 ? ` · patentes rendem ${reais(royalties)} por ano` : ''}
       </p>
+      {chegando && (
+        <p class="nota">
+          Mais perto de funcionar: <b>{defArea(conteudo, chegando.a)?.linhas[chegando.i]?.nome}</b>, no passo {chegando.passos} de 10.
+        </p>
+      )}
       {contatoNoCusto(vida) !== 1 && (
         <p class="nota">
           {contatoNoCusto(vida) < 1
@@ -369,10 +375,10 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
       {verba > 0 && (
         <div class="empresa-cartao">
           <p>
-            Os laboratórios dão conta de <b>{ritmoDosLaboratorios(vida)}</b> passos por ano. Um laboratório a mais dá {PASSOS_POR_LABORATORIO}.
+            Os laboratórios dão conta de <b>{ritmoDosLaboratorios(vida)}</b> passos por ano. Um laboratório a mais dá {PASSOS_POR_LABORATORIO} e custa o que eles gastam em dez anos.
           </p>
           <Fazer {...p} op={{ acao: 'laboratorio' }} secundario={!plano.faltaGente}>
-            Construir por {reais(custoDoLaboratorio(vida))}
+            Construir por {reais(custoDoLaboratorio(vida, conteudo))}
           </Fazer>
         </div>
       )}

@@ -230,3 +230,7 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O dinheiro do passado aparece em reais de hoje | agente (28/12, I-296) | oito moedas em 50 anos dariam números que ninguém compara |
 | O passado começa em 1940 | agente (28/12, I-296) | é a indústria, que o roteiro pedia primeiro, e uma vida inteira cabe até hoje |
 | O conselho presta contas de um investimento por vez, dois anos depois; se rendeu menos da metade, a próxima conta do mesmo tipo vale um quinto a menos | agente (28/12, I-275) | a obra leva um ano para ficar pronta e outro para vender; quem erra a conta precisa perder crédito |
+| Cada lei do panteão tem um mínimo de vidas em que aparece na linha do tempo (`scripts/panteao.ts`) | agente (28/12, I-308) | o teste forçava o estado e passava, e quem jogava não via |
+| O laboratório custa o que os passos dele gastam em dez anos, mais um quarto por laboratório | agente (28/12, I-307) | o preço e o passo na mesma régua, e a fortuna grande tem onde entrar |
+| O conselho abre até três laboratórios por ano, cada um com até 5% do caixa livre | agente (28/12, I-307) | quem delegou tudo não precisa voltar à tela por isso |
+| Até os 18, o gasto que não cabe no bolso é da família | agente (28/12) | criança não tem cheque especial |

@@ -2,7 +2,7 @@
 
 Toda entidade é uma regra ou uma medida do motor. Nenhuma é uma IA, e nenhum nome aparece no jogo. Só entra a que cobre uma função que nenhuma outra cobre. Onde cada uma mora, de que dado é dona e com quem conversa: [arquitetura.md](arquitetura.md).
 
-Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
+Estado: ✅ vale · 🟡 vale em parte · ⬜ falta. O ✅ pede mais que código e teste: a lei aparece numa vida jogada (`npm run panteao`).
 
 **Patente 0, o Autor.** Cria a lei, julga o gosto e grava os precedentes.
 

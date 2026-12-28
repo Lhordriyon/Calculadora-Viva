@@ -61,6 +61,14 @@ function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, ant
           verbo && <span class="etiqueta">{verbo}</span>
         )}
         <p>{h.ref === 'sisic:ano' ? h.texto.split('\n')[0] : h.texto}</p>
+        {h.ref === 'sisic:ano' && h.texto.includes('\n') && (
+          <details class="diretorias">
+            <summary>As contas do ano</summary>
+            {h.texto.split('\n').slice(1).map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </details>
+        )}
         {detalhes && (
           <details class="diretorias">
             <summary>O que cada uma decidiu</summary>

@@ -4,6 +4,17 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O que funciona jogando · 28/12/2026
+
+- **O panteão jogado:** `npm run panteao` conta em quantas vidas cada lei do jogo aparece na linha do tempo, e `npm run jogada` joga vidas na build, no navegador, e confere a tela com o livro. A decisão com prazo não aparecia em nenhuma de 393 vidas: cinco decisões comuns ganharam o pedido de tempo e o silêncio que responde (`79-prazos.json`), e ela foi a 17%. As cenas da crença no governo foram de 6% a 17%.
+- **O conselho e o capital (`capital.ts`):** o caixa do ano sai do livro (a operação e o que foi para crescer), a empresa nova nasce do tamanho dos clientes que dá para disputar, a estrutura parada é vendida, o caixa que sobra sobe para a holding e desce para quem tem fila de pedidos. Num grupo de R$ 2 trilhões, o crescimento foi de 6,3% para 10,7% ao ano, e o dinheiro parado caiu de metade para pouco mais de um quarto do valor.
+- **O edital reconhece a construtora lá de fora** (`estado.ts › podeDisputar`), com 8% a mais pelo consórcio; a de casa vai na frente.
+- **A fila da pesquisa** termina o que está mais perto de funcionar, com as áreas se revezando, e as duas telas mostram a mesma conta (`previsaoDaCiencia`). O laboratório custa o que os passos dele gastam em dez anos; o preço em parte do PIB pedia R$ 36 trilhões por quatro passos de R$ 2,4 bilhões.
+- **Sessenta empresas no grupo;** a filial de outro ramo leva o ramo no nome, e "no mercado de União Europeia" virou "da União Europeia".
+- **A faculdade:** `eu.falta_do_curso` diz quanto falta de cada curso, o diploma aparece na Carreira, as cenas do meio do curso não são mais marco dourado, e o mesmo porquê não se repete em 12 anos.
+- **O luto da avó aos 10 anos virava dívida no banco.** Até os 18, quem paga o que falta é a mãe, o pai ou a avó.
+- **"Postos de saúde" não aparecem mais em 1935,** nem na conta das gerências de outros países (há teste com todas as frases, de 1880 a 2025).
+
 ## Nova Serrana · 28/12/2026
 
 - **Nova Serrana, MG, entrou no mapa**, para nascer e para se mudar, de 1954 em diante (até ali ela tinha outro nome). A indústria abre três vezes mais vaga lá (`vagas.ts`), e quatro histórias são só dela (`79-calcado.json`).

@@ -140,7 +140,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   contexto.ts          variáveis de texto lidas do estado ({mae.ocupacao}, {ator.quem}, trechos)
   economia.ts          dinheiro em reais de hoje, inflação, juros, crédito, padrão de vida, gasto da velhice
   carteira.ts          investimentos por classe, mercado do ano, perfil, operações da folha Dinheiro
-  empresa.ts           o grupo de quem joga (até 24 empresas): abrir, crescer, retirar, aportar, vender, comprar a concorrente (o controle, sem fundir; o Cade), fundir, bolsa (emitir, recomprar, a oferta hostil e a oferta contra quem perdeu a maioria), a mesa de quem manda, quebrar
+  empresa.ts           o grupo de quem joga (até 60 empresas): abrir, crescer, retirar, aportar, vender, comprar a concorrente (o controle, sem fundir; o Cade), fundir, bolsa (emitir, recomprar, a oferta hostil e a oferta contra quem perdeu a maioria), a mesa de quem manda, quebrar
   societario.ts        a empresa como pessoa jurídica: o número permanente, a dona e a sócia, a parte efetiva, nenhum ciclo, os dividendos que sobem pela propriedade, a holding, a diluição pelo aporte e as participações que sobem quando a dona sai
   grupo.ts             as decisões de estrutura: criar a holding, pôr uma empresa nela, fundar a subsidiária, aportar nela, mandar o lucro para cima, vender parte ou a subsidiária inteira (que continua viva fora do grupo)
   unidades.ts          as unidades operacionais (a fábrica, a loja, o laboratório, o centro de distribuição): a capacidade da empresa como soma das que produzem, a cidade, a obra, e construir, fechar, vender e transferir
@@ -176,6 +176,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   rng.ts               o sorteio por ramo: cada etapa, pessoa, empresa e comando sorteia do seu (`comRamo`), e mexer numa área não muda o sorteio de outra
   mandato-sisic.ts     o mandato do conselho (nenhum, o dia a dia, tudo), a alçada, a reserva e o salário do dono (até 8% do lucro que lhe cabe no grupo)
   sisic.ts             o conselho das empresas: dez conselheiros fictícios que votam, o ano deles e a ata em até três linhas
+  capital.ts           o capital do grupo: o caixa do ano pelo livro, o tamanho da empresa nova, a estrutura parada que se vende e o caixa que vai para quem tem fila
   controle.ts, uniao.ts a maioria (a cotação, a recompra, a meta de 51%, 75% ou 100%) e a fusão com troca de ações
   previsao.ts          a previsão de vendas de cada empresa, conferida com o que se vendeu
   laboratorio.ts, fronteiras.ts, horizontes.ts  a pesquisa das empresas: as perguntas, o ano dela, as descobertas, os serviços que nascem delas e as ordens da tela
@@ -221,6 +222,7 @@ Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteud
 | `npm run tunel:rapido` | 2.000 vidas → `dist-tunel.md` (não toca nas métricas oficiais); `--paralelo=1` roda sem trabalhadores |
 | `npm run vida -- 42 cautelosa` | imprime uma vida inteira (semente e estratégia) |
 | `npm run telas -- URL` | a régua da tela: 58 critérios de interface (com a leitura do evento e as falhas tratadas) na matriz de telas e letras, contra a build no ar (`npx vite build && npx vite preview`); Playwright fora do `package.json` |
+| `npm run panteao` | em quantas vidas cada lei do jogo aparece na linha do tempo; `--telas=PASTA` lê vidas jogadas no navegador por `npm run jogada -- URL PASTA [familias] [gerações]` |
 | `npm run sorte` | quanto do fim de uma vida é berço, jeito de jogar e acaso (os mesmos nascimentos, quatro estratégias, vários sorteios) |
 | `npm run selar -- "o motivo"` | sela os arquivos da lei depois de uma mudança, com o motivo no registro |
 | `npm run icones` | redesenha os PNGs do PWA e os ícones do app Android |

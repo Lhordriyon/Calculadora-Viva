@@ -14,7 +14,7 @@
  * As regras de cada uma estão em `motivoParaNaoOperarGrupo`; o que muda o estado, em `operarGrupo`.
  */
 import { sisicAtivo } from './mandato-sisic.ts';
-import { caixaSolto, presoDe, valorDasFrentes, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
+import { caixaSolto, presoDe, valorDasFrentes, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa, empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { aEmpresa, vendeInteira, fundar, liquidoDe, lugarLivre, precoSemOCaixa, semComprador, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
 import { frentesSairam, jaContou, oQueTemNasFrentes } from './frentes.ts';
@@ -211,7 +211,12 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
       somar(e, reg, mae.id, 'valor', -Math.min(op.valor, Math.max(0, mae.n['valor'] ?? 0)), 'empresa');
       // A filial lá fora leva o nome da controladora e o do país.
       const base = mae.nome.replace(/ Participações$/, '');
-      const nome = op.pais ? `${base} ${defDoPais(c, op.pais)?.nome ?? ''}`.trim() : undefined;
+      // Noutro ramo (ou com o nome já usado), o ramo entra no nome: três "Fulano Mercosul" não dizem qual é qual.
+      const curto = (c.setores.get(op.setor)?.nome ?? op.setor).split(' e ')[0]!;
+      const comRamo = `${base} ${curto[0]!.toUpperCase()}${curto.slice(1)}`;
+      const usado = (n: string): boolean => empresasDe(e).some((x) => x.nome === n);
+      const doPais = (n: string): string => `${n} ${defDoPais(c, op.pais!)?.nome ?? ''}`.trim();
+      const nome = !op.pais ? undefined : mae.t['setor'] !== op.setor || usado(doPais(base)) ? doPais(comRamo) : doPais(base);
       const filha = fundar(e, c, reg, { setor: op.setor, valor: op.valor, de: mae.id, dona: refDaEmpresa(mae), pais: op.pais }, origem, lugar, nome)!;
       // Quem cuida da subsidiária é a diretoria dela: ela depende pouco de quem joga.
       definirNumero(e, reg, lugar, 'dependencia', 15);

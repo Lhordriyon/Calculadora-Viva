@@ -99,7 +99,7 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
       return null;
     }
     case 'laboratorio':
-      return motivoDoLaboratorio(e);
+      return motivoDoLaboratorio(e, c);
     case 'espaco':
       return motivoEspaco(e, c, op.id);
     case 'marte':
@@ -237,7 +237,7 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       return relato('mexeu na pesquisa da empresa', `${s.charAt(0).toUpperCase()}${s.slice(1)}${/[.?!]$/.test(s) ? '' : '.'}`);
     }
     case 'laboratorio':
-      return construirLaboratorio(e, reg);
+      return construirLaboratorio(e, c, reg);
     case 'espaco':
       return fazerEspaco(e, c, reg, op.id);
     case 'marte':

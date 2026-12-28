@@ -2215,3 +2215,8 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-303 · A pobreza com rosto (feita, 28/12).** A pobreza já tirava anos de vida (62,7 contra 78,5 anos, em 600 vidas), mas em silêncio. Agora ela tem cenas na infância, no aperto e depois dele, e quase todas voltam.
 - **I-304 · Quem fica pobre (medido, 28/12).** Depois dos 25, menos de 2% dos anos são de aperto em três dos quatro robôs (7% no arriscado). A causa não é a conta: os robôs insistem na faculdade e na vaga até entrar, e viram médicos e vereadores. É a liberdade de quem joga, e fica. O aperto de verdade mora entre 18 e 24 anos, e é lá que as cenas chegam.
 - **I-302 · Antes da Independência (espera).** A colônia, a aldeia e o quilombo não cabem em emprego, banco, eleição e empresa. Precisam de regras próprias de sustento e de poder; com as de hoje, seriam só troca de palavras.
+- **I-305 · O capital do grupo trabalha (pedido do dono, feita, 28/12).** O conselho lê o caixa, o resultado e a estrutura de cada empresa e põe o dinheiro parado para render (`capital.ts`).
+- **I-306 · Sessenta empresas (pedido do dono, feita, 28/12).** O limite de 24 prendia quem já tinha uma holding.
+- **I-307 · O edital, a pesquisa e os laboratórios (pedido do dono, feita, 28/12).** A construtora de fora disputa; a pesquisa termina o que começa, com a mesma conta nas duas telas; o laboratório é um destino para fortuna grande.
+- **I-308 · O panteão jogado (pedido do dono, feita, 28/12).** "Não vi funcionando na prática": cada lei do jogo tem de aparecer numa vida jogada, e a medida roda em vidas simuladas e no navegador.
+- **I-309 · O curso técnico separado da faculdade (espera).** Dois anos, com vaga própria.

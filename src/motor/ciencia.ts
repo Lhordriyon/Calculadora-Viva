@@ -22,9 +22,11 @@ export const PASSOS_DA_LINHA = ['A pergunta', 'A hipótese', 'A bancada', 'O pro
 export const VERBAS = [0, 0.02, 0.05, 0.15, 0.3] as const;
 /**
  * O máximo de passos que os laboratórios do país dão num ano, com qualquer dinheiro: falta gente, não verba. Quem tem
- * dinheiro de sobra constrói mais laboratórios (cada um custa mais que o anterior, em parte do PIB, e dá mais passos).
+ * dinheiro de sobra constrói mais laboratórios: cada um custa o que os passos dele gastam em `anos`, com a pesquisa de
+ * hoje, e um quarto a mais que o anterior. O preço em parte do PIB pedia R$ 36 trilhões por quatro passos que custavam
+ * R$ 2,4 bilhões cada um (I-307): agora a obra e o passo sobem juntos, e cada geração de pesquisa custa 25 vezes a outra.
  */
-const LABORATORIOS = { base: 6, porTecnologia: 0.34, porNovo: 4, custo: 0.0004, cresce: 1.25, maximo: 60 } as const;
+const LABORATORIOS = { base: 6, porTecnologia: 0.34, porNovo: 4, anos: 10, cresce: 1.25, maximo: 60 } as const;
 const CHANCE_DE_FALHA = 0.14;
 
 export const passosDa = (e: EstadoVida, area: AreaDaCiencia, i: number): number => num(e, `pq_${area}_${i}`);
@@ -68,6 +70,15 @@ export const linhasProntas = (e: EstadoVida, area: AreaDaCiencia): number => {
   for (let i = 0; i < 25; i++) if (passosDa(e, area, i) >= 10) n++;
   return n;
 };
+/** A linha que falta menos para funcionar pela primeira vez, entre as que já começaram: o que está chegando. */
+export function maisAdiantada(e: EstadoVida, area?: AreaDaCiencia): { a: AreaDaCiencia; i: number; passos: number } | null {
+  let melhor: { a: AreaDaCiencia; i: number; passos: number } | null = null;
+  for (const a of area ? [area] : AREAS_DA_CIENCIA) for (let i = 0; i < 25; i++) {
+    const passos = passosDa(e, a, i);
+    if (passos > 0 && passos < 10 && passos > (melhor?.passos ?? 0)) melhor = { a, i, passos };
+  }
+  return melhor;
+}
 export function passosDados(e: EstadoVida, area?: AreaDaCiencia): number {
   let n = 0;
   for (const a of area ? [area] : AREAS_DA_CIENCIA) for (let i = 0; i < 25; i++) n += passosDa(e, a, i);
@@ -77,15 +88,20 @@ export const verbaDaCiencia = (e: EstadoVida): number => num(e, 'ciencia_verba')
 export const laboratoriosNovos = (e: EstadoVida): number => num(e, 'labs');
 export const ritmoDosLaboratorios = (e: EstadoVida): number => Math.round(LABORATORIOS.base + LABORATORIOS.porTecnologia * (paisDe(e).n['tecnologia'] ?? 50) + LABORATORIOS.porNovo * laboratoriosNovos(e));
 export const PASSOS_POR_LABORATORIO = LABORATORIOS.porNovo;
-export const custoDoLaboratorio = (e: EstadoVida): number => Math.round(pibDaqui(e) * LABORATORIOS.custo * LABORATORIOS.cresce ** laboratoriosNovos(e));
-export function motivoDoLaboratorio(e: EstadoVida): string | null {
+/** O preço médio de um passo no plano deste ano: a régua do laboratório. */
+export function passoMedio(e: EstadoVida, c: Conteudo): number {
+  const plano = filaDaCiencia(e, c).fila.slice(0, ritmoDosLaboratorios(e));
+  return plano.length > 0 ? plano.reduce((t, p) => t + p.custo, 0) / plano.length : 0;
+}
+export const custoDoLaboratorio = (e: EstadoVida, c: Conteudo): number => Math.round(passoMedio(e, c) * LABORATORIOS.porNovo * LABORATORIOS.anos * LABORATORIOS.cresce ** laboratoriosNovos(e));
+export function motivoDoLaboratorio(e: EstadoVida, c: Conteudo): string | null {
   if (verbaDaCiencia(e) <= 0) return 'antes, escolha quanto a pesquisa recebe por ano';
   if (laboratoriosNovos(e) >= LABORATORIOS.maximo) return 'não há mais cientista para contratar no país';
-  return faltaCaixa(e, custoDoLaboratorio(e), reais);
+  return faltaCaixa(e, custoDoLaboratorio(e, c), reais);
 }
-export function construirLaboratorio(e: EstadoVida, reg: Mudanca[]): { texto: string; resumo: string } {
+export function construirLaboratorio(e: EstadoVida, c: Conteudo, reg: Mudanca[]): { texto: string; resumo: string } {
   const x = operadora(e)!;
-  const custo = custoDoLaboratorio(e);
+  const custo = custoDoLaboratorio(e, c);
   pagar(e, reg, x, custo, 'mercado', 'pesquisa');
   porNum(e, reg, 'labs', laboratoriosNovos(e) + 1);
   return { texto: `${x.nome} abriu um laboratório por ${reais(custo)}. Agora cabem ${ritmoDosLaboratorios(e)} passos de pesquisa por ano. O primeiro pedido dos cientistas foi uma cafeteira.`, resumo: 'abriu um laboratório' };

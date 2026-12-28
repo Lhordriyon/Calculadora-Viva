@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1550-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20funciona%20jogando-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1555-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,22 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## O que funciona jogando · 28/12/2026
+
+O dono jogou, e várias coisas prontas não apareciam. Agora cada regra é conferida numa vida jogada no navegador, tocando os botões.
+
+- **As grandes decisões esperam você.** Casar, ter mais um filho, a transferência da firma, ajudar um amigo: dá para pedir um tempo. Responda quando quiser. Se o prazo passar, a vida responde sozinha.
+- **O conselho faz o dinheiro trabalhar.** Ele vende estrutura parada, financia a empresa que tem fila, compra e abre negócios. Na linha do tempo, toque em "As contas do ano" para ver quanto as empresas geraram e para onde foi.
+- **Até 60 empresas** (eram 24), cada filial com o ramo no nome.
+- **A construtora de fora disputa obra aqui,** em consórcio com quem é daqui.
+- **A pesquisa fala uma língua só:** o mesmo gasto nas duas telas, as áreas andando juntas, qual descoberta está mais perto e laboratórios que você ou o conselho constroem.
+- **A faculdade no tempo dela:** medicina seis anos, engenharia cinco, as outras quatro. O diploma, com a média final, fica na folha Carreira.
+- **Criança não fica devendo.** O que ela não consegue pagar, a família paga.
+
+**Para testar:** entregue o grupo ao conselho, viva dois anos e abra "As contas do ano".
+
+**O que ainda não veio:** nascer antes da Independência.
 
 ## A época da vela · 28/12/2026
 

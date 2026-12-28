@@ -144,13 +144,13 @@ describe('a pesquisa', () => {
   it('um laboratório a mais custa dinheiro de gente grande e dá mais passos por ano', () => {
     const e = comPesquisa();
     const ritmo = ritmoDosLaboratorios(e);
-    const custo = custoDoLaboratorio(e);
+    const custo = custoDoLaboratorio(e, c);
     const plano = previsaoDaCiencia(e, c);
     expect(plano.faltaGente).toBe(true);
     faz(e, { tipo: 'frente', acao: 'laboratorio' });
     expect(num(e, 'labs')).toBe(1);
     expect(ritmoDosLaboratorios(e)).toBe(ritmo + 4);
-    expect(custoDoLaboratorio(e)).toBeGreaterThan(custo);
+    expect(custoDoLaboratorio(e, c)).toBeGreaterThan(custo);
     expect(previsaoDaCiencia(e, c).passos).toBeGreaterThan(plano.passos);
     expect(conferirContas(e, e.historico.at(-1)!)).toEqual([]);
   });

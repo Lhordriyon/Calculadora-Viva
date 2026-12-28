@@ -8,6 +8,8 @@ import { empresasDe, parteNasEmpresas } from './campos.ts';
 import { caixaDoAno, capitalDaNova, porCapitalParaTrabalhar, retornoDoLancamento } from './capital.ts';
 import { PASTAS, CADEIRAS } from './fronteiras.ts';
 import { cadeira, descobriu } from './laboratorio.ts';
+import { construirLaboratorio, custoDoLaboratorio, laboratoriosNovos, motivoDoLaboratorio, previsaoDaCiencia, ritmoDosLaboratorios, verbaDaCiencia } from './ciencia.ts';
+import { livreDe, operadora } from './frentes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { analiseDoCade } from './demonstracoes.ts';
 import { alvoDaAquisicao, custoDaAquisicao, lugarLivre, motivoParaNaoOperarEmpresa, operarEmpresa, precoDaAquisicao, setoresDeEmpresa } from './empresa.ts';
@@ -18,13 +20,16 @@ import { definirTexto, definirNumero, lancar, novaEntrada, somar } from './livro
 import { ALCADA, mandatoDoConselho, reserva } from './mandato-sisic.ts';
 import { controladaPor } from './societario.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
-import { cicloDoPais, paisDaEmpresa } from './mundo-das-empresas.ts';
+import { cicloDoPais, oPais, paisDaEmpresa } from './mundo-das-empresas.ts';
 import { fatorDaMaoDeObra, SALARIOS, type Salario, exportacaoDe, alcanceDaCampanha, atratividade, fatorDoInsumo, forcaDaConcorrente, precoDoSetor, temMidia, custoDaObra, custoDeExportar, custoDoLancamento, economiaDo, jurosDaEmpresa, motivoParaNaoOperarNegocio, ocupacaoDe, ofertaDe, operarNegocio, PRECOS, espacoNoMercado, procura, velhiceDoProduto, type OperacaoNegocio, type Preco } from './negocio.ts';
 import { estruturaDe } from './unidades.ts';
 import { CREDITO_DA_EMPRESA, ATRATIVIDADE_NO_CRESCIMENTO, CONCORRENCIA, CAPITAL_MINIMO_EMPRESA } from './regras.ts';
 import { formatarDinheiro as reais, pedidosDiante } from './texto.ts';
 import type { Parceiro } from './constantes.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
+
+/** O mesmo pedido, dito de outro jeito a cada ano. */
+const JEITOS_DE_ENTRAR = ['Jeferson Bezerra quis entrar em ', 'Jeferson Bezerra trouxe um mapa e apontou ', 'Jeferson Bezerra insistiu em abrir caminho em ', 'Jeferson Bezerra fez as contas de uma empresa de '] as const;
 
 export const perspectivas = [
   ['Hélio Musgo', 'Pesquisa e renovação do produto'],
@@ -441,7 +446,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
         const excesso = Math.max(0, ofertaDe(e, s.id) / 100 - 1);
         const retorno = ((eco.margem - eco.fixo - 0.06) * (1 - (fora?.imposto ?? 0.25)) / eco.giro + (integrar ? 0.08 : 0) - excesso * 0.3) * (fora ? 0.85 : 1);
         const op: OperacaoGrupo = { tipo: 'fundarSubsidiaria', controladora: sede.id, setor: s.id, valor, ...(fora ? { pais: fora.id } : {}) };
-        projetos.push({ tipo: integrar ? 'fornecedor' : fora ? 'filial' : 'ramo', x: sede, custo: valor, retorno, proposta: (integrar ? 'João Roquefé quis produzir insumos em ' : 'Jeferson Bezerra quis entrar em ') + s.nome + (fora ? ' no mercado de ' + fora.nome : ''), executar: () => investir(op) });
+        projetos.push({ tipo: integrar ? 'fornecedor' : fora ? 'filial' : 'ramo', x: sede, custo: valor, retorno, proposta: (integrar ? 'João Roquefé quis produzir insumos em ' : JEITOS_DE_ENTRAR[e.ano % JEITOS_DE_ENTRAR.length]!) + s.nome + (fora ? ' no mercado ' + oPais(c, fora.id as Parceiro, 'da') : ''), executar: () => investir(op) });
       }
     }
   }
@@ -494,6 +499,20 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     }
   }
   if (recusada) falas.push(recusada);
+  // Com verba de pesquisa sobrando e gente faltando, o conselho abre laboratório: até três por ano, com 5% do caixa livre em cada.
+  const quemPesquisa = operadora(e);
+  if (!parcial && !crise && !prioridade && quemPesquisa && verbaDaCiencia(e) > 0) {
+    const antes = laboratoriosNovos(e);
+    let pago = 0;
+    while (laboratoriosNovos(e) < antes + 3 && previsaoDaCiencia(e, c).faltaGente && !motivoDoLaboratorio(e, c)) {
+      const custo = custoDoLaboratorio(e, c);
+      if (custo > livreDe(e, quemPesquisa) * 0.05) break;
+      construirLaboratorio(e, c, reg);
+      pago += custo;
+    }
+    const abriu = laboratoriosNovos(e) - antes;
+    if (abriu > 0) falas.push('Denis Assis abriu ' + (abriu === 1 ? 'um laboratório' : abriu === 2 ? 'dois laboratórios' : 'três laboratórios') + ' por ' + reais(pago) + '. A pesquisa agora dá até ' + ritmoDosLaboratorios(e) + ' passos por ano.');
+  }
   const trabalho = parcial || prioridade ? null : porCapitalParaTrabalhar(e, c, grupo, executados, reg, ata.id);
   if (trabalho) falas.push(...trabalho.frases);
   if (!executados.size && !lotes && !prioridade) falas.push('A direção manteve o caixa livre para o próximo ano. Nenhum projeto de expansão passou pelos critérios de custo e retorno.');
