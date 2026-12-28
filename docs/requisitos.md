@@ -210,3 +210,9 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Só paga mensalidade quem estuda por conta própria; a faculdade paga pela família continua paga por ela | agente (28/12, I-287) | a conta tem dono, e quem tem 17 anos não assina boleto |
 | Nenhum lugar para envelhecer é melhor em tudo: o repouso cuida mais da saúde e custa, os amigos dão alegria, o filho dá companhia e tensão | agente (28/12, I-91) | uma moradia que vencesse as outras viraria escolha sem escolha |
 | O ritmo depois dos 65 é 0,8 | agente (28/12, I-91) | com 0,52, um terço dos anos da velhice passava em branco |
+| O mundo tem seis épocas, abertas pelo saber que se acumula; cada uma multiplica as vagas dos ofícios e o risco do corpo | agente (28/12, I-292) | um século passava sem o mundo mudar; o país com mais ciência chega antes, então investir nela é decisão |
+| O que já se inventou barateia a pesquisa seguinte, até a metade do preço | agente (28/12, I-292) | quem vem depois não começa do zero |
+| Só um pedido de tempo por pergunta, e o silêncio é escrito para ela | agente (28/12, I-294) | adiar para sempre não é decidir; um texto genérico não teria causa |
+| O rastro prescreve em 15 anos sem crime novo, e a chance de ser pego vai até 35% ao ano | agente (28/12, I-294) | o crime tem de assustar sem ser certo; quem muda de vida acaba livre |
+| A terra de uma região vale só enquanto você mora nela; o campo do país inteiro sente as cinco | agente (28/12, I-294) | guardar o clima de cada região no save custaria espaço sem mudar decisão |
+| O mundo traz no máximo duas cenas da mesma pessoa por ano; as ações de quem joga não contam | agente (28/12, I-293) | medido em 120 vidas: as três no mesmo ano vinham sempre de quem joga |

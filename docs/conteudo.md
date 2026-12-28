@@ -446,3 +446,15 @@ Um evento com `"cobra": "ausente"` só chega quando há duas escolhas desse cost
 - A cena não explica a moral. Mostra uma coisa concreta (a cadeira vazia, a fatura, o carimbo) e deixa quem joga ligar os pontos.
 - Marque só a opção que é mesmo daquele jeito. Na dúvida, não marque.
 - Se a opção merece resposta própria, use `agendar` com uma continuação: vale mais que o costume.
+
+## A espera: pedir um tempo para decidir
+
+Uma escolha de uma decisão grande pode pedir um tempo: `"espera": { "anos": 2, "assunto": "a sociedade com {amigo}", "silencio": "a_porta_que_abriu_sem_voce" }`. A pergunta fica aberta no palco, e quem joga responde quando quiser até o ano. Se o prazo vence, acontece o storylet `silencio`: `apenasAgendado`, sem escolhas, com o mesmo `ator`, e com o pedido de tempo de causa. O `assunto` aparece no botão ("Responder: a sociedade com Joana, até 2031"): curto, com artigo, sem ponto. Só um pedido por pergunta.
+
+## O rastro: o crime no conteúdo
+
+Um crime soma `eu.rastro` (um recibo falso, 9; uma propina, 30). Quem confessa ou é condenado zera com `"eu.rastro": -100`. A intimação chega pelo motor (`dike.ts`).
+
+## A terra e a época nas condições
+
+`"marcas": ["lugar.seca"]` (ou `cheia`, `safra`, `epidemia`) vale enquanto a região de quem joga vive aquilo. `"pais.era": { "min": 2 }` pede a época (`mundo.json › eras`, a partir de 0), nas histórias, nas linhas e nos requisitos de um ofício.

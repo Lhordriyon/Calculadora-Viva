@@ -31,14 +31,14 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 
 | Nome | Mecânica | |
 |---|---|---|
-| Kairós | A decisão grande tem prazo, e "não decidiu" vira causa | ⬜ |
+| Kairós | A decisão grande tem prazo, e "não decidiu" vira causa | 🟡 `prazos.ts` |
 | Hermes | Mudar de cidade ou de país custa dinheiro e enfraquece laços | 🟡 `mudanca.ts`, `fora.ts` |
 | Ploutos | A inflação corrói o dinheiro parado | ✅ `economia.ts` |
 | Philia | O vínculo sem atenção enfraquece | 🟡 `relacoes.ts` |
-| Dike | Todo crime deixa rastro, e a chance de ser pego sobe | ⬜ |
+| Dike | Todo crime deixa rastro, e a chance de ser pego sobe | 🟡 `dike.ts` |
 | Láquesis | O talento tem soma fixa por pessoa | 🟡 `origem.ts` |
-| Átropos | O epitáfio conta também o que não se fez | ⬜ |
-| Gaia | Seca, colheita e epidemia por região, com causa | ⬜ |
+| Átropos | O epitáfio conta também o que não se fez | 🟡 `virada.ts` |
+| Gaia | Seca, colheita e epidemia por região, com causa | 🟡 `gaia.ts` |
 | Métis e Prometeu | A pesquisa acumulada libera a invenção, com pré-requisitos | 🟡 `pesquisa.ts`, `ciencia.ts` |
 | Kratos | O poder se gasta com o tempo | 🟡 `poder.ts` |
 

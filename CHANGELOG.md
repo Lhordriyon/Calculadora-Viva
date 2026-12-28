@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Prazo, justiça e terra · 28/12/2026
+
+- **A decisão grande tem prazo (I-294, Kairós, `prazos.ts`):** seis propostas aceitam "preciso pensar". A pergunta fica no palco, com o ano em que vence, e você responde quando quiser. Se o ano chega, a vida responde sozinha, e a causa é o tempo que você pediu.
+- **O que não se fez entra no cartão (Átropos):** a resposta que nunca veio e quem da família passou dez anos ou mais sem ouvir a sua voz.
+- **Todo crime deixa rastro (Dike, `dike.ts`):** o rastro sobe a cada crime e a cada ano, e com ele a chance de a intimação chegar. Ela aponta o crime que mais pesou. Dá para confessar antes; depois de 15 anos sem crime novo, o rastro se apaga.
+- **A terra de cada região (Gaia, `gaia.ts`):** seca, cheia, safra e epidemia, com chance própria por região. Mexem no preço da comida, na vaga do campo e no corpo. A saúde pública decide o quanto a epidemia pega. As cenas de seca e de enchente que já existiam agora só chegam quando há seca ou enchente de verdade.
+- **Conteúdo:** 19 cenas novas (`76-terra.json`, `77-justica.json`, `79-prazos.json`).
+
 ## As leis de base viram fiscais · 28/12/2026
 
 - **A auditoria confere cada lei (I-293):** a causa de toda mudança (Logos), o dinheiro do mundo somando zero a cada ano (Ananke), a morte antes do casamento (Taxis), no máximo duas cenas que o mundo traz da mesma pessoa por ano (Nomos) e quanto tempo um atributo fica colado no limite (Nêmesis).
