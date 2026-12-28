@@ -815,6 +815,12 @@
     "condicoes": {
       "empresa.valor": {
         "min": 200000
+      },
+      "empresa.receita": {
+        "min": 100000
+      },
+      "empresa.caixa": {
+        "min": 20000
       }
     },
     "texto": "Uma rede de lojas quer comprar d{empresa:o|a} {empresa} tudo o que ela fizer em três meses. O contrato tem quarenta páginas. Na trigésima oitava, em letra pequena: “pagamento em cento e vinte dias”.",

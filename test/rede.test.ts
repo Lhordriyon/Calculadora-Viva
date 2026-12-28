@@ -135,7 +135,7 @@ describe('a identidade das pessoas', () => {
 
   it('numa vida jogada, o ex aparece, vive ao fundo e o livro continua fechando', () => {
     let comEx = 0;
-    for (let k = 0; k < 12; k++) {
+    for (let k = 0; k < 30; k++) {
       const e = nascer(c, { semente: 900 + k, ano: 2026 });
       const robo = criarRng(k);
       while (e.vivo) passo(e, c, robo, 'aleatoria');

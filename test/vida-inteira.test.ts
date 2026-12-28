@@ -98,7 +98,7 @@ describe('uma vida inteira', () => {
     }
     const filho = criarPersonagem(socia, c, 'filho', [])!;
     andar(socia, 'a_pasta_dos_filhos', filho);
-    empresasDe(socia)[0]!.n.caixa = 400_000;
+    Object.assign(empresasDe(socia)[0]!.n, { caixa: 400_000, receita: 600_000 });
     socia.entidades.mercado!.n.dinheiro! -= dinheiroDoMundo(socia);
     andar(socia, 'a_encomenda_grande');
     andar(adulta, 'a_foto_da_fila');

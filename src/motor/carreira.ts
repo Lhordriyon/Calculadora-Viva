@@ -69,6 +69,8 @@ export function profissaoComCargo(nome: string, cargo: string): string {
 
 /** Lá fora, quem é de lá passa na frente. */
 const VAGA_DE_QUEM_CHEGA = 0.6;
+/** Quem esconde o sorriso (o dente arrancado porque tratar era caro, 78-pobreza.json) passa menos nas seleções. */
+const VAGA_DE_QUEM_ESCONDE_O_SORRISO = 0.85;
 
 /** O resumo de quem tentou e ficou de fora: é por ele que a fila sabe quantas vezes você já tentou. */
 const naoPassou = (e: EstadoVida, def: DefCarreira): string => `tentou ser ${noGenero(def.nome, e.entidades['eu']!.genero)} e não passou`;
@@ -78,7 +80,7 @@ export function chanceDeEntrar(e: EstadoVida, def: DefCarreira): number {
   const talento = e.entidades['eu']!.n[def.talento] ?? 50;
   const fase = momentoDoPais(e);
   // Quem conhece gente entra mais fácil: a influência pessoal (os laços fortes e a fama) abre a porta.
-  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * fatorDoNome(Math.max(0, Math.min(100, (e.entidades['eu']!.t['setor'] === def.setor ? (e.entidades['eu']!.n['nome_no_oficio'] ?? 50) : 50) + (def.requisitos ? nomeDoDiploma(e) : 0)))).vaga * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1) * fatorDaVaga(e, def, vezesNaFila(e, naoPassou(e, def)))));
+  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * fatorDoNome(Math.max(0, Math.min(100, (e.entidades['eu']!.t['setor'] === def.setor ? (e.entidades['eu']!.n['nome_no_oficio'] ?? 50) : 50) + (def.requisitos ? nomeDoDiploma(e) : 0)))).vaga * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1) * (e.entidades['eu']!.q['sorriso_fechado'] ? VAGA_DE_QUEM_ESCONDE_O_SORRISO : 1) * fatorDaVaga(e, def, vezesNaFila(e, naoPassou(e, def)))));
 }
 
 /** Já tentou uma vaga neste ano (as tentativas ficam no livro). */

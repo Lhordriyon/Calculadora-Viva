@@ -1,0 +1,927 @@
+[
+  {
+    "id": "ja_comi",
+    "onde": "qualquer",
+    "idade": [
+      6,
+      12
+    ],
+    "peso": 70,
+    "condicoes": {
+      "classe_origem": {
+        "max": 1
+      },
+      "mae.vivo": true
+    },
+    "texto": "No jantar, {mae} pôs o prato na sua frente e ficou em pé, encostada na pia. “Já comi.” A panela é pequena, e você estava na cozinha desde as cinco.",
+    "resumo": "descobriu que sua mãe não tinha jantado",
+    "escolhas": [
+      {
+        "texto": "Dividir o prato sem dizer nada",
+        "resumo": "dividiu o prato com a mãe",
+        "resultado": {
+          "texto": "Você empurrou metade para o lado dela e olhou para a parede. Ela sentou. Vocês comeram devagar, para durar, e falaram de qualquer coisa que não fosse o prato.",
+          "efeitos": {
+            "felicidade": 3,
+            "mae.vinculo": 5,
+            "marcas": [
+              "soube_a_fome"
+            ],
+            "agendar": [
+              {
+                "evento": "a_sua_vez_de_dizer",
+                "em": [
+                  16,
+                  28
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dizer que está sem fome",
+        "resumo": "mentiu que estava sem fome",
+        "resultado": {
+          "texto": "Os dois mentiram ao mesmo tempo, e o arroz ficou no meio, esfriando. Acabaram rindo. Comeram do mesmo prato, com a mesma colher.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": -1,
+            "mae.vinculo": 4,
+            "marcas": [
+              "soube_a_fome"
+            ],
+            "agendar": [
+              {
+                "evento": "a_sua_vez_de_dizer",
+                "em": [
+                  16,
+                  28
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Comer tudo, com fome e com culpa",
+        "resumo": "comeu tudo e guardou a conta",
+        "resultado": {
+          "texto": "Ela viu você raspar o prato e ficou contente de verdade. Foi isso que você nunca conseguiu explicar para ninguém.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": -2,
+            "marcas": [
+              "soube_a_fome"
+            ],
+            "agendar": [
+              {
+                "evento": "a_sua_vez_de_dizer",
+                "em": [
+                  16,
+                  28
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_sua_vez_de_dizer",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Você serviu a mesa e percebeu que a sua boca já ia dizendo a frase sozinha: “Já comi.” Desta vez havia comida. A panela estava cheia. Você ficou com a colher parada no ar.",
+    "resumo": "quase disse a frase da mãe",
+    "escolhas": [
+      {
+        "texto": "Sentar e comer",
+        "resumo": "sentou à mesa e comeu",
+        "resultado": {
+          "texto": "Você sentou, encheu o prato e repetiu. Não era fome. Era para alguém, em algum lugar da sua cabeça, poder finalmente sentar também.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Levar uma panela a quem precisa",
+        "resumo": "levou uma panela cheia à casa de outra pessoa",
+        "resultado": {
+          "texto": "A porta abriu dois dedos. “Fiz demais”, você disse. Era a única mentira que você tinha aprendido a respeitar.",
+          "efeitos": {
+            "felicidade": 5,
+            "dinheiro": -60,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Ligar para a sua mãe",
+        "resumo": "perguntou à mãe se ela tinha jantado",
+        "condicoes": {
+          "mae.vivo": true
+        },
+        "bloqueio": "sua mãe já morreu",
+        "resultado": {
+          "texto": "“Já comi”, ela disse. Você pediu para ela provar. Ela riu tanto que precisou sentar.",
+          "efeitos": {
+            "felicidade": 6,
+            "mae.vinculo": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_fiado_no_caderno",
+    "onde": "qualquer",
+    "idade": [
+      7,
+      13
+    ],
+    "peso": 55,
+    "condicoes": {
+      "classe_origem": {
+        "max": 1
+      }
+    },
+    "texto": "Mandaram você buscar arroz na venda, com um recado: “Minha mãe disse para pôr no caderno.” Tem fila. O dono fala alto. Você ensaiou o caminho todo para dizer baixo.",
+    "resumo": "foi buscar comida fiado",
+    "escolhas": [
+      {
+        "texto": "Dizer alto, de uma vez",
+        "resumo": "pediu fiado em voz alta",
+        "resultado": {
+          "texto": "A fila olhou. Uma mulher atrás de você disse, mais alto ainda: “O meu também, seu Jair.” Depois outra. O caderno era de quase todo mundo.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1,
+            "marcas": [
+              "soube_a_fome"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Esperar a venda esvaziar",
+        "resumo": "esperou a fila acabar para pedir fiado",
+        "resultado": {
+          "texto": "Quarenta minutos lendo rótulo de lata. O dono esperou a última pessoa sair, pôs um pirulito em cima do arroz e não anotou o pirulito.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 2,
+            "marcas": [
+              "soube_a_fome"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Trocar o arroz por trabalho",
+        "resumo": "carregou caixas em troca do arroz",
+        "resultado": {
+          "texto": "Você carregou dezoito caixas, que ele poderia ter carregado sozinho. Voltou com o arroz pago e com a cabeça erguida, que era o que tinha ido buscar.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 4,
+            "marcas": [
+              "soube_a_fome"
+            ],
+            "agendar": [
+              {
+                "evento": "o_dono_da_venda",
+                "em": [
+                  10,
+                  22
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dono_da_venda",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "A venda vai fechar. Seu Jair está velho e queima os cadernos antigos numa lata, no quintal. São quarenta anos de fiado. Ele chamou você para ajudar, “porque você carrega caixa direito”.",
+    "resumo": "foi ajudar a fechar a venda antiga",
+    "escolhas": [
+      {
+        "texto": "Procurar a página da sua casa",
+        "resumo": "achou a página da sua família no caderno",
+        "resultado": {
+          "texto": "Estava lá, com a letra dele: “18 caixas. Pago.” E embaixo, em outro lápis: “Fiquei devendo o troco.”",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Queimar sem olhar",
+        "resumo": "queimou os cadernos de fiado sem ler",
+        "resultado": {
+          "texto": "Mil e tantas famílias subiram em fumaça, todas quites. Ele tirou o boné. Você nunca viu uma missa mais bonita.",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Perguntar quanto nunca lhe pagaram",
+        "resumo": "perguntou quanto seu Jair perdeu com fiado",
+        "resultado": {
+          "texto": "“Uma casa e meia”, ele calculou. Pensou mais um pouco. “Mas foi todo mundo no velório da minha mulher. Todo mundo.”",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sapato_do_ano_que_vem",
+    "onde": "qualquer",
+    "idade": [
+      7,
+      12
+    ],
+    "peso": 45,
+    "condicoes": {
+      "classe_origem": {
+        "max": 1
+      }
+    },
+    "texto": "O sapato novo é dois números maior, para durar. Com jornal na ponta, serve. Sem jornal, sai voando no chute. A escola inteira viu o sapato entrar no gol e a bola, não.",
+    "resumo": "perdeu o sapato grande num chute",
+    "escolhas": [
+      {
+        "texto": "Comemorar o gol do sapato",
+        "resumo": "comemorou o gol do sapato",
+        "resultado": {
+          "texto": "Você correu o pátio de braços abertos, com um pé só calçado. Passaram a pedir sapato em toda falta. Você virou batedor oficial.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Pôr mais jornal",
+        "resumo": "encheu o sapato de jornal",
+        "resultado": {
+          "texto": "Você lia a ponta do pé antes de calçar. Soube de uma enchente e de um eclipse antes da professora.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Sentar e não jogar mais",
+        "resumo": "parou de jogar por vergonha do sapato",
+        "resultado": {
+          "texto": "No ano seguinte, o sapato serviu perfeitamente. Os colegas já tinham outro batedor.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_pacote_pequeno",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 65,
+    "condicoes": {
+      "patrimonio": {
+        "max": 20000
+      },
+      "renda": {
+        "max": 30000
+      }
+    },
+    "texto": "O pacote grande de sabão sai pela metade do preço por quilo. Só que custa o pacote grande. Você leva o pequeno, de novo, e paga mais caro por ter menos. A vizinha, na sua frente, faz a mesma conta com o mesmo suspiro.",
+    "resumo": "viu que o pacote pequeno sai mais caro",
+    "escolhas": [
+      {
+        "texto": "Propor à rua comprar tudo junto",
+        "resumo": "juntou a rua para comprar no atacado",
+        "resultado": {
+          "texto": "Sete casas, um caderno e uma balança emprestada. No primeiro mês, sobrou dinheiro. No segundo, sobrou briga. No terceiro, puseram você para cuidar da balança.",
+          "efeitos": {
+            "dinheiro": 500,
+            "eu.influencia": 2,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "a_balanca_emprestada",
+                "em": [
+                  4,
+                  9
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Levar o pequeno e pagar o resto depois",
+        "resumo": "comprou o pequeno outra vez",
+        "resultado": {
+          "texto": "Em casa, você fez a conta do ano: pagou por um sabão que nunca levou. Guardou o papel. Um dia, alguém ia ter de ler aquilo.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Pedir ao gerente para abrir o grande",
+        "resumo": "pediu para comprar por quilo",
+        "resultado": {
+          "texto": "“Se eu abrir um, tenho de abrir todos.” Você olhou para a fila. A fila olhou para ele. Ele abriu um.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.popularidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_balanca_emprestada",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "A compra da rua tem hoje trinta e uma casas, um galpão e uma discussão: o atacado novo ofereceu dinheiro para vocês fecharem e virarem clientes. A balança ainda é a emprestada.",
+    "resumo": "decidiu o futuro da compra da rua",
+    "escolhas": [
+      {
+        "texto": "Continuar por conta própria",
+        "resumo": "manteve a compra coletiva da rua",
+        "resultado": {
+          "texto": "Perderam seis casas e ficaram com as outras vinte e cinco, que vieram à reunião com cadeira de casa. O feijão continuou custando o que o feijão custa.",
+          "efeitos": {
+            "eu.influencia": 3,
+            "felicidade": 4,
+            "dinheiro": 300
+          }
+        }
+      },
+      {
+        "texto": "Vender e dividir igual entre as casas",
+        "resumo": "dividiu o dinheiro da compra coletiva",
+        "resultado": {
+          "texto": "Deu pouco para cada casa e deu para todas. Dona Neide trocou o fogão. Um ano depois, o atacado subiu o preço, e a rua lembrou onde estava a balança.",
+          "efeitos": {
+            "dinheiro": 2500,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Devolver a balança com um presente",
+        "resumo": "devolveu a balança da rua",
+        "resultado": {
+          "texto": "O dono nem lembrava dela. “Isso pesava errado”, confessou. “Sempre cem gramas a mais, para o freguês.” Vocês passaram anos sendo generosos sem saber.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caminhada_ate_a_vaga",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      60
+    ],
+    "peso": 60,
+    "condicoes": {
+      "patrimonio": {
+        "max": 40000
+      },
+      "renda": {
+        "max": 0
+      }
+    },
+    "texto": "Há uma vaga do outro lado da cidade, e o dinheiro da passagem é o do pão de amanhã. A pé, são duas horas. O paletó é emprestado, e o céu está escuro.",
+    "resumo": "precisou escolher entre a passagem e o pão",
+    "escolhas": [
+      {
+        "texto": "Ir a pé, com o paletó num saco",
+        "resumo": "foi a pé procurar trabalho",
+        "resultado": {
+          "texto": "Choveu só em você. Chegou molhad{o|a}, com o paletó seco. Quem entrevistava olhou para os seus pés, para o saco, e parou de ler a lista de perguntas. “Quando você pode começar?”",
+          "efeitos": {
+            "saude": -2,
+            "felicidade": 4,
+            "dinheiro": 1500
+          }
+        }
+      },
+      {
+        "texto": "Gastar a passagem",
+        "resumo": "gastou o pão de amanhã na passagem",
+        "resultado": {
+          "texto": "Você chegou na hora. A vaga já tinha dono, primo de alguém. Na volta, o cobrador olhou para a sua cara e virou para o outro lado. O pão apareceu.",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir carona a quem vai para lá",
+        "resumo": "pediu carona para procurar trabalho",
+        "resultado": {
+          "texto": "O caminhoneiro ia só até a metade, mas conhecia alguém que conhecia alguém. Você nunca chegou à vaga. Na metade do caminho, precisavam de gente na segunda.",
+          "efeitos": {
+            "dinheiro": 1200,
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dente_da_frente",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      60
+    ],
+    "peso": 60,
+    "condicoes": {
+      "patrimonio": {
+        "max": 20000
+      },
+      "renda": {
+        "max": 30000
+      },
+      "semMarcas": [
+        "sorriso_fechado"
+      ]
+    },
+    "texto": "A dor começou num dente e subiu até o olho. Tratar custa R$ 900. Arrancar é de graça, sai hoje, e a senha já está na sua mão. Na parede do posto, um cartaz diz: “Sorria.”",
+    "resumo": "precisou decidir o que fazer com um dente",
+    "escolhas": [
+      {
+        "texto": "Arrancar e voltar ao trabalho",
+        "resumo": "arrancou o dente porque era de graça",
+        "resultado": {
+          "texto": "Doeu menos do que você esperava e por muito mais tempo. Nas fotos seguintes, você sorri de boca fechada, e todo mundo acha que é o seu jeito misterioso.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": -3,
+            "marcas": [
+              "sorriso_fechado"
+            ],
+            "agendar": [
+              {
+                "evento": "o_sorriso_de_volta",
+                "em": [
+                  5,
+                  14
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Tratar e apertar o mês",
+        "resumo": "tratou o dente e apertou o mês",
+        "condicoes": {
+          "dinheiro": {
+            "min": 900
+          }
+        },
+        "bloqueio": "falta dinheiro na conta",
+        "resultado": {
+          "texto": "Foram três semanas de ovo. O dente ficou. De vez em quando, você passa a língua nele e se sente don{o|a} de uma fazenda.",
+          "efeitos": {
+            "felicidade": 2,
+            "dinheiro": -900
+          }
+        }
+      },
+      {
+        "texto": "Voltar outro dia para tentar vaga no tratamento",
+        "resumo": "esperou uma vaga para tratar o dente",
+        "resultado": {
+          "texto": "Quatro madrugadas na fila. Na quinta, a dentista viu a senha, viu você dormindo em pé e disse: “Esse eu salvo.” E salvou.",
+          "efeitos": {
+            "saude": -2,
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sorriso_de_volta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "A prótese ficou pronta. A dentista girou o espelho e saiu da sala um instante, com uma desculpa qualquer. Você não via os seus dentes da frente há anos. No espelho, há alguém que parece com você antes.",
+    "resumo": "viu o próprio sorriso depois de anos",
+    "escolhas": [
+      {
+        "texto": "Rir alto, sem mão na frente",
+        "resumo": "voltou a rir sem esconder a boca",
+        "resultado": {
+          "texto": "Você foi embora rindo para semáforo, para cachorro, para vitrine. Duas pessoas riram de volta sem saber por quê. Uma terceira atravessou a rua.",
+          "efeitos": {
+            "felicidade": 8,
+            "aparencia": 3,
+            "removerMarcas": [
+              "sorriso_fechado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Refazer uma foto antiga",
+        "resumo": "refez de sorriso aberto uma foto antiga",
+        "resultado": {
+          "texto": "Mesma parede, mesma pose, outra boca. Você pôs as duas lado a lado. A de antes não estava misteriosa. Estava com vergonha.",
+          "efeitos": {
+            "felicidade": 6,
+            "aparencia": 2,
+            "removerMarcas": [
+              "sorriso_fechado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Perguntar quantos como você ela atende",
+        "resumo": "perguntou à dentista quantas pessoas sorriam fechado",
+        "resultado": {
+          "texto": "“Uns vinte por semana. Metade nunca reclamou de dor. Reclamam que o neto pergunta.” Você passou a levar gente até lá e a esperar no corredor.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.influencia": 2,
+            "aparencia": 2,
+            "removerMarcas": [
+              "sorriso_fechado"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_noite_da_vela",
+    "onde": "qualquer",
+    "tipo": "npc",
+    "ator": [
+      "filho"
+    ],
+    "idade": [
+      20,
+      60
+    ],
+    "peso": 95,
+    "condicoes": {
+      "ator.idade": {
+        "min": 4,
+        "max": 10
+      },
+      "patrimonio": {
+        "max": 20000
+      },
+      "renda": {
+        "max": 30000
+      }
+    },
+    "texto": "Cortaram a luz por falta de pagamento. {ator} achou lindo: sombra na parede, jantar de vela, história no escuro. Agora quer saber por que vocês não fazem isso toda noite.",
+    "resumo": "passou uma noite sem luz com {ator}",
+    "escolhas": [
+      {
+        "texto": "Fazer um elefante com as mãos",
+        "resumo": "fez sombras na parede com {ator}",
+        "resultado": {
+          "texto": "O elefante virou cachorro, o cachorro virou {ator}. Você riu de verdade, e a conta continuou na gaveta, no escuro, onde ninguém a lia.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 7,
+            "agendar": [
+              {
+                "evento": "a_vela_de_proposito",
+                "em": [
+                  9,
+                  16
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Contar a verdade, do tamanho certo",
+        "resumo": "explicou a {ator} por que a luz foi cortada",
+        "resultado": {
+          "texto": "{ator} ouviu, com cara de gerente de banco. No dia seguinte, havia três moedas em cima da conta e um bilhete: “para a luz”.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.vinculo": 5,
+            "ator.confianca": 5,
+            "agendar": [
+              {
+                "evento": "a_vela_de_proposito",
+                "em": [
+                  9,
+                  16
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Puxar o fio do poste",
+        "resumo": "ligou a luz por conta própria",
+        "resultado": {
+          "texto": "A luz voltou e piscou a noite toda, e você também, de olho no poste. {ator} perguntou se agora vocês eram ladrões. Você demorou demais para responder.",
+          "efeitos": {
+            "felicidade": -3,
+            "ator.confianca": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vela_de_proposito",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tipo": "npc",
+    "ator": [
+      "filho"
+    ],
+    "texto": "{ator} apagou todas as luzes da casa de propósito e acendeu uma vela. “É a melhor lembrança que eu tenho.” Para você, foi uma das piores noites da vida. {ator} faz um elefante na parede e espera.",
+    "resumo": "passou outra noite de vela com {ator}",
+    "escolhas": [
+      {
+        "texto": "Fazer o cachorro",
+        "resumo": "completou o elefante de sombra com {ator}",
+        "resultado": {
+          "texto": "As suas mãos lembravam. O cachorro saiu velho e meio torto, e o elefante cumprimentou com a tromba.",
+          "efeitos": {
+            "felicidade": 9,
+            "ator.vinculo": 6
+          }
+        }
+      },
+      {
+        "texto": "Contar como foi aquela noite para você",
+        "resumo": "contou a {ator} o seu lado daquela noite",
+        "resultado": {
+          "texto": "{ator} ouviu até a vela acabar. “Você estava com medo e fez um elefante?” Ficou um tempo em silêncio. “Isso é maior que a lembrança que eu tinha.”",
+          "efeitos": {
+            "felicidade": 6,
+            "ator.vinculo": 8,
+            "ator.confianca": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_despensa_cheia",
+    "onde": "qualquer",
+    "idade": [
+      35,
+      95
+    ],
+    "peso": 70,
+    "condicoes": {
+      "marcas": [
+        "soube_a_fome"
+      ],
+      "semMarcas": [
+        "privacao"
+      ],
+      "patrimonio": {
+        "min": 400000
+      }
+    },
+    "texto": "Alguém abriu a sua despensa e contou: quarenta e uma latas de sardinha, doze sacos de arroz, óleo para um regimento. Você nem gosta de sardinha. Faz anos que não falta nada, e a sua mão continua enchendo a prateleira.",
+    "resumo": "viu a própria despensa pelos olhos de outra pessoa",
+    "escolhas": [
+      {
+        "texto": "Doar metade e aguentar a noite",
+        "resumo": "doou metade da despensa",
+        "resultado": {
+          "texto": "A prateleira ficou com espaço, e você acordou três vezes para olhar. Na quarta noite, dormiu até de manhã. Alguém, em outra casa, também.",
+          "efeitos": {
+            "felicidade": 4,
+            "dinheiro": -300,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Deixar como está",
+        "resumo": "manteve a despensa cheia",
+        "resultado": {
+          "texto": "“É para o caso”, você disse. Perguntaram qual caso. Você sabia o dia, a hora e a cor da panela, mas respondeu só: “O caso.”",
+          "efeitos": {
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Contar da panela pequena",
+        "resumo": "contou por que guardava tanta comida",
+        "resultado": {
+          "texto": "Foi a primeira vez que você contou em voz alta. Ninguém fez piada da sardinha nunca mais. No seu aniversário, veio uma lata, com um laço.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_prato_no_lixo",
+    "onde": "qualquer",
+    "idade": [
+      25,
+      90
+    ],
+    "peso": 55,
+    "condicoes": {
+      "marcas": [
+        "soube_a_fome"
+      ],
+      "patrimonio": {
+        "min": 1500000
+      }
+    },
+    "texto": "Na festa, um garçom raspou no lixo um prato que ninguém tinha tocado. Depois outro. Você parou no meio de uma frase. A conversa era sobre imóveis, e continuou sem você.",
+    "resumo": "viu comida boa ir para o lixo",
+    "escolhas": [
+      {
+        "texto": "Entrar na cozinha e montar marmitas",
+        "resumo": "montou marmitas com a sobra da festa",
+        "resultado": {
+          "texto": "De roupa de festa e avental, você e dois cozinheiros fecharam cento e doze. O dono da festa apareceu para reclamar, provou um bolinho e acabou segurando a porta do carro.",
+          "efeitos": {
+            "felicidade": 7,
+            "eu.popularidade": 2,
+            "dinheiro": -200
+          }
+        }
+      },
+      {
+        "texto": "Comer o que está no prato",
+        "resumo": "comeu até o fim na festa",
+        "resultado": {
+          "texto": "Você limpou o prato com pão, como se faz. Uma moça riu. Outra pessoa, mais velha, do outro lado da mesa, olhou para você e fez igual.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Voltar para a conversa",
+        "resumo": "voltou para a conversa sobre imóveis",
+        "resultado": {
+          "texto": "Você disse uma coisa inteligente sobre juros. Em casa, na frente da geladeira aberta, ficou um bom tempo sem querer nada.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vaga_e_o_endereco",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      45
+    ],
+    "peso": 50,
+    "condicoes": {
+      "classe_origem": {
+        "max": 1
+      },
+      "patrimonio": {
+        "max": 150000
+      }
+    },
+    "texto": "A entrevista ia muito bem, até perguntarem onde você mora. Você disse. A caneta parou. “É longe, né?” São vinte minutos. Os dois sabem que não se trata de distância.",
+    "resumo": "perdeu o ritmo da entrevista por causa do endereço",
+    "escolhas": [
+      {
+        "texto": "Dizer que são vinte minutos e esperar",
+        "resumo": "respondeu à pergunta sobre o endereço com silêncio",
+        "resultado": {
+          "texto": "Você disse “vinte minutos” e não disse mais nada. O silêncio trabalhou por você. Ela riscou alguma coisa, olhou de novo o seu papel e pediu desculpas de verdade.",
+          "efeitos": {
+            "felicidade": 3,
+            "dinheiro": 1500,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Dar o endereço da tia",
+        "resumo": "deu outro endereço para conseguir a vaga",
+        "resultado": {
+          "texto": "Você ficou com a vaga e com duas casas. Na primeira carona oferecida, teve de descer na porta da tia, entrar, tomar café e voltar de ônibus.",
+          "efeitos": {
+            "dinheiro": 2500,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Levantar e agradecer",
+        "resumo": "saiu da entrevista de cabeça erguida",
+        "resultado": {
+          "texto": "Na calçada, a recepcionista correu atrás com o seu guarda-chuva. “Moro na rua de baixo da sua”, ela disse. “Eu falo que é perto do parque.”",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_conta_zerada",
+    "onde": "qualquer",
+    "idade": [
+      19,
+      60
+    ],
+    "peso": 55,
+    "condicoes": {
+      "classe_origem": {
+        "max": 2
+      },
+      "patrimonio": {
+        "min": 0,
+        "max": 25000
+      },
+      "renda": {
+        "min": 1000,
+        "max": 45000
+      },
+      "semMarcas": [
+        "privacao"
+      ]
+    },
+    "texto": "Dia trinta, onze da noite. Você pagou tudo: luz, aluguel, a venda, o dentista. Sobraram R$ 14. Ninguém no mundo sabe, e não há com quem comemorar sem ter de explicar.",
+    "resumo": "fechou o mês com catorze reais de sobra",
+    "escolhas": [
+      {
+        "texto": "Gastar os R$ 14 num doce",
+        "resumo": "gastou a sobra do mês num doce",
+        "resultado": {
+          "texto": "Você comprou o mais caro da vitrine e comeu na calçada, sem dividir, devagar, como gente rica imagina que gente rica come.",
+          "efeitos": {
+            "dinheiro": -14,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Guardar a nota e a moeda num pote",
+        "resumo": "guardou a primeira sobra num pote",
+        "resultado": {
+          "texto": "O pote ficou na prateleira, à vista. Quem visita acha que é enfeite. É o contrário de enfeite.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Pagar uma dívida que ninguém cobra",
+        "resumo": "pagou uma dívida antiga que ninguém cobrava",
+        "resultado": {
+          "texto": "Você bateu na porta da vizinha com o dinheiro de um botijão de três anos antes. Ela não lembrava. Você, sim, todo dia trinta.",
+          "efeitos": {
+            "dinheiro": -14,
+            "felicidade": 5,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  }
+]

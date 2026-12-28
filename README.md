@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1530-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1546-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -23,6 +23,8 @@ Agora dá para nascer em 1822, no ano da Independência.
 - **Vinte histórias novas.** Joana, que criou você e não podia sentar à mesa. O navio sem luz na praia. O papel que o delegado procura e ninguém sabe ler. O primeiro trem, que uma vaca quase vence. Várias voltam anos depois, com quem você ajudou ou deixou de ajudar.
 - **A lei de cada ano vale para o trabalho:** mulher não entrava no Exército em 1842, e o jogo diz isso. Em 1879, a porta da faculdade abre.
 - **Mais palavras no tempo certo:** nada de trem, telegrama ou retrato antes de existirem, e nenhuma cidade antes de ser fundada.
+
+- **A pobreza tem cena e tem volta.** Dezesseis histórias: a mãe que diz "já comi", o fiado pedido em voz baixa, o dente arrancado porque tratar era caro (e que fecha portas até o sorriso voltar), a despensa cheia demais de quem já saiu da pobreza.
 
 **Para testar:** nasça em 1822 numa família de posses, pergunte o nome inteiro de Joana e espere.
 

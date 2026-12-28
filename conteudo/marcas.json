@@ -1,4 +1,6 @@
 {
+  "soube_a_fome": { "epitafio": "Nunca deixou ninguém sair da sua casa sem comer, nem o carteiro." },
+  "sorriso_fechado": { "porAno": { "felicidade": -0.3 }, "epitafio": "Ria com a mão na frente da boca, e quem olhava nos olhos via tudo." },
   "perdeu_crianca": { "porAno": { "felicidade": -0.2 }, "epitafio": "Disse, até o fim, quantos filhos teve, e o número nunca batia com o dos outros." },
   "mora_com_filho": { "porAno": { "felicidade": 0.4, "saude": 0.2 }, "epitafio": "Tinha uma campainha na cabeceira e quase nunca precisou dela." },
   "casa_de_idosos": { "porAno": { "saude": 0.5, "felicidade": -0.3 }, "epitafio": "Levou a própria cadeira para a casa de repouso, e a cadeira fez amigos." },

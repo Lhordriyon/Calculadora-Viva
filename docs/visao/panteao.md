@@ -58,7 +58,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Láquesis | O talento com soma fixa | ✅ |
 | Átropos | O epitáfio, inclusive o silêncio | ✅ |
 | Ergane | As vagas e a fila | ✅ |
-| Pênia | A pobreza que pesa no corpo | ✅ e no berço (`cloto.ts`) |
+| Pênia | A pobreza que pesa no corpo | ✅ e no berço (`cloto.ts`); tem cena e volta (`78-pobreza.json`) |
 | Prometeu | A invenção com pré-requisitos | ✅ |
 | Kratos | O poder que se gasta | ✅ |
 | Ethnos | Os povos que nascem devagar | ✅ `ethnos.ts` |
