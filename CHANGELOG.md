@@ -17,6 +17,7 @@ Uma auditoria externa da versão de 27/12 apontou 13 defeitos (D01 a D13) e 10 d
 - **D10 a D13, os textos:** porcentagens próximas nunca se invertem; "2 milhões", "0 pessoas" e "cem vezes" saem certos.
 - **Decisões:** a rede de países só troca de empresa de graça quando não há sócio nenhum (R01); a recompra compara os dois caminhos pelo que está à venda (R02) e separa dinheiro de oferta (R03); o bônus de dono olha a melhor entre as que podem pagar (R04), com a régua antiga só para a empresa dela (R05); três editais por ano (R06); o gasto miúdo nas frentes, até um centésimo de milésimo do PIB, continua fora do teto de obras do ano: mil deles não chegam a 1% do PIB (R07); disputar tudo mostra o que ficou de fora (R08); o texto do portão das 100 subsidiárias diz "chega a 100" (R10). A R09 é uma medição e segue no túnel.
 - **O inspetor** aprendeu dois erros: a ordem que gasta dinheiro preso e o singular no lugar do plural.
+- **O que o Observatório achou nesta versão:** a recompra contra a oferta do fundo não dizia o preço no botão, o mural dizia "qualquer uma das 1 pessoas" e retomar o que já era seu contava como ordem. Corrigidos.
 - **Tela:** com a letra em 1,45, os eventos com o texto rolando por dentro foram de 28,8% para 21,2%.
 - **Teste:** `auditoria-de-dezembro.test.ts`, um caso por defeito.
 

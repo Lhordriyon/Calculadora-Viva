@@ -68,7 +68,9 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
       const p = ensaio(op.id);
       return p ? proposta(e, p).motivo || null : 'projeto desconhecido';
     }
-    case 'incubar': return op.permitir && mandatoDoConselho(e) !== 'geral' ? 'entregue o grupo inteiro ao conselho' : null;
+    case 'incubar':
+      if ((e.entidades.eu?.t.incubar_h === 'sim') === op.permitir) return 'já é assim';
+      return op.permitir && mandatoDoConselho(e) !== 'geral' ? 'entregue o grupo inteiro ao conselho' : null;
     case 'mandato':
       if (![0, 2000, 6000, 12000].includes(op.teto)) return 'teto inválido';
       return op.teto && !sisicAtivo(e) ? 'antes, entregue as empresas ao conselho' : null;

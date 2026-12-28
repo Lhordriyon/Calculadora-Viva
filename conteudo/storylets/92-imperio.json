@@ -43,7 +43,7 @@
     "rotulo": "Um mural de problemas",
     "idade": [22, 95],
     "condicoes": { "empresa.valor": { "min": 30000000 }, "semMarcas": ["empresa.mural"] },
-    "texto": "Toda área d{empresa:o|a} {empresa} tem um problema que ninguém resolve. A ideia: pôr todos num mural, com prêmio, e deixar qualquer uma das {empresa.funcionarios} pessoas tentar. Os diretores adoram, desde que o problema não seja o deles.",
+    "texto": "Toda área d{empresa:o|a} {empresa} tem um problema que ninguém resolve. A ideia: pôr todos num mural, com prêmio, e deixar qualquer pessoa da casa tentar, do estágio à diretoria. Os diretores adoram, desde que o problema não seja o deles.",
     "resumo": "abriu os problemas da empresa para qualquer um resolver",
     "escolhas": [
       {

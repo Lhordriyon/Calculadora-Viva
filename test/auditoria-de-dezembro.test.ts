@@ -19,6 +19,7 @@ import { anoDoSalario } from '../src/motor/salario.ts';
 import { conferirPropriedade, pagarDividendos } from '../src/motor/societario.ts';
 import { formatarDinheiro, pedidosDiante, porcentagensComparadas } from '../src/motor/texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from '../src/motor/tipos.ts';
+import { apresentarStorylet, opcoesDe } from '../src/motor/storylets.ts';
 import { nascer } from '../src/motor/vida.ts';
 import { precoDeVenda } from '../src/motor/regras.ts';
 import { momentoDoPais } from '../src/motor/pais.ts';
@@ -221,6 +222,20 @@ describe('as decisões', () => {
     }
     expect(editaisDoAno(e, c).map((x) => x.obra.id).sort()).toEqual(primeiros);
     expect(c.frentes.obras.filter((o) => emContrato(e, o.id)).length).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('o que o Observatório achou depois', () => {
+  it('a recompra contra o fundo diz o preço, e retomar o que já é seu não é uma ordem', () => {
+    const { e, xs: [x] } = grupo('educacao');
+    Object.assign(x!.n, { participacao: 0.45 });
+    x!.q['na_bolsa'] = { v: 1, ano: e.ano, idade: e.idade, causa: 0 };
+    const [recomprar] = opcoesDe(e, c.porId.get('a_opa_do_fundo')!, undefined);
+    expect(recomprar!.disponivel).toBe(true);
+    apresentarStorylet(e, c.porId.get('a_opa_do_fundo')!, undefined, 'diretor', []);
+    expect(e.pendente!.opcoes[0]!.texto).toMatch(/\(R\$ /);
+    e.pendente = null;
+    expect(pode(e, { tipo: 'horizonte', acao: 'incubar', permitir: false })).toBe('já é assim');
   });
 });
 

@@ -10,7 +10,7 @@ import { tipoDe } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { comRepeticao, decidir, porqueDaResposta, valorDoPedido, type Decisao } from './decisao.ts';
 import { aplicarEfeitos, type ContextoEfeito } from './efeitos.ts';
-import { reorganizarGrupo } from './empresa.ts';
+import { custoDaRecompra, reorganizarGrupo } from './empresa.ts';
 import { escalaDe, naEscala } from './escala.ts';
 import type { Efeitos, Escolha, Resultado, Storylet, Teste } from './esquema.ts';
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
@@ -223,13 +223,13 @@ function saiDaConta(ef: Efeitos | undefined): number {
  * O preço escrito no botão (I-265): 341 opções cobravam sem dizer quanto. O que sai em qualquer desfecho é preço; o que só
  * some quando dá errado, e é grande diante do que se tem, é risco. Quem tem fortuna não lê o preço que não pesa na decisão.
  */
-function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number, naConta: number): string {
+function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number, naConta: number, recompra: () => number): string {
   if (texto.includes('R$')) return texto;
   // A parte da conta e dos investimentos que vai embora ("doar um décimo da fortuna").
   const parte = (ef: Efeitos | undefined): number => {
     const t = ef?.transferir ?? ef?.emprestar;
     const da = t?.de === 'eu' && t.valor === undefined ? Math.min(naMao * (t.fracao ?? 0), t.max ?? Infinity) : 0;
-    return naMao * Math.max(0, 1 - (ef?.patrimonioFator ?? 1)) + da + (ef?.negocio?.aporte ?? 0) + naMao * (ef?.abrirEmpresa?.fracao ?? 0) + naConta * (ef?.comprarTitulo?.fracao ?? 0);
+    return naMao * Math.max(0, 1 - (ef?.patrimonioFator ?? 1)) + da + (ef?.negocio?.aporte ?? 0) + naMao * (ef?.abrirEmpresa?.fracao ?? 0) + naConta * (ef?.comprarTitulo?.fracao ?? 0) + (ef?.recomprar ? recompra() : 0);
   };
   // Ninguém manda mais do que tem: o Pix sai do tamanho do que há na mão.
   const aMais = (ef: Efeitos | undefined): number => Math.max(0, saiDaConta(ef) - Math.max(0, -(ef?.dinheiro ?? 0)) - naMao);
@@ -250,7 +250,7 @@ function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ct
   const eu = e.entidades['eu']!;
   const patrimonio = Math.max(0, patrimonioTotal(e));
   const naConta = Math.max(0, eu.n['dinheiro'] ?? 0);
-  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: o.motivo?.includes('R$') ? o.texto : precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta) }));
+  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: o.motivo?.includes('R$') ? o.texto : precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta, () => custoDaRecompra(e)) }));
 }
 
 /**
