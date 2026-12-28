@@ -61,7 +61,7 @@ export const SERVICO: Record<Carencia, { falta: string; leva: string; area: 'ali
   energia: { falta: 'luz que não caia', leva: 'energia', area: 'energia' },
   saude: { falta: 'médico por perto', leva: 'postos de saúde', area: 'saude' },
   escola: { falta: 'escola', leva: 'escolas', area: 'mente' },
-  rede: { falta: 'internet', leva: 'internet', area: 'computacao' },
+  rede: { falta: 'comunicação', leva: 'comunicação', area: 'computacao' },
   transporte: { falta: 'transporte', leva: 'transporte', area: 'cidades' },
   comida: { falta: 'comida barata', leva: 'comida', area: 'alimento' },
   credito: { falta: 'crédito justo', leva: 'crédito', area: 'sociedade' },

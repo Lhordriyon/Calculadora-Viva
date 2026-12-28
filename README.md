@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Quem%20continua-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1450-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1471-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,21 @@
 
 ---
 
-## 🆕 Quem continua sem você · 28/12/2026
+## 🆕 A época das chaminés · 28/12/2026
+
+Agora dá para nascer em 1940 e chegar aos dias de hoje com 86 anos.
+
+- **Três começos no passado.** Em "Criar o personagem", escolha Hoje, 1940, 1970 ou 1990. O dinheiro aparece em reais de hoje, para você ter noção.
+- **Cada coisa tem o seu ano.** Ninguém manda mensagem em 1950, nem é atendido no SUS antes de 1988. A televisão chega, a carta demora, o shopping ainda não existe. A regra vale para as histórias, as profissões, as cidades, os nomes e os investimentos.
+- **Vinte e uma histórias da época:** a cartilha dividida, a luz que chega ao último poste, o rádio na janela, o namoro no portão, o apito da fábrica, a greve, a fila do telefone, a etiqueta por cima da etiqueta. Algumas voltam décadas depois.
+- **O mundo muda na sua frente.** A época das chaminés acaba em 1990, a dos botões em 2010, e depois vêm as que você já conhecia.
+- **Quem nasce hoje não muda nada.** A mesma vida continua igual.
+
+**Para testar:** Nova vida, 1940, e veja quem ainda está na rua quando a avenida chegar.
+
+**O que ainda não veio:** épocas antes da indústria.
+
+## Quem continua sem você · 28/12/2026
 
 Você morre, e a família segue. Agora ela pode seguir sozinha.
 
@@ -26,8 +40,6 @@ Você morre, e a família segue. Agora ela pode seguir sozinha.
 - **Vinte robôs trapaceiros.** Cada um tenta quebrar uma lei do jogo de propósito, a cada atualização. Nenhum conseguiu.
 
 **Para testar:** termine uma vida com um filho vivo e toque em "Deixar … viver por conta própria".
-
-**O que ainda não veio:** nascer em outra época do passado.
 
 ## A porta ficou aberta · 28/12/2026
 

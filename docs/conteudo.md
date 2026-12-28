@@ -463,6 +463,13 @@ Uma linha de `frentes.json › areas` pode pedir outras prontas: `"depois": ["en
 
 `"marcas": ["lugar.seca"]` (ou `cheia`, `safra`, `epidemia`) vale enquanto a região de quem joga vive aquilo. `"pais.epoca": { "min": 2 }` pede a época (`mundo.json › eras`, a partir de 0), nas histórias, nas linhas e nos requisitos de um ofício.
 
+## Escrever para uma época
+
+- **`"epoca": [1950, 1989]`** limita os anos em que a cena cabe. Use só no que de fato existiu naquele tempo.
+- A data das outras cenas sai do texto: quem cita "celular" só acontece de 1998 em diante (`mundo.json › inventos`). Coisa nova no texto, com ano certo, entra nessa lista.
+- Se a cena serve em qualquer época e só uma palavra atrapalha, ponha a alternativa: `[pelo celular|por carta]`. Antes de 1998, só a carta sobra.
+- **`mundo.json › antes`** troca expressões do motor até um ano ("no grupo da família" vira "na mesa de domingo").
+
 ## As peças do panteão
 
 - **`conteudo/demiurgo.json`:** motivos, mundos e pedidos em frases inteiras. `demiurgo.ts` junta um de cada, de três motores diferentes. O motivo raro pode trazer `atores`, `idade` e `peso` próprios.

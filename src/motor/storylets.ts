@@ -7,6 +7,7 @@ import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
 import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
 import { atende, motivoBloqueio } from './condicoes.ts';
+import { doTempo, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { tipoDe } from './conteudo.ts';
 import { contexto } from './contexto.ts';
@@ -72,7 +73,8 @@ export const cabeAqui = (s: Storylet, e: EstadoVida): boolean => (moraFora(e) ? 
 
 export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): boolean {
   if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) return false;
-  if (!cabeAqui(s, e)) return false;
+  if (!cabeAqui(s, e) || !jaExiste(e, s)) return false;
+  if (s.epoca && (e.ano < s.epoca[0] || e.ano > s.epoca[1])) return false;
   const vezes = e.vistos[instanciaDe(s, ator)];
   if (vezes && vezes.length > 0) {
     const ultima = vezes[vezes.length - 1]!;
@@ -436,7 +438,8 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
 }
 
 /** O jogador responde à pendência: efeitos da escolha, teste, desfecho e entrada no livro. */
-export function escolher(e: EstadoVida, c: Conteudo, indice: number, pressa = false): void {
+export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa = false): void {
+  const c = doTempo(deHoje, e.ano);
   const p = e.pendente;
   if (!p) throw new Error('Nenhuma escolha pendente.');
   const escrito = c.porId.get(p.storylet);

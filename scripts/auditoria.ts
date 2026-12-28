@@ -239,7 +239,7 @@ let vidas = 0;
 let anos = 0;
 const quemHerda: Record<string, number> = {};
 /** A catraca: as dinastias que já quebraram uma vez voltam em toda auditoria, antes das outras. */
-interface Dinastia { semente: number; estrategia: Estrategia; origem?: EscolhaOrigem | undefined }
+interface Dinastia { semente: number; estrategia: Estrategia; origem?: EscolhaOrigem | undefined; ano?: number }
 const CATRACA = JSON.parse(readFileSync(new URL('./catraca.json', import.meta.url), 'utf8')) as (Dinastia & { achou: string })[];
 const lista: Dinastia[] = [
   ...CATRACA,
@@ -248,11 +248,18 @@ const lista: Dinastia[] = [
     estrategia: ESTRATEGIAS[i % ESTRATEGIAS.length]!,
     origem: ORIGENS[Math.floor(i / ESTRATEGIAS.length) % ORIGENS.length],
   })),
+  // Quem nasce antes de hoje (tempo.ts), das chaminés em diante.
+  ...Array.from({ length: Math.ceil(DINASTIAS / 6) }, (_, i) => ({
+    semente: SEMENTE + 13 + i * 7919,
+    estrategia: ESTRATEGIAS[i % ESTRATEGIAS.length]!,
+    origem: ORIGENS[i % ORIGENS.length],
+    ano: [1940, 1970, 1990][i % 3]!,
+  })),
 ];
-for (const { semente, estrategia, origem } of lista) {
-  let e = nascer(c, { semente, ano: 2026, ...(origem ? { origem } : {}) });
+for (const { semente, estrategia, origem, ano = 2026 } of lista) {
+  let e = nascer(c, { semente, ano, ...(origem ? { origem } : {}) });
   for (let g = 1; g <= GERACOES; g++) {
-    const onde = `semente ${semente}, ${estrategia}${origem ? `, ${JSON.stringify(origem)}` : ''}, geração ${g}`;
+    const onde = `semente ${semente}${ano === 2026 ? '' : `, nascida em ${ano}`}, ${estrategia}${origem ? `, ${JSON.stringify(origem)}` : ''}, geração ${g}`;
     const idadeNoComeco = e.idade;
     try {
       viver(e, estrategia, semente + g, onde);

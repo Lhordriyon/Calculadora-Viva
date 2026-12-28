@@ -1,4 +1,5 @@
 import { nascerDeRetorno, vidasDeRetorno } from '../src/motor/retorno.ts';
+import { desdeQuando, HOJE } from '../src/motor/tempo.ts';
 import type { Retorno } from '../src/motor/tipos.ts';
 import { retomada } from '../src/motor/prazos.ts';
 import { compactarVida } from '../src/jogo/compacto.ts';
@@ -272,9 +273,9 @@ export function viver(c: Conteudo, e: EstadoVida, estrategia: Estrategia, robo: 
   return { toques, anosPorFase, operacoes, pais, grupo, fora, invariantes, exemploDeInvariante, msDaConferencia };
 }
 
-export function jogar(c: Conteudo, estrategia: Estrategia, semente: number, memoria: MemoriaJogador | undefined, origem?: EscolhaOrigem, retorno?: Retorno): Jogada {
+export function jogar(c: Conteudo, estrategia: Estrategia, semente: number, memoria: MemoriaJogador | undefined, origem?: EscolhaOrigem, retorno?: Retorno, ano = ANO): Jogada {
   const t0 = performance.now();
-  const e = retorno ? nascerDeRetorno(c, semente, retorno) : nascer(c, { semente, ano: ANO, ...(origem ? { origem } : {}) });
+  const e = retorno ? nascerDeRetorno(c, semente, retorno) : nascer(c, { semente, ano, ...(origem ? { origem } : {}) });
   const riquezaOrigem = (e.entidades['mae']?.n['dinheiro'] ?? 0) + (e.entidades['pai']?.n['dinheiro'] ?? 0);
   const r = viver(c, e, estrategia, criarRng(misturar(semente, 77)), memoria);
   return { e, toques: r.toques + 1, ms: performance.now() - t0 - r.msDaConferencia, riquezaOrigem, anosPorFase: r.anosPorFase, operacoes: r.operacoes, pais: r.pais, grupo: r.grupo, fora: r.fora, invariantes: r.invariantes, exemploDeInvariante: r.exemploDeInvariante, msDaConferencia: r.msDaConferencia };
@@ -283,6 +284,19 @@ export function jogar(c: Conteudo, estrategia: Estrategia, semente: number, memo
 // ---------------------------------------------------------------- medidas de uma vida
 
 /** Storylets que o mundo apresentou (diretor e personagens). Ações do jogador e narrativas de regra não contam. */
+/** As linhas da vida que citam o que ainda não existia no ano delas (tempo.ts). */
+export function foraDoTempo(e: EstadoVida, c: Conteudo): string[] {
+  const saida: string[] = [];
+  for (const h of e.historico) {
+    if (h.calada || h.ano >= HOJE) continue;
+    for (const t of [h.texto, h.escolha?.texto ?? '', h.escolha?.resumo ?? '', h.resultado ?? '', h.resumo ?? '']) {
+      const d = desdeQuando(c.mundo.inventos, t);
+      if (d.ano > h.ano) saida.push(`${h.ref ?? h.tipo} «${d.oque}» em ${h.ano}: ${t.slice(0, 120)}`);
+    }
+  }
+  return saida;
+}
+
 /** Um número para cada texto (duas contas de 26 bits juntas: colisão desprezível entre milhões de textos). */
 function numeroDoTexto(t: string): number {
   let a = 5381;
@@ -1423,6 +1437,8 @@ export type Tarefa =
   | { tipo: 'jogador'; semente: number; estrategia: Estrategia; idEstrategia: number; jogador: number; vidas: number; usarMemoria: boolean; guardar: boolean; livro: boolean }
   /** Uma vida de origem escolhida (classe, linhagem, fortuna). */
   | { tipo: 'origem'; semente: number; estrategia: Estrategia; origem: EscolhaOrigem }
+  /** Uma vida que nasce antes de hoje (tempo.ts). */
+  | { tipo: 'antes'; semente: number; estrategia: Estrategia; ano: number }
   /** Uma dinastia: a vida e as dos herdeiros, até `geracoes` (a primeira nasce numa linhagem, se pedida). */
   | { tipo: 'dinastia'; semente: number; estrategia: Estrategia; geracoes: number; linhagem?: string };
 
@@ -1461,7 +1477,13 @@ export interface DaDinastia {
   invariantes: number;
   exemploDeInvariante: string;
 }
-export type Resultado = DoJogador | DaOrigem | DaDinastia;
+export interface DeAntes {
+  tipo: 'antes';
+  vida: Vida;
+  /** O que a vida leu antes de existir: "referência «coisa» em ano: texto". */
+  foraDoTempo: string[];
+}
+export type Resultado = DoJogador | DaOrigem | DaDinastia | DeAntes;
 
 /**
  * O custo de cada etapa do ano (fatia 1.3): a CPU, e o que cada uma deixa no livro quando `bytes` mede. E a dissuasão
@@ -1610,6 +1632,10 @@ function rodarDinastia(c: Conteudo, t: Extract<Tarefa, { tipo: 'dinastia' }>): D
 export function executar(c: Conteudo, t: Tarefa): Resultado {
   if (t.tipo === 'jogador') return rodarJogador(c, t);
   if (t.tipo === 'dinastia') return rodarDinastia(c, t);
+  if (t.tipo === 'antes') {
+    const jogada = jogar(c, t.estrategia, t.semente, undefined, undefined, undefined, t.ano);
+    return { tipo: 'antes', vida: medir(c, jogada, t.estrategia), foraDoTempo: foraDoTempo(jogada.e, c) };
+  }
   return { tipo: 'origem', vida: medir(c, jogar(c, t.estrategia, t.semente, undefined, t.origem), t.estrategia) };
 }
 

@@ -114,7 +114,10 @@ const MAX_GERACOES = 5;
 const DINASTIAS_DE_LINHAGEM = Math.max(2, Math.round(JOGADORES / 12));
 const LINHAGENS_DE_COROA = ['realeza', 'regime'];
 
-type ComoEntra = { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
+// As vidas que nascem antes de hoje (a lei do tempo, I-296): contam para storylet morto e têm meta própria, fora das outras métricas.
+const VIDAS_DE_ANTES = Math.max(4, Math.round(JOGADORES / 5));
+const ANOS_DE_ANTES = [1940, 1970, 1990];
+type ComoEntra = { em: 'antes' } | { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
 const fila: { t: Tarefa; como: ComoEntra }[] = [];
 ESTRATEGIAS.forEach((estrategia, s) => {
   for (let j = 0; j < JOGADORES; j++)
@@ -146,6 +149,11 @@ LINHAGENS_DE_COROA.forEach((linhagem, l) => {
   ESTRATEGIAS.forEach((estrategia, s) => {
     for (let d = 0; d < DINASTIAS_DE_LINHAGEM; d++)
       fila.push({ t: { tipo: 'dinastia', semente: misturar(SEMENTE, 888, l, s, d), estrategia, geracoes: MAX_GERACOES, linhagem }, como: { em: 'dinastiaDeLinhagem' } });
+  });
+});
+ANOS_DE_ANTES.forEach((ano, a) => {
+  ESTRATEGIAS.forEach((estrategia, s) => {
+    for (let k = 0; k < VIDAS_DE_ANTES; k++) fila.push({ t: { tipo: 'antes', semente: misturar(SEMENTE, 1940, a, s, k), estrategia, ano }, como: { em: 'antes' } });
   });
 });
 
@@ -225,6 +233,9 @@ fila.forEach(({ t, como }, i) => {
     if (!exemploDeInvarianteNasDinastias) exemploDeInvarianteNasDinastias = r.exemploDeInvariante;
   }
 });
+const antigas = resultados.flatMap((r) => (r.tipo === 'antes' ? [r] : []));
+const foraDoTempo = antigas.flatMap((r) => r.foraDoTempo);
+const problemasDeAntes = antigas.flatMap((r) => [...r.vida.barradas, ...(r.vida.invariantes ? [r.vida.exemploDeInvariante] : []), ...(r.vida.contasErradas ? [r.vida.exemploDeConta] : []), ...(r.vida.dividasErradas ? [r.vida.exemploDeDivida] : [])]);
 const segundos = (performance.now() - inicio) / 1000;
 
 // ---------------------------------------------------------------- análise
@@ -236,7 +247,7 @@ for (const v of vidas) {
   for (const id of new Set([...v.eventos, ...v.acoes, ...v.jogadas])) vidasCom.set(id, (vidasCom.get(id) ?? 0) + 1);
 }
 // Storylet morto é o que nenhuma vida vê: nem as sorteadas, nem as de origem escolhida, nem as dos herdeiros.
-for (const x of [...escolhidas.map((v) => v.vida), ...geracoes, ...geracoesDeLinhagem]) for (const id of [...x.eventos, ...x.acoes, ...x.jogadas]) ocorrencias.set(id, (ocorrencias.get(id) ?? 0) + 1);
+for (const x of [...escolhidas.map((v) => v.vida), ...antigas.map((r) => r.vida), ...geracoes, ...geracoesDeLinhagem]) for (const id of [...x.eventos, ...x.acoes, ...x.jogadas]) ocorrencias.set(id, (ocorrencias.get(id) ?? 0) + 1);
 const mortos = c.storylets.filter((s) => (ocorrencias.get(s.id) ?? 0) === 0).map((s) => s.id);
 const raros = c.storylets
   .filter((s) => {
@@ -1250,6 +1261,12 @@ const metas = [
     filhosApagados.length === 0 ? `0 em ${num(todasAsVidas.length, 0)} vidas` : `${filhosApagados.length} vidas; ex.: ${filhosApagados[0]}`,
   ],
   ['Nenhuma história barrada pelo portão (sem causa, com quem não existe ou já morreu)', barradas.length === 0, barradas.length === 0 ? 'nenhuma' : `${barradas.length}: ${[...new Set(barradas)].slice(0, 5).join('; ')}`],
+  [
+    'Cada coisa tem o seu ano: quem nasce em 1940, 1970 ou 1990 não lê nada que ainda não existia (I-296)',
+    foraDoTempo.length === 0,
+    foraDoTempo.length === 0 ? `0 em ${num(antigas.length, 0)} vidas` : `${foraDoTempo.length}; ex.: ${[...new Set(foraDoTempo)].slice(0, 6).join(' · ')}`,
+  ],
+  ['O passado também é íntegro: contas, dívidas, invariantes e portão nas vidas que nascem antes de hoje', problemasDeAntes.length === 0, problemasDeAntes.length === 0 ? `0 em ${num(antigas.length, 0)} vidas` : `${problemasDeAntes.length}; ex.: ${problemasDeAntes[0]}`],
   ['Nenhum storylet não-repetível repetido na mesma vida', duplicados.length === 0, `${duplicados.length} repetições`],
   ['Nenhuma estratégia fixa domina', dominantes.length === 0, dominantes.length ? `domina: ${dominantes.join(', ')}` : 'nenhuma domina'],
 ] as const;

@@ -17,6 +17,7 @@ import { ehOperacaoDeUnidade, motivoParaNaoOperarUnidade, operarUnidade, type Op
 import { ehOperacaoDeGovernanca, motivoParaNaoOperarGovernanca, operarGovernanca, type OperacaoGovernanca } from './governanca.ts';
 import { ATIVOS, LIQUIDEZ, PADROES, PERFIL_PADRAO, PERFIS, type Ativo, type Fase, type Padrao, type Perfil } from './constantes.ts';
 import { investidoDe } from './campos.ts';
+import { desdeQuandoOpera, doTempo, HOJE } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { acertarCaixaDeQuemJoga, anotarCaixa, caixaDe, distribuir, padraoDe, resgatarDe } from './economia.ts';
 import { ehOperacaoDeBem, motivoParaNaoOperarBem, operarBem, type OperacaoBem } from './bens.ts';
@@ -139,8 +140,10 @@ const EM: Record<Ativo, string> = { renda_fixa: 'na renda fixa', acoes: 'em aç�
 const DE: Record<Ativo, string> = { renda_fixa: 'da renda fixa', acoes: 'das ações', fii: 'dos fundos imobiliários', dolar: 'do dólar', cripto: 'da cripto' };
 
 /** Por que a operação não pode acontecer agora (ou null se pode). */
-export function motivoParaNaoOperar(e: EstadoVida, c: Conteudo, op: Operacao): string | null {
+export function motivoParaNaoOperar(e: EstadoVida, deHoje: Conteudo, op: Operacao): string | null {
   if (!e.vivo) return 'esta vida já terminou';
+  const c = doTempo(deHoje, e.ano);
+  if (e.ano < HOJE && e.ano < desdeQuandoOpera(op, deHoje)) return `ainda não existe em ${e.ano}`;
   if (e.pendente) return 'responda o cartão do ano primeiro';
   if (op.tipo === 'horizonte') return motivoH(e, c, op);
   if (op.tipo === 'frente') return motivoFrente(e, c, op);
@@ -184,7 +187,8 @@ export function motivoParaNaoOperar(e: EstadoVida, c: Conteudo, op: Operacao): s
 }
 
 /** Faz a operação e lança a entrada no livro (causa: ação do jogador). */
-export function operar(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
+export function operar(e: EstadoVida, deHoje: Conteudo, op: Operacao): Entrada {
+  const c = doTempo(deHoje, e.ano);
   const motivo = motivoParaNaoOperar(e, c, op);
   if (motivo) throw new Error(`Operação impossível: ${motivo}.`);
   // Cada operação do ano tem o próprio sorteio: comprar um relógio não muda a resposta da vaga nem a herança.

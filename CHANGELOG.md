@@ -4,6 +4,15 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A época das chaminés · 28/12/2026
+
+- **A lei do tempo (Chronos e Themis, `tempo.ts`):** `mundo.json › inventos` diz o ano de cada coisa, e o ano de uma história sai do próprio texto dela. Antes desse ano ela não acontece. O que tem outro nome no passado fala do jeito da época (`mundo.json › antes`).
+- **Nascer em 1940, 1970 ou 1990** (a abertura). As folhas mostram o mundo do ano da vida, e a ordem que ainda não cabe diz por quê.
+- **21 histórias novas (`75-chamines.json`)**, com `epoca`: os anos em que cabem.
+- **As épocas de antes (`erasDeAntes`):** chaminés até 1989, botões até 2009. O corpo aguentava menos.
+- **Duas metas novas no túnel:** 300 vidas nascidas no passado não leem nada que ainda não existia, e as contas delas fecham. A auditoria também joga dinastias que começam em 1940.
+- **Quem nasce hoje vive a mesma vida de antes**, byte a byte, em 40 sementes.
+
 ## Quem continua sem você · 28/12/2026
 
 - **O Daimon (I-289, `daimon.ts`):** uma rede pequena, treinada em 1.500 vidas (`npm run daimon`) e de pesos fixos, decide por quem herda. Cada pessoa puxa a decisão para o próprio traço. Em 240 vidas novas, vive mais que quem escolhe ao acaso (75,3 contra 72,3 anos), com mais alegria (80,5 contra 73,9) e mais laços. A vida passa no aparelho em menos de meio segundo.

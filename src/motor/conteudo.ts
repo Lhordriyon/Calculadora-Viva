@@ -6,6 +6,7 @@
 import { VERBOS, type TipoStorylet, type Verbo } from './constantes.ts';
 import type { CausaMorte, DefSetor, Frentes, InfoMarca, Linha, Mundo, Storylet, Traco, TracoJogador } from './esquema.ts';
 import { IDADE_MAXIMA } from './regras.ts';
+import { datar } from './tempo.ts';
 
 export interface Problema {
   nivel: 'erro' | 'aviso';
@@ -105,6 +106,8 @@ export function indexarConteudo(dados: DadosConteudo, problemas: Problema[] = []
   dados.linhas.forEach((l, i) => {
     for (let idade = l.idade[0]; idade <= Math.min(l.idade[1], IDADE_MAXIMA); idade++) linhasPorIdade[idade]!.push(i);
   });
+
+  for (const peca of [...storylets, ...dados.linhas, ...dados.mortes, ...dados.mundo.carreiras]) datar(peca, dados.mundo.inventos);
 
   return {
     storylets,

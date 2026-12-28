@@ -226,3 +226,6 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Obra contra seca e cheia tira até metade da chance | agente (28/12, I-296) | a natureza nunca zera (`convivio.md`, Domador do Clima) |
 | O Daimon tem pesos fixos, treinados fora do jogo; ele prevê e a pessoa decide pelo traço dela | agente (28/12, I-289) | aprender no aparelho mudaria a mesma semente; uma rede só, sem o traço, faria todo herdeiro igual |
 | A história marcada segue a pessoa, não o papel; quem saiu da vida leva a dela embora | agente (28/12) | o túnel achou 142 histórias barradas, e o par novo recebia as do antigo |
+| Quem nasce no passado só encontra o que já existia no ano, e a data sai do próprio texto | agente (28/12, I-296) | datar 1.400 histórias à mão erraria; assim a história nova já nasce com a data certa |
+| O dinheiro do passado aparece em reais de hoje | agente (28/12, I-296) | oito moedas em 50 anos dariam números que ninguém compara |
+| O passado começa em 1940 | agente (28/12, I-296) | é a indústria, que o roteiro pedia primeiro, e uma vida inteira cabe até hoje |

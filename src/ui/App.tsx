@@ -2,6 +2,7 @@ import { nascerDeRetorno, vidasDeRetorno } from '../motor/retorno.ts';
 import type { Retorno } from '../motor/tipos.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
+import { doTempo } from '../motor/tempo.ts';
 import { avisarSeNaoGravar, carregar, confirmarAbertura, escreverSave, gravarJa, salvarDepois, type Save } from '../jogo/salvar.ts';
 import { copiarVida } from '../motor/livro.ts';
 import type { Verbo } from '../motor/constantes.ts';
@@ -118,6 +119,8 @@ export function App() {
   // O voltar do celular fecha a folha aberta (e só ela).
   useVoltar(folha !== null, () => setFolha(null));
 
+  /** O mundo do ano da vida: o que as folhas mostram antes de hoje (tempo.ts). */
+  const mundo = vida ? doTempo(conteudo, vida.ano) : conteudo;
   const resumo = useMemo(() => (vida && !vida.vivo ? resumirVida(vida, conteudo) : null), [vida]);
   // As escolhas que ficaram gravadas (o caminho não tomado só troca o que a gravação desta vida tem).
   const gravacao = save.gravacao;
@@ -188,9 +191,9 @@ export function App() {
     }
   }
 
-  function novaVida(origem?: EscolhaOrigem) {
+  function novaVida(origem?: EscolhaOrigem, ano?: number) {
     setEscolhendoVida(false);
-    const nova = nascer(conteudo, { semente: sementeNova(), ano: new Date().getFullYear(), ...(origem ? { origem } : {}) });
+    const nova = nascer(conteudo, { semente: sementeNova(), ano: ano ?? new Date().getFullYear(), ...(origem ? { origem } : {}) });
     vistas.current = 0;
     guardar({ versao: save.versao, vida: nova, memoria: save.memoria, vidas: save.vidas, gravacao: novaGravacao(nova, save.memoria) });
     comecarPartida(nova);
@@ -395,7 +398,7 @@ export function App() {
       {folha === 'familia' && (
         <Familia
           vida={vida}
-          conteudo={conteudo}
+          conteudo={mundo}
           aoOperar={operarDinheiro}
           aoAgir={(verbo, escolha) => {
             setFolha(null);
@@ -404,13 +407,13 @@ export function App() {
           aoFechar={() => setFolha(null)}
         />
       )}
-      {(folha === 'dinheiro' || folha === 'empresas') && <Dinheiro iniciarEmpresas={folha === 'empresas'} aoExpansao={() => setFolha('expansao')} aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'expansao' && <Expansao abrirCidade={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'horizontes' && <Horizontes vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} empresas={() => setFolha('empresas')} />}
-      {folha === 'carreira' && <Carreira vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'pais' && <Pais aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={conteudo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={conteudo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} />}
+      {(folha === 'dinheiro' || folha === 'empresas') && <Dinheiro iniciarEmpresas={folha === 'empresas'} aoExpansao={() => setFolha('expansao')} aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {folha === 'expansao' && <Expansao abrirCidade={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {folha === 'horizontes' && <Horizontes vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} empresas={() => setFolha('empresas')} />}
+      {folha === 'carreira' && <Carreira vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {folha === 'pais' && <Pais aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
+      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} />}
       {tropeco && (
         <Folha id="titulo-tropeco" titulo={tropeco.tipo === 'motor' ? 'O jogo tropeçou' : 'O save não gravou'} aoFechar={() => setTropeco(null)}>
           {tropeco.tipo === 'motor' ? (

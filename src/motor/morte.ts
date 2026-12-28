@@ -1,5 +1,6 @@
 /** O fim da vida de quem joga: causa sorteada (com condições) ou dada por um efeito. */
 import { atende, causasDe } from './condicoes.ts';
+import { jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { semQuemManda } from './empresa.ts';
@@ -21,7 +22,7 @@ interface Sorteio {
  */
 function sortearCausa(e: EstadoVida, c: Conteudo, categoria?: string): Sorteio {
   const pesos = c.mortes.map((m) =>
-    (categoria ? m.categoria === categoria : !m.daViolencia) && (!m.idade || (m.idade[0] <= e.idade && e.idade <= m.idade[1])) && atende(m.condicoes, e) ? (m.peso ?? 1) : 0,
+    (categoria ? m.categoria === categoria : !m.daViolencia) && (!m.idade || (m.idade[0] <= e.idade && e.idade <= m.idade[1])) && jaExiste(e, m) && atende(m.condicoes, e) ? (m.peso ?? 1) : 0,
   );
   const i = sortearIndice(e.rng, pesos);
   if (i < 0 && categoria === 'violencia') return { causa: 'num assalto, numa noite qualquer', categoria, causas: [] };

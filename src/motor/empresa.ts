@@ -615,7 +615,7 @@ function exportacaoBarrada(e: EstadoVida, emp: Entidade): void {
   const pais = para ? e.entidades[para] : undefined;
   const sancao = pais?.q['sancao'];
   if (!pais || !sancao || sancao.ano < e.ano - 1 || e.historico.some((h) => h.ref === 'regra:exportacao_barrada' && h.ano >= sancao.ano && h.instancia === `regra:exportacao_barrada#${emp.id}`)) return;
-  const texto = `A sanção ${pais.genero === 'f' ? 'da' : 'do'} ${pais.nome} fechou o mercado ${aEmpresa(emp, 'da')}: os containers voltaram para o pátio, e a demanda de lá sumiu da planilha.`;
+  const texto = `A sanção ${pais.genero === 'f' ? 'da' : 'do'} ${pais.nome} fechou o mercado ${aEmpresa(emp, 'da')}: os containers voltaram para o pátio, e a demanda de lá sumiu das contas.`;
   lancar(
     e,
     novaEntrada(e, {

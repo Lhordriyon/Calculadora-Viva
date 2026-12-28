@@ -22,6 +22,7 @@ import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
 import { anoDasFrentes } from './frente-operar.ts';
 import { anoDoRastro } from './dike.ts';
 import { anoDaCrenca } from './doxa.ts';
+import { doTempo, jaExiste } from './tempo.ts';
 import { anoDoSaber, corpoNaEra } from './eras.ts';
 import { fatorDaVidaLonga } from './frentes.ts';
 import { anoDosHorizontes } from './horizontes.ts';
@@ -106,7 +107,8 @@ function textosDeNascimento(e: EstadoVida, c: Conteudo): Conteudo['mundo']['nasc
   return proprios.length > 0 ? proprios : possiveis;
 }
 
-export function nascer(c: Conteudo, op: OpcoesNascimento): EstadoVida {
+export function nascer(deHoje: Conteudo, op: OpcoesNascimento): EstadoVida {
+  const c = doTempo(deHoje, op.ano);
   const rng = criarRng(op.semente);
   const escolha = op.origem;
   const genero: Genero = escolha?.genero === 'f' || escolha?.genero === 'm' ? escolha.genero : aleatorio(rng) < 0.5 ? 'f' : 'm';
@@ -396,7 +398,8 @@ export function observarOAno(o: ObservadorDoAno | null): void {
 }
 
 /** Um ano: as etapas de manifesto.ts › ETAPAS_DO_ANO, na ordem, até a vida acabar ou o storylet do ano acontecer. */
-export function avancarAno(e: EstadoVida, c: Conteudo, memoria?: MemoriaJogador): void {
+export function avancarAno(e: EstadoVida, deHoje: Conteudo, memoria?: MemoriaJogador): void {
+  const c = doTempo(deHoje, e.ano + 1);
   if (!e.vivo) throw new Error('Esta vida já terminou.');
   if (e.pendente) throw new Error('Há uma escolha esperando resposta.');
   e.idade++;
@@ -417,7 +420,7 @@ function registrarLinha(e: EstadoVida, c: Conteudo, inflacao?: number): void {
   const pesos = candidatas.map((i) => {
     const l = c.linhas[i]!;
     // Lá fora, só as linhas de lá: as outras são o ano no Brasil.
-    return (l.onde === 'fora') === moraFora(e) && !e.linhasRecentes.includes(i) && atende(l.condicoes, e) ? (l.peso ?? 1) : 0;
+    return (l.onde === 'fora') === moraFora(e) && !e.linhasRecentes.includes(i) && jaExiste(e, l) && atende(l.condicoes, e) ? (l.peso ?? 1) : 0;
   });
   const sorteada = sortearIndice(e.rng, pesos);
   const i = sorteada >= 0 ? candidatas[sorteada]! : -1;

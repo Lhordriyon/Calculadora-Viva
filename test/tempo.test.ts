@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import { carregarConteudo } from '../scripts/disco.ts';
+import { foraDoTempo, jogar } from '../scripts/tunel-vida.ts';
+import { acoesDisponiveis } from '../src/motor/acoes.ts';
+import { motivoParaNaoOperar } from '../src/motor/carteira.ts';
+import { eraDe } from '../src/motor/eras.ts';
+import { conferirEstado } from '../src/motor/invariantes.ts';
+import { desdeQuando, doTempo, HOJE } from '../src/motor/tempo.ts';
+import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
+
+const c = carregarConteudo();
+
+describe('Cada coisa tem o seu ano', () => {
+  it('quem nasce antes de hoje não lê nada que ainda não existia, e o estado continua íntegro', () => {
+    for (const ano of [1940, 1970, 1990]) {
+      for (const [i, estrategia] of (['primeira', 'cautelosa', 'arriscada', 'aleatoria'] as const).entries()) {
+        const { e } = jogar(c, estrategia, 7 * ano + i, undefined, undefined, undefined, ano);
+        expect(foraDoTempo(e, c)).toEqual([]);
+        expect(conferirEstado(e)).toEqual([]);
+      }
+    }
+  });
+  it('de hoje em diante, o mundo é o próprio conteúdo: a lei não mexe em quem nasce agora', () => {
+    expect(doTempo(c, HOJE)).toBe(c);
+    expect(doTempo(doTempo(c, 1950), HOJE)).toBe(c);
+    expect(doTempo(c, 1950)).toBe(doTempo(c, 1950));
+  });
+  it('as listas perdem o que não existe, e o que sobra fala do jeito da época', () => {
+    const antigo = doTempo(c, 1945);
+    const nomes = antigo.mundo.cidades.map((x) => x.nome);
+    expect(nomes).not.toContain('Brasília');
+    expect(nomes).toContain('Salvador');
+    expect(antigo.mundo.carreiras.some((x) => x.id === 'motorista_app' || x.id === 'influenciador')).toBe(false);
+    expect(antigo.setores.get('cultura')!.nome).toBe('cultura e rádio');
+    expect(doTempo(c, 1965).mundo.cidades.some((x) => x.nome === 'Brasília')).toBe(true);
+    expect(desdeQuando(c.mundo.inventos, 'mandou um Pix').ano).toBe(2020);
+  });
+  it('a ordem que não cabe no ano diz por quê, e a ficha tem o que fazer em qualquer época', () => {
+    const e = nascer(c, { semente: 3, ano: 1940 });
+    e.idade = 30;
+    e.ano = 1970;
+    e.entidades['eu']!.n['dinheiro'] = 1e6;
+    expect(motivoParaNaoOperar(e, c, { tipo: 'horizonte' } as never)).toMatch(/não existe em 1970/);
+    expect(acoesDisponiveis(e, c).length).toBeGreaterThanOrEqual(5);
+    expect(eraDe(e, c).id).toBe('chamines');
+  });
+  it('a época muda no ano dela, uma vez, com a notícia', () => {
+    const e = nascer(c, { semente: 11, ano: 1980 });
+    while (e.vivo && e.ano < 2012) {
+      if (e.pendente) escolher(e, c, e.pendente.opcoes.findIndex((o) => o.disponivel));
+      else avancarAno(e, c);
+    }
+    expect(e.historico.filter((h) => h.ref?.startsWith('era:')).map((h) => [h.ref, h.ano])).toEqual([['era:botoes', 1990], ['era:telas', 2010]]);
+  });
+});

@@ -179,7 +179,8 @@ export const ERIS = { memoria: 2, plano: 12, intervalo: 6, chance: 0.6 } as cons
 export const DOXA = { passo: 2, noVoto: 40, escandalo: 12, memoria: 8 } as const;
 /** Dike: a chance por ponto de rastro, o teto, o quanto ele cresce por ano, em quantos anos prescreve e o quanto se apaga depois. */
 export const DIKE = { porPonto: 0.004, teto: 0.35, cresce: 1.5, prescreve: 15, apaga: 8 } as const;
-/** A chance de o corpo falhar em cada época, diante da de 2026 (a do corpo consertado é a que mais muda). */
+/** A chance de o corpo falhar: o quanto cada ano antes de 2026 soma (sem vacina, sem hospital perto) e a de cada época de lá em diante. */
+export const CORPO_DE_ANTES = 0.012;
 export const CORPO_NA_ERA = [1, 0.98, 0.88, 0.86, 0.82, 0.78] as const;
 
 /** A vontade própria das pessoas (ambicoes.ts), por ano: começar um plano, um da família bancar o do outro, e o fim do plano voltar a quem joga. */

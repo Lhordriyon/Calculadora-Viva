@@ -4,6 +4,7 @@ import { useState } from 'preact/hooks';
 import type { TipoFamilia } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { cidadesPorRegiao, TALENTOS_DA_CRIACAO, type EscolhaOrigem, type Gosto, type Talento, type Talentos } from '../motor/origem.ts';
+import { doTempo, HOJE } from '../motor/tempo.ts';
 import type { Genero } from '../motor/tipos.ts';
 import { Marca } from './Marca.tsx';
 import { Consentimento } from './Observacao.tsx';
@@ -13,7 +14,7 @@ interface Props {
   conteudo: Conteudo;
   vidas: number;
   aviso: string | undefined;
-  aoNascer: (origem?: EscolhaOrigem) => void;
+  aoNascer: (origem?: EscolhaOrigem, ano?: number) => void;
   /** As vidas que a anterior deixou em aberto (retorno.ts). */
   retornos: readonly Retorno[];
   aoVoltarNoTempo: (r: Retorno) => void;
@@ -32,6 +33,13 @@ const TALENTOS: { id: Talento; nome: string }[] = [
 ];
 const NIVEIS = ['Pouco', 'Médio', 'Muito'];
 const MEDIOS: Record<Talento, number> = { saude: 1, inteligencia: 1, aparencia: 1, felicidade: 1 };
+
+/** Os anos em que dá para nascer antes de hoje (tempo.ts): cada um começa numa época. */
+const ANOS_DE_ANTES: { id: number; nome: string; nota: string }[] = [
+  { id: 1940, nome: '1940', nota: 'A época das chaminés: rádio na janela, carta que demora e o apito da fábrica. Você chega aos dias de hoje com 86 anos, se chegar.' },
+  { id: 1970, nome: '1970', nota: 'O fim das chaminés: televisão na sala, fila do telefone e preço que muda no meio da compra.' },
+  { id: 1990, nome: '1990', nota: 'A época dos botões: jornal de domingo, computador com ar-condicionado e a internet chegando aos seus oito anos.' },
+];
 
 /** Uma fileira de chips com "Sortear" (undefined) e as opções. */
 function Opcoes<T extends string | number>({ rotulo, valor, opcoes, aoMudar }: { rotulo: string; valor: T | undefined; opcoes: { id: T; nome: string }[]; aoMudar: (v: T | undefined) => void }) {
@@ -108,10 +116,17 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, retornos, aoVoltarN
   const [linhagem, setLinhagem] = useState<string | undefined>(undefined);
   const [irmaos, setIrmaos] = useState<number | undefined>(undefined);
   const [traco, setTraco] = useState<string | undefined>(undefined);
+  const [ano, setAno] = useState<number | undefined>(undefined);
   const [talentos, setTalentos] = useState<Talentos | undefined>(undefined);
   const { classes, familias, linhagens, tracosJogador } = conteudo.mundo;
   const defLinhagem = linhagens.find((l) => l.id === linhagem);
   const f = genero === 'f';
+
+  /** A cidade escolhida pode ainda não existir no ano novo: aí volta para o sorteio. */
+  const mudarAno = (novo: number | undefined): void => {
+    setAno(novo);
+    if (!doTempo(conteudo, novo ?? HOJE).mundo.cidades.some((x) => x.nome === cidade)) setCidade('');
+  };
 
   const escolha = (): EscolhaOrigem => ({
     ...(nome.trim() ? { nome } : {}),
@@ -179,10 +194,24 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, retornos, aoVoltarN
             />
           </fieldset>
           <fieldset>
+            <legend>Quando</legend>
+            <div class="escolhas-origem" role="group" aria-label="Quando nascer">
+              <button type="button" class="chip-origem" aria-pressed={ano === undefined} onClick={() => mudarAno(undefined)}>
+                Hoje
+              </button>
+              {ANOS_DE_ANTES.map((x) => (
+                <button type="button" class="chip-origem" key={x.id} aria-pressed={ano === x.id} onClick={() => mudarAno(x.id)}>
+                  {x.nome}
+                </button>
+              ))}
+            </div>
+            {ano !== undefined && <p class="nota-origem">{ANOS_DE_ANTES.find((x) => x.id === ano)!.nota} O dinheiro aparece em reais de hoje.</p>}
+          </fieldset>
+          <fieldset>
             <legend>Cidade</legend>
             <select class="campo" value={cidade} aria-label="Cidade" onChange={(ev) => setCidade(ev.currentTarget.value)}>
               <option value="">Sortear</option>
-              {cidadesPorRegiao(conteudo).map((g) => (
+              {cidadesPorRegiao(doTempo(conteudo, ano ?? HOJE)).map((g) => (
                 <optgroup label={REGIOES[g.regiao] ?? g.regiao} key={g.regiao}>
                   {g.cidades.map((x) => (
                     <option value={x.nome} key={x.nome}>
@@ -229,7 +258,7 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, retornos, aoVoltarN
           </fieldset>
         </section>
       )}
-      <button class="botao grande" type="button" onClick={() => aoNascer(escolhendo ? escolha() : undefined)}>
+      <button class="botao grande" type="button" onClick={() => aoNascer(escolhendo ? escolha() : undefined, escolhendo ? ano : undefined)}>
         {escolhendo ? 'Nascer assim' : vidas > 0 ? 'Nascer de novo' : 'Nascer'}
       </button>
       {!escolhendo && (

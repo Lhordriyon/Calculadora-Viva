@@ -20,7 +20,7 @@ const RE_ALTERNANCIA = /\[([^[\]]*)\]/g;
 const RE_VARIAVEL = /\{([^{}]*)\}/g;
 
 /** Divide as opções de uma alternância nos "|" que não estão dentro de {chaves}. */
-function opcoesDe(corpo: string): string[] {
+export function opcoesDe(corpo: string): string[] {
   const opcoes: string[] = [];
   let atual = '';
   let chaves = 0;

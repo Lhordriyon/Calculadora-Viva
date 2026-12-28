@@ -1,0 +1,669 @@
+[
+  {
+    "id": "a_cartilha",
+    "idade": [6, 8],
+    "epoca": [1940, 1961],
+    "marco": true,
+    "texto": "Primeiro dia de aula. Uma sala só, três turmas dentro, e uma cartilha para cada dois alunos. A sua veio com o nome de outra criança riscado na capa, e outro nome riscado embaixo desse.",
+    "resumo": "aprendeu a ler numa cartilha de terceira mão",
+    "escolhas": [
+      {
+        "texto": "Ler de noite, em voz alta, para a casa",
+        "resumo": "leu a cartilha em voz alta para a família",
+        "resultado": {
+          "texto": "Ninguém corrigiu. Na terceira semana, você entendeu por quê: na sua casa, você era a única pessoa que sabia o que estava escrito ali.",
+          "efeitos": { "inteligencia": 3, "mae.vinculo": 4, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Dividir com a carteira do lado",
+        "resumo": "dividiu a cartilha com a carteira do lado",
+        "resultado": {
+          "texto": "Vocês combinaram: segunda, quarta e sexta com um; terça e quinta com o outro. No fim do ano, os dois liam. De longe, porque a cartilha ficava no meio.",
+          "efeitos": { "felicidade": 3, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Trocar a aula pelo campinho",
+        "resumo": "trocou a cartilha pelo campinho",
+        "resultado": {
+          "texto": "Você aprendeu a driblar antes de aprender o F. O F veio em agosto, com régua.",
+          "efeitos": { "saude": 3, "felicidade": 2, "inteligencia": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_luz_chegou",
+    "peso": 7,
+    "idade": [5, 15],
+    "epoca": [1944, 1966],
+    "texto": "Os homens da companhia passaram o fio até o último poste da rua. O último poste é o seu. Às seis da tarde, a vizinhança inteira parou na calçada, olhando para uma lâmpada apagada.",
+    "resumo": "viu a luz elétrica chegar à rua",
+    "escolhas": [
+      {
+        "texto": "Pedir para apertar o interruptor",
+        "resumo": "acendeu a primeira lâmpada da rua",
+        "resultado": {
+          "texto": "Deu certo na segunda vez. Todo mundo fez \"ah\". Depois todo mundo olhou para a própria sala e viu, pela primeira vez, como a parede estava suja.",
+          "efeitos": { "felicidade": 5, "eu.popularidade": 2 }
+        }
+      },
+      {
+        "texto": "Perguntar ao eletricista como funciona",
+        "resumo": "perguntou ao eletricista de onde vinha a luz",
+        "resultado": {
+          "texto": "Ele desceu do poste para responder. Desenhou um rio, uma roda e um fio no verso de um recibo. Você guardou o recibo.",
+          "efeitos": { "inteligencia": 3 }
+        }
+      },
+      {
+        "texto": "Ficar com o lampião",
+        "resumo": "guardou o lampião da casa quando a luz chegou",
+        "resultado": {
+          "texto": "Riram de você até a primeira noite de chuva forte. Aí bateram na sua porta, um por um, pedindo fogo emprestado.",
+          "efeitos": { "felicidade": 1, "mae.vinculo": 3, "eu.popularidade": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_janela_do_radio",
+    "peso": 7,
+    "idade": [6, 13],
+    "epoca": [1942, 1957],
+    "texto": "O rádio é da vizinha, mas a novela é da rua. Às oito, ela vira o aparelho para a janela, e as cadeiras aparecem na calçada. Hoje a moça da história vai descobrir quem escreveu a carta. Hoje a vizinha está de cama.",
+    "resumo": "ficou sem o capítulo da novela do rádio",
+    "escolhas": [
+      {
+        "texto": "Entrar e ligar para ela ouvir deitada",
+        "resumo": "ligou o rádio ao lado da cama da vizinha",
+        "resultado": {
+          "texto": "A rua ouviu um pouco pior naquela noite. Ela ouviu melhor do que nunca, segurando a sua mão na hora da carta.",
+          "efeitos": { "felicidade": 3, "eu.popularidade": 1, "saude": -1 }
+        }
+      },
+      {
+        "texto": "Contar o capítulo inventado",
+        "resumo": "inventou o capítulo da novela para a rua inteira",
+        "resultado": {
+          "texto": "Você fez a voz da moça, a do conde e a do cavalo. No dia seguinte, o capítulo de verdade desmentiu tudo, e a calçada achou o seu melhor.",
+          "efeitos": { "inteligencia": 2, "eu.popularidade": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_gotinha_na_praca",
+    "peso": 7,
+    "idade": [3, 10],
+    "epoca": [1961, 1985],
+    "texto": "A fila dá a volta na praça. Na ponta, uma enfermeira pinga duas gotas num torrão de açúcar. Um menino da sua rua, dois anos mais velho, está sentado no banco. Ele não entrou na fila. As muletas dele estão encostadas na árvore.",
+    "resumo": "tomou a vacina na praça",
+    "escolhas": [
+      {
+        "texto": "Ficar na fila até o fim",
+        "resumo": "esperou a vacina na fila da praça",
+        "resultado": {
+          "texto": "Tinha gosto de açúcar e de mais nada. O menino do banco contou em voz alta cada criança que passava. Você foi a de número duzentos e onze.",
+          "efeitos": { "saude": 5 }
+        }
+      },
+      {
+        "texto": "Sentar ao lado dele primeiro",
+        "resumo": "fez companhia ao menino das muletas e quase perdeu a vacina",
+        "resultado": {
+          "texto": "Ele perguntou por que você não estava na fila. Você não soube dizer. Ele se levantou, com trabalho, e entrou nela com você, só para garantir.",
+          "efeitos": { "saude": 3, "felicidade": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_televisao",
+    "peso": 7,
+    "idade": [8, 60],
+    "epoca": [1951, 1970],
+    "texto": "Chegou a primeira televisão da rua. Às sete da noite, há quarenta pessoas numa sala de doze metros, e mais gente na janela. A imagem tem chuva. Ninguém reclama da chuva.",
+    "resumo": "viu a primeira televisão da rua",
+    "escolhas": [
+      {
+        "texto": "Ver da janela, em pé",
+        "resumo": "viu televisão da janela do vizinho",
+        "resultado": {
+          "texto": "Você viu metade da tela por cima de um chapéu. Contou para todo mundo a tela inteira.",
+          "efeitos": { "felicidade": 4, "saude": -1 }
+        }
+      },
+      {
+        "texto": "Vender pipoca na calçada",
+        "resumo": "vendeu pipoca para quem via televisão da rua",
+        "resultado": {
+          "texto": "Você não viu nada do programa. Viu quarenta caras iluminadas de azul, e aprendeu quem compra e quem só cheira.",
+          "efeitos": { "dinheiro": 180, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Ficar em casa com quem ficou",
+        "resumo": "ficou em casa na noite da primeira televisão",
+        "resultado": {
+          "texto": "A rua estava tão vazia que deu para ouvir o relógio. Sua mãe puxou uma cadeira para a porta e contou uma história que você nunca tinha ouvido. Com chuva nenhuma.",
+          "efeitos": { "mae.vinculo": 7 }
+        },
+        "condicoes": { "mae.vivo": true },
+        "bloqueio": "não ficou ninguém em casa"
+      }
+    ]
+  },
+  {
+    "id": "o_apito_da_fabrica",
+    "idade": [16, 24],
+    "epoca": [1950, 1989],
+    "marco": true,
+    "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "max": 0 }, "semMarcas": ["cursando", "formado", "concurseiro", "profissional"] },
+    "texto": "O apito toca às dez para as seis, e a rua inteira anda para o mesmo lado. No portão da fábrica, um homem de prancheta olha as mãos de cada um antes de olhar a cara. Olhou as suas. Tem vaga.",
+    "resumo": "procurou o primeiro emprego no portão da fábrica",
+    "escolhas": [
+      {
+        "texto": "Entrar no turno das seis",
+        "resumo": "foi trabalhar na fábrica",
+        "resultado": {
+          "texto": "O barulho é tanto que ninguém conversa: fazem sinais. Em um mês, você já sabia dizer \"cuidado\", \"almoço\" e \"o chefe vem aí\" só com os dedos.",
+          "efeitos": { "emprego": "operario", "renda": { "definir": 31000 }, "saude": -2, "marcas": ["clt"], "eu.setor": { "definir": "industria" }, "agendar": [{ "evento": "a_chamine_apagada", "em": [28, 38] }] }
+        }
+      },
+      {
+        "texto": "Balcão de armazém",
+        "resumo": "foi trabalhar no balcão de um armazém",
+        "resultado": {
+          "texto": "Caderneta, balança e a conta de cabeça. O dono ensina duas coisas no primeiro dia: o peso do polegar e que ele não admite o peso do polegar.",
+          "efeitos": { "emprego": "vendedor", "renda": { "definir": 25000 }, "felicidade": 1, "marcas": ["clt"], "eu.setor": { "definir": "comercio" } }
+        }
+      },
+      {
+        "texto": "Voltar a estudar de noite",
+        "resumo": "deixou a vaga da fábrica para estudar",
+        "resultado": {
+          "texto": "Você devolveu a ficha em branco. O homem da prancheta ficou olhando. \"Meu filho também fez isso\", disse. Não disse se tinha dado certo.",
+          "efeitos": { "inteligencia": 4, "felicidade": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_classificados",
+    "idade": [18, 24],
+    "epoca": [1990, 2015],
+    "marco": true,
+    "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "max": 0 }, "semMarcas": ["cursando", "formado", "concurseiro", "profissional"] },
+    "texto": "Domingo é dia de classificados. Você abriu o jornal no chão da sala, com uma caneta na mão, e circulou três. Dois pedem experiência. O terceiro pede \"boa aparência e vontade\", nessa ordem.",
+    "resumo": "procurou o primeiro emprego no jornal de domingo",
+    "escolhas": [
+      {
+        "texto": "O que pede vontade",
+        "resumo": "arrumou emprego de vendas pelo jornal",
+        "resultado": {
+          "texto": "Loja de roupa no centro, comissão e um sorriso que dói às sete da noite. A vontade era para isso.",
+          "efeitos": { "emprego": "vendedor", "renda": { "definir": 27000 }, "saude": -1, "marcas": ["clt"], "eu.setor": { "definir": "comercio" } }
+        }
+      },
+      {
+        "texto": "Um dos que pedem experiência",
+        "resumo": "tentou uma vaga que pedia experiência sem ter nenhuma",
+        "teste": { "atributo": "inteligencia", "dificuldade": 62 },
+        "sucesso": {
+          "texto": "\"Que experiência você tem?\" Você contou como organizou a mudança da sua tia em um sábado. A vaga era de logística. Ele riu e assinou a carteira.",
+          "resumo": "conseguiu na conversa uma vaga que pedia experiência",
+          "efeitos": { "emprego": "bancario", "renda": { "definir": 42000 }, "felicidade": 4, "marcas": ["clt"], "eu.setor": { "definir": "financas" } }
+        },
+        "fracasso": {
+          "texto": "\"Volte quando tiver.\" Você perguntou onde se arruma a primeira. Ele também não sabia.",
+          "resumo": "ouviu que faltava experiência",
+          "efeitos": { "felicidade": -3, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_vestibular",
+    "idade": [17, 18],
+    "epoca": [1950, 2009],
+    "marco": true,
+    "texto": "O vestibular é num ginásio, com quatro mil carteiras e um ventilador. Quem está à sua esquerda já fez três vezes. Quem está à sua direita está rezando. Tem vaga para cento e vinte.",
+    "resumo": "prestou o vestibular",
+    "escolhas": [
+      {
+        "texto": "Fazer a prova com tudo que estudou",
+        "resumo": "estudou o ano inteiro para o vestibular",
+        "efeitos": { "inteligencia": 3, "saude": -2 },
+        "teste": { "atributo": "inteligencia", "dificuldade": 58 },
+        "sucesso": {
+          "texto": "A lista saiu no jornal, em letra miúda. Você leu o seu nome, fechou o jornal, abriu de novo e leu o seu nome.",
+          "resumo": "achou o próprio nome na lista do vestibular",
+          "efeitos": { "felicidade": 8, "marcas": ["cursando"] }
+        },
+        "fracasso": {
+          "texto": "Você procurou na sua letra, na de antes e na de depois. Leu a lista até o Z. O jornaleiro não cobrou o jornal.",
+          "resumo": "não achou o próprio nome na lista do vestibular",
+          "efeitos": { "felicidade": -5, "marcas": ["trabalhou_cedo"] }
+        }
+      },
+      {
+        "texto": "Não ir e trabalhar com o tio",
+        "resumo": "trocou o vestibular por um trabalho com o tio",
+        "resultado": {
+          "texto": "No domingo da prova, você descarregava um caminhão de laranja. Passou em frente ao ginásio às cinco e viu a cara de quem saía. Comeu uma laranja.",
+          "efeitos": { "dinheiro": 2200, "felicidade": 1, "marcas": ["trabalhou_cedo"] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_banco_do_portao",
+    "peso": 7,
+    "idade": [16, 32],
+    "epoca": [1955, 1980],
+    "tensao": 4,
+    "ator": ["amor"],
+    "condicoes": { "semMarcas": ["casado"] },
+    "texto": "Namoro é no portão, das sete às nove, com um palmo de distância e o pai de {ator} lendo o mesmo jornal desde as seis. Hoje ele não virou a página nenhuma vez.",
+    "resumo": "namorou no portão de {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Puxar conversa com o pai",
+        "resumo": "conversou com o pai de {ator.quem} no portão",
+        "resultado": {
+          "texto": "Vocês falaram de futebol por quarenta minutos. {ator} ficou no meio, olhando de um para o outro. Às nove, o pai apertou a sua mão. No dia seguinte, o jornal ficou lá dentro.",
+          "efeitos": { "ator.vinculo": 4, "ator.confianca": 6, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Passar um bilhete por baixo do palmo",
+        "resumo": "passou um bilhete a {ator.quem} no portão",
+        "teste": { "chance": 0.6 },
+        "sucesso": {
+          "texto": "Ninguém viu. {ator} respondeu no dia seguinte, em outro bilhete, com uma letra que piorava de tanta pressa.",
+          "resumo": "trocou bilhetes com {ator.quem} debaixo do jornal do pai",
+          "efeitos": { "ator.vinculo": 11, "felicidade": 4 }
+        },
+        "fracasso": {
+          "texto": "O pai baixou o jornal, leu o bilhete e devolveu com um acento corrigido. O portão fechou às sete e quinze por duas semanas.",
+          "resumo": "teve um bilhete corrigido pelo pai de {ator.quem}",
+          "efeitos": { "ator.vinculo": -4, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_primos_da_roca",
+    "peso": 7,
+    "idade": [12, 60],
+    "epoca": [1950, 1980],
+    "texto": "Às quatro da manhã, bateram palmas no portão. Seu primo, a mulher dele, três crianças, um colchão enrolado e uma galinha viva. Vieram num caminhão, onze dias. \"É só até achar um canto\", ele disse.",
+    "resumo": "abriu a porta para os primos que vieram da roça",
+    "escolhas": [
+      {
+        "texto": "Botar água no feijão",
+        "resumo": "abrigou os primos da roça",
+        "resultado": {
+          "texto": "O canto demorou cinco meses. Oito pessoas, um banheiro e uma galinha que ganhou nome no segundo dia. Quando foram embora, a casa ficou grande e errada.",
+          "efeitos": { "dinheiro": -1800, "felicidade": 3, "eu.popularidade": 2, "agendar": [{ "evento": "o_primo_agora_constroi", "em": [8, 16] }] }
+        }
+      },
+      {
+        "texto": "Arranjar serviço para ele na obra",
+        "resumo": "arranjou serviço para o primo que veio da roça",
+        "resultado": {
+          "texto": "Ele nunca tinha visto um prédio de perto. Na sexta, já estava em cima de um. Mandou a primeira carta para casa sem dizer a altura.",
+          "efeitos": { "felicidade": 1, "eu.influencia": 1, "agendar": [{ "evento": "o_primo_agora_constroi", "em": [8, 16] }] }
+        }
+      },
+      {
+        "texto": "Dar o endereço de uma pensão",
+        "resumo": "mandou os primos da roça para uma pensão",
+        "resultado": {
+          "texto": "Ele agradeceu duas vezes. A menina menor deixou a galinha, porque a pensão não aceitava. Ninguém da sua casa conseguiu comer aquela galinha.",
+          "efeitos": { "dinheiro": -120, "felicidade": -2, "saude": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_primo_agora_constroi",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Seu primo apareceu de camisa passada. Já não carrega tijolo: diz onde ele vai. Os três filhos estudam. Ele andou pela sua sala, bateu na parede com o nó do dedo e escutou. \"Isto aqui cai em dez anos. Posso arrumar.\"",
+    "resumo": "recebeu a visita do primo que veio da roça",
+    "escolhas": [
+      {
+        "texto": "Deixar e pagar o preço dele",
+        "resumo": "pagou o primo para consertar a parede",
+        "resultado": {
+          "texto": "Ele deu um desconto, e você fingiu que não viu. Embaixo do reboco novo, ele escreveu a lápis a data em que chegou no caminhão.",
+          "efeitos": { "dinheiro": -900, "saude": 2, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Pedir só o café e a conversa",
+        "resumo": "ficou só com a conversa do primo que venceu na cidade",
+        "resultado": {
+          "texto": "Ficou até tarde. Contou os prédios que fez, um por um, apontando pela janela. De alguns dava para ver a luz acesa. A parede ficou para o ano que vem.",
+          "efeitos": { "felicidade": 4, "saude": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_bracos_cruzados",
+    "peso": 7,
+    "idade": [18, 62],
+    "epoca": [1953, 1988],
+    "tensao": 3,
+    "condicoes": { "eu.setor": "industria", "renda": { "min": 1 }, "semMarcas": ["aposentado", "empreendedor"] },
+    "texto": "O apito tocou, e ninguém ligou as máquinas. O silêncio foi a coisa mais alta que você já ouviu ali dentro. Querem o mesmo que o preço do pão já levou. Da passarela, a gerência anota nomes. Ainda não anotou o seu.",
+    "resumo": "viu a fábrica parar",
+    "escolhas": [
+      {
+        "texto": "Cruzar os braços com eles",
+        "resumo": "cruzou os braços na greve da fábrica",
+        "teste": { "chance": 0.6 },
+        "sucesso": {
+          "texto": "Onze dias. No décimo segundo, veio o aumento, menor que o pedido e maior que o esperado. O apito tocou, e desta vez pareceu que era a turma que tinha chamado.",
+          "resumo": "ganhou o aumento junto com a fábrica inteira",
+          "efeitos": { "rendaFator": 1.12, "felicidade": 5, "eu.popularidade": 3 }
+        },
+        "fracasso": {
+          "texto": "No nono dia, a lista de nomes virou lista de demissão. O seu estava na segunda folha. Na porta, a turma fez um corredor e bateu palmas para cada um que saía.",
+          "resumo": "perdeu o emprego na greve da fábrica",
+          "efeitos": { "renda": { "definir": 0 }, "felicidade": -4, "eu.popularidade": 5 }
+        }
+      },
+      {
+        "texto": "Ligar a sua máquina",
+        "resumo": "ligou a máquina no dia da greve",
+        "resultado": {
+          "texto": "O barulho de uma máquina só é diferente. No fim do mês veio um extra no envelope. No refeitório, sobrou uma cadeira de cada lado da sua.",
+          "efeitos": { "dinheiro": 2500, "felicidade": -5, "eu.popularidade": -3 }
+        }
+      },
+      {
+        "texto": "Subir na passarela e negociar",
+        "resumo": "foi negociar com a gerência em nome da fábrica",
+        "teste": { "atributo": "inteligencia", "dificuldade": 60 },
+        "sucesso": {
+          "texto": "Você levou uma folha com o preço do pão, mês a mês. O gerente leu até o fim. Desceram os dois juntos, e meio aumento é um aumento.",
+          "resumo": "negociou o fim da greve com uma folha de preços",
+          "efeitos": { "rendaFator": 1.06, "eu.influencia": 2, "eu.popularidade": 2 }
+        },
+        "fracasso": {
+          "texto": "Quem ficou embaixo achou que você demorou demais lá em cima. Quem estava em cima achou que você falou demais. Os dois lados passaram a cumprimentar você com a cabeça.",
+          "resumo": "desagradou aos dois lados na greve",
+          "efeitos": { "felicidade": -3, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_chamine_apagada",
+    "apenasAgendado": true,
+    "texto": "Vão vender o terreno da fábrica. Deixaram a turma antiga entrar uma última vez. As máquinas já foram. No chão, dá para ver onde cada uma ficava, porque ali o cimento é mais claro. Você achou o seu pedaço claro e parou em cima dele.",
+    "resumo": "voltou à fábrica antes de ela virar outra coisa",
+    "escolhas": [
+      {
+        "texto": "Levar o apito",
+        "resumo": "levou para casa o apito da fábrica",
+        "resultado": {
+          "texto": "Ninguém ia dar falta. Pesa quatro quilos. Numa véspera de Ano-Novo, você ligou o apito num compressor. A rua inteira saiu à janela, e os mais velhos olharam o relógio.",
+          "efeitos": { "felicidade": 5, "saude": -1 }
+        }
+      },
+      {
+        "texto": "Juntar a turma num abaixo-assinado",
+        "resumo": "juntou a turma antiga para salvar a chaminé",
+        "resultado": {
+          "texto": "Vai ter prédio, loja e estacionamento. Mas a chaminé fica. Puseram luz nela. De noite, dá para ver do seu quarto, e ela nunca mais sujou a roupa de ninguém.",
+          "efeitos": { "eu.popularidade": 3, "eu.influencia": 1, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Ir embora sem olhar para trás",
+        "resumo": "saiu da fábrica pela última vez sem olhar para trás",
+        "resultado": {
+          "texto": "Você assinou a lista e saiu pelo portão de sempre, no horário de sempre. Só na esquina percebeu que tinha feito com os dedos o sinal de \"almoço\".",
+          "efeitos": { "saude": 2, "felicidade": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_que_demora",
+    "peso": 7,
+    "idade": [16, 62],
+    "epoca": [1945, 1994],
+    "ator": ["amigo", "irmao"],
+    "onde": "qualquer",
+    "condicoes": { "semMarcas": ["ator.rompido"] },
+    "texto": "Carta de {ator}. O carimbo tem três semanas. \"Quando você ler isto, eu já vou ter decidido\", começa. São duas páginas sobre uma proposta em outra cidade. A terceira página não veio no envelope.",
+    "resumo": "recebeu uma carta de {ator.quem} sem a última página",
+    "escolhas": [
+      {
+        "texto": "Responder na mesma noite",
+        "resumo": "respondeu na mesma noite a carta de {ator.quem}",
+        "resultado": {
+          "texto": "Quatro páginas, dois selos. Você escreveu \"seja qual for\", riscou e escreveu de novo.",
+          "efeitos": { "ator.vinculo": 5, "ator.confianca": 4, "saude": -1, "agendar": [{ "evento": "a_terceira_pagina", "em": [1, 3] }] }
+        }
+      },
+      {
+        "texto": "Pegar o ônibus e ir perguntar",
+        "resumo": "viajou para perguntar a {ator.quem} o que faltava na carta",
+        "resultado": {
+          "texto": "Nove horas de estrada. {ator} abriu a porta, viu você e riu até sentar no degrau. A terceira página estava em cima da mesa. Tinha uma linha só: \"vem me visitar\".",
+          "efeitos": { "dinheiro": -400, "ator.vinculo": 9, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Guardar para responder com calma",
+        "resumo": "guardou a carta de {ator.quem} para responder depois",
+        "resultado": {
+          "texto": "A carta foi para a gaveta das coisas importantes. É uma gaveta funda.",
+          "efeitos": { "ator.vinculo": -5, "saude": 1, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_terceira_pagina",
+    "apenasAgendado": true,
+    "ator": ["amigo", "irmao"],
+    "onde": "qualquer",
+    "condicoes": { "semMarcas": ["ator.rompido"] },
+    "texto": "Um envelope fino. Dentro, a página que faltava, com a sua resposta grampeada atrás, já mole de tanto dobrar. \"Levei a sua no bolso para a conversa\", escreveu {ator}. \"Não precisei ler. Precisei saber que estava lá.\"",
+    "resumo": "soube que {ator.quem} levou a sua carta no bolso",
+    "efeitos": { "ator.vinculo": 6, "felicidade": 4 }
+  },
+  {
+    "id": "a_fila_do_telefone",
+    "peso": 7,
+    "idade": [24, 60],
+    "epoca": [1972, 1995],
+    "condicoes": { "dinheiro": { "min": 4000 } },
+    "texto": "Você pode ter um telefone. É só pagar o plano agora e esperar a companhia instalar. O moço do balcão disse \"dois anos\" sem piscar. Quem estava atrás de você na fila tossiu.",
+    "resumo": "foi à companhia pedir uma linha de telefone",
+    "escolhas": [
+      {
+        "texto": "Pagar e esperar",
+        "resumo": "pagou por um telefone que chegaria um dia",
+        "resultado": {
+          "texto": "Você comprou a mesinha do telefone. Ficou bonita no corredor, com um vaso em cima, guardando o lugar.",
+          "efeitos": { "dinheiro": -3500, "agendar": [{ "evento": "o_telefone_tocou", "em": [3, 6] }] }
+        }
+      },
+      {
+        "texto": "Ficar com o orelhão da esquina",
+        "resumo": "ficou com o orelhão da esquina",
+        "resultado": {
+          "texto": "O orelhão tem fila, sol e uma senhora que sabe a vida de todo mundo. Quando toca, quem passa atende e grita o nome na rua. Gritam muito o seu.",
+          "efeitos": { "eu.popularidade": 2, "saude": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_telefone_tocou",
+    "apenasAgendado": true,
+    "texto": "Instalaram. O aparelho ficou mudo três dias em cima da mesinha, e a casa inteira andava em volta dele na ponta dos pés. No quarto dia, tocou. Era engano. Vocês conversaram vinte minutos.",
+    "resumo": "ganhou enfim uma linha de telefone",
+    "escolhas": [
+      {
+        "texto": "Emprestar para a rua inteira",
+        "resumo": "emprestou o telefone à rua inteira",
+        "resultado": {
+          "texto": "Um caderninho, um lápis amarrado e uma cadeira no corredor. Você soube de dois nascimentos e de uma morte antes das famílias.",
+          "efeitos": { "eu.popularidade": 4, "dinheiro": -350, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Pôr cadeado no disco",
+        "resumo": "pôs cadeado no disco do telefone",
+        "resultado": {
+          "texto": "A conta veio certa todos os meses. Anos depois, você descobriu que a família inteira sabia discar batendo no gancho.",
+          "efeitos": { "dinheiro": 500, "felicidade": 1, "eu.popularidade": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_etiqueta_por_cima",
+    "peso": 7,
+    "idade": [18, 72],
+    "epoca": [1981, 1994],
+    "tensao": 2,
+    "texto": "No mercado, um rapaz de maquininha corre pelos corredores: clec, clec, clec. Ele etiqueta o arroz por cima da etiqueta de ontem. Você está com o pacote na mão. Ele olha para o pacote. Você olha para ele.",
+    "resumo": "disputou um pacote de arroz com o remarcador de preços",
+    "escolhas": [
+      {
+        "texto": "Encher o carrinho hoje mesmo",
+        "resumo": "gastou o salário no dia em que recebeu, antes de o preço subir",
+        "resultado": {
+          "texto": "Quarenta quilos de arroz e nenhum dinheiro até o fim do mês. Na semana seguinte, o arroz custava o dobro. O quarto dos fundos virou o melhor investimento da família.",
+          "efeitos": { "dinheiro": 600, "saude": -2 }
+        }
+      },
+      {
+        "texto": "Arrancar a etiqueta de cima",
+        "resumo": "pagou o preço de ontem no caixa",
+        "resultado": {
+          "texto": "O rapaz viu. Virou de costas, muito devagar, e foi etiquetar o macarrão. Ele também tinha arroz para comprar.",
+          "efeitos": { "dinheiro": 60, "felicidade": 3, "eu.popularidade": 1 }
+        }
+      },
+      {
+        "texto": "Combinar as compras com a rua",
+        "resumo": "organizou a compra do mês com a rua inteira",
+        "resultado": {
+          "texto": "Doze famílias, uma caminhonete e o atacado às cinco da manhã. Na divisão, sobrou meio pacote de feijão. Votaram em quem ficava com ele. Foi a única eleição sem briga daquele ano.",
+          "efeitos": { "dinheiro": 250, "eu.popularidade": 4, "saude": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_maquina_do_escritorio",
+    "peso": 7,
+    "idade": [26, 62],
+    "epoca": [1984, 1999],
+    "tensao": 2,
+    "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
+    "texto": "Puseram um computador numa sala com ar-condicionado. O ar é para ele. O chefe perguntou quem quer aprender. Todo mundo olhou para a própria mesa. O silêncio já durava quando ele olhou para você.",
+    "resumo": "conheceu o primeiro computador do trabalho",
+    "escolhas": [
+      {
+        "texto": "Levantar a mão",
+        "resumo": "aprendeu a mexer no primeiro computador do trabalho",
+        "resultado": {
+          "texto": "O manual tem seiscentas páginas e nenhum desenho. Em dezembro, só você sabia fazer aquilo parar de apitar. Em janeiro, o seu salário sabia também.",
+          "efeitos": { "inteligencia": 3, "rendaFator": 1.08, "saude": -2 }
+        }
+      },
+      {
+        "texto": "Ensinar a máquina a quem tem medo dela",
+        "resumo": "fez a turma perder o medo do computador",
+        "resultado": {
+          "texto": "Você começou pelo jogo de paciência. Em uma semana, quem tinha medo da máquina tinha medo de o chefe entrar na sala.",
+          "efeitos": { "felicidade": 3, "eu.popularidade": 3, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Continuar com o caderno",
+        "resumo": "ficou com o caderno quando o computador chegou",
+        "resultado": {
+          "texto": "Faltou luz na véspera do fechamento. O escritório inteiro fez fila na sua mesa, para copiar do caderno. Foi o melhor dia dele. Foi também o último.",
+          "efeitos": { "felicidade": 2, "saude": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_menina_ensina",
+    "peso": 7,
+    "idade": [58, 95],
+    "tensao": 4,
+    "epoca": [2009, 2030],
+    "texto": "A menina do apartamento ao lado, nove anos, foi encarregada de ensinar você a usar o celular. Ela é paciente e severa. \"Não precisa apertar com força. Ele não é surdo.\" Você já usou telefone de manivela. Ela quer saber o que é manivela.",
+    "resumo": "aprendeu a usar o celular com a menina do lado",
+    "escolhas": [
+      {
+        "texto": "Trocar aula por aula",
+        "resumo": "trocou aulas de celular por aulas do tempo da manivela",
+        "resultado": {
+          "texto": "Ela aprendeu a escrever uma carta, com data no alto e saudade no fim. Você aprendeu a mandar um coração. Os dois demoraram o mesmo tempo.",
+          "efeitos": { "felicidade": 5, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Aprender só a ver as fotos da família",
+        "resumo": "aprendeu a ver no celular as fotos da família",
+        "resultado": {
+          "texto": "Você viu todas, devagar, com o dedo no ar para não estragar nenhuma. Numa delas, sem querer, ligou para todo mundo ao mesmo tempo. Todo mundo atendeu.",
+          "efeitos": { "felicidade": 4, "saude": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_rua_que_era_de_terra",
+    "peso": 7,
+    "idade": [66, 110],
+    "tensao": 3,
+    "epoca": [2010, 2050],
+    "texto": "Um rapaz com um gravador bateu na porta. Está fazendo um trabalho sobre o bairro, e disseram que você é quem mora aqui há mais tempo. Ele aponta a avenida de seis faixas. \"O que tinha ali?\"",
+    "resumo": "contou como era a rua antes da avenida",
+    "escolhas": [
+      {
+        "texto": "Contar como era",
+        "resumo": "contou a história da rua a um gravador",
+        "resultado": {
+          "texto": "Terra, um poste, um rádio na janela e quarenta pessoas para uma televisão. Ele parou de anotar no meio e só ouviu. A fita acabou antes da rua.",
+          "efeitos": { "felicidade": 4, "eu.popularidade": 2, "saude": -1 }
+        }
+      },
+      {
+        "texto": "Descer e mostrar",
+        "resumo": "andou pela avenida mostrando o que tinha antes",
+        "resultado": {
+          "texto": "Você andou devagar e parou no meio do canteiro. \"Aqui era a porta.\" Ele tirou uma foto de você em frente a nada. É a melhor foto do trabalho.",
+          "efeitos": { "saude": 2, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Perguntar o que ele acha que tinha",
+        "resumo": "pediu a um rapaz que imaginasse a rua de antes",
+        "resultado": {
+          "texto": "Ele imaginou um lago. Você pensou em corrigir. Depois olhou para a avenida e deixou o lago lá.",
+          "efeitos": { "inteligencia": 2, "felicidade": 1 }
+        }
+      }
+    ]
+  }
+]

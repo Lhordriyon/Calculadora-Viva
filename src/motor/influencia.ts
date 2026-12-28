@@ -54,7 +54,7 @@ export function esferas(e: EstadoVida, c: Conteudo): Record<Esfera, number> {
 
 /** As conquistas: três degraus por esfera (40, 70 e 90). O id é a qualidade de quem joga; o epitáfio está em marcas.json. */
 export const CONQUISTAS = [
-  { id: 'conquista_querida', esfera: 'pessoal', nivel: 40, nome: 'Gente querida no bairro', frase: 'Na padaria, no grupo da família e no velório dos outros, todo mundo conhece e gosta.' },
+  { id: 'conquista_querida', esfera: 'pessoal', nivel: 40, nome: 'Gente querida no bairro', frase: 'Na padaria, no almoço de domingo e no velório dos outros, todo mundo conhece e gosta.' },
   { id: 'conquista_referencia', esfera: 'pessoal', nivel: 70, nome: 'Referência na cidade', frase: 'Ninguém decide casamento, negócio ou briga sem antes ouvir o que você acha.' },
   { id: 'conquista_portas', esfera: 'pessoal', nivel: 90, nome: 'Um nome que abre portas', frase: 'Basta dizer que é da sua parte: a porta abre, o café vem e a fila some.' },
   { id: 'conquista_voz', esfera: 'politica', nivel: 40, nome: 'Uma voz que se escuta', frase: 'Quando você fala, vereador anota e jornalista liga de volta.' },

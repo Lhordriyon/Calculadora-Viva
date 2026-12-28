@@ -210,7 +210,7 @@ function aRivalAge(e: EstadoVida): void {
     somar(e, reg, 'empresa', 'concorrente', -3, 'rival');
     texto = cena(
       `${r.nome} fechou uma loja e culpou o mercado. O mercado, no caso, é você.`,
-      `${r.nome} desistiu da entrega no mesmo dia. O aviso no site diz "por enquanto" há três meses.`,
+      `${r.nome} desistiu da entrega no mesmo dia. O aviso na porta diz "por enquanto" há três meses.`,
       `${r.nome} vendeu dois caminhões. Um deles agora trabalha para você, com a marca antiga aparecendo por baixo da tinta.`,
     );
     resumo = `${r.nome} recuou diante da sua empresa`;

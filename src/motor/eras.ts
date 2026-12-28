@@ -9,10 +9,13 @@ import type { Conteudo } from './conteudo.ts';
 import type { DefCarreira, DefEra } from './esquema.ts';
 import { definirNumero, lancar, novaEntrada, somar } from './livro.ts';
 import { causaDaPesquisa } from './pesquisa.ts';
-import { CORPO_NA_ERA, SABER } from './regras.ts';
+import { CORPO_DE_ANTES, CORPO_NA_ERA, SABER } from './regras.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
-export const eraDe = (e: EstadoVida, c: Conteudo): DefEra => c.mundo.eras[Math.min(c.mundo.eras.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)]!;
+/** A época que já passou, para quem ainda vive antes de hoje (tempo.ts). */
+const eraDeAntes = (ano: number, c: Conteudo): Conteudo['mundo']['erasDeAntes'][number] | undefined => c.mundo.erasDeAntes.find((x) => ano <= x.ate);
+
+export const eraDe = (e: EstadoVida, c: Conteudo): Pick<DefEra, 'id' | 'nome' | 'chegada' | 'muda'> => eraDeAntes(e.ano, c) ?? c.mundo.eras[Math.min(c.mundo.eras.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)]!;
 export const proximaEra = (e: EstadoVida, c: Conteudo): DefEra | undefined => c.mundo.eras[(e.entidades['pais']?.n['epoca'] ?? 0) + 1];
 
 /** Quanto o país aprende num ano: a tecnologia dele e o que os laboratórios de quem joga já entregaram. */
@@ -25,6 +28,7 @@ export function saberDoAno(e: EstadoVida): number {
 /** Quantos anos faltam para a próxima época, no ritmo de agora. */
 export function anosAteAProximaEra(e: EstadoVida, c: Conteudo): number | null {
   const proxima = proximaEra(e, c);
+  if (e.ano < SABER.comeco) return null;
   return proxima ? Math.max(1, Math.ceil((proxima.saber - (e.entidades['pais']?.n['saber'] ?? 0)) / saberDoAno(e))) : null;
 }
 
@@ -32,7 +36,7 @@ export function anosAteAProximaEra(e: EstadoVida, c: Conteudo): number | null {
 export const vagasNaEra = (e: EstadoVida, def: DefCarreira): number => def.eras?.[Math.min(def.eras.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)] ?? 1;
 
 /** O quanto o corpo aguenta mais do que em 2026: multiplica a chance de ele falhar no ano. */
-export const corpoNaEra = (e: EstadoVida): number => CORPO_NA_ERA[Math.min(CORPO_NA_ERA.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)]!;
+export const corpoNaEra = (e: EstadoVida): number => (1 + CORPO_DE_ANTES * Math.max(0, SABER.comeco - e.ano)) * CORPO_NA_ERA[Math.min(CORPO_NA_ERA.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)]!;
 
 /** A decisão que apressou a época: a ciência como prioridade no governo de quem joga, ou a verba dos laboratórios dele. */
 function causaDaEra(e: EstadoVida): number[] {
@@ -46,7 +50,13 @@ function causaDaEra(e: EstadoVida): number[] {
 /** O ano do saber: soma, e a época muda quando ele passa da marca. */
 export function anoDoSaber(e: EstadoVida, c: Conteudo, doAno: Mudanca[]): void {
   const pais = e.entidades['pais'];
+  // Antes de hoje, o saber já tem dono: as épocas de `mundo.json › eras` são as que ainda vêm.
   if (!pais) return;
+  if (e.ano < SABER.comeco) {
+    const era = eraDe(e, c);
+    if (e.idade > 0 && eraDeAntes(e.ano - 1, c) && eraDeAntes(e.ano - 1, c)?.id !== era.id) lancar(e, novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `era:${era.id}`, ator: 'pais', texto: era.chegada, resumo: `viu começar ${era.nome}` }), []);
+    return;
+  }
   // O saber anda na entrada invisível das regras do ano; só a época nova tem entrada própria.
   // O save de antes das épocas começa na que o ano pede, sem anunciar as que já passaram.
   const novo = pais.n['saber'] === undefined;

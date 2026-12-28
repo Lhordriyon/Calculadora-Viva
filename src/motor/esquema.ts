@@ -423,6 +423,8 @@ export const Storylet = z
     preferir: z.string().regex(/^[+-]ator\.[a-z_]+$/).optional(),
     /** Faixa de idade [min, max] de quem joga. */
     idade: FaixaIdade.optional(),
+    /** Os anos [de, até] em que a cena cabe: o que só existiu numa época (tempo.ts). */
+    epoca: z.tuple([z.number().int(), z.number().int()]).optional(),
     /** Só acontece quando outro efeito o agenda. */
     apenasAgendado: z.boolean().optional(),
     /** Alguém ajuda e some: a cena do outro lado (`volta`) e o que essa pessoa fez, antes do nome (retorno.ts). */
@@ -832,6 +834,8 @@ export const DefEra = z.strictObject({
   evento: id.optional(),
 });
 export type DefEra = z.infer<typeof DefEra>;
+/** Uma época que já passou (tempo.ts): vale até o ano `ate`; a seguinte chega no outro ano, com a notícia dela. */
+export const DefEraDeAntes = DefEra.omit({ saber: true, evento: true }).extend({ ate: z.number().int() });
 
 /** Uma profissão que se tenta pela folha Carreira: requisitos, salário por cargo, chance de subir, fama. */
 export const DefCarreira = z.strictObject({
@@ -1008,6 +1012,12 @@ export const Mundo = z.strictObject({
   cargos: z.array(DefCargo).min(3),
   /** As épocas, na ordem em que chegam (a primeira é a de 2026). */
   eras: z.array(DefEra).min(2),
+  /** As épocas que já passaram, da mais antiga à mais nova (quem nasce antes de hoje as atravessa). */
+  erasDeAntes: z.array(DefEraDeAntes).min(1),
+  /** Como se dizia antes: até o ano `ate`, a expressão `de` vira `por` nos textos do mundo (tempo.ts). */
+  antes: z.array(z.strictObject({ ate: z.number().int(), de: z.string(), por: z.string() })),
+  /** O ano em que cada coisa passou a existir no Brasil (tempo.ts): expressões que o texto cita; `exato` respeita a maiúscula. */
+  inventos: z.array(z.strictObject({ desde: z.number().int().min(1900).max(2100), exato: z.boolean().optional(), nomes: z.array(z.string()).min(1) })).min(5),
   linhagens: z.array(DefLinhagem).min(1),
   /** Textos da primeira linha da vida (sorteado entre os que a origem permite). */
   nascimento: z.array(z.strictObject({ se: Condicoes.optional(), texto: z.string() })).min(1),

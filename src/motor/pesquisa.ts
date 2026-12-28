@@ -21,6 +21,9 @@ import type { Entrada, EstadoVida, Mudanca } from './tipos.ts';
 export const DESCOBERTAS = ['cura', 'satelite', 'patente'] as const;
 export type Descoberta = (typeof DESCOBERTAS)[number];
 
+/** O ano em que cada descoberta passa a ser possível para o país (tempo.ts). */
+const POSSIVEL: Record<Descoberta, number> = { cura: 0, satelite: 1993, patente: 0 };
+
 /** A história que cada descoberta traz para a vida de quem joga, e as idades em que ela cabe. */
 const NA_VIDA: Record<Descoberta, { evento: string; idade: readonly [number, number] }> = {
   cura: { evento: 'a_vacina_no_posto', idade: [12, 110] },
@@ -90,7 +93,7 @@ export function regraDaPesquisa(e: EstadoVida, c: Conteudo): void {
   const tec = n['tecnologia'] ?? 50;
   const d = PESQUISA.descoberta;
   if (tec > d.acima && anosDesde(e, 'pesquisa:', d.intervalo) >= d.intervalo && aleatorio(e.rng) < d.porPonto * (tec - d.acima)) {
-    const possiveis = DESCOBERTAS.filter((t) => anosDesde(e, `pesquisa:${t}`, d.repete) >= d.repete);
+    const possiveis = DESCOBERTAS.filter((t) => e.ano >= POSSIVEL[t] && anosDesde(e, `pesquisa:${t}`, d.repete) >= d.repete);
     if (possiveis.length > 0) {
       const tipo = sortear(e.rng, possiveis);
       const reg: Mudanca[] = [];

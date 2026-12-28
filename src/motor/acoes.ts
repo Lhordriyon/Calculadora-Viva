@@ -7,6 +7,7 @@
  * fichasDoAno.
  */
 import { causasDe, clausulas } from './condicoes.ts';
+import { doTempo } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { VERBOS, type Verbo } from './constantes.ts';
 import { contexto } from './contexto.ts';
@@ -70,7 +71,8 @@ export function feitasNoAno(e: EstadoVida): Set<string> {
 }
 
 /** Todas as ações possíveis do verbo agora, da que mais combina com o estado para a que menos combina. */
-export function acoesDoVerbo(e: EstadoVida, c: Conteudo, verbo: Verbo): AcaoPossivel[] {
+export function acoesDoVerbo(e: EstadoVida, deHoje: Conteudo, verbo: Verbo): AcaoPossivel[] {
+  const c = doTempo(deHoje, e.ano);
   const feitas = feitasNoAno(e);
   const lista: { s: Storylet; ator: string | undefined; nota: number }[] = [];
   for (const s of c.acoes.get(verbo) ?? []) {
@@ -181,7 +183,8 @@ function acaoEscolhida(e: EstadoVida, c: Conteudo, verbo: Verbo, escolha: { id: 
  * O que dá para fazer com uma pessoa agora (a folha Família): as ações de "Em família" em que ela pode ser o ator.
  * Cada uma gasta uma ficha, como no verbo; a lista do verbo continua com uma ação por storylet.
  */
-export function acoesComPessoa(e: EstadoVida, c: Conteudo, ator: string, memoria?: MemoriaJogador): OpcaoDeAcao[] {
+export function acoesComPessoa(e: EstadoVida, deHoje: Conteudo, ator: string, memoria?: MemoriaJogador): OpcaoDeAcao[] {
+  const c = doTempo(deHoje, e.ano);
   if (!e.vivo || e.pendente || jaAgiu(e)) return [];
   const saida: OpcaoDeAcao[] = [];
   for (const s of c.acoes.get('familia') ?? []) {
@@ -192,7 +195,8 @@ export function acoesComPessoa(e: EstadoVida, c: Conteudo, ator: string, memoria
 }
 
 /** Gasta uma ficha do ano no verbo: na ação escolhida (id do storylet e ator) ou, sem escolha, na do botão. */
-export function agir(e: EstadoVida, c: Conteudo, verbo: Verbo, escolha?: { id: string; ator?: string | undefined }): Entrada {
+export function agir(e: EstadoVida, deHoje: Conteudo, verbo: Verbo, escolha?: { id: string; ator?: string | undefined }): Entrada {
+  const c = doTempo(deHoje, e.ano);
   if (!e.vivo || e.pendente) throw new Error('Agora não dá para agir.');
   if (jaAgiu(e)) throw new Error('As fichas deste ano já foram usadas.');
   const a = escolha ? acaoEscolhida(e, c, verbo, escolha) : acoesDoVerbo(e, c, verbo)[0];
