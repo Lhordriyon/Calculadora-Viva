@@ -27,7 +27,7 @@ import { anoDoExterior } from '../src/motor/diplomacia.ts';
 import { formatarDinheiro } from '../src/motor/texto.ts';
 import { DEFESA, PESQUISA } from '../src/motor/regras.ts';
 import { ANO, executar, QUARTEL_FRACO, type DoJogador, type Geracao, type HistoriaDasDividas, type Resultado, type Tarefa, type Vida } from './tunel-vida.ts';
-import { assinaturasPorBloco, correlacao, desvio, media, mobilidade, ordenar, percentil, saturacao } from './medidas.ts';
+import { assinaturasPorBloco, correlacao, postos, desvio, media, mobilidade, ordenar, percentil, saturacao } from './medidas.ts';
 
 const args = new Map(
   process.argv.slice(2).map((a) => {
@@ -576,10 +576,12 @@ const maiorGrupo = subsidiariasDosGrupos.at(-1) ?? 0;
 const perdasDaMesa = vidasDoGrupo.flatMap((v) => v.grupo.mesa);
 const perdaDaMesa = media(perdasDaMesa);
 const corr = (pares: [number, number][]): number => correlacao(pares.map((x) => x[0]), pares.map((x) => x[1]));
+/** Pela ordem dos valores (I-254): meia dúzia de saltos enormes não puxa a conta. */
+const corrPelaOrdem = (pares: [number, number][]): number => correlacao(postos(pares.map((x) => x[0])), postos(pares.map((x) => x[1])));
 const listadas = vidasDoGrupo.flatMap((v) => v.grupo.listadas);
 const fechadas = vidasDoGrupo.flatMap((v) => v.grupo.fechadas);
-const corrListadas = corr(listadas);
-const corrFechadas = corr(fechadas);
+const corrListadas = corrPelaOrdem(listadas);
+const corrFechadas = corrPelaOrdem(fechadas);
 /** Laboratório do grupo: um grupo de R$ 10 bilhões que compra uma concorrente por ano (o caminho para as centenas de subsidiárias). */
 const laboratorioDoGrupo = (() => {
   const e = nascer(c, { semente: misturar(SEMENTE, 909), ano: ANO });
@@ -608,9 +610,9 @@ const portoes9 = [
   ],
   ['A mesa pesa: com várias empresas dependendo de quem tem talento, cada uma perde ≥ 0,5 ponto de tração', perdaDaMesa >= 0.5, `${num(perdaDaMesa, 2)} ponto em média (${perdasDaMesa.length} empresas-ano)`],
   [
-    'Na bolsa, o valor anda com o mercado: a correlação do crescimento com o humor da bolsa é ≥ 0,2 maior que a das fechadas',
+    'Na bolsa, o valor anda com o mercado: a correlação de postos do crescimento com o humor da bolsa é ≥ 0,2 maior que a das fechadas',
     corrListadas - corrFechadas >= 0.2,
-    `${num(corrListadas, 2)} na bolsa (${listadas.length} empresas-ano) × ${num(corrFechadas, 2)} fechadas (${fechadas.length})`,
+    `${num(corrListadas, 2)} na bolsa (${listadas.length} empresas-ano) × ${num(corrFechadas, 2)} fechadas (${fechadas.length}); a linear, que os saltos enormes puxam: ${num(corr(listadas), 2)} × ${num(corr(fechadas), 2)}`,
   ],
 ] as const;
 /** Incremento 10 (o roteiro: diplomacia): os países de fora, o dólar, sanções, acordos e alinhamento. Todas as vidas jogadas: sorteadas e de origem escolhida. */

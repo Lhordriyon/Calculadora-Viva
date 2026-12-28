@@ -51,7 +51,7 @@ export function assinaturasPorBloco(assinaturas: string[], tamanho = 1000): numb
 }
 
 /** Postos de 0 a 1 (empates recebem o posto médio). */
-function postos(xs: number[]): number[] {
+export function postos(xs: number[]): number[] {
   const idx = xs.map((x, i) => [x, i] as const).sort((a, b) => a[0] - b[0]);
   const r = new Array<number>(xs.length);
   for (let i = 0; i < idx.length; ) {

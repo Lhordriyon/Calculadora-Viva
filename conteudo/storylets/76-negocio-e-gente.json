@@ -872,5 +872,180 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_ideia_na_ata",
+    "idade": [
+      25,
+      85
+    ],
+    "peso": 8,
+    "tensao": 1,
+    "texto": "Reunião do bairro, doze cadeiras e nove pessoas. Falta luz na rua de baixo, onde a escola solta a turma da noite. Você disse isso em voz alta, e a secretária escreveu o seu nome do lado, na ata: “responsável”.",
+    "resumo": "virou responsável pela luz da rua de baixo",
+    "escolhas": [
+      {
+        "texto": "Pedir os vinte postes de uma vez",
+        "resumo": "propôs vinte postes de luz para a rua de baixo",
+        "resultado": {
+          "texto": "Vinte postes, a rua inteira. O tesoureiro fez a conta no verso do convite de um batizado e ficou em silêncio.",
+          "efeitos": {
+            "eu.influencia": 1,
+            "agendar": [
+              {
+                "evento": "a_emenda",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir só os quatro da saída da escola",
+        "resumo": "propôs quatro postes na saída da escola",
+        "resultado": {
+          "texto": "Quatro postes, da escola até o ponto de ônibus. Votaram na hora, com as cadeiras já sendo empilhadas.",
+          "efeitos": {
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "quatro_postes_acesos",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir que risquem o seu nome",
+        "resumo": "pediu para tirarem o seu nome da ata",
+        "resultado": {
+          "texto": "A secretária riscou com régua. O nome continua legível, e a rua continua escura.",
+          "efeitos": {
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_emenda",
+    "apenasAgendado": true,
+    "texto": "Os vinte postes vão a voto hoje. Dona Celeste, da ponta da rua, pediu uma emenda: dez agora e dez quando a primeira conta de luz estiver paga. A ponta dela fica nos dez de depois.",
+    "resumo": "viu a proposta dos postes receber uma emenda",
+    "escolhas": [
+      {
+        "texto": "Aceitar a emenda, com prazo escrito",
+        "resumo": "aceitou a emenda dos dez postes, com prazo na ata",
+        "resultado": {
+          "texto": "Passou com quatorze votos. O prazo ficou na ata, e o nome de quem responde também: o seu.",
+          "efeitos": {
+            "eu.influencia": 1,
+            "agendar": [
+              {
+                "evento": "a_data_na_ata",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Aceitar, mas começar pela ponta dela",
+        "resumo": "aceitou a emenda e pôs a luz primeiro na ponta mais longe",
+        "resultado": {
+          "texto": "Celeste votou contra a própria emenda, por educação, e perdeu. A luz começa pela casa dela.",
+          "efeitos": {
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "a_data_na_ata",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Vinte ou nada",
+        "resumo": "levou os vinte postes a voto sem emenda",
+        "resultado": {
+          "texto": "Nove a oito. Contra. O oitavo voto foi o seu, e o nono, o do tesoureiro, que ainda tinha o convite do batizado no bolso.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_data_na_ata",
+    "apenasAgendado": true,
+    "texto": "O prazo dos outros dez postes venceu na sexta. A primeira metade da rua está acesa. Na outra metade, a turma da noite anda no meio do asfalto. Alguém pôs a cópia da ata debaixo da sua porta, com o seu nome sublinhado.",
+    "resumo": "foi cobrado pelos dez postes que faltavam",
+    "escolhas": [
+      {
+        "texto": "Ir à reunião e dizer por que atrasou",
+        "resumo": "foi explicar ao bairro o atraso dos postes",
+        "resultado": {
+          "texto": "Você contou tudo: a peça errada, o eletricista que sumiu, o mês em que você esqueceu. Deram mais noventa dias. Acendeu no octogésimo oitavo.",
+          "efeitos": {
+            "eu.influencia": 2,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Passar a função a quem cobrou",
+        "resumo": "passou a responsabilidade pelos postes a quem cobrava",
+        "resultado": {
+          "texto": "Foi a filha da Celeste que pôs a ata na porta. Ela aceitou na hora, resolveu em um mês e hoje cobra você pela calçada.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Pagar do próprio bolso e encerrar o assunto",
+        "resumo": "pagou do próprio bolso os postes que faltavam",
+        "resultado": {
+          "texto": "A rua acendeu inteira. Na reunião seguinte, quando faltou dinheiro para a bica, todo mundo olhou para você.",
+          "efeitos": {
+            "dinheiro": -9000,
+            "eu.influencia": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quatro_postes_acesos",
+    "apenasAgendado": true,
+    "texto": "Os quatro postes acenderam numa terça. Às dez da noite, a turma saiu da escola e parou debaixo do primeiro, sem motivo, só para conversar onde dava para se ver. O resto da rua pediu a palavra na reunião seguinte.",
+    "resumo": "viu a turma da noite conversar debaixo dos postes novos",
+    "escolhas": [
+      {
+        "texto": "Propor os outros dezesseis",
+        "resumo": "propôs os outros dezesseis postes",
+        "resultado": {
+          "texto": "Com quatro acesos, ninguém pediu para ver a conta. Passou por aclamação, que é quando batem na mesa.",
+          "efeitos": {
+            "eu.influencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Deixar outra pessoa propor desta vez",
+        "resumo": "deixou outra pessoa propor o resto dos postes",
+        "resultado": {
+          "texto": "Um rapaz da turma da noite levantou a mão. A voz falhou no começo. Você bateu na mesa primeiro.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      }
+    ]
   }
 ]
