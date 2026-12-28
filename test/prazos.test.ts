@@ -61,7 +61,7 @@ describe('a decisão grande tem prazo (I-294, Kairós)', () => {
   });
 
   it('todo pedido de tempo diz o assunto e tem um silêncio escrito', () => {
-    expect(comEspera.length).toBeGreaterThanOrEqual(7);
+    expect(comEspera.length).toBeGreaterThanOrEqual(6);
     for (const { espera } of comEspera) expect(c.porId.get(espera.silencio)!.escolhas, espera.silencio).toBeUndefined();
   });
 });

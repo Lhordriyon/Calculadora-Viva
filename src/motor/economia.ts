@@ -9,6 +9,7 @@
  * dívida é feita de contratos com o banco (contratos.ts): o saque no cheque
  * especial e o pagamento com o que sobra vão para eles também.
  */
+import { custoDaTerra } from './gaia.ts';
 import { moraFora } from './fora.ts';
 import { sisicAtivo } from './mandato-sisic.ts';
 import { empresasDe, parteQueCabe, parteQueCabeNaClasse, valorDosTitulos } from './campos.ts';
@@ -229,14 +230,14 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
   let privacao = false;
   let deficit = 0;
   if (e.idade >= 18) {
-    const custoVida = e.entidades['lugar']?.n['custo_vida'] ?? 1;
+    const custoVida = (e.entidades['lugar']?.n['custo_vida'] ?? 1) * custoDaTerra(e);
     const pobre = renda < LINHA_DA_POBREZA;
     // Quem mora fora não paga o imposto novo daqui nem recebe o auxílio, e o bico de lá paga o preço de lá.
     const fora = moraFora(e);
     const liquida = pobre || fora ? renda : renda * (1 + (pais.imposto ?? 0));
     const auxilio = pobre && !fora ? (pais.auxilio ?? 0) : 0;
     const recebido = Math.max(liquida, pisoRenda(e.idade) * (fora ? custoVida : 1));
-    const consumo = Math.max(n['custo'] ?? 0, pisoCusto(e.idade) * custoVida);
+    const consumo = Math.max((n['custo'] ?? 0) * custoDaTerra(e), pisoCusto(e.idade) * custoVida);
     const sobra = recebido + auxilio - consumo;
     const pagador = pagadorDaRenda(e);
     fluxos.push({ campo: 'dinheiro', d: renda, p: pagador.p, r: pagador.r });

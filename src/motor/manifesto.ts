@@ -14,6 +14,8 @@ import { ATIVOS, CONTAS, FILHOS, PARCEIROS, POLITICAS, SETORES } from './constan
 /** Os mercados de cada setor (negocio.ts › anoDosSetores): a oferta e a obra; e o nome, para quem percorre as entidades. */
 const MERCADOS = SETORES.flatMap((s) => [`setor_${s}.oferta`, `setor_${s}.obra`]);
 const NOMES_DOS_MERCADOS = SETORES.map((s) => `setor_${s}.nome`);
+/** O que a terra faz com o lugar de quem joga (gaia.ts). */
+const TERRA_AQUI = ['lugar.seca', 'lugar.cheia', 'lugar.safra', 'lugar.epidemia'];
 /** As conquistas da influência (influencia.ts): qualidades de quem joga, uma por degrau de cada esfera. */
 /** O lugar no país e os marcos do grupo (lugar.ts): a faixa, a mais alta, e as qualidades que vêm uma vez por vida. */
 const LUGAR = ['eu.estrato', 'eu.estrato_max', 'pais.mais_rico', 'pais.maior_empresa'];
@@ -176,6 +178,8 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.carreira',
   'eu.nivel',
   'eu.nome_no_oficio',
+  // a terra (gaia.ts): a marca da região de quem joga vem e vai
+  ...TERRA_AQUI,
   // a justiça (dike.ts): o rastro cresce enquanto o crime está quente e se apaga depois da prescrição
   'eu.rastro',
   'eu.notas',
@@ -436,6 +440,8 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['pais.violencia'], 'país: chance de morrer de violência, crescimento e aprovação', true),
   ...ler(['pais.saude'], 'país: mortalidade de quem depende do SUS e aprovação', true),
   ...ler(['pais.educacao'], 'país: inteligência de quem estuda na escola pública, desemprego e crescimento', true),
+  ...ler(['lugar.seca', 'lugar.cheia', 'lugar.safra'], 'gaia: o custo de vida e a vaga no campo', true),
+  ...ler(['lugar.epidemia'], 'gaia: o corpo e o custo de vida na epidemia', true),
   ...ler(['eu.rastro'], 'dike: a chance de a intimação chegar', true),
   ...ler(['pais.saber'], 'eras: a marca que muda a época', false),
   ...ler(['pais.saber'], 'ciencia: quanto custa o próximo passo de uma linha de pesquisa', true),
@@ -611,9 +617,9 @@ export const ETAPAS_DO_ANO = [
   },
   {
     id: 'setores',
-    nome: 'os mercados de cada setor: a obra que fica pronta, a procura do ano e o preço que decide a obra do ano que vem',
-    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, 'pais.crescimento'],
-    escreve: [...MERCADOS],
+    nome: 'a terra de cada região (a seca, a cheia, a safra, a epidemia) e os mercados de cada setor: a obra que fica pronta, a procura do ano e o preço que decide a obra do ano que vem',
+    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, 'pais.crescimento', 'pais.saude', 'lugar.regiao', 'lugar.exterior', ...TERRA_AQUI],
+    escreve: [...MERCADOS, ...TERRA_AQUI],
   },
   {
     id: 'pesquisa',
@@ -631,7 +637,7 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'economia',
     nome: 'a economia de quem joga: inflação, juros, salário, imposto, gastos',
-    le: ['lugar.exterior', 'eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
+    le: [...TERRA_AQUI, 'lugar.exterior', 'eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
       // O mercado comporta uma parte do PIB, dividida com o caixa que as holdings com a dupla do valor aplicam (campos.ts › parteQueCabe).
       'pais.pib', 'pais.crise', 'pais.recessao', 'eu.tesouraria_v', 'eu.prioridade_v', 'empresa.caixa', 'empresa.holding',
       'empresa.pais', 'empresa.receita', 'empresa.lucro', 'empresa.divida', 'empresa.receber_v', 'empresa.dupla_do_valor', 'empresa.vivo'],
@@ -756,7 +762,7 @@ export const ETAPAS_DO_ANO = [
     // Quem tem cargo (mandato, coroa, Regime) vive do cargo: nem o setor nem a demissão o alcançam.
     // Quem tem fortuna perde o emprego sem perder o sustento: a história é outra (o patrimônio).
     // O chefe magoado demite mais fácil.
-    le: ['eu.custo', 'eu.nome_no_oficio', 'eu.carreira', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
+    le: [...TERRA_AQUI, 'eu.custo', 'eu.nome_no_oficio', 'eu.carreira', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
       // O salário anda com o que cada pessoa do país produz (a tendência sem a gente a mais: pais.ts › tendenciaDe).
       'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza'],
     escreve: ['eu.custo', 'eu.renda', 'agenda'],
@@ -823,7 +829,7 @@ export const ETAPAS_DO_ANO = [
     id: 'morte',
     nome: 'a morte: a do corpo e a da violência',
     // As causas de morte (mortes.json) leem as qualidades de quem joga e se quem elas citam ainda vive; a empresa sente a falta de quem mandava.
-    le: ['lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.era', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
+    le: [...TERRA_AQUI, 'lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.era', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
     escreve: ['eu.vivo', 'eu.morte', 'empresa.valor', 'empresa.demanda'],
   },
   {

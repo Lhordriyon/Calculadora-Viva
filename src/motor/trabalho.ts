@@ -10,6 +10,7 @@
  * do que ganha recebe a conta quando a reserva não cobre mais uns poucos anos
  * de déficit (storylet agendado cuja causa é a escolha que subiu o padrão).
  */
+import { campoNaTerra } from './gaia.ts';
 import { moraFora } from './fora.ts';
 import type { Conteudo } from './conteudo.ts';
 import { apertoDoSetor } from './negocio.ts';
@@ -79,7 +80,7 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
   const chefe = e.entidades['chefe'];
   const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).demissao : 1;
   // O setor que construiu demais demite mais (negocio.ts › anoDosSetores).
-  const chance = DEMISSAO_JOGADOR * lugar * (1 + (fase.desemprego - 1) * sente) * doChefe * apertoDoSetor(e, eu.t['setor']) * (eu.t['carreira'] ? fatorDoNome(eu.n['nome_no_oficio'] ?? 50).demissao : 1);
+  const chance = DEMISSAO_JOGADOR * lugar * (1 + (fase.desemprego - 1) * sente) * doChefe * apertoDoSetor(e, eu.t['setor']) * campoNaTerra(e) * (eu.t['carreira'] ? fatorDoNome(eu.n['nome_no_oficio'] ?? 50).demissao : 1);
   if (aleatorio(e.rng) < chance) agendarJa(e, c, patrimonioTotal(e) >= FORTUNA_PARA_NAO_PRECISAR ? 'demissao_com_fortuna' : 'demissao', causaDaFase(e));
 }
 

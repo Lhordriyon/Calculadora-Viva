@@ -4,6 +4,7 @@
  * escolha → efeitos. Funções puras sobre o estado
  * (mutam o objeto recebido; a interface clona antes).
  */
+import { anoDaTerra, corpoNaEpidemia } from './gaia.ts';
 import { moraFora } from './fora.ts';
 import { regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
@@ -213,7 +214,7 @@ function envelhecer(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
 export function chanceDeMorrer(e: EstadoVida): { corpo: number; violencia: number } {
   const risco = riscoDeMorte(e.idade, e.entidades['eu']!.n['saude'] ?? 0);
   // O que a pesquisa da vida longa já entregou (com a saúde zerada, nada salva).
-  const corpo = risco >= 1 ? 1 : risco * fatorDaVidaLonga(e) * corpoNaEra(e);
+  const corpo = risco >= 1 ? 1 : risco * fatorDaVidaLonga(e) * corpoNaEra(e) * corpoNaEpidemia(e);
   return { corpo: corpo >= 1 ? 1 : Math.min(1, corpo * fatorDaSaudePublica(e)), violencia: riscoDeViolencia(e) };
 }
 
@@ -255,7 +256,11 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   // O dinheiro do ano (moeda.ts): a inflação que vai para quem emitiu, o caixa do governo, o câmbio, o crédito e a emissão.
   moeda: (x) => anoDaMoeda(x.e, x.reg),
   // Os mercados de cada setor (negocio.ts): a teia de aranha da oferta e do preço.
-  setores: (x) => anoDosSetores(x.e, x.c, x.reg),
+  // A terra de cada região (gaia.ts) vem antes: a seca e a safra mexem na oferta do campo.
+  setores: (x) => {
+    anoDaTerra(x.e, x.reg);
+    anoDosSetores(x.e, x.c, x.reg);
+  },
   // A pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros (pesquisa.ts).
   pesquisa: (x) => {
     regraDaPesquisa(x.e, x.c);

@@ -2,7 +2,9 @@
   {
     "id": "a_porta_que_abriu_sem_voce",
     "apenasAgendado": true,
-    "condicoes": { "amigo.vivo": true },
+    "condicoes": {
+      "amigo.vivo": true
+    },
     "texto": "{amigo} abriu a porta sem você. Passou o prazo, passou o ponto, e apareceu um cunhado com metade do dinheiro. Na inauguração, {amigo:ele|ela} te deu o primeiro pedaço de bolo e não falou no guardanapo.",
     "resumo": "deixou a sociedade com {amigo} passar em silêncio",
     "efeitos": {
@@ -27,21 +29,15 @@
   {
     "id": "o_voto_que_faltou",
     "apenasAgendado": true,
-    "condicoes": { "irmaos": { "min": 1 } },
+    "condicoes": {
+      "irmaos": {
+        "min": 1
+      }
+    },
     "texto": "O fundo estrangeiro desistiu. Compraram a holding do vizinho, pelo mesmo preço, e a foto do aperto de mãos saiu no jornal. Seu irmão recortou a notícia e pôs na sua cadeira, no almoço de domingo.",
     "resumo": "segurou o voto da holding até o fundo desistir",
     "efeitos": {
       "felicidade": -3
-    }
-  },
-  {
-    "id": "a_loja_da_rede_na_esquina",
-    "apenasAgendado": true,
-    "texto": "A rede cansou de esperar e abriu uma loja do outro lado da rua, com ar-condicionado. O envelope continua na gaveta. Você o abriu de novo, para ver os zeros.",
-    "resumo": "deixou vencer a proposta pelo negócio da família",
-    "efeitos": {
-      "felicidade": -3,
-      "empresa.marca": -6
     }
   },
   {

@@ -137,6 +137,26 @@ export const FOME_NO_CORPO = 1.8;
  * e as marcas de mundo.json › eras são anos. `ritmoDeAntes` é do save de antes delas.
  */
 export const SABER = { base: 0.4, porTecnologia: 83, maximoDosLaboratorios: 0.8, porEntrega: 600, comeco: 2026, ritmoDeAntes: 1, barateia: 150, barateiaAte: 2 } as const;
+/**
+ * Gaia: a chance anual de cada coisa por região, quanto o clima esquenta por ano, a chance de acabar em cada ano a mais,
+ * o que faz com a oferta do campo, com o custo de vida e com a vaga de quem é do campo, e o peso da epidemia no corpo.
+ */
+export const GAIA = {
+  chance: {
+    norte: { seca: 0.03, cheia: 0.05, safra: 0.02, epidemia: 0.025 },
+    nordeste: { seca: 0.08, cheia: 0.025, safra: 0.03, epidemia: 0.02 },
+    centro_oeste: { seca: 0.035, cheia: 0.025, safra: 0.06, epidemia: 0.018 },
+    sudeste: { seca: 0.025, cheia: 0.045, safra: 0.035, epidemia: 0.02 },
+    sul: { seca: 0.035, cheia: 0.05, safra: 0.05, epidemia: 0.016 },
+  },
+  calor: 0.006,
+  acaba: { seca: 0.5, cheia: 0.9, safra: 0.9, epidemia: 0.6 },
+  oferta: { seca: -0.03, cheia: -0.02, safra: 0.03, epidemia: -0.005 },
+  custo: { nada: 1, seca: 1.05, cheia: 1.03, safra: 0.97, epidemia: 1.02 },
+  campo: { nada: 1, seca: 2.2, cheia: 1.6, safra: 0.5, epidemia: 1.2 },
+  epidemia: 0.5,
+  memoria: 12,
+} as const;
 /** Dike: a chance por ponto de rastro, o teto, o quanto ele cresce por ano, em quantos anos prescreve e o quanto se apaga depois. */
 export const DIKE = { porPonto: 0.004, teto: 0.35, cresce: 1.5, prescreve: 15, apaga: 8 } as const;
 /** A chance de o corpo falhar em cada época, diante da de 2026 (a do corpo consertado é a que mais muda). */

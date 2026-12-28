@@ -1,0 +1,87 @@
+/**
+ * Gaia (I-294): a terra de cada região. Todo ano, cada uma das cinco regiões pode ter seca, cheia, safra cheia ou
+ * epidemia. O clima esquenta com os anos, e a política de saúde de quem governa decide o quanto a epidemia pega. O
+ * campo do país inteiro sente (a oferta do agro, e com ela o preço); a região de quem joga ganha a marca no lugar, que
+ * mexe no custo da comida, na vaga do campo e no corpo, e abre as histórias dela.
+ */
+import { moraFora } from './fora.ts';
+import { definirNumero, ganhar, lancar, novaEntrada, perder } from './livro.ts';
+import { GAIA } from './regras.ts';
+import { aleatorio, comRamo } from './rng.ts';
+import type { Entrada, EstadoVida, Mudanca } from './tipos.ts';
+
+export type Terra = 'seca' | 'cheia' | 'safra' | 'epidemia';
+export const TERRAS: readonly Terra[] = ['seca', 'cheia', 'safra', 'epidemia'];
+
+const ONDE: Record<string, string> = { norte: 'no Norte', nordeste: 'no Nordeste', centro_oeste: 'no Centro-Oeste', sudeste: 'no Sudeste', sul: 'no Sul' };
+const COMECA: Record<Terra, string> = {
+  seca: 'Não choveu {onde}. O açude virou desenho no chão, e o preço do feijão subiu antes da notícia.',
+  cheia: 'Choveu {onde} o que era para chover em três meses. O rio entrou nas casas sem bater.',
+  safra: 'A terra {onde} deu mais do que cabia nos silos. Tem fila de caminhão, e a comida ficou mais barata.',
+  epidemia: 'Uma epidemia se espalhou {onde}. As pessoas aprenderam a reconhecer umas às outras só pelos olhos.',
+};
+const ACABA: Record<Terra, string> = {
+  seca: 'Choveu. Gente adulta saiu na rua para se molhar.',
+  cheia: 'A água baixou. Na parede, ficou a linha de até onde ela foi.',
+  safra: 'O último caminhão da safra foi embora, e a estrada voltou a ter silêncio.',
+  epidemia: 'A epidemia passou. No primeiro dia sem medo, as pessoas se abraçaram um segundo a mais.',
+};
+
+/** O que a terra está fazendo onde quem joga mora. */
+export const terraAqui = (e: EstadoVida): Terra | undefined => TERRAS.find((t) => e.entidades['lugar']?.q[t]);
+/** O preço da comida e do aluguel com a seca, a cheia ou a safra. */
+export const custoDaTerra = (e: EstadoVida): number => GAIA.custo[terraAqui(e) ?? 'nada'];
+/** O corpo na epidemia: pesa mais em quem já está fraco. */
+export function corpoNaEpidemia(e: EstadoVida): number {
+  return terraAqui(e) === 'epidemia' ? 1 + GAIA.epidemia * (1.5 - (e.entidades['eu']!.n['saude'] ?? 50) / 100) : 1;
+}
+/** A vaga no campo: a seca e a cheia demitem, a safra contrata. */
+export const campoNaTerra = (e: EstadoVida): number => (e.entidades['eu']?.t['setor'] === 'agro' ? GAIA.campo[terraAqui(e) ?? 'nada'] : 1);
+
+/** A chance de cada coisa numa região, com o calor dos anos e a saúde pública. */
+function chances(e: EstadoVida, regiao: string): [Terra, number][] {
+  const calor = 1 + Math.min(1, Math.max(0, e.ano - 2026) * GAIA.calor);
+  const semSaude = Math.max(0.4, 1.6 - (e.entidades['pais']?.n['saude'] ?? 50) / 80);
+  const b = GAIA.chance[regiao as keyof typeof GAIA.chance] ?? GAIA.chance.sudeste;
+  return [['seca', b.seca * calor], ['cheia', b.cheia * calor], ['safra', b.safra / calor], ['epidemia', b.epidemia * semSaude]];
+}
+
+/** A decisão de saúde que pesou na epidemia: a última mudança da política, se cortou a verba. */
+const causaDaEpidemia = (e: EstadoVida): Entrada | undefined =>
+  e.historico.findLast((h) => e.ano - h.ano <= GAIA.memoria && h.mudancas?.some((m) => m.c === 'pais.pol_saude' && (m.d ?? 0) < 0));
+
+export function anoDaTerra(e: EstadoVida, reg: Mudanca[]): void {
+  const lugar = e.entidades['lugar'];
+  const minha = lugar && !moraFora(e) ? lugar.t['regiao'] : undefined;
+  const agora = terraAqui(e);
+  let campo = 0;
+  for (const regiao of Object.keys(ONDE)) {
+    const aqui = regiao === minha;
+    if (aqui && agora) {
+      // Cada ano a mais tem metade da chance: a seca de dois anos existe, a de cinco é rara.
+      const q = lugar!.q[agora]!;
+      if (comRamo(e, `${e.ano}:terra:${regiao}`, () => aleatorio(e.rng)) < GAIA.acaba[agora]) {
+        const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:fim_${agora}`, texto: ACABA[agora], ...(q.causa !== null ? { causas: [q.causa] } : {}) });
+        const r: Mudanca[] = [];
+        perder(e, r, 'lugar', agora);
+        lancar(e, h, r);
+      } else campo += GAIA.oferta[agora];
+      continue;
+    }
+    const veio = comRamo(e, `${e.ano}:terra:${regiao}`, () => {
+      let x = aleatorio(e.rng);
+      for (const [t, p] of chances(e, regiao)) if ((x -= p) < 0) return t;
+      return undefined;
+    });
+    if (!veio) continue;
+    campo += GAIA.oferta[veio];
+    if (!aqui) continue;
+    const pesou = veio === 'epidemia' ? causaDaEpidemia(e) : undefined;
+    const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:${veio}`, texto: COMECA[veio].replace('{onde}', ONDE[regiao]!), ...(pesou ? { causas: [pesou.id] } : {}) });
+    const r: Mudanca[] = [];
+    ganhar(e, r, 'lugar', veio, h.id);
+    lancar(e, h, r);
+  }
+  const agro = e.entidades['setor_agro'];
+  if (agro && campo !== 0) definirNumero(e, reg, 'setor_agro', 'oferta', Math.round(Math.max(60, Math.min(160, (agro.n['oferta'] ?? 100) * (1 + campo))) * 100) / 100, 'terra');
+}

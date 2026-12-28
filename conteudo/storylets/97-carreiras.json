@@ -326,7 +326,7 @@
     ]
   },
   {
-    "id": "proposta_da_europa",
+    "id": "proposta_da_europa", "peso": 30,
     "idade": [18, 32],
     "condicoes": { "carreira": ["jogador_futebol", "atleta"], "nivel": { "min": 1 } },
     "texto": "Um clube europeu faz uma proposta milionária. A torcida do seu time faz faixa pedindo para você ficar.",

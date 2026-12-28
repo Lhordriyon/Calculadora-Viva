@@ -3122,13 +3122,13 @@
   },
   {
     "id": "convite_para_ministro",
-    "peso": 56, "idade": [
+    "peso": 70, "idade": [
       35,
       85
     ],
     "condicoes": {
       "eu.influencia": {
-        "min": 50
+        "min": 40
       },
       "semMarcas": [
         "politico",

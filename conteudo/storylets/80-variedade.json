@@ -33,7 +33,8 @@
   {
     "id": "seca_no_sertao",
     "idade": [8, 70],
-    "condicoes": { "lugar.regiao": "nordeste", "lugar.interior": true, "semMarcas": ["mudou_sp"] },
+    "peso": 40,
+    "condicoes": { "marcas": ["lugar.seca"] },
     "texto": "A seca deste ano veio forte. O caminhão-pipa passa de quinze em quinze dias e a caixa d'água virou o assunto mais importante da família.",
     "resumo": "atravessou um ano de seca",
     "escolhas": [
@@ -332,7 +333,8 @@
   {
     "id": "enchente_na_rua",
     "idade": [10, 85],
-    "condicoes": { "lugar.regiao": ["sudeste", "sul"], "lugar.capital": true },
+    "peso": 30,
+    "condicoes": { "marcas": ["lugar.cheia"], "lugar.capital": true },
     "repetivel": true,
     "intervalo": 15,
     "texto": "Choveu em uma hora o que estava previsto para o mês. A rua virou rio, o carro do vizinho virou barco e a prefeitura virou nota de repúdio.",
@@ -866,21 +868,6 @@
         "resultado": {
           "texto": "Você guardou o envelope numa gaveta e abriu a loja na segunda-feira como sempre. O sobrenome continua na placa.",
           "efeitos": { "felicidade": 1.5, "mae.vinculo": 4 }
-        }
-      },
-      {
-        "texto": "Guardar o envelope na gaveta",
-        "resumo": "guardou na gaveta a proposta pelo negócio",
-        "espera": {
-          "anos": 2,
-          "assunto": "a venda do negócio da família",
-          "silencio": "a_loja_da_rede_na_esquina"
-        },
-        "resultado": {
-          "texto": "Você guardou o envelope embaixo do talão de notas. Ninguém na loja perguntou, e todo mundo sabe em que gaveta ele está.",
-          "efeitos": {
-            "felicidade": -0.5
-          }
         }
       }
     ]

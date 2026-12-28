@@ -1,0 +1,250 @@
+[
+  {
+    "id": "o_leito_do_corredor",
+    "idade": [
+      16,
+      90
+    ],
+    "peso": 45,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "lugar.epidemia"
+      ]
+    },
+    "texto": "O hospital da cidade pôs camas no corredor, depois no estacionamento. Pediram voluntário para segurar telefone: quem está internado quer ver a família, e não tem quem segure.",
+    "resumo": "viu o hospital encher na epidemia",
+    "escolhas": [
+      {
+        "texto": "Segurar o telefone",
+        "resumo": "segurou o telefone para os doentes da epidemia",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Foram dezenove ligações numa tarde. Na décima segunda, ninguém falou nada, de nenhum lado, e ninguém desligou. Você também não.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": -6,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Fazer comida para o plantão",
+        "resumo": "cozinhou para o plantão do hospital na epidemia",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Você deixou quarenta marmitas na porta. As vasilhas voltaram lavadas, uma delas com um bilhete: \"feijão igual ao da minha avó\". Sem nome.",
+          "efeitos": {
+            "dinheiro": -700,
+            "felicidade": 3,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Ficar em casa",
+        "resumo": "ficou em casa durante a epidemia",
+        "resultado": {
+          "texto": "Você ficou, e fez certo. Aprendeu o horário de cada vizinho pelo barulho da chave. Um deles parou de fazer barulho numa terça.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_escola_na_varanda",
+    "idade": [
+      6,
+      15
+    ],
+    "peso": 45,
+    "condicoes": {
+      "marcas": [
+        "lugar.epidemia"
+      ]
+    },
+    "texto": "A escola fechou por causa da epidemia. A professora passou a dar aula do portão, de casa em casa, a três metros de distância, gritando a tabuada.",
+    "resumo": "teve aula no portão durante a epidemia",
+    "escolhas": [
+      {
+        "texto": "Gritar a resposta",
+        "resumo": "gritou a tabuada do portão de casa",
+        "resultado": {
+          "texto": "A rua inteira aprendeu a tabuada do sete. O cachorro da frente late até hoje quando ouve \"quarenta e nove\".",
+          "efeitos": {
+            "inteligencia": 4,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Perguntar se ela tem medo",
+        "resumo": "perguntou à professora se ela tinha medo",
+        "resultado": {
+          "texto": "Ela disse que tinha. Depois disse que sete vezes oito continuava sendo cinquenta e seis, e que isso ajudava.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_no_fundo_do_acude",
+    "idade": [
+      12,
+      90
+    ],
+    "peso": 40,
+    "condicoes": {
+      "marcas": [
+        "lugar.seca"
+      ]
+    },
+    "texto": "O açude baixou tanto que apareceu a cidade velha, a que inundaram para fazer a represa. Dá para andar na rua principal. Uma senhora achou a soleira da casa dela e está sentada, como quem espera alguém chegar.",
+    "resumo": "andou na cidade que a seca descobriu",
+    "escolhas": [
+      {
+        "texto": "Sentar com ela",
+        "resumo": "sentou na soleira de uma casa que o açude escondia",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Ela mostrou onde era a cozinha. Vocês dois olharam para a lama seca, e você jura que sentiu cheiro de café.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Levar um tijolo de lembrança",
+        "resumo": "levou um tijolo da cidade submersa",
+        "resultado": {
+          "texto": "O tijolo virou peso de porta. Quando chove forte, você o põe perto da janela, sem saber por quê.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Fotografar e vender ao jornal",
+        "resumo": "vendeu ao jornal a foto da cidade submersa",
+        "resultado": {
+          "texto": "A foto saiu na capa. A senhora não aparece: você a cortou, para ficar mais bonita. O jornal pagou bem.",
+          "efeitos": {
+            "dinheiro": 900,
+            "eu.fama": 2,
+            "felicidade": -1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_marca_na_parede",
+    "idade": [
+      12,
+      90
+    ],
+    "peso": 40,
+    "condicoes": {
+      "marcas": [
+        "lugar.cheia"
+      ]
+    },
+    "texto": "A água subiu até o interruptor. Quando baixou, os vizinhos puseram os sofás na calçada, para secar, e a rua virou uma sala de estar de cem metros.",
+    "resumo": "viu a rua virar sala de estar depois da cheia",
+    "escolhas": [
+      {
+        "texto": "Riscar na parede a altura da água",
+        "resumo": "riscou na parede a altura da cheia",
+        "resultado": {
+          "texto": "Você escreveu a data ao lado do risco. Embaixo da tinta, achou outro risco, mais baixo, com a letra de alguém que morou ali antes.",
+          "efeitos": {
+            "felicidade": 1,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Erguer os móveis para a próxima",
+        "resumo": "levantou os móveis da casa para a próxima cheia",
+        "resultado": {
+          "texto": "Tudo em cima de tijolo. As visitas sentam com os pés balançando, e você explica.",
+          "efeitos": {
+            "dinheiro": -1800,
+            "custo": -240,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Sentar no sofá do vizinho e ficar",
+        "resumo": "sentou no sofá molhado do vizinho até anoitecer",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Alguém trouxe um violão que só tinha três cordas secas. Deu.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_caminhao_de_tomate",
+    "idade": [
+      10,
+      90
+    ],
+    "peso": 36,
+    "condicoes": {
+      "marcas": [
+        "lugar.safra"
+      ]
+    },
+    "texto": "A safra foi tão grande que o preço caiu abaixo do frete. Um produtor parou o caminhão na praça, abriu a caçamba e disse que era de quem quisesse. São sete toneladas de tomate.",
+    "resumo": "viu sete toneladas de tomate de graça na praça",
+    "escolhas": [
+      {
+        "texto": "Fazer molho com a rua inteira",
+        "resumo": "fez molho de tomate com a rua inteira",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Cem litros, quatro receitas, uma briga por causa do açúcar. O bairro ficou vermelho até sábado, e o produtor levou doze vidros para casa.",
+          "efeitos": {
+            "felicidade": 4,
+            "custo": -120
+          }
+        }
+      },
+      {
+        "texto": "Pagar ao produtor mesmo assim",
+        "resumo": "pagou por um tomate que era de graça",
+        "resultado": {
+          "texto": "Ele não quis. Você pôs a nota debaixo do limpador do para-brisa. No fim da tarde, tinha uma fila de notas ali, dobradas, e ele teve de sentar.",
+          "efeitos": {
+            "dinheiro": -150,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Encher o carro e revender",
+        "resumo": "revendeu o tomate que ganhou na praça",
+        "resultado": {
+          "texto": "Rendeu um dinheiro bom na cidade vizinha. O produtor reconheceu as caixas e não disse nada, que foi o que ele disse.",
+          "efeitos": {
+            "dinheiro": 1600,
+            "felicidade": -1.5
+          }
+        }
+      }
+    ]
+  }
+]

@@ -321,7 +321,7 @@
     "id": "holding_da_familia",
     "idade": [30, 80],
     "condicoes": { "classe_origem": { "min": 6 }, "irmaos": { "min": 1 } },
-    "peso": 3,
+    "peso": 45,
     "texto": "Os irmãos querem vender a parte da família na holding para um fundo estrangeiro. O preço é ótimo; o voto que desempata é o seu.",
     "resumo": "teve o voto decisivo sobre vender a holding da família",
     "escolhas": [

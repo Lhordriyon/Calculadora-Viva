@@ -287,6 +287,9 @@ export function decidir(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng:
   if (!escolhas || disponiveis.length === 0) return 0;
   if (estrategia === 'primeira') return disponiveis[0]!;
   if (estrategia === 'aleatoria') return sortear(rng, disponiveis);
+  // Pedir um tempo (prazos.ts) é escolha de quem pensa duas vezes: a cautelosa mais, a arriscada quase nunca.
+  const espera = disponiveis.find((i) => escolhas[i]!.espera);
+  if (espera !== undefined && aleatorio(rng) < (estrategia === 'cautelosa' ? 0.4 : 0.1)) return espera;
   const av = disponiveis.map((i) => avaliarEscolha(escolhas[i]!, e, c, p.ator));
   return disponiveis[melhorPor(estrategia, av, rng)]!;
 }
@@ -433,7 +436,7 @@ export function decidirDinheiro(estrategia: Estrategia, e: EstadoVida, c: Conteu
   );
   // A pergunta que espera (prazos.ts): cada um responde no seu tempo, e a aleatória às vezes deixa vencer.
   const espera = esperasDe(e, c)[0];
-  if (espera && pode(e, c, { tipo: 'responder', evento: espera.evento }) && (estrategia === 'cautelosa' ? espera.ano - e.ano <= 1 : estrategia === 'arriscada' || aleatorio(rng) < 0.25)) ops.push({ tipo: 'responder', evento: espera.evento });
+  if (espera && pode(e, c, { tipo: 'responder', evento: espera.evento }) && aleatorio(rng) < (estrategia === 'arriscada' ? 0.8 : estrategia === 'cautelosa' ? 0.4 : 0.25)) ops.push({ tipo: 'responder', evento: espera.evento });
   // Testamento: a aleatória, aos 50, às vezes deixa tudo para alguém fora da linha da lei (o bicho, se houver, tem a preferência,
   // e com bicho vivo ela pensa nisso mais vezes: o bicho morre cedo, e o storylet da herança dele precisa de vez).
   const temBicho = e.entidades['pet'] !== undefined && e.entidades['pet']!.vivo !== false;
@@ -542,6 +545,9 @@ function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng
     // tentativa custa toques, e o teto de 480 precisava de folga).
     if (palco) return e.idade % 2 === 0 ? [{ tipo: 'candidatar', carreira: palco.id }] : [];
   }
+  // O ofício que a época acabou de abrir (eras.ts) chama atenção: é novo, e tem mais vaga que gente.
+  const daEpoca = vagas.filter((k) => 'pais.era' in (k.requisitos ?? {}));
+  if (daEpoca.length > 0 && !atual?.fama && !('pais.era' in (atual?.requisitos ?? {})) && aleatorio(rng) < 0.06) return [{ tipo: 'candidatar', carreira: sortear(rng, daEpoca).id }];
   let alvo: (typeof vagas)[number] | undefined;
   if (estrategia === 'aleatoria') {
     if (aleatorio(rng) < (atual ? 0.06 : 0.25)) alvo = sortear(rng, vagas);
