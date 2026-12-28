@@ -113,7 +113,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   daimon.ts            quem herda sem ninguém jogar: a rede pequena que prevê cada escolha, puxada pelo traço da pessoa (`viverSozinho`, `geracaoSozinha`); `daimon-pesos.ts` é gerado por `npm run daimon`
   mirmidones.ts        as outras pessoas sob as mesmas regras: a epidemia, a época, o posto de saúde e o aperto, com o bolso de cada uma
   camadas.ts           o dinheiro em M1 a M4, tirado do estado: o preço, o crédito das empresas e a taxa do título
-  tempo.ts             a lei do tempo: o ano de cada coisa (mundo.json › inventos), o jeito de falar de antes (`antes`) e o mundo como era no ano (`doTempo`), para quem nasce antes de 2026
+  tempo.ts             a lei do tempo: o ano de cada coisa (mundo.json › inventos), o jeito de falar de antes (`antes`) o mundo como era no ano (`doTempo`) e as linhas do próprio motor ditas como na época (`falarComoNaEpoca`), para quem nasce antes de 2026 (o país de antes sai dos censos: `regras.ts › GENTE_DE_ANTES`)
   eras.ts              as épocas: o saber que se acumula, a época que ele abre (mundo.json › eras), as vagas de cada ofício nela e o corpo
   guerra.ts            a defesa: os sistemas de armamento (encomenda e entrega), a ameaça e a dissuasão, a guerra que começa, custa e acaba (vitória, derrota, cessar-fogo) e o pedido de paz
   origem.ts            origem procedural: classe × tipo de família × traços, linhagem, cidade e família (os irmãos: os mais velhos já nascidos, os mais novos agendados)
