@@ -6,6 +6,8 @@
 import { donaDe, GARANTIA, empresaDoRegistro, empresasDe, refDaEmpresa } from './campos.ts';
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
+import { AREAS_DA_OBRA } from './constantes.ts';
+import { terraAqui } from './gaia.ts';
 import type { AreaDaObra, DefObra } from './esquema.ts';
 import { contar, decisao, decisaoSobre, livreDe, num, orgao, paisDe, pagar, pibDaqui, porNum, porTxt, receber, txt, umDe } from './frentes.ts';
 import { influenciaPolitica } from './influencia.ts';
@@ -128,6 +130,9 @@ export function faltaEm(e: EstadoVida, area: AreaDaObra): number {
       return ((n['desemprego'] ?? 9) - 6) / 6;
     case 'tecnologia':
       return (60 - (n['tecnologia'] ?? 50)) / 25;
+    case 'clima':
+      // A terra pede obra quando já castigou: a seca ou a cheia de agora, e o calor dos anos.
+      return (terraAqui(e) === 'seca' || terraAqui(e) === 'cheia' ? 1.5 : 0) + Math.min(1, (e.ano - 2026) / 120);
   }
 }
 
@@ -259,7 +264,7 @@ function anoDosContratos(e: EstadoVida, c: Conteudo): void {
     if (!atrasa) somar(e, reg, x.id, 'concorrente', -1, 'licitacao');
   }
   // O que foi construído envelhece: sem obra nova, some em algumas décadas.
-  for (const a of ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const) {
+  for (const a of AREAS_DA_OBRA) {
     const v = num(e, `obra_${a}`);
     if (v > 0) porNum(e, reg, `obra_${a}`, v < 0.005 ? 0 : Math.floor(v * 970) / 1000);
   }

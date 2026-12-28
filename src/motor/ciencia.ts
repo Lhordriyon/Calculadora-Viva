@@ -9,11 +9,11 @@
 import { bonusGuardado, empresasDe, garantiasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { atualizarDona } from './dona.ts';
-import { AREAS_DA_CIENCIA } from './constantes.ts';
+import { AREAS_DA_CIENCIA, PARCEIROS } from './constantes.ts';
 import type { AreaDaCiencia, DefArea } from './esquema.ts';
 import { avancoDa, contar, decisaoSobre, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe, cabe, pibDaqui } from './frentes.ts';
 import { perder, somar } from './livro.ts';
-import { SABER } from './regras.ts';
+import { CONTATO, SABER } from './regras.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -27,11 +27,20 @@ const CHANCE_DE_FALHA = 0.14;
 export const passosDa = (e: EstadoVida, area: AreaDaCiencia, i: number): number => num(e, `pq_${area}_${i}`);
 export const geracaoDa = (passos: number): number => Math.floor(passos / 10) + 1;
 /**
+ * Métis: o que o vizinho já sabe se aprende com contato. Cada bloco com acordo barateia a primeira geração de toda linha;
+ * cada um que nos sanciona encarece. Da segunda em diante ninguém sabe ainda, e não há de quem copiar.
+ */
+export function contatoNoCusto(e: EstadoVida): number {
+  const com = (q: string): number => PARCEIROS.filter((p) => e.entidades[p]?.q[q]).length;
+  return 1 - CONTATO.acordo * com('acordo') + CONTATO.sancao * com('sancao');
+}
+
+/**
  * O próximo passo de uma linha: a pergunta é barata, a fábrica é cara, e cada geração custa 25 vezes a anterior. O que o
  * país já inventou (eras.ts) barateia: quem vem depois não começa do zero.
  */
 export function custoDoPasso(e: EstadoVida, i: number, passos: number): number {
-  return Math.round(40_000 * 1.5 ** i * 1.55 ** (passos % 10) * 25 ** Math.floor(passos / 10) * escala(e) / Math.min(SABER.barateiaAte, 1 + (paisDe(e).n['saber'] ?? 0) / SABER.barateia));
+  return Math.round(40_000 * 1.5 ** i * 1.55 ** (passos % 10) * 25 ** Math.floor(passos / 10) * escala(e) * (passos < 10 ? contatoNoCusto(e) : 1) / Math.min(SABER.barateiaAte, 1 + (paisDe(e).n['saber'] ?? 0) / SABER.barateia));
 }
 export const defArea = (c: Conteudo, area: string): DefArea | undefined => c.frentes.areas.find((a) => a.id === area);
 /**

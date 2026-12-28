@@ -275,6 +275,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'pais.tecnologia',
   // as épocas (eras.ts): o que já se inventou, somado, e a época que isso abriu
   'pais.saber',
+  'pais.crenca',
   'eu.sem_arriscar',
   'pais.epoca',
   // a defesa (guerra.ts): a capacidade anda com a política e a tecnologia, e a entrega dos sistemas soma; a guerra é uma qualidade do país de fora
@@ -445,7 +446,10 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['lugar.epidemia'], 'gaia: o corpo e o custo de vida na epidemia', true),
   ...ler(['eu.rastro'], 'dike: a chance de a intimação chegar', true),
   ...ler(['eu.sem_arriscar'], 'a rotina: a alegria de base de quem nunca tenta nada que possa dar errado', true),
+  ...ler(['pais.crenca'], 'doxa: o voto em quem já tem cargo ou em quem vem de fora', true),
+  ...ler(['pais.crenca'], 'gaia: o quanto a epidemia pega', true),
   ...ler(['pais.saber'], 'eras: a marca que muda a época', false),
+  ...ler(PARCEIROS.flatMap((p) => [`${p}.acordo`, `${p}.sancao`]), 'ciencia: o que se aprende de quem já sabe', true),
   ...ler(['pais.saber'], 'ciencia: quanto custa o próximo passo de uma linha de pesquisa', true),
   ...ler(['pais.epoca'], 'eras: as vagas de cada ofício e o quanto o corpo aguenta', true),
   ...ler(['pais.tecnologia'], 'pesquisa: o crescimento potencial, a saúde pública, a tração das empresas e a chance de descoberta', true),
@@ -620,15 +624,15 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'setores',
     nome: 'a terra de cada região (a seca, a cheia, a safra, a epidemia) e os mercados de cada setor: a obra que fica pronta, a procura do ano e o preço que decide a obra do ano que vem',
-    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, 'pais.crescimento', 'pais.saude', 'lugar.regiao', 'lugar.exterior', ...TERRA_AQUI],
+    le: [...MERCADOS, ...NOMES_DOS_MERCADOS, 'pais.crescimento', 'pais.saude', 'pais.crenca', 'pais.fr_*', 'lugar.regiao', 'lugar.exterior', ...TERRA_AQUI],
     escreve: [...MERCADOS, ...TERRA_AQUI],
   },
   {
     id: 'pesquisa',
     nome: 'a pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros, e o que se inventou, somado, muda a época',
     // O texto da notícia concorda com quem joga (eu.genero).
-    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'pais.fr_*', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
-    escreve: ['pais.tecnologia', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'eu.popularidade', 'agenda'],
+    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'pais.crenca', 'pais.inflacao', 'pais.violencia', 'pais.pobreza', 'pais.educacao', 'pais.fr_*', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
+    escreve: ['pais.tecnologia', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'pais.crenca', 'eu.popularidade', 'agenda'],
   },
   {
     id: 'mercado',

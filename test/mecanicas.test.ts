@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
-import { faltaAntes, porOndeComecar } from '../src/motor/ciencia.ts';
+import { custoDoPasso, faltaAntes, porOndeComecar } from '../src/motor/ciencia.ts';
 import type { AreaDaCiencia } from '../src/motor/esquema.ts';
 import { definirTexto, lancar, novaEntrada } from '../src/motor/livro.ts';
 import { anosNoPoder, desgasteDoPoder } from '../src/motor/poder.ts';
@@ -50,6 +50,18 @@ describe('Kratos: o poder se gasta', () => {
 });
 
 describe('Métis e Prometeu: a invenção tem o que vem antes', () => {
+  it('o acordo ensina o que já se sabe lá fora; a sanção fecha a porta; o que ninguém sabe custa o mesmo', () => {
+    const e = nascer(c, { semente: 8, ano: 2026 });
+    for (const p of ['federacao', 'celeste', 'liga', 'pacto']) e.entidades[p]!.q = {};
+    const antes = [custoDoPasso(e, 3, 2), custoDoPasso(e, 3, 12)];
+    e.entidades['liga']!.q['acordo'] = { v: 1, ano: 2026, idade: 0, causa: null };
+    expect(custoDoPasso(e, 3, 2)).toBeLessThan(antes[0]!);
+    expect(custoDoPasso(e, 3, 12)).toBe(antes[1]);
+    delete e.entidades['liga']!.q['acordo'];
+    e.entidades['liga']!.q['sancao'] = { v: 1, ano: 2026, idade: 0, causa: null };
+    expect(custoDoPasso(e, 3, 2)).toBeGreaterThan(antes[0]!);
+  });
+
   const linhas = c.frentes.areas.flatMap((a) => a.linhas.map((l, i) => ({ id: `${a.id}.${i}`, area: a.id as AreaDaCiencia, i, depois: l.depois ?? [] })));
   it('todo pré-requisito existe, e nenhum caminho dá a volta', () => {
     const ids = new Map(linhas.map((l) => [l.id, l]));

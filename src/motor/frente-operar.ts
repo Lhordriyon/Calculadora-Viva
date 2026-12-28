@@ -132,7 +132,7 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
   }
 }
 
-const NOME_DA_AREA: Record<AreaDaObra, string> = { saude: 'hospitais e postos', educacao: 'escolas', pobreza: 'moradia e saneamento', violencia: 'segurança e praças', renda: 'estradas e energia', tecnologia: 'laboratórios' };
+const NOME_DA_AREA: Record<AreaDaObra, string> = { saude: 'hospitais e postos', educacao: 'escolas', pobreza: 'moradia e saneamento', violencia: 'segurança e praças', renda: 'estradas e energia', tecnologia: 'laboratórios', clima: 'açudes e drenagem' };
 export { NOME_DA_AREA };
 
 /** Passar o que as frentes montaram de uma empresa a outra: de graça quando as duas são só suas; com sócios em alguma, a que recebe paga o valor. */

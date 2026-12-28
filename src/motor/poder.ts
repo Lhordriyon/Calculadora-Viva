@@ -9,6 +9,7 @@
  * governa tem popularidade; abaixo do ponto crítico, o cargo balança (storylet
  * agendado). Decretos são storylets que mexem no país (`pais.impulso`).
  */
+import { crencaNoVoto } from './doxa.ts';
 import { moraFora } from './fora.ts';
 import { empresasDe, entradaQueDefiniu, indiceDeSalarios, patrimonioTotal } from './campos.ts';
 import { CONQUISTAS, esferas, influenciaPolitica } from './influencia.ts';
@@ -56,7 +57,7 @@ export function chanceDeEleicao(e: EstadoVida, c: Conteudo, def: DefCargo): numb
   const eu = e.entidades['eu']!;
   const imagem = ((eu.n['popularidade'] ?? 50) - 50) / 3;
   // A influência política (o cargo, a popularidade, a mídia, o lobby, a linhagem) pesa metade da influência inteira.
-  const x = ((eu.n['influencia'] ?? 0) - def.dificuldade + imagem) / 7 + influenciaPolitica(e, c) / 14 + ((eu.n['aparencia'] ?? 50) - 50) / 50;
+  const x = ((eu.n['influencia'] ?? 0) - def.dificuldade + imagem) / 7 + influenciaPolitica(e, c) / 14 + ((eu.n['aparencia'] ?? 50) - 50) / 50 + crencaNoVoto(e, !!eu.t['cargo']);
   return Math.min(0.95, Math.max(0.03, 1 / (1 + Math.exp(-x))));
 }
 

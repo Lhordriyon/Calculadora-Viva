@@ -175,4 +175,4 @@ export const IDEOLOGIAS = ['liberal', 'conservadora', 'social', 'trabalhista', '
 export const FES = ['crista', 'muculmana', 'judaica', 'hindu', 'budista', 'tradicional', 'varias', 'nenhuma'] as const;
 export const CARENCIAS = ['agua', 'energia', 'saude', 'escola', 'rede', 'transporte', 'comida', 'credito'] as const;
 export const AREAS_DA_CIENCIA = ['saude', 'vida', 'energia', 'alimento', 'clima', 'computacao', 'robotica', 'materiais', 'mente', 'cidades', 'sociedade', 'espaco'] as const;
-export const AREAS_DA_OBRA = ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia'] as const;
+export const AREAS_DA_OBRA = ['saude', 'educacao', 'pobreza', 'violencia', 'renda', 'tecnologia', 'clima'] as const;

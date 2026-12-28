@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A terra, a crença e o contato · 28/12/2026
+
+- **A obra segura a terra (Gaia):** açudes, poços e drenagem entram nas licitações e no destino do título do Tesouro. Tiram até metade da chance de seca e de cheia, e nunca toda. Os postos de saúde fazem o mesmo, em menor grau, com a epidemia.
+- **O país acredita ou cansa (Doxa, `doxa.ts`):** a crença em quem manda anda até 2 pontos por ano, pelo que as pessoas veem: aprovação, preços, violência, pobreza e escola. Quem já tem cargo ganha voto num país que acredita; quem vem de fora, num que cansou. Duas cenas novas.
+- **Aprender com o vizinho pede contato (Métis):** cada bloco com acordo barateia em 7% a primeira geração de toda pesquisa, e cada sanção encarece em 10%.
+- **Sorte contra escolha (Tyche, `npm run sorte`):** 480 vidas, 40 berços jogados de quatro jeitos. Na alegria, o jeito de jogar pesa 47% e o berço, 25%. Na idade, o jeito pesa 41%. No dinheiro, 13%, e o acaso fica com 72%.
+
 ## O panteão começa a trabalhar · 28/12/2026
 
 - **Nunca arriscar custa (Thymos, `vida.ts › rotinaNoHumor`):** depois de três anos sem tentar nada que possa dar errado, a alegria de base cai 2 pontos por ano, até 16. Uma tentativa zera a conta. O túnel tinha achado a resposta certa do jogo: a cautelosa ganhava em idade, em dinheiro e em alegria. Duas cenas novas (`74-panteao.json`).

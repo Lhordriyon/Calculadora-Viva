@@ -352,7 +352,9 @@
     {"id": "energia", "nome": "Leilão de energia limpa", "setor": "industria", "area": "renda", "falta": "a conta de luz"},
     {"id": "rodovia", "nome": "Concessão de rodovias", "setor": "construcao", "area": "renda", "falta": "a estrada que mata"},
     {"id": "laboratorio", "nome": "Laboratórios nacionais", "setor": "tecnologia", "area": "tecnologia", "falta": "a ciência com teto pingando"},
-    {"id": "satelite", "nome": "Satélites do governo", "setor": "tecnologia", "area": "tecnologia", "falta": "o dado comprado de fora"}
+    {"id": "satelite", "nome": "Satélites do governo", "setor": "tecnologia", "area": "tecnologia", "falta": "o dado comprado de fora"},
+    {"id": "acude", "nome": "Açudes e poços do sertão", "setor": "construcao", "area": "clima", "falta": "o caminhão-pipa de toda terça" },
+    {"id": "drenagem", "nome": "Piscinões e drenagem das cidades", "setor": "construcao", "area": "clima", "falta": "a rua que vira rio" }
   ],
   "planos": [
     {"id": "oficina", "papeis": ["irmao", "filho", "amigo", "amor", "pai", "mae"], "idade": [22, 58], "quer": "abrir o próprio negócio", "custo": 25000, "anos": 3, "tracos": ["trabalhador", "ambicioso", "mao_fechada"], "ganho": 2.4, "efeito": {"vinculo": 0}, "ocupacao": ["dono de um pequeno negócio", "dona de um pequeno negócio"], "setor": "comercio", "comeco": "{ator.quem} contou que está juntando dinheiro para abrir o próprio negócio.", "deu": ["{ator.quem} abriu as portas. No primeiro sábado, a fila dobrou a esquina, e metade era parente.", "{ator.quem} abriu o negócio e pendurou a primeira nota na parede. Não deixa ninguém gastar."], "nao": ["O negócio de {ator} fechou antes do segundo aniversário. Sobraram três ventiladores e uma placa bonita.", "{ator.quem} abriu, tentou e fechou. Diz que faria de novo, só que em outra rua."]},

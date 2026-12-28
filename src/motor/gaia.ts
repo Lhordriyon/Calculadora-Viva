@@ -4,6 +4,8 @@
  * campo do país inteiro sente (a oferta do agro, e com ela o preço); a região de quem joga ganha a marca no lugar, que
  * mexe no custo da comida, na vaga do campo e no corpo, e abre as histórias dela.
  */
+import { crencaDe } from './doxa.ts';
+import { obrasEm } from './frentes.ts';
 import { moraFora } from './fora.ts';
 import { definirNumero, ganhar, lancar, novaEntrada, perder } from './livro.ts';
 import { GAIA } from './regras.ts';
@@ -43,7 +45,11 @@ function chances(e: EstadoVida, regiao: string): [Terra, number][] {
   const calor = 1 + Math.min(1, Math.max(0, e.ano - 2026) * GAIA.calor);
   const semSaude = Math.max(0.4, 1.6 - (e.entidades['pais']?.n['saude'] ?? 50) / 80);
   const b = GAIA.chance[regiao as keyof typeof GAIA.chance] ?? GAIA.chance.sudeste;
-  return [['seca', b.seca * calor], ['cheia', b.cheia * calor], ['safra', b.safra / calor], ['epidemia', b.epidemia * semSaude]];
+  // A obra muda a chance e nunca zera: o açude segura a seca, a drenagem segura a cheia, até a metade.
+  const obra = 1 - GAIA.obra * obrasEm(e, 'clima');
+  // Quem não acredita no posto não vai ao posto (doxa.ts).
+  const posto = (1 + (50 - crencaDe(e)) / 200) * (1 - (GAIA.obra / 2) * obrasEm(e, 'saude'));
+  return [['seca', b.seca * calor * obra], ['cheia', b.cheia * calor * obra], ['safra', b.safra / calor], ['epidemia', b.epidemia * semSaude * posto]];
 }
 
 /** A decisão de saúde que pesou na epidemia: a última mudança da política, se cortou a verba. */

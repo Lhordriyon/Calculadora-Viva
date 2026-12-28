@@ -8,11 +8,12 @@ import { nascer } from '../src/motor/vida.ts';
 const c = carregarConteudo();
 
 /** Quantos anos de cada coisa em 4.000 anos numa região. */
-function contar(regiao: string, saude = 50): Record<string, number> {
+function contar(regiao: string, saude = 50, obra = 0): Record<string, number> {
   const n: Record<string, number> = { seca: 0, cheia: 0, safra: 0, epidemia: 0 };
   for (let s = 0; s < 80; s++) {
     const e = nascer(c, { semente: 300 + s, ano: 2026 });
     e.entidades['lugar']!.t['regiao'] = regiao;
+    e.entidades['pais']!.n['fr_obra_clima'] = obra;
     for (let i = 0; i < 50; i++) {
       e.ano++;
       e.entidades['pais']!.n['saude'] = saude;
@@ -30,6 +31,12 @@ describe('a terra de cada região (I-294, Gaia)', () => {
     const [nordeste, sul] = [contar('nordeste'), contar('sul')];
     expect(nordeste['seca']!).toBeGreaterThan(sul['seca']! * 1.4);
     expect(sul['cheia']!).toBeGreaterThan(nordeste['cheia']!);
+  });
+
+  it('a obra diminui a seca e a cheia, e nunca zera', () => {
+    const [sem, com] = [contar('nordeste'), contar('nordeste', 50, 60)];
+    expect(com['seca']!).toBeLessThan(sem['seca']! * 0.75);
+    expect(com['seca']!).toBeGreaterThan(0);
   });
 
   it('a saúde pública decide o quanto a epidemia pega', () => {

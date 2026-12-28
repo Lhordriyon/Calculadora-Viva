@@ -224,5 +224,118 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_reuniao_que_ninguem_foi",
+    "idade": [
+      18,
+      90
+    ],
+    "condicoes": {
+      "pais.crenca": {
+        "max": 38
+      },
+      "lugar.exterior": false
+    },
+    "peso": 10,
+    "texto": "A prefeitura marcou uma reunião para ouvir o bairro. Havia oitenta cadeiras, café para oitenta e, na primeira fila, você. O funcionário começou assim mesmo: “Boa noite a todos.”",
+    "resumo": "foi a única pessoa numa reunião da prefeitura",
+    "escolhas": [
+      {
+        "texto": "Falar por oitenta",
+        "resumo": "falou por oitenta cadeiras vazias",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Você leu a lista inteira: o poste, o buraco, a creche. O funcionário anotou tudo com letra bonita. O poste acendeu em maio, e o bairro achou que tinha sido por eleição.",
+          "efeitos": {
+            "eu.popularidade": 4,
+            "eu.influencia": 1,
+            "felicidade": 3
+          }
+        },
+        "fracasso": {
+          "texto": "O funcionário anotou tudo numa folha solta. Na saída, você viu a folha servindo de calço para a porta.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Buscar gente na rua",
+        "resumo": "buscou gente na rua para a reunião",
+        "resultado": {
+          "texto": "Voltou com onze, três deles pelo café. No fim da noite, dois ainda discutiam o ponto de ônibus na calçada, com raiva e com método.",
+          "efeitos": {
+            "eu.popularidade": 3,
+            "felicidade": 2,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Tomar o café e ir embora",
+        "resumo": "tomou o café e foi embora da reunião",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Você agradeceu. Pela janela, ainda deu para ver o funcionário perguntar se alguém tinha dúvida.",
+          "efeitos": {
+            "felicidade": -0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fila_que_andou",
+    "idade": [
+      18,
+      90
+    ],
+    "condicoes": {
+      "pais.crenca": {
+        "min": 62
+      },
+      "lugar.exterior": false
+    },
+    "peso": 10,
+    "texto": "Você separou a manhã para resolver um papel, levou livro, água e um pão. Em sete minutos estava na calçada com tudo pronto, o pão inteiro e uma manhã que não era de ninguém.",
+    "resumo": "ganhou uma manhã inteira de uma repartição",
+    "escolhas": [
+      {
+        "texto": "Comer o pão num banco",
+        "resumo": "comeu um pão num banco de praça",
+        "resultado": {
+          "texto": "Um pombo, um senhor e você, nessa ordem de interesse no pão. O senhor contou que trabalhou quarenta anos naquela repartição e que o segredo era uma janela a mais.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Voltar e agradecer",
+        "resumo": "voltou para agradecer numa repartição",
+        "resultado": {
+          "texto": "A atendente ficou olhando para você, esperando a reclamação. Quando entendeu que não vinha, chamou a colega para ouvir de novo.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Adiantar o trabalho",
+        "resumo": "trabalhou na manhã que ganhou",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Às onze, o trabalho do dia estava feito. Às onze e cinco, chegou o de amanhã.",
+          "efeitos": {
+            "dinheiro": 250,
+            "felicidade": -0.5
+          }
+        }
+      }
+    ]
   }
 ]

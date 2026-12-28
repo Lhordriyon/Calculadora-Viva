@@ -209,6 +209,8 @@ const PAIS: Record<string, DefCampo> = {
   tecnologia: { tipo: 'num', sistema: 'mundo', limites: [0, 100] },
   /** O que já se inventou, somado, e a época que isso abriu (eras.ts › o número em mundo.json › eras). */
   saber: { tipo: 'num', sistema: 'mundo', limites: [0, Infinity] },
+  /** O quanto o país acredita em quem manda e nas regras (doxa.ts): no estado, o desvio de 50. */
+  crenca: { tipo: 'num', sistema: 'poder', limites: [0, 100], base: 50 },
   epoca: { tipo: 'num', sistema: 'mundo', limites: [0, 20] },
   /** A capacidade das Forças Armadas (0 a 100): anda com a política de defesa e a tecnologia, e os sistemas encomendados somam (guerra.ts). */
   defesa: { tipo: 'num', sistema: 'poder', limites: [0, 100] },

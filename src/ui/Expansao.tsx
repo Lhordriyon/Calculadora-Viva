@@ -6,7 +6,7 @@
 import { useState } from 'preact/hooks';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEspaco, nivelNoEspaco, rendaDoEspaco, vezesDoFeito } from '../motor/alem.ts';
 import { empresasDe } from '../motor/campos.ts';
-import { bonusDaPesquisa, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
+import { bonusDaPesquisa, contatoNoCusto, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
@@ -347,6 +347,13 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
         <b>{dados.toLocaleString('pt-BR')}</b> de 3.000 descobertas{dados > 3000 ? ', e a pesquisa continua' : ''}
         {royalties >= 1 ? ` · patentes rendem ${reais(royalties)} por ano` : ''}
       </p>
+      {contatoNoCusto(vida) !== 1 && (
+        <p class="nota">
+          {contatoNoCusto(vida) < 1
+            ? `Os acordos com outros blocos ensinam o que já se sabe lá: a primeira geração de cada linha custa ${pct(1 - contatoNoCusto(vida))} menos.`
+            : `As sanções fecham as portas dos laboratórios de fora: a primeira geração de cada linha custa ${pct(contatoNoCusto(vida) - 1)} mais.`}
+        </p>
+      )}
       <Escolha
         {...p}
         titulo="Quanto do caixa livre por ano"

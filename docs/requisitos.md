@@ -222,3 +222,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Depois de três anos sem tentar nada que possa dar errado, a alegria de base cai 2 pontos por ano, até 16; uma tentativa zera | agente (28/12, I-296) | medido no túnel: a cautelosa ganhava em idade, dinheiro e alegria ao mesmo tempo, e o jogo tinha resposta certa |
 | O Demiurgo só junta peças de motores diferentes e escreve com frases inteiras | agente (28/12, I-296) | trocar palavras numa frase foi o catálogo de 3.000, que não dizia nada |
 | Todo arquivo da lei tem selo; mudar um pede o motivo escrito | agente (28/12, I-296) | quem guarda a lei não pode mudar calado |
+| A crença do país anda até 2 pontos por ano e muda o voto dos dois lados: ajuda quem tem cargo num país que acredita, e quem vem de fora num que cansou | agente (28/12, I-296) | uma crença que só premia seria outro nome para a aprovação |
+| Obra contra seca e cheia tira até metade da chance | agente (28/12, I-296) | a natureza nunca zera (`convivio.md`, Domador do Clima) |

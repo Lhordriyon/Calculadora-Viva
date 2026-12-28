@@ -104,6 +104,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   nomos.ts             o portão: confere cada história antes de ela chegar, e barra e anota a que quebra uma lei
   agon.ts              o ritmo: quantas histórias chegam no ano e quais ganham a vez (nunca o resultado)
   krisis.ts            o cansaço, medido pelo comportamento (a resposta sem dar tempo de ler), só com a permissão de quem joga
+  doxa.ts              a crença do país em quem manda: anda devagar, pesa no voto e na epidemia
   eras.ts              as épocas: o saber que se acumula, a época que ele abre (mundo.json › eras), as vagas de cada ofício nela e o corpo
   guerra.ts            a defesa: os sistemas de armamento (encomenda e entrega), a ameaça e a dissuasão, a guerra que começa, custa e acaba (vitória, derrota, cessar-fogo) e o pedido de paz
   origem.ts            origem procedural: classe × tipo de família × traços, linhagem, cidade e família (os irmãos: os mais velhos já nascidos, os mais novos agendados)
@@ -209,6 +210,8 @@ Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteud
 | `npm run tunel:rapido` | 2.000 vidas → `dist-tunel.md` (não toca nas métricas oficiais); `--paralelo=1` roda sem trabalhadores |
 | `npm run vida -- 42 cautelosa` | imprime uma vida inteira (semente e estratégia) |
 | `npm run telas -- URL` | a régua da tela: 58 critérios de interface (com a leitura do evento e as falhas tratadas) na matriz de telas e letras, contra a build no ar (`npx vite build && npx vite preview`); Playwright fora do `package.json` |
+| `npm run sorte` | quanto do fim de uma vida é berço, jeito de jogar e acaso (os mesmos nascimentos, quatro estratégias, vários sorteios) |
+| `npm run selar -- "o motivo"` | sela os arquivos da lei depois de uma mudança, com o motivo no registro |
 | `npm run icones` | redesenha os PNGs do PWA e os ícones do app Android |
 | `npm run build:android` | monta o jogo para o app Android (`dist-android`) e copia para `android/`; o APK sai no CI (`.github/workflows/android.yml`) |
 

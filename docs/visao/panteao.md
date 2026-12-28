@@ -35,7 +35,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Nome | O que é | |
 |---|---|---|
 | Krisis | O cansaço e o vício, pelo comportamento | ✅ `krisis.ts` |
-| Tyche | O sorteio por semente, ano e evento; o peso da sorte contra a escolha | 🟡 falta medir |
+| Tyche | O sorteio por semente, ano e evento; o peso da sorte contra a escolha | ✅ `npm run sorte` |
 | Eco | Os padrões entre gerações | 🟡 |
 | Pronoia | Os futuros em faixas; avisa o beco sem saída | 🟡 |
 
@@ -63,9 +63,9 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Kratos | O poder que se gasta | ✅ |
 | Ethnos | Os povos que nascem devagar | ⬜ |
 | Agon | Dosa ritmo e tensão pelo jeito recente de quem joga; nunca o resultado | ✅ `agon.ts` |
-| Métis | A pesquisa acumulada por povo; copiar o vizinho pede contato | 🟡 falta o contato |
-| Gaia | A natureza por região, com causa; obra muda a chance, nunca zera | 🟡 faltam as obras |
-| Doxa | A crença que muda devagar; nunca a fé | ⬜ |
+| Métis | A pesquisa acumulada por povo; copiar o vizinho pede contato | ✅ |
+| Gaia | A natureza por região, com causa; obra muda a chance, nunca zera | ✅ |
+| Doxa | A crença que muda devagar; nunca a fé | ✅ `doxa.ts` |
 | Daimon | A rede pequena que joga os herdeiros não controlados (I-289) | ⬜ na bancada |
 
 ## V · Quem vive

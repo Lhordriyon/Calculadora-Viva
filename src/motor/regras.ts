@@ -157,8 +157,14 @@ export const GAIA = {
   custo: { nada: 1, seca: 1.05, cheia: 1.03, safra: 0.97, epidemia: 1.02 },
   campo: { nada: 1, seca: 2.2, cheia: 1.6, safra: 0.5, epidemia: 1.2 },
   epidemia: 0.5,
+  /** O quanto as obras tiram da chance, no máximo: nunca tudo. */
+  obra: 0.5,
   memoria: 12,
 } as const;
+/** Métis: o quanto cada bloco com acordo barateia a primeira geração de uma pesquisa, e o quanto cada sanção encarece. */
+export const CONTATO = { acordo: 0.07, sancao: 0.1 } as const;
+/** Doxa: o quanto a crença anda por ano, no máximo; o peso no voto; e o escândalo de quem joga, com os anos em que se lembra dele. */
+export const DOXA = { passo: 2, noVoto: 40, escandalo: 12, memoria: 8 } as const;
 /** Dike: a chance por ponto de rastro, o teto, o quanto ele cresce por ano, em quantos anos prescreve e o quanto se apaga depois. */
 export const DIKE = { porPonto: 0.004, teto: 0.35, cresce: 1.5, prescreve: 15, apaga: 8 } as const;
 /** A chance de o corpo falhar em cada época, diante da de 2026 (a do corpo consertado é a que mais muda). */

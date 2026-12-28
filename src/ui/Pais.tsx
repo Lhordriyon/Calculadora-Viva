@@ -1,3 +1,4 @@
+import { crencaDe, fraseDaCrenca } from '../motor/doxa.ts';
 import { anosAteAProximaEra, eraDe } from '../motor/eras.ts';
 import { useState } from 'preact/hooks';
 import { PortalDaExpansao } from './Dono.tsx';
@@ -206,6 +207,7 @@ function Numeros({ vida, conteudo }: Pick<Props, 'vida' | 'conteudo'>) {
   };
   const linhas: { nome: string; valor: string; seta?: ReturnType<typeof pct>; nota: string }[] = [
     { nome: 'PIB', valor: `${formatarDinheiro(n['pib'] ?? 0)} por ano`, seta: pct('pib'), nota: 'tudo o que o país produz; anda com o crescimento' },
+    { nome: 'Crença', valor: `${Math.round(crencaDe(vida))} de 100`, nota: fraseDaCrenca(vida) },
     { nome: 'Época', valor: eraDe(vida, conteudo).nome.replace(/^a época /, ''), nota: `${eraDe(vida, conteudo).muda}${anosAteAProximaEra(vida, conteudo) ? ` No ritmo de agora, o mundo muda de época em ${anosAteAProximaEra(vida, conteudo) === 1 ? 'um ano' : `${anosAteAProximaEra(vida, conteudo)} anos`}; mais ciência chega antes.` : ''}` },
     { nome: 'População', valor: `${num((n['populacao'] ?? 0) / 1e6)} milhões`, seta: pct('populacao'), nota: 'nasce mais quando a saúde melhora; a pobreza também enche a casa' },
     { nome: 'PIB per capita', valor: `${formatarDinheiro(pibPerCapita)} por pessoa`, nota: 'o PIB dividido por todo mundo, que é a média e não o seu salário' },

@@ -20,6 +20,7 @@
     "observatorio": "node scripts/observatorio.ts",
     "dinastias": "node scripts/dinastias.ts",
     "dinastias:ci": "node scripts/dinastias.ts --geracoes=12 --sementes=1 --estrito --saida=dist-dinastias.json --md=dist-dinastias.md",
+    "sorte": "node scripts/sorte.ts",
     "selar": "node scripts/themis.ts",
     "icones": "node scripts/icones.ts"
   },
