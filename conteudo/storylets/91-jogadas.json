@@ -1887,7 +1887,7 @@
         "fundacao"
       ]
     },
-    "peso": 2,
+    "peso": 6,
     "texto": "A Fundação {sobrenome} ganhou um prêmio internacional. A cerimônia é em Oslo, e o discurso tem três minutos.",
     "resumo": "recebeu um prêmio internacional pela fundação",
     "escolhas": [
@@ -1929,7 +1929,7 @@
         "fundacao"
       ]
     },
-    "peso": 2,
+    "peso": 6,
     "texto": "Uma auditoria achou um diretor da fundação comprando lancha com o dinheiro das doações.",
     "resumo": "enfrentou um desvio na própria fundação",
     "escolhas": [
@@ -3006,7 +3006,7 @@
       30,
       99
     ],
-    "peso": 6,
+    "peso": 18,
     "condicoes": {
       "patrimonio": {
         "min": 1000000000.0
@@ -3171,7 +3171,7 @@
   },
   {
     "id": "herdeiros_de_olho",
-    "peso": 3, "idade": [
+    "peso": 9, "idade": [
       55,
       99
     ],

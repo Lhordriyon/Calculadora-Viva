@@ -44,7 +44,7 @@
     "id": "giz_do_proprio_bolso",
     "idade": [22, 64],
     "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 3,
+    "peso": 9,
     "texto": "Corte de verba na educação: a escola pediu para os professores \"economizarem material\". Você já compra o giz, o papel e o lanche de um aluno.",
     "resumo": "deu aula na escola com corte de verba",
     "escolhas": [

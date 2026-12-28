@@ -60,10 +60,10 @@
   {
     "id": "o_credito_sumiu",
     "idade": [18, 99],
-    "peso": 14,
+    "peso": 42,
     "repetivel": true,
     "intervalo": 6,
-    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "max": -6 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "max": -4 } },
     "texto": "O dinheiro ficou curto na praça: o gerente que te ligava toda semana parou de ligar, e a loja do bairro já não parcela em dez vezes. Quem tem dinheiro na mão manda na conversa.",
     "resumo": "viveu o ano em que o crédito sumiu",
     "escolhas": [

@@ -528,7 +528,7 @@
   },
   {
     "id": "jornal_e_o_aliado",
-    "peso": 3, "idade": [25, 95],
+    "peso": 9, "idade": [25, 95],
     "condicoes": { "algumaMarca": ["jornal", "emissora", "radio"] },
     "repetivel": true,
     "intervalo": 5,
