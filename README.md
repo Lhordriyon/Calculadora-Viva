@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1480-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1470-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,21 @@
 
 ---
 
-## 🆕 A época das chaminés · 28/12/2026
+## 🆕 A palavra e o prazo · 28/12/2026
+
+A empresa promete, entrega e cobra. E o país em que você mora tem história dele.
+
+- **A encomenda é um contrato.** Você produz agora e recebe depois: com entrada, no prazo, com atraso, ou vendendo a dívida ao banco com desconto. O tamanho do pedido depende do que o caixa aguenta.
+- **O conselho presta contas.** Dois anos depois de um investimento, ele diz o que prometeu e o que rendeu. Se rendeu menos da metade, na próxima vez ele promete menos.
+- **Você escolhe quem paga as ações.** A própria empresa ou a dona dela, com a parte que você terá em cada caminho.
+- **Histórias do lugar.** A cuia que não voltou, a propina da faculdade, a rua ao contrário, a meia furada e a noite às quatro da tarde. Só acontecem nos países em que são verdade.
+- **O dia em que os robôs pararam,** e a única pessoa que sabe abrir a máquina.
+- **A luz da rua de baixo.** Você falou na reunião do bairro e virou responsável. Tem emenda, prazo e o seu nome na ata.
+- **Menos coisa fora de época** para quem nasce no passado, e a nota da abertura com a letra no tamanho certo.
+
+**Para testar:** abra uma indústria, aceite a encomenda grande e veja quanto tempo o dinheiro demora.
+
+## A época das chaminés · 28/12/2026
 
 Agora dá para nascer em 1940 e chegar aos dias de hoje com 86 anos.
 

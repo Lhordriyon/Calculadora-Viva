@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A palavra e o prazo · 28/12/2026
+
+- **A encomenda como contrato (I-241, `negocio.ts › aceitarEncomenda` e `receberEncomenda`):** custa 65% do que paga, e o que falta receber fica em `empresa.fatura`: vale no preço da empresa, pesa na reserva, paga imposto quando entra e, sem ninguém cobrar, chega no terceiro ano. O conteúdo usa `negocio.encomenda` e `negocio.cobrar`.
+- **O conselho presta contas (I-275, `sisic.ts › prestarContas`)**, e **quem paga as ações (I-273, `controle.ts › cotar`)**.
+- **Cinco histórias de países de verdade (I-248)**, a parada dos robôs (I-247) e a luz da rua de baixo (I-249).
+- **A lei do tempo:** quinze palavras a mais com data (vídeo, hashtag, ressonância, ar-condicionado) e o negócio da família no jeito da época. Em 10.800 nascimentos no passado, nenhuma fora do lugar.
+- **A meta da bolsa mede pela ordem dos valores (I-254)**, e o relatório mostra as duas contas.
+
 ## A época das chaminés · 28/12/2026
 
 - **A lei do tempo (Chronos e Themis, `tempo.ts`):** `mundo.json › inventos` diz o ano de cada coisa, e o ano de uma história sai do próprio texto dela. Antes desse ano ela não acontece. O que tem outro nome no passado fala do jeito da época (`mundo.json › antes`).
