@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20porta%20aberta-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Quem%20continua-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1450-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -15,7 +15,21 @@
 
 ---
 
-## 🆕 A porta ficou aberta · 28/12/2026
+## 🆕 Quem continua sem você · 28/12/2026
+
+Você morre, e a família segue. Agora ela pode seguir sozinha.
+
+- **Deixar quem herda viver por conta própria.** No cartão do fim, um botão novo passa a vida para quem ficou. A pessoa decide pelo jeito dela, um ano atrás do outro, e você lê o que ela fez com o que recebeu. Depois, a próxima geração é sua ou dela.
+- **O mundo vale para todos.** A epidemia, a época, o posto de saúde e a falta de dinheiro alcançam sua mãe, seu irmão e seu amigo como alcançam você. Quem morre na epidemia morre dela, e a história diz.
+- **A história é da pessoa.** O que estava marcado com o seu ex não acontece mais com o par seguinte. Quem foi embora leva a história junto.
+- **Quem herda sabe quem é quem.** As lembranças de filho e de par podiam se misturar com as de outra pessoa na vida seguinte. Não se misturam mais.
+- **Vinte robôs trapaceiros.** Cada um tenta quebrar uma lei do jogo de propósito, a cada atualização. Nenhum conseguiu.
+
+**Para testar:** termine uma vida com um filho vivo e toque em "Deixar … viver por conta própria".
+
+**O que ainda não veio:** nascer em outra época do passado.
+
+## A porta ficou aberta · 28/12/2026
 
 Às vezes alguém ajuda você e vai embora sem dizer o nome. Agora dá para descobrir quem era.
 
@@ -30,7 +44,7 @@
 
 **Para testar:** termine uma vida e procure "A porta ficou aberta" no cartão ou em "Nova vida". Nem toda vida deixa uma.
 
-**O que ainda não veio:** nascer em outra época do passado. O país da vida nova também não repete ano a ano o da anterior.
+**O que ainda não veio:** o país da vida nova não repete ano a ano o da anterior.
 
 ## A família que cresce · 28/12/2026
 

@@ -224,3 +224,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Todo arquivo da lei tem selo; mudar um pede o motivo escrito | agente (28/12, I-296) | quem guarda a lei não pode mudar calado |
 | A crença do país anda até 2 pontos por ano e muda o voto dos dois lados: ajuda quem tem cargo num país que acredita, e quem vem de fora num que cansou | agente (28/12, I-296) | uma crença que só premia seria outro nome para a aprovação |
 | Obra contra seca e cheia tira até metade da chance | agente (28/12, I-296) | a natureza nunca zera (`convivio.md`, Domador do Clima) |
+| O Daimon tem pesos fixos, treinados fora do jogo; ele prevê e a pessoa decide pelo traço dela | agente (28/12, I-289) | aprender no aparelho mudaria a mesma semente; uma rede só, sem o traço, faria todo herdeiro igual |
+| A história marcada segue a pessoa, não o papel; quem saiu da vida leva a dela embora | agente (28/12) | o túnel achou 142 histórias barradas, e o par novo recebia as do antigo |

@@ -2189,7 +2189,7 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
   - **Depende de:** `moeda.ts` (a soma do mundo dá zero), `carteira.ts` (o que cada um guarda), `tesouro.ts` (os títulos) e a Selic de `pais.ts`.
   - **Riscos:** criar números que nada lê. Cada camada precisa mudar uma decisão (o crédito, a inflação ou o preço do título), pela regra das variáveis. Mexe na economia, então pede a bancada de 100 gerações.
   - **Estado:** feita (28/12, `camadas.ts`): as camadas saem do estado, e cada uma pesa num lugar (a inflação, o crédito das empresas, a taxa do título).
-- **I-289 · A rede neural dentro do jogo (proposta do dono, 28/12).** Quem continua a história sem ser jogado passa a viver por uma rede, cada um com o seu jeito.
+- **I-289 · A rede neural dentro do jogo (proposta do dono, feita, 28/12).** Quem continua a história sem ser jogado passa a viver por uma rede, cada um com o seu jeito.
   - **Motivo:** o jogador neural (I-267) e a rede do mundo (I-266) só existem na bancada. No jogo, a rede jogaria os herdeiros que quem joga não controla depois da morte, e tornaria possível passar gerações rápido, em eras, com quem joga acompanhando.
   - **Tamanho:** o que limita é o treino, não o espaço. A rede do jogador é pequena perto do conteúdo; um milhão de pesos ocuparia cerca de 4 MB. O tempo no celular ainda não foi medido.
   - **Determinismo:** com pesos fixos por versão, a mesma vida sai igual. A versão dos pesos entra no save, senão uma atualização muda a gravação e o caminho não tomado.

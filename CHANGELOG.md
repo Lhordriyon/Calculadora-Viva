@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Quem continua sem você · 28/12/2026
+
+- **O Daimon (I-289, `daimon.ts`):** uma rede pequena, treinada em 1.500 vidas (`npm run daimon`) e de pesos fixos, decide por quem herda. Cada pessoa puxa a decisão para o próprio traço. Em 240 vidas novas, vive mais que quem escolhe ao acaso (75,3 contra 72,3 anos), com mais alegria (80,5 contra 73,9) e mais laços. A vida passa no aparelho em menos de meio segundo.
+- **As outras pessoas sob as mesmas regras (Mirmídones, `mirmidones.ts`):** epidemia, época, posto de saúde e aperto de dinheiro mexem com a saúde, o emprego e a morte de cada pessoa da vida.
+- **Um robô por lei (`test/tensao.test.ts`):** vinte robôs forçam uma lei cada um.
+- **Consertos:** a agenda guardava o papel, e a história do ex passava para o amor seguinte, ou se perdia; agora segue a pessoa. Quem herdava recebia um registro velho de quem ocupava cada papel. A alegria média de quem herda contava anos que ela não viveu.
+
 ## A porta ficou aberta · 28/12/2026
 
 - **O retorno (I-296, Mnemósine e Psyche, `retorno.ts`):** quatro cenas em que alguém ajuda e some guardam uma lacuna. No fim da vida, o jogo oferece até três vidas nascidas antes daquele dia, e a cena do outro lado fecha o laço. A vida antiga não muda (há teste). Metade das vidas deixa uma lacuna.

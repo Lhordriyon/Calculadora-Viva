@@ -110,6 +110,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   eris.ts              a briga entre duas pessoas da vida, sempre com um motivo do livro; a cena fala de {ator} e {fonte}
   pronoia.ts           aonde o ritmo de hoje leva cada plano, em faixas, e a conta que chega antes do prazo
   ethnos.ts            o costume de rua que atravessa as gerações (`e.povo`), com marcos aos 10, 30, 60 e 100 anos
+  daimon.ts            quem herda sem ninguém jogar: a rede pequena que prevê cada escolha, puxada pelo traço da pessoa (`viverSozinho`, `geracaoSozinha`); `daimon-pesos.ts` é gerado por `npm run daimon`
   mirmidones.ts        as outras pessoas sob as mesmas regras: a epidemia, a época, o posto de saúde e o aperto, com o bolso de cada uma
   camadas.ts           o dinheiro em M1 a M4, tirado do estado: o preço, o crédito das empresas e a taxa do título
   eras.ts              as épocas: o saber que se acumula, a época que ele abre (mundo.json › eras), as vagas de cada ofício nela e o corpo
@@ -213,6 +214,7 @@ Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteud
 | `npm run auditoria` | a integridade da simulação: dinastias de até 4 gerações com o estado conferido depois de cada ano (os invariantes, as contas de cada entrada, o velório no tempo, quem age vivo, o livro fechando); `--dinastias=N --geracoes=G --extremos`; falha se achar problema; `--semente=N` joga outras (o caçador noturno, `.github/workflows/noite.yml`), e `scripts/catraca.json` guarda as dinastias que já quebraram |
 | `npm run dinastias` | a bancada de longo prazo: a mesma família por até 100 gerações em nove cenários e sementes fixas, métricas por geração e onze invariantes de escala com limites absolutos; `--geracoes=N --sementes=S --comparar=ARQ.json --reproduzir=cenario:semente --estrito`; `dinastias:ci` (12 gerações) roda no `verificar` e no CI; as rodadas de referência ficam em `docs/bancada/` |
 | `npm run observatorio` | o observatório: vidas de robôs em trilhas (comuns, ricas, dinastia de 8 gerações) observadas comando a comando → `docs/observatorio.md` (perfis, extremos, saturação, gargalos, incoerências, anomalias, com exemplos reproduzíveis); `--rapido`, `--vida=SEMENTE[:GERACAO]`, `--arquivo=OBSERVACAO.json` (o que o menu exporta → `dist-observatorio.md`), `--json=ARQ`, `--comparar=ANTES.json` (o que mudou desde outra rodada), `--sem-neural`; a seção "Erros encontrados" junta o inspetor, o jogador neural e a rede do mundo |
+| `npm run daimon` | treina de novo a rede de quem herda sozinho (1.500 vidas) e escreve `src/motor/daimon-pesos.ts`; só quando as escolhas do jogo mudarem muito |
 | `npm run tunel` | 10.000 vidas simuladas, um trabalhador por núcleo → `docs/metricas.md`; falha se uma meta quebrar (inclusive um invariante do estado em qualquer ano de qualquer vida) |
 | `npm run tunel:rapido` | 2.000 vidas → `dist-tunel.md` (não toca nas métricas oficiais); `--paralelo=1` roda sem trabalhadores |
 | `npm run vida -- 42 cautelosa` | imprime uma vida inteira (semente e estratégia) |

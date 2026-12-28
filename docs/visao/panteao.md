@@ -66,7 +66,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Métis | A pesquisa acumulada por povo; copiar o vizinho pede contato | ✅ |
 | Gaia | A natureza por região, com causa; obra muda a chance, nunca zera | ✅ |
 | Doxa | A crença que muda devagar; nunca a fé | ✅ `doxa.ts` |
-| Daimon | A rede pequena que joga os herdeiros não controlados (I-289) | ⬜ na bancada |
+| Daimon | A rede pequena que joga os herdeiros não controlados (I-289) | ✅ `daimon.ts` |
 
 ## V · Quem vive
 
