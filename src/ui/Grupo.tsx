@@ -19,7 +19,7 @@ import { aEmpresa, custoDaAquisicao, FRACAO_DA_COMPRA, lugarLivre, setoresDeEmpr
 import { AUTONOMIAS, autonomiaDe, ceoDe, jogadasDoConselho, MANDATOS, mandatoDe, NOME_DA_AUTONOMIA, O_QUE_DECIDE, O_QUE_O_MANDATO_FAZ, type Autonomia, type Mandato } from '../motor/governanca.ts';
 import { CAPITAL_MINIMO_HOLDING } from '../motor/grupo.ts';
 import { atratividade, audienciaDe, alcanceDaCampanha, custoDoLancamento, idadeDoProduto, midiasDoGrupo, SETOR_DA_MIDIA, velhiceDoProduto } from '../motor/negocio.ts';
-import { UNIDADES } from '../motor/regras.ts';
+import { CAPITAL_MINIMO_EMPRESA, UNIDADES } from '../motor/regras.ts';
 import { defDoPais, fatiasDoGrupo, grupoNoMundo, maioresEmpresasDoPais, maisRicosDoPais, paisDaEmpresa } from '../motor/mundo-das-empresas.ts';
 import { PARCEIROS, type Parceiro } from '../motor/constantes.ts';
 import { capitalizar, formatarDinheiro } from '../motor/texto.ts';
@@ -31,17 +31,17 @@ import { VALOR_DE_VENDA_DOS_ATIVOS } from '../motor/regras.ts';
 interface Base {
   vida: EstadoVida;
   conteudo: Conteudo;
-  aoOperar: (op: Operacao) => void;
+  aoOperar: (op: Operacao | Operacao[]) => void;
 }
 
 const pct = (v: number, casas = 1): string => `${(v * 100).toFixed(casas).replace('.', ',')}%`;
 
 /** Um botão de operação: desabilitado com o motivo à vista. */
-function Acao({ vida, conteudo, aoOperar, op, children, secundario = true, explica }: Base & { op: Operacao; children: ComponentChildren; secundario?: boolean; explica?: string }) {
+function Acao({ vida, conteudo, aoOperar, op, junto = [], children, secundario = true, explica }: Base & { op: Operacao; junto?: Operacao[]; children: ComponentChildren; secundario?: boolean; explica?: string }) {
   const motivo = motivoParaNaoOperar(vida, conteudo, op);
   return (
     <>
-      <button class={secundario ? 'botao secundario' : 'botao'} type="button" disabled={motivo !== null} onClick={() => aoOperar(op)}>
+      <button class={secundario ? 'botao secundario' : 'botao'} type="button" disabled={motivo !== null} onClick={() => aoOperar(junto.length > 0 ? [op, ...junto] : op)}>
         {children}
       </button>
       {explica && <p class="nota explica">{explica}</p>}
@@ -254,7 +254,7 @@ function EstruturaDecisoes({ vida, conteudo, aoOperar, temSubsidiaria }: Base & 
           <p class="nota">
             <b>A holding.</b> Uma empresa que não produz: guarda as participações, recebe os dividendos das outras e paga uma estrutura pequena. As empresas dentro dela continuam pessoas jurídicas separadas.
           </p>
-          <Acao {...base} op={{ tipo: 'criarHolding', valor: capitalDaHolding }} explica="Abre uma empresa que não vende nada e é dona das outras: o lucro delas sobe para ela, e você decide quanto sobe para a sua conta.">
+          <Acao {...base} op={{ tipo: 'criarHolding', valor: capitalDaHolding }} junto={lugarLivre(vida) ? diretas.map((x) => ({ tipo: 'paraAHolding', empresa: x.id, holding: lugarLivre(vida)! })) : []} explica="Abre uma empresa que não vende nada e põe dentro dela as que hoje são direto suas: o lucro delas sobe para ela, e você decide quanto sobe para a sua conta.">
             Criar a holding com {formatarDinheiro(capitalDaHolding)}
           </Acao>
         </>
@@ -264,7 +264,12 @@ function EstruturaDecisoes({ vida, conteudo, aoOperar, temSubsidiaria }: Base & 
             <p class="nota">
               <b>{h.nome}.</b> Caixa de {formatarDinheiro(h.n['caixa'] ?? 0)} para fundar subsidiárias e pôr dinheiro nelas.
             </p>
-            {diretas.slice(0, 3).map((x) => (
+            {diretas.length > 1 && (
+              <Acao {...base} op={{ tipo: 'paraAHolding', empresa: diretas[0]!.id, holding: h.id }} junto={diretas.slice(1).map((x) => ({ tipo: 'paraAHolding', empresa: x.id, holding: h.id }))} explica="O lucro de todas passa a subir para a holding, e não mais direto para você.">
+                Pôr as {diretas.length} empresas dentro {aEmpresa(h, 'da')}
+              </Acao>
+            )}
+            {diretas.length === 1 && diretas.map((x) => (
               <Acao key={x.id} {...base} op={{ tipo: 'paraAHolding', empresa: x.id, holding: h.id }} explica={`A sua parte ${aEmpresa(x, 'da')} passa a ser da holding: o lucro dela sobe para a holding, e não mais direto para você.`}>
                 Pôr {aEmpresa(x)} dentro {aEmpresa(h, 'da')}
               </Acao>
@@ -281,8 +286,8 @@ function EstruturaDecisoes({ vida, conteudo, aoOperar, temSubsidiaria }: Base & 
                     ))}
                   </select>
                 </label>
-                <Acao {...base} op={{ tipo: 'fundarSubsidiaria', controladora: h.id, setor, valor: Math.max(100_000, Math.round(((h.n['caixa'] ?? 0) * 0.4) / 1000) * 1000) }} explica="Abre uma empresa nova com o caixa da holding: ela tem caixa, contas e diretoria próprios, e a diretoria já toca o dia a dia.">
-                  Fundar uma subsidiária com {formatarDinheiro(Math.max(100_000, Math.round(((h.n['caixa'] ?? 0) * 0.4) / 1000) * 1000))} do caixa dela
+                <Acao {...base} op={{ tipo: 'fundarSubsidiaria', controladora: h.id, setor, valor: Math.max(CAPITAL_MINIMO_EMPRESA, Math.round(((h.n['caixa'] ?? 0) * 0.4) / 1000) * 1000) }} explica="Abre uma empresa nova com o caixa da holding: ela tem caixa, contas e diretoria próprios, e a diretoria já toca o dia a dia.">
+                  Fundar uma subsidiária com {formatarDinheiro(Math.max(CAPITAL_MINIMO_EMPRESA, Math.round(((h.n['caixa'] ?? 0) * 0.4) / 1000) * 1000))} do caixa dela
                 </Acao>
               </>
             )}
@@ -371,11 +376,11 @@ function Unidades({ vida, conteudo, aoOperar, emp }: Base & { emp: Entidade }) {
               </small>
               <div class="escolhas-origem">
                 {!ehDeApoio(u) && (
-                  <button type="button" class="chip-origem" disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'venderUnidade', unidade: u.id }) !== null} onClick={() => aoOperar({ tipo: 'venderUnidade', unidade: u.id })}>
+                  <button type="button" class="chip-origem" aria-disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'venderUnidade', unidade: u.id }) !== null} onClick={() => aoOperar({ tipo: 'venderUnidade', unidade: u.id })}>
                     Vender ({formatarDinheiro(precoDaUnidade(vida, conteudo, u, UNIDADES.vendaFuncionando))})
                   </button>
                 )}
-                <button type="button" class="chip-origem" disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'fecharUnidade', unidade: u.id }) !== null} onClick={() => aoOperar({ tipo: 'fecharUnidade', unidade: u.id })}>
+                <button type="button" class="chip-origem" aria-disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'fecharUnidade', unidade: u.id }) !== null} onClick={() => aoOperar({ tipo: 'fecharUnidade', unidade: u.id })}>
                   Fechar ({formatarDinheiro(ehDeApoio(u) ? precoDaUnidade(vida, conteudo, u, VALOR_DE_VENDA_DOS_ATIVOS) : ((u.n['capacidade'] ?? 0) + (u.n['obra'] ?? 0)) * eco.giro * VALOR_DE_VENDA_DOS_ATIVOS)})
                 </button>
                 {irmas.length > 0 && (

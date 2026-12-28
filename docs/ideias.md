@@ -2220,3 +2220,6 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-307 · O edital, a pesquisa e os laboratórios (pedido do dono, feita, 28/12).** A construtora de fora disputa; a pesquisa termina o que começa, com a mesma conta nas duas telas; o laboratório é um destino para fortuna grande.
 - **I-308 · O panteão jogado (pedido do dono, feita, 28/12).** "Não vi funcionando na prática": cada lei do jogo tem de aparecer numa vida jogada, e a medida roda em vidas simuladas e no navegador.
 - **I-309 · O curso técnico separado da faculdade (espera).** Dois anos, com vaga própria.
+- **I-310 · A gestora do patrimônio (pedido do dono, feita, 28/12).** "Ainda não uma empresa para cuidar de bens e investimentos": uma empresa de finanças do grupo aluga, aplica e, com ordem, compra imóveis (`gestora.ts`).
+- **I-311 · A holding do tamanho do grupo (pedido do dono, feita, 28/12).** A entrada e a estrutura fixas travavam quem tinha um negócio pequeno.
+- **I-312 · Todo toque responde (pedido do dono, feita, 28/12).** "Clico no botão, porém não muda as opções": a ordem que não cabe diz o motivo.

@@ -623,7 +623,7 @@ export const MAX_EMPRESAS = 60;
  * A holding (missão Capitalismo vivo): a estrutura dela por ano (o escritório, a auditoria, o conselho), paga do caixa,
  * em reais de hoje.
  */
-export const HOLDING = { estrutura: 150_000 } as const;
+export const HOLDING = { estrutura: 150_000, minimo: 6_000, parte: 0.01 } as const;
 /**
  * As unidades operacionais (unidades.ts, missão Capitalismo vivo): quantas por empresa (a lista cabe no celular), quanto
  * da estrutura segue o custo de vida da cidade (o salário e o aluguel), o que vale a unidade vendida funcionando (do que

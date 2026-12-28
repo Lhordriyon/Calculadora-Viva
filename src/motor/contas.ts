@@ -252,6 +252,7 @@ const NOMES: Record<string, string> = {
   cotacao: 'Cotação dos investimentos',
   aluguel: 'Aluguéis',
   manutencao: 'Manutenção dos bens',
+  gestao: 'Gestora do patrimônio',
   parcela: 'Parcelas de financiamento',
   venda: 'Venda',
   corretagem: 'Corretagem',

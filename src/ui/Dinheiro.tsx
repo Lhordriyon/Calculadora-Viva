@@ -1,3 +1,4 @@
+import { Gestora } from './Gestora.tsx';
 import { Fragment } from 'preact';
 import { Portal } from './Horizontes.tsx';
 import { Sisic } from './Sisic.tsx';
@@ -106,7 +107,7 @@ function NegocioDaEmpresa({ vida, conteudo, emp, aoOperar }: { vida: EstadoVida;
   const chips = <T extends string | number>(rotulo: string, opcoes: readonly T[], atual: T, nome: (x: T) => string, op: (x: T) => Operacao) => (
     <div class="escolhas-origem" role="group" aria-label={rotulo}>
       {opcoes.map((x) => (
-        <button type="button" class="chip-origem" key={String(x)} aria-pressed={x === atual} disabled={x !== atual && pode(op(x)) !== null} onClick={() => x !== atual && aoOperar(op(x))}>
+        <button type="button" class="chip-origem" key={String(x)} aria-pressed={x === atual} aria-disabled={x !== atual && pode(op(x)) !== null} onClick={() => x !== atual && aoOperar(op(x))}>
           {nome(x)}
         </button>
       ))}
@@ -129,11 +130,11 @@ function NegocioDaEmpresa({ vida, conteudo, emp, aoOperar }: { vida: EstadoVida;
       {chips('Pesquisa', VERBAS, (VERBAS.find((v) => Math.abs(v - (n['pd'] ?? 0)) < 1e-9) ?? 0) as (typeof VERBAS)[number], pct, (x) => ({ tipo: 'verbas', marketing: n['marketing'] ?? 0, pd: x, empresa: id }))}
       <div class="escolhas-origem" role="group" aria-label="Obra">
         {[0.25, 0.5, 1].map((f) => (
-          <button type="button" class="chip-origem" key={f} disabled={pode({ tipo: 'expandir', fracao: f, empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'expandir', fracao: f, empresa: id })}>
+          <button type="button" class="chip-origem" key={f} aria-disabled={pode({ tipo: 'expandir', fracao: f, empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'expandir', fracao: f, empresa: id })}>
             Ampliar {pct(f)} · {formatarDinheiro(custoDaObra(conteudo, emp, f, vida))}
           </button>
         ))}
-        <button type="button" class="chip-origem" disabled={pode({ tipo: 'cortar', fracao: 0.25, empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'cortar', fracao: 0.25, empresa: id })}>
+        <button type="button" class="chip-origem" aria-disabled={pode({ tipo: 'cortar', fracao: 0.25, empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'cortar', fracao: 0.25, empresa: id })}>
           Cortar 25% e demitir
         </button>
       </div>
@@ -142,10 +143,10 @@ function NegocioDaEmpresa({ vida, conteudo, emp, aoOperar }: { vida: EstadoVida;
         <b>Banco.</b> {(n['divida'] ?? 0) >= 1 ? `Deve ${formatarDinheiro(n['divida'] ?? 0)}: paga o juro e 10% da dívida por ano, do caixa.` : `Empresta até ${formatarDinheiro(limiteDoBanco(conteudo, emp, vida))}, a ${(jurosDaEmpresa(vida) * 100).toFixed(1).replace('.', ',')}% ao ano acima da inflação.`}
       </p>
       <div class="escolhas-origem" role="group" aria-label="Banco">
-        <button type="button" class="chip-origem" disabled={limiteDoBanco(conteudo, emp, vida) < 1000 || pode({ tipo: 'emprestimo', valor: Math.floor(limiteDoBanco(conteudo, emp, vida)), empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'emprestimo', valor: Math.floor(limiteDoBanco(conteudo, emp, vida)), empresa: id })}>
+        <button type="button" class="chip-origem" aria-disabled={limiteDoBanco(conteudo, emp, vida) < 1000 || pode({ tipo: 'emprestimo', valor: Math.floor(limiteDoBanco(conteudo, emp, vida)), empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'emprestimo', valor: Math.floor(limiteDoBanco(conteudo, emp, vida)), empresa: id })}>
           Pegar {formatarDinheiro(limiteDoBanco(conteudo, emp, vida))}
         </button>
-        <button type="button" class="chip-origem" disabled={pode({ tipo: 'pagar', empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'pagar', empresa: id })}>
+        <button type="button" class="chip-origem" aria-disabled={pode({ tipo: 'pagar', empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'pagar', empresa: id })}>
           Pagar a dívida
         </button>
       </div>
@@ -153,7 +154,7 @@ function NegocioDaEmpresa({ vida, conteudo, emp, aoOperar }: { vida: EstadoVida;
         <b>Lobby.</b> Consultores em Brasília podem fazer o governo baixar os impostos nos próximos três anos. Se der certo, a notícia sai; se vazar, o escândalo também.
       </p>
       <div class="escolhas-origem" role="group" aria-label="Lobby">
-        <button type="button" class="chip-origem" disabled={pode({ tipo: 'lobby', empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'lobby', empresa: id })}>
+        <button type="button" class="chip-origem" aria-disabled={pode({ tipo: 'lobby', empresa: id }) !== null} onClick={() => aoOperar({ tipo: 'lobby', empresa: id })}>
           Contratar lobby · {formatarDinheiro(custoDoLobby(emp))}
         </button>
       </div>
@@ -162,7 +163,7 @@ function NegocioDaEmpresa({ vida, conteudo, emp, aoOperar }: { vida: EstadoVida;
       </p>
       <div class="escolhas-origem" role="group" aria-label="Exportar">
         {PARCEIROS.map((p) => (
-          <button type="button" class="chip-origem" key={p} aria-pressed={exporta === p} disabled={exporta !== p && pode({ tipo: 'exportar', para: p, empresa: id }) !== null} onClick={() => exporta !== p && aoOperar({ tipo: 'exportar', para: p, empresa: id })}>
+          <button type="button" class="chip-origem" key={p} aria-pressed={exporta === p} aria-disabled={exporta !== p && pode({ tipo: 'exportar', para: p, empresa: id }) !== null} onClick={() => exporta !== p && aoOperar({ tipo: 'exportar', para: p, empresa: id })}>
             {vida.entidades[p]?.nome ?? p}
           </button>
         ))}
@@ -834,7 +835,7 @@ function Tesouro({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
               {veio ? ` · ${veio}` : ''}
             </p>
             <div class="escolhas-origem">
-              <button type="button" class="chip-origem" disabled={motivoParaNaoOperar(vida, conteudo, vender) !== null} onClick={() => aoOperar(vender)}>
+              <button type="button" class="chip-origem" aria-disabled={motivoParaNaoOperar(vida, conteudo, vender) !== null} onClick={() => aoOperar(vender)}>
                 Vender por {formatarDinheiro(preco)}
               </button>
             </div>
@@ -982,10 +983,10 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                 )}
                 {ehImovel(d) && (
                   <>
-                    <button type="button" class="chip-origem" disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'reformar', bem: b.id }) !== null} onClick={() => aoOperar({ tipo: 'frente', acao: 'reformar', bem: b.id })}>
+                    <button type="button" class="chip-origem" aria-disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'reformar', bem: b.id }) !== null} onClick={() => aoOperar({ tipo: 'frente', acao: 'reformar', bem: b.id })}>
                       Reformar ({formatarDinheiro(custoDaReforma(b))})
                     </button>
-                    <button type="button" class="chip-origem" disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'abrir', bem: b.id }) !== null} onClick={() => aoOperar({ tipo: 'frente', acao: 'abrir', bem: b.id })}>
+                    <button type="button" class="chip-origem" aria-disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'abrir', bem: b.id }) !== null} onClick={() => aoOperar({ tipo: 'frente', acao: 'abrir', bem: b.id })}>
                       Abrir para o bairro ({formatarDinheiro(custoDeAbrir(b))})
                     </button>
                   </>
@@ -1201,7 +1202,7 @@ function Dividas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
               {veio ? ` · ${veio}` : ''}
             </p>
             <div class="escolhas-origem">
-              <button type="button" class="chip-origem" disabled={motivo !== null} onClick={() => aoOperar(quitar)}>
+              <button type="button" class="chip-origem" aria-disabled={motivo !== null} onClick={() => aoOperar(quitar)}>
                 {mao < 1 ? 'Sem dinheiro para pagar' : mao >= saldo ? `Quitar (${formatarDinheiro(saldo)})` : `Pagar ${formatarDinheiro(mao)}`}
               </button>
             </div>
@@ -1256,7 +1257,7 @@ function EntrePessoas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             </p>
             {devo && (
               <div class="escolhas-origem">
-                <button type="button" class="chip-origem" disabled={motivo !== null} onClick={() => aoOperar(quitar)}>
+                <button type="button" class="chip-origem" aria-disabled={motivo !== null} onClick={() => aoOperar(quitar)}>
                   {motivo === null ? `Quitar (${formatarDinheiro(ct.n['saldo'] ?? 0)})` : capitalizar(motivo)}
                 </button>
               </div>
@@ -1335,9 +1336,11 @@ export function Dinheiro({ iniciarEmpresas, aoHorizonte, aoExpansao, vida, conte
       </>}
       {aba === 'Investir' && <>
         <Investimentos vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
+        <Gestora vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         {(vida.idade >= 18 || titulosDe(vida).length > 0) && <Tesouro vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
       </>}
       {aba === 'Bens' && <Bens vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
+      {aba === 'Bens' && <Gestora vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
         <div class="acoes">
           <button class="botao secundario" type="button" onClick={aoFechar}>
             Voltar

@@ -194,7 +194,7 @@ export function anoDaDupla(e: EstadoVida, c: Conteudo, mercado?: Partial<Record<
   if (quitadas > 0) feitos.push(quitadas === 1 ? 'quitou a dívida de uma empresa' : `quitou a dívida de ${quitadas} empresas`);
   // O negócio que queima dinheiro: vendido inteiro (um por ano; a empresa de perto é de quem joga).
   // O negócio novo não é julgado: toda empresa começa no prejuízo, e a dupla espera três anos.
-  const ruim = grupo.find((x) => x.id !== 'empresa' && !x.q['holding'] && e.ano - (x.nascimento ?? e.ano) >= CRIVO.idadeParaJulgar && (x.n['receita'] ?? 0) > 0 && retornoDe(x) <= CRIVO.perdaQueVende && donaDe(x)[0] === '#');
+  const ruim = grupo.find((x) => x.id !== 'empresa' && !x.q['holding'] && !x.t['gestao'] && e.ano - (x.nascimento ?? e.ano) >= CRIVO.idadeParaJulgar && (x.n['receita'] ?? 0) > 0 && retornoDe(x) <= CRIVO.perdaQueVende && donaDe(x)[0] === '#');
   if (ruim) {
     const op: OperacaoGrupo = { tipo: 'venderParticipacao', empresa: ruim.id, fracao: 1 };
     if (motivoParaNaoOperarGrupo(e, c, op) === null) {

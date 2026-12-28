@@ -53,7 +53,7 @@ export function ehOperacaoDeGrupo(op: { tipo: string }): op is OperacaoGrupo {
 }
 
 /** O capital mínimo de uma holding: a estrutura de um ano mais um pouco. */
-export const CAPITAL_MINIMO_HOLDING = 200_000;
+export const CAPITAL_MINIMO_HOLDING = 10_000;
 
 /** A empresa viva com esse id, se for uma empresa. */
 function viva(e: EstadoVida, id: string | undefined): Entidade | undefined {
@@ -99,7 +99,7 @@ export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: Operaca
       if (!lugarLivre(e)) return `já são ${MAX_EMPRESAS} empresas no grupo`;
       if (!e.entidades['empresa'] || e.entidades['empresa']!.vivo === false) return 'a holding precisa ter o que controlar: abra uma empresa antes';
       if (!(op.valor >= CAPITAL_MINIMO_HOLDING)) return `o capital mínimo de uma holding é ${formatarDinheiro(CAPITAL_MINIMO_HOLDING)}`;
-      return op.valor > liquidoDe(e) + 0.5 ? 'não há tanto dinheiro' : null;
+      return op.valor > liquidoDe(e) + 0.5 ? `faltam ${formatarDinheiro(op.valor - liquidoDe(e))} na sua conta e nos seus investimentos` : null;
     case 'paraAHolding': {
       const emp = viva(e, op.empresa);
       const holding = viva(e, op.holding);

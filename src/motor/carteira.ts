@@ -35,6 +35,7 @@ import { ehOperacaoDeCoroa, motivoParaNaoOperarCoroa, operarCoroa, type Operacao
 import { ehOperacaoDePromissoria, motivoParaNaoOperarPromissoria, operarPromissoria, type OperacaoPromissoria } from './promissorias.ts';
 import { ehOperacaoDePrazo, motivoParaNaoResponder, responder, type OperacaoPrazo } from './prazos.ts';
 import { ehOperacaoDeProjeto, motivoParaNaoOperarProjeto, operarProjeto, type OperacaoProjeto } from './projetos.ts';
+import { ehOperacaoDaGestora, motivoParaNaoOperarGestora, operarGestora, type OperacaoGestora } from './gestora.ts';
 import { ehOperacaoDeNegocio, motivoParaNaoOperarNegocio, operarNegocio, type OperacaoNegocio } from './negocio.ts';
 import { ehOperacaoDeDefesa, motivoParaNaoOperarDefesa, operarDefesa, REF_DA_ENCOMENDA, REF_DA_PAZ, type OperacaoDefesa } from './guerra.ts';
 import { anotar, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
@@ -112,6 +113,7 @@ export type Operacao =
   | { tipo: 'perfil'; perfil: Perfil; rebalancear: boolean }
   /** Troca o padrão de vida: quanto da sobra de cada ano vira gasto. */
   | { tipo: 'padrao'; padrao: Padrao }
+  | OperacaoGestora
   | OperacaoBem
   | OperacaoTesouro
   | OperacaoDivida
@@ -152,6 +154,7 @@ export function motivoParaNaoOperar(e: EstadoVida, deHoje: Conteudo, op: Operaca
   if (ehOperacaoDeGovernanca(op)) return motivoParaNaoOperarGovernanca(e, op);
   if (ehOperacaoDeEmpresa(op)) return motivoParaNaoOperarEmpresa(e, c, op);
   if (ehOperacaoDeNegocio(op)) return motivoParaNaoOperarNegocio(e, c, op);
+  if (ehOperacaoDaGestora(op)) return motivoParaNaoOperarGestora(e, op);
   if (ehOperacaoDeBem(op)) return motivoParaNaoOperarBem(e, c, op);
   if (ehOperacaoDeTesouro(op)) return motivoParaNaoOperarTesouro(e, op);
   if (ehOperacaoDeDivida(op)) return motivoParaNaoOperarDivida(e, op);
@@ -236,6 +239,7 @@ function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   if (ehOperacaoDeGovernanca(op)) return lancarCom('governanca', () => operarGovernanca(e, op, reg));
   if (ehOperacaoDeEmpresa(op)) return lancarCom('empresa', (id) => operarEmpresa(e, c, op, reg, id));
   if (ehOperacaoDeNegocio(op)) return lancarCom('negocio', () => operarNegocio(e, c, op, reg, nomeDaEmpresaDe(e, op.empresa)));
+  if (ehOperacaoDaGestora(op)) return lancarCom('gestora', (id) => operarGestora(e, c, op, reg, id));
   if (ehOperacaoDeBem(op)) return lancarCom('bens', (id) => operarBem(e, c, op, reg, id));
   if (ehOperacaoDeTesouro(op)) return lancarCom('tesouro', (id) => operarTesouro(e, op, reg, id));
   if (ehOperacaoDeDivida(op)) return lancarCom('divida', (id) => operarDivida(e, c, op, reg, id));

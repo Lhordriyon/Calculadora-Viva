@@ -56,7 +56,7 @@ function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: 
           const op: Operacao = { tipo: 'testamento', para: o.para };
           const motivo = o.para === atual ? null : motivoParaNaoOperar(vida, conteudo, op);
           return (
-            <button type="button" class="chip-origem" key={o.para || 'lei'} aria-pressed={o.para === atual} disabled={motivo !== null} onClick={() => o.para !== atual && aoOperar(op)}>
+            <button type="button" class="chip-origem" key={o.para || 'lei'} aria-pressed={o.para === atual} aria-disabled={motivo !== null} onClick={() => o.para !== atual && aoOperar(op)}>
               {o.rotulo}
             </button>
           );

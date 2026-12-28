@@ -662,6 +662,114 @@
     ]
   },
   {
+    "id": "o_primeiro_cliente_de_fora",
+    "peso": 14,
+    "idade": [25, 80],
+    "condicoes": {
+      "empresa.gestao": [
+        "cuidar",
+        "crescer"
+      ]
+    },
+    "texto": "Seu Osvaldo, da barraca de pastel, soube que {empresa:o|a} {empresa} cuida do seu dinheiro. Ele abriu uma lata de biscoito em cima da mesa: trinta anos de feira, em notas dobradas. Quer que cuidem do dele também.",
+    "resumo": "recebeu o primeiro cliente de fora na gestora",
+    "escolhas": [
+      {
+        "texto": "Aceitar e explicar o risco",
+        "resumo": "aceitou cuidar das economias de Seu Osvaldo, com o risco explicado",
+        "resultado": {
+          "texto": "Você desenhou o risco num guardanapo. Ele guardou o guardanapo na lata vazia e trouxe a feira inteira no mês seguinte.",
+          "efeitos": {
+            "empresa.marca": 5,
+            "empresa.tracao": 1,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Prometer que vai render muito",
+        "resumo": "prometeu a Seu Osvaldo um rendimento que não controlava",
+        "teste": {
+          "chance": 0.45
+        },
+        "sucesso": {
+          "texto": "O ano foi bom e ele contou a todo mundo. Agora há uma fila de latas de biscoito na recepção.",
+          "resumo": "prometeu demais a Seu Osvaldo e teve sorte",
+          "efeitos": {
+            "empresa.marca": 4,
+            "empresa.tracao": 3
+          }
+        },
+        "fracasso": {
+          "texto": "O ano foi ruim. Ele não gritou. Pediu a lata de volta, e isso doeu mais.",
+          "resumo": "prometeu demais a Seu Osvaldo e perdeu a confiança dele",
+          "efeitos": {
+            "empresa.marca": -6,
+            "empresa.tracao": -1,
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que ela só cuida do que é seu",
+        "resumo": "manteve a gestora só para o próprio patrimônio",
+        "resultado": {
+          "texto": "Ele fechou a lata e agradeceu. O pastel que ele deixou na mesa era de queijo.",
+          "efeitos": {
+            "eu.influencia": -1,
+            "empresa.dependencia": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_lista_do_que_e_seu",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.valor": true
+    },
+    "texto": "A gestora terminou a lista de tudo o que é seu. No fim, um lote que o seu avô comprou e esqueceu. Dona Neide mora nele há trinta e um anos. Tem horta, neto e um portão que ela pintou de azul.",
+    "resumo": "descobriu, na lista da gestora, um lote com gente morando",
+    "escolhas": [
+      {
+        "texto": "Passar o lote para o nome dela",
+        "resumo": "passou para o nome de Dona Neide o lote onde ela morava",
+        "resultado": {
+          "texto": "No cartório, ela assinou devagar, letra por letra. Em casa, pintou o portão de novo, porque agora era dela.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.influencia": 2,
+            "dinheiro": -4000
+          }
+        }
+      },
+      {
+        "texto": "Fazer um contrato com aluguel baixo",
+        "resumo": "cobrou um aluguel baixo de Dona Neide",
+        "resultado": {
+          "texto": "Ela paga todo dia cinco, com um saco de couve junto. A gestora não sabe onde lançar a couve.",
+          "efeitos": {
+            "felicidade": 1,
+            "dinheiro": 3600
+          }
+        }
+      },
+      {
+        "texto": "Vender o lote",
+        "resumo": "vendeu o lote onde Dona Neide morava",
+        "resultado": {
+          "texto": "O comprador deu noventa dias. Ela levou a horta em baldes. O portão azul ficou, porque não abria mais.",
+          "efeitos": {
+            "dinheiro": 60000,
+            "felicidade": -4,
+            "eu.influencia": -2
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "a_diretora_e_a_obra",
     "apenasAgendado": true,
     "condicoes": {

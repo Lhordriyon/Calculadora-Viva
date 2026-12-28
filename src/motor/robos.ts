@@ -956,6 +956,8 @@ function decidirEmpresa(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng:
   const liquido = liquidoDe(e);
   const idade = e.idade;
   const setores = setoresDeEmpresa(c).map((s) => s.id);
+  // Quem é cauteloso e junta patrimônio entrega os bens e os investimentos a uma gestora própria (I-310).
+  if (estrategia === 'cautelosa' && idade >= 35 && idade <= 60 && liquido >= 600_000 && pode(e, c, { tipo: 'gestora', acao: 'abrir', valor: 30_000 })) return [{ tipo: 'gestora', acao: 'abrir', valor: 30_000 }];
   if (!emp) {
     if (estrategia === 'arriscada' && idade >= 22 && idade <= 45 && liquido >= 20000) {
       const setor = e.entidades['eu']!.t['setor'] ?? '';

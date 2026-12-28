@@ -18,7 +18,7 @@ import { distribuicao, remunerar } from './mandato-sisic.ts';
 import { donaDe, empresaDoRegistro, parteEfetiva, refDaEmpresa, todasAsEmpresas } from './campos.ts';
 import { movimentar } from './economia.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
-import { HOLDING } from './regras.ts';
+import { estruturaDaHolding } from './campos.ts';
 import { ehDeApoio } from './unidades.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -172,7 +172,7 @@ function dividendosRecebidos(reg: readonly Mudanca[], id: string): number {
 export function anoDaHolding(e: EstadoVida, reg: Mudanca[], emp: Entidade): void {
   const id = emp.id;
   const recebido = dividendosRecebidos(reg, id);
-  const custo = Math.min(Math.max(0, emp.n['caixa'] ?? 0), HOLDING.estrutura);
+  const custo = Math.min(Math.max(0, emp.n['caixa'] ?? 0), estruturaDaHolding(e, emp));
   if (custo >= 1) somar(e, reg, id, 'caixa', -custo, 'custos', 'mercado');
   const lucro = remunerar(e, reg, emp, recebido - custo, custo);
   definirNumero(e, reg, id, 'receita', recebido, 'negocio');

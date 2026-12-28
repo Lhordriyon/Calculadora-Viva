@@ -381,7 +381,7 @@ export const caixaSolto = (e: EstadoVida, x: Entidade): number => Math.max(0, (x
 /** O que uma empresa guarda antes de gastar por conta própria: os meses de custos e o que está preso. */
 export function reservaOperacional(e: EstadoVida, emp: Entidade, custos = (emp.n['receita'] ?? 0) - (emp.n['lucro'] ?? 0)): number {
   const preso = presoDe(e, emp);
-  if (emp.q['holding']) return HOLDING.estrutura * 1.25 + preso;
+  if (emp.q['holding']) return estruturaDaHolding(e, emp) * 1.25 + preso;
   const pais = e.entidades['pais'];
   const meses = pais?.q['crise'] ? 6 : pais?.q['recessao'] || (emp.n['divida'] ?? 0) > 0 ? 4 : 3;
   const perfil = e.entidades.eu?.t.sisic === 'geral' && e.entidades.eu?.t.prioridade_v;
@@ -582,6 +582,8 @@ const EMPRESA: Record<string, DefCampo> = {
   salario: { tipo: 'texto', sistema: 'carreira' },
   /** O país de fora para onde ela vende ('' = só aqui). */
   exporta: { tipo: 'texto', sistema: 'mundo' },
+  /** A ordem de quem joga à empresa que cuida do patrimônio dele (gestora.ts): 'cuidar' ou 'crescer'; '' = não cuida. */
+  gestao: { tipo: 'texto', sistema: 'dinheiro' },
   /** O ritmo em que ela vem crescendo, em % ao ano: muda devagar, e tocar a empresa empurra para cima. */
   tracao: { tipo: 'num', sistema: 'carreira', limites: [-30, 80] },
   /** A parte de quem joga (1 = toda; sócios e investidores ficam com o resto). */
@@ -799,6 +801,10 @@ export function todasAsEmpresas(e: EstadoVida): Entidade[] {
 export const VALORES_DAS_FRENTES = ['fr_rede', 'fr_espaco', 'fr_patentes'] as const;
 export const valorDasFrentes = (emp: Entidade): number => VALORES_DAS_FRENTES.reduce((s, k) => s + Math.max(0, emp.n[k] ?? 0), 0);
 
+/** O que a holding gasta por ano com contador, advogado e sede: 1% do que ela junta, com um piso e um teto (I-311). */
+export function estruturaDaHolding(e: EstadoVida, emp: Entidade): number {
+  return Math.min(HOLDING.estrutura, Math.max(HOLDING.minimo, (Math.max(0, emp.n['caixa'] ?? 0) + valorDasParticipacoes(e, emp)) * HOLDING.parte));
+}
 /** O que a empresa tem além do negócio dela: o que montou nas frentes e as participações em outras (a holding), de baixo para cima e pela parte de cada uma. */
 export function valorDasParticipacoes(e: EstadoVida, emp: Entidade, visitadas: ReadonlySet<string> = new Set()): number {
   if (visitadas.has(emp.id)) return 0;

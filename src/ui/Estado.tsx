@@ -110,6 +110,9 @@ export function Licitacoes(p: PropsDaFrente) {
         </div>
         <p class="nota">{PRECOS_DO_LANCE[preco].frase}</p>
       </div>
+      {abertos.length < 2 && editais.length > 1 && (
+        <p class="nota">Quando houver mais de um edital ao seu alcance, aparece aqui o botão que disputa todos de uma vez. Hoje {abertos.length === 1 ? 'só um está' : 'nenhum está'} ao alcance; o motivo dos outros vem embaixo de cada um.</p>
+      )}
       {abertos.length > 1 && (
         <button type="button" class="botao" style="margin-bottom: 10px" onClick={() => (setPedidos(abertos.map((x) => x.obra.id)), p.aoOperar(abertos.map((x): Operacao => ({ tipo: 'frente', acao: 'lance', id: x.obra.id, preco }))))}>
           Disputar os {abertos.length} de uma vez

@@ -41,7 +41,7 @@ export function Escolha<T extends string | number>({
         {opcoes.map((o) => {
           const ordem: Operacao = { tipo: 'frente', ...op(o.valor) };
           return (
-            <button type="button" class="chip-origem" key={o.valor} aria-pressed={o.valor === atual} disabled={o.valor !== atual && motivoParaNaoOperar(p.vida, p.conteudo, ordem) !== null} onClick={() => o.valor !== atual && p.aoOperar(ordem)}>
+            <button type="button" class="chip-origem" key={o.valor} aria-pressed={o.valor === atual} aria-disabled={o.valor !== atual && motivoParaNaoOperar(p.vida, p.conteudo, ordem) !== null} onClick={() => o.valor !== atual && p.aoOperar(ordem)}>
               {o.nome}
             </button>
           );

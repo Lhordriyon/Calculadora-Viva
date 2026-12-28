@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20funciona%20jogando-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1555-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1557-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -21,6 +21,9 @@ O dono jogou, e várias coisas prontas não apareciam. Agora cada regra é confe
 
 - **As grandes decisões esperam você.** Casar, ter mais um filho, a transferência da firma, ajudar um amigo: dá para pedir um tempo. Responda quando quiser. Se o prazo passar, a vida responde sozinha.
 - **O conselho faz o dinheiro trabalhar.** Ele vende estrutura parada, financia a empresa que tem fila, compra e abre negócios. Na linha do tempo, toque em "As contas do ano" para ver quanto as empresas geraram e para onde foi.
+- **Todo botão responde.** O que não dá para fazer agora diz por quê, na hora do toque. Antes, a escolha só ficava apagada.
+- **Holding para quem está começando.** Custa a partir de R$ 10 mil, a estrutura cresce com o grupo, e um toque cria a holding e põe todas as suas empresas dentro.
+- **Gestora do patrimônio.** Uma empresa sua que aluga o imóvel parado, aplica o que sobra na conta e, se você deixar, compra imóveis para alugar.
 - **O caixa do grupo num toque.** Em Expansão, "Juntar" traz o que está livre em todas as empresas para a que paga as grandes obras.
 - **Até 60 empresas** (eram 24), cada filial com o ramo no nome.
 - **A construtora de fora disputa obra aqui,** em consórcio com quem é daqui.

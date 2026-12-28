@@ -49,7 +49,7 @@ function Negociacao({vida,x,aoOperar}:Props & {x:Entidade}) {
         {o.semOferta && <p class="nota">Só {percentual(o.lote)} está à venda agora. Chegar a {percentual(o.meta)} depende de outro sócio querer vender.</p>}
         {o.falta>0 && <p class="nota">Para chegar a {percentual(o.meta)} ainda faltariam {reais(o.falta)}.</p>}
       </>}
-      <button class="botao secundario" type="button" disabled={!!vida.pendente || vida.idade<18}
+      <button class="botao secundario" type="button"
         onClick={()=>{ if(!sim)return confirmar(chave); confirmar(''); aoOperar({tipo:'horizonte',acao:'lote',empresa:x.id,meta:objetivo,...(paga ? {paga} : {})}); }}>
         {sim ? 'Confirmar compra' : 'Comprar esta parte'}
       </button>
@@ -61,7 +61,7 @@ function Negociacao({vida,x,aoOperar}:Props & {x:Entidade}) {
         <p>{reais(aporte)} da sua conta para o caixa de {x.nome}, em troca de ações novas. Você chega a 51%.</p>
         {aporte>liquidoDe(vida) ? <p class="nota">Você não tem esse dinheiro.</p> : <>
           {pedido===chavePessoal && <p>O dinheiro sai da sua conta e, se faltar, do que você tem investido. Confirma?</p>}
-          <button type="button" class="botao secundario" disabled={!!vida.pendente || vida.idade<18}
+          <button type="button" class="botao secundario"
             onClick={()=>{if(pedido!==chavePessoal)return confirmar(chavePessoal); confirmar('');aoOperar({tipo:'aportar',empresa:x.id,valor:aporte})}}>
             {pedido===chavePessoal ? 'Confirmar com o meu dinheiro' : 'Pôr o meu dinheiro'}</button>
           {pedido===chavePessoal && <button type="button" class="botao secundario" onClick={()=>confirmar('')}>Cancelar</button>}
@@ -118,7 +118,7 @@ export function Participacoes({vida,aoOperar}:Props) {
       <summary>Quem manda em cada empresa</summary>
       {geral && <>
         <div class="v-abas" role="group" aria-label="Até quanto o conselho compra">{METAS.map(p=>
-          <button type="button" key={p} aria-pressed={p===meta} disabled={!!vida.pendente} onClick={()=>aoOperar({tipo:'horizonte',acao:'controle',meta:p})}>{p?p+'%':'Não comprar'}</button>)}</div>
+          <button type="button" key={p} aria-pressed={p===meta} onClick={()=>aoOperar({tipo:'horizonte',acao:'controle',meta:p})}>{p?p+'%':'Não comprar'}</button>)}</div>
         <p class="nota">Até quanto de cada empresa o conselho compra para você. Com 51%, você já manda; o resto só aumenta a sua parte no lucro.</p>
       </>}
       {comSocios.map(x=><EmpresaComSocios key={x.id} vida={vida} x={x} aoOperar={aoOperar} />)}
@@ -157,7 +157,7 @@ export function UniaoNacional({vida,conteudo,aoOperar}:Props & {conteudo:Conteud
         {p.motivo ? <p class="nota">{p.motivo}</p> : <>
           {p.depois<=.5 && <p class="ruim"><b>Você deixa de mandar na empresa. Para voltar, vai precisar de caixa e de quem venda.</b></p>}
           {sim && <p>Juntar com {alvo.nome} por {reais(p.valor)}? As dívidas dela vêm junto.</p>}
-          <button class="botao" type="button" disabled={!!vida.pendente || vida.idade<18} onClick={()=>{
+          <button class="botao" type="button" onClick={()=>{
             if(!sim)return confirmar(chave); confirmar('');aoOperar({tipo:'horizonte',...op});
           }}>{sim?'Confirmar fusão':'Propor a fusão'}</button>
           {sim && <button type="button" class="botao secundario" onClick={()=>confirmar('')}>Deixar para lá</button>}

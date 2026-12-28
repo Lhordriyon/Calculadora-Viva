@@ -50,6 +50,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 
 O que está abaixo é o histórico das missões anteriores.
+- [x] Todo toque responde, a holding de quem começa e a gestora do patrimônio (28/12, I-310 a I-312)
 
 ## A missão "Universo de bolso" (12/10/2026)
 

@@ -68,7 +68,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
       <div class="v-abas" role="group" aria-label="O que o conselho pode decidir">{NIVEIS.map(nivel => {
         const op = { tipo: 'sisic' as const, ativo: nivel !== '', completo: nivel === 'geral', parcial: nivel === 'parcial' };
         const motivo = nivel === mandato ? null : motivoParaNaoOperar(vida, conteudo, op);
-        return <button key={nivel} type="button" aria-pressed={nivel === mandato} disabled={!!motivo} title={motivo ?? ''}
+        return <button key={nivel} type="button" aria-pressed={nivel === mandato} aria-disabled={!!motivo}
           onClick={() => nivel !== mandato && aoOperar(op)}>{NOMES[nivel]}</button>;
       })}</div>
       <p class="nota">{sozinhas > 0 ? `O conselho está fora. ${sozinhas === 1 ? 'Uma empresa tem diretoria que decide' : `${sozinhas} empresas têm diretoria que decide`} sozinha: para mudar, abra a empresa na estrutura do grupo.` : EXPLICA[mandato]}{ativo && ` Você recebe até 8% da sua parte no lucro como salário${fluxo.pago >= 100 ? `: ${reais(fluxo.pago)} neste ano` : ', quando sobra caixa'}.`}</p>
@@ -97,7 +97,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
       {ativo && <details>
         <summary>O que o conselho põe na frente</summary>
         <div class="v-abas">{(['caixa', 'equilibrio', 'crescer'] as const).map((via, i) =>
-          <button key={via} type="button" disabled={!!vida.pendente} aria-pressed={perfil === via} onClick={() => aoOperar({ tipo: 'horizonte', acao: 'prioridade', via })}>{['Proteger', 'Equilibrar', 'Crescer'][i]}</button>)}</div>
+          <button key={via} type="button" aria-pressed={perfil === via} onClick={() => perfil !== via && aoOperar({ tipo: 'horizonte', acao: 'prioridade', via })}>{['Proteger', 'Equilibrar', 'Crescer'][i]}</button>)}</div>
         <p class="nota">{perfil === 'caixa' ? 'Mais três meses de custos guardados, e só entra em negócio que renda bem.' : perfil === 'crescer' ? 'Guarda menos e aceita render menos para crescer. Um ano ruim pega o caixa mais vazio.' : 'Guarda uns meses de custos e investe o resto no que paga o próprio risco.'}</p>
       </details>}
       <details>
@@ -105,7 +105,7 @@ export function Sisic({ vida, conteudo, aoOperar }: Props) {
         {perspectivas.map(([nome, papel]) => <p class="nota" key={nome}><b>{nome}</b> · {papel}</p>)}
         {ativo && PASTAS.map(pasta => <div key={pasta}>
           <p class="nota"><b>{CADEIRAS[pasta].nome}</b> · {CADEIRAS[pasta].pasta}. {CADEIRAS[pasta].efeito}</p>
-          <button class="botao secundario" type="button" disabled={!!motivoParaNaoOperar(vida, conteudo, { tipo: 'horizonte', acao: 'cadeira', pasta })}
+          <button class="botao secundario" type="button" aria-disabled={!!motivoParaNaoOperar(vida, conteudo, { tipo: 'horizonte', acao: 'cadeira', pasta })}
             onClick={() => aoOperar({ tipo: 'horizonte', acao: 'cadeira', pasta })}>{cadeira(vida, pasta) ? 'Dispensar' : 'Convidar para o conselho'}</button>
         </div>)}
         <p class="nota ensina">Cada investimento precisa da maioria dos votos. Os conselheiros são personagens inventados.</p>

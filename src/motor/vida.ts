@@ -32,6 +32,7 @@ import { regraDasDividas } from './dividas.ts';
 import { anoDasPromissorias } from './promissorias.ts';
 import { anoDosProjetos } from './projetos.ts';
 import { anoDosSegredos } from './segredos.ts';
+import { anoDaGestora } from './gestora.ts';
 import { regraDoTesouro } from './tesouro.ts';
 import { regraDaCoroa } from './coroa.ts';
 import { regraDaPesquisa } from './pesquisa.ts';
@@ -322,6 +323,8 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   // As frentes (frente-operar.ts): o bônus, a pesquisa, o mundo, o espaço, o Estado e os planos das pessoas.
   frentes: (x) => anoDasFrentes(x.e, x.c),
   bens: (x) => regraDosBens(x.e, x.c, x.reg),
+  // Quem cuida do patrimônio de quem joga (gestora.ts), depois do ano dos bens.
+  gestora: (x) => anoDaGestora(x.e, x.c, x.reg),
   // Os títulos do Tesouro: o cupom do ano cai na conta e o que venceu volta (tesouro.ts).
   tesouro: (x) => regraDoTesouro(x.e, x.reg),
   // As dívidas no fim do ano (dividas.ts): a parcela do acordo, o limite, o que caduca e o nome.

@@ -5,3 +5,4 @@ Toda vez que um arquivo da lei muda, a Themis escreve aqui o que mudou e por qu�
 | Dia | O que mudou | Por quê |
 |---|---|---|
 | 2026-12-28 | `docs/visao/constituicao.md`, `src/motor/livro.ts`, `src/motor/contas.ts`, `src/motor/invariantes.ts`, `src/motor/nomos.ts`, `test/petra.test.ts` | O primeiro selo: a lei como estava em 28/12, com o portão do Nomos e os erros plantados |
+| 2026-12-28 | `src/motor/contas.ts` | o extrato ganha o nome da linha da gestora do patrimônio (I-310) |

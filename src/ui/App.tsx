@@ -165,6 +165,8 @@ export function App() {
   // O pedido da cópia antes da troca da chave do app: decidido uma vez, ao abrir com uma vida em andamento.
   const [pedeCopia, setPedeCopia] = useState(() => pedirACopia(NO_APP, Boolean(save.vida)));
   const avisouDoSave = useRef(false);
+  const [recado, setRecado] = useState<string | null>(null);
+  const relogioDoRecado = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
     avisarSeNaoGravar(() => {
       if (avisouDoSave.current) return;
@@ -296,6 +298,12 @@ export function App() {
     });
   }
 
+  function dizer(texto: string) {
+    clearTimeout(relogioDoRecado.current);
+    setRecado(texto);
+    relogioDoRecado.current = setTimeout(() => setRecado(null), 5000);
+  }
+
   /** Mexer no dinheiro, comprar, tentar vaga e se candidatar não gastam a ficha do ano nem passam o tempo. */
   function operarDinheiro(pedido: Operacao | Operacao[]) {
     if (!vida?.vivo) return;
@@ -303,10 +311,15 @@ export function App() {
     const ops = Array.isArray(pedido) ? pedido : [pedido];
     const nova = copiarVida(vida);
     const feitas: Operacao[] = [];
+    let porque: string | null = null;
     try {
       for (const op of ops) {
         // A ordem que não cabe mais (o caixa acabou na anterior) fica de fora; as outras valem.
-        if (motivoParaNaoOperar(nova, conteudo, op)) continue;
+        const motivo = motivoParaNaoOperar(nova, conteudo, op);
+        if (motivo) {
+          porque ??= motivo;
+          continue;
+        }
         operar(nova, conteudo, op);
         feitas.push(op);
       }
@@ -314,7 +327,9 @@ export function App() {
       return;
     }
     const [primeira, ...outras] = feitas.map((op): Comando => ({ t: 'operar', op }));
-    if (!primeira) return;
+    // Nenhum toque fica sem resposta: a ordem que não cabe diz por quê (o dono, 28/12: "clico no botão e não muda").
+    if (!primeira) return porque ? dizer(`Agora não: ${porque}.`) : undefined;
+    setRecado(null);
     // A jogada conta uma história: a folha fecha para ela aparecer na linha do tempo (e uma ida à Lua pode acabar a vida).
     if (feitas.some((op) => op.tipo === 'jogada') || nova.pendente) setFolha(null);
     concluir(nova, primeira, ...outras);
@@ -444,6 +459,13 @@ export function App() {
           )}
           {tropeco.erro && <p class="meta tropeco-erro">O erro: {tropeco.erro}</p>}
         </Folha>
+      )}
+      {recado && (
+        <div role="alert">
+          <button type="button" class="recado" onClick={() => setRecado(null)}>
+            {recado}
+          </button>
+        </div>
       )}
       {pedeCopia && !save.aviso && folha === null && !tropeco && <GuardarCopia texto={() => escreverSave(save)} aoFechar={() => setPedeCopia(false)} />}
       {save.aviso && folha === null && !tropeco && (

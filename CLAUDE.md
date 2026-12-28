@@ -142,6 +142,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   carteira.ts          investimentos por classe, mercado do ano, perfil, operações da folha Dinheiro
   empresa.ts           o grupo de quem joga (até 60 empresas): abrir, crescer, retirar, aportar, vender, comprar a concorrente (o controle, sem fundir; o Cade), fundir, bolsa (emitir, recomprar, a oferta hostil e a oferta contra quem perdeu a maioria), a mesa de quem manda, quebrar
   societario.ts        a empresa como pessoa jurídica: o número permanente, a dona e a sócia, a parte efetiva, nenhum ciclo, os dividendos que sobem pela propriedade, a holding, a diluição pelo aporte e as participações que sobem quando a dona sai
+  gestora.ts           a gestora do patrimônio (I-310): a empresa de finanças que aluga o imóvel parado, aplica a sobra da conta, compra para alugar com ordem e cobra o serviço
   grupo.ts             as decisões de estrutura: criar a holding, pôr uma empresa nela, fundar a subsidiária, aportar nela, mandar o lucro para cima, vender parte ou a subsidiária inteira (que continua viva fora do grupo)
   unidades.ts          as unidades operacionais (a fábrica, a loja, o laboratório, o centro de distribuição): a capacidade da empresa como soma das que produzem, a cidade, a obra, e construir, fechar, vender e transferir
   concorrentes.ts      as concorrentes de verdade nos setores do grupo: abrir, o ano delas (o mesmo negócio), as decisões (a heurística do gestor e a reação a quem joga), a guerra de preços, a quebra, as partes do mercado com o resto
