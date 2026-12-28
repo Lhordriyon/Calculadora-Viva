@@ -4,7 +4,8 @@ import { carregarConteudo } from '../scripts/disco.ts';
 import { aplicarEfeitos } from '../src/motor/efeitos.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
-import { verificarReferencias, type Problema } from '../src/motor/validacao.ts';
+import type { Problema } from '../src/motor/conteudo.ts';
+import { verificarReferencias } from '../src/motor/validacao.ts';
 import { nascer } from '../src/motor/vida.ts';
 import { conteudoCom, escolhaSimples, passo } from './apoio.ts';
 
@@ -38,7 +39,7 @@ describe('quem morreu fica fora dos efeitos', () => {
     }
   });
   it('o validador recusa a cena sobre quem morreu que muda o que essa pessoa sente', () => {
-    const s = { id: 'x_morto', ator: ['mae'], condicoes: { 'ator.vivo': false }, texto: 'Você sonhou com {ator.quem}.', resumo: 'sonhou', escolhas: [escolhaSimples('Lembrar', { 'ator.vinculo': 3, felicidade: 1 })] };
+    const s = { id: 'x_morto', idade: [20, 60], ator: ['mae'], condicoes: { 'ator.vivo': false }, texto: 'Você sonhou com {ator.quem}.', resumo: 'sonhou', escolhas: [escolhaSimples('Lembrar', { 'ator.vinculo': 3, felicidade: 1 })] };
     const problemas: Problema[] = [];
     verificarReferencias(conteudoCom([s]), problemas);
     expect(JSON.stringify(problemas)).toMatch(/quem morreu não sente mais nada/);
