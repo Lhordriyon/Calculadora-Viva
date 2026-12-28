@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Emprego com vaga · 28/12/2026
+
+- **Vagas por ofício e por cidade (I-292, `vagas.ts`):** cada profissão abre um tanto de vagas por ano onde você mora, pelo tamanho da cidade, pelo ramo que é forte nela e pelo desemprego do lugar. Antes o desemprego da cidade demitia, mas não atrapalhava quem procurava.
+- **A fila:** quem não passa sabe em que lugar ficou, e quem tenta de novo passa na frente. Mudar de cidade recomeça a fila.
+- **O concurso não abre todo ano**, e a folha Carreira diz onde o ramo é mais forte.
+- **Medida (800 vidas):** quem trabalha continua em 90% dos anos, e quem tem ofício, em 62%.
+
 ## A pobreza pesa no corpo · 28/12/2026
 
 - **O corpo de quem cresceu sem (I-292, `vida.ts › alvoDoCorpo`):** até os 25, a saúde cresce até onde a casa deixou. O pai ou a mãe sem trabalho tira mais; a saúde pública do país encolhe a diferença.

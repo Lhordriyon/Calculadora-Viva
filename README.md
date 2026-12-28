@@ -23,6 +23,7 @@ Seis em cada dez vidas chegavam aos 45 sem filhos, e quase nunca por escolha: ni
 - **De quem você gosta.** Dá para escolher na origem: mulheres, homens ou todos. O casal do mesmo gênero tem a própria conversa, com a fila da adoção e a clínica.
 - **Os sobrinhos são gente.** Os filhos dos seus irmãos têm nome e idade na folha Família. Sem filhos, o mais velho deles continua a história, e é a mesma pessoa que você viu nascer.
 - **O dinheiro da herança fecha.** O que você deixa é a soma do que cada um recebe, mais o imposto.
+- **O emprego tem vaga.** Cada ofício abre um tanto por ano na sua cidade, com gente na fila. Quem não passa sabe em que lugar ficou, e quem volta passa na frente. A folha Carreira diz onde o seu ramo é mais forte.
 - **Nascer pobre pesa.** O corpo cresce até onde a casa deixou, e o ano em que falta comida cobra depois. Quem nasce na extrema pobreza vive uns oito anos menos que quem nasce muito rico. O posto que funciona, o salário e a reserva encurtam a distância.
 
 **Para testar:** escolha na origem de quem você gosta, namore cedo e espere a conversa. Depois abra a folha Família e veja os filhos dos seus irmãos.

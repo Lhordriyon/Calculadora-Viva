@@ -132,6 +132,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   negocio.ts           o negócio de cada empresa: caixa, demanda, capacidade e obra, preço, salário, qualidade, marca, verbas; o ano (vendas, custos, imposto, dividendos, o caixa que não fecha), a concorrente que reage, o crédito do banco, os mercados de cada setor (a teia de aranha da oferta e do preço), os empregos da cidade e as decisões da folha
   bens.ts              imóveis, veículos, luxo e mídia: comprar, financiar, morar, alugar, vender; o ano dos bens
   carreira.ts          profissões (mundo.json › carreiras): vaga, cargo, promoção em pirâmide, fama; o emprego que uma cena dá (efeito `emprego`) e o nome no ofício
+  vagas.ts             as vagas de cada ofício em cada cidade, a fila de quem tenta de novo e onde o ramo é mais forte
   faculdade.ts         a faculdade por dentro: as notas do ano, a mensalidade, o último aviso e o que o histórico leva para a primeira vaga
   mudanca.ts           mudar de cidade: a prévia (despesa, salário, chance, quem fica longe), a troca do lugar inteiro com a causa, o par que decide, a casa que fica e a cidade de quem herda
   fora.ts              morar em outro país: a cidade, o custo de vida, o salário e o desemprego de lá pela renda real por pessoa, o visto, a vaga na área e as marcas do lugar (`exterior`, `pais_rico`, `comunidade`, `fala_portugues`); a mudança em si é de `mudanca.ts`
