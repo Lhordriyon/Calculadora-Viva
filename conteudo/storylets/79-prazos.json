@@ -68,5 +68,86 @@
       "felicidade": -1,
       "empresa.marca": -3
     }
+  },
+  {
+    "id": "a_pergunta_que_ninguem_repetiu",
+    "apenasAgendado": true,
+    "ator": [
+      "amor"
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "casado",
+        "ator.rompido"
+      ]
+    },
+    "texto": "Faz dois anos que {ator} perguntou se vocês iam casar, e {ator:ele|ela} não perguntou de novo. No casamento de outra prima, {ator} pegou o buquê por acaso, olhou para ele e entregou à moça do lado.",
+    "resumo": "deixou {ator} sem resposta sobre o casamento",
+    "efeitos": {
+      "ator.magoa": 12,
+      "ator.confianca": -5,
+      "felicidade": -2,
+      "marcas": [
+        "ator.quer_casar"
+      ]
+    }
+  },
+  {
+    "id": "o_macacao_na_doacao",
+    "apenasAgendado": true,
+    "ator": [
+      "amor"
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "ator.rompido"
+      ]
+    },
+    "texto": "O macacão de recém-nascido foi embora numa sacola de doação. {ator} disse que precisava do espaço no armário. O espaço continua vazio.",
+    "resumo": "deixou sem resposta a pergunta de {ator} sobre mais um filho",
+    "efeitos": {
+      "ator.magoa": 7,
+      "felicidade": -1.5
+    }
+  },
+  {
+    "id": "a_mesa_com_outro_nome",
+    "apenasAgendado": true,
+    "texto": "A operação nova abriu, e a mesa que era para ser sua tem uma plaquinha com o nome de outra pessoa. O chefe mostrou a foto no corredor e disse \"ficou bonito, né?\". Você concordou.",
+    "resumo": "perdeu a transferência por não responder",
+    "efeitos": {
+      "chefe.vinculo": -8,
+      "felicidade": -2
+    }
+  },
+  {
+    "id": "o_onibus_que_parou_de_sair",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "A excursão não sai mais: a moça da lista se aposentou, e ninguém quis a lista. Você achou a cidade no mapa e mediu com o dedo a distância de onze horas. Deu meio dedo.",
+    "resumo": "deixou passar a última excursão para a cidade onde nasceu",
+    "efeitos": {
+      "felicidade": -2.5
+    }
+  },
+  {
+    "id": "a_ajuda_que_nao_foi",
+    "apenasAgendado": true,
+    "ator": [
+      "amigo"
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "ator.rompido"
+      ]
+    },
+    "texto": "{ator} se virou: uma prima arrumou um quarto, um vizinho arrumou um serviço. Contou isso rindo, numa roda em que você estava. Agradeceu a todo mundo pelo nome e, quando chegou no seu, tomou um gole de água.",
+    "resumo": "ficou de ajudar {ator} e não ajudou",
+    "efeitos": {
+      "ator.vinculo": -10,
+      "ator.confianca": -8,
+      "ator.magoa": 6,
+      "felicidade": -1.5
+    }
   }
 ]

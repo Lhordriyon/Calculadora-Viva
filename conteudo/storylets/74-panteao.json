@@ -237,7 +237,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 10,
+    "peso": 30,
     "texto": "A prefeitura marcou uma reunião para ouvir o bairro. Havia oitenta cadeiras, café para oitenta e, na primeira fila, você. O funcionário começou assim mesmo: “Boa noite a todos.”",
     "resumo": "foi a única pessoa numa reunião da prefeitura",
     "escolhas": [
@@ -299,7 +299,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 10,
+    "peso": 30,
     "texto": "Você separou a manhã para resolver um papel, levou livro, água e um pão. Em sete minutos estava na calçada com tudo pronto, o pão inteiro e uma manhã que não era de ninguém.",
     "resumo": "ganhou uma manhã inteira de uma repartição",
     "escolhas": [

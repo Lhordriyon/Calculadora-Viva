@@ -99,6 +99,21 @@
           "texto": "Para você, era só um papel. Para {ator}, deu para ver no rosto, não era.",
           "efeitos": { "ator.magoa": 12, "ator.confianca": -5, "marcas": ["ator.quer_casar"] }
         }
+      },
+      {
+        "texto": "Pedir um tempo para responder",
+        "resumo": "pediu a {ator} um tempo para responder sobre o casamento",
+        "espera": {
+          "anos": 2,
+          "assunto": "o casamento com {ator}",
+          "silencio": "a_pergunta_que_ninguem_repetiu"
+        },
+        "resultado": {
+          "texto": "\"Está bem\", disse {ator}. \"Mas eu perguntei a sério.\" Depois apagou a luz, e nenhum dos dois dormiu logo.",
+          "efeitos": {
+            "ator.magoa": 3
+          }
+        }
       }
     ]
   },

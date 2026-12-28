@@ -1356,6 +1356,21 @@
             "felicidade": 1.5
           }
         }
+      },
+      {
+        "texto": "Deixar para o ano que vem",
+        "resumo": "deixou para o ano que vem a volta à cidade onde nasceu",
+        "espera": {
+          "anos": 2,
+          "assunto": "a volta à cidade onde você nasceu",
+          "silencio": "o_onibus_que_parou_de_sair"
+        },
+        "resultado": {
+          "texto": "A moça da excursão anotou o seu nome na lista do ano que vem. A lápis, porque ela conhece a lista.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
       }
     ]
   },

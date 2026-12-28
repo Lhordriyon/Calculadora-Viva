@@ -38,11 +38,18 @@
         }
       },
       {
-        "texto": "Esperar um pouco",
-        "resumo": "adiou a decisão de ter mais um filho",
+        "texto": "Pedir um tempo para pensar",
+        "resumo": "pediu um tempo para pensar em mais um filho",
+        "espera": {
+          "anos": 3,
+          "assunto": "mais um filho com {ator}",
+          "silencio": "o_macacao_na_doacao"
+        },
         "resultado": {
-          "texto": "Ficou para depois do próximo aniversário de {cacula}. E do outro.",
-          "efeitos": { "felicidade": 1 }
+          "texto": "Ficou para depois do próximo aniversário de {cacula}. {ator} dobrou o macacão e pôs em cima da pilha, não embaixo.",
+          "efeitos": {
+            "felicidade": 1
+          }
         }
       }
     ]

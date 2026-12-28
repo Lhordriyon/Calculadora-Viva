@@ -22,6 +22,8 @@
     "dinastias": "node scripts/dinastias.ts",
     "dinastias:ci": "node scripts/dinastias.ts --geracoes=12 --sementes=1 --estrito --saida=dist-dinastias.json --md=dist-dinastias.md",
     "sorte": "node scripts/sorte.ts",
+    "panteao": "node scripts/panteao.ts",
+    "jogada": "node scripts/jogada.cjs",
     "selar": "node scripts/themis.ts",
     "icones": "node scripts/icones.ts"
   },

@@ -234,6 +234,21 @@
           "texto": "Você ficou com a sua rua, os seus domingos e um chefe que passou a chamar você de \"enraizad{o|a}\".",
           "efeitos": { "felicidade": 1.5, "chefe.vinculo": -6, "mae.vinculo": 2 }
         }
+      },
+      {
+        "texto": "Pedir para responder depois da sexta",
+        "resumo": "pediu mais tempo para pensar na transferência",
+        "espera": {
+          "anos": 1,
+          "assunto": "a transferência da firma",
+          "silencio": "a_mesa_com_outro_nome"
+        },
+        "resultado": {
+          "texto": "O chefe olhou o calendário, olhou para você e deu um ano: a obra atrasou. \"Mas aí eu preciso de um sim ou de um não.\"",
+          "efeitos": {
+            "felicidade": -0.5
+          }
+        }
       }
     ]
   },

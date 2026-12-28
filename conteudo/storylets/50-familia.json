@@ -569,6 +569,21 @@
           "texto": "Você visualizou e não respondeu. {ator} entendeu, e lembra.",
           "efeitos": { "ator.vinculo": -15, "felicidade": -1 }
         }
+      },
+      {
+        "texto": "Dizer que vai ver o que dá para fazer",
+        "resumo": "disse a {ator} que ia ver o que dava para fazer",
+        "espera": {
+          "anos": 1,
+          "assunto": "a ajuda que {ator} pediu",
+          "silencio": "a_ajuda_que_nao_foi"
+        },
+        "resultado": {
+          "texto": "{ator} agradeceu duas vezes, uma na porta e outra no portão. Foi embora devagar, para dar tempo de você chamar.",
+          "efeitos": {
+            "felicidade": -0.5
+          }
+        }
       }
     ]
   },
