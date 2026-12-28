@@ -2196,6 +2196,10 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
   - **Qualidade:** hoje ela imita os robôs. Para jogar melhor que eles, precisa aprender jogando, com um objetivo (a felicidade, o legado).
   - **Depende de:** `scripts/neural/`, `robos.ts`, `herdeiro.ts` e `caminho.ts`.
 - **I-290 · O observatório que ensina a rede (proposta do dono, 28/12).** O jogo colhe o que o observatório já registra, um servidor treina a rede e separa o que parece defeito, e a rede nova chega na atualização seguinte. Usar a rede roda no celular; treinar roda fora.
-  - **Depende de:** I-289 e de duas decisões do dono, porque muda dois requisitos dele: "sem backend" e "a observação só sai do aparelho quando quem joga exporta".
-  - **Cuidados:** consentimento claro, desligado por padrão, sem nomes nem texto da vida, com como apagar; o custo e a segurança de um servidor.
-  - **Primeiro passo sem servidor:** treinar com os arquivos que quem joga já pode exportar pelo menu.
+  - **Decidido (28/12):** sem servidor. O registro só sai do aparelho quando quem joga exporta, com a permissão visível desde a abertura; a rede segue na bancada (`docs/visao/constituicao.md`, lei 10).
+  - **Cuidados:** consentimento claro, sem nomes nem texto da vida, com como apagar.
+  - **Primeiro passo:** treinar com os arquivos que quem joga já pode exportar pelo menu.
+- **I-291 · O caçador noturno (feita, 28/12).** Toda noite, 800 dinastias na auditoria e 10.000 vidas no túnel com a semente da data (`.github/workflows/noite.yml`). O que quebra abre uma issue com o comando que reproduz; o que se corrige entra na catraca (`scripts/catraca.json`) e ganha teste.
+- **I-292 · Os sete buracos (pedido do dono, 28/12).** As pessoas do mundo agem por desejo próprio (Mirmídones), emprego com vaga (Ergane), herança com causa e quem herda pela árvore (Nornas), filhos (Cloto), eras (Chronos) e a pobreza que pesa (Pênia). Cada um com o número antes e depois. Medido em 28/12 (800 vidas): 59,6% chegam aos 45 anos sem filho, mas um dos quatro robôs nunca tem filho (100%), e os outros ficam entre 21,6% e 71,1%; por isso o sobrinho herda mais que o filho (378 contra 295). Quem nasce na extrema pobreza vive 70,9 anos, e quem nasce rico, 72,7.
+- **I-293 · As leis de base como checagem do motor (pedido do dono, 28/12).** Causa em toda mudança, soma zero no fim do ano, ordem fixa, teto de histórias, o acumulado e a mesma semente (`docs/visao/panteao.md`).
+- **I-294 · O que dá vida (pedido do dono, 28/12).** Dez mecânicas, uma por vez: Kairós, Hermes, Ploutos, Philia, Dike, Láquesis, Átropos, Gaia, Métis com Prometeu e Kratos.
