@@ -92,5 +92,137 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_gaveta_dos_talvez",
+    "onde": "qualquer",
+    "idade": [
+      25,
+      90
+    ],
+    "condicoes": {
+      "eu.sem_arriscar": {
+        "min": 7
+      }
+    },
+    "peso": 14,
+    "tensao": 2,
+    "texto": "Procurando uma pilha, você abriu a gaveta dos talvez: um folheto de aula de canto, um número sem nome, a chave de uma bicicleta que ninguém lembra. Fazia tempo que nada na sua vida podia dar errado.",
+    "resumo": "abriu a gaveta das coisas que nunca tentou",
+    "escolhas": [
+      {
+        "texto": "Ir à aula de canto",
+        "resumo": "foi à aula de canto da gaveta",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Na terceira aula, a professora pediu silêncio para ouvir você. Era a primeira vez que alguém pedia silêncio por causa da sua voz.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 1,
+            "dinheiro": -300
+          }
+        },
+        "fracasso": {
+          "texto": "Você desafinou com tanta convicção que o pianista parou para procurar a nota. Voltou para casa rindo, sem vontade de contar.",
+          "efeitos": {
+            "felicidade": -1.5,
+            "dinheiro": -300
+          }
+        }
+      },
+      {
+        "texto": "Ligar para o número sem nome",
+        "resumo": "ligou para um número sem nome",
+        "teste": {
+          "chance": 0.45
+        },
+        "sucesso": {
+          "texto": "Atendeu alguém que também guardava o seu, sem nome, numa gaveta. Vocês levaram quarenta minutos para descobrir de onde.",
+          "efeitos": {
+            "felicidade": 7,
+            "inteligencia": 0.5
+          }
+        },
+        "fracasso": {
+          "texto": "Era de uma oficina que fechou. O homem que atendeu ainda perguntou qual era o defeito.",
+          "efeitos": {
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Pegar a pilha e fechar",
+        "resumo": "pegou a pilha e fechou a gaveta",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "O controle remoto voltou a funcionar. A gaveta ficou um dedo aberta, e continuou assim por meses.",
+          "efeitos": {
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dia_igual_ao_outro",
+    "onde": "qualquer",
+    "idade": [
+      30,
+      95
+    ],
+    "condicoes": {
+      "eu.sem_arriscar": {
+        "min": 12
+      }
+    },
+    "peso": 14,
+    "texto": "Você anotou a data num formulário e percebeu que tinha escrito a do ano passado. Conferiu o dia: a mesma padaria, a mesma rua, a mesma resposta para a mesma pergunta. Nada tinha dado errado. Nada tinha tido como.",
+    "resumo": "escreveu a data do ano passado sem perceber",
+    "escolhas": [
+      {
+        "texto": "Descer num ponto que não conhece",
+        "resumo": "desceu num ponto de ônibus qualquer",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Havia uma feira, um cachorro que decidiu acompanhar você e um banco virado para o lado errado da vista. Você ficou até escurecer.",
+          "efeitos": {
+            "felicidade": 6,
+            "saude": 0.5
+          }
+        },
+        "fracasso": {
+          "texto": "Era o fim da linha, chovia, e o próximo ônibus vinha em duas horas. Você contou os postes. Dezenove. O do meio piscava.",
+          "efeitos": {
+            "felicidade": -1,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Mudar uma coisa pequena",
+        "resumo": "mudou uma coisa pequena na rotina",
+        "resultado": {
+          "texto": "Você passou a tomar o café na varanda. O vizinho da frente levou uma semana para acenar, e outra para acenar primeiro.",
+          "efeitos": {
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Corrigir a data e seguir",
+        "resumo": "corrigiu a data e seguiu o dia",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Um risco, o número certo em cima. De longe, parecia que você tinha pensado bem.",
+          "efeitos": {
+            "felicidade": -1.5
+          }
+        }
+      }
+    ]
   }
 ]

@@ -41,7 +41,7 @@ describe('as épocas (I-292, Chronos)', () => {
     expect(vagasNaEra(e, atendente)).toBe(1);
     expect(motivoParaNaoOperarCarreira(e, c, { tipo: 'candidatar', carreira: 'treinador_de_maquinas' })).toMatch(/época/);
     const corpo = corpoNaEra(e);
-    e.entidades['pais']!.n['era'] = 2;
+    e.entidades['pais']!.n['epoca'] = 2;
     expect(vagasNaEra(e, atendente)).toBeLessThan(0.5);
     expect(motivoParaNaoOperarCarreira(e, c, { tipo: 'candidatar', carreira: 'treinador_de_maquinas' }) ?? '').not.toMatch(/época/);
     expect(corpoNaEra(e)).toBeLessThan(corpo);

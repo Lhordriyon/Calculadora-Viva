@@ -272,19 +272,19 @@ describe('a saturação', () => {
 
 describe('partidas longas e desempenho', () => {
   it('uma dinastia de três gerações: a mesma partida, a geração que sobe, e o tempo em ordem entre as vidas', () => {
-    let e = nascer(c, { semente: 31, ano: 2026, origem: { classe: 5 } });
-    let memoria = novaMemoria();
+    // A primeira família, das sementes em ordem, que tem quem continue duas vezes.
     const observadas: VidaObservada[] = [];
-    for (let g = 1; g <= 3; g++) {
-      const { vida } = jogarObservando(c, e, 'cautelosa', criarRng(misturar(31, 77, g)), memoria, { fonte: 'robo', partida: 'dinastia-31' });
-      observadas.push(vida);
-      memoria = lembrarVida(memoria, e);
-      if (g === 3) break;
-      if (!herdeiroPossivel(e, c)) {
-        e.entidades['eu']!.n['irmaos'] = 1;
-        delete e.entidades['eu']!.t['testamento'];
+    for (let semente = 31; semente < 60 && observadas.length < 3; semente++) {
+      observadas.length = 0;
+      let e = nascer(c, { semente, ano: 2026, origem: { classe: 5 } });
+      let memoria = novaMemoria();
+      for (let g = 1; g <= 3; g++) {
+        const { vida } = jogarObservando(c, e, 'cautelosa', criarRng(misturar(semente, 77, g)), memoria, { fonte: 'robo', partida: `dinastia-${semente}` });
+        observadas.push(vida);
+        memoria = lembrarVida(memoria, e);
+        if (g === 3 || !herdeiroPossivel(e, c)) break;
+        e = continuarComoHerdeiro(e, c);
       }
-      e = continuarComoHerdeiro(e, c);
     }
     expect(observadas.map((v) => v.geracao)).toEqual([1, 2, 3]);
     expect(new Set(observadas.map((v) => v.partida)).size).toBe(1);

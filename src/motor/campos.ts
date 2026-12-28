@@ -104,6 +104,8 @@ const PESSOA: Record<string, DefCampo> = {
    * O lugar no país (lugar.ts): a faixa da riqueza de quem joga (e da família, na juventude) na do país, de 0 (os 10%
    * mais pobres) a 9 (a pessoa mais rica do país), e a mais alta a que chegou. O motor escreve; o conteúdo lê.
    */
+  /** Anos de adulto sem tentar nada que pudesse dar errado: zera na escolha com teste (vida.ts › rotinaNoHumor). */
+  sem_arriscar: { tipo: 'num', sistema: 'humor', limites: [0, 99] },
   estrato: { tipo: 'num', sistema: 'dinheiro', limites: [0, 9] },
   estrato_max: { tipo: 'num', sistema: 'dinheiro', limites: [0, 9] },
   /** Quanto o mundo escuta você (0 a 100): dinheiro, cargo, fama, bens e mídia. Decide eleições e portas que se abrem. */
@@ -207,7 +209,7 @@ const PAIS: Record<string, DefCampo> = {
   tecnologia: { tipo: 'num', sistema: 'mundo', limites: [0, 100] },
   /** O que já se inventou, somado, e a época que isso abriu (eras.ts › o número em mundo.json › eras). */
   saber: { tipo: 'num', sistema: 'mundo', limites: [0, Infinity] },
-  era: { tipo: 'num', sistema: 'mundo', limites: [0, 20] },
+  epoca: { tipo: 'num', sistema: 'mundo', limites: [0, 20] },
   /** A capacidade das Forças Armadas (0 a 100): anda com a política de defesa e a tecnologia, e os sistemas encomendados somam (guerra.ts). */
   defesa: { tipo: 'num', sistema: 'poder', limites: [0, 100] },
   /** O Brasil está em guerra: algum país de fora tem a qualidade `guerra` (guerra.ts). */

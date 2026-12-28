@@ -275,7 +275,8 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'pais.tecnologia',
   // as épocas (eras.ts): o que já se inventou, somado, e a época que isso abriu
   'pais.saber',
-  'pais.era',
+  'eu.sem_arriscar',
+  'pais.epoca',
   // a defesa (guerra.ts): a capacidade anda com a política e a tecnologia, e a entrega dos sistemas soma; a guerra é uma qualidade do país de fora
   'pais.defesa',
   ...de(PARCEIROS, 'guerra'),
@@ -443,9 +444,10 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['lugar.seca', 'lugar.cheia', 'lugar.safra'], 'gaia: o custo de vida e a vaga no campo', true),
   ...ler(['lugar.epidemia'], 'gaia: o corpo e o custo de vida na epidemia', true),
   ...ler(['eu.rastro'], 'dike: a chance de a intimação chegar', true),
+  ...ler(['eu.sem_arriscar'], 'a rotina: a alegria de base de quem nunca tenta nada que possa dar errado', true),
   ...ler(['pais.saber'], 'eras: a marca que muda a época', false),
   ...ler(['pais.saber'], 'ciencia: quanto custa o próximo passo de uma linha de pesquisa', true),
-  ...ler(['pais.era'], 'eras: as vagas de cada ofício e o quanto o corpo aguenta', true),
+  ...ler(['pais.epoca'], 'eras: as vagas de cada ofício e o quanto o corpo aguenta', true),
   ...ler(['pais.tecnologia'], 'pesquisa: o crescimento potencial, a saúde pública, a tração das empresas e a chance de descoberta', true),
   ...ler(['pais.tecnologia'], 'defesa: o armamento moderno (o alvo da capacidade e o satélite militar)', true),
   ...ler(['pais.defesa'], 'defesa: a chance de a guerra começar e o desfecho dela', true),
@@ -625,8 +627,8 @@ export const ETAPAS_DO_ANO = [
     id: 'pesquisa',
     nome: 'a pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros, e o que se inventou, somado, muda a época',
     // O texto da notícia concorda com quem joga (eu.genero).
-    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.era', 'pais.fr_*', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
-    escreve: ['pais.tecnologia', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.era', 'eu.popularidade', 'agenda'],
+    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'pais.fr_*', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
+    escreve: ['pais.tecnologia', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'eu.popularidade', 'agenda'],
   },
   {
     id: 'mercado',
@@ -698,7 +700,7 @@ export const ETAPAS_DO_ANO = [
     nome: 'o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto',
     // As marcas (marcas.json) leem as qualidades de quem joga, todas.
     le: ['eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.vinculo', 'pessoa.vivo'],
-    escreve: ['eu.saude', 'eu.felicidade', 'eu.inteligencia', 'eu.aparencia'],
+    escreve: ['eu.saude', 'eu.felicidade', 'eu.inteligencia', 'eu.aparencia', 'eu.sem_arriscar'],
   },
   {
     id: 'personagens',
@@ -829,7 +831,7 @@ export const ETAPAS_DO_ANO = [
     id: 'morte',
     nome: 'a morte: a do corpo e a da violência',
     // As causas de morte (mortes.json) leem as qualidades de quem joga e se quem elas citam ainda vive; a empresa sente a falta de quem mandava.
-    le: [...TERRA_AQUI, 'lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.era', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
+    le: [...TERRA_AQUI, 'lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.epoca', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
     escreve: ['eu.vivo', 'eu.morte', 'empresa.valor', 'empresa.demanda'],
   },
   {

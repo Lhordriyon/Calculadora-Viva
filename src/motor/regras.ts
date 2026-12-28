@@ -183,6 +183,8 @@ export const ANOS_NA_FILA = 4;
 /** A felicidade volta devagar para a linha de base: ninguém vive de pico. */
 export const FELICIDADE_BASE = 60;
 export const RETORNO_FELICIDADE = 0.12;
+/** A rotina (vida.ts): quem passa da folga sem tentar nada que possa dar errado perde alegria de base, por ano, até o teto. */
+export const ROTINA = { folga: 3, porAno: 2, teto: 16 } as const;
 
 export function derivaInteligencia(idade: number): number {
   if (idade >= 4 && idade <= 21) return 1.2;

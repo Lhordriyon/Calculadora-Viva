@@ -1,6 +1,6 @@
 /**
  * As épocas (Chronos, `docs/visao/panteao.md`): o que se inventa se acumula (`pais.saber`) e, de tempos em tempos, o
- * mundo muda de época (`pais.era`, o número dela em mundo.json › eras). O país com mais tecnologia chega antes, e quem
+ * mundo muda de época (`pais.epoca`, o número dela em mundo.json › eras). O país com mais tecnologia chega antes, e quem
  * pôs a ciência como prioridade, no governo ou nos próprios laboratórios, é a causa. A época muda os ofícios que têm
  * vaga, abre ofícios novos e muda quanto o corpo aguenta.
  */
@@ -12,8 +12,8 @@ import { causaDaPesquisa } from './pesquisa.ts';
 import { CORPO_NA_ERA, SABER } from './regras.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
-export const eraDe = (e: EstadoVida, c: Conteudo): DefEra => c.mundo.eras[Math.min(c.mundo.eras.length - 1, e.entidades['pais']?.n['era'] ?? 0)]!;
-export const proximaEra = (e: EstadoVida, c: Conteudo): DefEra | undefined => c.mundo.eras[(e.entidades['pais']?.n['era'] ?? 0) + 1];
+export const eraDe = (e: EstadoVida, c: Conteudo): DefEra => c.mundo.eras[Math.min(c.mundo.eras.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)]!;
+export const proximaEra = (e: EstadoVida, c: Conteudo): DefEra | undefined => c.mundo.eras[(e.entidades['pais']?.n['epoca'] ?? 0) + 1];
 
 /** Quanto o país aprende num ano: a tecnologia dele e o que os laboratórios de quem joga já entregaram. */
 export function saberDoAno(e: EstadoVida): number {
@@ -29,10 +29,10 @@ export function anosAteAProximaEra(e: EstadoVida, c: Conteudo): number | null {
 }
 
 /** O que a época fez com as vagas de um ofício (1 = como em 2026): mundo.json › carreiras › eras. */
-export const vagasNaEra = (e: EstadoVida, def: DefCarreira): number => def.eras?.[Math.min(def.eras.length - 1, e.entidades['pais']?.n['era'] ?? 0)] ?? 1;
+export const vagasNaEra = (e: EstadoVida, def: DefCarreira): number => def.eras?.[Math.min(def.eras.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)] ?? 1;
 
 /** O quanto o corpo aguenta mais do que em 2026: multiplica a chance de ele falhar no ano. */
-export const corpoNaEra = (e: EstadoVida): number => CORPO_NA_ERA[Math.min(CORPO_NA_ERA.length - 1, e.entidades['pais']?.n['era'] ?? 0)]!;
+export const corpoNaEra = (e: EstadoVida): number => CORPO_NA_ERA[Math.min(CORPO_NA_ERA.length - 1, e.entidades['pais']?.n['epoca'] ?? 0)]!;
 
 /** A decisão que apressou a época: a ciência como prioridade no governo de quem joga, ou a verba dos laboratórios dele. */
 function causaDaEra(e: EstadoVida): number[] {
@@ -53,10 +53,10 @@ export function anoDoSaber(e: EstadoVida, c: Conteudo, doAno: Mudanca[]): void {
   somar(e, doAno, 'pais', 'saber', Math.round(100 * (novo ? Math.max(0, e.ano - SABER.comeco) * SABER.ritmoDeAntes + saberDoAno(e) : saberDoAno(e))) / 100, 'pesquisa');
   const saber = pais.n['saber']!;
   const indice = c.mundo.eras.findLastIndex((x) => x.saber <= saber);
-  const antes = pais.n['era'] ?? 0;
+  const antes = pais.n['epoca'] ?? 0;
   if (indice <= antes) return;
   const reg: Mudanca[] = [];
-  definirNumero(e, reg, 'pais', 'era', novo ? indice : antes + 1);
+  definirNumero(e, reg, 'pais', 'epoca', novo ? indice : antes + 1);
   const era = c.mundo.eras[novo ? indice : antes + 1]!;
   const causas = causaDaEra(e);
   const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `era:${era.id}`, ator: 'pais', texto: novo ? '' : era.chegada, resumo: `viu começar ${era.nome}`, ...(causas.length > 0 ? { causas } : {}), ...(novo ? { calada: true as const } : {}) });

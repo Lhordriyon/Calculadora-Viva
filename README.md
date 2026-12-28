@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20fam%C3%ADlia%20que%20cresce-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1386-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1430-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -29,6 +29,10 @@ Seis em cada dez vidas chegavam aos 45 sem filhos, e quase nunca por escolha: ni
 - **A terra tem vontade.** Seca, cheia, safra e epidemia chegam por região, e a cidade onde você mora sente.
 - **O poder se gasta.** Quatro anos de graça; depois, cada ano a mais no cargo custa popularidade.
 - **Uma invenção vem depois da outra.** Fusão comercial pede a fusão com ganho, que pede o supercondutor. A folha mostra o que falta.
+- **Nunca arriscar também custa.** A vida em que nada pode dar errado vai perdendo a graça. Uma gaveta e um formulário vão lembrar você disso.
+- **Seu filho aprende olhando.** O jeito que você repete em casa ele pega, e um dia você se reconhece nele.
+- **Histórias montadas na hora.** Quem chega, o que o mundo vive naquele dia e o que a pessoa pede se combinam em cenas novas.
+- **O jogo respeita o seu ritmo.** Quem responde sem ler recebe menos cenas, e mais importantes. O jogo só observa o seu jeito com a sua permissão, pedida na abertura.
 - **O mundo muda de época.** O que o país inventa se acumula, e a época muda: some vaga, aparece ofício novo, o corpo aguenta mais. Numa vida longa, você vê três delas chegarem. A folha País diz quando vem a próxima.
 - **As pessoas têm vontade própria.** Sua mãe pode bancar o plano do seu irmão sem contar a você. E quem tentou e não conseguiu aparece na sua porta.
 - **Nascer pobre pesa.** O corpo cresce até onde a casa deixou, e o ano em que falta comida cobra depois. Quem nasce na extrema pobreza vive uns oito anos menos que quem nasce muito rico. O posto que funciona, o salário e a reserva encurtam a distância.

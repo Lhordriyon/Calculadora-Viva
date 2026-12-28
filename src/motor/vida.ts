@@ -62,6 +62,7 @@ import {
   PRIVACAO_FELICIDADE,
   RESERVA_DO_APERTO,
   RETORNO_FELICIDADE,
+  ROTINA,
   derivaAparencia,
   derivaInteligencia,
   derivaSaude,
@@ -152,6 +153,9 @@ export function nascer(c: Conteudo, op: OpcoesNascimento): EstadoVida {
 // ---------------------------------------------------------------- +1 ano
 
 /** Felicidade de base: o ponto para onde ela volta, pelo traço, pelo padrão de vida e pelo vínculo com quem está perto. */
+/** Nunca arriscar também custa: a vida em que nada pode dar errado vai perdendo a graça, devagar e com teto. */
+export const rotinaNoHumor = (e: EstadoVida): number => Math.min(ROTINA.teto, Math.max(0, (e.entidades['eu']!.n['sem_arriscar'] ?? 0) - ROTINA.folga) * ROTINA.porAno);
+
 export function felicidadeDeBase(e: EstadoVida, c: Conteudo): number {
   const eu = e.entidades['eu']!;
   const traco = c.tracosJogador.get(eu.t['traco'] ?? '');
@@ -161,7 +165,7 @@ export function felicidadeDeBase(e: EstadoVida, c: Conteudo): number {
   const padrao = e.idade >= 18 ? FELICIDADE_DO_PADRAO[padraoDe(e)] : 0;
   // A casa onde mora, o carro, o iate: os bens de quem joga deixam a vida mais confortável (com teto).
   const bens = PESO_CONFORTO_BENS * confortoDosBens(e, c);
-  return FELICIDADE_BASE + (traco?.base ?? 0) + padrao + bens + (Math.min(media, TETO_VINCULO_FELICIDADE) - 50) * PESO_VINCULO_FELICIDADE;
+  return FELICIDADE_BASE + (traco?.base ?? 0) + padrao + bens - rotinaNoHumor(e) + (Math.min(media, TETO_VINCULO_FELICIDADE) - 50) * PESO_VINCULO_FELICIDADE;
 }
 
 /** Até onde o corpo cresce na casa em que se cresceu. O posto de saúde que funciona encolhe a diferença da casa pobre. */
@@ -186,6 +190,7 @@ function envelhecer(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const a = eu.n;
   const r = e.rng;
   somar(e, reg, 'eu', 'saude', derivaSaude(e.idade, a['saude'] ?? 70, e.idade < 25 ? alvoDoCorpo(e, c) : 85) + normal(r, 0, 1.2), 'idade');
+  if (e.idade >= 18) somar(e, reg, 'eu', 'sem_arriscar', 1, 'rotina');
   const pobreza = pobrezaNoCorpo(e);
   if (pobreza > 0) somar(e, reg, 'eu', 'saude', -pobreza, 'pobreza');
   somar(e, reg, 'eu', 'felicidade', (felicidadeDeBase(e, c) - (a['felicidade'] ?? 60)) * RETORNO_FELICIDADE + normal(r, 0, 2.5), 'humor');

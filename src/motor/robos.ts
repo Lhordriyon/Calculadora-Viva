@@ -546,8 +546,8 @@ function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng
     if (palco) return e.idade % 2 === 0 ? [{ tipo: 'candidatar', carreira: palco.id }] : [];
   }
   // O ofício que a época acabou de abrir (eras.ts) chama atenção: é novo, e tem mais vaga que gente.
-  const daEpoca = vagas.filter((k) => 'pais.era' in (k.requisitos ?? {}));
-  if (daEpoca.length > 0 && !atual?.fama && !('pais.era' in (atual?.requisitos ?? {})) && aleatorio(rng) < 0.12) return [{ tipo: 'candidatar', carreira: (aleatorio(rng) < 0.5 ? daEpoca.at(-1)! : sortear(rng, daEpoca)).id }];
+  const daEpoca = vagas.filter((k) => 'pais.epoca' in (k.requisitos ?? {}));
+  if (daEpoca.length > 0 && !atual?.fama && !('pais.epoca' in (atual?.requisitos ?? {})) && aleatorio(rng) < 0.12) return [{ tipo: 'candidatar', carreira: (aleatorio(rng) < 0.5 ? daEpoca.at(-1)! : sortear(rng, daEpoca)).id }];
   let alvo: (typeof vagas)[number] | undefined;
   if (estrategia === 'aleatoria') {
     if (aleatorio(rng) < (atual ? 0.06 : 0.25)) alvo = sortear(rng, vagas);

@@ -144,7 +144,10 @@
           "efeitos": {
             "felicidade": 5,
             "eu.notas": -3,
-            "eu.popularidade": 2
+            "eu.popularidade": 2,
+            "marcas": [
+              "boemio"
+            ]
           }
         }
       },
@@ -1412,7 +1415,7 @@
         "cursando"
       ],
       "eu.notas": {
-        "max": 26
+        "max": 40
       }
     },
     "texto": "Carta da faculdade, com brasão. As notas ficaram abaixo do mínimo por tempo demais, e o seu nome está numa lista que não é a de formandos. Dão uma última chance, por escrito.",

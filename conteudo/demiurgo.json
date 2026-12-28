@@ -177,7 +177,7 @@
       "id": "maquina",
       "motor": "Chronos",
       "se": {
-        "pais.era": {
+        "pais.epoca": {
           "min": 1
         }
       },

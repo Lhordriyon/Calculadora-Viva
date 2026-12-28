@@ -406,6 +406,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   let porque: { texto: string; entrada?: number } | undefined;
   let resultado: Resultado;
   if (esc.teste) {
+    if ((e.entidades['eu']?.n['sem_arriscar'] ?? 0) > 0) definirNumero(e, reg, 'eu', 'sem_arriscar', 0);
     const sim = aleatorio(e.rng) < (d ? d.chance : chanceDeSucesso(esc.teste, e, ator));
     resultado = (sim ? esc.sucesso : esc.fracasso)!;
     if (d && esc.teste.decide && ator) {

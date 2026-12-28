@@ -219,3 +219,6 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O poder tem quatro anos de graça; depois custa 1,2 ponto por ano, até 16, e a coroa a metade | agente (28/12, I-294) | um mandato inteiro sem desgaste, e a reeleição já paga; quem nasceu para o trono não disputa voto |
 | Uma linha de pesquisa já começada nunca fecha por pré-requisito | agente (28/12, I-294) | o save de antes não perde o que pagou |
 | O livro vai compacto no save, com os nomes num dicionário | agente (28/12) | repetir o caminho de cada mudança era 70% do save |
+| Depois de três anos sem tentar nada que possa dar errado, a alegria de base cai 2 pontos por ano, até 16; uma tentativa zera | agente (28/12, I-296) | medido no túnel: a cautelosa ganhava em idade, dinheiro e alegria ao mesmo tempo, e o jogo tinha resposta certa |
+| O Demiurgo só junta peças de motores diferentes e escreve com frases inteiras | agente (28/12, I-296) | trocar palavras numa frase foi o catálogo de 3.000, que não dizia nada |
+| Todo arquivo da lei tem selo; mudar um pede o motivo escrito | agente (28/12, I-296) | quem guarda a lei não pode mudar calado |

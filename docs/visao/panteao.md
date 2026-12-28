@@ -20,13 +20,13 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta.
 
 | Nome | O que é | |
 |---|---|---|
-| Nomos | Confere as leis antes de cada história | 🟡 confere no teste e na escolha; falta o portão no jogo |
+| Nomos | Confere as leis antes de cada história | ✅ o portão antes de cada história (`nomos.ts`) |
 | Nêmesis | Caça o abuso e mede o acumulado | ✅ |
 | Mnemósine | O diário; decide o que vira resumo, sem reescrever o vivido | 🟡 faltam as lacunas |
-| Petra | Os testes trancados, com erro plantado de propósito | 🟡 faltam os erros plantados e os robôs de tensão |
-| Themis | Anota quem tentou mexer na lei e conta ao Autor | ⬜ |
+| Petra | Os testes trancados, com erro plantado de propósito | 🟡 erros plantados (`test/petra.test.ts`); faltam os robôs de tensão |
+| Themis | Anota quem tentou mexer na lei e conta ao Autor | ✅ `npm run selar`, `registro-da-lei.md` |
 | Nornas | A árvore da família; a herança e quem herda saem dela | ✅ |
-| Aidos | O consentimento | 🟡 no menu; falta na abertura |
+| Aidos | O consentimento | ✅ na abertura e no menu |
 
 O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de tudo fica a Petra.
 
@@ -34,7 +34,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 
 | Nome | O que é | |
 |---|---|---|
-| Krisis | O cansaço e o vício, pelo comportamento | 🟡 mede no observatório; falta agir na chance da história |
+| Krisis | O cansaço e o vício, pelo comportamento | ✅ `krisis.ts` |
 | Tyche | O sorteio por semente, ano e evento; o peso da sorte contra a escolha | 🟡 falta medir |
 | Eco | Os padrões entre gerações | 🟡 |
 | Pronoia | Os futuros em faixas; avisa o beco sem saída | 🟡 |
@@ -49,9 +49,9 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Éris | O conflito com causa | 🟡 |
 | Hermes | Mover pessoas e coisas custa e enfraquece laços | ✅ |
 | Ploutos | O dinheiro circula; a inflação corrói o parado | 🟡 faltam as camadas do dinheiro (I-288) |
-| Demiurgo | Histórias novas com peças de pelo menos três motores | ⬜ |
+| Demiurgo | Histórias novas com peças de pelo menos três motores | ✅ `demiurgo.ts` |
 | Philia | O laço sem atenção enfraquece | ✅ |
-| Mímesis | A imitação de quem está perto | ⬜ |
+| Mímesis | A imitação de quem está perto | ✅ `mimesis.ts` |
 | Thymos | Cada pessoa tem um desejo próprio e age por ele | ✅ |
 | Dike | O crime deixa rastro | ✅ |
 | Cloto | O nascimento, com causa | ✅ |
@@ -62,7 +62,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Prometeu | A invenção com pré-requisitos | ✅ |
 | Kratos | O poder que se gasta | ✅ |
 | Ethnos | Os povos que nascem devagar | ⬜ |
-| Agon | Dosa ritmo e tensão pelo jeito recente de quem joga; nunca o resultado | ⬜ |
+| Agon | Dosa ritmo e tensão pelo jeito recente de quem joga; nunca o resultado | ✅ `agon.ts` |
 | Métis | A pesquisa acumulada por povo; copiar o vizinho pede contato | 🟡 falta o contato |
 | Gaia | A natureza por região, com causa; obra muda a chance, nunca zera | 🟡 faltam as obras |
 | Doxa | A crença que muda devagar; nunca a fé | ⬜ |

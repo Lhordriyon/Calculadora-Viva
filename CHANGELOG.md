@@ -4,6 +4,18 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O panteão começa a trabalhar · 28/12/2026
+
+- **Nunca arriscar custa (Thymos, `vida.ts › rotinaNoHumor`):** depois de três anos sem tentar nada que possa dar errado, a alegria de base cai 2 pontos por ano, até 16. Uma tentativa zera a conta. O túnel tinha achado a resposta certa do jogo: a cautelosa ganhava em idade, em dinheiro e em alegria. Duas cenas novas (`74-panteao.json`).
+- **Histórias montadas (Demiurgo, `demiurgo.ts`, `demiurgo.json`):** 40 cenas que juntam o motivo de quem chega, o que o mundo vive e o pedido, cada peça de um motor diferente. Frases inteiras, escritas à mão; nenhuma regra é criada por ele.
+- **O filho pega o jeito que viu (Mímesis, `mimesis.ts`):** o costume que quem joga repete em casa vira traço do filho, com as escolhas de causa.
+- **O portão das histórias (Nomos, `nomos.ts`):** antes de chegar, cada história é conferida: gente viva, no papel certo, sem repetir. A que quebra uma lei é barrada e anotada.
+- **O ritmo e o cansaço (Agon, `agon.ts`; Krisis, `krisis.ts`):** depois de anos parados vêm mais histórias; quem responde sem dar tempo de ler recebe menos, e as que pesam mais. O resultado de uma escolha nunca muda por isso.
+- **A permissão na abertura (Aidos):** o jogo só observa o jeito de jogar se quem joga deixar, e a resposta muda no menu.
+- **A lei trancada (Themis e Petra):** nove erros plantados de propósito provam que os alarmes tocam. Os arquivos da lei têm um selo, e mudar um pede o motivo escrito (`npm run selar`).
+- **A medida da variedade (I-295):** o túnel conta as cenas, as versões e as combinações diferentes de verdade.
+- **Consertos:** a época tem campo próprio (`pais.epoca`); com o nome de um campo antigo, ela calava "A última vaga". O último aviso da faculdade chegava numa nota e só aparecia em outra, mais baixa. Quem vai a todas as festas de calouro ganha a fama de boêmio, e com ela o happy hour.
+
 ## Prazo, justiça e terra · 28/12/2026
 
 - **A decisão grande tem prazo (I-294, Kairós, `prazos.ts`):** seis propostas aceitam "preciso pensar". A pergunta fica no palco, com o ano em que vence, e você responde quando quiser. Se o ano chega, a vida responde sozinha, e a causa é o tempo que você pediu.
