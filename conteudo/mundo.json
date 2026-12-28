@@ -3498,6 +3498,8 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1915, "de": "abriu o estúdio de", "por": "abriu a oficina de" },
+    { "ate": 1935, "de": "O viaduto liga", "por": "A ponte liga" },
     { "ate": 1868, "de": "a linha de ônibus que o bairro pedia", "por": "a ponte que o bairro pedia" },
     { "ate": 1935, "de": "O convite tem foto dos noivos na praia, de costas, olhando o horizonte", "por": "O convite veio escrito à mão, com um borrão bem no nome da noiva" },
     { "ate": 1950, "de": "mandou 41 fotos no primeiro dia, todas iguais", "por": "escreveu sete páginas no primeiro dia, todas sobre o nariz" },
