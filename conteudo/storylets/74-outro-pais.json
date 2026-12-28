@@ -1,0 +1,1901 @@
+[
+  {
+    "id": "o_primeiro_inverno",
+    "apenasAgendado": true,
+    "onde": "fora",
+    "texto": "Faz um ano em {cidade}. Você já sabe qual ônibus atrasa, qual moeda é qual e onde se compra farinha de mandioca, a preço de joia. Hoje alguém pediu informação na rua, e você soube responder.",
+    "resumo": "completou um ano em {cidade}",
+    "escolhas": [
+      {
+        "texto": "Comemorar com um jantar",
+        "resumo": "comemorou o primeiro ano em {cidade} com um jantar",
+        "resultado": {
+          "texto": "O feijão levou três horas e saiu quase igual. O quase fez todo mundo rir, e depois ficar quieto.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "dinheiro": -200
+          }
+        }
+      },
+      {
+        "texto": "Decidir aprender a língua direito",
+        "resumo": "decidiu aprender direito a língua de lá",
+        "condicoes": {
+          "dinheiro": {
+            "min": 1800
+          },
+          "semMarcas": [
+            "lingua_de_la",
+            "lugar.fala_portugues"
+          ]
+        },
+        "bloqueio": "não sobra para o curso, ou você já fala",
+        "resultado": {
+          "texto": "Aula às terças e quintas, com gente de onze países errando junto. Em maio, você sonhou na língua nova. Era um sonho sobre boleto.",
+          "efeitos": {
+            "inteligencia": 2,
+            "dinheiro": -1800,
+            "felicidade": 1,
+            "marcas": [
+              "lingua_de_la"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Contar os dias para a visita",
+        "resumo": "contou os dias para visitar o Brasil",
+        "resultado": {
+          "texto": "O calendário da cozinha tem um risco por dia. O risco virou desenho, e o desenho, uma casa com telhado de barro.",
+          "efeitos": {
+            "felicidade": -1.5,
+            "mae.vinculo": 3,
+            "amigo.vinculo": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_piada_que_voce_entendeu",
+    "idade": [
+      18,
+      75
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "lingua_de_la",
+        "lugar.fala_portugues"
+      ],
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 1
+        }
+      ]
+    },
+    "peso": 8,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "Você entende a conta de luz, o médico e o chefe. O que ainda escapa é a piada: todo mundo ri, e você ri meio segundo depois.",
+    "resumo": "ainda não entendia as piadas de lá",
+    "escolhas": [
+      {
+        "texto": "Pagar um curso à noite",
+        "resumo": "fez um curso à noite para falar a língua de lá",
+        "condicoes": {
+          "dinheiro": {
+            "min": 2400
+          }
+        },
+        "bloqueio": "não sobra para o curso",
+        "resultado": {
+          "texto": "Em março você contou uma piada. Foi ruim, e riram do jeito certo: na hora.",
+          "efeitos": {
+            "dinheiro": -2400,
+            "felicidade": 3,
+            "inteligencia": 2,
+            "marcas": [
+              "lingua_de_la"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Aprender com a televisão",
+        "resumo": "aprendeu a língua de lá vendo novela",
+        "teste": {
+          "chance": 0.45
+        },
+        "sucesso": {
+          "texto": "Oitenta capítulos depois, você fala como uma vilã rica de 1998. Entendem tudo, e atendem mais rápido.",
+          "efeitos": {
+            "felicidade": 2.5,
+            "inteligencia": 1,
+            "marcas": [
+              "lingua_de_la"
+            ]
+          },
+          "resumo": "aprendeu a língua de lá com uma novela"
+        },
+        "fracasso": {
+          "texto": "Você sabe dizer \"ele não é seu pai!\" sem sotaque. Para o resto, ainda aponta.",
+          "efeitos": {
+            "felicidade": 1
+          },
+          "resumo": "aprendeu só as falas da novela"
+        }
+      },
+      {
+        "texto": "Andar só com brasileiro",
+        "resumo": "se cercou de brasileiros lá fora",
+        "resultado": {
+          "texto": "Tem churrasco, tem fofoca e tem quem arrume bico. {cidade} fica do lado de fora da janela, passando.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.popularidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vaga_na_sua_area",
+    "idade": [
+      19,
+      60
+    ],
+    "condicoes": {
+      "algumaMarca": [
+        "lingua_de_la",
+        "lugar.fala_portugues"
+      ],
+      "semMarcas": [
+        "reconhecido_la",
+        "aposentado",
+        "empreendedor"
+      ],
+      "renda": {
+        "min": 1
+      }
+    },
+    "peso": 9,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "O chefe da cozinha viu você consertar a planilha da firma em dez minutos. \"O que você fazia no seu país?\" Você respondeu. Ele parou de cortar cebola.",
+    "resumo": "contou no trabalho o que fazia no Brasil",
+    "escolhas": [
+      {
+        "texto": "Pedir uma indicação",
+        "resumo": "pediu uma indicação para trabalhar na área lá fora",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 55
+        },
+        "sucesso": {
+          "texto": "A cunhada dele trabalhava \"com essas coisas\". Na entrevista, ninguém perguntou da faxina: perguntaram quando você começa.",
+          "efeitos": {
+            "rendaFator": 1.55,
+            "felicidade": 5,
+            "marcas": [
+              "reconhecido_la"
+            ]
+          },
+          "resumo": "voltou a trabalhar na própria área, lá fora"
+        },
+        "fracasso": {
+          "texto": "A empresa gostou de você e desgostou do papel: faltava um carimbo que só existe no Brasil, às quartas.",
+          "efeitos": {
+            "felicidade": -1.5,
+            "inteligencia": 1
+          },
+          "resumo": "quase conseguiu a vaga na área lá fora"
+        }
+      },
+      {
+        "texto": "Validar o diploma",
+        "resumo": "gastou um ano para validar o diploma lá fora",
+        "condicoes": {
+          "marcas": [
+            "formado"
+          ],
+          "dinheiro": {
+            "min": 9000
+          }
+        },
+        "bloqueio": "exige diploma e R$ 9 mil",
+        "resultado": {
+          "texto": "Catorze carimbos, dois tradutores e uma prova sobre o que você já ensinou a outros. O papel chegou, e com ele, outro salário.",
+          "efeitos": {
+            "dinheiro": -9000,
+            "rendaFator": 1.4,
+            "inteligencia": 1,
+            "felicidade": 2,
+            "marcas": [
+              "reconhecido_la"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ficar onde está",
+        "resumo": "ficou no trabalho que tinha arrumado lá",
+        "resultado": {
+          "texto": "\"Aqui eu durmo em paz\", você disse. Era verdade em três noites de cada quatro.",
+          "efeitos": {
+            "felicidade": 1.5,
+            "saude": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_contrato_de_la",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 3,
+    "condicoes": {
+      "renda": {
+        "min": 1
+      },
+      "semMarcas": [
+        "aposentado"
+      ]
+    },
+    "onde": "fora",
+    "texto": "O contrato acabou numa sexta, com um aperto de mão e uma caixa de papelão. Em {cidade}, ninguém ligou para a sua mãe para perguntar se você estava bem. Nem você.",
+    "resumo": "perdeu o emprego lá fora",
+    "escolhas": [
+      {
+        "texto": "Procurar outro, já na segunda",
+        "resumo": "procurou outro emprego lá fora",
+        "costume": "firme",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 50
+        },
+        "sucesso": {
+          "texto": "Onze entrevistas, nove \"nós ligamos\". A décima ligou.",
+          "efeitos": {
+            "renda": 4000,
+            "felicidade": 2
+          },
+          "resumo": "arrumou outro emprego lá fora"
+        },
+        "fracasso": {
+          "texto": "Voltou para a cozinha onde tinha começado. Guardaram o seu avental, e isso doeu e ajudou.",
+          "efeitos": {
+            "rendaFator": 0.75,
+            "felicidade": -3
+          },
+          "resumo": "recomeçou por baixo, de novo, lá fora"
+        }
+      },
+      {
+        "texto": "Viver de bico até firmar",
+        "resumo": "viveu de bico lá fora",
+        "resultado": {
+          "texto": "Você montou móvel, passeou com cachorro e fez brigadeiro para festa. O brigadeiro ainda paga o telefone.",
+          "efeitos": {
+            "rendaFator": 0.8,
+            "felicidade": 0.5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Voltar para o Brasil",
+        "resumo": "voltou para o Brasil depois de perder o emprego",
+        "resultado": {
+          "texto": "A passagem só de ida foi a mais barata que você já comprou, e a mais pesada.",
+          "efeitos": {
+            "mudarCidade": "natal",
+            "rendaFator": 0.55,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ligacao_de_domingo",
+    "tipo": "npc",
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "irmao",
+      "amigo"
+    ],
+    "idade": [
+      18,
+      90
+    ],
+    "repetivel": true,
+    "intervalo": 6,
+    "condicoes": {
+      "marcas": [
+        "ator.mora_longe"
+      ]
+    },
+    "peso": 7,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "Domingo, a hora em que lá é tarde e aqui é outra coisa. Na tela, {ator} fala do almoço, de quem veio e de quem brigou. A imagem trava bem na hora em que {ator:ele|ela} ia dizer alguma coisa séria.",
+    "resumo": "viu {ator.quem} travar numa ligação de domingo",
+    "escolhas": [
+      {
+        "texto": "Ligar de novo e perguntar",
+        "resumo": "ligou de novo para {ator.quem} e perguntou o que era",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Era saudade, dita como quem reclama da internet. Vocês ficaram mais uma hora sem assunto, que é o melhor assunto.",
+          "efeitos": {
+            "ator.vinculo": 7,
+            "ator.confianca": 4,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Combinar todo domingo",
+        "resumo": "combinou uma ligação por domingo com {ator.quem}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Agora {ator:ele|ela} põe o telefone na mesa, encostado na garrafa de café. Você almoça de longe, com lugar marcado.",
+          "efeitos": {
+            "ator.vinculo": 9,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Deixar para a semana que vem",
+        "resumo": "deixou a conversa com {ator.quem} para a outra semana",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Na outra semana foi você quem travou, e não era a internet.",
+          "efeitos": {
+            "ator.vinculo": -6,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_telefone_de_madrugada",
+    "tipo": "npc",
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "amigo",
+      "filho"
+    ],
+    "idade": [
+      18,
+      110
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.mora_longe"
+      ],
+      "marcaHa": [
+        {
+          "marca": "ator.faleceu",
+          "max": 0
+        }
+      ]
+    },
+    "tensao": 3,
+    "onde": "fora",
+    "peso": 5,
+    "texto": "O telefone tocou às três da manhã, e você soube antes de atender: {ator.quem} se foi. O próximo voo sai às sete, com duas conexões, e custa o que custa.",
+    "resumo": "soube de longe que {ator.quem} tinha morrido",
+    "escolhas": [
+      {
+        "texto": "Pegar o avião",
+        "resumo": "atravessou o mundo para o enterro de {ator}",
+        "costume": "presente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 7500
+          }
+        },
+        "bloqueio": "a passagem não cabe na conta",
+        "resultado": {
+          "texto": "Você chegou com a roupa do corpo e vinte minutos de folga. Alguém tinha guardado o seu lugar na primeira fila.",
+          "efeitos": {
+            "dinheiro": -7500,
+            "felicidade": -3,
+            "irmao.vinculo": 8,
+            "marcas": [
+              "despediu"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Assistir pelo celular do primo",
+        "resumo": "assistiu ao enterro de {ator} pelo celular",
+        "resultado": {
+          "texto": "A imagem tremia, porque quem filmava chorava. No fim, viraram a câmera e a família inteira acenou para você. Você acenou para uma tela.",
+          "efeitos": {
+            "felicidade": -7,
+            "irmao.vinculo": 2
+          }
+        }
+      },
+      {
+        "texto": "Ir trabalhar às seis",
+        "resumo": "foi trabalhar no dia do enterro de {ator}",
+        "costume": "trabalho",
+        "condicoes": {
+          "renda": {
+            "min": 1
+          }
+        },
+        "bloqueio": "não há trabalho para onde ir",
+        "resultado": {
+          "texto": "Ninguém no trabalho sabia. No intervalo, um colega contou uma piada, e você riu meio segundo depois.",
+          "efeitos": {
+            "felicidade": -9,
+            "marcas": [
+              "remorso"
+            ],
+            "agendar": [
+              {
+                "evento": "o_luto_que_esperou",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "onde_enterrar",
+    "tipo": "npc",
+    "ator": [
+      "amor",
+      "filho",
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "idade": [
+      18,
+      110
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "ator.mora_longe"
+      ],
+      "marcaHa": [
+        {
+          "marca": "ator.faleceu",
+          "max": 0
+        }
+      ]
+    },
+    "tensao": 3,
+    "onde": "fora",
+    "peso": 5,
+    "texto": "{ator} morreu em {cidade}, longe de tudo o que veio antes. O funcionário pergunta, com toda a delicadeza de um formulário: \"o corpo fica ou volta?\"",
+    "resumo": "perdeu {ator.quem} longe da terra",
+    "escolhas": [
+      {
+        "texto": "Levar para o Brasil",
+        "resumo": "levou {ator} para ser enterrad{ator:o|a} no Brasil",
+        "costume": "presente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 28000
+          }
+        },
+        "bloqueio": "exige R$ 28 mil",
+        "resultado": {
+          "texto": "Foram nove dias de carimbo. No desembarque, a rua inteira esperava, e você não precisou explicar nada, porque era em português.",
+          "efeitos": {
+            "dinheiro": -28000,
+            "felicidade": 1.5,
+            "irmao.vinculo": 6
+          }
+        }
+      },
+      {
+        "texto": "Enterrar em {cidade}",
+        "resumo": "enterrou {ator} em {cidade}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "A lápide tem o nome certo e um acento que o gravador nunca tinha feito. Ficou lindo, o acento. Você passa lá aos domingos.",
+          "efeitos": {
+            "dinheiro": -6000,
+            "felicidade": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Voltar ao trabalho na segunda",
+        "resumo": "voltou ao trabalho na segunda-feira depois do enterro",
+        "costume": "trabalho",
+        "condicoes": {
+          "renda": {
+            "min": 1
+          },
+          "semMarcas": [
+            "aposentado"
+          ]
+        },
+        "bloqueio": "não há trabalho para onde voltar",
+        "resultado": {
+          "texto": "Perguntaram se estava tudo bem, na língua de lá. Nela, \"tudo\" é uma palavra pequena, e você disse que sim.",
+          "efeitos": {
+            "dinheiro": 3000,
+            "felicidade": -2.5,
+            "agendar": [
+              {
+                "evento": "o_luto_que_esperou",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_guarana_a_preco_de_joia",
+    "idade": [
+      18,
+      90
+    ],
+    "onde": "fora",
+    "peso": 5,
+    "tensao": 1.5,
+    "texto": "Na última prateleira de um mercadinho, atrás do molho de peixe, uma lata de guaraná. Uma só, amassada, a preço de jantar.",
+    "resumo": "achou um guaraná num mercadinho de lá",
+    "escolhas": [
+      {
+        "texto": "Comprar e beber na calçada",
+        "resumo": "bebeu um guaraná na calçada em {cidade}",
+        "resultado": {
+          "texto": "Durou quatro minutos. No terceiro, um senhor parou e perguntou, em português, onde você tinha achado.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "dinheiro": -40,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Comprar e guardar",
+        "resumo": "guardou um guaraná para um dia ruim",
+        "resultado": {
+          "texto": "Está na geladeira, atrás do leite. Só de saber que está ali, três dias ruins já passaram.",
+          "efeitos": {
+            "felicidade": 2.5,
+            "dinheiro": -40
+          }
+        }
+      },
+      {
+        "texto": "Passar a importar",
+        "resumo": "vendeu guaraná para os brasileiros de lá",
+        "costume": "risco",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3500
+          }
+        },
+        "bloqueio": "exige R$ 3,5 mil",
+        "teste": {
+          "chance": 0.45
+        },
+        "sucesso": {
+          "texto": "Uma caixa virou dez, e dez viraram fila. A alfândega pediu um papel, e você tinha o papel.",
+          "efeitos": {
+            "dinheiro": 9000,
+            "felicidade": 3,
+            "eu.popularidade": 3
+          },
+          "resumo": "ganhou dinheiro vendendo guaraná lá fora"
+        },
+        "fracasso": {
+          "texto": "A caixa ficou presa na alfândega até vencer. O fiscal devolveu com um bilhete: \"gostoso\".",
+          "efeitos": {
+            "dinheiro": -3500,
+            "felicidade": -2
+          },
+          "resumo": "perdeu uma caixa de guaraná na alfândega"
+        }
+      }
+    ]
+  },
+  {
+    "id": "visitar_o_brasil",
+    "onde": "fora",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "voar para ver {ator}",
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "irmao",
+      "filho",
+      "amigo"
+    ],
+    "preferir": "-ator.vinculo",
+    "idade": [
+      18,
+      110
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.mora_longe"
+      ],
+      "ator.cidade": true,
+      "dinheiro": {
+        "min": 5000
+      },
+      "semMarcas": [
+        "ator.ausente",
+        "ator.rompido"
+      ]
+    },
+    "texto": "Você juntou as folgas do ano e voou para ver {ator} em {ator.cidade}. [Foram duas conexões e um abraço que atrasou a fila do desembarque.|Levou chocolate, trouxe farinha.|No terceiro dia, já reclamavam de você como se nunca tivesse ido embora.|Dormiu no sofá, acordou com cheiro de café e, por um minuto, não soube em que ano estava.]",
+    "resumo": "atravessou o mundo para ver {ator.quem}",
+    "efeitos": {
+      "ator.vinculo": 13,
+      "felicidade": 2,
+      "dinheiro": -5000
+    }
+  },
+  {
+    "id": "os_brasileiros_de_la",
+    "idade": [
+      18,
+      85
+    ],
+    "condicoes": {
+      "marcas": [
+        "lugar.comunidade"
+      ]
+    },
+    "onde": "fora",
+    "peso": 5,
+    "tensao": 1.5,
+    "texto": "Sábado, salão de igreja, cheiro de alho. Metade dos brasileiros de {cidade} está ali: um dá aula, uma faz unha, outro conserta tudo. Na entrada, um mural: precisa-se, vende-se, alguém viu meu primo.",
+    "resumo": "achou os brasileiros de {cidade}",
+    "escolhas": [
+      {
+        "texto": "Oferecer ajuda a quem chegou",
+        "resumo": "ajudou quem tinha acabado de chegar a {cidade}",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Era um casal com três malas e nenhum casaco. Você emprestou o seu e lembrou de quem tinha emprestado aquele.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Procurar trabalho no mural",
+        "resumo": "arrumou trabalho no mural dos brasileiros",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "O bico de sábado paga mais do que a terça inteira. E às seis tem bolo.",
+          "efeitos": {
+            "dinheiro": 6000,
+            "felicidade": 1,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Cantar com a banda",
+        "resumo": "cantou com os brasileiros de {cidade}",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Você errou a letra na mesma parte de sempre. Trezentas pessoas erraram junto.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "eu.popularidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_papeis",
+    "idade": [
+      18,
+      75
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 2
+        }
+      ],
+      "semMarcas": [
+        "papeis_em_dia",
+        "passaporte_europeu",
+        "jurou_la"
+      ]
+    },
+    "peso": 9,
+    "tensao": 2.5,
+    "onde": "fora",
+    "texto": "A carta do governo de lá tem três páginas e um prazo. Seu visto vence em noventa dias. No balcão, uma senhora com crachá diz que \"depende\", e olha para o seu sapato.",
+    "resumo": "teve de renovar os papéis lá fora",
+    "escolhas": [
+      {
+        "texto": "Contratar um advogado",
+        "resumo": "contratou um advogado para renovar os papéis",
+        "condicoes": {
+          "dinheiro": {
+            "min": 7000
+          }
+        },
+        "bloqueio": "exige R$ 7 mil",
+        "resultado": {
+          "texto": "Ele cobrou por palavra e falou pouco. Os papéis saíram com um erro no sobrenome, a seu favor.",
+          "efeitos": {
+            "dinheiro": -7000,
+            "felicidade": 1.5,
+            "marcas": [
+              "papeis_em_dia"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Cuidar de tudo sem ajuda",
+        "resumo": "renovou sem ajuda os papéis lá fora",
+        "teste": {
+          "chance": 0.68
+        },
+        "sucesso": {
+          "texto": "Dezoito formulários, uma foto recusada por causa do sorriso, um carimbo. Você saiu do prédio e sentou na escada, até a perna parar de tremer.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1,
+            "marcas": [
+              "papeis_em_dia"
+            ]
+          },
+          "resumo": "renovou os papéis lá fora sem ajuda"
+        },
+        "fracasso": {
+          "texto": "Faltou uma folha. A senhora do crachá sentiu muito, e era verdade. Você teve trinta dias para caber de novo em duas malas.",
+          "efeitos": {
+            "mudarCidade": "natal",
+            "rendaFator": 0.55,
+            "felicidade": -6
+          },
+          "resumo": "teve os papéis negados e voltou para o Brasil"
+        }
+      },
+      {
+        "texto": "Voltar antes que respondam",
+        "resumo": "voltou para o Brasil antes da resposta",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Você deixou a chave com a vizinha e a panela de pressão com quem merecia.",
+          "efeitos": {
+            "mudarCidade": "natal",
+            "rendaFator": 0.6,
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_juramento",
+    "idade": [
+      23,
+      95
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 6
+        }
+      ],
+      "semMarcas": [
+        "jurou_la"
+      ]
+    },
+    "peso": 12,
+    "tensao": 2,
+    "onde": "fora",
+    "texto": "Sala com bandeira, trinta e duas pessoas, vinte e um países. Pedem que todos repitam uma frase, e o seu sotaque aparece na palavra \"sempre\". Depois disso, você também é de {cidade}, no papel.",
+    "resumo": "foi chamad{o|a} para jurar a cidadania de lá",
+    "escolhas": [
+      {
+        "texto": "Jurar",
+        "resumo": "virou cidad{ão|ã} do país em que morava",
+        "resultado": {
+          "texto": "Deram uma bandeirinha e um suco. Na saída, você ligou para casa e não soube como contar. Disse: \"agora são dois\".",
+          "efeitos": {
+            "cidadania": true,
+            "felicidade": 5,
+            "marcas": [
+              "jurou_la"
+            ],
+            "mae.vinculo": -2
+          }
+        }
+      },
+      {
+        "texto": "Levar a família para ver",
+        "resumo": "jurou a cidadania com a família na plateia",
+        "condicoes": {
+          "dinheiro": {
+            "min": 1500
+          }
+        },
+        "bloqueio": "o jantar da família não cabe no bolso",
+        "resultado": {
+          "texto": "Bateram palmas na hora errada, e a sala inteira acompanhou. Na foto, a bandeira está de cabeça para baixo.",
+          "efeitos": {
+            "cidadania": true,
+            "felicidade": 6,
+            "dinheiro": -1500,
+            "marcas": [
+              "jurou_la"
+            ],
+            "amor.vinculo": 5,
+            "filho.vinculo": 5
+          }
+        }
+      },
+      {
+        "texto": "Ficar com um passaporte só",
+        "resumo": "recusou a cidadania de lá",
+        "resultado": {
+          "texto": "A moça do crachá perguntou se você tinha certeza. Você disse que tinha uma avó. Ela anotou só o não.",
+          "efeitos": {
+            "felicidade": 2,
+            "mae.vinculo": 4,
+            "avo.vinculo": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "voce_e_de_onde",
+    "idade": [
+      18,
+      90
+    ],
+    "condicoes": {
+      "marcas": [
+        "lugar.pais_rico"
+      ]
+    },
+    "onde": "fora",
+    "peso": 5,
+    "tensao": 1.5,
+    "texto": "\"Você é de onde?\" Você respondeu o bairro de {cidade}. \"Não, de onde *mesmo*?\" Na fila, duas pessoas olharam para o chão.",
+    "resumo": "ouviu lá fora que não era de lá",
+    "escolhas": [
+      {
+        "texto": "Responder à altura",
+        "resumo": "respondeu a quem perguntou de onde era mesmo",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Daqui, desde antes de você furar a fila.\" Uma senhora riu. O rapaz pediu desculpas ao teto.",
+          "efeitos": {
+            "felicidade": 1.5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Contar do Brasil",
+        "resumo": "contou do Brasil a quem perguntou de onde era",
+        "resultado": {
+          "texto": "Você falou de rio, de avó e de pastel, até ele esquecer o que queria dizer. Não era a sua obrigação. Funcionou.",
+          "efeitos": {
+            "felicidade": 0.5,
+            "inteligencia": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Engolir e pagar a conta",
+        "resumo": "engoliu a pergunta e pagou a conta",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A resposta veio no ônibus, inteira, em duas línguas.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_filho_traduz",
+    "tipo": "npc",
+    "ator": [
+      "filho"
+    ],
+    "idade": [
+      22,
+      70
+    ],
+    "condicoes": {
+      "ator.idade": {
+        "min": 7,
+        "max": 14
+      },
+      "semMarcas": [
+        "ator.mora_longe",
+        "lugar.fala_portugues"
+      ]
+    },
+    "peso": 8,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "No banco, a moça fala rápido, e {ator}, na ponta dos pés, traduz para você. Traduz os juros, o prazo e, no fim, uma parte que ela disse baixo. \"Essa eu não vou traduzir\", avisa.",
+    "resumo": "teve {ator} de intérprete no banco",
+    "escolhas": [
+      {
+        "texto": "Agradecer e pagar um sorvete",
+        "resumo": "pagou um sorvete a {ator} pela tradução",
+        "costume": "presente",
+        "resultado": {
+          "texto": "{ator:Ele|Ela} cobrou por palavra: duas bolas. Na volta, ensinou você a dizer \"cobertura\".",
+          "efeitos": {
+            "ator.vinculo": 7,
+            "ator.confianca": 4,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Exigir a parte que faltou",
+        "resumo": "pediu a {ator} a parte que não quis traduzir",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Era sobre o seu sapato. Vocês riram na calçada, e só um dos dois achou graça.",
+          "efeitos": {
+            "ator.vinculo": 3,
+            "felicidade": -1.5,
+            "ator.confianca": 3
+          }
+        }
+      },
+      {
+        "texto": "Prometer aprender a língua",
+        "resumo": "prometeu a {ator} aprender a língua de lá",
+        "resultado": {
+          "texto": "{ator} virou professor{ator:|a}. É mais severo{ator:|} do que qualquer curso, e dá nota.",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "inteligencia": 2,
+            "felicidade": 1,
+            "marcas": [
+              "lingua_de_la"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_amor_quer_voltar",
+    "tipo": "npc",
+    "ator": [
+      "amor"
+    ],
+    "idade": [
+      20,
+      80
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 3
+        }
+      ],
+      "ator.vinculo": {
+        "min": 20
+      }
+    },
+    "repetivel": true,
+    "intervalo": 8,
+    "peso": 7,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "{amor} estava olhando fotos da rua de vocês, a de antes. \"A gente veio por quanto tempo mesmo?\" Você tinha dito dois anos. Faz mais.",
+    "resumo": "ouviu {amor} perguntar quando voltariam",
+    "escolhas": [
+      {
+        "texto": "Voltar",
+        "resumo": "voltou para o Brasil porque {amor} pediu",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Venderam o sofá para o casal que chegou. {amor} chorou na decolagem e na aterrissagem, por motivos diferentes.",
+          "efeitos": {
+            "mudarCidade": "natal",
+            "rendaFator": 0.6,
+            "amor.vinculo": 14,
+            "amor.magoa": -10,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pedir mais um ano",
+        "resumo": "pediu a {amor} mais um ano lá fora",
+        "resultado": {
+          "texto": "\"Um\", disse {amor}, e escreveu a data atrás da porta.",
+          "efeitos": {
+            "amor.vinculo": -4,
+            "amor.magoa": 6,
+            "felicidade": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Trazer um pedaço de casa",
+        "resumo": "trouxe a sogra para passar três meses lá",
+        "condicoes": {
+          "dinheiro": {
+            "min": 9000
+          }
+        },
+        "bloqueio": "exige R$ 9 mil",
+        "resultado": {
+          "texto": "Ela reorganizou os armários, ensinou o vizinho a fazer farofa e chorou para ir embora. {amor} não falou mais em data.",
+          "efeitos": {
+            "dinheiro": -9000,
+            "amor.vinculo": 9,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nem_daqui_nem_de_la",
+    "idade": [
+      28,
+      95
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 10
+        }
+      ],
+      "semMarcas": [
+        "lugar.fala_portugues"
+      ]
+    },
+    "peso": 10,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "Dez anos. Aqui, reparam no seu sotaque; no Brasil, da última vez, também repararam. Você pensa em duas línguas e briga em uma terceira, feita das outras duas.",
+    "resumo": "fez dez anos de vida lá fora",
+    "escolhas": [
+      {
+        "texto": "Ser dos dois lugares",
+        "resumo": "decidiu ser dos dois lugares",
+        "resultado": {
+          "texto": "Você pôs dois relógios na parede. Um deles está sempre certo.",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Escolher ficar de vez",
+        "resumo": "decidiu ficar de vez lá fora",
+        "resultado": {
+          "texto": "Comprou uma mesa pesada, dessas que não se levam. Foi a decisão mais séria do ano, e coube no apartamento por um dedo.",
+          "efeitos": {
+            "dinheiro": -3000,
+            "felicidade": 3.5,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Marcar a volta",
+        "resumo": "voltou para o Brasil depois de dez anos",
+        "resultado": {
+          "texto": "No avião, o rapaz do lado perguntou se você estava indo ou voltando. Você demorou a responder.",
+          "efeitos": {
+            "mudarCidade": "natal",
+            "rendaFator": 0.65,
+            "felicidade": 3.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_visita_de_quinze_dias",
+    "tipo": "npc",
+    "ator": [
+      "mae",
+      "pai",
+      "irmao",
+      "amigo"
+    ],
+    "idade": [
+      19,
+      80
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.mora_longe"
+      ],
+      "ator.vinculo": {
+        "min": 40
+      },
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 1
+        }
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 7,
+    "peso": 7,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "{ator} chegou para passar quinze dias e trouxe o que você pediu: farinha, chinelo e notícia ruim contada com jeito. Está dormindo no sofá e já sabe o nome da vizinha, que você não sabe.",
+    "resumo": "recebeu {ator.quem} lá fora",
+    "escolhas": [
+      {
+        "texto": "Tirar folga e mostrar tudo",
+        "resumo": "tirou folga para mostrar {cidade} a {ator.quem}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Vocês viram três museus por fora e um mercado por dentro. {ator} fez amizade com o peixeiro, sem uma palavra em comum.",
+          "efeitos": {
+            "ator.vinculo": 11,
+            "dinheiro": -1800,
+            "felicidade": 4.5
+          }
+        }
+      },
+      {
+        "texto": "Mandar o roteiro por mensagem",
+        "resumo": "mandou {ator.quem} passear sem você",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "{ator} foi a todos os lugares e voltou com foto de tudo. Você não aparece em nenhuma.",
+          "efeitos": {
+            "ator.vinculo": -4,
+            "dinheiro": 1000,
+            "felicidade": -1.5
+          }
+        }
+      },
+      {
+        "texto": "Cozinhar em casa todo dia",
+        "resumo": "cozinhou todo dia com {ator.quem} lá fora",
+        "costume": "folga",
+        "resultado": {
+          "texto": "A cidade pode esperar. A panela, não. No último dia, ficou um pote no congelador, com a letra {ator:dele|dela}.",
+          "efeitos": {
+            "ator.vinculo": 9,
+            "dinheiro": -500,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "as_ferias_no_brasil",
+    "idade": [
+      19,
+      85
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 2
+        }
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 7,
+    "peso": 7,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "Três semanas no Brasil, duas malas de presente. Em cada casa, um bolo; em cada bolo, a mesma pergunta: \"e quando volta?\". No quinto bolo, a pergunta era sua.",
+    "resumo": "passou as férias no Brasil",
+    "escolhas": [
+      {
+        "texto": "Visitar todo mundo",
+        "resumo": "visitou todo mundo nas férias no Brasil",
+        "costume": "presente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 9000
+          }
+        },
+        "bloqueio": "exige R$ 9 mil",
+        "resultado": {
+          "texto": "Onze casas em vinte dias. Você voltou precisando de férias e com três quilos de carinho.",
+          "efeitos": {
+            "dinheiro": -9000,
+            "felicidade": 4,
+            "saude": -1,
+            "mae.vinculo": 9,
+            "pai.vinculo": 7,
+            "avo.vinculo": 8,
+            "irmao.vinculo": 7,
+            "amigo.vinculo": 7
+          }
+        }
+      },
+      {
+        "texto": "Ficar só com a família",
+        "resumo": "passou as férias quieto{|} com a família no Brasil",
+        "costume": "presente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 7000
+          }
+        },
+        "bloqueio": "exige R$ 7 mil",
+        "resultado": {
+          "texto": "Você dormiu na cama de antes, com os pés para fora. De manhã, o café já estava pronto, e não era você que tinha feito.",
+          "efeitos": {
+            "dinheiro": -7000,
+            "felicidade": 4.5,
+            "mae.vinculo": 12,
+            "pai.vinculo": 10,
+            "avo.vinculo": 8
+          }
+        }
+      },
+      {
+        "texto": "Mandar os presentes e ficar",
+        "resumo": "mandou presentes no lugar de ir ao Brasil",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Os presentes chegaram em abril, abertos pela alfândega. Mandaram um vídeo agradecendo, com uma cadeira vazia bem no meio.",
+          "efeitos": {
+            "dinheiro": -900,
+            "felicidade": -2.5,
+            "mae.vinculo": -3,
+            "amigo.vinculo": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_dor_em_outra_lingua",
+    "idade": [
+      25,
+      95
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "lugar.fala_portugues"
+      ]
+    },
+    "peso": 5,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "Doeu de noite, e você descobriu que não sabe dizer \"fisgada\" na língua de lá. No hospital, pediram o seguro antes do nome.",
+    "resumo": "foi ao hospital lá fora",
+    "escolhas": [
+      {
+        "texto": "Pagar e resolver",
+        "resumo": "pagou o hospital lá fora",
+        "condicoes": {
+          "dinheiro": {
+            "min": 8000
+          }
+        },
+        "bloqueio": "exige R$ 8 mil",
+        "resultado": {
+          "texto": "Era uma pedra pequena com uma conta grande. O médico fez um desenho, e a \"fisgada\" era um raio.",
+          "efeitos": {
+            "dinheiro": -8000,
+            "saude": 5,
+            "felicidade": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Esperar o posto do bairro",
+        "resumo": "esperou o atendimento público lá fora",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Sete horas de cadeira e um atendimento impecável. A enfermeira era do Recife.",
+          "efeitos": {
+            "saude": 3,
+            "felicidade": 1
+          },
+          "resumo": "foi bem atendid{o|a} no hospital público de lá"
+        },
+        "fracasso": {
+          "texto": "Mandaram voltar na quinta. Na quinta doía menos, o que não era boa notícia.",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": -2
+          },
+          "resumo": "esperou demais por um médico lá fora"
+        }
+      },
+      {
+        "texto": "Tomar o remédio que veio do Brasil",
+        "resumo": "se tratou com remédio trazido do Brasil",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A caixinha venceu em agosto. A fé, não.",
+          "efeitos": {
+            "saude": -4,
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_vizinho_que_so_acenava",
+    "idade": [
+      22,
+      95
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 2
+        }
+      ]
+    },
+    "onde": "fora",
+    "peso": 5,
+    "tensao": 1.5,
+    "texto": "Durante dois anos, o vizinho da frente só acenou. Ontem ele bateu na porta com uma torta, e explicou, devagar, que tinha perdido a esposa e não sabia cozinhar para uma pessoa só.",
+    "resumo": "recebeu uma torta do vizinho lá fora",
+    "escolhas": [
+      {
+        "texto": "Convidar para jantar",
+        "resumo": "convidou para jantar o vizinho que só acenava",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Agora é toda quarta. Ele traz o vinho e não entende o tutu, mas repete.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Ensinar o arroz para um",
+        "resumo": "ensinou o vizinho a cozinhar para uma pessoa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Meia xícara, um dente de alho. Ele anotou \"dente\" e desenhou um dente.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Agradecer na porta",
+        "resumo": "agradeceu pela porta a torta do vizinho",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A torta era de ruibarbo. Ele voltou a acenar, um pouco mais demorado.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_remessa",
+    "tipo": "npc",
+    "ator": [
+      "mae",
+      "pai",
+      "irmao"
+    ],
+    "idade": [
+      19,
+      75
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.mora_longe"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 9,
+    "peso": 6,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "{ator.quem} ligou sem rodeio: o telhado cedeu, e a chuva não avisa. \"Você que ganha em moeda de lá...\" A frase ficou pela metade, do jeito que essas frases ficam.",
+    "resumo": "ouviu {ator.quem} pedir ajuda de longe",
+    "escolhas": [
+      {
+        "texto": "Mandar o telhado inteiro: R$ 12 mil",
+        "resumo": "pagou de longe o telhado de {ator.quem}",
+        "costume": "presente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 12000
+          }
+        },
+        "bloqueio": "não há R$ 12 mil na conta",
+        "resultado": {
+          "texto": "Chegou a foto: telha nova, e todo mundo embaixo, apontando para cima. Escreveram o seu nome no cimento.",
+          "efeitos": {
+            "transferir": {
+              "de": "eu",
+              "para": "ator",
+              "valor": 12000
+            },
+            "ator.vinculo": 12,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Mandar um pouco por mês: R$ 4 mil",
+        "resumo": "mandou dinheiro aos poucos para {ator.quem}",
+        "condicoes": {
+          "dinheiro": {
+            "min": 4000
+          }
+        },
+        "bloqueio": "não há R$ 4 mil na conta",
+        "resultado": {
+          "texto": "Metade do telhado em junho, metade em novembro. Na chuva de setembro, um balde tocou a noite toda e {ator} mandou o áudio.",
+          "efeitos": {
+            "transferir": {
+              "de": "eu",
+              "para": "ator",
+              "valor": 4000
+            },
+            "ator.vinculo": 7,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Explicar quanto custa viver aqui",
+        "resumo": "explicou a {ator.quem} que não sobrava dinheiro",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você fez a conta em voz alta: aluguel, luz, ônibus. {ator} ficou em silêncio e perguntou se você estava comendo direito.",
+          "efeitos": {
+            "ator.vinculo": -3,
+            "felicidade": -1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "envelhecer_em_que_lingua",
+    "idade": [
+      60,
+      90
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "mora_fora",
+          "min": 3
+        }
+      ],
+      "semMarcas": [
+        "lugar.fala_portugues"
+      ]
+    },
+    "peso": 9,
+    "onde": "fora",
+    "tensao": 1.5,
+    "texto": "O médico de {cidade} é ótimo e fala depressa. Você passou a responder em português quando está com sono. Um dia vai ser preciso escolher em que língua envelhecer.",
+    "resumo": "pensou em que país envelhecer",
+    "escolhas": [
+      {
+        "texto": "Voltar para a terra",
+        "resumo": "voltou para envelhecer no Brasil",
+        "resultado": {
+          "texto": "O porteiro novo perguntou quem era. O velho, do banco, respondeu por você, com nome e apelido.",
+          "efeitos": {
+            "mudarCidade": "natal",
+            "felicidade": 6,
+            "irmao.vinculo": 6,
+            "amigo.vinculo": 6
+          }
+        }
+      },
+      {
+        "texto": "Ficar perto do que construiu",
+        "resumo": "escolheu envelhecer lá fora",
+        "resultado": {
+          "texto": "Você ensinou a enfermeira a dizer \"calma\" e \"já vai\". Com isso e um cobertor, dá para quase tudo.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 2
+          }
+        }
+      },
+      {
+        "texto": "Passar meio ano em cada",
+        "resumo": "dividiu a velhice entre dois países",
+        "condicoes": {
+          "dinheiro": {
+            "min": 60000
+          }
+        },
+        "bloqueio": "exige uma boa reserva",
+        "resultado": {
+          "texto": "Verão aqui, verão lá. Você não vê um inverno há três anos e recomenda.",
+          "efeitos": {
+            "dinheiro": -14000,
+            "felicidade": 6,
+            "mae.vinculo": 3,
+            "irmao.vinculo": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ceia_as_seis",
+    "idade": [
+      18,
+      95
+    ],
+    "repetivel": true,
+    "intervalo": 12,
+    "onde": "fora",
+    "peso": 5,
+    "tensao": 1.5,
+    "texto": "Véspera de Natal em {cidade}. Aqui se janta às seis e se dorme às dez. À meia-noite, você está na cozinha, de meia, com um panetone e o telefone na mão.",
+    "resumo": "passou o Natal lá fora",
+    "escolhas": [
+      {
+        "texto": "Ligar para todos, um por um",
+        "resumo": "ligou para a família à meia-noite de Natal",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Passaram o telefone de mão em mão, e cada um gritou como se a distância fosse de som. Você ouviu a louça, o tio e o cachorro.",
+          "efeitos": {
+            "felicidade": 3,
+            "mae.vinculo": 4,
+            "pai.vinculo": 4,
+            "irmao.vinculo": 4,
+            "avo.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Chamar quem também está só",
+        "resumo": "fez a ceia de Natal com quem também estava só",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Uma filipina, um senegalês e um senhor do terceiro andar. Quatro comidas, nenhuma combinava. Ficou combinado para o ano que vem.",
+          "efeitos": {
+            "felicidade": 4.5,
+            "eu.popularidade": 2.5,
+            "dinheiro": -250
+          }
+        }
+      },
+      {
+        "texto": "Dormir às dez, como eles",
+        "resumo": "dormiu às dez na noite de Natal",
+        "costume": "calado",
+        "resultado": {
+          "texto": "De manhã havia catorze chamadas perdidas e um áudio de onze minutos, só com barulho de festa.",
+          "efeitos": {
+            "felicidade": -3,
+            "saude": 0.5,
+            "mae.vinculo": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_volta_de_fora",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "semMarcas": [
+        "mora_fora"
+      ]
+    },
+    "texto": "Faz um ano que você voltou. No começo, você dizia \"lá é diferente\" e ninguém aguentava mais. Hoje reclamaram da fila, você defendeu a fila, e a mesa ficou em silêncio.",
+    "resumo": "completou um ano de volta ao Brasil",
+    "escolhas": [
+      {
+        "texto": "Usar o que aprendeu lá",
+        "resumo": "usou no trabalho o que tinha aprendido lá fora",
+        "condicoes": {
+          "renda": {
+            "min": 1
+          },
+          "semMarcas": [
+            "aposentado"
+          ]
+        },
+        "bloqueio": "não há trabalho onde usar",
+        "resultado": {
+          "texto": "Você mostrou na firma como faziam lá. Metade não serve aqui. A outra metade virou a sua promoção.",
+          "efeitos": {
+            "rendaFator": 1.12,
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Refazer as amizades",
+        "resumo": "refez as amizades depois de voltar",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Alguns mudaram de time, de casamento e de opinião. Um deles guardou a sua vaga na pelada por anos, \"por superstição\".",
+          "efeitos": {
+            "felicidade": 3.5,
+            "amigo.vinculo": 9,
+            "irmao.vinculo": 6
+          }
+        }
+      },
+      {
+        "texto": "Sentir falta de lá",
+        "resumo": "sentiu falta de lá, já no Brasil",
+        "resultado": {
+          "texto": "Você achou o pão de lá num mercado caro. Comeu em pé, na cozinha, falando sozinh{o|a}, na outra língua.",
+          "efeitos": {
+            "felicidade": -1.5,
+            "inteligencia": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_casaco_no_armario",
+    "idade": [
+      25,
+      95
+    ],
+    "condicoes": {
+      "marcas": [
+        "ja_morou_fora"
+      ],
+      "semMarcas": [
+        "mora_fora"
+      ]
+    },
+    "peso": 7,
+    "tensao": 1.5,
+    "texto": "No fundo do armário, o casaco pesado de quando você morava fora. Aqui nunca fez frio para ele. No bolso, uma passagem de ônibus e uma moeda que não compra nada.",
+    "resumo": "achou o casaco de quando morava fora",
+    "escolhas": [
+      {
+        "texto": "Escrever para quem ficou lá",
+        "resumo": "escreveu para quem ficou no outro país",
+        "costume": "presente",
+        "resultado": {
+          "texto": "A resposta veio no mesmo dia, com foto: a sua cadeira, ainda na varanda, com um gato em cima.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Dar a quem vai agora",
+        "resumo": "deu o casaco a quem ia morar fora",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Uma moça do prédio viaja na sexta. Você avisou sobre o ônibus, a farinha e o meio segundo das piadas.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Vestir e ligar o ar no máximo",
+        "resumo": "vestiu o casaco de lá com o ar-condicionado no máximo",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Dezesseis graus e um café. Por vinte minutos, você esteve em dois lugares.",
+          "efeitos": {
+            "felicidade": 3,
+            "dinheiro": -60
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_convite_de_la",
+    "idade": [
+      19,
+      45
+    ],
+    "condicoes": {
+      "amigo.vivo": true,
+      "renda": {
+        "max": 70000
+      },
+      "semMarcas": [
+        "ja_morou_fora",
+        "aposentado",
+        "servidor",
+        "empreendedor"
+      ]
+    },
+    "peso": 2.2,
+    "tensao": 1.5,
+    "texto": "{amigo} mora fora há dois anos e ligou com barulho de cozinha ao fundo: o patrão assina o contrato, o visto vem junto, e há um colchão até o dia trinta. \"Mas tem de ser agora.\"",
+    "resumo": "recebeu de {amigo} um convite para trabalhar fora",
+    "escolhas": [
+      {
+        "texto": "Ir",
+        "resumo": "foi trabalhar fora a convite de {amigo}",
+        "costume": "risco",
+        "condicoes": {
+          "dinheiro": {
+            "min": 6000
+          }
+        },
+        "bloqueio": "exige R$ 6 mil para a passagem",
+        "resultado": {
+          "texto": "Você vendeu a bicicleta, a televisão e a dúvida. {amigo} esperou no desembarque com um cartaz escrito errado.",
+          "efeitos": {
+            "mudarCidade": "pais_rico",
+            "renda": {
+              "definir": 62000
+            },
+            "eu.ocupacao": {
+              "definir": "ajudante de cozinha"
+            },
+            "custo": {
+              "definir": 50000
+            },
+            "dinheiro": -6000,
+            "felicidade": 2,
+            "amigo.vinculo": 8,
+            "marcas": [
+              "papeis_em_dia"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir um ano para juntar dinheiro",
+        "resumo": "pediu um ano ao amigo antes de morar fora",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Em um ano o patrão era outro, e o colchão, de outro. {amigo} mandou foto da neve assim mesmo.",
+          "efeitos": {
+            "dinheiro": 3000,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Ficar",
+        "resumo": "recusou o convite para trabalhar fora",
+        "resultado": {
+          "texto": "\"Tá certo\", disse {amigo}, e perguntou do pessoal, da rua, do time. Perguntou tudo duas vezes.",
+          "efeitos": {
+            "felicidade": 1,
+            "amigo.vinculo": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_seu_outro_passaporte",
+    "tipo": "npc",
+    "ator": [
+      "filho"
+    ],
+    "idade": [
+      35,
+      95
+    ],
+    "onde": "qualquer",
+    "condicoes": {
+      "eu.cidadania": true,
+      "ator.idade": {
+        "min": 15,
+        "max": 29
+      }
+    },
+    "peso": 8,
+    "tensao": 1.5,
+    "texto": "{ator} achou o seu outro passaporte na gaveta das contas. \"Isso passa para mim?\" Passa. {ator} já sabia: estava com o formulário impresso.",
+    "resumo": "ouviu {ator} pedir a cidadania do outro país",
+    "escolhas": [
+      {
+        "texto": "Assinar e pagar a papelada",
+        "resumo": "deu a {ator} a cidadania do outro país",
+        "costume": "presente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 3500
+          }
+        },
+        "bloqueio": "exige R$ 3,5 mil",
+        "resultado": {
+          "texto": "Oito meses e um carimbo. {ator} dormiu com o passaporte embaixo do travesseiro, \"para acostumar\".",
+          "efeitos": {
+            "dinheiro": -3500,
+            "ator.vinculo": 9,
+            "ator.confianca": 4,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Contar como foi, antes",
+        "resumo": "contou a {ator} como é morar longe",
+        "resultado": {
+          "texto": "Você contou do inverno, da cozinha e do meio segundo das piadas. {ator} ouviu tudo e perguntou só uma coisa: \"e você faria de novo?\"",
+          "efeitos": {
+            "ator.vinculo": 5,
+            "felicidade": 2,
+            "ator.confianca": 5
+          }
+        }
+      },
+      {
+        "texto": "Guardar de novo na gaveta",
+        "resumo": "guardou o outro passaporte sem assinar nada",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Quando você fizer trinta\", você disse. {ator} escreveu a data na capa do caderno.",
+          "efeitos": {
+            "ator.vinculo": -5,
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  }
+]

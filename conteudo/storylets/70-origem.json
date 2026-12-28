@@ -770,6 +770,7 @@
   },
   {
     "id": "heranca",
+    "onde": "qualquer",
     "idade": [18, 100],
     "condicoes": { "marcaHa": [{ "marca": "herdou", "max": 1 }], "dinheiro": { "min": 10000 } },
     "tensao": 3,
@@ -922,6 +923,7 @@
   },
   {
     "id": "recaida_cigarro",
+    "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
     "texto": "Uma semana horrível, um colega fumando na porta do trabalho, e a vontade voltou com tudo depois de anos sem fumar.",
@@ -999,6 +1001,7 @@
   },
   {
     "id": "lembranca_primeiro_amor",
+    "onde": "qualquer",
     "idade": [25, 90],
     "condicoes": { "marcas": ["primeiro_amor"], "paixao.vinculo": { "min": 20 } },
     "repetivel": true,
@@ -1167,6 +1170,7 @@
   },
   {
     "id": "briga_por_heranca",
+    "onde": "qualquer",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "herdou", "max": 1 }], "irmaos": { "min": 1 } },
     "tensao": 2,

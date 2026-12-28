@@ -1102,5 +1102,16 @@
     "idade": [20, 95],
     "condicoes": { "marcas": ["viajou_para_fora"] },
     "texto": "Desde a viagem para fora, toda conversa sua tem um \"lá eles fazem assim\". Os amigos já contam quantas vezes."
-  }
+  },
+  {"idade": [18, 120], "onde": "fora", "texto": "Você passou o ano inteiro convertendo preço de cabeça. Em dezembro, parou, e tudo ficou mais barato e mais caro."},
+  {"idade": [18, 120], "onde": "fora", "texto": "O inverno durou o que tinha de durar. Você descobriu três tipos de luva e um tipo de silêncio."},
+  {"idade": [18, 120], "onde": "fora", "texto": "A farinha acabou em março. Você fez durar a lembrança até a próxima visita."},
+  {"idade": [18, 120], "onde": "fora", "texto": "Você sonhou em português e acordou atrasad{o|a} em outra língua."},
+  {"idade": [18, 120], "onde": "fora", "texto": "No aniversário, trinta mensagens chegaram na hora do Brasil. A festa foi às três da manhã, no escuro, com o brilho no mínimo."},
+  {"idade": [18, 120], "onde": "fora", "texto": "O moço da feira aprendeu a dizer \"tudo bem?\". Você aprendeu a responder sem contar tudo."},
+  {"idade": [18, 120], "onde": "fora", "texto": "Um ano de casa, trabalho e ônibus no horário. Ninguém avisa que a paz também dá saudade."},
+  {"idade": [18, 120], "onde": "fora", "texto": "Tocou uma música do Brasil no mercado. Você ficou parad{o|a} diante dos iogurtes até o fim dela."},
+  {"idade": [18, 60], "onde": "fora", "texto": "Você mandou foto da rua vazia às seis da tarde. Responderam: \"que limpo\". Era isso mesmo que doía."},
+  {"idade": [50, 120], "onde": "fora", "texto": "A vizinhança acende a luz às quatro da tarde. Você acende junto, e já não estranha."},
+  {"idade": [10, 17], "onde": "fora", "texto": "Na escola, erraram o seu sobrenome o ano todo. Em junho, você passou a errar o deles."}
 ]

@@ -183,6 +183,7 @@
   },
   {
     "id": "o_conselho_vetou",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["empresa.conselho"], "empresa.valor": true },
     "texto": "O conselho d{empresa:o|a} {empresa} vetou o seu plano de [comprar a maior rival|entrar no ramo de cassino on-line|mudar a sede para um navio]. Cinco a zero. Você nunca tinha ouvido um não tão bem fundamentado.",
@@ -223,6 +224,7 @@
   },
   {
     "id": "conselho_de_fachada",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["empresa.conselho"], "empresa.valor": true },
     "texto": "Um jornal descobriu quem está no conselho d{empresa:o|a} {empresa}: um primo, o seu personal e o seu dentista. A manchete: \"Governança em família\". O dentista pede para sair da foto.",
@@ -246,6 +248,7 @@
   },
   {
     "id": "solucao_inesperada",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["empresa.mural"], "empresa.valor": true },
     "texto": "O mural de problemas d{empresa:o|a} {empresa} fez um ano. Tem quem jure que é a melhor coisa que já aconteceu ali, e quem jure o contrário.",
@@ -264,6 +267,7 @@
   },
   {
     "id": "o_mural_do_boton",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["empresa.mural"], "empresa.valor": true },
     "texto": "O mural de problemas d{empresa:o|a} {empresa}, com prêmio em bóton, fez um ano.",
@@ -282,6 +286,7 @@
   },
   {
     "id": "a_empresa_sem_voce",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["dispensavel", "passou_o_comando"], "empresa.valor": true },
     "texto": "Faz dois anos que você não manda n{empresa:o|a} {empresa}. Às vezes você passa na frente da sede, de carro, devagar.",
@@ -305,6 +310,7 @@
   },
   {
     "id": "presidente_pediu_as_contas",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["passou_o_comando"], "empresa.valor": true },
     "texto": "A presidente que você pôs n{empresa:o|a} {empresa} pediu demissão. Na carta, uma frase sublinhada duas vezes: \"Ou eu mando, ou você manda.\"",
@@ -331,6 +337,7 @@
   },
   {
     "id": "acampamento_na_porta",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["demitiu_em_massa"], "empresa.valor": true },
     "texto": "Os demitidos d{empresa:o|a} {empresa} acamparam na porta da sede, com faixa, carro de som e uma marchinha com o seu nome que, convenhamos, é boa.",
@@ -356,6 +363,7 @@
   },
   {
     "id": "startup_dos_ex_funcionarios",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["empresa.incubadora"], "empresa.valor": true },
     "texto": "Os ex-funcionários que você bancou abriram uma empresa de [entrega por drone|software para padaria|ração gourmet]. Hoje ela tem nome em inglês e um escritório com escorregador.",

@@ -81,6 +81,7 @@
   },
   {
     "id": "pai_namorando_de_novo",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [16, 70],
@@ -160,6 +161,7 @@
   },
   {
     "id": "faculdade_depois_dos_60",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [25, 80],
@@ -311,6 +313,7 @@
   },
   {
     "id": "amigo_ficou_rico",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [28, 70],
@@ -352,6 +355,7 @@
   },
   {
     "id": "filho_quer_curso_caro",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [38, 75],
@@ -390,6 +394,7 @@
   },
   {
     "id": "filho_apresenta_namoro",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [36, 80],
@@ -426,6 +431,7 @@
   },
   {
     "id": "amor_quer_mudar_de_carreira",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [25, 60],

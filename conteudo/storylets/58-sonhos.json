@@ -57,6 +57,7 @@
   },
   {
     "id": "o_que_voce_quer_do_amor",
+    "onde": "qualquer",
     "marco": true,
     "idade": [
       20,
@@ -673,6 +674,7 @@
   },
   {
     "id": "o_quarto_vazio",
+    "onde": "qualquer",
     "peso": 4,
     "idade": [
       21,
@@ -823,6 +825,7 @@
   },
   {
     "id": "mais_um_para_a_mesa",
+    "onde": "qualquer",
     "peso": 4,
     "idade": [
       24,
@@ -926,6 +929,7 @@
   },
   {
     "id": "o_restaurante_do_primeiro_encontro",
+    "onde": "qualquer",
     "peso": 4,
     "idade": [
       20,
@@ -988,6 +992,7 @@
   },
   {
     "id": "a_crise_do_setimo_ano",
+    "onde": "qualquer",
     "peso": 4,
     "idade": [
       24,
@@ -1048,6 +1053,7 @@
   },
   {
     "id": "as_bodas",
+    "onde": "qualquer",
     "peso": 4,
     "idade": [
       35,

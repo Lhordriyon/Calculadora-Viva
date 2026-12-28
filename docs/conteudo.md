@@ -330,7 +330,8 @@ O tema do segredo fica em `mundo.json › segredos`; quem sabe e de quem é esco
 | `fecharEmpresa` | `{ "sobra": 0.1 }` | a empresa fecha e volta a fração `sobra` da parte; `{sobra}` no texto |
 | `venderSubsidiarias` | `{ "quantas": 1, "premio": 1.5 }` ou `{ "fracao": 0.3 }` | a empresa vende subsidiárias pelo que valem × prêmio (cada uma vale valor ÷ (subsidiárias + 2)); a parte de quem joga vira dinheiro; `{venda}` no texto |
 | `abrirCapital` | `true` | a empresa vai para a bolsa, como na folha: vale 20% mais, quem joga vende 20% da parte na estreia (`{venda}`), a dependência cai 15 e ela ganha `empresa.na_bolsa` |
-| `mudarCidade` | `"capital"` | muda quem joga de cidade (mudanca.ts): o nome de uma cidade, ou `capital`, `interior`, `litoral` (a mais perto), `emprego` (onde há menos desemprego), `natal`, `outra`; vale antes dos outros efeitos, já ajusta a despesa e a distância da família (não some `custo` pelo aluguel mais caro), e {cidade} no desfecho e no resumo é a cidade nova; {cidade_natal} é a de nascimento |
+| `mudarCidade` | `"capital"` | muda quem joga de cidade (mudanca.ts): o nome de uma cidade, ou `capital`, `interior`, `litoral` (a mais perto), `emprego` (onde há menos desemprego), `natal`, `outra`, `europa`, `pais_rico`, `vizinho` (um país com muitos brasileiros) ou a cidade de um dos 194; vale antes dos outros efeitos, já ajusta a despesa e a distância da família (não some `custo` pelo aluguel mais caro), e {cidade} no desfecho e no resumo é a cidade nova; {cidade_natal} é a de nascimento |
+| `cidadania` | `true` | quem joga vira cidadão do país em que mora (fora.ts); lá, nunca mais pede visto |
 | `sonhar` | `"estrela"` | começa o sonho (o projeto com `"sonho": true`) com a escolha de causa; não faz nada se ele já está de pé ou se já há dois sonhos de pé (os sonhos têm vaga própria, à parte dos três planos) |
 | `passarSonho` | `true` | dá ao filho mais velho vivo o último sonho que ficou pelo caminho (o campo `sonho` da pessoa, que o conteúdo lê como `"ator.sonho": true` e limpa com `{"definir": ""}`); quem continua a história começa a vida com ele |
 | `largarSonhoHerdado` | `true` | larga o sonho que veio na herança (a pasta vai para a gaveta) |
@@ -424,6 +425,15 @@ O que só dá para fazer com muito dinheiro. Uma jogada é um storylet `"tipo": 
 - **Jogadas do poder (`"folha": "poder"`):** ficam na folha Carreira e poder, em "Tomar o poder" (o golpe, o autogolpe, a coroa restaurada, em `99-tomar-o-poder.json`). Por convenção, a primeira opção é a mais ousada e a última devolve o poder (os robôs leem assim). O teste pode ler a popularidade ou a influência (`"atributo": "popularidade"`).
 - **Jogadas na empresa:** uma jogada cuja condição exige a empresa (`"empresa.valor": { "min": … }`) aparece na seção Empresa da folha, em "Quem manda", não em Brincar de deus. O custo pode sair da própria empresa (`empresaFator: 0.995`): a opção mostra "R$ X da empresa", não bloqueia pelo dinheiro na mão e não sai da conta.
 - **Quem manda (`empresa.dependencia`, de 0 a 100):** quanto a empresa depende de quem manda nela. Nasce em 80 (com sócios, 80 × a parte de quem joga). Só muda por decisão: escolhas e jogadas escrevem `"empresa.dependencia": -25` (delegar) ou `+20` (centralizar), ou `{ "definir": 5 }` (sair de cena). Condições como `"empresa.dependencia": { "min": 70 }` dão os eventos de quem centraliza (férias que param a empresa, tudo pela sua mesa); `{ "max": 25 }`, os de quem delegou (a empresa atravessa a crise sem você). O motor lê a dependência no ritmo, na morte e na venda (ver `docs/motor.md`).
+
+## Onde a história cabe: `onde`
+
+Uma história é do Brasil, a menos que diga outra coisa. `"onde": "qualquer"` vale também para quem mora em outro país, e `"onde": "fora"`, só para quem mora. Vale para evento, iniciativa e ação; as linhas curtas aceitam `"fora"`.
+
+- `qualquer` não pode depender de coisa só daqui (SUS, ENEM, INSS, Pix): `test/outro-pais.test.ts` recusa.
+- O que estava agendado e só cabe no Brasil espera a volta. O que só cabe lá some com ela.
+- O lugar tem as qualidades `lugar.exterior`, `lugar.pais_rico`, `lugar.comunidade` e `lugar.fala_portugues`. Quem joga tem `mora_fora` (com os anos, em `marcaHa`), `ja_morou_fora`, `lingua_de_la`, `reconhecido_la`, `papeis_em_dia` e, com a cidadania, `eu.cidadania`.
+- Morte de quem ficou longe: exija `ator.mora_longe`. Quem estava junto: `"semMarcas": ["ator.mora_longe"]`.
 
 ## O costume: a escolha pequena que volta
 

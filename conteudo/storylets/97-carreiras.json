@@ -336,7 +336,7 @@
         "resumo": "foi jogar na Europa",
         "resultado": {
           "texto": "Inverno de verdade, salário em euro e uma saudade de arroz com feijão que nenhum restaurante resolve.",
-          "efeitos": { "renda": 1500000, "felicidade": -3, "eu.fama": 10, "eu.nivel": 1 }
+          "efeitos": { "mudarCidade": "europa", "renda": 1500000, "felicidade": -3, "eu.fama": 10, "eu.nivel": 1 }
         }
       },
       {

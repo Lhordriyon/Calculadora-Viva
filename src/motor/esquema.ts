@@ -178,6 +178,8 @@ const EFEITOS_FIXOS = {
   promover: z.strictObject({ de: z.enum(['ator', ...PAPEIS]), para: z.union([PapelNovo, z.literal('gestor')]) }).optional(),
   /** Muda de cidade (mudanca.ts): o nome de uma cidade, ou capital, interior, litoral, emprego (onde há mais vaga), natal, outra. */
   mudarCidade: z.string().min(3).optional(),
+  /** Vira cidadão do país em que mora (fora.ts). */
+  cidadania: z.literal(true).optional(),
   /** Começa o sonho da vida (um projeto com `sonho`, projetos.ts › sonhar, bloco S1), com a escolha de causa. */
   sonhar: z.string().regex(/^[a-z_]+$/).optional(),
   /** Passa o último sonho que ficou pelo caminho ao filho mais velho vivo (bloco S3): quem herda começa a vida com ele. */
@@ -414,6 +416,8 @@ export const Storylet = z
     apenasAgendado: z.boolean().optional(),
     /** A cena que cobra um costume: só chega com duas escolhas dele ainda não lembradas, que o texto cita em {antes}. */
     cobra: z.enum(COSTUMES).optional(),
+    /** Onde a história cabe: sem isto, só no Brasil; `qualquer`, também em outro país; `fora`, só em outro país. */
+    onde: z.enum(['qualquer', 'fora']).optional(),
     /** Marco da vida: quando elegível, acontece sem depender do ritmo. */
     marco: z.boolean().optional(),
     condicoes: Condicoes.optional(),
@@ -479,6 +483,8 @@ export const Linha = z.strictObject({
   texto: z.string().min(1),
   condicoes: Condicoes.optional(),
   peso: z.number().positive().optional(),
+  /** O ano de quem mora em outro país; sem isto, a linha é do Brasil. */
+  onde: z.literal('fora').optional(),
 });
 export type Linha = z.infer<typeof Linha>;
 export const ArquivoLinhas = z.array(Linha);
@@ -984,7 +990,7 @@ export const Mundo = z.strictObject({
    * O que a morte de alguém deixa dito, pelo que foi a relação: a mágoa que ficou (`magoa`), os anos sem se falar
    * (`longe`) ou a despedida de quem estava perto (`perto`). O texto vê a pessoa como `{ator}`.
    */
-  despedidas: z.strictObject({ magoa: z.array(z.string()).min(2), longe: z.array(z.string()).min(2), perto: z.array(z.string()).min(2) }),
+  despedidas: z.strictObject({ magoa: z.array(z.string()).min(2), longe: z.array(z.string()).min(2), perto: z.array(z.string()).min(2), /** Perto no afeto, em outra cidade ou país: quem não podia estar lá. */ de_longe: z.array(z.string()).min(2) }),
   /**
    * O que cada pessoa pode querer da vida (familia.ts › vontadesNoAno). A vontade é a qualidade `id` na pessoa: nasce
    * de uma iniciativa dela (conteúdo) e sai realizada por uma ação de quem joga, ou pela vida (`feita`), ou se perde
@@ -1100,6 +1106,10 @@ export const ArquivoFrentes = z.strictObject({
       /** O código ISO do país de verdade: é por ele que os dados se conferem (docs/paises.md). */
       iso: z.string().regex(/^[A-Z]{3}$/),
       nome: frase,
+      /** Onde se mora lá: a capital, ou a cidade em que os brasileiros se juntam. */
+      cidade: frase,
+      /** Tem uma comunidade brasileira grande. */
+      brasileiros: z.literal(true).optional(),
       /** O artigo do nome em português; vazio quando não leva ("em Portugal"). */
       artigo: z.enum(['o', 'a', 'os', 'as', '']),
       regiao: id,

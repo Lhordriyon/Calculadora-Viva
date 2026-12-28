@@ -57,6 +57,7 @@
   },
   {
     "id": "filho_na_escola_nova",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "ator": ["filho"],
     "texto": "{ator} almoça sozinh{ator:o|a} na escola nova. Quem contou foi a professora; em casa, {ator:ele|ela} disse que \"tá normal\".",
@@ -116,6 +117,7 @@
   },
   {
     "id": "telefone_de_longe",
+    "onde": "qualquer",
     "ator": ["mae", "pai", "avo"],
     "idade": [18, 80],
     "condicoes": { "marcas": ["ator.mora_longe", "ator.doente"], "semMarcas": ["ator.rompido"] },

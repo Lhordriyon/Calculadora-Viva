@@ -18,6 +18,7 @@
  * Toda mudança vai para o livro: a unidade nasce e morre por lançamentos (como o bem e o contrato), e mudar a
  * capacidade de uma empresa muda a de uma unidade dela no mesmo lançamento.
  */
+import { cidadeNoBrasil } from './fora.ts';
 import { caixaSolto, donaDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { DefSetor } from './esquema.ts';
@@ -93,7 +94,7 @@ export function custoDaCidade(c: Conteudo, nome: string | undefined): number {
 
 /** A cidade da sede da empresa: a da unidade marcada sede (ou a da maior); sem unidades, a de quem joga. */
 export function cidadeDaSede(e: EstadoVida, emp: Entidade): string {
-  return unidadesDe(e, emp)[0]?.t['cidade'] ?? e.entidades['lugar']?.nome ?? '';
+  return unidadesDe(e, emp)[0]?.t['cidade'] ?? cidadeNoBrasil(e) ?? '';
 }
 
 /**
@@ -117,7 +118,7 @@ export interface Estrutura {
 
 export function estruturaDe(e: EstadoVida, c: Conteudo, emp: Entidade): Estrutura {
   const lista = unidadesDe(e, emp);
-  const sede = lista[0]?.t['cidade'] ?? e.entidades['lugar']?.nome ?? '';
+  const sede = lista[0]?.t['cidade'] ?? cidadeNoBrasil(e) ?? '';
   const cidades = new Map<string, number>();
   const fator = (cidade: string | undefined): number => {
     const k = cidade ?? '';
@@ -287,7 +288,7 @@ export function garantirUnidades(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp
   if (produtivasDe(e, emp).length > 0) return;
   // A filial lá fora abre a sede na primeira cidade do país dela.
   const deFora = emp.t['pais'] ? c.mundo.estrangeiros.find((x) => x.id === emp.t['pais'])?.cidades[0] : undefined;
-  const un = abrirUnidade(e, reg, emp, formaQueProduz(c, emp), cidade ?? deFora ?? e.entidades['lugar']?.nome ?? 'São Paulo', origem, unidadesDe(e, emp).length === 0);
+  const un = abrirUnidade(e, reg, emp, formaQueProduz(c, emp), cidade ?? deFora ?? cidadeNoBrasil(e) ?? 'São Paulo', origem, unidadesDe(e, emp).length === 0);
   un.nome = rotulo(c, un);
   if ((emp.n['capacidade'] ?? 0) !== 0) somar(e, reg, un.id, 'capacidade', emp.n['capacidade']!, 'negocio');
   if ((emp.n['obra'] ?? 0) !== 0) somar(e, reg, un.id, 'obra', emp.n['obra']!, 'negocio');

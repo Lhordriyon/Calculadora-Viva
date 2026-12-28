@@ -2,11 +2,12 @@
  * Aplica os efeitos de um storylet. Toda mudança vai para o registro da
  * entrada que a causou (o livro-razão); `ator` resolve os caminhos "ator.x".
  */
+import { moraFora } from './fora.ts';
 import { seguirProposta } from './diretoria.ts';
 import { aplicarV, motivoV } from './conexoes.ts';
 import { largarSonhoHerdado, passarSonho, sonhar } from './projetos.ts';
 import { ATIVOS, ATRIBUTOS, type PapelNovo } from './constantes.ts';
-import { mudarPorEfeito } from './mudanca.ts';
+import { ganharCidadania, mudarPorEfeito } from './mudanca.ts';
 import { pesosDoPerfil, realocar } from './carteira.ts';
 import { comprarPorEfeito, venderParteDosTitulos } from './tesouro.ts';
 import { acertarDotacao, fundarIlha } from './coroa.ts';
@@ -63,9 +64,10 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   const eu = e.entidades['eu']!;
   // A cidade muda antes do resto: a renda e a despesa que a cena define são as de lá.
   if (ef.mudarCidade) mudarPorEfeito(e, c, reg, ef.mudarCidade, origem);
+  if (ef.cidadania) ganharCidadania(e, c, reg);
   // O dinheiro do conteúdo é com o mercado (quem vende, quem paga, quem dá o golpe), salvo quando o bloco diz outra
   // contraparte; a dívida é contrato com o banco (dividas.ts): a nova é um empréstimo que nasce desta entrada.
-  const contraparte = ef.contraparte ?? 'mercado';
+  const contraparte = ef.contraparte ?? (moraFora(e) ? 'exterior' : 'mercado');
   if (ef.dividaFator !== undefined) multiplicarDivida(e, reg, ef.dividaFator);
   if (ef.renegociar) renegociar(e, reg, ef.renegociar.desconto, origem);
   if (ef.divida && ef.divida > 0) contrairEmprestimo(e, reg, ef.divida, origem);

@@ -1050,6 +1050,15 @@ const elosPorVida = media(vidas.map((v) => v.elos.length));
 const anosPesados = vidas.reduce((a, v) => a + v.anosPesados, 0);
 const pesadosSeguidos = vidas.reduce((a, v) => a + v.pesadosSeguidos, 0);
 const parteSeguida = pesadosSeguidos / Math.max(1, anosPesados);
+/** Morar em outro país (I-23): acontece, não domina e não é obrigação. */
+const foramMorar = vidas.filter((v) => v.outroPais.anos > 0);
+const parteQueFoi = foramMorar.length / Math.max(1, vidas.length);
+const medianaDeQuemFicou = mediana(vidas.filter((v) => v.outroPais.anos === 0).map((v) => v.patrimonio));
+const acimaDeQuemFicou = foramMorar.filter((v) => v.patrimonio > medianaDeQuemFicou).length / Math.max(1, foramMorar.length);
+const portoesDoOutroPais = [
+  ['Morar em outro país: entre 5% e 30% das vidas', parteQueFoi >= 0.05 && parteQueFoi <= 0.3, `${pct(parteQueFoi)}, ${num(media(foramMorar.map((v) => v.outroPais.anos)), 1)} anos em média; visto negado em ${pct(vidas.filter((v) => v.outroPais.negado).length / Math.max(1, vidas.length))} das vidas`],
+  ['Ir embora não é sempre melhor nem pior: de 30% a 70% de quem foi termina acima da mediana de quem ficou', acimaDeQuemFicou >= 0.3 && acimaDeQuemFicou <= 0.7, pct(acimaDeQuemFicou)],
+] as const;
 /** Bloco H6 (pedido do dono em 02/11): o capitalismo com rosto, a rival com dono e o gestor que propõe. */
 const fundadoresH6 = vidas.filter((v) => v.fundou);
 const comRosto = (f: (x: (typeof vidas)[number]['comRosto']) => boolean): number => fundadoresH6.filter((v) => f(v.comRosto)).length / Math.max(1, fundadoresH6.length);
@@ -1322,6 +1331,12 @@ l();
 l('| Portão | Situação | Valor |');
 l('|---|---|---|');
 for (const [nome, ok, detalhe] of portoes12) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
+l();
+l('## Morar em outro país (I-23)');
+l();
+l('| Portão | Passa | Valor |');
+l('|---|---|---|');
+for (const [nome, ok, detalhe] of portoesDoOutroPais) l(`| ${nome} | ${ok ? '✅' : '❌'} | ${detalhe} |`);
 l();
 l('## O Tesouro (bloco B)');
 l();

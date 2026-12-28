@@ -194,4 +194,10 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Quem herda e morava longe começa a vida na cidade dele | agente (28/12) | a história continua com a pessoa, onde ela está |
 | Um comprador paga até 20% do PIB por uma empresa, e nunca mais que metade do dinheiro do mercado | agente (28/12, I-283) | "um grupo de São Paulo" pagou 1,4 PIB, dinheiro que o país não tinha |
 | A escolha pequena alimenta um costume, e a cena que cobra cita duas escolhas reais, sem repetir nenhuma | agente (28/12, I-286) | 70% das escolhas não gravavam nada; sai tudo do livro, sem atributo novo nem medidor na tela |
+| A história é do Brasil até dizer que cabe em outro país (lista do que cabe, não do que não cabe) | agente (28/12, I-23) | mil histórias falam de SUS, ENEM e boleto; esquecer uma numa lista de proibidas daria um postinho em Tóquio |
+| O salário e o custo de vida de lá saem da renda real por pessoa, com expoentes 0,46 e 0,36 | agente (28/12, I-23) | não há tabela única de salário para 194 países; assim todo número vem de uma fonte só, e país rico rende mais sem virar atalho |
+| Quem muda de país sem conseguir vaga na área recomeça por baixo e aperta a despesa | agente (28/12, I-23) | é a história mais comum de quem emigra, e o padrão de antes não caberia no salário |
+| O visto se paga antes e não se devolve; Mercosul e passaporte europeu na União Europeia não pedem | agente (28/12, I-23) | a tentativa precisa custar; o acordo e o passaporte da família passam a valer alguma coisa |
+| Quem mora fora não disputa eleição, perde o concurso e compra imóvel na terra natal | agente (28/12, I-23) | o cargo e o concurso são daqui; imóvel lá fora pediria outro mercado |
+| A criança que herda em outro país volta para a terra da família | agente (28/12, I-23) | as histórias de infância são do Brasil, e quem cria é a família que ficou |
 | O costume não aparece como número nem barra | agente (28/12, I-286) | vida contada, não jogo de gestão |

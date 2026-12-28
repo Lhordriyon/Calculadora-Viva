@@ -9,6 +9,7 @@
  * dívida é feita de contratos com o banco (contratos.ts): o saque no cheque
  * especial e o pagamento com o que sobra vão para eles também.
  */
+import { moraFora } from './fora.ts';
 import { sisicAtivo } from './mandato-sisic.ts';
 import { empresasDe, parteQueCabe, parteQueCabeNaClasse, valorDosTitulos } from './campos.ts';
 import { ATIVOS, LIQUIDEZ, PADRAO_PADRAO, PADROES, type Ativo, type Padrao } from './constantes.ts';
@@ -230,9 +231,11 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
   if (e.idade >= 18) {
     const custoVida = e.entidades['lugar']?.n['custo_vida'] ?? 1;
     const pobre = renda < LINHA_DA_POBREZA;
-    const liquida = pobre ? renda : renda * (1 + (pais.imposto ?? 0));
-    const auxilio = pobre ? (pais.auxilio ?? 0) : 0;
-    const recebido = Math.max(liquida, pisoRenda(e.idade));
+    // Quem mora fora não paga o imposto novo daqui nem recebe o auxílio, e o bico de lá paga o preço de lá.
+    const fora = moraFora(e);
+    const liquida = pobre || fora ? renda : renda * (1 + (pais.imposto ?? 0));
+    const auxilio = pobre && !fora ? (pais.auxilio ?? 0) : 0;
+    const recebido = Math.max(liquida, pisoRenda(e.idade) * (fora ? custoVida : 1));
     const consumo = Math.max(n['custo'] ?? 0, pisoCusto(e.idade) * custoVida);
     const sobra = recebido + auxilio - consumo;
     const pagador = pagadorDaRenda(e);
@@ -269,6 +272,8 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
     n['dinheiro'] = (n['dinheiro'] ?? 0) - gasto;
     fluxos.push({ campo: 'dinheiro', d: -gasto, p: 'mercado', r: 'velhice' });
   }
+  // O salário de lá vem de lá, e o mercado, o aluguel e o ônibus de lá ficam lá.
+  if (moraFora(e)) for (const f of fluxos) if (f.p === 'mercado') f.p = 'exterior';
   acertarCaixaDeQuemJoga(e, reg);
   anotarCaixa(reg, 'eu', antes, n, 'economia', fluxos);
   return { comida, privacao, deficit };

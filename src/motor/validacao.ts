@@ -6,6 +6,7 @@
  * - toda ação mexe em pelo menos dois sistemas;
  * - variáveis e personagens dos textos; sinais de texto ruim.
  */
+import { MARCAS_DE_FORA } from './fora.ts';
 import { camposDe, defCampo, entidadeValida, separar, type Sistema } from './campos.ts';
 import { ATIVOS, ATRIBUTOS, CACULA, FONTE, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPEIS_NOVOS, PARCEIROS, PERFIS, TIPOS_FAMILIA, VARIOS, VERBOS, papelBase } from './constantes.ts';
 import { REGIOES_DO_BRASIL } from './origem.ts';
@@ -21,7 +22,7 @@ import { verificarPortugues } from './portugues.ts';
 import { IDADE_MAXIMA } from './regras.ts';
 import { analisarModelo, comprimentoMaximo } from './texto.ts';
 
-export const VARIAVEIS_GLOBAIS = ['nome', 'sobrenome', 'nomeCompleto', 'cidade', 'cidade_natal', 'uf', 'idade', 'ano', 'dinheiro', 'patrimonio', 'salario', 'divida', 'prejuizo'] as const;
+export const VARIAVEIS_GLOBAIS = ['nome', 'sobrenome', 'nomeCompleto', 'cidade', 'cidade_natal', 'nacao_de_la', 'uf', 'idade', 'ano', 'dinheiro', 'patrimonio', 'salario', 'divida', 'prejuizo'] as const;
 
 const LIMITE_TEXTO = 300;
 const LIMITE_TEXTO_ESCOLHA = 60;
@@ -316,7 +317,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
       erro(onde, `"${caminho}" usa ator, mas o storylet não declara ator`);
       return false;
     }
-    if ((ent === 'lugar' || ent === 'pais') && !defCampo(ent, campo) && !c.mundo.cidades.some((x) => x.marcas.includes(campo)) && !escritores.has(`${ent}.${campo}`)) {
+    if ((ent === 'lugar' || ent === 'pais') && !defCampo(ent, campo) && !c.mundo.cidades.some((x) => x.marcas.includes(campo)) && !(ent === 'lugar' && MARCAS_DE_FORA.includes(campo)) && !escritores.has(`${ent}.${campo}`)) {
       erro(onde, `"${caminho}" não é campo nem qualidade de ${ent}`);
       return false;
     }
@@ -529,7 +530,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     if (defCampo(ent, campo) || escritores.has(chave)) continue;
     if ((irmaos.get(chave) ?? []).some((k) => escritores.has(k))) continue;
     const doConteudo = lista.find((l) => l.sistema !== 'motor');
-    if (doConteudo) erro(doConteudo.onde, `consulta "${chave}", que nenhum efeito ou regra cria`);
+    if (doConteudo && !(ent === 'lugar' && MARCAS_DE_FORA.includes(campo))) erro(doConteudo.onde, `consulta "${chave}", que nenhum efeito ou regra cria`);
   }
   for (const m of Object.keys(c.marcas)) {
     if (!escritores.has(`eu.${m}`)) erro('marcas.json', `"${m}" tem efeito passivo ou epitáfio, mas nada cria essa qualidade`);
@@ -668,7 +669,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   }
   if (c.mundo.estrangeiros.reduce((soma, x) => soma + x.peso, 0) > 1 + 1e-9) erro('mundo.json › estrangeiros', 'os pesos no comércio somam mais que 1');
   for (let idade = 1; idade <= 100; idade++) {
-    if (!c.linhas.some((l) => !l.condicoes && l.idade[0] <= idade && idade <= l.idade[1])) aviso('linhas.json', `nenhuma linha sem condição cobre a idade ${idade}`);
+    if (!c.linhas.some((l) => !l.condicoes && !l.onde && l.idade[0] <= idade && idade <= l.idade[1])) aviso('linhas.json', `nenhuma linha sem condição cobre a idade ${idade}`);
   }
 }
 

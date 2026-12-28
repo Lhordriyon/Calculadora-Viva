@@ -17,7 +17,7 @@ import type { Storylet } from './esquema.ts';
 import { fatorNovidade } from './memoria.ts';
 import { PESO_DO_ANO_PESADO, PESO_DO_PROJETO, RESPIRO_LEVE, RESPIRO_PESADO, ritmo } from './regras.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
-import { aceitaMorto, atoresPossiveis, elegivel, instanciaDe } from './storylets.ts';
+import { aceitaMorto, atoresPossiveis, elegivel, instanciaDe, cabeAqui } from './storylets.ts';
 import type { EstadoVida, MemoriaJogador } from './tipos.ts';
 
 export interface Candidato {
@@ -140,7 +140,8 @@ export function escolherDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogado
       const causas = causasDe(s.condicoes, e, ator);
       if (item.origem !== null) causas.unshift(item.origem);
       agendado = { s, ator, causa: 'diretor', causas, saliencia: 1, urgente: true, ...(item.fonte ? { fonte: item.fonte } : {}) };
-    } else if (agendado && s && comFonte && elegivel(s, e, ator)) {
+    } else if ((agendado && s && comFonte && elegivel(s, e, ator)) || (s && s.onde !== 'fora' && !cabeAqui(s, e))) {
+      // Outro vem antes, ou a história só cabe no Brasil e quem joga está fora: fica para depois.
       item.ano = e.ano + 1;
     } else {
       e.agenda.splice(e.agenda.indexOf(item), 1);

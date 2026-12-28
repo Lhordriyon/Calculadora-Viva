@@ -1,6 +1,7 @@
 [
   {
     "id": "chefe_hora_extra",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["chefe"],
     "idade": [18, 70],
@@ -44,6 +45,7 @@
   },
   {
     "id": "chefe_elogia",
+    "onde": "qualquer",
     "peso": 3,
     "tipo": "npc",
     "ator": ["chefe"],
@@ -95,6 +97,7 @@
   },
   {
     "id": "chefe_injusto",
+    "onde": "qualquer",
     "peso": 3,
     "ator": ["chefe"],
     "idade": [18, 70],
@@ -142,6 +145,7 @@
   },
   {
     "id": "chefe_magoado_cobra",
+    "onde": "qualquer",
     "peso": 8,
     "tipo": "npc",
     "ator": ["chefe"],
@@ -186,6 +190,7 @@
   },
   {
     "id": "colega_rouba_ideia",
+    "onde": "qualquer",
     "peso": 3,
     "tipo": "npc",
     "ator": ["colega"],
@@ -269,6 +274,7 @@
   },
   {
     "id": "colega_cobre_voce",
+    "onde": "qualquer",
     "peso": 3,
     "tipo": "npc",
     "ator": ["colega"],
@@ -310,6 +316,7 @@
   },
   {
     "id": "romance_no_trabalho",
+    "onde": "qualquer",
     "peso": 3,
     "ator": ["colega"],
     "idade": [18, 65],
@@ -351,6 +358,7 @@
   },
   {
     "id": "colega_de_licenca",
+    "onde": "qualquer",
     "peso": 3,
     "ator": ["colega", "chefe"],
     "idade": [18, 75],
@@ -388,6 +396,7 @@
   },
   {
     "id": "homenagem_no_trabalho",
+    "onde": "qualquer",
     "peso": 4,
     "ator": ["colega", "chefe"],
     "idade": [18, 80],
@@ -425,6 +434,7 @@
   },
   {
     "id": "tentacao_no_trabalho",
+    "onde": "qualquer",
     "ator": ["colega"],
     "idade": [22, 65],
     "peso": 3,
@@ -466,6 +476,7 @@
   },
   {
     "id": "o_caso_vem_a_tona",
+    "onde": "qualquer",
     "ator": ["amor"],
     "idade": [22, 85],
     "peso": 2,
@@ -504,6 +515,7 @@
   },
   {
     "id": "amor_desconfia",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 85],

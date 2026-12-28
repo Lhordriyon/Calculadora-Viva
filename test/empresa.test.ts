@@ -258,7 +258,8 @@ describe('a empresa na vida inteira', () => {
     let vidas = 0;
     let viradas = 0;
     let comFilhos = 0;
-    for (let i = 0; i < 10; i++) {
+    // Trinta vidas: com dez, a parte que vira ponto de virada (cerca de um terço) dependia da sorte das sementes.
+    for (let i = 0; i < 30; i++) {
       const e = vidaComEmpresa(misturar(41, i));
       const fundacao = e.historico.find((h) => h.ref === 'empresa:abrir');
       if (!fundacao) continue;
@@ -266,10 +267,10 @@ describe('a empresa na vida inteira', () => {
       if (e.historico.some((h) => h.tipo !== 'regra' && h.causas?.includes(fundacao.id))) comFilhos++;
       if (pontosDeVirada(e).some((p) => p.origemId === fundacao.id)) viradas++;
     }
-    expect(vidas).toBeGreaterThanOrEqual(6);
+    expect(vidas).toBeGreaterThanOrEqual(18);
     expect(comFilhos / vidas).toBeGreaterThanOrEqual(0.5);
     // Empresa que não saiu do lugar não é virada; a que cresceu costuma ser.
-    expect(viradas).toBeGreaterThanOrEqual(2);
+    expect(viradas).toBeGreaterThanOrEqual(6);
   });
 
   it('mesma semente e mesmas decisões dão a mesma empresa, mesmo salvando no meio', () => {

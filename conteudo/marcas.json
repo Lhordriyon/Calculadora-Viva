@@ -59,6 +59,9 @@
   "volta_ao_mundo": { "epitafio": "Deu a volta ao mundo e voltou dizendo que a melhor parte foi a volta." },
   "promessa_da_posse": { "epitafio": "Prometeu na posse o que o país inteiro lembrou na despedida." },
   "mudou_sp": { "epitafio": "Saiu de {cidade_natal}, mas {cidade_natal} nunca saiu de dentro de você." },
+  "mora_fora": {"epitafio": "Foi enterrad{o|a} longe da terra e perto de quem aprendeu a dizer o seu nome."},
+  "ja_morou_fora": {"epitafio": "Viveu em dois países e reclamou dos dois com a mesma ternura."},
+  "jurou_la": {"epitafio": "Tinha dois passaportes e uma saudade só."},
   "nome_sujo": { "epitafio": "Devia para o banco. O banco que lute." },
   "casa_propria": {
     "epitafio": "Deixou uma casa própria e uma infiltração no banheiro.",

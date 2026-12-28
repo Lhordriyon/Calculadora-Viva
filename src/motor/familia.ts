@@ -6,6 +6,7 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
+import { moraFora } from './fora.ts';
 import { mexerNaConcorrente, principalDe } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
 import { anosDaMarca, donaDe, idadeDe, ler } from './campos.ts';
@@ -33,6 +34,7 @@ import {
   DESGASTE_CASAL,
   DISTANCIA_ADULTO,
   DISTANCIA_DE_QUEM_MORA_LONGE,
+  DISTANCIA_LA_FORA,
   DISTANCIA_FILHO,
   DOENCA_POR_ANO,
   DOENCA_QUEDA,
@@ -174,7 +176,7 @@ function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): 
   const longe = !ehEx(papel) && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO;
   const qual = (en.n['magoa'] ?? 0) >= MAGOA_REMORSO ? 'magoa' : longe ? 'longe' : (en.n['vinculo'] ?? 0) >= 55 ? 'perto' : null;
   const ctx = contexto(e, { ator: papel });
-  const partes = qual ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual]), ctx)] : [];
+  const partes = qual ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual === 'perto' && en.q['mora_longe'] ? 'de_longe' : qual]), ctx)] : [];
   // A vontade que ficou guardada também fica dita.
   const vontade = c.mundo.vontades.find((v) => (en.q[v.id]?.v ?? 0) > 0);
   if (vontade) partes.push(capitalizar(renderizar(vontade.nunca, ctx)));
@@ -278,6 +280,9 @@ export function humorDaIniciativa(en: Entidade, afinidade: 'ajuda' | 'briga', vi
   if (afinidade === 'briga') return (1 + magoa / 40) * ((visao && VISAO_NA_BRIGA[visao]) || 1);
   return Math.max(0.25, Math.min(1.6, ((en.n['vinculo'] ?? 50) / 60) * (1 - magoa / 120) * ((visao && VISAO_NA_AJUDA[visao]) || 1)));
 }
+
+/** Quem mora em outra cidade esfria mais rápido; com o mar no meio, em dobro (I-23). */
+const distanciaAte = (e: EstadoVida, en: Entidade): number => (en.q['mora_longe'] ? DISTANCIA_DE_QUEM_MORA_LONGE * (moraFora(e) ? DISTANCIA_LA_FORA : 1) : 1);
 
 /** Roda as regras do ano de cada personagem vivo. Variações miúdas vão para `regAno`. */
 export function regrasDosPersonagens(
@@ -459,12 +464,12 @@ export function regrasDosPersonagens(
     if (e.idade >= 20 && (papel === 'mae' || papel === 'pai' || papel === 'avo' || amigo || irmao)) {
       const junto = papel === 'avo' ? en.q['mora_junto'] : irmao ? convivem(e, papel, en) : amigo ? false : eu.q['mora_com_pais'];
       // Quem se falou no ano não esfria; dois anos ou mais longe esfria mais; quem mora longe, mais ainda.
-      const distancia = DISTANCIA_ADULTO * (amigo ? 1.6 : 1) * (en.q['mora_longe'] ? DISTANCIA_DE_QUEM_MORA_LONGE : 1);
+      const distancia = DISTANCIA_ADULTO * (amigo ? 1.6 : 1) * distanciaAte(e, en);
       if (!junto && longe > 0) dv -= distancia * Math.min(1.5, 0.5 + 0.5 * longe);
     }
     // A rotina gasta o namoro; filho adulto cria a própria vida.
     if (papel === 'amor') dv -= DESGASTE_CASAL;
-    if (ehFilho(papel) && idade >= 18) dv -= DISTANCIA_ADULTO * DISTANCIA_FILHO * (en.q['mora_longe'] ? DISTANCIA_DE_QUEM_MORA_LONGE : 1);
+    if (ehFilho(papel) && idade >= 18) dv -= DISTANCIA_ADULTO * DISTANCIA_FILHO * distanciaAte(e, en);
     somar(e, regAno, papel, 'vinculo', dv, 'vinculo');
 
     // ---- a vida do irmão ao fundo: casar, ter filho, separar, se mudar (chega como notícia)

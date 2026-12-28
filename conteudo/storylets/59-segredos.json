@@ -43,6 +43,7 @@
   },
   {
     "id": "contaram_do_caso",
+    "onde": "qualquer",
     "ator": ["amor"],
     "peso": 1,
     "apenasAgendado": true,
@@ -81,6 +82,7 @@
   },
   {
     "id": "chantagem_do_caso",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["colega", "ex", "amigo", "irmao"],
     "idade": [20, 80],
@@ -168,6 +170,7 @@
   },
   {
     "id": "a_divida_escondida",
+    "onde": "qualquer",
     "ator": ["amor"],
     "idade": [20, 75],
     "peso": 16,
@@ -252,6 +255,7 @@
   },
   {
     "id": "a_divida_vem_a_tona",
+    "onde": "qualquer",
     "ator": ["amor"],
     "peso": 1,
     "apenasAgendado": true,
@@ -290,6 +294,7 @@
   },
   {
     "id": "contaram_da_divida",
+    "onde": "qualquer",
     "ator": ["amor"],
     "peso": 1,
     "apenasAgendado": true,

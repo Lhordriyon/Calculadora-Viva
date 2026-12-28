@@ -10,6 +10,7 @@
  * do que ganha recebe a conta quando a reserva não cobre mais uns poucos anos
  * de déficit (storylet agendado cuja causa é a escolha que subiu o padrão).
  */
+import { moraFora } from './fora.ts';
 import type { Conteudo } from './conteudo.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { faseDe, tendenciaDe, taxaDaPopulacao, type Momento } from './pais.ts';
@@ -32,6 +33,9 @@ function agendarJa(e: EstadoVida, c: Conteudo, evento: string, origem: number | 
 
 /** O ganho de salário por ano que os setores davam, na média, antes de a produtividade vir do país (mundo.json › setores). */
 const PRODUTIVIDADE_DE_ANTES = 0.008;
+
+/** Quem é de fora sai primeiro: a chance de perder o emprego lá, diante da daqui. */
+const DEMISSAO_LA_FORA = 1.3;
 
 /** O patrimônio (com as empresas) a partir do qual perder o emprego não é perder o sustento. */
 const FORTUNA_PARA_NAO_PRECISAR = 20_000_000;
@@ -56,9 +60,13 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
   let variacao = estavel ? crescimento : crescimento + fase.salario * sente;
   if (dono) variacao = crescimento + fase.salario * sente * 2 + normal(e.rng, 0, VARIACAO_NEGOCIO);
   // Quem ganha em dólar (o trabalho remoto para fora) vê o salário andar com o dólar, não com o país daqui, e não é demitido pela crise daqui.
-  const emDolar = Boolean(eu.q['salario_em_dolar']);
+  const fora = moraFora(e);
+  const emDolar = Boolean(eu.q['salario_em_dolar']) || (fora && !dono);
   if (emDolar) variacao = crescimento + (fase.cambio ?? 0);
   somar(e, reg, 'eu', 'renda', renda * Math.max(-0.25, variacao), 'carreira');
+  // Lá fora, o câmbio mexe também no que se gasta; a crise daqui não demite, mas o contrato de lá acaba.
+  if (fora && fase.cambio) somar(e, reg, 'eu', 'custo', (eu.n['custo'] ?? 0) * Math.max(-0.25, fase.cambio), 'carreira');
+  if (fora && !dono && aleatorio(e.rng) < DEMISSAO_JOGADOR * (eu.q['papeis_em_dia'] || eu.q['jurou_la'] ? 1 : DEMISSAO_LA_FORA)) agendarJa(e, c, 'o_contrato_de_la', eu.q['mora_fora']?.causa ?? null);
   if (estavel || emDolar) return;
 
   const piora = Math.max(0, fase.desemprego - 1) * sente;

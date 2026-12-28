@@ -56,6 +56,8 @@ export function contexto(e: EstadoVida, op: OpcoesContexto = {}): ContextoTexto 
           return `${eu.nome} ${e.sobrenome}`;
         case 'cidade':
           return e.entidades['lugar']?.nome;
+        case 'nacao_de_la':
+          return e.entidades['lugar']?.t['uf'] ?? '';
         case 'cidade_natal':
           return eu.t['cidade_natal'] || e.entidades['lugar']?.nome;
         case 'uf':

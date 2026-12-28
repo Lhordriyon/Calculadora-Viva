@@ -8,6 +8,7 @@
  * Todo ano o valor anda (imóvel com o mercado do ano), a manutenção e a
  * parcela saem da conta e o aluguel entra.
  */
+import { cidadeNoBrasil, moraFora } from './fora.ts';
 import { bensDe, fronteiraEm } from './campos.ts';
 import { FASES } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -164,7 +165,10 @@ export function operarBem(e: EstadoVida, c: Conteudo, op: OperacaoBem, reg: Muda
     }
     ganhar(e, reg, 'eu', def.marca, origem);
     if (def.categoria === 'imovel') ganhar(e, reg, id, 'alugado', origem);
-    if (def.categoria === 'moradia' && !moradiaDe(e)) morarEm(e, reg, b, origem);
+    // Quem mora fora compra imóvel no Brasil, na terra dele, e não mora nele.
+    const fora = moraFora(e) && (def.categoria === 'moradia' || def.categoria === 'imovel');
+    if (fora) definirTexto(e, reg, id, 'cidade', cidadeNoBrasil(e));
+    if (def.categoria === 'moradia' && !fora && !moradiaDe(e)) morarEm(e, reg, b, origem);
     acertarSenhorio(e, reg, origem);
     const como = financiar ? `, com ${formatarDinheiro(entrada)} de entrada e o resto financiado` : '';
     // A descrição do item já foi contada na primeira compra: a segunda conta quantos são.

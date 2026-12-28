@@ -463,6 +463,8 @@ export interface Vida {
   /** O ritmo: os anos pesados (o que aconteceu tirou 8 de felicidade ou mais) e quantos deles vieram logo depois de outro. */
   anosPesados: number;
   pesadosSeguidos: number;
+  /** Morar em outro país (I-23): os anos lá e o visto negado. */
+  outroPais: { anos: number; negado: boolean };
 }
 
 /** A rede (missão Ω): quantas pessoas passaram pela vida, os ex, os irmãos, quem foi do trabalho e o que contaram. */
@@ -585,6 +587,25 @@ export interface HistoriaDosSegredos {
   chegaram: string[];
   fins: { contado: string[]; descoberto: string[]; confessado: string[]; calado: string[] };
   chantagens: number;
+}
+
+/** Morar em outro país (I-23), pelo livro: os anos entre a chegada e a volta (ou o fim), e se algum visto foi negado. */
+function outroPaisDaVida(e: EstadoVida): { anos: number; negado: boolean } {
+  let anos = 0;
+  let negado = false;
+  let desde = e.historico.some((h) => h.mudancas?.some((m) => m.c === 'lugar.exterior')) || !e.entidades['lugar']?.q['exterior'] ? null : (e.historico[0]?.ano ?? e.ano);
+  for (const h of e.historico) {
+    if (h.resumo?.startsWith('teve o visto para')) negado = true;
+    for (const m of h.mudancas ?? []) {
+      if (m.c !== 'lugar.exterior') continue;
+      if (m.q === 1) desde = h.ano;
+      else if (desde !== null) {
+        anos += h.ano - desde;
+        desde = null;
+      }
+    }
+  }
+  return { anos: desde === null ? anos : anos + e.ano - desde, negado };
 }
 
 /** O caminho da vida (missão Ω6): a assinatura causal, os elos distintos e o ritmo dos anos pesados. */
@@ -1301,6 +1322,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
       respostas: [0, 1, 2].map((i) => e.historico.filter((h) => CONTRA.has(h.ref ?? '') && h.escolha?.indice === i).length),
     },
     ...caminhoDaVida(e, c, pontos),
+    outroPais: outroPaisDaVida(e),
     ...contasDaVida(e),
     invariantes: j.invariantes,
     exemploDeInvariante: j.exemploDeInvariante,

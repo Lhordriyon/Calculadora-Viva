@@ -133,6 +133,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   bens.ts              imóveis, veículos, luxo e mídia: comprar, financiar, morar, alugar, vender; o ano dos bens
   carreira.ts          profissões (mundo.json › carreiras): vaga, cargo, promoção em pirâmide, fama
   mudanca.ts           mudar de cidade: a prévia (despesa, salário, chance, quem fica longe), a troca do lugar inteiro com a causa, o par que decide, a casa que fica e a cidade de quem herda
+  fora.ts              morar em outro país: a cidade, o custo de vida, o salário e o desemprego de lá pela renda real por pessoa, o visto, a vaga na área e as marcas do lugar (`exterior`, `pais_rico`, `comunidade`, `fala_portugues`); a mudança em si é de `mudanca.ts`
   poder.ts             influência, eleições, mandato, popularidade, queda do cargo
   influencia.ts        as três esferas da influência (pessoal, política, negócios), tiradas do estado, e as nove conquistas
   herdeiro.ts          dinastia e testamento: partilha, quem herda (filho, sobrinho, par, amigo) e a vida nova (com o sonho que passou adiante)

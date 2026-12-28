@@ -10,13 +10,17 @@
  */
 import { moradiaDe, sairDe } from './bens.ts';
 import { tentouEsteAno } from './carreira.ts';
+import { chanceNaArea, custoDeVidaDaNacao, desempregoDaNacao, marcasDaNacao, moraFora, nacaoDaCidade, nacaoOndeMora, primeiroSalarioDaNacao, salarioDaNacao, vistoPara, type Visto } from './fora.ts';
 import { IRMAOS, FILHOS, ehAmigo } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
+import type { DefNacao } from './esquema.ts';
+import { daNacao } from './nacoes.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
 import { liquidoDe, tirarDeQuemJoga } from './empresa.ts';
 import { definirNumero, definirTexto, ganhar, perder, renomear, somar, somarQualidade } from './livro.ts';
 import { custoDeVidaDa, desempregoDa, regiaoDa } from './origem.ts';
 import { aleatorio, sortear } from './rng.ts';
+import { patrimonioDe } from './campos.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -26,10 +30,22 @@ export function ehOperacaoDeMudanca(op: { tipo: string }): op is OperacaoMudanca
   return op.tipo === 'mudar_cidade';
 }
 
-type Cidade = Conteudo['mundo']['cidades'][number];
+/** Um lugar para morar: uma cidade do Brasil, ou a de um dos 194 países (fora.ts). */
+interface Lugar {
+  nome: string;
+  /** O estado; lá fora, o nome do país. */
+  uf: string;
+  regiao: string;
+  marcas: readonly string[];
+  custoDeVida: number;
+  desemprego: number;
+  /** Quanto se ganha na mesma área, diante de uma cidade brasileira de custo médio. */
+  salario: number;
+  pais?: DefNacao;
+}
 
 /** Os destinos que uma cena pode pedir, além do nome de uma cidade. */
-export const DESTINOS_DA_MUDANCA = ['capital', 'interior', 'litoral', 'emprego', 'natal', 'outra'] as const;
+export const DESTINOS_DA_MUDANCA = ['capital', 'interior', 'litoral', 'emprego', 'natal', 'outra', 'europa', 'pais_rico', 'vizinho'] as const;
 
 /** Quanto o salário acompanha o custo de vida da cidade (1 = na mesma proporção). */
 const SALARIO_PELO_CUSTO = 0.6;
@@ -50,7 +66,24 @@ const INTERVALO = 2;
 const ALUGUEL_DE_NOVO = 1.2;
 const VINCULO_FORTE = 60;
 
-const cidadeDe = (c: Conteudo, nome: string | undefined): Cidade | undefined => c.mundo.cidades.find((x) => x.nome === nome);
+/** A passagem, o casaco e a mala paga, para outro país; por pessoa; e o visto, que não se devolve. */
+const FRETE_LA_FORA = 14000;
+const POR_PESSOA_LA_FORA = 5000;
+const PRECO_DO_VISTO = 3000;
+/** Quem recomeça lá fora aperta o cinto: a despesa cabe nesta parte do que ganha. */
+const CINTO = 0.86;
+
+const daCidade = (x: Conteudo['mundo']['cidades'][number]): Lugar => {
+  const custoDeVida = custoDeVidaDa(x);
+  return { nome: x.nome, uf: x.uf, regiao: regiaoDa(x.uf), marcas: x.marcas, custoDeVida, desemprego: desempregoDa(x), salario: custoDeVida ** SALARIO_PELO_CUSTO };
+};
+const daNacaoLugar = (d: DefNacao): Lugar => ({ nome: d.cidade, uf: d.nome, regiao: 'exterior', marcas: marcasDaNacao(d), custoDeVida: custoDeVidaDaNacao(d), desemprego: desempregoDaNacao(d), salario: salarioDaNacao(d), pais: d });
+function cidadeDe(c: Conteudo, nome: string | undefined): Lugar | undefined {
+  const x = c.mundo.cidades.find((y) => y.nome === nome);
+  if (x) return daCidade(x);
+  const d = nacaoDaCidade(c, nome);
+  return d ? daNacaoLugar(d) : undefined;
+}
 
 /** Quem pode ficar para trás: a família e os amigos (o par vai junto; o ex e a gente do trabalho são da cidade). */
 const LACOS: readonly string[] = ['mae', 'pai', 'avo', ...IRMAOS, ...FILHOS, 'amigo'];
@@ -77,10 +110,11 @@ function parDe(e: EstadoVida): Entidade | undefined {
 
 /** Como fica o trabalho de quem se muda. */
 export type Trabalho = 'fixo' | 'procura' | 'desempregado' | 'nenhum';
-function trabalhoDe(e: EstadoVida): Trabalho {
+function trabalhoDe(e: EstadoVida, foraDoPais = false): Trabalho {
   const eu = e.entidades['eu']!;
   // O salário do concurso é o mesmo no país; o da empresa sai do caixa dela; a aposentadoria cai na conta em qualquer cidade.
-  if (eu.q['aposentado'] || eu.q['servidor'] || eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']) return 'fixo';
+  // Lá fora, só o concurso fica para trás (`foraDoPais`).
+  if (eu.q['aposentado'] || (eu.q['servidor'] && !foraDoPais) || eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']) return 'fixo';
   if ((eu.n['renda'] ?? 0) >= 1) return 'procura';
   return e.idade < 65 ? 'desempregado' : 'nenhum';
 }
@@ -105,6 +139,10 @@ export interface PreviaDaMudanca {
   /** Quem passa a morar longe, e quem volta a ficar perto. */
   ficam: string[];
   voltam: string[];
+  /** Só para outro país: o país, o visto e o que ele custa mesmo quando não sai. */
+  pais?: DefNacao;
+  visto?: Visto;
+  precoDoVisto: number;
 }
 
 /** O que a cidade muda na vida de quem joga (a folha mostra; a operação cumpre). */
@@ -113,34 +151,40 @@ export function previaDaMudanca(e: EstadoVida, c: Conteudo, nome: string): Previ
   const lugar = e.entidades['lugar'];
   if (!cidade || !lugar) return null;
   const eu = e.entidades['eu']!;
-  const custoDeVida = custoDeVidaDa(cidade);
-  const desemprego = desempregoDa(cidade);
+  const { custoDeVida, desemprego, pais } = cidade;
+  const fora = pais !== undefined;
   const daqui = lugar.n['custo_vida'] ?? 1;
   const fator = custoDeVida / daqui;
-  const salario = fator ** SALARIO_PELO_CUSTO;
+  const aqui = nacaoOndeMora(e, c);
+  const salario = cidade.salario / (aqui ? salarioDaNacao(aqui) : daqui ** SALARIO_PELO_CUSTO);
   const despesaHoje = eu.n['custo'] ?? 0;
   const despesaLa = despesaNaCidade(e, nome, custoDeVida, fator);
   const rendaHoje = eu.n['renda'] ?? 0;
-  const trabalho = trabalhoDe(e);
-  const rendaLa = trabalho === 'procura' ? rendaHoje * salario : trabalho === 'desempregado' ? PRIMEIRO_SALARIO * custoDeVida ** SALARIO_PELO_CUSTO : rendaHoje;
+  const trabalho = trabalhoDe(e, fora);
+  const rendaLa = trabalho === 'procura' ? rendaHoje * salario : trabalho === 'desempregado' ? (pais ? primeiroSalarioDaNacao(pais) : PRIMEIRO_SALARIO * cidade.salario) : rendaHoje;
   const familia = lacosDe(e);
-  const frete = cidade.uf === lugar.t['uf'] ? FRETE.uf : regiaoDa(cidade.uf) === lugar.t['regiao'] ? FRETE.regiao : FRETE.pais;
+  const frete = fora || aqui ? FRETE_LA_FORA : cidade.uf === lugar.t['uf'] ? FRETE.uf : regiaoDa(cidade.uf) === lugar.t['regiao'] ? FRETE.regiao : FRETE.pais;
   const levados = familia.filter((en) => vaiJunto(e, en)).length + (parDe(e) ? 1 : 0);
+  const visto = pais ? vistoPara(e, pais, patrimonioDe(eu)) : undefined;
+  const precoDoVisto = visto && visto.chance < 1 ? PRECO_DO_VISTO : 0;
   return {
     cidade: cidade.nome,
     uf: cidade.uf,
     custoDeVida,
     desemprego,
-    preco: Math.round(frete + POR_PESSOA * levados + (despesaLa / 12) * MESES_DA_CHEGADA),
+    preco: Math.round(frete + (fora || aqui ? POR_PESSOA_LA_FORA : POR_PESSOA) * levados + (despesaLa / 12) * MESES_DA_CHEGADA),
     despesaHoje,
     despesaLa,
     rendaHoje,
     rendaLa,
-    rendaRecomeco: trabalho === 'procura' ? rendaLa * RECOMECO : trabalho === 'desempregado' ? 0 : rendaHoje,
+    rendaRecomeco: trabalho === 'procura' ? (pais ? Math.min(primeiroSalarioDaNacao(pais), rendaLa * 0.9) : rendaLa * RECOMECO) : trabalho === 'desempregado' ? 0 : rendaHoje,
     trabalho,
-    chance: trabalho === 'procura' || trabalho === 'desempregado' ? chanceDeTrabalho(eu.n['inteligencia'] ?? 50, desemprego) : 1,
+    chance: trabalho === 'procura' || trabalho === 'desempregado' ? (pais && trabalho === 'procura' ? chanceNaArea(e, pais) : chanceDeTrabalho(eu.n['inteligencia'] ?? 50, desemprego)) : 1,
     ficam: familia.filter((en) => !vaiJunto(e, en) && !en.q['mora_longe']).map((en) => en.id),
     voltam: familia.filter((en) => en.q['mora_longe'] && en.t['cidade'] === nome).map((en) => en.id),
+    ...(pais ? { pais } : {}),
+    ...(visto ? { visto } : {}),
+    precoDoVisto,
   };
 }
 
@@ -171,7 +215,9 @@ export function motivoParaNaoOperarMudanca(e: EstadoVida, c: Conteudo, op: Opera
   if (tentouEsteAno(e, 'mudanca:mudar_cidade')) return 'uma mudança por ano';
   const ultima = eu.q['mudou_de_cidade'] ? ultimaMudanca(e) : undefined;
   if (ultima !== undefined && e.ano - ultima < INTERVALO) return 'você acabou de se mudar';
-  if (previa.preco > liquidoDe(e) + 0.5) return `a mudança custa ${formatarDinheiro(previa.preco)}`;
+  if (previa.pais && eu.q['pena']) return 'com pendência na Justiça, ninguém dá visto';
+  const total = previa.preco + previa.precoDoVisto;
+  if (total > liquidoDe(e) + 0.5) return `a mudança custa ${formatarDinheiro(total)}`;
   return null;
 }
 
@@ -186,10 +232,11 @@ function ultimaMudanca(e: EstadoVida): number | undefined {
  * marcas da cidade. A família que fica passa a morar longe, a que já morava lá volta a ficar perto, a casa própria
  * fica para trás e a despesa anda com o custo de vida.
  */
-function trocarDeLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[], cidade: Cidade, origem: number): void {
+function trocarDeLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[], cidade: Lugar, origem: number): void {
   const lugar = e.entidades['lugar']!;
   const eu = e.entidades['eu']!;
   const antes = lugar.nome;
+  const foiFora = moraFora(e);
   const previa = previaDaMudanca(e, c, cidade.nome)!;
   const natal = eu.t['cidade_natal'] ?? antes;
 
@@ -224,19 +271,28 @@ function trocarDeLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[], cidade: Cidad
 
   renomear(e, reg, 'lugar', cidade.nome);
   definirTexto(e, reg, 'lugar', 'uf', cidade.uf);
-  definirTexto(e, reg, 'lugar', 'regiao', regiaoDa(cidade.uf));
+  definirTexto(e, reg, 'lugar', 'regiao', cidade.regiao);
   definirNumero(e, reg, 'lugar', 'desemprego', previa.desemprego);
   definirNumero(e, reg, 'lugar', 'custo_vida', previa.custoDeVida);
   for (const m of Object.keys(lugar.q)) if (!cidade.marcas.includes(m)) perder(e, reg, 'lugar', m);
   for (const m of cidade.marcas) ganhar(e, reg, 'lugar', m, origem);
 
+  // Morar fora conta desde a chegada; a cada país novo, começa de novo.
+  if (cidade.pais) {
+    // O tempo, a língua e os papéis são de cada país: outro país, outra vez do começo.
+    for (const m of ['mora_fora', 'lingua_de_la', 'papeis_em_dia', 'reconhecido_la']) perder(e, reg, 'eu', m);
+    ganhar(e, reg, 'eu', 'mora_fora', origem);
+    if (!eu.q['ja_morou_fora']) ganhar(e, reg, 'eu', 'ja_morou_fora', origem);
+    perder(e, reg, 'eu', 'servidor');
+  } else for (const m of ['mora_fora', 'lingua_de_la', 'papeis_em_dia', 'reconhecido_la']) perder(e, reg, 'eu', m);
   if (!eu.t['cidade_natal']) definirTexto(e, reg, 'eu', 'cidade_natal', natal);
   somarQualidade(e, reg, 'eu', 'mudou_de_cidade', 1, origem);
   if (cidade.nome === natal) perder(e, reg, 'eu', 'longe_da_terra');
   else ganhar(e, reg, 'eu', 'longe_da_terra', origem);
   // O ano seguinte conta a chegada (ou a volta), e a escola nova de quem foi junto sem escolher.
   if (e.idade >= 18) {
-    const evento = cidade.nome === natal ? 'a_volta_para_casa' : 'primeiro_domingo_longe';
+    const voltou = foiFora && !cidade.pais;
+    const evento = voltou ? 'a_volta_de_fora' : cidade.pais ? 'o_primeiro_inverno' : cidade.nome === natal ? 'a_volta_para_casa' : 'primeiro_domingo_longe';
     if (!e.agenda.some((a) => a.evento === evento)) e.agenda.push({ evento, ano: e.ano + 1, origem });
     const aluno = Object.values(e.entidades).find((en) => FILHOS.includes(en.id as never) && en.vivo !== false && e.ano - (en.nascimento ?? e.ano) >= 7 && e.ano - (en.nascimento ?? e.ano) <= 16);
     if (aluno && !e.agenda.some((a) => a.evento === 'filho_na_escola_nova')) e.agenda.push({ evento: 'filho_na_escola_nova', ano: e.ano + 1, origem, ator: aluno.id });
@@ -258,6 +314,7 @@ export function operarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca, r
   const previa = previaDaMudanca(e, c, op.cidade)!;
   const antes = e.entidades['lugar']!.nome;
   const par = parDe(e);
+  const veioDeFora = moraFora(e);
   let aceito = '';
   let causas: number[] | undefined;
   if (par) {
@@ -272,6 +329,15 @@ export function operarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca, r
     }
     aceito = ` ${par.nome} topou, ${pq.texto}.`;
   }
+  const { pais, visto } = previa;
+  if (pais && visto && previa.precoDoVisto > 0) {
+    tirarDeQuemJoga(e, reg, previa.precoDoVisto, 'exterior');
+    if (aleatorio(e.rng) >= visto.chance) {
+      somar(e, reg, 'eu', 'felicidade', -3);
+      const nao = visto.chance >= 0.5 ? 'e ninguém explicou por quê' : visto.porque;
+      return { texto: `O visto para ${daNacao(pais)} foi negado: ${nao}. O envelope era fino, e você soube antes de abrir. Os ${formatarDinheiro(previa.precoDoVisto)} da taxa não voltam.`, resumo: `teve o visto para ${daNacao(pais)} negado`, ...(causas ? { causas } : {}) };
+    }
+  }
   tirarDeQuemJoga(e, reg, previa.preco, 'mercado');
   const humor = humorDaMudanca(e, previa);
   trocarDeLugar(e, c, reg, cidade, origem);
@@ -279,29 +345,56 @@ export function operarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca, r
   let emprego = '';
   if (previa.trabalho === 'procura') {
     const deu = aleatorio(e.rng) < previa.chance;
+    if (pais && !deu) apertarOCinto(e, reg, previa.rendaRecomeco);
     definirNumero(e, reg, 'eu', 'renda', Math.round(deu ? previa.rendaLa : previa.rendaRecomeco));
     if (!deu && (eu.n['nivel'] ?? 0) > 0) somar(e, reg, 'eu', 'nivel', -1);
     const mes = formatarDinheiro((eu.n['renda'] ?? 0) / 12);
-    emprego = deu ? ` Achou trabalho na sua área, por ${mes} por mês.` : ` Na sua área ninguém chamou, e você recomeçou por baixo: ${mes} por mês.`;
+    emprego = deu ? ` Achou trabalho na sua área, por ${mes} por mês.` : pais ? ` ${sortear(e.rng, ['O diploma ficou na mala. Você começou lavando prato', 'Ninguém leu o seu currículo até o fim. Você começou na faxina', 'O primeiro trabalho foi carregar caixa, de madrugada', 'O primeiro crachá veio com o nome errado, numa cozinha'])}: ${mes} por mês.` : ` Na sua área ninguém chamou, e você recomeçou por baixo: ${mes} por mês.`;
   } else if (previa.trabalho === 'desempregado') {
     if (aleatorio(e.rng) < previa.chance) {
       definirNumero(e, reg, 'eu', 'renda', Math.round(previa.rendaLa));
       emprego = ` No segundo mês apareceu trabalho: ${formatarDinheiro(previa.rendaLa / 12)} por mês.`;
     } else emprego = ' O emprego ainda não apareceu.';
   }
+  if (pais || veioDeFora) return { texto: `${chegada(e, antes, cidade)}${aceito}${emprego}`, resumo: pais ? `foi morar ${daNacao(pais, 'na')}` : `voltou para o Brasil`, ...(causas ? { causas } : {}) };
   const volta = eu.t['cidade_natal'] === cidade.nome;
   const inicio = volta ? sortear(e.rng, [`Voltou para ${cidade.nome}. A rua era a mesma, e você, não.`, `Voltou para ${cidade.nome}, e o porteiro perguntou se era visita.`]) : sortear(e.rng, [`Trocou ${antes} por ${cidade.nome}, com a vida dentro de um caminhão.`, `Saiu de ${antes} de madrugada e chegou a ${cidade.nome} com fome e com a chave errada.`, `Mudou de ${antes} para ${cidade.nome}. O sofá não passou na porta, e ficou na calçada, para quem quisesse.`, `Deixou ${antes} num domingo e acordou em ${cidade.nome} numa segunda, sem saber onde ficava a padaria.`]);
   return { texto: `${inicio}${aceito}${emprego}`, resumo: volta ? `voltou para ${cidade.nome}` : `se mudou de ${antes} para ${cidade.nome}`, ...(causas ? { causas } : {}) };
 }
 
+/** O padrão de vida cabe no salário de quem recomeça. */
+function apertarOCinto(e: EstadoVida, reg: Mudanca[], renda: number): void {
+  const teto = Math.round(renda * CINTO);
+  if ((e.entidades['eu']!.n['custo'] ?? 0) > teto) definirNumero(e, reg, 'eu', 'custo', teto);
+}
+
+/** A frase da chegada a outro país, ou da volta ao Brasil. */
+function chegada(e: EstadoVida, antes: string, cidade: Lugar): string {
+  if (!cidade.pais) return sortear(e.rng, [`Voltou para o Brasil com duas malas e pediu um pão na chapa em português, só para ouvir.`, `Deixou ${antes} e desembarcou em ${cidade.nome} com a mala cheia de presente e de casaco inútil.`, `Voltou. No aeroporto, chorou na placa da saída, e o rapaz do táxi fingiu que era alergia.`]);
+  const la = daNacao(cidade.pais, 'na');
+  return sortear(e.rng, [`Foi morar ${la}. A vida coube em duas malas de vinte e três quilos, e sobrou gente do lado de fora do vidro.`, `Trocou ${antes} por ${cidade.nome}. No primeiro dia, pediu um café e recebeu outra coisa.`, `Desembarcou em ${cidade.nome} com um casaco emprestado e o endereço de um primo de um amigo.`, `Mudou-se para ${cidade.nome}, ${la}. O silêncio da primeira noite tinha outro sotaque.`]);
+}
+
+/** A cidadania do país em que se mora (a cena conta o juramento). */
+export function ganharCidadania(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
+  const d = nacaoOndeMora(e, c);
+  const tem = (e.entidades['eu']!.t['cidadania'] ?? '').split(',').filter(Boolean);
+  if (d && !tem.includes(d.id)) definirTexto(e, reg, 'eu', 'cidadania', [...tem, d.id].join(','));
+}
+
 /** A cidade que a cena pede: o nome, ou o tipo (a capital do estado, o interior, a praia, onde há vaga, a terra natal). */
-function destinoDaCena(e: EstadoVida, c: Conteudo, para: string): Cidade | undefined {
+function destinoDaCena(e: EstadoVida, c: Conteudo, para: string): Lugar | undefined {
   const lugar = e.entidades['lugar'];
   if (!lugar) return undefined;
-  const outras = c.mundo.cidades.filter((x) => x.nome !== lugar.nome);
-  const perto = (lista: Cidade[]): Cidade | undefined => {
+  if (para === 'europa' || para === 'pais_rico' || para === 'vizinho') {
+    const serve = (d: DefNacao): boolean => (para === 'europa' ? d.regiao === 'europa' : para === 'vizinho' ? d.bloco === 'pacto' : marcasDaNacao(d).includes('pais_rico'));
+    const nacoes = c.frentes.nacoes.filter((d) => d.brasileiros && serve(d) && d.cidade !== lugar.nome);
+    return nacoes.length > 0 ? daNacaoLugar(sortear(e.rng, nacoes)) : undefined;
+  }
+  const outras = c.mundo.cidades.filter((x) => x.nome !== lugar.nome).map(daCidade);
+  const perto = (lista: Lugar[]): Lugar | undefined => {
     const uf = lista.filter((x) => x.uf === lugar.t['uf']);
-    const regiao = lista.filter((x) => regiaoDa(x.uf) === lugar.t['regiao']);
+    const regiao = lista.filter((x) => x.regiao === lugar.t['regiao']);
     const daVez = uf.length > 0 ? uf : regiao.length > 0 ? regiao : lista;
     return daVez.length > 0 ? sortear(e.rng, daVez) : undefined;
   };
@@ -309,7 +402,7 @@ function destinoDaCena(e: EstadoVida, c: Conteudo, para: string): Cidade | undef
   if (para === 'capital' || para === 'interior' || para === 'litoral') return perto(outras.filter((x) => x.marcas.includes(para)));
   if (para === 'emprego') {
     const aqui = lugar.n['desemprego'] ?? 0.08;
-    const melhores = outras.filter((x) => desempregoDa(x) < aqui - 0.005);
+    const melhores = outras.filter((x) => x.desemprego < aqui - 0.005);
     return sortear(e.rng, melhores.length > 0 ? melhores : outras);
   }
   if (para === 'outra') return sortear(e.rng, outras);
@@ -334,9 +427,11 @@ export function mudarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], para:
 export function assentarHerdeiro(e: EstadoVida, c: Conteudo, antiga: EstadoVida, quem: Entidade | undefined, causa: number): void {
   const lugar = e.entidades['lugar'];
   if (!lugar) return;
-  const daqui = lugar.nome;
   const onde = (en: Entidade): string | undefined => (en.q['mora_longe'] ? en.t['cidade'] : daqui);
-  const cidade = quem?.q['mora_longe'] ? cidadeDe(c, quem.t['cidade']) : undefined;
+  // A criança que perde quem cuidava dela em outro país volta para a terra da família.
+  const natal = antiga.entidades['eu']?.t['cidade_natal'];
+  const daqui = lugar.nome;
+  const cidade = quem?.q['mora_longe'] ? cidadeDe(c, quem.t['cidade']) : e.idade < 18 && moraFora(e) ? cidadeDe(c, natal) : undefined;
   const minha = cidade?.nome ?? daqui;
   const antigas = Object.values(antiga.entidades).filter((x) => x.tipo === 'pessoa');
   for (const en of Object.values(e.entidades)) {
@@ -349,13 +444,23 @@ export function assentarHerdeiro(e: EstadoVida, c: Conteudo, antiga: EstadoVida,
     const dela = onde(era);
     if (dela) en.t['cidade'] = dela;
   }
+  // Quem herda e vive em outro país continua a vida de lá, com a língua que já fala.
+  const fica = cidade ? cidade.regiao === 'exterior' : moraFora(e);
+  if (fica) {
+    const quemHerda = e.entidades['eu']!;
+    for (const m of ['mora_fora', 'ja_morou_fora', 'lingua_de_la', 'papeis_em_dia', 'reconhecido_la']) quemHerda.q[m] = { v: 1, ano: e.ano, idade: e.idade, causa };
+    if (natal) {
+      quemHerda.t['cidade_natal'] = natal;
+      quemHerda.q['longe_da_terra'] = { v: 1, ano: e.ano, idade: e.idade, causa };
+    }
+  }
   if (!cidade || minha === daqui) return;
   const eu = e.entidades['eu']!;
-  eu.n['custo'] = Math.round(((eu.n['custo'] ?? 0) * custoDeVidaDa(cidade)) / (lugar.n['custo_vida'] ?? 1));
+  eu.n['custo'] = Math.round(((eu.n['custo'] ?? 0) * cidade.custoDeVida) / (lugar.n['custo_vida'] ?? 1));
   lugar.nome = cidade.nome;
   lugar.t['uf'] = cidade.uf;
-  lugar.t['regiao'] = regiaoDa(cidade.uf);
-  lugar.n['desemprego'] = desempregoDa(cidade);
-  lugar.n['custo_vida'] = custoDeVidaDa(cidade);
+  lugar.t['regiao'] = cidade.regiao;
+  lugar.n['desemprego'] = cidade.desemprego;
+  lugar.n['custo_vida'] = cidade.custoDeVida;
   lugar.q = Object.fromEntries(cidade.marcas.map((x) => [x, { v: 1, ano: e.ano, idade: e.idade, causa }]));
 }

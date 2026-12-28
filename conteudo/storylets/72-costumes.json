@@ -49,6 +49,7 @@
   },
   {
     "id": "a_caixa_da_infancia",
+    "onde": "qualquer",
     "cobra": "crianca",
     "idade": [
       24,
@@ -96,6 +97,7 @@
   },
   {
     "id": "a_pergunta_da_crianca",
+    "onde": "qualquer",
     "cobra": "crianca",
     "idade": [
       33,
@@ -144,6 +146,7 @@
   },
   {
     "id": "o_cheiro_de_antigamente",
+    "onde": "qualquer",
     "cobra": "crianca",
     "idade": [
       60,
@@ -293,6 +296,7 @@
   },
   {
     "id": "a_cadeira_guardada",
+    "onde": "qualquer",
     "cobra": "presente",
     "idade": [
       20,
@@ -341,6 +345,7 @@
   },
   {
     "id": "a_foto_sem_voce",
+    "onde": "qualquer",
     "cobra": "ausente",
     "idade": [
       17,
@@ -394,6 +399,7 @@
   },
   {
     "id": "o_acompanhante",
+    "onde": "qualquer",
     "cobra": "ausente",
     "idade": [
       32,
@@ -445,6 +451,7 @@
   },
   {
     "id": "o_aniversario_no_mudo",
+    "onde": "qualquer",
     "cobra": "ausente",
     "idade": [
       22,
@@ -496,6 +503,7 @@
   },
   {
     "id": "a_mao_que_formigou",
+    "onde": "qualquer",
     "cobra": "trabalho",
     "idade": [
       20,
@@ -556,6 +564,7 @@
   },
   {
     "id": "qual_e_o_seu_passatempo",
+    "onde": "qualquer",
     "cobra": "trabalho",
     "idade": [
       28,
@@ -608,6 +617,7 @@
   },
   {
     "id": "a_resposta_atrasada",
+    "onde": "qualquer",
     "cobra": "calado",
     "idade": [
       16,
@@ -658,6 +668,7 @@
   },
   {
     "id": "os_dentes_de_noite",
+    "onde": "qualquer",
     "cobra": "calado",
     "idade": [
       22,
@@ -719,6 +730,7 @@
   },
   {
     "id": "na_cara_ou_nao_e",
+    "onde": "qualquer",
     "cobra": "firme",
     "idade": [
       16,
@@ -768,6 +780,7 @@
   },
   {
     "id": "o_preco_de_falar",
+    "onde": "qualquer",
     "cobra": "firme",
     "idade": [
       21,
@@ -894,6 +907,7 @@
   },
   {
     "id": "a_roda_dos_tombos",
+    "onde": "qualquer",
     "cobra": "risco",
     "idade": [
       24,
@@ -943,6 +957,7 @@
   },
   {
     "id": "a_gaveta_dos_quase",
+    "onde": "qualquer",
     "cobra": "cauteloso",
     "idade": [
       23,
@@ -991,6 +1006,7 @@
   },
   {
     "id": "o_chao_firme",
+    "onde": "qualquer",
     "cobra": "cauteloso",
     "idade": [
       24,
@@ -1048,6 +1064,7 @@
   },
   {
     "id": "o_que_voce_faria",
+    "onde": "qualquer",
     "cobra": "cauteloso",
     "idade": [
       30,
@@ -1245,6 +1262,7 @@
   },
   {
     "id": "o_ano_livre",
+    "onde": "qualquer",
     "cobra": "folga",
     "idade": [
       19,
@@ -1298,6 +1316,7 @@
   },
   {
     "id": "a_fatura_lembra",
+    "onde": "qualquer",
     "cobra": "folga",
     "idade": [
       21,

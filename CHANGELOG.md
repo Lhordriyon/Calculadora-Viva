@@ -4,6 +4,19 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Morar em outro país · 28/12/2026
+
+- **O país é mais um destino da mesma mudança (I-23, `mudanca.ts` e `fora.ts`):** cada um dos 194 ganhou a cidade em que se mora (`docs/paises.md`). O custo de vida, o salário e o desemprego de lá saem da renda real por pessoa.
+- **O visto** depende do diploma, do inglês, da idade, do dinheiro, da relação do bloco com o Brasil e de quem governa lá. O Mercosul, o passaporte europeu e a cidadania dispensam. A taxa vai para fora do país e não volta.
+- **O dinheiro vem de lá:** morando fora, o salário e as despesas têm `exterior` como contraparte, sem imposto nem auxílio daqui, e andam com o câmbio. A crise do Brasil não demite; o contrato de lá acaba, mais para quem não tem os papéis em dia.
+- **O que cabe onde:** o campo `onde` (`qualquer` ou `fora`) diz quais histórias, ações e linhas valem em outro país. Sem ele, a história é do Brasil. O que estava agendado espera a volta.
+- **Conteúdo:** 27 histórias e uma ação (`74-outro-pais.json`), 11 linhas e 3 epitáfios. "Tentar a vida na Europa" e a proposta do clube europeu agora mudam você de país.
+- **A morte de quem mora longe** não diz mais que você estava lá até o fim, nem em outra cidade do Brasil (`despedidas.de_longe`).
+- **Quem herda** e vivia lá fora continua lá; a criança volta para a terra da família.
+- **Causa certa na troca de empresa:** a qualidade ganha no mesmo ano em que a empresa trocava de lugar no grupo ficava sem causa.
+- **Histórias raras:** 21 das que menos apareciam ganharam peso; três tinham sumido das 10.000 vidas.
+- **Medida:** dois portões novos no túnel (quantos moram fora e se ir compensa) e `test/outro-pais.test.ts`.
+
 ## O que você fez volta · 28/12/2026
 
 De 57 escolhas por vida, só 21,3% voltavam como causa de alguma coisa em até 15 anos, e 70% não gravavam nada (I-286). Agora voltam 31,7% (400 vidas, mesmas sementes).

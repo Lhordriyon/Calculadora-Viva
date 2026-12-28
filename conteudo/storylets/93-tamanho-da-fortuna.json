@@ -212,6 +212,7 @@
   },
   {
     "id": "a_caixa_dos_nao",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": {
       "patrimonio": {
@@ -324,6 +325,7 @@
   },
   {
     "id": "dalva_disse_nao",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": {
       "patrimonio": {

@@ -117,6 +117,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** Onde quem joga nasceu (só depois da primeira mudança de cidade) e onde ficou a casa própria (mudanca.ts). */
   cidade_natal: { tipo: 'texto', sistema: 'mundo' },
   casa_em: { tipo: 'texto', sistema: 'mundo' },
+  /** Os países de que quem joga é cidadão, além do Brasil (os ids, separados por vírgula). */
+  cidadania: { tipo: 'texto', sistema: 'mundo' },
   /** A cidade de quem mora longe de quem joga. */
   cidade: { tipo: 'texto', sistema: 'relacoes' },
   /** Área da faculdade (saude, tecnologia, educacao, negocios, engenharia, artes). */

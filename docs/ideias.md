@@ -458,7 +458,7 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
 | I-20 | Países reais como condição inicial | 3 | Alta | proposta (decisão do dono) |
 | I-21 | Nível de detalhe do mundo | 3 | Alta | proposta |
 | I-22 | Mapa navegável | 3 | Média | proposta |
-| I-23 | Morar em outro país: residência, visto e cidadania | 3 | Alta | rascunho (incremento 11) |
+| I-23 | Morar em outro país: residência, visto e cidadania | 3 | Alta | feita (28/12) |
 | I-24 | Reconhecimento limitado e territórios disputados | 3 | Baixa | proposta |
 | I-25 | Mudar de cidade no Brasil | 3 | Média | feita (28/12) |
 | I-30 | Banco como entidade (crédito e criação de dinheiro) | 4 | Alta | proposta |
@@ -997,10 +997,11 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
   - mais seguro lá;
   - nem sempre melhor: quem foi termina acima da mediana de quem ficou entre 30% e 70% das vezes.
 - **Prioridade:** Alta · Fase 3.
-- **Estado:** rascunho (incremento 11, não publicado). Já tem:
-  - o motor: `fora.ts`, a regra do conteúdo "só no Brasil" e o trabalho de lá;
-  - 27 storylets, 15 linhas e 5 epitáfios.
-  Faltam a calibragem, a interface, os testes e os portões.
+- **Estado:** feita (28/12). O país é mais um destino da mesma mudança, com os 194 países reais:
+  - o visto, a taxa, a vaga na área ou o recomeço, o câmbio, a saúde e a violência de lá;
+  - 27 histórias, uma viagem para ver a família, 11 linhas e 3 epitáfios; o resto do conteúdo diz onde cabe (`onde`);
+  - o rascunho antigo não foi aproveitado: ele supunha países inventados.
+  Fica para depois: histórias próprias de cada país (I-248) e imóvel comprado lá.
 
 ### I-24 · Reconhecimento limitado e territórios disputados
 - **Problema:** a missão pede representar à parte os Estados de reconhecimento limitado e os territórios em disputa.

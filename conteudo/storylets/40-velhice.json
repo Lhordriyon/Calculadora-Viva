@@ -1,6 +1,7 @@
 [
   {
     "id": "netos",
+    "onde": "qualquer",
     "idade": [48, 80],
     "peso": 5,
     "ator": ["filho"],
@@ -189,6 +190,7 @@
   },
   {
     "id": "queda",
+    "onde": "qualquer",
     "idade": [70, 100],
     "peso": 2,
     "repetivel": true,

@@ -276,9 +276,8 @@
         "resultado": {
           "texto": "Você trocou o sol por um aquecedor elétrico e a família por videochamadas de domingo. O salário rende; a saudade, também.",
           "efeitos": {
-            "renda": 9000,
-            "custo": 8000,
-            "mae.vinculo": -8,
+            "mudarCidade": "Lisboa", "rendaFator": 1.45,
+                        "mae.vinculo": -8,
             "amigo.vinculo": -8,
             "felicidade": -1,
             "saude": 1
@@ -562,6 +561,7 @@
   },
   {
     "id": "crise_de_ansiedade",
+    "onde": "qualquer",
     "idade": [15, 50],
     "condicoes": { "traco": "ansioso" },
     "tensao": 2,
@@ -618,6 +618,7 @@
   },
   {
     "id": "apresentacao_para_a_diretoria",
+    "onde": "qualquer",
     "idade": [20, 50],
     "condicoes": { "traco": "timido", "renda": { "min": 15000 } },
     "texto": "Seu chefe pediu para você apresentar o projeto para a diretoria inteira. Você leu o e-mail quatro vezes, procurando o erro de digitação.",
@@ -650,6 +651,7 @@
   },
   {
     "id": "bater_o_pe_com_o_chefe",
+    "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "traco": "teimoso", "renda": { "min": 15000 }, "semMarcas": ["empreendedor", "socio"] },
     "texto": "Você e seu chefe discordam sobre o projeto. Você tem certeza de que está cert{o|a}; ele tem certeza de que manda.",
@@ -764,6 +766,7 @@
   },
   {
     "id": "este_e_o_ano",
+    "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "traco": "otimista" },
     "repetivel": true,

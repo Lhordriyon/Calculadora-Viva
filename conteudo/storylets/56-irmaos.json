@@ -1,6 +1,7 @@
 [
   {
     "id": "irmao_nasce",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 1,
@@ -398,6 +399,7 @@
   },
   {
     "id": "irmao_mora_longe",
+    "onde": "qualquer",
     "ator": ["irmao"],
     "idade": [20, 90],
     "condicoes": { "marcas": ["ator.mora_longe"], "ator.sem_contato": { "min": 2 }, "semMarcas": ["ator.rompido"] },
@@ -528,6 +530,7 @@
   },
   {
     "id": "irmao_aposentou",
+    "onde": "qualquer",
     "ator": ["irmao"],
     "idade": [50, 100],
     "condicoes": { "marcaHa": [{ "marca": "ator.aposentado", "max": 1 }], "semMarcas": ["ator.rompido"] },

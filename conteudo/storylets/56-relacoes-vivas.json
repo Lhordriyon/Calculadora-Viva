@@ -168,6 +168,7 @@
   },
   {
     "id": "cobranca_da_magoa",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "amor", "filho"],
     "idade": [12, 110],
@@ -200,6 +201,7 @@
   },
   {
     "id": "saudade_de_voce",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo"],
     "idade": [20, 100],
@@ -240,6 +242,7 @@
   },
   {
     "id": "remorso_aperta",
+    "onde": "qualquer",
     "idade": [16, 110],
     "condicoes": { "marcas": ["remorso"] },
     "repetivel": true,
@@ -296,6 +299,7 @@
     ]
   },  {
     "id": "rompimento",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "filho"],
     "idade": [18, 110],

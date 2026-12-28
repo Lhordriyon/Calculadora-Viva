@@ -249,6 +249,8 @@ export function fatorDoChefe(vinculo: number, magoa: number): { promocao: number
 }
 /** Quem mora longe esfria mais rápido sem contato. */
 export const DISTANCIA_DE_QUEM_MORA_LONGE = 1.4;
+/** Morando em outro país, a distância pesa mais isto. */
+export const DISTANCIA_LA_FORA = 1.45;
 export const IDADE_APOSENTADORIA = 65;
 /** O padrão de vida aperta quando a reserva cobre menos que estes anos de déficit. */
 export const ANOS_DE_RESERVA = 5;

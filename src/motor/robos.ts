@@ -10,6 +10,7 @@
  * (saúde perdida, dívida contraída, chance de morrer). Gastar dinheiro ou
  * perder felicidade com certeza é custo, não risco.
  */
+import { moraFora, vistoPara } from './fora.ts';
 import { custoDeVidaDa, desempregoDa } from './origem.ts';
 import { marteEspera } from './alem.ts';
 import { editaisDoAno, MINISTERIOS } from './estado.ts';
@@ -527,6 +528,25 @@ function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng
 }
 
 /**
+ * Mudar de país: a arriscada tenta cedo, onde se paga mais; a cautelosa, quando falta emprego e há acordo ou passaporte;
+ * a aleatória, de vez em quando, qualquer um. E todos voltam um dia, mais ainda depois dos 60.
+ */
+function decidirPais(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao | null {
+  const eu = e.entidades['eu']!;
+  if (moraFora(e)) {
+    const volta = e.idade >= 60 ? 0.12 : estrategia === 'cautelosa' ? 0.03 : 0.05;
+    const natal = eu.t['cidade_natal'];
+    return aleatorio(rng) < volta && natal ? { tipo: 'mudar_cidade', cidade: natal } : null;
+  }
+  const quer = estrategia === 'arriscada' ? (e.idade <= 35 ? 0.02 : 0.002) : estrategia === 'cautelosa' ? ((eu.n['renda'] ?? 0) < 1 && e.idade < 45 ? 0.03 : 0.002) : e.idade < 50 ? 0.007 : 0.002;
+  if (aleatorio(rng) >= quer) return null;
+  let destinos = estrategia === 'aleatoria' && aleatorio(rng) < 0.4 ? c.frentes.nacoes : c.frentes.nacoes.filter((d) => d.brasileiros);
+  const pat = eu.n['dinheiro'] ?? 0;
+  if (estrategia !== 'aleatoria') destinos = destinos.filter((d) => vistoPara(e, d, pat).chance >= (estrategia === 'cautelosa' ? 0.7 : 0.35));
+  return destinos.length > 0 ? { tipo: 'mudar_cidade', cidade: sortear(rng, destinos).cidade } : null;
+}
+
+/**
  * Mudar de cidade: a cautelosa sai por necessidade (sem emprego, ou devendo numa cidade cara) e volta para a terra
  * depois dos 60; a arriscada tenta a capital cedo; a aleatória, de vez em quando, qualquer uma.
  */
@@ -534,6 +554,9 @@ function decidirMudanca(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng:
   const eu = e.entidades['eu']!;
   const lugar = e.entidades['lugar'];
   if (!lugar || e.idade > 72) return [];
+  const fora = decidirPais(estrategia, e, c, rng);
+  if (fora) return pode(e, c, fora) ? [fora] : [];
+  if (lugar.q['exterior']) return [];
   const chance = estrategia === 'aleatoria' ? 0.015 : estrategia === 'arriscada' ? (e.idade <= 32 && !lugar.q['cidade_sp'] ? 0.04 : 0.003) : (eu.n['renda'] ?? 0) < 1 && e.idade < 60 ? 0.12 : 0.012;
   if (aleatorio(rng) >= chance) return [];
   const natal = eu.t['cidade_natal'];

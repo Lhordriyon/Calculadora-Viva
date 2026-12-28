@@ -4,6 +4,7 @@
  * escolha → efeitos. Funções puras sobre o estado
  * (mutam o objeto recebido; a interface clona antes).
  */
+import { moraFora } from './fora.ts';
 import { regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
 import { abrirContas, anoDaMoeda } from './moeda.ts';
@@ -355,7 +356,8 @@ function registrarLinha(e: EstadoVida, c: Conteudo, inflacao?: number): void {
   const candidatas = c.linhasPorIdade[Math.min(e.idade, IDADE_MAXIMA)] ?? [];
   const pesos = candidatas.map((i) => {
     const l = c.linhas[i]!;
-    return !e.linhasRecentes.includes(i) && atende(l.condicoes, e) ? (l.peso ?? 1) : 0;
+    // Lá fora, só as linhas de lá: as outras são o ano no Brasil.
+    return (l.onde === 'fora') === moraFora(e) && !e.linhasRecentes.includes(i) && atende(l.condicoes, e) ? (l.peso ?? 1) : 0;
   });
   const sorteada = sortearIndice(e.rng, pesos);
   const i = sorteada >= 0 ? candidatas[sorteada]! : -1;

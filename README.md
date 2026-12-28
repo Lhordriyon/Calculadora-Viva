@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20voc%C3%AA%20fez%20volta-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1213-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Morar%20em%20outro%20pa%C3%ADs-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1240-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,23 @@
 
 ---
 
-## 🆕 O que você fez volta · 28/12/2026
+## 🆕 Morar em outro país · 28/12/2026
+
+Dava para mandar uma empresa ao mundo inteiro, mas você nunca saía do Brasil. Agora sai.
+
+- **194 países para morar.** Na folha Carreira, escolha "Em outro país" e veja antes quanto custa viver lá, por quanto trabalharia e a chance do visto, com o motivo.
+- **O visto pode ser negado, e a taxa não volta.** No Mercosul você entra sem pedir. O passaporte europeu da família vale na União Europeia.
+- **O diploma pode ficar na mala.** Se não achar vaga na sua área, você recomeça por baixo. Depois dá para aprender a língua, validar o diploma e voltar ao que fazia.
+- **Tudo entra na conta.** O salário e as despesas são os de lá e andam com o dólar. A saúde e a violência também mudam. O concurso fica para trás, e a eleição é só no Brasil.
+- **Quem fica sente.** A relação esfria mais rápido. O telefone que toca de madrugada, o Natal às seis, a visita de quinze dias e o filho que traduz para você no banco estão entre as 27 histórias novas.
+- **Dá para voltar, ou virar cidadão de lá.** A volta também tem história: quem voltou estranha a própria rua.
+- **Histórias raras com mais chance de aparecer**, como passar o comando da empresa para um filho.
+
+**Para testar:** aos 20 e poucos, peça o visto para um país rico sem diploma. Depois tente o Uruguai.
+
+**O que ainda não veio:** histórias próprias de cada país e imóvel comprado lá fora. A próxima frente é carreira; depois, faculdade e velhice.
+
+## O que você fez volta · 28/12/2026
 
 Muita escolha acabava na frase do resultado e nunca mais aparecia. Agora o que você faz vira o seu jeito, e um dia alguém cobra ou agradece.
 
@@ -25,8 +41,6 @@ Muita escolha acabava na frase do resultado e nunca mais aparecia. Agora o que v
 - **Toda causa é a certa.** O "por que isso aconteceu?" aponta sempre a decisão que pesou, nunca uma inventada.
 
 **Para testar:** falte aos convites da família por alguns anos e espere.
-
-**O que ainda não veio:** morar em outro país. É a próxima frente; depois vêm carreira, faculdade e velhice.
 
 ## Mudar de cidade · 28/12/2026
 

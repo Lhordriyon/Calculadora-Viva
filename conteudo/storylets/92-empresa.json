@@ -27,6 +27,7 @@
   },
   {
     "id": "empresa_quebrou",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "empresa.valor": true },
     "tensao": 3,

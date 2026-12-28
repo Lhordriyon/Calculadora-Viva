@@ -40,6 +40,7 @@
   },
   {
     "id": "nega_ajuda",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [18, 70],
@@ -161,7 +162,8 @@
     "efeitos": { "felicidade": -2, "ator.vinculo": 5 }
   },
   {
-    "id": "passou_mal_de_novo", "peso": 10,
+    "id": "passou_mal_de_novo",
+    "onde": "qualquer", "peso": 10,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [16, 90],
@@ -291,6 +293,7 @@
   },
   {
     "id": "piada_no_grupo",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo"],
     "idade": [8, 90],
@@ -419,6 +422,7 @@
   },
   {
     "id": "reconciliacao",
+    "onde": "qualquer",
     "peso": 4,
     "tipo": "npc",
     "ator": ["mae", "pai"],
@@ -570,6 +574,7 @@
   },
   {
     "id": "amigo_devolve",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amigo"],
     "apenasAgendado": true,
@@ -613,6 +618,7 @@
   },
   {
     "id": "pais_aposentados",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [20, 70],
@@ -693,6 +699,7 @@
   },
   {
     "id": "briga_de_casal",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [18, 90],
@@ -738,6 +745,7 @@
   },
   {
     "id": "fim_do_amor",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [18, 90],
@@ -771,6 +779,7 @@
   },
   {
     "id": "surpresa_do_amor",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [18, 95],
@@ -783,6 +792,7 @@
   },
   {
     "id": "filho_adolescente_porta",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [28, 80],
@@ -859,6 +869,7 @@
   },
   {
     "id": "filho_distante",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [50, 110],
@@ -887,6 +898,7 @@
   },
   {
     "id": "caramelo_envelhece",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["pet"],
     "peso": 10, "idade": [8, 100],
@@ -916,6 +928,7 @@
   },
   {
     "id": "luto_do_bicho",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["pet"],
     "idade": [6, 110],

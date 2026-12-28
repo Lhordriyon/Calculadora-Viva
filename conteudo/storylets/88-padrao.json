@@ -1,6 +1,7 @@
 [
   {
     "id": "subir_de_padrao",
+    "onde": "qualquer",
     "idade": [27, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 150000 }, "semMarcas": ["padrao_alto", "aposentado"] },
     "peso": 2,
@@ -46,6 +47,7 @@
   },
   {
     "id": "padrao_aperta",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["padrao_alto"] },
     "repetivel": true,
@@ -104,6 +106,7 @@
   },
   {
     "id": "piramide_no_grupo",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "amor"],
     "idade": [25, 85],
@@ -384,6 +387,7 @@
   },
   {
     "id": "sovina_ou_sabio",
+    "onde": "qualquer",
     "idade": [26, 60],
     "condicoes": { "padrao": "simples", "renda": { "min": 60000 } },
     "peso": 3,

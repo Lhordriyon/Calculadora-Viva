@@ -111,6 +111,7 @@
   },
   {
     "id": "amor_planilha",
+    "onde": "qualquer",
     "tensao": 2, "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 85],
@@ -139,6 +140,7 @@
   },
   {
     "id": "amor_sempre_trabalhando",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [24, 70],
@@ -181,6 +183,7 @@
   },
   {
     "id": "amor_piada_interna",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [18, 95],
@@ -193,6 +196,7 @@
   },
   {
     "id": "amor_quadro_de_tarefas",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 85],
@@ -221,6 +225,7 @@
   },
   {
     "id": "amor_paga_a_conta",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [18, 90],
@@ -266,6 +271,7 @@
   },
   {
     "id": "amor_saude_fragil",
+    "onde": "qualquer",
     "tensao": 2, "tipo": "npc",
     "ator": ["amor"],
     "idade": [20, 95],
@@ -293,6 +299,7 @@
   },
   {
     "id": "filho_briga_na_escola",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [26, 70],
@@ -418,6 +425,7 @@
   },
   {
     "id": "filho_imitacao",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [30, 95],
@@ -434,6 +442,7 @@
   },
   {
     "id": "filho_desenho",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [24, 60],
@@ -568,6 +577,7 @@
   },
   {
     "id": "filho_planilha_da_velhice",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [55, 95],

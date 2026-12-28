@@ -254,6 +254,7 @@
   },
   {
     "id": "escrever_memorias",
+    "onde": "qualquer",
     "idade": [60, 98],
     "condicoes": { "semMarcas": ["escreveu_memorias"] },
     "peso": 1.5,

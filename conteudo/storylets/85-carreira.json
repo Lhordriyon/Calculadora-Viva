@@ -680,6 +680,7 @@
   },
   {
     "id": "corte_de_salario",
+    "onde": "qualquer",
     "idade": [20, 64],
     "condicoes": {
       "patrimonio": { "max": 20000000 },
@@ -1422,6 +1423,7 @@
   },
   {
     "id": "atendimento_robo",
+    "onde": "qualquer",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 2,

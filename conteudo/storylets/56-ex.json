@@ -1,6 +1,7 @@
 [
   {
     "id": "namoro_esfriou",
+    "onde": "qualquer",
     "ator": ["amor"],
     "apenasAgendado": true,
     "repetivel": true,
@@ -150,6 +151,7 @@
   },
   {
     "id": "ex_liga_de_madrugada",
+    "onde": "qualquer",
     "peso": 3,
     "tipo": "npc",
     "ator": ["ex"],
@@ -343,6 +345,7 @@
   },
   {
     "id": "ex_nas_redes",
+    "onde": "qualquer",
     "ator": ["ex"],
     "idade": [16, 75],
     "condicoes": { "ator.sem_contato": { "min": 2 } },
@@ -470,6 +473,7 @@
   },
   {
     "id": "ex_saudade_de_quem_foi",
+    "onde": "qualquer",
     "ator": ["ex"],
     "idade": [25, 100],
     "condicoes": { "ator.vivo": false, "marcaHa": [{ "marca": "ator.faleceu", "min": 1, "max": 15 }] },

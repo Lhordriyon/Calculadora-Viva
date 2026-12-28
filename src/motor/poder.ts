@@ -9,6 +9,7 @@
  * governa tem popularidade; abaixo do ponto crítico, o cargo balança (storylet
  * agendado). Decretos são storylets que mexem no país (`pais.impulso`).
  */
+import { moraFora } from './fora.ts';
 import { empresasDe, entradaQueDefiniu, indiceDeSalarios, patrimonioTotal } from './campos.ts';
 import { CONQUISTAS, esferas, influenciaPolitica } from './influencia.ts';
 import { statusDosBens } from './bens.ts';
@@ -63,6 +64,7 @@ export function motivoParaNaoOperarPoder(e: EstadoVida, c: Conteudo, op: Operaca
   const eu = e.entidades['eu']!;
   const def = defCargo(c, op.cargo);
   if (!def || def.esfera === 'vitalicio') return 'escolha o cargo';
+  if (moraFora(e)) return 'a eleição é no Brasil, e você mora fora';
   const atual = cargoDe(e, c);
   if (atual?.esfera === 'vitalicio') return 'quem tem coroa não disputa eleição';
   // Sob o Regime, não há eleição geral; a municipal continua, de fachada (D-03).

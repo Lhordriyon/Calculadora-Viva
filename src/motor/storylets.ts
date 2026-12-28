@@ -3,6 +3,7 @@
  * escolha e apresentação com escolha. Evento, ação e ação de personagem
  * passam todos por aqui.
  */
+import { moraFora } from './fora.ts';
 import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
 import { atende, motivoBloqueio } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -65,8 +66,12 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
   });
 }
 
+/** Lá fora só acontece o que cabe em qualquer lugar (ou só lá); o resto espera a volta ao Brasil. */
+export const cabeAqui = (s: Storylet, e: EstadoVida): boolean => (moraFora(e) ? s.onde !== undefined : s.onde !== 'fora');
+
 export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): boolean {
   if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) return false;
+  if (!cabeAqui(s, e)) return false;
   const vezes = e.vistos[instanciaDe(s, ator)];
   if (vezes && vezes.length > 0) {
     const ultima = vezes[vezes.length - 1]!;

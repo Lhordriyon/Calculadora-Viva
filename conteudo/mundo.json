@@ -3767,6 +3767,11 @@
       "Você estava lá até o fim. Lembrou {ator.lembranca}.",
       "Deu tempo de dizer o que importava. {ator:Ele|Ela} sorriu, e foi assim que você quis lembrar.",
       "No velório, você contou a história {ator.lembranca}, e todo mundo riu chorando."
+    ],
+    "de_longe": [
+      "Na última ligação, {ator:ele|ela} perguntou se você estava comendo direito. Você lembrou {ator.lembranca}.",
+      "Vocês se falaram na véspera, sobre nada. A distância nunca foi tão grande quanto no dia seguinte.",
+      "Morava longe e era de perto. Você lembrou {ator.lembranca}."
     ]
   },
   "vontades": [

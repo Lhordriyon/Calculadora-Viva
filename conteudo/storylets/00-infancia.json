@@ -1,6 +1,7 @@
 [
   {
     "id": "primeira_palavra",
+    "onde": "qualquer",
     "idade": [1, 1],
     "peso": 4,
     "condicoes": { "mae.vivo": true },

@@ -231,6 +231,7 @@
   },
   {
     "id": "emprestimo_de_volta",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["emprestou_ao_amigo"], "amigo.vivo": true },
     "texto": "Faz tempo que você emprestou dinheiro para {amigo}. Hoje chegou uma mensagem del{amigo:e|a}... ",
@@ -295,6 +296,7 @@
   },
   {
     "id": "colesterol_alto",
+    "onde": "qualquer",
     "idade": [35, 80],
     "condicoes": { "semMarcas": ["colesterol_alto", "cuida_da_saude"] },
     "peso": 2,
@@ -329,6 +331,7 @@
   },
   {
     "id": "doar_sangue",
+    "onde": "qualquer",
     "idade": [18, 65],
     "condicoes": { "saude": { "min": 50 }, "semMarcas": ["doador"] },
     "peso": 1.5,
@@ -415,6 +418,7 @@
   },
   {
     "id": "largar_tudo",
+    "onde": "qualquer",
     "idade": [28, 52],
     "condicoes": { "renda": { "min": 30000 }, "semMarcas": ["aposentado", "mudou_de_vida"] },
     "peso": 2,
@@ -461,6 +465,7 @@
   },
   {
     "id": "chefe_novo",
+    "onde": "qualquer",
     "idade": [22, 64],
     "condicoes": { "marcas": ["clt"], "semMarcas": ["aposentado"] },
     "peso": 2,
@@ -604,6 +609,7 @@
   },
   {
     "id": "compra_por_impulso",
+    "onde": "qualquer",
     "idade": [22, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "padrao": ["confortavel", "luxo"], "dinheiro": { "min": 10000 } },
     "peso": 2,
@@ -806,6 +812,7 @@
   },
   {
     "id": "tatuagem",
+    "onde": "qualquer",
     "idade": [18, 50],
     "condicoes": { "semMarcas": ["tatuagem_do_amor"] },
     "peso": 1.5,
@@ -842,6 +849,7 @@
   },
   {
     "id": "cobrir_a_tatuagem",
+    "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
     "peso": 45,
@@ -1168,6 +1176,7 @@
   },
   {
     "id": "gravidez_surpresa",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [18, 44],

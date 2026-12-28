@@ -14,6 +14,7 @@
  * quem joga escolhe as políticas pela folha País. Cada mudança fica no livro
  * com a causa: o voto, a eleição, a reforma, o decreto, o choque de fora.
  */
+import { moraFora } from './fora.ts';
 import { POLITICAS, type Fase, type Politica } from './constantes.ts';
 import { MOEDA } from './regras.ts';
 import { classeDoPatrimonio, indicadoresDoPais, inimigoDe, patrimonioTotal } from './campos.ts';
@@ -926,8 +927,13 @@ function rico(e: EstadoVida): boolean {
 }
 
 /** A saúde pública multiplica a mortalidade de quem depende dela. */
+/** A saúde e a violência de quem mora fora: o posto de lá não é o SUS (leitura do jogo, não dado de cada país). */
+const SAUDE_LA_FORA = { rico: 0.92, resto: 1.12 } as const;
+const VIOLENCIA_LA_FORA = { rico: 0.12, resto: 0.7 } as const;
+
 export function fatorDaSaudePublica(e: EstadoVida): number {
   if (rico(e)) return 1;
+  if (moraFora(e)) return e.entidades['lugar']!.q['pais_rico'] ? SAUDE_LA_FORA.rico : SAUDE_LA_FORA.resto;
   return Math.max(0.6, 1 + (50 - (e.entidades['pais']?.n['saude'] ?? 50)) / PESO_DA_SAUDE_PUBLICA);
 }
 
@@ -937,7 +943,7 @@ export function riscoDeViolencia(e: EstadoVida): number {
   if (!faixa) return 0;
   const violencia = e.entidades['pais']?.n['violencia'] ?? 22;
   const genero = e.entidades['eu']?.genero ?? 'm';
-  return (violencia / 100_000) * faixa[2] * VIOLENCIA_POR_GENERO[genero] * (rico(e) ? VIOLENCIA_DOS_RICOS : 1);
+  return (violencia / 100_000) * faixa[2] * VIOLENCIA_POR_GENERO[genero] * (rico(e) ? VIOLENCIA_DOS_RICOS : 1) * (moraFora(e) ? (e.entidades['lugar']!.q['pais_rico'] ? VIOLENCIA_LA_FORA.rico : VIOLENCIA_LA_FORA.resto) : 1);
 }
 
 /** O que a escola pública soma à inteligência de quem estuda nela (dos 6 aos 17, de família até a classe 3). */

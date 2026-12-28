@@ -1,6 +1,7 @@
 [
   {
     "id": "o_dia_do_sonho_estrela",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "O estádio está cheio, e o barulho chega antes de você subir. Da coxia, dá para ver gente com o seu nome escrito na camiseta. Falta um minuto para a primeira música.",
     "resumo": "viveu o dia do estádio cheio",
@@ -44,6 +45,7 @@
   },
   {
     "id": "o_dia_do_sonho_imperio",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": {
       "empresa.valor": {
@@ -208,6 +210,7 @@
   },
   {
     "id": "o_dia_do_sonho_familia_grande",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "No almoço de domingo, alguém teve a ideia da foto: a família inteira, todo mundo de uma vez. Falta cadeira, sobra criança, e o fotógrafo é o vizinho, que nunca acerta o foco.",
     "resumo": "tirou a foto da família inteira",
@@ -249,6 +252,7 @@
   },
   {
     "id": "o_dia_do_sonho_amor_da_vida",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": {
       "marcas": [
@@ -300,6 +304,7 @@
   },
   {
     "id": "e_agora",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "Faz um ano que o sonho chegou. [De manhã, você acorda sem pressa pela primeira vez em muito tempo|Numa terça-feira qualquer, você se pega olhando a janela sem pressa nenhuma|No meio de um almoço de domingo, a conversa para e você fica no silêncio], e vem a pergunta que ninguém avisou que viria depois: e agora?",
     "resumo": "se perguntou o que viria depois do sonho realizado",
@@ -371,6 +376,7 @@
   },
   {
     "id": "e_agora_com_tudo",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 2,
@@ -417,6 +423,7 @@
   },
   {
     "id": "o_sonho_que_ficou",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "O sonho que você carregou por tanto tempo ainda aparece de vez em quando: [numa música no rádio, numa vitrine, numa conversa|no álbum de fotos, na gaveta, no nome de uma rua|num cheiro, num programa de TV, na pergunta de um sobrinho]. Ele não veio. A pergunta é o que fazer com o espaço que ficou.",
     "resumo": "decidiu o que fazer com o sonho que não veio",
@@ -606,6 +613,7 @@
   },
   {
     "id": "a_crise_dos_cinquenta",
+    "onde": "qualquer",
     "marco": true,
     "idade": [
       50,
@@ -1052,6 +1060,7 @@
   },
   {
     "id": "o_primeiro_neto",
+    "onde": "qualquer",
     "peso": 4,
     "idade": [
       40,

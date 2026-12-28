@@ -20,6 +20,7 @@
  * do mercado (ou do país de fora que compra), os custos vão para o mercado, o imposto para o Tesouro e os dividendos
  * para quem joga (a parte dele) e para os outros sócios.
  */
+import { moraFora } from './fora.ts';
 import { caixaSolto, fronteiraEm, valorDasParticipacoes } from './campos.ts';
 import { distribuicao, remunerar, sisicAtivo } from './mandato-sisic.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
@@ -518,7 +519,7 @@ export function temMidia(e: EstadoVida): boolean {
  */
 export function empregosNaCidade(e: EstadoVida, reg: Mudanca[], antes: number, depois: number): number {
   const lugar = e.entidades['lugar'];
-  if (!lugar || antes === depois) return 0;
+  if (!lugar || antes === depois || moraFora(e)) return 0;
   const pea = lugar.q['capital'] ? PEA_DA_CAPITAL : PEA_DA_CIDADE;
   const atual = lugar.n['desemprego'] ?? 0.08;
   const novo = Math.max(0.02, Math.min(0.4, atual - (depois - antes) / pea));

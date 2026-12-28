@@ -84,6 +84,7 @@
   },
   {
     "id": "curso_online",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "estudar",
     "rotulo": "fazer um curso online",
@@ -126,6 +127,7 @@
   },
   {
     "id": "ler_livros",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "estudar",
     "rotulo": "ler um livro por mês",
@@ -211,6 +213,7 @@
   },
   {
     "id": "hora_extra",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "trabalhar",
     "rotulo": "fazer hora extra",
@@ -222,6 +225,7 @@
   },
   {
     "id": "bico_adulto",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "trabalhar",
     "rotulo": "fazer um bico",
@@ -233,9 +237,9 @@
         { "texto": "[garç{om|onete} em evento|motorista de aplicativo|pintura de parede|revenda de roupa pela internet|montagem de móveis|fotógraf{o|a} de festa infantil]" }
       ],
       "fecho": [
-        { "se": { "dinheiro": { "max": 1000 } }, "texto": "[Deu para tapar o buraco do mês.|O Pix caiu e saiu no mesmo dia.|Pagou o gás e sobrou para o pão.]" },
+        { "se": { "dinheiro": { "max": 1000 } }, "texto": "[Deu para tapar o buraco do mês.|O dinheiro caiu e saiu no mesmo dia.|Pagou o gás e sobrou para o pão.]" },
         { "se": { "idade": { "min": 55 } }, "texto": "[As costas reclamaram; o bolso agradeceu.|Na sua idade, ainda dá. Por enquanto.|Os clientes elogiaram a paciência, que é o que a idade dá.]" },
-        { "texto": "[Cansa, mas o Pix cai.|O corpo reclamou na segunda; a conta, não.|Deu para respirar até o fim do mês.|O domingo virou segunda, e a segunda também.|Um cliente pediu seu número, e o bico virou freguesia.|Sobrou para um pastel na feira, e isso já é lucro.]" }
+        { "texto": "[Cansa, mas o dinheiro cai.|O corpo reclamou na segunda; a conta, não.|Deu para respirar até o fim do mês.|O domingo virou segunda, e a segunda também.|Um cliente pediu seu número, e o bico virou freguesia.|Sobrou para um pastel na feira, e isso já é lucro.]" }
       ]
     },
     "texto": "Você fez bico de {bico} nos fins de semana. {fecho}",
@@ -308,6 +312,7 @@
   },
   {
     "id": "tocar_empresa",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "trabalhar",
     "rotulo": "tocar a empresa até tarde",
@@ -325,6 +330,7 @@
   },
   {
     "id": "tocar_o_negocio",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "trabalhar",
     "rotulo": "tocar o negócio até tarde",
@@ -374,6 +380,7 @@
   },
   {
     "id": "academia",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "pagar academia",
@@ -385,6 +392,7 @@
   },
   {
     "id": "caminhada",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "caminhar todo dia",
@@ -395,6 +403,7 @@
   },
   {
     "id": "correr",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "treinar para uma corrida",
@@ -412,6 +421,7 @@
   },
   {
     "id": "parar_de_fumar",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "tentar parar de fumar",
@@ -435,6 +445,7 @@
   },
   {
     "id": "check_up",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "fazer check-up",
@@ -521,6 +532,7 @@
   },
   {
     "id": "ligar_amigo",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "ligar para {amigo}",
@@ -548,6 +560,7 @@
   },
   {
     "id": "tempo_com_amor",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "fazer um programa a dois",
@@ -559,6 +572,7 @@
   },
   {
     "id": "tempo_com_filho",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "tempo com {ator}",
@@ -613,6 +627,7 @@
   },
   {
     "id": "paquerar",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "sair",
     "rotulo": "sair para paquerar",
@@ -635,6 +650,7 @@
   },
   {
     "id": "paquerar_timido",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "sair",
     "rotulo": "tomar coragem e sair",
@@ -657,6 +673,7 @@
   },
   {
     "id": "encontro",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "sair",
     "rotulo": "sair com {amor}",
@@ -668,6 +685,7 @@
   },
   {
     "id": "happy_hour",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "sair",
     "rotulo": "emendar o happy hour",
@@ -690,6 +708,7 @@
   },
   {
     "id": "praia",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "sair",
     "rotulo": "ir à praia",
@@ -756,6 +775,7 @@
   },
   {
     "id": "guardar_dinheiro",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "guardar parte do salário",
@@ -767,6 +787,7 @@
   },
   {
     "id": "cortar_gastos",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "cortar gastos",
@@ -778,6 +799,7 @@
   },
   {
     "id": "investir_tesouro",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "investir com método",
@@ -789,6 +811,7 @@
   },
   {
     "id": "fugir_inflacao",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "proteger da inflação",
@@ -822,6 +845,7 @@
   },
   {
     "id": "renegociar_cartao",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "renegociar o cartão",
@@ -834,6 +858,7 @@
   },
   {
     "id": "previdencia",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "pensar na aposentadoria",
@@ -845,6 +870,7 @@
   },
   {
     "id": "rebalancear",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "rebalancear a carteira",
@@ -900,6 +926,7 @@
   },
   {
     "id": "passear_pet",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "passear com {pet}",
@@ -922,6 +949,7 @@
   },
   {
     "id": "blindar_contas",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "blindar as contas do banco",
@@ -934,6 +962,7 @@
   },
   {
     "id": "recomecar_amor",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "sair",
     "rotulo": "voltar a conhecer gente",
@@ -966,6 +995,7 @@
   },
   {
     "id": "terapia",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "fazer terapia",
@@ -984,6 +1014,7 @@
   },
   {
     "id": "trabalho_grande",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "trabalhar",
     "rotulo": "pegar um trabalho grande",
@@ -995,7 +1026,7 @@
     "teste": { "chance": 0.55 },
     "trechos": {
       "de_novo": [
-        { "se": { "idade": { "max": 29 } }, "texto": "[Deu certo de novo, e o seu nome começou a circular.|De novo, o Pix caiu no prazo.|Outra vez, deu certo; o portfólio agradece.]" },
+        { "se": { "idade": { "max": 29 } }, "texto": "[Deu certo de novo, e o seu nome começou a circular.|De novo, o pagamento caiu no prazo.|Outra vez, deu certo; o portfólio agradece.]" },
         { "se": { "idade": { "max": 39 } }, "texto": "[Deu certo de novo.|Outra vez, deu certo, e veio indicação junto.|De novo, entregue e pago.]" },
         { "se": { "idade": { "max": 49 } }, "texto": "[Deu certo de novo; a essa altura, o cliente já te procura.|Mais um trabalho grande entregue.|De novo, o pagamento caiu sem cobrança.]" },
         { "se": { "idade": { "max": 59 } }, "texto": "[Deu certo outra vez, com a experiência fazendo metade do serviço.|De novo, cliente satisfeito e conta paga.|Mais um, com a calma de quem já viu de tudo.]" },

@@ -52,7 +52,7 @@
     "condicoes": { "algumaMarca": ["entregador", "motoqueiro"] },
     "peso": 5
   },
-  { "causa": "de dengue, num verão em que ninguém virou o pratinho da planta", "categoria": "doenca", "peso": 0.4 },
+  { "causa": "de dengue, num verão em que ninguém virou o pratinho da planta", "condicoes": { "semMarcas": ["lugar.exterior"] }, "categoria": "doenca", "peso": 0.4 },
   {
     "causa": "cercad{o|a} pela família, de mão dada com {filho}",
     "categoria": "velhice",
@@ -99,7 +99,7 @@
   },
   {
     "causa": "num hospital do SUS que fez tudo o que podia, e fez muito",
-    "categoria": "doenca",
+    "condicoes": { "semMarcas": ["lugar.exterior"] }, "categoria": "doenca",
     "idade": [40, 120],
     "peso": 2
   },
@@ -122,14 +122,14 @@
     "causa": "por uma bala perdida, a duas quadras de casa",
     "categoria": "violencia",
     "idade": [12, 70],
-    "condicoes": { "lugar.capital": true, "classe": { "max": 2 } },
+    "condicoes": { "semMarcas": ["lugar.exterior"], "lugar.capital": true, "classe": { "max": 2 } },
     "peso": 1.5
   },
   {
     "causa": "num assalto, por causa de um celular que nem era tão bom",
     "categoria": "violencia",
     "idade": [15, 80],
-    "condicoes": { "lugar.capital": true },
+    "condicoes": { "semMarcas": ["lugar.exterior"], "lugar.capital": true },
     "peso": 0.8
   },
   {
@@ -150,7 +150,7 @@
     "causa": "num crime que a polícia chamou de latrocínio e a cidade inteira chamou de outra coisa",
     "categoria": "violencia",
     "idade": [25, 90],
-    "condicoes": { "marcas": ["vereador"] },
+    "condicoes": { "semMarcas": ["lugar.exterior"], "marcas": ["vereador"] },
     "peso": 3
   },
   {
@@ -171,7 +171,7 @@
     "causa": "atingid{o|a} por uma bala perdida, no caminho de casa",
     "categoria": "violencia",
     "idade": [10, 85],
-    "condicoes": { "pais.violencia": { "min": 24 } },
+    "condicoes": { "semMarcas": ["lugar.exterior"], "pais.violencia": { "min": 24 } },
     "peso": 1.5,
     "daViolencia": true
   },
@@ -179,7 +179,7 @@
     "causa": "num sequestro-relâmpago que deu errado",
     "categoria": "violencia",
     "idade": [20, 75],
-    "condicoes": { "classe": { "min": 3 } },
+    "condicoes": { "semMarcas": ["lugar.exterior"], "classe": { "min": 3 } },
     "peso": 1,
     "daViolencia": true
   }

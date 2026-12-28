@@ -1,6 +1,7 @@
 [
   {
     "id": "o_luto_que_esperou",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "ator": [
       "mae",
@@ -64,6 +65,7 @@
   },
   {
     "id": "o_que_ficou_no_armario",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "ator": [
       "mae",
@@ -115,6 +117,7 @@
   },
   {
     "id": "o_nome_dito_rindo",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "ator": [
       "mae",
@@ -228,6 +231,7 @@
   },
   {
     "id": "a_marquinha_no_braco",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "Perguntaram da marquinha no seu braço. Você não lembra do dia, só da história: a toalha, a garrafa de café e a noite no pronto-socorro.",
     "resumo": "contou de onde veio a marca no braço",
@@ -318,6 +322,7 @@
   },
   {
     "id": "o_segredo_da_pelucia",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "Anos depois do verdade ou consequência, você ganhou um presente anônimo: um bicho de pelúcia, com um bilhete. \"Eu também dormia com um. Nunca tive coragem de dizer.\"",
     "resumo": "recebeu uma pelúcia de alguém que guardou o seu segredo",
@@ -576,6 +581,7 @@
   },
   {
     "id": "o_caderno_lido",
+    "onde": "qualquer",
     "idade": [
       61,
       99
@@ -629,6 +635,7 @@
   },
   {
     "id": "o_jantar_sem_celular",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "ator": [
       "filho"
@@ -678,6 +685,7 @@
   },
   {
     "id": "o_celular_na_gaveta",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "ator": [
       "filho"
@@ -726,6 +734,7 @@
   },
   {
     "id": "a_giria_de_volta",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "ator": [
       "filho"

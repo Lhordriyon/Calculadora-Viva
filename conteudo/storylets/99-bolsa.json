@@ -1,6 +1,7 @@
 [
   {
     "id": "a_opa_da_rival",
+    "onde": "qualquer",
     "ator": [
       "rival"
     ],
@@ -73,6 +74,7 @@
   },
   {
     "id": "a_opa_do_fundo",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": {
       "marcas": ["empresa.na_bolsa"],
