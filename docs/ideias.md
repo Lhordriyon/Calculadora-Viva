@@ -2184,3 +2184,18 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-285 · Toda decisão com a causa certa (feita, 28/12).** O lobby, o produto novo, a doença do colega, a aposentadoria do irmão, os convites e a sede criada depois apontam a entrada que os causou; a troca de papel leva traço, trabalho e qualidades para o livro.
 - **I-286 · A escolha que se sente (feita, 28/12).** Medido em 400 vidas: 21,3% das escolhas voltavam como causa em até 15 anos; agora, 31,7% (nas cenas com pessoas, de 15,9% a 48,3%). O costume (`costumes.ts`) junta as escolhas pequenas, e 26 cenas citam duas delas; 17 continuações cuidam do que ficava no ar. Fica para depois: as cenas de empresa e de investimento, que respondem em números e não em cena.
 - **I-287 · A faculdade por dentro (feita, 28/12).** As notas de cada ano, a mensalidade, o estágio, uma cena por curso, o último aviso e o que o histórico leva para a primeira vaga (`faculdade.ts`). Falta: o curso técnico separado da faculdade.
+- **I-288 · M1, M2, M3 e M4 separados (proposta do dono, 28/12).** O dinheiro que circula vira camadas: a conta corrente e o papel-moeda (M1), a poupança e os títulos dos bancos (M2), os fundos (M3) e os títulos públicos com o público (M4).
+  - **Motivo:** hoje `moeda.ts` tem duas camadas, a base e o circulante que o crédito cria. O juro muda quanto se empresta, mas não de onde o dinheiro sai: guardar na poupança e deixar na conta são a mesma coisa para o país.
+  - **Depende de:** `moeda.ts` (a soma do mundo dá zero), `carteira.ts` (o que cada um guarda), `tesouro.ts` (os títulos) e a Selic de `pais.ts`.
+  - **Riscos:** criar números que nada lê. Cada camada precisa mudar uma decisão (o crédito, a inflação ou o preço do título), pela regra das variáveis. Mexe na economia, então pede a bancada de 100 gerações.
+  - **Estado:** registrada; não começa antes das correções em andamento.
+- **I-289 · A rede neural dentro do jogo (proposta do dono, 28/12).** Quem continua a história sem ser jogado passa a viver por uma rede, cada um com o seu jeito.
+  - **Motivo:** o jogador neural (I-267) e a rede do mundo (I-266) só existem na bancada. No jogo, a rede jogaria os herdeiros que quem joga não controla depois da morte, e tornaria possível passar gerações rápido, em eras, com quem joga acompanhando.
+  - **Tamanho:** o que limita é o treino, não o espaço. A rede do jogador é pequena perto do conteúdo; um milhão de pesos ocuparia cerca de 4 MB. O tempo no celular ainda não foi medido.
+  - **Determinismo:** com pesos fixos por versão, a mesma vida sai igual. A versão dos pesos entra no save, senão uma atualização muda a gravação e o caminho não tomado.
+  - **Qualidade:** hoje ela imita os robôs. Para jogar melhor que eles, precisa aprender jogando, com um objetivo (a felicidade, o legado).
+  - **Depende de:** `scripts/neural/`, `robos.ts`, `herdeiro.ts` e `caminho.ts`.
+- **I-290 · O observatório que ensina a rede (proposta do dono, 28/12).** O jogo colhe o que o observatório já registra, um servidor treina a rede e separa o que parece defeito, e a rede nova chega na atualização seguinte. Usar a rede roda no celular; treinar roda fora.
+  - **Depende de:** I-289 e de duas decisões do dono, porque muda dois requisitos dele: "sem backend" e "a observação só sai do aparelho quando quem joga exporta".
+  - **Cuidados:** consentimento claro, desligado por padrão, sem nomes nem texto da vida, com como apagar; o custo e a segurança de um servidor.
+  - **Primeiro passo sem servidor:** treinar com os arquivos que quem joga já pode exportar pelo menu.
