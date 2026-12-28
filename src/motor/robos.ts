@@ -10,6 +10,7 @@
  * (saúde perdida, dívida contraída, chance de morrer). Gastar dinheiro ou
  * perder felicidade com certeza é custo, não risco.
  */
+import { custoDeVidaDa, desempregoDa } from './origem.ts';
 import { marteEspera } from './alem.ts';
 import { editaisDoAno, MINISTERIOS } from './estado.ts';
 import type { EscolhaDeFrente } from './frente-operar.ts';
@@ -68,6 +69,12 @@ function dinheiroDe(e: EstadoVida, ent: string): number {
   return e.entidades[ent]?.n['dinheiro'] ?? 0;
 }
 
+/** O custo de vida típico de onde a cena leva: o da cidade, ou o do tipo de cidade. */
+function custoDoDestino(c: Conteudo, para: string): number {
+  const cidade = c.mundo.cidades.find((x) => x.nome === para);
+  return cidade ? custoDeVidaDa(cidade) : para === 'capital' ? 1.1 : para === 'interior' ? 0.9 : 1;
+}
+
 export function valorEfeitos(ef: Efeitos | undefined, e: EstadoVida, c: Conteudo, ator?: string): number {
   if (!ef) return 0;
   const eu = e.entidades['eu']!;
@@ -111,6 +118,8 @@ export function valorEfeitos(ef: Efeitos | undefined, e: EstadoVida, c: Conteudo
     v += ((nova - renda) * HORIZONTE_RENDA) / REAIS_POR_PONTO;
   }
   const custo = eu.n['custo'] ?? 0;
+  // Mudar de cidade leva a despesa para o custo de vida de lá (salvo quando a cena já diz a despesa nova).
+  if (ef.mudarCidade && typeof ef.custo !== 'object') v -= ((custoDoDestino(c, ef.mudarCidade) / (e.entidades['lugar']?.n['custo_vida'] ?? 1) - 1) * custo * HORIZONTE_RENDA) / REAIS_POR_PONTO;
   if (ef.custo !== undefined) {
     const novo = typeof ef.custo === 'number' ? custo + ef.custo : ef.custo.definir;
     v -= ((novo - custo) * HORIZONTE_RENDA) / REAIS_POR_PONTO;
@@ -386,6 +395,7 @@ export function decidirDinheiro(estrategia: Estrategia, e: EstadoVida, c: Conteu
   if (!daEmpresa.some((op) => op.tipo === 'vender' || op.tipo === 'fundir')) ops.push(...gerirNegocio(estrategia, e, c, rng));
   ops.push(
     ...decidirCarreira(estrategia, e, c, rng),
+    ...decidirMudanca(estrategia, e, c, rng),
     ...decidirPoder(estrategia, e, c, rng),
     ...decidirGoverno(estrategia, e, c, rng),
     ...decidirDiplomacia(estrategia, e, c, rng),
@@ -514,6 +524,27 @@ function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng
   // Ninguém troca um emprego por outro que paga bem menos, a não ser pelo topo da carreira nova.
   if (estrategia !== 'aleatoria' && renda > 0 && salarioDoCargo(alvo, 0) < renda * 0.7 && alvo.salario[1] < renda * 3) return [];
   return [{ tipo: 'candidatar', carreira: alvo.id }];
+}
+
+/**
+ * Mudar de cidade: a cautelosa sai por necessidade (sem emprego, ou devendo numa cidade cara) e volta para a terra
+ * depois dos 60; a arriscada tenta a capital cedo; a aleatória, de vez em quando, qualquer uma.
+ */
+function decidirMudanca(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {
+  const eu = e.entidades['eu']!;
+  const lugar = e.entidades['lugar'];
+  if (!lugar || e.idade > 72) return [];
+  const chance = estrategia === 'aleatoria' ? 0.015 : estrategia === 'arriscada' ? (e.idade <= 32 && !lugar.q['cidade_sp'] ? 0.04 : 0.003) : (eu.n['renda'] ?? 0) < 1 && e.idade < 60 ? 0.12 : 0.012;
+  if (aleatorio(rng) >= chance) return [];
+  const natal = eu.t['cidade_natal'];
+  const longe = Boolean(eu.q['longe_da_terra']);
+  let destinos = c.mundo.cidades;
+  if (longe && natal && (e.idade >= 60 || aleatorio(rng) < 0.3)) destinos = destinos.filter((x) => x.nome === natal);
+  else if (estrategia === 'arriscada') destinos = destinos.filter((x) => x.marcas.includes('capital') && (x.marcas.includes('cidade_sp') || desempregoDa(x) < (lugar.n['desemprego'] ?? 0.08)));
+  else if (estrategia === 'cautelosa') destinos = destinos.filter((x) => desempregoDa(x) < (lugar.n['desemprego'] ?? 0.08) && custoDeVidaDa(x) <= (lugar.n['custo_vida'] ?? 1));
+  if (destinos.length === 0) return [];
+  const op: Operacao = { tipo: 'mudar_cidade', cidade: sortear(rng, destinos).nome };
+  return pode(e, c, op) ? [op] : [];
 }
 
 /** Eleições: a arriscada disputa o cargo mais alto com chance razoável; a cautelosa, só o que é quase certo; a aleatória, às vezes. */
@@ -995,6 +1026,7 @@ function vetorDe(esc: Escolha, e: EstadoVida, c: Conteudo): Vetor {
       for (const m of [...(ef.marcas ?? []), ...(ef.removerMarcas ?? []).map((x) => `-${x}`), ...(ef.agendar ?? []).map((a) => `>${a.evento}`), ...outros]) marcas.add(m);
       if (ef.transferir) marcas.add(`$${ef.transferir.de}>${ef.transferir.para}`);
       // Começar um sonho (bloco S1) é uma consequência própria, como ganhar uma qualidade: sonhos diferentes não se comparam.
+      if (ef.mudarCidade) marcas.add(`~cidade:${ef.mudarCidade}`);
       if (ef.sonhar) marcas.add(`~${ef.sonhar}`);
       if (ef.bairro) marcas.add(`~bairro:${ef.bairro}`);
       if (ef.van) marcas.add('~van');

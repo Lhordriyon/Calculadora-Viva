@@ -477,12 +477,12 @@
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "viajar para ver {ator}",
-    "ator": ["mae", "pai", "avo"],
+    "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo"],
     "preferir": "-ator.vinculo",
     "idade": [18, 110],
-    "condicoes": { "marcas": ["mudou_sp"], "semMarcas": ["ator.ausente"] },
-    "texto": "Você juntou dinheiro, pegou [um ônibus de vinte horas|um avião na promoção|carona com um primo] e foi ver {ator} em {cidade}. [Chegou cansad{o|a} e foi recebid{o|a} com comida demais.|Ficou uma semana e voltou com dois quilos a mais.]",
-    "resumo": "atravessou o país para ver a família",
+    "condicoes": { "marcas": ["ator.mora_longe"], "ator.cidade": true, "semMarcas": ["ator.ausente", "ator.rompido"] },
+    "texto": "Você juntou dinheiro, pegou [um ônibus de vinte horas|um avião na promoção|carona com um primo] e foi ver {ator} em {ator.cidade}. [Chegou cansad{o|a} e foi recebid{o|a} com comida demais.|Ficou uma semana e voltou com dois quilos a mais.]",
+    "resumo": "viajou para ver {ator.quem} em {ator.cidade}",
     "efeitos": { "ator.vinculo": 12, "felicidade": 0.75, "dinheiro": -1800 }
   },
   {

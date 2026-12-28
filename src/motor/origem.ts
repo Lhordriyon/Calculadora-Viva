@@ -85,8 +85,15 @@ export function custoDeVidaDa(cidade: { uf: string; marcas: readonly string[] })
   const regiao = REGIOES[cidade.uf] ?? 'sudeste';
   return cidade.marcas.includes('cidade_sp') ? 1.4 : cidade.marcas.includes('capital') ? (regiao === 'sudeste' ? 1.25 : 1.1) : 0.9;
 }
+/** A região de um estado. */
+export const regiaoDa = (uf: string): string => REGIOES[uf] ?? 'sudeste';
+
 /** Desemprego de referência por região (taxa anual). */
 const DESEMPREGO: Record<string, number> = { norte: 0.09, nordeste: 0.11, centro_oeste: 0.065, sudeste: 0.075, sul: 0.055 };
+/** O desemprego de referência da cidade: o da região, um ponto a mais na capital. */
+export function desempregoDa(cidade: { uf: string; marcas: readonly string[] }): number {
+  return (DESEMPREGO[regiaoDa(cidade.uf)] ?? 0.08) + (cidade.marcas.includes('capital') ? 0.01 : 0);
+}
 
 function limitar(v: number, min: number, max: number): number {
   return v < min ? min : v > max ? max : v;
@@ -125,11 +132,10 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   // ---- lugar e país
   const cidade = mundo.cidades.find((x) => x.nome === op.cidade) ?? sortear(rng, mundo.cidades);
   const regiao = REGIOES[cidade.uf] ?? 'sudeste';
-  const capital = cidade.marcas.includes('capital');
   const lugar = novaEntidade({ id: 'lugar', tipo: 'lugar', nome: cidade.nome });
   lugar.t['uf'] = cidade.uf;
   lugar.t['regiao'] = regiao;
-  lugar.n['desemprego'] = (DESEMPREGO[regiao] ?? 0.08) + (capital ? 0.01 : 0) + normal(rng, 0, 0.008);
+  lugar.n['desemprego'] = desempregoDa(cidade) + normal(rng, 0, 0.008);
   lugar.n['custo_vida'] = custoDeVidaDa(cidade);
   for (const m of cidade.marcas) lugar.q[m] = { v: 1, ano: e.ano, idade: 0, causa: null };
   const pais = novaEntidade({ id: 'pais', tipo: 'jurisdicao', nome: 'Brasil' });

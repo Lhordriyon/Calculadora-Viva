@@ -110,6 +110,7 @@ const DE_QUALQUER_UM: Record<string, Sorteio> = {
   renegociar: () => ({}),
   candidatar: (_e, c, r) => ({ carreira: sortear(r, c.mundo.carreiras).id }),
   demitir: () => ({}),
+  mudar_cidade: (_e, c, r) => ({ cidade: sortear(r, c.mundo.cidades).nome }),
   candidatarCargo: (_e, c, r) => ({ cargo: sortear(r, c.mundo.cargos).id }),
   testamento: (_e, _c, r) => ({ para: sortear(r, DESTINOS) }),
   jogada: (_e, c, r) => {

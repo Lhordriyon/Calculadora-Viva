@@ -13,7 +13,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] O mundo inteiro (26/12): as frentes (194 países, 300 linhas de pesquisa, espaço, feitos, licitações, ministérios, nichos, planos das pessoas), as telas em abas e os limites da economia (I-214 a I-229)
 - [x] O que fica (26/12): quatro histórias do bairro (I-230) e quatro defeitos de causa (I-231)
 - [x] A rede de países, o espaço e as patentes têm dona (26/12, I-251 e I-252)
-- [ ] O dono joga 3 vidas da versão nova e conta o que viu de inédito na 3ª
+- [x] O dono jogou as 3 vidas (confirmado por ele em 28/12)
 - [x] Uma vida inteira (27/12): 52 cenas (I-232 a I-239, I-241 a I-245 e os desafios da I-211)
 - [x] Os 194 países de verdade (27/12, I-255; fontes em `docs/paises.md`)
 - [x] Os quatro blocos lá de fora de verdade (27/12, I-256)
@@ -22,7 +22,9 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] O tamanho da fortuna (27/12, I-264): a conta que cresce com quem paga e dez cenas de quem tem muito
 - [x] O jogo que se examina (28/12, I-265 a I-268): o inspetor, o jogador neural e a rede do mundo no Observatório, e os defeitos que eles acharam
 - [x] Dinheiro com dono (28/12, I-269 a I-272): os 13 defeitos da auditoria externa
-- [ ] A próxima fatia: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
+- [x] Mudar de cidade (28/12, I-25): a primeira das cinco frentes da vida comum que o dono pediu
+- [ ] As outras quatro, uma por vez, cada uma publicada antes da seguinte: morar em outro país (I-23), carreira e profissões (I-250), faculdade completa, velhice com mais escolhas (I-91)
+- [ ] Depois delas: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 
@@ -251,7 +253,7 @@ O incremento 11 ("morar lá fora") ficou como rascunho e não foi publicado. Ele
 - [x] Validador: ≥2 sistemas lendo cada campo escrito, com uma leitura que decide; ações em ≥2 sistemas
 - [x] Save v2 (reinício limpo com aviso; memória entre vidas preservada)
 - [x] Portões: V5 77,0% (≤ 80%); assinaturas 893 (≥ 845); desvio da felicidade 8,57 (≥ 7,45); toques 115 (≤ 155); nenhuma estratégia dominante
-- [ ] O dono joga 3 vidas e conta o que viu de inédito na 3ª
+- [x] O dono joga 3 vidas e conta o que viu de inédito na 3ª (confirmado em 28/12)
 
 ## Incremento 2: o mundo reage e a riqueza vira sistema
 

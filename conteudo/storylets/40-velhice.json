@@ -31,24 +31,24 @@
     "id": "volta_terra",
     "idade": [35, 65],
     "peso": 5,
-    "condicoes": { "marcaHa": [{ "marca": "mudou_sp", "min": 8 }] },
-    "texto": "Bateu saudade de {cidade}. O cheiro da rua, o sotaque, a padaria da esquina que ainda faz o pão do jeito certo.",
-    "resumo": "sentiu saudade de {cidade}",
+    "condicoes": { "marcaHa": [{ "marca": "longe_da_terra", "min": 8 }] },
+    "texto": "Bateu saudade de {cidade_natal}. O cheiro da rua, o sotaque, a padaria da esquina que ainda faz o pão do jeito certo.",
+    "resumo": "sentiu saudade de {cidade_natal}",
     "escolhas": [
       {
         "texto": "Ficar e visitar nas férias",
-        "resumo": "ficou em São Paulo e matou a saudade nas férias",
+        "resumo": "ficou longe e matou a saudade de {cidade_natal} nas férias",
         "resultado": {
           "texto": "Duas semanas por ano de comida de mãe e sotaque de casa. Dá para aguentar o resto.",
           "efeitos": { "dinheiro": -2000, "felicidade": 2 }
         }
       },
       {
-        "texto": "Voltar para {cidade}",
-        "resumo": "voltou para {cidade} depois de anos em São Paulo",
+        "texto": "Voltar para {cidade_natal}",
+        "resumo": "voltou para {cidade_natal} depois de anos longe",
         "resultado": {
           "texto": "Você desceu do ônibus e chorou na rodoviária. O pão continuava igual.",
-          "efeitos": { "custo": -10000, "renda": -8000, "felicidade": 7, "removerMarcas": ["mudou_sp"] }
+          "efeitos": { "mudarCidade": "natal", "rendaFator": 0.85, "felicidade": 7 }
         }
       }
     ]

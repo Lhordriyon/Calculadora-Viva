@@ -463,7 +463,7 @@ export function regrasDosPersonagens(
     }
     // A rotina gasta o namoro; filho adulto cria a própria vida.
     if (papel === 'amor') dv -= DESGASTE_CASAL;
-    if (ehFilho(papel) && idade >= 18) dv -= DISTANCIA_ADULTO * DISTANCIA_FILHO;
+    if (ehFilho(papel) && idade >= 18) dv -= DISTANCIA_ADULTO * DISTANCIA_FILHO * (en.q['mora_longe'] ? DISTANCIA_DE_QUEM_MORA_LONGE : 1);
     somar(e, regAno, papel, 'vinculo', dv, 'vinculo');
 
     // ---- a vida do irmão ao fundo: casar, ter filho, separar, se mudar (chega como notícia)

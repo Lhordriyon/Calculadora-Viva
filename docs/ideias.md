@@ -460,7 +460,7 @@ A cozinha serve de encontro entre família, dinheiro, confiança e história. Um
 | I-22 | Mapa navegável | 3 | Média | proposta |
 | I-23 | Morar em outro país: residência, visto e cidadania | 3 | Alta | rascunho (incremento 11) |
 | I-24 | Reconhecimento limitado e territórios disputados | 3 | Baixa | proposta |
-| I-25 | Mudar de cidade no Brasil | 3 | Média | proposta |
+| I-25 | Mudar de cidade no Brasil | 3 | Média | feita (28/12) |
 | I-30 | Banco como entidade (crédito e criação de dinheiro) | 4 | Alta | proposta |
 | I-31 | Tesouro: o orçamento do Estado em reais | 4 | Alta | parcial (bloco B): a dívida em reais e quem empresta |
 | I-32 | Banco central e política monetária | 4 | Média | proposta |

@@ -188,3 +188,7 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | A rede de países troca de empresa de graça só quando as duas são inteiras de quem joga (tolerância de um bilionésimo) | agente (28/12) | qualquer sócio, por menor que seja, teria perdido a parte dele |
 | O gasto de até 0,001% do PIB nas frentes não conta no teto de obras do ano | agente (28/12) | mil deles num ano somam 1% do PIB, contra um teto de 20% |
 | No máximo três editais disputados por ano | agente (28/12) | cada vitória abria outra vaga, e um ano virava a lista inteira |
+| O salário da cidade anda com o custo de vida elevado a 0,6 | agente (28/12) | na mesma proporção, mudar não seria escolha; assim, a cidade cara serve a quem guarda, e a barata, a quem gasta tudo |
+| O par decide se vai; sem o sim dele, a mudança não acontece e nada se paga | agente (28/12) | a pessoa decide pelo que viveu com você; separar o casal é outra decisão |
+| Quem tem cargo eletivo ou coroa não se muda; entre uma mudança e outra passam dois anos | agente (28/12) | o cargo é do lugar, e pular de cidade todo ano viraria renda |
+| Quem herda e morava longe começa a vida na cidade dele | agente (28/12) | a história continua com a pessoa, onde ela está |

@@ -860,8 +860,8 @@
   {
     "id": "tentar_outra_cidade",
     "idade": [20, 45],
-    "condicoes": { "lugar.desemprego": { "min": 0.095 }, "renda": { "max": 40000 }, "semMarcas": ["mudou_sp"] },
-    "texto": "Em {cidade}, o desemprego está alto e as vagas que aparecem pagam pouco. Um conhecido diz que em outra cidade está contratando.",
+    "condicoes": { "lugar.desemprego": { "min": 0.095 }, "renda": { "max": 40000 }, "semMarcas": ["mudou_sp", "longe_da_terra"] },
+    "texto": "Aqui, o desemprego está alto e as vagas que aparecem pagam pouco. Um conhecido diz que em outra cidade está contratando.",
     "resumo": "pensou em tentar a vida em outra cidade",
     "escolhas": [
       {
@@ -869,8 +869,8 @@
         "resumo": "foi tentar a vida em outra cidade",
         "teste": { "atributo": "inteligencia", "dificuldade": 50 },
         "sucesso": {
-          "texto": "Você arrumou trabalho em duas semanas e um quarto em três. A saudade chegou junto com o primeiro salário.",
-          "efeitos": { "renda": 12000, "felicidade": 1, "marcas": ["mudou_sp"], "mae.vinculo": -5 }
+          "texto": "Em {cidade}, você arrumou trabalho em duas semanas e um quarto em três. A saudade chegou junto com o primeiro salário.",
+          "efeitos": { "mudarCidade": "emprego", "renda": 12000, "felicidade": 1, "mae.vinculo": -5 }
         },
         "fracasso": {
           "texto": "Não deu certo. Você voltou depois de seis meses, com menos dinheiro e mais história.",

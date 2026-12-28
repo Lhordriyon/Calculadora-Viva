@@ -175,6 +175,8 @@ const EFEITOS_FIXOS = {
   /** Copia a pessoa de um papel para outro (a paixão vira o amor); `de: "ator"` é o ator do storylet (o ex que volta). */
   /** O dono da concorrente vira o gestor da empresa de quem joga (`rival` → `gestor`, bloco H6), a mesma pessoa. */
   promover: z.strictObject({ de: z.enum(['ator', ...PAPEIS]), para: z.union([PapelNovo, z.literal('gestor')]) }).optional(),
+  /** Muda de cidade (mudanca.ts): o nome de uma cidade, ou capital, interior, litoral, emprego (onde há mais vaga), natal, outra. */
+  mudarCidade: z.string().min(3).optional(),
   /** Começa o sonho da vida (um projeto com `sonho`, projetos.ts › sonhar, bloco S1), com a escolha de causa. */
   sonhar: z.string().regex(/^[a-z_]+$/).optional(),
   /** Passa o último sonho que ficou pelo caminho ao filho mais velho vivo (bloco S3): quem herda começa a vida com ele. */

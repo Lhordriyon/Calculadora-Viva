@@ -264,7 +264,7 @@ export function areaDaOperacao(tipo: string, acao = ''): Area {
   if (tipo === 'padrao') return 'dinheiro';
   if (['quitar', 'renegociar', 'emprestimo', 'pagar'].includes(tipo)) return 'dividas';
   if (['comprar', 'venderBem', 'alugar', 'morar', 'bem'].includes(tipo)) return 'bens';
-  if (tipo === 'candidatar') return 'carreira';
+  if (tipo === 'candidatar' || tipo === 'mudar_cidade') return 'carreira';
   if (['candidatarCargo', 'politica', 'lobby'].includes(tipo)) return 'politica';
   if (tipo === 'diplomacia') return 'diplomacia';
   if (['sistema', 'paz'].includes(tipo)) return 'defesa';

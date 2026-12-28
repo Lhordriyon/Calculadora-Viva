@@ -138,7 +138,7 @@
     "idade": [55, 85],
     "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia"], "lugar.litoral": false },
     "peso": 2,
-    "texto": "Você vive dizendo que um dia vai morar na praia. O apartamento da cidade valorizou; uma casa pé na areia [em Ubatuba|em Maragogi|em Garopaba|em Porto Seguro] está à venda, e o \"um dia\" bateu na porta.",
+    "texto": "Você vive dizendo que um dia vai morar na praia. O apartamento da cidade valorizou; uma casa [pé na areia|a duas quadras do mar|com rede na varanda] está à venda, e o \"um dia\" bateu na porta.",
     "resumo": "pensou em se mudar para a praia",
     "escolhas": [
       {
@@ -153,8 +153,9 @@
         "texto": "Ir de vez",
         "resumo": "se mudou para a praia",
         "resultado": {
-          "texto": "Você troca o despertador pelo barulho do mar e o trânsito pelo cachorro do vizinho. A família visita no verão e reclama da estrada.",
+          "texto": "Em {cidade}, você troca o despertador pelo barulho do mar e o trânsito pelo cachorro do vizinho. A família visita no verão e reclama da estrada.",
           "efeitos": {
+            "mudarCidade": "litoral",
             "felicidade": 5,
             "saude": 1,
             "dinheiro": -60000,

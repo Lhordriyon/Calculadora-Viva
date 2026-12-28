@@ -317,7 +317,17 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'irmao.separado',
   'irmao.filhos',
   'irmao.pai_mae',
-  'irmao.mora_longe',
+  ...de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'mora_longe'),
+  // mudar de cidade (mudanca.ts): o lugar inteiro, de onde se veio e onde cada um ficou
+  'lugar.nome',
+  'lugar.uf',
+  'eu.cidade_natal',
+  'eu.casa_em',
+  'eu.mudou_de_cidade',
+  'eu.longe_da_terra',
+  'eu.mudou_sp',
+  'eu.independente',
+  ...de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'cidade'),
 ];
 
 const ler = (caminhos: string[], regra: string, decide: boolean): LeituraMotor[] => caminhos.map((caminho) => ({ caminho, regra, decide }));
@@ -344,7 +354,7 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
+export const AGENDADOS_PELO_MOTOR = ['primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
@@ -483,7 +493,13 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(de(TRABALHAM, 'setor'), 'demissão dos pais e dos irmãos (o setor sente o ciclo)', true),
   ...ler(['irmao.casado'], 'a vida do irmão: quem casou pode ter filhos e se separar; quem casou saiu de casa', true),
   ...ler(['irmao.filhos'], 'a vida do irmão (até três filhos) e a herança dos pais (a parte do irmão que morreu vai para os filhos dele)', true),
-  ...ler(['irmao.mora_longe'], 'quem mora longe esfria mais rápido e não divide a casa', true),
+  ...ler(['eu.mudou_de_cidade'], 'mudar de cidade: o intervalo entre uma mudança e outra', true),
+  ...ler(['eu.independente'], 'mudar de cidade: quem ainda não tinha casa passa a pagar uma', true),
+  ...ler(['eu.cidade_natal', 'eu.longe_da_terra'], 'mudar de cidade: a volta para a terra', true),
+  ...ler(['eu.casa_em'], 'mudar de cidade: quem volta à cidade da casa própria deixa de pagar aluguel', true),
+  ...ler(['lugar.nome', 'lugar.uf', 'lugar.regiao'], 'mudar de cidade: o preço da mudança e quem volta a ficar perto', true),
+  ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'cidade'), 'mudar de cidade: quem fica longe e quem volta a ficar perto', true),
+  ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'mora_longe'), 'quem mora longe esfria mais rápido e não divide a casa', true),
   ...ler(['irmao.gemeo'], 'o gêmeo fica mais perto', false),
   ...ler(['amigo.de_infancia'], 'o amigo de infância fica mais perto do que o da vida adulta', true),
   ...ler(['chefe.vinculo', 'chefe.magoa'], 'o chefe pesa na promoção e na demissão de quem joga', true),

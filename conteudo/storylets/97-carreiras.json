@@ -624,8 +624,8 @@
         "texto": "Aceitar e mudar",
         "resumo": "mudou de cidade por uma promoção",
         "resultado": {
-          "texto": "Apartamento novo, ninguém conhecido e um salário que compensa quase tudo.",
-          "efeitos": { "renda": 60000, "eu.nivel": 1, "felicidade": -3, "mae.vinculo": -5, "amigo.vinculo": -8 }
+          "texto": "Apartamento novo em {cidade}, ninguém conhecido e um salário que compensa quase tudo.",
+          "efeitos": { "mudarCidade": "outra", "renda": 60000, "eu.nivel": 1, "felicidade": -3, "mae.vinculo": -5, "amigo.vinculo": -8 }
         }
       },
       {

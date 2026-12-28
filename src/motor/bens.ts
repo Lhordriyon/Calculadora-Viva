@@ -112,6 +112,7 @@ export function motivoParaNaoOperarBem(e: EstadoVida, c: Conteudo, op: OperacaoB
   if (op.tipo === 'morar') {
     if (def.categoria !== 'moradia') return 'não dá para morar aí';
     if (b.q['moradia']) return 'você já mora aí';
+    if (b.t['cidade'] && b.t['cidade'] !== e.entidades['lugar']?.nome) return `fica em ${b.t['cidade']}`;
   }
   if (op.tipo === 'alugar') {
     if (taxaDeAluguel(def) <= 0) return 'isso não se aluga';
@@ -132,7 +133,7 @@ function morarEm(e: EstadoVida, reg: Mudanca[], b: Entidade, origem: number): vo
   ganhar(e, reg, 'eu', 'casa_propria', origem);
 }
 
-function sairDe(e: EstadoVida, reg: Mudanca[], b: Entidade): void {
+export function sairDe(e: EstadoVida, reg: Mudanca[], b: Entidade): void {
   somar(e, reg, 'eu', 'custo', b.n['economia'] ?? 0);
   definirNumero(e, reg, b.id, 'economia', 0);
   perder(e, reg, b.id, 'moradia');

@@ -52,8 +52,8 @@
         "texto": "Ir junto",
         "resumo": "mudou de cidade pela carreira de {amor}",
         "resultado": {
-          "texto": "Você largou o emprego, encaixotou a vida e recomeçou do zero numa cidade onde ninguém sabia o seu nome. {amor} sabia, e isso ajudou.",
-          "efeitos": { "renda": -6000, "dinheiro": -3000, "ator.vinculo": 12, "felicidade": -1 }
+          "texto": "Você largou o emprego, encaixotou a vida e recomeçou do zero em {cidade}, onde ninguém sabia o seu nome. {amor} sabia, e isso ajudou.",
+          "efeitos": { "mudarCidade": "outra", "renda": -6000, "dinheiro": -3000, "ator.vinculo": 12, "felicidade": -1 }
         }
       },
       {

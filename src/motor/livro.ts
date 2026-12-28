@@ -74,6 +74,14 @@ export function definirNumero(e: EstadoVida, reg: Mudanca[], ent: string, campo:
   return somar(e, reg, ent, campo, valor - atual, r, p);
 }
 
+/** Troca o nome de uma entidade (a cidade de quem se mudou), com a causa na entrada. */
+export function renomear(e: EstadoVida, reg: Mudanca[], ent: string, nome: string): void {
+  const en = e.entidades[ent];
+  if (!en || en.nome === nome) return;
+  en.nome = nome;
+  reg.push({ c: `${ent}.nome`, t: nome });
+}
+
 export function definirTexto(e: EstadoVida, reg: Mudanca[], ent: string, campo: string, valor: string, r?: string): void {
   const en = e.entidades[ent];
   if (!en || en.t[campo] === valor) return;

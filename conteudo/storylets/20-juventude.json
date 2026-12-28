@@ -129,10 +129,11 @@
         "resultado": {
           "texto": "Você chegou com duas malas e a certeza de que ia dar certo. A cidade não tinha a mesma certeza.",
           "efeitos": {
+            "mudarCidade": "São Paulo",
             "custo": { "definir": 30000 },
             "renda": 10000,
             "felicidade": 2,
-            "marcas": ["independente", "mudou_sp"]
+            "marcas": ["independente"]
           }
         }
       },

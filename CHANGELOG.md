@@ -4,6 +4,18 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Mudar de cidade · 28/12/2026
+
+O lugar de quem joga era fixo do nascimento à morte, e a marca `mudou_sp` fingia a mudança (I-25).
+
+- **Uma regra só (`src/motor/mudanca.ts`):** troca a cidade inteira pelo livro (nome, estado, região, desemprego, custo de vida e marcas), com a decisão de causa. A folha usa `mudar_cidade`; as cenas usam o efeito `mudarCidade`.
+- **A conta:** a despesa anda com o custo de vida; o salário, com ele elevado a 0,6. A mudança custa frete, passagem por pessoa e dois meses de despesa. Renda de concurso, empresa própria e aposentadoria não muda com a cidade.
+- **As pessoas:** quem mora na casa vai junto; o par decide (`decisao.ts`, pedido `aceitar`); os outros ganham `mora_longe` e a cidade deles. O filho adulto longe também esfria mais rápido.
+- **A casa:** o imóvel guarda a cidade, e só se mora nele estando nela. A casa própria sem imóvel fica em `eu.casa_em`, e a volta a devolve.
+- **A herança:** quem herda e morava em outra cidade começa a vida lá, e as distâncias são refeitas a partir dela.
+- **Conteúdo:** onze histórias em `71-mudanca.json`; dez cenas antigas passam a mudar a cidade; "viajar para ver" vale para mãe, pai, avó, irmão, filho e amigo que moram longe.
+- **Save antigo:** abre igual. Quem tinha a marca `mudou_sp` continua com ela, e a cidade de nascimento só é guardada na primeira mudança de verdade.
+
 ## Dinheiro com dono · 28/12/2026
 
 Uma auditoria externa da versão de 27/12 apontou 13 defeitos (D01 a D13) e 10 decisões (R01 a R10). Os 13 procediam e estão corrigidos (I-269 a I-272).

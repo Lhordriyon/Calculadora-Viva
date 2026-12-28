@@ -896,8 +896,8 @@
         "texto": "Encarar como aventura",
         "resumo": "encarou mais uma mudança como aventura",
         "resultado": {
-          "texto": "Você aprendeu a fazer amigos em uma semana e a esquecê-los em um mês.",
-          "efeitos": { "felicidade": 1, "aparencia": 1, "amigo.vinculo": -10 }
+          "texto": "Em {cidade}, você aprendeu a fazer amigos em uma semana e a esquecê-los em um mês.",
+          "efeitos": { "mudarCidade": "outra", "felicidade": 1, "aparencia": 1, "amigo.vinculo": -10 }
         }
       },
       {
@@ -905,7 +905,7 @@
         "resumo": "protestou contra mais uma mudança",
         "resultado": {
           "texto": "Você fez greve de fome até o jantar. {ator.quem} prometeu que seria a última. Não foi.",
-          "efeitos": { "felicidade": -3, "ator.vinculo": -4 }
+          "efeitos": { "mudarCidade": "outra", "felicidade": -3, "ator.vinculo": -4 }
         }
       }
     ]

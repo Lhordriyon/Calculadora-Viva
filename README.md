@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Dinheiro%20com%20dono-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1159-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Mudar%20de%20cidade-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1170-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,23 @@
 
 ---
 
-## 🆕 Dinheiro com dono · 28/12/2026
+## 🆕 Mudar de cidade · 28/12/2026
+
+Você nascia numa cidade e morria nela. As cenas de "ir para São Paulo" mudavam uma marca, e o resto do jogo continuava em casa. Agora a mudança é de verdade.
+
+- **Escolha para onde ir.** Na folha Carreira, a partir dos 18 anos, você compara a sua cidade com qualquer outra: quanto custa viver lá, por quanto trabalharia, a chance de achar emprego e quem fica longe.
+- **Nenhuma cidade é sempre melhor.** A cara paga mais e gasta mais: boa para quem guarda, ruim para quem gasta tudo. No interior é o contrário. Quem não acha vaga na área recomeça por baixo.
+- **Quem vive com você decide se vai.** Se não quiser, diz por quê, e a mudança não acontece.
+- **Quem fica, fica longe.** A relação esfria mais rápido, e a pessoa aparece com a cidade dela. Dá para visitar, receber visita, trazer a mãe para perto ou voltar para a sua terra.
+- **A casa fica.** O imóvel continua seu, na cidade dele: alugue, venda ou volte para ele.
+- **Onze histórias novas:** o primeiro domingo na cidade nova, o filho sozinho na escola, o telefonema das seis da manhã, a casa que ficou fechada. Dez cenas antigas que só falavam em mudança agora mudam você de cidade.
+- **Quem herda começa na cidade em que morava.**
+
+**Para testar:** aos 20 e poucos, mude de cidade na folha Carreira e veja o que acontece com a sua mãe nos anos seguintes.
+
+**O que ainda não veio:** morar em outro país. É a próxima frente; depois vêm carreira, faculdade e velhice.
+
+## Dinheiro com dono · 28/12/2026
 
 Uma auditoria de fora achou 13 defeitos nas contas das empresas. Todos foram corrigidos.
 

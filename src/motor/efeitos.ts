@@ -6,6 +6,7 @@ import { seguirProposta } from './diretoria.ts';
 import { aplicarV, motivoV } from './conexoes.ts';
 import { largarSonhoHerdado, passarSonho, sonhar } from './projetos.ts';
 import { ATIVOS, ATRIBUTOS, type PapelNovo } from './constantes.ts';
+import { mudarPorEfeito } from './mudanca.ts';
 import { pesosDoPerfil, realocar } from './carteira.ts';
 import { comprarPorEfeito, venderParteDosTitulos } from './tesouro.ts';
 import { acertarDotacao, fundarIlha } from './coroa.ts';
@@ -54,6 +55,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     if (v) somar(e, reg, 'eu', at, v);
   }
   const eu = e.entidades['eu']!;
+  // A cidade muda antes do resto: a renda e a despesa que a cena define são as de lá.
+  if (ef.mudarCidade) mudarPorEfeito(e, c, reg, ef.mudarCidade, origem);
   // O dinheiro do conteúdo é com o mercado (quem vende, quem paga, quem dá o golpe), salvo quando o bloco diz outra
   // contraparte; a dívida é contrato com o banco (dividas.ts): a nova é um empréstimo que nasce desta entrada.
   const contraparte = ef.contraparte ?? 'mercado';

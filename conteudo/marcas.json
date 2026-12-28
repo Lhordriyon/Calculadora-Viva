@@ -58,7 +58,7 @@
   "avo_coruja": { "epitafio": "Tinha mais foto dos netos no celular do que memória livre." },
   "volta_ao_mundo": { "epitafio": "Deu a volta ao mundo e voltou dizendo que a melhor parte foi a volta." },
   "promessa_da_posse": { "epitafio": "Prometeu na posse o que o país inteiro lembrou na despedida." },
-  "mudou_sp": { "epitafio": "Saiu de {cidade}, mas {cidade} nunca saiu de dentro de você." },
+  "mudou_sp": { "epitafio": "Saiu de {cidade_natal}, mas {cidade_natal} nunca saiu de dentro de você." },
   "nome_sujo": { "epitafio": "Devia para o banco. O banco que lute." },
   "casa_propria": {
     "epitafio": "Deixou uma casa própria e uma infiltração no banheiro.",

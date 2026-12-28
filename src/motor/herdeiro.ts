@@ -9,6 +9,7 @@
  * construíram. Cada geração guarda as anteriores, e o cartão da vida conta a
  * fortuna da família de geração em geração.
  */
+import { assentarHerdeiro } from './mudanca.ts';
 import { ATIVOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { abrirContas } from './moeda.ts';
@@ -528,6 +529,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     const en = antiga.entidades[id];
     if (en) e.entidades[id] = recausar(copiaDe(en), abertura.id);
   }
+  assentarHerdeiro(e, c, antiga, comoPersonagem, abertura.id);
   // O armamento que quem governava encomendou e ainda não chegou entra na capacidade do país herdado: o livro novo não
   // tem a encomenda, e o que foi pago não se perde (guerra.ts).
   const pais = e.entidades['pais'];
@@ -587,6 +589,8 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     const idBem = idLivre(e, `bem${abertura.id}`);
     const copia = recausar(structuredClone({ ...b, id: idBem }), abertura.id);
     delete copia.q['moradia'];
+    const cidadeAntiga = antiga.entidades['lugar']?.nome;
+    if (!copia.t['cidade'] && cidadeAntiga && cidadeAntiga !== e.entidades['lugar']?.nome) copia.t['cidade'] = cidadeAntiga;
     copia.n['economia'] = 0;
     e.entidades[idBem] = copia;
     // O financiamento vem junto com o imóvel: o herdeiro continua pagando as parcelas ao banco. A abertura anota de qual

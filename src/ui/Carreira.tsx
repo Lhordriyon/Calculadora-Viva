@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { Cidade } from './Cidade.tsx';
 import { esferas, proximaConquista, type Esfera } from '../motor/influencia.ts';
 import { Folha } from './Folha.tsx';
 import { carreiraDe, chanceDeEntrar, faixaDeIdade, nomeDoCargo, noGenero, salarioDoCargo } from '../motor/carreira.ts';
@@ -382,6 +383,7 @@ export function Carreira({ vida, conteudo, aoOperar, aoFechar }: Props) {
         ) : (
           <>
             {comCargo ? poder : trabalho}
+            {!comCargo && <Cidade vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
             {comCargo && tomar}
             {comCargo && coroa}
             {comCargo ? trabalho : poder}

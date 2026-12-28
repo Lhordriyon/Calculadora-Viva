@@ -12,9 +12,8 @@
         "resultado": {
           "texto": "Você chegou na rodoviária do Tietê com uma mala e um endereço anotado no celular. O dinheiro gira mesmo; o difícil é ele parar na sua mão.",
           "efeitos": {
-            "marcas": ["mudou_sp"],
+            "mudarCidade": "São Paulo",
             "renda": 7000,
-            "custo": 5000,
             "mae.vinculo": -6,
             "felicidade": -1,
             "eu.setor": { "definir": "servicos" }
@@ -367,8 +366,8 @@
         "texto": "Ir para a capital",
         "resumo": "se mudou do interior para a capital",
         "resultado": {
-          "texto": "Você descobriu que na capital ninguém dá bom-dia no elevador e que dá para comer pastel às três da manhã. Foi uma troca justa.",
-          "efeitos": { "renda": 6000, "custo": 4500, "mae.vinculo": -4, "felicidade": 0.5 }
+          "texto": "Em {cidade}, você descobriu que ninguém dá bom-dia no elevador e que dá para comer pastel às três da manhã. Foi uma troca justa.",
+          "efeitos": { "mudarCidade": "capital", "renda": 6000, "mae.vinculo": -4, "felicidade": 0.5 }
         }
       },
       {

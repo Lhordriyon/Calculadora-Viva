@@ -21,6 +21,7 @@ import type { Conteudo } from './conteudo.ts';
 import { acertarCaixaDeQuemJoga, anotarCaixa, caixaDe, distribuir, padraoDe, resgatarDe } from './economia.ts';
 import { ehOperacaoDeBem, motivoParaNaoOperarBem, operarBem, type OperacaoBem } from './bens.ts';
 import { ehOperacaoDeDivida, motivoParaNaoOperarDivida, operarDivida, type OperacaoDivida } from './dividas.ts';
+import { ehOperacaoDeMudanca, motivoParaNaoOperarMudanca, operarMudanca, type OperacaoMudanca } from './mudanca.ts';
 import { ehOperacaoDeCarreira, motivoParaNaoOperarCarreira, operarCarreira, type OperacaoCarreira } from './carreira.ts';
 import { aEmpresa, empresaDe, ehOperacaoDeEmpresa, motivoParaNaoOperarEmpresa, operarEmpresa, type OperacaoEmpresa } from './empresa.ts';
 import { ehOperacaoDeJogada, jogar, motivoParaNaoOperarJogada, type OperacaoJogada } from './fortuna.ts';
@@ -113,6 +114,7 @@ export type Operacao =
   | OperacaoTesouro
   | OperacaoDivida
   | OperacaoCarreira
+  | OperacaoMudanca
   | OperacaoPoder
   | OperacaoTestamento
   | OperacaoJogada
@@ -149,6 +151,7 @@ export function motivoParaNaoOperar(e: EstadoVida, c: Conteudo, op: Operacao): s
   if (ehOperacaoDeTesouro(op)) return motivoParaNaoOperarTesouro(e, op);
   if (ehOperacaoDeDivida(op)) return motivoParaNaoOperarDivida(e, op);
   if (ehOperacaoDeCarreira(op)) return motivoParaNaoOperarCarreira(e, c, op);
+  if (ehOperacaoDeMudanca(op)) return motivoParaNaoOperarMudanca(e, c, op);
   if (ehOperacaoDePoder(op)) return motivoParaNaoOperarPoder(e, c, op);
   if (ehOperacaoDeTestamento(op)) return motivoParaNaoOperarTestamento(e, op);
   if (ehOperacaoDeJogada(op)) return motivoParaNaoOperarJogada(e, c, op);
@@ -222,6 +225,7 @@ function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   if (ehOperacaoDeTesouro(op)) return lancarCom('tesouro', (id) => operarTesouro(e, op, reg, id));
   if (ehOperacaoDeDivida(op)) return lancarCom('divida', (id) => operarDivida(e, c, op, reg, id));
   if (ehOperacaoDeCarreira(op)) return lancarCom('carreira', (id) => operarCarreira(e, c, op, reg, id));
+  if (ehOperacaoDeMudanca(op)) return lancarCom('mudanca', (id) => operarMudanca(e, c, op, reg, id));
   if (ehOperacaoDePoder(op)) return lancarCom('poder', (id) => operarPoder(e, c, op, reg, id));
   if (ehOperacaoDeTestamento(op)) return lancarCom('testamento', (id) => operarTestamento(e, op, reg, id));
   if (ehOperacaoDePais(op)) return lancarCom('pais', () => operarPais(e, c, op, reg));

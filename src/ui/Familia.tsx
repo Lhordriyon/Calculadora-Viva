@@ -217,7 +217,7 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
   else if (en.q['separado']) itens.push(o('separado', 'separada'));
   const filhos = en.n['filhos'] ?? 0;
   if (filhos > 0 && id !== 'eu') itens.push(filhos === 1 ? '1 filho' : `${filhos} filhos`);
-  if (en.q['mora_longe']) itens.push('mora longe');
+  if (en.q['mora_longe']) itens.push(en.t['cidade'] ? `mora em ${en.t['cidade']}` : 'mora longe');
   // O que corre entre vocês (as promissórias).
   const entre = entreVoceE(vida, id);
   if (entre.voceDeve >= 1) itens.push(`você deve ${formatarDinheiro(entre.voceDeve)}${entre.atraso > 0 ? ', atrasado' : ''}`);

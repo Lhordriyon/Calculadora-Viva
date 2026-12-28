@@ -114,6 +114,11 @@ const PESSOA: Record<string, DefCampo> = {
   testamento: { tipo: 'texto', sistema: 'historia' },
   /** Setor da economia em que a pessoa trabalha (id de mundo.json › setores). */
   setor: { tipo: 'texto', sistema: 'carreira' },
+  /** Onde quem joga nasceu (só depois da primeira mudança de cidade) e onde ficou a casa própria (mudanca.ts). */
+  cidade_natal: { tipo: 'texto', sistema: 'mundo' },
+  casa_em: { tipo: 'texto', sistema: 'mundo' },
+  /** A cidade de quem mora longe de quem joga. */
+  cidade: { tipo: 'texto', sistema: 'relacoes' },
   /** Área da faculdade (saude, tecnologia, educacao, negocios, engenharia, artes). */
   curso: { tipo: 'texto', sistema: 'mente' },
   traco: { tipo: 'texto', sistema: 'carater' },

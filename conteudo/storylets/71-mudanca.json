@@ -1,0 +1,343 @@
+[
+  {
+    "id": "primeiro_domingo_longe",
+    "apenasAgendado": true,
+    "texto": "Primeiro domingo de verdade em {cidade}. A geladeira tem [um limão e meia pizza|água, mostarda e esperança|o que sobrou da mudança], e o telefone não toca, porque aqui ninguém tem o seu número.",
+    "resumo": "passou o primeiro domingo em {cidade}",
+    "escolhas": [
+      {
+        "texto": "Ligar para casa e contar tudo",
+        "resumo": "ligou para casa no primeiro domingo em {cidade}",
+        "resultado": {
+          "texto": "Uma hora e meia de conversa, metade dela sobre o que você está comendo. Quando desligou, a cidade pareceu um pouco menor.",
+          "efeitos": { "mae.vinculo": 4, "pai.vinculo": 3, "felicidade": 0.5 }
+        }
+      },
+      {
+        "texto": "Andar sem rumo até conhecer alguém",
+        "resumo": "saiu andando por {cidade} até conhecer alguém",
+        "resultado": {
+          "texto": "Você se perdeu duas vezes e acabou numa feira. O rapaz do pastel perguntou de onde era esse sotaque, e a conversa durou três pastéis.",
+          "efeitos": { "felicidade": 2.5, "dinheiro": -80, "saude": 0.5 }
+        }
+      },
+      {
+        "texto": "Trabalhar um pouco, já que não tem nada para fazer",
+        "resumo": "passou o primeiro domingo em {cidade} trabalhando",
+        "resultado": {
+          "texto": "Na segunda, você chegou com tudo pronto. Notaram o serviço. Do domingo, ninguém perguntou.",
+          "efeitos": { "dinheiro": 900, "felicidade": -1.5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_volta_para_casa",
+    "apenasAgendado": true,
+    "texto": "Faz um ano que você voltou para {cidade}. A padaria virou farmácia, a sua sala de aula encolheu, e na fila do banco te chamam pelo apelido de escola.",
+    "resumo": "redescobriu {cidade} depois da volta",
+    "escolhas": [
+      {
+        "texto": "Procurar quem ficou",
+        "resumo": "procurou quem tinha ficado em {cidade}",
+        "resultado": {
+          "texto": "Uns tinham mudado muito, outros nada, e os dois casos assustaram. No fim da noite, alguém contou uma história em que você tinha 12 anos.",
+          "efeitos": { "amigo.vinculo": 8, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Mostrar o que você aprendeu fora",
+        "resumo": "trouxe para {cidade} o que aprendeu fora",
+        "resultado": {
+          "texto": "Metade achou ótimo, metade achou que você voltou metid{o|a}. O salário ficou do lado da primeira metade.",
+          "efeitos": { "rendaFator": 1.06, "felicidade": -0.5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "filho_na_escola_nova",
+    "apenasAgendado": true,
+    "ator": ["filho"],
+    "texto": "{ator} almoça sozinh{ator:o|a} na escola nova. Quem contou foi a professora; em casa, {ator:ele|ela} disse que \"tá normal\".",
+    "resumo": "descobriu que {ator} estava sozinh{ator:o|a} na escola nova",
+    "escolhas": [
+      {
+        "texto": "Fazer uma festa e chamar a turma inteira",
+        "resumo": "chamou a turma nova de {ator} para uma festa",
+        "resultado": {
+          "texto": "Vieram onze, sujaram o sofá e quebraram um copo. Na segunda, {ator} pediu para levar lanche para dois.",
+          "efeitos": { "dinheiro": -700, "ator.vinculo": 8, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Sentar no chão do quarto e escutar",
+        "resumo": "escutou {ator} falar da mudança",
+        "resultado": {
+          "texto": "Demorou quarenta minutos para sair a primeira frase. {ator} não queria outra escola: queria que alguém dissesse que a mudança também doeu em você.",
+          "efeitos": { "ator.vinculo": 6, "ator.magoa": -5, "felicidade": 0.5 }
+        }
+      },
+      {
+        "texto": "Dizer que passa",
+        "resumo": "disse a {ator} que a saudade da escola passava",
+        "resultado": {
+          "texto": "Passou, mais ou menos em agosto. {ator} parou de reclamar, e de contar também.",
+          "efeitos": { "ator.vinculo": -5, "ator.magoa": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_seu_sotaque",
+    "idade": [23, 90],
+    "condicoes": { "marcaHa": [{ "marca": "longe_da_terra", "min": 5 }] },
+    "peso": 4,
+    "texto": "No telefone, uma prima ri: \"você está falando igual gente de {cidade}\". Em {cidade}, no mesmo dia, perguntaram de que lugar você era.",
+    "resumo": "descobriu que tinha sotaque nos dois lugares",
+    "escolhas": [
+      {
+        "texto": "Cozinhar a comida de {cidade_natal} para os vizinhos",
+        "resumo": "apresentou a comida de {cidade_natal} aos vizinhos",
+        "resultado": {
+          "texto": "Faltou um tempero que só existe lá, e você improvisou. Os vizinhos pediram a receita; você deu quase toda.",
+          "efeitos": { "felicidade": 3, "dinheiro": -250 }
+        }
+      },
+      {
+        "texto": "Ser daqui e pronto",
+        "resumo": "decidiu que era de {cidade}",
+        "resultado": {
+          "texto": "Você trocou o time, o ônibus e o jeito de pedir café. {cidade_natal} virou uma pergunta do cadastro.",
+          "efeitos": { "rendaFator": 1.04, "mae.vinculo": -3, "felicidade": 0.5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "telefone_de_longe",
+    "ator": ["mae", "pai", "avo"],
+    "idade": [18, 80],
+    "condicoes": { "marcas": ["ator.mora_longe", "ator.doente"], "semMarcas": ["ator.rompido"] },
+    "peso": 7,
+    "tensao": 2,
+    "texto": "O telefone toca às seis da manhã, e às seis da manhã nunca é bom. {ator} foi parar no hospital em {ator.cidade}. \"Não precisa vir\", dizem, com a voz de quem precisa.",
+    "resumo": "soube de longe que {ator.quem} estava no hospital",
+    "escolhas": [
+      {
+        "texto": "Ir hoje, do jeito que der",
+        "resumo": "largou tudo e foi ver {ator.quem} no hospital",
+        "resultado": {
+          "texto": "Você chegou com a roupa do corpo. {ator} reclamou do preço da passagem durante dez minutos, sem soltar a sua mão.",
+          "efeitos": { "dinheiro": -2600, "rendaFator": 0.98, "ator.vinculo": 14, "ator.saude": 4, "ator.sem_contato": { "definir": 0 } }
+        }
+      },
+      {
+        "texto": "Mandar dinheiro para uma cuidadora",
+        "resumo": "pagou uma cuidadora para {ator.quem}, de longe",
+        "condicoes": { "dinheiro": { "min": 6000 } },
+        "bloqueio": "a cuidadora custa uns R$ 6 mil",
+        "resultado": {
+          "texto": "A cuidadora é ótima e manda foto todo dia. Nas fotos, {ator} está sempre olhando para a porta.",
+          "efeitos": { "dinheiro": -6000, "ator.saude": 7, "ator.vinculo": -2, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Ligar toda noite",
+        "resumo": "acompanhou {ator.quem} no hospital pelo telefone",
+        "resultado": {
+          "texto": "Você decorou o horário da visita e o nome da enfermeira. {ator} disse que estava tudo bem, todas as noites, no mesmo tom.",
+          "efeitos": { "ator.vinculo": -4, "ator.magoa": 4, "felicidade": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "trazer_para_perto",
+    "ator": ["mae", "pai", "avo"],
+    "idade": [30, 80],
+    "condicoes": { "marcas": ["ator.mora_longe"], "semMarcas": ["ator.rompido"], "ator.idade": { "min": 68 }, "renda": { "min": 24000 } },
+    "peso": 5,
+    "texto": "{ator} já não sobe a escada de casa em {ator.cidade} sem parar no meio. No telefone, a escada nunca é assunto; quem contou foi a vizinha.",
+    "resumo": "pensou em trazer {ator.quem} para perto",
+    "escolhas": [
+      {
+        "texto": "Chamar para morar em {cidade}",
+        "resumo": "chamou {ator.quem} para morar em {cidade}",
+        "teste": { "decide": "aceitar" },
+        "sucesso": {
+          "texto": "{ator} aceitou, {porque}. Trouxe duas malas, um vaso de planta e opinião sobre a sua cozinha.",
+          "resumo": "trouxe {ator.quem} para morar perto, em {cidade}",
+          "efeitos": { "removerMarcas": ["ator.mora_longe"], "custo": 6000, "dinheiro": -3000, "ator.vinculo": 10, "ator.saude": 3, "felicidade": 2 }
+        },
+        "fracasso": {
+          "texto": "{ator} não quis, {porque}. \"Eu nasci nesta rua\", disse, e mudou de assunto para o preço do tomate.",
+          "resumo": "não convenceu {ator.quem} a sair de {ator.cidade}",
+          "efeitos": { "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Reformar a casa de lá",
+        "resumo": "reformou a casa de {ator.quem} em {ator.cidade}",
+        "condicoes": { "dinheiro": { "min": 12000 } },
+        "bloqueio": "a reforma custa uns R$ 12 mil",
+        "resultado": {
+          "texto": "O quarto desceu para o térreo, e o banheiro ganhou uma barra que {ator} chama de \"aquele ferro\". Usa todo dia.",
+          "efeitos": { "dinheiro": -12000, "ator.saude": 5, "ator.vinculo": 6 }
+        }
+      },
+      {
+        "texto": "Fingir que não soube",
+        "resumo": "não tocou no assunto da escada com {ator.quem}",
+        "resultado": {
+          "texto": "Vocês falaram do tempo. Choveu nos dois lugares.",
+          "efeitos": { "felicidade": -2, "ator.saude": -4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "transferencia_da_firma",
+    "idade": [26, 56],
+    "condicoes": { "renda": { "min": 40000 }, "semMarcas": ["aposentado", "servidor", "empreendedor", "socio", "herdeiro_negocio"], "eu.cargo": false },
+    "peso": 4,
+    "texto": "A firma vai abrir uma operação longe de {cidade} e quer você lá: salário um quarto maior, passagem paga e resposta até sexta. O chefe chama de \"oportunidade\"; o colega que recusou chamou de outra coisa.",
+    "resumo": "recebeu uma proposta de transferência",
+    "escolhas": [
+      {
+        "texto": "Aceitar a transferência",
+        "resumo": "aceitou ser transferid{o|a} para outra cidade",
+        "resultado": {
+          "texto": "O caminhão da firma levou tudo menos o costume. Em {cidade}, o crachá é o mesmo, e o resto você está aprendendo.",
+          "efeitos": { "mudarCidade": "emprego", "rendaFator": 1.25, "felicidade": -1.5 }
+        }
+      },
+      {
+        "texto": "Pedir o aumento sem a mudança",
+        "resumo": "pediu o aumento sem sair de {cidade}",
+        "teste": { "atributo": "inteligencia", "dificuldade": 65 },
+        "sucesso": {
+          "texto": "Você mostrou, com números, que faz daqui o que fariam lá. Veio metade do aumento, e a cama continuou sua.",
+          "efeitos": { "rendaFator": 1.12, "felicidade": 2 }
+        },
+        "fracasso": {
+          "texto": "\"Vamos ver\", disseram. Foi outra pessoa, e o \"vamos ver\" ficou.",
+          "efeitos": { "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Recusar e ficar",
+        "resumo": "recusou uma transferência para ficar em {cidade}",
+        "resultado": {
+          "texto": "Você ficou com a sua rua, os seus domingos e um chefe que passou a chamar você de \"enraizad{o|a}\".",
+          "efeitos": { "felicidade": 1.5, "chefe.vinculo": -6, "mae.vinculo": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "uma_vida_menor",
+    "idade": [35, 75],
+    "condicoes": { "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 24000 }, "eu.cargo": false },
+    "peso": 3,
+    "texto": "Você passou [duas horas|uma hora e quarenta] parad{o|a} no trânsito de {cidade}, atrás de um caminhão com a frase \"devagar também é pressa\". Um conhecido se mudou para o interior e manda foto da varanda. Todo dia. Da mesma varanda.",
+    "resumo": "pensou em trocar {cidade} pelo interior",
+    "escolhas": [
+      {
+        "texto": "Ir para o interior",
+        "resumo": "trocou a cidade grande pelo interior",
+        "resultado": {
+          "texto": "Em {cidade}, o aluguel é a metade, o silêncio é o dobro e o salário ficou no meio do caminho. Você também comprou uma cadeira de varanda.",
+          "efeitos": { "mudarCidade": "interior", "rendaFator": 0.82, "saude": 3, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Bloquear o conhecido da varanda",
+        "resumo": "preferiu a cidade grande ao interior",
+        "resultado": {
+          "texto": "Você gosta do barulho, só não gosta de admitir. No sábado, foi a uma peça às dez da noite, a pé, e lembrou por que paga tão caro.",
+          "efeitos": { "felicidade": 1, "dinheiro": -300 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_casa_que_ficou",
+    "idade": [19, 90],
+    "condicoes": { "eu.casa_em": true },
+    "peso": 8,
+    "texto": "A sua casa em {eu.casa_em} está fechada, e a vizinha ligou: [tem uma telha solta e um gato que se acha dono|o mato passou do muro|alguém pintou o portão, e ficou melhor]. \"Casa vazia envelhece\", ela disse.",
+    "resumo": "decidiu o que fazer com a casa que ficou para trás",
+    "escolhas": [
+      {
+        "texto": "Vender a casa",
+        "resumo": "vendeu a casa que tinha ficado para trás",
+        "resultado": {
+          "texto": "Levou três meses e dois abatimentos. No cartório, você devolveu a chave e ficou com o chaveiro.",
+          "efeitos": { "dinheiro": 90000, "eu.casa_em": { "definir": "" }, "felicidade": -1.5 }
+        }
+      },
+      {
+        "texto": "Deixar um parente morar",
+        "resumo": "deixou um parente morar na casa de {eu.casa_em}",
+        "resultado": {
+          "texto": "Um primo se mudou no sábado. Não paga aluguel, mas abre a janela, e a casa parou de envelhecer.",
+          "efeitos": { "felicidade": 2, "mae.vinculo": 4, "dinheiro": -600 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_que_nunca_abre",
+    "idade": [25, 95],
+    "condicoes": { "eu.mudou_de_cidade": { "min": 2 } },
+    "peso": 6,
+    "texto": "Tem uma caixa que atravessou todas as suas mudanças sem ser aberta. Está escrito \"diversos\" com uma letra que já não é a sua.",
+    "resumo": "encontrou a caixa que nunca abriu nas mudanças",
+    "escolhas": [
+      {
+        "texto": "Abrir",
+        "resumo": "abriu a caixa que vinha de mudança em mudança",
+        "resultado": {
+          "texto": "Um carregador de um celular extinto, três fotos de {eu.cidade_natal} e um bilhete seu: \"não esquecer\". Não diz o quê.",
+          "efeitos": { "felicidade": 2.5, "amigo.vinculo": 3 }
+        }
+      },
+      {
+        "texto": "Jogar fora sem olhar",
+        "resumo": "jogou fora a caixa sem abrir",
+        "resultado": {
+          "texto": "O armário ganhou espaço. Durante uma semana, você achou que tinha perdido alguma coisa, sem saber qual.",
+          "efeitos": { "felicidade": -0.5, "inteligencia": 0.5, "saude": 0.5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "visita_na_sua_cidade",
+    "ator": ["amigo", "irmao", "filho"],
+    "idade": [20, 85],
+    "condicoes": { "marcas": ["ator.mora_longe"], "ator.cidade": true, "ator.idade": { "min": 18 }, "semMarcas": ["ator.rompido"] },
+    "peso": 5,
+    "texto": "{ator} vem de {ator.cidade} passar quatro dias em {cidade} e quer conhecer \"a cidade de verdade\". Você percebe que mora aqui e nunca foi ao ponto turístico.",
+    "resumo": "recebeu a visita de {ator.quem}, que mora em {ator.cidade}",
+    "escolhas": [
+      {
+        "texto": "Tirar folga e mostrar tudo",
+        "resumo": "tirou folga para mostrar {cidade} a {ator.quem}",
+        "resultado": {
+          "texto": "Vocês andaram até o pé doer e tiraram a mesma foto de todo mundo. Na despedida, {ator} disse que agora entendia por que você ficou.",
+          "efeitos": { "dinheiro": -900, "ator.vinculo": 12, "ator.sem_contato": { "definir": 0 }, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Deixar a chave e ir trabalhar",
+        "resumo": "deixou {ator.quem} conhecer {cidade} sem companhia",
+        "resultado": {
+          "texto": "{ator} voltou contando de uma rua que você não conhece. Vocês jantaram duas vezes, uma delas em pé.",
+          "efeitos": { "rendaFator": 1.01, "ator.vinculo": -2, "ator.sem_contato": { "definir": 0 } }
+        }
+      }
+    ]
+  }
+]
