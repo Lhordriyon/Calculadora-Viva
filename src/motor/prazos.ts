@@ -63,3 +63,11 @@ export function responder(e: EstadoVida, c: Conteudo, op: OperacaoPrazo): Entrad
   apresentarStorylet(e, c.porId.get(op.evento)!, x.item.ator, 'diretor', x.item.origem !== null ? [x.item.origem] : []);
   return entrada;
 }
+
+/** Esta entrada é a pergunta que voltou porque quem joga pediu um tempo: não é repetição, é a mesma história respondida. */
+export function retomada(e: EstadoVida, h: Entrada): boolean {
+  return (h.causas ?? []).some((id) => {
+    const pedido = e.historico.find((x) => x.id === id);
+    return pedido !== undefined && pedido.id < h.id && pedido.instancia === h.instancia && pedido.escolha !== undefined;
+  });
+}

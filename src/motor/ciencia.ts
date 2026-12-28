@@ -34,6 +34,23 @@ export function custoDoPasso(e: EstadoVida, i: number, passos: number): number {
   return Math.round(40_000 * 1.5 ** i * 1.55 ** (passos % 10) * 25 ** Math.floor(passos / 10) * escala(e) / Math.min(SABER.barateiaAte, 1 + (paisDe(e).n['saber'] ?? 0) / SABER.barateia));
 }
 export const defArea = (c: Conteudo, area: string): DefArea | undefined => c.frentes.areas.find((a) => a.id === area);
+/**
+ * Métis e Prometeu (I-294): há invenção que só vem depois de outra. Uma linha abre quando as de antes já funcionam (a
+ * primeira geração pronta); a que já começou num save de antes segue aberta. Devolve as que faltam.
+ */
+export function faltaAntes(e: EstadoVida, c: Conteudo, area: AreaDaCiencia, i: number): [AreaDaCiencia, number][] {
+  if (passosDa(e, area, i) > 0) return [];
+  return (defArea(c, area)?.linhas[i]?.depois ?? [])
+    .map((x): [AreaDaCiencia, number] => [x.split('.')[0] as AreaDaCiencia, Number(x.split('.')[1])])
+    .filter(([a, k]) => passosDa(e, a, k) < 10);
+}
+
+/** Por onde começar para chegar a uma linha: ela mesma, se já abriu, ou a primeira das que faltam, de trás para a frente. */
+export function porOndeComecar(e: EstadoVida, c: Conteudo, area: AreaDaCiencia, i: number): [AreaDaCiencia, number] {
+  const [falta] = faltaAntes(e, c, area, i);
+  return falta ? porOndeComecar(e, c, falta[0], falta[1]) : [area, i];
+}
+
 export const linhasProntas = (e: EstadoVida, area: AreaDaCiencia): number => {
   let n = 0;
   for (let i = 0; i < 25; i++) if (passosDa(e, area, i) >= 10) n++;
@@ -130,9 +147,10 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   const areas = AREAS_DA_CIENCIA.filter((a) => !foco || a === foco);
   const marcada = chaveDaLinha(e);
   // Um save de antes pode ter a linha de uma área e o foco em outra: o foco manda.
-  const escolhida = marcada && areas.includes(marcada[0]) ? marcada : null;
+  // A escolhida que ainda não abriu manda pesquisar primeiro o que vem antes dela, mesmo em outra área.
+  const escolhida = marcada && areas.includes(marcada[0]) ? porOndeComecar(e, c, marcada[0], marcada[1]) : null;
   // A fila: a linha escolhida primeiro, depois a mais barata das áreas em foco (um passo por linha e por ano).
-  const fila = areas.flatMap((a) => Array.from({ length: 25 }, (_, i) => ({ a, i, custo: custoDoPasso(e, i, passosDa(e, a, i)) }))).sort((p, q) => p.custo - q.custo);
+  const fila = areas.flatMap((a) => Array.from({ length: 25 }, (_, i) => ({ a, i, custo: custoDoPasso(e, i, passosDa(e, a, i)) }))).filter((p) => faltaAntes(e, c, p.a, p.i).length === 0).sort((p, q) => p.custo - q.custo);
   if (escolhida) fila.unshift({ a: escolhida[0], i: escolhida[1], custo: custoDoPasso(e, escolhida[1], passosDa(e, escolhida[0], escolhida[1])) });
   const aberta = txt(e, 'ciencia_destino') === 'aberta';
   const feitas = new Set<string>();
@@ -190,8 +208,11 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
     maior.geracao === 1
       ? `${abre}: ${minuscula(def.nome)}. Agora ${def.muda}.${curado}${aberta ? ' Você deixou a descoberta aberta, e qualquer um pode copiar.' : ''}`
       : `${def.nome}, ${maior.geracao}ª geração: o que já funcionava ficou melhor e mais barato.${curado}`;
+  // Que linhas esta descoberta abriu: as que pediam por ela e agora não esperam mais nada.
+  const abriu = maior.geracao === 1 ? c.frentes.areas.flatMap((a) => a.linhas.flatMap((l, i) => (l.depois?.includes(`${maior.a}.${maior.i}`) && passosDa(e, a.id as AreaDaCiencia, i) === 0 && faltaAntes(e, c, a.id as AreaDaCiencia, i).length === 0 ? [minuscula(l.nome)] : []))) : [];
+  const caminho = abriu.length > 0 ? ` Com isso, dá para começar ${abriu.slice(0, 2).join(' e ')}.` : '';
   const daFila = de(maior) ? decisaoSobre(e, 'frente:ciencia', 'pais.ft_ciencia_linha') : [];
-  contar(e, 'descoberta', `${texto}${chegaram.length > 1 ? ` No mesmo ano, mais ${chegaram.length - 1 === 1 ? 'uma linha chegou' : `${chegaram.length - 1} linhas chegaram`} ao fim.` : ''}`, `a pesquisa que você pagou entregou: ${minuscula(def.nome)}`, reg, daFila.length > 0 ? daFila : causas);
+  contar(e, 'descoberta', `${texto}${chegaram.length > 1 ? ` No mesmo ano, mais ${chegaram.length - 1 === 1 ? 'uma linha chegou' : `${chegaram.length - 1} linhas chegaram`} ao fim.` : ''}${caminho}`, `a pesquisa que você pagou entregou: ${minuscula(def.nome)}`, reg, daFila.length > 0 ? daFila : causas);
 }
 
 /** "Vacina de RNA…" vira "vacina de RNA…" no meio da frase; a sigla fica como está. */

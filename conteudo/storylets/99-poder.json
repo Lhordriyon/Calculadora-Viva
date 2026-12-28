@@ -602,5 +602,69 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_retrato_na_parede",
+    "peso": 40,
+    "idade": [
+      25,
+      95
+    ],
+    "onde": "qualquer",
+    "condicoes": {
+      "cargo": [
+        "vereador",
+        "prefeito",
+        "governador",
+        "presidente",
+        "deputado_estadual",
+        "deputado_federal",
+        "senador"
+      ],
+      "marcaHa": [
+        {
+          "marca": "politico",
+          "min": 7
+        }
+      ]
+    },
+    "texto": "Trocaram a tinta do gabinete e tiraram o seu retrato da parede. Atrás dele, a marca do retrato anterior; atrás dessa, a de outro. Os três do mesmo tamanho. A copeira perguntou, sem maldade, se era para pôr o seu de volta.",
+    "resumo": "viu a marca dos retratos antigos na parede do gabinete",
+    "escolhas": [
+      {
+        "texto": "Deixar a parede vazia",
+        "resumo": "deixou vazia a parede do gabinete",
+        "resultado": {
+          "texto": "As visitas olham para a parede e depois para você. Uma delas, um menino, perguntou quem ia ser. Você disse que ainda não sabia, e foi a resposta mais aplaudida do seu mandato.",
+          "efeitos": {
+            "eu.popularidade": 6,
+            "eu.influencia": -2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Mandar fazer um maior",
+        "resumo": "mandou fazer um retrato maior para o gabinete",
+        "resultado": {
+          "texto": "O retrato novo não passou na porta. Serraram a moldura. A foto da serra saiu no jornal, e a legenda não precisou de adjetivo.",
+          "efeitos": {
+            "eu.popularidade": -7,
+            "eu.influencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Pôr o retrato da copeira",
+        "resumo": "pôs na parede do gabinete o retrato da copeira",
+        "resultado": {
+          "texto": "Ela trabalha ali há vinte e seis anos. Todo mundo que entra a cumprimenta pelo nome. Ela continua perguntando, toda segunda, até quando você fica.",
+          "efeitos": {
+            "eu.popularidade": 4,
+            "felicidade": 4
+          }
+        }
+      }
+    ]
   }
 ]

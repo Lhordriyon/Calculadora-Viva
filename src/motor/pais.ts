@@ -14,6 +14,7 @@
  * quem joga escolhe as políticas pela folha País. Cada mudança fica no livro
  * com a causa: o voto, a eleição, a reforma, o decreto, o choque de fora.
  */
+import { desgasteDoPoder } from './poder.ts';
 import { moraFora } from './fora.ts';
 import { POLITICAS, type Fase, type Politica } from './constantes.ts';
 import { MOEDA } from './regras.ts';
@@ -848,7 +849,9 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
     (gov?.aprovacao ?? 0) +
     (guerra ? DEFESA.ano.aprovacao : 0) -
     // Quem reina e cobra pela coroa (parte dos impostos, taxa) vê a aprovação andar para mais baixo (coroa.ts).
-    custoDaCoroa(e, 'pais');
+    custoDaCoroa(e, 'pais') -
+    // O poder se gasta com os anos (poder.ts).
+    (governoAtual(e) === 'voce' ? desgasteDoPoder(e, c) : 0);
   // Quando quem governa é quem joga, a aprovação do governo é a popularidade dele.
   const voce = governoAtual(e) === 'voce';
   const atual = voce ? (e.entidades['eu']!.n['popularidade'] ?? 50) : (n['aprovacao'] ?? 50);

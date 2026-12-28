@@ -455,6 +455,10 @@ Uma escolha de uma decisão grande pode pedir um tempo: `"espera": { "anos": 2, 
 
 Um crime soma `eu.rastro` (um recibo falso, 9; uma propina, 30). Quem confessa ou é condenado zera com `"eu.rastro": -100`. A intimação chega pelo motor (`dike.ts`).
 
+## O que vem antes na pesquisa
+
+Uma linha de `frentes.json › areas` pode pedir outras prontas: `"depois": ["energia.18"]` (a área e o lugar da linha na lista, a partir de 0; até três). Sem voltas: um teste confere. Nunca mude a ordem das linhas, porque o save guarda o lugar.
+
 ## A terra e a época nas condições
 
 `"marcas": ["lugar.seca"]` (ou `cheia`, `safra`, `epidemia`) vale enquanto a região de quem joga vive aquilo. `"pais.era": { "min": 2 }` pede a época (`mundo.json › eras`, a partir de 0), nas histórias, nas linhas e nos requisitos de um ofício.

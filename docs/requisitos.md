@@ -216,3 +216,6 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O rastro prescreve em 15 anos sem crime novo, e a chance de ser pego vai até 35% ao ano | agente (28/12, I-294) | o crime tem de assustar sem ser certo; quem muda de vida acaba livre |
 | A terra de uma região vale só enquanto você mora nela; o campo do país inteiro sente as cinco | agente (28/12, I-294) | guardar o clima de cada região no save custaria espaço sem mudar decisão |
 | O mundo traz no máximo duas cenas da mesma pessoa por ano; as ações de quem joga não contam | agente (28/12, I-293) | medido em 120 vidas: as três no mesmo ano vinham sempre de quem joga |
+| O poder tem quatro anos de graça; depois custa 1,2 ponto por ano, até 16, e a coroa a metade | agente (28/12, I-294) | um mandato inteiro sem desgaste, e a reeleição já paga; quem nasceu para o trono não disputa voto |
+| Uma linha de pesquisa já começada nunca fecha por pré-requisito | agente (28/12, I-294) | o save de antes não perde o que pagou |
+| O livro vai compacto no save, com os nomes num dicionário | agente (28/12) | repetir o caminho de cada mudança era 70% do save |

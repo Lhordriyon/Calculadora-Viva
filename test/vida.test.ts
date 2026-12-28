@@ -1,3 +1,4 @@
+import { retomada } from '../src/motor/prazos.ts';
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { acoesDoVerbo, acoesPossiveis, jaAgiu } from '../src/motor/acoes.ts';
@@ -73,7 +74,7 @@ describe('ciclo da vida', () => {
       for (const h of e.historico.slice(e.historico.indexOf(morte!) + 1)) expect(h.causas).toContain(morte!.id);
       const vistos = new Map<string, number>();
       for (const h of e.historico) {
-        if ((h.tipo === 'evento' || h.tipo === 'npc') && h.instancia && !h.ref?.startsWith('regra:')) vistos.set(h.instancia, (vistos.get(h.instancia) ?? 0) + 1);
+        if ((h.tipo === 'evento' || h.tipo === 'npc') && h.instancia && !h.ref?.startsWith('regra:') && !retomada(e, h)) vistos.set(h.instancia, (vistos.get(h.instancia) ?? 0) + 1);
       }
       for (const [instancia, n] of vistos) if (n > 1) expect(real.porId.get(instancia.split('#')[0]!)?.repetivel, instancia).toBe(true);
     }

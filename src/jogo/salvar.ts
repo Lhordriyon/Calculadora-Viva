@@ -19,6 +19,7 @@ import { migrarDividaSemContrato } from '../motor/dividas.ts';
 import { generoDoNome } from '../motor/empresa.ts';
 import { iniciarNumeros, migrarPais } from '../motor/pais.ts';
 import { FILHOS, ehFilho } from '../motor/constantes.ts';
+import { compactarVida, expandirVida } from './compacto.ts';
 import { CHAVE_DA_OBSERVACAO } from './formato-da-observacao.ts';
 import { VERSAO_ESTADO } from '../motor/tipos.ts';
 import { novaMemoria } from '../motor/memoria.ts';
@@ -221,7 +222,7 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
   const tinhaVida = casca.vida !== null && casca.vida !== undefined;
   if (casca.versao !== VERSAO_SAVE) return tinhaVida ? { ...base, aviso: AVISO_SAVE_ANTIGO } : base;
   if (!tinhaVida) return base;
-  const vida = Vida.safeParse(casca.vida);
+  const vida = Vida.safeParse(expandirVida(casca.vida));
   if (!vida.success) return { ...base, aviso: AVISO_SAVE_ANTIGO };
   const v = vida.data as EstadoVida;
   // Antes da carteira, o investido era um número só: vira renda fixa (o jogador rebalanceia se quiser).
@@ -268,7 +269,7 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
 }
 
 export function escreverSave(save: Save): string {
-  return JSON.stringify({ versao: save.versao, vida: save.vida, memoria: save.memoria, vidas: save.vidas, ...(save.gravacao ? { gravacao: save.gravacao } : {}) });
+  return JSON.stringify({ versao: save.versao, vida: save.vida && compactarVida(save.vida), memoria: save.memoria, vidas: save.vidas, ...(save.gravacao ? { gravacao: save.gravacao } : {}) });
 }
 
 /**

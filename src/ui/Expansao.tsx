@@ -6,7 +6,7 @@
 import { useState } from 'preact/hooks';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEspaco, nivelNoEspaco, rendaDoEspaco, vezesDoFeito } from '../motor/alem.ts';
 import { empresasDe } from '../motor/campos.ts';
-import { bonusDaPesquisa, custoDoPasso, geracaoDa, linhaEscolhida, linhasProntas, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
+import { bonusDaPesquisa, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
@@ -299,12 +299,13 @@ function Area({ id, ...p }: PropsDaFrente & { id: AreaDaCiencia }) {
           const passo = n % 10;
           const g = geracaoDa(n);
           const primeira = escolhida?.[0] === id && escolhida[1] === i;
+          const antes = faltaAntes(vida, conteudo, id, i).map(([a, k]) => minuscula(defArea(conteudo, a)!.linhas[k]!.nome));
           return (
             <li key={i}>
               <button type="button" class="vaga" aria-expanded={aberta === i} onClick={() => setAberta(aberta === i ? null : i)}>
                 <b>{l.nome}</b>
                 <small>
-                  {n === 0 ? 'Ninguém começou' : n >= 10 ? `Já funciona · ${g}ª geração, passo ${passo} de 10` : `${PASSOS_DA_LINHA[n - 1]} (${n} de 10)`}
+                  {n === 0 ? (antes.length > 0 ? `Depois de ${antes.join(' e ')}` : 'Ninguém começou') : n >= 10 ? `Já funciona · ${g}ª geração, passo ${passo} de 10` : `${PASSOS_DA_LINHA[n - 1]} (${n} de 10)`}
                   {primeira ? ' · na frente da fila' : ''}
                 </small>
               </button>
@@ -318,6 +319,7 @@ function Area({ id, ...p }: PropsDaFrente & { id: AreaDaCiencia }) {
                   <p>
                     Falta agora: {PASSOS_DA_LINHA[passo]!.toLowerCase()}, por <b>{reais(custoDoPasso(vida, i, n))}</b>.
                   </p>
+                  {antes.length > 0 && <p class="nota">Antes vem {antes.join(' e ')}. Com esta na frente da fila, os laboratórios começam por lá.</p>}
                   <Fazer {...p} op={{ acao: 'ciencia', linha: primeira ? '' : `${id}-${i}` }} secundario={primeira}>
                     {primeira ? 'Deixar os laboratórios escolherem' : 'Pôr na frente da fila'}
                   </Fazer>

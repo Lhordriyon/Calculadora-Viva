@@ -1,3 +1,5 @@
+import { retomada } from '../src/motor/prazos.ts';
+import { compactarVida } from '../src/jogo/compacto.ts';
 import { contarLotes } from '../src/motor/controle.ts';
 /**
  * Uma vida do túnel e as tarefas que um trabalhador roda (scripts/tunel-trabalhador.ts): o jogador com as 20 vidas
@@ -1127,7 +1129,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
   const comRegras = e.historico.filter((h) => (h.tipo === 'evento' || h.tipo === 'npc') && h.instancia).map((h) => h.instancia!);
   const acoes = e.historico.filter((h) => h.tipo === 'acao').map((h) => h.ref!);
   const contagem = new Map<string, number>();
-  for (const i of instancias) contagem.set(i, (contagem.get(i) ?? 0) + 1);
+  for (const h of visiveis) if (!retomada(e, h)) contagem.set(h.instancia!, (contagem.get(h.instancia!) ?? 0) + 1);
   const duplicadosProibidos = [...contagem].filter(([i, n]) => n > 1 && !c.porId.get(i.split('#')[0]!)?.repetivel).map(([i]) => i);
   const porId = new Map(e.historico.map((h) => [h.id, h]));
   let maiorDistancia = 0;
@@ -1480,7 +1482,11 @@ function rodarJogador(c: Conteudo, t: Extract<Tarefa, { tipo: 'jogador' }>): DoJ
   try {
     for (let k = 0; k < t.vidas; k++) {
       const j = jogar(c, t.estrategia, misturar(t.semente, t.idEstrategia, t.jogador, k), t.usarMemoria ? memoria : undefined);
-      if (medirBytes) r.saves.push({ total: JSON.stringify(j.e).length, livro: JSON.stringify(j.e.historico).length });
+      if (medirBytes) {
+        // O tamanho é o do texto que o jogo grava (compacto.ts), não o do estado na memória.
+        const gravada = compactarVida(j.e) as { historico: unknown; nomes: unknown };
+        r.saves.push({ total: JSON.stringify(gravada).length, livro: JSON.stringify([gravada.historico, gravada.nomes]).length });
+      };
       const vida = medir(c, j, t.estrategia);
       r.seq.push(vida.instancias);
       r.seqRegras.push(vida.comRegras);

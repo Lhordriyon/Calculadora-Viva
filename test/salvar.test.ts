@@ -1,3 +1,4 @@
+import { expandirVida } from '../src/jogo/compacto.ts';
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { AVISO_COPIA, AVISO_SAVE_ANTIGO, CHAVE_COPIA, CHAVE_SAVE, carregar, confirmarAbertura, escreverSave, gravarJa, avisarSeNaoGravar, importarSave, largarAVida, salvar, salvarDepois, lerComCopia, lerSave, saveCru, saveVazio, temCopiaParaVoltar, voltarACopia, VERSAO_SAVE } from '../src/jogo/salvar.ts';
@@ -36,11 +37,22 @@ describe('save', () => {
 
   it('cabe com folga no localStorage', () => {
     // Os mercados de cada setor (H3) anotam a oferta e a obra de 11 setores por ano no livro: uns 80 KB numa vida longa.
-    // O localStorage aguenta uns 5 MB; 700 KB ainda é folga. A vida do meio de vinte: uma só dependia da semente.
+    // O localStorage aguenta uns 5 MB; o livro vai compacto (compacto.ts), e 450 KB é folga. A vida do meio de vinte: uma só dependia da semente.
     const tamanhos = Array.from({ length: 20 }, (_, i) => escreverSave({ ...saveVazio(), vida: viverAteOFim(nascer(c, { semente: i + 1, ano: 2026 }), c, i + 1, 'cautelosa') }).length).sort((x, y) => x - y);
-    expect(tamanhos[10]).toBeLessThan(700_000);
-    expect(tamanhos.at(-1)).toBeLessThan(1_000_000);
+    expect(tamanhos[10]).toBeLessThan(450_000);
+    expect(tamanhos.at(-1)).toBeLessThan(650_000);
   }, 60_000);
+
+  it('o livro compacto volta igual, e o save por extenso de antes ainda abre', () => {
+    for (const semente of [2, 9]) {
+      const vida = viverAteOFim(nascer(c, { semente, ano: 2026 }), c, semente, 'arriscada');
+      const texto = escreverSave({ ...saveVazio(), vida });
+      expect(expandirVida(JSON.parse(texto).vida)).toEqual(JSON.parse(JSON.stringify(vida)));
+      const porExtenso = JSON.stringify({ ...saveVazio(), vida });
+      expect(lerSave(texto, c).vida).toEqual(lerSave(porExtenso, c).vida);
+      expect(texto.length).toBeLessThan(porExtenso.length * 0.65);
+    }
+  });
 
   it('descarta save corrompido sem quebrar', () => {
     expect(lerSave('{isso não é json', c)).toEqual(saveVazio());

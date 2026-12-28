@@ -129,7 +129,11 @@ describe('contas', () => {
   it('na vida inteira, o governo recebe imposto e o mercado, o consumo', () => {
     const adultos = vidas.filter((e) => e.idade >= 40);
     expect(adultos.length).toBeGreaterThan(10);
-    const comMercado = adultos.filter((e) => (saldosComOMundo(e)['mercado'] ?? 0) !== 0).length;
+    const comMercado = adultos.filter((e) => {
+      // Quem herdou a vida já morando fora compra e recebe no mercado de lá.
+      const s = saldosComOMundo(e);
+      return (s['mercado'] ?? 0) !== 0 || (s['exterior'] ?? 0) !== 0;
+    }).length;
     expect(comMercado).toBe(adultos.length);
   });
 });

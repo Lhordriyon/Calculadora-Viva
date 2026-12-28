@@ -1152,7 +1152,7 @@ export const ArquivoFrentes = z.strictObject({
       id: z.enum(AREAS_DA_CIENCIA),
       nome: frase,
       frase,
-      linhas: z.array(z.strictObject({ nome: frase, pergunta: frase, muda: frase })).length(25),
+      linhas: z.array(z.strictObject({ nome: frase, pergunta: frase, muda: frase, depois: z.array(z.string().regex(/^[a-z]+\.\d+$/)).min(1).max(3).optional() })).length(25),
     }),
   ).length(AREAS_DA_CIENCIA.length),
   negocios: z.array(z.strictObject({ id, setor: z.enum(SETORES), nome: frase, frase, custo: z.number().positive() })),

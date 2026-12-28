@@ -137,6 +137,8 @@ export const FOME_NO_CORPO = 1.8;
  * e as marcas de mundo.json › eras são anos. `ritmoDeAntes` é do save de antes delas.
  */
 export const SABER = { base: 0.4, porTecnologia: 83, maximoDosLaboratorios: 0.8, porEntrega: 600, comeco: 2026, ritmoDeAntes: 1, barateia: 150, barateiaAte: 2 } as const;
+/** Kratos: os anos de graça no poder, quanto cada ano a mais tira da popularidade e o teto (quem nasceu para o trono gasta mais devagar). */
+export const KRATOS = { graca: 4, porAno: 1.2, teto: 16, vitalicio: 0.5 } as const;
 /**
  * Gaia: a chance anual de cada coisa por região, quanto o clima esquenta por ano, a chance de acabar em cada ano a mais,
  * o que faz com a oferta do campo, com o custo de vida e com a vaga de quem é do campo, e o peso da epidemia no corpo.

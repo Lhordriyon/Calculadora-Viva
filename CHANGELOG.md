@@ -10,7 +10,11 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **O que não se fez entra no cartão (Átropos):** a resposta que nunca veio e quem da família passou dez anos ou mais sem ouvir a sua voz.
 - **Todo crime deixa rastro (Dike, `dike.ts`):** o rastro sobe a cada crime e a cada ano, e com ele a chance de a intimação chegar. Ela aponta o crime que mais pesou. Dá para confessar antes; depois de 15 anos sem crime novo, o rastro se apaga.
 - **A terra de cada região (Gaia, `gaia.ts`):** seca, cheia, safra e epidemia, com chance própria por região. Mexem no preço da comida, na vaga do campo e no corpo. A saúde pública decide o quanto a epidemia pega. As cenas de seca e de enchente que já existiam agora só chegam quando há seca ou enchente de verdade.
-- **Conteúdo:** 19 cenas novas (`76-terra.json`, `77-justica.json`, `79-prazos.json`).
+- **O talento tem soma fixa (Láquesis):** quem nasce com muito de um nasce com menos de outro, também quando a origem é sorteada.
+- **O poder se gasta (Kratos):** depois de quatro anos seguidos no poder, cada ano a mais tira popularidade, e a folha Carreira mostra quanto. Trocar de cargo não zera; sair zera. Coroa gasta na metade do ritmo.
+- **Uma invenção vem depois da outra (Métis e Prometeu):** 123 das 300 linhas de pesquisa pedem outra pronta. A folha diz qual falta, e a linha posta na frente da fila começa por ela.
+- **O save encolheu quase à metade:** o livro da vida é gravado com um dicionário de nomes (`compacto.ts`). Nada se perde, e os saves de antes continuam abrindo.
+- **Conteúdo:** 20 cenas novas (`76-terra.json`, `77-justica.json`, `79-prazos.json`).
 
 ## As leis de base viram fiscais · 28/12/2026
 

@@ -9,7 +9,7 @@ import type { Conteudo } from '../motor/conteudo.ts';
 import type { DefCargo, DefCarreira } from '../motor/esquema.ts';
 import { moraFora } from '../motor/fora.ts';
 import { candidatosDe, ondeAbreMais, vagasDe } from '../motor/vagas.ts';
-import { cargoDe, chanceDeEleicao, ondeDoCargo, proximaEleicao } from '../motor/poder.ts';
+import { anosNoPoder, cargoDe, chanceDeEleicao, desgasteDoPoder, ondeDoCargo, proximaEleicao } from '../motor/poder.ts';
 import { FORMAS_DA_COROA, type FormaDaCoroa } from '../motor/constantes.ts';
 import { dotacaoDe, formaDaCoroa, nomeDaForma, paisDaCoroa } from '../motor/coroa.ts';
 import { ehDoPoder, jogadasDe } from '../motor/fortuna.ts';
@@ -182,6 +182,7 @@ function Poder({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   const eu = vida.entidades['eu']!;
   const g = eu.genero;
   const cargo = cargoDe(vida, conteudo);
+  const desgaste = desgasteDoPoder(vida, conteudo);
   const [escolhido, setEscolhido] = useState<string | null>(null);
   const [verTodos, setVerTodos] = useState(false);
   const cargos = conteudo.mundo.cargos
@@ -224,7 +225,7 @@ function Poder({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
               {noGenero(cargo.nome, g)} {ondeDoCargo(vida, cargo)}
             </dd>
             <dt>Aprovação</dt>
-            <dd class={(eu.n['popularidade'] ?? 50) < POPULARIDADE_CRITICA + 5 ? 'ruim' : ''}>{Math.round(eu.n['popularidade'] ?? 50)}%</dd>
+            <dd class={(eu.n['popularidade'] ?? 50) < POPULARIDADE_CRITICA + 5 ? 'ruim' : ''}>{Math.round(eu.n['popularidade'] ?? 50)}%{desgaste >= 1 && <small> · {anosNoPoder(vida)} anos de poder já custam {Math.round(desgaste)} pontos</small>}</dd>
             {cargo.esfera !== 'vitalicio' && (
               <>
                 <dt>Mandato</dt>

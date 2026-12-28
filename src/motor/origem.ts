@@ -60,6 +60,9 @@ const NIVEIS: Record<Talento, readonly [number, number, number]> = {
   aparencia: [36, 50, 66],
 };
 
+/** Quatro sortes que somam zero têm menos dispersão (√(3/4)): isto devolve a de antes. */
+const LARGURA_DA_SORTE = Math.sqrt(4 / 3);
+
 /** Talentos válidos (cada um de 0 a 2, a soma dentro dos pontos) ou nada: aí o atributo é sorteado. */
 export function talentosValidos(t: Talentos | undefined): Talentos | undefined {
   if (!t) return undefined;
@@ -269,9 +272,14 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   eu.n['riqueza_origem'] = riqueza;
   // Talento escolhido: o nível dá a média, e sobra um pouco de sorte; sem escolha, o atributo é sorteado como sempre.
   const talentos = talentosValidos(op.talentos);
+  // Láquesis (I-294): a sorte dos quatro talentos soma zero. Quem nasce com muito de um nasce com menos de outro.
+  const sorte: Record<Talento, number> = { saude: normal(rng, 0, 1), felicidade: normal(rng, 0, 1), inteligencia: normal(rng, 0, 1), aparencia: normal(rng, 0, 1) };
+  const sobra = (sorte.saude + sorte.felicidade + sorte.inteligencia + sorte.aparencia) / 4;
   const base = (t: Talento, media: number, desvio: number): number => {
     const nivel = talentos?.[t];
-    return nivel !== undefined ? normal(rng, NIVEIS[t][nivel]!, desvio / 3) : normal(rng, media, desvio);
+    // Tirar a média aperta a dispersão para √(3/4) da de antes; a conta devolve a largura.
+    const z = (sorte[t] - sobra) * LARGURA_DA_SORTE;
+    return nivel !== undefined ? NIVEIS[t][nivel]! + (z * desvio) / 3 : media + z * desvio;
   };
   eu.n['saude'] = Math.round(limitar(base('saude', 80, 7) + classe.saude + traco.saude, 40, 99));
   eu.n['felicidade'] = Math.round(limitar(base('felicidade', 65, 8) + traco.felicidade, 25, 97));

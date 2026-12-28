@@ -19,7 +19,7 @@ import { liquidoDe, tirarDeQuemJoga } from './empresa.ts';
 import type { DefCargo } from './esquema.ts';
 import type { Momento } from './pais.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, somar } from './livro.ts';
-import { influenciaDoPatrimonio, POPULARIDADE_CRITICA, RITMO_INFLUENCIA, RITMO_POPULARIDADE, SUBSIDIARIAS_DO_CONGLOMERADO } from './regras.ts';
+import { influenciaDoPatrimonio, KRATOS, POPULARIDADE_CRITICA, RITMO_INFLUENCIA, RITMO_POPULARIDADE, SUBSIDIARIAS_DO_CONGLOMERADO } from './regras.ts';
 import { custoDaCoroa } from './coroa.ts';
 import { aleatorio, normal } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
@@ -179,6 +179,28 @@ export function influenciaAlvo(e: EstadoVida, c: Conteudo): number {
 
 const BONUS_DA_FASE: Record<string, number> = { normal: 0, expansao: 10, recessao: -10, crise: -20 };
 
+/** Há quantos anos quem joga está no poder, sem intervalo: trocar de cargo não zera, sair zera. */
+export function anosNoPoder(e: EstadoVida): number {
+  if (!e.entidades['eu']?.t['cargo']) return 0;
+  let desde = e.ano;
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    const m = h.mudancas?.findLast((x) => x.c === 'eu.cargo' && x.t !== undefined);
+    if (!m) continue;
+    // O fim de um mandato e a posse no mesmo ano são o mesmo tempo de poder.
+    if (m.t === '') return h.ano < desde ? e.ano - desde : e.ano - h.ano;
+    desde = h.ano;
+  }
+  return e.ano - desde;
+}
+
+/** Kratos (I-294): o poder se gasta. Depois dos anos de graça, cada ano a mais puxa a popularidade para mais baixo. */
+export function desgasteDoPoder(e: EstadoVida, c: Conteudo): number {
+  const def = cargoDe(e, c);
+  if (!def) return 0;
+  return Math.min(KRATOS.teto, Math.max(0, anosNoPoder(e) - KRATOS.graca) * KRATOS.porAno) * (def.esfera === 'vitalicio' ? KRATOS.vitalicio : 1);
+}
+
 /** O ano do poder: influência e popularidade andam, o mandato corre. */
 export function regraDoPoder(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[]): void {
   const eu = e.entidades['eu']!;
@@ -192,7 +214,7 @@ export function regraDoPoder(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mud
   // Quem governa o país tem a aprovação do governo como popularidade (pais.ts); os outros cargos sentem a fase.
   const pop = eu.n['popularidade'] ?? 50;
   // A coroa da ilha cobra do povo de lá: a parte dos impostos e a taxa puxam a popularidade de quem é soberano (coroa.ts).
-  if (!def.governa) somar(e, reg, 'eu', 'popularidade', (50 + (BONUS_DA_FASE[fase.id] ?? 0) - custoDaCoroa(e, 'ilha') - pop) * RITMO_POPULARIDADE + normal(e.rng, 0, 3), 'poder');
+  if (!def.governa) somar(e, reg, 'eu', 'popularidade', (50 + (BONUS_DA_FASE[fase.id] ?? 0) - custoDaCoroa(e, 'ilha') - desgasteDoPoder(e, c) - pop) * RITMO_POPULARIDADE + normal(e.rng, 0, 3), 'poder');
   // Abaixo do ponto crítico, o cargo balança: na ilha, a greve geral; nos outros, a queda do cargo.
   const queda = def.id === 'soberano' ? 'greve_na_ilha' : 'queda_do_cargo';
   if ((eu.n['popularidade'] ?? 50) < POPULARIDADE_CRITICA && c.porId.has(queda) && !e.agenda.some((a) => a.evento === queda)) {
