@@ -56,6 +56,7 @@ export const jaExiste = (e: EstadoVida, peca: object): boolean => e.ano >= HOJE 
  */
 export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unknown; id?: unknown }, c: Conteudo): number {
   if (op.tipo === 'horizonte') return 2022;
+  if (op.tipo === 'comprarTitulo') return 1964;
   if (op.tipo === 'frente') {
     if (op.acao === 'espaco' || op.acao === 'marte' || op.acao === 'feito') return 1970;
     if (op.acao === 'ciencia') return 1950;

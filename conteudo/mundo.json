@@ -3421,6 +3421,8 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1956, "de": "um grupo de supermercados", "por": "uma cadeia de armazéns" },
+    { "ate": 1978, "de": "uma rede de academias", "por": "uma rede de farmácias" },
     { "ate": 1980, "de": "editar vídeo", "por": "montar filme" },
     { "ate": 1980, "de": "fins de semana de vídeo", "por": "fins de semana de apostila" },
     { "ate": 1980, "de": "mandou um vídeo", "por": "mandou uma fotografia" },
