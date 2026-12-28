@@ -730,7 +730,8 @@ async function jogarNaPagina({ semente, eventos: maxEventos, passos }) {
       await new Promise((r) => setTimeout(r, 0));
       window.__telasAdiantado += 1000;
       const el = alvo();
-      if (!el) return false;
+      // O botão que sumiu entre uma tentativa e outra é o toque anterior respondendo tarde (máquina cheia), não uma tela travada.
+      if (!el) return tentativa > 0 && assinatura() !== antes;
       el.click();
       if (await mudou(antes, 1500 * (tentativa + 1))) return true;
     }

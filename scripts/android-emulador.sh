@@ -109,14 +109,17 @@ centro() {
   ' "$1"
 }
 
-# O começo da tela da vida, do jeito que a árvore diz: o nome, os botões, o dinheiro e a linha do tempo.
+# A vida que está na tela, do jeito que a árvore diz: o nome, a idade e a cidade.
 cabecalho() {
   node -e '
     const xml = require("node:fs").readFileSync("tela.xml", "utf8");
     const textos = [...xml.matchAll(/<node [^>]*>/g)]
       .map((m) => (/ text="([^"]*)"/.exec(m[0])?.[1] || / content-desc="([^"]*)"/.exec(m[0])?.[1] || "").trim())
       .filter(Boolean);
-    console.log(textos.slice(0, 14).join(" | "));
+    // Quem é, a idade e a cidade: o resto da árvore depende de onde a rolagem parou.
+    const nome = textos[textos.indexOf("Trajetória") + 1] ?? "";
+    const quando = textos.find((t) => /^[0-9]+ anos? · /.test(t)) ?? "";
+    console.log(nome && quando ? `${nome} | ${quando}` : "");
   '
 }
 
