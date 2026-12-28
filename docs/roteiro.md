@@ -26,8 +26,9 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] A causa certa em cada decisão (28/12, I-285)
 - [x] Antes das outras frentes: a escolha que se sente (28/12, I-286)
 - [x] Morar em outro país (28/12, I-23): a segunda das cinco frentes
-- [ ] As outras três, uma por vez, cada uma publicada antes da seguinte: carreira e profissões (I-250), faculdade completa, velhice com mais escolhas (I-91)
-- [ ] Depois delas: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241); depois, uma cena por profissão (I-250)
+- [x] Carreira e profissões (28/12, I-250): a terceira das cinco frentes
+- [ ] As outras duas, uma por vez, cada uma publicada antes da seguinte: faculdade completa, velhice com mais escolhas (I-91)
+- [ ] Depois delas: quem paga as ações (I-273) e o conselho que presta contas (I-275); histórias próprias dentro dos 194 países (I-248), robôs que param (I-247), a encomenda como contrato no simulador (I-241)
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

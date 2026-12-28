@@ -4,6 +4,16 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Um ofício de verdade · 28/12/2026
+
+- **O emprego da história é profissão (I-250):** o efeito novo `emprego` põe quem joga numa das 49 carreiras, com cargo, promoção e fim. Antes, a cena só dava o salário, e 37% dos anos de trabalho não tinham profissão. São 41 desfechos corrigidos, do primeiro emprego à residência médica.
+- **O nome no ofício (`eu.nome_no_oficio`, 0 a 100, começa em 50):** pesa na promoção, na demissão e na próxima vaga da mesma área; volta devagar para o meio; quem muda de área leva só 30%.
+- **Todo diploma tem curso:** 31% dos formados ficavam sem curso (a cena da escolha perdia a vez) e não podiam exercer nada. A formatura agora espera a escolha, e quem herda já formado tem o curso de quem o criou, ou negócios.
+- **Médico exige medicina:** bastava qualquer curso de saúde.
+- **Conteúdo (`75-oficios.json`):** 49 dilemas, seis cenas de diploma, cinco do nome e do aprendiz, a ação "caprichar no que faz" e um epitáfio.
+- **Os robôs têm vocação:** cada vida do teste gosta mais de umas profissões que de outras, para o túnel passar por todas.
+- **Medida (400 vidas):** anos de trabalho com profissão de 62,9% para 94,8%; promoções por vida de 1,8 para 2,9. Testes em `test/oficios.test.ts`.
+
 ## Morar em outro país · 28/12/2026
 
 - **O país é mais um destino da mesma mudança (I-23, `mudanca.ts` e `fora.ts`):** cada um dos 194 ganhou a cidade em que se mora (`docs/paises.md`). O custo de vida, o salário e o desemprego de lá saem da renda real por pessoa.

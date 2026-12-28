@@ -1,11 +1,12 @@
 [
   {
     "id": "curso_nota_alta",
-    "idade": [17, 24],
+    "idade": [17, 68],
+    "peso": 90,
     "marco": true,
     "condicoes": {
       "marcas": ["cursando"],
-      "marcaHa": [{ "marca": "cursando", "max": 1 }],
+      "marcaHa": [{ "marca": "cursando", "max": 12 }],
       "curso": "",
       "inteligencia": { "min": 75 }
     },
@@ -53,11 +54,12 @@
   },
   {
     "id": "curso_nota_media",
-    "idade": [17, 24],
+    "idade": [17, 68],
+    "peso": 90,
     "marco": true,
     "condicoes": {
       "marcas": ["cursando"],
-      "marcaHa": [{ "marca": "cursando", "max": 1 }],
+      "marcaHa": [{ "marca": "cursando", "max": 12 }],
       "curso": "",
       "inteligencia": { "min": 55, "max": 75 }
     },
@@ -100,11 +102,12 @@
   },
   {
     "id": "curso_nota_baixa",
-    "idade": [17, 24],
+    "idade": [17, 68],
+    "peso": 90,
     "marco": true,
     "condicoes": {
       "marcas": ["cursando"],
-      "marcaHa": [{ "marca": "cursando", "max": 1 }],
+      "marcaHa": [{ "marca": "cursando", "max": 12 }],
       "curso": "",
       "inteligencia": { "max": 55 }
     },
@@ -174,7 +177,7 @@
         "bloqueio": "residência é para quem fez medicina",
         "resultado": {
           "texto": "Sessenta horas por semana, um salário de residente e a certeza de que a vida vai melhorar em três anos.",
-          "efeitos": {
+          "efeitos": {"emprego": "medico",
             "renda": { "definir": 140000 },
             "saude": -3,
             "felicidade": -1,
@@ -187,7 +190,7 @@
         "resumo": "foi trabalhar num hospital público",
         "resultado": {
           "texto": "Plantão de doze horas, corredor cheio e uma equipe que vira família. O salário chega; o cansaço também.",
-          "efeitos": {
+          "efeitos": {"emprego": ["medico", "enfermeiro"],
             "renda": { "definir": 52000 },
             "felicidade": -1,
             "marcas": ["clt"],
@@ -202,7 +205,7 @@
         "sucesso": {
           "texto": "Aprovad{o|a}. Estabilidade, posto de saúde perto de casa e uma pasta de prontuários do tamanho de um armário.",
           "resumo": "passou num concurso da saúde",
-          "efeitos": {
+          "efeitos": {"emprego": ["medico", "enfermeiro"],
             "renda": { "definir": 60000 },
             "felicidade": 3,
             "marcas": ["servidor"],
@@ -211,7 +214,7 @@
         },
         "fracasso": {
           "texto": "Ficou no cadastro reserva. Enquanto isso, uma clínica popular te contratou para ontem.",
-          "efeitos": { "renda": { "definir": 34000 }, "felicidade": -2, "eu.setor": { "definir": "saude" } }
+          "efeitos": { "emprego": ["medico", "enfermeiro"], "renda": { "definir": 34000 }, "felicidade": -2, "eu.setor": { "definir": "saude" } }
         }
       },
       {
@@ -219,7 +222,7 @@
         "resumo": "foi trabalhar num posto de saúde no interior",
         "resultado": {
           "texto": "Você virou a pessoa mais importante da cidadezinha, convidad{o|a} para todo batizado. A família reclama da distância.",
-          "efeitos": {
+          "efeitos": {"emprego": ["medico", "enfermeiro"],
             "renda": { "definir": 75000 },
             "felicidade": 2,
             "mae.vinculo": -3,
@@ -258,7 +261,7 @@
         "sucesso": {
           "texto": "A startup foi comprada por um gigante. Suas ações viraram um apartamento à vista.",
           "resumo": "ficou ric{o|a} com as ações de uma startup",
-          "efeitos": {
+          "efeitos": {"emprego": "programador",
             "dinheiro": 400000,
             "renda": { "definir": 80000 },
             "felicidade": 8,
@@ -268,7 +271,7 @@
         "fracasso": {
           "texto": "A startup quebrou no segundo ano. Você ficou com a experiência, um moletom e muitas ações de nada.",
           "resumo": "viu a startup em que trabalhava quebrar",
-          "efeitos": { "renda": { "definir": 30000 }, "felicidade": -3, "eu.setor": { "definir": "tecnologia" } }
+          "efeitos": { "emprego": "programador", "renda": { "definir": 30000 }, "felicidade": -3, "eu.setor": { "definir": "tecnologia" } }
         }
       },
       {
@@ -276,7 +279,7 @@
         "resumo": "foi trabalhar num banco digital",
         "resultado": {
           "texto": "Crachá, mesa de pingue-pongue e reunião de alinhamento todo dia às nove. Paga bem e em dia.",
-          "efeitos": { "renda": { "definir": 72000 }, "marcas": ["clt"], "eu.setor": { "definir": "financas" } }
+          "efeitos": { "emprego": "programador", "renda": { "definir": 72000 }, "marcas": ["clt"], "eu.setor": { "definir": "financas" } }
         }
       },
       {
@@ -286,7 +289,7 @@
         "bloqueio": "a entrevista é toda em inglês",
         "resultado": {
           "texto": "Salário em moeda forte, reunião às onze da noite e um vizinho que acha que você não trabalha.",
-          "efeitos": { "renda": { "definir": 130000 }, "felicidade": 2, "eu.setor": { "definir": "tecnologia" } }
+          "efeitos": { "emprego": "programador", "renda": { "definir": 130000 }, "felicidade": 2, "eu.setor": { "definir": "tecnologia" } }
         }
       },
       {
@@ -294,7 +297,7 @@
         "resumo": "virou programador{|a} autônom{o|a}",
         "resultado": {
           "texto": "Cliente bom, cliente que some e cliente que quer \"um aplicativo igual aquele, só que mais barato\". Dá para viver.",
-          "efeitos": {
+          "efeitos": {"emprego": "programador",
             "renda": { "definir": 45000 },
             "felicidade": 2,
             "marcas": ["empreendedor"],
@@ -331,7 +334,7 @@
         "resumo": "foi dar aula numa escola estadual",
         "resultado": {
           "texto": "Quarenta alunos por turma, giz que acaba e um aluno do fundão que te surpreende todo mês.",
-          "efeitos": {
+          "efeitos": {"emprego": "professor",
             "renda": { "definir": 36000 },
             "felicidade": 1,
             "marcas": ["clt"],
@@ -346,7 +349,7 @@
         "sucesso": {
           "texto": "Aprovad{o|a}. Agora você tem estabilidade, plano de carreira e uma pilha de provas para corrigir no domingo.",
           "resumo": "passou no concurso para professor",
-          "efeitos": {
+          "efeitos": {"emprego": "professor",
             "renda": { "definir": 52000 },
             "felicidade": 3,
             "marcas": ["servidor"],
@@ -355,7 +358,7 @@
         },
         "fracasso": {
           "texto": "Faltou meio ponto. Você foi dar aula com contrato temporário e voltou a estudar para o próximo.",
-          "efeitos": { "renda": { "definir": 30000 }, "felicidade": -2, "eu.setor": { "definir": "educacao" } }
+          "efeitos": { "emprego": "professor", "renda": { "definir": 30000 }, "felicidade": -2, "eu.setor": { "definir": "educacao" } }
         }
       },
       {
@@ -363,7 +366,7 @@
         "resumo": "foi dar aula num cursinho",
         "resultado": {
           "texto": "Aula show, microfone de lapela e piada pronta sobre a crase. Os alunos te seguem nas redes.",
-          "efeitos": {
+          "efeitos": {"emprego": "professor",
             "renda": { "definir": 48000 },
             "saude": -1,
             "felicidade": -1,
@@ -413,7 +416,7 @@
         "resumo": "entrou como trainee num banco",
         "resultado": {
           "texto": "Terno, metas e um gerente que fala \"vamos performar\". O salário convence; o resto, nem tanto.",
-          "efeitos": {
+          "efeitos": {"emprego": "bancario",
             "renda": { "definir": 66000 },
             "saude": -2,
             "felicidade": -1,
@@ -427,7 +430,7 @@
         "resumo": "foi trabalhar num escritório grande",
         "resultado": {
           "texto": "Sala com vista, café bom e prazo para ontem. Você aprendeu o caminho de casa no escuro.",
-          "efeitos": {
+          "efeitos": {"emprego": "advogado",
             "renda": { "definir": 58000 },
             "saude": -1,
             "marcas": ["clt"],
@@ -442,7 +445,7 @@
         "bloqueio": "a vaga exige inglês fluente",
         "resultado": {
           "texto": "Reunião com três fusos horários e um sotaque que você fingia entender. Valeu o salário.",
-          "efeitos": {
+          "efeitos": {"emprego": "analista_investimentos",
             "renda": { "definir": 110000 },
             "felicidade": 3,
             "marcas": ["clt"],
@@ -492,7 +495,7 @@
         "resumo": "entrou como trainee numa multinacional",
         "resultado": {
           "texto": "Capacete branco, planilha colorida e um programa de trainee com mais siglas que funcionários.",
-          "efeitos": {
+          "efeitos": {"emprego": "engenheiro",
             "renda": { "definir": 64000 },
             "saude": -2,
             "felicidade": -1,
@@ -506,7 +509,7 @@
         "resumo": "foi trabalhar numa construtora",
         "resultado": {
           "texto": "Canteiro de obra às sete da manhã, chefe de obra que sabe mais que você e um prédio que, um dia, vai ter o seu nome na placa.",
-          "efeitos": { "renda": { "definir": 58000 }, "marcas": ["clt"], "eu.setor": { "definir": "construcao" } }
+          "efeitos": { "emprego": "engenheiro", "renda": { "definir": 58000 }, "marcas": ["clt"], "eu.setor": { "definir": "construcao" } }
         }
       },
       {
@@ -514,7 +517,7 @@
         "resumo": "foi trabalhar numa mineradora no interior",
         "resultado": {
           "texto": "Salário alto, alojamento, poeira vermelha em tudo e quinze dias de folga para matar a saudade.",
-          "efeitos": {
+          "efeitos": {"emprego": "engenheiro",
             "renda": { "definir": 95000 },
             "felicidade": -2,
             "mae.vinculo": -4,
@@ -532,7 +535,7 @@
         "sucesso": {
           "texto": "Passou no concurso para professor universitário. Laboratório, alunos e artigos para revisar à meia-noite.",
           "resumo": "virou pesquisador{|a} numa universidade pública",
-          "efeitos": {
+          "efeitos": {"emprego": "professor_universitario",
             "renda": { "definir": 90000 },
             "inteligencia": 5,
             "felicidade": 4,
@@ -542,7 +545,7 @@
         },
         "fracasso": {
           "texto": "A bolsa acabou antes do concurso. Você foi para a indústria e leva saudade do laboratório.",
-          "efeitos": {
+          "efeitos": {"emprego": "engenheiro",
             "renda": { "definir": 56000 },
             "inteligencia": 3,
             "marcas": ["clt"],
@@ -579,7 +582,7 @@
         "resumo": "foi trabalhar numa agência de publicidade",
         "resultado": {
           "texto": "Pufe colorido, cliente que muda tudo na sexta às seis e uma campanha sua passando no intervalo da novela.",
-          "efeitos": {
+          "efeitos": {"emprego": "publicitario",
             "renda": { "definir": 42000 },
             "saude": -1,
             "marcas": ["clt"],
@@ -592,7 +595,7 @@
         "resumo": "foi criar conteúdo por conta própria",
         "resultado": {
           "texto": "Ring light, roteiro no bloco de notas e um algoritmo de humor instável. Os primeiros mil seguidores vieram da família.",
-          "efeitos": {
+          "efeitos": {"emprego": "influenciador",
             "renda": { "definir": 15000 },
             "felicidade": 3,
             "marcas": ["criador_conteudo"],
@@ -607,11 +610,11 @@
         "sucesso": {
           "texto": "Você virou a pessoa que escreve os discursos do prefeito e apaga os comentários de madrugada.",
           "resumo": "foi trabalhar na comunicação de uma prefeitura",
-          "efeitos": { "renda": { "definir": 45000 }, "marcas": ["servidor"], "eu.setor": { "definir": "publico" } }
+          "efeitos": { "emprego": "jornalista", "renda": { "definir": 45000 }, "marcas": ["servidor"], "eu.setor": { "definir": "publico" } }
         },
         "fracasso": {
           "texto": "Ficou em segundo lugar. A vencedora era sobrinha de alguém. Você foi fazer frila.",
-          "efeitos": { "renda": { "definir": 24000 }, "felicidade": -2, "eu.setor": { "definir": "cultura" } }
+          "efeitos": { "emprego": "jornalista", "renda": { "definir": 24000 }, "felicidade": -2, "eu.setor": { "definir": "cultura" } }
         }
       },
       {
@@ -991,7 +994,7 @@
         "resumo": "foi rodar de aplicativo na crise",
         "resultado": {
           "texto": "Você alugou um carro, baixou o aplicativo e aprendeu o trânsito da cidade inteira em um mês.",
-          "efeitos": { "renda": { "definir": 20000 }, "saude": -1, "eu.setor": { "definir": "transporte" } }
+          "efeitos": { "emprego": "motorista_app", "renda": { "definir": 20000 }, "saude": -1, "eu.setor": { "definir": "transporte" } }
         }
       },
       {

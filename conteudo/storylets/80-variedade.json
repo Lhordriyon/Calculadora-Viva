@@ -92,7 +92,7 @@
         "resumo": "entrou numa fábrica da Zona Franca",
         "resultado": {
           "texto": "Linha de montagem, turno das seis e o barulho das parafusadeiras no ouvido até no sonho. No fim do mês, o salário caiu certinho.",
-          "efeitos": {
+          "efeitos": {"emprego": "operario",
             "renda": { "definir": 32000 },
             "marcas": ["clt"],
             "saude": -1,
@@ -153,7 +153,7 @@
         "resumo": "foi trabalhar numa fazenda de soja",
         "resultado": {
           "texto": "Você aprendeu a dirigir uma máquina do tamanho de uma casa e a dormir às nove. Na safra, o dinheiro sobra; na entressafra, o silêncio.",
-          "efeitos": {
+          "efeitos": {"emprego": "rural",
             "renda": { "definir": 52000 },
             "saude": -1,
             "felicidade": -0.5,

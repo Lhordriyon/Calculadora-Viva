@@ -1,0 +1,4161 @@
+[
+  {
+    "id": "o_quarto_andar_sem_elevador",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "entregador"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Chove, o prédio não tem elevador e o pedido é do quarto andar. No interfone, uma voz de senhora avisa: \"pode deixar aí embaixo, filh{o|a}, eu desço\". Você ouve a bengala.",
+    "resumo": "recebeu um pedido no quarto andar sem elevador",
+    "escolhas": [
+      {
+        "texto": "Subir",
+        "resumo": "subiu quatro andares com o pedido de uma senhora",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Ela abriu a porta com o dinheiro contado e um copo d'água. Avaliou com cinco estrelas e escreveu um parágrafo. O aplicativo cortou na segunda linha.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 3,
+            "saude": -0.5,
+            "dinheiro": -20
+          }
+        }
+      },
+      {
+        "texto": "Deixar na portaria",
+        "resumo": "deixou na portaria o pedido de uma senhora de bengala",
+        "resultado": {
+          "texto": "Você ganhou sete minutos e duas entregas. À noite, ouviu a bengala.",
+          "efeitos": {
+            "dinheiro": 400,
+            "felicidade": -2,
+            "eu.nome_no_oficio": -3
+          }
+        }
+      },
+      {
+        "texto": "Subir e pedir para ela reclamar do prédio",
+        "resumo": "fez uma moradora cobrar a rampa do prédio",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ela reclamou por escrito, com cópia para o jornal do bairro. Em abril puseram um corrimão, e o síndico ainda não sabe quem foi.",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "eu.popularidade": 4,
+            "felicidade": 1.5,
+            "dinheiro": -60
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_corrida_para_a_maternidade",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "motorista_app"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O homem no banco de trás diz \"maternidade\" e, dois quarteirões depois, \"mais rápido\". A mulher ao lado dele não diz nada. O sinal está vermelho.",
+    "resumo": "levou um casal às pressas para a maternidade",
+    "escolhas": [
+      {
+        "texto": "Furar o sinal com cuidado",
+        "resumo": "furou um sinal vermelho a caminho da maternidade",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Chegaram com quatro minutos de folga. A multa veio em trinta dias; a foto do bebê, em três. Ele tem o seu nome do meio.",
+          "efeitos": {
+            "dinheiro": -300,
+            "felicidade": 5,
+            "eu.nome_no_oficio": 7
+          }
+        }
+      },
+      {
+        "texto": "Seguir a lei e falar com calma",
+        "resumo": "dirigiu com calma até a maternidade",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Você contou os quarteirões em voz alta, e ela respirou junto. Chegaram. Ela disse que a sua voz valeu mais que o sinal.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Cobrar a limpeza do banco",
+        "resumo": "cobrou a limpeza do carro depois da maternidade",
+        "resultado": {
+          "texto": "O aplicativo aprovou em seis minutos. O pai pagou sem reclamar e deu quatro estrelas.",
+          "efeitos": {
+            "dinheiro": 350,
+            "felicidade": -1.5,
+            "eu.nome_no_oficio": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sapato_que_apertava",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "vendedor"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O sapato aperta. O cliente anda até o espelho, volta, pergunta: \"cede com o uso, né?\" Não cede. Faltam dois pares para a sua meta.",
+    "resumo": "atendeu um cliente com um sapato que apertava",
+    "escolhas": [
+      {
+        "texto": "Dizer que não cede",
+        "resumo": "perdeu uma venda por dizer que o sapato não cedia",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele foi embora sem nada. Em dezembro voltou com a mulher, os três filhos e a frase: \"é com aquel{e|a} ali\".",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "dinheiro": -250,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "\"Cede, sim\"",
+        "resumo": "vendeu um sapato que apertava",
+        "resultado": {
+          "texto": "A meta bateu às sete e dez. O sapato voltou na terça, com o cliente dentro dele, mancando.",
+          "efeitos": {
+            "dinheiro": 900,
+            "eu.nome_no_oficio": -8,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Achar outro número no estoque",
+        "resumo": "revirou o estoque atrás do número certo",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Estava na caixa errada, embaixo de sandálias de 2009. O gerente viu você sair de lá coberto de pó e, pela primeira vez, soube o seu nome.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "saude": -0.5,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mesa_nove",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "garcom"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Na mesa nove, um pedido de casamento. Na mesa oito, um casal se separando em voz baixa. As duas pediram a sobremesa ao mesmo tempo, e só há uma vela.",
+    "resumo": "serviu um noivado e uma separação na mesma noite",
+    "escolhas": [
+      {
+        "texto": "Levar a vela à mesa nove",
+        "resumo": "levou a vela para o pedido de casamento",
+        "resultado": {
+          "texto": "Ela disse sim, o salão aplaudiu, e a mesa oito aplaudiu também, com os olhos no prato. A gorjeta veio das duas.",
+          "efeitos": {
+            "dinheiro": 350,
+            "felicidade": 1.5,
+            "eu.nome_no_oficio": 4
+          }
+        }
+      },
+      {
+        "texto": "Trocar a mesa oito de lugar antes",
+        "resumo": "mudou de mesa um casal que se separava",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Aqui está batendo vento.\" Não estava. O homem da mesa oito entendeu e apertou a sua mão na saída. O dono viu tudo do caixa.",
+          "efeitos": {
+            "eu.nome_no_oficio": 11,
+            "felicidade": 2,
+            "dinheiro": -30
+          }
+        }
+      },
+      {
+        "texto": "Atrasar as duas sobremesas",
+        "resumo": "segurou a sobremesa de duas mesas",
+        "resultado": {
+          "texto": "Deu tempo de uma terminar de chorar e da outra terminar de sorrir. A cozinha é que não entendeu.",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "felicidade": 1,
+            "saude": -0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_parede_que_ninguem_vai_ver",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "pedreiro"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Atrás do armário planejado vai ficar uma parede torta. Um dedo, no máximo. O dono não vai ver nunca, e o seu ajudante já está guardando a colher.",
+    "resumo": "achou uma parede torta que ninguém ia ver",
+    "escolhas": [
+      {
+        "texto": "Derrubar e refazer",
+        "resumo": "refez uma parede que ninguém ia ver",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Perdeu o sábado e ganhou um silêncio bom. O ajudante contou a história em três obras diferentes, sem você pedir.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "dinheiro": -600,
+            "saude": -1,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Deixar o armário tapar",
+        "resumo": "escondeu uma parede torta atrás do armário",
+        "resultado": {
+          "texto": "Ninguém viu. O marceneiro viu, e é ele quem indica pedreiro no bairro.",
+          "efeitos": {
+            "eu.nome_no_oficio": -9,
+            "dinheiro": 500,
+            "felicidade": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Mostrar ao dono e dar o desconto",
+        "resumo": "mostrou ao dono a parede torta",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele olhou, passou a mão, disse que torto também era ele. Pagou o preço cheio e deu o seu telefone ao cunhado.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "felicidade": 1.5,
+            "dinheiro": -150
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sal_do_patrao",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "cozinheiro"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O patrão provou o molho e mandou pôr mais sal. Já está no ponto, e você sabe. O salão está cheio, e a cozinha inteira parou de picar para ouvir a resposta.",
+    "resumo": "discordou do patrão por causa do sal",
+    "escolhas": [
+      {
+        "texto": "Defender o molho",
+        "resumo": "defendeu o molho diante da cozinha inteira",
+        "costume": "firme",
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "Ele provou outra vez, devagar. \"Está bom\", admitiu, para o fogão. A cozinha voltou a picar mais alto.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "felicidade": 3
+          },
+          "resumo": "ganhou do patrão a discussão do sal"
+        },
+        "fracasso": {
+          "texto": "Ele pôs o sal com a própria mão. Voltaram onze pratos. Ninguém disse nada, e todos olharam para você.",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "felicidade": -2
+          },
+          "resumo": "perdeu a discussão do sal e tinha razão"
+        }
+      },
+      {
+        "texto": "Pôr o sal",
+        "resumo": "salgou o molho porque o patrão mandou",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Voltaram onze pratos. O patrão procurou o culpado, e o culpado era o seu avental.",
+          "efeitos": {
+            "eu.nome_no_oficio": -7,
+            "felicidade": -2,
+            "dinheiro": 300
+          }
+        }
+      },
+      {
+        "texto": "Fingir que pôs",
+        "resumo": "fingiu que pôs sal no molho",
+        "resultado": {
+          "texto": "Você mexeu a panela vazia de sal, com muita convicção. \"Agora sim\", disse ele. A cozinha chorou de rir na câmara fria.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": 4,
+            "eu.popularidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ligacao_de_quarenta_minutos",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "telemarketing"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Era para cancelar uma linha. A senhora do outro lado contou que a linha era do marido e que ela ligava só para ouvir a voz dele na caixa postal. Seu tempo máximo é de seis minutos. Já são doze.",
+    "resumo": "atendeu uma viúva que queria cancelar a linha do marido",
+    "escolhas": [
+      {
+        "texto": "Ficar até o fim",
+        "resumo": "ficou quarenta minutos na linha com uma viúva",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Quarenta minutos. Você achou um jeito de salvar a gravação antes de cancelar. O supervisor advertiu por escrito e guardou o áudio para os treinamentos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "dinheiro": -200,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Cancelar no tempo",
+        "resumo": "cancelou a linha em seis minutos",
+        "resultado": {
+          "texto": "\"Mais alguma coisa em que eu possa ajudar?\" Ela disse que não. Você ouviu o clique mais demorado da semana.",
+          "efeitos": {
+            "dinheiro": 300,
+            "felicidade": -3.5,
+            "eu.nome_no_oficio": 1
+          }
+        }
+      },
+      {
+        "texto": "Transferir para outro setor",
+        "resumo": "transferiu a viúva para outro setor",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Musiquinha. Você imaginou a musiquinha a tarde inteira.",
+          "efeitos": {
+            "felicidade": -2,
+            "eu.nome_no_oficio": -6,
+            "dinheiro": 150
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ultima_chuva",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "rural"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O céu fechou às quatro. Se colher já, vai metade verde. Se esperar, pode ir tudo na água. O dono da terra está na cidade e o telefone não pega.",
+    "resumo": "teve de decidir a colheita sob ameaça de chuva",
+    "escolhas": [
+      {
+        "texto": "Colher agora",
+        "resumo": "colheu antes da chuva",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Trabalharam com farol de trator até as duas. Choveu às três. O verde amadureceu no galpão, e o dono contou na feira que a ideia tinha sido dele.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "saude": -2,
+            "dinheiro": 1200
+          }
+        }
+      },
+      {
+        "texto": "Esperar",
+        "resumo": "esperou a chuva passar para colher",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "O vento virou. A chuva caiu no vizinho, que tem seguro e mau humor.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "dinheiro": 3000,
+            "felicidade": 3
+          },
+          "resumo": "apostou no vento e salvou a colheita"
+        },
+        "fracasso": {
+          "texto": "Choveu por quatro dias. Você ficou na varanda, vendo o dinheiro dos outros virar lama.",
+          "efeitos": {
+            "eu.nome_no_oficio": -8,
+            "dinheiro": -1500,
+            "felicidade": -4
+          },
+          "resumo": "apostou no vento e perdeu a colheita"
+        }
+      },
+      {
+        "texto": "Perguntar ao mais velho",
+        "resumo": "perguntou ao trabalhador mais velho se ia chover",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Ele cheirou o ar, olhou as formigas e pediu café. \"Dá tempo de metade.\" Deu tempo de metade exata.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "dinheiro": 500,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_botao_de_parada",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "operario"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A máquina fez um barulho que ela não faz. O botão vermelho para a linha inteira, e cada minuto parado aparece num telão com o nome de quem apertou.",
+    "resumo": "ouviu um barulho estranho na máquina",
+    "escolhas": [
+      {
+        "texto": "Apertar o botão",
+        "resumo": "parou a linha de produção por causa de um barulho",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Era um parafuso, solto, a um palmo da mão de um colega. O telão mostrou o seu nome por dezenove minutos. Alguém tirou foto, com orgulho.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 2.5,
+            "dinheiro": -200
+          }
+        }
+      },
+      {
+        "texto": "Avisar o encarregado",
+        "resumo": "avisou o encarregado do barulho na máquina",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Ele anotou e disse \"depois do turno\". Depois do turno, a manutenção achou o parafuso e perguntou quem tinha ouvido.",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "felicidade": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Seguir trabalhando",
+        "resumo": "ignorou um barulho estranho na máquina",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você passou oito horas com um ouvido na máquina e outro na mão do colega. Não aconteceu nada. A mão, de noite, ainda tremia: a sua.",
+          "efeitos": {
+            "dinheiro": 300,
+            "felicidade": -2,
+            "eu.nome_no_oficio": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_menino_e_o_pacote_de_fralda",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "seguranca"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Pela câmera, um rapaz põe um pacote de fraldas dentro do casaco. Ele olha para os lados, mal. É tão ruim nisso que só pode ser a primeira vez.",
+    "resumo": "viu um rapaz esconder um pacote de fraldas",
+    "escolhas": [
+      {
+        "texto": "Pagar o pacote e deixar ir",
+        "resumo": "pagou as fraldas de um rapaz que ia furtar",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Você alcançou o rapaz na porta com a nota na mão: \"esqueceu isto\". Ele demorou a entender. Voltou no mês seguinte e pagou o seu café.",
+          "efeitos": {
+            "dinheiro": -90,
+            "felicidade": 5,
+            "eu.nome_no_oficio": 2
+          }
+        }
+      },
+      {
+        "texto": "Seguir o protocolo",
+        "resumo": "deteve um rapaz com um pacote de fraldas",
+        "resultado": {
+          "texto": "O gerente elogiou no rádio. O rapaz não disse nada, e o recém-nascido esperava no carrinho, do lado de fora, com a avó.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "dinheiro": 400,
+            "felicidade": -5
+          }
+        }
+      },
+      {
+        "texto": "Olhar para outra câmera",
+        "resumo": "olhou para outra câmera durante um furto",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Na outra câmera não acontecia nada. Você nunca prestou tanta atenção num corredor de sabão.",
+          "efeitos": {
+            "eu.nome_no_oficio": -4,
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_franja",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "cabeleireiro"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Ela chegou de olho inchado e pediu: \"corta tudo\". Você já viu isso. Na sexta, corta-se tudo; na segunda, chora-se por tudo.",
+    "resumo": "recebeu uma cliente que queria cortar tudo",
+    "escolhas": [
+      {
+        "texto": "Cortar só as pontas e conversar",
+        "resumo": "convenceu uma cliente a cortar só as pontas",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Uma hora e meia de conversa, dois centímetros de cabelo. Ela mandou oito amigas, todas com problemas parecidos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 11,
+            "felicidade": 2,
+            "dinheiro": -80
+          }
+        }
+      },
+      {
+        "texto": "Cortar tudo",
+        "resumo": "cortou tudo o que a cliente pediu",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Ela se olhou, passou a mão na nuca e riu pela primeira vez em um mês. Mandou uma foto para alguém e apagou o número em seguida.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "felicidade": 3,
+            "dinheiro": 250
+          },
+          "resumo": "fez o corte que mudou a semana de uma cliente"
+        },
+        "fracasso": {
+          "texto": "Ela se olhou e disse \"nossa\". Era o outro \"nossa\". Na segunda, voltou para perguntar se crescia.",
+          "efeitos": {
+            "eu.nome_no_oficio": -6,
+            "felicidade": -2,
+            "dinheiro": 250
+          },
+          "resumo": "fez um corte de que a cliente se arrependeu"
+        }
+      },
+      {
+        "texto": "Marcar para segunda",
+        "resumo": "adiou o corte de uma cliente para segunda",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Na segunda ela veio de cabelo preso e com bolo. \"Você é da polícia?\", perguntou. \"Pior\", você disse.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "dinheiro": -150,
+            "felicidade": 2.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_gambiarra_da_creche",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "eletricista"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O quadro de luz da creche tem fita isolante de três décadas. A diretora só tem dinheiro para \"dar um jeitinho\". No pátio, quarenta crianças dormem.",
+    "resumo": "achou uma gambiarra no quadro de luz de uma creche",
+    "escolhas": [
+      {
+        "texto": "Refazer tudo pelo preço do jeitinho",
+        "resumo": "refez a fiação de uma creche quase de graça",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Três sábados. As crianças fizeram um desenho seu com raios saindo das mãos. Está no seu carro, no painel, desbotando.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "dinheiro": -1800,
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Cortar a luz e dar o laudo",
+        "resumo": "desligou a luz de uma creche por segurança",
+        "costume": "firme",
+        "resultado": {
+          "texto": "A diretora chorou, as mães reclamaram, e a prefeitura apareceu em nove dias com material novo. Ninguém agradeceu. Ninguém se queimou.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "eu.popularidade": -3,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Dar o jeitinho",
+        "resumo": "fez uma gambiarra no quadro de uma creche",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Funcionou. Você passa pela rua da creche mais do que precisa e olha se há fumaça.",
+          "efeitos": {
+            "dinheiro": 500,
+            "felicidade": -4,
+            "eu.nome_no_oficio": -7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_peca_que_estava_boa",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "mecanico"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A cliente não entende de carro e disse isso alto, na frente de todo mundo. O problema é uma mangueira de quinze reais. O dono da oficina ergueu as sobrancelhas para você.",
+    "resumo": "achou um defeito de quinze reais no carro de uma cliente",
+    "escolhas": [
+      {
+        "texto": "Cobrar quinze reais",
+        "resumo": "cobrou quinze reais por um conserto de quinze reais",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O dono ficou uma semana sem falar com você. A cliente era professora de autoescola, e a fila do sábado passou a dar volta.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "dinheiro": -300,
+            "felicidade": 2.5,
+            "chefe.vinculo": -5
+          }
+        }
+      },
+      {
+        "texto": "Trocar o que não precisava",
+        "resumo": "trocou peças que estavam boas",
+        "resultado": {
+          "texto": "Mil e duzentos reais, com nota. A peça velha ficou na sua bancada, perfeita, olhando.",
+          "efeitos": {
+            "dinheiro": 1500,
+            "eu.nome_no_oficio": -6,
+            "felicidade": -2.5
+          }
+        }
+      },
+      {
+        "texto": "Cobrar justo e ensinar a olhar",
+        "resumo": "ensinou uma cliente a conferir o próprio carro",
+        "costume": "rua",
+        "resultado": {
+          "texto": "\"Isto é a mangueira. Isto é o óleo. Isto é quem está enganando a senhora.\" Ela anotou os três.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 3,
+            "dinheiro": -500
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mao_da_madrugada",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "tecnico_enfermagem"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Três da manhã, dezoito leitos, duas pessoas de plantão. O senhor do leito sete não precisa de remédio. Precisa que alguém segure a mão dele até passar o medo.",
+    "resumo": "foi chamad{o|a} de madrugada por um paciente com medo",
+    "escolhas": [
+      {
+        "texto": "Sentar e segurar",
+        "resumo": "segurou a mão de um paciente até amanhecer",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele falou de uma bicicleta de 1961. Dormiu às cinco. O resto do plantão atrasou, e a sua colega cobriu sem perguntar.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 3.5,
+            "saude": -1,
+            "colega.vinculo": 3
+          }
+        }
+      },
+      {
+        "texto": "Fazer a ronda e voltar depois",
+        "resumo": "deixou um paciente com medo para depois da ronda",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Quando você voltou, ele dormia com a mão aberta em cima do lençol, no lugar onde a sua estaria.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "felicidade": -2.5
+          }
+        }
+      },
+      {
+        "texto": "Chamar a família",
+        "resumo": "ligou de madrugada para a filha de um paciente",
+        "costume": "rua",
+        "resultado": {
+          "texto": "A filha atendeu brava e chegou em vinte minutos, de pijama. Fazia dois anos que não se viam. Ninguém brigou com você.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_no_relatorio",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "policial"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "No relatório falta uma linha. O seu parceiro bateu num rapaz já algemado, e pede com naturalidade: \"põe que ele caiu\". São doze anos de viatura juntos.",
+    "resumo": "ouviu do parceiro o pedido para mudar um relatório",
+    "escolhas": [
+      {
+        "texto": "Escrever o que viu",
+        "resumo": "escreveu no relatório o que tinha visto",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O armário amanheceu com uma palavra riscada. Quatro meses depois, uma mãe esperou você na saída só para dizer o próprio nome.",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "colega.vinculo": -15,
+            "felicidade": -1.5,
+            "eu.popularidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Escrever que ele caiu",
+        "resumo": "escreveu no relatório que o rapaz tinha caído",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A linha coube certinha. O parceiro pagou o almoço, e você não terminou o prato.",
+          "efeitos": {
+            "colega.vinculo": 8,
+            "felicidade": -6,
+            "eu.nome_no_oficio": -5,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir para trocar de parceiro",
+        "resumo": "pediu para trocar de parceiro sem dizer por quê",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Ninguém perguntou, o que é uma resposta. O relatório ficou com um espaço em branco no meio.",
+          "efeitos": {
+            "colega.vinculo": -8,
+            "felicidade": -2,
+            "eu.nome_no_oficio": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_gato_no_telhado",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "bombeiro"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Terceira chamada da noite. Não é incêndio: é um gato num telhado e uma menina de seis anos com um cobertor aberto, pronta para apanhar. O telhado é velho.",
+    "resumo": "foi chamad{o|a} por causa de um gato num telhado",
+    "escolhas": [
+      {
+        "texto": "Subir",
+        "resumo": "subiu num telhado velho por um gato",
+        "costume": "risco",
+        "resultado": {
+          "texto": "O gato arranhou você, a menina e o cobertor. Ela desenhou um caminhão com asas, e o quartel pôs na parede ao lado das medalhas.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "felicidade": 4,
+            "saude": -1.5
+          }
+        }
+      },
+      {
+        "texto": "Ensinar a menina a chamar",
+        "resumo": "ensinou uma menina a chamar um gato de volta",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Sardinha, silêncio, paciência. Quarenta minutos. Ele desceu como se a ideia fosse dele.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 3,
+            "dinheiro": -10
+          }
+        }
+      },
+      {
+        "texto": "Voltar ao quartel",
+        "resumo": "deixou um gato no telhado para atender outra chamada",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "A chamada seguinte era um incêndio de verdade, e vocês chegaram a tempo. O gato desceu às quatro, por conta própria.",
+          "efeitos": {
+            "eu.nome_no_oficio": 11,
+            "felicidade": -1,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ordem_errada",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "militar"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A ordem veio pelo rádio, clara e errada: atravessar agora. O rio subiu desde a hora em que ela foi escrita. Atrás de você, onze recrutas olham para a sua nuca.",
+    "resumo": "recebeu uma ordem errada diante de um rio cheio",
+    "escolhas": [
+      {
+        "texto": "Esperar e responder por isso",
+        "resumo": "segurou onze recrutas na margem do rio",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você assinou a responsabilidade às seis. Às sete, uma árvore inteira passou pela água, no ponto da travessia. O processo foi arquivado sem comentário.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 2,
+            "chefe.vinculo": -6
+          }
+        }
+      },
+      {
+        "texto": "Obedecer",
+        "resumo": "atravessou o rio cheio porque mandaram",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Atravessaram com corda, água no peito e um palavrão por metro. Chegaram os doze.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 1,
+            "saude": -1
+          },
+          "resumo": "atravessou o rio com todos os recrutas"
+        },
+        "fracasso": {
+          "texto": "Chegaram onze secos e um quebrado. Ele diz que a culpa foi do rio. Você sabe de quem era a nuca.",
+          "efeitos": {
+            "eu.nome_no_oficio": -6,
+            "felicidade": -6,
+            "saude": -3,
+            "marcas": [
+              "remorso"
+            ]
+          },
+          "resumo": "viu um recruta se ferir na travessia"
+        }
+      },
+      {
+        "texto": "Atravessar sem eles, para testar",
+        "resumo": "testou sozinh{o|a} a travessia do rio",
+        "resultado": {
+          "texto": "A água levou a sua bota e a sua dúvida. Você voltou nadando de lado, e ninguém mais perguntou por que não iam.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "saude": -3,
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_processo_da_dona_lazara",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "servidor_publico"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "No fundo do armário, um processo de onze anos: dona Lázara pede a revisão de uma pensão. Falta um carimbo. O carimbo está na sua gaveta.",
+    "resumo": "achou um processo parado havia onze anos",
+    "escolhas": [
+      {
+        "texto": "Carimbar e levar em mãos",
+        "resumo": "levou em mãos um processo parado havia onze anos",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Quem atendeu foi a neta. Dona Lázara veio devagar, leu inteiro, dobrou em quatro e perguntou se você tinha almoçado.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "felicidade": 5,
+            "dinheiro": -40
+          }
+        }
+      },
+      {
+        "texto": "Seguir a ordem da fila",
+        "resumo": "deixou um processo antigo no lugar dele na fila",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A fila anda. Em março chega a vez dela, se ela chegar a março.",
+          "efeitos": {
+            "eu.nome_no_oficio": -3,
+            "felicidade": -3,
+            "dinheiro": 200
+          }
+        }
+      },
+      {
+        "texto": "Procurar os outros do mesmo armário",
+        "resumo": "tirou do armário trinta processos esquecidos",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Eram trinta e quatro. O setor ganhou um apelido bom e o chefe ganhou uma entrevista. Você ganhou a chave do outro armário.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "saude": -1.5,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_redacao_de_seis_linhas",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "professor"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O tema era \"minha casa\". A turma entregou duas páginas. Um aluno entregou seis linhas, e na quinta diz que dorme no carro com a mãe.",
+    "resumo": "leu numa redação que um aluno dormia no carro",
+    "escolhas": [
+      {
+        "texto": "Procurar a mãe",
+        "resumo": "procurou a mãe de um aluno que dormia no carro",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Ela negou, depois sentou. Você passou a tarde em três balcões com ela. Em agosto ele escreveu nove linhas: agora havia uma janela.",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "felicidade": 4,
+            "dinheiro": -250,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Escrever um recado na folha",
+        "resumo": "escreveu um recado na redação de um aluno",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Pode me procurar.\" Ele não procurou. Mas passou a chegar vinte minutos antes, para ler na sua sala, no quente.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Dar a nota pelas linhas",
+        "resumo": "deu nota baixa a uma redação de seis linhas",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Quatro, pelo tamanho. Ele guardou a folha dobrada no tênis. Você viu.",
+          "efeitos": {
+            "eu.nome_no_oficio": -4,
+            "felicidade": -5,
+            "dinheiro": 100
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_artigo_da_orientanda",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "professor_universitario"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A sua orientanda achou um erro no trabalho que fez o seu nome. É pequeno, é antigo, e ela tem razão. Ela pergunta, sem ironia: \"eu publico?\"",
+    "resumo": "soube por uma aluna de um erro no próprio trabalho",
+    "escolhas": [
+      {
+        "texto": "Publicar com ela",
+        "resumo": "corrigiu em público o próprio trabalho",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O título era seco: \"Uma correção\". Virou o texto mais lido dos dois. Num congresso, alguém chamou aquilo de elegância.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 2,
+            "inteligencia": 1,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Deixar que ela assine sozinha",
+        "resumo": "deixou a aluna assinar a descoberta do erro",
+        "resultado": {
+          "texto": "Ela agradeceu na defesa com a voz firme. A banca olhou para você, que estudava o teto.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Pedir que ela mude de tema",
+        "resumo": "pediu à aluna que mudasse de tema",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ela mudou de tema e, em dezembro, de universidade. O erro continua lá, na página onze.",
+          "efeitos": {
+            "eu.nome_no_oficio": -9,
+            "felicidade": -4,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_dose_na_letra_do_medico",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "enfermeiro"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A letra do médico diz dez. A sua cabeça diz um. Ele está em cirurgia, a família espera, e a seringa está na sua mão.",
+    "resumo": "desconfiou de uma dose na letra do médico",
+    "escolhas": [
+      {
+        "texto": "Não aplicar até confirmar",
+        "resumo": "segurou uma dose até confirmar com o médico",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Interrompeu a cirurgia por telefone, ouviu um grito e, depois, um silêncio. Era um. O médico hoje escreve por extenso.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "felicidade": 2,
+            "chefe.vinculo": -3
+          }
+        }
+      },
+      {
+        "texto": "Aplicar um, sem perguntar",
+        "resumo": "aplicou a dose que achava certa",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Estava certa. E, se não estivesse, seria só sua. Você releu a ficha vinte vezes no ônibus.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": -1.5
+          }
+        }
+      },
+      {
+        "texto": "Chamar a farmácia",
+        "resumo": "conferiu uma dose com a farmácia",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A farmacêutica atendeu mastigando e parou de mastigar. Agora toda dose passa por ela, e o corredor chama a regra pelo seu nome.",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "saude": -0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_noticia_no_corredor",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "medico"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Você tem o resultado na mão e nove minutos até o próximo paciente. A família está no corredor, de pé, com casacos demais. Não há sala livre.",
+    "resumo": "teve de dar uma notícia ruim num corredor",
+    "escolhas": [
+      {
+        "texto": "Achar uma sala e sentar",
+        "resumo": "sentou para dar uma notícia ruim",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Era o almoxarifado. Vocês sentaram em caixas de luva. Anos depois, a filha contou a alguém: \"ele sentou\". Foi só o que ela guardou.",
+          "efeitos": {
+            "eu.nome_no_oficio": 11,
+            "felicidade": 1.5,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Dizer ali, depressa",
+        "resumo": "deu uma notícia ruim de pé, no corredor",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Você foi clar{o|a}, corret{o|a} e rápid{o|a}. A mãe perguntou o nome do senhor da maca ao lado, para não perguntar o resto.",
+          "efeitos": {
+            "eu.nome_no_oficio": 2,
+            "dinheiro": 600,
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Pedir ao residente",
+        "resumo": "mandou o residente dar uma notícia ruim",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Ele voltou branco e foi beber água. Você tinha feito o mesmo, uma vez, no lugar dele.",
+          "efeitos": {
+            "eu.nome_no_oficio": -6,
+            "felicidade": -2.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sorriso_do_casamento",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "dentista"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O noivo não ri em foto nenhuma. Faltam dois dentes da frente e três semanas para a festa. Ele abre a carteira: dá para um dente e meio.",
+    "resumo": "atendeu um noivo que não ria em foto",
+    "escolhas": [
+      {
+        "texto": "Fazer os dois e parcelar",
+        "resumo": "fez o sorriso de um noivo a prazo",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Pagou em dezoito vezes, sem atrasar uma. Na foto do altar ele ri de boca aberta, e a noiva ri olhando para a boca dele.",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "dinheiro": -900,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Fazer o provisório",
+        "resumo": "fez um dente provisório para um noivo",
+        "resultado": {
+          "texto": "Aguentou a festa, o bolo e uma maçã. Caiu na lua de mel. Ele ligou rindo, e assobiando.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "dinheiro": 200,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Cobrar o preço da tabela",
+        "resumo": "cobrou o preço cheio de um noivo sem dinheiro",
+        "resultado": {
+          "texto": "Ele agradeceu com a mão na frente da boca. Na foto, está de perfil.",
+          "efeitos": {
+            "dinheiro": 700,
+            "felicidade": -3,
+            "eu.nome_no_oficio": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_silencio_de_quinta",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "psicologo"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Sétima quinta-feira. Ele paga, senta, não diz uma palavra por cinquenta minutos e vai embora. Hoje, na porta, perguntou: \"está adiantando?\"",
+    "resumo": "atendeu por sete semanas um paciente em silêncio",
+    "escolhas": [
+      {
+        "texto": "Perguntar o que ele acha",
+        "resumo": "devolveu a pergunta a um paciente calado",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele pensou de pé, com a mão na maçaneta. \"É o único lugar em que ninguém me interrompe.\" Na oitava semana, falou por quarenta minutos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que sim",
+        "resumo": "disse a um paciente calado que estava adiantando",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Estava. Ele voltou por três anos e um dia trouxe um bolo, sem explicar.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "felicidade": 2.5,
+            "dinheiro": 1500
+          },
+          "resumo": "acertou ao garantir a um paciente que adiantava"
+        },
+        "fracasso": {
+          "texto": "Ele não voltou. Deixou pago o mês inteiro.",
+          "efeitos": {
+            "eu.nome_no_oficio": -3,
+            "felicidade": -3
+          },
+          "resumo": "perdeu um paciente calado"
+        }
+      },
+      {
+        "texto": "Indicar outro profissional",
+        "resumo": "indicou outro profissional a um paciente calado",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Ele agradeceu com a cabeça. Meses depois, a colega comentou, na fila do café: \"fala pelos cotovelos\".",
+          "efeitos": {
+            "eu.nome_no_oficio": 2,
+            "dinheiro": -600,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_causa_da_empregada",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "advogado"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Ela trabalhou dezenove anos na mesma casa e quer processar \"sem magoar ninguém\". Do outro lado, a família que ela criou contratou um escritório de doze andares.",
+    "resumo": "pegou a causa de uma mulher contra a casa em que trabalhou",
+    "escolhas": [
+      {
+        "texto": "Aceitar e só cobrar se ganhar",
+        "resumo": "defendeu uma trabalhadora sem cobrar adiantado",
+        "costume": "risco",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 62
+        },
+        "sucesso": {
+          "texto": "Ganharam. No fim da audiência, o filho da casa, um homem feito, pediu a receita do bolo. Ela deu.",
+          "efeitos": {
+            "eu.nome_no_oficio": 15,
+            "dinheiro": 14000,
+            "felicidade": 5
+          },
+          "resumo": "ganhou a causa de uma trabalhadora de dezenove anos de casa"
+        },
+        "fracasso": {
+          "texto": "Perderam por um papel. Ela consolou você no elevador, com a mão que tinha consolado dezenove anos de gente.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "dinheiro": -2500,
+            "felicidade": -4
+          },
+          "resumo": "perdeu a causa de uma trabalhadora por um papel"
+        }
+      },
+      {
+        "texto": "Buscar um acordo na cozinha",
+        "resumo": "costurou um acordo à mesa da cozinha",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Sem juiz, com café. Eles pagaram quase tudo e choraram o resto. Ela disse que era assim que queria.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "dinheiro": 3500,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Recusar",
+        "resumo": "recusou a causa de uma trabalhadora doméstica",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "\"É muita empresa para mim.\" Ela disse que entendia, com aquele jeito de quem passou a vida entendendo.",
+          "efeitos": {
+            "felicidade": -3,
+            "eu.nome_no_oficio": -4,
+            "dinheiro": 800
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_sentenca_do_vizinho",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 90,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "juiz"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O réu mudou o nome, engordou e deixou a barba, mas é o menino que dividia a merenda com você na quarta série. Ele também reconheceu você. Ninguém mais na sala sabe.",
+    "resumo": "reconheceu no réu um colega da escola",
+    "escolhas": [
+      {
+        "texto": "Declarar e sair do caso",
+        "resumo": "se declarou impedid{o|a} de julgar um antigo colega",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Conheço o acusado.\" A sala murmurou. Outro juiz deu a mesma pena que você daria. Ninguém nunca soube disso, só você.",
+          "efeitos": {
+            "eu.nome_no_oficio": 11,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Julgar como se não soubesse",
+        "resumo": "julgou um antigo colega de escola sem contar a ninguém",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você foi exat{o|a}. Na leitura, ele baixou a cabeça antes do fim, como fazia quando a professora dizia as notas.",
+          "efeitos": {
+            "eu.nome_no_oficio": 3,
+            "felicidade": -5,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Visitar depois",
+        "resumo": "visitou na prisão um antigo colega de escola",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele levou um susto e depois um pão com manteiga embrulhado, dividido ao meio. \"Eu te devia.\"",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "felicidade": 4,
+            "dinheiro": -80
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_testemunha_de_oito_anos",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 90,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "delegado"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A única pessoa que viu tudo tem oito anos e um boneco sem braço. O seu investigador quer apertar: \"com jeito, ela fala hoje\". O suspeito sai à meia-noite.",
+    "resumo": "tinha como única testemunha uma criança de oito anos",
+    "escolhas": [
+      {
+        "texto": "Esperar a psicóloga",
+        "resumo": "esperou a psicóloga para ouvir uma criança",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "O suspeito saiu à meia-noite e voltou na quinta, com um desenho dela como prova. O boneco ganhou um braço de fita crepe.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 2,
+            "eu.popularidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Perguntar ao boneco",
+        "resumo": "conversou com o boneco de uma criança",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"E ele, viu?\" O boneco tinha visto tudo, com hora e placa. O investigador anotou sem respirar.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "felicidade": 2,
+            "saude": -1,
+            "dinheiro": -60
+          }
+        }
+      },
+      {
+        "texto": "Deixar o investigador tentar",
+        "resumo": "deixou apertarem uma testemunha de oito anos",
+        "resultado": {
+          "texto": "Ela falou. Falou o que queriam. O caso caiu em maio, e ela não fala mais com ninguém de crachá.",
+          "efeitos": {
+            "eu.nome_no_oficio": -10,
+            "felicidade": -6,
+            "marcas": [
+              "remorso"
+            ],
+            "eu.popularidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_palavra_do_tratado",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 90,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "diplomata"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Dois países, uma ponte, trinta páginas prontas. Falta uma palavra: um quer \"deve\", o outro quer \"pode\". São quatro da manhã, e o café acabou para os três lados.",
+    "resumo": "travou uma negociação por causa de uma palavra",
+    "escolhas": [
+      {
+        "texto": "Propor uma terceira palavra",
+        "resumo": "achou a palavra que destravou um tratado",
+        "resultado": {
+          "texto": "\"Procurará.\" Os dois acharam que tinham ganhado. A ponte ficou pronta em seis anos, e ninguém procurou mais nada.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "eu.influencia": 2,
+            "felicidade": 2,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Mandar todos dormirem",
+        "resumo": "suspendeu uma negociação para todos dormirem",
+        "costume": "folga",
+        "resultado": {
+          "texto": "De manhã, com pão quente, o \"deve\" ficou ridículo. O embaixador do outro lado mandou a você a caneta dele.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 2.5,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Ceder",
+        "resumo": "cedeu a palavra na negociação",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A ponte saiu, com pedágio de um lado só. Quem atravessa reclama de você sem saber o seu nome.",
+          "efeitos": {
+            "eu.nome_no_oficio": -4,
+            "felicidade": -1.5,
+            "eu.popularidade": -2,
+            "dinheiro": 1500
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_trinca_da_viga",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "engenheiro"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Uma trinca do tamanho de um fio de cabelo na viga do terceiro andar. A inauguração é sábado, com banda. O cálculo diz que aguenta. O seu olho diz que não.",
+    "resumo": "viu uma trinca na viga antes da inauguração",
+    "escolhas": [
+      {
+        "texto": "Parar a obra",
+        "resumo": "parou uma obra por causa de uma trinca",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Escoraram, abriram, e lá dentro faltava metade do ferro. A banda tocou em setembro. O maestro dedicou uma marcha à \"trinca\".",
+          "efeitos": {
+            "eu.nome_no_oficio": 15,
+            "dinheiro": -2500,
+            "felicidade": 2,
+            "chefe.vinculo": -6
+          }
+        }
+      },
+      {
+        "texto": "Reforçar de noite, sem alarde",
+        "resumo": "reforçou uma viga de madrugada, sem contar",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "No sábado, só você olhava para cima. Está de pé até hoje, com um ferro a mais e uma história a menos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "saude": -2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Confiar no cálculo",
+        "resumo": "confiou no cálculo e deixou inaugurar",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.62
+        },
+        "sucesso": {
+          "texto": "O cálculo estava certo. O seu olho descansou em novembro.",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "dinheiro": 5000,
+            "felicidade": 1
+          },
+          "resumo": "confiou no cálculo de uma viga e acertou"
+        },
+        "fracasso": {
+          "texto": "Interditaram em março, sem feridos. O seu nome está na placa, e a placa está no jornal.",
+          "efeitos": {
+            "eu.nome_no_oficio": -16,
+            "felicidade": -6,
+            "eu.popularidade": -6
+          },
+          "resumo": "viu interditarem a obra da viga trincada"
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_casa_do_casal_que_briga",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "arquiteto"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Ele quer uma sala enorme. Ela quer um quarto só dela, com porta. Os dois ligam para você em separado e pedem segredo. O terreno tem oito metros de frente.",
+    "resumo": "projetou a casa de um casal que discordava de tudo",
+    "escolhas": [
+      {
+        "texto": "Desenhar o quarto dela e contar aos dois",
+        "resumo": "mostrou a um casal que queriam casas diferentes",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Reunião longa. Construíram as duas coisas, com um pátio no meio. O pátio, dizem, salvou o casamento.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 2.5,
+            "dinheiro": -500
+          }
+        }
+      },
+      {
+        "texto": "Fazer a sala dele",
+        "resumo": "desenhou a sala enorme que o marido queria",
+        "resultado": {
+          "texto": "Ficou linda. Ele mora nela. Só ele.",
+          "efeitos": {
+            "dinheiro": 5000,
+            "felicidade": -1.5,
+            "eu.nome_no_oficio": -1
+          }
+        }
+      },
+      {
+        "texto": "Desenhar uma passagem secreta",
+        "resumo": "pôs uma passagem secreta na casa de um casal",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Atrás da estante, uma porta; atrás da porta, uma poltrona e uma janela. Ele levou quatro anos para achar. A revista achou antes.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "felicidade": 3,
+            "dinheiro": -1500
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dado_que_sobrou",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "programador"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "No banco de dados, por engano, estão as conversas de trezentas mil pessoas. Ninguém sabe além de você. O chefe do produto acharia aquilo \"uma mina\".",
+    "resumo": "achou por engano as conversas de trezentas mil pessoas",
+    "escolhas": [
+      {
+        "texto": "Apagar e avisar",
+        "resumo": "apagou dados que a empresa não devia ter",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você escreveu um e-mail de quatro linhas. A diretoria demorou nove dias para responder \"obrigado\", e o jurídico, nove minutos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 2,
+            "chefe.vinculo": -4
+          }
+        }
+      },
+      {
+        "texto": "Contar ao chefe do produto",
+        "resumo": "entregou ao chefe os dados achados por engano",
+        "resultado": {
+          "texto": "Virou um recurso novo, com ícone colorido. A sua mãe usa, e você não sabe como contar.",
+          "efeitos": {
+            "dinheiro": 9000,
+            "eu.nome_no_oficio": 3,
+            "felicidade": -4,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Fechar a tela",
+        "resumo": "fechou a tela e não contou o que tinha visto",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Vazou em junho. No inquérito, perguntaram quem tinha acesso, e a lista tinha dois nomes.",
+          "efeitos": {
+            "eu.nome_no_oficio": -9,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_grafico_que_o_diretor_queria",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "cientista_dados"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O diretor quer um gráfico subindo. Os números descem. Ele sugere, com carinho, começar o eixo em outro lugar: \"não é mentira, é enquadramento\".",
+    "resumo": "recebeu um pedido para enfeitar um gráfico",
+    "escolhas": [
+      {
+        "texto": "Mostrar a queda",
+        "resumo": "mostrou ao conselho um gráfico que descia",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Silêncio de onze segundos. Uma conselheira tirou os óculos: \"finalmente\". O diretor saiu em abril; você ficou.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "felicidade": 2,
+            "chefe.vinculo": -10
+          }
+        }
+      },
+      {
+        "texto": "Mudar o eixo",
+        "resumo": "mudou o eixo de um gráfico para agradar",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Subiu lindamente. O bônus também. Em outubro, a realidade alcançou o eixo.",
+          "efeitos": {
+            "dinheiro": 12000,
+            "eu.nome_no_oficio": -10,
+            "felicidade": -2.5
+          }
+        }
+      },
+      {
+        "texto": "Pôr os dois, lado a lado",
+        "resumo": "mostrou o gráfico enfeitado e o verdadeiro",
+        "resultado": {
+          "texto": "Você não disse qual era qual. Acertaram todos. O diretor aplaudiu devagar, com cara de quem aprende.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 2.5,
+            "chefe.vinculo": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_de_sapato",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "contador"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O cliente trouxe cinco anos de notas numa caixa de sapato, junto com um sapato. É dono de uma padaria, deve sem saber, e o fiscal vem terça.",
+    "resumo": "recebeu cinco anos de notas numa caixa de sapato",
+    "escolhas": [
+      {
+        "texto": "Virar o fim de semana",
+        "resumo": "virou o fim de semana com as notas de um padeiro",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Segunda à noite, cada nota numa pasta. O fiscal elogiou a letra. Você ganha pão há anos, e o sapato nunca teve par.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "saude": -2,
+            "felicidade": 3,
+            "dinheiro": 1500
+          }
+        }
+      },
+      {
+        "texto": "Confessar tudo ao fiscal",
+        "resumo": "levou um cliente a confessar a dívida ao fiscal",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Multa parcelada, café e um aperto de mão. O fiscal disse que era a primeira vez que alguém começava pela verdade.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Perder a caixa",
+        "resumo": "sugeriu a um cliente que a caixa de notas sumisse",
+        "costume": "risco",
+        "resultado": {
+          "texto": "\"Caixas somem.\" Ele olhou para você com o mesmo medo que tinha do fiscal.",
+          "efeitos": {
+            "dinheiro": 6000,
+            "eu.nome_no_oficio": -11,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dinheiro_da_professora",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "analista_investimentos"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A professora aposentada quer pôr tudo naquela ação de que todos falam. A sua comissão nela é a maior da mesa. \"Você poria o da sua mãe?\", ela pergunta.",
+    "resumo": "ouviu uma aposentada perguntar onde investir tudo",
+    "escolhas": [
+      {
+        "texto": "Dizer que não poria",
+        "resumo": "convenceu uma aposentada a não arriscar tudo",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ela pôs no título mais sem graça da tabela. A ação caiu em maio. Em junho chegou à mesa um vaso de violetas, sem cartão.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "dinheiro": -3000,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Vender a ação",
+        "resumo": "vendeu a ação da moda a uma aposentada",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.45
+        },
+        "sucesso": {
+          "texto": "Subiu, por sorte. Ela acha você um gênio e conta para as amigas. Você prefere não pensar nisso.",
+          "efeitos": {
+            "dinheiro": 15000,
+            "eu.nome_no_oficio": 6,
+            "felicidade": -0.5
+          },
+          "resumo": "vendeu a ação da moda a uma aposentada, e ela subiu"
+        },
+        "fracasso": {
+          "texto": "Caiu. Ela não reclamou. Voltou a dar aula particular, às terças, perto do seu prédio.",
+          "efeitos": {
+            "dinheiro": 9000,
+            "eu.nome_no_oficio": -12,
+            "felicidade": -7,
+            "marcas": [
+              "remorso"
+            ]
+          },
+          "resumo": "fez uma aposentada perder as economias"
+        }
+      },
+      {
+        "texto": "Metade e metade",
+        "resumo": "dividiu o dinheiro de uma aposentada entre a ação e o título",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Ela perdeu pouco e aprendeu muito. Agora pergunta antes, e pergunta bem.",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "dinheiro": 3000,
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_senhor_da_senha",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "bancario"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O senhor vem toda sexta \"trocar a senha\". Não troca nada. Senta, conta da semana e vai embora. O banco vai fechar a agência em trinta dias.",
+    "resumo": "soube que a agência de um velho cliente ia fechar",
+    "escolhas": [
+      {
+        "texto": "Ensinar o aplicativo na casa dele",
+        "resumo": "ensinou um cliente antigo a usar o aplicativo",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Três sextas na varanda. Ele aprendeu a pagar a luz e a mandar áudio. Os áudios chegam às sextas, com oito minutos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "felicidade": 4,
+            "dinheiro": -60
+          }
+        }
+      },
+      {
+        "texto": "Escrever à diretoria",
+        "resumo": "escreveu à diretoria contra o fechamento da agência",
+        "costume": "firme",
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "Adiaram por dois anos, \"por razões de comunidade\". O senhor trouxe um bolo e a senha escrita no papel.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "eu.popularidade": 5,
+            "felicidade": 3
+          },
+          "resumo": "segurou a agência aberta por dois anos"
+        },
+        "fracasso": {
+          "texto": "Responderam com um modelo. O nome do banco estava certo; o da cidade, não.",
+          "efeitos": {
+            "eu.nome_no_oficio": 2,
+            "felicidade": -2
+          },
+          "resumo": "não conseguiu impedir o fechamento da agência"
+        }
+      },
+      {
+        "texto": "Entregar o folheto",
+        "resumo": "entregou um folheto ao cliente mais antigo",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "\"Está tudo no site.\" Ele guardou o folheto no bolso da camisa, atrás dos óculos que não servem para isso.",
+          "efeitos": {
+            "dinheiro": 800,
+            "felicidade": -3.5,
+            "eu.nome_no_oficio": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fonte_no_estacionamento",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "jornalista"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A fonte entregou o envelope num estacionamento e pediu uma coisa só: nunca dizer quem foi. A matéria derrubou um secretário. Agora o juiz quer o nome, ou você.",
+    "resumo": "foi pressionad{o|a} a revelar uma fonte",
+    "escolhas": [
+      {
+        "texto": "Não dizer",
+        "resumo": "se recusou a revelar uma fonte",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Uma noite na delegacia, com um colchão e uma sirene. De manhã, na calçada, colegas de três jornais rivais tinham trazido café.",
+          "efeitos": {
+            "eu.nome_no_oficio": 16,
+            "felicidade": -1,
+            "saude": -1.5,
+            "eu.popularidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Dizer",
+        "resumo": "revelou o nome de uma fonte",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Era uma servidora do terceiro andar, com dois filhos. O telefone, que tocava o dia inteiro, parou de tocar.",
+          "efeitos": {
+            "eu.nome_no_oficio": -18,
+            "felicidade": -7,
+            "dinheiro": 2000,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir que ela decida",
+        "resumo": "deixou a fonte decidir se queria aparecer",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ela pensou uma semana e deu entrevista de rosto limpo. \"Cansei de estacionamento\", disse.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 2.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_campanha_do_xarope",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "publicitario"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O xarope não cura nada; adoça. O cliente quer uma avó no comercial dizendo que cura. A verba paga o seu ano e o da agência.",
+    "resumo": "recebeu a campanha de um xarope que não curava",
+    "escolhas": [
+      {
+        "texto": "Vender como doce",
+        "resumo": "vendeu um xarope como doce",
+        "costume": "risco",
+        "resultado": {
+          "texto": "\"Não cura. Mas olha a cara dele.\" O menino do comercial lambeu a colher, e o país inteiro também. Ganhou prêmio.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "dinheiro": 4000,
+            "felicidade": 3,
+            "saude": -1.5
+          }
+        }
+      },
+      {
+        "texto": "Fazer a avó",
+        "resumo": "fez uma avó de comercial prometer a cura",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A avó era ótima. Uma avó de verdade, em outra cidade, trocou o remédio pelo xarope. Você soube pelo jornal.",
+          "efeitos": {
+            "dinheiro": 18000,
+            "eu.nome_no_oficio": -6,
+            "felicidade": -6,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Recusar a conta",
+        "resumo": "recusou a campanha de um xarope falso",
+        "costume": "firme",
+        "resultado": {
+          "texto": "A agência cortou o café e dois estagiários. Um deles abriu a própria agência e, anos depois, contratou você para falar disso.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "dinheiro": -3000,
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_cachorro_do_morador_de_rua",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "veterinario"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O homem trouxe o cachorro no colo e, no bolso, quatorze reais em moedas. A cirurgia custa dois mil. O cachorro abana o rabo para os dois.",
+    "resumo": "atendeu o cachorro de um homem sem dinheiro",
+    "escolhas": [
+      {
+        "texto": "Operar",
+        "resumo": "operou de graça o cachorro de um morador de rua",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Ele esperou na calçada a noite inteira e varreu a frente da clínica. Aceite os quatorze reais, disse o seu pai uma vez. Você aceitou.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "dinheiro": -2000,
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Pedir ajuda na internet",
+        "resumo": "juntou dinheiro na internet para operar um cachorro",
+        "resultado": {
+          "texto": "Trezentas pessoas, oito mil reais, um cachorro famoso. O que sobrou opera os outros. A clínica teve de comprar um caderno.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "eu.popularidade": 4,
+            "felicidade": 3,
+            "saude": -1.5
+          }
+        }
+      },
+      {
+        "texto": "Dar o remédio da dor",
+        "resumo": "deu só o remédio da dor a um cachorro",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "O homem entendeu antes de você terminar. Agradeceu pelo sono do cachorro.",
+          "efeitos": {
+            "eu.nome_no_oficio": -2,
+            "felicidade": -5,
+            "dinheiro": 200
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_veneno_do_vizinho",
+    "idade": [
+      18,
+      75
+    ],
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "agronomo"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O vizinho do cliente pulveriza contra o vento, e as abelhas do seu cliente amanheceram no chão, como café derramado. O vizinho é o maior comprador de consultoria da região.",
+    "resumo": "achou as abelhas de um cliente mortas",
+    "escolhas": [
+      {
+        "texto": "Fazer o laudo",
+        "resumo": "fez o laudo das abelhas mortas",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O vizinho cancelou tudo. Onze apicultores que você não conhecia apareceram na feira, cada um com um pote.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "dinheiro": -3500,
+            "felicidade": 2.5
+          }
+        }
+      },
+      {
+        "texto": "Ensinar o vizinho a olhar o vento",
+        "resumo": "ensinou um fazendeiro a pulverizar sem matar abelhas",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você soltou um punhado de talco no ar. Ele viu para onde foi e ficou quieto. No ano seguinte plantou uma cerca de flores, \"por causa do talco\".",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Culpar o frio",
+        "resumo": "pôs no frio a culpa pelas abelhas mortas",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O contrato foi renovado. Na outra florada, o cliente contratou alguém para polinizar com um pincel.",
+          "efeitos": {
+            "dinheiro": 7000,
+            "eu.nome_no_oficio": -10,
+            "felicidade": -3.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_neblina_e_o_aniversario",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "piloto"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Neblina no destino. A regra permite uma tentativa. Cento e oitenta passageiros, e a comissária contou que o da fila nove vai conhecer a neta hoje.",
+    "resumo": "teve de decidir se pousava na neblina",
+    "escolhas": [
+      {
+        "texto": "Desviar para outra cidade",
+        "resumo": "desviou o voo por causa da neblina",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Vaias, um ônibus, seis horas. O senhor da fila nove desceu por último: \"minha neta espera; eu também quero chegar\".",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": -0.5,
+            "eu.popularidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Tentar uma vez",
+        "resumo": "tentou pousar uma vez na neblina",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "As luzes apareceram a sessenta metros, no lugar certo. Aplaudiram. Suas mãos só pararam no hotel.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 3
+          },
+          "resumo": "pousou na neblina"
+        },
+        "fracasso": {
+          "texto": "Nada a sessenta metros. Você arremeteu, e a cabine inteira ouviu o próprio coração. Foram para a outra cidade em silêncio.",
+          "efeitos": {
+            "eu.nome_no_oficio": 3,
+            "felicidade": -3,
+            "saude": -1
+          },
+          "resumo": "arremeteu na neblina"
+        }
+      },
+      {
+        "texto": "Explicar tudo aos passageiros",
+        "resumo": "explicou a neblina aos passageiros, sem rodeio",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você contou os números, o combustível e a neta. Votaram com palmas: desviar. A comissária guardou a gravação.",
+          "efeitos": {
+            "eu.nome_no_oficio": 10,
+            "felicidade": 2.5,
+            "saude": -0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_resultado_que_nao_se_repete",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 90,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "pesquisador",
+        "professor_universitario"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O resultado que daria o prêmio apareceu uma vez, numa terça. Você repetiu dezesseis vezes. Em quatorze, nada. O congresso é em dez dias.",
+    "resumo": "não conseguiu repetir o resultado que daria um prêmio",
+    "escolhas": [
+      {
+        "texto": "Publicar o fracasso",
+        "resumo": "publicou um experimento que deu errado",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Por que não funcionou.\" Ninguém aplaudiu. Dois anos depois, um grupo do outro lado do mundo economizou seis porque leu você.",
+          "efeitos": {
+            "eu.nome_no_oficio": 12,
+            "felicidade": 1,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Publicar a terça-feira",
+        "resumo": "publicou um resultado que não se repetia",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Aplaudiram de pé. Cada vez que alguém pede os seus cadernos, você conta que houve uma goteira.",
+          "efeitos": {
+            "dinheiro": 8000,
+            "eu.nome_no_oficio": -8,
+            "felicidade": -3.5,
+            "eu.fama": 2
+          }
+        }
+      },
+      {
+        "texto": "Procurar o que havia na terça",
+        "resumo": "foi atrás do que tinha de diferente naquela terça",
+        "costume": "trabalho",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 78
+        },
+        "sucesso": {
+          "texto": "O ar-condicionado estava quebrado. Era o calor. O calor era a descoberta.",
+          "efeitos": {
+            "eu.nome_no_oficio": 18,
+            "felicidade": 6,
+            "dinheiro": 5000
+          },
+          "resumo": "descobriu por causa de um ar-condicionado quebrado"
+        },
+        "fracasso": {
+          "texto": "Nada. Era só uma terça. Você aprendeu mais do que consegue escrever num relatório.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "felicidade": -2,
+            "inteligencia": 1.5
+          },
+          "resumo": "não achou o que havia de diferente naquela terça"
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_penalti_que_nao_foi",
+    "idade": [
+      16,
+      40
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "jogador_futebol"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Você caiu sem que ninguém encostasse. O juiz apitou pênalti. O estádio pula, e o zagueiro, com a mão no peito, olha só para você.",
+    "resumo": "ganhou um pênalti que não tinha sido",
+    "escolhas": [
+      {
+        "texto": "Dizer ao juiz que não foi",
+        "resumo": "disse ao juiz que não tinha sido pênalti",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O jogo acabou empatado, e a sua torcida ficou dividida em duas. Uma metade vaiou. A outra ensinou a história aos filhos.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "eu.fama": 4,
+            "felicidade": 2,
+            "eu.popularidade": 3,
+            "chefe.vinculo": -6
+          }
+        }
+      },
+      {
+        "texto": "Bater e fazer",
+        "resumo": "fez o gol de um pênalti que não tinha sido",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Gol, três pontos, seu nome no coro. O zagueiro apertou a sua mão no fim e não soltou logo.",
+          "efeitos": {
+            "dinheiro": 9000,
+            "eu.fama": 3,
+            "felicidade": -1.5,
+            "eu.nome_no_oficio": 4
+          }
+        }
+      },
+      {
+        "texto": "Bater para fora, de propósito",
+        "resumo": "chutou para fora um pênalti que não tinha sido",
+        "resultado": {
+          "texto": "Ninguém acreditou que você errasse aquilo. O zagueiro acreditou. Trocaram camisa, e a dele está emoldurada.",
+          "efeitos": {
+            "eu.nome_no_oficio": -3,
+            "felicidade": 4,
+            "eu.fama": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_plateia_de_onze",
+    "idade": [
+      16,
+      85
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "cantor"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Onze pessoas na plateia, contando o garçom. Uma delas dorme. A banda sugere cortar metade do repertório e ir jantar.",
+    "resumo": "cantou para onze pessoas",
+    "escolhas": [
+      {
+        "texto": "Cantar tudo, como num estádio",
+        "resumo": "cantou o show inteiro para onze pessoas",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "No bis, o homem que dormia estava de pé. Era dono de uma rádio no interior, e tinha dirigido o dia inteiro.",
+          "efeitos": {
+            "eu.nome_no_oficio": 13,
+            "eu.fama": 3,
+            "felicidade": 3,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Descer do palco e cantar entre as mesas",
+        "resumo": "cantou entre as mesas, sem microfone",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Cada um pediu uma. O garçom pediu duas. Saíram todos se conhecendo.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Cortar e ir jantar",
+        "resumo": "cortou o show porque a casa estava vazia",
+        "costume": "folga",
+        "resultado": {
+          "texto": "O jantar estava bom. Uma moça tinha vindo de ônibus só pela última música, e contou isso na internet, sem raiva.",
+          "efeitos": {
+            "saude": 0.5,
+            "dinheiro": 200,
+            "eu.nome_no_oficio": -7,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_texto_que_sumiu",
+    "idade": [
+      14,
+      90
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "ator"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "No meio da cena, o texto sumiu. Seu. Inteiro. Quatrocentas pessoas esperam, e o ator à sua frente arregala os olhos com muito profissionalismo.",
+    "resumo": "esqueceu o texto no meio da peça",
+    "escolhas": [
+      {
+        "texto": "Dizer a verdade ao personagem",
+        "resumo": "esqueceu o texto e transformou isso em cena",
+        "costume": "risco",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 55
+        },
+        "sucesso": {
+          "texto": "\"Eu não sei o que te dizer.\" O outro chorou de verdade. O diretor mandou manter para sempre.",
+          "efeitos": {
+            "eu.nome_no_oficio": 15,
+            "eu.fama": 4,
+            "felicidade": 5
+          },
+          "resumo": "esqueceu o texto e fez a melhor cena da vida"
+        },
+        "fracasso": {
+          "texto": "\"Eu não sei o que te dizer.\" Alguém tossiu. O outro disse as falas dos dois, dando a volta em você.",
+          "efeitos": {
+            "eu.nome_no_oficio": -3,
+            "felicidade": -3
+          },
+          "resumo": "esqueceu o texto e foi salvo pelo colega de cena"
+        }
+      },
+      {
+        "texto": "Esperar em silêncio",
+        "resumo": "segurou um silêncio de vinte segundos no palco",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A crítica chamou de \"a pausa mais corajosa da temporada\". Você recortou e nunca corrigiu.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "felicidade": 2.5,
+            "eu.fama": 1
+          }
+        }
+      },
+      {
+        "texto": "Sair de cena e voltar",
+        "resumo": "saiu de cena para ler o texto e voltou",
+        "resultado": {
+          "texto": "Voltou com um copo d'água que a peça não tinha. Agora tem.",
+          "efeitos": {
+            "eu.nome_no_oficio": 3,
+            "felicidade": 1,
+            "saude": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dia_sem_postar",
+    "idade": [
+      14,
+      70
+    ],
+    "onde": "qualquer",
+    "peso": 36,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "influenciador"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A sua sobrinha perguntou se você também existia quando o telefone descarregava. Todos riram. Você olhou o telefone: dois por cento.",
+    "resumo": "ouviu de uma criança se existia sem o telefone",
+    "escolhas": [
+      {
+        "texto": "Deixar descarregar",
+        "resumo": "ficou uma semana sem postar",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Sete dias. Perdeu quarenta mil seguidores e dormiu oito horas. Na volta, contou a pergunta dela, e foi o vídeo mais visto do ano.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "dinheiro": -6000,
+            "felicidade": 5,
+            "saude": 2
+          }
+        }
+      },
+      {
+        "texto": "Gravar a pergunta",
+        "resumo": "gravou uma criança para ganhar seguidores",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Pediu que ela repetisse, com mais luz. Na terceira vez, ela respondeu sozinha: \"não existe\".",
+          "efeitos": {
+            "dinheiro": 12000,
+            "eu.fama": 3,
+            "felicidade": -4,
+            "eu.nome_no_oficio": 2
+          }
+        }
+      },
+      {
+        "texto": "Procurar uma tomada",
+        "resumo": "saiu do almoço atrás de uma tomada",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Você achou uma no banheiro e comeu a sobremesa em pé, ao lado da pia, com sinal excelente.",
+          "efeitos": {
+            "dinheiro": 1500,
+            "felicidade": -2.5,
+            "irmao.vinculo": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_foto_retocada",
+    "idade": [
+      15,
+      45
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "modelo"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Na capa, a cintura é de outra pessoa. O pescoço também. Uma menina de treze anos escreveu perguntando qual é a sua dieta.",
+    "resumo": "viu a própria foto retocada na capa",
+    "escolhas": [
+      {
+        "texto": "Postar a foto de verdade",
+        "resumo": "publicou a própria foto sem retoque",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Duas marcas romperam o contrato e uma, menor, ligou. A menina respondeu com uma foto dela, rindo, com espinha e tudo.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "dinheiro": -7000,
+            "felicidade": 5,
+            "eu.fama": 4
+          }
+        }
+      },
+      {
+        "texto": "Responder só à menina",
+        "resumo": "respondeu a uma menina que a cintura era do computador",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"Aquela cintura é de um rapaz chamado Editor.\" Ela imprimiu a resposta e pôs no espelho.",
+          "efeitos": {
+            "eu.nome_no_oficio": 3,
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Mandar a dieta",
+        "resumo": "mandou a uma menina a dieta de uma foto retocada",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Alface, água, disciplina. A mãe dela escreveu em outubro. Você não abriu até o fim.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "dinheiro": 3000,
+            "felicidade": -7,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_personagem_que_era_o_tio",
+    "idade": [
+      18,
+      95
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "escritor"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Saiu o livro. O vilão tem o bigode, o carro e a frase preferida do seu tio. Ele comprou três exemplares e marcou um almoço.",
+    "resumo": "pôs a família num livro",
+    "escolhas": [
+      {
+        "texto": "Admitir",
+        "resumo": "admitiu ao tio que o vilão era ele",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Eu sou assim?\" Você disse que era pior. Ele riu até engasgar e agora assina os exemplares da família, na página do crime.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "felicidade": 4,
+            "irmao.vinculo": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que é coincidência",
+        "resumo": "jurou ao tio que o vilão era inventado",
+        "costume": "calado",
+        "resultado": {
+          "texto": "\"E o bigode?\" \"Muita gente tem.\" Ele raspou o bigode na semana seguinte.",
+          "efeitos": {
+            "felicidade": -1.5,
+            "eu.nome_no_oficio": 4,
+            "dinheiro": 300
+          }
+        }
+      },
+      {
+        "texto": "Escrever o segundo, com ele de herói",
+        "resumo": "escreveu um segundo livro com o tio de herói",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Vendeu menos e valeu mais. No lançamento, ele chegou de bigode novo e chorou no capítulo do rio.",
+          "efeitos": {
+            "eu.nome_no_oficio": 11,
+            "saude": -1.5,
+            "felicidade": 3,
+            "dinheiro": -1000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_receita_do_ajudante",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 10,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "chef"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O prato que pôs a casa na lista foi ideia do rapaz que lava a louça. O jornal quer a foto de quem criou. Ele está lá atrás, com as mãos na espuma, sem saber.",
+    "resumo": "soube que o melhor prato da casa era ideia de quem lavava a louça",
+    "escolhas": [
+      {
+        "texto": "Chamar o rapaz para a foto",
+        "resumo": "deu o crédito do prato a quem lavava a louça",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele apareceu com as mãos enrugadas e a touca torta. Hoje tem uma cozinha dele, a três ruas da sua. Vocês dividem o fornecedor de peixe.",
+          "efeitos": {
+            "eu.nome_no_oficio": 11,
+            "felicidade": 5,
+            "eu.fama": -1
+          }
+        }
+      },
+      {
+        "texto": "Sair na foto",
+        "resumo": "saiu na foto com o prato de outra pessoa",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ficou boa. Ele recortou, colou na geladeira da copa e pediu as contas em julho.",
+          "efeitos": {
+            "eu.fama": 5,
+            "dinheiro": 8000,
+            "eu.nome_no_oficio": -5,
+            "felicidade": -4,
+            "marcas": [
+              "remorso"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Promover sem contar ao jornal",
+        "resumo": "promoveu a cozinheiro quem lavava a louça",
+        "resultado": {
+          "texto": "\"A partir de amanhã, você pica.\" Ele picou melhor que todos. O jornal publicou um prato sem autor.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "dinheiro": -1000,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_frasco_sem_rotulo",
+    "idade": [
+      15,
+      40
+    ],
+    "onde": "qualquer",
+    "peso": 90,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "atleta"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "O treinador deixou um frasco sem rótulo na sua mochila. \"Todo mundo toma.\" A seletiva é em três semanas, e faltam quatro décimos de segundo.",
+    "resumo": "achou na mochila um frasco sem rótulo",
+    "escolhas": [
+      {
+        "texto": "Jogar no ralo",
+        "resumo": "jogou no ralo o frasco do treinador",
+        "costume": "firme",
+        "teste": {
+          "chance": 0.4
+        },
+        "sucesso": {
+          "texto": "Quatro décimos. Você fez três e meio. Em dezembro, dois da frente foram suspensos, e o telefone tocou.",
+          "efeitos": {
+            "eu.nome_no_oficio": 16,
+            "eu.fama": 6,
+            "felicidade": 6
+          },
+          "resumo": "recusou o doping e herdou a vaga"
+        },
+        "fracasso": {
+          "texto": "Você ficou de fora por quatro décimos limpos. Dormiu bem, o que não aparece em cronômetro nenhum.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": -1
+          },
+          "resumo": "recusou o doping e ficou de fora"
+        }
+      },
+      {
+        "texto": "Tomar",
+        "resumo": "tomou o que havia no frasco do treinador",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "Quatro décimos e meio. Medalha. Todo telefonema de número desconhecido ainda para o seu coração.",
+          "efeitos": {
+            "eu.fama": 8,
+            "dinheiro": 15000,
+            "eu.nome_no_oficio": 5,
+            "felicidade": -3
+          },
+          "resumo": "ganhou uma medalha com doping"
+        },
+        "fracasso": {
+          "texto": "O exame voltou. O seu nome sumiu da lista e apareceu em todas as outras.",
+          "efeitos": {
+            "eu.nome_no_oficio": -25,
+            "eu.fama": -6,
+            "felicidade": -10,
+            "eu.popularidade": -10,
+            "saude": -2
+          },
+          "resumo": "foi peg{o|a} no exame de doping"
+        }
+      },
+      {
+        "texto": "Denunciar",
+        "resumo": "denunciou o treinador do frasco",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O clube trocou de treinador e de fechadura. Alguns pararam de falar com você no vestiário; um deles, meses depois, agradeceu no estacionamento.",
+          "efeitos": {
+            "eu.nome_no_oficio": 7,
+            "felicidade": -1,
+            "colega.vinculo": -6,
+            "eu.popularidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "caprichar_no_oficio",
+    "onde": "qualquer",
+    "tipo": "acao",
+    "verbo": "trabalhar",
+    "rotulo": "caprichar no que faz",
+    "idade": [
+      16,
+      80
+    ],
+    "condicoes": {
+      "carreira": true,
+      "cargo": false
+    },
+    "texto": "Você passou o ano fazendo o de sempre melhor do que pediam. [Refez o que ninguém ia conferir.|Perguntou aos mais velhos e anotou.|Chegou antes, arrumou o canto de trabalho e saiu por último.|Aprendeu um jeito novo e desaprendeu dois ruins.] [Alguém reparou.|Ninguém disse nada, mas passaram a chamar você primeiro.|O seu nome apareceu numa conversa em que você não estava.]",
+    "resumo": "caprichou no ofício o ano inteiro",
+    "efeitos": {
+      "eu.nome_no_oficio": 4,
+      "saude": -0.4,
+      "felicidade": 0.3
+    }
+  },
+  {
+    "id": "a_proposta_do_outro_lado",
+    "onde": "qualquer",
+    "idade": [
+      24,
+      60
+    ],
+    "peso": 14,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": true,
+      "renda": {
+        "min": 12000
+      },
+      "eu.nome_no_oficio": {
+        "min": 68
+      },
+      "cargo": false,
+      "semMarcas": [
+        "servidor"
+      ]
+    },
+    "texto": "Ligaram do outro lado da rua, que é como todos chamam o concorrente. Ouviram falar do seu trabalho e oferecem um quarto a mais no salário. Pedem resposta até sexta.",
+    "resumo": "recebeu proposta de um concorrente pelo bom nome",
+    "escolhas": [
+      {
+        "texto": "Ir",
+        "resumo": "trocou de casa pelo dobro de respeito e um quarto a mais",
+        "resultado": {
+          "texto": "Na primeira manhã, já sabiam o seu nome e o seu café. O antigo chefe mandou uma mensagem curta, que você leu três vezes.",
+          "efeitos": {
+            "rendaFator": 1.25,
+            "chefe.vinculo": -12,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Contar ao chefe",
+        "resumo": "levou a proposta do concorrente ao próprio chefe",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Ele cobriu a oferta antes de você terminar a frase. Há meses sabia que esse dia vinha.",
+          "efeitos": {
+            "rendaFator": 1.18,
+            "felicidade": 2.5
+          },
+          "resumo": "usou uma proposta para ganhar aumento"
+        },
+        "fracasso": {
+          "texto": "\"Então vá\", ele disse, sem levantar os olhos. Você não foi. Ficou um silêncio novo entre as mesas.",
+          "efeitos": {
+            "chefe.vinculo": -8,
+            "felicidade": -3
+          },
+          "resumo": "mostrou a proposta e o chefe não cobriu"
+        }
+      },
+      {
+        "texto": "Ficar, e não contar a ninguém",
+        "resumo": "recusou em silêncio a proposta do concorrente",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você ficou por causa da equipe. A equipe soube, porque sempre sabe, e ninguém comentou, porque nunca comenta.",
+          "efeitos": {
+            "colega.vinculo": 6,
+            "eu.nome_no_oficio": 3,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fama_que_chega_antes",
+    "onde": "qualquer",
+    "idade": [
+      24,
+      62
+    ],
+    "peso": 14,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": true,
+      "renda": {
+        "min": 1
+      },
+      "eu.nome_no_oficio": {
+        "max": 44
+      },
+      "cargo": false
+    },
+    "texto": "Chegou gente nova na equipe, e em dois dias já tinham contado sobre você. Ninguém disse nada na sua frente. Só pararam de pedir a sua opinião.",
+    "resumo": "percebeu que falavam mal do seu trabalho",
+    "escolhas": [
+      {
+        "texto": "Consertar um erro antigo, à vista de todos",
+        "resumo": "voltou a um erro antigo e consertou",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Demorou três meses e não rendeu um centavo. Quem mais falava de você trouxe um café e deixou na sua mesa, sem comentar.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "felicidade": 1.5,
+            "saude": -1,
+            "dinheiro": -400
+          }
+        }
+      },
+      {
+        "texto": "Pôr a culpa em quem saiu",
+        "resumo": "pôs a culpa num colega que já tinha saído",
+        "resultado": {
+          "texto": "Colou por uma semana. O colega que saiu ainda almoça com metade do prédio.",
+          "efeitos": {
+            "eu.nome_no_oficio": -6,
+            "felicidade": -1.5,
+            "colega.vinculo": -8
+          }
+        }
+      },
+      {
+        "texto": "Trabalhar e deixar falarem",
+        "resumo": "trabalhou calad{o|a} enquanto falavam",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A conversa cansou antes de você. Não virou elogio, mas virou assunto velho.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "felicidade": -0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_aprendiz",
+    "onde": "qualquer",
+    "idade": [
+      34,
+      66
+    ],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": true,
+      "renda": {
+        "min": 1
+      },
+      "nivel": {
+        "min": 1
+      },
+      "eu.nome_no_oficio": {
+        "min": 55
+      },
+      "cargo": false,
+      "semMarcas": [
+        "deixou_aprendiz"
+      ]
+    },
+    "texto": "Puseram uma pessoa de dezenove anos para \"ficar olhando\" você trabalhar. Ela olha mesmo. Pergunta por que você faz a parte difícil primeiro, e você descobre que não sabe responder.",
+    "resumo": "ganhou um aprendiz de dezenove anos",
+    "escolhas": [
+      {
+        "texto": "Ensinar tudo, inclusive os erros",
+        "resumo": "ensinou o ofício inteiro a um aprendiz",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você contou o pior dia da sua carreira com detalhes. No fim do ano, ela fazia a parte difícil primeiro e sabia dizer por quê.",
+          "efeitos": {
+            "marcas": [
+              "deixou_aprendiz"
+            ],
+            "eu.nome_no_oficio": 6,
+            "felicidade": 3,
+            "dinheiro": -300
+          }
+        }
+      },
+      {
+        "texto": "Ensinar o básico",
+        "resumo": "ensinou só o básico a um aprendiz",
+        "resultado": {
+          "texto": "O resto ela aprendeu com outra pessoa, e o jeito dela hoje é o jeito da outra pessoa.",
+          "efeitos": {
+            "felicidade": -0.5,
+            "eu.nome_no_oficio": 1,
+            "saude": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Dar a ela o serviço chato",
+        "resumo": "deu o serviço chato a um aprendiz",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Você saiu mais cedo o ano todo. Ela saiu de vez em outubro.",
+          "efeitos": {
+            "felicidade": 1,
+            "eu.nome_no_oficio": -5,
+            "dinheiro": 300
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_aprendiz_voltou",
+    "onde": "qualquer",
+    "idade": [
+      50,
+      100
+    ],
+    "peso": 22,
+    "tensao": 2,
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "deixou_aprendiz",
+          "min": 10
+        }
+      ]
+    },
+    "texto": "Uma mulher de cabelo curto e crachá importante atravessou a rua só para falar com você. Era quem ficava olhando você trabalhar. \"Eu ainda faço a parte difícil primeiro\", ela disse.",
+    "resumo": "reencontrou quem aprendeu o ofício em outro tempo",
+    "escolhas": [
+      {
+        "texto": "Perguntar se ela já tem aprendiz",
+        "resumo": "soube que o ofício ensinado seguia adiante",
+        "resultado": {
+          "texto": "Tinha três. Um deles faz as perguntas que ela fazia. Vocês riram, com pena dela.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.nome_no_oficio": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir um favor para alguém da família",
+        "resumo": "pediu a quem ensinou uma vaga para um parente",
+        "resultado": {
+          "texto": "\"Manda vir segunda.\" Não perguntou o nome, a idade, nem o que sabia fazer.",
+          "efeitos": {
+            "filho.vinculo": 4,
+            "irmao.vinculo": 2,
+            "felicidade": 2,
+            "eu.popularidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que ela já era boa",
+        "resumo": "deu a uma antiga aprendiz o crédito inteiro",
+        "costume": "calado",
+        "resultado": {
+          "texto": "\"Eu só não atrapalhei.\" Ela discordou com a cabeça, e o sinal abriu.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_dia_de_oficio",
+    "idade": [
+      58,
+      72
+    ],
+    "onde": "qualquer",
+    "peso": 16,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": true,
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Você achou, no fundo da gaveta, a primeira coisa que usou no trabalho. Ainda serve. Quem senta ao lado nem tinha nascido quando você a comprou. {balanco}",
+    "resumo": "achou na gaveta a primeira ferramenta do ofício",
+    "trechos": {
+      "balanco": [
+        {
+          "se": {
+            "eu.nome_no_oficio": {
+              "min": 70
+            }
+          },
+          "texto": "Quando você fala, a sala ainda para."
+        },
+        {
+          "se": {
+            "eu.nome_no_oficio": {
+              "max": 38
+            }
+          },
+          "texto": "Faz tempo que ninguém pergunta o que você acha."
+        },
+        {
+          "texto": "Sabem o seu nome, e isso já é alguma coisa."
+        }
+      ]
+    },
+    "escolhas": [
+      {
+        "texto": "Dar a quem senta ao lado",
+        "resumo": "deu a primeira ferramenta a quem começava",
+        "costume": "presente",
+        "resultado": {
+          "texto": "\"É sério?\" Era. Na semana seguinte, você viu a coisa em cima da mesa, num lugar de honra, ao lado do grampeador.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "colega.vinculo": 5,
+            "eu.nome_no_oficio": 2
+          }
+        }
+      },
+      {
+        "texto": "Levar para casa",
+        "resumo": "levou para casa a primeira ferramenta do ofício",
+        "resultado": {
+          "texto": "Está na estante. As visitas perguntam o que é, e você leva uns vinte minutos.",
+          "efeitos": {
+            "felicidade": 2,
+            "saude": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Usar mais um ano",
+        "resumo": "usou por mais um ano a primeira ferramenta do ofício",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Quebrou em agosto, trabalhando, que é como você acha que tudo deveria quebrar.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "dinheiro": 2500,
+            "saude": -1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_diploma_de_saude",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      48
+    ],
+    "peso": 26,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "formado"
+      ],
+      "curso": "saude",
+      "renda": {
+        "max": 110000
+      },
+      "cargo": false,
+      "semMarcas": [
+        "aposentado",
+        "empreendedor",
+        "socio",
+        "herdeiro_negocio"
+      ]
+    },
+    "texto": "O diploma de saúde abre mais de uma porta, e você só tinha olhado para a primeira. Três colegas da turma ligaram na mesma semana, cada um puxando para um lado.",
+    "resumo": "ouviu três convites da turma da faculdade",
+    "escolhas": [
+      {
+        "texto": "Consultório de dentista",
+        "resumo": "foi trabalhar como dentista",
+        "resultado": {
+          "texto": "O primeiro paciente entrou de olhos fechados e saiu de olhos fechados. No fim, perguntou se já tinha começado.",
+          "efeitos": {
+            "emprego": "dentista",
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Ouvir gente, uma hora de cada vez",
+        "resumo": "foi trabalhar como psicólog{o|a}",
+        "resultado": {
+          "texto": "Uma sala, duas poltronas e uma caixa de lenços. No primeiro mês, quem usou os lenços foi você.",
+          "efeitos": {
+            "emprego": "psicologo",
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Cuidar de bicho",
+        "resumo": "foi trabalhar como veterinári{o|a}",
+        "resultado": {
+          "texto": "O primeiro paciente mordeu você. O segundo dormiu no seu colo. É mais ou menos assim até hoje.",
+          "efeitos": {
+            "emprego": "veterinario",
+            "felicidade": 3,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Ficar onde está",
+        "resumo": "seguiu no mesmo trabalho depois dos convites",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você agradeceu aos três. Na semana seguinte, fez o de sempre com mais gosto, como quem escolheu.",
+          "efeitos": {
+            "felicidade": 1.5,
+            "eu.nome_no_oficio": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_diploma_de_leis_e_contas",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      48
+    ],
+    "peso": 26,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "formado"
+      ],
+      "curso": "negocios",
+      "renda": {
+        "max": 110000
+      },
+      "cargo": false,
+      "semMarcas": [
+        "aposentado",
+        "empreendedor",
+        "socio",
+        "herdeiro_negocio"
+      ]
+    },
+    "texto": "Na festa de cinco anos da turma, um virou contador, outro delegado, e a que sentava na última fila é juíza. Todos perguntam o que você faz, com um interesse que dói um pouco.",
+    "resumo": "reencontrou a turma da faculdade",
+    "escolhas": [
+      {
+        "texto": "Estudar para juiz",
+        "resumo": "estudou para a magistratura",
+        "costume": "trabalho",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 80
+        },
+        "sucesso": {
+          "texto": "Três anos de lei seca, café e portas fechadas. No dia da posse, a toga pesava menos que os livros.",
+          "efeitos": {
+            "emprego": "juiz",
+            "marcas": [
+              "servidor"
+            ],
+            "felicidade": 5,
+            "saude": -1.5
+          },
+          "resumo": "virou juiz{|a} depois de três anos de estudo"
+        },
+        "fracasso": {
+          "texto": "Três anos de lei seca, café e portas fechadas. Faltaram dois pontos. Você sabe a Constituição de cor e ninguém pergunta.",
+          "efeitos": {
+            "felicidade": -4,
+            "saude": -1.5,
+            "inteligencia": 2
+          },
+          "resumo": "estudou três anos para a magistratura e não passou"
+        }
+      },
+      {
+        "texto": "Prestar para delegado",
+        "resumo": "prestou concurso para delegad{o|a}",
+        "costume": "risco",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 76
+        },
+        "sucesso": {
+          "texto": "Passou em todas as fases, inclusive a de correr. O primeiro plantão teve uma briga de vizinhos e uma galinha como prova.",
+          "efeitos": {
+            "emprego": "delegado",
+            "marcas": [
+              "servidor"
+            ],
+            "felicidade": 4,
+            "saude": 0.5
+          },
+          "resumo": "passou no concurso para delegad{o|a}"
+        },
+        "fracasso": {
+          "texto": "Reprovou na corrida, por onze segundos. A prova escrita, você gabaritou.",
+          "efeitos": {
+            "felicidade": -3,
+            "saude": 1
+          },
+          "resumo": "reprovou na corrida do concurso para delegad{o|a}"
+        }
+      },
+      {
+        "texto": "Pôr as contas dos outros em ordem",
+        "resumo": "foi trabalhar como contador{|a}",
+        "resultado": {
+          "texto": "O primeiro cliente trouxe tudo numa sacola. Você separou por cor e sentiu uma paz que não contou a ninguém.",
+          "efeitos": {
+            "emprego": "contador",
+            "felicidade": 1.5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que está bem assim",
+        "resumo": "disse à turma que estava bem onde estava",
+        "costume": "firme",
+        "resultado": {
+          "texto": "E, enquanto dizia, reparou que era verdade. Foi a conversa mais curta da festa.",
+          "efeitos": {
+            "felicidade": 2.5,
+            "eu.nome_no_oficio": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_diploma_de_engenharia",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      48
+    ],
+    "peso": 26,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "formado"
+      ],
+      "curso": "engenharia",
+      "renda": {
+        "max": 110000
+      },
+      "cargo": false,
+      "semMarcas": [
+        "aposentado",
+        "empreendedor",
+        "socio",
+        "herdeiro_negocio"
+      ]
+    },
+    "texto": "O diploma diz engenharia, e isso cabe em tudo: prédio, planilha, lavoura. Em casa, já pedem que você conserte o chuveiro.",
+    "resumo": "descobriu que o diploma servia para mais de um ofício",
+    "escolhas": [
+      {
+        "texto": "Desenhar casas",
+        "resumo": "foi trabalhar com projetos de arquitetura",
+        "resultado": {
+          "texto": "Você fez a segunda faculdade à noite, em cima da primeira. A casa inaugural foi a de um primo, que ainda reclama da escada.",
+          "efeitos": {
+            "emprego": "arquiteto",
+            "felicidade": 2.5,
+            "dinheiro": -3000
+          }
+        }
+      },
+      {
+        "texto": "Ir para a lavoura",
+        "resumo": "foi trabalhar como agrônom{o|a}",
+        "resultado": {
+          "texto": "No começo, a terra era um número de análise. Em dois anos, você sabia pelo cheiro, e o número confirmava.",
+          "efeitos": {
+            "emprego": "agronomo",
+            "felicidade": 2,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Contar com computadores",
+        "resumo": "foi trabalhar com dados",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 74
+        },
+        "sucesso": {
+          "texto": "Contrataram você para explicar por que as vendas caíam às quintas. Era o caminhão do lixo.",
+          "efeitos": {
+            "emprego": "cientista_dados",
+            "felicidade": 2.5
+          },
+          "resumo": "virou cientista de dados"
+        },
+        "fracasso": {
+          "texto": "O teste tinha quatro partes. Você foi bem em três, e a quarta era a que importava.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 1
+          },
+          "resumo": "não passou no teste para trabalhar com dados"
+        }
+      },
+      {
+        "texto": "Consertar o chuveiro e ficar",
+        "resumo": "seguiu no mesmo trabalho e consertou o chuveiro",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Queimou duas resistências. A família agora chama um eletricista, com muito respeito.",
+          "efeitos": {
+            "felicidade": 1.5,
+            "dinheiro": -150,
+            "eu.nome_no_oficio": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_diploma_de_tecnologia",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      48
+    ],
+    "peso": 26,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "formado"
+      ],
+      "curso": "tecnologia",
+      "renda": {
+        "max": 110000
+      },
+      "cargo": false,
+      "semMarcas": [
+        "aposentado",
+        "empreendedor",
+        "socio",
+        "herdeiro_negocio"
+      ]
+    },
+    "texto": "Uma empresa que você usa todo dia abriu uma vaga com um nome comprido em inglês. Embaixo, em letra pequena, está escrito o que é: achar sentido em montanhas de números.",
+    "resumo": "achou uma vaga de nome comprido",
+    "escolhas": [
+      {
+        "texto": "Mandar o currículo",
+        "resumo": "tentou uma vaga de cientista de dados",
+        "costume": "risco",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 74
+        },
+        "sucesso": {
+          "texto": "Você passou em cinco entrevistas. Na última, perguntaram qual fruta seria. \"Depende da amostra.\" Contrataram na hora.",
+          "efeitos": {
+            "emprego": "cientista_dados",
+            "felicidade": 4
+          },
+          "resumo": "virou cientista de dados depois de cinco entrevistas"
+        },
+        "fracasso": {
+          "texto": "Cinco entrevistas, uma fruta e um e-mail automático. Você respondeu ao e-mail automático, com educação.",
+          "efeitos": {
+            "felicidade": -2.5,
+            "inteligencia": 1
+          },
+          "resumo": "ouviu não depois de cinco entrevistas"
+        }
+      },
+      {
+        "texto": "Ir para o mercado financeiro",
+        "resumo": "foi trabalhar com investimentos",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 78
+        },
+        "sucesso": {
+          "texto": "Trocaram o moletom por uma camisa e os erros de código por erros de milhões. Paga melhor.",
+          "efeitos": {
+            "emprego": "analista_investimentos",
+            "felicidade": 1.5,
+            "saude": -1
+          },
+          "resumo": "virou analista de investimentos"
+        },
+        "fracasso": {
+          "texto": "\"Você é muito técnico.\" Você ficou a semana inteira pensando se aquilo era defeito.",
+          "efeitos": {
+            "felicidade": -2
+          },
+          "resumo": "ouviu que era técnic{o|a} demais para o banco"
+        }
+      },
+      {
+        "texto": "Ensinar a turma da noite",
+        "resumo": "foi dar aula de computação",
+        "resultado": {
+          "texto": "Vinte e dois alunos cansados e uma senhora de setenta que queria falar com o neto. No fim do ano, ela corrigia os outros.",
+          "efeitos": {
+            "emprego": "professor",
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Fechar a página",
+        "resumo": "fechou a página da vaga e seguiu a vida",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A vaga reapareceu em março, com um nome ainda mais comprido. Você sorriu e fechou de novo.",
+          "efeitos": {
+            "felicidade": 1.5,
+            "saude": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_diploma_de_artes",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      48
+    ],
+    "peso": 26,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "formado"
+      ],
+      "curso": "artes",
+      "renda": {
+        "max": 110000
+      },
+      "cargo": false,
+      "semMarcas": [
+        "aposentado",
+        "empreendedor",
+        "socio",
+        "herdeiro_negocio"
+      ]
+    },
+    "texto": "A formação em artes e comunicação rendeu um portfólio, três amigos para sempre e a pergunta do seu tio: \"mas trabalha com quê?\"",
+    "resumo": "pensou no que fazer com um diploma de artes",
+    "escolhas": [
+      {
+        "texto": "Contar o que os outros escondem",
+        "resumo": "foi trabalhar como jornalista",
+        "resultado": {
+          "texto": "A primeira matéria foi sobre um buraco. O buraco tinha onze anos, um nome e um contrato. Taparam em uma semana.",
+          "efeitos": {
+            "emprego": "jornalista",
+            "felicidade": 2.5,
+            "eu.nome_no_oficio": 2
+          }
+        }
+      },
+      {
+        "texto": "Fazer o país cantar um refrão",
+        "resumo": "foi trabalhar como publicitári{o|a}",
+        "resultado": {
+          "texto": "Três palavras e uma musiquinha. O seu tio cantarola no banho e ainda pergunta com que você trabalha.",
+          "efeitos": {
+            "emprego": "publicitario",
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Desenhar espaços",
+        "resumo": "foi trabalhar com arquitetura",
+        "resultado": {
+          "texto": "Mais dois anos de estudo e uma maquete que ocupou a sala. O gato morou nela, no segundo andar.",
+          "efeitos": {
+            "emprego": "arquiteto",
+            "felicidade": 2.5,
+            "dinheiro": -3000
+          }
+        }
+      },
+      {
+        "texto": "Responder \"com o que aparece\"",
+        "resumo": "seguiu trabalhando com o que aparecia",
+        "costume": "folga",
+        "resultado": {
+          "texto": "\"E aparece?\" Aparece. Nem sempre na hora, o que também é uma forma de arte.",
+          "efeitos": {
+            "felicidade": 2,
+            "dinheiro": 600
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_diploma_de_professor",
+    "onde": "qualquer",
+    "idade": [
+      23,
+      48
+    ],
+    "peso": 26,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": [
+        "formado"
+      ],
+      "curso": "educacao",
+      "renda": {
+        "max": 110000
+      },
+      "cargo": false,
+      "semMarcas": [
+        "aposentado",
+        "empreendedor",
+        "socio",
+        "herdeiro_negocio"
+      ]
+    },
+    "texto": "A universidade abriu seleção, e a escola do bairro também. Uma quer a sua cabeça; a outra, a sua paciência. O Itamaraty quer as duas, e mais quatro idiomas.",
+    "resumo": "viu três seleções abertas para quem ensinava",
+    "escolhas": [
+      {
+        "texto": "A universidade",
+        "resumo": "tentou uma vaga de professor{|a} na universidade",
+        "costume": "trabalho",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 78
+        },
+        "sucesso": {
+          "texto": "Prova escrita, prova didática e uma banca que não piscava. No fim, a mais séria piscou.",
+          "efeitos": {
+            "emprego": "professor_universitario",
+            "marcas": [
+              "servidor"
+            ],
+            "felicidade": 4
+          },
+          "resumo": "passou na seleção da universidade"
+        },
+        "fracasso": {
+          "texto": "Ficou em segundo. Havia uma vaga. A banca foi muito gentil, o que foi pior.",
+          "efeitos": {
+            "felicidade": -3,
+            "inteligencia": 1
+          },
+          "resumo": "ficou em segundo na seleção da universidade"
+        }
+      },
+      {
+        "texto": "A escola do bairro",
+        "resumo": "foi dar aula na escola do bairro",
+        "costume": "presente",
+        "resultado": {
+          "texto": "No primeiro dia, uma aluna perguntou se você ia ficar. Os outros três não tinham ficado. Você ficou.",
+          "efeitos": {
+            "emprego": "professor",
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "O Itamaraty",
+        "resumo": "tentou a carreira de diplomata",
+        "costume": "risco",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 82
+        },
+        "sucesso": {
+          "texto": "Passou. A primeira missão foi carimbar passaportes num porão; a segunda, um jantar em que ninguém disse o que queria.",
+          "efeitos": {
+            "emprego": "diplomata",
+            "marcas": [
+              "servidor"
+            ],
+            "felicidade": 5
+          },
+          "resumo": "virou diplomata"
+        },
+        "fracasso": {
+          "texto": "A prova tinha uma pergunta em francês sobre um tratado de 1494. Você respondeu em português, com emoção.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 2
+          },
+          "resumo": "não passou na prova para diplomata"
+        }
+      },
+      {
+        "texto": "Nenhuma das três",
+        "resumo": "deixou passar as três seleções",
+        "resultado": {
+          "texto": "Você leu os editais como quem lê cardápio de restaurante caro. Estava com fome de outra coisa.",
+          "efeitos": {
+            "felicidade": 1.5,
+            "saude": 0.5
+          }
+        }
+      }
+    ]
+  }
+]

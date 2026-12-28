@@ -131,7 +131,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   mundo-das-empresas.ts o grupo no mundo: a filial lá fora (o país, o mercado de lá, o ciclo de lá), o tamanho de cada país e do planeta, as fatias de cada país, setor e do mundo, os funcionários e o grupo diante do planeta, os 10 mais ricos e as 10 maiores
   negocio.ts           o negócio de cada empresa: caixa, demanda, capacidade e obra, preço, salário, qualidade, marca, verbas; o ano (vendas, custos, imposto, dividendos, o caixa que não fecha), a concorrente que reage, o crédito do banco, os mercados de cada setor (a teia de aranha da oferta e do preço), os empregos da cidade e as decisões da folha
   bens.ts              imóveis, veículos, luxo e mídia: comprar, financiar, morar, alugar, vender; o ano dos bens
-  carreira.ts          profissões (mundo.json › carreiras): vaga, cargo, promoção em pirâmide, fama
+  carreira.ts          profissões (mundo.json › carreiras): vaga, cargo, promoção em pirâmide, fama; o emprego que uma cena dá (efeito `emprego`) e o nome no ofício
   mudanca.ts           mudar de cidade: a prévia (despesa, salário, chance, quem fica longe), a troca do lugar inteiro com a causa, o par que decide, a casa que fica e a cidade de quem herda
   fora.ts              morar em outro país: a cidade, o custo de vida, o salário e o desemprego de lá pela renda real por pessoa, o visto, a vaga na área e as marcas do lugar (`exterior`, `pais_rico`, `comunidade`, `fala_portugues`); a mudança em si é de `mudanca.ts`
   poder.ts             influência, eleições, mandato, popularidade, queda do cargo

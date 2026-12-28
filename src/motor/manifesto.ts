@@ -175,6 +175,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   // carreira escolhida na folha Carreira: profissão, cargo, fama
   'eu.carreira',
   'eu.nivel',
+  'eu.nome_no_oficio',
   'eu.ocupacao',
   'eu.setor',
   'eu.servidor',
@@ -408,6 +409,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.popularidade'], 'poder: a imagem pesa em toda eleição e começa o mandato; baixa, derruba o cargo', true),
   ...ler(['eu.cargo', 'eu.mandato'], 'poder: salário, fim do mandato e reeleição', true),
   ...ler(['eu.carreira', 'eu.nivel'], 'carreira: cargo, promoção, salário e fama', true),
+  ...ler(['eu.nome_no_oficio'], 'carreira: o nome na área pesa na promoção, na demissão e na próxima vaga', true),
   ...ler(['pais.impulso'], 'país: o decreto empurra o crescimento, a inflação e a dívida', true),
   ...ler(['pais.crescimento'], 'país: a fase do ciclo, salários, empresas, desemprego, inflação e aprovação', true),
   ...ler(['pais.desemprego'], 'país: demissão e recolocação, vaga, pobreza e aprovação', true),
@@ -743,7 +745,7 @@ export const ETAPAS_DO_ANO = [
     // Quem tem cargo (mandato, coroa, Regime) vive do cargo: nem o setor nem a demissão o alcançam.
     // Quem tem fortuna perde o emprego sem perder o sustento: a história é outra (o patrimônio).
     // O chefe magoado demite mais fácil.
-    le: ['eu.custo', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
+    le: ['eu.custo', 'eu.nome_no_oficio', 'eu.carreira', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
       // O salário anda com o que cada pessoa do país produz (a tendência sem a gente a mais: pais.ts › tendenciaDe).
       'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza'],
     escreve: ['eu.custo', 'eu.renda', 'agenda'],
@@ -753,8 +755,8 @@ export const ETAPAS_DO_ANO = [
     nome: 'a carreira: promoção, fama e o fim da carreira',
     // No cargo, a carreira para; com a coroa ou o Regime, ela fica para trás (o cargo vitalício vira o trabalho).
     // O chefe que gosta de quem joga promove mais; o sonho de virar estrela dá a garra no palco (bloco S1).
-    le: [...ESFERAS, 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
-    escreve: ['eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor'],
+    le: [...ESFERAS, 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
+    escreve: ['eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor'],
   },
   {
     id: 'poder',

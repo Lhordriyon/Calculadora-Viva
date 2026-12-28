@@ -754,7 +754,7 @@
     "sucesso": {
       "texto": "Estava lá. Você releu sete vezes. Estabilidade, plano de saúde e um crachá que você vai usar até no mercado.",
       "resumo": "passou no concurso",
-      "efeitos": {
+      "efeitos": {"emprego": "servidor_publico",
         "renda": { "definir": 72000 },
         "marcas": ["servidor"],
         "removerMarcas": ["concurseiro"],

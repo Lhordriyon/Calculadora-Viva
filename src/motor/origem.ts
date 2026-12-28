@@ -262,6 +262,7 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   eu.n['aparencia'] = Math.round(limitar(base('aparencia', 50, 14) + traco.aparencia, 8, 97));
   // A imagem pública nasce no meio: quem a lê conta 50 quando ela falta, e a primeira mudança partia do zero.
   eu.n['popularidade'] = 50;
+  eu.n['nome_no_oficio'] = 50;
 
   // O parto: prematuro em 1 de cada 10 nascimentos, mais nas famílias pobres e nas mães muito novas ou mais velhas.
   // Nasce com menos saúde, e o conteúdo lê a marca (o peito que chia, o pediatra que acompanha).

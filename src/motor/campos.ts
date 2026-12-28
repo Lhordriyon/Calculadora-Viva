@@ -95,6 +95,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** Profissão escolhida na folha Carreira (id de mundo.json › carreiras) e o cargo nela (0 = o primeiro). */
   carreira: { tipo: 'texto', sistema: 'carreira' },
   nivel: { tipo: 'num', sistema: 'carreira', limites: [0, 5] },
+  /** O nome no ofício (0 a 100, 50 no começo): o que quem trabalha na área diz de você. Pesa na promoção, na demissão e na próxima vaga. */
+  nome_no_oficio: { tipo: 'num', sistema: 'carreira', limites: [0, 100] },
   /**
    * O lugar no país (lugar.ts): a faixa da riqueza de quem joga (e da família, na juventude) na do país, de 0 (os 10%
    * mais pobres) a 9 (a pessoa mais rica do país), e a mais alta a que chegou. O motor escreve; o conteúdo lê.

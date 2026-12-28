@@ -22,6 +22,7 @@ import { definirNumero, definirTexto, ganhar, perder, somar, somarQualidade } fr
 import { criarPersonagem, morrerPersonagem, promover } from './pessoas.ts';
 import { abrirPromissoria, fecharPromissoria, pagarPromissoria, promissoriasCom, prorrogarPromissoria } from './promissorias.ts';
 import { inteiro } from './rng.ts';
+import { empregarPorEfeito } from './carreira.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
 export interface ContextoEfeito {
@@ -62,6 +63,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     if (v) somar(e, reg, 'eu', at, v);
   }
   const eu = e.entidades['eu']!;
+  const setorAntes = eu.t['setor'];
   // A cidade muda antes do resto: a renda e a despesa que a cena define são as de lá.
   if (ef.mudarCidade) mudarPorEfeito(e, c, reg, ef.mudarCidade, origem);
   // Ninguém reina de longe: a coroa e o Regime trazem quem mora fora de volta.
@@ -137,6 +139,11 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     definirNumero(e, reg, 'eu', 'nivel', 0);
   }
   if (trocou && !(ef.marcas ?? []).includes('salario_em_dolar')) perder(e, reg, 'eu', 'salario_em_dolar');
+  // O emprego da história é uma profissão: tem cargo, promoção e nome na área. A marca de servidor, que a cena já deu, volta.
+  if (ef.emprego) {
+    empregarPorEfeito(e, c, reg, ef.emprego, ef.renda !== undefined ? (eu.n['renda'] ?? 0) : null, setorAntes);
+    for (const m of ['servidor', 'salario_em_dolar']) if (ef.marcas?.includes(m)) ganhar(e, reg, 'eu', m, origem);
+  }
 
   if (ef.transferir) {
     const t = ef.transferir;

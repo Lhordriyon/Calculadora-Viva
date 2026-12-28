@@ -635,13 +635,18 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   if (reinava && morto && morto.vivo === false) morto.q[reinava] = { v: 1, ano: e.ano, idade, causa: abertura.id };
   // A imagem pública começa no meio (quem nasce também): sem ela, o primeiro ano a levava para perto de zero.
   eu.n['popularidade'] = 50;
+  eu.n['nome_no_oficio'] = 50;
 
   // ---- o que a história lembra
   const reg: Mudanca[] = [];
   if (espolio.deixou >= 1) ganhar(e, reg, 'eu', 'herdou', abertura.id);
   e.entidades['eu']!.q['dinastia'] = { v: geracao, ano: e.ano, idade, causa: abertura.id };
   if (idade >= 22) ganhar(e, reg, 'eu', 'independente', abertura.id);
-  if (idade >= 23 && (classe >= 3 || (eu.n['inteligencia'] ?? 0) >= 60)) ganhar(e, reg, 'eu', 'formado', abertura.id);
+  if (idade >= 23 && (classe >= 3 || (eu.n['inteligencia'] ?? 0) >= 60)) {
+    ganhar(e, reg, 'eu', 'formado', abertura.id);
+    // Diploma tem curso: sem ele, quem herdava não podia exercer profissão nenhuma das que pedem faculdade.
+    if (!eu.t['curso']) definirTexto(e, reg, 'eu', 'curso', velho.t['curso'] || 'negocios');
+  }
   if (velho.q['empreendedor'] || velho.q['socio'] || velho.q['herdeiro_negocio'] || e.entidades['empresa']) ganhar(e, reg, 'eu', 'negocio_familiar', abertura.id);
 
   const antepassado: Antepassado = {

@@ -26,6 +26,15 @@ interface Props {
 const porMes = (anual: number): string => `${formatarDinheiro(anual / 12)}/mês`;
 const pct = (p: number): string => `${Math.round(p * 100)}%`;
 
+/** O que a área diz do seu trabalho (e o que isso muda), sem número: a folha não é um painel. */
+function nomeNaArea(n: number): string {
+  if (n >= 75) return 'Na sua área, o seu nome abre portas: a promoção vem mais fácil.';
+  if (n >= 58) return 'Na sua área, falam bem do seu trabalho.';
+  if (n > 42) return 'Na sua área, ainda estão formando opinião sobre você.';
+  if (n > 25) return 'Na sua área, falam mal do seu trabalho: subir ficou mais difícil.';
+  return 'Na sua área, o seu nome fecha portas: na próxima lista de cortes, ele vem cedo.';
+}
+
 /** O motivo que agrupa as fechadas: a idade, a influência e o ano da eleição viram um motivo só (o número de cada uma está na lista inteira). */
 function motivoDoGrupo(m: string): string {
   if (m.startsWith('só entre')) return 'só para outras idades';
@@ -63,6 +72,7 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
           <p class="nota">
             {nomeDoCargo(atual, nivel, g)} · {porMes(renda)}
           </p>
+          <p class="nota">{nomeNaArea(eu.n['nome_no_oficio'] ?? 50)}</p>
           <ol class="degraus" aria-label="Cargos">
             {atual.cargos.map((c, i) => (
               <li key={c} class={i === nivel ? 'atual' : i < nivel ? 'feito' : ''}>

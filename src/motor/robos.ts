@@ -50,6 +50,8 @@ export const ESTRATEGIAS = ['primeira', 'cautelosa', 'arriscada', 'aleatoria'] a
 export type Estrategia = (typeof ESTRATEGIAS)[number];
 
 const HORIZONTE_MARCA = 10;
+/** Quanto o gosto pesa na escolha do curso e do primeiro emprego, na mesma nota das outras coisas. */
+const PESO_DA_VOCACAO = 14;
 const HORIZONTE_RENDA = 5;
 const REAIS_POR_PONTO = 2000;
 const VINCULO_POR_PONTO = 3;
@@ -191,6 +193,10 @@ export function valorEfeitos(ef: Efeitos | undefined, e: EstadoVida, c: Conteudo
     const porAno = c.marcas[m]?.porAno;
     if (porAno && m in eu.q) v -= valorAtributos(porAno) * HORIZONTE_MARCA;
   }
+  // O curso e o emprego também são gosto: a vocação da vida pesa, e os robôs não viram todos médicos.
+  const curso = ef['eu.curso'];
+  if (curso && typeof curso === 'object' && 'definir' in curso) v += (vocacao(e.semente, String(curso.definir)) - 1) * PESO_DA_VOCACAO;
+  if (ef.emprego) v += (vocacao(e.semente, typeof ef.emprego === 'string' ? ef.emprego : ef.emprego[0]!) - 1) * PESO_DA_VOCACAO;
   if (ef.morte) v -= 200;
   return v;
 }
@@ -494,6 +500,17 @@ const pode = (e: EstadoVida, c: Conteudo, op: Operacao): boolean => motivoParaNa
 const FAMA_DO_SONHO = 60;
 
 /** Vagas: a cautelosa busca estabilidade e salário, a arriscada o topo mais alto (palco, mercado), a aleatória sorteia. */
+/**
+ * A vocação de cada vida (0,2 a 1,8 por profissão, tirada da semente, sem mexer no sorteio): gente de verdade não escolhe
+ * só pelo salário, e sem isso os robôs passavam por meia dúzia das 49 profissões.
+ */
+export function vocacao(semente: number, carreira: string): number {
+  let h = (semente ^ 0x9e3779b9) >>> 0;
+  for (let i = 0; i < carreira.length; i++) h = Math.imul(h ^ carreira.charCodeAt(i), 0x01000193) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  return 0.2 + (((h ^ (h >>> 13)) >>> 0) / 4294967296) * 1.6;
+}
+
 function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {
   if (e.idade < 17 || e.idade > 58) return [];
   const eu = e.entidades['eu']!;
@@ -514,11 +531,11 @@ function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng
     if (aleatorio(rng) < (atual ? 0.06 : 0.25)) alvo = sortear(rng, vagas);
   } else if (estrategia === 'cautelosa') {
     if (!atual || (eu.n['nivel'] ?? 0) >= atual.cargos.length - 1) {
-      const nota = (k: (typeof vagas)[number]) => chanceDeEntrar(e, k) * salarioDoCargo(k, 1) * (k.estavel ? 1.4 : 1);
+      const nota = (k: (typeof vagas)[number]) => chanceDeEntrar(e, k) * salarioDoCargo(k, 1) * (k.estavel ? 1.4 : 1) * vocacao(e.semente, k.id) ** 2;
       alvo = [...vagas].sort((a, b) => nota(b) - nota(a))[0];
     }
   } else if (!atual?.fama && e.idade <= 40) {
-    const nota = (k: (typeof vagas)[number]) => chanceDeEntrar(e, k) * k.salario[1];
+    const nota = (k: (typeof vagas)[number]) => chanceDeEntrar(e, k) * k.salario[1] * vocacao(e.semente, k.id) ** 2;
     alvo = [...vagas].sort((a, b) => nota(b) - nota(a))[0];
   }
   if (!alvo) return [];

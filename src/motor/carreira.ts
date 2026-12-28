@@ -15,7 +15,7 @@ import { momentoDoPais } from './pais.ts';
 import type { DefCarreira } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { verbaDe } from './pesquisa.ts';
-import { fatorDoChefe, GARRA_DO_SONHO, PIRAMIDE, PIRAMIDE_DA_FAMA } from './regras.ts';
+import { fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA } from './regras.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
@@ -73,7 +73,7 @@ export function chanceDeEntrar(e: EstadoVida, def: DefCarreira): number {
   const talento = e.entidades['eu']!.n[def.talento] ?? 50;
   const fase = momentoDoPais(e);
   // Quem conhece gente entra mais fácil: a influência pessoal (os laços fortes e a fama) abre a porta.
-  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1)));
+  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * (e.entidades['eu']!.t['setor'] === def.setor ? fatorDoNome(e.entidades['eu']!.n['nome_no_oficio'] ?? 50).vaga : 1) * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1)));
 }
 
 /** Já tentou uma vaga neste ano (as tentativas ficam no livro). */
@@ -113,6 +113,31 @@ export function largarEmprego(e: EstadoVida, reg: Mudanca[]): void {
   perder(e, reg, 'eu', 'salario_em_dolar');
 }
 
+/** Entra na profissão pelo primeiro cargo, por qualquer porta (a seleção da folha ou a cena que deu o emprego). O salário fica com quem chama. */
+function entrarNaProfissao(e: EstadoVida, reg: Mudanca[], def: DefCarreira, setorAntes = e.entidades['eu']!.t['setor']): void {
+  const eu = e.entidades['eu']!;
+  // O nome é da área: quem muda de ramo começa quase do zero, para o bem e para o mal.
+  if (setorAntes !== def.setor) somar(e, reg, 'eu', 'nome_no_oficio', (50 - (eu.n['nome_no_oficio'] ?? 50)) * (1 - NOME_QUE_VAI_JUNTO));
+  largarEmprego(e, reg);
+  definirTexto(e, reg, 'eu', 'ocupacao', noGenero(def.nome, eu.genero));
+  definirTexto(e, reg, 'eu', 'setor', def.setor);
+  definirTexto(e, reg, 'eu', 'carreira', def.id);
+}
+
+/** O emprego que uma cena deu (efeito `emprego`): a profissão começa, com o salário da cena ou, sem ele, o do primeiro cargo. */
+export function empregarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], quais: string | readonly string[], renda: number | null, setorAntes: string | undefined): void {
+  const eu = e.entidades['eu']!;
+  const defs = (typeof quais === 'string' ? [quais] : quais).map((x) => defCarreira(c, x)).filter((x) => x !== undefined);
+  const def = defs.find((d) => !d.requisitos || atende(d.requisitos, e)) ?? defs.at(-1);
+  if (!def || eu.t['cargo']) return;
+  const setor = eu.t['setor'];
+  if (eu.t['carreira'] !== def.id) entrarNaProfissao(e, reg, def, setorAntes);
+  // Quem trabalha no setor de outro (o programador do banco) fica com o setor que a cena disse.
+  if (renda !== null && setor) definirTexto(e, reg, 'eu', 'setor', setor);
+  const fora = nacaoOndeMora(e, c);
+  definirNumero(e, reg, 'eu', 'renda', renda ?? Math.round(salarioDoCargo(def, 0) * (fora ? salarioDaNacao(fora) : 1) * indiceDeSalarios(e)));
+}
+
 /** Faz a operação (já conferida) e devolve o texto e o resumo da entrada. */
 export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira, reg: Mudanca[], origem: number): { texto: string; resumo: string } {
   const eu = e.entidades['eu']!;
@@ -135,10 +160,7 @@ export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira,
           : `Tentou pela ${vez}ª vez uma vaga de ${nome}, e não foi desta vez.`;
     return { texto, resumo };
   }
-  largarEmprego(e, reg);
-  definirTexto(e, reg, 'eu', 'ocupacao', nome);
-  definirTexto(e, reg, 'eu', 'setor', def.setor);
-  definirTexto(e, reg, 'eu', 'carreira', def.id);
+  entrarNaProfissao(e, reg, def);
   const fora = nacaoOndeMora(e, c);
   const salario = salarioDoCargo(def, 0) * (fora ? salarioDaNacao(fora) : 1);
   definirNumero(e, reg, 'eu', 'renda', Math.round(salario * indiceDeSalarios(e)));
@@ -163,6 +185,8 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
   const alvo = trabalhando && def?.fama ? (def.fama * nivel) / Math.max(1, ultimo) : 0;
   const fama = eu.n['fama'] ?? 0;
   if (Math.abs(alvo - fama) >= 0.5) somar(e, reg, 'eu', 'fama', (alvo - fama) * (alvo > fama ? 0.35 : 0.08), 'carreira');
+  const nome = eu.n['nome_no_oficio'] ?? 50;
+  if (Math.abs(nome - 50) >= 1) somar(e, reg, 'eu', 'nome_no_oficio', (50 - nome) * NOME_ESFRIA, 'carreira');
   // Quem tem coroa, Regime ou ilha larga a carreira de antes: o cargo virou o trabalho, e a renda é a dele (D-04).
   const politico = c.mundo.cargos.find((k) => k.id === eu.t['cargo']);
   if (politico?.esfera === 'vitalicio' && def) {
@@ -202,7 +226,7 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
   const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).promocao : 1;
   // Quem sonha em virar estrela treina mais, ensaia mais e aparece mais: sobe com o dobro da chance no palco (bloco S1).
   const garra = def.fama && eu.q['projeto_estrela'] ? GARRA_DO_SONHO : 1;
-  const chance = Math.min(0.9, Math.max(0, def.promocao * (1 + (talento - 60) / 80) * piramide * verbaDe(e, def.verba) * doChefe * garra));
+  const chance = Math.min(0.9, Math.max(0, def.promocao * (1 + (talento - 60) / 80) * piramide * verbaDe(e, def.verba) * doChefe * garra * fatorDoNome(eu.n['nome_no_oficio'] ?? 50).promocao));
   if (aleatorio(e.rng) >= chance) return;
   const sobe: Mudanca[] = [];
   const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'carreira:promocao', texto: '' });

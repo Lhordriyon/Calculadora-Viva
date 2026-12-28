@@ -854,3 +854,15 @@ export const DEFESA = {
   },
   paz: { relacao: 5 },
 } as const;
+
+/** O nome no ofício (I-250): 50 não muda nada; 100 dobra a chance de subir e corta a de ser demitido; 0 faz o contrário. */
+export function fatorDoNome(nome: number): { promocao: number; demissao: number; vaga: number } {
+  const n = (nome - 50) / 50;
+  return { promocao: 1 + n * (n > 0 ? 1 : 0.7), demissao: 1 - n * 0.6, vaga: 1 + n * 0.4 };
+}
+
+/** O nome esfria: a cada ano, volta esta parte do caminho até o meio (quem para de cuidar dele vira mais um). */
+export const NOME_ESFRIA = 0.07;
+
+/** Quanto do nome vai junto quando se troca de profissão fora do setor. */
+export const NOME_QUE_VAI_JUNTO = 0.3;

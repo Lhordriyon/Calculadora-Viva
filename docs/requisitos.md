@@ -201,3 +201,7 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Quem mora fora não disputa eleição, perde o concurso e compra imóvel na terra natal | agente (28/12, I-23) | o cargo e o concurso são daqui; imóvel lá fora pediria outro mercado |
 | A criança que herda em outro país volta para a terra da família | agente (28/12, I-23) | as histórias de infância são do Brasil, e quem cria é a família que ficou |
 | O costume não aparece como número nem barra | agente (28/12, I-286) | vida contada, não jogo de gestão |
+| O emprego que uma cena dá é uma profissão da lista, com cargo e promoção | agente (28/12, I-250) | a história e a folha Carreira eram dois sistemas; 37% dos anos de trabalho não tinham profissão |
+| O nome no ofício é um só, da área atual, volta ao meio 7% ao ano e aparece em palavras, sem número | agente (28/12, I-250) | é o que falta entre a escolha no trabalho e a promoção; um número na tela viraria barra para encher |
+| Quem muda de área leva 30% do nome | agente (28/12, I-250) | recomeçar precisa custar, e também aliviar quem tem fama ruim |
+| Os robôs do túnel têm vocação tirada da semente | agente (28/12, I-250) | escolhendo só pelo salário, 13 das 49 profissões nunca eram jogadas |

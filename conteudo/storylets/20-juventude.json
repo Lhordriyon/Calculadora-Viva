@@ -29,7 +29,7 @@
         "resumo": "começou a trabalhar de carteira assinada no telemarketing",
         "resultado": {
           "texto": "Carteira assinada, vale-refeição e um fone que aperta a orelha oito horas por dia.",
-          "efeitos": {
+          "efeitos": {"emprego": "telemarketing",
             "renda": { "definir": 26000 },
             "felicidade": -2,
             "marcas": ["clt"],
@@ -42,7 +42,7 @@
         "resumo": "virou entregador{|a} de aplicativo",
         "resultado": {
           "texto": "Liberdade de horário, chuva na cara e uma bag térmica nas costas. O patrão é um algoritmo.",
-          "efeitos": {
+          "efeitos": {"emprego": "entregador",
             "renda": { "definir": 32000 },
             "felicidade": 1,
             "marcas": ["entregador"],
@@ -72,7 +72,7 @@
         "bloqueio": "a família não tem negócio",
         "resultado": {
           "texto": "Salário de parente: pontual, curto e com sermão incluído. Mas você aprende tudo por dentro.",
-          "efeitos": {
+          "efeitos": {"emprego": "vendedor",
             "renda": { "definir": 30000 },
             "felicidade": -1,
             "qualidades": { "balcao": 1 },
@@ -187,7 +187,7 @@
     "id": "formatura",
     "idade": [21, 30],
     "marco": true,
-    "condicoes": { "marcaHa": [{ "marca": "cursando", "min": 4 }] },
+    "condicoes": { "curso": true, "marcaHa": [{ "marca": "cursando", "min": 4 }] },
     "valores": { "festa": 5000 },
     "texto": "Formatura! A comissão quer {festa} pela festa com DJ, fotógrafo e um bolo de cinco andares.",
     "resumo": "chegou ao fim da faculdade",
@@ -241,7 +241,7 @@
         "sucesso": {
           "texto": "Aprovad{o|a}! O Diário Oficial nunca foi tão emocionante.",
           "resumo": "passou no concurso público",
-          "efeitos": {
+          "efeitos": {"emprego": "servidor_publico",
             "renda": { "definir": 75000 },
             "felicidade": 8,
             "removerMarcas": ["concurseiro"],
@@ -312,7 +312,7 @@
         "resumo": "largou as entregas por um emprego fixo",
         "resultado": {
           "texto": "Você pendurou a bag e foi trabalhar numa loja. A chuva agora é só paisagem.",
-          "efeitos": {
+          "efeitos": {"emprego": "vendedor",
             "renda": { "definir": 24000 },
             "removerMarcas": ["entregador"],
             "marcas": ["clt"],
@@ -906,7 +906,7 @@
         "sucesso": {
           "texto": "Publicidade de xampu, convite para festa e uma legião de haters dedicados.",
           "resumo": "virou influencer em tempo integral",
-          "efeitos": {
+          "efeitos": {"emprego": "influenciador",
             "renda": { "definir": 90000 },
             "felicidade": 6,
             "marcas": ["influencer"],

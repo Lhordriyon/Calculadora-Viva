@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Morar%20em%20outro%20pa%C3%ADs-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1240-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Um%20of%C3%ADcio%20de%20verdade-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1301-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,21 @@
 
 ---
 
-## 🆕 Morar em outro país · 28/12/2026
+## 🆕 Um ofício de verdade · 28/12/2026
+
+A história dava o emprego, mas ele não virava profissão. Você se formava em medicina, fazia a residência e continuava sem cargo e sem promoção. Agora todo trabalho leva a algum lugar.
+
+- **O emprego da história é a sua profissão.** Residência, trainee, escola, concurso, telemarketing: cada um tem cargos para subir. Os anos de trabalho com profissão passaram de 63% para 95%.
+- **49 profissões, um dilema em cada uma.** A dose que você não entendeu na letra do médico, o pênalti que não foi, a parede torta que ninguém vai ver, a fonte que o juiz quer que você entregue.
+- **O seu nome na área.** O que você faz no trabalho corre entre os colegas. Nome bom traz promoção, segura o emprego na crise e abre a próxima vaga. Nome ruim faz o contrário. A folha Carreira diz o que falam de você.
+- **O diploma abre mais de uma porta.** Quem se formou em saúde pode ir para o consultório, para a terapia ou para os bichos. São três caminhos para cada curso.
+- **Quem você ensinou volta.** Um aprendiz de 19 anos pode atravessar a rua para falar com você décadas depois.
+
+**Para testar:** aceite um emprego que a história oferecer, abra a folha Carreira e escolha "caprichar no que faz" por alguns anos.
+
+**O que ainda não veio:** a faculdade por dentro (as matérias, os colegas, o estágio que decide o emprego) é a próxima frente. Depois, a velhice.
+
+## Morar em outro país · 28/12/2026
 
 Dava para mandar uma empresa ao mundo inteiro, mas você nunca saía do Brasil. Agora sai.
 

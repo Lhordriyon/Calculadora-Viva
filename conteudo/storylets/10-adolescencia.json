@@ -210,7 +210,7 @@
         "sucesso": {
           "texto": "Estreou no profissional, fez um gol de cabeça e virou figurinha. Das difíceis.",
           "resumo": "largou a escola e estreou no futebol profissional",
-          "efeitos": {
+          "efeitos": {"emprego": "jogador_futebol",
             "felicidade": 10,
             "dinheiro": 30000,
             "renda": { "definir": 150000 },

@@ -556,7 +556,7 @@
         "resumo": "aceitou um papel na novela por indicação",
         "resultado": {
           "texto": "Você estreou na novela das sete. A crítica chamou de \"nepotismo com bom timing\". O público gostou.",
-          "efeitos": {
+          "efeitos": {"emprego": "ator",
             "eu.carreira": { "definir": "ator" },
             "eu.nivel": { "definir": 1 },
             "eu.setor": { "definir": "cultura" },
@@ -572,7 +572,7 @@
         "teste": { "atributo": "aparencia", "dificuldade": 60 },
         "sucesso": {
           "texto": "Você passou no teste sem dizer o sobrenome. Quando descobriram, já era tarde para chamar de indicação.",
-          "efeitos": {
+          "efeitos": {"emprego": "ator",
             "eu.carreira": { "definir": "ator" },
             "eu.nivel": { "definir": 1 },
             "eu.setor": { "definir": "cultura" },
@@ -928,7 +928,7 @@
         "resumo": "prestou a escola militar",
         "resultado": {
           "texto": "Cabelo raspado, farda e alvorada às cinco. Você é bom nisso, e isso assusta um pouco.",
-          "efeitos": {
+          "efeitos": {"emprego": "militar",
             "saude": 4,
             "eu.influencia": 2,
             "eu.carreira": { "definir": "militar" },

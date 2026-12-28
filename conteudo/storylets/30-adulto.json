@@ -176,7 +176,7 @@
         "resumo": "virou motorista de aplicativo", "costume": "trabalho",
         "resultado": {
           "texto": "Você conhece agora a cidade inteira e o humor de cada passageiro.",
-          "efeitos": { "renda": { "definir": 28000 }, "saude": -2, "eu.setor": { "definir": "transporte" } }
+          "efeitos": { "emprego": "motorista_app", "renda": { "definir": 28000 }, "saude": -2, "eu.setor": { "definir": "transporte" } }
         }
       },
       {

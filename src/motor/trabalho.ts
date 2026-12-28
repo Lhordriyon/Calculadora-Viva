@@ -16,7 +16,7 @@ import { apertoDoSetor } from './negocio.ts';
 import { faseDe, tendenciaDe, taxaDaPopulacao, type Momento } from './pais.ts';
 import { patrimonioDe, patrimonioTotal } from './campos.ts';
 import { somar } from './livro.ts';
-import { ANOS_DE_RESERVA, CHANCE_APERTO_NEGOCIO, DEMISSAO_JOGADOR, fatorDoChefe, IDADE_APOSENTADORIA, VARIACAO_NEGOCIO } from './regras.ts';
+import { ANOS_DE_RESERVA, CHANCE_APERTO_NEGOCIO, DEMISSAO_JOGADOR, fatorDoChefe, fatorDoNome, IDADE_APOSENTADORIA, VARIACAO_NEGOCIO } from './regras.ts';
 import { aleatorio, normal } from './rng.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
@@ -79,7 +79,7 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
   const chefe = e.entidades['chefe'];
   const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).demissao : 1;
   // O setor que construiu demais demite mais (negocio.ts › anoDosSetores).
-  const chance = DEMISSAO_JOGADOR * lugar * (1 + (fase.desemprego - 1) * sente) * doChefe * apertoDoSetor(e, eu.t['setor']);
+  const chance = DEMISSAO_JOGADOR * lugar * (1 + (fase.desemprego - 1) * sente) * doChefe * apertoDoSetor(e, eu.t['setor']) * (eu.t['carreira'] ? fatorDoNome(eu.n['nome_no_oficio'] ?? 50).demissao : 1);
   if (aleatorio(e.rng) < chance) agendarJa(e, c, patrimonioTotal(e) >= FORTUNA_PARA_NAO_PRECISAR ? 'demissao_com_fortuna' : 'demissao', causaDaFase(e));
 }
 

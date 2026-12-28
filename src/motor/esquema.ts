@@ -161,6 +161,11 @@ const EFEITOS_FIXOS = {
   /** Multiplica a renda (corte de salário, proposta melhor): 0,8 = −20%. */
   rendaFator: z.number().min(0).max(3).optional(),
   renda: Ajuste.optional(),
+  /**
+   * O emprego que a história dá vira a profissão de quem joga (mundo.json › carreiras): cargo, promoção, nome na área e
+   * cenas. Numa lista, vale a primeira cujos requisitos a pessoa cumpre (a última, se nenhuma). Sem `renda`, o salário é o do primeiro cargo.
+   */
+  emprego: z.union([id, z.array(id).min(2)]).optional(),
   custo: Ajuste.optional(),
   /** Soma ao custo anual uma fração do patrimônio de agora (o padrão de vida que sobe com o que se tem). */
   custoDoPatrimonio: z.number().gt(0).max(0.2).optional(),
