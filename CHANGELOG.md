@@ -8,7 +8,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 - **O voto aparece mais:** o primeiro voto tem a vez no ano dele, e a eleição geral pesa mais no sorteio. Em 200 vidas, de 0,3 para 1 voto por vida.
 - **A primeira vez no cheque especial vira linha**, com quanto o banco cobriu. A dívida aparecia sem ninguém contar.
-- A etiqueta do ano diz "patrimônio no ano", para não parecer efeito da escolha ao lado. A escola assiste ao lançamento do satélite um ano depois, e o texto diz isso. O "primeiro ano" só vem aos 6 ou 7.
+- A etiqueta do ano diz "no ano", para não parecer efeito da escolha ao lado. A escola assiste ao lançamento do satélite um ano depois, e o texto diz isso. O "primeiro ano" só vem aos 6 ou 7.
 
 ## A faculdade por dentro · 28/12/2026
 
