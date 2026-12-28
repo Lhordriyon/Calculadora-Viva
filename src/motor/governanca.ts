@@ -20,7 +20,7 @@ import { jogadasDoNegocio } from './diretoria.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada } from './livro.ts';
 import { ehOperacaoDeNegocio, entradaQueMudou, motivoParaNaoOperarNegocio, operarNegocio, type OperacaoNegocio } from './negocio.ts';
 import { aleatorio, criarRng, misturar, sortear } from './rng.ts';
-import { donaDe, empresasDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
+import { caixaSolto, donaDe, empresasDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
 import type { Ativo, Parceiro } from './constantes.ts';
 import { analiseDoCade } from './demonstracoes.ts';
 import { aEmpresa, alvoDaAquisicao, custoDaAquisicao, motivoParaNaoOperarEmpresa, operarEmpresa, precoDaAquisicao, type OperacaoEmpresa } from './empresa.ts';
@@ -113,7 +113,7 @@ const CHANCE_DA_COMPRA = 0.4;
 function crescimentoDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg: Mudanca[], jaExpandiu: boolean, origem: number, crivo = false): string[] {
   const resumos: string[] = [];
   const rng = criarRng(misturar(e.semente, e.ano, 3313, emp.registro ?? 0));
-  const caixa = (): number => Math.max(0, emp.n['caixa'] ?? 0);
+  const caixa = (): number => caixaSolto(e, emp);
   const nomeDaUnidade = (): string => {
     const u = c.setores.get(emp.t['setor'] ?? '')?.unidade;
     return `${u?.f ? 'uma' : 'um'} ${u?.nome ?? 'unidade'}`;
@@ -217,7 +217,7 @@ function crescimentoDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg
 /** Com a carta branca, a diretoria cuida do caixa: o aporte que pede e a sobra que manda para cima (o que der). */
 function caixaDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg: Mudanca[], origem: number): string[] {
   const resumos: string[] = [];
-  const caixa = Math.max(0, emp.n['caixa'] ?? 0);
+  const caixa = caixaSolto(e, emp);
   const custo = Math.max(0, (emp.n['receita'] ?? 0) - (emp.n['lucro'] ?? 0));
   if (custo < 1) return resumos;
   const dona = donaDe(emp);
@@ -225,7 +225,7 @@ function caixaDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg: Muda
   // Com sócia, o aporte diluiria quem não pôs dinheiro: isso é decisão dos sócios, não da diretoria.
   const temSocia = (emp.n['participacao_socia'] ?? 0) > 0;
   if (caixa < custo * RESERVA_MINIMA && mae && mae.vivo !== false && !temSocia) {
-    const pedido = Math.round(Math.min(custo * RESERVA_MINIMA - caixa, Math.max(0, mae.n['caixa'] ?? 0) * 0.25));
+    const pedido = Math.round(Math.min(custo * RESERVA_MINIMA - caixa, caixaSolto(e, mae) * 0.25));
     const op: OperacaoGrupo = { tipo: 'transferirCaixa', de: mae.id, para: emp.id, valor: pedido };
     if (pedido >= 1000 && motivoParaNaoOperarGrupo(e, c, op) === null) {
       operarGrupo(e, c, op, reg, origem);

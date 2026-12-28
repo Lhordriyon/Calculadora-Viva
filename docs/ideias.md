@@ -2154,3 +2154,26 @@ Pedido do dono: "expandir o algoritmo de observação do player e do game com IA
 - **I-268 · A vida de quem joga também é inspecionada.** No aparelho, sem nomes nem textos: o que o inspetor achou vai junto quando a pessoa exporta.
 
 Feito em 28/12: as quatro. A rede do mundo ganhou da régua na dívida e na empresa e empatou no resto; imaginar décadas e comparar versões não ganharam e saíram.
+
+## Dinheiro com dono: a auditoria externa de 27/12 (28/12/2026)
+
+Uma auditoria da versão `fcb066f` trouxe 13 defeitos e 10 decisões em aberto. Os 13 procediam.
+
+- **I-269 · Uma conta só do dinheiro preso.** A garantia de uma obra pública e o bônus da pesquisa têm dono. Dividendo, salário, recompra, aporte, obra e compra leem a mesma conta; só as contas do ano podem usar.
+- **I-270 · A parte que chega por dois caminhos.** O preço de uma fração leva as empresas de baixo, e encerrar a sócia não apaga a parte que se tinha por ela.
+- **I-271 · Quem paga a recompra.** Com pouca ação à venda, comprar rende mais voto que cancelar. A tela diz onde a parte chegaria pelo outro caminho e separa "falta dinheiro" de "ninguém quer vender".
+- **I-272 · O texto diz o que a conta diz.** Centavos, porcentagens próximas e plural pelo número que se lê.
+
+Feito em 28/12: as quatro.
+
+Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo responde, sem motor novo):
+
+- **I-273 · Quem paga as ações.** Escolher, antes de confirmar, entre a empresa e a dona dela, com o voto de cada caminho lado a lado.
+- **I-274 · A cisão.** Separar uma empresa em duas e, um ano depois, a antiga subsidiária decide se continua comprando de quem a vendeu.
+- **I-275 · O conselho presta contas.** Cada proposta com a previsão, e um ano depois o que se previu ao lado do que aconteceu.
+- **I-276 · Quem fica com a descoberta.** Uma empresa financia, outra opera, e uma comunidade pede acesso: vender só numa região, abrir ou esperar.
+- **I-277 · A herança que ninguém quer tocar.** Um filho recusa o cargo, o outro sabe tocar a fábrica e precisa de renda. Treinar, contratar gestão ou vender uma parte.
+- **I-278 · O turno da noite.** Alguém da família trabalha à noite e quer estudar: mudar a escala, aceitar prazo maior, contratar ou perder a matrícula.
+- **I-279 · O boato que volta corrigido.** Uma notícia pela metade corre pelos círculos; corrigir em particular, abrir os papéis ou calar para proteger alguém.
+- **I-280 · A cadeia de fornecedores.** Peça importada, contrato em real e venda a prazo: outro fornecedor, estoque ou renegociar o prazo.
+- **I-281 · A última janela de abastecimento.** Manter a base distante com peça de reserva, remessa periódica ou menos serviço.

@@ -138,7 +138,7 @@ export { NOME_DA_AREA };
 /** Passar o que as frentes montaram de uma empresa a outra: de graça quando as duas são só suas; com sócios em alguma, a que recebe paga o valor. */
 export function precoDaTroca(e: EstadoVida, x: Entidade): number {
   const dona = donaDasFrentes(e);
-  return !dona || dona.id === x.id || (parteEfetiva(e, dona) > 0.99999 && parteEfetiva(e, x) > 0.99999) ? 0 : Math.round(valorDasFrentes(dona));
+  return !dona || dona.id === x.id || (parteEfetiva(e, dona) > 1 - 1e-9 && parteEfetiva(e, x) > 1 - 1e-9) ? 0 : Math.round(valorDasFrentes(dona));
 }
 
 export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, reg: Mudanca[], origem: number): { texto: string; resumo: string } {

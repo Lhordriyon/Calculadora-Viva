@@ -1,4 +1,4 @@
-import { donaDe, empresasDe, parteEfetiva, refDaEmpresa, reservaOperacional } from './campos.ts';
+import { caixaSolto, donaDe, empresasDe, parteEfetiva, refDaEmpresa, reservaOperacional } from './campos.ts';
 import { movimentar } from './economia.ts';
 import { definirNumero, definirTexto, perder, somar } from './livro.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -80,7 +80,7 @@ export function remunerar(e: EstadoVida, reg: Mudanca[], x: Entidade, resultado:
 
 export function distribuicao(e: EstadoVida, x: Entidade, lucro: number, custos: number): number {
   const caixa = Math.max(0, x.n['caixa'] ?? 0);
-  if (!sisicAtivo(e)) return Math.min(caixa, lucro * (x.n['retirada'] ?? 0));
+  if (!sisicAtivo(e)) return Math.min(caixaSolto(e, x), lucro * (x.n['retirada'] ?? 0));
   // A controladora financia novos mercados. A empresa com fila retém mais para a obra.
   if (donaDe(x) === 'eu') return 0;
   const fila = (x.n['demanda'] ?? 0) > (x.n['capacidade'] ?? 0);

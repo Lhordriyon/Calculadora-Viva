@@ -4,6 +4,22 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Dinheiro com dono · 28/12/2026
+
+Uma auditoria externa da versão de 27/12 apontou 13 defeitos (D01 a D13) e 10 decisões (R01 a R10). Os 13 procediam e estão corrigidos (I-269 a I-272).
+
+- **D01 e D04, o dinheiro preso (`campos.ts › presoDe`, `caixaSolto`):** a garantia de obra e o bônus da pesquisa entram na reserva operacional, que todo dividendo, salário, recompra e aporte já lê. As ordens diretas (mover caixa, obra, unidade, compra, quitar) leem `caixaSolto`. As contas do ano ainda podem usar a garantia.
+- **D05, o bônus por empresa (`empresa.fr_bonus_ciencia`):** a reserva era uma só, no país. O save antigo continua valendo para a empresa que estava nele. Numa fusão, o bônus, os contratos e as garantias seguem com quem ficou.
+- **D02, o preço de uma fração (`grupo.ts › precoDaParticipacao`):** leva as empresas de baixo, como a outra tela já fazia.
+- **D03, encerrar a sócia (`societario.ts › liberarParticipadas`):** a parte dela passa a quem era dono dela.
+- **D06 e D07, centavos e frações:** o dividendo chega ao centavo a cada dono, e o livro guarda a mudança pequena de participação.
+- **D08 e D09, a recompra (`controle.ts`):** a remessa é recalculada a cada passo e cobre o que falta; 1% de R$ 1 milhão custa R$ 10.000, e não R$ 10.001.
+- **D10 a D13, os textos:** porcentagens próximas nunca se invertem; "2 milhões", "0 pessoas" e "cem vezes" saem certos.
+- **Decisões:** a rede de países só troca de empresa de graça quando não há sócio nenhum (R01); a recompra compara os dois caminhos pelo que está à venda (R02) e separa dinheiro de oferta (R03); o bônus de dono olha a melhor entre as que podem pagar (R04), com a régua antiga só para a empresa dela (R05); três editais por ano (R06); o gasto miúdo nas frentes, até um centésimo de milésimo do PIB, continua fora do teto de obras do ano: mil deles não chegam a 1% do PIB (R07); disputar tudo mostra o que ficou de fora (R08); o texto do portão das 100 subsidiárias diz "chega a 100" (R10). A R09 é uma medição e segue no túnel.
+- **O inspetor** aprendeu dois erros: a ordem que gasta dinheiro preso e o singular no lugar do plural.
+- **Tela:** com a letra em 1,45, os eventos com o texto rolando por dentro foram de 28,8% para 21,2%.
+- **Teste:** `auditoria-de-dezembro.test.ts`, um caso por defeito.
+
 ## O jogo que se examina · 28/12/2026
 
 O Observatório passa a procurar erros (I-265 a I-268).

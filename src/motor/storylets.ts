@@ -250,7 +250,7 @@ function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ct
   const eu = e.entidades['eu']!;
   const patrimonio = Math.max(0, patrimonioTotal(e));
   const naConta = Math.max(0, eu.n['dinheiro'] ?? 0);
-  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta) }));
+  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: o.motivo?.includes('R$') ? o.texto : precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta) }));
 }
 
 /**

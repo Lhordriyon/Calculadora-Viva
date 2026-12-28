@@ -44,7 +44,7 @@ import { diluirPeloAporte, liberarParticipadas, mudarDona, refDaPessoa } from '.
 import { exteriorNaEmpresa } from './diplomacia.ts';
 import { influenciaNegocios } from './influencia.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
-import { valorDasFrentes, valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
+import { caixaSolto, valorDasFrentes, valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, investidoDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
 import { frentesSairam, jaContou, oQueTemNasFrentes, passarFrentes } from './frentes.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
 import type { Ativo } from './constantes.ts';
@@ -448,6 +448,9 @@ export function precoSemOCaixa(emp: Entidade, base: number, fator: number): numb
   return caixa + (base - caixa) * fator;
 }
 
+/** Vender esta fração leva a empresa inteira? Sobrar menos de meio por cento é não sobrar nada. */
+export const vendeInteira = (parte: number, fracao: number): boolean => parte * (1 - Math.min(1, Math.max(0, fracao))) < 0.005;
+
 /** Vende esta fração da parte de quem joga, pelo valor de agora vezes o prêmio, menos o desconto da dependência. Vendeu tudo, a empresa sai da vida. Devolve o preço. */
 export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premio = 1, id = PRINCIPAL): number {
   const emp = empresaDe(e, id);
@@ -456,10 +459,10 @@ export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premi
   const vendida = parte * Math.min(1, Math.max(0, fracao));
   // Na saída integral as filhas passam aos sócios. Na parcial, a fração
   // indireta vendida com a controladora também precisa ser paga. O que ela montou nas frentes vai com ela, e entra nos dois.
-  const base = Math.max(0,emp.n.valor ?? 0) + (parte-vendida < .005 ? valorDasFrentes(emp) : valorDasParticipacoes(e,emp));
+  const base = Math.max(0,emp.n.valor ?? 0) + (vendeInteira(parte, fracao) ? valorDasFrentes(emp) : valorDasParticipacoes(e,emp));
   const preco = precoSemOCaixa(emp, base, premio * (1 - descontoDaDependencia(e, id))) * vendida;
   receberPelaVenda(e, reg, emp, preco);
-  if (parte - vendida < 0.005) encerrar(e, reg, id);
+  if (vendeInteira(parte, fracao)) encerrar(e, reg, id);
   else somar(e, reg, id, 'participacao', -vendida);
   return preco;
 }
@@ -877,7 +880,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     // A compradora paga do caixa dela; o que faltar, quem joga põe.
     const custo = custoDaAquisicao(e, id, fracao);
     const temAlvo = alvoDaAquisicao(e, id) !== undefined;
-    if (custo > liquidoDe(e) + (temAlvo ? Math.max(0, emp.n['caixa'] ?? 0) : 0) + 0.5) return `precisa de ${formatarDinheiro(custo)}`;
+    if (custo > liquidoDe(e) + (temAlvo ? caixaSolto(e, emp) : 0) + 0.5) return `precisa de ${formatarDinheiro(custo)}`;
     if (temAlvo && !lugarLivre(e)) return `o grupo já tem ${MAX_EMPRESAS} empresas: a comprada continua sendo uma empresa`;
     if (fezNoAno(e, 'empresa:adquirir')) return 'uma tentativa por ano';
   }
@@ -895,7 +898,7 @@ export function motivoParaNaoOperarEmpresa(e: EstadoVida, c: Conteudo, op: Opera
     // Com a concorrente de verdade, a oferta vai à bolsa dela, tenha ou não dono à vista.
     if (!alvo && (id !== PRINCIPAL || !dono || dono.vivo === false)) return 'a concorrência não tem dono à vista';
     if ((emp.n['valor'] ?? 0) < MINIMO_AQUISICAO) return `a empresa precisa valer ${formatarDinheiro(MINIMO_AQUISICAO)}`;
-    if (custoDaOpa(e, id) > liquidoDe(e) + (alvo ? Math.max(0, emp.n['caixa'] ?? 0) : 0) + 0.5) return `precisa de ${formatarDinheiro(custoDaOpa(e, id))}`;
+    if (custoDaOpa(e, id) > liquidoDe(e) + (alvo ? caixaSolto(e, emp) : 0) + 0.5) return `precisa de ${formatarDinheiro(custoDaOpa(e, id))}`;
     if (alvo && !lugarLivre(e)) return `o grupo já tem ${MAX_EMPRESAS} empresas: a comprada continua sendo uma empresa`;
     if (ofertaRecente(e)) return `uma oferta a cada ${BOLSA.anosEntreOfertas} anos`;
   }
@@ -989,12 +992,12 @@ function comprarAConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: En
       resumo: `teve a compra de ${nomeDela} barrada pelo Cade`,
     };
   }
-  const falta = Math.max(0, preco - Math.max(0, emp.n['caixa'] ?? 0));
+  const falta = Math.max(0, preco - caixaSolto(e, emp));
   if (falta > 0) porNaEmpresa(e, c, reg, id, tirarDeQuemJoga(e, reg, falta, id), falta, true);
   // O caixa da compradora paga quem vendeu: o dono, na conta dele, ou o mercado; o valor dela desce o mesmo tanto (a
   // comprada entra pela parte dela, sem contar duas vezes).
   // Quem vendeu (o dono, ou os acionistas) recebe pela economia: a fortuna de quem é de fora da família não é modelada.
-  const pago = Math.min(preco, Math.max(0, emp.n['caixa'] ?? 0));
+  const pago = Math.min(preco, caixaSolto(e, emp));
   somar(e, reg, id, 'caixa', -pago, 'aquisicao', 'mercado');
   somar(e, reg, id, 'valor', -Math.min(pago, Math.max(0, emp.n['valor'] ?? 0)), 'empresa');
   const nome = alvo.nome;
@@ -1313,7 +1316,7 @@ function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorv
   // O negócio da absorvida vem junto: o caixa (dinheiro trocando de mão dentro do grupo), a estrutura, a obra e os
   // clientes (a sinergia mexe na demanda); a qualidade e a marca viram a média pelo valor.
   // O recebível passa à sucessora. Baixar a fatura depois não repete a venda.
-  for (const k of ['receber_v','base_v','divida']) if (b.n[k]) {
+  for (const k of ['receber_v','base_v','divida','fr_bonus_ciencia']) if (b.n[k]) {
     somar(e,reg,alvo,k,b.n[k]!,'fusao');
     definirNumero(e,reg,absorvida,k,0,'fusao');
   }
@@ -1322,6 +1325,9 @@ function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorv
     for (const k of ['produto_v','idade_v','atendidos_v','clientes_h']) definirNumero(e,reg,alvo,k,b.n[k] ?? 0,'fusao');
   }
   if (a.t.modelo_v) definirTexto(e,reg,alvo,'modelo_v','');
+  // Os contratos com o governo, as garantias e o bônus da pesquisa seguem com quem ficou.
+  const pais = e.entidades['pais'];
+  for (const k of Object.keys(pais?.t ?? {})) if (/^ft_(lic[dg]_|extra_de$|operadora$)/.test(k) && pais!.t[k] === refDaEmpresa(b)) definirTexto(e, reg, 'pais', k, refDaEmpresa(a));
   const caixaDela = b.n['caixa'] ?? 0;
   if (caixaDela !== 0) {
     somar(e, reg, absorvida, 'caixa', -caixaDela, 'fusao', alvo);

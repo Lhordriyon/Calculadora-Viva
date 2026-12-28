@@ -10,7 +10,7 @@ import { CRIVO, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA, sobADupla 
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { percentual } from '../motor/controle.ts';
-import { donaDe, empresaDoRegistro, empresasDe, parteEfetiva, refDaEmpresa } from '../motor/campos.ts';
+import { caixaSolto, presoDe, donaDe, empresaDoRegistro, empresasDe, parteEfetiva, refDaEmpresa } from '../motor/campos.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import { concorrentesNoSetor, partesDoMercado } from '../motor/concorrentes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -96,7 +96,8 @@ function lerValor(texto: string): number {
  * no valor que você digitar ou pelos atalhos; o botão diz o que acontece com os sócios.
  */
 function MoverCaixa({ vida, conteudo, aoOperar, de }: Base & { de: Entidade }) {
-  const caixa = Math.max(0, Math.floor(de.n['caixa'] ?? 0));
+  const caixa = Math.floor(caixaSolto(vida, de));
+  const preso = presoDe(vida, de);
   const mae = donaDe(de)[0] === '#' ? empresaDoRegistro(vida, donaDe(de)) : undefined;
   const filhas = empresasDe(vida).filter((x) => donaDe(x) === refDaEmpresa(de));
   const destinos: { id: string; nome: string }[] = [
@@ -117,7 +118,7 @@ function MoverCaixa({ vida, conteudo, aoOperar, de }: Base & { de: Entidade }) {
   return (
     <>
       <p class="nota">
-        <b>Mover caixa.</b> {aEmpresa(de, 'A')} tem {formatarDinheiro(caixa)} em caixa.
+        <b>Mover caixa.</b> {aEmpresa(de, 'A')} tem {formatarDinheiro(caixa)} {preso >= 1 ? `livres. Outros ${formatarDinheiro(preso)} estão presos em garantia de obra ou na pesquisa.` : 'em caixa.'}
       </p>
       <label class="nota rotulo-campo">
         Para

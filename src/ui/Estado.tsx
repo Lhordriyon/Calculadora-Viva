@@ -79,8 +79,10 @@ export function Ministerios(p: PropsDaFrente) {
 export function Licitacoes(p: PropsDaFrente) {
   const { vida, conteudo } = p;
   const [preco, setPreco] = useState<PrecoDoLance>('justo');
+  const [pedidos, setPedidos] = useState<string[]>([]);
   const editais = editaisDoAno(vida, conteudo);
   const contratos = conteudo.frentes.obras.filter((o) => emContrato(vida, o.id));
+  const ficaram = editais.filter((x) => pedidos.includes(x.obra.id) && num(vida, `lance_${x.obra.id}`) !== vida.ano);
   const abertos = editais.filter((x) => motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'lance', id: x.obra.id, preco }) === null);
   return (
     <>
@@ -109,9 +111,14 @@ export function Licitacoes(p: PropsDaFrente) {
         <p class="nota">{PRECOS_DO_LANCE[preco].frase}</p>
       </div>
       {abertos.length > 1 && (
-        <button type="button" class="botao" style="margin-bottom: 10px" onClick={() => p.aoOperar(abertos.map((x): Operacao => ({ tipo: 'frente', acao: 'lance', id: x.obra.id, preco })))}>
+        <button type="button" class="botao" style="margin-bottom: 10px" onClick={() => (setPedidos(abertos.map((x) => x.obra.id)), p.aoOperar(abertos.map((x): Operacao => ({ tipo: 'frente', acao: 'lance', id: x.obra.id, preco }))))}>
           Disputar os {abertos.length} de uma vez
         </button>
+      )}
+      {ficaram.length > 0 && (
+        <p class="aviso" role="status">
+          {pedidos.length - ficaram.length} de {pedidos.length} disputados. Ficou de fora: {ficaram.map((x) => `${x.obra.nome} (${motivoParaNaoOperar(vida, conteudo, { tipo: 'frente', acao: 'lance', id: x.obra.id, preco }) ?? 'ainda dá para disputar'})`).join('; ')}.
+        </p>
       )}
       {editais.map((x) => (
         <div class="bem-meu" key={x.obra.id}>

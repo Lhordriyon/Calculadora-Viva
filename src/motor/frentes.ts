@@ -56,18 +56,8 @@ export function impostoDoParado(e: EstadoVida): void {
   }
 }
 
-/** Quanto do que uma licitação paga por ano fica de garantia, presa até o contrato acabar. */
-export const GARANTIA = 0.05;
-/** O caixa desta empresa preso como garantia de contratos públicos (dela ou de quem ela afiançou). */
-export function garantiasDe(e: EstadoVida, x: Entidade): number {
-  const t = paisDe(e).t;
-  const ref = refDaEmpresa(x);
-  let v = 0;
-  for (const k in t) if (k.startsWith('ft_licg_') && t[k] === ref) v += Math.round(num(e, `licv_${k.slice(8)}`) * GARANTIA);
-  return v;
-}
 /** O que uma empresa pode gastar sem mexer na reserva dela nem nas garantias. */
-export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x) - garantiasDe(e, x));
+export const livreDe = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - reservaOperacional(e, x));
 
 /** A dona do que as frentes montaram (a rede de países, o espaço, as patentes), enquanto for do grupo (I-251, I-252). */
 export const donaDasFrentes = (e: EstadoVida): Entidade | undefined => empresasDe(e).find((x) => valorDasFrentes(x) > 0);

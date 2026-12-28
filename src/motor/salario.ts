@@ -3,10 +3,9 @@
  * bons, que ele aceita, divide, deixa na empresa ou manda para a pesquisa. A conta do salário é de mandato-sisic.ts ›
  * remunerar, no ano de cada empresa; aqui ficam a escolha, a oferta do bônus e o que cada resposta muda.
  */
-import { bonusDaPesquisa } from './ciencia.ts';
 import { empresaDoRegistro, empresasDe, donaDe, refDaEmpresa } from './campos.ts';
 import { movimentar } from './economia.ts';
-import { decisao, livreDe, operadora, porNum, porTxt } from './frentes.ts';
+import { decisao, livreDe, operadora } from './frentes.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
 import { sisicAtivo } from './mandato-sisic.ts';
 import { formatarDinheiro as reais } from './texto.ts';
@@ -62,16 +61,19 @@ function quemOfereceu(e: EstadoVida, de: string): Entidade | undefined {
 export function anoDoSalario(e: EstadoVida): void {
   const eu = e.entidades['eu']!;
   if (e.idade < 18) return;
+  if (e.ano - (eu.n['fr_bonus_ano'] ?? 0) < 2) return;
+  // A régua é de cada empresa. A de antes era uma só, de quem joga: vale para a que está na última oferta.
+  const antiga = eu.n['fr_melhor_lucro'] ? e.historico.findLast((h) => h.ref === 'frente:oferta_de_bonus')?.texto : undefined;
+  const melhorDe = (x: Entidade): number => x.n['fr_melhor_lucro'] ?? (antiga?.startsWith(`${x.nome} teve`) ? eu.n['fr_melhor_lucro']! : 0);
+  const quanto = (x: Entidade): number => Math.round(Math.min((x.n['lucro'] ?? 0) * 0.12, livreDe(e, x) * 0.25));
+  // Oferece a de maior lucro entre as que têm o que oferecer: a líder num ano comum não cala a que teve o melhor ano dela.
   const emp = empresasDe(e)
-    .filter(podePagarSalario)
-    .sort((a, b) => (b.n['lucro'] ?? 0) - (a.n['lucro'] ?? 0))[0];
+    .filter((x) => podePagarSalario(x) && (x.n['lucro'] ?? 0) >= 60_000 && x.n['lucro']! > melhorDe(x) * 1.1 && quanto(x) >= 1000)
+    .sort((a, b) => b.n['lucro']! - a.n['lucro']!)[0];
   if (!emp) return;
-  const lucro = emp.n['lucro'] ?? 0;
-  // A régua é de cada empresa; a de antes era uma só, de quem joga.
-  const melhor = emp.n['fr_melhor_lucro'] ?? eu.n['fr_melhor_lucro'] ?? 0;
-  if (lucro < 60_000 || lucro <= melhor * 1.1 || e.ano - (eu.n['fr_bonus_ano'] ?? 0) < 2) return;
-  const valor = Math.round(Math.min(lucro * 0.12, livreDe(e, emp) * 0.25));
-  if (valor < 1000) return;
+  const lucro = emp.n['lucro']!;
+  const melhor = melhorDe(emp);
+  const valor = quanto(emp);
   const reg: Mudanca[] = [];
   definirNumero(e, reg, emp.id, 'fr_melhor_lucro', Math.round(lucro));
   definirNumero(e, reg, 'eu', 'fr_bonus', valor);
@@ -115,7 +117,6 @@ export function responderAoBonus(e: EstadoVida, reg: Mudanca[], resposta: Respos
     somar(e, reg, empresa.id, 'caixa', -valor, 'bonus', labs.id);
     somar(e, reg, labs.id, 'caixa', valor, 'bonus', empresa.id);
   }
-  porNum(e, reg, 'ciencia_extra', bonusDaPesquisa(e) + valor);
-  porTxt(e, reg, 'extra_de', refDaEmpresa(labs));
+  somar(e, reg, labs.id, 'fr_bonus_ciencia', valor);
   return { texto: `Os ${reais(valor)} do bônus ${labs === empresa ? 'ficam reservados' : `foram para o caixa da ${labs.nome}, reservados`} para a pesquisa. Alguém de jaleco já fez a lista.`, resumo: 'mandou o bônus para a pesquisa' };
 }

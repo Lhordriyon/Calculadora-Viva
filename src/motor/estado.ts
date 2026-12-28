@@ -3,11 +3,11 @@
  * governa nomeia e decide se a autarquia é autônoma; a autonomia sobrevive ao mandato, a nomeação não. As licitações
  * nascem do que o país tem de pior, e quem ganha tem contrato de oito anos, com proteção contra a concorrência.
  */
-import { donaDe, empresaDoRegistro, empresasDe, refDaEmpresa } from './campos.ts';
+import { donaDe, GARANTIA, empresaDoRegistro, empresasDe, refDaEmpresa } from './campos.ts';
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { AreaDaObra, DefObra } from './esquema.ts';
-import { contar, decisao, decisaoSobre, GARANTIA, livreDe, num, orgao, paisDe, pagar, pibDaqui, porNum, porTxt, receber, txt, umDe } from './frentes.ts';
+import { contar, decisao, decisaoSobre, livreDe, num, orgao, paisDe, pagar, pibDaqui, porNum, porTxt, receber, txt, umDe } from './frentes.ts';
 import { influenciaPolitica } from './influencia.ts';
 import { somar } from './livro.ts';
 import { jogadorGoverna, motivoParaNaoGovernar } from './pais.ts';
@@ -141,13 +141,14 @@ export interface Edital {
 }
 /** Um número do nome da obra: a nota dela não muda quando outra sai da lista. */
 const marcaDa = (id: string): number => [...id].reduce((s, l) => (Math.imul(s, 31) + l.charCodeAt(0)) >>> 0, 7);
-/** Os três editais do ano: o que mais falta ao país, com um pouco de acaso no que chega à mesa. */
+const disputado = (e: EstadoVida, id: string): boolean => num(e, `lance_${id}`) === e.ano;
+/** Os três editais do ano: o que mais falta ao país, com um pouco de acaso no que chega à mesa. O disputado continua entre os três: ganhar um não abre outro. */
 export function editaisDoAno(e: EstadoVida, c: Conteudo): Edital[] {
   const pib = pibDaqui(e);
   return c.frentes.obras
-    .filter((o) => !emContrato(e, o.id))
+    .filter((o) => disputado(e, o.id) || !emContrato(e, o.id))
     .map((o) => ({ o, nota: faltaEm(e, o.area) + (misturar(e.semente, e.ano, marcaDa(o.id)) % 100) / 60 + (empresasDe(e).some((x) => !x.t['pais'] && x.t['setor'] === o.setor) ? 0.7 : 0) }))
-    .sort((a, b) => b.nota - a.nota)
+    .sort((a, b) => Number(disputado(e, b.o.id)) - Number(disputado(e, a.o.id)) || b.nota - a.nota)
     .slice(0, 3)
     .map(({ o }) => {
       const empresa = empresasDe(e)
@@ -174,7 +175,7 @@ export function motivoDoLance(e: EstadoVida, c: Conteudo, id: string): string | 
   const ed = editaisDoAno(e, c).find((x) => x.obra.id === id);
   if (!ed) return 'este edital já fechou';
   if (!ed.empresa) return `precisa de uma empresa de ${c.setores.get(ed.obra.setor)?.nome ?? ed.obra.setor}`;
-  if (num(e, `lance_${id}`) === e.ano) return 'você já disputou este edital';
+  if (disputado(e, id)) return emContrato(e, id) ? 'este contrato já é seu' : 'você já disputou este edital';
   return fiadora(e, ed.empresa, ed.garantia) ? null : `faltam ${reais(ed.garantia - livreDe(e, ed.empresa))} no caixa dela para a garantia`;
 }
 export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, preco: PrecoDoLance): { texto: string; resumo: string } {

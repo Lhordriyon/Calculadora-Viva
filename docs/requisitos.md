@@ -183,3 +183,8 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O preço da opção aparece no botão (o que sai, o que se fica devendo, o risco de perder 20% ou mais), e some abaixo de 0,001% do patrimônio | agente (28/12) | centenas de opções cobravam sem dizer |
 | Na venda de uma empresa, a fase e a dependência mexem no preço do negócio, não no do caixa | agente (28/12) | criar e vender uma holding no mesmo dia dava lucro |
 | O que a empresa montou nas frentes conta no patrimônio de quem joga, pela parte dele | agente (28/12) | R$ 685 bilhões de rede não apareciam em lugar nenhum |
+| A garantia de obra e o bônus da pesquisa não saem por vontade de ninguém; as contas do ano podem usar a garantia | agente (28/12, auditoria externa) | o dinheiro prometido a uma obra pagava dividendo |
+| O dinheiro preso conta dentro da reserva operacional; quem precisa do limite exato lê `caixaSolto` | agente (28/12) | cada tela com a sua conta foi a causa do defeito |
+| A rede de países troca de empresa de graça só quando as duas são inteiras de quem joga (tolerância de um bilionésimo) | agente (28/12) | qualquer sócio, por menor que seja, teria perdido a parte dele |
+| O gasto de até 0,001% do PIB nas frentes não conta no teto de obras do ano | agente (28/12) | mil deles num ano somam 1% do PIB, contra um teto de 20% |
+| No máximo três editais disputados por ano | agente (28/12) | cada vitória abria outra vaga, e um ano virava a lista inteira |

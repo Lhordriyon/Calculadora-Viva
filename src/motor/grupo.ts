@@ -14,9 +14,9 @@
  * As regras de cada uma estão em `motivoParaNaoOperarGrupo`; o que muda o estado, em `operarGrupo`.
  */
 import { sisicAtivo } from './mandato-sisic.ts';
-import { valorDasFrentes, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
+import { caixaSolto, presoDe, valorDasFrentes, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
-import { aEmpresa, fundar, liquidoDe, lugarLivre, precoSemOCaixa, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
+import { aEmpresa, vendeInteira, fundar, liquidoDe, lugarLivre, precoSemOCaixa, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
 import { frentesSairam, jaContou, oQueTemNasFrentes } from './frentes.ts';
 import { definirNumero, ganhar, perder, somar } from './livro.ts';
 import { holdingDaDupla, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA } from './valor.ts';
@@ -72,10 +72,24 @@ export function controladoraEmpresa(e: EstadoVida, emp: Entidade): Entidade | un
   return d[0] === '#' ? empresaDoRegistro(e, d) : undefined;
 }
 
-/** O preço de uma fração da parte da controladora, pelo valor da empresa e pela fase do país (o mesmo da venda de quem joga). */
+/**
+ * O preço de uma fração da parte da controladora, pela fase do país (o mesmo da venda de quem joga). Na venda de um pedaço,
+ * quem compra leva junto a parte dele nas empresas que ela tem, e paga por isso; na venda inteira, elas ficam no grupo.
+ */
 export function precoDaParticipacao(e: EstadoVida, emp: Entidade, fracao: number): number {
   const parte = emp.n['participacao'] ?? 1;
-  return precoSemOCaixa(emp, Math.max(0, emp.n['valor'] ?? 0) + valorDasFrentes(emp), precoDeVenda(momentoDoPais(e).empresa)) * parte * Math.max(0, Math.min(1, fracao));
+  const alem = vendeInteira(parte, fracao) ? valorDasFrentes(emp) : valorDasParticipacoes(e, emp);
+  return precoSemOCaixa(emp, Math.max(0, emp.n['valor'] ?? 0) + alem, precoDeVenda(momentoDoPais(e).empresa)) * parte * Math.max(0, Math.min(1, fracao));
+}
+
+/** Por que não dá para tirar tanto do caixa: o que falta, e o que está lá mas já tem dono. */
+function faltaNoCaixa(e: EstadoVida, x: Entidade, valor: number): string | null {
+  const solto = caixaSolto(e, x);
+  if (valor <= solto + 0.5) return null;
+  const preso = presoDe(e, x);
+  return preso >= 1 && (x.n['caixa'] ?? 0) >= 1
+    ? `o caixa ${aEmpresa(x, 'da')} só pode soltar ${formatarDinheiro(solto)}: ${formatarDinheiro(preso)} estão presos em garantia de obra ou na pesquisa`
+    : `o caixa ${aEmpresa(x, 'da')} só tem ${formatarDinheiro(solto)}`;
 }
 
 export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo): string | null {
@@ -108,7 +122,7 @@ export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: Operaca
         if (la.q['sancao']) return `sob sanção, ${oPais(c, op.pais)} não deixa empresa brasileira abrir filial`;
         if ((la.n['relacao'] ?? 50) < 30) return `com a relação fria, ${oPais(c, op.pais)} não aprova a filial`;
       }
-      return op.valor > (mae.n['caixa'] ?? 0) + 0.5 ? `o caixa ${aEmpresa(mae, 'da')} não tem ${formatarDinheiro(op.valor)}` : null;
+      return faltaNoCaixa(e, mae, op.valor);
     }
     case 'aportarNaControlada': {
       const de = viva(e, op.de);
@@ -117,7 +131,7 @@ export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: Operaca
       if (!doGrupo(e, de)) return 'essa empresa não é do seu grupo';
       if (donaDe(para) !== refDaEmpresa(de)) return `${aEmpresa(para)} não é controlada ${aEmpresa(de, 'da')}`;
       if (!(op.valor >= 1)) return 'escolha quanto pôr';
-      return op.valor > (de.n['caixa'] ?? 0) + 0.5 ? `o caixa ${aEmpresa(de, 'da')} não tem tanto` : null;
+      return faltaNoCaixa(e, de, op.valor);
     }
     case 'dividendosDaControlada': {
       if (sisicAtivo(e)) return 'o conselho decide quanto do lucro sai';
@@ -135,13 +149,14 @@ export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: Operaca
       if (h.q[QUALIDADE_DA_DUPLA]) return 'a dupla já dirige esta holding';
       if (holdingDaDupla(e)) return 'a dupla já dirige outra holding sua';
       const honorario = honorarioDaDupla(e, h);
-      return (h.n['caixa'] ?? 0) < honorario ? `o honorário do primeiro ano é ${formatarDinheiro(honorario)}, e o caixa da holding não tem` : null;
+      return caixaSolto(e, h) < honorario ? `o honorário do primeiro ano é ${formatarDinheiro(honorario)}, e o caixa da holding não tem` : null;
     }
     case 'transferirCaixa': {
       const de = viva(e, op.de);
       if (!de || !doGrupo(e, de)) return 'essa empresa não é do seu grupo';
       if (!(op.valor >= 1)) return 'escolha quanto mover';
-      if (op.valor > (de.n['caixa'] ?? 0) + 0.5) return `o caixa ${aEmpresa(de, 'da')} tem ${formatarDinheiro(Math.max(0, de.n['caixa'] ?? 0))}`;
+      const falta = faltaNoCaixa(e, de, op.valor);
+      if (falta) return falta;
       if (op.para === 'eu') return donaDe(de) === 'eu' ? null : `${aEmpresa(de)} não é sua direto: o dinheiro dela sobe para ${aEmpresa(controladoraEmpresa(e, de) ?? de)} primeiro`;
       const para = viva(e, op.para);
       if (!para || !doGrupo(e, para)) return 'essa empresa não é do seu grupo';
@@ -251,14 +266,14 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
     }
     case 'transferirCaixa': {
       const de = e.entidades[op.de]!;
-      const v = Math.min(op.valor, Math.max(0, de.n['caixa'] ?? 0));
+      const v = Math.min(op.valor, caixaSolto(e, de));
       // Para baixo é aporte (a mesma operação, com a diluição de quem não pôs nada).
       if (op.para !== 'eu' && donaDe(e.entidades[op.para]!) === refDaEmpresa(de)) return operarGrupo(e, c, { tipo: 'aportarNaControlada', de: de.id, para: op.para, valor: v }, reg, origem);
       // Para cima é dividendo extraordinário: cada dona recebe a parte dela (quem joga, a controladora, os sócios).
       const antes = Math.max(0, de.n['caixa'] ?? 0);
       pagarDividendos(e, reg, de, v);
-      somar(e, reg, de.id, 'valor', -Math.min(v, Math.max(0, de.n['valor'] ?? 0)), 'empresa');
       const saiu = antes - Math.max(0, de.n['caixa'] ?? 0);
+      somar(e, reg, de.id, 'valor', -Math.min(saiu, Math.max(0, de.n['valor'] ?? 0)), 'empresa');
       if (op.para === 'eu') {
         const seu = v * (de.n['participacao'] ?? 1);
         const socios = saiu - seu >= 1 ? ` Os sócios receberam ${formatarDinheiro(saiu - seu)}, a parte deles.` : '';
@@ -270,7 +285,7 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
       const mae = e.entidades[op.para]!;
       const recebeu = v * (de.n['participacao'] ?? 1);
       // O valor da controladora inclui o caixa (o da holding é o caixa).
-      if (recebeu >= 1) somar(e, reg, mae.id, 'valor', recebeu, 'empresa');
+      if (recebeu >= 0.01) somar(e, reg, mae.id, 'valor', recebeu, 'empresa');
       return {
         texto: `${aEmpresa(de, 'A')} mandou ${formatarDinheiro(recebeu)} do caixa para ${aEmpresa(mae)}, a controladora.`,
         resumo: `subiu ${formatarDinheiro(recebeu)} do caixa ${aEmpresa(de, 'da')} para ${aEmpresa(mae)}`,
@@ -285,7 +300,7 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
       // Quem compra é o mercado (os investidores): o dinheiro entra no caixa da controladora.
       somar(e, reg, mae.id, 'caixa', preco, 'venda', 'mercado');
       somar(e, reg, mae.id, 'valor', preco, 'empresa');
-      if (parte - vendida < 0.005) {
+      if (vendeInteira(parte, op.fracao)) {
         // A empresa continua existindo, fora do grupo: com o nome, o caixa, a clientela e a história (missão Capitalismo vivo).
         // O que ela controlava fica no grupo: o preço foi o do negócio dela sozinha.
         // O que ela montou nas frentes vai com ela, já no preço.

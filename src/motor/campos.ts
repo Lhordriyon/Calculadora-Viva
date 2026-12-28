@@ -301,14 +301,41 @@ export function aplicadoNoMercado(e: EstadoVida): number {
   }
   return total;
 }
+/** Quanto do que uma licitação paga por ano fica de garantia, presa até o contrato acabar. */
+export const GARANTIA = 0.05;
+/** O caixa desta empresa preso como garantia de contratos públicos (dela ou de quem ela afiançou). */
+export function garantiasDe(e: EstadoVida, x: Entidade): number {
+  const pais = e.entidades['pais'];
+  if (!pais) return 0;
+  const ref = refDaEmpresa(x);
+  let v = 0;
+  for (const k in pais.t) if (k.startsWith('ft_licg_') && pais.t[k] === ref) v += Math.round((pais.n[`fr_licv_${k.slice(8)}`] ?? 0) * GARANTIA);
+  return v;
+}
+/** O bônus que quem joga mandou para a pesquisa e está no caixa desta empresa. O save de antes guardava um só, no país. */
+export function bonusGuardado(e: EstadoVida, x: Entidade): number {
+  const pais = e.entidades['pais'];
+  const antigo = pais?.t['ft_extra_de'] === refDaEmpresa(x) ? (pais.n['fr_ciencia_extra'] ?? 0) : 0;
+  return (x.n['fr_bonus_ciencia'] ?? 0) + antigo;
+}
+/**
+ * O dinheiro do caixa que já tem dono (a auditoria de 27/12): a garantia das obras públicas e o bônus da pesquisa. Nenhuma
+ * saída por vontade (dividendo, salário, recompra, aporte, obra, compra) mexe nele; as contas do ano, sim.
+ */
+export const presoDe = (e: EstadoVida, x: Entidade): number => garantiasDe(e, x) + bonusGuardado(e, x);
+/** O que dá para tirar do caixa por vontade própria, até o último real que não está preso. */
+export const caixaSolto = (e: EstadoVida, x: Entidade): number => Math.max(0, (x.n['caixa'] ?? 0) - presoDe(e, x));
+
+/** O que uma empresa guarda antes de gastar por conta própria: os meses de custos e o que está preso. */
 export function reservaOperacional(e: EstadoVida, emp: Entidade, custos = (emp.n['receita'] ?? 0) - (emp.n['lucro'] ?? 0)): number {
-  if (emp.q['holding']) return HOLDING.estrutura * 1.25;
+  const preso = presoDe(e, emp);
+  if (emp.q['holding']) return HOLDING.estrutura * 1.25 + preso;
   const pais = e.entidades['pais'];
   const meses = pais?.q['crise'] ? 6 : pais?.q['recessao'] || (emp.n['divida'] ?? 0) > 0 ? 4 : 3;
   const perfil = e.entidades.eu?.t.sisic === 'geral' && e.entidades.eu?.t.prioridade_v;
   const creditoCaro = e.entidades.eu?.t.sisic === 'geral' && (pais?.n.juros ?? 0) - (pais?.n.inflacao ?? 0) >= 20;
   const extra = perfil === 'caixa' ? 3 : creditoCaro ? 2 : perfil === 'crescer' && meses === 3 ? -1 : 0;
-  return Math.max(0, custos) * (meses + extra) / 12 + (emp.n.receber_v ?? 0) * .15;
+  return Math.max(0, custos) * (meses + extra) / 12 + (emp.n.receber_v ?? 0) * .15 + preso;
 }
 
 // Tesouraria nacional de liquidez diária. Separa o giro, a dívida e

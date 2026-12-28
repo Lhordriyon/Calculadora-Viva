@@ -35,11 +35,13 @@ export function caminhoDoDono(e:EstadoVida,x:Entidade) {
 
 // Um balanço com sobra pontual não basta. Guardar o giro, o serviço da
 // dívida e um ano de perda antes de autorizar uma saída de capital.
-export function disponivelParaCapital(e:EstadoVida,x:Entidade) {
+// A reserva já inclui o que está preso em garantia de obra e na pesquisa.
+const folga=(e:EstadoVida,x:Entidade)=>{
   const n=x.n;
   const protegido = reserva(e,x) + (n.divida ?? 0) + Math.max(0,-(n.lucro ?? 0));
-  return Math.max(0,Math.min((n.caixa ?? 0)-protegido, (n.valor ?? 0)-(x.q.holding ? 0 : 6000)));
-}
+  return Math.min((n.caixa ?? 0)-protegido, (n.valor ?? 0)-(x.q.holding ? 0 : 6000));
+};
+export const disponivelParaCapital=(e:EstadoVida,x:Entidade)=>Math.max(0,folga(e,x));
 
 export interface Oferta {
   x:Entidade;
@@ -54,6 +56,10 @@ export interface Oferta {
   fator:number;
   meta:number;
   falta:number;
+  /** Não há ações à venda que cheguem para a meta. */
+  semOferta:boolean;
+  /** Onde a parte chegaria se a outra empresa pagasse (0 = não há essa saída). */
+  outra:number;
   /** A parte do caixa livre da pagadora que cabe nesta compra. */
   fracao:number;
   motivo:string;
@@ -65,7 +71,8 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
   const base=precoIntegral(e,x);
   const mae=controladoraEmpresa(e,x);
   const socia=x.n.participacao_socia ?? 0;
-  const mercado=Math.max(0,1-antes-socia);
+  // 1 − 0,48 − 0,51 dá um fio mais que 0,01 no computador, e esse fio custava R$ 1.
+  const mercado=Math.max(0,Math.round((1-antes-socia)*1e9)/1e9);
   const parceira=!!x.t.socia && socia>eps && mercado<eps;
   const vendedora=parceira ? entidadeDaDona(e,x.t.socia!) : undefined;
   const vendedor=parceira ? vendedora?.nome ?? 'Sócia minoritária' : x.q.na_bolsa ? 'Bolsa' : 'Sócios externos';
@@ -94,17 +101,22 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
   const daMae=mae && habilitada && !mae.t.pais ? limite(mae) : 0;
   // No cancelamento a antiga participação p vira p/(1-lote).
   // Na compra direta pela mãe, ela passa a ter p+lote.
-  const ganhoDireto=Math.min(daMae/Math.max(teto,1),meta-antes);
-  const cancelar=Math.min(caixa/Math.max(teto,1),Math.max(0,1-antes/Math.max(meta,eps)));
+  // As duas contas valem para o que está mesmo à venda: com pouca oferta, comprar rende mais voto que cancelar.
+  const oferta=parceira ? socia : mercado;
+  const ganhoDireto=Math.min(daMae/Math.max(teto,1),meta-antes,oferta);
+  const cancelar=Math.min(caixa/Math.max(teto,1),Math.max(0,1-antes/Math.max(meta,eps)),oferta);
   const ganhoIndireto=antes/Math.max(eps,1-cancelar)-antes;
   const direta=!!mae && daMae>0 && ganhoDireto>=ganhoIndireto-eps;
   const pagadora=direta ? mae! : x;
   const precisa=Math.max(0,direta ? meta-antes : 1-antes/Math.max(meta,eps));
   const liquido=direta ? daMae : caixa;
-  const lote=Math.max(0,Math.min(precisa,parceira ? socia : mercado,liquido/Math.max(teto,1)));
-  const preco=Math.min(liquido,Math.ceil(teto*lote));
+  const lote=Math.max(0,Math.min(precisa,oferta,liquido/Math.max(teto,1)));
+  const preco=Math.min(liquido,Math.ceil(Math.round(teto*lote*100)/100));
   const depois=direta ? antes+lote : antes/Math.max(eps,1-lote);
-  const falta=Math.max(0,Math.ceil(precisa*teto)-liquido);
+  // O dinheiro que falta é o do que está à venda; o resto depende de outro sócio querer vender.
+  const falta=Math.max(0,Math.ceil(Math.round(Math.min(precisa,oferta)*teto*100)/100)-liquido);
+  const semOferta=precisa>oferta+eps;
+  const outra=direta ? (cancelar>eps ? antes+ganhoIndireto : 0) : (ganhoDireto>eps ? antes+ganhoDireto : 0);
   const motivo=!empresasDe(e).includes(x) ? 'Empresa fora do grupo.' :
     !habilitada ? 'Recuperar primeiro o controle da empresa acima.' :
     !objetivo ? 'Recompras suspensas.' : antes>=meta-eps ? 'Meta atingida.' :
@@ -117,7 +129,7 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
     !urgente && (n.lucro ?? 0)<0 ? 'A empresa está no prejuízo. Primeiro, voltar ao lucro.' :
     preco<1 || lote<eps ? SEM_CAIXA : '';
   return {x,pagadora,modalidade:direta?'comprar':'cancelar',vendedor,preco,antes,depois,lote,fracao,
-    daSocia:parceira?lote:0,fator,meta,falta,motivo};
+    daSocia:parceira?lote:0,fator,meta,falta,semOferta,outra,motivo};
 }
 
 // Recalcular imediatamente antes de gastar. O dinheiro sai uma vez e o
@@ -160,19 +172,21 @@ export function deliberarControle(e:EstadoVida,reg:Mudanca[],grupo:readonly Enti
       // continuam dentro do grupo e não há receita de vendas nem lucro novo.
       const ref=refDaEmpresa(x);
       const cotacao=cotar(e,x,objetivo);
-      let deficit=cotacao.falta;
       if ((urgente || x.q.holding) && (!cotacao.motivo || cotacao.motivo===SEM_CAIXA) && cotacao.modalidade==='cancelar') {
         for(const filha of grupo) {
-          if(deficit<=0 || donaDe(filha)!==ref || parte(filha)<1-eps || (filha.n.lucro ?? 0)<=0 ||
+          // Quanto ainda falta agora, com o que as outras já mandaram, e o que precisa subir para a parte liberada pagar.
+          const agora=cotar(e,x,objetivo);
+          if(agora.falta<=0 || agora.modalidade!=='cancelar' || (agora.motivo && agora.motivo!==SEM_CAIXA))break;
+          const precisa=Math.ceil(agora.falta/agora.fracao)+Math.ceil(Math.max(0,-folga(e,x)));
+          if(donaDe(filha)!==ref || parte(filha)<1-eps || (filha.n.lucro ?? 0)<=0 ||
             (filha.t.pais && e.entidades[filha.t.pais]?.q.sancao))continue;
           const expandindo=(filha.n.demanda ?? 0)>(filha.n.capacidade ?? 0);
-          const v=Math.floor(Math.min(disponivelParaCapital(e,filha)*(urgente ? .45 : expandindo ? .08 : .25),deficit/cotacao.fracao));
+          const v=Math.floor(Math.min(disponivelParaCapital(e,filha)*(urgente ? .45 : expandindo ? .08 : .25),precisa));
           if(v<1)continue;
           somar(e,reg,filha.id,'caixa',-v,'resgate_grupo',x.id);
           somar(e,reg,filha.id,'valor',-v,'resgate_grupo');
           somar(e,reg,x.id,'caixa',v,'resgate_grupo',filha.id);
           somar(e,reg,x.id,'valor',v,'resgate_grupo');
-          deficit-=v*cotacao.fracao;
           if(urgente) comprometidas.add(filha.id);
           falas.push(filha.nome+' mandou '+reais(v)+' do que sobrava no caixa para '+x.nome+'.');
         }

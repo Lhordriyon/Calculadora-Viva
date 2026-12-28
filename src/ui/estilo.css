@@ -1259,11 +1259,28 @@ button {
   transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
-/* Com letra grande e quatro opções, o motivo do bloqueio também precisa caber.
-   A margem interna cede antes do texto. O alvo de toque continua com pelo menos 52 px. */
-@container palco (max-width: 14em) {
-  .opcoes:has(> :nth-child(4)) .opcao {
-    padding-block: 7px;
+/* Com a letra grande, o respiro cede antes do texto, sem degrau (a conta é a do texto do evento): a margem interna, o vão
+   e a entrelinha das opções encolhem conforme a letra cresce, e o alvo de toque continua com pelo menos 52 px. */
+@supports (width: 1cqi) {
+  .cartao-evento {
+    padding-block: clamp(13px, 11.45cqi - 1em, 18px) clamp(12px, 9.7cqi - 0.8em, 16px);
+  }
+
+  .cartao-evento .texto {
+    margin-bottom: clamp(10px, 9.1cqi - 0.8em, 14px);
+  }
+
+  .opcoes {
+    gap: clamp(6px, 4.8cqi - 0.4em, 8px);
+  }
+
+  .opcao {
+    padding-block: clamp(7px, 8.1cqi - 0.8em, 11px);
+    line-height: clamp(1.25em, 0.863em + 2.9cqi, 1.35em);
+  }
+
+  .opcao small {
+    line-height: 1.35;
   }
 }
 

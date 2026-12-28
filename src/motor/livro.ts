@@ -122,12 +122,15 @@ export function novaEntrada(e: EstadoVida, parcial: Omit<Entrada, 'id' | 'idade'
   return { id: e.proximoId++, idade: e.idade, ano: e.ano, ...parcial };
 }
 
+const E_FRACAO = /\.participacao(_socia)?$/;
 /** Arredonda as variações (o save fica menor) e descarta as que viraram zero. */
 export function fecharMudancas(reg: Mudanca[]): Mudanca[] {
   const out: Mudanca[] = [];
   for (const m of reg) {
     if (m.d !== undefined && m.q === undefined) {
-      const d = Math.round(m.d * 100) / 100;
+      // A parte de uma empresa é uma fração: em centésimos, a compra que devolve a maioria (0,1 ponto) sumia do livro.
+      const casas = E_FRACAO.test(m.c) ? 1e9 : 100;
+      const d = Math.round(m.d * casas) / casas;
       if (d === 0) continue;
       out.push({ ...m, d });
     } else {

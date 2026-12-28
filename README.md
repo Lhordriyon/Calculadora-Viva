@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20jogo%20que%20se%20examina-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Dinheiro%20com%20dono-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1159-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -15,7 +15,24 @@
 
 ---
 
-## 🆕 O jogo que se examina · 28/12/2026
+## 🆕 Dinheiro com dono · 28/12/2026
+
+Uma auditoria de fora achou 13 defeitos nas contas das empresas. Todos foram corrigidos.
+
+- **O que está preso não some.** A garantia de uma obra pública e o bônus que você mandou para a pesquisa podiam sair como retirada, salário ou recompra. Agora ficam guardados, e a folha diz quanto está livre e quanto está preso.
+- **O bônus da pesquisa fica onde você pôs.** Trocar a empresa que cuida dos laboratórios apagava a reserva da outra.
+- **Vender um pedaço custa o mesmo em qualquer tela.** Uma delas esquecia as empresas de baixo.
+- **Encerrar uma sócia não encolhe a sua parte.**
+- **A maioria chega de verdade.** O conselho mandava um pouco menos que o preciso e parava antes dos 51%. E a tela agora separa "falta dinheiro" de "ninguém quer vender".
+- **Três licitações por ano são três.** Ganhar uma abria outra no lugar. Ao disputar todas de uma vez, o que ficou de fora aparece com o motivo.
+- **O bônus de dono vai para a empresa que teve o melhor ano**, mesmo que ela não seja a maior.
+- **Mais texto na tela.** Com letra grande, o cartão do evento rola menos.
+
+**Para testar:** ganhe uma licitação e tente mover todo o caixa da empresa. A garantia fica.
+
+**O que ainda não veio:** escolher quem paga a recompra, dividir uma empresa em duas e o conselho que presta contas do que previu.
+
+## O jogo que se examina · 28/12/2026
 
 O Observatório olhava como se joga. Agora ele também procura erros: um inspetor lê cada toque, e uma rede neural aprende a jogar e vai aonde quase ninguém vai. O que eles acharam já está consertado.
 

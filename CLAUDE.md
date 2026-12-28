@@ -86,7 +86,7 @@ conteudo/              dados, nunca código
 src/motor/             motor puro, sem UI: roda em Node e no navegador
   vida.ts              nascer → (fichas do ano) → +1 ano (as etapas do ano, na ordem do manifesto) → escolha
   tipos.ts             estado: entidades, livro-razão (entradas e mudanças), agenda
-  campos.ts            campos de cada entidade e leitura de caminhos ("mae.saude")
+  campos.ts            campos de cada entidade e leitura de caminhos ("mae.saude"); o dinheiro preso (`presoDe`) e o que dá para tirar do caixa (`caixaSolto`)
   livro.ts             as únicas funções que mudam o estado (cada uma anota a mudança, e o dinheiro com a contraparte)
   contas.ts            toda transferência tem dois lados: a conferência das contas e das dívidas (entrada por entrada) e o extrato
   moeda.ts             o dinheiro existe: as contas do país (o mercado, os bancos, o governo, o Banco Central, lá fora) com saldo, o lado de lá de cada real, a soma do mundo que dá zero, o crédito que cria dinheiro, a emissão e o imposto inflacionário
@@ -145,7 +145,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   perfis.ts            os perfis do jeito de jogar: dez probabilidades por vida e por janela de dez anos, com o porquê
   extremos.ts          os jogadores extremos, por medidas relativas (percentil, parte do PIB, fatia, anos de poder, gerações, áreas usadas)
   saturacao.ts         o índice de saturação de cada ano (escala, investimento, concorrência, objetivos, repetição, consequência, salário) e o esgotamento
-  inspetor.ts          o inspetor (I-265): 21 tipos de erro conferidos em cada comando e em cada ano (fatos e hipóteses), só lendo; `juntarAchados` soma muitas vidas
+  inspetor.ts          o inspetor (I-265): 22 tipos de erro conferidos em cada comando e em cada ano (fatos e hipóteses), só lendo; `juntarAchados` soma muitas vidas
   inteligencia.ts      o relatório de inteligência: fatos e hipóteses, com métrica, confiança e exemplo reproduzível
   rng.ts               o sorteio por ramo: cada etapa, pessoa, empresa e comando sorteia do seu (`comRamo`), e mexer numa área não muda o sorteio de outra
   mandato-sisic.ts     o mandato do conselho (nenhum, o dia a dia, tudo), a alçada, a reserva e o salário do dono (até 8% do lucro que lhe cabe no grupo)

@@ -6,7 +6,7 @@
  * o ano e a medida; `fato` é o que não pode acontecer (a conta que não fecha), `hipotese` é o que costuma ser erro e
  * precisa de alguém lendo. O trecho do texto só serve à bancada: não vai para o aparelho nem para o arquivo exportado.
  */
-import { patrimonioTotal } from './campos.ts';
+import { empresasDe, patrimonioTotal, presoDe } from './campos.ts';
 import { conferirContas } from './contas.ts';
 import type { Conteudo } from './conteudo.ts';
 import { conferirEstado } from './invariantes.ts';
@@ -23,6 +23,7 @@ export const ERROS = {
   morto: { nome: 'Alguém age depois de morrer', natureza: 'fato', peso: 3 },
   texto: { nome: 'A frase saiu quebrada', natureza: 'fato', peso: 2 },
   sem_efeito: { nome: 'O toque não muda nada', natureza: 'fato', peso: 2 },
+  preso_gasto: { nome: 'Gastou dinheiro que estava preso', natureza: 'fato', peso: 3 },
   promessa: { nome: 'O que foi prometido não chegou', natureza: 'fato', peso: 2 },
   preco_escondido: { nome: 'Custou dinheiro sem avisar', natureza: 'hipotese', peso: 2 },
   preco_errado: { nome: 'O preço lido não é o preço pago', natureza: 'hipotese', peso: 3 },
@@ -73,6 +74,8 @@ export interface Inspecao {
 export interface AntesDoComando {
   ano: number;
   patrimonio: number;
+  /** Quanto falta no caixa das empresas para cobrir o que está preso (garantia de obra, bônus da pesquisa). */
+  descoberto: number;
   opcoes?: OpcaoPendente[] | undefined;
   storylet?: string | undefined;
   texto?: string | undefined;
@@ -121,6 +124,7 @@ const QUEBRADO: readonly [string, RegExp][] = [
   ['palavra repetida', /(?<![\p{L}-])(de|do|da|dos|das|em|no|na|que|o|a|os|as|para|com|um|uma|e|por|se|seu|sua)\s+\1(?![\p{L}-])/iu],
   // "antes de o sol esquentar" está certo: com o verbo no infinitivo logo adiante, a preposição não contrai.
   ['preposição sem contração', /(?<!\p{L})(de|em) (o|a|os|as) (?=\p{Ll})(?!que\b)(?!(?:[\p{L}-]+ ){1,6}?\p{L}*[aeiô]r(?!\p{L}))/u],
+  ['singular no plural', /(?<![\d,.])(?!1(?:,\d+)? )(?!0(?:,\d+)? )\d[\d.]*(?:,\d+)? (?:milhão|bilhão|trilhão|quatrilhão)(?!\p{L})/u],
   ['pontuação dobrada', /(?<!\.)\.\.(?!\.)|,,|;;|(?<!Cia)\.,| ,| \.(?!\d)|\?\./],
   ['espaço dobrado', /\S {2,}\S/],
   ['um no plural', /(?<![\d.,])1 (anos|meses|empresas|unidades|filhos|pessoas|vezes|países|votos|milhões|bilhões|trilhões)\b/],
@@ -184,8 +188,10 @@ function conferirPreco(i: Inspecao, e: EstadoVida, c: Conteudo, antes: AntesDoCo
 
 // ---------------------------------------------------------------- o comando
 
+const descobertoDe = (e: EstadoVida): number => empresasDe(e).reduce((s, x) => s + Math.max(0, presoDe(e, x) - Math.max(0, x.n['caixa'] ?? 0)), 0);
+
 export function antesDoComando(e: EstadoVida, patrimonio = patrimonioTotal(e)): AntesDoComando {
-  return { ano: e.ano, patrimonio, opcoes: e.pendente?.opcoes, storylet: e.pendente?.storylet, texto: e.pendente?.texto };
+  return { ano: e.ano, patrimonio, descoberto: descobertoDe(e), opcoes: e.pendente?.opcoes, storylet: e.pendente?.storylet, texto: e.pendente?.texto };
 }
 
 /** Operações em que ganhar (ou apostar) é o assunto, ou que mudam o preço de propósito: comprar barato, fundir, a jogada. */
@@ -240,6 +246,8 @@ export function depoisDoComando(i: Inspecao, antes: AntesDoComando, e: EstadoVid
       i.comandosDoAno.set(`${ref} em vão`, nadas);
       if (nadas === 3) achar(i, e, 'sem_efeito', ref, 'três vezes no mesmo ano, sem mudar nada', novas[0]!.texto);
     }
+    const falta = descobertoDe(e) - antes.descoberto;
+    if (falta > 1) achar(i, e, 'preso_gasto', ref, `faltam ${redondo(falta)} para o que estava preso`, novas[0]?.texto);
     const ganho = patrimonioTotal(e) - antes.patrimonio;
     if (!PODE_GANHAR.test(ref) && ganho > 10_000 && ganho / Math.max(1, Math.abs(antes.patrimonio)) > (PRECO_DO_DIA.test(ref) ? 0.5 : 0.02)) achar(i, e, 'lucro_sem_risco', ref, `${redondo(antes.patrimonio)} → ${redondo(antes.patrimonio + ganho)}`, novas[0]?.texto);
   }

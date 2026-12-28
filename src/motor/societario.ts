@@ -133,10 +133,12 @@ export function pagarDividendos(e: EstadoVida, reg: Mudanca[], emp: Entidade, to
   const id = emp.id;
   const pares: [string, number][] = [[donaDe(emp), emp.n['participacao'] ?? 1]];
   if (emp.t['socia']) pares.push([emp.t['socia'], emp.n['participacao_socia'] ?? 0]);
+  const partes = pares.reduce((s, [, p]) => s + Math.max(0, p), 0);
   let pago = 0;
   for (const [dona, parte] of pares) {
-    const v = total * Math.max(0, parte);
-    if (v < 1 || dona === 'mercado') continue;
+    // Em centavos; quando os dois donos somam tudo, o último fica com o resto, e a soma é sempre o total.
+    const v = partes >= 1 - 1e-9 && dona === pares.at(-1)![0] ? Math.max(0, total - pago) : Math.round(total * Math.max(0, parte) * 100) / 100;
+    if (v < 0.01 || dona === 'mercado') continue;
     const quem = entidadeDaDona(e, dona);
     if (!quem || quem.vivo === false) continue;
     if (dona === 'eu') {
@@ -152,7 +154,7 @@ export function pagarDividendos(e: EstadoVida, reg: Mudanca[], emp: Entidade, to
     }
     pago += v;
   }
-  if (total - pago >= 1) somar(e, reg, id, 'caixa', -(total - pago), 'dividendos', 'mercado');
+  if (total - pago >= 0.01) somar(e, reg, id, 'caixa', -(total - pago), 'dividendos', 'mercado');
 }
 
 /** O que a empresa recebeu de dividendo das participações neste lançamento (o caixa que entrou marcado `dividendos`). */
@@ -199,12 +201,18 @@ export function liberarParticipadas(e: EstadoVida, reg: Mudanca[], emp: Entidade
     }
     if (x.t['socia'] === ref) {
       const nova = para ? refDaEmpresa(para) : acima;
-      if (nova === 'mercado' || nova === donaDe(x) || formaCiclo(e, x, nova)) {
+      const dela = (x.n['participacao_socia'] ?? 0) * (para ? 1 : parte);
+      if (nova === donaDe(x) && nova !== 'mercado') {
+        // Quem recebe já é a dona: as duas partes viram uma só.
+        definirTexto(e, reg, x.id, 'socia', '');
+        definirNumero(e, reg, x.id, 'participacao_socia', 0);
+        definirNumero(e, reg, x.id, 'participacao', Math.min(1, (x.n['participacao'] ?? 1) + dela));
+      } else if (nova === 'mercado' || formaCiclo(e, x, nova)) {
         definirTexto(e, reg, x.id, 'socia', '');
         definirNumero(e, reg, x.id, 'participacao_socia', 0);
       } else {
         definirTexto(e, reg, x.id, 'socia', nova);
-        if (!para) definirNumero(e, reg, x.id, 'participacao_socia', (x.n['participacao_socia'] ?? 0) * parte);
+        if (!para) definirNumero(e, reg, x.id, 'participacao_socia', dela);
       }
     }
   }

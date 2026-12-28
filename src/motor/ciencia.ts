@@ -6,7 +6,7 @@
  * No país: `fr_pq_<area>_<i>` são os passos de uma linha, `fr_cie_<area>` o peso do que a área já entregou, `fr_royalties`
  * o que as patentes rendem por ano.
  */
-import { refDaEmpresa } from './campos.ts';
+import { bonusGuardado, empresasDe, garantiasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { atualizarDona } from './dona.ts';
 import { AREAS_DA_CIENCIA } from './constantes.ts';
@@ -15,7 +15,7 @@ import { avancoDa, contar, decisaoSobre, escala, livreDe, num, operadora, paisDe
 import { perder, somar } from './livro.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais } from './texto.ts';
-import type { EstadoVida, Mudanca } from './tipos.ts';
+import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const PASSOS_DA_LINHA = ['A pergunta', 'A hipótese', 'A bancada', 'O protótipo', 'O teste', 'O piloto', 'A revisão', 'A fábrica', 'O acesso', 'A rotina'] as const;
 export const VERBAS = [0, 0.02, 0.05, 0.15, 0.3] as const;
@@ -69,17 +69,39 @@ export interface AnoDaCiencia {
   verba: number;
   passos: number;
 }
-/** O bônus reservado para a pesquisa, enquanto a empresa que o guarda for a que paga os laboratórios. */
-export function bonusDaPesquisa(e: EstadoVida): number {
-  const x = operadora(e);
-  const de = txt(e, 'extra_de');
-  return x && (de === '' || de === refDaEmpresa(x)) ? num(e, 'ciencia_extra') : 0;
+/** O bônus reservado para a pesquisa em cada empresa: quem paga os laboratórios primeiro, e o que ainda há no caixa. */
+function guardados(e: EstadoVida): { x: Entidade; valor: number }[] {
+  const labs = operadora(e);
+  if (!labs) return [];
+  // O save de antes não dizia em qual empresa estava: é o de quem paga os laboratórios.
+  const semDono = txt(e, 'extra_de') === '' ? num(e, 'ciencia_extra') : 0;
+  return [labs, ...empresasDe(e).filter((x) => x !== labs && !x.t['pais'])]
+    .map((x) => ({ x, valor: Math.min(bonusGuardado(e, x) + (x === labs ? semDono : 0), Math.max(0, (x.n['caixa'] ?? 0) - garantiasDe(e, x))) }))
+    .filter((g) => g.valor > 0);
+}
+export const bonusDaPesquisa = (e: EstadoVida): number => guardados(e).reduce((s, g) => s + g.valor, 0);
+
+/** Os laboratórios gastam `valor` do bônus: sai de quem guarda, passando pelo caixa de quem paga. */
+function gastarBonus(e: EstadoVida, reg: Mudanca[], labs: Entidade, valor: number): void {
+  let falta = valor;
+  for (const g of guardados(e)) {
+    const v = Math.min(falta, g.valor);
+    if (v < 0.5) break;
+    falta -= v;
+    if (g.x !== labs) {
+      somar(e, reg, g.x.id, 'caixa', -v, 'bonus', labs.id);
+      somar(e, reg, labs.id, 'caixa', v, 'bonus', g.x.id);
+    }
+    const daqui = Math.min(v, g.x.n['fr_bonus_ciencia'] ?? 0);
+    if (daqui > 0) somar(e, reg, g.x.id, 'fr_bonus_ciencia', -daqui);
+    if (v > daqui) porNum(e, reg, 'ciencia_extra', Math.max(0, Math.round(num(e, 'ciencia_extra') - (v - daqui))));
+  }
 }
 /** Quanto a pesquisa pode gastar neste ano: a parte do caixa livre mais o bônus que quem joga mandou para ela. */
 export function verbaDoAno(e: EstadoVida): number {
   const x = operadora(e);
   if (!x) return 0;
-  return Math.min(livreDe(e, x), livreDe(e, x) * verbaDaCiencia(e) + bonusDaPesquisa(e), pibDaqui(e) * 0.05);
+  return Math.min(livreDe(e, x) * verbaDaCiencia(e) + bonusDaPesquisa(e), pibDaqui(e) * 0.05);
 }
 
 export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
@@ -93,6 +115,7 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
     atualizarDona(e, c, reg, x);
   }
   let verba = verbaDoAno(e);
+  const quemMandou = decisaoSobre(e, 'frente:bonus', 'pais.fr_ciencia_extra', ...guardados(e).map((g) => `${g.x.id}.fr_bonus_ciencia`));
   const recorrente = Math.min(verba, livreDe(e, x) * verbaDaCiencia(e));
   // Num ano sem passo nenhum, o que as patentes renderam ainda vai para o livro.
   const soPatentes = (): void => {
@@ -136,10 +159,10 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
     if (passos % 10 === 0) chegaram.push({ a: p.a, i: p.i, geracao: passos / 10 });
   }
   if (gasto <= 0) return soPatentes();
-  pagar(e, reg, x, gasto, 'mercado', 'pesquisa');
   // Do bônus sai só o que passou da verba de todo ano; o resto continua reservado.
-  const doBonus = Math.min(bonusDaPesquisa(e), Math.max(0, gasto - recorrente));
-  if (doBonus > 0) porNum(e, reg, 'ciencia_extra', Math.round(num(e, 'ciencia_extra') - doBonus));
+  const doBonus = Math.max(0, gasto - recorrente);
+  if (doBonus > 0) gastarBonus(e, reg, x, doBonus);
+  pagar(e, reg, x, gasto, 'mercado', 'pesquisa');
   for (const [a, v] of peso) porNum(e, reg, `cie_${a}`, Math.round((num(e, `cie_${a}`) + v) * 100) / 100);
   if (novas >= 1) {
     porNum(e, reg, 'royalties', Math.round(cabe(e, num(e, 'royalties') + novas, 0.015)));
@@ -147,7 +170,7 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   }
   // Quem mandou pesquisar: a verba de todo ano ou, sem ela, o bônus.
   const daVerba = decisaoSobre(e, 'frente:ciencia', 'pais.fr_ciencia_verba');
-  const causas = verbaDaCiencia(e) > 0 && daVerba.length > 0 ? daVerba : decisaoSobre(e, 'frente:bonus', 'pais.fr_ciencia_extra');
+  const causas = verbaDaCiencia(e) > 0 && daVerba.length > 0 ? daVerba : doBonus > 0 ? quemMandou : [];
   if (chegaram.length === 0) {
     contar(e, 'pesquisa', `Os laboratórios deram ${deramCerto} ${deramCerto === 1 ? 'passo' : 'passos'} com ${reais(gasto)}${falharam > 0 ? `, e ${falharam === 1 ? 'um teste não deu' : `${falharam} testes não deram`} certo` : ''}.`, 'pagou um ano de pesquisa', reg, causas, true);
     return;

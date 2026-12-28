@@ -39,7 +39,7 @@ describe('números que se leem', () => {
   it('a porcentagem que não chega ao mínimo nunca aparece igual a ele', () => {
     expect(porcentagensComparadas(0.07, 0.1)).toEqual(['7%', '10%']);
     expect(porcentagensComparadas(0.0962, 0.1)).toEqual(['9,6%', '10%']);
-    expect(porcentagensComparadas(0.09996, 0.1)).toEqual(['9,9%', '10%']);
+    expect(porcentagensComparadas(0.09996, 0.1)).toEqual(['quase 10%', '10%']);
     for (let x = 0.05; x < 0.1; x += 0.0007) expect(porcentagensComparadas(x, 0.1)[0]).not.toBe('10%');
   });
   it('a fila de pedidos grande se diz em vezes', () => {

@@ -123,31 +123,36 @@ function umaCasa(x: number): string {
   return Number.isInteger(r) ? String(r) : String(r).replace('.', ',');
 }
 
+/** "1,9 milhão", "2 milhões": pelo número que a pessoa lê, e não pelo que foi arredondado. */
+export const plural = (txt: string, um: string, muitos: string): string => (/^[01](,|$)/.test(txt) ? um : muitos);
+
 /** "R$ 850", "R$ 4,5 mil", "R$ 45 mil", "R$ 1,2 milhão". */
 export function formatarDinheiro(valor: number): string {
   const sinal = valor < 0 ? '-' : '';
   const v = Math.abs(valor);
+  if (v >= 0.005 && v < 0.995) return `${sinal}R$ ${v.toFixed(2).replace('.', ',')}`;
   if (Math.round(v) < 1000) return `${sinal}R$ ${Math.round(v)}`;
   const mil = v / 1000;
   if (Math.round(mil) < 1000) return `${sinal}R$ ${mil < 10 ? umaCasa(mil) : Math.round(mil)} mil`;
   const mi = v / 1e6;
   if (Math.round(mi) < 1000) {
     const txt = mi < 10 ? umaCasa(mi) : String(Math.round(mi));
-    return `${sinal}R$ ${txt} ${txt === '1' || mi < 2 ? 'milhão' : 'milhões'}`;
+    return `${sinal}R$ ${txt} ${plural(txt, 'milhão', 'milhões')}`;
   }
   const bi = v / 1e9;
   if (Math.round(bi) < 1000) {
     const txt = bi < 10 ? umaCasa(bi) : String(Math.round(bi));
-    return `${sinal}R$ ${txt} ${bi < 2 ? 'bilhão' : 'bilhões'}`;
+    return `${sinal}R$ ${txt} ${plural(txt, 'bilhão', 'bilhões')}`;
   }
   const tri = v / 1e12;
   if (Math.round(tri) < 1000) {
     const txt = tri < 10 ? umaCasa(tri) : String(Math.round(tri));
-    return `${sinal}R$ ${txt} ${tri < 2 ? 'trilhão' : 'trilhões'}`;
+    return `${sinal}R$ ${txt} ${plural(txt, 'trilhão', 'trilhões')}`;
   }
   // As dinastias longas chegam lá: "R$ 6638 trilhões" ninguém lê.
   const quatri = v / 1e15;
-  return `${sinal}R$ ${quatri < 10 ? umaCasa(quatri) : Math.round(quatri).toLocaleString('pt-BR')} ${quatri < 2 ? 'quatrilhão' : 'quatrilhões'}`;
+  const txt = quatri < 10 ? umaCasa(quatri) : Math.round(quatri).toLocaleString('pt-BR');
+  return `${sinal}R$ ${txt} ${plural(txt, 'quatrilhão', 'quatrilhões')}`;
 }
 
 /**
@@ -155,15 +160,18 @@ export function formatarDinheiro(valor: number): string {
  * arredondamento as igualasse, com uma casa e para o lado certo, para a frase não se contradizer.
  */
 export function porcentagensComparadas(x: number, minimo: number): [string, string] {
-  const inteiro = (v: number): string => `${Math.round(v * 100)}%`;
-  if (x === minimo || inteiro(x) !== inteiro(minimo)) return [inteiro(x), inteiro(minimo)];
-  const casa = (x < minimo ? Math.floor(x * 1000 + 1e-9) : Math.ceil(x * 1000 - 1e-9)) / 10;
-  return casa === Math.round(minimo * 1000) / 10 ? [x < minimo ? `quase ${inteiro(minimo)}` : inteiro(x), inteiro(minimo)] : [`${umaCasa(casa)}%`, inteiro(minimo)];
+  // As casas que forem precisas para os dois números não parecerem iguais, até o centésimo.
+  for (const casas of [0, 1, 2]) {
+    const [a, b] = [x, minimo].map((v) => `${Number((v * 100).toFixed(casas))}%`.replace('.', ',')) as [string, string];
+    if (a !== b || x === minimo) return [a, b];
+  }
+  const alvo = `${Number((minimo * 100).toFixed(1))}%`.replace('.', ',');
+  return [x < minimo ? `quase ${alvo}` : `um fio mais que ${alvo}`, alvo];
 }
 
 /** Os pedidos diante do que a empresa entrega (1 = o que ela dá conta): "os pedidos passam 30% do que ela entrega", "são 10 vezes o que ela entrega". */
 export function pedidosDiante(ocupacao: number): string {
-  if (ocupacao >= 100) return 'os pedidos são mais de cem vezes o que ela entrega';
+  if (Math.round(ocupacao) >= 100) return `os pedidos são ${ocupacao > 100 ? 'mais de ' : ''}cem vezes o que ela entrega`;
   if (ocupacao >= 1.95) return `os pedidos são ${umaCasa(ocupacao < 10 ? ocupacao : Math.round(ocupacao))} vezes o que ela entrega`;
   return `os pedidos passam ${Math.round(Math.max(0, ocupacao - 1) * 100)}% do que ela entrega`;
 }

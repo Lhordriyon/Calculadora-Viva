@@ -20,7 +20,7 @@
  * do mercado (ou do país de fora que compra), os custos vão para o mercado, o imposto para o Tesouro e os dividendos
  * para quem joga (a parte dele) e para os outros sócios.
  */
-import { fronteiraEm, valorDasParticipacoes } from './campos.ts';
+import { caixaSolto, fronteiraEm, valorDasParticipacoes } from './campos.ts';
 import { distribuicao, remunerar, sisicAtivo } from './mandato-sisic.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import { influenciaNegocios, influenciaPolitica } from './influencia.ts';
@@ -576,7 +576,7 @@ export function motivoParaNaoOperarNegocio(e: EstadoVida, c: Conteudo, op: Opera
     case 'expandir':
       if ((n['obra'] ?? 0) > 0) return 'já tem uma obra em andamento';
       if (op.unidade && !produtivasDe(e, emp).some((u) => u.id === op.unidade)) return 'essa unidade não produz para esta empresa';
-      return custoDaObra(c, emp, op.fracao, e) > (n['caixa'] ?? 0) ? `a obra custa ${Math.round(custoDaObra(c, emp, op.fracao, e)).toLocaleString('pt-BR')} reais e o caixa não tem` : null;
+      return custoDaObra(c, emp, op.fracao, e) > caixaSolto(e, emp) ? `a obra custa ${Math.round(custoDaObra(c, emp, op.fracao, e)).toLocaleString('pt-BR')} reais e o caixa não tem` : null;
     case 'cortar':
       return (n['capacidade'] ?? 0) <= 0 ? 'não há o que cortar' : null;
     case 'emprestimo': {
@@ -587,7 +587,7 @@ export function motivoParaNaoOperarNegocio(e: EstadoVida, c: Conteudo, op: Opera
     case 'lancar':
       if (emp.n['capacidade'] === undefined) return 'a empresa ainda não opera';
       if (idadeDoProduto(e, emp) < PRODUTO.intervalo) return 'o produto de agora ainda é novo';
-      return custoDoLancamento(emp) > (n['caixa'] ?? 0) ? `o lançamento custa ${Math.round(custoDoLancamento(emp)).toLocaleString('pt-BR')} reais e o caixa não tem` : null;
+      return custoDoLancamento(emp) > caixaSolto(e, emp) ? `o lançamento custa ${Math.round(custoDoLancamento(emp)).toLocaleString('pt-BR')} reais e o caixa não tem` : null;
     case 'anunciar': {
       if (deFora(emp)) return 'essa empresa não é sua';
       if ((emp.t['anuncia'] ?? '') === op.midia) return 'já é assim';
@@ -600,11 +600,11 @@ export function motivoParaNaoOperarNegocio(e: EstadoVida, c: Conteudo, op: Opera
       if (e.entidades['eu']?.q['lobista']) return 'o lobby já está trabalhando';
       if (governoAtual(e) === 'voce') return 'quem governa é você';
       if (nivelDe(e, 'impostos') === 0) return 'os impostos já estão baixos';
-      return custoDoLobby(emp) > (n['caixa'] ?? 0) ? 'o caixa não paga o lobby' : null;
+      return custoDoLobby(emp) > caixaSolto(e, emp) ? 'o caixa não paga o lobby' : null;
     case 'pagar':
       if (op.valor !== undefined && (!Number.isFinite(op.valor) || op.valor < 1)) return 'valor de amortização inválido';
       if ((n['divida'] ?? 0) < 1) return 'ela não deve nada';
-      return (n['caixa'] ?? 0) < 1 ? 'o caixa não tem para pagar' : null;
+      return caixaSolto(e, emp) < 1 ? 'o caixa não tem para pagar' : null;
     case 'exportar': {
       if (op.para === '') return emp.t['exporta'] ? null : 'ela não exporta';
       if (!(PARCEIROS as readonly string[]).includes(op.para)) return 'esse país não existe';
@@ -612,7 +612,7 @@ export function motivoParaNaoOperarNegocio(e: EstadoVida, c: Conteudo, op: Opera
       const pais = e.entidades[op.para];
       if (pais?.q['sancao']) return 'esse país sancionou o Brasil';
       if ((pais?.n['relacao'] ?? 0) < RELACAO_PARA_EXPORTAR) return 'a relação com esse país está fria demais para abrir mercado';
-      return custoDeExportar(c, emp) > (n['caixa'] ?? 0) ? 'o caixa não paga a estrutura de exportar' : null;
+      return custoDeExportar(c, emp) > caixaSolto(e, emp) ? 'o caixa não paga a estrutura de exportar' : null;
     }
   }
 }
@@ -686,7 +686,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       };
     }
     case 'pagar': {
-      const v = Math.min(emp.n['caixa'] ?? 0, emp.n['divida'] ?? 0, op.valor ?? Infinity);
+      const v = Math.min(caixaSolto(e, emp), emp.n['divida'] ?? 0, op.valor ?? Infinity);
       somar(e, reg, id, 'caixa', -v, 'amortizacao', 'banco');
       somar(e, reg, id, 'divida', -v, 'amortizacao');
       return { texto: `${nomeDaEmpresa} pagou ${Math.round(v).toLocaleString('pt-BR')} reais da dívida com o banco.`, resumo: `pagou a dívida de ${nomeDaEmpresa}` };
@@ -732,11 +732,11 @@ export function decidirNoNegocio(
   if (d.pd !== undefined) somar(e, reg, id, 'pd', d.pd - (emp.n['pd'] ?? 0), 'negocio');
   if (d.demanda !== undefined) somar(e, reg, id, 'demanda', (emp.n['demanda'] ?? 0) * d.demanda, 'negocio');
   // A geração nova do produto, se o caixa pagar (sem caixa, a história fica, e o produto continua o de antes).
-  if (d.lancar && custoDoLancamento(emp) <= (emp.n['caixa'] ?? 0)) lancarProduto(e, reg, emp, causa);
+  if (d.lancar && custoDoLancamento(emp) <= caixaSolto(e, emp)) lancarProduto(e, reg, emp, causa);
   if (d.expandir !== undefined) {
     // O caixa paga o que der da obra.
     const porReal = economiaDo(c.setores.get(emp.t['setor'] ?? '')).giro * precoDoSetor(ofertaDe(e, emp.t['setor']));
-    const fracao = Math.min(d.expandir, Math.max(0, emp.n['caixa'] ?? 0) / Math.max(1, (emp.n['capacidade'] ?? 0) * porReal));
+    const fracao = Math.min(d.expandir, caixaSolto(e, emp) / Math.max(1, (emp.n['capacidade'] ?? 0) * porReal));
     if (fracao > 0.01) {
       somar(e, reg, id, 'caixa', -custoDaObra(c, emp, fracao, e), 'obra', 'mercado');
       mudarObra(e, c, reg, emp, (emp.n['capacidade'] ?? 0) * fracao);

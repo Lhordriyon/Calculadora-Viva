@@ -9,7 +9,7 @@ import { Rede, softmax } from '../scripts/neural/rede.ts';
 import { jogarTrilha, type Trilha } from '../scripts/neural/trilhas.ts';
 import { empresaDe, precoSemOCaixa } from '../src/motor/empresa.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
-import { parteNaEmpresa, parteNasEmpresas, patrimonioTotal } from '../src/motor/campos.ts';
+import { empresasDe, parteNaEmpresa, parteNasEmpresas, patrimonioTotal } from '../src/motor/campos.ts';
 import { achadosDe, antesDoComando, comecarInspecao, depoisDoComando, fraseQuebrada, juntarAchados, precosNoTexto } from '../src/motor/inspetor.ts';
 import { lancar, novaEntrada } from '../src/motor/livro.ts';
 import { TIPICO } from '../src/motor/pais.ts';
@@ -30,8 +30,8 @@ const adulto = (dinheiro = 1_000_000) => {
 
 describe('o inspetor', () => {
   it('reconhece a frase quebrada e deixa passar a certa', () => {
-    for (const t of ['Seu pai perdeu o emprego de . Saiu cedo.', 'Olá {ator}, tudo bem?', 'Ela foi para a a escola.', 'Dá emprego para 1 pessoas.', 'Custou undefined.', 'O prejuízo foi de -R$ 32.']) expect(fraseQuebrada(t).length, t).toBeGreaterThan(0);
-    for (const t of ['Levantou antes de o sol esquentar.', 'A Nunes & Cia., de Carlos, abriu ao lado.', 'E agora... nada.', 'Custou R$ 1.200, à vista.']) expect(fraseQuebrada(t), t).toEqual([]);
+    for (const t of ['Seu pai perdeu o emprego de . Saiu cedo.', 'Olá {ator}, tudo bem?', 'Ela foi para a a escola.', 'Dá emprego para 1 pessoas.', 'Custou undefined.', 'O prejuízo foi de -R$ 32.', 'Perdeu R$ 2 milhão.', 'São 1.500 bilhão.']) expect(fraseQuebrada(t).length, t).toBeGreaterThan(0);
+    for (const t of ['Levantou antes de o sol esquentar.', 'A Nunes & Cia., de Carlos, abriu ao lado.', 'E agora... nada.', 'Custou R$ 1.200, à vista.', 'Valia R$ 1,9 milhão.', 'Valia R$ 1 milhão e R$ 0,5 bilhão.']) expect(fraseQuebrada(t), t).toEqual([]);
   });
 
   it('lê os preços de um texto', () => {
@@ -46,6 +46,19 @@ describe('o inspetor', () => {
     lancar(e, novaEntrada(e, { tipo: 'dinheiro', causa: 'escolha', ref: 'aplicar', texto: 'Aplicou.' }), []);
     depoisDoComando(i, antes, e, c, 'operacao', 'aplicar');
     expect(achadosDe(i).map((a) => a.erro)).toContain('lucro_sem_risco');
+  });
+
+  it('acha a ordem que gasta o dinheiro preso', () => {
+    const e = adulto();
+    operar(e, c, { tipo: 'abrir', setor: 'educacao', valor: 100_000 });
+    const x = empresasDe(e)[0]!;
+    Object.assign(x.n, { caixa: 50_000, fr_bonus_ciencia: 40_000 });
+    const i = comecarInspecao(e);
+    const antes = antesDoComando(e);
+    x.n['caixa'] = 10_000;
+    lancar(e, novaEntrada(e, { tipo: 'dinheiro', causa: 'escolha', ref: 'transferirCaixa', texto: 'Tirou.' }), []);
+    depoisDoComando(i, antes, e, c, 'operacao', 'transferirCaixa');
+    expect(achadosDe(i).map((a) => a.erro)).toContain('preso_gasto');
   });
 
   it('junta o mesmo achado de várias vidas, e a escolha única só conta quando é a regra do cartão', () => {

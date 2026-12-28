@@ -18,7 +18,7 @@
  * Toda mudança vai para o livro: a unidade nasce e morre por lançamentos (como o bem e o contrato), e mudar a
  * capacidade de uma empresa muda a de uma unidade dela no mesmo lançamento.
  */
-import { donaDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
+import { caixaSolto, donaDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { DefSetor } from './esquema.ts';
 import { definirTexto, ganhar, perder, somar } from './livro.ts';
@@ -450,14 +450,14 @@ export function motivoParaNaoOperarUnidade(e: EstadoVida, c: Conteudo, op: Opera
     const apoio = apoioPara(c, op.forma, emp);
     if (apoio) {
       const { custo } = porteDoApoioNovo(emp, apoio.id);
-      return custo > (emp.n['caixa'] ?? 0) ? `${apoio.f ? 'a' : 'o'} ${apoio.nome} custa ${formatarDinheiro(custo)} e o caixa não tem` : null;
+      return custo > caixaSolto(e, emp) ? `${apoio.f ? 'a' : 'o'} ${apoio.nome} custa ${formatarDinheiro(custo)} e o caixa não tem` : null;
     }
     if (op.forma !== formaQueProduz(c, emp)) return 'essa unidade não serve ao setor da empresa';
     if ((emp.n['obra'] ?? 0) > 0) return 'já tem uma obra em andamento';
     const fracao = op.fracao ?? 0.25;
     if (!(UNIDADES.fracoes as readonly number[]).includes(fracao)) return 'tamanho de obra desconhecido';
     const custo = custoDaObra(c, emp, fracao, e);
-    return custo > (emp.n['caixa'] ?? 0) ? `a obra custa ${formatarDinheiro(custo)} e o caixa não tem` : null;
+    return custo > caixaSolto(e, emp) ? `a obra custa ${formatarDinheiro(custo)} e o caixa não tem` : null;
   }
   const un = unidadeViva(e, op.unidade);
   if (!un) return 'essa unidade não existe mais';
@@ -478,7 +478,7 @@ export function motivoParaNaoOperarUnidade(e: EstadoVida, c: Conteudo, op: Opera
   if (ehDeApoio(un) ? !apoioPara(c, un.t['forma'] ?? '', para) : para.t['setor'] !== emp.t['setor']) return 'a outra empresa é de outro setor';
   if (unidadesDe(e, para).length >= UNIDADES.maximo) return `a outra empresa já tem ${UNIDADES.maximo} unidades`;
   const preco = precoDaUnidade(e, c, un, VALOR_DE_VENDA_DOS_ATIVOS);
-  return preco > (para.n['caixa'] ?? 0) ? `a outra empresa precisa de ${formatarDinheiro(preco)} no caixa para pagar a unidade` : null;
+  return preco > caixaSolto(e, para) ? `a outra empresa precisa de ${formatarDinheiro(preco)} no caixa para pagar a unidade` : null;
 }
 
 /** Faz a operação (já conferida) e devolve o texto e o resumo da entrada. */

@@ -590,7 +590,7 @@ const portoes9 = [
   ['O grupo existe: ≥ 10% de quem tem empresa chega a ter duas ou mais de uma vez', emGrupo >= 0.1, `${pct(emGrupo)} de ${fundadores.length} vidas com empresa`],
   ['Fundir e abrir o capital acontecem: ≥ 2% de quem tem empresa funde e ≥ 2% vai para a bolsa', comFusao >= 0.02 && naBolsa >= 0.02, `${pct(comFusao)} fundiram, ${pct(naBolsa)} abriram o capital`],
   [
-    'Centenas de subsidiárias são possíveis: um grupo de R$ 10 bilhões que compra uma concorrente por ano passa de 100 em até 10 anos',
+    'Centenas de subsidiárias são possíveis: um grupo de R$ 10 bilhões que compra uma concorrente por ano chega a 100 em até 10 anos',
     laboratorioDoGrupo.anos <= 10,
     `${Number.isFinite(laboratorioDoGrupo.anos) ? `${laboratorioDoGrupo.anos} anos` : `nunca (${laboratorioDoGrupo.subsidiarias})`}; nas vidas jogadas, o maior grupo teve ${num(maiorGrupo, 0)} (p99 ${num(percentil(subsidiariasDosGrupos, 99), 0)})`,
   ],

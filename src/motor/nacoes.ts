@@ -15,7 +15,7 @@ import type { Carencia, DefNacao, Ideologia, RegimeDeNacao } from './esquema.ts'
 import { avancoDa, contar, decisao, escala, faltaCaixa, livreDe, num, operadora, paisDe, pagar, porNum, porTxt, receber, txt, cabeConstruir } from './frentes.ts';
 import { somar } from './livro.ts';
 import { aleatorio, comRamo, raiz } from './rng.ts';
-import { formatarDinheiro as reais } from './texto.ts';
+import { formatarDinheiro as reais, plural } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const PASSOS = 6;
@@ -207,8 +207,9 @@ export function avancarNa(e: EstadoVida, c: Conteudo, reg: Mudanca[], d: DefNaca
 /** Gente em milhões, por extenso: "1,4 bilhão de pessoas", "340 mil pessoas", "882 pessoas". */
 export function pessoas(v: number): string {
   const curto = (x: number): string => x.toFixed(x < 10 ? 1 : 0).replace('.', ',').replace(',0', '');
-  if (v >= 1000) return `${curto(v / 1000)} ${v < 2000 ? 'bilhão' : 'bilhões'} de pessoas`;
-  if (v >= 0.9995) return `${curto(v)} ${v < 1.95 ? 'milhão' : 'milhões'} de pessoas`;
+  if (v <= 0) return '0 pessoas';
+  if (v >= 999.5) return `${curto(v / 1000)} ${plural(curto(v / 1000), 'bilhão', 'bilhões')} de pessoas`;
+  if (v >= 0.9995) return `${curto(v)} ${plural(curto(v), 'milhão', 'milhões')} de pessoas`;
   if (v >= 0.001) return `${Math.round(v * 1000)} mil pessoas`;
   const n = Math.max(1, Math.round(v * 1e6));
   return `${n} ${n === 1 ? 'pessoa' : 'pessoas'}`;

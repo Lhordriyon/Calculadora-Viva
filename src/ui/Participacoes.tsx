@@ -36,6 +36,8 @@ function Negociacao({vida,x,aoOperar}:Props & {x:Entidade}) {
       {sim && <>
         <p>Sobram {reais((o.pagadora.n.caixa ?? 0)-o.preco)} no caixa de {o.pagadora.nome}. Da sua conta não sai nada.</p>
         {o.modalidade==='cancelar' && <p class="nota ensina">A empresa compra as próprias ações e as rasga. As suas continuam as mesmas, e valem uma parte maior.</p>}
+        {o.semOferta && <p class="nota">Só {percentual(o.lote)} está à venda agora. Chegar a {percentual(o.meta)} depende de outro sócio querer vender.</p>}
+        {o.outra>0 && Math.abs(o.outra-o.depois)>5e-5 && <p class="nota">Se quem pagasse fosse {o.modalidade==='comprar' ? 'a própria '+x.nome : 'a empresa que é dona dela'}, você ficaria com {percentual(o.outra)}.</p>}
         {o.falta>0 && <p class="nota">Para chegar a {percentual(o.meta)} ainda faltariam {reais(o.falta)}.</p>}
       </>}
       <button class="botao secundario" type="button" disabled={!!vida.pendente || vida.idade<18}

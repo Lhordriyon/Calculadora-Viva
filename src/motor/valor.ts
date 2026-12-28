@@ -27,7 +27,7 @@ import { lugarLivre, setoresDeEmpresa } from './empresa.ts';
 import { ofertaDe, precoDoSetor } from './negocio.ts';
 import { faseDe } from './pais.ts';
 import { aleatorio, criarRng, misturar } from './rng.ts';
-import { donaDe, empresaDoRegistro, empresasDe, parteQueCabe, refDaEmpresa } from './campos.ts';
+import { caixaSolto, donaDe, empresaDoRegistro, empresasDe, parteQueCabe, presoDe, refDaEmpresa } from './campos.ts';
 import { aEmpresa } from './empresa.ts';
 import { motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
 import { lancar, novaEntrada, somar } from './livro.ts';
@@ -119,7 +119,7 @@ export function caixaAplicado(e: EstadoVida, h: Entidade): number {
 }
 
 function reservaDaHolding(e: EstadoVida, h: Entidade): number {
-  return honorarioDaDupla(e, h) * 2;
+  return honorarioDaDupla(e, h) * 2 + presoDe(e, h);
 }
 
 const pct = (x: number): string => `${Math.round(x * 100)}%`;
@@ -137,7 +137,7 @@ export function pedirADupla(e: EstadoVida, c: Conteudo, emp: Entidade, pedido: {
   if (pedido.retorno < pedido.minimo) {
     return { aprovado: false, texto: `pediu à dupla do valor ${quanto} para ${pedido.oQue} e ouviu não: ${espera} de retorno esperado não pagam os ${pede} que ela pede` };
   }
-  const disponivel = Math.max(0, (emp.n['caixa'] ?? 0) - custoDoAno(emp) * CRIVO.reserva);
+  const disponivel = Math.max(0, caixaSolto(e, emp) - custoDoAno(emp) * CRIVO.reserva);
   const falta = Math.ceil(Math.max(0, pedido.custo - disponivel));
   if (falta > 0) {
     const livre = Math.max(0, (h.n['caixa'] ?? 0) - reservaDaHolding(e, h));
@@ -186,7 +186,7 @@ export function anoDaDupla(e: EstadoVida, c: Conteudo, mercado?: Partial<Record<
   let quitadas = 0;
   for (const x of grupo) {
     const op = { tipo: 'pagar' as const, empresa: x.id };
-    if ((x.n['divida'] ?? 0) >= 1 && (x.n['caixa'] ?? 0) >= (x.n['divida'] ?? 0) && motivoParaNaoOperarNegocio(e, c, op) === null) {
+    if ((x.n['divida'] ?? 0) >= 1 && caixaSolto(e, x) >= (x.n['divida'] ?? 0) && motivoParaNaoOperarNegocio(e, c, op) === null) {
       operarNegocio(e, c, op, reg, x.nome);
       quitadas++;
     }
@@ -208,7 +208,7 @@ export function anoDaDupla(e: EstadoVida, c: Conteudo, mercado?: Partial<Record<
   for (const x of doGrupoDaDupla(e, h)) {
     const mae = donaDe(x)[0] === '#' ? empresaDoRegistro(e, donaDe(x)) : undefined;
     if (!mae || (x.n['participacao_socia'] ?? 0) > 0) continue;
-    const sobra = Math.floor(Math.max(0, x.n['caixa'] ?? 0) - custoDoAno(x) * CRIVO.reserva);
+    const sobra = Math.floor(caixaSolto(e, x) - custoDoAno(x) * CRIVO.reserva);
     const op: OperacaoGrupo = { tipo: 'transferirCaixa', de: x.id, para: mae.id, valor: sobra };
     if (sobra >= 10_000 && motivoParaNaoOperarGrupo(e, c, op) === null) {
       operarGrupo(e, c, op, reg, entrada.id);
