@@ -20,7 +20,7 @@ import { liquidoDe, tirarDeQuemJoga } from './empresa.ts';
 import { definirNumero, definirTexto, ganhar, perder, renomear, somar, somarQualidade } from './livro.ts';
 import { custoDeVidaDa, desempregoDa, regiaoDa } from './origem.ts';
 import { aleatorio, sortear } from './rng.ts';
-import { patrimonioDe } from './campos.ts';
+import { indiceDeSalarios, patrimonioDe } from './campos.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -161,7 +161,7 @@ export function previaDaMudanca(e: EstadoVida, c: Conteudo, nome: string): Previ
   const despesaLa = despesaNaCidade(e, nome, custoDeVida, fator);
   const rendaHoje = eu.n['renda'] ?? 0;
   const trabalho = trabalhoDe(e, fora);
-  const rendaLa = trabalho === 'procura' ? rendaHoje * salario : trabalho === 'desempregado' ? (pais ? primeiroSalarioDaNacao(pais) : PRIMEIRO_SALARIO * cidade.salario) : rendaHoje;
+  const rendaLa = trabalho === 'procura' ? rendaHoje * salario : trabalho === 'desempregado' ? (pais ? primeiroSalarioDaNacao(pais) : PRIMEIRO_SALARIO * cidade.salario) * indiceDeSalarios(e) : rendaHoje;
   const familia = lacosDe(e);
   const frete = fora || aqui ? FRETE_LA_FORA : cidade.uf === lugar.t['uf'] ? FRETE.uf : regiaoDa(cidade.uf) === lugar.t['regiao'] ? FRETE.regiao : FRETE.pais;
   const levados = familia.filter((en) => vaiJunto(e, en)).length + (parDe(e) ? 1 : 0);
@@ -177,7 +177,7 @@ export function previaDaMudanca(e: EstadoVida, c: Conteudo, nome: string): Previ
     despesaLa,
     rendaHoje,
     rendaLa,
-    rendaRecomeco: trabalho === 'procura' ? (pais ? Math.min(primeiroSalarioDaNacao(pais), rendaLa * 0.9) : rendaLa * RECOMECO) : trabalho === 'desempregado' ? 0 : rendaHoje,
+    rendaRecomeco: trabalho === 'procura' ? (pais ? Math.min(primeiroSalarioDaNacao(pais) * indiceDeSalarios(e), rendaLa * 0.9) : rendaLa * RECOMECO) : trabalho === 'desempregado' ? 0 : rendaHoje,
     trabalho,
     chance: trabalho === 'procura' || trabalho === 'desempregado' ? (pais && trabalho === 'procura' ? chanceNaArea(e, pais) : chanceDeTrabalho(eu.n['inteligencia'] ?? 50, desemprego)) : 1,
     ficam: familia.filter((en) => !vaiJunto(e, en) && !en.q['mora_longe']).map((en) => en.id),

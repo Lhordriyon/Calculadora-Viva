@@ -133,7 +133,8 @@ export function novaEntrada(e: EstadoVida, parcial: Omit<Entrada, 'id' | 'idade'
 /** Quem entra, sai ou troca de papel: o que a pessoa já tinha muda de lugar no livro, e não é acontecimento. */
 export const TROCA_DE_PAPEL: ReadonlySet<string> = new Set(['saida', 'nascimento', 'papel']);
 
-const E_FRACAO = /\.participacao(_socia)?$/;
+/** As frações: a parte de uma empresa e a obra pública (que se gasta em milésimos por ano). */
+const E_FRACAO = /\.(participacao(_socia)?|fr_obra_[a-z_]+)$/;
 /** Arredonda as variações (o save fica menor) e descarta as que viraram zero. */
 export function fecharMudancas(reg: Mudanca[]): Mudanca[] {
   const out: Mudanca[] = [];

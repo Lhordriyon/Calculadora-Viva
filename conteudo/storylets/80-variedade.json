@@ -264,7 +264,7 @@
     ]
   },
   {
-    "id": "tentar_a_vida_na_europa",
+    "id": "tentar_a_vida_na_europa", "peso": 3,
     "idade": [22, 55],
     "condicoes": { "marcaHa": [{ "marca": "passaporte_europeu", "min": 1 }] },
     "texto": "Com o passaporte europeu na gaveta, um conhecido em Lisboa jura que arruma emprego para você em uma semana. \"Lá ninguém morre de bala perdida\", ele diz, e manda foto de um pastel de nata.",

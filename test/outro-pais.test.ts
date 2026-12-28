@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { conteudo as c } from '../src/conteudo.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
+import { aplicarEfeitos } from '../src/motor/efeitos.ts';
 import { conferirContas } from '../src/motor/contas.ts';
 import { moraFora, nacaoOndeMora, vistoPara } from '../src/motor/fora.ts';
 import { ganhar } from '../src/motor/livro.ts';
@@ -9,6 +10,7 @@ import { previaDaMudanca } from '../src/motor/mudanca.ts';
 import { riscoDeViolencia } from '../src/motor/pais.ts';
 import { motivoParaNaoOperarPoder } from '../src/motor/poder.ts';
 import { criarRng } from '../src/motor/rng.ts';
+import { elegivel } from '../src/motor/storylets.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
 import { avancarAno, nascer } from '../src/motor/vida.ts';
 import { passo } from './apoio.ts';
@@ -153,5 +155,27 @@ describe('lá fora só acontece o que cabe lá', () => {
   it('o que vale em qualquer lugar não fala de coisa só daqui', () => {
     const daqui = /\b(SUS|ENEM|INSS|CLT|Pix|Correios|lotérica|vestibular|Detran|FGTS)\b/;
     for (const s of c.storylets) if (s.onde) expect(JSON.stringify(s), s.id).not.toMatch(daqui);
+  });
+});
+
+describe('o que o túnel e a bancada acharam', () => {
+  it('quem recomeça lá fora ganha o salário do tempo dele, não o de 2026', () => {
+    const e = deRecife();
+    const bolivia = nacao('Bolívia').cidade;
+    const hoje = previaDaMudanca(e, c, bolivia)!.rendaRecomeco;
+    // O mesmo país, com cada pessoa produzindo quatro vezes mais.
+    e.entidades['eu']!.n['renda'] = 240_000;
+    e.entidades['pais']!.n['pib']! *= 4;
+    expect(previaDaMudanca(e, c, bolivia)!.rendaRecomeco).toBeGreaterThan(hoje * 3);
+  });
+
+  it('a coroa acha quem mora fora e traz de volta', () => {
+    const e = morando('Portugal');
+    const s = c.porId.get('sucessao_coroa')!;
+    ganhar(e, [], 'eu', 'principe', null);
+    ganhar(e, [], 'pais', 'monarquia', null);
+    expect(elegivel(s, e, undefined)).toBe(true);
+    aplicarEfeitos(e, c, s.escolhas![0]!.resultado!.efeitos, { reg: [], ator: undefined, origem: 0, valores: {} } as never);
+    expect(moraFora(e)).toBe(false);
   });
 });

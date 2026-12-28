@@ -269,7 +269,7 @@
   },
   {
     "id": "ilha_particular",
-    "peso": 3, "idade": [25, 99],
+    "peso": 9, "idade": [25, 99],
     "condicoes": { "marcas": ["ilha"] },
     "texto": "Na sua ilha, o único barulho é o mar. Um velejador perdido pede para atracar no seu píer durante a tempestade.",
     "resumo": "recebeu um visitante inesperado na ilha particular",
@@ -439,7 +439,7 @@
   },
   {
     "id": "jatinho_para_onde",
-    "peso": 3, "idade": [20, 99],
+    "peso": 9, "idade": [20, 99],
     "condicoes": { "marcas": ["jatinho"] },
     "repetivel": true,
     "intervalo": 3,

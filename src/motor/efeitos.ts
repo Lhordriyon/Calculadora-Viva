@@ -64,6 +64,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   const eu = e.entidades['eu']!;
   // A cidade muda antes do resto: a renda e a despesa que a cena define são as de lá.
   if (ef.mudarCidade) mudarPorEfeito(e, c, reg, ef.mudarCidade, origem);
+  // Ninguém reina de longe: a coroa e o Regime trazem quem mora fora de volta.
+  else if (moraFora(e) && ef.marcas?.some((m) => m === 'monarca' || m === 'ditador')) mudarPorEfeito(e, c, reg, 'natal', origem);
   if (ef.cidadania) ganharCidadania(e, c, reg);
   // O dinheiro do conteúdo é com o mercado (quem vende, quem paga, quem dá o golpe), salvo quando o bloco diz outra
   // contraparte; a dívida é contrato com o banco (dividas.ts): a nova é um empréstimo que nasce desta entrada.

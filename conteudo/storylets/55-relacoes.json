@@ -139,7 +139,7 @@
     ]
   },
   {
-    "id": "amor_sempre_trabalhando",
+    "id": "amor_sempre_trabalhando", "peso": 3,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],

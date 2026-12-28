@@ -126,10 +126,15 @@
   },
   {
     "id": "sucessao_coroa",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["principe", "pais.monarquia"], "semMarcas": ["monarca", "ditador"] },
     "tensao": 3,
     "trechos": {
+      "aviao": [
+        { "se": { "lugar.exterior": true }, "texto": " Mandaram um avião buscar você, com a bandeira pintada na cauda." },
+        { "texto": "" }
+      ],
       "quem": [
         { "se": { "marcaHa": [{ "marca": "mae.faleceu", "max": 1 }], "marcas": ["mae.monarca"] }, "texto": "{mae} morreu" },
         { "se": { "marcaHa": [{ "marca": "pai.faleceu", "max": 1 }], "marcas": ["pai.monarca"] }, "texto": "{pai} morreu" },
@@ -137,7 +142,7 @@
         { "texto": "Quem reinava morreu" }
       ]
     },
-    "texto": "{quem}, e o Palácio inteiro espera a sua resposta: a coroa é sua. Lá fora, a multidão; na mesa, o juramento; no peito, a vontade de sair correndo.",
+    "texto": "{quem}, e o Palácio inteiro espera a sua resposta: a coroa é sua.{aviao} Lá fora, a multidão; na mesa, o juramento; no peito, a vontade de sair correndo.",
     "resumo": "decidiu o destino da coroa",
     "escolhas": [
       {
@@ -306,7 +311,7 @@
     ]
   },
   {
-    "id": "conta_na_suica",
+    "id": "conta_na_suica", "peso": 3,
     "idade": [18, 35],
     "condicoes": { "marcas": ["herdeiro_regime"] },
     "texto": "O tesoureiro do Regime pede uma reunião a portas fechadas e mostra um extrato: uma conta em Genebra, no seu nome, \"para emergências\".",
@@ -332,6 +337,7 @@
   },
   {
     "id": "sucessao_regime",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["herdeiro_regime", "pais.regime"], "semMarcas": ["ditador"] },
     "tensao": 3,

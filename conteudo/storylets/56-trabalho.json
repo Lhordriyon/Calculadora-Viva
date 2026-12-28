@@ -146,7 +146,7 @@
   {
     "id": "chefe_magoado_cobra",
     "onde": "qualquer",
-    "peso": 8,
+    "peso": 24,
     "tipo": "npc",
     "ator": ["chefe"],
     "afinidade": "briga",
@@ -437,7 +437,7 @@
     "onde": "qualquer",
     "ator": ["colega"],
     "idade": [22, 65],
-    "peso": 3,
+    "peso": 5.4,
     "condicoes": { "marcas": ["namoro"], "semMarcas": ["amor.escondido_caso"], "ator.vinculo": { "min": 45 }, "ator.idade": { "min": 20 } },
     "texto": "Festa de fim de ano da firma. Depois da terceira caipirinha, {ator} disse que sempre teve uma queda por você, e a mão {ator:dele|dela} ficou no seu braço mais tempo do que devia.",
     "resumo": "teve uma noite de tentação com {ator.quem} na festa da firma",

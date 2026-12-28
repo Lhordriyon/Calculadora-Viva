@@ -133,7 +133,7 @@
   },
   {
     "id": "o_cartel_vazou",
-    "peso": 4,
+    "peso": 12,
     "idade": [
       18,
       95
@@ -348,7 +348,7 @@
       "rival"
     ],
     "afinidade": "briga",
-    "peso": 6,
+    "peso": 18,
     "idade": [
       18,
       95

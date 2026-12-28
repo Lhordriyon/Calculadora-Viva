@@ -7,6 +7,9 @@ import { contarLotes } from '../src/motor/controle.ts';
 import { MARCOS_DO_GRUPO } from '../src/motor/lugar.ts';
 import { OFERTAS_CONTRA } from '../src/motor/empresa.ts';
 import { diaDoSonho, E_AGORA, SONHO_QUE_FICOU } from '../src/motor/projetos.ts';
+/** O aporte de bilhões numa empresa pequena é crescimento de milhares de vezes, e um só apagava as outras quatro mil na correlação. */
+const CRESCIMENTO_MAX = 3;
+
 const CONTRA: ReadonlySet<string> = new Set(OFERTAS_CONTRA);
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA } from '../src/motor/diretoria.ts';
 import { classeDoPatrimonio, empresasDe, filhosDe, filhosVivos, indicadoresDoPais, nomeDaClasse, patrimonioTotal } from '../src/motor/campos.ts';
@@ -176,7 +179,7 @@ function anotarGrupo(e: EstadoVida, c: Conteudo, antes: Map<string, { nome: stri
   const talento = (e.entidades['eu']!.n['inteligencia'] ?? 50) >= 65;
   for (const emp of grupo) {
     const a = antes.get(emp.id);
-    if (a && a.nome === emp.nome && a.valor >= 1e5) (emp.q['na_bolsa'] ? g.listadas : g.fechadas).push([((emp.n['valor'] ?? 0) - a.valor) / a.valor, humor]);
+    if (a && a.nome === emp.nome && a.valor >= 1e5) (emp.q['na_bolsa'] ? g.listadas : g.fechadas).push([Math.min(CRESCIMENTO_MAX, ((emp.n['valor'] ?? 0) - a.valor) / a.valor), humor]);
     if (carga > 1.2 && talento) g.mesa.push(alvoDaTracao(e, c, emp, 1) - alvoDaTracao(e, c, emp, carga));
   }
 }

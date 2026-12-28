@@ -48,7 +48,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 3,
+    "peso": 9,
     "texto": "Com o dólar a {pais.cambio}, a firma em que você trabalha bate recorde de exportação. [O chefe comprou um carro novo.|Tem bolo no refeitório.|O caminhão sai do pátio de madrugada.]",
     "resumo": "viu a firma bater recorde de exportação",
     "escolhas": [
@@ -670,7 +670,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado", "servidor"]
     },
-    "peso": 2,
+    "peso": 6,
     "texto": "Com a fronteira aberta, o importado barato encheu as lojas, e a fábrica em que você trabalha [fechou o turno da noite|anunciou um \"programa de demissão voluntária\"|trocou metade da linha por robôs de fora].",
     "resumo": "viu o importado barato apertar a fábrica",
     "escolhas": [

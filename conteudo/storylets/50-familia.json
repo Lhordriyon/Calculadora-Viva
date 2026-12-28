@@ -346,7 +346,7 @@
     ]
   },
   {
-    "id": "parcela_da_tv",
+    "id": "parcela_da_tv", "peso": 3,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [18, 70],
@@ -617,7 +617,7 @@
     ]
   },
   {
-    "id": "pais_aposentados",
+    "id": "pais_aposentados", "peso": 3,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],
@@ -819,7 +819,7 @@
     ]
   },
   {
-    "id": "filho_pede_ajuda",
+    "id": "filho_pede_ajuda", "peso": 3,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [40, 95],

@@ -748,7 +748,7 @@
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },
   {
-    "id": "as_criancas_perguntam",
+    "id": "as_criancas_perguntam", "peso": 14,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 80],

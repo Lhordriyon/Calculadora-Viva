@@ -514,7 +514,7 @@
     ]
   },
   {
-    "id": "pais_envelhecem",
+    "id": "pais_envelhecem", "peso": 3,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],

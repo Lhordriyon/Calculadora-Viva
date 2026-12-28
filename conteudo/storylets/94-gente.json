@@ -360,7 +360,7 @@
     "ator": ["filho"],
     "idade": [38, 75],
     "condicoes": { "ator.idade": { "min": 17, "max": 28 } },
-    "peso": 2,
+    "peso": 6,
     "texto": "{ator} quer fazer [um curso de piloto|intercâmbio de um ano|uma pós no exterior|uma faculdade particular de medicina] e trouxe uma planilha com o custo, que você leu duas vezes.",
     "resumo": "teve que decidir se pagava um curso caro para {ator}",
     "escolhas": [
