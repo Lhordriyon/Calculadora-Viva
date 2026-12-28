@@ -1082,7 +1082,10 @@ function porNaEmpresa(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string, va
 const RETIRADA_TEXTO = (fracao: number): string =>
   fracao <= 0 ? 'reinvestir todo o lucro' : `tirar ${Math.round(fracao * 100)}% do lucro de dividendo`;
 
-const ORDINAL = ['', 'primeira', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta', 'sétima', 'oitava', 'nona', 'décima', 'décima primeira', 'décima segunda', 'décima terceira', 'décima quarta', 'décima quinta', 'décima sexta', 'décima sétima', 'décima oitava', 'décima nona', 'vigésima', 'vigésima primeira', 'vigésima segunda', 'vigésima terceira', 'vigésima quarta'];
+const UNIDADES_ORDINAIS = ['', 'primeira', 'segunda', 'terceira', 'quarta', 'quinta', 'sexta', 'sétima', 'oitava', 'nona'];
+const DEZENAS_ORDINAIS = ['', 'décima', 'vigésima', 'trigésima', 'quadragésima', 'quinquagésima', 'sexagésima'];
+/** "primeira", "vigésima quarta": a ordem de cada empresa do grupo, até o máximo dele. */
+const ORDINAL = Array.from({ length: MAX_EMPRESAS + 1 }, (_, n) => `${DEZENAS_ORDINAIS[Math.floor(n / 10)]} ${UNIDADES_ORDINAIS[n % 10]}`.trim());
 
 const subsidiariasTexto = (n: number): string => (n === 1 ? 'uma subsidiária' : `${n.toLocaleString('pt-BR')} subsidiárias`);
 

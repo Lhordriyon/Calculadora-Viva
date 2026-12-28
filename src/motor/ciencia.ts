@@ -11,7 +11,7 @@ import type { Conteudo } from './conteudo.ts';
 import { atualizarDona } from './dona.ts';
 import { AREAS_DA_CIENCIA, PARCEIROS } from './constantes.ts';
 import type { AreaDaCiencia, DefArea } from './esquema.ts';
-import { avancoDa, contar, decisaoSobre, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe, cabe, pibDaqui } from './frentes.ts';
+import { avancoDa, contar, faltaCaixa, decisaoSobre, escala, livreDe, num, operadora, paisDe, pagar, porNum, receber, txt, umDe, cabe, pibDaqui } from './frentes.ts';
 import { perder, somar } from './livro.ts';
 import { CONTATO, SABER } from './regras.ts';
 import { aleatorio } from './rng.ts';
@@ -20,8 +20,11 @@ import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const PASSOS_DA_LINHA = ['A pergunta', 'A hipótese', 'A bancada', 'O protótipo', 'O teste', 'O piloto', 'A revisão', 'A fábrica', 'O acesso', 'A rotina'] as const;
 export const VERBAS = [0, 0.02, 0.05, 0.15, 0.3] as const;
-/** O máximo de passos que os laboratórios do país dão num ano, com qualquer dinheiro: falta gente, não verba. */
-const LABORATORIOS = { base: 6, porTecnologia: 0.34 } as const;
+/**
+ * O máximo de passos que os laboratórios do país dão num ano, com qualquer dinheiro: falta gente, não verba. Quem tem
+ * dinheiro de sobra constrói mais laboratórios (cada um custa mais que o anterior, em parte do PIB, e dá mais passos).
+ */
+const LABORATORIOS = { base: 6, porTecnologia: 0.34, porNovo: 4, custo: 0.0004, cresce: 1.25, maximo: 60 } as const;
 const CHANCE_DE_FALHA = 0.14;
 
 export const passosDa = (e: EstadoVida, area: AreaDaCiencia, i: number): number => num(e, `pq_${area}_${i}`);
@@ -71,7 +74,22 @@ export function passosDados(e: EstadoVida, area?: AreaDaCiencia): number {
   return n;
 }
 export const verbaDaCiencia = (e: EstadoVida): number => num(e, 'ciencia_verba');
-export const ritmoDosLaboratorios = (e: EstadoVida): number => Math.round(LABORATORIOS.base + LABORATORIOS.porTecnologia * (paisDe(e).n['tecnologia'] ?? 50));
+export const laboratoriosNovos = (e: EstadoVida): number => num(e, 'labs');
+export const ritmoDosLaboratorios = (e: EstadoVida): number => Math.round(LABORATORIOS.base + LABORATORIOS.porTecnologia * (paisDe(e).n['tecnologia'] ?? 50) + LABORATORIOS.porNovo * laboratoriosNovos(e));
+export const PASSOS_POR_LABORATORIO = LABORATORIOS.porNovo;
+export const custoDoLaboratorio = (e: EstadoVida): number => Math.round(pibDaqui(e) * LABORATORIOS.custo * LABORATORIOS.cresce ** laboratoriosNovos(e));
+export function motivoDoLaboratorio(e: EstadoVida): string | null {
+  if (verbaDaCiencia(e) <= 0) return 'antes, escolha quanto a pesquisa recebe por ano';
+  if (laboratoriosNovos(e) >= LABORATORIOS.maximo) return 'não há mais cientista para contratar no país';
+  return faltaCaixa(e, custoDoLaboratorio(e), reais);
+}
+export function construirLaboratorio(e: EstadoVida, reg: Mudanca[]): { texto: string; resumo: string } {
+  const x = operadora(e)!;
+  const custo = custoDoLaboratorio(e);
+  pagar(e, reg, x, custo, 'mercado', 'pesquisa');
+  porNum(e, reg, 'labs', laboratoriosNovos(e) + 1);
+  return { texto: `${x.nome} abriu um laboratório por ${reais(custo)}. Agora cabem ${ritmoDosLaboratorios(e)} passos de pesquisa por ano. O primeiro pedido dos cientistas foi uma cafeteira.`, resumo: 'abriu um laboratório' };
+}
 
 /** O que cada área muda de verdade, em palavras (a tela mostra ao lado do quanto já mudou). */
 export const O_QUE_MUDA: Record<AreaDaCiencia, string> = {
@@ -134,6 +152,56 @@ export function verbaDoAno(e: EstadoVida): number {
   return Math.min(livreDe(e, x) * verbaDaCiencia(e) + bonusDaPesquisa(e), pibDaqui(e) * 0.05);
 }
 
+interface PassoNaFila { a: AreaDaCiencia; i: number; custo: number }
+/** O que falta gastar para a geração de agora de uma linha funcionar. */
+const faltaNaGeracao = (custo: number, passos: number): number => (custo * (1.55 ** (10 - (passos % 10)) - 1)) / 0.55;
+/**
+ * A fila da pesquisa: a linha escolhida primeiro; depois, em cada área, a que falta menos para funcionar, com as áreas se
+ * revezando (a que tem menos linhas prontas começa). A fila de antes pegava sempre o passo mais barato: 51 passos na saúde
+ * e nenhuma linha funcionando, com a longevidade inteira pronta ao lado (o dono viu, 28/12).
+ */
+export function filaDaCiencia(e: EstadoVida, c: Conteudo): { fila: PassoNaFila[]; escolhida: [AreaDaCiencia, number] | null } {
+  const foco = txt(e, 'ciencia_area');
+  const areas = AREAS_DA_CIENCIA.filter((a) => !foco || a === foco);
+  const marcada = chaveDaLinha(e);
+  // Um save de antes pode ter a linha de uma área e o foco em outra: o foco manda.
+  // A escolhida que ainda não abriu manda pesquisar primeiro o que vem antes dela, mesmo em outra área.
+  const escolhida = marcada && areas.includes(marcada[0]) ? porOndeComecar(e, c, marcada[0], marcada[1]) : null;
+  const passo = (a: AreaDaCiencia, i: number): PassoNaFila => ({ a, i, custo: custoDoPasso(e, i, passosDa(e, a, i)) });
+  const porArea = areas
+    .map((a) => ({
+      prontas: linhasProntas(e, a),
+      linhas: Array.from({ length: 25 }, (_, i) => passo(a, i))
+        .filter((p) => faltaAntes(e, c, p.a, p.i).length === 0)
+        .sort((p, q) => faltaNaGeracao(p.custo, passosDa(e, p.a, p.i)) - faltaNaGeracao(q.custo, passosDa(e, q.a, q.i))),
+    }))
+    .sort((x, y) => x.prontas - y.prontas);
+  const fila: PassoNaFila[] = escolhida ? [passo(escolhida[0], escolhida[1])] : [];
+  for (let k = 0; k < 25; k++) for (const x of porArea) if (x.linhas[k]) fila.push(x.linhas[k]!);
+  return { fila, escolhida };
+}
+/** Os passos que a verba paga, um por linha e por ano, até onde os laboratórios dão conta. */
+function passosPagos(e: EstadoVida, fila: readonly PassoNaFila[], verba: number): PassoNaFila[] {
+  const maximo = ritmoDosLaboratorios(e);
+  const feitas = new Set<string>();
+  const pagos: PassoNaFila[] = [];
+  for (const p of fila) {
+    if (pagos.length >= maximo) break;
+    const chave = `${p.a}-${p.i}`;
+    if (feitas.has(chave) || p.custo > verba) continue;
+    feitas.add(chave);
+    verba -= p.custo;
+    pagos.push(p);
+  }
+  return pagos;
+}
+/** O que a pesquisa vai gastar de verdade com o caixa de hoje: a mesma conta do ano, para as duas telas dizerem o mesmo. */
+export function previsaoDaCiencia(e: EstadoVida, c: Conteudo): { teto: number; gasto: number; passos: number; faltaGente: boolean } {
+  const teto = verbaDoAno(e);
+  const pagos = teto > 0 ? passosPagos(e, filaDaCiencia(e, c).fila, teto) : [];
+  return { teto, gasto: pagos.reduce((s, p) => s + p.custo, 0), passos: pagos.length, faltaGente: pagos.length >= ritmoDosLaboratorios(e) };
+}
+
 export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
   const x = operadora(e);
   const royalties = num(e, 'royalties');
@@ -144,7 +212,7 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
     porNum(e, reg, 'royalties', Math.floor(royalties * 0.9));
     atualizarDona(e, c, reg, x);
   }
-  let verba = verbaDoAno(e);
+  const verba = verbaDoAno(e);
   const quemMandou = decisaoSobre(e, 'frente:bonus', 'pais.fr_ciencia_extra', ...guardados(e).map((g) => `${g.x.id}.fr_bonus_ciencia`));
   const recorrente = Math.min(verba, livreDe(e, x) * verbaDaCiencia(e));
   // Num ano sem passo nenhum, o que as patentes renderam ainda vai para o livro.
@@ -152,31 +220,16 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
     if (reg.length > 0) contar(e, 'patentes', `As patentes renderam ${reais(royalties)}.`, 'recebeu das patentes', reg, decisaoSobre(e, 'frente:ciencia', 'pais.fr_ciencia_verba'), true);
   };
   if (!(verba > 0)) return soPatentes();
-  const foco = txt(e, 'ciencia_area');
-  const areas = AREAS_DA_CIENCIA.filter((a) => !foco || a === foco);
-  const marcada = chaveDaLinha(e);
-  // Um save de antes pode ter a linha de uma área e o foco em outra: o foco manda.
-  // A escolhida que ainda não abriu manda pesquisar primeiro o que vem antes dela, mesmo em outra área.
-  const escolhida = marcada && areas.includes(marcada[0]) ? porOndeComecar(e, c, marcada[0], marcada[1]) : null;
-  // A fila: a linha escolhida primeiro, depois a mais barata das áreas em foco (um passo por linha e por ano).
-  const fila = areas.flatMap((a) => Array.from({ length: 25 }, (_, i) => ({ a, i, custo: custoDoPasso(e, i, passosDa(e, a, i)) }))).filter((p) => faltaAntes(e, c, p.a, p.i).length === 0).sort((p, q) => p.custo - q.custo);
-  if (escolhida) fila.unshift({ a: escolhida[0], i: escolhida[1], custo: custoDoPasso(e, escolhida[1], passosDa(e, escolhida[0], escolhida[1])) });
+  const { fila, escolhida } = filaDaCiencia(e, c);
   const aberta = txt(e, 'ciencia_destino') === 'aberta';
-  const feitas = new Set<string>();
   const peso = new Map<AreaDaCiencia, number>();
   const chegaram: { a: AreaDaCiencia; i: number; geracao: number }[] = [];
   let gasto = 0;
   let deramCerto = 0;
   let falharam = 0;
   let novas = 0;
-  const maximo = ritmoDosLaboratorios(e);
   const falha = CHANCE_DE_FALHA * (1 - 0.6 * avancoDa(e, 'computacao'));
-  for (const p of fila) {
-    if (deramCerto + falharam >= maximo) break;
-    const chave = `${p.a}-${p.i}`;
-    if (feitas.has(chave) || p.custo > verba) continue;
-    feitas.add(chave);
-    verba -= p.custo;
+  for (const p of passosPagos(e, fila, verba)) {
     gasto += p.custo;
     if (aleatorio(e.rng) < falha) {
       falharam++;

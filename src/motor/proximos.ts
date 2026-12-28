@@ -6,7 +6,7 @@
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, motivoEspaco, motivoFeito, nivelNoEspaco, vezesDoFeito } from './alem.ts';
 import { faltaNoPlano, motivoDoApoio, planoDe } from './ambicoes.ts';
 import { empresasDe } from './campos.ts';
-import { minuscula, verbaDaCiencia } from './ciencia.ts';
+import { custoDoLaboratorio, minuscula, PASSOS_POR_LABORATORIO, previsaoDaCiencia, verbaDaCiencia } from './ciencia.ts';
 import type { Conteudo } from './conteudo.ts';
 import { editaisDoAno, ministroDe, MINISTERIOS, motivoDoLance } from './estado.ts';
 import { motivoFrente, type EscolhaDeFrente } from './frente-operar.ts';
@@ -57,6 +57,8 @@ export function proximosPassos(e: EstadoVida, c: Conteudo, quantos = 3): Proximo
     .sort((a, b) => b.d.custo - a.d.custo)[0];
   if (frente) por({ id: 'negocio', aba: 'empresas', titulo: `Abrir na ${frente.emp.nome}: ${minuscula(frente.d.nome)}`, porque: `${frente.d.frase} Custa ${reais(custoDoNegocio(e, frente.d))}, menos da metade do caixa livre dela.`, op: { acao: 'negocio', empresa: frente.emp.id, id: frente.d.id } });
   if (verbaDaCiencia(e) === 0 && livre > 0) por({ id: 'ciencia', aba: 'ciencia', titulo: 'Começar a pesquisar', porque: 'Com 5% do caixa livre por ano, os laboratórios já começam. O que eles descobrem muda o país.', op: { acao: 'ciencia', verba: 0.05 } });
+  // Sobra verba porque falta laboratório: aí o dinheiro parado vira mais descoberta.
+  if (verbaDaCiencia(e) > 0 && custoDoLaboratorio(e) <= livre / 5 && previsaoDaCiencia(e, c).faltaGente) por({ id: 'laboratorio', aba: 'ciencia', titulo: 'Construir um laboratório', porque: `Sobra verba e falta laboratório. Custa ${reais(custoDoLaboratorio(e))} e dá mais ${PASSOS_POR_LABORATORIO} passos por ano.`, op: { acao: 'laboratorio' } });
   // O país que rende mais pelo que custa, entre os que cabem em um terço do caixa.
   const la = c.frentes.nacoes.filter((d) => passoEm(e, d.id) > 0);
   let melhor: { d: (typeof la)[number]; conta: ReturnType<typeof contaDa>; nota: number } | undefined;

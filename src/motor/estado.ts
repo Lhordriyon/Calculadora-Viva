@@ -147,25 +147,29 @@ export interface Edital {
 /** Um número do nome da obra: a nota dela não muda quando outra sai da lista. */
 const marcaDa = (id: string): number => [...id].reduce((s, l) => (Math.imul(s, 31) + l.charCodeAt(0)) >>> 0, 7);
 const disputado = (e: EstadoVida, id: string): boolean => num(e, `lance_${id}`) === e.ano;
+/** Quem do grupo pode disputar: a do setor, inclusive a filial lá fora, que entra em consórcio (o dono tinha uma construtora lá e o edital dizia que não). */
+const podeDisputar = (x: Entidade, o: DefObra): boolean => !x.q['holding'] && x.n['capacidade'] !== undefined && x.t['setor'] === o.setor;
+/** O consórcio de quem vem de fora pontua um pouco menos: a comissão pede documento traduzido. */
+const DE_FORA_NO_EDITAL = 0.08;
 /** Os três editais do ano: o que mais falta ao país, com um pouco de acaso no que chega à mesa. O disputado continua entre os três: ganhar um não abre outro. */
 export function editaisDoAno(e: EstadoVida, c: Conteudo): Edital[] {
   const pib = pibDaqui(e);
   return c.frentes.obras
     .filter((o) => disputado(e, o.id) || !emContrato(e, o.id))
-    .map((o) => ({ o, nota: faltaEm(e, o.area) + (misturar(e.semente, e.ano, marcaDa(o.id)) % 100) / 60 + (empresasDe(e).some((x) => !x.t['pais'] && x.t['setor'] === o.setor) ? 0.7 : 0) }))
+    .map((o) => ({ o, nota: faltaEm(e, o.area) + (misturar(e.semente, e.ano, marcaDa(o.id)) % 100) / 60 + (empresasDe(e).some((x) => podeDisputar(x, o)) ? 0.7 : 0) }))
     .sort((a, b) => Number(disputado(e, b.o.id)) - Number(disputado(e, a.o.id)) || b.nota - a.nota)
     .slice(0, 3)
     .map(({ o }) => {
       const empresa = empresasDe(e)
-        .filter((x) => !x.t['pais'] && !x.q['holding'] && x.t['setor'] === o.setor)
-        .sort((a, b) => (b.n['receita'] ?? 0) - (a.n['receita'] ?? 0))[0];
+        .filter((x) => podeDisputar(x, o))
+        .sort((a, b) => Number(Boolean(a.t['pais'])) - Number(Boolean(b.t['pais'])) || (b.n['receita'] ?? 0) - (a.n['receita'] ?? 0))[0];
       const valor = Math.round(Math.min(pib * 0.0005, Math.max(150_000, (empresa?.n['receita'] ?? 0) * 0.35)));
       return { obra: o, valor, garantia: Math.round(valor * GARANTIA), ...(empresa ? { empresa } : {}) };
     });
 }
 export function chanceDoLance(e: EstadoVida, c: Conteudo, x: Entidade, preco: PrecoDoLance): number {
   const tecnico = orgao(e, 'obras') > 0.3;
-  const p = 0.42 + PRECOS_DO_LANCE[preco].chance * (tecnico ? 1.2 : 1) + ((x.n['qualidade'] ?? 50) - 50) / 220 + ((x.n['marca'] ?? 50) - 50) / 400 + influenciaPolitica(e, c) / (tecnico ? 1000 : 450) + (jogadorGoverna(e, c) ? 0.25 : 0);
+  const p = 0.42 + PRECOS_DO_LANCE[preco].chance * (tecnico ? 1.2 : 1) + ((x.n['qualidade'] ?? 50) - 50) / 220 + ((x.n['marca'] ?? 50) - 50) / 400 + influenciaPolitica(e, c) / (tecnico ? 1000 : 450) + (jogadorGoverna(e, c) ? 0.25 : 0) - (x.t['pais'] ? DE_FORA_NO_EDITAL : 0);
   return Math.max(0.05, Math.min(0.95, p));
 }
 /** Quem põe a garantia: a empresa que disputa ou, se o caixa dela não alcança, a controladora (a do grupo com o dinheiro). */
@@ -202,10 +206,10 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
   somar(e, reg, x.id, 'concorrente', -4, 'licitacao');
   // A primeira obra ganha: no ano seguinte, quem espera por ela aparece.
   if (!e.agenda.some((a) => a.evento === 'a_diretora_e_a_obra') && !e.historico.some((h) => h.ref === 'a_diretora_e_a_obra')) e.agenda.push({ evento: 'a_diretora_e_a_obra', ano: e.ano + 1, origem });
-  let extra = '';
+  let extra = x.t['pais'] ? ' Ela veio de fora e trabalha aqui em consórcio, com gente contratada na região.' : '';
   if (jogadorGoverna(e, c)) {
     somar(e, reg, 'eu', 'popularidade', -6);
-    extra = ' Quem governa é você, e a manchete escreveu isso com letras grandes.';
+    extra += ' Quem governa é você, e a manchete escreveu isso com letras grandes.';
   }
   return {
     texto: `${x.nome} ganhou a licitação (${obra.nome}): ${reais(valor)} por ano até ${e.ano + ANOS_DE_CONTRATO}, com o contrato protegido da concorrência. A garantia de ${reais(garantia)} fica presa no caixa ${fiador === x ? 'dela' : `da ${fiador.nome}`} até o fim. Agora é entregar o que falta: acabar com ${obra.falta}.${extra}`,

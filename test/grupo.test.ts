@@ -90,7 +90,7 @@ function livroFecha(e: EstadoVida, inicio: Foto): void {
 
 describe('várias empresas', () => {
   it(`abre até ${MAX_EMPRESAS}, cada uma no seu lugar e com nome próprio; a seguinte espera`, () => {
-    const e = adulto(1, { dinheiro: 1_000_000 });
+    const e = adulto(1, { dinheiro: 4_000_000 });
     for (let i = 0; i < MAX_EMPRESAS; i++) abrir(e, i % 2 ? 'tecnologia' : 'comercio', 10000 + 1000 * i);
     expect(empresasDe(e).map((x) => x.id)).toEqual(Array.from({ length: MAX_EMPRESAS }, (_, i) => (i === 0 ? 'empresa' : `empresa${i + 1}`)));
     expect(new Set(empresasDe(e).map((x) => x.nome)).size).toBe(MAX_EMPRESAS);
@@ -99,9 +99,9 @@ describe('várias empresas', () => {
     const capital = Array.from({ length: MAX_EMPRESAS }, (_, i) => 10000 + 1000 * i).reduce((a, b) => a + b, 0);
     expect(parteNasEmpresas(e)).toBeCloseTo(capital);
     // O dinheiro só trocou de lugar.
-    expect(patrimonioTotal(e)).toBeCloseTo(1_040_000);
+    expect(patrimonioTotal(e)).toBeCloseTo(4_040_000);
     expect(e.historico.some((h) => /quinta empresa/.test(h.texto))).toBe(true);
-    expect(e.historico.at(-1)!.texto).toMatch(/vigésima quarta empresa/);
+    expect(e.historico.at(-1)!.texto).toMatch(/sexagésima empresa/);
     // Toda empresa tem o número permanente dela, e nenhum se repete.
     expect(new Set(empresasDe(e).map((x) => x.registro)).size).toBe(MAX_EMPRESAS);
   });

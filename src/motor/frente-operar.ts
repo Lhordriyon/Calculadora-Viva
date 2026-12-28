@@ -6,7 +6,7 @@ import { anoDoEspaco, fazerEspaco, fazerFeito, marteEspera, motivoEspaco, motivo
 import { anoDasAmbicoes, apoiar, motivoDoApoio } from './ambicoes.ts';
 import { defDoBem, ehImovel } from './bens.ts';
 import { empresasDe, parteEfetiva, refDaEmpresa, valorDasFrentes } from './campos.ts';
-import { anoDaCiencia, defArea, minuscula, O_QUE_MUDA, VERBAS } from './ciencia.ts';
+import { anoDaCiencia, construirLaboratorio, defArea, motivoDoLaboratorio, minuscula, O_QUE_MUDA, VERBAS } from './ciencia.ts';
 import type { Conteudo } from './conteudo.ts';
 import { conferirDona } from './dona.ts';
 import { movimentar } from './economia.ts';
@@ -34,6 +34,7 @@ export type EscolhaDeFrente =
   | { acao: 'chefe'; regiao: string; quem: string }
   | { acao: 'operadora'; empresa: string }
   | { acao: 'ciencia'; verba?: number; area?: AreaDaCiencia | ''; linha?: string; aberta?: boolean }
+  | { acao: 'laboratorio' }
   | { acao: 'espaco'; id: string }
   | { acao: 'marte'; livre: boolean }
   | { acao: 'feito'; id: string }
@@ -97,6 +98,8 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
       }
       return null;
     }
+    case 'laboratorio':
+      return motivoDoLaboratorio(e);
     case 'espaco':
       return motivoEspaco(e, c, op.id);
     case 'marte':
@@ -233,6 +236,8 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       const s = partes.join('; ');
       return relato('mexeu na pesquisa da empresa', `${s.charAt(0).toUpperCase()}${s.slice(1)}${/[.?!]$/.test(s) ? '' : '.'}`);
     }
+    case 'laboratorio':
+      return construirLaboratorio(e, reg);
     case 'espaco':
       return fazerEspaco(e, c, reg, op.id);
     case 'marte':

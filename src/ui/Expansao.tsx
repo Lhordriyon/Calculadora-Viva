@@ -6,7 +6,7 @@
 import { useState } from 'preact/hooks';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEspaco, nivelNoEspaco, rendaDoEspaco, vezesDoFeito } from '../motor/alem.ts';
 import { empresasDe } from '../motor/campos.ts';
-import { bonusDaPesquisa, contatoNoCusto, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, verbaDoAno } from '../motor/ciencia.ts';
+import { bonusDaPesquisa, contatoNoCusto, custoDoLaboratorio, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, PASSOS_POR_LABORATORIO, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, previsaoDaCiencia } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
@@ -94,7 +94,7 @@ function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
         {(
           [
             ['Mundo', m.paises > 0 ? `${quantos(m.paises, 'país', 'países')} de 194 · ${pessoas(m.gente)} atendidas` : 'Levar serviço a quem o Estado não alcança'],
-            ['Ciência', passosDados(vida) > 0 ? `${passosDados(vida).toLocaleString('pt-BR')} descobertas de 3.000` : '300 linhas de pesquisa, e nenhuma acaba'],
+            ['Ciência', passosDados(vida) > 0 ? `${passosDados(vida).toLocaleString('pt-BR')} passos de pesquisa dados` : '300 linhas de pesquisa, e nenhuma acaba'],
             ['Espaço', fora > 0 ? `${quantos(fora, 'lugar', 'lugares')} fora da Terra` : 'Começa pela pesquisa do espaço'],
             ['Feitos', num(vida, 'feitos') > 0 ? `${quantos(num(vida, 'feitos'), 'feito', 'feitos')} até aqui` : 'O que só muito dinheiro faz'],
           ] as [Aba, string][]
@@ -341,10 +341,14 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
   const dados = passosDados(vida);
   const royalties = num(vida, 'royalties');
   const bonus = bonusDaPesquisa(vida);
+  const plano = previsaoDaCiencia(vida, conteudo);
+  const sobra = plano.teto - plano.gasto;
+  // O mesmo número que o resumo mostra depois como "saiu": o que será gasto, e não o teto.
+  const gastoPrevisto = `Com o caixa de hoje, o próximo ano gasta ${reais(plano.gasto)} em ${quantos(plano.passos, 'passo', 'passos')}.${plano.faltaGente && sobra >= 1 ? ` A verba daria para ${reais(plano.teto)}, mas faltam laboratórios: o resto fica no caixa.` : ''}${bonus >= 1 ? ` Isso conta com ${reais(bonus)} do bônus reservado${verba === 0 ? ', e sem verba de todo ano a pesquisa para quando ele acabar' : ''}.` : ''}`;
   return (
     <>
       <p class="meta">
-        <b>{dados.toLocaleString('pt-BR')}</b> de 3.000 descobertas{dados > 3000 ? ', e a pesquisa continua' : ''}
+        <b>{dados.toLocaleString('pt-BR')}</b> passos dados · <b>{conteudo.frentes.areas.reduce((t, a) => t + linhasProntas(vida, a.id), 0)}</b> de 300 pesquisas já funcionam
         {royalties >= 1 ? ` · patentes rendem ${reais(royalties)} por ano` : ''}
       </p>
       {contatoNoCusto(vida) !== 1 && (
@@ -360,8 +364,18 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
         atual={verba}
         opcoes={VERBAS.map((v) => ({ valor: v as number, nome: v === 0 ? 'Nada' : pct(v) }))}
         op={(v) => ({ acao: 'ciencia', verba: v })}
-        frase={bonus >= 1 && verba === 0 ? `Sem verba de todo ano, a pesquisa usa só o bônus reservado: ${reais(bonus)}. Quando ele acabar, ela para.` : verba > 0 ? `Neste ano, até ${reais(verbaDoAno(vida))}${bonus >= 1 ? `, com ${reais(bonus)} do bônus reservado` : ''}. Os laboratórios do país dão conta de ${ritmoDosLaboratorios(vida)} passos por ano: mais dinheiro que isso paga passos mais difíceis, não mais rápidos.` : 'Sem verba, ninguém pesquisa.'}
+        frase={verba === 0 && bonus < 1 ? 'Sem verba, ninguém pesquisa.' : gastoPrevisto}
       />
+      {verba > 0 && (
+        <div class="empresa-cartao">
+          <p>
+            Os laboratórios dão conta de <b>{ritmoDosLaboratorios(vida)}</b> passos por ano. Um laboratório a mais dá {PASSOS_POR_LABORATORIO}.
+          </p>
+          <Fazer {...p} op={{ acao: 'laboratorio' }} secundario={!plano.faltaGente}>
+            Construir por {reais(custoDoLaboratorio(vida))}
+          </Fazer>
+        </div>
+      )}
       <Escolha
         {...p}
         titulo="O que fazer com o que se descobre"
@@ -379,7 +393,7 @@ function Ciencia(p: PropsDaFrente & { abrirCidade: () => void }) {
             <button type="button" class="vaga" aria-expanded={area === a.id} onClick={() => setArea(area === a.id ? null : a.id)}>
               <b>{a.nome}</b>
               <small>
-                {passosDados(vida, a.id) === 0 ? '25 pesquisas por começar' : `${linhasProntas(vida, a.id)} de 25 já funcionam · ${passosDados(vida, a.id)} descobertas`}{txt(vida, 'ciencia_area') === a.id ? ' · toda a verba aqui' : ''}
+                {passosDados(vida, a.id) === 0 ? '25 pesquisas por começar' : `${linhasProntas(vida, a.id)} de 25 já funcionam · ${quantos(passosDados(vida, a.id), 'passo dado', 'passos dados')}`}{txt(vida, 'ciencia_area') === a.id ? ' · toda a verba aqui' : ''}
               </small>
               <span class="fio" aria-hidden="true">
                 <span style={{ width: pct(avancoDa(vida, a.id)).replace(',', '.') }} />

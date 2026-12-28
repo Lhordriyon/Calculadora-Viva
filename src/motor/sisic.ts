@@ -5,6 +5,7 @@
 
 import { type Compra, contarLotes, cotar, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
 import { empresasDe, parteNasEmpresas } from './campos.ts';
+import { caixaDoAno, capitalDaNova, porCapitalParaTrabalhar, retornoDoLancamento } from './capital.ts';
 import { PASTAS, CADEIRAS } from './fronteiras.ts';
 import { cadeira, descobriu } from './laboratorio.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -22,6 +23,7 @@ import { fatorDaMaoDeObra, SALARIOS, type Salario, exportacaoDe, alcanceDaCampan
 import { estruturaDe } from './unidades.ts';
 import { CREDITO_DA_EMPRESA, ATRATIVIDADE_NO_CRESCIMENTO, CONCORRENCIA, CAPITAL_MINIMO_EMPRESA } from './regras.ts';
 import { formatarDinheiro as reais, pedidosDiante } from './texto.ts';
+import type { Parceiro } from './constantes.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const perspectivas = [
@@ -371,7 +373,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     };
     if (velhiceDoProduto(e, x) > 0 || qualidade < 72 || marca < 62 || (piorou && !crise)) {
       const custo = custoDoLancamento(x);
-      propor({ tipo: 'lancar', empresa: id }, custo, vendas * (piorou ? 0.035 : 0.02) / Math.max(1, custo),
+      propor({ tipo: 'lancar', empresa: id }, custo, retornoDoLancamento(e, c, x, contribuicao),
         'Hélio Musgo quis renovar o produto de ' + x.nome + (piorou ? ' após queda nas vendas' : ' para recuperar qualidade'));
     }
     if (quedaPrevista && ocupacao > 1.05) falas.push('Íris projetou ' + reais(previsao!.valor) + ' em vendas para ' + x.nome +
@@ -427,14 +429,13 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   if (!crise && (!prioridade || parcial) && lugarLivre(e)) {
     const ramos = new Set(grupo.filter(x => !x.q['holding']).map(x => x.t['setor']));
     const fornecedores = new Set([...ramos].map(s => c.setores.get(s ?? '')?.insumo));
-    const destino = paises.find(p => !grupo.some(x => x.t['pais'] === p.id));
     const sedes = grupo.filter(x => !x.t['pais'] && (!creditoCaro || !(x.n.divida ?? 0)) && (x.q['holding'] || (x.n['lucro'] ?? 0) > 0) && capital(x) >= CAPITAL_MINIMO_EMPRESA * (creditoCaro ? 28 : 16));
     const sede = sedes.sort((a, b) => Number(!!b.q['holding']) - Number(!!a.q['holding']) || livre(e, b) - livre(e, a))[0];
     if (sede) {
-      const valor = Math.floor(capital(sede) * (creditoCaro ? .35 : perfil==='caixa' ? .36 : .62));
-      const fora = destino && ramos.size >= 2 && !crise ? destino : undefined;
-      for (const s of setoresDeEmpresa(c)) {
-        if (ramos.has(s.id) && (!fora || ramos.size < setoresDeEmpresa(c).length)) continue;
+      const tetoDaNova = Math.floor(capital(sede) * (creditoCaro ? .35 : perfil==='caixa' ? .36 : .62));
+      for (const fora of [undefined, ...(ramos.size >= 2 ? paises : [])]) for (const s of setoresDeEmpresa(c)) {
+        if (grupo.some(x => !x.q['holding'] && x.t['setor'] === s.id && (x.t['pais'] ?? '') === (fora?.id ?? ''))) continue;
+        const valor = capitalDaNova(e, c, s.id, fora?.id as Parceiro | undefined, tetoDaNova);
         const eco = economiaDo(s);
         const integrar = fornecedores.has(s.id) && !fora;
         const excesso = Math.max(0, ofertaDe(e, s.id) / 100 - 1);
@@ -446,15 +447,19 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   }
 
   const executados = new Set<string>();
+  const gastos: number[] = [];
   let recusada = '';
   let feita: { texto: string; resumo: string } | null = null;
   let espera = '';
-  let comprou = false;
+  // Com dinheiro para isso, o conselho faz até três compras e três empresas novas no mesmo ano.
+  let compradas = 0;
+  let novas = 0;
+  const ehNova = (p: Projeto): boolean => p.tipo === 'ramo' || p.tipo === 'filial' || p.tipo === 'fornecedor';
   // A conta que falhou pesa na próxima do mesmo tipo.
   if (contas?.falhou) for (const p of projetos) if (p.tipo === contas.falhou) p.retorno *= 0.8;
   const pauta = projetos.map(p => ({ p, ...deliberar(e, p, piso) })).sort((a, b) => b.nota - a.nota);
   for (const { p, sim, total, contra } of pauta) {
-    if (executados.has(p.x.id) || (comprou && p.tipo === 'comprar')) continue;
+    if ((executados.has(p.x.id) && !ehNova(p)) || (p.tipo === 'comprar' && compradas >= 3) || (ehNova(p) && novas >= 3)) continue;
     if (p.retorno < piso || p.custo > capital(p.x) * (creditoCaro || crise ? .5 : 1)) {
       recusada ||= p.proposta + '. ' + (p.retorno < piso
         ? 'Carlinhos Mungue pediu para esperar. Retorno estimado de ' + pct(p.retorno) + ', abaixo da meta de ' + pct(piso) + '.'
@@ -477,15 +482,20 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
     const feito = p.executar();
     if (feito) {
       executados.add(p.x.id);
-      if (p.tipo === 'comprar') comprou = true;
+      if (p.tipo === 'comprar') compradas++;
+      if (ehNova(p)) novas++;
+      gastos.push(p.custo);
       if ((p.tipo === 'lancar' || p.tipo === 'expandir') && !e.entidades.eu!.t.promessa_v)
         definirTexto(e, reg, 'eu', 'promessa_v', [e.ano, p.x.registro, p.tipo, Math.round(p.custo), Math.round(p.custo * p.retorno), lucroAntes].join('|'));
-      feita ??= { texto: p.proposta + ', e o conselho topou. Custou ' + reais(p.custo) + ' e deve render ' + pct(p.retorno) + ' ao ano.', resumo: 'viu o conselho decidir: ' + feito };
+      // A linha do ano conta a decisão que mais custou, e não a primeira da pauta.
+      if (p.custo >= Math.max(...gastos)) feita = { texto: p.proposta + ', e o conselho topou. Custou ' + reais(p.custo) + ' e deve render ' + pct(p.retorno) + ' ao ano.', resumo: 'viu o conselho decidir: ' + feito };
       const parecer = contra.length ? ' Votaram contra ' + contra.join(', ') + '.' : '';
       falas.push(p.proposta + '. Com ' + sim + ' de ' + total + ' votos, a direção ' + feito + ' (orçamento de ' + reais(p.custo) + ', retorno estimado de ' + pct(p.retorno) + ' ao ano).' + parecer);
     }
   }
   if (recusada) falas.push(recusada);
+  const trabalho = parcial || prioridade ? null : porCapitalParaTrabalhar(e, c, grupo, executados, reg, ata.id);
+  if (trabalho) falas.push(...trabalho.frases);
   if (!executados.size && !lotes && !prioridade) falas.push('A direção manteve o caixa livre para o próximo ano. Nenhum projeto de expansão passou pelos critérios de custo e retorno.');
   const lider = grupo.filter(x => !x.q['holding']).sort((a, b) => (b.n['receita'] ?? 0) - (a.n['receita'] ?? 0))[0];
   if (lider) falas.push('Bernardo Arnô avaliou a marca de ' + lider.nome + ' (' + Math.round(lider.n['marca'] ?? 50) + '/100). A diretoria escolheu preço ' +
@@ -517,10 +527,15 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   }
   const alerta = espera || alertas.sort((a, b) => b.peso - a.peso)[0]?.texto || contas?.texto || '';
   if (contas && alerta === contas.texto && contas.causa !== undefined) ata.causas = [...(ata.causas ?? []), contas.causa];
-  const outras = executados.size + lotes - 1;
+  const outras = gastos.length + lotes - 1;
   const decisao = feita ? feita.texto + (outras > 0 ? ' Fez mais ' + outras + (outras === 1 ? ' investimento.' : ' investimentos.') : '')
     : alerta ? '' : 'O conselho não investiu neste ano: ' + (creditoCaro ? 'o crédito está caro, e a ordem foi pagar dívida.' : 'nada prometia render os ' + pct(piso) + ' que ele exige.');
-  ata.texto = [decisao, alerta, 'A sua parte nas empresas vale ' + reais(patrimonio) + (Math.abs(variacao) >= 1 ? ', ' + reais(Math.abs(variacao)) + (variacao > 0 ? ' a mais' : ' a menos') + ' que no ano passado.' : '.')].filter(Boolean).join('\n');
+  // O caixa livre do ano, em uma frase: o que a operação deixou e para onde foi.
+  const fluxo = caixaDoAno(e, new Set(empresasDe(e).map((x) => x.id)), reg);
+  const contasDoAno = fluxo.operacao >= 1
+    ? 'As empresas geraram ' + reais(fluxo.operacao) + ' de caixa' + (fluxo.crescer >= 1 ? ', e ' + reais(fluxo.crescer) + ' foram para crescer' : ', e nada foi para crescer') + (trabalho && trabalho.vendeu >= 1 ? '. A estrutura parada que o conselho vendeu rendeu mais ' + reais(trabalho.vendeu) : '') + '. '
+    : fluxo.operacao <= -1 ? 'As empresas gastaram ' + reais(-fluxo.operacao) + ' a mais do que receberam. ' : '';
+  ata.texto = [decisao, alerta, contasDoAno + 'A sua parte nas empresas vale ' + reais(patrimonio) + (Math.abs(variacao) >= 1 ? ', ' + reais(Math.abs(variacao)) + (variacao > 0 ? ' a mais' : ' a menos') + ' que no ano passado.' : '.')].filter(Boolean).join('\n');
   ata.resumo = feita?.resumo ?? (espera ? 'recebeu uma proposta do conselho' : 'viu o conselho segurar o caixa');
   if (!feita && !alerta) ata.calada = true;
   // Só a reunião mais recente guarda os pareceres: décadas deles pesavam no save e ninguém os relia.
