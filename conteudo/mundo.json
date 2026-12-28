@@ -3401,7 +3401,7 @@
     { "desde": 2012, "nomes": ["cientistas? de dados"] },
     { "desde": 1988, "nomes": ["telemarketing"] },
     { "desde": 1985, "nomes": ["programador[a]?", "analistas? de sistemas"] },
-    { "desde": 2012, "nomes": ["carregador(?:es)?", "maratona de série", "séries?"] },
+    { "desde": 2012, "nomes": ["carregador(?:es)?(?! de armazém)", "maratona de série", "séries?"] },
     { "desde": 1995, "nomes": ["seguro-viagem", "negativad[ao]", "refrigerante de dois litros", "moedas? de um real", "reais? na carteira", "energia do sol", "painel solar", "recicl\\p{L}+", "bufê", "tênis de marca", "moletom"] },
     { "desde": 1962, "nomes": ["desenhos? animados?", "biscoitos? recheados?", "chinelo de borracha", "caneta esferográfica", "plástico"] },
     { "desde": 2024, "nomes": ["inteligência artificial generativa"] },
@@ -3438,6 +3438,7 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1960, "de": "consultores em Brasília", "por": "consultores no Rio de Janeiro" },
     { "ate": 1925, "de": "carros, máquinas", "por": "tecidos, máquinas" },
     { "ate": 1964, "de": "um título do Tesouro", "por": "uma apólice do governo" },
     { "ate": 1964, "de": "títulos do Tesouro", "por": "apólices do governo" },
