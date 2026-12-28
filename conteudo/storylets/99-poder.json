@@ -109,7 +109,7 @@
         "resumo": "aceitou propina de uma empreiteira",
         "resultado": {
           "texto": "A mala tinha rodinhas. A licitação teve um vencedor só.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": 30,
             "dinheiro": 1500000,
             "marcas": ["corrupto"],
             "felicidade": -2,
@@ -148,7 +148,7 @@
         "resumo": "fez delação premiada",
         "resultado": {
           "texto": "Você entregou meio partido. Pena menor, tornozeleira por dois anos e nenhum amigo na política.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": -100,
             "dinheiro": -1500000,
             "eu.cargo": { "definir": "" },
             "renda": { "definir": 0 },
@@ -165,11 +165,11 @@
         "teste": { "atributo": "influencia", "dificuldade": 45 },
         "sucesso": {
           "texto": "Nulidade processual. Você saiu do tribunal acenando, e o caso prescreveu.",
-          "efeitos": { "dinheiro": -2000000, "eu.popularidade": -10, "removerMarcas": ["corrupto"] }
+          "efeitos": { "eu.rastro": -100, "dinheiro": -2000000, "eu.popularidade": -10, "removerMarcas": ["corrupto"] }
         },
         "fracasso": {
           "texto": "Condenado em segunda instância. Perdeu o cargo, os direitos políticos e as fotos com gente importante.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": -100,
             "dinheiro": -2000000,
             "eu.cargo": { "definir": "" },
             "renda": { "definir": 0 },

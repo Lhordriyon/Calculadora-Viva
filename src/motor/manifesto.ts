@@ -176,6 +176,8 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.carreira',
   'eu.nivel',
   'eu.nome_no_oficio',
+  // a justiça (dike.ts): o rastro cresce enquanto o crime está quente e se apaga depois da prescrição
+  'eu.rastro',
   'eu.notas',
   'eu.ocupacao',
   'eu.setor',
@@ -363,7 +365,7 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
+export const AGENDADOS_PELO_MOTOR = ['a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
@@ -434,6 +436,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['pais.violencia'], 'país: chance de morrer de violência, crescimento e aprovação', true),
   ...ler(['pais.saude'], 'país: mortalidade de quem depende do SUS e aprovação', true),
   ...ler(['pais.educacao'], 'país: inteligência de quem estuda na escola pública, desemprego e crescimento', true),
+  ...ler(['eu.rastro'], 'dike: a chance de a intimação chegar', true),
   ...ler(['pais.saber'], 'eras: a marca que muda a época', false),
   ...ler(['pais.saber'], 'ciencia: quanto custa o próximo passo de uma linha de pesquisa', true),
   ...ler(['pais.era'], 'eras: as vagas de cada ofício e o quanto o corpo aguenta', true),
@@ -795,10 +798,10 @@ export const ETAPAS_DO_ANO = [
   },
   {
     id: 'segredos',
-    nome: 'os segredos: quem sabe pode contar, e a notícia que chega ao alvo agenda a revelação',
+    nome: 'os segredos: quem sabe pode contar, e a notícia que chega ao alvo agenda a revelação; o rastro dos crimes e a intimação',
     // Quando o segredo deixa de importar é condição do conteúdo (mundo.json › segredos › acaba), que pode ler qualquer coisa.
     le: ['*'],
-    escreve: ['pessoa.sabe_*', 'pessoa.escondido_*', 'pessoa.confianca', 'agenda'],
+    escreve: ['pessoa.sabe_*', 'pessoa.escondido_*', 'pessoa.confianca', 'eu.rastro', 'agenda'],
   },
   {
     id: 'lugar',

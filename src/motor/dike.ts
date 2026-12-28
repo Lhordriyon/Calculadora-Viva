@@ -1,0 +1,46 @@
+/**
+ * Dike (I-294): todo crime deixa rastro (`eu.rastro`, de 0 a 100), e a chance de ser pego sobe com ele e com os anos.
+ * O papel não some: enquanto o crime está quente, o rastro cresce um pouco por ano; depois da prescrição sem crime novo,
+ * ele se apaga devagar. Quem é pego recebe a intimação, com o crime que mais pesou de causa.
+ */
+import type { Conteudo } from './conteudo.ts';
+import { somar } from './livro.ts';
+import { DIKE } from './regras.ts';
+import { aleatorio } from './rng.ts';
+import type { Entrada, EstadoVida, Mudanca } from './tipos.ts';
+
+export const INTIMACAO = 'a_intimacao';
+
+/** As entradas que deixaram rastro (as decisões, não o ano que passa) desde a última vez que ele foi a zero. */
+export function crimesDe(e: EstadoVida): { entrada: Entrada; peso: number }[] {
+  const crimes: { entrada: Entrada; peso: number }[] = [];
+  let soma = 0;
+  for (const h of e.historico) {
+    const d = (h.mudancas ?? []).filter((m) => m.c === 'eu.rastro').reduce((s, m) => s + (m.d ?? 0), 0);
+    if (d === 0) continue;
+    soma += d;
+    if (soma <= 0.01) crimes.length = 0;
+    else if (d > 0 && h.tipo !== 'regra') crimes.push({ entrada: h, peso: d });
+  }
+  return crimes;
+}
+
+/** A chance de a intimação chegar neste ano. */
+export const chanceDeSerPego = (e: EstadoVida): number => Math.min(DIKE.teto, DIKE.porPonto * (e.entidades['eu']?.n['rastro'] ?? 0));
+
+export function anoDoRastro(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
+  const rastro = e.entidades['eu']!.n['rastro'] ?? 0;
+  if (rastro <= 0) return;
+  const crimes = crimesDe(e);
+  const ultimo = crimes.at(-1);
+  if (!ultimo || e.ano - ultimo.entrada.ano >= DIKE.prescreve) {
+    somar(e, reg, 'eu', 'rastro', -Math.min(rastro, DIKE.apaga), 'rastro');
+    return;
+  }
+  if (aleatorio(e.rng) < chanceDeSerPego(e) && c.porId.has(INTIMACAO) && !e.agenda.some((a) => a.evento === INTIMACAO)) {
+    const maior = crimes.reduce((a, b) => (b.peso > a.peso ? b : a));
+    e.agenda.push({ evento: INTIMACAO, ano: e.ano, origem: maior.entrada.id });
+    return;
+  }
+  somar(e, reg, 'eu', 'rastro', Math.min(100 - rastro, DIKE.cresce), 'rastro');
+}

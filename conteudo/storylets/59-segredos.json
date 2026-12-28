@@ -509,7 +509,7 @@
         "resumo": "entrou no esquema do fornecedor com {ator.quem}",
         "resultado": {
           "texto": "Você assinou. No fim do mês, chegou um Pix com a descrição \"consultoria\". Ninguém perguntou nada, e você não perguntou de onde vinha.",
-          "efeitos": { "dinheiro": 6000, "felicidade": 1, "ator.vinculo": 6, "marcas": ["chefe.escondido_esquema", "ator.sabe_esquema"], "agendar": [{ "evento": "a_auditoria", "em": [3, 10], "sobre": "chefe" }] }
+          "efeitos": { "eu.rastro": 18, "dinheiro": 6000, "felicidade": 1, "ator.vinculo": 6, "marcas": ["chefe.escondido_esquema", "ator.sabe_esquema"], "agendar": [{ "evento": "a_auditoria", "em": [3, 10], "sobre": "chefe" }] }
         }
       },
       {
@@ -584,7 +584,7 @@
       {
         "texto": "Devolver tudo e pedir uma chance",
         "resumo": "devolveu o dinheiro do esquema e pediu uma chance a {ator.quem}",
-        "efeitos": { "removerMarcas": ["ator.escondido_esquema"], "dinheiro": -4000 },
+        "efeitos": { "removerMarcas": ["ator.escondido_esquema"], "dinheiro": -4000, "eu.rastro": -20 },
         "teste": { "decide": "chance", "ajuste": -1 },
         "sucesso": {
           "texto": "{ator} aceitou o dinheiro de volta e deu a chance, {porque}. Você vai passar anos sendo a pessoa mais honesta do andar.",
@@ -622,7 +622,7 @@
       {
         "texto": "Assumir e devolver",
         "resumo": "assumiu o esquema para {ator.quem} e devolveu o dinheiro",
-        "efeitos": { "removerMarcas": ["ator.escondido_esquema"], "dinheiro": -4000 },
+        "efeitos": { "removerMarcas": ["ator.escondido_esquema"], "dinheiro": -4000, "eu.rastro": -20 },
         "teste": { "decide": "chance" },
         "sucesso": {
           "texto": "{ator} disse que a auditoria ia constar no seu histórico e você ia continuar, {porque}. Constou.",
@@ -658,7 +658,7 @@
     "condicoes": { "marcas": ["ator.escondido_esquema"] },
     "texto": "Você bateu na porta de {ator}, sentou e contou do dinheiro por fora, do começo ao fim.",
     "resumo": "confessou o esquema a {ator.quem}",
-    "efeitos": { "removerMarcas": ["ator.escondido_esquema"], "dinheiro": -4000 },
+    "efeitos": { "removerMarcas": ["ator.escondido_esquema"], "dinheiro": -4000, "eu.rastro": -20 },
     "teste": { "decide": "chance", "ajuste": 0.5 },
     "sucesso": {
       "texto": "{ator} ficou um tempo olhando pela janela. Disse que valorizava a coragem, {porque}, e que o dinheiro ia voltar para a firma até o último centavo.",

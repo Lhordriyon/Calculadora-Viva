@@ -1,0 +1,251 @@
+[
+  {
+    "id": "a_intimacao",
+    "apenasAgendado": true,
+    "condicoes": {
+      "eu.rastro": {
+        "min": 1
+      }
+    },
+    "tensao": 3,
+    "trechos": {
+      "quanto": [
+        {
+          "se": {
+            "eu.rastro": {
+              "min": 45
+            }
+          },
+          "texto": "São três páginas, grampeadas, e o grampo não aguentou."
+        },
+        {
+          "texto": "É uma folha só, dobrada em três."
+        }
+      ]
+    },
+    "texto": "O oficial de justiça tocou a campainha e pediu, com educação, para você assinar o recebimento. {quanto} No meio do texto, com data e valor, está uma coisa que você achava que só você lembrava.",
+    "resumo": "foi intimad{o|a} por um crime antigo",
+    "escolhas": [
+      {
+        "texto": "Contar tudo e devolver",
+        "resumo": "confessou um crime antigo e devolveu o dinheiro",
+        "resultado": {
+          "texto": "A escrivã digitou com dois dedos, sem levantar os olhos. No fim, perguntou se você queria água. Fazia anos que você não dormia uma noite inteira, e dormiu.",
+          "efeitos": {
+            "eu.rastro": -100,
+            "dinheiro": -15000,
+            "eu.popularidade": -4,
+            "felicidade": 3,
+            "removerMarcas": [
+              "corrupto"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Negar, com advogado",
+        "resumo": "negou tudo à justiça",
+        "efeitos": {
+          "dinheiro": -12000
+        },
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 62
+        },
+        "sucesso": {
+          "texto": "Arquivaram por falta de provas. Na saída, o promotor segurou a porta para você e disse \"até logo\". Foi o \"logo\" que ficou.",
+          "efeitos": {
+            "eu.rastro": -25,
+            "felicidade": -2
+          }
+        },
+        "fracasso": {
+          "texto": "O juiz leu a sentença em quatro minutos. Prestação de serviço numa creche, por dois anos, e o seu nome num papel que qualquer pessoa pode pedir. Você aprendeu a trocar fralda.",
+          "efeitos": {
+            "eu.rastro": -100,
+            "dinheiro": -25000,
+            "eu.popularidade": -12,
+            "felicidade": -6,
+            "eu.nome_no_oficio": -10,
+            "removerMarcas": [
+              "corrupto"
+            ],
+            "marcas": [
+              "condenado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Sumir com os papéis",
+        "resumo": "queimou os papéis que provavam um crime",
+        "resultado": {
+          "texto": "Você queimou a pasta no quintal, de noite. O vizinho perguntou se era churrasco. Agora são dois crimes, e o segundo tem testemunha.",
+          "efeitos": {
+            "eu.rastro": 18,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_recibo_que_ninguem_pediu",
+    "idade": [
+      25,
+      75
+    ],
+    "peso": 9,
+    "condicoes": {
+      "renda": {
+        "min": 30000
+      },
+      "eu.rastro": {
+        "max": 25
+      }
+    },
+    "texto": "Quem fez a sua declaração de imposto achou uma \"solução\": um recibo de dentista de {valor}. O dentista existe. Os seus dentes, segundo o recibo, estão excelentes.",
+    "valores": {
+      "valor": 4200
+    },
+    "resumo": "recebeu a oferta de um recibo falso",
+    "escolhas": [
+      {
+        "texto": "Usar o recibo",
+        "resumo": "usou um recibo falso no imposto",
+        "resultado": {
+          "texto": "A restituição caiu em junho. Todo ano, em abril, você passa a língua num dente que nunca doeu.",
+          "efeitos": {
+            "dinheiro": 4200,
+            "eu.rastro": 9,
+            "felicidade": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Declarar o que foi",
+        "resumo": "declarou o imposto como devia",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você pagou a diferença. Dois meses depois, foi ao dentista de verdade, por curiosidade. Tinha duas cáries.",
+          "efeitos": {
+            "dinheiro": -600,
+            "saude": 1,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carga_barata",
+    "idade": [
+      18,
+      70
+    ],
+    "peso": 8,
+    "condicoes": {
+      "dinheiro": {
+        "min": 1500
+      },
+      "eu.rastro": {
+        "max": 40
+      }
+    },
+    "texto": "Um conhecido abriu o porta-malas e mostrou: [televisões|celulares|pneus novos], na caixa, por um terço do preço. Você perguntou de onde vinham. Ele respondeu \"de longe\".",
+    "resumo": "viu uma mercadoria barata demais num porta-malas",
+    "escolhas": [
+      {
+        "texto": "Comprar um e não perguntar",
+        "resumo": "comprou mercadoria roubada",
+        "resultado": {
+          "texto": "Funciona perfeitamente. Na semana seguinte, o jornal mostrou o motorista do caminhão, com a cabeça enfaixada, e você mudou de canal na televisão nova.",
+          "efeitos": {
+            "dinheiro": -900,
+            "custo": -200,
+            "eu.rastro": 10,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Comprar dez e revender",
+        "resumo": "revendeu mercadoria roubada",
+        "resultado": {
+          "texto": "Saiu tudo em duas semanas. O conhecido voltou com outra caixa e já não perguntou se você queria.",
+          "efeitos": {
+            "dinheiro": 9000,
+            "eu.rastro": 22,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Fechar o porta-malas",
+        "resumo": "recusou mercadoria roubada",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você baixou a tampa, devagar. Ele disse que você nunca ia ser ninguém. Meses depois, ligou da delegacia pedindo o telefone de um advogado.",
+          "efeitos": {
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_carro_branco_na_esquina",
+    "idade": [
+      20,
+      95
+    ],
+    "peso": 40,
+    "condicoes": {
+      "eu.rastro": {
+        "min": 14
+      }
+    },
+    "onde": "qualquer",
+    "texto": "Faz três dias que tem um carro branco parado na esquina. Pode ser do vizinho novo. Você descobriu que sabe a placa de cor.",
+    "resumo": "desconfiou de um carro branco na esquina",
+    "escolhas": [
+      {
+        "texto": "Procurar a justiça antes que ela procure você",
+        "resumo": "procurou a justiça por conta própria",
+        "resultado": {
+          "texto": "O advogado fez a conta: a multa, os juros e a vergonha. A vergonha, disse ele, era por fora. Você pagou as três. O carro branco era do vizinho.",
+          "efeitos": {
+            "eu.rastro": -100,
+            "dinheiro": -9000,
+            "felicidade": 4,
+            "removerMarcas": [
+              "corrupto"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Fechar a cortina",
+        "resumo": "fechou a cortina e esperou o carro branco sair",
+        "resultado": {
+          "texto": "No quarto dia o carro foi embora. No quinto, você sentiu falta dele: pelo menos sabia onde estava.",
+          "efeitos": {
+            "felicidade": -3,
+            "saude": -1.5
+          }
+        }
+      },
+      {
+        "texto": "Levar um café ao carro",
+        "resumo": "levou café a um carro parado na esquina",
+        "resultado": {
+          "texto": "Era um pai esperando a filha sair do cursinho. Ele agradeceu e perguntou por que a sua mão tremia.",
+          "efeitos": {
+            "felicidade": 1,
+            "saude": -0.5
+          }
+        }
+      }
+    ]
+  }
+]

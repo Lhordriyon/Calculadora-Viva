@@ -97,6 +97,8 @@ const PESSOA: Record<string, DefCampo> = {
   nivel: { tipo: 'num', sistema: 'carreira', limites: [0, 5] },
   /** O nome no ofício (0 a 100, 50 no começo): o que quem trabalha na área diz de você. Pesa na promoção, na demissão e na próxima vaga. */
   notas: { tipo: 'num', sistema: 'mente', limites: [0, 100] },
+  /** O rastro dos crimes (dike.ts): sobe a cada um e a cada ano, e é a chance de ser pego. */
+  rastro: { tipo: 'num', sistema: 'carater', limites: [0, 100] },
   nome_no_oficio: { tipo: 'num', sistema: 'carreira', limites: [0, 100] },
   /**
    * O lugar no país (lugar.ts): a faixa da riqueza de quem joga (e da família, na juventude) na do país, de 0 (os 10%

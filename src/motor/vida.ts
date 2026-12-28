@@ -19,6 +19,7 @@ import { anoDoPais, bolsoDoPais, escolaPublica, fatorDaSaudePublica, paisInicial
 import { economiaDoAno, padraoDe, type Ano as AnoEconomico } from './economia.ts';
 import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
 import { anoDasFrentes } from './frente-operar.ts';
+import { anoDoRastro } from './dike.ts';
 import { anoDoSaber, corpoNaEra } from './eras.ts';
 import { fatorDaVidaLonga } from './frentes.ts';
 import { anoDosHorizontes } from './horizontes.ts';
@@ -308,7 +309,11 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   padrao: (x) => regraDoPadrao(x.e, x.c, x.economia!.deficit),
   // Os projetos (projetos.ts): a meta alcançada é conquista; o prazo passado, fracasso; com o ano já vivido.
   projetos: (x) => anoDosProjetos(x.e, x.c),
-  segredos: (x) => anoDosSegredos(x.e, x.c),
+  // Os segredos correm pelos círculos, e o rastro dos crimes chega à justiça (dike.ts).
+  segredos: (x) => {
+    anoDosSegredos(x.e, x.c);
+    if ((x.e.entidades['eu']!.n['rastro'] ?? 0) > 0) comRamo(x.e, `${x.e.ano}:rastro`, () => anoDoRastro(x.e, x.c, x.reg));
+  },
   // O lugar no país e os marcos do grupo (lugar.ts): a faixa nova, a volta e a queda, com o porquê.
   lugar: (x) => {
     anoDoLugar(x.e, x.c, x.reg);
