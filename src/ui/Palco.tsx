@@ -204,7 +204,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
         )}
         {/* A pergunta que espera resposta (prazos.ts): a de prazo mais curto, com o ano em que a vida responde sozinha. */}
         {espera && (
-          <button class="botao secundario espera" type="button" onClick={() => {
+          <button class="botao secundario" type="button" onClick={() => {
             if (cedo()) return;
             aoOperar({ tipo: 'responder', evento: espera.evento });
           }}>
