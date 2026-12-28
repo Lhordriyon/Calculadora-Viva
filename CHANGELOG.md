@@ -9,7 +9,8 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **Nascer em 1900**, com a época do lampião até 1929 (`mundo.json › erasDeAntes`) e dez histórias (`77-lampiao.json`).
 - **O país de antes de 2026 é o de verdade (`regras.ts › GENTE_DE_ANTES` e `RENDA_DE_ANTES`):** os censos do IBGE e a renda por pessoa do Banco Mundial e de Maddison. Antes, 1900 aparecia mais rico que 1940. A saúde, a escola e a pobreza partem de mais longe (`pais.ts › atrasoDaEpoca`).
 - **O próprio motor fala como a época (`tempo.ts › falarComoNaEpoca`)**, e nomes, cidades e ofícios têm data.
-- **Quem nasce hoje vive a mesma vida**, byte a byte, em 40 sementes. Em 224 vidas nascidas em 1900, 1940, 1970 e 1990, nenhuma conta aberta e nenhuma palavra fora do tempo.
+- **Quem nasce hoje vive a mesma vida**, byte a byte, em 40 sementes. Em 5.120 vidas nascidas em 1900, 1940, 1970 e 1990, nenhuma conta aberta; as últimas palavras fora do tempo saíram, e a prova das 10.000 vidas não achou nenhuma.
+- **A receita do bolo de sábado volta a quem a escreveu**, oito anos depois, e não só a quem herda. Outras 27 histórias que quase não apareciam ganharam mais vez.
 
 ## A palavra e o prazo · 28/12/2026
 
