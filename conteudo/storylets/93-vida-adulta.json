@@ -122,7 +122,7 @@
     "id": "assembleia_do_predio",
     "idade": [25, 85],
     "condicoes": { "marcas": ["reclamou_condominio"], "semMarcas": ["sindico"] },
-    "peso": 3,
+    "peso": 8,
     "texto": "Na assembleia do condomínio, ninguém quis ser síndico. Alguém lembrou que você \"entende de regimento\" desde o e-mail do vizinho. Todos os olhos viraram para você.",
     "resumo": "foi indicad{o|a} para síndic{o|a} do prédio",
     "escolhas": [
@@ -148,7 +148,7 @@
     "id": "obra_do_predio",
     "idade": [25, 90],
     "condicoes": { "marcas": ["sindico"] },
-    "peso": 10,
+    "peso": 250,
     "texto": "Como síndic{o|a}, você precisa decidir a obra da [fachada|garagem|caixa d'água|piscina que ninguém usa]. O orçamento mais barato é de um primo do porteiro; o mais caro tem logotipo e capacete branco.",
     "resumo": "teve que decidir a obra do prédio como síndic{o|a}",
     "escolhas": [
@@ -852,7 +852,7 @@
     "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
-    "peso": 90,
+    "peso": 500,
     "texto": "O nome de quem já não está na sua vida continua no seu braço, em letra cursiva. Toda vez que você pega o ônibus de manga curta, alguém pergunta.",
     "resumo": "teve que decidir o que fazer com a tatuagem do ex",
     "escolhas": [

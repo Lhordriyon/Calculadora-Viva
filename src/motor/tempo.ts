@@ -36,13 +36,16 @@ export function desdeQuando(inventos: Inventos, texto: string): { ano: number; o
 const LISTA_DE = new WeakMap<object, Inventos>();
 export const datar = (peca: object, inventos: Inventos): void => void LISTA_DE.set(peca, inventos);
 
+/** A peça como quem joga a lê: `cancelad{o|a}` vira `cancelado`, senão a palavra com gênero escapava da data dela. */
+const porExtenso = (peca: object): string => JSON.stringify(peca).replace(/\{(?:\w+:)?(\p{L}*)\|\p{L}*\}/gu, '$1');
+
 const ANO_DE = new WeakMap<object, number>();
 /** O ano de uma peça do conteúdo (storylet, linha, morte, ofício): o do que ela cita de mais novo. */
 export function anoDaPeca(peca: object): number {
   let v = ANO_DE.get(peca);
   if (v === undefined) {
     const lista = LISTA_DE.get(peca);
-    ANO_DE.set(peca, (v = lista ? desdeQuando(lista, JSON.stringify(peca)).ano : 0));
+    ANO_DE.set(peca, (v = lista ? desdeQuando(lista, porExtenso(peca)).ano : 0));
   }
   return v;
 }
@@ -77,7 +80,7 @@ const DATAS = new WeakMap<object, readonly number[]>();
 function datasDe(c: Conteudo, peca: object): readonly number[] {
   let v = DATAS.get(peca);
   if (!v) {
-    const texto = JSON.stringify(peca);
+    const texto = porExtenso(peca);
     const trocas = trocasDe(c.mundo.antes);
     DATAS.set(peca, (v = [...prontos(c.mundo.inventos).filter((x) => x.re.test(texto)).map((x) => x.desde), ...trocas.filter((x) => texto.search(x.re) >= 0).map((x) => x.ate)]));
   }

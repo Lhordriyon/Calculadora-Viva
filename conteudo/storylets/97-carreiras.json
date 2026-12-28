@@ -58,7 +58,7 @@
   },
   {
     "id": "cliente_duvidoso",
-    "peso": 14, "idade": [24, 70],
+    "peso": 50, "idade": [24, 70],
     "condicoes": { "carreira": ["advogado", "contador", "analista_investimentos"] },
     "texto": "Um cliente de terno caro quer contratar você para \"proteger o patrimônio\" de uma empresa com sede numa ilha que você nunca ouviu falar. Paga adiantado e em dólar.",
     "resumo": "decidiu sobre um cliente duvidoso",
@@ -367,6 +367,7 @@
   },
   {
     "id": "lesao_grave",
+    "peso": 5,
     "idade": [18, 37],
     "condicoes": { "carreira": ["jogador_futebol", "atleta"] },
     "texto": "Uma pancada no treino, um barulho no joelho e o médico do clube faz cara de quem já viu esse filme.",
@@ -498,6 +499,7 @@
   },
   {
     "id": "critico_no_salao",
+    "peso": 5,
     "idade": [20, 75],
     "condicoes": { "carreira": ["chef", "cozinheiro"] },
     "texto": "Um crítico gastronômico famoso está no salão, disfarçado de turista. O garçom já percebeu; o fogão, não.",
@@ -528,7 +530,7 @@
   },
   {
     "id": "cliente_perdeu_tudo",
-    "peso": 4,
+    "peso": 20,
     "idade": [22, 75],
     "condicoes": { "carreira": ["analista_investimentos", "bancario", "contador"] },
     "repetivel": true,
@@ -657,6 +659,7 @@
   },
   {
     "id": "paparazzi",
+    "peso": 4,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 35 } },
     "repetivel": true,

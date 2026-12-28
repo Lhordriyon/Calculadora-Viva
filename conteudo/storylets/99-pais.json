@@ -511,7 +511,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 6,
+    "peso": 30,
     "texto": "A corrente verde, em que você votou, pôs fiscal no rio e painel de sol na escola. O peixe voltou ao córrego do bairro; a conta do imposto veio junto.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -1374,7 +1374,7 @@
     "condicoes": { "pais.divida": { "min": 100 }, "patrimonio": { "min": 20000 } },
     "repetivel": true,
     "intervalo": 10,
-    "peso": 3,
+    "peso": 8,
     "texto": "A dívida do governo passou de {pais.divida}% do PIB e o noticiário só fala em \"credibilidade\". O dólar subiu junto, por solidariedade.",
     "resumo": "viu a dívida do governo assustar o mercado",
     "escolhas": [

@@ -229,7 +229,7 @@
     "id": "primeiro_balanco_na_bolsa",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.na_bolsa", "min": 1, "max": 2 }], "empresa.valor": true },
-    "peso": 90,
+    "peso": 500,
     "texto": "O primeiro balanço d{empresa:o|a} {empresa} na bolsa: [o lucro veio 20% maior e a ação caiu 8%, porque esperavam 22|um analista que nunca viu a fábrica rebaixou a recomendação|a teleconferência teve mais perguntas sobre a sua vida pessoal do que sobre a margem].",
     "resumo": "conheceu o humor da bolsa no primeiro balanço",
     "escolhas": [

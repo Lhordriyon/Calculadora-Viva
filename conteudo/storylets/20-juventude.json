@@ -730,7 +730,7 @@
   {
     "id": "intercambio",
     "idade": [18, 28],
-    "peso": 4,
+    "peso": 12,
     "condicoes": { "algumaMarca": ["medalhista", "pesquisador"], "semMarcas": ["fala_ingles"] },
     "valores": { "custo": 8000 },
     "texto": "Apareceu uma chance de intercâmbio de seis meses fora do país. Neve, inglês e saudade de feijão. Custa {custo}, entre passagem e casaco.",
@@ -924,7 +924,7 @@
   {
     "id": "ainda_mora_com_pais",
     "idade": [29, 40],
-    "peso": 12,
+    "peso": 40,
     "condicoes": { "marcaHa": [{ "marca": "mora_com_pais", "min": 8 }] },
     "texto": "Você está com {idade} anos e ainda mora {com_quem}. As tias perguntam no Natal. Os vizinhos perguntam no portão.",
     "resumo": "ainda morava com os pais aos {idade}",

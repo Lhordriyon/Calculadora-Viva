@@ -162,7 +162,7 @@
     "id": "dolar_virou_salario",
     "idade": [22, 70],
     "condicoes": { "marcas": ["salario_em_dolar"], "pais.cambio": { "min": 6 }, "semMarcas": ["aposentado"] },
-    "peso": 9,
+    "peso": 50,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Dólar a {pais.cambio}: o seu salário em dólar virou assunto do almoço de domingo. [Um primo pediu empréstimo.|A sua mãe pergunta se é legal.|O vizinho quer saber onde se inscreve.]",

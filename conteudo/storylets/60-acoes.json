@@ -845,6 +845,7 @@
   },
   {
     "id": "renegociar_cartao",
+    "peso": 5,
     "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",

@@ -23,7 +23,7 @@
         "resumo": "virou av{ô|ó} de fim de semana",
         "resultado": {
           "texto": "Todo sábado tem bolo de fubá. Você anotou a receita no verso de uma conta de luz. A medida de leite é “até dar o ponto”.",
-          "efeitos": { "felicidade": 5, "marcas": ["avo_coruja", "ator.bolo_de_sabado"] }
+          "efeitos": { "felicidade": 5, "marcas": ["avo_coruja", "ator.bolo_de_sabado"], "agendar": [{ "evento": "ate_dar_o_ponto", "em": 8 }] }
         }
       }
     ]

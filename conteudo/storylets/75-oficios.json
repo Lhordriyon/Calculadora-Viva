@@ -1738,7 +1738,7 @@
       18,
       75
     ],
-    "peso": 77,
+    "peso": 300,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2061,7 +2061,7 @@
       18,
       75
     ],
-    "peso": 26,
+    "peso": 130,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -3325,7 +3325,7 @@
       24,
       62
     ],
-    "peso": 6,
+    "peso": 20,
     "tensao": 2,
     "condicoes": {
       "carreira": true,
@@ -4400,7 +4400,7 @@
       18,
       75
     ],
-    "peso": 90,
+    "peso": 500,
     "tensao": 2,
     "condicoes": {
       "carreira": [
