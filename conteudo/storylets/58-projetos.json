@@ -90,7 +90,7 @@
     "id": "formatura_tardia",
     "marco": true,
     "idade": [31, 85],
-    "condicoes": { "curso": true, "marcaHa": [{ "marca": "cursando", "min": 4 }], "semMarcas": ["formado"] },
+    "condicoes": { "curso": true, "marcas": ["cursando"], "eu.falta_do_curso": { "max": 0 }, "semMarcas": ["formado"] },
     "texto": "A turma da noite se formou. Você subiu no palco de beca, e a família gritou o seu nome como em final de campeonato.",
     "resumo": "se formou na faculdade depois dos 30",
     "escolhas": [

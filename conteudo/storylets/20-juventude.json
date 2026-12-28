@@ -151,7 +151,7 @@
   },
   {
     "id": "faculdade_vida",
-    "marco": true,
+    "marco": true, "dourado": false,
     "idade": [18, 23],
     "peso": 4,
     "condicoes": { "marcas": ["cursando"], "curso": true, "marcaHa": [{ "marca": "cursando", "max": 4 }] },
@@ -188,7 +188,7 @@
     "id": "formatura",
     "idade": [21, 30],
     "marco": true,
-    "condicoes": { "curso": true, "semMarcas": ["medicina"], "marcaHa": [{ "marca": "cursando", "min": 5 }] },
+    "condicoes": { "curso": true, "marcas": ["cursando"], "semMarcas": ["medicina"], "eu.falta_do_curso": { "max": 0 } },
     "valores": { "festa": 5000 },
     "texto": "Formatura! A comissão quer {festa} pela festa com DJ, fotógrafo e um bolo de cinco andares.",
     "resumo": "chegou ao fim da faculdade",

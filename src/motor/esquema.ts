@@ -439,6 +439,8 @@ export const Storylet = z
     onde: z.enum(['qualquer', 'fora']).optional(),
     /** Marco da vida: quando elegível, acontece sem depender do ritmo. */
     marco: z.boolean().optional(),
+    /** false: o marco só dá a vez à cena (os anos da faculdade são poucos), sem o destaque de momento da vida. */
+    dourado: z.literal(false).optional(),
     condicoes: Condicoes.optional(),
     peso: z.number().positive().optional(),
     repetivel: z.boolean().optional(),

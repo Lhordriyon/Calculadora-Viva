@@ -44,3 +44,9 @@ export function fraseDasNotas(notas: number): string {
   if (notas >= 40) return 'As notas passam, sem folga.';
   return 'As notas vão mal, e a faculdade já percebeu.';
 }
+
+/** O curso pelo nome que quem joga escolheu ("Engenharia", "Direito"), tirado do livro; minúsculo, para o meio da frase. */
+export function nomeDoCurso(e: EstadoVida): string {
+  const h = e.historico.findLast((x) => x.escolha && x.mudancas?.some((m) => m.c === 'eu.curso' && m.t));
+  return h?.ref?.startsWith('curso_nota') ? h.escolha!.texto.toLowerCase() : '';
+}

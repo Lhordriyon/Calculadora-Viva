@@ -153,6 +153,9 @@ function balancoGuardado(regra: Entrada, partes: string, participacao: Record<st
 /** As últimas entradas do livro, sempre desenhadas (uns dez anos de história: a rolagem até o ano novo mede alturas de verdade). */
 const RECENTES = 48;
 
+/** Quantos anos o mesmo porquê fica sem aparecer de novo embaixo das cenas. */
+const ANOS_SEM_REPETIR = 12;
+
 export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesde: number }) {
   const historico = vida.historico;
   const inflacao = useMemo(() => avisosDeInflacao(historico), [historico]);
@@ -180,6 +183,21 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
     }
     return m;
   }, [historico, partes, participacao]);
+  // O mesmo porquê não se repete em cenas vizinhas: cinco anos de faculdade não precisam lembrar cinco vezes da prova.
+  const repetidos = useMemo(() => {
+    const dito = new Map<string, number>();
+    const fora = new Set<number>();
+    for (const h of historico) {
+      if (!naLinhaDoTempo(h)) continue;
+      const p = porqueGuardado(h, porId);
+      if (!p) continue;
+      const chave = `${p.idade}:${p.texto}`;
+      const antes = dito.get(chave);
+      if (antes !== undefined && h.idade - antes < ANOS_SEM_REPETIR) fora.add(h.id);
+      else dito.set(chave, h.idade);
+    }
+    return fora;
+  }, [historico, porId]);
   const { resumos, dentro } = useMemo(() => resumirDiretorias(historico), [historico]);
   return (
     <ol class="linha-do-tempo" aria-label="Linha do tempo da vida">
@@ -192,7 +210,7 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
             inflacao={inflacao.has(h.id)}
             nomeDe={nomeDe}
             balanco={balancos.get(h.id) ?? []}
-            porque={porqueGuardado(h, porId)}
+            porque={repetidos.has(h.id) ? null : porqueGuardado(h, porId)}
             capitulo={capitulos.get(h.id)}
             antiga={i < historico.length - RECENTES}
             key={h.id}

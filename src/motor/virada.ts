@@ -105,6 +105,9 @@ const QUALIDADES_QUE_CONTAM = new Set(['eu.casado', 'eu.politico', 'eu.monarca',
 const EMPRESA_FUNDADA = /^empresa\d*\.fundada$/;
 const DA_EMPRESA = /^empresa\d*\./;
 
+/** O storylet que é um momento da vida, e não só uma cena com a vez garantida. */
+export const ehDourada = (s: { marco?: boolean | undefined; dourado?: false | undefined } | undefined): boolean => s?.marco === true && s.dourado !== false;
+
 /**
  * O que conta a vida, e não a rotina: o marco (o ENEM, o primeiro emprego), o cargo (a eleição ganha ou perdida, a
  * posse, a coroa), a empresa, o filho que nasce, o casamento, a morte de alguém próximo e a de quem joga. Sem o
@@ -114,7 +117,7 @@ export function contaAVida(h: Entrada, c?: Conteudo): boolean {
   if (h.tipo === 'morte') return true;
   if (h.ref === undefined) return false;
   if (h.ref === 'regra:faleceu' || REFS_QUE_CONTAM.has(h.ref)) return true;
-  if (c && (h.tipo === 'evento' || h.tipo === 'acao') && c.porId.get(h.ref)?.marco === true) return true;
+  if (c && (h.tipo === 'evento' || h.tipo === 'acao') && ehDourada(c.porId.get(h.ref))) return true;
   // O que acontece com a empresa (o produto que viraliza, o concorrente, a crise) é a história dela; tocá-la todo ano, não.
   const historiaDaEmpresa = h.tipo === 'evento' || h.tipo === 'npc';
   for (const m of h.mudancas ?? []) {

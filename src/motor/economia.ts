@@ -316,6 +316,22 @@ export function movimentar(e: EstadoVida, reg: Mudanca[], mov: Movimento, ent = 
       n['dinheiro'] = (n['dinheiro'] ?? 0) + resgatarDe(n, -mov.investir);
     }
   }
+  // Banco não empresta a criança: o que ela não tem, a família põe (ou, sem ela, quem está por perto). Antes, a escolha
+  // de uma criança de dez anos abria uma dívida que crescia oito anos sem ninguém ver.
+  if (ent === 'eu' && e.idade < 18 && (n['dinheiro'] ?? 0) + somaInvestida(n) < 0) {
+    let falta = -((n['dinheiro'] ?? 0) + somaInvestida(n));
+    n['dinheiro'] = (n['dinheiro'] ?? 0) + falta;
+    for (const quem of ['mae', 'pai', 'avo']) {
+      const x = e.entidades[quem];
+      const v = x?.vivo && !x.q['ausente'] ? Math.min(falta, Math.max(0, x.n['dinheiro'] ?? 0)) : 0;
+      if (v <= 0) continue;
+      falta -= v;
+      x!.n['dinheiro']! -= v;
+      anotar(reg, `${quem}.dinheiro`, -v, 'familia', 'eu');
+      fluxos.push({ campo: 'dinheiro', d: v, p: quem, r: 'familia' });
+    }
+    fluxos.push({ campo: 'dinheiro', d: falta, p: 'mercado', r: 'familia' });
+  }
   // Só quem joga tem banco (crédito, dívida); personagens ficam com o saldo como está.
   if (ent === 'eu') acertarCaixaDeQuemJoga(e, reg);
   anotarCaixa(reg, ent, antes, n, r, fluxos);

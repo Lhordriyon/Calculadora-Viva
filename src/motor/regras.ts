@@ -613,6 +613,9 @@ export const GARGALO_DO_DONO = 0.8;
 
 // ---- o grupo de empresas (incremento 9: mais de uma empresa, subsidiárias, fusões e bolsa)
 
+/** Quantos anos de aula tem cada curso que não tem quatro (a medicina, seis, é uma marca dentro de saúde). */
+export const ANOS_DO_CURSO: Record<string, number> = { engenharia: 5 };
+
 /** Empresas de uma vez (a que quem joga toca e as outras); para abrir mais, venda ou junte duas. Eram 24, e o dono com trilhões bateu no teto (I-306). */
 export const MAX_EMPRESAS = 60;
 

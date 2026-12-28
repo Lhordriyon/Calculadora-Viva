@@ -5,10 +5,15 @@ import { chanceDeEntrar, defCarreira, empregarPorEfeito } from '../src/motor/car
 import { escolherDoAno } from '../src/motor/diretor.ts';
 import { anoDaFaculdade } from '../src/motor/faculdade.ts';
 import { ganhar } from '../src/motor/livro.ts';
+import { movimentar } from '../src/motor/economia.ts';
+import { conferirContas } from '../src/motor/contas.ts';
+import { decidir } from '../src/motor/robos.ts';
+import { criarRng } from '../src/motor/rng.ts';
+import { ehMarco } from '../src/ui/formato.ts';
 import { MENSALIDADE } from '../src/motor/regras.ts';
 import { elegivel } from '../src/motor/storylets.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
-import { nascer } from '../src/motor/vida.ts';
+import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 function estudante(n: Record<string, number> = {}): EstadoVida {
   const e = nascer(c, { semente: 5, ano: 2026 });
@@ -125,15 +130,74 @@ describe('o primeiro emprego', () => {
   });
 });
 
-it('medicina se forma em seis anos, e os outros cursos em quatro', () => {
-  const [medica, comum] = [estudante(), estudante()];
+it('medicina tem seis anos de aula, engenharia cinco, e os outros cursos quatro', () => {
+  const [medica, comum, engenheiro] = [estudante(), estudante(), estudante()] as const;
+  engenheiro.entidades['eu']!.t['curso'] = 'engenharia';
   ganhar(medica, [], 'eu', 'medicina', null);
   medica.entidades['eu']!.t['curso'] = 'saude';
-  for (const e of [medica, comum]) (e.idade += 5), (e.ano += 5);
+  for (const e of [medica, comum, engenheiro]) (e.idade += 5), (e.ano += 5);
   expect(elegivel(c.porId.get('formatura')!, comum, undefined)).toBe(true);
   expect(elegivel(c.porId.get('formatura')!, medica, undefined)).toBe(false);
+  expect(elegivel(c.porId.get('formatura')!, engenheiro, undefined)).toBe(false);
+  expect(elegivel(c.porId.get('formatura_de_medicina')!, medica, undefined)).toBe(false);
+  for (const e of [medica, engenheiro]) (e.idade += 1), (e.ano += 1);
+  expect(elegivel(c.porId.get('formatura')!, engenheiro, undefined)).toBe(true);
   expect(elegivel(c.porId.get('formatura_de_medicina')!, medica, undefined)).toBe(false);
   medica.ano++;
   medica.idade++;
   expect(elegivel(c.porId.get('formatura_de_medicina')!, medica, undefined)).toBe(true);
+});
+
+/** Vidas inteiras até os 26, com a mesma resposta ao ENEM: estudar de madrugada. */
+function ateOs26(semente: number): EstadoVida {
+  const e = nascer(c, { semente, ano: 2026 });
+  const r = criarRng(semente);
+  while (e.vivo && e.idade < 26) {
+    const antes = e.historico.length;
+    avancarAno(e, c);
+    while (e.vivo && e.pendente) escolher(e, c, e.pendente.storylet === 'vestibular' || e.pendente.storylet === 'enem' ? 0 : decidir('cautelosa', e, c, r));
+    for (const h of e.historico.slice(antes)) expect(conferirContas(e, h), h.ref).toEqual([]);
+    if (e.idade < 18) expect(e.entidades['eu']!.n['divida'] ?? 0, `semente ${semente}, ${e.idade} anos`).toBe(0);
+  }
+  return e;
+}
+
+describe('jogada de verdade', () => {
+  const vidas = Array.from({ length: 60 }, (_, i) => ateOs26(300 + i)).filter((e) => e.vivo);
+
+  it('quem passa se forma no tempo do curso, e as cenas do meio não viram marco dourado', () => {
+    const formados = vidas.filter((e) => e.historico.some((h) => h.ref === 'formatura'));
+    expect(formados.length).toBeGreaterThan(3);
+    for (const e of formados) {
+      const fim = e.historico.find((h) => h.ref === 'formatura')!;
+      const entrou = e.historico.find((h) => h.mudancas?.some((m) => m.c === 'eu.cursando' && m.q === 1))!;
+      expect(fim.ano - entrou.ano).toBeGreaterThanOrEqual(e.entidades['eu']!.t['curso'] === 'engenharia' ? 6 : 5);
+      expect(ehMarco(fim, c)).toBe(true);
+      for (const h of e.historico) if (h.ref && ['a_dp', 'a_republica', 'o_estagio', 'a_ponte_de_macarrao', 'a_primeira_semana'].includes(h.ref)) expect(ehMarco(h, c), h.ref).toBe(false);
+    }
+  });
+
+  it('quem é reprovado no ENEM não vira estudante, e a prova volta no ano seguinte', () => {
+    const reprovados = vidas.filter((e) => e.historico.some((h) => h.resumo === 'fez o ENEM' && h.mudancas?.some((m) => m.c === 'eu.trabalhou_cedo')) && !e.historico.some((h) => h.resumo === 'fez o ENEM' && /ir trabalhar/.test(h.escolha?.texto ?? '')));
+    expect(reprovados.length).toBeGreaterThan(3);
+    for (const e of reprovados) {
+      const enem = e.historico.find((h) => h.resumo === 'fez o ENEM')!;
+      expect(enem.mudancas!.some((m) => m.c === 'eu.cursando')).toBe(false);
+    }
+    expect(reprovados.filter((e) => e.historico.some((h) => h.ref === 'a_prova_de_novo')).length).toBeGreaterThan(reprovados.length / 2);
+  });
+});
+
+it('a criança não tem banco: o que ela não consegue pagar, a família paga', () => {
+  const e = nascer(c, { semente: 5, ano: 2026 });
+  e.idade = 10;
+  e.ano += 10;
+  e.entidades['eu']!.n['dinheiro'] = 100;
+  e.entidades['mae']!.n['dinheiro'] = 500;
+  const reg: import('../src/motor/tipos.ts').Mudanca[] = [];
+  movimentar(e, reg, { dinheiro: -800, contraparte: 'mercado' });
+  expect(e.entidades['eu']!.n['dinheiro']).toBe(0);
+  expect(e.entidades['eu']!.n['divida'] ?? 0).toBe(0);
+  expect(e.entidades['mae']!.n['dinheiro']).toBe(0);
+  expect(reg.reduce((t, m) => t + (m.c === 'eu.dinheiro' ? (m.d ?? 0) : 0), 0)).toBeCloseTo(-100);
 });

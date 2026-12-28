@@ -1,4 +1,4 @@
-import { fraseDasNotas } from '../motor/faculdade.ts';
+import { fraseDasNotas, nomeDoCurso } from '../motor/faculdade.ts';
 import { useState } from 'preact/hooks';
 import { Cidade } from './Cidade.tsx';
 import { esferas, proximaConquista, type Esfera } from '../motor/influencia.ts';
@@ -15,7 +15,7 @@ import { dotacaoDe, formaDaCoroa, nomeDaForma, paisDaCoroa } from '../motor/coro
 import { ehDoPoder, jogadasDe } from '../motor/fortuna.ts';
 import { MAIORIDADE } from '../motor/sucessao.ts';
 import { ListaDeJogadas } from './Dinheiro.tsx';
-import { COROA, ILHA, POPULARIDADE_CRITICA } from '../motor/regras.ts';
+import { ANOS_DO_DIPLOMA_NOVO, COROA, ILHA, POPULARIDADE_CRITICA } from '../motor/regras.ts';
 import { formatarDinheiro } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 
@@ -88,6 +88,11 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
         <p class="nota">{renda >= 1 ? `Você ganha ${porMes(renda)}${eu.t['ocupacao'] ? ` como ${eu.t['ocupacao']}` : ''}.` : 'Sem emprego agora.'}</p>
       )}
       {eu.q['cursando'] && eu.t['curso'] && <p class="nota">Você está na faculdade. {fraseDasNotas(eu.n['notas'] ?? 50)}</p>}
+      {eu.q['formado'] && eu.t['curso'] && (
+        <p class="nota">
+          Diploma{nomeDoCurso(vida) ? ` de ${nomeDoCurso(vida)}` : ''}, de {eu.q['formado'].ano}. Média final: {((eu.n['notas'] ?? 50) / 10).toFixed(1).replace('.', ',')}.{!eu.t['carreira'] && vida.ano - eu.q['formado'].ano <= ANOS_DO_DIPLOMA_NOVO ? ' Quem contrata ainda pergunta das notas.' : ''}
+        </p>
+      )}
       {motivoDemissao === null &&
         (saindo ? (
           <div class="confirmar">

@@ -1,7 +1,7 @@
 [
   {
     "id": "bolsa_de_iniciacao",
-    "marco": true,
+    "marco": true, "dourado": false,
     "idade": [18, 24],
     "condicoes": { "marcas": ["cursando"], "curso": true, "marcaHa": [{ "marca": "cursando", "max": 4 }], "pais.pol_pesquisa": { "min": 2 }, "semMarcas": ["pesquisador"] },
     "peso": 12,
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "id": "greve_da_federal", "marco": true,
+    "id": "greve_da_federal", "marco": true, "dourado": false,
     "idade": [18, 24],
     "condicoes": { "curso": true, "marcas": ["cursando"], "pais.pol_pesquisa": { "max": 0 } },
     "peso": 90,

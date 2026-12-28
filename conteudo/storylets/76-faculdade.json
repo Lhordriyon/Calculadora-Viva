@@ -214,7 +214,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -282,7 +282,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -359,7 +359,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -443,7 +443,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -551,7 +551,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -623,7 +623,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -687,7 +687,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -756,7 +756,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -840,7 +840,7 @@
         }
       }
     ],
-    "marco": true
+    "marco": true, "dourado": false
   },
   {
     "id": "estudar_com_crianca_no_colo",
@@ -913,7 +913,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -977,7 +977,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1041,7 +1041,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1050,7 +1050,7 @@
       17,
       70
     ],
-    "peso": 12,
+    "peso": 40,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1060,7 +1060,7 @@
       "marcaHa": [
         {
           "marca": "cursando",
-          "max": 3
+          "max": 4
         }
       ]
     },
@@ -1118,7 +1118,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1185,7 +1185,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1262,7 +1262,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1324,7 +1324,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1402,7 +1402,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1418,13 +1418,7 @@
         "cursando"
       ],
       "curso": true,
-      "marcaHa": [
-        {
-          "marca": "cursando",
-          "min": 4,
-          "max": 5
-        }
-      ]
+      "eu.falta_do_curso": { "min": 1, "max": 2 }
     },
     "texto": "Faltam onze dias para entregar o trabalho de conclusão. O arquivo se chama \"final_agora_vai_3\" e tem quatro páginas, uma delas de agradecimentos.",
     "resumo": "chegou a onze dias do prazo com quatro páginas",
@@ -1500,7 +1494,7 @@
         }
       }
     ],
-    "marco": true,
+    "marco": true, "dourado": false,
     "onde": "qualquer"
   },
   {
@@ -1582,14 +1576,10 @@
     "condicoes": {
       "curso": "saude",
       "marcas": [
+        "cursando",
         "medicina"
       ],
-      "marcaHa": [
-        {
-          "marca": "cursando",
-          "min": 6
-        }
-      ]
+      "eu.falta_do_curso": { "max": 0 }
     },
     "texto": "Seis anos. A turma jura em voz alta não fazer mal a ninguém, e metade da turma chora na palavra \"ninguém\". O jaleco tem o seu nome bordado.",
     "resumo": "chegou ao fim da faculdade de medicina",

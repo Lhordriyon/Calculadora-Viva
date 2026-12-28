@@ -6,7 +6,7 @@
 import { PAIS_V, PESSOA_V, TEXTOS_V } from './atlas.ts';
 import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
 import { ATIVOS, CLASSES, CONTAS, ENTIDADES, FILHOS, PARCEIROS, POLITICAS, papelBase } from './constantes.ts';
-import { HOLDING, BOLSA, GENTE_DE_ANTES, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, RENDA_DE_ANTES, VALOR_POR_FUNCIONARIO } from './regras.ts';
+import { ANOS_DO_CURSO, HOLDING, BOLSA, GENTE_DE_ANTES, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, RENDA_DE_ANTES, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
 import type { Entidade, EstadoVida, Qualidade } from './tipos.ts';
 
@@ -144,6 +144,8 @@ const PESSOA: Record<string, DefCampo> = {
   cidade: { tipo: 'texto', sistema: 'relacoes' },
   /** Área da faculdade (saude, tecnologia, educacao, negocios, engenharia, artes). */
   curso: { tipo: 'texto', sistema: 'mente' },
+  /** Quantos anos de aula faltam para o diploma (medicina tem seis, engenharia cinco, os outros quatro); 0 é a formatura. */
+  falta_do_curso: { tipo: 'num', sistema: 'mente', derivado: true },
   traco: { tipo: 'texto', sistema: 'carater' },
   /** O sonho que a pessoa recebeu de quem joga (id de mundo.json › projetos com `sonho`, bloco S3): quem herda começa a vida com ele. */
   sonho: { tipo: 'texto', sistema: 'historia' },
@@ -1097,6 +1099,13 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return entreVoceE(e, ent).voceDeve;
       case 'atraso_da_divida':
         return entreVoceE(e, ent).atraso;
+      case 'falta_do_curso': {
+        const entrou = en.q['cursando'];
+        if (!entrou) return 0;
+        // O ano da prova não é de aula: o primeiro ano começa no seguinte.
+        const anos = en.q['medicina'] ? 6 : (ANOS_DO_CURSO[en.t['curso'] ?? ''] ?? 4);
+        return Math.max(0, anos + 1 - (e.ano - entrou.ano));
+      }
       case 'renda_da_casa':
         return ['mae', 'pai'].reduce((s, p) => {
           const quem = e.entidades[p];

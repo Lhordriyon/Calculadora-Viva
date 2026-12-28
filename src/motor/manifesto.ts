@@ -681,8 +681,8 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'bens',
     nome: 'os bens: valor, manutenção, aluguel e o financiamento',
-    le: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'ctr.*', 'eu.renda', 'eu.custo', 'eu.nome_sujo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia', 'pais.desemprego', 'pais.crescimento', ...BENS_QUE_ACABAM, ...RETORNOS],
-    escreve: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'ctr.*', 'eu.custo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia', ...BENS_QUE_ACABAM],
+    le: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'pessoa.dinheiro', 'pessoa.vivo', 'pessoa.ausente', 'ctr.*', 'eu.renda', 'eu.custo', 'eu.nome_sujo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia', 'pais.desemprego', 'pais.crescimento', ...BENS_QUE_ACABAM, ...RETORNOS],
+    escreve: [...LADO_DE_LA, 'bem.*', ...BOLSO, 'pessoa.dinheiro', 'ctr.*', 'eu.custo', 'eu.casa_propria', 'eu.imovel', 'eu.senhorio', 'eu.cobertura', 'eu.mansao', 'eu.influencia', ...BENS_QUE_ACABAM],
   },
   {
     id: 'tesouro',
