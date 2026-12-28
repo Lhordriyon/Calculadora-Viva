@@ -11,6 +11,7 @@ import { entradaQueDefiniu, indiceDeSalarios } from './campos.ts';
 import { influenciaPessoal } from './influencia.ts';
 import { atende } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
+import { candidatosDe, fatorDaVaga, lugarNaFila, semVaga, vagasDe, vezesNaFila } from './vagas.ts';
 import { momentoDoPais } from './pais.ts';
 import type { DefCarreira } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
@@ -69,12 +70,15 @@ export function profissaoComCargo(nome: string, cargo: string): string {
 /** Lá fora, quem é de lá passa na frente. */
 const VAGA_DE_QUEM_CHEGA = 0.6;
 
-/** Chance de passar na seleção: a base da profissão, o talento, o desemprego da fase e a verba de quem paga a vaga (a ciência paga quem é cientista). */
+/** O resumo de quem tentou e ficou de fora: é por ele que a fila sabe quantas vezes você já tentou. */
+const naoPassou = (e: EstadoVida, def: DefCarreira): string => `tentou ser ${noGenero(def.nome, e.entidades['eu']!.genero)} e não passou`;
+
+/** Chance de passar na seleção: a base da profissão, o talento, a cidade e a fila (vagas.ts), o desemprego da fase e a verba de quem paga a vaga (a ciência paga quem é cientista). */
 export function chanceDeEntrar(e: EstadoVida, def: DefCarreira): number {
   const talento = e.entidades['eu']!.n[def.talento] ?? 50;
   const fase = momentoDoPais(e);
   // Quem conhece gente entra mais fácil: a influência pessoal (os laços fortes e a fama) abre a porta.
-  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * fatorDoNome(Math.max(0, Math.min(100, (e.entidades['eu']!.t['setor'] === def.setor ? (e.entidades['eu']!.n['nome_no_oficio'] ?? 50) : 50) + (def.requisitos ? nomeDoDiploma(e) : 0)))).vaga * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1)));
+  return Math.min(0.95, Math.max(0.02, ((def.chance * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * fatorDoNome(Math.max(0, Math.min(100, (e.entidades['eu']!.t['setor'] === def.setor ? (e.entidades['eu']!.n['nome_no_oficio'] ?? 50) : 50) + (def.requisitos ? nomeDoDiploma(e) : 0)))).vaga * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1) * fatorDaVaga(e, def, vezesNaFila(e, naoPassou(e, def)))));
 }
 
 /** Já tentou uma vaga neste ano (as tentativas ficam no livro). */
@@ -101,7 +105,7 @@ export function motivoParaNaoOperarCarreira(e: EstadoVida, c: Conteudo, op: Oper
   if (def.estavel && moraFora(e)) return 'é concurso, e só no Brasil';
   if (tentouEsteAno(e, 'carreira:candidatar')) return 'uma tentativa por ano';
   if (def.requisitos && !atende(def.requisitos, e)) return `exige ${def.exige}`;
-  return null;
+  return semVaga(e, def);
 }
 
 /** Larga o emprego atual (de qualquer origem): o salário em dólar, que era dele, acaba junto. */
@@ -150,16 +154,15 @@ export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira,
   }
   const def = defCarreira(c, op.carreira)!;
   const nome = noGenero(def.nome, eu.genero);
-  if (aleatorio(e.rng) >= chanceDeEntrar(e, def)) {
-    // Quem insiste vê as tentativas contadas, não a mesma frase de novo.
-    const resumo = `tentou ser ${nome} e não passou`;
+  const chance = chanceDeEntrar(e, def);
+  const sorteio = aleatorio(e.rng);
+  if (sorteio >= chance) {
+    // Quem insiste vê as tentativas contadas e o lugar na fila, não a mesma frase de novo.
+    const resumo = naoPassou(e, def);
     const vez = e.historico.filter((h) => h.resumo === resumo).length + 1;
-    const texto =
-      vez === 1
-        ? `Tentou uma vaga de ${nome} e não passou. Ano que vem tem outra seleção.`
-        : vez === 2
-          ? `Tentou de novo uma vaga de ${nome}, e de novo não passou.`
-          : `Tentou pela ${vez}ª vez uma vaga de ${nome}, e não foi desta vez.`;
+    const vagas = moraFora(e) ? 0 : vagasDe(e, def);
+    const lugar = vagas > 0 ? ` Ficou em ${lugarNaFila(sorteio, chance, vagas, candidatosDe(vagas, def))}º para ${vagas === 1 ? 'uma vaga' : `${vagas} vagas`}; quem volta passa na frente.` : '';
+    const texto = `${vez === 1 ? `Tentou uma vaga de ${nome} e não passou.` : vez === 2 ? `Tentou de novo uma vaga de ${nome}, e de novo não passou.` : `Tentou pela ${vez}ª vez uma vaga de ${nome}, e não foi desta vez.`}${lugar}`;
     return { texto, resumo };
   }
   entrarNaProfissao(e, reg, def);

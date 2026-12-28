@@ -206,7 +206,7 @@ describe('a vez de novo: compra, vaga e eleição', () => {
       e.idade++;
       if (!/não (passou|foi desta vez)/.test(texto)) break;
       recusas++;
-      expect(texto).toMatch(recusas === 1 ? /^Tentou uma vaga de .* Ano que vem tem outra seleção\.$/ : recusas === 2 ? /^Tentou de novo uma vaga de / : new RegExp(`^Tentou pela ${recusas}ª vez uma vaga de `));
+      expect(texto).toMatch(recusas === 1 ? /^Tentou uma vaga de .* Ficou em \d+º para .*; quem volta passa na frente\.$/ : recusas === 2 ? /^Tentou de novo uma vaga de / : new RegExp(`^Tentou pela ${recusas}ª vez uma vaga de `));
     }
     expect(recusas).toBeGreaterThanOrEqual(3);
   });

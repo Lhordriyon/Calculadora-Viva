@@ -132,6 +132,17 @@ export const RESERVA_DO_APERTO = 20_000;
 export const APERTO_NO_CORPO = 0.5;
 export const FOME_NO_CORPO = 1.8;
 
+/**
+ * As vagas (vagas.ts): quantas um ofício fácil abre por ano numa capital média, o tamanho da cidade, a força do ramo
+ * nela, o limite do que a cidade faz com a chance, e o quanto cada ano na fila adianta (até três).
+ */
+export const VAGAS_DO_OFICIO = 40;
+export const TAMANHO_DA_CIDADE = { maior: 2, capital: 1, interior: 0.45 };
+export const FORCA_DO_RAMO: readonly [number, number] = [0.55, 1.55];
+export const VAGA_NO_BOLSO: readonly [number, number] = [0.6, 1.4];
+export const FILA_ANDA = 0.2;
+export const ANOS_NA_FILA = 4;
+
 /** A felicidade volta devagar para a linha de base: ninguém vive de pico. */
 export const FELICIDADE_BASE = 60;
 export const RETORNO_FELICIDADE = 0.12;
