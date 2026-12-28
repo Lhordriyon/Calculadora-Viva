@@ -29,6 +29,8 @@ export interface ContextoEfeito {
   /** Entrada do livro que está sendo escrita (vira a causa das qualidades e agendamentos). */
   origem: number;
   ator?: string | undefined;
+  /** A outra pessoa da cena ({fonte}): quem contou, ou o outro lado da briga. */
+  fonte?: string | undefined;
   reg: Mudanca[];
   /** Valores calculados na hora (ex.: {transferido}) para o texto. */
   valores: Record<string, number>;
@@ -97,6 +99,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.negocio) decidirNoNegocio(e, c, reg, ef.negocio, origem);
   if (ef.unirRival) unirRival(e,c,reg,origem);
   if (ef.rodada) ctx.valores['rodada'] = rodadaDeInvestimento(e, reg, ef.rodada.parte);
+
+  if (ef.aoOutro && ctx.fonte && e.entidades[ctx.fonte] && !jaMorreu(e, ctx.fonte)) for (const [k, v] of Object.entries(ef.aoOutro)) if (v) somar(e, reg, ctx.fonte, k, v);
 
   // Campos por caminho ("mae.vinculo": 10, "ator.ocupacao": {"definir": "..."}).
   for (const [chave, valor] of Object.entries(ef)) {

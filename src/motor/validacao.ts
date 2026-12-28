@@ -8,6 +8,7 @@
  */
 import { MARCAS_DE_FORA } from './fora.ts';
 import { camposDe, defCampo, entidadeValida, separar, type Sistema } from './campos.ts';
+import { CENAS_DE_DOIS } from './eris.ts';
 import { ATIVOS, ATRIBUTOS, CACULA, FONTE, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPEIS_NOVOS, PARCEIROS, PERFIS, TIPOS_FAMILIA, VARIOS, VERBOS, papelBase } from './constantes.ts';
 import { REGIOES_DO_BRASIL } from './origem.ts';
 import { tipoDe, type Conteudo, type Problema } from './conteudo.ts';
@@ -164,6 +165,7 @@ function escritasDe(ef: Efeitos, atores: readonly string[] | undefined): { camin
     out.push({ caminho: 'eu.dinheiro', sistema: 'dinheiro' }, { caminho: 'empresa.valor', sistema: 'dinheiro' }, { caminho: 'empresa.participacao', sistema: 'dinheiro' });
     out.push({ caminho: 'empresa.dependencia', sistema: 'poder' }, { caminho: 'empresa.na_bolsa', sistema: 'historia' });
   }
+  for (const k of Object.keys(ef.aoOutro ?? {})) out.push({ caminho: `mae.${k}`, sistema: 'relacoes' });
   if (ef.custo !== undefined || ef.custoFator !== undefined || ef.custoDoPatrimonio !== undefined) out.push({ caminho: 'eu.custo', sistema: 'dinheiro' });
   for (const chave of Object.keys(ef)) {
     if (!chave.includes('.')) continue;
@@ -798,7 +800,7 @@ function verificarTextos(
 ): void {
   const extras = new Set([...Object.keys(s.valores ?? {}), ...Object.keys(s.trechos ?? {})]);
   // A revelação de um segredo sabe quem contou: o texto chama essa pessoa de {fonte}.
-  if (c.mundo.segredos.some((x) => x.revelacao === s.id)) extras.add(FONTE);
+  if (c.mundo.segredos.some((x) => x.revelacao === s.id) || CENAS_DE_DOIS.has(s.id)) extras.add(FONTE);
   const blocos = blocosDe(s, onde);
   if (blocos.some((b) => b.efeitos.transferir)) extras.add('transferido');
   // O empréstimo entre pessoas: quanto foi emprestado, acertado ou perdoado.

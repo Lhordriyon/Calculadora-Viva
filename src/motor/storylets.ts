@@ -399,7 +399,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
     ...(base.pressa ? { pressa: true } : {}),
   });
   const reg: Mudanca[] = [];
-  const ef: ContextoEfeito = { origem: entrada.id, ator, reg, valores: { ...s.valores } };
+  const ef: ContextoEfeito = { origem: entrada.id, ator, fonte: base.fonte, reg, valores: { ...s.valores } };
   // A pessoa decide pelo que viveu até aqui: antes dos efeitos certos da escolha (o pedido em si não pesa na resposta).
   const d = esc.teste?.decide && ator ? decisaoDoTeste(e, c, esc.teste, ator, esc.sucesso, base.instancia) : null;
   aplicarEfeitos(e, c, esc.efeitos, ef);

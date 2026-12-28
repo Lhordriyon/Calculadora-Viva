@@ -388,5 +388,165 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_dinheiro_entre_eles",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "irmao",
+      "amor",
+      "filho",
+      "amigo"
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "ator.rompido",
+        "ator.ausente"
+      ]
+    },
+    "texto": "{ator} pagou parte do plano de {fonte}, e o plano não deu. Desde então, os dois falam por seu intermédio. Hoje foi o sal: “Diga a {fonte} que me passe o sal.” Vocês três estavam na mesma mesa.",
+    "resumo": "ficou no meio de {ator} e {fonte}",
+    "escolhas": [
+      {
+        "texto": "Ficar do lado de {ator}",
+        "resumo": "tomou o lado de {ator} contra {fonte}",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você disse que dinheiro emprestado se devolve. {ator} concordou com o prato. {fonte} levantou, passou o sal e foi embora.",
+          "efeitos": {
+            "ator.vinculo": 6,
+            "aoOutro": {
+              "vinculo": -6,
+              "magoa": 9
+            }
+          }
+        }
+      },
+      {
+        "texto": "Lembrar que ninguém tem culpa",
+        "resumo": "defendeu {fonte} diante de {ator}",
+        "resultado": {
+          "texto": "“Plano que dá certo todo mundo paga”, você disse. {fonte} olhou para a mesa. {ator} fez as contas em silêncio, e a boca se mexia nos zeros.",
+          "efeitos": {
+            "ator.vinculo": -3,
+            "ator.magoa": 4,
+            "aoOutro": {
+              "vinculo": 8,
+              "confianca": 5
+            }
+          }
+        }
+      },
+      {
+        "texto": "Sair e deixar os dois com a louça",
+        "resumo": "deixou {ator} e {fonte} sozinhos com a louça",
+        "costume": "presente",
+        "teste": {
+          "chance": 0.62
+        },
+        "sucesso": {
+          "texto": "Da sala, você ouviu água, silêncio, um prato, mais silêncio, e então uma risada que tentou parar. O sal voltou a circular.",
+          "efeitos": {
+            "felicidade": 5,
+            "ator.vinculo": 4,
+            "ator.magoa": -8,
+            "aoOutro": {
+              "vinculo": 4,
+              "magoa": -8
+            }
+          }
+        },
+        "fracasso": {
+          "texto": "Quando você voltou, a louça estava lavada, seca e guardada. Cada um tinha feito metade, e dava para ver qual.",
+          "efeitos": {
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dois_que_nao_se_falam",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "irmao",
+      "amor",
+      "filho"
+    ],
+    "condicoes": {
+      "semMarcas": [
+        "ator.rompido",
+        "ator.ausente"
+      ]
+    },
+    "texto": "{fonte} não fala mais com você, e {ator} fala com os dois. No aniversário, vieram dois convites para horários diferentes. No fim do papel, com a letra de {ator}: “Não me façam escolher.”",
+    "resumo": "pôs {ator} entre você e {fonte}",
+    "escolhas": [
+      {
+        "texto": "Ir nos dois horários",
+        "resumo": "foi à festa no horário de {fonte}",
+        "teste": {
+          "chance": 0.45
+        },
+        "sucesso": {
+          "texto": "{fonte} viu você na porta e não saiu. No parabéns, cantaram o mesmo verso errado, um de cada lado do bolo, e {ator} apagou a vela antes da hora para ninguém ver o rosto.",
+          "efeitos": {
+            "felicidade": 6,
+            "ator.vinculo": 7,
+            "aoOutro": {
+              "vinculo": 10,
+              "magoa": -16
+            }
+          }
+        },
+        "fracasso": {
+          "texto": "{fonte} pegou o casaco. {ator} cortou o bolo assim mesmo, em fatias iguais, e embrulhou uma.",
+          "efeitos": {
+            "felicidade": -3,
+            "ator.vinculo": -2,
+            "aoOutro": {
+              "magoa": 3
+            }
+          }
+        }
+      },
+      {
+        "texto": "Ir no seu horário",
+        "resumo": "foi à festa no horário certo",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Havia dois pratos usados na pia, e {ator} os lavou depressa quando você entrou na cozinha.",
+          "efeitos": {
+            "ator.vinculo": 2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Pedir que {ator} escolha",
+        "resumo": "pediu que {ator} escolhesse um lado",
+        "costume": "firme",
+        "resultado": {
+          "texto": "{ator} levou uma semana para responder. Escolheu você, e desde então demora um segundo a mais para rir das suas piadas.",
+          "efeitos": {
+            "ator.vinculo": -7,
+            "ator.magoa": 8,
+            "aoOutro": {
+              "vinculo": -5
+            }
+          }
+        }
+      }
+    ]
   }
 ]

@@ -197,6 +197,8 @@ const EFEITOS_FIXOS = {
   van: z.literal(true).optional(),
   /** A resposta a um dilema da ciência (fronteiras.ts › PERGUNTAS): `via` é a escolha, 0 ou 1; o efeito dura gerações. */
   legado: z.strictObject({ id: z.enum(['iris', 'mata', 'berco', 'ciclo']), via: z.union([z.literal(0), z.literal(1)]) }).optional(),
+  /** O que a escolha faz com a outra pessoa da cena, a que o texto chama de {fonte} (eris.ts). */
+  aoOutro: z.strictObject({ vinculo: z.number().optional(), magoa: z.number().optional(), confianca: z.number().optional() }).optional(),
   /** Recompra a maioria da empresa de perto na bolsa (empresa.ts › recomprar, bloco H7): {custo} é o que custou. */
   recomprar: z.literal(true).optional(),
   /** A proposta do gestor (diretoria.ts): true segue a jogada que ele propôs, pela folha; false recusa. */

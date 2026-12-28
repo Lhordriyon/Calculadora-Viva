@@ -163,6 +163,8 @@ export const GAIA = {
 } as const;
 /** Métis: o quanto cada bloco com acordo barateia a primeira geração de uma pesquisa, e o quanto cada sanção encarece. */
 export const CONTATO = { acordo: 0.07, sancao: 0.1 } as const;
+/** Éris: até quantos anos atrás um motivo ainda acende uma briga, quanto dura o plano que alguém pagou, o intervalo entre brigas e a chance por ano. */
+export const ERIS = { memoria: 2, plano: 12, intervalo: 6, chance: 0.6 } as const;
 /** Doxa: o quanto a crença anda por ano, no máximo; o peso no voto; e o escândalo de quem joga, com os anos em que se lembra dele. */
 export const DOXA = { passo: 2, noVoto: 40, escandalo: 12, memoria: 8 } as const;
 /** Dike: a chance por ponto de rastro, o teto, o quanto ele cresce por ano, em quantos anos prescreve e o quanto se apaga depois. */
