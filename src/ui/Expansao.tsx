@@ -8,6 +8,7 @@ import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEs
 import { empresasDe } from '../motor/campos.ts';
 import { bonusDaPesquisa, contatoNoCusto, custoDoLaboratorio, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, maisAdiantada, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, PASSOS_POR_LABORATORIO, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, previsaoDaCiencia } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
+import { caixaParaJuntar } from '../motor/capital.ts';
 import { avancoDa, donaDasFrentes, livreDe, oQueTemNasFrentes, num, operadora, txt } from '../motor/frentes.ts';
 import { ALCADAS, blocoDa, chefeDa, contaDa, daNacao, FE, oQueFalta, paisRico, pessoas, genteAtendida, IDEOLOGIA, PASSOS, podemComandar, posturaDe, POSTURAS, REGIME, regimeDe, rendimentoDa, retratoDoMundo, SERVICO, TETOS, tetoDaExpansao, vendaDa, type Alcada, type Postura } from '../motor/nacoes.ts';
 import type { Proximo } from '../motor/proximos.ts';
@@ -47,6 +48,24 @@ function dinheiroDoAno(vida: EstadoVida, id: string): { nome: string; valor: num
   return [...soma].map(([nome, valor]) => ({ nome, valor })).sort((a, b) => b.valor - a.valor);
 }
 
+/** O caixa livre espalhado pelo grupo, a um toque da empresa que paga. */
+function Juntar(p: PropsDaFrente) {
+  const { valor, empresas } = caixaParaJuntar(p.vida);
+  const x = operadora(p.vida);
+  if (!x || valor < Math.max(10_000, livreDe(p.vida, x) * 0.05)) return null;
+  return (
+    <div class="empresa-cartao">
+      <p>
+        Quem paga tem <b>{reais(livreDe(p.vida, x))}</b> livres. Há mais <b>{reais(valor)}</b> livres em {quantos(empresas, 'empresa', 'empresas')} do grupo.
+      </p>
+      <Fazer {...p} op={{ acao: 'juntar' }} secundario>
+        Juntar tudo em {x.nome}
+      </Fazer>
+      <p class="nota ensina">Cada empresa guarda a reserva dela. O dinheiro continua no grupo.</p>
+    </div>
+  );
+}
+
 function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
   const { vida, conteudo } = p;
   const x = operadora(vida);
@@ -69,6 +88,7 @@ function Agora(p: PropsDaFrente & { irPara: (a: Aba) => void }) {
           Quem paga: <b>{x.nome}</b> · livre para gastar <b>{reais(livreDe(vida, x))}</b>
         </p>
         <p class="nota ensina">O que está livre é o caixa menos a reserva que mantém a empresa de pé. Nada aqui sai da sua conta.</p>
+        <Juntar {...p} />
         {minhas.length > 1 && (
           <details>
             <summary>Trocar quem paga</summary>
@@ -481,6 +501,7 @@ function Feitos(p: PropsDaFrente) {
     <>
       <fieldset class="grupo">
         <legend>Com o caixa da empresa</legend>
+        <Juntar {...p} />
         <p class="nota ensina">Cada feito muda o país de verdade e pode ser repetido, maior e mais caro. A cada três, o mundo reage a quem pode tanto.</p>
         <ul class="vagas" aria-label="Grandes feitos">
           {FEITOS.map((f) => {

@@ -13,12 +13,12 @@
  * E o que ele faz com elas: vende a estrutura parada, manda para cima o caixa que uma empresa não usa e manda para baixo
  * o que falta a quem tem fila de pedidos.
  */
-import { donaDe } from './campos.ts';
+import { donaDe, empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { controladoraEmpresa, motivoParaNaoOperarGrupo, operarGrupo } from './grupo.ts';
 import { reserva } from './mandato-sisic.ts';
 import { atratividade, custoDoLancamento, economiaDo, forcaDaConcorrente, mercadoDoSetor, motivoParaNaoOperarNegocio, ocupacaoDe, operarNegocio, procura } from './negocio.ts';
-import { operadora } from './frentes.ts';
+import { livreDe, operadora } from './frentes.ts';
 import { mercadoNoPais } from './mundo-das-empresas.ts';
 import type { Parceiro } from './constantes.ts';
 import { ATRATIVIDADE_NO_CRESCIMENTO, CAPACIDADE_DA_FUNDACAO, CAPITAL_MINIMO_EMPRESA, DEMANDA_DA_FUNDACAO, PRODUTO } from './regras.ts';
@@ -147,4 +147,46 @@ export function porCapitalParaTrabalhar(e: EstadoVida, c: Conteudo, grupo: reado
     frases.push(`${mae.nome} pôs ${reais(valor)} em ${x.nome}, que tem mais pedido do que entrega.`);
   }
   return { frases, vendeu, subiu, desceu };
+}
+
+/**
+ * As empresas que podem mandar o caixa livre até a que paga as grandes obras, da mais funda para a mais alta: inteiras do
+ * grupo, abaixo dela, sem dívida e fora de país com sanção. Com 35 empresas, juntar uma por uma eram 35 formulários (o dono,
+ * 28/12: o grupo tinha R$ 4.680 trilhões em caixa, e a empresa que paga, R$ 25 trilhões).
+ */
+function abaixoDaPagadora(e: EstadoVida): { x: Entidade; mae: Entidade }[] {
+  const pagadora = operadora(e);
+  if (!pagadora) return [];
+  const saida: { x: Entidade; mae: Entidade; fundo: number }[] = [];
+  for (const x of empresasDe(e)) {
+    const primeira = controladoraEmpresa(e, x);
+    let fundo = 0;
+    let y: Entidade | undefined = x;
+    while (y && y !== pagadora && fundo < 30) {
+      if ((y.n['participacao'] ?? 1) < 0.9999 || (y.n['divida'] ?? 0) >= 1 || (y.t['pais'] && e.entidades[y.t['pais']]?.q['sancao'])) break;
+      y = controladoraEmpresa(e, y);
+      fundo++;
+    }
+    if (primeira && y === pagadora && fundo > 0) saida.push({ x, mae: primeira, fundo });
+  }
+  return saida.sort((a, b) => b.fundo - a.fundo);
+}
+/** Quanto o grupo tem livre abaixo de quem paga, e em quantas empresas. */
+export function caixaParaJuntar(e: EstadoVida): { valor: number; empresas: number } {
+  const livres = abaixoDaPagadora(e).map(({ x }) => Math.floor(livreDe(e, x))).filter((v) => v >= 10_000);
+  return { valor: livres.reduce((t, v) => t + v, 0), empresas: livres.length };
+}
+export function juntarCaixa(e: EstadoVida, c: Conteudo, reg: Mudanca[]): { texto: string; resumo: string } {
+  const { empresas } = caixaParaJuntar(e);
+  const pagadora = operadora(e)!;
+  const antes = pagadora.n['caixa'] ?? 0;
+  for (const { x, mae } of abaixoDaPagadora(e)) {
+    const op = { tipo: 'transferirCaixa' as const, de: x.id, para: mae.id, valor: Math.floor(livreDe(e, x)) };
+    if (op.valor >= 10_000 && !motivoParaNaoOperarGrupo(e, c, op)) operarGrupo(e, c, op, reg, e.historico.at(-1)?.id ?? 0);
+  }
+  const chegou = reais((pagadora.n['caixa'] ?? 0) - antes);
+  return {
+    texto: `${chegou} que estavam parados em ${empresas === 1 ? 'uma empresa do grupo' : `${empresas} empresas do grupo`} chegaram ao caixa da ${pagadora.nome}. Cada uma ficou com a reserva dela.`,
+    resumo: `juntou ${chegou} do caixa do grupo numa empresa só`,
+  };
 }

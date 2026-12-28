@@ -3,6 +3,7 @@
  * vê primeiro, o que o robô segue e o que evita que alguém com dinheiro parado ache que o jogo acabou. Só entra o que é
  * possível neste ano; a ordem é a da folga (o que pede resposta, o que falta ao país, o que o caixa já paga).
  */
+import { caixaParaJuntar } from './capital.ts';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, motivoEspaco, motivoFeito, nivelNoEspaco, vezesDoFeito } from './alem.ts';
 import { faltaNoPlano, motivoDoApoio, planoDe } from './ambicoes.ts';
 import { empresasDe } from './campos.ts';
@@ -10,7 +11,7 @@ import { custoDoLaboratorio, minuscula, PASSOS_POR_LABORATORIO, previsaoDaCienci
 import type { Conteudo } from './conteudo.ts';
 import { editaisDoAno, ministroDe, MINISTERIOS, motivoDoLance } from './estado.ts';
 import { motivoFrente, type EscolhaDeFrente } from './frente-operar.ts';
-import { livreDe, num, operadora } from './frentes.ts';
+import { livreDe, num, operadora, pibDaqui } from './frentes.ts';
 import { ALCADAS, blocoDa, contaDa, daNacao, passoEm, oQueFalta } from './nacoes.ts';
 import { custoDoNegocio, negociosDo, temNegocio } from './negocios.ts';
 import { jogadorGoverna } from './pais.ts';
@@ -48,6 +49,8 @@ export function proximosPassos(e: EstadoVida, c: Conteudo, quantos = 3): Proximo
   const x = operadora(e);
   if (!x) return saida.slice(0, quantos);
   const livre = livreDe(e, x);
+  const junto = caixaParaJuntar(e);
+  if (junto.valor > Math.max(livre * 4, pibDaqui(e) * 0.001)) por({ id: 'juntar', aba: 'feitos', titulo: 'Juntar o caixa do grupo', porque: `${x.nome} paga as grandes obras e tem ${reais(livre)} livres. Há ${reais(junto.valor)} parados em ${junto.empresas === 1 ? 'outra empresa' : `outras ${junto.empresas} empresas`}.`, op: { acao: 'juntar' } });
   const edital = editaisDoAno(e, c).find((y) => motivoDoLance(e, c, y.obra.id) === null);
   if (edital) por({ id: 'lance', aba: 'licitacoes', titulo: `Disputar a licitação (${minuscula(edital.obra.nome)})`, porque: `O governo paga ${reais(edital.valor)} por ano, durante oito anos, para acabar com ${edital.obra.falta}.`, op: { acao: 'lance', id: edital.obra.id, preco: 'justo' } });
   // A frente nova mais barata que cabe com folga no caixa de alguma empresa.

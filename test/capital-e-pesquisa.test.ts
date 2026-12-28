@@ -2,13 +2,13 @@
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { empresasDe, parteNasEmpresas } from '../src/motor/campos.ts';
-import { caixaDoAno, capitalDaNova, retornoDoLancamento } from '../src/motor/capital.ts';
+import { caixaDoAno, caixaParaJuntar, capitalDaNova, retornoDoLancamento } from '../src/motor/capital.ts';
 import { motivoParaNaoOperar, operar, type Operacao } from '../src/motor/carteira.ts';
 import { anoDaCiencia, custoDoLaboratorio, linhasProntas, passosDados, previsaoDaCiencia, ritmoDosLaboratorios } from '../src/motor/ciencia.ts';
 import { AREAS_DA_CIENCIA } from '../src/motor/constantes.ts';
 import { conferirContas } from '../src/motor/contas.ts';
 import { chanceDoLance, editaisDoAno, motivoDoLance } from '../src/motor/estado.ts';
-import { num } from '../src/motor/frentes.ts';
+import { livreDe, num, operadora } from '../src/motor/frentes.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import { decidir } from '../src/motor/robos.ts';
@@ -154,4 +154,22 @@ describe('a pesquisa', () => {
     expect(previsaoDaCiencia(e, c).passos).toBeGreaterThan(plano.passos);
     expect(conferirContas(e, e.historico.at(-1)!)).toEqual([]);
   });
+});
+
+it('juntar o caixa: o dinheiro livre das empresas de baixo chega à que paga, sem criar nem sumir um real, e cada uma fica com a reserva', () => {
+  const e = grupo(5e9);
+  const mae = empresasDe(e).find((x) => x.q['holding'])!;
+  for (const setor of ['tecnologia', 'saude']) faz(e, { tipo: 'fundarSubsidiaria', controladora: mae.id, setor, valor: 5e8 });
+  expect(operadora(e)!.id).toBe(mae.id);
+  const { valor, empresas } = caixaParaJuntar(e);
+  expect(empresas).toBeGreaterThanOrEqual(2);
+  const antes = livreDe(e, mae);
+  const patrimonio = parteNasEmpresas(e);
+  faz(e, { tipo: 'frente', acao: 'juntar' });
+  expect(livreDe(e, mae) - antes).toBeCloseTo(valor, -2);
+  expect(parteNasEmpresas(e) / patrimonio).toBeCloseTo(1, 6);
+  expect(caixaParaJuntar(e).valor).toBe(0);
+  expect(motivoParaNaoOperar(e, c, { tipo: 'frente', acao: 'juntar' })).toMatch(/caixa sobrando/);
+  expect(conferirContas(e, e.historico.at(-1)!)).toEqual([]);
+  expect(conferirEstado(e, c)).toEqual([]);
 });

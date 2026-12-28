@@ -7,6 +7,7 @@ import { anoDasAmbicoes, apoiar, motivoDoApoio } from './ambicoes.ts';
 import { defDoBem, ehImovel } from './bens.ts';
 import { empresasDe, parteEfetiva, refDaEmpresa, valorDasFrentes } from './campos.ts';
 import { anoDaCiencia, construirLaboratorio, defArea, motivoDoLaboratorio, minuscula, O_QUE_MUDA, VERBAS } from './ciencia.ts';
+import { caixaParaJuntar, juntarCaixa } from './capital.ts';
 import type { Conteudo } from './conteudo.ts';
 import { conferirDona } from './dona.ts';
 import { movimentar } from './economia.ts';
@@ -33,6 +34,8 @@ export type EscolhaDeFrente =
   | { acao: 'teto'; teto: number }
   | { acao: 'chefe'; regiao: string; quem: string }
   | { acao: 'operadora'; empresa: string }
+  /** O caixa livre das empresas de baixo sobe para a que paga, de uma vez. */
+  | { acao: 'juntar' }
   | { acao: 'ciencia'; verba?: number; area?: AreaDaCiencia | ''; linha?: string; aberta?: boolean }
   | { acao: 'laboratorio' }
   | { acao: 'espaco'; id: string }
@@ -88,6 +91,8 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
       const falta = precoDaTroca(e, x) - livreDe(e, x);
       return falta > 0.5 ? `há sócios no meio: ${x.nome} precisa comprar ${oQueTemNasFrentes(dona!)}, e faltam ${reais(falta)} no caixa livre` : null;
     }
+    case 'juntar':
+      return caixaParaJuntar(e).valor >= 10_000 ? null : 'nenhuma empresa abaixo dela tem caixa sobrando';
     case 'ciencia': {
       if (!operadora(e)) return 'você precisa de uma empresa no Brasil';
       if (op.verba !== undefined && !(VERBAS as readonly number[]).includes(op.verba)) return 'escolha uma das partes';
@@ -236,6 +241,8 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       const s = partes.join('; ');
       return relato('mexeu na pesquisa da empresa', `${s.charAt(0).toUpperCase()}${s.slice(1)}${/[.?!]$/.test(s) ? '' : '.'}`);
     }
+    case 'juntar':
+      return juntarCaixa(e, c, reg);
     case 'laboratorio':
       return construirLaboratorio(e, c, reg);
     case 'espaco':

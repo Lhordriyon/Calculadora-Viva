@@ -21,6 +21,7 @@ O dono jogou, e várias coisas prontas não apareciam. Agora cada regra é confe
 
 - **As grandes decisões esperam você.** Casar, ter mais um filho, a transferência da firma, ajudar um amigo: dá para pedir um tempo. Responda quando quiser. Se o prazo passar, a vida responde sozinha.
 - **O conselho faz o dinheiro trabalhar.** Ele vende estrutura parada, financia a empresa que tem fila, compra e abre negócios. Na linha do tempo, toque em "As contas do ano" para ver quanto as empresas geraram e para onde foi.
+- **O caixa do grupo num toque.** Em Expansão, "Juntar" traz o que está livre em todas as empresas para a que paga as grandes obras.
 - **Até 60 empresas** (eram 24), cada filial com o ramo no nome.
 - **A construtora de fora disputa obra aqui,** em consórcio com quem é daqui.
 - **A pesquisa fala uma língua só:** o mesmo gasto nas duas telas, as áreas andando juntas, qual descoberta está mais perto e laboratórios que você ou o conselho constroem.

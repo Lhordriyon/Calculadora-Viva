@@ -10,6 +10,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **O conselho e o capital (`capital.ts`):** o caixa do ano sai do livro (a operação e o que foi para crescer), a empresa nova nasce do tamanho dos clientes que dá para disputar, a estrutura parada é vendida, o caixa que sobra sobe para a holding e desce para quem tem fila de pedidos. Num grupo de R$ 2 trilhões, o crescimento foi de 6,3% para 10,7% ao ano, e o dinheiro parado caiu de metade para pouco mais de um quarto do valor.
 - **O edital reconhece a construtora lá de fora** (`estado.ts › podeDisputar`), com 8% a mais pelo consórcio; a de casa vai na frente.
 - **A fila da pesquisa** termina o que está mais perto de funcionar, com as áreas se revezando, e as duas telas mostram a mesma conta (`previsaoDaCiencia`). O laboratório custa o que os passos dele gastam em dez anos; o preço em parte do PIB pedia R$ 36 trilhões por quatro passos de R$ 2,4 bilhões.
+- **Juntar o caixa do grupo** (`capital.ts › juntarCaixa`): o caixa livre de cada empresa abaixo da que paga sobe de uma vez, com a reserva de cada uma guardada.
 - **Sessenta empresas no grupo;** a filial de outro ramo leva o ramo no nome, e "no mercado de União Europeia" virou "da União Europeia".
 - **A faculdade:** `eu.falta_do_curso` diz quanto falta de cada curso, o diploma aparece na Carreira, as cenas do meio do curso não são mais marco dourado, e o mesmo porquê não se repete em 12 anos.
 - **O luto da avó aos 10 anos virava dívida no banco.** Até os 18, quem paga o que falta é a mãe, o pai ou a avó.
