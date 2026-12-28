@@ -88,7 +88,7 @@
     "idade": [20, 80],
     "peso": 500,
     "tensao": 2,
-    "condicoes": { "marcas": ["namoro", "ator.sabe_caso", "amor.escondido_caso"], "ator.vinculo": { "max": 45 }, "ator.idade": { "min": 18 }, "dinheiro": { "min": 3000 } },
+    "condicoes": { "marcas": ["namoro", "ator.sabe_caso", "amor.escondido_caso"], "ator.vinculo": { "max": 62 }, "ator.idade": { "min": 18 }, "dinheiro": { "min": 3000 } },
     "texto": "{ator} mandou uma mensagem curta: sabe do caso, acha que {amor} merece saber e acha também que esse silêncio vale um dinheiro.",
     "resumo": "foi chantagead{o|a} por {ator.quem} por causa do caso",
     "escolhas": [
