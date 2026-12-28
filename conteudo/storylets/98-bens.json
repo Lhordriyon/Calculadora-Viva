@@ -548,7 +548,7 @@
     "id": "dono_do_clube",
     "escala": { "referencia": 1000000000, "teto": 1500000000 },
     "valores": { "preco": 20000000 },
-    "peso": 3, "idade": [25, 99],
+    "peso": 40, "idade": [25, 99],
     "condicoes": { "marcas": ["clube_de_futebol"] },
     "repetivel": true,
     "intervalo": 2,

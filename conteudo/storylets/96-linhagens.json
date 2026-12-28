@@ -677,6 +677,7 @@
   },
   {
     "id": "cargo_no_gabinete",
+    "peso": 40,
     "idade": [18, 30],
     "condicoes": { "marcas": ["filho_de_politico"] },
     "texto": "Tem uma vaga de assessor{|a} no gabinete de um aliado da família. Salário bom, ponto flexível e ninguém pergunta o que você faz.",
@@ -948,7 +949,7 @@
         }
       }
     ],
-    "peso": 2
+    "peso": 40
   },
   {
     "id": "anos_depois_do_poder",

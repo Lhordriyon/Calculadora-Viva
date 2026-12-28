@@ -131,7 +131,7 @@
     "id": "turno_extra_na_fabrica",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 2,
+    "peso": 40,
     "texto": "A fábrica abriu um terceiro turno com a economia aquecida. A hora extra paga em dobro, e o seu corpo cobra em triplo.",
     "resumo": "foi chamad{o|a} para o turno extra na fábrica",
     "escolhas": [
@@ -426,7 +426,7 @@
     "id": "cursinho_paga_bem",
     "idade": [22, 64],
     "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 3,
+    "peso": 40,
     "texto": "Um cursinho pré-vestibular quer você para dar aulas à noite: paga por hora o que a escola paga por semana. Os alunos chamam o professor pelo apelido e o apelido aparece no outdoor.",
     "resumo": "foi chamad{o|a} para dar aulas num cursinho",
     "escolhas": [

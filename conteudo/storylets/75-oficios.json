@@ -5,7 +5,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -67,7 +67,7 @@
       18,
       75
     ],
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -127,7 +127,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -188,7 +188,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -248,7 +248,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -310,7 +310,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -381,7 +381,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -441,7 +441,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -516,7 +516,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -576,7 +576,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -636,7 +636,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -710,7 +710,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -772,7 +772,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -834,7 +834,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -894,7 +894,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -960,7 +960,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1021,7 +1021,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1097,7 +1097,7 @@
       18,
       75
     ],
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1159,7 +1159,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1221,7 +1221,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1284,7 +1284,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1344,7 +1344,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1405,7 +1405,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1465,7 +1465,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1537,7 +1537,7 @@
       18,
       75
     ],
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1801,7 +1801,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1877,7 +1877,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1938,7 +1938,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2001,7 +2001,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2061,7 +2061,7 @@
       18,
       75
     ],
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2123,7 +2123,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2200,7 +2200,7 @@
       18,
       75
     ],
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2273,7 +2273,7 @@
       18,
       75
     ],
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2337,7 +2337,7 @@
       18,
       75
     ],
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2403,7 +2403,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2464,7 +2464,7 @@
       18,
       75
     ],
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2525,7 +2525,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2677,7 +2677,7 @@
       40
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2741,7 +2741,7 @@
       85
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2805,7 +2805,7 @@
       90
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2879,7 +2879,7 @@
       70
     ],
     "onde": "qualquer",
-    "peso": 36,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2943,7 +2943,7 @@
       45
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -3008,7 +3008,7 @@
       95
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -3071,7 +3071,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 10,
+    "peso": 7,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -3249,7 +3249,7 @@
       24,
       60
     ],
-    "peso": 14,
+    "peso": 5,
     "tensao": 2,
     "condicoes": {
       "carreira": true,
@@ -3325,7 +3325,7 @@
       24,
       62
     ],
-    "peso": 14,
+    "peso": 5,
     "tensao": 2,
     "condicoes": {
       "carreira": true,
@@ -3387,7 +3387,7 @@
       34,
       66
     ],
-    "peso": 12,
+    "peso": 5,
     "tensao": 2,
     "condicoes": {
       "carreira": true,
@@ -3458,7 +3458,7 @@
       50,
       100
     ],
-    "peso": 22,
+    "peso": 15,
     "tensao": 2,
     "condicoes": {
       "marcaHa": [
@@ -3516,7 +3516,7 @@
       72
     ],
     "onde": "qualquer",
-    "peso": 16,
+    "peso": 6,
     "tensao": 2,
     "condicoes": {
       "carreira": true,
@@ -3597,7 +3597,7 @@
       23,
       48
     ],
-    "peso": 26,
+    "peso": 12,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -3674,7 +3674,7 @@
       23,
       48
     ],
-    "peso": 26,
+    "peso": 12,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -3786,7 +3786,7 @@
       23,
       48
     ],
-    "peso": 26,
+    "peso": 12,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -3877,7 +3877,7 @@
       23,
       48
     ],
-    "peso": 26,
+    "peso": 12,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -3979,7 +3979,7 @@
       23,
       48
     ],
-    "peso": 26,
+    "peso": 12,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -4056,7 +4056,7 @@
       23,
       48
     ],
-    "peso": 26,
+    "peso": 12,
     "tensao": 2,
     "condicoes": {
       "marcas": [

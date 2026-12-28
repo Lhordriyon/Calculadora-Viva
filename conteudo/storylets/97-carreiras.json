@@ -296,6 +296,7 @@
   },
   {
     "id": "final_da_copa",
+    "peso": 40,
     "idade": [18, 37],
     "condicoes": { "carreira": "jogador_futebol", "nivel": { "min": 2 } },
     "texto": "Final da Copa do Mundo, pênaltis, cinco a cinco. O técnico aponta para você.",
@@ -456,6 +457,7 @@
   },
   {
     "id": "livro_viralizou",
+    "peso": 40,
     "idade": [18, 90],
     "condicoes": { "carreira": "escritor" },
     "texto": "O seu livro, publicado há três anos sem ninguém notar, virou série de streaming. A editora quer outro em seis meses.",
@@ -725,6 +727,7 @@
   },
   {
     "id": "fa_obcecado",
+    "peso": 40,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 50 } },
     "texto": "Um fã aparece todo dia no mesmo lugar onde você está. Hoje ele sabia o nome do seu bicho de estimação.",

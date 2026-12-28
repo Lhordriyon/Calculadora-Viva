@@ -13,6 +13,7 @@
         "particular"
       ],
       "curso": true,
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -128,7 +129,8 @@
           "marca": "cursando",
           "max": 2
         }
-      ]
+      ],
+      "pais.eleicao": false
     },
     "texto": "Primeira semana. Você já se perdeu no campus duas vezes, e uma delas acabou numa aula de geologia. Alguém pinta a sua testa. Alguém pergunta de onde você é, e espera mesmo a resposta.",
     "resumo": "viveu a primeira semana de faculdade",
@@ -196,7 +198,8 @@
       ],
       "semMarcas": [
         "mora_com_pais"
-      ]
+      ],
+      "pais.eleicao": false
     },
     "texto": "Seis pessoas, dois quartos, uma panela. A república tem ata de reunião e uma geladeira dividida por fita crepe. A sua prateleira amanheceu vazia.",
     "resumo": "descobriu que comeram a sua comida na república",
@@ -259,6 +262,7 @@
       "eu.notas": {
         "max": 58
       },
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -348,7 +352,8 @@
       ],
       "felicidade": {
         "max": 72
-      }
+      },
+      "pais.eleicao": false
     },
     "texto": "Terceira aula de sexta, e você entendeu, sem drama, que não quer fazer isso pelo resto da vida. Nem pelo resto da sexta.",
     "resumo": "percebeu que estava no curso errado",
@@ -451,6 +456,7 @@
       "eu.notas": {
         "min": 62
       },
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -520,6 +526,7 @@
         "cursando"
       ],
       "curso": true,
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -590,7 +597,8 @@
           "min": 2,
           "max": 4
         }
-      ]
+      ],
+      "pais.eleicao": false
     },
     "texto": "Duas vagas de estágio. Uma paga bem e pede para imprimir papel. A outra não paga quase nada, e a chefe tem fama de ensinar gritando.",
     "resumo": "escolheu entre dois estágios",
@@ -657,6 +665,7 @@
         "min": 50
       },
       "lugar.exterior": false,
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -739,6 +748,7 @@
       "ator.idade": {
         "max": 8
       },
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -810,6 +820,7 @@
         "cursando"
       ],
       "curso": true,
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -879,7 +890,8 @@
           "marca": "cursando",
           "max": 2
         }
-      ]
+      ],
+      "pais.eleicao": false
     },
     "texto": "Sala fria, cheiro de química e uma mulher de uns oitenta anos, com as unhas pintadas. A turma faz piada, baixinho, para não chorar.",
     "resumo": "viu um corpo pela primeira vez no curso de saúde",
@@ -938,6 +950,7 @@
         "cursando"
       ],
       "curso": "engenharia",
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -1015,6 +1028,7 @@
         "cursando"
       ],
       "curso": "tecnologia",
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -1082,6 +1096,7 @@
         "cursando"
       ],
       "curso": "negocios",
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -1159,6 +1174,7 @@
         "cursando"
       ],
       "curso": "educacao",
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -1221,6 +1237,7 @@
         "cursando"
       ],
       "curso": "artes",
+      "pais.eleicao": false,
       "marcaHa": [
         {
           "marca": "cursando",
@@ -1305,7 +1322,8 @@
           "min": 2,
           "max": 4
         }
-      ]
+      ],
+      "pais.eleicao": false
     },
     "texto": "Faltam onze dias para entregar o trabalho de conclusão. O arquivo se chama \"final_agora_vai_3\" e tem quatro páginas, uma delas de agradecimentos.",
     "resumo": "chegou a onze dias do prazo com quatro páginas",
@@ -1539,7 +1557,7 @@
       22,
       45
     ],
-    "peso": 30,
+    "peso": 14,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1612,7 +1630,7 @@
       22,
       60
     ],
-    "peso": 22,
+    "peso": 10,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1688,7 +1706,7 @@
       23,
       60
     ],
-    "peso": 30,
+    "peso": 14,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1770,7 +1788,7 @@
       34,
       70
     ],
-    "peso": 14,
+    "peso": 5,
     "tensao": 2,
     "condicoes": {
       "marcaHa": [
