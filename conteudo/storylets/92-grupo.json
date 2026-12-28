@@ -70,7 +70,7 @@
     "id": "choque_de_culturas",
     "idade": [20, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.fundiu", "min": 1, "max": 3 }], "empresa.valor": true },
-    "peso": 6,
+    "peso": 12,
     "texto": "Depois da fusão, metade d{empresa:o|a} {empresa} ainda chama a outra metade de \"o pessoal de lá\". [São dois cafés, dois happy hours e dois grupos de mensagem.|O RH já fez três dinâmicas de integração; ninguém integrou.|Os crachás novos chegaram em duas cores, por engano de ninguém.]",
     "resumo": "viu a fusão virar duas empresas no mesmo prédio",
     "escolhas": [
@@ -112,7 +112,7 @@
     "id": "subsidiaria_esquecida",
     "idade": [25, 95],
     "condicoes": { "empresa.subsidiarias_do_grupo": { "min": 8 } },
-    "peso": 27,
+    "peso": 90,
     "texto": "A auditoria d{empresa:o|a} {empresa} achou uma subsidiária que ninguém lembrava ter comprado: [uma fábrica de parafusos em Joinville que dá lucro|um galpão vazio em Manaus com o aluguel em dia|uma rádio AM no interior de Goiás|uma empresa com sede numa caixa postal].",
     "resumo": "descobriu uma subsidiária esquecida no próprio grupo",
     "escolhas": [
@@ -153,7 +153,7 @@
     "id": "oferta_pela_subsidiaria",
     "idade": [25, 95],
     "condicoes": { "empresa.subsidiarias": { "min": 1 }, "empresa.valor": { "min": 5000000 } },
-    "peso": 9,
+    "peso": 54,
     "repetivel": true,
     "intervalo": 10,
     "texto": "Um fundo [estrangeiro|de pensão do Canadá|de um banco que patrocina até novela] quer comprar uma subsidiária d{empresa:o|a} {empresa}, a que menos dá trabalho, por bem mais do que ela vale no balanço.",
@@ -229,7 +229,7 @@
     "id": "primeiro_balanco_na_bolsa",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.na_bolsa", "min": 1, "max": 2 }], "empresa.valor": true },
-    "peso": 54,
+    "peso": 90,
     "texto": "O primeiro balanço d{empresa:o|a} {empresa} na bolsa: [o lucro veio 20% maior e a ação caiu 8%, porque esperavam 22|um analista que nunca viu a fábrica rebaixou a recomendação|a teleconferência teve mais perguntas sobre a sua vida pessoal do que sobre a margem].",
     "resumo": "conheceu o humor da bolsa no primeiro balanço",
     "escolhas": [
@@ -255,7 +255,7 @@
     "id": "grupo_na_capa",
     "idade": [25, 95],
     "condicoes": { "empresas": { "min": 2 }, "patrimonio": { "min": 100000000 } },
-    "peso": 3,
+    "peso": 28,
     "texto": "Uma revista de negócios pôs o seu grupo na capa: [\"O império que ninguém viu crescer\"|\"O sobrenome que está em tudo\"|\"Um grupo, nenhuma folga\"]. Na foto, você aparece de braços cruzados, como pediram.",
     "resumo": "foi capa de revista por causa do próprio grupo",
     "escolhas": [
@@ -281,7 +281,7 @@
     "id": "fusao_de_iguais",
     "idade": [25, 90],
     "condicoes": { "empresa.valor": { "min": 50000000 }, "empresa.tracao": { "min": 4 } },
-    "peso": 2,
+    "peso": 48,
     "repetivel": true,
     "intervalo": 15,
     "texto": "A maior rival d{empresa:o|a} {empresa} propôs uma fusão de iguais: [as duas marcas juntas|um nome novo que ninguém vai lembrar|a sede na cidade dela e a presidência com você]. Juntas, seriam o dobro; separadas, seguem brigando por cliente.",

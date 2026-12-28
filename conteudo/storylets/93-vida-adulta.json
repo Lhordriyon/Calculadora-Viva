@@ -148,7 +148,7 @@
     "id": "obra_do_predio",
     "idade": [25, 90],
     "condicoes": { "marcas": ["sindico"] },
-    "peso": 3,
+    "peso": 8,
     "texto": "Como síndic{o|a}, você precisa decidir a obra da [fachada|garagem|caixa d'água|piscina que ninguém usa]. O orçamento mais barato é de um primo do porteiro; o mais caro tem logotipo e capacete branco.",
     "resumo": "teve que decidir a obra do prédio como síndic{o|a}",
     "escolhas": [
@@ -780,7 +780,7 @@
     "id": "bodas_de_prata",
     "idade": [43, 85],
     "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "casado", "min": 25, "max": 27 }] },
-    "peso": 4,
+    "peso": 7,
     "texto": "Vinte e cinco anos de casad{o|a} com {amor}. [O grupo da família quer festa.|Os filhos prepararam um vídeo com fotos antigas.|Vocês dois nem lembravam da data, e riram disso.]",
     "resumo": "fez vinte e cinco anos de casamento com {amor}",
     "escolhas": [
@@ -1175,7 +1175,7 @@
     ]
   },
   {
-    "id": "gravidez_surpresa",
+    "id": "gravidez_surpresa", "peso": 2,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],

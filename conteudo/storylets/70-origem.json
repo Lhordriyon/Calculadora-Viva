@@ -572,7 +572,7 @@
   },
   {
     "id": "negocio_em_crise",
-    "peso": 40,
+    "peso": 90,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
@@ -678,7 +678,7 @@
   },
   {
     "id": "cofrinho_cheio",
-    "peso": 40, "idade": [9, 15],
+    "peso": 90, "idade": [9, 15],
     "condicoes": { "cofrinho": { "min": 3 } },
     "texto": "O cofrinho de porquinho não fecha mais. Você chacoalha e ouve o barulho mais bonito do mundo.",
     "resumo": "encheu o primeiro cofrinho",
@@ -833,7 +833,7 @@
     ]
   },
   {
-    "id": "aperto_do_mes",
+    "id": "aperto_do_mes", "peso": 4,
     "idade": [18, 80],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["privacao"] },
     "tensao": 2,
@@ -891,7 +891,7 @@
     ]
   },
   {
-    "id": "aluguel_caro",
+    "id": "aluguel_caro", "peso": 2,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
     "texto": "O aluguel em {cidade} subiu de novo. O que você paga num quarto daria uma casa inteira no interior.",
@@ -950,7 +950,7 @@
     ]
   },
   {
-    "id": "reencontro_amigo_brigado", "peso": 10,
+    "id": "reencontro_amigo_brigado", "peso": 48,
     "idade": [30, 80],
     "condicoes": { "marcas": ["brigou_com_amigo"] },
     "texto": "Num enterro de um conhecido em comum, você encontrou o ex-sócio com quem brigou feio. Ele está mais velho e parece cansado.",
@@ -1002,7 +1002,7 @@
     ]
   },
   {
-    "id": "lembranca_primeiro_amor",
+    "id": "lembranca_primeiro_amor", "peso": 2,
     "onde": "qualquer",
     "idade": [25, 90],
     "condicoes": { "marcas": ["primeiro_amor"], "paixao.vinculo": { "min": 20 } },
@@ -1016,7 +1016,7 @@
     "id": "bolsa_na_faculdade",
     "idade": [17, 20],
     "condicoes": { "marcas": ["bolsista"], "semMarcas": ["cursando", "formado"] },
-    "peso": 24,
+    "peso": 90,
     "texto": "Com o histórico de ex-bolsista, apareceu a chance de uma bolsa integral pelo programa do governo numa faculdade que você só via da janela do ônibus.",
     "resumo": "conseguiu bolsa integral na faculdade",
     "trechos": {

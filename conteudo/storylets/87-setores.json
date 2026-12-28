@@ -44,7 +44,7 @@
     "id": "giz_do_proprio_bolso",
     "idade": [22, 64],
     "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 9,
+    "peso": 11,
     "texto": "Corte de verba na educação: a escola pediu para os professores \"economizarem material\". Você já compra o giz, o papel e o lanche de um aluno.",
     "resumo": "deu aula na escola com corte de verba",
     "escolhas": [
@@ -77,7 +77,7 @@
     "id": "filial_fechando",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 3,
+    "peso": 12,
     "texto": "Na crise, a rede de lojas onde você trabalha vai fechar a sua filial. O gerente oferece duas opções: transferência para o outro lado da cidade ou o acerto.",
     "resumo": "viu a loja onde trabalhava fechar na crise",
     "escolhas": [
@@ -103,7 +103,7 @@
     "id": "vendas_recorde",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 2,
+    "peso": 8,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Com a economia aquecida, as vendas bateram recorde: a comissão do mês pagou o aluguel e sobrou para um tênis que você namorava fazia um ano.",
@@ -195,7 +195,7 @@
     "id": "layoff_por_email",
     "idade": [22, 64],
     "condicoes": { "setor": "tecnologia", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 3,
+    "peso": 5,
     "texto": "Às quatro da manhã, o e-mail da sede: \"layoff global\". Metade do time sumiu do chat antes do café; a outra metade espera a sua vez em silêncio.",
     "resumo": "viveu um layoff global na tecnologia",
     "escolhas": [
@@ -228,7 +228,7 @@
     "id": "clientes_em_panico",
     "idade": [22, 64],
     "condicoes": { "setor": "financas", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 3,
+    "peso": 6,
     "texto": "Na crise, os clientes do banco entraram em pânico: todo mundo quer sacar tudo, agora, e quem atende é você.",
     "resumo": "atendeu clientes em pânico na crise",
     "escolhas": [
@@ -328,7 +328,7 @@
     "id": "pedreiro_vale_ouro",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "construcao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 2,
+    "peso": 3,
     "texto": "Com o boom de obras, quem sabe assentar tijolo virou disputado: três construtoras querem você para ontem, e uma oferece carro da empresa.",
     "resumo": "foi disputad{o|a} pelas construtoras no boom",
     "escolhas": [
@@ -366,7 +366,7 @@
     "id": "quebra_de_safra",
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 3,
+    "peso": 6,
     "texto": "A seca na hora errada quebrou a safra pela metade. Na fazenda, o patrão fala em \"ano perdido\" e olha para a lista de funcionários.",
     "resumo": "viu a safra quebrar",
     "escolhas": [
@@ -468,7 +468,7 @@
     "id": "ferias_coletivas",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 3,
+    "peso": 12,
     "texto": "A fábrica deu férias coletivas de um mês, depois de dois. No terceiro, veio a proposta do RH: reduzir jornada e salário, ou entrar na lista do programa de demissão voluntária.",
     "resumo": "viu a fábrica parar na recessão",
     "escolhas": [

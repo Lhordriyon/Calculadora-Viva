@@ -748,7 +748,7 @@
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },
   {
-    "id": "as_criancas_perguntam", "peso": 14,
+    "id": "as_criancas_perguntam", "peso": 56,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 80],
@@ -827,7 +827,7 @@
     "ator": ["amor"],
     "idade": [18, 95],
     "condicoes": { "marcas": ["namoro"], "ator.magoa": { "min": 45 } },
-    "peso": 4,
+    "peso": 48,
     "tensao": 3,
     "repetivel": true,
     "intervalo": 4,

@@ -82,7 +82,7 @@
   },
   {
     "id": "zona_franca",
-    "peso": 40,
+    "peso": 90,
     "idade": [18, 40],
     "condicoes": { "lugar.uf": "AM", "renda": { "max": 28000 }, "semMarcas": ["clt", "servidor", "mudou_sp"] },
     "texto": "A fábrica de motos da Zona Franca está contratando para a linha de montagem: carteira assinada, ônibus fretado e um uniforme que você vai lavar todo domingo.",
@@ -139,7 +139,7 @@
     ]
   },
   {
-    "id": "vaga_no_agro",
+    "id": "vaga_no_agro", "peso": 6,
     "idade": [18, 45],
     "condicoes": {
       "lugar.regiao": "centro_oeste",
@@ -841,7 +841,7 @@
     ]
   },
   {
-    "id": "proposta_pelo_negocio", "peso": 12,
+    "id": "proposta_pelo_negocio", "peso": 48,
     "idade": [35, 80],
     "condicoes": { "marcas": ["herdeiro_negocio"] },
     "texto": "Uma rede grande quer comprar o negócio da família. A proposta vem num envelope pardo e tem mais zeros do que você esperava.",

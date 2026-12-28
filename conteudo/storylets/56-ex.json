@@ -216,7 +216,7 @@
     ]
   },
   {
-    "id": "ex_internado",
+    "id": "ex_internado", "peso": 2,
     "ator": ["ex"],
     "idade": [20, 95],
     "condicoes": { "marcas": ["ator.doente"], "ator.saude": { "max": 70 }, "ator.vinculo": { "min": 15 } },
@@ -308,7 +308,7 @@
     ]
   },
   {
-    "id": "segunda_chance",
+    "id": "segunda_chance", "peso": 2,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],

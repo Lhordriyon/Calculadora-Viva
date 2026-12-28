@@ -965,7 +965,7 @@
       "renda": { "max": 9000 },
       "semMarcas": ["cursando", "concurseiro", "aposentado"]
     },
-    "peso": 4,
+    "peso": 7,
     "texto": "A fila do feirão de emprego dobrava o quarteirão às cinco da manhã. Na crise, até vaga de estoquista tem entrevista em três etapas.",
     "resumo": "enfrentou a fila do feirão de emprego na crise",
     "escolhas": [
@@ -1116,7 +1116,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 6,
+    "peso": 36,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1322,7 +1322,7 @@
       "renda": { "min": 40000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 6,
+    "peso": 14,
     "repetivel": true,
     "intervalo": 5,
     "texto": "Ano bom no mercado: o bônus caiu na conta e o colega da mesa ao lado já trocou de carro, de relógio e de opinião política.",

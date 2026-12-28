@@ -152,7 +152,7 @@
   {
     "id": "faculdade_vida",
     "idade": [18, 23],
-    "peso": 6,
+    "peso": 16,
     "condicoes": { "marcas": ["cursando"] },
     "texto": "Faculdade: trabalhos em grupo em que só você trabalha, um professor que não usa slides e um bar que já sabe o seu pedido.",
     "resumo": "viveu a vida de faculdade",
@@ -924,7 +924,7 @@
   {
     "id": "ainda_mora_com_pais",
     "idade": [29, 40],
-    "peso": 5,
+    "peso": 12,
     "condicoes": { "marcaHa": [{ "marca": "mora_com_pais", "min": 8 }] },
     "texto": "Você está com {idade} anos e ainda mora {com_quem}. As tias perguntam no Natal. Os vizinhos perguntam no portão.",
     "resumo": "ainda morava com os pais aos {idade}",

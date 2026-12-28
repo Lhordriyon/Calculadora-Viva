@@ -215,7 +215,7 @@
       18,
       95
     ],
-    "peso": 24,
+    "peso": 41,
     "condicoes": {
       "pais.estudo_atlas": {
         "min": 5
@@ -430,7 +430,7 @@
       18,
       95
     ],
-    "peso": 24,
+    "peso": 90,
     "condicoes": {
       "pais.estudo_ciclo": {
         "min": 5

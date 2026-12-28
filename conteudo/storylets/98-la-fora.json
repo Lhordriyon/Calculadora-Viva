@@ -162,7 +162,7 @@
     "id": "dolar_virou_salario",
     "idade": [22, 70],
     "condicoes": { "marcas": ["salario_em_dolar"], "pais.cambio": { "min": 6 }, "semMarcas": ["aposentado"] },
-    "peso": 4,
+    "peso": 10,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Dólar a {pais.cambio}: o seu salário em dólar virou assunto do almoço de domingo. [Um primo pediu empréstimo.|A sua mãe pergunta se é legal.|O vizinho quer saber onde se inscreve.]",
@@ -280,7 +280,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado", "servidor"]
     },
-    "peso": 4,
+    "peso": 7,
     "texto": "Com a sanção dos {ator.paises}, {ator.produtos} estão parados no porto, e o seu trabalho parou junto: [férias coletivas sem data para acabar|turno cortado pela metade|o patrão fala em \"reestruturação\"].",
     "resumo": "viu a sanção de fora parar o próprio trabalho",
     "escolhas": [
@@ -542,7 +542,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "max": 32 }, "semMarcas": ["ator.sancao"] },
-    "peso": 5,
+    "peso": 9,
     "tensao": 2,
     "texto": "Os {ator.paises} ameaçam impor sanções se o Brasil não [baixar as tarifas|mudar de lado na votação internacional|soltar um navio deles retido no porto]. O dólar já subiu de nervoso.",
     "resumo": "recebeu uma ameaça de sanções de fora",
@@ -624,7 +624,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 2,
+    "peso": 5,
     "texto": "Com a tarifa alta na fronteira, [a fábrica da cidade voltou a contratar|o importado sumiu da prateleira|a peça que vinha de fora agora custa o dobro]. No seu trabalho, isso virou [hora extra|corte de custos|assunto de toda reunião].",
     "resumo": "sentiu a fronteira fechada no trabalho",
     "escolhas": [
@@ -670,7 +670,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado", "servidor"]
     },
-    "peso": 6,
+    "peso": 24,
     "texto": "Com a fronteira aberta, o importado barato encheu as lojas, e a fábrica em que você trabalha [fechou o turno da noite|anunciou um \"programa de demissão voluntária\"|trocou metade da linha por robôs de fora].",
     "resumo": "viu o importado barato apertar a fábrica",
     "escolhas": [

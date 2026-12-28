@@ -203,7 +203,7 @@
       "empresa.valor": { "min": 200000000 },
       "semMarcas": ["empresa.na_bolsa", "pais.recessao", "pais.crise"]
     },
-    "peso": 5,
+    "peso": 60,
     "texto": "Os bancos dizem que {empresa:o|a} {empresa} já pode abrir capital: [sino tocado na bolsa|foto da família no telão|um prospecto de quatrocentas páginas]. Vender ações ao público rende uma fortuna, e um mundo de olhos em cima.",
     "resumo": "teve a chance de levar a própria empresa para a bolsa",
     "escolhas": [
@@ -227,7 +227,7 @@
   },
   {
     "id": "acionistas_furiosos",
-    "peso": 60,
+    "peso": 90,
     "idade": [25, 90],
     "condicoes": { "marcas": ["empresa.na_bolsa"], "pais.ret_acoes": { "max": -5 } },
     "tensao": 2,
@@ -454,7 +454,7 @@
       "marcaHa": [{ "marca": "empresa.fundada", "min": 10, "max": 12 }],
       "empresa.valor": { "min": 300000 }
     },
-    "peso": 4,
+    "peso": 7,
     "texto": "{empresa:O|A} {empresa} fez dez anos. [Teve bolo com o logotipo.|A equipe gravou um vídeo com depoimentos.|Um cliente antigo mandou flores.] Hoje ela vale {empresa.valor}. {equipe}",
     "resumo": "comemorou dez anos da própria empresa",
     "escolhas": [
@@ -480,7 +480,7 @@
     "id": "capa_de_revista",
     "idade": [25, 95],
     "condicoes": { "empresa.valor": { "min": 5000000000 } },
-    "peso": 45,
+    "peso": 90,
     "texto": "Uma revista de negócios pôs você na capa: {empresa:o|a} {empresa} passou de R$ 5 bilhões. [Seu tio imprimiu a capa e emoldurou.|O grupo da família mandou figurinha de unicórnio.|Um ex-professor mandou mensagem dizendo que sempre soube.]",
     "resumo": "virou capa de revista com a própria empresa",
     "escolhas": [
