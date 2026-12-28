@@ -118,7 +118,8 @@ cabecalho() {
       .filter(Boolean);
     // Quem é, a idade e a cidade: o resto da árvore depende de onde a rolagem parou.
     const nome = textos[textos.indexOf("Trajetória") + 1] ?? "";
-    const quando = textos.find((t) => /^[0-9]+ anos? · /.test(t)) ?? "";
+    // O cartão diz mais do que isso ("1 ano · 2027 · o que você faz?"), e o que ele diz a mais muda de versão para versão.
+    const quando = (textos.find((t) => /^[0-9]+ anos? · /.test(t)) ?? "").split(" · ").slice(0, 2).join(" · ");
     console.log(nome && quando ? `${nome} | ${quando}` : "");
   '
 }
