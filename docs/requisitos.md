@@ -229,3 +229,4 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Quem nasce no passado só encontra o que já existia no ano, e a data sai do próprio texto | agente (28/12, I-296) | datar 1.400 histórias à mão erraria; assim a história nova já nasce com a data certa |
 | O dinheiro do passado aparece em reais de hoje | agente (28/12, I-296) | oito moedas em 50 anos dariam números que ninguém compara |
 | O passado começa em 1940 | agente (28/12, I-296) | é a indústria, que o roteiro pedia primeiro, e uma vida inteira cabe até hoje |
+| O conselho presta contas de um investimento por vez, dois anos depois; se rendeu menos da metade, a próxima conta do mesmo tipo vale um quinto a menos | agente (28/12, I-275) | a obra leva um ano para ficar pronta e outro para vender; quem erra a conta precisa perder crédito |

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { donaDe, empresasDe, parteEfetiva } from '../motor/campos.ts';
 import type { Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
-import { caminhoDoDono, cotar, METAS, metaDoGrupo, parte, percentual, precoIntegral, SEM_CAIXA } from '../motor/controle.ts';
+import { caminhoDoDono, cotar, METAS, metaDoGrupo, parte, percentual, precoIntegral, SEM_CAIXA, type Pagadora } from '../motor/controle.ts';
 import { liquidoDe } from '../motor/empresa.ts';
 import { mandatoDoConselho } from '../motor/mandato-sisic.ts';
 import { maioresEmpresasDoPais } from '../motor/mundo-das-empresas.ts';
@@ -17,7 +17,11 @@ function Negociacao({vida,x,aoOperar}:Props & {x:Entidade}) {
   const [pedido,confirmar]=useState('');
   const meta=metaDoGrupo(vida);
   const objetivo=meta && parte(x)<meta/100 ? meta : 100;
-  const o=cotar(vida,x,objetivo);
+  const [escolhida,pagar]=useState<Pagadora|undefined>();
+  const caminhos=(['empresa','dona'] as const).map(quem=>({quem,o:cotar(vida,x,objetivo,quem)})).filter(a=>!a.o.motivo);
+  const melhor=cotar(vida,x,objetivo);
+  const paga=caminhos.length>1 ? escolhida ?? (melhor.modalidade==='comprar' ? 'dona' : 'empresa') : undefined;
+  const o=paga ? cotar(vida,x,objetivo,paga) : melhor;
   const chave=[x.registro,vida.ano,o.preco,o.lote,o.pagadora.registro].join('/');
   const direto=donaDe(x)==='eu';
   const aporte=direto && o.antes<.51 ? Math.ceil(precoIntegral(vida,x)*(.51-o.antes)/.49) : 0;
@@ -32,16 +36,21 @@ function Negociacao({vida,x,aoOperar}:Props & {x:Entidade}) {
     </div>
     <small>{direto ? 'Em seu nome' : 'Em nome da empresa que é dona dela'}{efeito ? '. Muda também '+efeito+(efeito===1?' empresa que ela tem':' empresas que ela tem') : ''}</small>
     {o.motivo ? <p class="nota">{o.motivo}</p> : <>
+      {paga && <>
+        <p class="nota">Quem paga?</p>
+        <div class="v-abas" role="group" aria-label="Quem paga as ações">{caminhos.map(a=>
+          <button key={a.quem} type="button" aria-pressed={a.quem===paga} onClick={()=>{pagar(a.quem);confirmar('')}}>{a.o.pagadora.nome} · {percentual(a.o.depois)}</button>)}</div>
+        <p class="nota ensina">O número é a parte com que você fica em cada caminho.</p>
+      </>}
       <p>{o.pagadora.nome} compra {percentual(o.lote)} de volta por <b>{reais(o.preco)}</b>. Quem vende: {o.vendedor}.</p>
       {sim && <>
         <p>Sobram {reais((o.pagadora.n.caixa ?? 0)-o.preco)} no caixa de {o.pagadora.nome}. Da sua conta não sai nada.</p>
         {o.modalidade==='cancelar' && <p class="nota ensina">A empresa compra as próprias ações e as rasga. As suas continuam as mesmas, e valem uma parte maior.</p>}
         {o.semOferta && <p class="nota">Só {percentual(o.lote)} está à venda agora. Chegar a {percentual(o.meta)} depende de outro sócio querer vender.</p>}
-        {o.outra>0 && Math.abs(o.outra-o.depois)>5e-5 && <p class="nota">Se quem pagasse fosse {o.modalidade==='comprar' ? 'a própria '+x.nome : 'a empresa que é dona dela'}, você ficaria com {percentual(o.outra)}.</p>}
         {o.falta>0 && <p class="nota">Para chegar a {percentual(o.meta)} ainda faltariam {reais(o.falta)}.</p>}
       </>}
       <button class="botao secundario" type="button" disabled={!!vida.pendente || vida.idade<18}
-        onClick={()=>{ if(!sim)return confirmar(chave); confirmar(''); aoOperar({tipo:'horizonte',acao:'lote',empresa:x.id,meta:objetivo}); }}>
+        onClick={()=>{ if(!sim)return confirmar(chave); confirmar(''); aoOperar({tipo:'horizonte',acao:'lote',empresa:x.id,meta:objetivo,...(paga ? {paga} : {})}); }}>
         {sim ? 'Confirmar compra' : 'Comprar esta parte'}
       </button>
       {sim && <button class="botao secundario" type="button" onClick={()=>confirmar('')}>Cancelar</button>}

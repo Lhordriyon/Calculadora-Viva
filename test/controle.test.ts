@@ -300,3 +300,25 @@ it('holding sem caixa não fabrica dinheiro nem exige aporte do dono',()=>{
     expect(Math.abs(dinheiroDoMundo(e))).toBeLessThan(.1);
   }
 });
+
+describe('quem paga as ações (I-273)',()=>{
+  it('a empresa ou a dona dela: cada caminho tem o seu voto, e o dinheiro sai de quem foi escolhida',()=>{
+    for (const paga of ['empresa','dona'] as const) {
+      const {e,h,b}=grupo();
+      h.n.participacao=1;
+      const a=e.entidades.empresa!;
+      const o=cotar(e,b,100,paga);
+      expect(o.motivo).toBe('');
+      expect(o.pagadora).toBe(paga==='empresa' ? b : a);
+      const antes=o.pagadora.n.caixa!, bolso=e.entidades.eu!.n.dinheiro;
+      fazer(e,{tipo:'horizonte',acao:'lote',empresa:b.id,meta:100,paga});
+      expect(o.pagadora.n.caixa).toBe(antes-o.preco);
+      expect(b.n.participacao).toBeCloseTo(o.depois,9);
+      expect(e.entidades.eu!.n.dinheiro).toBe(bolso);
+    }
+  });
+  it('sem dona no caminho, só a própria empresa paga',()=>{
+    const {e,h}=grupo();
+    expect(cotar(e,h,100,'dona').motivo).toBe('Ela não tem outra empresa como dona.');
+  });
+});

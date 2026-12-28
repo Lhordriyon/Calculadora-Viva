@@ -2169,9 +2169,9 @@ Feito em 28/12: as quatro.
 
 Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo responde, sem motor novo):
 
-- **I-273 · Quem paga as ações.** Escolher, antes de confirmar, entre a empresa e a dona dela, com o voto de cada caminho lado a lado.
+- **I-273 · Quem paga as ações (feita, 28/12).** Escolher, antes de confirmar, entre a empresa e a dona dela, com o voto de cada caminho lado a lado.
 - **I-274 · A cisão (feita, 28/12).** Separar uma empresa em duas e, um ano depois, a antiga subsidiária decide se continua comprando de quem a vendeu.
-- **I-275 · O conselho presta contas.** Cada proposta com a previsão, e um ano depois o que se previu ao lado do que aconteceu.
+- **I-275 · O conselho presta contas (feita, 28/12).** Cada proposta com a previsão, e um ano depois o que se previu ao lado do que aconteceu.
 - **I-276 · Quem fica com a descoberta (feita, 28/12).** Uma empresa financia, outra opera, e uma comunidade pede acesso: vender só numa região, abrir ou esperar.
 - **I-277 · A herança que ninguém quer tocar (feita, 28/12).** Um filho recusa o cargo, o outro sabe tocar a fábrica e precisa de renda. Treinar, contratar gestão ou vender uma parte.
 - **I-278 · O turno da noite (feita, 28/12).** Alguém da família trabalha à noite e quer estudar: mudar a escala, aceitar prazo maior, contratar ou perder a matrícula.

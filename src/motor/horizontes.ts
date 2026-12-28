@@ -2,7 +2,7 @@
  * científico e os convênios vivem no país. As autorizações vivem em quem joga. */
 import { anoDasConexoes, aplicarV, motivoV, type OrdemV } from './conexoes.ts';
 import { ofertaNacional, fecharUniao, type Uniao } from './uniao.ts';
-import { cotar, liquidar, METAS, disponivelParaCapital, caminhoDoDono, metaDoGrupo, type Meta } from './controle.ts';
+import { cotar, liquidar, METAS, disponivelParaCapital, caminhoDoDono, metaDoGrupo, type Meta, type Pagadora } from './controle.ts';
 import { empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { lugarLivre } from './empresa.ts';
@@ -19,7 +19,7 @@ import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export type EscolhaH = OrdemV | Uniao
   | { acao: 'controle'; meta: Meta }
-  | { acao: 'lote'; empresa: string; meta: Meta }
+  | { acao: 'lote'; empresa: string; meta: Meta; paga?: Pagadora }
   | { acao: 'estudar'; id: string }
   | { acao: 'incubar'; permitir: boolean }
   | { acao: 'mandato'; teto: number }
@@ -60,7 +60,8 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
     case 'lote': {
       const x = empresasDe(e).find(a => a.id === op.empresa);
       if (!x || !METAS.includes(op.meta)) return 'oferta inválida';
-      return cotar(e,x,op.meta).motivo || null;
+      if (op.paga && op.paga !== 'empresa' && op.paga !== 'dona') return 'oferta inválida';
+      return cotar(e,x,op.meta,op.paga).motivo || null;
     }
     case 'estudar': {
       if (!op.id) return eu(e).t['projeto_h'] ? null : 'nenhuma pesquisa selecionada';
@@ -128,7 +129,7 @@ export function operarH(e: EstadoVida, c: Conteudo, op: EscolhaH, reg: Mudanca[]
       gravar('controle_v',String(op.meta));
       return relato(op.meta ? 'O conselho vai comprar até você ter '+op.meta+'% de cada empresa' : 'O conselho não compra mais a parte dos sócios');
     case 'lote': {
-      const feito = liquidar(e,reg,e.entidades[op.empresa]!,op.meta)!;
+      const feito = liquidar(e,reg,e.entidades[op.empresa]!,op.meta,op.paga)!;
       return { texto:feito.texto, resumo:'Compra de participação', causas:causas(e,['sisic:ano','empresa:fundir','fusao_de_iguais']) };
     }
     case 'estudar': {

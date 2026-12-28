@@ -65,7 +65,10 @@ export interface Oferta {
   motivo:string;
 }
 
-export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
+/** Quem paga as ações: a própria empresa, que as cancela, ou a dona dela, que fica com elas. Sem escolha, o caminho que dá mais voto. */
+export type Pagadora='empresa'|'dona';
+
+export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta,quem?:Pagadora):Oferta {
   const antes=parte(x);
   const meta=Math.min(objetivo/100,antes<.51-eps ? .51 : antes<.75-eps ? .75 : 1);
   const base=precoIntegral(e,x);
@@ -106,7 +109,7 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
   const ganhoDireto=Math.min(daMae/Math.max(teto,1),meta-antes,oferta);
   const cancelar=Math.min(caixa/Math.max(teto,1),Math.max(0,1-antes/Math.max(meta,eps)),oferta);
   const ganhoIndireto=antes/Math.max(eps,1-cancelar)-antes;
-  const direta=!!mae && daMae>0 && ganhoDireto>=ganhoIndireto-eps;
+  const direta=!!mae && (quem ? quem==='dona' : daMae>0 && ganhoDireto>=ganhoIndireto-eps);
   const pagadora=direta ? mae! : x;
   const precisa=Math.max(0,direta ? meta-antes : 1-antes/Math.max(meta,eps));
   const liquido=direta ? daMae : caixa;
@@ -117,7 +120,7 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
   const falta=Math.max(0,Math.ceil(Math.round(Math.min(precisa,oferta)*teto*100)/100)-liquido);
   const semOferta=precisa>oferta+eps;
   const outra=direta ? (cancelar>eps ? antes+ganhoIndireto : 0) : (ganhoDireto>eps ? antes+ganhoDireto : 0);
-  const motivo=!empresasDe(e).includes(x) ? 'Empresa fora do grupo.' :
+  const motivo=quem==='dona' && !mae ? 'Ela não tem outra empresa como dona.' : !empresasDe(e).includes(x) ? 'Empresa fora do grupo.' :
     !habilitada ? 'Recuperar primeiro o controle da empresa acima.' :
     !objetivo ? 'Recompras suspensas.' : antes>=meta-eps ? 'Meta atingida.' :
     !(antes>0) || !(base>1) ? 'A empresa não vale nada hoje: não há preço para negociar.' :
@@ -134,8 +137,8 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta):Oferta {
 
 // Recalcular imediatamente antes de gastar. O dinheiro sai uma vez e o
 // vendedor externo recebe pela conta de mercado, como nas aquisições.
-export function liquidar(e:EstadoVida,reg:Mudanca[],x:Entidade,objetivo:Meta) {
-  const o=cotar(e,x,objetivo);
+export function liquidar(e:EstadoVida,reg:Mudanca[],x:Entidade,objetivo:Meta,quem?:Pagadora) {
+  const o=cotar(e,x,objetivo,quem);
   if(o.motivo) return null;
   const {pagadora,preco,modalidade,lote,antes,depois}=o;
   const resto=Math.max(0,(x.n.participacao_socia ?? 0)-o.daSocia);

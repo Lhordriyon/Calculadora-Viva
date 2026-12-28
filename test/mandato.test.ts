@@ -136,4 +136,22 @@ describe('o mandato do conselho', () => {
     for (const x of atas) expect(x.texto.split('\n').length).toBeLessThanOrEqual(3);
     expect(atas.filter((x) => x.detalhe !== undefined)).toEqual([atas.at(-1)]);
   });
+
+  it('dois anos depois, o conselho diz o que prometeu e o que aconteceu', () => {
+    const { e, h } = grupo(true);
+    h.n['participacao'] = 1;
+    let prometeu: string[] | null = null;
+    let contou = 0;
+    for (let i = 0; i < 30 && contou < 2; i++) {
+      const antes = e.entidades['eu']!.t['promessa_v'];
+      fechar(e);
+      if (antes && Number(antes.split('|')[0]) + 2 <= e.ano) {
+        prometeu = antes.split('|');
+        const linha = (ata(e).detalhe ?? '').split('\n').find((x) => x.startsWith('Em ' + prometeu![0] + ', o conselho gastou'));
+        expect(linha).toMatch(/prometeu R\$ .* a mais por ano\. O lucro dela (subiu|caiu|ficou)/);
+        contou++;
+      }
+    }
+    expect(contou).toBe(2);
+  });
 });

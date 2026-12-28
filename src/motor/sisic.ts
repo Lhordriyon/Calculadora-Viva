@@ -4,7 +4,7 @@
  */
 
 import { type Compra, contarLotes, cotar, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
-import { parteNasEmpresas } from './campos.ts';
+import { empresasDe, parteNasEmpresas } from './campos.ts';
 import { PASTAS, CADEIRAS } from './fronteiras.ts';
 import { cadeira, descobriu } from './laboratorio.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -108,6 +108,33 @@ type Projeto = {
   tipo: 'lancar' | 'expandir' | 'comprar' | 'ramo' | 'filial' | 'fornecedor';
   executar: () => string | null;
 };
+
+/**
+ * O conselho presta contas (I-275): o investimento do ano que ele prometeu fica anotado (`eu.promessa_v`: o ano, a
+ * empresa, o tipo, o custo, o ganho por ano que prometeu e o lucro de então). Dois anos depois, com a obra pronta e um
+ * ano de vendas, ele diz o que prometeu e o que aconteceu. Se ficou abaixo da metade, desconta um quinto da próxima
+ * conta do mesmo tipo.
+ */
+const PRAZO_DA_PROMESSA = 2;
+const NOME_DO_PROJETO: Record<'lancar' | 'expandir', string> = { lancar: 'o produto novo', expandir: 'a obra' };
+function prestarContas(e: EstadoVida, reg: Mudanca[]): { texto: string; falhou: string; causa: number | undefined } | null {
+  const dado = e.entidades.eu!.t.promessa_v;
+  if (!dado) return null;
+  const [ano, registro, tipo, custo, ganho, antes] = dado.split('|');
+  if (e.ano < Number(ano) + PRAZO_DA_PROMESSA) return null;
+  definirTexto(e, reg, 'eu', 'promessa_v', '');
+  const x = empresasDe(e).find((a) => String(a.registro) === registro);
+  if (!x || !(tipo === 'lancar' || tipo === 'expandir')) return null;
+  const veio = (x.n.lucro ?? 0) - Number(antes);
+  const falhou = veio < Number(ganho) / 2;
+  const mudou = Math.abs(veio) < 1 ? 'O lucro dela ficou igual.' : 'O lucro dela ' + (veio > 0 ? 'subiu ' : 'caiu ') + reais(Math.abs(veio)) + '.';
+  return {
+    texto: 'Em ' + ano + ', o conselho gastou ' + reais(Number(custo)) + ' com ' + NOME_DO_PROJETO[tipo] + ' de ' + x.nome + ' e prometeu ' + reais(Number(ganho)) + ' a mais por ano. ' + mudou +
+      (falhou ? ' Na próxima, ele promete menos.' : ''),
+    falhou: falhou ? tipo : '',
+    causa: e.historico.findLast((h) => h.ref === 'sisic:ano' && h.ano === Number(ano))?.id,
+  };
+}
 
 // Cada cadeira vota a partir dos mesmos números. A reserva e as restrições
 // societárias continuam obrigatórias mesmo com maioria favorável.
@@ -232,6 +259,8 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   const custoCapital = grupo.some(x => (x.n.divida ?? 0)>0) ? jurosDaEmpresa(e) : Math.max(.05,jurosDaEmpresa(e)-CREDITO_DA_EMPRESA.spread/100)*.8;
   const piso = Math.max(0.075, custoCapital + (crise ? 0.06 : 0.02) + premio);
   if (perfil) falas.push('O conselho só investe no que promete render ' + pct(piso) + ' ao ano. ' + (crise ? 'Na crise, guarda mais caixa.' : 'A conta inclui os juros do banco e o que você pôs na frente.'));
+  const contas = prestarContas(e, reg);
+  if (contas) falas.push(contas.texto);
   const investir = (op: OperacaoGrupo): string | null => motivoParaNaoOperarGrupo(e, c, op) === null ? operarGrupo(e, c, op, reg, ata.id).resumo : null;
   const operacao = (x: Entidade, op: OperacaoNegocio): string | null =>
     motivoParaNaoOperarNegocio(e, c, op) === null ? operarNegocio(e, c, op, reg, x.nome).resumo : null;
@@ -421,6 +450,8 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   let feita: { texto: string; resumo: string } | null = null;
   let espera = '';
   let comprou = false;
+  // A conta que falhou pesa na próxima do mesmo tipo.
+  if (contas?.falhou) for (const p of projetos) if (p.tipo === contas.falhou) p.retorno *= 0.8;
   const pauta = projetos.map(p => ({ p, ...deliberar(e, p, piso) })).sort((a, b) => b.nota - a.nota);
   for (const { p, sim, total, contra } of pauta) {
     if (executados.has(p.x.id) || (comprou && p.tipo === 'comprar')) continue;
@@ -442,10 +473,13 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
       }
       continue;
     }
+    const lucroAntes = Math.round(p.x.n.lucro ?? 0);
     const feito = p.executar();
     if (feito) {
       executados.add(p.x.id);
       if (p.tipo === 'comprar') comprou = true;
+      if ((p.tipo === 'lancar' || p.tipo === 'expandir') && !e.entidades.eu!.t.promessa_v)
+        definirTexto(e, reg, 'eu', 'promessa_v', [e.ano, p.x.registro, p.tipo, Math.round(p.custo), Math.round(p.custo * p.retorno), lucroAntes].join('|'));
       feita ??= { texto: p.proposta + ', e o conselho topou. Custou ' + reais(p.custo) + ' e deve render ' + pct(p.retorno) + ' ao ano.', resumo: 'viu o conselho decidir: ' + feito };
       const parecer = contra.length ? ' Votaram contra ' + contra.join(', ') + '.' : '';
       falas.push(p.proposta + '. Com ' + sim + ' de ' + total + ' votos, a direção ' + feito + ' (orçamento de ' + reais(p.custo) + ', retorno estimado de ' + pct(p.retorno) + ' ao ano).' + parecer);
@@ -481,7 +515,8 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
       resumo: 'viu o conselho recomprar partes de ' + compras.length + ' empresas',
     };
   }
-  const alerta = espera || alertas.sort((a, b) => b.peso - a.peso)[0]?.texto || '';
+  const alerta = espera || alertas.sort((a, b) => b.peso - a.peso)[0]?.texto || contas?.texto || '';
+  if (contas && alerta === contas.texto && contas.causa !== undefined) ata.causas = [...(ata.causas ?? []), contas.causa];
   const outras = executados.size + lotes - 1;
   const decisao = feita ? feita.texto + (outras > 0 ? ' Fez mais ' + outras + (outras === 1 ? ' investimento.' : ' investimentos.') : '')
     : alerta ? '' : 'O conselho não investiu neste ano: ' + (creditoCaro ? 'o crédito está caro, e a ordem foi pagar dívida.' : 'nada prometia render os ' + pct(piso) + ' que ele exige.');
