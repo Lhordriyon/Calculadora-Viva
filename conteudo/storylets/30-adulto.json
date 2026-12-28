@@ -641,6 +641,7 @@
     "condicoes": { "marcas": ["politizado"] },
     "peso": 3,
     "valores": { "campanha": 8000 },
+    "escala": { "referencia": 2000000, "teto": 3000000 },
     "texto": "O partido do bairro te convida para ser candidat{o|a} a vereador{|a}. Dizem que você \"tem jeito com as pessoas\". Você tem jeito com o grupo da família, no máximo.",
     "resumo": "foi convidad{o|a} para disputar uma eleição",
     "escolhas": [
@@ -971,6 +972,7 @@
     "ator": ["filho"],
     "condicoes": { "marcas": ["pai_mae"] },
     "valores": { "festa": 6000 },
+    "escala": { "referencia": 2000000, "teto": 200000 },
     "texto": "{ator} se formou! Na foto, você está chorando mais que {ator:o formando|a formanda}.",
     "resumo": "viu {ator} se formar",
     "escolhas": [

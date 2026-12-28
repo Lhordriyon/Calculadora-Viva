@@ -19,7 +19,7 @@ import { verificarPortugues } from './portugues.ts';
 import { IDADE_MAXIMA } from './regras.ts';
 import { analisarModelo, comprimentoMaximo } from './texto.ts';
 
-export const VARIAVEIS_GLOBAIS = ['nome', 'sobrenome', 'nomeCompleto', 'cidade', 'uf', 'idade', 'ano', 'dinheiro', 'patrimonio', 'salario', 'divida'] as const;
+export const VARIAVEIS_GLOBAIS = ['nome', 'sobrenome', 'nomeCompleto', 'cidade', 'uf', 'idade', 'ano', 'dinheiro', 'patrimonio', 'salario', 'divida', 'prejuizo'] as const;
 
 const LIMITE_TEXTO = 300;
 const LIMITE_TEXTO_ESCOLHA = 60;

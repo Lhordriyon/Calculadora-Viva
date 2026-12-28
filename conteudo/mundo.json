@@ -766,7 +766,7 @@
     },
     "empregado": {
       "textos": [
-        "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. A casa respirou."
+        "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro salário, teve pizza.|A pilha de currículos foi para a reciclagem.]"
       ],
       "resumo": "{ator.quem} voltou a trabalhar"
     },
@@ -868,7 +868,7 @@
     },
     "divida_quitada": {
       "textos": [
-        "Você pagou a última parcela do que devia a {ator.quem}. [{ator:Ele|Ela} não disse nada, só mandou um joinha, o que vindo {ator:dele|dela} é festa.|{ator:Ele|Ela} disse que nunca duvidou. Duvidou duas vezes, mas disse.|No almoço de domingo, {ator:ele|ela} contou para a mesa inteira que você pagou tudo.]"
+        "Você pagou a última parcela do que devia a {ator.quem}. [{ator:Ele|Ela} não disse nada, só mandou um joinha, o que vindo {ator:dele|dela} é festa.|{ator:Ele|Ela} disse que nunca duvidou. Duvidou duas vezes, mas disse.|No almoço de domingo, {ator:ele|ela} contou para a mesa inteira que você pagou tudo.|{ator:Ele|Ela} rasgou o papel da conta e guardou os pedaços.|Vocês dois dormiram melhor naquela noite.]"
       ],
       "resumo": "você pagou até o fim o que devia a {ator.quem}"
     },
@@ -1563,13 +1563,13 @@
     },
     "sancao": {
       "textos": [
-        "Os {ator.paises} impuseram sanções ao Brasil: [{ator.produtos} parados no porto|contas congeladas e voos cancelados|uma lista de empresas proibidas de vender para lá]. O dólar subiu antes da coletiva acabar."
+        "Os {ator.paises} impuseram sanções ao Brasil: [{ator.produtos} parados no porto|contas congeladas e voos cancelados|uma lista de empresas proibidas de vender para lá]. [O dólar subiu antes da coletiva acabar.|O ministro disse que não muda nada, com cara de quem mudou de ideia.|No interior, o caminhão carregado voltou para a fazenda.|O embaixador foi chamado para uma conversa que durou dois minutos.]"
       ],
       "resumo": "os {ator.paises} impuseram sanções ao Brasil"
     },
     "fimDaSancao": {
       "textos": [
-        "Os {ator.paises} suspenderam as sanções: os navios com {ator.produtos} voltaram a sair do porto, e os diplomatas voltaram a sorrir nas fotos.",
+        "Os {ator.paises} suspenderam as sanções: os navios com {ator.produtos} voltaram a sair do porto, e [os diplomatas voltaram a sorrir nas fotos|o estivador fez hora extra pela primeira vez no ano|o dólar desceu um degrau e parou para respirar].",
         "Os {ator.paises} suspenderam as sanções sem dizer por quê: [o mercado de lá sentiu falta de {ator.produtos}|os importadores de lá ameaçaram parar o país|a sanção virou piada nos jornais de lá]. O Brasil comemorou como se tivesse ganhado alguma coisa."
       ],
       "resumo": "os {ator.paises} suspenderam as sanções ao Brasil"
@@ -1665,7 +1665,7 @@
       "nome": "",
       "textos": [
         "[A economia voltou ao normal, seja lá o que isso signifique.|O noticiário chamou a economia de \"estável\", que é o nome educado de morna.|Os números do país voltaram para o meio da tabela.] [O jornal parou de usar a palavra \"crise\".|O desemprego caiu um pouco; o preço do café, nada.|Os economistas já discordam sobre o ano que vem.]",
-        "A economia esfriou. [Os anúncios de vaga ficaram mais modestos.|O shopping voltou a ter vaga no estacionamento.|Ninguém mais fala em \"oportunidade imperdível\".|A fila do restaurante da moda encolheu pela metade.]",
+        "A economia esfriou. [Os anúncios de vaga ficaram mais modestos.|O shopping voltou a ter vaga no estacionamento.|Ninguém mais fala em \"oportunidade imperdível\".|A fila do restaurante da moda encolheu pela metade.|O corretor parou de dizer que \"amanhã já era\".|A obra da esquina continua, com metade dos pedreiros.|O chefe trocou \"bônus\" por \"reconhecimento\".]",
         "[O país saiu do sufoco.|O pior passou, dizem.|A economia voltou a respirar.] [A padaria voltou a fazer o pão de sempre, do tamanho de sempre.|As placas de \"aluga-se\" no centro começaram a sumir.|O noticiário trocou o gráfico vermelho pela previsão do tempo.]"
       ],
       "resumo": "a economia do país voltou ao normal"
@@ -1675,7 +1675,7 @@
       "nome": "economia aquecida",
       "textos": [
         "[O país entrou num ciclo de crescimento.|A economia engatou a quinta marcha.|O país voltou a crescer, e o jornal achou isso notícia.] [Tem placa de \"contrata-se\" em toda esquina.|O shopping abriu outra ala e a fila do restaurante dobrou.|Todo mundo que você conhece trocou de emprego, para melhor.]",
-        "A economia acelerou. [Guindaste no horizonte virou paisagem.|O crédito ficou fácil e as concessionárias, cheias.|Até o tio pessimista admitiu que \"as coisas melhoraram\".]"
+        "A economia acelerou. [O pedreiro só tem data para março.|A feira ganhou uma segunda rua.|Guindaste no horizonte virou paisagem.|O crédito ficou fácil e as concessionárias, cheias.|Até o tio pessimista admitiu que \"as coisas melhoraram\".]"
       ],
       "choque": [
         "O preço das commodities disparou lá fora [e o dinheiro entrou pelo porto: soja, minério e petróleo valendo ouro.|e o interior do país virou canteiro de obras.|e até a cidade pequena ganhou concessionária nova.]"
@@ -1687,10 +1687,10 @@
       "nome": "recessão",
       "textos": [
         "[O país entrou em recessão.|A economia andou de ré.|Recessão: a palavra voltou ao noticiário.] [As lojas do centro começaram a fechar mais cedo.|A palavra \"corte\" apareceu em todas as reuniões.|O jornal da noite agora tem um gráfico vermelho fixo.]",
-        "A economia encolheu dois trimestres seguidos, e os economistas finalmente concordaram em alguma coisa: recessão. [Vaga de emprego virou notícia.|O mercado do bairro trocou a marca do arroz.|O grupo da família começou a mandar dica de economia doméstica.|A promoção do supermercado virou assunto de almoço.]"
+        "[A economia encolheu dois trimestres seguidos, e os economistas finalmente concordaram em alguma coisa: recessão.|Dois trimestres no vermelho: é recessão, com nome e gráfico.|O país encolheu pelo segundo trimestre, e ninguém mais fala em \"soluço\".] [Vaga de emprego virou notícia.|O mercado do bairro trocou a marca do arroz.|O grupo da família começou a mandar dica de economia doméstica.|A promoção do supermercado virou assunto de almoço.]"
       ],
       "choque": [
-        "A crise lá fora chegou aqui: [as encomendas do exterior sumiram e a economia encolheu.|o dólar subiu, o crédito secou e o país entrou em recessão.]"
+        "A crise lá fora chegou aqui: [as encomendas do exterior sumiram e a economia encolheu.|o dólar subiu, o crédito secou e o país entrou em recessão.|o navio saiu do porto pela metade, e a fábrica deu férias coletivas em maio.|o banco de lá quebrou, e o gerente daqui parou de atender o telefone.]"
       ],
       "resumo": "o país entrou em recessão"
     },
@@ -2133,7 +2133,7 @@
         "resumo": "encomendou caças para a Força Aérea"
       },
       "entrega": {
-        "texto": "Chegaram os caças encomendados: a Força Aérea fez um voo rasante sobre a capital, e o barulho virou assunto por uma semana.",
+        "texto": "Chegaram os caças encomendados: [a Força Aérea fez um voo rasante sobre a capital, e o barulho virou assunto por uma semana|o hangar foi pintado de novo para a foto|metade veio voando e metade veio em caixas, com o manual em outra língua|as crianças da vila militar já sabem o nome de cada um|o orçamento não previa os pilotos, e o curso começa em março].",
         "resumo": "os caças encomendados chegaram"
       }
     },
@@ -2149,7 +2149,7 @@
         "resumo": "encomendou um submarino para a Marinha"
       },
       "entrega": {
-        "texto": "O submarino encomendado foi para a água, com banda da Marinha e champanhe no casco. Agora ele some, que é o trabalho dele.",
+        "texto": "O submarino encomendado foi para a água, [com banda da Marinha e champanhe no casco|numa manhã de chuva, sem discurso|com três anos de atraso e uma placa dizendo o contrário]. Agora ele some, que é o trabalho dele.",
         "resumo": "o submarino encomendado foi para a água"
       }
     },
@@ -2165,7 +2165,7 @@
         "resumo": "encomendou defesa antiaérea para as capitais"
       },
       "entrega": {
-        "texto": "A defesa antiaérea encomendada está instalada: radares nos morros e um botão que, todo mundo torce, ninguém vai apertar.",
+        "texto": "A defesa antiaérea encomendada está instalada: [radares nos morros e um botão que, todo mundo torce, ninguém vai apertar|antenas novas, um muro e um cachorro que late para os drones do turismo|o primeiro teste derrubou um balão junino].",
         "resumo": "a defesa antiaérea encomendada foi instalada"
       }
     },
@@ -2182,7 +2182,7 @@
         "resumo": "encomendou um satélite militar"
       },
       "entrega": {
-        "texto": "O satélite militar encomendado subiu e já manda imagem: a fronteira inteira, vista de cima, a toda hora.",
+        "texto": "O satélite militar encomendado subiu e já manda imagem: [a fronteira inteira, vista de cima, a toda hora|na primeira foto, uma nuvem; na segunda, a fronteira|quem mais usa é a previsão do tempo].",
         "resumo": "o satélite militar encomendado entrou em órbita"
       }
     }

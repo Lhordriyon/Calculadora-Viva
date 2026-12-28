@@ -2,16 +2,16 @@
  * O modelo do mundo (I-266): uma rede generativa que aprende, com vidas observadas, como um ano vira o outro.
  *
  * Entra a foto do ano, a idade e o que quem joga decidiu; sai uma mistura de normais sobre o que muda em cada número até
- * o ano seguinte. Por ser uma mistura, a rede sabe que quase sempre nada acontece e que às vezes acontece muito; por ser
- * generativa, sorteia anos: anda sozinha dez anos para a frente e imagina a vida que poderia ter sido.
+ * o ano seguinte. Por ser uma mistura, a rede sabe que quase sempre
+ * nada acontece e que às vezes acontece muito. O ano que ela não geraria (`estranheza`) vai para o relatório como
+ * hipótese: estranho não é errado.
  *
- * Serve para achar erro em dois tamanhos: o ano que ela não geraria (`estranheza`) e a década que nenhum dos futuros
- * imaginados alcança (`imaginarDecada`), que pega a deriva lenta, em que cada ano sozinho parece normal.
- * Estranho não é errado: o relatório trata como hipótese.
+ * Também foi testada para imaginar décadas inteiras e para comparar versões do jogo, e não achou mais que a conta
+ * simples: essas duas partes saíram.
  */
 import { AREAS, ORIGENS_DO_DINHEIRO, type FotoDoAno, type VidaObservada } from '../../src/motor/observacao.ts';
-import { criarRng, misturar, type Rng } from '../../src/motor/rng.ts';
-import { embaralhar, normal, Rede, softmax, sortearPeso, type Pesos } from './rede.ts';
+import { criarRng, misturar } from '../../src/motor/rng.ts';
+import { embaralhar, normal, Rede, softmax } from './rede.ts';
 
 const slog = (x: number): number => Math.sign(x) * Math.log10(1 + Math.abs(x));
 
@@ -115,12 +115,6 @@ export interface Estranheza {
   /** A que mais fugiu, depois do corte de cada uma (`cortes`). */
   variavel: number;
   nota: number;
-}
-
-export interface PesosDoMundo {
-  rede: Pesos;
-  escala: number[];
-  cortes: number[];
 }
 
 export class ModeloDoMundo {
@@ -237,64 +231,6 @@ export class ModeloDoMundo {
       }
     });
     return { notas, variavel, nota };
-  }
-
-  /** A mudança que a rede espera de cada número (a média da mistura). */
-  esperado(x: readonly number[]): number[] {
-    const z = this.rede.prever(x);
-    return this.escala.map((s, j) => {
-      const { p, m } = ModeloDoMundo.ler(z, j);
-      return s * p.reduce((soma, pk, k) => soma + pk * m[k]!, 0);
-    });
-  }
-
-  /** Imagina o que muda em um ano: sorteia cada número da mistura dele. */
-  gerar(x: readonly number[], r: Rng): number[] {
-    const z = this.rede.prever(x);
-    return this.escala.map((s, j) => {
-      const { p, m, d } = ModeloDoMundo.ler(z, j);
-      const k = sortearPeso(r, p);
-      return (m[k]! + normal(r) * d[k]!) * s;
-    });
-  }
-
-  /**
-   * Imagina `anos` anos a partir de uma foto, com as mesmas decisões que foram tomadas, muitas vezes; devolve, para cada
-   * variável, a posição do que aconteceu entre os futuros imaginados, em desvios robustos (0 é o meio).
-   */
-  imaginarDecada(v: VidaObservada, de: number, anos: number, futuros: number, semente = 1): { variavel: number; desvio: number; meio: number; veio: number } {
-    const inicio = lerFoto(v.anos[de]!);
-    const fim = lerFoto(v.anos[de + anos]!);
-    const r = criarRng(misturar(semente, de, v.semente));
-    const passos = Array.from({ length: anos }, (_, i) => doAno(v, de + 1 + i));
-    const finais: number[][] = VARIAVEIS.map(() => []);
-    for (let f = 0; f < futuros; f++) {
-      const x = [...inicio];
-      for (let i = 0; i < anos; i++) {
-        const a = v.anos[de + i]!;
-        const y = this.gerar(entradaDe(x, a.idade, a.mundo.fase, passos[i]!.decisoes, passos[i]!.outros), r);
-        for (let j = 0; j < N; j++) x[j]! += y[j]!;
-      }
-      x.forEach((y, j) => finais[j]!.push(y));
-    }
-    let pior = { variavel: 0, desvio: 0, meio: 0, veio: 0 };
-    finais.forEach((lista, j) => {
-      lista.sort((a, b) => a - b);
-      const q = (p: number): number => lista[Math.min(lista.length - 1, Math.floor(p * lista.length))]!;
-      const largura = Math.max(this.escala[j]!, (q(0.9) - q(0.1)) / 2.56);
-      const desvio = (fim[j]! - q(0.5)) / largura;
-      if (Math.abs(desvio) > Math.abs(pior.desvio)) pior = { variavel: j, desvio, meio: q(0.5), veio: fim[j]! };
-    });
-    return pior;
-  }
-
-  guardar(): PesosDoMundo {
-    return { rede: this.rede.guardar(), escala: this.escala, cortes: this.cortes };
-  }
-  static de(p: PesosDoMundo): ModeloDoMundo {
-    const m = new ModeloDoMundo(p.escala, Rede.de(p.rede));
-    m.cortes = p.cortes;
-    return m;
   }
 }
 

@@ -22,6 +22,7 @@
       {
         "texto": "Ônibus que passa a cada cinco minutos",
         "resumo": "pagou um bairro com ônibus a cada cinco minutos",
+        "umaVez": true,
         "resultado": {
           "texto": "Doze ônibus, três faixas pintadas e uma prancheta em cada ponto. A engenheira só responde por números daqui a dois anos.",
           "efeitos": {
@@ -43,6 +44,7 @@
       {
         "texto": "Uma escola sem turma de repetentes",
         "resumo": "pagou uma escola em que cada um anda no seu ritmo",
+        "umaVez": true,
         "resultado": {
           "texto": "Cada aluno avança quando aprende, não quando o ano acaba. A diretora pediu dois anos e nenhuma visita com fotógrafo.",
           "efeitos": {
@@ -64,6 +66,7 @@
       {
         "texto": "Enfermeiras que batem de porta em porta",
         "resumo": "pagou enfermeiras para visitar um bairro inteiro",
+        "umaVez": true,
         "resultado": {
           "texto": "Vinte enfermeiras, vinte bicicletas e a ordem de chegar antes da doença. O posto promete contar tudo em dois anos.",
           "efeitos": {
@@ -105,6 +108,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -192,6 +196,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -259,6 +264,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -345,6 +351,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -414,6 +421,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -500,6 +508,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -572,6 +581,7 @@
       {
         "texto": "Casa com escritura para quem paga aluguel",
         "resumo": "pagou casas com escritura para um bairro inteiro",
+        "umaVez": true,
         "resultado": {
           "texto": "Duzentas famílias, duzentas chaves e um cartório que abriu no sábado. A engenheira volta em dois anos.",
           "efeitos": {
@@ -593,6 +603,7 @@
       {
         "texto": "Água limpa na ladeira, até a última casa",
         "resumo": "levou água limpa ao alto da ladeira",
+        "umaVez": true,
         "resultado": {
           "texto": "A bomba nova empurra a água até lá em cima. No primeiro banho, dona Ivone deixou a torneira aberta só para ouvir.",
           "efeitos": {
@@ -614,6 +625,7 @@
       {
         "texto": "Duas mil árvores nas calçadas",
         "resumo": "plantou duas mil árvores num bairro sem sombra",
+        "umaVez": true,
         "resultado": {
           "texto": "Cada muda tem um nome de criança na estaca. O calor não leu as estacas ainda.",
           "efeitos": {
@@ -655,6 +667,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -748,6 +761,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -816,6 +830,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -907,6 +922,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -976,6 +992,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -1068,6 +1085,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -1138,6 +1156,7 @@
       {
         "texto": "Uma escola na língua dos avós",
         "resumo": "pagou uma escola na língua dos avós",
+        "umaVez": true,
         "resultado": {
           "texto": "A professora gravou os quarenta velhos, um por um. O mais novo tem 71 anos e corrige os outros.",
           "efeitos": {
@@ -1159,6 +1178,7 @@
       {
         "texto": "Sirene, rota e ensaio na encosta",
         "resumo": "pagou sirene, rota de fuga e ensaio numa encosta",
+        "umaVez": true,
         "resultado": {
           "texto": "A sirene foi testada às dez de um sábado. Desceram todos, dois cachorros e uma panela de feijão.",
           "efeitos": {
@@ -1200,6 +1220,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -1291,6 +1312,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -1360,6 +1382,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },
@@ -1471,6 +1494,7 @@
             "min": 15000000
           }
         },
+        "bloqueio": "precisa de R$ 15 milhões na conta",
         "efeitos": {
           "dinheiro": -15000000
         },

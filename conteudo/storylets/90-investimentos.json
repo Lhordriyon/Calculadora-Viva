@@ -50,7 +50,7 @@
       {
         "texto": "Entrar com o que está na conta",
         "resumo": "entrou na cripto com o dinheiro da conta",
-        "condicoes": { "dinheiro": { "min": 5000 } },
+        "condicoes": { "dinheiro": { "min": 500 } },
         "bloqueio": "não há dinheiro parado na conta",
         "resultado": {
           "texto": "Você comprou no topo, como manda a tradição. Agora é rezar.",

@@ -209,8 +209,8 @@ export function motivoV(e: EstadoVida, op: OrdemV): string | null {
       return dinheiroLivre(e, x) < (op.via === 'integrar' ? custo : 10000) ? 'o contrato consumiria a reserva' : null;
     }
     case 'missao': {
-      if (op.via === 'pausa') return null;
       const m = missao(e);
+      if (op.via === 'pausa') return m.via ? null : 'nenhuma missão em curso';
       if (!['reserva', 'dados', 'dupla'].includes(op.via)) return 'rota desconhecida';
       if (m.via) return 'pause a missão para redirecionar a verba';
       return m.falta || (op.via === 'dupla' && !m.redundancia ? 'prepare armazenamento e manutenção local' : null);

@@ -208,6 +208,8 @@ function espelhar(e: EstadoVida, reg: Mudanca[]): void {
 }
 
 /** Registra uma entrada no histórico, já com as mudanças fechadas. */
+const DOIS_PONTOS_SEGUIDOS = /(?<=\p{L})\.\.(?!\.)/gu;
+
 export function lancar(e: EstadoVida, entrada: Entrada, reg: Mudanca[]): Entrada {
   // O valor guardado da holding é o caixa dela (societario.ts): o que mexeu num dos dois (a história que fala da
   // empresa de perto, quando a holding ocupa o lugar dela; a dupla do valor; o aporte) acerta o outro aqui.
@@ -225,6 +227,9 @@ export function lancar(e: EstadoVida, entrada: Entrada, reg: Mudanca[]): Entrada
   espelhar(e, reg);
   const mudancas = fecharMudancas(reg);
   if (mudancas.length > 0) entrada.mudancas = mudancas;
+  // O nome que acaba em ponto ("Ramos & Cia.") no fim da frase não ganha outro.
+  entrada.texto = entrada.texto.replace(DOIS_PONTOS_SEGUIDOS, '.');
+  if (entrada.resultado) entrada.resultado = entrada.resultado.replace(DOIS_PONTOS_SEGUIDOS, '.');
   e.historico.push(entrada);
   return entrada;
 }

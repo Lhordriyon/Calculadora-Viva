@@ -1,11 +1,12 @@
 [
   {
     "id": "conselho_que_diz_nao",
+    "trechos": { "gente": [{ "se": { "empresa.funcionarios": { "max": 1.5 } }, "texto": "quase ninguém trabalha" }, { "texto": "{empresa.funcionarios} pessoas trabalham" }] },
     "tipo": "jogada",
     "rotulo": "Um conselho que diz não",
     "idade": [22, 95],
     "condicoes": { "empresa.valor": { "min": 15000000 }, "semMarcas": ["empresa.conselho"] },
-    "texto": "N{empresa:o|a} {empresa}, {empresa.funcionarios} pessoas trabalham e uma opinião decide: a sua. Um conselho de gente de fora, com poder de veto, deixaria a empresa menos sua e mais difícil de afundar.",
+    "texto": "N{empresa:o|a} {empresa}, {gente} e uma opinião decide: a sua. Um conselho de gente de fora, com poder de veto, deixaria a empresa menos sua e mais difícil de afundar.",
     "resumo": "montou um conselho na própria empresa",
     "escolhas": [
       {

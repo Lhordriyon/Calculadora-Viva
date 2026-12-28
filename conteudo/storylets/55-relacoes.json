@@ -9,7 +9,7 @@
     "afinidade": "briga",
     "repetivel": true,
     "intervalo": 8,
-    "texto": "{amor} chegou em casa com uma TV de 75 polegadas em doze vezes \"sem juros\". A sala tem três metros de parede e uma janela.",
+    "texto": "{amor} chegou em casa com uma TV de 75 polegadas em doze vezes \"sem juros\". [A sala tem três metros de parede e uma janela.|A TV antiga, de 65, foi para o banheiro.|Você descobriu pela notificação do cartão, no meio de uma reunião.|É a segunda em cinco anos, e a primeira ainda não acabou de ser paga.]",
     "resumo": "discutiu com {amor} por causa de uma compra parcelada",
     "escolhas": [
       {
@@ -478,6 +478,19 @@
         "resultado": {
           "texto": "A fila é longa, mas a pediatra do posto virou quase da família. {ator} cresceu e a bronquite foi junto, aos poucos.",
           "efeitos": { "ator.saude": 5, "felicidade": -1, "ator.vinculo": 3 }
+        }
+      },
+      {
+        "texto": "Tirar o mofo da parede e a poeira do quarto",
+        "resumo": "passou o fim de semana tirando o mofo do quarto de {ator}",
+        "resultado": {
+          "texto": "Um sábado de água sanitária, balde e janela aberta. A bronquite não foi embora, mas passou a avisar antes de chegar.",
+          "efeitos": {
+            "dinheiro": -300,
+            "ator.saude": 6,
+            "saude": -1,
+            "ator.vinculo": 2
+          }
         }
       }
     ]

@@ -374,6 +374,8 @@ export const Escolha = z
     condicoes: Condicoes.optional(),
     /** Texto mostrado quando as condições não deixam escolher. */
     bloqueio: z.string().min(3).optional(),
+    /** Só uma vez por vida, mesmo que o storylet volte: a mesma ideia não se testa duas vezes. */
+    umaVez: z.literal(true).optional(),
     efeitos: Efeitos.optional(),
     teste: Teste.optional(),
     sucesso: Resultado.optional(),

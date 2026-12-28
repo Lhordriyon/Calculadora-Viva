@@ -1,13 +1,14 @@
 /**
- * O que mudou no jogo (I-266): a rede aprendeu como a vida andava; diante de vidas novas, o que ela erra sempre para o
- * mesmo lado é uma regra que mudou, de propósito ou sem querer.
+ * O que mudou no jogo entre duas rodadas (I-266): `npm run observatorio -- --comparar=ANTES.json`.
  *
- * Um erro pequeno some no barulho de um ano, mas não no de milhares: cada vida dá uma média do que sobrou (o que veio
- * menos o esperado), em cada situação, e a média das vidas novas é comparada com a das vidas de referência. A vida é a
- * unidade, não o ano: anos da mesma vida não são amostras independentes.
+ * Um erro pequeno some no barulho de um ano, mas não no de milhares: cada vida dá uma média do que mudou por ano, em cada
+ * situação, e a média das vidas novas é comparada com a das de referência. A vida é a unidade, não o ano: anos da mesma
+ * vida não são amostras independentes. A rede do mundo foi testada aqui e não achou mais que esta conta: ficou a conta.
  */
 import type { VidaObservada } from '../../src/motor/observacao.ts';
-import { transicoesDe, VARIAVEIS, type ModeloDoMundo, type Transicao } from './mundo.ts';
+import { transicoesDe, VARIAVEIS, type Transicao } from './mundo.ts';
+
+type Mexer = (t: Transicao, v: VidaObservada, i: number) => void;
 
 /** As situações em que o desvio é medido. */
 export const SITUACOES: readonly { id: string; nome: string; vale: (v: VidaObservada, i: number) => boolean }[] = [
@@ -23,17 +24,22 @@ export const SITUACOES: readonly { id: string; nome: string; vale: (v: VidaObser
   { id: 'devendo', nome: 'com dívida', vale: (v, i) => v.anos[i]!.divida > 1000 },
 ];
 
-/** Para cada situação e número, o que cada vida desviou do esperado, em média. */
+/** Para cada situação e número, o que mudou por ano em cada vida, em média. */
 export type Sobras = number[][][];
 
-export function sobrasDe(vidas: readonly VidaObservada[], esperado: ((t: Transicao) => number[]) | null, escala: readonly number[], mexer?: (t: Transicao, v: VidaObservada, i: number) => void): Sobras {
+/** O tamanho comum da mudança de um ano, em cada número. */
+export function escalaDe(vidas: readonly VidaObservada[]): number[] {
+  const t = transicoesDe(vidas);
+  return VARIAVEIS.map((_, j) => Math.max(0.02, Math.sqrt(t.reduce((s, x) => s + Math.min(4, x.y[j]! ** 2), 0) / Math.max(1, t.length))));
+}
+
+export function sobrasDe(vidas: readonly VidaObservada[], escala: readonly number[], mexer?: Mexer): Sobras {
   const saida: Sobras = SITUACOES.map(() => VARIAVEIS.map(() => []));
   for (const v of vidas) {
     const soma = SITUACOES.map(() => ({ n: 0, s: VARIAVEIS.map(() => 0) }));
     transicoesDe([v]).forEach((t, i) => {
       mexer?.(t, v, i);
-      const e = esperado?.(t);
-      const sobra = t.y.map((y, j) => Math.max(-3, Math.min(3, (y - (e?.[j] ?? 0)) / escala[j]!)));
+      const sobra = t.y.map((y, j) => Math.max(-3, Math.min(3, y / escala[j]!)));
       SITUACOES.forEach((k, q) => {
         if (!k.vale(v, i)) return;
         soma[q]!.n++;
@@ -78,7 +84,7 @@ export function mudancas(antes: Sobras, agora: Sobras, escala: readonly number[]
 }
 
 /** Erros pequenos e sistemáticos, como os que uma regra errada faz em toda vida. */
-export const SISTEMATICOS: readonly { id: string; nome: string; mexer: (t: Transicao, v: VidaObservada, i: number) => void }[] = (() => {
+export const SISTEMATICOS: readonly { id: string; nome: string; mexer: Mexer }[] = (() => {
   const j = (id: string): number => VARIAVEIS.findIndex((v) => v.id === id);
   const em = (id: string, quanto: number, vale: (v: VidaObservada, i: number) => boolean) => (t: Transicao, v: VidaObservada, i: number): void => {
     if (vale(v, i)) t.y[j(id)]! += quanto;
@@ -95,19 +101,11 @@ export const SISTEMATICOS: readonly { id: string; nome: string; mexer: (t: Trans
   ];
 })();
 
-/** Quantos dos erros sistemáticos aparecem em grupos de `n` vidas, com a rede e sem ela (a mesma conta, sem contexto). */
-export function provarSistematicos(m: ModeloDoMundo, referencia: readonly VidaObservada[], novas: readonly VidaObservada[], grupos: number): { linhas: { id: string; nome: string; rede: number; regua: number }[]; alarmeRede: number; alarmeRegua: number; n: number } {
-  const esperado = (t: Transicao): number[] => m.esperado(t.x);
+/** Quantos dos erros sistemáticos aparecem em grupos de vidas novas, e quantos grupos sem erro nenhum apitam. */
+export function provarSistematicos(referencia: readonly VidaObservada[], novas: readonly VidaObservada[], grupos: number): { linhas: { id: string; nome: string; achou: number }[]; alarme: number; vidas: number } {
+  const escala = escalaDe(referencia);
   const n = Math.floor(novas.length / grupos);
-  const lotes = Array.from({ length: grupos }, (_, g) => novas.slice(g * n, (g + 1) * n));
-  const base = { rede: sobrasDe(referencia, esperado, m.escala), regua: sobrasDe(referencia, null, m.escala) };
-  const apita = (quem: 'rede' | 'regua', lote: readonly VidaObservada[], mexer?: (t: Transicao, v: VidaObservada, i: number) => void): boolean =>
-    Math.abs(mudancas(base[quem], sobrasDe(lote, quem === 'rede' ? esperado : null, m.escala, mexer), m.escala)[0]?.z ?? 0) > CORTE_DA_MUDANCA;
-  const parte = (quem: 'rede' | 'regua', mexer?: (t: Transicao, v: VidaObservada, i: number) => void): number => lotes.filter((l) => apita(quem, l, mexer)).length / grupos;
-  return {
-    linhas: SISTEMATICOS.map((x) => ({ id: x.id, nome: x.nome, rede: parte('rede', x.mexer), regua: parte('regua', x.mexer) })),
-    alarmeRede: parte('rede'),
-    alarmeRegua: parte('regua'),
-    n,
-  };
+  const base = sobrasDe(referencia, escala);
+  const parte = (mexer?: Mexer): number => Array.from({ length: grupos }, (_, g) => mudancas(base, sobrasDe(novas.slice(g * n, (g + 1) * n), escala, mexer), escala)[0]).filter((x) => Math.abs(x?.z ?? 0) > CORTE_DA_MUDANCA).length / grupos;
+  return { linhas: SISTEMATICOS.map((x) => ({ id: x.id, nome: x.nome, achou: parte(x.mexer) })), alarme: parte(), vidas: n };
 }

@@ -7,7 +7,7 @@
     "condicoes": { "ator.idade": { "min": 18 }, "marcas": ["carro"] },
     "repetivel": true,
     "intervalo": 8,
-    "texto": "{ator.quem} pede carona para o aeroporto. O voo é às seis; a carona, às quatro. \"Você é a única pessoa que eu posso pedir\", diz{ator:| }, o que é verdade e chantagem ao mesmo tempo.",
+    "texto": "{ator.quem} pede carona para o aeroporto. O voo é às seis; a carona, às quatro. \"Você é a única pessoa que eu posso pedir\", diz {ator:ele|ela}, o que é verdade e chantagem ao mesmo tempo.",
     "resumo": "foi chamad{o|a} para dar carona de madrugada a {ator.quem}",
     "escolhas": [
       {

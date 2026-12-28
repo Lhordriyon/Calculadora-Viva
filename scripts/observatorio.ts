@@ -13,7 +13,10 @@
  * delas. Nada sai do aparelho de ninguém: o arquivo é o que a pessoa escolheu mandar.
  *
  * Uso: npm run observatorio -- [--rapido] [--saida=docs/observatorio.md] [--json=dist-observatorio.json]
- *        [--arquivo=OBSERVACAO.json] [--vida=SEMENTE[:GERACAO]]
+ *        [--arquivo=OBSERVACAO.json] [--vida=SEMENTE[:GERACAO]] [--sem-neural] [--comparar=ANTES.json]
+ *
+ * As redes (scripts/neural) treinam aqui, na hora, e não saem daqui: com --arquivo, o jogador neural aprende a jogar como
+ * quem exportou e joga vidas novas do jeito dele atrás de erros. --comparar lê o --json de outra rodada.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { carregarConteudo } from './disco.ts';
@@ -25,6 +28,12 @@ import { extremosDaVida } from '../src/motor/extremos.ts';
 import { formatarDinheiro } from '../src/motor/texto.ts';
 import { emParalelo } from './neural/paralelo.ts';
 import { jogarTrilha, plano } from './neural/trilhas.ts';
+import { CORTE_DA_MUDANCA, escalaDe, mudancas, sobrasDe } from './neural/comparar.ts';
+import type { VidaExplorada } from './neural/explorador.ts';
+import { JogadorNeural } from './neural/jogador.ts';
+import type { EstudoDoMundo } from './neural/prova.ts';
+import { secaoDaComparacao, secaoDeErros, type Neural } from './neural/relatorio.ts';
+import type { Tarefa } from './neural/trabalhador.ts';
 import { lerArquivoDeObservacao } from '../src/jogo/formato-da-observacao.ts';
 
 const args = process.argv.slice(2);
@@ -93,13 +102,34 @@ if (pedida) {
     ].join('\n');
   }
   const r = relatorioDe(vidas, c, { fonte, descricao });
-  const md = [emMarkdown(r), '## Vidas em detalhe', '', ...escolhidas(vidas).flatMap(vidaEmDetalhe)].join('\n');
+  const neural = args.includes('--sem-neural') ? undefined : await explorarComRedes(vidas, !arquivo);
+  const antes = texto('comparar');
+  const md = [emMarkdown(r), ...secaoDeErros(vidas, neural), ...(antes ? compararCom(antes, vidas) : []), '## Vidas em detalhe', '', ...escolhidas(vidas).flatMap(vidaEmDetalhe)].join('\n');
   const saida = texto('saida') ?? (arquivo ? 'dist-observatorio.md' : 'docs/observatorio.md');
   writeFileSync(saida, md + '\n');
   const json = texto('json');
   if (json) writeFileSync(json, JSON.stringify({ versao: 1, fonte, vidas }));
   console.log(`${vidas.length} vidas, ${r.registros} registros em ${((performance.now() - t0) / 1000).toFixed(0)} s → ${saida}`);
   for (const it of [...r.gargalos, ...r.conteudoInsuficiente].slice(0, 6)) console.log(`- ${it.titulo}`);
+}
+
+/** O jogador neural aprende com as vidas e joga outras; a rede do mundo estuda as mesmas vidas ao lado, se forem bastantes. */
+async function explorarComRedes(vidas: VidaObservada[], comMundo: boolean): Promise<Neural> {
+  const { jogador, ...a } = JogadorNeural.aprender(c, vidas.slice(0, 200));
+  const origens = [{}, { classe: 6 }, {}, { classe: 7 }, {}, { linhagem: 'realeza' }, {}, { linhagem: 'regime' }] as const;
+  // Com o arquivo de quem jogou, metade joga como a pessoa; com robôs, um quarto (o jeito deles o túnel já cobre).
+  const imita = comMundo ? 4 : 2;
+  const tarefas: Tarefa[] = Array.from({ length: RAPIDO ? 40 : 160 }, (_, k) => ({ t: 'explorar', jeito: k % imita === 0 ? 'aprendido' : 'curioso', semente: 267_000 + k, origem: origens[k % 8]! }));
+  if (comMundo) tarefas.unshift({ t: 'mundo', vidas });
+  const [mundo, ...resto] = await emParalelo<EstudoDoMundo | VidaExplorada>(tarefas, { jogador: jogador.guardar() });
+  const exploradas = (comMundo ? resto : [mundo!, ...resto]) as VidaExplorada[];
+  return { aprendizado: { ...a, pesos: jogador.pesosDoGosto() }, exploradas, ...(comMundo ? { mundo: mundo as EstudoDoMundo } : {}) };
+}
+
+function compararCom(caminho: string, vidas: readonly VidaObservada[]): string[] {
+  const { vidas: antes } = JSON.parse(readFileSync(caminho, 'utf8')) as { vidas: VidaObservada[] };
+  const escala = escalaDe(antes);
+  return secaoDaComparacao(mudancas(sobrasDe(antes, escala), sobrasDe(vidas, escala), escala), CORTE_DA_MUDANCA, antes.length, vidas.length);
 }
 
 /** As vidas que o relatório conta em detalhe: a mais rica, a mais longa dinastia, a mais saturada e uma comum. */

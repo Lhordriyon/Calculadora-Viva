@@ -4,10 +4,10 @@
  */
 import type { FotoDoAno, VidaObservada } from '../../src/motor/observacao.ts';
 import { aleatorio, criarRng } from '../../src/motor/rng.ts';
-import { cortesDe, ModeloDoMundo, reguaSimples, transicoesDe, type Transicao } from './mundo.ts';
+import { cortesDe, ModeloDoMundo, reguaSimples, transicoesDe, VARIAVEIS, type Transicao } from './mundo.ts';
 
 /** Os erros de dezembro, na forma que aparecem nos números: do ano plantado em diante. */
-export const PLANTADOS: readonly { id: string; nome: string; mudar: (f: FotoDoAno, anosDepois: number) => FotoDoAno }[] = [
+export const PLANTADOS: readonly { id: string; nome: string; mudar: (f: FotoDoAno) => FotoDoAno }[] = [
   { id: 'conta_errada', nome: 'o dinheiro que cai na conta errada (a conta × 4)', mudar: (f) => ({ ...f, caixa: f.caixa * 4 + 20_000 }) },
   { id: 'renda', nome: 'a renda multiplicada por 3', mudar: (f) => ({ ...f, renda: f.renda * 3 + 5000 }) },
   { id: 'divida', nome: 'a dívida que some ou nasce sozinha', mudar: (f) => ({ ...f, divida: f.divida > 1000 ? 0 : 60_000 }) },
@@ -16,25 +16,16 @@ export const PLANTADOS: readonly { id: string; nome: string; mudar: (f: FotoDoAn
   { id: 'desemprego', nome: 'o desemprego 7 pontos maior', mudar: (f) => ({ ...f, mundo: { ...f.mundo, desemprego: f.mundo.desemprego + 7 } }) },
   { id: 'pib', nome: 'o PIB 25% maior', mudar: (f) => ({ ...f, mundo: { ...f.mundo, pib: f.mundo.pib * 1.25 } }) },
 ];
-/** A deriva: nenhum ano assusta, a década sim. */
-export const DERIVAS: readonly { id: string; nome: string; mudar: (f: FotoDoAno, anosDepois: number) => FotoDoAno }[] = [
-  { id: 'pib_lento', nome: 'o PIB que perde 4% por ano a mais', mudar: (f, n) => ({ ...f, mundo: { ...f.mundo, pib: f.mundo.pib * 0.96 ** n } }) },
-  { id: 'desemprego_lento', nome: 'o desemprego que sobe 1 ponto por ano', mudar: (f, n) => ({ ...f, mundo: { ...f.mundo, desemprego: f.mundo.desemprego + n } }) },
-  { id: 'conta_lenta', nome: 'a conta que ganha 35% por ano do nada', mudar: (f, n) => ({ ...f, caixa: f.caixa * 1.35 ** n }) },
-];
-
-function plantar(v: VidaObservada, i: number, mudar: (f: FotoDoAno, n: number) => FotoDoAno): VidaObservada {
-  return { ...v, anos: v.anos.map((f, k) => (k < i ? f : mudar(f, k - i + 1))) };
+function plantar(v: VidaObservada, i: number, mudar: (f: FotoDoAno) => FotoDoAno): VidaObservada {
+  return { ...v, anos: v.anos.map((f, k) => (k < i ? f : mudar(f))) };
 }
 
 export interface ResultadoDaProva {
   anos: { id: string; nome: string; rede: number; regua: number }[];
-  decadas: { id: string; nome: string; rede: number }[];
   /** Quantos anos normais, em cem, a régua de corte deixa apitar à toa. */
   alarmeFalso: number;
 }
 
-const quantil = (xs: number[], q: number): number => [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.floor(q * xs.length))]!;
 
 export function provar(m: ModeloDoMundo, treino: readonly Transicao[], vidas: readonly VidaObservada[], quantos = 400, semente = 5): ResultadoDaProva {
   const alarmeFalso = 0.01;
@@ -61,21 +52,42 @@ export function provar(m: ModeloDoMundo, treino: readonly Transicao[], vidas: re
     }
     return { id: p.id, nome: p.nome, rede: rede / quantos, regua: simples / quantos };
   });
-  const DECADA = 10;
-  const muitos = 60;
-  const limpas: number[] = [];
-  for (let n = 0; n < 150; n++) {
-    const { v, i } = sorteio(DECADA + 1);
-    limpas.push(Math.abs(m.imaginarDecada(v, i, DECADA, muitos, n).desvio));
-  }
-  const corteDecada = quantil(limpas, 0.95);
-  const decadas = DERIVAS.map((p) => {
-    let rede = 0;
-    for (let n = 0; n < 100; n++) {
-      const { v, i } = sorteio(DECADA + 1);
-      if (Math.abs(m.imaginarDecada(plantar(v, i + 1, p.mudar), i, DECADA, muitos, n).desvio) > corteDecada) rede++;
-    }
-    return { id: p.id, nome: p.nome, rede: rede / 100 };
-  });
-  return { anos, decadas, alarmeFalso };
+  return { anos, alarmeFalso };
 }
+
+export interface EstudoDoMundo {
+  prova: ResultadoDaProva;
+  /** Quantas transições ensinaram, e quantas vidas ficaram de fora para a prova. */
+  transicoes: number;
+  deFora: number;
+  /** Os anos que a rede menos esperava, entre as vidas que ela nunca viu. */
+  estranhos: { vida: string; ano: number; numero: string; de: number; para: number }[];
+}
+
+/** Treina a rede com três quartos das partidas (a família inteira fica de um lado só), prova com o resto e lista os anos estranhos. */
+export function estudarOMundo(vidas: readonly VidaObservada[]): EstudoDoMundo {
+  const grupo = (v: VidaObservada): number => [...v.partida].reduce((s, x) => (s * 31 + x.charCodeAt(0)) >>> 0, 7) % 8;
+  const treino = transicoesDe(vidas.filter((v) => grupo(v) > 1));
+  const calibre = vidas.filter((v) => grupo(v) === 1);
+  const fora = vidas.filter((v) => grupo(v) === 0);
+  const m = ModeloDoMundo.treinar(treino, transicoesDe(calibre), 10);
+  const estranhos = transicoesDe(fora)
+    .map((t) => ({ t, e: m.estranheza(t) }))
+    .sort((a, b) => b.e.nota - a.e.nota)
+    .slice(0, 8)
+    .map(({ t, e }) => {
+      const v = fora[t.vida]!;
+      const i = v.anos.findIndex((f) => f.ano === t.ano);
+      const def = VARIAVEIS[e.variavel]!;
+      const cru = (f: FotoDoAno): number => CRUS[def.id]?.(f) ?? def.ler(f);
+      return { vida: `semente ${v.semente}, geração ${v.geracao}${v.estrategia ? `, ${v.estrategia}` : ''}`, ano: t.ano, numero: def.nome, de: cru(v.anos[i - 1]!), para: cru(v.anos[i]!) };
+    });
+  return { prova: provar(m, treino, fora, 250), transicoes: treino.length, deFora: fora.length, estranhos };
+}
+
+/** O número como se lê, para o relatório. */
+const CRUS: Record<string, (f: FotoDoAno) => number> = {
+  caixa: (f) => f.caixa, investido: (f) => f.investido + f.titulos, bens: (f) => f.bens, empresas: (f) => f.empresas, divida: (f) => f.divida, renda: (f) => f.renda, custo: (f) => f.custo,
+  felicidade: (f) => f.felicidade, saude: (f) => f.saude, nEmpresas: (f) => f.nEmpresas, funcionarios: (f) => f.funcionarios, infPessoal: (f) => f.infPessoal, infPolitica: (f) => f.infPolitica, infNegocios: (f) => f.infNegocios,
+  pib: (f) => f.mundo.pib, inflacao: (f) => f.mundo.inflacao, desemprego: (f) => f.mundo.desemprego,
+};

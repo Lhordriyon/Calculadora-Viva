@@ -223,10 +223,8 @@
         }
       },
       {
-        "texto": "Indicar para uma vaga",
+        "texto": "Perguntar por uma vaga a quem você conhece",
         "resumo": "indicou {ator.quem} para uma vaga",
-        "condicoes": { "renda": { "min": 30000 } },
-        "bloqueio": "você não tem onde indicar ninguém",
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "A vaga saiu. {ator.quem} te mandou uma cesta de café da manhã e a frase \"te devo uma, para sempre\".",

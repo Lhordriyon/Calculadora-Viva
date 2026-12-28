@@ -16,7 +16,7 @@
 import { sisicAtivo } from './mandato-sisic.ts';
 import { valorDasFrentes, valorDasParticipacoes, donaDe, empresaDoRegistro, parteNaEmpresa, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
-import { aEmpresa, fundar, liquidoDe, lugarLivre, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
+import { aEmpresa, fundar, liquidoDe, lugarLivre, precoSemOCaixa, setoresDeEmpresa, tirarDeQuemJoga } from './empresa.ts';
 import { frentesSairam, jaContou, oQueTemNasFrentes } from './frentes.ts';
 import { definirNumero, ganhar, perder, somar } from './livro.ts';
 import { holdingDaDupla, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA } from './valor.ts';
@@ -75,7 +75,7 @@ export function controladoraEmpresa(e: EstadoVida, emp: Entidade): Entidade | un
 /** O preço de uma fração da parte da controladora, pelo valor da empresa e pela fase do país (o mesmo da venda de quem joga). */
 export function precoDaParticipacao(e: EstadoVida, emp: Entidade, fracao: number): number {
   const parte = emp.n['participacao'] ?? 1;
-  return (Math.max(0, emp.n['valor'] ?? 0) + valorDasFrentes(emp)) * parte * Math.max(0, Math.min(1, fracao)) * precoDeVenda(momentoDoPais(e).empresa);
+  return precoSemOCaixa(emp, Math.max(0, emp.n['valor'] ?? 0) + valorDasFrentes(emp), precoDeVenda(momentoDoPais(e).empresa)) * parte * Math.max(0, Math.min(1, fracao));
 }
 
 export function motivoParaNaoOperarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo): string | null {

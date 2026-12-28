@@ -97,7 +97,7 @@ function lembrarDoAno(i: Inspecao, e: EstadoVida): void {
   i.pibAntes = pais['pib'] ?? 0;
   i.populacaoAntes = pais['populacao'] ?? 0;
   i.empregoAntes = pais['desemprego'] ?? 0;
-  i.valorDasEmpresas = new Map(Object.values(e.entidades).filter((x) => x.tipo === 'empresa').map((x) => [x.id, x.n['valor'] ?? 0]));
+  i.valorDasEmpresas = new Map(Object.values(e.entidades).filter((x) => x.tipo === 'empresa' && x.vivo !== false).map((x) => [x.id, x.n['valor'] ?? 0]));
   i.comandosDoAno.clear();
   i.ganhoNoAno = 0;
 }
@@ -121,7 +121,7 @@ const QUEBRADO: readonly [string, RegExp][] = [
   ['palavra repetida', /(?<![\p{L}-])(de|do|da|dos|das|em|no|na|que|o|a|os|as|para|com|um|uma|e|por|se|seu|sua)\s+\1(?![\p{L}-])/iu],
   // "antes de o sol esquentar" está certo: com o verbo no infinitivo logo adiante, a preposição não contrai.
   ['preposição sem contração', /(?<!\p{L})(de|em) (o|a|os|as) (?=\p{Ll})(?!que\b)(?!(?:[\p{L}-]+ ){1,6}?\p{L}*[aeiô]r(?!\p{L}))/u],
-  ['pontuação dobrada', /(?<!\.)\.\.(?!\.)|,,|;;|\.,| ,| \.(?!\d)|\?\./],
+  ['pontuação dobrada', /(?<!\.)\.\.(?!\.)|,,|;;|(?<!Cia)\.,| ,| \.(?!\d)|\?\./],
   ['espaço dobrado', /\S {2,}\S/],
   ['um no plural', /(?<![\d.,])1 (anos|meses|empresas|unidades|filhos|pessoas|vezes|países|votos|milhões|bilhões|trilhões)\b/],
   ['plural no singular', /(?<![\d,.])([2-9]|\d{2,}) (ano|mês|empresa|unidade|filho|pessoa|vez|país|voto)(?!\p{L})/u],
@@ -174,11 +174,12 @@ function conferirPreco(i: Inspecao, e: EstadoVida, c: Conteudo, antes: AntesDoCo
   const doBotao = precosNoTexto(botao);
   const lidos = [...doBotao, ...precosNoTexto(antes.texto ?? '')];
   if (saiu > 500 && saiu / base > (naSorte ? 0.25 : 0.02) && lidos.length === 0) achar(i, e, 'preco_escondido', onde, `saíram ${redondo(saiu)} de ${redondo(base)}`, botao);
-  if (doBotao.length === 1 && saiu > 100 && !botao.includes('risco de') && !/por (ano|mês)|parcela|entrada/.test(botao)) {
+  if (doBotao.length === 1 && saiu > 100 && !/risco de|fica devendo/.test(botao) && !/por (ano|mês)|parcela|entrada/.test(botao)) {
     const razao = saiu / doBotao[0]!;
-    if ((razao > 1.3 && !naSorte) || razao < 0.7) achar(i, e, 'preco_errado', onde, `escrito ${redondo(doBotao[0]!)}, pago ${redondo(saiu)}`, botao);
+    if (!naSorte && (razao > 1.3 || razao < 0.7)) achar(i, e, 'preco_errado', onde, `escrito ${redondo(doBotao[0]!)}, pago ${redondo(saiu)}`, botao);
   }
-  if (antes.patrimonio > 1e8 && saiu > 0 && saiu / base < 1e-6 && doBotao.length > 0) achar(i, e, 'miudo', onde, `${redondo(saiu)} de ${redondo(base)}`, botao);
+  // O pão de R$ 18 é R$ 18 para todo mundo; a conta que cresce com quem paga é a de milhares.
+  if (antes.patrimonio > 1e8 && saiu >= 3000 && saiu / base < 1e-6 && doBotao.length > 0) achar(i, e, 'miudo', onde, `${redondo(saiu)} de ${redondo(base)}`, botao);
 }
 
 // ---------------------------------------------------------------- o comando
@@ -188,7 +189,9 @@ export function antesDoComando(e: EstadoVida, patrimonio = patrimonioTotal(e)): 
 }
 
 /** Operações em que ganhar (ou apostar) é o assunto, ou que mudam o preço de propósito: comprar barato, fundir, a jogada. */
-const PODE_GANHAR = /^(jogada|frente|horizonte|adquirir|opa|fundir|recomprar|paraAHolding)/;
+const PODE_GANHAR = /^(jogada|frente|horizonte|adquirir|opa|fundir|recomprar|paraAHolding|renegociar)/;
+/** As que vendem pelo preço do dia: a economia aquecida paga mais que o valor de cadastro, até certo ponto. */
+const PRECO_DO_DIA = /^(vender|abrirCapital)/;
 
 /** Confere o que um comando fez. `ref` é a operação, o verbo ou o storylet; `escolhida`, a opção tocada. */
 export function depoisDoComando(i: Inspecao, antes: AntesDoComando, e: EstadoVida, c: Conteudo, tipo: 'escolha' | 'acao' | 'operacao' | 'ano', ref: string, escolhida?: number): void {
@@ -238,7 +241,7 @@ export function depoisDoComando(i: Inspecao, antes: AntesDoComando, e: EstadoVid
       if (nadas === 3) achar(i, e, 'sem_efeito', ref, 'três vezes no mesmo ano, sem mudar nada', novas[0]!.texto);
     }
     const ganho = patrimonioTotal(e) - antes.patrimonio;
-    if (!PODE_GANHAR.test(ref) && ganho > 10_000 && ganho / Math.max(1, Math.abs(antes.patrimonio)) > 0.02) achar(i, e, 'lucro_sem_risco', ref, `${redondo(antes.patrimonio)} → ${redondo(antes.patrimonio + ganho)}`, novas[0]?.texto);
+    if (!PODE_GANHAR.test(ref) && ganho > 10_000 && ganho / Math.max(1, Math.abs(antes.patrimonio)) > (PRECO_DO_DIA.test(ref) ? 0.5 : 0.02)) achar(i, e, 'lucro_sem_risco', ref, `${redondo(antes.patrimonio)} → ${redondo(antes.patrimonio + ganho)}`, novas[0]?.texto);
   }
   const p = e.pendente;
   if (p) {
@@ -292,4 +295,41 @@ function conferirOAno(i: Inspecao, e: EstadoVida, c: Conteudo, novas: readonly E
 /** Os achados da vida, do mais grave ao mais leve. */
 export function achadosDe(i: Inspecao): Achado[] {
   return [...i.achados.values()].sort((a, b) => ERROS[b.erro].peso - ERROS[a.erro].peso || b.vezes - a.vezes);
+}
+
+// ---------------------------------------------------------------- muitas vidas juntas
+
+export interface ErroJunto {
+  erro: TipoDeErro;
+  onde: string;
+  /** Em quantas vidas apareceu, quantas vezes ao todo e, na escolha de uma opção só, em que parte das vezes em que o cartão veio. */
+  vidas: number;
+  vezes: number;
+  parte?: number;
+  medida: string;
+  trecho?: string;
+  exemplo: { semente: number; geracao: number; ano: number; estrategia?: string };
+}
+
+type VidaComAchados = { semente: number; geracao: number; estrategia?: string; achados?: Achado[]; registros: readonly { ref: string; tipo: string }[] };
+
+/** Junta os achados de muitas vidas por erro e lugar, do mais grave e mais comum para o menos. */
+export function juntarAchados(vidas: readonly VidaComAchados[]): ErroJunto[] {
+  const juntos = new Map<string, ErroJunto>();
+  const cartoes = new Map<string, number>();
+  for (const v of vidas) {
+    for (const r of v.registros) if (r.tipo === 'escolha') cartoes.set(r.ref, (cartoes.get(r.ref) ?? 0) + 1);
+    for (const a of v.achados ?? []) {
+      const k = `${a.erro}|${a.onde}`;
+      const j = juntos.get(k);
+      if (j) {
+        j.vidas++;
+        j.vezes += a.vezes;
+      } else juntos.set(k, { erro: a.erro, onde: a.onde, vidas: 1, vezes: a.vezes, medida: a.medida, ...(a.trecho ? { trecho: a.trecho } : {}), exemplo: { semente: v.semente, geracao: v.geracao, ano: a.ano, ...(v.estrategia ? { estrategia: v.estrategia } : {}) } });
+    }
+  }
+  const saida = [...juntos.values()];
+  for (const j of saida) if (j.erro === 'opcao_unica') j.parte = j.vezes / Math.max(j.vezes, cartoes.get(j.onde) ?? 0);
+  // Um cartão que às vezes tem uma saída só é a vida; o que quase sempre tem é defeito.
+  return saida.filter((j) => j.erro !== 'opcao_unica' || (j.vezes >= 3 && j.parte! >= 0.3)).sort((a, b) => ERROS[b.erro].peso - ERROS[a.erro].peso || b.vidas - a.vidas || b.vezes - a.vezes);
 }

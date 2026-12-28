@@ -236,6 +236,31 @@
           "texto": "O baú voltou para o armário da tia. De vez em quando, você pensa no vilarejo e procura no mapa.",
           "efeitos": { "felicidade": -0.5 }
         }
+      },
+      {
+        "texto": "Juntar os papéis por conta própria",
+        "resumo": "tentou a cidadania italiana por conta própria",
+        "teste": {
+          "chance": 0.3
+        },
+        "sucesso": {
+          "texto": "Três anos, onze certidões e um padre do Vêneto que respondeu por carta. O passaporte chegou, e o padre ganhou um cartão de Natal.",
+          "resumo": "tirou a cidadania italiana por conta própria",
+          "efeitos": {
+            "marcas": [
+              "passaporte_europeu"
+            ],
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        },
+        "fracasso": {
+          "texto": "O sobrenome do bisavô estava escrito de quatro jeitos em cinco papéis. Você ficou com uma pasta e a árvore da família quase inteira.",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 1
+          }
+        }
       }
     ]
   },

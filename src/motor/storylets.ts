@@ -216,21 +216,30 @@ export function custoDaEscolha(esc: Escolha): number {
 
 /** O que um bloco de efeitos tira da conta de quem joga: o gasto e o que vai para outra pessoa. */
 function saiDaConta(ef: Efeitos | undefined): number {
-  return Math.max(0, -(ef?.dinheiro ?? 0)) + (ef?.transferir?.de === 'eu' ? (ef.transferir.valor ?? 0) : 0);
+  return Math.max(0, -(ef?.dinheiro ?? 0)) + (ef?.transferir?.de === 'eu' ? (ef.transferir.valor ?? 0) : 0) + (ef?.emprestar?.de === 'eu' ? (ef.emprestar.valor ?? 0) : 0);
 }
 
 /**
  * O preço escrito no botão (I-265): 341 opções cobravam sem dizer quanto. O que sai em qualquer desfecho é preço; o que só
  * some quando dá errado, e é grande diante do que se tem, é risco. Quem tem fortuna não lê o preço que não pesa na decisão.
  */
-function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number): string {
+function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number, naConta: number): string {
   if (texto.includes('R$')) return texto;
   // A parte da conta e dos investimentos que vai embora ("doar um décimo da fortuna").
-  const parte = (ef: Efeitos | undefined): number => naMao * Math.max(0, 1 - (ef?.patrimonioFator ?? 1));
-  const sai = (ef: Efeitos | undefined): number => saiDaConta(ef) + parte(ef);
-  const seErrar = esc.teste ? sai(esc.fracasso?.efeitos) : 0;
-  const naHora = custoDaEscolha(esc) + parte(esc.efeitos) + parte(esc.resultado?.efeitos) + (esc.teste ? Math.min(sai(esc.sucesso?.efeitos), seErrar) : 0);
+  const parte = (ef: Efeitos | undefined): number => {
+    const t = ef?.transferir ?? ef?.emprestar;
+    const da = t?.de === 'eu' && t.valor === undefined ? Math.min(naMao * (t.fracao ?? 0), t.max ?? Infinity) : 0;
+    return naMao * Math.max(0, 1 - (ef?.patrimonioFator ?? 1)) + da + (ef?.negocio?.aporte ?? 0) + naMao * (ef?.abrirEmpresa?.fracao ?? 0) + naConta * (ef?.comprarTitulo?.fracao ?? 0);
+  };
+  // Ninguém manda mais do que tem: o Pix sai do tamanho do que há na mão.
+  const aMais = (ef: Efeitos | undefined): number => Math.max(0, saiDaConta(ef) - Math.max(0, -(ef?.dinheiro ?? 0)) - naMao);
+  const sai = (ef: Efeitos | undefined): number => saiDaConta(ef) - aMais(ef) + parte(ef);
+  // O que se perde quando dá errado, com a dívida que fica e menos o que entrou na hora (a rescisão que foi junto).
+  const seErrar = esc.teste ? sai(esc.fracasso?.efeitos) + Math.max(0, esc.fracasso?.efeitos?.divida ?? 0) - Math.max(0, esc.efeitos?.dinheiro ?? 0) : 0;
+  const naHora = custoDaEscolha(esc) - aMais(esc.efeitos) - aMais(esc.resultado?.efeitos) + parte(esc.efeitos) + parte(esc.resultado?.efeitos) + (esc.teste ? Math.min(sai(esc.sucesso?.efeitos), sai(esc.fracasso?.efeitos)) : 0);
   const fiado = Math.max(0, esc.efeitos?.divida ?? 0) + Math.max(0, esc.resultado?.efeitos?.divida ?? 0);
+  // O empréstimo que entra na conta: o que importa é quanto fica devendo.
+  if (fiado >= 1 && (esc.efeitos?.dinheiro ?? 0) + (esc.resultado?.efeitos?.dinheiro ?? 0) > 0) return `${texto} (fica devendo ${formatarDinheiro(fiado)})`;
   const total = naHora + fiado;
   if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : ''})`;
   return seErrar >= 1000 && seErrar >= patrimonio * 0.2 ? `${texto} (risco de ${formatarDinheiro(seErrar)})` : texto;
@@ -240,8 +249,8 @@ function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: nu
 function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ctx: ContextoTexto): OpcaoPendente[] {
   const eu = e.entidades['eu']!;
   const patrimonio = Math.max(0, patrimonioTotal(e));
-  const naMao = Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu);
-  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naMao) }));
+  const naConta = Math.max(0, eu.n['dinheiro'] ?? 0);
+  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta) }));
 }
 
 /**
@@ -252,11 +261,14 @@ function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ct
 export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos })): OpcaoPendente[] {
   const eu = e.entidades['eu']!;
   const naMao = tipoDe(s) === 'jogada' ? Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu) : Infinity;
-  return (s.escolhas ?? []).map((esc) => {
+  return (s.escolhas ?? []).map((esc, i) => {
     const opcao: OpcaoPendente = { texto: capitalizar(renderizar(esc.texto, ctx)), disponivel: atende(esc.condicoes, e, ator) };
     if (!opcao.disponivel) {
       const motivo = esc.bloqueio ? renderizar(esc.bloqueio, ctx) : motivoBloqueio(esc.condicoes, e);
       if (motivo) opcao.motivo = motivo;
+    } else if (esc.umaVez && e.historico.some((h) => h.escolha?.indice === i && (h.ref === s.id || h.ref === `jogada:${s.id}`))) {
+      opcao.disponivel = false;
+      opcao.motivo = 'você já testou esta ideia nesta vida';
     } else if (custoDaEscolha(esc) > naMao + 0.5) {
       opcao.disponivel = false;
       opcao.motivo = `precisa de ${formatarDinheiro(custoDaEscolha(esc))} na mão`;

@@ -18,6 +18,7 @@ import { definirTexto, ganhar, lancar, novaEntrada, somar } from './livro.ts';
 import { fatiasDoGrupo, grupoNoMundo, maioresEmpresasDoPais, maisRicosDoPais, oPais, type NoRanking } from './mundo-das-empresas.ts';
 import type { Parceiro } from './constantes.ts';
 import { PAIS_EM_2026 } from './regras.ts';
+import { sortear } from './rng.ts';
 import type { Entrada, EstadoVida, Mudanca } from './tipos.ts';
 import { faseDe } from './pais.ts';
 import { causaDaFase } from './trabalho.ts';
@@ -539,13 +540,13 @@ export function anoDosGrandes(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void 
   if (antesRico !== nomeRico) {
     if (pode && antesRico && antesRico !== VOCE && !rico.seu) {
       const antes = ricos.find((x) => x.nome === antesRico);
-      noticias.push({ ref: 'grandes:mais_rico', campo: 'mais_rico', valor: nomeRico, texto: `${rico.nome}, ${rico.de}, passou ${antesRico} e é agora a pessoa mais rica do país.${momentoDoSetor(e, c, rico.setor, 'ganhou', 'a fortuna') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'a fortuna')}`, resumo: `${rico.nome} virou a pessoa mais rica do país` });
+      noticias.push({ ref: 'grandes:mais_rico', campo: 'mais_rico', valor: nomeRico, texto: `${sortear(e.rng, [`${rico.nome}, ${rico.de}, passou ${antesRico} e é agora a pessoa mais rica do país.`, `A lista das fortunas tem novo topo: ${rico.nome}, ${rico.de}, no lugar de ${antesRico}.`, `${antesRico} caiu para o segundo lugar das fortunas. O primeiro agora é de ${rico.nome}, ${rico.de}.`])}${momentoDoSetor(e, c, rico.setor, 'ganhou', 'a fortuna') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'a fortuna')}`, resumo: `${rico.nome} virou a pessoa mais rica do país` });
     } else definirTexto(e, reg, 'pais', 'mais_rico', nomeRico, 'grandes');
   }
   if (antesEmpresa !== nomeEmpresa) {
     if (pode && noticias.length === 0 && antesEmpresa && antesEmpresa !== VOCE && !empresa.seu) {
       const antes = empresas.find((x) => x.nome === antesEmpresa);
-      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${empresa.nome} passou ${antesEmpresa} e é agora a maior empresa do país.${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${empresa.nome} virou a maior empresa do país` });
+      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${sortear(e.rng, [`${empresa.nome} passou ${antesEmpresa} e é agora a maior empresa do país.`, `A maior empresa do país mudou de nome: saiu ${antesEmpresa}, entrou ${empresa.nome}.`, `${antesEmpresa} perdeu o primeiro lugar para ${empresa.nome}, e a revista já trocou a capa.`, `${empresa.nome} fechou o ano na frente de ${antesEmpresa}: é a maior do país.`])}${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${empresa.nome} virou a maior empresa do país` });
     } else definirTexto(e, reg, 'pais', 'maior_empresa', nomeEmpresa, 'grandes');
   }
   for (const n of noticias) {

@@ -417,6 +417,19 @@
           "texto": "A vó {avo} abriu a porta sem perguntar nada e esquentou um leite. Você dormiu lá muitas outras vezes.",
           "efeitos": { "felicidade": -1, "avo.vinculo": 10 }
         }
+      },
+      {
+        "texto": "Ir até a sala e pedir que parem",
+        "resumo": "entrou no meio da briga dos pais e pediu que parassem",
+        "resultado": {
+          "texto": "Os dois se calaram ao mesmo tempo, com vergonha. Naquela noite, funcionou. Você cresceu achando que era seu trabalho.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 0.5,
+            "mae.vinculo": 3,
+            "pai.vinculo": 2
+          }
+        }
       }
     ]
   },

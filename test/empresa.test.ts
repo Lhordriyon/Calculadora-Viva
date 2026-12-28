@@ -110,9 +110,12 @@ describe('abrir e tocar a empresa pela folha Dinheiro', () => {
     const momento = momentoDoPais(e);
     expect(momento.id).toBe('crise');
     expect(momento.empresa).toBeLessThan(0);
+    const caixa = Math.min(100000, empresaDe(e)!.n['caixa']!);
     const venda = operar(e, c, { tipo: 'vender' });
     const recebido = (e.entidades['eu']!.n['dinheiro'] ?? 0) - antes;
-    expect(recebido).toBeCloseTo(100000 * precoDeVenda(momento.empresa) * (1 - DESCONTO_DA_DEPENDENCIA * 0.8));
+    // Cada real do caixa sai por um real; a fase e a dependência mexem no preço do negócio.
+    expect(caixa).toBeGreaterThan(0);
+    expect(recebido).toBeCloseTo(caixa + (100000 - caixa) * precoDeVenda(momento.empresa) * (1 - DESCONTO_DA_DEPENDENCIA * 0.8));
     expect(recebido).toBeLessThan(100000);
     expect(empresaDe(e)).toBeUndefined();
     expect(e.entidades['empresa']!.nome).toBe(nome);
@@ -199,8 +202,9 @@ describe('efeitos de empresa nos storylets', () => {
     expect(valores['rodada']).toBeCloseTo(200000);
     expect(empresaDe(e)!.n['participacao']).toBeCloseTo(0.8);
     expect(parteNaEmpresa(e)).toBeCloseTo(800000);
+    const caixa = empresaDe(e)!.n['caixa']!;
     const venda = efeitos(e, { venderEmpresa: { fracao: 0.25, premio: 1.2 } }).valores['venda']!;
-    expect(venda).toBeCloseTo(1_000_000 * 0.8 * 0.25 * 1.2 * (1 - DESCONTO_DA_DEPENDENCIA * 0.8));
+    expect(venda).toBeCloseTo((caixa + (1_000_000 - caixa) * 1.2 * (1 - DESCONTO_DA_DEPENDENCIA * 0.8)) * 0.8 * 0.25);
     expect(empresaDe(e)!.n['participacao']).toBeCloseTo(0.6);
     const sobra = efeitos(e, { fecharEmpresa: { sobra: 0.1 } }).valores['sobra']!;
     expect(sobra).toBeCloseTo(1_000_000 * 0.6 * 0.1);

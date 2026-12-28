@@ -89,6 +89,7 @@ export function motivoH(e: EstadoVida, c: Conteudo, op: EscolhaH): string | null
     }
     case 'plano': {
       if (!RAMO_IDS.includes(op.ramo) || !Number.isInteger(op.nivel) || op.nivel < 0 || op.nivel > (op.ramo === 'vida' ? 3 : 1)) return 'plano inválido';
+      if (op.nivel === plano(e, op.ramo)) return op.nivel ? 'você já tem este plano' : 'você não tem este plano';
       if (!op.nivel) return null;
       if (!unidade(e, op.ramo)) return 'abra o serviço';
       const total = anuidade(e) - preco(op.ramo, plano(e, op.ramo)) + preco(op.ramo, op.nivel);

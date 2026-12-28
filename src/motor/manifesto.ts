@@ -529,7 +529,7 @@ export interface EtapaDoAno {
 /** O bolso de quem joga: o dinheiro, a dívida e as classes da carteira (quem paga saca delas, na ordem de liquidez). */
 const BOLSO = ['eu.dinheiro', 'eu.divida', ...ATIVOS.map((a) => `eu.${a}`)];
 /** O patrimônio (campos.ts › patrimonioTotal): o bolso, os títulos do Tesouro, a parte nas empresas, os bens e o que corre entre pessoas. */
-const PATRIMONIO = [...BOLSO, 'tit.valor', 'empresa.valor', 'empresa.participacao', 'empresa.dona', 'empresa.socia', 'empresa.participacao_socia', 'empresa.vivo', 'bem.valor', 'bem.financiado', 'bem.vivo', 'bem.item', 'prm.saldo', 'prm.credor', 'prm.devedor'];
+const PATRIMONIO = [...BOLSO, 'tit.valor', 'empresa.valor', 'empresa.participacao', 'empresa.dona', 'empresa.socia', 'empresa.participacao_socia', 'empresa.vivo', 'empresa.fr_*', 'bem.valor', 'bem.financiado', 'bem.vivo', 'bem.item', 'prm.saldo', 'prm.credor', 'prm.devedor'];
 const POLITICAS_DO_PAIS = POLITICAS.map((p) => `pais.pol_${p}`);
 /** O saldo das contas do país (moeda.ts). */
 const CONTAS_DO_PAIS = CONTAS.map((x) => `${x}.dinheiro`);
@@ -617,7 +617,7 @@ export const ETAPAS_DO_ANO = [
     nome: 'as frentes: o bônus de quem é dono, a pesquisa, as operações lá fora, o espaço, os ministérios, as licitações e os planos das pessoas',
     // Os conselhos e a pesquisa olham o grupo inteiro, o país e o mundo; as pessoas, tudo o que pesa num plano.
     le: ['*'],
-    escreve: [...LADO_DE_LA, 'pais.fr_*', 'pais.ft_*', 'eu.fr_*', 'eu.ft_*', 'pessoa.fr_*', 'pessoa.ft_*', 'empresa.fr_*', 'empresa.caixa', 'empresa.valor', 'empresa.concorrente', 'empresa.marca', 'fora.relacao', 'pais.aprovacao', 'pais.violencia', 'eu.popularidade',
+    escreve: [...LADO_DE_LA, 'pais.fr_*', 'pais.ft_*', 'eu.fr_*', 'eu.ft_*', 'pessoa.fr_*', 'pessoa.ft_*', 'empresa.fr_*', 'empresa.caixa', 'empresa.divida', 'empresa.valor', 'empresa.concorrente', 'empresa.marca', 'fora.relacao', 'pais.aprovacao', 'pais.violencia', 'eu.popularidade',
       'pessoa.dinheiro', 'pessoa.ocupacao', 'pessoa.setor', 'pessoa.vinculo', 'pessoa.saude', 'pessoa.magoa', 'pessoa.doente', 'pessoa.rompido'],
   },
   {

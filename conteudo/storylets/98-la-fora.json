@@ -383,6 +383,20 @@
           "texto": "O roteiro ficou salvo no celular, ao lado de outros três.",
           "efeitos": { "dinheiro": 1000 }
         }
+      },
+      {
+        "texto": "Ir e parcelar em doze vezes",
+        "resumo": "viajou para fora parcelando em doze vezes",
+        "resultado": {
+          "texto": "Você voltou com fotos, um ímã de geladeira e um boleto por mês até o ano que vem. O ímã caiu na terceira parcela.",
+          "efeitos": {
+            "divida": 15000,
+            "felicidade": 5,
+            "marcas": [
+              "viajou_para_fora"
+            ]
+          }
+        }
       }
     ]
   },
@@ -630,6 +644,18 @@
         "resultado": {
           "texto": "O importado ficou caro, o nacional ficou caro também, e você ficou com o que dava.",
           "efeitos": { "dinheiro": 1500, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Procurar fornecedor daqui",
+        "resumo": "foi atrás de fornecedor daqui com a fronteira fechada",
+        "resultado": {
+          "texto": "Você achou uma oficina a duas cidades de distância que faz a mesma peça. O chefe repetiu a ideia na reunião como se fosse dele.",
+          "efeitos": {
+            "rendaFator": 1.04,
+            "felicidade": 1,
+            "saude": -0.5
+          }
         }
       }
     ]

@@ -445,6 +445,7 @@
   },
   {
     "id": "dez_anos_de_empresa",
+    "trechos": { "equipe": [{ "se": { "empresa.funcionarios": { "max": 1.5 } }, "texto": "A equipe inteira cabe numa bicicleta." }, { "texto": "E dá emprego para {empresa.funcionarios} pessoas." }] },
     "escala": { "referencia": 2000000, "teto": 50000000 },
     "valores": { "preco": 10000 },
     "idade": [25, 95],
@@ -453,7 +454,7 @@
       "empresa.valor": { "min": 300000 }
     },
     "peso": 4,
-    "texto": "{empresa:O|A} {empresa} fez dez anos. [Teve bolo com o logotipo.|A equipe gravou um vídeo com depoimentos.|Um cliente antigo mandou flores.] Hoje ela vale {empresa.valor} e dá emprego para {empresa.funcionarios} pessoas.",
+    "texto": "{empresa:O|A} {empresa} fez dez anos. [Teve bolo com o logotipo.|A equipe gravou um vídeo com depoimentos.|Um cliente antigo mandou flores.] Hoje ela vale {empresa.valor}. {equipe}",
     "resumo": "comemorou dez anos da própria empresa",
     "escolhas": [
       {

@@ -117,8 +117,8 @@
     "peso": 4,
     "repetivel": true,
     "intervalo": 3,
-    "condicoes": { "empresa.lucro": { "max": -1 } },
-    "texto": "{empresa} fechou o ano no prejuízo: {empresa.lucro}. O contador falou devagar, como quem dá notícia de doença.",
+    "condicoes": { "empresa.lucro": { "max": -3000 } },
+    "texto": "{empresa} fechou o ano no prejuízo: {prejuizo} a menos. O contador falou devagar, como quem dá notícia de doença.",
     "resumo": "viu {empresa} fechar o ano no prejuízo",
     "escolhas": [
       {

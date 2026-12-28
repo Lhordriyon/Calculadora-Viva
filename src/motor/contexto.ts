@@ -70,6 +70,8 @@ export function contexto(e: EstadoVida, op: OpcoesContexto = {}): ContextoTexto 
           return formatarDinheiro((eu.n['renda'] ?? 0) / 12);
         case 'divida':
           return formatarDinheiro(eu.n['divida'] ?? 0);
+        case 'prejuizo':
+          return formatarDinheiro(Math.max(0, -(e.entidades['empresa']?.n['lucro'] ?? 0)));
       }
       const valor = op.valores?.[nome];
       if (valor !== undefined) return formatarDinheiro(valor);

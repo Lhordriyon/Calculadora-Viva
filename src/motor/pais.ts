@@ -541,7 +541,7 @@ function anuncioDaEleicao(e: EstadoVida, vencedor: DefGoverno, ficou: boolean, v
     return seguidos >= 2 && vez ? `${vencedor.nome} ganha a ${vez} eleição seguida, ${placar}.` : `${vencedor.nome} continua no governo, ${placar}.`;
   }
   if (jaGovernou) {
-    const fora = foraHa !== null && foraHa > 0 ? ` depois de ${foraHa} anos fora` : '';
+    const fora = foraHa !== null && foraHa > 0 ? ` depois de ${foraHa === 1 ? 'um ano' : `${foraHa} anos`} fora` : '';
     return `${vencedor.nome} volta ao governo${fora}, ${placar}${noSeuLugar ? ', e assume no seu lugar' : ''}.`;
   }
   return `${vencedor.nome} venceu ${placar}${noSeuLugar ? ' e assume no seu lugar' : ''}, prometendo ${vencedor.promessa}.`;

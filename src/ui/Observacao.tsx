@@ -68,6 +68,13 @@ export function JeitoDeJogar({ vida, conteudo, aoMensagem }: Props) {
               : 'Na última vida observada, o mundo ainda tinha desafios do seu tamanho.'}
         </p>
       )}
+      {obs.ligada && ultima?.achados !== undefined && (
+        <p class="meta">
+          {ultima.achados.length === 0
+            ? 'O inspetor do jogo leu a última vida inteira e não achou nada fora do lugar.'
+            : `O inspetor do jogo achou ${ultima.achados.length === 1 ? 'uma coisa que pode ser erro' : `${ultima.achados.length} coisas que podem ser erro`} na última vida. Vão junto se você exportar, sem o texto.`}
+        </p>
+      )}
       {obs.ligada && observadas > 0 && <p class="meta">{observadas === 1 ? '1 vida observada' : `${observadas} vidas observadas`} neste aparelho.</p>}
       <div class="acoes">
         <button

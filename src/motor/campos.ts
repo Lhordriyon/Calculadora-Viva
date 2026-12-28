@@ -747,10 +747,13 @@ export function parteNaEmpresa(e: EstadoVida, id = 'empresa'): number {
   return Math.max(0, emp.n['valor'] ?? 0) * parteEfetiva(e, emp);
 }
 
-/** A parte de quem joga em todas as empresas do mundo (as do grupo dele, e as concorrentes em que ele tem participação). */
+/** A parte de quem joga em todas as empresas do mundo (as do grupo dele, e as concorrentes em que ele tem participação), com o que cada uma montou nas frentes: a rede de países, o espaço e as patentes entram no preço da venda, e por isso contam no patrimônio. */
 export function parteNasEmpresas(e: EstadoVida): number {
   let total = 0;
-  for (const emp of todasAsEmpresas(e)) total += parteNaEmpresa(e, emp.id);
+  for (const emp of todasAsEmpresas(e)) {
+    const frentes = valorDasFrentes(emp);
+    total += parteNaEmpresa(e, emp.id) + (frentes > 0 ? frentes * parteEfetiva(e, emp) : 0);
+  }
   return total;
 }
 

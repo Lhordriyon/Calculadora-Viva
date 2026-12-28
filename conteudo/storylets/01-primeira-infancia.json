@@ -257,6 +257,17 @@
           "texto": "Atendimento em vinte minutos e uma pomada importada. Nem marca fica.",
           "efeitos": { "saude": -1, "mae.dinheiro": -2500 }
         }
+      },
+      {
+        "texto": "Água da torneira e a vizinha enfermeira",
+        "resumo": "foi {atendido|atendida} pela vizinha depois de uma queimadura",
+        "resultado": {
+          "texto": "Dez minutos de água corrente e nenhuma pasta de dente, por ordem da vizinha. Ela passou dois dias de curativo e não aceitou nem o bolo.",
+          "efeitos": {
+            "saude": -2,
+            "mae.vinculo": 1
+          }
+        }
       }
     ]
   },
@@ -493,6 +504,17 @@
         "resultado": {
           "texto": "Você vira o melhor torcedor da turma. O fôlego fica para depois.",
           "efeitos": { "saude": -1, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Pedir à professora para correr no seu ritmo",
+        "resumo": "combinou com a professora de correr no próprio ritmo",
+        "resultado": {
+          "texto": "Ela marcou as voltas em caminhada e deixou você com o apito. No fim do ano, você correu a última inteira.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": 1
+          }
         }
       }
     ]

@@ -438,6 +438,16 @@ function receberPelaVenda(e: EstadoVida, reg: Mudanca[], emp: Entidade, preco: n
   somar(e, reg, acima.id, 'valor', preco, 'empresa');
 }
 
+/**
+ * A fase do país e a dependência mudam o preço do negócio, não o do dinheiro que está no caixa: cada real do caixa sai por
+ * um real. Sem isto, criar uma holding e vendê-la no mesmo dia, na economia aquecida, dava lucro (o explorador achou).
+ */
+export function precoSemOCaixa(emp: Entidade, base: number, fator: number): number {
+  // Só o caixa que está no valor: o que passa dele cobre as contas do negócio, e o que veio das frentes é preço, não dinheiro.
+  const caixa = Math.min(base, Math.max(0, emp.n['valor'] ?? 0), Math.max(0, emp.n['caixa'] ?? 0));
+  return caixa + (base - caixa) * fator;
+}
+
 /** Vende esta fração da parte de quem joga, pelo valor de agora vezes o prêmio, menos o desconto da dependência. Vendeu tudo, a empresa sai da vida. Devolve o preço. */
 export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premio = 1, id = PRINCIPAL): number {
   const emp = empresaDe(e, id);
@@ -447,7 +457,7 @@ export function venderParte(e: EstadoVida, reg: Mudanca[], fracao: number, premi
   // Na saída integral as filhas passam aos sócios. Na parcial, a fração
   // indireta vendida com a controladora também precisa ser paga. O que ela montou nas frentes vai com ela, e entra nos dois.
   const base = Math.max(0,emp.n.valor ?? 0) + (parte-vendida < .005 ? valorDasFrentes(emp) : valorDasParticipacoes(e,emp));
-  const preco = base * vendida * premio * (1 - descontoDaDependencia(e, id));
+  const preco = precoSemOCaixa(emp, base, premio * (1 - descontoDaDependencia(e, id))) * vendida;
   receberPelaVenda(e, reg, emp, preco);
   if (parte - vendida < 0.005) encerrar(e, reg, id);
   else somar(e, reg, id, 'participacao', -vendida);
@@ -810,7 +820,9 @@ export function vendaDaParte(e: EstadoVida, id = PRINCIPAL): { preco: number; fa
   const desconto = descontoDaDependencia(e, id);
   const emp = empresaDe(e, id);
   const rede = emp ? valorDasFrentes(emp) * (emp.n['participacao'] ?? 1) : 0;
-  return { preco: (parteNaEmpresa(e, id) + rede) * fase * (1 - desconto), fase, desconto, rede };
+  const parte = emp?.n['participacao'] ?? 1;
+  const preco = emp && parte > 0 ? precoSemOCaixa(emp, Math.max(0, emp.n['valor'] ?? 0) + valorDasFrentes(emp), fase * (1 - desconto)) * parte : 0;
+  return { preco, fase, desconto, rede };
 }
 
 /** O que a venda das próximas subsidiárias renderia agora, e quantas sairiam. */
@@ -826,8 +838,8 @@ export function vendaDeSubsidiarias(e: EstadoVida, id = PRINCIPAL): { preco: num
 export function vendaNaEstreia(e: EstadoVida, id = PRINCIPAL): number {
   const x=empresaDe(e,id);
   if(!x)return 0;
-  return (parteNaEmpresa(e,id)*(1+PREMIO_DA_BOLSA) + (x.n.participacao ?? 1)*valorDasParticipacoes(e,x)) *
-    FRACAO_NA_ESTREIA * precoDeVenda(momentoDoPais(e).empresa);
+  const base = Math.max(0, x.n['valor'] ?? 0) * (1 + PREMIO_DA_BOLSA) + valorDasParticipacoes(e, x);
+  return precoSemOCaixa(x, base, precoDeVenda(momentoDoPais(e).empresa)) * (x.n['participacao'] ?? 1) * FRACAO_NA_ESTREIA;
 }
 
 /** Na recessão e na crise, ninguém compra ação nova. */
