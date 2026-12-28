@@ -8,6 +8,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 - **Onde morar na velhice (I-91):** quatro arranjos (com um filho, casa de repouso, com amigos, casa adaptada), cada um com efeito anual em saúde e felicidade (`marcas.json › porAno`), despesa própria e continuação.
 - **O ritmo dos anos depois dos 65** passou de 0,52 para 0,8.
+- **Os pesos das cenas** entram na escala das outras: elas não tomam a vez do voto nem das histórias do país.
 - **Conteúdo (`77-velhice.json`):** 26 histórias, duas ações e 11 epitáfios. A casa adaptada decide o tombo; a memória que falha, a carteira, o namoro tardio e a cadeira na calçada têm sequência.
 - **Medida (800 vidas):** anos sem nada depois dos 65 de 35,0% para 19,7% (a meta era 20%); anos com escolha de 64% para 80%. Testes em `test/velhice.test.ts`.
 
@@ -19,6 +20,8 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **Voltar a estudar depois dos 30** dava o diploma na hora, sem estudar. Agora abre a matrícula, e a formatura tardia vira marco: ela quase nunca acontecia (1 em 1.600 vidas).
 - **Medicina leva seis anos**, como a cena já dizia; antes, quatro.
 - **Conteúdo (`76-faculdade.json`):** 24 histórias, com uma cena para cada um dos seis cursos. As cenas têm anos próprios, porque os da faculdade eram ocupados quase só por marcos de outras coisas.
+- **A escala dos pesos:** as cenas de ofício e de curso pesavam o triplo das outras e tomavam a vez das histórias raras (uma delas, a da dívida contada ao par, sumiu em 10.000 vidas). Elas voltaram à escala, e 34 histórias que cabem em pouca gente ganharam peso para aparecer quando cabem.
+- **A catraca (`scripts/catraca.json`):** a dinastia que já quebrou uma vez volta em toda auditoria.
 - **Medida (1.600 vidas):** quem passa pela faculdade vive em média 3,5 histórias dela, da entrada ao reencontro. Testes em `test/faculdade.test.ts`.
 
 ## Um ofício de verdade · 28/12/2026
