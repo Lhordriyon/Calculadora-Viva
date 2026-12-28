@@ -142,11 +142,16 @@ const EM: Record<Ativo, string> = { renda_fixa: 'na renda fixa', acoes: 'em aç�
 const DE: Record<Ativo, string> = { renda_fixa: 'da renda fixa', acoes: 'das ações', fii: 'dos fundos imobiliários', dolar: 'do dólar', cripto: 'da cripto' };
 
 /** Por que a operação não pode acontecer agora (ou null se pode). */
+/** O que só diz como o conselho e as diretorias devem agir: não gasta nem sorteia, e vale com a pergunta do ano aberta (I-314). */
+export function soPreferencia(op: Operacao): boolean {
+  return op.tipo === 'sisic' || op.tipo === 'governanca' || (op.tipo === 'horizonte' && ['controle', 'prioridade', 'cadeira'].includes(op.acao));
+}
+
 export function motivoParaNaoOperar(e: EstadoVida, deHoje: Conteudo, op: Operacao): string | null {
   if (!e.vivo) return 'esta vida já terminou';
   const c = doTempo(deHoje, e.ano);
   if (e.ano < HOJE && e.ano < desdeQuandoOpera(op, deHoje)) return `ainda não existe em ${e.ano}`;
-  if (e.pendente) return 'responda o cartão do ano primeiro';
+  if (e.pendente && !soPreferencia(op)) return 'responda primeiro à pergunta do ano';
   if (op.tipo === 'horizonte') return motivoH(e, c, op);
   if (op.tipo === 'frente') return motivoFrente(e, c, op);
   if (ehOperacaoDeGrupo(op)) return motivoParaNaoOperarGrupo(e, c, op);

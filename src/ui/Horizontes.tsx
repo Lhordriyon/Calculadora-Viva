@@ -33,7 +33,7 @@ export function Fazer({ vida, conteudo, aoOperar, op, texto, principal }: Props 
   const ordem = { tipo: 'horizonte' as const, ...op };
   const motivo = motivoParaNaoOperar(vida, conteudo, ordem);
   return <div class="hz-acao">
-    <button type="button" class={principal ? 'hz-fazer' : ''} disabled={!!motivo} onClick={() => aoOperar(ordem)}>{texto}</button>
+    <button type="button" class={principal ? 'hz-fazer' : ''} aria-disabled={!!motivo} onClick={() => aoOperar(ordem)}>{texto}</button>
     {motivo && <small>{motivo}</small>}
   </div>;
 }

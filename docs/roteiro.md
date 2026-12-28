@@ -51,6 +51,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 
 O que está abaixo é o histórico das missões anteriores.
 - [x] Todo toque responde, a holding de quem começa e a gestora do patrimônio (28/12, I-310 a I-312)
+- [x] As obras de uma geração e nenhum botão mudo (28/12, I-313 e I-314)
 
 ## A missão "Universo de bolso" (12/10/2026)
 

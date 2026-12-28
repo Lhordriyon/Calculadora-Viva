@@ -462,8 +462,9 @@ export function App() {
       )}
       {recado && (
         <div role="alert">
-          <button type="button" class="recado" onClick={() => setRecado(null)}>
+          <button type="button" class="recado" onClick={() => { setRecado(null); if (vida.pendente) setFolha(null); }}>
             {recado}
+            {vida.pendente && folha !== null && <small> Toque aqui para ir até ela.</small>}
           </button>
         </div>
       )}

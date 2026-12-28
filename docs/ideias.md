@@ -2224,3 +2224,4 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-311 · A holding do tamanho do grupo (pedido do dono, feita, 28/12).** A entrada e a estrutura fixas travavam quem tinha um negócio pequeno.
 - **I-312 · Todo toque responde (pedido do dono, feita, 28/12).** "Clico no botão, porém não muda as opções": a ordem que não cabe diz o motivo.
 - **I-313 · As obras de uma geração (pedido do dono, feita, 28/12).** "O tamanho do meu capital parece ser gigante demais até para o que foi feito para ele": o maior feito custava 3,5% da fortuna dele (`geracao.ts`).
+- **I-314 · Nenhum botão mudo (pedido do dono, feita, 28/12).** "Esses botões na tela não estão funcionando": com a pergunta do ano aberta, todos os botões do conselho ficavam desligados e calados (`carteira.ts › soPreferencia`, `test/botoes.test.ts`).

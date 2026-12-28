@@ -123,7 +123,7 @@ export function Cidade({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteud
           {comPar && <p>{comPar} decide se vai com você. Se não quiser, a mudança não acontece.</p>}
           {motivo && <p class="nota">Agora não: {motivo}.</p>}
           <div class="escolhas-origem">
-            <button type="button" class="botao" disabled={motivo !== null} onClick={() => aoOperar(op)}>
+            <button type="button" class="botao" aria-disabled={motivo !== null} onClick={() => aoOperar(op)}>
               {p.pais ? (p.visto && p.visto.chance < 1 ? 'Pedir o visto e ir' : `Morar ${daNacao(p.pais, 'na')}`) : `Mudar para ${p.cidade}`}
             </button>
             <button type="button" class="botao secundario" onClick={() => setCidade('')}>

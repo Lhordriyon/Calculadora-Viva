@@ -41,7 +41,7 @@ function Acao({ vida, conteudo, aoOperar, op, junto = [], children, secundario =
   const motivo = motivoParaNaoOperar(vida, conteudo, op);
   return (
     <>
-      <button class={secundario ? 'botao secundario' : 'botao'} type="button" disabled={motivo !== null} onClick={() => aoOperar(junto.length > 0 ? [op, ...junto] : op)}>
+      <button class={secundario ? 'botao secundario' : 'botao'} type="button" aria-disabled={motivo !== null} onClick={() => aoOperar(junto.length > 0 ? [op, ...junto] : op)}>
         {children}
       </button>
       {explica && <p class="nota explica">{explica}</p>}

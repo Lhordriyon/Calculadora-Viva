@@ -17,7 +17,7 @@ export function Fazer({ vida, conteudo, aoOperar, op, children, secundario = fal
   const motivo = motivoParaNaoOperar(vida, conteudo, ordem);
   return (
     <div class="fazer">
-      <button type="button" class={secundario ? 'botao secundario' : 'botao'} disabled={motivo !== null} onClick={() => aoOperar(ordem)}>
+      <button type="button" class={secundario ? 'botao secundario' : 'botao'} aria-disabled={motivo !== null} onClick={() => aoOperar(ordem)}>
         {children}
       </button>
       {motivo && <p class="nota">Agora não: {motivo}.</p>}

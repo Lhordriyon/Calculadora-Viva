@@ -224,7 +224,7 @@ function AbrirEmpresa({ vida, conteudo, aoOperar, outra }: Omit<Props, 'aoFechar
         </p>
       )}
       <Quanto fracao={fracao} aoMudar={setFracao} rotulo="Capital" />
-      <button class="botao grande" type="button" disabled={motivo !== null} onClick={() => aoOperar(op)}>
+      <button class="botao grande" type="button" aria-disabled={motivo !== null} onClick={() => aoOperar(op)}>
         Abrir com {formatarDinheiro(valor)}
       </button>
       {motivo && <p class="nota">Agora não: {motivo}.</p>}
@@ -468,7 +468,7 @@ function CartaoDaEmpresa({
       </p>
       </>}
       <Quanto fracao={fracao} aoMudar={setFracao} rotulo="Quanto pôr" />
-      <button class="botao" type="button" disabled={motivoAporte !== null} onClick={() => aoOperar(aporte)}>
+      <button class="botao" type="button" aria-disabled={motivoAporte !== null} onClick={() => aoOperar(aporte)}>
         Pôr {formatarDinheiro(valor)} na empresa
       </button>
       {motivoAporte && <p class="nota">Agora não: {motivoAporte}.</p>}
@@ -478,7 +478,7 @@ function CartaoDaEmpresa({
         </p>
       ) : (
       <>
-      <button class="botao secundario" type="button" disabled={motivoCompra !== null} onClick={() => aoOperar({ tipo: 'adquirir', empresa: id })}>
+      <button class="botao secundario" type="button" aria-disabled={motivoCompra !== null} onClick={() => aoOperar({ tipo: 'adquirir', empresa: id })}>
         Comprar uma concorrente ({formatarDinheiro(custoDaAquisicao(vida, id))}, {Math.round(precoDaAquisicao(vida, id) * 100)}% do preço justo)
         {dono && (
           <small>
@@ -494,7 +494,7 @@ function CartaoDaEmpresa({
       </>
       )}
       {subsidiarias.vendidas > 0 && (
-        <button class="botao secundario" type="button" disabled={vida.pendente !== null} onClick={() => aoOperar({ tipo: 'venderSubsidiaria', empresa: id })}>
+        <button class="botao secundario" type="button" aria-disabled={vida.pendente !== null} onClick={() => aoOperar({ tipo: 'venderSubsidiaria', empresa: id })}>
           Vender {subsidiarias.vendidas === 1 ? 'uma subsidiária' : `${subsidiarias.vendidas} subsidiárias`} ({formatarDinheiro(subsidiarias.preco)})
         </button>
       )}
@@ -508,7 +508,7 @@ function CartaoDaEmpresa({
           )
         ) : (
           <>
-            <button class="botao secundario" type="button" disabled={motivoBolsa !== null || vida.pendente !== null} onClick={() => setConfirmando('bolsa')}>
+            <button class="botao secundario" type="button" aria-disabled={motivoBolsa !== null} onClick={() => (motivoBolsa ? aoOperar({ tipo: 'abrirCapital', empresa: id }) : setConfirmando('bolsa'))}>
               Abrir o capital
             </button>
             {motivoBolsa && <p class="nota">Bolsa: {motivoBolsa}.</p>}
@@ -519,17 +519,17 @@ function CartaoDaEmpresa({
           <p class="nota">
             Na bolsa, sua parte efetiva é {percentual(parteEfetiva(vida,emp))}. {parteEfetiva(vida,emp) > 0.5 ? 'a maioria é sua.' : 'sem a maioria, alguém pode comprar o controle.'}
           </p>
-          <button class="botao secundario" type="button" disabled={motivoEmitir !== null || vida.pendente !== null} onClick={() => aoOperar({ tipo: 'emitir', empresa: id })}>
+          <button class="botao secundario" type="button" aria-disabled={motivoEmitir !== null} onClick={() => aoOperar({ tipo: 'emitir', empresa: id })}>
             Emitir ações (+{formatarDinheiro(((n['valor'] ?? 0) * BOLSA.emissao) / (1 - BOLSA.emissao))} no caixa)
             <small>a sua parte vai a {percentual(parteEfetiva(vida,emp) * (1-BOLSA.emissao))}</small>
           </button>
           {minhaParte < BOLSA.controle && (
-            <button class="botao secundario" type="button" disabled={motivoRecompra !== null || vida.pendente !== null} onClick={() => aoOperar({ tipo: 'recomprar', empresa: id })}>
+            <button class="botao secundario" type="button" aria-disabled={motivoRecompra !== null} onClick={() => aoOperar({ tipo: 'recomprar', empresa: id })}>
               Recomprar a maioria ({formatarDinheiro(custoDaRecompra(vida, id))})
             </button>
           )}
           {dono && (
-            <button class="botao secundario" type="button" disabled={motivoOpa !== null || vida.pendente !== null} onClick={() => aoOperar({ tipo: 'opa', empresa: id })}>
+            <button class="botao secundario" type="button" aria-disabled={motivoOpa !== null} onClick={() => aoOperar({ tipo: 'opa', empresa: id })}>
               Oferta hostil pela concorrente ({formatarDinheiro(custoDaOpa(vida, id))})
               <small>os acionistas: {dicaDaChance(chanceDaOpa(vida, conteudo, id))}</small>
             </button>
@@ -544,7 +544,7 @@ function CartaoDaEmpresa({
           </p>
           <div class="escolhas-origem" role="group" aria-label="Fundir com">
             {outras.map((x) => (
-              <button type="button" class="chip-origem" key={x.id} aria-pressed={confirmando === `fundir:${x.id}`} disabled={vida.pendente !== null} onClick={() => setConfirmando(`fundir:${x.id}`)}>
+              <button type="button" class="chip-origem" key={x.id} aria-pressed={confirmando === `fundir:${x.id}`} aria-disabled={vida.pendente !== null} onClick={() => setConfirmando(`fundir:${x.id}`)}>
                 Trazer {aEmpresa(x)}
               </button>
             ))}
@@ -560,7 +560,7 @@ function CartaoDaEmpresa({
         <button
           class="botao secundario"
           type="button"
-          disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'cuidar', empresa: id }) !== null}
+          aria-disabled={motivoParaNaoOperar(vida, conteudo, { tipo: 'cuidar', empresa: id }) !== null}
           onClick={() => {
             aoCuidar();
             aoOperar({ tipo: 'cuidar', empresa: id });
@@ -573,7 +573,7 @@ function CartaoDaEmpresa({
         confirmar(`Vender a sua parte por ${formatarDinheiro(venda.preco)}${porQueOPreco(venda, venda.preco, parteNaEmpresa(vida, id))}?`, 'Vender', 'Ficar com ela', { tipo: 'vender', empresa: id })
       ) : (
         <>
-          <button class="botao secundario" type="button" disabled={motivoVenda !== null || vida.pendente !== null} onClick={() => setConfirmando('vender')}>
+          <button class="botao secundario" type="button" aria-disabled={motivoVenda !== null} onClick={() => (motivoVenda ? aoOperar({ tipo: 'vender', empresa: id }) : setConfirmando('vender'))}>
             Vender a empresa
           </button>
           {motivoVenda && <p class="nota">Agora não: {motivoVenda}.</p>}
@@ -694,7 +694,7 @@ function Investimentos({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             </button>
           ))}
         </div>
-        <button class="botao grande" type="button" disabled={motivo !== null} onClick={() => aoOperar(op)}>
+        <button class="botao grande" type="button" aria-disabled={motivo !== null} onClick={() => aoOperar(op)}>
           {sentido === 'aplicar' ? 'Aplicar' : 'Resgatar'} {formatarDinheiro(valor)} {ondeTexto}
         </button>
         {motivo && <p class="nota">Agora não: {motivo}.</p>}
@@ -804,7 +804,7 @@ function Tesouro({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
               </button>
             ))}
           </div>
-          <button class="botao grande" type="button" disabled={motivo !== null} onClick={() => aoOperar(op)}>
+          <button class="botao grande" type="button" aria-disabled={motivo !== null} onClick={() => aoOperar(op)}>
             Emprestar {formatarDinheiro(valor)} por {prazo} anos
           </button>
           {motivo && <p class="nota">Agora não: {motivo}.</p>}
@@ -866,7 +866,7 @@ function PadraoDeVida({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             class="chip-origem"
             key={p}
             aria-pressed={atual === p}
-            disabled={p !== atual && motivoParaNaoOperar(vida, conteudo, { tipo: 'padrao', padrao: p }) !== null}
+            aria-disabled={p !== atual && motivoParaNaoOperar(vida, conteudo, { tipo: 'padrao', padrao: p }) !== null}
             onClick={() => p !== atual && aoOperar({ tipo: 'padrao', padrao: p })}
           >
             {capitalizar(NOMES_PADRAO[p].replace(/^de /, ''))}
@@ -1022,11 +1022,11 @@ function Bens({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             {def.manutencao > 0 ? ` Manutenção: ${formatarDinheiro((def.preco * def.manutencao) / 12)}/mês.` : ''}
           </p>
           <div class="escolhas-origem">
-            <button type="button" class="botao" disabled={motivoVista !== null} onClick={() => aVista && aoOperar(aVista)}>
+            <button type="button" class="botao" aria-disabled={motivoVista !== null} onClick={() => aVista && aoOperar(aVista)}>
               Comprar à vista
             </button>
             {financiado && (
-              <button type="button" class="botao secundario" disabled={motivoFin !== null} onClick={() => aoOperar(financiado)}>
+              <button type="button" class="botao secundario" aria-disabled={motivoFin !== null} onClick={() => aoOperar(financiado)}>
                 Financiar ({formatarDinheiro(custoDaCompra(def, true))} de entrada, {formatarDinheiro(parcelaDe(def) / 12)}/mês)
               </button>
             )}
@@ -1096,7 +1096,7 @@ export function ListaDeJogadas({ lista, aoOperar, rotulo }: { lista: JogadaDispo
               <p>{j.texto}</p>
               <div class="opcoes">
                 {j.opcoes.map((o, i) => (
-                  <button class="opcao" type="button" key={i} disabled={!o.disponivel} onClick={() => aoOperar({ tipo: 'jogada', id: j.s.id, escolha: i })}>
+                  <button class="opcao" type="button" key={i} aria-disabled={!o.disponivel} onClick={() => aoOperar({ tipo: 'jogada', id: j.s.id, escolha: i })}>
                     {o.texto}
                     <small>
                       {custoDaOpcao(j, i)}

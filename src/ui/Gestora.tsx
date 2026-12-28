@@ -45,7 +45,7 @@ export function Gestora({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteu
           Entregar a {y.nome}
         </button>
       ))}
-      <button type="button" class="botao secundario" disabled={motivo !== null} onClick={() => aoOperar(abrir)}>
+      <button type="button" class="botao secundario" aria-disabled={motivo !== null} onClick={() => aoOperar(abrir)}>
         Abrir uma gestora com {reais(valor)}
       </button>
       {motivo && <p class="nota">Agora não: {motivo}.</p>}

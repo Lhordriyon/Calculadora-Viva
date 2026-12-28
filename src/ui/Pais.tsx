@@ -361,7 +361,7 @@ function LaFora({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                           <button
                             type="button"
                             class="botao"
-                            disabled={ato('romper').motivo !== null}
+                            aria-disabled={ato('romper').motivo !== null}
                             onClick={() => {
                               setRompendo(false);
                               aoOperar(ato('romper').op);
@@ -383,8 +383,8 @@ function LaFora({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                               type="button"
                               class="botao secundario"
                               key={acao}
-                              disabled={motivo !== null}
-                              onClick={() => (acao === 'romper' ? setRompendo(true) : aoOperar(op))}
+                              aria-disabled={motivo !== null}
+                              onClick={() => (acao === 'romper' && !motivo ? setRompendo(true) : aoOperar(op))}
                             >
                               {ROTULO_DO_ATO[acao]}
                               {motivo ? <small> · {motivo}</small> : null}
@@ -445,7 +445,7 @@ function Defesa({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
       )}
       {governa && inimigo && (
         <div class="acoes">
-          <button type="button" class="botao secundario" disabled={motivoDaPaz !== null} onClick={() => aoOperar(paz)}>
+          <button type="button" class="botao secundario" aria-disabled={motivoDaPaz !== null} onClick={() => aoOperar(paz)}>
             Pedir a paz
             {motivoDaPaz ? <small> · {motivoDaPaz}</small> : null}
           </button>
@@ -477,7 +477,7 @@ function Defesa({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                       <button
                         type="button"
                         class="botao"
-                        disabled={motivo !== null}
+                        aria-disabled={motivo !== null}
                         onClick={() => {
                           setConfirmando(null);
                           aoOperar(op);
@@ -492,7 +492,7 @@ function Defesa({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                   </div>
                 ) : (
                   <div class="acoes">
-                    <button type="button" class="botao secundario" disabled={motivo !== null} onClick={() => setConfirmando(def.id)}>
+                    <button type="button" class="botao secundario" aria-disabled={motivo !== null} onClick={() => (motivo ? aoOperar(op) : setConfirmando(def.id))}>
                       Encomendar
                       {motivo ? <small> · {motivo}</small> : null}
                     </button>
@@ -550,7 +550,7 @@ function Politicas({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                   <button
                     type="button"
                     class="botao"
-                    disabled={motivo !== null}
+                    aria-disabled={motivo !== null}
                     onClick={() => {
                       aoOperar(op);
                       setSel(null);

@@ -120,7 +120,7 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             {ondeAbreMais(vida, conteudo, sel.k) ? ` Esse ramo é bem mais forte em ${ondeAbreMais(vida, conteudo, sel.k)}.` : ''}
           </p>
           <div class="escolhas-origem">
-            <button type="button" class="botao" disabled={sel.motivo !== null} onClick={() => aoOperar({ tipo: 'candidatar', carreira: sel.k.id })}>
+            <button type="button" class="botao" aria-disabled={sel.motivo !== null} onClick={() => aoOperar({ tipo: 'candidatar', carreira: sel.k.id })}>
               Tentar a vaga
             </button>
             <button type="button" class="botao secundario" onClick={() => setEscolhida(null)}>
@@ -253,7 +253,7 @@ function Poder({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
             {motivoSel ? ` Agora não: ${motivoSel}.` : ` Chance de ganhar: ${pct(chanceDeEleicao(vida, conteudo, sel))}.`}
           </p>
           <div class="escolhas-origem">
-            <button type="button" class="botao" disabled={motivoSel !== null} onClick={() => opSel && aoOperar(opSel)}>
+            <button type="button" class="botao" aria-disabled={motivoSel !== null} onClick={() => opSel && aoOperar(opSel)}>
               Candidatar-se
             </button>
             <button type="button" class="botao secundario" onClick={() => setEscolhido(null)}>
@@ -361,7 +361,7 @@ function Coroa({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
                   class="chip-origem"
                   aria-pressed={forma === f}
                   aria-label={forma === f ? `${nomeDaForma(f, onde)}: em vigor` : `Escolher: ${nomeDaForma(f, onde)}`}
-                  disabled={f !== forma && motivoDe(f) !== null}
+                  aria-disabled={f !== forma && motivoDe(f) !== null}
                   onClick={() => f !== forma && aoOperar({ tipo: 'coroa', forma: f })}
                 >
                   {forma === f ? 'Em vigor' : 'Escolher'}

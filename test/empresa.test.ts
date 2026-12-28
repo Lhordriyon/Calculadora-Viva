@@ -72,7 +72,7 @@ describe('abrir e tocar a empresa pela folha Dinheiro', () => {
     // A segunda empresa pode (o grupo vai até cinco: test/grupo.test.ts).
     expect(motivoParaNaoOperar(e, c, { tipo: 'abrir', setor: 'comercio', valor: 10000 })).toBeNull();
     e.pendente = { storylet: 'x', instancia: 'x', causa: 'diretor', texto: '', causas: [], opcoes: [] };
-    expect(motivoParaNaoOperar(e, c, { tipo: 'aportar', valor: 1000 })).toMatch(/cartão/);
+    expect(motivoParaNaoOperar(e, c, { tipo: 'aportar', valor: 1000 })).toMatch(/pergunta do ano/);
   });
 
   it('aportar põe o dinheiro no caixa e, com sócios, aumenta a parte de quem joga; o dividendo é a parte dele no lucro do ano', () => {
