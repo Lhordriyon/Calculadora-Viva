@@ -132,7 +132,7 @@
     "id": "royalties_secaram",
     "idade": [18, 80],
     "condicoes": { "lugar.uf": ["RJ", "ES"], "marcas": ["pais.crise"] },
-    "peso": 3,
+    "peso": 7,
     "texto": "Com o petróleo em baixa, a prefeitura que vivia dos royalties atrasou salário, fechou posto de saúde e cancelou a festa da cidade. O prefeito culpa o mercado internacional; o mercado internacional não respondeu.",
     "resumo": "viu a cidade do petróleo quebrar na crise",
     "escolhas": [
@@ -200,7 +200,7 @@
     "id": "montadora_vai_fechar",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.regiao": "sudeste", "lugar.interior": true, "marcas": ["pais.crise"] },
-    "peso": 3,
+    "peso": 4,
     "texto": "A montadora da região anunciou que vai fechar. A cidade inteira vive dela, direta ou indiretamente: o restaurante, a oficina, o aluguel e o time de futebol.",
     "resumo": "viu a fábrica da cidade anunciar o fechamento",
     "escolhas": [

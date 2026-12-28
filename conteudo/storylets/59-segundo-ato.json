@@ -504,7 +504,7 @@
       40,
       99
     ],
-    "peso": 4,
+    "peso": 16,
     "condicoes": {
       "ator.sonho": true
     },
@@ -1111,7 +1111,7 @@
   },
   {
     "id": "o_neto_no_fim_de_semana",
-    "peso": 12,
+    "peso": 48,
     "idade": [
       40,
       95
@@ -1169,7 +1169,7 @@
   },
   {
     "id": "o_neto_pergunta_do_sonho",
-    "peso": 12,
+    "peso": 48,
     "idade": [
       40,
       99

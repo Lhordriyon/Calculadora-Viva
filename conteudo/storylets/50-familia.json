@@ -346,7 +346,7 @@
     ]
   },
   {
-    "id": "parcela_da_tv", "peso": 3,
+    "id": "parcela_da_tv", "peso": 5,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [18, 70],
@@ -502,7 +502,7 @@
     ]
   },
   {
-    "id": "padrinho_casamento",
+    "id": "padrinho_casamento", "peso": 4,
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [23, 42],
@@ -698,7 +698,7 @@
     ]
   },
   {
-    "id": "briga_de_casal",
+    "id": "briga_de_casal", "peso": 2,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -791,7 +791,7 @@
     "efeitos": { "felicidade": 2.5, "amor.vinculo": 4 }
   },
   {
-    "id": "filho_adolescente_porta",
+    "id": "filho_adolescente_porta", "peso": 4,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -819,7 +819,7 @@
     ]
   },
   {
-    "id": "filho_pede_ajuda", "peso": 3,
+    "id": "filho_pede_ajuda", "peso": 7,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [40, 95],
@@ -874,7 +874,7 @@
     "ator": ["filho"],
     "idade": [50, 110],
     "condicoes": { "marcas": ["pai_mae"], "ator.vinculo": { "max": 45 } },
-    "peso": 12,
+    "peso": 48,
     "texto": "{ator} quase não liga. As visitas viraram mensagens; as mensagens viraram figurinhas de bom-dia.",
     "resumo": "ficou longe de {ator}",
     "escolhas": [
@@ -901,7 +901,7 @@
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["pet"],
-    "peso": 10, "idade": [8, 100],
+    "peso": 24, "idade": [8, 100],
     "condicoes": { "pet.idade": { "min": 9 }, "pet.saude": { "max": 70 } },
     "texto": "{pet} está velhinh{pet:o|a}: [dorme o dia inteiro|não sobe mais no sofá|late para a porta sem ninguém]. O veterinário falou em remédio para a vida toda.",
     "resumo": "{ator.quem} envelheceu",

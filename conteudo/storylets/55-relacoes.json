@@ -195,7 +195,7 @@
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },
   {
-    "id": "amor_quadro_de_tarefas",
+    "id": "amor_quadro_de_tarefas", "peso": 4,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -298,7 +298,7 @@
     ]
   },
   {
-    "id": "filho_briga_na_escola",
+    "id": "filho_briga_na_escola", "peso": 4,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -386,7 +386,7 @@
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [40, 85],
-    "peso": 3,
+    "peso": 18,
     "condicoes": {
       "marcas": ["pai_mae"],
       "ator.idade": { "min": 22, "max": 45 },
@@ -559,7 +559,7 @@
         }
       }
     ],
-    "peso": 12
+    "peso": 21
   },
   {
     "id": "filho_primeiro_salario",

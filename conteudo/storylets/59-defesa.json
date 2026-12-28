@@ -82,7 +82,7 @@
     "idade": [16, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.guerra"] },
-    "peso": 10,
+    "peso": 17,
     "texto": "Com a guerra contra os {ator.paises}, o mercado limitou o arroz, o óleo e a gasolina: duas unidades por CPF e fila desde as cinco da manhã. O vizinho do 302 já tem um quartinho só de lata.",
     "resumo": "viveu o racionamento da guerra",
     "escolhas": [
@@ -117,7 +117,7 @@
     "idade": [18, 60],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.guerra"], "cargo": false, "renda": { "min": 1 }, "patrimonio": { "max": 3000000 }, "semMarcas": ["aposentado"] },
-    "peso": 10,
+    "peso": 60,
     "texto": "A fábrica de [panelas|autopeças|geladeiras] da cidade virou fábrica de munição para a guerra contra os {ator.paises}: hora extra em dobro, turno da noite e ninguém fala do que sai pelo portão dos fundos.",
     "resumo": "teve a chance de um turno extra numa fábrica de munição",
     "escolhas": [
@@ -170,7 +170,7 @@
     "id": "o_veterano",
     "idade": [21, 95],
     "condicoes": { "marcaHa": [{ "marca": "veterano", "min": 3, "max": 40 }], "pais.guerra": false },
-    "peso": 5,
+    "peso": 9,
     "texto": "Num churrasco, alguém que nunca saiu do bairro pergunta como foi a guerra. A carne chiando na grelha faz um barulho parecido com outra coisa.",
     "resumo": "ouviu uma pergunta sobre a guerra num churrasco",
     "escolhas": [
@@ -230,7 +230,7 @@
     "id": "quartel_sem_verba",
     "idade": [18, 60],
     "condicoes": { "carreira": "militar", "pais.pol_defesa": { "max": 0 } },
-    "peso": 4,
+    "peso": 16,
     "texto": "Com a defesa desmobilizada, o quartel cortou o treino de tiro, o rancho de sábado e a promoção da sua turma. O caminhão do batalhão anda empurrado, e o coronel chama isso de \"exercício\".",
     "resumo": "viu o quartel ficar sem verba",
     "escolhas": [

@@ -35,7 +35,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - **Voltar a estudar depois dos 30** dava o diploma na hora, sem estudar. Agora abre a matrícula, e a formatura tardia vira marco: ela quase nunca acontecia (1 em 1.600 vidas).
 - **Medicina leva seis anos**, como a cena já dizia; antes, quatro.
 - **Conteúdo (`76-faculdade.json`):** 24 histórias, com uma cena para cada um dos seis cursos. As cenas têm anos próprios, porque os da faculdade eram ocupados quase só por marcos de outras coisas.
-- **A escala dos pesos:** as cenas de ofício e de curso pesavam o triplo das outras e tomavam a vez das histórias raras (uma delas, a da dívida contada ao par, sumiu em 10.000 vidas). Elas voltaram à escala, e 34 histórias que cabem em pouca gente ganharam peso para aparecer quando cabem.
+- **A escala dos pesos:** as cenas de ofício e de curso pesavam o triplo das outras e tomavam a vez das histórias raras (uma delas, a da dívida contada ao par, sumiu em 10.000 vidas). Elas voltaram à escala, e 34 histórias que cabem em pouca gente ganharam peso para aparecer quando cabem. Depois, `scripts/raras.ts` mediu em quantas vidas cada história cabia e em quantas acontecia, e 200 ajustes de peso fizeram as raras aparecerem perto de quatro vezes mais (de 253 para 964 em 2.800 vidas).
 - **A catraca (`scripts/catraca.json`):** a dinastia que já quebrou uma vez volta em toda auditoria.
 - **Medida (1.600 vidas):** quem passa pela faculdade vive em média 3,5 histórias dela, da entrada ao reencontro. Testes em `test/faculdade.test.ts`.
 

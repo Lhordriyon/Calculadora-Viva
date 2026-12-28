@@ -645,7 +645,7 @@
     "id": "vereador",
     "idade": [33, 60],
     "condicoes": { "marcas": ["politizado"] },
-    "peso": 3,
+    "peso": 10,
     "valores": { "campanha": 8000 },
     "escala": { "referencia": 2000000, "teto": 3000000 },
     "texto": "O partido do bairro te convida para ser candidat{o|a} a vereador{|a}. Dizem que você \"tem jeito com as pessoas\". Você tem jeito com o grupo da família, no máximo.",
@@ -797,7 +797,7 @@
     "id": "fim_carreira",
     "idade": [32, 37],
     "condicoes": { "marcas": ["profissional"] },
-    "peso": 48,
+    "peso": 90,
     "texto": "Seu joelho começou a reclamar mais que a torcida adversária. Talvez seja hora de pendurar as chuteiras.",
     "resumo": "chegou ao fim da carreira no futebol",
     "escolhas": [

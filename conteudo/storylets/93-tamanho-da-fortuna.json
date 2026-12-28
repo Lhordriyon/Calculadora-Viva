@@ -74,7 +74,7 @@
       25,
       95
     ],
-    "peso": 12,
+    "peso": 29,
     "repetivel": true,
     "intervalo": 12,
     "condicoes": {
@@ -388,7 +388,7 @@
       25,
       99
     ],
-    "peso": 8,
+    "peso": 32,
     "condicoes": {
       "patrimonio": {
         "min": 50000000000
@@ -498,7 +498,7 @@
       30,
       99
     ],
-    "peso": 3,
+    "peso": 4,
     "condicoes": {
       "patrimonio": {
         "min": 10000000000

@@ -448,7 +448,7 @@
     ]
   },
   {
-    "id": "irmao_separou",
+    "id": "irmao_separou", "peso": 2,
     "tipo": "npc",
     "ator": ["irmao"],
     "idade": [20, 90],

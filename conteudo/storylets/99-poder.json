@@ -260,7 +260,7 @@
     ]
   },
   {
-    "id": "decreto_da_economia",
+    "id": "decreto_da_economia", "peso": 6,
     "idade": [35, 99],
     "condicoes": { "cargo": ["presidente", "rei", "ditador"] },
     "repetivel": true,
@@ -423,7 +423,7 @@
     ]
   },
   {
-    "id": "regra_sob_medida",
+    "id": "regra_sob_medida", "peso": 4,
     "idade": [25, 90],
     "condicoes": { "influencia": { "min": 35 }, "empresa.valor": { "min": 1000000 } },
     "texto": "Um ministro, num jantar, oferece uma \"regulamentação moderna\" para o seu setor. Ela coincide, palavra por palavra, com o que a sua empresa precisa.",
@@ -484,7 +484,7 @@
   },
   {
     "id": "cade_investiga",
-    "peso": 9, "idade": [25, 95],
+    "peso": 54, "idade": [25, 95],
     "condicoes": { "marcas": ["empresa.truste"], "empresa.pais": false },
     "texto": "O órgão de defesa da concorrência abriu investigação contra {empresa:o|a} {empresa}: depois de tantas compras, ela domina o mercado. Pode haver multa ou divisão da empresa.",
     "resumo": "teve a empresa investigada por monopólio",
@@ -528,7 +528,7 @@
   },
   {
     "id": "jornal_e_o_aliado",
-    "peso": 9, "idade": [25, 95],
+    "peso": 15, "idade": [25, 95],
     "condicoes": { "algumaMarca": ["jornal", "emissora", "radio"] },
     "repetivel": true,
     "intervalo": 5,

@@ -416,7 +416,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 6,
+    "peso": 14,
     "texto": "A frente popular está no governo em que você votou. A pobreza está em {pais.pobreza}%, o posto ganhou médico, e o imposto de quem ganha mais ganhou um dígito. Eles fazem o que prometeram, inclusive a parte que dói.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -626,7 +626,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 6,
+    "peso": 14,
     "texto": "A coalizão dos costumes, em que você votou, trouxe viatura para a praça e tirou a verba da biblioteca. O domingo ficou mais calmo; a tarde de terça, mais comprida.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -674,7 +674,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 6,
+    "peso": 10,
     "texto": "A aliança da ordem, em que você votou, encheu as ruas de viatura: a violência está em {pais.violencia} homicídios por 100 mil. A escola do bairro, em compensação, ficou sem professor de matemática.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -1520,7 +1520,7 @@
     "condicoes": { "pais.governo": "voce", "popularidade": { "max": 45 } },
     "repetivel": true,
     "intervalo": 3,
-    "peso": 4,
+    "peso": 10,
     "texto": "A oposição foi à TV dizer que o país está um caos, e os números ajudam: desemprego de {pais.desemprego}%, inflação de {pais.inflacao}%. A sua aprovação está em {eu.popularidade}%.",
     "resumo": "respondeu à oposição com a aprovação em queda",
     "escolhas": [
@@ -1553,7 +1553,7 @@
     "condicoes": { "pais.governo": "voce", "pais.divida": { "min": 85 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 4,
+    "peso": 8,
     "texto": "O ministro da Fazenda entra com uma planilha vermelha: a dívida passou de {pais.divida}% do PIB. \"Ou a gente corta, ou o mercado corta pela gente.\"",
     "resumo": "decidiu o que fazer com a dívida do governo",
     "escolhas": [
@@ -1589,7 +1589,7 @@
     "condicoes": { "pais.governo": "voce", "pais.violencia": { "min": 21 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 4,
+    "peso": 5,
     "texto": "Uma chacina virou manchete no mundo inteiro: o país tem {pais.violencia} homicídios por 100 mil, e todo mundo quer saber o que você vai fazer.",
     "resumo": "teve que responder à violência que virou manchete",
     "escolhas": [
@@ -1622,7 +1622,7 @@
     "condicoes": { "pais.governo": "voce", "pais.desemprego": { "min": 9.5 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 4,
+    "peso": 7,
     "texto": "As centrais convocaram greve geral contra o desemprego de {pais.desemprego}%. O país parou; o seu telefone, não.",
     "resumo": "enfrentou uma greve geral no governo",
     "escolhas": [

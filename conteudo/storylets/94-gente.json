@@ -117,7 +117,7 @@
     ]
   },
   {
-    "id": "celular_dos_pais",
+    "id": "celular_dos_pais", "peso": 4,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [25, 75],
@@ -202,7 +202,7 @@
     "ator": ["pai", "mae"],
     "idade": [18, 70],
     "condicoes": { "ator.traco": ["ausente", "gastador", "brigao", "piadista"], "semMarcas": ["meio_irmao"] },
-    "peso": 1,
+    "peso": 2,
     "texto": "Num almoço de família, depois do segundo copo, {ator.quem} contou um segredo antigo: você tem [um meio-irmão|uma meia-irmã] que mora em outra cidade e que nunca soube de você.",
     "resumo": "descobriu que tinha um meio-irmão de quem nunca soube",
     "escolhas": [
@@ -318,7 +318,7 @@
     "ator": ["amigo"],
     "idade": [28, 70],
     "condicoes": { "ator.vinculo": { "min": 30 } },
-    "peso": 1,
+    "peso": 4,
     "texto": "{ator} ficou ric{ator:o|a}: [vendeu uma empresa de aplicativo|ganhou um processo antigo|acertou na cripto]. Agora tem casa com piscina e um grupo novo de amigos com nomes compostos.",
     "resumo": "viu {ator} ficar ric{ator:o|a}",
     "escolhas": [
@@ -360,7 +360,7 @@
     "ator": ["filho"],
     "idade": [38, 75],
     "condicoes": { "ator.idade": { "min": 17, "max": 28 } },
-    "peso": 6,
+    "peso": 7,
     "texto": "{ator} quer fazer [um curso de piloto|intercâmbio de um ano|uma pós no exterior|uma faculdade particular de medicina] e trouxe uma planilha com o custo, que você leu duas vezes.",
     "resumo": "teve que decidir se pagava um curso caro para {ator}",
     "escolhas": [
@@ -399,7 +399,7 @@
     "ator": ["filho"],
     "idade": [36, 80],
     "condicoes": { "ator.idade": { "min": 17, "max": 35 } },
-    "peso": 2,
+    "peso": 12,
     "texto": "{ator} vai trazer alguém para o almoço de domingo: \"é sério\", avisou. Você já limpou a casa duas vezes e ensaiou três perguntas.",
     "resumo": "conheceu o namoro sério de {ator}",
     "escolhas": [
@@ -544,7 +544,7 @@
     "ator": ["filho"],
     "idade": [40, 85],
     "condicoes": { "ator.idade": { "min": 19, "max": 40 }, "empresa.valor": true, "semMarcas": ["filho_na_empresa"] },
-    "peso": 3,
+    "peso": 18,
     "texto": "{ator} quer trabalhar n{empresa:o|a} {empresa}. Diz que é pela experiência; você desconfia que é pelo almoço de graça. Os funcionários antigos estão de olho.",
     "resumo": "teve que decidir se {ator} trabalharia na empresa",
     "escolhas": [

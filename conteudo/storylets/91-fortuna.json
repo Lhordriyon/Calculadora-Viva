@@ -181,7 +181,7 @@
     "id": "lista_dos_mais_ricos",
     "idade": [25, 95],
     "condicoes": { "patrimonio": { "min": 1000000000 } },
-    "peso": 3,
+    "peso": 5,
     "texto": "Uma revista de negócios pôs você na lista dos mais ricos do país, com uma foto sua de oito anos atrás e um patrimônio estimado de {patrimonio}.",
     "resumo": "entrou na lista dos mais ricos do país",
     "escolhas": [
