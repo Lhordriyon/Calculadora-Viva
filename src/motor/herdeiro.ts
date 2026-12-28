@@ -747,7 +747,9 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   abertura.resumo = espolio.deixou >= 1 ? `herdou ${formatarDinheiro(espolio.deixou)} da família` : 'começou sem herança';
   // Quem está na vida nova ganha número e ocupação desde o começo dela (a identidade de pessoas).
   // Na vida nova, cada pessoa ganha número de novo (o livro antigo ficou para trás, e com ele quem ocupou cada papel).
+  // O par e o filho que a montagem criou já tinham ocupado o papel com o número antigo: esse registro sai junto.
   for (const en of Object.values(e.entidades)) delete en.pessoa;
+  delete e.ocupacoes;
   registrarPessoas(e, 0);
   lancar(e, abertura, daAbertura);
   // A influência começa onde a vida nova está (patrimônio, bens, linhagem), não do zero.

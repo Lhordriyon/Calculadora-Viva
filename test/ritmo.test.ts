@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { anosDeCalmaria, pressaRecente, ritmoDaIdade } from '../src/motor/agon.ts';
+import { quemEsperava } from '../src/motor/diretor.ts';
+import { continuarComoHerdeiro } from '../src/motor/herdeiro.ts';
 import { fatorDoCansaco, oQueCansou, pressasDepoisDe, semLer } from '../src/motor/krisis.ts';
 import { novaMemoria } from '../src/motor/memoria.ts';
+import { morrer } from '../src/motor/morte.ts';
 import { motivoDoNomos } from '../src/motor/nomos.ts';
+import { criarPersonagem } from '../src/motor/pessoas.ts';
 import { AGON, KRISIS, ritmo } from '../src/motor/regras.ts';
 import type { Entrada, EstadoVida } from '../src/motor/tipos.ts';
 import { nascer } from '../src/motor/vida.ts';
@@ -69,5 +73,46 @@ describe('Nomos: o portão', () => {
     e.entidades['mae']!.vivo = true;
     expect(motivoDoNomos(e, { s, ator: 'mae', causas: [] })).toBeNull();
     expect(motivoDoNomos(e, { s, ator: 'mae', causas: [e.proximoId + 4] })).toMatch(/causa/);
+  });
+});
+
+describe('A história marcada é de uma pessoa, não de um papel', () => {
+  const cena = c.porId.get('a_volta_de_quem_tentou')!;
+  const comAmor = (): { e: EstadoVida; item: { evento: string; ano: number; origem: number; ator: string } } => {
+    const e = comIdade(30);
+    const chegada = decisao(e, 28);
+    e.historico.push(chegada);
+    criarPersonagem(e, c, 'amor', []);
+    const marcou = decisao(e, 29);
+    e.historico.push(marcou);
+    return { e, item: { evento: cena.id, ano: e.ano, origem: marcou.id, ator: 'amor' } };
+  };
+  it('quem continua no papel vive a história; quem virou ex a leva junto, e o amor novo não a herda', () => {
+    const { e, item } = comAmor();
+    expect(quemEsperava(e, cena, item)).toBe('amor');
+    const antigo = e.entidades['amor']!.pessoa;
+    e.historico.push(decisao(e, 30));
+    criarPersonagem(e, c, 'amor', []);
+    const agora = quemEsperava(e, cena, item);
+    expect(agora).not.toBe('amor');
+    expect(e.entidades[agora!]!.pessoa).toBe(antigo);
+  });
+  it('na vida de quem herda, cada papel tem um dono só, com o número de hoje', () => {
+    for (let semente = 1; semente <= 30; semente++) {
+      const e = nascer(c, { semente, ano: 2026 });
+      e.idade = 60;
+      e.ano += 60;
+      criarPersonagem(e, c, 'filho', []);
+      e.entidades['filho']!.nascimento = e.ano - 30;
+      morrer(e, c);
+      const h = continuarComoHerdeiro(e, c);
+      for (const o of h.ocupacoes ?? []) expect(h.entidades[o.papel]?.pessoa).toBe(o.pessoa);
+    }
+  });
+  it('quem saiu da vida leva a história embora, e a cena que não fala de ninguém acontece do mesmo jeito', () => {
+    const { e, item } = comAmor();
+    delete e.entidades['amor'];
+    expect(quemEsperava(e, cena, item)).toBeNull();
+    expect(quemEsperava(e, c.porId.get('adocao_chegou'), item)).toBeUndefined();
   });
 });

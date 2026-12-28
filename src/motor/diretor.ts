@@ -19,10 +19,11 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import { PESO_DO_PROJETO } from './regras.ts';
+import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
 import { aceitaMorto, atoresPossiveis, elegivel, instanciaDe, cabeAqui } from './storylets.ts';
-import type { EstadoVida, MemoriaJogador } from './tipos.ts';
+import type { EstadoVida, ItemAgenda, MemoriaJogador } from './tipos.ts';
 
 export interface Candidato {
   s: Storylet;
@@ -98,13 +99,38 @@ export function escolherDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogado
   return null;
 }
 
+/**
+ * De quem é a história marcada: a agenda anota o papel, e a história é da pessoa que o ocupava quando ela foi marcada.
+ * Quem mudou de papel (o amor que virou ex) leva a história junto, se ela couber no papel novo; quem saiu da vida leva
+ * embora (null); quem chegou depois não herda a história do outro. A cena que não fala de ninguém acontece sem ator.
+ */
+export function quemEsperava(e: EstadoVida, s: Storylet | undefined, item: ItemAgenda): string | undefined | null {
+  const papel = item.ator;
+  if (!papel || !s) return papel;
+  const sem = s.ator ? null : undefined;
+  const aqui = e.entidades[papel];
+  // A revelação e a briga nascem de quem está nos dois papéis agora; sem origem, só resta o papel.
+  if (item.fonte !== undefined || item.origem === null || (aqui && aqui.pessoa === undefined)) return aqui ? papel : sem;
+  // A ocupação que a própria entrada muda vale a partir da seguinte (o amor que chegou nela); vago, era de quem saiu nela.
+  const chave = quemOcupava(e, papel, item.origem + 1) ?? quemOcupava(e, papel, item.origem);
+  if (!chave || !chave.startsWith('#') || chave === `#${aqui?.pessoa}`) return aqui ? papel : sem;
+  const novo = Object.keys(e.entidades).find((id) => `#${e.entidades[id]!.pessoa}` === chave);
+  if (novo && s.ator && atoresPossiveis(s, e).includes(novo)) return novo;
+  return sem;
+}
+
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => Number(respostaDaSucessao(y.evento)) - Number(respostaDaSucessao(x.evento)) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
     const s = c.porId.get(item.evento);
-    const ator = item.ator;
+    const quem = quemEsperava(e, s, item);
+    if (quem === null) {
+      e.agenda.splice(e.agenda.indexOf(item), 1);
+      continue;
+    }
+    const ator = quem;
     // Quem contou o segredo precisa ainda estar na vida para a revelação falar dela; sem isso, ela não acontece.
     const comFonte = !item.fonte || e.entidades[item.fonte] !== undefined;
     if (!agendado && s && comFonte && elegivel(s, e, ator) && (!ator || e.entidades[ator]?.vivo !== false || aceitaMorto(s))) {
