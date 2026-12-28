@@ -17,7 +17,7 @@ import { ehOperacaoDeUnidade, motivoParaNaoOperarUnidade, operarUnidade, type Op
 import { ehOperacaoDeGovernanca, motivoParaNaoOperarGovernanca, operarGovernanca, type OperacaoGovernanca } from './governanca.ts';
 import { ATIVOS, LIQUIDEZ, PADROES, PERFIL_PADRAO, PERFIS, type Ativo, type Fase, type Padrao, type Perfil } from './constantes.ts';
 import { investidoDe } from './campos.ts';
-import { desdeQuandoOpera, doTempo, HOJE } from './tempo.ts';
+import { desdeQuandoOpera, doTempo, falarComoNaEpoca, HOJE } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { acertarCaixaDeQuemJoga, anotarCaixa, caixaDe, distribuir, padraoDe, resgatarDe } from './economia.ts';
 import { ehOperacaoDeBem, motivoParaNaoOperarBem, operarBem, type OperacaoBem } from './bens.ts';
@@ -191,6 +191,13 @@ export function operar(e: EstadoVida, deHoje: Conteudo, op: Operacao): Entrada {
   const c = doTempo(deHoje, e.ano);
   const motivo = motivoParaNaoOperar(e, c, op);
   if (motivo) throw new Error(`Operação impossível: ${motivo}.`);
+  const inicio = e.historico.length;
+  const h = comSorteioProprio(e, c, op);
+  falarComoNaEpoca(e, c, inicio);
+  return h;
+}
+
+function comSorteioProprio(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   // Cada operação do ano tem o próprio sorteio: comprar um relógio não muda a resposta da vaga nem a herança.
   // Cada edital tem o dele, em qualquer ordem: disputar um não decide o outro.
   if (op.tipo === 'frente' && op.acao === 'lance') return comRamo(e, `${e.ano}:lance:${op.id}`, () => executarOperacao(e, c, op));

@@ -75,7 +75,7 @@ export const ESTATISTICAS = ['crescimento', 'desemprego', 'inflacao', 'juros', '
 export type Estatistica = (typeof ESTATISTICAS)[number];
 
 export { fronteiraEm, indiceDeSalarios } from './campos.ts';
-import { fronteiraEm } from './campos.ts';
+import { fronteiraEm, genteEm } from './campos.ts';
 const limitar = (v: number, min: number, max: number): number => (v < min ? min : v > max ? max : v);
 /** As estatísticas andam de décimo em décimo (o livro e a folha ficam legíveis). */
 const arred = (v: number): number => Math.round(v * 10) / 10 || 0;
@@ -245,7 +245,7 @@ export function proximaEleicaoGeral(ano: number): number {
 /** Crescimento para onde a economia volta: as políticas, a escola de uma geração, a tecnologia de uma década, a dívida e a violência. */
 export function potencialDe(e: EstadoVida, c: Conteudo): number {
   const n = e.entidades['pais']!.n;
-  const impulsos = efeitoDasPoliticas(e, c, 'potencial') + efeitoNoPais(e, 'potencial') + 0.015 * ((n['educacao'] ?? 50) - 50) + PESQUISA.potencial * ((n['tecnologia'] ?? 50) - 50);
+  const impulsos = efeitoDasPoliticas(e, c, 'potencial') + efeitoNoPais(e, 'potencial') + 0.015 * ((n['educacao'] ?? 50) + atrasoDaEpoca(e.ano).educacao - 50) + PESQUISA.potencial * ((n['tecnologia'] ?? 50) - 50);
   // Escola, ciência, obra e imposto baixo empurram a mesma porta: depois de um ponto, cada empurrão a mais vale um quinto.
   const estrutura = impulsos <= PORTA_DO_CRESCIMENTO ? impulsos : PORTA_DO_CRESCIMENTO + (impulsos - PORTA_DO_CRESCIMENTO) / 5;
   return (
@@ -283,6 +283,15 @@ function selic(inflacao: number, hiato: number, divida: number): number {
  * trouxe) e as estatísticas perto de onde as políticas dele levam, com a sorte
  * do momento. Sem entrada no livro: é o mundo em que se nasce.
  */
+/**
+ * De quanto mais longe o país do passado partia (I-296): em 1900, a saúde e a escola públicas mal existiam e a maioria era
+ * pobre. Encolhe um tanto por ano e some em 2026. É uma leitura do jogo, na escala das folhas, não um dado do ano.
+ */
+export function atrasoDaEpoca(ano: number): { saude: number; educacao: number; pobreza: number } {
+  const longe = Math.max(0, 2026 - ano) / 126;
+  return { saude: 25 * longe, educacao: 35 * longe, pobreza: 40 * longe };
+}
+
 export function paisInicial(e: EstadoVida, c: Conteudo): void {
   const pais = e.entidades['pais']!;
   const n = pais.n;
@@ -298,7 +307,8 @@ export function paisInicial(e: EstadoVida, c: Conteudo): void {
   const inflacao = limitar(META_DE_INFLACAO + 0.35 * (g - pot) + normal(r, 0, 1.2), 1, 15);
   const primario = efeito('receita') - efeito('gasto') - (gov.gasto ?? 0);
   const divida = limitar(DIVIDA_DE_EQUILIBRIO - primario / REACAO_FISCAL + normal(r, 0, 8), 20, 160);
-  const pobreza = limitar(25 + efeito('pobreza') + 1.2 * (u - DESEMPREGO_NATURAL), 5, 60);
+  const antes = atrasoDaEpoca(e.ano);
+  const pobreza = limitar(25 + antes.pobreza + efeito('pobreza') + 1.2 * (u - DESEMPREGO_NATURAL), 5, 60 + antes.pobreza);
   Object.assign(n, {
     crescimento: arred(g),
     desemprego: arred(u),
@@ -306,10 +316,10 @@ export function paisInicial(e: EstadoVida, c: Conteudo): void {
     juros: arred(selic(inflacao, g - pot, divida)),
     divida: arred(divida),
     pobreza: arred(pobreza),
-    violencia: arred(limitar(22 + 0.3 * (pobreza - 25) + efeito('violencia'), 5, 60)),
-    saude: arred(limitar(50 + efeito('saude') + normal(r, 0, 3), 10, 90)),
+    violencia: arred(limitar(22 + 0.3 * (pobreza - antes.pobreza - 25) + efeito('violencia'), 5, 60)),
+    saude: arred(limitar(50 - antes.saude + efeito('saude') + normal(r, 0, 3), 10, 90)),
     // A escola muda devagar: o governo de agora só fez parte do caminho.
-    educacao: arred(limitar(50 + 0.6 * efeito('educacao') + normal(r, 0, 3), 10, 90)),
+    educacao: arred(limitar(50 - antes.educacao + 0.6 * efeito('educacao') + normal(r, 0, 3), 10, 90)),
     aprovacao: arred(limitar(normal(r, 50, 8), 15, 85)),
   });
   n['tecnologia'] = tecnologiaDeQuemNasce(e, c);
@@ -325,7 +335,7 @@ export function paisInicial(e: EstadoVida, c: Conteudo): void {
  */
 function tecnologiaDeQuemNasce(e: EstadoVida, c: Conteudo): number {
   const n = e.entidades['pais']!.n;
-  return arred(limitar(50 + 0.6 * efeitoDasPoliticas(e, c, 'tecnologia') + PESQUISA.educacao * ((n['educacao'] ?? 50) - 50), 10, 90));
+  return arred(limitar(50 + 0.6 * efeitoDasPoliticas(e, c, 'tecnologia') + PESQUISA.educacao * ((n['educacao'] ?? 50) + atrasoDaEpoca(e.ano).educacao - 50), 10, 90));
 }
 
 /** O save de antes da pesquisa (bloco D): a ciência do governo de agora e a tecnologia que ela e a escola levam. */
@@ -360,8 +370,10 @@ function migrarDefesa(e: EstadoVida, c: Conteudo): void {
  * num tamanho que depende da saúde e da pobreza, em vez de cair 0,35% ao ano para sempre.
  */
 export function taxaDaPopulacao(ano: number, saude = 50, pobreza = 25, populacao: number = PAIS_EM_2026.populacao): number {
-  const base = Math.max(DEMOGRAFIA.piso, DEMOGRAFIA.taxa2026 - DEMOGRAFIA.porAno * (ano - 2026));
-  const espaco = DEMOGRAFIA.porEspaco * Math.log(PAIS_EM_2026.populacao / Math.max(1, populacao));
+  // Antes de 2026, o ritmo é o dos censos, e a gente a mais ou a menos volta para ele.
+  const passado = ano < 2026;
+  const base = passado ? 100 * (genteEm(ano) / genteEm(ano - 1) - 1) : Math.max(DEMOGRAFIA.piso, DEMOGRAFIA.taxa2026 - DEMOGRAFIA.porAno * (ano - 2026));
+  const espaco = DEMOGRAFIA.porEspaco * Math.log((passado ? genteEm(ano) : PAIS_EM_2026.populacao) / Math.max(1, populacao));
   return base + DEMOGRAFIA.porSaude * (saude - 50) + DEMOGRAFIA.porPobreza * (pobreza - 25) + espaco;
 }
 
@@ -414,22 +426,18 @@ export function iniciarNumeros(e: EstadoVida): void {
   // O caminho comum desde 2026, com políticas médias: cada pessoa persegue a renda potencial, e a gente segue a demografia.
   let porPessoa: number = PAIS_EM_2026.pib / PAIS_EM_2026.populacao;
   let populacao: number = PAIS_EM_2026.populacao;
-  const passo = e.ano >= 2026 ? 1 : -1;
-  for (let ano = 2026; ano !== e.ano; ano += passo) {
-    if (passo > 0) {
-      const fronteira = 100 * (fronteiraEm(ano + 1) / fronteiraEm(ano) - 1);
-      porPessoa *= 1 + (fronteira + LONGO_PRAZO.convergencia * Math.log(rendaPotencialComum(ano + 1) / porPessoa)) / 100;
-      populacao *= 1 + taxaDaPopulacao(ano + 1, 50, 25, populacao) / 100;
-    } else {
-      // Para trás (quem começa antes de 2026): os 2% de sempre, sem a população.
-      const taxa = taxaDaPopulacao(ano) / 100;
-      porPessoa /= 1 + (CRESCIMENTO_POTENCIAL - taxa * 100) / 100;
-      populacao /= 1 + taxa;
-    }
+  if (e.ano < 2026) {
+    porPessoa *= fronteiraEm(e.ano);
+    populacao = genteEm(e.ano);
+  }
+  for (let ano = 2026; ano < e.ano; ano++) {
+    const fronteira = 100 * (fronteiraEm(ano + 1) / fronteiraEm(ano) - 1);
+    porPessoa *= 1 + (fronteira + LONGO_PRAZO.convergencia * Math.log(rendaPotencialComum(ano + 1) / porPessoa)) / 100;
+    populacao *= 1 + taxaDaPopulacao(ano + 1, 50, 25, populacao) / 100;
   }
   n['pib'] = Math.round(porPessoa * populacao);
   n['populacao'] = Math.round(populacao);
-  n['renda_potencial'] = Math.round(e.ano >= 2026 ? rendaPotencialComum(e.ano) : porPessoa * LONGO_PRAZO.nivel);
+  n['renda_potencial'] = Math.round(rendaPotencialComum(e.ano));
 }
 
 /** Um país de antes do país vivo (save antigo): as estatísticas típicas da fase que ele tinha, com o centrão no governo. */
@@ -674,15 +682,16 @@ export function alvosDoPais(
   tecnologia: number,
 ): { pobreza: number; violencia: number; saude: number; educacao: number; tecnologia: number; defesa: number } {
   const efeito = (k: EfeitoDePolitica): number => efeitoDasPoliticas(e, c, k);
+  const antes = atrasoDaEpoca(e.ano);
   return {
-    pobreza: 25 + efeito('pobreza') + efeitoNoPais(e, 'pobreza') + 1.2 * (desemprego - DESEMPREGO_NATURAL),
+    pobreza: 25 + antes.pobreza + efeito('pobreza') + efeitoNoPais(e, 'pobreza') + 1.2 * (desemprego - DESEMPREGO_NATURAL),
     // A violência anda com a desigualdade (o Gini resume a pobreza e a escola).
-    violencia: 22 + 60 * (indicadoresDoPais({ id: 'pais', tipo: 'jurisdicao', nome: '', n: { pobreza, educacao }, t: {}, q: {} }).gini - 0.52) + efeito('violencia') + efeitoNoPais(e, 'violencia'),
+    violencia: 22 + 60 * (indicadoresDoPais({ id: 'pais', tipo: 'jurisdicao', nome: '', n: { pobreza: pobreza - antes.pobreza, educacao: educacao + antes.educacao }, t: {}, q: {} }).gini - 0.52) + efeito('violencia') + efeitoNoPais(e, 'violencia'),
     // A pesquisa cura: a tecnologia acima de 50 puxa a saúde pública junto.
-    saude: 50 + efeito('saude') + efeitoNoPais(e, 'saude') - 0.2 * Math.max(0, divida - 100) + PESQUISA.saude * (tecnologia - 50),
-    educacao: 50 + efeito('educacao') + efeitoNoPais(e, 'educacao'),
+    saude: 50 - antes.saude + efeito('saude') + efeitoNoPais(e, 'saude') - 0.2 * Math.max(0, divida - 100) + PESQUISA.saude * (tecnologia - 50),
+    educacao: 50 - antes.educacao + efeito('educacao') + efeitoNoPais(e, 'educacao'),
     // Escola boa forma quem pesquisa: a ciência do governo e a escola levam a tecnologia.
-    tecnologia: 50 + efeito('tecnologia') + efeitoNoPais(e, 'tecnologia') + PESQUISA.educacao * (educacao - 50),
+    tecnologia: 50 + efeito('tecnologia') + efeitoNoPais(e, 'tecnologia') + PESQUISA.educacao * (educacao + antes.educacao - 50),
     // O quartel equipado: a defesa do governo e a tecnologia, que arma melhor.
     defesa: 50 + efeito('defesa') + efeitoNoPais(e, 'defesa') + DEFESA.tecnologia * (tecnologia - 50),
   };
@@ -694,7 +703,7 @@ export function rumoDoPais(e: EstadoVida, c: Conteudo): { potencial: number; nat
   const alvos = alvosDoPais(e, c, n['desemprego'] ?? DESEMPREGO_NATURAL, n['pobreza'] ?? 25, n['educacao'] ?? 50, n['divida'] ?? DIVIDA_DE_EQUILIBRIO, n['tecnologia'] ?? 50);
   return {
     potencial: potencialDe(e, c),
-    natural: DESEMPREGO_NATURAL - 0.03 * ((n['educacao'] ?? 50) - 50),
+    natural: DESEMPREGO_NATURAL - 0.03 * ((n['educacao'] ?? 50) + atrasoDaEpoca(e.ano).educacao - 50),
     primario: primarioDe(e, c),
     ...alvos,
   };
@@ -812,7 +821,7 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
   const g = vivido?.[0] ?? limitar(pot + PERSISTENCIA_DO_CRESCIMENTO * (g0 - pot) + choque + 0.6 * impulso - 0.12 * (i0 - pi0 - JURO_REAL_NEUTRO - 0.5) + MOEDA.noCrescimento * moedaNaProducao(e), -9, 12);
   const hiato = g - pot;
   // Desemprego: volta para o natural (menor com escola boa) e cai quando a economia cresce acima do potencial.
-  const natural = DESEMPREGO_NATURAL - 0.03 * (edu0 - 50);
+  const natural = DESEMPREGO_NATURAL - 0.03 * (edu0 + atrasoDaEpoca(e.ano).educacao - 50);
   const u = limitar(natural + 0.6 * (u0 - natural) - 0.45 * hiato, 3, 25);
   // Inflação: metade da do ano passado, metade da meta, mais a economia quente, o empurrão e a dívida que ninguém acredita.
   // E o dólar que subiu (o importado fica caro) e a tarifa na fronteira.
@@ -869,7 +878,7 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
     inflacao: pi,
     juros: i,
     divida: d,
-    pobreza: limitar(pob, 2, 70),
+    pobreza: limitar(pob, 2, 70 + atrasoDaEpoca(e.ano).pobreza / 2),
     violencia: limitar(vio, 2, 80),
     saude: limitar(sau, 5, 95),
     educacao: limitar(edu, 5, 95),

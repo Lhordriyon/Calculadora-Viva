@@ -155,7 +155,7 @@ function Estatisticas({ vida, conteudo }: Pick<Props, 'vida' | 'conteudo'>) {
         const tom = def.bom === 0 || !seta ? '' : (d > 0) === (def.bom > 0) ? 'bom' : 'ruim';
         return (
           <div class="estatistica" key={k}>
-            <dt>{def.nome}</dt>
+            <dt>{vida.ano < 1979 ? def.nome.replace(" (Selic)", "") : def.nome}</dt>
             <dd>
               <b>{def.valor(n[k] ?? 0)}</b>
               {seta && (

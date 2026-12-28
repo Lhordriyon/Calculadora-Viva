@@ -41,7 +41,8 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Quem paga as ações (I-273) e o conselho que presta contas (I-275), em 28/12
 - [x] Histórias próprias de países de verdade (I-248), a parada dos robôs (I-247) e a encomenda como contrato (I-241), em 28/12
 - [x] A medida da bolsa pela ordem (I-254) e a emenda do bairro como história (I-249), em 28/12
-- [ ] Depois: as épocas antes da indústria
+- [x] A época do lampião: nascer em 1900, com o Brasil dos censos, em 28/12
+- [ ] Depois: épocas antes de 1900
 - [x] A troca da chave do app (I-204): o aviso e o ensaio, com o sim do dono em 26/12
 - [ ] A chave nova criada pelo dono e a virada (`docs/chave-do-app.md`, passos 3 a 6)
 

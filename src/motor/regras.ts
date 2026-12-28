@@ -688,6 +688,17 @@ export const CRESCIMENTO_POTENCIAL = 2;
  * ponto por ponto (vive-se mais), e a pobreza acima de 25 soma 0,006 (famílias maiores).
  */
 export const PAIS_EM_2026 = { pib: 1.17e13, populacao: 2.13e8 } as const;
+/**
+ * O país antes de 2026, de verdade (docs/paises.md): a gente de cada censo do IBGE, em milhões, e a renda por pessoa
+ * diante da de 2026 (Banco Mundial desde 1960, em dólares constantes; antes, a série de Maddison emendada em 1980). O
+ * ponto de 2025 segura o 1,4% de 2026. Entre dois pontos, o ritmo é constante.
+ */
+export const GENTE_DE_ANTES: readonly (readonly [number, number])[] = [
+  [1872, 9.93], [1890, 14.33], [1900, 17.44], [1920, 30.64], [1940, 41.24], [1950, 51.94], [1960, 70.99], [1970, 94.51], [1980, 121.15], [1991, 146.92], [2000, 169.59], [2010, 190.76], [2022, 203.08], [2026, 213],
+];
+export const RENDA_DE_ANTES: readonly (readonly [number, number])[] = [
+  [1870, 0.09], [1900, 0.085], [1930, 0.132], [1950, 0.21], [1960, 0.263], [1970, 0.364], [1980, 0.655], [1991, 0.618], [2000, 0.69], [2010, 0.89], [2014, 0.945], [2020, 0.853], [2025, 0.98609754], [2026, 1],
+];
 export const DEMOGRAFIA = { taxa2026: 0.45, porAno: 0.022, piso: -0.35, porSaude: 0.01, porPobreza: 0.006, porEspaco: 0.5 } as const;
 /**
  * O crescimento de longo prazo (etapa 02, I-183): o PIB é gente vezes o que cada pessoa produz. O que cada pessoa

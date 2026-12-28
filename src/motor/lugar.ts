@@ -12,7 +12,7 @@
  * (entrar nela, ser a primeira). Cada um vem uma vez por vida, com a decisão que mais fez o grupo de causa.
  */
 import type { Conteudo } from './conteudo.ts';
-import { empresasDe, indicadoresDoPais, patrimonioDe, patrimonioTotal } from './campos.ts';
+import { empresasDe, fronteiraEm, indicadoresDoPais, patrimonioDe, patrimonioTotal } from './campos.ts';
 import { ATIVOS } from './constantes.ts';
 import { definirTexto, ganhar, lancar, novaEntrada, somar } from './livro.ts';
 import { fatiasDoGrupo, grupoNoMundo, maioresEmpresasDoPais, maisRicosDoPais, oPais, type NoRanking } from './mundo-das-empresas.ts';
@@ -49,7 +49,8 @@ function escalaDoPais(e: EstadoVida): { renda: number; gini: number } {
   const pais = e.entidades['pais'];
   if (!pais) return { renda: 1, gini: 1 };
   const ind = indicadoresDoPais(pais);
-  const base = PAIS_EM_2026.pib / PAIS_EM_2026.populacao;
+  // O dinheiro da vida é em reais de hoje, com cada classe do tamanho de hoje: no passado, a régua é a da época.
+  const base = (PAIS_EM_2026.pib / PAIS_EM_2026.populacao) * Math.min(1, fronteiraEm(e.ano));
   return { renda: Math.max(0.3, Math.min(5, ind.pibPerCapita / base)), gini: ind.gini / GINI_DE_HOJE };
 }
 

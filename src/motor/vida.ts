@@ -22,7 +22,7 @@ import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
 import { anoDasFrentes } from './frente-operar.ts';
 import { anoDoRastro } from './dike.ts';
 import { anoDaCrenca } from './doxa.ts';
-import { doTempo, jaExiste } from './tempo.ts';
+import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import { anoDoSaber, corpoNaEra } from './eras.ts';
 import { fatorDaVidaLonga } from './frentes.ts';
 import { anoDosHorizontes } from './horizontes.ts';
@@ -409,8 +409,9 @@ export function avancarAno(e: EstadoVida, deHoje: Conteudo, memoria?: MemoriaJog
     observador?.antes?.(id, e, x.reg);
     comRamo(e, `${e.ano}:${id}`, () => ETAPAS[id](observador?.embrulhar ? (observador.embrulhar(id, x) as Ano) : x));
     observador?.depois?.(id, e, x.reg);
-    if (x.fim) return;
+    if (x.fim) break;
   }
+  falarComoNaEpoca(e, c, x.inicio);
 }
 
 // ---------------------------------------------------------------- anos sem evento

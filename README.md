@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-%C3%89poca%20das%20chamin%C3%A9s-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1470-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1480-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -15,7 +15,20 @@
 
 ---
 
-## 🆕 A palavra e o prazo · 28/12/2026
+## 🆕 A época do lampião · 28/12/2026
+
+Agora dá para nascer em 1900 e atravessar o século inteiro.
+
+- **O começo mais antigo.** O bonde, o telegrama, o acendedor de lampiões e a rua que acaba onde acaba a luz. Em "Criar o personagem", escolha 1900.
+- **Dez histórias da época.** A carta que só você sabe ler, o fotógrafo que vem de trem uma vez por ano, a gripe de 1918, o café queimado ao lado de quem passava fome. Algumas voltam trinta anos depois.
+- **O Brasil cresce como cresceu.** A população segue os censos do IBGE, e a renda, a série histórica. Em 1900 eram 17 milhões de pessoas, quase todas pobres, com pouca escola e pouco hospital.
+- **O jogo fala como a época.** A safra sai em comboio de mulas, o policial é praça da Força Pública, e ninguém se chama Washington em 1910.
+
+**Para testar:** nasça em 1900, siga o acendedor até o último lampião e espere vinte e quatro anos.
+
+**O que ainda não veio:** épocas antes de 1900.
+
+## A palavra e o prazo · 28/12/2026
 
 A empresa promete, entrega e cobra. E o país em que você mora tem história dele.
 
@@ -42,8 +55,6 @@ Agora dá para nascer em 1940 e chegar aos dias de hoje com 86 anos.
 - **Quem nasce hoje não muda nada.** A mesma vida continua igual.
 
 **Para testar:** Nova vida, 1940, e veja quem ainda está na rua quando a avenida chegar.
-
-**O que ainda não veio:** épocas antes da indústria.
 
 ## Quem continua sem você · 28/12/2026
 

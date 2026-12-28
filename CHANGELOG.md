@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A época do lampião · 28/12/2026
+
+- **Nascer em 1900**, com a época do lampião até 1929 (`mundo.json › erasDeAntes`) e dez histórias (`77-lampiao.json`).
+- **O país de antes de 2026 é o de verdade (`regras.ts › GENTE_DE_ANTES` e `RENDA_DE_ANTES`):** os censos do IBGE e a renda por pessoa do Banco Mundial e de Maddison. Antes, 1900 aparecia mais rico que 1940. A saúde, a escola e a pobreza partem de mais longe (`pais.ts › atrasoDaEpoca`).
+- **O próprio motor fala como a época (`tempo.ts › falarComoNaEpoca`)**, e nomes, cidades e ofícios têm data.
+- **Quem nasce hoje vive a mesma vida**, byte a byte, em 40 sementes. Em 224 vidas nascidas em 1900, 1940, 1970 e 1990, nenhuma conta aberta e nenhuma palavra fora do tempo.
+
 ## A palavra e o prazo · 28/12/2026
 
 - **A encomenda como contrato (I-241, `negocio.ts › aceitarEncomenda` e `receberEncomenda`):** custa 65% do que paga, e o que falta receber fica em `empresa.fatura`: vale no preço da empresa, pesa na reserva, paga imposto quando entra e, sem ninguém cobrar, chega no terceiro ano. O conteúdo usa `negocio.encomenda` e `negocio.cobrar`.

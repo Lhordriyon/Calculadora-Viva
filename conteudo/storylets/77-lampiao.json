@@ -1,0 +1,384 @@
+[
+  {
+    "id": "o_acendedor",
+    "epoca": [
+      1904,
+      1925
+    ],
+    "idade": [
+      4,
+      10
+    ],
+    "peso": 90,
+    "texto": "Às seis da tarde, o acendedor de lampiões vira a esquina com a vara no ombro. São trinta e dois até o fim da rua. No vigésimo ele já está velho, e no trigésimo segundo é só um ponto que sabe andar.",
+    "resumo": "esperou o acendedor de lampiões na janela",
+    "escolhas": [
+      {
+        "texto": "Correr atrás dele até o último",
+        "resumo": "seguiu o acendedor até o último lampião",
+        "resultado": {
+          "texto": "Ele deixou você segurar a vara no trinta e um. O trinta e dois não acendeu. “Esse eu deixo para amanhã”, disse, “para ter motivo”.",
+          "efeitos": {
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "o_trigesimo_segundo",
+                "em": 24
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Contar da janela, em voz alta",
+        "resumo": "contou os lampiões em voz alta, da janela",
+        "resultado": {
+          "texto": "Você aprendeu a contar até trinta e dois antes de ir à escola. Depois disso, por um bom tempo, não havia número nenhum.",
+          "efeitos": {
+            "inteligencia": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_trigesimo_segundo",
+    "apenasAgendado": true,
+    "texto": "Trocaram os lampiões da sua antiga rua por luz de fio. Um homem muito velho olha a esquina, às seis, de mãos nos bolsos. Ele não sabe o que fazer com os ombros.",
+    "resumo": "reencontrou o acendedor de lampiões na rua com luz de fio",
+    "escolhas": [
+      {
+        "texto": "Contar até trinta e dois, em voz alta",
+        "resumo": "contou os postes em voz alta, ao lado do acendedor",
+        "resultado": {
+          "texto": "No trinta e dois, a lâmpada piscou e apagou. Ele riu até ter de se sentar no meio-fio. “Eu avisei”, disse.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Perguntar onde foi parar a vara",
+        "resumo": "perguntou ao acendedor pela vara dos lampiões",
+        "resultado": {
+          "texto": "Ela virou apoio de um pé de chuchu. Dá chuchu o ano inteiro, e ele acha que é por causa da altura.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_assinatura",
+    "epoca": [
+      1908,
+      1934
+    ],
+    "idade": [
+      8,
+      15
+    ],
+    "peso": 90,
+    "texto": "A família vizinha recebeu uma carta e ninguém na casa sabe ler. São nove pessoas em volta da mesa. Vieram buscar você, que está na escola, e puseram uma cadeira na cabeceira.",
+    "resumo": "leu a carta de uma família que não sabia ler",
+    "escolhas": [
+      {
+        "texto": "Ler tudo, até a parte ruim",
+        "resumo": "leu a carta inteira, até a parte ruim",
+        "resultado": {
+          "texto": "O filho que foi para o sul tinha morrido em março. Você leu a palavra devagar. A mãe dele pediu para ouvir de novo só o começo, onde ele ainda contava do frio.",
+          "efeitos": {
+            "inteligencia": 2,
+            "felicidade": -2,
+            "agendar": [
+              {
+                "evento": "o_nome_da_vizinha",
+                "em": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pular a parte ruim",
+        "resumo": "pulou a parte ruim da carta",
+        "resultado": {
+          "texto": "Você inventou um abraço no fim. A avó agradeceu, dobrou o papel e disse: “Agora lê o que você pulou”.",
+          "efeitos": {
+            "felicidade": -1,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "o_nome_da_vizinha",
+                "em": 3
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_da_vizinha",
+    "apenasAgendado": true,
+    "texto": "A vizinha da carta bateu à sua porta com um lápis novo, sem ponta. Quer aprender uma coisa só: o próprio nome. No cartório, há quarenta anos, ela assina com o dedo.",
+    "resumo": "recebeu um pedido: ensinar alguém a escrever o próprio nome",
+    "escolhas": [
+      {
+        "texto": "Ensinar o nome",
+        "resumo": "ensinou a vizinha a escrever o próprio nome",
+        "resultado": {
+          "texto": "Levou onze noites. Na décima segunda, ela escreveu o nome na farinha, na mesa, e não deixou ninguém fazer o pão.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Ensinar o nome dela e o do filho",
+        "resumo": "ensinou a vizinha a escrever o nome dela e o do filho",
+        "resultado": {
+          "texto": "O dela saiu torto. O do filho, perfeito. Está atrás da porta, a lápis, na altura em que ele batia a cabeça.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_bonde_vazio",
+    "epoca": [
+      1918,
+      1918
+    ],
+    "idade": [
+      5,
+      95
+    ],
+    "peso": 1500,
+    "texto": "O bonde passou vazio. O padeiro não abriu, a escola fechou, e quem morre de manhã é levado à tarde, sem sino, porque o sineiro também está de cama. É a gripe. Na casa da frente, faz dois dias que ninguém abre a janela.",
+    "resumo": "viu a cidade parar com a gripe de 1918",
+    "escolhas": [
+      {
+        "texto": "Deixar sopa na porta da frente",
+        "resumo": "deixou sopa na porta da casa que não abria",
+        "resultado": {
+          "texto": "Você bateu e recuou até o meio da rua. A porta abriu um palmo. A tigela voltou no dia seguinte, lavada, com um limão dentro.",
+          "efeitos": {
+            "saude": -4,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "o_limoeiro",
+                "em": 9
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Fechar a casa e esperar",
+        "resumo": "fechou a casa e esperou a gripe passar",
+        "resultado": {
+          "texto": "Trinta e um dias com pano na fresta da porta. Quando vocês saíram, o calçamento tinha mato.",
+          "efeitos": {
+            "felicidade": -3,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_limoeiro",
+    "apenasAgendado": true,
+    "texto": "A família da casa da frente se mudou e deixou um recado com o vizinho: o limoeiro do quintal é seu. Foi plantado no ano da gripe, com o outro caroço.",
+    "resumo": "herdou o limoeiro da casa da frente",
+    "escolhas": [
+      {
+        "texto": "Ir buscar os limões toda semana",
+        "resumo": "passou a buscar os limões da casa da frente",
+        "resultado": {
+          "texto": "Os moradores novos acham que é costume da rua. Já deixam a cesta no portão.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir uma muda para o seu quintal",
+        "resumo": "levou uma muda do limoeiro para casa",
+        "resultado": {
+          "texto": "Pegou de primeira. Dá um limão feio, de casca grossa, que cura tudo, segundo quem o plantou.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_trem_do_retrato",
+    "epoca": [
+      1906,
+      1935
+    ],
+    "idade": [
+      7,
+      40
+    ],
+    "peso": 90,
+    "texto": "O fotógrafo vem de trem uma vez por ano e fica uma tarde. A família inteira está de roupa boa há três horas. Tem de ficar sem respirar enquanto ele conta até seis. No quatro, vem um espirro. É seu.",
+    "resumo": "espirrou no único retrato do ano",
+    "escolhas": [
+      {
+        "texto": "Prender o espirro",
+        "resumo": "prendeu o espirro até o seis",
+        "resultado": {
+          "texto": "Saíram todos perfeitos e sérios como um tribunal. Você está roxo. Ninguém nunca soube por quê.",
+          "efeitos": {
+            "felicidade": 1,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Espirrar",
+        "resumo": "espirrou no quatro e borrou o retrato",
+        "resultado": {
+          "texto": "No lugar da sua cabeça há uma nuvem. Em volta da nuvem, pela única vez em trinta anos de retratos, estão todos rindo.",
+          "efeitos": {
+            "felicidade": 4,
+            "agendar": [
+              {
+                "evento": "a_nuvem_na_parede",
+                "em": 30
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_nuvem_na_parede",
+    "apenasAgendado": true,
+    "texto": "Uma criança da família para diante do retrato antigo e pergunta quem é a nuvem.",
+    "resumo": "explicou a uma criança quem era a nuvem do retrato",
+    "escolhas": [
+      {
+        "texto": "“Sou eu, chegando”",
+        "resumo": "disse à criança que a nuvem era você chegando",
+        "resultado": {
+          "texto": "Ela aceitou na hora. No desenho seguinte da família, havia sete pessoas e uma nuvem, de mãos dadas.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Espirrar de novo, para ela ver",
+        "resumo": "repetiu o espirro para a criança",
+        "resultado": {
+          "texto": "Ela pediu bis onze vezes. O retrato ganhou um lugar mais baixo na parede, na altura dela.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_recado_da_estacao",
+    "epoca": [
+      1912,
+      1939
+    ],
+    "idade": [
+      14,
+      60
+    ],
+    "peso": 90,
+    "texto": "O chefe da estação recebeu um telegrama para a fazenda do alto: “Não vendam. Chego sábado.” São duas léguas a pé, vai chover, e a venda é hoje ao meio-dia. Ele olha o papel, a chuva e você.",
+    "resumo": "recebeu um telegrama urgente para levar a pé",
+    "escolhas": [
+      {
+        "texto": "Levar correndo",
+        "resumo": "correu duas léguas com o telegrama",
+        "resultado": {
+          "texto": "Você chegou às onze e quarenta, com barro até a cintura. O tabelião já molhava a pena. Mataram uma galinha em sua homenagem.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 3,
+            "eu.influencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Pedir um cavalo emprestado",
+        "resumo": "pediu um cavalo para levar o telegrama",
+        "resultado": {
+          "texto": "O cavalo conhecia o caminho, mas o da casa dele. Você chegou às duas. A fazenda já era de outro, que mandou lhe dar um café.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que vai estiar",
+        "resumo": "deixou o telegrama para depois da chuva",
+        "resultado": {
+          "texto": "Estiou no domingo. No sábado, um homem desceu do trem e perguntou ao chefe da estação quem tinha ficado com o papel.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quarenta_sacas",
+    "epoca": [
+      1931,
+      1944
+    ],
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 90,
+    "texto": "O preço do café caiu tanto que estão queimando as sacas perto dos trilhos. A fumaça cheira a manhã. Quem passa no trem fecha a janela, e quem mora ao lado, com fome, não fecha.",
+    "resumo": "viu queimarem café ao lado de quem passava fome",
+    "escolhas": [
+      {
+        "texto": "Pedir uma saca ao vigia",
+        "resumo": "pediu ao vigia uma saca de café antes do fogo",
+        "resultado": {
+          "texto": "Ele olhou para os dois lados e foi acender o cigarro longe. Você levou uma. No dia seguinte, a fila atrás da cerca tinha trinta pessoas, e o vigia fumava muito.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Perguntar quem mandou",
+        "resumo": "perguntou quem tinha mandado queimar o café",
+        "resultado": {
+          "texto": "O vigia mostrou o papel. O homem que assinou recebia ordem de outro papel. Você seguiu os papéis até uma sala vazia.",
+          "efeitos": {
+            "inteligencia": 3,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  }
+]

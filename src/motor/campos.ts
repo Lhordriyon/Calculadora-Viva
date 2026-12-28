@@ -6,7 +6,7 @@
 import { PAIS_V, PESSOA_V, TEXTOS_V } from './atlas.ts';
 import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
 import { ATIVOS, CLASSES, CONTAS, ENTIDADES, FILHOS, PARCEIROS, POLITICAS, papelBase } from './constantes.ts';
-import { HOLDING, BOLSA, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, VALOR_POR_FUNCIONARIO } from './regras.ts';
+import { HOLDING, BOLSA, GENTE_DE_ANTES, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, RENDA_DE_ANTES, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
 import type { Entidade, EstadoVida, Qualidade } from './tipos.ts';
 
@@ -293,13 +293,24 @@ export function indicadoresDoPais(pais: Entidade): { pibPerCapita: number; gini:
   return { pibPerCapita, gini, idh: Math.cbrt(saude * educacao * renda) };
 }
 
+/** O valor de uma série de verdade num ano, com o ritmo constante entre dois pontos (e o do trecho da ponta, fora deles). */
+function naSerie(serie: readonly (readonly [number, number])[], ano: number): number {
+  let i = serie.findIndex(([a]) => a >= ano);
+  i = i < 0 ? serie.length - 1 : Math.max(1, i);
+  const [a0, v0] = serie[i - 1]!;
+  const [a1, v1] = serie[i]!;
+  return v0 * (v1 / v0) ** ((ano - a0) / (a1 - a0));
+}
+/** Quanta gente o país tinha num ano que já passou (os censos). */
+export const genteEm = (ano: number): number => naSerie(GENTE_DE_ANTES, ano) * 1e6;
+
 /**
- * A fronteira de produtividade do mundo, como índice (1 em 2026; tende a 8,2): o avanço de cada ano desacelera. Antes
- * de 2026, ela andava os 1,4% ao ano de hoje.
+ * A fronteira de produtividade, como índice (1 em 2026; tende a 8,2): o avanço de cada ano desacelera. Antes de 2026, é
+ * o que cada pessoa do país produzia de verdade, diante de hoje.
  */
 export function fronteiraEm(ano: number): number {
   const t = ano - 2026;
-  if (t < 0) return Math.exp((LONGO_PRAZO.fronteira2026 / 100) * t);
+  if (t < 0) return naSerie(RENDA_DE_ANTES, ano);
   return Math.exp((LONGO_PRAZO.fronteira2026 / 100) * LONGO_PRAZO.escala * (1 - Math.exp(-t / LONGO_PRAZO.escala)));
 }
 

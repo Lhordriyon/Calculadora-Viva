@@ -96,6 +96,30 @@ function trocasDe(antes: Mundo['antes']): Troca[] {
   return v;
 }
 
+function trocar(s: string, trocas: readonly Troca[]): string {
+  let t = s;
+  for (const { re, por } of trocas)
+    t = t.replace(re, (...m) => {
+      const grupos = m.at(-1) as unknown;
+      const dito = typeof grupos === 'object' && grupos !== null ? por.replace(/\$<(\w+)>/g, (_, g: string) => (grupos as Record<string, string>)[g] ?? '') : por;
+      const achado = m[0] as string;
+      return achado[0] !== achado[0]!.toLowerCase() ? dito[0]!.toUpperCase() + dito.slice(1) : dito;
+    });
+  return t;
+}
+
+/** As linhas que o próprio motor escreveu (a safra, a conta, a notícia), desde esta posição do livro, no jeito de falar da época. */
+export function falarComoNaEpoca(e: EstadoVida, c: Conteudo, desde: number): void {
+  if (e.ano >= HOJE) return;
+  const trocas = trocasDe(c.mundo.antes).filter((x) => e.ano < x.ate);
+  if (trocas.length === 0) return;
+  for (let i = desde; i < e.historico.length; i++) {
+    const h = e.historico[i]!;
+    h.texto = trocar(h.texto, trocas);
+    if (h.resumo !== undefined) h.resumo = trocar(h.resumo, trocas);
+  }
+}
+
 /**
  * O mundo como ele era no ano: as listas e as alternâncias perdem o que ainda não existe, e o que sobra fala do jeito da
  * época. De hoje em diante, é o próprio conteúdo. A cena em que nada antigo sobra continua no índice e espera a vez.
@@ -118,14 +142,7 @@ export function doTempo(dado: Conteudo, ano: number): Conteudo {
       const antigas = partes.filter(cabe);
       return antigas.length > 0 && antigas.length < partes.length ? `[${antigas.join('|')}]` : tudo;
     });
-    for (const { re, por } of trocas)
-      t = t.replace(re, (...m) => {
-        const grupos = m.at(-1) as unknown;
-        const dito = typeof grupos === 'object' && grupos !== null ? por.replace(/\$<(\w+)>/g, (_, g: string) => (grupos as Record<string, string>)[g] ?? '') : por;
-        const achado = m[0] as string;
-        return achado[0] !== achado[0]!.toLowerCase() ? dito[0]!.toUpperCase() + dito.slice(1) : dito;
-      });
-    return t;
+    return trocar(t, trocas);
   };
   const ver = (x: unknown, lista: boolean, naLista: boolean): unknown => {
     if (typeof x === 'string') return x.includes(' ') || x !== x.toLowerCase() ? falar(x) : x;
