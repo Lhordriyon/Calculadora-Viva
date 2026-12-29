@@ -2338,6 +2338,7 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-431 · Conhecer alguém é coisa do dia:** o encontro esperava na fila das cenas marcadas atrás do luto, do diploma e da situação difícil. O primeiro ia dos 23 para os 28 anos, e as vidas com um amor caíam de 81% para 70%. Agora ele passa na frente.
 - **I-432 · A herança medida direito:** o túnel comparava pai e filho juntando os quatro jeitos de jogar, e o jeito é o mesmo nos dois. Agora compara dentro de cada jeito, e mostra os dois números.
 - **I-433 · A urna e os números do país:** o voto tem a vez em 40% dos anos de eleição livres (eram 30%), com mais aberturas; o PIB recorde, a desigualdade, o IDH e o país que envelhece saem do fundo do sorteio.
+- **I-434 · O bolão da firma (a sorte grande da I-141):** sete cenas. Quem entra toda semana, quem entra quando tem trocado e quem explica a probabilidade vivem segundas-feiras diferentes, e o prêmio é raro (`76-bolao.json`).
 
 **O que já estava no ar destas semanas e faltava anotar**
 - **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).

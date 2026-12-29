@@ -1,0 +1,242 @@
+[
+  {
+    "id": "o_bolao_da_firma",
+    "idade": [21, 62],
+    "peso": 40,
+    "epoca": [1971, 2300],
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "lugar.exterior": false, "patrimonio": { "max": 3000000 } },
+    "texto": "Toda sexta, dona Neide passa pelas mesas com um envelope pardo e uma lista. É o bolão da firma: os mesmos seis números há catorze anos, o aniversário de um cachorro que já morreu inclusive. Ela para na sua mesa.",
+    "resumo": "foi chamad{o|a} para o bolão da firma",
+    "escolhas": [
+      {
+        "texto": "Entrar toda semana",
+        "resumo": "entrou no bolão da firma",
+        "resultado": {
+          "texto": "O seu nome foi para a lista, a caneta. Na sexta seguinte, você já reclamava do número treze como se fosse da família.",
+          "efeitos": { "dinheiro": -260, "felicidade": 2, "agendar": [{ "evento": "a_contabilidade_nao_veio", "em": [1, 4] }] }
+        }
+      },
+      {
+        "texto": "Entrar só quando tiver trocado",
+        "resumo": "entrou no bolão quando tinha trocado",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Dona Neide pôs o seu nome a lápis. Tem semana que sim, tem semana que você está no banheiro.",
+          "efeitos": { "dinheiro": -90, "agendar": [{ "evento": "a_lista_a_lapis", "em": [1, 4] }] }
+        }
+      },
+      {
+        "texto": "Explicar a probabilidade",
+        "resumo": "explicou a probabilidade a dona Neide",
+        "resultado": {
+          "texto": "Uma em cinquenta milhões. Dona Neide ouviu até o fim, com respeito, e disse que a outra, a de não jogar, ela sabia fazer de cabeça.",
+          "efeitos": { "inteligencia": 1, "felicidade": -1, "agendar": [{ "evento": "a_mesa_vazia_de_dona_neide", "em": [1, 4] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_contabilidade_nao_veio",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Segunda-feira, nove e meia. Dona Neide não veio. Ninguém da contabilidade veio. O telefone do setor toca, para, e toca de novo. O chefe está em pé no corredor, com uma xícara vazia, olhando para as cadeiras. Você lembra do envelope.",
+    "resumo": "viu a contabilidade vazia numa segunda-feira",
+    "escolhas": [
+      {
+        "texto": "Conferir os números",
+        "resumo": "conferiu o bolão da firma",
+        "teste": { "chance": 0.16 },
+        "sucesso": {
+          "texto": "O treze saiu. O do cachorro também. Você conferiu quatro vezes, sentou no chão do banheiro e ligou para dona Neide. Ela atendeu chorando e disse só: “Falei.” Eram doze nomes na lista, e um deles era o seu.",
+          "resumo": "ganhou na loteria com o bolão da firma",
+          "efeitos": { "dinheiro": 940000, "felicidade": 16, "agendar": [{ "evento": "o_primo_que_reapareceu", "em": 1 }, { "evento": "os_doze_da_lista", "em": [8, 14] }] }
+        },
+        "fracasso": {
+          "texto": "Nenhum. Nem o do cachorro. A contabilidade voltou na quarta, mais magra: tinha sido a maionese do churrasco.",
+          "resumo": "descobriu que a contabilidade estava só com a maionese",
+          "efeitos": { "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Ligar para dona Neide antes de olhar",
+        "resumo": "ligou para dona Neide antes de conferir o bolão",
+        "costume": "presente",
+        "teste": { "chance": 0.16 },
+        "sucesso": {
+          "texto": "“Você está sentad{o|a}?” Você não estava. Doze nomes na lista, a caneta. Ela leu todos, devagar, e deixou o seu para o fim porque gosta de novela.",
+          "resumo": "ganhou na loteria com o bolão da firma",
+          "efeitos": { "dinheiro": 940000, "felicidade": 18, "agendar": [{ "evento": "o_primo_que_reapareceu", "em": 1 }, { "evento": "os_doze_da_lista", "em": [8, 14] }] }
+        },
+        "fracasso": {
+          "texto": "Ela atendeu com voz de quem não sai do banheiro desde sábado. Maionese. Você levou soro para os cinco, e na sexta não quiseram cobrar o seu bolão.",
+          "resumo": "levou soro para a contabilidade",
+          "efeitos": { "felicidade": 3, "eu.nome_no_oficio": 3, "dinheiro": -60 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_lista_a_lapis",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Segunda-feira. A contabilidade está vazia, e a sala do lado grita. Saiu o treze. Saiu o do cachorro. Você tenta lembrar da sexta: o envelope passou, você estava com o casaco na mão. Você deu o dinheiro ou disse “depois eu acerto”?",
+    "resumo": "tentou lembrar se tinha pagado o bolão da sexta",
+    "escolhas": [
+      {
+        "texto": "Procurar o seu nome na lista",
+        "resumo": "procurou o próprio nome na lista do bolão",
+        "teste": { "chance": 0.3 },
+        "sucesso": {
+          "texto": "Está lá, a lápis, quase apagado, com um “ok” do lado. Dona Neide passou a caneta por cima na frente do gerente do banco.",
+          "resumo": "ganhou na loteria com o nome escrito a lápis",
+          "efeitos": { "dinheiro": 940000, "felicidade": 16, "agendar": [{ "evento": "o_primo_que_reapareceu", "em": 1 }, { "evento": "os_doze_da_lista", "em": [8, 14] }] }
+        },
+        "fracasso": {
+          "texto": "Tinha a marca da borracha. Só dava para ver contra a luz.",
+          "resumo": "ficou de fora do bolão que ganhou",
+          "efeitos": { "felicidade": -10, "agendar": [{ "evento": "o_barco_da_contabilidade", "em": [3, 7] }] }
+        }
+      },
+      {
+        "texto": "Não procurar e dar os parabéns",
+        "resumo": "deu os parabéns ao bolão sem procurar o próprio nome",
+        "resultado": {
+          "texto": "Você abraçou os doze. No último abraço, dona Neide disse no seu ouvido: “Você ficou devendo três e cinquenta.” Era a voz mais triste do mundo.",
+          "efeitos": { "felicidade": -5, "agendar": [{ "evento": "o_barco_da_contabilidade", "em": [3, 7] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mesa_vazia_de_dona_neide",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Segunda-feira, e a contabilidade inteira faltou. No mural, preso com uma tachinha, continua o papel em que você fez a conta: uma em cinquenta milhões. Alguém desenhou um cachorro embaixo.",
+    "resumo": "viu a contabilidade faltar em peso numa segunda",
+    "escolhas": [
+      {
+        "texto": "Conferir os números",
+        "resumo": "conferiu o bolão em que não quis entrar",
+        "teste": { "chance": 0.3 },
+        "sucesso": {
+          "texto": "Saíram os seis. Na terça, dona Neide veio buscar o casaco e levou o papel também. Escreveu ao lado do cachorro: “foi essa”. A sua conta estava certa, e é o que mais dói nela.",
+          "resumo": "viu ganhar o bolão que explicou ser improvável",
+          "efeitos": { "felicidade": -8, "inteligencia": 1, "agendar": [{ "evento": "o_barco_da_contabilidade", "em": [3, 7] }] }
+        },
+        "fracasso": {
+          "texto": "Nenhum. Tinha sido a maionese do churrasco. Na quarta, pálida, dona Neide perguntou se você também fazia a conta da maionese.",
+          "resumo": "descobriu que a contabilidade estava só com a maionese",
+          "efeitos": { "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Passar o envelope no lugar dela",
+        "resumo": "passou o envelope do bolão no lugar de dona Neide",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Alguém precisava. Um rapaz novo quis explicar a probabilidade, e você ouviu até o fim, com respeito. Dona Neide voltou na quarta, conferiu a lista e pôs o seu nome, a caneta.",
+          "efeitos": { "felicidade": 4, "eu.popularidade": 2, "dinheiro": -120, "agendar": [{ "evento": "a_contabilidade_nao_veio", "em": [4, 9] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_primo_que_reapareceu",
+    "apenasAgendado": true,
+    "vence": 3,
+    "texto": "Você não contou a ninguém. Em um mês, ligaram um primo de segundo grau, um colega da quarta série e um homem que vende consórcio e chama você de “família”. O primo tem uma proposta. É sempre uma pousada.",
+    "resumo": "ouviu uma proposta de pousada depois do prêmio",
+    "escolhas": [
+      {
+        "texto": "Entrar na pousada (R$ 200 mil)",
+        "resumo": "pôs dinheiro do prêmio na pousada de um primo",
+        "teste": { "chance": 0.35 },
+        "sucesso": {
+          "texto": "A pousada tem quatro quartos, uma rede e fila em janeiro. O primo põe o seu nome no café da manhã: é o bolo de fubá.",
+          "efeitos": { "dinheiro": 110000, "felicidade": 6 }
+        },
+        "fracasso": {
+          "texto": "A pousada tem quatro paredes, sem telhado, e uma vista linda da dívida. O primo parou de ligar, o que já foi alguma coisa.",
+          "efeitos": { "dinheiro": -200000, "felicidade": -7 }
+        }
+      },
+      {
+        "texto": "Pagar as contas de quem é de casa (R$ 80 mil)",
+        "resumo": "pagou as dívidas da família com o prêmio",
+        "costume": "presente",
+        "resultado": {
+          "texto": "O carnê da geladeira, o dente de um, o telhado de outra. Ninguém falou em prêmio. No Natal, o seu prato veio servido.",
+          "efeitos": { "dinheiro": -80000, "felicidade": 9, "eu.popularidade": 3 }
+        }
+      },
+      {
+        "texto": "Trocar o número e ir trabalhar",
+        "resumo": "trocou de telefone e continuou no emprego depois do prêmio",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Na segunda, às oito, você bateu o ponto. O chefe não soube se dava bom-dia ou se pedia demissão por você.",
+          "efeitos": { "felicidade": 4, "eu.nome_no_oficio": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_doze_da_lista",
+    "apenasAgendado": true,
+    "texto": "Dona Neide juntou os doze do bolão num restaurante por quilo, o mesmo de antes. Três compraram casa. Dois se separaram. Um devolveu tudo ao banco, com juros. Ela continua de sandália e pôs na mesa um envelope pardo.",
+    "resumo": "reencontrou os doze do bolão",
+    "escolhas": [
+      {
+        "texto": "Abrir o envelope",
+        "resumo": "abriu o envelope de dona Neide",
+        "resultado": {
+          "texto": "Eram os canhotos dos catorze anos em que ninguém ganhou, presos com um elástico. Atrás de cada um, ela anotou quem tinha faltado ao trabalho e por quê. Vocês leram até fecharem o restaurante.",
+          "efeitos": { "felicidade": 8 }
+        }
+      },
+      {
+        "texto": "Pagar a conta de quem perdeu tudo (R$ 15 mil)",
+        "resumo": "ajudou o colega do bolão que perdeu tudo",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele não quis. Dona Neide passou a lista pela mesa, como nas sextas, e ninguém disse para que era. Quando chegou nele, já tinha onze nomes.",
+          "efeitos": { "dinheiro": -15000, "felicidade": 9, "eu.influencia": 1 }
+        }
+      },
+      {
+        "texto": "Propor jogar de novo",
+        "resumo": "jogou de novo com os doze do bolão",
+        "resultado": {
+          "texto": "Os mesmos números, com o cachorro. Acertaram três. O prêmio deu para doze cafés, e sobrou açúcar.",
+          "efeitos": { "felicidade": 6, "dinheiro": -10 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_barco_da_contabilidade",
+    "apenasAgendado": true,
+    "texto": "Uma foto no celular de um antigo colega: um barco branco, pequeno, com nome pintado à mão, “Uma em Cinquenta Milhões”. Na proa, dona Neide, de chapéu. Ela mandou perguntar se você enjoa.",
+    "resumo": "foi convidad{o|a} para o barco do bolão",
+    "escolhas": [
+      {
+        "texto": "Dizer que enjoa e ir assim mesmo",
+        "resumo": "passou um domingo no barco de dona Neide",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você enjoou. Ela segurou o seu chapéu e contou que quase apagou o treze, uma vez, porque alguém reclamou. Esse alguém, disse, olhando para o mar, não era você. Que pena.",
+          "efeitos": { "felicidade": 8, "saude": -0.5 }
+        }
+      },
+      {
+        "texto": "Responder com um joinha",
+        "resumo": "respondeu com um joinha ao barco do bolão",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "O barco aparece todo domingo. Você já sabe a cor da cortina. Numa das fotos tem uma cadeira vazia, e você decidiu que é por causa do vento.",
+          "efeitos": { "felicidade": -3 }
+        }
+      }
+    ]
+  }
+]
