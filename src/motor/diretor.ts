@@ -275,7 +275,8 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   const urgentes = dePersonagens.filter((x) => x.urgente);
   if (urgentes.length > 0) return sortearPorSaliencia(e, urgentes);
   // 3b. A situação dura de hoje (sem trabalho, doente, devendo): depois do que tem data, antes do sorteio do ano.
-  const situacao = daSituacaoDeHoje(e, c, memoria);
+  //     A vez é de quem ainda não leu: a cena de uma das últimas vidas volta pelo sorteio, com o peso da memória.
+  const situacao = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'heranca' || !lidaHaPouco(memoria, x.s.id));
   if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
 
   // 3c. Ano de eleição: a urna tem a vez dela. No sorteio com o resto da vida, quem vota de quatro em quatro anos votava uma vez.
@@ -285,6 +286,7 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;
   // Quem está na sua vida e resolveu agir tem a vez dele: disputar com as centenas de cenas do mundo, uma por uma, fazia
   // o pedido de padrinho, o segredo de família e a briga do casal não virem nunca (zero em 440 vidas).
-  if (dePersonagens.length > 0 && aleatorio(e.rng) < VEZ_DAS_PESSOAS) return sortearPorSaliencia(e, dePersonagens);
+  const ineditas = dePersonagens.filter((x) => !lidaHaPouco(memoria, x.s.id));
+  if (ineditas.length > 0 && aleatorio(e.rng) < VEZ_DAS_PESSOAS) return sortearPorSaliencia(e, ineditas);
   return sortearPorSaliencia(e, [...candidatosDe(daIdade.filter((s) => !s.marco), e, memoria, 'diretor', () => false), ...dePersonagens]);
 }

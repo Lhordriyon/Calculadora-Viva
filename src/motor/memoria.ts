@@ -10,7 +10,7 @@ import { RETORNO } from './regras.ts';
 import type { EstadoVida, Lacuna, MemoriaJogador } from './tipos.ts';
 
 export const DECAIMENTO_MEMORIA = 0.5;
-export const FORCA_NOVIDADE = 4;
+export const FORCA_NOVIDADE = 8;
 
 export function novaMemoria(): MemoriaJogador {
   return { vidas: 0, recencia: {}, acoes: {} };
