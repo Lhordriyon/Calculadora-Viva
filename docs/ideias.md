@@ -2335,6 +2335,7 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-428 · Dois segredos de casa (Pheme):** a demissão escondida (sair todo dia de casa sem ter para onde ir) e o rádio da avó, com a volta dez anos depois. O segredo foi de 20% para 72% das primeiras vidas.
 - **I-429 · O crime comum deixa rastro (Dike):** o contador criativo, o drible no imposto, negar o cliente preso perder a caixa do cliente, engavetar um processo, a conta lá fora, o remédio sem rótulo, a foto do paciente, a obra rachada e o resultado inventado não deixavam nada; e duas ofertas do dia a dia (o relógio da luz e os recibos do primo).
 - **I-430 · A crença do país na rua (Doxa):** a vaquinha do buraco, a cor do banco da praça e o cartaz da vacina.
+- **I-431 · Conhecer alguém é coisa do dia:** o encontro esperava na fila das cenas marcadas atrás do luto, do diploma e da situação difícil. O primeiro ia dos 23 para os 28 anos, e as vidas com um amor caíam de 81% para 70%. Agora ele passa na frente.
 
 **O que já estava no ar destas semanas e faltava anotar**
 - **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).

@@ -97,7 +97,7 @@ describe('quem tem chefe', () => {
     const outros = new Set(['o_recado_da_estacao', 'a_vaga_na_sua_area']);
     const soltas = c.storylets
       .filter((s) => s.tipo !== 'npc' && !s.apenasAgendado && !outros.has(s.id))
-      .filter((s) => fala.test([s.texto, ...Object.values(s.trechos ?? {}).flat().map((t) => t.texto)].join(' ')))
+      .filter((s) => fala.test([s.texto, ...Object.values(s.trechos ?? {}).flat().filter((t) => !JSON.stringify(t.se ?? {}).includes('tem_chefe')).map((t) => t.texto)].join(' ')))
       .filter((s) => !s.ator && !JSON.stringify(s.condicoes ?? {}).match(/tem_chefe|"carreira"|cursando/));
     expect(soltas.map((s) => s.id)).toEqual([]);
   });
