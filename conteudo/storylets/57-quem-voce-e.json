@@ -155,7 +155,7 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 3,
-    "texto": "{ator} [foi a mais um casamento que não era o de vocês e voltou {ator:calado|calada}|ouviu da família, de novo, a pergunta sobre a data|parou na frente de uma vitrine de alianças e ficou ali um tempo]. Faz tempo que {ator:ele|ela} espera, e você sabe.",
+    "texto": "{ator} [foi a mais um casamento que não era o de vocês e voltou {ator:calado|calada}|ouviu da família, no almoço, a pergunta sobre a data|parou na frente de uma vitrine de alianças e ficou ali um tempo]. Faz tempo que {ator:ele|ela} espera, e você sabe.",
     "resumo": "{ator} cobrou o casamento",
     "escolhas": [
       {

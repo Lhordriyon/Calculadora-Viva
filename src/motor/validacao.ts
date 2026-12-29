@@ -217,6 +217,7 @@ function leiturasDe(cond: Condicoes | undefined): string[] {
     else if (chave === 'marcaHa') out.push(...(v as { marca: string }[]).map((x) => x.marca));
     else if (chave === 'inflacao') out.push('pais.inflacao');
     else if (chave === 'genero') out.push('eu.genero');
+    else if (chave === 'jaViveu') continue;
     else out.push(chave);
   }
   return out;

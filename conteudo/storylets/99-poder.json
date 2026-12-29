@@ -1326,7 +1326,11 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "texto": "[É ano de eleição para a Câmara da cidade. O partido da esquina tem uma vaga na chapa, uma foto três por quatro sua e nenhuma objeção. O jornal das oito começa em dez minutos.|Outra eleição na cidade, outra vaga na chapa. O presidente do partido guardou a sua foto três por quatro. \"Você ainda discorda do jornal?\", perguntou.]",
+    "trechos": { "convite": [
+      { "se": { "jaViveu": "a_urna_do_sonho" }, "texto": "Outra eleição na cidade, outra vaga na chapa. O presidente do partido guardou a sua foto três por quatro. \"Você ainda discorda do jornal?\", perguntou." },
+      { "texto": "É ano de eleição para a Câmara da cidade. O partido da esquina tem uma vaga na chapa, uma foto três por quatro sua e nenhuma objeção. O jornal das oito começa em dez minutos." }
+    ] },
+    "texto": "{convite}",
     "resumo": "decidiu se saía candidat{o|a} a vereador{|a}",
     "escolhas": [
       {
@@ -1410,7 +1414,11 @@
     },
     "repetivel": true,
     "intervalo": 4,
-    "texto": "[Seu mandato acaba em dezembro, e o do prefeito também. Na padaria, já perguntam qual das duas cadeiras você quer. O dono pôs os seus dois retratos no balcão, um de cada lado do açucareiro.|Outro mandato no fim. A prefeitura está em obras de novo, com a sua cadeira de vereador{|a} encostada na parede. A cidade quer saber para onde você vai.]",
+    "trechos": { "convite": [
+      { "se": { "jaViveu": "a_cadeira_do_prefeito" }, "texto": "Outro mandato no fim. A prefeitura está em obras de novo, com a sua cadeira de vereador{|a} encostada na parede. A cidade quer saber para onde você vai." },
+      { "texto": "Seu mandato acaba em dezembro, e o do prefeito também. Na padaria, já perguntam qual das duas cadeiras você quer. O dono pôs os seus dois retratos no balcão, um de cada lado do açucareiro." }
+    ] },
+    "texto": "{convite}",
     "resumo": "escolheu entre a Câmara e a prefeitura",
     "escolhas": [
       {
@@ -1537,7 +1545,11 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "texto": "[Uma caravana de três carros parou na sua porta. Vieram de cidades que você só conhece pelo nome na placa. \"Lá não tem ninguém que fale por nós\", disseram. Trouxeram queijo.|A caravana voltou, agora com seis carros e um mapa. Marcaram nele, a lápis, cada lugar onde alguém sabe o seu nome. São mais lugares do que você pensava.]",
+    "trechos": { "convite": [
+      { "se": { "jaViveu": "o_degrau_do_estado" }, "texto": "A caravana voltou, agora com seis carros e um mapa. Marcaram nele, a lápis, cada lugar onde alguém sabe o seu nome. São mais lugares do que você pensava." },
+      { "texto": "Uma caravana de três carros parou na sua porta. Vieram de cidades que você só conhece pelo nome na placa. \"Lá não tem ninguém que fale por nós\", disseram. Trouxeram queijo." }
+    ] },
+    "texto": "{convite}",
     "resumo": "foi chamad{o|a} a disputar uma eleição maior",
     "escolhas": [
       {
@@ -1644,7 +1656,11 @@
     },
     "repetivel": true,
     "intervalo": 4,
-    "texto": "[Puseram o seu nome numa pesquisa sem perguntar. Você está em terceiro para o governo do estado, e em segundo para o Senado. Em casa, o telefone toca até na hora do banho.|A pesquisa saiu de novo, e o seu nome subiu sozinho. Um jornal já desenhou você na cadeira do governador. Acertou o nariz.]",
+    "trechos": { "convite": [
+      { "se": { "jaViveu": "o_palacio_do_estado" }, "texto": "A pesquisa saiu de novo, e o seu nome subiu sozinho. Um jornal já desenhou você na cadeira do governador. Acertou o nariz." },
+      { "texto": "Puseram o seu nome numa pesquisa sem perguntar. Você está em terceiro para o governo do estado, e em segundo para o Senado. Em casa, o telefone toca até na hora do banho." }
+    ] },
+    "texto": "{convite}",
     "resumo": "apareceu numa pesquisa para o governo do estado",
     "escolhas": [
       {
@@ -1743,7 +1759,11 @@
     },
     "repetivel": true,
     "intervalo": 4,
-    "texto": "[Seis partidos na mesma sala, e um lugar vazio na ponta da mesa. É o seu. Querem o seu nome para presidente da República. Ninguém comeu os salgadinhos: estão esperando a sua resposta.|A mesma sala, os mesmos seis partidos e um a mais, que chegou atrasado. O lugar na ponta da mesa é seu de novo. Desta vez, trocaram os salgadinhos.]",
+    "trechos": { "convite": [
+      { "se": { "jaViveu": "a_faixa_na_vitrine" }, "texto": "A mesma sala, os mesmos seis partidos e um a mais, que chegou atrasado. O lugar na ponta da mesa é seu de novo. Desta vez, trocaram os salgadinhos." },
+      { "texto": "Seis partidos na mesma sala, e um lugar vazio na ponta da mesa. É o seu. Querem o seu nome para presidente da República. Ninguém comeu os salgadinhos: estão esperando a sua resposta." }
+    ] },
+    "texto": "{convite}",
     "resumo": "foi chamad{o|a} a disputar a Presidência da República",
     "escolhas": [
       {
@@ -1851,7 +1871,7 @@
     },
     "repetivel": true,
     "intervalo": 4,
-    "texto": "[O cartaz da reeleição já está na rua: a mesma foto de quatro anos atrás. Uma criança olhou para o poste, depois para você, e perguntou quem era aquela pessoa tão descansada.|A urna vai perguntar o que o país achou de você. Em casa, já perguntaram outra coisa: se você ainda quer.]",
+    "texto": "[O cartaz da reeleição já está na rua: a mesma foto de quatro anos atrás. Uma criança olhou para o poste, depois para você, e perguntou quem era aquela pessoa tão descansada.|A urna vai perguntar o que acharam de você. Em casa, já perguntaram outra coisa: se você ainda quer.]",
     "resumo": "decidiu se pedia mais quatro anos",
     "escolhas": [
       {

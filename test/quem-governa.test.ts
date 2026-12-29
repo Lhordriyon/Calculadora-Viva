@@ -1,6 +1,7 @@
 /** Quem se elege governa (I-441), e quem foi embora não se aproxima num almoço em que não estava (I-440). */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
+import { atende } from '../src/motor/condicoes.ts';
 import { daSituacaoDeHoje } from '../src/motor/diretor.ts';
 import { aplicarEfeitos } from '../src/motor/efeitos.ts';
 import { decidir } from '../src/motor/robos.ts';
@@ -124,5 +125,21 @@ describe('a urna numa cena vale como a da folha Carreira (I-442)', () => {
         expect(s.condicoes![def.esfera === 'municipal' ? 'pais.eleicao_municipal' : 'pais.eleicao'], s.id).toBe(true);
       }
     }
+  });
+});
+
+describe('"de novo" só da segunda vez em diante', () => {
+  it('a condição jaViveu olha os anos anteriores, com qualquer pessoa no papel', () => {
+    const e = ate(42);
+    const pede = { jaViveu: 'a_urna_do_sonho' };
+    delete e.vistos['a_urna_do_sonho'];
+    expect(atende(pede, e)).toBe(false);
+    e.vistos['a_urna_do_sonho'] = [e.idade];
+    expect(atende(pede, e)).toBe(false);
+    e.vistos['a_urna_do_sonho'] = [e.idade - 8, e.idade];
+    expect(atende(pede, e)).toBe(true);
+    delete e.vistos['a_urna_do_sonho'];
+    e.vistos['a_urna_do_sonho#pai'] = [30];
+    expect(atende(pede, e)).toBe(true);
   });
 });

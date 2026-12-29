@@ -14,7 +14,13 @@ type Faixa = { min?: number | undefined; max?: number | undefined };
 type Teste = (e: EstadoVida, ator: string | undefined) => boolean;
 
 /** Chaves que não são caminhos de campo. */
-const ESPECIAIS = new Set(['marcas', 'algumaMarca', 'semMarcas', 'marcaHa', 'genero', 'inflacao']);
+const ESPECIAIS = new Set(['marcas', 'algumaMarca', 'semMarcas', 'marcaHa', 'genero', 'inflacao', 'jaViveu']);
+
+/** A história já veio num ano anterior, com qualquer pessoa no papel. */
+function jaViveu(e: EstadoVida, id: string): boolean {
+  for (const [k, idades] of Object.entries(e.vistos)) if ((k === id || k.startsWith(`${id}#`)) && idades.some((i) => i < e.idade)) return true;
+  return false;
+}
 
 function dentro(valor: number, faixa: Faixa | undefined): boolean {
   if (!faixa) return true;
@@ -78,6 +84,10 @@ function compilar(cond: Condicoes): Teste {
     const g = cond.genero;
     testes.push((e) => e.entidades['eu']?.genero === g);
   }
+  if (cond.jaViveu) {
+    const id = cond.jaViveu;
+    testes.push((e) => jaViveu(e, id));
+  }
   if (cond.inflacao) testes.push(testarCaminho('pais.inflacao', cond.inflacao));
   // Os campos guardados antes dos derivados: o derivado (o patrimônio, a opinião, a lembrança) é calculado na hora, e
   // quase sempre outra cláusula já elimina antes dele.
@@ -117,6 +127,7 @@ export function atendeDireto(cond: Condicoes | undefined, e: EstadoVida, ator?: 
     if (!q || q.v <= 0 || !dentro(anosDaMarca(e, q), req)) return false;
   }
   if (cond.genero && e.entidades['eu']?.genero !== cond.genero) return false;
+  if (cond.jaViveu && !jaViveu(e, cond.jaViveu)) return false;
   for (const [chave, pedido] of Object.entries(cond)) {
     if (pedido === undefined || (ESPECIAIS.has(chave) && chave !== 'inflacao')) continue;
     const { ent, campo } = separar(caminhoDaChave(chave));

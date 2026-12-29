@@ -64,6 +64,8 @@ const CONDICOES_FIXAS = {
   /** Inflação do último ano, em % (atalho para pais.inflacao). */
   inflacao: Faixa.optional(),
   genero: z.enum(['f', 'm']).optional(),
+  /** Esta história (id de storylet) já aconteceu num ano anterior desta vida: "de novo" só vale da segunda vez em diante. */
+  jaViveu: id.optional(),
   /** Qualidades (aceitam caminho: "mae.doente"). Exige todas. */
   marcas: z.array(Caminho).optional(),
   /** Exige pelo menos uma. */

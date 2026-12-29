@@ -68,6 +68,7 @@ Uma ação precisa mexer em pelo menos dois sistemas (ex.: inteligência e felic
 }
 ```
 
+- `"teste": { "eleicao": "prefeito", "ajuste": 0.4 }` põe quem joga na urna com a conta da folha Carreira (`"mesmo"` é a reeleição; `ajuste`, o peso da campanha). Quem ganha toma posse, e a frase do livro é a da eleição: não dê `renda` nem cargo nos efeitos. A cena pede o ano certo: `"pais.eleicao_municipal"` (vereador e prefeito) ou `"pais.eleicao"`.
 - `texto` é o botão (até ~60 caracteres; curto é melhor).
 - `resumo` completa "aos 17, você …". Minúscula, no passado.
 - Sem sorte: `resultado`. Com sorte: `teste` + `sucesso` + `fracasso`.
@@ -96,6 +97,7 @@ Chaves fixas e caminhos. Caminho sem ponto é de quem joga; `ator.x` é do papel
   "marcas": ["conquista_voz"],                                         // a influência: as nove conquistas das três esferas (influencia.ts › CONQUISTAS); as esferas se calculam na hora e não são campos
   "empresa.setor": "tecnologia", "marcas": ["empresa.na_bolsa"], "empresa.valor": false, // sem empresa
   "empresas": { "min": 2 }, "empresa.subsidiarias": { "min": 10 },     // o grupo: quantas empresas quem joga tem e as subsidiárias da que ele cuida
+  "jaViveu": "a_faixa_na_vitrine",                                       // esta história já veio num ano anterior: "de novo" só com esta condição, nunca no sorteio [a|b]
   "marcaHa": [{ "marca": "empresa.fundiu", "min": 1, "max": 3 }],       // de 1 a 3 anos depois de uma fusão
   "pais.ret_acoes": { "max": -20 },                            // quanto cada classe de investimento rendeu no ano, em %
   "carreira": ["medico", "enfermeiro"], "nivel": { "min": 2 },   // profissão escolhida (mundo.json › carreiras) e o cargo nela
