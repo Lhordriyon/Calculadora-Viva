@@ -14,7 +14,7 @@ const lidas = new WeakMap<readonly Entrada[], { ate: number; vezes: Map<string, 
 
 const PARENTES = /(?<!\p{L})(mãe|pai|av[óô]|v[óô]|irmã|irmão|filh[ao]|espos[ao]|marido|mulher|amig[ao]|sogr[ao]|cunhad[ao]|sobrinh[ao]|net[ao]|ti[ao])(?!\p{L})/gu;
 /** A frase sem os nomes nem o parentesco: "Eduardo pechinchou até o pastel" e "sua mãe pechinchou até o pastel" são a mesma piada. */
-const semNomes = (frase: string): string => frase.replace(PARENTES, 'p').replace(/\p{Lu}[\p{L}]+(?: p(?!\p{L}))?/gu, 'N').replace(/\d+/g, '0');
+const semNomes = (frase: string): string => frase.replace(PARENTES, 'p').replace(/\p{Lu}[\p{L}]+(?: p(?!\p{L}))?(?: \p{Lu}[\p{L}]+)*/gu, 'N').replace(/\d+/g, '0');
 export const frasesDe = (texto: string): string[] => texto.split(/(?<=[.!?”"])\s+/).filter((f) => f.length >= LETRAS).map(semNomes);
 
 function vezesDe(e: EstadoVida): Map<string, number> {

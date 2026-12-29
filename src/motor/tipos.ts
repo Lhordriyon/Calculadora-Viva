@@ -200,6 +200,8 @@ export interface EstadoVida {
   /** Esta vida foi vivida por conta própria (daimon.ts): quem joga só leu. */
   porConta?: boolean;
   /** O costume de uma rua que virou gente (ethnos.ts): atravessa as gerações; `marco` é o último já contado. */
+  /** Quem governava quando esta vida passou a ser jogada, e há quantas posses seguidas: o país não esquece porque alguém herdou. */
+  posses?: { governo: string; seguidas: number };
   povo?: { costume: string; cidade: string; desde: number; por: string; origem: number; marco: number };
   /** Quem ocupou cada papel (a identidade de pessoas), em ordem; o save de antes não tem. */
   ocupacoes?: Ocupacao[];

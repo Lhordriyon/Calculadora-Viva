@@ -114,6 +114,9 @@ function vivePatrimonio(c: Conteudo, en: Entidade): boolean {
 }
 
 /** Uma mudança notável vira entrada visível na linha do tempo, com a regra como causa. */
+/** As notícias que só existem porque vocês se falaram. */
+const E_CONVERSA: ReadonlySet<Gatilho> = new Set<Gatilho>(['divida_quitada', 'quitou_com_voce']);
+
 /**
  * A doença que chega aos ouvidos de quem joga: a de quem está perto do coração, e não a mesma pessoa de novo em poucos
  * anos, a não ser que seja grave. Uma vida lia quinze boletins médicos, metade de ex e de amigo distante. A cura só é
@@ -146,6 +149,8 @@ export function acontecer(
   if ((gatilho === 'adoeceu' || gatilho === 'curou') && !contamADoenca(e, papel, gatilho)) entrada.calada = true;
   const reg: Mudanca[] = [];
   aplicar(reg, entrada.id);
+  // O dinheiro que vai e volta entre vocês é conversa: quem acabou de receber a última parcela não está há anos sem notícia sua.
+  if (E_CONVERSA.has(gatilho) && (e.entidades[papel]?.n['sem_contato'] ?? 0) > 0) definirNumero(e, reg, papel, 'sem_contato', 0, 'relacao');
   const ctx = contexto(e, { ator: papel, textos, trechos: ac?.trechos });
   entrada.texto = inedito(e, () => capitalizar(renderizar(ac ? sortear(e.rng, ac.textos) : gatilho, ctx)).trim());
   entrada.resumo = renderizar(ac?.resumo ?? gatilho, ctx);
@@ -232,9 +237,12 @@ function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): 
   const longe = !ehEx(papel) && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO;
   const qual = (en.n['magoa'] ?? 0) >= MAGOA_REMORSO ? 'magoa' : longe ? 'longe' : (en.n['vinculo'] ?? 0) >= 55 ? 'perto' : null;
   const ctx = contexto(e, { ator: papel });
-  const partes = qual ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual !== 'perto' ? qual : en.q['mora_longe'] ? 'de_longe' : en.q['doente'] ? 'perto' : 'de_repente']), ctx)] : [];
+  // Quem esperou no hospital e não viu você chegar não teve você na cabeceira: fica a visita que não houve.
+  const falta = en.q['nao_apareceu'];
+  const faltou = qual === 'perto' && falta !== undefined && e.ano - falta.ano <= 3;
+  const partes = qual && !faltou ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual !== 'perto' ? qual : en.q['mora_longe'] ? 'de_longe' : en.q['doente'] ? 'perto' : 'de_repente']), ctx)] : [];
   // A visita que você prometeu e não deu tempo.
-  if (en.q['prometeu_visita']) partes.push(capitalizar(renderizar(sortear(e.rng, c.mundo.despedidas.promessa), ctx)));
+  if (en.q['prometeu_visita'] || faltou) partes.push(capitalizar(renderizar(sortear(e.rng, c.mundo.despedidas.promessa), ctx)));
   // A vontade que ficou guardada também fica dita.
   const vontade = c.mundo.vontades.find((v) => (en.q[v.id]?.v ?? 0) > 0);
   if (vontade) partes.push(capitalizar(renderizar(vontade.nunca, ctx)));
@@ -435,6 +443,9 @@ export function regrasDosPersonagens(
     if ((papel === 'mae' || papel === 'pai' || (irmao && idade >= 18)) && !en.q['aposentado'] && !en.q['monarca'] && !en.q['ditador']) {
       if (irmao && !en.t['ocupacao']) {
         if (idade <= 35 && aleatorio(e.rng) < IRMAO_PRIMEIRO_EMPREGO) primeiroEmprego(e, c, papel, en, regAno);
+      } else if (vivePatrimonio(c, en) && idade >= IDADE_APOSENTADORIA) {
+        // Quem vive do que tem não tem de onde se aposentar: não é notícia, e a renda não cai.
+        ganhar(e, regAno, papel, 'aposentado', null, 'trabalho');
       } else if (idade >= IDADE_APOSENTADORIA + (irmao ? 0 : 3)) {
         // O irmão, e quem você já conheceu com idade de aposentado (a mãe de quem herda aos 50): não é notícia.
         ganhar(e, regAno, papel, 'aposentado', null, 'trabalho');

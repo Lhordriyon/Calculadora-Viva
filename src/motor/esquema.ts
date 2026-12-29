@@ -1277,10 +1277,11 @@ export const ArquivoFrentes = z.strictObject({
       /** O ofício que o plano dá, quando dá certo: um da lista, no masculino e no feminino. */
       ocupacao: z.array(z.tuple([frase, frase])).min(1).optional(),
       setor: z.enum(SETORES).optional(),
-      comeco: z.array(frase).min(2),
+      /** Uma frase com `aperto` só serve para quem não tem o dinheiro do plano de sobra (quem tem não vende a passagem para pagar o conserto). */
+      comeco: z.array(z.union([frase, z.strictObject({ aperto: z.literal(true), texto: frase })])).min(2),
       /** Uma frase com `ate` só serve até aquela idade (a corrida de cinco quilômetros não é de quem fez 80). */
       deu: z.array(z.union([frase, z.strictObject({ ate: z.number().int(), texto: frase })])).min(2),
-      nao: z.array(frase).min(2),
+      nao: z.array(z.union([frase, z.strictObject({ aperto: z.literal(true), texto: frase })])).min(2),
     }),
   ).min(8),
 });

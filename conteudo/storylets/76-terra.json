@@ -113,7 +113,7 @@
         "resumo": "sentou na soleira de uma casa que o açude escondia",
         "costume": "rua",
         "resultado": {
-          "texto": "Ela mostrou onde era a cozinha. Vocês dois olharam para a lama seca, e você jura que sentiu cheiro de café.",
+          "texto": "Ela mostrou onde era a cozinha. Vocês {dois|duas} olharam para a lama seca, e você jura que sentiu cheiro de café.",
           "efeitos": {
             "felicidade": 3,
             "inteligencia": 1

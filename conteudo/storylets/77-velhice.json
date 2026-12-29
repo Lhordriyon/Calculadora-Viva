@@ -905,6 +905,23 @@
         {
           "texto": "A toalha não segura ninguém. Nunca segurou."
         }
+      ],
+      "socorro": [
+        {
+          "se": {
+            "algumaMarca": [
+              "casado",
+              "namoro",
+              "mora_com_filho",
+              "casa_de_idosos",
+              "republica_de_velhos"
+            ]
+          },
+          "texto": "Vieram em um minuto, de pijama e com cara de quem já ensaiou isso. Um roxo e um chá."
+        },
+        {
+          "texto": "A vizinha de baixo bateu com a vassoura no teto, reclamando. Você bateu de volta, três vezes. Ela subiu com a chave reserva. Um roxo e um chá."
+        }
       ]
     },
     "texto": "Três da manhã, banheiro. O pé escorregou. {barra}",
@@ -935,7 +952,7 @@
           "chance": 0.6
         },
         "sucesso": {
-          "texto": "Vieram em um minuto, de pijama e com cara de quem já ensaiou isso. Um roxo e um chá.",
+          "texto": "{socorro}",
           "efeitos": {
             "saude": -2,
             "felicidade": 1.5

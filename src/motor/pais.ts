@@ -529,7 +529,16 @@ function mandatosDe(e: EstadoVida, id: string): { seguidos: number; jaGovernou: 
     if (depois === null) seguidos++;
     else return { seguidos, jaGovernou: true, foraHa: e.ano - depois };
   }
+  // Só este bloco governou desde o começo da vida: as posses que quem deixou a herança viu continuam na conta.
+  if (depois === null && e.posses?.governo === id) seguidos += e.posses.seguidas;
   return { seguidos, jaGovernou: seguidos > 0, foraHa: null };
+}
+
+/** As posses seguidas de quem governa agora, para a vida de quem herda. */
+export function possesDeAgora(e: EstadoVida): { governo: string; seguidas: number } | undefined {
+  const governo = governoAtual(e);
+  const { seguidos } = mandatosDe(e, governo);
+  return seguidos > 0 ? { governo, seguidas: seguidos } : undefined;
 }
 
 /** "a frente popular" → "na frente popular" e "frente popular"; "o centrão" → "no centrão" e "centrão". */

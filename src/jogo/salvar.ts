@@ -157,6 +157,7 @@ const Vida = z.object({
   lacunas: z.optional(z.array(z.object(Lacuna))),
   porConta: z.optional(z.boolean()),
   retorno: z.optional(z.object({ ...Lacuna, nasce: z.number(), volta: z.string(), feito: z.string(), pais: z.optional(z.record(z.string(), z.tuple([z.number(), z.number(), z.string(), z.string()]))) })),
+  posses: z.optional(z.object({ governo: z.string(), seguidas: z.number() })),
   povo: z.optional(z.object({ costume: z.string(), cidade: z.string(), desde: z.number(), por: z.string(), origem: z.number(), marco: z.number() })),
   dinastia: z.optional(z.object({ geracao: z.number(), antepassados: z.array(Antepassado) })),
   ocupacoes: z.optional(z.array(z.object({ papel: z.string(), pessoa: z.number(), desde: z.number() }))),

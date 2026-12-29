@@ -732,12 +732,12 @@
     }
   ],
   "mortesPersonagem": [
-    { "texto": "dormindo, sem incomodar ninguém, do jeito que sempre quis", "peso": 2, "idade": [70, 120] },
-    { "texto": "na poltrona, com a novela ligada e o volume alto", "idade": [68, 120] },
-    { "texto": "depois do almoço, quando disse que ia só deitar um pouco", "idade": [68, 120] },
+    { "texto": "dormindo, sem incomodar ninguém, do jeito que sempre quis", "peso": 2, "idade": [70, 120], "se": { "ator.doente": false } },
+    { "texto": "na poltrona, com a novela ligada e o volume alto", "idade": [68, 120], "se": { "ator.doente": false } },
+    { "texto": "depois do almoço, quando disse que ia só deitar um pouco", "idade": [68, 120], "se": { "ator.doente": false } },
     { "texto": "três dias depois do próprio aniversário, com bolo ainda na geladeira", "idade": [72, 120] },
     { "texto": "de velhice, que é como a família chama tudo junto", "idade": [82, 120] },
-    { "texto": "cochilando na varanda, na hora em que o sol batia ali", "idade": [74, 120] },
+    { "texto": "cochilando na varanda, na hora em que o sol batia ali", "idade": [74, 120], "se": { "ator.doente": false } },
     { "texto": "depois de uma internação longa num hospital do SUS", "peso": 8, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"max": 400000}} },
     { "texto": "no melhor hospital da cidade, que também não resolveu", "peso": 8, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"min": 400000}} },
     { "texto": "depois de uma doença que levou anos e muita paciência", "peso": 7, "idade": [12, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
@@ -793,7 +793,7 @@
         "queda": [
           { "se": { "ator.idade": { "max": 6 } }, "texto": "[teve uma febre que não baixava|passou a noite no pronto-socorro, no colo|parou de comer, e a febre veio à noite|foi parar no hospital com o bichinho de pelúcia]" },
           { "se": { "ator.idade": { "max": 17 } }, "texto": "[foi parar no hospital no meio da semana de provas|escondeu a dor até cair na educação física|passou mal na escola e saiu de ambulância]" },
-          { "texto": "[foi parar no hospital|recebeu um diagnóstico que ninguém queria ouvir|começou um tratamento longo e caro|passou mal na rua e saiu de ambulância|fez um exame de rotina, e não foi rotina|escondeu a dor por um mês, até não dar mais]" }
+          { "texto": "[foi parar no hospital|recebeu um diagnóstico que ninguém queria ouvir|começou um tratamento longo e caro|passou mal na rua e saiu de ambulância|fez um exame de rotina, e não foi rotina|escondeu a dor por um mês, até não dar mais|foi ao médico por causa do joelho e voltou com outra coisa|desmaiou na fila da padaria e acordou perguntando do pão|emagreceu sem fazer dieta, e a família parou de elogiar|disse que era só cansaço, e era o que todo mundo queria ouvir|dormiu sentad{ator:o|a} três noites, e na quarta contou por quê|recebeu uma ligação do laboratório, e laboratório não costuma ligar]" }
         ]
       },
       "resumo": "{ator.quem} adoeceu"
@@ -980,7 +980,7 @@
     },
     "divida_quitada": {
       "textos": [
-        "Você pagou a última parcela do que devia a {ator.quem}. [{ator:Ele|Ela} não disse nada, só mandou um joinha, o que vindo {ator:dele|dela} é festa.|{ator:Ele|Ela} disse que nunca duvidou. Duvidou duas vezes, mas disse.|No almoço de domingo, {ator:ele|ela} contou para a mesa inteira que você pagou tudo.|{ator:Ele|Ela} rasgou o papel da conta e guardou os pedaços.|Vocês dois dormiram melhor naquela noite.]"
+        "Você pagou a última parcela do que devia a {ator.quem}. [{ator:Ele|Ela} não disse nada, só mandou um joinha, o que vindo {ator:dele|dela} é festa.|{ator:Ele|Ela} disse que nunca duvidou. Duvidou duas vezes, mas disse.|No almoço de domingo, {ator:ele|ela} contou para a mesa inteira que você pagou tudo.|{ator:Ele|Ela} rasgou o papel da conta e guardou os pedaços.|Vocês {nos:dois|duas} dormiram melhor naquela noite.]"
       ],
       "resumo": "você pagou até o fim o que devia a {ator.quem}"
     },
@@ -1249,7 +1249,8 @@
       "prazo": 40,
       "conquista": {"texto": "No primeiro dia no palácio, você sentou na cadeira, olhou a mesa enorme e pensou na escola pública, no caixote de feira, no microfone que chiava. O país agora é responsabilidade sua.", "resumo": "realizou o sonho de chegar ao topo do país"},
       "nemComecou": "Quarenta anos discutindo com o jornal das oito, e nenhuma candidatura. O jornal nunca respondeu, e você nunca deixou de ter razão.",
-      "vencido": {"texto": "Quarenta anos de política, e o palácio ficou para outro. Você ainda acha que governaria melhor, e talvez tenha razão.", "resumo": "viu o sonho do palácio ficar para outro"},
+      "aCaminho": {"eu.cargo": ["vereador", "prefeito", "deputado_estadual", "deputado_federal", "governador", "senador"]},
+      "vencido": {"texto": "Quarenta anos depois daquela noite no chão do quarto, o palácio ficou para outro. Você ainda acha que governaria melhor, e talvez tenha razão.", "resumo": "viu o sonho do palácio ficar para outro"},
       "desistencia": {"texto": "Você largou a política. Os amigos da época ainda ligam em ano de eleição, e você deixa tocar.", "resumo": "desistiu do sonho de governar o país"}
     },
     {

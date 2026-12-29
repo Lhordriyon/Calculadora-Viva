@@ -150,7 +150,17 @@
     "tensao": 3,
     "repetivel": true,
     "intervalo": 4,
-    "texto": "[{ator.quem} está internad{ator:o|a}.|Levaram {ator.quem} para o hospital de madrugada.|O exame de {ator.quem} voltou, e o médico pediu para conversar pessoalmente.] [O médico falou em tratamento longo.|A fila do exame no SUS é de quatro meses.|A família inteira se revezou no hospital.] [Todo mundo olha para você.|O grupo da família pede notícia de hora em hora.|Alguém tem de decidir, e todo mundo olha para você.]",
+    "texto": "[{ator.quem} está internad{ator:o|a}.|Levaram {ator.quem} para o hospital de madrugada.|O exame de {ator.quem} voltou, e o médico pediu para conversar pessoalmente.] {espera} [Todo mundo olha para você.|O grupo da família pede notícia de hora em hora.|Alguém tem de decidir, e todo mundo olha para você.]",
+    "trechos": {
+      "espera": [
+        { "se": { "ator.dinheiro": { "min": 400000 } }, "texto": "[O médico falou em tratamento longo.|O plano cobre quase tudo, e o quase tem seis páginas.|A família inteira se revezou no hospital.]" },
+        { "texto": "[O médico falou em tratamento longo.|A fila do exame no SUS é de quatro meses.|A família inteira se revezou no hospital.]" }
+      ],
+      "medicos": [
+        { "se": { "ator.dinheiro": { "min": 400000 } }, "texto": "Os médicos fizeram o que podiam, e podiam bastante." },
+        { "texto": "O SUS fez o que podia, e podia bastante." }
+      ]
+    },
     "resumo": "{ator.quem} ficou doente",
     "escolhas": [
       {
@@ -178,10 +188,10 @@
         }
       },
       {
-        "texto": "Confiar no SUS e seguir a vida",
-        "resumo": "confiou no SUS e seguiu a vida", "costume": "ausente",
+        "texto": "Confiar nos médicos e seguir a vida",
+        "resumo": "deixou {ator.quem} com os médicos e seguiu a vida", "costume": "ausente",
         "resultado": {
-          "texto": "O SUS fez o que podia, e podia bastante. Você ligou toda semana.",
+          "texto": "{medicos} Você ligou toda semana.",
           "efeitos": { "ator.saude": 3, "felicidade": -1, "ator.vinculo": -2 }
         }
       }

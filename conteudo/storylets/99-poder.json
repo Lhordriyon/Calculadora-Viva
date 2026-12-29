@@ -1422,7 +1422,7 @@
     "resumo": "escolheu entre a Câmara e a prefeitura",
     "escolhas": [
       {
-        "texto": "A prefeitura, com o dinheiro do partido",
+        "texto": "A prefeitura, com o partido pagando o resto",
         "resumo": "disputou a prefeitura com o dinheiro do partido",
         "efeitos": {
           "dinheiro": -20000

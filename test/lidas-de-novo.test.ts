@@ -9,7 +9,10 @@ import { criarRng } from '../src/motor/rng.ts';
 import { decidir } from '../src/motor/robos.ts';
 import { atoresPossiveis, elegivel } from '../src/motor/storylets.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
-import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
+import { avancarAno, escolher, morrer, nascer } from '../src/motor/vida.ts';
+import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
+import { frasesDe } from '../src/motor/inedito.ts';
+import { jeitoDeMorrer } from '../src/motor/luto.ts';
 
 const c = carregarConteudo();
 const cena = (id: string) => c.porId.get(id)!;
@@ -149,5 +152,79 @@ describe('o trabalho de quem é dono, e o sofá de quem é rico', () => {
     mae.n['dinheiro'] = 2000;
     mae.t['ft_feito'] = 'bairro';
     expect(elegivel(cena('a_volta_de_quem_tentou'), e, 'mae')).toBe(false);
+  });
+});
+
+describe('o que se leu em mais duas famílias (I-457 a I-462)', () => {
+  const planoQuer = (id: string) => c.frentes.planos.find((p) => p.id === id)!;
+
+  it('quem herda não faz o país esquecer há quanto tempo o bloco governa', () => {
+    const e = ate(5, 60);
+    const governo = e.entidades['pais']!.t['governo']!;
+    for (const h of e.historico) if (h.ref?.startsWith('governo:')) h.ref = `governo:${governo}`;
+    const vistas = e.historico.filter((h) => h.ref === `governo:${governo}`).length;
+    expect(vistas).toBeGreaterThan(1);
+    e.entidades['amor'] = { ...structuredClone(com(['mae'], 30).entidades['mae']!), id: 'amor', nome: 'Par', nascimento: e.ano - 50 };
+    e.entidades['eu']!.q['casado'] = marca(e);
+    morrer(e, c);
+    const h = herdeiroPossivel(e, c)!;
+    expect(h).toBeTruthy();
+    const nova = continuarComoHerdeiro(e, c);
+    expect(nova.posses).toEqual({ governo, seguidas: vistas });
+  });
+
+  it('receber a última parcela é conversa: a distância volta a zero', () => {
+    const e = com(['mae'], 30);
+    const mae = e.entidades['mae']!;
+    mae.n['sem_contato'] = 6;
+    acontecer(e, c, 'mae', 'divida_quitada', () => {});
+    expect(mae.n['sem_contato'] ?? 0).toBe(0);
+    mae.n['sem_contato'] = 6;
+    acontecer(e, c, 'mae', 'adoeceu', () => {});
+    expect(mae.n['sem_contato']).toBe(6);
+  });
+
+  it('o ex-jogador e a investidora não se aposentam nem perdem renda com isso', () => {
+    const e = com(['mae'], 40);
+    const mae = e.entidades['mae']!;
+    mae.t['ocupacao'] = 'investidora';
+    mae.nascimento = e.ano - 70;
+    delete mae.q['aposentado'];
+    mae.n['renda'] = 900000;
+    mae.n['saude'] = 100;
+    avancarAno(e, c);
+    if (mae.vivo !== false) expect(mae.n['renda']!).toBeGreaterThan(800000);
+    expect(e.historico.some((x) => x.ref === 'regra:aposentou' && x.ator === 'mae' && x.ano === e.ano)).toBe(false);
+  });
+
+  it('a mesma piada com outro nome é a mesma piada, com um nome ou com parentesco e nome', () => {
+    expect(frasesDe('Sua irmã Joana passou mal na rua e saiu de ambulância.')).toEqual(frasesDe('André passou mal na rua e saiu de ambulância.'));
+    expect(frasesDe('Sua mãe fez um exame de rotina, e não foi rotina.')).toEqual(frasesDe('Seu amigo Gustavo fez um exame de rotina, e não foi rotina.'));
+  });
+
+  it('quem tem dinheiro de sobra não vende a passagem para pagar o conserto', () => {
+    const p = planoQuer('trilha');
+    const aperto = p.nao.filter((f) => typeof f !== 'string');
+    expect(aperto.length).toBeGreaterThan(1);
+    expect(p.nao.length - aperto.length).toBeGreaterThan(1);
+  });
+
+  it('quem está internado não morre cochilando na varanda', () => {
+    const e = com(['mae'], 50);
+    const mae = e.entidades['mae']!;
+    mae.nascimento = e.ano - 80;
+    mae.q['doente'] = marca(e);
+    for (let i = 0; i < 120; i++) {
+      e.rng = criarRng(i);
+      expect(jeitoDeMorrer(e, c, 'mae', 80)).not.toMatch(/dormindo, sem|novela|deitar um pouco|cochilando/);
+    }
+  });
+
+  it('o sonho de governar não vence com quem o sonhou no gabinete', () => {
+    const sonho = c.mundo.projetos.find((p) => p.id === 'presidencia')!;
+    const e = ate(3, 40);
+    expect(atende(sonho.aCaminho!, e)).toBe(false);
+    e.entidades['eu']!.t['cargo'] = 'prefeito';
+    expect(atende(sonho.aCaminho!, e)).toBe(true);
   });
 });

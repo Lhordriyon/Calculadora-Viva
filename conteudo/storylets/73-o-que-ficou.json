@@ -198,7 +198,7 @@
     "ator": [
       "irmao"
     ],
-    "texto": "Sobrou um biscoito no prato. {ator} empurrou para o seu lado: \"vai, antes que vire guerra\". Vocês dois lembraram da mesma briga ao mesmo tempo.",
+    "texto": "Sobrou um biscoito no prato. {ator} empurrou para o seu lado: \"vai, antes que vire guerra\". Vocês {nos:dois|duas} lembraram da mesma briga ao mesmo tempo.",
     "resumo": "dividiu com {ator} a memória de uma briga",
     "escolhas": [
       {

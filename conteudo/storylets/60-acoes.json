@@ -603,7 +603,7 @@
       "conversa": [
         { "se": { "amigo.vinculo": { "max": 35 } }, "texto": "[Fazia tempo, e a conversa demorou a esquentar.|Teve um silêncio no meio, mas ninguém desligou.|Prometeram não sumir de novo.]" },
         { "se": { "amigo.doente": true }, "texto": "[{amigo} falou do tratamento como quem fala do tempo.|Você ouviu mais do que falou, e foi o certo.|Combinaram uma visita assim que os exames deixarem.]" },
-        { "se": { "idade": { "min": 60 } }, "texto": "[Falaram de remédio, de quem casou e de quem já se foi.|Contaram as mesmas histórias da juventude, cada um com uma versão.|{amigo} reclamou do joelho; você, das costas. Empate.|Riram de coisas que só vocês entendem, e já são muitas.]" },
+        { "se": { "idade": { "min": 60 } }, "texto": "[Falaram de remédio, de quem casou e de quem já se foi.|Contaram as mesmas histórias da juventude, em duas versões.|{amigo} reclamou do joelho; você, das costas. Empate.|Riram de coisas que só vocês entendem, e já são muitas.]" },
         { "se": { "amigo.vinculo": { "min": 80 } }, "texto": "[Não precisaram de assunto: o silêncio também conversa.|{amigo} sabia o que você ia dizer antes de você.|Riram de coisas que só vocês entendem.|Terminaram falando de um plano que não vai acontecer, e foi ótimo.]" },
         { "texto": "[Marcaram um café que vai acontecer em algum ano.|Riram de coisas que só vocês entendem.|{amigo} contou um segredo e pediu para você esquecer.|Falaram mal de todo mundo, com carinho.|Desligaram combinando de não sumir.|{amigo} pediu um conselho e não seguiu nenhum.]" }
       ]

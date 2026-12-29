@@ -4,6 +4,22 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Quem fechou, fechou · 30/12/2026
+
+Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa de cada coisa errada que apareceu nelas.
+
+- **O que não existe mais não dá notícia** (`condicoes.ts`, I-452): a engenheira da empresa que fechou não pede demissão quatro anos depois.
+- **Quem foi embora foi embora** (`familia.ts`, `storylets.ts`, I-453, I-454): o pai que sumiu não reclama do seu jeito de falar, a irmã de outro país não pede ajuda na mudança de sábado, e quem rompeu com você só volta em cena que conta com o rompimento.
+- **A faculdade paga pela família sai do bolso da família** (`faculdade.ts`, I-455). Quando o dinheiro deles acaba, o boleto muda de nome. A greve da federal não para a particular.
+- **O dono fecha o negócio, não perde o emprego** (I-456), e quem vive do que tem não se aposenta (I-459).
+- **O país não esquece porque alguém herdou** (`pais.ts`, I-457): as eleições seguidas e o cansaço do governo atravessam a herança.
+- **Anos sem se falar são anos sem se falar** (I-458): receber a última parcela e contar a viagem contam como conversa.
+- **Dinheiro de sobra muda a frase** (I-459): o milionário não vende a passagem para pagar o conserto nem espera quatro meses por um exame.
+- **A mesma piada não sai duas vezes no mesmo ano** com nomes diferentes (`inedito.ts`, I-460).
+- **O sonho de governar espera quem está no cargo** (I-461), e "vocês duas" é "vocês duas" (I-462).
+
+---
+
 ## A vida lida até o fim · 29/12/2026
 
 O dono achou incoerências jogando. Esta atualização conserta cada uma e as que apareceram na leitura de nove vidas inteiras, jogadas no navegador.

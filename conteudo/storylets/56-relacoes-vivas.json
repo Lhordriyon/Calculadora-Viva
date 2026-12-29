@@ -11,7 +11,7 @@
     "intervalo": 4,
     "trechos": {
       "comeco": [
-        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[Você ligou para {ator} sem ter o que resolver e não olhou para o relógio.|Você e {ator} deixaram a chamada de vídeo aberta e cada um fez o seu jantar.|{ator} ligou para perguntar uma receita, e a ligação durou duas horas.]" },
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[Você ligou para {ator} sem ter o que resolver e não olhou para o relógio.|Você e {ator} deixaram a chamada de vídeo aberta e {nos:cada um|cada uma} fez o seu jantar.|{ator} ligou para perguntar uma receita, e a ligação durou duas horas.]" },
         { "texto": "[Você sentou para conversar com {ator} sem celular na mesa.|Você e {ator} deram a volta no quarteirão cinco vezes, conversando.|A louça ficou na pia, e você ficou com {ator} na cozinha até tarde.|Você passou na casa de {ator} para ficar cinco minutos e ficou três horas.|Faltou luz, e você e {ator} conversaram no escuro até ela voltar.]" }
       ],
       "conversa": [

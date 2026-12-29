@@ -99,6 +99,15 @@ export function chanceDoPlano(e: EstadoVida, p: DefPlano, x: Entidade): number {
   return Math.max(0.05, Math.min(0.95, v));
 }
 
+/** Quantas vezes o custo do plano a pessoa tem quando dinheiro não é o problema. */
+const DINHEIRO_DE_SOBRA = 6;
+
+/** As frases que servem para esta pessoa: a do dinheiro curto não é de quem tem de sobra, e a corrida não é de quem fez 80. */
+function queCabem(e: EstadoVida, p: DefPlano, x: Entidade, lista: DefPlano['comeco'] | DefPlano['deu'] | DefPlano['nao']): string[] {
+  const sobra = (x.n['dinheiro'] ?? 0) >= DINHEIRO_DE_SOBRA * custoDoPlano(e, p);
+  return lista.flatMap((f) => (typeof f === 'string' ? [f] : ('ate' in f ? idadeDe(e, x) <= f.ate : !sobra) ? [f.texto] : []));
+}
+
 /** Uma das frases, pelo sorteio da vida. */
 const uma = <T>(e: EstadoVida, lista: readonly T[]): T => lista[Math.floor(aleatorio(e.rng) * lista.length)]!;
 
@@ -133,7 +142,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       if (perto) contou++;
       // Quem contou o plano falou com você (quem está tomando coragem para fazer as pazes, ainda não).
       if (perto && novo.id !== 'perdoar' && (x.n['sem_contato'] ?? 0) > 0) definirNumero(e, reg, x.id, 'sem_contato', 0, 'relacao');
-      lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: inedito(e, () => escreve(e, uma(e, novo.comeco), x.id)), resumo: resume(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
+      lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: inedito(e, () => escreve(e, uma(e, queCabem(e, novo, x, novo.comeco)), x.id)), resumo: resume(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
       continue;
     }
     if (e.ano < terminaEm(p, x)) {
@@ -165,7 +174,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     definirTexto(e, reg, x.id, 'ft_plano', '');
     definirTexto(e, reg, x.id, 'ft_feito', p.id);
     definirNumero(e, reg, x.id, 'fr_plano_ajuda', 0);
-    const lista: readonly string[] = certo ? p.deu.flatMap((f) => (typeof f === 'string' ? [f] : idadeDe(e, x) <= f.ate ? [f.texto] : [])) : p.nao;
+    const lista: readonly string[] = queCabem(e, p, x, certo ? p.deu : p.nao);
     const comeco = e.historico.findLast((h) => h.ref === 'regra:plano_comeca' && h.ator === x.id && h.ano === x.n['fr_plano_ano']);
     // Quem leu o começo do plano vê o porquê embaixo; quem não leu precisa saber o que a pessoa queria.
     const contado = comeco !== undefined && !comeco.calada;
@@ -173,6 +182,8 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     // Um desfecho por ano na linha do tempo; o de quem recebeu ajuda sempre aparece.
     const mostra = ajuda > 0 || (contou === 0 && (x.n['vinculo'] ?? 0) >= 50);
     if (mostra) contou++;
+    // Quem contou como foi falou com você.
+    if (mostra && p.id !== 'perdoar' && (x.n['sem_contato'] ?? 0) > 0) definirNumero(e, reg, x.id, 'sem_contato', 0, 'relacao');
     const fim = novaEntrada(e, {
       tipo: 'npc',
       causa: 'regra',
@@ -210,7 +221,8 @@ const GOSTA_DE_DAR = ['generoso', 'carinhoso', 'devoto'];
 /** Alguém da família banca parte do plano de outro, com o próprio dinheiro. Devolve 1 se a cena apareceu. */
 function alguemAjuda(e: EstadoVida, c: Conteudo, p: DefPlano, x: Entidade, cabe: boolean): number {
   if (p.id === 'perdoar' || !FAMILIA.test(x.id) || (x.n['fr_plano_ajuda'] ?? 0) > 0 || aleatorio(e.rng) > AJUDA_ENTRE_ELES) return 0;
-  const falta = faltaNoPlano(e, c, x);
+  // Quem tem o dinheiro do plano não precisa de vaquinha.
+  const falta = Math.min(faltaNoPlano(e, c, x), Math.max(0, custoDoPlano(e, p) - (x.n['dinheiro'] ?? 0)));
   const quem = Object.values(e.entidades)
     .filter((y) => y.tipo === 'pessoa' && y !== x && y.vivo !== false && !y.q['ausente'] && FAMILIA.test(y.id) && (y.id.startsWith('amor') || x.id.startsWith('amor') ? /^(amor|filho)/.test(y.id) && /^(amor|filho)/.test(x.id) : true) && idadeDe(e, y) >= 21 && (y.n['dinheiro'] ?? 0) >= falta * (GOSTA_DE_DAR.includes(y.t['traco'] ?? '') ? 1 : 3))
     .sort((a, b) => (b.n['dinheiro'] ?? 0) - (a.n['dinheiro'] ?? 0))[0];
@@ -224,7 +236,7 @@ function alguemAjuda(e: EstadoVida, c: Conteudo, p: DefPlano, x: Entidade, cabe:
   const mostra = cabe && (x.n['vinculo'] ?? 0) >= 50;
   const cenas = [
     `${quem.nome} pôs ${reais(valor)} no plano de ${x.nome} e pediu segredo. Durou até o almoço de domingo.`,
-    `${quem.nome} vendeu o que estava parado e deu ${reais(valor)} para ${x.nome} ${p.quer}. Disse que era empréstimo, rindo.`,
+    ...((quem.n['dinheiro'] ?? 0) < 20 * valor ? [`${quem.nome} vendeu o que estava parado e deu ${reais(valor)} para ${x.nome} ${p.quer}. Disse que era empréstimo, rindo.`] : [`${quem.nome} mandou ${reais(valor)} para ${x.nome} ${p.quer} e escreveu "mesada" na mensagem. ${x.nome} não achou graça e aceitou.`]),
     `${x.nome} achou ${reais(valor)} num envelope sem nome. A letra de ${quem.nome} todo mundo conhece.`,
   ];
   lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:um_ajuda_o_outro', ator: x.id, texto: inedito(e, () => acertarNome(uma(e, cenas))), resumo: `${quem.nome} ajudou ${x.nome} ${p.quer}`, ...(comeco ? { causas: [comeco.id] } : {}), ...(mostra ? {} : { calada: true as const }) }), reg);

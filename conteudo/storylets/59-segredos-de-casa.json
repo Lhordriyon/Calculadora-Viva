@@ -218,7 +218,7 @@
     "efeitos": { "removerMarcas": ["ator.escondido_radio"] },
     "teste": { "decide": "perdao", "ajuste": 1 },
     "sucesso": {
-      "texto": "{ator} fechou a mão com o botão dentro, {porque}. \"Eu estava esperando\", disse, e ligou o rádio para vocês dois.",
+      "texto": "{ator} fechou a mão com o botão dentro, {porque}. \"Eu estava esperando\", disse, e ligou o rádio para vocês {nos:dois|duas}.",
       "repete": "{ator} ligou o rádio de novo, {porque}.",
       "efeitos": { "ator.vinculo": 6, "ator.confianca": 5, "felicidade": 3 }
     },
