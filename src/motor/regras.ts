@@ -121,6 +121,28 @@ export function derivaSaude(idade: number, saude: number, alvoDoCorpo = 85): num
   return -2.2;
 }
 
+/** A saúde de costume em cada idade (de quem se cuida como todo mundo), e quanto do caminho até ela o corpo anda por ano. */
+const SAUDE_DA_IDADE: readonly (readonly [number, number])[] = [[0, 85], [25, 84], [45, 72], [60, 61], [75, 57], [90, 55], [110, 45]];
+const VOLTA_DA_SAUDE = 0.12;
+
+/**
+ * O ano no corpo das outras pessoas. Quem joga tem a ficha de cuidar-se; as outras se cuidam sem ninguém mandar: a saúde
+ * delas volta para a da idade, e a doença e o aperto a tiram de lá. Antes, ela só descia, e metade das mães morria antes
+ * dos 70 (no Brasil de verdade, um quarto); aos 80 chegavam 7%, e chega metade (I-328).
+ */
+export function derivaDaPessoa(idade: number, saude: number): number {
+  let alvo = SAUDE_DA_IDADE[SAUDE_DA_IDADE.length - 1]![1];
+  for (let i = 1; i < SAUDE_DA_IDADE.length; i++) {
+    const [ate, fim] = SAUDE_DA_IDADE[i]!;
+    const [de, comeco] = SAUDE_DA_IDADE[i - 1]!;
+    if (idade <= ate) {
+      alvo = comeco + ((fim - comeco) * (idade - de)) / (ate - de);
+      break;
+    }
+  }
+  return (alvo - saude) * VOLTA_DA_SAUDE;
+}
+
 /**
  * A pobreza no corpo (Pênia, `docs/visao/panteao.md`). Até os 25 o corpo cresce até onde a casa deixou: cada ponto de
  * saúde da classe de origem (mundo.json) vale isto no alvo, e o pai ou a mãe sem trabalho tira mais. Depois dos 18, o
@@ -143,6 +165,8 @@ export const CENAS_DO_APERTO: readonly string[] = ['a_noite_da_vela', 'o_dente_d
  * e as marcas de mundo.json › eras são anos. `ritmoDeAntes` é do save de antes delas.
  */
 export const SABER = { base: 0.4, porTecnologia: 83, maximoDosLaboratorios: 0.8, porEntrega: 600, comeco: 2026, ritmoDeAntes: 1, barateia: 150, barateiaAte: 2 } as const;
+/** Kratos nos outros: o que cada mandato seguido do mesmo bloco, a partir do segundo, tira da chance de ele ganhar o próximo. */
+export const CANSACO_DO_GOVERNO = { graca: 1, porMandato: 0.13 } as const;
 /** Kratos: os anos de graça no poder, quanto cada ano a mais tira da popularidade e o teto (quem nasceu para o trono gasta mais devagar). */
 export const KRATOS = { graca: 4, porAno: 1.2, teto: 16, vitalicio: 0.5 } as const;
 /**

@@ -14,6 +14,7 @@
  * quem joga escolhe as políticas pela folha País. Cada mudança fica no livro
  * com a causa: o voto, a eleição, a reforma, o decreto, o choque de fora.
  */
+import { inedito } from './inedito.ts';
 import { pesoNoPreco } from './camadas.ts';
 import { desgasteDoPoder, oVotoDela } from './poder.ts';
 import { moraFora } from './fora.ts';
@@ -45,6 +46,7 @@ import {
   JURO_REAL_NEUTRO,
   JUROS_DIVIDA,
   JUROS_MEDIOS,
+  CANSACO_DO_GOVERNO,
   LIMITES_DA_RECONDUCAO,
   LIMITES_DAS_FASES,
   MEMORIA_DO_IMPULSO,
@@ -580,7 +582,9 @@ const anoVivido = (e: EstadoVida): [number, number, string, string] | undefined 
 function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined, saiu: number | null): void {
   const n = e.entidades['pais']!.n;
   const eleitos = c.mundo.governos.filter((g) => g.eleito);
-  const fica = incumbente ? limitar((n['aprovacao'] ?? 50) / 100 + VANTAGEM_DE_QUEM_GOVERNA, LIMITES_DA_RECONDUCAO[0], LIMITES_DA_RECONDUCAO[1]) : 0;
+  const seguidos = incumbente ? mandatosDe(e, incumbente.id).seguidos : 0;
+  const cansaco = CANSACO_DO_GOVERNO.porMandato * Math.max(0, seguidos - CANSACO_DO_GOVERNO.graca);
+  const fica = incumbente ? limitar((n['aprovacao'] ?? 50) / 100 + VANTAGEM_DE_QUEM_GOVERNA - cansaco, LIMITES_DA_RECONDUCAO[0], LIMITES_DA_RECONDUCAO[1]) : 0;
   const desejos = eleitos.map((g) => (g === incumbente ? 0 : desejo(e, c, g)));
   const soma = desejos.reduce((s, w) => s + w, 0);
   let partes = eleitos.map((g, k) => (g === incumbente ? fica : ((1 - fica) * desejos[k]!) / soma));
@@ -595,7 +599,7 @@ function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined,
   const parte = partes[eleitos.indexOf(vencedor)]!;
   const votos = Math.round(limitar(50 + 30 * (parte - 0.5) + normal(e.rng, 0, 3), 50.6, 72));
   const ficou = vencedor === incumbente;
-  const texto = `A posse, depois das eleições: ${anuncioDaEleicao(e, vencedor, ficou, votos, saiu !== null)}${voto ? ` ${fraseDoVoto(voto.governo, vencedor, ficou)}` : ''}`;
+  const texto = `A posse, depois das eleições: ${anuncioDaEleicao(e, vencedor, ficou, votos, saiu !== null)}${!ficou && seguidos >= 3 ? ` Foram ${seguidos * 4} anos seguidos de ${semArtigo(incumbente!)}, e o país cansou.` : ''}${voto ? ` ${fraseDoVoto(voto.governo, vencedor, ficou)}` : ''}`;
   const causas: number[] = [];
   if (voto?.governo === vencedor && voto.entrada !== null) causas.push(voto.entrada);
   // Quem governava e perdeu numa recessão ou numa crise: a fase pesou no voto.
@@ -762,7 +766,7 @@ function virarFase(e: EstadoVida, c: Conteudo, antes: Fase, nova: Fase, deFora: 
   if (nova !== 'normal') ganhar(e, reg, 'pais', nova, entrada.id);
   const doChoque = def.choque && ((deFora === 'crise' && !melhorou) || (deFora === 'boom' && melhorou));
   const ctx = contexto(e, { ator: 'pais' });
-  entrada.texto = capitalizar(renderizar(sortear(e.rng, doChoque ? def.choque! : def.textos), ctx));
+  entrada.texto = inedito(e, () => capitalizar(renderizar(sortear(e.rng, doChoque ? def.choque! : def.textos), ctx)));
   entrada.resumo = renderizar(def.resumo, ctx);
   // O choque de fora que virou a fase (a notícia da crise ou do boom lá fora) vem antes de quem empurrou daqui; a guerra, quando piorou.
   const guerra = melhorou ? null : comecoDaGuerra(e);

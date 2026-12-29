@@ -61,11 +61,11 @@
         { "se": { "ator.gosto": "novela" }, "texto": "um ingresso para a peça do ator da novela das nove" },
         { "se": { "ator.gosto": "pescaria" }, "texto": "uma vara de pesca que custou mais do que deveria" },
         { "se": { "ator.gosto": "cozinha" }, "texto": "uma panela de ferro, daquelas que passam de mãe para filha" },
-        { "se": { "ator.gosto": "musica" }, "texto": "um ingresso para o show que {ator} cantava no chuveiro" },
+        { "se": { "ator.gosto": "musica" }, "texto": "um ingresso para o show das músicas que {ator:ele|ela} canta no chuveiro" },
         { "se": { "ator.gosto": "fe" }, "texto": "um terço benzido na romaria" },
         { "se": { "ator.gosto": "plantas" }, "texto": "uma muda de orquídea rara e um adubo com nome científico" },
-        { "se": { "ator.gosto": "jogos" }, "texto": "o jogo que {ator} estava namorando na vitrine" },
-        { "se": { "ator.gosto": "livros" }, "texto": "a primeira edição de um livro que {ator} citava sempre" },
+        { "se": { "ator.gosto": "jogos" }, "texto": "o jogo que {ator:ele|ela} estava namorando na vitrine" },
+        { "se": { "ator.gosto": "livros" }, "texto": "a primeira edição de um livro que {ator:ele|ela} citava sempre" },
         { "se": { "ator.gosto": "carros" }, "texto": "um dia de piloto num autódromo do interior" },
         { "se": { "ator.gosto": "viagem" }, "texto": "um fim de semana numa pousada com rede e café colonial" },
         { "se": { "ator.gosto": "danca" }, "texto": "um pacote de aulas de forró para dois" },
@@ -74,7 +74,7 @@
         { "texto": "uma caixa de linhas e agulhas importadas" }
       ]
     },
-    "texto": "Sem data nenhuma, você deu a {ator} {presente}. Acertou em cheio: é o que {ator} mais ama.",
+    "texto": "Sem data nenhuma, você deu a {ator} {presente}. Acertou em cheio: [era exatamente o que {ator:ele|ela} queria e nunca ia pedir|{ator:ele|ela} mostrou para três vizinhos no mesmo dia|{ator:ele|ela} disse que não precisava, e não largou mais].",
     "resumo": "deu a {ator} o presente certo",
     "efeitos": { "dinheiro": -300, "ator.vinculo": 6, "ator.magoa": -5 }
   },
@@ -89,24 +89,24 @@
     "intervalo": 3,
     "trechos": {
       "programa": [
-        { "se": { "ator.gosto": "futebol" }, "texto": "Foram ao estádio. O time perdeu, e vocês voltaram felizes assim mesmo" },
-        { "se": { "ator.gosto": "novela" }, "texto": "Maratonaram a novela inteira e discutiram quem era o vilão de verdade" },
-        { "se": { "ator.gosto": "pescaria" }, "texto": "Passaram a madrugada na beira do rio. Pegaram dois lambaris e muita conversa" },
-        { "se": { "ator.gosto": "cozinha" }, "texto": "Cozinharam juntos a receita da família, e a cozinha ficou um campo de guerra" },
-        { "se": { "ator.gosto": "musica" }, "texto": "Foram a uma roda de samba e cantaram até ficar sem voz" },
-        { "se": { "ator.gosto": "fe" }, "texto": "Foram juntos à missa das sete e depois tomaram café na padaria da praça" },
-        { "se": { "ator.gosto": "plantas" }, "texto": "Passaram a tarde no viveiro, escolhendo vaso como quem escolhe casa" },
-        { "se": { "ator.gosto": "jogos" }, "texto": "Jogaram até a madrugada, e {ator} ganhou todas, sem dó" },
-        { "se": { "ator.gosto": "livros" }, "texto": "Foram a um sebo e saíram com uma sacola de livros e uma discussão boa" },
-        { "se": { "ator.gosto": "carros" }, "texto": "Foram a um encontro de carros antigos e {ator} contou a história de cada um" },
-        { "se": { "ator.gosto": "viagem" }, "texto": "Pegaram a estrada sem destino e acabaram numa cidadezinha com festa de santo" },
-        { "se": { "ator.gosto": "danca" }, "texto": "Foram a um baile de forró, e {ator} dançou melhor do que você" },
-        { "se": { "ator.gosto": "bichos" }, "texto": "Passaram o dia num abrigo de bichos e quase voltaram com três" },
-        { "se": { "ator.gosto": "politica" }, "texto": "Assistiram ao debate na TV e brigaram com o apresentador, os dois do mesmo lado" },
-        { "texto": "Passaram a tarde fazendo crochê e falando mal da vizinhança" }
+        { "se": { "ator.gosto": "futebol" }, "texto": "[Foram ao estádio. O time perdeu, e vocês voltaram felizes assim mesmo|Viram o jogo na laje do vizinho, com a televisão atrasada e os fogos da rua contando o gol antes|Bateram bola na quadra do bairro. O placar foi generoso com os dois]" },
+        { "se": { "ator.gosto": "novela" }, "texto": "[Maratonaram a novela inteira e discutiram quem era o vilão de verdade|Viram o último capítulo com pipoca, e {ator:ele|ela} adivinhou o assassino na primeira cena|Fizeram sessão de novela antiga e lembraram onde moravam quando ela passou]" },
+        { "se": { "ator.gosto": "pescaria" }, "texto": "[Passaram a madrugada na beira do rio. Pegaram dois lambaris e muita conversa|Alugaram um barco pequeno. O peixe não veio, e ninguém ligou|Foram ao pesque-pague, e o peixe que vocês fritaram já vinha limpo]" },
+        { "se": { "ator.gosto": "cozinha" }, "texto": "[Cozinharam juntos a receita da família, e a cozinha ficou um campo de guerra|Fizeram pão. O primeiro saiu pedra; o segundo, vocês comeram quente, de pé, na cozinha|Foram ao mercado municipal provar de tudo e voltaram com queijo demais]" },
+        { "se": { "ator.gosto": "musica" }, "texto": "[Foram a uma roda de samba e cantaram até ficar sem voz|Tiraram o violão do armário. Faltava uma corda, e não fez falta|Foram ao karaokê do bairro, e {ator:ele|ela} pediu bis de si {ator:mesmo|mesma}]" },
+        { "se": { "ator.gosto": "fe" }, "texto": "[Foram juntos à missa das sete e depois tomaram café na padaria da praça|Foram à festa do padroeiro e comeram canjica em pé|Pegaram a excursão da romaria, com o ônibus cantando na ida e dormindo na volta]" },
+        { "se": { "ator.gosto": "plantas" }, "texto": "[Passaram a tarde no viveiro, escolhendo vaso como quem escolhe casa|Replantaram o jardim inteiro. Você ganhou uma muda e instruções por escrito|Foram ao jardim botânico, e {ator:ele|ela} corrigiu duas placas]" },
+        { "se": { "ator.gosto": "jogos" }, "texto": "[Jogaram até a madrugada, e {ator} ganhou todas, sem dó|Montaram um quebra-cabeça de mil peças. Faltou uma, e a culpa foi do gato|Jogaram dominó valendo a louça, e você lavou]" },
+        { "se": { "ator.gosto": "livros" }, "texto": "[Foram a um sebo e saíram com uma sacola de livros e uma discussão boa|Trocaram de livro: você leu o preferido {ator:dele|dela}, e {ator:ele|ela} leu o seu|Foram a uma feira do livro, e {ator:ele|ela} ficou na fila do autógrafo com um exemplar emprestado]" },
+        { "se": { "ator.gosto": "carros" }, "texto": "[Foram a um encontro de carros antigos e {ator} contou a história de cada um|Lavaram o carro juntos, por três horas. O carro nem estava sujo|Pegaram a serra devagar, com o vidro aberto, e {ator:ele|ela} explicou cada curva]" },
+        { "se": { "ator.gosto": "viagem" }, "texto": "[Pegaram a estrada sem destino e acabaram numa cidadezinha com festa de santo|Desceram na rodoviária errada e gostaram mais dela|Foram ver o mar fora de temporada, de casaco, com a praia toda para vocês]" },
+        { "se": { "ator.gosto": "danca" }, "texto": "[Foram a um baile de forró, e {ator} dançou melhor do que você|Afastaram o sofá e dançaram na sala, com a vizinha batendo no teto|Fizeram uma aula de gafieira. O professor elogiou {ator} e olhou para o seu pé]" },
+        { "se": { "ator.gosto": "bichos" }, "texto": "[Passaram o dia num abrigo de bichos e quase voltaram com três|Levaram o cachorro da rua ao veterinário e deram a ele um nome de gente|Foram ao zoológico, e {ator:ele|ela} conversou com a arara]" },
+        { "se": { "ator.gosto": "politica" }, "texto": "[Assistiram ao debate na TV e brigaram com o apresentador, os dois do mesmo lado|Foram a uma reunião da associação de moradores, e {ator:ele|ela} pediu a palavra quatro vezes|Passaram a tarde discutindo o país na calçada, e o país continuou igual]" },
+        { "texto": "[Passaram a tarde fazendo crochê e falando mal da vizinhança|Arrumaram a caixa de fotos antigas e puseram nome atrás de cada uma|Tomaram café na varanda até escurecer, e ninguém acendeu a luz]" }
       ]
     },
-    "texto": "{programa}. Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.",
+    "texto": "{programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Na despedida, {ator} já perguntou quando seria o próximo.]",
     "resumo": "passou um dia com {ator} fazendo o que {ator:ele|ela} ama",
     "efeitos": { "dinheiro": -120, "ator.vinculo": 6, "felicidade": 1 }
   },
@@ -128,7 +128,7 @@
       "efeitos": { "felicidade": 2, "ator.confianca": 8, "ator.magoa": 8, "ator.vinculo": -2 }
     },
     "fracasso": {
-      "texto": "[{ator} bateu a porta e ficou uma semana sem atender|Virou briga, e a briga virou assunto no grupo da família]. {ator} não quis ouvir, {porque}.",
+      "texto": "[{ator} bateu a porta e ficou uma semana sem atender|Você e {ator} brigaram, e a briga virou assunto no grupo da família]. {ator:Ele|Ela} não quis ouvir, {porque}.",
       "repete": "Virou briga outra vez.",
       "efeitos": { "felicidade": 1, "ator.magoa": 22, "ator.vinculo": -7, "ator.sem_contato": { "definir": 0 } }
     }

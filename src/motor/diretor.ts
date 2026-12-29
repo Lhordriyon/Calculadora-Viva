@@ -121,6 +121,8 @@ export function quemEsperava(e: EstadoVida, s: Storylet | undefined, item: ItemA
 
 /** A cena de dentro da faculdade (a escolha do curso inclusive): só cabe nos poucos anos dele. */
 const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('cursando');
+/** O primeiro emprego: o de quem saiu da escola e o da área do diploma. */
+const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (s.id === 'primeiro_emprego' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
 /** A história marcada que aguenta mais um ano: nem aperto, nem gente chegando, nem a coroa, nem o laço com a outra vida, que tem ano certo. */
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
 
@@ -132,6 +134,12 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if ((cursando || daIdade.some((s) => s.id === 'primeiro_voto' && elegivel(s, e, undefined))) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
     const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto' || s.id === 'formatura' || s.id === 'formatura_tardia'), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
+  }
+  // 0b. Quem se formou, ou saiu da escola, e está sem salário procura trabalho no mesmo ano: a cena do primeiro emprego não
+  //     espera na fila da agenda (metade dos formados levava seis anos, e um terço nunca a via).
+  if ((e.entidades['eu']?.n['renda'] ?? 0) <= 0 && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+    const doTrabalho = candidatosDe(daIdade.filter(doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
+    if (doTrabalho.length > 0) return sortearPorSaliencia(e, doTrabalho);
   }
   // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
   //    Nem o laço com a outra vida: ele tem ano certo. O velório é deste ano: passa na frente do resto.

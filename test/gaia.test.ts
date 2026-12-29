@@ -17,7 +17,7 @@ function contar(regiao: string, saude = 50, obra = 0): Record<string, number> {
     for (let i = 0; i < 50; i++) {
       e.ano++;
       e.entidades['pais']!.n['saude'] = saude;
-      anoDaTerra(e, []);
+      anoDaTerra(e, c, []);
       const t = terraAqui(e);
       if (t) n[t]!++;
     }
@@ -49,7 +49,7 @@ describe('a terra de cada região (I-294, Gaia)', () => {
     expect([custoDaTerra(e), campoNaTerra(e), corpoNaEpidemia(e)]).toEqual([1, 1, 1]);
     for (let i = 0; i < 400 && !e.historico.some((h) => h.ref?.startsWith('terra:fim_')); i++) {
       e.ano++;
-      anoDaTerra(e, []);
+      anoDaTerra(e, c, []);
     }
     const fim = e.historico.find((h) => h.ref?.startsWith('terra:fim_'))!;
     const comeco = e.historico.find((h) => h.id === fim.causas![0])!;

@@ -646,7 +646,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     morreu_devendo: ['saldo'],
     mudou_de_cidade: ['para'],
     voltou_para_o_brasil: ['para'],
-    bicos: ['entra', 'donde', 'sai', 'resto'],
+    bicos: ['entra', 'donde', 'resto'],
   };
   for (const [g, ac] of Object.entries(c.mundo.acontecimentos)) {
     const extras = new Set(['como', 'fecho', ...(DA_REGRA[g] ?? []), ...Object.keys(ac.trechos ?? {})]);
@@ -656,6 +656,9 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   // A despedida fala de quem morreu (o ator, ainda vivo quando o texto é escrito) e da relação com ele.
   for (const [qual, textos] of Object.entries(c.mundo.despedidas)) {
     textos.forEach((t, i) => verificarModelo(t, `mundo.json › despedidas.${qual}[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
+  }
+  for (const [qual, t] of Object.entries(c.mundo.terra)) {
+    for (const x of [...t.comeca, ...t.acaba]) verificarModelo(x, `mundo.json › terra.${qual}`, new Set(['onde']), new Set(), marcasDoPapel, erro, []);
   }
   // Como as pessoas (e os bichos) morrem: a condição lê a vida de quem morreu, e sempre sobra um jeito para cada idade.
   c.mundo.mortesPersonagem.forEach((m, i) => {

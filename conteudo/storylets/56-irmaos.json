@@ -181,11 +181,11 @@
     "ator": ["irmao"],
     "idade": [18, 95],
     "peso": 2,
-    "condicoes": { "marcas": ["ator.doente"], "ator.saude": { "max": 65 }, "semMarcas": ["ator.rompido"] },
+    "condicoes": { "marcaHa": [{ "marca": "ator.doente", "min": 1 }], "ator.saude": { "max": 70 }, "semMarcas": ["ator.rompido"] },
     "repetivel": true,
     "intervalo": 6,
-    "texto": "{ator} foi internad{ator:o|a}, e a família montou uma escala no hospital. O seu nome está na planilha: sexta à noite.",
-    "resumo": "soube que {ator} foi internad{ator:o|a}",
+    "texto": "{ator} voltou para o hospital, e desta vez a família montou uma escala. O seu nome está na planilha: sexta à noite.",
+    "resumo": "soube que {ator} tinha voltado para o hospital",
     "escolhas": [
       {
         "texto": "Fazer o seu plantão",

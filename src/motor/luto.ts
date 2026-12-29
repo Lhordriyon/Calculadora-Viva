@@ -9,7 +9,7 @@ import { ehAmigo, ehFilho, ehIrmao } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { convivem } from './relacoes.ts';
-import { LUTO, VINCULO_DA_FALTA } from './regras.ts';
+import { ANOS_REMORSO, LUTO, VINCULO_DA_FALTA } from './regras.ts';
 import { sortearIndice } from './rng.ts';
 import { renderizar } from './texto.ts';
 import type { Entidade, EstadoVida, MemoriaJogador } from './tipos.ts';
@@ -36,17 +36,19 @@ export function jeitoDeMorrer(e: EstadoVida, c: Conteudo, papel: string, idade: 
 
 /** A cena de velório de quem morreu, pelo que a pessoa era e pela idade de quem fica. Sem laço, não há cena. */
 export function cenaDoLuto(e: EstadoVida, papel: string, en: Entidade): string | null {
-  const vinculo = en.n['vinculo'] ?? 50;
+  // Anos sem se falar pesam mais do que o vínculo que sobrou: o velório é o de quem estava longe.
+  const calados = !en.q['mora_junto'] && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO;
+  const vinculo = calados ? 0 : (en.n['vinculo'] ?? 50);
   if (e.idade < LUTO.idade) return null;
   if (papel === 'mae' || papel === 'pai') {
-    if (en.q['ausente'] && vinculo < LUTO.dosPais) return e.idade < 18 ? null : 'luto_de_quem_estava_longe';
+    if ((en.q['ausente'] || calados) && vinculo < LUTO.dosPais) return e.idade < 18 ? null : 'luto_de_quem_estava_longe';
     return e.idade < 18 ? 'luto_cedo' : 'luto_de_quem_te_criou';
   }
   if (papel === 'amor') return e.idade < 18 ? 'luto' : 'luto_do_par';
   if (ehFilho(papel)) return 'luto_do_filho';
   // Quem era da casa e ficou longe também faz falta, de outro jeito: a cena fala do silêncio que havia entre vocês.
   if (papel === 'avo' || ehIrmao(papel)) return vinculo < LUTO.daCasa ? (e.idade < 18 ? null : 'luto_de_quem_estava_longe') : e.idade < 18 ? 'luto_cedo' : 'luto';
-  if (ehAmigo(papel)) return vinculo >= LUTO.doAmigo && e.idade >= 10 ? 'luto' : null;
+  if (ehAmigo(papel)) return (en.n['vinculo'] ?? 0) >= LUTO.doAmigo && e.idade >= 10 ? 'luto' : null;
   return null;
 }
 

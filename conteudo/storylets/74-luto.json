@@ -8,6 +8,7 @@
     "tensao": 3,
     "trechos": {
       "abertura": [
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. Em casa, ninguém diz o nome. Na escola, já esqueceram que era de você que falavam baixo." },
         { "se": { "idade": { "max": 9 } }, "texto": "Disseram que {ator} foi viajar. Depois disseram a verdade. A casa encheu de gente falando baixo, e todo mundo passou a mão na sua cabeça." },
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "Vocês tinham brigado. No velório de {ator}, disseram que você era forte, e você só pensava na última coisa que tinha dito." },
         { "texto": "No velório de {ator}, todo mundo disse que você era forte. Na segunda-feira, a escola continuava no mesmo lugar, com prova marcada." }
@@ -65,6 +66,7 @@
     "tensao": 3,
     "trechos": {
       "abertura": [
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e a casa continua fechada. A vizinha rega as plantas e pergunta, com jeito, até quando." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês não estavam se falando direito, e no velório todo mundo sabia. {ator} deixou uma casa cheia, uma pasta de documentos e um assunto pela metade." },
         { "se": { "marcas": ["mora_fora"] }, "texto": "O voo chegou a tempo do enterro de {ator}, por pouco. Depois, sobrou a casa: a geladeira ligada, os óculos {ator:dele|dela} em cima da mesa e um telefone que ainda tocava." },
         { "texto": "Depois do velório de {ator}, sobrou a casa: [a geladeira cheia|o rádio na mesma estação|o café comprado para o mês inteiro], os óculos {ator:dele|dela} em cima da mesa e um telefone que ainda tocava." }
@@ -94,14 +96,14 @@
         }
       },
       {
-        "texto": "Voltar ao trabalho na segunda",
-        "resumo": "voltou ao trabalho na segunda depois de enterrar {ator.quem}",
+        "texto": "Se esconder no trabalho",
+        "resumo": "se escondeu no trabalho depois de enterrar {ator.quem}",
         "costume": "trabalho",
         "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
         "bloqueio": "não há trabalho onde se esconder",
         "resultado": {
           "texto": "Você não parou um dia. A casa ficou fechada, com a conta de luz chegando no nome {ator:dele|dela}.",
-          "repete": "De novo a segunda-feira, de novo a casa fechada. O luto já sabia o caminho.",
+          "repete": "De novo o trabalho, de novo a casa fechada. O luto já sabia o caminho.",
           "efeitos": { "felicidade": -0.5, "dinheiro": 3000, "saude": -0.5, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }
         }
       },
@@ -127,6 +129,7 @@
     "tensao": 3,
     "trechos": {
       "abertura": [
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. Você ainda dorme de um lado só da cama, e compra pão para duas pessoas." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês andavam dormindo de costas um para o outro. Na volta do enterro de {ator}, a cama ficou com um lado só, e era o seu." },
         { "texto": "Na volta do enterro de {ator}, a casa tinha [duas escovas de dente, dois travesseiros e uma pessoa|dois pratos no escorredor e uma pessoa|dois casacos atrás da porta e uma pessoa]." }
       ]
@@ -183,6 +186,7 @@
     "tensao": 3,
     "trechos": {
       "abertura": [
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. As pessoas pararam de perguntar. Não existe palavra para quem perde um filho, e agora ninguém mais procura uma." },
         { "se": { "ator.idade": { "max": 17 } }, "texto": "Não existe palavra para quem perde um filho. O quarto de {ator} está do jeito que {ator:ele|ela} deixou, com a cama por fazer." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Não existe palavra para quem perde um filho, nem para quem perde brigado. A última mensagem de {ator} ainda está sem resposta." },
         { "texto": "Não existe palavra para quem perde um filho. No velório de {ator}, ninguém sabia o que dizer, e quase todo mundo disse alguma coisa." }
@@ -239,7 +243,12 @@
     "condicoes": { "ator.vivo": false },
     "tensao": 3,
     "trechos": {
+      "onde_foi": [
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "à homenagem de um ano" },
+        { "texto": "ao velório" }
+      ],
       "abertura": [
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e foi agora que a falta apareceu: um número que ninguém mais atende, numa lista que você nunca apaga." },
         { "se": { "ator.ausente": true }, "texto": "{ator} foi embora quando você ainda era criança. A notícia chegou por uma prima, com o endereço do velório e um “achei que você devia saber”." },
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "A última conversa com {ator} tinha acabado em briga. A notícia veio por outra pessoa, com cuidado, como se você pudesse quebrar." },
         { "texto": "Você e {ator} se falavam no aniversário, e nem sempre. [Quem ligou para contar precisou dizer o sobrenome.|A notícia chegou no meio de uma reunião.|Na foto do velório, você reconheceu a camisa antes do rosto.]" }
@@ -249,8 +258,8 @@
     "resumo": "perdeu {ator.quem}, com quem mal falava",
     "escolhas": [
       {
-        "texto": "Ir ao velório e sentar no fundo",
-        "resumo": "foi ao velório de {ator.quem} e sentou no fundo",
+        "texto": "Ir {onde_foi} e sentar no fundo",
+        "resumo": "foi se despedir de {ator.quem} e sentou no fundo",
         "costume": "presente",
         "resultado": {
           "texto": "Alguém contou que {ator} falava de você. Você quis perguntar o quê, e não perguntou.",
@@ -260,7 +269,7 @@
       },
       {
         "texto": "Mandar uma coroa de flores",
-        "resumo": "mandou flores para o velório de {ator.quem}",
+        "resumo": "mandou uma coroa de flores para {ator.quem}",
         "costume": "ausente",
         "resultado": {
           "texto": "A floricultura pediu uma frase para a faixa. Você ditou só o seu nome.",

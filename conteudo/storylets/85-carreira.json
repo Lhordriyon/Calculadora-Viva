@@ -150,7 +150,7 @@
   },
   {
     "id": "emprego_saude",
-    "idade": [21, 34],
+    "idade": [21, 45],
     "marco": true,
     "condicoes": {
       "marcas": ["formado"],
@@ -234,7 +234,7 @@
   },
   {
     "id": "emprego_tecnologia",
-    "idade": [21, 34],
+    "idade": [21, 45],
     "marco": true,
     "condicoes": {
       "marcas": ["formado"],
@@ -309,7 +309,7 @@
   },
   {
     "id": "emprego_educacao",
-    "idade": [21, 34],
+    "idade": [21, 45],
     "marco": true,
     "condicoes": {
       "marcas": ["formado"],
@@ -391,7 +391,7 @@
   },
   {
     "id": "emprego_negocios",
-    "idade": [21, 34],
+    "idade": [21, 45],
     "marco": true,
     "condicoes": {
       "marcas": ["formado"],
@@ -470,7 +470,7 @@
   },
   {
     "id": "emprego_engenharia",
-    "idade": [21, 34],
+    "idade": [21, 45],
     "marco": true,
     "condicoes": {
       "marcas": ["formado"],
@@ -557,7 +557,7 @@
   },
   {
     "id": "emprego_artes",
-    "idade": [21, 34],
+    "idade": [21, 45],
     "marco": true,
     "condicoes": {
       "marcas": ["formado"],

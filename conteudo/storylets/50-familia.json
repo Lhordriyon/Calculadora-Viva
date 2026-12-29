@@ -149,9 +149,20 @@
     ]
   },
   {
+    "id": "a_vo_no_hospital",
+    "tipo": "npc",
+    "ator": ["avo"],
+    "idade": [4, 9],
+    "condicoes": { "marcaHa": [{ "marca": "ator.doente", "max": 0 }] },
+    "tensao": 3,
+    "texto": "{ator.quem} foi para o hospital, e criança não entra. Você [mandou um desenho com purpurina, e a enfermeira colou na parede|ficou no estacionamento, dando tchau para a janela errada|perguntou todo dia se já era o dia de ela voltar].",
+    "resumo": "{ator.quem} foi para o hospital quando você era criança",
+    "efeitos": { "felicidade": -2, "ator.vinculo": 5 }
+  },
+  {
     "id": "doente_crianca",
     "tipo": "npc",
-    "ator": ["mae", "pai", "avo"],
+    "ator": ["mae", "pai"],
     "idade": [4, 13],
     "condicoes": { "marcaHa": [{ "marca": "ator.doente", "max": 0 }] },
     "tensao": 3,
@@ -676,7 +687,13 @@
     "ator": ["avo", "amigo", "irmao", "amor"],
     "condicoes": { "ator.vivo": false },
     "tensao": 3,
-    "texto": "O velório de {ator} [encheu a casa|teve mais gente do que cadeira|teve a música que {ator:ele|ela} pediu]. [Depois, ficou o silêncio e um monte de coisas para decidir.|Depois, ficaram os papéis, as plantas e um telefone que ninguém mais atende.|Na volta, a casa parecia maior.]",
+    "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. [Foi no aniversário {ator:dele|dela} que caiu a ficha.|Você ainda guarda as novidades para contar, e só depois lembra.]" },
+        { "texto": "O velório de {ator} [encheu a casa|teve mais gente do que cadeira|teve a música que {ator:ele|ela} pediu]. [Depois, ficou o silêncio e um monte de coisas para decidir.|Depois, ficaram os papéis, as plantas e um telefone que ninguém mais atende.|Na volta, a casa parecia maior.]" }
+      ]
+    },
+    "texto": "{abertura}",
     "resumo": "perdeu {ator.quem}",
     "escolhas": [
       {

@@ -1050,7 +1050,9 @@ export const Mundo = z.strictObject({
    * O que a morte de alguém deixa dito, pelo que foi a relação: a mágoa que ficou (`magoa`), os anos sem se falar
    * (`longe`) ou a despedida de quem estava perto (`perto`). O texto vê a pessoa como `{ator}`.
    */
-  despedidas: z.strictObject({ magoa: z.array(z.string()).min(2), /** A visita que quem joga prometeu e não deu tempo. */ promessa: z.array(z.string()).min(2), longe: z.array(z.string()).min(2), perto: z.array(z.string()).min(2), /** Perto no afeto, em outra cidade ou país: quem não podia estar lá. */ de_longe: z.array(z.string()).min(2) }),
+  /** A terra de cada região (gaia.ts): o que se conta quando a seca, a cheia, a safra ou a epidemia começa e acaba. */
+  terra: z.record(z.enum(['seca', 'cheia', 'safra', 'epidemia']), z.strictObject({ comeca: z.array(z.string()).min(4), acaba: z.array(z.string()).min(4) })),
+  despedidas: z.strictObject({ magoa: z.array(z.string()).min(2), /** A visita que quem joga prometeu e não deu tempo. */ promessa: z.array(z.string()).min(2), longe: z.array(z.string()).min(2), perto: z.array(z.string()).min(2), /** Perto no afeto, em outra cidade ou país: quem não podia estar lá. */ de_longe: z.array(z.string()).min(2), /** Quem estava perto e não estava doente: não houve despedida. */ de_repente: z.array(z.string()).min(2) }),
   /**
    * O que cada pessoa pode querer da vida (familia.ts › vontadesNoAno). A vontade é a qualidade `id` na pessoa: nasce
    * de uma iniciativa dela (conteúdo) e sai realizada por uma ação de quem joga, ou pela vida (`feita`), ou se perde

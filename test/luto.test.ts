@@ -141,7 +141,7 @@ describe('a faculdade', () => {
       const linhas = e.historico.filter((h) => h.ref === 'regra:bicos');
       if (linhas.length === 0) continue;
       viram++;
-      expect(linhas[0]!.texto).toMatch(/entraram R\$ .+ de bico.*saíram R\$/);
+      expect(linhas[0]!.texto).toMatch(/entraram R\$ .+ de bico.*(sobraram R\$|mês a mês|a mais do que isso)/);
       expect(linhas.length).toBe(1);
     }
     expect(viram).toBeGreaterThan(8);

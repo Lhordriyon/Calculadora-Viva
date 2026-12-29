@@ -738,12 +738,12 @@
     { "texto": "cochilando na varanda, na hora em que o sol batia ali", "idade": [74, 120] },
     { "texto": "depois de uma internação longa num hospital do SUS", "peso": 5, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"max": 400000}} },
     { "texto": "no melhor hospital da cidade, que também não resolveu", "peso": 5, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"min": 400000}} },
-    { "texto": "depois de uma doença que levou dois anos e muita paciência", "peso": 5, "idade": [12, 120], "se": {"ator.doente": true} },
+    { "texto": "depois de uma doença que levou anos e muita paciência", "peso": 7, "idade": [12, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
     { "texto": "em casa, como pediu, com a cama virada para a janela", "peso": 5, "idade": [30, 120], "se": {"ator.doente": true} },
     { "texto": "de madrugada, no hospital, na troca do plantão", "peso": 5, "idade": [14, 120], "se": {"ator.doente": true} },
-    { "texto": "de um câncer que deu trégua uma vez e não deu a segunda", "peso": 5, "idade": [25, 120], "se": {"ator.doente": true} },
-    { "texto": "à espera de um transplante que estava perto", "peso": 5, "idade": [16, 75], "se": {"ator.doente": true} },
-    { "texto": "do diabetes que passou vinte anos tratando como detalhe", "peso": 5, "idade": [50, 95], "se": {"ator.doente": true} },
+    { "texto": "de um câncer que deu trégua uma vez e não deu a segunda", "peso": 7, "idade": [25, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
+    { "texto": "à espera de um transplante que estava perto", "peso": 5, "idade": [16, 75], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
+    { "texto": "do diabetes que passou vinte anos tratando como detalhe", "peso": 5, "idade": [50, 95], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "do coração, numa tarde de domingo", "peso": 2, "idade": [40, 120] },
     { "texto": "de um infarto, na fila do banco", "peso": 2, "idade": [42, 85] },
     { "texto": "de um derrame, na cozinha, com o café no fogo", "peso": 2, "idade": [48, 120] },
@@ -773,7 +773,7 @@
   ],
   "acontecimentos": {
     "bicos": {
-      "textos": ["{jeito} No ano, entraram {entra} {donde}, saíram {sai} e {resto}."],
+      "textos": ["{jeito} No ano, entraram {entra} {donde}, e {resto}."],
       "resumo": "viveu de bico",
       "trechos": {
         "jeito": [
@@ -785,14 +785,14 @@
     },
     "adoeceu": {
       "textos": [
-        "{ator.quem} [foi parar no hospital|recebeu um diagnóstico que ninguém queria ouvir|começou um tratamento longo e caro]. [A família inteira virou especialista em bula.|O grupo da família só fala disso.|Ninguém dormiu direito naquela semana.|A geladeira virou mural de horário de remédio.|Cada visita trouxe uma sopa e um palpite.]"
+        "{ator.quem} [foi parar no hospital|recebeu um diagnóstico que ninguém queria ouvir|começou um tratamento longo e caro|passou mal na rua e saiu de ambulância|fez um exame de rotina, e não foi rotina|escondeu a dor por um mês, até não dar mais]. [A família inteira virou especialista em bula.|O grupo da família só fala disso.|Ninguém dormiu direito naquela semana.|A geladeira virou mural de horário de remédio.|Cada visita trouxe uma sopa e um palpite.|O médico falou devagar, o que nunca é bom sinal.|Alguém achou um chá na internet, e alguém escondeu o chá.|A pasta de exames já não fecha.|A tia fez promessa sem perguntar quem ia pagar.]"
       ],
       "resumo": "{ator.quem} adoeceu"
     },
     "curou": {
       "textos": [
         "{ator.quem} [teve alta|terminou o tratamento|voltou a reclamar do tempo], sinal de que melhorou.",
-        "{ator.quem} [ficou bo{ator:m|a}|recebeu os exames de volta sem susto]. [A família comemorou com bolo.|O médico disse \"pode comer de tudo\", e a família levou a sério.|Teve churrasco para comemorar, contra a orientação médica.]"
+        "{ator.quem} [ficou bo{ator:m|a}|recebeu os exames de volta sem susto|saiu do hospital andando]. [A família comemorou com bolo.|A primeira coisa que pediu foi pastel.|A pasta de exames foi para o alto do armário.|Prometeu se cuidar, e cumpriu até quinta-feira.|A promessa da tia era subir a escadaria, e ela subiu.|O médico disse \"pode comer de tudo\", e a família levou a sério.|Teve churrasco para comemorar, contra a orientação médica.]"
       ],
       "resumo": "{ator.quem} se recuperou"
     },
@@ -805,15 +805,15 @@
           { "texto": "{ator.quem} perdeu o emprego de {ator.ocupacao}." }
         ],
         "despedida": [
-          { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "[O movimento sumiu, e o ponto foi junto.|Chegou um dia e já tinha outra pessoa no lugar.|Foram doze anos sem um papel assinado, nem no fim.]" },
-          { "se": { "classe_origem": { "min": 4 } }, "texto": "[Saiu com um pacote de rescisão e uma carta de recomendação em papel timbrado.|O conselho chamou de reestruturação, num e-mail com três anexos.|Foram doze anos, uma festa de despedida no bufê e um bônus de saída.]" },
-          { "texto": "[A empresa chamou de reestruturação.|A notícia veio por mensagem, numa sexta-feira.|Foram doze anos e uma cesta básica de despedida.]" }
+          { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "[O movimento sumiu, e o ponto foi junto.|Chegou um dia e já tinha outra pessoa no lugar.|Nunca teve um papel assinado, nem no fim.|Avisaram na véspera, e foi muito.|O material ficou encostado na área de serviço.|A freguesia antiga ainda pergunta.]" },
+          { "se": { "classe_origem": { "min": 4 } }, "texto": "[Saiu com um pacote de rescisão e uma carta de recomendação em papel timbrado.|O conselho chamou de reestruturação, num e-mail com três anexos.|Teve festa de despedida no bufê e um bônus de saída.|O crachá parou de abrir a garagem antes de alguém ligar.|No almoço de domingo, disse que era um ano sabático.]" },
+          { "texto": "[A empresa chamou de reestruturação.|A notícia veio por mensagem, numa sexta-feira.|De despedida, ganhou uma cesta básica.|Voltou para casa às onze da manhã, com uma caixa no colo.|O chefe disse que a porta estava aberta, e fechou a porta.|O crachá ficou na gaveta da cozinha, com as pilhas velhas.|Primeiro contou para o cachorro da rua; depois, em casa.]" }
         ]
       }
     },
     "empregado": {
       "textos": [
-        "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro salário, teve pizza.|A pilha de currículos foi para a reciclagem.]"
+        "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro salário, teve pizza.|A pilha de currículos foi para a reciclagem.|O uniforme era dois números maior, e ficou ótimo.|Pagou primeiro a vizinha que tinha emprestado.|Chegou meia hora antes, a semana inteira.|A marmita voltou a sair de casa.]"
       ],
       "resumo": "{ator.quem} voltou a trabalhar"
     },
@@ -1724,9 +1724,9 @@
       "id": "normal",
       "nome": "",
       "textos": [
-        "[A economia voltou ao normal, seja lá o que isso signifique.|O noticiário chamou a economia de \"estável\", que é o nome educado de morna.|Os números do país voltaram para o meio da tabela.] [O jornal parou de usar a palavra \"crise\".|O desemprego caiu um pouco; o preço do café, nada.|Os economistas já discordam sobre o ano que vem.]",
+        "[A economia voltou ao normal, seja lá o que isso signifique.|O noticiário chamou a economia de \"estável\", que é o nome educado de morna.|Os números do país voltaram para o meio da tabela.] [O jornal parou de usar a palavra \"crise\".|O desemprego caiu um pouco; o preço do café, nada.|Os economistas já discordam sobre o ano que vem.|A conversa do ônibus voltou a ser futebol.|O mercado parou de trocar a etiqueta toda semana.|O fiado da padaria diminuiu uma página.]",
         "A economia esfriou. [Os anúncios de vaga ficaram mais modestos.|O shopping voltou a ter vaga no estacionamento.|Ninguém mais fala em \"oportunidade imperdível\".|A fila do restaurante da moda encolheu pela metade.|O corretor parou de dizer que \"amanhã já era\".|A obra da esquina continua, com metade dos pedreiros.|O chefe trocou \"bônus\" por \"reconhecimento\".]",
-        "[O país saiu do sufoco.|O pior passou, dizem.|A economia voltou a respirar.] [A padaria voltou a fazer o pão de sempre, do tamanho de sempre.|As placas de \"aluga-se\" no centro começaram a sumir.|O noticiário trocou o gráfico vermelho pela previsão do tempo.]"
+        "[O país saiu do sufoco.|O pior passou, dizem.|A economia voltou a respirar.] [A padaria voltou a fazer o pão de sempre, do tamanho de sempre.|As placas de \"aluga-se\" no centro começaram a sumir.|O noticiário trocou o gráfico vermelho pela previsão do tempo.|O vizinho terminou o muro que estava pela metade.|O caixa eletrônico voltou a ter fila só no dia do pagamento.]"
       ],
       "resumo": "a economia do país voltou ao normal"
     },
@@ -1734,7 +1734,7 @@
       "id": "expansao",
       "nome": "economia aquecida",
       "textos": [
-        "[O país entrou num ciclo de crescimento.|A economia engatou a quinta marcha.|O país voltou a crescer, e o jornal achou isso notícia.] [Tem placa de \"contrata-se\" em toda esquina.|O shopping abriu outra ala e a fila do restaurante dobrou.|Todo mundo que você conhece trocou de emprego, para melhor.]",
+        "[O país entrou num ciclo de crescimento.|A economia engatou a quinta marcha.|O país voltou a crescer, e o jornal achou isso notícia.] [Tem placa de \"contrata-se\" em toda esquina.|O shopping abriu outra ala e a fila do restaurante dobrou.|Todo mundo que você conhece trocou de emprego, para melhor.|O açougue voltou a embrulhar picanha.|O cunhado abriu um negócio, e dessa vez tinha cliente.]",
         "A economia acelerou. [O pedreiro só tem data para março.|A feira ganhou uma segunda rua.|Guindaste no horizonte virou paisagem.|O crédito ficou fácil e as concessionárias, cheias.|Até o tio pessimista admitiu que \"as coisas melhoraram\".]"
       ],
       "choque": [
@@ -1746,7 +1746,7 @@
       "id": "recessao",
       "nome": "recessão",
       "textos": [
-        "[O país entrou em recessão.|A economia andou de ré.|Recessão: a palavra voltou ao noticiário.] [As lojas do centro começaram a fechar mais cedo.|A palavra \"corte\" apareceu em todas as reuniões.|O jornal da noite agora tem um gráfico vermelho fixo.]",
+        "[O país entrou em recessão.|A economia andou de ré.|Recessão: a palavra voltou ao noticiário.] [As lojas do centro começaram a fechar mais cedo.|A palavra \"corte\" apareceu em todas as reuniões.|O jornal da noite agora tem um gráfico vermelho fixo.|O fiado voltou à padaria, num caderno novo.|O chaveiro da esquina virou também sapateiro e costureiro.]",
         "[A economia encolheu dois trimestres seguidos, e os economistas finalmente concordaram em alguma coisa: recessão.|Dois trimestres no vermelho: é recessão, com nome e gráfico.|O país encolheu pelo segundo trimestre, e ninguém mais fala em \"soluço\".] [Vaga de emprego virou notícia.|O mercado do bairro trocou a marca do arroz.|O grupo da família começou a mandar dica de economia doméstica.|A promoção do supermercado virou assunto de almoço.]"
       ],
       "choque": [
@@ -1758,7 +1758,7 @@
       "id": "crise",
       "nome": "crise",
       "textos": [
-        "A recessão virou crise: [a inflação disparou e o mercado remarca o preço duas vezes por semana.|fábricas fecharam turnos e o desemprego bateu recorde.|o dinheiro guardado parece derreter na conta.]",
+        "A recessão virou crise: [a inflação disparou e o mercado remarca o preço duas vezes por semana.|fábricas fecharam turnos e o desemprego bateu recorde.|o dinheiro guardado parece derreter na conta.|o osso com carne sumiu do açougue, e o osso sem carne ganhou preço.|a rua do comércio tem mais porta fechada do que aberta.]",
         "Crise. [Fila de emprego dobrando o quarteirão, juros nas alturas e o dólar fazendo o que quer.|O governo anunciou um pacote de medidas que ninguém entendeu.|Até a feira de domingo diminuiu.]"
       ],
       "choque": [
@@ -4212,6 +4212,71 @@
     { "id": "politica", "nome": "política" },
     { "id": "artesanato", "nome": "trabalhos manuais" }
   ],
+  "terra": {
+    "seca": {
+      "comeca": [
+        "Não choveu {onde}. O açude virou desenho no chão, e o preço do feijão subiu antes da notícia.",
+        "A chuva passou {onde} sem parar. [O caminhão-pipa agora tem dia certo e fila antes dele.|Tem gente lavando a louça com a água do arroz.|O poço que nunca tinha secado secou.]",
+        "Fazia meses que ninguém {onde} ouvia chuva no telhado. [A vaca aprendeu a comer palma.|A prefeitura cortou a água três dias por semana.|O rio virou estrada, e tem moto passando.]",
+        "O ano foi seco {onde}. [O alface ficou mais caro que a carne.|A conta de luz veio com bandeira vermelha e um pedido de desculpas.|No mercado, a água mineral ganhou limite por família.]",
+        "O céu {onde} ficou azul por meses, e ninguém mais acha bonito. [Balde na garagem virou móvel.|A torneira tosse antes de sair água.|A missa de domingo pede chuva; o bar, também.]",
+        "A seca chegou {onde}. [Primeiro sumiu a grama, depois o assunto.|A roça pequena desistiu antes da grande.|O cheiro de queimada entra pela janela às cinco da tarde.]"
+      ],
+      "acaba": [
+        "Choveu. Gente adulta saiu na rua para se molhar.",
+        "A chuva voltou numa terça, de madrugada. [Ninguém dormiu, e ninguém reclamou.|De manhã, a cidade inteira tinha o pé sujo de barro e estava feliz.|Os baldes encheram, e deixaram encher.]",
+        "Acabou a seca. [O açude fez barulho de novo.|O preço do feijão desceu, com a pressa de quem não quer ser visto.|Brotou mato até no canteiro da avenida.]",
+        "Depois de meses, um trovão. [O cachorro se escondeu, e as crianças saíram.|O bar aplaudiu.|A vizinha tirou a roupa do varal rindo.]",
+        "O rio voltou para o lugar dele. [A primeira pescaria não deu nada, e foi ótima.|A ponte voltou a fazer sentido.|O caminhão-pipa foi embora sem se despedir.]",
+        "A torneira voltou a correr o dia inteiro. [Por umas semanas, todo mundo ainda fechou rápido.|O balde da garagem virou vaso de planta.|O banho demorado virou assunto, com orgulho.]"
+      ]
+    },
+    "cheia": {
+      "comeca": [
+        "Choveu {onde} o que era para chover em três meses. O rio entrou nas casas sem bater.",
+        "A água subiu de noite {onde}. [Teve geladeira boiando na avenida.|A quadra da escola virou dormitório, com colchão em fila.|Um barco a motor passou na frente da padaria.]",
+        "Três dias de chuva {onde}, e o rio esqueceu onde acabava. [Os vizinhos do segundo andar receberam os do primeiro.|O ônibus parou no meio da rua e ficou.|Salvaram a televisão e esqueceram os documentos.]",
+        "O bueiro devolveu a rua inteira. {onde}, [ninguém foi trabalhar, e ninguém descansou.|o caminhão do lixo virou bote de resgate.|a ponte caiu, e a balsa voltou a funcionar.]",
+        "A sirene do morro tocou {onde}, e dessa vez era verdade. [Desceu gente com criança, gato e panela de pressão.|A igreja abriu a porta, e o bar também.|De manhã, faltava um pedaço da encosta.]",
+        "A enchente chegou {onde} mais alto que a do ano que todo mundo lembra. [A marca nova ficou acima da antiga, na mesma parede.|O mercado vendeu a lama por metade do preço: era tudo lata sem rótulo.|A fila da doação teve quem doou no mês passado.]"
+      ],
+      "acaba": [
+        "A água baixou. Na parede, ficou a linha de até onde ela foi.",
+        "O rio voltou para a margem. [A rua passou uma semana cheia de sofá secando ao sol.|O rodo acabou em todas as lojas.|Sobrou lama, e um peixe na garagem do vizinho.]",
+        "A chuva parou. [O sol saiu com cara de quem não sabia de nada.|As fotos molhadas foram para o varal, uma por uma.|Trocaram a tomada de lugar: agora fica na altura do peito.]",
+        "A defesa civil liberou a volta. [Metade voltou no mesmo dia.|A primeira coisa que a vizinha fez foi café.|O cheiro ficou mais um mês.]",
+        "A enchente acabou, e começou a limpeza. [Teve mutirão com som alto.|A escola reabriu com carteira emprestada.|O prefeito apareceu de bota limpa.]"
+      ]
+    },
+    "safra": {
+      "comeca": [
+        "A terra deu {onde} mais do que cabia nos silos. Tem fila de caminhão, e a comida ficou mais barata.",
+        "Foi ano de safra cheia {onde}. [O tomate está tão barato que virou presente.|O caminhoneiro almoça de pé, para não perder a vez.|A cidade pequena ficou sem um quarto de hotel.]",
+        "Choveu na hora certa {onde}, que é a coisa mais difícil de uma chuva. [Sobrou milho para fazer pamonha para a rua inteira.|A cooperativa abriu até domingo.|O banco mandou o gerente visitar a roça.]",
+        "A colheita bateu recorde {onde}. [Faltou saco, faltou galpão, faltou motorista.|A feira terminou com gente dando banana.|Na loja de trator, a fila era de botina.]"
+      ],
+      "acaba": [
+        "O último caminhão da safra foi embora, e a estrada voltou a ter silêncio.",
+        "A safra acabou. [O hotel da estrada voltou a ter vaga.|O preço do tomate lembrou quem era.|Na lona do galpão, sobrou milho para as galinhas do ano inteiro.]",
+        "A colheitadeira voltou para o galpão. [Os trabalhadores de fora pegaram o ônibus de volta, com presente na mala.|A cidade fez as contas e uma festa, nessa ordem.|A terra ficou descansando.]",
+        "Fecharam a balança da cooperativa. [Quem vendeu cedo se arrependeu; quem guardou, também.|O baile da colheita foi até as cinco.|A conversa no balcão já era sobre a chuva do ano que vem.]"
+      ]
+    },
+    "epidemia": {
+      "comeca": [
+        "Uma epidemia se espalhou {onde}. As pessoas aprenderam a reconhecer umas às outras só pelos olhos.",
+        "Começou com uma tosse no ônibus, e em um mês o posto {onde} tinha fila na calçada. [A escola fechou por duas semanas, que viraram dois meses.|O abraço virou cotovelo.|Sumiu o álcool das prateleiras.]",
+        "A doença tinha nome novo e sintomas velhos. {onde}, [o hospital montou uma tenda no estacionamento.|a farmácia limitou a um por pessoa.|a vizinha deixava sopa na porta, tocava a campainha e corria.]",
+        "O número de doentes {onde} virou o primeiro assunto do dia. [Aniversário foi com bolo na portaria.|A missa foi com a porta aberta e meia dúzia de pessoas.|Quem trabalhava na rua continuou na rua.]"
+      ],
+      "acaba": [
+        "A epidemia passou. No primeiro dia sem medo, as pessoas se abraçaram um segundo a mais.",
+        "O posto desmontou a tenda. [A enfermeira dormiu doze horas seguidas.|A gaveta das máscaras continuou cheia, por via das dúvidas.|Na escola, tinha criança que só se conhecia pela voz.]",
+        "Um dia, ninguém tossiu no ônibus, e todo mundo reparou. [A feira voltou com o dobro de barulho.|Marcaram, de uma vez, todos os aniversários atrasados.|A cadeira de quem não voltou ficou vazia por mais um tempo.]",
+        "A doença foi embora sem avisar, como tinha chegado. [Sobraram as setas no chão do mercado.|A vizinha continuou deixando sopa na porta, agora sem correr.|O cinema abriu com um filme velho, e lotou.]"
+      ]
+    }
+  },
   "despedidas": {
     "promessa": [
       "Você tinha prometido ir no fim de semana.",
@@ -4232,6 +4297,11 @@
       "Você estava lá até o fim. Lembrou {ator.lembranca}.",
       "Deu tempo de dizer o que importava. {ator:Ele|Ela} sorriu, e foi assim que você quis lembrar.",
       "No velório, você contou a história {ator.lembranca}, e todo mundo riu chorando."
+    ],
+    "de_repente": [
+      "Na véspera, vocês tinham falado de bobagem. Você lembrou {ator.lembranca}.",
+      "Vocês tinham um almoço marcado para domingo. No velório, você contou a história {ator.lembranca}, e todo mundo riu chorando.",
+      "Não deu tempo de dizer nada. Você lembrou {ator.lembranca}, e achou que {ator:ele|ela} também lembrava."
     ],
     "de_longe": [
       "Na última ligação, {ator:ele|ela} perguntou se você estava comendo direito. Você lembrou {ator.lembranca}.",

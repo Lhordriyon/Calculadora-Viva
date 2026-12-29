@@ -14,7 +14,14 @@
     "condicoes": {
       "ator.vivo": false
     },
-    "texto": "[Domingo, fila do mercado. Tocou uma música que era {ator:dele|dela}, e você largou o carrinho no corredor do arroz.|Num domingo qualquer, você pôs um prato a mais na mesa: o de {ator}. Ficou olhando para ele até a comida esfriar.] O luto que você adiou tinha guardado o lugar na fila.",
+    "trechos": {
+      "onde_ele_estava": [
+        { "se": { "idade": { "max": 15 } }, "texto": "[A redação era sobre a família. Você escreveu {ator} no presente, e a professora não corrigiu.|No meio do recreio, alguém riu igual a {ator}, e você foi sentar no banheiro.]" },
+        { "se": { "ator.vinculo": { "max": 45 } }, "texto": "[Num domingo, alguém na rua andava igual a {ator}. Você apertou o passo para alcançar, e não era.|Num domingo, você achou uma mensagem de {ator} que nunca respondeu. Eram duas linhas.]" },
+        { "texto": "[Domingo, fila do mercado. Tocou uma música que era {ator:dele|dela}, e você largou o carrinho no corredor do arroz.|Num domingo qualquer, você pôs um prato a mais na mesa: o de {ator}. Ficou olhando para ele até a comida esfriar.]" }
+      ]
+    },
+    "texto": "{onde_ele_estava} O luto que você adiou tinha guardado o lugar na fila.",
     "resumo": "encontrou o luto que tinha adiado por {ator}",
     "escolhas": [
       {

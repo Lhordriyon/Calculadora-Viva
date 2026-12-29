@@ -18,6 +18,7 @@
  * do Regime) faz um ato por ano lá fora, pela folha País: aproximar-se de um
  * país (a relação sobe, a do rival dele cai), assinar um acordo ou romper.
  */
+import { inedito } from './inedito.ts';
 import { empresaDoRegistro } from './campos.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -185,7 +186,7 @@ function noticia(e: EstadoVida, c: Conteudo, tipo: Noticia, parceiro: string, ca
   const n = c.mundo.noticias[tipo];
   const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `exterior:${tipo}:${parceiro}`, ator: parceiro, texto: '' });
   const ctx = contexto(e, { ator: parceiro });
-  entrada.texto = capitalizar(renderizar(sortear(e.rng, n.textos), ctx));
+  entrada.texto = inedito(e, () => capitalizar(renderizar(sortear(e.rng, n.textos), ctx)));
   entrada.resumo = renderizar(n.resumo, ctx);
   if (causas.length > 0) entrada.causas = causas;
   return entrada;

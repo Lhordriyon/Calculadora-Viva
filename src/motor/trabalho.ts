@@ -110,8 +110,8 @@ export function linhaDosBicos(e: EstadoVida, c: Conteudo, bicos: Ano['bicos']): 
     textos: {
       entra: formatarDinheiro(entra),
       donde: bicos.auxilio >= 1 ? 'de bico e de auxílio' : 'de bico',
-      sai: formatarDinheiro(bicos.sai),
-      resto: Math.abs(resto) < 100 ? 'não sobrou nada' : resto > 0 ? `sobraram ${formatarDinheiro(resto)}` : `faltaram ${formatarDinheiro(-resto)}`,
+      // A conta não mostra dois números arredondados que não fecham: diz o que entrou e o que restou.
+      resto: Math.abs(resto) < 100 ? 'foi tudo no mês a mês' : resto > 0 ? `${resto < entra * 0.2 ? 'quase tudo foi no mês a mês: ' : ''}sobraram ${formatarDinheiro(resto)}` : `a vida custou ${formatarDinheiro(-resto)} a mais do que isso`,
     },
     trechos: ac.trechos,
   });

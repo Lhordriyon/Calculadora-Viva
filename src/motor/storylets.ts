@@ -21,6 +21,7 @@ import { morrerSePreciso } from './morte.ts';
 import { VARIOS } from './constantes.ts';
 import { temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
+import { inedito } from './inedito.ts';
 import { aleatorio, comRamo } from './rng.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
 import type { Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
@@ -202,7 +203,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, s: Storylet, ator: s
   };
   entrada.texto = extras.repeticao
     ? `${capitalizar(renderizar(s.resumo, contexto(e, op)))}, mais um ano.`
-    : capitalizar(renderizar(s.texto, contexto(e, op)));
+    : inedito(e, () => capitalizar(renderizar(s.texto, contexto(e, op))));
   let resumo = s.resumo;
   let morte = s.efeitos?.morte;
   let porque: number | undefined;
@@ -358,7 +359,7 @@ export function apresentarStorylet(
     storylet: s.id,
     instancia: instanciaDe(s, ator),
     causa,
-    texto: capitalizar(renderizar(s.texto, ctx)),
+    texto: inedito(e, () => capitalizar(renderizar(s.texto, ctx))),
     causas: [...new Set([...(voltam ?? []).map((h) => h.id), ...causas])],
     opcoes,
     marca: marcaDasOpcoes(escrito),

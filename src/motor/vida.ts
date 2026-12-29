@@ -295,7 +295,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   // Os mercados de cada setor (negocio.ts): a teia de aranha da oferta e do preço.
   // A terra de cada região (gaia.ts) vem antes: a seca e a safra mexem na oferta do campo.
   setores: (x) => {
-    anoDaTerra(x.e, x.reg);
+    anoDaTerra(x.e, x.c, x.reg);
     anoDosSetores(x.e, x.c, x.reg);
   },
   // A pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros (pesquisa.ts).

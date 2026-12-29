@@ -19,6 +19,7 @@ import { GESTOR, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
+import { inedito } from './inedito.ts';
 import { agendarLuto, agendarVisita, jeitoDeMorrer } from './luto.ts';
 import type { Conteudo } from './conteudo.ts';
 import { AMIGOS, EXES, FILHOS, IRMAOS, MAX_FILHOS, ehAmigo, ehEx, ehFilho, ehIrmao, papelBase, type Visao } from './constantes.ts';
@@ -67,6 +68,7 @@ import {
   chanceDeAmor,
   chanceDoNamoroEsfriar,
   chanceDoenca,
+  derivaDaPessoa,
   derivaSaude,
   riscoDeMorte,
 } from './regras.ts';
@@ -124,7 +126,7 @@ export function acontecer(
   const reg: Mudanca[] = [];
   aplicar(reg, entrada.id);
   const ctx = contexto(e, { ator: papel, textos, trechos: ac?.trechos });
-  entrada.texto = capitalizar(renderizar(ac ? sortear(e.rng, ac.textos) : gatilho, ctx)).trim();
+  entrada.texto = inedito(e, () => capitalizar(renderizar(ac ? sortear(e.rng, ac.textos) : gatilho, ctx)).trim());
   entrada.resumo = renderizar(ac?.resumo ?? gatilho, ctx);
   return lancar(e, entrada, reg);
 }
@@ -177,7 +179,8 @@ function relacaoNoAno(e: EstadoVida, papel: string, en: Entidade, perdao: number
 
 /**
  * O que a morte de alguém deixa dito na linha do tempo, pelo que foi a relação: a mágoa que ficou, os anos sem se
- * falar, ou a despedida de quem estava perto. Os textos são de mundo.json › despedidas.
+ * falar, ou a despedida de quem estava perto (de quem estava doente dá tempo de se despedir; de quem morre de repente,
+ * não). Os textos são de mundo.json › despedidas.
  */
 function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): string {
   if (!temRelacao(papel, en) || papel === 'paixao' || DO_TRABALHO.has(papel)) return '';
@@ -185,7 +188,7 @@ function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): 
   const longe = !ehEx(papel) && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO;
   const qual = (en.n['magoa'] ?? 0) >= MAGOA_REMORSO ? 'magoa' : longe ? 'longe' : (en.n['vinculo'] ?? 0) >= 55 ? 'perto' : null;
   const ctx = contexto(e, { ator: papel });
-  const partes = qual ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual === 'perto' && en.q['mora_longe'] ? 'de_longe' : qual]), ctx)] : [];
+  const partes = qual ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual !== 'perto' ? qual : en.q['mora_longe'] ? 'de_longe' : en.q['doente'] ? 'perto' : 'de_repente']), ctx)] : [];
   // A visita que você prometeu e não deu tempo.
   if (en.q['prometeu_visita']) partes.push(capitalizar(renderizar(sortear(e.rng, c.mundo.despedidas.promessa), ctx)));
   // A vontade que ficou guardada também fica dita.
@@ -329,7 +332,7 @@ export function regrasDosPersonagens(
     const fatorDoenca = traco?.doenca ?? 1;
 
     // ---- saúde, doença, morte
-    const deriva = derivaSaude(papel === 'pet' ? idade * 6 : idade, en.n['saude'] ?? 70);
+    const deriva = papel === 'pet' ? derivaSaude(idade * 6, en.n['saude'] ?? 70) : derivaDaPessoa(idade, en.n['saude'] ?? 70);
     somar(e, regAno, papel, 'saude', (deriva < 0 ? deriva * fatorDoenca : deriva) + normal(e.rng, 0, 1.5) - (en.q['doente'] ? DOENCA_POR_ANO : 0) - (papel === 'pet' ? 0 : apertoDaPessoa(e, en, idade)), 'saude');
     if (papel !== 'pet') {
       if (!en.q['doente'] && aleatorio(e.rng) < chanceDoenca(idade) * fatorDoenca) {
