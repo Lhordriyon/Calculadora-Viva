@@ -359,13 +359,31 @@ export function partesDoMercado(e: EstadoVida, c: Conteudo, setor: string): Part
   return lista;
 }
 
+/** As pessoas da vida, pelo número. */
+function pessoasDaVida(e: EstadoVida): Set<number> {
+  const s = new Set<number>();
+  for (const x of Object.values(e.entidades)) if (x.tipo === 'pessoa' && x.pessoa !== undefined && x.id !== 'eu' && x.vivo !== false) s.add(x.pessoa);
+  return s;
+}
+
+/**
+ * A maior concorrente do setor que está sem dono na vida: é do mercado, ou de quem acabou de sair. É dela que o dono novo toma
+ * conta: "se aposentou e vendeu o ponto" é o mesmo ponto, com o mesmo letreiro (I-448).
+ */
+export function concorrenteSemDono(e: EstadoVida, setor: string | undefined): Entidade | undefined {
+  const pessoas = pessoasDaVida(e);
+  return concorrentesNoSetor(e, setor).find((x) => {
+    const d = donaDe(x);
+    return x.t['socia'] === undefined && (d === 'mercado' || (d[0] === 'p' && !pessoas.has(Number(d.slice(1)))));
+  });
+}
+
 /**
  * O dono de cada concorrente segue a história: a pessoa que saiu da vida (ou morreu) deixa o capital no mercado, e a
  * rival de pé que ainda não tem a concorrente dela fica com a principal do setor dela (a que não tem dono).
  */
 function donosEmDia(e: EstadoVida, reg: Mudanca[]): void {
-  const pessoas = new Map<number, Entidade>();
-  for (const x of Object.values(e.entidades)) if (x.tipo === 'pessoa' && x.pessoa !== undefined && x.id !== 'eu' && x.vivo !== false) pessoas.set(x.pessoa, x);
+  const pessoas = pessoasDaVida(e);
   for (const x of Object.values(e.entidades)) {
     if (!deFora(x) || x.vivo === false) continue;
     const d = donaDe(x);
@@ -376,7 +394,7 @@ function donosEmDia(e: EstadoVida, reg: Mudanca[]): void {
   const ref = refDaPessoa(r);
   const lista = concorrentesNoSetor(e, r.t['setor']);
   if (lista.some((x) => donaDe(x) === ref)) return;
-  const sem = lista.find((x) => donaDe(x) === 'mercado' && x.t['socia'] === undefined);
+  const sem = concorrenteSemDono(e, r.t['setor']);
   if (!sem) return;
   definirTexto(e, reg, sem.id, 'dona', ref);
   if (r.t['negocio'] !== sem.nome) definirTexto(e, reg, 'rival', 'negocio', sem.nome);

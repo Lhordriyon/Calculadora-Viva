@@ -199,17 +199,30 @@
   {
     "id": "carreira_futebol",
     "apenasAgendado": true,
+    "vence": 5,
     "condicoes": { "marcas": ["base_clube"] },
-    "texto": "Aos {idade} anos, o técnico do time principal te chamou para treinar com os profissionais. É agora ou nunca, e os estudos estão pela metade.",
+    "trechos": {
+      "o_resto": [
+        { "se": { "idade": { "max": 17 } }, "texto": "e os estudos estão pela metade" },
+        { "texto": "e os colegas da base já foram procurar outra coisa" }
+      ],
+      "a_escola": [{ "se": { "idade": { "max": 17 } }, "texto": "a escola" }, { "texto": "o resto" }],
+      "o_estudo": [{ "se": { "idade": { "max": 17 } }, "texto": "estudo" }, { "texto": "o resto da vida" }],
+      "o_fim": [
+        { "se": { "idade": { "max": 17 } }, "texto": "Você terminou o ensino médio" },
+        { "texto": "Você devolveu o armário e a chuteira emprestada" }
+      ]
+    },
+    "texto": "Aos {idade} anos, o técnico do time principal te chamou para treinar com os profissionais. É agora ou nunca, {o_resto}.",
     "resumo": "foi chamad{o|a} para treinar com os profissionais",
     "escolhas": [
       {
-        "texto": "Largar a escola e treinar como nunca",
-        "resumo": "largou a escola pelo futebol",
+        "texto": "Largar {a_escola} e treinar como nunca",
+        "resumo": "largou {a_escola} pelo futebol",
         "teste": { "atributo": "saude", "dificuldade": 70 },
         "sucesso": {
           "texto": "Estreou no profissional, fez um gol de cabeça e virou figurinha. Das difíceis.",
-          "resumo": "largou a escola e estreou no futebol profissional",
+          "resumo": "largou {a_escola} e estreou no futebol profissional",
           "efeitos": {"emprego": "jogador_futebol",
             "felicidade": 10,
             "dinheiro": 30000,
@@ -232,10 +245,10 @@
         }
       },
       {
-        "texto": "Conciliar bola e estudo",
-        "resumo": "pendurou as chuteiras cedo para terminar os estudos",
+        "texto": "Conciliar a bola com {o_estudo}",
+        "resumo": "pendurou as chuteiras cedo",
         "resultado": {
-          "texto": "O clube não esperou. Você terminou o ensino médio e virou lenda do futebol de domingo.",
+          "texto": "O clube não esperou. {o_fim} e virou lenda do futebol de domingo.",
           "efeitos": { "felicidade": -3, "inteligencia": 3, "removerMarcas": ["base_clube"] }
         }
       }

@@ -10,9 +10,9 @@ import { acertarFronteira, cidadeNoBrasil, moraFora } from './fora.ts';
 import { daNacao } from './nacoes.ts';
 import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
-import { mexerNaConcorrente, principalDe } from './concorrentes.ts';
+import { concorrenteSemDono, mexerNaConcorrente } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
-import { anosDaMarca, donaDe, idadeDe, ler } from './campos.ts';
+import { anosDaMarca, idadeDe, ler } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { empresaDe, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
@@ -635,8 +635,7 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   // Quem era rival pode ter mudado de papel neste mesmo ano, sem passar pela saída daqui.
   recolher();
   // A concorrente de verdade sem dono à vista (concorrentes.ts) ganha o dono que chega: o nome é o dela.
-  const real = principalDe(e, emp);
-  const semDono = real && donaDe(real) === 'mercado' && real.t['socia'] === undefined ? real : undefined;
+  const semDono = emp.t['pais'] ? undefined : concorrenteSemDono(e, setor);
   const negocio = semDono?.nome ?? nomeDaEmpresa(e, c.setores.get(setor), sortear(e.rng, c.mundo.sobrenomes));
   const assumir = (reg: Mudanca[]): void => {
     const r = e.entidades['rival'];

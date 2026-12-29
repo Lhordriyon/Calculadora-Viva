@@ -429,6 +429,9 @@
     "trechos": {
       "sonho": [
         { "se": { "eu.sonho_perdido": "estrela" }, "texto": "Tocou no rádio do mercado uma música que podia ser sua. Você ficou parad{o|a} no corredor do arroz até o fim dela." },
+        { "se": { "eu.sonho_perdido": "imperio", "empresa.valor": true }, "texto": "Na frente d{empresa:o|a} {empresa}, levantaram um prédio de vidro com o sobrenome de outra pessoa na fachada. À tarde, a sombra dele chega até a sua porta." },
+        { "se": { "eu.sonho_perdido": "imperio", "marcas": ["vendeu_empresa"] }, "texto": "A empresa que foi sua trocou o letreiro. O seu sobrenome ficou marcado na parede, mais claro que o resto." },
+        { "se": { "eu.sonho_perdido": "imperio", "jaViveu": "empresa_quebrou" }, "texto": "A sala da empresa que fechou virou depósito de bicicleta. O seu sobrenome ainda aparece na parede, mais claro que o resto." },
         { "se": { "eu.sonho_perdido": "imperio" }, "texto": "Demoliram a esquina onde ia ser a sua primeira loja. Você sempre soube onde ia ficar o balcão." },
         { "se": { "eu.sonho_perdido": "presidencia" }, "texto": "O presidente falou na televisão, e você corrigiu o discurso em voz alta, da poltrona. Ficou melhor. Só a sala ouviu." },
         { "se": { "eu.sonho_perdido": "familia_grande" }, "texto": "No domingo, a mesa ficou pronta às onze, para o tanto de gente de sempre. Você pôs um prato a mais e depois tirou." },

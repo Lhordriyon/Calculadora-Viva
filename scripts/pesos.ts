@@ -1,0 +1,139 @@
+/**
+ * O peso das cenas, medido (I-449): `npm run pesos` joga vidas de robô (com sementes que o túnel não usa), conta em quantas
+ * cada cena coube e em quantas apareceu, e sobe o peso da que cabe em poucos anos e quase nunca tem a vez.
+ * A regra: quem chega a caber na vida aparece em pelo menos ALVO_DE_QUEM_COUBE dessas vidas, ou em ALVO_GERAL de todas, o que for menor.
+ * Só mede sem `--gravar`; com ele, reescreve só o número do `peso` nos JSON, no lugar.
+ *   npm run pesos -- --vidas=3000 --rodadas=3 --gravar
+ */
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpus } from 'node:os';
+import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
+import { jaAgiu } from '../src/motor/acoes.ts';
+import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
+import type { Conteudo } from '../src/motor/conteudo.ts';
+import type { Storylet } from '../src/motor/esquema.ts';
+import { lembrarVida, novaMemoria } from '../src/motor/memoria.ts';
+import { criarRng, misturar } from '../src/motor/rng.ts';
+import { decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
+import { elegivel } from '../src/motor/storylets.ts';
+import { agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
+import { carregarConteudo } from './disco.ts';
+
+const ESTRATEGIAS: Estrategia[] = ['cautelosa', 'arriscada', 'aleatoria', 'primeira'];
+const ALVO_DE_QUEM_COUBE = 0.3;
+const ALVO_GERAL = 0.01;
+const PASSO_MAXIMO = 5;
+const PESO_MAXIMO = 900;
+const PASTA = new URL('../conteudo/storylets/', import.meta.url);
+
+/** As cenas que o sorteio do ano escolhe: as marcadas, as ações, os marcos e as que têm a vez própria não disputam por peso. */
+const sorteada = (s: Storylet): boolean => (s.tipo === undefined || s.tipo === 'evento') && !s.apenasAgendado && !s.marco && s.situacao === undefined;
+
+type Conta = Record<string, [coube: number, veio: number]>;
+
+function contar(c: Conteudo, semente: number, jogadores: number[], vidasPorJogador: number): Conta {
+  const conta: Conta = {};
+  const cenas = c.storylets.filter(sorteada);
+  for (const j of jogadores) {
+    const est = ESTRATEGIAS[j % ESTRATEGIAS.length]!;
+    let memoria = novaMemoria();
+    for (let k = 0; k < vidasPorJogador; k++) {
+      const s = misturar(semente, j, k, 449);
+      const e = nascer(c, { semente: s, ano: 2026 });
+      const robo = criarRng(misturar(s, 77));
+      const coube = new Set<string>();
+      while (e.vivo) {
+        if (e.pendente) {
+          escolher(e, c, decidir(est, e, c, robo));
+          continue;
+        }
+        for (const op of decidirDinheiro(est, e, c, robo)) if (motivoParaNaoOperar(e, c, op) === null) operar(e, c, op);
+        for (let a = decidirAcao(est, e, c, robo); a && e.vivo && !e.pendente; a = jaAgiu(e) ? null : decidirAcao(est, e, c, robo)) agir(e, c, a.verbo, a.escolha);
+        if (!e.vivo || e.pendente) continue;
+        avancarAno(e, c, memoria);
+        // Dois anos em cada três bastam: a cena que cabe num ano só ainda é vista em dois terços das vidas dela.
+        if (e.vivo && e.idade % 3 !== 0) for (const x of c.eventosPorIdade[e.idade] ?? []) {
+          if (coube.has(x.id) || !sorteada(x)) continue;
+          if (x.ator ? x.ator.some((a) => e.entidades[a] !== undefined && e.entidades[a]!.vivo !== false && elegivel(x, e, a)) : elegivel(x, e, undefined)) coube.add(x.id);
+        }
+      }
+      const veio = new Set(Object.keys(e.vistos).map((i) => i.split('#')[0]!));
+      for (const x of cenas) {
+        const v = veio.has(x.id);
+        if (!v && !coube.has(x.id)) continue;
+        const n = (conta[x.id] ??= [0, 0]);
+        n[0]++;
+        if (v) n[1]++;
+      }
+      memoria = lembrarVida(memoria, e);
+    }
+  }
+  return conta;
+}
+
+/** Troca (ou põe) o `peso` da cena no texto do arquivo, sem mexer em mais nada. */
+export function gravarPeso(texto: string, id: string, peso: number): string {
+  const ini = texto.search(new RegExp(`"id": "${id}"`));
+  if (ini < 0) return texto;
+  const corpo = texto.slice(ini);
+  const fim = corpo.slice(1).search(/\n {2}\{\n|\n {2}\{ ?"id"/);
+  const bloco = fim < 0 ? corpo : corpo.slice(0, fim + 1);
+  const novo = /"peso": [\d.]+/.test(bloco) ? bloco.replace(/"peso": [\d.]+/, `"peso": ${peso}`) : bloco.replace(`"id": "${id}"`, `"id": "${id}", "peso": ${peso}`);
+  return texto.slice(0, ini) + novo + corpo.slice(bloco.length);
+}
+
+if (!isMainThread) {
+  const { semente, jogadores, vidasPorJogador } = workerData as { semente: number; jogadores: number[]; vidasPorJogador: number };
+  parentPort!.postMessage(contar(carregarConteudo(), semente, jogadores, vidasPorJogador));
+} else {
+  const arg = (nome: string, padrao: number): number => Number(process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1] ?? padrao);
+  const vidas = arg('vidas', 3000);
+  const rodadas = arg('rodadas', 1);
+  const gravar = process.argv.includes('--gravar');
+  const vidasPorJogador = 10;
+  const nucleos = arg('paralelo', cpus().length);
+  for (let r = 1; r <= rodadas; r++) {
+    const jogadores = Array.from({ length: Math.ceil(vidas / vidasPorJogador) }, (_, i) => i);
+    const partes = await Promise.all(Array.from({ length: nucleos }, (_, n) => new Promise<Conta>((ok, erro) => {
+      const w = new Worker(new URL(import.meta.url), { workerData: { semente: 90_000 + r, jogadores: jogadores.filter((j) => j % nucleos === n), vidasPorJogador } });
+      w.once('message', ok);
+      w.once('error', erro);
+    })));
+    const conta: Conta = {};
+    for (const p of partes) for (const [id, [a, b]] of Object.entries(p)) {
+      const n = (conta[id] ??= [0, 0]);
+      n[0] += a;
+      n[1] += b;
+    }
+    const total = jogadores.length * vidasPorJogador;
+    const c = carregarConteudo();
+    const cenas = c.storylets.filter(sorteada);
+    const nunca = cenas.filter((s) => !conta[s.id]);
+    const mudar = new Map<string, number>();
+    for (const s of cenas) {
+      const n = conta[s.id];
+      if (!n) continue;
+      const alvo = Math.min(ALVO_DE_QUEM_COUBE * n[0], ALVO_GERAL * total);
+      if (n[1] >= alvo) continue;
+      const passo = Math.min(PASSO_MAXIMO, (alvo + 0.5) / (n[1] + 0.5));
+      const peso = Math.min(PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
+      if (peso > (s.peso ?? 1)) mudar.set(s.id, peso);
+    }
+    const raras = cenas.filter((s) => conta[s.id] && conta[s.id]![1] < 0.005 * total).length;
+    console.log(`Rodada ${r}: ${total} vidas · ${cenas.length} cenas sorteadas · ${raras} em menos de 0,5% das vidas · ${mudar.size} abaixo do alvo · ${nunca.length} não couberam em vida nenhuma`);
+    console.log(`  não couberam: ${nunca.map((s) => s.id).join(', ')}`);
+    console.log(`  couberam e não vieram: ${cenas.filter((s) => conta[s.id] && conta[s.id]![1] === 0).map((s) => `${s.id} (${conta[s.id]![0]})`).join(', ')}`);
+    if (!gravar) continue;
+    for (const nome of readdirSync(PASTA).filter((x) => x.endsWith('.json'))) {
+      const caminho = new URL(nome, PASTA);
+      const antes = readFileSync(caminho, 'utf8');
+      const ids = (JSON.parse(antes) as Storylet[]).map((s) => s.id);
+      let texto = antes;
+      for (const id of ids) if (mudar.has(id)) texto = gravarPeso(texto, id, mudar.get(id)!);
+      if (texto === antes) continue;
+      const lido = JSON.parse(texto) as Storylet[];
+      for (const s of lido) if (mudar.has(s.id) && s.peso !== mudar.get(s.id)) throw new Error(`${nome} › ${s.id}: o peso não entrou no lugar certo`);
+      writeFileSync(caminho, texto);
+    }
+  }
+}

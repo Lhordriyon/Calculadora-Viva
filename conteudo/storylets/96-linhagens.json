@@ -640,7 +640,7 @@
         "resumo": "entrou na base do clube grande pelo sobrenome",
         "resultado": {
           "texto": "Você entrou na base. No vestiário, te chamaram pelo sobrenome do seu pai durante dois anos.",
-          "efeitos": { "marcas": ["base_clube", "nepotismo"], "eu.fama": 4, "felicidade": 1 }
+          "efeitos": { "marcas": ["base_clube", "nepotismo"], "eu.fama": 4, "felicidade": 1, "agendar": [{ "evento": "carreira_futebol", "em": [2, 3] }] }
         }
       },
       {
@@ -649,7 +649,7 @@
         "teste": { "atributo": "saude", "dificuldade": 72 },
         "sucesso": {
           "texto": "Você fez dois gols e uma assistência. A vaga veio, e veio sua.",
-          "efeitos": { "marcas": ["base_clube"], "felicidade": 6, "saude": 2 }
+          "efeitos": { "marcas": ["base_clube"], "felicidade": 6, "saude": 2, "agendar": [{ "evento": "carreira_futebol", "em": [2, 3] }] }
         },
         "fracasso": {
           "texto": "Você não passou. O olheiro ainda ofereceu a vaga. Você recusou.",

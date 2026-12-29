@@ -294,6 +294,12 @@
     "idade": [9, 18],
     "condicoes": { "ator.traco": ["rigido", "ambicioso"], "inteligencia": { "max": 70 } },
     "afinidade": "briga",
+    "trechos": {
+      "a_resposta": [
+        { "se": { "eu.classe_origem": { "max": 2 } }, "texto": "\"E você, que nunca fez faculdade?\" Saiu antes de você pensar. Ficou um clima." },
+        { "texto": "\"Cadê o seu boletim, então?\" Saiu antes de você pensar. O boletim não apareceu. Ficou um clima." }
+      ]
+    },
     "texto": "{ator.quem} viu o boletim e [fez aquele silêncio que dói mais que grito|começou com \"no meu tempo\"|chamou para uma conversa na cozinha]. A cobrança veio: notas melhores, já.",
     "resumo": "{ator.quem} cobrou notas melhores",
     "escolhas": [
@@ -309,7 +315,7 @@
         "texto": "Retrucar",
         "resumo": "retrucou a cobrança das notas", "costume": "firme",
         "resultado": {
-          "texto": "\"E você, que nunca fez faculdade?\" Saiu antes de você pensar. Ficou um clima.",
+          "texto": "{a_resposta}",
           "efeitos": { "ator.vinculo": -7, "felicidade": 0.5 }
         }
       }

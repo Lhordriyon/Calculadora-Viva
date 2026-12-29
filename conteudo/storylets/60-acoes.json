@@ -72,7 +72,7 @@
     "verbo": "estudar",
     "rotulo": "estudar na faculdade",
     "idade": [17, 75],
-    "condicoes": { "marcas": ["cursando"] },
+    "condicoes": { "marcas": ["cursando"], "curso": true },
     "texto": "Você [virou a noite na biblioteca|montou um grupo de estudo que mais conversou do que estudou|leu o texto inteiro, não só o resumo]. [O professor elogiou.|A nota veio.|Passou por meio ponto, mas passou.]",
     "resumo": "estudou para as provas da faculdade",
     "efeitos": { "eu.notas": 9, "inteligencia": 2.5, "felicidade": -0.5, "qualidades": { "estudo": 1 } }
