@@ -892,7 +892,7 @@
     "onde": "qualquer",
     "idade": [18, 50],
     "condicoes": { "semMarcas": ["tatuagem_do_amor"] },
-    "peso": 2.7,
+    "peso": 20,
     "texto": "Você está decidid{o|a} a fazer uma tatuagem. Já escolheu o estúdio; falta escolher o que vai ficar na sua pele para sempre.",
     "resumo": "decidiu fazer uma tatuagem",
     "escolhas": [

@@ -4655,7 +4655,7 @@
         "resumo": "você viu a história do boletim chegar a {ator.quem}"
       }
     },
-    { "id": "demissao", "nome": "a demissão", "de": "da demissão", "alvos": ["amor"], "gravidade": 7, "revelacao": "contaram_da_demissao", "fofoca": 2, "aoAlvo": 3, "acaba": { "renda": { "min": 1 } },
+    { "id": "demissao", "nome": "a demissão", "de": "da demissão", "alvos": ["amor"], "gravidade": 7, "revelacao": "contaram_da_demissao", "fofoca": 3, "aoAlvo": 4, "acaba": { "renda": { "min": 1 } },
       "soube": {
         "textos": [
           "{ator} viu você no banco da praça às dez da manhã de uma terça. {fonte} explicou [baixinho|com jeito|o que tinha acontecido].",

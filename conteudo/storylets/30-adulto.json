@@ -350,7 +350,7 @@
     "id": "sociedade_amigo",
     "idade": [28, 45],
     "condicoes": { "marcas": ["leal"], "amigo.vivo": true, "amigo.mora_longe": false },
-    "peso": 60,
+    "peso": 300,
     "texto": "{amigo} aparece com uma proposta: abrir junt{nos:os|as} [uma hamburgueria artesanal|uma oficina mecânica|um pet shop]. \"Você foi a única pessoa que me defendeu no recreio\", diz.",
     "resumo": "recebeu uma proposta de sociedade de {amigo}",
     "escolhas": [

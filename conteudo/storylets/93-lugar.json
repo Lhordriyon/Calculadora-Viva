@@ -607,7 +607,7 @@
       },
       "pais.mais_rico": true
     },
-    "peso": 90,
+    "peso": 360,
     "texto": "{pais.mais_rico}, a pessoa mais rica do país, mandou um recado pelo advogado: quer comprar {empresa}. [O almoço foi marcado num restaurante sem cardápio|A proposta veio numa pasta de couro com as suas iniciais|O advogado disse que a oferta vale até sexta].",
     "resumo": "recebeu a proposta da pessoa mais rica do país pela empresa",
     "escolhas": [
