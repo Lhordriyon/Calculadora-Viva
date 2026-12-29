@@ -16,7 +16,7 @@ import { AREAS_DA_OBRA } from '../motor/constantes.ts';
 import type { AreaDaObra } from '../motor/esquema.ts';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
 import { naMao } from '../motor/bolso.ts';
-import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
+import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
 import { ATIVOS, PADROES, PERFIS, RETIRADAS, type Ativo, type Padrao, type Perfil } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -608,8 +608,7 @@ function Grupo({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
       <Sisic vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
       {empresas.length > 1 && (
         <p class="nota">
-          {empresas.length} empresas · sua parte {formatarDinheiro(parteNasEmpresas(vida))}
-          {subs > 0 ? ` · ${subsidiariasTexto(subs)}` : ''}.
+          {empresas.length} empresas{subs > 0 ? ` · ${subsidiariasTexto(subs)}` : ''}.
           {carga > 1.05 ? ` A sua mesa está a ${Math.round(carga * 100)}%: com mais de uma empresa dependendo de você, o seu talento se divide entre elas. Delegar libera a mesa.` : ''}
         </p>
       )}

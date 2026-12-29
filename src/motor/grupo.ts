@@ -331,8 +331,3 @@ export function operarGrupo(e: EstadoVida, c: Conteudo, op: OperacaoGrupo, reg: 
     }
   }
 }
-
-/** O que a parte de quem joga no grupo vale, empresa por empresa (para a folha): sem dupla contagem, pela parte efetiva. */
-export function valorDoGrupoParaQuemJoga(e: EstadoVida, empresas: readonly Entidade[]): number {
-  return empresas.reduce((s, x) => s + parteNaEmpresa(e, x.id), 0);
-}

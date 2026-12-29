@@ -14,7 +14,7 @@
  *
  * Tudo sai do estado e do livro (a entrada do ano): nada aqui muda o estado.
  */
-import { parteEfetiva } from './campos.ts';
+import { parteEfetiva, parteNasEmpresas } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { deFora, partesDoMercado } from './concorrentes.ts';
 import { economiaDo } from './negocio.ts';
@@ -165,7 +165,7 @@ export function consolidada(e: EstadoVida, entrada = entradaDoAno(e)): Consolida
     caixa: individuais.reduce((s, d) => s + d.caixa, 0),
     divida: individuais.reduce((s, d) => s + d.divida, 0),
     valorAdicionado: individuais.reduce((s, d) => s + d.valorAdicionado, 0),
-    valorParaQuemJoga: individuais.reduce((s, d) => s + Math.max(0, d.valor) * d.parte, 0),
+    valorParaQuemJoga: parteNasEmpresas(e),
   };
 }
 
