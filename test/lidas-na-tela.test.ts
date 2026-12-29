@@ -1,18 +1,25 @@
 /** O que se leu errado em vidas inteiras jogadas no navegador, e a causa de cada coisa (I-384 a I-388). */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
-import { elegivel } from '../src/motor/storylets.ts';
+import { aplicarStorylet, elegivel } from '../src/motor/storylets.ts';
+import { comViagem } from '../src/motor/escala.ts';
+import { nomeDoCurso } from '../src/motor/faculdade.ts';
+import { escreverSave, lerSave, saveVazio } from '../src/jogo/salvar.ts';
 import { continuarComoHerdeiro } from '../src/motor/herdeiro.ts';
 import { frasesDe, semRemateVelho, temaRecente } from '../src/motor/inedito.ts';
 import { ler } from '../src/motor/campos.ts';
 import { contexto } from '../src/motor/contexto.ts';
-import { escolherDoAno } from '../src/motor/diretor.ts';
+import { escolherDoAno, type Candidato } from '../src/motor/diretor.ts';
 import { atende } from '../src/motor/condicoes.ts';
 import { novaMemoria } from '../src/motor/memoria.ts';
 import { renderizar } from '../src/motor/texto.ts';
-import { ganhar, lancar, novaEntrada } from '../src/motor/livro.ts';
+import { ganhar, lancar, novaEntrada, somar } from '../src/motor/livro.ts';
+import { movimentar } from '../src/motor/economia.ts';
 import { criarPersonagem } from '../src/motor/pessoas.ts';
 import { criarRng } from '../src/motor/rng.ts';
+import { deLonge } from '../src/motor/fora.ts';
+import { ganharCidadania, mudarPorEfeito } from '../src/motor/mudanca.ts';
+import { responder } from '../src/motor/prazos.ts';
 import type { Entrada, EstadoVida } from '../src/motor/tipos.ts';
 import { porqueDaDemissao } from '../src/motor/trabalho.ts';
 import { agir, avancarAno, morrer, nascer } from '../src/motor/vida.ts';
@@ -230,5 +237,176 @@ describe('a dívida paga é uma ficha só (I-393)', () => {
   it('a dívida que o banco perdoou continua sendo dívida a menos', () => {
     const h = { mudancas: [{ c: 'eu.divida', d: -15000 }, { c: 'contrato1.saldo', d: -15000, r: 'acordo' }] } as unknown as Entrada;
     expect(chipsDe(h, () => undefined).map((x) => x.texto)).toEqual(['dívida −R$ 15 mil']);
+  });
+});
+
+describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
+  /** O amigo desta vida: o de infância, ou o irmão no papel dele se ela não fez nenhum. */
+  const garantir = (e: EstadoVida): void => expect(e.entidades['amigo'], `a semente ${e.semente} não fez amigo`).toBeDefined();
+  it('quem morreu não sustenta mais a briga de dinheiro na mesa', () => {
+    const e = ate(5, 40);
+    e.agenda.length = 0;
+    garantir(e);
+    e.agenda.push({ evento: 'o_dinheiro_entre_eles', ano: e.ano, origem: null, ator: 'amigo', fonte: 'mae' });
+    e.entidades['mae']!.vivo = false;
+    const x = escolherDoAno(e, c, undefined, []);
+    expect(x?.s.id).not.toBe('o_dinheiro_entre_eles');
+    expect(e.agenda.some((a) => a.evento === 'o_dinheiro_entre_eles')).toBe(false);
+  });
+
+  it('o amigo devolve o que levou, e o texto diz quanto', () => {
+    const s = c.porId.get('amigo_devolve')!;
+    let viu = 0;
+    for (let semente = 1; semente <= 8; semente++) {
+      const e = ate(semente, 30);
+      if (!e.vivo) continue;
+      garantir(e);
+      e.entidades['eu']!.n['dinheiro'] = 50_000;
+      const reg: NonNullable<Entrada['mudancas']> = [];
+      movimentar(e, reg, { dinheiro: -7000, contraparte: 'amigo' });
+      somar(e, reg, 'amigo', 'dinheiro', 7000, undefined, 'eu');
+      lancar(e, novaEntrada(e, { tipo: 'evento', causa: 'escolha', ref: 'amigo_pede_dinheiro', texto: 'Você emprestou.' }), reg);
+      const antes = e.entidades['eu']!.n['dinheiro']!;
+      const h = aplicarStorylet(e, c, s, 'amigo', 'diretor', {});
+      const voltou = e.entidades['eu']!.n['dinheiro']! - antes;
+      if (voltou <= 0) continue;
+      viu++;
+      expect(voltou).toBeLessThanOrEqual(7000);
+      expect((h ?? e.historico.at(-1)!).resultado).toMatch(/Devolveu R\$\s\d/);
+    }
+    expect(viu).toBeGreaterThan(0);
+  });
+
+  it('a primeira vez no plano da aposentadoria é a primeira; a segunda é que refaz as contas', () => {
+    const s = c.porId.get('previdencia')!;
+    const e = ate(3, 40);
+    e.entidades['eu']!.n['dinheiro'] = 80_000;
+    aplicarStorylet(e, c, s, undefined, 'escolha', {});
+    const primeira = e.historico.at(-1)!;
+    expect(primeira.texto).toContain('começou a guardar todo mês');
+    expect(primeira.resumo).toBe('começou a guardar para a aposentadoria');
+    aplicarStorylet(e, c, s, undefined, 'escolha', {});
+    expect(e.historico.at(-1)!.texto).not.toContain('começou a guardar todo mês');
+    expect(e.historico.at(-1)!.resumo).toBe('pôs mais dinheiro no plano da aposentadoria');
+  });
+
+  it('ver quem mora em outro país custa a passagem de avião; em outra cidade daqui, a estrada', () => {
+    const s = c.porId.get('visitar_de_longe')!;
+    const e = ate(7, 30);
+    garantir(e);
+    const custo = (): number => -(comViagem(e, s, 'amigo').efeitos?.dinheiro as number);
+    ganhar(e, [], 'amigo', 'mora_longe', null);
+    const daqui = custo();
+    ganhar(e, [], 'amigo', 'outro_pais', null);
+    expect(daqui).toBe(1800);
+    expect(custo()).toBeGreaterThan(daqui * 2);
+  });
+
+  it('Direito e Administração são cursos diferentes, e o save do advogado que estudou "negócios" vira Direito', () => {
+    const da = (id: string): string[] => [c.mundo.carreiras.find((k) => k.id === id)!.requisitos?.['curso'] ?? []].flat() as string[];
+    for (const id of ['advogado', 'juiz', 'delegado']) expect(da(id)).toEqual(['direito']);
+    const e = ate(9, 30);
+    const eu = e.entidades['eu']!;
+    eu.t['curso'] = 'negocios';
+    eu.t['carreira'] = 'advogado';
+    ganhar(e, [], 'eu', 'formado', null);
+    const lido = lerSave(escreverSave({ ...saveVazio(), vida: e }), c);
+    expect(lido.vida?.entidades['eu']!.t['curso']).toBe('direito');
+    expect(nomeDoCurso(lido.vida!)).toBe('direito');
+  });
+
+  it('quem está na sua vida e resolveu agir tem a vez: o pedido de padrinho não some no meio das cenas do mundo', () => {
+    let doAmigo = 0;
+    for (let i = 0; i < 60; i++) {
+      const e = ate(11, 28);
+      e.agenda.length = 0;
+      e.rng = criarRng(1000 + i);
+      garantir(e);
+      const s = c.porId.get('padrinho_casamento')!;
+      const pedido: Candidato = { s, ator: 'amigo', causa: 'npc', causas: [], saliencia: 5, urgente: false };
+      if (escolherDoAno(e, c, undefined, [pedido])?.s.id === s.id) doAmigo++;
+    }
+    expect(doAmigo).toBeGreaterThan(6);
+  });
+});
+
+describe('o que mais três vidas inteiras mostraram (I-401 a I-406)', () => {
+  const la = 'Boston';
+  const irPara = (e: EstadoVida, cidade: string): void => {
+    const reg: NonNullable<Entrada['mudancas']> = [];
+    const h = novaEntrada(e, { tipo: 'regra', causa: 'acao', ref: 'teste:mudar', texto: 'Mudou.' });
+    mudarPorEfeito(e, c, reg, cidade, h.id);
+    lancar(e, h, reg);
+  };
+
+  it('quem é cidadão do país em que mora não renova visto, nem quem volta a morar lá', () => {
+    const e = ate(7, 30);
+    irPara(e, la);
+    e.ano += 3;
+    e.idade += 3;
+    const s = c.porId.get('os_papeis')!;
+    expect(atende(s.condicoes, e, undefined)).toBe(true);
+    ganharCidadania(e, c, [], 1);
+    expect(atende(s.condicoes, e, undefined)).toBe(false);
+    irPara(e, 'São Paulo');
+    irPara(e, la);
+    e.ano += 3;
+    e.idade += 3;
+    expect(atende(s.condicoes, e, undefined)).toBe(false);
+    // O save de antes: cidadão, sem os papéis.
+    delete e.entidades['eu']!.q['papeis_em_dia'];
+    expect(atende(c.porId.get('os_papeis')!.condicoes, lerSave(escreverSave({ ...saveVazio(), vida: e }), c).vida!, undefined)).toBe(false);
+  });
+
+  it('a notícia do Brasil chega de longe a quem mora fora', () => {
+    const e = ate(7, 30);
+    expect(deLonge(e, 'A inflação caiu.')).toBe('A inflação caiu.');
+    irPara(e, la);
+    expect(deLonge(e, 'A inflação caiu.')).toMatch(/Brasil.* A inflação caiu\.$/);
+    for (const f of c.mundo.fases) if (f.id !== 'normal') for (const t of f.longe!) expect(t, f.id).toMatch(/Brasil|real/);
+  });
+
+  it('a pergunta que ficou de pé volta como foi feita, sem outro sorteio do texto', () => {
+    for (let semente = 1; semente <= 5; semente++) {
+      const e = ate(semente, 30);
+      if (!e.vivo || !e.entidades['amigo']) continue;
+      const s = c.porId.get('sociedade_amigo') ?? [...c.porId.values()].find((x) => x.escolhas?.some((o) => o.espera?.assunto.includes('sociedade')))!;
+      const pedido = novaEntrada(e, { tipo: 'evento', causa: 'escolha', ref: s.id, instancia: s.id, texto: 'A pergunta, como ela foi feita.' });
+      lancar(e, pedido, []);
+      e.agenda.push({ evento: s.id, ano: e.ano + 2, origem: pedido.id, responde: s.id });
+      e.ano += 1;
+      e.idade += 1;
+      responder(e, c, { tipo: 'responder', evento: s.id });
+      expect(e.pendente!.texto).toMatch(/^A pergunta ainda está de pé: a sociedade com .+\. A pergunta, como ela foi feita\.$/);
+    }
+  });
+
+  it('com duas filhas, a notícia diz qual', () => {
+    const e = ate(5, 30);
+    for (const [id, genero, nome] of [['filho', 'f', 'Antônia'], ['filho2', 'f', 'Elaine']] as const) {
+      criarPersonagem(e, c, 'filho', []);
+      Object.assign(e.entidades[id]!, { genero, nome });
+    }
+    expect(ler(e, 'filho', 'quem')).toBe('sua filha Antônia');
+    expect(ler(e, 'filho2', 'quem')).toBe('Elaine');
+    e.entidades['filho2']!.genero = 'm';
+    expect(ler(e, 'filho', 'quem')).toBe('sua filha');
+  });
+
+  it('dois sonhos que acabam perto um do outro são uma conversa só, e a escola nova não espera a filha crescer', () => {
+    for (const id of ['o_sonho_que_ficou', 'filho_na_escola_nova']) expect(c.porId.get(id)!.vence, id).toBeLessThanOrEqual(3);
+    const e = ate(5, 40);
+    criarPersonagem(e, c, 'filho', []);
+    e.entidades['filho']!.nascimento = e.ano - 30;
+    expect(atende(c.porId.get('filho_na_escola_nova')!.condicoes, e, 'filho')).toBe(false);
+  });
+
+  it('as cenas de dentro de casa não alcançam quem foi para a casa de repouso', () => {
+    const e = ate(5, 40);
+    e.idade = 80;
+    e.ano = e.anoNascimento + 80;
+    for (const id of ['a_rua_sem_barulho', 'filho_cuida_de_voce', 'amor_igreja']) expect(c.porId.get(id)!.emCasa, id).toBe(true);
+    ganhar(e, [], 'eu', 'casa_de_idosos', null);
+    expect(elegivel(c.porId.get('a_rua_sem_barulho')!, e, undefined)).toBe(false);
   });
 });

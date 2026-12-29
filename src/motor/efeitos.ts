@@ -88,7 +88,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.mudarCidade) mudarPorEfeito(e, c, reg, ef.mudarCidade, origem);
   // Ninguém reina de longe: a coroa e o Regime trazem quem mora fora de volta.
   else if (moraFora(e) && ef.marcas?.some((m) => m === 'monarca' || m === 'ditador')) mudarPorEfeito(e, c, reg, 'natal', origem);
-  if (ef.cidadania) ganharCidadania(e, c, reg);
+  if (ef.cidadania) ganharCidadania(e, c, reg, origem);
   // O dinheiro do conteúdo é com o mercado (quem vende, quem paga, quem dá o golpe), salvo quando o bloco diz outra
   // contraparte; a dívida é contrato com o banco (dividas.ts): a nova é um empréstimo que nasce desta entrada.
   const contraparte = ef.contraparte ?? (moraFora(e) ? 'exterior' : 'mercado');

@@ -496,7 +496,7 @@ export function regrasDosPersonagens(
             {},
             pelaFase === null ? [] : [pelaFase],
           );
-        } else if (en.q['desempregado'] && aleatorio(e.rng) < RECOLOCACAO / desemprego) {
+        } else if (en.q['desempregado'] && !en.q['doente'] && aleatorio(e.rng) < RECOLOCACAO / desemprego) {
           // O irmão que arrumou emprego de novo não vira notícia (a demissão virou).
           if (irmao) {
             perder(e, regAno, papel, 'desempregado', 'trabalho');
@@ -973,6 +973,12 @@ function namoroEsfria(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
  * iniciativas sem escolha acontecem já (causa "npc"); as com escolha voltam
  * como candidatas para o diretor, que dá o toque ao jogador.
  */
+/** A mãe e o pai não dizem a mesma frase à mesma vizinha no mesmo ano: a iniciativa sem escolha que outra pessoa acabou de ter espera três anos. */
+function contadaHaPouco(e: EstadoVida, id: string): boolean {
+  for (let i = e.historico.length - 1; i >= 0 && e.ano - e.historico[i]!.ano < 3; i--) if (e.historico[i]!.ref === id) return true;
+  return false;
+}
+
 export function personagensAgem(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined): Candidato[] {
   const comEscolha: Candidato[] = [];
   const sorteio = raiz(e.rng);
@@ -981,7 +987,7 @@ export function personagensAgem(e: EstadoVida, c: Conteudo, memoria: MemoriaJoga
     const en = e.entidades[papel];
     if (!lista || !en || !e.vivo) continue;
     const vivo = en.vivo !== false;
-    const elegiveis = lista.filter((s) => (vivo || atoresPossiveis(s, e).includes(papel)) && elegivel(s, e, papel));
+    const elegiveis = lista.filter((s) => (vivo || atoresPossiveis(s, e).includes(papel)) && elegivel(s, e, papel) && (s.escolhas || !contadaHaPouco(e, s.id)));
     if (elegiveis.length === 0) continue;
     e.rng = ramo(sorteio, papel);
     // A chance de agir vem do storylet mais tenso e do traço; a saliência só é calculada se alguém age.

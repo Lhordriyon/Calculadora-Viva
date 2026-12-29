@@ -17,7 +17,7 @@
 import { inedito } from './inedito.ts';
 import { pesoNoPreco } from './camadas.ts';
 import { desgasteDoPoder, oVotoDela } from './poder.ts';
-import { moraFora } from './fora.ts';
+import { deLonge, moraFora } from './fora.ts';
 import { POLITICAS, type Fase, type Politica } from './constantes.ts';
 import { MOEDA } from './regras.ts';
 import { classeDoPatrimonio, indicadoresDoPais, inimigoDe, patrimonioTotal } from './campos.ts';
@@ -499,7 +499,7 @@ function desejo(e: EstadoVida, c: Conteudo, g: DefGoverno): number {
 /** Quem assume: escreve o governo, as políticas dele e a aprovação de quem começa, numa entrada visível. */
 function posse(e: EstadoVida, gov: DefGoverno, texto: string, resumo: string, causas: number[], aprovacao: number): void {
   const ctx = contexto(e, { ator: 'pais' });
-  const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `governo:${gov.id}`, ator: 'pais', texto: capitalizar(renderizar(texto, ctx)), resumo });
+  const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `governo:${gov.id}`, ator: 'pais', texto: deLonge(e, capitalizar(renderizar(texto, ctx))), resumo });
   if (causas.length > 0) entrada.causas = [...new Set(causas)];
   const reg: Mudanca[] = [];
   definirTexto(e, reg, 'pais', 'governo', gov.id);
@@ -768,7 +768,10 @@ function virarFase(e: EstadoVida, c: Conteudo, antes: Fase, nova: Fase, deFora: 
   if (nova !== 'normal') ganhar(e, reg, 'pais', nova, entrada.id);
   const doChoque = def.choque && ((deFora === 'crise' && !melhorou) || (deFora === 'boom' && melhorou));
   const ctx = contexto(e, { ator: 'pais' });
-  entrada.texto = inedito(e, () => capitalizar(renderizar(sortear(e.rng, doChoque ? def.choque! : (def.de?.[antes]?.textos ?? def.textos)), ctx)));
+  // Quem mora fora sabe pela família e pelo jornal de lá: a esquina que fechou não é a dele.
+  const contado = doChoque ? def.choque! : (def.de?.[antes]?.textos ?? (moraFora(e) ? def.longe : undefined) ?? def.textos);
+  entrada.texto = inedito(e, () => capitalizar(renderizar(sortear(e.rng, contado), ctx)));
+  if (contado !== def.longe && !doChoque) entrada.texto = deLonge(e, entrada.texto);
   entrada.resumo = renderizar((doChoque ? undefined : def.de?.[antes]?.resumo) ?? def.resumo, ctx);
   // O choque de fora que virou a fase (a notícia da crise ou do boom lá fora) vem antes de quem empurrou daqui; a guerra, quando piorou.
   const guerra = melhorou ? null : comecoDaGuerra(e);

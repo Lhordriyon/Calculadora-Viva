@@ -714,6 +714,7 @@
   {
     "id": "filho_cuida_de_voce",
     "perto": true,
+    "emCasa": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [66, 110],
@@ -878,7 +879,7 @@
         { "texto": "[esperou você toda sexta-feira|guardou o seu prato no domingo, por via das dúvidas|deixou o seu nome na portaria do hospital, para você subir direto]" }
       ]
     },
-    "texto": "Você soube que {ator.quem} contou para a família que {espera}. Contou sem raiva, o que é pior.",
+    "texto": "Você soube que {ator.quem} contou para todo mundo que {espera}. Contou sem raiva, o que é pior.",
     "resumo": "{ator.quem} contou que esperou por você",
     "escolhas": [
       {

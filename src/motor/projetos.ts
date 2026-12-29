@@ -193,6 +193,8 @@ function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
   lancar(e, entrada, reg);
   if (!p.def.sonho) return;
   if (fim === 'conquista' && c.porId.has(diaDoSonho(p.def.id))) e.agenda.push({ evento: diaDoSonho(p.def.id), ano: e.ano, origem: entrada.id });
+  // Dois sonhos que acabam juntos são uma conversa só: a cena fala do último, e a segunda diria a mesma frase.
+  if (fim !== 'conquista' && (e.agenda.some((a) => a.evento === SONHO_QUE_FICOU) || (e.vistos[SONHO_QUE_FICOU] ?? []).some((idade) => e.idade - idade < 5))) return;
   e.agenda.push({ evento: fim === 'conquista' ? (patrimonioTotal(e) >= 50_000_000 ? E_AGORA_COM_TUDO : E_AGORA) : SONHO_QUE_FICOU, ano: e.ano + 1, origem: entrada.id });
 }
 

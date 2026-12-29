@@ -315,6 +315,8 @@ function trocarDeLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[], cidade: Lugar
     // O tempo, a língua e os papéis são de cada país: outro país, outra vez do começo.
     for (const m of ['mora_fora', 'lingua_de_la', 'papeis_em_dia', 'reconhecido_la']) perder(e, reg, 'eu', m);
     ganhar(e, reg, 'eu', 'mora_fora', origem);
+    // Quem é cidadão de lá (ou chega com um passaporte que vale lá) não tem visto para renovar.
+    if (vistoPara(e, cidade.pais, 0).chance === 1) ganhar(e, reg, 'eu', 'papeis_em_dia', origem);
     if (!eu.q['ja_morou_fora']) ganhar(e, reg, 'eu', 'ja_morou_fora', origem);
     perder(e, reg, 'eu', 'servidor');
   } else for (const m of ['mora_fora', 'lingua_de_la', 'papeis_em_dia', 'reconhecido_la']) perder(e, reg, 'eu', m);
@@ -427,10 +429,11 @@ function chegada(e: EstadoVida, antes: string, cidade: Lugar): string {
 }
 
 /** A cidadania do país em que se mora (a cena conta o juramento). */
-export function ganharCidadania(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
+export function ganharCidadania(e: EstadoVida, c: Conteudo, reg: Mudanca[], origem: number): void {
   const d = nacaoOndeMora(e, c);
   const tem = (e.entidades['eu']!.t['cidadania'] ?? '').split(',').filter(Boolean);
   if (d && !tem.includes(d.id)) definirTexto(e, reg, 'eu', 'cidadania', [...tem, d.id].join(','));
+  ganhar(e, reg, 'eu', 'papeis_em_dia', origem);
 }
 
 /** A cidade que a cena pede: o nome, ou o tipo (a capital do estado, o interior, a praia, onde há vaga, a terra natal). */

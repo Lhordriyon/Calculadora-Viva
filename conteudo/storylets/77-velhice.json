@@ -198,11 +198,11 @@
         }
       },
       {
-        "texto": "Ligar o rádio e ficar",
+        "texto": "Adaptar a casa e ligar o rádio",
         "resumo": "ficou na casa em silêncio, com o rádio",
         "costume": "calado",
         "resultado": {
-          "texto": "O locutor diz boa tarde. Você responde. É um acordo.",
+          "texto": "Vieram a barra do banheiro, o corrimão e um rádio novo para a cozinha. O locutor diz boa tarde. Você responde. É um acordo.",
           "efeitos": {
             "marcas": [
               "casa_adaptada"

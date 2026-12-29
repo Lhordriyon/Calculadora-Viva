@@ -14,6 +14,9 @@
     },
     "trechos": {
       "gesto": [
+        { "se": { "ator.traco": "carinhoso", "ator.idade": { "min": 18 } }, "texto": "Na sala de espera do pronto-socorro, {ator} sentou no chão ao lado de uma desconhecida que chorava e não disse nada, só ficou. Você conhece esse silêncio: é o seu" },
+        { "se": { "ator.traco": "trabalhador", "ator.idade": { "min": 18 } }, "texto": "{ator} emendou o feriado no trabalho sem avisar e chegou com o cansaço que você trazia na sexta. Até a mochila largou no mesmo lugar" },
+        { "se": { "ator.traco": "ambicioso", "ator.idade": { "min": 18 } }, "texto": "{ator} apostou as economias num plano que tinha tudo para dar errado e veio contar com os olhos acesos. São os seus olhos, num dia que você lembra bem" },
         {
           "se": {
             "ator.traco": "carinhoso"

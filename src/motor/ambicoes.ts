@@ -179,6 +179,8 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       ...(mostra ? {} : { calada: true as const }),
     });
     lancar(e, fim, reg);
+    // Quem já se formou não joga o capelo de novo.
+    if (certo && p.id === 'faculdade') e.agenda = e.agenda.filter((a) => !(a.evento === 'filho_formatura' && a.ator === x.id));
     // O que aparece na história volta no ano seguinte, com o fim do plano de causa.
     // Quem divide a casa com você não aparece sem avisar nem convida para conhecer a própria cozinha.
     const emCasa = x.id === 'amor' && convivem(e, x.id, x);

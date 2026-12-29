@@ -425,6 +425,7 @@
     "id": "o_sonho_que_ficou",
     "onde": "qualquer",
     "apenasAgendado": true,
+    "vence": 3,
     "trechos": {
       "sonho": [
         { "se": { "eu.sonho_perdido": "estrela" }, "texto": "Tocou no rádio do mercado uma música que podia ser sua. Você ficou parad{o|a} no corredor do arroz até o fim dela." },

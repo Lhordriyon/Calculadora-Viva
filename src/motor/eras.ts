@@ -54,7 +54,7 @@ export function anoDoSaber(e: EstadoVida, c: Conteudo, doAno: Mudanca[]): void {
   if (!pais) return;
   if (e.ano < SABER.comeco) {
     const era = eraDe(e, c);
-    if (e.idade > 0 && eraDeAntes(e.ano - 1, c) && eraDeAntes(e.ano - 1, c)?.id !== era.id) lancar(e, novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `era:${era.id}`, ator: 'pais', texto: era.chegada, resumo: `viu começar ${era.nome}` }), []);
+    if (e.idade > 0 && eraDeAntes(e.ano - 1, c) && eraDeAntes(e.ano - 1, c)?.id !== era.id) lancar(e, novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `era:${era.id}`, ator: 'pais', texto: era.chegada, resumo: `começou ${era.nome}` }), []);
     return;
   }
   // O saber anda na entrada invisível das regras do ano; só a época nova tem entrada própria.
@@ -69,7 +69,7 @@ export function anoDoSaber(e: EstadoVida, c: Conteudo, doAno: Mudanca[]): void {
   definirNumero(e, reg, 'pais', 'epoca', novo ? indice : antes + 1);
   const era = c.mundo.eras[novo ? indice : antes + 1]!;
   const causas = causaDaEra(e);
-  const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `era:${era.id}`, ator: 'pais', texto: novo ? '' : era.chegada, resumo: `viu começar ${era.nome}`, ...(causas.length > 0 ? { causas } : {}), ...(novo ? { calada: true as const } : {}) });
+  const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `era:${era.id}`, ator: 'pais', texto: novo ? '' : era.chegada, resumo: `começou ${era.nome}`, ...(causas.length > 0 ? { causas } : {}), ...(novo ? { calada: true as const } : {}) });
   lancar(e, entrada, reg);
   if (!novo && era.evento && e.idade >= 14 && c.porId.has(era.evento)) e.agenda.push({ evento: era.evento, ano: e.ano + 1, origem: entrada.id });
 }

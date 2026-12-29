@@ -198,7 +198,9 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
   const custo = (d.get('eu.custo') ?? 0) - (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.custo' && m.r === 'cuidado' ? (m.d ?? 0) : 0), 0);
   if (Math.abs(custo) >= 1) chips.push({ texto: `gastos ${sinal(custo)}${dinheiro(custo / 12)}/mês`, cor: 'var(--dinheiro)', ruim: custo > 0 });
   for (const papel of PAPEIS_COM_VINCULO) {
-    const v = Math.round(d.get(`${papel}.vinculo`) ?? 0);
+    // Quem acabou de chegar não ganhou 65 de vínculo: o começo da relação é a cena, e não uma ficha.
+    const chegou = papel === 'amor' && (d.get('amor.vinculo') ?? 0) >= 40;
+    const v = chegou ? 0 : Math.round(d.get(`${papel}.vinculo`) ?? 0);
     // O amor pode mudar de pessoa ao longo da vida: o chip fala do casal, não de um nome.
     const quem = papel === 'amor' ? 'do casal' : nomeDe(papel) ? `com ${nomeDe(papel)}` : '';
     if (Math.abs(v) >= VINCULO_MINIMO && quem) chips.push({ texto: `vínculo ${quem} ${sinal(v)}${Math.abs(v)}`, cor: 'var(--vinculo)', ruim: v < 0 });

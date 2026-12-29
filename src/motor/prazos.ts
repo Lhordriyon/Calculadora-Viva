@@ -61,6 +61,9 @@ export function responder(e: EstadoVida, c: Conteudo, op: OperacaoPrazo): Entrad
   e.agenda.splice(e.agenda.indexOf(x.item), 1);
   lancar(e, entrada, reg);
   apresentarStorylet(e, c.porId.get(op.evento)!, x.item.ator, 'diretor', x.item.origem !== null ? [x.item.origem] : [], undefined, c);
+  // É a mesma conversa: a pergunta volta como foi feita, sem outro sorteio das alternâncias. No mesmo ano, ela ainda está na tela.
+  const pedido = e.historico.find((h) => h.id === x.item.origem);
+  if (e.pendente && pedido?.texto) e.pendente.texto = pedido.ano === e.ano ? `Você voltou ao assunto: ${x.assunto}.` : `A pergunta ainda está de pé: ${x.assunto}. ${pedido.texto}`;
   return entrada;
 }
 

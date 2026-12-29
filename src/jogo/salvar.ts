@@ -14,6 +14,7 @@ import { migrarFinanciamentos } from '../motor/bens.ts';
 import { nomeDoCurso } from '../motor/faculdade.ts';
 import { migrarNetos } from '../motor/netos.ts';
 import { migrarExterior } from '../motor/diplomacia.ts';
+import { nacaoOndeMora } from '../motor/fora.ts';
 import { refazerSeMudou } from '../motor/storylets.ts';
 import { acertarMapa } from '../motor/dona.ts';
 import { migrarDividaSemContrato } from '../motor/dividas.ts';
@@ -275,6 +276,9 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
   }
   for (const a of v.agenda) if ((a.evento === 'filho_adolescente' || a.evento === 'filho_formatura') && !(a.ator && ehFilho(a.ator)) && v.entidades['filho']) a.ator = 'filho';
   migrarNetos(v);
+  // Quem já era cidadão do país em que mora não renova visto (antes, a cena da carta do governo chegava assim mesmo).
+  const daqui = nacaoOndeMora(v, conteudo);
+  if (eu && daqui && (eu.t['cidadania'] ?? '').split(',').includes(daqui.id) && !eu.q['papeis_em_dia']) eu.q['papeis_em_dia'] = { v: 1, ano: v.ano, idade: v.idade, causa: null };
   // O mapa de antes: a conta fecha na abertura, antes de qualquer compra ou venda.
   acertarMapa(v, conteudo);
   // O conteúdo pode ter mudado desde o save: uma pendência que não bate mais com o storylet é descartada.

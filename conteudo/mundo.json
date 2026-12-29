@@ -1809,7 +1809,7 @@
       "choque": [
         "O preço das commodities disparou lá fora [e o dinheiro entrou pelo porto: soja, minério e petróleo valendo ouro.|e o interior do país virou canteiro de obras.|e até a cidade pequena ganhou concessionária nova.]"
       ],
-      "resumo": "o país entrou num ciclo de crescimento"
+      "longe": ["O Brasil voltou a crescer. Nos áudios da família, [todo mundo trocou de emprego, para melhor|tem obra em toda esquina|o cunhado abriu um negócio, e dessa vez tinha cliente].", "A economia do Brasil acelerou. [Três conhecidos perguntaram quando você volta, porque agora tem vaga.|Na foto da sua rua antiga, havia três guindastes.|A família mandou o preço da picanha, com ponto de exclamação.]"], "resumo": "o país entrou num ciclo de crescimento"
     },
     {
       "id": "recessao",
@@ -1827,7 +1827,7 @@
       "choque": [
         "A crise lá fora chegou aqui: [as encomendas do exterior sumiram e a economia encolheu.|o dólar subiu, o crédito secou e o país entrou em recessão.|o navio saiu do porto pela metade, e a fábrica deu férias coletivas em maio.|o banco de lá quebrou, e o gerente daqui parou de atender o telefone.]"
       ],
-      "resumo": "o país entrou em recessão"
+      "longe": ["O Brasil entrou em recessão. Três conhecidos perguntaram [como se tira o visto|se tem vaga aí, de qualquer coisa|quanto custa o aluguel onde você mora].", "\"Fica por aí\", diz a mensagem. O Brasil encolheu dois trimestres seguidos. [Ninguém manda mais foto de viagem no grupo da família.|A foto do prato virou foto da etiqueta.|A tia que mandava bom-dia agora manda promoção.]"], "resumo": "o país entrou em recessão"
     },
     {
       "id": "crise",
@@ -1844,7 +1844,7 @@
         "As bolsas do mundo inteiro despencaram, e o Brasil foi junto. [O dólar disparou e o pãozinho veio atrás.|As fábricas cortaram turnos antes do Natal.|O noticiário aprendeu o nome de um banco estrangeiro.]",
         "O mundo espirrou e o Brasil pegou pneumonia: [a crise de fora chegou com juros altos, dólar nas alturas e demissão.|a exportação parou e o porto encheu de contêiner vazio.]"
       ],
-      "resumo": "o país mergulhou numa crise econômica"
+      "longe": ["O Brasil entrou em crise. [O jornal daqui deu meia página, com o mapa errado.|Você soube pela televisão de um café, sem som.|A notícia chegou antes do áudio da família.]", "O real derreteu numa semana. [Um vizinho perguntou se a sua família estava bem.|Alguém quis saber se agora ficou barato passar as férias lá.|Você olhou a cotação três vezes antes do almoço.]"], "resumo": "o país mergulhou numa crise econômica"
     }
   ],
   "politicas": [

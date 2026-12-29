@@ -101,6 +101,7 @@
   {
     "id": "a_rua_sem_barulho",
     "soNova": true,
+    "emCasa": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "texto": "A prefeitura vai tirar o asfalto da sua rua. No lugar, vem terra, e cada morador pode pedir uma coisa para o primeiro metro quadrado em frente de casa.",

@@ -521,7 +521,7 @@
     "condicoes": { "marcas": ["ator.mora_longe"], "ator.cidade": true, "semMarcas": ["ator.ausente", "ator.rompido"] },
     "trechos": {
       "ida": [
-        { "se": { "marcas": ["ator.outro_pais"] }, "texto": "Você juntou dinheiro, tirou o visto e atravessou o mundo para ver {ator} em {ator.cidade}. [O fuso cobrou na primeira noite: às três, vocês dois estavam na cozinha.|Na mala foram farinha, café e uma carta que a vizinha pediu para entregar.|No desembarque, {ator} segurava um papel com o seu nome, por graça.]" },
+        { "se": { "marcas": ["ator.outro_pais"] }, "texto": "Você juntou dinheiro, comprou a passagem de avião com quatro meses de antecedência e foi ver {ator} em {ator.cidade}. [Na mala, só presente: a roupa foi no corpo, um casaco por cima do outro.|O moço do passaporte perguntou o motivo da viagem. Você disse o nome de {ator}.|No desembarque, {ator} segurava um papel com o seu nome, por graça.]" },
         { "texto": "Você juntou dinheiro, pegou [um ônibus de vinte horas|um avião na promoção|carona com um primo] e foi ver {ator} em {ator.cidade}." }
       ]
     },

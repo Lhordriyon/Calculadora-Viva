@@ -674,6 +674,8 @@ export const DefFase = z.strictObject({
   de: z.partialRecord(z.enum(FASES), z.strictObject({ textos: z.array(z.string()).min(1), resumo: z.string().min(3).optional() })).optional(),
   /** Quando quem empurrou foi um choque de fora (a crise lá fora, o preço das commodities): no lugar dos textos. */
   choque: z.array(z.string()).min(1).optional(),
+  /** Como a mesma notícia chega a quem mora em outro país: pela família, pelo jornal de lá. */
+  longe: z.array(z.string()).min(2).optional(),
   resumo: z.string().min(3),
 });
 export type DefFase = z.infer<typeof DefFase>;

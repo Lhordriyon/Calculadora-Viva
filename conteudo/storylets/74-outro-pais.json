@@ -731,9 +731,7 @@
         }
       ],
       "semMarcas": [
-        "papeis_em_dia",
-        "passaporte_europeu",
-        "jurou_la"
+        "papeis_em_dia"
       ]
     },
     "peso": 9,

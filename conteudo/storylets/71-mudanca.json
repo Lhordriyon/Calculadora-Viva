@@ -59,7 +59,9 @@
     "id": "filho_na_escola_nova",
     "onde": "qualquer",
     "apenasAgendado": true,
+    "vence": 2,
     "ator": ["filho"],
+    "condicoes": { "ator.idade": { "min": 5, "max": 17 } },
     "texto": "{ator} almoça sozinh{ator:o|a} na escola nova. Quem contou foi a professora; em casa, {ator:ele|ela} disse que \"tá normal\".",
     "resumo": "descobriu que {ator} estava sozinh{ator:o|a} na escola nova",
     "escolhas": [

@@ -1121,7 +1121,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
       case 'mesmo_genero':
         return en.tipo === 'pessoa' && en.genero !== undefined && en.genero === e.entidades['eu']?.genero;
       case 'quem':
-        return quemE(ent, en);
+        // "Sua filha" só basta quando há uma: com duas, a notícia dizia que alguém voltou para o Brasil e não dizia qual.
+        return ent === 'filho' && FILHOS.some((x) => x !== ent && e.entidades[x] && e.entidades[x]!.genero === en.genero) ? `${quemE(ent, en)} ${en.nome}` : quemE(ent, en);
       case 'participacoes':
         return en.tipo === 'empresa' ? valorDasParticipacoes(e, en) : 0;
       case 'parte_efetiva':

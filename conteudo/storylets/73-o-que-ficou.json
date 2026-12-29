@@ -667,7 +667,7 @@
         "resumo": "esquentou comida e esperou {ator} falar",
         "costume": "presente",
         "resultado": {
-          "texto": "[Falou no segundo prato. Era sobre a vida, disfarçada de pergunta sobre a faculdade. Foram dormir às duas.|O arroz queimou, e ninguém ligou. Quando o assunto acabou, já passava um ônibus na rua.]",
+          "texto": "[Falou no segundo prato. Era sobre a vida, disfarçada de pergunta sobre o preço do aluguel. Foram dormir às duas.|O arroz queimou, e ninguém ligou. Quando o assunto acabou, já passava um ônibus na rua.]",
           "efeitos": {
             "felicidade": 4,
             "ator.vinculo": 7,

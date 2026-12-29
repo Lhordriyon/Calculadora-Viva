@@ -97,6 +97,7 @@
   },
   {
     "id": "amor_igreja",
+    "emCasa": true,
     "peso": 4, "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],

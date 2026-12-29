@@ -65,14 +65,24 @@
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "ator.idade": { "min": 18, "max": 85 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
-    "texto": "{ator} vai se mudar no sábado e perguntou, com a voz de quem já sabe a resposta, se você ajuda a carregar as caixas. [São três andares sem elevador.|A geladeira não passa na porta, e todo mundo sabe disso menos {ator:ele|ela}.|O caminhão do frete cancelou na véspera.]",
+    "trechos": {
+      "ajuda": [
+        { "se": { "idade": { "min": 66 } }, "texto": "se você pode ir. [Não é para carregar nada: é para dizer onde fica cada coisa, porque só você lembra.|Alguém precisa ficar na casa nova para receber o fogão, e de cadeira você entende.|Os netos dos outros carregam as caixas; falta quem mande neles.]" },
+        { "texto": "se você ajuda a carregar as caixas. [São três andares sem elevador.|A geladeira não passa na porta, e todo mundo sabe disso menos {ator:ele|ela}.|O caminhão do frete cancelou na véspera.]" }
+      ],
+      "sabado": [
+        { "se": { "idade": { "min": 66 } }, "texto": "Você mandou em três sobrinhos dos outros, de uma cadeira de praia no meio da sala vazia." },
+        { "texto": "Você carregou caixa até as costas pedirem arrego." }
+      ]
+    },
+    "texto": "{ator} vai se mudar no sábado e perguntou, com a voz de quem já sabe a resposta, {ajuda}",
     "resumo": "recebeu um pedido de ajuda de {ator.quem} com a mudança",
     "escolhas": [
       {
         "texto": "Ajudar o sábado inteiro",
         "resumo": "ajudou {ator.quem} na mudança o sábado inteiro", "costume": "presente",
         "resultado": {
-          "texto": "Você carregou caixa até as costas pedirem arrego. No fim, pizza no chão da casa nova, sem cadeira, e {ator} dizendo que nunca ia esquecer.",
+          "texto": "{sabado} No fim, pizza no chão da casa nova, sem cadeira, e {ator} dizendo que nunca ia esquecer.",
           "efeitos": { "saude": -1, "felicidade": -1, "ator.vinculo": 6, "ator.confianca": 3 }
         }
       },

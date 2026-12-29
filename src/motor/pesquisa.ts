@@ -11,6 +11,7 @@ import type { Politica } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import type { Noticia } from './esquema.ts';
+import { deLonge } from './fora.ts';
 import { lancar, novaEntrada, somar } from './livro.ts';
 import { decisaoQueDeixou, governoAtual, nivelDe } from './pais.ts';
 import { PESQUISA, VERBA_DA_CARREIRA } from './regras.ts';
@@ -67,7 +68,7 @@ function noticia(e: EstadoVida, c: Conteudo, tipo: Noticia, causa: number | null
   const n = c.mundo.noticias[tipo];
   const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `pesquisa:${tipo}`, ator: 'pais', texto: '' });
   const ctx = contexto(e, { ator: 'pais' });
-  entrada.texto = capitalizar(renderizar(sortear(e.rng, n.textos), ctx));
+  entrada.texto = deLonge(e, capitalizar(renderizar(sortear(e.rng, n.textos), ctx)));
   entrada.resumo = renderizar(n.resumo, ctx);
   if (causa !== null) entrada.causas = [causa];
   return entrada;

@@ -36,6 +36,8 @@ export const cidadesDaNacao = (d: DefNacao): { nome: string; custo: number }[] =
 /** O país em que quem joga mora (nenhum, no Brasil). */
 export const nacaoOndeMora = (e: EstadoVida, c: Conteudo): DefNacao | undefined => (moraFora(e) ? nacaoDaCidade(c, e.entidades['lugar']!.nome) : undefined);
 export const moraFora = (e: EstadoVida): boolean => Boolean(e.entidades['lugar']?.q['exterior']);
+/** A notícia do Brasil para quem mora longe chega de lá: "o mercado do bairro" não é o da esquina. */
+export const deLonge = (e: EstadoVida, texto: string): string => (moraFora(e) && texto ? `${e.ano % 2 === 0 ? 'Notícia do Brasil.' : 'No grupo da família, o assunto é o Brasil.'} ${texto}` : texto);
 
 /** A cidade do Brasil a que quem joga responde: a em que mora ou, morando fora, a terra dele. */
 export const cidadeNoBrasil = (e: EstadoVida): string => (moraFora(e) ? e.entidades['eu']!.t['cidade_natal'] || 'São Paulo' : (e.entidades['lugar']?.nome ?? ''));
