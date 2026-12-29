@@ -397,7 +397,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
       if (fracao) {
         const custo = custoDaObra(c, x, fracao, e);
         propor({ tipo: 'expandir', empresa: id, fracao }, custo, n.capacidade * (contribuicao * Math.min(fracao,filaSegura) - eco.fixo*fracao) * .75 / Math.max(1,custo),
-          ceo + ', ' + aEmpresa(x, 'da') + ', informou que ' + pedidosDiante(ocupacao) + '. Jeferson Bezerra quis crescer ' + pct(fracao));
+          (ceo === x.nome ? aEmpresa(x, 'A') : ceo + ', ' + aEmpresa(x, 'da') + ',') + ' informou que ' + pedidosDiante(ocupacao) + '. Jeferson Bezerra quis crescer ' + pct(fracao));
       }
     }
     const alvo = alvoDaAquisicao(e, id);
@@ -559,7 +559,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
   if (!feita && !alerta) ata.calada = true;
   // Investir é a rotina do conselho: a linha sai no primeiro ano e, depois, de quatro em quatro. A ata inteira fica na folha.
   const falou = e.historico.findLast((h) => h.ref === ata.ref && !h.calada);
-  if (feita && !alerta && falou && e.ano - falou.ano < 4) ata.calada = true;
+  if (feita && (!alerta || alerta === contas?.texto) && falou && e.ano - falou.ano < 4) ata.calada = true;
   // Só a reunião mais recente guarda os pareceres: décadas deles pesavam no save e ninguém os relia.
   const passada = e.historico.findLast(h => h.detalhe !== undefined);
   if (passada) delete passada.detalhe;

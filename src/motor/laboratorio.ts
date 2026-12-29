@@ -93,6 +93,11 @@ export function anoDoLaboratorio(e: EstadoVida, reg: Mudanca[]) {
     const relato = p.nome + '. A experiência deu errado, e o ano se perdeu. ' + pago +
       (descobriu(e, 'iris') ? ' Íris anotou o erro para não repetir.' : ' O que já estava pronto continua valendo.');
     relatar(relato);
+    // A experiência que o conselho escolheu e não deu certo é rotina de laboratório: fica no relatório, sem virar notícia da vida.
+    if (eu(e).t['projeto_h'] !== p.id) {
+      reg.push(...r);
+      return;
+    }
     noticia(e, 'laboratorio:' + p.id, relato, origem, r);
     return;
   }

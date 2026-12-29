@@ -261,7 +261,7 @@
         { "texto": "ao velório" }
       ],
       "abertura": [
-        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e foi agora que a falta apareceu: um número que ninguém mais atende, numa lista que você nunca apaga." },
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "[O primeiro ano sem {ator} já passou, e foi agora que a falta apareceu: um número que ninguém mais atende, numa lista que você nunca apaga.|Faz mais de um ano que {ator} se foi. Contaram uma piada na sua frente, e você olhou para o lado para ver se {ator:ele|ela} tinha rido.|Já tem mais de um ano sem {ator}. Você soube de uma novidade boa e só na metade do caminho lembrou que não havia para quem ligar.]" },
         { "se": { "ator.ausente": true }, "texto": "{ator} foi embora quando você ainda era criança. A notícia chegou por uma prima, com o endereço do velório e um “achei que você devia saber”." },
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "A última conversa com {ator} tinha acabado em briga. A notícia veio por outra pessoa, com cuidado, como se você pudesse quebrar." },
         { "se": { "ator.vinculo": { "min": 55 } }, "texto": "Houve um tempo em que você e {ator.quem} se falavam toda semana. Depois foi “a gente combina”. [A última mensagem era sua: um joinha.|No telefone {ator:dele|dela}, o seu nome estava entre os favoritos.|{ator} guardava um bilhete seu na carteira, dobrado em quatro.]" },

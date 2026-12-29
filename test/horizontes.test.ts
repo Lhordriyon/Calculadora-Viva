@@ -266,3 +266,20 @@ describe('a pesquisa com máquina tem época (I-416)', () => {
     expect(gastou(2060)).toBeGreaterThan(0);
   });
 });
+
+describe('o conselho fala quando há novidade (I-418)', () => {
+  it('a ata com investimento sai na linha do tempo no máximo de quatro em quatro anos, com ou sem prestação de contas (o aperto de uma empresa fala na hora)', () => {
+    const e = inicio(3);
+    eu(e).n['dinheiro'] = 5e8;
+    e.entidades['mercado']!.n['dinheiro']! -= dinheiroDoMundo(e);
+    operar(e, c, { tipo: 'aportar', valor: 1e8 });
+    operar(e, c, { tipo: 'sisic', ativo: true, completo: true });
+    for (let i = 0; i < 16 && e.vivo; i++) {
+      if (e.pendente) escolher(e, c, e.pendente.opcoes.findIndex((o) => o.disponivel));
+      avancarAno(e, c);
+    }
+    const topou = e.historico.filter((h) => h.ref === 'sisic:ano' && !h.calada && /o conselho topou/.test(h.texto) && !/para não quebrar|não manda nela/.test(h.texto)).map((h) => h.ano);
+    expect(topou.length).toBeGreaterThan(1);
+    for (let i = 1; i < topou.length; i++) expect(topou[i]! - topou[i - 1]!).toBeGreaterThanOrEqual(4);
+  });
+});

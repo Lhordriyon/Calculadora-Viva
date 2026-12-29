@@ -693,7 +693,7 @@
         "resumo": "deu boa-noite a {ator} e foi dormir",
         "costume": "ausente",
         "resultado": {
-          "texto": "De manhã, o prato estava lavado, e a cadeira, no lugar. O assunto subiu com {ator:ele|ela}.",
+          "texto": "[De manhã, o prato estava lavado, e a cadeira, no lugar. O assunto subiu com {ator:ele|ela}.|A luz da cozinha ainda ficou acesa quarenta minutos. Você contou da cama. De manhã, {ator} falou do tempo.]",
           "efeitos": {
             "ator.vinculo": -5,
             "ator.confianca": -5
