@@ -356,6 +356,7 @@
     "id": "enem",
     "idade": [17, 18],
     "marco": true,
+    "condicoes": { "semMarcas": ["cursando", "formado"] },
     "texto": "Chegou o ENEM: [dois domingos, um cartão-resposta|dois domingos, uma caneta preta|cinco horas por dia, dois domingos seguidos] e uma redação sobre um tema que [ninguém previu|todo mundo previu errado|virou meme na mesma tarde].",
     "resumo": "fez o ENEM",
     "trechos": {

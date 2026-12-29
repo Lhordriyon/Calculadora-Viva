@@ -748,12 +748,12 @@
   },
   {
     "id": "vestibular_preparado",
-    "idade": [17, 19],
+    "idade": [16, 16],
     "peso": 300,
     "condicoes": { "estudo": { "min": 4 }, "semMarcas": ["cursando", "formado"] },
     "trechos": { "estudo_anos": [{ "se": { "estudo": { "min": 7 } }, "texto": "muitos" }, { "texto": "alguns" }] },
-    "texto": "Você chegou ao ENEM com {estudo_anos} anos de estudo nas costas e um caderno de redações corrigidas.",
-    "resumo": "chegou ao vestibular bem preparad{o|a}",
+    "texto": "O ENEM é no ano que vem. Você tem {estudo_anos} anos de estudo nas costas e um caderno de redações corrigidas, com a mesma vírgula circulada em todas.",
+    "resumo": "chegou bem preparad{o|a} à véspera do ENEM",
     "efeitos": { "inteligencia": 3, "felicidade": 2 }
   },
   {

@@ -129,6 +129,10 @@ const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.c
 const FORMATURAS: ReadonlySet<string> = new Set(['formatura', 'formatura_tardia', 'formatura_de_medicina']);
 /** A escolha do curso (quem passou escolhe no mesmo ano, e não um ano depois de já estar cursando), a formatura e o primeiro emprego. */
 const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (FORMATURAS.has(s.id) || s.id.startsWith('curso_nota_') || s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
+/** A prova que abre a faculdade: é aos 17, e quem não pôde faz aos 18, antes do primeiro emprego. Na fila das marcadas, uma vida em três nunca a fazia (I-439). */
+const PROVAS: ReadonlySet<string> = new Set(['enem', 'o_vestibular', 'bolsa_na_faculdade']);
+/** O que cai num ano só da vida: o primeiro voto e a festa dos oitenta. */
+const SO_NESTE_ANO: ReadonlySet<string> = new Set(['primeiro_voto', 'festa_80']);
 /** A história marcada que aguenta mais um ano: nem aperto, nem gente chegando, nem a coroa, nem o laço com a outra vida, que tem ano certo. */
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
@@ -184,14 +188,18 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   // 0. Quem cumpriu os anos do curso se forma; quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
   //     agenda (metade dos formados levava seis anos, e um terço nunca a via). Acontece uma vez: o resto da fila atrasa um ano só.
   if (e.agenda.every((a) => a.ano > e.ano || esperaUmAno(e, c.porId.get(a.evento)))) {
+    const daProva = candidatosDe(daIdade.filter((s) => PROVAS.has(s.id)), e, memoria, 'diretor', () => true);
+    if (daProva.length > 0) return sortearPorSaliencia(e, daProva);
+    // O primeiro voto cai num ano só dos quatro, e os oitenta, num ano só: o emprego e a cena da faculdade têm outros anos (I-439).
+    const doVoto = candidatosDe(daIdade.filter((s) => SO_NESTE_ANO.has(s.id)), e, memoria, 'diretor', () => true);
     const doTrabalho = candidatosDe(daIdade.filter(doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
+    if (doTrabalho.some((x) => x.s.id !== 'primeiro_emprego')) return sortearPorSaliencia(e, doTrabalho);
+    if (doVoto.length > 0) return doVoto[0]!;
     if (doTrabalho.length > 0) return sortearPorSaliencia(e, doTrabalho);
   }
-  // 0b. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera. Em ano de eleição, o
-  //    primeiro voto disputa com ela.
-  const cursando = Boolean(e.entidades['eu']?.q['cursando']);
-  if ((cursando || daIdade.some((s) => s.id === 'primeiro_voto' && elegivel(s, e, undefined))) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
-    const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto'), e, memoria, 'diretor', () => true);
+  // 0b. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera.
+  if (Boolean(e.entidades['eu']?.q['cursando']) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+    const doCurso = candidatosDe(daIdade.filter(daFaculdade), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
   // 0c. Quem está sem trabalho e já deu a vez no ano passado a uma lembrança marcada não dá de novo: a que pode esperar espera.

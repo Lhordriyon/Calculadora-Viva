@@ -201,3 +201,22 @@ it('a criança não tem banco: o que ela não consegue pagar, a família paga', 
   expect(e.entidades['mae']!.n['dinheiro']).toBe(0);
   expect(reg.reduce((t, m) => t + (m.c === 'eu.dinheiro' ? (m.d ?? 0) : 0), 0)).toBeCloseTo(-100);
 });
+
+it('quem chega aos 19 teve a chance de fazer a prova da faculdade, e quem chega aos 22 já votou para presidente, na grande maioria das vidas (I-439)', () => {
+  let provas = 0;
+  let votos = 0;
+  const VIDAS = 40;
+  for (let s = 0; s < VIDAS; s++) {
+    const e = nascer(c, { semente: 9000 + s, ano: 2026 });
+    const r = criarRng(s);
+    while (!e.morte && e.idade < 22) {
+      if (e.pendente) escolher(e, c, decidir('aleatoria', e, c, r));
+      else avancarAno(e, c);
+    }
+    const vistos = new Set(e.historico.map((h) => h.ref));
+    if (['enem', 'bolsa_na_faculdade'].some((x) => vistos.has(x))) provas++;
+    if (vistos.has('primeiro_voto')) votos++;
+  }
+  expect(provas).toBeGreaterThanOrEqual(VIDAS - 1);
+  expect(votos).toBeGreaterThanOrEqual(VIDAS * 0.75);
+});

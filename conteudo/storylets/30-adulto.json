@@ -1110,7 +1110,7 @@
   {
     "id": "filho_formatura",
     "onde": "qualquer",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 27,
     "ator": ["filho"],
     "condicoes": { "marcas": ["pai_mae"] },
     "valores": { "festa": 6000 },

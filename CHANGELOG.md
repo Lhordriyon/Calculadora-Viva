@@ -29,6 +29,8 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **A mesma cena demora mais a voltar** (I-427): a que você viveu numa das últimas vidas perde a prioridade. Na 5ª vida, menos repetição que na versão anterior.
 - **O curso técnico** (`85-tecnico.json`, `carreira.ts`, I-309): três cursos de dois anos, com prova final em data certa. Vale no lugar da nota exigida, pesa na vaga e define o cargo de entrada.
 - **O plano espera quem está a caminho** (`projetos.ts`, `aCaminho` e `vencidoSe`, I-438): o prazo não vence no meio da faculdade, do namoro ou da empresa que cresce, e o fim diz o que a vida virou. A conta do plano não chega depois que ele acabou.
+- **O que tem ano certo acontece no ano certo** (`diretor.ts`, I-439): a prova da faculdade vem em todas as vidas (era 64%), o primeiro voto em 92% (era 28%), a festa dos oitenta em 85% (era 67%), e o filho se forma até os 27.
+- **Oito começos por plano de cada pessoa** (`frentes.json`, I-439), eram três, e mais jeitos de contar a crise e o ano bom.
 - **A crise que afrouxa não é "a crise lá fora chegou aqui"** (`pais.ts`, I-438), e a cobrança da licitação é da obra que se ganhou (duas cenas novas).
 - **Os robôs usam a bolsa** (`robos.ts`, I-438): emitem ações, tentam a oferta hostil com o caixa da empresa e recompram a maioria.
 - **O bolão da firma** (`76-bolao.json`, I-434): quem entrou, quem entrou quando tinha trocado e quem explicou a probabilidade vivem segundas-feiras diferentes.

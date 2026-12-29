@@ -739,7 +739,7 @@
         "texto": "Adotar uma criança que precisa de casa",
         "resumo": "adotou uma criança para encher o quarto vazio",
         "resultado": {
-          "texto": "Foram meses de papelada e uma tarde de abraço. O quarto encheu de uma vez: de brinquedo, de pergunta e de história.",
+          "texto": "Foram meses de papelada e uma tarde de abraço. O quarto encheu de uma vez: de fralda, de visita e de um choro que você já reconhece de longe.",
           "efeitos": {
             "felicidade": 7,
             "dinheiro": -8000,
@@ -901,7 +901,7 @@
         "texto": "Adotar mais um",
         "resumo": "adotou mais um filho",
         "resultado": {
-          "texto": "Chegou com uma mochila e um olhar desconfiado. Duas semanas depois, já brigava pelo controle da TV como se tivesse nascido ali.",
+          "texto": "Chegou com sete meses, um cobertor xadrez e a cara fechada. Duas semanas depois, ria do ventilador como se tivesse nascido ali.",
           "efeitos": {
             "felicidade": 6,
             "dinheiro": -8000,

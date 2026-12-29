@@ -1796,7 +1796,7 @@
       "de": {
         "expansao": { "textos": [
           "A economia esfriou. [Os anúncios de vaga ficaram mais modestos.|O shopping voltou a ter vaga no estacionamento.|Ninguém mais fala em \"oportunidade imperdível\".|A fila do restaurante da moda encolheu pela metade.|O corretor parou de dizer que \"amanhã já era\".|A obra da esquina continua, com metade dos pedreiros.|O chefe trocou \"bônus\" por \"reconhecimento\".]",
-          "O fogo baixou. [O leilão de apartamento na planta virou visita sem fila.|A concessionária ligou de volta, coisa que não fazia havia um ano.|O dono do bar parou de falar em abrir a segunda casa.|A hora extra acabou antes do boleto que ela pagava.]"
+          "O fogo baixou. [O leilão de apartamento na planta virou visita sem fila.|A concessionária ligou de volta, coisa que não fazia havia um ano.|O dono do bar parou de falar em abrir a segunda casa.|A hora extra acabou antes do boleto que ela pagava.]", "[A festa acabou sem ninguém apagar a luz: a economia só voltou ao passo dela.|O crescimento perdeu o fôlego, sem susto.|O país tirou o pé do acelerador.] [O aumento de salário virou conversa para o ano que vem.|A loja nova da avenida já faz promoção.|A fila do cartório de imóveis coube num banco só.|O cunhado voltou a aceitar carona.]"
         ], "resumo": "a economia do país esfriou" },
         "recessao": { "textos": [
           "[O país saiu do sufoco.|O pior passou, dizem.|A economia voltou a respirar.] [A padaria voltou a fazer o pão de sempre, do tamanho de sempre.|As placas de \"aluga-se\" no centro começaram a sumir.|O noticiário trocou o gráfico vermelho pela previsão do tempo.|O vizinho terminou o muro que estava pela metade.|O caixa eletrônico voltou a ter fila só no dia do pagamento.]",
@@ -1817,7 +1817,7 @@
         "A economia acelerou. [O pedreiro só tem data para março.|A feira ganhou uma segunda rua.|Guindaste no horizonte virou paisagem.|O crédito ficou fácil e as concessionárias, cheias.|Até o tio pessimista admitiu que \"as coisas melhoraram\".]"
       ],
       "choque": [
-        "O preço das commodities disparou lá fora [e o dinheiro entrou pelo porto: soja, minério e petróleo valendo ouro.|e o interior do país virou canteiro de obras.|e até a cidade pequena ganhou concessionária nova.]"
+        "O preço das commodities disparou lá fora [e o dinheiro entrou pelo porto: soja, minério e petróleo valendo ouro.|e o interior do país virou canteiro de obras.|e até a cidade pequena ganhou concessionária nova.]", "Lá fora, todo mundo resolveu comprar ao mesmo tempo, e o Brasil vende. [O preço do minério subiu e levou o humor do país junto.|A estrada do porto virou uma fila só.|A cidade do interior inaugurou a segunda agência de banco.]"
       ],
       "longe": ["O Brasil voltou a crescer. Nos áudios da família, [todo mundo trocou de emprego, para melhor|tem obra em toda esquina|o cunhado abriu um negócio, e dessa vez tinha cliente].", "A economia do Brasil acelerou. [Três conhecidos perguntaram quando você volta, porque agora tem vaga.|Na foto da sua rua antiga, havia três guindastes.|A família mandou o preço da picanha, com ponto de exclamação.]"], "resumo": "o país entrou num ciclo de crescimento"
     },
@@ -1835,7 +1835,7 @@
         ], "resumo": "a crise virou recessão" }
       },
       "choque": [
-        "A crise lá fora chegou aqui: [as encomendas do exterior sumiram e a economia encolheu.|o dólar subiu, o crédito secou e o país entrou em recessão.|o navio saiu do porto pela metade, e a fábrica deu férias coletivas em maio.|o banco de lá quebrou, e o gerente daqui parou de atender o telefone.]"
+        "A crise lá fora chegou aqui: [as encomendas do exterior sumiram e a economia encolheu.|o dólar subiu, o crédito secou e o país entrou em recessão.|o navio saiu do porto pela metade, e a fábrica deu férias coletivas em maio.|o banco de lá quebrou, e o gerente daqui parou de atender o telefone.]", "[O que quebrou lá fora trincou aqui: o país entrou em recessão.|A crise veio de fora, e a conta ficou: a economia daqui encolheu.] [O cliente estrangeiro da fábrica parou de responder.|O turista sumiu, e o hotel apagou um andar.|Quem vendia para fora agora vende na calçada.|A encomenda grande foi cancelada por uma carta de três linhas.]"
       ],
       "longe": ["O Brasil entrou em recessão. Três conhecidos perguntaram [como se tira o visto|se tem vaga aí, de qualquer coisa|quanto custa o aluguel onde você mora].", "\"Fica por aí\", diz a mensagem. O Brasil encolheu dois trimestres seguidos. [Ninguém manda mais foto de viagem no grupo da família.|A foto do prato virou foto da etiqueta.|A tia que mandava bom-dia agora manda promoção.]"], "resumo": "o país entrou em recessão"
     },
@@ -1852,7 +1852,7 @@
       },
       "choque": [
         "As bolsas do mundo inteiro despencaram, e o Brasil foi junto. [O dólar disparou e o pãozinho veio atrás.|As fábricas cortaram turnos antes do Natal.|O noticiário aprendeu o nome de um banco estrangeiro.]",
-        "O mundo espirrou e o Brasil pegou pneumonia: [a crise de fora chegou com juros altos, dólar nas alturas e demissão.|a exportação parou e o porto encheu de contêiner vazio.]"
+        "O mundo espirrou e o Brasil pegou pneumonia: [a crise de fora chegou com juros altos, dólar nas alturas e demissão.|a exportação parou e o porto encheu de contêiner vazio.]", "A crise lá de fora atravessou o mar e chegou com a conta. [O crédito sumiu de um dia para o outro.|A fábrica deu férias a todo mundo e não disse até quando.|O preço do pão passou a ser escrito a lápis.]"
       ],
       "longe": ["O Brasil entrou em crise. [O jornal daqui deu meia página, com o mapa errado.|Você soube pela televisão de um café, sem som.|A notícia chegou antes do áudio da família.]", "O real derreteu numa semana. [Um vizinho perguntou se a sua família estava bem.|Alguém quis saber se agora ficou barato passar as férias lá.|Você olhou a cotação três vezes antes do almoço.]"], "resumo": "o país mergulhou numa crise econômica"
     }

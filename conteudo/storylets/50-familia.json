@@ -317,10 +317,10 @@
   },
   {
     "id": "pressao_carreira",
-    "peso": 4, "tensao": 2,
+    "peso": 8, "tensao": 2,
     "tipo": "npc",
     "ator": ["mae", "pai"],
-    "idade": [15, 19],
+    "idade": [14, 16],
     "condicoes": { "ator.traco": ["ambicioso", "rigido"], "semMarcas": ["cursando", "formado"] },
     "texto": "{ator.quem} já decidiu seu futuro: [medicina|direito|engenharia], \"porque dá dinheiro e é profissão de verdade\". Você não foi consultad{o|a}.",
     "resumo": "{ator.quem} quis decidir sua profissão",
@@ -329,7 +329,7 @@
         "texto": "Aceitar o plano da família",
         "resumo": "aceitou a carreira que a família escolheu", "costume": "calado",
         "resultado": {
-          "texto": "Você pôs o curso dos sonhos de {ator} no ENEM. Quem sabe você aprende a gostar.",
+          "texto": "Você escreveu o curso dos sonhos de {ator} na capa do caderno. Quem sabe você aprende a gostar.",
           "efeitos": { "ator.vinculo": 8, "felicidade": -3, "inteligencia": 1 }
         }
       },
@@ -358,7 +358,7 @@
         { "texto": "no grupo da turma" }
       ]
     },
-    "texto": "{ator.quem} mandou {grupo} [uma piada tão ruim que virou lenda|um meme de 2009 com a legenda \"kkkkk\"|um áudio de seis minutos contando uma piada que não tinha final].",
+    "texto": "{ator.quem} mandou {grupo} [uma piada tão ruim que virou lenda|um meme mais velho que você, com a legenda \"kkkkk\"|um áudio de seis minutos contando uma piada que não tinha final].",
     "resumo": "{ator.quem} fez todo mundo rir com uma piada péssima",
     "efeitos": { "felicidade": 1.5, "ator.vinculo": 3 }
   },

@@ -229,6 +229,7 @@
     "idade": [17, 18],
     "epoca": [1950, 2009],
     "marco": true,
+    "condicoes": { "semMarcas": ["cursando", "formado"] },
     "texto": "O vestibular é num ginásio, com quatro mil carteiras e um ventilador. Quem está à sua esquerda já fez três vezes. Quem está à sua direita está rezando. Tem vaga para cento e vinte.",
     "resumo": "prestou o vestibular",
     "escolhas": [

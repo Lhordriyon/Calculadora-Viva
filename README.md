@@ -33,6 +33,7 @@ Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteira
 - **Uma cena, uma vez.** O fundo da família não aparece de novo com o pai depois de a mãe já ter entregado.
 - **O bolão da firma.** Toda sexta, dona Neide passa com o envelope. Uma segunda-feira, a contabilidade inteira falta.
 - **O prazo de um sonho espera quem já está a caminho.** Quem está na faculdade não lê mais que o diploma "ficou só na ideia".
+- **A prova da faculdade sempre chega.** Em uma vida em cada três ela nunca acontecia. O primeiro voto e a festa dos oitenta também têm o ano deles.
 - **Cada notícia com a sua causa.** Um bom ano lá fora não é mais contado como crise.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 
