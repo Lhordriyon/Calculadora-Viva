@@ -158,8 +158,8 @@
     "trechos": {
       "tumulo": [
         { "se": { "marcas": ["remorso"] }, "texto": "Você pediu desculpas para uma lápide. Ela não respondeu, mas alguma coisa no peito afrouxou." },
-        { "se": { "marcas": ["despediu"] }, "texto": "Você contou as novidades em voz baixa, como se {ator} ainda ouvisse, e lembrou {ator.lembranca}." },
-        { "texto": "[Você trocou as flores murchas e ficou um tempo sem saber o que dizer.|Um senhor no túmulo do lado puxou conversa sobre o calor, e foi bom.|Você lembrou {ator.lembranca} e riu sozinh{o|a} no cemitério.]" }
+        { "se": { "marcas": ["despediu"] }, "texto": "Você contou as novidades em voz baixa, como se {ator} ainda ouvisse. Veio a lembrança {ator.lembranca}." },
+        { "texto": "[Você trocou as flores murchas e ficou um tempo sem saber o que dizer.|Um senhor no túmulo do lado puxou conversa sobre o calor, e foi bom.|Veio a lembrança {ator.lembranca}, e você riu sozinh{o|a} no cemitério.]" }
       ]
     },
     "texto": "Você levou flores para o túmulo de {ator.quem}. {tumulo}",

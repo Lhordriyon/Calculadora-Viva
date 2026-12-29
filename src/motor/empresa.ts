@@ -143,7 +143,9 @@ export function lugarLivre(e: EstadoVida): string | null {
 export function nomeDaEmpresa(e: EstadoVida, setor: DefSetor | undefined, sobrenome?: string): string {
   const eu = e.entidades['eu']!;
   const ultimo = sobrenome ?? e.sobrenome.split(' ').at(-1) ?? e.sobrenome;
-  const modelo = sortear(e.rng, setor?.empresas ?? ['{sobrenome} & Cia.', 'Grupo {sobrenome}']);
+  // O negócio de outra pessoa (com o sobrenome dela) não leva o nome de quem joga: "Mercadinho do Jefferson, de Elaine".
+  const nomes = setor?.empresas ?? ['{sobrenome} & Cia.', 'Grupo {sobrenome}'];
+  const modelo = sortear(e.rng, sobrenome === undefined ? nomes : nomes.filter((x) => !x.includes('{nome}')));
   return modelo
     .replaceAll('{sobrenome}', ultimo)
     .replaceAll('{nome}', eu.nome)

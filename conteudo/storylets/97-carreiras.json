@@ -215,7 +215,9 @@
     "idade": [22, 60],
     "condicoes": {
       "carreira": ["programador", "cientista_dados", "engenheiro", "arquiteto"],
-      "inteligencia": { "min": 60 }
+      "inteligencia": { "min": 60 },
+      "eu.nivel": { "max": 3 },
+      "semMarcas": ["salario_em_dolar", "servidor", "aposentado"]
     },
     "texto": "Uma empresa estrangeira quer você trabalhando de casa, em dólar. O salário é o dobro; o fuso horário é o de quem dorme às quatro.",
     "resumo": "recebeu uma proposta para trabalhar para fora",
@@ -225,7 +227,7 @@
         "resumo": "passou a trabalhar para uma empresa estrangeira em dólar",
         "resultado": {
           "texto": "Salário em dólar, reunião à meia-noite e café como grupo alimentar.",
-          "efeitos": { "renda": 120000, "saude": -2, "felicidade": 2 }
+          "efeitos": { "rendaFator": 2, "marcas": ["salario_em_dolar"], "saude": -2, "felicidade": 2 }
         }
       },
       {

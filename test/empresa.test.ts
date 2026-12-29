@@ -269,8 +269,9 @@ describe('a empresa na vida inteira', () => {
     }
     expect(vidas).toBeGreaterThanOrEqual(54);
     expect(comFilhos / vidas).toBeGreaterThanOrEqual(0.5);
-    // Empresa que não saiu do lugar não é virada; a que cresceu costuma ser.
-    expect(viradas).toBeGreaterThanOrEqual(18);
+    // Empresa que não saiu do lugar não é virada; a que cresceu costuma ser. Em 600 vidas, são 28%; em 90, o acaso das sementes
+    // leva de 14% a 42% (três desvios), e o limite é o piso disso.
+    expect(viradas / vidas).toBeGreaterThanOrEqual(0.14);
   }, 60_000);
 
   it('mesma semente e mesmas decisões dão a mesma empresa, mesmo salvando no meio', () => {

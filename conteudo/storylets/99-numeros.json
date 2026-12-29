@@ -10,7 +10,7 @@
     "trechos": {
       "futuro": [
         { "se": { "pais.folego": { "min": 20 } }, "texto": "Os economistas calculam que cabe chegar a {pais.renda_potencial} por pessoa. [Discordam do caminho.|Cada um culpa um governo diferente.|Quando, ninguém assina embaixo.]" },
-        { "texto": "[Os economistas discordam do motivo; cada um tem um governo preferido.|O chefe passou o dia repetindo o número no corredor.|O cunhado quis saber onde retira a parte dele.]" }
+        { "texto": "[Os economistas discordam do motivo; cada um tem um governo preferido.|O porteiro passou o dia repetindo o número no corredor.|O cunhado quis saber onde retira a parte dele.]" }
       ]
     },
     "resumo": "viu o PIB bater recorde",

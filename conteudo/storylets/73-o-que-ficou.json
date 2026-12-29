@@ -372,8 +372,14 @@
   {
     "id": "a_primeira_segunda_feira",
     "apenasAgendado": true,
-    "texto": "Primeira segunda-feira de aposentadoria. Você acordou às seis, fez o café e sentou, pront{o|a}. Às sete, percebeu que não havia para o quê.",
-    "resumo": "viveu a primeira segunda-feira de aposentadoria",
+    "trechos": {
+      "segunda": [
+        { "se": { "marcaHa": [{ "marca": "aposentado", "min": 2 }] }, "texto": "A aposentadoria já fez aniversário, e o corpo não soube. Segunda-feira, você acordou às seis, fez o café e sentou, pront{o|a}." },
+        { "texto": "Primeira segunda-feira de aposentadoria. Você acordou às seis, fez o café e sentou, pront{o|a}." }
+      ]
+    },
+    "texto": "{segunda} Às sete, percebeu que não havia para o quê.",
+    "resumo": "acordou às seis numa segunda-feira de aposentadoria",
     "escolhas": [
       {
         "texto": "Voltar para a cama, de propósito",

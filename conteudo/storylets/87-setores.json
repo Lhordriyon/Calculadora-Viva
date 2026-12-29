@@ -76,7 +76,7 @@
   {
     "id": "filial_fechando",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 12,
     "texto": "Na crise, a rede de lojas onde você trabalha vai fechar a sua filial. O gerente oferece duas opções: transferência para o outro lado da cidade ou o acerto.",
     "resumo": "viu a loja onde trabalhava fechar na crise",
@@ -467,7 +467,7 @@
   {
     "id": "ferias_coletivas",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 12,
     "texto": "A fábrica deu férias coletivas de um mês, depois de dois. No terceiro, veio a proposta do RH: reduzir jornada e salário, ou entrar na lista do programa de demissão voluntária.",
     "resumo": "viu a fábrica parar na recessão",
@@ -543,6 +543,7 @@
     "id": "acoes_da_startup",
     "idade": [22, 64],
     "condicoes": {
+      "eu.tem_chefe": { "min": 1 },
       "setor": "tecnologia",
       "semMarcas": ["aposentado"],
       "marcas": ["pais.expansao"],

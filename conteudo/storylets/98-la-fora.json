@@ -43,6 +43,7 @@
     "id": "exportacao_bate_recorde",
     "idade": [18, 64],
     "condicoes": {
+      "eu.tem_chefe": { "min": 1 },
       "pais.cambio": { "min": 6 },
       "setor": ["agro", "industria"],
       "renda": { "min": 1 },
@@ -664,6 +665,7 @@
     "id": "importado_invadiu",
     "idade": [18, 64],
     "condicoes": {
+      "eu.tem_chefe": { "min": 1 },
       "patrimonio": { "max": 20000000 },
       "pais.pol_comercio": { "max": 0 },
       "setor": "industria",

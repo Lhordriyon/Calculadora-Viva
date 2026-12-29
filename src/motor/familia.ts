@@ -170,11 +170,11 @@ function equilibrioVinculo(e: EstadoVida, c: Conteudo, papel: string): number {
 }
 
 /**
- * O irmão que você não procura, você encontra: enquanto a mãe ou o pai está vivo e você ainda aparece lá, vocês se veem na
+ * O irmão e a avó que você não procura, você encontra: enquanto a mãe ou o pai está vivo e você ainda aparece lá, vocês se veem na
  * mesma mesa, no Natal pelo menos. Quem saiu da vida (`ausente`, `rompido`) não vai à mesa.
  */
 function naMesaDosPais(e: EstadoVida, papel: string, en: Entidade): boolean {
-  if (!ehIrmao(papel) || en.q['ausente'] || en.q['rompido']) return false;
+  if ((!ehIrmao(papel) && papel !== 'avo') || en.q['ausente'] || en.q['rompido']) return false;
   return ['mae', 'pai'].some((id) => {
     const x = e.entidades[id];
     return x && x.vivo !== false && !x.q['ausente'] && !x.q['rompido'] && (x.n['sem_contato'] ?? 0) <= ANOS_SEM_MESA;

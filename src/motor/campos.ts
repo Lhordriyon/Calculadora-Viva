@@ -5,7 +5,7 @@
  */
 import { PAIS_V, PESSOA_V, TEXTOS_V } from './atlas.ts';
 import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
-import { ATIVOS, CLASSES, CONTAS, ENTIDADES, FILHOS, PARCEIROS, POLITICAS, papelBase } from './constantes.ts';
+import { ATIVOS, CLASSES, CONTAS, ENTIDADES, FILHOS, OFICIOS_COM_DIPLOMA, OFICIOS_POR_CONTA, PARCEIROS, POLITICAS, PRIMEIRO_OFICIO, SETOR_DO_CURSO, papelBase } from './constantes.ts';
 import { ANOS_DO_CURSO, HOLDING, BOLSA, GENTE_DE_ANTES, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, RENDA_DE_ANTES, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
 import type { Entidade, EstadoVida, Qualidade } from './tipos.ts';
@@ -148,6 +148,10 @@ const PESSOA: Record<string, DefCampo> = {
   curso: { tipo: 'texto', sistema: 'mente' },
   /** Quantos anos de aula faltam para o diploma (medicina tem seis, engenharia cinco, os outros quatro); 0 é a formatura. */
   falta_do_curso: { tipo: 'num', sistema: 'mente', derivado: true },
+  /** 1 para quem trabalha no que estudou (a profissão pede diploma, ou o setor é o do curso); 0 para o diploma que ficou de fora. */
+  na_area: { tipo: 'num', sistema: 'mente', derivado: true },
+  /** 1 para quem tem chefe: vive de salário, e não do próprio negócio, por conta ou da aposentadoria. */
+  tem_chefe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   traco: { tipo: 'texto', sistema: 'carater' },
   /** O sonho que a pessoa recebeu de quem joga (id de mundo.json › projetos com `sonho`, bloco S3): quem herda começa a vida com ele. */
   sonho: { tipo: 'texto', sistema: 'historia' },
@@ -339,8 +343,17 @@ const PISO_DO_INSS = 20_000;
 const TETO_DO_INSS = 98_000;
 const TETO_DO_SERVIDOR = 400_000;
 
+/** Quem vive do próprio negócio: tem empresa que o sustenta e nenhuma profissão. Quem abriu a loja e arrumou emprego vive do emprego. */
+export const viveDoProprioNegocio = (eu: Entidade): boolean => !eu.t['carreira'] && Boolean(eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']);
+
+/** Trabalha no que estudou: a profissão pede diploma, ou o setor é o do curso. */
+export const naArea = (eu: Entidade): boolean => Boolean(eu.q['formado']) && (eu.n['renda'] ?? 0) > 0 && (OFICIOS_COM_DIPLOMA.has(eu.t['carreira'] ?? '') || (PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? []).includes(eu.t['carreira'] ?? '') || SETOR_DO_CURSO[eu.t['curso'] ?? ''] === eu.t['setor']);
+
+/** Tem chefe: vive de salário (nem do próprio negócio, nem por conta, nem de um cargo, nem da aposentadoria). */
+const temChefe = (eu: Entidade): boolean => (eu.n['renda'] ?? 0) > 0 && !eu.q['aposentado'] && !eu.t['cargo'] && !viveDoProprioNegocio(eu) && !OFICIOS_POR_CONTA.has(eu.t['carreira'] ?? '') && Boolean(eu.t['carreira'] || eu.q['clt'] || eu.q['servidor']);
+
 /** A aposentadoria sai do salário: 70% dele, do salário mínimo ao teto do INSS (ou ao do serviço público). */
-function beneficioDe(eu: Entidade): number {
+export function beneficioDe(eu: Entidade): number {
   const renda = 0.7 * (eu.n['renda'] ?? 0);
   return Math.round(eu.q['servidor'] ? Math.max(60_000, Math.min(TETO_DO_SERVIDOR, renda)) : Math.max(PISO_DO_INSS, Math.min(TETO_DO_INSS, renda)));
 }
@@ -1134,6 +1147,10 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         const anos = en.q['medicina'] ? 6 : (ANOS_DO_CURSO[en.t['curso'] ?? ''] ?? 4);
         return Math.max(0, anos + 1 - (e.ano - entrou.ano));
       }
+      case 'na_area':
+        return ent === 'eu' ? (naArea(en) ? 1 : 0) : undefined;
+      case 'tem_chefe':
+        return ent === 'eu' ? (temChefe(en) ? 1 : 0) : undefined;
       case 'renda_da_casa':
         return ['mae', 'pai'].reduce((s, p) => {
           const quem = e.entidades[p];

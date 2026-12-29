@@ -200,6 +200,7 @@
       68
     ],
     "condicoes": {
+      "eu.tem_chefe": { "min": 1 },
       "patrimonio": { "max": 20000000 },
       "pais.pol_trabalho": {
         "min": 2

@@ -7,7 +7,8 @@
  * Mudar de emprego por um storylet (a demissão, o bico) tira a carreira.
  */
 import { moraFora, nacaoOndeMora, salarioDaNacao } from './fora.ts';
-import { entradaQueDefiniu, indiceDeSalarios } from './campos.ts';
+import { entradaQueDefiniu, indiceDeSalarios, viveDoProprioNegocio } from './campos.ts';
+import { OFICIOS_POR_CONTA, PRIMEIRO_OFICIO } from './constantes.ts';
 import { influenciaPessoal } from './influencia.ts';
 import { atende } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -17,8 +18,8 @@ import type { DefCarreira } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { verbaDe } from './pesquisa.ts';
 import { nomeDoDiploma } from './faculdade.ts';
-import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA } from './regras.ts';
-import { aleatorio } from './rng.ts';
+import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA } from './regras.ts';
+import { aleatorio, sortearIndice } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
 
@@ -125,8 +126,7 @@ export function motivoParaNaoOperarCarreira(e: EstadoVida, c: Conteudo, op: Oper
 
 /** Quem vive do próprio negócio: tem empresa que o sustenta e nenhuma profissão. Quem abriu a loja e arrumou emprego vive do emprego. */
 export function viveDoNegocio(e: EstadoVida): boolean {
-  const eu = e.entidades['eu']!;
-  return !eu.t['carreira'] && Boolean(eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']);
+  return viveDoProprioNegocio(e.entidades['eu']!);
 }
 
 /** Larga o emprego atual (de qualquer origem): o salário em dólar, que era dele, acaba junto. */
@@ -156,7 +156,8 @@ function entrarNaProfissao(e: EstadoVida, reg: Mudanca[], def: DefCarreira, seto
 /** O emprego que uma cena deu (efeito `emprego`): a profissão começa, com o salário da cena ou, sem ele, o do primeiro cargo. */
 export function empregarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], quais: string | readonly string[], renda: number | null, setorAntes: string | undefined): void {
   const eu = e.entidades['eu']!;
-  const defs = (typeof quais === 'string' ? [quais] : quais).map((x) => defCarreira(c, x)).filter((x) => x !== undefined);
+  const lista = quais === 'da_area' ? (PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? []) : typeof quais === 'string' ? [quais] : quais;
+  const defs = lista.map((x) => defCarreira(c, x)).filter((x) => x !== undefined);
   const def = defs.find((d) => !d.requisitos || atende(d.requisitos, e)) ?? defs.at(-1);
   if (!def || eu.t['cargo']) return;
   const setor = eu.t['setor'];
@@ -165,6 +166,36 @@ export function empregarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], qu
   if (renda !== null && setor) definirTexto(e, reg, 'eu', 'setor', setor);
   const fora = nacaoOndeMora(e, c);
   definirNumero(e, reg, 'eu', 'renda', renda ?? Math.round(salarioDoCargo(def, 0) * (fora ? salarioDaNacao(fora) : 1) * indiceDeSalarios(e)));
+}
+
+/** O registro do emprego: o concurso (estável), a carteira assinada, ou nada, para quem trabalha por conta. A aposentadoria conta os anos por ele. */
+function registrar(e: EstadoVida, reg: Mudanca[], def: DefCarreira, origem: number): void {
+  if (def.estavel) ganhar(e, reg, 'eu', 'servidor', origem);
+  else if (!OFICIOS_POR_CONTA.has(def.id) && !e.entidades['eu']!.q['clt']) ganhar(e, reg, 'eu', 'clt', origem);
+}
+
+/** De quantos em quantos anos, mais ou menos, um adulto que ninguém jogou subiu um cargo. */
+const ANOS_POR_CARGO = 9;
+
+/**
+ * O trabalho que quem herda já adulto tinha antes de a história chegar nele: uma profissão do jogo, com o cargo da idade
+ * e o salário dela, a que mais se parece com a renda da família em que cresceu. Antes vinha da lista de empregos dos
+ * pais ricos, e quem herdava R$ 2 milhões era "banqueira" ou "dona de construtora", sem banco nem construtora (I-330).
+ */
+export function trabalhoDeQuemHerda(e: EstadoVida, c: Conteudo, reg: Mudanca[], rendaDaFamilia: number, origem: number): void {
+  const eu = e.entidades['eu']!;
+  const cargoDe = (def: DefCarreira): number => Math.min(def.cargos.length - 1, Math.floor((Math.min(e.idade, IDADE_APOSENTADORIA) - 22) / ANOS_POR_CARGO));
+  const cabem = c.mundo.carreiras.filter((d) => !d.fama && !OFICIOS_POR_CONTA.has(d.id) && atende(d.requisitos, e) && (!d.fim || e.idade < d.fim));
+  const pesos = cabem.map((d) => Math.exp(-2 * Math.log(salarioDoCargo(d, cargoDe(d)) / rendaDaFamilia) ** 2));
+  const def = cabem[sortearIndice(e.rng, pesos)];
+  if (!def) return;
+  const nivel = cargoDe(def);
+  definirTexto(e, reg, 'eu', 'ocupacao', noGenero(def.nome, eu.genero));
+  definirTexto(e, reg, 'eu', 'setor', def.setor);
+  definirTexto(e, reg, 'eu', 'carreira', def.id);
+  definirNumero(e, reg, 'eu', 'nivel', nivel);
+  definirNumero(e, reg, 'eu', 'renda', Math.round(salarioDoCargo(def, nivel) * indiceDeSalarios(e)));
+  registrar(e, reg, def, origem);
 }
 
 /** Faz a operação (já conferida) e devolve o texto e o resumo da entrada. */
@@ -192,10 +223,10 @@ export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira,
   const fora = nacaoOndeMora(e, c);
   const salario = salarioDoCargo(def, 0) * (fora ? salarioDaNacao(fora) : 1);
   definirNumero(e, reg, 'eu', 'renda', Math.round(salario * indiceDeSalarios(e)));
-  if (def.estavel) ganhar(e, reg, 'eu', 'servidor', origem);
+  registrar(e, reg, def, origem);
   const cargo = nomeDoCargo(def, 0, eu.genero);
   return {
-    texto: `Passou! Agora é ${profissaoComCargo(nome, cargo)}, com ${formatarDinheiro(salario / 12)} por mês.`,
+    texto: `Passou! Agora é ${profissaoComCargo(nome, cargo)}, com ${formatarDinheiro((eu.n['renda'] ?? 0) / 12)} por mês.`,
     resumo: `virou ${nome}`,
   };
 }

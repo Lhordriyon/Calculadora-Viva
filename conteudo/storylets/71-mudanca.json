@@ -209,7 +209,7 @@
   {
     "id": "transferencia_da_firma",
     "idade": [26, 56],
-    "condicoes": { "renda": { "min": 40000 }, "semMarcas": ["aposentado", "servidor", "empreendedor", "socio", "herdeiro_negocio"], "eu.cargo": false },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "renda": { "min": 40000 }, "semMarcas": ["aposentado", "servidor", "empreendedor", "socio", "herdeiro_negocio"], "eu.cargo": false },
     "peso": 4,
     "texto": "A firma vai abrir uma operação longe de {cidade} e quer você lá: salário um quarto maior, passagem paga e resposta até sexta. O chefe chama de \"oportunidade\"; o colega que recusou chamou de outra coisa.",
     "resumo": "recebeu uma proposta de transferência",

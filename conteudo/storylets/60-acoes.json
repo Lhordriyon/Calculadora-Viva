@@ -113,8 +113,8 @@
     "resumo": "fez uma pós-graduação",
     "trechos": {
       "pergunta": [
-        { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} perguntou se agora você é doutor{|a}." },
-        { "se": { "mae.vivo": true }, "texto": "{mae} perguntou se agora você é doutor{|a}." },
+        { "se": { "pai.ausente": false, "pai.vivo": true, "pai.sem_contato": { "max": 1 } }, "texto": "{pai} perguntou se agora você é doutor{|a}." },
+        { "se": { "mae.vivo": true, "mae.ausente": false, "mae.sem_contato": { "max": 1 } }, "texto": "{mae} perguntou se agora você é doutor{|a}." },
         { "se": { "pai.vivo": false }, "texto": "Você lembrou de {pai}, que ia perguntar se agora você é doutor{|a}." },
         { "texto": "No almoço de domingo, perguntaram se agora você é doutor{|a}." }
       ]
@@ -225,7 +225,7 @@
     "verbo": "trabalhar",
     "rotulo": "fazer hora extra",
     "idade": [18, 70],
-    "condicoes": { "marcas": ["clt"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "marcas": ["clt"], "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
     "texto": "Você [fez hora extra todo sábado|cobriu as férias de dois colegas|respondeu e-mail no domingo]. [O chefe notou.|O chefe não notou.|O banco notou, e agradeceu.]",
     "resumo": "fez hora extra",
     "escala": { "base": "renda", "referencia": 60000, "teto": 400000 },

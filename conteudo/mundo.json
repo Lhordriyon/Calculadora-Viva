@@ -1641,7 +1641,7 @@
     "crise": {
       "textos": [
         "{ator:O|A} {ator} entrou em crise: [bancos quebrando|a bolsa derretendo|fila no seguro-desemprego de lá]. Aqui, [o dólar acordou nervoso e o noticiário aprendeu a pronunciar o nome do ministro de lá|a bolsa caiu antes do café e o dólar subiu antes do almoço|quem tem dívida em dólar parou de dormir].",
-        "A crise começou n{ator:o|a} {ator} e chegou aqui em uma semana: [quem vendia para lá parou de vender|o dólar subiu antes do café|a bolsa daqui caiu por solidariedade]."
+        "Começou uma crise n{ator:o|a} {ator}. [Quem vende {ator.produtos} para lá está sem resposta de e-mail.|O dólar subiu antes do café.|A bolsa daqui caiu por solidariedade.]"
       ],
       "resumo": "{ator:o|a} {ator} entrou em crise"
     },
@@ -1814,7 +1814,7 @@
         ] }
       },
       "choque": [
-        "Uma crise lá fora derrubou as bolsas do mundo inteiro, e o Brasil foi junto. [O dólar disparou e o pãozinho veio atrás.|As fábricas cortaram turnos antes do Natal.|O noticiário aprendeu o nome de um banco estrangeiro.]",
+        "As bolsas do mundo inteiro despencaram, e o Brasil foi junto. [O dólar disparou e o pãozinho veio atrás.|As fábricas cortaram turnos antes do Natal.|O noticiário aprendeu o nome de um banco estrangeiro.]",
         "O mundo espirrou e o Brasil pegou pneumonia: [a crise de fora chegou com juros altos, dólar nas alturas e demissão.|a exportação parou e o porto encheu de contêiner vazio.]"
       ],
       "resumo": "o país mergulhou numa crise econômica"
@@ -4270,7 +4270,7 @@
         "Não choveu {onde}. O açude virou desenho no chão, e o preço do feijão subiu antes da notícia.",
         "A chuva passou {onde} sem parar. [O caminhão-pipa agora tem dia certo e fila antes dele.|Tem gente lavando a louça com a água do arroz.|O poço que nunca tinha secado secou.]",
         "Fazia meses que ninguém {onde} ouvia chuva no telhado. [A vaca aprendeu a comer palma.|A prefeitura cortou a água três dias por semana.|O rio virou estrada, e tem moto passando.]",
-        "O ano foi seco {onde}. [O alface ficou mais caro que a carne.|A conta de luz veio com bandeira vermelha e um pedido de desculpas.|No mercado, a água mineral ganhou limite por família.]",
+        "O ano foi seco {onde}. [A alface ficou mais cara que a carne.|A conta de luz veio com bandeira vermelha e um pedido de desculpas.|No mercado, a água mineral ganhou limite por família.]",
         "O céu {onde} ficou azul por meses, e ninguém mais acha bonito. [Balde na garagem virou móvel.|A torneira tosse antes de sair água.|A missa de domingo pede chuva; o bar, também.]",
         "A seca chegou {onde}. [Primeiro sumiu a grama, depois o assunto.|A roça pequena desistiu antes da grande.|O cheiro de queimada entra pela janela às cinco da tarde.]"
       ],
@@ -4346,19 +4346,19 @@
       "Você ia ligar. Fazia {ator.sem_contato} anos que ia ligar."
     ],
     "perto": [
-      "Você estava lá até o fim. Lembrou {ator.lembranca}.",
+      "Você estava lá até o fim. Veio a lembrança {ator.lembranca}.",
       "Deu tempo de dizer o que importava. {ator:Ele|Ela} sorriu, e foi assim que você quis lembrar.",
-      "No velório, você contou a história {ator.lembranca}, e todo mundo riu chorando."
+      "No velório, contaram a história {ator.lembranca}, e todo mundo riu chorando."
     ],
     "de_repente": [
-      "Na véspera, vocês tinham falado de bobagem. Você lembrou {ator.lembranca}.",
-      "Vocês tinham um almoço marcado para domingo. No velório, você contou a história {ator.lembranca}, e todo mundo riu chorando.",
-      "Não deu tempo de dizer nada. Você lembrou {ator.lembranca}, e achou que {ator:ele|ela} também lembrava."
+      "Na véspera, vocês tinham falado de bobagem. Veio a lembrança {ator.lembranca}.",
+      "Vocês tinham um almoço marcado para domingo. No velório, contaram a história {ator.lembranca}, e todo mundo riu chorando.",
+      "Não deu tempo de dizer nada. Veio a lembrança {ator.lembranca}, e achou que {ator:ele|ela} também lembrava."
     ],
     "de_longe": [
-      "Na última ligação, {ator:ele|ela} perguntou se você estava comendo direito. Você lembrou {ator.lembranca}.",
+      "Na última ligação, {ator:ele|ela} perguntou se você estava comendo direito. Veio a lembrança {ator.lembranca}.",
       "Vocês se falaram na véspera, sobre nada. A distância nunca foi tão grande quanto no dia seguinte.",
-      "Morava longe e era de perto. Você lembrou {ator.lembranca}."
+      "Morava longe e era de perto. Veio a lembrança {ator.lembranca}."
     ]
   },
   "vontades": [

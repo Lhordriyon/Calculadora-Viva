@@ -625,7 +625,7 @@
     "id": "apresentacao_para_a_diretoria",
     "onde": "qualquer",
     "idade": [20, 50],
-    "condicoes": { "traco": "timido", "renda": { "min": 15000 } },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "traco": "timido", "renda": { "min": 15000 } },
     "texto": "Seu chefe pediu para você apresentar o projeto para a diretoria inteira. Você leu o e-mail quatro vezes, procurando o erro de digitação.",
     "resumo": "teve que apresentar um projeto para a diretoria",
     "escolhas": [
@@ -658,7 +658,7 @@
     "id": "bater_o_pe_com_o_chefe",
     "onde": "qualquer",
     "idade": [22, 60],
-    "condicoes": { "traco": "teimoso", "renda": { "min": 15000 }, "semMarcas": ["empreendedor", "socio"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "traco": "teimoso", "renda": { "min": 15000 }, "semMarcas": ["empreendedor", "socio"] },
     "texto": "Você e seu chefe discordam sobre o projeto. Você tem certeza de que está cert{o|a}; ele tem certeza de que manda.",
     "resumo": "bateu de frente com o chefe",
     "escolhas": [

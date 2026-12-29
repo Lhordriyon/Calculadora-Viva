@@ -149,6 +149,89 @@
     ]
   },
   {
+    "id": "o_diploma_e_o_cracha",
+    "idade": [21, 45],
+    "marco": true,
+    "condicoes": {
+      "marcas": ["formado"],
+      "marcaHa": [{ "marca": "formado", "max": 4 }],
+      "renda": { "min": 15001 },
+      "patrimonio": { "max": 20000000 },
+      "eu.na_area": { "max": 0 },
+      "cargo": false,
+      "semMarcas": ["servidor", "influencer", "profissional", "concurseiro", "aposentado"]
+    },
+    "trechos": {
+      "trabalho": [
+        { "se": { "eu.tem_chefe": { "min": 1 } }, "texto": "No trabalho, o crachá ainda diz {eu.ocupacao}. [A cadeira continua rangendo.|O café continua fraco.|O ponto continua às oito.]" },
+        { "se": { "algumaMarca": ["empreendedor", "socio", "herdeiro_negocio"] }, "texto": "No balcão do seu negócio, ele serviu de apoio para a xícara. [O café deixou um anel em cima do seu nome.|O freguês perguntou se era certificado de dedetização.]" },
+        { "texto": "O trabalho continua o de antes, por conta. [Diploma não aparece na avaliação do cliente.|A sua mochila já tem o formato das suas costas.]" }
+      ]
+    },
+    "texto": "O diploma chegou num canudo de papelão, com o seu nome escrito por extenso. {trabalho}",
+    "resumo": "recebeu o diploma e continuou no mesmo trabalho",
+    "escolhas": [
+      {
+        "texto": "Começar de baixo, na área que estudou",
+        "resumo": "trocou o trabalho de antes pelo primeiro emprego na área",
+        "resultado": {
+          "texto": "Trinta currículos, onze silêncios e um telefonema. Na segunda-feira, você estreou um crachá que tem a ver com o que estudou. A foto saiu de olho fechado.",
+          "efeitos": { "emprego": "da_area", "marcas": ["clt"], "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Levar o diploma ao chefe e pedir outro cargo",
+        "resumo": "levou o diploma ao chefe e pediu outro cargo",
+        "condicoes": { "eu.tem_chefe": { "min": 1 } },
+        "bloqueio": "você não tem chefe",
+        "teste": { "chance": 0.5 },
+        "sucesso": {
+          "texto": "O chefe leu o canudo inteiro, inclusive o verso. O cargo novo veio em maio, com um quarto a mais no salário e o trabalho de dois.",
+          "resumo": "conseguiu um cargo melhor com o diploma",
+          "efeitos": { "rendaFator": 1.25, "felicidade": 3, "saude": -1 }
+        },
+        "fracasso": {
+          "texto": "O chefe deu parabéns, tirou uma foto para o mural e mudou de assunto. A foto ficou boa.",
+          "resumo": "ganhou uma foto no mural e o mesmo salário",
+          "efeitos": { "felicidade": -3, "agendar": [{ "evento": "o_canudo_no_armario", "em": [2, 5] }] }
+        }
+      },
+      {
+        "texto": "Guardar o canudo em cima do guarda-roupa",
+        "resumo": "guardou o diploma em cima do guarda-roupa",
+        "resultado": {
+          "texto": "Ele ficou lá em cima, entre a árvore de Natal e o ventilador. O dinheiro do mês caiu igual.",
+          "efeitos": { "felicidade": -1, "eu.nome_no_oficio": 2, "agendar": [{ "evento": "o_canudo_no_armario", "em": [3, 6] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_canudo_no_armario",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["formado"], "renda": { "min": 1 }, "patrimonio": { "max": 20000000 }, "eu.na_area": { "max": 0 }, "eu.idade": { "max": 48 }, "cargo": false, "semMarcas": ["servidor", "aposentado"] },
+    "texto": "Você subiu na cadeira para pegar a árvore de Natal, e o canudo do diploma caiu na sua cabeça. A fita ainda estava inteira. [Ninguém nunca tinha aberto.|O nome por extenso parecia o de outra pessoa.]",
+    "resumo": "levou o próprio diploma na cabeça",
+    "escolhas": [
+      {
+        "texto": "Começar de baixo, na área que estudou",
+        "resumo": "largou tudo pelo primeiro emprego na área",
+        "resultado": {
+          "texto": "Você era a pessoa mais velha entre os novatos e a única que chegava antes do porteiro. O canudo foi junto no primeiro dia, por via das dúvidas.",
+          "efeitos": { "emprego": "da_area", "marcas": ["clt"], "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "Pendurar o diploma na sala",
+        "resumo": "pendurou o diploma na sala",
+        "resultado": {
+          "texto": "Ficou torto, e ninguém teve coragem de dizer. As visitas perguntam. Você conta da formatura, que foi boa.",
+          "efeitos": { "felicidade": 2, "dinheiro": -120, "eu.nome_no_oficio": 2 }
+        }
+      }
+    ]
+  },
+  {
     "id": "emprego_saude",
     "idade": [21, 45],
     "marco": true,
@@ -740,6 +823,7 @@
     "id": "proposta_na_expansao",
     "idade": [22, 60],
     "condicoes": {
+      "eu.tem_chefe": { "min": 1 },
       "cargo": false,
       "marcas": ["pais.expansao"],
       "renda": { "min": 15000 },
@@ -1065,7 +1149,7 @@
   {
     "id": "plantao_lotado",
     "idade": [22, 64],
-    "condicoes": { "setor": "saude", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "setor": "saude", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 2,
     "repetivel": true,
     "intervalo": 8,
@@ -1317,6 +1401,7 @@
     "id": "bonus_do_banco",
     "idade": [24, 64],
     "condicoes": {
+      "eu.tem_chefe": { "min": 1 },
       "setor": "financas",
       "marcas": ["pais.expansao"],
       "renda": { "min": 40000 },

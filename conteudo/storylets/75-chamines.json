@@ -574,7 +574,7 @@
     "idade": [26, 62],
     "epoca": [1984, 1999],
     "tensao": 2,
-    "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
     "texto": "Puseram um computador numa sala com ar-condicionado. O ar é para ele. O chefe perguntou quem quer aprender. Todo mundo olhou para a própria mesa. O silêncio já durava quando ele olhou para você.",
     "resumo": "conheceu o primeiro computador do trabalho",
     "escolhas": [

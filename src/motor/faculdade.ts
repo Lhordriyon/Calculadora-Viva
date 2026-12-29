@@ -3,6 +3,7 @@
  * último aviso de quem vai mal e o que o histórico leva para o primeiro emprego. Não sorteia nada.
  */
 import type { Conteudo } from './conteudo.ts';
+import { naArea } from './campos.ts';
 import { movimentar } from './economia.ts';
 import { moraFora } from './fora.ts';
 import { somar } from './livro.ts';
@@ -33,7 +34,7 @@ export function anoDaFaculdade(e: EstadoVida, _c: Conteudo, reg: Mudanca[]): voi
 export function nomeDoDiploma(e: EstadoVida): number {
   const eu = e.entidades['eu']!;
   const formado = eu.q['formado'];
-  if (!formado || eu.t['carreira'] || e.ano - formado.ano > ANOS_DO_DIPLOMA_NOVO) return 0;
+  if (!formado || naArea(eu) || e.ano - formado.ano > ANOS_DO_DIPLOMA_NOVO) return 0;
   return ((eu.n['notas'] ?? 50) - 50) * NOTAS_NO_NOME + (eu.q['bom_estagio'] ? PESO_DO_BOM_ESTAGIO : 0) - (eu.q['colou_na_faculdade'] ? PESO_DE_TER_COLADO : 0);
 }
 

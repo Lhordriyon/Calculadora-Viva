@@ -467,7 +467,7 @@
     "id": "chefe_novo",
     "onde": "qualquer",
     "idade": [22, 64],
-    "condicoes": { "marcas": ["clt"], "semMarcas": ["aposentado"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "marcas": ["clt"], "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
     "peso": 2,
     "texto": "Chegou chefe novo [de outra empresa|vindo da matriz|que tem metade da sua idade]. Primeira reunião: \"aqui a gente vai trabalhar com metas\". Na segunda, ele já sabe o seu nome errado.",
     "resumo": "ganhou um chefe novo",

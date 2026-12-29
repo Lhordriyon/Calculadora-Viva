@@ -275,6 +275,8 @@ function anunciarEtapas(e: EstadoVida, p: ProjetoAtivo): void {
     ...(p.causa !== null ? { causas: [p.causa] } : {}),
   });
   entrada.resumo = `chegou a ${feitas} de ${etapas.length} etapas do sonho de ${p.def.objetivo}`;
+  // O que já estava feito quando o sonho começou (a filha de nove anos de quem herdou o sonho da casa cheia) conta, e não é passo novo.
+  if (contadas === 0 && e.ano - p.desde <= 1) entrada.calada = true;
   lancar(e, entrada, []);
 }
 

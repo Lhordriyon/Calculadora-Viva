@@ -22,7 +22,7 @@
     "causa": "de complicações pulmonares, entre uma tosse e outra",
     "categoria": "doenca",
     "idade": [35, 120],
-    "condicoes": { "algumaMarca": ["fumante", "ex_fumante"] },
+    "condicoes": { "marcaHa": [{ "marca": "fumante", "min": 10 }] },
     "peso": 6
   },
   { "causa": "de um AVC, numa terça-feira sem graça", "categoria": "coracao", "idade": [50, 120], "peso": 2 },

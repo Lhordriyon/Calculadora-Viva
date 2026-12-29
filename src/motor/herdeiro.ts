@@ -11,12 +11,13 @@
  */
 import { lembradoPor } from './eco.ts';
 import { assentarHerdeiro } from './mudanca.ts';
-import { ATIVOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
+import { ATIVOS, CURSOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
 import { sobrinhosDe } from './arvore.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { abrirContas } from './moeda.ts';
-import { indiceDeSalarios, bensDe, classeDoPatrimonio, empresasDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
+import { beneficioDe, bensDe, classeDoPatrimonio, empresasDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
 import { defDoBem } from './bens.ts';
+import { trabalhoDeQuemHerda } from './carreira.ts';
 import { financiamentoDe, idLivre } from './contratos.ts';
 import { aEmpresa, SLOTS } from './empresa.ts';
 import { defSistema, encomendasPendentes } from './guerra.ts';
@@ -25,11 +26,11 @@ import { influenciaAlvo } from './poder.ts';
 import type { Conteudo } from './conteudo.ts';
 import { resgatarDe } from './economia.ts';
 import { lugarAoNascer } from './lugar.ts';
-import { definirTexto, ganhar, lancar, novaEntrada } from './livro.ts';
+import { definirNumero, definirTexto, ganhar, lancar, novaEntrada } from './livro.ts';
 import { PASTA_DO_SONHO, qualidadeDoProjeto } from './projetos.ts';
 import { criarPersonagem, nomeLivre, novaEntidade, registrarPessoas } from './pessoas.ts';
 import { gostoSorteado } from './origem.ts';
-import { ANOS_UNIAO, PERDA_SEM_DONO } from './regras.ts';
+import { ANOS_UNIAO, IDADE_APOSENTADORIA, PERDA_SEM_DONO } from './regras.ts';
 import { aleatorio, criarRng, inteiro, misturar, normal, sortear, sortearIndice } from './rng.ts';
 import { capitalizar, formatarDinheiro } from './texto.ts';
 import { VERSAO_ESTADO, type Antepassado, type Entidade, type EstadoVida, type Genero, type Mudanca } from './tipos.ts';
@@ -174,6 +175,9 @@ export function operarTestamento(e: EstadoVida, op: OperacaoTestamento, reg: Mud
 function limitar(v: number, min: number, max: number): number {
   return v < min ? min : v > max ? max : v;
 }
+
+/** A classe mais alta em que a renda ainda é de profissão (a família rica): daí para cima, o dinheiro é do que se tem. */
+const CLASSE_DA_PROFISSAO = 4;
 
 /** Um valor numa faixa, uniforme no logaritmo (renda é assim). */
 function naFaixa(e: EstadoVida, [a, b]: readonly [number, number]): number {
@@ -366,12 +370,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   eu.n['renda'] = 0;
   eu.n['custo'] = 0;
   if (idade >= 22) {
-    // Um adulto já tem a vida dele: trabalho do tamanho da família em que cresceu, casa própria ou aluguel.
-    const def = c.mundo.classes[classe]!;
-    const ocupacao = sortear(e.rng, def.ocupacoes);
-    eu.t['ocupacao'] = eu.genero === 'f' ? ocupacao.f : ocupacao.m;
-    eu.t['setor'] = typeof ocupacao.setor === 'string' ? ocupacao.setor : eu.genero === 'f' ? ocupacao.setor.f : ocupacao.setor.m;
-    eu.n['renda'] = Math.round(naFaixa(e, def.renda) * 0.7 * indiceDeSalarios(antiga));
+    // Um adulto já tem a vida dele: a casa própria ou o aluguel (e o trabalho, adiante, quando se sabe o curso dele).
     eu.n['custo'] = Math.round(18000 * (antiga.entidades['lugar']?.n['custo_vida'] ?? 1));
   }
   e.entidades['eu'] = eu;
@@ -658,7 +657,15 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   if (idade >= 23 && (classe >= 3 || (eu.n['inteligencia'] ?? 0) >= 60)) {
     ganhar(e, reg, 'eu', 'formado', abertura.id);
     // Diploma tem curso: sem ele, quem herdava não podia exercer profissão nenhuma das que pedem faculdade.
-    if (!eu.t['curso']) definirTexto(e, reg, 'eu', 'curso', velho.t['curso'] || 'negocios');
+    if (!eu.t['curso']) definirTexto(e, reg, 'eu', 'curso', velho.t['curso'] || sortear(e.rng, CURSOS));
+  }
+  if (idade >= 22 && !eu.t['cargo']) {
+    // Trabalho é trabalho: a fortuna dos pais abre a porta da profissão, não paga salário de banqueiro a quem não tem banco.
+    trabalhoDeQuemHerda(e, c, reg, naFaixa(e, c.mundo.classes[Math.min(classe, CLASSE_DA_PROFISSAO)]!.renda) * 0.7, abertura.id);
+    if (idade >= IDADE_APOSENTADORIA) {
+      definirNumero(e, reg, 'eu', 'renda', beneficioDe(eu));
+      ganhar(e, reg, 'eu', 'aposentado', abertura.id);
+    }
   }
   if (velho.q['empreendedor'] || velho.q['socio'] || velho.q['herdeiro_negocio'] || e.entidades['empresa']) ganhar(e, reg, 'eu', 'negocio_familiar', abertura.id);
 
@@ -688,7 +695,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   const doacao = espolio.doacao >= 1 ? `; ${formatarDinheiro(espolio.doacao)} foram para a causa do testamento` : '';
   const metade = doacao ? 'metade do resto' : 'metade de tudo';
   // Para o filho, quem ficou com a metade é o outro pai ou a outra mãe: dizer só o nome deixava a pergunta "quem é?".
-  const quemFicou = amor && filho.parentesco === 'filho' ? `${amor.genero === velho.genero ? (ela ? 'sua outra mãe' : 'seu outro pai') : amor.genero === 'f' ? 'sua mãe' : 'seu pai'}, ${amor.nome}` : (amor?.nome ?? '');
+  const quemFicou = amor && filho.parentesco === 'filho' ? `${amor.genero === velho.genero ? (ela ? 'sua outra mãe' : 'seu outro pai') : amor.genero === 'f' ? 'sua mãe' : 'seu pai'}, ${amor.nome}` : amor ? `${amor.nome}, ${velho.q['casado'] ? (amor.genero === 'f' ? 'a esposa' : 'o marido') : amor.genero === 'f' ? 'a companheira' : 'o companheiro'} del${ela ? 'a' : 'e'}` : '';
   const sozinho = irmaosVivos[0];
   const comIrmaos =
     espolio.doIrmaos < 1 || !sozinho

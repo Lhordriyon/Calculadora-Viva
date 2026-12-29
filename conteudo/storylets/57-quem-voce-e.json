@@ -762,10 +762,11 @@
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 90],
-    "condicoes": { "ator.visao": "cuida_dos_filhos", "marcas": ["namoro", "pai_mae"], "filho.vivo": true, "filho.idade": { "max": 17 } },
+    "condicoes": { "ator.visao": "cuida_dos_filhos", "marcas": ["namoro", "pai_mae"], "filho.vivo": true, "filho.idade": { "max": 12 } },
     "repetivel": true,
     "intervalo": 6,
-    "texto": "{ator} ficou um tempo olhando você com as crianças e disse, sem motivo nenhum, que escolheu bem.",
+    "trechos": { "com": [{ "se": { "filhos": { "min": 2 } }, "texto": "as crianças" }, { "texto": "{filho}" }] },
+    "texto": "{ator} ficou um tempo olhando você com {com} e disse, sem motivo nenhum, que escolheu bem.",
     "resumo": "{ator} disse que escolheu bem",
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },

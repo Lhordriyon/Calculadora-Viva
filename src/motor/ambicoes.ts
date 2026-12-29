@@ -97,6 +97,8 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       // Só quem é próximo conta o plano na mesa; do resto, a folha Família mostra.
       const perto = (x.n['vinculo'] ?? 0) >= 72 && contou === 0 && aleatorio(e.rng) < 0.5;
       if (perto) contou++;
+      // Quem contou o plano falou com você (quem está tomando coragem para fazer as pazes, ainda não).
+      if (perto && novo.id !== 'perdoar' && (x.n['sem_contato'] ?? 0) > 0) definirNumero(e, reg, x.id, 'sem_contato', 0, 'relacao');
       lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: inedito(e, () => escreve(e, uma(e, novo.comeco), x.id)), resumo: resume(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
       continue;
     }

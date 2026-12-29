@@ -38,9 +38,11 @@ export const INTERVALO_PADRAO = 5;
  * a linha do tempo não conta duas vezes, palavra por palavra, o que já contou.
  */
 export function textoDoDesfecho(e: EstadoVida, r: Resultado, ctx: ContextoTexto): string {
-  const inteiro = capitalizar(renderizar(r.texto, ctx));
-  if (r.repete === undefined || !e.historico.some((h) => h.resultado === inteiro)) return inteiro;
-  return capitalizar(renderizar(r.repete, ctx));
+  const inteiro = inedito(e, () => capitalizar(renderizar(r.texto, ctx)));
+  const repete = r.repete;
+  // O desfecho guardado pode ter o "para onde foi o dinheiro" no fim: o começo igual já é a mesma frase.
+  if (repete === undefined || !e.historico.some((h) => h.resultado?.startsWith(inteiro))) return inteiro;
+  return inedito(e, () => capitalizar(renderizar(repete, ctx)));
 }
 
 export function instanciaDe(s: Storylet, ator?: string): string {

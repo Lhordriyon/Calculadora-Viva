@@ -213,7 +213,7 @@
     "condicoes": { "algumaMarca": ["pais.recessao", "pais.crise"], "ator.idade": { "min": 20, "max": 64 } },
     "tensao": 2,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }] },
-    "texto": "{ator.quem} perdeu o emprego na {fase} e está mandando currículo até para vaga que nem existe.",
+    "texto": "{ator.quem} perdeu o emprego na {fase} [e está mandando currículo até para vaga que nem existe.|e passou a acordar cedo do mesmo jeito, de camisa passada.|e diz que está bem, rápido demais, a quem pergunta.|e refez o currículo na mesa da cozinha. Coube em meia página.]",
     "resumo": "viu {ator.quem} perder o emprego na crise",
     "escolhas": [
       {
@@ -236,7 +236,7 @@
           "efeitos": { "agendar": [{"evento": "a_vaga_que_volta", "em": [3, 8]}], "ator.vinculo": 10, "felicidade": 2 }
         },
         "fracasso": {
-          "texto": "A empresa congelou as contratações no dia seguinte. Pelo menos {ator.quem} viu que você tentou.",
+          "texto": "[A empresa congelou as contratações no dia seguinte.|A vaga era de verdade, e outros quatrocentos também acharam.|Prometeram ligar na segunda. Não disseram de que mês.] Pelo menos {ator.quem} viu que você tentou.",
           "resumo": "tentou arrumar emprego para {ator.quem} na crise",
           "efeitos": { "ator.vinculo": 3 }
         }
@@ -255,7 +255,7 @@
         "texto": "Dar força e pagar um almoço",
         "resumo": "deu força para {ator.quem} na crise", "costume": "presente",
         "resultado": {
-          "texto": "Um almoço longo, uma conversa franca e a promessa de que vai passar. Passou, mais devagar do que vocês queriam.",
+          "texto": "[Um almoço longo, uma conversa franca e a promessa de que vai passar. Passou, mais devagar do que vocês queriam.|Vocês falaram de tudo, menos de emprego, até a conta chegar. Aí você pagou, e falaram de emprego.|{ator} pediu o prato mais barato. Você pediu o mesmo, e duas sobremesas.]",
           "efeitos": { "ator.vinculo": 3, "dinheiro": -150 }
         }
       }

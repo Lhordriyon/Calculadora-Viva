@@ -37,6 +37,14 @@ export const NOS = 'nos';
  * são pré-requisito, não porquê: "Porque aos 18, você começou a namorar" embaixo de uma foto de viagem não explica a foto.
  */
 export const SO_ESTADO: ReadonlySet<string> = new Set(['namoro', 'casado', 'pai_mae', 'cursando', 'formado']);
+/** As profissões que pedem diploma (um teste confere com mundo.json › carreiras): quem está numa delas usa o que estudou. */
+export const OFICIOS_COM_DIPLOMA: ReadonlySet<string> = new Set(['professor', 'professor_universitario', 'enfermeiro', 'medico', 'dentista', 'psicologo', 'advogado', 'juiz', 'delegado', 'diplomata', 'engenheiro', 'arquiteto', 'cientista_dados', 'contador', 'analista_investimentos', 'bancario', 'jornalista', 'publicitario', 'veterinario', 'agronomo', 'pesquisador']);
+/** O setor em que qualquer trabalho já é da área do curso (a produtora de vídeo para quem fez artes). */
+export const SETOR_DO_CURSO: Readonly<Record<string, string>> = { saude: 'saude', tecnologia: 'tecnologia', educacao: 'educacao', negocios: 'financas', artes: 'cultura' };
+/** O primeiro emprego de quem se formou, pelo curso (o efeito `emprego: "da_area"`): vale a primeira cujos requisitos a pessoa cumpre. */
+export const PRIMEIRO_OFICIO: Readonly<Record<string, readonly string[]>> = { saude: ['medico', 'enfermeiro'], tecnologia: ['programador'], educacao: ['professor'], negocios: ['advogado'], engenharia: ['engenheiro'], artes: ['publicitario'] };
+/** Quem trabalha por conta: sem carteira assinada e sem chefe. */
+export const OFICIOS_POR_CONTA: ReadonlySet<string> = new Set(['entregador', 'motorista_app', 'jogador_futebol', 'cantor', 'ator', 'influenciador', 'modelo', 'escritor', 'atleta']);
 /** Quem contou o segredo, na revelação (segredos.ts): o texto chama essa pessoa de {fonte} ({fonte.quem}, {fonte:ele|ela}). */
 export const FONTE = 'fonte';
 

@@ -1,6 +1,6 @@
 /**
  * A frase que esta vida ainda não leu. O mesmo acontecimento volta muitas vezes numa vida (a seca, a recessão, o pai
- * desempregado), e o sorteio repetia a frase palavra por palavra: 18 linhas iguais por vida. Aqui o texto é sorteado de
+ * desempregado), e o sorteio repetia a frase palavra por palavra: 18 linhas iguais por vida. Vale também para o desfecho. Aqui o texto é sorteado de
  * novo, algumas vezes, até sair um com frases novas; se todos já foram lidos, sai o que menos se repete (I-329).
  */
 import type { Entrada, EstadoVida } from './tipos.ts';
@@ -19,8 +19,8 @@ function vezesDe(e: EstadoVida): Map<string, number> {
   if (!l || l.ate > e.historico.length) lidas.set(e.historico, (l = { ate: 0, vezes: new Map() }));
   for (; l.ate < e.historico.length; l.ate++) {
     const h = e.historico[l.ate]!;
-    if (h.calada || !h.texto) continue;
-    for (const f of frasesDe(h.texto)) l.vezes.set(f, (l.vezes.get(f) ?? 0) + 1);
+    if (h.calada) continue;
+    for (const f of [...frasesDe(h.texto ?? ''), ...frasesDe(h.resultado ?? '')]) l.vezes.set(f, (l.vezes.get(f) ?? 0) + 1);
   }
   return l.vezes;
 }

@@ -337,7 +337,7 @@
         "texto": "Prometer ir no fim de semana",
         "resumo": "prometeu visitar {ator.quem} no hospital",
         "resultado": {
-          "texto": "{ator} disse que ia esperar[, e perguntou se você ainda gosta de bolo de fubá.|, e pediu um pijama decente.|. E já deixou você desculpad{o|a}, caso o trânsito estivesse ruim.]",
+          "texto": "{ator} disse que ia esperar[, e mandou você não correr na estrada.|, e pediu um pijama decente.|. E já deixou você desculpad{o|a}, caso o trânsito estivesse ruim.]",
           "efeitos": { "marcas": ["ator.prometeu_visita"], "ator.vinculo": 1 }
         }
       },

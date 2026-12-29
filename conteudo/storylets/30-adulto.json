@@ -6,7 +6,7 @@
     "peso": 3,
     "repetivel": true,
     "intervalo": 12,
-    "condicoes": { "algumaMarca": ["clt", "servidor"], "renda": { "min": 20000 } },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "algumaMarca": ["clt", "servidor"], "renda": { "min": 20000 } },
     "texto": "Abriu uma vaga de [coordenação|supervisão|gerência]. Seu chefe insinua que ela é sua, desde que você \"vista a camisa\". [A camisa parece apertada.|A camisa vem com crachá e plantão no fim de semana.|A camisa é tamanho único.]",
     "resumo": "foi sondad{o|a} para uma promoção",
     "trechos": {

@@ -122,9 +122,11 @@ export function quemEsperava(e: EstadoVida, s: Storylet | undefined, item: ItemA
 /** A cena de dentro da faculdade (a escolha do curso inclusive): só cabe nos poucos anos dele. */
 const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('cursando');
 /** O primeiro emprego: o de quem saiu da escola e o da área do diploma. */
-const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (s.id === 'primeiro_emprego' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
+const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
 /** A história marcada que aguenta mais um ano: nem aperto, nem gente chegando, nem a coroa, nem o laço com a outra vida, que tem ano certo. */
-const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
+const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
+/** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
+const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== 'luto' && !s.id.startsWith('luto_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
 
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
@@ -135,9 +137,9 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto' || s.id === 'formatura' || s.id === 'formatura_tardia'), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
-  // 0b. Quem se formou, ou saiu da escola, e está sem salário procura trabalho no mesmo ano: a cena do primeiro emprego não
-  //     espera na fila da agenda (metade dos formados levava seis anos, e um terço nunca a via).
-  if ((e.entidades['eu']?.n['renda'] ?? 0) <= 0 && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+  // 0b. Quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
+  //     agenda (metade dos formados levava seis anos, e um terço nunca a via). Acontece uma vez: o resto da fila atrasa um ano só.
+  if (e.agenda.every((a) => a.ano > e.ano || esperaUmAno(e, c.porId.get(a.evento)))) {
     const doTrabalho = candidatosDe(daIdade.filter(doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
     if (doTrabalho.length > 0) return sortearPorSaliencia(e, doTrabalho);
   }

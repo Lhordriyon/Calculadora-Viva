@@ -47,7 +47,7 @@
     "verbo": "trabalhar",
     "rotulo": "ajudar na roça",
     "idade": [7, 12],
-    "condicoes": { "lugar.interior": true },
+    "condicoes": { "lugar.interior": true, "classe_origem": { "max": 3 } },
     "texto": "Você acordou com o galo, colheu feijão e voltou com a mão calejada e a barriga cheia.",
     "resumo": "ajudou na roça da família",
     "efeitos": { "saude": 1, "dinheiro": 80, "felicidade": -1 }
