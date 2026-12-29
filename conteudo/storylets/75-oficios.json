@@ -2509,7 +2509,7 @@
         "costume": "calado",
         "resultado": {
           "texto": "O contrato foi renovado. Na outra florada, o cliente contratou alguém para polinizar com um pincel.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": 11,
             "dinheiro": 7000,
             "eu.nome_no_oficio": -10,
             "felicidade": -3.5
@@ -2633,7 +2633,7 @@
         "costume": "risco",
         "resultado": {
           "texto": "Aplaudiram de pé. Cada vez que alguém pede os seus cadernos, você conta que houve uma goteira.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": 11,
             "dinheiro": 8000,
             "eu.nome_no_oficio": -8,
             "felicidade": -3.5,
@@ -3184,7 +3184,7 @@
         },
         "sucesso": {
           "texto": "Quatro décimos e meio. Medalha. Todo telefonema de número desconhecido ainda para o seu coração.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": 11,
             "eu.fama": 8,
             "dinheiro": 15000,
             "eu.nome_no_oficio": 5,

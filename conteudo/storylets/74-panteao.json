@@ -416,7 +416,7 @@
         "ator.ausente"
       ]
     },
-    "texto": "{ator} pagou parte do plano de {fonte}, e o plano não deu. Desde então, só se falam por seu intermédio. Hoje foi o sal: “Diga a {fonte} que me passe o sal.” Vocês três estavam na mesma mesa.",
+    "texto": "{ator} pagou parte do plano de {fonte}, e o plano não deu. [Desde então, só se falam por seu intermédio. Hoje foi o sal: “Diga a {fonte} que me passe o sal.” Vocês três estavam na mesma mesa.|Ninguém brigou, que seria mais rápido. No almoço, sentaram nas duas pontas da mesa e deixaram você no meio, com a travessa.|Hoje, cada um trouxe um bolo. E cada um perguntou a você, baixinho, qual dos dois tinha ficado melhor.]",
     "resumo": "ficou no meio de {ator} e {fonte}",
     "escolhas": [
       {
@@ -424,7 +424,7 @@
         "resumo": "tomou o lado de {ator} contra {fonte}",
         "costume": "firme",
         "resultado": {
-          "texto": "Você disse que dinheiro emprestado se devolve. {ator} concordou com o prato. {fonte} levantou, passou o sal e foi embora.",
+          "texto": "Você disse que dinheiro emprestado se devolve. {ator} concordou com o prato. {fonte} levantou e foi embora antes do café.",
           "efeitos": {
             "ator.vinculo": 6,
             "aoOutro": {
@@ -457,7 +457,7 @@
           "chance": 0.62
         },
         "sucesso": {
-          "texto": "Da sala, você ouviu água, silêncio, um prato, mais silêncio, e então uma risada que tentou parar. O sal voltou a circular.",
+          "texto": "Da sala, você ouviu água, silêncio, um prato, mais silêncio, e então uma risada que tentou parar. Na sobremesa, os dois já discutiam futebol, sem passar por você.",
           "efeitos": {
             "felicidade": 5,
             "ator.vinculo": 4,

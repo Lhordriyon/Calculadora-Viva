@@ -10,7 +10,7 @@
       "curso": "",
       "inteligencia": { "min": 75 }
     },
-    "texto": "Com a sua nota, quase toda porta abre. A família tem opinião sobre todas; o mercado, sobre algumas.",
+    "texto": "Você tem cabeça para quase qualquer curso, e a ficha tem espaço para um. A família tem opinião sobre todos; o mercado, sobre alguns.",
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {
@@ -169,6 +169,7 @@
     },
     "trechos": {
       "trabalho": [
+        { "se": { "eu.tem_chefe": { "min": 1 }, "eu.nivel": { "min": 1 } }, "texto": "No trabalho, você já subiu de cargo sem ele, e o cargo não tem nada a ver com o que você estudou. [O chefe perguntou se era convite de casamento.|O café continua fraco.]" },
         { "se": { "eu.tem_chefe": { "min": 1 } }, "texto": "No trabalho, o crachá ainda diz {eu.ocupacao}. [A cadeira continua rangendo.|O café continua fraco.|O ponto continua às oito.]" },
         { "se": { "algumaMarca": ["empreendedor", "socio", "herdeiro_negocio"] }, "texto": "No balcão do seu negócio, ele serviu de apoio para a xícara. [O café deixou um anel em cima do seu nome.|O freguês perguntou se era certificado de dedetização.]" },
         { "texto": "O trabalho continua o de antes, por conta. [Diploma não aparece na avaliação do cliente.|A sua mochila já tem o formato das suas costas.]" }

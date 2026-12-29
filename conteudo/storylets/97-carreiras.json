@@ -49,7 +49,7 @@
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "Ninguém descobriu de onde veio. O dinheiro veio; o sono, nem tanto.",
-          "efeitos": { "dinheiro": 60000, "felicidade": -3 }
+          "efeitos": { "eu.rastro": 9, "dinheiro": 60000, "felicidade": -3 }
         },
         "fracasso": {
           "texto": "O conselho profissional descobriu em uma semana. Registro suspenso, nome no jornal.",
@@ -142,7 +142,7 @@
         "resumo": "engavetou o processo de um político poderoso",
         "resultado": {
           "texto": "O processo prescreveu. No Natal, chegou uma cesta enorme sem cartão.",
-          "efeitos": { "dinheiro": 200000, "eu.influencia": 8, "felicidade": -4 }
+          "efeitos": { "eu.rastro": 22, "dinheiro": 200000, "eu.influencia": 8, "felicidade": -4 }
         }
       }
     ]
@@ -616,7 +616,7 @@
         "resumo": "entregou uma obra com material barato",
         "resultado": {
           "texto": "Entregou no prazo. A rachadura apareceu no ano seguinte, e o cliente também.",
-          "efeitos": { "dinheiro": 8000, "felicidade": -2 }
+          "efeitos": { "eu.rastro": 10, "dinheiro": 8000, "felicidade": -2 }
         }
       }
     ]

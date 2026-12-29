@@ -2333,7 +2333,7 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-426 · A experiência que falhou no laboratório do conselho** fica no relatório; na linha do tempo, só o que você escolheu ou o que funcionou.
 - **I-427 · A vez própria é de quem ainda não leu:** a cena do sonho, do corpo ou de uma pessoa sua que você viveu numa das últimas vidas perde a prioridade e volta pelo sorteio; a memória entre vidas pesa o dobro. Na 5ª vida, a repetição foi de 55,5% para 51,7%; na 20ª, de 85,1% para 82,8%.
 - **I-428 · Dois segredos de casa (Pheme):** a demissão escondida (sair todo dia de casa sem ter para onde ir) e o rádio da avó, com a volta dez anos depois. O segredo foi de 20% para 72% das primeiras vidas.
-- **I-429 · O crime comum deixa rastro (Dike):** o contador criativo, o drible no imposto, negar o cliente preso e perder a caixa do cliente não deixavam nada; e duas ofertas do dia a dia (o relógio da luz e os recibos do primo).
+- **I-429 · O crime comum deixa rastro (Dike):** o contador criativo, o drible no imposto, negar o cliente preso perder a caixa do cliente, engavetar um processo, a conta lá fora, o remédio sem rótulo, a foto do paciente, a obra rachada e o resultado inventado não deixavam nada; e duas ofertas do dia a dia (o relógio da luz e os recibos do primo).
 - **I-430 · A crença do país na rua (Doxa):** a vaquinha do buraco, a cor do banco da praça e o cartaz da vacina.
 
 **O que já estava no ar destas semanas e faltava anotar**

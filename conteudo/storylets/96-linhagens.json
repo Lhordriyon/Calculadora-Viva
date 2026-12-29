@@ -325,7 +325,7 @@
         "resumo": "aceitou a conta secreta na Suíça",
         "resultado": {
           "texto": "Vinte milhões guardados longe daqui. Você dorme melhor. Às vezes, pior.",
-          "efeitos": { "dinheiro": 20000000, "marcas": ["conta_na_suica"], "felicidade": -1 }
+          "efeitos": { "eu.rastro": 16, "dinheiro": 20000000, "marcas": ["conta_na_suica"], "felicidade": -1 }
         }
       },
       {
@@ -393,7 +393,7 @@
         "bloqueio": "precisa de uma conta fora do país",
         "resultado": {
           "texto": "Jato particular de madrugada, uma vila na Riviera e um país inteiro te xingando em rede nacional. O dinheiro veio junto; a paz, não.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": 30,
             "marcas": ["exilado"],
             "removerMarcas": ["herdeiro_regime"],
             "dinheiro": 30000000,
