@@ -135,7 +135,7 @@
     "fracasso": {
       "texto": "[{ator} bateu a porta e ficou uma semana sem atender|Você e {ator} brigaram, e a briga virou assunto no grupo da família]. {ator:Ele|Ela} não quis ouvir, {porque}.",
       "repete": "Virou briga outra vez.",
-      "efeitos": { "felicidade": 1, "ator.magoa": 22, "ator.vinculo": -7, "ator.sem_contato": { "definir": 0 } }
+      "efeitos": { "felicidade": -1.5, "ator.magoa": 22, "ator.vinculo": -7, "ator.sem_contato": { "definir": 0 } }
     }
   },
   {

@@ -4410,7 +4410,9 @@
     "longe": [
       "Fazia {ator.sem_contato} anos que vocês não se falavam, e agora não dá mais.",
       "Você soube pelo grupo da família. Fazia {ator.sem_contato} anos que não ligava.",
-      "Você ia ligar. Fazia {ator.sem_contato} anos que ia ligar."
+      "Você ia ligar. Fazia {ator.sem_contato} anos que ia ligar.",
+      "{ator.sem_contato} anos sem se falar. No celular, a última mensagem era um parabéns, com atraso.",
+      "Ninguém mais lembrava por que vocês tinham parado de se falar. Nem você."
     ],
     "perto": [
       "Você estava lá até o fim. Veio a lembrança {ator.lembranca}.",
