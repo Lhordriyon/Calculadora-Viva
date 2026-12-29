@@ -2329,6 +2329,8 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-422 · O sorteio do dia a dia de volta:** as faixas com vez própria (sonho, corpo, pessoas) e os pesos levantados tinham tirado um terço das cenas do sorteio geral (de 20,5 para 14,3 por vida), e a variedade piorou. O sonho volta a cada 9 anos, o corpo a cada 14, e os pesos levantados desceram um terço.
 - **I-423 · Cada época, segunda leitura:** SAF só depois de 2021, Nafta entre 1994 e 2020, sem drone antes de 2010.
 - **I-424 · Resposta que não se repete palavra por palavra:** o casamento recusado, o batizado recusado, a fofoca, o Natal e o sonho que não veio ganharam outros jeitos de contar.
+- **I-425 · O diploma e a vaga:** o curso de saúde é uma área, e a vaga diz a profissão (o diploma dizia "enfermagem" e abria consultório de dentista); comunicação não vira arquiteto sem estudar mais.
+- **I-426 · A experiência que falhou no laboratório do conselho** fica no relatório; na linha do tempo, só o que você escolheu ou o que funcionou.
 
 **O que já estava no ar destas semanas e faltava anotar**
 - **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).

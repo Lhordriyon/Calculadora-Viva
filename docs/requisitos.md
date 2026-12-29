@@ -234,3 +234,11 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O laboratório custa o que os passos dele gastam em dez anos, mais um quarto por laboratório | agente (28/12, I-307) | o preço e o passo na mesma régua, e a fortuna grande tem onde entrar |
 | O conselho abre até três laboratórios por ano, cada um com até 5% do caixa livre | agente (28/12, I-307) | quem delegou tudo não precisa voltar à tela por isso |
 | Até os 18, o gasto que não cabe no bolso é da família | agente (28/12) | criança não tem cheque especial |
+| Quem mora fora vê o país, o governo, a economia e as cidades de lá; quem herda começa na cidade onde vivia | agente (29/12, I-319, I-337), sobre relato do dono | "mudei de país e os dados são os mesmos… meu filho no Brasil viveu nos Estados Unidos sem nunca sair do Brasil" |
+| O que se paga olha a conta e os investimentos, por uma regra só (`bolso.ts`), e a recusa diz quanto custa e onde está o dinheiro | agente (29/12, I-320), sobre relato do dono | o botão recusava R$ 107 mil a quem tinha R$ 184 bilhões aplicados |
+| O sonho volta a cada 9 anos e o corpo a cada 14; as pessoas da vida têm a vez em 20% dos anos | agente (29/12, I-422) | com mais do que isso, a vez própria tirou um terço das cenas do sorteio geral, e as vidas ficaram parecidas |
+| O conselho aparece na linha do tempo de quatro em quatro anos, ou na hora em que uma empresa aperta; o ano a ano fica nas contas | agente (29/12, I-418) | a mesma frase com outro número, todo ano, tapava a vida |
+| Ferir quem ainda está ferido pesa quase o dobro (`FERIDA_ABERTA`) | agente (29/12, I-406) | uma falta só passava em poucos anos, e rompimento quase não existia (1,3% das vidas) |
+| O governo que fica muito tempo cansa: cada mandato seguido do mesmo bloco tira chance do próximo | agente (I-411) | havia bloco com 40 anos no poder |
+| A história marcada no último ano do prazo passa na frente das outras | agente (29/12, I-415) | um terço das continuações morria na fila |
+| A faculdade de saúde é uma área, e a vaga diz a profissão | agente (29/12, I-425) | o diploma dizia "enfermagem" e abria consultório de dentista |

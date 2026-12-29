@@ -23,6 +23,9 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **O conselho em qualquer época, sem máquina que conversa antes de 2022** (I-416), e só com novidade na linha do tempo (I-418).
 - **Quem reina vive como quem reina** (I-417); idade certa em cada cena (I-420).
 - **Cerca de 40 palavras fora de época** ganharam o jeito de dizer do ano.
+- **O sorteio do dia a dia de volta** (I-422): as cenas com vez própria e os pesos levantados tinham deixado as vidas parecidas; a vez voltou ao tamanho certo.
+- **Respostas que não se repetem palavra por palavra** (I-424): casamento e batizado recusados, fofoca, Natal, luto e sonho que não veio.
+- **O diploma da saúde é da área** (I-425), e a vaga diz a profissão. A experiência que falhou no laboratório do conselho fica no relatório (I-426).
 
 ## O que funciona jogando · 28/12/2026
 

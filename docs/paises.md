@@ -23,6 +23,8 @@ Os países de `conteudo/frentes.json › nacoes` são os de verdade desde 27/12/
 
 O custo de vida, o salário e o desemprego de quem chega não são dados de cada país: saem da renda por pessoa dele diante da do Brasil (`src/motor/fora.ts`). O custo é a razão elevada a 0,36 (entre 0,7 e 2,4 vezes o daqui), o salário na mesma área, a 0,46 (entre 0,55 e 2,7), e o de quem recomeça, a 0,56. A chance do visto, a saúde e a violência também são leitura do jogo, por faixa de renda.
 
+As cidades de cada país são de verdade; o quanto cada uma é mais cara ou mais barata que a média do país é leitura do jogo. O ano do país onde se mora (crescimento, desemprego, preços e eleição) é simulado a partir dos dados dele, e nenhum ano depois de 2026 é previsão. O bloco da América do Norte tem o nome da época: Nafta de 1994 a 2020, USMCA depois.
+
 ## Os quatro blocos (`mundo.json › estrangeiros`)
 
 | Dado | De onde vem |

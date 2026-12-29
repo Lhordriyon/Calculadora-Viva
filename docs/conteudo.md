@@ -483,3 +483,36 @@ A história de um país usa `"onde": "fora"` com `"lugar.uf": ["Paraguai", "Urug
 - **`aoOutro: { vinculo, magoa, confianca }`:** o efeito na segunda pessoa da cena, a que o texto chama de `{fonte}` (`eris.ts`, o boato).
 - **`eu.sem_arriscar`** conta os anos adultos sem tentar nada que pode dar errado, e **`pais.crenca`** vai de 0 a 100: as duas servem de condição.
 - **`eu.povo_costume`, `eu.povo_anos` e `eu.povo_por`:** o costume da rua, a idade dele e quem começou.
+
+## A cena que sabe onde e com quem acontece
+
+- **`perto: true`:** a cena precisa da pessoa ali (a cozinha, o banco do carro). Quem mora em outra cidade não entra no sorteio dela; a que já estava marcada acontece numa visita, com a frase de `mundo.json › visitas`.
+- **`emCasa: true`:** a cena é na casa de quem joga. Quem foi para a casa de repouso não a tem mais.
+- **`semContato: true`** (na cena ou na opção): vocês não se falaram, então os anos sem contato continuam contando.
+- **`viagem: { perto?, longe }`** (efeito): o preço de ir ver a pessoa, pela distância. Em outro país, 2,8 vezes a passagem. `ator.outro_pais` diz se a pessoa mora fora, e `ator.saiu_daqui`, se foi embora do país onde quem joga vive.
+- **`tema: "aperto"`:** outra cena do mesmo assunto, com a mesma pessoa, espera uns anos.
+- **`{nos:os dois|as duas}`** concorda com quem joga e a outra pessoa da cena.
+
+## Quando a cena tem a vez
+
+- **`situacao`:** a situação dura de que a cena fala (sem trabalho, o corpo, a dívida, o sonho). Ela tem a vez enquanto a situação dura e volta depois de alguns anos (`regras.ts › VEZ_DA_SITUACAO`). As pessoas da vida têm a delas (`VEZ_DAS_PESSOAS`), e a urna, a do ano de eleição (`VEZ_DA_URNA`).
+- **`vence: N`:** a história marcada perde o sentido N anos depois da causa (zero: só no ano dela). No último ano, passa na frente das outras.
+- **`{faz}`:** quanto tempo passou desde a causa ("um ano", "três anos"). A fila atrasa, e o texto não mente.
+- **`soNova: true`:** quem leu a cena numa das últimas vidas fica só com a linha que a trouxe.
+- **`soSeCabe: true`** (na opção): sem a condição, a opção nem aparece. É porta de outra pessoa, e não porta fechada.
+
+## O dinheiro da cena
+
+- **`pagar: N`:** à vista quando a mão cobre com folga, em parcelas quando não cobre. O texto diz como com `{pagou}`.
+- **`investirParte: 0.3`:** além do valor fixo de `investir`, essa parte do que está na conta.
+- **`transferir: { devolve: true }`:** devolve o que ficou combinado com a pessoa. `transferir` leva um dos três: `valor`, `fracao` ou `devolve`.
+- **`escala.base`:** `fortuna`, `empresa` ou `renda` (o que o trabalho paga).
+- **`eu.heranca`:** quanto a última herança pôs na conta, por um ano.
+
+## O trabalho e o plano nas condições
+
+- **`emprego: "da_area"`** (efeito) dá a primeira vaga do curso. **`eu.na_area`** diz se quem se formou trabalha no que estudou, e **`eu.tem_chefe`**, se vive de salário.
+- **O curso `saude` é uma área:** o diploma abre enfermagem, consultório, clínica e veterinária, e a vaga diz a profissão. A medicina tem a marca `medicina`.
+- **`ator.plano_ha`:** há quantos anos a pessoa está no plano dela. No plano, `deu` aceita entradas `{ ate, texto }`, para o que saiu rápido e o que demorou.
+- **`nemComecou`** (em `mundo.json › projetos`): o fim do sonho que nunca teve uma etapa feita.
+- **`mundo.json › fases › longe`:** a notícia do Brasil contada a quem mora fora.

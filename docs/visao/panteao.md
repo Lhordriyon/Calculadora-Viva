@@ -23,7 +23,7 @@ Estado: ✅ vale · 🟡 vale em parte · ⬜ falta. O ✅ pede mais que código
 | Nomos | Confere as leis antes de cada história | ✅ o portão antes de cada história (`nomos.ts`) |
 | Nêmesis | Caça o abuso e mede o acumulado | ✅ |
 | Mnemósine | O diário; decide o que vira resumo, sem reescrever o vivido | ✅ as lacunas ficam em `e.lacunas` (`retorno.ts`) |
-| Petra | Os testes trancados, com erro plantado de propósito | ✅ erros plantados (`test/petra.test.ts`) e os vinte robôs de tensão (`test/tensao.test.ts`) |
+| Petra | Os testes trancados, com erro plantado de propósito | ✅ erros plantados (`test/petra.test.ts`) e os vinte robôs de tensão (`test/tensao.test.ts`), também dentro do túnel (`scripts/tensao.ts`) |
 | Themis | Anota quem tentou mexer na lei e conta ao Autor | ✅ `npm run selar`, `registro-da-lei.md` |
 | Nornas | A árvore da família; a herança e quem herda saem dela | ✅ |
 | Aidos | O consentimento | ✅ na abertura e no menu |
@@ -45,9 +45,9 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 |---|---|---|
 | Kairós | A decisão grande com prazo; "não decidiu" vira causa | ✅ |
 | Pheme | O boato e quem sabe o quê | ✅ `segredos.ts` |
-| Lete | A mágoa esfria; só ofensa nova reaquece | ✅ |
+| Lete | A mágoa esfria; só ofensa nova reaquece | ✅ e a segunda falta, na ferida aberta, dói quase o dobro |
 | Éris | O conflito com causa | ✅ `eris.ts` |
-| Hermes | Mover pessoas e coisas custa e enfraquece laços | ✅ |
+| Hermes | Mover pessoas e coisas custa e enfraquece laços | ✅ e quem mora fora vive o país de lá (`la-fora.ts`); ir ver alguém custa pela distância |
 | Ploutos | O dinheiro circula; a inflação corrói o parado | ✅ `camadas.ts` (I-288) |
 | Demiurgo | Histórias novas com peças de pelo menos três motores | ✅ `demiurgo.ts` |
 | Philia | O laço sem atenção enfraquece | ✅ |
@@ -56,7 +56,7 @@ O Nomos vigia o mundo, a Nêmesis vigia o Nomos e o contrário, e por baixo de t
 | Dike | O crime deixa rastro | ✅ |
 | Cloto | O nascimento, com causa | ✅ `cloto.ts`: a época e a classe decidem o tamanho da família e o risco do berço |
 | Láquesis | O talento com soma fixa | ✅ |
-| Átropos | O epitáfio, inclusive o silêncio | ✅ |
+| Átropos | O epitáfio, inclusive o silêncio | ✅ e a morte dos outros tem cena no ano (`luto.ts`) |
 | Ergane | As vagas e a fila | ✅ |
 | Pênia | A pobreza que pesa no corpo | ✅ e no berço (`cloto.ts`); tem cena e volta (`78-pobreza.json`) |
 | Prometeu | A invenção com pré-requisitos | ✅ |
