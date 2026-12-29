@@ -1,7 +1,7 @@
 [
   {
     "id": "convite_do_partido",
-    "peso": 3,
+    "peso": 6.2,
     "idade": [25, 70],
     "condicoes": { "influencia": { "min": 18 }, "cargo": "", "semMarcas": ["politico", "filiado"] },
     "texto": "Um partido que ninguém sabe direito o que defende convida você para se candidatar. Dizem que você tem \"nome\", \"dinheiro\" e \"o perfil que o povo quer\".",
@@ -27,7 +27,7 @@
   },
   {
     "id": "obra_ou_hospital",
-    "peso": 2,
+    "peso": 3.5,
     "idade": [21, 90],
     "condicoes": { "cargo": ["prefeito", "governador", "presidente"] },
     "repetivel": true,
@@ -70,7 +70,7 @@
   },
   {
     "id": "enchente_na_cidade",
-    "peso": 2,
+    "peso": 3.5,
     "idade": [21, 90],
     "condicoes": { "cargo": ["prefeito", "governador"] },
     "repetivel": true,
@@ -186,7 +186,7 @@
     ]
   },
   {
-    "id": "vida_depois_da_condenacao", "peso": 4,
+    "id": "vida_depois_da_condenacao", "peso": 550,
     "idade": [25, 95],
     "condicoes": { "marcas": ["condenado"] },
     "texto": "Anos depois da condenação, um canal de podcast convida você para \"contar tudo\". O cachê é bom, e a audiência, enorme.",
@@ -239,7 +239,7 @@
   },
   {
     "id": "presidir_cpi",
-    "peso": 2,
+    "peso": 4.6,
     "idade": [25, 90],
     "condicoes": { "cargo": ["deputado_federal", "senador"] },
     "texto": "Abriram uma CPI sobre um escândalo bilionário e querem você na presidência. Holofote garantido; inimigos também.",
@@ -264,7 +264,7 @@
     ]
   },
   {
-    "id": "decreto_da_economia", "peso": 6,
+    "id": "decreto_da_economia", "peso": 16,
     "idade": [35, 99],
     "condicoes": { "cargo": ["presidente", "rei", "ditador"] },
     "repetivel": true,
@@ -299,7 +299,7 @@
     ]
   },
   {
-    "id": "crise_internacional", "peso": 6,
+    "id": "crise_internacional", "peso": 16,
     "idade": [35, 99],
     "condicoes": { "cargo": ["presidente", "rei", "ditador"] },
     "repetivel": true,
@@ -466,6 +466,7 @@
   },
   {
     "id": "depois_do_cargo",
+    "peso": 2.5,
     "idade": [25, 99],
     "condicoes": { "algumaMarca": ["derrubado", "renunciou", "ex_politico"], "cargo": "" },
     "texto": "Fora do poder, você recebe convites para palestras, livros e um conselho de empresa que paga bem para você não fazer nada.",
@@ -490,7 +491,7 @@
     ]
   },
   {
-    "id": "regra_sob_medida", "peso": 4,
+    "id": "regra_sob_medida", "peso": 30,
     "idade": [25, 90],
     "condicoes": { "influencia": { "min": 35 }, "empresa.valor": { "min": 1000000 } },
     "texto": "Um ministro, num jantar, oferece uma \"regulamentação moderna\" para o seu setor. Ela coincide, palavra por palavra, com o que a sua empresa precisa.",
@@ -551,7 +552,7 @@
   },
   {
     "id": "cade_investiga",
-    "peso": 130, "idade": [25, 95],
+    "peso": 470, "idade": [25, 95],
     "condicoes": { "marcas": ["empresa.truste"], "empresa.pais": false },
     "texto": "O órgão de defesa da concorrência abriu investigação contra {empresa:o|a} {empresa}: depois de tantas compras, ela domina o mercado. Pode haver multa ou divisão da empresa.",
     "resumo": "teve a empresa investigada por monopólio",
@@ -595,7 +596,7 @@
   },
   {
     "id": "jornal_e_o_aliado",
-    "peso": 25, "idade": [25, 95],
+    "peso": 230, "idade": [25, 95],
     "condicoes": { "algumaMarca": ["jornal", "emissora", "radio"] },
     "repetivel": true,
     "intervalo": 5,
@@ -622,7 +623,7 @@
   },
   {
     "id": "familia_descobre_o_testamento",
-    "peso": 2,
+    "peso": 4.1,
     "idade": [45, 99],
     "condicoes": { "testamento": ["amigo", "causa", "pet"] },
     "texto": "No almoço de domingo, alguém da família descobriu o seu testamento. O silêncio na mesa dava para cortar com a faca do pernil.",
@@ -648,7 +649,7 @@
   },
   {
     "id": "o_bicho_herdeiro",
-    "peso": 145,
+    "peso": 550,
     "idade": [25, 99],
     "condicoes": { "testamento": "pet", "pet.vivo": true, "marcas": ["caramelo"] },
     "texto": "O advogado liga, constrangido: para deixar tudo para {pet}, a lei pede um fundo, um tutor e um relatório anual sobre a ração.",

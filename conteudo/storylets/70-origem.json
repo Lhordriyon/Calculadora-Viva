@@ -9,6 +9,7 @@
   },
   {
     "id": "ajudar_na_coleta",
+    "peso": 25,
     "idade": [10, 14],
     "condicoes": { "classe_origem": { "max": 0 }, "mae.vivo": true },
     "texto": "{mae} trabalha como {mae.ocupacao} e chega tarde. Com você ajudando depois da aula, [sobra um dinheirinho para o gás|a casa não para|dá para pagar a conta de luz em dia].",
@@ -371,7 +372,7 @@
   },
   {
     "id": "dizimo",
-    "peso": 5,
+    "peso": 7.8,
     "idade": [22, 70],
     "condicoes": { "algumaMarca": ["grupo_da_igreja"], "renda": { "min": 15000 } },
     "texto": "O pastor falou de dízimo três domingos seguidos olhando para você. {sinal}",
@@ -477,7 +478,7 @@
     ]
   },
   {
-    "id": "sair_de_casa_cedo", "peso": 7,
+    "id": "sair_de_casa_cedo", "peso": 14,
     "idade": [16, 19],
     "condicoes": { "familia": "conflituosa", "semMarcas": ["independente"] },
     "texto": "Em casa, cada jantar vira briga. Um amigo oferece o quarto dos fundos por um preço camarada.",
@@ -534,7 +535,7 @@
     "ator": ["mae", "pai"],
     "idade": [22, 38],
     "condicoes": { "ator.dono_do_negocio": true },
-    "peso": 4,
+    "peso": 60,
     "texto": "{ator.quem} quer passar o negócio adiante: \"ser {ator.ocupacao} não é só trabalho, é o nome da família\".",
     "resumo": "teve a chance de assumir o negócio da família",
     "escolhas": [
@@ -582,7 +583,7 @@
   },
   {
     "id": "negocio_em_crise",
-    "peso": 120,
+    "peso": 600,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
@@ -723,7 +724,7 @@
     "onde": "qualquer",
     "idade": [16, 70],
     "condicoes": { "paquera": { "min": 2 }, "semMarcas": ["namoro"] },
-    "peso": 6,
+    "peso": 14,
     "texto": "Das saídas dos últimos tempos, uma conversa continuou. E continuou. Já tem piada interna, música de vocês d{nos:ois|uas} e uma pessoa perguntando \"o que nós somos?\".",
     "resumo": "conheceu alguém especial",
     "escolhas": [
@@ -757,7 +758,7 @@
   },
   {
     "id": "aprovado_concurso_estudo",
-    "peso": 2,
+    "peso": 4.2,
     "idade": [20, 58],
     "condicoes": { "concurso": { "min": 3 }, "semMarcas": ["servidor"] },
     "repetivel": true,
@@ -955,7 +956,7 @@
     ]
   },
   {
-    "id": "aluguel_caro", "peso": 4,
+    "id": "aluguel_caro", "peso": 10,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
     "texto": "O aluguel em {cidade} subiu de novo. O que você paga num quarto daria uma casa inteira no interior.",
@@ -988,7 +989,7 @@
     ]
   },
   {
-    "id": "recaida_cigarro", "peso": 5,
+    "id": "recaida_cigarro", "peso": 30,
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
@@ -1040,7 +1041,7 @@
   },
   {
     "id": "doenca_de_quem_ama",
-    "peso": 3,
+    "peso": 7.5,
     "ator": ["amor", "filho", "amigo"],
     "preferir": "-ator.saude",
     "idade": [18, 100],
@@ -1067,7 +1068,7 @@
     ]
   },
   {
-    "id": "lembranca_primeiro_amor", "peso": 5,
+    "id": "lembranca_primeiro_amor", "peso": 16,
     "onde": "qualquer",
     "idade": [25, 90],
     "condicoes": { "marcas": ["primeiro_amor"], "paixao.vinculo": { "min": 20 } },

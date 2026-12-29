@@ -1583,7 +1583,7 @@
     "repetivel": true,
     "intervalo": 12,
     "onde": "fora",
-    "peso": 5,
+    "peso": 8.8,
     "tensao": 1.5,
     "texto": "Véspera de Natal em {cidade}. Aqui se janta às seis e se dorme às dez. À meia-noite, você está na cozinha, de meia, com um panetone e o telefone na mão.",
     "resumo": "passou o Natal lá fora",
@@ -2056,7 +2056,7 @@
       16,
       95
     ],
-    "peso": 90,
+    "peso": 535,
     "condicoes": {
       "lugar.uf": [
         "Japão",
@@ -2119,7 +2119,7 @@
       16,
       95
     ],
-    "peso": 400,
+    "peso": 550,
     "condicoes": {
       "lugar.uf": [
         "Noruega",

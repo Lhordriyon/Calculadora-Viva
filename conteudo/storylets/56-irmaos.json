@@ -182,7 +182,7 @@
     "perto": true,
     "ator": ["irmao"],
     "idade": [18, 95],
-    "peso": 5,
+    "peso": 9.3,
     "condicoes": { "marcaHa": [{ "marca": "ator.doente", "min": 1 }], "ator.saude": { "max": 70 }, "semMarcas": ["ator.rompido"] },
     "repetivel": true,
     "intervalo": 6,
@@ -277,7 +277,7 @@
     "soNova": true,
     "onde": "qualquer",
     "ator": ["irmao"],
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 4,
     "condicoes": { "semMarcas": ["ator.casado", "ator.rompido"] },
     "trechos": {
       "festa": [
@@ -330,7 +330,7 @@
     "soNova": true,
     "onde": "qualquer",
     "ator": ["irmao"],
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 2,
     "condicoes": { "semMarcas": ["ator.rompido"] },
     "texto": "Nasceu o filho de {ator}! Você virou {tio|tia}, e {ator} quer você de {padrinho|madrinha} no batizado.",
     "resumo": "virou {tio|tia} e foi chamad{o|a} para {padrinho|madrinha} do filho de {ator}",
@@ -539,7 +539,7 @@
   },
   {
     "id": "irmao_aposentou",
-    "peso": 3,
+    "peso": 7.1,
     "onde": "qualquer",
     "ator": ["irmao"],
     "idade": [50, 100],

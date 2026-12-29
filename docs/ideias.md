@@ -2303,3 +2303,27 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 **Testes e segredos**
 - **I-317 · Os robôs de tensão e os jogadores extremos no túnel** (`tensao.ts`): cada lei tem um robô que tenta quebrá-la.
 - **I-318 · Dois segredos novos:** o exame na gaveta e o boletim na mochila.
+
+**O que mais seis vidas inteiras mostraram (29/12)**
+- **I-396 · O trecho é escolhido antes do efeito** (`fixarTrechos`): "refez as contas da aposentadoria" saía na primeira vez, porque a marca já estava lá quando o texto era montado.
+- **I-397 · Ir ver quem mora longe custa a viagem de verdade** (`viagem: {perto, longe}`): a estrada para outra cidade, o avião para outro país. O amigo devolve o que levou, e o texto diz quanto (`transferir.devolve`).
+- **I-398 · Direito é um curso** (era "negócios" para o advogado, o juiz e o delegado); os saves de antes passam para o curso certo.
+- **I-399 · Quem está na sua vida tem a vez** (`VEZ_DAS_PESSOAS`): o pedido de padrinho, o segredo de família e a briga do casal disputavam o ano com centenas de cenas do mundo e não vinham nunca. Iniciativas com escolha por vida: de 9,2 para 11,3.
+- **I-400 · Cerca de 20 palavras fora de época,** achadas por uma varredura de todas as linhas do motor.
+- **I-401 · O cidadão de lá não renova visto.** Quem jurou a cidadania (ou chega com um passaporte que vale lá) tem os papéis em dia; antes, uma folha que faltava mandava embora quem já era de lá.
+- **I-402 · A notícia do Brasil chega de longe** (`deLonge`, `fases › longe`): para quem mora fora, "o mercado do bairro trocou a marca do arroz" era o bairro errado.
+- **I-403 · A pergunta que ficou de pé volta como foi feita,** sem outro sorteio das alternâncias: o amigo que perdeu a loja voltava, no mesmo ano, com um exame.
+- **I-404 · Com duas filhas, a notícia diz qual;** os dois pais não dizem a mesma frase à mesma vizinha no mesmo ano; dois sonhos que acabam juntos são uma conversa só.
+- **I-405 · A casa de repouso muda a rotina:** o filho não conserta mais a torneira de uma casa que não existe, e a prefeitura não tira o asfalto daquela rua.
+- **I-406 · A segunda falta dói mais que a primeira** (`FERIDA_ABERTA`): a mágoa de quem nunca foi avisado tinha saído do jogo, e com ela sumiram o rompimento e as pazes. Agora, ferir quem ainda está ferido pesa quase o dobro. Vidas com um rompimento: de 1,3% (na versão no ar) para 0 e, com isto, 3,8%.
+- **I-407 · O dia do sonho não espera na fila.** Um em cada cinco sonhos realizados morria com a cena marcada, atrás de outras histórias.
+- **I-408 · A urna tem a vez no ano de eleição** (`VEZ_DA_URNA`).
+- **I-409 · O primeiro elo das cadeias.** A aposta, a tatuagem, a sociedade com o amigo e a cidadania do bisavô quase não vinham, e com elas morriam as histórias que dependiam delas. O peso de cerca de 340 cenas raras foi medido em 680 vidas.
+- **I-415 · A fila olha o prazo** (`diretor.ts › noUltimoAno`): quem está no último ano do prazo passa na frente e não cede a vez. Só 63% das histórias marcadas aconteciam (90% na versão no ar), e a pergunta "você vem me ver?" sumia nove em cada dez vezes. Com isto, 77%.
+
+**O que já estava no ar destas semanas e faltava anotar**
+- **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).
+- **I-411 · O governo cansa** (`CANSACO_DO_GOVERNO`): cada mandato seguido do mesmo bloco tira chance do próximo.
+- **I-412 · A pessoa se cuida sozinha** (`derivaDaPessoa`): a saúde das outras pessoas volta para a da idade; antes, metade das mães morria antes dos 70.
+- **I-413 · O fôlego do país e a terra** (`pais.folego`, `mundo.json › terra`): a mesma seca na mesma região só volta a ser notícia oito anos depois.
+- **I-414 · Quem não veio não contou** (`semContato`): deixar tocar não é falar com a pessoa.

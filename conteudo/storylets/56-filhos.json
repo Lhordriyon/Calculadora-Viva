@@ -56,7 +56,7 @@
   },
   {
     "id": "ciumes_do_irmao",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 3,
     "ator": ["filho"],
     "condicoes": { "marcas": ["pai_mae"], "filhos": { "min": 2 }, "filho.vivo": true, "filho.idade": { "max": 9 } },
     "texto": "{filho} descobriu que {ator} ganha mais colo e passou a fazer birra em horário comercial. Ontem, guardou o bebê-conforto no armário \"para arrumar a sala\".",
@@ -90,6 +90,7 @@
   },
   {
     "id": "irmaos_brigam",
+    "peso": 1.5,
     "perto": true,
     "ator": ["filho"],
     "idade": [28, 62],

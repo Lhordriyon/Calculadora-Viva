@@ -36,7 +36,7 @@
   {
     "id": "o_joelho_da_vizinha",
     "soNova": true,
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 4,
     "onde": "qualquer",
     "texto": "A clínica nova oferece um pacote: joelho, audição e um remendo no coração, tudo na mesma semana. Na parede, a foto de um senhor de noventa anos em cima de uma bicicleta. Ele está sem capacete.",
     "resumo": "recebeu a oferta de consertar o corpo",
@@ -72,7 +72,7 @@
   {
     "id": "a_conta_de_luz",
     "soNova": true,
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 2,
     "onde": "qualquer",
     "emCasa": true,
     "texto": "Com a luz quase de graça, sobrou um dinheiro no fim do mês que não tinha destino. Na rua, cada casa resolveu de um jeito: uma encheu a varanda de lâmpadas, outra comprou um forno, e a da esquina dorme com tudo aceso.",

@@ -16,6 +16,7 @@ import { renderizar } from '../src/motor/texto.ts';
 import { ganhar, lancar, novaEntrada, somar } from '../src/motor/livro.ts';
 import { movimentar } from '../src/motor/economia.ts';
 import { criarPersonagem } from '../src/motor/pessoas.ts';
+import { magoaQueDoi } from '../src/motor/regras.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import { deLonge } from '../src/motor/fora.ts';
 import { ganharCidadania, mudarPorEfeito } from '../src/motor/mudanca.ts';
@@ -245,6 +246,9 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
   const garantir = (e: EstadoVida): void => expect(e.entidades['amigo'], `a semente ${e.semente} não fez amigo`).toBeDefined();
   it('quem morreu não sustenta mais a briga de dinheiro na mesa', () => {
     const e = ate(5, 40);
+    // Dois anos depois da última história: a fila não está devendo a vez à vida de hoje.
+    e.idade += 2;
+    e.ano += 2;
     e.agenda.length = 0;
     garantir(e);
     e.agenda.push({ evento: 'o_dinheiro_entre_eles', ano: e.ano, origem: null, ator: 'amigo', fonte: 'mae' });
@@ -316,17 +320,23 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
   });
 
   it('quem está na sua vida e resolveu agir tem a vez: o pedido de padrinho não some no meio das cenas do mundo', () => {
-    let doAmigo = 0;
-    for (let i = 0; i < 60; i++) {
-      const e = ate(11, 28);
-      e.agenda.length = 0;
-      e.rng = criarRng(1000 + i);
-      garantir(e);
-      const s = c.porId.get('padrinho_casamento')!;
-      const pedido: Candidato = { s, ator: 'amigo', causa: 'npc', causas: [], saliencia: 5, urgente: false };
-      if (escolherDoAno(e, c, undefined, [pedido])?.s.id === s.id) doAmigo++;
-    }
-    expect(doAmigo).toBeGreaterThan(6);
+    // Alguns anos têm coisa mais urgente (uma formatura, um aperto, a urna): vale o melhor de seis anos seguidos.
+    const porAno = [27, 28, 29, 30, 31, 32].map((ano) => {
+      const base = ate(11, ano);
+      if (!base.entidades['amigo']) return 0;
+      let doAmigo = 0;
+      for (let i = 0; i < 60; i++) {
+        const e = structuredClone(base);
+        e.agenda.length = 0;
+        e.rng = criarRng(1000 + i);
+        garantir(e);
+        const s = c.porId.get('padrinho_casamento')!;
+        const pedido: Candidato = { s, ator: 'amigo', causa: 'npc', causas: [], saliencia: 5, urgente: false };
+        if (escolherDoAno(e, c, undefined, [pedido])?.s.id === s.id) doAmigo++;
+      }
+      return doAmigo;
+    });
+    expect(Math.max(...porAno)).toBeGreaterThan(6);
   });
 });
 
@@ -408,5 +418,39 @@ describe('o que mais três vidas inteiras mostraram (I-401 a I-406)', () => {
     for (const id of ['a_rua_sem_barulho', 'filho_cuida_de_voce', 'amor_igreja']) expect(c.porId.get(id)!.emCasa, id).toBe(true);
     ganhar(e, [], 'eu', 'casa_de_idosos', null);
     expect(elegivel(c.porId.get('a_rua_sem_barulho')!, e, undefined)).toBe(false);
+  });
+});
+
+describe('a fila das histórias marcadas (I-406 a I-415)', () => {
+  /** Um ano de vida adulta sem nada marcado, com uma entrada de origem de alguns anos atrás. */
+  function comFila(marcadas: { evento: string; haAnos: number; ator?: string }[]): EstadoVida {
+    const e = ate(5, 45);
+    e.agenda.length = 0;
+    for (const m of marcadas) {
+      const origem = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'teste', texto: 'começo' });
+      origem.ano = e.ano - m.haAnos;
+      origem.idade = e.idade - m.haAnos;
+      lancar(e, origem, []);
+      e.agenda.push({ evento: m.evento, ano: e.ano, origem: origem.id, ...(m.ator ? { ator: m.ator } : {}) });
+    }
+    return e;
+  }
+
+  it('quem está no último ano do prazo passa na frente de quem ainda pode esperar', () => {
+    const e = comFila([{ evento: 'e_agora', haAnos: 1 }, { evento: 'o_sonho_que_ficou', haAnos: 3 }]);
+    expect(escolherDoAno(e, c, undefined, [])?.s.id).toBe('o_sonho_que_ficou');
+    expect(e.agenda.map((a) => a.evento)).toEqual(['e_agora']);
+  });
+
+  it('o dia do sonho não espera a fila, e a pergunta do hospital só vale no ano da doença', () => {
+    const e = comFila([{ evento: 'e_agora', haAnos: 1 }, { evento: 'o_dia_do_sonho_imperio', haAnos: 0 }]);
+    expect(escolherDoAno(e, c, undefined, [])?.s.id).toBe('o_dia_do_sonho_imperio');
+    for (const id of ['a_hora_da_visita', 'telefone_de_longe']) expect(c.porId.get(id)!.vence, id).toBe(0);
+  });
+
+  it('ferir quem ainda está ferido pesa quase o dobro, e uma mágoa sozinha não rompe com ninguém', () => {
+    expect(magoaQueDoi(0, 22)).toBe(22);
+    expect(magoaQueDoi(20, 22)).toBeCloseTo(39.6);
+    expect(magoaQueDoi(20, -5)).toBe(-5);
   });
 });

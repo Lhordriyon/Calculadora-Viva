@@ -399,6 +399,12 @@ export const DESGASTE_CASAL = 1.4;
 
 /** A relação (relacoes.ts): quanto da mágoa passa por ano sem o traço dizer outra coisa (o generoso perdoa mais, o rígido menos). */
 export const PERDAO_BASE = 0.2;
+/**
+ * A segunda falta dói mais que a primeira: quem ainda está ferido (a partir de `aberta`) sente cada mágoa nova multiplicada.
+ * A mágoa de quem nunca foi avisado saiu do jogo (ninguém falta ao que não sabe), e sem esta conta ninguém rompia mais.
+ */
+export const FERIDA_ABERTA = { aberta: 10, vezes: 1.8 } as const;
+export const magoaQueDoi = (atual: number, nova: number): number => (nova > 0 && atual >= FERIDA_ABERTA.aberta ? nova * FERIDA_ABERTA.vezes : nova);
 /** Quanto da confiança perdida ou ganha volta para a base (60) por ano: confiança é lenta. */
 export const VOLTA_CONFIANCA = 0.04;
 /** Cada ponto de mágoa baixa o ponto para onde o vínculo volta. */
@@ -589,6 +595,8 @@ export const ANOS_UNIAO = 5;
 export const ATIVIDADE_PERSONAGEM = 0.22;
 /** No ano de sorteio em que alguém da sua vida resolveu agir, a chance de a história ser dessa pessoa, e não do mundo. */
 export const VEZ_DAS_PESSOAS = 0.35;
+/** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
+export const VEZ_DA_URNA = 0.3;
 /** Quanto o vínculo médio com quem está perto puxa a felicidade de base (por ponto acima de 50). */
 export const PESO_VINCULO_FELICIDADE = 0.09;
 /** Acima disso, mais vínculo não traz mais felicidade de base (retorno decrescente). */

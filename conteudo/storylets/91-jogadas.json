@@ -1899,7 +1899,7 @@
         "fundacao"
       ]
     },
-    "peso": 48,
+    "peso": 235,
     "texto": "A Fundação {sobrenome} ganhou um prêmio internacional. A cerimônia é em Oslo, e o discurso tem três minutos.",
     "resumo": "recebeu um prêmio internacional pela fundação",
     "escolhas": [
@@ -1941,7 +1941,7 @@
         "fundacao"
       ]
     },
-    "peso": 36,
+    "peso": 235,
     "texto": "Uma auditoria achou um diretor da fundação comprando lancha com o dinheiro das doações.",
     "resumo": "enfrentou um desvio na própria fundação",
     "escolhas": [
@@ -2143,7 +2143,7 @@
         "bancou_campanha"
       ]
     },
-    "peso": 43,
+    "peso": 55,
     "texto": "Uma CPI quer saber de onde saiu o dinheiro da última eleição presidencial. O seu nome está no primeiro slide.",
     "resumo": "foi chamad{o|a} a uma CPI sobre a campanha que bancou",
     "escolhas": [
@@ -2890,7 +2890,7 @@
     }
   },
   {
-    "id": "taxar_grandes_fortunas", "peso": 17,
+    "id": "taxar_grandes_fortunas", "peso": 45,
     "escala": { "referencia": 50000000000, "teto": 50000000000 },
     "valores": { "preco": 2000000000 },
     "idade": [
@@ -2971,7 +2971,7 @@
         "min": 1000000000.0
       }
     },
-    "peso": 7,
+    "peso": 19,
     "texto": "A polícia desmontou um plano para te sequestrar. Tinha a planta da sua casa e o horário da sua academia.",
     "resumo": "escapou de um plano de sequestro",
     "escolhas": [
@@ -3018,7 +3018,7 @@
       30,
       99
     ],
-    "peso": 90,
+    "peso": 550,
     "condicoes": {
       "patrimonio": {
         "min": 1000000000.0
@@ -3072,7 +3072,7 @@
     ]
   },
   {
-    "id": "rival_bilionario", "peso": 12,
+    "id": "rival_bilionario", "peso": 35,
     "escala": { "referencia": 100000000000, "teto": 200000000000 },
     "valores": { "preco": 3000000000 },
     "idade": [
@@ -3205,7 +3205,7 @@
   },
   {
     "id": "herdeiros_de_olho",
-    "peso": 22, "idade": [
+    "peso": 55, "idade": [
       55,
       99
     ],
@@ -3269,7 +3269,7 @@
         "min": 50
       }
     },
-    "peso": 40,
+    "peso": 75,
     "texto": "A Câmara aprovou dar o seu nome a uma rua. É a rua do cemitério, mas é uma rua.",
     "resumo": "virou nome de rua",
     "efeitos": {

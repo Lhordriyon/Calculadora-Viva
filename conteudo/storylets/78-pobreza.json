@@ -466,7 +466,7 @@
     ]
   },
   {
-    "id": "o_dente_da_frente",
+    "id": "o_dente_da_frente", "vence": 1,
     "situacao": "aperto",
     "onde": "qualquer",
     "idade": [
@@ -607,7 +607,7 @@
     ]
   },
   {
-    "id": "a_noite_da_vela",
+    "id": "a_noite_da_vela", "vence": 1,
     "perto": true,
     "onde": "qualquer",
     "tipo": "npc",

@@ -864,7 +864,7 @@
       "pai",
       "avo"
     ],
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 4,
     "onde": "qualquer",
     "condicoes": {
       "marcas": [

@@ -4,6 +4,23 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A vida lida até o fim · 29/12/2026
+
+O dono achou incoerências jogando. Esta atualização conserta cada uma e as que apareceram na leitura de nove vidas inteiras, jogadas no navegador.
+
+- **Morar fora é morar fora** (`la-fora.ts`, `PaisDeLa.tsx`, I-319, I-337 a I-340, I-401, I-402): o país, o governo e a economia de onde se vive, as cidades de lá, a notícia do Brasil que chega de longe e o visto que o cidadão não renova. O herdeiro abre a vida na cidade onde morava.
+- **Uma regra só para pagar** (`bolso.ts`, I-320): o que se paga olha a conta e os investimentos, e a recusa diz quanto custa e onde está o dinheiro.
+- **O luto tem cena** (`luto.ts`, I-324): no ano em que acontece, para quem ficou, com quem cria a criança depois.
+- **Contas que se explicam** (I-325, I-355, I-369, I-379): as contas do ano saem da cena e viram uma linha própria, só quando mudam. A dívida paga é uma ficha só (I-393).
+- **O diploma e o emprego** (I-321, I-331, I-336, I-341, I-361, I-398): a decisão vem no ano da formatura, o emprego oferecido numa cena é um emprego, e Direito é um curso.
+- **A frase inédita** (`inedito.ts`, I-329, I-350, I-388): a vida sorteia de novo até achar uma que ainda não leu. De 216 para 140 frases repetidas por vida.
+- **A situação dura e as pessoas têm a vez** (`diretor.ts`, I-360, I-386, I-399, I-407, I-408): quem está sem trabalho, doente ou devendo vê a cena disso; quem está na sua vida e resolveu agir não some entre as cenas do mundo; o dia do sonho não espera; a urna aparece no ano de eleição.
+- **A segunda falta dói mais** (I-406): ferir quem ainda está ferido pesa quase o dobro. Vidas com um rompimento: de 1,3% para 3,8%.
+- **As pessoas envelhecem como no Brasil de verdade** (I-412), e o governo que fica muito tempo cansa (I-411).
+- **Cadeias que não morrem no primeiro elo** (I-409): o peso de cerca de 340 cenas raras, medido em 680 vidas.
+- **Um robô para cada lei** (`scripts/tensao.ts`, I-317), dentro do túnel, e dois segredos novos (I-318).
+- **Cerca de 40 palavras fora de época** ganharam o jeito de dizer do ano.
+
 ## O que funciona jogando · 28/12/2026
 
 - **O panteão jogado:** `npm run panteao` conta em quantas vidas cada lei do jogo aparece na linha do tempo, e `npm run jogada` joga vidas na build, no navegador, e confere a tela com o livro. A decisão com prazo não aparecia em nenhuma de 393 vidas: cinco decisões comuns ganharam o pedido de tempo e o silêncio que responde (`79-prazos.json`), e ela foi a 17%. As cenas da crença no governo foram de 6% a 17%.

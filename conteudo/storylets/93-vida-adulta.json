@@ -43,7 +43,7 @@
     "id": "joelho_da_pelada",
     "idade": [28, 65],
     "condicoes": { "marcaHa": [{ "marca": "pelada", "min": 3 }] },
-    "peso": 20,
+    "peso": 140,
     "texto": "Numa dividida boba na pelada, o joelho fez um barulho que ninguém quer ouvir. O ortopedista olha a ressonância e pergunta, sem levantar os olhos: \"quantos anos você tem mesmo?\"",
     "resumo": "machucou o joelho na pelada",
     "escolhas": [
@@ -122,7 +122,7 @@
     "id": "assembleia_do_predio",
     "idade": [25, 85],
     "condicoes": { "marcas": ["reclamou_condominio"], "semMarcas": ["sindico"] },
-    "peso": 45,
+    "peso": 85,
     "texto": "Na assembleia do condomínio, ninguém quis ser síndico. Alguém lembrou que você \"entende de regimento\" desde o e-mail do vizinho. Todos os olhos viraram para você.",
     "resumo": "foi indicad{o|a} para síndic{o|a} do prédio",
     "escolhas": [
@@ -148,7 +148,7 @@
     "id": "obra_do_predio",
     "idade": [25, 90],
     "condicoes": { "marcas": ["sindico"] },
-    "peso": 250,
+    "peso": 550,
     "texto": "Como síndic{o|a}, você precisa decidir a obra da [fachada|garagem|caixa d'água|piscina que ninguém usa]. O orçamento mais barato é de um primo do porteiro; o mais caro tem logotipo e capacete branco.",
     "resumo": "teve que decidir a obra do prédio como síndic{o|a}",
     "escolhas": [
@@ -360,7 +360,7 @@
     "id": "compativel_para_medula",
     "idade": [20, 60],
     "condicoes": { "marcaHa": [{ "marca": "doador", "min": 2 }] },
-    "peso": 25,
+    "peso": 215,
     "texto": "O hemocentro ligou: você é compatível para doar medula para alguém que não conhece, em outro estado. A chance de isso acontecer era de uma em cem mil.",
     "resumo": "descobriu que era compatível para doar medula a um desconhecido",
     "escolhas": [
@@ -856,7 +856,7 @@
     "id": "bodas_de_prata",
     "idade": [43, 85],
     "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "casado", "min": 25, "max": 27 }] },
-    "peso": 7,
+    "peso": 13,
     "texto": "Vinte e cinco anos de casad{o|a} com {amor}. [O grupo da família quer festa.|Os filhos prepararam um vídeo com fotos antigas.|Vocês dois nem lembravam da data, e riram disso.]",
     "resumo": "fez vinte e cinco anos de casamento com {amor}",
     "escolhas": [
@@ -891,7 +891,7 @@
     "onde": "qualquer",
     "idade": [18, 50],
     "condicoes": { "semMarcas": ["tatuagem_do_amor"] },
-    "peso": 1.5,
+    "peso": 4,
     "texto": "Você está decidid{o|a} a fazer uma tatuagem. Já escolheu o estúdio; falta escolher o que vai ficar na sua pele para sempre.",
     "resumo": "decidiu fazer uma tatuagem",
     "escolhas": [
@@ -1162,7 +1162,7 @@
     "id": "noite_de_stand_up",
     "idade": [20, 50],
     "condicoes": { "traco": ["carismatico", "otimista"] },
-    "peso": 2,
+    "peso": 8,
     "texto": "Um bar abriu microfone aberto às quartas e os amigos juram que você é a pessoa mais engraçada da turma. Cinco minutos no palco, sem cachê e sem piedade.",
     "resumo": "pensou em fazer stand-up num bar",
     "escolhas": [
@@ -1194,7 +1194,7 @@
     "id": "convite_para_o_palco_grande",
     "idade": [22, 60],
     "condicoes": { "marcaHa": [{ "marca": "comediante", "min": 1 }] },
-    "peso": 40,
+    "peso": 180,
     "texto": "Aquele produtor do bar ligou: tem um festival de humor e sobrou uma vaga. É num teatro de verdade, com ingresso e tudo.",
     "resumo": "foi chamad{o|a} para um festival de humor",
     "escolhas": [

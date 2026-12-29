@@ -573,7 +573,7 @@
       19,
       95
     ],
-    "peso": 25,
+    "peso": 40,
     "condicoes": {
       "marcas": [
         "matricula_do_caio"
@@ -612,7 +612,7 @@
   },
   {
     "id": "quem_ensina_iris",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 2,
     "texto": "“Se outra cidade puder abrir Íris e olhar por dentro, também pode copiar.” A diretora de produto espera de pé. Na outra linha, uma escola pergunta se pode corrigir o que Íris erra.",
     "resumo": "decidiu quem ensina Íris",
     "escolhas": [

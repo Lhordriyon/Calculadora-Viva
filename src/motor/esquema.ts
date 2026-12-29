@@ -445,8 +445,8 @@ export const Storylet = z
     epoca: z.tuple([z.number().int(), z.number().int()]).optional(),
     /** Só acontece quando outro efeito o agenda. */
     apenasAgendado: z.boolean().optional(),
-    /** Anos depois da causa em que a história marcada perde o sentido (a festa de quem conseguiu): passou disso, sai da fila. */
-    vence: z.number().int().positive().optional(),
+    /** Anos depois da causa em que a história marcada perde o sentido (a festa de quem conseguiu): passou disso, sai da fila, e no último ano ela passa na frente. Zero: só no ano da causa. */
+    vence: z.number().int().min(0).optional(),
     /** Alguém ajuda e some: a cena do outro lado (`volta`) e o que essa pessoa fez, antes do nome (retorno.ts). */
     lacuna: z.strictObject({ volta: z.string(), feito: z.string() }).optional(),
     /** O assunto da cena (a pessoa em aperto): outra do mesmo assunto, com a mesma pessoa, espera uns anos (inedito.ts). */

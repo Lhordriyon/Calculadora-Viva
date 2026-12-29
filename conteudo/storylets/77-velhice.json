@@ -217,7 +217,7 @@
   {
     "id": "o_quarto_azul",
     "onde": "qualquer",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 3,
     "tensao": 2,
     "ator": [
       "filho"
@@ -689,7 +689,7 @@
       70,
       99
     ],
-    "peso": 115,
+    "peso": 470,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1034,7 +1034,7 @@
       66,
       92
     ],
-    "peso": 60,
+    "peso": 470,
     "tensao": 2,
     "ator": [
       "filho"
@@ -1695,7 +1695,7 @@
       67,
       99
     ],
-    "peso": 525,
+    "peso": 600,
     "tensao": 2,
     "condicoes": {
       "marcas": [

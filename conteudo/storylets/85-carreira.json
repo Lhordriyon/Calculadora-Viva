@@ -810,7 +810,7 @@
   },
   {
     "id": "negocio_no_aperto",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 1,
     "condicoes": { "algumaMarca": ["empreendedor", "socio", "herdeiro_negocio"] },
     "repetivel": true,
     "intervalo": 3,
@@ -971,7 +971,7 @@
     "id": "bolsa_derreteu",
     "idade": [22, 95],
     "condicoes": { "acoes": { "min": 20000 }, "pais.ret_acoes": { "max": -15 } },
-    "peso": 4,
+    "peso": 7.6,
     "texto": "A bolsa fechou o ano em {pais.ret_acoes}% e as suas ações foram junto: agora valem {eu.acoes}. O aplicativo da corretora abre com uma mensagem sobre \"visão de longo prazo\".",
     "resumo": "viu as ações derreterem na queda da bolsa",
     "escolhas": [
@@ -1271,7 +1271,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 25,
+    "peso": 45,
     "idade": [30, 90],
     "condicoes": { "setor": "educacao" },
     "repetivel": true,
@@ -1295,7 +1295,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 36,
+    "peso": 90,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1321,7 +1321,7 @@
     "id": "black_friday",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 12,
+    "peso": 55,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Semana de liquidação: catorze horas de pé, cliente brigando por televisão e um gerente que fala \"bater meta\" como quem reza.",
@@ -1349,7 +1349,7 @@
     "id": "robos_na_fabrica",
     "idade": [22, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 40,
+    "peso": 75,
     "texto": "A fábrica comprou robôs e metade do setor vai ser \"realocada\". Ninguém sabe para onde; os robôs também não.",
     "resumo": "viu a fábrica trocar gente por robôs",
     "escolhas": [
@@ -1403,7 +1403,7 @@
       "renda": { "min": 12000 },
       "semMarcas": ["empreendedor", "aposentado"]
     },
-    "peso": 95,
+    "peso": 250,
     "texto": "A obra parou: a construtora atrasou o pagamento de todo mundo e o mestre de obras sumiu com a betoneira.",
     "resumo": "viu a obra parar na recessão",
     "escolhas": [
@@ -1453,7 +1453,7 @@
     "id": "tarifa_do_app",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 3,
+    "peso": 6.1,
     "repetivel": true,
     "intervalo": 6,
     "texto": "O aplicativo mudou a tarifa de novo: agora a corrida curta paga menos que o pedágio. No grupo dos motoristas, já se fala em parar.",
@@ -1502,7 +1502,7 @@
       "renda": { "min": 40000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 125,
+    "peso": 550,
     "repetivel": true,
     "intervalo": 5,
     "texto": "Ano bom no mercado: o bônus caiu na conta e o colega da mesa ao lado já trocou de carro, de relógio e de opinião política.",
@@ -1538,7 +1538,7 @@
     "id": "greve_do_servidor",
     "idade": [22, 64],
     "condicoes": { "marcas": ["servidor"], "semMarcas": ["aposentado"] },
-    "peso": 7,
+    "peso": 14,
     "repetivel": true,
     "intervalo": 8,
     "texto": "O sindicato chamou greve por reajuste: os salários estão congelados há três anos e o preço do feijão, não.",

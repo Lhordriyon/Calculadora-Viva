@@ -66,7 +66,7 @@
     "condicoes": { "marcas": ["pesquisador", "formado"], "pais.pol_pesquisa": { "min": 2 } },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 5,
+    "peso": 12,
     "texto": "Saiu o edital grande da ciência, e o seu antigo laboratório quer você no projeto: dinheiro de verdade, prazo de três semanas e um formulário de quarenta páginas.",
     "resumo": "foi chamado para o edital grande da ciência",
     "escolhas": [
@@ -109,7 +109,7 @@
     "condicoes": { "marcas": ["pesquisador", "formado"], "pais.pol_pesquisa": { "max": 0 } },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 3,
+    "peso": 15,
     "tensao": 2,
     "texto": "Com a verba da ciência cortada, o seu antigo laboratório desliga o freezer à noite para economizar luz. O orientador mandou um e-mail pedindo ajuda para salvar as amostras, e um laboratório de fora mandou outro, elogioso demais.",
     "resumo": "viu o antigo laboratório ficar sem verba",

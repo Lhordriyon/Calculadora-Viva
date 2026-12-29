@@ -107,7 +107,7 @@
     "emCasa": true,
     "perto": true,
     "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 10,
     "onde": "qualquer",
     "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
     "texto": "Buzinaram. Era {ator}, em cima de uma caminhonete emprestada, com um sofá novo amarrado com corda. \"O outro ficou com a marca das minhas costas\", disse. Já estava procurando a tomada.",

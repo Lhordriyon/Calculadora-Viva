@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20funciona%20jogando-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1557-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20vida%20lida%20at%C3%A9%20o%20fim-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1601-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,23 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## A vida lida até o fim · 29/12/2026
+
+Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteiras no navegador, li do começo ao fim e consertei o que achei nelas também.
+
+- **Mudar de país muda tudo.** Governo, economia, cidades, salário e notícias são os de lá. O que acontece no Brasil chega pela família. Se você herda a vida de quem morava aqui, começa aqui.
+- **Pagar funciona como na vida.** Se a conta não basta, o jogo olha os investimentos. Se nem assim dá, diz quanto falta.
+- **Quem morre faz falta.** O velório é no ano em que acontece, e a criança que ficou precisa de alguém que a crie.
+- **As contas do ano se explicam** numa linha só delas, e só quando algo mudou.
+- **As pessoas da sua vida têm a vez.** O pedido de padrinho, o segredo de família e a briga do casal agora acontecem. Magoar de novo quem ainda está magoado dói quase o dobro, e pode acabar em rompimento.
+- **O diploma abre a porta no ano dele,** e o emprego oferecido numa cena é um emprego de verdade.
+- **O dia do sonho não fica na fila.** Um em cada cinco sonhos realizados ficava sem a sua cena.
+- **Menos repetição.** O jogo procura uma frase que a sua vida ainda não leu.
+
+**Para testar:** forme-se, mude para Boston ou Lisboa, more uns dez anos lá e abra a folha País.
+
+**O que ainda não veio:** nascer antes da Independência.
 
 ## O que funciona jogando · 28/12/2026
 

@@ -773,7 +773,7 @@
   },
   {
     "id": "a_diretora_e_a_obra",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 3,
     "condicoes": {
       "empresa.valor": true
     },

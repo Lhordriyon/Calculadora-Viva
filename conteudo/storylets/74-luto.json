@@ -306,7 +306,7 @@
   {
     "id": "a_hora_da_visita",
     "onde": "qualquer",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 0,
     "repetivel": true,
     "intervalo": 3,
     "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo"],
@@ -414,7 +414,7 @@
   {
     "id": "a_casa_que_te_recebeu",
     "idade": [21, 55],
-    "peso": 25,
+    "peso": 230,
     "condicoes": { "marcas": ["casa_nova"] },
     "texto": "A casa que te recebeu quando você ficou só está com [infiltração no teto da sala|a geladeira amarrada com barbante|o telhado pedindo para cair]. Ninguém pediu nada. Só comentaram, olhando para outro lado.",
     "resumo": "soube que a casa que te recebeu precisava de conserto",

@@ -665,7 +665,7 @@ export const ETAPAS_DO_ANO = [
     id: 'pesquisa',
     nome: 'a pesquisa: a tecnologia do país vira descoberta (a cura, o satélite, a patente) ou fuga de cérebros, e o que se inventou, somado, muda a época',
     // O texto da notícia concorda com quem joga (eu.genero).
-    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'pais.crenca', 'pais.inflacao', 'pais.violencia', 'pais.pobreza', 'pais.educacao', 'pais.fr_*', 'lugar.nome', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
+    le: ['pais.tecnologia', 'pais.governo', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'pais.crenca', 'pais.inflacao', 'pais.violencia', 'pais.pobreza', 'pais.educacao', 'pais.fr_*', 'lugar.nome', 'lugar.exterior', 'eu.popularidade', 'eu.genero', ...POLITICAS_DO_PAIS],
     escreve: ['pais.tecnologia', 'pais.saude', 'pais.aprovacao', 'pais.saber', 'pais.epoca', 'pais.crenca', 'eu.popularidade', 'agenda'],
   },
   {

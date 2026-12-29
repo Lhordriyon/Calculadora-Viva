@@ -374,7 +374,7 @@
   },
   {
     "id": "a_primeira_segunda_feira",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 2,
     "trechos": {
       "segunda": [
         { "se": { "marcaHa": [{ "marca": "aposentado", "min": 2 }] }, "texto": "A aposentadoria já fez aniversário, e o corpo não soube. Segunda-feira, você acordou às seis, fez o café e sentou, pront{o|a}." },
@@ -554,7 +554,7 @@
         }
       ]
     },
-    "peso": 13,
+    "peso": 105,
     "tensao": 2,
     "texto": "Chegou uma carta do hemocentro, sem nome, como manda a regra: \"a bolsa daquele dia foi para uma cirurgia. Hoje fiz sete anos. A minha mãe que está escrevendo\".",
     "resumo": "recebeu a carta de quem ganhou o seu sangue",
@@ -655,7 +655,7 @@
     "emCasa": true,
     "perto": true,
     "onde": "qualquer",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 7,
     "ator": [
       "filho"
     ],
@@ -755,7 +755,7 @@
   {
     "id": "a_giria_de_volta",
     "onde": "qualquer",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 5,
     "ator": [
       "filho"
     ],

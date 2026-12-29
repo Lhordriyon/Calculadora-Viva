@@ -382,6 +382,7 @@
   },
   {
     "id": "ferias_do_dono",
+    "peso": 1.7,
     "idade": [25, 85],
     "condicoes": { "empresa.dependencia": { "min": 70 }, "empresa.valor": { "min": 300000 } },
     "texto": "Primeira semana de férias em [quatro|seis|nove] anos. No terceiro dia, {empresa:o|a} {empresa} parou: ninguém sabia se podia assinar nada sem você.",
@@ -413,7 +414,7 @@
     ]
   },
   {
-    "id": "carta_branca", "peso": 16,
+    "id": "carta_branca", "peso": 35,
     "idade": [25, 85],
     "condicoes": { "empresa.dependencia": { "min": 45 }, "empresa.valor": { "min": 20000000 } },
     "texto": "Quem dirige a maior área d{empresa:o|a} {empresa} pediu carta branca: orçamento próprio, equipe própria e você longe das reuniões dela.",
@@ -474,7 +475,7 @@
   {
     "id": "quem_manda_se_voce_faltar",
     "idade": [55, 95],
-    "peso": 58,
+    "peso": 190,
     "condicoes": { "empresa.dependencia": { "min": 60 }, "empresa.valor": { "min": 50000000 } },
     "texto": "Um investidor faz a pergunta que ninguém faz: \"Se você morrer amanhã, quem manda n{empresa:o|a} {empresa}?\" O silêncio na sala responde por todo mundo.",
     "resumo": "ouviu de um investidor que ninguém mandaria na empresa sem você",
@@ -497,7 +498,7 @@
   },
   {
     "id": "a_empresa_anda_sozinha",
-    "peso": 40, "idade": [25, 99],
+    "peso": 165, "idade": [25, 99],
     "condicoes": { "empresa.dependencia": { "max": 25 }, "empresa.valor": { "min": 5000000 } },
     "texto": "{empresa:O|A} {empresa} atravessou uma crise inteira, com recall, CPI e tudo, sem te ligar nenhuma vez. Você soube pelo jornal, e sorriu.",
     "resumo": "viu a própria empresa atravessar uma crise sem precisar de você",

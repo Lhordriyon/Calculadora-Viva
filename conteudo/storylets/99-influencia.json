@@ -17,7 +17,7 @@
   {
     "id": "o_partido_bate_na_porta",
     "idade": [25, 85],
-    "peso": 3,
+    "peso": 4.0,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "patrimonio": { "max": 1000000000 }, "marcas": ["conquista_voz"] },
@@ -32,7 +32,7 @@
   {
     "id": "o_conselho_te_chama",
     "idade": [25, 90],
-    "peso": 6,
+    "peso": 11,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "patrimonio": { "max": 1000000000 }, "marcas": ["conquista_mercado"], "empresa.valor": true },

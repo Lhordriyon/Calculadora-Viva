@@ -25,6 +25,7 @@ import { abrirPromissoria, fecharPromissoria, pagarPromissoria, promissoriasCom,
 import { inteiro } from './rng.ts';
 import { empregarPorEfeito } from './carreira.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
+import { magoaQueDoi } from './regras.ts';
 
 export interface ContextoEfeito {
   /** Entrada do livro que está sendo escrita (vira a causa das qualidades e agendamentos). */
@@ -146,7 +147,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
       if (ent === 'eu' && def.sistema === 'dinheiro' && campo === 'dinheiro') movimentar(e, reg, { dinheiro: valor, contraparte });
       // O valor da empresa que já é negócio anda pelo negócio (negocio.ts): o ganho vira estrutura, a perda sai do caixa.
       else if (campo === 'valor' && e.entidades[ent]!.tipo === 'empresa' && e.entidades[ent]!.n['capacidade'] !== undefined) valorNaEmpresa(e, c, reg, ent, valor);
-      else somar(e, reg, ent, campo, valor, undefined, p);
+      else somar(e, reg, ent, campo, campo === 'magoa' ? magoaQueDoi(e.entidades[ent]!.n['magoa'] ?? 0, valor) : valor, undefined, p);
     } else if (typeof valor === 'object' && 'definir' in valor) {
       if (typeof valor.definir === 'string') definirTexto(e, reg, ent, campo, valor.definir);
       else definirNumero(e, reg, ent, campo, valor.definir, undefined, p);

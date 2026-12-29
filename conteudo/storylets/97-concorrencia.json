@@ -65,7 +65,7 @@
       18,
       95
     ],
-    "peso": 4,
+    "peso": 25,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": {
@@ -130,7 +130,7 @@
       18,
       95
     ],
-    "peso": 30,
+    "peso": 60,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": {
@@ -194,7 +194,7 @@
       18,
       95
     ],
-    "peso": 11,
+    "peso": 35,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": {
@@ -262,7 +262,7 @@
       18,
       95
     ],
-    "peso": 65,
+    "peso": 85,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": {

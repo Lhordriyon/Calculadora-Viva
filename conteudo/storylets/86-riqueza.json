@@ -40,7 +40,7 @@
       "patrimonio": { "min": 150000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 3,
+    "peso": 8.3,
     "trechos": {
       "quando": [
         { "se": { "marcas": ["pais.crise"] }, "texto": "No meio da crise" },

@@ -3,7 +3,7 @@
     "id": "o_seu_jeito_nele",
     "perto": true,
     "onde": "qualquer",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 4,
     "ator": [
       "filho"
     ],
@@ -565,7 +565,7 @@
         { "texto": "Saíram a pizza de sexta, o conserto do rádio e uma viagem que já tinha nome. Na geladeira ficou só o papel, preso por um ímã de uma pizzaria." }
       ]
     },
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 2,
     "tensao": 2,
     "texto": "Você achou o papel onde tinha anotado o plano: {eu.plano_apertado}. Do lado, com a letra de anos atrás, um prazo. Você fez a conta no verso, com o ritmo de agora. Fez de novo, devagar, e deu a mesma coisa.",
     "resumo": "fez a conta do plano, e ela não fechou",
