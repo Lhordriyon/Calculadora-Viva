@@ -2390,3 +2390,5 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-476 · Ninguém se aposenta no meio do mandato (feita):** a deputada pedia o benefício aos 65 e votava no plenário aos 67. A pergunta espera o mandato acabar, e os anos de mandato contam para o INSS.
 - **I-477 · A causa do ciclo é de quem governa o país (feita):** a obra da prefeita virava a causa do crescimento do Brasil. Só o presidente empurra a economia do país, e a notícia só cita empurrão com força para isso (`pais.ts › causasDaVirada`).
 - **I-478 · A votação diz o que está em votação (feita):** a cena do plenário era a mesma frase em todo mandato. Agora há onze assuntos, por cargo.
+- **I-479 · Quem herda diz em que trabalha (feita):** a abertura dizia idade, par e filhos, e quinze anos depois a pessoa "subia de cargo: agora é cabo". A profissão entra na primeira frase (`herdeiro.ts`).
+- **I-480 · Quem mora junto não "para de marcar" (feita):** o fim devagar de um casal de anos é o sofá, a mala e a chave na geladeira. E o bico na empresa do amigo que ficou rico não apaga a profissão de quem o pegou.

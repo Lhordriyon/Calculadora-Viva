@@ -12,6 +12,10 @@
         { "se": { "marcaHa": [{ "marca": "namoro", "min": 7 }] }, "texto": "[Depois de tantos anos, a casa ficou silenciosa de um jeito novo.|Vocês dividem a cama, as contas e a senha da internet, e quase mais nada.|Faz tempo que você e {ator} só combinam horário.]" },
         { "texto": "O namoro esfriou." }
       ],
+      "devagar": [
+        { "se": { "marcaHa": [{ "marca": "namoro", "min": 5 }] }, "texto": "[Ninguém terminou. Primeiro foi o sofá, depois uma mala na casa da mãe, depois a chave em cima da geladeira. Um dia, já tinha acabado.|Ninguém disse a palavra. {ator} levou os livros numa semana e as plantas na outra. O que sobrou na estante eram os seus.]" },
+        { "texto": "Ninguém terminou. Vocês pararam de marcar, depois de responder, depois de lembrar. Um dia, já tinha acabado." }
+      ],
       "sinal": [
         { "se": { "ator.magoa": { "min": 20 } }, "texto": "A briga de domingo ainda não acabou: só mudou de cômodo." },
         { "se": { "ator.traco": "ambicioso" }, "texto": "{ator} fala mais do trabalho do que de vocês d{nos:ois|uas}." },
@@ -52,7 +56,7 @@
         "texto": "Deixar morrer devagar",
         "resumo": "deixou o namoro com {ator} morrer devagar", "costume": "ausente",
         "resultado": {
-          "texto": "Ninguém terminou. Vocês pararam de marcar, depois de responder, depois de lembrar. Um dia, já tinha acabado.",
+          "texto": "{devagar}",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 14, "ator.confianca": -8, "felicidade": -3 }
         }
       }

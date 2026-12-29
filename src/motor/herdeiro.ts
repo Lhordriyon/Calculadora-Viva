@@ -748,6 +748,8 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     neto ? `${f ? 'mãe' : 'pai'} de ${neto.nome}, ${e.ano - neto.nascimento!}` : '',
   ].filter(Boolean);
   const vida = familia.length ? `, ${familia.join(' e ')}` : '';
+  // Quem começa aos 24 já trabalha em alguma coisa: sem isso, a promoção a cabo aparecia do nada quinze anos depois.
+  const oficio = (eu.n['renda'] ?? 0) > 0 && eu.t['ocupacao'] && !eu.q['aposentado'] ? `, ${eu.t['ocupacao']}` : '';
   // A causa da morte foi escrita na vida anterior; quem era "Enzo" lá é "você" aqui.
   const causa = (antiga.morte?.causa ?? '').replace(new RegExp(`\\b${filho.nome}\\b`, 'g'), 'você');
   const fecho =
@@ -766,7 +768,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   }
   const herdouSonho = sonhoHerdado ? ` E deixou um sonho para você terminar: ${sonhoHerdado.objetivo}.` : '';
   const memoria = lembranca && neto ? ` Ficou na família ${lembranca.objeto} da infância de ${neto.nome}.` : '';
-  abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${memoria}${herdouSonho}${ondeMora ? ` ${ondeMora}` : ''} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
+  abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${oficio}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${memoria}${herdouSonho}${ondeMora ? ` ${ondeMora}` : ''} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
   abertura.resumo = espolio.deixou >= 1 ? `herdou ${formatarDinheiro(espolio.deixou)} da família` : 'começou sem herança';
   // Quem está na vida nova ganha número e ocupação desde o começo dela (a identidade de pessoas).
   // Na vida nova, cada pessoa ganha número de novo (o livro antigo ficou para trás, e com ele quem ocupou cada papel).

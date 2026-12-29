@@ -356,11 +356,13 @@
         }
       },
       {
-        "texto": "Pedir uma vaga na empresa nova",
-        "resumo": "pediu emprego para {ator} que ficou ric{ator:o|a}",
+        "texto": "Pedir um serviço extra na empresa nova",
+        "resumo": "pediu serviço para {ator}, que ficou ric{ator:o|a}",
+        "condicoes": { "renda": { "min": 1 } },
+        "soSeCabe": true,
         "teste": { "chance": 0.5 },
         "sucesso": {
-          "texto": "{ator} te contratou para tocar um dos negócios. A amizade virou sociedade, e por enquanto as duas vão bem.",
+          "texto": "{ator} te pôs para cuidar de um dos negócios, de noite e aos sábados, sem largar o que você já faz. A amizade ganhou planilha, e por enquanto as duas vão bem.",
           "efeitos": { "rendaFator": 1.3, "ator.vinculo": 2 }
         },
         "fracasso": {

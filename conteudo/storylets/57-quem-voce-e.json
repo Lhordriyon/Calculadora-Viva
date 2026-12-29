@@ -604,7 +604,7 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 7,
-    "texto": "{ator} disse que você esqueceu de onde veio. [Foi quando você chegou de carro novo na rua de sempre.|Foi depois de você comentar o preço de um vinho.|Foi quando você não reconheceu o filho da vizinha que já carregou no colo.]",
+    "texto": "{ator} disse que você esqueceu de onde veio. [Foi quando você chegou de carro novo na rua de sempre.|Foi depois de você comentar o preço de um vinho.|Foi porque você perguntou se tinha manobrista no churrasco.|Foi quando você mandou alguém no seu lugar, com um presente e um cartão.|Foi quando você disse \"lá em casa\" e ninguém ali sabia onde era.|Foi quando você não reconheceu o filho da vizinha que já carregou no colo.]",
     "resumo": "{ator} disse que você mudou",
     "escolhas": [
       {
