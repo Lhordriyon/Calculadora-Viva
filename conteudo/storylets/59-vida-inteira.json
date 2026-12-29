@@ -178,7 +178,7 @@
         "texto": "Chamar os amigos da praça para um café",
         "resumo": "levou os amigos da praça ao café na casa de {ator}",
         "resultado": {
-          "texto": "Vieram cinco, com bolo. Discutiram o mesmo jogo de 1982 até escurecer, e {ator} acompanhou cada um ao portão.",
+          "texto": "Vieram cinco, com bolo. Discutiram o mesmo jogo perdido até escurecer, e {ator} acompanhou cada um ao portão.",
           "efeitos": {
             "ator.vinculo": 5,
             "ator.magoa": -5,

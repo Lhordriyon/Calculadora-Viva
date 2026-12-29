@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20vida%20lida%20at%C3%A9%20o%20fim-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1630-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1632-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -32,6 +32,8 @@ Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteira
 - **Curso técnico.** Eletrotécnica, enfermagem ou cozinha: dois anos à noite, de graça. O diploma abre a vaga e já põe você no segundo cargo.
 - **Uma cena, uma vez.** O fundo da família não aparece de novo com o pai depois de a mãe já ter entregado.
 - **O bolão da firma.** Toda sexta, dona Neide passa com o envelope. Uma segunda-feira, a contabilidade inteira falta.
+- **O prazo de um sonho espera quem já está a caminho.** Quem está na faculdade não lê mais que o diploma "ficou só na ideia".
+- **Cada notícia com a sua causa.** Um bom ano lá fora não é mais contado como crise.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 
 **Para testar:** forme-se, mude para Boston ou Lisboa, more uns dez anos lá e abra a folha País.

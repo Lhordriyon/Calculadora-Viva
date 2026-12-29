@@ -1541,7 +1541,7 @@
           "resumo": "entregou um trabalho de conclusão comprado"
         },
         "fracasso": {
-          "texto": "O professor reconheceu: tinha escrito metade daquilo, em 2009. Ele pediu para você ler em voz alta.",
+          "texto": "O professor reconheceu: tinha escrito metade daquilo, no doutorado. Ele pediu para você ler em voz alta.",
           "efeitos": {
             "dinheiro": -1800,
             "eu.notas": -22,

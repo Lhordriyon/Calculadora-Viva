@@ -369,7 +369,7 @@
         "texto": "Levar uma caixa para casa",
         "resumo": "levou para casa os livros da biblioteca",
         "resultado": {
-          "texto": "Quarenta livros. Dentro de um deles, uma lista de compras de 1998 e uma flor seca.",
+          "texto": "Quarenta livros. Dentro de um deles, uma lista de compras com outra moeda e uma flor seca.",
           "efeitos": {
             "inteligencia": 3,
             "felicidade": 1

@@ -724,7 +724,7 @@
     "idade": [28, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["casa_propria"] },
     "peso": 12,
-    "texto": "A casa está pedindo reforma: [o banheiro é de 1990|a cozinha não fecha a porta do armário|o piso range em três lugares|a infiltração tem nome e personalidade].",
+    "texto": "A casa está pedindo reforma: [o banheiro é do dono anterior do dono anterior|a cozinha não fecha a porta do armário|o piso range em três lugares|a infiltração tem nome e personalidade].",
     "resumo": "teve que decidir uma reforma em casa",
     "escolhas": [
       {

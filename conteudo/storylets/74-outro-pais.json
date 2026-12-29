@@ -108,7 +108,7 @@
           "chance": 0.45
         },
         "sucesso": {
-          "texto": "Oitenta capítulos depois, você fala como uma vilã rica de 1998. Entendem tudo, e atendem mais rápido.",
+          "texto": "Oitenta capítulos depois, você fala como uma vilã rica de novela. Entendem tudo, e atendem mais rápido.",
           "efeitos": {
             "felicidade": 2.5,
             "inteligencia": 1,

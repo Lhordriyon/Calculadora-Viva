@@ -64,6 +64,33 @@ describe('os projetos (Ω3)', () => {
     expect(porqueDe(fim, new Map(e.historico.map((x) => [x.id, x])))?.texto).toBe('você pôs na cabeça comprar a casa própria');
   });
 
+  it('quem já está a caminho não perde o prazo: a faculdade em curso segura o diploma, e trancar encerra (I-438)', () => {
+    const e = adulto();
+    operar(e, c, { tipo: 'comecar_projeto', id: 'diploma' });
+    ganhar(e, [], 'eu', 'cursando', null);
+    anos(e, 10);
+    expect(projetosAtivos(e, c).map((p) => p.def.id)).toEqual(['diploma']);
+    delete e.entidades['eu']!.q['cursando'];
+    anos(e, 1);
+    expect(e.historico.at(-1)!.ref).toBe('regra:projeto_vencido');
+  });
+
+  it('o amor que veio tarde não vira amor que acabou, e a conta do plano não chega depois do fim dele (I-438)', () => {
+    const e = adulto();
+    ganhar(e, [], 'eu', qualidadeDoProjeto('amor_da_vida'), null);
+    ganhar(e, [], 'eu', 'namoro', null);
+    anos(e, 40);
+    expect(e.historico.findLast((h) => h.ref === 'regra:projeto_vencido')!.resumo).toBe('achou o amor mais tarde do que tinha sonhado');
+    const outro = adulto();
+    operar(outro, c, { tipo: 'comecar_projeto', id: 'diploma' });
+    outro.historico.at(-1)!.instancia = 'projeto:diploma#aviso';
+    outro.historico.at(-1)!.ref = 'pronoia:avisou';
+    outro.agenda.push({ evento: 'a_conta_do_plano', ano: outro.ano + 1, origem: outro.historico.at(-1)!.id });
+    ganhar(outro, [], 'eu', 'formado', null);
+    anos(outro, 1);
+    expect(outro.agenda.some((x) => x.evento === 'a_conta_do_plano')).toBe(false);
+  });
+
   it('o prazo passado vira fracasso; desistir é operação, com o texto da desistência', () => {
     const e = adulto();
     operar(e, c, { tipo: 'comecar_projeto', id: 'primeiro_milhao' });

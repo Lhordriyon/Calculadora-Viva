@@ -28,6 +28,9 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **O diploma da saúde é da área** (I-425), e a vaga diz a profissão. A experiência que falhou no laboratório do conselho fica no relatório (I-426).
 - **A mesma cena demora mais a voltar** (I-427): a que você viveu numa das últimas vidas perde a prioridade. Na 5ª vida, menos repetição que na versão anterior.
 - **O curso técnico** (`85-tecnico.json`, `carreira.ts`, I-309): três cursos de dois anos, com prova final em data certa. Vale no lugar da nota exigida, pesa na vaga e define o cargo de entrada.
+- **O plano espera quem está a caminho** (`projetos.ts`, `aCaminho` e `vencidoSe`, I-438): o prazo não vence no meio da faculdade, do namoro ou da empresa que cresce, e o fim diz o que a vida virou. A conta do plano não chega depois que ele acabou.
+- **A crise que afrouxa não é "a crise lá fora chegou aqui"** (`pais.ts`, I-438), e a cobrança da licitação é da obra que se ganhou (duas cenas novas).
+- **Os robôs usam a bolsa** (`robos.ts`, I-438): emitem ações, tentam a oferta hostil com o caixa da empresa e recompram a maioria.
 - **O bolão da firma** (`76-bolao.json`, I-434): quem entrou, quem entrou quando tinha trocado e quem explicou a probabilidade vivem segundas-feiras diferentes.
 - **A urna com mais jeitos de aparecer e os números do país na história** (I-433). A herança passa a ser medida dentro de cada jeito de jogar (I-432).
 - **A cena vivida com uma pessoa não volta com outra** (`storylets.ts`, I-435): o fundo da família chegava pela mãe e, três anos depois, pelo pai. O marco de cada um leva `cadaUm`.

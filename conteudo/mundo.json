@@ -1091,6 +1091,10 @@
       "meta": { "empresa.valor": { "min": 500000 } },
       "prazo": 12,
       "conquista": { "texto": "A empresa que começou como um rabisco num guardanapo vale meio milhão. Você ainda passa o café da equipe, por superstição.", "resumo": "fez o negócio próprio dar certo" },
+      "aCaminho": { "empresa.valor": { "min": 200000 } },
+      "vencidoSe": [
+        { "se": { "empresa.valor": true }, "texto": "Doze anos, e a empresa não chegou ao tamanho da planilha. Ela abre todo dia, paga quem trabalha e cabe numa rua só. A planilha é que era grande.", "resumo": "ficou com um negócio menor do que tinha planejado" }
+      ],
       "vencido": { "texto": "Doze anos de planilha e de \"agora vai\", e o negócio próprio não foi. A planilha, pelo menos, ficou ótima.", "resumo": "não fez o negócio próprio dar certo no prazo que se deu" },
       "desistencia": { "texto": "Você desistiu do negócio próprio. Carteira assinada também é um jeito de viver, e com décimo terceiro.", "resumo": "desistiu do negócio próprio" }
     },
@@ -1165,6 +1169,7 @@
       "meta": { "marcas": ["casado"] },
       "prazo": 10,
       "conquista": { "texto": "Teve choro, teve tio dançando sozinho e teve sim. Você casou, e ainda acha estranho dizer \"meu marido\" ou \"minha mulher\" em voz alta.", "resumo": "casou, como queria" },
+      "aCaminho": { "marcas": ["namoro"] },
       "vencido": { "texto": "Dez anos querendo casar, e a vida foi passando com convite dos outros na geladeira.", "resumo": "não casou no prazo que se deu" },
       "desistencia": { "texto": "Você desistiu de casar. Descobriu que dá para viver bem dos dois jeitos, e escolheu o outro.", "resumo": "desistiu de casar" }
     },
@@ -1182,7 +1187,8 @@
       ],
       "meta": { "marcas": ["formado"] },
       "prazo": 8,
-      "conquista": { "texto": "Você subiu no palco da formatura de beca, e a família gritou o seu nome como em final de campeonato. O diploma foi para a parede, torto, e ficou torto.", "resumo": "tirou o diploma" },
+      "conquista": { "texto": "Você riscou \"tirar o diploma\" da lista que andava na carteira. O papel estava mole de tanto dobrar, e aquela era a linha mais antiga.", "resumo": "tirou o diploma" },
+      "aCaminho": { "marcas": ["cursando"] },
       "vencido": { "texto": "Oito anos depois de decidir, o diploma continua só uma ideia. A mochila ficou no armário, pronta.", "resumo": "não tirou o diploma no prazo que se deu" },
       "desistencia": { "texto": "Você trancou o sonho do diploma, como quem tranca a matrícula. Talvez um dia.", "resumo": "desistiu do diploma" }
     },
@@ -1283,6 +1289,10 @@
       "prazo": 40,
       "conquista": {"texto": "Bodas de prata. Na festa, alguém pediu o segredo, e vocês d{nos:ois|uas} responderam ao mesmo tempo coisas diferentes, e riram da mesma coisa.", "resumo": "realizou o sonho de um amor para a vida toda"},
       "nemComecou": "O amor de cinema não apareceu, ou apareceu e ninguém avisou. Você aprendeu a fazer café para uma pessoa só, e o café é bom.",
+      "aCaminho": { "marcaHa": [{ "marca": "casado", "min": 8 }] },
+      "vencidoSe": [
+        { "se": { "algumaMarca": ["namoro", "casado"] }, "texto": "Você contou os anos que faltam para as bodas de prata, e a conta passou do prazo que tinha se dado. O amor veio tarde. Mas veio, e agora está na cozinha, perguntando se você quer café.", "resumo": "achou o amor mais tarde do que tinha sonhado" }
+      ],
       "vencido": {"texto": "O amor de cinema não ficou para a vida inteira. Ficaram as fotos, as músicas e a certeza de que você amou de verdade.", "resumo": "viu o amor para a vida toda ficar no meio do filme"},
       "desistencia": {"texto": "Você desistiu de esperar o amor de cinema. Passou a gostar mais dos filmes do que dos roteiros da vida.", "resumo": "desistiu do sonho de um amor para a vida toda"}
     },
@@ -4408,10 +4418,10 @@
       "A última conversa de vocês foi uma briga. Ela fica tocando na sua cabeça, palavra por palavra."
     ],
     "longe": [
-      "Fazia {ator.sem_contato} anos que vocês não se falavam, e agora não dá mais.",
+      "Fazia {ator.sem_contato} anos que vocês não conversavam de verdade, e agora não dá mais.",
       "Você soube pelo grupo da família. Fazia {ator.sem_contato} anos que não ligava.",
       "Você ia ligar. Fazia {ator.sem_contato} anos que ia ligar.",
-      "{ator.sem_contato} anos sem se falar. No celular, a última mensagem era um parabéns, com atraso.",
+      "{ator.sem_contato} anos sem uma conversa de verdade. No celular, a última mensagem era um parabéns, com atraso.",
       "Ninguém mais lembrava por que vocês tinham parado de se falar. Nem você."
     ],
     "perto": [

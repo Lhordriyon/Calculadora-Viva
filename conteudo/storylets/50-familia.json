@@ -173,7 +173,7 @@
         "condicoes": { "patrimonio": { "min": 15000 } },
         "bloqueio": "o tratamento custa mais do que você tem",
         "resultado": {
-          "texto": "O plano de saúde cobriu metade; você cobriu o resto. O exame saiu em dois dias.",
+          "texto": "O hospital parcelou metade; a outra metade foi à vista, sua. O exame saiu em dois dias.",
           "efeitos": { "dinheiro": -12000, "ator.saude": 12, "ator.vinculo": 6 }
         }
       },

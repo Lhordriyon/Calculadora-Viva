@@ -18,7 +18,7 @@ import type { EscolhaDeFrente } from './frente-operar.ts';
 import { passoEm, podemComandar } from './nacoes.ts';
 import { proximosPassos } from './proximos.ts';
 import { bonusNaMesa, SALARIOS_DO_DONO } from './salario.ts';
-import { donaDe } from './campos.ts';
+import { caixaSolto, donaDe } from './campos.ts';
 import { formaQueProduz } from './unidades.ts';
 import { AREAS_DA_CIENCIA, AREAS_DA_OBRA, PARCEIROS } from './constantes.ts';
 import { acoesDoVerbo, jaAgiu } from './acoes.ts';
@@ -1000,16 +1000,25 @@ function decidirEmpresa(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng:
       return com ? [{ tipo: 'venderSubsidiaria', empresa: com.id }] : [];
     }
     if (sorte < 0.11 && outras.length > 0) return [{ tipo: 'cuidar', empresa: sortear(rng, outras).id }];
+    // Na bolsa, quem joga sem plano também emite ações, tenta a concorrente sem pedir e recompra a maioria (I-438).
+    for (const [ate, tipo] of [[0.19, 'emitir'], [0.31, 'opa'], [0.35, 'recomprar']] as const) {
+      if (sorte < 0.11 || sorte >= ate) continue;
+      const listada = grupo.find((x) => x.q['na_bolsa'] && pode(e, c, { tipo, empresa: x.id }));
+      return listada ? [{ tipo, empresa: listada.id }] : [];
+    }
     return [];
   }
   if (estrategia !== 'arriscada') return [];
   // Na bolsa (bloco H7), a arriscada não pede: vai pela oferta hostil quando os acionistas tendem a vender (e com menos ainda, se o dono já disse não).
-  if (pode(e, c, { tipo: 'opa' }) && custoDaOpa(e) <= liquido * 0.5 && chanceDaOpa(e, c) >= (donoRecusou(e) ? 0.4 : 0.55)) return [{ tipo: 'opa' }];
+  // O caixa da empresa também paga (a regra já deixava), e um risco de perder a oferta não segura quem é arriscado (I-438).
+  const listada = grupo.find((x) => x.q['na_bolsa'] && pode(e, c, { tipo: 'opa', empresa: x.id }) && custoDaOpa(e, x.id) <= (liquido + caixaSolto(e, x)) * 0.5 && chanceDaOpa(e, c, x.id) >= (donoRecusou(e) ? 0.35 : 0.45));
+  if (listada) return [{ tipo: 'opa', empresa: listada.id }];
   // Compra a concorrente quando ela sai perto do preço justo ou abaixo (a baixa do setor, a rival fraca).
   if (pode(e, c, { tipo: 'adquirir' }) && custoDaAquisicao(e) <= liquido * 0.5 && precoDaAquisicao(e) <= 1.15) return [{ tipo: 'adquirir' }];
   // Na bolsa, com mais pedido que estrutura ou com a economia em alta, emite ações em vez de esperar o caixa (bloco H7): é
   // quem perde a maioria, e quem recebe a oferta de fora.
-  if (((emp.n['ocupacao'] ?? 1) > 1.1 || momentoDoPais(e).id === 'expansao') && pode(e, c, { tipo: 'emitir', empresa: emp.id })) return [{ tipo: 'emitir', empresa: emp.id }];
+  const emissora = grupo.find((x) => x.q['na_bolsa'] && ((x.n['ocupacao'] ?? 1) > 1.1 || momentoDoPais(e).id === 'expansao') && pode(e, c, { tipo: 'emitir', empresa: x.id }));
+  if (emissora) return [{ tipo: 'emitir', empresa: emissora.id }];
   if (momentoDoPais(e).id === 'expansao') {
     const bolsa = grupo.find((x) => pode(e, c, { tipo: 'abrirCapital', empresa: x.id }));
     if (bolsa) return [{ tipo: 'abrirCapital', empresa: bolsa.id }];

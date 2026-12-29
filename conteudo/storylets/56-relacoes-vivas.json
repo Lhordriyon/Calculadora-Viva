@@ -124,7 +124,7 @@
     "idade": [16, 110],
     "condicoes": { "semMarcas": ["ator.ausente", "ator.rompido"], "ator.traco": ["brigao", "rigido", "mao_fechada", "gastador", "ausente", "ambicioso"], "ator.idade": { "min": 16 } },
     "intervalo": 4,
-    "texto": "[Você cansou e falou tudo o que estava entalado sobre o jeito de {ator}. Saiu de uma vez, sem ensaio.|Começou por causa de um copo fora do lugar. Quando você viu, estava falando de dez anos com {ator}.|Você ensaiou no chuveiro a semana toda e disse a {ator} tudo na ordem errada.|{ator} perguntou se estava tudo bem. Desta vez, você respondeu que não, e por quê.]",
+    "texto": "[Você cansou e falou tudo o que estava entalado sobre o jeito de {ator}. Saiu de uma vez, sem ensaio.|Começou por causa de um copo fora do lugar. Quando você viu, estava cobrando de {ator} coisas de dez anos atrás.|Você ensaiou no chuveiro a semana toda e disse a {ator} tudo na ordem errada.|{ator} perguntou se estava tudo bem. Desta vez, você respondeu que não, e por quê.]",
     "resumo": "disse umas verdades a {ator}",
     "teste": { "decide": "ouvir" },
     "sucesso": {

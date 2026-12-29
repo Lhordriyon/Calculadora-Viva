@@ -168,7 +168,7 @@
         "texto": "Ouvir as histórias dos mais velhos",
         "resumo": "ouviu as histórias dos vizinhos no apagão", "costume": "crianca",
         "resultado": {
-          "texto": "Seu Zé contou da enchente de 1988 pela décima vez. Você descobriu que gostava de histórias.",
+          "texto": "Seu Zé contou da enchente grande pela décima vez. Você descobriu que gostava de histórias.",
           "efeitos": { "inteligencia": 2, "felicidade": 2 }
         }
       },

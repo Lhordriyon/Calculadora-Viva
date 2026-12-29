@@ -205,7 +205,9 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
   porTxt(e, reg, `licg_${id}`, refDaEmpresa(fiador));
   somar(e, reg, x.id, 'concorrente', -4, 'licitacao');
   // A primeira obra ganha: no ano seguinte, quem espera por ela aparece.
-  if (!e.agenda.some((a) => a.evento === 'a_diretora_e_a_obra') && !e.historico.some((h) => h.ref === 'a_diretora_e_a_obra')) e.agenda.push({ evento: 'a_diretora_e_a_obra', ano: e.ano + 1, origem });
+  // A vala na frente da escola é de quem ganhou obra de chão; quem ganhou serviço (a internet, a merenda, o remédio) recebe quem espera o serviço (I-438).
+  const quemEspera = obra.setor === 'construcao' || ['ferrovia', 'escola', 'hospital'].includes(obra.id) ? 'a_diretora_e_a_obra' : 'a_mulher_da_cadeira';
+  if (!e.agenda.some((a) => a.evento === quemEspera) && !e.historico.some((h) => h.ref === quemEspera)) e.agenda.push({ evento: quemEspera, ano: e.ano + 1, origem });
   let extra = x.t['pais'] ? ' Ela veio de fora e trabalha aqui em consórcio, com gente contratada na região.' : '';
   if (jogadorGoverna(e, c)) {
     somar(e, reg, 'eu', 'popularidade', -6);

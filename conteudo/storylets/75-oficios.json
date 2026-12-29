@@ -171,7 +171,7 @@
         "resumo": "revirou o estoque atrás do número certo",
         "costume": "trabalho",
         "resultado": {
-          "texto": "Estava na caixa errada, embaixo de sandálias de 2009. O gerente viu você sair de lá coberto de pó e, pela primeira vez, soube o seu nome.",
+          "texto": "Estava na caixa errada, embaixo de sandálias que ninguém compra mais. O gerente viu você sair de lá coberto de pó e, pela primeira vez, soube o seu nome.",
           "efeitos": {
             "eu.nome_no_oficio": 7,
             "saude": -0.5,
@@ -853,7 +853,7 @@
         "resumo": "segurou a mão de um paciente até amanhecer",
         "costume": "presente",
         "resultado": {
-          "texto": "Ele falou de uma bicicleta de 1961. Dormiu às cinco. O resto do plantão atrasou, e a sua colega cobriu sem perguntar.",
+          "texto": "Ele falou de uma bicicleta que teve aos nove anos. Dormiu às cinco. O resto do plantão atrasou, e a sua colega cobriu sem perguntar.",
           "efeitos": {
             "eu.nome_no_oficio": 9,
             "felicidade": 3.5,

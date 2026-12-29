@@ -152,6 +152,7 @@ export function operarProjeto(e: EstadoVida, c: Conteudo, op: OperacaoProjeto, r
   }
   const ativo = projetosAtivos(e, c).find((p) => p.def.id === op.id)!;
   const ctx = contexto(e, { ator: ativo.com });
+  esquecerAviso(e, def.id);
   perder(e, reg, 'eu', q);
   if (ativo.com) perder(e, reg, ativo.com, q);
   somar(e, reg, 'eu', 'felicidade', FELICIDADE_DA_DESISTENCIA);
@@ -168,7 +169,8 @@ type Fim = 'conquista' | 'vencido' | 'semTempo';
 
 /** O fim do projeto vira acontecimento, com o começo de causa; a qualidade sai de quem joga e da pessoa. */
 function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
-  const textos = fim === 'conquista' ? p.def.conquista : fim === 'semTempo' ? (p.def.semTempo ?? p.def.vencido) : p.def.vencido;
+  const textos = fim === 'conquista' ? p.def.conquista : fim === 'semTempo' ? (p.def.semTempo ?? p.def.vencido) : (p.def.vencidoSe?.find((x) => atende(x.se, e, p.com)) ?? p.def.vencido);
+  esquecerAviso(e, p.def.id);
   const entrada = novaEntrada(e, {
     tipo: 'evento',
     causa: 'regra',
@@ -282,10 +284,18 @@ function anunciarEtapas(e: EstadoVida, p: ProjetoAtivo): void {
   lancar(e, entrada, []);
 }
 
+/** O plano acabou: a conta que ia chegar sobre ele não chega mais. */
+function esquecerAviso(e: EstadoVida, id: string): void {
+  if (e.agenda.some((a) => a.evento === 'a_conta_do_plano') && planoAvisado(e) === id) e.agenda = e.agenda.filter((a) => a.evento !== 'a_conta_do_plano');
+}
+
+/** Já a caminho da meta (na faculdade, com a empresa andando): o prazo espera. */
+export const aCaminho = (e: EstadoVida, p: Pick<ProjetoAtivo, 'def' | 'com'>): boolean => p.def.aCaminho !== undefined && atende(p.def.aCaminho, e, p.com);
+
 /** O beco sem saída (pronoia.ts): perto do prazo, com o ritmo de hoje sem chegar, a conta aparece enquanto dá para mudar. */
 function avisarDoPrazo(e: EstadoVida, c: Conteudo, p: ProjetoAtivo): void {
   const falta = prazoDe(e, p.def) - (e.ano - p.desde);
-  if (falta < PRONOIA.avisa[0] || falta > PRONOIA.avisa[1] || !c.porId.has('a_conta_do_plano')) return;
+  if (aCaminho(e, p) || falta < PRONOIA.avisa[0] || falta > PRONOIA.avisa[1] || !c.porId.has('a_conta_do_plano')) return;
   if (e.historico.some((h) => h.ref === 'pronoia:avisou' && e.ano - h.ano < PRONOIA.intervalo)) return;
   const futuro = futuroDaMeta(e, p.def.meta, falta);
   if (futuro?.faixa !== 'fechado') return;
@@ -317,7 +327,7 @@ export function anoDosProjetos(e: EstadoVida, c: Conteudo): void {
     if (p.def.sonho && !atende(p.def.meta, e, p.com)) anunciarEtapas(e, p);
     if (p.com && e.entidades[p.com]!.vivo === false) terminar(e, c, p, 'semTempo');
     else if (atende(p.def.meta, e, p.com)) terminar(e, c, p, 'conquista');
-    else if (e.ano - p.desde >= prazoDe(e, p.def)) terminar(e, c, p, 'vencido');
+    else if (e.ano - p.desde >= prazoDe(e, p.def) && !aCaminho(e, p)) terminar(e, c, p, 'vencido');
     else avisarDoPrazo(e, c, p);
   }
 }

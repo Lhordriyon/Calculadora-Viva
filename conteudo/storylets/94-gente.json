@@ -716,7 +716,7 @@
         "texto": "Ver com a família toda",
         "resumo": "viu a Copa com a família toda", "costume": "crianca",
         "resultado": {
-          "texto": "Pipoca no tapete, a tia rezando e um primo que sabe a escalação de 1994. No gol, o cachorro do vizinho foi parar debaixo da cama.",
+          "texto": "Pipoca no tapete, a tia rezando e um primo que sabe a escalação de uma final que ninguém ali viu. No gol, o cachorro do vizinho foi parar debaixo da cama.",
           "efeitos": { "felicidade": 3, "mae.vinculo": 2 }
         }
       },

@@ -478,6 +478,8 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     const onde = `mundo.json › projetos › ${p.id}`;
     conferirCondicao(p.quando, `${onde} › quando`, p.com, { sistema: 'motor', decide: true });
     conferirCondicao(p.meta, `${onde} › meta`, p.com, { sistema: 'motor', decide: true });
+    if (p.aCaminho) conferirCondicao(p.aCaminho, `${onde} › aCaminho`, p.com, { sistema: 'motor', decide: true });
+    for (const v of p.vencidoSe ?? []) conferirCondicao(v.se, `${onde} › vencidoSe`, p.com, { sistema: 'texto', decide: false });
     p.etapas.forEach((x, i) => {
       conferirCondicao(x.feita, `${onde} › etapa ${i + 1}`, p.com, { sistema: 'texto', decide: false });
       for (const a of x.ajuda ?? []) {
@@ -682,7 +684,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   }
   for (const p of c.mundo.projetos) {
     const onde = `mundo.json › projetos › ${p.id}`;
-    const fins = [p.conquista, p.vencido, p.desistencia, ...(p.semTempo ? [p.semTempo] : [])];
+    const fins = [p.conquista, p.vencido, ...(p.vencidoSe ?? []), p.desistencia, ...(p.semTempo ? [p.semTempo] : [])];
     for (const t of [p.nome, p.objetivo, p.descricao, ...p.etapas.map((x) => x.texto), ...fins.flatMap((f) => [f.texto, f.resumo])]) {
       verificarModelo(t, onde, new Set(), new Set(), marcasDoPapel, erro, p.com);
     }

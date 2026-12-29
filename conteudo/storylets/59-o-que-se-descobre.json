@@ -1065,7 +1065,7 @@
         "texto": "Ir cobrar pessoalmente",
         "resumo": "foi cobrar a encomenda na porta da rede de lojas",
         "resultado": {
-          "texto": "Você esperou quatro horas numa sala com revistas de 2019. Pagaram, e não ligaram nunca mais.",
+          "texto": "Você esperou quatro horas numa sala com revistas de cinco anos antes. Pagaram, e não ligaram nunca mais.",
           "efeitos": {
             "empresa.tracao": -1,
             "saude": -1,

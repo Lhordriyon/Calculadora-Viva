@@ -1154,6 +1154,10 @@ export const Mundo = z.strictObject({
       /** Os fins: a conquista, o prazo vencido, a desistência e, com alguém, a pessoa que morreu antes; o resumo completa "aos N, você…". */
       conquista: z.strictObject({ texto: z.string(), resumo: z.string() }),
       vencido: z.strictObject({ texto: z.string(), resumo: z.string() }),
+      /** O fim do prazo quando a vida está em outro ponto (quem ama tarde não perdeu o amor): o primeiro que valer troca o texto. */
+      vencidoSe: z.array(z.strictObject({ se: Condicoes, texto: z.string(), resumo: z.string() })).min(1).optional(),
+      /** Já a caminho: enquanto vale, o prazo não vence (quem está na faculdade não perdeu o diploma). */
+      aCaminho: Condicoes.optional(),
       /** O prazo que venceu sem nenhuma etapa feita: quem nunca começou não passou quarenta anos tentando. */
       nemComecou: z.string().optional(),
       desistencia: z.strictObject({ texto: z.string(), resumo: z.string() }),

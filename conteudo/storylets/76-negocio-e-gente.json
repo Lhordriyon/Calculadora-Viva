@@ -772,6 +772,64 @@
     ]
   },
   {
+    "id": "a_mulher_da_cadeira",
+    "apenasAgendado": true, "vence": 3,
+    "condicoes": { "empresa.valor": true },
+    "texto": "No papel, o contrato que você ganhou do governo está em dia. Na rua, ainda não chegou. Uma mulher trouxe uma cadeira de casa, pôs na frente {empresa:do|da} {empresa} e sentou. Disse que esperar, ela sabe.",
+    "resumo": "recebeu a mulher que esperava o serviço prometido",
+    "escolhas": [
+      {
+        "texto": "Começar pela rua dela, este mês",
+        "resumo": "começou a entrega pela rua da mulher da cadeira",
+        "resultado": {
+          "texto": "O gerente refez o mapa inteiro, resmungando. Na semana da entrega, apareceram onze cadeiras.",
+          "efeitos": { "empresa.tracao": -2, "empresa.marca": 4, "eu.influencia": 2, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Mostrar a ela o cronograma",
+        "resumo": "mostrou o cronograma à mulher da cadeira",
+        "resultado": {
+          "texto": "Ela pôs os óculos e leu tudo. Achou o próprio bairro na última página, dobrou a folha e levou, com a cadeira.",
+          "efeitos": { "empresa.tracao": 2, "empresa.marca": -2, "inteligencia": 1, "agendar": [{ "evento": "a_cadeira_de_volta", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Sentar ao lado e perguntar",
+        "resumo": "sentou ao lado da mulher que esperava o serviço",
+        "resultado": {
+          "texto": "Ela contou quem mais estava esperando, casa por casa. Você anotou nas costas de um contrato, e a lista ficou melhor que o contrato.",
+          "efeitos": { "empresa.qualidade": 3, "empresa.tracao": -1, "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cadeira_de_volta",
+    "apenasAgendado": true,
+    "condicoes": { "empresa.valor": true },
+    "texto": "A cadeira voltou para a frente {empresa:do|da} {empresa}, com a mesma mulher e a mesma folha, agora gasta na dobra. Ela apontou a última página. A data era hoje.",
+    "resumo": "viu a mulher da cadeira voltar no dia marcado",
+    "escolhas": [
+      {
+        "texto": "Ir com ela ver o serviço ligar",
+        "resumo": "entregou o serviço no dia que tinha prometido",
+        "resultado": {
+          "texto": "Funcionou na segunda tentativa. Ela não aplaudiu. Foi lá dentro e voltou com café para a equipe inteira.",
+          "efeitos": { "empresa.marca": 4, "empresa.tracao": -1, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Pedir mais um mês",
+        "resumo": "pediu mais um mês à mulher da cadeira",
+        "resultado": {
+          "texto": "Ela tirou uma caneta da bolsa e pediu que você mesmo escrevesse a data nova. Depois arrumou a cadeira num lugar com sombra.",
+          "efeitos": { "empresa.tracao": 1, "empresa.marca": -3, "felicidade": -1 }
+        }
+      }
+    ]
+  },
+  {
     "id": "a_diretora_e_a_obra",
     "apenasAgendado": true, "vence": 3,
     "condicoes": {

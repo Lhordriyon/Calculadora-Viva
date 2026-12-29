@@ -6,7 +6,7 @@ import type { Operacao } from '../motor/carteira.ts';
 import { VERBOS, type Verbo } from '../motor/constantes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { contexto } from '../motor/contexto.ts';
-import { deQuemEraOSonho, etapasDe, nomeDoProjeto, projetosAtivos, projetosPossiveis } from '../motor/projetos.ts';
+import { aCaminho, deQuemEraOSonho, etapasDe, nomeDoProjeto, projetosAtivos, projetosPossiveis } from '../motor/projetos.ts';
 import { futuroDaMeta, prazoDe } from '../motor/pronoia.ts';
 import { MAX_PROJETOS, MAX_SONHOS } from '../motor/regras.ts';
 import { renderizar } from '../motor/texto.ts';
@@ -61,11 +61,12 @@ export function Projetos({ aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Pr
             const { nome } = nomeDoProjeto(vida, p.def, p.com);
             const etapas = etapasDe(vida, p);
             const falta = prazoDe(vida, p.def) - (vida.ano - p.desde);
-            const futuro = futuroDaMeta(vida, p.def.meta, falta);
+            const jaVai = aCaminho(vida, p);
+            const futuro = jaVai ? null : futuroDaMeta(vida, p.def.meta, falta);
             return (
               <div class="projeto" key={p.def.id}>
                 <p>
-                  <b>{p.def.sonho ? '✦ ' : ''}{nome}</b> · {etapas.filter((x) => x.feita).length} de {etapas.length} etapas · {falta > 1 ? `faltam ${anos(falta)}` : 'último ano'}
+                  <b>{p.def.sonho ? '✦ ' : ''}{nome}</b> · {etapas.filter((x) => x.feita).length} de {etapas.length} etapas · {falta > 1 ? `faltam ${anos(falta)}` : jaVai ? 'o prazo espera: você está a caminho' : 'último ano'}
                 </p>
                 {p.def.sonho && (
                   <p class="meta">
