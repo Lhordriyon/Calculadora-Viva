@@ -1,6 +1,7 @@
 [
   {
     "id": "o_degrau_do_onibus",
+    "perto": true,
     "ator": [
       "mae",
       "pai",
@@ -124,6 +125,7 @@
   },
   {
     "id": "o_banco_da_praca",
+    "perto": true,
     "apenasAgendado": true,
     "ator": [
       "mae",
@@ -162,6 +164,7 @@
   },
   {
     "id": "a_janela_da_sala",
+    "perto": true,
     "apenasAgendado": true,
     "ator": [
       "mae",
@@ -212,6 +215,7 @@
   },
   {
     "id": "o_ponto_com_rampa",
+    "perto": true,
     "apenasAgendado": true,
     "ator": [
       "mae",
@@ -249,6 +253,7 @@
   },
   {
     "id": "a_pasta_dos_filhos",
+    "perto": true,
     "ator": [
       "filho"
     ],
@@ -679,6 +684,7 @@
   },
   {
     "id": "as_tres_noites_do_irmao",
+    "perto": true,
     "ator": [
       "irmao"
     ],
@@ -777,6 +783,7 @@
   },
   {
     "id": "a_historia_no_almoco",
+    "perto": true,
     "apenasAgendado": true,
     "ator": [
       "irmao"
@@ -812,6 +819,7 @@
   },
   {
     "id": "o_ano_a_mais",
+    "perto": true,
     "apenasAgendado": true,
     "ator": [
       "irmao"

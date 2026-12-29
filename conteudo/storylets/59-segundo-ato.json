@@ -306,7 +306,7 @@
     "id": "e_agora",
     "onde": "qualquer",
     "apenasAgendado": true,
-    "texto": "Faz um ano que o sonho chegou. [De manhã, você acorda sem pressa pela primeira vez em muito tempo|Numa terça-feira qualquer, você se pega olhando a janela sem pressa nenhuma|No meio de um almoço de domingo, a conversa para e você fica no silêncio], e vem a pergunta que ninguém avisou que viria depois: e agora?",
+    "texto": "Faz {faz} que o sonho chegou. [De manhã, você acorda sem pressa pela primeira vez em muito tempo|Numa terça-feira qualquer, você se pega olhando a janela sem pressa nenhuma|No meio de um almoço de domingo, a conversa para e você fica no silêncio], e vem a pergunta que ninguém avisou que viria depois: e agora?",
     "resumo": "se perguntou o que viria depois do sonho realizado",
     "escolhas": [
       {
@@ -380,7 +380,7 @@
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 2,
-    "texto": "Faz um ano que o sonho chegou, e dinheiro nunca foi o que faltou. Na festa, alguém pergunta qual é o próximo. A mesa fica quieta, e você percebe que a pergunta era de verdade.",
+    "texto": "Faz {faz} que o sonho chegou, e dinheiro nunca foi o que faltou. Na festa, alguém pergunta qual é o próximo. A mesa fica quieta, e você percebe que a pergunta era de verdade.",
     "resumo": "se perguntou o que ainda queria, já tendo quase tudo",
     "escolhas": [
       {
@@ -508,6 +508,7 @@
   },
   {
     "id": "o_seu_sonho_nas_maos",
+    "perto": true,
     "escala": { "referencia": 2000000, "teto": 5000000 },
     "valores": { "preco": 20000 },
     "ator": [

@@ -233,7 +233,7 @@
   {
     "idade": [24, 60],
     "texto": "{filho} [aprendeu a andar de bicicleta|perdeu o primeiro dente|disse que você é chat{o|a}] e você fingiu não se emocionar.",
-    "condicoes": { "marcas": ["pai_mae"] }
+    "condicoes": { "marcas": ["pai_mae"], "filho.vivo": true, "filho.idade": { "min": 5, "max": 8 }, "filho.mora_longe": false }
   },
   {
     "idade": [20, 80],

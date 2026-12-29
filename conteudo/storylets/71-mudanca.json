@@ -34,7 +34,7 @@
   {
     "id": "a_volta_para_casa",
     "apenasAgendado": true,
-    "texto": "Faz um ano que você voltou para {cidade}. A padaria virou farmácia, a sua sala de aula encolheu, e na fila do banco te chamam pelo apelido de escola.",
+    "texto": "Faz {faz} que você voltou para {cidade}. A padaria virou farmácia, a sua sala de aula encolheu, e na fila do banco te chamam pelo apelido de escola.",
     "resumo": "redescobriu {cidade} depois da volta",
     "escolhas": [
       {

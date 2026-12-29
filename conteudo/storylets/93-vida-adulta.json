@@ -8,7 +8,7 @@
     "resumo": "foi chamad{o|a} para a pelada de quinta",
     "trechos": {
       "quem_jura": [
-        { "se": { "amigo.vivo": true }, "texto": "{amigo}" },
+        { "se": { "amigo.vivo": true, "amigo.mora_longe": false }, "texto": "{amigo}" },
         { "texto": "O organizador" }
       ]
     },
@@ -708,6 +708,7 @@
   },
   {
     "id": "filho_quer_carro",
+    "perto": true,
     "ator": ["filho"],
     "idade": [42, 80],
     "condicoes": { "ator.idade": { "min": 18, "max": 26 }, "dinheiro": { "min": 20000 } },

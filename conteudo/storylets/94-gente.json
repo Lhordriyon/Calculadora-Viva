@@ -1,6 +1,6 @@
 [
   {
-    "id": "carona_de_madrugada", "peso": 2,
+    "id": "carona_de_madrugada", "perto": true, "peso": 2,
     "tipo": "npc",
     "ator": ["mae", "pai", "amigo", "filho"],
     "idade": [20, 75],
@@ -38,6 +38,7 @@
   },
   {
     "id": "festa_surpresa_para",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "amor", "amigo", "avo"],
     "idade": [18, 80],
@@ -117,7 +118,7 @@
     ]
   },
   {
-    "id": "celular_dos_pais", "peso": 4,
+    "id": "celular_dos_pais", "perto": true, "peso": 4,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [25, 75],
@@ -240,6 +241,7 @@
   },
   {
     "id": "mae_quer_morar_junto",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [30, 75],
@@ -394,6 +396,7 @@
   },
   {
     "id": "filho_apresenta_namoro",
+    "perto": true,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -506,6 +509,7 @@
   },
   {
     "id": "aposentado_quer_ajudar_na_empresa",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [25, 75],
@@ -540,6 +544,7 @@
   },
   {
     "id": "filho_quer_trabalhar_na_empresa",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [40, 85],
@@ -824,6 +829,7 @@
   },
   {
     "id": "o_quarto_dos_fundos",
+    "perto": true,
     "ator": [
       "mae",
       "pai",

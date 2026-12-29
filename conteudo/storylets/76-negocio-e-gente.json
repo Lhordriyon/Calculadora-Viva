@@ -73,7 +73,7 @@
     "condicoes": {
       "empresa.valor": true
     },
-    "texto": "A empresa de Lúcia completou um ano e mandou a proposta nova: 8% mais cara que a da concorrente. Embaixo, uma linha: “a gente sabe em qual portaria o interfone não funciona”.",
+    "texto": "A empresa de Lúcia completou {faz} e mandou a proposta nova: 8% mais cara que a da concorrente. Embaixo, uma linha: “a gente sabe em qual portaria o interfone não funciona”.",
     "resumo": "recebeu a proposta mais cara da empresa que já tinha sido parte da sua",
     "escolhas": [
       {
@@ -270,6 +270,7 @@
   },
   {
     "id": "a_cadeira_que_ninguem_quer",
+    "perto": true,
     "ator": [
       "filho"
     ],
@@ -480,6 +481,7 @@
   },
   {
     "id": "a_metade_da_historia",
+    "perto": true,
     "ator": [
       "amigo",
       "irmao",

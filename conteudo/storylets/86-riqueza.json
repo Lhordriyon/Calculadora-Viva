@@ -262,7 +262,7 @@
     ]
   },
   {
-    "id": "vaga_na_empresa_dele", "peso": 2,
+    "id": "vaga_na_empresa_dele", "perto": true, "peso": 2,
     "tipo": "npc",
     "ator": ["amigo", "amor"],
     "idade": [20, 60],

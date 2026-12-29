@@ -90,6 +90,7 @@
   },
   {
     "id": "irmaos_brigam",
+    "perto": true,
     "ator": ["filho"],
     "idade": [28, 62],
     "condicoes": { "filhos": { "min": 2 }, "ator.idade": { "min": 6, "max": 17 } },

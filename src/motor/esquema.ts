@@ -444,6 +444,11 @@ export const Storylet = z
     cobra: z.enum(COSTUMES).optional(),
     /** Onde a história cabe: sem isto, só no Brasil; `qualquer`, também em outro país; `fora`, só em outro país. */
     onde: z.enum(['qualquer', 'fora']).optional(),
+    /**
+     * A cena precisa da pessoa ali (a cozinha, o banco do carro, a porta): quem mora em outra cidade não entra no sorteio
+     * dela. A que já estava marcada acontece numa visita, e o texto conta que a pessoa veio (mundo.json › visitas).
+     */
+    perto: z.literal(true).optional(),
     /** A pessoa fez alguma coisa, mas vocês não se falaram (contou de você para a vizinha, bloqueou o seu número): não zera os anos sem contato. */
     semContato: z.literal(true).optional(),
     /** Marco da vida: quando elegível, acontece sem depender do ritmo. */
@@ -1063,6 +1068,8 @@ export const Mundo = z.strictObject({
    */
   /** A terra de cada região (gaia.ts): o que se conta quando a seca, a cheia, a safra ou a epidemia começa e acaba. */
   terra: z.record(z.enum(['seca', 'cheia', 'safra', 'epidemia']), z.strictObject({ comeca: z.array(z.string()).min(4), acaba: z.array(z.string()).min(4) })),
+  /** O que o texto diz quando a cena precisa da pessoa ali e ela mora em outra cidade: veio de visita. */
+  visitas: z.array(z.string()).min(2),
   despedidas: z.strictObject({ magoa: z.array(z.string()).min(2), /** A visita que quem joga prometeu e não deu tempo. */ promessa: z.array(z.string()).min(2), longe: z.array(z.string()).min(2), perto: z.array(z.string()).min(2), /** Perto no afeto, em outra cidade ou país: quem não podia estar lá. */ de_longe: z.array(z.string()).min(2), /** Quem estava perto e não estava doente: não houve despedida. */ de_repente: z.array(z.string()).min(2) }),
   /**
    * O que cada pessoa pode querer da vida (familia.ts › vontadesNoAno). A vontade é a qualidade `id` na pessoa: nasce

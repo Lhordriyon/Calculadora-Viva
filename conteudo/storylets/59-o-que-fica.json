@@ -41,7 +41,7 @@
   {
     "id": "a_cadeira_com_o_seu_nome",
     "apenasAgendado": true,
-    "texto": "Era para ser uma sexta só. Um ano depois, a sala da escola tem uma cadeira com o seu nome numa fita, e o calendário traz você marcad{o|a} até dezembro. Ninguém perguntou. Lúcia mostra a folha, sem graça.",
+    "texto": "Era para ser uma sexta só. {faz} depois, a sala da escola tem uma cadeira com o seu nome numa fita, e o calendário traz você marcad{o|a} até dezembro. Ninguém perguntou. Lúcia mostra a folha, sem graça.",
     "resumo": "descobriu que uma sexta de favor tinha virado obrigação",
     "escolhas": [
       {
@@ -65,7 +65,7 @@
   {
     "id": "meia_hora_sem_ninguem",
     "apenasAgendado": true,
-    "texto": "O rodízio de pais da escola completou um ano. O quadro tem quatro nomes das quatro às cinco e nenhum das cinco às cinco e meia. Lúcia faz um curso à noite e precisa sair às cinco em ponto.",
+    "texto": "O rodízio de pais da escola completou {faz}. O quadro tem quatro nomes das quatro às cinco e nenhum das cinco às cinco e meia. Lúcia faz um curso à noite e precisa sair às cinco em ponto.",
     "resumo": "achou meia hora sem ninguém no rodízio da escola",
     "escolhas": [
       {
@@ -147,7 +147,7 @@
   {
     "id": "a_cobranca_da_escola",
     "apenasAgendado": true,
-    "texto": "Você pagou uma semana para alguém cobrir a meia hora da escola. Um ano depois chega outra cobrança, como se fosse assinatura. Lúcia ainda tem a cópia do recibo, com o “só esta semana” sublinhado.",
+    "texto": "Você pagou uma semana para alguém cobrir a meia hora da escola. {faz} depois chega outra cobrança, como se fosse assinatura. Lúcia ainda tem a cópia do recibo, com o “só esta semana” sublinhado.",
     "resumo": "recebeu a cobrança de uma renovação que não pediu",
     "escolhas": [
       {
@@ -293,7 +293,7 @@
   {
     "id": "quinze_de_quinze",
     "apenasAgendado": true,
-    "texto": "O portão da mata fez um ano, e a escola comemora: todos chegam a tempo, quinze de quinze. Ravi abre o caderno na primeira página. Eram vinte. Ele leu em voz alta os cinco nomes que sumiram.",
+    "texto": "O portão da mata fez {faz}, e a escola comemora: todos chegam a tempo, quinze de quinze. Ravi abre o caderno na primeira página. Eram vinte. Ele leu em voz alta os cinco nomes que sumiram.",
     "resumo": "viu a pontualidade subir enquanto a turma encolhia",
     "escolhas": [
       {
@@ -317,7 +317,7 @@
   {
     "id": "a_volta_do_carrinho",
     "apenasAgendado": true,
-    "texto": "Há um ano a turma da noite sai da feira. Uma vendedora para você e Ravi com o mapa na mão: “Vocês mediram a ida de quem anda leve. Falta medir a volta de quem empurra um carrinho.”",
+    "texto": "Há {faz} a turma da noite sai da feira. Uma vendedora para você e Ravi com o mapa na mão: “Vocês mediram a ida de quem anda leve. Falta medir a volta de quem empurra um carrinho.”",
     "resumo": "ouviu de uma feirante o que faltava no mapa",
     "escolhas": [
       {
@@ -374,7 +374,7 @@
   {
     "id": "o_lote_borrado",
     "apenasAgendado": true,
-    "texto": "Um ano depois, a loja ainda cobra de Odete os pares que faltam. A sua conferência responde: foram 48 novos e 4 consertados. Conserto não é venda, então faltam 12, não 8. Ela pergunta o que dizer.",
+    "texto": "{faz} depois, a loja ainda cobra de Odete os pares que faltam. A sua conferência responde: foram 48 novos e 4 consertados. Conserto não é venda, então faltam 12, não 8. Ela pergunta o que dizer.",
     "resumo": "ajudou Odete a contar a verdade sobre os pares que faltavam",
     "escolhas": [
       {

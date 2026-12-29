@@ -9,7 +9,13 @@
     "idade": [18, 95],
     "condicoes": { "ator.idade": { "min": 18 }, "ator.dinheiro": { "max": 4000 }, "dinheiro": { "min": 6000 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
     "intervalo": 4,
-    "texto": "Você percebeu que o dinheiro de {ator} anda curto [pela geladeira|pelo celular de tela trincada|pelo jeito de mudar de assunto] e ofereceu ajuda, sem rodeio.",
+    "trechos": {
+      "sinal": [
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[pelas ligações cada vez mais curtas|pela passagem que nunca comprava|pelo jeito de mudar de assunto]" },
+        { "texto": "[pela geladeira|pelo celular de tela trincada|pelo jeito de mudar de assunto]" }
+      ]
+    },
+    "texto": "Você percebeu que o dinheiro de {ator} anda curto {sinal} e ofereceu ajuda, sem rodeio.",
     "resumo": "ofereceu ajuda a {ator}",
     "teste": { "decide": "aceitar" },
     "sucesso": {
@@ -26,6 +32,7 @@
   },
   {
     "id": "socorro_com_as_criancas",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "pedir socorro a {ator}",
@@ -51,6 +58,7 @@
   },
   {
     "id": "pede_um_favor_a_voce",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "irmao", "amigo", "filho"],
     "idade": [16, 85],
@@ -90,6 +98,7 @@
   },
   {
     "id": "cupido_do_irmao",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "cupido para {ator}",

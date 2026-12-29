@@ -178,6 +178,7 @@
   },
   {
     "id": "irmao_doente",
+    "perto": true,
     "ator": ["irmao"],
     "idade": [18, 95],
     "peso": 2,
@@ -271,6 +272,7 @@
   },
   {
     "id": "casamento_do_irmao",
+    "onde": "qualquer",
     "ator": ["irmao"],
     "apenasAgendado": true,
     "condicoes": { "semMarcas": ["ator.casado", "ator.rompido"] },
@@ -322,10 +324,11 @@
   },
   {
     "id": "padrinho_do_sobrinho",
+    "onde": "qualquer",
     "ator": ["irmao"],
     "apenasAgendado": true,
     "condicoes": { "semMarcas": ["ator.rompido"] },
-    "texto": "Nasceu o filho de {ator}! Você virou {tio|tia}, e {ator} quer você de {padrinho|madrinha} no batizado de domingo.",
+    "texto": "Nasceu o filho de {ator}! Você virou {tio|tia}, e {ator} quer você de {padrinho|madrinha} no batizado.",
     "resumo": "virou {tio|tia} e foi chamad{o|a} para {padrinho|madrinha} do filho de {ator}",
     "escolhas": [
       {

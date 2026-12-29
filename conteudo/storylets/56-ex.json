@@ -441,7 +441,7 @@
     "ator": ["ex"],
     "idade": [18, 60],
     "peso": 0.5,
-    "condicoes": { "amigo.vivo": true, "semMarcas": ["ator.casou", "amigo.rompido", "ex_com_o_amigo"], "ator.idade": { "min": 18 } },
+    "condicoes": { "amigo.vivo": true, "amigo.mora_longe": false, "semMarcas": ["ator.casou", "amigo.rompido", "ex_com_o_amigo"], "ator.idade": { "min": 18 } },
     "texto": "No churrasco de domingo, {amigo} chegou de mãos dadas com {ator.quem}. Os dois olharam para você ao mesmo tempo, com a mesma cara de quem ensaiou a frase no carro.",
     "resumo": "descobriu que {ator.quem} estava namorando {amigo}",
     "escolhas": [

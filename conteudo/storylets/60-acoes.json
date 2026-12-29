@@ -379,7 +379,7 @@
     "resumo": "jogou bola toda semana",
     "trechos": {
       "craque": [
-        { "se": { "amigo.vivo": true }, "texto": "{amigo} [tocou de calcanhar|perdeu um gol feito|chegou atrasad{amigo:o|a} e ainda assim jogou]." },
+        { "se": { "amigo.vivo": true, "amigo.mora_longe": false }, "texto": "{amigo} [tocou de calcanhar|perdeu um gol feito|chegou atrasad{amigo:o|a} e ainda assim jogou]." },
         { "se": { "amigo.vivo": false }, "texto": "[A turma ainda lembra de {amigo} a cada gol de calcanhar.|Antes do jogo, um minuto de silêncio torto em memória de {amigo}.|A camisa de {amigo} ficou pendurada no vestiário, de lembrança.]" },
         { "texto": "O goleiro [tocou de calcanhar|perdeu um gol feito|chegou atrasado e ainda assim jogou]." }
       ]
@@ -480,6 +480,7 @@
   },
   {
     "id": "visitar_familia",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "visitar {ator}",
@@ -531,6 +532,7 @@
   },
   {
     "id": "cuidar_de_doente",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "cuidar de {ator}",
@@ -605,6 +607,7 @@
   },
   {
     "id": "tempo_com_filho",
+    "perto": true,
     "onde": "qualquer",
     "tipo": "acao",
     "verbo": "familia",
@@ -627,6 +630,7 @@
   },
   {
     "id": "cuidar_netos",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "cuidar dos netos",

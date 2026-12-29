@@ -24,7 +24,7 @@ import { VARIOS } from './constantes.ts';
 import { temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
 import { inedito } from './inedito.ts';
-import { aleatorio, comRamo } from './rng.ts';
+import { aleatorio, comRamo, sortear } from './rng.ts';
 import { qualidadeDoProjeto } from './projetos.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
 import type { Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
@@ -79,7 +79,7 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
   const papeis = s.ator.some((p) => VARIOS[p]) ? s.ator.flatMap((p): readonly string[] => VARIOS[p] ?? [p]) : s.ator;
   return papeis.filter((p) => {
     const en = e.entidades[p];
-    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s));
+    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(s.perto && !s.apenasAgendado && en.q['mora_longe']);
   });
 }
 
@@ -221,10 +221,11 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
     valores: ef.valores,
     trechos: s.trechos,
     apelidos: extras.fonte ? { fonte: extras.fonte, ...ef.criados } : ef.criados,
+    textos: { faz: tempoDesde(e, extras.causas?.[0]) },
   };
   entrada.texto = extras.repeticao
     ? `${capitalizar(renderizar(s.resumo, contexto(e, op)))}, mais um ano.`
-    : inedito(e, () => capitalizar(renderizar(s.texto, contexto(e, op))));
+    : inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), contexto(e, op))));
   let resumo = s.resumo;
   let morte = s.efeitos?.morte;
   let porque: number | undefined;
@@ -235,7 +236,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
     // O porquê é decidido antes dos efeitos: é o que a pessoa pesou ao responder, não o que mudou depois.
     if (d && s.teste.decide && ator) {
       const p = porqueDaResposta(e, c, ator, s.teste.decide, d, sim);
-      op.textos = { porque: p.texto };
+      op.textos = { ...op.textos, porque: p.texto };
       porque = p.entrada;
       entrada.resposta = sim ? 'sim' : 'nao';
     }
@@ -367,6 +368,20 @@ export function refazerSeMudou(e: EstadoVida, c: Conteudo): void {
 }
 
 /** Storylet com escolha: vira a pendência que o jogador responde. */
+const POR_EXTENSO = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'];
+/** Quanto tempo passou desde o que marcou a cena ({faz}: "um ano", "três anos"): a fila atrasa, e o texto não mente. */
+function tempoDesde(e: EstadoVida, origem: number | undefined): string {
+  const marcada = origem === undefined ? undefined : e.historico[origem];
+  const anos = Math.max(1, e.ano - (marcada?.ano ?? e.ano - 1));
+  return anos === 1 ? 'um ano' : `${POR_EXTENSO[anos] ?? anos} anos`;
+}
+
+/** O texto da cena, com a visita antes quando ela precisa da pessoa ali e a pessoa mora em outra cidade. */
+function textoDaCena(e: EstadoVida, c: Conteudo | undefined, s: Storylet, ator: string | undefined): string {
+  const en = ator ? e.entidades[ator] : undefined;
+  return c && s.perto && en?.q['mora_longe'] && en.t['cidade'] ? `${sortear(e.rng, c.mundo.visitas)} ${s.texto}` : s.texto;
+}
+
 export function apresentarStorylet(
   e: EstadoVida,
   escrito: Storylet,
@@ -374,20 +389,21 @@ export function apresentarStorylet(
   causa: 'diretor' | 'npc',
   causas: number[],
   fonte?: string,
+  c?: Conteudo,
 ): void {
   marcarVisto(e, escrito, ator);
   const fator = escalaDe(e, escrito);
   const s = naEscala(escrito, fator);
   // A cena que cobra um costume cita as escolhas que o fizeram, e elas são a causa.
   const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra) : null;
-  const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, ...(voltam ? { textos: { antes: textoDasEscolhas(voltam) } } : {}) });
+  const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, textos: { faz: tempoDesde(e, causas[0]), ...(voltam ? { antes: textoDasEscolhas(voltam) } : {}) } });
   const opcoes = opcoesDoCartao(e, s, ator, ctx);
   if (opcoes.length > 0 && !opcoes.some((o) => o.disponivel)) opcoes[0]!.disponivel = true;
   e.pendente = {
     storylet: s.id,
     instancia: instanciaDe(s, ator),
     causa,
-    texto: inedito(e, () => capitalizar(renderizar(s.texto, ctx))),
+    texto: inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), ctx))),
     causas: [...new Set([...(voltam ?? []).map((h) => h.id), ...causas])],
     opcoes,
     marca: marcaDasOpcoes(escrito),

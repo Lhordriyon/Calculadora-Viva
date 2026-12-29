@@ -1,6 +1,7 @@
 [
   {
     "id": "o_seu_jeito_nele",
+    "perto": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "ator": [
@@ -391,6 +392,7 @@
   },
   {
     "id": "o_dinheiro_entre_eles",
+    "perto": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "tensao": 2,

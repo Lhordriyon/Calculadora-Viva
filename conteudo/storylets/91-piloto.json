@@ -340,7 +340,7 @@
         "piloto_em_curso"
       ]
     },
-    "texto": "Dois professores por sala, dois anos depois: ninguém pediu demissão, e um menino que não lia aos nove leu o discurso da formatura. Errou uma palavra e riu.",
+    "texto": "Dois professores por sala, {faz} depois: ninguém pediu demissão, e um menino que não lia aos nove leu o discurso da formatura. Errou uma palavra e riu.",
     "resumo": "viu a escola funcionar sem esgotar ninguém",
     "escolhas": [
       {
@@ -750,7 +750,7 @@
         "piloto_em_curso"
       ]
     },
-    "texto": "Dois anos depois, só quatro casas mudaram de dono, e três foram para os filhos. O fundo emprestou para noventa famílias e recebeu de oitenta e seis.",
+    "texto": "{faz} depois, só quatro casas mudaram de dono, e três foram para os filhos. O fundo emprestou para noventa famílias e recebeu de oitenta e seis.",
     "resumo": "viu as famílias ficarem nas casas que receberam",
     "escolhas": [
       {

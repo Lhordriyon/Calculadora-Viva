@@ -41,6 +41,7 @@
   },
   {
     "id": "pedido_de_casamento",
+    "onde": "qualquer",
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "casar com {ator}",

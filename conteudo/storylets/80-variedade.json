@@ -748,7 +748,7 @@
   {
     "id": "carregar_a_geladeira",
     "idade": [18, 45],
-    "condicoes": { "traco": "forte", "amigo.vivo": true },
+    "condicoes": { "traco": "forte", "amigo.vivo": true, "amigo.mora_longe": false },
     "texto": "{amigo} vai se mudar e chamou \"só você\" para carregar a geladeira, o sofá-cama e uma máquina de lavar que pesa o mesmo que um carro.",
     "resumo": "foi chamad{o|a} para ajudar na mudança de {amigo}",
     "escolhas": [

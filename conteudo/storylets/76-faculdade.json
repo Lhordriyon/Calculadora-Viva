@@ -13,7 +13,7 @@
         "max": 23
       }
     },
-    "texto": "[Um ano depois, a prova voltou. O estojo é o mesmo, e a caneta preta ainda escreve.|Abriram as inscrições de novo. A sua mão preencheu o nome antes de você decidir.|A prova é no mês que vem. Quem passou no ano passado já mudou de assunto; você, não.]",
+    "texto": "[{faz} depois, a prova voltou. O estojo é o mesmo, e a caneta preta ainda escreve.|Abriram as inscrições de novo. A sua mão preencheu o nome antes de você decidir.|A prova é no mês que vem. Quem passou no ano passado já mudou de assunto; você, não.]",
     "resumo": "viu a prova da faculdade voltar",
     "escolhas": [
       {
@@ -843,6 +843,7 @@
   },
   {
     "id": "estudar_com_crianca_no_colo",
+    "perto": true,
     "idade": [
       17,
       70

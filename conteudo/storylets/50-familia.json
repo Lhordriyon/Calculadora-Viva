@@ -150,6 +150,7 @@
   },
   {
     "id": "a_vo_no_hospital",
+    "perto": true,
     "tipo": "npc",
     "ator": ["avo"],
     "idade": [4, 9],
@@ -204,6 +205,7 @@
   },
   {
     "id": "briga_em_casa",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [12, 35],
@@ -317,6 +319,7 @@
   },
   {
     "id": "bilhete_carinhoso",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [5, 60],
@@ -329,6 +332,7 @@
   },
   {
     "id": "convite_igreja",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [8, 70],
@@ -541,6 +545,7 @@
   },
   {
     "id": "amigo_em_apuros",
+    "perto": true,
     "escala": { "referencia": 300000, "teto": 200000 },
     "valores": { "preco": 3000 },
     "tipo": "npc",
@@ -835,7 +840,7 @@
     "efeitos": { "felicidade": 2.5, "amor.vinculo": 4 }
   },
   {
-    "id": "filho_adolescente_porta", "peso": 4,
+    "id": "filho_adolescente_porta", "perto": true, "peso": 4,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -900,6 +905,7 @@
   },
   {
     "id": "filho_cuida",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [65, 115],

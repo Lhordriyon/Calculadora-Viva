@@ -1,6 +1,7 @@
 [
   {
     "id": "ensinar_o_bolo",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "bolo com {ator}, R$ 30",
@@ -31,6 +32,7 @@
   },
   {
     "id": "a_banca_de_bolos",
+    "perto": true,
     "tipo": "npc",
     "idade": [28, 110],
     "ator": ["filho"],
@@ -75,6 +77,7 @@
   },
   {
     "id": "o_cafe_da_praca",
+    "perto": true,
     "tipo": "npc",
     "idade": [28, 110],
     "ator": ["filho"],
@@ -120,6 +123,7 @@
   },
   {
     "id": "a_assinatura_na_receita",
+    "perto": true,
     "apenasAgendado": true,
     "ator": ["filho"],
     "condicoes": { "semMarcas": ["ator.rompido"] },

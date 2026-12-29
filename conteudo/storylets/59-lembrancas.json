@@ -1,6 +1,7 @@
 [
   {
     "id": "o_bocejo_no_fim",
+    "perto": true,
     "apenasAgendado": true,
     "ator": ["filho"],
     "condicoes": { "ator.idade": { "min": 7 }, "semMarcas": ["ator.rompido"] },
@@ -27,6 +28,7 @@
   },
   {
     "id": "ate_dar_o_ponto",
+    "perto": true,
     "apenasAgendado": true,
     "ator": ["filho"],
     "condicoes": { "ator.idade": { "min": 7 }, "semMarcas": ["ator.rompido"] },
@@ -53,6 +55,7 @@
   },
   {
     "id": "quem_aprendeu_ensina",
+    "perto": true,
     "apenasAgendado": true,
     "ator": ["filho"],
     "condicoes": { "ator.vinculo": { "min": 40 }, "semMarcas": ["ator.rompido"] },

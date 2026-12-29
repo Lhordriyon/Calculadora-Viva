@@ -657,6 +657,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   for (const [qual, textos] of Object.entries(c.mundo.despedidas)) {
     textos.forEach((t, i) => verificarModelo(t, `mundo.json › despedidas.${qual}[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
   }
+  c.mundo.visitas.forEach((t, i) => verificarModelo(t, `mundo.json › visitas[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
   for (const [qual, t] of Object.entries(c.mundo.terra)) {
     for (const x of [...t.comeca, ...t.acaba]) verificarModelo(x, `mundo.json › terra.${qual}`, new Set(['onde']), new Set(), marcasDoPapel, erro, []);
   }
@@ -829,6 +830,7 @@ function verificarTextos(
   if (blocos.some((b) => b.efeitos.abrirEmpresa)) extras.add('capital');
   // As duas escolhas que a cena lembra (costumes.ts).
   if (s.cobra) extras.add('antes');
+  if (s.apenasAgendado) extras.add('faz');
   if (blocos.some((b) => b.efeitos.rodada)) extras.add('rodada');
   if (blocos.some((b) => b.efeitos.venderEmpresa || b.efeitos.venderSubsidiarias || b.efeitos.abrirCapital)) extras.add('venda');
   if (blocos.some((b) => b.efeitos.fecharEmpresa)) extras.add('sobra');

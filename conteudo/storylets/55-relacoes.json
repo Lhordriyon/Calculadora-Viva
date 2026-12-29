@@ -440,6 +440,7 @@
   },
   {
     "id": "filho_imitacao",
+    "perto": true,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -457,6 +458,7 @@
   },
   {
     "id": "filho_desenho",
+    "perto": true,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -478,6 +480,7 @@
   },
   {
     "id": "filho_saude_fragil",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [20, 60],
@@ -578,6 +581,7 @@
   },
   {
     "id": "filho_primeiro_salario",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [38, 90],

@@ -81,7 +81,7 @@
         "ator.rompido"
       ]
     },
-    "texto": "Faz dois anos que {ator} perguntou se vocês iam casar, e {ator:ele|ela} não perguntou de novo. No casamento de outra prima, {ator} pegou o buquê por acaso, olhou para ele e entregou à moça do lado.",
+    "texto": "Faz {faz} que {ator} perguntou se vocês iam casar, e {ator:ele|ela} não perguntou de novo. No casamento de outra prima, {ator} pegou o buquê por acaso, olhou para ele e entregou à moça do lado.",
     "resumo": "deixou {ator} sem resposta sobre o casamento",
     "efeitos": {
       "ator.magoa": 12,
@@ -132,6 +132,7 @@
   },
   {
     "id": "a_ajuda_que_nao_foi",
+    "perto": true,
     "apenasAgendado": true,
     "ator": [
       "amigo"

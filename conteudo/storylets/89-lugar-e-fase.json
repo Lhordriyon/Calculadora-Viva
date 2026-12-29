@@ -305,6 +305,7 @@
   },
   {
     "id": "mensalidade_da_escola",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [24, 60],

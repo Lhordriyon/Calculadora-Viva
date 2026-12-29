@@ -668,7 +668,7 @@
     "resumo": "ganhou uma festa surpresa da família",
     "trechos": {
       "balao": [
-        { "se": { "avo.vivo": true }, "texto": "{avo}" },
+        { "se": { "avo.vivo": true, "avo.mora_longe": false }, "texto": "{avo}" },
         { "texto": "{mae}" }
       ]
     },
@@ -716,6 +716,7 @@
   },
   {
     "id": "alguem_especial",
+    "onde": "qualquer",
     "idade": [16, 70],
     "condicoes": { "paquera": { "min": 2 }, "semMarcas": ["namoro"] },
     "peso": 3,

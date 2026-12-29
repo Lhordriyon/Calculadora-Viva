@@ -9,7 +9,7 @@
     "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
     "trechos": {
       "motivo": [
-        { "se": { "ator.ft_feito": "oficina" }, "texto": "O negócio completou um ano. {ator} quer cortar o bolo com você do lado do balcão." },
+        { "se": { "ator.ft_feito": "oficina" }, "texto": "O negócio completou {faz}. {ator} quer cortar o bolo com você do lado do balcão." },
         { "se": { "ator.ft_feito": "faculdade" }, "texto": "{ator} vai receber uma homenagem da turma e só tem direito a dois convites. Um é seu." },
         { "se": { "ator.ft_feito": "casa" }, "texto": "O quarto de visitas da casa nova ficou pronto. {ator} quer que você seja a primeira pessoa a dormir nele." },
         { "se": { "ator.ft_feito": "musica" }, "texto": "{ator} vai tocar o disco inteiro num bar, numa terça. Pediu para você sentar na mesa da frente." },
@@ -56,6 +56,10 @@
     "onde": "qualquer",
     "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
     "trechos": {
+      "chegada": [
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "{ator} tocou a campainha [no domingo|numa quarta à noite], vind{ator:o|a} de {ator.cidade} com uma mala só, e perguntou se tinha café." },
+        { "texto": "{ator} apareceu [no domingo|numa quarta à noite] sem avisar e perguntou se tinha café." }
+      ],
       "sinal": [
         { "se": { "ator.ft_feito": "oficina" }, "texto": "Na mala do carro tinha uma placa de loja, virada para baixo." },
         { "se": { "ator.ft_feito": "faculdade" }, "texto": "Na mochila ainda tinha o caderno do quarto período." },
@@ -64,7 +68,7 @@
         { "texto": "Falou do tempo, do trânsito e do preço do tomate." }
       ]
     },
-    "texto": "{ator} apareceu [no domingo|numa quarta à noite] sem avisar e perguntou se tinha café. {sinal} Do plano que não deu certo, não disse nada. Olhou para o sofá duas vezes.",
+    "texto": "{chegada} {sinal} Do plano que não deu certo, não disse nada. Olhou para o sofá duas vezes.",
     "resumo": "recebeu {ator.quem} depois do plano que não deu certo",
     "escolhas": [
       {
@@ -97,6 +101,7 @@
   },
   {
     "id": "o_sofa_novo",
+    "perto": true,
     "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
     "apenasAgendado": true,
     "onde": "qualquer",
@@ -261,7 +266,7 @@
           "se": {
             "ator.ft_feito": "oficina"
           },
-          "texto": "O negócio de {ator} fez um ano. O bolo chegou em casa amassado, com uma vela só e o cheiro da loja."
+          "texto": "O negócio de {ator} fez {faz}. O bolo chegou em casa amassado, com uma vela só e o cheiro da loja."
         },
         {
           "se": {

@@ -523,6 +523,7 @@
   },
   {
     "id": "a_chave_do_carro",
+    "perto": true,
     "onde": "qualquer",
     "idade": [
       72,
@@ -1025,6 +1026,7 @@
   },
   {
     "id": "contar_do_namoro",
+    "perto": true,
     "onde": "qualquer",
     "idade": [
       66,
@@ -1199,6 +1201,7 @@
   },
   {
     "id": "o_neto_do_telefone",
+    "perto": true,
     "onde": "qualquer",
     "idade": [
       68,

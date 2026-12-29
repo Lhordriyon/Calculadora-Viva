@@ -461,13 +461,26 @@
   },
   {
     "id": "namoro",
+    "onde": "qualquer",
     "idade": [16, 75],
     "condicoes": { "semMarcas": ["namoro"] },
     "peso": 4,
     "repetivel": true,
     "intervalo": 3,
     "trechos": {
+      "encontro": [
+        { "se": { "marcas": ["mora_fora"] }, "texto": "[num restaurante em que nenhum dos dois sabia ler o cardápio|num bar com música ao vivo|numa feira de domingo, debaixo de um guarda-chuva só]" },
+        { "texto": "[num rodízio de pizza|num boteco com música ao vivo|numa feira de domingo]" }
+      ],
+      "fez": [
+        { "se": { "marcas": ["mora_fora"] }, "texto": "[apontou para o prato errado e comeu até o fim|cantou junto todas as músicas|corrigiu a sua pronúncia e pediu que você corrigisse a do seu nome]" },
+        { "texto": "[comeu doze fatias|cantou junto todas as músicas|pechinchou até o pastel]" }
+      ],
       "onde": [
+        {
+          "se": { "marcas": ["mora_fora"] },
+          "texto": "[na aula de idioma da biblioteca|na fila da lavanderia|num aplicativo de namoro, com ajuda do tradutor|no ponto de ônibus, os dois olhando o mesmo mapa|numa festa da comunidade brasileira]"
+        },
         {
           "se": { "idade": { "min": 58 } },
           "texto": "[no baile da terceira idade|na excursão para Caldas Novas|na fila da vacina|no grupo de caminhada da praça]"
@@ -489,7 +502,7 @@
         "resumo": "chamou alguém para sair",
         "teste": { "atributo": "aparencia", "dificuldade": 40 },
         "sucesso": {
-          "texto": "Primeiro encontro [num rodízio de pizza|num boteco com música ao vivo|numa feira de domingo]. {amor} [comeu doze fatias|cantou junto todas as músicas|pechinchou até o pastel] e você se apaixonou.",
+          "texto": "Primeiro encontro {encontro}. {amor} {fez}, e você se apaixonou.",
           "resumo": "começou a namorar {amor}",
           "efeitos": { "felicidade": 7, "personagens": ["amor"], "marcas": ["namoro"] }
         },

@@ -73,7 +73,7 @@
     "id": "depois_do_calote",
     "apenasAgendado": true,
     "condicoes": { "marcaHa": [{ "marca": "pais.calote", "max": 2 }] },
-    "texto": "Um ano depois do calote, os títulos novos do governo pagam juros de agiota, e ninguém compra. Na fila do banco, um senhor jura que o próximo passo é confiscar a poupança, como em 1990.",
+    "texto": "{faz} depois do calote, os títulos novos do governo pagam juros de agiota, e ninguém compra. Na fila do banco, um senhor jura que o próximo passo é confiscar a poupança, como em 1990.",
     "resumo": "decidiu o que fazer com o dinheiro depois do calote do governo",
     "escolhas": [
       {

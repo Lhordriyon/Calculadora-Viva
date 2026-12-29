@@ -33,6 +33,8 @@ export function comporCenas(p: PecasDoDemiurgo): Storylet[] {
         id: `demiurgo_${pedido.id}_${motivo.id}`,
         onde: 'qualquer',
         ator: [...p.atores, ...(motivo.atores ?? [])],
+        // Todas acontecem na sua casa, com a pessoa ali.
+        perto: true,
         idade: motivo.idade ?? p.idade,
         condicoes: motivo.se,
         peso: motivo.peso ?? p.peso,

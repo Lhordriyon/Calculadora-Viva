@@ -73,11 +73,18 @@
   },
   {
     "id": "amor_quer_casar",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [21, 75],
     "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "namoro", "min": 3 }], "semMarcas": ["casado", "ator.quer_casar", "ator.rompido"] },
     "tensao": 2,
+    "trechos": {
+      "festa": [
+        { "se": { "marcas": ["mora_fora"] }, "texto": "Cartório, duas testemunhas emprestadas do trabalho, a família numa chamada de vídeo" },
+        { "texto": "Cartório, churrasco" }
+      ]
+    },
     "texto": "{ator} perguntou, rindo mas sem rir, se vocês vão casar ou não. [Foi no casamento de uma prima, entre o bolo e o buquê.|Foi no meio do jornal, sem tirar o olho da televisão.|Foi às duas da manhã, com a luz apagada.]",
     "resumo": "{ator} perguntou se vocês vão casar",
     "escolhas": [
@@ -86,7 +93,7 @@
         "resumo": "casou com {ator} no cartório",
         "condicoes": { "dinheiro": { "min": 600 } },
         "resultado": {
-          "texto": "Cartório, churrasco e um sim que {ator} repetiu três vezes para ter certeza.",
+          "texto": "{festa} e um sim que {ator} repetiu três vezes para ter certeza.",
           "efeitos": { "dinheiro": -600, "felicidade": 6, "ator.vinculo": 6, "marcas": ["casado"] }
         }
       },
@@ -125,6 +132,7 @@
   },
   {
     "id": "cobranca_do_casamento",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 80],
@@ -210,6 +218,7 @@
   },
   {
     "id": "vontade_de_um_bicho",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [24, 70],
@@ -220,6 +229,7 @@
   },
   {
     "id": "um_bicho_para_o_filho",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "um bicho para {ator}",
@@ -466,6 +476,7 @@
   },
   {
     "id": "pisa_em_ovos",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "amor", "amigo", "irmao", "filho"],
     "idade": [14, 95],
@@ -543,6 +554,7 @@
   },
   {
     "id": "voce_mudou",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "irmao"],
     "idade": [20, 95],
@@ -620,6 +632,7 @@
   },
   {
     "id": "filho_parou_de_contar",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [24, 75],
@@ -658,6 +671,7 @@
   },
   {
     "id": "filho_cuida_de_voce",
+    "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [66, 110],
@@ -708,6 +722,7 @@
   },
   {
     "id": "o_que_pensa_de_voce",
+    "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [16, 90],
@@ -846,6 +861,7 @@
   },
   {
     "id": "amor_vai_embora",
+    "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [18, 95],

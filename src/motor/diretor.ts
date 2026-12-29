@@ -119,6 +119,9 @@ export function quemEsperava(e: EstadoVida, s: Storylet | undefined, item: ItemA
   return sem;
 }
 
+/** A história marcada no Brasil espera quem foi morar fora por até estes anos (a coroa e o Regime cabem em qualquer lugar). */
+const ANOS_ESPERANDO_A_VOLTA = 6;
+
 /** A cena de dentro da faculdade (a escolha do curso inclusive): só cabe nos poucos anos dele. */
 const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('cursando');
 /** O primeiro emprego: o de quem saiu da escola e o da área do diploma. */
@@ -164,8 +167,10 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
       if (item.origem !== null) causas.unshift(item.origem);
       agendado = { s, ator, causa: 'diretor', causas, saliencia: 1, urgente: true, ...(item.fonte ? { fonte: item.fonte } : {}) };
     } else if ((agendado && s && comFonte && elegivel(s, e, ator)) || (s && s.onde !== 'fora' && !cabeAqui(s, e))) {
-      // Outro vem antes, ou a história só cabe no Brasil e quem joga está fora: fica para depois.
-      item.ano = e.ano + 1;
+      // Outro vem antes, ou a história só cabe no Brasil e quem joga está fora: fica para depois. Muitos anos fora, e ela já não é de ninguém.
+      const marcada = item.origem === null ? undefined : e.historico[item.origem]?.ano;
+      if (marcada !== undefined && !cabeAqui(s, e) && e.ano - marcada > ANOS_ESPERANDO_A_VOLTA) e.agenda.splice(e.agenda.indexOf(item), 1);
+      else item.ano = e.ano + 1;
     } else {
       e.agenda.splice(e.agenda.indexOf(item), 1);
     }

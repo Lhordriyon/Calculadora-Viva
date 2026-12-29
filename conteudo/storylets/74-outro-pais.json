@@ -3,7 +3,7 @@
     "id": "o_primeiro_inverno",
     "apenasAgendado": true,
     "onde": "fora",
-    "texto": "Faz um ano em {cidade}. Você já sabe qual ônibus atrasa, qual moeda é qual e onde se compra farinha de mandioca, a preço de joia. Hoje alguém pediu informação na rua, e você soube responder.",
+    "texto": "Faz {faz} em {cidade}. Você já sabe qual ônibus atrasa, qual moeda é qual e onde se compra farinha de mandioca, a preço de joia. Hoje alguém pediu informação na rua, e você soube responder.",
     "resumo": "completou um ano em {cidade}",
     "escolhas": [
       {
@@ -1642,7 +1642,7 @@
         "mora_fora"
       ]
     },
-    "texto": "Faz um ano que você voltou. No começo, você dizia \"lá é diferente\" e ninguém aguentava mais. Hoje reclamaram da fila, você defendeu a fila, e a mesa ficou em silêncio.",
+    "texto": "Faz {faz} que você voltou. No começo, você dizia \"lá é diferente\" e ninguém aguentava mais. Hoje reclamaram da fila, você defendeu a fila, e a mesa ficou em silêncio.",
     "resumo": "completou um ano de volta ao Brasil",
     "escolhas": [
       {
@@ -1831,6 +1831,7 @@
   },
   {
     "id": "o_seu_outro_passaporte",
+    "perto": true,
     "tipo": "npc",
     "ator": [
       "filho"

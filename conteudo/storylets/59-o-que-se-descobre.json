@@ -751,7 +751,7 @@
   {
     "id": "a_vaga_que_ja_foi",
     "apenasAgendado": true,
-    "texto": "Um ano depois, uma moça da fila procura você. O dono da loja viu a foto, achou que o diploma era falso e deu a vaga a outra pessoa. Já pediu desculpas. A vaga continua com a outra pessoa.",
+    "texto": "{faz} depois, uma moça da fila procura você. O dono da loja viu a foto, achou que o diploma era falso e deu a vaga a outra pessoa. Já pediu desculpas. A vaga continua com a outra pessoa.",
     "resumo": "soube que a foto da fila tinha custado uma vaga a uma moça",
     "escolhas": [
       {
@@ -1225,7 +1225,7 @@
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 1,
-    "texto": "Em 24 horas, a cidade fez o banheiro mais bonito do país. Um ano depois, a torneira pinga, a lâmpada queimou, e ninguém sabe de quem é a chave. O desafio não tinha previsto a vigésima quinta hora.",
+    "texto": "Em 24 horas, a cidade fez o banheiro mais bonito do país. {faz} depois, a torneira pinga, a lâmpada queimou, e ninguém sabe de quem é a chave. O desafio não tinha previsto a vigésima quinta hora.",
     "resumo": "voltou ao banheiro que a cidade fez em 24 horas",
     "escolhas": [
       {

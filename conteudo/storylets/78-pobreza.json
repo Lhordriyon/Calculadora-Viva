@@ -582,6 +582,7 @@
   },
   {
     "id": "a_noite_da_vela",
+    "perto": true,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": [
@@ -667,6 +668,7 @@
   },
   {
     "id": "a_vela_de_proposito",
+    "perto": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "tipo": "npc",

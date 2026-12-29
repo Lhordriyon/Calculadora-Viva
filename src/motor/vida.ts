@@ -394,7 +394,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     const { e, c } = x;
     const escolhido = escolherDoAno(e, c, x.memoria, x.dePersonagens);
     if (escolhido?.s.escolhas) {
-      apresentarStorylet(e, escolhido.s, escolhido.ator, escolhido.causa, escolhido.causas, escolhido.fonte);
+      apresentarStorylet(e, escolhido.s, escolhido.ator, escolhido.causa, escolhido.causas, escolhido.fonte, c);
       return;
     }
     if (escolhido) {

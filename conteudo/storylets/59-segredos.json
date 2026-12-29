@@ -148,6 +148,7 @@
   },
   {
     "id": "desabafar_o_caso",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "desabafar com {ator}",
@@ -391,6 +392,7 @@
   },
   {
     "id": "o_irmao_viu",
+    "perto": true,
     "tipo": "npc",
     "ator": ["irmao"],
     "idade": [14, 18],
@@ -673,6 +675,7 @@
   },
   {
     "id": "o_exame_na_gaveta",
+    "perto": true,
     "onde": "qualquer",
     "ator": [
       "amor",
@@ -769,6 +772,7 @@
   },
   {
     "id": "o_exame_vem_a_tona",
+    "perto": true,
     "onde": "qualquer",
     "ator": [
       "amor",
@@ -835,6 +839,7 @@
   },
   {
     "id": "contaram_do_exame",
+    "perto": true,
     "onde": "qualquer",
     "ator": [
       "amor",
@@ -885,6 +890,7 @@
   },
   {
     "id": "confessar_o_exame",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "contar do exame",

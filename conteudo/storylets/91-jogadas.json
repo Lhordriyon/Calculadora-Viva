@@ -2044,7 +2044,7 @@
         "fundacao_fome"
       ]
     },
-    "texto": "Uma das cozinhas comunitárias da fundação faz um ano. Te convidam para servir o almoço, de touca e avental.",
+    "texto": "Uma das cozinhas comunitárias da fundação faz {faz}. Te convidam para servir o almoço, de touca e avental.",
     "resumo": "serviu almoço numa cozinha da própria fundação",
     "escolhas": [
       {
@@ -2835,7 +2835,7 @@
         "tragedia_em_marte"
       ]
     },
-    "texto": "Um ano depois da tragédia, as famílias de quem não voltou pedem um memorial. E querem você lá, sem discurso.",
+    "texto": "{faz} depois da tragédia, as famílias de quem não voltou pedem um memorial. E querem você lá, sem discurso.",
     "resumo": "decidiu sobre o memorial de quem morreu na missão que pagou",
     "escolhas": [
       {

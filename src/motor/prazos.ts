@@ -60,7 +60,7 @@ export function responder(e: EstadoVida, c: Conteudo, op: OperacaoPrazo): Entrad
   if (x.item.origem !== null) entrada.causas = [x.item.origem];
   e.agenda.splice(e.agenda.indexOf(x.item), 1);
   lancar(e, entrada, reg);
-  apresentarStorylet(e, c.porId.get(op.evento)!, x.item.ator, 'diretor', x.item.origem !== null ? [x.item.origem] : []);
+  apresentarStorylet(e, c.porId.get(op.evento)!, x.item.ator, 'diretor', x.item.origem !== null ? [x.item.origem] : [], undefined, c);
   return entrada;
 }
 

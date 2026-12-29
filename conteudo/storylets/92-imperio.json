@@ -251,7 +251,7 @@
     "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["empresa.mural"], "empresa.valor": true },
-    "texto": "O mural de problemas d{empresa:o|a} {empresa} fez um ano. Tem quem jure que é a melhor coisa que já aconteceu ali, e quem jure o contrário.",
+    "texto": "O mural de problemas d{empresa:o|a} {empresa} fez {faz}. Tem quem jure que é a melhor coisa que já aconteceu ali, e quem jure o contrário.",
     "resumo": "viu o mural de problemas da empresa fazer um ano",
     "teste": { "chance": 0.65 },
     "sucesso": {
@@ -270,7 +270,7 @@
     "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["empresa.mural"], "empresa.valor": true },
-    "texto": "O mural de problemas d{empresa:o|a} {empresa}, com prêmio em bóton, fez um ano.",
+    "texto": "O mural de problemas d{empresa:o|a} {empresa}, com prêmio em bóton, fez {faz}.",
     "resumo": "viu o mural de problemas com prêmio em bóton fazer um ano",
     "teste": { "chance": 0.3 },
     "sucesso": {
@@ -289,7 +289,7 @@
     "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["dispensavel", "passou_o_comando"], "empresa.valor": true },
-    "texto": "Faz dois anos que você não manda n{empresa:o|a} {empresa}. Às vezes você passa na frente da sede, de carro, devagar.",
+    "texto": "Faz {faz} que você não manda n{empresa:o|a} {empresa}. Às vezes você passa na frente da sede, de carro, devagar.",
     "resumo": "viu a própria empresa andar dois anos sem você",
     "teste": { "atributo": "empresa.tracao", "dificuldade": 0 },
     "sucesso": {

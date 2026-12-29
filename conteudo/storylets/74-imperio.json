@@ -506,7 +506,7 @@
     "id": "o_dia_seguinte",
     "onde": "qualquer",
     "apenasAgendado": true,
-    "texto": "A festa passou faz dois anos, e a estrada continua cheia. Gente que plantou a terra inteira anda ao lado da cerca, do lado de fora. Não teve terra, não teve salário, não teve carta. Os antigos donos, esses, pediram indenização.",
+    "texto": "A festa passou faz {faz}, e a estrada continua cheia. Gente que plantou a terra inteira anda ao lado da cerca, do lado de fora. Não teve terra, não teve salário, não teve carta. Os antigos donos, esses, pediram indenização.",
     "resumo": "viu a estrada cheia depois da abolição",
     "escolhas": [
       {

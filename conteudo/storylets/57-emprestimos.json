@@ -9,7 +9,13 @@
     "idade": [18, 80],
     "condicoes": { "ator.dinheiro": { "min": 20000 }, "ator.idade": { "min": 21 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
     "intervalo": 3,
-    "texto": "Você pediu dinheiro emprestado a {ator}. [Levou uma planilha com as parcelas.|Explicou tudo num áudio de quatro minutos.|Falou no almoço de domingo, entre o arroz e a farofa, para não parecer nada demais.]",
+    "trechos": {
+      "como": [
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[Explicou tudo num áudio de quatro minutos.|Mandou a planilha com as parcelas antes de ligar.|Falou do tempo de lá e do tempo de cá antes de chegar no assunto.]" },
+        { "texto": "[Levou uma planilha com as parcelas.|Explicou tudo num áudio de quatro minutos.|Falou no almoço de domingo, entre o arroz e a farofa, para não parecer nada demais.]" }
+      ]
+    },
+    "texto": "Você pediu dinheiro emprestado a {ator}. {como}",
     "resumo": "pediu dinheiro emprestado a {ator}",
     "teste": { "decide": "dinheiro" },
     "sucesso": {
@@ -142,7 +148,13 @@
     "ator": ["mae", "pai", "irmao", "amigo", "filho"],
     "peso": 900, "idade": [18, 110],
     "condicoes": { "ator.te_deve": { "min": 1 }, "ator.atraso_da_divida": { "min": 2 } },
-    "texto": "{ator} [parou de responder no grupo da família|cancelou o almoço de domingo de novo|mudou de calçada quando viu você no mercado] desde que ficou devendo {ator.te_deve} a você.",
+    "trechos": {
+      "sumico": [
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[parou de responder no grupo da família|adiou de novo a vinda para cá|só atende quando você liga de outro número]" },
+        { "texto": "[parou de responder no grupo da família|cancelou o almoço de domingo de novo|mudou de calçada quando viu você no mercado]" }
+      ]
+    },
+    "texto": "{ator} {sumico} desde que ficou devendo {ator.te_deve} a você.",
     "resumo": "viu {ator.quem} sumir por causa de uma dívida",
     "escolhas": [
       {

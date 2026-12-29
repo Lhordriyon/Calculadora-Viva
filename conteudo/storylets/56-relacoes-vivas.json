@@ -10,6 +10,10 @@
     "condicoes": { "semMarcas": ["ator.ausente", "ator.rompido"], "ator.idade": { "min": 12 } },
     "intervalo": 4,
     "trechos": {
+      "comeco": [
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "Você ligou para {ator} sem ter o que resolver e não olhou para o relógio." },
+        { "texto": "Você sentou para conversar com {ator} sem celular na mesa." }
+      ],
       "conversa": [
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "Uma hora a conversa chegou onde precisava: a mágoa {ator.magoa_de}. [{ator} chorou um pouco, você também.|Ninguém gritou, o que na família de vocês é novidade.|Não resolveu tudo, mas destravou alguma coisa.]" },
         { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "Fazia {ator.sem_contato} anos que vocês não conversavam assim. [Teve muita coisa para contar e um silêncio bom no meio.|Vocês riram de coisas que só vocês d{nos:ois|uas} entendem.|{ator} contou um segredo antigo, e você entendeu muita coisa.]" },
@@ -17,7 +21,7 @@
         { "texto": "[Falaram da vida, dos planos e de um parente que ninguém aguenta.|A conversa foi longe, e o café esfriou duas vezes.|{ator} quis saber de você de verdade, não só do trabalho.]" }
       ]
     },
-    "texto": "Você sentou para conversar com {ator} sem celular na mesa. {conversa}",
+    "texto": "{comeco} {conversa}",
     "resumo": "conversou de verdade com {ator}",
     "efeitos": { "ator.vinculo": 5, "ator.confianca": 6, "ator.magoa": -12, "felicidade": 1 }
   },
@@ -80,6 +84,7 @@
   },
   {
     "id": "programa_junto",
+    "perto": true,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "um programa com {ator}",
@@ -177,7 +182,13 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 5,
-    "texto": "{ator} ainda não esqueceu {ator.magoa_de}. [Veio à tona no almoço de domingo, na frente de todo mundo.|Mandou um áudio de seis minutos sobre o assunto.|Falou do nada, lavando a louça, sem olhar para você.]",
+    "trechos": {
+      "como": [
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[Mandou um áudio de seis minutos sobre o assunto.|Falou do nada, no fim de uma ligação sobre outra coisa.|Escreveu no grupo da família e apagou, mas você já tinha lido.]" },
+        { "texto": "[Veio à tona no almoço de domingo, na frente de todo mundo.|Mandou um áudio de seis minutos sobre o assunto.|Falou do nada, lavando a louça, sem olhar para você.]" }
+      ]
+    },
+    "texto": "{ator} ainda não esqueceu {ator.magoa_de}. {como}",
     "resumo": "{ator} cobrou uma mágoa antiga",
     "escolhas": [
       {
