@@ -304,7 +304,13 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
   const renda = eu.n['renda'] ?? 0;
   somar(e, sobe, 'eu', 'renda', renda * (salarioDoCargo(def, nivel + 1) / salarioDoCargo(def, nivel) - 1));
   const cargo = nomeDoCargo(def, nivel + 1, eu.genero);
-  entrada.texto = `Subiu de cargo: agora é ${cargo}, com ${formatarDinheiro((eu.n['renda'] ?? 0) / 12)} por mês.`;
+  // A assessoria da prefeitura não promove a âncora do jornal: quem sobe no próprio ofício deixa o serviço público, e a estabilidade fica lá.
+  const saiuDoEstado = Boolean(eu.q['servidor']) && !def.estavel && eu.t['setor'] === 'publico' && def.setor !== 'publico';
+  if (saiuDoEstado) {
+    perder(e, sobe, 'eu', 'servidor');
+    definirTexto(e, sobe, 'eu', 'setor', def.setor);
+  }
+  entrada.texto = `${saiuDoEstado ? 'Trocou o serviço público pelo mercado, sem estabilidade' : 'Subiu de cargo'}: agora é ${cargo}, com ${formatarDinheiro((eu.n['renda'] ?? 0) / 12)} por mês.`;
   entrada.resumo = `virou ${cargo}`;
   lancar(e, entrada, sobe);
 }
