@@ -3,6 +3,7 @@
  * governa nomeia e decide se a autarquia é autônoma; a autonomia sobrevive ao mandato, a nomeação não. As licitações
  * nascem do que o país tem de pior, e quem ganha tem contrato de oito anos, com proteção contra a concorrência.
  */
+import { aEmpresa } from './empresa.ts';
 import { donaDe, GARANTIA, empresaDoRegistro, empresasDe, refDaEmpresa } from './campos.ts';
 import { PARCEIROS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -196,7 +197,7 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
   if (aleatorio(e.rng) >= chance) {
     pagar(e, reg, fiador, garantia * 0.2, 'mercado', 'licitacao');
     const porque = preco === 'alto' ? 'A proposta vencedora era bem mais barata.' : (x.n['qualidade'] ?? 50) < 50 ? 'A comissão achou a qualidade abaixo do pedido.' : 'Outra empresa fez a mesma conta e tirou um pouco mais.';
-    return { texto: `${x.nome} perdeu a licitação (${obra.nome}). ${porque} Ficaram ${reais(garantia * 0.2)} em papelada.`, resumo: `perdeu uma licitação (${obra.nome})` };
+    return { texto: `${aEmpresa(x, 'A')} perdeu a licitação (${obra.nome}). ${porque} Ficaram ${reais(garantia * 0.2)} em papelada.`, resumo: `perdeu uma licitação (${obra.nome})` };
   }
   porNum(e, reg, `lic_${id}`, e.ano + ANOS_DE_CONTRATO);
   porNum(e, reg, `licv_${id}`, valor);
@@ -214,7 +215,7 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
     extra += ' Quem governa é você, e a manchete escreveu isso com letras grandes.';
   }
   return {
-    texto: `${x.nome} ganhou a licitação (${obra.nome}): ${reais(valor)} por ano até ${e.ano + ANOS_DE_CONTRATO}, com o contrato protegido da concorrência. A garantia de ${reais(garantia)} fica presa no caixa ${fiador === x ? 'dela' : `da ${fiador.nome}`} até o fim. Agora é entregar o que falta: acabar com ${obra.falta}.${extra}`,
+    texto: `${aEmpresa(x, 'A')} ganhou a licitação (${obra.nome}): ${reais(valor)} por ano até ${e.ano + ANOS_DE_CONTRATO}, com o contrato protegido da concorrência. A garantia de ${reais(garantia)} fica presa no caixa ${aEmpresa(fiador, 'da')} até o fim. Agora é entregar o que falta: acabar com ${obra.falta}.${extra}`,
     resumo: `ganhou uma licitação (${obra.nome})`,
   };
 }

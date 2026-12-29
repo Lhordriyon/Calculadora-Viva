@@ -11,7 +11,7 @@
     "escolhas": [
       {
         "texto": "Ampliar pela metade",
-        "resumo": "mandou ampliar {empresa}",
+        "resumo": "mandou ampliar {empresa:o|a} {empresa}",
         "resultado": {
           "texto": "A obra começou na segunda, paga com o caixa que havia. Até ficar pronta, a fila continua, mas agora tem data para acabar.",
           "efeitos": { "negocio": { "expandir": 0.5 }, "felicidade": 1 }
@@ -118,8 +118,8 @@
     "repetivel": true,
     "intervalo": 3,
     "condicoes": { "empresa.lucro": { "max": -3000 } },
-    "texto": "{empresa} fechou o ano no prejuízo: {prejuizo} a menos. O contador falou devagar, como quem dá notícia de doença.",
-    "resumo": "viu {empresa} fechar o ano no prejuízo",
+    "texto": "{empresa:O|A} {empresa} fechou o ano no prejuízo: {prejuizo} a menos. O contador falou devagar, como quem dá notícia de doença.",
+    "resumo": "viu {empresa:o|a} {empresa} fechar o ano no prejuízo",
     "escolhas": [
       {
         "texto": "Cortar um quarto da estrutura",
@@ -131,7 +131,7 @@
       },
       {
         "texto": "Trazer um sócio",
-        "resumo": "trouxe um sócio para {empresa}",
+        "resumo": "trouxe um sócio para {empresa:o|a} {empresa}",
         "resultado": {
           "texto": "Um investidor pôs {rodada} no caixa em troca de um quinto da empresa, e de uma cadeira no conselho que ele ocupa com os pés na mesa.",
           "efeitos": { "rodada": { "parte": 0.2 } }
@@ -139,7 +139,7 @@
       },
       {
         "texto": "Segurar e torcer",
-        "resumo": "segurou {empresa} no prejuízo, torcendo",
+        "resumo": "segurou {empresa:o|a} {empresa} no prejuízo, torcendo",
         "resultado": {
           "texto": "Você cortou o cafezinho, trocou de fornecedor de papel e rezou.",
           "efeitos": { "felicidade": -1, "empresa.tracao": 1 }
@@ -213,7 +213,7 @@
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "empresa.valor": { "min": 500000 } },
-    "texto": "Uma concorrente de fora chegou ao Brasil vendendo o mesmo que {empresa} vende, por trinta por cento menos e com um aplicativo que funciona.",
+    "texto": "Uma concorrente de fora chegou ao Brasil vendendo o mesmo que {empresa:o|a} {empresa} vende, por trinta por cento menos e com um aplicativo que funciona.",
     "resumo": "viu uma concorrente de fora chegar com preço menor",
     "escolhas": [
       {
@@ -234,7 +234,7 @@
       },
       {
         "texto": "Deixar o mercado decidir",
-        "resumo": "deixou o mercado decidir entre {empresa} e a concorrente",
+        "resumo": "deixou o mercado decidir entre {empresa:o|a} {empresa} e a concorrente",
         "resultado": {
           "texto": "Parte dos clientes foi experimentar a novidade. Alguns voltaram, reclamando do aplicativo.",
           "efeitos": { "negocio": { "demanda": -0.15 }, "felicidade": 1, "empresa.tracao": -2 }
@@ -273,8 +273,8 @@
     "idade": [20, 95],
     "peso": 200,
     "condicoes": { "empresa.marca": { "min": 75 } },
-    "texto": "{empresa} virou nome de coisa: as pessoas pedem o produto pela marca, mesmo quando compram o da concorrente.",
-    "resumo": "viu {empresa} virar nome de coisa",
+    "texto": "{empresa:O|A} {empresa} virou nome de coisa: as pessoas pedem o produto pela marca, mesmo quando compram o da concorrente.",
+    "resumo": "viu {empresa:o|a} {empresa} virar nome de coisa",
     "escolhas": [
       {
         "texto": "Lançar a linha premium",
@@ -311,8 +311,8 @@
     "repetivel": true,
     "intervalo": 10,
     "condicoes": { "empresa.impostos": { "min": 500000 } },
-    "texto": "O contador mostrou o papel: {empresa} pagou {empresa.impostos} de imposto no ano. Daria para pagar uma escola pública inteira, e de certa forma pagou.",
-    "resumo": "viu quanto {empresa} pagou de imposto",
+    "texto": "O contador mostrou o papel: {empresa:o|a} {empresa} pagou {empresa.impostos} de imposto no ano. Daria para pagar uma escola pública inteira, e de certa forma pagou.",
+    "resumo": "viu quanto {empresa:o|a} {empresa} pagou de imposto",
     "escolhas": [
       {
         "texto": "Pagar e dormir tranquilo",
@@ -324,7 +324,7 @@
       },
       {
         "texto": "Planejamento tributário agressivo",
-        "resumo": "fez um planejamento tributário agressivo para {empresa}",
+        "resumo": "fez um planejamento tributário agressivo para {empresa:o|a} {empresa}",
         "teste": { "chance": 0.6 },
         "sucesso": {
           "texto": "O escritório achou três brechas e uma vírgula. O imposto do ano que vem promete ser menor.",
@@ -370,8 +370,8 @@
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "empresa.receita": { "min": 20000000 }, "empresa.lucro": { "min": 1 } },
-    "texto": "{empresa} fechou o ano vendendo {empresa.receita}, com {empresa.lucro} de lucro. O recorde foi comemorado com bolo de padaria e um discurso seu que ninguém pediu.",
-    "resumo": "viu {empresa} bater o recorde de vendas",
+    "texto": "{empresa:O|A} {empresa} fechou o ano vendendo {empresa.receita}, com {empresa.lucro} de lucro. O recorde foi comemorado com bolo de padaria e um discurso seu que ninguém pediu.",
+    "resumo": "viu {empresa:o|a} {empresa} bater o recorde de vendas",
     "escolhas": [
       {
         "texto": "Bônus para todo mundo",
@@ -431,11 +431,11 @@
     "peso": 410,
     "condicoes": { "empresa.marketing": { "max": 0.001 }, "empresa.marca": { "max": 40 } },
     "texto": "Numa feira do setor, ninguém tinha ouvido falar {empresa:do|da} {empresa}. Um cliente em potencial confundiu com uma marca de detergente.",
-    "resumo": "descobriu que ninguém conhecia {empresa}",
+    "resumo": "descobriu que ninguém conhecia {empresa:o|a} {empresa}",
     "escolhas": [
       {
         "texto": "Contratar uma agência",
-        "resumo": "contratou uma agência para {empresa}",
+        "resumo": "contratou uma agência para {empresa:o|a} {empresa}",
         "resultado": {
           "texto": "Três por cento das vendas vão para a propaganda. A agência mandou um logo novo, que você achou igual ao antigo.",
           "efeitos": { "negocio": { "marketing": 0.03 } }
@@ -443,7 +443,7 @@
       },
       {
         "texto": "Confiar no boca a boca",
-        "resumo": "confiou no boca a boca para {empresa}",
+        "resumo": "confiou no boca a boca para {empresa:o|a} {empresa}",
         "resultado": {
           "texto": "Boca a boca funciona, você disse. Funciona devagar.",
           "efeitos": { "empresa.tracao": -1, "felicidade": 1 }
@@ -459,25 +459,25 @@
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "cargo": ["prefeito", "governador", "presidente"], "empresa.valor": { "min": 100000 } },
-    "texto": "Saiu o edital de uma obra grande do governo, e {empresa} tem tudo para ganhar: preço, estrutura e um dono que conhece muito bem quem vai julgar a licitação. Você.",
-    "resumo": "viu {empresa} ter chance numa licitação do próprio governo",
+    "texto": "Saiu o edital de uma obra grande do governo, e {empresa:o|a} {empresa} tem tudo para ganhar: preço, estrutura e um dono que conhece muito bem quem vai julgar a licitação. Você.",
+    "resumo": "viu {empresa:o|a} {empresa} ter chance numa licitação do próprio governo",
     "escolhas": [
       {
         "texto": "Deixar a empresa concorrer",
-        "resumo": "deixou {empresa} concorrer na licitação do próprio governo",
+        "resumo": "deixou {empresa:o|a} {empresa} concorrer na licitação do próprio governo",
         "teste": { "chance": 0.65 },
         "sucesso": {
-          "texto": "{empresa} ganhou o contrato, com o menor preço e um parecer impecável. A oposição leu o parecer três vezes.",
+          "texto": "{empresa:O|A} {empresa} ganhou o contrato, com o menor preço e um parecer impecável. A oposição leu o parecer três vezes.",
           "efeitos": { "negocio": { "demanda": 0.25 }, "felicidade": 2 }
         },
         "fracasso": {
-          "texto": "{empresa} ganhou, e o jornal descobriu quem é o dono na mesma semana. Conflito de interesses virou manchete.",
+          "texto": "{empresa:O|A} {empresa} ganhou, e o jornal descobriu quem é o dono na mesma semana. Conflito de interesses virou manchete.",
           "efeitos": { "negocio": { "demanda": 0.25 }, "eu.popularidade": -12, "felicidade": -3 }
         }
       },
       {
         "texto": "Proibir a empresa de concorrer",
-        "resumo": "proibiu {empresa} de concorrer no próprio governo",
+        "resumo": "proibiu {empresa:o|a} {empresa} de concorrer no próprio governo",
         "resultado": {
           "texto": "Você assinou a proibição com a caneta do cargo. A concorrente ganhou o contrato; a sua biografia, um parágrafo.",
           "efeitos": { "eu.popularidade": 4, "felicidade": 1 }

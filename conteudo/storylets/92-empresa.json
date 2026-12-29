@@ -4,7 +4,11 @@
     "idade": [20, 85],
     "condicoes": { "marcas": ["empresa.lancamento"], "empresa.produto_idade": { "min": 9 }, "empresa.capacidade": true },
     "peso": 31,
-    "texto": "O produto {empresa:do|da} {empresa} está nas prateleiras há {empresa.produto_idade} anos. [O cliente mais fiel mandou uma foto do concorrente com a legenda \"e aí?\"|O vendedor parou de mostrar o catálogo na reunião|A sobrinha disse que é \"coisa de tio\", com carinho]. O pessoal da pesquisa tem a geração nova na gaveta.",
+    "trechos": { "idade_dele": [
+      { "se": { "empresa.produto_idade": { "min": 25 } }, "texto": "O produto {empresa:do|da} {empresa} é mais velho do que metade da equipe, e ninguém lembra de outro." },
+      { "texto": "O produto {empresa:do|da} {empresa} está nas prateleiras há {empresa.produto_idade} anos." }
+    ] },
+    "texto": "{idade_dele} [O cliente mais fiel mandou uma foto do concorrente com a legenda \"e aí?\"|O vendedor parou de mostrar o catálogo na reunião|A sobrinha disse que é \"coisa de tio\", com carinho]. O pessoal da pesquisa tem a geração nova na gaveta.",
     "resumo": "viu o produto da própria empresa ficar velho",
     "escolhas": [
       {
@@ -167,7 +171,7 @@
     "idade": [20, 75],
     "condicoes": { "empresa.valor": { "min": 3000000, "max": 500000000 }, "empresa.tracao": { "min": 10 } },
     "peso": 2500,
-    "texto": "Um fundo de investimento quer liderar uma rodada n{empresa:o|a} {empresa}: muito dinheiro por um quarto dela, com [um assento no conselho|metas trimestrais|um diretor financeiro que nunca sorri] de brinde.",
+    "texto": "Um fundo de investimento quer liderar uma rodada n{empresa:o|a} {empresa}: muito dinheiro por um quarto do negócio, com [um assento no conselho|metas trimestrais|um diretor financeiro que nunca sorri] de brinde.",
     "resumo": "recebeu a proposta de uma rodada de investimento",
     "escolhas": [
       {
@@ -269,7 +273,7 @@
     "peso": 140,
     "repetivel": true,
     "intervalo": 12,
-    "texto": "Um grupo [estrangeiro|de São Paulo|de investidores de sobrenome difícil|do agronegócio] quer comprar {empresa:o|a} {empresa} inteira, por bem mais do que ela vale no papel. A proposta tem prazo: até sexta.",
+    "texto": "Um grupo [estrangeiro|de São Paulo|de investidores de sobrenome difícil|do agronegócio] quer comprar {empresa:o|a} {empresa} inteir{empresa:o|a}, por bem mais do que vale no papel. A proposta tem prazo: até sexta.",
     "resumo": "recebeu uma oferta para vender a própria empresa",
     "escolhas": [
       {
@@ -456,7 +460,7 @@
       "empresa.valor": { "min": 300000 }
     },
     "peso": 1100,
-    "texto": "{empresa:O|A} {empresa} fez dez anos. [Teve bolo com o logotipo.|A equipe gravou um vídeo com depoimentos.|Um cliente antigo mandou flores.] Hoje ela vale {empresa.valor}. {equipe}",
+    "texto": "{empresa:O|A} {empresa} fez dez anos. [Teve bolo com o logotipo.|A equipe gravou um vídeo com depoimentos.|Um cliente antigo mandou flores.] Hoje vale {empresa.valor}. {equipe}",
     "resumo": "comemorou dez anos da própria empresa",
     "escolhas": [
       {

@@ -6,6 +6,7 @@
  * No país: `fr_pq_<area>_<i>` são os passos de uma linha, `fr_cie_<area>` o peso do que a área já entregou, `fr_royalties`
  * o que as patentes rendem por ano.
  */
+import { aEmpresa } from './empresa.ts';
 import { bonusGuardado, empresasDe, garantiasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { atualizarDona } from './dona.ts';
@@ -111,7 +112,7 @@ export function construirLaboratorio(e: EstadoVida, c: Conteudo, reg: Mudanca[])
   const custo = custoDoLaboratorio(e, c);
   pagar(e, reg, x, custo, 'mercado', 'pesquisa');
   porNum(e, reg, 'labs', laboratoriosNovos(e) + 1);
-  return { texto: `${x.nome} abriu um laboratório por ${reais(custo)}. Agora cabem ${ritmoDosLaboratorios(e)} passos de pesquisa por ano. O primeiro pedido dos cientistas foi uma cafeteira.`, resumo: 'abriu um laboratório' };
+  return { texto: `${aEmpresa(x, 'A')} abriu um laboratório por ${reais(custo)}. Agora cabem ${ritmoDosLaboratorios(e)} passos de pesquisa por ano. O primeiro pedido dos cientistas foi uma cafeteira.`, resumo: 'abriu um laboratório' };
 }
 
 /** O que cada área muda de verdade, em palavras (a tela mostra ao lado do quanto já mudou). */

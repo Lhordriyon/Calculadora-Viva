@@ -3,6 +3,7 @@
  * a uma, na ordem que quiser entre as que já alcança; cada uma traz estrutura, clientela e nome. `empresa.fr_neg` guarda
  * quais (um bit por frente).
  */
+import { aEmpresa } from './empresa.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { DefNegocio } from './esquema.ts';
 import { escala, livreDe, pagar } from './frentes.ts';
@@ -47,7 +48,7 @@ export function abrirNegocio(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: En
   if (emp.n['marca'] !== undefined) somar(e, reg, emp.id, 'marca', Math.min(2, 100 - emp.n['marca']!));
   const n = quantosNegocios(emp);
   return {
-    texto: `${emp.nome} abriu uma frente nova: ${d.nome.charAt(0).toLowerCase()}${d.nome.slice(1)}. ${d.frase} Custou ${reais(custo)} e dá para vender até ${reais(mais)} a mais por ano.${n === lista.length ? ' Com ela, a empresa faz tudo o que o setor sabe fazer.' : ''}`,
+    texto: `${aEmpresa(emp, 'A')} abriu uma frente nova: ${d.nome.charAt(0).toLowerCase()}${d.nome.slice(1)}. ${d.frase} Custou ${reais(custo)} e dá para vender até ${reais(mais)} a mais por ano.${n === lista.length ? ' Com ela, a empresa faz tudo o que o setor sabe fazer.' : ''}`,
     resumo: `abriu uma frente nova na empresa (${d.nome.toLowerCase()})`,
   };
 }

@@ -2392,3 +2392,4 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-478 · A votação diz o que está em votação (feita):** a cena do plenário era a mesma frase em todo mandato. Agora há onze assuntos, por cargo.
 - **I-479 · Quem herda diz em que trabalha (feita):** a abertura dizia idade, par e filhos, e quinze anos depois a pessoa "subia de cargo: agora é cabo". A profissão entra na primeira frase (`herdeiro.ts`).
 - **I-480 · Quem mora junto não "para de marcar" (feita):** o fim devagar de um casal de anos é o sofá, a mala e a chave na geladeira. E o bico na empresa do amigo que ficou rico não apaga a profissão de quem o pegou.
+- **I-481 · O nome da empresa com o artigo dela (feita):** "quer comprar o Mercadinho da Michele inteira", "o mesmo que Mercadinho vende". Trinta frases do conteúdo e cinco do motor ganharam artigo e concordância.

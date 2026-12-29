@@ -3,6 +3,7 @@
  * bons, que ele aceita, divide, deixa na empresa ou manda para a pesquisa. A conta do salário é de mandato-sisic.ts ›
  * remunerar, no ano de cada empresa; aqui ficam a escolha, a oferta do bônus e o que cada resposta muda.
  */
+import { aEmpresa } from './empresa.ts';
 import { empresaDoRegistro, empresasDe, donaDe, refDaEmpresa } from './campos.ts';
 import { movimentar } from './economia.ts';
 import { livreDe, operadora } from './frentes.ts';
@@ -87,7 +88,7 @@ export function anoDoSalario(e: EstadoVida): void {
   definirNumero(e, reg, 'eu', 'fr_bonus', valor);
   definirNumero(e, reg, 'eu', 'fr_bonus_ano', e.ano);
   definirTexto(e, reg, 'eu', 'ft_bonus_de', refDaEmpresa(emp));
-  lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'frente:oferta_de_bonus', texto: `${emp.nome} teve ${melhor > 0 ? 'um ano melhor que o do último bônus' : 'um ano muito bom'} e ofereceu a você um bônus de ${reais(valor)}. A resposta está na folha Dinheiro.`, resumo: `${emp.nome} ofereceu um bônus a você`, causas: decisaoSobre(e, emp.id) }), reg);
+  lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'frente:oferta_de_bonus', texto: `${aEmpresa(emp, 'A')} teve ${melhor > 0 ? 'um ano melhor que o do último bônus' : 'um ano muito bom'} e ofereceu a você um bônus de ${reais(valor)}. A resposta está na folha Dinheiro.`, resumo: `${emp.nome} ofereceu um bônus a você`, causas: decisaoSobre(e, emp.id) }), reg);
 }
 
 export function responderAoBonus(e: EstadoVida, reg: Mudanca[], resposta: RespostaAoBonus): { texto: string; resumo: string } {

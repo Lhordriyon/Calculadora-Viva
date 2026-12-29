@@ -401,7 +401,7 @@
         "resumo": "deixou a empresa se virar nas suas férias",
         "teste": { "chance": 0.5 },
         "sucesso": {
-          "texto": "Na segunda semana, alguém assinou. Depois outro. Quando você volta, {empresa:o|a} {empresa} aprendeu a andar um pouco sozinha, e você aprendeu a nadar.",
+          "texto": "Na segunda semana, alguém assinou. Depois outro. Quando você volta, {empresa:o|a} {empresa} aprendeu a andar um pouco sozinh{empresa:o|a}, e você aprendeu a nadar.",
           "resumo": "deixou a empresa se virar nas férias, e ela aprendeu",
           "efeitos": { "empresa.dependencia": -12, "felicidade": 3 }
         },
