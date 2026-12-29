@@ -67,8 +67,8 @@
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {
-        "texto": "Enfermagem",
-        "resumo": "escolheu enfermagem",
+        "texto": "Saúde",
+        "resumo": "escolheu um curso da saúde",
         "resultado": {
           "texto": "Estágio no hospital desde o segundo ano. Você viu de tudo e aprendeu a não desmaiar em nenhum.",
           "efeitos": { "inteligencia": 2, "saude": -1, "eu.curso": { "definir": "saude" } }
@@ -145,10 +145,10 @@
         }
       },
       {
-        "texto": "Técnico de enfermagem",
-        "resumo": "escolheu um curso de saúde",
+        "texto": "Saúde",
+        "resumo": "escolheu um curso da saúde",
         "resultado": {
-          "texto": "Curso curto, estágio puxado e emprego garantido em qualquer cidade do país.",
+          "texto": "Estágio puxado desde o começo, e uma vaga em cada cidade do país.",
           "efeitos": { "inteligencia": 1, "saude": -1, "eu.curso": { "definir": "saude" } }
         }
       }

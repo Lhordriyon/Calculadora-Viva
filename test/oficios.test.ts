@@ -44,7 +44,7 @@ describe('o emprego que a história dá', () => {
     }
   });
 
-  it('o plantão é de quem se formou: medicina vira médico, enfermagem vira enfermeiro', () => {
+  it('o plantão é de quem se formou: medicina vira médico, os outros cursos da saúde viram enfermeiro', () => {
     const plantao = emprego('emprego_saude', 1);
     for (const [marca, sai] of [['medicina', 'medico'], [null, 'enfermeiro']] as const) {
       const e = adulto();

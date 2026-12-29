@@ -322,6 +322,17 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
     expect(nomeDoCurso(lido.vida!)).toBe('direito');
   });
 
+  it('o diploma da saúde é da área, e a vaga diz a profissão; quem fez comunicação não vira arquiteto (I-425)', () => {
+    const e = ate(9, 30);
+    const eu = e.entidades['eu']!;
+    eu.t['curso'] = 'saude';
+    ganhar(e, [], 'eu', 'formado', null);
+    expect(nomeDoCurso(e)).toBe('saúde');
+    ganhar(e, [], 'eu', 'medicina', null);
+    expect(nomeDoCurso(e)).toBe('medicina');
+    expect(c.mundo.carreiras.find((k) => k.id === 'arquiteto')!.requisitos?.['curso']).toBe('engenharia');
+  });
+
   it('quem está na sua vida e resolveu agir tem a vez: o pedido de padrinho não some no meio das cenas do mundo', () => {
     // Alguns anos têm coisa mais urgente (uma formatura, um aperto, a urna): vale o melhor de seis anos seguidos.
     const porAno = [27, 28, 29, 30, 31, 32].map((ano) => {

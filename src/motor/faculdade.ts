@@ -48,8 +48,11 @@ export function fraseDasNotas(notas: number): string {
 
 /** O curso pelo nome que quem joga escolheu ("Engenharia", "Direito"), tirado do livro; minúsculo, para o meio da frase. */
 export function nomeDoCurso(e: EstadoVida): string {
+  // A saúde é uma área: o diploma abre a enfermagem, o consultório, a clínica e a veterinária, e quem diz a profissão é a vaga. Só a medicina tem nome próprio.
+  const eu = e.entidades['eu']!;
+  if (eu.t['curso'] === 'saude') return eu.q['medicina'] ? 'medicina' : 'saúde';
   const h = e.historico.findLast((x) => x.escolha && x.mudancas?.some((m) => m.c === 'eu.curso' && m.t));
   return h?.ref?.startsWith('curso_nota') ? h.escolha!.texto.toLowerCase() : (NOME_DA_AREA[e.entidades['eu']!.t['curso'] ?? ''] ?? '');
 }
 /** Quem chegou à história com o diploma (quem herda) não escolheu o curso numa cena: vale a área dele. */
-const NOME_DA_AREA: Record<string, string> = { saude: 'enfermagem', tecnologia: 'sistemas de informação', educacao: 'pedagogia', negocios: 'administração', direito: 'direito', engenharia: 'engenharia', artes: 'artes visuais' };
+const NOME_DA_AREA: Record<string, string> = { saude: 'saúde', tecnologia: 'sistemas de informação', educacao: 'pedagogia', negocios: 'administração', direito: 'direito', engenharia: 'engenharia', artes: 'artes visuais' };
