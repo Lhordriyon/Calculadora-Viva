@@ -106,6 +106,7 @@
   },
   {
     "id": "o_primeiro_palco",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       15,
@@ -146,6 +147,7 @@
               "criador_conteudo"
             ],
             "eu.fama": 6,
+            "agendar": [{ "evento": "o_video_que_viralizou", "em": [1, 3] }],
             "felicidade": 2,
             "saude": -1
           }
@@ -193,6 +195,7 @@
   },
   {
     "id": "o_video_que_viralizou",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       15,
@@ -203,7 +206,7 @@
         "projeto_estrela"
       ],
       "eu.fama": {
-        "min": 8,
+        "min": 3,
         "max": 44
       }
     },
@@ -259,6 +262,7 @@
   },
   {
     "id": "a_turne_ou_a_casa",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       16,
@@ -315,6 +319,7 @@
   },
   {
     "id": "o_contrato_que_pode_tudo",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       18,
@@ -379,6 +384,7 @@
   },
   {
     "id": "a_capa_da_revista",
+    "situacao": "sonho",
     "peso": 8,
     "idade": [
       18,
@@ -436,6 +442,7 @@
   },
   {
     "id": "o_preco_do_imperio",
+    "situacao": "sonho",
     "peso": 40,
     "idade": [
       20,
@@ -492,6 +499,7 @@
   },
   {
     "id": "o_primeiro_comicio",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       18,
@@ -544,6 +552,7 @@
   },
   {
     "id": "o_padrinho_politico",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       20,
@@ -597,6 +606,7 @@
   },
   {
     "id": "o_debate_na_tv",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       21,
@@ -674,6 +684,7 @@
   },
   {
     "id": "o_quarto_vazio",
+    "situacao": "sonho",
     "onde": "qualquer",
     "peso": 4,
     "idade": [
@@ -770,6 +781,7 @@
   },
   {
     "id": "o_natal_barulhento",
+    "situacao": "sonho",
     "emCasa": true,
     "peso": 4,
     "idade": [
@@ -826,6 +838,7 @@
   },
   {
     "id": "mais_um_para_a_mesa",
+    "situacao": "sonho",
     "onde": "qualquer",
     "peso": 4,
     "idade": [
@@ -930,6 +943,7 @@
   },
   {
     "id": "o_restaurante_do_primeiro_encontro",
+    "situacao": "sonho",
     "onde": "qualquer",
     "peso": 4,
     "idade": [
@@ -993,6 +1007,7 @@
   },
   {
     "id": "a_crise_do_setimo_ano",
+    "situacao": "sonho",
     "onde": "qualquer",
     "peso": 4,
     "idade": [
@@ -1054,6 +1069,7 @@
   },
   {
     "id": "as_bodas",
+    "situacao": "sonho",
     "onde": "qualquer",
     "peso": 4,
     "idade": [
@@ -1110,6 +1126,196 @@
             "felicidade": 3,
             "inteligencia": 1
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_esquina_para_alugar",
+    "situacao": "sonho",
+    "idade": [18, 60],
+    "peso": 4,
+    "condicoes": { "marcas": ["projeto_imperio"], "empresa.valor": false },
+    "texto": "Na porta da esquina, um papel escrito à mão: \"aluga-se\". Você passa ali desde sempre e sempre soube onde ia ficar o balcão. É pequeno para um império. Os impérios, dizem, também foram.",
+    "resumo": "viu para alugar a esquina onde ia ser a primeira loja",
+    "escolhas": [
+      {
+        "texto": "Alugar e abrir a primeira loja",
+        "resumo": "abriu a primeira loja na esquina de sempre",
+        "costume": "risco",
+        "condicoes": { "patrimonio": { "min": 12000 } },
+        "bloqueio": "faltam R$ 12 mil para o aluguel e o estoque",
+        "resultado": {
+          "texto": "Você abriu {empresa:o|a} {empresa} com {capital}. No primeiro sábado entraram onze pessoas: duas compraram, uma pediu o banheiro, e você decorou o nome das onze.",
+          "efeitos": { "abrirEmpresa": { "setor": "comercio", "fracao": 0.4 }, "felicidade": 4, "saude": -1 }
+        }
+      },
+      {
+        "texto": "Montar uma banca na calçada dela",
+        "resumo": "montou uma banca na calçada da esquina que sonhava",
+        "resultado": {
+          "texto": "Uma mesa de armar, uma toalha e um troco contado. O papel na porta continuou lá, a um passo das suas costas, e você aprendeu a que horas passa quem compra.",
+          "efeitos": { "dinheiro": 2500, "felicidade": 1, "agendar": [{ "evento": "a_esquina_de_novo", "em": [2, 4] }] }
+        }
+      },
+      {
+        "texto": "Perguntar ao dono por que a última fechou",
+        "resumo": "perguntou por que a loja da esquina fechou",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "O dono contou os últimos três que tentaram ali. Os três abriam ao meio-dia, e a rua inteira passa às sete. Você anotou, agradeceu e foi para casa com a esquina no bolso.",
+          "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "a_esquina_de_novo", "em": [3, 6] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_esquina_de_novo",
+    "apenasAgendado": true,
+    "vence": 9,
+    "condicoes": { "empresa.valor": false },
+    "texto": "A esquina vagou outra vez. O papel na porta tem a mesma letra, e o número embaixo é maior. Desta vez, o dono atravessou a rua para falar com você.",
+    "resumo": "viu a esquina de sempre vagar de novo",
+    "escolhas": [
+      {
+        "texto": "Assinar desta vez",
+        "resumo": "assinou o contrato da esquina na segunda vez",
+        "costume": "risco",
+        "condicoes": { "patrimonio": { "min": 12000 } },
+        "bloqueio": "faltam R$ 12 mil para o aluguel e o estoque",
+        "resultado": {
+          "texto": "{empresa:O|A} {empresa} abriu com {capital}, às seis e meia da manhã. Às sete, a rua inteira passou, e metade parou. Você já sabia o nome de quase todo mundo, e às dez já não sabia o seu.",
+          "efeitos": { "abrirEmpresa": { "setor": "comercio", "fracao": 0.4 }, "felicidade": 3, "saude": -2 }
+        }
+      },
+      {
+        "texto": "Contar a quem alugou o que você sabe",
+        "resumo": "contou o segredo da esquina a quem alugou",
+        "resultado": {
+          "texto": "\"Abre às sete\", você disse. A moça abriu às sete. Está lá até hoje, e o seu café é por conta da casa.",
+          "efeitos": { "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "Voltar com a banca, na calçada",
+        "resumo": "ficou com a banca na calçada da esquina",
+        "resultado": {
+          "texto": "Alugaram para outra pessoa, e ela deixou você ficar. Quando chove, o toldo é dela. No fim do ano, a mesa de armar pagou uma geladeira nova.",
+          "efeitos": { "dinheiro": 3500, "saude": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_conta_no_envelope",
+    "situacao": "sonho",
+    "idade": [24, 80],
+    "peso": 4,
+    "condicoes": { "marcas": ["projeto_fortuna"], "patrimonio": { "max": 999999 } },
+    "texto": "No verso de um envelope, você fez a conta: no ritmo de hoje, a fortuna chega quando você tiver duzentos e onze anos. Você conferiu. Tinha errado, eram duzentos e trinta e quatro.",
+    "resumo": "fez no envelope a conta de quando a fortuna chega",
+    "escolhas": [
+      {
+        "texto": "Cortar tudo o que dá para cortar",
+        "resumo": "cortou os gastos para a fortuna chegar antes",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Você trocou a marca do café, aprendeu o preço de tudo e refez a conta em dezembro: cento e noventa e oito. O café era pior, e a letra estava mais firme.",
+          "efeitos": { "custo": -2400, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Procurar quem pague mais por você",
+        "resumo": "foi procurar quem pagasse mais",
+        "condicoes": { "eu.tem_chefe": { "min": 1 } },
+        "bloqueio": "você não tem um salário para comparar",
+        "teste": { "chance": 0.5 },
+        "sucesso": {
+          "texto": "Na terceira entrevista, perguntaram quanto você queria. Você disse o número e não pediu desculpas por ele. A conta do envelope perdeu quarenta anos.",
+          "resumo": "arrumou quem pagasse mais",
+          "efeitos": { "rendaFator": 1.2, "felicidade": 3 }
+        },
+        "fracasso": {
+          "texto": "Três entrevistas, três \"a gente liga\". Ninguém ligou, mas você descobriu quanto pagam aos outros, e isso não dá mais para esquecer.",
+          "resumo": "descobriu quanto pagavam aos outros",
+          "efeitos": { "inteligencia": 1, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Guardar o envelope e jantar fora (R$ 180)",
+        "resumo": "guardou a conta da fortuna e foi jantar fora",
+        "costume": "folga",
+        "resultado": {
+          "texto": "O garçom perguntou se era aniversário. Você disse que sim: faltavam só cento e tantos. Veio uma vela no pudim.",
+          "efeitos": { "dinheiro": -180, "felicidade": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_terreno_do_fim_da_linha",
+    "situacao": "sonho",
+    "idade": [24, 75],
+    "peso": 4,
+    "condicoes": { "marcas": ["projeto_fortuna"], "patrimonio": { "min": 45000, "max": 3000000 } },
+    "texto": "Depois da última parada, onde o calçamento desiste, vendem um terreno barato. O corretor jura que a avenida vem. A vaca que mora nele não parece ter sido avisada.",
+    "resumo": "viu um terreno barato no fim da linha",
+    "escolhas": [
+      {
+        "texto": "Comprar o terreno (R$ 30 mil)",
+        "resumo": "comprou um terreno no fim da linha",
+        "costume": "risco",
+        "resultado": {
+          "texto": "A escritura tem sete páginas, e a vaca não aparece em nenhuma. Você combinou com o dono dela: ela fica até a avenida chegar.",
+          "efeitos": { "dinheiro": -30000, "felicidade": 1, "agendar": [{ "evento": "ligaram_do_terreno", "em": [7, 11] }] }
+        }
+      },
+      {
+        "texto": "Perguntar pela avenida na prefeitura",
+        "resumo": "foi à prefeitura perguntar pela avenida",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Existe um projeto, com maquete e arvorezinha. Só a data da obra está em branco, nas três vias. Você tirou a sua conclusão e guardou o dinheiro.",
+          "efeitos": { "inteligencia": 2 }
+        }
+      },
+      {
+        "texto": "Deixar o terreno para a vaca",
+        "resumo": "deixou o terreno do fim da linha para a vaca",
+        "resultado": {
+          "texto": "Vocês se olharam por um tempo. Ela voltou a comer, que é um plano de longo prazo como outro qualquer.",
+          "efeitos": { "felicidade": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ligaram_do_terreno",
+    "apenasAgendado": true,
+    "texto": "Ligaram para falar do terreno do fim da linha. O homem do outro lado falou em oportunidade três vezes e não disse quanto. Você foi até lá ver com os próprios olhos.",
+    "resumo": "recebeu uma ligação sobre o terreno do fim da linha",
+    "escolhas": [
+      {
+        "texto": "Vender",
+        "resumo": "vendeu o terreno do fim da linha",
+        "teste": { "chance": 0.6 },
+        "sucesso": {
+          "texto": "A avenida veio, com canteiro no meio e tudo. A construtora pagou à vista, e o prédio vai se chamar Mirante do Pasto. Só você e a vaca sabem por quê.",
+          "resumo": "vendeu o terreno na beira da avenida nova",
+          "efeitos": { "dinheiro": 125000, "felicidade": 5 }
+        },
+        "fracasso": {
+          "texto": "A avenida passou, só que a quatro quarteirões dali. Quem comprou foi o dono da vaca, em doze vezes, e ela nem levantou a cabeça.",
+          "resumo": "vendeu o terreno por menos do que pagou",
+          "efeitos": { "dinheiro": 21000, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Ficar com ele e plantar um pomar",
+        "resumo": "plantou um pomar no terreno do fim da linha",
+        "resultado": {
+          "texto": "Doze mudas em duas fileiras. A vaca foi embora e a sombra veio. No domingo, a família inteira descobriu onde a linha acaba.",
+          "efeitos": { "dinheiro": -1500, "saude": 2, "felicidade": 5 }
         }
       }
     ]

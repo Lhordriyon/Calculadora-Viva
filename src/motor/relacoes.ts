@@ -195,6 +195,16 @@ const IDADE_DA_LEMBRANCA = 5;
 export function lembrancasDe(e: EstadoVida, id: string): { boa?: Lembranca; ruim?: Lembranca } {
   let boa: Lembranca | undefined;
   let ruim: Lembranca | undefined;
+  for (const l of lembrancas(e, id)) {
+    if (l.peso > 0 && (!boa || l.peso >= boa.peso)) boa = l;
+    if (l.peso < 0 && (!ruim || l.peso <= ruim.peso)) ruim = l;
+  }
+  return { ...(boa ? { boa } : {}), ...(ruim ? { ruim } : {}) };
+}
+
+/** Tudo o que a pessoa guarda do que quem joga fez, na ordem da vida (peso acima de zero é coisa boa). */
+function lembrancas(e: EstadoVida, id: string): Lembranca[] {
+  const todas: Lembranca[] = [];
   // Só o que foi desta pessoa: o amor de hoje não lembra do amor de antes, e o ex lembra de quando era o amor.
   const en = e.entidades[id];
   const intervalos = en && chaveDaPessoa(e, id, en) !== id ? intervalosDe(e, en.pessoa!) : null;
@@ -207,10 +217,16 @@ export function lembrancasDe(e: EstadoVida, id: string): { boa?: Lembranca; ruim
     } else peso = pesoNaRelacao(h, id);
     // A visita de todo ano fica menos na memória do que o dia em que você fez uma coisa só.
     if (h.tipo === 'acao') peso *= LEMBRANCA_DA_ROTINA;
-    if (peso >= PESO_DA_LEMBRANCA && (!boa || peso >= boa.peso)) boa = { entrada: h.id, idade: h.idade, texto, peso };
-    if (peso <= -PESO_DA_LEMBRANCA && (!ruim || peso <= ruim.peso)) ruim = { entrada: h.id, idade: h.idade, texto, peso };
+    if (Math.abs(peso) >= PESO_DA_LEMBRANCA) todas.push({ entrada: h.id, idade: h.idade, texto, peso });
   }
-  return { ...(boa ? { boa } : {}), ...(ruim ? { ruim } : {}) };
+  return todas;
+}
+
+/** A enésima lembrança boa: da que mais pesou para a mais leve, sem contar duas vezes a mesma coisa; no fim da lista, volta à primeira. */
+function boaDaVez(e: EstadoVida, id: string, vez: number): Lembranca | undefined {
+  const boas = lembrancas(e, id).filter((l) => l.peso > 0).sort((a, b) => b.peso - a.peso || b.entrada - a.entrada);
+  const distintas = boas.filter((l, i) => boas.findIndex((x) => x.texto === l.texto) === i);
+  return distintas[vez % Math.max(1, distintas.length)];
 }
 
 const escapar = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -264,11 +280,12 @@ function expressoesDe(nome: string): readonly [RegExp, RegExp, RegExp] {
 
 /**
  * "de quando você …, aos N": para o texto dizer que a pessoa lembra ("{ator:Ele|Ela} lembrou {ator.lembranca}"). Sem
- * lembrança forte, o que toda relação tem: a infância para a família, o começo para o amor e o amigo.
+ * lembrança forte, o que toda relação tem: a infância para a família, o começo para o amor e o amigo. `vez` pede a
+ * lembrança seguinte (a segunda visita ao túmulo não conta a mesma história da primeira).
  */
-export function deQuando(e: EstadoVida, id: string, en: Entidade, qual: 'boa' | 'ruim'): string {
+export function deQuando(e: EstadoVida, id: string, en: Entidade, qual: 'boa' | 'ruim', vez = 0): string {
   if (!temRelacao(id, en)) return '';
-  const l = lembrancasDe(e, id)[qual];
+  const l = vez && qual === 'boa' ? boaDaVez(e, id, vez) : lembrancasDe(e, id)[qual];
   if (l) return `de quando você ${semONome(l.texto, id, en)}, aos ${l.idade}`;
   if (qual === 'ruim') return 'das vezes em que você não apareceu';
   if (id === 'amor' || id === 'paixao') return 'do começo de vocês dois';

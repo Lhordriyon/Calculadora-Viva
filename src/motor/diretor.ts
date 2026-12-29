@@ -155,9 +155,10 @@ export function daSituacaoDeHoje(e: EstadoVida, c: Conteudo, memoria: MemoriaJog
     ultima.set(s.situacao!, Math.max(ultima.get(s.situacao!) ?? -Infinity, vez));
     qualquer = Math.max(qualquer, vez);
   }
-  if (e.idade - qualquer < VEZ_DA_SITUACAO.respiro) return [];
+  // A herança não espera o respiro: o inventário tem data.
+  const respira = e.idade - qualquer < VEZ_DA_SITUACAO.respiro;
   return candidatosDe(
-    daSituacao(c).filter((s) => e.idade - (ultima.get(s.situacao!) ?? -Infinity) >= VEZ_DA_SITUACAO.espera[s.situacao!]),
+    daSituacao(c).filter((s) => (!respira || s.situacao === 'heranca') && e.idade - (ultima.get(s.situacao!) ?? -Infinity) >= VEZ_DA_SITUACAO.espera[s.situacao!]),
     e,
     memoria,
     'diretor',

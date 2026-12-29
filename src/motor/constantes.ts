@@ -45,6 +45,8 @@ export const SETOR_DO_CURSO: Readonly<Record<string, string>> = { saude: 'saude'
 export const PRIMEIRO_OFICIO: Readonly<Record<string, readonly string[]>> = { saude: ['medico', 'enfermeiro'], tecnologia: ['programador'], educacao: ['professor'], negocios: ['advogado'], engenharia: ['engenheiro'], artes: ['publicitario'] };
 /** Quem trabalha por conta: sem carteira assinada e sem chefe. */
 export const OFICIOS_POR_CONTA: ReadonlySet<string> = new Set(['entregador', 'motorista_app', 'jogador_futebol', 'cantor', 'ator', 'influenciador', 'modelo', 'escritor', 'atleta']);
+/** O cargo a partir do qual a profissão é um negócio próprio (dono de oficina, sócio do escritório): dali em diante, sem chefe. Um teste confere com mundo.json › carreiras. */
+export const CARGO_DE_DONO: Readonly<Record<string, number>> = { entregador: 2, motorista_app: 2, pedreiro: 3, cabeleireiro: 2, eletricista: 3, mecanico: 2, dentista: 1, advogado: 3, arquiteto: 2, contador: 2, analista_investimentos: 2, publicitario: 2, veterinario: 1, mecanico_de_baterias: 2 };
 /** Quem contou o segredo, na revelação (segredos.ts): o texto chama essa pessoa de {fonte} ({fonte.quem}, {fonte:ele|ela}). */
 export const FONTE = 'fonte';
 
@@ -88,7 +90,7 @@ export function papelBase(id: string): string {
  * A situação dura em que a pessoa está hoje (I-360): a cena que fala dela tem a vez, em vez de disputar o ano com centenas
  * de outras. Quem passava vinte anos sem salário nunca via uma cena de emprego.
  */
-export const SITUACOES = ['sem_trabalho', 'corpo', 'divida', 'salario_curto', 'aperto', 'tristeza'] as const;
+export const SITUACOES = ['heranca', 'sem_trabalho', 'corpo', 'divida', 'salario_curto', 'aperto', 'tristeza', 'sonho'] as const;
 export type Situacao = (typeof SITUACOES)[number];
 
 /** Os países de fora com quem o Brasil negocia (mundo.json › estrangeiros): entidades que nascem com a vida. */

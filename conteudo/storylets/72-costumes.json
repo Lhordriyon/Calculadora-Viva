@@ -790,6 +790,9 @@
     "peso": 18,
     "tensao": 2,
     "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      },
       "renda": {
         "min": 15000
       }

@@ -119,7 +119,7 @@
         { "texto": "No almoço de domingo, perguntaram se agora você é doutor{|a}." }
       ]
     },
-    "efeitos": { "inteligencia": 2.5, "dinheiro": -4000, "renda": 1500 }
+    "efeitos": { "inteligencia": 2.5, "dinheiro": -4000, "rendaFator": 1.03 }
   },
   {
     "id": "voltar_a_estudar",
@@ -244,7 +244,7 @@
     "verbo": "trabalhar",
     "rotulo": "fazer um bico",
     "idade": [18, 72],
-    "condicoes": { "semMarcas": ["casa_de_idosos"], "cargo": false, "renda": { "max": 90000 } },
+    "condicoes": { "semMarcas": ["casa_de_idosos"], "cargo": false, "renda": { "max": 90000 }, "patrimonio": { "max": 1500000 } },
     "trechos": {
       "bico": [
         { "se": { "idade": { "min": 55 } }, "texto": "[montagem de móveis|conserto de eletrodoméstico|bolo por encomenda|motorista de aplicativo, com o rádio na estação de sempre]" },
@@ -1051,9 +1051,13 @@
     "rotulo": "fazer terapia",
     "idade": [16, 90],
     "condicoes": { "dinheiro": { "min": 2400 }, "felicidade": { "max": 45 } },
-    "texto": "Toda quinta às sete, cinquenta minutos falando de [{de_quem}|trabalho|um sonho esquisito com dentes caindo|coisas que você nunca tinha dito em voz alta]. A terapeuta [anotou bastante|disse \"e como você se sente com isso?\" duas vezes|deixou o silêncio trabalhar].",
+    "texto": "Toda quinta às sete, cinquenta minutos falando de [{de_quem}|{dos_dias}|um sonho esquisito com dentes caindo|coisas que você nunca tinha dito em voz alta]. A terapeuta [anotou bastante|disse \"e como você se sente com isso?\" duas vezes|deixou o silêncio trabalhar].",
     "resumo": "fez terapia",
     "trechos": {
+      "dos_dias": [
+        { "se": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] }, "texto": "trabalho" },
+        { "texto": "dias compridos demais" }
+      ],
       "de_quem": [
         { "se": { "mae.vivo": true }, "texto": "{mae}" },
         { "se": { "mae.vivo": false }, "texto": "{mae}, e do luto que ainda pesa" },

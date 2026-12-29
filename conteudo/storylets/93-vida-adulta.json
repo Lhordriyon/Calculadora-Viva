@@ -495,7 +495,7 @@
     "id": "largar_tudo",
     "onde": "qualquer",
     "idade": [28, 52],
-    "condicoes": { "renda": { "min": 30000 }, "semMarcas": ["aposentado", "mudou_de_vida"] },
+    "condicoes": { "patrimonio": { "max": 3000000 }, "renda": { "min": 30000 }, "semMarcas": ["aposentado", "mudou_de_vida"] },
     "peso": 2,
     "texto": "Num domingo à noite, a ideia volta: largar o emprego e virar [cozinheir{o|a}|marceneir{o|a}|professor{|a} de yoga|fotógraf{o|a} de casamento|guia de turismo]. O salário de hoje paga as contas; a vontade paga o resto.",
     "resumo": "pensou em largar tudo para mudar de profissão",

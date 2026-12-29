@@ -168,15 +168,33 @@
     "idade": [25, 80],
     "condicoes": { "ator.idade": { "min": 58, "max": 80 }, "marcas": ["ator.aposentado"] },
     "peso": 2,
-    "texto": "{ator.quem}, aos {ator.idade}, decidiu fazer faculdade: [história|direito|gastronomia|psicologia]. Comprou mochila nova e quer saber se você ajuda com a mensalidade.",
+    "trechos": {
+      "pedido": [
+        { "se": { "ator.dinheiro": { "min": 200000 } }, "texto": "e quer saber se você acha ridículo" },
+        { "texto": "e quer saber se você ajuda com a mensalidade" }
+      ]
+    },
+    "texto": "{ator.quem}, aos {ator.idade}, decidiu fazer faculdade: [história|direito|gastronomia|psicologia]. Comprou mochila nova {pedido}.",
     "resumo": "viu {ator.quem} entrar na faculdade depois dos sessenta",
     "escolhas": [
       {
         "texto": "Ajudar com a mensalidade",
         "resumo": "pagou a faculdade de {ator} depois dos sessenta",
+        "condicoes": { "ator.dinheiro": { "max": 199999 } },
+        "soSeCabe": true,
         "resultado": {
           "texto": "Você pagou, e ganhou relatórios semanais das aulas, das provas e de um colega de vinte anos que \"não estuda nada\".",
           "efeitos": { "dinheiro": -9000, "ator.vinculo": 10, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Ir junto no primeiro dia de aula",
+        "resumo": "foi com {ator} ao primeiro dia de faculdade",
+        "condicoes": { "ator.dinheiro": { "min": 200000 }, "semMarcas": ["ator.mora_longe"] },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Na porta da sala, {ator:ele|ela} mandou você embora: “Está bom daqui.” Você já tinha ouvido isso, do outro lado, aos seis anos.",
+          "efeitos": { "ator.vinculo": 9, "felicidade": 2 }
         }
       },
       {

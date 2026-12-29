@@ -257,8 +257,11 @@ export function chipsDoBalanco(regra: Entrada | undefined, participacao: Partici
   const chip = (nome: string, v: number, piso: number): Chip[] =>
     Math.abs(v) < piso ? [] : [{ texto: `${nome}${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 }];
   const piso = Math.max(1000, maior * 0.1);
+  // A conta que fecha no vermelho diz o que a levou: o padrão de vida, ou as parcelas do que se deve a alguém.
+  const saiu = (r: string): number => (regra.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.dinheiro' && m.r === r ? (m.d ?? 0) : 0), 0);
+  const culpado = p.conta >= 0 ? undefined : ([['padrão de vida ', saiu('padrao')], ['parcelas ', saiu('parcela')]] as const).filter(([, v]) => v < 0 && -v >= -p.conta * 0.6).sort((a, b) => a[1] - b[1])[0];
   const partes = [
-    ...chip('', p.conta, maior === Math.abs(p.conta) ? 1000 : piso),
+    ...(culpado ? [...chip(culpado[0], culpado[1], 1000), ...chip('o resto do mês ', p.conta - culpado[1], piso)] : chip('', p.conta, maior === Math.abs(p.conta) ? 1000 : piso)),
     ...chip('remédios e cuidados ', p.velhice, piso),
     ...chip('inflação do dinheiro parado ', p.inflacao, piso),
     ...chip('investimentos ', p.investimentos, piso),

@@ -332,8 +332,9 @@ export function anoDoLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   if (novo === atual) return;
   const adulto = e.idade >= 18;
   const voltou = novo <= maximo;
-  if (novo > atual && adulto && (!voltou || quedaContada(e))) {
-    const causa = causaDaRiqueza(e, 'cima', 20, Math.max(10_000, agora.riqueza * 0.05));
+  // O salto de quem herda (da metade de cima ao 0,1%) é notícia, mesmo para quem já esteve lá no colo dos pais.
+  const causa = novo > atual && adulto ? causaDaRiqueza(e, 'cima', 20, Math.max(10_000, agora.riqueza * 0.05)) : null;
+  if (novo > atual && adulto && (!voltou || (novo - atual >= 2 && causa !== null) || quedaContada(e))) {
     const texto = voltou ? `Você voltou para ${ESTRATOS[novo]!.nome}.` : textoDaSubida(e, novo, agora);
     const marco = !voltou && novo >= ESTRATO_DE_MARCO;
     const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `lugar:${marco ? 'marco' : voltou ? 'voltou' : 'entrou'}:${novo}`, texto, resumo: resumoDaSubida(novo, voltou).replace('bilionário', bilionario(e)), ...(causa !== null ? { causas: [causa] } : {}) });

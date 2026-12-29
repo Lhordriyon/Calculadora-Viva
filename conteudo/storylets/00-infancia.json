@@ -60,6 +60,10 @@
     "peso": 6,
     "condicoes": { "mae.vivo": true },
     "trechos": {
+      "em_casa": [
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "O escritório ligou três vezes na primeira semana. Ela atendeu a primeira" },
+        { "texto": "Em casa, sobra colo e falta dinheiro: o mês aperta" }
+      ],
       "quem_trabalha": [
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{mae} e {pai} precisam trabalhar" },
         { "texto": "{mae} precisa voltar a trabalhar" }
@@ -106,7 +110,7 @@
         "condicoes": { "mae.renda": { "min": 1 } },
         "bloqueio": "{mae} não tem emprego para largar",
         "resultado": {
-          "texto": "{mae} pediu as contas. Em casa, sobra colo e falta dinheiro: o mês aperta, mas você tem plateia para cada palavra nova.",
+          "texto": "{mae} pediu as contas. {em_casa}, mas você tem plateia para cada palavra nova.",
           "efeitos": { "inteligencia": 2, "mae.vinculo": 8, "mae.renda": { "definir": 0 }, "marcas": ["mae_em_casa"] }
         }
       }

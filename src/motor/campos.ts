@@ -5,7 +5,7 @@
  */
 import { PAIS_V, PESSOA_V, TEXTOS_V } from './atlas.ts';
 import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
-import { ATIVOS, CLASSES, CONTAS, ENTIDADES, FILHOS, OFICIOS_COM_DIPLOMA, OFICIOS_POR_CONTA, PARCEIROS, POLITICAS, PRIMEIRO_OFICIO, SETOR_DO_CURSO, papelBase } from './constantes.ts';
+import { ATIVOS, CARGO_DE_DONO, CLASSES, CONTAS, ENTIDADES, FILHOS, OFICIOS_COM_DIPLOMA, OFICIOS_POR_CONTA, PARCEIROS, POLITICAS, PRIMEIRO_OFICIO, SETOR_DO_CURSO, papelBase } from './constantes.ts';
 import { ANOS_DO_CURSO, HOLDING, BOLSA, GENTE_DE_ANTES, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, RENDA_DE_ANTES, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
 import type { Entidade, EstadoVida, Qualidade } from './tipos.ts';
@@ -188,6 +188,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** Quantas empresas quem joga tem (o grupo; 0 para os outros). */
   /** O que está parado na conta agora (sem o aplicado: para pagar, vale a conta e os investimentos, bolso.ts). */
   na_conta: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
+  /** Quanto caiu na conta na herança deste ano ou do ano passado, quando ela muda alguma coisa (ao menos 30% do que se tem); senão, 0. */
+  heranca: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
   /** O que a aposentadoria pagaria hoje, por ano e por mês (`beneficioDe`). */
   beneficio: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
   beneficio_mes: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
@@ -351,8 +353,18 @@ export const viveDoProprioNegocio = (eu: Entidade): boolean => !eu.t['carreira']
 /** Trabalha no que estudou: a profissão pede diploma, ou o setor é o do curso. */
 export const naArea = (eu: Entidade): boolean => Boolean(eu.q['formado']) && (eu.n['renda'] ?? 0) > 0 && (OFICIOS_COM_DIPLOMA.has(eu.t['carreira'] ?? '') || (PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? []).includes(eu.t['carreira'] ?? '') || SETOR_DO_CURSO[eu.t['curso'] ?? ''] === eu.t['setor']);
 
-/** Tem chefe: vive de salário (nem do próprio negócio, nem por conta, nem de um cargo, nem da aposentadoria). */
-const temChefe = (eu: Entidade): boolean => (eu.n['renda'] ?? 0) > 0 && !eu.q['aposentado'] && !eu.t['cargo'] && !viveDoProprioNegocio(eu) && !OFICIOS_POR_CONTA.has(eu.t['carreira'] ?? '') && Boolean(eu.t['carreira'] || eu.q['clt'] || eu.q['servidor']);
+/** Tem chefe: vive de salário (nem do próprio negócio, nem dono no ofício, nem por conta, nem de um cargo, nem da aposentadoria). */
+const temChefe = (eu: Entidade): boolean => (eu.n['renda'] ?? 0) > 0 && (eu.n['nivel'] ?? 0) < (CARGO_DE_DONO[eu.t['carreira'] ?? ''] ?? Infinity) && !eu.q['aposentado'] && !eu.t['cargo'] && !viveDoProprioNegocio(eu) && !OFICIOS_POR_CONTA.has(eu.t['carreira'] ?? '') && Boolean(eu.t['carreira'] || eu.q['clt'] || eu.q['servidor']);
+
+/** Quanto a última herança pôs na conta (ou tirou da dívida), se foi há no máximo um ano e se mudou o que quem joga tem. */
+function herancaRecente(e: EstadoVida, eu: Entidade): number {
+  const q = eu.q['herdou'];
+  if (!q || q.causa === null || e.idade - q.idade > 1) return 0;
+  const h = e.historico[q.causa];
+  if (!h || h.tipo === 'nascimento') return 0;
+  const veio = (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.dinheiro' ? Math.max(0, m.d ?? 0) : m.c === 'eu.divida' ? Math.max(0, -(m.d ?? 0)) : 0), 0);
+  return veio >= 0.3 * Math.max(0, patrimonioTotal(e)) ? veio : 0;
+}
 
 /** A aposentadoria sai do salário: 70% dele, do salário mínimo ao teto do INSS (ou ao do serviço público). */
 export function beneficioDe(eu: Entidade): number {
@@ -1127,7 +1139,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
       case 'eco':
         return e.historico.findLast((h) => h.ref === 'eco:percebeu')?.texto ?? '';
       case 'lembranca':
-        return deQuando(e, ent, en, 'boa');
+        // Quem morreu: cada visita ao túmulo traz outra lembrança, da mais forte para a mais leve.
+        return deQuando(e, ent, en, 'boa', en.vivo ? 0 : (e.vistos[`visitar_o_tumulo#${ent}`]?.length ?? 0));
       case 'magoa_de':
         return deQuando(e, ent, en, 'ruim');
       case 'visao':
@@ -1172,6 +1185,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return ent === 'eu' ? beneficioDe(en) : undefined;
       case 'beneficio_mes':
         return ent === 'eu' ? beneficioDe(en) / 12 : undefined;
+      case 'heranca':
+        return ent === 'eu' ? herancaRecente(e, en) : undefined;
       case 'na_conta':
         return ent === 'eu' ? Math.max(0, en.n['dinheiro'] ?? 0) : undefined;
       case 'titulos':

@@ -651,7 +651,7 @@
     "escolhas": [
       {
         "texto": "Fazer fortuna",
-        "resumo": "pôs na cabeça, aos cinquenta, fazer fortuna",
+        "resumo": "pôs na cabeça fazer fortuna",
         "condicoes": {
           "patrimonio": {
             "max": 49999999
@@ -667,7 +667,7 @@
       },
       {
         "texto": "Encontrar o seu lugar no mundo",
-        "resumo": "pôs na cabeça, aos cinquenta, encontrar o seu lugar no mundo",
+        "resumo": "pôs na cabeça encontrar o seu lugar no mundo",
         "condicoes": {
           "semMarcas": [
             "sitio",
@@ -685,7 +685,7 @@
       },
       {
         "texto": "Dar a volta ao mundo",
-        "resumo": "pôs na cabeça, aos cinquenta, dar a volta ao mundo",
+        "resumo": "pôs na cabeça dar a volta ao mundo",
         "condicoes": {
           "semMarcas": [
             "volta_ao_mundo"
@@ -701,7 +701,7 @@
       },
       {
         "texto": "Do jeito que vier, vem bem",
-        "resumo": "decidiu, aos cinquenta, deixar a segunda metade vir do jeito que viesse",
+        "resumo": "decidiu deixar a segunda metade vir do jeito que viesse",
         "resultado": {
           "texto": "Você saiu do banho, comeu mais um pedaço do bolo seco e decidiu que a segunda metade pode se apresentar sozinha.",
           "efeitos": {
@@ -713,6 +713,7 @@
   },
   {
     "id": "a_aposta_da_fortuna",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       30,
@@ -786,6 +787,7 @@
   },
   {
     "id": "o_jantar_dos_ricos",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       30,
@@ -838,6 +840,7 @@
   },
   {
     "id": "o_lugar_que_voce_viu",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       30,
@@ -895,6 +898,7 @@
   },
   {
     "id": "a_rede_na_varanda_dos_outros",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       30,
@@ -952,6 +956,7 @@
   },
   {
     "id": "o_mapa_na_parede",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       30,
@@ -1014,6 +1019,7 @@
   },
   {
     "id": "a_volta_ao_mundo",
+    "situacao": "sonho",
     "peso": 4,
     "idade": [
       30,
@@ -1074,6 +1080,7 @@
   },
   {
     "id": "o_primeiro_neto",
+    "situacao": "sonho",
     "onde": "qualquer",
     "peso": 4,
     "idade": [
@@ -1125,6 +1132,7 @@
   },
   {
     "id": "o_neto_no_fim_de_semana",
+    "situacao": "sonho",
     "peso": 58,
     "idade": [
       40,
@@ -1183,6 +1191,7 @@
   },
   {
     "id": "o_neto_pergunta_do_sonho",
+    "situacao": "sonho",
     "peso": 41,
     "idade": [
       40,

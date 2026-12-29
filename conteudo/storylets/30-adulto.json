@@ -106,7 +106,7 @@
         "efeitos": { "dinheiro": 12000 },
         "teste": { "chance": 0.45 },
         "sucesso": {
-          "texto": "Com a rescisão você abriu [uma lanchonete|uma loja de bairro|um pequeno escritório]. Deu certo, e agora o chefe é você.",
+          "texto": "Com a rescisão você abriu [uma mercearia de esquina|uma loja de bairro|uma loja de material de construção]. Deu certo, e agora o chefe é você.",
           "resumo": "foi demitid{o|a} e virou patr{ão|oa} de si mesm{o|a}",
           "efeitos": {
             "renda": { "definir": 55000 },

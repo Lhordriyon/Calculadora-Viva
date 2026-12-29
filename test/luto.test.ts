@@ -1,11 +1,13 @@
 /** A doença, a visita e o velório têm a vez de quem joga; o dinheiro de quem não tem salário se explica (I-321 a I-327). */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
+import { lerCaminho } from '../src/motor/campos.ts';
 import { chanceDeEntrar } from '../src/motor/carreira.ts';
 import { PAPEIS } from '../src/motor/constantes.ts';
 import { escolherDoAno } from '../src/motor/diretor.ts';
 import { ganhar } from '../src/motor/livro.ts';
 import { agendarLuto, agendarVisita, cenaDoLuto, jeitoDeMorrer } from '../src/motor/luto.ts';
+import { LUTO } from '../src/motor/regras.ts';
 import { decidir } from '../src/motor/robos.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
@@ -152,5 +154,55 @@ describe('a faculdade', () => {
   it('a primeira palavra pode ser "Vó" para quem tem a avó por perto', () => {
     const vo = c.porId.get('primeira_palavra')!.escolhas!.find((x) => x.texto.includes('Vó'))!;
     expect(vo.condicoes).toEqual({ 'avo.vivo': true, 'avo.mora_longe': false });
+  });
+});
+
+describe('o hospital e o cemitério não viram rotina (I-376, I-381)', () => {
+  const doente = (e: EstadoVida, papel: string) => {
+    const en = e.entidades[papel]!;
+    Object.assign(en.n, { vinculo: 70, saude: 40 });
+    for (const m of ['mora_junto', 'por_perto', 'mora_longe', 'ausente', 'rompido', 'nao_apareceu']) delete en.q[m];
+    return en;
+  };
+
+  it('entre uma visita e outra passam anos, e a doença do meio é só notícia', () => {
+    const e = ate(3, 34);
+    e.agenda = [];
+    e.entidades['eu']!.q['mora_fora'] = { v: 1, idade: e.idade, ano: e.ano, causa: null };
+    for (const papel of ['mae', 'pai']) if (e.entidades[papel]) e.entidades[papel]!.vivo = true;
+    e.vistos['a_hora_da_visita#pai'] = [e.idade - (LUTO.entreVisitas - 1)];
+    agendarVisita(e, c, 'mae', doente(e, 'mae'), 0);
+    expect(e.agenda.some((a) => a.evento === 'a_hora_da_visita' || a.evento === 'telefone_de_longe')).toBe(false);
+  });
+
+  it('quem você cuidava não é “quem estava longe”, e a segunda perda distante fica na linha da morte', () => {
+    const e = ate(3, 34);
+    const avo = e.entidades['avo'] ?? e.entidades['pai']!;
+    Object.assign(avo.n, { vinculo: 5, sem_contato: 9 });
+    delete avo.q['mora_junto'];
+    avo.q['por_perto'] = { v: 1, idade: e.idade, ano: e.ano, causa: null };
+    expect(cenaDoLuto(e, 'avo', avo)).toBe('luto');
+    const amigo = { ...avo, id: 'amigo', q: {}, n: { ...avo.n, vinculo: 5 } } as typeof avo;
+    e.vistos = {};
+    expect(cenaDoLuto(e, 'amigo', amigo)).toBe('luto_de_quem_estava_longe');
+    e.vistos['luto_de_quem_estava_longe#avo'] = [e.idade - 3];
+    expect(cenaDoLuto(e, 'amigo', amigo)).toBeNull();
+  });
+
+  it('cada visita ao túmulo traz outra lembrança', () => {
+    const e = ate(5, 40);
+    const papel = ['mae', 'pai'].find((p) => e.entidades[p])!;
+    const en = e.entidades[papel]!;
+    const nome = en.nome;
+    for (const [i, x] of [12, 9, 6].entries()) {
+      e.historico.push({ id: e.historico.length, ano: e.ano, idade: 20 + i, texto: 'x', tipo: 'evento', causa: 'escolha', escolha: { texto: 'x', resumo: `fez a coisa ${i} por ${nome}` }, mudancas: [{ c: `${papel}.vinculo`, d: x }] } as unknown as (typeof e.historico)[number]);
+    }
+    en.vivo = false;
+    const ditas = new Set<string>();
+    for (let v = 0; v < 3; v++) {
+      e.vistos[`visitar_o_tumulo#${papel}`] = Array.from({ length: v }, (_, k) => 41 + k);
+      ditas.add(String(lerCaminho(e, `${papel}.lembranca`)));
+    }
+    expect(ditas.size).toBe(3);
   });
 });

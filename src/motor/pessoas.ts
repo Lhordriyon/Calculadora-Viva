@@ -404,6 +404,8 @@ export function morrerPersonagem(e: EstadoVida, papel: string, reg: Mudanca[], c
     ]);
     movimentar(e, reg, { dinheiro: parte, contraparte: papel });
     for (const x of herdam) somar(e, reg, x, 'dinheiro', parte, undefined, papel);
+    // Cada herança conta de novo: a da avó não pode calar a dos pais, trinta anos depois.
+    perder(e, reg, 'eu', 'herdou');
     ganhar(e, reg, 'eu', 'herdou', causa);
     return parte;
   }

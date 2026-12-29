@@ -234,7 +234,13 @@
     "condicoes": { "marcas": ["concurseiro"] },
     "repetivel": true,
     "intervalo": 1,
-    "texto": "[Mais um|Outro|Finalmente o] concurso. Quatrocentos candidatos por vaga e um fiscal com cara de quem odeia barulho de embalagem de bala.",
+    "trechos": {
+      "prova": [
+        { "se": { "marcaHa": [{ "marca": "concurseiro", "min": 6 }] }, "texto": "[O fiscal conferiu o seu documento e perguntou se vocês já se conheciam. Vocês se conhecem: é a mesma sala, todo edital.|Anos de apostila, e hoje a candidata da frente nasceu quando você já estudava. Ela pediu uma caneta emprestada.|Você já sabe onde estacionar, qual banheiro não tem fila e quanto tempo sobra para o café. Falta a parte da prova.]" },
+        { "texto": "[Dia de concurso. Quatrocentos candidatos por vaga e um fiscal com cara de quem odeia barulho de embalagem de bala.|A prova é noutra cidade, às oito da manhã, e a rodoviária inteira está com a mesma apostila debaixo do braço.|Saiu outro edital, com três vagas e uma taxa de inscrição que já é um teste. A sala tem um ventilador só, e ele escolheu o outro lado.|Portão fechado às sete e meia. Do lado de fora, alguém corre com o documento na mão. Do lado de dentro, você conta as canetas.]" }
+      ]
+    },
+    "texto": "{prova}",
     "resumo": "prestou concurso público",
     "escolhas": [
       {
@@ -253,7 +259,7 @@
           }
         },
         "fracasso": {
-          "texto": "Faltou uma questão. Uma. Você vai lembrar dela para sempre.",
+          "texto": "[Faltou uma questão. Uma. Você vai lembrar dela para sempre.|A questão 47 foi anulada, e era uma das suas certas. Você ficou de fora por ela.|Passaram vinte, e você foi {o|a} vigésim{o|a} primeir{o|a}. A lista tem até um número para quem quase.|Você acertou o que tinha estudado. A prova perguntou o resto.]",
           "resumo": "reprovou no concurso por uma questão",
           "efeitos": {
             "felicidade": -5,

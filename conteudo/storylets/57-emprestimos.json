@@ -7,7 +7,7 @@
     "ator": ["mae", "pai", "avo", "irmao", "amigo"],
     "preferir": "+ator.dinheiro",
     "idade": [18, 80],
-    "condicoes": { "ator.dinheiro": { "min": 20000 }, "ator.idade": { "min": 21 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "condicoes": { "patrimonio": { "max": 1500000 }, "ator.dinheiro": { "min": 20000 }, "ator.idade": { "min": 21 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
     "intervalo": 3,
     "trechos": {
       "como": [

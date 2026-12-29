@@ -402,7 +402,7 @@
   {
     "id": "briga_dos_pais",
     "idade": [4, 14],
-    "condicoes": { "familia": "conflituosa", "pai.ausente": false },
+    "condicoes": { "familia": "conflituosa", "pai.ausente": false, "pai.vivo": true, "mae.vivo": true, "semMarcas": ["pais_separados"] },
     "repetivel": true,
     "intervalo": 4,
     "texto": "De madrugada, a briga dos pais atravessou a parede. [Uma porta bateu.|Um prato quebrou.|Alguém falou em separação.] Você ficou acordad{o|a} olhando para o teto.",
@@ -781,9 +781,10 @@
     "id": "heranca",
     "onde": "qualquer",
     "idade": [18, 100],
-    "condicoes": { "marcaHa": [{ "marca": "herdou", "max": 1 }], "eu.na_conta": { "min": 10000 } },
+    "situacao": "heranca",
+    "condicoes": { "eu.heranca": { "min": 20000, "max": 1999999 }, "eu.na_conta": { "min": 10000 } },
     "tensao": 3,
-    "texto": "O inventário terminou e a herança caiu na sua conta: agora você tem {dinheiro} e um silêncio esquisito no lugar de quem deixou. [O gerente do banco ligou no mesmo dia.|Um primo distante mandou mensagem pela primeira vez em dez anos.|Todo mundo tem uma opinião sobre o que fazer com ela.]",
+    "texto": "O inventário terminou e a herança caiu na sua conta: {eu.heranca}, e um silêncio esquisito no lugar de quem deixou. [O gerente do banco ligou no mesmo dia.|Um primo distante mandou mensagem pela primeira vez em dez anos.|Todo mundo tem uma opinião sobre o que fazer com ela.]",
     "resumo": "recebeu uma herança",
     "escolhas": [
       {
@@ -835,6 +836,55 @@
         "resultado": {
           "texto": "Você [viajou para o outro lado do mundo|comprou a casa com quintal|abriu o bar que sempre quis] e pensou em quem deixou o dinheiro a cada dia.",
           "efeitos": { "dinheiro": -60000, "felicidade": 6 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_numero_novo_na_conta",
+    "onde": "qualquer",
+    "situacao": "heranca",
+    "idade": [18, 100],
+    "condicoes": { "eu.heranca": { "min": 2000000 }, "cargo": false },
+    "tensao": 3,
+    "texto": "O inventário terminou numa quarta-feira. O aplicativo do banco demorou a abrir, como sempre, e mostrou {eu.heranca} a mais. Você fechou e abriu de novo. Continuava lá, com o nome de quem deixou na linha do extrato.",
+    "resumo": "herdou uma fortuna",
+    "escolhas": [
+      {
+        "texto": "Continuar na mesma rua, com a mesma rotina",
+        "resumo": "herdou uma fortuna e não mudou de vida",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Na segunda, você fez o que sempre faz às segundas. A diferença apareceu no mercado: pela primeira vez, você não olhou o preço do azeite.",
+          "efeitos": { "eu.padrao": { "definir": "simples" }, "inteligencia": 1, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Largar o trabalho na sexta",
+        "resumo": "herdou uma fortuna e largou o trabalho",
+        "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Você devolveu o crachá e agradeceu a todo mundo, um por um. Na segunda, acordou às seis por engano, lembrou e virou para o outro lado.",
+          "efeitos": { "renda": { "definir": 0 }, "removerMarcas": ["clt"], "marcas": ["vive_do_que_tem"], "felicidade": 8 }
+        }
+      },
+      {
+        "texto": "Viver como quem sempre teve",
+        "resumo": "herdou uma fortuna e mudou de vida",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Pé-direito alto, vinho com história e um portão que abre sozinho. No primeiro jantar, perguntaram de onde vinha o dinheiro. Você disse o nome, e a mesa ficou quieta um instante.",
+          "efeitos": { "eu.padrao": { "definir": "luxo" }, "aparencia": 2, "felicidade": 5 }
+        }
+      },
+      {
+        "texto": "Dar um quinto para uma obra com o nome de quem deixou",
+        "resumo": "deu um quinto da herança para uma obra com o nome de quem deixou",
+        "costume": "presente",
+        "resultado": {
+          "texto": "[Uma ala de hospital|Uma biblioteca de bairro|Uma creche com horta]. Na inauguração, erraram o sobrenome na placa. Você mandou refazer e levou a errada para casa.",
+          "efeitos": { "patrimonioFator": 0.8, "felicidade": 9 }
         }
       }
     ]
@@ -1183,7 +1233,8 @@
     "id": "briga_por_heranca",
     "onde": "qualquer",
     "idade": [25, 95],
-    "condicoes": { "marcaHa": [{ "marca": "herdou", "max": 1 }], "irmaos": { "min": 1 } },
+    "situacao": "heranca",
+    "condicoes": { "marcaHa": [{ "marca": "herdou", "max": 1 }], "eu.heranca": { "min": 20000 }, "irmaos": { "min": 1 }, "irmao.vivo": true },
     "tensao": 2,
     "texto": "Mal acabou o inventário e os irmãos começaram: quem fica com a casa, quem fica com o carro, quem cuidou mais de quem.",
     "resumo": "brigou com os irmãos pela herança",

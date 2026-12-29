@@ -133,7 +133,7 @@
       "cargo": false,
       "marcas": ["formado"],
       "inteligencia": { "min": 60 },
-      "renda": { "min": 1 },
+      "renda": { "min": 1 }, "eu.tem_chefe": { "min": 1 }, "eu.carreira": ["", "programador", "cientista_dados", "contador", "analista_investimentos", "jornalista", "publicitario", "arquiteto", "engenheiro", "advogado", "treinador_de_maquinas", "pesquisador"],
       "ator.relacao": { "min": 45 },
       "semMarcas": ["salario_em_dolar", "aposentado", "servidor", "empreendedor", "socio", "herdeiro_negocio"]
     },

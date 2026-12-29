@@ -163,7 +163,7 @@
     "trechos": {
       "tumulo": [
         { "se": { "marcas": ["remorso"] }, "texto": "Você pediu desculpas para uma lápide. Ela não respondeu, mas alguma coisa no peito afrouxou." },
-        { "se": { "marcas": ["despediu"] }, "texto": "Você contou as novidades em voz baixa, como se {ator} ainda ouvisse. Veio a lembrança {ator.lembranca}." },
+        { "se": { "marcas": ["despediu"] }, "texto": "[Você contou as novidades em voz baixa, como se {ator} ainda ouvisse. Veio a lembrança {ator.lembranca}.|Você limpou a placa com a manga e falou do tempo, para começar. Depois veio a lembrança {ator.lembranca}.|Tinha flor nova, que não era sua. Você sentou no banco e ficou com a lembrança {ator.lembranca}.]" },
         { "texto": "[Você trocou as flores murchas e ficou um tempo sem saber o que dizer.|Um senhor no túmulo do lado puxou conversa sobre o calor, e foi bom.|Veio a lembrança {ator.lembranca}, e você riu sozinh{o|a} no cemitério.]" }
       ]
     },

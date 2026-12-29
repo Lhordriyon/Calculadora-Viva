@@ -413,9 +413,10 @@ export const VINCULO_DA_FALTA = 35;
 /**
  * O luto (luto.ts): de que idade em diante quem joga vive o velório; o vínculo que faz de alguém uma perda com cena; até
  * que idade a criança precisa de quem a crie; de quando ela decide se visita; quantos anos quem esperou em vão passa sem
- * avisar; e o quanto o jeito de morrer já lido cede a vez.
+ * avisar; quantos anos entre uma pergunta de visita e outra, e entre uma perda distante com cena e outra; e o quanto o
+ * jeito de morrer já lido cede a vez.
  */
-export const LUTO = { idade: 4, dosPais: 25, daCasa: 40, doAmigo: 35, idadeDeSerCriado: 16, idadeDaVisita: 10, anosSemAvisar: 5, repetido: 6 } as const;
+export const LUTO = { idade: 4, dosPais: 25, daCasa: 40, doAmigo: 35, idadeDeSerCriado: 16, idadeDaVisita: 10, anosSemAvisar: 5, entreVisitas: 12, entreDistantes: 25, repetido: 6 } as const;
 export const MAGOA_DA_FALTA = 12;
 export const CONFIANCA_DA_FALTA = 10;
 /**
@@ -440,9 +441,10 @@ export const FELICIDADE_DO_PRAZO_VENCIDO = -4;
 export const FELICIDADE_DA_DESISTENCIA = -1;
 /**
  * A situação dura tem a vez (I-360): de quantos em quantos anos a mesma volta a ter cena, e quantos anos de respiro entre
- * uma e outra, seja qual for.
+ * uma e outra, seja qual for. O sonho que quem joga escolheu também (I-382): em nove de cada dez vezes, ele passava vinte
+ * anos ou mais sem uma cena, porque as dele disputavam o ano com todas as outras.
  */
-export const VEZ_DA_SITUACAO = { respiro: 2, espera: { sem_trabalho: 2, corpo: 7, divida: 3, salario_curto: 9, aperto: 9, tristeza: 10 } } as const;
+export const VEZ_DA_SITUACAO = { respiro: 2, espera: { heranca: 1, sem_trabalho: 2, corpo: 7, divida: 3, salario_curto: 9, aperto: 9, tristeza: 10, sonho: 5 } } as const;
 /** O storylet que lê um projeto vivo pesa tanto a mais para o diretor: a vida apoia a história começada. */
 export const PESO_DO_PROJETO = 2;
 /**

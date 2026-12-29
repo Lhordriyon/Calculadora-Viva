@@ -2227,3 +2227,65 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-314 · Nenhum botão mudo (pedido do dono, feita, 28/12).** "Esses botões na tela não estão funcionando": com a pergunta do ano aberta, todos os botões do conselho ficavam desligados e calados (`carteira.ts › soPreferencia`, `test/botoes.test.ts`).
 - **I-315 · O conselho obedece em qualquer época (pedido do dono, feita, 28/12).** Numa vida em 1960, 75%, Crescer e Convidar não faziam nada: toda ordem `horizonte` só existia a partir de 2022 (`tempo.ts › SEM_IDADE`).
 - **I-316 · O segundo filho (pedido do dono, "os nascimentos da Cloto", feita, 28/12).** Medido de novo: de 76% a 82% têm par aos 40, e quem fica sem filho quase sempre escolheu ou não teve par. Faltava o segundo filho: a regra parava no primeiro (`familia.ts › assuntoDoSegundo`).
+
+### As incoerências que o dono achou jogando, e as que a leitura das vidas achou (28 e 29/12)
+
+"Mudei de país e os dados são os mesmos"; "E os botões"; "Incoerências"; "Manda os 5". O que segue saiu das partidas dele e de vidas jogadas no navegador e lidas do começo ao fim. Tudo feito.
+
+**Onde se vive**
+- **I-319 · O país de onde se mora.** O cabeçalho, a folha País e a Cidade mostram o país, o governo e a economia de lá (`la-fora.ts`, `PaisDeLa.tsx`). O herdeiro abre a vida na cidade e no país onde morava (`herdeiro.ts`).
+- **I-339 · O amor e o casamento fora do Brasil.** As cenas de cartório, festa e namoro têm versão de lá.
+- **I-340 · A história marcada no Brasil expira** depois de seis anos fora: a obra da rua antiga não chama quem mora em Lisboa.
+- **I-337 · Quem mora longe não está na cozinha.** A condição `perto` e as visitas de `mundo.json › visitas` (a pessoa chega de mala, na semana dela).
+- **I-342 · `emCasa`:** a cena que se passa em casa não acontece na casa de repouso nem noutra cidade.
+
+**Dinheiro**
+- **I-320 · Uma regra só para pagar (`bolso.ts`):** o que se paga olha a conta e os investimentos, e a recusa diz quanto custa e onde está o dinheiro.
+- **I-325, I-355, I-369 e I-379 · As contas do ano fora da cena.** Linha própria, com as partes que pesaram pelo nome (padrão de vida, parcelas, remédios e cuidados, inflação do dinheiro parado), e só quando mudam em relação às que a linha do tempo já mostrou (`formato.ts › contasSaoNoticia`).
+- **I-326 e I-363 · O bico se explica.** De onde veio, quanto foi e para onde; quem tem reserva não vive de bico nem de auxílio.
+- **I-362 · A mesada** sai do bolso do pai ou da mãe, com o valor do ano.
+- **I-344 · `soSeCabe`:** a escolha que exige um dinheiro que a pessoa não tem não aparece como se coubesse.
+- **I-345 · A conta da criança é da família.**
+- **I-352 · A conta do cuidado acaba com a pessoa** (`custoDeCuidar`).
+- **I-374 · Cada herança conta de novo.** `herdou` era para sempre, e a herança dos pais ficava muda se a avó já tivesse deixado algo. `eu.heranca` diz quanto caiu, e a fortuna tem cena própria (`o_numero_novo_na_conta`).
+- **I-377 · Quem tem fortuna não vê bico, Pix pedido nem auxílio.**
+
+**Trabalho e estudo**
+- **I-321 · O diploma pesa na vaga da área** e é ele que explica a porta aberta.
+- **I-331, I-336 e I-341 · A decisão do diploma no ano da formatura,** também para quem já trabalha; o primeiro emprego e a formatura passam na frente da agenda.
+- **I-330, I-349 e I-357 · Quem herda tem uma profissão do jogo,** com salário, cargo e diploma do ano certo.
+- **I-332 e I-380 · Quem tem chefe.** Dono, autônomo e aposentado não têm; o mecânico que virou dono de oficina deixa de ter (`CARGO_DE_DONO`). A cena de "seu chefe" e a proposta de emprego remoto pedem isso.
+- **I-361 · A cena que oferece vaga dá um emprego de verdade** (`emprego`), com salário e profissão.
+- **I-364 · O balcão do INSS aos 65** para quem nunca foi pedir.
+- **I-366 · "Voltou a trabalhar" não se diz de quem nunca trabalhou** desde que você nasceu (`achou_trabalho`).
+- **I-368 · A linha da profissão:** quem vive do que tem responde o que põe na ficha (`vive_do_que_tem`).
+- **I-371 e I-372 · A escolha do curso no ano certo;** promoção e demissão não caem no mesmo ano.
+
+**Quem adoece e quem morre**
+- **I-322, I-323 e I-373 · O velório tem cena no ano em que acontece** (`luto.ts`), e cada um morre do que vivia. A mágoa por não visitar só nasce da promessa quebrada.
+- **I-324 · Quem cria a criança que ficou sem ninguém:** ela escolhe com quem vai morar.
+- **I-328 · A saúde das outras pessoas volta para a da idade.** Metade das mães morria antes dos 70.
+- **I-351 · A casa de repouso deixa marca** (`ator.em_repouso`), e as cenas seguintes sabem disso.
+- **I-376 · Hospital e velório não viram rotina.** Doze anos entre uma pergunta de visita e outra; a segunda perda distante fica na linha da morte. As duas coisas tinham chegado a 11% dos anos adultos.
+- **I-381 · Cada visita ao túmulo traz outra lembrança.** A mesma voltava três vezes na mesma vida.
+
+**As outras pessoas**
+- **I-343 e I-375 · Os sete pedidos da família têm resposta** (ver o mar, voltar à terra), e passam na frente do sorteio.
+- **I-347 · A casa de quem ficou com o pai** (`guarda_do_pai`); **I-335 · a avó na mesa dos pais;** **I-327 · o pai ausente fora das cenas.**
+- **I-353 e I-358 · O sonho perdido não volta à mesa,** o desfecho do plano diz o que a pessoa queria, e o que falhou espera doze anos.
+- **I-365 · A concorrência troca de mãos** e diz para onde foi quem saiu (`rival_no_lugar`); **I-333 · o negócio de outro não leva o nome de quem joga.**
+- **I-356 · O testamento só oferece quem existe.**
+- **I-367 · A cena não supõe** mãe, avó, filho, carro ou chefe que a pessoa não tem.
+
+**Ritmo e texto**
+- **I-329 e I-350 · A frase inédita** (`inedito.ts`): o texto é sorteado de novo até sair um que esta vida não leu, e a mesma piada com outro nome é a mesma frase. Linhas iguais por vida: de 17,9 para 3,3.
+- **I-346 · Notícia só quando é nova;** **I-354 · a etiqueta por assunto na linha do tempo.**
+- **I-360 · A situação dura tem a vez** (`situacao`, `VEZ_DA_SITUACAO`): quem está sem trabalho, doente, devendo ou triste vê a cena disso antes de uma das outras mil.
+- **I-370 · A história marcada tem prazo** (`vence`): o convite para a festa de três anos atrás não chega.
+- **I-338 · `{faz}`,** o tempo que passou de verdade; **I-334 · um ano de cigarro não mata décadas depois.**
+- **I-359 · O serviço grande de quem tem chefe** é outro do de quem trabalha por conta.
+- **I-378 · O salto de faixa de riqueza é notícia** quando sobe duas ou mais de uma vez.
+
+**Testes e segredos**
+- **I-317 · Os robôs de tensão e os jogadores extremos no túnel** (`tensao.ts`): cada lei tem um robô que tenta quebrá-la.
+- **I-318 · Dois segredos novos:** o exame na gaveta e o boletim na mochila.

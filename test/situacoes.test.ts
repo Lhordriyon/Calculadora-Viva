@@ -1,13 +1,16 @@
 /** A situação dura de hoje tem a vez (I-360), e o dinheiro de quem não tem salário vem de quem paga (I-361 a I-363). */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
+import { lerCaminho } from '../src/motor/campos.ts';
+import { CARGO_DE_DONO } from '../src/motor/constantes.ts';
 import { conferirContas } from '../src/motor/contas.ts';
 import { daSituacaoDeHoje, escolherDoAno } from '../src/motor/diretor.ts';
+import { morrerPersonagem } from '../src/motor/pessoas.ts';
 import { VEZ_DA_SITUACAO } from '../src/motor/regras.ts';
 import { decidir } from '../src/motor/robos.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import { elegivel, opcoesDe } from '../src/motor/storylets.ts';
-import type { EstadoVida } from '../src/motor/tipos.ts';
+import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 import { contasSaoNoticia } from '../src/ui/formato.ts';
 
@@ -65,6 +68,65 @@ describe('a situação dura tem a vez', () => {
     for (const s of c.storylets) if (s.situacao) por.set(s.situacao, (por.get(s.situacao) ?? 0) + 1);
     expect(por.size).toBe(Object.keys(VEZ_DA_SITUACAO.espera).length);
     for (const [qual, n] of por) expect(n, qual).toBeGreaterThan(2);
+  });
+
+  it('a vontade de cada pessoa tem escolha e passa na frente do sorteio do ano (I-375)', () => {
+    const vontades = c.storylets.filter((s) => s.id.startsWith('vontade_'));
+    expect(vontades.length).toBeGreaterThanOrEqual(7);
+    for (const s of vontades) {
+      expect(s.escolhas?.length, s.id).toBeGreaterThan(1);
+      expect(s.tensao, s.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('a segunda herança conta de novo, e a fortuna que chega tem cena própria (I-374)', () => {
+    const e = semTrabalho();
+    const eu = e.entidades['eu']!;
+    delete eu.q['herdou'];
+    for (const papel of ['mae', 'pai']) {
+      const en = e.entidades[papel]!;
+      Object.assign(en, { vivo: true });
+      delete en.q['ausente'];
+      en.n['dinheiro'] = papel === 'mae' ? 60_000 : 30_000_000;
+    }
+    for (const id of [...['irmao', 'irmao2', 'irmao3', 'irmao4']]) delete e.entidades[id];
+    const morre = (papel: string) => {
+      const reg: Mudanca[] = [];
+      const id = e.historico.length;
+      e.historico.push({ id, ano: e.ano, idade: e.idade, texto: papel, tipo: 'evento', causa: 'npc', mudancas: reg });
+      morrerPersonagem(e, papel, reg, id);
+      return id;
+    };
+    // O dinheiro de um cônjuge fica com o outro: na primeira morte, o pai já não está; na segunda, é ele.
+    e.entidades['pai']!.vivo = false;
+    const primeira = morre('mae');
+    e.entidades['pai']!.vivo = true;
+    expect(eu.q['herdou']?.causa).toBe(primeira);
+    e.idade += 9;
+    e.ano += 9;
+    const segunda = morre('pai');
+    expect(eu.q['herdou']?.causa).toBe(segunda);
+    expect(lerCaminho(e, 'eu.heranca') as number).toBeGreaterThan(2_000_000);
+    expect(daSituacaoDeHoje(e, c, undefined).some((x) => x.s.id === 'o_numero_novo_na_conta')).toBe(true);
+    e.idade += 2;
+    expect(lerCaminho(e, 'eu.heranca')).toBe(0);
+  });
+
+  it('o dono da oficina não tem chefe: a lista de cargos de dono é a do conteúdo (I-380)', () => {
+    const doConteudo = Object.fromEntries(
+      c.mundo.carreiras.flatMap((k) => {
+        const i = k.cargos.findIndex((x) => /^(dono|sócio|empreiteiro|dentista com consultório)\b/.test(x));
+        return i < 0 ? [] : [[k.id, i]];
+      }),
+    );
+    expect(CARGO_DE_DONO).toEqual(doConteudo);
+    const e = semTrabalho();
+    const eu = e.entidades['eu']!;
+    Object.assign(eu.n, { renda: 90_000, nivel: 0 });
+    eu.t['carreira'] = 'mecanico';
+    expect(lerCaminho(e, 'eu.tem_chefe')).toBe(1);
+    eu.n['nivel'] = 2;
+    expect(lerCaminho(e, 'eu.tem_chefe')).toBe(0);
   });
 
   it('“quando você pode começar?” é um emprego: a renda vem junto', () => {

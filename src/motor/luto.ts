@@ -34,21 +34,28 @@ export function jeitoDeMorrer(e: EstadoVida, c: Conteudo, papel: string, idade: 
   return renderizar(texto, contexto(e, { ator: papel }));
 }
 
+/** Uma destas cenas aconteceu, com qualquer pessoa, há menos de tantos anos. */
+const cenaRecente = (e: EstadoVida, ids: readonly string[], anos: number): boolean => Object.entries(e.vistos).some(([k, v]) => ids.some((id) => k === id || k.startsWith(`${id}#`)) && e.idade - (v.at(-1) ?? -Infinity) < anos);
+
 /** A cena de velório de quem morreu, pelo que a pessoa era e pela idade de quem fica. Sem laço, não há cena. */
 export function cenaDoLuto(e: EstadoVida, papel: string, en: Entidade): string | null {
   // Anos sem se falar pesam mais do que o vínculo que sobrou: o velório é o de quem estava longe.
   const calados = !convivem(e, papel, en) && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO;
   const vinculo = calados ? 0 : (en.n['vinculo'] ?? 50);
   if (e.idade < LUTO.idade) return null;
+  // Quem morava com você, ou com quem você arrumou alguém para cuidar, não é "quem estava longe", por menor que fosse o laço.
+  const cuidava = Boolean(en.q['mora_junto'] || en.q['por_perto']);
+  // A segunda perda distante cabe na linha da morte, que já diz quanto tempo fazia: a cena repetida gasta a primeira.
+  const distante = cuidava || cenaRecente(e, ['luto_de_quem_estava_longe'], LUTO.entreDistantes) ? null : 'luto_de_quem_estava_longe';
   if (papel === 'mae' || papel === 'pai') {
-    if ((en.q['ausente'] || calados) && vinculo < LUTO.dosPais) return e.idade < 18 ? null : 'luto_de_quem_estava_longe';
+    if (!cuidava && (en.q['ausente'] || calados) && vinculo < LUTO.dosPais) return e.idade < 18 ? null : 'luto_de_quem_estava_longe';
     return e.idade < 18 ? 'luto_cedo' : 'luto_de_quem_te_criou';
   }
   if (papel === 'amor') return e.idade < 18 ? 'luto' : 'luto_do_par';
   if (ehFilho(papel)) return 'luto_do_filho';
   // Quem era da casa e ficou longe também faz falta, de outro jeito: a cena fala do silêncio que havia entre vocês.
-  if (papel === 'avo' || ehIrmao(papel)) return vinculo < LUTO.daCasa ? (e.idade < 18 ? null : 'luto_de_quem_estava_longe') : e.idade < 18 ? 'luto_cedo' : 'luto';
-  if (ehAmigo(papel)) return e.idade < 10 ? null : vinculo >= LUTO.doAmigo ? 'luto' : e.idade < 18 ? null : 'luto_de_quem_estava_longe';
+  if (papel === 'avo' || ehIrmao(papel)) return vinculo < LUTO.daCasa && !cuidava ? (e.idade < 18 ? null : distante) : e.idade < 18 ? 'luto_cedo' : 'luto';
+  if (ehAmigo(papel)) return e.idade < 10 ? null : vinculo >= LUTO.doAmigo ? 'luto' : e.idade < 18 ? null : distante;
   return null;
 }
 
@@ -68,6 +75,8 @@ export function agendarVisita(e: EstadoVida, c: Conteudo, papel: string, en: Ent
   // Quem esperou em vão há pouco tempo não avisa da próxima: você fica sabendo pela doença, e só.
   const faltou = en.q['nao_apareceu'];
   if (faltou && faltou.v > 0 && e.idade - faltou.idade < LUTO.anosSemAvisar) return;
+  // Hospital todo ano vira rotina de quem lê: entre uma pergunta e outra, a doença é só notícia (e quem não foi chamado não falta).
+  if (cenaRecente(e, ['a_hora_da_visita', 'telefone_de_longe'], LUTO.entreVisitas)) return;
   // De outra cidade, a pergunta é outra (a passagem, o telefone das seis da manhã); a criança não viaja sozinha.
   if (en.q['mora_longe'] && e.idade < 18) return;
   const cena = en.q['mora_longe'] ? 'telefone_de_longe' : 'a_hora_da_visita';

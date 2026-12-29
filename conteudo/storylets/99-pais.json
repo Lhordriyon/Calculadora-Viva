@@ -1278,7 +1278,7 @@
     "id": "auxilio_na_conta",
     "situacao": "aperto",
     "idade": [18, 95],
-    "condicoes": { "pais.pol_social": { "min": 2 }, "renda": { "max": 24000 } },
+    "condicoes": { "pais.pol_social": { "min": 2 }, "renda": { "max": 24000 }, "patrimonio": { "max": 60000 } },
     "repetivel": true,
     "intervalo": 10,
     "peso": 3,
@@ -1304,6 +1304,8 @@
       {
         "texto": "Guardar para um curso",
         "resumo": "juntou o auxílio para pagar um curso",
+        "condicoes": { "idade": { "max": 55 }, "semMarcas": ["formado"] },
+        "soSeCabe": true,
         "resultado": {
           "texto": "Seis meses guardando e um curso de técnico no fim. O auxílio virou outra coisa.",
           "efeitos": { "inteligencia": 4, "felicidade": -1 }
