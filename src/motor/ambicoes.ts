@@ -237,7 +237,7 @@ function alguemAjuda(e: EstadoVida, c: Conteudo, p: DefPlano, x: Entidade, cabe:
   const cenas = [
     `${quem.nome} pôs ${reais(valor)} no plano de ${x.nome} e pediu segredo. Durou até o almoço de domingo.`,
     ...((quem.n['dinheiro'] ?? 0) < 20 * valor ? [`${quem.nome} vendeu o que estava parado e deu ${reais(valor)} para ${x.nome} ${p.quer}. Disse que era empréstimo, rindo.`] : [`${quem.nome} mandou ${reais(valor)} para ${x.nome} ${p.quer} e escreveu "mesada" na mensagem. ${x.nome} não achou graça e aceitou.`]),
-    `${x.nome} achou ${reais(valor)} num envelope sem nome. A letra de ${quem.nome} todo mundo conhece.`,
+    `${x.nome} achou ${reais(valor)} num envelope sem nome. Por fora, só "para o plano". A letra de ${quem.nome} todo mundo conhece.`,
   ];
   lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:um_ajuda_o_outro', ator: x.id, texto: inedito(e, () => acertarNome(uma(e, cenas))), resumo: `${quem.nome} ajudou ${x.nome} ${p.quer}`, ...(comeco ? { causas: [comeco.id] } : {}), ...(mostra ? {} : { calada: true as const }) }), reg);
   return mostra ? 1 : 0;

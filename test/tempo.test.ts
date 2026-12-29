@@ -4,6 +4,7 @@ import { foraDoTempo, jogar } from '../scripts/tunel-vida.ts';
 import { acoesDisponiveis } from '../src/motor/acoes.ts';
 import { motivoParaNaoOperar } from '../src/motor/carteira.ts';
 import { eraDe } from '../src/motor/eras.ts';
+import { GOVERNO_E_IMIGRANTE, NOTICIA_DA_FASE } from '../src/motor/la-fora.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { SERVICO } from '../src/motor/nacoes.ts';
 import { desdeQuando, doTempo, falarComoNaEpoca, HOJE } from '../src/motor/tempo.ts';
@@ -22,11 +23,12 @@ describe('Cada coisa tem o seu ano', () => {
     }
   });
   it('o que as gerências, os conselhos e as licitações contam também fala do jeito do ano', () => {
-    for (let ano = 1880; ano < 2026; ano += 5) {
+    for (let ano = 1880; ano < 2026; ano += 1) {
       const e = nascer(c, { semente: 3, ano: 1880 });
       e.ano = ano;
       const desde = e.historico.length;
       for (const { leva, falta } of Object.values(SERVICO)) for (const texto of [`A gerência de lá ampliou o serviço de ${leva}.`, `O conselho regional entrou lá com ${leva}.`, `A empresa passou a oferecer ${leva} lá.`, `A empresa levou ${leva} ao resto do país.`, `Falta ${falta}.`]) e.historico.push({ ...e.historico[0]!, id: e.historico.length, texto });
+      for (const texto of [...Object.values(GOVERNO_E_IMIGRANTE), ...Object.values(NOTICIA_DA_FASE)]) e.historico.push({ ...e.historico[0]!, id: e.historico.length, texto });
       falarComoNaEpoca(e, c, desde);
       for (const h of e.historico.slice(desde)) expect(desdeQuando(c.mundo.inventos, h.texto).ano, `${ano}: ${h.texto}`).toBeLessThanOrEqual(ano);
     }

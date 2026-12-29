@@ -96,7 +96,7 @@ export const GOVERNO_E_IMIGRANTE: Record<Ideologia, string> = {
   comunitaria: 'O bairro decide muita coisa, e o bairro quer conhecer você.',
 };
 
-const NOTICIA_DA_FASE: Partial<Record<Fase, string>> = {
+export const NOTICIA_DA_FASE: Partial<Record<Fase, string>> = {
   crise: 'A economia {da} travou. As lojas do bairro trocaram a vitrine por uma placa, e o primeiro a perder o turno é quem chegou por último.',
   recessao: 'A economia {da} encolheu. O patrão começou a dizer "vamos ver mês que vem", na língua de lá, e você entendeu sem dicionário.',
   expansao: 'Sobra vaga {na} neste ano. Tem placa de "precisa-se" na porta de lugar que antes nem olhava o seu currículo.',

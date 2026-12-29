@@ -800,7 +800,7 @@
     "rotulo": "dançar no São João",
     "idade": [6, 100],
     "condicoes": { "lugar.regiao": "nordeste" },
-    "texto": "No São João, você comeu [canjica|pamonha|milho assado] até não aguentar mais e dançou forró do mesmo jeito.",
+    "texto": "[No São João|Em junho, com a rua inteira embandeirada|Na noite da fogueira], você comeu [canjica|pamonha|milho assado|bolo de macaxeira] até não aguentar mais e [dançou forró do mesmo jeito|entrou na quadrilha no lugar de quem faltou|ficou até a última sanfona].",
     "resumo": "dançou forró em todo São João",
     "efeitos": { "felicidade": 0.75, "saude": 0.3, "dinheiro": -250 }
   },
@@ -962,7 +962,7 @@
     "rotulo": "roda de chimarrão",
     "idade": [10, 100],
     "condicoes": { "lugar.regiao": "sul" },
-    "texto": "Você passou as tardes frias numa roda de chimarrão na praça, [discutindo futebol|reclamando do minuano|ouvindo causo de quem viu tudo acontecer].",
+    "texto": "Você passou as tardes frias numa roda de chimarrão [na praça|na varanda do vizinho|na beira do campinho], [discutindo futebol|reclamando do minuano|ouvindo causo de quem viu tudo acontecer|esperando a cuia dar a volta, sem pressa|aprendendo a não mexer na bomba].",
     "resumo": "fez parte da roda de chimarrão",
     "efeitos": { "felicidade": 0.6, "amigo.vinculo": 2, "saude": 0.2 }
   },
@@ -973,7 +973,7 @@
     "rotulo": "brincar no boi-bumbá",
     "idade": [6, 100],
     "condicoes": { "lugar.regiao": "norte" },
-    "texto": "Você passou o ano ensaiando para o festival do boi: [tambor|fantasia de pena|grito de torcida que deixa a garganta em carne viva].",
+    "texto": "Você passou o ano ensaiando para o festival do boi: [tambor|fantasia de pena|grito de torcida que deixa a garganta em carne viva|a mesma coreografia, até a vizinha saber também]. [|O seu boi ganhou.|O outro boi ganhou, e o assunto está proibido em casa.]",
     "resumo": "brincou no festival do boi",
     "efeitos": { "felicidade": 0.8, "saude": 0.4, "dinheiro": -150 }
   },
@@ -984,7 +984,7 @@
     "rotulo": "ir à cachoeira",
     "idade": [8, 90],
     "condicoes": { "lugar.regiao": "centro_oeste" },
-    "texto": "Fim de semana de cachoeira, rio e churrasco com farofa de areia. [Pescou um lambari.|Não pescou nada, mas voltou contente.|Torrou no sol do cerrado.]",
+    "texto": "[Fim de semana de cachoeira, rio e churrasco com farofa de areia.|Você acordou antes do sol para pegar a cachoeira vazia.|Foram quarenta minutos de trilha até um poço de água gelada.] [Pescou um lambari.|Não pescou nada, mas voltou contente.|Torrou no sol do cerrado.|Uma arara passou gritando e ninguém achou a câmera a tempo.|Alguém esqueceu o carvão, e o almoço foi pequi com arroz na casa de um desconhecido.]",
     "resumo": "passou os fins de semana na cachoeira",
     "efeitos": { "felicidade": 0.65, "saude": 0.4, "dinheiro": -200 }
   },
@@ -995,7 +995,7 @@
     "rotulo": "ir a um show grande",
     "idade": [14, 70],
     "condicoes": { "lugar.capital": true },
-    "texto": "Você enfrentou [três horas de fila|um ônibus lotado|um ingresso de meia que quase não passou|uma chuva que não estava na previsão] para ver um show num estádio. [Voltou rouc{o|a} e feliz.|Viu metade do show pelo telão, e chorou do mesmo jeito.|Cantou com quarenta mil pessoas e perdeu um pé do tênis.]",
+    "texto": "Você enfrentou [três horas de fila|um ônibus lotado|um ingresso de meia que quase não passou|uma chuva que não estava na previsão] para ver um show num estádio. [Voltou rouc{o|a} e feliz.|Viu metade do show pelo telão, e chorou do mesmo jeito.|Cantou com quarenta mil pessoas e perdeu um pé do tênis.|A música que você queria veio no bis, quando metade já corria para o ônibus.|Um desconhecido chorou no seu ombro na terceira música. Você nunca soube o nome.]",
     "resumo": "foi a um show num estádio",
     "efeitos": { "felicidade": 0.75, "dinheiro": -600, "saude": -0.2 }
   },
@@ -1151,7 +1151,7 @@
     "teste": { "chance": 0.7 },
     "trechos": {
       "partida": [
-        { "se": { "patrimonio": { "min": 600000 } }, "texto": "[Você podia ir de hotel, mas|Com dinheiro para o hotel e saudade da estrada, você]" },
+        { "se": { "patrimonio": { "min": 600000 } }, "texto": "[Você podia ir de hotel, mas|Com dinheiro para o hotel e saudade da estrada, você|O hotel estava reservado; você cancelou,|Cansad{o|a} de café da manhã em bandeja, você]" },
         { "texto": "Você juntou o que deu," }
       ],
       "volta": [

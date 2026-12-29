@@ -3,7 +3,7 @@
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
 ![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20vida%20lida%20at%C3%A9%20o%20fim-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1649-2EA043)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1650-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -45,6 +45,8 @@ Você achou incoerências jogando. Consertei cada uma, joguei dezesseis vidas in
 - **A continuação vem no tempo certo.** O jogo contava os anos a partir do acontecimento vizinho em um caso a cada três. Agora conta a partir do que você fez, e nenhuma chega dezesseis anos atrasada.
 - **Quem tem empresa vive a empresa.** A greve, a encomenda grande, a engenheira que pediu as contas: as cenas do negócio têm a vez delas a cada três anos. Antes, quase não vinham.
 - **A vida lembra o que você faz.** Quase três vezes por vida, uma cena cita duas escolhas suas e o que elas dizem de você.
+- **Quem herda sabe quem é.** A primeira linha diz a sua profissão, e o plano que você já cumpriu uma vez continua cumprido, mesmo que o número caia depois.
+- **O cargo muda a cena.** A votação polêmica tem onze assuntos, da rua da feira à reforma, conforme o que você governa. Quem tem mandato não recebe convite para parar.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 
 **Para testar:** forme-se, mude para Boston ou Lisboa, more uns dez anos lá e abra a folha País.

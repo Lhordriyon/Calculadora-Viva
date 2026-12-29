@@ -198,7 +198,7 @@ export function anoDaDupla(e: EstadoVida, c: Conteudo, mercado?: Partial<Record<
   if (ruim) {
     const op: OperacaoGrupo = { tipo: 'venderParticipacao', empresa: ruim.id, fracao: 1 };
     if (motivoParaNaoOperarGrupo(e, c, op) === null) {
-      const nome = ruim.nome;
+      const nome = aEmpresa(ruim);
       operarGrupo(e, c, op, reg, entrada.id);
       feitos.push(`vendeu ${nome}, que perdia ${Math.round(-retornoDe(ruim) * 100)}% do que valia por ano`);
     }

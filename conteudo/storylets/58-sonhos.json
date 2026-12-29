@@ -1183,7 +1183,7 @@
     "escolhas": [
       {
         "texto": "Assinar desta vez",
-        "resumo": "assinou o contrato da esquina na segunda vez",
+        "resumo": "abriu o negócio na esquina com que sonhava",
         "costume": "risco",
         "condicoes": { "patrimonio": { "min": 12000 } },
         "bloqueio": "faltam R$ 12 mil para o aluguel e o estoque",

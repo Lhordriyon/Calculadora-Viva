@@ -27,9 +27,9 @@ describe('a linha do tempo de um grupo grande', () => {
     expect(resumos.get(1)!.detalhes).toHaveLength(3);
     expect(resumos.has(5)).toBe(false);
     // A novidade abre a linha na hora, com o que veio antes dela.
-    const comVenda = [...livro, { ...linha(6, 'valor:decidiu', 'A dupla do valor vendeu Escola da Ana, que perdia 11% do que valia por ano, trouxe R$ 2 mil para a holding e pôs R$ 3 mil num negócio de educação, com o setor em baixa (o preço a 92% do normal).', 2368), idade: 65 }];
+    const comVenda = [...livro, { ...linha(6, 'valor:decidiu', 'A dupla do valor vendeu a Escola da Ana, que perdia 11% do que valia por ano, trouxe R$ 2 mil para a holding e pôs R$ 3 mil num negócio de educação, com o setor em baixa (o preço a 92% do normal).', 2368), idade: 65 }];
     const depois = resumirDiretorias(comVenda);
-    expect(depois.resumos.get(6)!.entrada.texto).toBe('Dos 63 aos 65, sem você, o grupo comprou um negócio de educação e vendeu Escola da Ana.');
+    expect(depois.resumos.get(6)!.entrada.texto).toBe('Dos 63 aos 65, sem você, o grupo comprou um negócio de educação e vendeu a Escola da Ana.');
     expect(depois.resumos.get(6)!.detalhes).toEqual([`Aos 63: ${livro[4]!.texto}`, expect.stringMatching(/^Aos 65: A dupla/)]);
     expect(JSON.stringify(livro)).toBe(antes);
   });

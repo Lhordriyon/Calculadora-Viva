@@ -119,7 +119,7 @@ function novidadesDe(h: Entrada): { comprou: string[]; vendeu: string[]; filiais
   const todas = (re: RegExp): string[] => [...t.matchAll(re)].map((m) => m[1]!);
   const levou = t.includes(' e levou: ');
   const compraNova = todas(/num negócio de (.+?), com o setor em baixa/g).map((x) => `um negócio de ${x}`);
-  const comprou = [...todas(/(?<!para )comprou a concorrente (.+?) inteira/g), ...(levou ? todas(/para comprar a concorrente (.+?) inteira e levou/g) : []), ...compraNova];
+  const comprou = [...todas(/(?<!para )comprou (a concorrente .+?) inteira/g), ...(levou ? todas(/para comprar (a concorrente .+?) inteira e levou/g) : []), ...compraNova];
   const filiais = [...todas(/abriu uma filial (n[oa]s? [^,.]+?)(?= e |[,.])/g), ...(levou ? todas(/para uma filial (n[oa]s? .+?) e levou/g) : [])];
   return {
     comprou,

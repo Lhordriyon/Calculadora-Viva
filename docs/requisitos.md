@@ -252,3 +252,13 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O cartão da vida não conta o mesmo fim por duas causas | agente (29/12, I-449) | "foi eleita prefeita" ocupava dois dos três pontos de virada |
 | O portão da família aceita até 60% de vidas com mais de um filho e até 70% de heranças entre irmãos (eram 40% e 50%) | agente (29/12), sobre I-318 | a conversa sobre o segundo filho passou a chegar a todo casal, e o teto antigo era menor do que a família brasileira; o piso continua |
 | A empresa fechada só atende `false` nas condições; quem rompeu só age em cena com `comRompido` | agente (29/12, I-452 e I-454) | lido como zero, o que não existe mais continuava dando notícia; quem não quer mais ver você mandava piada no grupo |
+| A família que herda junto assina um acordo de acionistas e vota com quem toca; as ações voltam na morte de quem assinou | agente (29/12, I-463) | com 48% da holding, o grupo passava trinta anos sem dono |
+| O marco do grupo que quem morreu já tinha alcançado não se repete para quem herda | agente (29/12, I-464) | "passou de mil funcionários" saía a cada geração |
+| O cuidado da velhice tem teto | agente (29/12, I-465) | crescia com a fortuna e chegava a trilhões por ano |
+| A obra é aprovada pelo que ela mesma vai render, e quem já tem oito unidades amplia as que tem | agente (29/12, I-466, I-467) | a média da empresa barrava a obra que tinha fila de pedidos |
+| O mundo tem a vez dele: depois de alguns anos de fila, a cena sorteada passa na frente do que não tem data | agente (29/12, I-469) | as outras filas tomavam todos os anos |
+| O que não cabe no dinheiro à mão não vira cheque especial: a cena diz quanto falta | agente (29/12, I-471) | uma compra de R$ 3 bilhões sujou o nome de quem tinha as empresas |
+| A história marcada tem prazo, contado do que a marcou | agente (29/12, I-472) | havia continuação dezesseis anos atrasada |
+| A decisão do grupo só vira linha com novidade ou a cada quatro anos | agente (29/12, I-473) | a mesma linha saía todo ano |
+| A etapa do sonho cumprida uma vez conta para sempre | agente (29/12, I-475) | a etapa sumia quando o patrimônio caía, e o fim do sonho mentia |
+| A cena marcada por outra vem em pelo menos 0,2% das vidas; se não vem, sobe o peso de quem abre a cadeia. A cena só do passado aparece em 3% das vidas de lá | agente (29/12, I-482) | onze cenas mortas na prova das 10.000 vidas |

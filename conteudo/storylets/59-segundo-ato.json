@@ -34,7 +34,7 @@
         "texto": "Chamar ao palco quem duvidou de você",
         "resumo": "chamou ao palco quem tinha duvidado do sonho",
         "resultado": {
-          "texto": "Você chamou ao microfone o professor que dizia que palco não dava futuro. Ele subiu sem jeito, e vocês dois riram do mesmo jeito que choraram.",
+          "texto": "Você chamou ao microfone o professor que dizia que palco não dava futuro. Ele subiu sem jeito, e vocês riram do mesmo jeito que choraram.",
           "efeitos": {
             "felicidade": 6,
             "eu.popularidade": 6

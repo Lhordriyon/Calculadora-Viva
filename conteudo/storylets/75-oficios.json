@@ -4313,7 +4313,7 @@
         "texto": "Ensinar o movimento a ele",
         "resumo": "ensinou o pedreiro a acenar de novo",
         "resultado": {
-          "texto": "Vocês dois acenaram um para o outro durante uma hora, na oficina, sérios. Quem passava na calçada acenava de volta.",
+          "texto": "Vocês ficaram uma hora acenando na oficina, frente a frente, sérios. Quem passava na calçada acenava de volta.",
           "efeitos": {
             "eu.nome_no_oficio": 6,
             "felicidade": 3,

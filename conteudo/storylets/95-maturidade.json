@@ -178,12 +178,20 @@
     "idade": [60, 95],
     "condicoes": { "semMarcas": ["operou_catarata"] },
     "peso": 51,
-    "texto": "A vista ficou embaçada: catarata nos dois olhos. O SUS opera, com fila; o particular opera na semana que vem, com boleto.",
+    "trechos": {
+      "opera": [
+        { "se": { "patrimonio": { "min": 1500000 } }, "texto": "[O oftalmologista tem vaga na quinta. Quem não tem vaga na agenda é você.|A clínica ligou duas vezes para marcar. Você não reconheceu o número: não estava enxergando o número.]" },
+        { "texto": "O SUS opera, com fila; o particular opera na semana que vem, com boleto." }
+      ]
+    },
+    "texto": "A vista ficou embaçada: catarata nos dois olhos. {opera}",
     "resumo": "precisou operar a catarata",
     "escolhas": [
       {
         "texto": "Esperar a fila do SUS",
         "resumo": "operou a catarata pelo SUS",
+        "condicoes": { "patrimonio": { "max": 1499999 } },
+        "soSeCabe": true,
         "resultado": {
           "texto": "Um ano e meio de fila e uma cirurgia de vinte minutos. O médico do SUS foi o melhor que você já teve, e você contou para todo mundo.",
           "efeitos": { "saude": 1, "felicidade": 1, "marcas": ["operou_catarata"] }

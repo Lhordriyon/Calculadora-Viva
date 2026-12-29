@@ -12,7 +12,8 @@
     "trechos": {
       "comeco": [
         { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[Você ligou para {ator} sem ter o que resolver e não olhou para o relógio.|Você e {ator} deixaram a chamada de vídeo aberta e {nos:cada um|cada uma} fez o seu jantar.|{ator} ligou para perguntar uma receita, e a ligação durou duas horas.]" },
-        { "texto": "[Você sentou para conversar com {ator} sem celular na mesa.|Você e {ator} deram a volta no quarteirão cinco vezes, conversando.|A louça ficou na pia, e você ficou com {ator} na cozinha até tarde.|Você passou na casa de {ator} para ficar cinco minutos e ficou três horas.|Faltou luz, e você e {ator} conversaram no escuro até ela voltar.]" }
+        { "se": { "ator.sem_contato": { "min": 1 } }, "texto": "[Você passou na casa de {ator} para ficar cinco minutos e ficou três horas.|Você e {ator} marcaram um café rápido, e o café fechou com vocês lá dentro.|Você tocou a campainha de {ator} sem avisar, com um pão ainda quente, e sentou.]" },
+        { "texto": "[Você sentou para conversar com {ator} sem celular na mesa.|Você e {ator} deram a volta no quarteirão cinco vezes, conversando.|A louça ficou na pia, e você ficou com {ator} na cozinha até tarde.|Faltou luz, e você e {ator} conversaram no escuro até ela voltar.]" }
       ],
       "conversa": [
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "Uma hora a conversa chegou onde precisava: a mágoa {ator.magoa_de}. [{ator} chorou um pouco, você também.|Ninguém gritou, o que na família de vocês é novidade.|Não resolveu tudo, mas destravou alguma coisa.]" },

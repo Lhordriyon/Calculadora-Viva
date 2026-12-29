@@ -117,7 +117,7 @@ describe('a dupla do valor (I-179)', () => {
     // Quase sem clientes, ela paga a estrutura inteira e vende pouco: o ano fecha num prejuízo grande.
     ruim.n['demanda'] = (ruim.n['capacidade'] ?? 0) * 0.03;
     umAno(e);
-    expect(e.historico.some((h) => h.ref === 'valor:decidiu' && h.texto.includes(`vendeu ${nome}`))).toBe(true);
+    expect(e.historico.some((h) => h.ref === 'valor:decidiu' && new RegExp(`vendeu [oa] ${nome}`).test(h.texto))).toBe(true);
     expect(empresasDe(e).some((x) => x.nome === nome)).toBe(false);
     expect(e.entidades['empresa']).toBeDefined();
     conferir(e);

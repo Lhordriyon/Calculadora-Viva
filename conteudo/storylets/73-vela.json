@@ -138,7 +138,7 @@
         "texto": "Ensinar a fila de trás com paciência",
         "resumo": "ensinou a fila de trás a escrever",
         "resultado": {
-          "texto": "O menino do canto errou o A onze vezes. Na décima segunda, assoprou a areia de contente e apagou a lição de vocês dois.",
+          "texto": "O menino do canto errou o A onze vezes. Na décima segunda, assoprou a areia de contente e apagou a lição de todo mundo.",
           "efeitos": {
             "inteligencia": 3,
             "felicidade": 2
@@ -367,7 +367,7 @@
       14,
       60
     ],
-    "peso": 60,
+    "peso": 70,
     "texto": "O carteiro está na porta com uma carta para você. Quem recebe é que paga, e esta veio de longe: custa dois dias de trabalho. Não diz de quem é. Se você não pagar, ela volta.",
     "resumo": "precisou pagar para saber quem escrevia",
     "escolhas": [
@@ -422,7 +422,7 @@
       8,
       40
     ],
-    "peso": 110,
+    "peso": 320,
     "texto": "O imperador tem catorze anos, e a lei diz dezoito. Perguntaram se ele queria esperar. “Quero já”, respondeu, e virou adulto por decreto. No mesmo dia, meia cidade de catorze anos tentou a mesma frase em casa.",
     "resumo": "viu o imperador virar adulto por decreto aos catorze",
     "escolhas": [
@@ -472,7 +472,7 @@
       16,
       30
     ],
-    "peso": 45,
+    "peso": 58,
     "texto": "No baile, ninguém pode conversar sozinho. Usam o leque. Aberto é sim, fechado é não, e encostado no queixo ninguém sabe, mas todo mundo diz que sabe. Do outro lado do salão, um leque acabou de fazer as três coisas.",
     "resumo": "recebeu um recado de leque num baile",
     "escolhas": [
@@ -521,7 +521,7 @@
       14,
       60
     ],
-    "peso": 85,
+    "peso": 330,
     "texto": "A lei proibiu trazer gente presa em navio. Nesta madrugada, há um navio sem luz perto da praia e vinte homens esperando na areia. Você viu. Eles ainda não viram você.",
     "resumo": "viu um navio proibido chegar de madrugada",
     "escolhas": [
@@ -619,7 +619,7 @@
       14,
       60
     ],
-    "peso": 94,
+    "peso": 780,
     "texto": "A febre desembarcou com os marinheiros. Penduraram um pano amarelo no cais, e quem pode subiu a serra. O médico ficou, com dois ajudantes. Hoje são um. Ele perguntou quem sabe ferver água.",
     "resumo": "viu a febre esvaziar a cidade",
     "escolhas": [
@@ -671,7 +671,7 @@
       6,
       70
     ],
-    "peso": 60,
+    "peso": 110,
     "texto": "O trem corre a trinta e cinco quilômetros por hora. Um doutor escreveu que o corpo não aguenta e que as senhoras podem perder o juízo. Os trilhos têm catorze quilômetros e acabam num brejo. Todo mundo veio ver.",
     "resumo": "viu o primeiro trem partir",
     "escolhas": [
@@ -727,7 +727,7 @@
       10,
       65
     ],
-    "peso": 55,
+    "peso": 280,
     "texto": "Esticaram um fio de cobre até a capital. Dizem que uma notícia chega em um minuto. Dona Eulália trouxe um par de meias para o filho e quer que mandem pelo fio.",
     "resumo": "conheceu o telégrafo",
     "escolhas": [
@@ -775,7 +775,7 @@
       15,
       65
     ],
-    "peso": 100,
+    "peso": 500,
     "texto": "Há guerra no sul. Um cartaz chama voluntários e, na mesma tarde, um cabo passa laçando quem não leu o cartaz. Vieram buscar Tomás, filho da lavadeira. O filho do coronel está na lista, mas pode mandar alguém no lugar. O coronel ofereceu o lugar do filho a você, com paga.",
     "resumo": "foi chamad{o|a} pela guerra no sul",
     "escolhas": [
@@ -876,7 +876,7 @@
       16,
       75
     ],
-    "peso": 620,
+    "peso": 1900,
     "texto": "A lei nova diz que quem nascer de hoje em diante nasce livre. A mãe, não. O padre precisa de alguém que escreva o registro dos bebês da freguesia, um por um. Hoje há três na fila, e a primeira mãe perguntou se pode ler antes.",
     "resumo": "viu nascer livre o primeiro bebê de mãe escravizada",
     "escolhas": [
@@ -976,7 +976,7 @@
       14,
       40
     ],
-    "peso": 80,
+    "peso": 81,
     "condicoes": {
       "genero": "f"
     },

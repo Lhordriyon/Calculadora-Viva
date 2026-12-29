@@ -16,13 +16,16 @@ import type { Storylet } from '../src/motor/esquema.ts';
 import { lembrarVida, novaMemoria } from '../src/motor/memoria.ts';
 import { criarRng, misturar } from '../src/motor/rng.ts';
 import { decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
-import { elegivel } from '../src/motor/storylets.ts';
+import { aceitaMorto, elegivel } from '../src/motor/storylets.ts';
 import { agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 import { carregarConteudo } from './disco.ts';
 
+const epocasNaLinha = process.argv.includes('--epocas');
 const ESTRATEGIAS: Estrategia[] = ['cautelosa', 'arriscada', 'aleatoria', 'primeira'];
 const ALVO_DE_QUEM_COUBE = 0.3;
 const ALVO_GERAL = 0.006;
+/** O túnel joga 600 vidas do passado, cem de cada época: com 0,6% delas, duas ou três cenas sumiam a cada prova. */
+const ALVO_DO_PASSADO = 0.03;
 /** A cena que vem em mais vidas do que isto cansa quem joga a segunda: o peso desce na mesma proporção. */
 const TETO_GERAL = 0.2;
 /** O primeiro encontro é de toda vida: não é cena para rarear. */
@@ -31,6 +34,9 @@ const DE_TODA_VIDA: ReadonlySet<string> = new Set(['namoro']);
 const ALVO_DE_QUEM_ABRE = 0.06;
 const PESO_DE_QUEM_ABRE = 9000;
 const abre = (s: Storylet): boolean => s.lacuna !== undefined || /"comecou_um_costume"|"marcas":\[[^\]]*escondido_/.test(JSON.stringify(s.escolhas ?? []));
+/** A cena marcada por outra vem em pelo menos esta parte das vidas; senão, a que abre a cadeia sobe, até TETO_DA_RAIZ. */
+const ALVO_DA_CADEIA = epocasNaLinha ? 0.012 : 0.002;
+const TETO_DA_RAIZ = epocasNaLinha ? 0.15 : 0.06;
 const PASSO_MAXIMO = 5;
 const PESO_MAXIMO = 2500;
 /** A cena que cabe em menos de uma vida em dez pode pesar mais: ela não toma a vez de ninguém nas outras nove. */
@@ -70,10 +76,11 @@ function contar(c: Conteudo, semente: number, jogadores: number[], vidasPorJogad
         // Dois anos em cada três bastam: a cena que cabe num ano só ainda é vista em dois terços das vidas dela.
         if (e.vivo && e.idade % 3 !== 0) for (const x of c.eventosPorIdade[e.idade] ?? []) {
           if (coube.has(x.id) || !sorteada(x)) continue;
-          if (x.ator ? x.ator.some((a) => e.entidades[a] !== undefined && e.entidades[a]!.vivo !== false && elegivel(x, e, a)) : elegivel(x, e, undefined)) coube.add(x.id);
+          if (x.ator ? x.ator.some((a) => e.entidades[a] !== undefined && (e.entidades[a]!.vivo !== false || aceitaMorto(x)) && elegivel(x, e, a)) : elegivel(x, e, undefined)) coube.add(x.id);
         }
       }
       const veio = new Set(Object.keys(e.vistos).map((i) => i.split('#')[0]!));
+      for (const x of c.storylets) if (x.apenasAgendado && veio.has(x.id)) (conta[x.id] ??= [0, 0])[1]++;
       for (const x of cenas) {
         const v = veio.has(x.id);
         if (!v && !coube.has(x.id)) continue;
@@ -136,12 +143,31 @@ if (!isMainThread) {
         mudar.set(s.id, Math.max(1, Number((((s.peso ?? 1) * TETO_GERAL * total * 0.85) / n[1]).toPrecision(2))));
         continue;
       }
-      const alvo = Math.min(ALVO_DE_QUEM_COUBE * n[0], (abre(s) ? ALVO_DE_QUEM_ABRE : ALVO_GERAL) * total);
+      const alvo = Math.min(ALVO_DE_QUEM_COUBE * n[0], (abre(s) ? ALVO_DE_QUEM_ABRE : epocas ? ALVO_DO_PASSADO : ALVO_GERAL) * total);
       if (n[1] >= alvo) continue;
       const passo = Math.min(PASSO_MAXIMO, (alvo + 0.5) / (n[1] + 0.5));
       const peso = Math.min(abre(s) ? PESO_DE_QUEM_ABRE : n[0] < QUASE_NUNCA_CABE * total ? PESO_DA_QUE_QUASE_NUNCA_CABE : PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
       if (peso > (s.peso ?? 1)) mudar.set(s.id, peso);
     }
+    // A cena que só vem marcada depende de quem a marca: se ela quase não chega, sobe o peso da cena sorteada que abre a cadeia.
+    const pais = new Map<string, Storylet[]>();
+    for (const s of c.storylets) for (const m of JSON.stringify(s).matchAll(/"evento":"([^"]+)"/g)) pais.set(m[1]!, [...(pais.get(m[1]!) ?? []), s]);
+    const raizesDe = (id: string, vistos = new Set<string>()): Storylet[] => (pais.get(id) ?? []).filter((s) => !vistos.has(s.id) && vistos.add(s.id)).flatMap((s) => (sorteada(s) ? [s] : s.apenasAgendado ? raizesDe(s.id, vistos) : []));
+    const secas: string[] = [];
+    for (const s of c.storylets) {
+      if (!s.apenasAgendado) continue;
+      const veio = conta[s.id]?.[1] ?? 0;
+      if (veio >= ALVO_DA_CADEIA * total) continue;
+      const passo = Math.min(PASSO_MAXIMO, (ALVO_DA_CADEIA * total + 0.5) / (veio + 0.5));
+      for (const x of new Set(raizesDe(s.id))) {
+        const n = conta[x.id];
+        // A raiz que já vem bastante, ou que não coube em nenhuma destas vidas, não é o que falta.
+        if (!n || n[1] >= TETO_DA_RAIZ * total || (epocas && !doPassado(x))) continue;
+        const peso = Math.min(PESO_DA_QUE_QUASE_NUNCA_CABE, Number(((x.peso ?? 1) * Math.min(passo, (TETO_DA_RAIZ * total) / (n[1] + 0.5))).toPrecision(2)));
+        if (peso > (mudar.get(x.id) ?? x.peso ?? 1)) { mudar.set(x.id, peso); secas.push(`${s.id} (${veio}) ← ${x.id} ${x.peso ?? 1}→${peso}`); }
+      }
+    }
+    console.log(`  cadeias secas: ${secas.join(', ')}`);
     const raras = cenas.filter((s) => conta[s.id] && conta[s.id]![1] < 0.005 * total).length;
     console.log(`Rodada ${r}: ${total} vidas · ${cenas.length} cenas sorteadas · ${raras} em menos de 0,5% das vidas · ${mudar.size} abaixo do alvo · ${nunca.length} não couberam em vida nenhuma`);
     console.log(`  não couberam: ${nunca.map((s) => s.id).join(', ')}`);

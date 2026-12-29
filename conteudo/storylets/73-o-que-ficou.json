@@ -28,7 +28,7 @@
         "texto": "Chorar ali mesmo",
         "resumo": "chorou por {ator} no meio de um domingo",
         "resultado": {
-          "texto": "[Uma desconhecida ofereceu um lenço e não perguntou nada.|Foram vinte minutos, no relógio. Depois, uma fome enorme.|Um menino perguntou à mãe por que gente grande chora. A mãe disse: “Porque dá”.] Você dormiu a noite inteira pela primeira vez em muito tempo.",
+          "texto": "[Foram vinte minutos, no relógio. Depois, uma fome enorme.|Mais tarde, na rua, uma desconhecida ofereceu um lenço e não perguntou nada.|No elevador, um menino viu os seus olhos e perguntou à mãe por que gente grande chora. A mãe disse: “Porque dá”.] Você dormiu a noite inteira pela primeira vez em muito tempo.",
           "repete": "Você já sabia que era assim: vem, dói e passa a mão na cabeça. Desta vez, não teve vergonha.",
           "efeitos": {
             "felicidade": 4,

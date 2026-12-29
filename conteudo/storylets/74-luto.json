@@ -141,7 +141,7 @@
       "abertura": [
         { "se": { "marcas": ["casa_de_idosos"] }, "texto": "Na volta do enterro de {ator}, a segunda cadeira da varanda já tinha sido recolhida. Você pediu para trazerem de volta, e trouxeram." },
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. Você ainda dorme de um lado só da cama, e compra pão para duas pessoas." },
-        { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês andavam dormindo de costas um para o outro. Na volta do enterro de {ator}, a cama ficou com um lado só, e era o seu." },
+        { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês andavam dormindo de costas {nos:um para o outro|uma para a outra}. Na volta do enterro de {ator}, a cama ficou com um lado só, e era o seu." },
         { "texto": "Na volta do enterro de {ator}, a casa tinha [duas escovas de dente, dois travesseiros e uma pessoa|dois pratos no escorredor e uma pessoa|dois casacos atrás da porta e uma pessoa]." }
       ]
     },

@@ -992,6 +992,7 @@
     "peso": 27,
     "tensao": 2,
     "condicoes": {
+      "patrimonio": { "max": 3000000 },
       "semMarcas": [
         "casado",
         "namoro",

@@ -205,7 +205,7 @@
     "condicoes": { "marcas": ["namoro"], "ator.traco": ["piadista", "carinhoso"] },
     "repetivel": true,
     "intervalo": 10,
-    "texto": "{amor} transformou a sua pior semana numa piada interna. Até hoje, basta {nos:um dos dois|uma das duas} dizer \"[o pato|a reunião das três|o Uber errado]\" para o outro chorar de rir.",
+    "texto": "{amor} transformou a sua pior semana numa piada interna. Até hoje, basta {nos:um dos dois|uma das duas} dizer \"[o pato|a reunião das três|o Uber errado]\" para {nos:o outro|a outra} chorar de rir.",
     "resumo": "{ator} transformou uma semana ruim numa piada interna",
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },

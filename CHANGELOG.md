@@ -23,6 +23,11 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **Anos sem se falar são anos sem se falar** (I-458): receber a última parcela e contar a viagem contam como conversa.
 - **Dinheiro de sobra muda a frase** (I-459): o milionário não vende a passagem para pagar o conserto nem espera quatro meses por um exame.
 - **A mesma piada não sai duas vezes no mesmo ano** com nomes diferentes (`inedito.ts`, I-460).
+- **A etapa do sonho cumprida fica cumprida** (`projetos.ts`, I-475): o patrimônio que caiu depois não apaga o que você já alcançou, e a folha Planos diz "você já chegou aqui".
+- **Quem está no cargo não é convidado a parar** (I-476), **a verba que falta é a do cargo que você tem** (I-477), e a votação polêmica tem onze assuntos (I-478).
+- **Quem herda diz em que trabalha** (`herdeiro.ts`, I-479), e o casal de anos se separa como quem mora junto (I-480).
+- **O nome da empresa com o artigo dela** (I-481): trinta frases do conteúdo e cinco do motor.
+- **A régua dos pesos enxerga a cadeia inteira** (`scripts/pesos.ts`, I-482): onze cenas não apareciam em dez mil vidas, porque dependiam de outra que quase não vinha, falavam de quem já morreu ou só cabiam em sete anos de um século.
 - **O sonho de governar espera quem está no cargo** (I-461), e "vocês duas" é "vocês duas" (I-462).
 
 ---
