@@ -174,6 +174,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (trocou && !(ef.marcas ?? []).includes('salario_em_dolar')) perder(e, reg, 'eu', 'salario_em_dolar');
   // O emprego da história é uma profissão: tem cargo, promoção e nome na área. A marca de servidor, que a cena já deu, volta.
   if (ef.emprego) {
+    // O diploma do curso técnico, dado na mesma cena, já conta para o cargo de entrada.
+    for (const m of ef.marcas ?? []) if (m.startsWith('tecnico_') && !eu.q[m]) ganhar(e, reg, 'eu', m, origem);
     empregarPorEfeito(e, c, reg, ef.emprego, ef.renda !== undefined ? (eu.n['renda'] ?? 0) : null, setorAntes);
     for (const m of ['servidor', 'salario_em_dolar']) if (ef.marcas?.includes(m)) ganhar(e, reg, 'eu', m, origem);
   }

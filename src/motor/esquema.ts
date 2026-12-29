@@ -899,6 +899,8 @@ export const DefCarreira = z.strictObject({
   exige: z.string(),
   /** Os cursos que ajudam a entrar e a subir sem serem exigidos: o diploma na área pesa (carreira.ts › diplomaNaArea). */
   area: z.array(z.enum(CURSOS)).min(1).optional(),
+  /** O curso técnico que forma para esta vaga (85-tecnico.json): vale no lugar da nota exigida, pesa como diploma da área e já entra pelo cargo `nivel`. */
+  tecnico: z.strictObject({ marca: id, nivel: z.number().int().min(0).max(2) }).optional(),
   /** Chance base de passar na seleção. */
   chance: z.number().min(0.01).max(1),
   /** Atributo que mais ajuda a entrar e a subir. */

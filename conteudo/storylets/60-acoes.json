@@ -138,7 +138,7 @@
     "trechos": {
       "passo": [
         { "se": { "marcas": ["largou_faculdade"] }, "texto": "Você [pediu o histórico na antiga faculdade, e ainda estava lá|assistiu a duas matérias soltas à noite, para ver se o corpo aguentava|comprou um caderno novo, que é sempre o primeiro passo]." },
-        { "texto": "Você [se matriculou num cursinho popular, três noites por semana|fez um curso técnico aos sábados|comprou um caderno novo, que é sempre o primeiro passo]." }
+        { "texto": "Você [se matriculou num cursinho popular, três noites por semana|fez as aulas de sábado da escola do bairro|comprou um caderno novo, que é sempre o primeiro passo]." }
       ]
     },
     "resumo": "voltou a estudar",

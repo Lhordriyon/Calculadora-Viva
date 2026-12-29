@@ -120,7 +120,7 @@
         { "texto": "chega dividindo o país, com {pais.aprovacao}% de aprovação" }
       ]
     },
-    "texto": "Eleição para presidente. O assunto é {pauta}; {governo} {clima}. [O debate da TV terminou com dois candidatos falando ao mesmo tempo.|O cunhado já avisou em quem você deveria votar.|A urna está no mesmo colégio de sempre, com a mesma fila de sempre.]",
+    "texto": "Eleição para presidente. O assunto é {pauta}; {governo} {clima}. [O debate da TV terminou com dois candidatos falando ao mesmo tempo.|O cunhado já avisou em quem você deveria votar.|A urna está no mesmo colégio de sempre, com a mesma fila de sempre.|A mesária é a sua professora da quarta série, e ela lembra da sua letra.|Na fila, um homem ensaia o número em voz baixa, como quem reza.|O carro de som fez silêncio pela primeira vez em dois meses, e a rua estranhou.]",
     "resumo": "votou para presidente",
     "escolhas": [
       {
@@ -318,7 +318,7 @@
         }
       ]
     },
-    "texto": "Eleição para presidente, e desta vez os blocos menores cresceram. O assunto é {pauta}; {governo} {clima}. [No debate, falaram de rio, de fábrica e de família, todos ao mesmo tempo.|O vizinho trocou a bandeira da janela pela terceira vez no mês.|O santinho novo veio impresso em papel reciclado, em capacete e em terço.]",
+    "texto": "Eleição para presidente, e desta vez os blocos menores cresceram. O assunto é {pauta}; {governo} {clima}. [No debate, falaram de rio, de fábrica e de família, todos ao mesmo tempo.|O vizinho trocou a bandeira da janela pela terceira vez no mês.|No ponto de ônibus, três desconhecidos discutiram um viaduto que ainda não existe.|O jingle de um deles gruda, e você já se pegou cantando na louça.|O santinho novo veio impresso em papel reciclado, em capacete e em terço.]",
     "resumo": "votou para presidente",
     "escolhas": [
       {

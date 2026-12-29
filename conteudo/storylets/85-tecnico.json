@@ -1,0 +1,272 @@
+[
+  {
+    "id": "o_folheto_da_escola_tecnica",
+    "idade": [15, 32],
+    "peso": 34,
+    "epoca": [1944, 2300],
+    "condicoes": { "lugar.exterior": false, "semMarcas": ["cursando", "formado", "no_curso_tecnico", "tecnico_eletrica", "tecnico_saude", "tecnico_cozinha"], "patrimonio": { "max": 2000000 } },
+    "texto": "No mural da padaria, entre um gato perdido e um sofá à venda, um folheto da escola técnica: dois anos, à noite, de graça. A moça do caixa disse que o filho dela saiu de lá empregado. Disse duas vezes.",
+    "resumo": "achou um folheto da escola técnica na padaria",
+    "escolhas": [
+      {
+        "texto": "Eletrotécnica",
+        "resumo": "entrou no curso técnico de eletrotécnica",
+        "resultado": {
+          "texto": "A primeira aula foi sobre como não morrer. A segunda, também. O professor tem uma sobrancelha só e não explica a outra.",
+          "efeitos": { "inteligencia": 2, "saude": -1, "marcas": ["no_curso_tecnico"], "agendar": [{ "evento": "o_ultimo_onibus_da_noite", "em": 1 }, { "evento": "a_prova_do_quadro_de_luz", "em": 2 }] }
+        }
+      },
+      {
+        "texto": "Enfermagem",
+        "resumo": "entrou no curso técnico de enfermagem",
+        "resultado": {
+          "texto": "Vocês treinam injeção em laranja. No fim do mês, você olha para uma feira livre e vê uma sala de espera.",
+          "efeitos": { "inteligencia": 2, "saude": -1, "marcas": ["no_curso_tecnico"], "agendar": [{ "evento": "o_ultimo_onibus_da_noite", "em": 1 }, { "evento": "a_primeira_veia", "em": 2 }] }
+        }
+      },
+      {
+        "texto": "Cozinha",
+        "resumo": "entrou no curso técnico de cozinha",
+        "resultado": {
+          "texto": "Quarenta quilos de cebola na primeira semana. Você chorou todos os dias, e só um deles foi pela cebola.",
+          "efeitos": { "inteligencia": 2, "saude": -1, "marcas": ["no_curso_tecnico"], "agendar": [{ "evento": "o_ultimo_onibus_da_noite", "em": 1 }, { "evento": "o_prato_da_banca", "em": 2 }] }
+        }
+      },
+      {
+        "texto": "Deixar o folheto no mural",
+        "resumo": "deixou o folheto da escola técnica no mural",
+        "resultado": {
+          "texto": "Na semana seguinte, o gato tinha sido achado, o sofá, vendido, e do folheto sobrou o canto com a tachinha.",
+          "efeitos": { "felicidade": -0.5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_onibus_da_noite",
+    "apenasAgendado": true,
+    "vence": 1,
+    "condicoes": { "marcas": ["no_curso_tecnico"] },
+    "texto": "Quinta-feira, dez e quarenta da noite. O último ônibus vem com metade da sua turma dormindo, cada um com a testa num vidro. Amanhã é às seis. O motorista já sabe o ponto de todo mundo e acorda um por um.",
+    "resumo": "voltou do curso técnico no último ônibus",
+    "escolhas": [
+      {
+        "texto": "Seguir até o fim",
+        "resumo": "seguiu no curso técnico, dormindo no ônibus",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você aprendeu a dormir em pé, a jantar em seis minutos e a fazer a lição no colo. O motorista perguntou quando era a formatura.",
+          "efeitos": { "saude": -2, "inteligencia": 2, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Revezar o caderno com a turma",
+        "resumo": "revezou o caderno com a turma do curso técnico",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Cada noite, um copia e quatro dormem. O caderno tem cinco letras diferentes e uma mancha de café que é de todos.",
+          "efeitos": { "inteligencia": 1, "felicidade": 3, "eu.influencia": 1 }
+        }
+      },
+      {
+        "texto": "Largar o curso e dormir",
+        "resumo": "largou o curso técnico no primeiro ano",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Você dormiu onze horas. Na sexta, às dez e quarenta, acordou sozinh{o|a}, no escuro, no horário do seu ponto.",
+          "efeitos": { "saude": 3, "felicidade": -2, "removerMarcas": ["no_curso_tecnico"] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_prova_do_quadro_de_luz",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["no_curso_tecnico"] },
+    "texto": "A prova final é um quadro de luz que o professor estragou de propósito, em três lugares. Vinte minutos. Ele senta no canto com o extintor no colo, para dar confiança.",
+    "resumo": "fez a prova final de eletrotécnica",
+    "escolhas": [
+      {
+        "texto": "Pegar a vaga da concessionária",
+        "resumo": "saiu do curso técnico eletricista, com vaga",
+        "resultado": {
+          "texto": "Você achou quatro defeitos. O quarto ele não tinha feito. O diploma veio com um telefone escrito atrás, e na segunda você já subia num poste.",
+          "efeitos": { "emprego": "eletricista", "felicidade": 6, "removerMarcas": ["no_curso_tecnico"], "marcas": ["tecnico_eletrica", "clt"], "agendar": [{ "evento": "a_rua_que_voce_acendeu", "em": [9, 16] }] }
+        }
+      },
+      {
+        "texto": "Guardar o diploma e seguir no que faz",
+        "resumo": "virou eletrotécnic{o|a} e guardou o diploma",
+        "resultado": {
+          "texto": "Três defeitos em onze minutos. O diploma foi para a pasta do banco. Naquela noite, você trocou o chuveiro da família inteira.",
+          "efeitos": { "felicidade": 4, "removerMarcas": ["no_curso_tecnico"], "marcas": ["tecnico_eletrica"], "agendar": [{ "evento": "a_rua_que_voce_acendeu", "em": [9, 16] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_veia",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["no_curso_tecnico"] },
+    "texto": "Último dia de estágio. A laranja ficou em casa. Na sua frente, um braço de verdade, de um senhor de oitenta anos, que estendeu a manga e disse: “Pode errar, minha filha errava.”",
+    "resumo": "achou a primeira veia no estágio de enfermagem",
+    "escolhas": [
+      {
+        "texto": "Ficar com a vaga do hospital",
+        "resumo": "saiu do curso técnico para o hospital",
+        "resultado": {
+          "texto": "De primeira. Ele nem sentiu e pediu para contar no quarto todo. Na semana seguinte, o seu nome estava na escala, a lápis. No mês seguinte, a caneta.",
+          "efeitos": { "emprego": "tecnico_enfermagem", "felicidade": 6, "removerMarcas": ["no_curso_tecnico"], "marcas": ["tecnico_saude", "clt"], "agendar": [{ "evento": "a_mao_na_escada", "em": [9, 16] }] }
+        }
+      },
+      {
+        "texto": "Guardar o diploma e seguir no que faz",
+        "resumo": "virou técnic{o|a} de enfermagem e guardou o diploma",
+        "resultado": {
+          "texto": "De segunda. Ele disse que a filha demorou um ano. Você não foi para o hospital, mas a rua descobriu, e a campainha toca em toda febre.",
+          "efeitos": { "felicidade": 3, "eu.popularidade": 2, "removerMarcas": ["no_curso_tecnico"], "marcas": ["tecnico_saude"], "agendar": [{ "evento": "a_mao_na_escada", "em": [9, 16] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_prato_da_banca",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["no_curso_tecnico"] },
+    "texto": "A banca são três cozinheiros de braço cruzado. O tema é livre, o que é a pior notícia possível. Você tem uma hora, uma galinha e uma lembrança de cozinha que não está em livro nenhum.",
+    "resumo": "cozinhou para a banca do curso técnico",
+    "escolhas": [
+      {
+        "texto": "Fazer o prato de casa e aceitar a vaga",
+        "resumo": "saiu do curso técnico para uma cozinha de verdade",
+        "resultado": {
+          "texto": "Um dos três descruzou os braços na primeira garfada e pediu licença na segunda. Voltou com o avental dele e uma pergunta: “Você começa quando?”",
+          "efeitos": { "emprego": "cozinheiro", "felicidade": 6, "removerMarcas": ["no_curso_tecnico"], "marcas": ["tecnico_cozinha", "clt"], "agendar": [{ "evento": "o_cheiro_no_corredor", "em": [9, 16] }] }
+        }
+      },
+      {
+        "texto": "Fazer o prato da apostila e ir para casa",
+        "resumo": "formou-se técnic{o|a} em cozinha e cozinhou em casa",
+        "resultado": {
+          "texto": "Oito e meio, com elogio ao ponto do arroz. Desde então, toda festa da família começa com alguém dizendo que levou só o refrigerante.",
+          "efeitos": { "felicidade": 3, "removerMarcas": ["no_curso_tecnico"], "marcas": ["tecnico_cozinha"], "agendar": [{ "evento": "o_cheiro_no_corredor", "em": [9, 16] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_rua_que_voce_acendeu",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["tecnico_eletrica"] },
+    "texto": "Faltou luz no quarteirão, e a companhia deu prazo de dois dias. Tem um bebê no aparelho de inalação, três casas adiante. Bateram na sua porta sem dizer nada, só com a lanterna acesa.",
+    "resumo": "foi chamad{o|a} para acender o quarteirão",
+    "escolhas": [
+      {
+        "texto": "Levar a caixa de ferramentas",
+        "resumo": "acendeu a casa do bebê no meio do apagão",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Um gerador emprestado do açougue, quarenta metros de fio e a sua letra na fita isolante. A casa do bebê acendeu primeiro. A rua bateu palma no escuro, sem saber para que lado.",
+          "efeitos": { "felicidade": 8, "eu.popularidade": 6, "saude": -1 }
+        }
+      },
+      {
+        "texto": "Ligar para o seu antigo professor",
+        "resumo": "chamou o antigo professor para acender o quarteirão",
+        "resultado": {
+          "texto": "Ele veio de chinelo e deixou você fazer. No fim, já com luz, deu para ver: a outra sobrancelha tinha crescido. “Foi em noventa e oito volts”, disse, e não explicou.",
+          "efeitos": { "felicidade": 6, "inteligencia": 1, "eu.popularidade": 3 }
+        }
+      },
+      {
+        "texto": "Dizer que é perigoso e esperar",
+        "resumo": "esperou a companhia religar a luz",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Era perigoso mesmo. O bebê passou a noite na casa de um primo. Quando a luz voltou, ninguém bateu na sua porta para avisar.",
+          "efeitos": { "felicidade": -3, "eu.popularidade": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mao_na_escada",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["tecnico_saude"] },
+    "texto": "Um homem caiu na escada do mercado. Fizeram uma roda, e na roda todo mundo segura um celular. Você largou a sacola antes de lembrar que tinha feito um curso, à noite, há tanto tempo.",
+    "resumo": "socorreu um homem na escada do mercado",
+    "escolhas": [
+      {
+        "texto": "Ajoelhar e começar",
+        "resumo": "manteve um homem vivo até a ambulância chegar",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Onze minutos contando em voz alta. A roda contou junto a partir do quarto. Na ambulância, ele abriu um olho e perguntou pelas compras.",
+          "efeitos": { "felicidade": 9, "eu.popularidade": 6, "saude": -1 }
+        }
+      },
+      {
+        "texto": "Mandar alguém fazer o que você diz",
+        "resumo": "ensinou um rapaz a socorrer um homem na escada",
+        "resultado": {
+          "texto": "O rapaz do estoque tinha dezessete anos e mão firme. Você só disse onde e quando. Meses depois, ele passou por você de branco, com um estojo e uma laranja.",
+          "efeitos": { "felicidade": 8, "eu.influencia": 2 }
+        }
+      },
+      {
+        "texto": "Pegar a sacola e dar passagem",
+        "resumo": "deu passagem numa roda na escada do mercado",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Outra pessoa ajoelhou. Você ficou até a ambulância sair, de sacola na mão, repetindo baixinho a contagem.",
+          "efeitos": { "felicidade": -4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_cheiro_no_corredor",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["tecnico_cozinha"] },
+    "texto": "Você fez o prato da prova num domingo qualquer. Às onze, tocou a campainha: a vizinha de cima, que não cumprimenta ninguém, queria saber quem tinha morrido. Era o cheiro da cozinha da mãe dela.",
+    "resumo": "fez um prato que chamou a vizinha de cima",
+    "escolhas": [
+      {
+        "texto": "Pôr mais um prato na mesa",
+        "resumo": "pôs a vizinha de cima para almoçar",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ela comeu calada, repetiu calada e lavou a louça. Agora cumprimenta. No elevador, diz o dia da semana como quem marca a hora.",
+          "efeitos": { "felicidade": 6, "eu.popularidade": 2 }
+        }
+      },
+      {
+        "texto": "Pedir a receita da mãe dela",
+        "resumo": "trocou de receita com a vizinha de cima",
+        "resultado": {
+          "texto": "Ela desceu com um caderno sem capa. Faltava uma folha, a do prato. Vocês passaram a tarde tentando de memória, e na quarta panela ela sentou.",
+          "efeitos": { "felicidade": 7, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Vender marmita no prédio",
+        "resumo": "vendeu marmita no prédio aos domingos",
+        "resultado": {
+          "texto": "Dezoito andares, cinquenta marmitas e um grupo só para o cardápio. A da vizinha vai sem preço, no topo da pilha.",
+          "efeitos": { "dinheiro": 4800, "felicidade": 3, "saude": -1.5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "estudar_no_tecnico",
+    "tipo": "acao",
+    "verbo": "estudar",
+    "rotulo": "estudar para o técnico",
+    "idade": [15, 40],
+    "condicoes": { "marcas": ["no_curso_tecnico"] },
+    "texto": "Você [refez a prova antiga até acertar de olho fechado|ficou depois da aula com o professor, que não tem pressa nem casa perto|estudou no intervalo do trabalho, com a apostila dentro da revista|explicou a matéria para um colega e só aí entendeu]. [No ônibus, a apostila virou travesseiro.|A mão já sabe mais do que a cabeça.]",
+    "resumo": "estudou para o curso técnico",
+    "efeitos": { "inteligencia": 2.5, "felicidade": -0.3, "eu.nome_no_oficio": 4, "qualidades": { "estudo": 1 } }
+  }
+]

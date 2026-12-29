@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { Cidade } from './Cidade.tsx';
 import { esferas, proximaConquista, type Esfera } from '../motor/influencia.ts';
 import { Folha } from './Folha.tsx';
-import { carreiraDe, chanceDeEntrar, pesoDoDiploma, faixaDeIdade, nomeDoCargo, noGenero, salarioDoCargo } from '../motor/carreira.ts';
+import { cargoDeEntrada, carreiraDe, chanceDeEntrar, temOTecnico, pesoDoDiploma, faixaDeIdade, nomeDoCargo, noGenero, salarioDoCargo } from '../motor/carreira.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { DefCargo, DefCarreira } from '../motor/esquema.ts';
@@ -18,6 +18,9 @@ import { ListaDeJogadas } from './Dinheiro.tsx';
 import { ANOS_DO_DIPLOMA_NOVO, COROA, ILHA, POPULARIDADE_CRITICA } from '../motor/regras.ts';
 import { formatarDinheiro } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
+
+/** Os cursos técnicos (85-tecnico.json), com o nome que aparece na folha. */
+const CURSOS_TECNICOS = [['tecnico_eletrica', 'eletrotécnica'], ['tecnico_saude', 'enfermagem'], ['tecnico_cozinha', 'cozinha']] as const;
 
 interface Props {
   vida: EstadoVida;
@@ -91,6 +94,12 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
         <p class="nota">{renda >= 1 ? `Você ganha ${porMes(renda)}${eu.t['ocupacao'] ? ` como ${eu.t['ocupacao']}` : ''}.` : 'Sem emprego agora.'}</p>
       )}
       {eu.q['cursando'] && eu.t['curso'] && <p class="nota">Você está na faculdade. {fraseDasNotas(eu.n['notas'] ?? 50)}</p>}
+      {eu.q['no_curso_tecnico'] && <p class="nota">Você está no curso técnico, à noite. São dois anos.</p>}
+      {CURSOS_TECNICOS.filter(([m]) => eu.q[m]).map(([m, nome]) => (
+        <p class="nota" key={m}>
+          Curso técnico de {nome}, de {eu.q[m]!.ano}.
+        </p>
+      ))}
       {eu.q['formado'] && eu.t['curso'] && (
         <p class="nota">
           Diploma{nomeDoCurso(vida) ? ` de ${nomeDoCurso(vida)}` : ''}, de {eu.q['formado'].ano}. Média final: {((eu.n['notas'] ?? 50) / 10).toFixed(1).replace('.', ',')}.{!eu.t['carreira'] && vida.ano - eu.q['formado'].ano <= ANOS_DO_DIPLOMA_NOVO ? ' Quem contrata ainda pergunta das notas.' : ''}
@@ -118,8 +127,8 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
       {sel && (
         <div class="confirmar">
           <p>
-            <b>{noGenero(sel.k.nome, g)}</b>: {porMes(salarioDoCargo(sel.k, 0))} no começo, até {porMes(sel.k.salario[1])} como {noGenero(sel.k.cargos.at(-1)!, g)}.
-            {sel.motivo ? ` Agora não: ${sel.motivo}.` : ` ${aFila(vida, sel.k)}Chance de passar: ${pct(chanceDeEntrar(vida, sel.k))}.${pesoDoDiploma(vida, sel.k) > 1 ? ` O seu diploma${nomeDoCurso(vida) ? ` de ${nomeDoCurso(vida)}` : ''} é da área e põe você na frente de quem não tem.` : ''}`}
+            <b>{noGenero(sel.k.nome, g)}</b>: {porMes(salarioDoCargo(sel.k, cargoDeEntrada(vida, sel.k)))} no começo, até {porMes(sel.k.salario[1])} como {noGenero(sel.k.cargos.at(-1)!, g)}.
+            {sel.motivo ? ` Agora não: ${sel.motivo}.` : ` ${aFila(vida, sel.k)}Chance de passar: ${pct(chanceDeEntrar(vida, sel.k))}.${pesoDoDiploma(vida, sel.k) > 1 ? ` ${temOTecnico(vida, sel.k) ? 'O seu curso técnico' : `O seu diploma${nomeDoCurso(vida) ? ` de ${nomeDoCurso(vida)}` : ''}`} é da área e põe você na frente de quem não tem.${cargoDeEntrada(vida, sel.k) > 0 ? ` Você já entra como ${noGenero(sel.k.cargos[cargoDeEntrada(vida, sel.k)]!, g)}.` : ''}` : ''}`}
             {ondeAbreMais(vida, conteudo, sel.k) ? ` Esse ramo é bem mais forte em ${ondeAbreMais(vida, conteudo, sel.k)}.` : ''}
           </p>
           <div class="escolhas-origem">

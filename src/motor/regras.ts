@@ -596,7 +596,7 @@ export const ATIVIDADE_PERSONAGEM = 0.22;
 /** No ano de sorteio em que alguém da sua vida resolveu agir, a chance de a história ser dessa pessoa, e não do mundo. */
 export const VEZ_DAS_PESSOAS = 0.2;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
-export const VEZ_DA_URNA = 0.3;
+export const VEZ_DA_URNA = 0.4;
 /** Quanto o vínculo médio com quem está perto puxa a felicidade de base (por ponto acima de 50). */
 export const PESO_VINCULO_FELICIDADE = 0.09;
 /** Acima disso, mais vínculo não traz mais felicidade de base (retorno decrescente). */

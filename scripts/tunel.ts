@@ -196,8 +196,8 @@ const fortunas: Vida[] = [];
 const geracoes: Geracao[] = [];
 /** As gerações das dinastias que nasceram na família real ou no Regime (bloco F). */
 const geracoesDeLinhagem: Geracao[] = [];
-/** Pares (patrimônio de quem morreu, patrimônio do herdeiro ao morrer). */
-const paresGeracao: [number, number][] = [];
+/** Pares (patrimônio de quem morreu, patrimônio do herdeiro ao morrer, a estratégia que jogou os dois). */
+const paresGeracao: [number, number, string][] = [];
 const tamanhos: number[] = [];
 /** A conferência das dívidas também nas dinastias: o financiamento passa ao herdeiro com o imóvel. */
 let dividasNasDinastias = 0;
@@ -230,7 +230,7 @@ fila.forEach(({ t, como }, i) => {
     geracoesDeLinhagem.push(...r.geracoes);
   } else if (r.tipo === 'dinastia') {
     geracoes.push(...r.geracoes);
-    paresGeracao.push(...r.pares);
+    paresGeracao.push(...r.pares.map((p): [number, number, string] => [p[0], p[1], r.geracoes[0]!.estrategia]));
     tamanhos.push(r.tamanho);
     dividasNasDinastias += r.dividasErradas;
     entradasNasDinastias += r.entradasConferidas;
@@ -359,14 +359,16 @@ const carreiras = assinaturasPorBloco(vidas.map((v) => v.carreiraSetor));
 // ---- dinheiro e dinastia
 const comHerdeiro = vidas.filter((v) => v.herdeiro).length / vidas.length;
 const chegamTerceira = tamanhos.filter((t) => t >= 3).length / Math.max(1, tamanhos.length);
-const entreGeracoes =
-  paresGeracao.length >= 10
-    ? mobilidade(
-        paresGeracao.map((p) => p[0]),
-        paresGeracao.map((p) => p[1]),
-        paresGeracao.map((_, i) => i),
-      ).spearman
-    : 0;
+const postosEntre = (pares: readonly [number, number, string][]): number =>
+  pares.length >= 10 ? mobilidade(pares.map((p) => p[0]), pares.map((p) => p[1]), pares.map((_, i) => i)).spearman : 0;
+/** Com os quatro robôs juntos, a conta media também o jeito de jogar, que é o mesmo no pai e no filho. */
+const entreGeracoesJuntas = postosEntre(paresGeracao);
+/** A herança em si: pai e filho jogados do mesmo jeito, comparados só com quem joga daquele jeito. */
+const entreGeracoes = (() => {
+  const grupos = ESTRATEGIAS.map((s) => paresGeracao.filter((p) => p[2] === s)).filter((g) => g.length >= 10);
+  const n = grupos.reduce((s, g) => s + g.length, 0);
+  return n === 0 ? entreGeracoesJuntas : grupos.reduce((s, g) => s + postosEntre(g) * g.length, 0) / n;
+})();
 const PERFIS_TUNEL = ['conservador', 'moderado', 'arrojado'] as const;
 /** O perfil na estratégia aleatória (sorteado aos 18): mesmo jeito de jogar, só o perfil muda. */
 const porPerfil = PERFIS_TUNEL.map((perfil) => {
@@ -508,7 +510,7 @@ const portoes2 = [
 const portoes3 = [
   ['Herdeiro possível em ≥ 40% das vidas (a dinastia é comum, não rara)', comHerdeiro >= 0.4, pct(comHerdeiro)],
   ['Dinastias que chegam à 3ª geração ≥ 25%', chegamTerceira >= 0.25, `${pct(chegamTerceira)} (${tamanhos.length} dinastias, média de ${num(media(tamanhos), 1)} gerações)`],
-  ['A herança importa sem decidir tudo (Spearman entre gerações entre 0,3 e 0,8)', entreGeracoes >= 0.3 && entreGeracoes <= 0.8, `${num(entreGeracoes, 2)} (${paresGeracao.length} heranças)`],
+  ['A herança importa sem decidir tudo (Spearman entre gerações entre 0,3 e 0,8)', entreGeracoes >= 0.3 && entreGeracoes <= 0.8, `${num(entreGeracoes, 2)} dentro de cada estratégia (${num(entreGeracoesJuntas, 2)} com as quatro juntas, que mede também o jeito de jogar; ${paresGeracao.length} heranças)`],
   [
     'O perfil importa: em 30 anos, o arrojado rende mais na mediana e perde mais no pior caso (laboratório de R$ 100 mil)',
     labArrojado.p50 > labModerado.p50 && labModerado.p50 > labConservador.p50 && labArrojado.p10 < labConservador.p10,

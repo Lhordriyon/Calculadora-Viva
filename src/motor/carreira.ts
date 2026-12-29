@@ -68,10 +68,15 @@ export function profissaoComCargo(nome: string, cargo: string): string {
   return `${nome} (${cargo})`;
 }
 
-/** Quanto o seu diploma pesa numa vaga que não o exige, mas é da área dele (1 quando não pesa). */
+/** Quem fez o curso técnico que forma para esta vaga (I-309). */
+export const temOTecnico = (e: EstadoVida, def: DefCarreira): boolean => def.tecnico !== undefined && Boolean(e.entidades['eu']!.q[def.tecnico.marca]);
+/** O cargo por onde se entra: quem tem o curso técnico não começa de ajudante. */
+export const cargoDeEntrada = (e: EstadoVida, def: DefCarreira): number => (temOTecnico(e, def) ? def.tecnico!.nivel : 0);
+
+/** Quanto o seu diploma, da faculdade ou do curso técnico, pesa numa vaga da área dele (1 quando não pesa). */
 export function pesoDoDiploma(e: EstadoVida, def: DefCarreira): number {
   const eu = e.entidades['eu']!;
-  return eu.q['formado'] && (def.area as readonly string[] | undefined)?.includes(eu.t['curso'] ?? '') ? DIPLOMA_NA_AREA : 1;
+  return temOTecnico(e, def) || (eu.q['formado'] && (def.area as readonly string[] | undefined)?.includes(eu.t['curso'] ?? '')) ? DIPLOMA_NA_AREA : 1;
 }
 
 /** Lá fora, quem é de lá passa na frente. */
@@ -120,7 +125,7 @@ export function motivoParaNaoOperarCarreira(e: EstadoVida, c: Conteudo, op: Oper
   if (portaFechada(e, def)) return `em ${e.ano}, nenhuma mulher tinha entrado nesta profissão`;
   if (def.estavel && moraFora(e)) return 'é concurso, e só no Brasil';
   if (tentouEsteAno(e, 'carreira:candidatar')) return 'uma tentativa por ano';
-  if (def.requisitos && !atende(def.requisitos, e)) return `exige ${def.exige}`;
+  if (def.requisitos && !temOTecnico(e, def) && !atende(def.requisitos, e)) return `exige ${def.exige}`;
   return semVaga(e, def);
 }
 
@@ -151,6 +156,8 @@ function entrarNaProfissao(e: EstadoVida, reg: Mudanca[], def: DefCarreira, seto
   definirTexto(e, reg, 'eu', 'ocupacao', noGenero(def.nome, eu.genero));
   definirTexto(e, reg, 'eu', 'setor', def.setor);
   definirTexto(e, reg, 'eu', 'carreira', def.id);
+  const cargo = cargoDeEntrada(e, def);
+  if (cargo > 0) definirNumero(e, reg, 'eu', 'nivel', cargo);
 }
 
 /** O emprego que uma cena deu (efeito `emprego`): a profissão começa, com o salário da cena ou, sem ele, o do primeiro cargo. */
@@ -166,7 +173,7 @@ export function empregarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], qu
   // Quem trabalha no setor de outro (o programador do banco) fica com o setor que a cena disse.
   if (renda !== null && setor) definirTexto(e, reg, 'eu', 'setor', setor);
   const fora = nacaoOndeMora(e, c);
-  definirNumero(e, reg, 'eu', 'renda', renda ?? Math.round(salarioDoCargo(def, 0) * (fora ? salarioDaNacao(fora) : 1) * indiceDeSalarios(e)));
+  definirNumero(e, reg, 'eu', 'renda', renda ?? Math.round(salarioDoCargo(def, eu.n['nivel'] ?? 0) * (fora ? salarioDaNacao(fora) : 1) * indiceDeSalarios(e)));
 }
 
 /** O registro do emprego: o concurso (estável), a carteira assinada, ou nada, para quem trabalha por conta. A aposentadoria conta os anos por ele. */
@@ -222,10 +229,11 @@ export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira,
   }
   entrarNaProfissao(e, reg, def);
   const fora = nacaoOndeMora(e, c);
-  const salario = salarioDoCargo(def, 0) * (fora ? salarioDaNacao(fora) : 1);
+  const nivel = cargoDeEntrada(e, def);
+  const salario = salarioDoCargo(def, nivel) * (fora ? salarioDaNacao(fora) : 1);
   definirNumero(e, reg, 'eu', 'renda', Math.round(salario * indiceDeSalarios(e)));
   registrar(e, reg, def, origem);
-  const cargo = nomeDoCargo(def, 0, eu.genero);
+  const cargo = nomeDoCargo(def, nivel, eu.genero);
   return {
     texto: `Passou! Agora é ${profissaoComCargo(nome, cargo)}, com ${formatarDinheiro((eu.n['renda'] ?? 0) / 12)} por mês.`,
     resumo: `virou ${nome}`,

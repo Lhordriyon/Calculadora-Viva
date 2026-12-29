@@ -2219,7 +2219,7 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-306 · Sessenta empresas (pedido do dono, feita, 28/12).** O limite de 24 prendia quem já tinha uma holding.
 - **I-307 · O edital, a pesquisa e os laboratórios (pedido do dono, feita, 28/12).** A construtora de fora disputa; a pesquisa termina o que começa, com a mesma conta nas duas telas; o laboratório é um destino para fortuna grande.
 - **I-308 · O panteão jogado (pedido do dono, feita, 28/12).** "Não vi funcionando na prática": cada lei do jogo tem de aparecer numa vida jogada, e a medida roda em vidas simuladas e no navegador.
-- **I-309 · O curso técnico separado da faculdade (espera).** Dois anos, com vaga própria.
+- **I-309 · O curso técnico separado da faculdade (feita, 29/12).** Dois anos à noite, de graça: eletrotécnica, enfermagem ou cozinha. Vale no lugar da nota exigida, pesa como diploma na vaga e já entra pelo segundo cargo. Oito cenas e uma ação (`85-tecnico.json`), com a volta dez anos depois.
 - **I-310 · A gestora do patrimônio (pedido do dono, feita, 28/12).** "Ainda não uma empresa para cuidar de bens e investimentos": uma empresa de finanças do grupo aluga, aplica e, com ordem, compra imóveis (`gestora.ts`).
 - **I-311 · A holding do tamanho do grupo (pedido do dono, feita, 28/12).** A entrada e a estrutura fixas travavam quem tinha um negócio pequeno.
 - **I-312 · Todo toque responde (pedido do dono, feita, 28/12).** "Clico no botão, porém não muda as opções": a ordem que não cabe diz o motivo.
@@ -2336,6 +2336,8 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-429 · O crime comum deixa rastro (Dike):** o contador criativo, o drible no imposto, negar o cliente preso perder a caixa do cliente, engavetar um processo, a conta lá fora, o remédio sem rótulo, a foto do paciente, a obra rachada e o resultado inventado não deixavam nada; e duas ofertas do dia a dia (o relógio da luz e os recibos do primo).
 - **I-430 · A crença do país na rua (Doxa):** a vaquinha do buraco, a cor do banco da praça e o cartaz da vacina.
 - **I-431 · Conhecer alguém é coisa do dia:** o encontro esperava na fila das cenas marcadas atrás do luto, do diploma e da situação difícil. O primeiro ia dos 23 para os 28 anos, e as vidas com um amor caíam de 81% para 70%. Agora ele passa na frente.
+- **I-432 · A herança medida direito:** o túnel comparava pai e filho juntando os quatro jeitos de jogar, e o jeito é o mesmo nos dois. Agora compara dentro de cada jeito, e mostra os dois números.
+- **I-433 · A urna e os números do país:** o voto tem a vez em 40% dos anos de eleição livres (eram 30%), com mais aberturas; o PIB recorde, a desigualdade, o IDH e o país que envelhece saem do fundo do sorteio.
 
 **O que já estava no ar destas semanas e faltava anotar**
 - **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).
