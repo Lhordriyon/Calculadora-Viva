@@ -2,7 +2,7 @@
   {
     "id": "fila_de_pedidos",
     "idade": [18, 90],
-    "peso": 4,
+    "peso": 30,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": { "empresa.ocupacao": { "min": 1.15 }, "empresa.obra": { "max": 0 } },
@@ -40,7 +40,7 @@
   {
     "id": "estrutura_parada",
     "idade": [18, 90],
-    "peso": 6.3,
+    "peso": 800,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": { "empresa.ocupacao": { "max": 0.7 }, "empresa.capacidade": { "min": 100000 } },
@@ -78,7 +78,7 @@
   {
     "id": "caixa_sobrando",
     "idade": [20, 95],
-    "peso": 33,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "empresa.caixa": { "min": 3000000 }, "empresa.lucro": { "min": 0 }, "empresa.retirada": { "max": 0.2 } },
@@ -114,7 +114,7 @@
   {
     "id": "ano_no_prejuizo",
     "idade": [18, 95],
-    "peso": 8.7,
+    "peso": 740,
     "repetivel": true,
     "intervalo": 3,
     "condicoes": { "empresa.lucro": { "max": -3000 } },
@@ -150,7 +150,7 @@
   {
     "id": "greve_do_piso",
     "idade": [20, 95],
-    "peso": 367,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "empresa.salario": "piso", "empresa.funcionarios": { "min": 12 } },
@@ -178,7 +178,7 @@
   {
     "id": "o_recall",
     "idade": [20, 95],
-    "peso": 13,
+    "peso": 810,
     "condicoes": { "empresa.preco": "premium", "empresa.qualidade": { "max": 48 } },
     "texto": "Um lote {empresa:do|da} {empresa} voltou com defeito, e alguém filmou. O vídeo tem mais visualizações que a sua propaganda.",
     "resumo": "teve um lote com defeito filmado",
@@ -209,7 +209,7 @@
   {
     "id": "concorrente_de_fora",
     "idade": [20, 95],
-    "peso": 2,
+    "peso": 190,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "empresa.valor": { "min": 500000 } },
@@ -245,7 +245,7 @@
   {
     "id": "primeiro_container",
     "idade": [20, 95],
-    "peso": 3,
+    "peso": 120,
     "condicoes": { "empresa.exporta": ["federacao", "celeste", "liga", "pacto"] },
     "texto": "O primeiro container {empresa:do|da} {empresa} saiu do porto. No escritório, alguém pendurou um mapa-múndi e começou a espetar alfinetes.",
     "resumo": "viu o primeiro container {empresa:do|da} {empresa} sair do porto",
@@ -271,7 +271,7 @@
   {
     "id": "marca_em_alta",
     "idade": [20, 95],
-    "peso": 2,
+    "peso": 200,
     "condicoes": { "empresa.marca": { "min": 75 } },
     "texto": "{empresa} virou nome de coisa: as pessoas pedem o produto pela marca, mesmo quando compram o da concorrente.",
     "resumo": "viu {empresa} virar nome de coisa",
@@ -307,7 +307,7 @@
   {
     "id": "imposto_do_ano",
     "idade": [20, 95],
-    "peso": 120,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 10,
     "condicoes": { "empresa.impostos": { "min": 500000 } },
@@ -340,7 +340,7 @@
   {
     "id": "qualidade_premiada",
     "idade": [20, 95],
-    "peso": 2,
+    "peso": 320,
     "condicoes": { "empresa.qualidade": { "min": 78 } },
     "texto": "O produto {empresa:do|da} {empresa} ganhou o prêmio do setor. O troféu é feio; a reportagem, nem tanto.",
     "resumo": "viu o produto {empresa:do|da} {empresa} ganhar o prêmio do setor",
@@ -366,7 +366,7 @@
   {
     "id": "receita_recorde",
     "idade": [20, 95],
-    "peso": 29,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "empresa.receita": { "min": 20000000 }, "empresa.lucro": { "min": 1 } },
@@ -402,7 +402,7 @@
   {
     "id": "a_engenheira_saiu",
     "idade": [20, 95],
-    "peso": 3,
+    "peso": 27,
     "condicoes": { "empresa.pd": { "max": 0.001 }, "empresa.qualidade": { "max": 45 } },
     "texto": "A melhor engenheira {empresa:do|da} {empresa} pediu demissão. Disse que foi para uma empresa \"que ainda pesquisa alguma coisa\".",
     "resumo": "perdeu a melhor engenheira {empresa:do|da} {empresa}",
@@ -428,7 +428,7 @@
   {
     "id": "ninguem_conhece",
     "idade": [18, 95],
-    "peso": 3,
+    "peso": 33,
     "condicoes": { "empresa.marketing": { "max": 0.001 }, "empresa.marca": { "max": 40 } },
     "texto": "Numa feira do setor, ninguém tinha ouvido falar {empresa:do|da} {empresa}. Um cliente em potencial confundiu com uma marca de detergente.",
     "resumo": "descobriu que ninguém conhecia {empresa}",

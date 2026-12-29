@@ -303,7 +303,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 42,
+    "peso": 170,
     "texto": "Você separou a manhã para resolver um papel, levou livro, água e um pão. Em sete minutos estava na calçada com tudo pronto, o pão inteiro e uma manhã que não era de ninguém.",
     "resumo": "ganhou uma manhã inteira de uma repartição",
     "escolhas": [
@@ -613,7 +613,7 @@
       20,
       80
     ],
-    "peso": 36,
+    "peso": 170,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_conta",
@@ -1232,7 +1232,7 @@
   {
     "id": "a_cor_do_banco",
     "idade": [18, 85],
-    "peso": 42,
+    "peso": 94,
     "condicoes": { "pais.crenca": { "min": 58 }, "lugar.exterior": false },
     "texto": "A praça vai ganhar um banco, e a prefeitura pôs uma caixa de papelão para o bairro votar na cor. Deu fila. Tem gente que voltou em casa para buscar os óculos.",
     "resumo": "votou na cor de um banco de praça",

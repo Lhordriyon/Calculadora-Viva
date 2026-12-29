@@ -413,7 +413,7 @@
   {
     "id": "a_casa_que_te_recebeu",
     "idade": [21, 55],
-    "peso": 230,
+    "peso": 260,
     "condicoes": { "marcas": ["casa_nova"] },
     "texto": "A casa que te recebeu quando você ficou só está com [infiltração no teto da sala|a geladeira amarrada com barbante|o telhado pedindo para cair]. Ninguém pediu nada. Só comentaram, olhando para outro lado.",
     "resumo": "soube que a casa que te recebeu precisava de conserto",

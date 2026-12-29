@@ -66,7 +66,7 @@
     "condicoes": { "marcas": ["pesquisador", "formado"], "pais.pol_pesquisa": { "min": 2 } },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 8.0,
+    "peso": 190,
     "texto": "Saiu o edital grande da ciência, e o seu antigo laboratório quer você no projeto: dinheiro de verdade, prazo de três semanas e um formulário de quarenta páginas.",
     "resumo": "foi chamado para o edital grande da ciência",
     "escolhas": [
@@ -109,7 +109,7 @@
     "condicoes": { "marcas": ["pesquisador", "formado"], "pais.pol_pesquisa": { "max": 0 } },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 10,
+    "peso": 66,
     "tensao": 2,
     "texto": "Com a verba da ciência cortada, o seu antigo laboratório desliga o freezer à noite para economizar luz. O orientador mandou um e-mail pedindo ajuda para salvar as amostras, e um laboratório de fora mandou outro, elogioso demais.",
     "resumo": "viu o antigo laboratório ficar sem verba",
@@ -246,7 +246,7 @@
         "condicoes": { "dinheiro": { "min": 50000 } },
         "bloqueio": "precisa de R$ 50 mil na conta",
         "resultado": {
-          "texto": "Você virou sócio de um laboratório que ainda funciona no fundo de uma garagem. O contrato tem doze páginas, e dez falam de propriedade intelectual.",
+          "texto": "Você virou sóci{o|a} de um laboratório que ainda funciona no fundo de uma garagem. O contrato tem doze páginas, e dez falam de propriedade intelectual.",
           "efeitos": { "dinheiro": -50000, "abrirEmpresa": { "setor": "tecnologia", "valor": 160000, "participacao": 0.3 } }
         }
       },

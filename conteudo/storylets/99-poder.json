@@ -1,7 +1,7 @@
 [
   {
     "id": "convite_do_partido",
-    "peso": 4.1,
+    "peso": 69,
     "idade": [25, 70],
     "condicoes": { "influencia": { "min": 18 }, "cargo": "", "semMarcas": ["politico", "filiado"] },
     "texto": "Um partido que ninguém sabe direito o que defende convida você para se candidatar. Dizem que você tem \"nome\", \"dinheiro\" e \"o perfil que o povo quer\".",
@@ -480,7 +480,7 @@
   },
   {
     "id": "depois_do_cargo",
-    "peso": 1.7,
+    "peso": 43,
     "idade": [25, 99],
     "condicoes": { "algumaMarca": ["derrubado", "renunciou", "ex_politico"], "cargo": "" },
     "texto": "Fora do poder, você recebe convites para palestras, livros e um conselho de empresa que paga bem para você não fazer nada.",
@@ -505,7 +505,7 @@
     ]
   },
   {
-    "id": "regra_sob_medida", "peso": 20,
+    "id": "regra_sob_medida", "peso": 2500,
     "idade": [25, 90],
     "condicoes": { "influencia": { "min": 35 }, "empresa.valor": { "min": 1000000 } },
     "texto": "Um ministro, num jantar, oferece uma \"regulamentação moderna\" para o seu setor. Ela coincide, palavra por palavra, com o que a sua empresa precisa.",
@@ -566,7 +566,7 @@
   },
   {
     "id": "cade_investiga",
-    "peso": 313, "idade": [25, 95],
+    "peso": 2500, "idade": [25, 95],
     "condicoes": { "marcas": ["empresa.truste"], "empresa.pais": false },
     "texto": "O órgão de defesa da concorrência abriu investigação contra {empresa:o|a} {empresa}: depois de tantas compras, ela domina o mercado. Pode haver multa ou divisão da empresa.",
     "resumo": "teve a empresa investigada por monopólio",
@@ -610,7 +610,7 @@
   },
   {
     "id": "jornal_e_o_aliado",
-    "peso": 153, "idade": [25, 95],
+    "peso": 2500, "idade": [25, 95],
     "condicoes": { "algumaMarca": ["jornal", "emissora", "radio"] },
     "repetivel": true,
     "intervalo": 5,
@@ -637,7 +637,7 @@
   },
   {
     "id": "familia_descobre_o_testamento",
-    "peso": 2.7,
+    "peso": 130,
     "idade": [45, 99],
     "condicoes": { "testamento": ["amigo", "causa", "pet"] },
     "texto": "No almoço de domingo, alguém da família descobriu o seu testamento. O silêncio na mesa dava para cortar com a faca do pernil.",

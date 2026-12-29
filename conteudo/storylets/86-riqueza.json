@@ -3,7 +3,7 @@
     "id": "alavancagem",
     "idade": [30, 70],
     "condicoes": { "marcas": ["pais.expansao"], "patrimonio": { "min": 800000 } },
-    "peso": 3,
+    "peso": 44,
     "texto": "Com a economia aquecida, um gestor de fala mansa sugere \"alavancar\": pegar dinheiro emprestado contra os seus investimentos para dobrar a aposta. Ele usa a palavra \"oportunidade\" sete vezes.",
     "resumo": "foi convidad{o|a} a alavancar os investimentos",
     "escolhas": [
@@ -40,7 +40,7 @@
       "patrimonio": { "min": 150000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 5.5,
+    "peso": 100,
     "trechos": {
       "quando": [
         { "se": { "marcas": ["pais.crise"] }, "texto": "No meio da crise" },
@@ -92,7 +92,7 @@
       "renda": { "max": 150000 },
       "semMarcas": ["herdeiro_negocio", "padrao_alto"]
     },
-    "peso": 3,
+    "peso": 110,
     "texto": "Você cresceu com [motorista|casa de praia|viagem duas vezes por ano] e se acostumou. Só que agora quem paga a conta é você, e a conta não fecha com o que você ganha.",
     "resumo": "teve que decidir o padrão de vida que conseguia bancar",
     "escolhas": [
@@ -181,7 +181,7 @@
       "ator.renda": { "max": 60000 },
       "semMarcas": ["ator.rompido"]
     },
-    "peso": 2,
+    "peso": 18,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }] },
     "texto": "{ator} te liga com a voz de quem ensaiou: precisa de um empréstimo \"só até o mês que vem\" para não perder o apartamento na {fase}.",
     "resumo": "foi pedid{o|a} em empréstimo por {ator}",

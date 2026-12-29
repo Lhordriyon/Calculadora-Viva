@@ -21,9 +21,9 @@ import { carregarConteudo } from './disco.ts';
 
 const ESTRATEGIAS: Estrategia[] = ['cautelosa', 'arriscada', 'aleatoria', 'primeira'];
 const ALVO_DE_QUEM_COUBE = 0.3;
-const ALVO_GERAL = 0.01;
+const ALVO_GERAL = 0.006;
 const PASSO_MAXIMO = 5;
-const PESO_MAXIMO = 900;
+const PESO_MAXIMO = 2500;
 const PASTA = new URL('../conteudo/storylets/', import.meta.url);
 
 /** As cenas que o sorteio do ano escolhe: as marcadas, as ações, os marcos e as que têm a vez própria não disputam por peso. */

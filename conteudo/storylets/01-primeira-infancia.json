@@ -340,7 +340,7 @@
   {
     "id": "nao_para_quieto",
     "idade": [6, 8],
-    "peso": 6,
+    "peso": 11,
     "condicoes": { "marcas": ["telas_cedo"], "semMarcas": ["leitura_na_infancia"] },
     "texto": "A professora mandou um bilhete: você não para quieto e não acompanha a turma na leitura. {quem_le} lê o bilhete duas vezes.",
     "resumo": "teve a professora reclamando que não parava {quieto|quieta}",
@@ -411,7 +411,7 @@
   {
     "id": "crescer_devagar",
     "idade": [5, 9],
-    "peso": 6,
+    "peso": 8.6,
     "condicoes": { "marcas": ["desnutricao"] },
     "texto": "No posto, a pediatra marca o seu peso no gráfico e franze a testa: você está abaixo da curva. Os meses de mingau deixaram conta.",
     "resumo": "descobriu no posto que estava abaixo da curva de crescimento",

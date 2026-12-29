@@ -90,7 +90,7 @@
   },
   {
     "id": "irmaos_brigam",
-    "peso": 1,
+    "peso": 31,
     "perto": true,
     "ator": ["filho"],
     "idade": [28, 62],
@@ -128,7 +128,7 @@
   },
   {
     "id": "mesa_cheia",
-    "emCasa": true, "peso": 4,
+    "emCasa": true, "peso": 68,
     "idade": [55, 90],
     "condicoes": { "marcas": ["pai_mae"], "filhos": { "min": 2 }, "filho.vivo": true },
     "repetivel": true,

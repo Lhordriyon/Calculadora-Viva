@@ -2,7 +2,7 @@
   {
     "id": "a_sexta_de_lucia",
     "idade": [18, 68],
-    "peso": 3,
+    "peso": 13,
     "trechos": {
       "como": [
         { "se": { "pais.estudo_tempo": { "min": 2 } }, "texto": "o aplicativo de agenda achou um horário melhor para ela" },
@@ -171,7 +171,7 @@
   {
     "id": "seis_minutos_antes",
     "idade": [22, 85],
-    "peso": 367,
+    "peso": 410,
     "condicoes": { "algumaMarca": ["escuta_aberta", "ouvido_de_bancada", "alerta_do_bairro"] },
     "texto": "O receptor de Bia funcionou: a escola soube da queda de luz seis minutos antes. Mas a gravação pegou também a voz de uma mãe dizendo o próprio endereço. Ela está na porta e quer a fita de volta.",
     "resumo": "ouviu uma voz que não devia estar na gravação de Bia",
@@ -253,7 +253,7 @@
   {
     "id": "a_cerca_da_mata",
     "idade": [18, 90],
-    "peso": 40,
+    "peso": 160,
     "condicoes": { "pais.via_mata": { "min": 1 } },
     "trechos": {
       "lado": [
@@ -341,7 +341,7 @@
   {
     "id": "sessenta_pares",
     "idade": [18, 80],
-    "peso": 3,
+    "peso": 14,
     "texto": "Odete faz sapatos numa oficina no fim da rua e pediu a sua ajuda com uma conta. Uma loja encomendou 60 pares, e o couro deu para 48. Hoje a loja ainda devolveu seis para conserto, com o número do lote borrado.",
     "resumo": "ajudou Odete com uma encomenda que não fechava",
     "escolhas": [

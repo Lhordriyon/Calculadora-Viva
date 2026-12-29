@@ -3,7 +3,7 @@
     "id": "hospital_sem_insumo",
     "idade": [22, 64],
     "condicoes": { "setor": "saude", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 3,
+    "peso": 40,
     "texto": "Na crise, o hospital ficou sem luva, sem gaze e sem metade da equipe. A diretoria pede \"criatividade\"; o paciente do leito 7 pede água.",
     "resumo": "trabalhou num hospital sem insumos na crise",
     "escolhas": [
@@ -44,7 +44,7 @@
     "id": "giz_do_proprio_bolso",
     "idade": [22, 64],
     "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 173,
+    "peso": 2500,
     "texto": "Corte de verba na educação: a escola pediu para os professores \"economizarem material\". Você já compra o giz, o papel e o lanche de um aluno.",
     "resumo": "deu aula na escola com corte de verba",
     "escolhas": [
@@ -77,7 +77,7 @@
     "id": "filial_fechando",
     "idade": [18, 64],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 197,
+    "peso": 2500,
     "texto": "Na crise, a rede de lojas onde você trabalha vai fechar a sua filial. O gerente oferece duas opções: transferência para o outro lado da cidade ou o acerto.",
     "resumo": "viu a loja onde trabalhava fechar na crise",
     "escolhas": [
@@ -103,7 +103,7 @@
     "id": "vendas_recorde",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 313,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Com a economia aquecida, as vendas bateram recorde: a comissão do mês pagou o aluguel e sobrou para um tênis que você namorava fazia um ano.",
@@ -131,7 +131,7 @@
     "id": "turno_extra_na_fabrica",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 160,
+    "peso": 2500,
     "texto": "A fábrica abriu um terceiro turno com a economia aquecida. A hora extra paga em dobro, e o seu corpo cobra em triplo.",
     "resumo": "foi chamad{o|a} para o turno extra na fábrica",
     "escolhas": [
@@ -157,7 +157,7 @@
     "id": "segundo_carro",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 60,
+    "peso": 1700,
     "texto": "Com a economia aquecida, sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
     "resumo": "pensou em montar uma pequena frota",
     "escolhas": [
@@ -195,7 +195,7 @@
     "id": "layoff_por_email",
     "idade": [22, 64],
     "condicoes": { "setor": "tecnologia", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 5,
+    "peso": 100,
     "texto": "Às quatro da manhã, o e-mail da sede: \"layoff global\". Metade do time sumiu do chat antes do café; a outra metade espera a sua vez em silêncio.",
     "resumo": "viveu um layoff global na tecnologia",
     "escolhas": [
@@ -228,7 +228,7 @@
     "id": "clientes_em_panico",
     "idade": [22, 64],
     "condicoes": { "setor": "financas", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 367,
+    "peso": 2500,
     "texto": "Na crise, os clientes do banco entraram em pânico: todo mundo quer sacar tudo, agora, e quem atende é você.",
     "resumo": "atendeu clientes em pânico na crise",
     "escolhas": [
@@ -259,7 +259,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["aposentado"]
     },
-    "peso": 33,
+    "peso": 800,
     "texto": "Na crise, o governo do estado parcelou o salário dos servidores: um terço no dia 10, o resto \"assim que possível\".",
     "resumo": "teve o salário parcelado na crise",
     "escolhas": [
@@ -285,7 +285,7 @@
     "id": "shows_cancelados",
     "idade": [20, 64],
     "condicoes": { "setor": "cultura", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 7.3,
+    "peso": 140,
     "texto": "Na crise, os shows foram cancelados, os editais encolheram e os clientes de frila sumiram. A agenda de trabalho ficou parecendo agenda de férias.",
     "resumo": "viu o trabalho de cultura sumir na crise",
     "escolhas": [
@@ -316,7 +316,7 @@
   },
   {
     "id": "gorjeta_boa",
-    "peso": 4.8,
+    "peso": 330,
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "repetivel": true,
@@ -329,7 +329,7 @@
     "id": "pedreiro_vale_ouro",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "construcao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 53,
+    "peso": 2500,
     "texto": "Com o boom de obras, quem sabe assentar tijolo virou disputado: três construtoras querem você para ontem, e uma oferece carro da empresa.",
     "resumo": "foi disputad{o|a} pelas construtoras no boom",
     "escolhas": [
@@ -367,7 +367,7 @@
     "id": "quebra_de_safra",
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 173,
+    "peso": 2500,
     "texto": "A seca na hora errada quebrou a safra pela metade. Na fazenda, o patrão fala em \"ano perdido\" e olha para a lista de funcionários.",
     "resumo": "viu a safra quebrar",
     "escolhas": [
@@ -393,7 +393,7 @@
     "id": "clinica_particular_contrata",
     "idade": [22, 64],
     "condicoes": { "setor": "saude", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 4.1,
+    "peso": 44,
     "texto": "Com a economia aquecida, uma rede de clínicas particulares está contratando e paga o dobro do hospital. A consulta lá dura doze minutos, com cronômetro.",
     "resumo": "foi chamad{o|a} para trabalhar numa rede de clínicas particulares",
     "escolhas": [
@@ -427,7 +427,7 @@
     "id": "cursinho_paga_bem",
     "idade": [22, 64],
     "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 123,
+    "peso": 2500,
     "texto": "Um cursinho pré-vestibular quer você para dar aulas à noite: paga por hora o que a escola paga por semana. Os alunos chamam o professor pelo apelido e o apelido aparece no outdoor.",
     "resumo": "foi chamad{o|a} para dar aulas num cursinho",
     "escolhas": [
@@ -469,7 +469,7 @@
     "id": "ferias_coletivas",
     "idade": [18, 64],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 330,
+    "peso": 2500,
     "texto": "A fábrica deu férias coletivas de um mês, depois de dois. No terceiro, veio a proposta do RH: reduzir jornada e salário, ou entrar na lista do programa de demissão voluntária.",
     "resumo": "viu a fábrica parar na recessão",
     "escolhas": [
@@ -510,7 +510,7 @@
     "id": "frete_sumiu",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 17,
+    "peso": 1500,
     "texto": "Com a economia parada, o frete sumiu e o diesel subiu. [O caminhão parado custa mais que o caminhão andando.|Os aplicativos baixaram a tarifa de novo.|O posto da estrada aceita fiado só de quem é conhecido.]",
     "resumo": "viu o trabalho no transporte minguar na recessão",
     "escolhas": [
@@ -550,7 +550,7 @@
       "marcas": ["pais.expansao"],
       "renda": { "min": 30000 }
     },
-    "peso": 6.1,
+    "peso": 98,
     "texto": "A empresa em que você trabalha foi comprada por um grupo estrangeiro, e as opções de ações que vinham no contrato viraram dinheiro de verdade. O grupo de mensagens do time virou uma festa de figurinhas.",
     "resumo": "viu as ações da empresa virarem dinheiro",
     "escolhas": [
@@ -583,7 +583,7 @@
     "id": "festival_lotado",
     "idade": [20, 64],
     "condicoes": { "setor": "cultura", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 3,
+    "peso": 270,
     "texto": "Com o país crescendo, todo festival quer atração. Você foi chamad{o|a} para [um festival de inverno na serra|uma turnê pelo interior|abrir o show de uma banda famosa] e o telefone não para.",
     "resumo": "teve a agenda cheia de shows na expansão",
     "escolhas": [
@@ -625,7 +625,7 @@
     "id": "clientes_sumiram",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 5.1,
+    "peso": 350,
     "texto": "Na crise, os clientes cortaram primeiro o que dá para fazer em casa: [o salão|a academia|o restaurante|o estúdio de unhas] está às moscas e o aluguel, em dia só por teimosia.",
     "resumo": "viu os clientes sumirem na recessão",
     "escolhas": [
@@ -659,7 +659,7 @@
     "id": "reajuste_dos_servidores",
     "idade": [22, 64],
     "condicoes": { "marcas": ["servidor", "pais.expansao"], "semMarcas": ["aposentado"] },
-    "peso": 37,
+    "peso": 1200,
     "texto": "Com a arrecadação em alta, saiu o reajuste dos servidores, depois de [quatro|seis|oito] anos de salário congelado. O grupo da repartição comemorou como final de campeonato.",
     "resumo": "recebeu o reajuste dos servidores",
     "escolhas": [

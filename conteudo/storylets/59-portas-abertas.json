@@ -351,7 +351,7 @@
   {
     "id": "quarenta_e_nove",
     "idade": [24, 88],
-    "peso": 27,
+    "peso": 1100,
     "condicoes": { "empresa.valor": { "min": 200000 }, "empresa.participacao": { "min": 0.03, "max": 0.5 } },
     "texto": "O envelope da assembleia traz dois papéis. Num, está a sua parte {empresa:do|da} {empresa}: menos da metade. No outro, a linha de quem preside a reunião está em branco. A secretária continua de pé.",
     "resumo": "abriu o envelope da assembleia com menos da metade da empresa",
@@ -581,7 +581,7 @@
   {
     "id": "dois_cartazes",
     "idade": [18, 85],
-    "peso": 3,
+    "peso": 9,
     "texto": "Dois cartazes anunciam a inauguração da mesma oficina-escola no bairro. O mais bonito tem a data errada. O outro traz um número de contrato que ninguém sabe ler. Cada um tem a foto de um inaugurador diferente.",
     "resumo": "viu dois cartazes inaugurarem o mesmo prédio",
     "escolhas": [

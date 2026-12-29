@@ -99,7 +99,7 @@
   },
   {
     "id": "cursinho_comunitario",
-    "peso": 2.7,
+    "peso": 11,
     "idade": [16, 19],
     "condicoes": { "classe_origem": { "max": 2 }, "semMarcas": ["cursando", "formado"] },
     "texto": "Um cursinho popular abriu inscrições no centro comunitário: professores voluntários, apostila xerocada e aula à noite.",
@@ -125,7 +125,7 @@
   },
   {
     "id": "intercambio_pago",
-    "peso": 2.7,
+    "peso": 20,
     "idade": [15, 19],
     "condicoes": { "classe_origem": { "min": 3 }, "mae.vivo": true, "mae.dinheiro": { "min": 80000 }, "semMarcas": ["fala_ingles"] },
     "texto": "{mae} acha que um ano fora vai te fazer bem. \"Inglês fluente, maturidade, currículo.\" O pacote de intercâmbio custa o preço de um carro.",
@@ -151,11 +151,11 @@
   },
   {
     "id": "carro_de_presente",
-    "peso": 250,
-    "idade": [18, 19],
-    "condicoes": { "classe_origem": { "min": 4 }, "pai.dinheiro": { "min": 150000 }, "pai.ausente": false, "pai.vivo": true },
-    "texto": "Dezoito anos. Na garagem, um carro com laço vermelho. Na porta, {pai} filmando sua reação para o grupo da família.",
-    "resumo": "ganhou um carro de presente aos 18",
+    "peso": 1500,
+    "idade": [18, 24],
+    "condicoes": { "classe_origem": { "min": 4 }, "pai.dinheiro": { "min": 150000 }, "pai.ausente": false, "pai.vivo": true, "semMarcas": ["carro"] },
+    "texto": "Seu aniversário de {idade} anos. Na garagem, um carro com laço vermelho. Na porta, {pai} filmando sua reação para o grupo da família.",
+    "resumo": "ganhou um carro de presente",
     "escolhas": [
       {
         "texto": "Aceitar o carro",
@@ -182,7 +182,7 @@
   },
   {
     "id": "estagio_do_pai",
-    "peso": 250,
+    "peso": 2500,
     "idade": [18, 24],
     "condicoes": {
       "pai.ocupacao": [
@@ -230,7 +230,7 @@
     ]
   },
   {
-    "id": "festa_de_15",
+    "id": "festa_de_15", "peso": 1.2,
     "idade": [14, 15],
     "condicoes": { "classe_origem": { "min": 3 }, "mae.dinheiro": { "min": 40000 }, "mae.vivo": true },
     "texto": "{mae} quer uma festa de quinze anos com valsa, bolo de cinco andares e uma entrada com fumaça de gelo seco.",
@@ -255,7 +255,7 @@
     ]
   },
   {
-    "id": "apartamento_de_presente", "peso": 60,
+    "id": "apartamento_de_presente", "peso": 610,
     "idade": [22, 32],
     "condicoes": { "classe_origem": { "min": 5 }, "semMarcas": ["casa_propria"], "mae.vivo": true },
     "texto": "Os pais acharam que estava na hora: um apartamento [na planta|perto do metrô|com varanda gourmet], no seu nome. A única condição é almoço de domingo garantido.",
@@ -283,7 +283,7 @@
     "id": "herdeiro_gastao",
     "idade": [20, 45],
     "condicoes": { "classe_origem": { "min": 4 }, "patrimonio": { "min": 150000 } },
-    "peso": 2,
+    "peso": 48,
     "texto": "Com o dinheiro da família por trás, a vida ficou fácil demais: [camarote toda semana|um carro esportivo por ano|uma lancha com o seu nome]. Um amigo de infância comenta que você está gastando como se não houvesse amanhã.",
     "resumo": "gastou como herdeir{o|a}",
     "escolhas": [
@@ -372,7 +372,7 @@
   },
   {
     "id": "dizimo",
-    "peso": 5.2,
+    "peso": 300,
     "idade": [22, 70],
     "condicoes": { "algumaMarca": ["grupo_da_igreja"], "renda": { "min": 15000 } },
     "texto": "O pastor falou de dízimo três domingos seguidos olhando para você. {sinal}",
@@ -478,7 +478,7 @@
     ]
   },
   {
-    "id": "sair_de_casa_cedo", "peso": 9.3,
+    "id": "sair_de_casa_cedo", "peso": 35,
     "idade": [16, 19],
     "condicoes": { "familia": "conflituosa", "semMarcas": ["independente"] },
     "texto": "Em casa, cada jantar vira briga. Um amigo oferece o quarto dos fundos por um preço camarada.",
@@ -535,7 +535,7 @@
     "ator": ["mae", "pai"],
     "idade": [22, 38],
     "condicoes": { "ator.dono_do_negocio": true },
-    "peso": 40,
+    "peso": 240,
     "texto": "{ator.quem} quer passar o negócio adiante: \"ser {ator.ocupacao} não é só trabalho, é o nome da família\".",
     "resumo": "teve a chance de assumir o negócio da família",
     "escolhas": [
@@ -583,7 +583,7 @@
   },
   {
     "id": "negocio_em_crise",
-    "peso": 400,
+    "peso": 1200,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "id": "festa_surpresa",
+    "id": "festa_surpresa", "peso": 12,
     "idade": [15, 70],
     "condicoes": { "familia": "acolhedora", "mae.vivo": true },
     "repetivel": true,
@@ -724,7 +724,7 @@
     "onde": "qualquer",
     "idade": [16, 70],
     "condicoes": { "paquera": { "min": 2 }, "semMarcas": ["namoro"] },
-    "peso": 9.3,
+    "peso": 820,
     "texto": "Das saídas dos últimos tempos, uma conversa continuou. E continuou. Já tem piada interna, música de vocês d{nos:ois|uas} e uma pessoa perguntando \"o que nós somos?\".",
     "resumo": "conheceu alguém especial",
     "escolhas": [
@@ -758,7 +758,7 @@
   },
   {
     "id": "aprovado_concurso_estudo",
-    "peso": 2.8,
+    "peso": 270,
     "idade": [20, 58],
     "condicoes": { "concurso": { "min": 3 }, "semMarcas": ["servidor"] },
     "repetivel": true,
@@ -956,7 +956,7 @@
     ]
   },
   {
-    "id": "aluguel_caro", "peso": 6.7,
+    "id": "aluguel_caro", "peso": 350,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
     "texto": "O aluguel em {cidade} subiu de novo. O que você paga num quarto daria uma casa inteira no interior.",
@@ -989,7 +989,7 @@
     ]
   },
   {
-    "id": "recaida_cigarro", "peso": 20,
+    "id": "recaida_cigarro", "peso": 990,
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
@@ -1015,7 +1015,7 @@
     ]
   },
   {
-    "id": "reencontro_amigo_brigado", "peso": 667,
+    "id": "reencontro_amigo_brigado", "peso": 740,
     "idade": [30, 80],
     "condicoes": { "marcas": ["brigou_com_amigo"] },
     "texto": "Num enterro de um conhecido em comum, você encontrou o ex-sócio com quem brigou feio. Ele está mais velho e parece cansado.",
@@ -1042,7 +1042,7 @@
   {
     "id": "doenca_de_quem_ama",
     "cadaUm": true,
-    "peso": 5.0,
+    "peso": 120,
     "ator": ["amor", "filho", "amigo"],
     "preferir": "-ator.saude",
     "idade": [18, 100],
@@ -1069,7 +1069,7 @@
     ]
   },
   {
-    "id": "lembranca_primeiro_amor", "peso": 11,
+    "id": "lembranca_primeiro_amor", "peso": 680,
     "onde": "qualquer",
     "idade": [25, 90],
     "condicoes": { "marcas": ["primeiro_amor"], "paixao.vinculo": { "min": 20 } },
@@ -1116,7 +1116,7 @@
     "id": "investimento_furado",
     "idade": [28, 80],
     "condicoes": { "patrimonio": { "min": 300000 } },
-    "peso": 2,
+    "peso": 11,
     "texto": "Um conhecido do clube te chamou para um fundo \"exclusivo\" que rende o dobro do mercado. Ele mostra o próprio extrato no celular, com o dedo cobrindo metade da tela.",
     "resumo": "foi chamad{o|a} para um investimento bom demais para ser verdade",
     "escolhas": [
@@ -1148,7 +1148,7 @@
     "id": "oportunidade_de_negocio",
     "idade": [24, 55],
     "condicoes": { "semMarcas": ["empreendedor", "socio"] },
-    "peso": 2,
+    "peso": 13,
     "texto": "Um conhecido quer abrir [uma hamburgueria artesanal|uma loja de açaí|uma empresa de energia solar|um aplicativo de entrega de marmita] e precisa de um sócio. \"Não tem como dar errado\", ele diz, o que sempre preocupa.",
     "resumo": "teve a chance de virar sócio num negócio",
     "escolhas": [

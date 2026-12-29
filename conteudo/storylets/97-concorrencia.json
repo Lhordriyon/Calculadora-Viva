@@ -5,7 +5,7 @@
       18,
       95
     ],
-    "peso": 420,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 3,
     "condicoes": {
@@ -65,7 +65,7 @@
       18,
       95
     ],
-    "peso": 17,
+    "peso": 1100,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": {
@@ -130,7 +130,7 @@
       18,
       95
     ],
-    "peso": 40,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": {
@@ -194,7 +194,7 @@
       18,
       95
     ],
-    "peso": 23,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": {
@@ -262,7 +262,7 @@
       18,
       95
     ],
-    "peso": 57,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": {

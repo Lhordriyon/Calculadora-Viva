@@ -5,7 +5,7 @@
       18,
       95
     ],
-    "peso": 8,
+    "peso": 23,
     "condicoes": {
       "pais.estudo_tempo": {
         "min": 2
@@ -59,7 +59,7 @@
       18,
       95
     ],
-    "peso": 8,
+    "peso": 29,
     "condicoes": {
       "pais.estudo_agua": {
         "min": 3
@@ -119,7 +119,7 @@
       18,
       95
     ],
-    "peso": 8,
+    "peso": 110,
     "condicoes": {
       "pais.estudo_pele": {
         "min": 3
@@ -169,7 +169,7 @@
       18,
       95
     ],
-    "peso": 8,
+    "peso": 48,
     "condicoes": {
       "pais.estudo_pulso": {
         "min": 4
@@ -222,7 +222,7 @@
       18,
       95
     ],
-    "peso": 243,
+    "peso": 1800,
     "condicoes": {
       "pais.estudo_atlas": {
         "min": 5
@@ -261,7 +261,7 @@
       18,
       95
     ],
-    "peso": 9.3,
+    "peso": 330,
     "condicoes": {
       "pais.estudo_praca": {
         "min": 4
@@ -313,7 +313,7 @@
       18,
       95
     ],
-    "peso": 8,
+    "peso": 200,
     "condicoes": {
       "pais.estudo_energia": {
         "min": 4
@@ -412,7 +412,7 @@
       18,
       95
     ],
-    "peso": 33,
+    "peso": 920,
     "condicoes": {
       "pais.estudo_pontes": {
         "min": 4
@@ -469,7 +469,7 @@
       18,
       95
     ],
-    "peso": 367,
+    "peso": 2500,
     "condicoes": {
       "pais.estudo_ciclo": {
         "min": 5
@@ -696,7 +696,7 @@
       20,
       85
     ],
-    "peso": 3,
+    "peso": 10,
     "texto": "A foto correu a cidade: uma fila enorme na porta da escola da noite, com a legenda “ninguém se formou”. Você estava lá. A fila era para buscar o diploma.",
     "resumo": "viu uma foto da escola da noite virar notícia errada",
     "escolhas": [
@@ -809,7 +809,7 @@
       20,
       90
     ],
-    "peso": 12,
+    "peso": 110,
     "repetivel": true,
     "intervalo": 15,
     "condicoes": {

@@ -384,7 +384,7 @@
       73,
       97
     ],
-    "peso": 14,
+    "peso": 19,
     "tensao": 2,
     "condicoes": {
       "algumaMarca": [
@@ -473,7 +473,7 @@
       66,
       95
     ],
-    "peso": 3.5,
+    "peso": 12,
     "tensao": 2,
     "texto": "A receita tem sete linhas. Você toma o terceiro remédio por causa do segundo e o quinto por causa do terceiro. A médica nova leu tudo e perguntou uma coisa que ninguém tinha perguntado: \"e o que você quer fazer da vida?\"",
     "resumo": "ouviu da médica uma pergunta sobre a vida",
@@ -530,7 +530,7 @@
       72,
       95
     ],
-    "peso": 3.1,
+    "peso": 13,
     "tensao": 2,
     "ator": [
       "filho"
@@ -616,7 +616,7 @@
       68,
       94
     ],
-    "peso": 3.1,
+    "peso": 11,
     "tensao": 2,
     "condicoes": {
       "semMarcas": [
@@ -689,7 +689,7 @@
       70,
       99
     ],
-    "peso": 313,
+    "peso": 730,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -745,7 +745,7 @@
       71,
       99
     ],
-    "peso": 3.1,
+    "peso": 13,
     "tensao": 2,
     "condicoes": {
       "semMarcas": [
@@ -882,7 +882,7 @@
       70,
       99
     ],
-    "peso": 3.1,
+    "peso": 18,
     "tensao": 2,
     "trechos": {
       "barra": [
@@ -972,7 +972,7 @@
       66,
       90
     ],
-    "peso": 4.2,
+    "peso": 12,
     "tensao": 2,
     "condicoes": {
       "semMarcas": [
@@ -1034,7 +1034,7 @@
       66,
       92
     ],
-    "peso": 313,
+    "peso": 480,
     "tensao": 2,
     "ator": [
       "filho"
@@ -1100,7 +1100,7 @@
       74,
       99
     ],
-    "peso": 3.5,
+    "peso": 14,
     "tensao": 2,
     "texto": "A foto tem nove pessoas. Você passou o dedo de rosto em rosto, contando. Sobraram duas: você e Nelson, com quem não fala desde uma dívida de 1.200 reais.",
     "resumo": "contou quem restava da turma antiga",
@@ -1149,7 +1149,7 @@
       65,
       90
     ],
-    "peso": 9,
+    "peso": 85,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1209,7 +1209,7 @@
       68,
       96
     ],
-    "peso": 2.8,
+    "peso": 14,
     "tensao": 2,
     "ator": [
       "filho"
@@ -1268,7 +1268,7 @@
       70,
       97
     ],
-    "peso": 2.8,
+    "peso": 10,
     "tensao": 2,
     "condicoes": {
       "semMarcas": [
@@ -1325,7 +1325,7 @@
       68,
       96
     ],
-    "peso": 2.8,
+    "peso": 12,
     "tensao": 2,
     "texto": "O ônibus de excursão para a cidade onde você nasceu sai às seis. São onze horas de estrada, com parada para banheiro a cada duas, votadas em assembleia.",
     "resumo": "pensou em voltar à cidade onde nasceu",
@@ -1392,7 +1392,7 @@
       78,
       100
     ],
-    "peso": 4.9,
+    "peso": 22,
     "tensao": 2,
     "texto": "Fizeram uma lista do que você não deve mais fazer. Está na geladeira, com ímã: escada, sal, vinho, discussão, banho frio, dança. Faltou o item sete, e deixaram a linha em branco.",
     "resumo": "leu a lista do que não devia mais fazer",
@@ -1443,7 +1443,7 @@
       67,
       93
     ],
-    "peso": 3.1,
+    "peso": 21,
     "tensao": 2,
     "texto": "No verso de uma conta de luz, você escreveu: \"o que eu ainda não fiz\". Pensou que seria uma lista triste. Deu três itens, e dois são possíveis.",
     "resumo": "escreveu o que ainda não tinha feito",
@@ -1494,7 +1494,7 @@
       66,
       95
     ],
-    "peso": 2.8,
+    "peso": 13,
     "tensao": 2,
     "texto": "A prefeitura quer derrubar a praça para fazer um estacionamento. Os mais velhos da rua foram chamados para \"tirar a foto\". Alguém deixou um microfone ligado.",
     "resumo": "foi chamad{o|a} para posar na obra que derrubaria a praça",
@@ -1556,7 +1556,7 @@
       66,
       96
     ],
-    "peso": 24,
+    "peso": 63,
     "tensao": 2,
     "ator": [
       "amor"
@@ -1624,7 +1624,7 @@
       70,
       100
     ],
-    "peso": 50,
+    "peso": 550,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1695,7 +1695,7 @@
       67,
       99
     ],
-    "peso": 400,
+    "peso": 880,
     "tensao": 2,
     "condicoes": {
       "marcas": [

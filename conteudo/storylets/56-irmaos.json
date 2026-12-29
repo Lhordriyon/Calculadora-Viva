@@ -182,7 +182,7 @@
     "perto": true,
     "ator": ["irmao"],
     "idade": [18, 95],
-    "peso": 6.2,
+    "peso": 140,
     "condicoes": { "marcaHa": [{ "marca": "ator.doente", "min": 1 }], "ator.saude": { "max": 70 }, "semMarcas": ["ator.rompido"] },
     "repetivel": true,
     "intervalo": 6,
@@ -368,7 +368,7 @@
   },
   {
     "id": "sabado_com_os_sobrinhos",
-    "peso": 1.3,
+    "peso": 110,
     "ator": ["irmao"],
     "idade": [18, 75],
     "condicoes": { "ator.idade": { "max": 50 }, "marcas": ["ator.pai_mae"], "semMarcas": ["ator.mora_longe", "ator.rompido"] },
@@ -406,7 +406,7 @@
     ]
   },
   {
-    "id": "irmao_mora_longe",
+    "id": "irmao_mora_longe", "peso": 11,
     "onde": "qualquer",
     "ator": ["irmao"],
     "idade": [20, 90],
@@ -492,7 +492,7 @@
     ]
   },
   {
-    "id": "ceia_de_natal",
+    "id": "ceia_de_natal", "peso": 6.9,
     "ator": ["irmao"],
     "idade": [25, 75],
     "condicoes": { "mae.vivo": true, "ator.idade": { "min": 22 }, "semMarcas": ["ator.rompido"] },
@@ -539,7 +539,7 @@
   },
   {
     "id": "irmao_aposentou",
-    "peso": 4.7,
+    "peso": 110,
     "onde": "qualquer",
     "ator": ["irmao"],
     "idade": [50, 100],

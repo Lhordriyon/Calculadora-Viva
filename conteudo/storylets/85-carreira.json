@@ -876,7 +876,7 @@
         "profissional"
       ]
     },
-    "peso": 3,
+    "peso": 13,
     "texto": "A empresa propôs cortar 25% dos salários por um ano \"para não demitir ninguém\". O e-mail termina com \"contamos com a compreensão de todos\".",
     "resumo": "recebeu uma proposta de corte de salário na crise",
     "escolhas": [
@@ -931,7 +931,7 @@
         "profissional"
       ]
     },
-    "peso": 3,
+    "peso": 13,
     "texto": "Com a economia aquecida, uma concorrente te ligou com uma proposta 30% maior. O seu chefe ainda não sabe; o LinkedIn da concorrente, sim.",
     "resumo": "recebeu uma proposta melhor com a economia aquecida",
     "escolhas": [
@@ -972,7 +972,7 @@
     "id": "bolsa_derreteu",
     "idade": [22, 95],
     "condicoes": { "acoes": { "min": 20000 }, "pais.ret_acoes": { "max": -15 } },
-    "peso": 5.1,
+    "peso": 270,
     "texto": "A bolsa fechou o ano em {pais.ret_acoes}% e as suas ações foram junto: agora valem {eu.acoes}. O aplicativo da corretora abre com uma mensagem sobre \"visão de longo prazo\".",
     "resumo": "viu as ações derreterem na queda da bolsa",
     "escolhas": [
@@ -1008,7 +1008,7 @@
     "id": "dolar_disparou",
     "idade": [20, 80],
     "condicoes": { "pais.ret_dolar": { "min": 12 }, "patrimonio": { "min": 30000, "max": 20000000 } },
-    "peso": 2,
+    "peso": 44,
     "texto": "O dólar subiu {pais.ret_dolar}% no ano e a viagem dos sonhos, comprada em parcelas, ficou com cara de pesadelo cambial. {quem}",
     "resumo": "viu o dólar disparar antes da viagem dos sonhos",
     "escolhas": [
@@ -1085,7 +1085,7 @@
     "id": "imovel_valorizou",
     "idade": [30, 85],
     "condicoes": { "marcas": ["pais.expansao", "casa_propria"], "patrimonio": { "min": 150000 } },
-    "peso": 2,
+    "peso": 29,
     "texto": "O bairro valorizou com a economia aquecida e um corretor quer comprar a sua casa por um valor que você nem sonhava.",
     "resumo": "recebeu uma proposta alta pela casa",
     "escolhas": [
@@ -1114,7 +1114,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["servidor", "concurseiro", "aposentado"]
     },
-    "peso": 2,
+    "peso": 27,
     "texto": "Na crise, todo mundo quer estabilidade: o concurso da prefeitura teve trezentos candidatos por vaga, e a sua prima é um deles.",
     "resumo": "pensou em fazer concurso na crise",
     "escolhas": [
@@ -1246,7 +1246,7 @@
     "id": "plantao_lotado",
     "idade": [22, 64],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "setor": "saude", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 2,
+    "peso": 17,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Plantão de vinte e quatro horas, corredor lotado e um colega que faltou. A chefe pergunta se você \"dá uma força\" e emenda mais doze horas.",
@@ -1272,7 +1272,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 30,
+    "peso": 990,
     "idade": [30, 90],
     "condicoes": { "setor": "educacao" },
     "repetivel": true,
@@ -1296,7 +1296,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 60,
+    "peso": 830,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1322,7 +1322,7 @@
     "id": "black_friday",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 37,
+    "peso": 1800,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Semana de liquidação: catorze horas de pé, cliente brigando por televisão e um gerente que fala \"bater meta\" como quem reza.",
@@ -1350,7 +1350,7 @@
     "id": "robos_na_fabrica",
     "idade": [22, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 50,
+    "peso": 2500,
     "texto": "A fábrica comprou robôs e metade do setor vai ser \"realocada\". Ninguém sabe para onde; os robôs também não.",
     "resumo": "viu a fábrica trocar gente por robôs",
     "escolhas": [
@@ -1404,7 +1404,7 @@
       "renda": { "min": 12000 },
       "semMarcas": ["empreendedor", "aposentado"]
     },
-    "peso": 167,
+    "peso": 2500,
     "texto": "A obra parou: a construtora atrasou o pagamento de todo mundo e o mestre de obras sumiu com a betoneira.",
     "resumo": "viu a obra parar na recessão",
     "escolhas": [
@@ -1441,7 +1441,7 @@
   },
   {
     "id": "safra_recorde",
-    "peso": 2000,
+    "peso": 2500,
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "marcas": ["pais.expansao"], "semMarcas": ["aposentado"] },
     "repetivel": true,
@@ -1454,7 +1454,7 @@
     "id": "tarifa_do_app",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 4.1,
+    "peso": 460,
     "repetivel": true,
     "intervalo": 6,
     "texto": "O aplicativo mudou a tarifa de novo: agora a corrida curta paga menos que o pedágio. No grupo dos motoristas, já se fala em parar.",
@@ -1503,7 +1503,7 @@
       "renda": { "min": 40000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 367,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 5,
     "texto": "Ano bom no mercado: o bônus caiu na conta e o colega da mesa ao lado já trocou de carro, de relógio e de opinião política.",
@@ -1539,7 +1539,7 @@
     "id": "greve_do_servidor",
     "idade": [22, 64],
     "condicoes": { "marcas": ["servidor"], "semMarcas": ["aposentado"] },
-    "peso": 9.3,
+    "peso": 330,
     "repetivel": true,
     "intervalo": 8,
     "texto": "O sindicato chamou greve por reajuste: os salários estão congelados há três anos e o preço do feijão, não.",
@@ -1574,7 +1574,7 @@
     "id": "edital_de_cultura",
     "idade": [20, 70],
     "condicoes": { "setor": "cultura", "semMarcas": ["aposentado"] },
-    "peso": 2,
+    "peso": 68,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Saiu o edital de cultura da prefeitura: o formulário tem trinta páginas e pede uma \"contrapartida social\" que ninguém sabe o que é.",
@@ -1611,7 +1611,7 @@
     "onde": "qualquer",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 2,
+    "peso": 92,
     "texto": "A empresa trocou metade do atendimento por um robô que pede desculpas melhor que você. A outra metade vai \"treinar o robô\".",
     "resumo": "viu o atendimento ser trocado por um robô",
     "escolhas": [

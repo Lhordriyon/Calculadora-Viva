@@ -5,7 +5,7 @@
       22,
       90
     ],
-    "peso": 140,
+    "peso": 2500,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -119,7 +119,7 @@
       22,
       90
     ],
-    "peso": 24,
+    "peso": 1100,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -278,7 +278,7 @@
       48,
       90
     ],
-    "peso": 24,
+    "peso": 250,
     "tensao": 3,
     "condicoes": {
       "empresa.valor": {
@@ -340,7 +340,7 @@
       24,
       85
     ],
-    "peso": 24,
+    "peso": 1100,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -545,7 +545,7 @@
       22,
       90
     ],
-    "peso": 24,
+    "peso": 87,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -665,7 +665,7 @@
   },
   {
     "id": "o_primeiro_cliente_de_fora",
-    "peso": 14,
+    "peso": 330,
     "idade": [25, 80],
     "condicoes": {
       "empresa.gestao": [
@@ -937,7 +937,7 @@
       22,
       90
     ],
-    "peso": 24,
+    "peso": 1500,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -1047,7 +1047,7 @@
       25,
       85
     ],
-    "peso": 8,
+    "peso": 9,
     "tensao": 1,
     "texto": "Reunião do bairro, doze cadeiras e nove pessoas. Falta luz na rua de baixo, onde a escola solta a turma da noite. Você disse isso em voz alta, e a secretária escreveu o seu nome do lado, na ata: “responsável”.",
     "resumo": "virou responsável pela luz da rua de baixo",

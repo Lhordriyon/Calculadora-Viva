@@ -11,7 +11,7 @@
         "min": 4
       }
     },
-    "peso": 1,
+    "peso": 16,
     "texto": "Chegou um envelope de papel grosso, com o seu nome escrito à mão: o clube mais fechado da cidade convida você para sócio. A joia custa o preço de um carro; [o almoço de domingo não tem preço no cardápio|a piscina tem mais funcionário do que banhista|o estatuto proíbe falar de dinheiro, que é o assunto de todas as mesas].",
     "resumo": "recebeu o convite do clube mais fechado da cidade",
     "escolhas": [
@@ -53,7 +53,7 @@
         "min": 5
       }
     },
-    "peso": 1.6,
+    "peso": 180,
     "texto": "Uma revista de economia vai publicar a lista das maiores fortunas do país e quer você nela, com foto e tudo. Pelas contas deles, só alguns milhares de brasileiros têm o que você tem. [O fotógrafo já mandou três opções de fundo|A repórter perguntou qual foi o seu primeiro emprego|Querem saber se você ainda pega metrô].",
     "resumo": "foi chamado para a lista das maiores fortunas do país",
     "escolhas": [
@@ -97,7 +97,7 @@
         "max": 2
       }
     },
-    "peso": 5.2,
+    "peso": 160,
     "texto": "Desde que o dinheiro foi embora, o telefone parou de tocar. Os convites sumiram, e quem chamava você de parceiro agora chama de \"aquele\". [O porteiro do prédio antigo continua dando bom-dia|O garçom do restaurante de antes fingiu não reconhecer você|Só uma pessoa da época do dinheiro mandou mensagem no aniversário].",
     "resumo": "viu os amigos do tempo do dinheiro sumirem",
     "escolhas": [
@@ -140,7 +140,7 @@
         "max": 1
       }
     },
-    "peso": 3,
+    "peso": 36,
     "trechos": {
       "em_casa": [
         { "se": { "avo.vivo": true }, "texto": "[A sua avó ainda guarda o pão de ontem para amanhã|No almoço de domingo, o primo pediu dica de investimento e a tia pediu dinheiro]" },
@@ -205,7 +205,7 @@
       ],
       "empresa.valor": true
     },
-    "peso": 367,
+    "peso": 2500,
     "texto": "Dez mil funcionários têm sindicato, e o sindicato tem pauta: reajuste acima da inflação, plano de saúde para a família e o fim da hora extra de domingo. [A assembleia foi no estacionamento da fábrica|O carro de som parou na frente da sede|A líder da comissão trabalhou dez anos na linha de produção].",
     "resumo": "negociou com o sindicato dos dez mil funcionários do grupo",
     "escolhas": [
@@ -266,7 +266,7 @@
         "grupo_mil"
       ]
     },
-    "peso": 77,
+    "peso": 2500,
     "texto": "Numa cidade do interior, uma em cada três famílias tem alguém trabalhando para o grupo. A câmara de vereadores quer dar o seu nome à avenida principal. [A placa já está encomendada|O padre da matriz é contra, por princípio|A escola estadual da avenida tem goteira desde 2019].",
     "resumo": "ganhou a proposta de uma avenida com o próprio nome",
     "escolhas": [
@@ -307,7 +307,7 @@
         "grupo_la_fora"
       ]
     },
-    "peso": 128,
+    "peso": 2500,
     "trechos": {
       "geladeira": [
         { "se": { "mae.vivo": true, "semMarcas": ["mae.rompido", "mae.ausente"] }, "texto": "A sua mãe imprimiu e pôs na geladeira, ao lado do boletim de quando você tinha nove anos." },
@@ -354,7 +354,7 @@
       ],
       "empresa.valor": true
     },
-    "peso": 100,
+    "peso": 2500,
     "texto": "O ministro da Economia ligou: o governo quer anunciar um investimento do grupo no mesmo discurso em que vai falar do PIB. [A assessoria já mandou o rascunho com o seu nome em negrito|O fotógrafo oficial quer vocês dois de capacete numa obra|A oposição já marcou entrevista para o dia seguinte].",
     "resumo": "foi chamado pelo governo para anunciar um investimento do grupo",
     "escolhas": [
@@ -399,7 +399,7 @@
         "min": 7
       }
     },
-    "peso": 11,
+    "peso": 2500,
     "texto": "Desde que o seu nome saiu entre os bilionários do país, a portaria anota a placa de todo carro parado na rua. [Um desconhecido perguntou na padaria se você era você|A escola dos sobrinhos pediu uma reunião sobre segurança|O seu horário de academia apareceu num fórum da internet].",
     "resumo": "sentiu o peso de estar entre os bilionários do país",
     "escolhas": [
@@ -450,7 +450,7 @@
         "min": 7
       }
     },
-    "peso": 11,
+    "peso": 2500,
     "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar. [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|O porteiro passou a chamar você de doutor{|a}, e ninguém no prédio é doutor].",
     "resumo": "viu a fortuna passar de um bilhão de reais",
     "escolhas": [
@@ -503,7 +503,7 @@
       },
       "pais.mais_rico": true
     },
-    "peso": 1,
+    "peso": 7.4,
     "repetivel": true,
     "intervalo": 15,
     "texto": "{pais.mais_rico}, a pessoa mais rica do país, deu entrevista no horário nobre: [o segredo é acordar às quatro e tomar banho gelado|começou do zero, com um empréstimo pequeno do pai|o problema do Brasil é que ninguém quer trabalhar|reclamou do imposto e do sinal de internet no iate]. [Na padaria, ninguém comentou outra coisa|O seu tio mandou o vídeo três vezes no grupo da família|O apresentador riu de tudo, até do que não era piada].",
@@ -552,7 +552,7 @@
       },
       "pais.maior_empresa": true
     },
-    "peso": 1,
+    "peso": 5.6,
     "texto": "A maior empresa do país, {pais.maior_empresa}, vai abrir uma unidade na sua cidade. [A prefeitura já fala em mil vagas|O aluguel do bairro subiu antes de a obra começar|O seu primo já mandou o currículo duas vezes, para garantir].",
     "resumo": "viu a maior empresa do país chegar à cidade",
     "escolhas": [
@@ -607,7 +607,7 @@
       },
       "pais.mais_rico": true
     },
-    "peso": 360,
+    "peso": 2500,
     "texto": "{pais.mais_rico}, a pessoa mais rica do país, mandou um recado pelo advogado: quer comprar {empresa}. [O almoço foi marcado num restaurante sem cardápio|A proposta veio numa pasta de couro com as suas iniciais|O advogado disse que a oferta vale até sexta].",
     "resumo": "recebeu a proposta da pessoa mais rica do país pela empresa",
     "escolhas": [
