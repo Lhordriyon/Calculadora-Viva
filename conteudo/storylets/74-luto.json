@@ -89,7 +89,6 @@
       {
         "texto": "Arrumar tudo devagar, gaveta por gaveta",
         "resumo": "arrumou a casa de {ator.quem} gaveta por gaveta",
-        "costume": "folga",
         "resultado": {
           "texto": "Levou três semanas. Numa lata de biscoito, você achou [o seu primeiro dente|todos os seus boletins|um bilhete seu, com erro de português].",
           "repete": "Outra casa, outras gavetas. Desta vez, você sabia que a lata de biscoito era a última.",

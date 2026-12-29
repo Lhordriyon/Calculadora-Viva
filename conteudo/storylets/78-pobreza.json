@@ -416,7 +416,7 @@
         "max": 3
       },
       "patrimonio": {
-        "max": 40000
+        "max": 8000
       },
       "renda": {
         "max": 0
@@ -492,7 +492,7 @@
     "resumo": "precisou decidir o que fazer com um dente",
     "escolhas": [
       {
-        "texto": "Arrancar e voltar ao trabalho",
+        "texto": "Arrancar e tocar a vida",
         "resumo": "arrancou o dente porque era de graça",
         "resultado": {
           "texto": "Doeu menos do que você esperava e por muito mais tempo. Nas fotos seguintes, você sorri de boca fechada, e todo mundo acha que é o seu jeito misterioso.",

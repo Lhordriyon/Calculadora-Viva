@@ -755,7 +755,7 @@
     "escolhas": [
       {
         "texto": "Tirar uns dias para chorar",
-        "resumo": "tirou uns dias para viver o luto", "costume": "folga",
+        "resumo": "tirou uns dias para viver o luto",
         "resultado": {
           "texto": "Você chorou tudo, arrumou as coisas devagar e guardou {ator:um casaco dele|um lenço dela} no armário.",
           "repete": "Chorou de novo, e o armário ganhou mais uma lembrança.",

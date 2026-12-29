@@ -1332,7 +1332,7 @@
     ],
     "peso": 40,
     "tensao": 2,
-    "texto": "A fatura chegou com duas páginas, e cada linha era um dia bom. {antes} O banco não sabe disso: só mandou o total.",
+    "texto": "A fatura chegou com duas páginas de linhas curtas. {antes} Nada disso estava escrito lá: o banco só mandou o total.",
     "resumo": "recebeu a fatura dos dias bons",
     "escolhas": [
       {

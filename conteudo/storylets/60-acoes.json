@@ -784,7 +784,8 @@
     "trechos": {
       "noite": [
         { "se": { "idade": { "max": 13 } }, "texto": "[Comeu algodão-doce até enjoar.|Gastou a mesada inteira na pescaria.|Ganhou um peixinho que durou uma semana.]" },
-        { "se": { "idade": { "max": 59 } }, "texto": "[Encontrou metade da escola e um ex que fingiu não te ver.|Dançou com a cidade inteira olhando.|Gastou mais em pastel do que pretendia.|Não brigou com ninguém, o que é um recorde.]" },
+        { "se": { "idade": { "max": 59 }, "ex.vivo": true }, "texto": "[Encontrou metade da escola e um ex que fingiu não te ver.|Dançou com a cidade inteira olhando.|Gastou mais em pastel do que pretendia.]" },
+        { "se": { "idade": { "max": 59 } }, "texto": "[Encontrou metade da escola na mesma fila do banheiro.|Dançou com a cidade inteira olhando.|Gastou mais em pastel do que pretendia.|Não brigou com ninguém, o que é um recorde.]" },
         { "texto": "[Encontrou os filhos de quem estudou com você.|Sentou na mesma barraca de sempre, que tem o mesmo dono de sempre.|Reclamou do som alto e ficou até o fim.]" }
       ]
     },

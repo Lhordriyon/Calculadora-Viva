@@ -103,7 +103,7 @@ describe('quem tem chefe', () => {
   });
 
   it('a frase que supõe um trabalho, em cena, opção ou desfecho, só chega a quem tem um (I-437)', () => {
-    const fala = /(depois|no caminho|na porta|no meio|no intervalo|no grupo|voltou para o|deixou o|briga no|desmaiar no|não usa no) d?o? ?trabalho|chefe perguntando|herói\{\|na\} da firma/;
+    const fala = /(depois|no caminho|na porta|no meio|no intervalo|no grupo|voltou para o|deixou o|briga no|desmaiar no|não usa no) d?o? ?trabalho|chefe perguntando|(uma pessoa|alguém) do seu trabalho|[Vv]oltar ao trabalho|herói\{\|na\} da firma/;
     const seguro = /renda|tem_chefe|"carreira"|clt|profissional|empreendedor|empresa/;
     const frases = (o: unknown, preso: boolean): string[] => {
       if (typeof o === 'string') return !preso && fala.test(o) ? [o] : [];

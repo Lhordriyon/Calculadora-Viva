@@ -118,7 +118,8 @@
     "idade": [20, 70],
     "condicoes": { "ator.idade": { "min": 22, "max": 50 }, "semMarcas": ["ator.casado", "ator.rompido"] },
     "intervalo": 5,
-    "texto": "Você armou um churrasco só para apresentar {ator} a uma pessoa do seu trabalho. [Disse que era coincidência, e ninguém acreditou.|Colocou os dois lado a lado na mesa, com a sutileza de um elefante.|Combinou com o resto da turma de ir embora cedo.]",
+    "trechos": { "alguem": [{ "se": { "eu.tem_chefe": { "min": 1 } }, "texto": "uma pessoa do seu trabalho" }, { "texto": "uma pessoa que faz a mesma piada ruim" }] },
+    "texto": "Você armou um churrasco só para apresentar {ator} a {alguem}. [Disse que era coincidência, e ninguém acreditou.|Colocou os dois lado a lado na mesa, com a sutileza de um elefante.|Combinou com o resto da turma de ir embora cedo.]",
     "resumo": "bancou o cupido de {ator}",
     "teste": { "chance": 0.35 },
     "sucesso": {
