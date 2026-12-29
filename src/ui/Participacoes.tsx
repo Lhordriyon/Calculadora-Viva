@@ -81,7 +81,7 @@ export function Posicao({vida,x,aoOperar}:Props & {x:Entidade}) {
     <h4>Como você chega a {percentual(efetiva)}</h4>
     <ol>{caminho.map((a,i)=><li key={a.id}><b>{percentual(parte(a))}</b> de {a.nome} {i===0?'em seu nome':'via '+caminho[i-1]!.nome}</li>)}</ol>
     {efetiva-via>1e-7 && <small>Por outros caminhos, você tem mais {percentual(efetiva-via)}.</small>}
-    <p>{controladaPor(vida,x) ? 'Você manda nela.' : fraca ? 'Você não manda nela: falta maioria na '+fraca.nome+'.' : 'Você recebe parte do lucro, mas não manda.'}</p>
+    <p>{controladaPor(vida,x) ? (caminho.some((a)=>a.q.acordo_de_acionistas) ? 'Você manda nela pelo acordo da família: o voto dos seus sócios segue o seu.' : 'Você manda nela.') : fraca ? 'Você não manda nela: falta maioria na '+fraca.nome+'.' : 'Você recebe parte do lucro, mas não manda.'}</p>
     {alvo && alvo!==x && proxima && !proxima.motivo && via>0 && Math.abs(efetiva-via)<1e-7 &&
       <p>Com a compra em {alvo.nome}, sua parte aqui vai a <b>{percentual(via*proxima.depois/proxima.antes)}</b>.</p>}
     {alvo && <Negociacao vida={vida} x={alvo} aoOperar={aoOperar} />}

@@ -261,7 +261,7 @@
   },
   {
     "id": "o_banco_do_portao",
-    "peso": 90,
+    "peso": 200,
     "idade": [16, 32],
     "epoca": [1955, 1980],
     "tensao": 4,
@@ -356,7 +356,7 @@
   },
   {
     "id": "os_bracos_cruzados",
-    "peso": 60,
+    "peso": 93,
     "idade": [18, 62],
     "epoca": [1953, 1988],
     "tensao": 3,
@@ -536,7 +536,7 @@
   },
   {
     "id": "a_etiqueta_por_cima",
-    "peso": 60,
+    "peso": 140,
     "idade": [18, 72],
     "epoca": [1981, 1994],
     "tensao": 2,

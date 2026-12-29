@@ -17,11 +17,12 @@ import { donaDe, empresasDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { controladoraEmpresa, motivoParaNaoOperarGrupo, operarGrupo } from './grupo.ts';
 import { reserva } from './mandato-sisic.ts';
-import { atratividade, custoDoLancamento, economiaDo, forcaDaConcorrente, mercadoDoSetor, motivoParaNaoOperarNegocio, ocupacaoDe, operarNegocio, procura } from './negocio.ts';
+import { atratividade, custoDaObra, custoDoLancamento, economiaDo, fatorDoInsumo, forcaDaConcorrente, mercadoDoSetor, motivoParaNaoOperarNegocio, ocupacaoDe, ofertaDe, operarNegocio, precoDoSetor, PRECOS, procura, type Preco } from './negocio.ts';
+import { estruturaDe } from './unidades.ts';
 import { livreDe, operadora } from './frentes.ts';
 import { mercadoNoPais } from './mundo-das-empresas.ts';
 import type { Parceiro } from './constantes.ts';
-import { ATRATIVIDADE_NO_CRESCIMENTO, CAPACIDADE_DA_FUNDACAO, CAPITAL_MINIMO_EMPRESA, DEMANDA_DA_FUNDACAO, PRODUTO } from './regras.ts';
+import { ATRATIVIDADE_NO_CRESCIMENTO, CAPACIDADE_DA_FUNDACAO, CAPITAL_MINIMO_EMPRESA, CONCORRENCIA, DEMANDA_DA_FUNDACAO, PRODUTO } from './regras.ts';
 import { controladaPor } from './societario.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -82,6 +83,24 @@ export function retornoDoLancamento(e: EstadoVida, c: Conteudo, x: Entidade, con
   };
   const ganho = (vender(PRODUTO.qualidade, PRODUTO.marca) - vender(0, 0)) * Math.max(0, contribuicao);
   return ganho / 4 / Math.max(1, custoDoLancamento(x));
+}
+
+/** O que sobra de cada real vendido, com o preço, as verbas e o insumo de hoje: é o que a estrutura nova vai render. */
+export function contribuicaoDe(e: EstadoVida, c: Conteudo, x: Entidade): number {
+  const nivel = PRECOS[(x.t['preco'] as Preco | undefined) ?? 'medio'];
+  const tarifa = precoDoSetor(ofertaDe(e, x.t['setor'])) * (x.q['guerra'] ? 1 - CONCORRENCIA.corteNaGuerra : 1) * nivel.preco;
+  const custo = (1 - economiaDo(c.setores.get(x.t['setor'] ?? '')).margem) * fatorDoInsumo(e, c, x) * estruturaDe(e, c, x).fatorDoCentro * nivel.custo;
+  return tarifa * (1 - (x.n['marketing'] ?? 0) - (x.n['pd'] ?? 0)) - custo;
+}
+
+/**
+ * O que uma obra rende por ano sobre o que custa: a venda a mais que os pedidos parados garantem, menos o custo fixo da
+ * estrutura nova. A média da empresa (o lucro sobre o valor) não serve para isso: a que tem cem vezes mais pedidos do que
+ * atende ouvia "7% de retorno" para o escritório que se pagava no ano (I-466).
+ */
+export function retornoDaObra(e: EstadoVida, c: Conteudo, x: Entidade, fracao: number, contribuicao = contribuicaoDe(e, c, x), fila = ocupacaoDe(e, c, x) - 1): number {
+  const ganho = (x.n['capacidade'] ?? 0) * (contribuicao * Math.min(fracao, Math.max(0, fila)) - economiaDo(c.setores.get(x.t['setor'] ?? '')).fixo * fracao) * 0.75;
+  return ganho / Math.max(1, custoDaObra(c, x, fracao, e));
 }
 
 /** A folga que uma empresa guarda na estrutura para crescer; o que passa disso, com os pedidos caindo ou parados, é máquina parada. */

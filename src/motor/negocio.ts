@@ -20,6 +20,7 @@
  * do mercado (ou do país de fora que compra), os custos vão para o mercado, o imposto para o Tesouro e os dividendos
  * para quem joga (a parte dele) e para os outros sócios.
  */
+import { formatarDinheiro } from './texto.ts';
 import { pesoNoCredito } from './camadas.ts';
 import { moraFora } from './fora.ts';
 import { caixaSolto, fronteiraEm, valorDasParticipacoes } from './campos.ts';
@@ -581,18 +582,18 @@ export function motivoParaNaoOperarNegocio(e: EstadoVida, c: Conteudo, op: Opera
     case 'expandir':
       if ((n['obra'] ?? 0) > 0) return 'já tem uma obra em andamento';
       if (op.unidade && !produtivasDe(e, emp).some((u) => u.id === op.unidade)) return 'essa unidade não produz para esta empresa';
-      return custoDaObra(c, emp, op.fracao, e) > caixaSolto(e, emp) ? `a obra custa ${Math.round(custoDaObra(c, emp, op.fracao, e)).toLocaleString('pt-BR')} reais e o caixa não tem` : null;
+      return custoDaObra(c, emp, op.fracao, e) > caixaSolto(e, emp) ? `a obra custa ${formatarDinheiro(Math.round(custoDaObra(c, emp, op.fracao, e)))} e o caixa não tem` : null;
     case 'cortar':
       return (n['capacidade'] ?? 0) <= 0 ? 'não há o que cortar' : null;
     case 'emprestimo': {
       const limite = limiteDeCredito(c, emp, e);
       if (!(op.valor > 0)) return 'diga quanto';
-      return op.valor > limite + 1 ? (limite < 1 ? 'o banco não empresta mais para ela' : `o banco empresta até ${Math.round(limite).toLocaleString('pt-BR')} reais`) : null;
+      return op.valor > limite + 1 ? (limite < 1 ? 'o banco não empresta mais para ela' : `o banco empresta até ${formatarDinheiro(Math.round(limite))}`) : null;
     }
     case 'lancar':
       if (emp.n['capacidade'] === undefined) return 'a empresa ainda não opera';
       if (idadeDoProduto(e, emp) < PRODUTO.intervalo) return 'o produto de agora ainda é novo';
-      return custoDoLancamento(emp) > caixaSolto(e, emp) ? `o lançamento custa ${Math.round(custoDoLancamento(emp)).toLocaleString('pt-BR')} reais e o caixa não tem` : null;
+      return custoDoLancamento(emp) > caixaSolto(e, emp) ? `o lançamento custa ${formatarDinheiro(Math.round(custoDoLancamento(emp)))} e o caixa não tem` : null;
     case 'anunciar': {
       if (deFora(emp)) return 'essa empresa não é sua';
       if ((emp.t['anuncia'] ?? '') === op.midia) return 'já é assim';
@@ -662,7 +663,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       somar(e, reg, id, 'caixa', op.valor, 'credito', 'banco');
       somar(e, reg, id, 'divida', op.valor, 'credito');
       return {
-        texto: `${nomeDaEmpresa} pegou ${Math.round(op.valor).toLocaleString('pt-BR')} reais no banco, a ${(jurosDaEmpresa(e) * 100).toFixed(1).replace('.', ',')}% ao ano acima da inflação. O dinheiro não existia: o banco o criou ao emprestar.`,
+        texto: `${nomeDaEmpresa} pegou ${formatarDinheiro(Math.round(op.valor))} no banco, a ${(jurosDaEmpresa(e) * 100).toFixed(1).replace('.', ',')}% ao ano acima da inflação. O dinheiro não existia: o banco o criou ao emprestar.`,
         resumo: `pegou um empréstimo para ${nomeDaEmpresa}`,
       };
     case 'lancar': {
@@ -670,7 +671,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       const custo = custoDoLancamento(emp);
       lancarProduto(e, reg, emp, null);
       return {
-        texto: `${nomeDaEmpresa} lançou a geração nova do produto, por ${Math.round(custo).toLocaleString('pt-BR')} reais: a de antes estava ${idade === 1 ? 'há um ano' : `há ${idade} anos`} nas prateleiras.`,
+        texto: `${nomeDaEmpresa} lançou a geração nova do produto, por ${formatarDinheiro(Math.round(custo))}: a de antes estava ${idade === 1 ? 'há um ano' : `há ${idade} anos`} nas prateleiras.`,
         resumo: `lançou a geração nova do produto de ${nomeDaEmpresa}`,
       };
     }
@@ -686,7 +687,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       somar(e, reg, id, 'caixa', -custo, 'lobby', 'mercado');
       ganhar(e, reg, 'eu', 'lobista', null);
       return {
-        texto: `${nomeDaEmpresa} contratou consultores em Brasília para explicar aos parlamentares, com paciência e almoço, o peso dos impostos: ${Math.round(custo).toLocaleString('pt-BR')} reais.`,
+        texto: `${nomeDaEmpresa} contratou consultores em Brasília para explicar aos parlamentares, com paciência e almoço, o peso dos impostos: ${formatarDinheiro(Math.round(custo))}.`,
         resumo: `contratou lobby para ${nomeDaEmpresa}`,
       };
     }
@@ -694,7 +695,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       const v = Math.min(caixaSolto(e, emp), emp.n['divida'] ?? 0, op.valor ?? Infinity);
       somar(e, reg, id, 'caixa', -v, 'amortizacao', 'banco');
       somar(e, reg, id, 'divida', -v, 'amortizacao');
-      return { texto: `${nomeDaEmpresa} pagou ${Math.round(v).toLocaleString('pt-BR')} reais da dívida com o banco.`, resumo: `pagou a dívida de ${nomeDaEmpresa}` };
+      return { texto: `${nomeDaEmpresa} pagou ${formatarDinheiro(Math.round(v))} da dívida com o banco.`, resumo: `pagou a dívida de ${nomeDaEmpresa}` };
     }
     case 'exportar': {
       if (op.para === '') {

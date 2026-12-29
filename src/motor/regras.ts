@@ -309,16 +309,18 @@ export function pisoRenda(idade: number): number {
  * (remédio, plano de saúde, ajuda aos filhos): quem vive mais não acumula
  * para sempre. A parte é de 4% até R$ 2 milhões e de 1% do que passa disso:
  * remédio não custa proporcionalmente mais para quem tem uma fortuna, e uma
- * fortuna não pode derreter só porque o dono envelheceu.
+ * fortuna não pode derreter só porque o dono envelheceu. E tem teto: nenhum corpo gasta mais do que uma equipe de saúde
+ * morando em casa, `TETO_DO_CUIDADO` vezes o que uma pessoa produz num ano (I-465: a conta chegava a trilhões por ano).
  */
+export const TETO_DO_CUIDADO = 60;
 export const GASTO_VELHICE = 0.04;
 export const GASTO_VELHICE_ACIMA = 0.01;
 export const TETO_GASTO_VELHICE = 2_000_000;
 export const IDADE_GASTO_VELHICE = 65;
 
-export function gastoDaVelhice(patrimonio: number): number {
+export function gastoDaVelhice(patrimonio: number, porPessoa = Infinity): number {
   if (patrimonio <= 0) return 0;
-  return GASTO_VELHICE * Math.min(patrimonio, TETO_GASTO_VELHICE) + GASTO_VELHICE_ACIMA * Math.max(0, patrimonio - TETO_GASTO_VELHICE);
+  return Math.min(porPessoa * TETO_DO_CUIDADO, GASTO_VELHICE * Math.min(patrimonio, TETO_GASTO_VELHICE) + GASTO_VELHICE_ACIMA * Math.max(0, patrimonio - TETO_GASTO_VELHICE));
 }
 
 /** Custo mínimo de vida de um adulto (reais de hoje por ano). */
@@ -467,9 +469,10 @@ export const RESPIRO_PESADO = 0.6;
 /**
  * Agon (agon.ts): a partir de três anos sem decisão, cada ano calmo soma 6 pontos à chance de o ano ter história (até
  * 18, e nunca acima de 95%). A pressa conta as últimas doze decisões dos últimos quinze anos, com pelo menos quatro.
- * Depois de um ano com história da fila das marcadas, a que pode esperar cede a vez à vida de hoje (I-386).
+ * Depois de um ano com história da fila das marcadas, a que pode esperar cede a vez à vida de hoje (I-386); e depois de
+ * três anos sem uma cena do mundo, o ano sem data marcada é dele (I-469).
  */
-export const AGON = { filaCede: 1, calmaria: 3, memoria: 4, porAnoCalmo: 0.06, maximo: 0.18, teto: 0.95, decisoes: 12, minimo: 4, anosDaPressa: 15, menosComPressa: 0.2 } as const;
+export const AGON = { filaCede: 1, mundoEspera: 3, mundoNaoEspera: 6, atrasoQueApressa: 3, atrasoQueEncerra: 7, calmaria: 3, memoria: 4, porAnoCalmo: 0.06, maximo: 0.18, teto: 0.95, decisoes: 12, minimo: 4, anosDaPressa: 15, menosComPressa: 0.2 } as const;
 /** Mímesis (mimesis.ts): aos 15, o filho com vínculo de 45 ou mais e pouca mágoa pega o costume que viu duas vezes ou mais, desde o nascimento, se ele foi ao menos um terço dos exemplos. */
 export const MIMESIS = { idade: 15, desde: 0, vinculo: 45, magoa: 25, vezes: 2, parte: 0.3 } as const;
 /** Krisis (krisis.ts): menos de 8 ms por letra (até 2,5 s) não dá para ler; a partir da segunda vez, a chance cai 30% por vez, até um terço. */

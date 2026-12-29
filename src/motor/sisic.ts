@@ -5,7 +5,7 @@
 
 import { type Compra, contarLotes, cotar, percentual, deliberarControle, disponivelParaCapital, caminhoDoDono, metaDoGrupo } from './controle.ts';
 import { empresasDe, parteNasEmpresas } from './campos.ts';
-import { caixaDoAno, capitalDaNova, porCapitalParaTrabalhar, retornoDoLancamento } from './capital.ts';
+import { caixaDoAno, capitalDaNova, porCapitalParaTrabalhar, retornoDaObra, retornoDoLancamento } from './capital.ts';
 import { PASTAS, CADEIRAS } from './fronteiras.ts';
 import { cadeira, descobriu } from './laboratorio.ts';
 import { construirLaboratorio, custoDoLaboratorio, laboratoriosNovos, motivoDoLaboratorio, previsaoDaCiencia, ritmoDosLaboratorios, verbaDaCiencia } from './ciencia.ts';
@@ -396,7 +396,7 @@ export function anoDoSisic(e: EstadoVida, c: Conteudo, grupo: readonly Entidade[
         .sort((a,b)=>b.saldo-a.saldo)[0]?.f;
       if (fracao) {
         const custo = custoDaObra(c, x, fracao, e);
-        propor({ tipo: 'expandir', empresa: id, fracao }, custo, n.capacidade * (contribuicao * Math.min(fracao,filaSegura) - eco.fixo*fracao) * .75 / Math.max(1,custo),
+        propor({ tipo: 'expandir', empresa: id, fracao }, custo, retornoDaObra(e, c, x, fracao, contribuicao, filaSegura),
           (ceo === x.nome ? aEmpresa(x, 'A') : ceo + ', ' + aEmpresa(x, 'da') + ',') + ' informou que ' + pedidosDiante(ocupacao) + '. Jeferson Bezerra quis crescer ' + pct(fracao));
       }
     }

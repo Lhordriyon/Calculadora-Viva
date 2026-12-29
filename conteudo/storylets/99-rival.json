@@ -22,14 +22,14 @@
         "max": 90
       }
     },
-    "texto": "{ator}, {ator:o diretor|a diretora} que toca a empresa com você, fecha a porta da sala e abre a planilha: \"Minha proposta é {ator.proposta}.\" [O café esfria entre os dois|O ar-condicionado faz o único barulho da sala|Lá fora, alguém ri alto demais para uma terça-feira].",
+    "texto": "{ator}, {ator:o diretor|a diretora} que toca a empresa com você, fecha a porta da sala e abre a planilha: \"Minha proposta é {ator.proposta}.\" [O café esfria entre os dois|O ar-condicionado faz o único barulho da sala|Lá fora, alguém ri alto demais para uma terça-feira|A célula mais importante está pintada de amarelo|O celular {ator:dele|dela} vibra duas vezes, e ninguém atende|Há três versões da planilha, e esta se chama \"final mesmo\"|A caneta {ator:dele|dela} já está sem tampa|Do corredor, dá para ouvir a impressora pensando].",
     "resumo": "ouviu a proposta de {ator.quem} para a empresa",
     "escolhas": [
       {
         "texto": "Seguir a proposta",
         "resumo": "seguiu a proposta de {ator.quem} para a empresa",
         "resultado": {
-          "texto": "{ator} sai da sala já ligando para alguém. Na empresa, as coisas começam a andar do jeito {ator:dele|dela}.",
+          "texto": "[{ator} sai da sala já ligando para alguém.|{ator} agradece com a cabeça e sai antes que você mude de ideia.|\"Então está feito\", e estava: metade já vinha andando.|O e-mail para a equipe sai em quatro minutos. Estava escrito.] Na empresa, as coisas começam a andar do jeito {ator:dele|dela}.",
           "efeitos": {
             "proposta": true
           }
@@ -39,7 +39,7 @@
         "texto": "Recusar: vai do seu jeito",
         "resumo": "recusou a proposta de {ator.quem} e fez do seu jeito",
         "resultado": {
-          "texto": "{ator} fecha a planilha sem discutir. Anota alguma coisa no caderno, e você finge que não viu.",
+          "texto": "{ator} fecha a planilha sem discutir. [Anota alguma coisa no caderno, e você finge que não viu.|Guarda a caneta no bolso, devagar.|\"A empresa é sua\", e saiu educado demais.|Na porta, pergunta se pode deixar o arquivo na pasta, por via das dúvidas.]",
           "efeitos": {
             "proposta": false
           }
@@ -370,7 +370,7 @@
       ]
     },
     "texto": "Chegou uma notificação: {ator.negocio} diz que a sua marca copia a dela, \"induzindo o consumidor ao erro\". Você compara as duas logos lado a lado e, honestamente, já não sabe.",
-    "resumo": "foi processado por {ator.quem} por causa da marca",
+    "resumo": "foi processad{o|a} por {ator.quem} por causa da marca",
     "escolhas": [
       {
         "texto": "Brigar na Justiça",

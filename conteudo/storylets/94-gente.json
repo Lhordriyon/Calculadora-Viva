@@ -643,7 +643,7 @@
     "id": "assalto_na_rua",
     "idade": [16, 85],
     "condicoes": { "lugar.capital": true },
-    "peso": 20,
+    "peso": 33,
     "repetivel": true,
     "intervalo": 12,
     "texto": "Levaram seu celular na saída do [metrô|ponto de ônibus|caixa eletrônico], numa moto, em dois segundos. Ficou o susto, a mão tremendo e o boletim de ocorrência para fazer.",

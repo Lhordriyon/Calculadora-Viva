@@ -62,6 +62,8 @@ export interface Ocupacao {
 export interface ItemAgenda {
   evento: string;
   ano: number;
+  /** O ano em que a história devia ter vindo, quando a fila já a adiou (diretor.ts): conta o atraso. */
+  desde?: number;
   origem: number | null;
   ator?: string;
   /** Quem contou (a revelação de um segredo, segredos.ts): o texto do storylet chama essa pessoa de {fonte}. */
@@ -252,6 +254,8 @@ export interface Dinastia {
   geracao: number;
   /** Do fundador ao pai ou mãe de quem joga agora. */
   antepassados: Antepassado[];
+  /** Os marcos que o grupo já tinha alcançado quando passou a quem herdou: não são conquista de quem chegou depois. */
+  marcos?: string[];
 }
 
 /**

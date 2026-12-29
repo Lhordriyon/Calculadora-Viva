@@ -5,7 +5,7 @@
       22,
       90
     ],
-    "peso": 2500,
+    "peso": 3200,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -350,7 +350,7 @@
         "min": 5
       }
     },
-    "texto": "Josias, do turno da noite, passou no curso técnico. A aula é às sete da noite, e o turno também. Ele não pediu nada. Só deixou o papel da matrícula em cima da bancada, onde você passa.",
+    "texto": "Josias, do turno da noite, passou no curso técnico. A aula é às sete da noite, e o turno também. Não reclamou nem pediu. Só deixou o papel da matrícula em cima da bancada, onde você passa.",
     "resumo": "achou na bancada a matrícula de quem trabalhava à noite",
     "escolhas": [
       {
@@ -491,7 +491,7 @@
       20,
       85
     ],
-    "peso": 22,
+    "peso": 51,
     "condicoes": {
       "ator.idade": {
         "min": 18
@@ -1047,7 +1047,7 @@
       25,
       85
     ],
-    "peso": 32,
+    "peso": 65,
     "tensao": 1,
     "texto": "Reunião do bairro, doze cadeiras e nove pessoas. Falta luz na rua de baixo, onde a escola solta a turma da noite. Você disse isso em voz alta, e a secretária escreveu o seu nome do lado, na ata: “responsável”.",
     "resumo": "virou responsável pela luz da rua de baixo",
@@ -1151,7 +1151,7 @@
     "id": "a_data_na_ata",
     "apenasAgendado": true,
     "texto": "O prazo dos outros dez postes venceu na sexta. A primeira metade da rua está acesa. Na outra metade, a turma da noite anda no meio do asfalto. Alguém pôs a cópia da ata debaixo da sua porta, com o seu nome sublinhado.",
-    "resumo": "foi cobrado pelos dez postes que faltavam",
+    "resumo": "foi cobrad{o|a} pelos dez postes que faltavam",
     "escolhas": [
       {
         "texto": "Ir à reunião e dizer por que atrasou",

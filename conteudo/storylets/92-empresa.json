@@ -203,7 +203,7 @@
       "empresa.valor": { "min": 200000000 },
       "semMarcas": ["empresa.na_bolsa", "pais.recessao", "pais.crise"]
     },
-    "peso": 2500,
+    "peso": 15000,
     "texto": "Os bancos dizem que {empresa:o|a} {empresa} já pode abrir capital: [sino tocado na bolsa|foto da família no telão|um prospecto de quatrocentas páginas]. Vender ações ao público rende uma fortuna, e um mundo de olhos em cima.",
     "resumo": "teve a chance de levar a própria empresa para a bolsa",
     "escolhas": [
@@ -481,7 +481,7 @@
     "id": "capa_de_revista", "situacao": "negocio",
     "idade": [25, 95],
     "condicoes": { "empresa.valor": { "min": 5000000000 } },
-    "peso": 2500,
+    "peso": 15000,
     "texto": "Uma revista de negócios pôs você na capa: {empresa:o|a} {empresa} passou de R$ 5 bilhões. [Seu tio imprimiu a capa e emoldurou.|O grupo da família mandou figurinha de unicórnio.|Um ex-professor mandou mensagem dizendo que sempre soube.]",
     "resumo": "virou capa de revista com a própria empresa",
     "escolhas": [

@@ -78,7 +78,7 @@
   {
     "id": "caixa_sobrando", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 2500,
+    "peso": 5700,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "empresa.caixa": { "min": 3000000 }, "empresa.lucro": { "min": 0 }, "empresa.retirada": { "max": 0.2 } },
@@ -150,7 +150,7 @@
   {
     "id": "greve_do_piso", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 2500,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "empresa.salario": "piso", "empresa.funcionarios": { "min": 12 } },
@@ -307,7 +307,7 @@
   {
     "id": "imposto_do_ano", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 2500,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 10,
     "condicoes": { "empresa.impostos": { "min": 500000 } },
@@ -366,7 +366,7 @@
   {
     "id": "receita_recorde", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 2500,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "empresa.receita": { "min": 20000000 }, "empresa.lucro": { "min": 1 } },
@@ -402,7 +402,7 @@
   {
     "id": "a_engenheira_saiu", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 27,
+    "peso": 36,
     "condicoes": { "empresa.pd": { "max": 0.001 }, "empresa.qualidade": { "max": 45 } },
     "texto": "A melhor engenheira {empresa:do|da} {empresa} pediu demissão. Disse que foi para uma empresa \"que ainda pesquisa alguma coisa\".",
     "resumo": "perdeu a melhor engenheira {empresa:do|da} {empresa}",
@@ -428,7 +428,7 @@
   {
     "id": "ninguem_conhece", "situacao": "negocio",
     "idade": [18, 95],
-    "peso": 33,
+    "peso": 64,
     "condicoes": { "empresa.marketing": { "max": 0.001 }, "empresa.marca": { "max": 40 } },
     "texto": "Numa feira do setor, ninguém tinha ouvido falar {empresa:do|da} {empresa}. Um cliente em potencial confundiu com uma marca de detergente.",
     "resumo": "descobriu que ninguém conhecia {empresa}",

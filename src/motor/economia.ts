@@ -293,7 +293,8 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
     fluxos.push({ campo: 'dinheiro', d: -gasto, p: 'mercado', r: 'padrao' });
   }
   if (e.idade >= IDADE_GASTO_VELHICE) {
-    const gasto = gastoDaVelhice(patrimonio);
+    const doPais = e.entidades['pais']?.n;
+    const gasto = gastoDaVelhice(patrimonio, doPais?.['pib'] && doPais['populacao'] ? doPais['pib'] / doPais['populacao'] : Infinity);
     n['dinheiro'] = (n['dinheiro'] ?? 0) - gasto;
     fluxos.push({ campo: 'dinheiro', d: -gasto, p: 'mercado', r: 'velhice' });
   }

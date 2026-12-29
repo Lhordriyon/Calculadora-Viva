@@ -384,7 +384,7 @@
       73,
       97
     ],
-    "peso": 19,
+    "peso": 29,
     "tensao": 2,
     "condicoes": {
       "algumaMarca": [
@@ -530,7 +530,7 @@
       72,
       95
     ],
-    "peso": 24,
+    "peso": 36,
     "tensao": 2,
     "ator": [
       "filho"
@@ -616,7 +616,7 @@
       68,
       94
     ],
-    "peso": 19,
+    "peso": 20,
     "tensao": 2,
     "condicoes": {
       "semMarcas": [
@@ -882,7 +882,7 @@
       70,
       99
     ],
-    "peso": 20,
+    "peso": 25,
     "tensao": 2,
     "trechos": {
       "barra": [
@@ -1051,7 +1051,7 @@
       66,
       92
     ],
-    "peso": 1200,
+    "peso": 2500,
     "tensao": 2,
     "ator": [
       "filho"
@@ -1166,7 +1166,7 @@
       65,
       90
     ],
-    "peso": 220,
+    "peso": 360,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1226,7 +1226,7 @@
       68,
       96
     ],
-    "peso": 23,
+    "peso": 42,
     "tensao": 2,
     "ator": [
       "filho"
@@ -1285,7 +1285,7 @@
       70,
       97
     ],
-    "peso": 12,
+    "peso": 25,
     "tensao": 2,
     "condicoes": {
       "semMarcas": [
@@ -1342,7 +1342,7 @@
       68,
       96
     ],
-    "peso": 18,
+    "peso": 20,
     "tensao": 2,
     "texto": "O ônibus de excursão para a cidade onde você nasceu sai às seis. São onze horas de estrada, com parada para banheiro a cada duas, votadas em assembleia.",
     "resumo": "pensou em voltar à cidade onde nasceu",
@@ -1573,7 +1573,7 @@
       66,
       96
     ],
-    "peso": 87,
+    "peso": 120,
     "tensao": 2,
     "ator": [
       "amor"

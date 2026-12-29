@@ -190,7 +190,7 @@
     ]
   },
   {
-    "id": "vida_depois_da_condenacao", "peso": 450,
+    "id": "vida_depois_da_condenacao", "peso": 540,
     "idade": [25, 95],
     "condicoes": { "marcas": ["condenado"] },
     "texto": "Anos depois da condenação, um canal de podcast convida você para \"contar tudo\". O cachê é bom, e a audiência, enorme.",
@@ -480,7 +480,7 @@
   },
   {
     "id": "depois_do_cargo",
-    "peso": 130,
+    "peso": 250,
     "idade": [25, 99],
     "condicoes": { "algumaMarca": ["derrubado", "renunciou", "ex_politico"], "cargo": "" },
     "texto": "Fora do poder, você recebe convites para palestras, livros e um conselho de empresa que paga bem para você não fazer nada.",
@@ -566,7 +566,7 @@
   },
   {
     "id": "cade_investiga", "situacao": "negocio",
-    "peso": 2500, "idade": [25, 95],
+    "peso": 15000, "idade": [25, 95],
     "condicoes": { "marcas": ["empresa.truste"], "empresa.pais": false },
     "texto": "O órgão de defesa da concorrência abriu investigação contra {empresa:o|a} {empresa}: depois de tantas compras, ela domina o mercado. Pode haver multa ou divisão da empresa.",
     "resumo": "teve a empresa investigada por monopólio",
@@ -610,7 +610,7 @@
   },
   {
     "id": "jornal_e_o_aliado",
-    "peso": 2500, "idade": [25, 95],
+    "peso": 14000, "idade": [25, 95],
     "condicoes": { "algumaMarca": ["jornal", "emissora", "radio"] },
     "repetivel": true,
     "intervalo": 5,
@@ -663,7 +663,7 @@
   },
   {
     "id": "o_bicho_herdeiro",
-    "peso": 367,
+    "peso": 810,
     "idade": [25, 99],
     "condicoes": { "testamento": "pet", "pet.vivo": true, "marcas": ["caramelo"] },
     "texto": "O advogado liga, constrangido: para deixar tudo para {pet}, a lei pede um fundo, um tutor e um relatório anual sobre a ração.",

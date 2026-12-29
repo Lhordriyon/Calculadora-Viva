@@ -11,6 +11,12 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **O que não existe mais não dá notícia** (`condicoes.ts`, I-452): a engenheira da empresa que fechou não pede demissão quatro anos depois.
 - **Quem foi embora foi embora** (`familia.ts`, `storylets.ts`, I-453, I-454): o pai que sumiu não reclama do seu jeito de falar, a irmã de outro país não pede ajuda na mudança de sábado, e quem rompeu com você só volta em cena que conta com o rompimento.
 - **A faculdade paga pela família sai do bolso da família** (`faculdade.ts`, I-455). Quando o dinheiro deles acaba, o boleto muda de nome. A greve da federal não para a particular.
+- **Quem herda manda no que herdou** (`acordo.ts`, I-463). Com 48% da holding, o grupo ficava trinta anos sem dono e sem aviso. A família assina um acordo de acionistas, e as ações voltam quando quem assinou morre. A dinastia de teste passou de lucro quase zero, aos 80 anos de quem herdou, para 0,8% do PIB por ano.
+- **A obra é julgada pelo que rende, e oito unidades não são o fim** (`capital.ts`, `governanca.ts`, I-466, I-467). Em oito sorteios da mesma herança, o lucro médio do grupo subiu 22%.
+- **O mundo tem a vez dele** (`diretor.ts`, I-469). Uma vida adulta via 4 das 615 cenas do mundo, porque todas as outras filas passavam na frente. Agora vê perto de 8, e em 240 vidas apareceram 375 cenas diferentes, no lugar de 260.
+- **O que o grupo já tinha feito não é conquista de quem chegou depois** (`lugar.ts`, `poder.ts`, I-464); **o cuidado da velhice tem teto** (`regras.ts`, I-465); **a concorrente não tem o nome da sua empresa** (`empresa.ts`, I-468).
+- **O banco não empresta três bilhões** (`storylets.ts`, I-471): a compra que não cabe diz quanto falta e onde está o resto do dinheiro. Antes, ela ia para o cheque especial e sujava o nome de quem tinha as empresas.
+- **A história marcada tem prazo** (`diretor.ts`, I-472): as que atrasavam mais de cinco anos eram 7,9% e agora são 0,7%.
 - **O dono fecha o negócio, não perde o emprego** (I-456), e quem vive do que tem não se aposenta (I-459).
 - **O país não esquece porque alguém herdou** (`pais.ts`, I-457): as eleições seguidas e o cansaço do governo atravessam a herança.
 - **Anos sem se falar são anos sem se falar** (I-458): receber a última parcela e contar a viagem contam como conversa.

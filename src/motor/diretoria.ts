@@ -132,6 +132,10 @@ export function textoDaProposta(e: EstadoVida, op: Operacao): string {
       return `emitir ações novas para a obra, porque os pedidos passam do que a estrutura entrega e ações não cobram juro (a sua parte cai para ${pct((empresaDe(e)?.n['participacao'] ?? 1) * (1 - BOLSA.emissao))})`;
     case 'lobby':
       return 'contratar lobby contra os impostos do país, porque o imposto come a margem';
+    case 'lancar': {
+      const emp = empresaDe(e);
+      return `lançar um produto novo, porque o de hoje tem ${emp ? idadeDoProduto(e, emp) : 0} anos e está ficando velho`;
+    }
     case 'exportar':
       return `começar a vender para ${e.entidades[op.para]?.nome ?? 'fora'}, porque é quem mais gosta da gente lá fora`;
     default:

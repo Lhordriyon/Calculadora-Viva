@@ -350,7 +350,7 @@
     "id": "sociedade_amigo",
     "idade": [28, 45],
     "condicoes": { "marcas": ["leal"], "amigo.vivo": true, "amigo.mora_longe": false },
-    "peso": 2500,
+    "peso": 4100,
     "texto": "{amigo} aparece com uma proposta: abrir junt{nos:os|as} [uma hamburgueria artesanal|uma oficina mecânica|um pet shop]. \"Você foi a única pessoa que me defendeu no recreio\", diz.",
     "resumo": "recebeu uma proposta de sociedade de {amigo}",
     "escolhas": [
@@ -403,7 +403,7 @@
   {
     "id": "chefe_amigo",
     "idade": [28, 50],
-    "peso": 2500,
+    "peso": 6100,
     "condicoes": { "marcas": ["zoou_amigo"], "amigo.vivo": true },
     "texto": "Primeiro dia no emprego novo. Entra na sala {amigo:o novo diretor|a nova diretora}: é {amigo}, de quem você riu no recreio.",
     "resumo": "descobriu que {amigo}, de quem riu no recreio, era {amigo:seu novo chefe|sua nova chefe}",
@@ -436,7 +436,7 @@
   {
     "id": "reencontro_paixao",
     "idade": [36, 58],
-    "peso": 2500,
+    "peso": 13000,
     "condicoes": { "marcaHa": [{ "marca": "primeiro_amor", "min": 20 }] },
     "texto": "{paixao} curtiu uma foto sua [de muitos anos atrás|de quando você ainda tinha franja|da festa junina da escola] e mandou um \"oi, sumid{o|a}\".",
     "resumo": "recebeu uma mensagem de {paixao}, o primeiro amor",
@@ -735,7 +735,7 @@
     "id": "crise_40",
     "onde": "qualquer",
     "idade": [39, 44],
-    "peso": 230,
+    "peso": 270,
     "texto": "Fez {idade}. Você se pega olhando [motos|cursos de bartender|passagens só de ida|anúncios de terreno na praia] e se perguntando se é só isso.",
     "resumo": "teve a crise dos quarenta",
     "escolhas": [
@@ -837,7 +837,7 @@
   {
     "id": "rebaixamento",
     "idade": [25, 75],
-    "peso": 2500,
+    "peso": 2700,
     "condicoes": { "marcas": ["torcedor"] },
     "texto": "Seu time foi rebaixado para a segunda divisão. O grupo dos torcedores está de luto; o dos rivais, em festa.",
     "resumo": "viu o time do coração ser rebaixado",
@@ -949,7 +949,7 @@
     "id": "fim_carreira",
     "idade": [32, 37],
     "condicoes": { "marcas": ["profissional"] },
-    "peso": 2500,
+    "peso": 15000,
     "texto": "Seu joelho começou a reclamar mais que a torcida adversária. Talvez seja hora de pendurar as chuteiras.",
     "resumo": "chegou ao fim da carreira no futebol",
     "escolhas": [

@@ -152,9 +152,9 @@ export function nomeDaEmpresa(e: EstadoVida, setor: DefSetor | undefined, sobren
     .replaceAll('{o|a}', eu.genero === 'f' ? 'a' : 'o');
 }
 
-/** Um nome que nenhuma outra empresa de quem joga usa (duas "Silva Tech" no mesmo grupo confundem a história). */
+/** Um nome que nenhuma outra empresa usa, do grupo ou da concorrência: a "Metalúrgica Silva" quis comprar a concorrente "Metalúrgica Silva". */
 function nomeNovo(e: EstadoVida, setor: DefSetor | undefined): string {
-  const usados = new Set(empresasDe(e).map((x) => x.nome));
+  const usados = new Set(Object.values(e.entidades).filter((x) => x.tipo === 'empresa').map((x) => x.nome));
   let nome = nomeDaEmpresa(e, setor);
   for (let i = 0; i < 3 && usados.has(nome); i++) nome = nomeDaEmpresa(e, setor);
   return usados.has(nome) ? `${nome} ${empresasDe(e).length + 1}` : nome;

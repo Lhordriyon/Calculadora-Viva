@@ -68,7 +68,7 @@
     "intervalo": 8,
     "peso": 1400,
     "texto": "Saiu o edital grande da ciência, e o seu antigo laboratório quer você no projeto: dinheiro de verdade, prazo de três semanas e um formulário de quarenta páginas.",
-    "resumo": "foi chamado para o edital grande da ciência",
+    "resumo": "foi chamad{o|a} para o edital grande da ciência",
     "escolhas": [
       {
         "texto": "Escrever o projeto ambicioso",

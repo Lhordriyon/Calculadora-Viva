@@ -144,10 +144,14 @@ const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== u
  * e passa na frente das que ainda podem esperar. Sem isto, quatro em cada dez histórias marcadas morriam na fila (I-415).
  */
 function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
+  if (atrasoDe(e, a) >= AGON.atrasoQueApressa) return true;
   const vence = c.porId.get(a.evento)?.vence;
   const marcada = entradaDe(e, a.origem)?.ano;
   return vence !== undefined && marcada !== undefined && e.ano - marcada >= vence;
 }
+
+/** Há quantos anos a história marcada espera na fila, além do ano que era o dela. */
+const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefined ? 0 : e.ano - a.desde);
 
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
 const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca']);
@@ -222,7 +226,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
-  if (anosDeFila(e, c) >= AGON.filaCede && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+  if ((anosDeFila(e, c) >= AGON.filaCede || mundoEsperando(e, c)) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     const deHoje = semFila(e, c, memoria, dePersonagens);
     if (deHoje) return deHoje;
   }
@@ -250,6 +254,12 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
       e.agenda.splice(e.agenda.indexOf(item), 1);
       continue;
     }
+    // O dia seguinte que chega oito anos depois não é mais o dia seguinte (I-472): uma em cada treze marcadas atrasava mais
+    // de cinco anos, e a sessão de terapia do luto chegava dezesseis anos depois do luto.
+    if (atrasoDe(e, item) > AGON.atrasoQueEncerra) {
+      e.agenda.splice(e.agenda.indexOf(item), 1);
+      continue;
+    }
     // O que chega a toda vida sem ninguém pedir (a máquina nova, o casamento do irmão): quem leu há pouco fica com a linha, e o ano é de outra história.
     if (s?.soNova && lidaHaPouco(memoria, s.id)) {
       e.agenda.splice(e.agenda.indexOf(item), 1);
@@ -264,7 +274,10 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
       // Outro vem antes, ou a história só cabe no Brasil e quem joga está fora: fica para depois. Muitos anos fora, e ela já não é de ninguém.
       const marcada = entradaDe(e, item.origem)?.ano;
       if (marcada !== undefined && !cabeAqui(s, e) && e.ano - marcada > ANOS_ESPERANDO_A_VOLTA) e.agenda.splice(e.agenda.indexOf(item), 1);
-      else item.ano = e.ano + 1;
+      else {
+        item.desde ??= item.ano;
+        item.ano = e.ano + 1;
+      }
     } else {
       e.agenda.splice(e.agenda.indexOf(item), 1);
     }
@@ -288,6 +301,26 @@ function anosDeFila(e: EstadoVida, c: Conteudo): number {
   return anos;
 }
 
+/** A cena do mundo: o evento que não tem data, situação nem hábito por trás, com ou sem alguém da vida no papel. A pessoa que age por conta própria (`npc`) tem a vez dela. */
+const doMundo = (s: Storylet): boolean =>
+  !s.marco && !s.apenasAgendado && !s.cobra && s.situacao === undefined && (s.tipo === undefined || s.tipo === 'evento') && s.condicoes?.['pais.eleicao'] !== true;
+
+/**
+ * O mundo também tem vez (I-469): depois de `AGON.mundoEspera` anos adultos sem uma cena dele, o próximo ano sem data
+ * marcada é dele. As filas (as marcadas, a situação, o costume, o negócio, as pessoas) passavam todas na frente, e uma
+ * vida inteira via quatro das seiscentas cenas: nenhum peso salva quem está na última fila.
+ */
+function mundoEsperando(e: EstadoVida, c: Conteudo, anos: number = AGON.mundoEspera): boolean {
+  if (e.idade < 18 + anos) return false;
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ano < e.ano - anos) return true;
+    const s = h.ref === undefined ? undefined : c.porId.get(h.ref);
+    if (s && doMundo(s)) return false;
+  }
+  return true;
+}
+
 /** A história do ano sem a fila: o marco, a pessoa em crise, a situação dura, o sorteio. */
 function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
@@ -306,11 +339,17 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // 3c. Ano de eleição: a urna tem a vez dela. No sorteio com o resto da vida, quem vota de quatro em quatro anos votava uma vez.
   const urna = candidatosDe(daIdade.filter((s) => s.condicoes?.['pais.eleicao'] === true && s.situacao !== 'urna'), e, memoria, 'diretor', () => false);
   if (urna.length > 0 && aleatorio(e.rng) < VEZ_DA_URNA) return sortearPorSaliencia(e, urna);
+  // O negócio e as posses (I-450): a vez de quem tem o que administrar.
+  // Mas nem ela deixa o mundo esperar demais: quem tem uma empresa ainda mora numa rua.
+  if (situacao.length > 0 && !mundoEsperando(e, c, AGON.mundoNaoEspera)) return sortearPorSaliencia(e, situacao);
+  if (mundoEsperando(e, c)) {
+    const mundo = candidatosDe(daIdade.filter(doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (mundo.length > 0) return sortearPorSaliencia(e, mundo);
+  }
+  if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
   // A vida lembra o que quem joga vem fazendo: a cena que cobra o costume disputava com o mundo inteiro e sumia a cada cena nova.
   const lembrancas = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
   if (lembrancas.length > 0 && aleatorio(e.rng) < VEZ_DO_COSTUME) return sortearPorSaliencia(e, lembrancas);
-  // O negócio e as posses (I-450): a vez de quem tem o que administrar.
-  if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
   // 4. Sorteio pelo ritmo da idade, entre eventos e iniciativas de personagens.
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;
   // Quem está na sua vida e resolveu agir tem a vez dele: disputar com as centenas de cenas do mundo, uma por uma, fazia

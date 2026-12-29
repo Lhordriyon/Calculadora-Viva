@@ -29,7 +29,7 @@
   },
   {
     "id": "paciente_famoso",
-    "peso": 150,
+    "peso": 160,
     "idade": [22, 75],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem", "psicologo", "dentista", "veterinario"] },
     "texto": "Um paciente muito famoso aparece no seu plantão, de boné e óculos escuros. Um portal de fofoca oferece dinheiro por uma foto do prontuário.",
@@ -60,7 +60,7 @@
   },
   {
     "id": "cliente_duvidoso",
-    "peso": 2500, "idade": [24, 70],
+    "peso": 15000, "idade": [24, 70],
     "condicoes": { "carreira": ["advogado", "contador", "analista_investimentos"] },
     "texto": "Um cliente de terno caro quer contratar você para \"proteger o patrimônio\" de uma empresa com sede numa ilha que você nunca ouviu falar. Paga adiantado e em dólar.",
     "resumo": "decidiu sobre um cliente duvidoso",
@@ -149,7 +149,7 @@
   },
   {
     "id": "ocorrencia_perigosa",
-    "peso": 2500,
+    "peso": 4500,
     "idade": [18, 60],
     "condicoes": { "carreira": ["policial", "bombeiro", "militar"] },
     "repetivel": true,
@@ -181,7 +181,7 @@
     ]
   },
   {
-    "id": "deploy_de_sexta", "peso": 2500,
+    "id": "deploy_de_sexta", "peso": 7900,
     "idade": [20, 65],
     "condicoes": { "carreira": ["programador", "cientista_dados"] },
     "repetivel": true,
@@ -213,7 +213,7 @@
     ]
   },
   {
-    "id": "proposta_em_dolar", "peso": 2500,
+    "id": "proposta_em_dolar", "peso": 2600,
     "idade": [22, 60],
     "condicoes": {
       "carreira": ["programador", "cientista_dados", "engenheiro", "arquiteto"],
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "id": "aluno_impossivel", "peso": 2500,
+    "id": "aluno_impossivel", "peso": 6500,
     "idade": [22, 70],
     "condicoes": { "carreira": ["professor", "professor_universitario", "pesquisador"] },
     "repetivel": true,
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "id": "pane_no_voo", "peso": 2500,
+    "id": "pane_no_voo", "peso": 15000,
     "idade": [24, 65],
     "condicoes": { "carreira": "piloto" },
     "texto": "Pane num motor a trinta e cinco mil pés, com duzentas pessoas a bordo. O copiloto olha para você.",
@@ -301,7 +301,7 @@
   },
   {
     "id": "final_da_copa",
-    "peso": 2500,
+    "peso": 5300,
     "idade": [18, 37],
     "condicoes": { "carreira": "jogador_futebol", "nivel": { "min": 2 } },
     "texto": "Final da Copa do Mundo, pênaltis, cinco a cinco. O técnico aponta para você.",
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "id": "turne_nacional", "peso": 2500,
+    "id": "turne_nacional", "peso": 4100,
     "idade": [18, 70],
     "condicoes": { "carreira": "cantor", "nivel": { "min": 1 } },
     "texto": "Turnê por trinta cidades em quarenta dias. O empresário diz que é agora ou nunca; a sua garganta diz que é nunca.",
@@ -535,7 +535,7 @@
   },
   {
     "id": "cliente_perdeu_tudo",
-    "peso": 2500,
+    "peso": 13000,
     "idade": [22, 75],
     "condicoes": { "carreira": ["analista_investimentos", "bancario", "contador"] },
     "repetivel": true,
@@ -595,7 +595,7 @@
     ]
   },
   {
-    "id": "obra_atrasada", "peso": 2500,
+    "id": "obra_atrasada", "peso": 12000,
     "idade": [20, 70],
     "condicoes": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] },
     "repetivel": true,
@@ -622,7 +622,7 @@
     ]
   },
   {
-    "id": "promocao_em_outra_cidade", "peso": 2500,
+    "id": "promocao_em_outra_cidade", "peso": 3000,
     "idade": [25, 60],
     "condicoes": {
       "carreira": [

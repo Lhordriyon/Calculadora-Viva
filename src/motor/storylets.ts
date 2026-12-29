@@ -14,7 +14,8 @@ import { tipoDe } from './conteudo.ts';
 import { contexto, fixarTrechos } from './contexto.ts';
 import { comRepeticao, decidir, porqueDaResposta, valorDoPedido, type Decisao } from './decisao.ts';
 import { aplicarEfeitos, type ContextoEfeito } from './efeitos.ts';
-import { cabeAVista } from './bolso.ts';
+import { cabeAVista, faltaNaMao } from './bolso.ts';
+import { creditoNovo } from './contratos.ts';
 import { CENAS_DE_DOIS } from './eris.ts';
 import { custoDaRecompra, precoDaVenda, reorganizarGrupo, semComprador } from './empresa.ts';
 import { comViagem, escalaDe, naEscala } from './escala.ts';
@@ -235,11 +236,16 @@ function contato(e: EstadoVida, reg: Mudanca[], ...procurados: (string | undefin
   }
 }
 
-/** A venda de uma empresa da holding paga à holding (empresa.ts › receberPelaVenda): o desfecho diz onde o dinheiro caiu. */
-function paraOndeFoi(e: EstadoVida, reg: readonly Mudanca[]): string {
+/**
+ * A venda de uma empresa da holding paga à holding (empresa.ts › receberPelaVenda): o desfecho diz onde o dinheiro caiu. O
+ * texto que já dizia "na conta" passa a dizer o caixa certo, em vez de se desmentir na frase seguinte.
+ */
+export function comODestino(e: EstadoVida, reg: readonly Mudanca[], texto: string): string {
   const m = reg.find((x) => x.r === 'venda' && x.c.endsWith('.caixa') && (x.d ?? 0) > 0);
   const nome = m && e.entidades[m.c.split('.')[0]!]?.nome;
-  return nome ? ` O dinheiro foi para o caixa da ${nome}, a dona dela.` : '';
+  if (!nome) return texto;
+  const certo = texto.replace(/(R\$ [\d.,]+(?: \p{L}+)?(?: ca[íi]\p{L}+)?) na conta\b/u, (_m, valor: string) => `${valor} no caixa da ${nome}, a dona dela`);
+  return certo !== texto ? certo : `${texto} O dinheiro foi para o caixa da ${nome}, a dona dela.`;
 }
 
 /**
@@ -282,7 +288,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
     textos: { faz: tempoDesde(e, extras.causas?.[0]) },
   };
   // Ação de todo ano: o remate que esta vida já leu não volta.
-  const enxuto = (texto: string): string => (s.tipo === 'acao' ? semRemateVelho(e, texto) : texto);
+  const enxuto = (texto: string): string => (s.tipo === 'acao' || s.tipo === 'npc' ? semRemateVelho(e, texto) : texto);
   entrada.texto = extras.repeticao
     ? anoSeguido(e, s, ator, capitalizar(renderizar(s.resumo, contexto(e, op))))
     : enxuto(inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), contexto(e, op)))));
@@ -301,7 +307,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
       entrada.resposta = sim ? 'sim' : 'nao';
     }
     aplicarEfeitos(e, c, r.efeitos, ef);
-    entrada.resultado = enxuto(textoDoDesfecho(e, r, contexto(e, op))) + paraOndeFoi(e, reg);
+    entrada.resultado = comODestino(e, reg, enxuto(textoDoDesfecho(e, r, contexto(e, op))));
     if (r.resumo) resumo = r.resumo;
     morte ??= r.efeitos?.morte;
   }
@@ -361,6 +367,9 @@ function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: nu
   return seErrar >= 1000 && seErrar >= patrimonio * 0.2 ? `${texto} (risco de ${formatarDinheiro(seErrar)})` : texto;
 }
 
+/** O gasto que o cheque especial aguenta numa vida comum: até aqui, dá para escolher devendo. */
+const FIADO_DO_DIA_A_DIA = 20000;
+
 /** As opções de um cartão do ano: as de `opcoesDe`, com o preço no botão. A folha das jogadas mostra o preço do jeito dela. */
 function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ctx: ContextoTexto): OpcaoPendente[] {
   const eu = e.entidades['eu']!;
@@ -400,6 +409,19 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
     }
     return opcao;
   });
+  // O que passa do que se tem e do que o banco empresta não se compra (I-471). A compra de R$ 3 bilhões ia para o cheque
+  // especial e sujava, no ano seguinte, o nome de quem tinha as empresas. Criança não paga: quem paga é a família.
+  if (tipoDe(s) !== 'jogada' && e.idade >= 18) {
+    const aceito = Math.max(FIADO_DO_DIA_A_DIA, creditoNovo(e));
+    (s.escolhas ?? []).forEach((esc, i) => {
+      const custo = custoDaEscolha(esc);
+      if (!opcoes[i]!.disponivel || custo <= aceito || !opcoes.some((o, j) => j !== i && o.disponivel)) return;
+      const falta = faltaNaMao(e, Math.max(0, custo - aceito));
+      if (!falta) return;
+      opcoes[i]!.disponivel = false;
+      opcoes[i]!.motivo = faltaNaMao(e, custo)!;
+    });
+  }
   // Vender por mais do que qualquer um pode pagar não é opção (a não ser que fosse a única).
   (s.escolhas ?? []).forEach((esc, i) => {
     const motivo = opcoes[i]!.disponivel ? vendasDa(esc).map((v) => semQuemPague(e, v)).find((m) => m !== null) : undefined;
@@ -539,7 +561,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   guardarLacuna(e, s);
   // Pedir um tempo: a pergunta fica aberta até o prazo, e o silêncio também é uma resposta (prazos.ts).
   if (esc.espera) e.agenda.push({ evento: esc.espera.silencio, ano: e.ano + esc.espera.anos, origem: entrada.id, ...(ator ? { ator } : {}), responde: s.id });
-  entrada.resultado = textoDoDesfecho(e, resultado, ctx) + paraOndeFoi(e, reg);
+  entrada.resultado = comODestino(e, reg, textoDoDesfecho(e, resultado, ctx));
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   reorganizarGrupo(e, reg);

@@ -27,6 +27,7 @@ import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import { anoDoSaber, corpoNaEra } from './eras.ts';
 import { fatorDaVidaLonga } from './frentes.ts';
 import { anoDosHorizontes } from './horizontes.ts';
+import { acordoDaFamilia } from './acordo.ts';
 import { regraDaEmpresa } from './empresa.ts';
 import { confortoDosBens, regraDosBens } from './bens.ts';
 import { regraDasDividas } from './dividas.ts';
@@ -319,6 +320,8 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     // O valor da participação deve ficar no ano em que foi medido.
     // Multiplicar a alta passada pela participação de hoje reescreve a
     // história a cada fusão e perde as ordens lançadas em atas separadas.
+    // Quem herdou menos da metade precisa do voto da família antes de o grupo decidir o ano.
+    acordoDaFamilia(x.e);
     const temGrupo=x.e.entidades.empresa?.vivo !== false && !!x.e.entidades.empresa;
     const antes=temGrupo ? parteNasEmpresas(x.e) : 0;
     regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado, () => anoDosHorizontes(x.e, x.c, x.reg), x.fracaoInicio);

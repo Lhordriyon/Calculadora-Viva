@@ -257,7 +257,7 @@
     "id": "gerente_do_banco",
     "idade": [22, 85],
     "condicoes": { "eu.na_conta": { "min": 30000 }, "investido": { "max": 5000 } },
-    "peso": 42,
+    "peso": 82,
     "texto": "O gerente do banco ligou: viu {dinheiro} parados na sua conta e tem \"a solução ideal\", um título de capitalização e um fundo com taxa de 2% ao ano.",
     "resumo": "recebeu a ligação do gerente do banco com a solução ideal",
     "escolhas": [

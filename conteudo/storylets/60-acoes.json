@@ -840,6 +840,7 @@
     "condicoes": { "eu.na_conta": { "min": 2000 } },
     "trechos": {
       "guardou": [
+        { "se": { "eu.na_conta": { "min": 5000000 } }, "texto": "Você tirou uma parte do que estava parado na conta e pôs para render, [e o gerente do banco veio agradecer com café|depois de três reuniões e um gráfico|porque dinheiro parado também envelhece|e a inflação ficou com menos do que contava]." },
         { "se": { "eu.na_conta": { "min": 60000 } }, "texto": "Você tirou uma parte do que estava parado na conta e pôs para render, [antes que virasse vontade de trocar o sofá|numa conta que fingiu não existir|e a gerente do banco mudou de tom com você]." },
         { "texto": "Você separou uma parte de todo dinheiro que entrou, [antes de gastar com qualquer coisa|numa conta que fingiu não existir|com um aplicativo que te dava bronca]." }
       ]

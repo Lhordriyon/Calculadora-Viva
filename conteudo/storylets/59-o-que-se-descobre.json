@@ -169,7 +169,7 @@
       18,
       95
     ],
-    "peso": 73,
+    "peso": 81,
     "condicoes": {
       "pais.estudo_pulso": {
         "min": 4
@@ -222,7 +222,7 @@
       18,
       95
     ],
-    "peso": 2500,
+    "peso": 13000,
     "condicoes": {
       "pais.estudo_atlas": {
         "min": 5
@@ -469,7 +469,7 @@
       18,
       95
     ],
-    "peso": 2500,
+    "peso": 15000,
     "condicoes": {
       "pais.estudo_ciclo": {
         "min": 5

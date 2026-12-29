@@ -11,11 +11,11 @@
     20,
     92
   ],
-  "peso": 21,
+  "peso": 160,
   "motivos": [
     {
       "id": "magoa",
-      "peso": 75,
+      "peso": 500,
       "motor": "Lete",
       "se": {
         "ator.magoa": {
@@ -56,7 +56,7 @@
     },
     {
       "id": "casa",
-      "peso": 210,
+      "peso": 15000,
       "motor": "Thymos",
       "se": {
         "marcas": [
@@ -67,7 +67,7 @@
     },
     {
       "id": "viagem",
-      "peso": 165,
+      "peso": 4000,
       "motor": "Thymos",
       "se": {
         "marcas": [
@@ -95,7 +95,7 @@
         17,
         92
       ],
-      "peso": 336
+      "peso": 1200
     },
     {
       "id": "plano",
@@ -475,7 +475,7 @@
         "longe"
       ],
       "texto": "Pediu uma palavra sua. Você conhecia quem decidia, e {ator} conhecia você.",
-      "resumo": "foi procurado por {ator} para dar uma palavra com quem decide",
+      "resumo": "foi procurad{o|a} por {ator} para dar uma palavra com quem decide",
       "escolhas": [
         {
           "texto": "Dar a palavra",

@@ -14,6 +14,7 @@
  */
 import { delegar, sisicAtivo, mandatoDoConselho } from './mandato-sisic.ts';
 import { anoDoSisic } from './sisic.ts';
+import { contribuicaoDe, retornoDaObra } from './capital.ts';
 import type { Conteudo } from './conteudo.ts';
 import { deFora } from './concorrentes.ts';
 import { jogadasDoNegocio } from './diretoria.ts';
@@ -28,6 +29,7 @@ import { oPais } from './mundo-das-empresas.ts';
 import { custoDaObra } from './negocio.ts';
 import { fatorDaCidade, formaQueProduz, motivoParaNaoOperarUnidade, operarUnidade, unidadesDe, type OperacaoUnidade } from './unidades.ts';
 import { motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
+import { UNIDADES } from './regras.ts';
 import { formatarDinheiro } from './texto.ts';
 import { anoDaDupla, CRIVO, pedirADupla, retornoDe, sobADupla } from './valor.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -126,6 +128,24 @@ function crescimentoDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg
   const fila = capacidade > 0 ? (emp.n['demanda'] ?? 0) / capacidade : 0;
   const cidade = cidadeMaisBarata(e, c, emp);
   const temFilial = Object.values(e.entidades).some((x) => x.tipo === 'empresa' && x.vivo !== false && x.t['pais'] && donaDe(x) === refDaEmpresa(emp));
+  // Com todas as unidades que uma empresa comporta, crescer é ampliar as que existem: sem isto, a empresa parava de crescer
+  // para sempre, a dupla mandava o dinheiro e nada era construído (I-467).
+  const cheia = unidadesDe(e, emp).length >= UNIDADES.maximo;
+  const obra = (fracao: number): { feita: () => boolean; oQue: string } => {
+    if (cheia) {
+      const op: OperacaoNegocio = { tipo: 'expandir', empresa: emp.id, fracao };
+      return { oQue: `ampliar em ${Math.round(fracao * 100)}% as unidades que tem`, feita: () => motivoParaNaoOperarNegocio(e, c, op) === null && Boolean(operarNegocio(e, c, op, reg, emp.nome)) };
+    }
+    const op: OperacaoUnidade = { tipo: 'construirUnidade', empresa: emp.id, forma: formaQueProduz(c, emp), cidade: cidade ?? '', fracao };
+    return {
+      oQue: `${nomeDaUnidade()} em ${cidade}`,
+      feita: () => {
+        if (motivoParaNaoOperarUnidade(e, c, op) !== null) return false;
+        operarUnidade(e, c, op, reg, origem);
+        return true;
+      },
+    };
+  };
   const paisDaFilial = (): Parceiro | undefined => {
     const paises = c.mundo.estrangeiros.map((x) => ({ id: x.id, en: e.entidades[x.id] })).filter((x) => x.en && !x.en.q['sancao'] && (x.en.n['relacao'] ?? 0) >= 30);
     paises.sort((a, b) => (b.en!.n['relacao'] ?? 0) - (a.en!.n['relacao'] ?? 0));
@@ -154,17 +174,16 @@ function crescimentoDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg
       } else if (!r.aprovado) resumos.push(r.texto);
       return resumos;
     }
-    if (!jaExpandiu && fila >= 1 && (emp.n['obra'] ?? 0) <= 0 && cidade) {
-      const fracao = fila >= 1.5 ? 0.5 : 0.25;
-      const op: OperacaoUnidade = { tipo: 'construirUnidade', empresa: emp.id, forma: formaQueProduz(c, emp), cidade, fracao };
+    if (!jaExpandiu && fila >= 1.06 && (emp.n['obra'] ?? 0) <= 0 && cidade) {
+      const contribuicao = contribuicaoDe(e, c, emp);
+      const rende = (f: number): number => retornoDaObra(e, c, emp, f, contribuicao, fila - 1);
+      // O tamanho que mais rende para o grupo, e não o de maior percentual.
+      const fracao = [0.5, 0.25, 0.1].reduce((a, b) => ((rende(b) - CRIVO.retornoDaObra) * b > (rende(a) - CRIVO.retornoDaObra) * a ? b : a));
+      const o = obra(fracao);
       const custo = custoDaObra(c, emp, fracao, e);
-      // O retorno da obra: o que a empresa devolve sobre o que vale, com a fila que a estrutura nova vai atender.
-      const retorno = retornoDe(emp) * Math.min(1.3, fila);
-      const r = pedirADupla(e, c, emp, { oQue: `${nomeDaUnidade()} em ${cidade}`, custo, retorno, minimo: CRIVO.retornoDaObra }, reg, origem);
-      if (r.aprovado && motivoParaNaoOperarUnidade(e, c, op) === null) {
-        operarUnidade(e, c, op, reg, origem);
-        resumos.push(r.texto);
-      } else if (!r.aprovado) resumos.push(r.texto);
+      const retorno = rende(fracao);
+      const r = pedirADupla(e, c, emp, { oQue: o.oQue, custo, retorno, minimo: CRIVO.retornoDaObra }, reg, origem);
+      if (!r.aprovado || o.feita()) resumos.push(r.texto);
       return resumos;
     }
     if (!emp.t['pais'] && !temFilial && (emp.n['valor'] ?? 0) >= VALOR_DA_FILIAL && aleatorio(rng) < CHANCE_DA_FILIAL) {
@@ -186,11 +205,8 @@ function crescimentoDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg
   if (!jaExpandiu && fila >= 1.1 && (emp.n['obra'] ?? 0) <= 0 && cidade) {
     // O tamanho da obra pela fila: meia estrutura a mais com a fila grande, um quarto com a pequena, um décimo se o caixa só der isso.
     const fracao = [fila >= 1.5 ? 0.5 : 0.25, 0.25, 0.1].find((f) => custoDaObra(c, emp, f, e) <= caixa() * 0.5);
-    const op: OperacaoUnidade | undefined = fracao ? { tipo: 'construirUnidade', empresa: emp.id, forma: formaQueProduz(c, emp), cidade, fracao } : undefined;
-    if (op && motivoParaNaoOperarUnidade(e, c, op) === null) {
-      operarUnidade(e, c, op, reg, origem);
-      resumos.push(`construiu ${nomeDaUnidade()} em ${cidade}`);
-    }
+    const o = fracao ? obra(fracao) : undefined;
+    if (o?.feita()) resumos.push(cheia ? `mandou ${o.oQue}` : `construiu ${o.oQue}`);
   }
   // A filial lá fora: uma por empresa, no país de melhor relação, sem sanção.
   if (!emp.t['pais'] && !temFilial && (emp.n['valor'] ?? 0) >= VALOR_DA_FILIAL && aleatorio(rng) < CHANCE_DA_FILIAL) {

@@ -682,7 +682,7 @@ export const ETAPAS_DO_ANO = [
     nome: 'a economia de quem joga: inflação, juros, salário, imposto, gastos',
     le: [...TERRA_AQUI, 'lugar.exterior', 'eu.cursando', 'eu.nascimento', 'pessoa.vivo', 'pessoa.ausente', 'pessoa.rompido', 'pessoa.dinheiro', 'tit.valor', 'eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
       // O mercado comporta uma parte do PIB, dividida com o caixa que as holdings com a dupla do valor aplicam (campos.ts › parteQueCabe).
-      'pais.pib', 'pais.crise', 'pais.recessao', 'eu.tesouraria_v', 'eu.prioridade_v', 'empresa.caixa', 'empresa.holding',
+      'pais.pib', 'pais.populacao', 'pais.crise', 'pais.recessao', 'eu.tesouraria_v', 'eu.prioridade_v', 'empresa.caixa', 'empresa.holding',
       'empresa.pais', 'empresa.receita', 'empresa.lucro', 'empresa.divida', 'empresa.receber_v', 'empresa.dupla_do_valor', 'empresa.vivo'],
     // A mesada sai do bolso do pai ou da mãe.
     escreve: ['ano.fracaoInicio', 'ano.economia', 'ano.inflacao', ...BOLSO, 'ctr.*', 'pessoa.dinheiro'],
@@ -735,8 +735,8 @@ export const ETAPAS_DO_ANO = [
     id: 'promissorias',
     nome: 'os empréstimos entre pessoas: a parcela, o atraso que magoa, a quitação e o calote',
     // Quem emprestou e quem deve vão pelo número da pessoa (pessoa.pessoa); a notícia concorda com ela e com quem joga.
-    le: ['prm.*', ...BOLSO, 'ctr.*', 'pessoa.pessoa', 'pessoa.dinheiro', 'pessoa.vivo', 'pessoa.ausente', 'pessoa.nome', 'pessoa.genero', 'pessoa.magoa', 'pessoa.confianca', 'pessoa.vinculo', 'eu.genero'],
-    escreve: ['prm.*', ...BOLSO, 'ctr.*', 'pessoa.dinheiro', 'pessoa.magoa', 'pessoa.confianca', 'pessoa.vinculo'],
+    le: ['prm.*', ...BOLSO, 'ctr.*', 'pessoa.pessoa', 'pessoa.dinheiro', 'pessoa.vivo', 'pessoa.ausente', 'pessoa.nome', 'pessoa.genero', 'pessoa.magoa', 'pessoa.confianca', 'pessoa.vinculo', 'pessoa.sem_contato', 'eu.genero'],
+    escreve: ['prm.*', ...BOLSO, 'ctr.*', 'pessoa.dinheiro', 'pessoa.magoa', 'pessoa.confianca', 'pessoa.vinculo', 'pessoa.sem_contato'],
   },
   {
     id: 'privacao',
@@ -748,7 +748,7 @@ export const ETAPAS_DO_ANO = [
     id: 'corpo',
     nome: 'o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto',
     // As marcas (marcas.json) leem as qualidades de quem joga, todas.
-    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.mora_longe', 'pessoa.em_repouso', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
+    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.rompido', 'pessoa.mora_longe', 'pessoa.em_repouso', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
     escreve: ['eu.saude', 'eu.felicidade', 'eu.inteligencia', 'eu.aparencia', 'eu.sem_arriscar', 'agenda'],
   },
   {

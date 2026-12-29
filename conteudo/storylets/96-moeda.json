@@ -2,7 +2,7 @@
   {
     "id": "o_preco_remarcado",
     "idade": [16, 99],
-    "peso": 2500,
+    "peso": 8100,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "min": 6 } },
@@ -31,7 +31,7 @@
   {
     "id": "a_impressora_ligada",
     "idade": [18, 99],
-    "peso": 2500,
+    "peso": 14000,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "pais.pol_moeda": { "min": 2 } },
@@ -60,7 +60,7 @@
   {
     "id": "o_credito_sumiu",
     "idade": [18, 99],
-    "peso": 760,
+    "peso": 1100,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "max": -4 } },

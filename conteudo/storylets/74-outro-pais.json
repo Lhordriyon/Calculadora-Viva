@@ -159,7 +159,7 @@
         "min": 1
       }
     },
-    "peso": 180,
+    "peso": 230,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O chefe da cozinha viu você consertar a planilha da firma em dez minutos. \"O que você fazia no seu país?\" Você respondeu. Ele parou de cortar cebola.",
@@ -560,7 +560,7 @@
       90
     ],
     "onde": "fora",
-    "peso": 66,
+    "peso": 95,
     "tensao": 1.5,
     "texto": "Na última prateleira de um mercadinho, atrás do molho de peixe, uma lata de guaraná. Uma só, amassada, a preço de jantar.",
     "resumo": "achou um guaraná num mercadinho de lá",
@@ -673,7 +673,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 70,
+    "peso": 97,
     "tensao": 1.5,
     "texto": "Sábado, salão de igreja, cheiro de alho. Metade dos brasileiros de {cidade} está ali: um dá aula, uma faz unha, outro conserta tudo. Na entrada, um mural: precisa-se, vende-se, alguém viu meu primo.",
     "resumo": "achou os brasileiros de {cidade}",
@@ -819,7 +819,7 @@
         "jurou_la"
       ]
     },
-    "peso": 46,
+    "peso": 73,
     "tensao": 2,
     "onde": "fora",
     "texto": "Sala com bandeira, trinta e duas pessoas, vinte e um países. Pedem que todos repitam uma frase, e o seu sotaque aparece na palavra \"sempre\". Depois disso, você também é de {cidade}, no papel.",
@@ -889,7 +889,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 170,
+    "peso": 200,
     "tensao": 1.5,
     "texto": "\"Você é de onde?\" Você respondeu o bairro de {cidade}. \"Não, de onde *mesmo*?\" Na fila, duas pessoas olharam para o chão.",
     "resumo": "ouviu lá fora que não era de lá",
@@ -1092,7 +1092,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 96,
+    "peso": 140,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Dez anos. Aqui, reparam no seu sotaque; no Brasil, da última vez, também repararam. Você pensa em duas línguas e briga em uma terceira, feita das outras duas.",
@@ -1226,7 +1226,7 @@
     },
     "repetivel": true,
     "intervalo": 7,
-    "peso": 53,
+    "peso": 63,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Três semanas no Brasil, duas malas de presente. Em cada casa, um bolo; em cada bolo, a mesma pergunta: \"e quando volta?\". No quinto bolo, a pergunta era sua.",
@@ -1304,7 +1304,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 89,
+    "peso": 99,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Doeu de noite, e você descobriu que não sabe dizer \"fisgada\" na língua de lá. No hospital, pediram o seguro antes do nome.",
@@ -1380,7 +1380,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 79,
+    "peso": 83,
     "tensao": 1.5,
     "texto": "Durante dois anos, o vizinho da frente só acenou. Ontem ele bateu na porta com uma torta, e explicou, devagar, que tinha perdido a esposa e não sabia cozinhar para uma pessoa só.",
     "resumo": "recebeu uma torta do vizinho lá fora",
@@ -1523,7 +1523,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 250,
+    "peso": 420,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O médico de {cidade} é ótimo e fala depressa. Você passou a responder em português quando está com sono. Um dia vai ser preciso escolher em que língua envelhecer.",
@@ -1583,7 +1583,7 @@
     "repetivel": true,
     "intervalo": 12,
     "onde": "fora",
-    "peso": 71,
+    "peso": 98,
     "tensao": 1.5,
     "texto": "Véspera de Natal em {cidade}. Aqui se janta às seis e se dorme às dez. À meia-noite, você está na cozinha, de meia, com um panetone e o telefone na mão.",
     "resumo": "passou o Natal lá fora",
@@ -1904,7 +1904,7 @@
       16,
       95
     ],
-    "peso": 220,
+    "peso": 400,
     "condicoes": {
       "lugar.uf": [
         "Paraguai",
@@ -1957,7 +1957,7 @@
       16,
       95
     ],
-    "peso": 650,
+    "peso": 1200,
     "condicoes": {
       "lugar.uf": [
         "Portugal",
@@ -2000,7 +2000,7 @@
       16,
       95
     ],
-    "peso": 580,
+    "peso": 860,
     "condicoes": {
       "lugar.uf": [
         "Suriname",
@@ -2056,7 +2056,7 @@
       16,
       95
     ],
-    "peso": 750,
+    "peso": 4400,
     "condicoes": {
       "lugar.uf": [
         "Japão",

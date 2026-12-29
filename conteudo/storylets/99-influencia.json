@@ -37,7 +37,7 @@
     "intervalo": 8,
     "condicoes": { "patrimonio": { "max": 1000000000 }, "marcas": ["conquista_mercado"], "empresa.valor": true },
     "texto": "Duas companhias querem você no conselho. O jeton paga bem, a agenda nem tanto, e o mercado lê cada cadeira sua como um sinal.",
-    "resumo": "foi chamado para conselhos de outras empresas",
+    "resumo": "foi chamad{o|a} para conselhos de outras empresas",
     "escolhas": [
       { "texto": "Aceitar as duas cadeiras", "resumo": "aceitou duas cadeiras de conselho", "resultado": { "texto": "Duas reuniões por mês, duas pastas, dois cafés ruins. O jeton pagou; a sua empresa sentiu a falta.", "efeitos": { "dinheiro": 20000, "felicidade": -2, "empresa.tracao": -1 } } },
       { "texto": "Aceitar uma e cobrar caro", "resumo": "aceitou uma cadeira de conselho e cobrou caro", "resultado": { "texto": "Uma cadeira, um jeton gordo e a fama de quem não se vende barato.", "efeitos": { "dinheiro": 10000, "felicidade": -1 } } },

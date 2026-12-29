@@ -849,7 +849,7 @@
     },
     "rival_no_lugar": {
       "textos": [
-        "{saida} Quem vende o mesmo que você agora é {ator}, com {ator.negocio}. [O primeiro bom-dia foi seco|{ator} passou na porta para conferir o movimento|No mesmo dia, o preço de lá baixou um pouquinho]."
+        "{saida} [Quem vende o mesmo que você agora é {ator}, com {ator.negocio}|No lugar, chegou {ator}, com {ator.negocio}|{ator} assumiu a briga, com {ator.negocio}|O concorrente da vez é {ator:o|a} {ator}, com {ator.negocio}]. [O primeiro bom-dia foi seco|{ator} passou na porta para conferir o movimento|No mesmo dia, o preço de lá baixou um pouquinho|Na primeira semana, dois clientes seus foram só olhar|Mandou um cartão, com um desconto escrito atrás]."
       ],
       "resumo": "viu a concorrência trocar de mãos: agora é {ator}, de {ator.negocio}"
     },

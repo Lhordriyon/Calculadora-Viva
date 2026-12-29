@@ -422,7 +422,7 @@
       8,
       40
     ],
-    "peso": 70,
+    "peso": 110,
     "texto": "O imperador tem catorze anos, e a lei diz dezoito. Perguntaram se ele queria esperar. “Quero já”, respondeu, e virou adulto por decreto. No mesmo dia, meia cidade de catorze anos tentou a mesma frase em casa.",
     "resumo": "viu o imperador virar adulto por decreto aos catorze",
     "escolhas": [
@@ -619,7 +619,7 @@
       14,
       60
     ],
-    "peso": 70,
+    "peso": 94,
     "texto": "A febre desembarcou com os marinheiros. Penduraram um pano amarelo no cais, e quem pode subiu a serra. O médico ficou, com dois ajudantes. Hoje são um. Ele perguntou quem sabe ferver água.",
     "resumo": "viu a febre esvaziar a cidade",
     "escolhas": [
@@ -775,7 +775,7 @@
       15,
       65
     ],
-    "peso": 85,
+    "peso": 100,
     "texto": "Há guerra no sul. Um cartaz chama voluntários e, na mesma tarde, um cabo passa laçando quem não leu o cartaz. Vieram buscar Tomás, filho da lavadeira. O filho do coronel está na lista, mas pode mandar alguém no lugar. O coronel ofereceu o lugar do filho a você, com paga.",
     "resumo": "foi chamad{o|a} pela guerra no sul",
     "escolhas": [
@@ -876,7 +876,7 @@
       16,
       75
     ],
-    "peso": 400,
+    "peso": 620,
     "texto": "A lei nova diz que quem nascer de hoje em diante nasce livre. A mãe, não. O padre precisa de alguém que escreva o registro dos bebês da freguesia, um por um. Hoje há três na fila, e a primeira mãe perguntou se pode ler antes.",
     "resumo": "viu nascer livre o primeiro bebê de mãe escravizada",
     "escolhas": [

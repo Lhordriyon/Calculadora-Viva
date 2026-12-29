@@ -17,10 +17,10 @@
 
 ## A vida lida até o fim · 29/12/2026
 
-Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteiras no navegador, li do começo ao fim e consertei o que achei nelas também.
+Você achou incoerências jogando. Consertei cada uma, joguei dezesseis vidas inteiras no navegador, li do começo ao fim e consertei o que achei nelas também.
 
 - **Mudar de país muda tudo.** Governo, economia, cidades, salário e notícias são os de lá. O que acontece no Brasil chega pela família. Se você herda a vida de quem morava aqui, começa aqui.
-- **Pagar funciona como na vida.** Se a conta não basta, o jogo olha os investimentos. Se nem assim dá, diz quanto falta.
+- **Pagar funciona como na vida.** Se a conta não basta, o jogo olha os investimentos. Se nem assim dá, diz quanto falta. Compra de bilhões não vai mais para o cheque especial.
 - **Quem morre faz falta.** O velório é no ano em que acontece, e a criança que ficou precisa de alguém que a crie.
 - **As contas do ano se explicam** numa linha só delas, e só quando algo mudou.
 - **As pessoas da sua vida têm a vez.** O pedido de padrinho, o segredo de família e a briga do casal agora acontecem. Magoar de novo quem ainda está magoado dói quase o dobro, e pode acabar em rompimento.
@@ -36,8 +36,12 @@ Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteira
 - **A prova da faculdade sempre chega.** Em uma vida em cada três ela nunca acontecia. O primeiro voto e a festa dos oitenta também têm o ano deles.
 - **Cada notícia com a sua causa.** Um bom ano lá fora não é mais contado como crise.
 - **Quem sonha governar é chamado.** A chapa de vereador, a prefeitura, o palácio do estado e a Presidência chegam no ano da eleição, e quem se elege tem cena de governo: a fila da creche, a verba que só paga uma obra.
-- **Cenas que quase ninguém via.** Medi quantas vezes cada história aparece, em mais de 40 mil vidas simuladas. Eram 541 quase invisíveis; agora são 394, e sigo baixando.
-- **A continuação espera o tempo certo.** O jogo contava os anos a partir do acontecimento vizinho em um caso a cada três. Agora conta a partir do que você fez.
+- **O mundo tem a vez dele.** Uma vida adulta via 4 das 615 cenas do mundo, porque todas as outras passavam na frente. Agora vê perto de 8, e as histórias quase invisíveis caíram de 541 para 214.
+- **Quem herda manda no que herdou.** Com a mãe ou o pai vivo, a herança dividia as ações, e o grupo ficava sem dono por trinta anos, sem ninguém avisar. Agora a família assina um acordo e vota com você. Quando essa pessoa morre, as ações voltam.
+- **A empresa com fila cresce.** A obra é julgada pelo que vai render, e não pela média da empresa. Quem já tem oito unidades amplia as que tem.
+- **O que fechou, fechou.** A engenheira da empresa que não existe mais não pede demissão, e o pai que foi embora não reclama do seu jeito de falar.
+- **Remédio tem preço de remédio.** Na velhice de quem tinha muito, a conta chegava a trilhões por ano.
+- **A continuação vem no tempo certo.** O jogo contava os anos a partir do acontecimento vizinho em um caso a cada três. Agora conta a partir do que você fez, e nenhuma chega dezesseis anos atrasada.
 - **Quem tem empresa vive a empresa.** A greve, a encomenda grande, a engenheira que pediu as contas: as cenas do negócio têm a vez delas a cada três anos. Antes, quase não vinham.
 - **A vida lembra o que você faz.** Quase três vezes por vida, uma cena cita duas escolhas suas e o que elas dizem de você.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.

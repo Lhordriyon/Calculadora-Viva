@@ -43,7 +43,7 @@
     "id": "joelho_da_pelada",
     "idade": [28, 65],
     "condicoes": { "marcaHa": [{ "marca": "pelada", "min": 3 }] },
-    "peso": 2500,
+    "peso": 2600,
     "texto": "Numa dividida boba na pelada, o joelho fez um barulho que ninguém quer ouvir. O ortopedista olha a ressonância e pergunta, sem levantar os olhos: \"quantos anos você tem mesmo?\"",
     "resumo": "machucou o joelho na pelada",
     "escolhas": [
@@ -360,7 +360,7 @@
     "id": "compativel_para_medula",
     "idade": [20, 60],
     "condicoes": { "marcaHa": [{ "marca": "doador", "min": 2 }] },
-    "peso": 2500,
+    "peso": 4700,
     "texto": "O hemocentro ligou: você é compatível para doar medula para alguém que não conhece, em outro estado. A chance de isso acontecer era de uma em cem mil.",
     "resumo": "descobriu que era compatível para doar medula a um desconhecido",
     "escolhas": [
@@ -793,7 +793,7 @@
     "ator": ["filho"],
     "idade": [42, 80],
     "condicoes": { "ator.idade": { "min": 18, "max": 26 }, "dinheiro": { "min": 20000 } },
-    "peso": 440,
+    "peso": 1000,
     "texto": "{ator} passou na autoescola e agora fala de carro no café, no almoço e na janta. Diz que é para trabalhar; você sabe que é para a balada.",
     "resumo": "teve que decidir se dava um carro para {ator}",
     "escolhas": [
@@ -829,7 +829,7 @@
     "ator": ["filho"],
     "idade": [45, 85],
     "condicoes": { "ator.idade": { "min": 23, "max": 42 } },
-    "peso": 150,
+    "peso": 310,
     "texto": "{ator} vai casar e quer saber se você ajuda com a festa. [Já tem até salão visitado.|O casal fez uma planilha com três abas.|O DJ já foi contratado, \"de leve\".]",
     "resumo": "ajudou a decidir o casamento de {ator}",
     "escolhas": [
@@ -935,7 +935,7 @@
     "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
-    "peso": 2500,
+    "peso": 5500,
     "texto": "O nome de quem já não está na sua vida continua no seu braço, em letra cursiva. Toda vez que você pega o ônibus de manga curta, alguém pergunta.",
     "resumo": "teve que decidir o que fazer com a tatuagem do ex",
     "escolhas": [
@@ -961,7 +961,7 @@
     "id": "festa_de_sao_joao",
     "idade": [16, 85],
     "condicoes": { "lugar.regiao": "nordeste" },
-    "peso": 28,
+    "peso": 57,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Chegou o São João: [quadrilha na praça|forró até o sol nascer|fogueira na rua de casa]. A cidade inteira cheira a milho e a fogos.",
@@ -1201,7 +1201,7 @@
     "id": "convite_para_o_palco_grande",
     "idade": [22, 60],
     "condicoes": { "marcaHa": [{ "marca": "comediante", "min": 1 }] },
-    "peso": 2000,
+    "peso": 4100,
     "texto": "Aquele produtor do bar ligou: tem um festival de humor e sobrou uma vaga. É num teatro de verdade, com ingresso e tudo.",
     "resumo": "foi chamad{o|a} para um festival de humor",
     "escolhas": [

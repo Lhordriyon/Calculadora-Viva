@@ -169,7 +169,7 @@
     "ator": ["mae", "pai", "avo"],
     "idade": [30, 80],
     "condicoes": { "marcas": ["ator.mora_longe"], "semMarcas": ["ator.rompido"], "ator.idade": { "min": 68 }, "renda": { "min": 24000 } },
-    "peso": 430,
+    "peso": 510,
     "texto": "{ator} já não sobe a escada de casa em {ator.cidade} sem parar no meio. No telefone, a escada nunca é assunto; quem contou foi a vizinha.",
     "resumo": "pensou em trazer {ator.quem} para perto",
     "escolhas": [
@@ -292,7 +292,7 @@
     "id": "a_casa_que_ficou",
     "idade": [19, 90],
     "condicoes": { "eu.casa_em": true },
-    "peso": 2500,
+    "peso": 5500,
     "texto": "A sua casa em {eu.casa_em} está fechada, e a vizinha ligou: [tem uma telha solta e um gato que se acha dono|o mato passou do muro|alguém pintou o portão, e ficou melhor]. \"Casa vazia envelhece\", ela disse.",
     "resumo": "decidiu o que fazer com a casa que ficou para trás",
     "escolhas": [
@@ -345,7 +345,7 @@
     "ator": ["amigo", "irmao", "filho"],
     "idade": [20, 85],
     "condicoes": { "marcas": ["ator.mora_longe"], "ator.cidade": true, "ator.idade": { "min": 18 }, "semMarcas": ["ator.rompido"] },
-    "peso": 20,
+    "peso": 41,
     "trechos": {
       "pedido": [
         { "se": { "ator.saiu_daqui": { "min": 1 } }, "texto": "e quer ver se {cidade} ainda é a mesma. A lista tem [a padaria da esquina|o portão da escola|a banca de revista], que fechou, e ninguém teve coragem de avisar." },

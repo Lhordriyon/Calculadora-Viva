@@ -53,7 +53,7 @@
     ]
   },
   {
-    "id": "paparazzi_real", "peso": 2500,
+    "id": "paparazzi_real", "peso": 5800,
     "idade": [16, 26],
     "condicoes": { "algumaMarca": ["principe", "herdeiro_regime"] },
     "texto": "Uma foto sua numa festa, de madrugada, está na capa de todos os portais. O texto da manchete é pior que a foto.",
@@ -86,7 +86,7 @@
     ]
   },
   {
-    "id": "casamento_real", "peso": 2500,
+    "id": "casamento_real", "peso": 15000,
     "idade": [22, 40],
     "condicoes": { "algumaMarca": ["principe", "monarca"], "semMarcas": ["casado"] },
     "texto": "Chegou o assunto que o Palácio adia há anos: casamento. Há um nobre estrangeiro de boa família e um acordo comercial esperando a assinatura. E há o seu coração, que não foi consultado.",
@@ -266,7 +266,7 @@
     "valores": { "preco": 2000000 },
     "idade": [30, 99],
     "condicoes": { "marcaHa": [{ "marca": "monarca", "min": 10, "max": 30 }], "cargo": "rei" },
-    "peso": 2500,
+    "peso": 12000,
     "texto": "Dez anos de reinado. O povo quer festa; o tesouro quer economia; você quer as duas coisas e um cochilo.",
     "resumo": "comemorou os dez anos de reinado",
     "escolhas": [
@@ -316,7 +316,7 @@
     ]
   },
   {
-    "id": "conta_na_suica", "peso": 2500,
+    "id": "conta_na_suica", "peso": 15000,
     "idade": [18, 35],
     "condicoes": { "marcas": ["herdeiro_regime"] },
     "texto": "O tesoureiro do Regime pede uma reunião a portas fechadas e mostra um extrato: uma conta em Genebra, no seu nome, \"para emergências\".",
@@ -553,7 +553,7 @@
   },
   {
     "id": "teste_por_indicacao",
-    "peso": 2500,
+    "peso": 4600,
     "idade": [16, 24],
     "condicoes": { "marcas": ["filho_de_famoso"], "carreira": "" },
     "texto": "Uma diretora de elenco liga: tem um papel na próxima novela, e o seu sobrenome ajuda muito. Os colegas de teatro que fazem teste há anos ficaram sabendo.",
@@ -687,7 +687,7 @@
   },
   {
     "id": "cargo_no_gabinete",
-    "peso": 2500,
+    "peso": 14000,
     "idade": [18, 30],
     "condicoes": { "marcas": ["filho_de_politico"] },
     "texto": "Tem uma vaga de assessor{|a} no gabinete de um aliado da família. Salário bom, ponto flexível e ninguém pergunta o que você faz.",
@@ -881,7 +881,7 @@
   },
   {
     "id": "naturalizacao",
-    "peso": 660,
+    "peso": 1400,
     "idade": [16, 30],
     "condicoes": { "marcas": ["filho_de_imigrantes"] },
     "texto": "Os papéis da naturalização dos seus pais finalmente saíram. A cerimônia é sexta-feira, com hino e bandeira, e a família quer você lá de roupa nova.",
@@ -963,11 +963,11 @@
         }
       }
     ],
-    "peso": 2500
+    "peso": 3400
   },
   {
     "id": "anos_depois_do_poder",
-    "peso": 2500, "idade": [25, 99],
+    "peso": 6200, "idade": [25, 99],
     "condicoes": { "algumaMarca": ["abdicou", "redemocratizou", "exilado", "ex_ditador"] },
     "texto": "Anos depois, um documentário sobre a sua família estreia num canal de streaming. Pedem uma entrevista: você conta a sua versão ou deixa os outros contarem?",
     "resumo": "contou a própria versão da história da família",
@@ -991,7 +991,7 @@
     ]
   },
   {
-    "id": "tribunal_internacional", "peso": 2500,
+    "id": "tribunal_internacional", "peso": 15000,
     "idade": [25, 99],
     "condicoes": { "algumaMarca": ["repressor", "exilado", "ditador"] },
     "texto": "Um tribunal internacional abriu processo pelos anos do Regime: as prisões, os protestos dispersados à força, as contas lá fora. Seus advogados falam em extradição; os antigos aliados não atendem mais o telefone.",
@@ -1046,7 +1046,7 @@
   {
     "id": "acusado_de_nepotismo",
     "idade": [18, 60],
-    "peso": 2500,
+    "peso": 7100,
     "condicoes": { "marcas": ["nepotismo"], "fama": { "min": 15 } },
     "texto": "Uma reportagem lista todos os papéis, vagas e contratos que você conseguiu por causa do sobrenome. A hashtag está em primeiro lugar.",
     "resumo": "foi acusad{o|a} de nepotismo",
@@ -1090,6 +1090,6 @@
         }
       }
     ],
-    "peso": 2500
+    "peso": 15000
   }
 ]

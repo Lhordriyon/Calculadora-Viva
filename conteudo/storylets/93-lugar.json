@@ -55,7 +55,7 @@
     },
     "peso": 180,
     "texto": "Uma revista de economia vai publicar a lista das maiores fortunas do país e quer você nela, com foto e tudo. Pelas contas deles, só alguns milhares de brasileiros têm o que você tem. [O fotógrafo já mandou três opções de fundo|A repórter perguntou qual foi o seu primeiro emprego|Querem saber se você ainda pega metrô].",
-    "resumo": "foi chamado para a lista das maiores fortunas do país",
+    "resumo": "foi chamad{o|a} para a lista das maiores fortunas do país",
     "escolhas": [
       {
         "texto": "Posar para a foto",
@@ -205,7 +205,7 @@
       ],
       "empresa.valor": true
     },
-    "peso": 2500,
+    "peso": 15000,
     "texto": "Dez mil funcionários têm sindicato, e o sindicato tem pauta: reajuste acima da inflação, plano de saúde para a família e o fim da hora extra de domingo. [A assembleia foi no estacionamento da fábrica|O carro de som parou na frente da sede|A líder da comissão trabalhou dez anos na linha de produção].",
     "resumo": "negociou com o sindicato dos dez mil funcionários do grupo",
     "escolhas": [
@@ -266,7 +266,7 @@
         "grupo_mil"
       ]
     },
-    "peso": 2500,
+    "peso": 15000,
     "texto": "Numa cidade do interior, uma em cada três famílias tem alguém trabalhando para o grupo. A câmara de vereadores quer dar o seu nome à avenida principal. [A placa já está encomendada|O padre da matriz é contra, por princípio|A escola estadual da avenida tem goteira desde 2019].",
     "resumo": "ganhou a proposta de uma avenida com o próprio nome",
     "escolhas": [
@@ -307,7 +307,7 @@
         "grupo_la_fora"
       ]
     },
-    "peso": 2500,
+    "peso": 15000,
     "trechos": {
       "geladeira": [
         { "se": { "mae.vivo": true, "semMarcas": ["mae.rompido", "mae.ausente"] }, "texto": "A sua mãe imprimiu e pôs na geladeira, ao lado do boletim de quando você tinha nove anos." },
@@ -354,9 +354,9 @@
       ],
       "empresa.valor": true
     },
-    "peso": 2500,
+    "peso": 13000,
     "texto": "O ministro da Economia ligou: o governo quer anunciar um investimento do grupo no mesmo discurso em que vai falar do PIB. [A assessoria já mandou o rascunho com o seu nome em negrito|O fotógrafo oficial quer vocês dois de capacete numa obra|A oposição já marcou entrevista para o dia seguinte].",
-    "resumo": "foi chamado pelo governo para anunciar um investimento do grupo",
+    "resumo": "foi chamad{o|a} pelo governo para anunciar um investimento do grupo",
     "escolhas": [
       {
         "texto": "Anunciar a fábrica nova ao lado do governo",
@@ -399,7 +399,7 @@
         "min": 7
       }
     },
-    "peso": 2500,
+    "peso": 4600,
     "texto": "Desde que o seu nome saiu entre os bilionários do país, a portaria anota a placa de todo carro parado na rua. [Um desconhecido perguntou na padaria se você era você|A escola dos sobrinhos pediu uma reunião sobre segurança|O seu horário de academia apareceu num fórum da internet].",
     "resumo": "sentiu o peso de estar entre os bilionários do país",
     "escolhas": [
@@ -450,7 +450,7 @@
         "min": 7
       }
     },
-    "peso": 2500,
+    "peso": 3500,
     "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar. [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|O porteiro passou a chamar você de doutor{|a}, e ninguém no prédio é doutor].",
     "resumo": "viu a fortuna passar de um bilhão de reais",
     "escolhas": [
@@ -569,7 +569,7 @@
             "rendaFator": 1.2,
             "felicidade": 3
           },
-          "resumo": "foi contratado pela maior empresa do país"
+          "resumo": "foi contratad{o|a} pela maior empresa do país"
         },
         "fracasso": {
           "texto": "O e-mail automático agradeceu o interesse e desejou sucesso. Você desejou o mesmo para a empresa, com outras palavras.",
@@ -607,7 +607,7 @@
       },
       "pais.mais_rico": true
     },
-    "peso": 2500,
+    "peso": 3100,
     "texto": "{pais.mais_rico}, a pessoa mais rica do país, mandou um recado pelo advogado: quer comprar {empresa}. [O almoço foi marcado num restaurante sem cardápio|A proposta veio numa pasta de couro com as suas iniciais|O advogado disse que a oferta vale até sexta].",
     "resumo": "recebeu a proposta da pessoa mais rica do país pela empresa",
     "escolhas": [

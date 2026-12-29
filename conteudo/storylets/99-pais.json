@@ -92,7 +92,7 @@
     },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 4.1,
+    "peso": 1,
     "tensao": 2,
     "trechos": {
       "governo": [
@@ -193,7 +193,7 @@
     },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 3.2,
+    "peso": 1,
     "tensao": 2,
     "trechos": {
       "governo": [
@@ -453,7 +453,7 @@
     "condicoes": { "pais.governo": "bloco_liberal", "marcaHa": [{ "marca": "voto_bloco_liberal", "min": 2, "max": 4 }] },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 2500,
+    "peso": 7900,
     "texto": "O bloco liberal, em que você votou, cortou impostos e programas sociais. A economia cresceu {pais.crescimento}% no ano; a fila do posto e o pedinte no sinal também.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -512,7 +512,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 2500,
+    "peso": 3200,
     "texto": "A corrente verde, em que você votou, pôs fiscal no rio e painel de sol na escola. O peixe voltou ao córrego do bairro; a conta do imposto veio junto.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -570,7 +570,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 2500,
+    "peso": 13000,
     "texto": "O bloco do trabalho, em que você votou, abriu canteiro de obra em todo canto. O desemprego está em {pais.desemprego}%, a sua rua está em buracos e a placa promete para março.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -627,7 +627,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 2500,
+    "peso": 8200,
     "texto": "A coalizão dos costumes, em que você votou, trouxe viatura para a praça e tirou a verba da biblioteca. O domingo ficou mais calmo; a tarde de terça, mais comprida.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -675,7 +675,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 2500,
+    "peso": 4900,
     "texto": "A aliança da ordem, em que você votou, encheu as ruas de viatura: a violência está em {pais.violencia} homicídios por 100 mil. A escola do bairro, em compensação, ficou sem professor de matemática.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -711,7 +711,7 @@
     "condicoes": { "pais.governo": "centrao", "marcaHa": [{ "marca": "voto_centrao", "min": 2, "max": 4 }] },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 2500,
+    "peso": 2900,
     "texto": "O centrão, em que você votou, fez o que sempre faz: um pouco de tudo para todo mundo e uma ponte na cidade do relator do orçamento. A dívida do governo chegou a {pais.divida}% do PIB.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -841,7 +841,7 @@
     "condicoes": { "pais.inflacao": { "min": 8 }, "classe": { "max": 4 } },
     "repetivel": true,
     "intervalo": 6,
-    "peso": 610,
+    "peso": 680,
     "texto": "A inflação passou de {pais.inflacao}% e o carrinho de compras que custava trezentos agora custa trezentos e quarenta, com menos coisa dentro.",
     "resumo": "enfrentou a inflação no mercado",
     "escolhas": [
@@ -914,7 +914,7 @@
     "condicoes": { "pais.juros": { "min": 13 }, "eu.na_conta": { "min": 15000 } },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 160,
+    "peso": 180,
     "texto": "Com a Selic em {pais.juros}%, até a tia aposentada virou especialista em renda fixa. O seu dinheiro parado na conta, enquanto isso, só encolhe.",
     "resumo": "decidiu o que fazer com o dinheiro parado nos juros altos",
     "escolhas": [
@@ -1252,7 +1252,7 @@
     "ator": ["filho"],
     "idade": [25, 60],
     "condicoes": { "pais.pol_educacao": { "min": 2 }, "ator.idade": { "min": 6, "max": 14 }, "classe": { "max": 4 } },
-    "peso": 560,
+    "peso": 2200,
     "texto": "A escola de {ator} virou integral: aula de manhã, oficina de tarde e janta antes de voltar para casa.",
     "resumo": "viu {ator} ganhar escola em tempo integral",
     "escolhas": [
@@ -1382,7 +1382,7 @@
     "condicoes": { "pais.divida": { "min": 100 }, "patrimonio": { "min": 20000 } },
     "repetivel": true,
     "intervalo": 10,
-    "peso": 2500,
+    "peso": 15000,
     "texto": "A dívida do governo passou de {pais.divida}% do PIB e o noticiário só fala em \"credibilidade\". O dólar subiu junto, por solidariedade.",
     "resumo": "viu a dívida do governo assustar o mercado",
     "escolhas": [
@@ -1528,7 +1528,7 @@
     "condicoes": { "pais.governo": "voce", "popularidade": { "max": 45 } },
     "repetivel": true,
     "intervalo": 3,
-    "peso": 2500,
+    "peso": 15000,
     "texto": "A oposição foi à TV dizer que o país está um caos, e os números ajudam: desemprego de {pais.desemprego}%, inflação de {pais.inflacao}%. A sua aprovação está em {eu.popularidade}%.",
     "resumo": "respondeu à oposição com a aprovação em queda",
     "escolhas": [
@@ -1561,7 +1561,7 @@
     "condicoes": { "pais.governo": "voce", "pais.divida": { "min": 85 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 2500,
+    "peso": 15000,
     "texto": "O ministro da Fazenda entra com uma planilha vermelha: a dívida passou de {pais.divida}% do PIB. \"Ou a gente corta, ou o mercado corta pela gente.\"",
     "resumo": "decidiu o que fazer com a dívida do governo",
     "escolhas": [
@@ -1597,7 +1597,7 @@
     "condicoes": { "pais.governo": "voce", "pais.violencia": { "min": 21 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 2500,
+    "peso": 15000,
     "texto": "Uma chacina virou manchete no mundo inteiro: o país tem {pais.violencia} homicídios por 100 mil, e todo mundo quer saber o que você vai fazer.",
     "resumo": "teve que responder à violência que virou manchete",
     "escolhas": [
@@ -1630,7 +1630,7 @@
     "condicoes": { "pais.governo": "voce", "pais.desemprego": { "min": 9.5 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 2500,
+    "peso": 15000,
     "texto": "As centrais convocaram greve geral contra o desemprego de {pais.desemprego}%. O país parou; o seu telefone, não.",
     "resumo": "enfrentou uma greve geral no governo",
     "escolhas": [
@@ -1666,7 +1666,7 @@
     "condicoes": { "pais.governo": "voce", "pais.crescimento": { "min": 3 } },
     "repetivel": true,
     "intervalo": 4,
-    "peso": 2500,
+    "peso": 15000,
     "texto": "O PIB cresceu {pais.crescimento}% e a sua foto está em todo outdoor. Os aliados já sabem onde gastar a bonança.",
     "resumo": "decidiu o que fazer com a bonança no governo",
     "escolhas": [

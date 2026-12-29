@@ -1543,6 +1543,7 @@
   },
   {
     "id": "casamento_de_fortuna",
+    "escala": { "referencia": 20000000, "teto": 5000000 },
     "tipo": "npc",
     "ator": [
       "amor"
@@ -1578,7 +1579,7 @@
         "resultado": {
           "texto": "O advogado juntou os pedaços do chão, calado. {amor} guardou um deles na carteira.",
           "efeitos": {
-            "dinheiro": -600,
+            "dinheiro": -80000,
             "felicidade": 10,
             "amor.vinculo": 10,
             "amor.confianca": 10,
@@ -1594,7 +1595,7 @@
         "resultado": {
           "texto": "{amor} assinou sem ler e devolveu a caneta sem olhar. A festa foi linda, e a caneta ficou na conversa.",
           "efeitos": {
-            "dinheiro": -600,
+            "dinheiro": -80000,
             "felicidade": 4,
             "amor.confianca": -12,
             "marcas": [

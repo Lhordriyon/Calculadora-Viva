@@ -408,12 +408,13 @@ export function marcosDoGrupo(e: EstadoVida, c: Conteudo): void {
   if (!eu || eu.vivo === false) return;
   const empresas = empresasDe(e);
   if (empresas.length === 0) return;
+  const tem = (id: string): boolean => Boolean(eu.q[id] || e.dinastia?.marcos?.includes(id));
   const marcos: { id: string; texto: string; resumo: string; tambem?: string }[] = [];
   const g = grupoNoMundo(e, c);
   for (const [id, n, texto] of FUNCIONARIOS) {
-    if (!eu.q[id] && g.funcionarios >= n) marcos.push({ id, texto, resumo: `o grupo passou de ${gente(n)} funcionários` });
+    if (!tem(id) && g.funcionarios >= n) marcos.push({ id, texto, resumo: `o grupo passou de ${gente(n)} funcionários` });
   }
-  if (!eu.q['milesimo_do_mercado'] || !eu.q['centesimo_do_mercado']) {
+  if (!tem('milesimo_do_mercado') || !tem('centesimo_do_mercado')) {
     // A fatia do grupo no setor em que ele é maior no Brasil: um real de cada mil (o grupo que o setor nota) e um
     // de cada cem (um gigante do país; dourado).
     let melhor: { setor: string; parte: number } | null = null;
@@ -422,14 +423,14 @@ export function marcosDoGrupo(e: EstadoVida, c: Conteudo): void {
       if (br && (!melhor || br.parte > melhor.parte)) melhor = { setor: f.setor, parte: br.parte };
     }
     const setor = melhor ? (c.setores.get(melhor.setor)?.nome ?? melhor.setor).toLowerCase() : '';
-    if (melhor && melhor.parte >= 0.01 && !eu.q['centesimo_do_mercado']) {
-      marcos.push({ id: 'centesimo_do_mercado', texto: `De cada cem reais que o país gasta com ${setor}, um vai para o seu grupo. Pouca empresa no Brasil chega aqui.`, resumo: `pôs o grupo com 1% de tudo o que o país gasta com ${setor}`, ...(eu.q['milesimo_do_mercado'] ? {} : { tambem: 'milesimo_do_mercado' }) });
-    } else if (melhor && melhor.parte >= 0.001 && !eu.q['milesimo_do_mercado']) {
+    if (melhor && melhor.parte >= 0.01 && !tem('centesimo_do_mercado')) {
+      marcos.push({ id: 'centesimo_do_mercado', texto: `De cada cem reais que o país gasta com ${setor}, um vai para o seu grupo. Pouca empresa no Brasil chega aqui.`, resumo: `pôs o grupo com 1% de tudo o que o país gasta com ${setor}`, ...(tem('milesimo_do_mercado') ? {} : { tambem: 'milesimo_do_mercado' }) });
+    } else if (melhor && melhor.parte >= 0.001 && !tem('milesimo_do_mercado')) {
       marcos.push({ id: 'milesimo_do_mercado', texto: `De cada mil reais que o país gasta com ${setor}, um vai para o seu grupo. O setor já sabe o seu nome.`, resumo: `pôs o grupo com um real de cada mil que o país gasta com ${setor}` });
     }
   }
   // A filial lá fora com gente: o grupo que emprega em outro país.
-  if (!eu.q['grupo_la_fora']) {
+  if (!tem('grupo_la_fora')) {
     const fora = g.funcionariosPorPais.filter((p) => p.pais !== 'brasil' && p.funcionarios >= 10).sort((a, b) => b.funcionarios - a.funcionarios)[0];
     if (fora) {
       const na = oPais(c, fora.pais as Parceiro, 'na');
@@ -439,14 +440,14 @@ export function marcosDoGrupo(e: EstadoVida, c: Conteudo): void {
   // A lista das maiores do país: só quando a maior empresa do grupo chega perto do tamanho da décima.
   const maior = Math.max(...empresas.map((x) => x.n['valor'] ?? 0));
   const pib = e.entidades['pais']?.n['pib'] ?? PAIS_EM_2026.pib;
-  if ((!eu.q['entre_as_maiores'] || !eu.q['a_maior_do_pais']) && maior >= pib * 0.002) {
+  if ((!tem('entre_as_maiores') || !tem('a_maior_do_pais')) && maior >= pib * 0.002) {
     const lista = maioresEmpresasDoPais(e, c);
     const i = lista.findIndex((x) => x.seu);
-    if (i === 0 && !eu.q['a_maior_do_pais']) {
+    if (i === 0 && !tem('a_maior_do_pais')) {
       const segunda = lista[1]?.nome;
       // Quem chega direto ao primeiro lugar também entrou na lista: as duas qualidades na mesma linha.
-      marcos.push({ id: 'a_maior_do_pais', texto: `A ${lista[0]!.nome} é a maior empresa do país.${segunda ? ` A ${segunda} ficou em segundo lugar.` : ''}`, resumo: `fez da ${lista[0]!.nome} a maior empresa do país`, ...(eu.q['entre_as_maiores'] ? {} : { tambem: 'entre_as_maiores' }) });
-    } else if (i > 0 && !eu.q['entre_as_maiores']) {
+      marcos.push({ id: 'a_maior_do_pais', texto: `A ${lista[0]!.nome} é a maior empresa do país.${segunda ? ` A ${segunda} ficou em segundo lugar.` : ''}`, resumo: `fez da ${lista[0]!.nome} a maior empresa do país`, ...(tem('entre_as_maiores') ? {} : { tambem: 'entre_as_maiores' }) });
+    } else if (i > 0 && !tem('entre_as_maiores')) {
       marcos.push({ id: 'entre_as_maiores', texto: `A ${lista[i]!.nome} entrou para a lista das 10 maiores empresas do país, em ${i + 1}º lugar.`, resumo: `pôs a ${lista[i]!.nome} entre as 10 maiores empresas do país` });
     }
   }

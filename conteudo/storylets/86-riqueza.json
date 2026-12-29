@@ -181,7 +181,7 @@
       "ator.renda": { "max": 60000 },
       "semMarcas": ["ator.rompido"]
     },
-    "peso": 110,
+    "peso": 290,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }] },
     "texto": "{ator} te liga com a voz de quem ensaiou: precisa de um empréstimo \"só até o mês que vem\" para não perder o apartamento na {fase}.",
     "resumo": "foi pedid{o|a} em empréstimo por {ator}",
@@ -210,7 +210,7 @@
     "escala": { "referencia": 500000, "teto": 300000 },
     "valores": { "preco": 5000 },
     "tipo": "npc",
-    "ator": ["amigo", "amor", "filho"],
+    "ator": ["amigo", "filho"],
     "idade": [20, 80],
     "tema": "aperto",
     "condicoes": { "algumaMarca": ["pais.recessao", "pais.crise"], "ator.idade": { "min": 20, "max": 64 }, "ator.ft_trabalho": "", "ator.plano_ha": { "min": 2 } },
@@ -260,6 +260,57 @@
         "resultado": {
           "texto": "[Um almoço longo, uma conversa franca e a promessa de que vai passar. Passou, mais devagar do que vocês queriam.|Vocês falaram de tudo, menos de emprego, até a conta chegar. Aí você pagou, e falaram de emprego.|{ator} pediu o prato mais barato. Você pediu o mesmo, e duas sobremesas.]",
           "efeitos": { "ator.vinculo": 4, "ator.confianca": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_casa_com_um_salario",
+    "tipo": "npc",
+    "ator": ["amor"],
+    "idade": [22, 80],
+    "peso": 3,
+    "tema": "aperto",
+    "escala": { "referencia": 400000, "teto": 200000 },
+    "valores": { "preco": 6000 },
+    "condicoes": { "algumaMarca": ["pais.recessao", "pais.crise"], "marcas": ["casado"], "ator.idade": { "min": 22, "max": 64 }, "ator.ft_trabalho": "", "ator.plano_ha": { "min": 2 } },
+    "tensao": 2,
+    "trechos": {
+      "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }],
+      "casa": [
+        { "se": { "patrimonio": { "min": 20000000 } }, "texto": "[Dinheiro não falta, e não é disso que {ator:ele|ela} fala.|Não muda nada na conta da casa. Muda a hora de acordar.|Trabalhar era a parte do dia que não dependia de você.]" },
+        { "texto": "[A planilha da casa saiu da gaveta no mesmo dia.|A pizza de sexta foi a primeira a ser demitida junto.|Vocês fizeram a conta duas vezes, e deu igual.]" }
+      ]
+    },
+    "texto": "{ator} perdeu o emprego na {fase} e contou só depois do jantar, lavando a louça. {casa}",
+    "resumo": "viu {ator.quem} perder o emprego na crise",
+    "escolhas": [
+      {
+        "texto": "Segurar as contas, sem prazo: {preco}",
+        "resumo": "segurou as contas da casa quando {ator} perdeu o emprego",
+        "condicoes": { "dinheiro": { "min": 6000 } },
+        "bloqueio": "não sobra para isso",
+        "resultado": {
+          "texto": "Ninguém falou em prazo, e {ator} reparou. Quando o trabalho novo veio, o primeiro salário virou um jantar para dois.",
+          "efeitos": { "dinheiro": -6000, "ator.vinculo": 7, "ator.confianca": 6 }
+        }
+      },
+      {
+        "texto": "Chamar para trabalhar com você",
+        "resumo": "pôs {ator} para trabalhar na própria empresa",
+        "condicoes": { "empresa.valor": { "min": 100000 } },
+        "bloqueio": "você não tem empresa",
+        "resultado": {
+          "texto": "Em um mês, {ator} já sabia onde o dinheiro sumia. No jantar, passou a ter pauta.",
+          "efeitos": { "empresa.tracao": 1, "ator.vinculo": 3, "ator.magoa": 4 }
+        }
+      },
+      {
+        "texto": "Perguntar todo dia se apareceu vaga",
+        "resumo": "cobrou {ator} por um emprego novo",
+        "resultado": {
+          "texto": "Apareceu, no terceiro mês: longe, pagando menos. {ator} aceitou no mesmo dia, e não contou a você o motivo da pressa.",
+          "efeitos": { "ator.magoa": 10, "ator.vinculo": -5, "felicidade": 1 }
         }
       }
     ]

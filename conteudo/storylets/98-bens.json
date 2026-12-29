@@ -135,7 +135,7 @@
     ]
   },
   {
-    "id": "ponto_comercial", "peso": 55,
+    "id": "ponto_comercial", "peso": 58,
     "idade": [20, 95],
     "condicoes": { "marcas": ["imovel_comercial"] },
     "texto": "Uma rede de farmácias quer alugar o seu imóvel comercial por dez anos, pagando bem. Um café de bairro, charmoso e sem garantia, também quer.",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "shopping_lotado", "situacao": "posses", "peso": 2500,
+    "id": "shopping_lotado", "situacao": "posses", "peso": 14000,
     "idade": [25, 99],
     "condicoes": { "marcas": ["shopping"] },
     "texto": "Natal no seu shopping: estacionamento lotado, fila no cinema e um lojista histórico pedindo desconto no aluguel para não fechar.",
@@ -270,7 +270,7 @@
   },
   {
     "id": "ilha_particular", "situacao": "posses",
-    "peso": 2500, "idade": [25, 99],
+    "peso": 15000, "idade": [25, 99],
     "condicoes": { "marcas": ["ilha"] },
     "texto": "Na sua ilha, o único barulho é o mar. Um velejador perdido pede para atracar no seu píer durante a tempestade.",
     "resumo": "recebeu um visitante inesperado na ilha particular",
@@ -385,7 +385,7 @@
   },
   {
     "id": "helicoptero_no_teto", "situacao": "posses",
-    "peso": 2500, "idade": [20, 99],
+    "peso": 8400, "idade": [20, 99],
     "condicoes": { "marcas": ["helicoptero"] },
     "repetivel": true,
     "intervalo": 4,
@@ -414,7 +414,7 @@
     "id": "festa_no_iate", "situacao": "posses",
     "escala": { "referencia": 10000000, "teto": 30000000 },
     "valores": { "preco": 60000 },
-    "peso": 2500, "idade": [20, 99],
+    "peso": 15000, "idade": [20, 99],
     "condicoes": { "marcas": ["iate"] },
     "repetivel": true,
     "intervalo": 3,
@@ -441,7 +441,7 @@
   },
   {
     "id": "jatinho_para_onde", "situacao": "posses",
-    "peso": 2500, "idade": [20, 99],
+    "peso": 15000, "idade": [20, 99],
     "condicoes": { "marcas": ["jatinho"] },
     "repetivel": true,
     "intervalo": 3,
@@ -551,7 +551,7 @@
     "id": "dono_do_clube", "situacao": "posses",
     "escala": { "referencia": 1000000000, "teto": 1500000000 },
     "valores": { "preco": 20000000 },
-    "peso": 2500, "idade": [25, 99],
+    "peso": 15000, "idade": [25, 99],
     "condicoes": { "marcas": ["clube_de_futebol"] },
     "repetivel": true,
     "intervalo": 2,

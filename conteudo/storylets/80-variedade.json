@@ -142,7 +142,7 @@
   },
   {
     "id": "concurso_em_brasilia",
-    "peso": 2500,
+    "peso": 7900,
     "idade": [19, 38],
     "condicoes": { "lugar.uf": "DF", "semMarcas": ["servidor", "mudou_sp"] },
     "texto": "Em Brasília, concurso é esporte olímpico. Sua turma inteira estuda para o mesmo edital e o assunto do churrasco é a banca organizadora.",
@@ -296,7 +296,7 @@
     ]
   },
   {
-    "id": "tentar_a_vida_na_europa", "peso": 1300,
+    "id": "tentar_a_vida_na_europa", "peso": 7700,
     "idade": [22, 55],
     "condicoes": { "marcaHa": [{ "marca": "passaporte_europeu", "min": 1 }] },
     "texto": "Com o passaporte europeu na gaveta, um conhecido em Lisboa jura que arruma emprego para você em uma semana. \"Lá ninguém morre de bala perdida\", ele diz, e manda foto de um pastel de nata.",
@@ -443,7 +443,7 @@
   },
   {
     "id": "despejo",
-    "peso": 2500,
+    "peso": 15000,
     "idade": [18, 65],
     "condicoes": {
       "classe": { "max": 1 },
@@ -598,7 +598,7 @@
   },
   {
     "id": "crise_de_ansiedade",
-    "peso": 43,
+    "peso": 61,
     "onde": "qualquer",
     "idade": [15, 50],
     "condicoes": { "traco": "ansioso" },
@@ -657,7 +657,7 @@
   },
   {
     "id": "apresentacao_para_a_diretoria",
-    "peso": 280,
+    "peso": 300,
     "onde": "qualquer",
     "idade": [20, 50],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "traco": "timido", "renda": { "min": 15000 } },
@@ -725,7 +725,7 @@
   },
   {
     "id": "cara_de_comercial",
-    "peso": 220,
+    "peso": 310,
     "idade": [16, 30],
     "condicoes": { "traco": "bonito" },
     "texto": "Um olheiro de agência te parou no shopping e entregou um cartão: \"Você tem cara de comercial de margarina\". Era um elogio.",
@@ -758,7 +758,7 @@
   },
   {
     "id": "mestrado_fora",
-    "peso": 2500,
+    "peso": 3000,
     "idade": [22, 35],
     "condicoes": { "traco": "esperto", "marcas": ["formado"], "semMarcas": ["fala_ingles"] },
     "texto": "Um professor indicou você para um mestrado com bolsa numa universidade do exterior. A bolsa paga o aluguel, se o aluguel for pequeno.",
@@ -810,7 +810,7 @@
   },
   {
     "id": "este_e_o_ano",
-    "peso": 310,
+    "peso": 430,
     "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "traco": "otimista" },
@@ -883,7 +883,7 @@
     ]
   },
   {
-    "id": "proposta_pelo_negocio", "peso": 2500,
+    "id": "proposta_pelo_negocio", "peso": 3500,
     "idade": [35, 80],
     "condicoes": { "marcas": ["herdeiro_negocio"] },
     "texto": "Uma rede grande quer comprar o negócio da família. A proposta vem num envelope pardo e tem mais zeros do que você esperava.",
@@ -914,7 +914,7 @@
   },
   {
     "id": "promessa_da_mae",
-    "peso": 250,
+    "peso": 330,
     "idade": [18, 70],
     "condicoes": { "familia": "religiosa", "mae.vivo": true },
     "trechos": {

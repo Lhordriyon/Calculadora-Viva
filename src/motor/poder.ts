@@ -316,11 +316,13 @@ export function conquistasDoAno(e: EstadoVida, c: Conteudo): void {
   const eu = e.entidades['eu'];
   if (!eu) return;
   const valor = esferas(e, c);
-  for (const q of CONQUISTAS) {
-    if (eu.q[q.id] || valor[q.esfera] < q.nivel) continue;
+  const novas = CONQUISTAS.filter((q) => !eu.q[q.id] && valor[q.esfera] >= q.nivel);
+  for (const q of novas) {
+    // Quem sobe dois ou três degraus no mesmo ano (quem herda um grupo) lê só o mais alto; os de baixo valem também.
+    if (novas.some((outra) => outra.esfera === q.esfera && outra.nivel > q.nivel)) continue;
     const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `conquista:${q.id}`, texto: `Conquista: ${q.nome}. ${q.frase}`, resumo: `conquistou "${q.nome}"` });
     const reg: Mudanca[] = [];
-    ganhar(e, reg, 'eu', q.id, entrada.id);
+    for (const degrau of novas) if (degrau.esfera === q.esfera) ganhar(e, reg, 'eu', degrau.id, entrada.id);
     lancar(e, entrada, reg);
   }
 }

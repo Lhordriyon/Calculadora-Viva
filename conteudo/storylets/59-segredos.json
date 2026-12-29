@@ -217,7 +217,7 @@
     "id": "a_aposta_escondida",
     "ator": ["amor"],
     "idade": [18, 75],
-    "peso": 2500,
+    "peso": 8000,
     "condicoes": { "marcas": ["namoro", "apostador"], "semMarcas": ["ator.escondido_divida"] },
     "texto": "O cartão foi recusado no mercado, na frente de {ator}. Você sabe por quê: a bet de madrugada levou o que tinha e um pouco do que não tinha.",
     "resumo": "teve o cartão recusado na frente de {ator.quem} por causa da bet",
@@ -502,7 +502,7 @@
     "id": "o_esquema_do_colega",
     "ator": ["colega"],
     "idade": [22, 65],
-    "peso": 510,
+    "peso": 920,
     "condicoes": { "chefe.vivo": true, "semMarcas": ["chefe.escondido_esquema", "ator.sabe_esquema"], "ator.idade": { "min": 20 } },
     "texto": "{ator} chamou você para um café fora da firma e explicou, baixinho, como dá para tirar um dinheiro por fora do contrato com o fornecedor. Só falta a sua assinatura.",
     "resumo": "ouviu {ator.quem} propor um dinheiro por fora",
@@ -686,7 +686,7 @@
       42,
       82
     ],
-    "peso": 170,
+    "peso": 350,
     "condicoes": {
       "semMarcas": [
         "ator.escondido_exame",

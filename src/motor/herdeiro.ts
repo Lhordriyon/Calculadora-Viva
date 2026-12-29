@@ -26,7 +26,7 @@ import { herdarACoroa } from './sucessao.ts';
 import { influenciaAlvo } from './poder.ts';
 import type { Conteudo } from './conteudo.ts';
 import { resgatarDe } from './economia.ts';
-import { lugarAoNascer } from './lugar.ts';
+import { lugarAoNascer, MARCOS_DO_GRUPO } from './lugar.ts';
 import { agendarLuto } from './luto.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada } from './livro.ts';
 import { PASTA_DO_SONHO, qualidadeDoProjeto } from './projetos.ts';
@@ -688,6 +688,9 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     ...lembradoPor(antiga, c),
   };
   e.dinastia = { geracao, antepassados: [...(antiga.dinastia?.antepassados ?? []), antepassado] };
+  // O grupo de um milhão de funcionários não "passa de mil" outra vez porque mudou de dono.
+  const marcos = herdadas.length === 0 ? [] : MARCOS_DO_GRUPO.map((m) => m.id).filter((id) => velho.q[id] || antiga.dinastia?.marcos?.includes(id));
+  if (marcos.length > 0) e.dinastia.marcos = marcos;
   if (antiga.povo) e.povo = antiga.povo;
   const posses = possesDeAgora(antiga);
   if (posses) e.posses = posses;
@@ -718,13 +721,15 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   const grupo = empresasDe(e);
   const herdada = grupo[0];
   const fatia = herdada?.n['participacao'] ?? 0;
+  // A parte de quem herda na empresa mais alta do grupo: com menos da metade, "suas" seria mentira (acordo.ts).
+  const daCabeca = Math.min(1, ...grupo.filter((x) => donaDe(x) === 'eu').map((x) => x.n['participacao'] ?? 1));
   // A empresa que dependia de quem morreu sentiu a falta (a entrada está na vida anterior, com a morte como causa).
   const sentiu = herdada && antiga.historico.some((h) => h.ref === 'empresa:sem_dono') ? Math.round(PERDA_SEM_DONO * (herdada.n['dependencia'] ?? 0)) : 0;
   const perda = sentiu >= 1 ? `perdeu ${sentiu}% do valor com a morte de ${velho.nome}` : '';
   const naEmpresa = !herdada
     ? ''
     : grupo.length > 1
-      ? ` (${formatarDinheiro(parteNasEmpresas(e))} disso em ${grupo.length} empresas, que agora são suas${perda ? `; ${aEmpresa(herdada)} ${perda}` : ''})`
+      ? ` (${formatarDinheiro(parteNasEmpresas(e))} disso em ${grupo.length} empresas${daCabeca <= 0.5 ? `, em que você ficou com ${Math.round(daCabeca * 100)}%` : ', que agora são suas'}${perda ? `; ${aEmpresa(herdada)} ${perda}` : ''})`
       : fatia >= 0.995
         ? ` (${formatarDinheiro(parteNaEmpresa(e))} disso ${aEmpresa(herdada, 'na')}, que agora é ${herdada.genero === 'm' ? 'seu' : 'sua'}${perda ? ` e ${perda}` : ''})`
         : ` (${formatarDinheiro(parteNaEmpresa(e))} disso em ${Math.round(fatia * 100)}% ${aEmpresa(herdada, 'da')}${perda ? `, que ${perda}` : ''})`;

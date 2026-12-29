@@ -414,7 +414,7 @@
     ]
   },
   {
-    "id": "carta_branca", "situacao": "negocio", "peso": 2500,
+    "id": "carta_branca", "situacao": "negocio", "peso": 15000,
     "idade": [25, 85],
     "condicoes": { "empresa.dependencia": { "min": 45 }, "empresa.valor": { "min": 20000000 } },
     "texto": "Quem dirige a maior área d{empresa:o|a} {empresa} pediu carta branca: orçamento próprio, equipe própria e você longe das reuniões dela.",
@@ -475,7 +475,7 @@
   {
     "id": "quem_manda_se_voce_faltar", "situacao": "negocio",
     "idade": [55, 95],
-    "peso": 2500,
+    "peso": 15000,
     "condicoes": { "empresa.dependencia": { "min": 60 }, "empresa.valor": { "min": 50000000 } },
     "texto": "Um investidor faz a pergunta que ninguém faz: \"Se você morrer amanhã, quem manda n{empresa:o|a} {empresa}?\" O silêncio na sala responde por todo mundo.",
     "resumo": "ouviu de um investidor que ninguém mandaria na empresa sem você",
@@ -498,7 +498,7 @@
   },
   {
     "id": "a_empresa_anda_sozinha", "situacao": "negocio",
-    "peso": 2500, "idade": [25, 99],
+    "peso": 15000, "idade": [25, 99],
     "condicoes": { "empresa.dependencia": { "max": 25 }, "empresa.valor": { "min": 5000000 } },
     "texto": "{empresa:O|A} {empresa} atravessou uma crise inteira, com recall, CPI e tudo, sem te ligar nenhuma vez. Você soube pelo jornal, e sorriu.",
     "resumo": "viu a própria empresa atravessar uma crise sem precisar de você",

@@ -33,14 +33,21 @@ const PESO_DE_QUEM_ABRE = 9000;
 const abre = (s: Storylet): boolean => s.lacuna !== undefined || /"comecou_um_costume"|"marcas":\[[^\]]*escondido_/.test(JSON.stringify(s.escolhas ?? []));
 const PASSO_MAXIMO = 5;
 const PESO_MAXIMO = 2500;
+/** A cena que cabe em menos de uma vida em dez pode pesar mais: ela não toma a vez de ninguém nas outras nove. */
+const PESO_DA_QUE_QUASE_NUNCA_CABE = 15000;
+const QUASE_NUNCA_CABE = 0.1;
+/** `--epocas`: vidas que nascem no passado, para medir as cenas que só existem lá (o túnel usa os mesmos anos). */
+const ANOS_DE_ANTES = [1822, 1872, 1900, 1940, 1970, 1990];
 const PASTA = new URL('../conteudo/storylets/', import.meta.url);
 
 /** As cenas que o sorteio do ano escolhe: as marcadas, as ações, os marcos e as que têm a vez própria não disputam por peso. */
 const sorteada = (s: Storylet): boolean => (s.tipo === undefined || s.tipo === 'evento') && !s.apenasAgendado && !s.marco && (s.situacao === undefined || s.situacao === 'negocio' || s.situacao === 'posses');
 
+const doPassado = (s: Storylet): boolean => (s.epoca?.[1] ?? 9999) < 2026;
+
 type Conta = Record<string, [coube: number, veio: number]>;
 
-function contar(c: Conteudo, semente: number, jogadores: number[], vidasPorJogador: number): Conta {
+function contar(c: Conteudo, semente: number, jogadores: number[], vidasPorJogador: number, epocas: boolean): Conta {
   const conta: Conta = {};
   const cenas = c.storylets.filter(sorteada);
   for (const j of jogadores) {
@@ -48,7 +55,7 @@ function contar(c: Conteudo, semente: number, jogadores: number[], vidasPorJogad
     let memoria = novaMemoria();
     for (let k = 0; k < vidasPorJogador; k++) {
       const s = misturar(semente, j, k, 449);
-      const e = nascer(c, { semente: s, ano: 2026 });
+      const e = nascer(c, { semente: s, ano: epocas ? ANOS_DE_ANTES[(j + k) % ANOS_DE_ANTES.length]! : 2026 });
       const robo = criarRng(misturar(s, 77));
       const coube = new Set<string>();
       while (e.vivo) {
@@ -92,19 +99,20 @@ export function gravarPeso(texto: string, id: string, peso: number): string {
 }
 
 if (!isMainThread) {
-  const { semente, jogadores, vidasPorJogador } = workerData as { semente: number; jogadores: number[]; vidasPorJogador: number };
-  parentPort!.postMessage(contar(carregarConteudo(), semente, jogadores, vidasPorJogador));
+  const { semente, jogadores, vidasPorJogador, epocas } = workerData as { semente: number; jogadores: number[]; vidasPorJogador: number; epocas: boolean };
+  parentPort!.postMessage(contar(carregarConteudo(), semente, jogadores, vidasPorJogador, epocas));
 } else {
   const arg = (nome: string, padrao: number): number => Number(process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1] ?? padrao);
   const vidas = arg('vidas', 3000);
   const rodadas = arg('rodadas', 1);
   const gravar = process.argv.includes('--gravar');
+  const epocas = process.argv.includes('--epocas');
   const vidasPorJogador = 10;
   const nucleos = arg('paralelo', cpus().length);
   for (let r = 1; r <= rodadas; r++) {
     const jogadores = Array.from({ length: Math.ceil(vidas / vidasPorJogador) }, (_, i) => i);
     const partes = await Promise.all(Array.from({ length: nucleos }, (_, n) => new Promise<Conta>((ok, erro) => {
-      const w = new Worker(new URL(import.meta.url), { workerData: { semente: 90_000 + r, jogadores: jogadores.filter((j) => j % nucleos === n), vidasPorJogador } });
+      const w = new Worker(new URL(import.meta.url), { workerData: { semente: 90_000 + r, jogadores: jogadores.filter((j) => j % nucleos === n), vidasPorJogador, epocas } });
       w.once('message', ok);
       w.once('error', erro);
     })));
@@ -122,6 +130,8 @@ if (!isMainThread) {
     for (const s of cenas) {
       const n = conta[s.id];
       if (!n) continue;
+      // Nas vidas do passado, só se acerta a cena que é do passado: o resto se mede em quem nasce hoje.
+      if (epocas && !doPassado(s)) continue;
       if (n[1] > TETO_GERAL * total && !DE_TODA_VIDA.has(s.id)) {
         mudar.set(s.id, Math.max(1, Number((((s.peso ?? 1) * TETO_GERAL * total * 0.85) / n[1]).toPrecision(2))));
         continue;
@@ -129,7 +139,7 @@ if (!isMainThread) {
       const alvo = Math.min(ALVO_DE_QUEM_COUBE * n[0], (abre(s) ? ALVO_DE_QUEM_ABRE : ALVO_GERAL) * total);
       if (n[1] >= alvo) continue;
       const passo = Math.min(PASSO_MAXIMO, (alvo + 0.5) / (n[1] + 0.5));
-      const peso = Math.min(abre(s) ? PESO_DE_QUEM_ABRE : PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
+      const peso = Math.min(abre(s) ? PESO_DE_QUEM_ABRE : n[0] < QUASE_NUNCA_CABE * total ? PESO_DA_QUE_QUASE_NUNCA_CABE : PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
       if (peso > (s.peso ?? 1)) mudar.set(s.id, peso);
     }
     const raras = cenas.filter((s) => conta[s.id] && conta[s.id]![1] < 0.005 * total).length;
