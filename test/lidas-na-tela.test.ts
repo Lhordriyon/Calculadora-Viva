@@ -286,7 +286,7 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
 
   it('a primeira vez no plano da aposentadoria é a primeira; a segunda é que refaz as contas', () => {
     const s = c.porId.get('previdencia')!;
-    const e = ate(3, 40);
+    const e = [3, 4, 5, 6, 7, 8].map((semente) => ate(semente, 40)).find((x) => x.vivo && !x.historico.some((h) => h.ref === s.id))!;
     e.entidades['eu']!.n['dinheiro'] = 80_000;
     aplicarStorylet(e, c, s, undefined, 'escolha', {});
     const primeira = e.historico.at(-1)!;

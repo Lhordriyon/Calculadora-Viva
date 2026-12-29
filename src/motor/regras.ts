@@ -595,7 +595,7 @@ export const ANOS_UNIAO = 5;
 /** Chance anual de um personagem tomar uma iniciativa (quando há storylet para isso). */
 export const ATIVIDADE_PERSONAGEM = 0.22;
 /** No ano de sorteio em que alguém da sua vida resolveu agir, a chance de a história ser dessa pessoa, e não do mundo. */
-export const VEZ_DAS_PESSOAS = 0.2;
+export const VEZ_DAS_PESSOAS = 0.3;
 /** A chance de o ano ser da cena que lembra duas escolhas de quem joga (costumes.ts), quando há duas para lembrar (I-444). */
 export const VEZ_DO_COSTUME = 0.35;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */

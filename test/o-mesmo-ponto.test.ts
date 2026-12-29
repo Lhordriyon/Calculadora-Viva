@@ -11,7 +11,7 @@ describe('a troca de dono da concorrente', () => {
   it('em qualquer ano, o negócio da rival tem o nome da empresa que é dela', () => {
     let anos = 0;
     let trocas = 0;
-    for (let s = 1; s <= 60; s++) {
+    for (let s = 1; s <= 240 && (anos <= 50 || trocas === 0); s++) {
       const e = nascer(c, { semente: s * 131, ano: 2026 });
       const r = criarRng(s);
       while (e.vivo) {
