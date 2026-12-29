@@ -115,7 +115,7 @@
           "silencio": "a_pergunta_que_ninguem_repetiu"
         },
         "resultado": {
-          "texto": "\"Está bem\", disse {ator}. \"Mas eu perguntei a sério.\" Depois apagou a luz, e nenhum dos dois dormiu logo.",
+          "texto": "\"Está bem\", disse {ator}. \"Mas eu perguntei a sério.\" Depois apagou a luz, e {nos:nenhum dos dois|nenhuma das duas} dormiu logo.",
           "efeitos": {
             "ator.magoa": 3
           }
@@ -322,6 +322,7 @@
   },
   {
     "id": "falando_bem_de_voce",
+    "semContato": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [18, 90],
@@ -859,7 +860,7 @@
         "texto": "Deixar ir",
         "resumo": "deixou {ator} ir embora",
         "resultado": {
-          "texto": "Você ajudou a carregar a última caixa. Foi a coisa mais triste e mais educada que vocês já fizeram juntos.",
+          "texto": "Você ajudou a carregar a última caixa. Foi a coisa mais triste e mais educada que vocês já fizeram junt{nos:os|as}.",
           "efeitos": { "felicidade": -8, "removerMarcas": ["namoro", "casado"], "marcas": ["separado"] }
         }
       },

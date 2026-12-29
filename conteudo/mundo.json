@@ -809,9 +809,15 @@
       "trechos": {
         "perda": [
           { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "{ator.quem} ficou sem trabalho de {ator.ocupacao}." },
+          { "se": { "ator.ocupacao": ["artesão", "artesã"] }, "texto": "{ator.quem} parou de vender o que faz: a loja que ficava com as peças fechou." },
+          { "se": { "ator.ocupacao": ["vereador", "vereadora"] }, "texto": "{ator.quem} perdeu a cadeira na Câmara da cidade." },
+          { "se": { "ator.ocupacao": ["dono de um pequeno negócio", "dona de um pequeno negócio"] }, "texto": "{ator.quem} fechou o negócio que tinha aberto." },
           { "texto": "{ator.quem} perdeu o emprego de {ator.ocupacao}." }
         ],
         "despedida": [
+          { "se": { "ator.ocupacao": ["artesão", "artesã"] }, "texto": "[As caixas voltaram todas para casa.|Doou metade das peças para a escola do bairro.|Guardou as ferramentas embrulhadas em jornal.]" },
+          { "se": { "ator.ocupacao": ["vereador", "vereadora"] }, "texto": "[Faltaram quarenta votos, e apareceram quarenta primos com desculpa.|O santinho que sobrou virou papel de rascunho.|O gabinete coube em duas caixas.]" },
+          { "se": { "ator.ocupacao": ["dono de um pequeno negócio", "dona de um pequeno negócio"] }, "texto": "[O último cliente comprou fiado.|A placa ficou guardada atrás da geladeira.|O aluguel subiu e o movimento, não.]" },
           { "se": { "ator.ocupacao": ["boia-fria"] }, "texto": "[O caminhão das quatro da manhã parou de passar.|A máquina nova colhe por trinta, e não almoça.|A safra acabou antes do mês.|Nunca teve um papel assinado, nem no fim.|Chegou um dia e já tinha outra pessoa no lugar.]" },
           { "se": { "ator.ocupacao": ["pescador", "marisqueira"] }, "texto": "[A rede subiu vazia três meses seguidos.|O dono vendeu o barco com tudo dentro.|A água mudou de cor, e o peixe mudou de endereço.|Nunca teve um papel assinado, nem no fim.]" },
           { "se": { "ator.ocupacao": ["vigia de rua", "faxineira sem carteira", "diarista", "diarista sem carteira", "flanelinha", "engraxate", "ajudante de feira"] }, "texto": "[Avisaram na véspera, e foi muito.|Chegou um dia e já tinha outra pessoa no lugar.|Nunca teve um papel assinado, nem no fim.|Pediram a chave de volta por mensagem.]" },
@@ -828,6 +834,9 @@
       "trechos": {
         "volta": [
           { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "{ator.quem} voltou a trabalhar [de {ator.ocupacao}|graças a um conhecido de um conhecido|por conta, um dia de cada vez]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro sábado com dinheiro, teve pizza.|Pagou primeiro a vizinha que tinha emprestado.|A marmita voltou a sair de casa.|Voltou a chegar com o cansaço de sempre, e a casa gostou.]" },
+          { "se": { "ator.ocupacao": ["artesão", "artesã"] }, "texto": "{ator.quem} voltou a vender o que faz com as mãos. [A primeira peça foi para um turista com pressa.|O sofá voltou a ter argila nas almofadas.|Agora vende pelo celular e embrulha na mesa do jantar.]" },
+          { "se": { "ator.ocupacao": ["vereador", "vereadora"] }, "texto": "{ator.quem} voltou para a Câmara da cidade, na vaga de quem saiu. [O telefone voltou a tocar no almoço.|A rua de casa ganhou uma lombada em uma semana.]" },
+          { "se": { "ator.ocupacao": ["dono de um pequeno negócio", "dona de um pequeno negócio"] }, "texto": "{ator.quem} abriu as portas de novo, num ponto menor. [A placa era a mesma.|O primeiro cliente foi o último da outra loja.]" },
           { "texto": "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro salário, teve pizza.|A pilha de currículos foi para a reciclagem.|O uniforme era dois números maior, e ficou ótimo.|Pagou primeiro a vizinha que tinha emprestado.|Chegou meia hora antes, a semana inteira.|A marmita voltou a sair de casa.]" }
         ]
       },
@@ -1123,7 +1132,7 @@
       "quando": { "semMarcas": ["casado"] },
       "etapas": [
         { "texto": "Alguém especial", "feita": { "marcas": ["namoro"] }, "ajuda": ["sair"] },
-        { "texto": "Um ano juntos", "feita": { "marcaHa": [{ "marca": "namoro", "min": 1 }] }, "ajuda": ["familia"] },
+        { "texto": "Um ano junt{nos:os|as}", "feita": { "marcaHa": [{ "marca": "namoro", "min": 1 }] }, "ajuda": ["familia"] },
         { "texto": "O sim", "feita": { "marcas": ["casado"] }, "ajuda": ["pedido_de_casamento"] }
       ],
       "meta": { "marcas": ["casado"] },
@@ -1241,11 +1250,11 @@
       "etapas": [
         {"texto": "Alguém que acelera o coração", "feita": {"algumaMarca": ["namoro", "casado"]}, "ajuda": ["sair"]},
         {"texto": "O casamento", "feita": {"marcas": ["casado"]}, "ajuda": ["pedido_de_casamento"]},
-        {"texto": "Dez anos juntos", "feita": {"marcaHa": [{"marca": "casado", "min": 10}]}, "ajuda": ["familia", "presente_certo"]}
+        {"texto": "Dez anos junt{nos:os|as}", "feita": {"marcaHa": [{"marca": "casado", "min": 10}]}, "ajuda": ["familia", "presente_certo"]}
       ],
       "meta": {"marcaHa": [{"marca": "casado", "min": 25}]},
       "prazo": 40,
-      "conquista": {"texto": "Bodas de prata. Na festa, alguém pediu o segredo, e vocês dois responderam ao mesmo tempo coisas diferentes, e riram da mesma coisa.", "resumo": "realizou o sonho de um amor para a vida toda"},
+      "conquista": {"texto": "Bodas de prata. Na festa, alguém pediu o segredo, e vocês d{nos:ois|uas} responderam ao mesmo tempo coisas diferentes, e riram da mesma coisa.", "resumo": "realizou o sonho de um amor para a vida toda"},
       "nemComecou": "O amor de cinema não apareceu, ou apareceu e ninguém avisou. Você aprendeu a fazer café para uma pessoa só, e o café é bom.",
       "vencido": {"texto": "O amor de cinema não ficou para a vida inteira. Ficaram as fotos, as músicas e a certeza de que você amou de verdade.", "resumo": "viu o amor para a vida toda ficar no meio do filme"},
       "desistencia": {"texto": "Você desistiu de esperar o amor de cinema. Passou a gostar mais dos filmes do que dos roteiros da vida.", "resumo": "desistiu do sonho de um amor para a vida toda"}

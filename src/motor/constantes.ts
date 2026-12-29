@@ -29,6 +29,14 @@ export const FILHOS = ['filho', 'filho2', 'filho3', 'filho4'] as const;
 export const MAX_FILHOS = FILHOS.length;
 /** No texto, {cacula} ({cacula:o|a}) é o filho mais novo; {filho} é sempre o primeiro, e {ator}, o filho de quem se trata. */
 export const CACULA = 'cacula';
+/** Quem joga e a outra pessoa da cena, na concordância do plural: {nos:os dois|as duas}. */
+export const NOS = 'nos';
+
+/**
+ * Qualidades que são só o estado da vida: quase toda cena do casal pede `namoro`, e toda cena do filho pede `pai_mae`. Elas
+ * são pré-requisito, não porquê: "Porque aos 18, você começou a namorar" embaixo de uma foto de viagem não explica a foto.
+ */
+export const SO_ESTADO: ReadonlySet<string> = new Set(['namoro', 'casado', 'pai_mae', 'cursando', 'formado']);
 /** Quem contou o segredo, na revelação (segredos.ts): o texto chama essa pessoa de {fonte} ({fonte.quem}, {fonte:ele|ela}). */
 export const FONTE = 'fonte';
 

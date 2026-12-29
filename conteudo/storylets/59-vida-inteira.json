@@ -191,7 +191,7 @@
         },
         "sucesso": {
           "texto": "{ator} perdoou, {porque}. Na mesma tarde, estava de sapato, esperando no portão.",
-          "resumo": "pediu desculpas a {ator}, e os dois voltaram à praça",
+          "resumo": "pediu desculpas a {ator}, e {nos:os dois|as duas} voltaram à praça",
           "efeitos": {
             "ator.magoa": -14,
             "ator.vinculo": 8,

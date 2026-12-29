@@ -17,6 +17,7 @@ import { abaterDivida, contrairEmprestimo, multiplicarDivida, renegociar } from 
 import { movimentar } from './economia.ts';
 import { abrirCapital, abrirPorEfeito, empresaComSubsidiarias, fecharEmpresa, multiplicarEmpresa, recomprar, rodadaDeInvestimento, unirRival, venderParte, venderSubsidiarias } from './empresa.ts';
 import { decidirNoNegocio, valorNaEmpresa } from './negocio.ts';
+import { cabeAVista } from './bolso.ts';
 import type { Efeitos } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, perder, somar, somarQualidade } from './livro.ts';
 import { criarPersonagem, morrerPersonagem, promover } from './pessoas.ts';
@@ -36,6 +37,8 @@ export interface ContextoEfeito {
   valores: Record<string, number>;
   /** Quem os efeitos criaram, pelo papel: o segundo filho é `filho2`, e o texto que diz {filho} fala dele. */
   criados?: Record<string, string>;
+  /** Palavras que os efeitos decidiram, para o texto ({pagou}: "à vista" ou "em parcelas"). */
+  textos?: Record<string, string>;
 }
 
 function ajustar(atual: number, ajuste: number | { definir: number }): number {
@@ -85,6 +88,12 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   const contraparte = ef.contraparte ?? (moraFora(e) ? 'exterior' : 'mercado');
   if (ef.dividaFator !== undefined) multiplicarDivida(e, reg, ef.dividaFator);
   if (ef.renegociar) renegociar(e, reg, ef.renegociar.desconto, origem);
+  if (ef.pagar) {
+    const aVista = cabeAVista(e, ef.pagar);
+    if (aVista) movimentar(e, reg, { dinheiro: -ef.pagar, contraparte: 'mercado' });
+    else contrairEmprestimo(e, reg, ef.pagar, origem);
+    (ctx.textos ??= {})['pagou'] = aVista ? 'à vista' : 'em parcelas';
+  }
   if (ef.divida && ef.divida > 0) contrairEmprestimo(e, reg, ef.divida, origem);
   else if (ef.divida && ef.divida < 0) abaterDivida(e, reg, -ef.divida);
   if (ef.patrimonioFator !== undefined) {

@@ -529,10 +529,10 @@
     "escolhas": [
       {
         "texto": "Festão com buffet e DJ",
-        "resumo": "casou com {amor} num festão parcelado",
+        "resumo": "casou com {amor} num festão",
         "resultado": {
-          "texto": "Teve até cascata de camarão. A dívida também foi farta.",
-          "efeitos": { "divida": 35000, "felicidade": 12, "marcas": ["casado"] }
+          "texto": "Teve até cascata de camarão, tudo pago {pagou}. O DJ tocou a música errada na hora certa.",
+          "efeitos": { "pagar": 35000, "felicidade": 12, "marcas": ["casado"] }
         }
       },
       {

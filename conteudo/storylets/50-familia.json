@@ -88,7 +88,7 @@
         "texto": "Ajudar uma vez: {uma_vez}",
         "resumo": "ajudou a família uma vez",
         "resultado": {
-          "texto": "Você mandou o que dava. {ator} agradeceu e prometeu devolver, coisa que os dois sabem que não vai acontecer.",
+          "texto": "Você mandou o que dava. {ator} agradeceu e prometeu devolver, coisa que {nos:os dois|as duas} sabem que não vai acontecer.",
           "efeitos": { "transferir": { "de": "eu", "para": "ator", "valor": 1200 }, "ator.vinculo": 4 }
         }
       },
@@ -224,7 +224,7 @@
         "texto": "Bater de frente",
         "resumo": "bateu de frente com {ator.quem}", "costume": "firme",
         "resultado": {
-          "texto": "A discussão durou até o jantar. Ninguém ganhou, mas os dois saíram com razão.",
+          "texto": "A discussão durou até o jantar. Ninguém ganhou, mas {nos:os dois|as duas} saíram com razão.",
           "efeitos": { "ator.vinculo": -9, "felicidade": -1 }
         }
       },
@@ -751,7 +751,7 @@
     "afinidade": "briga",
     "repetivel": true,
     "intervalo": 4,
-    "texto": "Você e {amor} brigaram [por causa da louça|por causa da família de um dos dois|por um motivo que ninguém lembra, mas que pareceu importantíssimo].",
+    "texto": "Você e {amor} brigaram [por causa da louça|por causa da família de {nos:um dos dois|uma das duas}|por um motivo que ninguém lembra, mas que pareceu importantíssimo].",
     "resumo": "brigou feio com {amor}",
     "escolhas": [
       {
@@ -781,7 +781,7 @@
         "condicoes": { "dinheiro": { "min": 2000 } },
         "bloqueio": "a terapia está cara demais agora",
         "resultado": {
-          "texto": "Toda terça, vocês dois no sofá de outra pessoa. Funcionou mais do que vocês esperavam.",
+          "texto": "Toda terça, vocês d{nos:ois|uas} no sofá de outra pessoa. Funcionou mais do que vocês esperavam.",
           "efeitos": { "dinheiro": -2000, "amor.vinculo": 12 }
         }
       }

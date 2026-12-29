@@ -13,6 +13,11 @@ export function naMao(e: EstadoVida): number {
   return Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu);
 }
 
+/** Ninguém esvazia a conta numa festa: o gasto grande sai à vista quando sobra pelo menos outro tanto. */
+export function cabeAVista(e: EstadoVida, valor: number): boolean {
+  return naMao(e) >= valor * 2;
+}
+
 /** Dá para pagar? Se não, quanto falta e onde está o resto. */
 export function faltaNaMao(e: EstadoVida, valor: number): string | null {
   const tem = naMao(e);

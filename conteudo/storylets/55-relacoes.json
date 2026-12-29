@@ -103,7 +103,7 @@
     "ator": ["amor"],
     "idade": [20, 75],
     "condicoes": { "marcas": ["namoro"], "ator.traco": "devoto", "semMarcas": ["grupo_da_igreja"] },
-    "texto": "{amor} quer que vocês frequentem a igreja juntos aos domingos. Já guardou dois lugares no banco da frente.",
+    "texto": "{amor} quer que vocês frequentem a igreja junt{nos:os|as} aos domingos. Já guardou dois lugares no banco da frente.",
     "resumo": "foi convidad{o|a} por {amor} para a igreja",
     "escolhas": [
       {
@@ -205,7 +205,7 @@
     "condicoes": { "marcas": ["namoro"], "ator.traco": ["piadista", "carinhoso"] },
     "repetivel": true,
     "intervalo": 10,
-    "texto": "{amor} transformou a sua pior semana numa piada interna. Até hoje, basta um dos dois dizer \"[o pato|a reunião das três|o Uber errado]\" para o outro chorar de rir.",
+    "texto": "{amor} transformou a sua pior semana numa piada interna. Até hoje, basta {nos:um dos dois|uma das duas} dizer \"[o pato|a reunião das três|o Uber errado]\" para o outro chorar de rir.",
     "resumo": "{ator} transformou uma semana ruim numa piada interna",
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },

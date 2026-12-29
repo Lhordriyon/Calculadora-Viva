@@ -554,6 +554,10 @@ export function chanceDoNamoroEsfriar(idade: number): number {
   if (idade < 41) return 0.05;
   return 0.04;
 }
+/** Quantos anos uma conversa que começou numa saída continua de pé sem outra saída. */
+export const ANOS_DA_PAQUERA = 3;
+/** Até quantos anos sem falar com a mãe ou o pai você ainda aparece no Natal deles, e encontra os irmãos. */
+export const ANOS_SEM_MESA = 4;
 /** Cada ponto de paquera (sair, conhecer gente) aumenta a chance em tanto, até 3 pontos. */
 export const PAQUERA_AMOR = 0.6;
 /** Namoro que dura isso (anos) já é união: a morte de quem você ama deixa você viúv{o|a}. */

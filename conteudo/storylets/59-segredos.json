@@ -14,7 +14,7 @@
         "resumo": "foi ao café com {ator.quem} e deixou a noite decidir",
         "teste": { "chance": 0.5 },
         "sucesso": {
-          "texto": "O café virou jantar, e o jantar virou o que vocês dois sabiam que ia virar. Na volta, você apagou as mensagens e ensaiou a cara de quem foi a uma reunião.",
+          "texto": "O café virou jantar, e o jantar virou o que vocês d{nos:ois|uas} sabiam que ia virar. Na volta, você apagou as mensagens e ensaiou a cara de quem foi a uma reunião.",
           "resumo": "teve um caso com {ator.quem}",
           "efeitos": { "ator.vinculo": 10, "felicidade": 2, "marcas": ["amor.escondido_caso", "ator.sabe_caso"], "agendar": [{ "evento": "o_caso_vem_a_tona", "em": [2, 15], "sobre": "amor" }] }
         },
@@ -339,7 +339,7 @@
     "efeitos": { "removerMarcas": ["ator.escondido_divida"] },
     "teste": { "decide": "perdao", "ajuste": 1 },
     "sucesso": {
-      "texto": "{ator} suspirou e puxou uma cadeira, {porque}. Fizeram as contas juntos, e o número ficou menor só de ser dito.",
+      "texto": "{ator} suspirou e puxou uma cadeira, {porque}. Fizeram as contas junt{nos:os|as}, e o número ficou menor só de ser dito.",
       "repete": "{ator} puxou a cadeira de novo, {porque}.",
       "efeitos": { "ator.magoa": 5, "ator.confianca": -3, "ator.vinculo": 2, "felicidade": 1 }
     },

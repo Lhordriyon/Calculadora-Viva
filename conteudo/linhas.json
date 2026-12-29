@@ -729,7 +729,7 @@
   },
   {
     "idade": [18, 70],
-    "texto": "O nome de {amor} continua no seu braço, firme, como vocês dois.",
+    "texto": "O nome de {amor} continua no seu braço, firme, como vocês d{nos:ois|uas}.",
     "condicoes": { "marcas": ["tatuagem_do_amor", "namoro"] }
   },
   {

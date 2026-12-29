@@ -172,7 +172,7 @@
           "min": 10.5
         }
       },
-      "texto": "Na esquina, a fila por trabalho dobrava o quarteirão, e vocês dois fingiram não ver."
+      "texto": "Na esquina, a fila por trabalho dobrava o quarteirão, e vocês d{nos:ois|uas} fingiram não ver."
     },
     {
       "id": "preco",
@@ -556,7 +556,7 @@
           "resumo": "pediu a {ator} que desligasse o gravador",
           "costume": "calado",
           "resultado": {
-            "texto": "{ator} desligou. Vocês falaram mais uma hora, do que nunca se fala, e nada ficou guardado além de vocês dois.",
+            "texto": "{ator} desligou. Vocês falaram mais uma hora, do que nunca se fala, e nada ficou guardado além de vocês d{nos:ois|uas}.",
             "efeitos": {
               "ator.vinculo": 2,
               "felicidade": 1

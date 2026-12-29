@@ -59,7 +59,6 @@
         "texto": "Trabalhar de dia e estudar de noite",
         "resumo": "trabalhou de dia e estudou de noite para a prova",
         "efeitos": {
-          "dinheiro": 6000,
           "inteligencia": 2,
           "saude": -2
         },

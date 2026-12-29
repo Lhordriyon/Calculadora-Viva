@@ -96,6 +96,7 @@ const Entrada = z.object({
   resultado: z.optional(z.string()),
   resposta: z.optional(z.enum(['sim', 'nao'])),
   causas: z.optional(z.array(z.number())),
+  porque: z.optional(z.number()),
   mudancas: z.optional(z.array(Mudanca)),
   pressa: z.optional(z.boolean()),
   variacaoEmpresarial: z.optional(z.number()),

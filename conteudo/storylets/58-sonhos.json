@@ -948,7 +948,7 @@
       ],
       "amor.vivo": true
     },
-    "texto": "Você reservou uma mesa no restaurante do primeiro encontro com {amor}. O garçom é outro, o cardápio mudou, e vocês dois pediram exatamente a mesma coisa daquela noite.",
+    "texto": "Você reservou uma mesa no restaurante do primeiro encontro com {amor}. O garçom é outro, o cardápio mudou, e vocês d{nos:ois|uas} pediram exatamente a mesma coisa daquela noite.",
     "resumo": "voltou com {amor} ao restaurante do primeiro encontro",
     "escolhas": [
       {
@@ -1027,7 +1027,7 @@
         }
       },
       {
-        "texto": "Uma viagem só dos dois",
+        "texto": "Uma viagem só d{nos:os dois|as duas}",
         "resumo": "fez uma viagem só com {amor} para salvar a rotina", "costume": "presente",
         "resultado": {
           "texto": "Uma pousada sem televisão e uma estrada de terra. Na volta, vocês tinham assunto para o resto do ano.",

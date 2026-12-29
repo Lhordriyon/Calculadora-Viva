@@ -152,6 +152,8 @@ const EFEITOS_FIXOS = {
   investirParte: z.number().positive().max(1).optional(),
   /** Reais de hoje de dívida nova (um empréstimo do banco que nasce desta entrada); negativo é desconto (para pagar com dinheiro, some um dinheiro negativo). */
   divida: z.number().optional(),
+  /** Um gasto grande que se paga à vista quando a mão cobre com folga, e em parcelas quando não. O texto diz como com {pagou}. */
+  pagar: z.number().positive().optional(),
   /** Multiplica a dívida sem garantia (a venda que abateu, os cortes que pagaram: 0.4 = sobram 40%); o banco perdoa a diferença. */
   dividaFator: z.number().min(0).max(1).optional(),
   /**
@@ -442,6 +444,8 @@ export const Storylet = z
     cobra: z.enum(COSTUMES).optional(),
     /** Onde a história cabe: sem isto, só no Brasil; `qualquer`, também em outro país; `fora`, só em outro país. */
     onde: z.enum(['qualquer', 'fora']).optional(),
+    /** A pessoa fez alguma coisa, mas vocês não se falaram (contou de você para a vizinha, bloqueou o seu número): não zera os anos sem contato. */
+    semContato: z.literal(true).optional(),
     /** Marco da vida: quando elegível, acontece sem depender do ritmo. */
     marco: z.boolean().optional(),
     /** false: o marco só dá a vez à cena (os anos da faculdade são poucos), sem o destaque de momento da vida. */
@@ -1221,7 +1225,8 @@ export const ArquivoFrentes = z.strictObject({
       /** Quando dá certo, quantas vezes o custo volta para a pessoa (0 = o ganho é outro). */
       ganho: z.number().min(0),
       efeito: z.strictObject({ vinculo: z.number().optional(), saude: z.number().optional(), magoa: z.number().optional(), violencia: z.number().optional() }),
-      ocupacao: z.tuple([frase, frase]).optional(),
+      /** O ofício que o plano dá, quando dá certo: um da lista, no masculino e no feminino. */
+      ocupacao: z.array(z.tuple([frase, frase])).min(1).optional(),
       setor: z.enum(SETORES).optional(),
       comeco: z.array(frase).min(2),
       deu: z.array(frase).min(2),

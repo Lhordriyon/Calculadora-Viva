@@ -18,7 +18,7 @@
     "teste": { "decide": "aceitar", "ajuste": -0.65 },
     "sucesso": {
       "texto": "{ator} topou, {porque}. Você cuidou do forno. {ator} anotou a receita e desenhou uma estrela ao lado da erva-doce.",
-      "repete": "{ator} aceitou, {porque}. Vocês fizeram o bolo juntos.",
+      "repete": "{ator} aceitou, {porque}. Vocês fizeram o bolo junt{nos:os|as}.",
       "resumo": "ensinou {ator} a fazer bolo de fubá",
       "efeitos": { "dinheiro": -30, "felicidade": 2, "ator.vinculo": 4, "marcas": ["ator.receita_de_casa"] }
     },

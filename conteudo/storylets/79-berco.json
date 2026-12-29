@@ -316,7 +316,7 @@
         "texto": "Dizer que você também está sem fome",
         "resumo": "dividiu o ovo com {mae}",
         "resultado": {
-          "texto": "{mae} cortou o seu em dois, com a colher. A sua metade ficou maior. Vocês dois sabiam, e nenhum dos dois era bom em mentir.",
+          "texto": "{mae} cortou o seu em dois, com a colher. A sua metade ficou maior. Vocês d{ois|uas} sabiam, e {nenhum dos dois|nenhuma das duas} mentia bem.",
           "efeitos": {
             "saude": -2,
             "felicidade": 1,
@@ -504,7 +504,7 @@
         "sem_filhos"
       ]
     },
-    "texto": "A vizinha voltou do doutor com vinte e um comprimidos numa cartela e um segredo. Às cinco da tarde, a rua inteira já sabia dos dois. À noite, {ator} apagou a luz e perguntou o que você achava.",
+    "texto": "A vizinha voltou do doutor com vinte e um comprimidos numa cartela e um segredo. Às cinco da tarde, a rua inteira já sabia d{nos:os dois|as duas}. À noite, {ator} apagou a luz e perguntou o que você achava.",
     "resumo": "conversou com {ator} sobre a pílula",
     "escolhas": [
       {

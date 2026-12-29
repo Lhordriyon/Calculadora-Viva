@@ -130,7 +130,7 @@
         "texto": "Ouvir a funcionária que fecha o portão",
         "resumo": "ouviu a funcionária que fechava a escola por último",
         "resultado": {
-          "texto": "Ela tirou da gaveta seis bilhetes de ônibus: um para cada vez que perdeu o último. Vocês contaram juntos.",
+          "texto": "Ela tirou da gaveta seis bilhetes de ônibus: um para cada vez que perdeu o último. Vocês contaram junt{os|as}.",
           "efeitos": { "inteligencia": 3, "felicidade": -1, "agendar": [{ "evento": "as_duas_conducoes", "em": 1 }] }
         }
       },
@@ -162,7 +162,7 @@
         "texto": "Recusar e conversar com quem fez o trabalho",
         "resumo": "recusou a cobrança e foi conversar com a substituta",
         "resultado": {
-          "texto": "Ela também tinha sido enganada: contava com aquelas horas o ano inteiro. Vocês foram juntos à secretaria.",
+          "texto": "Ela também tinha sido enganada: contava com aquelas horas o ano inteiro. Vocês foram junt{os|as} à secretaria.",
           "efeitos": { "inteligencia": 1, "felicidade": 1 }
         }
       }

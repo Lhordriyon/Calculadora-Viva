@@ -599,7 +599,7 @@
     "rotulo": "fazer um programa a dois",
     "idade": [16, 110],
     "condicoes": { "marcas": ["namoro"], "amor.vivo": true },
-    "texto": "Você e {amor} [fizeram uma viagem curta|cozinharam juntos todo sábado|maratonaram uma série inteira num fim de semana]. [Discutiram uma vez, fizeram as pazes duas.|Foi bom lembrar por que estão juntos.]",
+    "texto": "Você e {amor} [fizeram uma viagem curta|cozinharam junt{nos:os|as} todo sábado|maratonaram uma série inteira num fim de semana]. [Discutiram uma vez, fizeram as pazes duas.|Foi bom lembrar por que estão junt{nos:os|as}.]",
     "resumo": "cuidou do relacionamento",
     "efeitos": { "amor.vinculo": 8, "felicidade": 0.5, "dinheiro": -500 }
   },
@@ -712,7 +712,7 @@
     "rotulo": "sair com {amor}",
     "idade": [16, 110],
     "condicoes": { "marcas": ["namoro"], "amor.vivo": true },
-    "texto": "Você e {amor} saíram [para jantar fora|para dançar|para um show de uma banda que só vocês dois conhecem]. [Foi como no começo.|Brigaram no caminho, riram na volta.]",
+    "texto": "Você e {amor} saíram [para jantar fora|para dançar|para um show de uma banda que só vocês d{nos:ois|uas} conhecem]. [Foi como no começo.|Brigaram no caminho, riram na volta.]",
     "resumo": "saiu muito com {amor}",
     "efeitos": { "amor.vinculo": 6, "felicidade": 0.5, "dinheiro": -600 }
   },

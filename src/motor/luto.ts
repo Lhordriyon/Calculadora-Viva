@@ -48,7 +48,7 @@ export function cenaDoLuto(e: EstadoVida, papel: string, en: Entidade): string |
   if (ehFilho(papel)) return 'luto_do_filho';
   // Quem era da casa e ficou longe também faz falta, de outro jeito: a cena fala do silêncio que havia entre vocês.
   if (papel === 'avo' || ehIrmao(papel)) return vinculo < LUTO.daCasa ? (e.idade < 18 ? null : 'luto_de_quem_estava_longe') : e.idade < 18 ? 'luto_cedo' : 'luto';
-  if (ehAmigo(papel)) return (en.n['vinculo'] ?? 0) >= LUTO.doAmigo && e.idade >= 10 ? 'luto' : null;
+  if (ehAmigo(papel)) return e.idade < 10 ? null : vinculo >= LUTO.doAmigo ? 'luto' : e.idade < 18 ? null : 'luto_de_quem_estava_longe';
   return null;
 }
 

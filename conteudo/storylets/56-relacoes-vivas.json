@@ -12,7 +12,7 @@
     "trechos": {
       "conversa": [
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "Uma hora a conversa chegou onde precisava: a mágoa {ator.magoa_de}. [{ator} chorou um pouco, você também.|Ninguém gritou, o que na família de vocês é novidade.|Não resolveu tudo, mas destravou alguma coisa.]" },
-        { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "Fazia {ator.sem_contato} anos que vocês não conversavam assim. [Teve muita coisa para contar e um silêncio bom no meio.|Vocês riram de coisas que só vocês dois entendem.|{ator} contou um segredo antigo, e você entendeu muita coisa.]" },
+        { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "Fazia {ator.sem_contato} anos que vocês não conversavam assim. [Teve muita coisa para contar e um silêncio bom no meio.|Vocês riram de coisas que só vocês d{nos:ois|uas} entendem.|{ator} contou um segredo antigo, e você entendeu muita coisa.]" },
         { "se": { "ator.confianca": { "min": 75 } }, "texto": "[{ator} te contou o que não conta para ninguém.|Falaram de medo, de dinheiro e de morte, nessa ordem.|Foi o tipo de conversa que vira lembrança.]" },
         { "texto": "[Falaram da vida, dos planos e de um parente que ninguém aguenta.|A conversa foi longe, e o café esfriou duas vezes.|{ator} quis saber de você de verdade, não só do trabalho.]" }
       ]
@@ -89,20 +89,20 @@
     "intervalo": 3,
     "trechos": {
       "programa": [
-        { "se": { "ator.gosto": "futebol" }, "texto": "[Foram ao estádio. O time perdeu, e vocês voltaram felizes assim mesmo|Viram o jogo na laje do vizinho, com a televisão atrasada e os fogos da rua contando o gol antes|Bateram bola na quadra do bairro. O placar foi generoso com os dois]" },
+        { "se": { "ator.gosto": "futebol" }, "texto": "[Foram ao estádio. O time perdeu, e vocês voltaram felizes assim mesmo|Viram o jogo na laje do vizinho, com a televisão atrasada e os fogos da rua contando o gol antes|Bateram bola na quadra do bairro. O placar foi generoso com {nos:os dois|as duas}]" },
         { "se": { "ator.gosto": "novela" }, "texto": "[Maratonaram a novela inteira e discutiram quem era o vilão de verdade|Viram o último capítulo com pipoca, e {ator:ele|ela} adivinhou o assassino na primeira cena|Fizeram sessão de novela antiga e lembraram onde moravam quando ela passou]" },
         { "se": { "ator.gosto": "pescaria" }, "texto": "[Passaram a madrugada na beira do rio. Pegaram dois lambaris e muita conversa|Alugaram um barco pequeno. O peixe não veio, e ninguém ligou|Foram ao pesque-pague, e o peixe que vocês fritaram já vinha limpo]" },
-        { "se": { "ator.gosto": "cozinha" }, "texto": "[Cozinharam juntos a receita da família, e a cozinha ficou um campo de guerra|Fizeram pão. O primeiro saiu pedra; o segundo, vocês comeram quente, de pé, na cozinha|Foram ao mercado municipal provar de tudo e voltaram com queijo demais]" },
+        { "se": { "ator.gosto": "cozinha" }, "texto": "[Cozinharam junt{nos:os|as} a receita da família, e a cozinha ficou um campo de guerra|Fizeram pão. O primeiro saiu pedra; o segundo, vocês comeram quente, de pé, na cozinha|Foram ao mercado municipal provar de tudo e voltaram com queijo demais]" },
         { "se": { "ator.gosto": "musica" }, "texto": "[Foram a uma roda de samba e cantaram até ficar sem voz|Tiraram o violão do armário. Faltava uma corda, e não fez falta|Foram ao karaokê do bairro, e {ator:ele|ela} pediu bis de si {ator:mesmo|mesma}]" },
-        { "se": { "ator.gosto": "fe" }, "texto": "[Foram juntos à missa das sete e depois tomaram café na padaria da praça|Foram à festa do padroeiro e comeram canjica em pé|Pegaram a excursão da romaria, com o ônibus cantando na ida e dormindo na volta]" },
+        { "se": { "ator.gosto": "fe" }, "texto": "[Foram junt{nos:os|as} à missa das sete e depois tomaram café na padaria da praça|Foram à festa do padroeiro e comeram canjica em pé|Pegaram a excursão da romaria, com o ônibus cantando na ida e dormindo na volta]" },
         { "se": { "ator.gosto": "plantas" }, "texto": "[Passaram a tarde no viveiro, escolhendo vaso como quem escolhe casa|Replantaram o jardim inteiro. Você ganhou uma muda e instruções por escrito|Foram ao jardim botânico, e {ator:ele|ela} corrigiu duas placas]" },
         { "se": { "ator.gosto": "jogos" }, "texto": "[Jogaram até a madrugada, e {ator} ganhou todas, sem dó|Montaram um quebra-cabeça de mil peças. Faltou uma, e a culpa foi do gato|Jogaram dominó valendo a louça, e você lavou]" },
         { "se": { "ator.gosto": "livros" }, "texto": "[Foram a um sebo e saíram com uma sacola de livros e uma discussão boa|Trocaram de livro: você leu o preferido {ator:dele|dela}, e {ator:ele|ela} leu o seu|Foram a uma feira do livro, e {ator:ele|ela} ficou na fila do autógrafo com um exemplar emprestado]" },
-        { "se": { "ator.gosto": "carros" }, "texto": "[Foram a um encontro de carros antigos e {ator} contou a história de cada um|Lavaram o carro juntos, por três horas. O carro nem estava sujo|Pegaram a serra devagar, com o vidro aberto, e {ator:ele|ela} explicou cada curva]" },
+        { "se": { "ator.gosto": "carros" }, "texto": "[Foram a um encontro de carros antigos e {ator} contou a história de cada um|Lavaram o carro junt{nos:os|as}, por três horas. O carro nem estava sujo|Pegaram a serra devagar, com o vidro aberto, e {ator:ele|ela} explicou cada curva]" },
         { "se": { "ator.gosto": "viagem" }, "texto": "[Pegaram a estrada sem destino e acabaram numa cidadezinha com festa de santo|Desceram na rodoviária errada e gostaram mais dela|Foram ver o mar fora de temporada, de casaco, com a praia toda para vocês]" },
         { "se": { "ator.gosto": "danca" }, "texto": "[Foram a um baile de forró, e {ator} dançou melhor do que você|Afastaram o sofá e dançaram na sala, com a vizinha batendo no teto|Fizeram uma aula de gafieira. O professor elogiou {ator} e olhou para o seu pé]" },
         { "se": { "ator.gosto": "bichos" }, "texto": "[Passaram o dia num abrigo de bichos e quase voltaram com três|Levaram o cachorro da rua ao veterinário e deram a ele um nome de gente|Foram ao zoológico, e {ator:ele|ela} conversou com a arara]" },
-        { "se": { "ator.gosto": "politica" }, "texto": "[Assistiram ao debate na TV e brigaram com o apresentador, os dois do mesmo lado|Foram a uma reunião da associação de moradores, e {ator:ele|ela} pediu a palavra quatro vezes|Passaram a tarde discutindo o país na calçada, e o país continuou igual]" },
+        { "se": { "ator.gosto": "politica" }, "texto": "[Assistiram ao debate na TV e brigaram com o apresentador, {nos:os dois|as duas} do mesmo lado|Foram a uma reunião da associação de moradores, e {ator:ele|ela} pediu a palavra quatro vezes|Passaram a tarde discutindo o país na calçada, e o país continuou igual]" },
         { "texto": "[Passaram a tarde fazendo crochê e falando mal da vizinhança|Arrumaram a caixa de fotos antigas e puseram nome atrás de cada uma|Tomaram café na varanda até escurecer, e ninguém acendeu a luz]" }
       ]
     },
@@ -209,7 +209,7 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 4,
-    "texto": "[{ator} perguntou para um primo se você ainda está viv{o|a}.|{ator} mandou uma foto antiga de vocês dois, sem legenda.|{ator} deixou recado com a vizinha: \"diz que eu perguntei\".] Faz {ator.sem_contato} anos que vocês não se falam.",
+    "texto": "[{ator} perguntou para um primo se você ainda está viv{o|a}.|{ator} mandou uma foto antiga de vocês d{nos:ois|uas}, sem legenda.|{ator} deixou recado com a vizinha: \"diz que eu perguntei\".] Faz {ator.sem_contato} anos que vocês não se falam.",
     "resumo": "{ator} sentiu saudade de você",
     "escolhas": [
       {
@@ -231,6 +231,7 @@
   },
   {
     "id": "orgulho_da_formatura",
+    "semContato": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [20, 40],
@@ -299,6 +300,7 @@
     ]
   },  {
     "id": "rompimento",
+    "semContato": true,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "filho"],
@@ -324,7 +326,7 @@
     "resumo": "tentou fazer as pazes com {ator}",
     "teste": { "decide": "perdao", "ajuste": 0.6 },
     "sucesso": {
-      "texto": "[{ator} abriu a porta, olhou um tempo e deixou você entrar|Teve choro, teve silêncio e, no fim, um café|{ator} disse que também sentia falta, e que era orgulho demais dos dois]. Perdoou {porque}.",
+      "texto": "[{ator} abriu a porta, olhou um tempo e deixou você entrar|Teve choro, teve silêncio e, no fim, um café|{ator} disse que também sentia falta, e que era orgulho demais d{nos:os dois|as duas}]. Perdoou {porque}.",
       "repete": "{ator} deixou você voltar, de novo.",
       "resumo": "fez as pazes com {ator} depois do rompimento",
       "efeitos": { "removerMarcas": ["ator.rompido"], "ator.magoa": -30, "ator.vinculo": 10, "felicidade": 4 }

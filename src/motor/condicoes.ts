@@ -5,6 +5,7 @@
  */
 import { anosDaMarca, defCampo, entidadeDe, entradaQueDecidiu, entradaQueDefiniu, ler, patrimonioTotal, separar } from './campos.ts';
 import { naMao } from './bolso.ts';
+import { SO_ESTADO } from './constantes.ts';
 import type { Condicoes, ValorCondicao } from './esquema.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Qualidade } from './tipos.ts';
@@ -174,6 +175,38 @@ export function causasDe(cond: Condicoes | undefined, e: EstadoVida, ator?: stri
     if (decisao !== null && !causas.includes(decisao)) causas.push(decisao);
   }
   return causas;
+}
+
+/**
+ * A causa que o "Porque…" embaixo da cena conta. Vale primeiro a que não veio da condição: a entrada que agendou a cena e as
+ * escolhas que ela cobra. Depois, o que quem joga fez, o que é da pessoa da cena e, por último, o que é do país; no empate,
+ * a mais recente. O que é só o estado da vida (SO_ESTADO) não explica nada. Devolve 0 quando não há porquê a contar.
+ */
+export function causaQuePesou(cond: Condicoes | undefined, e: EstadoVida, ator: string | undefined, causas: readonly number[] | undefined): number | undefined {
+  if (!causas?.length) return undefined;
+  const daCondicao = new Set(causasDe(cond, e, ator));
+  const direta = causas.find((id) => !daCondicao.has(id));
+  if (direta !== undefined) return direta;
+  let melhor = 0;
+  let nota = 0;
+  const contar = (causa: number | null | undefined, n: number): void => {
+    if (causa === null || causa === undefined || !causas.includes(causa)) return;
+    if (n > nota || (n === nota && causa > melhor)) {
+      melhor = causa;
+      nota = n;
+    }
+  };
+  const estados = new Set<number>();
+  for (const m of qualidadesExigidas(cond ?? {}, e, ator)) {
+    const { ent, campo } = separar(m);
+    const causa = qualidadeDe(e, m, ator)?.causa;
+    if (SO_ESTADO.has(campo) && ent === 'eu') {
+      if (causa) estados.add(causa);
+    } else contar(causa, ent === 'pais' ? 1 : ent === 'eu' ? 3 : 2);
+  }
+  // O cargo, a empresa e a política não são qualidades: a causa deles (causasDe) entra como o que quem joga fez.
+  for (const id of causas) if (!estados.has(id)) contar(id, 1);
+  return melhor;
 }
 
 /** Idade (de quem joga) em que a mais recente das qualidades consultadas foi gravada. */

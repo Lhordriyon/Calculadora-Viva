@@ -409,7 +409,7 @@
         "ator.ausente"
       ]
     },
-    "texto": "{ator} pagou parte do plano de {fonte}, e o plano não deu. Desde então, os dois falam por seu intermédio. Hoje foi o sal: “Diga a {fonte} que me passe o sal.” Vocês três estavam na mesma mesa.",
+    "texto": "{ator} pagou parte do plano de {fonte}, e o plano não deu. Desde então, só se falam por seu intermédio. Hoje foi o sal: “Diga a {fonte} que me passe o sal.” Vocês três estavam na mesma mesa.",
     "resumo": "ficou no meio de {ator} e {fonte}",
     "escolhas": [
       {
@@ -443,8 +443,8 @@
         }
       },
       {
-        "texto": "Sair e deixar os dois com a louça",
-        "resumo": "deixou {ator} e {fonte} sozinhos com a louça",
+        "texto": "Sair e deixar a louça para {ator} e {fonte}",
+        "resumo": "deixou a louça para {ator} e {fonte}",
         "costume": "presente",
         "teste": {
           "chance": 0.62
@@ -462,7 +462,7 @@
           }
         },
         "fracasso": {
-          "texto": "Quando você voltou, a louça estava lavada, seca e guardada. Cada um tinha feito metade, e dava para ver qual.",
+          "texto": "Quando você voltou, a louça estava lavada, seca e guardada. Metade para cada lado, e dava para ver de quem era cada metade.",
           "efeitos": {
             "felicidade": -2
           }
@@ -489,7 +489,7 @@
         "ator.ausente"
       ]
     },
-    "texto": "{fonte} não fala mais com você, e {ator} fala com os dois. No aniversário, vieram dois convites para horários diferentes. No fim do papel, com a letra de {ator}: “Não me façam escolher.”",
+    "texto": "{fonte} não fala mais com você, e {ator} fala com todo mundo. No aniversário, vieram dois convites para horários diferentes. No fim do papel, com a letra de {ator}: “Não me façam escolher.”",
     "resumo": "pôs {ator} entre você e {fonte}",
     "escolhas": [
       {

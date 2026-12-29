@@ -65,7 +65,8 @@ export function anoDaTerra(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
       // Cada ano a mais tem metade da chance: a seca de dois anos existe, a de cinco é rara.
       const q = lugar!.q[agora]!;
       if (comRamo(e, `${e.ano}:terra:${regiao}`, () => aleatorio(e.rng)) < GAIA.acaba[agora]) {
-        const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:fim_${agora}`, texto: comRamo(e, `${e.ano}:terra:texto`, () => contar(e, c, agora, 'acaba', regiao)), ...(q.causa !== null ? { causas: [q.causa] } : {}) });
+        // A safra que acaba não pede nada de ninguém: fica no livro, fora da tela. A seca e a cheia que acabam aliviam a rua.
+        const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:fim_${agora}`, ...(agora === 'safra' ? { calada: true as const } : {}), texto: comRamo(e, `${e.ano}:terra:texto`, () => contar(e, c, agora, 'acaba', regiao)), ...(q.causa !== null ? { causas: [q.causa] } : {}) });
         const r: Mudanca[] = [];
         perder(e, r, 'lugar', agora);
         lancar(e, h, r);

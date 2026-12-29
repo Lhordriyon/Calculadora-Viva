@@ -248,7 +248,7 @@
     "id": "luto_de_quem_estava_longe",
     "onde": "qualquer",
     "apenasAgendado": true,
-    "ator": ["irmao", "avo", "mae", "pai"],
+    "ator": ["irmao", "avo", "mae", "pai", "amigo"],
     "condicoes": { "ator.vivo": false },
     "tensao": 3,
     "trechos": {
@@ -291,7 +291,7 @@
         "costume": "presente",
         "resultado": {
           "texto": "Você abriu a agenda e foi descendo. A terceira pessoa perguntou se tinha acontecido alguma coisa.",
-          "efeitos": { "felicidade": 1, "amigo.vinculo": 5, "mae.vinculo": 5, "pai.vinculo": 5 }
+          "efeitos": { "felicidade": 1, "mae.vinculo": 5, "pai.vinculo": 5 }
         }
       }
     ]

@@ -180,7 +180,7 @@
         "resumo": "ficou na cozinha com {ator.quem} até amanhecer",
         "costume": "presente",
         "resultado": {
-          "texto": "Ninguém resolveu nada. Às cinco, {ator} encostou a cabeça no seu ombro e dormiu sentad{ator:o|a}. De manhã, os dois chegaram atrasados, e nenhum dos dois se explicou.",
+          "texto": "Ninguém resolveu nada. Às cinco, {ator} encostou a cabeça no seu ombro e dormiu sentad{ator:o|a}. De manhã, {nos:os dois|as duas} chegaram atrasados, e {nos:nenhum dos dois|nenhuma das duas} se explicou.",
           "efeitos": {
             "ator.vinculo": 11,
             "ator.saude": 4,
@@ -228,7 +228,7 @@
         "resumo": "voltou para a cama e deixou {ator.quem} na cozinha",
         "costume": "ausente",
         "resultado": {
-          "texto": "Uma hora depois, você ouviu a cadeira arrastar. No café, os dois falaram do tempo, e o tempo estava bom.",
+          "texto": "Uma hora depois, você ouviu a cadeira arrastar. No café, {nos:os dois|as duas} falaram do tempo, e o tempo estava bom.",
           "efeitos": {
             "ator.vinculo": -6,
             "felicidade": -1.5

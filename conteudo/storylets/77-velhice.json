@@ -26,7 +26,13 @@
       ]
     },
     "marco": true,
-    "texto": "A casa ficou grande. Você descobriu isso com a luz do corredor: apagou às nove e só foi acender de novo às nove do outro dia. Os degraus da entrada, que eram três, viraram três assuntos.",
+    "trechos": {
+      "casa": [
+        { "se": { "marcas": ["namoro"], "amor.vivo": true }, "texto": "A casa ficou grande para dois. {amor} descobriu isso com a luz do corredor: ninguém passou por ali a semana inteira." },
+        { "texto": "A casa ficou grande. Você descobriu isso com a luz do corredor: apagou às nove e só foi acender de novo às nove do outro dia." }
+      ]
+    },
+    "texto": "{casa} Os degraus da entrada, que eram três, viraram três assuntos.",
     "resumo": "pensou em onde envelhecer",
     "escolhas": [
       {
@@ -34,7 +40,7 @@
         "resumo": "foi morar com {ator}",
         "costume": "presente",
         "resultado": {
-          "texto": "O quarto era o das caixas. {ator} pintou de azul e deixou uma campainha na cabeceira, \"só para o caso\". No primeiro domingo, tocaram juntos, por graça.",
+          "texto": "O quarto era o das caixas. {ator} pintou de azul e deixou uma campainha na cabeceira, \"só para o caso\". No primeiro domingo, tocaram junt{nos:os|as}, por graça.",
           "efeitos": {
             "marcas": [
               "mora_com_filho"
@@ -1216,7 +1222,7 @@
         "resumo": "teve aula de telefone com {ator} toda semana",
         "costume": "presente",
         "resultado": {
-          "texto": "Dez minutos de telefone e uma hora de conversa. Os dois sabem que você já aprendeu. Nenhum dos dois comenta.",
+          "texto": "Dez minutos de telefone e uma hora de conversa. {nos:Os dois|As duas} sabem que você já aprendeu. {nos:Nenhum dos dois|Nenhuma das duas} comenta.",
           "efeitos": {
             "ator.vinculo": 7,
             "felicidade": 3,

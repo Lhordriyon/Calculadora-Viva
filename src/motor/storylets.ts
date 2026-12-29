@@ -6,13 +6,15 @@
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
 import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
-import { atende, motivoBloqueio } from './condicoes.ts';
+import { atende, causaQuePesou, motivoBloqueio } from './condicoes.ts';
 import { doTempo, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { tipoDe } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { comRepeticao, decidir, porqueDaResposta, valorDoPedido, type Decisao } from './decisao.ts';
 import { aplicarEfeitos, type ContextoEfeito } from './efeitos.ts';
+import { cabeAVista } from './bolso.ts';
+import { CENAS_DE_DOIS } from './eris.ts';
 import { custoDaRecompra, precoDaVenda, reorganizarGrupo, semComprador } from './empresa.ts';
 import { escalaDe, naEscala } from './escala.ts';
 import type { Efeitos, Escolha, Resultado, Storylet, Teste } from './esquema.ts';
@@ -170,11 +172,11 @@ export interface Extras {
 /**
  * Contato é se falar: quem ganhou vínculo com o que aconteceu (a visita, a ligação, o almoço de domingo), quem você
  * procurou e quem estava na cena que você respondeu (`procurado`): a conversa, a recusa e a briga também são se falar.
- * Quem visita a mãe vê o pai na mesma casa. Os anos sem se falar zeram, na mesma entrada. Deixar tocar não é contato: a
+ * A cena com duas pessoas (eris.ts) junta as três. Quem visita a mãe vê o pai na mesma casa. Os anos sem se falar zeram, na mesma entrada. Deixar tocar não é contato: a
  * escolha diz (`semContato`).
  */
-function contato(e: EstadoVida, reg: Mudanca[], procurado?: string): void {
-  const quem = new Set<string>(procurado ? [procurado] : []);
+function contato(e: EstadoVida, reg: Mudanca[], ...procurados: (string | undefined)[]): void {
+  const quem = new Set<string>(procurados.filter((x) => x !== undefined));
   for (const m of reg) if (m.d !== undefined && m.d > 0 && m.r !== 'papel' && m.c.endsWith('.vinculo')) quem.add(m.c.slice(0, -'.vinculo'.length));
   const juntos = !e.entidades['eu']?.q['pais_separados'];
   if (juntos && quem.has('mae') && !e.entidades['pai']?.q['ausente']) quem.add('pai');
@@ -207,6 +209,8 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
     texto: '',
     ...(ator ? { ator } : {}),
   });
+  // Antes dos efeitos: a cena que acaba com a marca que a trouxe continua tendo a marca de porquê.
+  const pesou = causaQuePesou(s.condicoes, e, ator, extras.causas);
   const reg: Mudanca[] = [];
   const ef: ContextoEfeito = { origem: entrada.id, ator, reg, valores: { ...s.valores } };
   aplicarEfeitos(e, c, s.efeitos, ef);
@@ -241,10 +245,13 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   entrada.resumo = renderizar(resumo, contexto(e, op));
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   const causas = [...new Set([...(porque !== undefined ? [porque] : []), ...(extras.causas ?? [])])];
-  if (causas.length > 0) entrada.causas = causas;
+  if (causas.length > 0) {
+    entrada.causas = causas;
+    if (pesou !== undefined) entrada.porque = pesou;
+  }
   // Depois do texto (que ainda fala da empresa que saiu), outra do grupo toma o lugar dela.
   reorganizarGrupo(e, reg);
-  contato(e, reg, s.tipo === 'acao' || entrada.resposta ? op.ator : undefined);
+  contato(e, reg, (s.tipo === 'acao' || s.tipo === 'npc' || entrada.resposta) && !s.semContato ? op.ator : undefined);
   lancar(e, entrada, reg);
   morrerSePreciso(e, c, morte, entrada.id);
   return entrada;
@@ -265,7 +272,7 @@ function saiDaConta(ef: Efeitos | undefined): number {
  * O preço escrito no botão (I-265): 341 opções cobravam sem dizer quanto. O que sai em qualquer desfecho é preço; o que só
  * some quando dá errado, e é grande diante do que se tem, é risco. Quem tem fortuna não lê o preço que não pesa na decisão.
  */
-function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number, naConta: number, recompra: () => number): string {
+function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number, naConta: number, recompra: () => number, aVista: (v: number) => boolean): string {
   if (texto.includes('R$')) return texto;
   // A parte da conta e dos investimentos que vai embora ("doar um décimo da fortuna").
   const parte = (ef: Efeitos | undefined): number => {
@@ -278,8 +285,11 @@ function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: nu
   const sai = (ef: Efeitos | undefined): number => saiDaConta(ef) - aMais(ef) + parte(ef);
   // O que se perde quando dá errado, com a dívida que fica e menos o que entrou na hora (a rescisão que foi junto).
   const seErrar = esc.teste ? sai(esc.fracasso?.efeitos) + Math.max(0, esc.fracasso?.efeitos?.divida ?? 0) - Math.max(0, esc.efeitos?.dinheiro ?? 0) : 0;
-  const naHora = custoDaEscolha(esc) - aMais(esc.efeitos) - aMais(esc.resultado?.efeitos) + parte(esc.efeitos) + parte(esc.resultado?.efeitos) + (esc.teste ? Math.min(sai(esc.sucesso?.efeitos), sai(esc.fracasso?.efeitos)) : 0);
-  const fiado = Math.max(0, esc.efeitos?.divida ?? 0) + Math.max(0, esc.resultado?.efeitos?.divida ?? 0);
+  // O gasto grande (a festa): à vista para quem pode, em parcelas para quem não.
+  const grande = (esc.efeitos?.pagar ?? 0) + (esc.resultado?.efeitos?.pagar ?? 0);
+  const cabe = grande > 0 && aVista(grande);
+  const naHora = custoDaEscolha(esc) - aMais(esc.efeitos) - aMais(esc.resultado?.efeitos) + parte(esc.efeitos) + parte(esc.resultado?.efeitos) + (esc.teste ? Math.min(sai(esc.sucesso?.efeitos), sai(esc.fracasso?.efeitos)) : 0) + (cabe ? grande : 0);
+  const fiado = (cabe ? 0 : grande) + Math.max(0, esc.efeitos?.divida ?? 0) + Math.max(0, esc.resultado?.efeitos?.divida ?? 0);
   // O empréstimo que entra na conta: o que importa é quanto fica devendo.
   if (fiado >= 1 && (esc.efeitos?.dinheiro ?? 0) + (esc.resultado?.efeitos?.dinheiro ?? 0) > 0) return `${texto} (fica devendo ${formatarDinheiro(fiado)})`;
   const total = naHora + fiado;
@@ -292,7 +302,7 @@ function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ct
   const eu = e.entidades['eu']!;
   const patrimonio = Math.max(0, patrimonioTotal(e));
   const naConta = Math.max(0, eu.n['dinheiro'] ?? 0);
-  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: o.motivo?.includes('R$') ? o.texto : precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta, () => custoDaRecompra(e)) }));
+  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: o.motivo?.includes('R$') ? o.texto : precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta, () => custoDaRecompra(e), (v) => cabeAVista(e, v)) }));
 }
 
 /**
@@ -412,7 +422,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
     instancia: base.instancia,
     texto: base.texto,
     ...(ator ? { ator } : {}),
-    ...(base.causas?.length ? { causas: base.causas } : {}),
+    ...(base.causas?.length ? { causas: base.causas, porque: causaQuePesou(s.condicoes, e, ator, base.causas) ?? 0 } : {}),
     ...(base.pressa ? { pressa: true } : {}),
   });
   const reg: Mudanca[] = [];
@@ -434,7 +444,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   aplicarEfeitos(e, c, resultado.efeitos, ef);
   if (porque?.entrada !== undefined) entrada.causas = [...new Set([porque.entrada, ...(entrada.causas ?? [])])];
   const apelidos = base.fonte ? { fonte: base.fonte, ...ef.criados } : ef.criados;
-  const ctx = contexto(e, { ator, valores: ef.valores, trechos: s.trechos, apelidos, ...(porque ? { textos: { porque: porque.texto } } : {}) });
+  const ctx = contexto(e, { ator, valores: ef.valores, trechos: s.trechos, apelidos, textos: { ...ef.textos, ...(porque ? { porque: porque.texto } : {}) } });
   entrada.resumo = renderizar(s.resumo, ctx);
   entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
   if (s.cobra) entrada.cobra = s.cobra;
@@ -445,7 +455,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   reorganizarGrupo(e, reg);
-  contato(e, reg, esc.semContato ? undefined : ator);
+  contato(e, reg, ...(esc.semContato ? [] : [ator, CENAS_DE_DOIS.has(s.id) ? base.fonte : undefined]));
   lancar(e, entrada, reg);
   morrerSePreciso(e, c, resultado.efeitos?.morte ?? esc.efeitos?.morte, entrada.id);
   return entrada;

@@ -240,13 +240,14 @@ function oQueOGovernoFez(h: Entrada): string {
  * Por que esta entrada aconteceu: a causa direta mais recente, de um ano
  * anterior, que se conta numa frase (a do jogador antes da do mundo). A linha
  * do tempo mostra "Porque aos 34, você bancou a campanha…": a consequência
- * aponta para a decisão no momento em que acontece, não só no cartão final.
+ * aponta para a decisão no momento em que acontece, não só no cartão final. A cena já traz qual causa pesou (`porque`).
  * Só no que acontece com quem joga (eventos, iniciativas dos outros, a morte, as regras que contam algo) e com o país (a fase, a eleição).
  */
 export function porqueDe(h: Entrada, porId: ReadonlyMap<number, Entrada>): { idade: number; texto: string } | null {
   if (!COM_PORQUE.has(h.tipo)) return null;
+  if (h.porque === 0) return null;
   let melhor: { idade: number; texto: string; doJogador: boolean; governo: boolean } | null = null;
-  for (const id of h.causas ?? []) {
+  for (const id of h.porque !== undefined ? [h.porque] : (h.causas ?? [])) {
     const causa = porId.get(id);
     if (!causa || causa.idade >= h.idade) continue;
     const f = frase(causa);

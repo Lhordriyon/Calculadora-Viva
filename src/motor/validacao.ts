@@ -9,7 +9,7 @@
 import { MARCAS_DE_FORA } from './fora.ts';
 import { camposDe, defCampo, entidadeValida, separar, type Sistema } from './campos.ts';
 import { CENAS_DE_DOIS } from './eris.ts';
-import { ATIVOS, ATRIBUTOS, CACULA, FONTE, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPEIS_NOVOS, PARCEIROS, PERFIS, TIPOS_FAMILIA, VARIOS, VERBOS, papelBase } from './constantes.ts';
+import { ATIVOS, ATRIBUTOS, CACULA, FONTE, NOS, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPEIS_NOVOS, PARCEIROS, PERFIS, TIPOS_FAMILIA, VARIOS, VERBOS, papelBase } from './constantes.ts';
 import { REGIOES_DO_BRASIL } from './origem.ts';
 import { tipoDe, type Conteudo, type Problema } from './conteudo.ts';
 import { aceitaMorto } from './storylets.ts';
@@ -833,6 +833,7 @@ function verificarTextos(
   if (blocos.some((b) => b.efeitos.venderEmpresa || b.efeitos.venderSubsidiarias || b.efeitos.abrirCapital)) extras.add('venda');
   if (blocos.some((b) => b.efeitos.fecharEmpresa)) extras.add('sobra');
   if (blocos.some((b) => b.efeitos.recomprar)) extras.add('custo');
+  if (blocos.some((b) => b.efeitos.pagar)) extras.add('pagou');
   const exigidasStorylet = new Set(qualidadesGarantidas(s.condicoes));
   const usados = new Set<string>();
   const atores = s.ator;
@@ -926,6 +927,8 @@ function verificarModelo(
   }
   for (const p of a.concordancias) {
     if (p === FONTE && extras.has(FONTE)) continue;
+    // Quem joga e a outra pessoa da cena ({nos:os dois|as duas}): sem ator, o par.
+    if (p === NOS) continue;
     if (p === 'ator' ? !atores : !papeis.has(p)) erro(onde, `personagem desconhecido em {${p}:...}`);
   }
 

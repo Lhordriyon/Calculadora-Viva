@@ -10,7 +10,7 @@
     "trechos": {
       "sinal": [
         { "se": { "ator.magoa": { "min": 20 } }, "texto": "A briga de domingo ainda não acabou: só mudou de cômodo." },
-        { "se": { "ator.traco": "ambicioso" }, "texto": "{ator} fala mais do estágio do que de vocês dois." },
+        { "se": { "ator.traco": "ambicioso" }, "texto": "{ator} fala mais do estágio do que de vocês d{nos:ois|uas}." },
         { "se": { "ator.traco": "ausente" }, "texto": "{ator} some no fim de semana e volta na segunda com uma desculpa nova." },
         { "se": { "ator.traco": "piadista" }, "texto": "Até as piadas de {ator} ficaram repetidas, e você parou de rir antes do fim." },
         { "se": { "ator.traco": "gastador" }, "texto": "Toda conversa com {ator} termina na fatura do cartão, e nenhuma termina bem." },
@@ -67,7 +67,7 @@
         { "se": { "marcas": ["ator.bloqueado"] }, "texto": "{ator:Ele|Ela} te olhou como quem foi bloquead{ator:o|a} e não esqueceu." },
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "{ator:Ele|Ela} te viu primeiro e fechou a cara, como quem ainda lembra {ator.magoa_de}." },
         { "se": { "ator.vinculo": { "min": 40 } }, "texto": "{ator:Ele|Ela} abriu um sorriso antes de você decidir se ia fugir." },
-        { "texto": "Vocês se viram ao mesmo tempo, e os dois fingiram procurar alguma coisa na prateleira." }
+        { "texto": "Vocês se viram ao mesmo tempo, e {nos:os dois|as duas} fingiram procurar alguma coisa na prateleira." }
       ]
     },
     "texto": "Fila do mercado, sexta à noite: {ator.quem}, {ator.sem_contato} anos depois. {como}",
@@ -326,7 +326,7 @@
         }
       },
       {
-        "texto": "Queimar as cartas juntos",
+        "texto": "Queimar as cartas junt{nos:os|as}",
         "resumo": "queimou com {ator} as cartas do primeiro fim",
         "resultado": {
           "texto": "Vocês queimaram as cartas numa panela velha, no quintal, e o detector de fumaça do vizinho apitou. Riram até a fumaça baixar.",

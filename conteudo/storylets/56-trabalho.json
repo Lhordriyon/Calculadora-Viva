@@ -468,7 +468,7 @@
         "texto": "Rir e mudar de assunto",
         "resumo": "riu e mudou de assunto quando {ator.quem} se declarou", "costume": "calado",
         "resultado": {
-          "texto": "Você riu, disse que era a caipirinha falando e foi buscar mais gelo. Na segunda, os dois fingiram que nada tinha acontecido, com muito talento.",
+          "texto": "Você riu, disse que era a caipirinha falando e foi buscar mais gelo. Na segunda, {nos:os dois|as duas} fingiram que nada tinha acontecido, com muito talento.",
           "efeitos": { "ator.vinculo": 1, "felicidade": -1, "ator.magoa": 2 }
         }
       }

@@ -719,7 +719,7 @@
     "idade": [16, 70],
     "condicoes": { "paquera": { "min": 2 }, "semMarcas": ["namoro"] },
     "peso": 3,
-    "texto": "Das saídas do último ano, uma conversa continuou. E continuou. Já tem piada interna, música de vocês dois e uma pessoa perguntando \"o que nós somos?\".",
+    "texto": "Das saídas dos últimos tempos, uma conversa continuou. E continuou. Já tem piada interna, música de vocês d{nos:ois|uas} e uma pessoa perguntando \"o que nós somos?\".",
     "resumo": "conheceu alguém especial",
     "escolhas": [
       {
@@ -966,7 +966,7 @@
         "texto": "Puxar conversa",
         "resumo": "fez as pazes com o ex-sócio",
         "resultado": {
-          "texto": "Vocês tomaram um café. Ninguém pediu desculpas, mas os dois riram de uma coisa antiga.",
+          "texto": "Vocês tomaram um café. Ninguém pediu desculpas, mas {nos:os dois|as duas} riram de uma coisa antiga.",
           "efeitos": { "felicidade": 3, "removerMarcas": ["brigou_com_amigo"] }
         }
       },

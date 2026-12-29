@@ -40,7 +40,9 @@ import {
   CHANCE_CURA,
   CHANCE_PERDA_PATRIMONIO,
   DEMISSAO_BASE,
+  ANOS_DA_PAQUERA,
   ANOS_REMORSO,
+  ANOS_SEM_MESA,
   CONFIANCA_DA_FALTA,
   DESGASTE_CASAL,
   DISTANCIA_ADULTO,
@@ -168,6 +170,18 @@ function equilibrioVinculo(e: EstadoVida, c: Conteudo, papel: string): number {
 }
 
 /**
+ * O irmão que você não procura, você encontra: enquanto a mãe ou o pai está vivo e você ainda aparece lá, vocês se veem na
+ * mesma mesa, no Natal pelo menos. Quem saiu da vida (`ausente`, `rompido`) não vai à mesa.
+ */
+function naMesaDosPais(e: EstadoVida, papel: string, en: Entidade): boolean {
+  if (!ehIrmao(papel) || en.q['ausente'] || en.q['rompido']) return false;
+  return ['mae', 'pai'].some((id) => {
+    const x = e.entidades[id];
+    return x && x.vivo !== false && !x.q['ausente'] && !x.q['rompido'] && (x.n['sem_contato'] ?? 0) <= ANOS_SEM_MESA;
+  });
+}
+
+/**
  * A relação no ano: a mágoa passa no ritmo do perdão (do traço), a confiança volta devagar para a base, e o ano longe
  * de quem joga conta como ano sem contato (quem convive, não). Devolve os anos sem contato do começo do ano, que o
  * esfriamento do vínculo lê.
@@ -179,7 +193,7 @@ function relacaoNoAno(e: EstadoVida, papel: string, en: Entidade, perdao: number
   if (magoa > 0) somar(e, regAno, papel, 'magoa', -Math.max(Math.min(magoa, 1), magoa * perdao), 'relacao');
   const confianca = en.n['confianca'] ?? 0; // guardada como a diferença para a base
   if (Math.abs(confianca) >= 0.5) somar(e, regAno, papel, 'confianca', -confianca * VOLTA_CONFIANCA, 'relacao');
-  if (convivem(e, papel, en)) {
+  if (convivem(e, papel, en) || naMesaDosPais(e, papel, en)) {
     if (longe > 0) definirNumero(e, regAno, papel, 'sem_contato', 0, 'relacao');
   } else somar(e, regAno, papel, 'sem_contato', 1, 'relacao');
   return longe;
@@ -326,6 +340,8 @@ export function regrasDosPersonagens(
   // O amor que foi embora (o namoro acabou e ninguém chegou no lugar) vira ex: continua existindo, com a memória dele.
   const amor = e.entidades['amor'];
   if (amor && amor.vivo !== false && (eu.q['namoro']?.v ?? 0) <= 0 && (eu.q['casado']?.v ?? 0) <= 0) arquivarEx(e, regAno);
+  // O número novo no celular esfria: sem sair de novo, em três anos não sobra conversa.
+  if (eu.q['paquera'] && !ultimaPaquera(e)) perder(e, regAno, 'eu', 'paquera', 'tempo');
   // Cada pessoa sorteia do próprio ramo: o gestor que chega com a empresa não muda a saúde do pai.
   const sorteio = raiz(e.rng);
   comRamo(e, 'gente do trabalho', () => genteDoTrabalho(e, c, regAno));
@@ -396,7 +412,8 @@ export function regrasDosPersonagens(
     if ((papel === 'mae' || papel === 'pai' || (irmao && idade >= 18)) && !en.q['aposentado']) {
       if (irmao && !en.t['ocupacao']) {
         if (idade <= 35 && aleatorio(e.rng) < IRMAO_PRIMEIRO_EMPREGO) primeiroEmprego(e, c, papel, en, regAno);
-      } else if (irmao && idade >= IDADE_APOSENTADORIA) {
+      } else if (idade >= IDADE_APOSENTADORIA + (irmao ? 0 : 3)) {
+        // O irmão, e quem você já conheceu com idade de aposentado (a mãe de quem herda aos 50): não é notícia.
         ganhar(e, regAno, papel, 'aposentado', null, 'trabalho');
         perder(e, regAno, papel, 'desempregado', 'trabalho');
         somar(e, regAno, papel, 'renda', Math.max(18000, (en.n['renda'] ?? 0) * 0.7) - (en.n['renda'] ?? 0), 'trabalho');
@@ -808,6 +825,16 @@ function filhoVoltaParaOBrasil(e: EstadoVida, c: Conteudo, papel: string, en: En
   }, { para: cidade }, typeof chegada.causa === 'number' ? [chegada.causa] : []);
 }
 
+/** A última saída que rendeu conversa, se foi há menos de três anos: a que pode ter trazido alguém. */
+function ultimaPaquera(e: EstadoVida): number | null {
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (e.ano - h.ano >= ANOS_DA_PAQUERA) return null;
+    if (h.mudancas?.some((m) => m.c === 'eu.paquera' && ((m.q ?? 0) > 0 || (m.d ?? 0) > 0))) return h.id;
+  }
+  return null;
+}
+
 /**
  * Alguém aparece na vida de quem está sem namoro: a regra agenda o storylet
  * "namoro" para o ano. Sair e conhecer gente (paquera), a aparência e o traço
@@ -825,7 +852,7 @@ export function regraDoAmor(e: EstadoVida, c: Conteudo): void {
   const traco = c.tracosJogador.get(eu.t['traco'] ?? '');
   const aparencia = 0.6 + (eu.n['aparencia'] ?? 50) / 125;
   const chance = chanceDeAmor(e.idade) * (1 + PAQUERA_AMOR * Math.min(3, paquera?.v ?? 0)) * aparencia * (traco?.amor ?? 1);
-  if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro', ano: e.ano, origem: paquera?.causa ?? null });
+  if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro', ano: e.ano, origem: paquera ? ultimaPaquera(e) : null });
 }
 
 /**

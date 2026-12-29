@@ -121,6 +121,8 @@ export interface Entrada {
   resposta?: 'sim' | 'nao';
   /** Entradas anteriores que tornaram esta possível (qualidades consultadas, agendamentos). */
   causas?: number[];
+  /** Qual das causas o "Porque…" conta (condicoes.ts › causaQuePesou); 0 quando nenhuma explica a cena. */
+  porque?: number;
   mudancas?: Mudanca[];
   /** Valor líquido das participações ao sair da etapa empresarial menos o de entrada. */
   variacaoEmpresarial?: number;

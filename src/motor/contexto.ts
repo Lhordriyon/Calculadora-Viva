@@ -5,7 +5,7 @@
  */
 import { caculaDe, defCampo, entidadeDe, ler, patrimonioTotal, separar } from './campos.ts';
 import { atende } from './condicoes.ts';
-import { CACULA } from './constantes.ts';
+import { CACULA, NOS } from './constantes.ts';
 import type { Storylet } from './esquema.ts';
 import { formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
 import type { EstadoVida, Genero } from './tipos.ts';
@@ -43,6 +43,8 @@ export function contexto(e: EstadoVida, op: OpcoesContexto = {}): ContextoTexto 
     genero: eu.genero ?? 'm',
     // A empresa sem gênero (de antes do grupo) é "a" empresa.
     generoDe: (papel) => {
+      // {nos:os dois|as duas}: quem joga e a outra pessoa da cena (sem ator, o par). No plural, o feminino é só de duas mulheres.
+      if (papel === NOS) return eu.genero === 'f' && e.entidades[quem(op.ator ?? 'amor')]?.genero === 'f' ? 'f' : 'm';
       const en = e.entidades[quem(papel)];
       return (en?.genero ?? (en?.tipo === 'empresa' ? 'f' : undefined)) as Genero | undefined;
     },

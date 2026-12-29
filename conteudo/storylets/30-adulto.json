@@ -94,7 +94,7 @@
     },
     "repetivel": true,
     "intervalo": 3,
-    "texto": "Reunião de quinze minutos por vídeo. A palavra \"[reestruturação|sinergia|realinhamento]\" aparece quatro vezes. A sua câmera estava desligada; a deles, não.",
+    "texto": "Reunião de quinze minutos por vídeo. A palavra \"[reestruturação|sinergia|realinhamento]\" aparece quatro vezes. A sua câmera estava desligada; a deles, não. No fim, pediram o crachá de volta.",
     "resumo": "foi demitid{o|a}",
     "escolhas": [
       {
@@ -136,7 +136,7 @@
         "texto": "Tirar um ano sabático",
         "resumo": "tirou um ano sabático depois de ser demitid{o|a}", "costume": "risco",
         "resultado": {
-          "texto": "Você viajou, dormiu, leu e descobriu que o tédio também cansa.",
+          "texto": "Com a rescisão, você viajou, dormiu, leu e descobriu que o tédio também cansa.",
           "efeitos": { "dinheiro": 12000, "renda": { "definir": 0 }, "felicidade": 3 }
         }
       }
@@ -235,7 +235,7 @@
     "idade": [28, 45],
     "condicoes": { "marcas": ["leal"], "amigo.vivo": true },
     "peso": 9,
-    "texto": "{amigo} aparece com uma proposta: abrir juntos [uma hamburgueria artesanal|uma oficina mecânica|um pet shop]. \"Você foi a única pessoa que me defendeu no recreio\", diz.",
+    "texto": "{amigo} aparece com uma proposta: abrir junt{nos:os|as} [uma hamburgueria artesanal|uma oficina mecânica|um pet shop]. \"Você foi a única pessoa que me defendeu no recreio\", diz.",
     "resumo": "recebeu uma proposta de sociedade de {amigo}",
     "escolhas": [
       {
@@ -297,7 +297,7 @@
         "resumo": "pediu desculpas a {amigo} pelo recreio",
         "teste": { "chance": 0.6 },
         "sucesso": {
-          "texto": "{amigo} riu: \"a gente era criança\". Vocês almoçaram juntos e você ganhou {amigo:um aliado|uma aliada}.",
+          "texto": "{amigo} riu: \"a gente era criança\". Vocês almoçaram junt{nos:os|as} e você ganhou {amigo:um aliado|uma aliada}.",
           "resumo": "pediu desculpas a {amigo} décadas depois do recreio",
           "efeitos": { "felicidade": 4, "renda": 8000, "removerMarcas": ["zoou_amigo"] }
         },
@@ -416,7 +416,7 @@
         "texto": "Fingir que está tudo bem",
         "resumo": "fingiu que o casamento ia bem",
         "resultado": {
-          "texto": "Vocês continuaram juntos, cada um no seu celular, cada um no seu lado da cama.",
+          "texto": "Vocês continuaram junt{nos:os|as}, cada {nos:um|uma} no seu celular, cada {nos:um|uma} no seu lado da cama.",
           "efeitos": { "felicidade": -5 }
         }
       }
@@ -985,7 +985,7 @@
         "texto": "Tentar ser legal usando gíria",
         "resumo": "tentou usar gíria com {ator}",
         "resultado": {
-          "texto": "{ator} morreu de vergonha. Vocês riram juntos depois. Bem depois.",
+          "texto": "{ator} morreu de vergonha. Vocês riram junt{nos:os|as} depois. Bem depois.",
           "efeitos": { "agendar": [{"evento": "a_giria_de_volta", "em": [1, 3]}], "aparencia": -2, "felicidade": 3, "ator.vinculo": 5 }
         }
       }

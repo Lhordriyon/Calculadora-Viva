@@ -8,9 +8,9 @@
     "condicoes": { "mae.vivo": true },
     "trechos": {
       "reacao": [
-        { "se": { "idade": { "max": 2 } }, "texto": "Você ainda não entende direito, mas a casa mudou: tem um berço novo no quarto e {mae} dorme ainda menos." },
-        { "se": { "idade": { "max": 6 } }, "texto": "Você foi apresentad{o|a} ao bebê e perguntou, com toda a educação, quando acabava a visita." },
-        { "texto": "Você segurou o bebê no colo com os dois braços duros, como quem segura uma bomba, e não quis devolver." }
+        { "se": { "idade": { "max": 2 } }, "texto": "[Você ainda não entende direito, mas a casa mudou: tem um berço novo no quarto e {mae} dorme ainda menos.|O colo de {mae} agora tem fila, e você não gostou da fila.|Você passou a dormir na cama grande, com uma cadeira de cada lado para não cair.]" },
+        { "se": { "idade": { "max": 6 } }, "texto": "[Você foi apresentad{o|a} ao bebê e perguntou, com toda a educação, quando acabava a visita.|Você contou os dedos do bebê duas vezes e avisou que estava completo.|Você ofereceu o seu carrinho preferido. O bebê dormiu em cima.|Você desenhou a família de novo, com uma pessoa a mais e as cabeças menores, para caber.|Você perguntou se dava para devolver e trocar por um cachorro.]" },
+        { "texto": "[Você segurou o bebê no colo com os dois braços duros, como quem segura uma bomba, e não quis devolver.|Você aprendeu a trocar fralda antes de aprender fração, e isso conta como matéria.|O seu quarto passou a ter duas camas, e a sua gaveta, um dono a mais.]" }
       ]
     },
     "texto": "Nasceu {irmao}, {irmao:o seu irmão mais novo|a sua irmã mais nova}. {reacao}",
@@ -130,7 +130,7 @@
         "texto": "Pedir para {ator} não contar em casa",
         "resumo": "fez {ator} jurar segredo sobre a briga na escola", "costume": "calado",
         "resultado": {
-          "texto": "{ator} jurou segredo, e cumpriu. Foi o primeiro segredo de vocês dois.",
+          "texto": "{ator} jurou segredo, e cumpriu. Foi o primeiro segredo de vocês d{nos:ois|uas}.",
           "efeitos": { "ator.confianca": 8, "ator.vinculo": 4, "felicidade": 1 }
         }
       }
@@ -147,7 +147,7 @@
         { "texto": "Bolo de chocolate, cachorro-quente no pão de forma e um parabéns cantado duas vezes, uma para cada um." }
       ]
     },
-    "texto": "Aniversário de vocês dois, no mesmo dia, como desde sempre. {festa}",
+    "texto": "Aniversário de vocês d{nos:ois|uas}, no mesmo dia, como desde sempre. {festa}",
     "resumo": "fez aniversário junto com {ator}, como todo ano",
     "escolhas": [
       {
@@ -170,7 +170,7 @@
         "texto": "Trocar de presente com {ator}",
         "resumo": "trocou de presente com {ator} no aniversário",
         "resultado": {
-          "texto": "Você deu o seu presente para {ator} e ficou com o {ator:dele|dela}. Ninguém entendeu, e vocês dois acharam ótimo.",
+          "texto": "Você deu o seu presente para {ator} e ficou com o {ator:dele|dela}. Ninguém entendeu, e vocês d{nos:ois|uas} acharam ótimo.",
           "efeitos": { "ator.vinculo": 4, "ator.confianca": 6 }
         }
       }
@@ -408,7 +408,7 @@
     "trechos": {
       "sobrinhos": [
         { "se": { "marcas": ["ator.pai_mae"] }, "texto": "Os sobrinhos já não lembram da sua cara, só do presente do último Natal." },
-        { "texto": "A última foto de vocês juntos ainda é a de três aniversários atrás." }
+        { "texto": "A última foto de vocês junt{nos:os|as} ainda é a de três aniversários atrás." }
       ]
     },
     "texto": "{ator} mora longe faz tempo, e as conversas viraram áudio de aniversário. {sobrinhos} Uma passagem em promoção apareceu no seu e-mail, como quem não quer nada.",

@@ -785,7 +785,7 @@
     "resumo": "fez vinte e cinco anos de casamento com {amor}",
     "escolhas": [
       {
-        "texto": "Jantar só os dois",
+        "texto": "Jantar só {nos:os dois|as duas}",
         "resumo": "comemorou as bodas de prata num jantar a dois",
         "resultado": {
           "texto": "Um restaurante pequeno, a mesa do canto e uma conversa como as primeiras. Vinte e cinco anos cabem num jantar, quando é com quem é.",

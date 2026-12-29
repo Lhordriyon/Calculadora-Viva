@@ -133,6 +133,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.casado',
   'eu.pai_mae',
   'eu.viuvo',
+  'eu.paquera',
   'pais.inflacao',
   // o mercado do ano (quanto cada classe rendeu) e o perfil que o jogador escolhe
   'pais.ret_renda_fixa',
@@ -762,6 +763,7 @@ export const ETAPAS_DO_ANO = [
       'eu.mora_com_pais',
       'eu.namoro',
       'eu.casado',
+      'eu.paquera',
       'eu.voltou_com_o_ex',
       'eu.pai_mae',
       'eu.viuvo',
@@ -794,7 +796,7 @@ export const ETAPAS_DO_ANO = [
       'lugar.desemprego',
       ...FASE,
     ],
-    escreve: [...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
+    escreve: [...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.paquera', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
   },
   {
     id: 'trabalho',

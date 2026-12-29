@@ -687,6 +687,8 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   }[filho.parentesco];
   const doacao = espolio.doacao >= 1 ? `; ${formatarDinheiro(espolio.doacao)} foram para a causa do testamento` : '';
   const metade = doacao ? 'metade do resto' : 'metade de tudo';
+  // Para o filho, quem ficou com a metade é o outro pai ou a outra mãe: dizer só o nome deixava a pergunta "quem é?".
+  const quemFicou = amor && filho.parentesco === 'filho' ? `${amor.genero === velho.genero ? (ela ? 'sua outra mãe' : 'seu outro pai') : amor.genero === 'f' ? 'sua mãe' : 'seu pai'}, ${amor.nome}` : (amor?.nome ?? '');
   const sozinho = irmaosVivos[0];
   const comIrmaos =
     espolio.doIrmaos < 1 || !sozinho
@@ -694,7 +696,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
       : irmaosVivos.length === 1
         ? `; ${sozinho.genero === 'f' ? 'sua irmã' : 'seu irmão'}, ${sozinho.nome}, ficou com ${formatarDinheiro(espolio.doIrmaos)}`
         : `; seus ${irmaosVivos.length} irmãos ficaram com ${formatarDinheiro(espolio.doIrmaos)}`;
-  const conjuge = `${doacao}${espolio.doConjuge >= 1 && amor ? `; ${metade} ficou com ${amor.nome}` : ''}${comIrmaos}`;
+  const conjuge = `${doacao}${espolio.doConjuge >= 1 && amor ? `; ${metade} ficou com ${quemFicou}` : ''}${comIrmaos}`;
   // Sem filhos, quem herda é quem estava no testamento.
   const testamento = filho.parentesco === 'filho' ? '' : 'em testamento ';
   const grupo = empresasDe(e);

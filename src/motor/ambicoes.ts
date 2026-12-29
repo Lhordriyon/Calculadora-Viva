@@ -19,7 +19,7 @@ import type { DefPlano } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { AJUDA_ENTRE_ELES, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
 import { convivem } from './relacoes.ts';
-import { aleatorio } from './rng.ts';
+import { aleatorio, sortear } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -114,7 +114,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     if (certo) {
       if (p.ganho > 0) somar(e, reg, x.id, 'dinheiro', Math.round(custo * p.ganho), 'plano', 'mercado');
       if (p.ocupacao && !x.q['desempregado']) {
-        const trabalho = p.ocupacao[x.genero === 'f' ? 1 : 0];
+        const trabalho = sortear(e.rng, p.ocupacao)[x.genero === 'f' ? 1 : 0];
         // Pai, mãe e irmãos têm emprego que o país atinge (trabalho.ts); o dos outros aparece na folha Família.
         if (/^(mae|pai|irmao)/.test(x.id)) {
           definirTexto(e, reg, x.id, 'ocupacao', trabalho);
