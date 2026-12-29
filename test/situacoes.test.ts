@@ -244,6 +244,8 @@ describe('o que a leitura de uma vida inteira achou', () => {
     expect(s.vence).toBe(3);
     const quem = ['mae', 'pai', 'irmao', 'amigo'].find((p) => e.entidades[p]?.vivo !== false && e.entidades[p] && !e.entidades[p]!.q['rompido'] && !e.entidades[p]!.q['ausente'])!;
     delete e.vistos[`${s.id}#${quem}`];
+    // Depois de anos seguidos de história marcada, a fila cede a vez (I-386): aqui se mede só a festa.
+    for (const h of e.historico) if (h.ref !== undefined && c.porId.get(h.ref)?.apenasAgendado) delete h.ref;
     const velha = e.historico.findLast((h) => h.ano <= e.ano - 5)!;
     const nova = e.historico.findLast((h) => h.ano === e.ano - 1 || h.ano === e.ano)!;
     e.agenda = [{ evento: s.id, ano: e.ano, origem: nova.id, ator: quem }];

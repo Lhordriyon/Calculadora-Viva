@@ -321,7 +321,7 @@
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [30, 75],
-    "condicoes": { "ator.idade": { "min": 78, "max": 79 }, "semMarcas": ["ator.quer_a_festa", "ator.ausente", "ator.rompido"] },
+    "condicoes": { "ator.idade": { "min": 79, "max": 79 }, "semMarcas": ["ator.quer_a_festa", "ator.ausente", "ator.rompido"] },
     "texto": "{ator.quem} vai fazer 80 anos e disse que não quer festa nenhuma, do jeito que só diz isso quem quer muito uma festa.",
     "resumo": "{ator.quem} disse que não quer festa de 80 anos",
     "escolhas": [
@@ -337,7 +337,7 @@
     "rotulo": "festa dos 80 de {ator}",
     "ator": ["mae", "pai", "avo"],
     "idade": [30, 80],
-    "condicoes": { "marcas": ["ator.quer_a_festa"], "dinheiro": { "min": 2500 } },
+    "condicoes": { "marcas": ["ator.quer_a_festa"], "ator.idade": { "max": 82 }, "dinheiro": { "min": 2500 } },
     "texto": "A festa de 80 anos de {ator.quem} teve [bolo de três andares e parente que ninguém via desde 1990|um telão com fotos antigas que fez a família inteira chorar|um bingo, um karaokê e um discurso que você não conseguiu terminar]. {ator:Ele|Ela} dançou mais do que todo mundo.",
     "resumo": "fez a festa de 80 anos de {ator.quem}",
     "efeitos": { "dinheiro": -2500, "ator.vinculo": 14, "ator.magoa": -8, "felicidade": 3, "removerMarcas": ["ator.quer_a_festa"] }

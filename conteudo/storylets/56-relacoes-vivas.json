@@ -18,7 +18,7 @@
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "Uma hora a conversa chegou onde precisava: a mágoa {ator.magoa_de}. [{ator} chorou um pouco, você também.|Ninguém gritou, o que na família de vocês é novidade.|Não resolveu tudo, mas destravou alguma coisa.]" },
         { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "Fazia {ator.sem_contato} anos que vocês não conversavam assim. [Teve muita coisa para contar e um silêncio bom no meio.|Vocês riram de coisas que só vocês d{nos:ois|uas} entendem.|{ator} contou um segredo antigo, e você entendeu muita coisa.]" },
         { "se": { "ator.confianca": { "min": 75 } }, "texto": "[{ator} te contou o que não conta para ninguém.|Falaram de medo, de dinheiro e de morte, nessa ordem.|Foi o tipo de conversa que vira lembrança.|Você disse em voz alta uma coisa que só tinha pensado.|{ator} riu de um assunto que, dez anos atrás, dava briga.|{ator} pediu a sua opinião e, desta vez, anotou.]" },
-        { "texto": "[Falaram da vida, dos planos e de um parente que ninguém aguenta.|A conversa foi longe, e o café esfriou duas vezes.|{ator} quis saber de você de verdade, não só do trabalho.|Descobriram que lembravam do mesmo dia de dois jeitos opostos.|{ator} perguntou se você anda dormindo bem. Você disse que sim, e não colou.|O assunto acabou, e ninguém levantou.]" }
+        { "texto": "[Falaram da vida, dos planos e de um parente que ninguém aguenta.|A conversa foi longe, e o café esfriou duas vezes.|{ator} quis saber de você de verdade, e não só se estava tudo bem.|Descobriram que lembravam do mesmo dia de dois jeitos opostos.|{ator} perguntou se você anda dormindo bem. Você disse que sim, e não colou.|O assunto acabou, e ninguém levantou.]" }
       ]
     },
     "texto": "{comeco} {conversa}",
@@ -220,7 +220,7 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 4,
-    "texto": "[{ator} perguntou para um primo se você ainda está viv{o|a}.|{ator} mandou uma foto antiga de vocês d{nos:ois|uas}, sem legenda.|{ator} deixou recado com a vizinha: \"diz que eu perguntei\".] Faz {ator.sem_contato} anos que vocês não se falam.",
+    "texto": "[{ator} perguntou para um primo se você ainda está viv{o|a}.|{ator} mandou uma foto antiga de vocês d{nos:ois|uas}, sem legenda.|{ator} deixou recado com a vizinha: \"diz que eu perguntei\".] Faz {ator.sem_contato} anos que vocês não conversam de verdade.",
     "resumo": "{ator} sentiu saudade de você",
     "escolhas": [
       {

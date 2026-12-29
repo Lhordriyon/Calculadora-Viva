@@ -558,6 +558,6 @@ export function porqueDe(e: EstadoVida, id: string, en: Entidade, o: Opiniao): s
   const frase = o.entrada === undefined ? '' : fraseDaEntrada(e, id, en, o.entrada);
   if (frase) return frase;
   const longe = en.n['sem_contato'] ?? 0;
-  if ((o.visao === 'sumido' || o.visao === 'metido') && longe >= 2) return `faz ${longe} anos que vocês não se falam`;
+  if ((o.visao === 'sumido' || o.visao === 'metido') && longe >= 2) return `faz ${longe} anos que vocês não conversam de verdade`;
   return '';
 }

@@ -12,7 +12,7 @@
     "trechos": {
       "sinal": [
         { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[pelas ligações cada vez mais curtas|pela passagem que nunca comprava|pelo jeito de mudar de assunto]" },
-        { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "[por um conhecido em comum|pela foto da casa à venda|porque a notícia deu a volta na família]" },
+        { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "[pelo que contou um conhecido em comum|pela foto da casa à venda|pelo que andam comentando na família]" },
         { "texto": "[pela geladeira|pelo celular de tela trincada|pelo jeito de mudar de assunto]" }
       ]
     },

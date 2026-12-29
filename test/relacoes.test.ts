@@ -212,7 +212,7 @@ describe('o que cada pessoa acha de você', () => {
     const pai = e.entidades['pai']!;
     pai.n['sem_contato'] = 6;
     expect(visaoDe(e, 'pai', pai)).toBe('sumido');
-    expect(porqueDe(e, 'pai', pai, visoesDe(e, 'pai', pai)[0]!)).toBe('faz 6 anos que vocês não se falam');
+    expect(porqueDe(e, 'pai', pai, visoesDe(e, 'pai', pai)[0]!)).toBe('faz 6 anos que vocês não conversam de verdade');
     e.entidades['eu']!.n['fama'] = 70;
     expect(visaoDe(e, 'pai', pai)).toBe('metido');
   });

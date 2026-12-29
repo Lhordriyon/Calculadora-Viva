@@ -346,5 +346,5 @@ export function apoiar(e: EstadoVida, c: Conteudo, reg: Mudanca[], quem: string)
   somar(e, reg, quem, 'fr_plano_ajuda', falta);
   somar(e, reg, quem, 'vinculo', 5);
   somar(e, reg, quem, 'confianca', 4);
-  return { texto: `Você deu ${reais(falta)} para ${x.nome} ${p.quer.replace('com você', 'com você, o que é um jeito estranho de pagar por uma conversa')}. Agora depende de ${x.genero === 'f' ? 'ela' : 'ele'}, e de um pouco de sorte.`, resumo: `ajudou ${x.nome} a ${p.quer}` };
+  return { texto: `Você deu ${reais(falta)} para ${x.nome} ${p.quer.replace('com você', 'com você, o que é um jeito estranho de pagar por uma conversa')}. Agora depende ${x.genero === 'f' ? 'dela' : 'dele'}, e de um pouco de sorte.`, resumo: `ajudou ${x.nome} a ${p.quer}` };
 }

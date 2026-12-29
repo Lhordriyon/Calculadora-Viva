@@ -330,7 +330,7 @@ export function porqueDaResposta(e: EstadoVida, c: Conteudo, id: string, pedido:
       texto = 'porque está precisando';
       break;
     case 'longe':
-      texto = `porque faz ${m.anos} anos que vocês não se falam`;
+      texto = `porque faz ${m.anos} anos que vocês não conversam de verdade`;
       break;
     case 'repetido':
       texto = 'porque você pediu a mesma coisa faz pouco tempo';

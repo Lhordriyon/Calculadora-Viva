@@ -210,7 +210,7 @@
         "max": 44
       }
     },
-    "texto": "Você acordou com o celular quente: um vídeo seu passou de um milhão de visualizações durante a noite. Os comentários vão de \"gênio\" a \"quem é esse\", e um empresário já mandou mensagem.",
+    "texto": "Você acordou com o celular quente: um vídeo seu passou de um milhão de visualizações durante a noite. Os comentários vão de \"gênio\" a \"quem é ess{e|a}\", e um empresário já mandou mensagem.",
     "resumo": "viu um vídeo seu viralizar",
     "escolhas": [
       {

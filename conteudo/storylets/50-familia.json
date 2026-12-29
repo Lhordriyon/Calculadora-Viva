@@ -109,7 +109,7 @@
     "resumo": "{ator.quem} precisou de ajuda com dinheiro",
     "escolhas": [
       {
-        "texto": "Mandar dinheiro todo mês: {preco}",
+        "texto": "Mandar dinheiro o ano inteiro: {preco}",
         "resumo": "passou a ajudar a família todo mês",
         "condicoes": { "dinheiro": { "min": 4000 } },
         "bloqueio": "o dinheiro não dá nem para você",

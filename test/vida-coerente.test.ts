@@ -202,3 +202,22 @@ describe('o que a linha do tempo conta', () => {
     expect(contadas).toBeGreaterThan(10);
   });
 });
+
+describe('o plano do negócio próprio (I-437)', () => {
+  it('só se oferece a quem ainda não tem empresa, e quem abre uma sem largar o emprego também cumpre a etapa', async () => {
+    const { projetosPossiveis } = await import('../src/motor/projetos.ts');
+    const { operar } = await import('../src/motor/carteira.ts');
+    const e = comTrabalho('vendedor', 'comercio');
+    const tem = (): boolean => projetosPossiveis(e, c).some((p) => p.def.id === 'negocio_proprio');
+    expect(tem()).toBe(true);
+    e.entidades['eu']!.n['dinheiro'] = 900_000;
+    operar(e, c, { tipo: 'abrir', setor: 'tecnologia', valor: 300_000 });
+    expect(tem()).toBe(false);
+  });
+
+  it('a contração se escreve: ninguém "depende de ele"', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const ruins = readdirSync('src/motor').filter((f) => f.endsWith('.ts')).filter((f) => /\b(?:de|em) \$\{[^}]*\? '(?:ela|ele|elas|eles)'/.test(readFileSync(`src/motor/${f}`, 'utf8')));
+    expect(ruins).toEqual([]);
+  });
+});

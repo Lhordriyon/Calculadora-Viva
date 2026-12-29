@@ -1082,13 +1082,13 @@
       "objetivo": "abrir o próprio negócio",
       "descricao": "Ter a própria empresa e ver ela valer alguma coisa.",
       "idade": [18, 70],
-      "quando": { "semMarcas": ["empreendedor"] },
+      "quando": { "semMarcas": ["empreendedor"], "empresa.valor": false },
       "etapas": [
         { "texto": "Juntar R$ 30 mil de capital", "feita": { "patrimonio": { "min": 30000 } }, "ajuda": ["poupar", "trabalhar"] },
-        { "texto": "Abrir a empresa", "feita": { "marcas": ["empreendedor"] }, "ajuda": ["folha:dinheiro"] },
+        { "texto": "Abrir a empresa", "feita": { "empresa.valor": true }, "ajuda": ["folha:dinheiro"] },
         { "texto": "A empresa valendo R$ 500 mil", "feita": { "empresa.valor": { "min": 500000 } }, "ajuda": ["tocar_empresa", "tocar_o_negocio", "folha:dinheiro"] }
       ],
-      "meta": { "marcas": ["empreendedor"], "empresa.valor": { "min": 500000 } },
+      "meta": { "empresa.valor": { "min": 500000 } },
       "prazo": 12,
       "conquista": { "texto": "A empresa que começou como um rabisco num guardanapo vale meio milhão. Você ainda passa o café da equipe, por superstição.", "resumo": "fez o negócio próprio dar certo" },
       "vencido": { "texto": "Doze anos de planilha e de \"agora vai\", e o negócio próprio não foi. A planilha, pelo menos, ficou ótima.", "resumo": "não fez o negócio próprio dar certo no prazo que se deu" },
@@ -4417,9 +4417,14 @@
     "perto": [
       "Você estava lá até o fim. Veio a lembrança {ator.lembranca}.",
       "Deu tempo de dizer o que importava. {ator:Ele|Ela} sorriu, e foi assim que você quis lembrar.",
+      "{ator:Ele|Ela} pediu para abrir a janela e perguntou se você tinha comido. Você tinha.",
+      "Nos últimos dias, vocês conversaram pouco e riram mais do que a visita da cama ao lado achou certo.",
       "No velório, contaram a história {ator.lembranca}, e todo mundo riu chorando."
     ],
     "de_repente": [
+      "A última mensagem {ator:dele|dela} era uma foto borrada do almoço. Você ampliou até virar só cor.",
+      "Vocês tinham deixado um assunto para depois, bobo, desses que cabem em qualquer dia. Veio a lembrança {ator.lembranca}.",
+      "No bolso do casaco {ator:dele|dela} havia uma lista de compras, e o último item era para você.",
       "Na véspera, vocês tinham falado de bobagem. Veio a lembrança {ator.lembranca}.",
       "Vocês tinham um almoço marcado para domingo. No velório, contaram a história {ator.lembranca}, e todo mundo riu chorando.",
       "Não deu tempo de dizer nada. Ficou a lembrança {ator.lembranca}, e a esperança de que {ator:ele|ela} também lembrasse."
