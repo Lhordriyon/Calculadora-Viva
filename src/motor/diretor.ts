@@ -10,6 +10,7 @@
  * Um storylet com escolha por ano (o toque é do jogador); agendados e marcos
  * passam na frente; personagens que agem entram na disputa.
  */
+import { lerCaminho } from './campos.ts';
 import { causasDe, clausulas, idadeDaCausaMaisRecente } from './condicoes.ts';
 import { respostaDaSucessao } from './sucessao.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -19,7 +20,7 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { AGON, PESO_DO_PROJETO, VEZ_DA_SITUACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS } from './regras.ts';
+import { AGON, PESO_DO_PROJETO, VEZ_DA_SITUACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DO_COSTUME } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
@@ -57,7 +58,7 @@ export function preferidos(s: Storylet, e: EstadoVida, atores: (string | undefin
   if (!s.preferir || atores.length < 2) return atores;
   const sinal = s.preferir[0] === '-' ? 1 : -1;
   const campo = s.preferir.slice('+ator.'.length);
-  const valor = (a: string | undefined): number => (a ? (e.entidades[a]?.n[campo] ?? 0) : 0);
+  const valor = (a: string | undefined): number => (a ? (e.entidades[a]?.n[campo] ?? (Number(lerCaminho(e, `${a}.${campo}`)) || 0)) : 0);
   const melhor = atores.reduce((m, a) => (sinal * valor(a) < sinal * valor(m) ? a : m), atores[0]);
   return [melhor];
 }
@@ -170,12 +171,13 @@ export function daSituacaoDeHoje(e: EstadoVida, c: Conteudo, memoria: MemoriaJog
     const vez = e.vistos[s.id]?.at(-1);
     if (vez === undefined || vez > e.idade) continue;
     ultima.set(s.situacao!, Math.max(ultima.get(s.situacao!) ?? -Infinity, vez));
-    qualquer = Math.max(qualquer, vez);
+    // A eleição tem data e não cansa ninguém: sem isso, duas urnas por mandato tomavam o ano de governar.
+    if (s.situacao !== 'urna') qualquer = Math.max(qualquer, vez);
   }
   // A herança não espera o respiro: o inventário tem data.
   const respira = e.idade - qualquer < VEZ_DA_SITUACAO.respiro;
   return candidatosDe(
-    daSituacao(c).filter((s) => (!respira || s.situacao === 'heranca') && e.idade - (ultima.get(s.situacao!) ?? -Infinity) >= VEZ_DA_SITUACAO.espera[s.situacao!]),
+    daSituacao(c).filter((s) => (!respira || s.situacao === 'heranca' || s.situacao === 'urna') && e.idade - (ultima.get(s.situacao!) ?? -Infinity) >= VEZ_DA_SITUACAO.espera[s.situacao!]),
     e,
     memoria,
     'diretor',
@@ -195,12 +197,20 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     const doTrabalho = candidatosDe(daIdade.filter(doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
     if (doTrabalho.some((x) => x.s.id !== 'primeiro_emprego')) return sortearPorSaliencia(e, doTrabalho);
     if (doVoto.length > 0) return doVoto[0]!;
+    // A candidatura tem o ano dela (I-442): quem quer a urna só pode decidir quando há eleição.
+    const daUrna = candidatosDe(daIdade.filter((s) => s.situacao === 'urna'), e, memoria, 'diretor', () => true);
+    if (daUrna.length > 0) return sortearPorSaliencia(e, daUrna);
     if (doTrabalho.length > 0) return sortearPorSaliencia(e, doTrabalho);
   }
   // 0b. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera.
   if (Boolean(e.entidades['eu']?.q['cursando']) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
     const doCurso = candidatosDe(daIdade.filter(daFaculdade), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
+  }
+  // 0b'. O mandato também passa em quatro anos (I-441): quem governa tem a cena do cargo antes da lembrança que pode esperar.
+  if (e.entidades['eu']?.t['cargo'] && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+    const doCargo = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'no_cargo');
+    if (doCargo.length > 0) return sortearPorSaliencia(e, doCargo);
   }
   // 0c. Quem está sem trabalho e já deu a vez no ano passado a uma lembrança marcada não dá de novo: a que pode esperar espera.
   const doAnoPassado = c.porId.get(e.historico.findLast((h) => h.ano === e.ano - 1 && h.ref !== undefined && c.porId.has(h.ref))?.ref ?? '');
@@ -291,8 +301,11 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
 
   // 3c. Ano de eleição: a urna tem a vez dela. No sorteio com o resto da vida, quem vota de quatro em quatro anos votava uma vez.
-  const urna = candidatosDe(daIdade.filter((s) => s.condicoes?.['pais.eleicao'] === true), e, memoria, 'diretor', () => false);
+  const urna = candidatosDe(daIdade.filter((s) => s.condicoes?.['pais.eleicao'] === true && s.situacao !== 'urna'), e, memoria, 'diretor', () => false);
   if (urna.length > 0 && aleatorio(e.rng) < VEZ_DA_URNA) return sortearPorSaliencia(e, urna);
+  // A vida lembra o que quem joga vem fazendo: a cena que cobra o costume disputava com o mundo inteiro e sumia a cada cena nova.
+  const lembrancas = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+  if (lembrancas.length > 0 && aleatorio(e.rng) < VEZ_DO_COSTUME) return sortearPorSaliencia(e, lembrancas);
   // 4. Sorteio pelo ritmo da idade, entre eventos e iniciativas de personagens.
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;
   // Quem está na sua vida e resolveu agir tem a vez dele: disputar com as centenas de cenas do mundo, uma por uma, fazia

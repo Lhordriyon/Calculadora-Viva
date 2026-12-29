@@ -774,11 +774,25 @@
   },
   {
     "id": "vereador",
-    "idade": [33, 60],
-    "condicoes": { "marcas": ["politizado"] },
+    "situacao": "urna",
     "peso": 113,
-    "valores": { "campanha": 8000 },
-    "escala": { "referencia": 2000000, "teto": 3000000 },
+    "idade": [
+      21,
+      68
+    ],
+    "condicoes": {
+      "algumaMarca": [
+        "politizado",
+        "filiado"
+      ],
+      "semMarcas": [
+        "sem_voto",
+        "projeto_presidencia",
+        "politico"
+      ],
+      "eu.cargo": false,
+      "pais.eleicao_municipal": true
+    },
     "texto": "O partido do bairro te convida para ser candidat{o|a} a vereador{|a}. Dizem que você \"tem jeito com as pessoas\". Você tem jeito com o grupo da família, no máximo.",
     "resumo": "foi convidad{o|a} para disputar uma eleição",
     "escolhas": [
@@ -787,28 +801,35 @@
         "resumo": "recusou a candidatura e seguiu reclamando no grupo da família",
         "resultado": {
           "texto": "Você recusou. Seus áudios de quatro minutos no grupo da família continuam firmes.",
-          "efeitos": { "felicidade": 1 }
+          "efeitos": {
+            "felicidade": 1
+          }
         }
       },
       {
-        "texto": "Topar a campanha ({campanha})",
+        "texto": "Topar a campanha",
         "resumo": "se candidatou a vereador{|a}",
-        "efeitos": { "dinheiro": -8000 },
-        "teste": { "chance": 0.3 },
+        "efeitos": {
+          "dinheiro": -8000
+        },
+        "teste": {
+          "eleicao": "vereador",
+          "ajuste": 0.4
+        },
         "sucesso": {
           "texto": "Eleit{o|a} com 1.214 votos! Sua primeira lei: um quebra-molas na sua rua.",
-          "resumo": "foi eleit{o|a} vereador{|a}",
           "efeitos": {
-            "renda": { "definir": 120000 },
             "felicidade": 6,
-            "marcas": ["vereador"],
-            "eu.setor": { "definir": "publico" }
+            "marcas": [
+              "vereador"
+            ]
           }
         },
         "fracasso": {
           "texto": "Trezentos e oitenta e sete votos. Você conhece pessoalmente uns trezentos.",
-          "resumo": "perdeu a eleição para vereador{|a}",
-          "efeitos": { "felicidade": -4 }
+          "efeitos": {
+            "felicidade": -4
+          }
         }
       }
     ]

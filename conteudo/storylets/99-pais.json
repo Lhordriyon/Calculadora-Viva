@@ -367,7 +367,7 @@
         "texto": "A coalizão dos costumes: família e fé",
         "resumo": "votou na coalizão dos costumes",
         "resultado": {
-          "texto": "Voto na coalizão dos costumes. O porteiro piscou para você; a sobrinha, não.",
+          "texto": "Voto na coalizão dos costumes. O porteiro piscou para você; a vizinha, não.",
           "efeitos": {
             "removerMarcas": [
               "voto_frente_popular",

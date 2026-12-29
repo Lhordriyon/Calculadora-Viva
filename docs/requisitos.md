@@ -242,6 +242,7 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O governo que fica muito tempo cansa: cada mandato seguido do mesmo bloco tira chance do próximo | agente (I-411) | havia bloco com 40 anos no poder |
 | A história marcada no último ano do prazo passa na frente das outras | agente (29/12, I-415) | um terço das continuações morria na fila |
 | A faculdade de saúde é uma área, e a vaga diz a profissão | agente (29/12, I-425) | o diploma dizia "enfermagem" e abria consultório de dentista |
+| A eleição é uma regra só, da folha Carreira e das cenas; no ano dela, quem sonha governar ou já tem cargo é chamado | agente (29/12, I-442) | o sonho passava quarenta anos sem convite, e uma cena dava o salário de vereador sem o cargo |
 | Quem tem um cargo vê uma cena do mandato a cada três anos (`situacao: no_cargo`) | agente (29/12, I-441) | a cena da obra ou hospital vinha em 0,2% das vidas; quem se elegia não governava |
 | O laço (vínculo, confiança, mágoa) não muda com quem foi embora, a não ser na cena que é com a pessoa | agente (29/12, I-440) | o pai que sumiu se aproximava no almoço de domingo |
 | O portão da família aceita até 60% de vidas com mais de um filho e até 70% de heranças entre irmãos (eram 40% e 50%) | agente (29/12), sobre I-318 | a conversa sobre o segundo filho passou a chegar a todo casal, e o teto antigo era menor do que a família brasileira; o piso continua |

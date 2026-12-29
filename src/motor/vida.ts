@@ -111,6 +111,13 @@ function textosDeNascimento(e: EstadoVida, c: Conteudo): Conteudo['mundo']['nasc
   return proprios.length > 0 ? proprios : possiveis;
 }
 
+/** Quem já estava sem trabalho quando você nasceu: sem isso, a volta ao serviço contradizia a primeira linha da vida. */
+function semServicoAoNascer(e: EstadoVida): string {
+  const quem = (['mae', 'pai'] as const).map((id) => e.entidades[id]).filter((x) => x?.vivo && x.q['desempregado'] && !x.q['ausente'] && x.t['ocupacao']);
+  if (quem.length === 0) return '';
+  return quem.length === 2 ? ' Naquele mês, os dois estavam sem serviço.' : ` Naquele mês, ${quem[0]!.nome} estava sem serviço.`;
+}
+
 export function nascer(deHoje: Conteudo, op: OpcoesNascimento): EstadoVida {
   const c = doTempo(deHoje, op.ano);
   const rng = criarRng(op.semente);
@@ -149,7 +156,7 @@ export function nascer(deHoje: Conteudo, op: OpcoesNascimento): EstadoVida {
     ano: op.ano,
     tipo: 'nascimento',
     causa: 'nascimento',
-    texto: renderizar(sortear(rng, textosDeNascimento(e, c)).texto, contexto(e)),
+    texto: renderizar(sortear(rng, textosDeNascimento(e, c)).texto, contexto(e)) + semServicoAoNascer(e),
   });
   // As contas do país (moeda.ts): o dinheiro da família sai do que circula, e a soma de tudo dá zero.
   abrirContas(e);

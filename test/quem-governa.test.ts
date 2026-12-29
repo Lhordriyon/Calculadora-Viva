@@ -5,7 +5,7 @@ import { daSituacaoDeHoje } from '../src/motor/diretor.ts';
 import { aplicarEfeitos } from '../src/motor/efeitos.ts';
 import { decidir } from '../src/motor/robos.ts';
 import { criarRng } from '../src/motor/rng.ts';
-import { elegivel } from '../src/motor/storylets.ts';
+import { apresentarStorylet, elegivel } from '../src/motor/storylets.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
@@ -74,4 +74,55 @@ describe('quem foi embora', () => {
   it('não se aproxima no almoço de domingo', () => expect(laco(true)).toBe(30));
   it('mas a cena que é com ele vale', () => expect(laco(true, 'pai')).toBe(34));
   it('e quem ficou se aproxima', () => expect(laco(false)).toBe(34));
+});
+
+describe('a urna numa cena vale como a da folha Carreira (I-442)', () => {
+  const daUrna = c.storylets.filter((s) => s.escolhas?.some((x) => x.teste?.eleicao));
+
+  function noAno(e: EstadoVida, municipal: boolean): void {
+    while (e.ano % 4 !== (municipal ? 0 : 2)) e.ano++;
+  }
+
+  it('quem ganha toma posse: cargo, mandato, salário e a frase do livro', () => {
+    const vistos = new Set<string>();
+    for (let s = 1; s < 40 && vistos.size < 2; s++) {
+      const e = ate(42);
+      e.rng = criarRng(s);
+      eleger(e, '');
+      delete e.entidades['eu']!.q['politico'];
+      e.entidades['eu']!.q['projeto_presidencia'] = { v: 1, ano: e.ano, idade: e.idade, causa: null };
+      noAno(e, true);
+      const st = c.porId.get('a_urna_do_sonho')!;
+      expect(elegivel(st, e, undefined)).toBe(true);
+      apresentarStorylet(e, st, undefined, 'diretor', [], undefined, c);
+      escolher(e, c, 0);
+      const eu = e.entidades['eu']!;
+      const h = e.historico.at(-1)!;
+      if (eu.t['cargo'] === 'vereador') {
+        expect(h.escolha!.resumo).toMatch(/^foi eleit[oa] vereadora? de /);
+        expect(eu.n['mandato']).toBe(4);
+        expect(eu.n['renda']).toBeGreaterThan(0);
+        expect(eu.q['politico']).toBeDefined();
+        vistos.add('ganhou');
+      } else {
+        expect(h.escolha!.resumo).toMatch(/^perdeu a eleição para vereadora?$/);
+        vistos.add('perdeu');
+      }
+    }
+    expect([...vistos].sort()).toEqual(['ganhou', 'perdeu']);
+  });
+
+  it('todo cargo que se disputa numa cena existe, e toda cena dele tem o ano certo', () => {
+    expect(daUrna.length).toBeGreaterThanOrEqual(7);
+    for (const s of daUrna) {
+      for (const x of s.escolhas!) {
+        const id = x.teste?.eleicao;
+        if (!id || id === 'mesmo') continue;
+        const def = c.mundo.cargos.find((k) => k.id === id)!;
+        expect(def, `${s.id}: ${id}`).toBeDefined();
+        expect(s.idade![0], s.id).toBeGreaterThanOrEqual(def.idade);
+        expect(s.condicoes![def.esfera === 'municipal' ? 'pais.eleicao_municipal' : 'pais.eleicao'], s.id).toBe(true);
+      }
+    }
+  });
 });

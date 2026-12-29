@@ -3,6 +3,7 @@
  * escolha e apresentação com escolha. Evento, ação e ação de personagem
  * passam todos por aqui.
  */
+import { apurar, cargoDaUrna, chanceDeEleicao } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
 import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
@@ -180,6 +181,10 @@ export function decisaoDoTeste(e: EstadoVida, c: Conteudo, teste: Teste, ator: s
 /** A chance do desfecho bom: a sorte, um atributo contra a dificuldade, ou a pessoa que decide (com o conteúdo e o ator). */
 export function chanceDeSucesso(teste: Teste, e: EstadoVida, ator?: string, c?: Conteudo, sucesso?: Resultado): number {
   if (teste.decide) return c && ator ? decisaoDoTeste(e, c, teste, ator, sucesso).chance : 0.5;
+  if (teste.eleicao) {
+    const def = c && cargoDaUrna(e, c, teste.eleicao);
+    return c && def ? chanceDeEleicao(e, c, def, teste.ajuste ?? 0) : 0.5;
+  }
   if (teste.chance !== undefined) return teste.chance;
   const v = lerCaminho(e, teste.atributo ?? 'saude', ator);
   const valor = typeof v === 'number' ? v : 0;
@@ -273,7 +278,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   let porque: number | undefined;
   if (s.teste) {
     const d = s.teste.decide && ator ? decisaoDoTeste(e, c, s.teste, ator, s.sucesso, instanciaDe(s, ator)) : null;
-    const sim = aleatorio(e.rng) < (d ? d.chance : chanceDeSucesso(s.teste, e, ator));
+    const sim = aleatorio(e.rng) < (d ? d.chance : chanceDeSucesso(s.teste, e, ator, c));
     const r: Resultado = (sim ? s.sucesso : s.fracasso)!;
     // O porquê é decidido antes dos efeitos: é o que a pessoa pesou ao responder, não o que mudou depois.
     if (d && s.teste.decide && ator) {
@@ -500,10 +505,12 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   aplicarEfeitos(e, c, esc.efeitos, ef);
   let porque: { texto: string; entrada?: number } | undefined;
   let resultado: Resultado;
+  let urna: string | null = null;
   if (esc.teste) {
     if ((e.entidades['eu']?.n['sem_arriscar'] ?? 0) > 0) definirNumero(e, reg, 'eu', 'sem_arriscar', 0);
-    const sim = aleatorio(e.rng) < (d ? d.chance : chanceDeSucesso(esc.teste, e, ator));
+    const sim = aleatorio(e.rng) < (d ? d.chance : chanceDeSucesso(esc.teste, e, ator, c));
     resultado = (sim ? esc.sucesso : esc.fracasso)!;
+    if (esc.teste.eleicao) urna = apurar(e, c, reg, esc.teste.eleicao, sim, entrada.id);
     if (d && esc.teste.decide && ator) {
       porque = porqueDaResposta(e, c, ator, esc.teste.decide, d, sim);
       entrada.resposta = sim ? 'sim' : 'nao';
@@ -514,7 +521,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   const apelidos = base.fonte ? { fonte: base.fonte, ...ef.criados } : ef.criados;
   const ctx = contexto(e, { ator, valores: ef.valores, trechos, apelidos, textos: { ...ef.textos, ...(porque ? { porque: porque.texto } : {}) } });
   entrada.resumo = renderizar(s.resumo, ctx);
-  entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
+  entrada.escolha = { indice, texto: base.opcao, resumo: urna ?? renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
   if (s.cobra) entrada.cobra = s.cobra;
   guardarLacuna(e, s);
   // Pedir um tempo: a pergunta fica aberta até o prazo, e o silêncio também é uma resposta (prazos.ts).

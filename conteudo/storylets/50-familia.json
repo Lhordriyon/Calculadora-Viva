@@ -922,7 +922,7 @@
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [40, 95],
-    "condicoes": {
+    "condicoes": { "semMarcas": ["mora_com_filho"],
       "marcas": ["pai_mae"],
       "ator.idade": { "min": 20 },
       "ator.dinheiro": { "max": 60000 },

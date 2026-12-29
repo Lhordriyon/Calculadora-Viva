@@ -28,7 +28,7 @@
   {
     "id": "obra_ou_hospital",
     "situacao": "no_cargo",
-    "peso": 2.3,
+    "peso": 10,
     "idade": [21, 90],
     "condicoes": { "cargo": ["prefeito", "governador", "presidente"] },
     "repetivel": true,
@@ -72,7 +72,7 @@
   {
     "id": "enchente_na_cidade",
     "situacao": "no_cargo",
-    "peso": 2.3,
+    "peso": 10,
     "idade": [21, 90],
     "condicoes": { "cargo": ["prefeito", "governador"] },
     "repetivel": true,
@@ -100,6 +100,7 @@
   },
   {
     "id": "propina_da_empreiteira",
+    "peso": 5,
     "situacao": "no_cargo",
     "idade": [18, 90],
     "condicoes": {
@@ -215,6 +216,7 @@
   },
   {
     "id": "votacao_polemica",
+    "peso": 8,
     "situacao": "no_cargo",
     "idade": [18, 90],
     "condicoes": { "cargo": ["vereador", "deputado_estadual", "deputado_federal", "senador"] },
@@ -244,7 +246,7 @@
   {
     "id": "presidir_cpi",
     "situacao": "no_cargo",
-    "peso": 3.1,
+    "peso": 8,
     "idade": [25, 90],
     "condicoes": { "cargo": ["deputado_federal", "senador"] },
     "texto": "Abriram uma CPI sobre um escândalo bilionário e querem você na presidência. Holofote garantido; inimigos também.",
@@ -688,7 +690,7 @@
   {
     "id": "o_retrato_na_parede",
     "situacao": "no_cargo",
-    "peso": 40,
+    "peso": 12,
     "idade": [
       25,
       95
@@ -757,7 +759,7 @@
       18,
       95
     ],
-    "peso": 6,
+    "peso": 20,
     "condicoes": {
       "cargo": [
         "prefeito",
@@ -989,7 +991,7 @@
       18,
       95
     ],
-    "peso": 6,
+    "peso": 14,
     "condicoes": {
       "cargo": [
         "prefeito",
@@ -1091,7 +1093,7 @@
       18,
       95
     ],
-    "peso": 6,
+    "peso": 9,
     "condicoes": {
       "cargo": [
         "deputado_estadual",
@@ -1186,7 +1188,7 @@
       18,
       95
     ],
-    "peso": 5,
+    "peso": 12,
     "condicoes": {
       "cargo": [
         "prefeito",
@@ -1299,6 +1301,665 @@
           "efeitos": {
             "eu.influencia": -2,
             "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_urna_do_sonho",
+    "situacao": "urna",
+    "peso": 40,
+    "idade": [
+      18,
+      75
+    ],
+    "condicoes": {
+      "marcas": [
+        "projeto_presidencia"
+      ],
+      "eu.cargo": false,
+      "pais.eleicao_municipal": true,
+      "semMarcas": [
+        "sem_voto"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 8,
+    "texto": "[É ano de eleição para a Câmara da cidade. O partido da esquina tem uma vaga na chapa, uma foto três por quatro sua e nenhuma objeção. O jornal das oito começa em dez minutos.|Outra eleição na cidade, outra vaga na chapa. O presidente do partido guardou a sua foto três por quatro. \"Você ainda discorda do jornal?\", perguntou.]",
+    "resumo": "decidiu se saía candidat{o|a} a vereador{|a}",
+    "escolhas": [
+      {
+        "texto": "Sair de porta em porta",
+        "resumo": "saiu candidat{o|a} de porta em porta",
+        "efeitos": {
+          "dinheiro": -3000,
+          "saude": -1
+        },
+        "teste": {
+          "eleicao": "vereador",
+          "ajuste": 0.2
+        },
+        "sucesso": {
+          "texto": "Foram oitocentas portas e dois cachorros que não gostaram de você. Na apuração, faltava uma urna, e era a da sua rua. Eleit{o|a}.",
+          "efeitos": {
+            "felicidade": 8
+          }
+        },
+        "fracasso": {
+          "texto": "Faltaram quarenta e um votos. Você sabe o nome de quinze pessoas que prometeram e não foram. Elas ainda acenam.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Fazer uma campanha grande",
+        "resumo": "saiu candidat{o|a} com uma campanha grande",
+        "efeitos": {
+          "dinheiro": -30000
+        },
+        "teste": {
+          "eleicao": "vereador",
+          "ajuste": 0.8
+        },
+        "sucesso": {
+          "texto": "O seu rosto ficou em cada poste da cidade por três meses. No quarto, ele tinha uma cadeira. Eleit{o|a}, e com um calo de apertar mão.",
+          "efeitos": {
+            "felicidade": 7
+          }
+        },
+        "fracasso": {
+          "texto": "O santinho cobriu a calçada da escola inteira, e no dia seguinte você ajudou a varrer. Não deu. Um menino guardou um de lembrança.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Deixar para a próxima",
+        "resumo": "deixou a candidatura para a próxima eleição",
+        "resultado": {
+          "texto": "A vaga ficou com o dono da farmácia. À noite, você discutiu com o jornal das oito, e o jornal ganhou.",
+          "efeitos": {
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cadeira_do_prefeito",
+    "situacao": "urna",
+    "peso": 40,
+    "idade": [
+      21,
+      80
+    ],
+    "condicoes": {
+      "cargo": [
+        "vereador"
+      ],
+      "pais.eleicao_municipal": true,
+      "eu.mandato": {
+        "max": 0
+      },
+      "semMarcas": [
+        "sem_voto"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 4,
+    "texto": "[Seu mandato acaba em dezembro, e o do prefeito também. Na padaria, já perguntam qual das duas cadeiras você quer. O dono pôs os seus dois retratos no balcão, um de cada lado do açucareiro.|Outro mandato no fim. A prefeitura está em obras de novo, com a sua cadeira de vereador{|a} encostada na parede. A cidade quer saber para onde você vai.]",
+    "resumo": "escolheu entre a Câmara e a prefeitura",
+    "escolhas": [
+      {
+        "texto": "A prefeitura, com o dinheiro do partido",
+        "resumo": "disputou a prefeitura com o dinheiro do partido",
+        "efeitos": {
+          "dinheiro": -20000
+        },
+        "teste": {
+          "eleicao": "prefeito",
+          "ajuste": 0.4
+        },
+        "sucesso": {
+          "texto": "Eleit{o|a}. O presidente do partido foi o primeiro a abraçar você, e o abraço demorou um pouco mais que os outros.",
+          "efeitos": {
+            "felicidade": 8,
+            "agendar": [
+              {
+                "evento": "a_conta_do_partido",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Não deu. O partido desmontou o comitê na mesma noite e levou até as cadeiras. Você voltou para casa de carona.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "A prefeitura, com o seu dinheiro",
+        "resumo": "disputou a prefeitura com o próprio dinheiro",
+        "condicoes": {
+          "patrimonio": {
+            "min": 900000
+          }
+        },
+        "bloqueio": "Precisa ter mais de R$ 900 mil",
+        "efeitos": {
+          "dinheiro": -600000
+        },
+        "teste": {
+          "eleicao": "prefeito",
+          "ajuste": 0.9
+        },
+        "sucesso": {
+          "texto": "Eleit{o|a}, sem dever nada a ninguém. No gabinete, a primeira visita foi o síndico do seu prédio. Era sobre o elevador.",
+          "efeitos": {
+            "felicidade": 8
+          }
+        },
+        "fracasso": {
+          "texto": "Seiscentos mil reais e um segundo lugar. O dono da gráfica mandou uma cesta de Natal.",
+          "efeitos": {
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "texto": "Mais quatro anos na Câmara",
+        "resumo": "pediu mais um mandato na Câmara",
+        "efeitos": {
+          "dinheiro": -3000
+        },
+        "teste": {
+          "eleicao": "mesmo",
+          "ajuste": 0.6
+        },
+        "sucesso": {
+          "texto": "Reeleit{o|a}. A sua cadeira no plenário já sabe a sua forma.",
+          "efeitos": {
+            "felicidade": 4
+          }
+        },
+        "fracasso": {
+          "texto": "A sua vaga ficou com um rapaz que faz vídeo dançando. Ele pediu para você explicar o regimento. Você explicou.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Voltar para casa",
+        "resumo": "não disputou outra eleição",
+        "resultado": {
+          "texto": "Você devolveu o crachá e a chave. O quebra-molas da sua rua continua lá, com o seu nome dito baixinho por quem passa rápido.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_degrau_do_estado",
+    "situacao": "urna",
+    "peso": 40,
+    "idade": [
+      21,
+      80
+    ],
+    "condicoes": {
+      "cargo": [
+        "vereador",
+        "prefeito",
+        "deputado_estadual"
+      ],
+      "pais.eleicao": true,
+      "eu.mandato": {
+        "max": 2
+      },
+      "influencia": {
+        "min": 12
+      },
+      "semMarcas": [
+        "sem_voto",
+        "pais.regime"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 8,
+    "texto": "[Uma caravana de três carros parou na sua porta. Vieram de cidades que você só conhece pelo nome na placa. \"Lá não tem ninguém que fale por nós\", disseram. Trouxeram queijo.|A caravana voltou, agora com seis carros e um mapa. Marcaram nele, a lápis, cada lugar onde alguém sabe o seu nome. São mais lugares do que você pensava.]",
+    "resumo": "foi chamad{o|a} a disputar uma eleição maior",
+    "escolhas": [
+      {
+        "texto": "Ir para Brasília: deputad{o|a} federal",
+        "resumo": "disputou uma vaga na Câmara dos Deputados",
+        "efeitos": {
+          "dinheiro": -40000
+        },
+        "teste": {
+          "eleicao": "deputado_federal",
+          "ajuste": 0.4
+        },
+        "sucesso": {
+          "texto": "Eleit{o|a}. No primeiro dia você se perdeu três vezes no corredor. Na terceira, quem ensinou o caminho estava perdido também.",
+          "efeitos": {
+            "felicidade": 8,
+            "agendar": [
+              {
+                "evento": "a_conta_do_partido",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Não deu. A caravana levou você de volta, parando em cada cidade para agradecer. Demorou dois dias e valeu os dois.",
+          "efeitos": {
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Ficar no estado: deputad{o|a} estadual",
+        "resumo": "disputou uma vaga na Assembleia",
+        "condicoes": {
+          "cargo": [
+            "vereador",
+            "prefeito"
+          ]
+        },
+        "bloqueio": "Você já está na Assembleia",
+        "efeitos": {
+          "dinheiro": -20000
+        },
+        "teste": {
+          "eleicao": "deputado_estadual",
+          "ajuste": 0.4
+        },
+        "sucesso": {
+          "texto": "Eleit{o|a}. O seu gabinete tem uma janela para a parede de outro prédio, e nele também mora um deputado. Vocês acenam.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        },
+        "fracasso": {
+          "texto": "Faltou uma cidade. Você descobriu qual, e foi lá perguntar. Disseram que não sabiam que você queria.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Agradecer e ficar onde está",
+        "resumo": "recusou disputar uma eleição maior",
+        "resultado": {
+          "texto": "Você ficou com o queijo e com o mapa. O próximo da lista deles aceitou e nunca mais voltou àquelas cidades.",
+          "efeitos": {
+            "felicidade": 1,
+            "eu.popularidade": 2,
+            "eu.influencia": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_palacio_do_estado",
+    "situacao": "urna",
+    "peso": 40,
+    "idade": [
+      35,
+      85
+    ],
+    "condicoes": {
+      "cargo": [
+        "deputado_federal",
+        "prefeito",
+        "deputado_estadual"
+      ],
+      "pais.eleicao": true,
+      "eu.mandato": {
+        "max": 2
+      },
+      "influencia": {
+        "min": 26
+      },
+      "semMarcas": [
+        "sem_voto",
+        "pais.regime"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 4,
+    "texto": "[Puseram o seu nome numa pesquisa sem perguntar. Você está em terceiro para o governo do estado, e em segundo para o Senado. Em casa, o telefone toca até na hora do banho.|A pesquisa saiu de novo, e o seu nome subiu sozinho. Um jornal já desenhou você na cadeira do governador. Acertou o nariz.]",
+    "resumo": "apareceu numa pesquisa para o governo do estado",
+    "escolhas": [
+      {
+        "texto": "Disputar o governo do estado",
+        "resumo": "disputou o governo do estado",
+        "efeitos": {
+          "dinheiro": -150000
+        },
+        "teste": {
+          "eleicao": "governador",
+          "ajuste": 0.4
+        },
+        "sucesso": {
+          "texto": "Eleit{o|a}. O palácio tem trinta e duas salas e uma goteira. O governador anterior deixou o balde.",
+          "efeitos": {
+            "felicidade": 9,
+            "agendar": [
+              {
+                "evento": "a_conta_do_partido",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Segundo lugar. No dia seguinte, o vencedor ligou e pediu o nome de quem fez o seu plano para as escolas. Você deu.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      },
+      {
+        "texto": "Disputar o Senado",
+        "resumo": "disputou uma cadeira no Senado",
+        "efeitos": {
+          "dinheiro": -120000
+        },
+        "teste": {
+          "eleicao": "senador",
+          "ajuste": 0.4
+        },
+        "sucesso": {
+          "texto": "Oito anos de mandato. Um colega de oitenta e quatro contou que, nos dois primeiros, ninguém ali diz bom-dia. No terceiro, dizem o seu nome.",
+          "efeitos": {
+            "felicidade": 7
+          }
+        },
+        "fracasso": {
+          "texto": "Não deu. O seu adversário tinha o sobrenome do avô, do pai e da avenida.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Deixar a pesquisa falando sozinha",
+        "resumo": "não disputou o governo do estado",
+        "resultado": {
+          "texto": "Você desligou o telefone e tomou banho até o fim. Fazia meses. Na pesquisa seguinte, o seu nome não estava, e a água estava ótima.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_faixa_na_vitrine",
+    "situacao": "urna",
+    "peso": 60,
+    "idade": [
+      35,
+      88
+    ],
+    "condicoes": {
+      "cargo": [
+        "governador",
+        "senador",
+        "deputado_federal"
+      ],
+      "pais.eleicao": true,
+      "eu.mandato": {
+        "max": 4
+      },
+      "influencia": {
+        "min": 38
+      },
+      "semMarcas": [
+        "sem_voto",
+        "pais.regime"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 4,
+    "texto": "[Seis partidos na mesma sala, e um lugar vazio na ponta da mesa. É o seu. Querem o seu nome para presidente da República. Ninguém comeu os salgadinhos: estão esperando a sua resposta.|A mesma sala, os mesmos seis partidos e um a mais, que chegou atrasado. O lugar na ponta da mesa é seu de novo. Desta vez, trocaram os salgadinhos.]",
+    "resumo": "foi chamad{o|a} a disputar a Presidência da República",
+    "escolhas": [
+      {
+        "texto": "Aceitar o apoio dos seis",
+        "resumo": "disputou a Presidência com uma coligação",
+        "efeitos": {
+          "dinheiro": -300000
+        },
+        "teste": {
+          "eleicao": "presidente",
+          "ajuste": 0.4
+        },
+        "sucesso": {
+          "texto": "O país inteiro disse o seu nome no mesmo minuto, metade sorrindo. Você olhou para a sala. Os seis já estavam escolhendo ministérios.",
+          "efeitos": {
+            "felicidade": 12,
+            "agendar": [
+              {
+                "evento": "a_conta_do_partido",
+                "em": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Você perdeu na frente de duzentos milhões de pessoas. Na saída, uma faxineira do estúdio tirou os fones e disse que tinha votado em você. Foi o voto que você contou.",
+          "efeitos": {
+            "felicidade": -6,
+            "eu.fama": 10
+          }
+        }
+      },
+      {
+        "texto": "Disputar sem dever a ninguém",
+        "resumo": "disputou a Presidência com o próprio dinheiro",
+        "condicoes": {
+          "patrimonio": {
+            "min": 160000000
+          }
+        },
+        "bloqueio": "Precisa ter mais de R$ 160 milhões",
+        "efeitos": {
+          "dinheiro": -80000000
+        },
+        "teste": {
+          "eleicao": "presidente",
+          "ajuste": 0.7
+        },
+        "sucesso": {
+          "texto": "Eleit{o|a}. Na posse, ninguém cobrou nada. Você passou a semana estranhando.",
+          "efeitos": {
+            "felicidade": 12
+          }
+        },
+        "fracasso": {
+          "texto": "Oitenta milhões e o segundo lugar. O marqueteiro comprou um barco e deu a ele o seu nome.",
+          "efeitos": {
+            "felicidade": -8,
+            "eu.fama": 10
+          }
+        }
+      },
+      {
+        "texto": "Apoiar outra pessoa",
+        "resumo": "apoiou outra candidatura à Presidência",
+        "resultado": {
+          "texto": "Você levantou a mão de outra pessoa, no palanque, e a foto ficou boa. No lugar vazio da mesa, sentou ela. Comeu os salgadinhos.",
+          "efeitos": {
+            "felicidade": -1,
+            "eu.influencia": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mais_quatro_anos",
+    "situacao": "urna",
+    "peso": 40,
+    "idade": [
+      21,
+      90
+    ],
+    "condicoes": {
+      "cargo": [
+        "prefeito",
+        "governador",
+        "presidente",
+        "deputado_estadual",
+        "deputado_federal"
+      ],
+      "eu.mandato": {
+        "max": 0
+      },
+      "eu.anos_no_cargo": {
+        "min": 3,
+        "max": 4
+      },
+      "semMarcas": [
+        "sem_voto"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 4,
+    "texto": "[O cartaz da reeleição já está na rua: a mesma foto de quatro anos atrás. Uma criança olhou para o poste, depois para você, e perguntou quem era aquela pessoa tão descansada.|A urna vai perguntar o que o país achou de você. Em casa, já perguntaram outra coisa: se você ainda quer.]",
+    "resumo": "decidiu se pedia mais quatro anos",
+    "escolhas": [
+      {
+        "texto": "Pedir mais quatro anos",
+        "resumo": "pediu mais quatro anos no cargo",
+        "efeitos": {
+          "dinheiro": -20000
+        },
+        "teste": {
+          "eleicao": "mesmo",
+          "ajuste": 0.5
+        },
+        "sucesso": {
+          "texto": "Reeleit{o|a}. O discurso da vitória foi curto: metade das promessas já tinha sido feita há quatro anos, e a plateia lembrava.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        },
+        "fracasso": {
+          "texto": "Perdeu. Na última semana, você foi gaveta por gaveta. Numa delas, deixou um envelope: \"para quem chegar\".",
+          "efeitos": {
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "texto": "Prestar contas na praça, sem cartaz",
+        "resumo": "trocou a campanha por uma prestação de contas na praça",
+        "efeitos": {
+          "dinheiro": -2000,
+          "saude": -1
+        },
+        "teste": {
+          "eleicao": "mesmo",
+          "ajuste": 0.1
+        },
+        "costume": "firme",
+        "sucesso": {
+          "texto": "Foram três horas lendo o que você prometeu e o que você fez, em duas colunas. A segunda era menor. Reeleit{o|a}, mesmo assim. Ou por isso.",
+          "efeitos": {
+            "felicidade": 8,
+            "eu.popularidade": 4
+          }
+        },
+        "fracasso": {
+          "texto": "Leram as duas colunas e votaram na outra pessoa. Um senhor pediu para ficar com a folha.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Não concorrer",
+        "resumo": "não tentou a reeleição",
+        "resultado": {
+          "texto": "Você escolheu o dia de sair. Quase ninguém escolhe. No corredor, a copeira disse que ia anotar a data.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_conta_do_partido",
+    "apenasAgendado": true,
+    "vence": 4,
+    "condicoes": {
+      "eu.cargo": true
+    },
+    "texto": "O presidente do partido entrou sem bater e sentou na sua cadeira. \"A campanha foi cara\", disse, e pôs um papel na mesa. Era um nome só. É o cunhado dele, que nunca trabalhou, mas tem vontade.",
+    "resumo": "recebeu do partido a conta da campanha",
+    "escolhas": [
+      {
+        "texto": "Nomear o cunhado",
+        "resumo": "nomeou o cunhado do presidente do partido",
+        "resultado": {
+          "texto": "Ele chegou às dez, perguntou onde era a cozinha e se encontrou. O jornal descobriu em dois meses. O partido, muito satisfeito, mandou outro nome.",
+          "efeitos": {
+            "felicidade": -2,
+            "eu.influencia": 5,
+            "eu.popularidade": -7
+          }
+        }
+      },
+      {
+        "texto": "Devolver o papel",
+        "resumo": "recusou nomear o cunhado do presidente do partido",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele dobrou o papel em quatro, sem pressa. \"Na próxima, a conta vem antes.\" Levantou, e a cadeira voltou a ser sua.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": -6,
+            "eu.popularidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dar a ele o turno da noite",
+        "resumo": "deu ao cunhado do presidente do partido o turno da noite no almoxarifado",
+        "resultado": {
+          "texto": "Das dez às seis, contando parafuso. Ele aguentou nove dias. No décimo, pediu desculpas ao antecessor e foi vender carro. Dizem que vende bem.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.influencia": -2,
+            "eu.popularidade": 2
           }
         }
       }

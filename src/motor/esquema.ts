@@ -364,7 +364,12 @@ export const Teste = z
      * desfecho ganha o porquê ({porque}) e a entrada que pesou como causa.
      */
     decide: z.enum(PEDIDOS).optional(),
-    /** O tamanho do pedido, na conta da pessoa (−3 a 3): pedir aumento pesa mais que pedir folga. Só com `decide`. */
+    /**
+     * A urna decide (poder.ts): a mesma conta da folha Carreira, para este cargo (`mesmo` é a reeleição). Quem ganha
+     * toma posse, com mandato e salário; a frase do livro é a da eleição.
+     */
+    eleicao: id.optional(),
+    /** O tamanho do pedido, na conta da pessoa (−3 a 3), ou o quanto a campanha pesa na urna. Só com `decide` ou `eleicao`. */
     ajuste: z.number().min(-3).max(3).optional(),
   })
   .superRefine((t, ctx) => {
@@ -372,10 +377,10 @@ export const Teste = z
     if (porAtributo && (t.atributo === undefined || t.dificuldade === undefined)) {
       ctx.addIssue({ code: 'custom', message: 'teste por atributo precisa de atributo e dificuldade' });
     }
-    if ([porAtributo, t.chance !== undefined, t.decide !== undefined].filter(Boolean).length !== 1) {
-      ctx.addIssue({ code: 'custom', message: 'use { chance }, { atributo, dificuldade } ou { decide }' });
+    if ([porAtributo, t.chance !== undefined, t.decide !== undefined, t.eleicao !== undefined].filter(Boolean).length !== 1) {
+      ctx.addIssue({ code: 'custom', message: 'use { chance }, { atributo, dificuldade }, { decide } ou { eleicao }' });
     }
-    if (t.ajuste !== undefined && t.decide === undefined) ctx.addIssue({ code: 'custom', message: 'ajuste só vale com decide' });
+    if (t.ajuste !== undefined && t.decide === undefined && t.eleicao === undefined) ctx.addIssue({ code: 'custom', message: 'ajuste só vale com decide ou eleicao' });
   });
 export type Teste = z.infer<typeof Teste>;
 

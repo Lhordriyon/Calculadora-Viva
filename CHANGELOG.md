@@ -32,6 +32,7 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **O que tem ano certo acontece no ano certo** (`diretor.ts`, I-439): a prova da faculdade vem em todas as vidas (era 64%), o primeiro voto em 92% (era 28%), a festa dos oitenta em 85% (era 67%), e o filho se forma até os 27.
 - **Quem foi embora não almoça no domingo** (`efeitos.ts`, I-440): o laço só muda com quem está na sua vida. O trono e o mandato podem balançar mais de uma vez, cada comemoração tem o seu desfecho, e a sua ex que abre a concorrente é apresentada como sua ex.
 - **Quem se elege governa** (`diretor.ts`, `99-poder.json`, I-441): o cargo tem cena própria a cada três anos, com dez novas: a senha 214 da fila da creche, a verba para uma obra só, o aniversário do buraco, o envelope que o antecessor deixou.
+- **O sonho de governar tem caminho** (`poder.ts`, `99-poder.json`, I-442): o convite para a chapa, a prefeitura, a caravana, o palácio do estado e a Presidência chegam na linha do tempo, no ano da eleição, com a mesma conta da folha Carreira. A cena que "elegia" sem dar o cargo foi corrigida.
 - **Oito começos por plano de cada pessoa** (`frentes.json`, I-439), eram três, e mais jeitos de contar a crise e o ano bom.
 - **A crise que afrouxa não é "a crise lá fora chegou aqui"** (`pais.ts`, I-438), e a cobrança da licitação é da obra que se ganhou (duas cenas novas).
 - **Os robôs usam a bolsa** (`robos.ts`, I-438): emitem ações, tentam a oferta hostil com o caixa da empresa e recompram a maioria.

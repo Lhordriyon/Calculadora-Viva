@@ -6,7 +6,7 @@
       15,
       30
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Alguém no ônibus chamou você por um apelido que não se usa mais. Era gente da escola antiga, com a memória inteira. {antes} Você riu alto demais para um ônibus.",
     "resumo": "encontrou no ônibus alguém da escola antiga",
@@ -55,7 +55,7 @@
       24,
       52
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Numa caixa de mudança que ninguém abria, um caderno seu, com a letra torta de quem apertava o lápis. {antes} Está tudo lá, desenhado, com o sol no canto.",
     "resumo": "achou um caderno da infância",
@@ -103,7 +103,7 @@
       33,
       88
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Uma criança perguntou, com a sinceridade de sempre, se você já nasceu velh{o|a}. {antes} Ela ouviu tudo de boca aberta e pediu a prova.",
     "resumo": "contou a própria infância a uma criança",
@@ -152,7 +152,7 @@
       60,
       98
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Foi um cheiro, de terra molhada ou de merenda, e de repente você tinha oito anos. {antes} O nome do remédio você esquece; isso, não.",
     "resumo": "lembrou da infância por causa de um cheiro",
@@ -201,7 +201,7 @@
       17,
       96
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Você ficou de cama com uma gripe das boas, e a campainha tocou quatro vezes: sopa, remédio, uma fofoca e alguém que só queria saber. {antes} Você não anotava essas coisas. Eles, sim.",
     "resumo": "foi cuidad{o|a} por quem tinha ajudado",
@@ -251,7 +251,7 @@
       26,
       92
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Ligaram de uma escola: uma criança caiu do balanço, e no papel de \"quem chamar\" estava o seu nome. {antes} A mãe, uma vizinha, explicou depois: \"pus você porque você vem\".",
     "resumo": "foi chamad{o|a} pela escola de uma criança da vizinha",
@@ -303,7 +303,7 @@
       20,
       98
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Você chegou atrasad{o|a}, a sala estava cheia, e havia uma cadeira com uma bolsa em cima. A bolsa saiu quando viram que era você. {antes} Cadeira guardada não se pede.",
     "resumo": "tinha uma cadeira guardada para você",
@@ -352,7 +352,7 @@
       17,
       92
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Chegou a foto de um almoço com todo mundo que você conhece. Ninguém escreveu \"faltou você\". {antes} Você ampliou a imagem procurando uma cadeira vazia, e não tinha.",
     "resumo": "viu a foto de um almoço sem você",
@@ -406,7 +406,7 @@
       32,
       96
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "O exame é simples, mas pede acompanhante. Você ligou para três pessoas; as três estavam numa correria. {antes} Falaram com carinho, e com as suas palavras.",
     "resumo": "não achou quem acompanhasse num exame",
@@ -458,7 +458,7 @@
       22,
       90
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "No seu aniversário, o telefone tocou pouco: a operadora, a farmácia e um grupo que mandou figurinha. {antes} Ninguém brigou com você. É que o costume vai e volta.",
     "resumo": "passou um aniversário com o telefone quieto",
@@ -510,7 +510,7 @@
       20,
       68
     ],
-    "peso": 55,
+    "peso": 40,
     "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
     "tensao": 2,
     "texto": "A mão formigou no meio do trabalho, e você esperou passar para terminar o que estava fazendo. {antes} O corpo, que não tem crachá, resolveu bater ponto.",
@@ -572,7 +572,7 @@
       28,
       78
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Numa roda, perguntaram qual é o seu passatempo. Você abriu a boca e não veio nada. {antes} Alguém mudou de assunto por educação.",
     "resumo": "não soube dizer o próprio passatempo",
@@ -625,7 +625,7 @@
       16,
       92
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Lavando a louça, a resposta certa chegou inteira, com vírgula e tudo, anos depois. {antes} Agora você sabia exatamente o que dizer, e só tinha o escorredor para ouvir.",
     "resumo": "achou tarde a resposta que faltou",
@@ -676,7 +676,7 @@
       22,
       90
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "O dentista mostrou a radiografia: você range os dentes dormindo. \"Tem alguma coisa que não anda dizendo?\" {antes} Com a boca aberta, foi difícil responder.",
     "resumo": "descobriu que rangia os dentes",
@@ -738,7 +738,7 @@
       16,
       92
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Já avisam a quem chega: com você, ou é na cara ou não é. {antes} Hoje duas pessoas brigadas pediram que você dissesse quem tem razão.",
     "resumo": "foi chamad{o|a} para decidir uma briga dos outros",
@@ -788,7 +788,7 @@
       21,
       66
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "condicoes": {
       "eu.tem_chefe": {
@@ -849,7 +849,7 @@
       18,
       82
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Um conhecido apareceu com uma daquelas: pouco tempo para pensar e muito para ganhar. {antes} Ele não procurou mais ninguém. Veio direto em você.",
     "resumo": "recebeu uma proposta por fama de arriscar",
@@ -918,7 +918,7 @@
       24,
       92
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Na roda, começaram a contar quem já se deu pior. Fizeram silêncio na sua vez: todo mundo queria ouvir. {antes} E isso era só o começo da história.",
     "resumo": "contou os próprios tombos numa roda",
@@ -969,7 +969,7 @@
       23,
       92
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Arrumando a casa, você achou a pasta dos quase: folhetos, um orçamento amarelado, um número sem nome. {antes} Nenhum desses dias deu errado. Nenhum deu em nada, também.",
     "resumo": "achou a pasta das coisas que não fez",
@@ -1019,7 +1019,7 @@
       24,
       90
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "condicoes": {
       "dinheiro": {
@@ -1077,7 +1077,7 @@
       30,
       95
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Numa sala de espera, a revista perguntava: \"o que você faria se não tivesse medo?\". Você riu da pergunta e depois parou de rir. {antes} O painel chamou outra senha.",
     "resumo": "pensou no que faria sem medo",
@@ -1126,7 +1126,7 @@
       17,
       97
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Na volta para casa, havia uma mesa na calçada, um bolo torto e gente que você só conhece de ajudar. {antes} Você achou que ninguém tinha anotado.",
     "resumo": "ganhou um bolo na calçada",
@@ -1176,7 +1176,7 @@
       24,
       84
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Três vizinhos tocaram a campainha com uma prancheta. A rua precisa de alguém para falar com a prefeitura, e a votação, no portão, durou um minuto. {antes} \"Não teve segundo colocado\", explicaram.",
     "resumo": "foi escolhid{o|a} para falar pela rua",
@@ -1228,7 +1228,7 @@
       34,
       97
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "\"Você não lembra de mim\", disse a moça do caixa, e não cobrou a sacola. {antes} Ela estava lá num desses dias. Você não reparou nela; ela, sim.",
     "resumo": "reencontrou alguém que tinha ajudado",
@@ -1276,7 +1276,7 @@
       19,
       92
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "Perguntaram o que você faria com um ano livre. A resposta saiu pronta: o que já faz quando dá, só que mais. {antes} Do trabalho dessas semanas, você não lembra de nada.",
     "resumo": "pensou no que faria com um ano livre",
@@ -1330,7 +1330,7 @@
       21,
       86
     ],
-    "peso": 55,
+    "peso": 40,
     "tensao": 2,
     "texto": "A fatura chegou com duas páginas de linhas curtas. {antes} Nada disso estava escrito lá: o banco só mandou o total.",
     "resumo": "recebeu a fatura dos dias bons",

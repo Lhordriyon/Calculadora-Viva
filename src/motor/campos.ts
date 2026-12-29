@@ -76,6 +76,8 @@ const PESSOA: Record<string, DefCampo> = {
   sem_contato: { tipo: 'num', sistema: 'relacoes', limites: [0, 99] },
   /** 1 para quem mora longe porque foi embora da cidade onde você está. */
   saiu_daqui: { tipo: 'num', sistema: 'relacoes', derivado: true },
+  /** Há quantos anos a pessoa morreu (0 para quem vive). */
+  anos_da_partida: { tipo: 'num', sistema: 'relacoes', derivado: true },
   /** Há quantos anos acabou o último plano da pessoa, dando certo ou não (99 se faz mais de três, ou nunca teve). */
   plano_ha: { tipo: 'num', sistema: 'relacoes', derivado: true },
   /** O que a pessoa ama (GOSTOS), tirado do nome e do nascimento: o presente certo, o programa junto. */
@@ -140,6 +142,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** Cargo de poder (id de mundo.json › cargos: vereador, prefeito, presidente, rei, ditador…) e anos de mandato que faltam. */
   cargo: { tipo: 'texto', sistema: 'poder' },
   mandato: { tipo: 'num', sistema: 'poder', limites: [0, 8] },
+  /** Há quantos anos está neste cargo, contando a reeleição (0 fora dele). */
+  anos_no_cargo: { tipo: 'num', sistema: 'poder', derivado: true },
   /** Para quem vai tudo quando quem joga morrer ('' = a lei: filho, senão sobrinho; amor, amigo, causa, pet). */
   testamento: { tipo: 'texto', sistema: 'historia' },
   /** Setor da economia em que a pessoa trabalha (id de mundo.json › setores). */
@@ -262,6 +266,8 @@ const PAIS: Record<string, DefCampo> = {
   ...Object.fromEntries(POLITICAS.map((p): [string, DefCampo] => [`pol_${p}`, { tipo: 'num', sistema: 'poder', limites: [0, 2] }])),
   /** Ano de eleição geral (2026, 2030…): o voto aparece. */
   eleicao: { tipo: 'bool', sistema: 'poder', derivado: true },
+  /** Ano de eleição na cidade (2028, 2032…): a Câmara e a prefeitura. */
+  eleicao_municipal: { tipo: 'bool', sistema: 'poder', derivado: true },
   /** Como a coroa do Brasil recebe (FORMAS_DA_COROA; '' é o salário da Casa Real): fica com o país, e quem herda a coroa herda a regra. */
   coroa: { tipo: 'texto', sistema: 'poder' },
   /** O dólar em reais de hoje: anda com o mundo lá fora, a dívida e os juros daqui; pesa na inflação, no investimento em dólar e nas empresas que exportam ou importam. */
@@ -1201,6 +1207,12 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         }, 0);
       case 'eleicao':
         return e.ano % 4 === 2;
+      case 'eleicao_municipal':
+        return e.ano % 4 === 0;
+      case 'anos_no_cargo': {
+        const posse = ent === 'eu' ? entradaQueDefiniu(e, 'eu', 'cargo') : null;
+        return posse === null ? 0 : e.ano - (e.historico.find((h) => h.id === posse)?.ano ?? e.ano);
+      }
       case 'guerra':
         return inimigoDe(e) !== undefined;
       case 'empresas':
@@ -1213,6 +1225,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return ent === 'eu' ? herancaRecente(e, en) : undefined;
       case 'plano_ha':
         return planoHa(e, ent);
+      case 'anos_da_partida':
+        return en.q['faleceu'] ? e.ano - en.q['faleceu'].ano : 0;
       case 'saiu_daqui':
         return saiuDaqui(e, en) ? 1 : 0;
       case 'na_conta':

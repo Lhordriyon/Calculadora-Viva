@@ -723,7 +723,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     : grupo.length > 1
       ? ` (${formatarDinheiro(parteNasEmpresas(e))} disso em ${grupo.length} empresas, que agora são suas${perda ? `; ${aEmpresa(herdada)} ${perda}` : ''})`
       : fatia >= 0.995
-        ? ` (${formatarDinheiro(parteNaEmpresa(e))} disso ${aEmpresa(herdada, 'na')}, que agora é su${herdada.genero === 'm' ? 'o' : 'a'}${perda ? ` e ${perda}` : ''})`
+        ? ` (${formatarDinheiro(parteNaEmpresa(e))} disso ${aEmpresa(herdada, 'na')}, que agora é ${herdada.genero === 'm' ? 'seu' : 'sua'}${perda ? ` e ${perda}` : ''})`
         : ` (${formatarDinheiro(parteNaEmpresa(e))} disso em ${Math.round(fatia * 100)}% ${aEmpresa(herdada, 'da')}${perda ? `, que ${perda}` : ''})`;
   const heranca =
     espolio.deixou >= 1

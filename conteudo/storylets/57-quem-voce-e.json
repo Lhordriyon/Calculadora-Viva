@@ -266,7 +266,7 @@
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [45, 95],
-    "condicoes": { "ator.idade": { "min": 26, "max": 42 }, "patrimonio": { "min": 200000 }, "semMarcas": ["ator.quer_a_casa", "ator.rompido"] },
+    "condicoes": { "ator.idade": { "min": 26, "max": 42 }, "patrimonio": { "min": 200000 }, "semMarcas": ["mora_com_filho", "ator.quer_a_casa", "ator.rompido"] },
     "texto": "{ator} contou, sem pedir nada, que está juntando para a entrada de um apartamento. [Mostrou a planta no celular duas vezes.|Já sabe até onde vai pôr o sofá.|Disse que, no ritmo de agora, a entrada fica pronta quando se aposentar.]",
     "resumo": "{ator} contou que junta para a casa própria",
     "escolhas": [

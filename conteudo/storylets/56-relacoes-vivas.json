@@ -158,7 +158,8 @@
     "rotulo": "flores para {ator}",
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "amor", "filho"],
     "idade": [8, 110],
-    "condicoes": { "ator.vivo": false, "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] },
+    "condicoes": { "ator.vivo": false, "marcaHa": [{ "marca": "ator.faleceu", "min": 0 }] },
+    "preferir": "-ator.anos_da_partida",
     "intervalo": 5,
     "trechos": {
       "tumulo": [

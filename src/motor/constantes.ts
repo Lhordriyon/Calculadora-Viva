@@ -90,7 +90,7 @@ export function papelBase(id: string): string {
  * A situação dura em que a pessoa está hoje (I-360): a cena que fala dela tem a vez, em vez de disputar o ano com centenas
  * de outras. Quem passava vinte anos sem salário nunca via uma cena de emprego.
  */
-export const SITUACOES = ['heranca', 'sem_trabalho', 'corpo', 'divida', 'salario_curto', 'aperto', 'tristeza', 'sonho', 'no_cargo'] as const;
+export const SITUACOES = ['heranca', 'sem_trabalho', 'corpo', 'divida', 'salario_curto', 'aperto', 'tristeza', 'sonho', 'no_cargo', 'urna'] as const;
 export type Situacao = (typeof SITUACOES)[number];
 
 /** Os países de fora com quem o Brasil negocia (mundo.json › estrangeiros): entidades que nascem com a vida. */

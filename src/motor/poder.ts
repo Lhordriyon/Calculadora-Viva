@@ -25,7 +25,7 @@ import { influenciaDoPatrimonio, KRATOS, POPULARIDADE_CRITICA, RITMO_INFLUENCIA,
 import { custoDaCoroa } from './coroa.ts';
 import { aleatorio, normal } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
-import type { EstadoVida, Mudanca } from './tipos.ts';
+import type { Entrada, EstadoVida, Mudanca } from './tipos.ts';
 
 export type OperacaoPoder = { tipo: 'candidatarCargo'; cargo: string };
 
@@ -54,6 +54,9 @@ export function proximaEleicao(ano: number, def: DefCargo): number {
   return desde + ((resto - (desde % 4) + 4) % 4);
 }
 
+/** Com até tantos anos de mandato pela frente, dá para disputar outro cargo: a eleição geral cai no meio do mandato da cidade. */
+export const MEIO_DO_MANDATO = 2;
+
 /** O ano em que o Código Eleitoral deu o voto às mulheres. */
 export const VOTO_DA_MULHER = 1932;
 
@@ -78,11 +81,11 @@ export function oVotoDela(e: EstadoVida, reg: Mudanca[]): void {
 }
 
 /** Chance de ganhar: influência contra a dificuldade do cargo, a imagem pública (na reeleição, a aprovação do mandato) e a aparência. */
-export function chanceDeEleicao(e: EstadoVida, c: Conteudo, def: DefCargo): number {
+export function chanceDeEleicao(e: EstadoVida, c: Conteudo, def: DefCargo, campanha = 0): number {
   const eu = e.entidades['eu']!;
   const imagem = ((eu.n['popularidade'] ?? 50) - 50) / 3;
   // A influência política (o cargo, a popularidade, a mídia, o lobby, a linhagem) pesa metade da influência inteira.
-  const x = ((eu.n['influencia'] ?? 0) - def.dificuldade + imagem) / 7 + influenciaPolitica(e, c) / 14 + ((eu.n['aparencia'] ?? 50) - 50) / 50 + crencaNoVoto(e, !!eu.t['cargo']);
+  const x = ((eu.n['influencia'] ?? 0) - def.dificuldade + imagem) / 7 + influenciaPolitica(e, c) / 14 + ((eu.n['aparencia'] ?? 50) - 50) / 50 + crencaNoVoto(e, !!eu.t['cargo']) + campanha;
   return Math.min(0.95, Math.max(0.03, 1 / (1 + Math.exp(-x))));
 }
 
@@ -99,10 +102,10 @@ export function motivoParaNaoOperarPoder(e: EstadoVida, c: Conteudo, op: Operaca
   if (e.idade < def.idade) return `só a partir dos ${def.idade} anos`;
   const ano = proximaEleicao(e.ano, def);
   if (ano !== e.ano) return `a próxima eleição é em ${ano}`;
-  if (atual && atual.id !== def.id && (eu.n['mandato'] ?? 0) > 1) return 'termine o mandato antes';
+  if (atual && atual.id !== def.id && (eu.n['mandato'] ?? 0) > MEIO_DO_MANDATO) return 'cumpra metade do mandato antes';
   if (def.seguidos !== undefined && mandatosSeguidos(e, def) >= def.seguidos) return `já foram ${def.seguidos} mandatos seguidos`;
   if ((eu.n['influencia'] ?? 0) < def.influencia) return `precisa de influência ${def.influencia}`;
-  if (tentouEsteAno(e, 'poder:candidatarCargo')) return 'uma candidatura por eleição';
+  if (tentouEsteAno(e, 'poder:candidatarCargo') || disputouNoAno(e)) return 'uma candidatura por eleição';
   const falta = faltaNaMao(e, def.campanha);
   if (falta) return `a campanha ${falta}`;
   return null;
@@ -121,9 +124,9 @@ export function mandatosSeguidos(e: EstadoVida, def: DefCargo): number {
   let n = 0;
   for (let i = e.historico.length - 1; i >= 0; i--) {
     const h = e.historico[i]!;
-    if (h.ref !== 'poder:candidatarCargo') continue;
-    if (h.resumo === `foi reeleit${o} ${nome} ${onde}`) n++;
-    else if (h.resumo === `foi eleit${o} ${nome} ${onde}`) return n + 1;
+    const r = h.escolha?.resumo ?? h.resumo;
+    if (r === `foi reeleit${o} ${nome} ${onde}`) n++;
+    else if (r === `foi eleit${o} ${nome} ${onde}`) return n + 1;
   }
   return n;
 }
@@ -142,9 +145,44 @@ function assumir(e: EstadoVida, reg: Mudanca[], def: DefCargo, origem: number): 
   ganhar(e, reg, 'eu', 'politico', origem);
 }
 
+/** A entrada que conta uma eleição de quem joga, pela folha ou por uma cena: a frase é a mesma. */
+const DE_URNA = /^(foi (re)?eleit[oa] |perdeu a eleição para )/;
+const urnaDe = (h: Entrada): boolean => DE_URNA.test(h.escolha?.resumo ?? h.resumo ?? '');
+
+/** Já houve uma candidatura neste ano, por uma cena. */
+function disputouNoAno(e: EstadoVida): boolean {
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) if (urnaDe(e.historico[i]!)) return true;
+  return false;
+}
+
+/**
+ * A urna numa cena (`teste: { eleicao }`): o cargo que se disputa, a chance pela mesma conta da folha Carreira e a posse
+ * de quem ganha. Antes, o convite do partido dava o salário e o título de vereador sem dar o cargo: não havia mandato,
+ * nem cena de quem governa, nem fim.
+ */
+export function cargoDaUrna(e: EstadoVida, c: Conteudo, eleicao: string): DefCargo | undefined {
+  return eleicao === 'mesmo' ? cargoDe(e, c) : defCargo(c, eleicao);
+}
+
+export function apurar(e: EstadoVida, c: Conteudo, reg: Mudanca[], eleicao: string, ganhou: boolean, origem: number): string | null {
+  const def = cargoDaUrna(e, c, eleicao);
+  if (!def) return null;
+  const eu = e.entidades['eu']!;
+  const o = eu.genero === 'f' ? 'a' : 'o';
+  const nome = noGenero(def.nome, eu.genero);
+  if (!ganhou) {
+    somar(e, reg, 'eu', 'influencia', 2);
+    return `perdeu a eleição para ${nome}`;
+  }
+  const reeleito = eu.t['cargo'] === def.id;
+  const onde = ondeDoCargo(e, def);
+  assumir(e, reg, def, origem);
+  return `foi ${reeleito ? 're' : ''}eleit${o} ${nome} ${onde}`;
+}
+
 /** A candidatura nasce da anterior (a reeleição, a revanche da derrota, o degrau seguinte) ou, a primeira, da filiação. */
 function causasDaCandidatura(e: EstadoVida): number[] {
-  for (let i = e.historico.length - 1; i >= 0; i--) if (e.historico[i]!.ref === 'poder:candidatarCargo') return [e.historico[i]!.id];
+  for (let i = e.historico.length - 1; i >= 0; i--) if (urnaDe(e.historico[i]!)) return [e.historico[i]!.id];
   const filiacao = e.entidades['eu']!.q['filiado']?.causa;
   return filiacao !== undefined && filiacao !== null ? [filiacao] : [];
 }
@@ -169,7 +207,7 @@ export function operarPoder(
   if (ganhou) {
     const reeleito = eu.t['cargo'] === def.id;
     // Os mandatos que o livro já conta para o mesmo cargo, no mesmo lugar: a reeleição diz qual é.
-    const mandato = 1 + e.historico.filter((h) => h.resumo === `foi eleit${o} ${nome} ${onde}` || h.resumo === `foi reeleit${o} ${nome} ${onde}`).length;
+    const mandato = 1 + e.historico.filter((h) => [`foi eleit${o} ${nome} ${onde}`, `foi reeleit${o} ${nome} ${onde}`].includes(h.escolha?.resumo ?? h.resumo ?? '')).length;
     assumir(e, reg, def, origem);
     const verbo = reeleito ? `reeleit${o}` : `eleit${o}`;
     const qual = mandato > 1 ? ` para o ${mandato}º mandato` : '';
@@ -181,7 +219,7 @@ export function operarPoder(
   }
   somar(e, reg, 'eu', 'influencia', 2);
   const resumo = `perdeu a eleição para ${nome}`;
-  const derrota = 1 + e.historico.filter((h) => h.resumo === resumo).length;
+  const derrota = 1 + e.historico.filter((h) => (h.escolha?.resumo ?? h.resumo) === resumo).length;
   return {
     texto:
       derrota > 1
