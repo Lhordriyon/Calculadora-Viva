@@ -275,4 +275,19 @@ describe('o que a leitura de uma vida inteira achou', () => {
       for (const ano of demissoes) expect(promocoes, `semente ${s}`).not.toContain(ano);
     }
   }, 60_000);
+
+  it('quem escolhe um sonho tem um primeiro passo para dar, mesmo sem ter chegado a lugar nenhum (I-382)', () => {
+    const e = ate(5, 27);
+    const eu = e.entidades['eu']!;
+    for (const m of Object.keys(eu.q)) if (m.startsWith('projeto_')) delete eu.q[m];
+    for (const [id, x] of Object.entries(e.entidades)) if (x.tipo === 'empresa') delete e.entidades[id];
+    Object.assign(eu.n, { dinheiro: 20_000, fama: 0 });
+    e.vistos = {};
+    for (const sonho of ['imperio', 'fortuna', 'estrela', 'presidencia']) {
+      eu.q[`projeto_${sonho}`] = { v: 1, ano: e.ano, idade: e.idade, causa: null };
+      const cenas = c.storylets.filter((s) => s.situacao === 'sonho' && (s.condicoes?.marcas ?? []).includes(`projeto_${sonho}`));
+      expect(cenas.some((s) => elegivel(s, e, undefined)), sonho).toBe(true);
+      delete eu.q[`projeto_${sonho}`];
+    }
+  });
 });

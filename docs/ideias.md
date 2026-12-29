@@ -2268,6 +2268,8 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-351 · A casa de repouso deixa marca** (`ator.em_repouso`), e as cenas seguintes sabem disso.
 - **I-376 · Hospital e velório não viram rotina.** Doze anos entre uma pergunta de visita e outra; a segunda perda distante fica na linha da morte. As duas coisas tinham chegado a 11% dos anos adultos.
 - **I-381 · Cada visita ao túmulo traz outra lembrança.** A mesma voltava três vezes na mesma vida.
+- **I-382 · O sonho que você escolheu tem a vez.** Aos 15 a vida pergunta o que você quer dela, e em oito de cada dez vidas nenhuma cena do sonho aparecia: elas disputavam o sorteio com 1.300 outras. Agora têm fila própria (uma a cada cinco anos, no máximo), e o império, a fortuna e o amor ganharam o primeiro passo, para quem ainda não chegou lá: a esquina para alugar (e a segunda chance dela), a conta no envelope, o terreno do fim da linha (e a ligação, anos depois) e quem fala dormindo.
+- **I-383 · O plano dos outros não ocupa a sua vida.** Quem volta para contar como acabou o plano dele aparece uma vez a cada oito anos, seja quem for; o plano dos outros continua na folha Família.
 
 **As outras pessoas**
 - **I-343 e I-375 · Os sete pedidos da família têm resposta** (ver o mar, voltar à terra), e passam na frente do sorteio.

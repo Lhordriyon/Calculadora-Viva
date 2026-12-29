@@ -43,3 +43,6 @@ export function inedito(e: EstadoVida, gerar: () => string): string {
   }
   return melhor;
 }
+
+/** Uma destas cenas aconteceu, com qualquer pessoa, há menos de tantos anos. */
+export const cenaRecente = (e: EstadoVida, ids: readonly string[], anos: number): boolean => Object.entries(e.vistos).some(([k, v]) => ids.some((id) => k === id || k.startsWith(`${id}#`)) && e.idade - (v.at(-1) ?? -Infinity) < anos);

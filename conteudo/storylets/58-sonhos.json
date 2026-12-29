@@ -1319,5 +1319,42 @@
         }
       }
     ]
+  },
+  {
+    "id": "quem_fala_dormindo",
+    "situacao": "sonho",
+    "idade": [16, 70],
+    "peso": 4,
+    "condicoes": { "marcas": ["projeto_amor_da_vida", "namoro"], "semMarcas": ["casado"], "amor.vivo": true },
+    "texto": "{amor} fala dormindo. Esta noite disse o seu nome, uma lista de compras e \"não deixa a menina sozinha com o bolo\". São três da manhã, e você ficou acordad{o|a} pensando em ouvir isso por quarenta anos.",
+    "resumo": "ouviu {amor} falar dormindo",
+    "escolhas": [
+      {
+        "texto": "Perguntar de manhã quem era a menina",
+        "resumo": "perguntou a {amor} do sonho em voz alta",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Era a filha da vizinha, aos quatro anos, numa festa que {amor} nunca tinha contado a ninguém. O café esfriou nas duas xícaras.",
+          "efeitos": { "felicidade": 2, "amor.vinculo": 8 }
+        }
+      },
+      {
+        "texto": "Anotar num caderno, com a data",
+        "resumo": "passou a anotar o que {amor} dizia dormindo",
+        "resultado": {
+          "texto": "O caderno já tem onze noites. Numa delas, {amor} elogiou um pepino. Você guarda para o casamento, ou para um processo.",
+          "efeitos": { "felicidade": 4, "amor.vinculo": 4 }
+        }
+      },
+      {
+        "texto": "Virar para o lado e contar o que falta",
+        "resumo": "perdeu o sono contando o que faltava para dois",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Duas chaves, uma cama maior e um lugar para guardar o que é de cada um. Às cinco, você já tinha o preço de tudo e ainda não tinha dito nada.",
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "amor.vinculo": 2 }
+        }
+      }
+    ]
   }
 ]

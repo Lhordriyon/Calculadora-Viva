@@ -9,7 +9,7 @@
  * Na pessoa: `ft_plano` é o que ela quer, `fr_plano_ano` quando começou, `fr_plano_ajuda` quanto recebeu de quem joga.
  */
 import { indiceDeSalarios } from './campos.ts';
-import { inedito } from './inedito.ts';
+import { cenaRecente, inedito } from './inedito.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { acertarNome } from './frase.ts';
@@ -17,7 +17,7 @@ import { faltaNaMao } from './bolso.ts';
 import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
-import { AJUDA_ENTRE_ELES, ANOS_DO_MESMO_PLANO, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
+import { AJUDA_ENTRE_ELES, ANOS_DO_MESMO_PLANO, ENTRE_VOLTAS_DE_PLANO, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
 import { convivem } from './relacoes.ts';
 import { aleatorio, sortear } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
@@ -26,6 +26,8 @@ import type { Entidade, Entrada, EstadoVida, Mudanca } from './tipos.ts';
 const COM_PLANO = /^(mae|pai|avo|irmao|filho|amigo|amor|ex)\d*$/;
 /** O que se consegue mais de uma vez na vida: a saúde, a conta em dia, as pazes, a viagem. */
 const DE_NOVO: ReadonlySet<string> = new Set(['corpo', 'poupar', 'perdoar', 'trilha']);
+/** As cenas em que alguém volta para contar como acabou o plano dele. */
+const VOLTAS_DE_PLANO = ['o_brinde_na_cozinha', 'o_plano_na_mesa_da_cozinha', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou'];
 const papelDe = (id: string): string => id.replace(/\d+$/, '');
 const idadeDe = (e: EstadoVida, x: Entidade): number => e.ano - (x.nascimento ?? e.ano);
 
@@ -177,7 +179,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     // Quem divide a casa com você não aparece sem avisar nem convida para conhecer a própria cozinha.
     const emCasa = x.id === 'amor' && convivem(e, x.id, x);
     const volta = emCasa ? (certo ? 'o_brinde_na_cozinha' : 'o_plano_na_mesa_da_cozinha') : certo ? 'o_convite_de_quem_conseguiu' : 'a_volta_de_quem_tentou';
-    if (mostra && c.porId.has(volta) && !x.q['rompido'] && (x.n['magoa'] ?? 0) < 45 && !e.vistos[`${volta}#${x.id}`] && !e.agenda.some((a) => a.evento === volta) && aleatorio(e.rng) < VOLTA_DO_PLANO)
+    if (mostra && c.porId.has(volta) && !x.q['rompido'] && (x.n['magoa'] ?? 0) < 45 && !e.vistos[`${volta}#${x.id}`] && !e.agenda.some((a) => a.evento === volta) && !cenaRecente(e, VOLTAS_DE_PLANO, ENTRE_VOLTAS_DE_PLANO) && aleatorio(e.rng) < VOLTA_DO_PLANO)
       e.agenda.push({ evento: volta, ano: e.ano + 1, origem: fim.id, ator: x.id });
   }
   aRivalAge(e);

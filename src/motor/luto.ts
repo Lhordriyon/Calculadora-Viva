@@ -8,6 +8,7 @@ import { atende } from './condicoes.ts';
 import { ehAmigo, ehFilho, ehIrmao } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
+import { cenaRecente } from './inedito.ts';
 import { convivem } from './relacoes.ts';
 import { ANOS_REMORSO, LUTO, VINCULO_DA_FALTA } from './regras.ts';
 import { sortearIndice } from './rng.ts';
@@ -33,9 +34,6 @@ export function jeitoDeMorrer(e: EstadoVida, c: Conteudo, papel: string, idade: 
   (e.vistos[chaveDoJeito(texto)] ??= []).push(e.idade);
   return renderizar(texto, contexto(e, { ator: papel }));
 }
-
-/** Uma destas cenas aconteceu, com qualquer pessoa, há menos de tantos anos. */
-const cenaRecente = (e: EstadoVida, ids: readonly string[], anos: number): boolean => Object.entries(e.vistos).some(([k, v]) => ids.some((id) => k === id || k.startsWith(`${id}#`)) && e.idade - (v.at(-1) ?? -Infinity) < anos);
 
 /** A cena de velório de quem morreu, pelo que a pessoa era e pela idade de quem fica. Sem laço, não há cena. */
 export function cenaDoLuto(e: EstadoVida, papel: string, en: Entidade): string | null {
