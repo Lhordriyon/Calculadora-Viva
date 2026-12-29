@@ -430,10 +430,10 @@ export function marcosDoGrupo(e: EstadoVida, c: Conteudo): void {
   }
   // A filial lá fora com gente: o grupo que emprega em outro país.
   if (!eu.q['grupo_la_fora']) {
-    const fora = g.funcionariosPorPais.filter((p) => p.pais !== 'brasil' && p.funcionarios > 0).sort((a, b) => b.funcionarios - a.funcionarios)[0];
+    const fora = g.funcionariosPorPais.filter((p) => p.pais !== 'brasil' && p.funcionarios >= 10).sort((a, b) => b.funcionarios - a.funcionarios)[0];
     if (fora) {
       const na = oPais(c, fora.pais as Parceiro, 'na');
-      marcos.push({ id: 'grupo_la_fora', texto: `Lá fora, ${gente(fora.funcionarios)} ${fora.funcionarios === 1 ? 'pessoa trabalha' : 'pessoas trabalham'} para o grupo ${na}: o crachá tem o seu logo e outra língua.`, resumo: `pôs o grupo para empregar gente ${na}` });
+      marcos.push({ id: 'grupo_la_fora', texto: `Lá fora, ${gente(fora.funcionarios)} pessoas trabalham para o grupo ${na}: o crachá tem o seu logo e outra língua.`, resumo: `pôs o grupo para empregar gente ${na}` });
     }
   }
   // A lista das maiores do país: só quando a maior empresa do grupo chega perto do tamanho da décima.

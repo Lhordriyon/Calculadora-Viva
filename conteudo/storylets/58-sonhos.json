@@ -798,14 +798,14 @@
         "min": 1
       }
     },
-    "texto": "Natal na sua casa: criança correndo, panela no fogo, tio contando a mesma piada do ano passado e o cachorro roubando o pernil. Você está no meio de tudo, com o avental torto.",
+    "texto": "[Natal na sua casa: criança correndo, panela no fogo, tio contando a mesma piada do ano passado e o cachorro roubando o pernil. Você está no meio de tudo, com o avental torto.|Natal na sua casa. Faltou cadeira, e trouxeram um banco da garagem. O arroz queimou, ninguém contou para você, e todo mundo comeu.|Dia de Natal, e a campainha não para. Cada um chega com uma travessa e uma opinião sobre a sua. Às nove, já tem gente dormindo no sofá.]",
     "resumo": "fez o Natal barulhento da família em casa",
     "escolhas": [
       {
         "texto": "Cozinhar para todo mundo",
         "resumo": "cozinhou o Natal inteiro para a família", "costume": "presente",
         "resultado": {
-          "texto": "Você passou o dia na cozinha e comeu em pé. Valeu cada prato que voltou vazio.",
+          "texto": "[Você passou o dia na cozinha e comeu em pé. Valeu cada prato que voltou vazio.|A última travessa saiu às onze. Alguém guardou um prato feito para você, coberto com outro prato.]",
           "efeitos": {
             "felicidade": 5,
             "dinheiro": -2000,
@@ -817,7 +817,7 @@
         "texto": "Pedir que cada um traga um prato",
         "resumo": "fez o Natal em que cada um trouxe um prato", "costume": "presente",
         "resultado": {
-          "texto": "Vieram três maioneses e nenhuma sobremesa. Foi o melhor Natal em anos.",
+          "texto": "[Vieram três maioneses e nenhuma sobremesa. Foi o melhor Natal em anos.|Vieram cinco farofas. A família votou a melhor, e a votação ainda não acabou.]",
           "efeitos": {
             "felicidade": 4
           }
@@ -827,7 +827,7 @@
         "texto": "Fugir para a varanda por um minuto",
         "resumo": "fugiu para a varanda no meio do Natal", "costume": "ausente",
         "resultado": {
-          "texto": "Lá fora, sozinh{o|a} com o barulho de dentro, você entendeu que era exatamente o que queria da vida.",
+          "texto": "[Lá fora, sozinh{o|a} com o barulho de dentro, você entendeu que era exatamente o que queria da vida.|Um minuto virou dez. Uma criança achou você, sentou do lado e não disse nada, que é o que ela sabia que você queria.]",
           "efeitos": {
             "felicidade": 3,
             "saude": 1

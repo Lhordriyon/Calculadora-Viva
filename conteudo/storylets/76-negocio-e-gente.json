@@ -350,12 +350,12 @@
         "min": 5
       }
     },
-    "texto": "Ravi, do turno da noite, passou no curso técnico. A aula é às sete da noite, e o turno também. Ele não pediu nada. Só deixou o papel da matrícula em cima da bancada, onde você passa.",
+    "texto": "Josias, do turno da noite, passou no curso técnico. A aula é às sete da noite, e o turno também. Ele não pediu nada. Só deixou o papel da matrícula em cima da bancada, onde você passa.",
     "resumo": "achou na bancada a matrícula de quem trabalhava à noite",
     "escolhas": [
       {
         "texto": "Mudar a escala inteira",
-        "resumo": "mudou a escala da empresa para Ravi estudar",
+        "resumo": "mudou a escala da empresa para Josias estudar",
         "resultado": {
           "texto": "Mexeu com onze pessoas para caber uma. Duas reclamaram, e uma delas perguntou, baixinho, se ainda havia vaga no curso.",
           "efeitos": {
@@ -373,9 +373,9 @@
       },
       {
         "texto": "Pagar alguém para cobrir a noite",
-        "resumo": "contratou alguém para cobrir a noite de Ravi",
+        "resumo": "contratou alguém para cobrir a noite de Josias",
         "resultado": {
-          "texto": "Custou um salário a mais. Ravi levou marmita para quem ficou no lugar dele, a primeira semana inteira.",
+          "texto": "Custou um salário a mais. Josias levou marmita para quem ficou no lugar dele, a primeira semana inteira.",
           "efeitos": {
             "negocio": {
               "demanda": -0.02
@@ -392,7 +392,7 @@
       },
       {
         "texto": "Explicar que neste ano não dá",
-        "resumo": "disse a Ravi que naquele ano não dava para mudar o turno",
+        "resumo": "disse a Josias que naquele ano não dava para mudar o turno",
         "resultado": {
           "texto": "Ele disse que entendia. O papel ficou mais uma semana na bancada e depois virou calço de mesa.",
           "efeitos": {
@@ -415,12 +415,12 @@
     "condicoes": {
       "empresa.valor": true
     },
-    "texto": "Ravi terminou o curso. Na segunda-feira, desmontou uma máquina sem perguntar, trocou uma mola de lugar e montou de novo. Ela faz menos barulho e 6% mais peças. Uma empresa maior também já sabe disso.",
-    "resumo": "viu Ravi voltar do curso e consertar a máquina",
+    "texto": "Josias terminou o curso. Na segunda-feira, desmontou uma máquina sem perguntar, trocou uma mola de lugar e montou de novo. Ela faz menos barulho e 6% mais peças. Uma empresa maior também já sabe disso.",
+    "resumo": "viu Josias voltar do curso e consertar a máquina",
     "escolhas": [
       {
         "texto": "Dar a ele a manutenção e o salário dela",
-        "resumo": "deu a Ravi o comando da manutenção",
+        "resumo": "deu a Josias o comando da manutenção",
         "resultado": {
           "texto": "Ele aceitou e pediu uma coisa: que o próximo papel na bancada fosse lido mais depressa.",
           "efeitos": {
@@ -433,7 +433,7 @@
       },
       {
         "texto": "Deixar que vá, com uma carta sua",
-        "resumo": "deixou Ravi ir para uma empresa maior, com uma carta",
+        "resumo": "deixou Josias ir para uma empresa maior, com uma carta",
         "resultado": {
           "texto": "A carta tinha quatro linhas. Ele manda notícias em dezembro, e sempre pergunta da mola.",
           "efeitos": {
@@ -451,12 +451,12 @@
     "condicoes": {
       "empresa.valor": true
     },
-    "texto": "Ravi pediu as contas numa terça, com educação. Vai trabalhar de dia noutro lugar e estudar à noite. O turno tem um buraco do tamanho dele, e a máquina, um barulho que só ele sabia calar.",
-    "resumo": "perdeu Ravi, que foi estudar em outro lugar",
+    "texto": "Josias pediu as contas numa terça, com educação. Vai trabalhar de dia noutro lugar e estudar à noite. O turno tem um buraco do tamanho dele, e a máquina, um barulho que só ele sabia calar.",
+    "resumo": "perdeu Josias, que foi estudar em outro lugar",
     "escolhas": [
       {
         "texto": "Oferecer agora o que ele pediu antes",
-        "resumo": "ofereceu a Ravi, tarde, o turno que ele tinha pedido",
+        "resumo": "ofereceu a Josias, tarde, o turno que ele tinha pedido",
         "resultado": {
           "texto": "Ele agradeceu de verdade e não voltou. Você ficou com a escala nova pronta, sem ninguém dentro.",
           "efeitos": {
@@ -467,9 +467,9 @@
       },
       {
         "texto": "Usar a escala nova para os outros",
-        "resumo": "criou um turno para quem estuda, depois de perder Ravi",
+        "resumo": "criou um turno para quem estuda, depois de perder Josias",
         "resultado": {
-          "texto": "No ano seguinte, três se matricularam. Chamam o horário de “o turno do Ravi”. Ele nunca soube.",
+          "texto": "No ano seguinte, três se matricularam. Chamam o horário de “o turno do Josias”. Ele nunca soube.",
           "efeitos": {
             "empresa.qualidade": 2,
             "empresa.tracao": -1,

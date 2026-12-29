@@ -216,7 +216,7 @@
     "id": "a_aposta_escondida",
     "ator": ["amor"],
     "idade": [18, 75],
-    "peso": 600,
+    "peso": 400,
     "condicoes": { "marcas": ["namoro", "apostador"], "semMarcas": ["ator.escondido_divida"] },
     "texto": "O cartão foi recusado no mercado, na frente de {ator}. Você sabe por quê: a bet de madrugada levou o que tinha e um pouco do que não tinha.",
     "resumo": "teve o cartão recusado na frente de {ator.quem} por causa da bet",

@@ -43,9 +43,9 @@ describe('números que se leem', () => {
     for (let x = 0.05; x < 0.1; x += 0.0007) expect(porcentagensComparadas(x, 0.1)[0]).not.toBe('10%');
   });
   it('a fila de pedidos grande se diz em vezes', () => {
-    expect(pedidosDiante(1.3)).toBe('os pedidos passam 30% do que ela entrega');
-    expect(pedidosDiante(10)).toBe('os pedidos são 10 vezes o que ela entrega');
-    expect(pedidosDiante(382)).toBe('os pedidos são mais de cem vezes o que ela entrega');
+    expect(pedidosDiante(1.3)).toBe('os pedidos passam 30% do que a empresa entrega');
+    expect(pedidosDiante(10)).toBe('os pedidos são 10 vezes o que a empresa entrega');
+    expect(pedidosDiante(382)).toBe('os pedidos são mais de cem vezes o que a empresa entrega');
   });
 });
 

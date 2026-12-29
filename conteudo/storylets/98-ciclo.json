@@ -29,7 +29,7 @@
   {
     "id": "setor_afundou",
     "idade": [18, 95],
-    "peso": 16,
+    "peso": 11,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "empresa.valor": true, "empresa.sobra_no_setor": { "min": 12 } },
@@ -56,7 +56,7 @@
   {
     "id": "ramo_em_crise",
     "idade": [20, 64],
-    "peso": 14,
+    "peso": 9.3,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "eu.sobra_no_setor": { "min": 12 }, "renda": { "min": 1 }, "semMarcas": ["empreendedor", "socio", "herdeiro_negocio", "servidor", "aposentado"] },

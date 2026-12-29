@@ -8,7 +8,7 @@
       "eu.fama": { "min": 12 },
       "semMarcas": ["sorte_grande"]
     },
-    "peso": 5.5,
+    "peso": 3.7,
     "texto": "A sorte grande chegou no intervalo de um ensaio. A atração do domingo perdeu o voo. A produtora viu um vídeo seu, reconheceu você no corredor e ofereceu oito minutos em rede nacional.",
     "resumo": "teve oito minutos na TV de domingo",
     "escolhas": [
@@ -54,7 +54,7 @@
       "empresa.qualidade": { "min": 50 },
       "semMarcas": ["sorte_grande"]
     },
-    "peso": 2.9,
+    "peso": 2,
     "texto": "A sorte grande veio pela rádio. Uma cliente elogiou {empresa:o|a} {empresa} no ar. A história chegou à TV e sobrou uma vaga na feira de negócios transmitida para o Brasil inteiro.",
     "resumo": "ganhou uma vaga na feira de negócios na TV",
     "escolhas": [
@@ -99,7 +99,7 @@
       "eu.popularidade": { "min": 40 },
       "semMarcas": ["sorte_grande"]
     },
-    "peso": 5.6,
+    "peso": 3.7,
     "texto": "A sorte grande ligou a cobrar. O programa que vai ouvir os eleitores do país perdeu um convidado. Seu nome foi o mais pedido na enquete da cidade. O carro da TV já está na porta do gabinete.",
     "resumo": "recebeu o convite para o programa dos eleitores",
     "escolhas": [

@@ -56,7 +56,7 @@
   },
   {
     "id": "ex_reencontro",
-    "peso": 2.3,
+    "peso": 1.5,
     "ator": ["ex"],
     "idade": [20, 85],
     "condicoes": { "ator.sem_contato": { "min": 3 } },
@@ -217,7 +217,7 @@
     ]
   },
   {
-    "id": "ex_internado", "peso": 10,
+    "id": "ex_internado", "peso": 6.7,
     "ator": ["ex"],
     "idade": [20, 95],
     "condicoes": { "marcas": ["ator.doente"], "ator.saude": { "max": 70 }, "ator.vinculo": { "min": 15 } },
@@ -443,7 +443,7 @@
     "id": "ex_namora_amigo",
     "ator": ["ex"],
     "idade": [18, 60],
-    "peso": 3.9,
+    "peso": 2.6,
     "condicoes": { "amigo.vivo": true, "amigo.mora_longe": false, "semMarcas": ["ator.casou", "amigo.rompido", "ex_com_o_amigo"], "ator.idade": { "min": 18 } },
     "texto": "No churrasco de domingo, {amigo} chegou de mãos dadas com {ator.quem}. Os dois olharam para você ao mesmo tempo, com a mesma cara de quem ensaiou a frase no carro.",
     "resumo": "descobriu que {ator.quem} estava namorando {amigo}",
@@ -476,7 +476,7 @@
   },
   {
     "id": "ex_saudade_de_quem_foi",
-    "peso": 25,
+    "peso": 17,
     "onde": "qualquer",
     "ator": ["ex"],
     "idade": [25, 100],

@@ -191,7 +191,7 @@
   },
   {
     "id": "barco_de_mudanca",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 4,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": {

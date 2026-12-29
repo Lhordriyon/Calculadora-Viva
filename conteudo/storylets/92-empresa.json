@@ -82,7 +82,7 @@
     "id": "primeiro_funcionario",
     "idade": [18, 75],
     "condicoes": { "empresa.idade": { "max": 4 }, "empresa.valor": { "min": 20000 } },
-    "peso": 4.2,
+    "peso": 3,
     "texto": "{empresa:O|A} {empresa} cresceu o suficiente para você não dar conta sozinh{o|a}. [Uma prima|Um vizinho|Uma ex-colega de escola] quer a vaga, e chegou também o currículo bom de um desconhecido.",
     "resumo": "contratou a primeira pessoa da própria empresa",
     "escolhas": [
@@ -166,7 +166,7 @@
     "id": "rodada_grande",
     "idade": [20, 75],
     "condicoes": { "empresa.valor": { "min": 3000000, "max": 500000000 }, "empresa.tracao": { "min": 10 } },
-    "peso": 9.9,
+    "peso": 6.6,
     "texto": "Um fundo de investimento quer liderar uma rodada n{empresa:o|a} {empresa}: muito dinheiro por um quarto dela, com [um assento no conselho|metas trimestrais|um diretor financeiro que nunca sorri] de brinde.",
     "resumo": "recebeu a proposta de uma rodada de investimento",
     "escolhas": [
@@ -455,7 +455,7 @@
       "marcaHa": [{ "marca": "empresa.fundada", "min": 10, "max": 12 }],
       "empresa.valor": { "min": 300000 }
     },
-    "peso": 16,
+    "peso": 11,
     "texto": "{empresa:O|A} {empresa} fez dez anos. [Teve bolo com o logotipo.|A equipe gravou um vídeo com depoimentos.|Um cliente antigo mandou flores.] Hoje ela vale {empresa.valor}. {equipe}",
     "resumo": "comemorou dez anos da própria empresa",
     "escolhas": [
@@ -481,7 +481,7 @@
     "id": "capa_de_revista",
     "idade": [25, 95],
     "condicoes": { "empresa.valor": { "min": 5000000000 } },
-    "peso": 365,
+    "peso": 243,
     "texto": "Uma revista de negócios pôs você na capa: {empresa:o|a} {empresa} passou de R$ 5 bilhões. [Seu tio imprimiu a capa e emoldurou.|O grupo da família mandou figurinha de unicórnio.|Um ex-professor mandou mensagem dizendo que sempre soube.]",
     "resumo": "virou capa de revista com a própria empresa",
     "escolhas": [
@@ -535,7 +535,7 @@
     "valores": { "preco": 20000 },
     "idade": [22, 85],
     "condicoes": { "empresa.lucro": { "max": -1 }, "empresa.valor": { "min": 20000 } },
-    "peso": 6.7,
+    "peso": 4.5,
     "repetivel": true,
     "intervalo": 6,
     "texto": "O balanço d{empresa:o|a} {empresa} fechou no vermelho: [um ano ruim|um contrato que deu errado|uma aposta que não pagou]. O contador pergunta se você quer cortar ou insistir.",
@@ -571,7 +571,7 @@
   },
   {
     "id": "funcionario_genial",
-    "peso": 1.3,
+    "peso": 1,
     "escala": { "base": "empresa", "referencia": 2000000, "teto": 50000000 },
     "valores": { "preco": 20000 },
     "idade": [22, 80],
@@ -615,7 +615,7 @@
       "empresa.tracao": { "min": 8 },
       "marcas": ["pais.expansao"]
     },
-    "peso": 12,
+    "peso": 8.0,
     "texto": "Com o país crescendo, {empresa:o|a} {empresa} pode [abrir filial em outra capital|começar a exportar|comprar a concorrente pequena do bairro]. Precisa de dinheiro e de coragem, nessa ordem.",
     "resumo": "teve a chance de expandir a empresa na economia aquecida",
     "escolhas": [
@@ -657,7 +657,7 @@
   },
   {
     "id": "crise_no_setor",
-    "peso": 2.5,
+    "peso": 1.7,
     "escala": { "base": "empresa", "referencia": 5000000, "teto": 30000000000 },
     "valores": { "preco": 100000 },
     "idade": [20, 85],
@@ -730,7 +730,7 @@
     "id": "safra_da_fazenda",
     "idade": [20, 85],
     "condicoes": { "empresa.setor": "agro", "empresa.valor": true },
-    "peso": 19,
+    "peso": 13,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Choveu na hora certa e {empresa:o|a} {empresa} bateu recorde de safra. [O preço da saca subiu junto.|O silo encheu antes do previsto.|O vizinho veio perguntar o segredo.]",
@@ -770,7 +770,7 @@
       "empresa.valor": false,
       "patrimonio": { "min": 100000 }
     },
-    "peso": 7.1,
+    "peso": 4.7,
     "texto": "Desde que vendeu a empresa, você [reorganizou a garagem três vezes|aprendeu a fazer pão de fermentação natural|virou especialista em previsão do tempo]. O dinheiro está rendendo; você, nem tanto.",
     "resumo": "sentiu falta de ter uma empresa",
     "escolhas": [

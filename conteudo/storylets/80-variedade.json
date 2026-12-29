@@ -232,7 +232,7 @@
   },
   {
     "id": "cidadania_italiana",
-    "peso": 5,
+    "peso": 3.3,
     "idade": [20, 60],
     "condicoes": {
       "lugar.regiao": ["sul", "sudeste"],
@@ -296,7 +296,7 @@
     ]
   },
   {
-    "id": "tentar_a_vida_na_europa", "peso": 600,
+    "id": "tentar_a_vida_na_europa", "peso": 400,
     "idade": [22, 55],
     "condicoes": { "marcaHa": [{ "marca": "passaporte_europeu", "min": 1 }] },
     "texto": "Com o passaporte europeu na gaveta, um conhecido em Lisboa jura que arruma emprego para você em uma semana. \"Lá ninguém morre de bala perdida\", ele diz, e manda foto de um pastel de nata.",
@@ -327,7 +327,7 @@
     ]
   },
   {
-    "id": "transito_de_sp", "peso": 7.2,
+    "id": "transito_de_sp", "peso": 4.8,
     "idade": [22, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.cidade_sp": true, "renda": { "min": 15000 }, "semMarcas": ["motoqueiro"] },
     "texto": "Você passa três horas por dia no trânsito. Já ouviu todos os podcasts do mundo e dois audiolivros sobre produtividade, o que é irônico.",
@@ -415,7 +415,7 @@
   },
   {
     "id": "mutirao_da_laje",
-    "peso": 2.1,
+    "peso": 1.4,
     "idade": [22, 55],
     "condicoes": { "patrimonio": { "max": 20000000 }, "classe_origem": { "max": 1 }, "semMarcas": ["casa_propria"] },
     "texto": "Os vizinhos toparam um mutirão para bater a laje da sua casa no sábado. Você entra com o cimento, a carne e a cerveja; eles entram com as costas.",
@@ -443,7 +443,7 @@
   },
   {
     "id": "despejo",
-    "peso": 115,
+    "peso": 77,
     "idade": [18, 65],
     "condicoes": {
       "classe": { "max": 1 },
@@ -537,7 +537,7 @@
   },
   {
     "id": "plano_de_saude_subiu",
-    "peso": 2.2,
+    "peso": 1.5,
     "idade": [45, 90],
     "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 30000 }, "custo": { "min": 15000 } },
     "texto": "O plano de saúde subiu 23% no aniversário do contrato. A carta explica o reajuste em quatro páginas e nenhuma frase.",
@@ -598,7 +598,7 @@
   },
   {
     "id": "crise_de_ansiedade",
-    "peso": 2.9,
+    "peso": 1.9,
     "onde": "qualquer",
     "idade": [15, 50],
     "condicoes": { "traco": "ansioso" },
@@ -632,7 +632,7 @@
   },
   {
     "id": "convite_para_candidatura",
-    "peso": 3.1,
+    "peso": 2.1,
     "idade": [28, 60],
     "condicoes": { "traco": "carismatico", "semMarcas": ["politizado", "vereador"] },
     "texto": "Um partido pequeno, de nome comprido e sigla de quatro letras, quer você como candidat{o|a} a vereador{|a}. \"Você conversa com todo mundo, isso é meio caminho\", diz o presidente municipal.",
@@ -657,7 +657,7 @@
   },
   {
     "id": "apresentacao_para_a_diretoria",
-    "peso": 6.0,
+    "peso": 4.0,
     "onde": "qualquer",
     "idade": [20, 50],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "traco": "timido", "renda": { "min": 15000 } },
@@ -691,7 +691,7 @@
   },
   {
     "id": "bater_o_pe_com_o_chefe",
-    "peso": 5.8,
+    "peso": 3.9,
     "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "traco": "teimoso", "renda": { "min": 15000 }, "semMarcas": ["empreendedor", "socio"] },
@@ -725,7 +725,7 @@
   },
   {
     "id": "cara_de_comercial",
-    "peso": 5.2,
+    "peso": 3.5,
     "idade": [16, 30],
     "condicoes": { "traco": "bonito" },
     "texto": "Um olheiro de agência te parou no shopping e entregou um cartão: \"Você tem cara de comercial de margarina\". Era um elogio.",
@@ -784,7 +784,7 @@
   },
   {
     "id": "carregar_a_geladeira",
-    "peso": 4.7,
+    "peso": 3.1,
     "idade": [18, 45],
     "condicoes": { "traco": "forte", "amigo.vivo": true, "amigo.mora_longe": false },
     "texto": "{amigo} vai se mudar e chamou \"só você\" para carregar a geladeira, o sofá-cama e uma máquina de lavar que pesa o mesmo que um carro.",
@@ -810,7 +810,7 @@
   },
   {
     "id": "este_e_o_ano",
-    "peso": 2.7,
+    "peso": 1.8,
     "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "traco": "otimista" },
@@ -856,7 +856,7 @@
   },
   {
     "id": "natal_com_politica",
-    "peso": 1.6,
+    "peso": 1.1,
     "idade": [18, 85],
     "condicoes": { "familia": "conflituosa", "mae.vivo": true },
     "repetivel": true,
@@ -883,7 +883,7 @@
     ]
   },
   {
-    "id": "proposta_pelo_negocio", "peso": 600,
+    "id": "proposta_pelo_negocio", "peso": 400,
     "idade": [35, 80],
     "condicoes": { "marcas": ["herdeiro_negocio"] },
     "texto": "Uma rede grande quer comprar o negócio da família. A proposta vem num envelope pardo e tem mais zeros do que você esperava.",
@@ -914,7 +914,7 @@
   },
   {
     "id": "promessa_da_mae",
-    "peso": 1.4,
+    "peso": 1,
     "idade": [18, 70],
     "condicoes": { "familia": "religiosa", "mae.vivo": true },
     "trechos": {

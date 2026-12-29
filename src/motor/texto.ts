@@ -185,11 +185,11 @@ export function porcentagensComparadas(x: number, minimo: number): [string, stri
   return [x < minimo ? `quase ${alvo}` : `um fio mais que ${alvo}`, alvo];
 }
 
-/** Os pedidos diante do que a empresa entrega (1 = o que ela dá conta): "os pedidos passam 30% do que ela entrega", "são 10 vezes o que ela entrega". */
+/** Os pedidos diante do que a empresa entrega (1 = o que ela dá conta): "os pedidos passam 30% do que a empresa entrega", "são 10 vezes o que a empresa entrega". */
 export function pedidosDiante(ocupacao: number): string {
-  if (Math.round(ocupacao) >= 100) return `os pedidos são ${ocupacao > 100 ? 'mais de ' : ''}cem vezes o que ela entrega`;
-  if (ocupacao >= 1.95) return `os pedidos são ${umaCasa(ocupacao < 10 ? ocupacao : Math.round(ocupacao))} vezes o que ela entrega`;
-  return `os pedidos passam ${Math.round(Math.max(0, ocupacao - 1) * 100)}% do que ela entrega`;
+  if (Math.round(ocupacao) >= 100) return `os pedidos são ${ocupacao > 100 ? 'mais de ' : ''}cem vezes o que a empresa entrega`;
+  if (ocupacao >= 1.95) return `os pedidos são ${umaCasa(ocupacao < 10 ? ocupacao : Math.round(ocupacao))} vezes o que a empresa entrega`;
+  return `os pedidos passam ${Math.round(Math.max(0, ocupacao - 1) * 100)}% do que a empresa entrega`;
 }
 
 /** Primeira letra maiúscula (para resumos que abrem frase). */

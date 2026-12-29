@@ -689,7 +689,7 @@
       70,
       99
     ],
-    "peso": 470,
+    "peso": 313,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1034,7 +1034,7 @@
       66,
       92
     ],
-    "peso": 470,
+    "peso": 313,
     "tensao": 2,
     "ator": [
       "filho"
@@ -1695,7 +1695,7 @@
       67,
       99
     ],
-    "peso": 600,
+    "peso": 400,
     "tensao": 2,
     "condicoes": {
       "marcas": [

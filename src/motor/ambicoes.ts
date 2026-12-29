@@ -46,12 +46,17 @@ function planosPassados(e: EstadoVida, x: Entidade): Entrada[] {
   return e.historico.filter((h) => h.ator === x.id && h.ano >= (x.nascimento ?? 0) && (h.ref === 'regra:plano_deu' || h.ref === 'regra:plano_nao')).reverse();
 }
 
+/** O que quem reina ainda pode querer: o corpo, a música, a viagem, o perdão. */
+const DE_QUEM_REINA: ReadonlySet<string> = new Set(['corpo', 'musica', 'trilha', 'perdoar']);
+
 /** O quanto um plano serve a esta pessoa agora: o jeito, a idade, o bolso, o emprego do país e a relação com quem joga. */
 function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade, passados: Entrada[]): number {
   if (!p.papeis.includes(papelDe(x.id))) return 0;
   // Quem conseguiu não quer de novo a mesma coisa, e quem não conseguiu leva um tempo para tentar outra vez.
   const antes = passados.find((h) => h.resumo?.endsWith(p.quer));
   if (antes && (e.ano - antes.ano < ANOS_DO_MESMO_PLANO || (antes.ref === 'regra:plano_deu' && !DE_NOVO.has(p.id)))) return 0;
+  // Quem está no trono ou manda no Regime não junta para a casa própria nem vai à prefeitura pedir ônibus.
+  if ((x.q['monarca'] || x.q['ditador']) && !DE_QUEM_REINA.has(p.id)) return 0;
   const idade = idadeDe(e, x);
   if (idade < p.idade[0] || idade > p.idade[1] || x.t['ft_feito'] === p.id) return 0;
   const n = e.entidades['pais']?.n ?? {};

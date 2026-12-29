@@ -206,7 +206,8 @@ function melhorConsequencia(origem: Entrada, descendentes: Entrada[], ler: (h: E
 function frase(h: Entrada): { texto: string; doJogador: boolean } | null {
   if (h.escolha) return { texto: `você ${h.escolha.resumo}`, doJogador: true };
   if ((h.tipo === 'acao' || h.tipo === 'dinheiro') && h.resumo) return { texto: `você ${h.resumo}`, doJogador: true };
-  if ((h.tipo === 'npc' || h.tipo === 'mundo') && h.resumo) return { texto: h.resumo, doJogador: false };
+  // O resumo entra no meio da frase ("Porque aos 22, sua mãe conseguiu…"): os saves antigos guardaram com maiúscula.
+  if ((h.tipo === 'npc' || h.tipo === 'mundo') && h.resumo) return { texto: h.resumo.replace(/^(Seu|Sua|O|A|Os|As|Um|Uma)(?= )/, (p) => p.toLowerCase()), doJogador: false };
   return null;
 }
 

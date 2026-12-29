@@ -7,9 +7,11 @@ import { nomeDoCurso } from '../src/motor/faculdade.ts';
 import { escreverSave, lerSave, saveVazio } from '../src/jogo/salvar.ts';
 import { continuarComoHerdeiro } from '../src/motor/herdeiro.ts';
 import { frasesDe, semRemateVelho, temaRecente } from '../src/motor/inedito.ts';
-import { ler } from '../src/motor/campos.ts';
+import { empresasDe, ler } from '../src/motor/campos.ts';
+import { operar } from '../src/motor/carteira.ts';
 import { contexto } from '../src/motor/contexto.ts';
 import { escolherDoAno, type Candidato } from '../src/motor/diretor.ts';
+import { mesaDePlanos } from '../src/motor/ambicoes.ts';
 import { atende } from '../src/motor/condicoes.ts';
 import { novaMemoria } from '../src/motor/memoria.ts';
 import { renderizar } from '../src/motor/texto.ts';
@@ -21,8 +23,9 @@ import { criarRng } from '../src/motor/rng.ts';
 import { deLonge } from '../src/motor/fora.ts';
 import { ganharCidadania, mudarPorEfeito } from '../src/motor/mudanca.ts';
 import { responder } from '../src/motor/prazos.ts';
-import type { Entrada, EstadoVida } from '../src/motor/tipos.ts';
+import type { Entrada, EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { porqueDaDemissao } from '../src/motor/trabalho.ts';
+import { porqueDe } from '../src/motor/virada.ts';
 import { agir, avancarAno, morrer, nascer } from '../src/motor/vida.ts';
 import { chipsDe, chipsDoBalanco } from '../src/ui/formato.ts';
 import { passo } from './apoio.ts';
@@ -454,3 +457,61 @@ describe('a fila das histórias marcadas (I-406 a I-415)', () => {
     expect(magoaQueDoi(20, -5)).toBe(-5);
   });
 });
+
+describe('o que a vida de quem nasceu em 1937 mostrou (I-416 a I-420)', () => {
+  it('quem está no trono não junta para a casa própria nem pede linha de ônibus', () => {
+    const DE_QUEM_REINA = ['corpo', 'musica', 'trilha', 'perdoar'];
+    let comuns = 0;
+    for (let s = 1; s <= 6; s++) {
+      const e = ate(s, 25);
+      const mae = e.entidades['mae'];
+      if (!mae || mae.vivo === false) continue;
+      mae.n['dinheiro'] = 0;
+      if (mesaDePlanos(e, c, mae).some((p) => !DE_QUEM_REINA.includes(p.id))) comuns++;
+      ganhar(e, [], 'mae', 'monarca', null);
+      for (const p of mesaDePlanos(e, c, mae)) expect(DE_QUEM_REINA).toContain(p.id);
+    }
+    expect(comuns).toBeGreaterThan(0);
+  });
+
+  it('o adolescente de quem se fala tem idade de adolescente, e a luta longa contra a doença só é de quem já estava mal', () => {
+    const s = c.porId.get('filho_adolescente')!;
+    const e = ate(5, 45);
+    criarPersonagem(e, c, 'filho', []);
+    ganhar(e, [], 'eu', 'pai_mae', null);
+    e.entidades['filho']!.nascimento = e.ano - 14;
+    expect(atende(s.condicoes, e, 'filho')).toBe(true);
+    e.entidades['filho']!.nascimento = e.ano - 19;
+    expect(atende(s.condicoes, e, 'filho')).toBe(false);
+    const luta = c.mortes.find((m) => m.causa.includes('luta longa'))!;
+    expect(luta.condicoes?.['saude']).toEqual({ max: 45 });
+  });
+});
+
+describe('o grupo em poucas linhas (I-421 a I-424)', () => {
+  it('a morte de quem manda conta o grupo inteiro numa linha só', () => {
+    const e = ate(11, 40);
+    e.entidades['eu']!.n['dinheiro'] = 2e8;
+    for (const setor of ['tecnologia', 'comercio', 'industria']) operar(e, c, { tipo: 'abrir', setor, valor: 5e6 });
+    const antes = empresasDe(e).reduce((t, x) => t + (x.n['valor'] ?? 0), 0);
+    morrer(e, c, { causa: 'de velhice', categoria: 'velhice' });
+    const linhas = e.historico.filter((h) => h.ref === 'empresa:sem_dono');
+    expect(linhas).toHaveLength(1);
+    expect(linhas[0]!.texto).toMatch(/O grupo inteiro, com \d+ empresas, perdeu R\$/);
+    const perdido = -linhas[0]!.mudancas!.filter((m) => m.c.endsWith('.valor')).reduce((t, m) => t + (m.d ?? 0), 0);
+    expect(perdido).toBeGreaterThan(0);
+    expect(empresasDe(e).reduce((t, x) => t + (x.n['valor'] ?? 0), 0)).toBeCloseTo(antes - perdido, -1);
+  });
+
+  it('o porquê entra no meio da frase, sem a maiúscula de "Sua mãe"', () => {
+    const e = ate(5, 30);
+    const reg: Mudanca[] = [];
+    const causa = novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:teste', ator: 'mae', texto: 'x', resumo: 'Sua mãe conseguiu comprar a casa própria' });
+    causa.idade = 28;
+    lancar(e, causa, reg);
+    const cena = novaEntrada(e, { tipo: 'evento', causa: 'diretor', ref: 'teste', texto: 'y', causas: [causa.id] });
+    lancar(e, cena, reg);
+    expect(porqueDe(cena, new Map(e.historico.map((h) => [h.id, h])))?.texto).toBe('sua mãe conseguiu comprar a casa própria');
+  });
+});
+

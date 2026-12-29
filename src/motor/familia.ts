@@ -426,7 +426,7 @@ export function regrasDosPersonagens(
 
     // ---- trabalho e aposentadoria (os pais e os irmãos adultos; o primeiro emprego e a aposentadoria do irmão não viram notícia)
     const irmao = ehIrmao(papel);
-    if ((papel === 'mae' || papel === 'pai' || (irmao && idade >= 18)) && !en.q['aposentado']) {
+    if ((papel === 'mae' || papel === 'pai' || (irmao && idade >= 18)) && !en.q['aposentado'] && !en.q['monarca'] && !en.q['ditador']) {
       if (irmao && !en.t['ocupacao']) {
         if (idade <= 35 && aleatorio(e.rng) < IRMAO_PRIMEIRO_EMPREGO) primeiroEmprego(e, c, papel, en, regAno);
       } else if (idade >= IDADE_APOSENTADORIA + (irmao ? 0 : 3)) {
@@ -462,7 +462,8 @@ export function regrasDosPersonagens(
       } else if (vivePatrimonio(c, en)) {
         // Quem vive do que tem não é demitido: na recessão e na crise, o patrimônio encolhe (as ações, a terra, o banco).
         if (en.q['desempregado']) perder(e, regAno, papel, 'desempregado', 'trabalho');
-        if (fase.desemprego > 1 && aleatorio(e.rng) < CHANCE_PERDA_PATRIMONIO * (fase.desemprego - 1) * (setor?.ciclo ?? 1)) {
+        const perdeuHaPouco = e.historico.some((h) => h.ref === 'regra:perdeu_patrimonio' && (h.ano > e.ano - 4 || (h.ator === papel && h.ano > e.ano - 12)));
+        if (!perdeuHaPouco && fase.desemprego > 1 && aleatorio(e.rng) < CHANCE_PERDA_PATRIMONIO * (fase.desemprego - 1) * (setor?.ciclo ?? 1)) {
           const pelaFase = causaDaFase(e);
           acontecer(
             e,

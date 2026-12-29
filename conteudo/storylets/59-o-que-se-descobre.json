@@ -222,7 +222,7 @@
       18,
       95
     ],
-    "peso": 365,
+    "peso": 243,
     "condicoes": {
       "pais.estudo_atlas": {
         "min": 5
@@ -261,7 +261,7 @@
       18,
       95
     ],
-    "peso": 14,
+    "peso": 9.3,
     "condicoes": {
       "pais.estudo_praca": {
         "min": 4
@@ -412,7 +412,7 @@
       18,
       95
     ],
-    "peso": 50,
+    "peso": 33,
     "condicoes": {
       "pais.estudo_pontes": {
         "min": 4
@@ -469,7 +469,7 @@
       18,
       95
     ],
-    "peso": 550,
+    "peso": 367,
     "condicoes": {
       "pais.estudo_ciclo": {
         "min": 5

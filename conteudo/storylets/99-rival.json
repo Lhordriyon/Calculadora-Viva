@@ -82,7 +82,7 @@
         "max": 60
       }
     },
-    "texto": "{ator}, {ator:o dono|a dona} de {ator.negocio}, liga tarde da noite, com voz de quem não dorme há uma semana: \"Essa briga de preço vai quebrar nós dois. E se a gente combinasse um preço? Ninguém precisa saber.\"",
+    "texto": "[{ator}, {ator:o dono|a dona} de {ator.negocio}, liga tarde da noite, com voz de quem não dorme há uma semana: \"Essa briga de preço vai quebrar nós dois. E se a gente combinasse um preço? Ninguém precisa saber.\"|{ator}, {ator:o dono|a dona} de {ator.negocio}, esperou você na saída, encostad{ator:o|a} no seu portão. \"Fiz as contas. Se continuar assim, no fim do ano não sobra nem você nem eu. A gente podia combinar um preço.\" Olhou para os dois lados antes de dizer.]",
     "resumo": "ouviu {ator.quem} propor um acordo de preços",
     "escolhas": [
       {
@@ -121,7 +121,7 @@
         "texto": "Gravar a ligação e denunciar ao Cade",
         "resumo": "denunciou ao Cade o acordo que {ator.quem} propôs",
         "resultado": {
-          "texto": "O Cade abriu processo contra {ator.negocio}. Você saiu no jornal como empresário exemplar; {ator} saiu como o vilão, e não esqueceu.",
+          "texto": "O Cade abriu processo contra {ator.negocio}. Você saiu no jornal como {empresário|empresária} exemplar; {ator} saiu como {ator:o vilão|a vilã}, e não esqueceu.",
           "efeitos": {
             "ator.magoa": 25,
             "empresa.concorrente": -10,
@@ -133,7 +133,7 @@
   },
   {
     "id": "o_cartel_vazou",
-    "peso": 55,
+    "peso": 48,
     "idade": [
       18,
       95

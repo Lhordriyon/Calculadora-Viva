@@ -2320,6 +2320,15 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-408 · A urna tem a vez no ano de eleição** (`VEZ_DA_URNA`).
 - **I-409 · O primeiro elo das cadeias.** A aposta, a tatuagem, a sociedade com o amigo e a cidadania do bisavô quase não vinham, e com elas morriam as histórias que dependiam delas. O peso de cerca de 340 cenas raras foi medido em 680 vidas.
 - **I-415 · A fila olha o prazo** (`diretor.ts › noUltimoAno`): quem está no último ano do prazo passa na frente e não cede a vez. Só 63% das histórias marcadas aconteciam (90% na versão no ar), e a pergunta "você vem me ver?" sumia nove em cada dez vezes. Com isto, 77%.
+- **I-416 · A máquina que conversa tem época também para o conselho** (`ANO_DA_MAQUINA`): a trava só valia para a ordem de quem joga, e em 1967 o conselho descobria uma inteligência artificial.
+- **I-417 · Quem reina não junta para a casa própria:** a rainha comprava a primeira casa, pedia linha de ônibus e se aposentava pelo tempo de serviço.
+- **I-418 · O conselho e o bônus falam quando há novidade:** 71 linhas de "o conselho topou" e 27 de bônus em 456 de uma vida. Agora, o conselho fala de três em três anos ou quando compra uma concorrente, e o bônus só com o lucro dobrado. O porquê do bônus é a sua decisão naquela empresa, e não na última que você mexeu.
+- **I-419 · A mesma crise não tira o patrimônio da mesma pessoa dois anos seguidos;** quem tem dinheiro guardado não faz bico por falta de vaga.
+- **I-420 · Idade e corpo certos:** ninguém confisca o celular de quem tem 19 anos; a criança para de pedir o cachorro aos 11; a "luta longa" contra o câncer é de quem já estava mal, e quem estava bem descobre tarde.
+- **I-421 · A morte de quem manda em uma linha:** eram vinte linhas iguais, uma por empresa. Agora a que mais sentiu tem nome, e o grupo vai somado.
+- **I-422 · O sorteio do dia a dia de volta:** as faixas com vez própria (sonho, corpo, pessoas) e os pesos levantados tinham tirado um terço das cenas do sorteio geral (de 20,5 para 14,3 por vida), e a variedade piorou. O sonho volta a cada 9 anos, o corpo a cada 14, e os pesos levantados desceram um terço.
+- **I-423 · Cada época, segunda leitura:** SAF só depois de 2021, Nafta entre 1994 e 2020, sem drone antes de 2010.
+- **I-424 · Resposta que não se repete palavra por palavra:** o casamento recusado, o batizado recusado, a fofoca, o Natal e o sonho que não veio ganharam outros jeitos de contar.
 
 **O que já estava no ar destas semanas e faltava anotar**
 - **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).

@@ -3641,6 +3641,15 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1940, "de": "O salário mínimo vale para quem chegou ontem", "por": "A oficina paga igual a quem chegou ontem" },
+    { "ate": 2010, "de": "drone de remédio", "por": "avião pequeno de remédio" },
+    { "ate": 1993, "de": "virou SAF e está à venda", "por": "não paga ninguém há três meses, e o presidente procura quem fique com ele" },
+    { "ate": 2021, "de": "virou SAF e está à venda", "por": "virou empresa e está à venda" },
+    { "ate": 2013, "de": "A prima mandou um áudio de dez minutos no grupo da família", "por": "A prima falou disso o almoço inteiro" },
+    { "ate": 1998, "de": "Deixar o family office cuidar", "por": "Deixar o escritório da família cuidar" },
+    { "ate": 1998, "de": "Um family office", "por": "Um escritório que cuida de fortunas" },
+    { "ate": 1998, "de": "um family office", "por": "um escritório que cuida de fortunas" },
+    { "ate": 1998, "de": "o family office", "por": "o escritório da família" },
     { "ate": 1918, "de": "O telefone de lá atende no primeiro toque", "por": "Bilhete seu volta com resposta no mesmo dia" },
     { "ate": 1985, "de": "o marketing", "por": "o anúncio" },
     { "ate": 1955, "de": "deixaram currículo na sua portaria", "por": "estavam na sua porta, de chapéu na mão" },
@@ -3894,7 +3903,8 @@
     { "ate": 1991, "de": "Mercosul", "por": "Cone Sul" },
     { "ate": 1993, "de": "União Europeia", "por": "Europa Ocidental" },
     { "ate": 2001, "de": "OCX", "por": "Ásia" },
-    { "ate": 1994, "de": "USMCA", "por": "Pacto Norte-Americano" }
+    { "ate": 1994, "de": "USMCA", "por": "Pacto Norte-Americano" },
+    { "ate": 2020, "de": "USMCA", "por": "Nafta" }
   ],
   "erasDeAntes": [
     {
@@ -4476,7 +4486,7 @@
       "nunca": "{ator:Ele|Ela} queria tanto um bicho.",
       "feita": { "pet.vivo": true },
       "realizada": ["{ator} dormiu {ator:abraçado|abraçada} com o bicho novo e acordou com pelo até na boca, feliz da vida."],
-      "ate": 14,
+      "ate": 11,
       "perdida": {
         "textos": [
           "{ator} parou de pedir o cachorro. Desenhou um no caderno, com o nome que ia dar.",

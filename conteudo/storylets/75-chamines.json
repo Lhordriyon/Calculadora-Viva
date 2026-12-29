@@ -570,7 +570,7 @@
   },
   {
     "id": "a_maquina_do_escritorio",
-    "peso": 1000,
+    "peso": 667,
     "idade": [26, 62],
     "epoca": [1984, 1999],
     "tensao": 2,
@@ -606,7 +606,7 @@
   },
   {
     "id": "a_menina_ensina",
-    "peso": 1000,
+    "peso": 667,
     "idade": [58, 95],
     "tensao": 4,
     "epoca": [2009, 2030],

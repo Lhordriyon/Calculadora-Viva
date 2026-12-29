@@ -19,6 +19,9 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **As pessoas envelhecem como no Brasil de verdade** (I-412), e o governo que fica muito tempo cansa (I-411).
 - **Cadeias que não morrem no primeiro elo** (I-409): o peso de cerca de 340 cenas raras, medido em 680 vidas.
 - **Um robô para cada lei** (`scripts/tensao.ts`, I-317), dentro do túnel, e dois segredos novos (I-318).
+- **A fila das histórias marcadas olha o prazo** (I-415): a que está no último ano passa na frente. Acontecem 77% das marcadas; sem a regra, 63%.
+- **O conselho em qualquer época, sem máquina que conversa antes de 2022** (I-416), e só com novidade na linha do tempo (I-418).
+- **Quem reina vive como quem reina** (I-417); idade certa em cada cena (I-420).
 - **Cerca de 40 palavras fora de época** ganharam o jeito de dizer do ano.
 
 ## O que funciona jogando · 28/12/2026

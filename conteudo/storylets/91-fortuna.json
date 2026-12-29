@@ -24,7 +24,7 @@
         "resumo": "deixou o family office cuidar do fundo",
         "efeitos": { "transferir": { "de": "ator", "para": "eu", "fracao": 0.04 } },
         "resultado": {
-          "texto": "Os {transferido} foram para a renda fixa, com um relatório mensal que você promete ler. O perfil, claro, ficou conservador.",
+          "texto": "Os {transferido} e quase tudo o que você já tinha na conta foram para a renda fixa, com um relatório mensal que você promete ler. O perfil, claro, ficou conservador.",
           "efeitos": {
             "realocar": { "de": "dinheiro", "para": "renda_fixa", "fracao": 0.9 },
             "eu.perfil": { "definir": "conservador" },
@@ -181,7 +181,7 @@
     "id": "lista_dos_mais_ricos",
     "idade": [25, 95],
     "condicoes": { "patrimonio": { "min": 1000000000 } },
-    "peso": 19,
+    "peso": 13,
     "texto": "Uma revista de negócios pôs você na lista dos mais ricos do país, com uma foto sua de oito anos atrás e um patrimônio estimado de {patrimonio}.",
     "resumo": "entrou na lista dos mais ricos do país",
     "escolhas": [
@@ -214,7 +214,7 @@
     "id": "family_office",
     "idade": [25, 90],
     "condicoes": { "patrimonio": { "min": 50000000 } },
-    "peso": 4.6,
+    "peso": 3.1,
     "texto": "Um family office oferece cuidar de tudo: investimentos, impostos, seguros e até o presente de aniversário da sua tia. A taxa é pequena, dizem; o patrimônio é que é grande.",
     "resumo": "recebeu a oferta de um family office",
     "escolhas": [
@@ -245,7 +245,7 @@
     "id": "fundacao_com_seu_nome",
     "idade": [35, 95],
     "condicoes": { "patrimonio": { "min": 100000000 } },
-    "peso": 7.0,
+    "peso": 4.7,
     "texto": "Uma organização propõe criar uma fundação com o seu nome: bolsas de estudo, um hospital no interior, uma placa de bronze na entrada.",
     "resumo": "pensou em criar uma fundação com o próprio nome",
     "escolhas": [
@@ -279,7 +279,7 @@
     "id": "time_a_venda",
     "idade": [35, 85],
     "condicoes": { "patrimonio": { "min": 300000000 } },
-    "peso": 13,
+    "peso": 8.7,
     "texto": "O time de futebol da sua cidade virou SAF e está à venda. A torcida já pichou o seu nome no muro do estádio, com carinho, por enquanto.",
     "resumo": "pensou em comprar o time de futebol da cidade",
     "escolhas": [
@@ -377,7 +377,7 @@
     "id": "imposto_sobre_fortunas",
     "idade": [25, 95],
     "condicoes": { "patrimonio": { "min": 100000000 } },
-    "peso": 6.6,
+    "peso": 4.4,
     "texto": "O congresso aprovou um imposto anual sobre grandes fortunas. O seu contador já ligou três vezes e mandou um áudio de nove minutos.",
     "resumo": "viu o imposto sobre grandes fortunas ser aprovado",
     "escolhas": [

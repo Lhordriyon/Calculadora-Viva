@@ -5,7 +5,7 @@
  */
 import { empresaDoRegistro, empresasDe, donaDe, refDaEmpresa } from './campos.ts';
 import { movimentar } from './economia.ts';
-import { decisao, livreDe, operadora } from './frentes.ts';
+import { livreDe, operadora } from './frentes.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
 import { sisicAtivo } from './mandato-sisic.ts';
 import { formatarDinheiro as reais } from './texto.ts';
@@ -57,6 +57,12 @@ function quemOfereceu(e: EstadoVida, de: string): Entidade | undefined {
   return nela.length === 1 ? nela[0] : undefined;
 }
 
+/** A última decisão de quem joga que mexeu nesta empresa (e não na de outra): é ela que o lucro responde. */
+function decisaoSobre(e: EstadoVida, id: string): number[] {
+  const h = e.historico.findLast((x) => /^(negocio|empresa|unidade):/.test(x.ref ?? '') && x.causa !== 'regra' && x.mudancas?.some((m) => m.c.startsWith(`${id}.`)));
+  return h ? [h.id] : [];
+}
+
 /** No ano em que o lucro passa o do último bônus dela, a empresa oferece outro. Sem resposta, o dinheiro fica nela. */
 export function anoDoSalario(e: EstadoVida): void {
   const eu = e.entidades['eu']!;
@@ -66,9 +72,11 @@ export function anoDoSalario(e: EstadoVida): void {
   const antiga = eu.n['fr_melhor_lucro'] ? e.historico.findLast((h) => h.ref === 'frente:oferta_de_bonus')?.texto : undefined;
   const melhorDe = (x: Entidade): number => x.n['fr_melhor_lucro'] ?? (antiga?.startsWith(`${x.nome} teve`) ? eu.n['fr_melhor_lucro']! : 0);
   const quanto = (x: Entidade): number => Math.round(Math.min((x.n['lucro'] ?? 0) * 0.12, livreDe(e, x) * 0.25));
+  // Quem deixou a última oferta sem resposta não ouve outra por qualquer ano bom (eram vinte e sete numa vida).
+  const salto = (eu.n['fr_bonus'] ?? 0) > 0 ? 4 : 2;
   // Oferece a de maior lucro entre as que têm o que oferecer: a líder num ano comum não cala a que teve o melhor ano dela.
   const emp = empresasDe(e)
-    .filter((x) => podePagarSalario(x) && (x.n['lucro'] ?? 0) >= 60_000 && x.n['lucro']! > melhorDe(x) * 1.1 && quanto(x) >= 1000)
+    .filter((x) => podePagarSalario(x) && (x.n['lucro'] ?? 0) >= 60_000 && x.n['lucro']! > melhorDe(x) * salto && quanto(x) >= 1000)
     .sort((a, b) => b.n['lucro']! - a.n['lucro']!)[0];
   if (!emp) return;
   const lucro = emp.n['lucro']!;
@@ -79,7 +87,7 @@ export function anoDoSalario(e: EstadoVida): void {
   definirNumero(e, reg, 'eu', 'fr_bonus', valor);
   definirNumero(e, reg, 'eu', 'fr_bonus_ano', e.ano);
   definirTexto(e, reg, 'eu', 'ft_bonus_de', refDaEmpresa(emp));
-  lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'frente:oferta_de_bonus', texto: `${emp.nome} teve ${melhor > 0 ? 'um ano melhor que o do último bônus' : 'um ano muito bom'} e ofereceu a você um bônus de ${reais(valor)}. A resposta está na folha Dinheiro.`, resumo: `${emp.nome} ofereceu um bônus a você`, causas: decisao(e, 'negocio:*', 'empresa:*', 'unidade:*') }), reg);
+  lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'frente:oferta_de_bonus', texto: `${emp.nome} teve ${melhor > 0 ? 'um ano melhor que o do último bônus' : 'um ano muito bom'} e ofereceu a você um bônus de ${reais(valor)}. A resposta está na folha Dinheiro.`, resumo: `${emp.nome} ofereceu um bônus a você`, causas: decisaoSobre(e, emp.id) }), reg);
 }
 
 export function responderAoBonus(e: EstadoVida, reg: Mudanca[], resposta: RespostaAoBonus): { texto: string; resumo: string } {

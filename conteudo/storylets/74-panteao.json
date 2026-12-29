@@ -109,7 +109,7 @@
         "min": 7
       }
     },
-    "peso": 14,
+    "peso": 20,
     "tensao": 2,
     "texto": "Procurando uma pilha, você abriu a gaveta dos talvez: um folheto de aula de canto, um número sem nome, a chave de uma bicicleta que ninguém lembra. Fazia tempo que nada na sua vida podia dar errado.",
     "resumo": "abriu a gaveta das coisas que nunca tentou",
@@ -181,7 +181,7 @@
         "min": 12
       }
     },
-    "peso": 14,
+    "peso": 20,
     "texto": "Você anotou a data num formulário e percebeu que tinha escrito a do ano passado. Conferiu o dia: a mesma padaria, a mesma rua, a mesma resposta para a mesma pergunta. Nada tinha dado errado. Nada tinha tido como.",
     "resumo": "escreveu a data do ano passado sem perceber",
     "escolhas": [
@@ -241,7 +241,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 30,
+    "peso": 42,
     "texto": "A prefeitura marcou uma reunião para ouvir o bairro. Havia oitenta cadeiras, café para oitenta e, na primeira fila, você. O funcionário começou assim mesmo: “Boa noite a todos.”",
     "resumo": "foi a única pessoa numa reunião da prefeitura",
     "escolhas": [
@@ -303,7 +303,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 30,
+    "peso": 42,
     "texto": "Você separou a manhã para resolver um papel, levou livro, água e um pão. Em sete minutos estava na calçada com tudo pronto, o pão inteiro e uma manhã que não era de ninguém.",
     "resumo": "ganhou uma manhã inteira de uma repartição",
     "escolhas": [
@@ -613,7 +613,7 @@
       20,
       80
     ],
-    "peso": 26,
+    "peso": 36,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_conta",
@@ -667,7 +667,7 @@
       16,
       85
     ],
-    "peso": 4,
+    "peso": 5.6,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_carteira",
@@ -706,7 +706,7 @@
       14,
       80
     ],
-    "peso": 4,
+    "peso": 5.6,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_calcada",
@@ -746,7 +746,7 @@
       18,
       90
     ],
-    "peso": 22,
+    "peso": 31,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_carta",
@@ -982,7 +982,7 @@
         "comecou_um_costume"
       ]
     },
-    "peso": 14,
+    "peso": 34,
     "tensao": 1,
     "texto": "Acabou a luz na rua inteira. Aos poucos, as pessoas puseram cadeira na calçada. Alguém trouxe uma panela, alguém trouxe um violão com cinco cordas, e um menino riscou um campo no asfalto com um pedaço de tijolo. Quando a luz voltou, ninguém entrou.",
     "resumo": "ficou na calçada quando a luz voltou",

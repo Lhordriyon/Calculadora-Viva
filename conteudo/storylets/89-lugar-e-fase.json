@@ -3,7 +3,7 @@
     "id": "pousada_na_praia",
     "idade": [25, 65],
     "condicoes": { "lugar.regiao": "nordeste", "marcas": ["pais.expansao"], "patrimonio": { "min": 30000 } },
-    "peso": 4.3,
+    "peso": 3,
     "texto": "Com o país crescendo, o turismo explodiu: [gringo de chinelo|excursão de paulista|casal em lua de mel] em toda esquina. Um conhecido quer sócio para abrir uma pousada [em Porto de Galinhas|na Praia do Forte|em Jericoacoara|em Pipa] e jura que a temporada paga tudo.",
     "resumo": "foi chamad{o|a} para ser sóci{o|a} de uma pousada na praia",
     "escolhas": [
@@ -54,7 +54,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["passaporte_europeu"]
     },
-    "peso": 25,
+    "peso": 17,
     "texto": "Na crise, metade dos seus conhecidos descobriu um bisavô [italiano|alemão|polonês] e correu atrás da cidadania. A fila do consulado tem mais gente que a do emprego.",
     "resumo": "pensou em tirar a cidadania europeia na crise",
     "escolhas": [
@@ -88,7 +88,7 @@
     "id": "agro_na_cidade",
     "idade": [18, 70],
     "condicoes": { "lugar.regiao": "centro_oeste", "marcas": ["pais.expansao"], "semMarcas": ["aposentado"] },
-    "peso": 8.3,
+    "peso": 5.5,
     "texto": "Com o agro batendo recorde, a cidade virou outra: caminhonete na porta da escola, aluguel dobrando e feira de máquinas com show sertanejo de graça.",
     "resumo": "viu a cidade crescer com o agro",
     "escolhas": [
@@ -132,7 +132,7 @@
     "id": "royalties_secaram",
     "idade": [18, 80],
     "condicoes": { "lugar.uf": ["RJ", "ES"], "marcas": ["pais.crise"] },
-    "peso": 65,
+    "peso": 43,
     "texto": "Com o petróleo em baixa, a prefeitura que vivia dos royalties atrasou salário, fechou posto de saúde e cancelou a festa da cidade. O prefeito culpa o mercado internacional; o mercado internacional não respondeu.",
     "resumo": "viu a cidade do petróleo quebrar na crise",
     "escolhas": [
@@ -166,7 +166,7 @@
     "id": "obra_grande_no_norte",
     "idade": [18, 64],
     "condicoes": { "lugar.regiao": "norte", "marcas": ["pais.expansao"], "semMarcas": ["aposentado"] },
-    "peso": 8.2,
+    "peso": 5.5,
     "texto": "Uma obra enorme chegou à região: [uma ponte sobre o rio|uma estrada nova|um porto de grãos] trouxe dois mil trabalhadores, poeira, promessa e o primeiro engarrafamento da história da cidade.",
     "resumo": "viu uma obra enorme mudar a cidade",
     "escolhas": [
@@ -200,7 +200,7 @@
     "id": "montadora_vai_fechar",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.regiao": "sudeste", "lugar.interior": true, "marcas": ["pais.crise"] },
-    "peso": 50,
+    "peso": 33,
     "texto": "A montadora da região anunciou que vai fechar. A cidade inteira vive dela, direta ou indiretamente: o restaurante, a oficina, o aluguel e o time de futebol.",
     "resumo": "viu a fábrica da cidade anunciar o fechamento",
     "escolhas": [
@@ -241,7 +241,7 @@
     "id": "programa_de_moradia",
     "idade": [22, 60],
     "condicoes": { "classe": { "max": 1 }, "marcas": ["pais.expansao"], "semMarcas": ["casa_propria"] },
-    "peso": 19,
+    "peso": 13,
     "texto": "O programa de moradia do governo abriu inscrições: apartamento com parcela que cabe no bolso, no fim da linha do ônibus, com sorteio na televisão.",
     "resumo": "se viu diante das inscrições de um programa de moradia",
     "escolhas": [
@@ -274,7 +274,7 @@
     "id": "imovel_na_baixa",
     "idade": [30, 75],
     "condicoes": { "marcas": ["pais.crise"], "patrimonio": { "min": 400000 } },
-    "peso": 6.8,
+    "peso": 4.5,
     "texto": "Na crise, apareceu de tudo à venda pela metade do preço: apartamento de quem perdeu o emprego, sala comercial de empresa que fechou, casa de praia de quem precisa pagar o banco.",
     "resumo": "viu imóveis à venda pela metade do preço na crise",
     "escolhas": [

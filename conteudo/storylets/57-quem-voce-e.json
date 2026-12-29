@@ -400,7 +400,7 @@
     "trechos": {
       "queixa": [
         { "se": { "ator.visao": "metido" }, "texto": "anda dizendo que você ficou importante demais para visitar quem te criou" },
-        { "texto": "anda dizendo que você só aparece em velório" }
+        { "texto": "[anda dizendo que você só aparece em velório|guardou um prato para você no domingo e jogou fora na terça|contou os meses desde a sua última visita, em voz alta, na fila do açougue|pergunta de você para os outros, e nunca para você]" }
       ]
     },
     "texto": "[Sua tia contou|Um primo contou no grupo da família|A vizinha contou, sem você perguntar,] que {ator.quem} {queixa}.",
@@ -426,7 +426,7 @@
         "texto": "Ficar chateado com a fofoca", "semContato": true,
         "resumo": "ficou {chateado|chateada} com a fofoca sobre {ator.quem}",
         "resultado": {
-          "texto": "Você ficou {chateado|chateada}. A fofoca era verdade, e isso era o que mais irritava.",
+          "texto": "[Você ficou {chateado|chateada}. A fofoca era verdade, e isso era o que mais irritava.|Você disse que a vida anda corrida. Quem ouviu concordou com a cabeça e foi contar também isso.]",
           "efeitos": { "ator.magoa": 6, "felicidade": -1 }
         }
       }

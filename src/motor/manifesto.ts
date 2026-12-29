@@ -116,6 +116,8 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   ...de([...PESSOAS, ...DO_TRABALHO], 'magoa'),
   ...de([...PESSOAS, ...DO_TRABALHO], 'confianca'),
   ...de(PESSOAS, 'sem_contato'),
+  // quem resolve perdoar volta a falar com você (ambicoes.ts)
+  ...de(PROXIMOS, 'rompido'),
   'eu.remorso',
   'eu.despediu',
   // a falta: quem adoeceu e não viu você no ano guarda a falta

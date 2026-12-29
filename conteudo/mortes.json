@@ -36,7 +36,15 @@
     "causa": "de câncer, depois de uma luta longa e cheia de piadas ruins",
     "categoria": "doenca",
     "idade": [30, 120],
+    "condicoes": { "saude": { "max": 45 } },
     "peso": 2
+  },
+  {
+    "causa": "de um câncer que nenhum exame tinha visto, três meses depois de descobrir",
+    "categoria": "doenca",
+    "idade": [30, 120],
+    "condicoes": { "saude": { "min": 46 } },
+    "peso": 1.5
   },
   {
     "causa": "de complicações do diabetes que ninguém levou a sério",

@@ -2,7 +2,7 @@
   {
     "id": "pib_recorde",
     "idade": [20, 70],
-    "peso": 2.8,
+    "peso": 2,
     "condicoes": { "pais.pib": { "min": 2.0e13 }, "pais.crescimento": { "min": 2.5 }, "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
     "repetivel": true,
     "intervalo": 15,
@@ -115,7 +115,7 @@
   },
   {
     "id": "idh_em_queda",
-    "peso": 1.4,
+    "peso": 1,
     "idade": [14, 95],
     "condicoes": { "pais.idh": { "max": 0.77 } },
     "repetivel": true,

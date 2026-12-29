@@ -74,7 +74,7 @@
       25,
       95
     ],
-    "peso": 70,
+    "peso": 47,
     "repetivel": true,
     "intervalo": 12,
     "condicoes": {
@@ -140,7 +140,7 @@
       25,
       95
     ],
-    "peso": 19,
+    "peso": 13,
     "condicoes": {
       "patrimonio": {
         "min": 1000000000
@@ -388,7 +388,7 @@
       25,
       99
     ],
-    "peso": 150,
+    "peso": 100,
     "condicoes": {
       "patrimonio": {
         "min": 50000000000
@@ -498,7 +498,7 @@
       30,
       99
     ],
-    "peso": 45,
+    "peso": 30,
     "condicoes": {
       "patrimonio": {
         "min": 10000000000
@@ -548,7 +548,7 @@
       25,
       90
     ],
-    "peso": 19,
+    "peso": 13,
     "condicoes": {
       "patrimonio": {
         "min": 1000000000

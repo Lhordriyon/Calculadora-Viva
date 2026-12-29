@@ -90,6 +90,8 @@ export function anoDaPeca(peca: object): number {
 export const jaExiste = (e: EstadoVida, peca: object): boolean => e.ano >= HOJE || anoDaPeca(peca) <= e.ano;
 
 /** As ordens ao conselho e aos sócios que sempre se puderam dar (I-315). */
+/** A máquina que conversa, o serviço por assinatura e o que se pesquisa com eles: vale para a ordem de quem joga e para a do conselho. */
+export const ANO_DA_MAQUINA = 2022;
 const SEM_IDADE = new Set(['controle', 'lote', 'uniao', 'prioridade', 'cadeira']);
 
 /**
@@ -98,7 +100,7 @@ const SEM_IDADE = new Set(['controle', 'lote', 'uniao', 'prioridade', 'cadeira']
  */
 export function desdeQuandoOpera(op: { tipo: string; ativo?: unknown; acao?: unknown; via?: unknown; id?: unknown; sistema?: unknown }, c: Conteudo): number {
   // O serviço por assinatura e a pesquisa com máquina que conversa são de agora. Mandar no conselho, comprar ação, juntar empresas e planejar filho, não.
-  if (op.tipo === 'horizonte') return SEM_IDADE.has(String(op.acao)) ? 0 : op.acao === 'familia' ? (op.via === 'assistida' ? 1984 : 0) : 2022;
+  if (op.tipo === 'horizonte') return SEM_IDADE.has(String(op.acao)) ? 0 : op.acao === 'familia' ? (op.via === 'assistida' ? 1984 : 0) : ANO_DA_MAQUINA;
   if (op.tipo === 'comprarTitulo') return 1964;
   if (op.tipo === 'sistema') {
     const arma = c.mundo.sistemas.find((x) => x.id === op.sistema);

@@ -90,7 +90,7 @@
   },
   {
     "id": "irmaos_brigam",
-    "peso": 1.5,
+    "peso": 1,
     "perto": true,
     "ator": ["filho"],
     "idade": [28, 62],

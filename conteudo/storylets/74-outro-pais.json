@@ -889,7 +889,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 10,
+    "peso": 6.7,
     "tensao": 1.5,
     "texto": "\"Você é de onde?\" Você respondeu o bairro de {cidade}. \"Não, de onde *mesmo*?\" Na fila, duas pessoas olharam para o chão.",
     "resumo": "ouviu lá fora que não era de lá",
@@ -1523,7 +1523,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 265,
+    "peso": 177,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O médico de {cidade} é ótimo e fala depressa. Você passou a responder em português quando está com sono. Um dia vai ser preciso escolher em que língua envelhecer.",
@@ -1583,7 +1583,7 @@
     "repetivel": true,
     "intervalo": 12,
     "onde": "fora",
-    "peso": 8.8,
+    "peso": 5.9,
     "tensao": 1.5,
     "texto": "Véspera de Natal em {cidade}. Aqui se janta às seis e se dorme às dez. À meia-noite, você está na cozinha, de meia, com um panetone e o telefone na mão.",
     "resumo": "passou o Natal lá fora",
@@ -2056,7 +2056,7 @@
       16,
       95
     ],
-    "peso": 535,
+    "peso": 357,
     "condicoes": {
       "lugar.uf": [
         "Japão",
@@ -2119,7 +2119,7 @@
       16,
       95
     ],
-    "peso": 550,
+    "peso": 400,
     "condicoes": {
       "lugar.uf": [
         "Noruega",

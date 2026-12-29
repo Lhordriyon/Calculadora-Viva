@@ -40,7 +40,7 @@
   {
     "id": "estrutura_parada",
     "idade": [18, 90],
-    "peso": 9.5,
+    "peso": 6.3,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": { "empresa.ocupacao": { "max": 0.7 }, "empresa.capacidade": { "min": 100000 } },
@@ -78,7 +78,7 @@
   {
     "id": "caixa_sobrando",
     "idade": [20, 95],
-    "peso": 50,
+    "peso": 33,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "empresa.caixa": { "min": 3000000 }, "empresa.lucro": { "min": 0 }, "empresa.retirada": { "max": 0.2 } },
@@ -114,7 +114,7 @@
   {
     "id": "ano_no_prejuizo",
     "idade": [18, 95],
-    "peso": 13,
+    "peso": 8.7,
     "repetivel": true,
     "intervalo": 3,
     "condicoes": { "empresa.lucro": { "max": -3000 } },
@@ -150,7 +150,7 @@
   {
     "id": "greve_do_piso",
     "idade": [20, 95],
-    "peso": 550,
+    "peso": 367,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "empresa.salario": "piso", "empresa.funcionarios": { "min": 12 } },
@@ -178,7 +178,7 @@
   {
     "id": "o_recall",
     "idade": [20, 95],
-    "peso": 20,
+    "peso": 13,
     "condicoes": { "empresa.preco": "premium", "empresa.qualidade": { "max": 48 } },
     "texto": "Um lote {empresa:do|da} {empresa} voltou com defeito, e alguém filmou. O vídeo tem mais visualizações que a sua propaganda.",
     "resumo": "teve um lote com defeito filmado",
@@ -307,7 +307,7 @@
   {
     "id": "imposto_do_ano",
     "idade": [20, 95],
-    "peso": 30,
+    "peso": 20,
     "repetivel": true,
     "intervalo": 10,
     "condicoes": { "empresa.impostos": { "min": 500000 } },
@@ -340,7 +340,7 @@
   {
     "id": "qualidade_premiada",
     "idade": [20, 95],
-    "peso": 2.8,
+    "peso": 2,
     "condicoes": { "empresa.qualidade": { "min": 78 } },
     "texto": "O produto {empresa:do|da} {empresa} ganhou o prêmio do setor. O troféu é feio; a reportagem, nem tanto.",
     "resumo": "viu o produto {empresa:do|da} {empresa} ganhar o prêmio do setor",
@@ -454,7 +454,7 @@
   {
     "id": "a_licitacao",
     "idade": [25, 95],
-    "peso": 9.1,
+    "peso": 6.1,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "cargo": ["prefeito", "governador", "presidente"], "empresa.valor": { "min": 100000 } },

@@ -53,7 +53,7 @@
         "min": 5
       }
     },
-    "peso": 2.4,
+    "peso": 1.6,
     "texto": "Uma revista de economia vai publicar a lista das maiores fortunas do país e quer você nela, com foto e tudo. Pelas contas deles, só alguns milhares de brasileiros têm o que você tem. [O fotógrafo já mandou três opções de fundo|A repórter perguntou qual foi o seu primeiro emprego|Querem saber se você ainda pega metrô].",
     "resumo": "foi chamado para a lista das maiores fortunas do país",
     "escolhas": [
@@ -97,7 +97,7 @@
         "max": 2
       }
     },
-    "peso": 7.8,
+    "peso": 5.2,
     "texto": "Desde que o dinheiro foi embora, o telefone parou de tocar. Os convites sumiram, e quem chamava você de parceiro agora chama de \"aquele\". [O porteiro do prédio antigo continua dando bom-dia|O garçom do restaurante de antes fingiu não reconhecer você|Só uma pessoa da época do dinheiro mandou mensagem no aniversário].",
     "resumo": "viu os amigos do tempo do dinheiro sumirem",
     "escolhas": [
@@ -205,7 +205,7 @@
       ],
       "empresa.valor": true
     },
-    "peso": 550,
+    "peso": 367,
     "texto": "Dez mil funcionários têm sindicato, e o sindicato tem pauta: reajuste acima da inflação, plano de saúde para a família e o fim da hora extra de domingo. [A assembleia foi no estacionamento da fábrica|O carro de som parou na frente da sede|A líder da comissão trabalhou dez anos na linha de produção].",
     "resumo": "negociou com o sindicato dos dez mil funcionários do grupo",
     "escolhas": [
@@ -266,7 +266,7 @@
         "grupo_mil"
       ]
     },
-    "peso": 115,
+    "peso": 77,
     "texto": "Numa cidade do interior, uma em cada três famílias tem alguém trabalhando para o grupo. A câmara de vereadores quer dar o seu nome à avenida principal. [A placa já está encomendada|O padre da matriz é contra, por princípio|A escola estadual da avenida tem goteira desde 2019].",
     "resumo": "ganhou a proposta de uma avenida com o próprio nome",
     "escolhas": [
@@ -354,7 +354,7 @@
       ],
       "empresa.valor": true
     },
-    "peso": 150,
+    "peso": 100,
     "texto": "O ministro da Economia ligou: o governo quer anunciar um investimento do grupo no mesmo discurso em que vai falar do PIB. [A assessoria já mandou o rascunho com o seu nome em negrito|O fotógrafo oficial quer vocês dois de capacete numa obra|A oposição já marcou entrevista para o dia seguinte].",
     "resumo": "foi chamado pelo governo para anunciar um investimento do grupo",
     "escolhas": [
@@ -399,7 +399,7 @@
         "min": 7
       }
     },
-    "peso": 16,
+    "peso": 11,
     "texto": "Desde que o seu nome saiu entre os bilionários do país, a portaria anota a placa de todo carro parado na rua. [Um desconhecido perguntou na padaria se você era você|A escola dos sobrinhos pediu uma reunião sobre segurança|O seu horário de academia apareceu num fórum da internet].",
     "resumo": "sentiu o peso de estar entre os bilionários do país",
     "escolhas": [
@@ -450,7 +450,7 @@
         "min": 7
       }
     },
-    "peso": 16,
+    "peso": 11,
     "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar. [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|O porteiro passou a chamar você de doutor{|a}, e ninguém no prédio é doutor].",
     "resumo": "viu a fortuna passar de um bilhão de reais",
     "escolhas": [

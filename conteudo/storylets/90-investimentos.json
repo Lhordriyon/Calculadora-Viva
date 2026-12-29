@@ -3,7 +3,7 @@
     "id": "cripto_disparou",
     "idade": [16, 90],
     "condicoes": { "cripto": { "min": 3000 }, "pais.ret_cripto": { "min": 50 } },
-    "peso": 5.2,
+    "peso": 4,
     "texto": "A cripto subiu {pais.ret_cripto}% no ano e os seus {eu.cripto} nela viraram assunto em todo almoço de família. O tio que chamava de golpe agora pede dica.",
     "resumo": "viu a cripto disparar com dinheiro seu dentro",
     "escolhas": [
@@ -81,7 +81,7 @@
     "id": "cripto_derreteu",
     "idade": [16, 95],
     "condicoes": { "cripto": { "min": 3000 }, "pais.ret_cripto": { "max": -40 } },
-    "peso": 10,
+    "peso": 6.7,
     "texto": "A cripto fechou o ano em {pais.ret_cripto}%. O que você tem nela vale {eu.cripto}, e o grupo de mensagens que só falava disso ficou estranhamente quieto.",
     "resumo": "viu a cripto derreter com dinheiro seu dentro",
     "escolhas": [
@@ -121,7 +121,7 @@
       "pais.ret_renda_fixa": { "min": 5 },
       "patrimonio": { "min": 20000 }
     },
-    "peso": 7.7,
+    "peso": 5.1,
     "texto": "Com os juros nas alturas, a renda fixa pagou {pais.ret_renda_fixa}% acima da inflação. No Brasil, às vezes o mais seguro é também o que paga mais.",
     "resumo": "viu a renda fixa pagar bem com os juros altos",
     "escolhas": [
@@ -169,7 +169,7 @@
         "condicoes": { "dinheiro": { "min": 2000 } },
         "bloqueio": "não há dinheiro parado na conta",
         "resultado": {
-          "texto": "Você comprou mais cotas com os aluguéis. Os juros compostos agradecem, e o porteiro nem sabe que você é dono de um pedaço de shopping.",
+          "texto": "Você comprou mais cotas com os aluguéis. Os juros compostos agradecem, e o porteiro nem sabe que você é don{o|a} de um pedaço de shopping.",
           "efeitos": { "realocar": { "de": "dinheiro", "para": "fii", "fracao": 0.3 }, "inteligencia": 1 }
         }
       },
@@ -187,7 +187,7 @@
     "id": "arrojado_na_queda",
     "idade": [20, 95],
     "condicoes": { "perfil": "arrojado", "pais.ret_acoes": { "max": -15 }, "investido": { "min": 20000 } },
-    "peso": 10,
+    "peso": 6.7,
     "texto": "Arrojado é bonito no papel. Na prática, a bolsa fechou o ano em {pais.ret_acoes}% e você checa o aplicativo de cinco em cinco minutos, inclusive no banho.",
     "resumo": "viu a carteira arrojada despencar",
     "escolhas": [

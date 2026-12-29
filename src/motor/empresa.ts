@@ -789,17 +789,27 @@ function pesoNoPib(e: EstadoVida, reg: Mudanca[]): void {
  * ninguém mais tinha). As entradas ficam no livro com a morte como causa.
  */
 export function semQuemManda(e: EstadoVida, morte: number): void {
+  // Uma linha para o grupo inteiro: a que mais sentiu tem nome, e as outras vão somadas (eram vinte linhas iguais).
+  const reg: Mudanca[] = [];
+  let pior: { emp: Entidade; perda: number } | null = null;
+  let quantas = 0;
+  let soma = 0;
   for (const emp of empresasDe(e)) {
     const perda = PERDA_SEM_DONO * dependenciaDe(e, emp.id);
     if (perda < 0.005) continue;
-    const reg: Mudanca[] = [];
+    quantas++;
+    soma += (emp.n['valor'] ?? 0) * perda;
+    if (!pior || perda > pior.perda) pior = { emp, perda };
     // A perda vale inteira (o teto do mercado só segura ganho): o valor e os clientes encolhem juntos.
     somar(e, reg, emp.id, 'valor', -(emp.n['valor'] ?? 0) * perda);
     if (emp.n['demanda'] !== undefined) somar(e, reg, emp.id, 'demanda', -(emp.n['demanda'] ?? 0) * perda, 'negocio');
-    const pct = Math.round(perda * 100);
-    const texto = `Sem você, ${aEmpresa(emp)} perdeu ${perda >= 0.2 ? '' : 'só '}${pct}% do valor: ${perda >= 0.2 ? 'tudo passava pela sua mesa' : 'quase tudo já andava sem você'}.`;
-    lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'empresa:sem_dono', texto, resumo: `${aEmpresa(emp)} perdeu ${pct}% do valor sem você`, causas: [morte] }), reg);
   }
+  if (!pior) return;
+  const { emp, perda } = pior;
+  const pct = Math.round(perda * 100);
+  const resto = quantas > 1 ? ` O grupo inteiro, com ${quantas} empresas, perdeu ${formatarDinheiro(soma)}.` : '';
+  const texto = `Sem você, ${aEmpresa(emp)} perdeu ${perda >= 0.2 ? '' : 'só '}${pct}% do valor: ${perda >= 0.2 ? 'tudo passava pela sua mesa' : 'quase tudo já andava sem você'}.${resto}`;
+  lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'empresa:sem_dono', texto, resumo: `${aEmpresa(emp)} perdeu ${pct}% do valor sem você`, causas: [morte] }), reg);
 }
 
 // ---------------------------------------------------------------- operações do jogador (folha Dinheiro)

@@ -554,7 +554,7 @@
         }
       ]
     },
-    "peso": 105,
+    "peso": 70,
     "tensao": 2,
     "texto": "Chegou uma carta do hemocentro, sem nome, como manda a regra: \"a bolsa daquele dia foi para uma cirurgia. Hoje fiz sete anos. A minha mãe que está escrevendo\".",
     "resumo": "recebeu a carta de quem ganhou o seu sangue",
@@ -608,7 +608,7 @@
         "escreveu_memorias"
       ]
     },
-    "peso": 35,
+    "peso": 23,
     "tensao": 2,
     "texto": "Alguém da família achou o caderno das suas memórias e leu inteiro, numa noite. De manhã, veio com uma pergunta só: \"por que você nunca me contou a página quarenta?\"",
     "resumo": "teve as próprias memórias lidas pela família",

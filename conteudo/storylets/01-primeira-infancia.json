@@ -528,7 +528,7 @@
   {
     "id": "a_baba_foi_embora",
     "idade": [4, 9],
-    "peso": 350,
+    "peso": 233,
     "condicoes": { "marcas": ["criado_pela_baba"] },
     "texto": "A babá que te criou desde bebê arrumou outro emprego. Ela chora na porta; você chora mais.",
     "resumo": "perdeu a babá que {o|a} criou desde bebê",

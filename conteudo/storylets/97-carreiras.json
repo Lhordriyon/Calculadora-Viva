@@ -1,7 +1,7 @@
 [
   {
     "id": "plantao_que_nao_acaba",
-    "peso": 2.1,
+    "peso": 1.4,
     "idade": [22, 70],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem"] },
     "repetivel": true,
@@ -29,7 +29,7 @@
   },
   {
     "id": "paciente_famoso",
-    "peso": 2.1,
+    "peso": 1.4,
     "idade": [22, 75],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem", "psicologo", "dentista", "veterinario"] },
     "texto": "Um paciente muito famoso aparece no seu plantão, de boné e óculos escuros. Um portal de fofoca oferece dinheiro por uma foto do prontuário.",
@@ -60,7 +60,7 @@
   },
   {
     "id": "cliente_duvidoso",
-    "peso": 75, "idade": [24, 70],
+    "peso": 50, "idade": [24, 70],
     "condicoes": { "carreira": ["advogado", "contador", "analista_investimentos"] },
     "texto": "Um cliente de terno caro quer contratar você para \"proteger o patrimônio\" de uma empresa com sede numa ilha que você nunca ouviu falar. Paga adiantado e em dólar.",
     "resumo": "decidiu sobre um cliente duvidoso",
@@ -149,7 +149,7 @@
   },
   {
     "id": "ocorrencia_perigosa",
-    "peso": 18,
+    "peso": 12,
     "idade": [18, 60],
     "condicoes": { "carreira": ["policial", "bombeiro", "militar"] },
     "repetivel": true,
@@ -181,7 +181,7 @@
     ]
   },
   {
-    "id": "deploy_de_sexta", "peso": 30,
+    "id": "deploy_de_sexta", "peso": 20,
     "idade": [20, 65],
     "condicoes": { "carreira": ["programador", "cientista_dados"] },
     "repetivel": true,
@@ -213,7 +213,7 @@
     ]
   },
   {
-    "id": "proposta_em_dolar", "peso": 50,
+    "id": "proposta_em_dolar", "peso": 33,
     "idade": [22, 60],
     "condicoes": {
       "carreira": ["programador", "cientista_dados", "engenheiro", "arquiteto"],
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "id": "aluno_impossivel", "peso": 45,
+    "id": "aluno_impossivel", "peso": 30,
     "idade": [22, 70],
     "condicoes": { "carreira": ["professor", "professor_universitario", "pesquisador"] },
     "repetivel": true,
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "id": "pane_no_voo", "peso": 150,
+    "id": "pane_no_voo", "peso": 100,
     "idade": [24, 65],
     "condicoes": { "carreira": "piloto" },
     "texto": "Pane num motor a trinta e cinco mil pés, com duzentas pessoas a bordo. O copiloto olha para você.",
@@ -301,7 +301,7 @@
   },
   {
     "id": "final_da_copa",
-    "peso": 65,
+    "peso": 43,
     "idade": [18, 37],
     "condicoes": { "carreira": "jogador_futebol", "nivel": { "min": 2 } },
     "texto": "Final da Copa do Mundo, pênaltis, cinco a cinco. O técnico aponta para você.",
@@ -372,7 +372,7 @@
   },
   {
     "id": "lesao_grave",
-    "peso": 11,
+    "peso": 7.3,
     "idade": [18, 37],
     "condicoes": { "carreira": ["jogador_futebol", "atleta"] },
     "texto": "Uma pancada no treino, um barulho no joelho e o médico do clube faz cara de quem já viu esse filme.",
@@ -402,7 +402,7 @@
     ]
   },
   {
-    "id": "hit_viral", "peso": 7.8,
+    "id": "hit_viral", "peso": 5.2,
     "idade": [14, 60],
     "condicoes": { "carreira": ["cantor", "influenciador"] },
     "texto": "Um vídeo seu explodiu: vinte milhões de visualizações em dois dias. Gravadoras, marcas e um agente de cabelo estranho querem uma reunião.",
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "id": "turne_nacional", "peso": 30,
+    "id": "turne_nacional", "peso": 20,
     "idade": [18, 70],
     "condicoes": { "carreira": "cantor", "nivel": { "min": 1 } },
     "texto": "Turnê por trinta cidades em quarenta dias. O empresário diz que é agora ou nunca; a sua garganta diz que é nunca.",
@@ -452,7 +452,7 @@
     ]
   },
   {
-    "id": "papel_da_vida", "peso": 9.8,
+    "id": "papel_da_vida", "peso": 6.5,
     "idade": [16, 70],
     "condicoes": { "carreira": ["ator", "modelo"] },
     "texto": "Um diretor importante oferece o papel principal de um filme difícil: você precisa engordar vinte quilos e raspar a cabeça. Uma marca de cosméticos oferece o triplo por uma campanha.",
@@ -504,7 +504,7 @@
   },
   {
     "id": "critico_no_salao",
-    "peso": 6.9,
+    "peso": 5,
     "idade": [20, 75],
     "condicoes": { "carreira": ["chef", "cozinheiro"] },
     "texto": "Um crítico gastronômico famoso está no salão, disfarçado de turista. O garçom já percebeu; o fogão, não.",
@@ -535,7 +535,7 @@
   },
   {
     "id": "cliente_perdeu_tudo",
-    "peso": 155,
+    "peso": 103,
     "idade": [22, 75],
     "condicoes": { "carreira": ["analista_investimentos", "bancario", "contador"] },
     "repetivel": true,
@@ -563,7 +563,7 @@
   },
   {
     "id": "noite_de_corridas",
-    "peso": 6.2,
+    "peso": 4.1,
     "idade": [16, 65],
     "condicoes": { "carreira": ["entregador", "motorista_app"] },
     "repetivel": true,
@@ -595,7 +595,7 @@
     ]
   },
   {
-    "id": "obra_atrasada", "peso": 25,
+    "id": "obra_atrasada", "peso": 17,
     "idade": [20, 70],
     "condicoes": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] },
     "repetivel": true,
@@ -622,7 +622,7 @@
     ]
   },
   {
-    "id": "promocao_em_outra_cidade", "peso": 30,
+    "id": "promocao_em_outra_cidade", "peso": 20,
     "idade": [25, 60],
     "condicoes": {
       "carreira": [
@@ -664,7 +664,7 @@
   },
   {
     "id": "paparazzi",
-    "peso": 8.7,
+    "peso": 5.8,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 35 } },
     "repetivel": true,
@@ -691,7 +691,7 @@
     ]
   },
   {
-    "id": "contrato_publicitario", "peso": 12,
+    "id": "contrato_publicitario", "peso": 8.0,
     "idade": [16, 85],
     "condicoes": { "fama": { "min": 40 } },
     "texto": "Uma marca de cerveja, ou de banco, ou de sandália, quer o seu rosto na campanha do ano. O cachê tem sete dígitos.",
@@ -717,7 +717,7 @@
   },
   {
     "id": "cancelado",
-    "peso": 6.1,
+    "peso": 4.1,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 30 } },
     "texto": "Um post seu de doze anos atrás voltou do túmulo. Em uma hora, você é o assunto mais falado do país, e não do jeito bom.",

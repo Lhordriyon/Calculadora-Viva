@@ -93,7 +93,7 @@ describe('o bônus é da empresa que o ofereceu (F01, F08, F11)', () => {
   });
   it('não chama de melhor ano da história o que só passou do último bônus', () => {
     const { e, xs } = grupo(['saude'], 1e9);
-    for (const lucro of [1e7, 2e7, 1.2e7]) {
+    for (const lucro of [1e7, 2e7, 5e7]) {
       xs[0]!.n['lucro'] = lucro;
       umAno(e);
     }

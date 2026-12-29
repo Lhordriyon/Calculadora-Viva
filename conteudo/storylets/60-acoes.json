@@ -522,7 +522,8 @@
     "trechos": {
       "ida": [
         { "se": { "marcas": ["ator.outro_pais"] }, "texto": "Você juntou dinheiro, comprou a passagem de avião com quatro meses de antecedência e foi ver {ator} em {ator.cidade}. [Na mala, só presente: a roupa foi no corpo, um casaco por cima do outro.|O moço do passaporte perguntou o motivo da viagem. Você disse o nome de {ator}.|No desembarque, {ator} segurava um papel com o seu nome, por graça.]" },
-        { "texto": "Você juntou dinheiro, pegou [um ônibus de vinte horas|um avião na promoção|carona com um primo] e foi ver {ator} em {ator.cidade}." }
+        { "se": { "patrimonio": { "min": 1500000 } }, "texto": "Você [desmarcou a semana inteira|deixou o trabalho com quem sabe tocar|fez uma mala pequena de propósito] e foi ver {ator} em {ator.cidade}." },
+        { "texto": "Você juntou dinheiro, [viajou uma noite e meio dia|esperou uma promoção de feriado|dividiu a viagem com um primo] e foi ver {ator} em {ator.cidade}." }
       ]
     },
     "texto": "{ida} [Chegou cansad{o|a} e foi recebid{o|a} com comida demais.|Ficou uma semana e voltou com dois quilos a mais.|{ator} esperava no portão, com cara de quem estava lá fazia uma hora.|Dormiu no sofá e acordou com o café na mesa.|{ator} apresentou você à rua inteira, casa por casa.|Na despedida, ninguém disse nada. Só arrumaram a sua gola.]",

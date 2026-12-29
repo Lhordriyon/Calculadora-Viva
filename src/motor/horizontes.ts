@@ -17,6 +17,7 @@ import { adesao, anoDaRede, anoDosServicos, anuidade, convite, motivoDoPacto, pa
 import { CAPITAL_MINIMO_EMPRESA } from './regras.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
+import { ANO_DA_MAQUINA } from './tempo.ts';
 
 export type EscolhaH = OrdemV | Uniao
   | { acao: 'controle'; meta: Meta }
@@ -231,7 +232,8 @@ export function anoDosHorizontes(e: EstadoVida, c: Conteudo, reg: Mudanca[]) {
   const t = eu(e).t;
   if (t['via_h']) anoDaFamilia(e, c);
   const antes = pais(e).n.investido_h ?? 0;
-  if (t.projeto_h || eu(e).n.teto_h || antes || t.incubar_h) {
+  // Antes da época dela, o conselho também não pesquisa: em 1967 ele descobria uma inteligência artificial (I-416).
+  if (e.ano >= ANO_DA_MAQUINA && (t.projeto_h || eu(e).n.teto_h || antes || t.incubar_h)) {
     anoDoLaboratorio(e, reg);
     incubar(e, c);
     anoDaRede(e, reg);

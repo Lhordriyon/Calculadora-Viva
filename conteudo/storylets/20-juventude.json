@@ -88,7 +88,7 @@
     "id": "sair_de_casa",
     "idade": [18, 28],
     "condicoes": { "semMarcas": ["independente", "mora_com_pais"] },
-    "peso": 16,
+    "peso": 11,
     "valores": { "aluguel": 1200 },
     "texto": "{quem_comenta} comentou, sem olhar para você, que \"tem gente da sua idade que já mora sozinha\". Um quarto [perto do centro|no bairro vizinho|perto da faculdade] custa {aluguel} por mês.",
     "resumo": "decidiu se saía de casa",
@@ -399,7 +399,7 @@
   {
     "id": "bet",
     "idade": [18, 50],
-    "peso": 6,
+    "peso": 4.0,
     "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["apostador"] },
     "valores": { "aposta": 500 },
     "texto": "Um anúncio garante que dá para ficar rico apostando em [escanteio de jogo da segunda divisão da Bulgária|cartão amarelo de jogo do Cazaquistão|placar exato de um campeonato que você nem sabia que existia]. [O jogador do anúncio sorri demais.|O bônus de boas-vindas pisca em verde.]",
@@ -433,7 +433,7 @@
   {
     "id": "vicio_aposta",
     "idade": [19, 70],
-    "peso": 600,
+    "peso": 400,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "marcaHa": [{ "marca": "apostador", "min": 2 }] },
@@ -756,7 +756,7 @@
   {
     "id": "intercambio",
     "idade": [18, 28],
-    "peso": 25,
+    "peso": 17,
     "condicoes": { "algumaMarca": ["medalhista", "pesquisador"], "semMarcas": ["fala_ingles"] },
     "valores": { "custo": 8000 },
     "texto": "Apareceu uma chance de intercâmbio de seis meses fora do país. Neve, inglês e saudade de feijão. Custa {custo}, entre passagem e casaco.",
@@ -823,7 +823,7 @@
     "id": "confeitaria_da_vo",
     "idade": [25, 55],
     "condicoes": { "marcaHa": [{ "marca": "receita_da_vo", "min": 15 }] },
-    "peso": 14,
+    "peso": 9.3,
     "texto": "Num almoço de domingo, alguém prova o bolo de fubá {da_vo} e decreta: \"isso aqui vendia\".",
     "resumo": "ouviu que o bolo da vó vendia",
     "trechos": {
@@ -873,7 +873,7 @@
   {
     "id": "show_no_bar",
     "idade": [19, 32],
-    "peso": 13,
+    "peso": 8.7,
     "condicoes": { "marcas": ["banda"] },
     "texto": "A banda conseguiu um show no bar do bairro. Cachê: bebida liberada e \"visibilidade\".",
     "resumo": "fez um show com a banda",
@@ -907,7 +907,7 @@
     "id": "viralizou",
     "idade": [15, 32],
     "condicoes": { "marcas": ["criador_conteudo"] },
-    "peso": 8.1,
+    "peso": 5.4,
     "texto": "Um vídeo seu viralizou: dois milhões de visualizações [de você caindo da bicicleta|explicando matemática com funk|dançando na fila do banco|{imitando}].",
     "resumo": "viralizou com um vídeo",
     "trechos": {
@@ -950,7 +950,7 @@
   {
     "id": "ainda_mora_com_pais",
     "idade": [29, 40],
-    "peso": 600,
+    "peso": 400,
     "condicoes": { "marcaHa": [{ "marca": "mora_com_pais", "min": 8 }] },
     "texto": "Você está com {idade} anos e ainda mora {com_quem}. As tias perguntam no Natal. Os vizinhos perguntam no portão.",
     "resumo": "ainda morava com os pais aos {idade}",

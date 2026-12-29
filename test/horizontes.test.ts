@@ -249,3 +249,20 @@ describe('Horizontes', () => {
     expect(fluxoDoGrupo(e).saidas).toBeGreaterThan(0);
   });
 });
+
+describe('a pesquisa com máquina tem época (I-416)', () => {
+  it('o conselho com verba não descobre inteligência artificial em 1967, e volta a pesquisar quando ela existe', () => {
+    const gastou = (ano: number): number => {
+      const e = inicio();
+      operar(e, c, { tipo: 'sisic', ativo: true, completo: true });
+      e.ano = ano;
+      e.anoNascimento = ano - 27;
+      eu(e).n['teto_h'] = 1e7;
+      const reg: Mudanca[] = [];
+      for (let i = 0; i < 4; i++) anoDosHorizontes(e, c, reg);
+      return pais(e).n['investido_h'] ?? 0;
+    };
+    expect(gastou(1967)).toBe(0);
+    expect(gastou(2060)).toBeGreaterThan(0);
+  });
+});

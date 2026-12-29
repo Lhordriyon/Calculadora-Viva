@@ -26,7 +26,8 @@ Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteira
 - **As pessoas da sua vida têm a vez.** O pedido de padrinho, o segredo de família e a briga do casal agora acontecem. Magoar de novo quem ainda está magoado dói quase o dobro, e pode acabar em rompimento.
 - **O diploma abre a porta no ano dele,** e o emprego oferecido numa cena é um emprego de verdade.
 - **O dia do sonho não fica na fila.** Um em cada cinco sonhos realizados ficava sem a sua cena.
-- **Menos repetição.** O jogo procura uma frase que a sua vida ainda não leu.
+- **Menos repetição.** O jogo procura uma frase que a sua vida ainda não leu. O conselho só aparece na linha do tempo quando tem novidade; a ata completa fica na folha Dinheiro.
+- **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 
 **Para testar:** forme-se, mude para Boston ou Lisboa, more uns dez anos lá e abra a folha País.
 

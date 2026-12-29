@@ -42,7 +42,7 @@
   {
     "id": "vape_festa",
     "idade": [14, 17],
-    "peso": 5,
+    "peso": 4,
     "texto": "Numa festa, alguém te oferece um vape sabor [melancia|chiclete|menta com uva]. [Todo mundo está olhando. Ou parece que está.|A música está alta e a decisão é sua.|Seus amigos já estão soltando fumaça colorida.]",
     "resumo": "foi apresentad{o|a} a um vape numa festa",
     "escolhas": [
@@ -244,7 +244,7 @@
   {
     "id": "banda_garagem",
     "idade": [13, 17],
-    "peso": 5,
+    "peso": 3.3,
     "texto": "Uns amigos da escola querem montar uma banda na garagem[ do vizinho| da tia de alguém|]. Falta [baterista|baixista|alguém que saiba tocar alguma coisa].",
     "resumo": "foi convidad{o|a} para uma banda de garagem",
     "escolhas": [
@@ -277,7 +277,7 @@
   {
     "id": "titulo_eleitor",
     "idade": [16, 17],
-    "peso": 5.9,
+    "peso": 3.9,
     "texto": "Aos {idade}, você já pode tirar o título de eleitor. O grupo da família está em guerra por causa da eleição desde março.",
     "resumo": "decidiu se tirava o título de eleitor",
     "escolhas": [

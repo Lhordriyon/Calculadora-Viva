@@ -452,7 +452,7 @@ export const FELICIDADE_DA_DESISTENCIA = -1;
  * uma e outra, seja qual for. O sonho que quem joga escolheu também (I-382): em nove de cada dez vezes, ele passava vinte
  * anos ou mais sem uma cena, porque as dele disputavam o ano com todas as outras.
  */
-export const VEZ_DA_SITUACAO = { respiro: 2, espera: { heranca: 1, sem_trabalho: 2, corpo: 7, divida: 3, salario_curto: 9, aperto: 9, tristeza: 10, sonho: 5 } } as const;
+export const VEZ_DA_SITUACAO = { respiro: 2, espera: { heranca: 1, sem_trabalho: 2, corpo: 14, divida: 3, salario_curto: 9, aperto: 9, tristeza: 10, sonho: 9 } } as const;
 /** O storylet que lê um projeto vivo pesa tanto a mais para o diretor: a vida apoia a história começada. */
 export const PESO_DO_PROJETO = 2;
 /**
@@ -594,7 +594,7 @@ export const ANOS_UNIAO = 5;
 /** Chance anual de um personagem tomar uma iniciativa (quando há storylet para isso). */
 export const ATIVIDADE_PERSONAGEM = 0.22;
 /** No ano de sorteio em que alguém da sua vida resolveu agir, a chance de a história ser dessa pessoa, e não do mundo. */
-export const VEZ_DAS_PESSOAS = 0.35;
+export const VEZ_DAS_PESSOAS = 0.2;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
 export const VEZ_DA_URNA = 0.3;
 /** Quanto o vínculo médio com quem está perto puxa a felicidade de base (por ponto acima de 50). */
