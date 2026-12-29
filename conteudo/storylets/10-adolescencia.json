@@ -8,7 +8,7 @@
     "trechos": {
       "comentou": [
         { "se": { "avo.vivo": true }, "texto": "A vó {avo} comentou \"lindo\" em todos." },
-        { "se": { "mae.vivo": true }, "texto": "{mae} comentou \"lindo\" em todos." },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} comentou \"lindo\" em todos." },
         { "texto": "A tia comentou \"lindo\" em todos, com três corações." }
       ]
     },
@@ -308,12 +308,12 @@
     "trechos": {
       "quem_viaja": [
         { "se": { "mae.vivo": true, "pai.ausente": false, "pai.vivo": true }, "texto": "{mae} e {pai} vão viajar" },
-        { "se": { "mae.vivo": true }, "texto": "{mae} vai viajar" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} vai viajar" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} vai viajar" },
         { "texto": "Quem cuida de você vai viajar" }
       ],
       "ligou_para": [
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
         { "texto": "a família inteira" }
       ]
@@ -360,13 +360,13 @@
     "resumo": "fez o ENEM",
     "trechos": {
       "geladeira": [
-        { "se": { "mae.vivo": true }, "texto": "{mae} imprimiu o resultado e colou na geladeira." },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} imprimiu o resultado e colou na geladeira." },
         { "se": { "mae.vivo": false }, "texto": "Você imprimiu o resultado e colou na geladeira, do lado da foto de {mae}." },
         { "texto": "Você imprimiu o resultado e colou na geladeira." }
       ],
       "quem_assina": [
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "texto": "A família" }
       ]
     },

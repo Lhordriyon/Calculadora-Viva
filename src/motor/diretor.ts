@@ -124,8 +124,10 @@ const ANOS_ESPERANDO_A_VOLTA = 6;
 
 /** A cena de dentro da faculdade (a escolha do curso inclusive): só cabe nos poucos anos dele. */
 const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('cursando');
-/** O primeiro emprego: o de quem saiu da escola e o da área do diploma. */
-const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
+/** O fim do curso: quem cumpriu os anos se forma no ano em que cumpriu, e não quando a fila deixar (um em cada cinco esperava de dois a sete anos). */
+const FORMATURAS: ReadonlySet<string> = new Set(['formatura', 'formatura_tardia', 'formatura_de_medicina']);
+/** O primeiro emprego (o de quem saiu da escola e o da área do diploma) e a formatura que o abre. */
+const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (FORMATURAS.has(s.id) || s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
 /** A história marcada que aguenta mais um ano: nem aperto, nem gente chegando, nem a coroa, nem o laço com a outra vida, que tem ano certo. */
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
@@ -133,18 +135,18 @@ const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== u
 
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
-  // 0. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera. Em ano de eleição, o
-  //    primeiro voto disputa com ela.
-  const cursando = Boolean(e.entidades['eu']?.q['cursando']);
-  if ((cursando || daIdade.some((s) => s.id === 'primeiro_voto' && elegivel(s, e, undefined))) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
-    const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto' || s.id === 'formatura' || s.id === 'formatura_tardia'), e, memoria, 'diretor', () => true);
-    if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
-  }
-  // 0b. Quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
+  // 0. Quem cumpriu os anos do curso se forma; quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
   //     agenda (metade dos formados levava seis anos, e um terço nunca a via). Acontece uma vez: o resto da fila atrasa um ano só.
   if (e.agenda.every((a) => a.ano > e.ano || esperaUmAno(e, c.porId.get(a.evento)))) {
     const doTrabalho = candidatosDe(daIdade.filter(doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
     if (doTrabalho.length > 0) return sortearPorSaliencia(e, doTrabalho);
+  }
+  // 0b. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera. Em ano de eleição, o
+  //    primeiro voto disputa com ela.
+  const cursando = Boolean(e.entidades['eu']?.q['cursando']);
+  if ((cursando || daIdade.some((s) => s.id === 'primeiro_voto' && elegivel(s, e, undefined))) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+    const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto'), e, memoria, 'diretor', () => true);
+    if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
   // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
   //    Nem o laço com a outra vida: ele tem ano certo. O velório é deste ano: passa na frente do resto.

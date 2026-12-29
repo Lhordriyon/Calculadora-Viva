@@ -4,15 +4,15 @@
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "preferir": "+ator.dinheiro",
-    "idade": [18, 20],
+    "idade": [18, 26],
     "condicoes": { "classe_origem": { "min": 5 }, "ator.dinheiro": { "min": 2000000 } },
     "tensao": 3,
-    "texto": "Aos 18, {ator.quem} chamou você para uma reunião com o advogado da família: existe um fundo no seu nome desde que você nasceu. [O advogado fala em \"responsabilidade\" quatro vezes.|O contrato tem mais páginas que o seu livro favorito.|Tem café, água com gás e um silêncio de velório.]",
-    "resumo": "recebeu o fundo da família aos 18",
+    "texto": "{ator.quem} chamou você para uma reunião com o advogado da família: existe um fundo no seu nome desde que você nasceu. [O advogado fala em \"responsabilidade\" quatro vezes.|O contrato tem mais páginas que o seu livro favorito.|Tem café, água com gás e um silêncio de velório.]",
+    "resumo": "recebeu o fundo da família",
     "escolhas": [
       {
         "texto": "Assumir o fundo",
-        "resumo": "assumiu o fundo da família aos 18",
+        "resumo": "assumiu o fundo da família",
         "efeitos": { "transferir": { "de": "ator", "para": "eu", "fracao": 0.04 } },
         "resultado": {
           "texto": "O dinheiro caiu na sua conta: {transferido}. Ninguém te ensinou o que fazer com ele, e agora a decisão é sua.",

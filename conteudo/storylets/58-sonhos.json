@@ -770,6 +770,7 @@
   },
   {
     "id": "o_natal_barulhento",
+    "emCasa": true,
     "peso": 4,
     "idade": [
       24,

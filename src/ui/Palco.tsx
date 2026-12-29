@@ -97,7 +97,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             {p.texto}
           </p>
           <div class="opcoes">
-            {p.opcoes.map((o, i) => (
+            {p.opcoes.map((o, i) => o.fora ? null : (
               <button
                 class="opcao"
                 type="button"

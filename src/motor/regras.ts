@@ -190,6 +190,9 @@ export const GAIA = {
   /** O quanto as obras tiram da chance, no máximo: nunca tudo. */
   obra: 0.5,
   memoria: 12,
+  /** A mesma coisa na mesma terra só volta a ser notícia depois destes anos; o fim só conta se durou. */
+  deNovo: 8,
+  durou: 2,
 } as const;
 /** Métis: o quanto cada bloco com acordo barateia a primeira geração de uma pesquisa, e o quanto cada sanção encarece. */
 export const CONTATO = { acordo: 0.07, sancao: 0.1 } as const;
@@ -282,6 +285,9 @@ export const LIMITE_CREDITO_RENDAS = 2;
 
 /** Felicidade perdida num ano de privação (o déficit não coube no crédito). */
 export const PRIVACAO_FELICIDADE = 2;
+
+/** Quando a doença de alguém vira notícia: o vínculo, os anos entre duas da mesma pessoa, a saúde que é sempre grave e quantos anos de doença fazem da alta uma notícia. */
+export const NOTICIA_DE_DOENCA = { vinculo: 45, intervalo: 8, grave: 35, cura: 2 } as const;
 
 /** Renda mínima de bicos e auxílios (reais de hoje por ano). */
 export function pisoRenda(idade: number): number {

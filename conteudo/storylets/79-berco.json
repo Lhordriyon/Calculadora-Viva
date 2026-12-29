@@ -300,7 +300,7 @@
     ],
     "peso": 60,
     "condicoes": {
-      "mae.vivo": true,
+      "mae.vivo": true, "semMarcas": ["guarda_do_pai"],
       "irmao.vivo": true,
       "irmaos": {
         "min": 3

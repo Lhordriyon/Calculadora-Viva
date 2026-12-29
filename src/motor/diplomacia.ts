@@ -19,7 +19,7 @@
  * país (a relação sobe, a do rival dele cai), assinar um acordo ou romper.
  */
 import { inedito } from './inedito.ts';
-import { empresaDoRegistro } from './campos.ts';
+import { empresaDoRegistro, empresasDe } from './campos.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
@@ -299,6 +299,8 @@ export function anoDoExterior(e: EstadoVida, c: Conteudo, reg: Mudanca[]): Exter
     if (tipo) {
       // A notícia é a causa do que ela trouxe: a crise de lá (qualidade, enquanto a economia deles encolhe) e o choque aqui.
       const ent = noticia(e, c, tipo, def.id);
+      // O boom de lá é assunto de quem vende: sem empresa, chega pelo ano bom daqui, que tem a própria linha.
+      if (tipo === 'boom' && empresasDe(e).length === 0) ent.calada = true;
       const mud: Mudanca[] = [];
       if (tipo === 'crise') ganhar(e, mud, def.id, 'crise', ent.id);
       lancar(e, ent, mud);

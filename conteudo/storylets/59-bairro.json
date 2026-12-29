@@ -568,6 +568,7 @@
   },
   {
     "id": "a_visita_de_caio",
+    "emCasa": true,
     "idade": [
       19,
       95

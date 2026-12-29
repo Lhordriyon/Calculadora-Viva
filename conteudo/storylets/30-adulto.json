@@ -85,9 +85,10 @@
   },
   {
     "id": "demissao",
+    "escala": { "base": "renda", "referencia": 48000, "teto": 300000 },
     "apenasAgendado": true,
     "condicoes": {
-      "renda": { "min": 15000 },
+      "renda": { "min": 15000 }, "eu.tem_chefe": { "min": 1 },
       "patrimonio": { "max": 19999999 },
       "cargo": false,
       "semMarcas": ["servidor", "empreendedor", "aposentado", "influencer", "profissional"]

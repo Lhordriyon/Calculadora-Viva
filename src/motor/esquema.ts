@@ -397,6 +397,8 @@ export const Escolha = z
     condicoes: Condicoes.optional(),
     /** Texto mostrado quando as condições não deixam escolher. */
     bloqueio: z.string().min(3).optional(),
+    /** Sem a condição, a opção nem aparece: não é porta fechada, é porta de outra pessoa (o servidor não se aposenta pelo INSS). */
+    soSeCabe: z.literal(true).optional(),
     /** O costume que esta opção alimenta (costumes.ts): repetido, ele volta numa cena que cita a escolha. */
     costume: z.enum(COSTUMES).optional(),
     /** A resposta que não fala com a pessoa da cena (deixou tocar, não respondeu): os anos sem se falar continuam contando. */
@@ -449,6 +451,8 @@ export const Storylet = z
      * dela. A que já estava marcada acontece numa visita, e o texto conta que a pessoa veio (mundo.json › visitas).
      */
     perto: z.literal(true).optional(),
+    /** A cena é na casa de quem joga (o sofá, o quintal, a campainha): quem foi para a casa de repouso já não a tem. */
+    emCasa: z.literal(true).optional(),
     /** A pessoa fez alguma coisa, mas vocês não se falaram (contou de você para a vizinha, bloqueou o seu número): não zera os anos sem contato. */
     semContato: z.literal(true).optional(),
     /** Marco da vida: quando elegível, acontece sem depender do ritmo. */

@@ -17,9 +17,13 @@ export function novaEntidade(parcial: Partial<Entidade> & Pick<Entidade, 'id' | 
   return { n: {}, t: {}, q: {}, ...parcial };
 }
 
+/** Na vida de quem herda, os nomes de todo mundo da vida de antes: o amigo novo não chega com o nome do irmão que ainda vai entrar. */
+const reservados = new WeakMap<EstadoVida, ReadonlySet<string>>();
+export const reservarNomes = (e: EstadoVida, nomes: Iterable<string>): void => void reservados.set(e, new Set(nomes));
+
 /** Nome que ninguém da vida ainda usa. */
 export function nomeLivre(e: EstadoVida, c: Conteudo, genero: Genero, rng: Rng = e.rng): string {
-  const usados = new Set(Object.values(e.entidades).map((x) => x.nome));
+  const usados = new Set([...Object.values(e.entidades).map((x) => x.nome), ...(reservados.get(e) ?? [])]);
   let nome = sortear(rng, c.mundo.nomes[genero]);
   for (let i = 0; i < 30 && usados.has(nome); i++) nome = sortear(rng, c.mundo.nomes[genero]);
   return nome;

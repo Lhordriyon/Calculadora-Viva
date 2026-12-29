@@ -32,7 +32,7 @@
   },
   {
     "id": "seca_no_sertao",
-    "idade": [8, 70],
+    "idade": [16, 70],
     "peso": 40,
     "condicoes": { "marcas": ["lugar.seca"] },
     "texto": "A seca deste ano veio forte. O caminhão-pipa passa de quinze em quinze dias e a caixa d'água virou o assunto mais importante da família.",
@@ -52,6 +52,31 @@
         "resultado": {
           "texto": "Banho de canequinha, louça acumulada e a previsão do tempo assistida como novela. A chuva veio em março, atrasada e linda.",
           "efeitos": { "saude": -1, "felicidade": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fila_do_carro_pipa",
+    "idade": [7, 15],
+    "condicoes": { "marcas": ["lugar.seca"] },
+    "texto": "A seca deste ano veio forte. A água chega de quinze em quinze dias, e quem está primeiro na fila enche mais balde. O seu bate no joelho quando está cheio.",
+    "resumo": "cresceu um ano na fila da água",
+    "escolhas": [
+      {
+        "texto": "Guardar lugar na fila antes da aula",
+        "resumo": "guardou lugar na fila da água antes da aula",
+        "resultado": {
+          "texto": "Às cinco da manhã, a fila já tinha doze baldes e nenhuma pessoa. Você deixou o seu e foi dormir na aula de história.",
+          "efeitos": { "saude": 1, "inteligencia": -0.5, "felicidade": 0.5 }
+        }
+      },
+      {
+        "texto": "Reusar a água do banho nas plantas",
+        "resumo": "salvou as plantas de casa com a água do banho",
+        "resultado": {
+          "texto": "O pé de pimenta atravessou a seca com gosto de sabonete. Em março, quando choveu, você já estava do lado de fora de balde na mão.",
+          "efeitos": { "inteligencia": 1, "felicidade": 1, "saude": -0.5 }
         }
       }
     ]

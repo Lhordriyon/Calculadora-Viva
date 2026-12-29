@@ -126,7 +126,8 @@
     ]
   },
   {
-    "id": "mesa_cheia", "peso": 4,
+    "id": "mesa_cheia",
+    "emCasa": true, "peso": 4,
     "idade": [55, 90],
     "condicoes": { "marcas": ["pai_mae"], "filhos": { "min": 2 }, "filho.vivo": true },
     "repetivel": true,

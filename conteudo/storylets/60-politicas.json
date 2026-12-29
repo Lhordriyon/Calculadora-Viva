@@ -1,6 +1,7 @@
 [
   {
     "id": "rua_em_obra",
+    "emCasa": true,
     "idade": [
       20,
       85
@@ -141,6 +142,7 @@
   },
   {
     "id": "cheiro_da_fabrica",
+    "emCasa": true,
     "idade": [
       16,
       85

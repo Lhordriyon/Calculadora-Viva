@@ -234,7 +234,7 @@
     "resumo": "foi seguid{o|a} por um vira-lata caramelo",
     "trechos": {
       "quem_cede": [
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
         { "texto": "a família" }
       ]
@@ -273,7 +273,7 @@
     "resumo": "participou da feira de ciências",
     "trechos": {
       "quem_ajuda": [
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "texto": "alguém de casa" }
       ]
     },
@@ -342,7 +342,7 @@
       ],
       "quem_propoe": [
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "texto": "A família" }
       ]
     },
@@ -383,7 +383,7 @@
     "resumo": "escolheu o que fazer depois da aula",
     "trechos": {
       "quem_quer": [
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
         { "texto": "A professora de educação física" }
       ]

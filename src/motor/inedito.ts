@@ -12,7 +12,9 @@ const LETRAS = 14;
 /** As frases já lidas do livro: a conta anda com ele (só cresce) e se refaz sozinha num save aberto de novo. */
 const lidas = new WeakMap<readonly Entrada[], { ate: number; vezes: Map<string, number> }>();
 
-const frasesDe = (texto: string): string[] => texto.split(/(?<=[.!?”"])\s+/).filter((f) => f.length >= LETRAS);
+/** A frase sem os nomes: "Eduardo pechinchou até o pastel" e "Renan pechinchou até o pastel" são a mesma piada. */
+const semNomes = (frase: string): string => frase.replace(/\p{Lu}[\p{L}]+/gu, 'N').replace(/\d+/g, '0');
+export const frasesDe = (texto: string): string[] => texto.split(/(?<=[.!?”"])\s+/).filter((f) => f.length >= LETRAS).map(semNomes);
 
 function vezesDe(e: EstadoVida): Map<string, number> {
   let l = lidas.get(e.historico);

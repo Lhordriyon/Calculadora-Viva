@@ -153,7 +153,7 @@
     "resumo": "ajudou em casa",
     "trechos": {
       "reacao": [
-        { "se": { "mae.vivo": true }, "texto": "{mae} ficou desconfiada e grata, nessa ordem." },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} ficou desconfiada e grata, nessa ordem." },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} ficou desconfiado e grato, nessa ordem." },
         { "se": { "avo.vivo": true }, "texto": "A vó {avo} ficou desconfiada e grata, nessa ordem." },
         { "texto": "Em casa, todo mundo ficou desconfiado e grato, nessa ordem." }
@@ -238,7 +238,7 @@
     "verbo": "trabalhar",
     "rotulo": "fazer um bico",
     "idade": [18, 72],
-    "condicoes": { "cargo": false, "renda": { "max": 90000 } },
+    "condicoes": { "semMarcas": ["casa_de_idosos"], "cargo": false, "renda": { "max": 90000 } },
     "trechos": {
       "bico": [
         { "se": { "idade": { "min": 55 } }, "texto": "[montagem de móveis|conserto de eletrodoméstico|bolo por encomenda|motorista de aplicativo, com o rádio na estação de sempre]" },
@@ -1057,7 +1057,7 @@
     "verbo": "trabalhar",
     "rotulo": "pegar um trabalho grande",
     "idade": [20, 68],
-    "condicoes": { "cargo": false },
+    "condicoes": { "semMarcas": ["casa_de_idosos"], "cargo": false },
     "escala": { "base": "renda", "referencia": 60000, "teto": 600000 },
     "texto": "Você pegou {servico} e [mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar].",
     "resumo": "pegou um trabalho grande e arriscado",

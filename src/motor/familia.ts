@@ -15,7 +15,7 @@ import { refDaPessoa } from './societario.ts';
 import { anosDaMarca, donaDe, idadeDe, ler } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { empresaDe, nomeDaEmpresa } from './empresa.ts';
-import { GESTOR, RIVAL, SABER } from './regras.ts';
+import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
@@ -114,6 +114,21 @@ function vivePatrimonio(c: Conteudo, en: Entidade): boolean {
 }
 
 /** Uma mudança notável vira entrada visível na linha do tempo, com a regra como causa. */
+/**
+ * A doença que chega aos ouvidos de quem joga: a de quem está perto do coração, e não a mesma pessoa de novo em poucos
+ * anos, a não ser que seja grave. Uma vida lia quinze boletins médicos, metade de ex e de amigo distante. A cura só é
+ * notícia quando a doença foi e durou. O corpo da pessoa muda do mesmo jeito, e o livro guarda tudo.
+ */
+function contamADoenca(e: EstadoVida, papel: string, gatilho: 'adoeceu' | 'curou'): boolean {
+  const en = e.entidades[papel]!;
+  const ultima = e.historico.findLast((h) => h.ref === 'regra:adoeceu' && h.ator === papel && h.ano >= (en.nascimento ?? 0));
+  if (gatilho === 'curou') return ultima !== undefined && !ultima.calada && e.ano - ultima.ano >= NOTICIA_DE_DOENCA.cura;
+  if (ehEx(papel)) return false;
+  if ((en.n['vinculo'] ?? 0) < NOTICIA_DE_DOENCA.vinculo) return false;
+  const contada = e.historico.findLast((h) => h.ref === 'regra:adoeceu' && h.ator === papel && !h.calada && h.ano >= (en.nascimento ?? 0));
+  return contada === undefined || e.ano - contada.ano >= NOTICIA_DE_DOENCA.intervalo || (en.n['saude'] ?? 70) < NOTICIA_DE_DOENCA.grave;
+}
+
 export function acontecer(
   e: EstadoVida,
   c: Conteudo,
@@ -128,6 +143,7 @@ export function acontecer(
   if (causas.length > 0) entrada.causas = causas;
   // De quem foi embora, a notícia que chega é a da morte: o emprego, a doença e a aposentadoria dele ninguém contou.
   if (e.entidades[papel]?.q['ausente'] && gatilho !== 'faleceu') entrada.calada = true;
+  if ((gatilho === 'adoeceu' || gatilho === 'curou') && !contamADoenca(e, papel, gatilho)) entrada.calada = true;
   const reg: Mudanca[] = [];
   aplicar(reg, entrada.id);
   const ctx = contexto(e, { ator: papel, textos, trechos: ac?.trechos });
@@ -370,7 +386,7 @@ export function regrasDosPersonagens(
             somar(e, reg, papel, 'saude', -DOENCA_QUEDA);
             somar(e, reg, 'eu', 'felicidade', -(en.n['vinculo'] ?? 50) * 0.04);
           });
-          agendarVisita(e, c, papel, en, en.q['doente']!.causa!);
+          if (!e.historico.at(-1)!.calada) agendarVisita(e, c, papel, en, en.q['doente']!.causa!);
         }
       } else if (en.q['doente'] && aleatorio(e.rng) < CHANCE_CURA) {
         // A cura de quem está longe (o irmão, o ex) ou é do trabalho não vira notícia: a doença virou, e a falta, se houve, também.

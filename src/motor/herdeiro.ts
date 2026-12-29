@@ -28,7 +28,7 @@ import { resgatarDe } from './economia.ts';
 import { lugarAoNascer } from './lugar.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada } from './livro.ts';
 import { PASTA_DO_SONHO, qualidadeDoProjeto } from './projetos.ts';
-import { criarPersonagem, nomeLivre, novaEntidade, registrarPessoas } from './pessoas.ts';
+import { criarPersonagem, nomeLivre, novaEntidade, registrarPessoas, reservarNomes } from './pessoas.ts';
 import { gostoSorteado } from './origem.ts';
 import { ANOS_UNIAO, IDADE_APOSENTADORIA, PERDA_SEM_DONO } from './regras.ts';
 import { aleatorio, criarRng, inteiro, misturar, normal, sortear, sortearIndice } from './rng.ts';
@@ -335,6 +335,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     somaFelicidade: 0,
     proximoId: 1,
   };
+  reservarNomes(e, Object.values(antiga.entidades).filter((x) => x.tipo === 'pessoa').map((x) => x.nome));
   const geracao = (antiga.dinastia?.geracao ?? 1) + 1;
   const abertura = novaEntrada(e, { tipo: 'nascimento', causa: 'nascimento', ref: 'herdeiro', texto: '' });
 
@@ -656,6 +657,10 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   if (idade >= 22) ganhar(e, reg, 'eu', 'independente', abertura.id);
   if (idade >= 23 && (classe >= 3 || (eu.n['inteligencia'] ?? 0) >= 60)) {
     ganhar(e, reg, 'eu', 'formado', abertura.id);
+    // O diploma é de quando a pessoa tinha vinte e poucos anos, e não do dia da herança.
+    const comQuantos = Math.min(idade, 22 + inteiro(e.rng, 0, 4));
+    Object.assign(eu.q['formado']!, { ano: e.ano - (idade - comQuantos), idade: comQuantos });
+    eu.n['notas'] = Math.round(limitar(normal(e.rng, 45 + ((eu.n['inteligencia'] ?? 55) - 40) * 0.6, 8), 40, 95));
     // Diploma tem curso: sem ele, quem herdava não podia exercer profissão nenhuma das que pedem faculdade.
     if (!eu.t['curso']) definirTexto(e, reg, 'eu', 'curso', velho.t['curso'] || sortear(e.rng, CURSOS));
   }

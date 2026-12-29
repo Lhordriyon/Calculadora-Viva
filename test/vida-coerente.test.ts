@@ -58,7 +58,7 @@ describe('o diploma e o trabalho', () => {
     formar(e, 'negocios');
     expect(naArea(e.entidades['eu']!)).toBe(false);
     e.agenda = [{ evento: 'o_dono_da_venda', ano: e.ano, origem: null }, { evento: 'a_vela_de_proposito', ano: e.ano, origem: null }] as EstadoVida['agenda'];
-    e.vistos = Object.fromEntries(Object.entries(e.vistos).filter(([k]) => !k.startsWith('emprego_')));
+    e.vistos = Object.fromEntries(Object.entries(e.vistos).filter(([k]) => !k.startsWith('emprego_') && k !== 'o_diploma_e_o_cracha'));
     expect(escolherDoAno(e, c, undefined, [])?.s.id).toBe('o_diploma_e_o_cracha');
   });
 

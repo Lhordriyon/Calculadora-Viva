@@ -306,7 +306,7 @@
     "trechos": {
       "plateia": [
         { "se": { "mae.vivo": true, "pai.ausente": false, "pai.vivo": true }, "texto": "{mae} olha para {pai} sem acreditar." },
-        { "se": { "mae.vivo": true }, "texto": "{mae} olha para a vizinha sem acreditar." },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} olha para a vizinha sem acreditar." },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} olha para a vizinha sem acreditar." },
         { "texto": "A vizinha olha para o céu sem acreditar." }
       ]
@@ -340,7 +340,7 @@
     "resumo": "teve a professora reclamando que não parava {quieto|quieta}",
     "trechos": {
       "quem_le": [
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
         { "texto": "Em casa, alguém" }
       ]
@@ -557,7 +557,7 @@
     "id": "mae_quer_voltar_a_trabalhar",
     "idade": [5, 10],
     "peso": 5,
-    "condicoes": { "marcas": ["mae_em_casa"], "mae.vivo": true },
+    "condicoes": { "marcas": ["mae_em_casa"], "mae.vivo": true, "semMarcas": ["guarda_do_pai"] },
     "texto": "{mae} passou anos em casa com você. Agora que você vai à escola, ela quer voltar a trabalhar, e pergunta o que você acha.",
     "resumo": "viu a mãe voltar a pensar no trabalho",
     "escolhas": [

@@ -79,9 +79,15 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
   const papeis = s.ator.some((p) => VARIOS[p]) ? s.ator.flatMap((p): readonly string[] => VARIOS[p] ?? [p]) : s.ator;
   return papeis.filter((p) => {
     const en = e.entidades[p];
-    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(s.perto && !s.apenasAgendado && en.q['mora_longe']);
+    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || moraEmOutraCasa(e, p)));
   });
 }
+
+/** Depois da separação, a criança mora com um dos dois: o outro não está na cozinha na terça-feira. */
+const moraEmOutraCasa = (e: EstadoVida, p: string): boolean => {
+  const eu = e.entidades['eu']!.q;
+  return e.idade < 18 && Boolean(eu['pais_separados']) && p === (eu['guarda_do_pai'] ? 'mae' : 'pai');
+};
 
 /** Lá fora só acontece o que cabe em qualquer lugar (ou só lá); o resto espera a volta ao Brasil. */
 export const cabeAqui = (s: Storylet, e: EstadoVida): boolean => (moraFora(e) ? s.onde !== undefined : s.onde !== 'fora');
@@ -89,6 +95,7 @@ export const cabeAqui = (s: Storylet, e: EstadoVida): boolean => (moraFora(e) ? 
 export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): boolean {
   if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) return false;
   if (!cabeAqui(s, e) || !jaExiste(e, s)) return false;
+  if (s.emCasa && e.entidades['eu']?.q['casa_de_idosos']) return false;
   if (s.epoca && (e.ano < s.epoca[0] || e.ano > s.epoca[1])) return false;
   const vezes = e.vistos[instanciaDe(s, ator)];
   if (vezes && vezes.length > 0) {
@@ -268,14 +275,15 @@ export function custoDaEscolha(esc: Escolha): number {
 
 /** O que um bloco de efeitos tira da conta de quem joga: o gasto e o que vai para outra pessoa. */
 function saiDaConta(ef: Efeitos | undefined): number {
-  return Math.max(0, -(ef?.dinheiro ?? 0)) + (ef?.transferir?.de === 'eu' ? (ef.transferir.valor ?? 0) : 0) + (ef?.emprestar?.de === 'eu' ? (ef.emprestar.valor ?? 0) : 0);
+  const daFamilia = ef?.transferir?.para === 'eu' ? (ef.transferir.valor ?? 0) : 0;
+  return Math.max(0, -(ef?.dinheiro ?? 0) - daFamilia) + (ef?.transferir?.de === 'eu' ? (ef.transferir.valor ?? 0) : 0) + (ef?.emprestar?.de === 'eu' ? (ef.emprestar.valor ?? 0) : 0);
 }
 
 /**
  * O preço escrito no botão (I-265): 341 opções cobravam sem dizer quanto. O que sai em qualquer desfecho é preço; o que só
  * some quando dá errado, e é grande diante do que se tem, é risco. Quem tem fortuna não lê o preço que não pesa na decisão.
  */
-function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number, naConta: number, recompra: () => number, aVista: (v: number) => boolean): string {
+function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: number, naConta: number, recompra: () => number, aVista: (v: number) => boolean, crianca: boolean): string {
   if (texto.includes('R$')) return texto;
   // A parte da conta e dos investimentos que vai embora ("doar um décimo da fortuna").
   const parte = (ef: Efeitos | undefined): number => {
@@ -296,7 +304,7 @@ function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: nu
   // O empréstimo que entra na conta: o que importa é quanto fica devendo.
   if (fiado >= 1 && (esc.efeitos?.dinheiro ?? 0) + (esc.resultado?.efeitos?.dinheiro ?? 0) > 0) return `${texto} (fica devendo ${formatarDinheiro(fiado)})`;
   const total = naHora + fiado;
-  if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : naHora > naMao + 1 ? `, e ${formatarDinheiro(naHora - naMao)} viram dívida` : ''})`;
+  if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : naHora > naMao + 1 ? (crianca ? ', que a família paga' : `, e ${formatarDinheiro(naHora - naMao)} viram dívida`) : ''})`;
   return seErrar >= 1000 && seErrar >= patrimonio * 0.2 ? `${texto} (risco de ${formatarDinheiro(seErrar)})` : texto;
 }
 
@@ -305,7 +313,7 @@ function opcoesDoCartao(e: EstadoVida, s: Storylet, ator: string | undefined, ct
   const eu = e.entidades['eu']!;
   const patrimonio = Math.max(0, patrimonioTotal(e));
   const naConta = Math.max(0, eu.n['dinheiro'] ?? 0);
-  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: o.motivo?.includes('R$') ? o.texto : precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta, () => custoDaRecompra(e), (v) => cabeAVista(e, v)) }));
+  return opcoesDe(e, s, ator, ctx).map((o, i) => ({ ...o, texto: o.motivo?.includes('R$') ? o.texto : precoNoBotao(s.escolhas![i]!, o.texto, patrimonio, naConta + investidoDe(eu), naConta, () => custoDaRecompra(e), (v) => cabeAVista(e, v), e.idade < 18) }));
 }
 
 /**
@@ -321,6 +329,7 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
     if (!opcao.disponivel) {
       const motivo = esc.bloqueio ? renderizar(esc.bloqueio, ctx) : motivoBloqueio(esc.condicoes, e);
       if (motivo) opcao.motivo = motivo;
+      if (esc.soSeCabe) opcao.fora = true;
     } else if ((esc.umaVez || esc.espera) && e.historico.some((h) => h.escolha?.indice === i && (h.ref === s.id || h.ref === `jogada:${s.id}`))) {
       opcao.disponivel = false;
       opcao.motivo = esc.espera ? 'você já pediu um tempo' : 'você já testou esta ideia nesta vida';

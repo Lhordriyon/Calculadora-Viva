@@ -11,7 +11,7 @@
       "classe_origem": {
         "max": 1
       },
-      "mae.vivo": true
+      "mae.vivo": true, "semMarcas": ["guarda_do_pai"]
     },
     "texto": "No jantar, {mae} pôs o prato na sua frente e ficou em pé, encostada na pia. “Já comi.” A panela é pequena, e você estava na cozinha desde as cinco.",
     "resumo": "descobriu que sua mãe não tinha jantado",
@@ -513,6 +513,16 @@
             "felicidade": 2,
             "dinheiro": -900
           }
+        }
+      },
+      {
+        "texto": "Pedir à sua mãe",
+        "resumo": "pediu à mãe o dinheiro do dentista",
+        "condicoes": { "mae.vivo": true, "mae.dinheiro": { "min": 3000 }, "semMarcas": ["mae.ausente", "mae.rompido"] },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "{mae} pagou o dentista sem perguntar mais nada. No domingo, perguntou o resto: quanto você ganha, quanto deve e desde quando.",
+          "efeitos": { "transferir": { "de": "mae", "para": "eu", "valor": 900 }, "dinheiro": -900, "felicidade": 1, "mae.vinculo": 2 }
         }
       },
       {

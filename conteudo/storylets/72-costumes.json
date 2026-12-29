@@ -195,6 +195,7 @@
   },
   {
     "id": "a_campainha_quatro_vezes",
+    "emCasa": true,
     "cobra": "presente",
     "idade": [
       17,
@@ -957,6 +958,7 @@
   },
   {
     "id": "a_gaveta_dos_quase",
+    "emCasa": true,
     "onde": "qualquer",
     "cobra": "cauteloso",
     "idade": [
@@ -1006,6 +1008,7 @@
   },
   {
     "id": "o_chao_firme",
+    "emCasa": true,
     "onde": "qualquer",
     "cobra": "cauteloso",
     "idade": [
@@ -1163,6 +1166,7 @@
   },
   {
     "id": "a_prancheta",
+    "emCasa": true,
     "cobra": "rua",
     "idade": [
       24,

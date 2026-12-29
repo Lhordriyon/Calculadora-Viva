@@ -102,6 +102,14 @@
             "felicidade": 3
           }
         }
+      },
+      {
+        "texto": "Se matricular numa particular, à noite",
+        "resumo": "entrou numa faculdade particular, à noite",
+        "resultado": {
+          "texto": "A matrícula saiu no mesmo dia, com uma mochila de brinde. O boleto veio no bolso da mochila.",
+          "efeitos": { "felicidade": 2, "removerMarcas": ["trabalhou_cedo"], "marcas": ["cursando", "particular"] }
+        }
       }
     ]
   },

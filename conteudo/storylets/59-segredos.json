@@ -950,6 +950,7 @@
     "peso": 5,
     "condicoes": {
       "semMarcas": [
+        "guarda_do_pai",
         "ator.escondido_boletim"
       ],
       "inteligencia": {

@@ -49,6 +49,7 @@
   },
   {
     "id": "a_volta_de_quem_tentou",
+    "emCasa": true,
     "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
     "apenasAgendado": true,
     "repetivel": true,
@@ -101,6 +102,7 @@
   },
   {
     "id": "o_sofa_novo",
+    "emCasa": true,
     "perto": true,
     "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
     "apenasAgendado": true,
@@ -129,6 +131,7 @@
   },
   {
     "id": "o_plano_na_mesa_da_cozinha",
+    "emCasa": true,
     "ator": [
       "amor"
     ],
@@ -244,6 +247,7 @@
   },
   {
     "id": "o_brinde_na_cozinha",
+    "emCasa": true,
     "ator": [
       "amor"
     ],

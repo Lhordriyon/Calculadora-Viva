@@ -111,7 +111,13 @@
       "curso": "",
       "inteligencia": { "max": 55 }
     },
-    "texto": "A nota não ajudou, mas uma faculdade sempre aceita quem paga a matrícula. A escolha agora é de que jeito você quer trabalhar.",
+    "trechos": {
+      "entrada": [
+        { "se": { "marcas": ["particular"] }, "texto": "A nota não ajudou, mas uma faculdade sempre aceita quem paga a matrícula." },
+        { "texto": "A sua nota abriu a porta da faculdade. Medicina e direito ficaram do outro lado de outra porta." }
+      ]
+    },
+    "texto": "{entrada} A escolha agora é de que jeito você quer trabalhar.",
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {
@@ -135,7 +141,7 @@
         "resumo": "escolheu comunicação",
         "resultado": {
           "texto": "Você aprendeu a editar vídeo, escrever legenda e defender um trabalho de última hora como se fosse planejado.",
-          "efeitos": { "felicidade": 2, "marcas": ["particular"], "eu.curso": { "definir": "artes" } }
+          "efeitos": { "felicidade": 2, "eu.curso": { "definir": "artes" } }
         }
       },
       {
@@ -143,7 +149,7 @@
         "resumo": "escolheu um curso de saúde",
         "resultado": {
           "texto": "Curso curto, estágio puxado e emprego garantido em qualquer cidade do país.",
-          "efeitos": { "inteligencia": 1, "saude": -1, "marcas": ["particular"], "eu.curso": { "definir": "saude" } }
+          "efeitos": { "inteligencia": 1, "saude": -1, "eu.curso": { "definir": "saude" } }
         }
       }
     ]
@@ -657,7 +663,14 @@
       ],
       "curso": "artes"
     },
-    "texto": "Diploma de comunicação e um portfólio que a sua mãe acha lindo. O mercado acha \"interessante\".",
+    "texto": "Diploma de comunicação e um portfólio que {quem_acha}. O mercado acha \"interessante\".",
+    "trechos": {
+      "quem_acha": [
+        { "se": { "mae.vivo": true }, "texto": "a sua mãe acha lindo" },
+        { "se": { "pai.vivo": true, "pai.ausente": false }, "texto": "o seu pai mostra para o prédio inteiro" },
+        { "texto": "os amigos acham lindo" }
+      ]
+    },
     "resumo": "recebeu as primeiras propostas depois do diploma",
     "escolhas": [
       {

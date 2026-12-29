@@ -1,6 +1,7 @@
 [
   {
     "id": "amor_gastador",
+    "emCasa": true,
     "peso": 4, "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],
@@ -210,7 +211,8 @@
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },
   {
-    "id": "amor_quadro_de_tarefas", "peso": 4,
+    "id": "amor_quadro_de_tarefas",
+    "emCasa": true, "peso": 4,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],

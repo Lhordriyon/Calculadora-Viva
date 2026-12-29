@@ -31,6 +31,12 @@ export const planoDe = (c: Conteudo, x: Entidade): DefPlano | undefined => c.fre
 export const custoDoPlano = (e: EstadoVida, p: DefPlano): number => Math.round(p.custo * indiceDeSalarios(e));
 export const terminaEm = (p: DefPlano, x: Entidade): number => (x.n['fr_plano_ano'] ?? 0) + p.anos;
 
+/** O diploma já veio (a formatura do filho, um trabalho que o plano dá) ou já está marcado para ele. */
+const jaTemDiploma = (e: EstadoVida, p: DefPlano, x: Entidade): boolean =>
+  Boolean(e.vistos[`filho_formatura#${x.id}`]) ||
+  e.agenda.some((a) => a.evento === 'filho_formatura' && a.ator === x.id) ||
+  (p.ocupacao ?? []).some((par) => par.includes(x.t['ocupacao'] ?? '') || par.includes(x.t['ft_trabalho'] ?? ''));
+
 /** O quanto um plano serve a esta pessoa agora: o jeito, a idade, o bolso, o emprego do país e a relação com quem joga. */
 function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
   if (!p.papeis.includes(papelDe(x.id))) return 0;
@@ -42,6 +48,8 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
   if (p.id === 'poupar' && sobra >= 6) return 0;
   if (p.id === 'casa' && (sobra >= 4 || (x.n['renda'] ?? 0) >= 2 * custoDoPlano(e, p))) return 0;
   if (p.id === 'oficina' && (x.q['dono_do_negocio'] || /^don[oa] d/.test(x.t['ocupacao'] ?? ''))) return 0;
+  // Quem já tem diploma não volta ao primeiro dia de aula, e o filho que ainda vai se formar já está na faculdade dele.
+  if (p.id === 'faculdade' && jaTemDiploma(e, p, x)) return 0;
   let v = p.tracos.includes(x.t['traco'] ?? '') ? 3 : 1;
   const magoa = x.n['magoa'] ?? 0;
   if (p.id === 'perdoar') return magoa >= 20 ? 4 * v : 0;

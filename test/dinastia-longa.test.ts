@@ -61,6 +61,7 @@ describe('a história sabe quem você é', () => {
   it('quem tem fortuna não é demitido como quem precisa da rescisão', () => {
     const pobre = adulto(10_000);
     const rico = adulto(900_000_000);
+    for (const e of [pobre, rico]) e.entidades['eu']!.q['clt'] = { v: 1, ano: e.ano, idade: e.idade, causa: null };
     const [comum, comFortuna] = ['demissao', 'demissao_com_fortuna'].map((id) => c.porId.get(id)!);
     expect([elegivel(comum!, pobre, undefined), elegivel(comFortuna!, pobre, undefined)]).toEqual([true, false]);
     expect([elegivel(comum!, rico, undefined), elegivel(comFortuna!, rico, undefined)]).toEqual([false, true]);

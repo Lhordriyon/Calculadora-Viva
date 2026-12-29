@@ -761,6 +761,8 @@ function virarFase(e: EstadoVida, c: Conteudo, antes: Fase, nova: Fase, deFora: 
   const def = defFase(c, nova);
   const melhorou = ORDEM_DAS_FASES[nova] > ORDEM_DAS_FASES[antes];
   const entrada = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: `ciclo:${nova}`, ator: 'pais', texto: '' });
+  // O ano bom que vira ano comum não muda nada para ninguém: fica no livro. A crise que passa, sim, é notícia.
+  if (antes === 'expansao' && nova === 'normal') entrada.calada = true;
   const reg: Mudanca[] = [];
   if (antes !== 'normal') perder(e, reg, 'pais', antes);
   if (nova !== 'normal') ganhar(e, reg, 'pais', nova, entrada.id);

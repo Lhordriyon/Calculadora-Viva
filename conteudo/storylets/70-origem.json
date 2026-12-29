@@ -468,7 +468,7 @@
         "resumo": "foi morar com o pai depois da separação",
         "resultado": {
           "texto": "{pai} aprendeu a fazer quatro pratos e repetia os quatro. {mae} ligava toda noite.",
-          "efeitos": { "felicidade": -4, "pai.vinculo": 8, "mae.vinculo": -10, "marcas": ["pais_separados"] }
+          "efeitos": { "felicidade": -4, "pai.vinculo": 8, "mae.vinculo": -10, "marcas": ["pais_separados", "guarda_do_pai"] }
         }
       }
     ]
@@ -630,7 +630,7 @@
     "trechos": {
       "quem_suspira": [
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "texto": "O tio do estoque" }
       ]
     },
@@ -690,7 +690,7 @@
     "resumo": "encheu o primeiro cofrinho",
     "trechos": {
       "ao_banco": [
-        { "se": { "mae.vivo": true }, "texto": "{mae} te levou ao banco." },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} te levou ao banco." },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} te levou ao banco." },
         { "texto": "Você foi ao banco com o porquinho debaixo do braço." }
       ]
@@ -1028,7 +1028,7 @@
     "resumo": "conseguiu bolsa integral na faculdade",
     "trechos": {
       "geladeira": [
-        { "se": { "mae.vivo": true }, "texto": "{mae} imprimiu e colou na geladeira." },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} imprimiu e colou na geladeira." },
         { "se": { "mae.vivo": false }, "texto": "Você imprimiu e colou na geladeira, do lado da foto de {mae}." },
         { "texto": "Você imprimiu e colou na geladeira." }
       ]

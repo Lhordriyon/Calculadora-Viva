@@ -7,7 +7,11 @@
     "condicoes": { "ator.idade": { "min": 55 }, "classe_origem": { "max": 3 }, "semMarcas": ["ator.quer_o_mar", "ator.ausente", "ator.rompido", "lugar.litoral", "mae.quer_o_mar", "pai.quer_o_mar", "avo.quer_o_mar"] },
     "texto": "{ator.quem} [viu uma reportagem sobre o litoral|viu a novela que se passa na praia|ouviu a vizinha contar das férias em Porto Seguro|achou no celular uma foto sua na praia] e ficou um tempo {ator:quieto|quieta}. Depois disse, sem olhar para você: \"Sabe que eu nunca vi o mar?\"",
     "resumo": "{ator.quem} contou que nunca viu o mar",
-    "efeitos": { "marcas": ["ator.quer_o_mar"] }
+    "escolhas": [
+      {"texto": "Descer para o litoral no próximo feriado", "resumo": "levou {ator.quem} para ver o mar", "condicoes": {"dinheiro": {"min": 1800}}, "resultado": {"texto": "Vocês chegaram de noite, e {ator:ele|ela} quis ir assim mesmo. [Ficou parad{ator:o|a} na areia, no escuro, só ouvindo.|Entrou de sapato na mão e riu alto quando a água gelou o pé.|Perguntou onde aquilo acabava. Você disse que na África, e {ator:ele|ela} procurou.]", "efeitos": {"dinheiro": -1800, "ator.vinculo": 15, "ator.magoa": -10, "felicidade": 4}}},
+      {"texto": "Prometer que um dia vocês vão", "resumo": "prometeu levar {ator.quem} para ver o mar", "resultado": {"texto": "{ator.quem} disse que não tinha pressa nenhuma. Na mesma semana, comprou um chapéu de praia.", "efeitos": {"marcas": ["ator.quer_o_mar"]}}},
+      {"texto": "Mostrar o mar num vídeo", "resumo": "mostrou o mar a {ator.quem} num vídeo", "resultado": {"texto": "Dez minutos de onda batendo, com o som no máximo. {ator:Ele|Ela} achou bonito e perguntou se tinha cheiro.", "efeitos": {"ator.vinculo": 1, "felicidade": -1}}}
+    ]
   },
   {
     "id": "levar_ao_mar",
@@ -41,7 +45,11 @@
     "condicoes": { "ator.idade": { "min": 62 }, "ator.gosto": ["fe", "cozinha", "pescaria", "musica", "artesanato", "plantas", "danca"], "semMarcas": ["ator.quer_a_terra", "ator.ausente", "ator.rompido"] },
     "texto": "{ator.quem} [achou no armário uma foto da cidade onde nasceu|ouviu no rádio uma música da terra natal|soube que a igreja da cidade onde nasceu vai ser reformada] e passou o jantar contando história de lá. No fim, disse que queria ver aquilo tudo de novo antes de morrer.",
     "resumo": "{ator.quem} disse que quer voltar à cidade onde nasceu",
-    "efeitos": { "marcas": ["ator.quer_a_terra"] }
+    "escolhas": [
+      {"texto": "Pegar a estrada com {ator:ele|ela}", "resumo": "levou {ator.quem} à cidade onde nasceu", "condicoes": {"dinheiro": {"min": 1500}}, "resultado": {"texto": "Foram [sete|nove|onze] horas de estrada. {ator:Ele|Ela} foi {ator:quieto|quieta} a viagem toda e, no trevo, começou a falar sem parar: [quem morava em cada porta|onde ficava a venda|qual árvore já era velha].", "efeitos": {"dinheiro": -1500, "ator.vinculo": 14, "ator.magoa": -8, "felicidade": 3}}},
+      {"texto": "Prometer a viagem para quando der", "resumo": "prometeu levar {ator.quem} à cidade onde nasceu", "resultado": {"texto": "“Quando der, então”, disse {ator:ele|ela}, e guardou a foto num lugar mais à mão.", "efeitos": {"marcas": ["ator.quer_a_terra"]}}},
+      {"texto": "Puxar a cadeira e pedir mais histórias", "resumo": "ouviu as histórias da terra de {ator.quem}", "resultado": {"texto": "{ator:Ele|Ela} contou do rio, do padre e de um cavalo chamado Doutor. Passava da meia-noite quando alguém lembrou de lavar a louça.", "efeitos": {"ator.vinculo": 4, "felicidade": 1}}}
+    ]
   },
   {
     "id": "levar_a_terra_natal",
@@ -69,7 +77,11 @@
     },
     "texto": "{ator.quem} mandou mensagem perguntando {pergunta}, e que foto não tem cheiro.",
     "resumo": "{ator.quem} pediu para ver o neto de perto",
-    "efeitos": { "marcas": ["ator.quer_o_neto"] }
+    "escolhas": [
+      {"texto": "Passar o próximo feriado lá, com {filho}", "resumo": "levou {filho} para passar o feriado com {ator.quem}", "condicoes": {"dinheiro": {"min": 500}}, "resultado": {"texto": "{filho} comeu o que não podia durante três dias. {ator.quem} foi de casa em casa na rua, apresentando.", "efeitos": {"dinheiro": -500, "ator.vinculo": 10, "ator.magoa": -6, "filho.vinculo": 3, "felicidade": 3}}},
+      {"texto": "Marcar chamada de vídeo todo domingo", "resumo": "marcou chamada de vídeo com {ator.quem} aos domingos", "resultado": {"texto": "Na tela apareciam a testa de {ator.quem}, o teto e, por uns segundos, {filho}. Os dois lados achavam ótimo.", "efeitos": {"ator.vinculo": 4, "felicidade": 1}}},
+      {"texto": "Dizer que nas férias vocês vão", "resumo": "prometeu levar {filho} para ver {ator.quem} nas férias", "resultado": {"texto": "{ator:Ele|Ela} respondeu com um coração e a data das férias escolares, que já sabia de cor.", "efeitos": {"marcas": ["ator.quer_o_neto"]}}}
+    ]
   },
   {
     "id": "amor_quer_casar",
@@ -225,7 +237,11 @@
     "condicoes": { "ator.idade": { "min": 5, "max": 11 }, "pet.vivo": false, "semMarcas": ["ator.quer_um_bicho"] },
     "texto": "{ator} pediu um cachorro pela décima vez. [Prometeu que ia passear, dar comida e limpar a sujeira.|Fez um cartaz com desenho e assinatura.|Já tem até nome escolhido, e é nome de jogador de futebol.]",
     "resumo": "{ator} pediu um bicho de estimação",
-    "efeitos": { "marcas": ["ator.quer_um_bicho"] }
+    "escolhas": [
+      {"texto": "Ir ao abrigo no sábado", "resumo": "levou {ator} ao abrigo para escolher um bicho", "condicoes": {"dinheiro": {"min": 250}}, "resultado": {"texto": "Vocês foram só olhar. Voltaram com {pet} no colo de {ator}, que não deixou mais ninguém segurar.", "efeitos": {"dinheiro": -250, "felicidade": 3, "ator.vinculo": 10, "personagens": ["pet"]}}},
+      {"texto": "Prometer para o ano que vem", "resumo": "prometeu um bicho a {ator} para o ano que vem", "resultado": {"texto": "{ator} fez você assinar um papel com a promessa e colou na geladeira, na altura dos seus olhos.", "efeitos": {"marcas": ["ator.quer_um_bicho"]}}},
+      {"texto": "Dizer que não e explicar por quê", "resumo": "disse a {ator} que não dava para ter um bicho", "resultado": {"texto": "Você falou do espaço, dos horários e de quem ia limpar. {ator} ouviu até o fim e disse que era injusto. Na quinta, já pedia um peixe.", "efeitos": {"ator.vinculo": -2, "felicidade": -1}}}
+    ]
   },
   {
     "id": "um_bicho_para_o_filho",
@@ -248,7 +264,12 @@
     "condicoes": { "ator.idade": { "min": 26, "max": 42 }, "patrimonio": { "min": 200000 }, "semMarcas": ["ator.quer_a_casa", "ator.rompido"] },
     "texto": "{ator} contou, sem pedir nada, que está juntando para a entrada de um apartamento. [Mostrou a planta no celular duas vezes.|Já sabe até onde vai pôr o sofá.|Disse que, no ritmo de agora, a entrada fica pronta quando se aposentar.]",
     "resumo": "{ator} contou que junta para a casa própria",
-    "efeitos": { "marcas": ["ator.quer_a_casa"] }
+    "escolhas": [
+      {"texto": "Dar a entrada", "resumo": "deu a {ator} a entrada da casa própria", "condicoes": {"dinheiro": {"min": 20000}}, "resultado": {"texto": "Você mandou {transferido}. {ator} ligou sem conseguir falar. Depois mandou foto da chave, em cima da mesa que ainda não existia.", "efeitos": {"transferir": {"de": "eu", "para": "ator", "fracao": 0.2, "max": 120000}, "ator.vinculo": 12, "ator.magoa": -10, "felicidade": 3}}},
+      {"texto": "Emprestar, com papel assinado", "resumo": "emprestou a {ator} a entrada da casa", "condicoes": {"dinheiro": {"min": 20000}}, "resultado": {"texto": "{ator} quis assinar, e assinou bonito: {transferido}, em cinco parcelas, sem juros. Tirou foto do papel para mostrar que era sério.", "efeitos": {"emprestar": {"de": "eu", "para": "ator", "fracao": 0.2, "max": 120000, "anos": 5}, "ator.vinculo": 6, "felicidade": 2}}},
+      {"texto": "Dizer que ajuda assim que puder", "resumo": "prometeu ajudar {ator} com a casa própria", "resultado": {"texto": "{ator} disse que não precisava, e perguntou mais ou menos quando.", "efeitos": {"marcas": ["ator.quer_a_casa"]}}},
+      {"texto": "Dar os parabéns e não se meter", "resumo": "deu os parabéns a {ator} pela casa que vinha", "resultado": {"texto": "{ator} guardou o celular e disse que era só para contar mesmo. Vocês falaram de sofá até tarde.", "efeitos": {"ator.vinculo": -1}}}
+    ]
   },
   {
     "id": "ajudar_com_a_casa",
@@ -270,7 +291,11 @@
     "condicoes": { "ator.idade": { "min": 28, "max": 68 }, "ator.vinculo": { "min": 40 }, "semMarcas": ["ator.quer_a_viagem", "ator.rompido"] },
     "texto": "{ator} mandou um áudio de quatro minutos sobre aquela viagem que vocês planejam há anos. [Já tem roteiro.|Já tem até o nome do grupo.|Terminou com: \"esse ano vai\".]",
     "resumo": "{ator} chamou você para a viagem de sempre",
-    "efeitos": { "marcas": ["ator.quer_a_viagem"] }
+    "escolhas": [
+      {"texto": "Comprar a passagem antes de pensar", "resumo": "fez com {ator} a viagem planejada há anos", "condicoes": {"dinheiro": {"min": 2500}}, "resultado": {"texto": "[O carro alugado quebrou no segundo dia, e o mecânico virou guia.|{ator} roncou, você reclamou, e no terceiro dia ninguém ligava mais.|Vocês erraram a cidade por duas letras e ficaram nela mesmo.]", "efeitos": {"dinheiro": -2500, "ator.vinculo": 12, "ator.magoa": -8, "felicidade": 4}}},
+      {"texto": "Responder que esse ano vai, sim", "resumo": "disse a {ator} que a viagem saía este ano", "resultado": {"texto": "{ator} mandou outro áudio, de seis minutos, só com a parte da comida.", "efeitos": {"marcas": ["ator.quer_a_viagem"]}}},
+      {"texto": "Trocar por um fim de semana aqui perto", "resumo": "trocou a viagem com {ator} por um fim de semana perto", "condicoes": {"dinheiro": {"min": 300}}, "resultado": {"texto": "Vocês pararam na primeira placa de queijo da estrada e não passaram dela. Voltaram no domingo com quatro queijos.", "efeitos": {"dinheiro": -300, "ator.vinculo": 5, "felicidade": 2}}}
+    ]
   },
   {
     "id": "viajar_com_o_amigo",
@@ -292,7 +317,11 @@
     "condicoes": { "ator.idade": { "min": 78, "max": 79 }, "semMarcas": ["ator.quer_a_festa", "ator.ausente", "ator.rompido"] },
     "texto": "{ator.quem} vai fazer 80 anos e disse que não quer festa nenhuma, do jeito que só diz isso quem quer muito uma festa.",
     "resumo": "{ator.quem} disse que não quer festa de 80 anos",
-    "efeitos": { "marcas": ["ator.quer_a_festa"] }
+    "escolhas": [
+      {"texto": "Fazer a festa mesmo assim", "resumo": "fez a festa de 80 anos de {ator.quem}", "condicoes": {"dinheiro": {"min": 2500}}, "resultado": {"texto": "{ator:Ele|Ela} reclamou da festa até a porta abrir. [Um primo de 1970 apareceu de bigode igual.|O telão com as fotos travou logo na mais feia, e foi o auge.|O discurso acabou no segundo parágrafo, por falta de voz.] Foi quem mais dançou.", "efeitos": {"dinheiro": -2500, "ator.vinculo": 14, "ator.magoa": -8, "felicidade": 3}}},
+      {"texto": "Prometer que vai pensar nisso", "resumo": "ficou de pensar na festa de 80 de {ator.quem}", "resultado": {"texto": "“Não precisa”, disse {ator:ele|ela}, e deixou a lista de convidados ao lado do telefone.", "efeitos": {"marcas": ["ator.quer_a_festa"]}}},
+      {"texto": "Um almoço, só com quem é de casa", "resumo": "fez um almoço nos 80 anos de {ator.quem}", "condicoes": {"dinheiro": {"min": 300}}, "resultado": {"texto": "Bolo de padaria, doze pessoas e duas velas, o oito e o zero. {ator:Ele|Ela} disse que era exatamente assim que queria. Dessa vez, era quase verdade.", "efeitos": {"dinheiro": -300, "ator.vinculo": 6, "felicidade": 2}}}
+    ]
   },
   {
     "id": "festa_de_80",

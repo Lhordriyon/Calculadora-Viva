@@ -109,7 +109,7 @@
         "resumo": "se escondeu no trabalho depois de enterrar {ator.quem}",
         "costume": "trabalho",
         "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
-        "bloqueio": "não há trabalho onde se esconder",
+        "soSeCabe": true,
         "resultado": {
           "texto": "Você não parou um dia. {casa}",
           "repete": "De novo o trabalho, de novo a casa fechada. O luto já sabia o caminho.",
@@ -138,6 +138,7 @@
     "tensao": 3,
     "trechos": {
       "abertura": [
+        { "se": { "marcas": ["casa_de_idosos"] }, "texto": "Na volta do enterro de {ator}, a segunda cadeira da varanda já tinha sido recolhida. Você pediu para trazerem de volta, e trouxeram." },
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. Você ainda dorme de um lado só da cama, e compra pão para duas pessoas." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês andavam dormindo de costas um para o outro. Na volta do enterro de {ator}, a cama ficou com um lado só, e era o seu." },
         { "texto": "Na volta do enterro de {ator}, a casa tinha [duas escovas de dente, dois travesseiros e uma pessoa|dois pratos no escorredor e uma pessoa|dois casacos atrás da porta e uma pessoa]." }
@@ -150,7 +151,7 @@
         "texto": "Deixar tudo no lugar",
         "resumo": "deixou no lugar as coisas de {ator}",
         "resultado": {
-          "texto": "A escova ficou lá até o outro ano. Quem visitava via, e ninguém comentou.",
+          "texto": "As coisas {ator:dele|dela} ficaram lá até o outro ano. Quem visitava via, e ninguém comentou.",
           "repete": "Você deixou tudo no lugar outra vez. A casa já sabia como era.",
           "efeitos": { "felicidade": 1, "agendar": [{ "evento": "o_que_ficou_no_armario", "em": [1, 3] }] }
         }
@@ -169,7 +170,7 @@
         "resumo": "se jogou no trabalho depois de enterrar {ator}",
         "costume": "trabalho",
         "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
-        "bloqueio": "não há trabalho onde se esconder",
+        "soSeCabe": true,
         "resultado": {
           "texto": "Você saía cedo e voltava tarde, para encontrar a casa já dormindo.",
           "efeitos": { "felicidade": -1, "dinheiro": 3000, "saude": -1, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }
@@ -226,7 +227,7 @@
         "resumo": "se jogou no trabalho depois da morte de {ator}",
         "costume": "trabalho",
         "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
-        "bloqueio": "não há trabalho onde se esconder",
+        "soSeCabe": true,
         "resultado": {
           "texto": "Na firma, ninguém sabia olhar para você. Você aproveitou para não olhar para ninguém.",
           "efeitos": { "felicidade": -2, "dinheiro": 3000, "saude": -1, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }

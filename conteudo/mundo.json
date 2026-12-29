@@ -4384,10 +4384,10 @@
       "papeis": ["mae", "pai"],
       "quer": "ver o neto crescer de perto",
       "nunca": "{ator:Ele|Ela} conheceu os netos mais por foto do que de colo.",
-      "feita": { "ator.sem_contato": { "max": 0 } },
+      "feita": { "marcas": ["pai_mae"], "marcaHa": [{ "marca": "ator.quer_o_neto", "min": 2 }], "ator.sem_contato": { "max": 0 } },
       "realizada": [
-        "{ator.quem} passou a tarde com {filho} e esqueceu de reclamar da vida.",
-        "{ator.quem} apresentou {filho} à rua inteira, de casa em casa."
+        "Você apareceu mais, com a criança junto. {ator.quem} já sabe o time, o apelido e o nome da professora.",
+        "{ator.quem} agora tem foto com a criança no colo, e parou de mostrar a do celular."
       ],
       "pressa": { "anos": 3, "magoa": 3 }
     },

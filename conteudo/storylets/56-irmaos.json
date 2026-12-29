@@ -218,6 +218,7 @@
   },
   {
     "id": "irmao_desempregado",
+    "emCasa": true,
     "escala": { "referencia": 200000, "teto": 300000 },
     "valores": { "preco": 2000 },
     "tipo": "npc",
@@ -451,7 +452,8 @@
     ]
   },
   {
-    "id": "irmao_separou", "peso": 12,
+    "id": "irmao_separou",
+    "emCasa": true, "peso": 12,
     "tipo": "npc",
     "ator": ["irmao"],
     "idade": [20, 90],

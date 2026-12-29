@@ -366,7 +366,7 @@
     "resumo": "cuidou do caixa do negócio da família",
     "trechos": {
       "quem_chama": [
-        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
         { "texto": "O tio do estoque" }
       ]

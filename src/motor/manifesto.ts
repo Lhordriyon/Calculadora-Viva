@@ -550,6 +550,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['lugar.nome', 'lugar.uf', 'lugar.regiao'], 'mudar de cidade: o preço da mudança e quem volta a ficar perto', true),
   ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'cidade'), 'mudar de cidade: quem fica longe e quem volta a ficar perto', true),
   ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'mora_longe'), 'quem mora longe esfria mais rápido e não divide a casa', true),
+  ...ler(['eu.guarda_do_pai'], 'depois da separação, quem não mora com a criança não entra na cena de casa', true),
   ...ler(['irmao.gemeo'], 'o gêmeo fica mais perto', false),
   ...ler(['eu.sem_voto'], 'eleição: antes de 1932, a mulher não vota nem se candidata', true),
   ...ler(['mae.perdeu_crianca'], 'a mãe que perdeu uma criança segura as outras mais forte', false),
@@ -624,7 +625,7 @@ export const ETAPAS_DO_ANO = [
     id: 'exterior',
     nome: 'o mundo lá fora: a economia de cada país, a relação, sanções e acordos',
     // Sob o Regime, quem joga governa com a postura dele lá fora (diplomacia.ts › posturaDoGoverno).
-    le: ['fora.*', 'eu.cargo', 'eu.genero', 'eu.mandato', 'pais.cambio', 'pais.crescimento', 'pais.divida', 'pais.educacao', 'pais.governo', 'pais.inflacao', 'pais.juros', 'pais.regime', 'pais.tecnologia', 'pais.violencia', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza', 'pais.fr_*', ...POLITICAS_DO_PAIS],
+    le: ['fora.*', 'empresa.vivo', 'eu.cargo', 'eu.genero', 'eu.mandato', 'pais.cambio', 'pais.crescimento', 'pais.divida', 'pais.educacao', 'pais.governo', 'pais.inflacao', 'pais.juros', 'pais.regime', 'pais.tecnologia', 'pais.violencia', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza', 'pais.fr_*', ...POLITICAS_DO_PAIS],
     escreve: ['ano.exterior', 'fora.*', 'pais.cambio'],
   },
   {
@@ -738,7 +739,7 @@ export const ETAPAS_DO_ANO = [
     id: 'corpo',
     nome: 'o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto',
     // As marcas (marcas.json) leem as qualidades de quem joga, todas.
-    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
+    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.mora_longe', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
     escreve: ['eu.saude', 'eu.felicidade', 'eu.inteligencia', 'eu.aparencia', 'eu.sem_arriscar', 'agenda'],
   },
   {

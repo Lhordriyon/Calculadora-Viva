@@ -27,6 +27,17 @@ function contar(e: EstadoVida, c: Conteudo, qual: Terra, quando: 'comeca' | 'aca
   return inedito(e, () => capitalizar(renderizar(sortear(e.rng, c.mundo.terra[qual][quando]), ctx)));
 }
 
+/**
+ * A mesma seca não é notícia todo ano: a coisa conta quando é nova na vida, ou quando faz tempo da última. O fim só conta
+ * se o começo foi contado e a coisa durou (a seca de três anos que acaba, sim; a cheia de um verão, não). O preço, a vaga
+ * e o corpo sentem do mesmo jeito.
+ */
+function eNoticia(e: EstadoVida, ref: string, desde?: number): boolean {
+  const ultima = e.historico.findLast((h) => h.ref === ref && !h.calada);
+  if (desde !== undefined) return ultima?.ano === desde && e.ano - desde >= GAIA.durou;
+  return !ultima || e.ano - ultima.ano >= GAIA.deNovo;
+}
+
 /** O que a terra está fazendo onde quem joga mora. */
 export const terraAqui = (e: EstadoVida): Terra | undefined => TERRAS.find((t) => e.entidades['lugar']?.q[t]);
 /** O preço da comida e do aluguel com a seca, a cheia ou a safra. */
@@ -66,7 +77,7 @@ export function anoDaTerra(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
       const q = lugar!.q[agora]!;
       if (comRamo(e, `${e.ano}:terra:${regiao}`, () => aleatorio(e.rng)) < GAIA.acaba[agora]) {
         // A safra que acaba não pede nada de ninguém: fica no livro, fora da tela. A seca e a cheia que acabam aliviam a rua.
-        const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:fim_${agora}`, ...(agora === 'safra' ? { calada: true as const } : {}), texto: comRamo(e, `${e.ano}:terra:texto`, () => contar(e, c, agora, 'acaba', regiao)), ...(q.causa !== null ? { causas: [q.causa] } : {}) });
+        const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:fim_${agora}`, ...(agora === 'safra' || !eNoticia(e, `terra:${agora}`, q.ano) ? { calada: true as const } : {}), texto: comRamo(e, `${e.ano}:terra:texto`, () => contar(e, c, agora, 'acaba', regiao)), ...(q.causa !== null ? { causas: [q.causa] } : {}) });
         const r: Mudanca[] = [];
         perder(e, r, 'lugar', agora);
         lancar(e, h, r);
@@ -82,7 +93,7 @@ export function anoDaTerra(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     campo += GAIA.oferta[veio];
     if (!aqui) continue;
     const pesou = veio === 'epidemia' ? causaDaEpidemia(e) : undefined;
-    const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:${veio}`, texto: comRamo(e, `${e.ano}:terra:texto`, () => contar(e, c, veio, 'comeca', regiao)), ...(pesou ? { causas: [pesou.id] } : {}) });
+    const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `terra:${veio}`, ...(eNoticia(e, `terra:${veio}`) ? {} : { calada: true as const }), texto: comRamo(e, `${e.ano}:terra:texto`, () => contar(e, c, veio, 'comeca', regiao)), ...(pesou ? { causas: [pesou.id] } : {}) });
     const r: Mudanca[] = [];
     ganhar(e, r, 'lugar', veio, h.id);
     lancar(e, h, r);

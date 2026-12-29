@@ -260,6 +260,7 @@
   },
   {
     "id": "voltar_com_o_ex",
+    "emCasa": true,
     "peso": 6,
     "tipo": "npc",
     "ator": ["ex"],
@@ -308,7 +309,8 @@
     ]
   },
   {
-    "id": "segunda_chance", "peso": 90,
+    "id": "segunda_chance",
+    "emCasa": true, "peso": 90,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],

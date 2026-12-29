@@ -368,7 +368,7 @@
   {
     "id": "nome_sujo",
     "apenasAgendado": true,
-    "condicoes": { "marcas": ["nome_sujo"] },
+    "condicoes": { "marcaHa": [{ "marca": "nome_sujo", "max": 1 }] },
     "texto": "Chegou uma carta: seu nome foi negativado. Você nem lembra direito do que comprou. A dívida lembra de tudo.",
     "resumo": "teve o nome negativado",
     "escolhas": [

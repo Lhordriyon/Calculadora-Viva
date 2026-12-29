@@ -39,6 +39,45 @@
     ]
   },
   {
+    "id": "o_extrato_na_mesa",
+    "tipo": "npc",
+    "ator": ["mae", "pai"],
+    "preferir": "+ator.dinheiro",
+    "idade": [18, 34],
+    "peso": 8,
+    "condicoes": { "ator.dinheiro": { "min": 300000 }, "patrimonio": { "max": 5000 }, "ator.vinculo": { "min": 30 }, "algumaMarca": ["privacao", "nome_sujo", "sorriso_fechado"], "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "tensao": 2,
+    "afinidade": "ajuda",
+    "texto": "O banco mandou o seu extrato para o endereço dos seus pais. {ator.quem} abriu sem querer, leu querendo e pôs o papel na mesa, dobrado em quatro. “Por que você não falou?”",
+    "resumo": "{ator.quem} descobriu o seu aperto",
+    "escolhas": [
+      {
+        "texto": "Aceitar que paguem tudo",
+        "resumo": "deixou {ator.quem} pagar as contas atrasadas",
+        "resultado": {
+          "texto": "{transferido} caíram na conta antes de o café esfriar. O assunto demorou mais: voltou na Páscoa, no Natal e no batizado de uma prima.",
+          "efeitos": { "transferir": { "de": "ator", "para": "eu", "fracao": 0.08, "max": 60000 }, "ator.vinculo": 2, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Pegar emprestado e pagar em parcelas",
+        "resumo": "pediu emprestado a {ator.quem} para sair do aperto",
+        "resultado": {
+          "texto": "{ator:Ele|Ela} riu, viu que era sério e foi buscar uma caneta. Ficou combinado em cinco parcelas, com o papel preso na geladeira dos dois lados.",
+          "efeitos": { "emprestar": { "de": "ator", "para": "eu", "valor": 20000, "anos": 5 }, "ator.confianca": 5, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Dizer que você se vira",
+        "resumo": "recusou a ajuda de {ator.quem} no aperto",
+        "resultado": {
+          "texto": "{ator:Ele|Ela} dobrou o papel mais uma vez, até não dar mais. No domingo, havia três sacolas de mercado na sua porta, sem bilhete.",
+          "efeitos": { "ator.vinculo": -2, "felicidade": -1 }
+        }
+      }
+    ]
+  },
+  {
     "id": "nega_ajuda",
     "onde": "qualquer",
     "tipo": "npc",
@@ -545,6 +584,7 @@
   },
   {
     "id": "amigo_em_apuros",
+    "emCasa": true,
     "perto": true,
     "escala": { "referencia": 300000, "teto": 200000 },
     "valores": { "preco": 3000 },

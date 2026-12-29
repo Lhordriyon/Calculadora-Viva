@@ -650,6 +650,7 @@
   },
   {
     "id": "o_jantar_sem_celular",
+    "emCasa": true,
     "perto": true,
     "onde": "qualquer",
     "apenasAgendado": true,

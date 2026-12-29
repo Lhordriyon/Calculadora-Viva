@@ -140,6 +140,8 @@ export interface OpcaoPendente {
   texto: string;
   disponivel: boolean;
   motivo?: string;
+  /** Não é opção para esta pessoa (`soSeCabe`): o cartão não a mostra. */
+  fora?: true;
 }
 
 export interface Pendente {

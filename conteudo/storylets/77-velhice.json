@@ -333,7 +333,8 @@
     "condicoes": {
       "marcas": [
         "republica_de_velhos"
-      ]
+      ],
+      "semMarcas": ["casado"]
     },
     "texto": "Assembleia na casa. Pauta única: Seu Lázaro deixou o gás ligado pela segunda vez. Seu Lázaro está presente e fez os bolinhos.",
     "resumo": "discutiu o futuro de um morador da casa",
