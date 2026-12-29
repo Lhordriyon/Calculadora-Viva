@@ -144,8 +144,8 @@ function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
   return vence !== undefined && marcada !== undefined && e.ano - marcada >= vence;
 }
 
-/** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). */
-const ENCONTRO = 'namoro';
+/** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico também tem data. */
+const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca']);
 
 /** As cenas que falam de uma situação dura, por conteúdo. */
 const daSituacaoCache = new WeakMap<Conteudo, Storylet[]>();
@@ -201,7 +201,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
-  if (anosDeFila(e, c) >= AGON.filaCede && e.agenda.every((a) => a.ano > e.ano || (a.evento !== ENCONTRO && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+  if (anosDeFila(e, c) >= AGON.filaCede && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     const deHoje = semFila(e, c, memoria, dePersonagens);
     if (deHoje) return deHoje;
   }
@@ -209,7 +209,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //    Nem o laço com a outra vida: ele tem ano certo. O velório e o dia do sonho são deste ano: passam na frente do resto (na fila, um em cada cinco sonhos realizados morria com a cena marcada).
   //    Depois dele, a continuação do que quem joga escolheu passa na frente do que o mundo marcou: a resposta não chega anos depois do prazo.
   const naFrente = (a: ItemAgenda): number =>
-    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') || a.evento.startsWith('o_dia_do_sonho_') ? 2 : noUltimoAno(e, c, a) ? 1.5 : a.evento === ENCONTRO ? 1.25 : Number(e.historico[a.origem ?? -1]?.escolha !== undefined);
+    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') || a.evento.startsWith('o_dia_do_sonho_') ? 2 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(e.historico[a.origem ?? -1]?.escolha !== undefined);
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
