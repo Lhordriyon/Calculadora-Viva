@@ -1186,5 +1186,123 @@
         }
       }
     ]
+  },
+  {
+    "id": "a_vaquinha_do_buraco",
+    "idade": [18, 85],
+    "peso": 42,
+    "condicoes": { "pais.crenca": { "max": 42 }, "lugar.exterior": false },
+    "texto": "O buraco da esquina fez um ano, com direito a bolo e vela. Ninguém mais liga para a prefeitura: passaram uma lata para o cimento, e ela parou na sua frente.",
+    "resumo": "foi ao aniversário de um ano de um buraco",
+    "escolhas": [
+      {
+        "texto": "Dar o dinheiro e pegar na pá: R$ 60",
+        "resumo": "tapou um buraco da rua com os vizinhos",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ficou meio torto e mais firme que o resto da rua. No cimento fresco, um cachorro assinou.",
+          "efeitos": { "dinheiro": -60, "felicidade": 3, "eu.popularidade": 2, "saude": 0.5 }
+        }
+      },
+      {
+        "texto": "Ligar para a prefeitura mais uma vez",
+        "resumo": "insistiu com a prefeitura por causa de um buraco",
+        "costume": "firme",
+        "teste": { "chance": 0.3 },
+        "sucesso": {
+          "texto": "Atenderam. Vieram na quinta, com caminhão e tudo. A rua foi para a janela como se fosse eclipse.",
+          "efeitos": { "eu.influencia": 1, "eu.popularidade": 3, "felicidade": 4 }
+        },
+        "fracasso": {
+          "texto": "O número do seu pedido tem treze algarismos. Você decorou, e isso foi tudo o que aconteceu com ele.",
+          "efeitos": { "felicidade": -2, "inteligencia": 0.5 }
+        }
+      },
+      {
+        "texto": "Comer o bolo",
+        "resumo": "comeu o bolo de aniversário de um buraco",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Era de cenoura. O buraco continua lá e já conhece o seu carro.",
+          "efeitos": { "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_cor_do_banco",
+    "idade": [18, 85],
+    "peso": 42,
+    "condicoes": { "pais.crenca": { "min": 58 }, "lugar.exterior": false },
+    "texto": "A praça vai ganhar um banco, e a prefeitura pôs uma caixa de papelão para o bairro votar na cor. Deu fila. Tem gente que voltou em casa para buscar os óculos.",
+    "resumo": "votou na cor de um banco de praça",
+    "escolhas": [
+      {
+        "texto": "Votar no verde",
+        "resumo": "votou no verde para o banco da praça",
+        "resultado": {
+          "texto": "Ganhou o verde, por onze votos. Você passa por ele quase todo dia e nunca passa sem olhar.",
+          "efeitos": { "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Fazer campanha pelo amarelo",
+        "resumo": "fez campanha por um banco amarelo",
+        "resultado": {
+          "texto": "Você perdeu e fez amizade com metade da fila. O amarelo ficou para as lixeiras, que ninguém tinha pensado em votar.",
+          "efeitos": { "eu.influencia": 1, "eu.popularidade": 3, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Perguntar quem conta os votos",
+        "resumo": "contou os votos da cor de um banco",
+        "resultado": {
+          "texto": "Entregaram a caixa a você. Foram duzentas e doze cores de caneta, um desenho de gato e nenhum voto em branco.",
+          "efeitos": { "inteligencia": 1, "eu.popularidade": 2, "felicidade": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_cartaz_da_vacina",
+    "idade": [20, 85],
+    "peso": 42,
+    "epoca": [1960, 2300],
+    "condicoes": { "pais.crenca": { "max": 42 }, "lugar.exterior": false },
+    "texto": "No posto de saúde, o cartaz diz que a vacina chegou. A sala está vazia. Na calçada, uma vizinha explica a outra, com muita certeza, uma coisa que ouviu de um cunhado.",
+    "resumo": "achou o posto de saúde vazio em dia de vacina",
+    "escolhas": [
+      {
+        "texto": "Tomar e sair com o algodão à vista",
+        "resumo": "tomou a vacina na frente da calçada inteira",
+        "costume": "firme",
+        "resultado": {
+          "texto": "As duas pararam de falar e olharam para o seu braço o dia todo. Na terça, a do cunhado foi, de lenço na cabeça, para ninguém ver.",
+          "efeitos": { "saude": 3, "eu.popularidade": 2, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Parar para conversar com as duas",
+        "resumo": "conversou na calçada do posto sobre a vacina",
+        "teste": { "atributo": "inteligencia", "dificuldade": 58 },
+        "sucesso": {
+          "texto": "Você perguntou mais do que respondeu. Entraram as três, e a do cunhado quis ir primeiro.",
+          "efeitos": { "saude": 3, "eu.influencia": 1, "felicidade": 3 }
+        },
+        "fracasso": {
+          "texto": "O cunhado, ao que parece, tinha resposta para tudo. Você voltou para casa com um chá na bolsa.",
+          "efeitos": { "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Deixar para outro dia",
+        "resumo": "deixou a vacina para outro dia",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Em julho, você passou uma semana de cama, ouvindo pela janela a vizinha explicar o que era.",
+          "efeitos": { "saude": -3, "felicidade": -1 }
+        }
+      }
+    ]
   }
 ]

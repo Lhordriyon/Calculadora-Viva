@@ -247,5 +247,78 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_relogio_que_anda_devagar",
+    "idade": [22, 80],
+    "peso": 13,
+    "epoca": [1955, 2045],
+    "condicoes": { "patrimonio": { "max": 300000 }, "renda": { "min": 9000 }, "eu.rastro": { "max": 5 } },
+    "texto": "Um homem de colete tocou a campainha e ofereceu um serviço que não está em panfleto nenhum: o relógio da luz passa a andar mais devagar. \"Metade da rua já fez\", disse, olhando para a outra metade.",
+    "resumo": "recebeu a oferta de um relógio de luz mais lento",
+    "escolhas": [
+      {
+        "texto": "Aceitar",
+        "resumo": "mandou mexer no relógio da luz",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Levou vinte minutos, com um arame e um alicate. A conta caiu pela metade. Desde então, quando a campainha toca, você olha primeiro pela janela.",
+          "efeitos": { "eu.rastro": 9, "custo": -1500, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Fechar o portão",
+        "resumo": "mandou embora quem mexia em relógio de luz",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele anotou alguma coisa num caderninho e foi para a casa ao lado. A sua conta veio igual. O sono também.",
+          "efeitos": { "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Perguntar quem já fez",
+        "resumo": "perguntou quem da rua tinha mexido no relógio da luz",
+        "resultado": {
+          "texto": "Ele não entrega cliente. Mas, naquela noite, você contou quantas varandas da rua dormiam com tudo aceso.",
+          "efeitos": { "inteligencia": 1, "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_recibos_do_primo",
+    "idade": [25, 75],
+    "peso": 13,
+    "epoca": [1970, 2300],
+    "condicoes": { "renda": { "min": 45000 }, "patrimonio": { "max": 5000000 }, "eu.rastro": { "max": 5 }, "semMarcas": ["servidor"] },
+    "texto": "Véspera de entregar o imposto de renda. No almoço, o primo de alguém ofereceu recibos de dentista em branco, a cem reais a folha. \"Todo mundo tem dente\", disse, e sorriu com os dele.",
+    "resumo": "recebeu a oferta de recibos falsos para o imposto",
+    "escolhas": [
+      {
+        "texto": "Comprar três folhas",
+        "resumo": "pôs recibos falsos de dentista no imposto de renda",
+        "resultado": {
+          "texto": "A restituição veio gorda, em junho. No papel, você fez três canais no mesmo mês. Na boca, continua doendo o mesmo dente.",
+          "efeitos": { "eu.rastro": 13, "dinheiro": 4200 }
+        }
+      },
+      {
+        "texto": "Declarar o que foi",
+        "resumo": "declarou o imposto de renda como foi",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Deu imposto a pagar. Você pagou em oito vezes, reclamou nas oito e nunca mais pensou no assunto.",
+          "efeitos": { "dinheiro": -900, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Aproveitar e marcar o dentista",
+        "resumo": "marcou o dentista por causa de um recibo falso",
+        "resultado": {
+          "texto": "O dente era de verdade, e o recibo também. Foi o único do almoço que passou o ano sem dor.",
+          "efeitos": { "dinheiro": -700, "saude": 2, "felicidade": 1 }
+        }
+      }
+    ]
   }
 ]

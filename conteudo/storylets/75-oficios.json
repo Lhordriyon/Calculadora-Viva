@@ -2107,7 +2107,7 @@
         "costume": "risco",
         "resultado": {
           "texto": "\"Caixas somem.\" Ele olhou para você com o mesmo medo que tinha do fiscal.",
-          "efeitos": {
+          "efeitos": { "eu.rastro": 12,
             "dinheiro": 6000,
             "eu.nome_no_oficio": -11,
             "felicidade": -3

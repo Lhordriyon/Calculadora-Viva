@@ -411,7 +411,7 @@
         "sucesso": {
           "texto": "Holdings, fundos e uma estrutura que nem o seu contador sabe desenhar. Funcionou, por enquanto.",
           "resumo": "driblou o imposto sobre fortunas",
-          "efeitos": { "felicidade": 1 }
+          "efeitos": { "eu.rastro": 16, "felicidade": 1 }
         },
         "fracasso": {
           "texto": "A estrutura caiu na primeira fiscalização. A multa veio com o tamanho da criatividade.",

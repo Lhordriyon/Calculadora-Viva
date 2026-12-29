@@ -1338,7 +1338,7 @@
         "sucesso": {
           "texto": "O contador achou deduções que nem a Receita sabia que existiam. Sobrou um dinheiro bom.",
           "resumo": "pagou menos imposto com um contador criativo",
-          "efeitos": { "dinheiro": 12000 }
+          "efeitos": { "eu.rastro": 10, "dinheiro": 12000 }
         },
         "fracasso": {
           "texto": "A Receita achou o contador antes de você achar outro. Veio a multa, com juros e com sermão.",

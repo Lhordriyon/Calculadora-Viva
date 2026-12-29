@@ -26,6 +26,9 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **O sorteio do dia a dia de volta** (I-422): as cenas com vez própria e os pesos levantados tinham deixado as vidas parecidas; a vez voltou ao tamanho certo.
 - **Respostas que não se repetem palavra por palavra** (I-424): casamento e batizado recusados, fofoca, Natal, luto e sonho que não veio.
 - **O diploma da saúde é da área** (I-425), e a vaga diz a profissão. A experiência que falhou no laboratório do conselho fica no relatório (I-426).
+- **A mesma cena demora mais a voltar** (I-427): a que você viveu numa das últimas vidas perde a prioridade. Na 5ª vida, menos repetição que na versão anterior.
+- **Dois segredos de casa** (I-428): a demissão escondida e o rádio da avó, que volta dez anos depois.
+- **O crime comum deixa rastro** (I-429) e a crença do país aparece na rua (I-430), com cinco cenas novas.
 
 ## O que funciona jogando · 28/12/2026
 
