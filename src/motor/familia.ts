@@ -681,6 +681,8 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   }
   // A concorrência já tinha nome: a notícia diz para onde foi quem estava lá.
   const saiu = antes && { antigo: antes.nome, porque: antes.vivo === false ? 'morreu' : antes.t['setor'] !== setor ? 'setor' : quebrou ? 'quebrou' : idadeDe(e, antes) >= RIVAL.idadeDeSair ? 'idade' : 'nova' };
+  // Quem já teve empresa e abre outra, anos depois, não lê de novo que "a concorrência agora tem nome": ela já teve.
+  const deVolta = !saiu && e.historico.some((h) => h.ref === 'regra:rival_chegou') ? 'Empresa nova, concorrência nova: a de antes ficou para trás.' : undefined;
   const en = pessoaDoTrabalho(e, c, 'rival', negocio);
   // Quem vem com a empresa não tem o ano da família (a saúde que anda): só o traço, o vínculo e o negócio.
   delete en.n['saude'];
@@ -690,13 +692,13 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
     e,
     c,
     'rival',
-    saiu ? 'rival_no_lugar' : 'rival_chegou',
+    saiu || deVolta ? 'rival_no_lugar' : 'rival_chegou',
     (reg) => {
       reg.push(...saida);
       chegar(e, 'rival', en, reg);
       assumir(reg);
     },
-    saiu ? { saida: SAIDA_DO_RIVAL[saiu.porque]!(saiu.antigo) } : {},
+    saiu ? { saida: SAIDA_DO_RIVAL[saiu.porque]!(saiu.antigo) } : deVolta ? { saida: deVolta } : {},
   );
 }
 

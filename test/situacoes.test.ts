@@ -211,7 +211,7 @@ describe('a concorrência', () => {
       const chegou = e.historico.filter((h) => h.ref === 'regra:rival_chegou').length;
       const lugar = e.historico.filter((h) => h.ref === 'regra:rival_no_lugar');
       expect(chegou).toBeLessThanOrEqual(1);
-      for (const h of lugar) expect(h.texto).toMatch(/morreu|ramo novo|fechou as portas|se aposentou|perdeu o lugar/);
+      for (const h of lugar) expect(h.texto).toMatch(/morreu|ramo novo|fechou as portas|se aposentou|perdeu o lugar|Empresa nova, concorrência nova/);
       trocas += lugar.length;
       const faladas = e.historico.filter((h) => h.ref === 'regra:rival_age' && !h.calada && !/versão da história|Um cliente antigo|avaliações|almoço do setor|preços|foto antiga/.test(h.texto)).map((h) => h.ano);
       for (let i = 1; i < faladas.length; i++) expect(faladas[i]! - faladas[i - 1]!).toBeGreaterThanOrEqual(4);
