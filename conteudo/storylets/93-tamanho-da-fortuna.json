@@ -140,7 +140,7 @@
       25,
       95
     ],
-    "peso": 3,
+    "peso": 7,
     "condicoes": {
       "patrimonio": {
         "min": 1000000000
@@ -498,7 +498,7 @@
       30,
       99
     ],
-    "peso": 8,
+    "peso": 17,
     "condicoes": {
       "patrimonio": {
         "min": 10000000000
@@ -548,7 +548,7 @@
       25,
       90
     ],
-    "peso": 3,
+    "peso": 7,
     "condicoes": {
       "patrimonio": {
         "min": 1000000000

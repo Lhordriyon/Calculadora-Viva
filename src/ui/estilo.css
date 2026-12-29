@@ -1783,11 +1783,11 @@ button {
   font-weight: 700;
 }
 
-.pessoa .visao.bom b {
+.pessoa .visao b.bom {
   color: var(--saude);
 }
 
-.pessoa .visao.ruim b {
+.pessoa .visao b.ruim {
   color: var(--ruim);
 }
 
@@ -2599,6 +2599,7 @@ button {
 .financas-nav { margin-bottom: 14px; }
 .financas-nav + * { margin-top: 14px; }
 .dinheiro-folha .meta { font-size: 16px; line-height: 1.4; }
+.dinheiro-folha .escolhas-origem + .meta { margin-top: 14px; }
 .financas-nav.cinco button { padding-inline: 4px; font-size: 13px; }
 .plano-da-pessoa { margin-block: 6px; }
 

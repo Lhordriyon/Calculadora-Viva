@@ -19,7 +19,7 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { AGON, PESO_DO_PROJETO, VEZ_DA_SITUACAO } from './regras.ts';
+import { AGON, PESO_DO_PROJETO, VEZ_DA_SITUACAO, VEZ_DAS_PESSOAS } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
@@ -208,7 +208,8 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     }
     const ator = quem;
     // Quem contou o segredo precisa ainda estar na vida para a revelação falar dela; sem isso, ela não acontece.
-    const comFonte = !item.fonte || e.entidades[item.fonte] !== undefined;
+    // (a mãe que morreu aos 45 estava à mesa aos 48, brigando pelo sal).
+    const comFonte = !item.fonte || (e.entidades[item.fonte] !== undefined && e.entidades[item.fonte]!.vivo !== false);
     // A comemoração de quem conseguiu, cinco anos depois, já não é comemoração: a história que tem prazo sai da fila.
     const nasceu = item.origem === null ? undefined : e.historico[item.origem]?.ano;
     if (s?.vence !== undefined && nasceu !== undefined && e.ano - nasceu > s.vence) {
@@ -269,6 +270,8 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
 
   // 4. Sorteio pelo ritmo da idade, entre eventos e iniciativas de personagens.
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;
-  const pool = [...candidatosDe(daIdade.filter((s) => !s.marco), e, memoria, 'diretor', () => false), ...dePersonagens];
-  return sortearPorSaliencia(e, pool);
+  // Quem está na sua vida e resolveu agir tem a vez dele: disputar com as centenas de cenas do mundo, uma por uma, fazia
+  // o pedido de padrinho, o segredo de família e a briga do casal não virem nunca (zero em 440 vidas).
+  if (dePersonagens.length > 0 && aleatorio(e.rng) < VEZ_DAS_PESSOAS) return sortearPorSaliencia(e, dePersonagens);
+  return sortearPorSaliencia(e, [...candidatosDe(daIdade.filter((s) => !s.marco), e, memoria, 'diretor', () => false), ...dePersonagens]);
 }

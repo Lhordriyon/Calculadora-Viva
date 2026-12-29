@@ -32,7 +32,7 @@
   {
     "id": "o_conselho_te_chama",
     "idade": [25, 90],
-    "peso": 3,
+    "peso": 6,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "patrimonio": { "max": 1000000000 }, "marcas": ["conquista_mercado"], "empresa.valor": true },

@@ -480,7 +480,13 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 6,
-    "texto": "{ator} lembrou {ator.lembranca} e, já que você é assim, pediu ajuda de novo: [o carro quebrou|o aluguel atrasou|a mãe {ator:dele|dela} precisa de um exame que o SUS marcou para março].",
+    "trechos": {
+      "aperto": [
+        { "se": { "ator.idade": { "max": 48 } }, "texto": "[o carro quebrou|o aluguel atrasou|a mãe {ator:dele|dela} precisa de um exame que o SUS marcou para março]" },
+        { "texto": "[o carro quebrou|o aluguel atrasou|o exame {ator:dele|dela} ficou marcado no SUS para março]" }
+      ]
+    },
+    "texto": "{ator} veio com a lembrança {ator.lembranca}. Já que você é assim, pediu ajuda de novo: {aperto}.",
     "resumo": "{ator} pediu ajuda de novo",
     "escolhas": [
       {
@@ -740,7 +746,7 @@
       },
       {
         "texto": "Responder com um obrigado",
-        "resumo": "respondeu {ator} com um {obrigado|obrigada}", "costume": "ausente",
+        "resumo": "respondeu a {ator} com um {obrigado|obrigada}", "costume": "ausente",
         "resultado": {
           "texto": "{Obrigado|Obrigada}. Ponto final. Os dois sabem o que ficou de fora.",
           "efeitos": { "ator.vinculo": -1 }
@@ -866,7 +872,13 @@
     "idade": [18, 95],
     "condicoes": { "marcaHa": [{ "marca": "ator.nao_apareceu", "max": 2 }], "semMarcas": ["ator.rompido"] },
     "tensao": 2,
-    "texto": "Você soube que {ator.quem} contou para a família que [esperou você toda sexta-feira|guardou o seu prato no domingo, por via das dúvidas|deixou o seu nome na portaria do hospital, para você subir direto]. Contou sem raiva, o que é pior.",
+    "trechos": {
+      "espera": [
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[deixou a cama do quarto dos fundos arrumada o mês inteiro|deixou o seu nome na portaria do hospital, para você subir direto|perguntava a hora de cada voo e de cada ônibus que chegava]" },
+        { "texto": "[esperou você toda sexta-feira|guardou o seu prato no domingo, por via das dúvidas|deixou o seu nome na portaria do hospital, para você subir direto]" }
+      ]
+    },
+    "texto": "Você soube que {ator.quem} contou para a família que {espera}. Contou sem raiva, o que é pior.",
     "resumo": "{ator.quem} contou que esperou por você",
     "escolhas": [
       {
@@ -874,7 +886,7 @@
         "resumo": "foi ver {ator.quem}, mesmo {atrasado|atrasada}", "costume": "presente",
         "resultado": {
           "texto": "Você chegou tarde, e {ator:ele|ela} disse que antes tarde. O abraço foi o mesmo de sempre, só que mais demorado.",
-          "efeitos": { "dinheiro": -200, "ator.vinculo": 6, "ator.magoa": -12 }
+          "efeitos": { "viagem": { "perto": 200, "longe": 1800 }, "ator.vinculo": 6, "ator.magoa": -12 }
         }
       },
       {

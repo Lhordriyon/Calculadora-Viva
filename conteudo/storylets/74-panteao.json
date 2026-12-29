@@ -396,6 +396,7 @@
     "perto": true,
     "onde": "qualquer",
     "apenasAgendado": true,
+    "vence": 4,
     "tensao": 2,
     "ator": [
       "mae",

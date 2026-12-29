@@ -187,7 +187,7 @@ describe('os grandes do país vivem (I-173)', () => {
   it('a fortuna de quem está na lista anda com o setor da empresa dela: a falta sobe, a sobra derruba', () => {
     const e = adulto(30, 100_000);
     const antes = maisRicosDoPais(e, c).lista[0]!;
-    expect(antes.de).toMatch(/^don[oa] de /);
+    expect(antes.de).toMatch(/^don[oa] d[oa] /);
     const setor = `setor_${antes.setor}`;
     e.entidades[setor]!.n['oferta'] = 70;
     const alta = maisRicosDoPais(e, c).lista.find((x) => x.nome === antes.nome)!.valor;

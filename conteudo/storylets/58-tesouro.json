@@ -39,7 +39,7 @@
     "condicoes": { "titulos": { "min": 5000 }, "pais.divida": { "min": 97 } },
     "repetivel": true,
     "intervalo": 6,
-    "peso": 9,
+    "peso": 150,
     "texto": "A dívida do governo chegou a {pais.divida}% do PIB, e o jornal da noite já fala em calote. Os {eu.titulos} que você emprestou ao governo valem menos na tela do banco do que ontem. O gerente, que nunca liga, ligou.",
     "resumo": "pensou em vender os títulos com o calote no noticiário",
     "escolhas": [

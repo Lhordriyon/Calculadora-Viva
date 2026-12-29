@@ -558,6 +558,11 @@
     "condicoes": { "curso": "negocios", "marcas": ["cursando"] }
   },
   {
+    "idade": [18, 40],
+    "texto": "Decorou [o prazo de cada recurso|um artigo que foi revogado na mesma semana|latim suficiente para irritar a família no almoço].",
+    "condicoes": { "curso": "direito", "marcas": ["cursando"] }
+  },
+  {
     "idade": [18, 25],
     "texto": "Reprovou em cálculo [uma vez|duas vezes|de novo] e passou a respeitar profundamente quem passou de primeira.",
     "condicoes": { "curso": "engenharia", "marcas": ["cursando"] }

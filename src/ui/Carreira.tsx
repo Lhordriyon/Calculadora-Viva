@@ -56,9 +56,12 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
   const [escolhida, setEscolhida] = useState<string | null>(null);
   const [saindo, setSaindo] = useState(false);
   const [verTodas, setVerTodas] = useState(false);
+  const curso = eu.q['formado'] ? (eu.t['curso'] ?? '') : '';
+  const daArea = (k: DefCarreira): boolean => curso !== '' && ([k.requisitos?.['curso']].flat().includes(curso) || ((k.area ?? []) as readonly string[]).includes(curso));
   const vagas = conteudo.mundo.carreiras
     .map((k) => ({ k, motivo: motivoParaNaoOperar(vida, conteudo, { tipo: 'candidatar', carreira: k.id }) }))
-    .sort((a, b) => Number(a.motivo !== null) - Number(b.motivo !== null) || b.k.salario[1] - a.k.salario[1]);
+    // As da área de quem estudou vêm primeiro: quem fez enfermagem não procura "ator" no alto da lista.
+    .sort((a, b) => Number(a.motivo !== null) - Number(b.motivo !== null) || Number(daArea(b.k)) - Number(daArea(a.k)) || b.k.salario[1] - a.k.salario[1]);
   const sel = vagas.find((v) => v.k.id === escolhida);
   // As fechadas pelo mesmo motivo viram uma linha só (o motivo à vista); "ver todas" abre a lista inteira.
   const fechadas = new Map<string, typeof vagas>();

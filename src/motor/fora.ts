@@ -9,7 +9,8 @@
 import type { Conteudo } from './conteudo.ts';
 import type { DefNacao } from './esquema.ts';
 import { ideologiaDe } from './nacoes.ts';
-import type { EstadoVida } from './tipos.ts';
+import { ganhar, perder } from './livro.ts';
+import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 /** O PIB por pessoa do Brasil no começo do jogo, em mil reais (a mesma fonte dos países). */
 const RENDA_DO_BRASIL = 59.6;
@@ -38,6 +39,24 @@ export const moraFora = (e: EstadoVida): boolean => Boolean(e.entidades['lugar']
 
 /** A cidade do Brasil a que quem joga responde: a em que mora ou, morando fora, a terra dele. */
 export const cidadeNoBrasil = (e: EstadoVida): string => (moraFora(e) ? e.entidades['eu']!.t['cidade_natal'] || 'São Paulo' : (e.entidades['lugar']?.nome ?? ''));
+
+/** Há uma fronteira entre quem joga e a pessoa: ela mora longe, e em outro país (sem cidade guardada, na terra da família). */
+export function temFronteira(e: EstadoVida, c: Conteudo, en: Entidade): boolean {
+  if (!en.q['mora_longe']) return false;
+  return en.t['cidade'] ? nacaoDaCidade(c, en.t['cidade'])?.id !== nacaoOndeMora(e, c)?.id : moraFora(e);
+}
+/** A marca `outro_pais` da pessoa acompanha a distância: a visita vira voo, e a passagem, outro preço. */
+export function acertarFronteira(e: EstadoVida, c: Conteudo, reg: Mudanca[], en: Entidade, causa: number | null): void {
+  if (temFronteira(e, c, en)) ganhar(e, reg, en.id, 'outro_pais', causa, 'distancia');
+  else if (en.q['outro_pais']) perder(e, reg, en.id, 'outro_pais', 'distancia');
+}
+/** A passagem para outro país custa isto diante da de dentro. */
+const PASSAGEM_LA_FORA = 2.8;
+/** Quanto custa ir ver a pessoa: perto, a condução; em outra cidade, a passagem; em outro país, o voo. */
+export function precoDaViagem(en: Entidade | undefined, v: { perto?: number | undefined; longe: number }): number {
+  if (!en?.q['mora_longe']) return v.perto ?? 0;
+  return en.q['outro_pais'] ? Math.round((v.longe * PASSAGEM_LA_FORA) / 100) * 100 : v.longe;
+}
 
 /** O preço das coisas sobe menos do que a renda: país rico é caro, mas nem tanto quanto é rico. */
 export const custoDeVidaDaNacao = (d: DefNacao): number => limitar(vezesOBrasil(d) ** 0.36, 0.7, 2.4);

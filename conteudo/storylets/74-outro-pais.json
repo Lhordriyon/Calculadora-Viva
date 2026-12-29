@@ -891,7 +891,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 5,
+    "peso": 10,
     "tensao": 1.5,
     "texto": "\"Você é de onde?\" Você respondeu o bairro de {cidade}. \"Não, de onde *mesmo*?\" Na fila, duas pessoas olharam para o chão.",
     "resumo": "ouviu lá fora que não era de lá",
@@ -1525,7 +1525,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 9,
+    "peso": 265,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O médico de {cidade} é ótimo e fala depressa. Você passou a responder em português quando está com sono. Um dia vai ser preciso escolher em que língua envelhecer.",

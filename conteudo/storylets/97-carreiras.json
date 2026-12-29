@@ -147,7 +147,7 @@
   },
   {
     "id": "ocorrencia_perigosa",
-    "peso": 6,
+    "peso": 10,
     "idade": [18, 60],
     "condicoes": { "carreira": ["policial", "bombeiro", "militar"] },
     "repetivel": true,
@@ -179,7 +179,7 @@
     ]
   },
   {
-    "id": "deploy_de_sexta", "peso": 4,
+    "id": "deploy_de_sexta", "peso": 15,
     "idade": [20, 65],
     "condicoes": { "carreira": ["programador", "cientista_dados"] },
     "repetivel": true,
@@ -211,7 +211,7 @@
     ]
   },
   {
-    "id": "proposta_em_dolar", "peso": 4,
+    "id": "proposta_em_dolar", "peso": 13,
     "idade": [22, 60],
     "condicoes": {
       "carreira": ["programador", "cientista_dados", "engenheiro", "arquiteto"],
@@ -241,7 +241,7 @@
     ]
   },
   {
-    "id": "aluno_impossivel", "peso": 12,
+    "id": "aluno_impossivel", "peso": 30,
     "idade": [22, 70],
     "condicoes": { "carreira": ["professor", "professor_universitario", "pesquisador"] },
     "repetivel": true,
@@ -268,7 +268,7 @@
     ]
   },
   {
-    "id": "pane_no_voo", "peso": 40,
+    "id": "pane_no_voo", "peso": 45,
     "idade": [24, 65],
     "condicoes": { "carreira": "piloto" },
     "texto": "Pane num motor a trinta e cinco mil pés, com duzentas pessoas a bordo. O copiloto olha para você.",
@@ -400,7 +400,7 @@
     ]
   },
   {
-    "id": "hit_viral", "peso": 2,
+    "id": "hit_viral", "peso": 4,
     "idade": [14, 60],
     "condicoes": { "carreira": ["cantor", "influenciador"] },
     "texto": "Um vídeo seu explodiu: vinte milhões de visualizações em dois dias. Gravadoras, marcas e um agente de cabelo estranho querem uma reunião.",
@@ -425,7 +425,7 @@
     ]
   },
   {
-    "id": "turne_nacional", "peso": 4,
+    "id": "turne_nacional", "peso": 10,
     "idade": [18, 70],
     "condicoes": { "carreira": "cantor", "nivel": { "min": 1 } },
     "texto": "Turnê por trinta cidades em quarenta dias. O empresário diz que é agora ou nunca; a sua garganta diz que é nunca.",
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "id": "papel_da_vida", "peso": 2,
+    "id": "papel_da_vida", "peso": 5,
     "idade": [16, 70],
     "condicoes": { "carreira": ["ator", "modelo"] },
     "texto": "Um diretor importante oferece o papel principal de um filme difícil: você precisa engordar vinte quilos e raspar a cabeça. Uma marca de cosméticos oferece o triplo por uma campanha.",
@@ -533,7 +533,7 @@
   },
   {
     "id": "cliente_perdeu_tudo",
-    "peso": 20,
+    "peso": 40,
     "idade": [22, 75],
     "condicoes": { "carreira": ["analista_investimentos", "bancario", "contador"] },
     "repetivel": true,
@@ -593,7 +593,7 @@
     ]
   },
   {
-    "id": "obra_atrasada", "peso": 8,
+    "id": "obra_atrasada", "peso": 16,
     "idade": [20, 70],
     "condicoes": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] },
     "repetivel": true,
@@ -620,7 +620,7 @@
     ]
   },
   {
-    "id": "promocao_em_outra_cidade", "peso": 6,
+    "id": "promocao_em_outra_cidade", "peso": 12,
     "idade": [25, 60],
     "condicoes": {
       "carreira": [
@@ -689,7 +689,7 @@
     ]
   },
   {
-    "id": "contrato_publicitario", "peso": 2,
+    "id": "contrato_publicitario", "peso": 5,
     "idade": [16, 85],
     "condicoes": { "fama": { "min": 40 } },
     "texto": "Uma marca de cerveja, ou de banco, ou de sandália, quer o seu rosto na campanha do ano. O cachê tem sete dígitos.",
@@ -715,6 +715,7 @@
   },
   {
     "id": "cancelado",
+    "peso": 3,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 30 } },
     "texto": "Um post seu de doze anos atrás voltou do túmulo. Em uma hora, você é o assunto mais falado do país, e não do jeito bom.",

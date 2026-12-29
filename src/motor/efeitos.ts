@@ -64,6 +64,12 @@ const jaMorreu = (e: EstadoVida, id: string): boolean => {
 const SALARIO_ESCRITO = 60_000;
 const AUMENTO_MAXIMO = 0.15;
 
+/** O que a pessoa recebeu de quem joga da última vez, pelo livro: o amigo que levou R$ 12 mil não acerta com R$ 3 mil. */
+function oQueLevou(e: EstadoVida, quem: string): number {
+  const m = e.historico.findLast((h) => h.mudancas?.some((x) => x.c === `${quem}.dinheiro` && x.p === 'eu' && (x.d ?? 0) > 0))?.mudancas;
+  return m?.find((x) => x.c === `${quem}.dinheiro` && x.p === 'eu')?.d ?? 0;
+}
+
 /** O aumento (ou o corte) de R$ 500 por mês escrito para um salário comum vale a mesma proporção num salário grande. */
 function noTamanhoDoSalario(d: number, renda: number): number {
   return renda <= SALARIO_ESCRITO ? d : Math.sign(d) * Math.max(Math.abs(d), Math.round(Math.min(Math.abs(d) / SALARIO_ESCRITO, AUMENTO_MAXIMO) * renda));
@@ -178,7 +184,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     const quem = e.entidades[de];
     if (quem && e.entidades[para] && !jaMorreu(e, de) && !jaMorreu(e, para)) {
       const disponivel = Math.max(0, de === 'eu' ? patrimonioDe(quem) : (quem.n['dinheiro'] ?? 0));
-      let valor = t.valor ?? disponivel * (t.fracao ?? 0);
+      let valor = t.devolve ? oQueLevou(e, de) : (t.valor ?? disponivel * (t.fracao ?? 0));
       if (t.max !== undefined) valor = Math.min(valor, t.max);
       valor = Math.round(Math.min(valor, disponivel) / 50) * 50;
       if (valor > 0) {

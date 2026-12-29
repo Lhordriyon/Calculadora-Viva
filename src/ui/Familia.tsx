@@ -118,6 +118,8 @@ const HUMOR: Record<Humor, { m: string; f: string; tom: 'ruim' | 'bom' | 'saudad
 };
 
 const DOI: ReadonlySet<string> = new Set(VISOES_RUINS);
+/** Cada opinião tem a sua cor: "sumido, mas um orgulho" não é vermelho inteiro. */
+const tom = (visao: string): string => (DOI.has(visao) ? 'ruim' : 'bom');
 
 /** "Acha você generosa, mas sumida", e o porquê da primeira opinião que tem um. */
 function Opiniao({ vida, id, en }: { vida: EstadoVida; id: string; en: Entidade }) {
@@ -129,12 +131,12 @@ function Opiniao({ vida, id, en }: { vida: EstadoVida; id: string; en: Entidade 
   const porque = ops.map((o) => porqueDe(vida, id, en, o)).find(Boolean);
   return (
     <>
-      <p class={`visao ${DOI.has(a!.visao) ? 'ruim' : 'bom'}`}>
-        Acha você <b>{ROTULO_DA_VISAO[a!.visao][g]}</b>
+      <p class="visao">
+        Acha você <b class={tom(a!.visao)}>{ROTULO_DA_VISAO[a!.visao][g]}</b>
         {b && (
           <>
             {liga}
-            <b>{ROTULO_DA_VISAO[b.visao][g]}</b>
+            <b class={tom(b.visao)}>{ROTULO_DA_VISAO[b.visao][g]}</b>
           </>
         )}
         .

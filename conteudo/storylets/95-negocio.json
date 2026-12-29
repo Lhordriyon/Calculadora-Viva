@@ -78,7 +78,7 @@
   {
     "id": "caixa_sobrando",
     "idade": [20, 95],
-    "peso": 12,
+    "peso": 18,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "empresa.caixa": { "min": 3000000 }, "empresa.lucro": { "min": 0 }, "empresa.retirada": { "max": 0.2 } },
@@ -150,7 +150,7 @@
   {
     "id": "greve_do_piso",
     "idade": [20, 95],
-    "peso": 90,
+    "peso": 95,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "empresa.salario": "piso", "empresa.funcionarios": { "min": 12 } },
@@ -178,7 +178,7 @@
   {
     "id": "o_recall",
     "idade": [20, 95],
-    "peso": 4,
+    "peso": 12,
     "condicoes": { "empresa.preco": "premium", "empresa.qualidade": { "max": 48 } },
     "texto": "Um lote {empresa:do|da} {empresa} voltou com defeito, e alguém filmou. O vídeo tem mais visualizações que a sua propaganda.",
     "resumo": "teve um lote com defeito filmado",
@@ -454,7 +454,7 @@
   {
     "id": "a_licitacao",
     "idade": [25, 95],
-    "peso": 3,
+    "peso": 4,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "cargo": ["prefeito", "governador", "presidente"], "empresa.valor": { "min": 100000 } },

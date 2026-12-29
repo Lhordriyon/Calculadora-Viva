@@ -481,7 +481,7 @@
     "id": "capa_de_revista",
     "idade": [25, 95],
     "condicoes": { "empresa.valor": { "min": 5000000000 } },
-    "peso": 90,
+    "peso": 200,
     "texto": "Uma revista de negócios pôs você na capa: {empresa:o|a} {empresa} passou de R$ 5 bilhões. [Seu tio imprimiu a capa e emoldurou.|O grupo da família mandou figurinha de unicórnio.|Um ex-professor mandou mensagem dizendo que sempre soube.]",
     "resumo": "virou capa de revista com a própria empresa",
     "escolhas": [
@@ -535,7 +535,7 @@
     "valores": { "preco": 20000 },
     "idade": [22, 85],
     "condicoes": { "empresa.lucro": { "max": -1 }, "empresa.valor": { "min": 20000 } },
-    "peso": 2,
+    "peso": 3,
     "repetivel": true,
     "intervalo": 6,
     "texto": "O balanço d{empresa:o|a} {empresa} fechou no vermelho: [um ano ruim|um contrato que deu errado|uma aposta que não pagou]. O contador pergunta se você quer cortar ou insistir.",
@@ -614,7 +614,7 @@
       "empresa.tracao": { "min": 8 },
       "marcas": ["pais.expansao"]
     },
-    "peso": 3,
+    "peso": 5,
     "texto": "Com o país crescendo, {empresa:o|a} {empresa} pode [abrir filial em outra capital|começar a exportar|comprar a concorrente pequena do bairro]. Precisa de dinheiro e de coragem, nessa ordem.",
     "resumo": "teve a chance de expandir a empresa na economia aquecida",
     "escolhas": [
@@ -728,7 +728,7 @@
     "id": "safra_da_fazenda",
     "idade": [20, 85],
     "condicoes": { "empresa.setor": "agro", "empresa.valor": true },
-    "peso": 3,
+    "peso": 10,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Choveu na hora certa e {empresa:o|a} {empresa} bateu recorde de safra. [O preço da saca subiu junto.|O silo encheu antes do previsto.|O vizinho veio perguntar o segredo.]",

@@ -43,7 +43,7 @@
     "id": "joelho_da_pelada",
     "idade": [28, 65],
     "condicoes": { "marcaHa": [{ "marca": "pelada", "min": 3 }] },
-    "peso": 3,
+    "peso": 20,
     "texto": "Numa dividida boba na pelada, o joelho fez um barulho que ninguém quer ouvir. O ortopedista olha a ressonância e pergunta, sem levantar os olhos: \"quantos anos você tem mesmo?\"",
     "resumo": "machucou o joelho na pelada",
     "escolhas": [
@@ -122,7 +122,7 @@
     "id": "assembleia_do_predio",
     "idade": [25, 85],
     "condicoes": { "marcas": ["reclamou_condominio"], "semMarcas": ["sindico"] },
-    "peso": 8,
+    "peso": 45,
     "texto": "Na assembleia do condomínio, ninguém quis ser síndico. Alguém lembrou que você \"entende de regimento\" desde o e-mail do vizinho. Todos os olhos viraram para você.",
     "resumo": "foi indicad{o|a} para síndic{o|a} do prédio",
     "escolhas": [
@@ -360,7 +360,7 @@
     "id": "compativel_para_medula",
     "idade": [20, 60],
     "condicoes": { "marcaHa": [{ "marca": "doador", "min": 2 }] },
-    "peso": 2,
+    "peso": 25,
     "texto": "O hemocentro ligou: você é compatível para doar medula para alguém que não conhece, em outro estado. A chance de isso acontecer era de uma em cem mil.",
     "resumo": "descobriu que era compatível para doar medula a um desconhecido",
     "escolhas": [
@@ -928,7 +928,7 @@
     "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
-    "peso": 500,
+    "peso": 1000,
     "texto": "O nome de quem já não está na sua vida continua no seu braço, em letra cursiva. Toda vez que você pega o ônibus de manga curta, alguém pergunta.",
     "resumo": "teve que decidir o que fazer com a tatuagem do ex",
     "escolhas": [

@@ -67,7 +67,7 @@
       18,
       75
     ],
-    "peso": 15,
+    "peso": 130,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -188,7 +188,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 105,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -248,7 +248,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 45,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -310,7 +310,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 50,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -441,7 +441,7 @@
       18,
       75
     ],
-    "peso": 7,
+    "peso": 55,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -516,7 +516,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 30,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -576,7 +576,7 @@
       18,
       75
     ],
-    "peso": 7,
+    "peso": 30,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -636,7 +636,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 215,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -710,7 +710,7 @@
       18,
       75
     ],
-    "peso": 7,
+    "peso": 40,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -772,7 +772,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 30,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -834,7 +834,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 35,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -894,7 +894,7 @@
       18,
       75
     ],
-    "peso": 7,
+    "peso": 25,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -960,7 +960,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 70,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1021,7 +1021,7 @@
       18,
       75
     ],
-    "peso": 7,
+    "peso": 20,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1159,7 +1159,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 15,
+    "peso": 50,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1221,7 +1221,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 22,
+    "peso": 110,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1284,7 +1284,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 15,
+    "peso": 20,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1405,7 +1405,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 15,
+    "peso": 160,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1465,7 +1465,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 15,
+    "peso": 195,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1537,7 +1537,7 @@
       18,
       75
     ],
-    "peso": 31,
+    "peso": 40,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1612,7 +1612,7 @@
       18,
       75
     ],
-    "peso": 77,
+    "peso": 175,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1674,7 +1674,7 @@
       18,
       75
     ],
-    "peso": 90,
+    "peso": 3000,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1877,7 +1877,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 40,
+    "peso": 105,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1938,7 +1938,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 14,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2001,7 +2001,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 15,
+    "peso": 525,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2123,7 +2123,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 15,
+    "peso": 60,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2200,7 +2200,7 @@
       18,
       75
     ],
-    "peso": 13,
+    "peso": 150,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2273,7 +2273,7 @@
       18,
       75
     ],
-    "peso": 15,
+    "peso": 25,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2403,7 +2403,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 15,
+    "peso": 170,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2525,7 +2525,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 45,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2943,7 +2943,7 @@
       45
     ],
     "onde": "qualquer",
-    "peso": 7,
+    "peso": 25,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -3136,7 +3136,7 @@
       40
     ],
     "onde": "qualquer",
-    "peso": 90,
+    "peso": 225,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -3325,7 +3325,7 @@
       24,
       62
     ],
-    "peso": 20,
+    "peso": 100,
     "tensao": 2,
     "condicoes": {
       "carreira": true,
@@ -3680,7 +3680,7 @@
       "marcas": [
         "formado"
       ],
-      "curso": "negocios",
+      "curso": "direito",
       "renda": {
         "max": 110000
       },
@@ -3692,7 +3692,7 @@
         "herdeiro_negocio"
       ]
     },
-    "texto": "Na festa de cinco anos da turma, um virou contador, outro delegado, e a que sentava na última fila é juíza. Todos perguntam o que você faz, com um interesse que dói um pouco.",
+    "texto": "Na festa de cinco anos da turma, um virou delegado, outra defende gente que você viu no jornal, e a que sentava na última fila é juíza. Todos perguntam o que você faz, com um interesse que dói um pouco.",
     "resumo": "reencontrou a turma da faculdade",
     "escolhas": [
       {
@@ -3755,13 +3755,13 @@
         }
       },
       {
-        "texto": "Pôr as contas dos outros em ordem",
-        "resumo": "foi trabalhar como contador{|a}",
+        "texto": "Pedir uma causa à colega do jornal",
+        "resumo": "pediu uma causa a uma colega da turma e virou advogad{o|a}",
         "resultado": {
-          "texto": "O primeiro cliente trouxe tudo numa sacola. Você separou por cor e sentiu uma paz que não contou a ninguém.",
+          "texto": "Ela mandou a menor que tinha: um muro, dois vizinhos e uma mangueira. Você ganhou o muro. A mangueira ficou com os dois.",
           "efeitos": {
-            "emprego": "contador",
-            "felicidade": 1.5
+            "emprego": "advogado",
+            "felicidade": 2
           }
         }
       },
@@ -3780,13 +3780,72 @@
     ]
   },
   {
+    "id": "o_diploma_de_contas",
+    "onde": "qualquer",
+    "idade": [23, 48],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": {
+      "marcas": ["formado"],
+      "curso": "negocios",
+      "renda": { "max": 110000 },
+      "cargo": false,
+      "semMarcas": ["aposentado", "empreendedor", "socio", "herdeiro_negocio"]
+    },
+    "texto": "Na festa de cinco anos da turma de administração, a conta do bar veio errada, e onze pessoas perceberam ao mesmo tempo. Enquanto discutiam os dez por cento, três perguntaram o que você anda fazendo.",
+    "resumo": "reencontrou a turma de administração",
+    "escolhas": [
+      {
+        "texto": "Pôr as contas dos outros em ordem",
+        "resumo": "foi trabalhar como contador{|a}",
+        "resultado": {
+          "texto": "O primeiro cliente trouxe tudo numa sacola. Você separou por cor e sentiu uma paz que não contou a ninguém.",
+          "efeitos": { "emprego": "contador", "felicidade": 1.5 }
+        }
+      },
+      {
+        "texto": "Aceitar a mesa ao lado, no banco",
+        "resumo": "foi trabalhar no banco de uma colega de turma",
+        "resultado": {
+          "texto": "Ela ensinou o sistema, o atalho e a quem não emprestar. A terceira lista era a mais comprida.",
+          "efeitos": { "emprego": "bancario", "marcas": ["clt"], "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Tentar a gestora do que sentava na frente",
+        "resumo": "tentou vaga numa gestora de investimentos",
+        "costume": "risco",
+        "teste": { "atributo": "inteligencia", "dificuldade": 74 },
+        "sucesso": {
+          "texto": "A entrevista foi uma conta de padaria com três pegadinhas. Você achou quatro. Deram a vaga e tiraram uma.",
+          "resumo": "passou na prova da gestora e foi cuidar do dinheiro dos outros",
+          "efeitos": { "emprego": "analista_investimentos", "marcas": ["clt"], "felicidade": 4 }
+        },
+        "fracasso": {
+          "texto": "A entrevista foi uma conta de padaria com três pegadinhas. Você achou duas e ficou devendo um pão.",
+          "resumo": "não passou na prova da gestora",
+          "efeitos": { "felicidade": -2, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Dizer que está bem assim",
+        "resumo": "disse à turma de administração que estava bem",
+        "costume": "firme",
+        "resultado": {
+          "texto": "E, enquanto dizia, reparou que era verdade. Dividiram a conta por onze. Faltou um real, e ninguém quis saber de quem.",
+          "efeitos": { "felicidade": 2.5, "eu.nome_no_oficio": 2 }
+        }
+      }
+    ]
+  },
+  {
     "id": "o_diploma_de_engenharia",
     "onde": "qualquer",
     "idade": [
       23,
       48
     ],
-    "peso": 12,
+    "peso": 30,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -3979,7 +4038,7 @@
       23,
       48
     ],
-    "peso": 12,
+    "peso": 25,
     "tensao": 2,
     "condicoes": {
       "marcas": [

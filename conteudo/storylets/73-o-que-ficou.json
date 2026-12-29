@@ -18,7 +18,7 @@
       "onde_ele_estava": [
         { "se": { "idade": { "max": 15 } }, "texto": "[A redação era sobre a família. Você escreveu {ator} no presente, e a professora não corrigiu.|No meio do recreio, alguém riu igual a {ator}, e você foi sentar no banheiro.]" },
         { "se": { "ator.vinculo": { "max": 45 } }, "texto": "[Num domingo, alguém na rua andava igual a {ator}. Você apertou o passo para alcançar, e não era.|Num domingo, você achou uma mensagem de {ator} que nunca respondeu. Eram duas linhas.]" },
-        { "texto": "[Domingo, fila do mercado. Tocou uma música que era {ator:dele|dela}, e você largou o carrinho no corredor do arroz.|Num domingo qualquer, você pôs um prato a mais na mesa: o de {ator}. Ficou olhando para ele até a comida esfriar.]" }
+        { "texto": "[Domingo, fila do mercado. Tocou a música de {ator}, e você largou o carrinho no corredor do arroz.|Num domingo qualquer, você pôs um prato a mais na mesa: o de {ator}. Ficou olhando para ele até a comida esfriar.|Você foi ligar para contar uma novidade a {ator}. O dedo já estava no nome.|Achou um bilhete de {ator} dentro de um livro, marcando a página trinta. Você nunca soube se era para você.]" }
       ]
     },
     "texto": "{onde_ele_estava} O luto que você adiou tinha guardado o lugar na fila.",
@@ -28,7 +28,8 @@
         "texto": "Chorar ali mesmo",
         "resumo": "chorou por {ator} no meio de um domingo",
         "resultado": {
-          "texto": "Uma desconhecida ofereceu um lenço e não perguntou nada. Você dormiu a noite inteira pela primeira vez em muito tempo.",
+          "texto": "[Uma desconhecida ofereceu um lenço e não perguntou nada.|Foram vinte minutos, no relógio. Depois, uma fome enorme.|Um menino perguntou à mãe por que gente grande chora. A mãe disse: “Porque dá”.] Você dormiu a noite inteira pela primeira vez em muito tempo.",
+          "repete": "Você já sabia que era assim: vem, dói e passa a mão na cabeça. Desta vez, não teve vergonha.",
           "efeitos": {
             "felicidade": 4,
             "saude": 2
@@ -39,7 +40,8 @@
         "texto": "Levar flores",
         "resumo": "levou flores para {ator}",
         "resultado": {
-          "texto": "Você contou as novidades em voz baixa. Eram muitas. Devia ter começado antes.",
+          "texto": "[Você contou as novidades a {ator} em voz baixa. Eram muitas. Devia ter começado antes.|Você levou as flores erradas, as que {ator} dizia que tinham cheiro de velório. Riu sozinh{o|a}, e foi a primeira vez.]",
+          "repete": "Outras flores, outro nome, a mesma torneira para encher o vaso. Você já sabia onde ficava.",
           "efeitos": {
             "felicidade": 2.5,
             "dinheiro": -80
@@ -85,7 +87,7 @@
     "condicoes": {
       "ator.vivo": false
     },
-    "texto": "Procurando um cobertor, você achou {ator:o casaco|o lenço} de {ator}. [Ainda tem cheiro.|No bolso da memória, tudo no lugar.] [O frio esperou um pouco.|Você fechou o armário devagar.|O cobertor ficou para depois.]",
+    "texto": "[Procurando um cobertor, você achou {ator:o casaco|o lenço} de {ator}. Ainda tem cheiro. O cobertor ficou para depois.|Na faxina de fim de ano, no fundo da última gaveta, estava {ator:o casaco|o lenço} de {ator}. A faxina parou ali.|A traça comeu meio armário e deixou {ator:o casaco|o lenço} de {ator} inteiro. Nem ela teve coragem.|O frio chegou antes da hora, e a primeira coisa que a sua mão achou foi {ator:o casaco|o lenço} de {ator}.]",
     "resumo": "achou no armário o que guardou de {ator}",
     "escolhas": [
       {
@@ -552,7 +554,7 @@
         }
       ]
     },
-    "peso": 6,
+    "peso": 13,
     "tensao": 2,
     "texto": "Chegou uma carta do hemocentro, sem nome, como manda a regra: \"a bolsa daquele dia foi para uma cirurgia. Hoje fiz sete anos. A minha mãe que está escrevendo\".",
     "resumo": "recebeu a carta de quem ganhou o seu sangue",
@@ -606,7 +608,7 @@
         "escreveu_memorias"
       ]
     },
-    "peso": 8,
+    "peso": 35,
     "tensao": 2,
     "texto": "Alguém da família achou o caderno das suas memórias e leu inteiro, numa noite. De manhã, veio com uma pergunta só: \"por que você nunca me contou a página quarenta?\"",
     "resumo": "teve as próprias memórias lidas pela família",

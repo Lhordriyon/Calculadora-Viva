@@ -11,6 +11,7 @@ import type { Conteudo } from '../motor/conteudo.ts';
 import type { EstadoVida, MemoriaJogador } from '../motor/tipos.ts';
 import type { Comando, Gravacao } from '../motor/caminho.ts';
 import { migrarFinanciamentos } from '../motor/bens.ts';
+import { nomeDoCurso } from '../motor/faculdade.ts';
 import { migrarNetos } from '../motor/netos.ts';
 import { migrarExterior } from '../motor/diplomacia.ts';
 import { refazerSeMudou } from '../motor/storylets.ts';
@@ -251,6 +252,12 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
   if (quemJoga && quemJoga.n['popularidade'] === undefined) quemJoga.n['popularidade'] = 50;
   if (quemJoga && quemJoga.n['nome_no_oficio'] === undefined) quemJoga.n['nome_no_oficio'] = 50;
   if (quemJoga && quemJoga.n['notas'] === undefined) quemJoga.n['notas'] = 50;
+  // Direito era a mesma área de Administração, e quem fazia uma virava advogado da outra: cada um fica no seu curso.
+  if (quemJoga?.t['curso'] === 'negocios' && (['advogado', 'juiz', 'delegado'].includes(quemJoga.t['carreira'] ?? '') || nomeDoCurso(v) === 'direito')) {
+    quemJoga.t['curso'] = 'direito';
+    const m = v.historico.findLast((h) => h.mudancas?.some((x) => x.c === 'eu.curso'))?.mudancas?.findLast((x) => x.c === 'eu.curso');
+    if (m) m.t = 'direito';
+  }
   // Save de antes do país em números: o PIB e a população do ano, projetados sem sorteio.
   iniciarNumeros(v);
   // Antes do mundo lá fora, não havia países de fora nem dólar: eles chegam como os dados os descrevem.

@@ -76,6 +76,8 @@ const PESSOA: Record<string, DefCampo> = {
   sem_contato: { tipo: 'num', sistema: 'relacoes', limites: [0, 99] },
   /** 1 para quem mora longe porque foi embora da cidade onde você está. */
   saiu_daqui: { tipo: 'num', sistema: 'relacoes', derivado: true },
+  /** Há quantos anos acabou o último plano da pessoa, dando certo ou não (99 se faz mais de três, ou nunca teve). */
+  plano_ha: { tipo: 'num', sistema: 'relacoes', derivado: true },
   /** O que a pessoa ama (GOSTOS), tirado do nome e do nascimento: o presente certo, o programa junto. */
   gosto: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** O papel da pessoa, sem o número (a mãe, o irmão, o amigo): a frase que só serve para um deles. */
@@ -1066,6 +1068,13 @@ export function quemE(id: string, en: Entidade): string {
 }
 
 /** Quem mora longe porque foi embora daqui (e não porque você foi): conhece a cidade, e vem ver o que sobrou dela. */
+function planoHa(e: EstadoVida, id: string): number {
+  for (let i = e.historico.length - 1; i >= 0 && e.ano - e.historico[i]!.ano <= 3; i--) {
+    const h = e.historico[i]!;
+    if (h.ator === id && (h.ref === 'regra:plano_deu' || h.ref === 'regra:plano_nao')) return e.ano - h.ano;
+  }
+  return 99;
+}
 function saiuDaqui(e: EstadoVida, en: Entidade): boolean {
   const longe = en.q['mora_longe'];
   if (!longe) return false;
@@ -1201,6 +1210,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return ent === 'eu' ? beneficioDe(en) / 12 : undefined;
       case 'heranca':
         return ent === 'eu' ? herancaRecente(e, en) : undefined;
+      case 'plano_ha':
+        return planoHa(e, ent);
       case 'saiu_daqui':
         return saiuDaqui(e, en) ? 1 : 0;
       case 'na_conta':

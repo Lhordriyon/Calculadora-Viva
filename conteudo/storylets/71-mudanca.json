@@ -131,7 +131,7 @@
         "resumo": "largou tudo e foi ver {ator.quem} no hospital", "costume": "presente",
         "resultado": {
           "texto": "Você chegou com a roupa do corpo. {ator} reclamou do preço da passagem durante dez minutos, sem soltar a sua mão.",
-          "efeitos": { "dinheiro": -2600, "rendaFator": 0.98, "ator.vinculo": 14, "ator.saude": 4, "ator.sem_contato": { "definir": 0 } }
+          "efeitos": { "viagem": { "longe": 2600 }, "rendaFator": 0.98, "ator.vinculo": 14, "ator.saude": 4, "ator.sem_contato": { "definir": 0 } }
         }
       },
       {

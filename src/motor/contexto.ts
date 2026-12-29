@@ -35,6 +35,16 @@ function formatar(ent: string, campo: string, v: number | string | boolean | und
   return String(Math.round(v));
 }
 
+/**
+ * O trecho de cada nome escolhido agora, antes de os efeitos da cena mexerem no estado: quem começa a guardar para a
+ * aposentadoria lê que começou (a marca que a cena dá já dizia que ele tinha voltado ao plano), e quem leva o remorso ao
+ * cemitério lê o pedido de desculpas que o tira.
+ */
+export function fixarTrechos(e: EstadoVida, trechos: Storylet['trechos'], ator: string | undefined): Storylet['trechos'] {
+  if (!trechos) return undefined;
+  return Object.fromEntries(Object.entries(trechos).map(([nome, lista]) => [nome, [lista.find((t) => atende(t.se, e, ator)) ?? lista[lista.length - 1]!]]));
+}
+
 export function contexto(e: EstadoVida, op: OpcoesContexto = {}): ContextoTexto {
   const eu = e.entidades['eu']!;
   const quem = (ent: string): string => op.apelidos?.[ent] ?? (ent === CACULA ? caculaDe(e) : entidadeDe(ent, op.ator));

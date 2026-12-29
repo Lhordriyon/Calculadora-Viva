@@ -489,6 +489,7 @@
             "tecnologia",
             "educacao",
             "negocios",
+            "direito",
             "engenharia"
           ]
         },
@@ -515,6 +516,7 @@
             "tecnologia",
             "artes",
             "negocios",
+            "direito",
             "engenharia"
           ]
         },
@@ -1208,7 +1210,7 @@
       "marcas": [
         "cursando"
       ],
-      "curso": "negocios",
+      "curso": "direito",
       "marcaHa": [
         {
           "marca": "cursando",
@@ -1272,6 +1274,54 @@
     ],
     "marco": true, "dourado": false,
     "onde": "qualquer"
+  },
+  {
+    "id": "a_empresa_de_mentira",
+    "marco": true,
+    "dourado": false,
+    "onde": "qualquer",
+    "idade": [17, 70],
+    "peso": 12,
+    "tensao": 2,
+    "condicoes": { "marcas": ["cursando"], "curso": "negocios", "marcaHa": [{ "marca": "cursando", "max": 3 }] },
+    "texto": "Trabalho do semestre: abrir uma empresa de verdade por trinta dias. A turma votou, e deu brigadeiro. No vigésimo dia, faltam quarenta reais no caixa, e o caixa é você.",
+    "resumo": "cuidou do caixa de uma empresa de brigadeiro da faculdade",
+    "escolhas": [
+      {
+        "texto": "Refazer a conta, nota por nota",
+        "resumo": "achou os quarenta reais do brigadeiro nota por nota",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Às duas da manhã, apareceu: o leite condensado tinha sido pago duas vezes. O professor usou o erro na aula seguinte, com o seu nome, e era elogio.",
+          "efeitos": { "eu.notas": 9, "felicidade": 2, "saude": -0.5 }
+        }
+      },
+      {
+        "texto": "Completar do seu bolso e calar",
+        "resumo": "completou do bolso o caixa do brigadeiro",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O balanço fechou redondo. “Redondo demais”, disse o professor, e deu nove olhando para você por cima dos óculos.",
+          "efeitos": { "eu.notas": 6, "dinheiro": -40, "felicidade": -0.5 }
+        }
+      },
+      {
+        "texto": "Apresentar o balanço com o furo",
+        "resumo": "apresentou o balanço do brigadeiro com o furo",
+        "costume": "firme",
+        "teste": { "atributo": "inteligencia", "dificuldade": 62 },
+        "sucesso": {
+          "texto": "Você começou pelo furo. A banca parou de olhar para o relógio. No fim, uma professora perguntou se você queria estágio.",
+          "resumo": "ganhou a banca mostrando o furo no caixa do brigadeiro",
+          "efeitos": { "eu.notas": 11, "felicidade": 4, "eu.popularidade": 1 }
+        },
+        "fracasso": {
+          "texto": "“E os quarenta reais?” Foi a primeira pergunta, a segunda e a última.",
+          "resumo": "não soube explicar o furo no caixa do brigadeiro",
+          "efeitos": { "eu.notas": 2, "felicidade": -1.5 }
+        }
+      }
+    ]
   },
   {
     "id": "a_aula_que_desandou",

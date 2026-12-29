@@ -98,6 +98,7 @@
   },
   {
     "id": "cursinho_comunitario",
+    "peso": 4,
     "idade": [16, 19],
     "condicoes": { "classe_origem": { "max": 2 }, "semMarcas": ["cursando", "formado"] },
     "texto": "Um cursinho popular abriu inscrições no centro comunitário: professores voluntários, apostila xerocada e aula à noite.",
@@ -123,6 +124,7 @@
   },
   {
     "id": "intercambio_pago",
+    "peso": 4,
     "idade": [15, 19],
     "condicoes": { "classe_origem": { "min": 3 }, "mae.vivo": true, "mae.dinheiro": { "min": 80000 }, "semMarcas": ["fala_ingles"] },
     "texto": "{mae} acha que um ano fora vai te fazer bem. \"Inglês fluente, maturidade, currículo.\" O pacote de intercâmbio custa o preço de um carro.",
@@ -369,6 +371,7 @@
   },
   {
     "id": "dizimo",
+    "peso": 5,
     "idade": [22, 70],
     "condicoes": { "algumaMarca": ["grupo_da_igreja"], "renda": { "min": 15000 } },
     "texto": "O pastor falou de dízimo três domingos seguidos olhando para você. {sinal}",
@@ -474,7 +477,7 @@
     ]
   },
   {
-    "id": "sair_de_casa_cedo", "peso": 2,
+    "id": "sair_de_casa_cedo", "peso": 7,
     "idade": [16, 19],
     "condicoes": { "familia": "conflituosa", "semMarcas": ["independente"] },
     "texto": "Em casa, cada jantar vira briga. Um amigo oferece o quarto dos fundos por um preço camarada.",
@@ -500,6 +503,7 @@
   },
   {
     "id": "pais_separados_natal",
+    "peso": 4,
     "idade": [8, 40],
     "condicoes": { "marcas": ["pais_separados"], "mae.vivo": true, "pai.vivo": true },
     "repetivel": true,
@@ -530,7 +534,7 @@
     "ator": ["mae", "pai"],
     "idade": [22, 38],
     "condicoes": { "ator.dono_do_negocio": true },
-    "peso": 3,
+    "peso": 4,
     "texto": "{ator.quem} quer passar o negócio adiante: \"ser {ator.ocupacao} não é só trabalho, é o nome da família\".",
     "resumo": "teve a chance de assumir o negócio da família",
     "escolhas": [
@@ -578,7 +582,7 @@
   },
   {
     "id": "negocio_em_crise",
-    "peso": 90,
+    "peso": 120,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
@@ -684,7 +688,7 @@
   },
   {
     "id": "cofrinho_cheio",
-    "peso": 90, "idade": [9, 15],
+    "peso": 3000, "idade": [9, 15],
     "condicoes": { "cofrinho": { "min": 3 } },
     "texto": "O cofrinho de porquinho não fecha mais. Você chacoalha e ouve o barulho mais bonito do mundo.",
     "resumo": "encheu o primeiro cofrinho",
@@ -719,7 +723,7 @@
     "onde": "qualquer",
     "idade": [16, 70],
     "condicoes": { "paquera": { "min": 2 }, "semMarcas": ["namoro"] },
-    "peso": 3,
+    "peso": 6,
     "texto": "Das saídas dos últimos tempos, uma conversa continuou. E continuou. Já tem piada interna, música de vocês d{nos:ois|uas} e uma pessoa perguntando \"o que nós somos?\".",
     "resumo": "conheceu alguém especial",
     "escolhas": [
@@ -753,6 +757,7 @@
   },
   {
     "id": "aprovado_concurso_estudo",
+    "peso": 2,
     "idade": [20, 58],
     "condicoes": { "concurso": { "min": 3 }, "semMarcas": ["servidor"] },
     "repetivel": true,
@@ -950,7 +955,7 @@
     ]
   },
   {
-    "id": "aluguel_caro", "peso": 2,
+    "id": "aluguel_caro", "peso": 4,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
     "texto": "O aluguel em {cidade} subiu de novo. O que você paga num quarto daria uma casa inteira no interior.",
@@ -983,7 +988,7 @@
     ]
   },
   {
-    "id": "recaida_cigarro", "peso": 2,
+    "id": "recaida_cigarro", "peso": 5,
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
@@ -1009,7 +1014,7 @@
     ]
   },
   {
-    "id": "reencontro_amigo_brigado", "peso": 48,
+    "id": "reencontro_amigo_brigado", "peso": 1000,
     "idade": [30, 80],
     "condicoes": { "marcas": ["brigou_com_amigo"] },
     "texto": "Num enterro de um conhecido em comum, você encontrou o ex-sócio com quem brigou feio. Ele está mais velho e parece cansado.",
@@ -1035,6 +1040,7 @@
   },
   {
     "id": "doenca_de_quem_ama",
+    "peso": 3,
     "ator": ["amor", "filho", "amigo"],
     "preferir": "-ator.saude",
     "idade": [18, 100],
@@ -1061,7 +1067,7 @@
     ]
   },
   {
-    "id": "lembranca_primeiro_amor", "peso": 2,
+    "id": "lembranca_primeiro_amor", "peso": 5,
     "onde": "qualquer",
     "idade": [25, 90],
     "condicoes": { "marcas": ["primeiro_amor"], "paixao.vinculo": { "min": 20 } },

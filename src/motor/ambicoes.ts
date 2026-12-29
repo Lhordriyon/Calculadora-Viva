@@ -160,7 +160,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     definirTexto(e, reg, x.id, 'ft_plano', '');
     definirTexto(e, reg, x.id, 'ft_feito', p.id);
     definirNumero(e, reg, x.id, 'fr_plano_ajuda', 0);
-    const lista = certo ? p.deu : p.nao;
+    const lista: readonly string[] = certo ? p.deu.flatMap((f) => (typeof f === 'string' ? [f] : idadeDe(e, x) <= f.ate ? [f.texto] : [])) : p.nao;
     const comeco = e.historico.findLast((h) => h.ref === 'regra:plano_comeca' && h.ator === x.id && h.ano === x.n['fr_plano_ano']);
     // Quem leu o começo do plano vê o porquê embaixo; quem não leu precisa saber o que a pessoa queria.
     const contado = comeco !== undefined && !comeco.calada;

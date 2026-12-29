@@ -488,16 +488,17 @@ export function lugarNaVida(e: EstadoVida): string | null {
 
 /** "Você" nas listas: quem joga, ou uma empresa do grupo dele (o lugar e os marcos do grupo contam isso). */
 export const VOCE = 'você';
-/** Uma notícia dos grandes a cada três anos, no máximo: o primeiro lugar que troca todo ano seria noticiário. */
+/** Uma notícia dos grandes a cada seis anos para quem está nas listas; para quem não está, a cada quinze: é o fundo da vida, não a vida. */
 const INTERVALO_DOS_GRANDES = 6;
+const INTERVALO_DE_LONGE = 15;
 /** Para tomar o primeiro lugar, é preciso passar quem estava lá por 15% (sem isso, dois do mesmo tamanho trocam todo ano). */
 const FOLGA_DO_PRIMEIRO = 1.15;
 
 /** Quantos anos desde a última notícia dos grandes (o livro, de trás para a frente, até o intervalo). */
-function noticiaRecente(e: EstadoVida): boolean {
+function noticiaRecente(e: EstadoVida, intervalo: number): boolean {
   for (let i = e.historico.length - 1; i >= 0; i--) {
     const h = e.historico[i]!;
-    if (h.ano <= e.ano - INTERVALO_DOS_GRANDES) return false;
+    if (h.ano <= e.ano - intervalo) return false;
     if (h.ref?.startsWith('grandes:')) return true;
   }
   return false;
@@ -509,7 +510,7 @@ function momentoDoSetor(e: EstadoVida, c: Conteudo, setor: string | undefined, q
   const nome = (c.setores.get(setor)?.nome ?? setor).toLowerCase();
   const oferta = e.entidades[`setor_${setor}`]?.n['oferta'] ?? 100;
   if (quem === 'ganhou' && oferta < 96) return ` O setor de ${nome} está em alta, e ${oQue} subiu com ele.`;
-  if (quem === 'perdeu' && oferta > 104) return ` A sobra no setor de ${nome} encolheu ${oQue} de quem estava em primeiro.`;
+  if (quem === 'perdeu' && oferta > 104) return ` O setor de ${nome} produziu mais do que vendeu, e ${oQue} de quem estava em primeiro encolheu.`;
   return '';
 }
 
@@ -539,7 +540,8 @@ export function anoDosGrandes(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void 
   const nomeRico = rico.seu ? VOCE : rico.nome;
   const nomeEmpresa = empresa.seu ? VOCE : empresa.nome;
   const noticias: { ref: string; texto: string; resumo: string; campo: string; valor: string }[] = [];
-  const pode = e.idade >= 13 && !noticiaRecente(e);
+  const naLista = [...ricos.slice(0, 10), ...empresas].some((x) => x.seu);
+  const pode = e.idade >= 13 && !noticiaRecente(e, naLista ? INTERVALO_DOS_GRANDES : INTERVALO_DE_LONGE);
   if (antesRico !== nomeRico) {
     if (pode && antesRico && antesRico !== VOCE && !rico.seu) {
       const antes = ricos.find((x) => x.nome === antesRico);
@@ -549,7 +551,7 @@ export function anoDosGrandes(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void 
   if (antesEmpresa !== nomeEmpresa) {
     if (pode && noticias.length === 0 && antesEmpresa && antesEmpresa !== VOCE && !empresa.seu) {
       const antes = empresas.find((x) => x.nome === antesEmpresa);
-      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${inedito(e, () => sortear(e.rng, [`${empresa.nome} passou ${antesEmpresa} e é agora a maior empresa do país.`, `A maior empresa do país mudou de nome: saiu ${antesEmpresa}, entrou ${empresa.nome}.`, `${antesEmpresa} perdeu o primeiro lugar para ${empresa.nome}, e a revista já trocou a capa.`, `${empresa.nome} fechou o ano na frente de ${antesEmpresa}: é a maior do país.`, `No ranking das empresas, ${empresa.nome} e ${antesEmpresa} trocaram de lugar. A de cima manda flores; a de baixo, currículos.`, `Os engravatados de ${antesEmpresa} passaram o dia em reunião: ${empresa.nome} agora é maior.`]))}${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${empresa.nome} virou a maior empresa do país` });
+      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${inedito(e, () => sortear(e.rng, [`${empresa.nome} passou ${antesEmpresa} e é agora a maior empresa do país.`, `A maior empresa do país agora é outra: saiu ${antesEmpresa}, entrou ${empresa.nome}.`, `${antesEmpresa} perdeu o primeiro lugar para ${empresa.nome}, e a revista já trocou a capa.`, `${empresa.nome} fechou o ano na frente de ${antesEmpresa}: é a maior do país.`, `No ranking das empresas, ${empresa.nome} e ${antesEmpresa} trocaram de lugar. A de cima manda flores; a de baixo, currículos.`, `Reunião de portas fechadas o dia inteiro: ${antesEmpresa} caiu para o segundo lugar, e ${empresa.nome} é a maior do país.`]))}${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${empresa.nome} virou a maior empresa do país` });
     } else definirTexto(e, reg, 'pais', 'maior_empresa', nomeEmpresa, 'grandes');
   }
   for (const n of noticias) {

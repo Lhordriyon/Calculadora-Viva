@@ -6,7 +6,7 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
-import { cidadeNoBrasil, moraFora } from './fora.ts';
+import { acertarFronteira, cidadeNoBrasil, moraFora } from './fora.ts';
 import { daNacao } from './nacoes.ts';
 import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
@@ -338,8 +338,8 @@ export function humorDaIniciativa(en: Entidade, afinidade: 'ajuda' | 'briga', vi
   return Math.max(0.25, Math.min(1.6, ((en.n['vinculo'] ?? 50) / 60) * (1 - magoa / 120) * ((visao && VISAO_NA_AJUDA[visao]) || 1)));
 }
 
-/** Quem mora em outra cidade esfria mais rápido; com o mar no meio, em dobro (I-23). */
-const distanciaAte = (e: EstadoVida, en: Entidade): number => (en.q['mora_longe'] ? DISTANCIA_DE_QUEM_MORA_LONGE * (moraFora(e) ? DISTANCIA_LA_FORA : 1) : 1);
+/** Quem mora em outra cidade esfria mais rápido; com a fronteira no meio, em dobro (I-23). */
+const distanciaAte = (en: Entidade): number => (en.q['mora_longe'] ? DISTANCIA_DE_QUEM_MORA_LONGE * (en.q['outro_pais'] ? DISTANCIA_LA_FORA : 1) : 1);
 
 /** Roda as regras do ano de cada personagem vivo. Variações miúdas vão para `regAno`. */
 export function regrasDosPersonagens(
@@ -366,6 +366,7 @@ export function regrasDosPersonagens(
     const en = e.entidades[papel];
     if (!en || en.vivo === false) continue;
     e.rng = ramo(sorteio, papel);
+    if (papel !== 'pet') acertarFronteira(e, c, regAno, en, en.q['mora_longe']?.causa ?? null);
     const idade = idadeDe(e, en);
     const traco = c.tracos.get(en.t['traco'] ?? '');
     const setor = c.setores.get(en.t['setor'] ?? '');
@@ -539,12 +540,12 @@ export function regrasDosPersonagens(
     if (e.idade >= 20 && (papel === 'mae' || papel === 'pai' || papel === 'avo' || amigo || irmao)) {
       const junto = !amigo && convivem(e, papel, en);
       // Quem se falou no ano não esfria; dois anos ou mais longe esfria mais; quem mora longe, mais ainda.
-      const distancia = DISTANCIA_ADULTO * (amigo ? 1.6 : 1) * distanciaAte(e, en);
+      const distancia = DISTANCIA_ADULTO * (amigo ? 1.6 : 1) * distanciaAte(en);
       if (!junto && longe > 0) dv -= distancia * Math.min(1.5, 0.5 + 0.5 * longe);
     }
     // A rotina gasta o namoro; filho adulto cria a própria vida.
     if (papel === 'amor') dv -= DESGASTE_CASAL;
-    if (ehFilho(papel) && idade >= 18) dv -= DISTANCIA_ADULTO * DISTANCIA_FILHO * distanciaAte(e, en);
+    if (ehFilho(papel) && idade >= 18) dv -= DISTANCIA_ADULTO * DISTANCIA_FILHO * distanciaAte(en);
     somar(e, regAno, papel, 'vinculo', dv, 'vinculo');
 
     // ---- a vida do irmão ao fundo: casar, ter filho, separar, se mudar (chega como notícia)
@@ -857,6 +858,7 @@ function filhoVoltaParaOBrasil(e: EstadoVida, c: Conteudo, papel: string, en: En
   acontecer(e, c, papel, 'voltou_para_o_brasil', (reg, id) => {
     definirTexto(e, reg, papel, 'cidade', cidade);
     ganhar(e, reg, papel, 'mora_longe', id);
+    acertarFronteira(e, c, reg, en, id);
     somar(e, reg, 'eu', 'felicidade', -(en.n['vinculo'] ?? 50) * 0.05);
   }, { para: cidade }, typeof chegada.causa === 'number' ? [chegada.causa] : []);
 }

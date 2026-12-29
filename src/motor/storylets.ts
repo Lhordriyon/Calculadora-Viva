@@ -10,13 +10,13 @@ import { atende, causaQuePesou, motivoBloqueio } from './condicoes.ts';
 import { doTempo, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { tipoDe } from './conteudo.ts';
-import { contexto } from './contexto.ts';
+import { contexto, fixarTrechos } from './contexto.ts';
 import { comRepeticao, decidir, porqueDaResposta, valorDoPedido, type Decisao } from './decisao.ts';
 import { aplicarEfeitos, type ContextoEfeito } from './efeitos.ts';
 import { cabeAVista } from './bolso.ts';
 import { CENAS_DE_DOIS } from './eris.ts';
 import { custoDaRecompra, precoDaVenda, reorganizarGrupo, semComprador } from './empresa.ts';
-import { escalaDe, naEscala } from './escala.ts';
+import { comViagem, escalaDe, naEscala } from './escala.ts';
 import type { Efeitos, Escolha, Resultado, Storylet, Teste } from './esquema.ts';
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { morrerSePreciso } from './morte.ts';
@@ -222,7 +222,7 @@ function anoSeguido(e: EstadoVida, s: Storylet, ator: string | undefined, fez: s
 }
 
 export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, ator: string | undefined, causa: Causa, extras: Extras = {}): Entrada {
-  const s = naEscala(escrito, escalaDe(e, escrito));
+  const s = comViagem(e, naEscala(escrito, escalaDe(e, escrito)), ator);
   marcarVisto(e, s, ator);
   const entrada = novaEntrada(e, {
     tipo: tipoEntradaDe(s),
@@ -236,11 +236,12 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   const pesou = causaQuePesou(s.condicoes, e, ator, extras.causas);
   const reg: Mudanca[] = [];
   const ef: ContextoEfeito = { origem: entrada.id, ator, reg, valores: { ...s.valores } };
+  const trechos = fixarTrechos(e, s.trechos, ator);
   aplicarEfeitos(e, c, s.efeitos, ef);
   const op: { ator: string | undefined; valores: Record<string, number> | undefined; trechos: Storylet['trechos']; apelidos: Record<string, string> | undefined; textos?: Record<string, string> } = {
     ator,
     valores: ef.valores,
-    trechos: s.trechos,
+    trechos,
     apelidos: extras.fonte ? { fonte: extras.fonte, ...ef.criados } : ef.criados,
     textos: { faz: tempoDesde(e, extras.causas?.[0]) },
   };
@@ -387,7 +388,7 @@ export function refazerSeMudou(e: EstadoVida, c: Conteudo): void {
   const escrito = p && c.porId.get(p.storylet);
   if (!p || !escrito || p.marca === undefined || p.marca === marcaDasOpcoes(escrito)) return;
   const fator = escalaDe(e, escrito);
-  const s = naEscala(escrito, fator);
+  const s = comViagem(e, naEscala(escrito, fator), p.ator);
   if (fator > 1) p.escala = fator;
   else delete p.escala;
   const ctx = contexto(e, { ator: p.ator, valores: s.valores, trechos: s.trechos, apelidos: p.fonte ? { fonte: p.fonte } : undefined });
@@ -423,7 +424,7 @@ export function apresentarStorylet(
 ): void {
   marcarVisto(e, escrito, ator);
   const fator = escalaDe(e, escrito);
-  const s = naEscala(escrito, fator);
+  const s = comViagem(e, naEscala(escrito, fator), ator);
   // A cena que cobra um costume cita as escolhas que o fizeram, e elas são a causa.
   const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra) : null;
   const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, textos: { faz: tempoDesde(e, causas[0]), ...(voltam ? { antes: textoDasEscolhas(voltam) } : {}) } });
@@ -477,6 +478,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   const ef: ContextoEfeito = { origem: entrada.id, ator, fonte: base.fonte, reg, valores: { ...s.valores } };
   // A pessoa decide pelo que viveu até aqui: antes dos efeitos certos da escolha (o pedido em si não pesa na resposta).
   const d = esc.teste?.decide && ator ? decisaoDoTeste(e, c, esc.teste, ator, esc.sucesso, base.instancia) : null;
+  const trechos = fixarTrechos(e, s.trechos, ator);
   aplicarEfeitos(e, c, esc.efeitos, ef);
   let porque: { texto: string; entrada?: number } | undefined;
   let resultado: Resultado;
@@ -492,7 +494,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   aplicarEfeitos(e, c, resultado.efeitos, ef);
   if (porque?.entrada !== undefined) entrada.causas = [...new Set([porque.entrada, ...(entrada.causas ?? [])])];
   const apelidos = base.fonte ? { fonte: base.fonte, ...ef.criados } : ef.criados;
-  const ctx = contexto(e, { ator, valores: ef.valores, trechos: s.trechos, apelidos, textos: { ...ef.textos, ...(porque ? { porque: porque.texto } : {}) } });
+  const ctx = contexto(e, { ator, valores: ef.valores, trechos, apelidos, textos: { ...ef.textos, ...(porque ? { porque: porque.texto } : {}) } });
   entrada.resumo = renderizar(s.resumo, ctx);
   entrada.escolha = { indice, texto: base.opcao, resumo: renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
   if (s.cobra) entrada.cobra = s.cobra;
@@ -515,7 +517,7 @@ export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa
   const p = e.pendente;
   if (!p) throw new Error('Nenhuma escolha pendente.');
   const escrito = c.porId.get(p.storylet);
-  const s = escrito && naEscala(escrito, p.escala);
+  const s = escrito && comViagem(e, naEscala(escrito, p.escala), p.ator);
   if (!s?.escolhas) {
     // O conteúdo mudou desde o save: deixa a vida seguir.
     e.pendente = null;

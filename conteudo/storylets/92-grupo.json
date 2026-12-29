@@ -70,7 +70,7 @@
     "id": "choque_de_culturas",
     "idade": [20, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.fundiu", "min": 1, "max": 3 }], "empresa.valor": true },
-    "peso": 12,
+    "peso": 90,
     "texto": "Depois da fusão, metade d{empresa:o|a} {empresa} ainda chama a outra metade de \"o pessoal de lá\". [São dois cafés, dois happy hours e dois grupos de mensagem.|O RH já fez três dinâmicas de integração; ninguém integrou.|Os crachás novos chegaram em duas cores, por engano de ninguém.]",
     "resumo": "viu a fusão virar duas empresas no mesmo prédio",
     "escolhas": [
@@ -112,7 +112,7 @@
     "id": "subsidiaria_esquecida",
     "idade": [25, 95],
     "condicoes": { "empresa.subsidiarias_do_grupo": { "min": 8 } },
-    "peso": 90,
+    "peso": 95,
     "texto": "A auditoria d{empresa:o|a} {empresa} achou uma subsidiária que ninguém lembrava ter comprado: [uma fábrica de parafusos em Joinville que dá lucro|um galpão vazio em Manaus com o aluguel em dia|uma rádio AM no interior de Goiás|uma empresa com sede numa caixa postal].",
     "resumo": "descobriu uma subsidiária esquecida no próprio grupo",
     "escolhas": [
@@ -229,7 +229,7 @@
     "id": "primeiro_balanco_na_bolsa",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.na_bolsa", "min": 1, "max": 2 }], "empresa.valor": true },
-    "peso": 500,
+    "peso": 3000,
     "texto": "O primeiro balanço d{empresa:o|a} {empresa} na bolsa: [o lucro veio 20% maior e a ação caiu 8%, porque esperavam 22|um analista que nunca viu a fábrica rebaixou a recomendação|a teleconferência teve mais perguntas sobre a sua vida pessoal do que sobre a margem].",
     "resumo": "conheceu o humor da bolsa no primeiro balanço",
     "escolhas": [

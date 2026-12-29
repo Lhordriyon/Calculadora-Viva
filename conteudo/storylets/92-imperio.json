@@ -497,7 +497,7 @@
   },
   {
     "id": "a_empresa_anda_sozinha",
-    "peso": 19, "idade": [25, 99],
+    "peso": 40, "idade": [25, 99],
     "condicoes": { "empresa.dependencia": { "max": 25 }, "empresa.valor": { "min": 5000000 } },
     "texto": "{empresa:O|A} {empresa} atravessou uma crise inteira, com recall, CPI e tudo, sem te ligar nenhuma vez. Você soube pelo jornal, e sorriu.",
     "resumo": "viu a própria empresa atravessar uma crise sem precisar de você",

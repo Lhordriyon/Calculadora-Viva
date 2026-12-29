@@ -42,7 +42,7 @@ export const OFICIOS_COM_DIPLOMA: ReadonlySet<string> = new Set(['professor', 'p
 /** O setor em que qualquer trabalho já é da área do curso (a produtora de vídeo para quem fez artes). */
 export const SETOR_DO_CURSO: Readonly<Record<string, string>> = { saude: 'saude', tecnologia: 'tecnologia', educacao: 'educacao', negocios: 'financas', artes: 'cultura' };
 /** O primeiro emprego de quem se formou, pelo curso (o efeito `emprego: "da_area"`): vale a primeira cujos requisitos a pessoa cumpre. */
-export const PRIMEIRO_OFICIO: Readonly<Record<string, readonly string[]>> = { saude: ['medico', 'enfermeiro'], tecnologia: ['programador'], educacao: ['professor'], negocios: ['advogado'], engenharia: ['engenheiro'], artes: ['publicitario'] };
+export const PRIMEIRO_OFICIO: Readonly<Record<string, readonly string[]>> = { saude: ['medico', 'enfermeiro'], tecnologia: ['programador'], educacao: ['professor'], negocios: ['contador'], direito: ['advogado'], engenharia: ['engenheiro'], artes: ['publicitario'] };
 /** Quem trabalha por conta: sem carteira assinada e sem chefe. */
 export const OFICIOS_POR_CONTA: ReadonlySet<string> = new Set(['entregador', 'motorista_app', 'jogador_futebol', 'cantor', 'ator', 'influenciador', 'modelo', 'escritor', 'atleta']);
 /** O cargo a partir do qual a profissão é um negócio próprio (dono de oficina, sócio do escritório): dali em diante, sem chefe. Um teste confere com mundo.json › carreiras. */
@@ -109,7 +109,7 @@ export type ContaDeFora = (typeof CONTAS_DE_FORA)[number];
 export const CONTAS = ['mercado', 'banco', 'tesouro', 'bc', 'exterior'] as const;
 /** Os setores da economia (os de mundo.json › setores): cada um tem o seu mercado, com o ciclo de oferta e procura (negocio.ts). */
 /** As áreas da faculdade (o curso com nome, como Computação, é da área tecnologia). */
-export const CURSOS = ['saude', 'tecnologia', 'educacao', 'negocios', 'engenharia', 'artes'] as const;
+export const CURSOS = ['saude', 'tecnologia', 'educacao', 'negocios', 'direito', 'engenharia', 'artes'] as const;
 
 export const SETORES = ['comercio', 'servicos', 'industria', 'construcao', 'agro', 'tecnologia', 'saude', 'educacao', 'publico', 'transporte', 'financas', 'cultura'] as const;
 export type Conta = (typeof CONTAS)[number];

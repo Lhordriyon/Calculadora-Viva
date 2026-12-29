@@ -47,7 +47,7 @@
         "resumo": "escolheu direito",
         "resultado": {
           "texto": "Códigos grossos, terno no calor e a certeza de que todo almoço de família vira consulta jurídica.",
-          "efeitos": { "inteligencia": 2, "aparencia": 1, "eu.curso": { "definir": "negocios" } }
+          "efeitos": { "inteligencia": 2, "aparencia": 1, "eu.curso": { "definir": "direito" } }
         }
       }
     ]
@@ -539,15 +539,15 @@
         }
       },
       {
-        "texto": "Escritório grande",
-        "resumo": "foi trabalhar num escritório grande",
+        "texto": "Escritório de contabilidade",
+        "resumo": "foi trabalhar num escritório de contabilidade",
         "resultado": {
-          "texto": "Sala com vista, café bom e prazo para ontem. Você aprendeu o caminho de casa no escuro.",
-          "efeitos": {"emprego": "advogado",
-            "renda": { "definir": 58000 },
+          "texto": "Trinta empresas, trinta caixas de nota fiscal e um calendário com um dia marcado em vermelho por semana. Você aprendeu o caminho de casa no escuro.",
+          "efeitos": {"emprego": "contador",
+            "renda": { "definir": 52000 },
             "saude": -1,
             "marcas": ["clt"],
-            "eu.setor": { "definir": "servicos" }
+            "eu.setor": { "definir": "financas" }
           }
         }
       },
@@ -577,6 +577,52 @@
             "marcas": ["concurseiro"],
             "agendar": [{ "evento": "prova_concurso", "em": [1, 3] }]
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "emprego_direito",
+    "idade": [21, 45],
+    "marco": true,
+    "condicoes": {
+      "marcas": ["formado"],
+      "renda": { "max": 15000 },
+      "semMarcas": ["servidor", "empreendedor", "socio", "herdeiro_negocio", "aposentado", "influencer", "profissional", "concurseiro"],
+      "curso": "direito"
+    },
+    "texto": "{abertura} Agora a família inteira tem uma causa para você ver, de graça. Emprego, que é bom, você foi procurar com um terno só.",
+    "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 5 }] }, "texto": "O diploma de direito saiu da gaveta." },
+        { "texto": "Passou na prova da Ordem, na segunda tentativa, que é a de quase todo mundo." }
+      ]
+    },
+    "resumo": "saiu da faculdade de direito à procura de trabalho",
+    "escolhas": [
+      {
+        "texto": "Escritório grande",
+        "resumo": "foi trabalhar num escritório grande",
+        "resultado": {
+          "texto": "Sala com vista, café bom e prazo para ontem. Você aprendeu o caminho de casa no escuro.",
+          "efeitos": { "emprego": "advogado", "renda": { "definir": 58000 }, "saude": -1, "marcas": ["clt"], "eu.setor": { "definir": "servicos" } }
+        }
+      },
+      {
+        "texto": "Uma sala em cima da padaria",
+        "resumo": "abriu uma sala de advocacia em cima da padaria",
+        "costume": "risco",
+        "resultado": {
+          "texto": "O primeiro cliente pagou em pão. O segundo trouxe a cunhada, que trouxe o condomínio inteiro. A placa entortou, e ninguém errou a porta.",
+          "efeitos": { "emprego": "advogado", "renda": { "definir": 40000 }, "felicidade": 3, "eu.nome_no_oficio": 5, "eu.setor": { "definir": "servicos" } }
+        }
+      },
+      {
+        "texto": "Estudar para concurso",
+        "resumo": "foi estudar para concurso",
+        "resultado": {
+          "texto": "Apostila, cronograma colado na parede e uma frase motivacional no espelho.",
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "marcas": ["concurseiro"], "agendar": [{ "evento": "prova_concurso", "em": [1, 3] }] }
         }
       }
     ]
@@ -1225,7 +1271,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 14,
+    "peso": 25,
     "idade": [30, 90],
     "condicoes": { "setor": "educacao" },
     "repetivel": true,
@@ -1303,7 +1349,7 @@
     "id": "robos_na_fabrica",
     "idade": [22, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 4,
+    "peso": 40,
     "texto": "A fábrica comprou robôs e metade do setor vai ser \"realocada\". Ninguém sabe para onde; os robôs também não.",
     "resumo": "viu a fábrica trocar gente por robôs",
     "escolhas": [
@@ -1357,7 +1403,7 @@
       "renda": { "min": 12000 },
       "semMarcas": ["empreendedor", "aposentado"]
     },
-    "peso": 4,
+    "peso": 95,
     "texto": "A obra parou: a construtora atrasou o pagamento de todo mundo e o mestre de obras sumiu com a betoneira.",
     "resumo": "viu a obra parar na recessão",
     "escolhas": [
@@ -1394,7 +1440,7 @@
   },
   {
     "id": "safra_recorde",
-    "peso": 40,
+    "peso": 3000,
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "marcas": ["pais.expansao"], "semMarcas": ["aposentado"] },
     "repetivel": true,
@@ -1407,7 +1453,7 @@
     "id": "tarifa_do_app",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 2,
+    "peso": 3,
     "repetivel": true,
     "intervalo": 6,
     "texto": "O aplicativo mudou a tarifa de novo: agora a corrida curta paga menos que o pedágio. No grupo dos motoristas, já se fala em parar.",
@@ -1456,7 +1502,7 @@
       "renda": { "min": 40000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 28,
+    "peso": 125,
     "repetivel": true,
     "intervalo": 5,
     "texto": "Ano bom no mercado: o bônus caiu na conta e o colega da mesa ao lado já trocou de carro, de relógio e de opinião política.",
@@ -1492,7 +1538,7 @@
     "id": "greve_do_servidor",
     "idade": [22, 64],
     "condicoes": { "marcas": ["servidor"], "semMarcas": ["aposentado"] },
-    "peso": 2,
+    "peso": 7,
     "repetivel": true,
     "intervalo": 8,
     "texto": "O sindicato chamou greve por reajuste: os salários estão congelados há três anos e o preço do feijão, não.",

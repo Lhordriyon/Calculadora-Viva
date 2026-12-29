@@ -340,6 +340,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'irmao.filhos',
   'irmao.pai_mae',
   ...de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'mora_longe'),
+  ...de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'outro_pais'),
   // mudar de cidade (mudanca.ts): o lugar inteiro, de onde se veio e onde cada um ficou
   'lugar.nome',
   'lugar.uf',
@@ -551,6 +552,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['lugar.nome', 'lugar.uf', 'lugar.regiao'], 'mudar de cidade: o preço da mudança e quem volta a ficar perto', true),
   ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'cidade'), 'mudar de cidade: quem fica longe e quem volta a ficar perto', true),
   ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'mora_longe'), 'quem mora longe esfria mais rápido e não divide a casa', true),
+  ...ler(de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'outro_pais'), 'a fronteira no meio: o vínculo esfria em dobro, e a visita custa o voo', true),
   ...ler(['eu.guarda_do_pai'], 'depois da separação, quem não mora com a criança não entra na cena de casa', true),
   ...ler(['irmao.gemeo'], 'o gêmeo fica mais perto', false),
   ...ler(['eu.sem_voto'], 'eleição: antes de 1932, a mulher não vota nem se candidata', true),

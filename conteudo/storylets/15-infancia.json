@@ -16,7 +16,7 @@
     "rotulo": "aula de inglês",
     "idade": [6, 12],
     "condicoes": { "classe_origem": { "min": 3 } },
-    "texto": "Duas vezes por semana, uma professora que canta tudo. Você aprendeu as cores e um palavrão que ela não ensinou.",
+    "texto": "Duas vezes por semana, uma professora que canta tudo em inglês. Você aprendeu as cores e um palavrão que ela não ensinou.",
     "resumo": "fez aula de inglês na infância",
     "efeitos": { "inteligencia": 3, "felicidade": -1, "marcas": ["fala_ingles"] }
   },

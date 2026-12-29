@@ -412,7 +412,7 @@
       18,
       95
     ],
-    "peso": 7,
+    "peso": 16,
     "condicoes": {
       "pais.estudo_pontes": {
         "min": 4
@@ -469,7 +469,7 @@
       18,
       95
     ],
-    "peso": 90,
+    "peso": 240,
     "condicoes": {
       "pais.estudo_ciclo": {
         "min": 5

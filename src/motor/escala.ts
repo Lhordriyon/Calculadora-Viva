@@ -5,8 +5,9 @@
  * Com a base `renda`, o que cresce é o que o trabalho paga: a hora extra de quem ganha dez vezes mais vale dez vezes mais.
  */
 import { naMao } from './bolso.ts';
+import { precoDaViagem } from './fora.ts';
 import type { Efeitos, Escolha, Resultado, Storylet } from './esquema.ts';
-import type { EstadoVida } from './tipos.ts';
+import type { Entidade, EstadoVida } from './tipos.ts';
 
 /** Nenhum acontecimento pede mais do que esta parte do PIB: o país não tem onde gastar isso num ano. */
 const PARTE_DO_PIB = 0.01;
@@ -90,4 +91,35 @@ export function escalaDe(e: EstadoVida, s: Storylet): number {
 /** O storylet com as contas no tamanho dado (o mesmo objeto quando não muda nada). */
 export function naEscala(s: Storylet, fator: number | undefined): Storylet {
   return !s.escala || fator === undefined || fator <= 1 ? s : mudarStorylet(s, (v) => redondo(v * fator));
+}
+
+const viajaCache = new WeakMap<Storylet, boolean>();
+
+/** O storylet com a viagem no preço de quem mora onde a pessoa mora: o que o botão diz, o que a porta pede e o que sai da conta são o mesmo número. */
+export function comViagem(e: EstadoVida, s: Storylet, ator: string | undefined): Storylet {
+  let viaja = viajaCache.get(s);
+  if (viaja === undefined) viajaCache.set(s, (viaja = JSON.stringify([s.efeitos, s.escolhas]).includes('"viagem"')));
+  if (!viaja) return s;
+  const en: Entidade | undefined = ator ? e.entidades[ator] : undefined;
+  const ef = (x: Efeitos): Efeitos => {
+    if (!x.viagem) return x;
+    const r: Efeitos = { ...x };
+    delete r.viagem;
+    r.dinheiro = (x.dinheiro ?? 0) - precoDaViagem(en, x.viagem);
+    return r;
+  };
+  return {
+    ...s,
+    ...(s.efeitos ? { efeitos: ef(s.efeitos) } : {}),
+    ...(s.escolhas
+      ? {
+          escolhas: s.escolhas.map((esc) => {
+            const v = esc.resultado?.efeitos?.viagem;
+            if (!v) return esc;
+            const porta = esc.condicoes?.dinheiro?.min !== undefined ? { condicoes: { ...esc.condicoes, dinheiro: { ...esc.condicoes.dinheiro, min: precoDaViagem(en, v) } } as Escolha['condicoes'] } : {};
+            return { ...esc, ...porta, resultado: { ...esc.resultado!, efeitos: ef(esc.resultado!.efeitos!) } };
+          }),
+        }
+      : {}),
+  };
 }

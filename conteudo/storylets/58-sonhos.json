@@ -1197,10 +1197,10 @@
         }
       },
       {
-        "texto": "Voltar com a banca, na calçada",
-        "resumo": "ficou com a banca na calçada da esquina",
+        "texto": "Ficar com uma banca, na calçada",
+        "resumo": "ficou com uma banca na calçada da esquina",
         "resultado": {
-          "texto": "Alugaram para outra pessoa, e ela deixou você ficar. Quando chove, o toldo é dela. No fim do ano, a mesa de armar pagou uma geladeira nova.",
+          "texto": "Alugaram para outra pessoa, e ela deixou você pôr uma mesa de armar na frente. Quando chove, o toldo é dela. No fim do ano, a mesa pagou uma geladeira nova.",
           "efeitos": { "dinheiro": 3500, "saude": -1 }
         }
       }

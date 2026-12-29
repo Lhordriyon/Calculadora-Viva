@@ -2890,7 +2890,7 @@
     }
   },
   {
-    "id": "taxar_grandes_fortunas", "peso": 6,
+    "id": "taxar_grandes_fortunas", "peso": 17,
     "escala": { "referencia": 50000000000, "teto": 50000000000 },
     "valores": { "preco": 2000000000 },
     "idade": [
@@ -2971,7 +2971,7 @@
         "min": 1000000000.0
       }
     },
-    "peso": 2,
+    "peso": 7,
     "texto": "A polícia desmontou um plano para te sequestrar. Tinha a planta da sua casa e o horário da sua academia.",
     "resumo": "escapou de um plano de sequestro",
     "escolhas": [
@@ -3072,7 +3072,7 @@
     ]
   },
   {
-    "id": "rival_bilionario", "peso": 4,
+    "id": "rival_bilionario", "peso": 12,
     "escala": { "referencia": 100000000000, "teto": 200000000000 },
     "valores": { "preco": 3000000000 },
     "idade": [
@@ -3141,7 +3141,7 @@
   },
   {
     "id": "convite_para_ministro",
-    "peso": 70, "idade": [
+    "peso": 240, "idade": [
       35,
       85
     ],

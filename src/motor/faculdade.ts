@@ -52,4 +52,4 @@ export function nomeDoCurso(e: EstadoVida): string {
   return h?.ref?.startsWith('curso_nota') ? h.escolha!.texto.toLowerCase() : (NOME_DA_AREA[e.entidades['eu']!.t['curso'] ?? ''] ?? '');
 }
 /** Quem chegou à história com o diploma (quem herda) não escolheu o curso numa cena: vale a área dele. */
-const NOME_DA_AREA: Record<string, string> = { saude: 'enfermagem', tecnologia: 'sistemas de informação', educacao: 'pedagogia', negocios: 'administração', engenharia: 'engenharia', artes: 'artes visuais' };
+const NOME_DA_AREA: Record<string, string> = { saude: 'enfermagem', tecnologia: 'sistemas de informação', educacao: 'pedagogia', negocios: 'administração', direito: 'direito', engenharia: 'engenharia', artes: 'artes visuais' };

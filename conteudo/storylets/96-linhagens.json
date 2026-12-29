@@ -1,6 +1,7 @@
 [
   {
     "id": "etiqueta_real",
+    "peso": 35,
     "idade": [4, 8],
     "condicoes": { "marcas": ["principe"] },
     "texto": "Aula de etiqueta no Palácio: garfo de peixe, reverência e como acenar sem mexer o cotovelo. Lá fora, o filho do jardineiro chuta uma bola contra o muro.",
@@ -51,7 +52,7 @@
     ]
   },
   {
-    "id": "paparazzi_real", "peso": 6,
+    "id": "paparazzi_real", "peso": 14,
     "idade": [16, 26],
     "condicoes": { "algumaMarca": ["principe", "herdeiro_regime"] },
     "texto": "Uma foto sua numa festa, de madrugada, está na capa de todos os portais. O texto da manchete é pior que a foto.",
@@ -84,7 +85,7 @@
     ]
   },
   {
-    "id": "casamento_real", "peso": 8,
+    "id": "casamento_real", "peso": 14,
     "idade": [22, 40],
     "condicoes": { "algumaMarca": ["principe", "monarca"], "semMarcas": ["casado"] },
     "texto": "Chegou o assunto que o Palácio adia há anos: casamento. Há um nobre estrangeiro de boa família e um acordo comercial esperando a assinatura. E há o seu coração, que não foi consultado.",
@@ -286,6 +287,7 @@
   },
   {
     "id": "infancia_no_palacio",
+    "peso": 110,
     "ator": ["mae", "pai"],
     "idade": [4, 10],
     "condicoes": { "marcas": ["herdeiro_regime"] },
@@ -311,7 +313,7 @@
     ]
   },
   {
-    "id": "conta_na_suica", "peso": 24,
+    "id": "conta_na_suica", "peso": 80,
     "idade": [18, 35],
     "condicoes": { "marcas": ["herdeiro_regime"] },
     "texto": "O tesoureiro do Regime pede uma reunião a portas fechadas e mostra um extrato: uma conta em Genebra, no seu nome, \"para emergências\".",
@@ -403,7 +405,7 @@
     ]
   },
   {
-    "id": "protesto_na_praca", "peso": 2,
+    "id": "protesto_na_praca", "peso": 19,
     "idade": [18, 99],
     "condicoes": { "cargo": "ditador" },
     "tensao": 2,
@@ -439,7 +441,7 @@
     ]
   },
   {
-    "id": "general_ambicioso", "peso": 2,
+    "id": "general_ambicioso", "peso": 19,
     "idade": [18, 99],
     "condicoes": { "cargo": "ditador" },
     "tensao": 2,
@@ -472,7 +474,7 @@
     ]
   },
   {
-    "id": "eleicao_de_fachada", "peso": 5,
+    "id": "eleicao_de_fachada", "peso": 19,
     "idade": [18, 99],
     "condicoes": { "cargo": "ditador" },
     "repetivel": true,
@@ -545,7 +547,7 @@
   },
   {
     "id": "teste_por_indicacao",
-    "peso": 4,
+    "peso": 140,
     "idade": [16, 24],
     "condicoes": { "marcas": ["filho_de_famoso"], "carreira": "" },
     "texto": "Uma diretora de elenco liga: tem um papel na próxima novela, e o seu sobrenome ajuda muito. Os colegas de teatro que fazem teste há anos ficaram sabendo.",
@@ -595,6 +597,7 @@
   },
   {
     "id": "bola_autografada",
+    "peso": 50,
     "ator": ["mae", "pai"],
     "idade": [5, 9],
     "condicoes": { "marcas": ["filho_de_craque", "ator.craque"] },
@@ -620,7 +623,7 @@
     ]
   },
   {
-    "id": "peneira_do_sobrenome", "peso": 4,
+    "id": "peneira_do_sobrenome", "peso": 55,
     "idade": [13, 17],
     "condicoes": { "marcas": ["filho_de_craque"] },
     "texto": "Peneira no clube grande. O olheiro reconhece o seu sobrenome e sorri: \"a vaga é sua se você quiser\". No campo, quarenta meninos esperam a vez.",
@@ -759,7 +762,7 @@
     ]
   },
   {
-    "id": "assumir_a_fazenda", "peso": 8,
+    "id": "assumir_a_fazenda", "peso": 13,
     "ator": ["mae", "pai"],
     "idade": [20, 40],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"], "empresa.valor": false },
@@ -791,6 +794,7 @@
   },
   {
     "id": "picadeiro",
+    "peso": 40,
     "ator": ["mae", "pai"],
     "idade": [5, 10],
     "condicoes": { "marcas": ["filho_do_circo", "ator.artista_de_circo"] },
@@ -817,6 +821,7 @@
   },
   {
     "id": "circo_vai_embora",
+    "peso": 55,
     "idade": [13, 17],
     "condicoes": { "marcas": ["filho_do_circo"] },
     "texto": "O circo vai para outro estado. Você está no meio do ano letivo, com amigos, uma paixão e uma vaga no time da escola. Uma tia da cidade oferece o quarto dos fundos.",
@@ -842,6 +847,7 @@
   },
   {
     "id": "tradutor_da_familia",
+    "peso": 35,
     "ator": ["mae", "pai"],
     "idade": [6, 11],
     "condicoes": { "marcas": ["filho_de_imigrantes", "ator.imigrante"] },
@@ -950,11 +956,11 @@
         }
       }
     ],
-    "peso": 40
+    "peso": 215
   },
   {
     "id": "anos_depois_do_poder",
-    "peso": 10, "idade": [25, 99],
+    "peso": 13, "idade": [25, 99],
     "condicoes": { "algumaMarca": ["abdicou", "redemocratizou", "exilado", "ex_ditador"] },
     "texto": "Anos depois, um documentário sobre a sua família estreia num canal de streaming. Pedem uma entrevista: você conta a sua versão ou deixa os outros contarem?",
     "resumo": "contou a própria versão da história da família",
@@ -978,7 +984,7 @@
     ]
   },
   {
-    "id": "tribunal_internacional", "peso": 4,
+    "id": "tribunal_internacional", "peso": 19,
     "idade": [25, 99],
     "condicoes": { "algumaMarca": ["repressor", "exilado", "ditador"] },
     "texto": "Um tribunal internacional abriu processo pelos anos do Regime: as prisões, os protestos dispersados à força, as contas lá fora. Seus advogados falam em extradição; os antigos aliados não atendem mais o telefone.",
@@ -1003,7 +1009,7 @@
     ]
   },
   {
-    "id": "conselho_dos_generais", "peso": 6,
+    "id": "conselho_dos_generais", "peso": 19,
     "idade": [18, 99],
     "condicoes": { "marcas": ["ditador"], "cargo": "ditador" },
     "repetivel": true,
@@ -1032,7 +1038,7 @@
   {
     "id": "acusado_de_nepotismo",
     "idade": [18, 60],
-    "peso": 58,
+    "peso": 60,
     "condicoes": { "marcas": ["nepotismo"], "fama": { "min": 15 } },
     "texto": "Uma reportagem lista todos os papéis, vagas e contratos que você conseguiu por causa do sobrenome. A hashtag está em primeiro lugar.",
     "resumo": "foi acusad{o|a} de nepotismo",

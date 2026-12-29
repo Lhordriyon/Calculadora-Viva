@@ -7,15 +7,19 @@
     "ator": ["mae", "pai", "avo", "irmao", "amigo"],
     "preferir": "+ator.dinheiro",
     "idade": [18, 80],
-    "condicoes": { "patrimonio": { "max": 1500000 }, "ator.dinheiro": { "min": 20000 }, "ator.idade": { "min": 21 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "condicoes": { "patrimonio": { "max": 1500000 }, "dinheiro": { "max": 60000 }, "ator.dinheiro": { "min": 20000 }, "ator.idade": { "min": 21 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
     "intervalo": 3,
     "trechos": {
+      "pedido": [
+        { "se": { "dinheiro": { "max": 6000 } }, "texto": "[Faltou dinheiro, e você bateu na porta de {ator}.|Você fez as contas três vezes e foi falar com {ator}.|O mês acabou antes do mês, e você foi falar com {ator}.]" },
+        { "texto": "[Você pediu dinheiro emprestado a {ator}.|O que você tinha não chegava aonde você queria chegar, e {ator} tinha guardado.]" }
+      ],
       "como": [
         { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[Explicou tudo num áudio de quatro minutos.|Mandou a planilha com as parcelas antes de ligar.|Falou do tempo de lá e do tempo de cá antes de chegar no assunto.]" },
         { "texto": "[Levou uma planilha com as parcelas.|Explicou tudo num áudio de quatro minutos.|Falou no almoço de domingo, entre o arroz e a farofa, para não parecer nada demais.]" }
       ]
     },
-    "texto": "[Você pediu dinheiro emprestado a {ator}.|Você fez as contas três vezes e foi falar com {ator}.|Faltou dinheiro, e você bateu na porta de {ator}.] {como}",
+    "texto": "{pedido} {como}",
     "resumo": "pediu dinheiro emprestado a {ator}",
     "teste": { "decide": "dinheiro" },
     "sucesso": {

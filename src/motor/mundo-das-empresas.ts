@@ -161,6 +161,10 @@ export interface NoRanking {
   setor?: string;
 }
 
+const NOME_DE_HOMEM = /^(Banco|Colégio|Cursinho|Empório|Estúdio|Expresso|Grupo|Instituto|Laboratório|Mercadinho|Studio|Sítio)(?= |$)/;
+/** "da Construtora Bezerra", "do Banco Lima": a empresa da lista com o artigo. */
+const daEmpresa = (nome: string): string => `${NOME_DE_HOMEM.test(nome) ? 'do' : 'da'} ${nome}`;
+
 /** O sorteio das listas: o mesmo na vida inteira, e o ano só mexe a fortuna de cada um um pouco. */
 function sorteioDasListas(e: EstadoVida, chave: number): ReturnType<typeof criarRng> {
   return criarRng(misturar(e.semente, chave));
@@ -238,8 +242,8 @@ export function maisRicosDoPais(e: EstadoVida, c: Conteudo): { lista: NoRanking[
   const outros: NoRanking[] = ricos.map((r, i) => {
     const g = grandes[i]!;
     const valor = pib * r.base * doAno(e, i) * Math.pow(precoDoAno(e, g.setor.id), 1.2);
-    if (incorporadas(e).includes('n'+i)) return {nome:r.nome,valor,de:'ex-acionista de '+g.nome,seu:false,setor:g.setor.id};
-    return { nome: r.nome, valor, de: `${r.genero === 'f' ? 'dona' : 'dono'} de ${g.nome}`, seu: false, setor: g.setor.id };
+    if (incorporadas(e).includes('n'+i)) return {nome:r.nome,valor,de:`ex-acionista ${daEmpresa(g.nome)}`,seu:false,setor:g.setor.id};
+    return { nome: r.nome, valor, de: `${r.genero === 'f' ? 'dona' : 'dono'} ${daEmpresa(g.nome)}`, seu: false, setor: g.setor.id };
   });
   const voce = e.entidades['eu']!;
   const eu: NoRanking = { nome: `${voce.nome} ${e.sobrenome}`, valor: patrimonioTotal(e), de: 'você', seu: true };

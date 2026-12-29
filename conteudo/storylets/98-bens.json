@@ -85,7 +85,7 @@
     ]
   },
   {
-    "id": "vista_da_cobertura", "peso": 2,
+    "id": "vista_da_cobertura", "peso": 6,
     "idade": [20, 95],
     "condicoes": { "marcas": ["cobertura"] },
     "texto": "Sábado de sol na cobertura. Da piscina, dá para ver a cidade inteira e o vizinho de baixo reclamando do barulho.",
@@ -110,7 +110,7 @@
     ]
   },
   {
-    "id": "mansao_vazia", "peso": 2,
+    "id": "mansao_vazia", "peso": 10,
     "idade": [25, 99],
     "condicoes": { "marcas": ["mansao"] },
     "texto": "Doze quartos, sete banheiros e um eco no corredor. Os funcionários da mansão te chamam pelo sobrenome; os filhos dos funcionários, de \"ti{o|a}\".",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "shopping_lotado", "peso": 10,
+    "id": "shopping_lotado", "peso": 17,
     "idade": [25, 99],
     "condicoes": { "marcas": ["shopping"] },
     "texto": "Natal no seu shopping: estacionamento lotado, fila no cinema e um lojista histórico pedindo desconto no aluguel para não fechar.",
@@ -185,7 +185,7 @@
     ]
   },
   {
-    "id": "fim_de_semana_no_sitio", "peso": 2,
+    "id": "fim_de_semana_no_sitio", "peso": 3,
     "idade": [20, 95],
     "condicoes": { "marcas": ["sitio"] },
     "repetivel": true,
@@ -213,6 +213,7 @@
   },
   {
     "id": "feriado_na_praia",
+    "peso": 2,
     "idade": [20, 99],
     "condicoes": { "marcas": ["casa_de_praia"] },
     "repetivel": true,
@@ -269,7 +270,7 @@
   },
   {
     "id": "ilha_particular",
-    "peso": 65, "idade": [25, 99],
+    "peso": 80, "idade": [25, 99],
     "condicoes": { "marcas": ["ilha"] },
     "texto": "Na sua ilha, o único barulho é o mar. Um velejador perdido pede para atracar no seu píer durante a tempestade.",
     "resumo": "recebeu um visitante inesperado na ilha particular",
@@ -355,7 +356,7 @@
     ]
   },
   {
-    "id": "carro_de_luxo_na_rua", "peso": 2,
+    "id": "carro_de_luxo_na_rua", "peso": 6,
     "idade": [18, 95],
     "condicoes": { "marcas": ["carro_de_luxo"] },
     "repetivel": true,
@@ -383,7 +384,7 @@
   },
   {
     "id": "helicoptero_no_teto",
-    "peso": 48, "idade": [20, 99],
+    "peso": 55, "idade": [20, 99],
     "condicoes": { "marcas": ["helicoptero"] },
     "repetivel": true,
     "intervalo": 4,
@@ -412,7 +413,7 @@
     "id": "festa_no_iate",
     "escala": { "referencia": 10000000, "teto": 30000000 },
     "valores": { "preco": 60000 },
-    "peso": 44, "idade": [20, 99],
+    "peso": 130, "idade": [20, 99],
     "condicoes": { "marcas": ["iate"] },
     "repetivel": true,
     "intervalo": 3,
@@ -490,7 +491,7 @@
     ]
   },
   {
-    "id": "leilao_da_obra", "peso": 7,
+    "id": "leilao_da_obra", "peso": 19,
     "idade": [25, 99],
     "condicoes": { "marcas": ["obra_de_arte"] },
     "texto": "Uma casa de leilões estrangeira avalia a sua obra de arte pelo triplo do que você pagou. Um museu público quer a mesma obra emprestada por dois anos.",
@@ -515,7 +516,7 @@
     ]
   },
   {
-    "id": "cavalo_campeao", "peso": 2,
+    "id": "cavalo_campeao", "peso": 6,
     "idade": [18, 95],
     "condicoes": { "marcas": ["cavalo"] },
     "texto": "O seu cavalo de raça foi convidado para um torneio grande. O treinador diz que ele está pronto; o veterinário, que ele está cansado.",

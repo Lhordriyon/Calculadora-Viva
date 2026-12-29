@@ -31,7 +31,7 @@ const emprego = (cena: string, i: number): Efeitos => {
 
 describe('o emprego que a história dá', () => {
   it('toda cena de primeiro emprego da faculdade abre uma profissão com cargo', () => {
-    for (const curso of ['saude', 'tecnologia', 'educacao', 'negocios', 'engenharia', 'artes']) {
+    for (const curso of ['saude', 'tecnologia', 'educacao', 'negocios', 'direito', 'engenharia', 'artes']) {
       const e = adulto();
       ganhar(e, [], 'eu', 'formado', null);
       e.entidades['eu']!.t['curso'] = curso;

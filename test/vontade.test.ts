@@ -25,7 +25,8 @@ describe('as pessoas agem por vontade própria (I-292, Mirmídones)', () => {
     let voltas = 0;
     for (const e of vidas)
       for (const h of e.historico) {
-        const quer = h.ref === 'o_convite_de_quem_conseguiu' ? 'regra:plano_deu' : h.ref === 'a_volta_de_quem_tentou' ? 'regra:plano_nao' : null;
+        // Quem mora com você brinda (ou desabafa) na cozinha; quem mora fora convida, ou aparece.
+        const quer = ['o_convite_de_quem_conseguiu', 'o_brinde_na_cozinha'].includes(h.ref ?? '') ? 'regra:plano_deu' : ['a_volta_de_quem_tentou', 'o_plano_na_mesa_da_cozinha'].includes(h.ref ?? '') ? 'regra:plano_nao' : null;
         if (!quer) continue;
         voltas++;
         expect(e.historico.filter((x) => h.causas?.includes(x.id)).map((x) => x.ref)).toContain(quer);

@@ -138,6 +138,7 @@
       "amor"
     ],
     "apenasAgendado": true,
+    "vence": 2,
     "repetivel": true,
     "intervalo": 4,
     "onde": "qualquer",
@@ -254,6 +255,7 @@
       "amor"
     ],
     "apenasAgendado": true,
+    "vence": 2,
     "repetivel": true,
     "intervalo": 4,
     "onde": "qualquer",

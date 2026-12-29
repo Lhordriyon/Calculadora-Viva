@@ -212,7 +212,7 @@
     "ator": ["amigo", "amor", "filho"],
     "idade": [20, 80],
     "tema": "aperto",
-    "condicoes": { "algumaMarca": ["pais.recessao", "pais.crise"], "ator.idade": { "min": 20, "max": 64 } },
+    "condicoes": { "algumaMarca": ["pais.recessao", "pais.crise"], "ator.idade": { "min": 20, "max": 64 }, "ator.ft_trabalho": "", "ator.plano_ha": { "min": 2 } },
     "tensao": 2,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }] },
     "texto": "{ator.quem} perdeu o emprego na {fase} [e está mandando currículo até para vaga que nem existe.|e passou a acordar cedo do mesmo jeito, de camisa passada.|e diz que está bem, rápido demais, a quem pergunta.|e refez o currículo na mesa da cozinha. Coube em meia página.]",

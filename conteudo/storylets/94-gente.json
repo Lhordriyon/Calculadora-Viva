@@ -610,7 +610,7 @@
       "empresa.valor": true,
       "semMarcas": ["passou_o_comando"]
     },
-    "peso": 84,
+    "peso": 265,
     "texto": "Você já tem idade para passar o comando d{empresa:o|a} {empresa}. {filho}, que trabalha lá há anos, espera a conversa; o conselho também.",
     "resumo": "pensou em passar o comando da empresa para {filho}",
     "escolhas": [

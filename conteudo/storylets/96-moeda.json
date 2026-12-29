@@ -2,7 +2,7 @@
   {
     "id": "o_preco_remarcado",
     "idade": [16, 99],
-    "peso": 12,
+    "peso": 35,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "min": 6 } },
@@ -31,7 +31,7 @@
   {
     "id": "a_impressora_ligada",
     "idade": [18, 99],
-    "peso": 4,
+    "peso": 20,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "pais.pol_moeda": { "min": 2 } },

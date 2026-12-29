@@ -155,6 +155,8 @@ const EFEITOS_FIXOS = {
   divida: z.number().optional(),
   /** Um gasto grande que se paga à vista quando a mão cobre com folga, e em parcelas quando não. O texto diz como com {pagou}. */
   pagar: z.number().positive().optional(),
+  /** Ir ver a pessoa da cena (fora.ts › precoDaViagem): a condução até quem mora perto, a passagem até outra cidade e, em outro país, o voo (2,8 vezes a passagem). */
+  viagem: z.strictObject({ perto: z.number().positive().optional(), longe: z.number().positive() }).optional(),
   /** Multiplica a dívida sem garantia (a venda que abateu, os cortes que pagaram: 0.4 = sobram 40%); o banco perdoa a diferença. */
   dividaFator: z.number().min(0).max(1).optional(),
   /**
@@ -220,6 +222,8 @@ const EFEITOS_FIXOS = {
       valor: z.number().positive().optional(),
       fracao: z.number().gt(0).max(1).optional(),
       max: z.number().positive().optional(),
+      /** Devolve o que a pessoa levou da última vez que quem joga pôs dinheiro na mão dela (até onde ela tem). */
+      devolve: z.literal(true).optional(),
     })
     .optional(),
   /**
@@ -333,8 +337,8 @@ export const Efeitos = z
         ctx.addIssue({ code: 'custom', message: `efeito inválido "${chave}" (use um efeito conhecido ou "entidade.campo")` });
       }
     }
-    if (ef.transferir && (ef.transferir.valor === undefined) === (ef.transferir.fracao === undefined)) {
-      ctx.addIssue({ code: 'custom', message: 'transferir usa valor ou fracao (um dos dois)' });
+    if (ef.transferir && [ef.transferir.valor, ef.transferir.fracao, ef.transferir.devolve].filter((x) => x !== undefined).length !== 1) {
+      ctx.addIssue({ code: 'custom', message: 'transferir usa valor, fracao ou devolve (um dos três)' });
     }
   });
 export type Efeitos = z.infer<typeof Efeitos>;
@@ -1255,7 +1259,8 @@ export const ArquivoFrentes = z.strictObject({
       ocupacao: z.array(z.tuple([frase, frase])).min(1).optional(),
       setor: z.enum(SETORES).optional(),
       comeco: z.array(frase).min(2),
-      deu: z.array(frase).min(2),
+      /** Uma frase com `ate` só serve até aquela idade (a corrida de cinco quilômetros não é de quem fez 80). */
+      deu: z.array(z.union([frase, z.strictObject({ ate: z.number().int(), texto: frase })])).min(2),
       nao: z.array(frase).min(2),
     }),
   ).min(8),

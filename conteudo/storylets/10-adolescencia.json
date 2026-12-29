@@ -365,7 +365,7 @@
         { "texto": "Você imprimiu o resultado e colou na geladeira." }
       ],
       "quem_assina": [
-        { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
+        { "se": { "pai.ausente": false, "pai.vivo": true, "semMarcas": ["pai.voltou"] }, "texto": "{pai}" },
         { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
         { "texto": "A família" }
       ]

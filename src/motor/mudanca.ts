@@ -521,11 +521,13 @@ export function assentarHerdeiro(e: EstadoVida, c: Conteudo, antiga: EstadoVida,
     if (en.tipo !== 'pessoa' || en.id === 'eu' || en.vivo === false) continue;
     const era = eraDe(en);
     delete en.q['mora_longe'];
+    delete en.q['outro_pais'];
     delete en.t['cidade'];
     if (!era || onde(era) === minha) continue;
     en.q['mora_longe'] = { v: 1, ano: e.ano, idade: e.idade, causa };
     const dela = onde(era);
     if (dela) en.t['cidade'] = dela;
+    if (nacaoDaCidade(c, dela)?.id !== nacaoDaCidade(c, minha)?.id) en.q['outro_pais'] = { v: 1, ano: e.ano, idade: e.idade, causa };
   }
   // Quem herda e vive em outro país continua a vida de lá, com a língua que já fala.
   const fica = cidade ? cidade.regiao === 'exterior' : moraFora(e);

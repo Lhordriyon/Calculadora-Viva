@@ -52,7 +52,7 @@
     "id": "burnout",
     "onde": "qualquer",
     "idade": [28, 62],
-    "peso": 6,
+    "peso": 13,
     "condicoes": { "marcaHa": [{ "marca": "workaholic", "min": 3 }] },
     "texto": "Seu corpo resolveu fazer greve. O médico usa a palavra \"burnout\" e te olha como quem já viu muita gente igual.",
     "resumo": "teve um burnout",
@@ -302,7 +302,7 @@
         "resumo": "escreveu “nenhuma” na linha da profissão",
         "costume": "folga",
         "resultado": {
-          "texto": "Você caprichou na letra. A moça do banco leu, olhou em volta e baixou a voz: “E como é?”",
+          "texto": "Você caprichou na letra. Do outro lado do balcão, a pessoa leu, olhou em volta e baixou a voz: “E como é?”",
           "efeitos": { "marcas": ["vive_do_que_tem"], "felicidade": 6 }
         }
       }
@@ -403,7 +403,7 @@
   {
     "id": "chefe_amigo",
     "idade": [28, 50],
-    "peso": 6,
+    "peso": 8,
     "condicoes": { "marcas": ["zoou_amigo"], "amigo.vivo": true },
     "texto": "Primeiro dia no emprego novo. Entra na sala {amigo:o novo diretor|a nova diretora}: é {amigo}, de quem você riu no recreio.",
     "resumo": "descobriu que {amigo}, de quem riu no recreio, era {amigo:seu novo chefe|sua nova chefe}",
@@ -436,7 +436,7 @@
   {
     "id": "reencontro_paixao",
     "idade": [36, 58],
-    "peso": 4,
+    "peso": 8,
     "condicoes": { "marcaHa": [{ "marca": "primeiro_amor", "min": 20 }] },
     "texto": "{paixao} curtiu uma foto sua [de muitos anos atrás|de quando você ainda tinha franja|da festa junina da escola] e mandou um \"oi, sumid{o|a}\".",
     "resumo": "recebeu uma mensagem de {paixao}, o primeiro amor",
@@ -776,7 +776,7 @@
     "id": "vereador",
     "idade": [33, 60],
     "condicoes": { "marcas": ["politizado"] },
-    "peso": 10,
+    "peso": 25,
     "valores": { "campanha": 8000 },
     "escala": { "referencia": 2000000, "teto": 3000000 },
     "texto": "O partido do bairro te convida para ser candidat{o|a} a vereador{|a}. Dizem que você \"tem jeito com as pessoas\". Você tem jeito com o grupo da família, no máximo.",
@@ -816,7 +816,7 @@
   {
     "id": "rebaixamento",
     "idade": [25, 75],
-    "peso": 2,
+    "peso": 20,
     "condicoes": { "marcas": ["torcedor"] },
     "texto": "Seu time foi rebaixado para a segunda divisão. O grupo dos torcedores está de luto; o dos rivais, em festa.",
     "resumo": "viu o time do coração ser rebaixado",
@@ -928,7 +928,7 @@
     "id": "fim_carreira",
     "idade": [32, 37],
     "condicoes": { "marcas": ["profissional"] },
-    "peso": 77,
+    "peso": 225,
     "texto": "Seu joelho começou a reclamar mais que a torcida adversária. Talvez seja hora de pendurar as chuteiras.",
     "resumo": "chegou ao fim da carreira no futebol",
     "escolhas": [
@@ -1042,7 +1042,7 @@
     "id": "investimento_rotina",
     "onde": "qualquer",
     "idade": [25, 70],
-    "peso": 2,
+    "peso": 4,
     "repetivel": true,
     "intervalo": 12,
     "condicoes": { "marcas": ["investidor"], "eu.na_conta": { "min": 5000 } },
