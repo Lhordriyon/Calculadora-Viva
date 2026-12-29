@@ -206,6 +206,7 @@
   },
   {
     "id": "perdeu_emprego_na_crise",
+    "cadaUm": true,
     "escala": { "referencia": 500000, "teto": 300000 },
     "valores": { "preco": 5000 },
     "tipo": "npc",

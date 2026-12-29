@@ -68,3 +68,26 @@ describe('Cada coisa tem o seu ano', () => {
     expect(e.historico.filter((h) => h.ref?.startsWith('era:')).map((h) => [h.ref, h.ano])).toEqual([['era:botoes', 1990], ['era:telas', 2010]]);
   });
 });
+
+describe('a pesquisa cabe na época (I-436)', () => {
+  it('em 2010 ninguém pesquisa o que ainda não tinha nome, e a linha já começada segue', async () => {
+    const { carregarConteudo } = await import('../scripts/disco.ts');
+    const { nascer } = await import('../src/motor/vida.ts');
+    const { cabeNaEpoca, filaDaCiencia } = await import('../src/motor/ciencia.ts');
+    const { anoDaPeca } = await import('../src/motor/tempo.ts');
+    const c = carregarConteudo();
+    const e = nascer(c, { semente: 4, ano: 1970 });
+    e.ano = 2010;
+    const novas = c.frentes.areas.flatMap((a) => a.linhas.flatMap((l, i) => (anoDaPeca(l) > 2010 ? [{ a: a.id, i }] : [])));
+    expect(novas.length).toBeGreaterThan(0);
+    const fila = filaDaCiencia(e, c).fila;
+    expect(fila.length).toBeGreaterThan(50);
+    for (const n of novas) expect(fila.some((p) => p.a === n.a && p.i === n.i)).toBe(false);
+    const x = novas[0]!;
+    e.entidades['pais']!.n[`fr_pq_${x.a}_${x.i}`] = 3;
+    expect(cabeNaEpoca(e, c, x.a as never, x.i)).toBe(true);
+    delete e.entidades['pais']!.n[`fr_pq_${x.a}_${x.i}`];
+    e.ano = 2030;
+    expect(cabeNaEpoca(e, c, x.a as never, x.i)).toBe(true);
+  });
+});

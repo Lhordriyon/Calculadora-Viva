@@ -2339,6 +2339,8 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-432 · A herança medida direito:** o túnel comparava pai e filho juntando os quatro jeitos de jogar, e o jeito é o mesmo nos dois. Agora compara dentro de cada jeito, e mostra os dois números.
 - **I-433 · A urna e os números do país:** o voto tem a vez em 40% dos anos de eleição livres (eram 30%), com mais aberturas; o PIB recorde, a desigualdade, o IDH e o país que envelhece saem do fundo do sorteio.
 - **I-434 · O bolão da firma (a sorte grande de quem não estava atrás dela):** sete cenas. Quem entra toda semana, quem entra quando tem trocado e quem explica a probabilidade vivem segundas-feiras diferentes, e o prêmio é raro (`76-bolao.json`).
+- **I-435 · A cena vivida não volta com outra pessoa (feita):** o fundo da família chegou pela mãe aos 23 e, de novo, pelo pai aos 26. A cena sem data marcada passa a valer uma vez por vida, seja com quem for; o marco de cada um (o casamento de cada filho) leva `cadaUm`.
+- **I-436 · A pesquisa cabe na época (feita):** o laboratório entregava um chip para IA em 2010. A linha de pesquisa passa pela mesma lei do tempo das cenas; a que já começou segue. Junto, 32 cenas que apareciam menos de 6 vezes em 10.000 vidas ganharam peso.
 
 **O que já estava no ar destas semanas e faltava anotar**
 - **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).

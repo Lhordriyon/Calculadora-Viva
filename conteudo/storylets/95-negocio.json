@@ -307,7 +307,7 @@
   {
     "id": "imposto_do_ano",
     "idade": [20, 95],
-    "peso": 20,
+    "peso": 120,
     "repetivel": true,
     "intervalo": 10,
     "condicoes": { "empresa.impostos": { "min": 500000 } },

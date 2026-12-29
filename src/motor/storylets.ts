@@ -92,6 +92,23 @@ const moraEmOutraCasa = (e: EstadoVida, p: string): boolean => {
 /** Lá fora só acontece o que cabe em qualquer lugar (ou só lá); o resto espera a volta ao Brasil. */
 export const cabeAqui = (s: Storylet, e: EstadoVida): boolean => (moraFora(e) ? s.onde !== undefined : s.onde !== 'fora');
 
+/** Os outros papéis com quem a cena pode ter sido vivida, por papel do ator. Vazio para a que vale para cada um. */
+const outrosCache = new WeakMap<Storylet, readonly string[]>();
+/**
+ * A mesma cena com outra pessoa é a mesma cena: o advogado que apresenta o fundo da família com a mãe não volta três anos
+ * depois com o pai. Ficam de fora a que o motor ou outra cena marcou, a que se repete e o marco de cada um (`cadaUm`).
+ */
+function vividaComOutra(s: Storylet, e: EstadoVida, ator: string | undefined): boolean {
+  if (!ator) return false;
+  let papeis = outrosCache.get(s);
+  if (!papeis) {
+    const t = tipoDe(s);
+    papeis = s.cadaUm || s.repetivel || s.apenasAgendado || t === 'acao' || t === 'jogada' ? [] : (s.ator ?? []).flatMap((p): readonly string[] => VARIOS[p] ?? [p]);
+    outrosCache.set(s, papeis);
+  }
+  return papeis.some((p) => p !== ator && (e.vistos[instanciaDe(s, p)]?.length ?? 0) > 0);
+}
+
 export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): boolean {
   if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) return false;
   if (!cabeAqui(s, e) || !jaExiste(e, s)) return false;
@@ -109,6 +126,7 @@ export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): 
       if (e.idade - ultima < (s.intervalo ?? INTERVALO_PADRAO)) return false;
     }
   }
+  if (vividaComOutra(s, e, ator)) return false;
   return (!s.cobra || escolhasQueVoltam(e, s.cobra) !== null) && atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
 }
 

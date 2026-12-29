@@ -170,7 +170,7 @@
     "id": "o_veterano",
     "idade": [21, 95],
     "condicoes": { "marcaHa": [{ "marca": "veterano", "min": 3, "max": 40 }], "pais.guerra": false },
-    "peso": 113,
+    "peso": 900,
     "texto": "Num churrasco, alguém que nunca saiu do bairro pergunta como foi a guerra. A carne chiando na grelha faz um barulho parecido com outra coisa.",
     "resumo": "ouviu uma pergunta sobre a guerra num churrasco",
     "escolhas": [

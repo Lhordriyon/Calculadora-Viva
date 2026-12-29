@@ -464,6 +464,8 @@ export const Storylet = z
     perto: z.literal(true).optional(),
     /** A cena é na casa de quem joga (o sofá, o quintal, a campainha): quem foi para a casa de repouso já não a tem. */
     emCasa: z.literal(true).optional(),
+    /** O marco de cada pessoa (o casamento de cada filho). Sem isto, a cena vivida com uma pessoa não volta na mesma vida com outra: o fundo da família é um só. */
+    cadaUm: z.literal(true).optional(),
     /** A pessoa fez alguma coisa, mas vocês não se falaram (contou de você para a vizinha, bloqueou o seu número): não zera os anos sem contato. */
     semContato: z.literal(true).optional(),
     /** Marco da vida: quando elegível, acontece sem depender do ritmo. */

@@ -414,7 +414,7 @@
     ]
   },
   {
-    "id": "carta_branca", "peso": 23,
+    "id": "carta_branca", "peso": 160,
     "idade": [25, 85],
     "condicoes": { "empresa.dependencia": { "min": 45 }, "empresa.valor": { "min": 20000000 } },
     "texto": "Quem dirige a maior área d{empresa:o|a} {empresa} pediu carta branca: orçamento próprio, equipe própria e você longe das reuniões dela.",

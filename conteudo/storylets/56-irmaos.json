@@ -283,7 +283,7 @@
       "festa": [
         { "se": { "ator.traco": "gastador" }, "texto": "A festa vai ter cascata de camarão e trinta e seis parcelas." },
         { "se": { "ator.traco": "mao_fechada" }, "texto": "A festa vai ser no salão da igreja, com salgadinho contado." },
-        { "texto": "[A festa vai ser no quintal da família, com som alugado e gambiarra de luz.|O convite tem foto dos noivos na praia, de costas, olhando o horizonte.]" }
+        { "texto": "[A festa vai ser no quintal da família, com som alugado e gambiarra de luz.|Vai ser num sábado às onze da manhã, porque à tarde o salão é de outra pessoa.|A lista começou com quarenta convidados e já está em cento e doze, sem contar crianças.|O convite tem foto dos noivos na praia, de costas, olhando o horizonte.]" }
       ]
     },
     "texto": "{ator} vai casar e quer você no altar, de {padrinho|madrinha}. {festa}",
@@ -332,7 +332,7 @@
     "ator": ["irmao"],
     "apenasAgendado": true, "vence": 2,
     "condicoes": { "semMarcas": ["ator.rompido"] },
-    "texto": "Nasceu o filho de {ator}! Você virou {tio|tia}, e {ator} quer você de {padrinho|madrinha} no batizado.",
+    "texto": "[Nasceu o filho de {ator}! Você virou {tio|tia}, e {ator} quer você de {padrinho|madrinha} no batizado.|{ator} teve um filho e mandou uma foto tremida, às quatro da manhã. Embaixo, uma pergunta: “{padrinho|madrinha}?”|O filho de {ator} nasceu com o nariz da sua família, dizem. {ator} pôs o bebê no seu colo e, sem olhar para você, falou em batizado.]",
     "resumo": "virou {tio|tia} e foi chamad{o|a} para {padrinho|madrinha} do filho de {ator}",
     "escolhas": [
       {

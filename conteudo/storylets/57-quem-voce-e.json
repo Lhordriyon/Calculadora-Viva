@@ -868,6 +868,7 @@
   },
   {
     "id": "esperou_por_voce",
+    "cadaUm": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "amor", "filho"],
     "idade": [18, 95],

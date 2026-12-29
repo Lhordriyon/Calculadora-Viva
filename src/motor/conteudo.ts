@@ -110,7 +110,7 @@ export function indexarConteudo(dados: DadosConteudo, problemas: Problema[] = []
     for (let idade = l.idade[0]; idade <= Math.min(l.idade[1], IDADE_MAXIMA); idade++) linhasPorIdade[idade]!.push(i);
   });
 
-  for (const peca of [...storylets, ...dados.linhas, ...dados.mortes, ...dados.mundo.carreiras]) datar(peca, dados.mundo.inventos);
+  for (const peca of [...storylets, ...dados.linhas, ...dados.mortes, ...dados.mundo.carreiras, ...dados.frentes.areas.flatMap((a) => a.linhas)]) datar(peca, dados.mundo.inventos);
 
   return {
     storylets,

@@ -6,7 +6,7 @@
 import { useState } from 'preact/hooks';
 import { custoDoFeito, custoNoEspaco, FEITOS, marteEspera, moradoresDe, motivoEspaco, nivelNoEspaco, rendaDoEspaco, vezesDoFeito } from '../motor/alem.ts';
 import { empresasDe } from '../motor/campos.ts';
-import { bonusDaPesquisa, contatoNoCusto, custoDoLaboratorio, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, maisAdiantada, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, PASSOS_POR_LABORATORIO, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, previsaoDaCiencia } from '../motor/ciencia.ts';
+import { bonusDaPesquisa, cabeNaEpoca, contatoNoCusto, custoDoLaboratorio, custoDoPasso, defArea, faltaAntes, geracaoDa, linhaEscolhida, linhasProntas, maisAdiantada, minuscula, O_QUE_MUDA, PASSOS_DA_LINHA, PASSOS_POR_LABORATORIO, passosDa, passosDados, ritmoDosLaboratorios, VERBAS, verbaDaCiencia, previsaoDaCiencia } from '../motor/ciencia.ts';
 import type { AreaDaCiencia, DefNacao } from '../motor/esquema.ts';
 import { anosPagos, OBRAS_DE_GERACAO, obraDePe, obraPronta, parcelaDaObra } from '../motor/geracao.ts';
 import { caixaParaJuntar } from '../motor/capital.ts';
@@ -316,6 +316,7 @@ function Area({ id, ...p }: PropsDaFrente & { id: AreaDaCiencia }) {
       </Fazer>
       <ul class="vagas" aria-label={def.nome}>
         {def.linhas.map((l, i) => {
+          if (!cabeNaEpoca(vida, conteudo, id, i)) return null;
           const n = passosDa(vida, id, i);
           const passo = n % 10;
           const g = geracaoDa(n);

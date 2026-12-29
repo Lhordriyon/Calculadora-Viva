@@ -115,7 +115,7 @@
     ]
   },
   {
-    "id": "confessar_a_demissao",
+    "id": "confessar_a_demissao", "peso": 40,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "contar da demissão",

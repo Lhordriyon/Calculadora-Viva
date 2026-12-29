@@ -30,6 +30,7 @@ Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteira
 - **Segredos de casa.** Você perdeu o emprego e saiu de casa como todo dia. Ou quebrou o rádio da avó, e ela reparou. Alguém pode contar antes de você.
 - **O jeitinho deixa rastro.** O relógio da luz que anda devagar e o recibo falso no imposto podem voltar, anos depois, numa intimação.
 - **Curso técnico.** Eletrotécnica, enfermagem ou cozinha: dois anos à noite, de graça. O diploma abre a vaga e já põe você no segundo cargo.
+- **Uma cena, uma vez.** O fundo da família não aparece de novo com o pai depois de a mãe já ter entregado.
 - **O bolão da firma.** Toda sexta, dona Neide passa com o envelope. Uma segunda-feira, a contabilidade inteira falta.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 

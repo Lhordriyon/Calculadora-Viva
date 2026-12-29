@@ -328,7 +328,7 @@
     ]
   },
   {
-    "id": "confessar_a_divida",
+    "id": "confessar_a_divida", "peso": 40,
     "tipo": "acao",
     "verbo": "poupar",
     "rotulo": "confessar a dívida",

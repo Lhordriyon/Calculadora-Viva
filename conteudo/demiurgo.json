@@ -15,6 +15,7 @@
   "motivos": [
     {
       "id": "magoa",
+      "peso": 25,
       "motor": "Lete",
       "se": {
         "ator.magoa": {
@@ -55,6 +56,7 @@
     },
     {
       "id": "casa",
+      "peso": 70,
       "motor": "Thymos",
       "se": {
         "marcas": [
@@ -65,6 +67,7 @@
     },
     {
       "id": "viagem",
+      "peso": 55,
       "motor": "Thymos",
       "se": {
         "marcas": [

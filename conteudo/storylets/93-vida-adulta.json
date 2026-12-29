@@ -723,7 +723,7 @@
     "id": "reforma_da_casa",
     "idade": [28, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["casa_propria"] },
-    "peso": 2,
+    "peso": 12,
     "texto": "A casa está pedindo reforma: [o banheiro é de 1990|a cozinha não fecha a porta do armário|o piso range em três lugares|a infiltração tem nome e personalidade].",
     "resumo": "teve que decidir uma reforma em casa",
     "escolhas": [
@@ -819,6 +819,7 @@
   },
   {
     "id": "casamento_do_filho",
+    "cadaUm": true,
     "ator": ["filho"],
     "idade": [45, 85],
     "condicoes": { "ator.idade": { "min": 23, "max": 42 } },
@@ -928,7 +929,7 @@
     "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
-    "peso": 667,
+    "peso": 2000,
     "texto": "O nome de quem já não está na sua vida continua no seu braço, em letra cursiva. Toda vez que você pega o ônibus de manga curta, alguém pergunta.",
     "resumo": "teve que decidir o que fazer com a tatuagem do ex",
     "escolhas": [

@@ -253,7 +253,7 @@
   {
     "id": "a_cerca_da_mata",
     "idade": [18, 90],
-    "peso": 6,
+    "peso": 40,
     "condicoes": { "pais.via_mata": { "min": 1 } },
     "trechos": {
       "lado": [

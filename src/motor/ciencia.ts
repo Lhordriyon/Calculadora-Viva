@@ -15,6 +15,7 @@ import { avancoDa, contar, faltaCaixa, decisaoSobre, escala, livreDe, num, opera
 import { perder, somar } from './livro.ts';
 import { CONTATO, SABER } from './regras.ts';
 import { aleatorio } from './rng.ts';
+import { jaExiste } from './tempo.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -58,6 +59,12 @@ export function faltaAntes(e: EstadoVida, c: Conteudo, area: AreaDaCiencia, i: n
     .map((x): [AreaDaCiencia, number] => [x.split('.')[0] as AreaDaCiencia, Number(x.split('.')[1])])
     .filter(([a, k]) => passosDa(e, a, k) < 10);
 }
+
+/** A lei do tempo na bancada: em 2010 ninguém pesquisa um chip para IA. A linha que já começou segue. */
+export const cabeNaEpoca = (e: EstadoVida, c: Conteudo, area: AreaDaCiencia, i: number): boolean => {
+  const linha = defArea(c, area)?.linhas[i];
+  return linha !== undefined && (passosDa(e, area, i) > 0 || jaExiste(e, linha));
+};
 
 /** Por onde começar para chegar a uma linha: ela mesma, se já abriu, ou a primeira das que faltam, de trás para a frente. */
 export function porOndeComecar(e: EstadoVida, c: Conteudo, area: AreaDaCiencia, i: number): [AreaDaCiencia, number] {
@@ -182,13 +189,14 @@ export function filaDaCiencia(e: EstadoVida, c: Conteudo): { fila: PassoNaFila[]
   const marcada = chaveDaLinha(e);
   // Um save de antes pode ter a linha de uma área e o foco em outra: o foco manda.
   // A escolhida que ainda não abriu manda pesquisar primeiro o que vem antes dela, mesmo em outra área.
-  const escolhida = marcada && areas.includes(marcada[0]) ? porOndeComecar(e, c, marcada[0], marcada[1]) : null;
+  const comeco = marcada && areas.includes(marcada[0]) ? porOndeComecar(e, c, marcada[0], marcada[1]) : null;
+  const escolhida = comeco && cabeNaEpoca(e, c, comeco[0], comeco[1]) ? comeco : null;
   const passo = (a: AreaDaCiencia, i: number): PassoNaFila => ({ a, i, custo: custoDoPasso(e, i, passosDa(e, a, i)) });
   const porArea = areas
     .map((a) => ({
       prontas: linhasProntas(e, a),
       linhas: Array.from({ length: 25 }, (_, i) => passo(a, i))
-        .filter((p) => faltaAntes(e, c, p.a, p.i).length === 0)
+        .filter((p) => cabeNaEpoca(e, c, p.a, p.i) && faltaAntes(e, c, p.a, p.i).length === 0)
         .sort((p, q) => faltaNaGeracao(p.custo, passosDa(e, p.a, p.i)) - faltaNaGeracao(q.custo, passosDa(e, q.a, q.i))),
     }))
     .sort((x, y) => x.prontas - y.prontas);
@@ -287,7 +295,7 @@ export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
       ? `${abre}: ${minuscula(def.nome)}. Agora ${def.muda}.${curado}${aberta ? ' Você deixou a descoberta aberta, e qualquer um pode copiar.' : ''}`
       : `${def.nome}, ${maior.geracao}ª geração: o que já funcionava ficou melhor e mais barato.${curado}`;
   // Que linhas esta descoberta abriu: as que pediam por ela e agora não esperam mais nada.
-  const abriu = maior.geracao === 1 ? c.frentes.areas.flatMap((a) => a.linhas.flatMap((l, i) => (l.depois?.includes(`${maior.a}.${maior.i}`) && passosDa(e, a.id as AreaDaCiencia, i) === 0 && faltaAntes(e, c, a.id as AreaDaCiencia, i).length === 0 ? [minuscula(l.nome)] : []))) : [];
+  const abriu = maior.geracao === 1 ? c.frentes.areas.flatMap((a) => a.linhas.flatMap((l, i) => (l.depois?.includes(`${maior.a}.${maior.i}`) && passosDa(e, a.id as AreaDaCiencia, i) === 0 && jaExiste(e, l) && faltaAntes(e, c, a.id as AreaDaCiencia, i).length === 0 ? [minuscula(l.nome)] : []))) : [];
   const caminho = abriu.length > 0 ? ` Com isso, dá para começar ${abriu.slice(0, 2).join(' e ')}.` : '';
   const daFila = de(maior) ? decisaoSobre(e, 'frente:ciencia', 'pais.ft_ciencia_linha') : [];
   contar(e, 'descoberta', `${texto}${chegaram.length > 1 ? ` No mesmo ano, mais ${chegaram.length - 1 === 1 ? 'uma linha chegou' : `${chegaram.length - 1} linhas chegaram`} ao fim.` : ''}${caminho}`, `a pesquisa que você pagou entregou: ${minuscula(def.nome)}`, reg, daFila.length > 0 ? daFila : causas);

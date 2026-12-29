@@ -1122,7 +1122,7 @@
     ]
   },
   {
-    "id": "colonia_em_marte",
+    "id": "colonia_em_marte", "peso": 25,
     "tipo": "jogada",
     "rotulo": "Uma colônia em Marte",
     "idade": [

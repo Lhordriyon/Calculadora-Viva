@@ -260,7 +260,7 @@
   },
   {
     "id": "o_banco_do_portao",
-    "peso": 15,
+    "peso": 90,
     "idade": [16, 32],
     "epoca": [1955, 1980],
     "tensao": 4,
@@ -355,7 +355,7 @@
   },
   {
     "id": "os_bracos_cruzados",
-    "peso": 7,
+    "peso": 60,
     "idade": [18, 62],
     "epoca": [1953, 1988],
     "tensao": 3,
@@ -484,7 +484,7 @@
   },
   {
     "id": "a_fila_do_telefone",
-    "peso": 60,
+    "peso": 200,
     "idade": [24, 60],
     "epoca": [1972, 1995],
     "condicoes": { "dinheiro": { "min": 4000 } },
@@ -535,7 +535,7 @@
   },
   {
     "id": "a_etiqueta_por_cima",
-    "peso": 7,
+    "peso": 60,
     "idade": [18, 72],
     "epoca": [1981, 1994],
     "tensao": 2,
@@ -633,7 +633,7 @@
   },
   {
     "id": "a_rua_que_era_de_terra",
-    "peso": 7,
+    "peso": 60,
     "idade": [66, 110],
     "tensao": 3,
     "epoca": [2010, 2050],

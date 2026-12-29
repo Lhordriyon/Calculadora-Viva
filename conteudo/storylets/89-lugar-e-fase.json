@@ -358,7 +358,7 @@
       "patrimonio": { "min": 60000, "max": 20000000 },
       "semMarcas": ["casa_propria", "apartamento_na_planta"]
     },
-    "peso": 3,
+    "peso": 14,
     "texto": "Em plena expansão, o estande de vendas do prédio novo tem café, maquete iluminada e um corretor que chama todo mundo de \"investidor\". Entrada facilitada, chaves em três anos.",
     "resumo": "pensou em comprar um apartamento na planta",
     "escolhas": [

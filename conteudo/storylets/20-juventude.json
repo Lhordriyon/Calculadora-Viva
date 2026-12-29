@@ -756,7 +756,7 @@
   {
     "id": "intercambio",
     "idade": [18, 28],
-    "peso": 17,
+    "peso": 120,
     "condicoes": { "algumaMarca": ["medalhista", "pesquisador"], "semMarcas": ["fala_ingles"] },
     "valores": { "custo": 8000 },
     "texto": "Apareceu uma chance de intercâmbio de seis meses fora do país. Neve, inglês e saudade de feijão. Custa {custo}, entre passagem e casaco.",

@@ -151,7 +151,7 @@
   },
   {
     "id": "carro_de_presente",
-    "peso": 40,
+    "peso": 250,
     "idade": [18, 19],
     "condicoes": { "classe_origem": { "min": 4 }, "pai.dinheiro": { "min": 150000 }, "pai.ausente": false, "pai.vivo": true },
     "texto": "Dezoito anos. Na garagem, um carro com laço vermelho. Na porta, {pai} filmando sua reação para o grupo da família.",
@@ -182,7 +182,7 @@
   },
   {
     "id": "estagio_do_pai",
-    "peso": 40,
+    "peso": 250,
     "idade": [18, 24],
     "condicoes": {
       "pai.ocupacao": [
@@ -749,7 +749,7 @@
   {
     "id": "vestibular_preparado",
     "idade": [17, 19],
-    "peso": 40,
+    "peso": 300,
     "condicoes": { "estudo": { "min": 4 }, "semMarcas": ["cursando", "formado"] },
     "trechos": { "estudo_anos": [{ "se": { "estudo": { "min": 7 } }, "texto": "muitos" }, { "texto": "alguns" }] },
     "texto": "Você chegou ao ENEM com {estudo_anos} anos de estudo nas costas e um caderno de redações corrigidas.",
@@ -1041,6 +1041,7 @@
   },
   {
     "id": "doenca_de_quem_ama",
+    "cadaUm": true,
     "peso": 5.0,
     "ator": ["amor", "filho", "amigo"],
     "preferir": "-ator.saude",
