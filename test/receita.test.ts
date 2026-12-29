@@ -68,7 +68,7 @@ describe('de quem é a receita (S6)', () => {
     }
     const vinculo = e.entidades['filho']!.n['vinculo'];
     const h = agir(e, c, 'familia', { id: 'tempo_com_filho', ator: 'filho2' });
-    expect(h.texto).toMatch(/fone dividido|adolescente/);
+    expect(h.texto).toMatch(/fone dividido|adolescente|ensinou um jogo|hambúrguer no carro|quarto por dentro/);
     expect(e.entidades['filho']!.n['vinculo']).toBe(vinculo);
     expect(h.mudancas?.some((m) => m.c === 'filho2.vinculo')).toBe(true);
     passar(e, 1);

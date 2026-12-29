@@ -11,14 +11,14 @@
     "intervalo": 4,
     "trechos": {
       "comeco": [
-        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "Você ligou para {ator} sem ter o que resolver e não olhou para o relógio." },
-        { "texto": "Você sentou para conversar com {ator} sem celular na mesa." }
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[Você ligou para {ator} sem ter o que resolver e não olhou para o relógio.|Você e {ator} deixaram a chamada de vídeo aberta e cada um fez o seu jantar.|{ator} ligou para perguntar uma receita, e a ligação durou duas horas.]" },
+        { "texto": "[Você sentou para conversar com {ator} sem celular na mesa.|Você e {ator} deram a volta no quarteirão cinco vezes, conversando.|A louça ficou na pia, e você ficou com {ator} na cozinha até tarde.|Você passou na casa de {ator} para ficar cinco minutos e ficou três horas.|Faltou luz, e você e {ator} conversaram no escuro até ela voltar.]" }
       ],
       "conversa": [
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "Uma hora a conversa chegou onde precisava: a mágoa {ator.magoa_de}. [{ator} chorou um pouco, você também.|Ninguém gritou, o que na família de vocês é novidade.|Não resolveu tudo, mas destravou alguma coisa.]" },
         { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "Fazia {ator.sem_contato} anos que vocês não conversavam assim. [Teve muita coisa para contar e um silêncio bom no meio.|Vocês riram de coisas que só vocês d{nos:ois|uas} entendem.|{ator} contou um segredo antigo, e você entendeu muita coisa.]" },
-        { "se": { "ator.confianca": { "min": 75 } }, "texto": "[{ator} te contou o que não conta para ninguém.|Falaram de medo, de dinheiro e de morte, nessa ordem.|Foi o tipo de conversa que vira lembrança.]" },
-        { "texto": "[Falaram da vida, dos planos e de um parente que ninguém aguenta.|A conversa foi longe, e o café esfriou duas vezes.|{ator} quis saber de você de verdade, não só do trabalho.]" }
+        { "se": { "ator.confianca": { "min": 75 } }, "texto": "[{ator} te contou o que não conta para ninguém.|Falaram de medo, de dinheiro e de morte, nessa ordem.|Foi o tipo de conversa que vira lembrança.|Você disse em voz alta uma coisa que só tinha pensado.|{ator} riu de um assunto que, dez anos atrás, dava briga.|{ator} pediu a sua opinião e, desta vez, anotou.]" },
+        { "texto": "[Falaram da vida, dos planos e de um parente que ninguém aguenta.|A conversa foi longe, e o café esfriou duas vezes.|{ator} quis saber de você de verdade, não só do trabalho.|Descobriram que lembravam do mesmo dia de dois jeitos opostos.|{ator} perguntou se você anda dormindo bem. Você disse que sim, e não colou.|O assunto acabou, e ninguém levantou.]" }
       ]
     },
     "texto": "{comeco} {conversa}",
@@ -111,7 +111,7 @@
         { "texto": "[Passaram a tarde fazendo crochê e falando mal da vizinhança|Arrumaram a caixa de fotos antigas e puseram nome atrás de cada uma|Tomaram café na varanda até escurecer, e ninguém acendeu a luz]" }
       ]
     },
-    "texto": "{programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Antes de acabar, {ator} já perguntou quando seria o próximo.]",
+    "texto": "{programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Antes de acabar, {ator} já perguntou quando seria o próximo.|{ator} tirou onze fotos e só uma prestou. Virou a foto do perfil.|Ninguém olhou a hora até escurecer.|Na volta, {ator} dormiu no banco do carona.|{ator} pagou o café e não aceitou discussão.|Choveu, e ninguém quis ir embora.|{ator} chegou meia hora antes, de banho tomado.|Você esqueceu o celular em casa e só percebeu à noite.|{ator} guardou o guardanapo com a data.]",
     "resumo": "passou um dia com {ator} fazendo o que {ator:ele|ela} ama",
     "efeitos": { "dinheiro": -120, "ator.vinculo": 6, "felicidade": 1 }
   },
@@ -124,7 +124,7 @@
     "idade": [16, 110],
     "condicoes": { "semMarcas": ["ator.ausente", "ator.rompido"], "ator.traco": ["brigao", "rigido", "mao_fechada", "gastador", "ausente", "ambicioso"], "ator.idade": { "min": 16 } },
     "intervalo": 4,
-    "texto": "Você cansou e falou tudo o que estava entalado sobre o jeito de {ator}. Saiu de uma vez, sem ensaio.",
+    "texto": "[Você cansou e falou tudo o que estava entalado sobre o jeito de {ator}. Saiu de uma vez, sem ensaio.|Começou por causa de um copo fora do lugar. Quando você viu, estava falando de dez anos com {ator}.|Você ensaiou no chuveiro a semana toda e disse a {ator} tudo na ordem errada.|{ator} perguntou se estava tudo bem. Desta vez, você respondeu.]",
     "resumo": "disse umas verdades a {ator}",
     "teste": { "decide": "ouvir" },
     "sucesso": {
@@ -147,7 +147,7 @@
     "idade": [15, 90],
     "condicoes": { "semMarcas": ["ator.ausente", "ator.rompido"], "ator.confianca": { "min": 55 }, "ator.idade": { "min": 18 } },
     "intervalo": 4,
-    "texto": "Você contou para {ator} a decisão que estava te tirando o sono. [{ator} ouviu sem interromper e deu um conselho que você não queria ouvir.|{ator} contou uma história de quando passou pela mesma coisa.|{ator} fez três perguntas, e na terceira você já sabia a resposta.]",
+    "texto": "[Você contou para {ator} a decisão que estava te tirando o sono.|Você perguntou a {ator} o que {ator:ele|ela} faria no seu lugar.|Você fez uma lista de prós e contras e mostrou para {ator}.] [{ator} ouviu sem interromper e deu um conselho que você não queria ouvir.|{ator} contou uma história de quando passou pela mesma coisa.|{ator} fez três perguntas, e na terceira você já sabia a resposta.]",
     "resumo": "pediu conselho a {ator}",
     "efeitos": { "inteligencia": 1, "ator.vinculo": 3, "ator.confianca": 4 }
   },

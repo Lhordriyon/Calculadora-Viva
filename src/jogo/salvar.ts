@@ -141,7 +141,7 @@ const Vida = z.object({
       causa: z.enum(['diretor', 'npc']),
       texto: z.string(),
       causas: z.array(z.number()),
-      opcoes: z.array(z.object({ texto: z.string(), disponivel: z.boolean(), motivo: z.optional(z.string()) })),
+      opcoes: z.array(z.object({ texto: z.string(), disponivel: z.boolean(), motivo: z.optional(z.string()), fora: z.optional(z.literal(true)) })),
       marca: z.optional(z.number()),
       escala: z.optional(z.number()),
       inflacao: z.optional(z.number()),

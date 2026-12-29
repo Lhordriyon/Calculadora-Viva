@@ -23,7 +23,7 @@ import { morrerSePreciso } from './morte.ts';
 import { VARIOS } from './constantes.ts';
 import { temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
-import { inedito } from './inedito.ts';
+import { inedito, primeiroInedito, semRemateVelho, temaRecente } from './inedito.ts';
 import { aleatorio, comRamo, sortear } from './rng.ts';
 import { qualidadeDoProjeto } from './projetos.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
@@ -96,6 +96,7 @@ export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): 
   if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) return false;
   if (!cabeAqui(s, e) || !jaExiste(e, s)) return false;
   if (s.emCasa && e.entidades['eu']?.q['casa_de_idosos']) return false;
+  if (s.tema && temaRecente(e, s, ator)) return false;
   if (s.epoca && (e.ano < s.epoca[0] || e.ano > s.epoca[1])) return false;
   const vezes = e.vistos[instanciaDe(s, ator)];
   if (vezes && vezes.length > 0) {
@@ -209,6 +210,17 @@ function paraOndeFoi(e: EstadoVida, reg: readonly Mudanca[]): string {
  * Storylet sem escolha: aplica os efeitos (e o teste, se houver) e lança a
  * entrada no livro com a causa dada (diretor, personagem ou ação).
  */
+/** "Estudou para as provas, mais um ano.", "…, pelo terceiro ano seguido.": a ação de todo ano numa linha, que conta os anos. */
+const ORDINAIS = ['terceiro', 'quarto', 'quinto', 'sexto', 'sétimo', 'oitavo', 'nono', 'décimo'];
+function anoSeguido(e: EstadoVida, s: Storylet, ator: string | undefined, fez: string): string {
+  const anos = e.vistos[instanciaDe(s, ator)] ?? [];
+  let seguidos = 1;
+  while (anos.at(-1 - seguidos) === e.idade - seguidos) seguidos++;
+  if (seguidos < 3) return primeiroInedito(e, [`${fez}, mais um ano.`, `${fez}, outra vez.`, `${fez}, de novo.`]);
+  const ordinal = ORDINAIS[seguidos - 3];
+  return ordinal ? `${fez}, pelo ${ordinal} ano seguido.` : `${fez}: ${seguidos} anos seguidos.`;
+}
+
 export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, ator: string | undefined, causa: Causa, extras: Extras = {}): Entrada {
   const s = naEscala(escrito, escalaDe(e, escrito));
   marcarVisto(e, s, ator);
@@ -232,9 +244,11 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
     apelidos: extras.fonte ? { fonte: extras.fonte, ...ef.criados } : ef.criados,
     textos: { faz: tempoDesde(e, extras.causas?.[0]) },
   };
+  // Ação de todo ano: o remate que esta vida já leu não volta.
+  const enxuto = (texto: string): string => (s.tipo === 'acao' ? semRemateVelho(e, texto) : texto);
   entrada.texto = extras.repeticao
-    ? `${capitalizar(renderizar(s.resumo, contexto(e, op)))}, mais um ano.`
-    : inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), contexto(e, op))));
+    ? anoSeguido(e, s, ator, capitalizar(renderizar(s.resumo, contexto(e, op))))
+    : enxuto(inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), contexto(e, op)))));
   let resumo = s.resumo;
   let morte = s.efeitos?.morte;
   let porque: number | undefined;
@@ -250,7 +264,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
       entrada.resposta = sim ? 'sim' : 'nao';
     }
     aplicarEfeitos(e, c, r.efeitos, ef);
-    entrada.resultado = textoDoDesfecho(e, r, contexto(e, op)) + paraOndeFoi(e, reg);
+    entrada.resultado = enxuto(textoDoDesfecho(e, r, contexto(e, op))) + paraOndeFoi(e, reg);
     if (r.resumo) resumo = r.resumo;
     morte ??= r.efeitos?.morte;
   }

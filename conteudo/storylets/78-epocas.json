@@ -1,6 +1,7 @@
 [
   {
     "id": "a_maquina_da_sala",
+    "soNova": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "texto": "Você passou a noite numa carta difícil. De brincadeira, pediu à máquina uma versão dela. Ficou pronta antes de o café esfriar, e a terceira frase era melhor que a sua.",
@@ -34,6 +35,7 @@
   },
   {
     "id": "o_joelho_da_vizinha",
+    "soNova": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "texto": "A clínica nova oferece um pacote: joelho, audição e um remendo no coração, tudo na mesma semana. Na parede, a foto de um senhor de noventa anos em cima de uma bicicleta. Ele está sem capacete.",
@@ -69,8 +71,10 @@
   },
   {
     "id": "a_conta_de_luz",
+    "soNova": true,
     "apenasAgendado": true,
     "onde": "qualquer",
+    "emCasa": true,
     "texto": "Com a luz quase de graça, sobrou um dinheiro no fim do mês que não tinha destino. Na rua, cada casa resolveu de um jeito: uma encheu a varanda de lâmpadas, outra comprou um forno, e a da esquina dorme com tudo aceso.",
     "resumo": "viu a conta de luz quase sumir",
     "escolhas": [
@@ -96,6 +100,7 @@
   },
   {
     "id": "a_rua_sem_barulho",
+    "soNova": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "texto": "A prefeitura vai tirar o asfalto da sua rua. No lugar, vem terra, e cada morador pode pedir uma coisa para o primeiro metro quadrado em frente de casa.",
@@ -129,6 +134,7 @@
   },
   {
     "id": "a_primeira_jabuticaba",
+    "soNova": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "texto": "Amanheceu preta de fruta. A jabuticabeira que você pediu à prefeitura passou o muro, e tem duas crianças que você não conhece em cima dela, com a boca roxa, fingindo que são galho.",
@@ -159,6 +165,7 @@
   },
   {
     "id": "a_janela_acesa_la_em_cima",
+    "soNova": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "texto": "Sortearam conversas de dez minutos com quem mora lá em cima, e saiu o seu número. A tela abriu num quarto pequeno, com uma camiseta secando no ar. A pessoa do outro lado perguntou primeiro: \"está chovendo aí?\".",

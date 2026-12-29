@@ -85,7 +85,7 @@
     "condicoes": {
       "ator.vivo": false
     },
-    "texto": "Procurando um cobertor, você achou {ator:o casaco|o lenço} de {ator}. [Ainda tem cheiro.|No bolso da memória, tudo no lugar.] O frio esperou um pouco.",
+    "texto": "Procurando um cobertor, você achou {ator:o casaco|o lenço} de {ator}. [Ainda tem cheiro.|No bolso da memória, tudo no lugar.] [O frio esperou um pouco.|Você fechou o armário devagar.|O cobertor ficou para depois.]",
     "resumo": "achou no armário o que guardou de {ator}",
     "escolhas": [
       {
@@ -137,14 +137,14 @@
     "condicoes": {
       "ator.vivo": false
     },
-    "texto": "\"Você reparou\", disse a terapeuta, \"que hoje falou de {ator} rindo?\" Você não tinha reparado. A quinta-feira ficou mais clara.",
+    "texto": "[\"Você reparou\", disse a terapeuta, \"que hoje falou de {ator} rindo?\" Você não tinha reparado. A quinta-feira ficou mais clara.|Você contou à terapeuta o dia em que {ator} errou o caminho e jurou que era atalho. Contou imitando a voz. Ela esperou você acabar de rir e só então olhou o relógio.]",
     "resumo": "falou de {ator} rindo na terapia",
     "escolhas": [
       {
         "texto": "Agradecer e ter alta",
         "resumo": "teve alta da terapia do luto",
         "resultado": {
-          "texto": "Ela apertou a sua mão e disse que a porta não tinha tranca. A saudade foi com você, no banco do carona, de cinto.",
+          "texto": "[Ela apertou a sua mão e disse que a porta não tinha tranca. A saudade foi com você, no banco do carona, de cinto.|Você pagou a última sessão e esqueceu o guarda-chuva lá. Não voltou para buscar: fazia sol.]",
           "efeitos": {
             "felicidade": 4,
             "saude": 1
@@ -657,7 +657,7 @@
     "ator": [
       "filho"
     ],
-    "texto": "{ator} apareceu na cozinha às onze da noite, sem fone e sem celular, e sentou. Não disse nada. Aos catorze eram monossílabos; agora é um silêncio com assunto dentro.",
+    "texto": "[{ator} apareceu na cozinha às onze da noite, sem fone e sem celular, e sentou. Não disse nada. Aos catorze eram monossílabos; agora é um silêncio com assunto dentro.|{ator} perguntou se você ainda estava com fome. Já tinham jantado. Puxou a cadeira e ficou olhando o saleiro.|A luz da cozinha acendeu tarde da noite. Era {ator}, de pé na frente da geladeira aberta, sem pegar nada.]",
     "resumo": "viu {ator} sentar na cozinha com assunto",
     "escolhas": [
       {
@@ -665,7 +665,7 @@
         "resumo": "esquentou comida e esperou {ator} falar",
         "costume": "presente",
         "resultado": {
-          "texto": "Falou no segundo prato. Era sobre a vida, disfarçada de pergunta sobre a faculdade. Foram dormir às duas.",
+          "texto": "[Falou no segundo prato. Era sobre a vida, disfarçada de pergunta sobre a faculdade. Foram dormir às duas.|O arroz queimou, e ninguém ligou. Quando o assunto acabou, já passava um ônibus na rua.]",
           "efeitos": {
             "felicidade": 4,
             "ator.vinculo": 7,

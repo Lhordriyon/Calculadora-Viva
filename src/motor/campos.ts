@@ -61,6 +61,7 @@ const PESSOA: Record<string, DefCampo> = {
   eco: { tipo: 'texto', sistema: 'historia', derivado: true },
   /** O último sonho (ou plano) que venceu sem acontecer: a cena do ano seguinte diz qual foi. */
   sonho_perdido: { tipo: 'texto', sistema: 'historia', derivado: true },
+  plano_avisado: { tipo: 'texto', sistema: 'historia', derivado: true },
   /** Vínculo com quem joga (o afeto). */
   vinculo: { tipo: 'num', sistema: 'relacoes', limites: [0, 100] },
   /** A mágoa com quem joga (0 a 100): sobe com o que machucou, passa com o tempo no ritmo do perdão do traço e com desculpa, e puxa o vínculo para baixo. */
@@ -73,6 +74,8 @@ const PESSOA: Record<string, DefCampo> = {
   proposta: { tipo: 'texto', sistema: 'dinheiro' },
   /** Anos sem contato com quem joga: zera quando vocês se falam (qualquer storylet com a pessoa), conta longe de casa. */
   sem_contato: { tipo: 'num', sistema: 'relacoes', limites: [0, 99] },
+  /** 1 para quem mora longe porque foi embora da cidade onde você está. */
+  saiu_daqui: { tipo: 'num', sistema: 'relacoes', derivado: true },
   /** O que a pessoa ama (GOSTOS), tirado do nome e do nascimento: o presente certo, o programa junto. */
   gosto: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** O papel da pessoa, sem o número (a mãe, o irmão, o amigo): a frase que só serve para um deles. */
@@ -1062,6 +1065,14 @@ export function quemE(id: string, en: Entidade): string {
   return en.nome;
 }
 
+/** Quem mora longe porque foi embora daqui (e não porque você foi): conhece a cidade, e vem ver o que sobrou dela. */
+function saiuDaqui(e: EstadoVida, en: Entidade): boolean {
+  const longe = en.q['mora_longe'];
+  if (!longe) return false;
+  const chegou = e.historico.findLast((h) => h.mudancas?.some((m) => m.c === 'lugar.nome'));
+  return !chegou || longe.ano > chegou.ano;
+}
+
 /** Valor de um caminho já resolvido. Qualidade inexistente vale 0; entidade inexistente, undefined. */
 /** O pai ou a mãe sem o outro (o outro morreu há dois anos ou mais, é ausente, ou os dois se separaram); a avó mora só. */
 function semOOutro(e: EstadoVida, ent: string): boolean {
@@ -1070,7 +1081,8 @@ function semOOutro(e: EstadoVida, ent: string): boolean {
   if (ent === 'avo') return true;
   if (ent !== 'mae' && ent !== 'pai') return false;
   const outro = e.entidades[ent === 'mae' ? 'pai' : 'mae'];
-  if (!outro || outro.q['ausente'] || e.entidades['eu']?.q['pais_separados']) return true;
+  // O pai que voltou à sua vida não voltou para a casa da mãe.
+  if (!outro || outro.q['ausente'] || e.entidades['pai']?.q['voltou'] || e.entidades['eu']?.q['pais_separados']) return true;
   return outro.vivo === false && e.ano - (outro.morte ?? e.ano) >= 2;
 }
 
@@ -1134,6 +1146,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return e.retorno?.cidade ?? '';
       case 'plano_apertado':
         return e.historico.findLast((h) => h.ref === 'pronoia:avisou')?.texto ?? '';
+      case 'plano_avisado':
+        return /^projeto:([a-z_]+)#aviso$/.exec(e.historico.findLast((h) => h.ref === 'pronoia:avisou')?.instancia ?? '')?.[1] ?? '';
       case 'sonho_perdido':
         return /^projeto:([a-z_]+)#/.exec(e.historico.findLast((h) => /#(vencido|semTempo)$/.test(h.instancia ?? ''))?.instancia ?? '')?.[1] ?? '';
       case 'eco':
@@ -1187,6 +1201,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return ent === 'eu' ? beneficioDe(en) / 12 : undefined;
       case 'heranca':
         return ent === 'eu' ? herancaRecente(e, en) : undefined;
+      case 'saiu_daqui':
+        return saiuDaqui(e, en) ? 1 : 0;
       case 'na_conta':
         return ent === 'eu' ? Math.max(0, en.n['dinheiro'] ?? 0) : undefined;
       case 'titulos':

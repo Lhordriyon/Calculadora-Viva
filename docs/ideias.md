@@ -2269,7 +2269,19 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-376 · Hospital e velório não viram rotina.** Doze anos entre uma pergunta de visita e outra; a segunda perda distante fica na linha da morte. As duas coisas tinham chegado a 11% dos anos adultos.
 - **I-381 · Cada visita ao túmulo traz outra lembrança.** A mesma voltava três vezes na mesma vida.
 - **I-382 · O sonho que você escolheu tem a vez.** Aos 15 a vida pergunta o que você quer dela, e em oito de cada dez vidas nenhuma cena do sonho aparecia: elas disputavam o sorteio com 1.300 outras. Agora têm fila própria (uma a cada cinco anos, no máximo), e o império, a fortuna e o amor ganharam o primeiro passo, para quem ainda não chegou lá: a esquina para alugar (e a segunda chance dela), a conta no envelope, o terreno do fim da linha (e a ligação, anos depois) e quem fala dormindo.
-- **I-383 · O plano dos outros não ocupa a sua vida.** Quem volta para contar como acabou o plano dele aparece uma vez a cada oito anos, seja quem for; o plano dos outros continua na folha Família.
+- **I-383 · O plano dos outros não ocupa a sua vida.** Quem volta para contar como acabou o plano dele aparece uma vez a cada catorze anos, seja quem for; o plano dos outros continua na folha Família.
+- **I-384 · Quem herda vive o luto.** A primeira história da vida nova é o velório de quem morreu, com a abertura de causa; a abertura só diz "junto com" quem está vivo.
+- **I-385 · A demissão só cita o que pesou:** a mágoa do chefe, quando ela dobra a chance, ou a recessão. No país que cresce, sem briga, ela não tem porquê.
+- **I-386 · A previdência é uma decisão com volta.** Quem começou lembra que começou, e dos 55 aos 61, com dez anos de plano, a carta pergunta se é hora de parar.
+- **I-387 · A fila cede a vez.** As cenas marcadas (o luto, os filhos, as voltas) ocupavam 43% dos anos com história, e o sorteio caiu de 29% para 15%: 137 histórias não apareciam em 2.000 vidas. Depois de um ano com história da fila, a que pode esperar espera um ano, e a vida de hoje fala (`AGON.filaCede`).
+- **I-388 · O remate já lido não volta.** A ação de todo ano perde, do fim para o começo, as frases que esta vida já leu (`semRemateVelho`), e o "mais um ano" conta os anos ("pelo quarto ano seguido"). De 216 para 140 frases repetidas por vida.
+- **I-389 · O save guarda a opção escondida.** A escolha que não é para esta pessoa (`soSeCabe`) voltava a aparecer para quem fechava o jogo com a pergunta na tela; quem achou foi o jogador neural.
+- **I-390 · O diploma velho não é novo.** As propostas de emprego de quem se formou há cinco anos ou mais dizem isso.
+- **I-391 · A cena fala da pessoa que se viveu.** Lido numa vida inteira: o pai que voltou não deixa dois pratos na mesa da mãe (`pai.voltou`); quem mora na casa de repouso não morre em casa; o irmão que saiu daqui não vem "conhecer" a cidade (`ator.saiu_daqui`); a carta da convocação só chega com a guerra de pé; o namoro não esfria no ano em que a pessoa adoeceu; o sonho de amor que não veio tem outra cena para quem tem alguém; o plano de amor não manda cortar a pizza (`eu.plano_avisado`); nenhum porquê fala de você na terceira pessoa.
+- **I-392 · O que toda vida lia cede a vez** (`soNova`): a máquina nova, o joelho da vizinha, o casamento do irmão e o velório de quem estava longe chegam só com a linha para quem os leu numa das três últimas vidas, e o ano fica para outra história.
+- **I-393 · A dívida paga é uma ficha só:** "pagou R$ 15 mil da dívida", em vez de um gasto e uma dívida soltos.
+- **I-394 · O mesmo aperto não volta no ano seguinte** (`tema`): o amigo que perdeu o emprego não bate à porta de novo com outro aperto antes de seis anos.
+- **I-395 · A continuação do que você escolheu passa na frente** do que o mundo marcou, depois só da coroa e do velório.
 
 **As outras pessoas**
 - **I-343 e I-375 · Os sete pedidos da família têm resposta** (ver o mar, voltar à terra), e passam na frente do sorteio.

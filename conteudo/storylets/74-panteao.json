@@ -18,7 +18,7 @@
           "se": {
             "ator.traco": "carinhoso"
           },
-          "texto": "{ator} sentou no chão ao lado de um colega que chorava e não disse nada, só ficou. Você conhece esse silêncio: é o seu"
+          "texto": "[{ator} sentou no chão ao lado de um colega que chorava e não disse nada, só ficou. Você conhece esse silêncio: é o seu|{ator} dividiu o lanche com quem esqueceu o dele e voltou para casa com fome, sem reclamar. Você já fez isso, com o mesmo lanche]"
         },
         {
           "se": {
@@ -51,11 +51,11 @@
           "texto": "{ator} guarda o troco num pote com data e assunto. Ninguém ensinou. No armário de cima, o seu pote tem a mesma etiqueta"
         },
         {
-          "texto": "{ator} fez uma piada na hora errada, a sala inteira riu, e você reconheceu a piada, a hora e o sorriso de lado"
+          "texto": "[{ator} fez uma piada na hora errada, a sala inteira riu, e você reconheceu a piada, a hora e o sorriso de lado|{ator} atendeu o telefone, e a sua tia conversou dez minutos achando que era você]"
         }
       ]
     },
-    "texto": "{gesto}. Dizem que filho não faz o que se manda. Faz o que se vê.",
+    "texto": "{gesto}. [Dizem que filho não faz o que se manda. Faz o que se vê.|Ninguém ensinou isso. Só você, sem querer.|É estranho ver o próprio jeito de fora.]",
     "resumo": "viu o próprio jeito em {ator}",
     "escolhas": [
       {
@@ -392,6 +392,7 @@
   },
   {
     "id": "o_dinheiro_entre_eles",
+    "soNova": true,
     "perto": true,
     "onde": "qualquer",
     "apenasAgendado": true,
@@ -554,6 +555,12 @@
   {
     "id": "a_conta_do_plano",
     "onde": "qualquer",
+    "trechos": {
+      "corte": [
+        { "se": { "eu.plano_avisado": ["amor_da_vida", "casar", "familia_grande", "ter_um_filho", "os_netos", "reparar_relacao"] }, "texto": "Saíram a hora extra, o jornal na mesa do café e um curso que era só para o currículo. O papel foi para a geladeira, e no dia seguinte tinha outra letra embaixo da sua." },
+        { "texto": "Saíram a pizza de sexta, o conserto do rádio e uma viagem que já tinha nome. Na geladeira ficou só o papel, preso por um ímã de uma pizzaria." }
+      ]
+    },
     "apenasAgendado": true,
     "tensao": 2,
     "texto": "Você achou o papel onde tinha anotado o plano: {eu.plano_apertado}. Do lado, com a letra de anos atrás, um prazo. Você fez a conta no verso, com o ritmo de agora. Fez de novo, devagar, e deu a mesma coisa.",
@@ -575,7 +582,7 @@
         "resumo": "cortou o resto da vida pelo plano",
         "costume": "trabalho",
         "resultado": {
-          "texto": "Saíram a pizza de sexta, o conserto do rádio e uma viagem que já tinha nome. Na geladeira ficou só o papel, preso por um ímã de uma pizzaria.",
+          "texto": "{corte}",
           "efeitos": {
             "custoFator": 0.82,
             "felicidade": -5

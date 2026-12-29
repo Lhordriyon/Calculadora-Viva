@@ -6,11 +6,11 @@
     "apenasAgendado": true,
     "repetivel": true,
     "intervalo": 2,
-    "condicoes": { "marcas": ["namoro"], "semMarcas": ["casado"] },
+    "condicoes": { "marcas": ["namoro"], "semMarcas": ["casado", "ator.doente"] },
     "trechos": {
       "sinal": [
         { "se": { "ator.magoa": { "min": 20 } }, "texto": "A briga de domingo ainda não acabou: só mudou de cômodo." },
-        { "se": { "ator.traco": "ambicioso" }, "texto": "{ator} fala mais do estágio do que de vocês d{nos:ois|uas}." },
+        { "se": { "ator.traco": "ambicioso" }, "texto": "{ator} fala mais do trabalho do que de vocês d{nos:ois|uas}." },
         { "se": { "ator.traco": "ausente" }, "texto": "{ator} some no fim de semana e volta na segunda com uma desculpa nova." },
         { "se": { "ator.traco": "piadista" }, "texto": "Até as piadas de {ator} ficaram repetidas, e você parou de rir antes do fim." },
         { "se": { "ator.traco": "gastador" }, "texto": "Toda conversa com {ator} termina na fatura do cartão, e nenhuma termina bem." },

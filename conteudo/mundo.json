@@ -540,6 +540,7 @@
     {
       "id": "ausente",
       "nome": { "m": "ausente", "f": "ausente" },
+      "porque": "sempre foi de sumir quando a coisa aperta",
       "ajuda": 0.4,
       "briga": 0.8,
       "vinculo": -20,
@@ -579,6 +580,7 @@
     {
       "id": "fragil",
       "nome": { "m": "de saúde frágil", "f": "de saúde frágil" },
+      "porque": "mal dá conta da própria saúde",
       "ajuda": 1,
       "briga": 0.8,
       "vinculo": 3,
@@ -739,14 +741,14 @@
     { "texto": "depois de uma internação longa num hospital do SUS", "peso": 8, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"max": 400000}} },
     { "texto": "no melhor hospital da cidade, que também não resolveu", "peso": 8, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"min": 400000}} },
     { "texto": "depois de uma doença que levou anos e muita paciência", "peso": 7, "idade": [12, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
-    { "texto": "em casa, como pediu, com a cama virada para a janela", "peso": 8, "idade": [30, 120], "se": {"ator.doente": true} },
+    { "texto": "em casa, como pediu, com a cama virada para a janela", "peso": 8, "idade": [30, 120], "se": { "ator.doente": true, "semMarcas": ["ator.em_repouso"] } },
     { "texto": "de madrugada, no hospital, na troca do plantão", "peso": 8, "idade": [14, 120], "se": {"ator.doente": true} },
     { "texto": "de um câncer que deu trégua uma vez e não deu a segunda", "peso": 7, "idade": [25, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
     { "texto": "à espera de um transplante que estava perto", "peso": 5, "idade": [16, 75], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "do diabetes que passou vinte anos tratando como detalhe", "peso": 5, "idade": [50, 95], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "do coração, numa tarde de quarta-feira", "peso": 2, "idade": [40, 120] },
     { "texto": "de um infarto, na fila do banco", "peso": 2, "idade": [42, 85] },
-    { "texto": "de um derrame, na cozinha, com o café no fogo", "peso": 2, "idade": [48, 120] },
+    { "texto": "de um derrame, na cozinha, com o café no fogo", "peso": 2, "idade": [48, 120], "se": { "semMarcas": ["ator.em_repouso"] } },
     { "texto": "do coração, que ninguém sabia que era fraco", "idade": [25, 60] },
     { "texto": "de uma pneumonia que começou como gripe", "peso": 1.5, "idade": [55, 120] },
     { "texto": "de uma queda no banheiro, dessas que parecem pouca coisa", "idade": [70, 120] },
@@ -869,14 +871,14 @@
     },
     "aposentou": {
       "textos": [
-        "{ator.quem} se aposentou [depois de anos de contribuição|e ganhou uma placa de homenagem|e, no primeiro dia, acordou às seis por costume]."
+        "{ator.quem} se aposentou[ e, no primeiro dia, acordou às seis por costume| depois de três filas e de um carimbo que faltava|. O despertador foi morar na gaveta| e em uma semana consertou tudo o que rangia na casa|. Agora sabe o preço de tudo no mercado e a vida de todo mundo na fila|. Teve bolo no último dia, e metade veio para casa]."
       ],
       "resumo": "{ator.quem} se aposentou"
     },
     "faleceu": {
       "textos": [
         "{ator.quem} morreu aos {ator.idade} anos, {como}. {fecho}",
-        "{ator.quem} se foi aos {ator.idade} anos, {como}. [O velório encheu.|Ninguém sabia o que fazer com as coisas {ator:dele|dela}.|A casa ficou grande demais.] {fecho}"
+        "{ator.quem} se foi aos {ator.idade} anos, {como}. [O velório encheu.|Ninguém sabia o que fazer com as coisas {ator:dele|dela}.|O telefone tocou a semana inteira, e era sempre a mesma pergunta.] {fecho}"
       ],
       "resumo": "{ator.quem} morreu"
     },
@@ -3639,6 +3641,8 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 1920, "de": "a lista de telefones na cabeça", "por": "a lista de fregueses na cabeça" },
+    { "ate": 1957, "de": "que antes nem olhava o seu currículo", "por": "que antes nem perguntava o seu nome" },
     { "ate": 1915, "de": "abriu o estúdio de", "por": "abriu a oficina de" },
     { "ate": 1935, "de": "O viaduto liga", "por": "A ponte liga" },
     { "ate": 1868, "de": "a linha de ônibus que o bairro pedia", "por": "a ponte que o bairro pedia" },

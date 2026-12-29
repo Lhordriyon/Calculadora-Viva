@@ -256,7 +256,13 @@
       ],
       "curso": "saude"
     },
-    "texto": "Diploma de saúde na mão. O hospital público tem mais vaga do que gente para cobrir os plantões, e a clínica particular paga por produção.",
+    "texto": "{abertura} O hospital público tem mais vaga do que gente para cobrir os plantões, e a clínica particular paga por produção.",
+    "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 5 }] }, "texto": "Você tirou o diploma de saúde da gaveta e voltou a procurar na área." },
+        { "texto": "Diploma de saúde na mão." }
+      ]
+    },
     "resumo": "recebeu as primeiras propostas depois do diploma",
     "escolhas": [
       {
@@ -340,7 +346,13 @@
       ],
       "curso": "tecnologia"
     },
-    "texto": "Diploma de computação, e o celular não para: recrutador de banco, de startup e de uma empresa de outro fuso horário.",
+    "texto": "{abertura} recrutador de banco, de startup e de uma empresa de outro fuso horário.",
+    "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 5 }] }, "texto": "Você atualizou o currículo de computação, e o celular não para:" },
+        { "texto": "Diploma de computação, e o celular não para:" }
+      ]
+    },
     "resumo": "recebeu as primeiras propostas depois do diploma",
     "escolhas": [
       {
@@ -415,7 +427,13 @@
       ],
       "curso": "educacao"
     },
-    "texto": "Licenciatura concluída. A escola estadual precisa de professor para ontem; o cursinho também, por um salário de anteontem.",
+    "texto": "{abertura} A escola estadual precisa de professor para ontem; o cursinho também, por um salário de anteontem.",
+    "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 5 }] }, "texto": "Diploma de licenciatura não vence." },
+        { "texto": "Licenciatura concluída." }
+      ]
+    },
     "resumo": "recebeu as primeiras propostas depois do diploma",
     "escolhas": [
       {
@@ -497,7 +515,13 @@
       ],
       "curso": "negocios"
     },
-    "texto": "Diploma na mão, perfil profissional atualizado e uma foto séria demais. Chegaram propostas, e com elas uma dúvida existencial.",
+    "texto": "{abertura} profissional atualizado e uma foto séria demais. Chegaram propostas, e com elas uma dúvida existencial.",
+    "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 5 }] }, "texto": "Diploma desencaixotado, perfil" },
+        { "texto": "Diploma na mão, perfil" }
+      ]
+    },
     "resumo": "recebeu as primeiras propostas depois do diploma",
     "escolhas": [
       {
@@ -576,7 +600,13 @@
       ],
       "curso": "engenharia"
     },
-    "texto": "Diploma de engenharia. Uma multinacional, uma construtora e uma mineradora no meio do mato querem conversar.",
+    "texto": "{abertura} Uma multinacional, uma construtora e uma mineradora no meio do mato querem conversar.",
+    "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 5 }] }, "texto": "Você tirou o diploma de engenharia da parede e pôs na pasta de documentos." },
+        { "texto": "Diploma de engenharia." }
+      ]
+    },
     "resumo": "recebeu as primeiras propostas depois do diploma",
     "escolhas": [
       {
@@ -663,8 +693,12 @@
       ],
       "curso": "artes"
     },
-    "texto": "Diploma de comunicação e um portfólio que {quem_acha}. O mercado acha \"interessante\".",
+    "texto": "{abertura} {quem_acha}. O mercado acha \"interessante\".",
     "trechos": {
+      "abertura": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 5 }] }, "texto": "Você refez, do zero, o portfólio de comunicação, que" },
+        { "texto": "Diploma de comunicação e um portfólio que" }
+      ],
       "quem_acha": [
         { "se": { "mae.vivo": true }, "texto": "a sua mãe acha lindo" },
         { "se": { "pai.vivo": true, "pai.ausente": false }, "texto": "o seu pai mostra para o prédio inteiro" },

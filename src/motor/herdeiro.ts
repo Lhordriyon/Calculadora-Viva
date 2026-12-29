@@ -26,6 +26,7 @@ import { influenciaAlvo } from './poder.ts';
 import type { Conteudo } from './conteudo.ts';
 import { resgatarDe } from './economia.ts';
 import { lugarAoNascer } from './lugar.ts';
+import { agendarLuto } from './luto.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada } from './livro.ts';
 import { PASTA_DO_SONHO, qualidadeDoProjeto } from './projetos.ts';
 import { criarPersonagem, nomeLivre, novaEntidade, registrarPessoas, reservarNomes } from './pessoas.ts';
@@ -735,7 +736,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   const neto = e.entidades['filho'];
   const f = eu.genero === 'f';
   const familia = [
-    par ? `${eu.q['casado'] ? (f ? 'casada' : 'casado') : 'junto'} com ${par.nome}` : '',
+    par && par.vivo !== false ? `${eu.q['casado'] ? (f ? 'casada' : 'casado') : f ? 'junta' : 'junto'} com ${par.nome}` : '',
     neto ? `${f ? 'mãe' : 'pai'} de ${neto.nome}, ${e.ano - neto.nascimento!}` : '',
   ].filter(Boolean);
   const vida = familia.length ? `, ${familia.join(' e ')}` : '';
@@ -766,6 +767,10 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   delete e.ocupacoes;
   registrarPessoas(e, 0);
   lancar(e, abertura, daAbertura);
+  // Quem morreu era de quem herda: o velório é a primeira cena da vida nova, com a abertura de causa (I-384).
+  const papelDeQuemMorreu = filho.parentesco === 'amor' || filho.parentesco === 'amigo' ? filho.parentesco : novosPais ? null : slotVelho;
+  const quemMorreu = papelDeQuemMorreu && e.entidades[papelDeQuemMorreu];
+  if (papelDeQuemMorreu && quemMorreu) agendarLuto(e, c, papelDeQuemMorreu, quemMorreu, abertura.id);
   // A influência começa onde a vida nova está (patrimônio, bens, linhagem), não do zero.
   eu.n['influencia'] = Math.round(influenciaAlvo(e, c));
   // As contas do país continuam as da vida de antes (moeda.ts): o que mudou de mãos na herança sai do mercado ou entra nele, e a soma dá zero.

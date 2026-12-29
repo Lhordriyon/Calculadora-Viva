@@ -299,7 +299,7 @@ export function porqueDaResposta(e: EstadoVida, c: Conteudo, id: string, pedido:
       break;
     case 'traco': {
       const t = c.tracos.get(en.t['traco'] ?? '');
-      texto = t ? `porque é ${f ? t.nome.f : t.nome.m}` : SEM_MOTIVO[pedido][sim ? 'sim' : 'nao'];
+      texto = t ? `porque ${t.porque ?? `é ${f ? t.nome.f : t.nome.m}`}` : SEM_MOTIVO[pedido][sim ? 'sim' : 'nao'];
       break;
     }
     case 'visao':

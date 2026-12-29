@@ -12,8 +12,9 @@ const LETRAS = 14;
 /** As frases já lidas do livro: a conta anda com ele (só cresce) e se refaz sozinha num save aberto de novo. */
 const lidas = new WeakMap<readonly Entrada[], { ate: number; vezes: Map<string, number> }>();
 
-/** A frase sem os nomes: "Eduardo pechinchou até o pastel" e "Renan pechinchou até o pastel" são a mesma piada. */
-const semNomes = (frase: string): string => frase.replace(/\p{Lu}[\p{L}]+/gu, 'N').replace(/\d+/g, '0');
+const PARENTES = /(?<!\p{L})(mãe|pai|av[óô]|v[óô]|irmã|irmão|filh[ao]|espos[ao]|marido|mulher|amig[ao]|sogr[ao]|cunhad[ao]|sobrinh[ao]|net[ao]|ti[ao])(?!\p{L})/gu;
+/** A frase sem os nomes nem o parentesco: "Eduardo pechinchou até o pastel" e "sua mãe pechinchou até o pastel" são a mesma piada. */
+const semNomes = (frase: string): string => frase.replace(PARENTES, 'p').replace(/\p{Lu}[\p{L}]+(?: p(?!\p{L}))?/gu, 'N').replace(/\d+/g, '0');
 export const frasesDe = (texto: string): string[] => texto.split(/(?<=[.!?”"])\s+/).filter((f) => f.length >= LETRAS).map(semNomes);
 
 function vezesDe(e: EstadoVida): Map<string, number> {
@@ -44,5 +45,40 @@ export function inedito(e: EstadoVida, gerar: () => string): string {
   return melhor;
 }
 
+/** O primeiro destes textos que esta vida não leu (ou o primeiro de todos). */
+export function primeiroInedito(e: EstadoVida, textos: readonly string[]): string {
+  const vezes = vezesDe(e);
+  return textos.find((t) => frasesDe(t).every((f) => !vezes.has(f))) ?? textos[0]!;
+}
+
+/**
+ * O remate já lido não se repete: a ação que quem joga faz todo ano perde, do fim para o começo, as frases que esta vida
+ * já leu, e fica o que aconteceu ("Você sentou para conversar com Ana."). A primeira frase fica sempre.
+ */
+export function semRemateVelho(e: EstadoVida, texto: string): string {
+  const vezes = vezesDe(e);
+  const partes = texto.split(/(?<=[.!?”"])\s+/);
+  const lida = (f: string): boolean => f.length >= LETRAS && (vezes.get(semNomes(f)) ?? 0) > 0;
+  while (partes.length > 1 && lida(partes.at(-1)!)) partes.pop();
+  return partes.join(' ');
+}
+
 /** Uma destas cenas aconteceu, com qualquer pessoa, há menos de tantos anos. */
 export const cenaRecente = (e: EstadoVida, ids: readonly string[], anos: number): boolean => Object.entries(e.vistos).some(([k, v]) => ids.some((id) => k === id || k.startsWith(`${id}#`)) && e.idade - (v.at(-1) ?? -Infinity) < anos);
+
+/** O mesmo assunto com a mesma pessoa espera estes anos: quem perdeu o emprego no ano passado não bate à porta de novo com outro aperto. */
+export const ENTRE_CENAS_DO_TEMA = 6;
+const doTema = new WeakMap<object, string[]>();
+
+/** Junta as cenas do mesmo assunto, uma vez, ao indexar o conteúdo. */
+export function agruparTemas(lista: readonly { id: string; tema?: string | undefined }[]): void {
+  const por = new Map<string, string[]>();
+  for (const s of lista) if (s.tema) por.set(s.tema, [...(por.get(s.tema) ?? []), s.id]);
+  for (const s of lista) if (s.tema) doTema.set(s, por.get(s.tema)!.filter((id) => id !== s.id));
+}
+
+/** Outra cena do mesmo assunto, com esta pessoa, faz pouco tempo. */
+export function temaRecente(e: EstadoVida, s: object, ator: string | undefined): boolean {
+  if (!ator) return false;
+  return (doTema.get(s) ?? []).some((id) => e.idade - (e.vistos[`${id}#${ator}`]?.at(-1) ?? -99) < ENTRE_CENAS_DO_TEMA);
+}

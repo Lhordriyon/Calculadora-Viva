@@ -3234,7 +3234,7 @@
       "carreira": true,
       "cargo": false
     },
-    "texto": "Você passou o ano fazendo o de sempre melhor do que pediam. [Refez o que ninguém ia conferir.|Perguntou aos mais velhos e anotou.|Chegou antes, arrumou o canto de trabalho e saiu por último.|Aprendeu um jeito novo e desaprendeu dois ruins.] [Alguém reparou.|Ninguém disse nada, mas passaram a chamar você primeiro.|O seu nome apareceu numa conversa em que você não estava.]",
+    "texto": "[Você passou o ano fazendo o de sempre melhor do que pediam.|Este ano, o serviço saiu com a sua assinatura, mesmo sem nome embaixo.|Você entregou tudo no prazo, e com um cuidado que não estava no pedido.|Você escolheu a parte mais chata do ofício e ficou bo{m|a} nela.|O ano inteiro teve pressa; o seu serviço, não.] [Refez o que ninguém ia conferir.|Perguntou aos mais velhos e anotou.|Chegou antes, arrumou o canto de trabalho e saiu por último.|Aprendeu um jeito novo e desaprendeu dois ruins.] [Alguém reparou.|Ninguém disse nada, mas passaram a chamar você primeiro.|O seu nome apareceu numa conversa em que você não estava.|Um colega copiou o seu jeito, com os mesmos defeitos.|O elogio veio de quem nunca elogia.]",
     "resumo": "caprichou no ofício o ano inteiro",
     "efeitos": {
       "eu.nome_no_oficio": 4,

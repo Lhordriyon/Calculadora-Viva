@@ -128,6 +128,9 @@ describe('a vida que o filho já tinha (S5)', () => {
     morrer(e, c);
     const h = continuarComoHerdeiro(e, c);
     expect(continuarComoHerdeiro(reabrir(e), c)).toEqual(h);
+    // O velório de quem morreu vem primeiro (I-384); passado ele, a lembrança tem a vez.
+    expect(h.agenda.some((a) => a.evento.startsWith('luto'))).toBe(true);
+    h.agenda = h.agenda.filter((a) => !a.evento.startsWith('luto'));
     passar(h, 1);
     const cena = escolherDoAno(h, c, undefined, [])!;
     expect(cena.s.id).toBe(evento);

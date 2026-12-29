@@ -3,6 +3,7 @@
  * no Node, `leitura.ts` (com Zod); no navegador, o bundle confia no que o CI
  * já validou e só indexa.
  */
+import { agruparTemas } from './inedito.ts';
 import { VERBOS, type TipoStorylet, type Verbo } from './constantes.ts';
 import type { CausaMorte, DefSetor, Frentes, InfoMarca, Linha, Mundo, Storylet, Traco, TracoJogador } from './esquema.ts';
 import { IDADE_MAXIMA } from './regras.ts';
@@ -71,6 +72,8 @@ export function indexarConteudo(dados: DadosConteudo, problemas: Problema[] = []
       storylets.push(s);
     }
   }
+
+  agruparTemas(storylets);
 
   const eventosPorIdade: Storylet[][] = [];
   for (let idade = 0; idade <= IDADE_MAXIMA; idade++) eventosPorIdade.push([]);

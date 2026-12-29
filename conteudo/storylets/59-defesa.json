@@ -44,7 +44,7 @@
     "id": "filho_convocado",
     "apenasAgendado": true,
     "ator": ["filho"],
-    "condicoes": { "marcas": ["pai_mae"] },
+    "condicoes": { "marcas": ["pai_mae"], "pais.guerra": true },
     "valores": { "advogado": 8000 },
     "texto": "Chegou a carta da convocação de {ator}: quartel em quinze dias, roupa de frio e nenhuma pergunta. {ator} leu em voz alta, rindo de nervoso; você leu de novo, sem rir.",
     "resumo": "viu {ator} ser {ator:convocado|convocada} para a guerra",
@@ -53,7 +53,7 @@
         "texto": "Levar {ator} até o quartel",
         "resumo": "levou {ator} até o quartel na guerra",
         "resultado": {
-          "texto": "Você ficou no portão até o ônibus virar a esquina. As cartas chegavam toda semana, curtas; um dia, {ator} voltou, mais calado e mais alto.",
+          "texto": "Você ficou no portão até o ônibus virar a esquina. As cartas chegavam toda semana, curtas; um dia, {ator} voltou, mais calad{ator:o|a}, e dormiu dois dias seguidos.",
           "efeitos": { "ator.vinculo": 8, "felicidade": -5, "saude": -2 }
         }
       },

@@ -344,22 +344,36 @@
     "idade": [20, 85],
     "condicoes": { "marcas": ["ator.mora_longe"], "ator.cidade": true, "ator.idade": { "min": 18 }, "semMarcas": ["ator.rompido"] },
     "peso": 5,
-    "texto": "{ator} vem de {ator.cidade} passar quatro dias em {cidade} e quer conhecer \"a cidade de verdade\". Você percebe que mora aqui e nunca foi ao ponto turístico.",
+    "trechos": {
+      "pedido": [
+        { "se": { "ator.saiu_daqui": { "min": 1 } }, "texto": "e quer ver se {cidade} ainda é a mesma. A lista tem [a padaria da esquina|o portão da escola|a banca de revista], que fechou, e ninguém teve coragem de avisar." },
+        { "texto": "e quer conhecer \"a cidade de verdade\". Você percebe que mora aqui e nunca foi ao ponto turístico." }
+      ],
+      "volta": [
+        { "se": { "ator.saiu_daqui": { "min": 1 } }, "texto": "Vocês andaram até o pé doer, atrás de um lugar que virou farmácia. Na despedida, {ator} levou um saco de pão e disse que o de lá não presta." },
+        { "texto": "Vocês andaram até o pé doer e tiraram a mesma foto de todo mundo. Na despedida, {ator} disse que agora entendia por que você ficou." }
+      ],
+      "sem_voce": [
+        { "se": { "ator.saiu_daqui": { "min": 1 } }, "texto": "{ator} andou por aí com os amigos de antes e voltou rouc{ator:o|a} de tanto falar. Vocês jantaram duas vezes, uma delas em pé." },
+        { "texto": "{ator} voltou contando de uma rua que você não conhece. Vocês jantaram duas vezes, uma delas em pé." }
+      ]
+    },
+    "texto": "{ator} vem de {ator.cidade} passar quatro dias {pedido}",
     "resumo": "recebeu a visita de {ator.quem}, que mora em {ator.cidade}",
     "escolhas": [
       {
         "texto": "Largar tudo e mostrar a cidade",
-        "resumo": "tirou folga para mostrar {cidade} a {ator.quem}", "costume": "presente",
+        "resumo": "tirou folga para andar por {cidade} com {ator.quem}", "costume": "presente",
         "resultado": {
-          "texto": "Vocês andaram até o pé doer e tiraram a mesma foto de todo mundo. Na despedida, {ator} disse que agora entendia por que você ficou.",
+          "texto": "{volta}",
           "efeitos": { "dinheiro": -900, "ator.vinculo": 12, "ator.sem_contato": { "definir": 0 }, "felicidade": 3 }
         }
       },
       {
         "texto": "Deixar a chave e seguir a semana",
-        "resumo": "deixou {ator.quem} conhecer {cidade} sem companhia", "costume": "ausente",
+        "resumo": "deixou {ator.quem} andar por {cidade} sem companhia", "costume": "ausente",
         "resultado": {
-          "texto": "{ator} voltou contando de uma rua que você não conhece. Vocês jantaram duas vezes, uma delas em pé.",
+          "texto": "{sem_voce}",
           "efeitos": { "rendaFator": 1.01, "ator.vinculo": -2, "ator.sem_contato": { "definir": 0 } }
         }
       }

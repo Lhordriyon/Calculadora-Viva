@@ -292,7 +292,9 @@ export function deQuando(e: EstadoVida, id: string, en: Entidade, qual: 'boa' | 
   if (id === 'amigo') return 'das besteiras que vocês faziam juntos';
   if (ehFilho(id)) return `de quando você ${en.genero === 'f' ? 'a' : 'o'} levava pela mão`;
   if (ehIrmao(id)) return 'das brigas pelo último pedaço do bolo';
-  return `das tardes em que ${en.genero === 'f' ? 'ela' : 'ele'} ia buscar você na escola`;
+  const ela = en.genero === 'f' ? 'ela' : 'ele';
+  const daInfancia = [`das tardes em que ${ela} ia buscar você na escola`, `do jeito que ${ela} assoviava da porta para você entrar`, `da vez em que ${ela} remendou o seu uniforme na véspera da prova`, `do dia em que ${ela} ensinou você a boiar, com a mão nas suas costas, e tirou a mão sem avisar`];
+  return daInfancia[((en.pessoa ?? 0) + vez) % daInfancia.length]!;
 }
 
 // ---- o que a pessoa acha de quem joga

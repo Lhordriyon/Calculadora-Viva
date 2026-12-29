@@ -19,7 +19,7 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { PESO_DO_PROJETO, VEZ_DA_SITUACAO } from './regras.ts';
+import { AGON, PESO_DO_PROJETO, VEZ_DA_SITUACAO } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
@@ -187,9 +187,16 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     const semTrabalho = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'sem_trabalho');
     if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
   }
+  // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
+  if (anosDeFila(e, c) >= AGON.filaCede && e.agenda.every((a) => a.ano > e.ano || esperaUmAno(e, c.porId.get(a.evento)))) {
+    const deHoje = semFila(e, c, memoria, dePersonagens);
+    if (deHoje) return deHoje;
+  }
   // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
   //    Nem o laço com a outra vida: ele tem ano certo. O velório é deste ano: passa na frente do resto.
-  const naFrente = (a: ItemAgenda): number => (respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 2 : Number(a.evento === 'luto' || a.evento.startsWith('luto_')));
+  //    Depois dele, a continuação do que quem joga escolheu passa na frente do que o mundo marcou: a resposta não chega anos depois do prazo.
+  const naFrente = (a: ItemAgenda): number =>
+    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') ? 2 : Number(e.historico[a.origem ?? -1]?.escolha !== undefined);
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
@@ -208,6 +215,11 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
       e.agenda.splice(e.agenda.indexOf(item), 1);
       continue;
     }
+    // O que chega a toda vida sem ninguém pedir (a máquina nova, o casamento do irmão): quem leu há pouco fica com a linha, e o ano é de outra história.
+    if (s?.soNova && lidaHaPouco(memoria, s.id)) {
+      e.agenda.splice(e.agenda.indexOf(item), 1);
+      continue;
+    }
     if (!agendado && s && comFonte && elegivel(s, e, ator) && (!ator || e.entidades[ator]?.vivo !== false || aceitaMorto(s))) {
       e.agenda.splice(e.agenda.indexOf(item), 1);
       const causas = causasDe(s.condicoes, e, ator);
@@ -222,8 +234,28 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
       e.agenda.splice(e.agenda.indexOf(item), 1);
     }
   }
-  if (agendado) return agendado;
+  return agendado ?? semFila(e, c, memoria, dePersonagens);
+}
 
+/** Numa das últimas três vidas (memoria.ts: a lembrança cai pela metade a cada uma), com esta pessoa ou com outra. */
+const lidaHaPouco = (memoria: MemoriaJogador | undefined, id: string): boolean =>
+  memoria !== undefined && Object.entries(memoria.recencia).some(([k, v]) => v >= 0.25 && (k === id || k.startsWith(`${id}#`)));
+
+/** Há quantos anos seguidos, até o ano passado, a história do ano saiu da fila das marcadas (na vida adulta). */
+function anosDeFila(e: EstadoVida, c: Conteudo): number {
+  let anos = 0;
+  for (let i = e.historico.length - 1; i >= 0 && anos < AGON.filaCede; i--) {
+    const h = e.historico[i]!;
+    if (h.ano >= e.ano) continue;
+    if (h.idade < 18 || h.ano < e.ano - 1 - anos) break;
+    if (h.ano === e.ano - 1 - anos && h.ref !== undefined && c.porId.get(h.ref)?.apenasAgendado) anos++;
+  }
+  return anos;
+}
+
+/** A história do ano sem a fila: o marco, a pessoa em crise, a situação dura, o sorteio. */
+function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
+  const daIdade = c.eventosPorIdade[e.idade] ?? [];
   // 2. Marcos da vida elegíveis acontecem sem sorteio de ritmo.
   const marcos = candidatosDe(daIdade.filter((s) => s.marco), e, memoria, 'diretor', () => true);
   if (marcos.length > 0) return sortearPorSaliencia(e, marcos);

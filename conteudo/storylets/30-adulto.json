@@ -312,7 +312,7 @@
     "id": "casa_propria",
     "idade": [27, 55],
     "peso": 3,
-    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["casa_propria"], "renda": { "min": 25000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["casa_propria"], "renda": { "min": 25000, "max": 150000 } },
     "valores": { "avista": 200000 },
     "texto": "O programa habitacional abriu inscrições: casa de dois quartos, [longe de tudo, perto de nada|no fim da última linha de ônibus|num conjunto onde todas as casas são iguais]. Mas sua.",
     "resumo": "pensou em comprar a casa própria",
@@ -1078,14 +1078,14 @@
     "apenasAgendado": true,
     "ator": ["filho"],
     "condicoes": { "marcas": ["pai_mae"] },
-    "texto": "{ator}, com {ator.idade} anos, agora se comunica com você por monossílabos e figurinhas.",
+    "texto": "[{ator}, com {ator.idade} anos, agora se comunica com você por monossílabos e figurinhas.|{ator}, com {ator.idade} anos, pôs uma placa na porta do quarto: \"bata e espere\". Você bateu e ainda está esperando.|{ator} fez {ator.idade} anos, cresceu um palmo e passou a andar três passos na frente de você na rua.|Aos {ator.idade} anos, {ator} acha graça de tudo, menos do que você fala.]",
     "resumo": "sobreviveu à adolescência de {ator}",
     "escolhas": [
       {
         "texto": "Dar espaço",
         "resumo": "deu espaço para {ator} adolescente",
         "resultado": {
-          "texto": "Vocês combinaram um jantar por semana sem celular. Às vezes, até acontece.",
+          "texto": "[Vocês combinaram um jantar por semana sem celular. Às vezes, até acontece.|Você parou de perguntar. Uns dias depois, {ator} começou a contar.]",
           "efeitos": { "agendar": [{"evento": "o_jantar_sem_celular", "em": [2, 5]}], "felicidade": 2, "ator.confianca": 5 }
         }
       },
@@ -1093,7 +1093,7 @@
         "texto": "Confiscar o celular",
         "resumo": "confiscou o celular de {ator}",
         "resultado": {
-          "texto": "{ator} passou três dias sem falar com você. Depois, mais três por esporte.",
+          "texto": "[{ator} passou três dias sem falar com você. Depois, mais três por esporte.|{ator} descobriu que a casa tem livros, e fez questão de não gostar de nenhum na sua frente.]",
           "efeitos": { "agendar": [{"evento": "o_celular_na_gaveta", "em": [3, 8]}], "felicidade": -3, "inteligencia": 1, "ator.magoa": 6, "ator.confianca": -4 }
         }
       },
@@ -1115,14 +1115,14 @@
     "condicoes": { "marcas": ["pai_mae"] },
     "valores": { "festa": 6000 },
     "escala": { "referencia": 2000000, "teto": 200000 },
-    "texto": "{ator} se formou! Na foto, você está chorando mais que {ator:o formando|a formanda}.",
+    "texto": "[{ator} se formou! Na foto, você está chorando mais que {ator:o formando|a formanda}.|Chamaram {ator} pelo nome completo no microfone. Você gritou antes da hora, e o ginásio inteiro olhou.|{ator} jogou o capelo para o alto, e ele caiu no seu colo, seis fileiras atrás.|Dia da formatura de {ator}. Você guardou o convite, o programa e a caneta da mesa.]",
     "resumo": "viu {ator} se formar",
     "escolhas": [
       {
         "texto": "Pagar a festa ({festa})",
         "resumo": "pagou a festa de formatura de {ator}",
         "resultado": {
-          "texto": "Você dançou a valsa com {ator} e pisou no pé três vezes. Foi perfeito.",
+          "texto": "[Você dançou a valsa com {ator} e pisou no pé três vezes. Foi perfeito.|Às quatro da manhã, os sapatos estavam todos embaixo da mesa, e {ator} ainda dançava.]",
           "efeitos": { "dinheiro": -6000, "felicidade": 8, "custo": -12000 }
         }
       },
@@ -1130,7 +1130,7 @@
         "texto": "Dar um abraço demorado",
         "resumo": "abraçou {ator} na formatura até amassar a beca", "costume": "presente",
         "resultado": {
-          "texto": "Um abraço de um minuto inteiro. {ator} fingiu que achou exagero.",
+          "texto": "[Um abraço de um minuto inteiro. {ator} fingiu que achou exagero.|{ator} disse \"calma\" no seu ouvido e não soltou primeiro.]",
           "efeitos": { "felicidade": 6, "custo": -12000 }
         }
       }

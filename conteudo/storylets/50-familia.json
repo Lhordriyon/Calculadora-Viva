@@ -150,7 +150,7 @@
     "tensao": 3,
     "repetivel": true,
     "intervalo": 4,
-    "texto": "{ator.quem} está internad{ator:o|a}. [O médico falou em tratamento longo.|A fila do exame no SUS é de quatro meses.|A família inteira se revezou no hospital.] [Todo mundo olha para você.|O grupo da família pede notícia de hora em hora.|Alguém tem de decidir, e todo mundo olha para você.]",
+    "texto": "[{ator.quem} está internad{ator:o|a}.|Levaram {ator.quem} para o hospital de madrugada.|O exame de {ator.quem} voltou, e o médico pediu para conversar pessoalmente.] [O médico falou em tratamento longo.|A fila do exame no SUS é de quatro meses.|A família inteira se revezou no hospital.] [Todo mundo olha para você.|O grupo da família pede notícia de hora em hora.|Alguém tem de decidir, e todo mundo olha para você.]",
     "resumo": "{ator.quem} ficou doente",
     "escolhas": [
       {
@@ -457,7 +457,7 @@
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "Ele apareceu no domingo marcado, com um bolo e um pedido de desculpas. Não dá para recuperar o tempo, mas dá para começar.",
-          "efeitos": { "pai.vinculo": 30, "removerMarcas": ["pai.ausente"], "felicidade": 4 }
+          "efeitos": { "pai.vinculo": 30, "removerMarcas": ["pai.ausente"], "marcas": ["pai.voltou"], "felicidade": 4 }
         },
         "fracasso": {
           "texto": "Ele marcou duas vezes e não apareceu em nenhuma. Você parou de esperar, de novo.",
@@ -591,9 +591,10 @@
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [20, 70],
+    "tema": "aperto",
     "condicoes": { "ator.vinculo": { "min": 45 } },
     "tensao": 2,
-    "texto": "{ator} apareceu na sua porta: [perdeu o emprego|terminou um casamento|está com o nome sujo e vergonha de falar disso]. Precisa de ajuda.",
+    "texto": "{ator} apareceu na sua porta: [um casamento que acabou|um exame com um nome comprido|uma loja que fechou devendo] e uma mochila. Precisa de ajuda, e levou três cafés para dizer isso.",
     "resumo": "{ator.quem} pediu ajuda numa fase ruim",
     "escolhas": [
       {
@@ -622,7 +623,7 @@
         "texto": "Sumir por uns tempos", "semContato": true,
         "resumo": "sumiu quando {ator} precisou", "costume": "ausente",
         "resultado": {
-          "texto": "Você visualizou e não respondeu. {ator} entendeu, e lembra.",
+          "texto": "Você disse que a semana estava difícil e ficou de ligar. Não ligou. {ator} entendeu, e lembra.",
           "efeitos": { "ator.vinculo": -15, "felicidade": -1 }
         }
       },

@@ -90,13 +90,13 @@
     "rotulo": "fazer um curso online",
     "idade": [19, 64],
     "condicoes": { "semMarcas": ["cursando"] },
-    "texto": "Você comprou um curso online de {curso}, [assistiu até o fim|assistiu metade, o que já é acima da média|pegou o certificado e mandou para o grupo da família].",
+    "texto": "Você comprou um curso online de {curso}, [assistiu até o fim|assistiu metade, o que já é acima da média|pegou o certificado e mandou para o grupo da família|fez todos os exercícios, inclusive os opcionais|viu as aulas lavando louça|terminou às três da manhã de um domingo].",
     "resumo": "fez um curso online",
     "trechos": {
       "curso": [
         { "se": { "carreira": ["programador", "cientista_dados"] }, "texto": "[inglês para negócios|como mandar numa equipe|fotografia de comida|falar em público]" },
         { "se": { "carreira": ["publicitario", "influenciador"] }, "texto": "[inglês para negócios|Excel avançado|direito autoral|falar em público]" },
-        { "texto": "[Excel avançado|marketing digital|inglês para negócios|programação para iniciantes]" }
+        { "texto": "[Excel avançado|marketing digital|inglês para negócios|programação para iniciantes|gestão do tempo|fotografia com celular|primeiros socorros|libras|finanças pessoais]" }
       ]
     },
     "efeitos": { "inteligencia": 1.5, "dinheiro": -600, "qualidades": { "estudo": 1 } }
@@ -109,7 +109,7 @@
     "idade": [23, 55],
     "condicoes": { "marcas": ["formado"], "dinheiro": { "min": 4000 } },
     "intervalo": 6,
-    "texto": "Você fez uma pós aos sábados. [O diploma veio com moldura.|O TCC foi escrito de madrugada.|A turma virou grupo de churrasco.] {pergunta}",
+    "texto": "[Você fez uma pós aos sábados.|Um ano de sábados na sala de aula: você terminou mais uma pós.|Você entrou numa pós à distância, com aula às dez da noite.] [O diploma veio com moldura.|O TCC foi escrito de madrugada.|A turma virou grupo de churrasco.|O professor faltou metade das aulas e deu dez a todo mundo.|A sala tinha gente de vinte e de sessenta anos, e todo mundo penou na mesma matéria.] {pergunta}",
     "resumo": "fez uma pós-graduação",
     "trechos": {
       "pergunta": [
@@ -145,7 +145,7 @@
     "verbo": "estudar",
     "rotulo": "ler um livro por mês",
     "idade": [60, 110],
-    "texto": "Você leu [um romance de quinhentas páginas e discutiu até a última|biografias de gente que já morreu e discutiu cada uma|livros de história, para entender onde o mundo errou, e discutiu cada um] no clube de leitura da biblioteca.",
+    "texto": "Você leu [um romance de quinhentas páginas e discutiu até a última|biografias de gente que já morreu e discutiu cada uma|livros de história, para entender onde o mundo errou, e discutiu cada um|policiais, e descobriu o culpado antes da turma,|poesia em voz alta, sem vergonha nenhuma,] no clube de leitura da biblioteca.",
     "resumo": "leu um livro por mês",
     "efeitos": { "inteligencia": 1.5, "felicidade": 0.3, "dinheiro": -200 }
   },
@@ -232,7 +232,7 @@
     "rotulo": "fazer hora extra",
     "idade": [18, 70],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "marcas": ["clt"], "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
-    "texto": "Você [fez hora extra todo sábado|cobriu as férias de dois colegas|respondeu e-mail no domingo]. [O chefe notou.|O chefe não notou.|O banco notou, e agradeceu.]",
+    "texto": "Você [fez hora extra todo sábado|cobriu as férias de dois colegas|respondeu e-mail no domingo|ficou até o segurança apagar a luz do corredor|fechou o inventário de fim de ano]. [O chefe notou.|O chefe não notou.|O banco notou, e agradeceu.|O porteiro da noite já sabe o seu nome.|O jantar esfriou, mas o extrato esquentou.]",
     "resumo": "fez hora extra",
     "escala": { "base": "renda", "referencia": 60000, "teto": 400000 },
     "efeitos": { "dinheiro": 5500, "saude": -0.3, "felicidade": -0.5 }
@@ -267,7 +267,7 @@
     "rotulo": "fazer entregas extras",
     "idade": [18, 60],
     "condicoes": { "algumaMarca": ["entregador", "motoqueiro"], "cargo": false },
-    "texto": "Você rodou entregando até tarde da noite, [na chuva|no sol de meio-dia|com o celular em 3% de bateria].",
+    "texto": "Você rodou entregando até tarde da noite, [na chuva|no frio de julho|com o celular em 3% de bateria|com duas pizzas e um bolo no mesmo baú|com o pneu careca e a capa de chuva emprestada].",
     "resumo": "fez entregas extras",
     "efeitos": { "dinheiro": 4800, "saude": -0.3 },
     "teste": { "chance": 0.9 },
@@ -338,7 +338,7 @@
         { "texto": "[refez o fluxo de caixa|negociou com fornecedor chato|apagou incêndio de cliente|cobriu o funcionário que faltou|refez o preço de tudo depois da inflação]" }
       ]
     },
-    "texto": "Você virou noites n{empresa:o|a} {empresa}: {tarefa}. [O mês fechou no azul.|O mês fechou, e é isso que importa.|O contador elogiou, o que nunca acontece.|Dormiu pouco, mas a folha de pagamento saiu em dia.]",
+    "texto": "Você virou noites n{empresa:o|a} {empresa}: {tarefa}. [O mês fechou no azul.|O mês fechou, e é isso que importa.|O contador elogiou, o que nunca acontece.|Dormiu pouco, mas a folha de pagamento saiu em dia.|Às onze da noite, a única luz acesa da rua era a sua.|O café da garrafa acabou antes do serviço.|Um cliente antigo ligou só para agradecer.|Você foi {o|a} primeir{o|a} a chegar e {o|a} últim{o|a} a sair.]",
     "resumo": "tocou a empresa até tarde",
     "efeitos": { "empresa.tracao": 1.5, "saude": -0.4, "felicidade": -0.5 }
   },
@@ -400,7 +400,7 @@
     "rotulo": "pagar academia",
     "idade": [16, 80],
     "condicoes": { "dinheiro": { "min": 1400 } },
-    "texto": "Você pagou o ano inteiro de academia e [foi três vezes por semana|foi em janeiro e em julho|virou amigo do professor de musculação]. [O espelho agradeceu.|A balança não mudou de ideia.|As escadas ficaram mais curtas.]",
+    "texto": "Você pagou o ano inteiro de academia e [foi três vezes por semana. O espelho agradeceu.|foi três vezes por semana. A balança não mudou de ideia.|foi quase todo dia até junho, e quase nunca depois. As escadas ficaram mais curtas assim mesmo.|virou amigo do professor de musculação. Ele conta as repetições; você conta a vida.|pegou o horário das seis, o dos aposentados. Foi a turma mais forte que você já viu.|aprendeu a usar um aparelho que estava usando de costas desde março.]",
     "resumo": "fez academia",
     "efeitos": { "saude": 0.8, "aparencia": 0.8, "dinheiro": -1400 }
   },
@@ -429,7 +429,7 @@
         { "texto": "[no parque, antes do sol|com um aplicativo que grita com você|com a assessoria do bairro|sozinh{o|a}, de fone de ouvido]" }
       ]
     },
-    "texto": "Você treinou {treino} e correu uma prova de [5|10|21] quilômetros. [Chegou andando, mas chegou.|Chorou na linha de chegada.|Comprou um relógio que mede tudo, inclusive a sua paciência.|Bateu o próprio tempo por onze segundos.|Ganhou uma medalha igual à de todo mundo, e ela foi para a parede.]",
+    "texto": "Depois de meses treinando {treino}, você correu uma prova de [5|10|21] quilômetros. [Chegou andando, mas chegou.|Chorou na linha de chegada.|Comprou um relógio que mede tudo, inclusive a sua paciência.|Bateu o próprio tempo por onze segundos.|Ganhou uma medalha igual à de todo mundo, e ela foi para a parede.]",
     "resumo": "correu uma prova de rua",
     "efeitos": { "saude": 1, "felicidade": 0.3, "dinheiro": -500 }
   },
@@ -513,7 +513,7 @@
     "preferir": "-ator.vinculo",
     "idade": [18, 110],
     "condicoes": { "marcas": ["ator.mora_longe"], "ator.cidade": true, "semMarcas": ["ator.ausente", "ator.rompido"] },
-    "texto": "Você juntou dinheiro, pegou [um ônibus de vinte horas|um avião na promoção|carona com um primo] e foi ver {ator} em {ator.cidade}. [Chegou cansad{o|a} e foi recebid{o|a} com comida demais.|Ficou uma semana e voltou com dois quilos a mais.]",
+    "texto": "Você juntou dinheiro, pegou [um ônibus de vinte horas|um avião na promoção|carona com um primo] e foi ver {ator} em {ator.cidade}. [Chegou cansad{o|a} e foi recebid{o|a} com comida demais.|Ficou uma semana e voltou com dois quilos a mais.|{ator} esperava no portão, com cara de quem estava lá fazia uma hora.|Dormiu no sofá e acordou com o café na mesa.|{ator} apresentou você à rua inteira, casa por casa.|Na despedida, ninguém disse nada. Só arrumaram a sua gola.]",
     "resumo": "viajou para ver {ator.quem} em {ator.cidade}",
     "efeitos": { "ator.vinculo": 12, "felicidade": 0.75, "dinheiro": -1800 }
   },
@@ -567,7 +567,7 @@
     "rotulo": "almoço de domingo",
     "idade": [6, 40],
     "condicoes": { "familia": ["acolhedora", "religiosa", "empreendedora"] },
-    "texto": "Almoço de domingo em casa: [lasanha|frango assado com farofa|macarronada], briga por política e sobremesa que ninguém fez. Mesmo assim, todo mundo voltou no domingo seguinte.",
+    "texto": "Almoço de domingo em casa: [lasanha|frango assado com farofa|macarronada|feijoada|peixe no forno], [briga por política e sobremesa que ninguém fez|um tio que chega na hora da louça|três conversas ao mesmo tempo e a TV ligada|a mesma piada de sempre, e todo mundo ri]. [Mesmo assim, todo mundo voltou no domingo seguinte.|Sobrou para a semana inteira.|A mesa era para seis, e couberam onze.]",
     "resumo": "foi a todos os almoços de domingo",
     "efeitos": { "mae.vinculo": 4, "pai.vinculo": 4, "felicidade": 0.3 }
   },
@@ -607,7 +607,7 @@
     "rotulo": "fazer um programa a dois",
     "idade": [16, 110],
     "condicoes": { "marcas": ["namoro"], "amor.vivo": true },
-    "texto": "Você e {amor} [fizeram uma viagem curta|cozinharam junt{nos:os|as} todo sábado|maratonaram uma série inteira num fim de semana]. [Discutiram uma vez, fizeram as pazes duas.|Foi bom lembrar por que estão junt{nos:os|as}.]",
+    "texto": "Você e {amor} [fizeram uma viagem curta|cozinharam junt{nos:os|as} todo sábado|maratonaram uma série inteira num fim de semana]. [Discutiram uma vez, fizeram as pazes duas.|Foi bom lembrar por que estão junt{nos:os|as}.|{amor} riu do seu jeito de cortar cebola, como no primeiro ano.|O celular ficou na gaveta, e ninguém sentiu falta.|{amor} dormiu no meio do filme, e você viu o final por dois.]",
     "resumo": "cuidou do relacionamento",
     "efeitos": { "amor.vinculo": 8, "felicidade": 0.5, "dinheiro": -500 }
   },
@@ -624,13 +624,13 @@
     "condicoes": { "marcas": ["pai_mae"], "semMarcas": ["ator.rompido"] },
     "trechos": {
       "programa": [
-        { "se": { "ator.idade": { "max": 3 } }, "texto": "[Você aprendeu a dobrar o carrinho com uma mão só.|Vocês descobriram que a caixa do presente era o melhor brinquedo.]" },
-        { "se": { "ator.idade": { "max": 11 } }, "texto": "[Você aprendeu o nome de cada personagem do desenho.|Vocês fizeram uma cabana na sala e jantaram lá dentro.]" },
-        { "se": { "ator.idade": { "max": 17 } }, "texto": "[Você ouviu uma hora de música de fone dividido.|Você ouviu as dúvidas de adolescente sem dar sermão.]" },
-        { "texto": "[Vocês marcaram um café e ficaram até o almoço.|Vocês passaram a tarde vendo fotos de quando você tinha a mesma idade.]" }
+        { "se": { "ator.idade": { "max": 3 } }, "texto": "[Você aprendeu a dobrar o carrinho com uma mão só.|Vocês descobriram que a caixa do presente era o melhor brinquedo.|A mesma história, onze vezes seguidas. Na décima segunda, foi {ator} quem virou a página.|{ator} dormiu no seu braço, e você ficou uma hora sem mexer a mão.]" },
+        { "se": { "ator.idade": { "max": 11 } }, "texto": "[Você aprendeu o nome de cada personagem do desenho.|Vocês fizeram uma cabana na sala e jantaram lá dentro.|{ator} aprendeu a andar de bicicleta. Você aprendeu a correr atrás de uma.|Fizeram um bolo a quatro mãos. A cozinha levou dois dias para voltar ao normal.|{ator} perguntou por que o céu é azul. Você foi pesquisar, e agora sabe.]" },
+        { "se": { "ator.idade": { "max": 17 } }, "texto": "[Você ouviu uma hora de música de fone dividido.|Você ouviu as dúvidas de adolescente sem dar sermão.|{ator} te ensinou um jogo e ganhou de você sem dó.|Vocês comeram hambúrguer no carro, e a conversa saiu entre uma batata e outra.|{ator} deixou você ver o quarto por dentro. Você não comentou nada.]" },
+        { "texto": "[Vocês marcaram um café e ficaram até o almoço.|Vocês passaram a tarde vendo fotos de quando você tinha a mesma idade.|{ator} cozinhou para você. Estava salgado, e você repetiu.|Vocês trocaram a resistência do chuveiro, e a conversa durou mais que o conserto.|{ator} pediu um conselho, coisa que não fazia desde os doze anos.|Vocês foram ao mercado e voltaram só com o que não precisava.]" }
       ]
     },
-    "texto": "Você reservou mais tempo para {ator}. {programa}",
+    "texto": "[Você reservou mais tempo para {ator}.|Os sábados deste ano foram de {ator}.|Você disse não a dois compromissos para ficar com {ator}.|Você pôs {ator} na agenda, com hora marcada.|Você desligou o celular às sete e ficou com {ator}.|Você e {ator} inventaram um dia da semana só de vocês.] {programa}",
     "resumo": "passou mais tempo com {ator}",
     "efeitos": { "ator.vinculo": 9, "felicidade": 0.6, "dinheiro": -300 }
   },
@@ -842,7 +842,7 @@
     "rotulo": "cortar gastos",
     "idade": [18, 90],
     "condicoes": { "custo": { "min": 12000 } },
-    "texto": "Você cancelou [três streamings|a academia que não frequentava|o delivery de quinta-feira] e trocou de plano de celular. A vida ficou mais barata e um pouco mais sem graça.",
+    "texto": "Você cancelou [três streamings|a academia que não frequentava|o delivery de quinta-feira] e trocou de plano de celular. [A vida ficou mais barata e um pouco mais sem graça.|O extrato do mês seguinte coube numa página.|Você descobriu três cobranças de que nem lembrava.|A primeira semana foi difícil; a segunda, nem tanto.]",
     "resumo": "cortou gastos",
     "efeitos": { "custo": -1500, "felicidade": -0.5 }
   },
@@ -914,9 +914,15 @@
     "rotulo": "pensar na aposentadoria",
     "idade": [35, 62],
     "condicoes": { "renda": { "min": 40000 }, "eu.na_conta": { "min": 6000 } },
-    "texto": "Você fez as contas da aposentadoria, levou um susto e começou a guardar todo mês num plano de previdência.",
+    "trechos": {
+      "conta": [
+        { "se": { "marcas": ["previdencia"] }, "texto": "[Você refez as contas da aposentadoria. O susto foi menor, e a parcela ficou maior.|Chegou o extrato do plano de previdência. Você leu até o fim, coisa que o plano não esperava, e pôs mais.|Você abriu o simulador da aposentadoria, mudou a idade duas vezes para cima e aumentou o que guarda por mês.|Um folheto dizia \"aproveite a melhor idade\", com um casal de branco na praia. Você pôs mais no plano, pensando no preço da passagem.]" },
+        { "texto": "Você fez as contas da aposentadoria, levou um susto e começou a guardar todo mês num plano de previdência." }
+      ]
+    },
+    "texto": "{conta}",
     "resumo": "começou a guardar para a aposentadoria",
-    "efeitos": { "investir": 6000, "investirParte": 0.25, "felicidade": -0.25 }
+    "efeitos": { "marcas": ["previdencia"], "investir": 6000, "investirParte": 0.25, "felicidade": -0.25 }
   },
   {
     "id": "rebalancear",
@@ -970,7 +976,7 @@
     "rotulo": "ir a um show grande",
     "idade": [14, 70],
     "condicoes": { "lugar.capital": true },
-    "texto": "Você enfrentou [três horas de fila|um metrô lotado|um ingresso de meia que quase não passou] para ver um show num estádio. Voltou rouc{o|a} e feliz.",
+    "texto": "Você enfrentou [três horas de fila|um metrô lotado|um ingresso de meia que quase não passou|uma chuva que não estava na previsão] para ver um show num estádio. [Voltou rouc{o|a} e feliz.|Viu metade do show pelo telão, e chorou do mesmo jeito.|Cantou com quarenta mil pessoas e perdeu um pé do tênis.]",
     "resumo": "foi a um show num estádio",
     "efeitos": { "felicidade": 0.75, "dinheiro": -600, "saude": -0.2 }
   },
@@ -1082,7 +1088,7 @@
     "trechos": {
       "ritmo": [
         { "se": { "eu.tem_chefe": true }, "texto": "[trabalhou nele depois do expediente, até dezembro|entregou de madrugada, com o crachá do outro emprego no pescoço|deu a ele todos os sábados do ano]" },
-        { "texto": "[mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar]" }
+        { "texto": "[mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar|recusou três feriados por causa dele|refez tudo em outubro, do zero|dormiu com o caderno na cabeceira]" }
       ],
       "servico": [
         { "se": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] }, "texto": "[uma obra com prazo impossível|uma reforma que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo]" },
@@ -1120,7 +1126,7 @@
     "rotulo": "viajar de mochila",
     "idade": [17, 55],
     "intervalo": 2,
-    "texto": "{partida} [enfiou tudo numa mochila|pegou a mochila emprestada do primo|comprou uma mochila na promoção e um mapa de papel] e saiu [sem roteiro fechado|com um roteiro que durou dois dias|avisando a família só da rodoviária].",
+    "texto": "{partida} [enfiou tudo numa mochila|pegou a mochila emprestada do primo|comprou uma mochila na promoção e um mapa de papel|tirou metade das roupas da mala na véspera|costurou o rasgo da mochila antiga] e saiu [sem roteiro fechado|com um roteiro que durou dois dias|avisando a família só da rodoviária].",
     "resumo": "viajou de mochila sem roteiro",
     "efeitos": { "dinheiro": -3000 },
     "teste": { "chance": 0.7 },

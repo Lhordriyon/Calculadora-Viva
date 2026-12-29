@@ -59,7 +59,7 @@
     "idade": [62, 75],
     "marco": true,
     "repetivel": true,
-    "intervalo": 3,
+    "intervalo": 4,
     "condicoes": { "renda": { "min": 10000 }, "semMarcas": ["aposentado"] },
     "texto": "[Chegou a hora de pedir a aposentadoria.|Os anos de trabalho já dão para pedir a aposentadoria.|O tempo de contribuição finalmente chegou lá.] [O INSS marcou a perícia para daqui a oito meses, numa terça-feira às sete da manhã.|A agência fica a duas conduções de casa, e a senha é a 87.|O aplicativo pede uma foto do rosto e não reconhece o seu.|Falta um papel de uma firma que fechou em outro século.]",
     "resumo": "chegou à hora da aposentadoria",
@@ -101,6 +101,43 @@
           "texto": "Você disse que vai parar \"daqui a pouco\". Os colegas já fizeram um bolão.",
           "repete": "[Adiou de novo. O bolão segue aberto.|De novo, \"daqui a pouco\".]",
           "efeitos": { "felicidade": -1, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+{
+    "id": "o_plano_deixa_parar",
+    "idade": [55, 61],
+    "peso": 14,
+    "tensao": 1,
+    "condicoes": { "marcas": ["previdencia"], "marcaHa": [{ "marca": "previdencia", "min": 10 }], "semMarcas": ["aposentado", "cursando"], "renda": { "min": 40000 } },
+    "texto": "Carta do plano de previdência: pelo que você guardou, já dá para parar. Está escrito em letra miúda, no pé da segunda folha, como quem torce para você não ler.",
+    "resumo": "descobriu que já dava para parar de trabalhar",
+    "escolhas": [
+      {
+        "texto": "Parar agora, antes da hora",
+        "resumo": "parou de trabalhar antes da hora, com o plano",
+        "costume": "folga",
+        "resultado": {
+          "texto": "No último dia, você devolveu o crachá e ficou com a caneca. O plano segura as contas até o INSS chegar. Nenhum dos dois sabe o que você vai fazer às nove da manhã.",
+          "efeitos": { "eu.renda": { "copiar": "eu.beneficio" }, "marcas": ["aposentado"], "felicidade": 6, "agendar": [{ "evento": "a_primeira_segunda_feira", "em": 1 }] }
+        }
+      },
+      {
+        "texto": "Trabalhar só três dias por semana",
+        "resumo": "passou a trabalhar três dias por semana",
+        "resultado": {
+          "texto": "Negociar levou um ano e um cafezinho. A quinta-feira ficou sua. Na primeira, você foi ao cinema às duas da tarde, com seis pessoas que também não deviam estar ali.",
+          "efeitos": { "rendaFator": 0.65, "saude": 3, "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "Prender a carta na geladeira e seguir",
+        "resumo": "guardou a carta do plano e seguiu trabalhando",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Ficou embaixo do ímã da pizzaria. Nos dias ruins, você relê a segunda folha e vai trabalhar porque quer, que é outro jeito de ir.",
+          "efeitos": { "felicidade": 2, "rendaFator": 1.03 }
         }
       }
     ]

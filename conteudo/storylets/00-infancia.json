@@ -74,7 +74,7 @@
       ]
     },
     "texto": "A licença acabou, {quem_trabalha} e alguém tem que ficar com você. A família se reúne na cozinha, como em toda decisão importante.",
-    "resumo": "teve a família decidindo quem cuidaria {dele|dela}",
+    "resumo": "fez a família inteira refazer a rotina",
     "escolhas": [
       {
         "texto": "A creche pública do bairro",
@@ -106,7 +106,7 @@
       },
       {
         "texto": "{mae} larga o emprego para ficar com você",
-        "resumo": "teve a mãe largando o emprego para cuidar {dele|dela}",
+        "resumo": "ganhou a mãe em casa o dia inteiro",
         "condicoes": { "mae.renda": { "min": 1 } },
         "bloqueio": "{mae} não tem emprego para largar",
         "resultado": {

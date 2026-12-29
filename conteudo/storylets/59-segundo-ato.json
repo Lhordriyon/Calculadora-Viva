@@ -431,14 +431,19 @@
         { "se": { "eu.sonho_perdido": "imperio" }, "texto": "Demoliram a esquina onde ia ser a sua primeira loja. Você sempre soube onde ia ficar o balcão." },
         { "se": { "eu.sonho_perdido": "presidencia" }, "texto": "Na posse do presidente, você corrigiu o discurso em voz alta, da poltrona. Ficou melhor. Só a sala ouviu." },
         { "se": { "eu.sonho_perdido": "familia_grande" }, "texto": "No domingo, a mesa ficou pronta às onze, para o tanto de gente de sempre. Você pôs um prato a mais e depois tirou." },
+        { "se": { "eu.sonho_perdido": "amor_da_vida", "marcas": ["namoro"] }, "texto": "Nas bodas de um casal amigo, leram o número de anos no microfone, e a festa inteira aplaudiu. {amor} fez a conta de vocês nos dedos e parou na segunda mão." },
         { "se": { "eu.sonho_perdido": "amor_da_vida" }, "texto": "No banco da praça, um casal de oitenta anos dividia um guarda-chuva. Não estava chovendo. Você deu a volta no quarteirão para ver de novo." },
         { "se": { "eu.sonho_perdido": "fortuna" }, "texto": "O carro que você ia comprar passou devagar, com outra pessoa dentro. Ela procurava vaga." },
         { "se": { "eu.sonho_perdido": "lugar_no_mundo" }, "texto": "Você ainda diminui o passo na frente de placa de \"vende-se\". Hoje parou, leu o telefone inteiro e seguiu." },
         { "se": { "eu.sonho_perdido": "volta_ao_mundo" }, "texto": "Um alfinete caiu do mapa da parede. Você passou um tempo procurando de que país ele era." },
         { "texto": "O sonho que você carregou por tanto tempo ainda aparece de vez em quando: [numa música no rádio|no nome de uma rua|na pergunta de um sobrinho]." }
+      ],
+      "fecho": [
+        { "se": { "eu.sonho_perdido": "amor_da_vida", "marcas": ["namoro"] }, "texto": "O número que você queria não vem mais. A pergunta é o que fazer com os anos que vêm." },
+        { "texto": "Aquilo não veio. A pergunta é o que fazer com o espaço que ficou." }
       ]
     },
-    "texto": "{sonho} Aquilo não veio. A pergunta é o que fazer com o espaço que ficou.",
+    "texto": "{sonho} {fecho}",
     "resumo": "decidiu o que fazer com o sonho que não veio",
     "escolhas": [
       {
@@ -646,7 +651,13 @@
         "projeto_os_netos"
       ]
     },
-    "texto": "Cinquenta anos. A festa foi boa, o bolo estava seco, e alguém fez a piada da metade do caminho. No banho, a piada voltou sem graça nenhuma: o que você quer da segunda metade?",
+    "trechos": {
+      "anos": [
+        { "se": { "idade": { "max": 50 } }, "texto": "Cinquenta anos" },
+        { "texto": "Cinquenta e poucos anos" }
+      ]
+    },
+    "texto": "{anos}. A festa foi boa, o bolo estava seco, e alguém fez a piada da metade do caminho. No banho, a piada voltou sem graça nenhuma: o que você quer da segunda metade?",
     "resumo": "se perguntou, aos cinquenta, o que queria da segunda metade da vida",
     "escolhas": [
       {

@@ -171,6 +171,7 @@
   {
     "id": "emprestimo_ao_irmao",
     "ator": ["irmao"],
+    "tema": "aperto",
     "idade": [25, 80],
     "condicoes": {
       "algumaMarca": ["pais.recessao", "pais.crise"],
@@ -210,6 +211,7 @@
     "tipo": "npc",
     "ator": ["amigo", "amor", "filho"],
     "idade": [20, 80],
+    "tema": "aperto",
     "condicoes": { "algumaMarca": ["pais.recessao", "pais.crise"], "ator.idade": { "min": 20, "max": 64 } },
     "tensao": 2,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }] },

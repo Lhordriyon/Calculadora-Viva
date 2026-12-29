@@ -160,6 +160,17 @@ export function ehMarco(h: Entrada, c: Conteudo): boolean {
   return h.ref?.startsWith('descoberta:') || h.ref === 'familia:chegada' || ((h.tipo === 'evento' || h.tipo === 'acao') && h.ref !== undefined && ehDourada(c.porId.get(h.ref))) || (h.ref?.startsWith('conquista:') ?? false) || ehMarcoDoMundo(h) || sonhoRealizado(h, c);
 }
 
+/** Quanto da dívida saiu da conta nesta entrada (o pagamento de cada contrato), sem contar o que o banco perdoou. */
+function pagoDaDivida(h: Entrada): number {
+  let pago = 0;
+  let divida = 0;
+  for (const m of h.mudancas ?? []) {
+    if (m.c === 'eu.divida') divida += m.d ?? 0;
+    else if (m.r === 'pagamento' && m.c.endsWith('.saldo')) pago -= m.d ?? 0;
+  }
+  return Math.max(0, Math.min(pago, -divida));
+}
+
 /** Os efeitos visíveis de uma entrada, para os chips da linha do tempo. */
 export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefined): Chip[] {
   const chips: Chip[] = [];
@@ -170,13 +181,16 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
   }
   const notas = Math.round(d.get('eu.notas') ?? 0);
   if (notas !== 0) chips.push({ texto: `notas ${sinal(notas)}${Math.abs(notas)}`, cor: 'var(--turquesa)', ruim: notas < 0 });
-  const caixa = d.get('eu.dinheiro') ?? 0;
+  // O que saiu da conta para abater a dívida é um chip só ("pagou R$ 15 mil da dívida"), e não um gasto e uma dívida soltos.
+  const pago = pagoDaDivida(h);
+  const caixa = (d.get('eu.dinheiro') ?? 0) + pago;
   const investido = ATIVOS.reduce((s, a) => s + (d.get(`eu.${a}`) ?? 0), 0);
-  const divida = d.get('eu.divida') ?? 0;
+  const divida = (d.get('eu.divida') ?? 0) + pago;
   // Investir só troca o dinheiro de lugar: aparece como "investiu", sem o "−R$" do caixa.
   const soInvestiu = investido >= 1 && Math.abs(caixa + investido) < 1;
   if (!soInvestiu && Math.abs(caixa) >= 1) chips.push({ texto: `${sinal(caixa)}${dinheiro(caixa)}`, cor: 'var(--dinheiro)', ruim: caixa < 0 });
   if (Math.abs(investido) >= 1) chips.push({ texto: `${investido > 0 ? 'investiu' : 'resgatou'} ${dinheiro(investido)}`, cor: 'var(--dinheiro)' });
+  if (pago >= 1) chips.push({ texto: `pagou ${dinheiro(pago)} da dívida`, cor: 'var(--dinheiro)' });
   if (Math.abs(divida) >= 1) chips.push({ texto: `dívida ${sinal(divida)}${dinheiro(divida)}`, ruim: divida > 0, cor: 'var(--dinheiro)' });
   const renda = d.get('eu.renda') ?? 0;
   if (Math.abs(renda) >= 1) chips.push({ texto: `renda ${sinal(renda)}${dinheiro(renda / 12)}/mês`, cor: 'var(--dinheiro)', ruim: renda < 0 });
@@ -259,9 +273,10 @@ export function chipsDoBalanco(regra: Entrada | undefined, participacao: Partici
   const piso = Math.max(1000, maior * 0.1);
   // A conta que fecha no vermelho diz o que a levou: o padrão de vida, ou as parcelas do que se deve a alguém.
   const saiu = (r: string): number => (regra.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.dinheiro' && m.r === r ? (m.d ?? 0) : 0), 0);
-  const culpado = p.conta >= 0 ? undefined : ([['padrão de vida ', saiu('padrao')], ['parcelas ', saiu('parcela')]] as const).filter(([, v]) => v < 0 && -v >= -p.conta * 0.6).sort((a, b) => a[1] - b[1])[0];
+  const culpado = p.conta >= 0 ? undefined : ([[': pesou o padrão de vida', saiu('padrao')], [': pesaram as parcelas', saiu('parcela')]] as const).filter(([, v]) => v < 0 && -v >= -p.conta * 0.6).sort((a, b) => a[1] - b[1])[0];
   const partes = [
-    ...(culpado ? [...chip(culpado[0], culpado[1], 1000), ...chip('o resto do mês ', p.conta - culpado[1], piso)] : chip('', p.conta, maior === Math.abs(p.conta) ? 1000 : piso)),
+    // Uma conta só: o padrão de vida numa ficha e o salário que o pagou em outra davam dois números enormes para uma sobra de nada.
+    ...chip('', p.conta, maior === Math.abs(p.conta) ? 1000 : piso).map((x) => (culpado ? { ...x, texto: `${x.texto}${culpado[0]}` } : x)),
     ...chip('remédios e cuidados ', p.velhice, piso),
     ...chip('inflação do dinheiro parado ', p.inflacao, piso),
     ...chip('investimentos ', p.investimentos, piso),

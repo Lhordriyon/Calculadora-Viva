@@ -159,6 +159,7 @@
     "id": "fiador",
     "tipo": "npc",
     "ator": ["amigo", "amor", "filho"],
+    "tema": "aperto",
     "idade": [25, 80],
     "condicoes": { "patrimonio": { "min": 40000 }, "ator.idade": { "min": 21, "max": 70 } },
     "texto": "{ator.quem} precisa de um fiador para [o aluguel da loja nova|um empréstimo no banco|o financiamento de um caminhão] e jura que é só uma assinatura. [O seu avô dizia que fiador é quem paga a dívida dos outros com antecedência.|Todo mundo conhece alguém que perdeu a casa assim. Ninguém conhece alguém que admita.]",

@@ -21,6 +21,7 @@ import { patrimonioDe, patrimonioTotal } from './campos.ts';
 import { contexto } from './contexto.ts';
 import type { Ano } from './economia.ts';
 import { lancar, novaEntrada, somar } from './livro.ts';
+import { lembrancasDe } from './relacoes.ts';
 import { ANOS_DE_RESERVA, CHANCE_APERTO_NEGOCIO, DEMISSAO_JOGADOR, fatorDoChefe, fatorDoNome, IDADE_APOSENTADORIA, VARIACAO_NEGOCIO } from './regras.ts';
 import { aleatorio, normal, sortear } from './rng.ts';
 import { capitalizar, formatarDinheiro, renderizar } from './texto.ts';
@@ -30,6 +31,19 @@ import type { EstadoVida, Mudanca } from './tipos.ts';
 export function causaDaFase(e: EstadoVida): number | null {
   const fase = faseDe(e);
   return fase === 'normal' ? null : (e.entidades['pais']?.q[fase]?.causa ?? null);
+}
+
+/**
+ * O que pesou na demissão, para o "Porque…": a mágoa do chefe, quando ela dobra a chance, ou a recessão. O país que cresce
+ * segura emprego: com ele de causa, a cena dizia "porque o país entrou num ciclo de crescimento". Sem nenhum dos dois,
+ * a demissão não tem porquê (I-385).
+ */
+export function porqueDaDemissao(e: EstadoVida, piora: number, doChefe: number): number | null {
+  if (doChefe > 1 + piora) {
+    const ruim = lembrancasDe(e, 'chefe').ruim;
+    if (ruim) return ruim.entrada;
+  }
+  return piora > 0 ? causaDaFase(e) : null;
 }
 
 function agendarJa(e: EstadoVida, c: Conteudo, evento: string, origem: number | null): void {
@@ -88,7 +102,7 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
   const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).demissao : 1;
   // O setor que construiu demais demite mais (negocio.ts › anoDosSetores).
   const chance = DEMISSAO_JOGADOR * lugar * (1 + (fase.desemprego - 1) * sente) * doChefe * apertoDoSetor(e, eu.t['setor']) * campoNaTerra(e) * (eu.t['carreira'] ? fatorDoNome(eu.n['nome_no_oficio'] ?? 50).demissao : 1);
-  if (aleatorio(e.rng) < chance) agendarJa(e, c, patrimonioTotal(e) >= FORTUNA_PARA_NAO_PRECISAR ? 'demissao_com_fortuna' : 'demissao', causaDaFase(e));
+  if (aleatorio(e.rng) < chance) agendarJa(e, c, patrimonioTotal(e) >= FORTUNA_PARA_NAO_PRECISAR ? 'demissao_com_fortuna' : 'demissao', porqueDaDemissao(e, piora, doChefe));
 }
 
 /** O padrão de vida comendo a reserva: déficit no ano e reserva para menos de ANOS_DE_RESERVA anos. */

@@ -23,6 +23,22 @@ describe('save', () => {
     expect(lerSave(escreverSave(fim), c)).toEqual(fim);
   });
 
+  it('fechar o jogo com a pergunta na tela não muda a pergunta: a opção que não é para esta pessoa continua escondida', () => {
+    let escondidas = 0;
+    for (let semente = 1; semente <= 6; semente++) {
+      const vida = nascer(c, { semente: semente * 17, ano: 2026 });
+      const robo = criarRng(semente);
+      while (vida.vivo && vida.idade < 75) {
+        if (vida.pendente?.opcoes.some((o) => o.fora)) {
+          escondidas++;
+          expect(lerSave(escreverSave({ ...saveVazio(), vida }), c).vida?.pendente).toEqual(vida.pendente);
+        }
+        passo(vida, c, robo);
+      }
+    }
+    expect(escondidas).toBeGreaterThan(0);
+  });
+
   it('a gravação da vida (o caminho não tomado) volta igual, com os comandos inteiros; a de outra vida fica de fora', () => {
     const inicio = nascer(c, { semente: 12, ano: 2026 });
     const vida = structuredClone(inicio);

@@ -15,11 +15,11 @@
         { "texto": "[Levou uma planilha com as parcelas.|Explicou tudo num áudio de quatro minutos.|Falou no almoço de domingo, entre o arroz e a farofa, para não parecer nada demais.]" }
       ]
     },
-    "texto": "Você pediu dinheiro emprestado a {ator}. {como}",
+    "texto": "[Você pediu dinheiro emprestado a {ator}.|Você fez as contas três vezes e foi falar com {ator}.|Faltou dinheiro, e você bateu na porta de {ator}.] {como}",
     "resumo": "pediu dinheiro emprestado a {ator}",
     "teste": { "decide": "dinheiro" },
     "sucesso": {
-      "texto": "{ator} emprestou {emprestado}, {porque}. Combinaram quatro parcelas, uma por ano, sem juros e sem papel, que entre vocês vale mais que papel.",
+      "texto": "{ator} emprestou {emprestado}, {porque}. [Combinaram quatro parcelas, uma por ano, sem juros e sem papel, que entre vocês vale mais que papel.|São quatro parcelas, uma por ano. {ator} anotou no caderno e virou a página.|Quatro anos para pagar, sem juros. O aperto de mão durou mais que o normal.]",
       "repete": "{ator} emprestou de novo, {porque}. Mais quatro parcelas.",
       "resumo": "pegou {emprestado} emprestados com {ator}",
       "efeitos": { "emprestar": { "de": "ator", "para": "eu", "fracao": 0.25, "max": 150000, "anos": 4 } }
@@ -36,6 +36,7 @@
     "tipo": "npc",
     "ator": ["mae", "pai", "irmao", "amigo", "filho"],
     "idade": [20, 95],
+    "tema": "aperto",
     "repetivel": true,
     "intervalo": 6,
     "condicoes": {

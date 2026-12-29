@@ -273,6 +273,7 @@
   },
   {
     "id": "casamento_do_irmao",
+    "soNova": true,
     "onde": "qualquer",
     "ator": ["irmao"],
     "apenasAgendado": true,
@@ -325,6 +326,7 @@
   },
   {
     "id": "padrinho_do_sobrinho",
+    "soNova": true,
     "onde": "qualquer",
     "ator": ["irmao"],
     "apenasAgendado": true,

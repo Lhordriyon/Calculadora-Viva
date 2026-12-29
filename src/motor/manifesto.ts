@@ -320,6 +320,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'pai.ausente',
   ...de(['mae', 'pai', 'avo'], 'mora_junto'),
   ...de(['mae', 'pai', 'avo'], 'por_perto'),
+  'pai.voltou',
   'lugar.desemprego',
   'lugar.custo_vida',
   'lugar.regiao',
@@ -577,6 +578,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(de(['mae', 'pai', 'avo'], 'mora_junto'), 'mudança: quem mora com você vai junto para a cidade nova', true),
   ...ler(de(['mae', 'pai', 'avo'], 'em_repouso'), 'família: quem está na casa de repouso não mora sozinho nem aparece na sua cozinha', true),
   ...ler(de(['mae', 'pai', 'avo'], 'por_perto'), 'relação: quem você visita toda semana não esfria', false),
+  ...ler(['pai.voltou'], 'relação: o pai que voltou não voltou para a casa da mãe (quem mora só pode vir morar com você)', true),
   ...ler(de(['mae', 'pai', 'avo'], 'por_perto'), 'luto: quem já está perto não espera a visita na doença, e a despedida é de perto', true),
   ...ler(de(TODOS, 'faleceu'), 'cartão da vida', false),
 ];
@@ -759,6 +761,8 @@ export const ETAPAS_DO_ANO = [
       ...BOLSO,
       // a conta do cuidado acaba com quem era cuidado (pessoas.ts › custoDeCuidar)
       'eu.custo',
+      // quem se muda para longe diz de onde saiu
+      'eu.cidade_natal',
       'ctr.*',
       'eu.felicidade',
       'eu.genero',

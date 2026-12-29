@@ -66,13 +66,14 @@
     "tensao": 3,
     "trechos": {
       "casa": [
-        { "se": { "mae.vivo": true, "semMarcas": ["pais_separados", "mae.ausente"] }, "texto": "{mae} guardou as roupas {ator:dele|dela} sozinha e contou isso por telefone, como quem conta do tempo." },
-        { "se": { "pai.vivo": true, "semMarcas": ["pais_separados", "pai.ausente"] }, "texto": "{pai} doou as roupas {ator:dele|dela} sozinho e contou isso por telefone, como quem conta do tempo." },
+        { "se": { "mae.vivo": true, "semMarcas": ["pais_separados", "mae.ausente", "pai.voltou"] }, "texto": "{mae} guardou as roupas {ator:dele|dela} sozinha e contou isso por telefone, como quem conta do tempo." },
+        { "se": { "pai.vivo": true, "semMarcas": ["pais_separados", "pai.ausente", "pai.voltou"] }, "texto": "{pai} doou as roupas {ator:dele|dela} sozinho e contou isso por telefone, como quem conta do tempo." },
         { "texto": "A casa ficou fechada, com a conta de luz chegando no nome {ator:dele|dela}." }
       ],
       "abertura": [
-        { "se": { "mae.vivo": true, "semMarcas": ["pais_separados", "mae.ausente"] }, "texto": "Depois do velório de {ator}, {mae} continuou pondo dois pratos na mesa, e ninguém teve coragem de dizer nada. Os óculos {ator:dele|dela} [estão em cima do rádio|estão dobrados no lugar de sempre|continuam na mesinha], e ela tira o pó deles." },
-        { "se": { "pai.vivo": true, "semMarcas": ["pais_separados", "pai.ausente"] }, "texto": "Depois do velório de {ator}, {pai} continuou comprando café para dois. O lado {ator:dele|dela} da cama está arrumado desde aquela semana, e ele dorme no sofá." },
+        { "se": { "ator.papel": "pai", "marcas": ["pai.voltou"] }, "texto": "{ator} tinha chegado tarde na sua vida, e foi embora cedo dela. A casa era pequena: [uma cama, um rádio|duas cadeiras, um calendário de borracharia] e, na carteira, uma foto sua de antes de vocês se conhecerem direito." },
+        { "se": { "mae.vivo": true, "semMarcas": ["pais_separados", "mae.ausente", "pai.voltou"] }, "texto": "Depois do velório de {ator}, {mae} continuou pondo dois pratos na mesa, e ninguém teve coragem de dizer nada. Os óculos {ator:dele|dela} [estão em cima do rádio|estão dobrados no lugar de sempre|continuam na mesinha], e ela tira o pó deles." },
+        { "se": { "pai.vivo": true, "semMarcas": ["pais_separados", "pai.ausente", "pai.voltou"] }, "texto": "Depois do velório de {ator}, {pai} continuou comprando café para dois. O lado {ator:dele|dela} da cama está arrumado desde aquela semana, e ele dorme no sofá." },
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e a casa continua fechada. A vizinha rega as plantas e pergunta, com jeito, até quando." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês não estavam se falando direito, e no velório todo mundo sabia. {ator} deixou uma casa cheia, uma pasta de documentos e um assunto pela metade." },
         { "se": { "marcas": ["ator.em_repouso"] }, "texto": "A casa de repouso entregou as coisas de {ator} numa caixa: [os óculos, três retratos e o rádio de pilha|o relógio, um caderno de receitas e o chinelo novo|os óculos, a cartela de bingo e uma foto sua]. A moça da portaria chorou antes de você." },
@@ -123,7 +124,7 @@
         "condicoes": { "dinheiro": { "min": 2400 } },
         "bloqueio": "terapia não cabe no orçamento agora",
         "resultado": {
-          "texto": "Toda quinta, cinquenta minutos. Na primeira, você falou do trabalho. Na sexta, falou de {ator}.",
+          "texto": "[Toda quinta, cinquenta minutos. Na primeira, você falou do trabalho. Na sexta, falou de {ator}.|A sala tinha uma samambaia e uma caixa de lenços. Você levou um mês para precisar da caixa, e foi por causa de um chaveiro.|A terapeuta perguntou como era {ator}. Você respondeu com a receita do café {ator:dele|dela}, e valeu.]",
           "repete": "De volta à cadeira de quinta. Desta vez, você falou de {ator} já no primeiro dia.",
           "efeitos": { "felicidade": 2.5, "dinheiro": -2400, "agendar": [{ "evento": "o_nome_dito_rindo", "em": [1, 2] }] }
         }
@@ -248,6 +249,7 @@
   },
   {
     "id": "luto_de_quem_estava_longe",
+    "soNova": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "ator": ["irmao", "avo", "mae", "pai", "amigo"],

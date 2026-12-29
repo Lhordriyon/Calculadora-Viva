@@ -1,6 +1,7 @@
 /** Conteúdo de teste: o mundo, as linhas e as mortes reais, com storylets sob medida. */
 import { lerFontes } from '../scripts/disco.ts';
 import type { Conteudo } from '../src/motor/conteudo.ts';
+import { escolherDoAno, type Candidato } from '../src/motor/diretor.ts';
 import { montarConteudo } from '../src/motor/leitura.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
 import { decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
@@ -34,4 +35,13 @@ export function viverAteOFim(e: EstadoVida, c: Conteudo, semente = 1, estrategia
   const robo = criarRng(semente);
   while (e.vivo) passo(e, c, robo, estrategia);
   return e;
+}
+
+/** A cena que o diretor escolhe quando a marcada chega a ter a vez: depois de um ano de fila, ela pode esperar um ano (I-387), nunca sumir. */
+export function quandoTiverVez(e: EstadoVida, c: Conteudo, evento: string): Candidato | null {
+  const hoje = escolherDoAno(e, c, undefined, []);
+  if (hoje?.s.id === evento || !e.agenda.some((a) => a.evento === evento)) return hoje;
+  e.ano += 1;
+  e.idade += 1;
+  return escolherDoAno(e, c, undefined, []);
 }

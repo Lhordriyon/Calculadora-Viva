@@ -445,6 +445,10 @@ export const Storylet = z
     vence: z.number().int().positive().optional(),
     /** Alguém ajuda e some: a cena do outro lado (`volta`) e o que essa pessoa fez, antes do nome (retorno.ts). */
     lacuna: z.strictObject({ volta: z.string(), feito: z.string() }).optional(),
+    /** O assunto da cena (a pessoa em aperto): outra do mesmo assunto, com a mesma pessoa, espera uns anos (inedito.ts). */
+    tema: z.enum(['aperto']).optional(),
+    /** A cena marcada que não responde a nada que quem joga fez: quem a leu numa das últimas vidas fica só com a linha que a trouxe. */
+    soNova: z.boolean().optional(),
     /** A cena que cobra um costume: só chega com duas escolhas dele ainda não lembradas, que o texto cita em {antes}. */
     cobra: z.enum(COSTUMES).optional(),
     /** Onde a história cabe: sem isto, só no Brasil; `qualquer`, também em outro país; `fora`, só em outro país. */
@@ -806,6 +810,8 @@ export const Traco = z.strictObject({
   poupanca: z.number(),
   /** O traço de quem joga que esta pessoa leva quando a história continua com ela (o filho que vira herdeiro). */
   herdeiro: z.string().optional(),
+  /** Como o traço explica uma decisão ("porque sempre foi de sumir"), quando o nome dele não explica. */
+  porque: z.string().optional(),
   /** Quanto da mágoa com quem joga passa por ano (0 a 1; sem isso, PERDAO_BASE): o generoso perdoa, o rígido guarda. */
   perdao: z.number().min(0).max(1).optional(),
   /** Quanto a pessoa conta o que sabe (segredos.ts; 1 = normal): o piadista solta, o carinhoso guarda. */
