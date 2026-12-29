@@ -135,7 +135,7 @@
         }
       },
       {
-        "texto": "Mandar dinheiro para uma cuidadora",
+        "texto": "Mandar dinheiro para uma cuidadora", "semContato": true,
         "resumo": "pagou uma cuidadora para {ator.quem}, de longe", "costume": "ausente",
         "condicoes": { "dinheiro": { "min": 6000 } },
         "bloqueio": "a cuidadora custa uns R$ 6 mil",

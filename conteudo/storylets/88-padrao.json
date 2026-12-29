@@ -115,7 +115,7 @@
     "resumo": "foi chamad{o|a} por {ator.quem} para um investimento milagroso",
     "escolhas": [
       {
-        "texto": "Entrar com uma parte",
+        "texto": "Entrar com uma parte", "semContato": true,
         "resumo": "pôs uma parte do dinheiro no investimento milagroso de {ator.quem}",
         "teste": { "chance": 0.25 },
         "sucesso": {
@@ -129,7 +129,7 @@
         }
       },
       {
-        "texto": "Pôr quase tudo",
+        "texto": "Pôr quase tudo", "semContato": true,
         "resumo": "pôs quase tudo o que tinha no investimento milagroso de {ator.quem}",
         "condicoes": { "patrimonio": { "min": 100000 } },
         "bloqueio": "você não tem tanto assim para pôr",

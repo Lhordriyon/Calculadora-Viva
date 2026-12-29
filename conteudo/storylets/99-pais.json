@@ -910,7 +910,7 @@
   {
     "id": "juros_altos_rendendo",
     "idade": [20, 95],
-    "condicoes": { "pais.juros": { "min": 13 }, "dinheiro": { "min": 15000 } },
+    "condicoes": { "pais.juros": { "min": 13 }, "eu.na_conta": { "min": 15000 } },
     "repetivel": true,
     "intervalo": 8,
     "peso": 3,

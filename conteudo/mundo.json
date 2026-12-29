@@ -744,7 +744,7 @@
     { "texto": "de um câncer que deu trégua uma vez e não deu a segunda", "peso": 7, "idade": [25, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
     { "texto": "à espera de um transplante que estava perto", "peso": 5, "idade": [16, 75], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "do diabetes que passou vinte anos tratando como detalhe", "peso": 5, "idade": [50, 95], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
-    { "texto": "do coração, numa tarde de domingo", "peso": 2, "idade": [40, 120] },
+    { "texto": "do coração, numa tarde de quarta-feira", "peso": 2, "idade": [40, 120] },
     { "texto": "de um infarto, na fila do banco", "peso": 2, "idade": [42, 85] },
     { "texto": "de um derrame, na cozinha, com o café no fogo", "peso": 2, "idade": [48, 120] },
     { "texto": "do coração, que ninguém sabia que era fraco", "idade": [25, 60] },
@@ -785,13 +785,20 @@
     },
     "adoeceu": {
       "textos": [
-        "{ator.quem} [foi parar no hospital|recebeu um diagnóstico que ninguém queria ouvir|começou um tratamento longo e caro|passou mal na rua e saiu de ambulância|fez um exame de rotina, e não foi rotina|escondeu a dor por um mês, até não dar mais]. [A família inteira virou especialista em bula.|O grupo da família só fala disso.|Ninguém dormiu direito naquela semana.|A geladeira virou mural de horário de remédio.|Cada visita trouxe uma sopa e um palpite.|O médico falou devagar, o que nunca é bom sinal.|Alguém achou um chá na internet, e alguém escondeu o chá.|A pasta de exames já não fecha.|A tia fez promessa sem perguntar quem ia pagar.]"
+        "{ator.quem} {queda}. [A família inteira virou especialista em bula.|O grupo da família só fala disso.|Ninguém dormiu direito naquela semana.|A geladeira virou mural de horário de remédio.|Cada visita trouxe uma sopa e um palpite.|O médico falou devagar, o que nunca é bom sinal.|Alguém achou um chá na internet, e alguém escondeu o chá.|A pasta de exames já não fecha.|A tia fez promessa sem perguntar quem ia pagar.]"
       ],
+      "trechos": {
+        "queda": [
+          { "se": { "ator.idade": { "max": 6 } }, "texto": "[teve uma febre que não baixava|passou a noite no pronto-socorro, no colo|parou de comer, e a febre veio à noite|foi parar no hospital com o bichinho de pelúcia]" },
+          { "se": { "ator.idade": { "max": 17 } }, "texto": "[foi parar no hospital no meio da semana de provas|escondeu a dor até cair na educação física|passou mal na escola e saiu de ambulância]" },
+          { "texto": "[foi parar no hospital|recebeu um diagnóstico que ninguém queria ouvir|começou um tratamento longo e caro|passou mal na rua e saiu de ambulância|fez um exame de rotina, e não foi rotina|escondeu a dor por um mês, até não dar mais]" }
+        ]
+      },
       "resumo": "{ator.quem} adoeceu"
     },
     "curou": {
       "textos": [
-        "{ator.quem} [teve alta|terminou o tratamento|voltou a reclamar do tempo], sinal de que melhorou.",
+        "{ator.quem} [teve alta|terminou o tratamento|voltou a reclamar de tudo, sinal de que melhorou]. [O sofá da sala voltou a ter dono.|A casa inteira dormiu até tarde no dia seguinte.|O remédio que sobrou foi para o posto.|{ator:Ele|Ela} pediu o controle remoto antes do abraço.]",
         "{ator.quem} [ficou bo{ator:m|a}|recebeu os exames de volta sem susto|saiu do hospital andando]. [A família comemorou com bolo.|A primeira coisa que pediu foi pastel.|A pasta de exames foi para o alto do armário.|Prometeu se cuidar, e cumpriu até quinta-feira.|A promessa da tia era subir a escadaria, e ela subiu.|O médico disse \"pode comer de tudo\", e a família levou a sério.|Teve churrasco para comemorar, contra a orientação médica.]"
       ],
       "resumo": "{ator.quem} se recuperou"
@@ -805,6 +812,9 @@
           { "texto": "{ator.quem} perdeu o emprego de {ator.ocupacao}." }
         ],
         "despedida": [
+          { "se": { "ator.ocupacao": ["boia-fria"] }, "texto": "[O caminhão das quatro da manhã parou de passar.|A máquina nova colhe por trinta, e não almoça.|A safra acabou antes do mês.|Nunca teve um papel assinado, nem no fim.|Chegou um dia e já tinha outra pessoa no lugar.]" },
+          { "se": { "ator.ocupacao": ["pescador", "marisqueira"] }, "texto": "[A rede subiu vazia três meses seguidos.|O dono vendeu o barco com tudo dentro.|A água mudou de cor, e o peixe mudou de endereço.|Nunca teve um papel assinado, nem no fim.]" },
+          { "se": { "ator.ocupacao": ["vigia de rua", "faxineira sem carteira", "diarista", "diarista sem carteira", "flanelinha", "engraxate", "ajudante de feira"] }, "texto": "[Avisaram na véspera, e foi muito.|Chegou um dia e já tinha outra pessoa no lugar.|Nunca teve um papel assinado, nem no fim.|Pediram a chave de volta por mensagem.]" },
           { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "[O movimento sumiu, e o ponto foi junto.|Chegou um dia e já tinha outra pessoa no lugar.|Nunca teve um papel assinado, nem no fim.|Avisaram na véspera, e foi muito.|O material ficou encostado na área de serviço.|A freguesia antiga ainda pergunta.]" },
           { "se": { "classe_origem": { "min": 4 } }, "texto": "[Saiu com um pacote de rescisão e uma carta de recomendação em papel timbrado.|O conselho chamou de reestruturação, num e-mail com três anexos.|Teve festa de despedida no bufê e um bônus de saída.|O crachá parou de abrir a garagem antes de alguém ligar.|No almoço de domingo, disse que era um ano sabático.]" },
           { "texto": "[A empresa chamou de reestruturação.|A notícia veio por mensagem, numa sexta-feira.|De despedida, ganhou uma cesta básica.|Voltou para casa às onze da manhã, com uma caixa no colo.|O chefe disse que a porta estava aberta, e fechou a porta.|O crachá ficou na gaveta da cozinha, com as pilhas velhas.|Primeiro contou para o cachorro da rua; depois, em casa.]" }
@@ -813,8 +823,14 @@
     },
     "empregado": {
       "textos": [
-        "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro salário, teve pizza.|A pilha de currículos foi para a reciclagem.|O uniforme era dois números maior, e ficou ótimo.|Pagou primeiro a vizinha que tinha emprestado.|Chegou meia hora antes, a semana inteira.|A marmita voltou a sair de casa.]"
+        "{volta}"
       ],
+      "trechos": {
+        "volta": [
+          { "se": { "ator.ocupacao": ["vendedora de cosméticos por catálogo", "flanelinha", "feirante", "catadora de recicláveis", "catador de recicláveis", "boia-fria", "vigia de rua", "vendedora de renda de porta em porta", "vendedora de bala no sinal", "vendedora de bala na estação", "vendedora ambulante", "vendedor ambulante", "pescador", "marisqueira", "faxineira sem carteira", "dono de uma barraca na feira", "dona de uma barraca na feira", "dono de um carrinho de pipoca", "dona de um carrinho de pipoca", "diarista", "diarista sem carteira", "ajudante de feira", "engraxate"] }, "texto": "{ator.quem} voltou a trabalhar [de {ator.ocupacao}|graças a um conhecido de um conhecido|por conta, um dia de cada vez]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro sábado com dinheiro, teve pizza.|Pagou primeiro a vizinha que tinha emprestado.|A marmita voltou a sair de casa.|Voltou a chegar com o cansaço de sempre, e a casa gostou.]" },
+          { "texto": "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro salário, teve pizza.|A pilha de currículos foi para a reciclagem.|O uniforme era dois números maior, e ficou ótimo.|Pagou primeiro a vizinha que tinha emprestado.|Chegou meia hora antes, a semana inteira.|A marmita voltou a sair de casa.]" }
+        ]
+      },
       "resumo": "{ator.quem} voltou a trabalhar"
     },
     "aposentou": {
@@ -1150,6 +1166,7 @@
       "meta": {"eu.fama": {"min": 60}},
       "prazo": 35,
       "conquista": {"texto": "Numa fila de aeroporto, uma criança apontou para você e disse o seu nome inteiro, sem errar uma letra. Você virou estrela, e a primeira ligação foi para quem duvidou.", "resumo": "realizou o sonho de virar estrela"},
+      "nemComecou": "O palco ficou nas conversas de madrugada e no espelho do banheiro. Trinta e cinco anos depois, o espelho ainda acha que você tinha chance.",
       "vencido": {"texto": "Trinta e cinco anos atrás dos holofotes, e eles nunca vieram do jeito sonhado. O violão, a câmera e a camisa continuam no armário, prontos para um dia que ainda pode chegar.", "resumo": "viu o sonho de virar estrela ficar para trás"},
       "desistencia": {"texto": "Você guardou o sonho de ser estrela numa caixa no fundo do armário. De vez em quando, ela faz barulho.", "resumo": "desistiu do sonho de virar estrela"}
     },
@@ -1169,6 +1186,7 @@
       "meta": {"empresa.valor": {"min": 100000000}},
       "prazo": 40,
       "conquista": {"texto": "O contador ligou às sete da manhã, rindo de nervoso: a empresa passou de cem milhões. Você desligou, olhou a fachada com o seu sobrenome e, por um minuto, não teve reunião nenhuma.", "resumo": "realizou o sonho de construir um império"},
+      "nemComecou": "O império ficou num caderno, com o nome da empresa na capa e as folhas em branco. O nome, todo mundo concorda, era ótimo.",
       "vencido": {"texto": "Quarenta anos construindo, e o império não chegou aos cem milhões. Mas ali em cima da porta continua o seu sobrenome, e tem muita gente que paga o aluguel com o salário que você criou.", "resumo": "viu o sonho do império ficar no meio do caminho"},
       "desistencia": {"texto": "Você desistiu do império. Dormiu oito horas pela primeira vez em anos, e não soube se aquilo era derrota ou sabedoria.", "resumo": "desistiu do sonho de construir um império"}
     },
@@ -1188,6 +1206,7 @@
       "meta": {"eu.cargo": ["presidente", "rei", "ditador"]},
       "prazo": 40,
       "conquista": {"texto": "No primeiro dia no palácio, você sentou na cadeira, olhou a mesa enorme e pensou na escola pública, no caixote de feira, no microfone que chiava. O país agora é responsabilidade sua.", "resumo": "realizou o sonho de chegar ao topo do país"},
+      "nemComecou": "Quarenta anos discutindo com o jornal das oito, e nenhuma candidatura. O jornal nunca respondeu, e você nunca deixou de ter razão.",
       "vencido": {"texto": "Quarenta anos de política, e o palácio ficou para outro. Você ainda acha que governaria melhor, e talvez tenha razão.", "resumo": "viu o sonho do palácio ficar para outro"},
       "desistencia": {"texto": "Você largou a política. Os amigos da época ainda ligam em ano de eleição, e você deixa tocar.", "resumo": "desistiu do sonho de governar o país"}
     },
@@ -1207,6 +1226,7 @@
       "meta": {"filhos": {"min": 3}, "algumaMarca": ["namoro", "casado"]},
       "prazo": 30,
       "conquista": {"texto": "No almoço de domingo faltou cadeira, faltou prato e sobrou barulho. Você olhou a mesa cheia, os três falando ao mesmo tempo, e entendeu que era isso.", "resumo": "realizou o sonho da casa cheia"},
+      "nemComecou": "A mesa grande que você imaginou ficou na loja. A sua é pequena, tem uma cadeira a mais, e de vez em quando ela serve.",
       "vencido": {"texto": "A casa não encheu como você sonhou. Mas quem está nela sabe o caminho da cozinha de olhos fechados, e isso também é família.", "resumo": "viu a casa ficar menor do que sonhou"},
       "desistencia": {"texto": "Você desistiu da casa cheia. A casa ficou silenciosa, e você ainda não sabe se gosta.", "resumo": "desistiu do sonho da casa cheia"}
     },
@@ -1226,6 +1246,7 @@
       "meta": {"marcaHa": [{"marca": "casado", "min": 25}]},
       "prazo": 40,
       "conquista": {"texto": "Bodas de prata. Na festa, alguém pediu o segredo, e vocês dois responderam ao mesmo tempo coisas diferentes, e riram da mesma coisa.", "resumo": "realizou o sonho de um amor para a vida toda"},
+      "nemComecou": "O amor de cinema não apareceu, ou apareceu e ninguém avisou. Você aprendeu a fazer café para uma pessoa só, e o café é bom.",
       "vencido": {"texto": "O amor de cinema não ficou para a vida inteira. Ficaram as fotos, as músicas e a certeza de que você amou de verdade.", "resumo": "viu o amor para a vida toda ficar no meio do filme"},
       "desistencia": {"texto": "Você desistiu de esperar o amor de cinema. Passou a gostar mais dos filmes do que dos roteiros da vida.", "resumo": "desistiu do sonho de um amor para a vida toda"}
     },
@@ -4351,8 +4372,8 @@
       "nunca": "{ator:Ele|Ela} conheceu os netos mais por foto do que de colo.",
       "feita": { "ator.sem_contato": { "max": 0 } },
       "realizada": [
-        "{ator.quem} passou a tarde com a criança no colo e esqueceu de reclamar da vida.",
-        "{ator.quem} levou a criança para mostrar para a rua inteira, de casa em casa."
+        "{ator.quem} passou a tarde com {filho} e esqueceu de reclamar da vida.",
+        "{ator.quem} apresentou {filho} à rua inteira, de casa em casa."
       ],
       "pressa": { "anos": 3, "magoa": 3 }
     },

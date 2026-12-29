@@ -47,9 +47,13 @@ function caminhoDaChave(chave: string): string {
   return chave === 'inflacao' ? 'pais.inflacao' : chave;
 }
 
+/** `carreira`, numa condição, é o ofício que se exerce: quem se aposentou guarda o dele (`eu.carreira`), e não vai ao plantão. */
+const oficioDeHoje = (e: EstadoVida): string => (e.entidades['eu']?.q['aposentado'] ? '' : (e.entidades['eu']?.t['carreira'] ?? ''));
+
 function testarCaminho(caminho: string, pedido: ValorCondicao): Teste {
   // O dinheiro que uma escolha pede é o que se tem à mão (bolso.ts): o aplicado se vende na hora de pagar.
   if (caminho === 'dinheiro') return (e) => compara(naMao(e), pedido);
+  if (caminho === 'carreira') return (e) => compara(oficioDeHoje(e), pedido);
   const { ent, campo } = separar(caminho);
   return (e, ator) => compara(ler(e, entidadeDe(ent, ator), campo), pedido);
 }
@@ -115,7 +119,7 @@ export function atendeDireto(cond: Condicoes | undefined, e: EstadoVida, ator?: 
   for (const [chave, pedido] of Object.entries(cond)) {
     if (pedido === undefined || (ESPECIAIS.has(chave) && chave !== 'inflacao')) continue;
     const { ent, campo } = separar(caminhoDaChave(chave));
-    if (!compara(chave === 'dinheiro' ? naMao(e) : ler(e, entidadeDe(ent, ator), campo), pedido as ValorCondicao)) return false;
+    if (!compara(chave === 'dinheiro' ? naMao(e) : chave === 'carreira' ? oficioDeHoje(e) : ler(e, entidadeDe(ent, ator), campo), pedido as ValorCondicao)) return false;
   }
   return true;
 }

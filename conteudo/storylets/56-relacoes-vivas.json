@@ -106,7 +106,7 @@
         { "texto": "[Passaram a tarde fazendo crochê e falando mal da vizinhança|Arrumaram a caixa de fotos antigas e puseram nome atrás de cada uma|Tomaram café na varanda até escurecer, e ninguém acendeu a luz]" }
       ]
     },
-    "texto": "{programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Na despedida, {ator} já perguntou quando seria o próximo.]",
+    "texto": "{programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Antes de acabar, {ator} já perguntou quando seria o próximo.]",
     "resumo": "passou um dia com {ator} fazendo o que {ator:ele|ela} ama",
     "efeitos": { "dinheiro": -120, "ator.vinculo": 6, "felicidade": 1 }
   },
@@ -123,7 +123,7 @@
     "resumo": "disse umas verdades a {ator}",
     "teste": { "decide": "ouvir" },
     "sucesso": {
-      "texto": "[{ator} ficou quiet{ator:o|a} um tempo e depois disse: \"você tem razão\"|Doeu nos dois, mas {ator} ouviu até o fim], {porque}.",
+      "texto": "[{ator} ficou quiet{ator:o|a} um tempo e depois disse: \"você tem razão\"|Doeu dos dois lados, mas {ator} ouviu até o fim], {porque}.",
       "repete": "{ator} ouviu de novo, e de novo levou a sério.",
       "efeitos": { "felicidade": 2, "ator.confianca": 8, "ator.magoa": 8, "ator.vinculo": -2 }
     },
@@ -223,7 +223,7 @@
         "resultado": { "texto": "Um coraçãozinho. {ator} visualizou, e ficou nisso.", "efeitos": { "ator.vinculo": 1, "ator.magoa": 3 } }
       },
       {
-        "texto": "Deixar para depois",
+        "texto": "Deixar para depois", "semContato": true,
         "resumo": "deixou para depois a saudade de {ator}", "costume": "ausente",
         "resultado": { "texto": "Depois é uma palavra que dura anos.", "efeitos": { "ator.magoa": 8, "ator.vinculo": -3, "felicidade": -1 } }
       }

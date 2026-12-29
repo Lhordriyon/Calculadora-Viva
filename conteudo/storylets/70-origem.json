@@ -334,7 +334,13 @@
     "idade": [20, 70],
     "condicoes": { "familia": "religiosa", "marcas": ["namoro"], "semMarcas": ["casado"] },
     "tensao": 2,
-    "texto": "Você e {amor} querem casar. A família faz questão de igreja, padrinho, véu e uma recepção para trezentas pessoas.",
+    "trechos": {
+      "pedido": [
+        { "se": { "marcaHa": [{ "marca": "namoro", "min": 8 }] }, "texto": "Depois de tantos anos sem papel nenhum, você e {amor} resolveram casar. A família, que já tinha desistido de perguntar, quer tudo:" },
+        { "texto": "Você e {amor} querem casar. A família faz questão de" }
+      ]
+    },
+    "texto": "{pedido} igreja, padrinho, véu e uma recepção para trezentas pessoas.",
     "resumo": "decidiu como seria o casamento",
     "escolhas": [
       {
@@ -774,7 +780,7 @@
     "id": "heranca",
     "onde": "qualquer",
     "idade": [18, 100],
-    "condicoes": { "marcaHa": [{ "marca": "herdou", "max": 1 }], "dinheiro": { "min": 10000 } },
+    "condicoes": { "marcaHa": [{ "marca": "herdou", "max": 1 }], "eu.na_conta": { "min": 10000 } },
     "tensao": 3,
     "texto": "O inventário terminou e a herança caiu na sua conta: agora você tem {dinheiro} e um silêncio esquisito no lugar de quem deixou. [O gerente do banco ligou no mesmo dia.|Um primo distante mandou mensagem pela primeira vez em dez anos.|Todo mundo tem uma opinião sobre o que fazer com ela.]",
     "resumo": "recebeu uma herança",

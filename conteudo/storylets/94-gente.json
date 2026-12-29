@@ -144,7 +144,7 @@
         }
       },
       {
-        "texto": "Deixar tocar",
+        "texto": "Deixar tocar", "semContato": true,
         "resumo": "deixou o celular de {ator} tocando",
         "teste": { "chance": 0.6 },
         "sucesso": {
@@ -302,7 +302,7 @@
         }
       },
       {
-        "texto": "Deixar no vácuo",
+        "texto": "Deixar no vácuo", "semContato": true,
         "resumo": "deixou {ator} sem resposta",
         "resultado": {
           "texto": "Você leu e não respondeu. Às vezes ainda abre a conversa e fica olhando o \"visto por último\".",
@@ -344,7 +344,7 @@
         }
       },
       {
-        "texto": "Se afastar devagar",
+        "texto": "Se afastar devagar", "semContato": true,
         "resumo": "se afastou de {ator} depois que ficou ric{ator:o|a}",
         "resultado": {
           "texto": "A piscina, os amigos novos, a conversa sobre vinho: não era mais o seu lugar. Vocês viraram curtida em foto.",

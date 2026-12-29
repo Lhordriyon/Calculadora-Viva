@@ -54,7 +54,7 @@ describe('a conta do tamanho de quem paga', () => {
       for (const tem of [0, 1e4, 1e6, 1e9, 1e12, 6e13]) {
         const e = com(tem);
         const maior = naEscala(s, escalaDe(e, s));
-        s.escolhas!.forEach((esc, i) => {
+        s.escolhas?.forEach((esc, i) => {
           const min = esc.condicoes?.dinheiro?.min;
           if (min !== undefined && tem >= min) expect(tem, `${s.id} ${i}`).toBeGreaterThanOrEqual(maior.escolhas![i]!.condicoes!.dinheiro!.min!);
           if (tem >= s.escala!.referencia) expect(custoDaEscolha(maior.escolhas![i]!), `${s.id} ${i}`).toBeLessThanOrEqual(tem * 0.2);
@@ -74,7 +74,7 @@ describe('a conta do tamanho de quem paga', () => {
 
   it('todo valor dito no texto é um valor que sai de verdade', () => {
     for (const s of c.storylets.filter((x) => x.escala)) {
-      const pagos = new Set((JSON.stringify(s.escolhas).match(/"(?:dinheiro|valor|aporte|divida|empresa\.valor)":-?[\d.]+/g) ?? []).map((x) => Math.abs(Number(x.split(':')[1]))));
+      const pagos = new Set((JSON.stringify([s.escolhas, s.efeitos, s.sucesso, s.fracasso]).match(/"(?:dinheiro|valor|aporte|divida|empresa\.valor)":-?[\d.]+/g) ?? []).map((x) => Math.abs(Number(x.split(':')[1]))));
       for (const [nome, v] of Object.entries(s.valores ?? {})) expect(pagos.has(v), `${s.id} {${nome}}`).toBe(true);
     }
   });

@@ -59,6 +59,8 @@ const PESSOA: Record<string, DefCampo> = {
   plano_apertado: { tipo: 'texto', sistema: 'historia', derivado: true },
   /** Quem da família já tinha o jeito de quem joga (eco.ts). */
   eco: { tipo: 'texto', sistema: 'historia', derivado: true },
+  /** O último sonho (ou plano) que venceu sem acontecer: a cena do ano seguinte diz qual foi. */
+  sonho_perdido: { tipo: 'texto', sistema: 'historia', derivado: true },
   /** Vínculo com quem joga (o afeto). */
   vinculo: { tipo: 'num', sistema: 'relacoes', limites: [0, 100] },
   /** A mágoa com quem joga (0 a 100): sobe com o que machucou, passa com o tempo no ritmo do perdão do traço e com desculpa, e puxa o vínculo para baixo. */
@@ -178,6 +180,11 @@ const PESSOA: Record<string, DefCampo> = {
    */
   sozinho: { tipo: 'bool', sistema: 'relacoes', derivado: true },
   /** Quantas empresas quem joga tem (o grupo; 0 para os outros). */
+  /** O que está parado na conta agora (sem o aplicado: para pagar, vale a conta e os investimentos, bolso.ts). */
+  na_conta: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
+  /** O que a aposentadoria pagaria hoje, por ano e por mês (`beneficioDe`). */
+  beneficio: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
+  beneficio_mes: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
   empresas: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   /** Quanto quem joga emprestou ao governo em títulos do Tesouro (o valor que volta no vencimento; 0 para os outros). */
   titulos: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
@@ -327,6 +334,17 @@ export function fronteiraEm(ano: number): number {
  * tendenciaDe). Quem nasce, nasce em 2026, com o índice em 1. No mundo que seguiu o caminho comum é o PIB per capita
  * sobre o de 2026; no save de antes da renda potencial (a renda dele vira a potencial), é o do ano em que ele está.
  */
+/** O piso (um salário mínimo), o teto do INSS e o do serviço público, por ano, em reais de hoje. */
+const PISO_DO_INSS = 20_000;
+const TETO_DO_INSS = 98_000;
+const TETO_DO_SERVIDOR = 400_000;
+
+/** A aposentadoria sai do salário: 70% dele, do salário mínimo ao teto do INSS (ou ao do serviço público). */
+function beneficioDe(eu: Entidade): number {
+  const renda = 0.7 * (eu.n['renda'] ?? 0);
+  return Math.round(eu.q['servidor'] ? Math.max(60_000, Math.min(TETO_DO_SERVIDOR, renda)) : Math.max(PISO_DO_INSS, Math.min(TETO_DO_INSS, renda)));
+}
+
 export function indiceDeSalarios(e: EstadoVida): number {
   const n = e.entidades['pais']?.n;
   const potencial = n?.['renda_potencial'];
@@ -1085,6 +1103,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return e.retorno?.cidade ?? '';
       case 'plano_apertado':
         return e.historico.findLast((h) => h.ref === 'pronoia:avisou')?.texto ?? '';
+      case 'sonho_perdido':
+        return /^projeto:([a-z_]+)#/.exec(e.historico.findLast((h) => /#(vencido|semTempo)$/.test(h.instancia ?? ''))?.instancia ?? '')?.[1] ?? '';
       case 'eco':
         return e.historico.findLast((h) => h.ref === 'eco:percebeu')?.texto ?? '';
       case 'lembranca':
@@ -1125,6 +1145,12 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return inimigoDe(e) !== undefined;
       case 'empresas':
         return ent === 'eu' ? empresasDe(e).length : 0;
+      case 'beneficio':
+        return ent === 'eu' ? beneficioDe(en) : undefined;
+      case 'beneficio_mes':
+        return ent === 'eu' ? beneficioDe(en) / 12 : undefined;
+      case 'na_conta':
+        return ent === 'eu' ? Math.max(0, en.n['dinheiro'] ?? 0) : undefined;
       case 'titulos':
         return ent === 'eu' ? valorDosTitulos(e) : 0;
       case 'folego':

@@ -929,7 +929,7 @@
     "peso": 2,
     "repetivel": true,
     "intervalo": 12,
-    "condicoes": { "marcas": ["investidor"], "dinheiro": { "min": 5000 } },
+    "condicoes": { "marcas": ["investidor"], "eu.na_conta": { "min": 5000 } },
     "texto": "O dinheiro voltou a se acumular na conta: {dinheiro}. Você abre o aplicativo de investimentos com a seriedade de [um cirurgião|um piloto de avião|quem desarma bomba].",
     "resumo": "decidiu o destino de uma sobra",
     "escolhas": [
@@ -962,7 +962,7 @@
     "apenasAgendado": true,
     "ator": ["filho"],
     "condicoes": { "marcas": ["pai_mae"] },
-    "texto": "{ator} fez catorze anos e agora se comunica com você por monossílabos e figurinhas.",
+    "texto": "{ator}, com {ator.idade} anos, agora se comunica com você por monossílabos e figurinhas.",
     "resumo": "sobreviveu à adolescência de {ator}",
     "escolhas": [
       {

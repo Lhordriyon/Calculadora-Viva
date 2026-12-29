@@ -179,7 +179,8 @@ function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
     ...(p.causa !== null ? { causas: [p.causa] } : {}),
   });
   const ctx = contexto(e, { ator: p.com });
-  entrada.texto = capitalizar(renderizar(textos.texto, ctx));
+  const nada = fim === 'vencido' && p.def.nemComecou !== undefined && !p.def.etapas.some((x) => atende(x.feita, e, p.com));
+  entrada.texto = capitalizar(renderizar(nada ? p.def.nemComecou! : textos.texto, ctx));
   entrada.resumo = renderizar(textos.resumo, ctx);
   // O sonho que passou adiante lembra de quem era (bloco S3).
   const deQuem = p.def.sonho ? deQuemEraOSonho(e, p.def.id) : undefined;

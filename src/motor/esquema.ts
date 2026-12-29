@@ -148,6 +148,8 @@ const EFEITOS_FIXOS = {
   dinheiro: z.number().optional(),
   /** Reais de hoje tirados do dinheiro e postos para render (negativo resgata). */
   investir: z.number().optional(),
+  /** Além do valor fixo, esta parte do que está na conta: quem guarda muito não separa R$ 2 mil. */
+  investirParte: z.number().positive().max(1).optional(),
   /** Reais de hoje de dívida nova (um empréstimo do banco que nasce desta entrada); negativo é desconto (para pagar com dinheiro, some um dinheiro negativo). */
   divida: z.number().optional(),
   /** Multiplica a dívida sem garantia (a venda que abateu, os cortes que pagaram: 0.4 = sobram 40%); o banco perdoa a diferença. */
@@ -395,6 +397,8 @@ export const Escolha = z
     bloqueio: z.string().min(3).optional(),
     /** O costume que esta opção alimenta (costumes.ts): repetido, ele volta numa cena que cita a escolha. */
     costume: z.enum(COSTUMES).optional(),
+    /** A resposta que não fala com a pessoa da cena (deixou tocar, não respondeu): os anos sem se falar continuam contando. */
+    semContato: z.literal(true).optional(),
     /** Só uma vez por vida, mesmo que o storylet volte: a mesma ideia não se testa duas vezes. */
     umaVez: z.literal(true).optional(),
     /** Pedir um tempo (prazos.ts): a pergunta espera `anos`; sem resposta até lá, acontece o storylet `silencio`, com esta escolha de causa. */
@@ -453,8 +457,8 @@ export const Storylet = z
     afinidade: z.enum(['ajuda', 'briga']).optional(),
     /** Valores em reais de hoje usados no texto como {nome_do_valor}. */
     valores: z.record(z.string().regex(/^[a-z_]+$/), z.number()).optional(),
-    /** As contas crescem com a fortuna (conta e aplicações) ou com o valor da empresa, a partir da referência e até o teto (escala.ts). */
-    escala: z.strictObject({ base: z.enum(['fortuna', 'empresa']).optional(), referencia: z.number().positive(), teto: z.number().positive() }).optional(),
+    /** As contas crescem com a fortuna (conta e aplicações), com o valor da empresa ou, no que o trabalho paga, com a renda, a partir da referência e até o teto (escala.ts). */
+    escala: z.strictObject({ base: z.enum(['fortuna', 'empresa', 'renda']).optional(), referencia: z.number().positive(), teto: z.number().positive() }).optional(),
     trechos: z.record(z.string().regex(/^[a-z_]+$/), z.array(Trecho).min(2)).optional(),
     texto: z.string().min(1),
     /** Frase no passado para o cartão da vida. Em storylets de personagem, com sujeito ("{ator.quem} perdeu o emprego"). */
@@ -469,7 +473,8 @@ export const Storylet = z
   .superRefine((s, ctx) => {
     const tipo = s.tipo ?? 'evento';
     const erro = (message: string, path?: string): void => void ctx.addIssue({ code: 'custom', message, ...(path ? { path: [path] } : {}) });
-    if (s.escala && (tipo === 'acao' || tipo === 'jogada' || !s.escolhas)) erro('escala só vale para acontecimento com escolhas', 'escala');
+    // O preço do acontecimento aparece na escolha; o que o trabalho paga (base `renda`) vale também na ação.
+    if (s.escala && s.escala.base !== 'renda' && (tipo === 'acao' || tipo === 'jogada' || !s.escolhas)) erro('escala só vale para acontecimento com escolhas', 'escala');
     if (s.apenasAgendado && s.idade) erro('storylet apenasAgendado não usa idade', 'idade');
     if (!s.apenasAgendado && !s.idade) erro('storylet sorteável precisa de idade', 'idade');
     if (s.idade && s.idade[0] > s.idade[1]) erro('idade mínima maior que a máxima', 'idade');
@@ -1109,6 +1114,8 @@ export const Mundo = z.strictObject({
       /** Os fins: a conquista, o prazo vencido, a desistência e, com alguém, a pessoa que morreu antes; o resumo completa "aos N, você…". */
       conquista: z.strictObject({ texto: z.string(), resumo: z.string() }),
       vencido: z.strictObject({ texto: z.string(), resumo: z.string() }),
+      /** O prazo que venceu sem nenhuma etapa feita: quem nunca começou não passou quarenta anos tentando. */
+      nemComecou: z.string().optional(),
       desistencia: z.strictObject({ texto: z.string(), resumo: z.string() }),
       semTempo: z.strictObject({ texto: z.string(), resumo: z.string() }).optional(),
     }),

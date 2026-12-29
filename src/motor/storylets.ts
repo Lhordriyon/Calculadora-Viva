@@ -161,7 +161,6 @@ function tipoEntradaDe(s: Storylet): TipoEntrada {
 
 export interface Extras {
   causas?: number[];
-  inflacao?: number | undefined;
   /** A mesma ação do ano passado: o texto vira uma linha curta ("Estudou para as provas, mais um ano."). */
   repeticao?: boolean;
   /** Quem contou o segredo (a revelação agendada com a fonte): o texto chama essa pessoa de {fonte}. */
@@ -169,14 +168,17 @@ export interface Extras {
 }
 
 /**
- * Contato é chegar perto: quem ganhou vínculo com o que aconteceu (a visita, a ligação, o almoço de domingo, o pedido de
- * desculpas aceito), e quem você procurou: a conversa, o pedido e a recusa também são se falar, mesmo quando dão errado
- * (`procurado`). Os anos sem se falar zeram, na mesma entrada. Ignorar a ligação não é contato; a briga, se for, diz no
- * conteúdo ("ator.sem_contato": { "definir": 0 }).
+ * Contato é se falar: quem ganhou vínculo com o que aconteceu (a visita, a ligação, o almoço de domingo), quem você
+ * procurou e quem estava na cena que você respondeu (`procurado`): a conversa, a recusa e a briga também são se falar.
+ * Quem visita a mãe vê o pai na mesma casa. Os anos sem se falar zeram, na mesma entrada. Deixar tocar não é contato: a
+ * escolha diz (`semContato`).
  */
 function contato(e: EstadoVida, reg: Mudanca[], procurado?: string): void {
   const quem = new Set<string>(procurado ? [procurado] : []);
   for (const m of reg) if (m.d !== undefined && m.d > 0 && m.r !== 'papel' && m.c.endsWith('.vinculo')) quem.add(m.c.slice(0, -'.vinculo'.length));
+  const juntos = !e.entidades['eu']?.q['pais_separados'];
+  if (juntos && quem.has('mae') && !e.entidades['pai']?.q['ausente']) quem.add('pai');
+  if (juntos && quem.has('pai') && !e.entidades['mae']?.q['ausente']) quem.add('mae');
   for (const id of quem) {
     const en = e.entidades[id];
     if (temRelacao(id, en) && en.vivo !== false && (en.n['sem_contato'] ?? 0) > 0) definirNumero(e, reg, id, 'sem_contato', 0);
@@ -194,7 +196,8 @@ function paraOndeFoi(e: EstadoVida, reg: readonly Mudanca[]): string {
  * Storylet sem escolha: aplica os efeitos (e o teste, se houver) e lança a
  * entrada no livro com a causa dada (diretor, personagem ou ação).
  */
-export function aplicarStorylet(e: EstadoVida, c: Conteudo, s: Storylet, ator: string | undefined, causa: Causa, extras: Extras = {}): Entrada {
+export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, ator: string | undefined, causa: Causa, extras: Extras = {}): Entrada {
+  const s = naEscala(escrito, escalaDe(e, escrito));
   marcarVisto(e, s, ator);
   const entrada = novaEntrada(e, {
     tipo: tipoEntradaDe(s),
@@ -239,7 +242,6 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, s: Storylet, ator: s
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   const causas = [...new Set([...(porque !== undefined ? [porque] : []), ...(extras.causas ?? [])])];
   if (causas.length > 0) entrada.causas = causas;
-  if (extras.inflacao !== undefined) entrada.inflacao = extras.inflacao;
   // Depois do texto (que ainda fala da empresa que saiu), outra do grupo toma o lugar dela.
   reorganizarGrupo(e, reg);
   contato(e, reg, s.tipo === 'acao' || entrada.resposta ? op.ator : undefined);
@@ -359,7 +361,6 @@ export function apresentarStorylet(
   ator: string | undefined,
   causa: 'diretor' | 'npc',
   causas: number[],
-  inflacao?: number,
   fonte?: string,
 ): void {
   marcarVisto(e, escrito, ator);
@@ -380,7 +381,6 @@ export function apresentarStorylet(
     marca: marcaDasOpcoes(escrito),
     ...(fator > 1 ? { escala: fator } : {}),
     ...(ator ? { ator } : {}),
-    ...(inflacao !== undefined ? { inflacao } : {}),
     ...(fonte ? { fonte } : {}),
   };
 }
@@ -395,7 +395,6 @@ export interface BaseDaEscolha {
   opcao: string;
   ator?: string | undefined;
   causas?: number[];
-  inflacao?: number | undefined;
   /** Quem contou o segredo, na revelação ({fonte} no desfecho). */
   fonte?: string | undefined;
   /** Respondida sem dar tempo de ler (krisis.ts). */
@@ -414,7 +413,6 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
     texto: base.texto,
     ...(ator ? { ator } : {}),
     ...(base.causas?.length ? { causas: base.causas } : {}),
-    ...(base.inflacao !== undefined ? { inflacao: base.inflacao } : {}),
     ...(base.pressa ? { pressa: true } : {}),
   });
   const reg: Mudanca[] = [];
@@ -447,7 +445,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   reorganizarGrupo(e, reg);
-  contato(e, reg, s.tipo === 'acao' || entrada.resposta ? ator : undefined);
+  contato(e, reg, esc.semContato ? undefined : ator);
   lancar(e, entrada, reg);
   morrerSePreciso(e, c, resultado.efeitos?.morte ?? esc.efeitos?.morte, entrada.id);
   return entrada;
@@ -477,7 +475,6 @@ export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa
     opcao: opcao.texto,
     ator: p.ator,
     causas: p.causas,
-    inflacao: p.inflacao,
     fonte: p.fonte,
     pressa,
   }));

@@ -65,27 +65,29 @@
     "resumo": "chegou à hora da aposentadoria",
     "escolhas": [
       {
-        "texto": "Aposentar como servidor{|a}",
+        "texto": "Aposentar como servidor{|a}: {eu.beneficio_mes} por mês",
         "resumo": "se aposentou como servidor{|a} públic{o|a}",
         "condicoes": { "marcas": ["servidor"] },
         "bloqueio": "só para quem passou em concurso",
         "resultado": {
           "texto": "Festa de despedida com bolo de padaria e um discurso do chefe que errou seu nome.",
-          "efeitos": { "agendar": [{"evento": "a_primeira_segunda_feira", "em": 1}], "renda": { "definir": 60000 }, "felicidade": 6, "marcas": ["aposentado"] }
+          "efeitos": { "agendar": [{"evento": "a_primeira_segunda_feira", "em": 1}], "eu.renda": { "copiar": "eu.beneficio" }, "felicidade": 6, "marcas": ["aposentado"] }
         }
       },
       {
-        "texto": "Aposentar pelo INSS",
+        "texto": "Aposentar pelo INSS: {eu.beneficio_mes} por mês",
         "resumo": "se aposentou pelo INSS",
         "condicoes": { "algumaMarca": ["clt", "empreendedor", "influencer", "socio", "vereador"] },
         "bloqueio": "faltam anos de contribuição",
         "resultado": {
           "texto": "Depois de três perícias e uma fila que deu volta no quarteirão, o benefício saiu.",
-          "efeitos": { "agendar": [{"evento": "a_primeira_segunda_feira", "em": 1}], "renda": { "definir": 26000 }, "felicidade": 5, "marcas": ["aposentado"] }
+          "efeitos": { "agendar": [{"evento": "a_primeira_segunda_feira", "em": 1}], "eu.renda": { "copiar": "eu.beneficio" }, "felicidade": 5, "marcas": ["aposentado"] }
         }
       },
       {
         "texto": "Pedir o benefício mínimo",
+        "condicoes": { "semMarcas": ["servidor", "clt", "empreendedor", "influencer", "socio", "vereador"] },
+        "bloqueio": "você contribuiu por mais do que o mínimo",
         "resumo": "se aposentou com um salário mínimo",
         "resultado": {
           "texto": "Um salário mínimo por mês e todo o tempo do mundo. O tempo, pelo menos, é farto.",

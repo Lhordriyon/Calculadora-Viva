@@ -132,7 +132,7 @@ describe('os segredos (Ω4)', () => {
       const x = escolherDoAno(e, c, undefined, []);
       expect(x?.s.id).toBe('contaram_do_caso');
       expect(x?.fonte).toBe('irmao');
-      apresentarStorylet(e, x!.s, x!.ator, x!.causa, x!.causas, undefined, x!.fonte);
+      apresentarStorylet(e, x!.s, x!.ator, x!.causa, x!.causas, x!.fonte);
       expect(e.pendente?.texto).toContain(e.entidades['irmao']!.nome);
       expect(e.pendente?.causas).toContain(origem);
       expect(e.pendente?.fonte).toBe('irmao');

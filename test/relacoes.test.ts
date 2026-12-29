@@ -8,7 +8,7 @@ import { convivem, deQuando, gostoDe, humorDe, lembrancasDe, porqueDe, semONome,
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { acoesComPessoa, agir, fichasUsadas } from '../src/motor/acoes.ts';
 import { criarRng } from '../src/motor/rng.ts';
-import { aplicarStorylet } from '../src/motor/storylets.ts';
+import { aplicarStorylet, apresentarStorylet, escolher } from '../src/motor/storylets.ts';
 import { nascer } from '../src/motor/vida.ts';
 import { passo, viverAteOFim } from './apoio.ts';
 
@@ -64,8 +64,30 @@ describe('a relação com cada pessoa', () => {
     e.entidades['pai']!.n['sem_contato'] = 5;
     aplicarStorylet(e, c, c.porId.get('visitar_familia')!, 'mae', 'acao');
     expect(e.entidades['mae']!.n['sem_contato']).toBe(0);
-    // Quem não chegou perto continua longe.
-    expect(e.entidades['pai']!.n['sem_contato']).toBe(5);
+    // Quem visita a mãe vê o pai, que mora na mesma casa.
+    expect(e.entidades['pai']!.n['sem_contato']).toBe(0);
+    // Separados, cada um tem a sua porta.
+    const s = adulto();
+    s.entidades['eu']!.q['pais_separados'] = { v: 1, ano: 2036, idade: 10, causa: null };
+    s.entidades['mae']!.n['sem_contato'] = 5;
+    s.entidades['pai']!.n['sem_contato'] = 5;
+    aplicarStorylet(s, c, c.porId.get('visitar_familia')!, 'mae', 'acao');
+    expect(s.entidades['pai']!.n['sem_contato']).toBe(5);
+  });
+
+  it('responder à cena é falar com a pessoa; deixar tocar, não', () => {
+    const responder = (indice: number): number => {
+      const e = adulto();
+      e.entidades['mae']!.n['sem_contato'] = 4;
+      const s = c.porId.get('saudade_de_voce')!;
+      apresentarStorylet(e, s, 'mae', 'npc', []);
+      e.pendente!.opcoes[indice]!.disponivel = true;
+      escolher(e, c, indice);
+      return e.entidades['mae']!.n['sem_contato']!;
+    };
+    const escolhas = c.porId.get('saudade_de_voce')!.escolhas!;
+    expect(responder(escolhas.findIndex((x) => x.semContato))).toBe(4);
+    expect(responder(escolhas.findIndex((x) => !x.semContato))).toBe(0);
   });
 
   it('com mágoa, o humor é de mágoa ou de fúria; longe e com afeto, de saudade', () => {

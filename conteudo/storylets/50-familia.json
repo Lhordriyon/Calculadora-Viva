@@ -453,7 +453,7 @@
         }
       },
       {
-        "texto": "Esperar {ator} ligar",
+        "texto": "Esperar {ator} ligar", "semContato": true,
         "resumo": "esperou {ator.quem} ligar primeiro",
         "resultado": {
           "texto": "Ninguém ligou. Os dois ficaram esperando, que é o esporte oficial da família.",
@@ -503,7 +503,7 @@
         }
       },
       {
-        "texto": "Deixar a amizade esfriar",
+        "texto": "Deixar a amizade esfriar", "semContato": true,
         "resumo": "deixou a amizade com {ator} esfriar",
         "resultado": {
           "texto": "A distância fez o que a distância faz. Vocês viraram curtidas em foto.",
@@ -574,7 +574,7 @@
         }
       },
       {
-        "texto": "Sumir por uns tempos",
+        "texto": "Sumir por uns tempos", "semContato": true,
         "resumo": "sumiu quando {ator} precisou", "costume": "ausente",
         "resultado": {
           "texto": "Você visualizou e não respondeu. {ator} entendeu, e lembra.",
@@ -931,7 +931,7 @@
         }
       },
       {
-        "texto": "Respeitar a distância",
+        "texto": "Respeitar a distância", "semContato": true,
         "resumo": "respeitou a distância de {ator}",
         "resultado": {
           "texto": "Cada um com a sua vida. Você aprendeu a gostar das figurinhas.",

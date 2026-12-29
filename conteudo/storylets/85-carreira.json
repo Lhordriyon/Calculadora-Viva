@@ -1056,7 +1056,7 @@
         "texto": "Dizer que agora não dá",
         "resumo": "disse que não podia ajudar na crise", "costume": "ausente",
         "resultado": {
-          "texto": "Você explicou as suas contas. {ator.quem} disse que entendia, e entendia mesmo. Doeu nos dois.",
+          "texto": "Você explicou as suas contas. {ator.quem} disse que entendia, e entendia mesmo. Doeu dos dois lados.",
           "efeitos": { "ator.vinculo": -5, "felicidade": -1 }
         }
       }

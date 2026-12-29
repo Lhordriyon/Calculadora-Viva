@@ -60,8 +60,14 @@
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [18, 70],
-    "condicoes": { "marcas": ["pai_mae"], "filho.idade": { "max": 10 }, "ator.sem_contato": { "min": 2 }, "semMarcas": ["ator.quer_o_neto", "ator.ausente", "ator.rompido"] },
-    "texto": "{ator.quem} mandou mensagem perguntando se a criança já anda, já fala, já torce para algum time. Disse que só conhece por foto, e que foto não tem cheiro.",
+    "condicoes": { "marcas": ["pai_mae"], "filho.idade": { "max": 10 }, "ator.sem_contato": { "min": 2 }, "semMarcas": ["mae.quer_o_neto", "pai.quer_o_neto", "ator.ausente", "ator.rompido"] },
+    "trechos": {
+      "pergunta": [
+        { "se": { "filho.idade": { "max": 2 } }, "texto": "se {filho} já anda, já fala, já torce para algum time. Disse que só conhece por foto" },
+        { "texto": "se {filho} já lê, já perdeu dente, já torce para algum time. Disse que só vê crescer por foto" }
+      ]
+    },
+    "texto": "{ator.quem} mandou mensagem perguntando {pergunta}, e que foto não tem cheiro.",
     "resumo": "{ator.quem} pediu para ver o neto de perto",
     "efeitos": { "marcas": ["ator.quer_o_neto"] }
   },
@@ -150,7 +156,7 @@
         "texto": "Terminar de vez",
         "resumo": "terminou com {ator} em vez de casar",
         "resultado": {
-          "texto": "Doeu nos dois. Mas era melhor do que fazer {ator} esperar a vida inteira.",
+          "texto": "Doeu dos dois lados. Mas era melhor do que fazer {ator} esperar a vida inteira.",
           "efeitos": { "felicidade": -6, "removerMarcas": ["namoro", "ator.quer_casar"] }
         }
       }
@@ -350,7 +356,7 @@
         { "texto": "anda dizendo que você só aparece em velório" }
       ]
     },
-    "texto": "[Sua tia contou|Um primo contou no grupo da família|A vizinha contou, sem você perguntar] que {ator.quem} {queixa}.",
+    "texto": "[Sua tia contou|Um primo contou no grupo da família|A vizinha contou, sem você perguntar,] que {ator.quem} {queixa}.",
     "resumo": "{ator.quem} reclamou que você sumiu",
     "escolhas": [
       {
@@ -370,7 +376,7 @@
         }
       },
       {
-        "texto": "Ficar chateado com a fofoca",
+        "texto": "Ficar chateado com a fofoca", "semContato": true,
         "resumo": "ficou {chateado|chateada} com a fofoca sobre {ator.quem}",
         "resultado": {
           "texto": "Você ficou {chateado|chateada}. A fofoca era verdade, e isso era o que mais irritava.",
@@ -640,7 +646,7 @@
         }
       },
       {
-        "texto": "Achar que é a idade",
+        "texto": "Achar que é a idade", "semContato": true,
         "resumo": "achou que o silêncio de {ator} era só a idade", "costume": "ausente",
         "resultado": {
           "texto": "Era a idade também. Mas não era só.",

@@ -57,6 +57,15 @@ const jaMorreu = (e: EstadoVida, id: string): boolean => {
   return en !== undefined && id !== 'eu' && en.vivo === false && (en.tipo === 'pessoa' || en.tipo === 'animal');
 };
 
+/** O salário que o conteúdo tem em mente quando escreve um aumento, e o maior aumento que uma cena dá em proporção. */
+const SALARIO_ESCRITO = 60_000;
+const AUMENTO_MAXIMO = 0.15;
+
+/** O aumento (ou o corte) de R$ 500 por mês escrito para um salário comum vale a mesma proporção num salário grande. */
+function noTamanhoDoSalario(d: number, renda: number): number {
+  return renda <= SALARIO_ESCRITO ? d : Math.sign(d) * Math.max(Math.abs(d), Math.round(Math.min(Math.abs(d) / SALARIO_ESCRITO, AUMENTO_MAXIMO) * renda));
+}
+
 export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefined, ctx: ContextoEfeito): void {
   if (!ef) return;
   const { reg, ator, origem } = ctx;
@@ -83,13 +92,14 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     somar(e, reg, 'eu', 'dinheiro', Math.max(0, eu.n['dinheiro'] ?? 0) * f, undefined, contraparte);
     for (const a of ATIVOS) if (eu.n[a]) somar(e, reg, 'eu', a, (eu.n[a] ?? 0) * f, undefined, contraparte);
   }
-  if (ef.dinheiro || ef.investir) movimentar(e, reg, { dinheiro: ef.dinheiro, investir: ef.investir, pesos: pesosDoPerfil(e, c), contraparte });
+  const guarda = ef.investirParte ? Math.max(ef.investir ?? 0, Math.round(Math.max(0, eu.n['dinheiro'] ?? 0) * ef.investirParte)) : ef.investir;
+  if (ef.dinheiro || guarda) movimentar(e, reg, { dinheiro: ef.dinheiro, investir: guarda, pesos: pesosDoPerfil(e, c), contraparte });
   if (ef.realocar) realocar(e, reg, ef.realocar.de, ef.realocar.para, ef.realocar.fracao);
   if (ef.venderTitulos !== undefined) venderParteDosTitulos(e, reg, ef.venderTitulos);
   if (ef.comprarTitulo) comprarPorEfeito(e, reg, ef.comprarTitulo, ef.comprarTitulo.prazo, origem);
   if (ef.fundarIlha) fundarIlha(e, reg);
   if (ef.rendaFator !== undefined) somar(e, reg, 'eu', 'renda', (eu.n['renda'] ?? 0) * (ef.rendaFator - 1));
-  if (ef.renda !== undefined) definirNumero(e, reg, 'eu', 'renda', ajustar(eu.n['renda'] ?? 0, ef.renda));
+  if (ef.renda !== undefined) definirNumero(e, reg, 'eu', 'renda', ajustar(eu.n['renda'] ?? 0, typeof ef.renda === 'number' ? noTamanhoDoSalario(ef.renda, eu.n['renda'] ?? 0) : ef.renda));
   if (ef.custo !== undefined) definirNumero(e, reg, 'eu', 'custo', ajustar(eu.n['custo'] ?? 0, ef.custo));
   if (ef.custoDoPatrimonio !== undefined) somar(e, reg, 'eu', 'custo', Math.max(0, patrimonioDe(eu)) * ef.custoDoPatrimonio);
   if (ef.custoFator !== undefined) somar(e, reg, 'eu', 'custo', (eu.n['custo'] ?? 0) * (ef.custoFator - 1));

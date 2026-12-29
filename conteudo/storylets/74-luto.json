@@ -65,7 +65,14 @@
     "condicoes": { "ator.vivo": false },
     "tensao": 3,
     "trechos": {
+      "casa": [
+        { "se": { "mae.vivo": true, "semMarcas": ["pais_separados", "mae.ausente"] }, "texto": "{mae} guardou as roupas {ator:dele|dela} sozinha e contou isso por telefone, como quem conta do tempo." },
+        { "se": { "pai.vivo": true, "semMarcas": ["pais_separados", "pai.ausente"] }, "texto": "{pai} doou as roupas {ator:dele|dela} sozinho e contou isso por telefone, como quem conta do tempo." },
+        { "texto": "A casa ficou fechada, com a conta de luz chegando no nome {ator:dele|dela}." }
+      ],
       "abertura": [
+        { "se": { "mae.vivo": true, "semMarcas": ["pais_separados", "mae.ausente"] }, "texto": "Depois do velório de {ator}, {mae} continuou pondo dois pratos na mesa, e ninguém teve coragem de dizer nada. Os óculos {ator:dele|dela} [estão em cima do rádio|estão dobrados no lugar de sempre|continuam na mesinha], e ela tira o pó deles." },
+        { "se": { "pai.vivo": true, "semMarcas": ["pais_separados", "pai.ausente"] }, "texto": "Depois do velório de {ator}, {pai} continuou comprando café para dois. O lado {ator:dele|dela} da cama está arrumado desde aquela semana, e ele dorme no sofá." },
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e a casa continua fechada. A vizinha rega as plantas e pergunta, com jeito, até quando." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês não estavam se falando direito, e no velório todo mundo sabia. {ator} deixou uma casa cheia, uma pasta de documentos e um assunto pela metade." },
         { "se": { "marcas": ["ator.mora_junto"] }, "texto": "O quarto do lado ficou com a porta fechada. A casa de antes de {ator} também: a geladeira desligada, o calendário no mês errado e as gavetas todas cheias." },
@@ -104,7 +111,7 @@
         "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
         "bloqueio": "não há trabalho onde se esconder",
         "resultado": {
-          "texto": "Você não parou um dia. A casa ficou fechada, com a conta de luz chegando no nome {ator:dele|dela}.",
+          "texto": "Você não parou um dia. {casa}",
           "repete": "De novo o trabalho, de novo a casa fechada. O luto já sabia o caminho.",
           "efeitos": { "felicidade": -0.5, "dinheiro": 3000, "saude": -0.5, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }
         }
@@ -313,7 +320,7 @@
         "resumo": "foi visitar {ator.quem} no hospital",
         "costume": "presente",
         "resultado": {
-          "texto": "Você levou [laranja|uma revista de palavras cruzadas|o travesseiro de casa]. {ator} contou a mesma história duas vezes, e você riu nas duas.",
+          "texto": "Você levou [laranja|uma revista de palavras cruzadas|o travesseiro de casa|um pijama novo]. {ator} contou a mesma história duas vezes, e você riu nas duas.",
           "repete": "Você já sabia o caminho, o andar e o nome da enfermeira. {ator} já sabia que você vinha.",
           "efeitos": { "dinheiro": -150, "ator.vinculo": 8, "ator.saude": 3, "ator.magoa": -6, "felicidade": 0.5 }
         }
@@ -330,7 +337,7 @@
         "texto": "Prometer ir no fim de semana",
         "resumo": "prometeu visitar {ator.quem} no hospital",
         "resultado": {
-          "texto": "{ator} disse que ia esperar, e perguntou se você ainda gosta de bolo de fubá.",
+          "texto": "{ator} disse que ia esperar[, e perguntou se você ainda gosta de bolo de fubá.|, e pediu um pijama decente.|. E já deixou você desculpad{o|a}, caso o trânsito estivesse ruim.]",
           "efeitos": { "marcas": ["ator.prometeu_visita"], "ator.vinculo": 1 }
         }
       },

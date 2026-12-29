@@ -91,8 +91,6 @@ export { morrer } from './morte.ts';
 
 /** Quantas linhas recentes não podem voltar. */
 const MEMORIA_LINHAS = 15;
-/** A perda do dinheiro parado para a inflação só aparece a partir deste valor. */
-const LIMITE_CHIP_INFLACAO = 200;
 /** Quem está perto pesa na felicidade de base (vínculo médio). */
 const PERTO = ['mae', 'pai', 'avo', ...AMIGOS, 'amor', ...FILHOS] as const;
 
@@ -270,8 +268,6 @@ interface Ano {
   economia?: AnoEconomico;
   fracaoInicio?: number;
   variacaoEmpresarial?: number;
-  /** Quanto a inflação comeu, quando passa de LIMITE_CHIP_INFLACAO (o chip na linha do tempo). */
-  inflacao?: number | undefined;
   dePersonagens: Candidato[];
   /** O ano terminou: a vida acabou ou o storylet do ano já aconteceu. */
   fim: boolean;
@@ -311,7 +307,6 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     // A carteira pessoal e todas as empresas disputam o mesmo limite.
     if (x.e.entidades.eu!.t.tesouraria_v === 'sim') x.fracaoInicio = parteQueCabe(x.e);
     x.economia = economiaDoAno(x.e, x.reg, bolsoDoPais(x.e, x.c), x.mercado);
-    x.inflacao = x.economia.comida >= LIMITE_CHIP_INFLACAO ? x.economia.comida : undefined;
   },
   empresa: (x) => {
     // O valor da participação deve ficar no ano em que foi medido.
@@ -399,16 +394,15 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     const { e, c } = x;
     const escolhido = escolherDoAno(e, c, x.memoria, x.dePersonagens);
     if (escolhido?.s.escolhas) {
-      apresentarStorylet(e, escolhido.s, escolhido.ator, escolhido.causa, escolhido.causas, x.inflacao, escolhido.fonte);
+      apresentarStorylet(e, escolhido.s, escolhido.ator, escolhido.causa, escolhido.causas, escolhido.fonte);
       return;
     }
     if (escolhido) {
-      aplicarStorylet(e, c, escolhido.s, escolhido.ator, escolhido.causa, { causas: escolhido.causas, inflacao: x.inflacao, ...(escolhido.fonte ? { fonte: escolhido.fonte } : {}) });
+      aplicarStorylet(e, c, escolhido.s, escolhido.ator, escolhido.causa, { causas: escolhido.causas, ...(escolhido.fonte ? { fonte: escolhido.fonte } : {}) });
       return;
     }
     const visiveis = e.historico.slice(x.inicio).filter((h) => h.tipo !== 'regra');
-    if (visiveis.length === 0) registrarLinha(e, c, x.inflacao);
-    else if (x.inflacao !== undefined) visiveis[visiveis.length - 1]!.inflacao = x.inflacao;
+    if (visiveis.length === 0) registrarLinha(e, c);
   },
 };
 
@@ -449,7 +443,7 @@ export function avancarAno(e: EstadoVida, deHoje: Conteudo, memoria?: MemoriaJog
 
 // ---------------------------------------------------------------- anos sem evento
 
-function registrarLinha(e: EstadoVida, c: Conteudo, inflacao?: number): void {
+function registrarLinha(e: EstadoVida, c: Conteudo): void {
   const candidatas = c.linhasPorIdade[Math.min(e.idade, IDADE_MAXIMA)] ?? [];
   const pesos = candidatas.map((i) => {
     const l = c.linhas[i]!;
@@ -472,6 +466,5 @@ function registrarLinha(e: EstadoVida, c: Conteudo, inflacao?: number): void {
     causa: 'diretor',
     ref: i >= 0 ? `linha:${i}` : 'linha',
     texto,
-    ...(inflacao !== undefined ? { inflacao } : {}),
   });
 }

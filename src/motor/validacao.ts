@@ -670,8 +670,11 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   }
   for (const v of c.mundo.vontades) {
     const onde = `mundo.json › vontades › ${v.id}`;
+    // A vontade só nasce nas cenas que a escrevem: o que todas elas exigem de quem joga vale para os textos dela.
+    const origens = c.storylets.filter((x) => x.efeitos?.marcas?.includes(`ator.${v.id}`));
+    const nasceCom = new Set(origens.length > 0 ? (origens[0]!.condicoes?.marcas ?? []).filter((m) => origens.every((x) => x.condicoes?.marcas?.includes(m))) : []);
     for (const t of [v.quer, v.nunca, ...(v.realizada ?? []), ...(v.perdida?.textos ?? []), ...(v.perdida ? [v.perdida.resumo] : [])]) {
-      verificarModelo(t, onde, new Set(), new Set(), marcasDoPapel, erro, v.papeis);
+      verificarModelo(t, onde, new Set(), nasceCom, marcasDoPapel, erro, v.papeis);
     }
   }
   for (const p of c.mundo.projetos) {

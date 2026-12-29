@@ -130,7 +130,7 @@ export interface Entrada {
   pressa?: boolean;
   /** Fica no livro e fora da linha do tempo: não decidiu nada nem pede nada de quem joga. */
   calada?: true;
-  /** Quanto a inflação comeu do dinheiro parado neste ano. */
+  /** Saves antigos guardavam aqui o que a inflação comeu; hoje a linha das contas do ano lê do livro. */
   inflacao?: number;
 }
 

@@ -58,25 +58,9 @@ export interface Chip {
   neutro?: boolean;
 }
 
-/** A mordida da inflação aparece só quando pesa e no máximo de tantos em tantos anos. */
-const INFLACAO_MINIMA = 300;
-const INFLACAO_INTERVALO = 5;
 /** Vínculo que mexe menos que isso não vira chip (o ano a ano das regras fica escondido). */
 const VINCULO_MINIMO = 3;
 const PAPEIS_COM_VINCULO: readonly string[] = ['mae', 'pai', 'avo', 'amigo', 'amor', ...FILHOS];
-
-/** Ids das entradas que mostram a inflação: uma a cada INFLACAO_INTERVALO anos, no máximo. */
-export function avisosDeInflacao(historico: Entrada[]): Set<number> {
-  const ids = new Set<number>();
-  let ultima = -Infinity;
-  for (const h of historico) {
-    if ((h.inflacao ?? 0) >= INFLACAO_MINIMA && h.idade - ultima >= INFLACAO_INTERVALO) {
-      ids.add(h.id);
-      ultima = h.idade;
-    }
-  }
-  return ids;
-}
 
 function sinal(n: number): string {
   return n > 0 ? '+' : '−';
@@ -177,7 +161,7 @@ export function ehMarco(h: Entrada, c: Conteudo): boolean {
 }
 
 /** Os efeitos visíveis de uma entrada, para os chips da linha do tempo. */
-export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefined, mostrarInflacao = false): Chip[] {
+export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefined): Chip[] {
   const chips: Chip[] = [];
   const d = variacoes(h);
   for (const a of Object.keys(NOMES) as Atributo[]) {
@@ -211,27 +195,45 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
     const conf = Math.round(d.get(`${papel}.confianca`) ?? 0);
     if (Math.abs(conf) >= VINCULO_MINIMO) chips.push({ texto: `confiança de ${nome} ${sinal(conf)}${Math.abs(conf)}`, cor: 'var(--turquesa)', ruim: conf < 0 });
   }
-  if (mostrarInflacao && h.inflacao) chips.push({ texto: `a inflação comeu ${dinheiro(h.inflacao)} do dinheiro parado`, neutro: true });
   return chips;
 }
 
 /** A parte de quem joga em cada empresa, pelo lugar dela (um número só vale para todas). */
 export type Participacoes = number | Readonly<Record<string, number>>;
 
-/** O balanço de um ano (a entrada invisível das regras): salário guardado, rendimentos, inflação, empresas. */
-export function balancoDoAno(regra: Entrada, participacao: Participacoes): number {
-  let total = regra.variacaoEmpresarial ?? 0;
+/** De onde veio a mudança do ano: a conta (o que entrou menos o que saiu), a inflação, o mercado, as empresas e os bens. */
+export interface PartesDoBalanco {
+  conta: number;
+  inflacao: number;
+  investimentos: number;
+  empresas: number;
+  bens: number;
+}
+
+/** O que o mercado fez com o que está aplicado: ninguém gastou nem ganhou, o preço é que mudou. */
+const DO_MERCADO = new Set(['cotacao', 'rendimento']);
+
+export function partesDoBalanco(regra: Entrada, participacao: Participacoes): PartesDoBalanco {
+  const p: PartesDoBalanco = { conta: 0, inflacao: 0, investimentos: 0, empresas: regra.variacaoEmpresarial ?? 0, bens: 0 };
   for (const m of regra.mudancas ?? []) {
     if (m.d === undefined) continue;
     const empresa = /^(empresa\d*)\.valor$/.exec(m.c)?.[1];
-    if (m.c === 'eu.dinheiro' || ATIVOS.some((a) => m.c === `eu.${a}`)) total += m.d;
-    else if (m.c === 'eu.divida') total -= m.d;
-    else if (empresa && regra.variacaoEmpresarial===undefined) total += m.d * (typeof participacao === 'number' ? participacao : (participacao[empresa] ?? 1));
-    // Os bens também: o imóvel que valorizou e a dívida do financiamento que diminuiu.
-    else if (/^bem\d+\.valor$/.test(m.c)) total += m.d;
-    else if (/^bem\d+\.financiado$/.test(m.c)) total -= m.d;
+    if (m.r === 'inflacao' && (m.c === 'eu.dinheiro' || ATIVOS.some((a) => m.c === `eu.${a}`))) p.inflacao += m.d;
+    else if (m.c === 'eu.dinheiro') p.conta += m.d;
+    else if (ATIVOS.some((a) => m.c === `eu.${a}`)) p[DO_MERCADO.has(m.r ?? '') ? 'investimentos' : 'conta'] += m.d;
+    else if (m.c === 'eu.divida') p.conta -= m.d;
+    else if (empresa && regra.variacaoEmpresarial === undefined) p.empresas += m.d * (typeof participacao === 'number' ? participacao : (participacao[empresa] ?? 1));
+    // O imóvel que valorizou e a dívida do financiamento que diminuiu.
+    else if (/^bem\d+\.valor$/.test(m.c)) p.bens += m.d;
+    else if (/^bem\d+\.financiado$/.test(m.c)) p.bens -= m.d;
   }
-  return total;
+  return p;
+}
+
+/** O balanço de um ano (a entrada invisível das regras): salário guardado, rendimentos, inflação, empresas. */
+export function balancoDoAno(regra: Entrada, participacao: Participacoes): number {
+  const p = partesDoBalanco(regra, participacao);
+  return p.conta + p.inflacao + p.investimentos + p.empresas + p.bens;
 }
 
 /** O que os imóveis alugados pagaram no ano (anotado à parte pela regra dos bens). */
@@ -240,12 +242,25 @@ export function alugueisDoAno(regra: Entrada): number {
   return (regra.mudancas ?? []).reduce((s, m) => s + (m.r !== 'aluguel' ? 0 : m.c === 'eu.dinheiro' ? (m.d ?? 0) : m.c === 'eu.divida' ? -(m.d ?? 0) : 0), 0);
 }
 
-/** O chip do balanço do ano, na primeira entrada visível do ano (só para adultos, só quando mexe). */
-export function chipDoBalanco(regra: Entrada | undefined, participacao: Participacoes): Chip | null {
-  if (!regra || regra.idade < 18) return null;
-  const v = balancoDoAno(regra, participacao);
-  if (Math.abs(v) < 1000) return null;
-  return { texto: `${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 };
+/**
+ * As contas do ano, na primeira entrada visível dele (só para adultos, só quando mexem): o que entrou menos o que saiu
+ * e, à parte, o que a inflação comeu do dinheiro parado e o que o mercado fez com os investimentos, as empresas e os
+ * imóveis. Numa conta só, a queda da bolsa parecia gasto. As partes pequenas perto da maior ficam de fora.
+ */
+export function chipsDoBalanco(regra: Entrada | undefined, participacao: Participacoes): Chip[] {
+  if (!regra || regra.idade < 18) return [];
+  const p = partesDoBalanco(regra, participacao);
+  const maior = Math.max(...Object.values(p).map(Math.abs));
+  const chip = (nome: string, v: number, piso: number): Chip[] =>
+    Math.abs(v) < piso ? [] : [{ texto: `${nome}${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 }];
+  const piso = Math.max(1000, maior * 0.1);
+  return [
+    ...chip('', p.conta, maior === Math.abs(p.conta) ? 1000 : piso),
+    ...chip('inflação do dinheiro parado ', p.inflacao, piso),
+    ...chip('investimentos ', p.investimentos, piso),
+    ...chip('empresas ', p.empresas, piso),
+    ...chip('imóveis e bens ', p.bens, piso),
+  ];
 }
 
 /** Os aluguéis do ano, na linha do balanço. */

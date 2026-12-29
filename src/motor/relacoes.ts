@@ -109,7 +109,8 @@ export function convivem(e: EstadoVida, id: string, en: Entidade): boolean {
   // Quem mora com você, e quem você visita toda semana (`por_perto`: a cuidadora com almoço de domingo, a casa ao lado), não fica anos sem se falar.
   if (moraJunto(e, en) || (tem(en, 'por_perto') && !tem(en, 'mora_longe'))) return true;
   if (id === 'mae' || id === 'pai') return !tem(en, 'ausente') && (e.idade < 18 || tem(eu, 'mora_com_pais'));
-  if (id === 'avo') return e.idade < 12;
+  // O neto que mora com os pais vê a avó da mesma cidade no almoço de domingo.
+  if (id === 'avo') return e.idade < 18 && !tem(en, 'mora_longe');
   if (id === 'amigo') return e.idade < 18;
   // O colega e o chefe são de todo dia: só existem enquanto quem joga trabalha com eles.
   if (id === 'colega' || id === 'chefe' || id === 'gestor') return true;

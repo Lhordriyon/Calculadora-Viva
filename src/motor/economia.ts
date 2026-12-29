@@ -157,8 +157,6 @@ function pagadorDaRenda(e: EstadoVida): { p: string; r: string } {
 }
 
 export interface Ano {
-  /** Quanto a inflação comeu do dinheiro parado. */
-  comida: number;
   /** O déficit do ano não coube no crédito: a pessoa cortou o que não podia. */
   privacao: boolean;
   /** Quanto o custo do ano passou da renda (saiu da reserva ou do crédito). */
@@ -281,7 +279,7 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
   if (moraFora(e)) for (const f of fluxos) if (f.p === 'mercado') f.p = 'exterior';
   acertarCaixaDeQuemJoga(e, reg);
   anotarCaixa(reg, 'eu', antes, n, 'economia', fluxos);
-  return { comida, privacao, deficit, bicos };
+  return { privacao, deficit, bicos };
 }
 
 export { limiteDeCredito };

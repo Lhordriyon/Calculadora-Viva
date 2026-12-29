@@ -99,7 +99,13 @@
   },
   {
     "causa": "num hospital do SUS que fez tudo o que podia, e fez muito",
-    "condicoes": { "semMarcas": ["lugar.exterior"] }, "categoria": "doenca",
+    "condicoes": { "semMarcas": ["lugar.exterior"], "patrimonio": { "max": 1000000 } }, "categoria": "doenca",
+    "idade": [40, 120],
+    "peso": 2
+  },
+  {
+    "causa": "num hospital particular com piano no saguão, que também não teve o que fazer",
+    "condicoes": { "patrimonio": { "min": 1000000 } }, "categoria": "doenca",
     "idade": [40, 120],
     "peso": 2
   },

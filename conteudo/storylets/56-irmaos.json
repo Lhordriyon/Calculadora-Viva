@@ -206,7 +206,7 @@
         }
       },
       {
-        "texto": "Trocar o seu dia e não ir",
+        "texto": "Trocar o seu dia e não ir", "semContato": true,
         "resumo": "trocou o plantão no hospital de {ator} e não foi", "costume": "ausente",
         "resultado": {
           "texto": "Você trocou com um primo e depois não apareceu em dia nenhum. A família reparou, e {ator} também.",
@@ -310,7 +310,7 @@
         }
       },
       {
-        "texto": "Inventar um compromisso",
+        "texto": "Inventar um compromisso", "semContato": true,
         "resumo": "inventou um compromisso para não ir ao casamento de {ator}",
         "efeitos": { "marcas": ["ator.casado"], "removerMarcas": ["ator.separado"] },
         "resultado": {
@@ -556,7 +556,7 @@
         }
       },
       {
-        "texto": "Deixar cair na caixa postal",
+        "texto": "Deixar cair na caixa postal", "semContato": true,
         "resumo": "deixou as ligações de {ator} caírem na caixa postal",
         "resultado": {
           "texto": "Você deixou cair na caixa postal. {ator} deixou recados cada vez mais curtos.",

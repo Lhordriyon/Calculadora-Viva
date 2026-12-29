@@ -90,8 +90,15 @@
     "rotulo": "fazer um curso online",
     "idade": [19, 64],
     "condicoes": { "semMarcas": ["cursando"] },
-    "texto": "Você comprou um curso online de [Excel avançado|marketing digital|inglês para negócios|programação para iniciantes], [assistiu até o fim|assistiu metade, o que já é acima da média|pegou o certificado e mandou para o grupo da família].",
+    "texto": "Você comprou um curso online de {curso}, [assistiu até o fim|assistiu metade, o que já é acima da média|pegou o certificado e mandou para o grupo da família].",
     "resumo": "fez um curso online",
+    "trechos": {
+      "curso": [
+        { "se": { "carreira": ["programador", "cientista_dados"] }, "texto": "[inglês para negócios|como mandar numa equipe|fotografia de comida|falar em público]" },
+        { "se": { "carreira": ["publicitario", "influenciador"] }, "texto": "[inglês para negócios|Excel avançado|direito autoral|falar em público]" },
+        { "texto": "[Excel avançado|marketing digital|inglês para negócios|programação para iniciantes]" }
+      ]
+    },
     "efeitos": { "inteligencia": 1.5, "dinheiro": -600, "qualidades": { "estudo": 1 } }
   },
   {
@@ -132,7 +139,7 @@
     "verbo": "estudar",
     "rotulo": "ler um livro por mês",
     "idade": [60, 110],
-    "texto": "Você leu [um romance de quinhentas páginas|biografias de gente que já morreu|livros de história, para entender onde o mundo errou] e discutiu cada um no clube de leitura da biblioteca.",
+    "texto": "Você leu [um romance de quinhentas páginas e discutiu até a última|biografias de gente que já morreu e discutiu cada uma|livros de história, para entender onde o mundo errou, e discutiu cada um] no clube de leitura da biblioteca.",
     "resumo": "leu um livro por mês",
     "efeitos": { "inteligencia": 1.5, "felicidade": 0.3, "dinheiro": -200 }
   },
@@ -171,7 +178,7 @@
     "rotulo": "montar um negócio de doces",
     "idade": [12, 17],
     "condicoes": { "marcas": ["vendedor_nato"] },
-    "texto": "Com seu talento de vendedor{|a}, a trufa virou franquia: três revendedores, uma planilha e um caderno de fiados. Você tinha quinze anos.",
+    "texto": "Com seu talento de vendedor{|a}, a trufa virou franquia: três revendedores, uma planilha e um caderno de fiados. O contador da turma era você, com {idade} anos.",
     "resumo": "montou um negócio de doces na escola",
     "efeitos": { "dinheiro": 1500, "inteligencia": 1, "felicidade": 0.25 }
   },
@@ -221,6 +228,7 @@
     "condicoes": { "marcas": ["clt"] },
     "texto": "Você [fez hora extra todo sábado|cobriu as férias de dois colegas|respondeu e-mail no domingo]. [O chefe notou.|O chefe não notou.|O banco notou, e agradeceu.]",
     "resumo": "fez hora extra",
+    "escala": { "base": "renda", "referencia": 60000, "teto": 400000 },
     "efeitos": { "dinheiro": 5500, "saude": -0.3, "felicidade": -0.5 }
   },
   {
@@ -230,7 +238,7 @@
     "verbo": "trabalhar",
     "rotulo": "fazer um bico",
     "idade": [18, 72],
-    "condicoes": { "cargo": false },
+    "condicoes": { "cargo": false, "renda": { "max": 90000 } },
     "trechos": {
       "bico": [
         { "se": { "idade": { "min": 55 } }, "texto": "[montagem de móveis|conserto de eletrodoméstico|bolo por encomenda|motorista de aplicativo, com o rádio na estação de sempre]" },
@@ -450,8 +458,14 @@
     "verbo": "saude",
     "rotulo": "fazer check-up",
     "idade": [40, 100],
-    "texto": "Você fez [exame de sangue, de esteira e de paciência|todos os exames que o médico do posto pediu|um check-up completo, com direito a jejum de doze horas]. [Colesterol no limite, mas tudo bem.|Tudo em ordem, por enquanto.|Descobriu uma coisinha cedo, que é quando dá para resolver.]",
+    "texto": "Você fez [exame de sangue, de esteira e de paciência|{pedido}|um check-up completo, com direito a jejum de doze horas]. [Colesterol no limite, mas tudo bem.|Tudo em ordem, por enquanto.|Descobriu uma coisinha cedo, que é quando dá para resolver.]",
     "resumo": "fez check-up",
+    "trechos": {
+      "pedido": [
+        { "se": { "patrimonio": { "min": 600000 } }, "texto": "todos os exames que o plano cobria, e um que não cobria" },
+        { "texto": "todos os exames que o médico do posto pediu" }
+      ]
+    },
     "efeitos": { "saude": 0.8, "felicidade": -0.15, "dinheiro": -300 }
   },
   {
@@ -797,12 +811,12 @@
     "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
-    "rotulo": "guardar parte do salário",
+    "rotulo": "guardar parte do que entra",
     "idade": [16, 80],
-    "condicoes": { "dinheiro": { "min": 2000 } },
+    "condicoes": { "eu.na_conta": { "min": 2000 } },
     "texto": "Você separou uma parte de todo dinheiro que entrou, [antes de gastar com qualquer coisa|numa conta que fingiu não existir|com um aplicativo que te dava bronca].",
-    "resumo": "guardou parte do salário",
-    "efeitos": { "investir": 2000, "felicidade": -0.4 }
+    "resumo": "guardou parte do que entrou",
+    "efeitos": { "investir": 2000, "investirParte": 0.3, "felicidade": -0.4 }
   },
   {
     "id": "cortar_gastos",
@@ -826,7 +840,7 @@
     "condicoes": { "algumaMarca": ["tino_financeiro", "poupador", "investidor"], "dinheiro": { "min": 5000 } },
     "texto": "Você leu, comparou taxas e investiu [num CDB de banco grande|num fundo de índice|na renda fixa do banco|num fundo que segue a bolsa], [com a calma de quem já guardava moeda no cofrinho|e não olhou o extrato por um mês inteiro|e resistiu à dica quente do grupo do primo|com uma planilha de três abas].",
     "resumo": "investiu com método",
-    "efeitos": { "investir": 5000, "inteligencia": 0.5 }
+    "efeitos": { "investir": 5000, "investirParte": 0.4, "inteligencia": 0.5 }
   },
   {
     "id": "fugir_inflacao",
@@ -835,10 +849,10 @@
     "verbo": "poupar",
     "rotulo": "proteger da inflação",
     "idade": [18, 90],
-    "condicoes": { "pais.inflacao": { "min": 7.5 }, "dinheiro": { "min": 4000 } },
+    "condicoes": { "pais.inflacao": { "min": 7.5 }, "eu.na_conta": { "min": 4000 } },
     "texto": "Com a inflação em {pais.inflacao}% ao ano, você tirou o dinheiro da conta e pôs para render antes que encolhesse mais. [O gerente sugeriu um título de capitalização. Você recusou.|O vizinho achou exagero. O vizinho perdeu dinheiro.]",
     "resumo": "protegeu o dinheiro da inflação",
-    "efeitos": { "investir": 4000, "felicidade": 0.15 }
+    "efeitos": { "investir": 4000, "investirParte": 0.6, "felicidade": 0.15 }
   },
   {
     "id": "cripto_de_novo",
@@ -883,10 +897,10 @@
     "verbo": "poupar",
     "rotulo": "pensar na aposentadoria",
     "idade": [35, 62],
-    "condicoes": { "renda": { "min": 40000 }, "dinheiro": { "min": 6000 } },
+    "condicoes": { "renda": { "min": 40000 }, "eu.na_conta": { "min": 6000 } },
     "texto": "Você fez as contas da aposentadoria, levou um susto e começou a guardar todo mês num plano de previdência.",
     "resumo": "começou a guardar para a aposentadoria",
-    "efeitos": { "investir": 6000, "felicidade": -0.25 }
+    "efeitos": { "investir": 6000, "investirParte": 0.25, "felicidade": -0.25 }
   },
   {
     "id": "rebalancear",
@@ -898,7 +912,7 @@
     "condicoes": { "investido": { "min": 60000 }, "dinheiro": { "min": 1000 } },
     "texto": "Você revisou os investimentos, [vendeu o que estava caro|comprou o que estava barato|leu o relatório do fundo inteiro, o que nenhum ser humano faz]. A carteira ficou mais calma, e você também.",
     "resumo": "rebalanceou os investimentos",
-    "efeitos": { "inteligencia": 0.8, "felicidade": 0.4, "investir": 1000 }
+    "efeitos": { "inteligencia": 0.8, "felicidade": 0.4, "investir": 1000, "investirParte": 0.15 }
   },
   {
     "id": "chimarrao",
@@ -1021,7 +1035,7 @@
     "rotulo": "fazer terapia",
     "idade": [16, 90],
     "condicoes": { "dinheiro": { "min": 2400 }, "felicidade": { "max": 45 } },
-    "texto": "Toda [terça|quinta] às sete, cinquenta minutos falando de [{de_quem}|trabalho|um sonho esquisito com dentes caindo|coisas que você nunca tinha dito em voz alta]. A terapeuta [anotou bastante|disse \"e como você se sente com isso?\" duas vezes|deixou o silêncio trabalhar].",
+    "texto": "Toda quinta às sete, cinquenta minutos falando de [{de_quem}|trabalho|um sonho esquisito com dentes caindo|coisas que você nunca tinha dito em voz alta]. A terapeuta [anotou bastante|disse \"e como você se sente com isso?\" duas vezes|deixou o silêncio trabalhar].",
     "resumo": "fez terapia",
     "trechos": {
       "de_quem": [
@@ -1040,11 +1054,16 @@
     "rotulo": "pegar um trabalho grande",
     "idade": [20, 68],
     "condicoes": { "cargo": false },
-    "texto": "Você pegou [um projeto que ninguém queria|uma obra com prazo impossível|uma consultoria para um cliente famoso por não pagar|um cliente de fora que só fala por e-mail|uma reforma que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo] e [mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar].",
+    "escala": { "base": "renda", "referencia": 60000, "teto": 600000 },
+    "texto": "Você pegou {servico} e [mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar].",
     "resumo": "pegou um trabalho grande e arriscado",
     "efeitos": { "saude": -0.3 },
     "teste": { "chance": 0.55 },
     "trechos": {
+      "servico": [
+        { "se": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] }, "texto": "[uma obra com prazo impossível|uma reforma que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo]" },
+        { "texto": "[um projeto que ninguém queria|um serviço com prazo impossível|uma consultoria para um cliente famoso por não pagar|um cliente de fora que só fala por e-mail|um serviço que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo]" }
+      ],
       "de_novo": [
         { "se": { "idade": { "max": 29 } }, "texto": "[Deu certo de novo, e o seu nome começou a circular.|De novo, o pagamento caiu no prazo.|Outra vez, deu certo; o portfólio agradece.]" },
         { "se": { "idade": { "max": 39 } }, "texto": "[Deu certo de novo.|Outra vez, deu certo, e veio indicação junto.|De novo, entregue e pago.]" },
@@ -1077,11 +1096,15 @@
     "rotulo": "viajar de mochila",
     "idade": [17, 55],
     "intervalo": 2,
-    "texto": "Você juntou o que deu, [enfiou tudo numa mochila|pegou a mochila emprestada do primo|comprou uma mochila na promoção e um mapa de papel] e saiu [sem roteiro fechado|com um roteiro que durou dois dias|avisando a família só da rodoviária].",
+    "texto": "{partida} [enfiou tudo numa mochila|pegou a mochila emprestada do primo|comprou uma mochila na promoção e um mapa de papel] e saiu [sem roteiro fechado|com um roteiro que durou dois dias|avisando a família só da rodoviária].",
     "resumo": "viajou de mochila sem roteiro",
     "efeitos": { "dinheiro": -3000 },
     "teste": { "chance": 0.7 },
     "trechos": {
+      "partida": [
+        { "se": { "patrimonio": { "min": 600000 } }, "texto": "[Você podia ir de hotel, mas|Com dinheiro para o hotel e saudade da estrada, você]" },
+        { "texto": "Você juntou o que deu," }
+      ],
       "volta": [
         { "se": { "idade": { "max": 25 } }, "texto": "[Repetiu o roteiro da outra vez, e ele ainda era bom.|O mesmo caminho, outra vez, e com mais amigos.]" },
         { "se": { "idade": { "max": 39 } }, "texto": "[Voltou ao mesmo lugar, que fingiu lembrar de você.|O roteiro de sempre, agora com protetor solar e seguro-viagem.|Repetiu o destino, e dessa vez sobrou dinheiro para a volta.]" },

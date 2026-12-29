@@ -463,7 +463,7 @@
         }
       },
       {
-        "texto": "Guardar para responder com calma",
+        "texto": "Guardar para responder com calma", "semContato": true,
         "resumo": "guardou a carta de {ator.quem} para responder depois",
         "resultado": {
           "texto": "A carta foi para a gaveta das coisas importantes. É uma gaveta funda.",

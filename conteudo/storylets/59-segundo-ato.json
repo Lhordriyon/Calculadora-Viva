@@ -425,7 +425,20 @@
     "id": "o_sonho_que_ficou",
     "onde": "qualquer",
     "apenasAgendado": true,
-    "texto": "O sonho que você carregou por tanto tempo ainda aparece de vez em quando: [numa música no rádio, numa vitrine, numa conversa|no álbum de fotos, na gaveta, no nome de uma rua|num cheiro, num programa de TV, na pergunta de um sobrinho]. Ele não veio. A pergunta é o que fazer com o espaço que ficou.",
+    "trechos": {
+      "sonho": [
+        { "se": { "eu.sonho_perdido": "estrela" }, "texto": "Tocou no rádio do mercado uma música que podia ser sua. Você ficou parad{o|a} no corredor do arroz até o fim dela." },
+        { "se": { "eu.sonho_perdido": "imperio" }, "texto": "Demoliram a esquina onde ia ser a sua primeira loja. Você sempre soube onde ia ficar o balcão." },
+        { "se": { "eu.sonho_perdido": "presidencia" }, "texto": "Na posse do presidente, você corrigiu o discurso em voz alta, da poltrona. Ficou melhor. Só a sala ouviu." },
+        { "se": { "eu.sonho_perdido": "familia_grande" }, "texto": "No domingo, a mesa ficou pronta às onze, para o tanto de gente de sempre. Você pôs um prato a mais e depois tirou." },
+        { "se": { "eu.sonho_perdido": "amor_da_vida" }, "texto": "No banco da praça, um casal de oitenta anos dividia um guarda-chuva. Não estava chovendo. Você deu a volta no quarteirão para ver de novo." },
+        { "se": { "eu.sonho_perdido": "fortuna" }, "texto": "O carro que você ia comprar passou devagar, com outra pessoa dentro. Ela procurava vaga." },
+        { "se": { "eu.sonho_perdido": "lugar_no_mundo" }, "texto": "Você ainda diminui o passo na frente de placa de \"vende-se\". Hoje parou, leu o telefone inteiro e seguiu." },
+        { "se": { "eu.sonho_perdido": "volta_ao_mundo" }, "texto": "Um alfinete caiu do mapa da parede. Você passou um tempo procurando de que país ele era." },
+        { "texto": "O sonho que você carregou por tanto tempo ainda aparece de vez em quando: [numa música no rádio|no nome de uma rua|na pergunta de um sobrinho]." }
+      ]
+    },
+    "texto": "{sonho} Aquilo não veio. A pergunta é o que fazer com o espaço que ficou.",
     "resumo": "decidiu o que fazer com o sonho que não veio",
     "escolhas": [
       {

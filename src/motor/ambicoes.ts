@@ -37,6 +37,11 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
   const idade = idadeDe(e, x);
   if (idade < p.idade[0] || idade > p.idade[1] || x.t['ft_feito'] === p.id) return 0;
   const n = e.entidades['pais']?.n ?? {};
+  // Quem tem de sobra não junta para a casa, nem abre a primeira loja sendo dono de uma rede.
+  const sobra = (x.n['dinheiro'] ?? 0) / custoDoPlano(e, p);
+  if (p.id === 'poupar' && sobra >= 6) return 0;
+  if (p.id === 'casa' && (sobra >= 4 || (x.n['renda'] ?? 0) >= 2 * custoDoPlano(e, p))) return 0;
+  if (p.id === 'oficina' && (x.q['dono_do_negocio'] || /^don[oa] d/.test(x.t['ocupacao'] ?? ''))) return 0;
   let v = p.tracos.includes(x.t['traco'] ?? '') ? 3 : 1;
   const magoa = x.n['magoa'] ?? 0;
   if (p.id === 'perdoar') return magoa >= 20 ? 4 * v : 0;
@@ -52,6 +57,9 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
   return v;
 }
 
+/** Os planos que esta pessoa pode ter agora. */
+export const mesaDePlanos = (e: EstadoVida, c: Conteudo, x: Entidade): DefPlano[] => c.frentes.planos.filter((p) => vontadeDe(e, p, x) > 0);
+
 /** A chance de dar certo, com o que pesa nela (a tela mostra). */
 export function chanceDoPlano(e: EstadoVida, p: DefPlano, x: Entidade): number {
   const custo = custoDoPlano(e, p);
@@ -65,6 +73,8 @@ export function chanceDoPlano(e: EstadoVida, p: DefPlano, x: Entidade): number {
 /** Uma das frases, pelo sorteio da vida. */
 const uma = <T>(e: EstadoVida, lista: readonly T[]): T => lista[Math.floor(aleatorio(e.rng) * lista.length)]!;
 
+/** O resumo entra no meio do porquê ("Porque aos 17, seu pai resolveu…"): sem a maiúscula. */
+const resume = (e: EstadoVida, modelo: string, papel: string): string => renderizar(modelo, contexto(e, { ator: papel }));
 function escreve(e: EstadoVida, modelo: string, papel: string): string {
   return acertarNome(renderizar(modelo, contexto(e, { ator: papel })));
 }
@@ -87,7 +97,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       // Só quem é próximo conta o plano na mesa; do resto, a folha Família mostra.
       const perto = (x.n['vinculo'] ?? 0) >= 72 && contou === 0 && aleatorio(e.rng) < 0.5;
       if (perto) contou++;
-      lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: inedito(e, () => escreve(e, uma(e, novo.comeco), x.id)), resumo: escreve(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
+      lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: inedito(e, () => escreve(e, uma(e, novo.comeco), x.id)), resumo: resume(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
       continue;
     }
     if (e.ano < terminaEm(p, x)) {
@@ -130,7 +140,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       ref: certo ? 'regra:plano_deu' : 'regra:plano_nao',
       ator: x.id,
       texto: `${texto}${ajuda > 0 ? (certo ? ' A sua ajuda estava em cada pedaço.' : ' A sua ajuda não bastou, mas ninguém esqueceu dela.') : ''}`,
-      resumo: escreve(e, `{ator.quem} ${certo ? 'conseguiu' : 'tentou e não conseguiu'} ${p.quer}`, x.id),
+      resumo: resume(e, `{ator.quem} ${certo ? 'conseguiu' : 'tentou e não conseguiu'} ${p.quer}`, x.id),
       ...(causas.length > 0 ? { causas } : {}),
       ...(mostra ? {} : { calada: true as const }),
     });

@@ -167,7 +167,7 @@
         }
       },
       {
-        "texto": "Deixar quieto",
+        "texto": "Deixar quieto", "semContato": true,
         "resumo": "deixou quieta a dívida de {ator.quem}",
         "resultado": {
           "texto": "Você deixou quieto. O dinheiro continua lá, no meio de vocês, ocupando lugar.",

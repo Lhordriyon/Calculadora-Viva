@@ -7,7 +7,7 @@ import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { capitulosDe, type Capitulo } from '../motor/capitulos.ts';
 import { porqueDe } from '../motor/virada.ts';
 import { conteudo } from '../conteudo.ts';
-import { avisosDeInflacao, chipDoBalanco, chipDosAlugueis, chipsDe, ehMarco, naLinhaDoTempo, resumirDiretorias, visivel, type Chip } from './formato.ts';
+import { chipsDoBalanco, chipDosAlugueis, chipsDe, ehMarco, naLinhaDoTempo, resumirDiretorias, visivel, type Chip } from './formato.ts';
 import { Icone } from './Icones.tsx';
 
 /** O verbo de uma ação ("Estudar"), para a etiqueta da entrada. */
@@ -27,7 +27,6 @@ function etiquetaDoGrupo(ref: string | undefined): string | undefined {
 interface PropsItem {
   h: Entrada;
   nova: boolean;
-  inflacao: boolean;
   nomeDe: (papel: string) => string | undefined;
   /** O balanço do ano (e os aluguéis), numa linha discreta antes da primeira entrada visível dele. */
   balanco: Chip[];
@@ -41,8 +40,8 @@ interface PropsItem {
   detalhes?: string[] | undefined;
 }
 
-function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, antiga, detalhes }: PropsItem) {
-  const chips = chipsDe(h, nomeDe, inflacao);
+function ItemDoLivro({ h, nova, nomeDe, balanco, porque, capitulo, antiga, detalhes }: PropsItem) {
+  const chips = chipsDe(h, nomeDe);
   const verbo = h.tipo === 'mundo' ? 'Economia' : h.tipo === 'dinheiro' || h.tipo === 'regra' ? etiquetaDoGrupo(h.ref) : verboDe(h, conteudo);
   // Os marcos da vida (o ENEM, o primeiro emprego, a aposentadoria…) ganham o destaque dourado.
   // E as conquistas da influência (poder.ts › conquistasDoAno) e o sonho realizado.
@@ -123,14 +122,13 @@ const mesmosChips = (a: Chip[], b: Chip[]): boolean => a.length === b.length && 
 
 /**
  * Uma entrada lançada não muda mais (o livro só cresce, e a cópia da vida a cada toque divide as antigas): só
- * redesenha a que ficou nova, ganhou o aviso da inflação, o balanço do ano ou o porquê.
+ * redesenha a que ficou nova, ganhou o balanço do ano ou o porquê.
  */
 const Item = memo(
   ItemDoLivro,
   (a, b) =>
     a.h === b.h &&
     a.nova === b.nova &&
-    a.inflacao === b.inflacao &&
     mesmosChips(a.balanco, b.balanco) &&
     a.porque?.idade === b.porque?.idade &&
     a.porque?.texto === b.porque?.texto &&
@@ -154,7 +152,7 @@ const balancosGuardados = new WeakMap<Entrada, { partes: string; chips: Chip[] }
 function balancoGuardado(regra: Entrada, partes: string, participacao: Record<string, number>): Chip[] {
   const x = balancosGuardados.get(regra);
   if (x && x.partes === partes) return x.chips;
-  const chips = [chipDoBalanco(regra, participacao), chipDosAlugueis(regra)].filter((c): c is Chip => c !== null);
+  const chips = [...chipsDoBalanco(regra, participacao), chipDosAlugueis(regra)].filter((c): c is Chip => c !== null);
   balancosGuardados.set(regra, { partes, chips });
   return chips;
 }
@@ -167,7 +165,6 @@ const ANOS_SEM_REPETIR = 12;
 
 export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesde: number }) {
   const historico = vida.historico;
-  const inflacao = useMemo(() => avisosDeInflacao(historico), [historico]);
   const nomeDe = (papel: string) => vida.entidades[papel]?.nome;
   // A parte de quem joga em cada empresa (a chave muda só quando alguma parte muda).
   const partes = Object.values(vida.entidades)
@@ -216,7 +213,6 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
             h={resumos.get(h.id)?.entrada ?? h}
             detalhes={resumos.get(h.id)?.detalhes}
             nova={i >= novasDesde}
-            inflacao={inflacao.has(h.id)}
             nomeDe={nomeDe}
             balanco={balancos.get(h.id) ?? []}
             porque={repetidos.has(h.id) ? null : porqueGuardado(h, porId)}
