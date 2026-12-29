@@ -345,16 +345,20 @@ export function pontosDeVirada(e: EstadoVida, c?: Conteudo, limite = 3): PontoDe
   const origens: Entrada[] = [];
   const usadas = new Set<number>();
   const causasUsadas = new Set<string>();
+  // O mesmo fim contado por duas causas (“foi eleita prefeita” pela vereança e pelo mandato de deputada) é uma história só.
+  const finsUsados = new Set<string>();
+  const fimDe = (h: Entrada): string => consequenciaDe(h).replace(/^você /, '');
   // Um ponto por história: a mesma escolha feita de novo (o voto de cada eleição), o mesmo passo da mesma cadeia (a
   // reeleição, que descende da eleição) ou o elo seguinte de um ponto já contado (a faculdade que deu a formatura, a
   // formatura que deu o emprego) não toma o lugar de outra parte da vida.
   const repete = (o: Entrada): boolean =>
     origens.some((x) => ler(x).chave === ler(o).chave || (x.ref !== undefined && x.ref === o.ref && (desc.get(x.id)?.has(o.id) || desc.get(o.id)?.has(x.id))));
   for (const cand of candidatos) {
-    if (usadas.has(cand.ultima.id) || usadas.has(cand.origem.id) || causasUsadas.has(cand.frase.texto) || repete(cand.origem)) continue;
+    if (usadas.has(cand.ultima.id) || usadas.has(cand.origem.id) || causasUsadas.has(cand.frase.texto) || finsUsados.has(fimDe(cand.ultima)) || repete(cand.origem)) continue;
     usadas.add(cand.ultima.id);
     usadas.add(cand.origem.id);
     causasUsadas.add(cand.frase.texto);
+    finsUsados.add(fimDe(cand.ultima));
     origens.push(cand.origem);
     escolhidos.push({
       origemId: cand.origem.id,

@@ -667,7 +667,7 @@
       16,
       85
     ],
-    "peso": 5.6,
+    "peso": 60,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_carteira",
@@ -706,7 +706,7 @@
       14,
       80
     ],
-    "peso": 5.6,
+    "peso": 60,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_calcada",
@@ -746,7 +746,7 @@
       18,
       90
     ],
-    "peso": 31,
+    "peso": 90,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_carta",

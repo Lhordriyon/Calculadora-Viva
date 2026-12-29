@@ -11,11 +11,11 @@
     20,
     92
   ],
-  "peso": 7,
+  "peso": 21,
   "motivos": [
     {
       "id": "magoa",
-      "peso": 25,
+      "peso": 75,
       "motor": "Lete",
       "se": {
         "ator.magoa": {
@@ -56,7 +56,7 @@
     },
     {
       "id": "casa",
-      "peso": 70,
+      "peso": 210,
       "motor": "Thymos",
       "se": {
         "marcas": [
@@ -67,7 +67,7 @@
     },
     {
       "id": "viagem",
-      "peso": 55,
+      "peso": 165,
       "motor": "Thymos",
       "se": {
         "marcas": [
@@ -95,7 +95,7 @@
         17,
         92
       ],
-      "peso": 112
+      "peso": 336
     },
     {
       "id": "plano",

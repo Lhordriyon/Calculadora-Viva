@@ -230,6 +230,7 @@ Detalhes do motor em `docs/motor.md`; formato e guia de escrita em `docs/conteud
 | `npm run vida -- 42 cautelosa` | imprime uma vida inteira (semente e estratégia) |
 | `npm run telas -- URL` | a régua da tela: 58 critérios de interface (com a leitura do evento e as falhas tratadas) na matriz de telas e letras, contra a build no ar (`npx vite build && npx vite preview`); Playwright fora do `package.json` |
 | `npm run panteao` | em quantas vidas cada lei do jogo aparece na linha do tempo; `--telas=PASTA` lê vidas jogadas no navegador por `npm run jogada -- URL PASTA [familias] [gerações]` |
+| `npm run pesos` | mede em quantas vidas cada cena sorteada coube e em quantas veio; `--vidas=N --rodadas=R --gravar` acerta só o número `peso` da que quase nunca aparece (rode depois de escrever muitas cenas; em cerca de 5 min por 2.800 vidas) |
 | `npm run sorte` | quanto do fim de uma vida é berço, jeito de jogar e acaso (os mesmos nascimentos, quatro estratégias, vários sorteios) |
 | `npm run selar -- "o motivo"` | sela os arquivos da lei depois de uma mudança, com o motivo no registro |
 | `npm run icones` | redesenha os PNGs do PWA e os ícones do app Android |

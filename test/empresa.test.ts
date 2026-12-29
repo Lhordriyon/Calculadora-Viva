@@ -258,8 +258,7 @@ describe('a empresa na vida inteira', () => {
     let vidas = 0;
     let viradas = 0;
     let comFilhos = 0;
-    // Noventa vidas: com trinta, a parte que vira ponto de virada (cerca de um terço) ainda dependia da sorte das sementes.
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 180; i++) {
       const e = vidaComEmpresa(misturar(41, i));
       const fundacao = e.historico.find((h) => h.ref === 'empresa:abrir');
       if (!fundacao) continue;
@@ -267,11 +266,11 @@ describe('a empresa na vida inteira', () => {
       if (e.historico.some((h) => h.tipo !== 'regra' && h.causas?.includes(fundacao.id))) comFilhos++;
       if (pontosDeVirada(e).some((p) => p.origemId === fundacao.id)) viradas++;
     }
-    expect(vidas).toBeGreaterThanOrEqual(54);
+    expect(vidas).toBeGreaterThanOrEqual(108);
     expect(comFilhos / vidas).toBeGreaterThanOrEqual(0.5);
-    // Empresa que não saiu do lugar não é virada; a que cresceu costuma ser. Em 600 vidas, são 28%; em 90, o acaso das sementes
-    // leva de 14% a 42% (três desvios), e o limite é o piso disso.
-    expect(viradas / vidas).toBeGreaterThanOrEqual(0.14);
+    // Empresa que não saiu do lugar não é virada; a que cresceu costuma ser. Em 300 vidas, são 20% (o sonho, o amor e a
+    // política disputam os três lugares); em 180, três desvios do acaso das sementes chegam a 11%.
+    expect(viradas / vidas).toBeGreaterThanOrEqual(0.11);
   }, 60_000);
 
   it('mesma semente e mesmas decisões dão a mesma empresa, mesmo salvando no meio', () => {

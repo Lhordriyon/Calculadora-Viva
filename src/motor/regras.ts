@@ -597,7 +597,7 @@ export const ATIVIDADE_PERSONAGEM = 0.22;
 /** No ano de sorteio em que alguém da sua vida resolveu agir, a chance de a história ser dessa pessoa, e não do mundo. */
 export const VEZ_DAS_PESSOAS = 0.2;
 /** A chance de o ano ser da cena que lembra duas escolhas de quem joga (costumes.ts), quando há duas para lembrar (I-444). */
-export const VEZ_DO_COSTUME = 0.12;
+export const VEZ_DO_COSTUME = 0.35;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
 export const VEZ_DA_URNA = 0.4;
 /** Quanto o vínculo médio com quem está perto puxa a felicidade de base (por ponto acima de 50). */

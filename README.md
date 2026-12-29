@@ -35,6 +35,9 @@ Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteira
 - **O prazo de um sonho espera quem já está a caminho.** Quem está na faculdade não lê mais que o diploma "ficou só na ideia".
 - **A prova da faculdade sempre chega.** Em uma vida em cada três ela nunca acontecia. O primeiro voto e a festa dos oitenta também têm o ano deles.
 - **Cada notícia com a sua causa.** Um bom ano lá fora não é mais contado como crise.
+- **Quem sonha governar é chamado.** A chapa de vereador, a prefeitura, o palácio do estado e a Presidência chegam no ano da eleição, e quem se elege tem cena de governo: a fila da creche, a verba que só paga uma obra.
+- **Cenas que quase ninguém via.** Medi quantas vezes cada história aparece, em 14 mil vidas. Eram 541 quase invisíveis; agora são 284.
+- **A vida lembra o que você faz.** Quase três vezes por vida, uma cena cita duas escolhas suas e o que elas dizem de você.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 
 **Para testar:** forme-se, mude para Boston ou Lisboa, more uns dez anos lá e abra a folha País.
