@@ -457,8 +457,8 @@ describe('a fila das histórias marcadas (I-406 a I-415)', () => {
   });
 
   it('o dia do sonho não espera a fila, e a pergunta do hospital só vale no ano da doença', () => {
-    const e = comFila([{ evento: 'e_agora', haAnos: 1 }, { evento: 'o_dia_do_sonho_imperio', haAnos: 0 }]);
-    expect(escolherDoAno(e, c, undefined, [])?.s.id).toBe('o_dia_do_sonho_imperio');
+    const e = comFila([{ evento: 'e_agora', haAnos: 1 }, { evento: 'o_dia_do_sonho_estrela', haAnos: 0 }]);
+    expect(escolherDoAno(e, c, undefined, [])?.s.id).toBe('o_dia_do_sonho_estrela');
     for (const id of ['a_hora_da_visita', 'telefone_de_longe']) expect(c.porId.get(id)!.vence, id).toBe(0);
   });
 
