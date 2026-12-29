@@ -27,6 +27,10 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **Respostas que não se repetem palavra por palavra** (I-424): casamento e batizado recusados, fofoca, Natal, luto e sonho que não veio.
 - **O diploma da saúde é da área** (I-425), e a vaga diz a profissão. A experiência que falhou no laboratório do conselho fica no relatório (I-426).
 - **A mesma cena demora mais a voltar** (I-427): a que você viveu numa das últimas vidas perde a prioridade. Na 5ª vida, menos repetição que na versão anterior.
+- **O curso técnico** (`85-tecnico.json`, `carreira.ts`, I-309): três cursos de dois anos, com prova final em data certa. Vale no lugar da nota exigida, pesa na vaga e define o cargo de entrada.
+- **O bolão da firma** (`76-bolao.json`, I-434): quem entrou, quem entrou quando tinha trocado e quem explicou a probabilidade vivem segundas-feiras diferentes.
+- **A urna com mais jeitos de aparecer e os números do país na história** (I-433). A herança passa a ser medida dentro de cada jeito de jogar (I-432).
+- **A sua parte no grupo é uma conta só:** o conselho e a folha Dinheiro mostravam valores diferentes, porque um deles esquecia a rede de países, o espaço e as patentes.
 - **Dois segredos de casa** (I-428): a demissão escondida e o rádio da avó, que volta dez anos depois.
 - **O crime comum deixa rastro** (I-429) e a crença do país aparece na rua (I-430), com cinco cenas novas.
 
