@@ -8,7 +8,7 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 5,
-    "texto": "{ator} achou o macacão de recém-nascido de {cacula} numa caixa e ficou segurando um tempo. Depois perguntou, como quem não quer nada, se vocês dariam conta de mais um.",
+    "texto": "[{ator} achou o macacão de recém-nascido de {cacula} numa caixa e ficou segurando um tempo. Depois perguntou, como quem não quer nada, se vocês dariam conta de mais um.|{ator} pegou no colo o bebê da vizinha e demorou para devolver. No elevador, disse que {cacula} já está grande. Não disse mais nada, e disse tudo.|O berço de {cacula} ia para doação hoje. {ator} mandou o rapaz do caminhão voltar outro dia, e olhou para você.]",
     "resumo": "pensou em ter mais um filho com {ator}",
     "escolhas": [
       {

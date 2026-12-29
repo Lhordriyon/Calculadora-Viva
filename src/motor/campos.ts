@@ -261,6 +261,8 @@ const PAIS: Record<string, DefCampo> = {
   renda_potencial: { tipo: 'num', sistema: 'mundo', reais: true },
   /** Derivados do resto (campos.ts › indicadoresDoPais): o PIB por habitante, a desigualdade (Gini, 0 a 1) e o desenvolvimento humano (IDH, 0 a 1, como o da ONU). */
   pib_per_capita: { tipo: 'num', sistema: 'mundo', derivado: true, reais: true },
+  /** Quanto falta (em %) para o país chegar à renda que as políticas médias permitem. */
+  folego: { tipo: 'num', sistema: 'mundo', derivado: true },
   gini: { tipo: 'num', sistema: 'mundo', derivado: true, casas: 2 },
   idh: { tipo: 'num', sistema: 'mundo', derivado: true, casas: 2 },
 };
@@ -1125,6 +1127,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return ent === 'eu' ? empresasDe(e).length : 0;
       case 'titulos':
         return ent === 'eu' ? valorDosTitulos(e) : 0;
+      case 'folego':
+        return Math.round(((en.n['renda_potencial'] ?? 0) / Math.max(1, indicadoresDoPais(en).pibPerCapita) - 1) * 100);
       case 'pib_per_capita':
         return indicadoresDoPais(en).pibPerCapita;
       case 'gini':

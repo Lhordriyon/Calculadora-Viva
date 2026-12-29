@@ -123,7 +123,7 @@
     "condicoes": { "marcas": ["ator.mora_longe", "ator.doente"], "semMarcas": ["ator.rompido"] },
     "peso": 7,
     "tensao": 2,
-    "texto": "O telefone toca às seis da manhã, e às seis da manhã nunca é bom. {ator} foi parar no hospital em {ator.cidade}. \"Não precisa vir\", dizem, com a voz de quem precisa.",
+    "texto": "[O telefone toca às seis da manhã, e às seis da manhã nunca é bom. {ator} foi parar no hospital em {ator.cidade}.|A mensagem chegou no meio de uma reunião: {ator} está no hospital, em {ator.cidade}.|Quem contou foi um primo, já no terceiro dia: {ator} está no hospital em {ator.cidade}.] [\"Não precisa vir\", dizem, com a voz de quem precisa.|Mandaram uma foto sorrindo, com o soro aparecendo no canto.|No áudio, ao fundo, alguém diz para não assustar você.]",
     "resumo": "soube de longe que {ator.quem} estava no hospital",
     "escolhas": [
       {
@@ -178,7 +178,7 @@
         "sucesso": {
           "texto": "{ator} aceitou, {porque}. Trouxe duas malas, um vaso de planta e opinião sobre a sua cozinha.",
           "resumo": "trouxe {ator.quem} para morar perto, em {cidade}",
-          "efeitos": { "removerMarcas": ["ator.mora_longe"], "custo": 6000, "dinheiro": -3000, "ator.vinculo": 10, "ator.saude": 3, "felicidade": 2 }
+          "efeitos": { "removerMarcas": ["ator.mora_longe"], "marcas": ["ator.por_perto"], "custo": 6000, "dinheiro": -3000, "ator.vinculo": 10, "ator.saude": 3, "felicidade": 2 }
         },
         "fracasso": {
           "texto": "{ator} não quis, {porque}. \"Eu nasci nesta rua\", disse, e mudou de assunto para o preço do tomate.",

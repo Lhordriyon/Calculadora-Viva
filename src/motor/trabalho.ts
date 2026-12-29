@@ -10,6 +10,7 @@
  * do que ganha recebe a conta quando a reserva não cobre mais uns poucos anos
  * de déficit (storylet agendado cuja causa é a escolha que subiu o padrão).
  */
+import { viveDoNegocio } from './carreira.ts';
 import { campoNaTerra } from './gaia.ts';
 import { moraFora } from './fora.ts';
 import { momentoOndeVive } from './la-fora.ts';
@@ -58,7 +59,7 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
   const pais = e.entidades['pais']?.n;
   const produtividade = pais?.['renda_potencial'] === undefined ? PRODUTIVIDADE_DE_ANTES : (tendenciaDe(e) - taxaDaPopulacao(e.ano, pais['saude'], pais['pobreza'], pais['populacao'])) / 100;
   const crescimento = (setor?.crescimento ?? PRODUTIVIDADE_DE_ANTES) - PRODUTIVIDADE_DE_ANTES + produtividade;
-  const dono = Boolean(eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']);
+  const dono = viveDoNegocio(e);
   const estavel = Boolean(eu.q['servidor'] || setor?.estavel);
 
   // O salário do ano (ou o faturamento, que balança o dobro e tem sorte e azar).

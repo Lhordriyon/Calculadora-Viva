@@ -766,11 +766,12 @@ function virarFase(e: EstadoVida, c: Conteudo, antes: Fase, nova: Fase, deFora: 
   if (nova !== 'normal') ganhar(e, reg, 'pais', nova, entrada.id);
   const doChoque = def.choque && ((deFora === 'crise' && !melhorou) || (deFora === 'boom' && melhorou));
   const ctx = contexto(e, { ator: 'pais' });
-  entrada.texto = inedito(e, () => capitalizar(renderizar(sortear(e.rng, doChoque ? def.choque! : def.textos), ctx)));
-  entrada.resumo = renderizar(def.resumo, ctx);
+  entrada.texto = inedito(e, () => capitalizar(renderizar(sortear(e.rng, doChoque ? def.choque! : (def.de?.[antes]?.textos ?? def.textos)), ctx)));
+  entrada.resumo = renderizar((doChoque ? undefined : def.de?.[antes]?.resumo) ?? def.resumo, ctx);
   // O choque de fora que virou a fase (a notícia da crise ou do boom lá fora) vem antes de quem empurrou daqui; a guerra, quando piorou.
   const guerra = melhorou ? null : comecoDaGuerra(e);
-  const causas = [...(doChoque && origem !== null ? [origem] : []), ...(guerra !== null ? [guerra] : []), ...causasDaVirada(e, melhorou, politicas)];
+  // O que veio de fora veio de fora: quem ganhou a eleição anos antes não disparou o preço do minério.
+  const causas = [...(doChoque && origem !== null ? [origem] : []), ...(guerra !== null ? [guerra] : []), ...(doChoque ? [] : causasDaVirada(e, melhorou, politicas))];
   if (causas.length > 0) entrada.causas = causas;
   lancar(e, entrada, reg);
 }
@@ -919,7 +920,10 @@ export function anoDoPais(e: EstadoVida, c: Conteudo, reg: Mudanca[], fora: Exte
   if (Math.abs(sobra) >= 0.05) somar(e, reg, 'pais', 'impulso', -sobra * (1 - MEMORIA_DO_IMPULSO), 'pais');
 
   const antes = faseDe(e);
-  const nova = (vivido?.[2] as Fase | undefined) ?? faseDoCrescimento(n['crescimento']!, antes, pot);
+  const pedida = (vivido?.[2] as Fase | undefined) ?? faseDoCrescimento(n['crescimento']!, antes, pot);
+  // O ano em que a crise de fora chega não é o ano em que o país volta a respirar, nem o do boom é o da recessão: a fase espera.
+  const contra = !vivido && ((deFora === 'crise' && ORDEM_DAS_FASES[pedida] > ORDEM_DAS_FASES[antes]) || (deFora === 'boom' && ORDEM_DAS_FASES[pedida] < ORDEM_DAS_FASES[antes]));
+  const nova = contra ? antes : pedida;
   // A virada só aponta para a notícia de fora se o choque veio de lá (a fuga de capitais é daqui).
   if (nova !== antes) virarFase(e, c, antes, nova, deFora, pot - tendencia, deFora === fora.deFora ? fora.origem : null);
   return { ...momentoDoPais(e), cambio: fora.cambio, potencial: pot };

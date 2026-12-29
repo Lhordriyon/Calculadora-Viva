@@ -64,8 +64,10 @@ describe('como as pessoas morrem', () => {
 describe('o velório tem cena', () => {
   it('mãe e pai sempre têm; o irmão distante tem a cena do silêncio; o bicho tem a dele', () => {
     const e = ate(3, 30);
-    const en = (v: number) => ({ ...e.entidades['mae']!, q: {}, n: { ...e.entidades['mae']!.n, vinculo: v } });
+    const en = (v: number) => ({ ...e.entidades['mae']!, q: {}, n: { ...e.entidades['mae']!.n, vinculo: v, sem_contato: 0 } });
     expect(cenaDoLuto(e, 'mae', en(10))).toBe('luto_de_quem_te_criou');
+    // Anos sem se falar: o velório é o de quem estava longe, por mais laço que tenha sobrado.
+    expect(cenaDoLuto(e, 'mae', { ...en(60), n: { ...en(60).n, sem_contato: 9 } })).toBe('luto_de_quem_estava_longe');
     expect(cenaDoLuto(e, 'irmao', en(70))).toBe('luto');
     expect(cenaDoLuto(e, 'irmao', en(10))).toBe('luto_de_quem_estava_longe');
     expect(cenaDoLuto(e, 'amor', en(70))).toBe('luto_do_par');

@@ -243,7 +243,7 @@
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [30, 75],
-    "condicoes": { "ator.idade": { "min": 75 }, "ator.sozinho": true },
+    "condicoes": { "ator.idade": { "min": 75 }, "ator.sozinho": true, "semMarcas": ["ator.mora_junto"] },
     "peso": 2,
     "tensao": 2,
     "texto": "{ator.quem} não está mais dando conta de morar sozinh{ator:o|a}: [esqueceu o fogão ligado|caiu no banheiro|anda triste demais]. A família olha para você.",
@@ -254,7 +254,7 @@
         "resumo": "levou {ator} para morar junto",
         "resultado": {
           "texto": "Você mudou o escritório para a sala e ganhou uma companhia que comenta a novela e organiza a sua geladeira.",
-          "efeitos": { "ator.vinculo": 10, "felicidade": -1, "custo": 6000, "marcas": ["cuidou_dos_pais"] }
+          "efeitos": { "ator.vinculo": 10, "felicidade": -1, "custo": 6000, "marcas": ["cuidou_dos_pais", "ator.mora_junto"], "agendar": [{ "evento": "o_quarto_dos_fundos", "em": [1, 3] }] }
         }
       },
       {
@@ -262,7 +262,7 @@
         "resumo": "contratou uma cuidadora para {ator}",
         "resultado": {
           "texto": "Uma cuidadora de confiança, visitas aos domingos e uma ligação por dia. {ator} reclama da comida dela, o que é bom sinal.",
-          "efeitos": { "custo": 30000, "ator.vinculo": 3 }
+          "efeitos": { "custo": 30000, "ator.vinculo": 3, "marcas": ["ator.por_perto"] }
         }
       },
       {
@@ -818,6 +818,69 @@
         "resultado": {
           "texto": "Um coração no grupo e a consciência meio limpa. Na festa junina da rua, você evitou o vizinho.",
           "efeitos": { "felicidade": -0.5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_quarto_dos_fundos",
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "ator.mora_junto"
+      ]
+    },
+    "texto": "{ator} mora com você há um tempo e já mudou [o lugar dos talheres|o horário do almoço|a marca do sabão]. Ontem, vendo televisão, perguntou se está atrapalhando. Perguntou sem tirar os olhos da novela.",
+    "resumo": "ouviu {ator.quem} perguntar se estava atrapalhando",
+    "escolhas": [
+      {
+        "texto": "Dizer que a casa ficou melhor",
+        "resumo": "disse a {ator.quem} que a casa ficou melhor",
+        "costume": "presente",
+        "resultado": {
+          "texto": "{ator} disse \"bobagem\" e aumentou o volume. No dia seguinte tinha bolo, e não era aniversário de ninguém.",
+          "efeitos": {
+            "ator.vinculo": 8,
+            "ator.saude": 3,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Combinar as regras da casa",
+        "resumo": "combinou com {ator.quem} as regras da casa",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Vocês fizeram uma lista na geladeira: banheiro, barulho, remédio. {ator} acrescentou um item à mão: \"avisar quando chega\".",
+          "efeitos": {
+            "ator.confianca": 7,
+            "ator.vinculo": 2,
+            "felicidade": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Procurar um lugar ali perto",
+        "resumo": "achou um lugar perto de casa para {ator.quem}",
+        "resultado": {
+          "texto": "Acharam um apartamento térreo, a duas ruas. {ator} levou o vaso, a televisão e uma cópia da sua chave, que usa sem bater.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.mora_junto"
+            ],
+            "marcas": [
+              "ator.por_perto"
+            ],
+            "custo": 6000,
+            "ator.vinculo": -2,
+            "felicidade": 1
+          }
         }
       }
     ]

@@ -92,13 +92,24 @@ export function gostoDe(en: Entidade): Gosto {
 
 const tem = (en: Entidade, q: string): boolean => (en.q[q]?.v ?? 0) > 0;
 
+/**
+ * Quem mora na sua casa: a avó da infância, enquanto você também mora lá, e quem você levou para morar com você depois
+ * de adulto (`mora_junto`, que as cenas de cuidar dos pais dão).
+ */
+export function moraJunto(e: EstadoVida, en: Entidade): boolean {
+  const q = en.q['mora_junto'];
+  return Boolean(q && q.v > 0) && (q!.idade >= 18 || e.idade < 18 || tem(e.entidades['eu']!, 'mora_com_pais'));
+}
+
 /** Quem convive com quem joga no dia a dia: o ano não conta como ano sem contato. */
 export function convivem(e: EstadoVida, id: string, en: Entidade): boolean {
   const eu = e.entidades['eu']!;
   if (id === 'amor') return tem(eu, 'namoro') || tem(eu, 'casado');
   if (ehFilho(id)) return e.ano - (en.nascimento ?? e.ano) < 18;
+  // Quem mora com você, e quem você visita toda semana (`por_perto`: a cuidadora com almoço de domingo, a casa ao lado), não fica anos sem se falar.
+  if (moraJunto(e, en) || (tem(en, 'por_perto') && !tem(en, 'mora_longe'))) return true;
   if (id === 'mae' || id === 'pai') return !tem(en, 'ausente') && (e.idade < 18 || tem(eu, 'mora_com_pais'));
-  if (id === 'avo') return tem(en, 'mora_junto') || e.idade < 12;
+  if (id === 'avo') return e.idade < 12;
   if (id === 'amigo') return e.idade < 18;
   // O colega e o chefe são de todo dia: só existem enquanto quem joga trabalha com eles.
   if (id === 'colega' || id === 'chefe' || id === 'gestor') return true;
@@ -174,6 +185,8 @@ function feitoPorQuemJoga(h: Entrada): string | undefined {
 
 /** Mínimo para virar lembrança: o que mexeu pouco na relação a pessoa não guarda. */
 const PESO_DA_LEMBRANCA = 3;
+/** Quanto pesa na memória o que se faz por hábito (a ação da ficha), diante da escolha que se fez uma vez. */
+const LEMBRANCA_DA_ROTINA = 0.6;
 /** O que a família decidiu na primeira infância não é lembrança do que quem joga fez. */
 const IDADE_DA_LEMBRANCA = 5;
 
@@ -191,6 +204,8 @@ export function lembrancasDe(e: EstadoVida, id: string): { boa?: Lembranca; ruim
     if (intervalos) {
       for (const x of intervalos) if (h.id >= x.de && h.id < x.ate) peso += pesoNaRelacao(h, x.papel);
     } else peso = pesoNaRelacao(h, id);
+    // A visita de todo ano fica menos na memória do que o dia em que você fez uma coisa só.
+    if (h.tipo === 'acao') peso *= LEMBRANCA_DA_ROTINA;
     if (peso >= PESO_DA_LEMBRANCA && (!boa || peso >= boa.peso)) boa = { entrada: h.id, idade: h.idade, texto, peso };
     if (peso <= -PESO_DA_LEMBRANCA && (!ruim || peso <= ruim.peso)) ruim = { entrada: h.id, idade: h.idade, texto, peso };
   }
@@ -254,12 +269,12 @@ export function deQuando(e: EstadoVida, id: string, en: Entidade, qual: 'boa' | 
   if (!temRelacao(id, en)) return '';
   const l = lembrancasDe(e, id)[qual];
   if (l) return `de quando você ${semONome(l.texto, id, en)}, aos ${l.idade}`;
-  const eu = e.entidades['eu']!;
   if (qual === 'ruim') return 'das vezes em que você não apareceu';
   if (id === 'amor' || id === 'paixao') return 'do começo de vocês dois';
   if (id === 'amigo') return 'das besteiras que vocês faziam juntos';
   if (ehFilho(id)) return `de quando você ${en.genero === 'f' ? 'a' : 'o'} levava pela mão`;
-  return `de quando você era ${eu.genero === 'f' ? 'pequena' : 'pequeno'}`;
+  if (ehIrmao(id)) return 'das brigas pelo último pedaço do bolo';
+  return `das tardes em que ${en.genero === 'f' ? 'ela' : 'ele'} ia buscar você na escola`;
 }
 
 // ---- o que a pessoa acha de quem joga

@@ -61,7 +61,7 @@
     "repetivel": true,
     "intervalo": 3,
     "condicoes": { "renda": { "min": 10000 }, "semMarcas": ["aposentado"] },
-    "texto": "[Chegou a hora de pedir a aposentadoria.|Os anos de trabalho já dão para pedir a aposentadoria.|O tempo de contribuição finalmente chegou lá.] O INSS marcou a perícia para daqui a [oito meses, numa terça-feira às sete da manhã|cinco meses, num lugar a duas conduções de casa|seis meses, com um aviso para chegar uma hora antes].",
+    "texto": "[Chegou a hora de pedir a aposentadoria.|Os anos de trabalho já dão para pedir a aposentadoria.|O tempo de contribuição finalmente chegou lá.] [O INSS marcou a perícia para daqui a oito meses, numa terça-feira às sete da manhã.|A agência fica a duas conduções de casa, e a senha é a 87.|O aplicativo pede uma foto do rosto e não reconhece o seu.|Falta um papel de uma firma que fechou em outro século.]",
     "resumo": "chegou à hora da aposentadoria",
     "escolhas": [
       {

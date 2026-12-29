@@ -736,11 +736,11 @@
     { "texto": "três dias depois do próprio aniversário, com bolo ainda na geladeira", "idade": [72, 120] },
     { "texto": "de velhice, que é como a família chama tudo junto", "idade": [82, 120] },
     { "texto": "cochilando na varanda, na hora em que o sol batia ali", "idade": [74, 120] },
-    { "texto": "depois de uma internação longa num hospital do SUS", "peso": 5, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"max": 400000}} },
-    { "texto": "no melhor hospital da cidade, que também não resolveu", "peso": 5, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"min": 400000}} },
+    { "texto": "depois de uma internação longa num hospital do SUS", "peso": 8, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"max": 400000}} },
+    { "texto": "no melhor hospital da cidade, que também não resolveu", "peso": 8, "idade": [12, 120], "se": {"ator.doente": true, "ator.dinheiro": {"min": 400000}} },
     { "texto": "depois de uma doença que levou anos e muita paciência", "peso": 7, "idade": [12, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
-    { "texto": "em casa, como pediu, com a cama virada para a janela", "peso": 5, "idade": [30, 120], "se": {"ator.doente": true} },
-    { "texto": "de madrugada, no hospital, na troca do plantão", "peso": 5, "idade": [14, 120], "se": {"ator.doente": true} },
+    { "texto": "em casa, como pediu, com a cama virada para a janela", "peso": 8, "idade": [30, 120], "se": {"ator.doente": true} },
+    { "texto": "de madrugada, no hospital, na troca do plantão", "peso": 8, "idade": [14, 120], "se": {"ator.doente": true} },
     { "texto": "de um câncer que deu trégua uma vez e não deu a segunda", "peso": 7, "idade": [25, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 2}]} },
     { "texto": "à espera de um transplante que estava perto", "peso": 5, "idade": [16, 75], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "do diabetes que passou vinte anos tratando como detalhe", "peso": 5, "idade": [50, 95], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
@@ -1724,10 +1724,22 @@
       "id": "normal",
       "nome": "",
       "textos": [
-        "[A economia voltou ao normal, seja lá o que isso signifique.|O noticiário chamou a economia de \"estável\", que é o nome educado de morna.|Os números do país voltaram para o meio da tabela.] [O jornal parou de usar a palavra \"crise\".|O desemprego caiu um pouco; o preço do café, nada.|Os economistas já discordam sobre o ano que vem.|A conversa do ônibus voltou a ser futebol.|O mercado parou de trocar a etiqueta toda semana.|O fiado da padaria diminuiu uma página.]",
-        "A economia esfriou. [Os anúncios de vaga ficaram mais modestos.|O shopping voltou a ter vaga no estacionamento.|Ninguém mais fala em \"oportunidade imperdível\".|A fila do restaurante da moda encolheu pela metade.|O corretor parou de dizer que \"amanhã já era\".|A obra da esquina continua, com metade dos pedreiros.|O chefe trocou \"bônus\" por \"reconhecimento\".]",
-        "[O país saiu do sufoco.|O pior passou, dizem.|A economia voltou a respirar.] [A padaria voltou a fazer o pão de sempre, do tamanho de sempre.|As placas de \"aluga-se\" no centro começaram a sumir.|O noticiário trocou o gráfico vermelho pela previsão do tempo.|O vizinho terminou o muro que estava pela metade.|O caixa eletrônico voltou a ter fila só no dia do pagamento.]"
+        "[A economia voltou ao normal, seja lá o que isso signifique.|O noticiário chamou a economia de \"estável\", que é o nome educado de morna.|Os números do país voltaram para o meio da tabela.] [Os economistas já discordam sobre o ano que vem.|A conversa do ônibus voltou a ser futebol.|O café continua caro, por tradição.]"
       ],
+      "de": {
+        "expansao": { "textos": [
+          "A economia esfriou. [Os anúncios de vaga ficaram mais modestos.|O shopping voltou a ter vaga no estacionamento.|Ninguém mais fala em \"oportunidade imperdível\".|A fila do restaurante da moda encolheu pela metade.|O corretor parou de dizer que \"amanhã já era\".|A obra da esquina continua, com metade dos pedreiros.|O chefe trocou \"bônus\" por \"reconhecimento\".]",
+          "O fogo baixou. [O leilão de apartamento na planta virou visita sem fila.|A concessionária ligou de volta, coisa que não fazia havia um ano.|O dono do bar parou de falar em abrir a segunda casa.|A hora extra acabou antes do boleto que ela pagava.]"
+        ], "resumo": "a economia do país esfriou" },
+        "recessao": { "textos": [
+          "[O país saiu do sufoco.|O pior passou, dizem.|A economia voltou a respirar.] [A padaria voltou a fazer o pão de sempre, do tamanho de sempre.|As placas de \"aluga-se\" no centro começaram a sumir.|O noticiário trocou o gráfico vermelho pela previsão do tempo.|O vizinho terminou o muro que estava pela metade.|O caixa eletrônico voltou a ter fila só no dia do pagamento.]",
+          "[Os números do país voltaram para o meio da tabela.|A economia voltou ao normal, seja lá o que isso signifique.|O noticiário trocou \"crise\" por \"recuperação\".] [O jornal parou de usar letra vermelha.|O desemprego caiu um pouco; o preço do café, nada.|O mercado parou de trocar a etiqueta toda semana.|O fiado da padaria diminuiu uma página.]"
+        ], "resumo": "a economia do país voltou ao normal" },
+        "crise": { "textos": [
+          "[O país saiu do sufoco.|O pior passou, dizem.|A economia voltou a respirar.] [A padaria voltou a fazer o pão de sempre, do tamanho de sempre.|As placas de \"aluga-se\" no centro começaram a sumir.|O noticiário trocou o gráfico vermelho pela previsão do tempo.|O vizinho terminou o muro que estava pela metade.|O caixa eletrônico voltou a ter fila só no dia do pagamento.]",
+          "[Os números do país voltaram para o meio da tabela.|A economia voltou ao normal, seja lá o que isso signifique.|O noticiário trocou \"crise\" por \"recuperação\".] [O jornal parou de usar letra vermelha.|O desemprego caiu um pouco; o preço do café, nada.|O mercado parou de trocar a etiqueta toda semana.|O fiado da padaria diminuiu uma página.]"
+        ], "resumo": "o país saiu da crise" }
+      },
       "resumo": "a economia do país voltou ao normal"
     },
     {
@@ -1749,6 +1761,12 @@
         "[O país entrou em recessão.|A economia andou de ré.|Recessão: a palavra voltou ao noticiário.] [As lojas do centro começaram a fechar mais cedo.|A palavra \"corte\" apareceu em todas as reuniões.|O jornal da noite agora tem um gráfico vermelho fixo.|O fiado voltou à padaria, num caderno novo.|O chaveiro da esquina virou também sapateiro e costureiro.]",
         "[A economia encolheu dois trimestres seguidos, e os economistas finalmente concordaram em alguma coisa: recessão.|Dois trimestres no vermelho: é recessão, com nome e gráfico.|O país encolheu pelo segundo trimestre, e ninguém mais fala em \"soluço\".] [Vaga de emprego virou notícia.|O mercado do bairro trocou a marca do arroz.|O grupo da família começou a mandar dica de economia doméstica.|A promoção do supermercado virou assunto de almoço.]"
       ],
+      "de": {
+        "crise": { "textos": [
+          "A crise afrouxou [e virou só recessão, o que foi comemorado com moderação.|um furo do cinto: ainda é recessão, mas o preço dura a semana inteira.|e deixou a recessão no lugar. O telejornal chamou de boa notícia, e era.] [As demissões pararam de vir em lista.|O mercado voltou a pôr preço em etiqueta, em vez de em lousa.|A fila do emprego continua grande e, pela primeira vez, anda.]",
+          "O pior da crise ficou para trás. O que sobrou tem nome mais curto: recessão. [As lojas que aguentaram reabriram com metade das luzes.|O dólar parou de abrir o jornal.|O vizinho voltou a deixar o carro na rua, e não à venda.]"
+        ], "resumo": "a crise virou recessão" }
+      },
       "choque": [
         "A crise lá fora chegou aqui: [as encomendas do exterior sumiram e a economia encolheu.|o dólar subiu, o crédito secou e o país entrou em recessão.|o navio saiu do porto pela metade, e a fábrica deu férias coletivas em maio.|o banco de lá quebrou, e o gerente daqui parou de atender o telefone.]"
       ],
@@ -1758,9 +1776,13 @@
       "id": "crise",
       "nome": "crise",
       "textos": [
-        "A recessão virou crise: [a inflação disparou e o mercado remarca o preço duas vezes por semana.|fábricas fecharam turnos e o desemprego bateu recorde.|o dinheiro guardado parece derreter na conta.|o osso com carne sumiu do açougue, e o osso sem carne ganhou preço.|a rua do comércio tem mais porta fechada do que aberta.]",
         "Crise. [Fila de emprego dobrando o quarteirão, juros nas alturas e o dólar fazendo o que quer.|O governo anunciou um pacote de medidas que ninguém entendeu.|Até a feira de domingo diminuiu.]"
       ],
+      "de": {
+        "recessao": { "textos": [
+          "A recessão virou crise: [a inflação disparou e o mercado remarca o preço duas vezes por semana.|fábricas fecharam turnos e o desemprego bateu recorde.|o dinheiro guardado parece derreter na conta.|o osso com carne sumiu do açougue, e o osso sem carne ganhou preço.|a rua do comércio tem mais porta fechada do que aberta.]"
+        ] }
+      },
       "choque": [
         "Uma crise lá fora derrubou as bolsas do mundo inteiro, e o Brasil foi junto. [O dólar disparou e o pãozinho veio atrás.|As fábricas cortaram turnos antes do Natal.|O noticiário aprendeu o nome de um banco estrangeiro.]",
         "O mundo espirrou e o Brasil pegou pneumonia: [a crise de fora chegou com juros altos, dólar nas alturas e demissão.|a exportação parou e o porto encheu de contêiner vazio.]"

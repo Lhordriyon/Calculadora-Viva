@@ -123,6 +123,12 @@ export function motivoParaNaoOperarCarreira(e: EstadoVida, c: Conteudo, op: Oper
   return semVaga(e, def);
 }
 
+/** Quem vive do próprio negócio: tem empresa que o sustenta e nenhuma profissão. Quem abriu a loja e arrumou emprego vive do emprego. */
+export function viveDoNegocio(e: EstadoVida): boolean {
+  const eu = e.entidades['eu']!;
+  return !eu.t['carreira'] && Boolean(eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']);
+}
+
 /** Larga o emprego atual (de qualquer origem): o salário em dólar, que era dele, acaba junto. */
 export function largarEmprego(e: EstadoVida, reg: Mudanca[]): void {
   definirNumero(e, reg, 'eu', 'renda', 0);
@@ -140,6 +146,8 @@ function entrarNaProfissao(e: EstadoVida, reg: Mudanca[], def: DefCarreira, seto
   if (setorAntes !== def.setor) somar(e, reg, 'eu', 'nome_no_oficio', (50 - (eu.n['nome_no_oficio'] ?? 50)) * (1 - NOME_QUE_VAI_JUNTO));
   if (def.requisitos) somar(e, reg, 'eu', 'nome_no_oficio', nomeDoDiploma(e), 'faculdade');
   largarEmprego(e, reg);
+  // O salário agora vem do emprego: a empresa deixa de ser o sustento (fechar a loja não zera o salário de quem arrumou outro trabalho).
+  for (const x of Object.values(e.entidades)) if (x.q['sustenta']) perder(e, reg, x.id, 'sustenta');
   definirTexto(e, reg, 'eu', 'ocupacao', noGenero(def.nome, eu.genero));
   definirTexto(e, reg, 'eu', 'setor', def.setor);
   definirTexto(e, reg, 'eu', 'carreira', def.id);

@@ -62,7 +62,7 @@
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [20, 80],
-    "condicoes": { "algumaMarca": ["ator.desempregado", "ator.doente"], "ator.dinheiro": { "max": 20000 } },
+    "condicoes": { "algumaMarca": ["ator.desempregado", "ator.doente"], "ator.dinheiro": { "max": 20000 }, "semMarcas": ["ator.mora_junto"] },
     "tensao": 2,
     "repetivel": true,
     "intervalo": 7,
@@ -481,7 +481,7 @@
     "afinidade": "ajuda",
     "repetivel": true,
     "intervalo": 4,
-    "texto": "A vó {avo} enfiou uma nota dobradinha no seu bolso e disse \"não conta para sua mãe\". Você não contou. Ela contou.",
+    "texto": "[A vó {avo} enfiou uma nota dobradinha no seu bolso e disse \"não conta para sua mãe\". Você não contou. Ela contou.|Dentro do livro que a vó {avo} emprestou tinha uma nota na página 40. Ela jura que era para marcar a leitura.|A vó {avo} apertou a sua mão na despedida e deixou uma nota dentro. Fez cara de quem não fez nada.|A vó {avo} pagou o seu sorvete com a aposentadoria e mandou guardar o troco \"para uma precisão\".|No bolso do casaco que a vó {avo} costurou tinha uma nota, dobrada em oito. Ela perguntou se o bolso estava bom.]",
     "resumo": "{ator.quem} deu dinheiro escondido",
     "efeitos": { "dinheiro": 100, "felicidade": 1.5, "avo.vinculo": 4 }
   },
@@ -490,8 +490,8 @@
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [14, 40],
-    "condicoes": { "ator.vinculo": { "min": 30 } },
-    "texto": "{ator} vai se mudar para [Portugal|o outro lado do país|uma cidade com nome de santo] por causa de [um emprego|um amor|uma bolsa de estudos].",
+    "condicoes": { "ator.vinculo": { "min": 30 }, "semMarcas": ["ator.mora_longe", "ator.rompido"] },
+    "texto": "{ator} vai se mudar para [o outro lado do país|outro estado|uma cidade a um dia de ônibus] por causa de [um emprego|um amor|uma bolsa de estudos].",
     "resumo": "{ator.quem} se mudou para longe",
     "escolhas": [
       {
@@ -499,7 +499,7 @@
         "resumo": "prometeu manter contato com {ator}",
         "resultado": {
           "texto": "Vocês combinaram ligar todo mês. Ligaram em quatro meses de doze, o que é um recorde mundial.",
-          "efeitos": { "ator.vinculo": 4, "felicidade": -1 }
+          "efeitos": { "ator.vinculo": 4, "felicidade": -1, "marcas": ["ator.mora_longe"] }
         }
       },
       {
@@ -507,7 +507,7 @@
         "resumo": "deixou a amizade com {ator} esfriar",
         "resultado": {
           "texto": "A distância fez o que a distância faz. Vocês viraram curtidas em foto.",
-          "efeitos": { "ator.vinculo": -20, "felicidade": -1 }
+          "efeitos": { "ator.vinculo": -20, "felicidade": -1, "marcas": ["ator.mora_longe"] }
         }
       }
     ]
@@ -690,6 +690,8 @@
     "trechos": {
       "abertura": [
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. [Foi no aniversário {ator:dele|dela} que caiu a ficha.|Você ainda guarda as novidades para contar, e só depois lembra.]" },
+        { "se": { "marcas": ["ator.por_perto"] }, "texto": "Na segunda, você saiu do trabalho e pegou o caminho da casa de {ator}, por costume. [Só freou na esquina.|A chave ainda abre, e a casa ainda tem o mesmo cheiro.]" },
+        { "se": { "marcas": ["ator.mora_junto"] }, "texto": "A cadeira de {ator} ficou no lugar de sempre, e ninguém em casa senta nela. [O chinelo continua embaixo da cama.|O rádio amanheceu ligado na estação {ator:dele|dela}.]" },
         { "texto": "O velório de {ator} [encheu a casa|teve mais gente do que cadeira|teve a música que {ator:ele|ela} pediu]. [Depois, ficou o silêncio e um monte de coisas para decidir.|Depois, ficaram os papéis, as plantas e um telefone que ninguém mais atende.|Na volta, a casa parecia maior.]" }
       ]
     },

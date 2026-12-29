@@ -19,6 +19,7 @@ import { GESTOR, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
+import { viveDoNegocio } from './carreira.ts';
 import { inedito } from './inedito.ts';
 import { agendarLuto, agendarVisita, jeitoDeMorrer } from './luto.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -123,12 +124,19 @@ export function acontecer(
   const ac = c.mundo.acontecimentos[gatilho];
   const entrada = novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: `regra:${gatilho}`, ator: papel, instancia: `regra:${gatilho}#${papel}`, texto: '' });
   if (causas.length > 0) entrada.causas = causas;
+  // De quem foi embora, a notícia que chega é a da morte: o emprego, a doença e a aposentadoria dele ninguém contou.
+  if (e.entidades[papel]?.q['ausente'] && gatilho !== 'faleceu') entrada.calada = true;
   const reg: Mudanca[] = [];
   aplicar(reg, entrada.id);
   const ctx = contexto(e, { ator: papel, textos, trechos: ac?.trechos });
   entrada.texto = inedito(e, () => capitalizar(renderizar(ac ? sortear(e.rng, ac.textos) : gatilho, ctx)).trim());
   entrada.resumo = renderizar(ac?.resumo ?? gatilho, ctx);
   return lancar(e, entrada, reg);
+}
+
+/** Quantas vezes esta pessoa já foi demitida (do livro): quem já passou por isso escolhe firma mais firme e guarda contato. */
+function jaPerdeuOEmprego(e: EstadoVida, papel: string, en: Entidade): number {
+  return e.historico.reduce((n, h) => n + (h.ref === 'regra:demitido' && h.ator === papel && h.ano >= (en.nascimento ?? 0) ? 1 : 0), 0);
 }
 
 function rendaDaClasse(e: EstadoVida, c: Conteudo): number {
@@ -439,7 +447,7 @@ export function regrasDosPersonagens(
         // Desemprego do lugar (relativo a 8%) vezes o momento do país, conforme o setor sente o ciclo.
         const desemprego = (desempregoOndeMora(e, c, en) / 0.08) * (1 + (fase.desemprego - 1) * (setor?.ciclo ?? 1));
         // Quem vivia sem emprego (o ex-dono, quem passou a vida anterior numa coroa) não tem de onde ser demitido.
-        if (!en.q['desempregado'] && en.t['ocupacao'] && aleatorio(e.rng) < DEMISSAO_BASE * desemprego * (traco?.emprego ?? 1) * epocaNoSetor(e, c, en.t['setor']) * apertoDoSetor(e, en.t['setor'])) {
+        if (!en.q['desempregado'] && en.t['ocupacao'] && aleatorio(e.rng) < DEMISSAO_BASE * desemprego * (traco?.emprego ?? 1) * epocaNoSetor(e, c, en.t['setor']) * apertoDoSetor(e, en.t['setor']) && aleatorio(e.rng) < 1 / (1 + jaPerdeuOEmprego(e, papel, en))) {
           // Numa recessão ou crise, a fase do país entra como causa da demissão (ela aumentou a chance).
           const pelaFase = fase.desemprego > 1 && (setor?.ciclo ?? 1) > 0 ? causaDaFase(e) : null;
           acontecer(
@@ -494,7 +502,7 @@ export function regrasDosPersonagens(
     let dv = (equilibrioVinculo(e, c, papel) - MAGOA_NO_VINCULO * (en.n['magoa'] ?? 0) - v) * RETORNO_VINCULO;
     const amigo = ehAmigo(papel);
     if (e.idade >= 20 && (papel === 'mae' || papel === 'pai' || papel === 'avo' || amigo || irmao)) {
-      const junto = papel === 'avo' ? en.q['mora_junto'] : irmao ? convivem(e, papel, en) : amigo ? false : eu.q['mora_com_pais'];
+      const junto = !amigo && convivem(e, papel, en);
       // Quem se falou no ano não esfria; dois anos ou mais longe esfria mais; quem mora longe, mais ainda.
       const distancia = DISTANCIA_ADULTO * (amigo ? 1.6 : 1) * distanciaAte(e, en);
       if (!junto && longe > 0) dv -= distancia * Math.min(1.5, 0.5 + 0.5 * longe);
@@ -514,7 +522,7 @@ export function regrasDosPersonagens(
 function trabalhoDeQuemJoga(e: EstadoVida): 'empregado' | 'dono' | null {
   const eu = e.entidades['eu']!;
   if (e.idade < 16 || (eu.n['renda'] ?? 0) <= 0 || !eu.t['ocupacao'] || eu.q['aposentado'] || eu.t['cargo']) return null;
-  return eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio'] ? 'dono' : 'empregado';
+  return viveDoNegocio(e) ? 'dono' : 'empregado';
 }
 
 /**

@@ -104,8 +104,10 @@ describe('a capacidade das Forças Armadas', () => {
     expect(defGoverno(c, 'centrao')!.politicas.defesa).toBe(1);
   });
 
-  const capacidadeCom = (nivel: number, anos: number): number => {
-    const e = adulto(10);
+  /** A média de seis países: a tecnologia de cada um depende dos governos que as eleições sortearam. */
+  const capacidadeCom = (nivel: number, anos: number): number => [10, 11, 12, 13, 14, 15].reduce((s, semente) => s + capacidadeEm(semente, nivel, anos), 0) / 6;
+  const capacidadeEm = (semente: number, nivel: number, anos: number): number => {
+    const e = adulto(semente);
     e.ano = 2069;
     e.entidades['pais']!.n['pol_defesa'] = nivel;
     for (let i = 0; i < anos; i++) {

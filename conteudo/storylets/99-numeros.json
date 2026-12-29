@@ -6,7 +6,13 @@
     "condicoes": { "pais.pib": { "min": 2.0e13 }, "pais.crescimento": { "min": 2.5 }, "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
     "repetivel": true,
     "intervalo": 15,
-    "texto": "A economia cresceu {pais.crescimento}% e o PIB chegou a {pais.pib}, recorde da série. Dá {pais.pib_per_capita} por brasileiro, [o que ninguém conhece pessoalmente.|em média, que é onde mora a pegadinha.|segundo o telejornal, que estava animado.] Os economistas calculam que o país chega a {pais.renda_potencial} por pessoa, e [discordam do resto.|cada um culpa um governo diferente.|ninguém sabe dizer quando.]",
+    "texto": "A economia cresceu {pais.crescimento}% e o PIB chegou a {pais.pib}, recorde da série. Dá {pais.pib_per_capita} por brasileiro, [o que ninguém conhece pessoalmente.|em média, que é onde mora a pegadinha.|segundo o telejornal, que estava animado.] {futuro}",
+    "trechos": {
+      "futuro": [
+        { "se": { "pais.folego": { "min": 20 } }, "texto": "Os economistas calculam que cabe chegar a {pais.renda_potencial} por pessoa. [Discordam do caminho.|Cada um culpa um governo diferente.|Quando, ninguém assina embaixo.]" },
+        { "texto": "[Os economistas discordam do motivo; cada um tem um governo preferido.|O chefe passou o dia repetindo o número no corredor.|O cunhado quis saber onde retira a parte dele.]" }
+      ]
+    },
     "resumo": "viu o PIB bater recorde",
     "escolhas": [
       {

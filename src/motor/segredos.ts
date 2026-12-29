@@ -168,7 +168,7 @@ function encerrar(e: EstadoVida, def: DefSegredo): void {
   const reg: Mudanca[] = [];
   for (const id of alvos) perder(e, reg, id, escondidoDe(def.id));
   for (const id of sabem) perder(e, reg, id, sabeDe(def.id));
-  lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:segredo_acabou', texto: '' }), reg);
+  lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:segredo_acabou', texto: '', calada: true }), reg);
 }
 
 /**

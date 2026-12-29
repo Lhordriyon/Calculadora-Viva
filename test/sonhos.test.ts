@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { conteudo } from '../src/conteudo.ts';
 import { regraDaCarreira } from '../src/motor/carreira.ts';
 import { ganhar } from '../src/motor/livro.ts';
-import { anoDosProjetos, diaDoSonho, E_AGORA, PASTA_DO_SONHO, projetosAtivos, qualidadeDoProjeto, SONHO_QUE_FICOU } from '../src/motor/projetos.ts';
+import { anoDosProjetos, diaDoSonho, E_AGORA, PASTA_DO_SONHO, projetosAtivos, qualidadeDoProjeto, sonhar, SONHO_QUE_FICOU } from '../src/motor/projetos.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import { apresentarStorylet, elegivel } from '../src/motor/storylets.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
@@ -50,7 +50,9 @@ describe('o sonho da vida (bloco S1)', () => {
     responderMarco(e, 1);
     const antes = e.entidades['eu']!.q[qualidadeDoProjeto('imperio')]!.causa;
     apresentarStorylet(e, c.porId.get('o_que_voce_quer_da_vida')!, undefined, 'diretor', []);
-    escolher(e, c, 1);
+    expect(e.pendente!.opcoes[1]).toMatchObject({ disponivel: false, motivo: 'você já tem esse plano de pé' });
+    expect(() => escolher(e, c, 1)).toThrow();
+    sonhar(e, c, [], 'imperio', 999);
     expect(e.entidades['eu']!.q[qualidadeDoProjeto('imperio')]!.causa).toBe(antes);
   });
 

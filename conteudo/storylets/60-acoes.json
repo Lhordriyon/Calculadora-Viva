@@ -480,7 +480,7 @@
       ]
     },
     "texto": "Você passou [um fim de semana|um feriado prolongado|um domingo de almoço demorado|uns dias] com {ator}. {visita}",
-    "resumo": "passou um tempo com a família",
+    "resumo": "passou uns dias com {ator}",
     "efeitos": { "ator.vinculo": 7, "felicidade": 0.4, "dinheiro": -150 }
   },
   {

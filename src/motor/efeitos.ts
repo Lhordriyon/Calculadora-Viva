@@ -137,7 +137,10 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   // Um storylet que troca a ocupação ou zera a renda (a demissão, o bico) encerra a carreira escolhida na folha,
   // e o salário em dólar, que era daquele emprego.
   const zerou = ef.renda !== undefined && typeof ef.renda === 'object' && ef.renda.definir === 0;
-  const trocou = ef['eu.ocupacao'] !== undefined || ef['eu.setor'] !== undefined || zerou;
+  // Quem passa a viver da própria empresa também largou o emprego (o engenheiro que pegou a rescisão e abriu a loja não é mais promovido).
+  const virouDono = (ef.marcas ?? []).includes('empresa.sustenta');
+  const trocou = ef['eu.ocupacao'] !== undefined || ef['eu.setor'] !== undefined || zerou || virouDono;
+  if (ef['eu.ocupacao'] === undefined && ef.emprego === undefined && (zerou || virouDono)) definirTexto(e, reg, 'eu', 'ocupacao', zerou ? '' : eu.genero === 'f' ? 'dona do próprio negócio' : 'dono do próprio negócio');
   if (ef['eu.carreira'] === undefined && trocou && (eu.t['carreira'] ?? '') !== '') {
     definirTexto(e, reg, 'eu', 'carreira', '');
     definirNumero(e, reg, 'eu', 'nivel', 0);

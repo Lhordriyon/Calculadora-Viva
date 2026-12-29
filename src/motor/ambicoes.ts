@@ -9,6 +9,7 @@
  * Na pessoa: `ft_plano` é o que ela quer, `fr_plano_ano` quando começou, `fr_plano_ajuda` quanto recebeu de quem joga.
  */
 import { indiceDeSalarios } from './campos.ts';
+import { inedito } from './inedito.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import { acertarNome } from './frase.ts';
@@ -17,6 +18,7 @@ import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { AJUDA_ENTRE_ELES, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
+import { convivem } from './relacoes.ts';
 import { aleatorio } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
@@ -60,6 +62,9 @@ export function chanceDoPlano(e: EstadoVida, p: DefPlano, x: Entidade): number {
   return Math.max(0.05, Math.min(0.95, v));
 }
 
+/** Uma das frases, pelo sorteio da vida. */
+const uma = <T>(e: EstadoVida, lista: readonly T[]): T => lista[Math.floor(aleatorio(e.rng) * lista.length)]!;
+
 function escreve(e: EstadoVida, modelo: string, papel: string): string {
   return acertarNome(renderizar(modelo, contexto(e, { ator: papel })));
 }
@@ -82,7 +87,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       // Só quem é próximo conta o plano na mesa; do resto, a folha Família mostra.
       const perto = (x.n['vinculo'] ?? 0) >= 72 && contou === 0 && aleatorio(e.rng) < 0.5;
       if (perto) contou++;
-      lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: escreve(e, novo.comeco, x.id), resumo: escreve(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
+      lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:plano_comeca', ator: x.id, texto: inedito(e, () => escreve(e, uma(e, novo.comeco), x.id)), resumo: escreve(e, `{ator.quem} resolveu ${novo.quer}`, x.id), ...(perto ? {} : { calada: true as const }) }), reg);
       continue;
     }
     if (e.ano < terminaEm(p, x)) {
@@ -115,7 +120,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     definirTexto(e, reg, x.id, 'ft_feito', p.id);
     definirNumero(e, reg, x.id, 'fr_plano_ajuda', 0);
     const lista = certo ? p.deu : p.nao;
-    const texto = escreve(e, lista[Math.floor(aleatorio(e.rng) * lista.length)]!, x.id);
+    const texto = inedito(e, () => escreve(e, uma(e, lista), x.id));
     // Um desfecho por ano na linha do tempo; o de quem recebeu ajuda sempre aparece.
     const mostra = ajuda > 0 || (contou === 0 && (x.n['vinculo'] ?? 0) >= 50);
     if (mostra) contou++;
@@ -131,7 +136,9 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     });
     lancar(e, fim, reg);
     // O que aparece na história volta no ano seguinte, com o fim do plano de causa.
-    const volta = certo ? 'o_convite_de_quem_conseguiu' : 'a_volta_de_quem_tentou';
+    // Quem divide a casa com você não aparece sem avisar nem convida para conhecer a própria cozinha.
+    const emCasa = x.id === 'amor' && convivem(e, x.id, x);
+    const volta = emCasa ? (certo ? 'o_brinde_na_cozinha' : 'o_plano_na_mesa_da_cozinha') : certo ? 'o_convite_de_quem_conseguiu' : 'a_volta_de_quem_tentou';
     if (mostra && c.porId.has(volta) && !x.q['rompido'] && (x.n['magoa'] ?? 0) < 45 && !e.vistos[`${volta}#${x.id}`] && !e.agenda.some((a) => a.evento === volta) && aleatorio(e.rng) < VOLTA_DO_PLANO)
       e.agenda.push({ evento: volta, ano: e.ano + 1, origem: fim.id, ator: x.id });
   }
@@ -169,7 +176,7 @@ function alguemAjuda(e: EstadoVida, c: Conteudo, p: DefPlano, x: Entidade, cabe:
     `${quem.nome} vendeu o que estava parado e deu ${reais(valor)} para ${x.nome} ${p.quer}. Disse que era empréstimo, rindo.`,
     `${x.nome} achou ${reais(valor)} num envelope sem nome. A letra de ${quem.nome} todo mundo conhece.`,
   ];
-  lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:um_ajuda_o_outro', ator: x.id, texto: acertarNome(cenas[Math.floor(aleatorio(e.rng) * cenas.length)]!), resumo: `${quem.nome} ajudou ${x.nome} ${p.quer}`, ...(comeco ? { causas: [comeco.id] } : {}), ...(mostra ? {} : { calada: true as const }) }), reg);
+  lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:um_ajuda_o_outro', ator: x.id, texto: inedito(e, () => acertarNome(uma(e, cenas))), resumo: `${quem.nome} ajudou ${x.nome} ${p.quer}`, ...(comeco ? { causas: [comeco.id] } : {}), ...(mostra ? {} : { calada: true as const }) }), reg);
   return mostra ? 1 : 0;
 }
 
@@ -190,9 +197,8 @@ function aRivalAge(e: EstadoVida): void {
   let texto: string;
   let resumo: string;
   let causas: number[] = [];
-  // Quantas vezes ele já agiu diz qual das cenas é a de agora: a mesma só volta depois das outras (I-265).
-  const vez = e.historico.reduce((n, h) => n + (h.ref === 'regra:rival_age' ? 1 : 0), 0);
-  const cena = (...cenas: string[]): string => cenas[vez % cenas.length]!;
+  // A mesma cena só volta depois das outras (I-265): sai a que esta vida ainda não leu.
+  const cena = (...cenas: string[]): string => inedito(e, () => uma(e, cenas));
   const ela = r.genero === 'f';
   const cauteloso = ['mao_fechada', 'rigido', 'fragil'].includes(r.t['traco'] ?? '');
   if (magoa >= 25) {
@@ -203,6 +209,8 @@ function aRivalAge(e: EstadoVida): void {
       `Um cliente antigo perguntou se era verdade o que ${r.nome} anda dizendo. Não era. Ele já tinha assinado com ${ela ? 'ela' : 'ele'}.`,
       `${r.nome} respondeu às avaliações da sua empresa, uma por uma, com o telefone ${ela ? 'dela' : 'dele'} no fim.`,
       `No almoço do setor, ${r.nome} contou a briga de vocês como piada. Riram. Dois compradores pararam de ligar para você.`,
+      `${r.nome} contratou a pessoa que mais sabia dos seus preços. Na primeira semana, todos os dela ficaram um real abaixo.`,
+      `Alguém mandou para a imprensa uma foto antiga do seu depósito alagado. A foto era de ${r.nome}, que estava lá naquele dia, ajudando.`,
     );
     resumo = `${r.nome} falou mal da sua empresa`;
     // O que magoou é a causa, e não a última licitação.
@@ -213,6 +221,8 @@ function aRivalAge(e: EstadoVida): void {
       `${r.nome} fechou uma loja e culpou o mercado. O mercado, no caso, é você.`,
       `${r.nome} desistiu da entrega no mesmo dia. O aviso na porta diz "por enquanto" há três meses.`,
       `${r.nome} vendeu dois caminhões. Um deles agora trabalha para você, com a marca antiga aparecendo por baixo da tinta.`,
+      `${r.nome} tirou a sua empresa da reunião de segunda. Agora só fala da própria casa, que tem goteira.`,
+      `${r.nome} aumentou o preço sem alarde. Os clientes ${ela ? 'dela' : 'dele'} notaram antes do fim do dia, e você também.`,
     );
     resumo = `${r.nome} recuou diante da sua empresa`;
   } else if (forte) {
@@ -222,6 +232,8 @@ function aRivalAge(e: EstadoVida): void {
       `${r.nome} comprou o seu produto, desmontou numa mesa e chamou a equipe inteira para olhar. Em seis meses, tinha um igual.`,
       `${r.nome} contratou o seu fornecedor de embalagem e pediu "a mesma, noutra cor". A cor é quase a mesma.`,
       `${r.nome} pôs no ar uma campanha com a sua frase, trocando duas palavras. Uma delas era melhor que a sua.`,
+      `${r.nome} mandou o filho estagiar numa loja sua, com outro sobrenome no crachá. Ele aprendeu bem, e rápido.`,
+      `O produto novo de ${r.nome} saiu com o mesmo defeito do seu. Era o defeito que os clientes gostavam.`,
     );
     resumo = `${r.nome} copiou a sua empresa`;
   } else {
@@ -232,6 +244,8 @@ function aRivalAge(e: EstadoVida): void {
       `${r.nome} passou a abrir uma hora antes de você. Quem chega cedo agora compra lá.`,
       `${r.nome} ofereceu o primeiro mês de graça a quem saísse da sua empresa. Saiu gente que você conhecia pelo nome.`,
       `${r.nome} patrocinou a festa do bairro, com faixa e som. A sua empresa foi convidada a assistir.`,
+      `${r.nome} pôs o entregador para esperar na porta do seu cliente, com o pacote pronto, antes de o cliente pedir.`,
+      `${r.nome} pagou à vista um contrato que você ia pagar em três vezes. O fornecedor pediu desculpas, sorrindo.`,
     );
     resumo = `${r.nome} avançou sobre a sua clientela`;
   }

@@ -535,7 +535,7 @@
     "ator": ["mae", "pai"],
     "preferir": "-ator.saude",
     "idade": [28, 80],
-    "condicoes": { "ator.idade": { "min": 66 }, "ator.saude": { "max": 60 } },
+    "condicoes": { "ator.idade": { "min": 66 }, "ator.saude": { "max": 60 }, "semMarcas": ["ator.mora_junto"] },
     "texto": "{ator} ligou: o médico pediu uns exames e {ator:ele|ela} está com medo, embora diga que não está. [Você ouve a TV ligada no fundo, como sempre.|{ator:Ele|Ela} muda de assunto três vezes.|No fim, pergunta se você está se alimentando.]",
     "resumo": "viu {ator.quem} envelhecer",
     "escolhas": [
@@ -544,7 +544,7 @@
         "resumo": "mudou-se para perto de {ator.quem}",
         "resultado": {
           "texto": "Você trocou de bairro e ganhou almoços de domingo, broncas de graça e muito colo.",
-          "efeitos": { "felicidade": 3, "custo": 3000, "marcas": ["cuidou_dos_pais"], "ator.vinculo": 10 }
+          "efeitos": { "felicidade": 3, "custo": 3000, "marcas": ["cuidou_dos_pais", "ator.por_perto"], "ator.vinculo": 10 }
         }
       },
       {

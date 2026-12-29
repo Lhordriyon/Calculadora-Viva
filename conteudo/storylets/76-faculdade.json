@@ -1885,13 +1885,20 @@
       "marcaHa": [
         {
           "marca": "formado",
-          "min": 12
+          "min": 12,
+          "max": 47
         }
       ]
     },
-    "texto": "Dez anos e pouco de formatura. O churrasco é na casa do que sumia nos trabalhos em grupo, que virou dono de rede de farmácia. Ninguém lembra as notas. {notas}",
+    "texto": "{quantos} de formatura. O churrasco é na casa do que sumia nos trabalhos em grupo, que virou dono de rede de farmácia. Ninguém lembra as notas. {notas}",
     "resumo": "reencontrou a turma da faculdade no churrasco",
     "trechos": {
+      "quantos": [
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 40 }] }, "texto": "Quarenta anos e pouco" },
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 30 }] }, "texto": "Trinta anos e pouco" },
+        { "se": { "marcaHa": [{ "marca": "formado", "min": 20 }] }, "texto": "Vinte anos e pouco" },
+        { "texto": "Dez anos e pouco" }
+      ],
       "notas": [
         {
           "se": {

@@ -37,7 +37,7 @@ export function jeitoDeMorrer(e: EstadoVida, c: Conteudo, papel: string, idade: 
 /** A cena de velório de quem morreu, pelo que a pessoa era e pela idade de quem fica. Sem laço, não há cena. */
 export function cenaDoLuto(e: EstadoVida, papel: string, en: Entidade): string | null {
   // Anos sem se falar pesam mais do que o vínculo que sobrou: o velório é o de quem estava longe.
-  const calados = !en.q['mora_junto'] && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO;
+  const calados = !convivem(e, papel, en) && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO;
   const vinculo = calados ? 0 : (en.n['vinculo'] ?? 50);
   if (e.idade < LUTO.idade) return null;
   if (papel === 'mae' || papel === 'pai') {

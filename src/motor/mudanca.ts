@@ -9,7 +9,8 @@
  * quem guarda. Nenhuma das duas é sempre a melhor.
  */
 import { moradiaDe, sairDe } from './bens.ts';
-import { tentouEsteAno } from './carreira.ts';
+import { tentouEsteAno, viveDoNegocio } from './carreira.ts';
+import { moraJunto } from './relacoes.ts';
 import { chanceNaArea, cidadeNoBrasil, cidadesDaNacao, custoDeVidaDaNacao, desempregoDaNacao, marcasDaNacao, moraFora, nacaoDaCidade, nacaoOndeMora, primeiroSalarioDaNacao, salarioDaNacao, vistoPara, type Visto } from './fora.ts';
 import { IRMAOS, FILHOS, ehAmigo } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -107,7 +108,7 @@ function comQuemFica(e: EstadoVida, en: Entidade): Entidade | undefined {
   const idade = e.ano - (en.nascimento ?? e.ano);
   if (!FILHOS.includes(en.id as never) || idade < IDADE_DE_FICAR || idade >= 18) return undefined;
   if ((en.n['vinculo'] ?? 50) >= VINCULO_DE_QUEM_FICA && (en.n['magoa'] ?? 0) < MAGOA_DE_QUEM_FICA) return undefined;
-  return ['ex', 'mae', 'pai', 'avo', ...IRMAOS].map((id) => e.entidades[id]).find((x) => x && x.vivo !== false && !x.q['ausente'] && !x.q['mora_longe'] && !x.q['mora_junto'] && e.ano - (x.nascimento ?? e.ano) >= 24);
+  return ['ex', 'mae', 'pai', 'avo', ...IRMAOS].map((id) => e.entidades[id]).find((x) => x && x.vivo !== false && !x.q['ausente'] && !x.q['mora_longe'] && !moraJunto(e, x) && e.ano - (x.nascimento ?? e.ano) >= 24);
 }
 
 /** Quem mora na mesma casa vai junto: o par, os filhos menores, a avó que mora com você e, na infância, a família inteira. */
@@ -115,7 +116,8 @@ function vaiJunto(e: EstadoVida, en: Entidade): boolean {
   const idade = e.ano - (en.nascimento ?? e.ano);
   if (en.q['mora_longe']) return false;
   if (FILHOS.includes(en.id as never)) return idade < 18 && !comQuemFica(e, en);
-  if (en.id === 'avo') return Boolean(en.q['mora_junto']);
+  if (moraJunto(e, en)) return true;
+  if (en.id === 'avo') return false;
   if (e.idade >= 18) return false;
   return en.id === 'mae' || en.id === 'pai' || (IRMAOS.includes(en.id as never) && idade < 24);
 }
@@ -133,7 +135,7 @@ function trabalhoDe(e: EstadoVida, foraDoPais = false): Trabalho {
   const eu = e.entidades['eu']!;
   // O salário do concurso é o mesmo no país; o da empresa sai do caixa dela; a aposentadoria cai na conta em qualquer cidade.
   // Lá fora, só o concurso fica para trás (`foraDoPais`).
-  if (eu.q['aposentado'] || (eu.q['servidor'] && !foraDoPais) || eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']) return 'fixo';
+  if (eu.q['aposentado'] || (eu.q['servidor'] && !foraDoPais) || viveDoNegocio(e)) return 'fixo';
   if ((eu.n['renda'] ?? 0) >= 1) return 'procura';
   return e.idade < 65 ? 'desempregado' : 'nenhum';
 }
@@ -274,6 +276,7 @@ function trocarDeLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[], cidade: Lugar
     } else if (!previa.vao.includes(en.id)) {
       definirTexto(e, reg, en.id, 'cidade', antes);
       ganhar(e, reg, en.id, 'mora_longe', origem);
+      perder(e, reg, en.id, 'por_perto');
     }
   }
   // Os colegas e o chefe são do trabalho daqui: o ano seguinte traz os de lá (familia.ts › genteDoTrabalho).

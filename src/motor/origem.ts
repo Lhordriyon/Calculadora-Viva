@@ -244,7 +244,9 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   // ---- a linhagem: o pai ou a mãe que carrega o nome (a coroa, o regime, a fama) e o que isso deixa em quem nasce
   if (linhagem) {
     const quem = aleatorio(rng) < 0.5 ? mae : pai;
-    delete quem.q['ausente'];
+    // Na casa com linhagem, os dois estão no dia do nascimento e na história dela (o circo, a fazenda, a chegada ao país).
+    if (pai.q['ausente']) pai.n['vinculo'] = Math.max(pai.n['vinculo'] ?? 0, tipo.vinculo);
+    delete pai.q['ausente'];
     delete quem.q['desempregado'];
     quem.n['vinculo'] = Math.max(quem.n['vinculo'] ?? 0, 35);
     quem.t['ocupacao'] = noGenero(linhagem.papel.ocupacao, quem.genero);

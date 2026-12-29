@@ -61,12 +61,12 @@
         "resumo": "topou um relacionamento a distância com {amor}",
         "teste": { "chance": 0.5 },
         "sucesso": {
-          "texto": "Videochamada toda noite e rodoviária todo fim de semana. Contra todas as estatísticas, deu certo.",
+          "texto": "Videochamada toda noite e rodoviária todo fim de semana, por onze meses. No décimo segundo, {amor} pediu transferência e desceu do ônibus com a mesma mala.",
           "resumo": "segurou um relacionamento a distância com {amor}",
           "efeitos": { "ator.vinculo": 4, "dinheiro": -2400 }
         },
         "fracasso": {
-          "texto": "As chamadas ficaram mais curtas, depois mais raras. Vocês ainda se gostam; só não se veem.",
+          "texto": "As chamadas ficaram mais curtas, depois mais raras. Quando o contrato acabou e {amor} voltou, vocês se falavam com cuidado, feito visita.",
           "resumo": "viu o relacionamento a distância com {amor} esfriar",
           "efeitos": { "ator.vinculo": -22, "felicidade": -3 }
         }

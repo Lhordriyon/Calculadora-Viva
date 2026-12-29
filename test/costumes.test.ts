@@ -10,12 +10,12 @@ import { passo, viverAteOFim } from './apoio.ts';
 const c = carregarConteudo();
 const vidas: EstadoVida[] = [];
 beforeAll(() => {
-  for (let s = 1; s <= 60; s++) {
+  for (let s = 1; s <= 120; s++) {
     const e = nascer(c, { semente: s * 31, ano: 2026 });
     viverAteOFim(e, c, s, 'aleatoria');
     vidas.push(e);
   }
-}, 120_000);
+}, 240_000);
 
 describe('o costume', () => {
   it('a cena cita duas escolhas reais do costume, de anos e histórias diferentes, e as aponta como causa', () => {
@@ -57,7 +57,7 @@ describe('o costume', () => {
     for (const k of COSTUMES) expect(escolhasQueVoltam(e, k)).toBeNull();
   });
 
-  it('em sessenta vidas, cada vida ouve pelo menos duas vezes, em média, o que fez de si', () => {
+  it('em cento e vinte vidas, cada vida ouve pelo menos duas vezes, em média, o que fez de si', () => {
     expect(vidas.reduce((n, e) => n + e.historico.filter((h) => h.cobra).length, 0) / vidas.length).toBeGreaterThan(2);
   });
 });

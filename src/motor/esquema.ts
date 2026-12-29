@@ -635,6 +635,8 @@ export const DefFase = z.strictObject({
   nome: z.string(),
   /** O que a linha do tempo conta quando o país entra nesta fase. */
   textos: z.array(z.string()).min(1),
+  /** De que fase o país veio muda o que se conta: sair da crise para a recessão é alívio, e o normal depois do boom é esfriar. */
+  de: z.partialRecord(z.enum(FASES), z.strictObject({ textos: z.array(z.string()).min(1), resumo: z.string().min(3).optional() })).optional(),
   /** Quando quem empurrou foi um choque de fora (a crise lá fora, o preço das commodities): no lugar dos textos. */
   choque: z.array(z.string()).min(1).optional(),
   resumo: z.string().min(3),
@@ -1214,7 +1216,7 @@ export const ArquivoFrentes = z.strictObject({
       efeito: z.strictObject({ vinculo: z.number().optional(), saude: z.number().optional(), magoa: z.number().optional(), violencia: z.number().optional() }),
       ocupacao: z.tuple([frase, frase]).optional(),
       setor: z.enum(SETORES).optional(),
-      comeco: frase,
+      comeco: z.array(frase).min(2),
       deu: z.array(frase).min(2),
       nao: z.array(frase).min(2),
     }),

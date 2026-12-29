@@ -41,7 +41,23 @@ export function opcoesDe(corpo: string): string[] {
 export function renderizar(modelo: string, ctx: ContextoTexto): string {
   if (!modelo.includes('[') && !modelo.includes('{')) return modelo;
   const comAlternancias = modelo.replace(RE_ALTERNANCIA, (_m, corpo: string) => sortear(ctx.rng, opcoesDe(corpo)));
-  return comAlternancias.replace(RE_VARIAVEL, (_m, corpo: string) => resolver(corpo, ctx));
+  let saida = '';
+  let fim = 0;
+  for (const m of comAlternancias.matchAll(RE_VARIAVEL)) {
+    saida += comAlternancias.slice(fim, m.index);
+    fim = m.index + m[0].length;
+    const valor = resolver(m[1]!, ctx);
+    saida += abreFrase(saida) ? capitalizar(valor) : valor;
+  }
+  return saida + comAlternancias.slice(fim);
+}
+
+/** Depois de "Dr. " não começa frase. */
+const RE_ABREVIATURA = /(^|[^\p{L}])(dra?|sra?|profa?|etc|av|n|d|s\.a)\.\s+$/iu;
+
+/** O que já foi escrito termina uma frase: o que vem agora ("sua mãe") abre a próxima, com maiúscula. O começo do texto é de quem chama. */
+function abreFrase(antes: string): boolean {
+  return /(^|[^.])[.!?][”"’)]?\s+[“"]?$/u.test(antes) && !/[!?][”"’]\s+$/u.test(antes) && !RE_ABREVIATURA.test(antes);
 }
 
 function resolver(corpo: string, ctx: ContextoTexto): string {

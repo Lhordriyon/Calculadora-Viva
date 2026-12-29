@@ -23,6 +23,7 @@ import { temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
 import { inedito } from './inedito.ts';
 import { aleatorio, comRamo } from './rng.ts';
+import { qualidadeDoProjeto } from './projetos.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
 import type { Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
 
@@ -57,6 +58,15 @@ export function aceitaMorto(s: Storylet): boolean {
   return r;
 }
 
+const falaDeAusenteCache = new WeakMap<Storylet, boolean>();
+
+/** Quem foi embora só aparece na cena que fala disso (a volta, o luto, a que o motor agendou): não manda áudio no grupo da família. */
+function falaDeAusente(s: Storylet): boolean {
+  let r = falaDeAusenteCache.get(s);
+  if (r === undefined) falaDeAusenteCache.set(s, (r = Boolean(s.apenasAgendado) || aceitaMorto(s) || JSON.stringify(s.condicoes ?? {}).includes('.ausente"')));
+  return r;
+}
+
 /** Papéis que podem ocupar o ator agora (sem ator: um só candidato, `undefined`). */
 export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined)[] {
   if (!s.ator) return [undefined];
@@ -65,7 +75,7 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
   const papeis = s.ator.some((p) => VARIOS[p]) ? s.ator.flatMap((p): readonly string[] => VARIOS[p] ?? [p]) : s.ator;
   return papeis.filter((p) => {
     const en = e.entidades[p];
-    return en !== undefined && (mortos || en.vivo !== false);
+    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s));
   });
 }
 
@@ -104,6 +114,8 @@ function vendasDa(esc: Escolha): { fracao: number; premio: number }[] {
   }
   return v;
 }
+/** Os sonhos que a escolha começa: quem já tem o plano de pé não o começa de novo. */
+const sonhosDa = (esc: Escolha): string[] => [esc.resultado, esc.sucesso, esc.fracasso].flatMap((r) => (r?.efeitos?.sonhar ? [r.efeitos.sonhar] : []));
 const semQuemPague = (e: EstadoVida, v: { fracao: number; premio: number }): string | null => (e.entidades['empresa'] ? semComprador(e, precoDaVenda(e, v.fracao, v.premio)) : null);
 /** Uma oferta (alguém paga acima do valor) só chega de quem tem o dinheiro. */
 const ofertaSemDinheiro = (s: Storylet, e: EstadoVida): boolean => (s.escolhas ?? []).some((esc) => vendasDa(esc).some((v) => v.premio > 1 && semQuemPague(e, v) !== null));
@@ -297,6 +309,9 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
     } else if ((esc.umaVez || esc.espera) && e.historico.some((h) => h.escolha?.indice === i && (h.ref === s.id || h.ref === `jogada:${s.id}`))) {
       opcao.disponivel = false;
       opcao.motivo = esc.espera ? 'você já pediu um tempo' : 'você já testou esta ideia nesta vida';
+    } else if (sonhosDa(esc).some((id) => eu.q[qualidadeDoProjeto(id)])) {
+      opcao.disponivel = false;
+      opcao.motivo = 'você já tem esse plano de pé';
     } else if (custoDaEscolha(esc) > naMao + 0.5) {
       opcao.disponivel = false;
       opcao.motivo = `precisa de ${formatarDinheiro(custoDaEscolha(esc))} na mão`;

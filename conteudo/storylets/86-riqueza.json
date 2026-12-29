@@ -42,10 +42,14 @@
     },
     "peso": 3,
     "trechos": {
-      "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }],
+      "quando": [
+        { "se": { "marcas": ["pais.crise"] }, "texto": "No meio da crise" },
+        { "se": { "marcas": ["pais.recessao"] }, "texto": "No meio da recessão" },
+        { "texto": "[Numa segunda-feira sem nada de especial|No fechamento do mês|Na volta do feriado]" }
+      ],
       "quem": [{ "se": { "marcas": ["socio"] }, "texto": "o seu sócio" }, { "texto": "o gerente de confiança" }]
     },
-    "texto": "Na {fase}, {quem} sumiu com o caixa e deixou as dívidas no seu nome. O celular dá caixa postal; a conta da empresa, saldo negativo.",
+    "texto": "{quando}, {quem} sumiu com o caixa e deixou as dívidas no seu nome. O celular dá caixa postal; a conta da empresa, saldo negativo.",
     "resumo": "foi passad{o|a} para trás dentro da própria empresa",
     "escolhas": [
       {

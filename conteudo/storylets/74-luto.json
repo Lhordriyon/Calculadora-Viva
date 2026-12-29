@@ -68,6 +68,8 @@
       "abertura": [
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e a casa continua fechada. A vizinha rega as plantas e pergunta, com jeito, até quando." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês não estavam se falando direito, e no velório todo mundo sabia. {ator} deixou uma casa cheia, uma pasta de documentos e um assunto pela metade." },
+        { "se": { "marcas": ["ator.mora_junto"] }, "texto": "O quarto do lado ficou com a porta fechada. A casa de antes de {ator} também: a geladeira desligada, o calendário no mês errado e as gavetas todas cheias." },
+        { "se": { "marcas": ["ator.por_perto"] }, "texto": "No domingo, você pegou a chave para ir à casa de {ator} e só lembrou no portão. Foi assim mesmo: [a mesa ainda tinha dois pratos|o café estava comprado para o mês inteiro], e os óculos {ator:dele|dela} em cima do jornal." },
         { "se": { "marcas": ["mora_fora"] }, "texto": "O voo chegou a tempo do enterro de {ator}, por pouco. Depois, sobrou a casa: a geladeira ligada, os óculos {ator:dele|dela} em cima da mesa e um telefone que ainda tocava." },
         { "texto": "Depois do velório de {ator}, sobrou a casa: [a geladeira cheia|o rádio na mesma estação|o café comprado para o mês inteiro], os óculos {ator:dele|dela} em cima da mesa e um telefone que ainda tocava." }
       ]

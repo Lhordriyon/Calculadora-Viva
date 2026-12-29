@@ -121,5 +121,217 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_plano_na_mesa_da_cozinha",
+    "ator": [
+      "amor"
+    ],
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 4,
+    "onde": "qualquer",
+    "tensao": 2,
+    "condicoes": {
+      "algumaMarca": [
+        "namoro",
+        "casado"
+      ],
+      "semMarcas": [
+        "ator.rompido"
+      ]
+    },
+    "trechos": {
+      "sinal": [
+        {
+          "se": {
+            "ator.ft_feito": "oficina"
+          },
+          "texto": "Em cima da mesa, a placa da loja, virada para baixo."
+        },
+        {
+          "se": {
+            "ator.ft_feito": "faculdade"
+          },
+          "texto": "Em cima da mesa, o caderno do quarto período."
+        },
+        {
+          "se": {
+            "ator.ft_feito": "arte"
+          },
+          "texto": "Em cima da mesa, três peças que ninguém levou."
+        },
+        {
+          "se": {
+            "ator.ft_feito": "trilha"
+          },
+          "texto": "Em cima da mesa, o mapa, dobrado do jeito errado."
+        },
+        {
+          "texto": "Em cima da mesa, os exames, na ordem em que vieram."
+        }
+      ]
+    },
+    "texto": "Você acordou às três, e a luz da cozinha estava acesa. {ator} [fazia contas no verso de um envelope|mexia um café que já tinha esfriado]. {sinal} Do plano que não deu certo, não disse nada.",
+    "resumo": "achou {ator.quem} na cozinha, de madrugada, depois do plano que não deu certo",
+    "escolhas": [
+      {
+        "texto": "Puxar a cadeira e ficar",
+        "resumo": "ficou na cozinha com {ator.quem} até amanhecer",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ninguém resolveu nada. Às cinco, {ator} encostou a cabeça no seu ombro e dormiu sentad{ator:o|a}. De manhã, os dois chegaram atrasados, e nenhum dos dois se explicou.",
+          "efeitos": {
+            "ator.vinculo": 11,
+            "ator.saude": 4,
+            "saude": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Bancar mais uma tentativa",
+        "resumo": "bancou outra tentativa de {ator.quem}",
+        "condicoes": {
+          "dinheiro": {
+            "min": 6000
+          }
+        },
+        "bloqueio": "não sobra dinheiro para isso agora",
+        "resultado": {
+          "texto": "Você pegou o envelope e escreveu um número novo embaixo da conta. {ator} riu pela primeira vez na semana e perguntou se você tinha enlouquecido. Um pouco.",
+          "efeitos": {
+            "transferir": {
+              "de": "eu",
+              "para": "ator",
+              "valor": 4000
+            },
+            "ator.vinculo": 7,
+            "ator.confianca": 5
+          }
+        }
+      },
+      {
+        "texto": "Dizer onde estava o buraco do plano",
+        "resumo": "disse a {ator.quem} onde o plano furou",
+        "costume": "firme",
+        "resultado": {
+          "texto": "{ator} ouviu até o fim e lavou a mesma xícara duas vezes. Na outra semana, sem olhar para você: \"você tinha razão. Só não era hora de ter\".",
+          "efeitos": {
+            "ator.magoa": 9,
+            "ator.confianca": 5,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Voltar para a cama sem fazer barulho",
+        "resumo": "voltou para a cama e deixou {ator.quem} na cozinha",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Uma hora depois, você ouviu a cadeira arrastar. No café, os dois falaram do tempo, e o tempo estava bom.",
+          "efeitos": {
+            "ator.vinculo": -6,
+            "felicidade": -1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_brinde_na_cozinha",
+    "ator": [
+      "amor"
+    ],
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 4,
+    "onde": "qualquer",
+    "condicoes": {
+      "algumaMarca": [
+        "namoro",
+        "casado"
+      ],
+      "semMarcas": [
+        "ator.rompido"
+      ]
+    },
+    "trechos": {
+      "motivo": [
+        {
+          "se": {
+            "ator.ft_feito": "oficina"
+          },
+          "texto": "O negócio de {ator} fez um ano. O bolo chegou em casa amassado, com uma vela só e o cheiro da loja."
+        },
+        {
+          "se": {
+            "ator.ft_feito": "faculdade"
+          },
+          "texto": "{ator} pendurou a beca na porta do quarto e não deixa ninguém tirar. Hoje tem jantar, e a sobremesa é um discurso."
+        },
+        {
+          "se": {
+            "ator.ft_feito": "corpo"
+          },
+          "texto": "{ator} subiu os quatro andares sem parar, abriu a porta e ficou esperando o aplauso."
+        },
+        {
+          "se": {
+            "ator.ft_feito": "arte"
+          },
+          "texto": "{ator} voltou da feira com a mala vazia e uma garrafa na mão."
+        },
+        {
+          "se": {
+            "ator.ft_feito": "trilha"
+          },
+          "texto": "{ator} espalhou as fotos da viagem no chão da sala, em ordem, e avisou que ninguém pisa ali até domingo."
+        },
+        {
+          "texto": "{ator} quer comemorar o que conseguiu, e a festa é na cozinha mesmo."
+        }
+      ]
+    },
+    "texto": "{motivo}",
+    "resumo": "viu {ator.quem} comemorar o plano que deu certo",
+    "escolhas": [
+      {
+        "texto": "Comemorar até tarde",
+        "resumo": "comemorou até tarde o plano de {ator.quem}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Vocês dançaram sem música, para não acordar ninguém. {ator} contou a história toda de novo, e você fingiu que não sabia o final.",
+          "efeitos": {
+            "ator.vinculo": 8,
+            "felicidade": 3,
+            "ator.magoa": -5
+          }
+        }
+      },
+      {
+        "texto": "Perguntar como se faz",
+        "resumo": "perguntou a {ator.quem} como se faz",
+        "resultado": {
+          "texto": "{ator} explicou com o saleiro, uma faca e dois copos. A parte do medo contou por último, já de luz apagada.",
+          "efeitos": {
+            "inteligencia": 1,
+            "ator.confianca": 5,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Deixar para o fim de semana",
+        "resumo": "deixou para depois a festa de {ator.quem}",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "O fim de semana chegou com chuva e uma goteira. A garrafa continua na geladeira, atrás da maionese.",
+          "efeitos": {
+            "ator.vinculo": -5,
+            "dinheiro": 400
+          }
+        }
+      }
+    ]
   }
 ]

@@ -217,6 +217,26 @@ function frase(h: Entrada): { texto: string; doJogador: boolean } | null {
 const COM_PORQUE = new Set<Entrada['tipo']>(['evento', 'npc', 'morte', 'mundo', 'regra']);
 
 /**
+ * O que a eleição tem a ver com o que aconteceu depois. "A corrente verde ganhou a eleição" sozinha não explica uma
+ * cirurgia nova nem a conta de luz: a frase diz o que aquele governo fez que chegou até aqui.
+ */
+function oQueOGovernoFez(h: Entrada): string {
+  const ref = h.ref ?? '';
+  if (ref.startsWith('era:') || ref.startsWith('pesquisa:')) return ref === 'pesquisa:fugaDeCerebros' ? ' e deixou a ciência sem verba' : ' e pôs dinheiro na ciência';
+  if (ref.startsWith('guerra')) return ' e deixou os quartéis sem verba';
+  if (ref === 'terra:epidemia') return ' e deixou os postos de saúde sem verba';
+  if (/^exterior:(sancao|fimDoAcordo)/.test(ref)) return ' e azedou a conversa com eles';
+  if (/^exterior:(acordo|fimDaSancao)/.test(ref)) return ' e se aproximou deles';
+  if (ref.startsWith('ciclo:')) {
+    const FASES = ['crise', 'recessao', 'normal', 'expansao'];
+    const antes = FASES.find((f) => (h.mudancas ?? []).some((m) => m.c === `pais.${f}` && m.q !== undefined && m.q < 0)) ?? 'normal';
+    const melhorou = FASES.indexOf(ref.slice(6)) > FASES.indexOf(antes);
+    return `, e a política econômica desse governo ${melhorou ? 'ajudou' : 'atrapalhou'}`;
+  }
+  return '';
+}
+
+/**
  * Por que esta entrada aconteceu: a causa direta mais recente, de um ano
  * anterior, que se conta numa frase (a do jogador antes da do mundo). A linha
  * do tempo mostra "Porque aos 34, você bancou a campanha…": a consequência
@@ -225,7 +245,7 @@ const COM_PORQUE = new Set<Entrada['tipo']>(['evento', 'npc', 'morte', 'mundo', 
  */
 export function porqueDe(h: Entrada, porId: ReadonlyMap<number, Entrada>): { idade: number; texto: string } | null {
   if (!COM_PORQUE.has(h.tipo)) return null;
-  let melhor: { idade: number; texto: string; doJogador: boolean } | null = null;
+  let melhor: { idade: number; texto: string; doJogador: boolean; governo: boolean } | null = null;
   for (const id of h.causas ?? []) {
     const causa = porId.get(id);
     if (!causa || causa.idade >= h.idade) continue;
@@ -233,9 +253,9 @@ export function porqueDe(h: Entrada, porId: ReadonlyMap<number, Entrada>): { ida
     // O que o texto já lembrou (a cena que cobra um costume) não se repete embaixo.
     if (!f || (h.cobra && h.texto.includes(causa.escolha?.resumo ?? f.texto))) continue;
     const melhorQue = !melhor || (f.doJogador && !melhor.doJogador) || (f.doJogador === melhor.doJogador && causa.idade > melhor.idade);
-    if (melhorQue) melhor = { idade: causa.idade, texto: f.texto, doJogador: f.doJogador };
+    if (melhorQue) melhor = { idade: causa.idade, texto: f.texto, doJogador: f.doJogador, governo: causa.ref?.startsWith('governo:') ?? false };
   }
-  return melhor && { idade: melhor.idade, texto: melhor.texto };
+  return melhor && { idade: melhor.idade, texto: melhor.governo ? `${melhor.texto}${oQueOGovernoFez(h)}` : melhor.texto };
 }
 
 function consequenciaDe(h: Entrada): string {
