@@ -30,7 +30,7 @@ import { custoDaObra } from './negocio.ts';
 import { fatorDaCidade, formaQueProduz, motivoParaNaoOperarUnidade, operarUnidade, unidadesDe, type OperacaoUnidade } from './unidades.ts';
 import { motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
 import { UNIDADES } from './regras.ts';
-import { formatarDinheiro } from './texto.ts';
+import { formatarDinheiro, porcentagensComparadas } from './texto.ts';
 import { anoDaDupla, CRIVO, pedirADupla, retornoDe, sobADupla } from './valor.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -162,7 +162,9 @@ function crescimentoDaCartaBranca(e: EstadoVida, c: Conteudo, emp: Entidade, reg
       const op: OperacaoEmpresa = { tipo: 'adquirir', empresa: emp.id, fracao: 1 };
       const custo = custoDaAquisicao(e, emp.id, 1);
       if (preco > teto) {
-        resumos.push(`pediu à dupla do valor para comprar a concorrente ${alvo!.nome} e ouviu não: está a ${Math.round(preco * 100)}% do preço justo, ${bom ? 'e nem negócio bom ela compra acima do justo' : `sem margem de segurança (negócio comum, ela compra até ${Math.round(CRIVO.margemDeSeguranca * 100)}%)`}`);
+        // A conta que recusou por um fio diz as casas que precisa: "está a 85%, e ela compra até 85%" não explicava nada.
+        const [aQuanto, ate] = porcentagensComparadas(preco, teto);
+        resumos.push(`pediu à dupla do valor para comprar a concorrente ${alvo!.nome} e ouviu não: está a ${aQuanto} do preço justo, ${bom ? 'e nem negócio bom ela compra acima do justo' : `sem margem de segurança (negócio comum, ela compra até ${ate})`}`);
         return resumos;
       }
       // O retorno de comprar com desconto: o lucro dela sobre o preço pago, mais o desconto que volta em uns três anos.

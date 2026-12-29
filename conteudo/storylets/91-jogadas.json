@@ -2971,7 +2971,7 @@
         "min": 1000000000.0
       }
     },
-    "peso": 6900,
+    "peso": 15000,
     "texto": "A polícia desmontou um plano para te sequestrar. Tinha a planta da sua casa e o horário da sua academia.",
     "resumo": "escapou de um plano de sequestro",
     "escolhas": [
@@ -3205,7 +3205,7 @@
   },
   {
     "id": "herdeiros_de_olho", "situacao": "posses",
-    "peso": 8900, "idade": [
+    "peso": 15000, "idade": [
       55,
       99
     ],

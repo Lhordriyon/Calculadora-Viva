@@ -70,7 +70,7 @@
     "id": "choque_de_culturas", "situacao": "negocio",
     "idade": [20, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.fundiu", "min": 1, "max": 3 }], "empresa.valor": true },
-    "peso": 3800,
+    "peso": 15000,
     "texto": "Depois da fusão, metade d{empresa:o|a} {empresa} ainda chama a outra metade de \"o pessoal de lá\". [São dois cafés, dois happy hours e dois grupos de mensagem.|O RH já fez três dinâmicas de integração; ninguém integrou.|Os crachás novos chegaram em duas cores, por engano de ninguém.]",
     "resumo": "viu a fusão virar duas empresas no mesmo prédio",
     "escolhas": [

@@ -3,7 +3,7 @@
     "id": "hospital_sem_insumo",
     "idade": [22, 64],
     "condicoes": { "setor": "saude", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 190,
+    "peso": 390,
     "texto": "Na crise, o hospital ficou sem luva, sem gaze e sem metade da equipe. A diretoria pede \"criatividade\"; o paciente do leito 7 pede água.",
     "resumo": "trabalhou num hospital sem insumos na crise",
     "escolhas": [
@@ -157,7 +157,7 @@
     "id": "segundo_carro",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 6900,
+    "peso": 15000,
     "texto": "Com a economia aquecida, sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
     "resumo": "pensou em montar uma pequena frota",
     "escolhas": [
@@ -195,7 +195,7 @@
     "id": "layoff_por_email",
     "idade": [22, 64],
     "condicoes": { "setor": "tecnologia", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 480,
+    "peso": 620,
     "texto": "Às quatro da manhã, o e-mail da sede: \"layoff global\". Metade do time sumiu do chat antes do café; a outra metade espera a sua vez em silêncio.",
     "resumo": "viveu um layoff global na tecnologia",
     "escolhas": [
@@ -259,7 +259,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["aposentado"]
     },
-    "peso": 5100,
+    "peso": 12000,
     "texto": "Na crise, o governo do estado parcelou o salário dos servidores: um terço no dia 10, o resto \"assim que possível\".",
     "resumo": "teve o salário parcelado na crise",
     "escolhas": [
@@ -367,7 +367,7 @@
     "id": "quebra_de_safra",
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 13000,
+    "peso": 15000,
     "texto": "A seca na hora errada quebrou a safra pela metade. Na fazenda, o patrão fala em \"ano perdido\" e olha para a lista de funcionários.",
     "resumo": "viu a safra quebrar",
     "escolhas": [
@@ -393,7 +393,7 @@
     "id": "clinica_particular_contrata",
     "idade": [22, 64],
     "condicoes": { "setor": "saude", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 220,
+    "peso": 300,
     "texto": "Com a economia aquecida, uma rede de clínicas particulares está contratando e paga o dobro do hospital. A consulta lá dura doze minutos, com cronômetro.",
     "resumo": "foi chamad{o|a} para trabalhar numa rede de clínicas particulares",
     "escolhas": [
@@ -427,7 +427,7 @@
     "id": "cursinho_paga_bem",
     "idade": [22, 64],
     "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 13000,
+    "peso": 15000,
     "texto": "Um cursinho pré-vestibular quer você para dar aulas à noite: paga por hora o que a escola paga por semana. Os alunos chamam o professor pelo apelido e o apelido aparece no outdoor.",
     "resumo": "foi chamad{o|a} para dar aulas num cursinho",
     "escolhas": [
@@ -510,7 +510,7 @@
     "id": "frete_sumiu",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 6400,
+    "peso": 15000,
     "texto": "Com a economia parada, o frete sumiu e o diesel subiu. [O caminhão parado custa mais que o caminhão andando.|Os aplicativos baixaram a tarifa de novo.|O posto da estrada aceita fiado só de quem é conhecido.]",
     "resumo": "viu o trabalho no transporte minguar na recessão",
     "escolhas": [
@@ -625,7 +625,7 @@
     "id": "clientes_sumiram",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 2400,
+    "peso": 2500,
     "texto": "Na crise, os clientes cortaram primeiro o que dá para fazer em casa: [o salão|a academia|o restaurante|o estúdio de unhas] está às moscas e o aluguel, em dia só por teimosia.",
     "resumo": "viu os clientes sumirem na recessão",
     "escolhas": [
@@ -659,7 +659,7 @@
     "id": "reajuste_dos_servidores",
     "idade": [22, 64],
     "condicoes": { "marcas": ["servidor", "pais.expansao"], "semMarcas": ["aposentado"] },
-    "peso": 3700,
+    "peso": 15000,
     "texto": "Com a arrecadação em alta, saiu o reajuste dos servidores, depois de [quatro|seis|oito] anos de salário congelado. O grupo da repartição comemorou como final de campeonato.",
     "resumo": "recebeu o reajuste dos servidores",
     "escolhas": [

@@ -98,7 +98,7 @@
   {
     "id": "chefe_injusto",
     "onde": "qualquer",
-    "peso": 260,
+    "peso": 270,
     "ator": ["chefe"],
     "idade": [18, 70],
     "repetivel": true,

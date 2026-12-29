@@ -190,7 +190,7 @@
     ]
   },
   {
-    "id": "vida_depois_da_condenacao", "peso": 540,
+    "id": "vida_depois_da_condenacao", "peso": 750,
     "idade": [25, 95],
     "condicoes": { "marcas": ["condenado"] },
     "texto": "Anos depois da condenação, um canal de podcast convida você para \"contar tudo\". O cachê é bom, e a audiência, enorme.",
@@ -610,7 +610,7 @@
   },
   {
     "id": "jornal_e_o_aliado",
-    "peso": 14000, "idade": [25, 95],
+    "peso": 15000, "idade": [25, 95],
     "condicoes": { "algumaMarca": ["jornal", "emissora", "radio"] },
     "repetivel": true,
     "intervalo": 5,

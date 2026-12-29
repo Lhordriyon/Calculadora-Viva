@@ -2,7 +2,7 @@
   {
     "id": "pib_recorde",
     "idade": [20, 70],
-    "peso": 440,
+    "peso": 550,
     "condicoes": { "pais.pib": { "min": 2.0e13 }, "pais.crescimento": { "min": 2.5 }, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"] },
     "repetivel": true,
     "intervalo": 15,

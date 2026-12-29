@@ -110,37 +110,90 @@ export interface AnoDasDiretorias {
 /** Os anos já resumidos, pela primeira entrada de cada um (o livro só cresce: com o mesmo número de entradas, é o mesmo ano). */
 const anosDasDiretorias = new WeakMap<Entrada, { n: number; ano: AnoDasDiretorias }>();
 
+/** Sem novidade, o grupo volta à linha do tempo de tantos em tantos anos. */
+const ANOS_DE_ROTINA = 4;
+
+/** O que uma decisão das diretorias mudou no tamanho do grupo: a empresa que entrou, a que saiu, a filial, a obra. */
+function novidadesDe(h: Entrada): { comprou: string[]; vendeu: string[]; filiais: string[]; obras: number; negados: number } {
+  const t = h.texto;
+  const todas = (re: RegExp): string[] => [...t.matchAll(re)].map((m) => m[1]!);
+  const levou = t.includes(' e levou: ');
+  const compraNova = todas(/num negócio de (.+?), com o setor em baixa/g).map((x) => `um negócio de ${x}`);
+  const comprou = [...todas(/(?<!para )comprou a concorrente (.+?) inteira/g), ...(levou ? todas(/para comprar a concorrente (.+?) inteira e levou/g) : []), ...compraNova];
+  const filiais = [...todas(/abriu uma filial (n[oa]s? [^,.]+?)(?= e |[,.])/g), ...(levou ? todas(/para uma filial (n[oa]s? .+?) e levou/g) : [])];
+  return {
+    comprou,
+    vendeu: todas(/vendeu (.+?), que perdia/g),
+    filiais,
+    obras: levou && !/para comprar a concorrente|para uma filial/.test(t) ? 1 : /(?:mandou|construiu) /.test(t) ? 1 : 0,
+    negados: t.includes(' e ouviu não: ') ? 1 : 0,
+  };
+}
+
+const lista = (x: readonly string[]): string => (x.length < 2 ? (x[0] ?? '') : `${x.slice(0, -1).join(', ')} e ${x.at(-1)}`);
+
+/** Os anos do grupo numa frase: o que entrou, o que saiu, as obras. Sem nada disso, diz só que as diretorias cuidaram. */
+function fraseDoGrupo(grupo: readonly Entrada[]): string {
+  const n = grupo.map(novidadesDe);
+  const [comprou, vendeu, filiais] = [n.flatMap((x) => x.comprou), n.flatMap((x) => x.vendeu), n.flatMap((x) => x.filiais)];
+  const obras = n.reduce((s, x) => s + x.obras, 0);
+  const negados = n.reduce((s, x) => s + x.negados, 0);
+  const fatos = [
+    comprou.length > 0 && `comprou ${lista([...new Set(comprou)])}`,
+    vendeu.length > 0 && `vendeu ${lista(vendeu)}`,
+    filiais.length > 0 && `abriu ${filiais.length === 1 ? 'uma filial' : 'filiais'} ${lista([...new Set(filiais)])}`,
+    obras > 0 && `fez ${obras === 1 ? 'uma obra' : `${obras} obras`}`,
+  ].filter((x): x is string => typeof x === 'string');
+  const de = grupo[0]!.idade;
+  const ate = grupo.at(-1)!.idade;
+  const quando = de === ate ? 'Sem você' : `Dos ${de} aos ${ate}, sem você`;
+  const recusa = negados > 0 ? ` A dupla do valor negou ${negados === 1 ? 'um pedido' : `${negados} pedidos`}.` : '';
+  return fatos.length > 0 ? `${quando}, o grupo ${lista(fatos)}.${recusa}` : `${de === ate ? 'As' : `Dos ${de} aos ${ate}, as`} diretorias cuidaram do grupo sem você, sem nada de novo.${recusa}`;
+}
+
 /**
- * Num grupo grande, cada diretoria lançava a linha dela, e um ano da vida virava dez parágrafos de relatório. As decisões
- * do mesmo ano (duas ou mais) viram uma linha, no lugar da primeira. O livro não muda: cada decisão continua lá, com a
- * causa dela. Devolve o resumo pelo id da primeira entrada e os ids das que ele guarda.
+ * Num grupo grande, cada diretoria lançava a linha dela, e um ano da vida virava dez parágrafos de relatório; depois,
+ * uma linha por ano, igual à do ano anterior, por quarenta anos. Agora as decisões se juntam até haver o que contar (uma
+ * empresa que entrou ou saiu, uma filial) ou até passarem `ANOS_DE_ROTINA` anos, e a linha diz o que foi (I-473). O livro
+ * não muda: cada decisão continua lá, com a causa dela. Devolve o resumo pelo id da entrada em que ele aparece e os ids
+ * das que ele guarda.
  */
 export function resumirDiretorias(historico: readonly Entrada[]): { resumos: Map<number, AnoDasDiretorias>; dentro: Set<number> } {
   const resumos = new Map<number, AnoDasDiretorias>();
   const dentro = new Set<number>();
   const porAno = new Map<number, Entrada[]>();
   for (const h of historico) if (h.ref && DAS_DIRETORIAS.has(h.ref) && visivel(h)) porAno.set(h.ano, [...(porAno.get(h.ano) ?? []), h]);
-  for (const grupo of porAno.values()) {
-    if (grupo.length < 2) continue;
-    const primeira = grupo[0]!;
-    for (const h of grupo.slice(1)) dentro.add(h.id);
-    const guardado = anosDasDiretorias.get(primeira);
-    if (guardado?.n === grupo.length) {
-      resumos.set(primeira.id, guardado.ano);
+  let guardadas: Entrada[] = [];
+  let ultima: number | undefined;
+  for (const [ano, doAno] of porAno) {
+    guardadas.push(...doAno);
+    const novidade = doAno.some((h) => {
+      const x = novidadesDe(h);
+      return x.comprou.length + x.vendeu.length + x.filiais.length > 0;
+    });
+    if (!novidade && ultima !== undefined && ano - ultima < ANOS_DE_ROTINA) {
+      for (const h of doAno) dentro.add(h.id);
       continue;
     }
-    const empresas = grupo.filter((h) => h.ref === 'conselho:decidiu');
-    const pedidos = empresas.filter((h) => h.texto.includes('pediu à dupla do valor'));
-    const sim = pedidos.filter((h) => h.texto.includes(' e levou: ')).length;
-    const nao = pedidos.length - sim;
-    const quem = empresas.length === 0 ? 'A dupla do valor cuidou' : empresas.length === 1 ? 'Uma diretoria cuidou' : `${empresas.length} diretorias cuidaram`;
-    const resposta = pedidos.length === 0 ? '' : ` A dupla do valor ${[sim > 0 && `aprovou ${sim === 1 ? 'um pedido' : `${sim} pedidos`}`, nao > 0 && `negou ${nao === 1 ? (sim > 0 ? 'um' : 'um pedido') : sim > 0 ? nao : `${nao} pedidos`}`].filter(Boolean).join(' e ')}.`;
-    const ano: AnoDasDiretorias = {
-      entrada: { ...primeira, texto: `${quem} do grupo sem você.${resposta}`, mudancas: grupo.flatMap((h) => h.mudancas ?? []) },
-      detalhes: grupo.map((h) => h.texto),
+    ultima = ano;
+    const grupo = guardadas;
+    guardadas = [];
+    const ancora = doAno[0]!;
+    for (const h of doAno.slice(1)) dentro.add(h.id);
+    // Uma decisão só fica como está.
+    if (grupo.length < 2) continue;
+    const guardado = anosDasDiretorias.get(ancora);
+    if (guardado?.n === grupo.length) {
+      resumos.set(ancora.id, guardado.ano);
+      continue;
+    }
+    const varios = grupo[0]!.idade !== ancora.idade;
+    const feito: AnoDasDiretorias = {
+      entrada: { ...ancora, texto: fraseDoGrupo(grupo), mudancas: grupo.flatMap((h) => h.mudancas ?? []) },
+      detalhes: grupo.map((h) => (varios ? `Aos ${h.idade}: ${h.texto}` : h.texto)),
     };
-    anosDasDiretorias.set(primeira, { n: grupo.length, ano });
-    resumos.set(primeira.id, ano);
+    anosDasDiretorias.set(ancora, { n: grupo.length, ano: feito });
+    resumos.set(ancora.id, feito);
   }
   return { resumos, dentro };
 }

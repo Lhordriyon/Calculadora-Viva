@@ -2,7 +2,7 @@
   {
     "id": "reencontro_da_turma",
     "idade": [45, 80],
-    "peso": 58,
+    "peso": 61,
     "texto": "Alguém criou o grupo \"Turma de [formatura|escola|faculdade] — 30 anos\" e marcou um reencontro num restaurante com nome em inglês. Metade da turma ficou careca; a outra metade, coach.",
     "resumo": "foi chamad{o|a} para o reencontro de trinta anos da turma",
     "escolhas": [
@@ -36,7 +36,7 @@
     "id": "namorar_depois_dos_60",
     "idade": [56, 88],
     "condicoes": { "semMarcas": ["namoro"], "algumaMarca": ["viuvo", "separado"] },
-    "peso": 160,
+    "peso": 200,
     "texto": "Os filhos dos amigos instalaram um aplicativo de namoro no seu celular \"só para ver\". A foto de perfil é de um casamento de quinze anos atrás, e já tem três mensagens esperando.",
     "resumo": "pensou em namorar de novo depois dos sessenta",
     "escolhas": [
@@ -101,7 +101,7 @@
       "algumaMarca": ["ator.cantiga_de_ninar", "ator.bolo_de_sabado"],
       "semMarcas": ["ator.rompido"]
     },
-    "peso": 2500,
+    "peso": 2600,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Férias escolares: {ator} quer deixar a criança com você \"só por duas semanas\". Já mandou a lista de alergias, o horário da tela e um aviso: \"não pode refrigerante\".",
@@ -137,7 +137,7 @@
     "id": "mudar_para_a_praia",
     "idade": [55, 85],
     "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia"], "lugar.litoral": false },
-    "peso": 41,
+    "peso": 46,
     "trechos": {
       "de_quem": [
         { "se": { "marcas": ["pai_mae"] }, "texto": "dos filhos" },

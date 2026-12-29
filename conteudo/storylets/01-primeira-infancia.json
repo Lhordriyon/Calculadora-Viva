@@ -2,7 +2,7 @@
   {
     "id": "vacina_no_posto",
     "idade": [1, 2],
-    "peso": 1.1,
+    "peso": 1,
     "texto": "Campanha de vacinação no posto de saúde. A fila dá a volta no quarteirão, e o boneco da campanha acena para todo mundo, inclusive para quem chora.",
     "resumo": "foi {levado|levada} à campanha de vacinação",
     "trechos": {

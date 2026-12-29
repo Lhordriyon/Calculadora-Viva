@@ -11,7 +11,7 @@
         "min": 2
       }
     },
-    "peso": 100,
+    "peso": 110,
     "texto": "A obra do governo chegou à sua rua: esgoto novo, calçada nova e uma retroescavadeira às seis da manhã, todo dia, menos quando combinam.",
     "resumo": "viveu meses com a rua em obra",
     "escolhas": [
@@ -62,7 +62,7 @@
         "max": 0
       }
     },
-    "peso": 250,
+    "peso": 260,
     "texto": "A obra do viaduto parou. A pista sobe, faz uma curva bonita e termina no ar, com um cone de cada lado.",
     "resumo": "viu a obra do bairro parar pela metade",
     "escolhas": [
@@ -152,7 +152,7 @@
         "max": 0
       }
     },
-    "peso": 23,
+    "peso": 27,
     "texto": "Com a fiscalização frouxa, a fábrica perto de casa trocou o filtro por uma promessa. À tarde, o bairro inteiro sente o cheiro.",
     "resumo": "viveu com a fumaça da fábrica",
     "escolhas": [
@@ -211,7 +211,7 @@
         "min": 1
       }
     },
-    "peso": 130,
+    "peso": 210,
     "texto": "A lei nova garantiu dois domingos de folga por mês. O chefe leu em voz alta, como quem lê bula.",
     "resumo": "ganhou dois domingos de folga por mês",
     "escolhas": [

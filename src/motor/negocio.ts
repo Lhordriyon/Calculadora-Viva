@@ -657,7 +657,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       const corte = (emp.n['capacidade'] ?? 0) * op.fracao;
       mudarCapacidade(e, c, reg, emp, -corte, 'corte');
       somar(e, reg, id, 'caixa', corte * eco.giro * VALOR_DE_VENDA_DOS_ATIVOS, 'venda_de_ativos', 'mercado');
-      return { texto: `${nomeDaEmpresa} fechou ${Math.round(op.fracao * 100)}% da estrutura e vendeu o que dava. A demissão saiu na sexta.`, resumo: `cortou ${Math.round(op.fracao * 100)}% de ${nomeDaEmpresa}` };
+      return { texto: `${nomeDaEmpresa} fechou ${Math.round(op.fracao * 100)}% da estrutura e vendeu o que dava. A demissão saiu na sexta.`, resumo: `cortou ${Math.round(op.fracao * 100)}% da estrutura de ${nomeDaEmpresa}` };
     }
     case 'emprestimo':
       somar(e, reg, id, 'caixa', op.valor, 'credito', 'banco');

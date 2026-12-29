@@ -3,7 +3,7 @@
     "id": "primeiro_cupom",
     "idade": [18, 95],
     "condicoes": { "titulos": { "min": 1000 } },
-    "peso": 70,
+    "peso": 140,
     "texto": "O extrato mostrou um crédito do Tesouro Nacional: o cupom dos {eu.titulos} que você emprestou ao governo. Dinheiro que entrou sem você levantar da cama. [Você conferiu três vezes se não era golpe.|Seu pai disse que isso é coisa de aposentado.]",
     "resumo": "recebeu o primeiro cupom do Tesouro",
     "escolhas": [

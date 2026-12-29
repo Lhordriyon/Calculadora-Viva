@@ -5,7 +5,7 @@
       22,
       90
     ],
-    "peso": 3200,
+    "peso": 15000,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -119,7 +119,7 @@
       22,
       90
     ],
-    "peso": 1100,
+    "peso": 1200,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -340,7 +340,7 @@
       24,
       85
     ],
-    "peso": 1100,
+    "peso": 1300,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {
@@ -937,7 +937,7 @@
       22,
       90
     ],
-    "peso": 1500,
+    "peso": 2300,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {

@@ -181,7 +181,7 @@
     "id": "lista_dos_mais_ricos", "situacao": "posses",
     "idade": [25, 95],
     "condicoes": { "patrimonio": { "min": 1000000000 } },
-    "peso": 4600,
+    "peso": 15000,
     "texto": "Uma revista de negócios pôs você na lista dos mais ricos do país, com uma foto sua de oito anos atrás e um patrimônio estimado de {patrimonio}.",
     "resumo": "entrou na lista dos mais ricos do país",
     "escolhas": [
@@ -279,7 +279,7 @@
     "id": "time_a_venda", "situacao": "posses",
     "idade": [35, 85],
     "condicoes": { "patrimonio": { "min": 300000000 } },
-    "peso": 2500,
+    "peso": 3500,
     "texto": "O time de futebol da sua cidade virou SAF e está à venda. A torcida já pichou o seu nome no muro do estádio, com carinho, por enquanto.",
     "resumo": "pensou em comprar o time de futebol da cidade",
     "escolhas": [
@@ -321,7 +321,7 @@
     "id": "holding_da_familia",
     "idade": [30, 80],
     "condicoes": { "classe_origem": { "min": 6 }, "irmaos": { "min": 1 } },
-    "peso": 2800,
+    "peso": 8400,
     "texto": "Os irmãos querem vender a parte da família na holding para um fundo estrangeiro. O preço é ótimo; o voto que desempata é o seu.",
     "resumo": "teve o voto decisivo sobre vender a holding da família",
     "escolhas": [

@@ -53,7 +53,7 @@
     ]
   },
   {
-    "id": "paparazzi_real", "peso": 5800,
+    "id": "paparazzi_real", "peso": 15000,
     "idade": [16, 26],
     "condicoes": { "algumaMarca": ["principe", "herdeiro_regime"] },
     "texto": "Uma foto sua numa festa, de madrugada, está na capa de todos os portais. O texto da manchete é pior que a foto.",
@@ -266,7 +266,7 @@
     "valores": { "preco": 2000000 },
     "idade": [30, 99],
     "condicoes": { "marcaHa": [{ "marca": "monarca", "min": 10, "max": 30 }], "cargo": "rei" },
-    "peso": 12000,
+    "peso": 15000,
     "texto": "Dez anos de reinado. O povo quer festa; o tesouro quer economia; você quer as duas coisas e um cochilo.",
     "resumo": "comemorou os dez anos de reinado",
     "escolhas": [
@@ -553,7 +553,7 @@
   },
   {
     "id": "teste_por_indicacao",
-    "peso": 4600,
+    "peso": 9400,
     "idade": [16, 24],
     "condicoes": { "marcas": ["filho_de_famoso"], "carreira": "" },
     "texto": "Uma diretora de elenco liga: tem um papel na próxima novela, e o seu sobrenome ajuda muito. Os colegas de teatro que fazem teste há anos ficaram sabendo.",
@@ -687,7 +687,7 @@
   },
   {
     "id": "cargo_no_gabinete",
-    "peso": 14000,
+    "peso": 15000,
     "idade": [18, 30],
     "condicoes": { "marcas": ["filho_de_politico"] },
     "texto": "Tem uma vaga de assessor{|a} no gabinete de um aliado da família. Salário bom, ponto flexível e ninguém pergunta o que você faz.",
@@ -769,7 +769,7 @@
     ]
   },
   {
-    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 1700,
+    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 1900,
     "ator": ["mae", "pai"],
     "idade": [20, 40],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"], "empresa.valor": false },
@@ -881,7 +881,7 @@
   },
   {
     "id": "naturalizacao",
-    "peso": 1400,
+    "peso": 2300,
     "idade": [16, 30],
     "condicoes": { "marcas": ["filho_de_imigrantes"] },
     "texto": "Os papéis da naturalização dos seus pais finalmente saíram. A cerimônia é sexta-feira, com hino e bandeira, e a família quer você lá de roupa nova.",
@@ -963,11 +963,11 @@
         }
       }
     ],
-    "peso": 3400
+    "peso": 5600
   },
   {
     "id": "anos_depois_do_poder",
-    "peso": 6200, "idade": [25, 99],
+    "peso": 15000, "idade": [25, 99],
     "condicoes": { "algumaMarca": ["abdicou", "redemocratizou", "exilado", "ex_ditador"] },
     "texto": "Anos depois, um documentário sobre a sua família estreia num canal de streaming. Pedem uma entrevista: você conta a sua versão ou deixa os outros contarem?",
     "resumo": "contou a própria versão da história da família",
@@ -1046,7 +1046,7 @@
   {
     "id": "acusado_de_nepotismo",
     "idade": [18, 60],
-    "peso": 7100,
+    "peso": 7400,
     "condicoes": { "marcas": ["nepotismo"], "fama": { "min": 15 } },
     "texto": "Uma reportagem lista todos os papéis, vagas e contratos que você conseguiu por causa do sobrenome. A hashtag está em primeiro lugar.",
     "resumo": "foi acusad{o|a} de nepotismo",

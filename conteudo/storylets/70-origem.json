@@ -99,7 +99,7 @@
   },
   {
     "id": "cursinho_comunitario",
-    "peso": 29,
+    "peso": 42,
     "idade": [16, 19],
     "condicoes": { "classe_origem": { "max": 2 }, "semMarcas": ["cursando", "formado"] },
     "texto": "Um cursinho popular abriu inscrições no centro comunitário: professores voluntários, apostila xerocada e aula à noite.",
@@ -125,7 +125,7 @@
   },
   {
     "id": "intercambio_pago",
-    "peso": 62,
+    "peso": 65,
     "idade": [15, 19],
     "condicoes": { "classe_origem": { "min": 3 }, "mae.vivo": true, "mae.dinheiro": { "min": 80000 }, "semMarcas": ["fala_ingles"] },
     "texto": "{mae} acha que um ano fora vai te fazer bem. \"Inglês fluente, maturidade, currículo.\" O pacote de intercâmbio custa o preço de um carro.",
@@ -283,7 +283,7 @@
     "id": "herdeiro_gastao",
     "idade": [20, 45],
     "condicoes": { "classe_origem": { "min": 4 }, "patrimonio": { "min": 150000 } },
-    "peso": 500,
+    "peso": 520,
     "texto": "Com o dinheiro da família por trás, a vida ficou fácil demais: [camarote toda semana|um carro esportivo por ano|uma lancha com o seu nome]. Um amigo de infância comenta que você está gastando como se não houvesse amanhã.",
     "resumo": "gastou como herdeir{o|a}",
     "escolhas": [
@@ -478,7 +478,7 @@
     ]
   },
   {
-    "id": "sair_de_casa_cedo", "peso": 63,
+    "id": "sair_de_casa_cedo", "peso": 130,
     "idade": [16, 19],
     "condicoes": { "familia": "conflituosa", "semMarcas": ["independente"] },
     "texto": "Em casa, cada jantar vira briga. Um amigo oferece o quarto dos fundos por um preço camarada.",
@@ -583,7 +583,7 @@
   },
   {
     "id": "negocio_em_crise",
-    "peso": 6400,
+    "peso": 13000,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "id": "festa_surpresa", "peso": 41,
+    "id": "festa_surpresa", "peso": 74,
     "idade": [15, 70],
     "condicoes": { "familia": "acolhedora", "mae.vivo": true },
     "repetivel": true,
@@ -758,7 +758,7 @@
   },
   {
     "id": "aprovado_concurso_estudo",
-    "peso": 1000,
+    "peso": 1600,
     "idade": [20, 58],
     "condicoes": { "concurso": { "min": 3 }, "semMarcas": ["servidor"] },
     "repetivel": true,
@@ -956,7 +956,7 @@
     ]
   },
   {
-    "id": "aluguel_caro", "peso": 2500,
+    "id": "aluguel_caro", "peso": 4100,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
     "texto": "O aluguel em {cidade} subiu de novo. O que você paga num quarto daria uma casa inteira no interior.",
@@ -989,7 +989,7 @@
     ]
   },
   {
-    "id": "recaida_cigarro", "peso": 5500,
+    "id": "recaida_cigarro", "peso": 8000,
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
@@ -1015,7 +1015,7 @@
     ]
   },
   {
-    "id": "reencontro_amigo_brigado", "peso": 8100,
+    "id": "reencontro_amigo_brigado", "peso": 15000,
     "idade": [30, 80],
     "condicoes": { "marcas": ["brigou_com_amigo"] },
     "texto": "Num enterro de um conhecido em comum, você encontrou o ex-sócio com quem brigou feio. Ele está mais velho e parece cansado.",
@@ -1069,7 +1069,7 @@
     ]
   },
   {
-    "id": "lembranca_primeiro_amor", "peso": 3200,
+    "id": "lembranca_primeiro_amor", "peso": 6900,
     "onde": "qualquer",
     "idade": [25, 90],
     "condicoes": { "marcas": ["primeiro_amor"], "paixao.vinculo": { "min": 20 } },
@@ -1116,7 +1116,7 @@
     "id": "investimento_furado",
     "idade": [28, 80],
     "condicoes": { "patrimonio": { "min": 300000 } },
-    "peso": 37,
+    "peso": 47,
     "texto": "Um conhecido do clube te chamou para um fundo \"exclusivo\" que rende o dobro do mercado. Ele mostra o próprio extrato no celular, com o dedo cobrindo metade da tela.",
     "resumo": "foi chamad{o|a} para um investimento bom demais para ser verdade",
     "escolhas": [
@@ -1148,7 +1148,7 @@
     "id": "oportunidade_de_negocio",
     "idade": [24, 55],
     "condicoes": { "semMarcas": ["empreendedor", "socio"] },
-    "peso": 62,
+    "peso": 74,
     "texto": "Um conhecido quer abrir [uma hamburgueria artesanal|uma loja de açaí|uma empresa de energia solar|um aplicativo de entrega de marmita] e precisa de um sócio. \"Não tem como dar errado\", ele diz, o que sempre preocupa.",
     "resumo": "teve a chance de virar sócio num negócio",
     "escolhas": [

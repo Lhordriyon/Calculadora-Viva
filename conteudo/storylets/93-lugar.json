@@ -11,7 +11,7 @@
         "min": 4
       }
     },
-    "peso": 51,
+    "peso": 73,
     "texto": "Chegou um envelope de papel grosso, com o seu nome escrito à mão: o clube mais fechado da cidade convida você para sócio. A joia custa o preço de um carro; [o almoço de domingo não tem preço no cardápio|a piscina tem mais funcionário do que banhista|o estatuto proíbe falar de dinheiro, que é o assunto de todas as mesas].",
     "resumo": "recebeu o convite do clube mais fechado da cidade",
     "escolhas": [
@@ -354,7 +354,7 @@
       ],
       "empresa.valor": true
     },
-    "peso": 13000,
+    "peso": 15000,
     "texto": "O ministro da Economia ligou: o governo quer anunciar um investimento do grupo no mesmo discurso em que vai falar do PIB. [A assessoria já mandou o rascunho com o seu nome em negrito|O fotógrafo oficial quer vocês dois de capacete numa obra|A oposição já marcou entrevista para o dia seguinte].",
     "resumo": "foi chamad{o|a} pelo governo para anunciar um investimento do grupo",
     "escolhas": [
@@ -399,7 +399,7 @@
         "min": 7
       }
     },
-    "peso": 4600,
+    "peso": 14000,
     "texto": "Desde que o seu nome saiu entre os bilionários do país, a portaria anota a placa de todo carro parado na rua. [Um desconhecido perguntou na padaria se você era você|A escola dos sobrinhos pediu uma reunião sobre segurança|O seu horário de academia apareceu num fórum da internet].",
     "resumo": "sentiu o peso de estar entre os bilionários do país",
     "escolhas": [
@@ -450,7 +450,7 @@
         "min": 7
       }
     },
-    "peso": 3500,
+    "peso": 10000,
     "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar. [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|O porteiro passou a chamar você de doutor{|a}, e ninguém no prédio é doutor].",
     "resumo": "viu a fortuna passar de um bilhão de reais",
     "escolhas": [
@@ -503,7 +503,7 @@
       },
       "pais.mais_rico": true
     },
-    "peso": 19,
+    "peso": 21,
     "repetivel": true,
     "intervalo": 15,
     "texto": "{pais.mais_rico}, a pessoa mais rica do país, deu entrevista no horário nobre: [o segredo é acordar às quatro e tomar banho gelado|começou do zero, com um empréstimo pequeno do pai|o problema do Brasil é que ninguém quer trabalhar|reclamou do imposto e do sinal de internet no iate]. [Na padaria, ninguém comentou outra coisa|O seu tio mandou o vídeo três vezes no grupo da família|O apresentador riu de tudo, até do que não era piada].",
@@ -552,7 +552,7 @@
       },
       "pais.maior_empresa": true
     },
-    "peso": 30,
+    "peso": 45,
     "texto": "A maior empresa do país, {pais.maior_empresa}, vai abrir uma unidade na sua cidade. [A prefeitura já fala em mil vagas|O aluguel do bairro subiu antes de a obra começar|O seu primo já mandou o currículo duas vezes, para garantir].",
     "resumo": "viu a maior empresa do país chegar à cidade",
     "escolhas": [
@@ -607,7 +607,7 @@
       },
       "pais.mais_rico": true
     },
-    "peso": 3100,
+    "peso": 15000,
     "texto": "{pais.mais_rico}, a pessoa mais rica do país, mandou um recado pelo advogado: quer comprar {empresa}. [O almoço foi marcado num restaurante sem cardápio|A proposta veio numa pasta de couro com as suas iniciais|O advogado disse que a oferta vale até sexta].",
     "resumo": "recebeu a proposta da pessoa mais rica do país pela empresa",
     "escolhas": [

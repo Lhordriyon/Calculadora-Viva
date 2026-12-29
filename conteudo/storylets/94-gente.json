@@ -610,7 +610,7 @@
       "empresa.valor": true,
       "semMarcas": ["passou_o_comando"]
     },
-    "peso": 2500,
+    "peso": 8500,
     "texto": "Você já tem idade para passar o comando d{empresa:o|a} {empresa}. {filho}, que trabalha lá há anos, espera a conversa; o conselho também.",
     "resumo": "pensou em passar o comando da empresa para {filho}",
     "escolhas": [
@@ -671,7 +671,7 @@
     "id": "greve_dos_onibus",
     "idade": [16, 70],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado", "carro"] },
-    "peso": 140,
+    "peso": 150,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Greve de ônibus. A cidade amanheceu com fila de aplicativo, bicicleta alugada esgotada e o chefe perguntando no grupo \"quem vai conseguir vir?\".",
@@ -824,7 +824,7 @@
     "id": "vaquinha_do_vizinho",
     "condicoes": { "patrimonio": { "max": 20000000 } },
     "idade": [18, 90],
-    "peso": 28,
+    "peso": 51,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Um vizinho do bairro [perdeu a casa num incêndio|precisa de uma cirurgia|vai tentar uma vaga na seleção de vôlei] e abriu uma vaquinha. O link chegou no grupo da rua com um coração.",

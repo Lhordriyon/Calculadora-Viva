@@ -163,7 +163,7 @@
     "id": "dolar_virou_salario",
     "idade": [22, 70],
     "condicoes": { "marcas": ["salario_em_dolar"], "pais.cambio": { "min": 6 }, "semMarcas": ["aposentado"] },
-    "peso": 8700,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Dólar a {pais.cambio}: o seu salário em dólar virou assunto do almoço de domingo. [Um primo pediu empréstimo.|A sua mãe pergunta se é legal.|O vizinho quer saber onde se inscreve.]",
@@ -328,7 +328,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 4100,
+    "peso": 15000,
     "texto": "O acordo com os {ator.paises} abriu mercado: a sua firma começou a vender {ator.produtos} para lá, e [o chefe aprendeu duas palavras na língua deles|chegou um contêiner de pedidos|a planilha ganhou uma coluna em dólar].",
     "resumo": "viu o acordo de fora abrir mercado para a firma",
     "escolhas": [
@@ -405,7 +405,7 @@
     "id": "saudade_de_la",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "viajou_para_fora", "min": 3, "max": 20 }] },
-    "peso": 4000,
+    "peso": 7400,
     "texto": "Anos depois da viagem para fora, você ainda [conta a história do metrô em toda festa|tem o ímã na geladeira|compara o café de lá com o daqui, sempre em desvantagem para o de lá].",
     "resumo": "lembrou da viagem para fora",
     "escolhas": [
@@ -464,7 +464,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 25 } },
-    "peso": 2500,
+    "peso": 11000,
     "repetivel": true,
     "intervalo": 6,
     "texto": "A cúpula internacional deste ano é em {ator.cidade}, e o anfitrião quer [uma foto apertando a sua mão|o seu apoio numa votação que ninguém entende|que o Brasil compre mais {ator.produtos} deles].",
@@ -501,7 +501,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 30 } },
-    "peso": 2500,
+    "peso": 11000,
     "texto": "O embaixador que fala pelos {ator.paises} pede uma audiência e um favor: [tarifa menor para os produtos deles|que o Brasil vote com eles no conselho internacional|uma base de pesquisa no litoral, \"só para ciência\"].",
     "resumo": "recebeu um pedido de um embaixador",
     "escolhas": [
@@ -585,7 +585,7 @@
     "id": "guerra_comercial",
     "idade": [30, 95],
     "condicoes": { "pais.governo": "voce", "federacao.relacao": { "min": 30 }, "celeste.relacao": { "min": 30 } },
-    "peso": 5900,
+    "peso": 15000,
     "tensao": 2,
     "texto": "Os Estados Unidos e a China entraram em guerra comercial, e cada um puxou o seu bloco: o USMCA compra o aço do Brasil; a OCX, a soja. Os dois querem você do lado deles. O telefone toca de hora em hora, em dois fusos.",
     "resumo": "viu duas potências disputarem o Brasil",
@@ -625,7 +625,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 1000,
+    "peso": 1600,
     "texto": "Com a tarifa alta na fronteira, [a fábrica da cidade voltou a contratar|o importado sumiu da prateleira|a peça que vinha de fora agora custa o dobro]. No seu trabalho, isso virou [hora extra|corte de custos|assunto de toda reunião].",
     "resumo": "sentiu a fronteira fechada no trabalho",
     "escolhas": [

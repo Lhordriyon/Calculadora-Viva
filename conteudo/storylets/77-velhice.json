@@ -384,7 +384,7 @@
       73,
       97
     ],
-    "peso": 29,
+    "peso": 39,
     "tensao": 2,
     "condicoes": {
       "algumaMarca": [
@@ -689,7 +689,7 @@
       70,
       99
     ],
-    "peso": 730,
+    "peso": 2600,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -745,7 +745,7 @@
       71,
       99
     ],
-    "peso": 18,
+    "peso": 21,
     "tensao": 2,
     "condicoes": {
       "semMarcas": [
@@ -1342,7 +1342,7 @@
       68,
       96
     ],
-    "peso": 20,
+    "peso": 24,
     "tensao": 2,
     "texto": "O ônibus de excursão para a cidade onde você nasceu sai às seis. São onze horas de estrada, com parada para banheiro a cada duas, votadas em assembleia.",
     "resumo": "pensou em voltar à cidade onde nasceu",
@@ -1409,7 +1409,7 @@
       78,
       100
     ],
-    "peso": 23,
+    "peso": 29,
     "tensao": 2,
     "texto": "Fizeram uma lista do que você não deve mais fazer. Está na geladeira, com ímã: escada, sal, vinho, discussão, banho frio, dança. Faltou o item sete, e deixaram a linha em branco.",
     "resumo": "leu a lista do que não devia mais fazer",
@@ -1460,7 +1460,7 @@
       67,
       93
     ],
-    "peso": 23,
+    "peso": 31,
     "tensao": 2,
     "texto": "No verso de uma conta de luz, você escreveu: \"o que eu ainda não fiz\". Pensou que seria uma lista triste. Deu três itens, e dois são possíveis.",
     "resumo": "escreveu o que ainda não tinha feito",
@@ -1511,7 +1511,7 @@
       66,
       95
     ],
-    "peso": 20,
+    "peso": 24,
     "tensao": 2,
     "texto": "A prefeitura quer derrubar a praça para fazer um estacionamento. Os mais velhos da rua foram chamados para \"tirar a foto\". Alguém deixou um microfone ligado.",
     "resumo": "foi chamad{o|a} para posar na obra que derrubaria a praça",
@@ -1712,7 +1712,7 @@
       67,
       99
     ],
-    "peso": 1600,
+    "peso": 2600,
     "tensao": 2,
     "condicoes": {
       "marcas": [

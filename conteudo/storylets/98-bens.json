@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "shopping_lotado", "situacao": "posses", "peso": 14000,
+    "id": "shopping_lotado", "situacao": "posses", "peso": 15000,
     "idade": [25, 99],
     "condicoes": { "marcas": ["shopping"] },
     "texto": "Natal no seu shopping: estacionamento lotado, fila no cinema e um lojista histórico pedindo desconto no aluguel para não fechar.",
@@ -240,7 +240,7 @@
     ]
   },
   {
-    "id": "safra_ou_geada", "situacao": "posses", "peso": 1500,
+    "id": "safra_ou_geada", "situacao": "posses", "peso": 1900,
     "idade": [20, 99],
     "condicoes": { "marcas": ["fazenda"] },
     "repetivel": true,
@@ -295,7 +295,7 @@
   },
   {
     "id": "moto_na_chuva",
-    "peso": 540,
+    "peso": 600,
     "idade": [18, 70],
     "condicoes": { "marcas": ["moto"] },
     "repetivel": true,
@@ -385,7 +385,7 @@
   },
   {
     "id": "helicoptero_no_teto", "situacao": "posses",
-    "peso": 8400, "idade": [20, 99],
+    "peso": 15000, "idade": [20, 99],
     "condicoes": { "marcas": ["helicoptero"] },
     "repetivel": true,
     "intervalo": 4,
@@ -493,7 +493,7 @@
     ]
   },
   {
-    "id": "leilao_da_obra", "situacao": "posses", "peso": 2500,
+    "id": "leilao_da_obra", "situacao": "posses", "peso": 10000,
     "idade": [25, 99],
     "condicoes": { "marcas": ["obra_de_arte"] },
     "texto": "Uma casa de leilões estrangeira avalia a sua obra de arte pelo triplo do que você pagou. Um museu público quer a mesma obra emprestada por dois anos.",

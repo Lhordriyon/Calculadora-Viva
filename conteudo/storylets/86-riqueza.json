@@ -3,7 +3,7 @@
     "id": "alavancagem",
     "idade": [30, 70],
     "condicoes": { "marcas": ["pais.expansao"], "patrimonio": { "min": 800000 } },
-    "peso": 220,
+    "peso": 400,
     "texto": "Com a economia aquecida, um gestor de fala mansa sugere \"alavancar\": pegar dinheiro emprestado contra os seus investimentos para dobrar a aposta. Ele usa a palavra \"oportunidade\" sete vezes.",
     "resumo": "foi convidad{o|a} a alavancar os investimentos",
     "escolhas": [
@@ -92,7 +92,7 @@
       "renda": { "max": 150000 },
       "semMarcas": ["herdeiro_negocio", "padrao_alto"]
     },
-    "peso": 710,
+    "peso": 790,
     "texto": "Você cresceu com [motorista|casa de praia|viagem duas vezes por ano] e se acostumou. Só que agora quem paga a conta é você, e a conta não fecha com o que você ganha.",
     "resumo": "teve que decidir o padrão de vida que conseguia bancar",
     "escolhas": [

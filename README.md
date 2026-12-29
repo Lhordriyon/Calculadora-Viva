@@ -36,8 +36,9 @@ Você achou incoerências jogando. Consertei cada uma, joguei dezesseis vidas in
 - **A prova da faculdade sempre chega.** Em uma vida em cada três ela nunca acontecia. O primeiro voto e a festa dos oitenta também têm o ano deles.
 - **Cada notícia com a sua causa.** Um bom ano lá fora não é mais contado como crise.
 - **Quem sonha governar é chamado.** A chapa de vereador, a prefeitura, o palácio do estado e a Presidência chegam no ano da eleição, e quem se elege tem cena de governo: a fila da creche, a verba que só paga uma obra.
-- **O mundo tem a vez dele.** Uma vida adulta via 4 das 615 cenas do mundo, porque todas as outras passavam na frente. Agora vê perto de 8, e as histórias quase invisíveis caíram de 541 para 214.
+- **O mundo tem a vez dele.** As outras filas passavam na frente, e as histórias da rua quase não vinham. As quase invisíveis caíram de 541 para 265.
 - **Quem herda manda no que herdou.** Com a mãe ou o pai vivo, a herança dividia as ações, e o grupo ficava sem dono por trinta anos, sem ninguém avisar. Agora a família assina um acordo e vota com você. Quando essa pessoa morre, as ações voltam.
+- **O grupo só aparece quando tem novidade.** A linha "as diretorias cuidaram do grupo" saía todo ano. Agora ela diz o que o grupo comprou, vendeu ou construiu.
 - **A empresa com fila cresce.** A obra é julgada pelo que vai render, e não pela média da empresa. Quem já tem oito unidades amplia as que tem.
 - **O que fechou, fechou.** A engenheira da empresa que não existe mais não pede demissão, e o pai que foi embora não reclama do seu jeito de falar.
 - **Remédio tem preço de remédio.** Na velhice de quem tinha muito, a conta chegava a trilhões por ano.

@@ -43,7 +43,7 @@
     "id": "joelho_da_pelada",
     "idade": [28, 65],
     "condicoes": { "marcaHa": [{ "marca": "pelada", "min": 3 }] },
-    "peso": 2600,
+    "peso": 13000,
     "texto": "Numa dividida boba na pelada, o joelho fez um barulho que ninguém quer ouvir. O ortopedista olha a ressonância e pergunta, sem levantar os olhos: \"quantos anos você tem mesmo?\"",
     "resumo": "machucou o joelho na pelada",
     "escolhas": [
@@ -83,7 +83,7 @@
     "id": "vizinho_barulhento",
     "idade": [22, 85],
     "condicoes": { "lugar.capital": true },
-    "peso": 62,
+    "peso": 65,
     "texto": "O vizinho de cima descobriu a caixa de som [e o sertanejo|e o funk|e o pagode|e o karaokê] numa terça às duas da manhã. O grupo do prédio já tem quarenta mensagens e nenhuma solução.",
     "resumo": "teve um vizinho barulhento",
     "escolhas": [
@@ -122,7 +122,7 @@
     "id": "assembleia_do_predio",
     "idade": [25, 85],
     "condicoes": { "marcas": ["reclamou_condominio"], "semMarcas": ["sindico"] },
-    "peso": 1600,
+    "peso": 3000,
     "texto": "Na assembleia do condomínio, ninguém quis ser síndico. Alguém lembrou que você \"entende de regimento\" desde o e-mail do vizinho. Todos os olhos viraram para você.",
     "resumo": "foi indicad{o|a} para síndic{o|a} do prédio",
     "escolhas": [
@@ -148,7 +148,7 @@
     "id": "obra_do_predio",
     "idade": [25, 90],
     "condicoes": { "marcas": ["sindico"] },
-    "peso": 2500,
+    "peso": 4000,
     "texto": "Como síndic{o|a}, você precisa decidir a obra da [fachada|garagem|caixa d'água|piscina que ninguém usa]. O orçamento mais barato é de um primo do porteiro; o mais caro tem logotipo e capacete branco.",
     "resumo": "teve que decidir a obra do prédio como síndic{o|a}",
     "escolhas": [
@@ -188,7 +188,7 @@
     "id": "amigo_pede_dinheiro",
     "idade": [24, 75],
     "condicoes": { "dinheiro": { "min": 15000 }, "amigo.vivo": true },
-    "peso": 41,
+    "peso": 53,
     "texto": "{amigo} liga com voz de quem ensaiou: precisa de dinheiro [para fechar o aluguel|para pagar uma cirurgia do pai|para um negócio que \"não tem como dar errado\"]. Promete devolver em dois anos.",
     "resumo": "recebeu um pedido de dinheiro de {amigo}",
     "escolhas": [
@@ -257,7 +257,7 @@
     "id": "viagem_dos_sonhos",
     "idade": [24, 70],
     "condicoes": { "patrimonio": { "min": 25000, "max": 19999999 }, "semMarcas": ["viajou_longe"] },
-    "peso": 42,
+    "peso": 63,
     "texto": "Você vive dizendo que um dia vai [conhecer a Europa|ver a neve em Bariloche|fazer o Caminho de Santiago|conhecer o Japão|ver as cataratas]. O \"um dia\" está ficando velho.",
     "resumo": "pensou na viagem dos sonhos",
     "escolhas": [
@@ -299,7 +299,7 @@
     "onde": "qualquer",
     "idade": [35, 80],
     "condicoes": { "semMarcas": ["colesterol_alto", "cuida_da_saude"] },
-    "peso": 30,
+    "peso": 38,
     "texto": "O check-up voltou com colesterol nas alturas e um bilhete do médico: \"precisamos conversar\". Você sabe que a conversa vai ser sobre picanha.",
     "resumo": "descobriu que estava com o colesterol alto",
     "escolhas": [
@@ -334,7 +334,7 @@
     "onde": "qualquer",
     "idade": [18, 65],
     "condicoes": { "saude": { "min": 50 }, "semMarcas": ["doador"] },
-    "peso": 33,
+    "peso": 52,
     "texto": "Uma campanha de doação de sangue passou [na praça do centro|na igreja|na faculdade|no posto do bairro]. Tem suco, bolacha e um adesivo escrito \"eu doei\".",
     "resumo": "viu uma campanha de doação de sangue",
     "escolhas": [
@@ -360,7 +360,7 @@
     "id": "compativel_para_medula",
     "idade": [20, 60],
     "condicoes": { "marcaHa": [{ "marca": "doador", "min": 2 }] },
-    "peso": 4700,
+    "peso": 7700,
     "texto": "O hemocentro ligou: você é compatível para doar medula para alguém que não conhece, em outro estado. A chance de isso acontecer era de uma em cem mil.",
     "resumo": "descobriu que era compatível para doar medula a um desconhecido",
     "escolhas": [
@@ -502,7 +502,7 @@
     "onde": "qualquer",
     "idade": [28, 52],
     "condicoes": { "patrimonio": { "max": 3000000 }, "renda": { "min": 30000 }, "semMarcas": ["aposentado", "mudou_de_vida"] },
-    "peso": 61,
+    "peso": 84,
     "texto": "Num domingo à noite, a ideia volta: largar o emprego e virar [cozinheir{o|a}|marceneir{o|a}|professor{|a} de yoga|fotógraf{o|a} de casamento|guia de turismo]. O salário de hoje paga as contas; a vontade paga o resto.",
     "resumo": "pensou em largar tudo para mudar de profissão",
     "escolhas": [
@@ -588,7 +588,7 @@
     "id": "convite_para_palestrar",
     "idade": [30, 70],
     "condicoes": { "marcas": ["formado"], "renda": { "min": 60000 } },
-    "peso": 60,
+    "peso": 90,
     "texto": "Uma faculdade convidou você para falar sobre [carreira|o que faz no trabalho|como chegou até aqui] para uma turma de calouros. Vinte minutos, microfone e cem pessoas olhando o celular.",
     "resumo": "foi convidad{o|a} para palestrar numa faculdade",
     "escolhas": [
@@ -619,7 +619,7 @@
     "id": "bolao_do_trabalho",
     "idade": [18, 90],
     "condicoes": { "patrimonio": { "max": 19999999 }, "eu.tem_chefe": { "min": 1 } },
-    "peso": 63,
+    "peso": 87,
     "repetivel": true,
     "intervalo": 10,
     "texto": "O bolão da loteria da virada passou pela mesa: cinquenta reais a cota. Todo ano alguém diz \"esse ano vai\", e todo ano o ano não vai.",
@@ -659,7 +659,7 @@
   {
     "id": "heranca_do_tio",
     "idade": [25, 85],
-    "peso": 27,
+    "peso": 46,
     "texto": "Um tio-avô que você viu duas vezes na vida morreu e deixou para você [um terreno no interior|uma casa velha na praia|um sítio que ninguém visitava], com o que vier junto. O advogado avisa: \"às vezes vem dívida\".",
     "resumo": "herdou um imóvel de um tio distante",
     "escolhas": [
@@ -693,7 +693,7 @@
     "onde": "qualquer",
     "idade": [22, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "padrao": ["confortavel", "luxo"], "dinheiro": { "min": 10000 } },
-    "peso": 180,
+    "peso": 210,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Você está há uma semana olhando [um relógio caro|uma bicicleta de corrida|uma televisão do tamanho da parede|um sofá que reclina sozinho]. O algoritmo também.",
@@ -935,7 +935,7 @@
     "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
-    "peso": 5500,
+    "peso": 14000,
     "texto": "O nome de quem já não está na sua vida continua no seu braço, em letra cursiva. Toda vez que você pega o ônibus de manga curta, alguém pergunta.",
     "resumo": "teve que decidir o que fazer com a tatuagem do ex",
     "escolhas": [
@@ -1033,7 +1033,7 @@
     "id": "geada_no_sul",
     "idade": [20, 90],
     "condicoes": { "lugar.regiao": "sul" },
-    "peso": 87,
+    "peso": 97,
     "repetivel": true,
     "intervalo": 7,
     "texto": "A geada pintou o quintal de branco e o termômetro marcou zero. Na cidade, todo mundo virou especialista em fogão a lenha e chimarrão.",
@@ -1105,7 +1105,7 @@
     "id": "pescaria_no_pantanal",
     "idade": [18, 85],
     "condicoes": { "lugar.regiao": "centro_oeste" },
-    "peso": 250,
+    "peso": 350,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Um amigo te chama para uma pescaria de três dias [no Pantanal|no rio Araguaia|numa represa do interior]: barco, rede, mosquito e conversa que não acaba.",
@@ -1133,7 +1133,7 @@
     "id": "ressaca_do_mar",
     "idade": [20, 90],
     "condicoes": { "lugar.litoral": true },
-    "peso": 79,
+    "peso": 210,
     "repetivel": true,
     "intervalo": 10,
     "texto": "A ressaca do mar levou [metade da calçada da orla|o quiosque do seu Zé|a areia da praia inteira]. A prefeitura promete obra; o mar não promete nada.",
@@ -1201,7 +1201,7 @@
     "id": "convite_para_o_palco_grande",
     "idade": [22, 60],
     "condicoes": { "marcaHa": [{ "marca": "comediante", "min": 1 }] },
-    "peso": 4100,
+    "peso": 5900,
     "texto": "Aquele produtor do bar ligou: tem um festival de humor e sobrou uma vaga. É num teatro de verdade, com ingresso e tudo.",
     "resumo": "foi chamad{o|a} para um festival de humor",
     "escolhas": [
@@ -1325,7 +1325,7 @@
     "id": "pensar_em_adotar",
     "idade": [28, 55],
     "condicoes": { "semMarcas": ["pai_mae", "fila_adocao"], "patrimonio": { "min": 20000 } },
-    "peso": 70,
+    "peso": 94,
     "texto": "Você pensa cada vez mais em adotar uma criança. [Uma reportagem sobre abrigos não sai da sua cabeça.|Uma amiga adotou e não fala de outra coisa.|Você tem amor sobrando e quarto vazio.]",
     "resumo": "pensou em adotar uma criança",
     "escolhas": [

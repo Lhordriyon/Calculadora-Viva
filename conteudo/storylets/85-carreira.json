@@ -1008,7 +1008,7 @@
     "id": "dolar_disparou",
     "idade": [20, 80],
     "condicoes": { "pais.ret_dolar": { "min": 12 }, "patrimonio": { "min": 30000, "max": 20000000 } },
-    "peso": 240,
+    "peso": 400,
     "texto": "O dólar subiu {pais.ret_dolar}% no ano e a viagem dos sonhos, comprada em parcelas, ficou com cara de pesadelo cambial. {quem}",
     "resumo": "viu o dólar disparar antes da viagem dos sonhos",
     "escolhas": [
@@ -1246,7 +1246,7 @@
     "id": "plantao_lotado",
     "idade": [22, 64],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "setor": "saude", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 120,
+    "peso": 130,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Plantão de vinte e quatro horas, corredor lotado e um colega que faltou. A chefe pergunta se você \"dá uma força\" e emenda mais doze horas.",
@@ -1272,7 +1272,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 3900,
+    "peso": 6400,
     "idade": [30, 90],
     "condicoes": { "setor": "educacao" },
     "repetivel": true,
@@ -1296,7 +1296,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 3700,
+    "peso": 7700,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1404,7 +1404,7 @@
       "renda": { "min": 12000 },
       "semMarcas": ["empreendedor", "aposentado"]
     },
-    "peso": 9300,
+    "peso": 15000,
     "texto": "A obra parou: a construtora atrasou o pagamento de todo mundo e o mestre de obras sumiu com a betoneira.",
     "resumo": "viu a obra parar na recessão",
     "escolhas": [
@@ -1441,7 +1441,7 @@
   },
   {
     "id": "safra_recorde",
-    "peso": 8800,
+    "peso": 15000,
     "idade": [18, 64],
     "condicoes": { "setor": "agro", "marcas": ["pais.expansao"], "semMarcas": ["aposentado"] },
     "repetivel": true,
@@ -1611,7 +1611,7 @@
     "onde": "qualquer",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 390,
+    "peso": 490,
     "texto": "A empresa trocou metade do atendimento por um robô que pede desculpas melhor que você. A outra metade vai \"treinar o robô\".",
     "resumo": "viu o atendimento ser trocado por um robô",
     "escolhas": [

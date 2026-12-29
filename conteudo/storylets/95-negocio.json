@@ -78,7 +78,7 @@
   {
     "id": "caixa_sobrando", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 5700,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "empresa.caixa": { "min": 3000000 }, "empresa.lucro": { "min": 0 }, "empresa.retirada": { "max": 0.2 } },
@@ -402,7 +402,7 @@
   {
     "id": "a_engenheira_saiu", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 36,
+    "peso": 130,
     "condicoes": { "empresa.pd": { "max": 0.001 }, "empresa.qualidade": { "max": 45 } },
     "texto": "A melhor engenheira {empresa:do|da} {empresa} pediu demissão. Disse que foi para uma empresa \"que ainda pesquisa alguma coisa\".",
     "resumo": "perdeu a melhor engenheira {empresa:do|da} {empresa}",
@@ -428,7 +428,7 @@
   {
     "id": "ninguem_conhece", "situacao": "negocio",
     "idade": [18, 95],
-    "peso": 64,
+    "peso": 410,
     "condicoes": { "empresa.marketing": { "max": 0.001 }, "empresa.marca": { "max": 40 } },
     "texto": "Numa feira do setor, ninguém tinha ouvido falar {empresa:do|da} {empresa}. Um cliente em potencial confundiu com uma marca de detergente.",
     "resumo": "descobriu que ninguém conhecia {empresa}",
