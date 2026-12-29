@@ -44,7 +44,7 @@ const LEIS: { nome: string; mostra: string; minimo: number; soDepois?: true; pis
   { nome: 'Logos', mostra: 'o porquê embaixo da cena', minimo: 0.9, pista: (h, _e, m) => porqueDe(h, m) !== null },
   { nome: 'Chronos', mostra: 'a época que muda', minimo: 0.3, pista: ref(/^era:/) },
   { nome: 'Kairós', mostra: 'a decisão com prazo', minimo: 0.1, pista: (h) => { const s = c.porId.get(h.ref ?? ''); return ESPERADOS.has(h.ref ?? '') || (h.escolha !== undefined && s?.escolhas?.[h.escolha.indice]?.espera !== undefined); } },
-  { nome: 'Pheme', mostra: 'o segredo e o boato', minimo: 0.2, pista: ou(doArquivo('59-segredos'), ref('o_boato_cresceu', /^regra:segredo/)) },
+  { nome: 'Pheme', mostra: 'o segredo e o boato', minimo: 0.2, pista: ou(doArquivo('59-segredos'), doArquivo('59-segredos-de-casa'), ref('o_boato_cresceu', /^regra:segredo/)) },
   { nome: 'Éris', mostra: 'a briga entre duas pessoas suas', minimo: 0.1, pista: ref('dois_que_nao_se_falam', 'o_dinheiro_entre_eles') },
   { nome: 'Hermes', mostra: 'mudar custa e afasta', minimo: 0.1, pista: ou(doArquivo('71-mudanca'), doArquivo('74-outro-pais'), ref('mudanca:mudar_cidade')) },
   { nome: 'Demiurgo', mostra: 'a cena montada de peças', minimo: 0.2, pista: ref(/^demiurgo/) },

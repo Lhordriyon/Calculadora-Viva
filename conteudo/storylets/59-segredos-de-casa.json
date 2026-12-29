@@ -1,0 +1,258 @@
+[
+  {
+    "id": "o_cracha_na_mochila",
+    "ator": ["amor"],
+    "situacao": "sem_trabalho",
+    "idade": [20, 62],
+    "peso": 14,
+    "epoca": [1945, 2300],
+    "condicoes": {
+      "renda": { "max": 0 },
+      "patrimonio": { "max": 400000 },
+      "marcas": ["namoro"],
+      "semMarcas": ["ator.escondido_demissao", "cursando", "concurseiro", "aposentado", "empreendedor", "vive_do_que_tem"]
+    },
+    "texto": "Você está sem emprego, e {ator} ainda não sabe. Às sete e dez, passou o café, desejou bom trabalho e ficou na porta até você virar a esquina.",
+    "resumo": "saiu de casa para um emprego que não existia mais",
+    "escolhas": [
+      {
+        "texto": "Voltar da esquina e contar",
+        "resumo": "voltou da esquina e contou a {ator.quem} que estava sem emprego",
+        "costume": "firme",
+        "teste": { "decide": "ouvir" },
+        "sucesso": {
+          "texto": "{ator} ouviu até o fim, {porque}, e pôs mais água no café. O currículo ficou pronto às onze, na mesma mesa.",
+          "efeitos": { "ator.vinculo": 6, "ator.confianca": 6, "felicidade": 3 }
+        },
+        "fracasso": {
+          "texto": "{ator} perguntou há quantos dias, {porque}. Você disse. O café esfriou nas duas xícaras.",
+          "efeitos": { "ator.confianca": -3, "ator.magoa": 4, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Seguir andando",
+        "resumo": "escondeu de {ator.quem} que tinha perdido o emprego",
+        "costume": "calado",
+        "resultado": {
+          "texto": "A biblioteca abre às oito e tem ventilador. Você leu os classificados, depois o resto do jornal, e chegou em casa às seis e meia, com cara de trânsito.",
+          "efeitos": { "felicidade": -2, "inteligencia": 1, "marcas": ["ator.escondido_demissao"], "agendar": [{ "evento": "a_demissao_vem_a_tona", "em": [1, 2] }] }
+        }
+      },
+      {
+        "texto": "Contar só a quem não vai contar",
+        "resumo": "contou a {amigo}, e só a {amigo}, que estava sem emprego",
+        "condicoes": { "amigo.vivo": true },
+        "bloqueio": "isso pede alguém de confiança fora de casa",
+        "resultado": {
+          "texto": "{amigo} emprestou uma mesa nos fundos e o telefone. \"E em casa?\" Você disse que em casa estava tudo bem. Em casa ainda estava.",
+          "efeitos": { "amigo.vinculo": 4, "marcas": ["ator.escondido_demissao", "amigo.sabe_demissao"], "agendar": [{ "evento": "a_demissao_vem_a_tona", "em": [1, 3] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_demissao_vem_a_tona",
+    "ator": ["amor"],
+    "peso": 1,
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["namoro", "ator.escondido_demissao"] },
+    "texto": "Choveu, e {ator} passou no seu trabalho para levar o guarda-chuva. O porteiro foi gentil e procurou o seu nome duas vezes na lista.",
+    "resumo": "teve a demissão descoberta por {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Contar onde passava os dias",
+        "resumo": "contou a {ator.quem} onde passava os dias",
+        "teste": { "decide": "perdao" },
+        "sucesso": {
+          "texto": "Você falou da biblioteca, da praça e do banco perto da fonte. {ator} pegou a sua mão, {porque}. \"Amanhã você fica. Eu quero ver esse currículo.\"",
+          "efeitos": { "removerMarcas": ["ator.escondido_demissao"], "ator.vinculo": 4, "ator.confianca": -4, "felicidade": 3 }
+        },
+        "fracasso": {
+          "texto": "\"Todo dia eu perguntei como foi\", disse {ator}, {porque}. \"Todo dia você inventou um dia.\"",
+          "efeitos": { "removerMarcas": ["ator.escondido_demissao"], "ator.magoa": 16, "ator.confianca": -14, "felicidade": -4 }
+        }
+      },
+      {
+        "texto": "Dizer que foi hoje",
+        "resumo": "disse a {ator.quem} que a demissão tinha sido naquele dia",
+        "teste": { "chance": 0.35 },
+        "sucesso": {
+          "texto": "{ator} acreditou e fez o seu prato preferido. Você comeu devagar, e foi o pior jantar do ano.",
+          "efeitos": { "removerMarcas": ["ator.escondido_demissao"], "ator.vinculo": 2, "felicidade": -3 }
+        },
+        "fracasso": {
+          "texto": "O porteiro tinha dito o mês. {ator} esperou você terminar a história inteira antes de dizer isso.",
+          "efeitos": { "removerMarcas": ["ator.escondido_demissao"], "ator.magoa": 24, "ator.confianca": -20, "felicidade": -5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "contaram_da_demissao",
+    "ator": ["amor"],
+    "peso": 1,
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["namoro", "ator.escondido_demissao"] },
+    "texto": "Às sete e dez, {ator} não passou o café. \"Pode ficar\", disse. {fonte.quem} tinha contado do emprego, e do banco da praça também.",
+    "resumo": "viu {fonte.quem} contar da demissão a {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Tirar o crachá do bolso",
+        "resumo": "entregou o crachá velho a {ator.quem} e pediu desculpa",
+        "resultado": {
+          "texto": "{ator} pôs o crachá na gaveta das coisas que não se usam e não se jogam fora. Depois, passou o café. Demorou, mas passou.",
+          "efeitos": { "removerMarcas": ["ator.escondido_demissao"], "ator.magoa": 8, "ator.confianca": -7, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Reclamar de quem contou",
+        "resumo": "reclamou de quem contou da demissão",
+        "resultado": {
+          "texto": "\"Alguém tinha que me contar\", disse {ator}. A conversa acabou ali, e o café daquele dia você mesm{o|a} fez.",
+          "efeitos": { "removerMarcas": ["ator.escondido_demissao"], "ator.magoa": 18, "ator.confianca": -12, "felicidade": -3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "confessar_a_demissao",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "contar da demissão",
+    "ator": ["amor"],
+    "idade": [18, 75],
+    "condicoes": { "marcas": ["namoro", "ator.escondido_demissao"] },
+    "texto": "Você parou na porta às sete e dez, tirou a mochila das costas e contou a {ator} que não havia para onde ir.",
+    "resumo": "contou a {ator.quem} da demissão que escondia",
+    "efeitos": { "removerMarcas": ["ator.escondido_demissao"] },
+    "teste": { "decide": "perdao", "ajuste": 1 },
+    "sucesso": {
+      "texto": "{ator} já desconfiava do sapato sempre limpo, {porque}. Abriu espaço na mesa e pegou uma caneta.",
+      "repete": "{ator} abriu espaço na mesa de novo, {porque}.",
+      "efeitos": { "ator.vinculo": 5, "ator.confianca": 3, "felicidade": 3 }
+    },
+    "fracasso": {
+      "texto": "{ator} fez a conta dos bons-dias, {porque}. Dormiu virad{ator:o|a} para a parede.",
+      "repete": "{ator} dormiu virad{ator:o|a} para a parede outra vez, {porque}.",
+      "efeitos": { "ator.magoa": 10, "ator.confianca": -6, "felicidade": -2 }
+    }
+  },
+  {
+    "id": "o_radio_da_avo",
+    "ator": ["avo"],
+    "idade": [6, 11],
+    "peso": 9,
+    "epoca": [1945, 2300],
+    "perto": true,
+    "condicoes": { "semMarcas": ["ator.escondido_radio"], "ator.vinculo": { "min": 30 } },
+    "texto": "A bola pegou no rádio de {ator}, aquele em que ninguém mexe. Ele caiu de lado e perdeu o botão do volume. {ator:Ele|Ela} estava no quintal, estendendo roupa.",
+    "resumo": "quebrou o rádio de {ator.quem} com a bola",
+    "escolhas": [
+      {
+        "texto": "Ir ao quintal contar",
+        "resumo": "contou a {ator.quem} que tinha quebrado o rádio",
+        "costume": "firme",
+        "resultado": {
+          "texto": "{ator} prendeu mais duas camisas antes de responder. \"Era do ano em que eu casei.\" Depois mandou você segurar a cola, e a novela daquela noite pegou com chiado.",
+          "efeitos": { "ator.vinculo": 6, "ator.confianca": 8, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Pôr de pé e sair de fininho",
+        "resumo": "escondeu de {ator.quem} que tinha quebrado o rádio",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O botão foi para dentro do vaso da samambaia. À noite, {ator} ligou o rádio, passou o dedo onde faltava o botão e não perguntou nada.",
+          "efeitos": { "felicidade": -1, "marcas": ["ator.escondido_radio"], "agendar": [{ "evento": "o_botao_na_samambaia", "em": [10, 18] }] }
+        }
+      },
+      {
+        "texto": "Pôr a culpa em outra pessoa",
+        "resumo": "deixou {irmao} levar a culpa pelo rádio",
+        "condicoes": { "irmao.vivo": true, "irmao.idade": { "min": 4 } },
+        "bloqueio": "isso pede outra criança em casa",
+        "resultado": {
+          "texto": "{irmao} ficou sem sobremesa uma semana e olhou para você em todas as sete.",
+          "efeitos": { "irmao.magoa": 8, "irmao.confianca": -8, "felicidade": -1, "marcas": ["ator.escondido_radio", "irmao.sabe_radio"], "agendar": [{ "evento": "o_botao_na_samambaia", "em": [10, 18] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "contaram_do_radio",
+    "ator": ["avo"],
+    "peso": 1,
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["ator.escondido_radio"], "idade": { "max": 15 } },
+    "texto": "{ator} chamou você para ajudar com a roupa e estendeu três lençóis em silêncio. {fonte.quem} tinha contado do rádio.",
+    "resumo": "viu {fonte.quem} contar do rádio a {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Buscar o botão na samambaia",
+        "resumo": "devolveu o botão do rádio a {ator.quem}",
+        "resultado": {
+          "texto": "{ator} limpou a terra do botão na barra do avental e encaixou. \"Rádio se conserta\", disse. Não disse o que não se conserta.",
+          "efeitos": { "removerMarcas": ["ator.escondido_radio"], "ator.confianca": -2, "ator.vinculo": 3, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Dizer que foi sem querer",
+        "resumo": "disse a {ator.quem} que o rádio tinha sido sem querer",
+        "resultado": {
+          "texto": "\"Quebrar, eu sei que foi\", disse {ator}. \"Eu estou falando de esconder.\" E passou o último prendedor para a sua mão.",
+          "efeitos": { "removerMarcas": ["ator.escondido_radio"], "ator.confianca": -6, "felicidade": -2, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "confessar_o_radio",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "contar do rádio",
+    "ator": ["avo"],
+    "idade": [6, 15],
+    "condicoes": { "marcas": ["ator.escondido_radio"] },
+    "texto": "Você desenterrou o botão da samambaia, lavou na pia e pôs na mão de {ator}.",
+    "resumo": "contou a {ator.quem} do rádio quebrado",
+    "efeitos": { "removerMarcas": ["ator.escondido_radio"] },
+    "teste": { "decide": "perdao", "ajuste": 1 },
+    "sucesso": {
+      "texto": "{ator} fechou a mão com o botão dentro, {porque}. \"Eu estava esperando\", disse, e ligou o rádio para vocês dois.",
+      "repete": "{ator} ligou o rádio de novo, {porque}.",
+      "efeitos": { "ator.vinculo": 6, "ator.confianca": 5, "felicidade": 3 }
+    },
+    "fracasso": {
+      "texto": "{ator} guardou o botão no bolso do avental, {porque}, e foi cuidar do feijão. O rádio ficou desligado até domingo.",
+      "repete": "{ator} foi cuidar do feijão outra vez, {porque}.",
+      "efeitos": { "ator.confianca": -2, "felicidade": -1 }
+    }
+  },
+  {
+    "id": "o_botao_na_samambaia",
+    "ator": ["avo"],
+    "peso": 1,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "{ator} pediu ajuda para trocar a samambaia de vaso. No meio da terra, você achou o botão do rádio. {ator:Ele|Ela} nem levantou os olhos. \"Achou? Está aí faz {faz}.\"",
+    "resumo": "achou o botão do rádio de {ator.quem} no vaso da samambaia",
+    "escolhas": [
+      {
+        "texto": "Perguntar por que nunca disse nada",
+        "resumo": "perguntou a {ator.quem} por que nunca falou do rádio",
+        "resultado": {
+          "texto": "\"Você regou essa planta todo dia, sem ninguém mandar. Eu ia reclamar?\" A samambaia, de fato, era a maior da rua.",
+          "efeitos": { "ator.vinculo": 8, "felicidade": 5 }
+        }
+      },
+      {
+        "texto": "Encaixar o botão no rádio",
+        "resumo": "pôs de volta o botão do rádio de {ator.quem}",
+        "resultado": {
+          "texto": "Entrou de primeira. O rádio pegou uma estação que não existe mais, ou foi o que vocês acharam. {ator} aumentou o volume, porque agora dava.",
+          "efeitos": { "ator.vinculo": 6, "ator.confianca": 5, "felicidade": 4 }
+        }
+      }
+    ]
+  }
+]

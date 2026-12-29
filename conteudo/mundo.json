@@ -4648,6 +4648,22 @@
         ],
         "resumo": "você viu a história do boletim chegar a {ator.quem}"
       }
-    }
+    },
+    { "id": "demissao", "nome": "a demissão", "de": "da demissão", "alvos": ["amor"], "gravidade": 7, "revelacao": "contaram_da_demissao", "fofoca": 2, "aoAlvo": 3, "acaba": { "renda": { "min": 1 } },
+      "soube": {
+        "textos": [
+          "{ator} viu você no banco da praça às dez da manhã de uma terça. {fonte} explicou [baixinho|com jeito|o que tinha acontecido].",
+          "{fonte} contou a {ator} que você está sem emprego. {ator} [perguntou do trabalho e ficou olhando para o seu sapato|passou a cumprimentar você com cuidado]."
+        ],
+        "resumo": "você viu a demissão chegar aos ouvidos de {ator.quem}"
+      } },
+    { "id": "radio", "nome": "o rádio quebrado", "de": "do rádio quebrado", "alvos": ["avo"], "gravidade": 3, "revelacao": "contaram_do_radio", "fofoca": 2, "aoAlvo": 2, "acaba": { "idade": { "min": 16 } },
+      "soube": {
+        "textos": [
+          "{ator} ficou sabendo quem quebrou o rádio. {fonte} contou [no caminho da escola|de boca cheia, no almoço].",
+          "{fonte} contou do rádio a {ator}. {ator} [olhou para a bola e depois para você|achou graça, e prometeu não contar, o que nunca é bom sinal]."
+        ],
+        "resumo": "você viu a história do rádio chegar a {ator.quem}"
+      } }
   ]
 }
