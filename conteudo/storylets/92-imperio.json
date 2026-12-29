@@ -382,7 +382,7 @@
   },
   {
     "id": "ferias_do_dono",
-    "peso": 1.1,
+    "peso": 14,
     "idade": [25, 85],
     "condicoes": { "empresa.dependencia": { "min": 70 }, "empresa.valor": { "min": 300000 } },
     "texto": "Primeira semana de férias em [quatro|seis|nove] anos. No terceiro dia, {empresa:o|a} {empresa} parou: ninguém sabia se podia assinar nada sem você.",
@@ -449,7 +449,7 @@
   {
     "id": "tudo_pela_sua_mesa",
     "idade": [35, 90],
-    "peso": 14,
+    "peso": 45,
     "condicoes": { "empresa.dependencia": { "min": 75 }, "empresa.valor": { "min": 2000000 } },
     "texto": "N{empresa:o|a} {empresa}, tudo passa pela sua mesa: a compra de clipes, a cor do logotipo, o nome do cachorro da recepção. O médico pediu um exame, e a sua agenda não tem espaço até março.",
     "resumo": "percebeu que tudo na própria empresa passava pela sua mesa",

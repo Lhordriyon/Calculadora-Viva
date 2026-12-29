@@ -186,7 +186,10 @@ export function falarComoNaEpoca(e: EstadoVida, c: Conteudo, desde: number): voi
     const h = e.historico[i]!;
     h.texto = trocar(h.texto, trocas);
     if (h.resumo !== undefined) h.resumo = trocar(h.resumo, trocas);
+    if (h.resultado !== undefined) h.resultado = trocar(h.resultado, trocas);
   }
+  // A pergunta na mesa também: o que o motor põe no meio dela (a proposta do diretor) não passou pelo conteúdo (I-440).
+  if (e.pendente) e.pendente.texto = trocar(e.pendente.texto, trocas);
 }
 
 /**

@@ -759,14 +759,14 @@
     "ator": [
       "filho"
     ],
-    "texto": "{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. Os amigos {ator:dele|dela} agora falam assim. Ninguém sabe de onde veio.",
+    "texto": "[{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. Os amigos {ator:dele|dela} agora falam assim. Ninguém sabe de onde veio.|No portão da escola, um amigo de {ator} soltou a sua gíria, aquela, a errada. {ator} olhou para você e fez que não com a cabeça, bem devagar.]",
     "resumo": "viu a própria gíria errada voltar por {ator}",
     "escolhas": [
       {
         "texto": "Exigir os direitos autorais",
         "resumo": "cobrou de {ator} os direitos autorais da gíria",
         "resultado": {
-          "texto": "Foram pagos em pizza, no domingo, com todos os amigos juntos. Você foi apresentad{o|a} como \"a fonte\".",
+          "texto": "[Foram pagos em pizza, no domingo, com todos os amigos juntos. Você foi apresentad{o|a} como \"a fonte\".|{ator} abriu a carteira, contou as moedas e pagou dois reais, com recibo. O recibo está na geladeira.]",
           "efeitos": {
             "felicidade": 4.5,
             "ator.vinculo": 7,

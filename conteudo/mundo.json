@@ -956,15 +956,15 @@
     },
     "rival_chegou": {
       "textos": [
-        "A concorrência agora tem nome: {ator.negocio}, de {ator}, vende o mesmo que você [do outro lado da rua|a duas quadras dali|no mesmo shopping]. [O primeiro bom-dia foi seco|{ator} passou na porta para conferir o movimento|No mesmo dia, o preço de lá baixou um pouquinho]."
+        "A concorrência agora tem nome: {ator.negocio}, de {ator}, faz o mesmo que você [na mesma cidade|e já sabe o seu preço de cor|e não disfarça]. [O primeiro bom-dia foi seco|{ator} passou na porta para conferir o movimento|No mesmo dia, o preço de lá baixou um pouquinho]."
       ],
       "resumo": "conheceu a concorrência: {ator}, de {ator.negocio}"
     },
     "rival_conhecido": {
       "textos": [
-        "{ator} abriu uma concorrente bem na sua frente: {ator.negocio}. [Ninguém no setor acredita em coincidência|Na inauguração, chegaram flores sem cartão na sua porta|O primeiro anúncio saiu no outdoor em frente à sua janela]."
+        "{quem_era} abriu uma concorrente bem na sua frente: {ator.negocio}. [Ninguém no setor acredita em coincidência|Na inauguração, chegaram flores sem cartão na sua porta|O primeiro anúncio saiu no outdoor em frente à sua janela]."
       ],
-      "resumo": "viu {ator} abrir a concorrente"
+      "resumo": "viu {ator}, que já conhecia, abrir a concorrente"
     },
     "gestor_avisou": {
       "textos": [
@@ -3584,12 +3584,12 @@
     { "desde": 1979, "exato": true, "nomes": ["Selic"] },
     { "desde": 1975, "exato": true, "nomes": ["Tech", "Labs", "Log"] },
     { "desde": 1972, "nomes": ["chips?", "miojo", "raio-x do aeroporto", "jatinhos?", "eletrônicos", "congelador(?:es)?", "bebê-conforto", "móbile", "helicópteros?", "tatuador\\p{L}*", "tatuagens?", "sirene de viatura"] },
-    { "desde": 1960, "nomes": ["kitnets?", "viadutos?", "viaturas?", "margarina", "iogurtes?", "seguro-desemprego", "contracheques?", "handebol", "futsal", "betoneiras?", "isopor", "jingles?", "discoteca"] },
+    { "desde": 1960, "nomes": ["kitnets?", "hemodiálise", "freezers?", "viadutos?", "viaturas?", "margarina", "iogurtes?", "seguro-desemprego", "contracheques?", "handebol", "futsal", "betoneiras?", "isopor", "jingles?", "discoteca"] },
     { "desde": 1950, "nomes": ["paraquedas", "aviões", "avião", "judô", "campeonato de natação", "videogames?", "rodízio", "dieta", "cadastro de devedores"] },
     { "desde": 1939, "nomes": ["gibis?", "lancheiras?", "mochilas?", "merenda", "merendeir[oa]s?", "férias coletivas", "trapézio de lona", "raio-x"] },
     { "desde": 1928, "nomes": ["ginástica olímpica", "maiô", "corrida de carro", "sinaleir[oa]", "engarrafamentos?", "sorveteria", "gorjeta do frentista"] },
     { "desde": 1915, "nomes": ["estádios?", "gravação", "estúdios?", "campeonatos?", "basquete", "vôlei", "tênis", "geladinho"] },
-    { "desde": 1905, "nomes": ["eletricistas?", "holofotes?", "chuveiros?", "interruptor(?:es)?", "discos?", "sindicatos?", "natação"] },
+    { "desde": 1905, "nomes": ["eletricistas?", "disjuntor(?:es)?", "ramal não funciona", "asfalto", "holofotes?", "chuveiros?", "interruptor(?:es)?", "discos?", "sindicatos?", "natação"] },
     { "desde": 1898, "nomes": ["bicicletas?", "fotografia de jornal", "ping-pong"] },
     { "desde": 1954, "nomes": ["Nova Serrana"] },
     { "desde": 1950, "nomes": ["flanelinha", "Maringá", "Rondonópolis"] },

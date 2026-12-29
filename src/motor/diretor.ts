@@ -148,8 +148,8 @@ function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
   return vence !== undefined && marcada !== undefined && e.ano - marcada >= vence;
 }
 
-/** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico também tem data. */
-const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca']);
+/** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
+const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca']);
 
 /** As cenas que falam de uma situação dura, por conteúdo. */
 const daSituacaoCache = new WeakMap<Conteudo, Storylet[]>();

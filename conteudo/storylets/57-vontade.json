@@ -9,6 +9,24 @@
     "onde": "qualquer",
     "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
     "trechos": {
+      "como_foi": [
+        { "se": { "ator.ft_feito": "oficina" }, "texto": "[Você cortou o bolo, cobrou dois clientes por engano e varreu o chão com {ator} depois de baixar a porta.|O último cliente saiu às nove. {ator} contou o caixa em voz alta, devagar, para você ouvir.]" },
+        { "se": { "ator.ft_feito": "faculdade" }, "texto": "[Chamaram {ator} no microfone, e você gritou sozinh{o|a}. Na volta, a placa veio no seu colo.|A homenagem durou quatro minutos, e a carona de volta, uma hora. {ator} leu o nome na placa em todos os sinais fechados.]" },
+        { "se": { "ator.ft_feito": "casa" }, "texto": "[O colchão rangeu a noite inteira. De manhã, {ator} perguntou como foi, e você disse que nunca dormiu tão bem.|Vocês montaram a cama juntos, e sobraram dois parafusos. Você dormiu em cima da dúvida.]" },
+        { "se": { "ator.ft_feito": "musica" }, "texto": "[Você sabia as letras e cantou uma estrofe antes da hora. {ator} parou, riu e começou de novo.|O bar tinha onze pessoas, e {ator} tocou como se fossem mil. No bis, só você pediu.]" },
+        { "se": { "ator.ft_feito": "corpo" }, "texto": "[Vocês chegaram em penúltimo, atrás de uma senhora com um cachorro. {ator} não tirou a medalha nem no almoço.|No terceiro quilômetro, quem precisou parar foi você. {ator} esperou, com a mão no seu ombro e um sorriso enorme.]" },
+        { "se": { "ator.ft_feito": "mudar" }, "texto": "[O rio era marrom, e o pastel era tudo aquilo. {ator} apresentou você para o dono da banca pelo nome.|{ator} mostrou a cidade inteira numa tarde, e em cada esquina já tinha uma história.]" },
+        { "texto": "[Você foi a última pessoa a sair e ajudou a empilhar as cadeiras. {ator} não agradeceu: só encostou o ombro no seu.|No meio da noite, {ator} contou a história toda de novo para quem chegou atrasado, e você corrigiu as datas.]" }
+      ],
+      "a_foto": [
+        { "se": { "ator.ft_feito": "oficina" }, "texto": "{ator} mandou uma foto do bolo com o primeiro pedaço cortado, embrulhado num guardanapo com o seu nome." },
+        { "se": { "ator.ft_feito": "faculdade" }, "texto": "{ator} mandou uma foto da homenagem: a placa, a turma e uma cadeira vazia na segunda fila." },
+        { "se": { "ator.ft_feito": "casa" }, "texto": "{ator} mandou uma foto do quarto: a cama feita, a toalha dobrada e ninguém." },
+        { "se": { "ator.ft_feito": "musica" }, "texto": "{ator} mandou um vídeo do bar. A câmera treme, e a mesa da frente está vazia." },
+        { "se": { "ator.ft_feito": "corpo" }, "texto": "{ator} mandou uma foto da chegada, com o número no peito e o seu, sem uso, na mão." },
+        { "se": { "ator.ft_feito": "mudar" }, "texto": "{ator} mandou uma foto do rio e outra do pastel. Embaixo da segunda, escreveu: \"esse era o seu\"." },
+        { "texto": "{ator} mandou uma foto: a festa inteira e, no canto, uma cadeira vazia." }
+      ],
       "motivo": [
         { "se": { "ator.ft_feito": "oficina" }, "texto": "O negócio completou {faz}. {ator} quer cortar o bolo com você do lado do balcão." },
         { "se": { "ator.ft_feito": "faculdade" }, "texto": "{ator} vai receber uma homenagem da turma e só tem direito a dois convites. Um é seu." },
@@ -24,9 +42,9 @@
     "escolhas": [
       {
         "texto": "Ir e ficar até o fim",
-        "resumo": "ficou até o fim da festa de {ator.quem}",
+        "resumo": "foi com {ator.quem} comemorar e ficou até o fim",
         "resultado": {
-          "texto": "[Você foi a última pessoa a sair e ajudou a empilhar as cadeiras. {ator} não agradeceu: só encostou o ombro no seu.|No meio da noite, {ator} contou a história toda de novo para quem chegou atrasado, e você corrigiu as datas.]",
+          "texto": "{como_foi}",
           "efeitos": { "ator.vinculo": 8, "felicidade": 3, "ator.magoa": -5 }
         }
       },
@@ -40,9 +58,9 @@
       },
       {
         "texto": "Mandar um presente e uma desculpa",
-        "resumo": "mandou um presente e não foi à festa de {ator.quem}",
+        "resumo": "mandou um presente e não foi comemorar com {ator.quem}",
         "resultado": {
-          "texto": "O presente chegou antes da desculpa. {ator} mandou uma foto: a festa inteira e, no canto, uma cadeira vazia.",
+          "texto": "O presente chegou antes da desculpa. {a_foto}",
           "efeitos": { "dinheiro": -150, "ator.vinculo": -4, "felicidade": 1 }
         }
       }

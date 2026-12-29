@@ -453,6 +453,7 @@
   },
   {
     "id": "a_licitacao",
+    "situacao": "no_cargo",
     "idade": [25, 95],
     "peso": 6.1,
     "repetivel": true,

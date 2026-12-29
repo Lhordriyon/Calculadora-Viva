@@ -437,7 +437,7 @@
     "onde": "qualquer",
     "ator": ["colega"],
     "idade": [22, 65],
-    "peso": 13,
+    "peso": 34,
     "condicoes": { "marcas": ["namoro"], "semMarcas": ["amor.escondido_caso"], "ator.vinculo": { "min": 45 }, "ator.idade": { "min": 20 } },
     "texto": "Festa de fim de ano da firma. Depois da terceira caipirinha, {ator} disse que sempre teve uma queda por você, e a mão {ator:dele|dela} ficou no seu braço mais tempo do que devia.",
     "resumo": "teve uma noite de tentação com {ator.quem} na festa da firma",

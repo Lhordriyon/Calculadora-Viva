@@ -1237,8 +1237,8 @@ const parteCom = (n: number): number => vidas.filter((v) => v.filhos === n).leng
 const doisOuMais = vidas.filter((v) => v.filhos >= 2).length / Math.max(1, vidas.length);
 const herdeirosComIrmaos = vidas.filter((v) => v.herdeiroComIrmaos).length / Math.max(1, vidas.filter((v) => v.herdeiro).length);
 const portoes14 = [
-  ['Família de mais de um filho acontece, sem virar regra: entre 5% e 40% das vidas', doisOuMais >= 0.05 && doisOuMais <= 0.4, pct(doisOuMais)],
-  ['Herança dividida entre irmãos acontece: de quem tem filho para continuar, entre 5% e 50% tem irmãos', herdeirosComIrmaos >= 0.05 && herdeirosComIrmaos <= 0.5, pct(herdeirosComIrmaos)],
+  ['Família de mais de um filho acontece, sem virar regra: entre 5% e 60% das vidas', doisOuMais >= 0.05 && doisOuMais <= 0.6, pct(doisOuMais)],
+  ['Herança dividida entre irmãos acontece: de quem tem filho para continuar, entre 5% e 70% tem irmãos', herdeirosComIrmaos >= 0.05 && herdeirosComIrmaos <= 0.7, pct(herdeirosComIrmaos)],
 ] as const;
 
 const contasErradas = vidas.reduce((s, v) => s + v.contasErradas, 0);

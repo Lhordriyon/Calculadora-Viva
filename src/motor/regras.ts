@@ -450,9 +450,10 @@ export const FELICIDADE_DA_DESISTENCIA = -1;
 /**
  * A situação dura tem a vez (I-360): de quantos em quantos anos a mesma volta a ter cena, e quantos anos de respiro entre
  * uma e outra, seja qual for. O sonho que quem joga escolheu também (I-382): em nove de cada dez vezes, ele passava vinte
- * anos ou mais sem uma cena, porque as dele disputavam o ano com todas as outras.
+ * anos ou mais sem uma cena, porque as dele disputavam o ano com todas as outras. E quem tem um cargo governa (I-441): a
+ * cena do mandato vinha em 0,2% das vidas, e quem se elegia passava quatro anos sem decidir nada.
  */
-export const VEZ_DA_SITUACAO = { respiro: 2, espera: { heranca: 1, sem_trabalho: 2, corpo: 14, divida: 3, salario_curto: 9, aperto: 9, tristeza: 10, sonho: 9 } } as const;
+export const VEZ_DA_SITUACAO = { respiro: 2, espera: { heranca: 1, sem_trabalho: 2, corpo: 14, divida: 3, salario_curto: 9, aperto: 9, tristeza: 10, sonho: 9, no_cargo: 3 } } as const;
 /** O storylet que lê um projeto vivo pesa tanto a mais para o diretor: a vida apoia a história começada. */
 export const PESO_DO_PROJETO = 2;
 /**

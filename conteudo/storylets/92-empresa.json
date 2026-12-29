@@ -571,7 +571,7 @@
   },
   {
     "id": "funcionario_genial",
-    "peso": 1,
+    "peso": 6,
     "escala": { "base": "empresa", "referencia": 2000000, "teto": 50000000 },
     "valores": { "preco": 20000 },
     "idade": [22, 80],

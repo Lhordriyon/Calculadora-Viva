@@ -1,4 +1,4 @@
-/** npm run vida -- [semente] [estrategia]: imprime uma vida inteira jogada por um robô. */
+/** npm run vida -- [semente] [estrategia] [--tudo]: imprime uma vida inteira jogada por um robô, como a tela mostra (com `--tudo`, também o que fica só no livro). */
 import { carregarConteudo } from './disco.ts';
 import { jaAgiu } from '../src/motor/acoes.ts';
 import { agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
@@ -6,10 +6,13 @@ import { decidir, decidirAcao, decidirDinheiro, ESTRATEGIAS, type Estrategia } f
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import { resumirVida } from '../src/motor/virada.ts';
+import { naLinhaDoTempo } from '../src/ui/formato.ts';
 import { formatarDinheiro } from '../src/motor/texto.ts';
 
-const semente = Number(process.argv[2] ?? 42);
-const estrategia = (process.argv[3] ?? 'aleatoria') as Estrategia;
+const tudo = process.argv.includes('--tudo');
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const semente = Number(args[0] ?? 42);
+const estrategia = (args[1] ?? 'aleatoria') as Estrategia;
 if (!ESTRATEGIAS.includes(estrategia)) throw new Error(`estratégia desconhecida: ${estrategia}`);
 
 const c = carregarConteudo();
@@ -31,6 +34,7 @@ for (const papel of ['mae', 'pai', 'avo', 'amigo']) {
   console.log(`  ${papel}: ${p.nome}, ${p.t['ocupacao'] ?? '-'}, traço ${p.t['traco']}, vínculo ${Math.round(p.n['vinculo'] ?? 0)}, ${Object.keys(p.q).join(' ')}`);
 }
 for (const h of e.historico) {
+  if (!tudo && !naLinhaDoTempo(h)) continue;
   if (h.tipo === 'regra') continue;
   const extra = h.escolha ? `\n      → ${h.escolha.texto}: ${h.resultado}` : h.resultado ? `\n      → ${h.resultado}` : '';
   const causas = h.causas?.length ? `  [causas: ${h.causas.join(', ')}]` : '';

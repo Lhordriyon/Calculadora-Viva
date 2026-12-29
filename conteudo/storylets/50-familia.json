@@ -391,7 +391,7 @@
         "texto": "Ir junto",
         "resumo": "foi à igreja com a família",
         "resultado": {
-          "texto": "O sermão foi longo, o bolo depois do culto valeu. {ator} te apresentou para a congregação inteira.",
+          "texto": "[O sermão foi longo, e o bolo da saída valeu. {ator} apresentou você para a igreja inteira.|Você errou a hora de levantar duas vezes. {ator} cantou alto o bastante pelos dois.|{ator} guardou o seu lugar com a bolsa e não olhou para trás nenhuma vez. Sabia que você vinha.]",
           "efeitos": { "ator.vinculo": 6, "felicidade": 0.5 }
         }
       },

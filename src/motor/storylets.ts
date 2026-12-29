@@ -7,7 +7,7 @@ import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
 import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
 import { atende, causaQuePesou, motivoBloqueio } from './condicoes.ts';
-import { doTempo, jaExiste } from './tempo.ts';
+import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { tipoDe } from './conteudo.ts';
 import { contexto, fixarTrechos } from './contexto.ts';
@@ -545,6 +545,7 @@ export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa
   const opcao = p.opcoes[indice];
   if (!esc || !opcao?.disponivel) throw new Error('Essa escolha não está disponível.');
   e.pendente = null;
+  const inicio = e.historico.length;
   comRamo(e, `${e.ano}:escolha:${p.instancia}`, () => aplicarEscolha(e, c, s, indice, {
     tipo: p.causa === 'npc' ? 'npc' : 'evento',
     ref: s.id,
@@ -556,4 +557,5 @@ export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa
     fonte: p.fonte,
     pressa,
   }));
+  falarComoNaEpoca(e, c, inicio);
 }

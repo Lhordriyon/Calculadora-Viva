@@ -7,7 +7,7 @@
  * fichasDoAno.
  */
 import { causasDe, clausulas } from './condicoes.ts';
-import { doTempo } from './tempo.ts';
+import { doTempo, falarComoNaEpoca } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { VERBOS, type Verbo } from './constantes.ts';
 import { contexto } from './contexto.ts';
@@ -202,5 +202,8 @@ export function agir(e: EstadoVida, deHoje: Conteudo, verbo: Verbo, escolha?: { 
   const a = escolha ? acaoEscolhida(e, c, verbo, escolha) : acoesDoVerbo(e, c, verbo)[0];
   if (!a) throw new Error(`Não dá para ${verbo} agora.`);
   const repeticao = e.vistos[instanciaDe(a.s, a.ator)]?.at(-1) === e.idade - 1;
-  return comRamo(e, `${e.ano}:acao:${instanciaDe(a.s, a.ator)}`, () => aplicarStorylet(e, c, a.s, a.ator, 'acao', { causas: causasDe(a.s.condicoes, e, a.ator), repeticao }));
+  const inicio = e.historico.length;
+  const h = comRamo(e, `${e.ano}:acao:${instanciaDe(a.s, a.ator)}`, () => aplicarStorylet(e, c, a.s, a.ator, 'acao', { causas: causasDe(a.s.condicoes, e, a.ator), repeticao }));
+  falarComoNaEpoca(e, c, inicio);
+  return h;
 }

@@ -30,6 +30,8 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **O curso técnico** (`85-tecnico.json`, `carreira.ts`, I-309): três cursos de dois anos, com prova final em data certa. Vale no lugar da nota exigida, pesa na vaga e define o cargo de entrada.
 - **O plano espera quem está a caminho** (`projetos.ts`, `aCaminho` e `vencidoSe`, I-438): o prazo não vence no meio da faculdade, do namoro ou da empresa que cresce, e o fim diz o que a vida virou. A conta do plano não chega depois que ele acabou.
 - **O que tem ano certo acontece no ano certo** (`diretor.ts`, I-439): a prova da faculdade vem em todas as vidas (era 64%), o primeiro voto em 92% (era 28%), a festa dos oitenta em 85% (era 67%), e o filho se forma até os 27.
+- **Quem foi embora não almoça no domingo** (`efeitos.ts`, I-440): o laço só muda com quem está na sua vida. O trono e o mandato podem balançar mais de uma vez, cada comemoração tem o seu desfecho, e a sua ex que abre a concorrente é apresentada como sua ex.
+- **Quem se elege governa** (`diretor.ts`, `99-poder.json`, I-441): o cargo tem cena própria a cada três anos, com dez novas: a senha 214 da fila da creche, a verba para uma obra só, o aniversário do buraco, o envelope que o antecessor deixou.
 - **Oito começos por plano de cada pessoa** (`frentes.json`, I-439), eram três, e mais jeitos de contar a crise e o ano bom.
 - **A crise que afrouxa não é "a crise lá fora chegou aqui"** (`pais.ts`, I-438), e a cobrança da licitação é da obra que se ganhou (duas cenas novas).
 - **Os robôs usam a bolsa** (`robos.ts`, I-438): emitem ações, tentam a oferta hostil com o caixa da empresa e recompram a maioria.

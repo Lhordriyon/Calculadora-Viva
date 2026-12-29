@@ -645,13 +645,22 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   // Na concorrente nova, quem tem motivo pode ser o dono: a memória vai junto com a pessoa.
   const conhecido = nova ? conhecidoQueConcorre(e) : undefined;
   if (conhecido && aleatorio(e.rng) < RIVAL.conhecido) {
-    acontecer(e, c, 'rival', 'rival_conhecido', (reg) => {
-      reg.push(...saida);
-      levarParaAEmpresa(e, conhecido, 'rival', reg);
-      definirTexto(e, reg, 'rival', 'negocio', negocio);
-      definirTexto(e, reg, 'rival', 'setor', setor);
-      assumir(reg);
-    });
+    // A notícia diz quem é: "Fernanda abriu uma concorrente", sem o "sua ex", passava por gente nova com o mesmo nome (I-440).
+    const quem_era = capitalizar(renderizar('{ator.quem}', contexto(e, { ator: conhecido })));
+    acontecer(
+      e,
+      c,
+      'rival',
+      'rival_conhecido',
+      (reg) => {
+        reg.push(...saida);
+        levarParaAEmpresa(e, conhecido, 'rival', reg);
+        definirTexto(e, reg, 'rival', 'negocio', negocio);
+        definirTexto(e, reg, 'rival', 'setor', setor);
+        assumir(reg);
+      },
+      { quem_era },
+    );
     return;
   }
   // A concorrência já tinha nome: a notícia diz para onde foi quem estava lá.

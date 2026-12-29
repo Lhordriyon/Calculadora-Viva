@@ -651,6 +651,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     bicos: ['entra', 'donde', 'resto'],
     mesada: ['entra'],
     rival_no_lugar: ['saida'],
+    rival_conhecido: ['quem_era'],
   };
   for (const [g, ac] of Object.entries(c.mundo.acontecimentos)) {
     const extras = new Set(['como', 'fecho', ...(DA_REGRA[g] ?? []), ...Object.keys(ac.trechos ?? {})]);

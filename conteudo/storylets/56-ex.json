@@ -8,6 +8,10 @@
     "intervalo": 2,
     "condicoes": { "marcas": ["namoro"], "semMarcas": ["casado", "ator.doente"] },
     "trechos": {
+      "esfriou": [
+        { "se": { "marcaHa": [{ "marca": "namoro", "min": 7 }] }, "texto": "[Depois de tantos anos, a casa ficou silenciosa de um jeito novo.|Vocês dividem a cama, as contas e a senha da internet, e quase mais nada.|Faz tempo que você e {ator} só combinam horário.]" },
+        { "texto": "O namoro esfriou." }
+      ],
       "sinal": [
         { "se": { "ator.magoa": { "min": 20 } }, "texto": "A briga de domingo ainda não acabou: só mudou de cômodo." },
         { "se": { "ator.traco": "ambicioso" }, "texto": "{ator} fala mais do trabalho do que de vocês d{nos:ois|uas}." },
@@ -17,7 +21,7 @@
         { "texto": "[As mensagens de {ator} encurtaram até virar \"ok\" e um joinha.|{ator} já não pergunta como foi o seu dia, e você já não repara.|Vocês jantam olhando cada um para o seu celular.|{ator} esqueceu a data de vocês, e você só lembrou no dia seguinte.]" }
       ]
     },
-    "texto": "O namoro esfriou. {sinal} Numa sexta à noite, com a pizza esfriando também, veio a pergunta: \"a gente ainda está junto?\"",
+    "texto": "{esfriou} {sinal} Numa sexta à noite, com a pizza esfriando também, veio a pergunta: \"a gente ainda está junto?\"",
     "resumo": "viu o namoro com {ator} esfriar",
     "escolhas": [
       {

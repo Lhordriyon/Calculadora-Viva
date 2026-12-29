@@ -196,6 +196,7 @@
   },
   {
     "id": "assinatura_real",
+    "situacao": "no_cargo",
     "idade": [18, 99],
     "condicoes": { "cargo": "rei" },
     "repetivel": true,
@@ -224,6 +225,7 @@
   },
   {
     "id": "mordomias_reais",
+    "situacao": "no_cargo",
     "idade": [18, 99],
     "condicoes": { "cargo": "rei" },
     "repetivel": true,
@@ -406,7 +408,8 @@
     ]
   },
   {
-    "id": "protesto_na_praca", "peso": 97,
+    "id": "protesto_na_praca",
+    "situacao": "no_cargo", "peso": 97,
     "idade": [18, 99],
     "condicoes": { "cargo": "ditador" },
     "tensao": 2,
@@ -442,7 +445,8 @@
     ]
   },
   {
-    "id": "general_ambicioso", "peso": 93,
+    "id": "general_ambicioso",
+    "situacao": "no_cargo", "peso": 93,
     "idade": [18, 99],
     "condicoes": { "cargo": "ditador" },
     "tensao": 2,
@@ -475,7 +479,8 @@
     ]
   },
   {
-    "id": "eleicao_de_fachada", "peso": 93,
+    "id": "eleicao_de_fachada",
+    "situacao": "no_cargo", "peso": 93,
     "idade": [18, 99],
     "condicoes": { "cargo": "ditador" },
     "repetivel": true,
@@ -1011,7 +1016,8 @@
     ]
   },
   {
-    "id": "conselho_dos_generais", "peso": 93,
+    "id": "conselho_dos_generais",
+    "situacao": "no_cargo", "peso": 93,
     "idade": [18, 99],
     "condicoes": { "marcas": ["ditador"], "cargo": "ditador" },
     "repetivel": true,

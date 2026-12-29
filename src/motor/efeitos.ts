@@ -55,6 +55,9 @@ function qualidade(caminho: string, ator: string | undefined): { ent: string; no
   return { ent: entidadeDe(ent, ator), nome: campo };
 }
 
+/** Os campos do laço com alguém: só se mexem com quem está na vida. */
+const RELACAO: ReadonlySet<string> = new Set(['vinculo', 'confianca', 'magoa']);
+
 /** A pessoa (ou o bicho) deste papel já morreu? */
 const jaMorreu = (e: EstadoVida, id: string): boolean => {
   const en = e.entidades[id];
@@ -135,6 +138,9 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     const ent = entidadeDe(bruto, ator);
     // Quem morreu não sente mais nada: o almoço de domingo aproxima a mãe, não o pai que se foi.
     if (!e.entidades[ent] || jaMorreu(e, ent)) continue;
+    // Nem se aproxima quem foi embora: o almoço de domingo e a ligação para casa são com quem ficou (I-440). A cena que é com
+    // a pessoa (o ator, ou o pai que reaparece) continua valendo.
+    if (ent !== ator && RELACAO.has(campo) && e.entidades[ent]!.q['ausente']) continue;
     const def = defCampo(ent, campo);
     if (!def || def.derivado) continue;
     // Dinheiro, investimento e dívida de alguém por caminho ("mae.dinheiro": 5000) também têm contraparte.

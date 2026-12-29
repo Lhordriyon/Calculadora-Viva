@@ -27,6 +27,7 @@
   },
   {
     "id": "obra_ou_hospital",
+    "situacao": "no_cargo",
     "peso": 2.3,
     "idade": [21, 90],
     "condicoes": { "cargo": ["prefeito", "governador", "presidente"] },
@@ -70,6 +71,7 @@
   },
   {
     "id": "enchente_na_cidade",
+    "situacao": "no_cargo",
     "peso": 2.3,
     "idade": [21, 90],
     "condicoes": { "cargo": ["prefeito", "governador"] },
@@ -98,6 +100,7 @@
   },
   {
     "id": "propina_da_empreiteira",
+    "situacao": "no_cargo",
     "idade": [18, 90],
     "condicoes": {
       "cargo": ["prefeito", "governador", "presidente", "vereador", "deputado_estadual", "deputado_federal", "senador"]
@@ -212,6 +215,7 @@
   },
   {
     "id": "votacao_polemica",
+    "situacao": "no_cargo",
     "idade": [18, 90],
     "condicoes": { "cargo": ["vereador", "deputado_estadual", "deputado_federal", "senador"] },
     "repetivel": true,
@@ -239,6 +243,7 @@
   },
   {
     "id": "presidir_cpi",
+    "situacao": "no_cargo",
     "peso": 3.1,
     "idade": [25, 90],
     "condicoes": { "cargo": ["deputado_federal", "senador"] },
@@ -264,7 +269,8 @@
     ]
   },
   {
-    "id": "decreto_da_economia", "peso": 11,
+    "id": "decreto_da_economia",
+    "situacao": "no_cargo", "peso": 11,
     "idade": [35, 99],
     "condicoes": { "cargo": ["presidente", "rei", "ditador"] },
     "repetivel": true,
@@ -299,13 +305,15 @@
     ]
   },
   {
-    "id": "crise_internacional", "peso": 11,
+    "id": "crise_internacional",
+    "situacao": "no_cargo", "peso": 11,
     "idade": [35, 99],
-    "condicoes": { "cargo": ["presidente", "rei", "ditador"] },
+    "condicoes": { "algumaMarca": ["pais.crise", "pais.recessao"],
+      "cargo": ["presidente", "rei", "ditador"] },
     "repetivel": true,
     "intervalo": 5,
-    "texto": "Uma crise lá fora derruba as bolsas do mundo inteiro. O país espera um pronunciamento seu no horário nobre.",
-    "resumo": "enfrentou uma crise internacional no poder",
+    "texto": "[A bolsa derreteu, e a fila do seguro-desemprego dobrou a esquina.|As fábricas deram férias coletivas, e ninguém sabe até quando.] O país espera um pronunciamento seu no horário nobre.",
+    "resumo": "falou ao país no meio da crise",
     "escolhas": [
       {
         "texto": "Prometer estabilidade",
@@ -328,6 +336,8 @@
   {
     "id": "queda_do_cargo",
     "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 3,
     "condicoes": {
       "cargo": [
         "prefeito",
@@ -346,7 +356,7 @@
         { "texto": "o seu mandato vai ser julgado no plenário" }
       ]
     },
-    "texto": "A sua aprovação despencou e {queda}. Os aliados sumiram do telefone; os adversários, da sua frente não saem.",
+    "texto": "A sua aprovação despencou e {queda}. [Os aliados sumiram do telefone; os adversários, da sua frente não saem.|Um aliado de vinte anos mandou um “força aí” e trocou a foto em que aparecia com você.|No corredor, as conversas param quando você passa e voltam três portas depois.]",
     "resumo": "viu o próprio cargo balançar",
     "escolhas": [
       {
@@ -354,7 +364,7 @@
         "resumo": "resistiu até o fim para manter o cargo",
         "teste": { "atributo": "influencia", "dificuldade": 55 },
         "sucesso": {
-          "texto": "Você virou o jogo com acordos, discursos e favores cobrados. Ficou no cargo, menor e mais espert{o|a}.",
+          "texto": "[Você virou o jogo com acordos, discursos e favores cobrados. Ficou no cargo, menor e mais espert{o|a}.|Faltavam quatro votos às dez da noite. À meia-noite, sobravam dois. Ninguém perguntou o que você prometeu.]",
           "efeitos": { "eu.popularidade": 15, "eu.influencia": -5 }
         },
         "fracasso": {
@@ -400,6 +410,8 @@
   {
     "id": "queda_do_trono",
     "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 5,
     "condicoes": {
       "cargo": [
         "rei",
@@ -413,7 +425,7 @@
         { "texto": "o Parlamento marcou um plebiscito sobre a monarquia" }
       ]
     },
-    "texto": "A sua aprovação despencou e {queda}. No palácio, os retratos continuam sorrindo e os ministros começaram a levar coisas para casa.",
+    "texto": "A sua aprovação despencou e {queda}. [No palácio, os retratos continuam sorrindo e os ministros começaram a levar coisas para casa.|O cozinheiro perguntou, com jeito, para quantas pessoas é o jantar de domingo.|Na varanda, você acenou. A praça ficou de braços cruzados.]",
     "resumo": "viu o próprio trono balançar",
     "escolhas": [
       {
@@ -421,7 +433,7 @@
         "resumo": "resistiu até o fim para manter o poder",
         "teste": { "atributo": "influencia", "dificuldade": 55 },
         "sucesso": {
-          "texto": "Você cedeu dois ministérios, um feriado e metade do orgulho. Ficou no palácio, com menos salas e mais janelas.",
+          "texto": "[Você cedeu dois ministérios, um feriado e metade do orgulho. Ficou no palácio, com menos salas e mais janelas.|Você passou três noites no telefone e prometeu coisas que nem anotou. Na quarta manhã, a guarda ainda batia continência.]",
           "efeitos": { "eu.popularidade": 15, "eu.influencia": -5 }
         },
         "fracasso": {
@@ -675,6 +687,7 @@
   },
   {
     "id": "o_retrato_na_parede",
+    "situacao": "no_cargo",
     "peso": 40,
     "idade": [
       25,
@@ -732,6 +745,560 @@
           "efeitos": {
             "eu.popularidade": 4,
             "felicidade": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_envelope_do_gabinete",
+    "situacao": "no_cargo",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 6,
+    "condicoes": {
+      "cargo": [
+        "prefeito",
+        "governador",
+        "vereador",
+        "deputado_estadual",
+        "deputado_federal",
+        "senador",
+        "presidente"
+      ],
+      "marcaHa": [
+        {
+          "marca": "politico",
+          "max": 1
+        }
+      ]
+    },
+    "texto": "Primeira semana no gabinete. A cadeira range, o ramal não funciona e, na última gaveta, quem saiu deixou um envelope: \"para quem chegar\".",
+    "resumo": "achou um envelope na gaveta do gabinete",
+    "escolhas": [
+      {
+        "texto": "Abrir e ler",
+        "resumo": "leu a carta de quem ocupava o cargo antes",
+        "resultado": {
+          "texto": "Eram três linhas: o nome da copeira, onde fica o disjuntor e \"não prometa a ponte\". Você tinha prometido a ponte.",
+          "efeitos": {
+            "inteligencia": 2,
+            "eu.influencia": 2,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "a_ponte_prometida",
+                "em": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Devolver fechado",
+        "resumo": "devolveu fechada a carta de quem ocupava o cargo antes",
+        "costume": "firme",
+        "resultado": {
+          "texto": "A resposta veio num bilhete: \"obrigado. Era só sobre o disjuntor\". A luz caiu na terça.",
+          "efeitos": {
+            "eu.influencia": 3,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Guardar para o dia ruim",
+        "resumo": "guardou fechada a carta achada no gabinete",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O envelope foi para o fundo da mesma gaveta. Saber que ele está lá já ajudou duas vezes.",
+          "efeitos": {
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "o_dia_de_abrir_o_envelope",
+                "em": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ponte_prometida",
+    "apenasAgendado": true,
+    "vence": 4,
+    "condicoes": {
+      "cargo": [
+        "prefeito",
+        "governador",
+        "vereador",
+        "deputado_estadual",
+        "deputado_federal",
+        "senador",
+        "presidente"
+      ]
+    },
+    "texto": "Um senhor trouxe um pedaço de corda para a audiência. É a corda da balsa. \"Disseram que ia ter ponte. Eu disse que ia aposentar a corda.\"",
+    "resumo": "ouviu a cobrança da ponte que prometeu",
+    "escolhas": [
+      {
+        "texto": "Brigar pela verba da ponte",
+        "resumo": "brigou pela verba da ponte prometida",
+        "resultado": {
+          "texto": "Foram onze reuniões, e em nove disseram não. A ponte é estreita e feia, e passa um caminhão por vez. A corda está pendurada na cabeceira.",
+          "efeitos": {
+            "eu.influencia": -5,
+            "eu.popularidade": 7,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não vai ter ponte",
+        "resumo": "disse que a ponte prometida não ia sair",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele enrolou a corda devagar. \"É a primeira vez que me dizem.\" Votou em você de novo e contou para todo mundo por quê.",
+          "efeitos": {
+            "eu.popularidade": -2,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Prometer para o ano que vem",
+        "resumo": "prometeu a mesma ponte outra vez",
+        "resultado": {
+          "texto": "Ele deixou a corda em cima da sua mesa e pediu que você segurasse até lá. Ela continua ali.",
+          "efeitos": {
+            "eu.popularidade": -6,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_dia_de_abrir_o_envelope",
+    "apenasAgendado": true,
+    "vence": 4,
+    "condicoes": {
+      "cargo": [
+        "prefeito",
+        "governador",
+        "vereador",
+        "deputado_estadual",
+        "deputado_federal",
+        "senador",
+        "presidente"
+      ]
+    },
+    "texto": "Foi hoje o dia ruim. Você fechou a porta, abriu a última gaveta e pegou o envelope que alguém deixou \"para quem chegar\".",
+    "resumo": "abriu num dia ruim o envelope que tinha guardado",
+    "escolhas": [
+      {
+        "texto": "Abrir",
+        "resumo": "leu o que havia no envelope do gabinete",
+        "resultado": {
+          "texto": "\"Se você abriu, é porque foi um dia daqueles. Eu também tive. Vá para casa.\" Embaixo, um telefone. Você foi para casa.",
+          "efeitos": {
+            "felicidade": 4,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Pôr outro bilhete dentro",
+        "resumo": "deixou um bilhete seu no envelope do gabinete",
+        "resultado": {
+          "texto": "Você escreveu quatro palavras, fechou de novo e devolveu à gaveta. Um dia, alguém vai ter um dia ruim ali.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_festa_do_buraco",
+    "situacao": "no_cargo",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 5,
+    "condicoes": {
+      "cargo": [
+        "prefeito",
+        "vereador"
+      ]
+    },
+    "texto": "O buraco da rua Sete fez um ano, e os moradores deram uma festa: bolo, chapéu e uma velinha espetada no asfalto. Você foi convidad{o|a} de honra.",
+    "resumo": "foi convidad{o|a} para o aniversário de um buraco",
+    "escolhas": [
+      {
+        "texto": "Ir e soprar a velinha",
+        "resumo": "soprou a velinha do aniversário do buraco",
+        "resultado": {
+          "texto": "Você comeu o bolo, ouviu tudo e marcou a data. O asfalto chegou onze dias depois. Guardaram um pedaço do bolo no freezer, por garantia.",
+          "efeitos": {
+            "eu.popularidade": 7,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Tapar na véspera, de madrugada",
+        "resumo": "mandou tapar o buraco na véspera da festa",
+        "resultado": {
+          "texto": "A festa mudou de lugar: havia outro buraco na rua Nove, com oito meses. Pediram desculpa pelo bolo adiantado.",
+          "efeitos": {
+            "eu.popularidade": 2,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Mandar uma nota técnica",
+        "resumo": "respondeu à festa do buraco com uma nota técnica",
+        "resultado": {
+          "texto": "A nota tinha quatro páginas e a palavra \"pavimento\" trinta vezes. Foi lida em voz alta, com pausas, antes do parabéns.",
+          "efeitos": {
+            "eu.popularidade": -6,
+            "eu.influencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fila_da_creche",
+    "situacao": "no_cargo",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 6,
+    "condicoes": {
+      "cargo": [
+        "prefeito",
+        "governador"
+      ]
+    },
+    "texto": "Tem trezentas crianças na fila da creche. Uma mãe veio com o número na mão, 214, e com a criança no colo. \"Quando chegar a minha vez, ele já vai estar no quartel.\"",
+    "resumo": "recebeu no gabinete a mãe da senha 214",
+    "escolhas": [
+      {
+        "texto": "Abrir a creche no prédio da propaganda",
+        "resumo": "abriu uma creche no prédio da propaganda",
+        "resultado": {
+          "texto": "A placa do governo saiu, e entraram trinta berços. A oposição reclamou do barulho. Era de criança.",
+          "efeitos": {
+            "eu.popularidade": 5,
+            "eu.influencia": -4,
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "a_senha_214",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pagar vaga em creche particular",
+        "resumo": "pagou vagas em creches particulares para zerar a fila",
+        "resultado": {
+          "texto": "A fila andou em um mês, e a conta também. O secretário da Fazenda parou de almoçar com você.",
+          "efeitos": {
+            "eu.popularidade": 6,
+            "eu.influencia": -2,
+            "pais.divida": 0.1,
+            "agendar": [
+              {
+                "evento": "a_senha_214",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Passar só a dela na frente",
+        "resumo": "passou na frente a mãe que foi ao gabinete",
+        "resultado": {
+          "texto": "Ela agradeceu, olhou para a senha e disse: \"e o 213?\". Contou para o 213.",
+          "efeitos": {
+            "eu.popularidade": -7,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_senha_214",
+    "apenasAgendado": true,
+    "vence": 6,
+    "texto": "Um menino parou você na feira e estendeu um papel gasto: a senha 214, a da fila da creche. No verso, ele tinha escrito o próprio nome. O S está ao contrário.",
+    "resumo": "recebeu de volta a senha 214 da fila da creche",
+    "escolhas": [
+      {
+        "texto": "Guardar na carteira",
+        "resumo": "guardou na carteira a senha 214",
+        "resultado": {
+          "texto": "Fica atrás da identidade. Quando alguém pergunta o que você fez da vida, você pensa em mostrar.",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Escrever o seu nome embaixo",
+        "resumo": "assinou embaixo do nome do menino da senha 214",
+        "resultado": {
+          "texto": "O seu S também saiu torto. Ele aprovou com a cabeça e foi mostrar para a mãe.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_emenda_do_ginasio",
+    "situacao": "no_cargo",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 6,
+    "condicoes": {
+      "cargo": [
+        "deputado_estadual",
+        "deputado_federal",
+        "senador"
+      ]
+    },
+    "texto": "Você tem verba para uma obra só. Uma cidade pede um ginásio e rende trinta mil votos. A outra pede uma máquina de hemodiálise e rende duzentos.",
+    "resumo": "escolheu entre um ginásio e uma máquina de hemodiálise",
+    "escolhas": [
+      {
+        "texto": "A máquina",
+        "resumo": "mandou a verba para a máquina de hemodiálise",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Antes, a viagem até a máquina mais perto levava quatro horas, três vezes por semana. Ninguém fez faixa.",
+          "efeitos": {
+            "eu.popularidade": -2,
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "o_onibus_que_parou_de_passar",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "O ginásio",
+        "resumo": "mandou a verba para o ginásio",
+        "resultado": {
+          "texto": "Teve banda, corte de fita e uma cesta sua, na terceira tentativa. A cidade pequena mandou um ofício de uma linha: \"recebido\".",
+          "efeitos": {
+            "eu.popularidade": 7,
+            "eu.influencia": 3,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Trocar votos por outra verba",
+        "resumo": "trocou o próprio voto por mais uma verba",
+        "resultado": {
+          "texto": "Saíram a máquina e o ginásio. Saiu também o seu sim para um projeto que você não leu até o fim.",
+          "efeitos": {
+            "eu.popularidade": 6,
+            "eu.influencia": -6,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_onibus_que_parou_de_passar",
+    "apenasAgendado": true,
+    "vence": 6,
+    "texto": "O motorista do ônibus da saúde pediu para falar com você. Fazia a linha da hemodiálise: quatro horas de ida, de madrugada. \"Fiquei sem passageiro. Vim agradecer.\"",
+    "resumo": "recebeu o motorista da linha que a máquina aposentou",
+    "escolhas": [
+      {
+        "texto": "Perguntar dos passageiros",
+        "resumo": "ouviu a história dos passageiros da linha da saúde",
+        "resultado": {
+          "texto": "Ele sabia o nome de todos, a poltrona e quem enjoava na serra. Falou por duas horas. Nenhum deles votou em você, e ele achou graça.",
+          "efeitos": {
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Arrumar outra linha para ele",
+        "resumo": "arrumou outra linha para o motorista da saúde",
+        "resultado": {
+          "texto": "Agora ele leva crianças para a escola. Diz que a barulheira é a mesma, só que na volta também.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_professores_na_porta",
+    "situacao": "no_cargo",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 5,
+    "condicoes": {
+      "cargo": [
+        "prefeito",
+        "governador"
+      ]
+    },
+    "repetivel": true,
+    "intervalo": 8,
+    "texto": "Os professores estão em greve e deram aula na calçada do seu gabinete. [Hoje foi fração: dividiram o salário deles por trinta dias, no quadro, com a turma toda ajudando.|A de hoje foi redação. O tema, escrito a giz no seu portão: \"o que o governo prometeu\".]",
+    "resumo": "viu os professores darem aula na porta do gabinete",
+    "escolhas": [
+      {
+        "texto": "Descer e sentar na primeira fila",
+        "resumo": "desceu e assistiu à aula dos professores em greve",
+        "resultado": {
+          "texto": "Pediram que você fosse ao quadro. Você errou a conta na frente das câmeras e, na mesma tarde, acertou o reajuste.",
+          "efeitos": {
+            "eu.popularidade": 7,
+            "eu.influencia": -3,
+            "pais.divida": 0.1,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Negociar por escrito",
+        "resumo": "negociou por escrito com os professores em greve",
+        "resultado": {
+          "texto": "Foram três semanas de ofícios. Voltaram com metade do que pediam, e a sua assinatura virou exemplo de letra ruim.",
+          "efeitos": {
+            "eu.popularidade": 1,
+            "eu.influencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Cortar o ponto",
+        "resumo": "cortou o ponto dos professores em greve",
+        "costume": "firme",
+        "resultado": {
+          "texto": "A aula continuou, agora de graça. No dia seguinte, tinha mais aluno na calçada do que na escola.",
+          "efeitos": {
+            "eu.popularidade": -9,
+            "eu.influencia": 3,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_rua_com_o_nome_da_avo",
+    "situacao": "no_cargo",
+    "idade": [
+      18,
+      95
+    ],
+    "peso": 5,
+    "condicoes": {
+      "cargo": [
+        "vereador"
+      ]
+    },
+    "trechos": {
+      "nome": [
+        {
+          "se": {
+            "avo.vivo": false
+          },
+          "texto": "Um colega ofereceu o voto para dar a uma rua o nome da sua avó, {avo}."
+        },
+        {
+          "texto": "Um colega ofereceu o voto para dar a uma rua o nome da sua família."
+        }
+      ]
+    },
+    "texto": "{nome} Em troca, quer o seu para uma praça com o nome da sogra dele. A rua, por enquanto, se chama Projetada 4 e não tem esgoto.",
+    "resumo": "recebeu a oferta de pôr o nome da família numa rua",
+    "escolhas": [
+      {
+        "texto": "Aceitar a troca",
+        "resumo": "trocou votos para pôr o nome da família numa rua",
+        "resultado": {
+          "texto": "A placa ficou linda. Embaixo dela, corre o esgoto. Na semana seguinte, alguém pendurou uma toalha por cima, com respeito.",
+          "efeitos": {
+            "eu.influencia": 3,
+            "eu.popularidade": -4,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir o esgoto no lugar da placa",
+        "resumo": "trocou a placa com o nome da família pelo esgoto da rua",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Oito meses de vala aberta e um de cano novo. A rua ainda se chama Projetada 4. Os moradores a chamam pelo seu nome, e você finge que não sabe.",
+          "efeitos": {
+            "eu.popularidade": 6,
+            "eu.influencia": -2,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Votar contra as duas",
+        "resumo": "votou contra os dois nomes",
+        "resultado": {
+          "texto": "A sogra do colega ligou para agradecer. Ela não queria a praça: tem pombo.",
+          "efeitos": {
+            "eu.influencia": -2,
+            "felicidade": 2
           }
         }
       }
