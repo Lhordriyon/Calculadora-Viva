@@ -1,6 +1,7 @@
 [
   {
     "id": "proposta_sao_paulo",
+    "situacao": "salario_curto",
     "idade": [19, 34],
     "condicoes": { "lugar.regiao": ["nordeste", "norte"], "renda": { "max": 36000 }, "semMarcas": ["mudou_sp"] },
     "texto": "Um primo que mora em São Paulo arrumou uma vaga [na cozinha de um restaurante caro|num call center que nunca dorme|no atendimento de uma loja de departamento] e um colchão na sala dele. \"Aqui o dinheiro gira\", ele garante.",
@@ -108,6 +109,7 @@
   },
   {
     "id": "zona_franca",
+    "situacao": "salario_curto",
     "peso": 90,
     "idade": [18, 40],
     "condicoes": { "lugar.uf": "AM", "renda": { "max": 28000 }, "semMarcas": ["clt", "servidor", "mudou_sp"] },
@@ -165,7 +167,8 @@
     ]
   },
   {
-    "id": "vaga_no_agro", "peso": 11,
+    "id": "vaga_no_agro",
+    "situacao": "salario_curto", "peso": 11,
     "idade": [18, 45],
     "condicoes": {
       "lugar.regiao": "centro_oeste",
@@ -384,7 +387,8 @@
     ]
   },
   {
-    "id": "vaga_na_capital", "peso": 30,
+    "id": "vaga_na_capital",
+    "situacao": "salario_curto", "peso": 30,
     "idade": [18, 32],
     "condicoes": { "lugar.interior": true, "renda": { "max": 40000 }, "semMarcas": ["mudou_sp"] },
     "texto": "Abriu uma vaga boa na capital do estado. Lá tem metrô, show internacional e um aluguel que custa o salário de um primo.",

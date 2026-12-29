@@ -1,7 +1,7 @@
 {
   "docs/visao/constituicao.md": "4731f78cd00ec853",
   "src/motor/livro.ts": "ec001ebe44125e8c",
-  "src/motor/contas.ts": "62832461f7251f10",
+  "src/motor/contas.ts": "93aad3146f06d04d",
   "src/motor/invariantes.ts": "97a77e1a9fa8f198",
   "src/motor/nomos.ts": "907677341a4f8a38",
   "test/petra.test.ts": "b7179355fcd03c5d"

@@ -470,11 +470,11 @@
     "trechos": {
       "encontro": [
         { "se": { "marcas": ["mora_fora"] }, "texto": "[num restaurante em que nenhum dos dois sabia ler o cardápio|num bar com música ao vivo|numa feira de domingo, debaixo de um guarda-chuva só]" },
-        { "texto": "[num rodízio de pizza|num boteco com música ao vivo|numa feira de domingo]" }
+        { "texto": "[num rodízio de pizza|num boteco com música ao vivo|numa feira de domingo|na fila do pastel, que andou devagar demais e ninguém reclamou]" }
       ],
       "fez": [
         { "se": { "marcas": ["mora_fora"] }, "texto": "[apontou para o prato errado e comeu até o fim|cantou junto todas as músicas|corrigiu a sua pronúncia e pediu que você corrigisse a do seu nome]" },
-        { "texto": "[comeu doze fatias|cantou junto todas as músicas|pechinchou até o pastel]" }
+        { "texto": "[pediu a conta e dividiu até os centavos, rindo|cantou junto a música errada|contou a mesma história duas vezes, e a segunda foi melhor|provou do seu prato antes de perguntar]" }
       ],
       "onde": [
         {
@@ -486,8 +486,12 @@
           "texto": "[no baile da terceira idade|na excursão para Caldas Novas|na fila da vacina|no grupo de caminhada da praça]"
         },
         {
-          "se": { "idade": { "min": 30 } },
+          "se": { "idade": { "min": 30 }, "eu.tem_chefe": { "min": 1 } },
           "texto": "[no trabalho, entre uma reunião e outra|num aplicativo de namoro|no aniversário de um amigo|na fila do cartório|num casamento de primo]"
+        },
+        {
+          "se": { "idade": { "min": 30 } },
+          "texto": "[na fila da padaria, disputando o último sonho|num aplicativo de namoro|no aniversário de um amigo|na fila do cartório|num casamento de primo]"
         },
         {
           "texto": "[num aniversário|num aplicativo de namoro|na fila do posto de saúde|num bloquinho de carnaval|no ponto de ônibus|num casamento de primo]"

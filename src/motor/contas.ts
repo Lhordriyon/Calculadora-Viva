@@ -231,6 +231,7 @@ const NOMES: Record<string, string> = {
   imposto_mais_baixo: 'Imposto mais baixo',
   auxilio: 'Auxílio',
   bico: 'Bico',
+  mesada: 'Mesada',
   consumo: 'Custo de vida',
   padrao: 'Padrão de vida',
   velhice: 'Gastos da velhice',

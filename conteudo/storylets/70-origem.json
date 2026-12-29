@@ -840,13 +840,14 @@
     ]
   },
   {
-    "id": "aperto_do_mes", "peso": 4,
+    "id": "aperto_do_mes",
+    "situacao": "divida", "peso": 4,
     "idade": [18, 80],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["privacao"] },
     "tensao": 2,
     "repetivel": true,
     "intervalo": 3,
-    "texto": "O mês acabou antes do salário de novo. [A luz está atrasada.|O cartão está no limite.|O gás acabou no meio do feijão.]",
+    "texto": "O dinheiro acabou antes do mês, de novo. [A luz está atrasada.|O cartão está no limite.|O gás acabou no meio do feijão.]",
     "resumo": "passou por um aperto de dinheiro",
     "escolhas": [
       {
@@ -869,6 +870,7 @@
   },
   {
     "id": "tentar_outra_cidade",
+    "situacao": "salario_curto",
     "idade": [20, 45],
     "condicoes": { "lugar.desemprego": { "min": 0.095 }, "renda": { "max": 40000 }, "semMarcas": ["mudou_sp", "longe_da_terra"] },
     "texto": "Aqui, o desemprego está alto e as vagas que aparecem pagam pouco. Um conhecido diz que em outra cidade está contratando.",
@@ -1211,6 +1213,7 @@
   },
   {
     "id": "o_corpo_lembra",
+    "situacao": "corpo",
     "idade": [
       32,
       58
@@ -1260,6 +1263,129 @@
             "saude": -3,
             "felicidade": -1
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ladeira_de_sempre",
+    "situacao": "corpo",
+    "onde": "qualquer",
+    "idade": [35, 73],
+    "peso": 6,
+    "condicoes": { "saude": { "max": 55 } },
+    "repetivel": true,
+    "intervalo": 16,
+    "texto": "A ladeira de sempre cresceu. No meio dela, você parou para olhar uma vitrine, e a loja estava fechada havia dois anos. O coração batia no ouvido. Uma vizinha de setenta passou com duas sacolas e deu boa tarde.",
+    "resumo": "perdeu o fôlego no meio da ladeira de sempre",
+    "escolhas": [
+      {
+        "texto": "Marcar o exame que vive adiando",
+        "resumo": "marcou o exame que vivia adiando",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A médica leu os números devagar, como quem lê placa de estrada. Dava para virar antes da curva. Vieram dois comprimidos por dia e uma bronca.",
+          "efeitos": { "saude": 7, "dinheiro": -600 }
+        }
+      },
+      {
+        "texto": "Subir a ladeira todo dia, até não parar",
+        "resumo": "subiu a ladeira todo dia, até não precisar parar",
+        "resultado": {
+          "texto": "Levou quatro meses. No dia em que você chegou lá em cima sem parar, não havia ninguém para ver. Você contou para a vizinha, e ela perguntou: “Só agora?”",
+          "efeitos": { "saude": 5, "felicidade": 3, "marcas": ["ativo"] }
+        }
+      },
+      {
+        "texto": "Dar a volta pela rua de baixo",
+        "resumo": "trocou a ladeira pela rua de baixo",
+        "costume": "folga",
+        "resultado": {
+          "texto": "São seis quarteirões a mais, todos planos. A vitrine da loja fechada continua lá em cima, e você já sabe de cor o que não tem nela.",
+          "efeitos": { "saude": -3, "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_envelope_na_gaveta",
+    "situacao": "corpo",
+    "onde": "qualquer",
+    "idade": [28, 80],
+    "peso": 7,
+    "condicoes": { "saude": { "max": 58 } },
+    "texto": "O resultado do exame está na gaveta há três semanas, fechado. Toda vez que você procura uma caneta, ele está em cima. Ontem você anotou um telefone com lápis de olho.",
+    "resumo": "deixou o exame fechado na gaveta",
+    "escolhas": [
+      {
+        "texto": "Abrir agora",
+        "resumo": "abriu o exame que estava na gaveta",
+        "teste": { "chance": 0.6 },
+        "sucesso": {
+          "texto": "Açúcar no limite, com um asterisco. Dava para mexer. Você trocou o refrigerante por água e reclamou por seis meses, que é o prazo normal.",
+          "efeitos": { "saude": 6, "felicidade": 2 }
+        },
+        "fracasso": {
+          "texto": "Era o que você achava que era. A médica deu a volta na mesa, sentou do seu lado e desenhou o coração num bloco de receita. Você guardou o desenho na mesma gaveta.",
+          "efeitos": { "saude": 2, "felicidade": -4, "dinheiro": -1800, "custo": 700 }
+        }
+      },
+      {
+        "texto": "Pedir que abram por você",
+        "resumo": "pediu que {amigo} abrisse o exame",
+        "condicoes": { "amigo.vivo": true, "semMarcas": ["amigo.rompido"] },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "{amigo} leu tudo, até o endereço do laboratório, com a cara mais neutra do mundo. Depois pegou a chave e disse: “Bota o sapato, a consulta é às três.” Já tinha marcado.",
+          "efeitos": { "saude": 5, "amigo.vinculo": 7, "amigo.sem_contato": { "definir": 0 }, "dinheiro": -500 }
+        }
+      },
+      {
+        "texto": "Comprar outra caneta",
+        "resumo": "comprou outra caneta e não abriu o exame",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Quatro canetas depois, o envelope continua lá, e agora a gaveta não fecha direito.",
+          "efeitos": { "saude": -4, "dinheiro": -12 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_joelho_que_adivinha_chuva",
+    "situacao": "corpo",
+    "onde": "qualquer",
+    "idade": [40, 85],
+    "peso": 6,
+    "condicoes": { "saude": { "max": 58 } },
+    "texto": "O joelho avisa a chuva com um dia de antecedência. A vizinhança já pergunta a você antes de estender roupa. Esta semana ele avisou todo dia, e fez sol.",
+    "resumo": "teve um joelho que avisava até o sol",
+    "escolhas": [
+      {
+        "texto": "Fazer a fisioterapia até o fim",
+        "resumo": "fez a fisioterapia do joelho até o fim",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Vinte sessões com um elástico azul e um rapaz que dizia “só mais dez” há dois meses. Na última, você agachou para amarrar o sapato e levantou sem fazer barulho. O bairro ficou sem previsão do tempo.",
+          "efeitos": { "saude": 6, "dinheiro": -1400, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Descer escada de lado e não contar",
+        "resumo": "passou a descer escada de lado",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Funciona. Você também aprendeu a sentar só em cadeira com braço, a escolher o corredor no cinema e a dizer “vão na frente, já vou”.",
+          "efeitos": { "saude": -4, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Pôr a previsão no portão, todo dia",
+        "resumo": "virou a previsão do tempo da rua",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Um papelzinho por dia: “Hoje, chuva às 15h. Ass.: o joelho.” Você acerta mais que o jornal. Alguém deixou uma pomada na caixa de correio, sem nome.",
+          "efeitos": { "felicidade": 5, "eu.popularidade": 2, "saude": 1 }
         }
       }
     ]

@@ -642,10 +642,10 @@
         }
       },
       {
-        "texto": "Prometer as férias",
+        "texto": "Prometer uma viagem",
         "resumo": "prometeu férias a {ator}",
         "resultado": {
-          "texto": "Você prometeu as férias de julho. {ator} perguntou de qual ano.",
+          "texto": "Você prometeu uma viagem em julho. {ator} perguntou de qual ano.",
           "efeitos": { "ator.confianca": -3, "ator.magoa": -2 }
         }
       },

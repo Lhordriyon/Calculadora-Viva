@@ -75,6 +75,7 @@
         { "se": { "pai.vivo": true, "semMarcas": ["pais_separados", "pai.ausente"] }, "texto": "Depois do velório de {ator}, {pai} continuou comprando café para dois. O lado {ator:dele|dela} da cama está arrumado desde aquela semana, e ele dorme no sofá." },
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e a casa continua fechada. A vizinha rega as plantas e pergunta, com jeito, até quando." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês não estavam se falando direito, e no velório todo mundo sabia. {ator} deixou uma casa cheia, uma pasta de documentos e um assunto pela metade." },
+        { "se": { "marcas": ["ator.em_repouso"] }, "texto": "A casa de repouso entregou as coisas de {ator} numa caixa: [os óculos, três retratos e o rádio de pilha|o relógio, um caderno de receitas e o chinelo novo|os óculos, a cartela de bingo e uma foto sua]. A moça da portaria chorou antes de você." },
         { "se": { "marcas": ["ator.mora_junto"] }, "texto": "O quarto do lado ficou com a porta fechada. A casa de antes de {ator} também: a geladeira desligada, o calendário no mês errado e as gavetas todas cheias." },
         { "se": { "marcas": ["ator.por_perto"] }, "texto": "No domingo, você pegou a chave para ir à casa de {ator} e só lembrou no portão. Foi assim mesmo: [a mesa ainda tinha dois pratos|o café estava comprado para o mês inteiro], e os óculos {ator:dele|dela} em cima do jornal." },
         { "se": { "marcas": ["mora_fora"] }, "texto": "O voo chegou a tempo do enterro de {ator}, por pouco. Depois, sobrou a casa: a geladeira ligada, os óculos {ator:dele|dela} em cima da mesa e um telefone que ainda tocava." },
@@ -261,7 +262,9 @@
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou, e foi agora que a falta apareceu: um número que ninguém mais atende, numa lista que você nunca apaga." },
         { "se": { "ator.ausente": true }, "texto": "{ator} foi embora quando você ainda era criança. A notícia chegou por uma prima, com o endereço do velório e um “achei que você devia saber”." },
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "A última conversa com {ator} tinha acabado em briga. A notícia veio por outra pessoa, com cuidado, como se você pudesse quebrar." },
-        { "texto": "Você e {ator} se falavam no aniversário, e nem sempre. [Quem ligou para contar precisou dizer o sobrenome.|A notícia chegou no meio de uma reunião.|Na foto do velório, você reconheceu a camisa antes do rosto.]" }
+        { "se": { "ator.vinculo": { "min": 55 } }, "texto": "Houve um tempo em que você e {ator.quem} se falavam toda semana. Depois foi “a gente combina”. [A última mensagem era sua: um joinha.|No telefone {ator:dele|dela}, o seu nome estava entre os favoritos.|{ator} guardava um bilhete seu na carteira, dobrado em quatro.]" },
+        { "se": { "ator.papel": ["mae", "pai"] }, "texto": "Você e {ator.quem} se falavam no aniversário, e nem sempre. [Na gaveta da cozinha {ator:dele|dela}, tinha uma lista de telefones. O seu estava riscado e escrito de novo, três vezes.|A vizinha {ator:dele|dela} abriu a porta e disse “você deve ser quem não vinha”. Falou sem maldade.|Na estante {ator:dele|dela}, a sua foto mais nova tinha dez anos.]" },
+        { "texto": "Você e {ator} se falavam no aniversário, e nem sempre. [Quem ligou para contar explicou quem era {ator}, por via das dúvidas.|A notícia chegou numa mensagem curta, entre duas propagandas.|Na foto do velório, você reconheceu a camisa antes do rosto.]" }
       ]
     },
     "texto": "{abertura}",

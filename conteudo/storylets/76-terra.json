@@ -235,9 +235,9 @@
         }
       },
       {
-        "texto": "Encher o carro e revender",
+        "texto": "Fretar uma perua e revender",
         "condicoes": { "idade": { "min": 18 } },
-        "bloqueio": "você não tem carro, nem idade para dirigir um",
+        "bloqueio": "ninguém freta perua para criança",
         "resumo": "revendeu o tomate que ganhou na praça",
         "resultado": {
           "texto": "Rendeu um dinheiro bom na cidade vizinha. O produtor reconheceu as caixas e não disse nada, que foi o que ele disse.",

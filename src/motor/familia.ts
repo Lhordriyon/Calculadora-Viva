@@ -501,7 +501,9 @@ export function regrasDosPersonagens(
             perder(e, regAno, papel, 'desempregado', 'trabalho');
             somar(e, regAno, papel, 'renda', rendaDaClasse(e, c) * 0.8 - (en.n['renda'] ?? 0), 'trabalho');
           } else {
-            acontecer(e, c, papel, 'empregado', (reg) => {
+            // Sem trabalho desde o berço de quem joga: a notícia diz isso, ou o “de novo” não teria antes.
+            const deBerco = en.q['desempregado'].causa === null && en.q['desempregado'].idade === 0;
+            acontecer(e, c, papel, deBerco ? 'achou_trabalho' : 'empregado', (reg) => {
               perder(e, reg, papel, 'desempregado');
               somar(e, reg, papel, 'renda', rendaDaClasse(e, c) - (en.n['renda'] ?? 0));
             });
@@ -593,6 +595,15 @@ function genteDaEmpresa(e: EstadoVida, c: Conteudo, regAno: Mudanca[]): void {
   gestorNoAno(e, c, emp, regAno);
 }
 
+/** Para onde foi o dono da concorrente que saiu da sua frente. */
+const SAIDA_DO_RIVAL: Record<string, (nome: string) => string> = {
+  morreu: (nome) => `${nome} morreu, e a família não quis saber do negócio.`,
+  setor: (nome) => `No ramo novo, ${nome} já não é problema seu.`,
+  quebrou: (nome) => `${nome} fechou as portas de vez.`,
+  idade: (nome) => `${nome} se aposentou e vendeu o ponto.`,
+  nova: (nome) => `${nome} perdeu o lugar de quem mais incomoda.`,
+};
+
 function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAno: Mudanca[]): void {
   const setor = emp?.t['setor'] ?? '';
   const nova = emp?.q['concorrente_novo']?.ano === e.ano;
@@ -641,16 +652,25 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
     });
     return;
   }
+  // A concorrência já tinha nome: a notícia diz para onde foi quem estava lá.
+  const saiu = antes && { antigo: antes.nome, porque: antes.vivo === false ? 'morreu' : antes.t['setor'] !== setor ? 'setor' : quebrou ? 'quebrou' : idadeDe(e, antes) >= RIVAL.idadeDeSair ? 'idade' : 'nova' };
   const en = pessoaDoTrabalho(e, c, 'rival', negocio);
   // Quem vem com a empresa não tem o ano da família (a saúde que anda): só o traço, o vínculo e o negócio.
   delete en.n['saude'];
   en.t['negocio'] = negocio;
   en.t['setor'] = setor;
-  acontecer(e, c, 'rival', 'rival_chegou', (reg) => {
-    reg.push(...saida);
-    chegar(e, 'rival', en, reg);
-    assumir(reg);
-  });
+  acontecer(
+    e,
+    c,
+    'rival',
+    saiu ? 'rival_no_lugar' : 'rival_chegou',
+    (reg) => {
+      reg.push(...saida);
+      chegar(e, 'rival', en, reg);
+      assumir(reg);
+    },
+    saiu ? { saida: SAIDA_DO_RIVAL[saiu.porque]!(saiu.antigo) } : {},
+  );
 }
 
 /** Quem da vida pode abrir a concorrente: um ex ou um amigo da vida adulta, em idade de empreender, magoado ou distante. */

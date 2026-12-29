@@ -106,6 +106,40 @@
     ]
   },
   {
+    "id": "o_balcao_do_inss",
+    "idade": [65, 74],
+    "marco": true,
+    "condicoes": { "renda": { "max": 9999 }, "semMarcas": ["aposentado"] },
+    "trechos": {
+      "conta": [
+        { "se": { "patrimonio": { "min": 1000000 } }, "texto": "Com o que você tem guardado, o benefício não muda nem o mês. A moça do balcão insistiu: é seu, faz anos que é seu. Faltava alguém vir buscar." },
+        { "se": { "algumaMarca": ["clt", "servidor", "empreendedor", "socio", "influencer", "profissional"] }, "texto": "A moça do INSS somou a sua vida numa calculadora: carteira assinada, carnê pago, carnê que você jurava ter pago. Deu o mínimo. Ela virou a tela, para você conferir." },
+        { "texto": "A moça do balcão perguntou quando você trabalhou com carteira. Você disse que trabalhou a vida inteira; com carteira, nunca. Ela parou de digitar e explicou, devagar, que aos 65 existe um benefício para isso." }
+      ]
+    },
+    "texto": "{conta}",
+    "resumo": "foi ao balcão do INSS",
+    "escolhas": [
+      {
+        "texto": "Pedir o benefício: {eu.beneficio_mes} por mês",
+        "resumo": "passou a receber o benefício mínimo",
+        "resultado": {
+          "texto": "O primeiro pagamento caiu num dia de chuva. Um salário mínimo, na data certa. Você foi ao banco só para ver a data.",
+          "efeitos": { "renda": { "definir": 20000 }, "felicidade": 4, "marcas": ["aposentado"] }
+        }
+      },
+      {
+        "texto": "Pedir, e continuar fazendo o que faz",
+        "resumo": "passou a receber o benefício e continuou na ativa",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "O benefício paga a casa. O resto paga a passagem, o café e o assunto. Quem depende de você nem soube que você se aposentou.",
+          "efeitos": { "renda": { "definir": 26000 }, "felicidade": 2, "saude": -1.5, "marcas": ["aposentado"] }
+        }
+      }
+    ]
+  },
+  {
     "id": "hobby_horta",
     "emCasa": true,
     "idade": [50, 85],

@@ -90,7 +90,7 @@
         "texto": "Estocar o que der",
         "resumo": "estocou comida no racionamento da guerra",
         "resultado": {
-          "texto": "Você voltou com o porta-malas cheio e a consciência pesada. Em casa, ninguém passou vontade; no prédio, ninguém mais te cumprimenta.",
+          "texto": "Você voltou com oito sacolas e a consciência pesada. Em casa, ninguém passou vontade; no prédio, ninguém mais te cumprimenta.",
           "efeitos": { "dinheiro": -1500, "felicidade": 1, "saude": 2 }
         }
       },

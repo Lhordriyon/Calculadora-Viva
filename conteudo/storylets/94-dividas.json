@@ -1,6 +1,7 @@
 [
   {
     "id": "cobranca_no_telefone",
+    "situacao": "divida",
     "idade": [18, 90],
     "peso": 3,
     "repetivel": true,
@@ -29,6 +30,7 @@
   },
   {
     "id": "aluguel_com_nome_sujo",
+    "situacao": "divida",
     "idade": [20, 75],
     "peso": 15,
     "condicoes": { "marcas": ["nome_sujo"], "semMarcas": ["casa_propria"] },
@@ -61,6 +63,7 @@
   },
   {
     "id": "feirao_limpa_nome",
+    "situacao": "divida",
     "idade": [18, 90],
     "peso": 7,
     "repetivel": true,

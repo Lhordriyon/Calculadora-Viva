@@ -180,7 +180,8 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
   if (Math.abs(divida) >= 1) chips.push({ texto: `dívida ${sinal(divida)}${dinheiro(divida)}`, ruim: divida > 0, cor: 'var(--dinheiro)' });
   const renda = d.get('eu.renda') ?? 0;
   if (Math.abs(renda) >= 1) chips.push({ texto: `renda ${sinal(renda)}${dinheiro(renda / 12)}/mês`, cor: 'var(--dinheiro)', ruim: renda < 0 });
-  const custo = d.get('eu.custo') ?? 0;
+  // A cuidadora de quem morreu sai da conta do mês sem virar ficha embaixo do velório.
+  const custo = (d.get('eu.custo') ?? 0) - (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.custo' && m.r === 'cuidado' ? (m.d ?? 0) : 0), 0);
   if (Math.abs(custo) >= 1) chips.push({ texto: `gastos ${sinal(custo)}${dinheiro(custo / 12)}/mês`, cor: 'var(--dinheiro)', ruim: custo > 0 });
   for (const papel of PAPEIS_COM_VINCULO) {
     const v = Math.round(d.get(`${papel}.vinculo`) ?? 0);
@@ -204,6 +205,8 @@ export type Participacoes = number | Readonly<Record<string, number>>;
 /** De onde veio a mudança do ano: a conta (o que entrou menos o que saiu), a inflação, o mercado, as empresas e os bens. */
 export interface PartesDoBalanco {
   conta: number;
+  /** O que a idade cobra (remédio, consulta, quem ajuda em casa): à parte, para a conta do aposentado se explicar. */
+  velhice: number;
   inflacao: number;
   investimentos: number;
   empresas: number;
@@ -214,12 +217,12 @@ export interface PartesDoBalanco {
 const DO_MERCADO = new Set(['cotacao', 'rendimento']);
 
 export function partesDoBalanco(regra: Entrada, participacao: Participacoes): PartesDoBalanco {
-  const p: PartesDoBalanco = { conta: 0, inflacao: 0, investimentos: 0, empresas: regra.variacaoEmpresarial ?? 0, bens: 0 };
+  const p: PartesDoBalanco = { conta: 0, velhice: 0, inflacao: 0, investimentos: 0, empresas: regra.variacaoEmpresarial ?? 0, bens: 0 };
   for (const m of regra.mudancas ?? []) {
     if (m.d === undefined) continue;
     const empresa = /^(empresa\d*)\.valor$/.exec(m.c)?.[1];
     if (m.r === 'inflacao' && (m.c === 'eu.dinheiro' || ATIVOS.some((a) => m.c === `eu.${a}`))) p.inflacao += m.d;
-    else if (m.c === 'eu.dinheiro') p.conta += m.d;
+    else if (m.c === 'eu.dinheiro') p[m.r === 'velhice' ? 'velhice' : 'conta'] += m.d;
     else if (ATIVOS.some((a) => m.c === `eu.${a}`)) p[DO_MERCADO.has(m.r ?? '') ? 'investimentos' : 'conta'] += m.d;
     else if (m.c === 'eu.divida') p.conta -= m.d;
     else if (empresa && regra.variacaoEmpresarial === undefined) p.empresas += m.d * (typeof participacao === 'number' ? participacao : (participacao[empresa] ?? 1));
@@ -233,7 +236,7 @@ export function partesDoBalanco(regra: Entrada, participacao: Participacoes): Pa
 /** O balanço de um ano (a entrada invisível das regras): salário guardado, rendimentos, inflação, empresas. */
 export function balancoDoAno(regra: Entrada, participacao: Participacoes): number {
   const p = partesDoBalanco(regra, participacao);
-  return p.conta + p.inflacao + p.investimentos + p.empresas + p.bens;
+  return p.conta + p.velhice + p.inflacao + p.investimentos + p.empresas + p.bens;
 }
 
 /** O que os imóveis alugados pagaram no ano (anotado à parte pela regra dos bens). */
@@ -254,13 +257,38 @@ export function chipsDoBalanco(regra: Entrada | undefined, participacao: Partici
   const chip = (nome: string, v: number, piso: number): Chip[] =>
     Math.abs(v) < piso ? [] : [{ texto: `${nome}${sinal(v)}${dinheiroCurto(Math.abs(v))}`, cor: 'var(--dinheiro)', ruim: v < 0 }];
   const piso = Math.max(1000, maior * 0.1);
-  return [
+  const partes = [
     ...chip('', p.conta, maior === Math.abs(p.conta) ? 1000 : piso),
+    ...chip('remédios e cuidados ', p.velhice, piso),
     ...chip('inflação do dinheiro parado ', p.inflacao, piso),
     ...chip('investimentos ', p.investimentos, piso),
     ...chip('empresas ', p.empresas, piso),
     ...chip('imóveis e bens ', p.bens, piso),
   ];
+  // A tela estreita mostra duas: a primeira e a que mais pesou das outras, para o ganho da bolsa não sumir atrás do gasto.
+  const peso: Record<string, number> = { 'remédios e cuidados ': p.velhice, 'inflação do dinheiro parado ': p.inflacao, 'investimentos ': p.investimentos, 'empresas ': p.empresas, 'imóveis e bens ': p.bens };
+  const pesoDe = (x: Chip): number => Object.entries(peso).find(([nome]) => x.texto.startsWith(nome))?.[1] ?? Infinity;
+  return partes.sort((a, b) => Math.abs(pesoDe(b)) - Math.abs(pesoDe(a)));
+}
+
+/** As contas de um ano, resumidas para comparar com as que a linha do tempo já mostrou. */
+export interface ContasVistas {
+  total: number;
+  /** A parte que mais pesou (o salário guardado, os remédios, a inflação, a bolsa). */
+  maior: string;
+}
+export function contasVistas(regra: Entrada, participacao: Participacoes): ContasVistas {
+  const p = partesDoBalanco(regra, participacao);
+  const maior = (Object.entries(p) as [string, number][]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]!;
+  return { total: Object.values(p).reduce((s, v) => s + v, 0), maior: maior[0] };
+}
+/** As contas são notícia quando mudaram: viraram de sinal, dobraram, caíram pela metade, ou outra coisa passou a pesar mais. O mesmo número, todo ano, é ruído. */
+export function contasSaoNoticia(agora: ContasVistas, antes: ContasVistas | undefined): boolean {
+  if (!antes) return true;
+  const [a, b] = [agora.total, antes.total];
+  if (Math.abs(a - b) < 2000) return false;
+  if (Math.sign(a) !== Math.sign(b)) return true;
+  return Math.abs(a) > Math.abs(b) * 1.8 || Math.abs(a) < Math.abs(b) / 1.8 || (agora.maior !== antes.maior && Math.abs(a - b) > Math.abs(b) * 0.25);
 }
 
 /** Os aluguéis do ano, na linha do balanço. */

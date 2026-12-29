@@ -1969,7 +1969,7 @@
         "texto": "Contar ao chefe do produto",
         "resumo": "entregou ao chefe os dados achados por engano",
         "resultado": {
-          "texto": "Virou um recurso novo, com ícone colorido. A sua mãe usa, e você não sabe como contar.",
+          "texto": "Virou um recurso novo, com ícone colorido. A sua família inteira usa, e você não sabe como contar.",
           "efeitos": {
             "dinheiro": 9000,
             "eu.nome_no_oficio": 3,

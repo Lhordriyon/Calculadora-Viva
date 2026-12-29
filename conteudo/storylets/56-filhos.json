@@ -228,7 +228,7 @@
           "dificuldade": 55
         },
         "sucesso": {
-          "texto": "O telefone da clínica tocou no meio do expediente, e vocês d{nos:ois|uas} choraram em lugares diferentes da cidade. Meses depois, nasceu {filho}.",
+          "texto": "O telefone da clínica tocou no meio da tarde, e vocês d{nos:ois|uas} choraram em lugares diferentes da cidade. Meses depois, nasceu {filho}.",
           "resumo": "teve {filho} com {ator}, pela clínica",
           "efeitos": {
             "felicidade": 8,

@@ -1,6 +1,7 @@
 [
   {
     "id": "o_convite_de_quem_conseguiu",
+    "vence": 3,
     "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
     "apenasAgendado": true,
     "repetivel": true,
@@ -49,6 +50,7 @@
   },
   {
     "id": "a_volta_de_quem_tentou",
+    "vence": 3,
     "emCasa": true,
     "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo", "amor", "ex"],
     "apenasAgendado": true,

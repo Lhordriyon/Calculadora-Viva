@@ -22,12 +22,14 @@ import {
   IDADE_GASTO_VELHICE,
   JUROS_DIVIDA,
   LINHA_DA_POBREZA,
+  MESADA,
   META_DE_INFLACAO,
   PATRIMONIO_SEM_GASTO,
   PROPENSAO_GASTO_ENDIVIDADO,
   gastoDaVelhice,
   pisoCusto,
   pisoRenda,
+  RESERVA_QUE_DISPENSA_O_BICO,
 } from './regras.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
@@ -162,7 +164,18 @@ export interface Ano {
   /** Quanto o custo do ano passou da renda (saiu da reserva ou do crédito). */
   deficit: number;
   /** Quem não tem salário vive de bico e do auxílio: o que entrou, o que saiu e o que sobrou (a linha de `trabalho.ts`). */
-  bicos?: { entra: number; auxilio: number; sai: number } | undefined;
+  bicos?: { entra: number; auxilio: number; sai: number; mesada?: string } | undefined;
+}
+
+/** Quem paga o mês de quem estuda ou ainda procura o primeiro emprego: o pai ou a mãe que pode, está perto e fala com quem joga. */
+function quemDaMesada(e: EstadoVida): 'mae' | 'pai' | undefined {
+  const eu = e.entidades['eu']!;
+  if (e.idade >= (eu.q['cursando'] ? MESADA.ateCursando : MESADA.ate)) return undefined;
+  const podem = (['mae', 'pai'] as const).filter((p) => {
+    const x = e.entidades[p];
+    return x?.vivo && !x.q['ausente'] && !x.q['rompido'] && (x.n['dinheiro'] ?? 0) >= MESADA.fortuna;
+  });
+  return podem.sort((a, b) => (e.entidades[b]!.n['dinheiro'] ?? 0) - (e.entidades[a]!.n['dinheiro'] ?? 0))[0];
 }
 
 /** O que o país faz no bolso neste ano (pais.ts › bolsoDoPais); o que faltar fica no de sempre. */
@@ -236,17 +249,26 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
     // Quem mora fora não paga o imposto novo daqui nem recebe o auxílio, e o bico de lá paga o preço de lá.
     const fora = moraFora(e);
     const liquida = pobre || fora ? renda : renda * (1 + (pais.imposto ?? 0));
-    const auxilio = pobre && !fora ? (pais.auxilio ?? 0) : 0;
-    const recebido = Math.max(liquida, pisoRenda(e.idade) * (fora ? custoVida : 1));
     const consumo = Math.max((n['custo'] ?? 0) * custoDaTerra(e), pisoCusto(e.idade) * custoVida);
+    // Quem não tem salário vive de bico e do auxílio, se precisa: o filho de quem pode vive da mesada (e o dinheiro sai de
+    // quem paga), e quem tem reserva de sobra não serve mesa nem entra na fila do auxílio.
+    const quemPaga = renda <= 0 && !dono ? quemDaMesada(e) : undefined;
+    const folgado = (n['dinheiro'] ?? 0) + somaInvestida(n) + valorDosTitulos(e) - (n['divida'] ?? 0) > RESERVA_QUE_DISPENSA_O_BICO;
+    const auxilio = pobre && !fora && !quemPaga && !folgado ? (pais.auxilio ?? 0) : 0;
+    const piso = pisoRenda(e.idade) * (fora ? custoVida : 1);
+    const recebido = quemPaga ? Math.max(liquida, piso, consumo) : folgado ? liquida : Math.max(liquida, piso);
     const sobra = recebido + auxilio - consumo;
     const pagador = pagadorDaRenda(e);
     fluxos.push({ campo: 'dinheiro', d: renda, p: pagador.p, r: pagador.r });
     // A renda já vem sem o imposto de sempre: a política do governo cobra a mais (imposto) ou devolve (imposto mais baixo).
     fluxos.push({ campo: 'dinheiro', d: liquida - renda, p: 'tesouro', r: liquida < renda ? 'imposto' : 'imposto_mais_baixo' });
-    fluxos.push({ campo: 'dinheiro', d: recebido - liquida, p: 'mercado', r: 'bico' });
+    if (quemPaga) {
+      e.entidades[quemPaga]!.n['dinheiro']! -= recebido - liquida;
+      anotar(reg, `${quemPaga}.dinheiro`, -(recebido - liquida), 'mesada', 'eu');
+    }
+    fluxos.push({ campo: 'dinheiro', d: recebido - liquida, p: quemPaga ?? 'mercado', r: quemPaga ? 'mesada' : 'bico' });
     fluxos.push({ campo: 'dinheiro', d: auxilio, p: 'tesouro', r: 'auxilio' });
-    if (renda <= 0 && !dono && recebido > 0) bicos = { entra: recebido, auxilio, sai: consumo + Math.max(0, sobra) * gastoDaSobra(e) };
+    if (renda <= 0 && !dono && recebido > 0) bicos = { entra: recebido, auxilio, sai: consumo + Math.max(0, sobra) * gastoDaSobra(e), ...(quemPaga ? { mesada: quemPaga } : {}) };
     if (sobra >= 0) {
       const gasto = gastoDaSobra(e);
       n['dinheiro'] += sobra * (1 - gasto);

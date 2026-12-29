@@ -800,6 +800,7 @@
   },
   {
     "id": "operar_ou_nao",
+    "situacao": "corpo",
     "onde": "qualquer",
     "idade": [
       74,

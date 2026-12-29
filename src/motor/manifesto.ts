@@ -575,6 +575,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['pai.ausente'], 'herança, vínculo e felicidade de base', true),
   ...ler(de(['mae', 'pai', 'avo'], 'mora_junto'), 'relação: quem mora na sua casa não fica anos sem se falar', false),
   ...ler(de(['mae', 'pai', 'avo'], 'mora_junto'), 'mudança: quem mora com você vai junto para a cidade nova', true),
+  ...ler(de(['mae', 'pai', 'avo'], 'em_repouso'), 'família: quem está na casa de repouso não mora sozinho nem aparece na sua cozinha', true),
   ...ler(de(['mae', 'pai', 'avo'], 'por_perto'), 'relação: quem você visita toda semana não esfria', false),
   ...ler(de(['mae', 'pai', 'avo'], 'por_perto'), 'luto: quem já está perto não espera a visita na doença, e a despedida é de perto', true),
   ...ler(de(TODOS, 'faleceu'), 'cartão da vida', false),
@@ -672,11 +673,12 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'economia',
     nome: 'a economia de quem joga: inflação, juros, salário, imposto, gastos',
-    le: [...TERRA_AQUI, 'lugar.exterior', 'eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
+    le: [...TERRA_AQUI, 'lugar.exterior', 'eu.cursando', 'eu.nascimento', 'pessoa.vivo', 'pessoa.ausente', 'pessoa.rompido', 'pessoa.dinheiro', 'tit.valor', 'eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
       // O mercado comporta uma parte do PIB, dividida com o caixa que as holdings com a dupla do valor aplicam (campos.ts › parteQueCabe).
       'pais.pib', 'pais.crise', 'pais.recessao', 'eu.tesouraria_v', 'eu.prioridade_v', 'empresa.caixa', 'empresa.holding',
       'empresa.pais', 'empresa.receita', 'empresa.lucro', 'empresa.divida', 'empresa.receber_v', 'empresa.dupla_do_valor', 'empresa.vivo'],
-    escreve: ['ano.fracaoInicio', 'ano.economia', 'ano.inflacao', ...BOLSO, 'ctr.*'],
+    // A mesada sai do bolso do pai ou da mãe.
+    escreve: ['ano.fracaoInicio', 'ano.economia', 'ano.inflacao', ...BOLSO, 'ctr.*', 'pessoa.dinheiro'],
   },
   {
     id: 'empresa',
@@ -739,7 +741,7 @@ export const ETAPAS_DO_ANO = [
     id: 'corpo',
     nome: 'o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto',
     // As marcas (marcas.json) leem as qualidades de quem joga, todas.
-    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.mora_longe', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
+    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.mora_longe', 'pessoa.em_repouso', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
     escreve: ['eu.saude', 'eu.felicidade', 'eu.inteligencia', 'eu.aparencia', 'eu.sem_arriscar', 'agenda'],
   },
   {
@@ -755,6 +757,8 @@ export const ETAPAS_DO_ANO = [
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)
       'eu.sisic', 'empresa.*', 'fora.*', 'bem.item', 'ctr.*', ...ESFERAS, 'eu.lobista', 'eu.influencia', 'pais.governo', 'pais.desemprego', 'pais.pol_impostos', 'pais.juros', 'pais.inflacao', 'pais.divida', 'pais.pib', 'lugar.desemprego', ...POLITICAS_DO_PAIS,
       ...BOLSO,
+      // a conta do cuidado acaba com quem era cuidado (pessoas.ts › custoDeCuidar)
+      'eu.custo',
       'ctr.*',
       'eu.felicidade',
       'eu.genero',
@@ -797,7 +801,7 @@ export const ETAPAS_DO_ANO = [
       'lugar.desemprego',
       ...FASE,
     ],
-    escreve: [...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.paquera', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
+    escreve: [...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'eu.custo', 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.paquera', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
   },
   {
     id: 'trabalho',
@@ -835,7 +839,7 @@ export const ETAPAS_DO_ANO = [
     id: 'padrao',
     nome: 'o padrão de vida: a conta que chega quando a reserva acaba, e de onde vem o dinheiro de quem vive de bico',
     // A linha dos bicos diz de onde veio o dinheiro de quem não tem salário (e a de quem está na faculdade é outra).
-    le: ['ano.economia', ...BOLSO, 'eu.padrao_alto', 'eu.cursando', 'eu.genero', 'eu.nascimento', 'eu.vivo'],
+    le: ['ano.economia', ...BOLSO, 'eu.padrao_alto', 'eu.cursando', 'eu.genero', 'eu.nascimento', 'eu.vivo', 'pessoa.nome', 'pessoa.genero', 'pessoa.vivo'],
     escreve: ['agenda'],
   },
   {

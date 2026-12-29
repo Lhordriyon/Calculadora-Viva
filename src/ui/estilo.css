@@ -878,7 +878,7 @@ button {
   color: var(--ruim);
 }
 
-/* Uma linha só: na faixa estreita, fica o patrimônio, e o resto (os aluguéis) está no extrato da folha Dinheiro. */
+/* Na faixa estreita ficam as duas partes que mais pesaram, e o resto está no extrato da folha Dinheiro. */
 @container vida (max-width: 24em) {
   .ano > .balanco .extra {
     display: none;

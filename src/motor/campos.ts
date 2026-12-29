@@ -75,6 +75,8 @@ const PESSOA: Record<string, DefCampo> = {
   sem_contato: { tipo: 'num', sistema: 'relacoes', limites: [0, 99] },
   /** O que a pessoa ama (GOSTOS), tirado do nome e do nascimento: o presente certo, o programa junto. */
   gosto: { tipo: 'texto', sistema: 'relacoes', derivado: true },
+  /** O papel da pessoa, sem o número (a mãe, o irmão, o amigo): a frase que só serve para um deles. */
+  papel: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** Como a pessoa está com quem joga agora (HUMORES). */
   humor: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** "de quando você …, aos N": a melhor coisa que quem joga fez com a pessoa (do livro-razão). */
@@ -1051,6 +1053,8 @@ export function quemE(id: string, en: Entidade): string {
 /** Valor de um caminho já resolvido. Qualidade inexistente vale 0; entidade inexistente, undefined. */
 /** O pai ou a mãe sem o outro (o outro morreu há dois anos ou mais, é ausente, ou os dois se separaram); a avó mora só. */
 function semOOutro(e: EstadoVida, ent: string): boolean {
+  // Quem está na casa de repouso tem com quem dividir a mesa.
+  if (e.entidades[ent]?.q['em_repouso']) return false;
   if (ent === 'avo') return true;
   if (ent !== 'mae' && ent !== 'pai') return false;
   const outro = e.entidades[ent === 'mae' ? 'pai' : 'mae'];
@@ -1102,6 +1106,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return semOOutro(e, ent);
       case 'gosto':
         return en.tipo === 'pessoa' && ent !== 'eu' ? gostoDe(en) : '';
+      case 'papel':
+        return papelBase(ent);
       case 'humor':
         return humorDe(e, ent, en);
       case 'povo_costume':

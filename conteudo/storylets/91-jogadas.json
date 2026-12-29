@@ -770,7 +770,13 @@
         "fundou_cidade"
       ]
     },
-    "texto": "Uma cidade do zero: ruas, escolas, hospital, metrô e um nome. Os urbanistas querem saber onde; os políticos, quanto; e a sua mãe, se vai ter praça.",
+    "trechos": {
+      "quem_pergunta": [
+        { "se": { "mae.vivo": true, "semMarcas": ["mae.rompido", "mae.ausente"] }, "texto": "a sua mãe" },
+        { "texto": "o rapaz do café" }
+      ]
+    },
+    "texto": "Uma cidade do zero: ruas, escolas, hospital, metrô e um nome. Os urbanistas querem saber onde; os políticos, quanto; e {quem_pergunta}, se vai ter praça.",
     "resumo": "começou a construir uma cidade do zero",
     "escolhas": [
       {
@@ -837,6 +843,12 @@
         "dono_da_luz"
       ]
     },
+    "trechos": {
+      "desconto": [
+        { "se": { "mae.vivo": true, "semMarcas": ["mae.rompido", "mae.ausente"] }, "texto": "A sua mãe pede desconto." },
+        { "texto": "O seu vizinho pede desconto." }
+      ]
+    },
     "texto": "O governo vai privatizar a estatal de energia. O leilão é na sexta, e o único lance que importa é o seu.",
     "resumo": "comprou a estatal de energia",
     "escolhas": [
@@ -868,7 +880,7 @@
           ]
         },
         "resultado": {
-          "texto": "A conta de luz de cinquenta milhões de casas agora tem o seu logotipo. A sua mãe pede desconto."
+          "texto": "A conta de luz de cinquenta milhões de casas agora tem o seu logotipo. {desconto}"
         }
       },
       {
@@ -1792,7 +1804,7 @@
         "estatua"
       ]
     },
-    "texto": "Picharam a sua estátua na praça com uma frase que a sua mãe não pode ler.",
+    "texto": "Picharam a sua estátua na praça com uma frase que não dá para ler em voz alta.",
     "resumo": "viu a própria estátua pichada",
     "escolhas": [
       {
@@ -3015,6 +3027,13 @@
         "min": 40
       }
     },
+    "trechos": {
+      "plateia": [
+        { "se": { "mae.vivo": true, "semMarcas": ["mae.rompido", "mae.ausente"] }, "texto": "A sua mãe" },
+        { "se": { "amigo.vivo": true }, "texto": "{amigo}" },
+        { "texto": "A vizinha que aparece no segundo" }
+      ]
+    },
     "texto": "Uma plataforma de streaming quer fazer um documentário sobre a sua vida, em seis episódios e com trilha dramática.",
     "resumo": "decidiu sobre o documentário da própria vida",
     "escolhas": [
@@ -3022,7 +3041,7 @@
         "texto": "Autorizar e participar",
         "resumo": "participou de um documentário sobre a própria vida",
         "resultado": {
-          "texto": "Seis episódios, um deles inteiro sobre a sua infância. A sua mãe assistiu quatro vezes.",
+          "texto": "Seis episódios, um deles inteiro sobre a sua infância. {plateia} assistiu quatro vezes.",
           "efeitos": {
             "eu.fama": 12,
             "felicidade": 4

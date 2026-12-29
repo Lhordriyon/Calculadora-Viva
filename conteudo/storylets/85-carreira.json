@@ -975,6 +975,7 @@
   },
   {
     "id": "bico_na_expansao",
+    "situacao": "salario_curto",
     "idade": [18, 60],
     "condicoes": { "marcas": ["pais.expansao"], "renda": { "max": 40000 } },
     "peso": 2,
@@ -1056,6 +1057,7 @@
   },
   {
     "id": "fila_do_emprego",
+    "situacao": "sem_trabalho",
     "idade": [18, 64],
     "condicoes": {
       "marcas": ["pais.crise"],

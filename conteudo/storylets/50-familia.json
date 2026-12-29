@@ -195,7 +195,7 @@
     "idade": [4, 9],
     "condicoes": { "marcaHa": [{ "marca": "ator.doente", "max": 0 }] },
     "tensao": 3,
-    "texto": "{ator.quem} foi para o hospital, e criança não entra. Você [mandou um desenho com purpurina, e a enfermeira colou na parede|ficou no estacionamento, dando tchau para a janela errada|perguntou todo dia se já era o dia de ela voltar].",
+    "texto": "No hospital, criança não entra. Enquanto {ator.quem} estava lá, você [mandou um desenho com purpurina, e a enfermeira colou na parede|ficou no estacionamento, dando tchau para a janela errada|perguntou todo dia se já era o dia de ela voltar].",
     "resumo": "{ator.quem} foi para o hospital quando você era criança",
     "efeitos": { "felicidade": -2, "ator.vinculo": 5 }
   },
@@ -208,7 +208,7 @@
     "tensao": 3,
     "repetivel": true,
     "intervalo": 4,
-    "texto": "{ator.quem} ficou doente e passou um tempo no hospital. Você [desenhou um cartão com purpurina|levou seu brinquedo favorito na visita|ficou na casa da vizinha, sem entender direito].",
+    "texto": "Enquanto {ator.quem} estava no hospital, você [desenhou um cartão com purpurina|levou seu brinquedo favorito na visita|ficou na casa da vizinha, sem entender direito].",
     "resumo": "{ator.quem} adoeceu quando você era criança",
     "efeitos": { "felicidade": -2, "ator.vinculo": 5 }
   },
@@ -735,6 +735,7 @@
     "trechos": {
       "abertura": [
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. [Foi no aniversário {ator:dele|dela} que caiu a ficha.|Você ainda guarda as novidades para contar, e só depois lembra.]" },
+        { "se": { "marcas": ["ator.em_repouso"] }, "texto": "A casa de repouso ligou para combinar a caixa com as coisas de {ator}. [Coube tudo no banco do passageiro.|Em cima, alguém pôs a cartela de bingo, quase cheia.]" },
         { "se": { "marcas": ["ator.por_perto"] }, "texto": "Na segunda, você saiu do trabalho e pegou o caminho da casa de {ator}, por costume. [Só freou na esquina.|A chave ainda abre, e a casa ainda tem o mesmo cheiro.]" },
         { "se": { "marcas": ["ator.mora_junto"] }, "texto": "A cadeira de {ator} ficou no lugar de sempre, e ninguém em casa senta nela. [O chinelo continua embaixo da cama.|O rádio amanheceu ligado na estação {ator:dele|dela}.]" },
         { "texto": "O velório de {ator} [encheu a casa|teve mais gente do que cadeira|teve a música que {ator:ele|ela} pediu]. [Depois, ficou o silêncio e um monte de coisas para decidir.|Depois, ficaram os papéis, as plantas e um telefone que ninguém mais atende.|Na volta, a casa parecia maior.]" }

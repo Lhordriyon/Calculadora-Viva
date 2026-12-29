@@ -162,6 +162,7 @@ export function empregarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], qu
   if (!def || eu.t['cargo']) return;
   const setor = eu.t['setor'];
   if (eu.t['carreira'] !== def.id) entrarNaProfissao(e, reg, def, setorAntes);
+  perder(e, reg, 'eu', 'vive_do_que_tem');
   // Quem trabalha no setor de outro (o programador do banco) fica com o setor que a cena disse.
   if (renda !== null && setor) definirTexto(e, reg, 'eu', 'setor', setor);
   const fora = nacaoOndeMora(e, c);
@@ -276,6 +277,8 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
     return;
   }
   if (!trabalhando || !def || nivel >= ultimo) return;
+  // Quem já está na lista de cortes não é promovido no mesmo ano.
+  if (e.agenda.some((a) => a.evento === 'demissao' || a.evento === 'demissao_com_fortuna' || a.evento === 'o_contrato_de_la')) return;
   const talento = eu.n[def.talento] ?? 50;
   // Pirâmide: cada degrau é mais difícil que o anterior; no palco, muito mais (pouca gente chega ao topo).
   const piramide = Math.pow(def.fama ? PIRAMIDE_DA_FAMA : PIRAMIDE, nivel);

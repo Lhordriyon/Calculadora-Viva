@@ -85,7 +85,7 @@
     "condicoes": {
       "ator.vivo": false
     },
-    "texto": "Procurando um cobertor, você achou {ator:o casaco dele|o lenço dela}. [Ainda tem cheiro.|No bolso da memória, tudo no lugar.] O frio esperou um pouco.",
+    "texto": "Procurando um cobertor, você achou {ator:o casaco|o lenço} de {ator}. [Ainda tem cheiro.|No bolso da memória, tudo no lugar.] O frio esperou um pouco.",
     "resumo": "achou no armário o que guardou de {ator}",
     "escolhas": [
       {
@@ -809,17 +809,28 @@
     "resumo": "recebeu de {ator.quem} a indicação de volta",
     "escolhas": [
       {
+        "texto": "Aceitar a vaga na segunda-feira",
+        "resumo": "voltou a trabalhar pela mão de {ator.quem}",
+        "condicoes": { "renda": { "max": 9000 }, "idade": { "max": 64 }, "semMarcas": ["aposentado", "cursando"] },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Você não sabia mais dar nó em gravata nem senha em computador. {ator} esperou na portaria com dois cafés. No fim do mês, o salário caiu, e você conferiu três vezes.",
+          "efeitos": { "renda": { "definir": 42000 }, "marcas": ["clt"], "eu.setor": { "definir": "servicos" }, "felicidade": 7, "ator.vinculo": 8 }
+        }
+      },
+      {
         "texto": "Aceitar a indicação",
         "resumo": "aceitou a vaga indicada por {ator.quem}",
         "condicoes": {
           "renda": {
-            "min": 1
+            "min": 9001
           },
           "semMarcas": [
             "aposentado"
           ]
         },
         "bloqueio": "você não está mais nessa corrida",
+        "soSeCabe": true,
         "resultado": {
           "texto": "No primeiro dia, {ator} apresentou você como \"a pessoa por quem eu estou aqui\". O crachá veio com o nome certo.",
           "efeitos": {

@@ -410,6 +410,7 @@
   },
   {
     "id": "burnout_empresa",
+    "situacao": "corpo",
     "idade": [22, 80],
     "condicoes": { "empresa.valor": true, "saude": { "max": 45 } },
     "tensao": 2,

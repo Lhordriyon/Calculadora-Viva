@@ -329,6 +329,18 @@ function herdeiro(e: EstadoVida, papel: string): string {
 }
 
 /**
+ * O que quem joga paga por ano para cuidar de alguém (a cuidadora, o quarto dos fundos, a casa de repouso), somado do
+ * livro: as cenas com a pessoa que mexeram no gasto do ano. Dos filhos não entra a criação: ela acaba na formatura.
+ */
+export function custoDeCuidar(e: EstadoVida, papel: string): number {
+  const so = CUIDADOS_POR_PAPEL[papel];
+  if (!so) return 0;
+  return Math.max(0, e.historico.reduce((s, h) => (h.ator !== papel || (so !== true && h.ref !== so) ? s : s + (h.mudancas ?? []).reduce((x, m) => x + (m.c === 'eu.custo' ? (m.d ?? 0) : 0), 0)), 0));
+}
+/** De quem a conta do cuidado sai quando a pessoa morre: dos pais e da avó, toda cena; do par, só a cuidadora. */
+const CUIDADOS_POR_PAPEL: Record<string, true | string> = { mae: true, pai: true, avo: true, amor: 'quem_cuida_do_par' };
+
+/**
  * Um personagem morre: qualidade `faleceu` (causa = a entrada que conta a
  * morte), luto proporcional ao vínculo e herança. Devolve o valor herdado
  * por quem joga (0 se nada).
@@ -339,6 +351,9 @@ export function morrerPersonagem(e: EstadoVida, papel: string, reg: Mudanca[], c
   en.vivo = false;
   en.morte = e.ano;
   ganhar(e, reg, papel, 'faleceu', causa);
+  // Quem morreu não tem cuidadora no mês seguinte: a conta sai do gasto do ano (sem ficha na tela: `cuidado`, formato.ts).
+  const cuidado = Math.min(custoDeCuidar(e, papel), e.entidades['eu']!.n['custo'] ?? 0);
+  if (cuidado >= 1) somar(e, reg, 'eu', 'custo', -cuidado, 'cuidado');
   // Quem reinava era o pai ou a mãe de quem está na fila: a sucessão vem agora, ou aos 18 (sucessao.ts).
   if (papel === 'mae' || papel === 'pai') aoMorrerQuemReina(e, en, causa);
   const vinculo = en.n['vinculo'] ?? 50;

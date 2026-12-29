@@ -504,6 +504,12 @@
         "sem_filhos"
       ]
     },
+    "trechos": {
+      "as_de_antes": [
+        { "se": { "avo.vivo": true }, "texto": "A sua avó teve onze. Ela perguntou se podia ver a cartela, ficou olhando e disse: “Era só isso?”" },
+        { "texto": "Uma tia que teve onze perguntou se podia ver a cartela, ficou olhando e disse: “Era só isso?”" }
+      ]
+    },
     "texto": "A vizinha voltou do doutor com vinte e um comprimidos numa cartela e um segredo. Às cinco da tarde, a rua inteira já sabia d{nos:os dois|as duas}. À noite, {ator} apagou a luz e perguntou o que você achava.",
     "resumo": "conversou com {ator} sobre a pílula",
     "escolhas": [
@@ -511,7 +517,7 @@
         "texto": "Decidir a dois quando parar",
         "resumo": "decidiu com {ator} o tamanho da família",
         "resultado": {
-          "texto": "Pela primeira vez na história das duas famílias, alguém escolheu um número. A sua avó teve onze. Ela perguntou se podia ver a cartela, ficou olhando e disse: “Era só isso?”",
+          "texto": "Pela primeira vez na história das duas famílias, alguém escolheu um número. {as_de_antes}",
           "efeitos": {
             "felicidade": 4,
             "marcas": [

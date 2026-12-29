@@ -219,6 +219,8 @@ export const CORPO_NA_ERA = [1, 0.98, 0.88, 0.86, 0.82, 0.78] as const;
 /** A vontade própria das pessoas (ambicoes.ts), por ano: começar um plano, um da família bancar o do outro, e o fim do plano voltar a quem joga. */
 export const VONTADE_DE_COMECAR = 0.15;
 export const AJUDA_ENTRE_ELES = 0.1;
+/** Quanto tempo a mesma pessoa leva para tentar de novo o mesmo plano. */
+export const ANOS_DO_MESMO_PLANO = 12;
 export const VOLTA_DO_PLANO = 0.25;
 
 /**
@@ -289,6 +291,10 @@ export const PRIVACAO_FELICIDADE = 2;
 /** Quando a doença de alguém vira notícia: o vínculo, os anos entre duas da mesma pessoa, a saúde que é sempre grave e quantos anos de doença fazem da alta uma notícia. */
 export const NOTICIA_DE_DOENCA = { vinculo: 45, intervalo: 8, grave: 35, cura: 2 } as const;
 
+/** A mesada: a fortuna de quem paga, e até que idade (mais tarde, para quem ainda estuda). */
+export const MESADA = { fortuna: 400_000, ate: 25, ateCursando: 31 } as const;
+/** Com esta reserva, ninguém vive de bico nem recebe auxílio: vive do que tem. */
+export const RESERVA_QUE_DISPENSA_O_BICO = 600_000;
 /** Renda mínima de bicos e auxílios (reais de hoje por ano). */
 export function pisoRenda(idade: number): number {
   if (idade < 18) return 0;
@@ -432,6 +438,11 @@ export const MAX_SONHOS = 2;
 export const FELICIDADE_DA_CONQUISTA = 6;
 export const FELICIDADE_DO_PRAZO_VENCIDO = -4;
 export const FELICIDADE_DA_DESISTENCIA = -1;
+/**
+ * A situação dura tem a vez (I-360): de quantos em quantos anos a mesma volta a ter cena, e quantos anos de respiro entre
+ * uma e outra, seja qual for.
+ */
+export const VEZ_DA_SITUACAO = { respiro: 2, espera: { sem_trabalho: 2, corpo: 7, divida: 3, salario_curto: 9, aperto: 9, tristeza: 10 } } as const;
 /** O storylet que lê um projeto vivo pesa tanto a mais para o diretor: a vida apoia a história começada. */
 export const PESO_DO_PROJETO = 2;
 /**

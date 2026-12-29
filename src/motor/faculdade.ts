@@ -49,5 +49,7 @@ export function fraseDasNotas(notas: number): string {
 /** O curso pelo nome que quem joga escolheu ("Engenharia", "Direito"), tirado do livro; minúsculo, para o meio da frase. */
 export function nomeDoCurso(e: EstadoVida): string {
   const h = e.historico.findLast((x) => x.escolha && x.mudancas?.some((m) => m.c === 'eu.curso' && m.t));
-  return h?.ref?.startsWith('curso_nota') ? h.escolha!.texto.toLowerCase() : '';
+  return h?.ref?.startsWith('curso_nota') ? h.escolha!.texto.toLowerCase() : (NOME_DA_AREA[e.entidades['eu']!.t['curso'] ?? ''] ?? '');
 }
+/** Quem chegou à história com o diploma (quem herda) não escolheu o curso numa cena: vale a área dele. */
+const NOME_DA_AREA: Record<string, string> = { saude: 'enfermagem', tecnologia: 'sistemas de informação', educacao: 'pedagogia', negocios: 'administração', engenharia: 'engenharia', artes: 'artes visuais' };

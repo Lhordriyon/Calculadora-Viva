@@ -873,6 +873,7 @@
   },
   {
     "id": "juros_altos_na_fatura",
+    "situacao": "divida",
     "idade": [18, 90],
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.juros": { "min": 13 }, "divida": { "min": 3000 } },
     "repetivel": true,
@@ -1080,6 +1081,7 @@
   },
   {
     "id": "fila_do_posto",
+    "situacao": "corpo",
     "idade": [20, 95],
     "condicoes": { "pais.saude": { "max": 38 }, "classe": { "max": 4 }, "saude": { "max": 75 } },
     "repetivel": true,
@@ -1108,7 +1110,7 @@
         "texto": "Tomar o chá da avó",
         "resumo": "resolveu com o chá da avó",
         "resultado": {
-          "texto": "Boldo, gengibre e fé. Funciona em metade dos casos; na outra, a avó culpa a falta de fé.",
+          "texto": "Boldo, gengibre e fé. Funciona em metade dos casos; na outra, dizem que faltou fé.",
           "efeitos": { "saude": -1, "felicidade": 1 }
         }
       }
@@ -1144,6 +1146,7 @@
   },
   {
     "id": "mutirao_de_cirurgias",
+    "situacao": "corpo",
     "idade": [40, 95],
     "condicoes": { "pais.pol_saude": { "min": 2 }, "saude": { "max": 60 }, "classe": { "max": 4 } },
     "repetivel": true,
@@ -1273,6 +1276,7 @@
   },
   {
     "id": "auxilio_na_conta",
+    "situacao": "aperto",
     "idade": [18, 95],
     "condicoes": { "pais.pol_social": { "min": 2 }, "renda": { "max": 24000 } },
     "repetivel": true,

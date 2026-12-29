@@ -101,6 +101,8 @@
       {
         "texto": "Pegar a rescisão e empreender",
         "resumo": "usou a rescisão para empreender",
+        "condicoes": { "empresa.valor": false },
+        "soSeCabe": true,
         "efeitos": { "dinheiro": 12000 },
         "teste": { "chance": 0.45 },
         "sucesso": {
@@ -117,6 +119,16 @@
           "texto": "O negócio fechou em um ano. A rescisão foi junto, e deixou recado.",
           "resumo": "gastou a rescisão num negócio que quebrou",
           "efeitos": { "renda": { "definir": 0 }, "divida": 15000, "felicidade": -6 }
+        }
+      },
+      {
+        "texto": "Pôr a rescisão na sua empresa e ir para lá",
+        "resumo": "trocou o crachá pela própria empresa",
+        "condicoes": { "empresa.valor": { "min": 60000 } },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Na segunda, você abriu a porta d{empresa:o|a} {empresa} às oito, com a rescisão no bolso. Reunião de quinze minutos, agora, é você quem marca.",
+          "efeitos": { "empresa.valor": 12000, "empresa.tracao": 3, "renda": { "definir": 32000 }, "marcas": ["empreendedor", "empresa.sustenta"], "felicidade": 3 }
         }
       },
       {
@@ -145,14 +157,19 @@
   },
   {
     "id": "desempregado",
+    "situacao": "sem_trabalho",
     "idade": [18, 64],
-    "condicoes": { "renda": { "max": 9000 }, "semMarcas": ["cursando", "concurseiro", "aposentado"] },
+    "condicoes": { "renda": { "max": 9000 }, "patrimonio": { "max": 250000 }, "semMarcas": ["cursando", "concurseiro", "aposentado"] },
     "peso": 8,
     "repetivel": true,
     "intervalo": 2,
-    "texto": "Desemprego. O currículo foi para [quarenta|sessenta|cem] vagas e voltou de nenhuma. [O aplicativo de vagas insiste em oportunidades em outro estado.|Um recrutador visualizou seu perfil e sumiu.|{manda_vaga}]",
+    "texto": "{sem_vaga} [O aplicativo de vagas insiste em oportunidades em outro estado.|Um recrutador visualizou seu perfil e sumiu.|{manda_vaga}]",
     "resumo": "ficou sem emprego",
     "trechos": {
+      "sem_vaga": [
+        { "se": { "idade": { "min": 48 } }, "texto": "[A vaga pedia experiência, e você tem trinta anos dela. Pedia também uma foto.|O rapaz da entrevista podia ser seu filho. Chamou você de “sênior” e disse que ia ligar.|Você tirou a data de nascimento do currículo. Perguntaram na primeira frase.]" },
+        { "texto": "[Desemprego. O currículo foi para sessenta vagas e voltou de nenhuma.|O despertador continua marcado para as seis. Não há aonde ir às seis.|Mais uma entrevista em grupo, mais uma dinâmica com bexiga. “Entraremos em contato.”|A carteira de trabalho está na gaveta de cima, para o caso de ligarem hoje.]" }
+      ],
       "manda_vaga": [
         { "se": { "mae.vivo": true }, "texto": "{mae} manda vaga todo dia, inclusive as de estágio." },
         { "texto": "O grupo da família manda vaga todo dia, inclusive as de estágio." }
@@ -190,6 +207,104 @@
           "efeitos": { "renda": { "definir": 45000 }, "felicidade": 5, "marcas": ["clt"] }
         },
         "fracasso": { "texto": "A vaga certa não apareceu. A conta de luz, sim.", "efeitos": { "felicidade": -4 } }
+      }
+    ]
+  },
+  {
+    "id": "o_domino_da_terca",
+    "situacao": "sem_trabalho",
+    "idade": [24, 64],
+    "peso": 8,
+    "condicoes": { "renda": { "max": 9000 }, "patrimonio": { "max": 250000 }, "semMarcas": ["cursando", "concurseiro", "aposentado"] },
+    "texto": "Terça, três da tarde. Na praça só tem aposentado, criança e você. Um senhor do dominó empurrou a quarta cadeira com o pé: “Férias?”",
+    "resumo": "sentou para jogar dominó numa terça à tarde",
+    "escolhas": [
+      {
+        "texto": "Dizer que está sem trabalho",
+        "resumo": "contou na praça que estava sem trabalho",
+        "teste": { "chance": 0.5 },
+        "sucesso": {
+          "texto": "Ele não disse nada. Bateu a pedra, pegou o telefone e ligou para a filha, que tem uma gráfica. Na quinta, você já tinha tinta até o cotovelo.",
+          "resumo": "arrumou trabalho na mesa de dominó",
+          "efeitos": { "renda": { "definir": 26000 }, "marcas": ["clt"], "eu.setor": { "definir": "servicos" }, "felicidade": 5 }
+        },
+        "fracasso": {
+          "texto": "O da esquerda também já esteve. O da direita ficou dois anos. Ninguém arrumou vaga para ninguém, e você voltou para casa mais leve.",
+          "efeitos": { "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Dizer que sim, férias",
+        "resumo": "disse na praça que estava de férias",
+        "costume": "calado",
+        "resultado": {
+          "texto": "“Bom, né?” Bom. Você perdeu três partidas e foi embora às seis, junto com quem saía do trabalho, no mesmo passo.",
+          "efeitos": { "felicidade": -2, "inteligencia": 0.5 }
+        }
+      },
+      {
+        "texto": "Sentar e só jogar",
+        "resumo": "entrou para a mesa de dominó da praça",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Ninguém perguntou mais nada. Na sexta, a cadeira já estava guardada, e o seu café, pedido.",
+          "efeitos": { "felicidade": 3, "eu.popularidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_linha_da_profissao",
+    "situacao": "sem_trabalho",
+    "idade": [25, 63],
+    "peso": 8,
+    "condicoes": {
+      "renda": { "max": 9000 },
+      "patrimonio": { "min": 250001, "max": 19999999 },
+      "empresa.valor": false,
+      "cargo": false,
+      "semMarcas": ["cursando", "concurseiro", "aposentado", "vive_do_que_tem"]
+    },
+    "repetivel": true,
+    "intervalo": 6,
+    "texto": "[No formulário do banco, a linha da profissão. A caneta parou no ar.|Outro formulário, a mesma linha: profissão. Você leu o resto inteiro antes de voltar a ela.|Na ficha do hotel, pediram a profissão. O rapaz da recepção esperou, educado, com a chave na mão.] Faz tempo que você não põe o despertador, e o dinheiro guardado não reclama: só diminui.",
+    "resumo": "parou na linha da profissão de um formulário",
+    "escolhas": [
+      {
+        "texto": "Voltar para a sua área, alguns degraus abaixo",
+        "resumo": "voltou a trabalhar na área, alguns degraus abaixo",
+        "condicoes": { "marcas": ["formado"] },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Na entrevista, a pessoa do outro lado tinha a idade do seu diploma. Perguntou do buraco no currículo. Você disse que era a melhor parte dele. Começou na segunda.",
+          "efeitos": { "emprego": "da_area", "marcas": ["clt"], "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Aceitar o que aparecer, e voltar",
+        "resumo": "voltou a trabalhar com o que apareceu",
+        "resultado": {
+          "texto": "O crachá veio com a foto do dia da entrevista: você está com cara de quem dormiu bem. Durou até quarta-feira.",
+          "efeitos": { "renda": { "definir": 38000 }, "marcas": ["clt"], "eu.setor": { "definir": "servicos" }, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Abrir uma portinha com o que guardou",
+        "resumo": "abriu um negócio com o que tinha guardado",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Você abriu {empresa:o|a} {empresa} com {capital}. Na linha da profissão, escreveu “don{o|a}” e errou a grafia do nome novo.",
+          "efeitos": { "abrirEmpresa": { "setor": "comercio", "fracao": 0.25 }, "renda": { "definir": 30000 }, "marcas": ["empreendedor", "empresa.sustenta"], "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "Escrever “nenhuma”, e gostar",
+        "resumo": "escreveu “nenhuma” na linha da profissão",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Você caprichou na letra. A moça do banco leu, olhou em volta e baixou a voz: “E como é?”",
+          "efeitos": { "marcas": ["vive_do_que_tem"], "felicidade": 6 }
+        }
       }
     ]
   },
@@ -1023,6 +1138,7 @@
   },
   {
     "id": "renegociar_divida",
+    "situacao": "divida",
     "idade": [20, 90],
     "peso": 4,
     "repetivel": true,

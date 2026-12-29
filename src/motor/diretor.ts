@@ -18,7 +18,8 @@ import { ritmoDaHistoria, ritmoDaIdade } from './agon.ts';
 import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
-import { PESO_DO_PROJETO } from './regras.ts';
+import type { Situacao } from './constantes.ts';
+import { PESO_DO_PROJETO, VEZ_DA_SITUACAO } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
@@ -126,12 +127,43 @@ const ANOS_ESPERANDO_A_VOLTA = 6;
 const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('cursando');
 /** O fim do curso: quem cumpriu os anos se forma no ano em que cumpriu, e não quando a fila deixar (um em cada cinco esperava de dois a sete anos). */
 const FORMATURAS: ReadonlySet<string> = new Set(['formatura', 'formatura_tardia', 'formatura_de_medicina']);
-/** O primeiro emprego (o de quem saiu da escola e o da área do diploma) e a formatura que o abre. */
-const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (FORMATURAS.has(s.id) || s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
+/** A escolha do curso (quem passou escolhe no mesmo ano, e não um ano depois de já estar cursando), a formatura e o primeiro emprego. */
+const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (FORMATURAS.has(s.id) || s.id.startsWith('curso_nota_') || s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
 /** A história marcada que aguenta mais um ano: nem aperto, nem gente chegando, nem a coroa, nem o laço com a outra vida, que tem ano certo. */
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
 const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== 'luto' && !s.id.startsWith('luto_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
+
+/** As cenas que falam de uma situação dura, por conteúdo. */
+const daSituacaoCache = new WeakMap<Conteudo, Storylet[]>();
+function daSituacao(c: Conteudo): Storylet[] {
+  let v = daSituacaoCache.get(c);
+  if (!v) daSituacaoCache.set(c, (v = c.storylets.filter((s) => s.situacao !== undefined)));
+  return v;
+}
+
+/**
+ * A situação em que a pessoa está hoje (sem trabalho, doente, devendo, triste) tem a vez: a cena dela não disputa o ano
+ * com centenas de outras. Cada situação volta de tempos em tempos, com um respiro entre uma e outra.
+ */
+export function daSituacaoDeHoje(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined): Candidato[] {
+  const ultima = new Map<Situacao, number>();
+  let qualquer = -Infinity;
+  for (const s of daSituacao(c)) {
+    const vez = e.vistos[s.id]?.at(-1);
+    if (vez === undefined || vez > e.idade) continue;
+    ultima.set(s.situacao!, Math.max(ultima.get(s.situacao!) ?? -Infinity, vez));
+    qualquer = Math.max(qualquer, vez);
+  }
+  if (e.idade - qualquer < VEZ_DA_SITUACAO.respiro) return [];
+  return candidatosDe(
+    daSituacao(c).filter((s) => e.idade - (ultima.get(s.situacao!) ?? -Infinity) >= VEZ_DA_SITUACAO.espera[s.situacao!]),
+    e,
+    memoria,
+    'diretor',
+    () => true,
+  );
+}
 
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
@@ -148,6 +180,12 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     const doCurso = candidatosDe(daIdade.filter((s) => daFaculdade(s) || s.id === 'primeiro_voto'), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
+  // 0c. Quem está sem trabalho e já deu a vez no ano passado a uma lembrança marcada não dá de novo: a que pode esperar espera.
+  const doAnoPassado = c.porId.get(e.historico.findLast((h) => h.ano === e.ano - 1 && h.ref !== undefined && c.porId.has(h.ref))?.ref ?? '');
+  if (doAnoPassado?.apenasAgendado && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+    const semTrabalho = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'sem_trabalho');
+    if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
+  }
   // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
   //    Nem o laço com a outra vida: ele tem ano certo. O velório é deste ano: passa na frente do resto.
   const naFrente = (a: ItemAgenda): number => (respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 2 : Number(a.evento === 'luto' || a.evento.startsWith('luto_')));
@@ -163,6 +201,12 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     const ator = quem;
     // Quem contou o segredo precisa ainda estar na vida para a revelação falar dela; sem isso, ela não acontece.
     const comFonte = !item.fonte || e.entidades[item.fonte] !== undefined;
+    // A comemoração de quem conseguiu, cinco anos depois, já não é comemoração: a história que tem prazo sai da fila.
+    const nasceu = item.origem === null ? undefined : e.historico[item.origem]?.ano;
+    if (s?.vence !== undefined && nasceu !== undefined && e.ano - nasceu > s.vence) {
+      e.agenda.splice(e.agenda.indexOf(item), 1);
+      continue;
+    }
     if (!agendado && s && comFonte && elegivel(s, e, ator) && (!ator || e.entidades[ator]?.vivo !== false || aceitaMorto(s))) {
       e.agenda.splice(e.agenda.indexOf(item), 1);
       const causas = causasDe(s.condicoes, e, ator);
@@ -186,6 +230,9 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   // 3. Personagem em crise (tensão alta) passa na frente.
   const urgentes = dePersonagens.filter((x) => x.urgente);
   if (urgentes.length > 0) return sortearPorSaliencia(e, urgentes);
+  // 3b. A situação dura de hoje (sem trabalho, doente, devendo): depois do que tem data, antes do sorteio do ano.
+  const situacao = daSituacaoDeHoje(e, c, memoria);
+  if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
 
   // 4. Sorteio pelo ritmo da idade, entre eventos e iniciativas de personagens.
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;

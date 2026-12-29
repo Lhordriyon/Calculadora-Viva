@@ -17,13 +17,15 @@ import { faltaNaMao } from './bolso.ts';
 import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
-import { AJUDA_ENTRE_ELES, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
+import { AJUDA_ENTRE_ELES, ANOS_DO_MESMO_PLANO, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
 import { convivem } from './relacoes.ts';
 import { aleatorio, sortear } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
-import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
+import type { Entidade, Entrada, EstadoVida, Mudanca } from './tipos.ts';
 
 const COM_PLANO = /^(mae|pai|avo|irmao|filho|amigo|amor|ex)\d*$/;
+/** O que se consegue mais de uma vez na vida: a saúde, a conta em dia, as pazes, a viagem. */
+const DE_NOVO: ReadonlySet<string> = new Set(['corpo', 'poupar', 'perdoar', 'trilha']);
 const papelDe = (id: string): string => id.replace(/\d+$/, '');
 const idadeDe = (e: EstadoVida, x: Entidade): number => e.ano - (x.nascimento ?? e.ano);
 
@@ -37,9 +39,17 @@ const jaTemDiploma = (e: EstadoVida, p: DefPlano, x: Entidade): boolean =>
   e.agenda.some((a) => a.evento === 'filho_formatura' && a.ator === x.id) ||
   (p.ocupacao ?? []).some((par) => par.includes(x.t['ocupacao'] ?? '') || par.includes(x.t['ft_trabalho'] ?? ''));
 
+/** Os planos que esta pessoa já terminou (o fim do resumo diz qual), do mais novo para o mais velho, lidos do livro. */
+function planosPassados(e: EstadoVida, x: Entidade): Entrada[] {
+  return e.historico.filter((h) => h.ator === x.id && h.ano >= (x.nascimento ?? 0) && (h.ref === 'regra:plano_deu' || h.ref === 'regra:plano_nao')).reverse();
+}
+
 /** O quanto um plano serve a esta pessoa agora: o jeito, a idade, o bolso, o emprego do país e a relação com quem joga. */
-function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
+function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade, passados: Entrada[]): number {
   if (!p.papeis.includes(papelDe(x.id))) return 0;
+  // Quem conseguiu não quer de novo a mesma coisa, e quem não conseguiu leva um tempo para tentar outra vez.
+  const antes = passados.find((h) => h.resumo?.endsWith(p.quer));
+  if (antes && (e.ano - antes.ano < ANOS_DO_MESMO_PLANO || (antes.ref === 'regra:plano_deu' && !DE_NOVO.has(p.id)))) return 0;
   const idade = idadeDe(e, x);
   if (idade < p.idade[0] || idade > p.idade[1] || x.t['ft_feito'] === p.id) return 0;
   const n = e.entidades['pais']?.n ?? {};
@@ -54,6 +64,7 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
   const magoa = x.n['magoa'] ?? 0;
   if (p.id === 'perdoar') return magoa >= 20 ? 4 * v : 0;
   if (p.id === 'mudar') v *= 0.6 + magoa / 30;
+  if (p.id === 'musica') v *= 0.5;
   if (p.id === 'corpo') v *= (x.n['saude'] ?? 70) < 55 ? 3 : 0.7;
   if (p.id === 'poupar') v *= (x.n['dinheiro'] ?? 0) < custoDoPlano(e, p) ? 1.8 : 0.2;
   if (p.id === 'faculdade' || p.id === 'oficina') v *= (n['desemprego'] ?? 9) > 11 ? 1.6 : 1;
@@ -66,7 +77,10 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade): number {
 }
 
 /** Os planos que esta pessoa pode ter agora. */
-export const mesaDePlanos = (e: EstadoVida, c: Conteudo, x: Entidade): DefPlano[] => c.frentes.planos.filter((p) => vontadeDe(e, p, x) > 0);
+export function mesaDePlanos(e: EstadoVida, c: Conteudo, x: Entidade): DefPlano[] {
+  const passados = planosPassados(e, x);
+  return c.frentes.planos.filter((p) => vontadeDe(e, p, x, passados) > 0);
+}
 
 /** A chance de dar certo, com o que pesa nela (a tela mostra). */
 export function chanceDoPlano(e: EstadoVida, p: DefPlano, x: Entidade): number {
@@ -96,7 +110,8 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     const reg: Mudanca[] = [];
     if (!p) {
       if (aleatorio(e.rng) > VONTADE_DE_COMECAR) continue;
-      const mesa = c.frentes.planos.map((y) => ({ y, v: vontadeDe(e, y, x) * (0.6 + 0.8 * aleatorio(e.rng)) })).filter((y) => y.v > 0).sort((a, b) => b.v - a.v);
+      const passados = planosPassados(e, x);
+      const mesa = c.frentes.planos.map((y) => ({ y, v: vontadeDe(e, y, x, passados) * (0.6 + 0.8 * aleatorio(e.rng)) })).filter((y) => y.v > 0).sort((a, b) => b.v - a.v);
       const novo = mesa[0]?.y;
       if (!novo) continue;
       definirTexto(e, reg, x.id, 'ft_plano', novo.id);
@@ -140,7 +155,10 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     definirTexto(e, reg, x.id, 'ft_feito', p.id);
     definirNumero(e, reg, x.id, 'fr_plano_ajuda', 0);
     const lista = certo ? p.deu : p.nao;
-    const texto = inedito(e, () => escreve(e, uma(e, lista), x.id));
+    const comeco = e.historico.findLast((h) => h.ref === 'regra:plano_comeca' && h.ator === x.id && h.ano === x.n['fr_plano_ano']);
+    // Quem leu o começo do plano vê o porquê embaixo; quem não leu precisa saber o que a pessoa queria.
+    const contado = comeco !== undefined && !comeco.calada;
+    const desfecho = inedito(e, () => escreve(e, contado ? uma(e, lista) : `{ator.quem} queria ${p.quer}. ${uma(e, lista).replace(/^\{ator\.quem\} /, '{ator:Ele|Ela} ')}`, x.id));
     // Um desfecho por ano na linha do tempo; o de quem recebeu ajuda sempre aparece.
     const mostra = ajuda > 0 || (contou === 0 && (x.n['vinculo'] ?? 0) >= 50);
     if (mostra) contou++;
@@ -149,9 +167,9 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
       causa: 'regra',
       ref: certo ? 'regra:plano_deu' : 'regra:plano_nao',
       ator: x.id,
-      texto: `${texto}${ajuda > 0 ? (certo ? ' A sua ajuda estava em cada pedaço.' : ' A sua ajuda não bastou, mas ninguém esqueceu dela.') : ''}`,
+      texto: `${desfecho}${ajuda > 0 ? (certo ? ' A sua ajuda estava em cada pedaço.' : ' A sua ajuda não bastou, mas ninguém esqueceu dela.') : ''}`,
       resumo: resume(e, `{ator.quem} ${certo ? 'conseguiu' : 'tentou e não conseguiu'} ${p.quer}`, x.id),
-      ...(causas.length > 0 ? { causas } : {}),
+      ...(causas.length > 0 ? { causas } : contado ? { causas: [comeco.id] } : {}),
       ...(mostra ? {} : { calada: true as const }),
     });
     lancar(e, fim, reg);
@@ -206,6 +224,9 @@ function oQueMagoou(e: EstadoVida, id: string): number[] {
   return h ? [h.id] : [];
 }
 
+/** De quantos em quantos anos a concorrência é notícia. */
+const ANOS_ENTRE_AS_DA_RIVAL = 4;
+
 /** Quem é dono da concorrente olha o que você fez no ano e responde: copia, corteja o seu cliente ou recua. */
 function aRivalAge(e: EstadoVida): void {
   const r = e.entidades['rival'];
@@ -243,6 +264,9 @@ function aRivalAge(e: EstadoVida): void {
       `${r.nome} vendeu dois caminhões. Um deles agora trabalha para você, com a marca antiga aparecendo por baixo da tinta.`,
       `${r.nome} tirou a sua empresa da reunião de segunda. Agora só fala da própria casa, que tem goteira.`,
       `${r.nome} aumentou o preço sem alarde. Os clientes ${ela ? 'dela' : 'dele'} notaram antes do fim do dia, e você também.`,
+      `${r.nome} apagou o letreiro às seis, uma hora mais cedo. “Economia”, disse ao vizinho, que também já compra de você.`,
+      `${r.nome} mandou embora três pessoas numa sexta. Na segunda, as três deixaram currículo na sua portaria.`,
+      `${r.nome} devolveu a sala do segundo andar. A placa de “aluga-se” tapou o nome da empresa ${ela ? 'dela' : 'dele'}.`,
     );
     resumo = `${r.nome} recuou diante da sua empresa`;
   } else if (forte) {
@@ -254,6 +278,10 @@ function aRivalAge(e: EstadoVida): void {
       `${r.nome} pôs no ar uma campanha com a sua frase, trocando duas palavras. Uma delas era melhor que a sua.`,
       `${r.nome} mandou o filho estagiar numa loja sua, com outro sobrenome no crachá. Ele aprendeu bem, e rápido.`,
       `O produto novo de ${r.nome} saiu com o mesmo defeito do seu. Era o defeito que os clientes gostavam.`,
+      `${r.nome} pintou a loja da cor da sua. O carteiro já errou duas vezes.`,
+      `Na feira do setor, ${r.nome} tirou foto do seu estande com o celular na altura do peito. No ano seguinte, o ${ela ? 'dela' : 'dele'} tinha a mesma planta no mesmo canto.`,
+      `${r.nome} contratou quem treinava a sua equipe. Agora os dois lados do balcão dizem “bom dia” do mesmo jeito.`,
+      `O manual de atendimento de ${r.nome} vazou na internet. A página doze era a sua, com o seu erro de digitação.`,
     );
     resumo = `${r.nome} copiou a sua empresa`;
   } else {
@@ -266,10 +294,18 @@ function aRivalAge(e: EstadoVida): void {
       `${r.nome} patrocinou a festa do bairro, com faixa e som. A sua empresa foi convidada a assistir.`,
       `${r.nome} pôs o entregador para esperar na porta do seu cliente, com o pacote pronto, antes de o cliente pedir.`,
       `${r.nome} pagou à vista um contrato que você ia pagar em três vezes. O fornecedor pediu desculpas, sorrindo.`,
+      `${r.nome} ficou com o ponto da esquina, o que você namorava desde o começo. Mandou o café da inauguração para você, em copo de papel.`,
+      `${r.nome} decorou o aniversário dos seus melhores clientes. Você descobriu por um deles, que mostrou o bolo.`,
+      `${r.nome} contratou o seu melhor vendedor. Ele se despediu de você com um abraço comprido e a lista de telefones na cabeça.`,
+      `${r.nome} fechou com a prefeitura a entrega que era sua. Na foto da assinatura, a caneta era da sua empresa.`,
+      `${r.nome} começou a atender no domingo. O seu cliente mais fiel pediu desculpas na segunda, com a sacola ${ela ? 'dela' : 'dele'} na mão.`,
     );
     resumo = `${r.nome} avançou sobre a sua clientela`;
   }
-  lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:rival_age', ator: 'rival', texto, resumo, ...(causas.length > 0 ? { causas } : {}) }), reg);
+  // A briga corre todo ano; a notícia dela, de tempos em tempos (a de quem está magoado, sempre: tem causa).
+  const falada = e.historico.findLast((h) => h.ref === 'regra:rival_age' && !h.calada);
+  const calada = magoa < 25 && falada !== undefined && e.ano - falada.ano < ANOS_ENTRE_AS_DA_RIVAL;
+  lancar(e, novaEntrada(e, { tipo: 'npc', causa: 'regra', ref: 'regra:rival_age', ator: 'rival', texto, resumo, ...(causas.length > 0 ? { causas } : {}), ...(calada ? { calada: true as const } : {}) }), reg);
 }
 
 // ---------------------------------------------------------------- a ajuda de quem joga

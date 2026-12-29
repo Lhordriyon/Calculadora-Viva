@@ -25,9 +25,8 @@ function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: 
   const atual = (eu.t['testamento'] ?? '') as Destino;
   const nome = (id: string): string => vida.entidades[id]?.nome ?? '';
   const sobrinhos = sobrinhosDe(vida, conteudo);
-  // Um botão por filho que existe (o primeiro aparece mesmo antes de nascer, desabilitado com o motivo).
-  const filhos = FILHOS.filter((id, i) => i === 0 || vida.entidades[id]);
-  const opcoes: { para: Destino; rotulo: string }[] = [
+  const filhos = FILHOS.filter((id) => vida.entidades[id]);
+  const todas: { para: Destino; rotulo: string }[] = [
     { para: '', rotulo: 'A lei (os filhos dividem)' },
     ...filhos.map((id) => ({ para: id, rotulo: nome(id) ? `${nome(id)} (${vida.entidades[id]?.genero === 'f' ? 'filha' : 'filho'})` : 'Filho' })),
     { para: 'amor', rotulo: nome('amor') ? `${nome('amor')} (par)` : 'Par' },
@@ -36,6 +35,8 @@ function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: 
     { para: 'causa', rotulo: 'Uma causa' },
     { para: 'pet', rotulo: nome('pet') ? `${nome('pet')} (o bicho)` : 'O bicho' },
   ];
+  // Só aparece quem pode herdar hoje, e quem já está escrito no testamento.
+  const opcoes = todas.filter((o) => o.para === atual || motivoParaNaoOperar(vida, conteudo, { tipo: 'testamento', para: o.para }) === null);
   const umFilho = 'Tudo para este filho, sem dividir com os irmãos: a história continua com ele.';
   const explica: Record<Destino, string> = {
     '': 'Sem testamento, vale a lei: os filhos dividem a herança, e o mais velho continua a história; sem filho, o sobrinho mais velho; sem sobrinho, o par.',
@@ -216,6 +217,7 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
   if (en.q['doente']) itens.push('doente');
   if (en.q['ausente']) itens.push('ausente');
   if (id === 'avo' && en.q['mora_junto']) itens.push('mora com vocês');
+  if (en.q['em_repouso']) itens.push('está na casa de repouso');
   // A vida dos irmãos (e dos outros de longe): o casamento, os filhos, a distância.
   if (en.q['gemeo']) itens.push(o('gêmeo', 'gêmea'));
   if (en.q['casado']) itens.push(o('casado', 'casada'));

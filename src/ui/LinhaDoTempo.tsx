@@ -7,7 +7,7 @@ import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { capitulosDe, type Capitulo } from '../motor/capitulos.ts';
 import { porqueDe } from '../motor/virada.ts';
 import { conteudo } from '../conteudo.ts';
-import { chipsDoBalanco, chipDosAlugueis, chipsDe, ehMarco, naLinhaDoTempo, resumirDiretorias, visivel, type Chip } from './formato.ts';
+import { chipsDoBalanco, chipDosAlugueis, chipsDe, contasSaoNoticia, contasVistas, type ContasVistas, ehMarco, naLinhaDoTempo, resumirDiretorias, type Chip } from './formato.ts';
 import { Icone } from './Icones.tsx';
 
 /** O verbo de uma ação ("Estudar"), para a etiqueta da entrada. */
@@ -19,6 +19,11 @@ function verboDe(h: Entrada, c: Conteudo): string | undefined {
 
 /** Operações da folha (e regras que contam algo) pelo grupo do ref: "empresa:abrir" → Empresa. */
 const GRUPOS: Record<string, string> = { horizonte: 'Horizontes', descoberta: 'Descoberta', rede: 'Comunidade', laboratorio: 'Ciência', empresa: 'Empresa', bens: 'Compra', carreira: 'Carreira', poder: 'Política', carteira: 'Dinheiro', testamento: 'Testamento', jogada: 'Fortuna', lugar: 'No país', porte: 'Grupo', conselho: 'Grupo', valor: 'Grupo' };
+/** O que aconteceu fora da sua casa, pelo assunto: a posse é política, a crise lá de fora é do mundo, o ciclo é economia. */
+const DO_MUNDO: Record<string, string> = { governo: 'Política', exterior: 'O mundo', guerra: 'O mundo', defesa: 'O mundo', era: 'A época', pesquisa: 'Ciência', grandes: 'Os mais ricos' };
+function etiquetaDoMundo(ref: string | undefined): string {
+  return DO_MUNDO[ref?.split(':')[0] ?? ''] ?? 'Economia';
+}
 function etiquetaDoGrupo(ref: string | undefined): string | undefined {
   const grupo = ref?.split(':')[0] ?? '';
   return GRUPOS[grupo];
@@ -42,7 +47,7 @@ interface PropsItem {
 
 function ItemDoLivro({ h, nova, nomeDe, balanco, porque, capitulo, antiga, detalhes }: PropsItem) {
   const chips = chipsDe(h, nomeDe);
-  const verbo = h.tipo === 'mundo' ? 'Economia' : h.tipo === 'dinheiro' || h.tipo === 'regra' ? etiquetaDoGrupo(h.ref) : verboDe(h, conteudo);
+  const verbo = h.tipo === 'mundo' ? etiquetaDoMundo(h.ref) : h.tipo === 'dinheiro' || h.tipo === 'regra' ? etiquetaDoGrupo(h.ref) : verboDe(h, conteudo);
   // Os marcos da vida (o ENEM, o primeiro emprego, a aposentadoria…) ganham o destaque dourado.
   // E as conquistas da influência (poder.ts › conquistasDoAno) e o sonho realizado.
   const marco = ehMarco(h, conteudo);
@@ -53,7 +58,7 @@ function ItemDoLivro({ h, nova, nomeDe, balanco, porque, capitulo, antiga, detal
         <p class="balanco">
           Contas do ano:{' '}
           {balanco.map((c, i) => (
-            <span class={[c.ruim && 'ruim', i > 0 && 'extra'].filter(Boolean).join(' ') || undefined} key={c.texto}>
+            <span class={[c.ruim && 'ruim', i > 1 && 'extra'].filter(Boolean).join(' ') || undefined} key={c.texto}>
               {i > 0 ? ' · ' : ''}
               {c.texto}
             </span>
@@ -148,13 +153,14 @@ function porqueGuardado(h: Entrada, porId: ReadonlyMap<number, Entrada>): { idad
 }
 
 /** O balanço de cada ano, calculado uma vez para cada parte nas empresas (o chip mostra a parte de quem joga). */
-const balancosGuardados = new WeakMap<Entrada, { partes: string; chips: Chip[] }>();
-function balancoGuardado(regra: Entrada, partes: string, participacao: Record<string, number>): Chip[] {
+const balancosGuardados = new WeakMap<Entrada, { partes: string; chips: Chip[]; contas: ContasVistas }>();
+function balancoGuardado(regra: Entrada, partes: string, participacao: Record<string, number>): { chips: Chip[]; contas: ContasVistas } {
   const x = balancosGuardados.get(regra);
-  if (x && x.partes === partes) return x.chips;
+  if (x && x.partes === partes) return x;
   const chips = [...chipsDoBalanco(regra, participacao), chipDosAlugueis(regra)].filter((c): c is Chip => c !== null);
-  balancosGuardados.set(regra, { partes, chips });
-  return chips;
+  const novo = { partes, chips, contas: contasVistas(regra, participacao) };
+  balancosGuardados.set(regra, novo);
+  return novo;
 }
 
 /** As últimas entradas do livro, sempre desenhadas (uns dez anos de história: a rolagem até o ano novo mede alturas de verdade). */
@@ -179,11 +185,17 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
   const balancos = useMemo(() => {
     const m = new Map<number, Chip[]>();
     let regra: Entrada | undefined;
+    let vistas: ContasVistas | undefined;
     for (const h of historico) {
-      if (!visivel(h)) regra = h;
+      // Só a entrada das regras do ano tem as contas: a notícia calada que vem depois dela não ocupa o lugar.
+      if (h.ref === 'ano') regra = h;
       else if (regra && h.idade === regra.idade && naLinhaDoTempo(h)) {
-        const chips = balancoGuardado(regra, partes, participacao);
-        if (chips.length > 0) m.set(h.id, chips);
+        const { chips, contas } = balancoGuardado(regra, partes, participacao);
+        // O mesmo número todo ano é ruído: a linha volta quando as contas mudaram.
+        if (chips.length > 0 && contasSaoNoticia(contas, vistas)) {
+          m.set(h.id, chips);
+          vistas = contas;
+        }
         regra = undefined;
       }
     }

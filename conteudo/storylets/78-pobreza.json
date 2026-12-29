@@ -294,6 +294,7 @@
   },
   {
     "id": "o_pacote_pequeno",
+    "situacao": "aperto",
     "onde": "qualquer",
     "idade": [
       18,
@@ -301,6 +302,9 @@
     ],
     "peso": 200,
     "condicoes": {
+      "classe_origem": {
+        "max": 3
+      },
       "patrimonio": {
         "max": 20000
       },
@@ -400,6 +404,7 @@
   },
   {
     "id": "a_caminhada_ate_a_vaga",
+    "situacao": "sem_trabalho",
     "onde": "qualquer",
     "idade": [
       18,
@@ -407,25 +412,31 @@
     ],
     "peso": 160,
     "condicoes": {
+      "classe_origem": {
+        "max": 3
+      },
       "patrimonio": {
         "max": 40000
       },
       "renda": {
         "max": 0
-      }
+      },
+      "semMarcas": ["cursando", "aposentado"]
     },
     "texto": "Há uma vaga do outro lado da cidade, e o dinheiro da passagem é o do pão de amanhã. A pé, são duas horas. O paletó é emprestado, e o céu está escuro.",
     "resumo": "precisou escolher entre a passagem e o pão",
     "escolhas": [
       {
         "texto": "Ir a pé, com o paletó num saco",
-        "resumo": "foi a pé procurar trabalho",
+        "resumo": "atravessou a cidade a pé e voltou com emprego",
         "resultado": {
           "texto": "Choveu só em você. Chegou molhad{o|a}, com o paletó seco. Quem entrevistava olhou para os seus pés, para o saco, e parou de ler a lista de perguntas. “Quando você pode começar?”",
           "efeitos": {
             "saude": -2,
             "felicidade": 4,
-            "dinheiro": 1500
+            "renda": { "definir": 24000 },
+            "marcas": ["clt"],
+            "eu.setor": { "definir": "servicos" }
           }
         }
       },
@@ -442,11 +453,12 @@
       },
       {
         "texto": "Pedir carona a quem vai para lá",
-        "resumo": "pediu carona para procurar trabalho",
+        "resumo": "arrumou trabalho no meio do caminho, de carona",
         "resultado": {
           "texto": "O caminhoneiro ia só até a metade, mas conhecia alguém que conhecia alguém. Você nunca chegou à vaga. Na metade do caminho, precisavam de gente na segunda.",
           "efeitos": {
-            "dinheiro": 1200,
+            "renda": { "definir": 21000 },
+            "eu.setor": { "definir": "servicos" },
             "felicidade": 3
           }
         }
@@ -455,6 +467,7 @@
   },
   {
     "id": "o_dente_da_frente",
+    "situacao": "aperto",
     "onde": "qualquer",
     "idade": [
       18,
@@ -462,6 +475,9 @@
     ],
     "peso": 200,
     "condicoes": {
+      "classe_origem": {
+        "max": 3
+      },
       "patrimonio": {
         "max": 20000
       },
@@ -880,6 +896,7 @@
   },
   {
     "id": "a_primeira_conta_zerada",
+    "situacao": "aperto",
     "onde": "qualquer",
     "idade": [
       19,

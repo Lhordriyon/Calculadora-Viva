@@ -797,7 +797,7 @@ export function semQuemManda(e: EstadoVida, morte: number): void {
     somar(e, reg, emp.id, 'valor', -(emp.n['valor'] ?? 0) * perda);
     if (emp.n['demanda'] !== undefined) somar(e, reg, emp.id, 'demanda', -(emp.n['demanda'] ?? 0) * perda, 'negocio');
     const pct = Math.round(perda * 100);
-    const texto = `Sem você, ${aEmpresa(emp)} perdeu ${pct}% do valor: ${perda >= 0.2 ? 'tudo passava pela sua mesa' : 'quase tudo já andava sem você'}.`;
+    const texto = `Sem você, ${aEmpresa(emp)} perdeu ${perda >= 0.2 ? '' : 'só '}${pct}% do valor: ${perda >= 0.2 ? 'tudo passava pela sua mesa' : 'quase tudo já andava sem você'}.`;
     lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'empresa:sem_dono', texto, resumo: `${aEmpresa(emp)} perdeu ${pct}% do valor sem você`, causas: [morte] }), reg);
   }
 }

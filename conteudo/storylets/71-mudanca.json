@@ -348,7 +348,7 @@
     "resumo": "recebeu a visita de {ator.quem}, que mora em {ator.cidade}",
     "escolhas": [
       {
-        "texto": "Tirar folga e mostrar tudo",
+        "texto": "Largar tudo e mostrar a cidade",
         "resumo": "tirou folga para mostrar {cidade} a {ator.quem}", "costume": "presente",
         "resultado": {
           "texto": "Vocês andaram até o pé doer e tiraram a mesma foto de todo mundo. Na despedida, {ator} disse que agora entendia por que você ficou.",
@@ -356,7 +356,7 @@
         }
       },
       {
-        "texto": "Deixar a chave e ir trabalhar",
+        "texto": "Deixar a chave e seguir a semana",
         "resumo": "deixou {ator.quem} conhecer {cidade} sem companhia", "costume": "ausente",
         "resultado": {
           "texto": "{ator} voltou contando de uma rua que você não conhece. Vocês jantaram duas vezes, uma delas em pé.",

@@ -79,7 +79,7 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
   const papeis = s.ator.some((p) => VARIOS[p]) ? s.ator.flatMap((p): readonly string[] => VARIOS[p] ?? [p]) : s.ator;
   return papeis.filter((p) => {
     const en = e.entidades[p];
-    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || moraEmOutraCasa(e, p)));
+    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p)));
   });
 }
 
@@ -125,6 +125,8 @@ function vendasDa(esc: Escolha): { fracao: number; premio: number }[] {
   }
   return v;
 }
+/** O plano que quem joga já teve e não deu tempo de cumprir. */
+const jaPerdeu = (e: EstadoVida, id: string): boolean => e.historico.some((h) => h.instancia === `projeto:${id}#vencido` || h.instancia === `projeto:${id}#semTempo`);
 /** Os sonhos que a escolha começa: quem já tem o plano de pé não o começa de novo. */
 const sonhosDa = (esc: Escolha): string[] => [esc.resultado, esc.sucesso, esc.fracasso].flatMap((r) => (r?.efeitos?.sonhar ? [r.efeitos.sonhar] : []));
 const semQuemPague = (e: EstadoVida, v: { fracao: number; premio: number }): string | null => (e.entidades['empresa'] ? semComprador(e, precoDaVenda(e, v.fracao, v.premio)) : null);
@@ -336,6 +338,11 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
     } else if (sonhosDa(esc).some((id) => eu.q[qualidadeDoProjeto(id)])) {
       opcao.disponivel = false;
       opcao.motivo = 'você já tem esse plano de pé';
+    } else if (sonhosDa(esc).some((id) => jaPerdeu(e, id))) {
+      // O sonho que não veio não volta à mesa como novidade (nas vidas lidas, o lugar no mundo falhava aos 76 e era oferecido aos 77).
+      opcao.disponivel = false;
+      opcao.motivo = 'esse sonho já passou por você';
+      opcao.fora = true;
     } else if (custoDaEscolha(esc) > naMao + 0.5) {
       opcao.disponivel = false;
       opcao.motivo = `precisa de ${formatarDinheiro(custoDaEscolha(esc))} na mão`;

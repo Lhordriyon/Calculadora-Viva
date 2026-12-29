@@ -23,6 +23,7 @@ import {
   PEDIDOS,
   POLITICAS,
   SETORES,
+  SITUACOES,
   TIPOS_FAMILIA,
   TIPOS_STORYLET,
   VERBOS,
@@ -440,6 +441,8 @@ export const Storylet = z
     epoca: z.tuple([z.number().int(), z.number().int()]).optional(),
     /** Só acontece quando outro efeito o agenda. */
     apenasAgendado: z.boolean().optional(),
+    /** Anos depois da causa em que a história marcada perde o sentido (a festa de quem conseguiu): passou disso, sai da fila. */
+    vence: z.number().int().positive().optional(),
     /** Alguém ajuda e some: a cena do outro lado (`volta`) e o que essa pessoa fez, antes do nome (retorno.ts). */
     lacuna: z.strictObject({ volta: z.string(), feito: z.string() }).optional(),
     /** A cena que cobra um costume: só chega com duas escolhas dele ainda não lembradas, que o texto cita em {antes}. */
@@ -464,6 +467,8 @@ export const Storylet = z
     repetivel: z.boolean().optional(),
     /** Anos mínimos entre repetições. */
     intervalo: z.number().int().min(1).optional(),
+    /** A situação dura de que a cena fala (sem trabalho, o corpo, a dívida): ela tem a vez quando a situação dura (diretor.ts). */
+    situacao: z.enum(SITUACOES).optional(),
     /** Urgência: multiplica a saliência (doença grave, despejo). */
     tensao: z.number().min(0.1).max(10).optional(),
     /** Personagens: o traço de quem age pesa na chance (generoso ajuda mais; brigão briga mais). */
@@ -611,6 +616,9 @@ export const GATILHOS = [
   'curou',
   'demitido',
   'empregado',
+  // quem estava sem trabalho desde o nascimento de quem joga; a mesada de quem estuda e tem família que pode
+  'achou_trabalho',
+  'mesada',
   'aposentou',
   'faleceu',
   'nao_vingou',
@@ -635,6 +643,7 @@ export const GATILHOS = [
   'morreu_devendo',
   // a rival e o gestor que vêm com a empresa (bloco H6)
   'rival_chegou',
+  'rival_no_lugar',
   'rival_conhecido',
   'gestor_avisou',
   'gestor_saiu',

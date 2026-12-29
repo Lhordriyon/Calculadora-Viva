@@ -138,6 +138,13 @@
     "idade": [55, 85],
     "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia"], "lugar.litoral": false },
     "peso": 2,
+    "trechos": {
+      "de_quem": [
+        { "se": { "marcas": ["pai_mae"] }, "texto": "dos filhos" },
+        { "se": { "amigo.vivo": true }, "texto": "de {amigo}" },
+        { "texto": "do banco da praça" }
+      ]
+    },
     "texto": "Você vive dizendo que um dia vai morar na praia. O apartamento da cidade valorizou; uma casa [pé na areia|a duas quadras do mar|com rede na varanda] está à venda, e o \"um dia\" bateu na porta.",
     "resumo": "pensou em se mudar para a praia",
     "escolhas": [
@@ -145,7 +152,7 @@
         "texto": "Ficar onde está",
         "resumo": "decidiu ficar na cidade em vez de ir para a praia",
         "resultado": {
-          "texto": "Você ficou perto dos filhos, do médico e da padaria de sempre. A praia vira férias, e as férias ficam melhores.",
+          "texto": "Você ficou perto {de_quem}, do médico e da padaria de sempre. A praia vira férias, e as férias ficam melhores.",
           "efeitos": { "felicidade": 0.5 }
         }
       },
@@ -205,6 +212,14 @@
     "idade": [62, 98],
     "condicoes": { "semMarcas": ["caiu_golpe"] },
     "peso": 2,
+    "trechos": {
+      "conferiu": [
+        { "se": { "marcaHa": [{ "marca": "avo_coruja", "min": 8 }] }, "texto": "Você desligou e ligou para o neto de verdade, que estava em casa jogando videogame." },
+        { "se": { "marcas": ["avo_coruja"] }, "texto": "O seu neto de verdade ainda nem fala. Este já dirige. Você desligou e foi ver o bebê." },
+        { "se": { "marcas": ["pai_mae"] }, "texto": "Você tem filhos, mas neto, nenhum. Perguntou o nome da sua mãe, e a voz desligou." },
+        { "texto": "Você nunca teve neto. Deixou a voz contar a batida inteira e, no fim, perguntou o nome da avó." }
+      ]
+    },
     "texto": "O telefone toca: \"vó{|ô}, sou eu, seu neto, bati o carro e preciso de um Pix urgente, não conta pros meus pais\". A voz parece; o número, não.",
     "resumo": "recebeu uma ligação do golpe do falso neto",
     "escolhas": [
@@ -212,7 +227,7 @@
         "texto": "Desligar e ligar para a família",
         "resumo": "desconfiou do golpe do falso neto e ligou para a família",
         "resultado": {
-          "texto": "Você desligou e ligou para o neto de verdade, que estava em casa jogando videogame. Contou a história no almoço e virou lenda.",
+          "texto": "{conferiu} Contou a história no almoço e virou lenda.",
           "efeitos": { "inteligencia": 1, "felicidade": 1 }
         }
       },

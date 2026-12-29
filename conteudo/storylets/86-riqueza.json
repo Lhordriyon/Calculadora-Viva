@@ -256,7 +256,7 @@
         "resumo": "deu força para {ator.quem} na crise", "costume": "presente",
         "resultado": {
           "texto": "[Um almoço longo, uma conversa franca e a promessa de que vai passar. Passou, mais devagar do que vocês queriam.|Vocês falaram de tudo, menos de emprego, até a conta chegar. Aí você pagou, e falaram de emprego.|{ator} pediu o prato mais barato. Você pediu o mesmo, e duas sobremesas.]",
-          "efeitos": { "ator.vinculo": 3, "dinheiro": -150 }
+          "efeitos": { "ator.vinculo": 4, "ator.confianca": 1 }
         }
       }
     ]

@@ -212,7 +212,13 @@
     "idade": [1, 4],
     "peso": 5,
     "condicoes": { "algumaMarca": ["prematuro", "desnutricao"] },
-    "texto": "Toda noite fria, um chiado no peito. A casa é úmida e o pulmão, pequeno.",
+    "trechos": {
+      "casa": [
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "O quarto tem aquecedor e umidificador; o pulmão continua pequeno." },
+        { "texto": "A casa é úmida e o pulmão, pequeno." }
+      ]
+    },
+    "texto": "Toda noite fria, um chiado no peito. {casa}",
     "resumo": "teve o peito chiando nas noites frias",
     "escolhas": [
       {

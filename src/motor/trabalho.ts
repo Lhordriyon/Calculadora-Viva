@@ -102,12 +102,14 @@ const BICOS = { intervalo: 12, idade: 65, patrimonio: 150_000 } as const;
  */
 export function linhaDosBicos(e: EstadoVida, c: Conteudo, bicos: Ano['bicos']): void {
   if (!bicos || e.idade >= BICOS.idade || patrimonioDe(e.entidades['eu']!) > BICOS.patrimonio) return;
-  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano > e.ano - BICOS.intervalo; i--) if (e.historico[i]!.ref === 'regra:bicos') return;
-  const ac = c.mundo.acontecimentos['bicos'];
+  const ref = bicos.mesada ? 'mesada' : 'bicos';
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano > e.ano - BICOS.intervalo; i--) if (e.historico[i]!.ref === `regra:${ref}`) return;
+  const ac = c.mundo.acontecimentos[ref];
   if (!ac) return;
   const entra = bicos.entra + bicos.auxilio;
   const resto = entra - bicos.sai;
   const ctx = contexto(e, {
+    ...(bicos.mesada ? { ator: bicos.mesada } : {}),
     textos: {
       entra: formatarDinheiro(entra),
       donde: bicos.auxilio >= 1 ? 'de bico e de auxílio' : 'de bico',
@@ -116,7 +118,7 @@ export function linhaDosBicos(e: EstadoVida, c: Conteudo, bicos: Ano['bicos']): 
     },
     trechos: ac.trechos,
   });
-  lancar(e, { ...novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:bicos', texto: capitalizar(renderizar(sortear(e.rng, ac.textos), ctx)).trim() }), resumo: renderizar(ac.resumo, ctx) }, []);
+  lancar(e, { ...novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `regra:${ref}`, ...(bicos.mesada ? { ator: bicos.mesada } : {}), texto: capitalizar(renderizar(sortear(e.rng, ac.textos), ctx)).trim() }), resumo: renderizar(ac.resumo, ctx) }, []);
 }
 
 export function regraDoPadrao(e: EstadoVida, c: Conteudo, deficit: number): void {

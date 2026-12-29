@@ -141,7 +141,14 @@
       }
     },
     "peso": 3,
-    "texto": "Ninguém da sua família chegou aqui antes: os 10% mais ricos do país. [A sua avó ainda guarda o pão de ontem para amanhã|No almoço de domingo, o primo pediu dica de investimento e a tia pediu dinheiro|A sua mãe conta para as vizinhas, baixinho, como quem conta um milagre].",
+    "trechos": {
+      "em_casa": [
+        { "se": { "avo.vivo": true }, "texto": "[A sua avó ainda guarda o pão de ontem para amanhã|No almoço de domingo, o primo pediu dica de investimento e a tia pediu dinheiro]" },
+        { "se": { "mae.vivo": true, "semMarcas": ["mae.rompido", "mae.ausente"] }, "texto": "A sua mãe conta para as vizinhas, baixinho, como quem conta um milagre" },
+        { "texto": "[No almoço de domingo, o primo pediu dica de investimento e a tia pediu dinheiro|Você ainda guarda o pão de ontem para amanhã]" }
+      ]
+    },
+    "texto": "Ninguém da sua família chegou aqui antes: os 10% mais ricos do país. {em_casa}.",
     "resumo": "foi o primeiro da família a entrar nos 10% mais ricos do país",
     "escolhas": [
       {
@@ -176,7 +183,7 @@
         "texto": "Comemorar com quem ajudou a chegar",
         "resumo": "comemorou com a família a chegada aos 10% mais ricos",
         "resultado": {
-          "texto": "Churrasco para trinta, com a avó na cabeceira. Pela primeira vez, a conta foi sua e ninguém discutiu.",
+          "texto": "Churrasco para trinta, com a mais velha da família na cabeceira. Pela primeira vez, a conta foi sua e ninguém discutiu.",
           "efeitos": {
             "dinheiro": -8000,
             "felicidade": 4,
@@ -301,6 +308,12 @@
       ]
     },
     "peso": 128,
+    "trechos": {
+      "geladeira": [
+        { "se": { "mae.vivo": true, "semMarcas": ["mae.rompido", "mae.ausente"] }, "texto": "A sua mãe imprimiu e pôs na geladeira, ao lado do boletim de quando você tinha nove anos." },
+        { "texto": "Uma tia imprimiu e pôs na geladeira, entre a conta de luz e o ímã da pizzaria." }
+      ]
+    },
     "texto": "Num aeroporto do outro lado do mundo, você viu o logo do grupo numa vitrine, com o preço numa moeda que você nem sabe pronunciar. [Uma criança apontou para a caixa e pediu para a mãe|O vendedor jurou que o produto era de lá mesmo|Ao lado, a concorrente estava em promoção].",
     "resumo": "viu o logo do grupo numa vitrine do outro lado do mundo",
     "escolhas": [
@@ -308,7 +321,7 @@
         "texto": "Tirar uma foto e mandar para a família",
         "resumo": "mandou para a família a foto do logo do grupo lá fora",
         "resultado": {
-          "texto": "A foto rodou o grupo da família com 47 figurinhas. A sua mãe imprimiu e pôs na geladeira, ao lado do boletim de quando você tinha nove anos.",
+          "texto": "A foto rodou o grupo da família com 47 figurinhas. {geladeira}",
           "efeitos": {
             "felicidade": 4,
             "eu.fama": 1
@@ -438,7 +451,7 @@
       }
     },
     "peso": 5,
-    "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar. [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|A sua mãe ainda pergunta se você está comendo direito].",
+    "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar. [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|O porteiro passou a chamar você de doutor{|a}, e ninguém no prédio é doutor].",
     "resumo": "viu a fortuna passar de um bilhão de reais",
     "escolhas": [
       {

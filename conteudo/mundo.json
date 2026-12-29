@@ -798,8 +798,8 @@
     },
     "curou": {
       "textos": [
-        "{ator.quem} [teve alta|terminou o tratamento|voltou a reclamar de tudo, sinal de que melhorou]. [O sofá da sala voltou a ter dono.|A casa inteira dormiu até tarde no dia seguinte.|O remédio que sobrou foi para o posto.|{ator:Ele|Ela} pediu o controle remoto antes do abraço.]",
-        "{ator.quem} [ficou bo{ator:m|a}|recebeu os exames de volta sem susto|saiu do hospital andando]. [A família comemorou com bolo.|A primeira coisa que pediu foi pastel.|A pasta de exames foi para o alto do armário.|Prometeu se cuidar, e cumpriu até quinta-feira.|A promessa da tia era subir a escadaria, e ela subiu.|O médico disse \"pode comer de tudo\", e a família levou a sério.|Teve churrasco para comemorar, contra a orientação médica.]"
+        "{ator.quem} [terminou o tratamento|largou o último remédio, com ordem do médico|voltou a reclamar de tudo, sinal de que melhorou]. [A família inteira dormiu até tarde no dia seguinte.|O remédio que sobrou foi para o posto.|O calendário das consultas virou papel de rascunho.|O espelho do banheiro voltou a ser só espelho.]",
+        "{ator.quem} [ficou bo{ator:m|a}|recebeu os exames de volta sem susto|saiu da última consulta sem marcar a próxima]. [A família comemorou com bolo.|A primeira coisa que pediu foi pastel.|A pasta de exames foi para o alto do armário.|Prometeu se cuidar, e cumpriu até quinta-feira.|A promessa da tia era subir a escadaria, e ela subiu.|O médico disse \"pode comer de tudo\", e a família levou a sério.|Teve churrasco para comemorar, contra a orientação médica.]"
       ],
       "resumo": "{ator.quem} se recuperou"
     },
@@ -827,6 +827,30 @@
         ]
       }
     },
+    "achou_trabalho": {
+      "textos": [
+        "{ator.quem} estava sem trabalho desde que você nasceu e voltou este ano: {ator.ocupacao}, como antes. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro pagamento, teve pizza.|Pagou primeiro a vizinha que tinha emprestado.]"
+      ],
+      "resumo": "{ator.quem} voltou a trabalhar"
+    },
+    "mesada": {
+      "textos": [
+        "{jeito} No ano, foram {entra}."
+      ],
+      "trechos": {
+        "jeito": [
+          { "se": { "marcas": ["cursando"] }, "texto": "[O mês é por conta de {ator.quem}: a mesada cai no dia cinco, com uma pergunta sobre as notas.|{ator.quem} paga a faculdade, o aluguel e o almoço, e chama isso de investimento.|{ator.quem} deposita a mesada e esquece de avisar. Você nunca esquece de conferir.]" },
+          { "texto": "[Sem salário, o mês é por conta de {ator.quem}, que pergunta do currículo toda quinta.|{ator.quem} deposita no dia cinco. No dia quatro, liga para saber das novidades.]" }
+        ]
+      },
+      "resumo": "viveu da mesada de {ator.quem}"
+    },
+    "rival_no_lugar": {
+      "textos": [
+        "{saida} Quem vende o mesmo que você agora é {ator}, com {ator.negocio}. [O primeiro bom-dia foi seco|{ator} passou na porta para conferir o movimento|No mesmo dia, o preço de lá baixou um pouquinho]."
+      ],
+      "resumo": "viu a concorrência trocar de mãos: agora é {ator}, de {ator.negocio}"
+    },
     "empregado": {
       "textos": [
         "{volta}"
@@ -837,6 +861,7 @@
           { "se": { "ator.ocupacao": ["artesão", "artesã"] }, "texto": "{ator.quem} voltou a vender o que faz com as mãos. [A primeira peça foi para um turista com pressa.|O sofá voltou a ter argila nas almofadas.|Agora vende pelo celular e embrulha na mesa do jantar.]" },
           { "se": { "ator.ocupacao": ["vereador", "vereadora"] }, "texto": "{ator.quem} voltou para a Câmara da cidade, na vaga de quem saiu. [O telefone voltou a tocar no almoço.|A rua de casa ganhou uma lombada em uma semana.]" },
           { "se": { "ator.ocupacao": ["dono de um pequeno negócio", "dona de um pequeno negócio"] }, "texto": "{ator.quem} abriu as portas de novo, num ponto menor. [A placa era a mesma.|O primeiro cliente foi o último da outra loja.]" },
+          { "se": { "classe_origem": { "min": 4 } }, "texto": "{ator.quem} voltou a trabalhar[ como {ator.ocupacao}|, a convite de um conhecido de um conhecido]. [O nome voltou para a porta da sala.|A secretária antiga foi junto.|Acabou o “ano sabático”, e ninguém no almoço perguntou de quê.|A agenda voltou a ser desculpa para tudo.]" },
           { "texto": "{ator.quem} arrumou trabalho de novo, [como {ator.ocupacao}|depois de muita entrevista|graças a um conhecido de um conhecido]. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro salário, teve pizza.|A pilha de currículos foi para a reciclagem.|O uniforme era dois números maior, e ficou ótimo.|Pagou primeiro a vizinha que tinha emprestado.|Chegou meia hora antes, a semana inteira.|A marmita voltou a sair de casa.]" }
         ]
       },
@@ -4358,7 +4383,7 @@
     "de_repente": [
       "Na véspera, vocês tinham falado de bobagem. Veio a lembrança {ator.lembranca}.",
       "Vocês tinham um almoço marcado para domingo. No velório, contaram a história {ator.lembranca}, e todo mundo riu chorando.",
-      "Não deu tempo de dizer nada. Veio a lembrança {ator.lembranca}, e achou que {ator:ele|ela} também lembrava."
+      "Não deu tempo de dizer nada. Ficou a lembrança {ator.lembranca}, e a esperança de que {ator:ele|ela} também lembrasse."
     ],
     "de_longe": [
       "Na última ligação, {ator:ele|ela} perguntou se você estava comendo direito. Veio a lembrança {ator.lembranca}.",

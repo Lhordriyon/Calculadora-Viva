@@ -715,6 +715,11 @@
   {
     "idade": [20, 90],
     "texto": "Na terapia, descobriu que o problema não era o chefe. Era um pouco o chefe.",
+    "condicoes": { "marcas": ["faz_terapia"], "eu.tem_chefe": true }
+  },
+  {
+    "idade": [20, 90],
+    "texto": "Na terapia, [passou três sessões falando do vizinho para não falar da família|descobriu que chama de cansaço o que é saudade|levou um sonho anotado e perdeu o papel no ônibus]. [A terapeuta anotou alguma coisa.|Não era bem isso, e era.]",
     "condicoes": { "marcas": ["faz_terapia"] }
   },
   {

@@ -128,7 +128,13 @@
     "rotulo": "voltar a estudar",
     "idade": [22, 50],
     "condicoes": { "algumaMarca": ["largou_faculdade", "trabalhou_cedo"], "semMarcas": ["cursando", "formado"] },
-    "texto": "Você [se matriculou no supletivo da noite|pediu o histórico na antiga faculdade|comprou um caderno novo, que é sempre o primeiro passo]. Estudar depois do trabalho cansa, mas dá orgulho.",
+    "texto": "{passo} [Estudar depois do trabalho cansa, mas dá orgulho.|A cadeira é a mesma da escola, e as suas costas não.|A turma tem gente de dezenove e de sessenta, e todo mundo pede a borracha.]",
+    "trechos": {
+      "passo": [
+        { "se": { "marcas": ["largou_faculdade"] }, "texto": "Você [pediu o histórico na antiga faculdade, e ainda estava lá|assistiu a duas matérias soltas à noite, para ver se o corpo aguentava|comprou um caderno novo, que é sempre o primeiro passo]." },
+        { "texto": "Você [se matriculou num cursinho popular, três noites por semana|fez um curso técnico aos sábados|comprou um caderno novo, que é sempre o primeiro passo]." }
+      ]
+    },
     "resumo": "voltou a estudar",
     "efeitos": { "inteligencia": 2, "felicidade": 0.25, "saude": -0.5, "qualidades": { "estudo": 1 } }
   },
@@ -364,7 +370,7 @@
     "verbo": "saude",
     "rotulo": "treinar na escola",
     "idade": [12, 17],
-    "texto": "Você entrou no time da escola de [vôlei|handebol|futsal]. [Perdeu todas, riu de todas.|Ganhou um campeonato regional e uma medalha que está até hoje na gaveta.|Virou titular no segundo semestre.]",
+    "texto": "Você entrou no time de [vôlei|handebol|futsal] da escola. [Perdeu todas, riu de todas.|Ganhou um campeonato regional e uma medalha que está até hoje na gaveta.|Virou titular no segundo semestre.]",
     "resumo": "treinou no time da escola",
     "efeitos": { "saude": 1, "aparencia": 0.8, "felicidade": 0.25 }
   },
@@ -539,7 +545,7 @@
     "ator": ["mae", "pai", "avo", "amor", "filho", "amigo", "irmao"],
     "idade": [12, 110],
     "condicoes": { "ator.doente": true },
-    "texto": "Você [dormiu no hospital numa cadeira dura|levou {ator} em todas as consultas|aprendeu o nome de cada remédio e a hora de cada um]. [Cuidar cansa, e ninguém dá medalha por isso.|O corredor do hospital virou caminho de casa.|{ator} reclamou da comida e agradeceu a companhia.]",
+    "texto": "Você [dormiu no hospital ao lado de {ator}, numa cadeira dura|levou {ator} em todas as consultas|aprendeu o nome de cada remédio de {ator} e a hora de cada um]. [Cuidar cansa, e ninguém dá medalha por isso.|O corredor do hospital virou caminho de casa.|{ator} reclamou da comida e agradeceu a companhia.]",
     "resumo": "cuidou de {ator.quem} doente",
     "efeitos": { "ator.saude": 5, "ator.vinculo": 10, "felicidade": -0.75, "saude": -0.5 }
   },
@@ -815,11 +821,17 @@
     "onde": "qualquer",
     "tipo": "acao",
     "verbo": "poupar",
-    "rotulo": "guardar parte do que entra",
+    "rotulo": "guardar uma parte",
     "idade": [16, 80],
     "condicoes": { "eu.na_conta": { "min": 2000 } },
-    "texto": "Você separou uma parte de todo dinheiro que entrou, [antes de gastar com qualquer coisa|numa conta que fingiu não existir|com um aplicativo que te dava bronca].",
-    "resumo": "guardou parte do que entrou",
+    "trechos": {
+      "guardou": [
+        { "se": { "eu.na_conta": { "min": 60000 } }, "texto": "Você tirou uma parte do que estava parado na conta e pôs para render, [antes que virasse vontade de trocar o sofá|numa conta que fingiu não existir|e a gerente do banco mudou de tom com você]." },
+        { "texto": "Você separou uma parte de todo dinheiro que entrou, [antes de gastar com qualquer coisa|numa conta que fingiu não existir|com um aplicativo que te dava bronca]." }
+      ]
+    },
+    "texto": "{guardou}",
+    "resumo": "guardou uma parte do dinheiro",
     "efeitos": { "investir": 2000, "investirParte": 0.3, "felicidade": -0.4 }
   },
   {
@@ -1059,11 +1071,15 @@
     "idade": [20, 68],
     "condicoes": { "semMarcas": ["casa_de_idosos"], "cargo": false },
     "escala": { "base": "renda", "referencia": 60000, "teto": 600000 },
-    "texto": "Você pegou {servico} e [mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar].",
+    "texto": "Você pegou {servico} e {ritmo}.",
     "resumo": "pegou um trabalho grande e arriscado",
     "efeitos": { "saude": -0.3 },
     "teste": { "chance": 0.55 },
     "trechos": {
+      "ritmo": [
+        { "se": { "eu.tem_chefe": true }, "texto": "[trabalhou nele depois do expediente, até dezembro|entregou de madrugada, com o crachá do outro emprego no pescoço|deu a ele todos os sábados do ano]" },
+        { "texto": "[mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar]" }
+      ],
       "servico": [
         { "se": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] }, "texto": "[uma obra com prazo impossível|uma reforma que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo]" },
         { "texto": "[um projeto que ninguém queria|um serviço com prazo impossível|uma consultoria para um cliente famoso por não pagar|um cliente de fora que só fala por e-mail|um serviço que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo]" }
