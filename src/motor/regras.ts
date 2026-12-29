@@ -472,7 +472,7 @@ export const RESPIRO_PESADO = 0.6;
  * Depois de um ano com história da fila das marcadas, a que pode esperar cede a vez à vida de hoje (I-386); e depois de
  * três anos sem uma cena do mundo, o ano sem data marcada é dele (I-469).
  */
-export const AGON = { filaCede: 1, mundoEspera: 3, mundoNaoEspera: 6, atrasoQueApressa: 3, atrasoQueEncerra: 7, calmaria: 3, memoria: 4, porAnoCalmo: 0.06, maximo: 0.18, teto: 0.95, decisoes: 12, minimo: 4, anosDaPressa: 15, menosComPressa: 0.2 } as const;
+export const AGON = { filaCede: 1, mundoEspera: 1, mundoNaoEspera: 4, atrasoQueApressa: 3, atrasoQueEncerra: 7, calmaria: 3, memoria: 4, porAnoCalmo: 0.06, maximo: 0.18, teto: 0.95, decisoes: 12, minimo: 4, anosDaPressa: 15, menosComPressa: 0.2 } as const;
 /** Mímesis (mimesis.ts): aos 15, o filho com vínculo de 45 ou mais e pouca mágoa pega o costume que viu duas vezes ou mais, desde o nascimento, se ele foi ao menos um terço dos exemplos. */
 export const MIMESIS = { idade: 15, desde: 0, vinculo: 45, magoa: 25, vezes: 2, parte: 0.3 } as const;
 /** Krisis (krisis.ts): menos de 8 ms por letra (até 2,5 s) não dá para ler; a partir da segunda vez, a chance cai 30% por vez, até um terço. */

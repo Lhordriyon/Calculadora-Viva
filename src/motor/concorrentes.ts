@@ -120,6 +120,12 @@ function nomeDaConcorrente(e: EstadoVida, c: Conteudo, setor: string, rng: Rng):
   return `${sortear(rng, sobrenomes)} & Cia.`;
 }
 
+/** A empresa que nasce de quem já é a rival tem o nome que a notícia já deu ao negócio dela. */
+function nomeDaRival(e: EstadoVida, dona: string): string | undefined {
+  const nome = dona === 'mercado' ? undefined : e.entidades['rival']?.t['negocio'];
+  return nome && !Object.values(e.entidades).some((x) => x.tipo === 'empresa' && x.nome === nome) ? nome : undefined;
+}
+
 /**
  * Abre a concorrente do setor: do tamanho da maior empresa do grupo nele (de dois terços a uma vez e meia), com a força
  * `forca` (a qualidade e a marca), o capital vindo do mercado, a sede numa cidade do catálogo e o dono `dona` (a pessoa
@@ -141,7 +147,7 @@ export function abrirConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], set
   // O capital que compra essa estrutura (a fundação põe 70% em estrutura e deixa 30% no caixa).
   const capital = (capacidade * eco.giro) / 0.7;
   const id = `empresaR${proximoRegistro(e)}`;
-  const emp = fundar(e, c, reg, { setor, valor: capital, de: 'mercado', dona, participacao: 1 }, origem, id, nomeDaConcorrente(e, c, setor, rng));
+  const emp = fundar(e, c, reg, { setor, valor: capital, de: 'mercado', dona, participacao: 1 }, origem, id, nomeDaRival(e, dona) ?? nomeDaConcorrente(e, c, setor, rng));
   if (!emp) return null;
   // Ela já existia antes de quem joga reparar: a clientela é a dela, e ela não depende de ninguém da vida.
   somarDemanda(e, c, reg, emp, Math.max(0, demanda - (emp.n['demanda'] ?? 0)));
@@ -390,10 +396,15 @@ function donosEmDia(e: EstadoVida, reg: Mudanca[]): void {
     if (d[0] === 'p' && !pessoas.has(Number(d.slice(1)))) definirTexto(e, reg, x.id, 'dona', 'mercado');
   }
   const r = e.entidades['rival'];
-  if (!r || r.vivo === false || r.pessoa === undefined) return;
+  // Quem quebrou não ganha outra empresa no ano seguinte: a concorrente nova é de outra pessoa.
+  if (!r || r.vivo === false || r.pessoa === undefined || r.q['quebrou']) return;
   const ref = refDaPessoa(r);
   const lista = concorrentesNoSetor(e, r.t['setor']);
-  if (lista.some((x) => donaDe(x) === ref)) return;
+  const dela = lista.find((x) => donaDe(x) === ref);
+  if (dela) {
+    if (r.t['negocio'] !== dela.nome) definirTexto(e, reg, 'rival', 'negocio', dela.nome);
+    return;
+  }
   const sem = concorrenteSemDono(e, r.t['setor']);
   if (!sem) return;
   definirTexto(e, reg, sem.id, 'dona', ref);
@@ -403,7 +414,7 @@ function donosEmDia(e: EstadoVida, reg: Mudanca[]): void {
 /** A referência do dono para uma concorrente nova: a pessoa da rival, se ela estiver de pé e no mesmo setor. */
 export function donaDaRival(e: EstadoVida, setor: string | undefined): string {
   const r = e.entidades['rival'];
-  return r && r.vivo !== false && (r.t['setor'] ?? '') === (setor ?? '') ? refDaPessoa(r) : 'mercado';
+  return r && r.vivo !== false && !r.q['quebrou'] && (r.t['setor'] ?? '') === (setor ?? '') ? refDaPessoa(r) : 'mercado';
 }
 
 /** Para o teste e a folha: a concorrente é de verdade (tem número e não é do grupo)? */

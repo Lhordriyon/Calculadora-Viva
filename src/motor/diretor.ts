@@ -226,7 +226,9 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
-  if ((anosDeFila(e, c) >= AGON.filaCede || mundoEsperando(e, c)) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+  // O mundo que esperou demais só toma a vez da história que a fila já adiou: a que cai hoje cai hoje.
+  const mundoNaVez = mundoEsperando(e, c, AGON.mundoNaoEspera) && e.agenda.every((a) => a.ano > e.ano || a.desde !== undefined);
+  if ((anosDeFila(e, c) >= AGON.filaCede || mundoNaVez) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     const deHoje = semFila(e, c, memoria, dePersonagens);
     if (deHoje) return deHoje;
   }
@@ -318,7 +320,7 @@ function mundoEsperando(e: EstadoVida, c: Conteudo, anos: number = AGON.mundoEsp
     const s = h.ref === undefined ? undefined : c.porId.get(h.ref);
     if (s && doMundo(s)) return false;
   }
-  return true;
+  return false;
 }
 
 /** A história do ano sem a fila: o marco, a pessoa em crise, a situação dura, o sorteio. */
@@ -339,22 +341,22 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // 3c. Ano de eleição: a urna tem a vez dela. No sorteio com o resto da vida, quem vota de quatro em quatro anos votava uma vez.
   const urna = candidatosDe(daIdade.filter((s) => s.condicoes?.['pais.eleicao'] === true && s.situacao !== 'urna'), e, memoria, 'diretor', () => false);
   if (urna.length > 0 && aleatorio(e.rng) < VEZ_DA_URNA) return sortearPorSaliencia(e, urna);
+  // A vida lembra o que quem joga vem fazendo: a cena que cobra o costume disputava com o mundo inteiro e sumia a cada cena nova.
+  const lembrancas = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+  if (lembrancas.length > 0 && aleatorio(e.rng) < VEZ_DO_COSTUME) return sortearPorSaliencia(e, lembrancas);
   // O negócio e as posses (I-450): a vez de quem tem o que administrar.
   // Mas nem ela deixa o mundo esperar demais: quem tem uma empresa ainda mora numa rua.
   if (situacao.length > 0 && !mundoEsperando(e, c, AGON.mundoNaoEspera)) return sortearPorSaliencia(e, situacao);
+  // Quem está na sua vida e resolveu agir tem a vez dele: disputar com as centenas de cenas do mundo, uma por uma, fazia
+  // o pedido de padrinho, o segredo de família e a briga do casal não virem nunca (zero em 440 vidas).
+  const ineditas = dePersonagens.filter((x) => !lidaHaPouco(memoria, x.s.id));
+  if (ineditas.length > 0 && aleatorio(e.rng) < VEZ_DAS_PESSOAS) return sortearPorSaliencia(e, ineditas);
   if (mundoEsperando(e, c)) {
     const mundo = candidatosDe(daIdade.filter(doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (mundo.length > 0) return sortearPorSaliencia(e, mundo);
   }
   if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
-  // A vida lembra o que quem joga vem fazendo: a cena que cobra o costume disputava com o mundo inteiro e sumia a cada cena nova.
-  const lembrancas = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
-  if (lembrancas.length > 0 && aleatorio(e.rng) < VEZ_DO_COSTUME) return sortearPorSaliencia(e, lembrancas);
   // 4. Sorteio pelo ritmo da idade, entre eventos e iniciativas de personagens.
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;
-  // Quem está na sua vida e resolveu agir tem a vez dele: disputar com as centenas de cenas do mundo, uma por uma, fazia
-  // o pedido de padrinho, o segredo de família e a briga do casal não virem nunca (zero em 440 vidas).
-  const ineditas = dePersonagens.filter((x) => !lidaHaPouco(memoria, x.s.id));
-  if (ineditas.length > 0 && aleatorio(e.rng) < VEZ_DAS_PESSOAS) return sortearPorSaliencia(e, ineditas);
   return sortearPorSaliencia(e, [...candidatosDe(daIdade.filter((s) => !s.marco), e, memoria, 'diretor', () => false), ...dePersonagens]);
 }
