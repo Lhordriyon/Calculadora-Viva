@@ -130,12 +130,12 @@
     "sucesso": {
       "texto": "[{ator} ficou quiet{ator:o|a} um tempo e depois disse: \"você tem razão\"|Doeu dos dois lados, mas {ator} ouviu até o fim], {porque}.",
       "repete": "{ator} ouviu de novo, e de novo levou a sério.",
-      "efeitos": { "felicidade": 2, "ator.confianca": 8, "ator.magoa": 8, "ator.vinculo": -2 }
+      "efeitos": { "felicidade": 4, "ator.confianca": 8, "ator.magoa": 8, "ator.vinculo": -2 }
     },
     "fracasso": {
       "texto": "[{ator} bateu a porta e ficou uma semana sem atender|Você e {ator} brigaram, e a briga virou assunto no grupo da família]. {ator:Ele|Ela} não quis ouvir, {porque}.",
       "repete": "Virou briga outra vez.",
-      "efeitos": { "felicidade": -1.5, "ator.magoa": 22, "ator.vinculo": -7, "ator.sem_contato": { "definir": 0 } }
+      "efeitos": { "felicidade": -0.5, "ator.magoa": 22, "ator.vinculo": -7, "ator.sem_contato": { "definir": 0 } }
     }
   },
   {
