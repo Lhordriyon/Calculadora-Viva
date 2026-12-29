@@ -1,6 +1,7 @@
 /**
  * O peso das cenas, medido (I-449): `npm run pesos` joga vidas de robô (com sementes que o túnel não usa), conta em quantas
  * cada cena coube e em quantas apareceu, e sobe o peso da que cabe em poucos anos e quase nunca tem a vez.
+ * E desce o da que aparece em mais de TETO_GERAL das vidas.
  * A regra: quem chega a caber na vida aparece em pelo menos ALVO_DE_QUEM_COUBE dessas vidas, ou em ALVO_GERAL de todas, o que for menor.
  * Só mede sem `--gravar`; com ele, reescreve só o número do `peso` nos JSON, no lugar.
  *   npm run pesos -- --vidas=3000 --rodadas=3 --gravar
@@ -22,12 +23,20 @@ import { carregarConteudo } from './disco.ts';
 const ESTRATEGIAS: Estrategia[] = ['cautelosa', 'arriscada', 'aleatoria', 'primeira'];
 const ALVO_DE_QUEM_COUBE = 0.3;
 const ALVO_GERAL = 0.006;
+/** A cena que vem em mais vidas do que isto cansa quem joga a segunda: o peso desce na mesma proporção. */
+const TETO_GERAL = 0.2;
+/** O primeiro encontro é de toda vida: não é cena para rarear. */
+const DE_TODA_VIDA: ReadonlySet<string> = new Set(['namoro']);
+/** A cena que abre uma mecânica de anos (a lacuna do retorno, o costume que vira povo, o segredo): sem ela, o motor inteiro fica parado. */
+const ALVO_DE_QUEM_ABRE = 0.06;
+const PESO_DE_QUEM_ABRE = 9000;
+const abre = (s: Storylet): boolean => s.lacuna !== undefined || /"comecou_um_costume"|"marcas":\[[^\]]*escondido_/.test(JSON.stringify(s.escolhas ?? []));
 const PASSO_MAXIMO = 5;
 const PESO_MAXIMO = 2500;
 const PASTA = new URL('../conteudo/storylets/', import.meta.url);
 
 /** As cenas que o sorteio do ano escolhe: as marcadas, as ações, os marcos e as que têm a vez própria não disputam por peso. */
-const sorteada = (s: Storylet): boolean => (s.tipo === undefined || s.tipo === 'evento') && !s.apenasAgendado && !s.marco && s.situacao === undefined;
+const sorteada = (s: Storylet): boolean => (s.tipo === undefined || s.tipo === 'evento') && !s.apenasAgendado && !s.marco && (s.situacao === undefined || s.situacao === 'negocio' || s.situacao === 'posses');
 
 type Conta = Record<string, [coube: number, veio: number]>;
 
@@ -113,16 +122,23 @@ if (!isMainThread) {
     for (const s of cenas) {
       const n = conta[s.id];
       if (!n) continue;
-      const alvo = Math.min(ALVO_DE_QUEM_COUBE * n[0], ALVO_GERAL * total);
+      if (n[1] > TETO_GERAL * total && !DE_TODA_VIDA.has(s.id)) {
+        mudar.set(s.id, Math.max(1, Number((((s.peso ?? 1) * TETO_GERAL * total * 0.85) / n[1]).toPrecision(2))));
+        continue;
+      }
+      const alvo = Math.min(ALVO_DE_QUEM_COUBE * n[0], (abre(s) ? ALVO_DE_QUEM_ABRE : ALVO_GERAL) * total);
       if (n[1] >= alvo) continue;
       const passo = Math.min(PASSO_MAXIMO, (alvo + 0.5) / (n[1] + 0.5));
-      const peso = Math.min(PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
+      const peso = Math.min(abre(s) ? PESO_DE_QUEM_ABRE : PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
       if (peso > (s.peso ?? 1)) mudar.set(s.id, peso);
     }
     const raras = cenas.filter((s) => conta[s.id] && conta[s.id]![1] < 0.005 * total).length;
     console.log(`Rodada ${r}: ${total} vidas · ${cenas.length} cenas sorteadas · ${raras} em menos de 0,5% das vidas · ${mudar.size} abaixo do alvo · ${nunca.length} não couberam em vida nenhuma`);
     console.log(`  não couberam: ${nunca.map((s) => s.id).join(', ')}`);
     console.log(`  couberam e não vieram: ${cenas.filter((s) => conta[s.id] && conta[s.id]![1] === 0).map((s) => `${s.id} (${conta[s.id]![0]})`).join(', ')}`);
+    const vieram = cenas.filter((s) => conta[s.id]).map((s) => [s.id, conta[s.id]![1]] as const).sort((a, b) => b[1] - a[1]);
+    const soma = vieram.reduce((n, x) => n + x[1], 0);
+    console.log(`  ${(soma / total).toFixed(1)} cenas sorteadas por vida; as 100 mais comuns ficam com ${((100 * vieram.slice(0, 100).reduce((n, x) => n + x[1], 0)) / soma).toFixed(0)}%: ${vieram.slice(0, 100).map(([id, n]) => `${id} ${((100 * n) / total).toFixed(1)}%`).join(', ')}`);
     if (!gravar) continue;
     for (const nome of readdirSync(PASTA).filter((x) => x.endsWith('.json'))) {
       const caminho = new URL(nome, PASTA);

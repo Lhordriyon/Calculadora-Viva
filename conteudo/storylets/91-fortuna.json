@@ -178,7 +178,7 @@
     ]
   },
   {
-    "id": "lista_dos_mais_ricos",
+    "id": "lista_dos_mais_ricos", "situacao": "posses",
     "idade": [25, 95],
     "condicoes": { "patrimonio": { "min": 1000000000 } },
     "peso": 2500,
@@ -211,7 +211,7 @@
     ]
   },
   {
-    "id": "family_office",
+    "id": "family_office", "situacao": "posses",
     "idade": [25, 90],
     "condicoes": { "patrimonio": { "min": 50000000 } },
     "peso": 570,
@@ -242,7 +242,7 @@
     ]
   },
   {
-    "id": "fundacao_com_seu_nome",
+    "id": "fundacao_com_seu_nome", "situacao": "posses",
     "idade": [35, 95],
     "condicoes": { "patrimonio": { "min": 100000000 } },
     "peso": 1600,
@@ -276,7 +276,7 @@
     ]
   },
   {
-    "id": "time_a_venda",
+    "id": "time_a_venda", "situacao": "posses",
     "idade": [35, 85],
     "condicoes": { "patrimonio": { "min": 300000000 } },
     "peso": 2500,
@@ -321,7 +321,7 @@
     "id": "holding_da_familia",
     "idade": [30, 80],
     "condicoes": { "classe_origem": { "min": 6 }, "irmaos": { "min": 1 } },
-    "peso": 1400,
+    "peso": 2500,
     "texto": "Os irmãos querem vender a parte da família na holding para um fundo estrangeiro. O preço é ótimo; o voto que desempata é o seu.",
     "resumo": "teve o voto decisivo sobre vender a holding da família",
     "escolhas": [
@@ -374,7 +374,7 @@
     ]
   },
   {
-    "id": "imposto_sobre_fortunas",
+    "id": "imposto_sobre_fortunas", "situacao": "posses",
     "idade": [25, 95],
     "condicoes": { "patrimonio": { "min": 100000000 } },
     "peso": 1100,

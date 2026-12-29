@@ -1,6 +1,6 @@
 [
   {
-    "id": "duas_empresas_numa_so",
+    "id": "duas_empresas_numa_so", "situacao": "negocio",
     "idade": [
       22,
       90
@@ -114,7 +114,7 @@
     ]
   },
   {
-    "id": "o_filtro_de_barro",
+    "id": "o_filtro_de_barro", "situacao": "negocio",
     "idade": [
       22,
       90
@@ -269,7 +269,7 @@
     ]
   },
   {
-    "id": "a_cadeira_que_ninguem_quer",
+    "id": "a_cadeira_que_ninguem_quer", "situacao": "negocio",
     "perto": true,
     "ator": [
       "filho"
@@ -335,7 +335,7 @@
     ]
   },
   {
-    "id": "a_matricula_e_o_turno",
+    "id": "a_matricula_e_o_turno", "situacao": "negocio",
     "idade": [
       24,
       85
@@ -491,7 +491,7 @@
       20,
       85
     ],
-    "peso": 5,
+    "peso": 22,
     "condicoes": {
       "ator.idade": {
         "min": 18
@@ -540,7 +540,7 @@
     ]
   },
   {
-    "id": "a_peca_que_vem_de_navio",
+    "id": "a_peca_que_vem_de_navio", "situacao": "negocio",
     "idade": [
       22,
       90
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "id": "o_primeiro_cliente_de_fora",
+    "id": "o_primeiro_cliente_de_fora", "situacao": "negocio",
     "peso": 330,
     "idade": [25, 80],
     "condicoes": {
@@ -932,7 +932,7 @@
     ]
   },
   {
-    "id": "duas_paradas_no_mesmo_dia",
+    "id": "duas_paradas_no_mesmo_dia", "situacao": "negocio",
     "idade": [
       22,
       90
@@ -1047,7 +1047,7 @@
       25,
       85
     ],
-    "peso": 9,
+    "peso": 32,
     "tensao": 1,
     "texto": "Reunião do bairro, doze cadeiras e nove pessoas. Falta luz na rua de baixo, onde a escola solta a turma da noite. Você disse isso em voz alta, e a secretária escreveu o seu nome do lado, na ata: “responsável”.",
     "resumo": "virou responsável pela luz da rua de baixo",

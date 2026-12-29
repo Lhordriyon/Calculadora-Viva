@@ -3655,6 +3655,7 @@
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
   "antes": [
+    { "ate": 2004, "de": "vazou na internet", "por": "passou de mão em mão no comércio inteiro" },
     { "ate": 1940, "de": "O salário mínimo vale para quem chegou ontem", "por": "A oficina paga igual a quem chegou ontem" },
     { "ate": 2010, "de": "drone de remédio", "por": "avião pequeno de remédio" },
     { "ate": 1993, "de": "virou SAF e está à venda", "por": "não paga ninguém há três meses, e o presidente procura quem fique com ele" },

@@ -1889,7 +1889,7 @@
     ]
   },
   {
-    "id": "fundacao_premio",
+    "id": "fundacao_premio", "situacao": "posses",
     "idade": [
       30,
       99
@@ -1929,7 +1929,7 @@
     ]
   },
   {
-    "id": "desvio_na_fundacao",
+    "id": "desvio_na_fundacao", "situacao": "posses",
     "escala": { "referencia": 2500000000, "teto": 5000000000 },
     "valores": { "preco": 50000000 },
     "idade": [
@@ -2131,7 +2131,7 @@
     ]
   },
   {
-    "id": "cpi_da_campanha",
+    "id": "cpi_da_campanha", "situacao": "posses",
     "escala": { "referencia": 10000000000, "teto": 3000000000 },
     "valores": { "preco": 100000000 },
     "idade": [
@@ -2890,7 +2890,7 @@
     }
   },
   {
-    "id": "taxar_grandes_fortunas", "peso": 2500,
+    "id": "taxar_grandes_fortunas", "situacao": "posses", "peso": 2500,
     "escala": { "referencia": 50000000000, "teto": 50000000000 },
     "valores": { "preco": 2000000000 },
     "idade": [
@@ -2959,7 +2959,7 @@
     ]
   },
   {
-    "id": "sequestro_frustrado",
+    "id": "sequestro_frustrado", "situacao": "posses",
     "escala": { "referencia": 2000000000, "teto": 1000000000 },
     "valores": { "preco": 50000000 },
     "idade": [
@@ -3011,7 +3011,7 @@
     ]
   },
   {
-    "id": "documentario",
+    "id": "documentario", "situacao": "posses",
     "escala": { "referencia": 2000000000, "teto": 500000000 },
     "valores": { "preco": 20000000 },
     "idade": [
@@ -3072,7 +3072,7 @@
     ]
   },
   {
-    "id": "rival_bilionario", "peso": 2500,
+    "id": "rival_bilionario", "situacao": "posses", "peso": 2500,
     "escala": { "referencia": 100000000000, "teto": 200000000000 },
     "valores": { "preco": 3000000000 },
     "idade": [
@@ -3140,7 +3140,7 @@
     ]
   },
   {
-    "id": "convite_para_ministro",
+    "id": "convite_para_ministro", "situacao": "posses",
     "peso": 2500, "idade": [
       35,
       85
@@ -3204,7 +3204,7 @@
     ]
   },
   {
-    "id": "herdeiros_de_olho",
+    "id": "herdeiros_de_olho", "situacao": "posses",
     "peso": 2500, "idade": [
       55,
       99
@@ -3259,7 +3259,7 @@
     ]
   },
   {
-    "id": "rua_com_seu_nome",
+    "id": "rua_com_seu_nome", "situacao": "posses",
     "idade": [
       40,
       99

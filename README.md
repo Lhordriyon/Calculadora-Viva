@@ -36,7 +36,9 @@ Você achou incoerências jogando. Consertei cada uma, joguei nove vidas inteira
 - **A prova da faculdade sempre chega.** Em uma vida em cada três ela nunca acontecia. O primeiro voto e a festa dos oitenta também têm o ano deles.
 - **Cada notícia com a sua causa.** Um bom ano lá fora não é mais contado como crise.
 - **Quem sonha governar é chamado.** A chapa de vereador, a prefeitura, o palácio do estado e a Presidência chegam no ano da eleição, e quem se elege tem cena de governo: a fila da creche, a verba que só paga uma obra.
-- **Cenas que quase ninguém via.** Medi quantas vezes cada história aparece, em 14 mil vidas. Eram 541 quase invisíveis; agora são 284.
+- **Cenas que quase ninguém via.** Medi quantas vezes cada história aparece, em mais de 40 mil vidas simuladas. Eram 541 quase invisíveis; agora são 394, e sigo baixando.
+- **A continuação espera o tempo certo.** O jogo contava os anos a partir do acontecimento vizinho em um caso a cada três. Agora conta a partir do que você fez.
+- **Quem tem empresa vive a empresa.** A greve, a encomenda grande, a engenheira que pediu as contas: as cenas do negócio têm a vez delas a cada três anos. Antes, quase não vinham.
 - **A vida lembra o que você faz.** Quase três vezes por vida, uma cena cita duas escolhas suas e o que elas dizem de você.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 

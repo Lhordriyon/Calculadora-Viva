@@ -1,6 +1,6 @@
 [
   {
-    "id": "setor_aquecido",
+    "id": "setor_aquecido", "situacao": "negocio",
     "idade": [18, 95],
     "peso": 220,
     "repetivel": true,
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "id": "setor_afundou",
+    "id": "setor_afundou", "situacao": "negocio",
     "idade": [18, 95],
     "peso": 510,
     "repetivel": true,
@@ -56,7 +56,7 @@
   {
     "id": "ramo_em_crise",
     "idade": [20, 64],
-    "peso": 200,
+    "peso": 920,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "eu.sobra_no_setor": { "min": 12 }, "renda": { "min": 1 }, "semMarcas": ["empreendedor", "socio", "herdeiro_negocio", "servidor", "aposentado"] },

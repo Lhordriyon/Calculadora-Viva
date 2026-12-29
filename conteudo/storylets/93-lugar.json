@@ -11,7 +11,7 @@
         "min": 4
       }
     },
-    "peso": 16,
+    "peso": 51,
     "texto": "Chegou um envelope de papel grosso, com o seu nome escrito à mão: o clube mais fechado da cidade convida você para sócio. A joia custa o preço de um carro; [o almoço de domingo não tem preço no cardápio|a piscina tem mais funcionário do que banhista|o estatuto proíbe falar de dinheiro, que é o assunto de todas as mesas].",
     "resumo": "recebeu o convite do clube mais fechado da cidade",
     "escolhas": [
@@ -97,7 +97,7 @@
         "max": 2
       }
     },
-    "peso": 160,
+    "peso": 1200,
     "texto": "Desde que o dinheiro foi embora, o telefone parou de tocar. Os convites sumiram, e quem chamava você de parceiro agora chama de \"aquele\". [O porteiro do prédio antigo continua dando bom-dia|O garçom do restaurante de antes fingiu não reconhecer você|Só uma pessoa da época do dinheiro mandou mensagem no aniversário].",
     "resumo": "viu os amigos do tempo do dinheiro sumirem",
     "escolhas": [
@@ -140,7 +140,7 @@
         "max": 1
       }
     },
-    "peso": 36,
+    "peso": 150,
     "trechos": {
       "em_casa": [
         { "se": { "avo.vivo": true }, "texto": "[A sua avó ainda guarda o pão de ontem para amanhã|No almoço de domingo, o primo pediu dica de investimento e a tia pediu dinheiro]" },
@@ -194,7 +194,7 @@
     ]
   },
   {
-    "id": "o_sindicato_dos_dez_mil",
+    "id": "o_sindicato_dos_dez_mil", "situacao": "negocio",
     "idade": [
       25,
       85
@@ -343,7 +343,7 @@
     ]
   },
   {
-    "id": "o_ministro_liga",
+    "id": "o_ministro_liga", "situacao": "negocio",
     "idade": [
       28,
       92
@@ -503,7 +503,7 @@
       },
       "pais.mais_rico": true
     },
-    "peso": 7.4,
+    "peso": 19,
     "repetivel": true,
     "intervalo": 15,
     "texto": "{pais.mais_rico}, a pessoa mais rica do país, deu entrevista no horário nobre: [o segredo é acordar às quatro e tomar banho gelado|começou do zero, com um empréstimo pequeno do pai|o problema do Brasil é que ninguém quer trabalhar|reclamou do imposto e do sinal de internet no iate]. [Na padaria, ninguém comentou outra coisa|O seu tio mandou o vídeo três vezes no grupo da família|O apresentador riu de tudo, até do que não era piada].",
@@ -552,7 +552,7 @@
       },
       "pais.maior_empresa": true
     },
-    "peso": 5.6,
+    "peso": 30,
     "texto": "A maior empresa do país, {pais.maior_empresa}, vai abrir uma unidade na sua cidade. [A prefeitura já fala em mil vagas|O aluguel do bairro subiu antes de a obra começar|O seu primo já mandou o currículo duas vezes, para garantir].",
     "resumo": "viu a maior empresa do país chegar à cidade",
     "escolhas": [
@@ -593,7 +593,7 @@
     ]
   },
   {
-    "id": "o_mais_rico_quer_a_sua_empresa",
+    "id": "o_mais_rico_quer_a_sua_empresa", "situacao": "negocio",
     "idade": [
       25,
       90

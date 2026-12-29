@@ -693,6 +693,8 @@ function decidirPoder(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: R
   if (cargos.length === 0) return [];
   // Quem sonha governar o país (bloco S1) disputa mais vezes e aceita uma chance menor.
   const sonha = Boolean(e.entidades['eu']!.q['projeto_presidencia']);
+  // Sem o sonho, só um robô em cinco tem gosto por política (I-450): dois em cada três viravam candidatos, e o túnel media um país de políticos.
+  if (!sonha && !e.entidades['eu']!.t['cargo'] && e.semente % 5 !== 0) return [];
   const minimo = estrategia === 'cautelosa' ? (sonha ? 0.35 : 0.6) : estrategia === 'arriscada' ? (sonha ? 0.15 : 0.3) : 0;
   if (estrategia === 'aleatoria' && aleatorio(rng) >= (sonha ? 0.4 : 0.12)) return [];
   const bons = cargos.filter((k) => chanceDeEleicao(e, c, k) >= minimo).sort((a, b) => b.poder - a.poder);

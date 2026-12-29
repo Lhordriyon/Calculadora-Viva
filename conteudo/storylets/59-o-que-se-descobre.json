@@ -5,7 +5,7 @@
       18,
       95
     ],
-    "peso": 23,
+    "peso": 43,
     "condicoes": {
       "pais.estudo_tempo": {
         "min": 2
@@ -59,7 +59,7 @@
       18,
       95
     ],
-    "peso": 29,
+    "peso": 42,
     "condicoes": {
       "pais.estudo_agua": {
         "min": 3
@@ -119,7 +119,7 @@
       18,
       95
     ],
-    "peso": 110,
+    "peso": 250,
     "condicoes": {
       "pais.estudo_pele": {
         "min": 3
@@ -169,7 +169,7 @@
       18,
       95
     ],
-    "peso": 48,
+    "peso": 73,
     "condicoes": {
       "pais.estudo_pulso": {
         "min": 4
@@ -222,7 +222,7 @@
       18,
       95
     ],
-    "peso": 1800,
+    "peso": 2500,
     "condicoes": {
       "pais.estudo_atlas": {
         "min": 5
@@ -261,7 +261,7 @@
       18,
       95
     ],
-    "peso": 330,
+    "peso": 1400,
     "condicoes": {
       "pais.estudo_praca": {
         "min": 4
@@ -313,7 +313,7 @@
       18,
       95
     ],
-    "peso": 200,
+    "peso": 400,
     "condicoes": {
       "pais.estudo_energia": {
         "min": 4
@@ -412,7 +412,7 @@
       18,
       95
     ],
-    "peso": 920,
+    "peso": 2500,
     "condicoes": {
       "pais.estudo_pontes": {
         "min": 4
@@ -696,7 +696,7 @@
       20,
       85
     ],
-    "peso": 10,
+    "peso": 40,
     "texto": "A foto correu a cidade: uma fila enorme na porta da escola da noite, com a legenda “ninguém se formou”. Você estava lá. A fila era para buscar o diploma.",
     "resumo": "viu uma foto da escola da noite virar notícia errada",
     "escolhas": [
@@ -804,7 +804,7 @@
     ]
   },
   {
-    "id": "a_encomenda_grande",
+    "id": "a_encomenda_grande", "situacao": "negocio",
     "idade": [
       20,
       90

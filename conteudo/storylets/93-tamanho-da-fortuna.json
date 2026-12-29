@@ -69,7 +69,7 @@
     ]
   },
   {
-    "id": "a_cidade_sem_onibus",
+    "id": "a_cidade_sem_onibus", "situacao": "negocio",
     "idade": [
       25,
       95
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "id": "a_sala_das_cartas",
+    "id": "a_sala_das_cartas", "situacao": "posses",
     "idade": [
       25,
       95
@@ -266,7 +266,7 @@
     ]
   },
   {
-    "id": "ninguem_diz_nao",
+    "id": "ninguem_diz_nao", "situacao": "posses",
     "idade": [
       25,
       99
@@ -383,7 +383,7 @@
     ]
   },
   {
-    "id": "quando_voce_vende",
+    "id": "quando_voce_vende", "situacao": "posses",
     "idade": [
       25,
       99
@@ -438,7 +438,7 @@
     ]
   },
   {
-    "id": "o_ministro_na_sala",
+    "id": "o_ministro_na_sala", "situacao": "posses",
     "idade": [
       30,
       99
@@ -493,7 +493,7 @@
     ]
   },
   {
-    "id": "quanto_e_isso",
+    "id": "quanto_e_isso", "situacao": "posses",
     "idade": [
       30,
       99
@@ -543,7 +543,7 @@
     ]
   },
   {
-    "id": "os_partidos_na_sua_sala",
+    "id": "os_partidos_na_sua_sala", "situacao": "posses",
     "idade": [
       25,
       90

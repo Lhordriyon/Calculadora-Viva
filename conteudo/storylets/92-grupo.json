@@ -26,7 +26,7 @@
     ]
   },
   {
-    "id": "duas_empresas_uma_agenda",
+    "id": "duas_empresas_uma_agenda", "situacao": "negocio",
     "idade": [22, 85],
     "condicoes": { "empresas": { "min": 2 }, "empresa.valor": true },
     "peso": 210,
@@ -67,7 +67,7 @@
     ]
   },
   {
-    "id": "choque_de_culturas",
+    "id": "choque_de_culturas", "situacao": "negocio",
     "idade": [20, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.fundiu", "min": 1, "max": 3 }], "empresa.valor": true },
     "peso": 2500,
@@ -109,7 +109,7 @@
     ]
   },
   {
-    "id": "subsidiaria_esquecida",
+    "id": "subsidiaria_esquecida", "situacao": "negocio",
     "idade": [25, 95],
     "condicoes": { "empresa.subsidiarias_do_grupo": { "min": 8 } },
     "peso": 2500,
@@ -150,7 +150,7 @@
     ]
   },
   {
-    "id": "oferta_pela_subsidiaria",
+    "id": "oferta_pela_subsidiaria", "situacao": "negocio",
     "idade": [25, 95],
     "condicoes": { "empresa.subsidiarias": { "min": 1 }, "empresa.valor": { "min": 5000000 } },
     "peso": 2500,
@@ -226,7 +226,7 @@
     ]
   },
   {
-    "id": "primeiro_balanco_na_bolsa",
+    "id": "primeiro_balanco_na_bolsa", "situacao": "negocio",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "empresa.na_bolsa", "min": 1, "max": 2 }], "empresa.valor": true },
     "peso": 2500,
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "id": "grupo_na_capa",
+    "id": "grupo_na_capa", "situacao": "negocio",
     "idade": [25, 95],
     "condicoes": { "empresas": { "min": 2 }, "patrimonio": { "min": 100000000 } },
     "peso": 2500,
@@ -278,7 +278,7 @@
     ]
   },
   {
-    "id": "fusao_de_iguais",
+    "id": "fusao_de_iguais", "situacao": "negocio",
     "idade": [25, 90],
     "condicoes": { "empresa.valor": { "min": 50000000 }, "empresa.tracao": { "min": 4 } },
     "peso": 2500,

@@ -53,7 +53,7 @@
     ]
   },
   {
-    "id": "paparazzi_real", "peso": 820,
+    "id": "paparazzi_real", "peso": 2500,
     "idade": [16, 26],
     "condicoes": { "algumaMarca": ["principe", "herdeiro_regime"] },
     "texto": "Uma foto sua numa festa, de madrugada, está na capa de todos os portais. O texto da manchete é pior que a foto.",
@@ -86,7 +86,7 @@
     ]
   },
   {
-    "id": "casamento_real", "peso": 2400,
+    "id": "casamento_real", "peso": 2500,
     "idade": [22, 40],
     "condicoes": { "algumaMarca": ["principe", "monarca"], "semMarcas": ["casado"] },
     "texto": "Chegou o assunto que o Palácio adia há anos: casamento. Há um nobre estrangeiro de boa família e um acordo comercial esperando a assinatura. E há o seu coração, que não foi consultado.",
@@ -553,7 +553,7 @@
   },
   {
     "id": "teste_por_indicacao",
-    "peso": 1200,
+    "peso": 2500,
     "idade": [16, 24],
     "condicoes": { "marcas": ["filho_de_famoso"], "carreira": "" },
     "texto": "Uma diretora de elenco liga: tem um papel na próxima novela, e o seu sobrenome ajuda muito. Os colegas de teatro que fazem teste há anos ficaram sabendo.",
@@ -769,7 +769,7 @@
     ]
   },
   {
-    "id": "assumir_a_fazenda", "peso": 1700,
+    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 1700,
     "ator": ["mae", "pai"],
     "idade": [20, 40],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"], "empresa.valor": false },
@@ -881,7 +881,7 @@
   },
   {
     "id": "naturalizacao",
-    "peso": 380,
+    "peso": 660,
     "idade": [16, 30],
     "condicoes": { "marcas": ["filho_de_imigrantes"] },
     "texto": "Os papéis da naturalização dos seus pais finalmente saíram. A cerimônia é sexta-feira, com hino e bandeira, e a família quer você lá de roupa nova.",
@@ -963,7 +963,7 @@
         }
       }
     ],
-    "peso": 830
+    "peso": 2500
   },
   {
     "id": "anos_depois_do_poder",
@@ -1046,7 +1046,7 @@
   {
     "id": "acusado_de_nepotismo",
     "idade": [18, 60],
-    "peso": 2000,
+    "peso": 2500,
     "condicoes": { "marcas": ["nepotismo"], "fama": { "min": 15 } },
     "texto": "Uma reportagem lista todos os papéis, vagas e contratos que você conseguiu por causa do sobrenome. A hashtag está em primeiro lugar.",
     "resumo": "foi acusad{o|a} de nepotismo",

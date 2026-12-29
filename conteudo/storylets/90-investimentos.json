@@ -3,7 +3,7 @@
     "id": "cripto_disparou",
     "idade": [16, 90],
     "condicoes": { "cripto": { "min": 3000 }, "pais.ret_cripto": { "min": 50 } },
-    "peso": 270,
+    "peso": 2500,
     "texto": "A cripto subiu {pais.ret_cripto}% no ano e os seus {eu.cripto} nela viraram assunto em todo almoço de família. O tio que chamava de golpe agora pede dica.",
     "resumo": "viu a cripto disparar com dinheiro seu dentro",
     "escolhas": [
@@ -43,7 +43,7 @@
     "id": "cripto_fomo",
     "idade": [18, 80],
     "condicoes": { "cripto": { "max": 500 }, "pais.ret_cripto": { "min": 60 }, "patrimonio": { "min": 20000 } },
-    "peso": 33,
+    "peso": 160,
     "texto": "A cripto subiu {pais.ret_cripto}% este ano. O cunhado trocou de carro, o vizinho largou o emprego e você ganhou o de sempre. Dá uma coceira no dedo.",
     "resumo": "sentiu a coceira de entrar na cripto na alta",
     "escolhas": [
@@ -81,7 +81,7 @@
     "id": "cripto_derreteu",
     "idade": [16, 95],
     "condicoes": { "cripto": { "min": 3000 }, "pais.ret_cripto": { "max": -40 } },
-    "peso": 510,
+    "peso": 2500,
     "texto": "A cripto fechou o ano em {pais.ret_cripto}%. O que você tem nela vale {eu.cripto}, e o grupo de mensagens que só falava disso ficou estranhamente quieto.",
     "resumo": "viu a cripto derreter com dinheiro seu dentro",
     "escolhas": [
@@ -121,7 +121,7 @@
       "pais.ret_renda_fixa": { "min": 5 },
       "patrimonio": { "min": 20000 }
     },
-    "peso": 110,
+    "peso": 400,
     "texto": "Com os juros nas alturas, a renda fixa pagou {pais.ret_renda_fixa}% acima da inflação. No Brasil, às vezes o mais seguro é também o que paga mais.",
     "resumo": "viu a renda fixa pagar bem com os juros altos",
     "escolhas": [
@@ -159,7 +159,7 @@
     "id": "alugueis_dos_fundos",
     "idade": [20, 95],
     "condicoes": { "fii": { "min": 50000 }, "pais.ret_fii": { "min": 4 } },
-    "peso": 28,
+    "peso": 87,
     "texto": "Os fundos imobiliários pagaram aluguel todo mês, sem inquilino ligando de madrugada por causa de cano estourado. Você tem {eu.fii} neles.",
     "resumo": "recebeu os aluguéis dos fundos imobiliários",
     "escolhas": [
@@ -187,7 +187,7 @@
     "id": "arrojado_na_queda",
     "idade": [20, 95],
     "condicoes": { "perfil": "arrojado", "pais.ret_acoes": { "max": -15 }, "investido": { "min": 20000 } },
-    "peso": 410,
+    "peso": 2500,
     "texto": "Arrojado é bonito no papel. Na prática, a bolsa fechou o ano em {pais.ret_acoes}% e você checa o aplicativo de cinco em cinco minutos, inclusive no banho.",
     "resumo": "viu a carteira arrojada despencar",
     "escolhas": [
@@ -227,7 +227,7 @@
     "id": "bolsa_subiu_sem_voce",
     "idade": [20, 90],
     "condicoes": { "perfil": "conservador", "pais.ret_acoes": { "min": 20 }, "patrimonio": { "min": 50000 } },
-    "peso": 69,
+    "peso": 220,
     "texto": "A bolsa subiu {pais.ret_acoes}% no ano. Você, firme na renda fixa, ganhou o de sempre e ouviu o colega contar o lucro dele três vezes no mesmo almoço.",
     "resumo": "viu a bolsa subir enquanto investia como conservador{|a}",
     "escolhas": [
@@ -257,7 +257,7 @@
     "id": "gerente_do_banco",
     "idade": [22, 85],
     "condicoes": { "eu.na_conta": { "min": 30000 }, "investido": { "max": 5000 } },
-    "peso": 14,
+    "peso": 42,
     "texto": "O gerente do banco ligou: viu {dinheiro} parados na sua conta e tem \"a solução ideal\", um título de capitalização e um fundo com taxa de 2% ao ano.",
     "resumo": "recebeu a ligação do gerente do banco com a solução ideal",
     "escolhas": [

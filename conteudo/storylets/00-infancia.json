@@ -3,7 +3,7 @@
     "id": "primeira_palavra",
     "onde": "qualquer",
     "idade": [1, 1],
-    "peso": 4,
+    "peso": 1.7,
     "condicoes": { "mae.vivo": true },
     "trechos": {
       "apostas": [
@@ -57,7 +57,7 @@
   {
     "id": "creche_ou_vo",
     "idade": [1, 2],
-    "peso": 6,
+    "peso": 1,
     "condicoes": { "mae.vivo": true },
     "trechos": {
       "em_casa": [
@@ -119,7 +119,7 @@
   {
     "id": "festa_tema",
     "idade": [3, 5],
-    "peso": 3,
+    "peso": 1.3,
     "trechos": {
       "festa": [
         { "se": { "classe_origem": { "min": 4 } }, "texto": "buffet com piscina de bolinha, animador e mágico" },

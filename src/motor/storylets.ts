@@ -6,7 +6,7 @@
 import { apurar, cargoDaUrna, chanceDeEleicao } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
-import { investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
+import { entradaDe, investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
 import { atende, causaQuePesou, motivoBloqueio } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -425,7 +425,7 @@ export function refazerSeMudou(e: EstadoVida, c: Conteudo): void {
 const POR_EXTENSO = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'];
 /** Quanto tempo passou desde o que marcou a cena ({faz}: "um ano", "três anos"): a fila atrasa, e o texto não mente. */
 function tempoDesde(e: EstadoVida, origem: number | undefined): string {
-  const marcada = origem === undefined ? undefined : e.historico[origem];
+  const marcada = entradaDe(e, origem);
   const anos = Math.max(1, e.ano - (marcada?.ano ?? e.ano - 1));
   return anos === 1 ? 'um ano' : `${POR_EXTENSO[anos] ?? anos} anos`;
 }

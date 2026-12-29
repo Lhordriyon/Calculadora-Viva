@@ -3,7 +3,7 @@
     "id": "dolar_barato",
     "idade": [18, 85],
     "condicoes": { "pais.cambio": { "max": 4.3 }, "patrimonio": { "min": 20000 } },
-    "peso": 33,
+    "peso": 220,
     "repetivel": true,
     "intervalo": 10,
     "texto": "Com o dólar a {pais.cambio}, [metade do seu grupo de amigos postou foto em aeroporto|o celular importado custa quase o mesmo que o daqui|a loja de eletrônicos parece promoção de fim de ano em março].",
@@ -95,7 +95,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 160,
+    "peso": 720,
     "texto": "Com o dólar a {pais.cambio}, tudo o que a sua firma compra lá fora ficou caro: [o fornecedor reajustou a tabela inteira|o chefe cortou o cafezinho e o bônus|o estoque está pela metade].",
     "resumo": "viu o dólar alto apertar a firma",
     "escolhas": [
@@ -137,7 +137,7 @@
       "ator.relacao": { "min": 45 },
       "semMarcas": ["salario_em_dolar", "aposentado", "servidor", "empreendedor", "socio", "herdeiro_negocio"]
     },
-    "peso": 27,
+    "peso": 110,
     "texto": "Uma empresa de {ator.cidade} quer você em trabalho remoto, pagando em dólar: [reunião às seis da manhã|um chefe que diz \"awesome\" para tudo|plano de saúde que só vale lá].",
     "resumo": "recebeu proposta de trabalho remoto em dólar",
     "escolhas": [
@@ -163,7 +163,7 @@
     "id": "dolar_virou_salario",
     "idade": [22, 70],
     "condicoes": { "marcas": ["salario_em_dolar"], "pais.cambio": { "min": 6 }, "semMarcas": ["aposentado"] },
-    "peso": 1500,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Dólar a {pais.cambio}: o seu salário em dólar virou assunto do almoço de domingo. [Um primo pediu empréstimo.|A sua mãe pergunta se é legal.|O vizinho quer saber onde se inscreve.]",
@@ -192,7 +192,7 @@
     "idade": [16, 90],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.crise"] },
-    "peso": 17,
+    "peso": 49,
     "texto": "A crise n{ator:o|a} {ator} chegou até a sua rua: [o primo que morava lá voltou com duas malas e uma dívida|o pedido de {ator.produtos} foi cancelado|a vaga que você tentava sumiu do site].",
     "resumo": "sentiu a crise lá fora chegar perto",
     "escolhas": [
@@ -234,7 +234,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 550,
+    "peso": 2500,
     "texto": "{ator:O|A} {ator} está crescendo como nunca e comprando {ator.produtos} do Brasil sem pechinchar. No seu trabalho, [o turno da noite voltou|o caminhão não para|tem fila de navio no porto].",
     "resumo": "viu o mundo lá fora comprar tudo do Brasil",
     "escolhas": [
@@ -328,7 +328,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 2400,
+    "peso": 2500,
     "texto": "O acordo com os {ator.paises} abriu mercado: a sua firma começou a vender {ator.produtos} para lá, e [o chefe aprendeu duas palavras na língua deles|chegou um contêiner de pedidos|a planilha ganhou uma coluna em dólar].",
     "resumo": "viu o acordo de fora abrir mercado para a firma",
     "escolhas": [
@@ -363,7 +363,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "preferir": "+ator.relacao",
     "condicoes": { "ator.relacao": { "min": 55 }, "patrimonio": { "min": 80000 }, "semMarcas": ["viajou_para_fora"] },
-    "peso": 5.4,
+    "peso": 18,
     "texto": "As passagens para {ator.cidade} estão em promoção, o passaporte está em dia e [a sua amiga já montou o roteiro|o hotel tem foto bonita demais para ser verdade|o guia de viagem pesa mais que a mala].",
     "resumo": "teve a chance de viajar para fora",
     "escolhas": [
@@ -405,7 +405,7 @@
     "id": "saudade_de_la",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "viajou_para_fora", "min": 3, "max": 20 }] },
-    "peso": 1000,
+    "peso": 2000,
     "texto": "Anos depois da viagem para fora, você ainda [conta a história do metrô em toda festa|tem o ímã na geladeira|compara o café de lá com o daqui, sempre em desvantagem para o de lá].",
     "resumo": "lembrou da viagem para fora",
     "escolhas": [
@@ -433,7 +433,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "preferir": "+ator.relacao",
     "condicoes": { "inteligencia": { "min": 58 }, "ator.relacao": { "min": 40 }, "semMarcas": ["fala_ingles"] },
-    "peso": 12,
+    "peso": 35,
     "texto": "Abriu uma bolsa de estudos em {ator.cidade}: um ano de faculdade lá, [casa de família incluída|com uma prova em língua estrangeira|e um formulário de vinte páginas].",
     "resumo": "teve a chance de estudar fora",
     "escolhas": [
@@ -464,7 +464,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 25 } },
-    "peso": 1200,
+    "peso": 2500,
     "repetivel": true,
     "intervalo": 6,
     "texto": "A cúpula internacional deste ano é em {ator.cidade}, e o anfitrião quer [uma foto apertando a sua mão|o seu apoio numa votação que ninguém entende|que o Brasil compre mais {ator.produtos} deles].",
@@ -501,7 +501,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 30 } },
-    "peso": 1800,
+    "peso": 2500,
     "texto": "O embaixador que fala pelos {ator.paises} pede uma audiência e um favor: [tarifa menor para os produtos deles|que o Brasil vote com eles no conselho internacional|uma base de pesquisa no litoral, \"só para ciência\"].",
     "resumo": "recebeu um pedido de um embaixador",
     "escolhas": [
@@ -625,7 +625,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 210,
+    "peso": 1000,
     "texto": "Com a tarifa alta na fronteira, [a fábrica da cidade voltou a contratar|o importado sumiu da prateleira|a peça que vinha de fora agora custa o dobro]. No seu trabalho, isso virou [hora extra|corte de custos|assunto de toda reunião].",
     "resumo": "sentiu a fronteira fechada no trabalho",
     "escolhas": [

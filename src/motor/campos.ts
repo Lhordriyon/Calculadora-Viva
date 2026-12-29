@@ -8,7 +8,7 @@ import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
 import { ATIVOS, CARGO_DE_DONO, CLASSES, CONTAS, ENTIDADES, FILHOS, OFICIOS_COM_DIPLOMA, OFICIOS_POR_CONTA, PARCEIROS, POLITICAS, PRIMEIRO_OFICIO, SETOR_DO_CURSO, papelBase } from './constantes.ts';
 import { ANOS_DO_CURSO, HOLDING, BOLSA, GENTE_DE_ANTES, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, RENDA_DE_ANTES, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
-import type { Entidade, EstadoVida, Qualidade } from './tipos.ts';
+import type { Entidade, Entrada, EstadoVida, Qualidade } from './tipos.ts';
 
 /** Sistemas do jogo: uma ação precisa mexer em pelo menos dois; um campo precisa ser lido por dois. */
 export type Sistema = 'corpo' | 'humor' | 'mente' | 'dinheiro' | 'relacoes' | 'carreira' | 'carater' | 'origem' | 'mundo' | 'poder' | 'historia';
@@ -367,11 +367,26 @@ export const naArea = (eu: Entidade): boolean => Boolean(eu.q['formado']) && (eu
 /** Tem chefe: vive de salário (nem do próprio negócio, nem dono no ofício, nem por conta, nem de um cargo, nem da aposentadoria). */
 const temChefe = (eu: Entidade): boolean => (eu.n['renda'] ?? 0) > 0 && (eu.n['nivel'] ?? 0) < (CARGO_DE_DONO[eu.t['carreira'] ?? ''] ?? Infinity) && !eu.q['aposentado'] && !eu.t['cargo'] && !viveDoProprioNegocio(eu) && !OFICIOS_POR_CONTA.has(eu.t['carreira'] ?? '') && Boolean(eu.t['carreira'] || eu.q['clt'] || eu.q['servidor']);
 
+/**
+ * A entrada do livro com este número (I-451). O número não é a posição: as contas do ano abrem antes das notícias e fecham
+ * depois, e uma causa em cada três, lida pela posição, caía na entrada vizinha. Procura perto de onde ela deveria estar.
+ */
+export function entradaDe(e: EstadoVida, id: number | null | undefined): Entrada | undefined {
+  if (id === null || id === undefined || id < 0) return undefined;
+  const h = e.historico;
+  const meio = Math.min(id, h.length - 1);
+  for (let d = 0; d <= h.length; d++) {
+    if (h[meio - d]?.id === id) return h[meio - d];
+    if (h[meio + d]?.id === id) return h[meio + d];
+  }
+  return undefined;
+}
+
 /** Quanto a última herança pôs na conta (ou tirou da dívida), se foi há no máximo um ano e se mudou o que quem joga tem. */
 function herancaRecente(e: EstadoVida, eu: Entidade): number {
   const q = eu.q['herdou'];
   if (!q || q.causa === null || e.idade - q.idade > 1) return 0;
-  const h = e.historico[q.causa];
+  const h = entradaDe(e, q.causa);
   if (!h || h.tipo === 'nascimento') return 0;
   const veio = (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.dinheiro' ? Math.max(0, m.d ?? 0) : m.c === 'eu.divida' ? Math.max(0, -(m.d ?? 0)) : 0), 0);
   return veio >= 0.3 * Math.max(0, patrimonioTotal(e)) ? veio : 0;

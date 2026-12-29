@@ -181,7 +181,7 @@
         "min": 12
       }
     },
-    "peso": 20,
+    "peso": 52,
     "texto": "Você anotou a data num formulário e percebeu que tinha escrito a do ano passado. Conferiu o dia: a mesma padaria, a mesma rua, a mesma resposta para a mesma pergunta. Nada tinha dado errado. Nada tinha tido como.",
     "resumo": "escreveu a data do ano passado sem perceber",
     "escolhas": [
@@ -241,7 +241,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 42,
+    "peso": 130,
     "texto": "A prefeitura marcou uma reunião para ouvir o bairro. Havia oitenta cadeiras, café para oitenta e, na primeira fila, você. O funcionário começou assim mesmo: “Boa noite a todos.”",
     "resumo": "foi a única pessoa numa reunião da prefeitura",
     "escolhas": [
@@ -303,7 +303,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 170,
+    "peso": 1200,
     "texto": "Você separou a manhã para resolver um papel, levou livro, água e um pão. Em sete minutos estava na calçada com tudo pronto, o pão inteiro e uma manhã que não era de ninguém.",
     "resumo": "ganhou uma manhã inteira de uma repartição",
     "escolhas": [
@@ -613,7 +613,7 @@
       20,
       80
     ],
-    "peso": 170,
+    "peso": 9000,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_conta",
@@ -667,7 +667,7 @@
       16,
       85
     ],
-    "peso": 60,
+    "peso": 300,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_carteira",
@@ -702,11 +702,8 @@
   {
     "id": "a_mao_na_mochila",
     "onde": "qualquer",
-    "idade": [
-      14,
-      80
-    ],
-    "peso": 60,
+    "idade": [19, 80],
+    "peso": 700,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_calcada",
@@ -746,7 +743,7 @@
       18,
       90
     ],
-    "peso": 90,
+    "peso": 4000,
     "tensao": 2,
     "lacuna": {
       "volta": "retorno_carta",
@@ -982,7 +979,7 @@
         "comecou_um_costume"
       ]
     },
-    "peso": 34,
+    "peso": 1200,
     "tensao": 1,
     "texto": "Acabou a luz na rua inteira. Aos poucos, as pessoas puseram cadeira na calçada. Alguém trouxe uma panela, alguém trouxe um violão com cinco cordas, e um menino riscou um campo no asfalto com um pedaço de tijolo. Quando a luz voltou, ninguém entrou.",
     "resumo": "ficou na calçada quando a luz voltou",
@@ -1190,7 +1187,7 @@
   {
     "id": "a_vaquinha_do_buraco",
     "idade": [18, 85],
-    "peso": 42,
+    "peso": 86,
     "condicoes": { "pais.crenca": { "max": 42 }, "lugar.exterior": false },
     "texto": "O buraco da esquina fez um ano, com direito a bolo e vela. Ninguém mais liga para a prefeitura: passaram uma lata para o cimento, e ela parou na sua frente.",
     "resumo": "foi ao aniversário de um ano de um buraco",
@@ -1232,7 +1229,7 @@
   {
     "id": "a_cor_do_banco",
     "idade": [18, 85],
-    "peso": 94,
+    "peso": 580,
     "condicoes": { "pais.crenca": { "min": 58 }, "lugar.exterior": false },
     "texto": "A praça vai ganhar um banco, e a prefeitura pôs uma caixa de papelão para o bairro votar na cor. Deu fila. Tem gente que voltou em casa para buscar os óculos.",
     "resumo": "votou na cor de um banco de praça",
@@ -1266,7 +1263,7 @@
   {
     "id": "o_cartaz_da_vacina",
     "idade": [20, 85],
-    "peso": 42,
+    "peso": 60,
     "epoca": [1960, 2300],
     "condicoes": { "pais.crenca": { "max": 42 }, "lugar.exterior": false },
     "texto": "No posto de saúde, o cartaz diz que a vacina chegou. A sala está vazia. Na calçada, uma vizinha explica a outra, com muita certeza, uma coisa que ouviu de um cunhado.",

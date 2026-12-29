@@ -10,7 +10,7 @@
  * Um storylet com escolha por ano (o toque é do jogador); agendados e marcos
  * passam na frente; personagens que agem entram na disputa.
  */
-import { lerCaminho } from './campos.ts';
+import { entradaDe, lerCaminho } from './campos.ts';
 import { causasDe, clausulas, idadeDaCausaMaisRecente } from './condicoes.ts';
 import { respostaDaSucessao } from './sucessao.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -145,12 +145,15 @@ const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== u
  */
 function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
   const vence = c.porId.get(a.evento)?.vence;
-  const marcada = a.origem === null ? undefined : e.historico[a.origem]?.ano;
+  const marcada = entradaDe(e, a.origem)?.ano;
   return vence !== undefined && marcada !== undefined && e.ano - marcada >= vence;
 }
 
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
 const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca']);
+
+/** O dia a dia de quem tem empresa e de quem tem fortuna: vem depois da situação dura, e não a adia (I-450). */
+const DO_DONO: ReadonlySet<string | undefined> = new Set(['negocio', 'posses']);
 
 /** As cenas que falam de uma situação dura, por conteúdo. */
 const daSituacaoCache = new WeakMap<Conteudo, Storylet[]>();
@@ -171,13 +174,13 @@ export function daSituacaoDeHoje(e: EstadoVida, c: Conteudo, memoria: MemoriaJog
     const vez = e.vistos[s.id]?.at(-1);
     if (vez === undefined || vez > e.idade) continue;
     ultima.set(s.situacao!, Math.max(ultima.get(s.situacao!) ?? -Infinity, vez));
-    // A eleição tem data e não cansa ninguém: sem isso, duas urnas por mandato tomavam o ano de governar.
-    if (s.situacao !== 'urna') qualquer = Math.max(qualquer, vez);
+    // A eleição tem data, e o negócio e as posses não são aperto: nenhum dos três adia a vez de quem está em dificuldade.
+    if (s.situacao !== 'urna' && !DO_DONO.has(s.situacao)) qualquer = Math.max(qualquer, vez);
   }
   // A herança não espera o respiro: o inventário tem data.
   const respira = e.idade - qualquer < VEZ_DA_SITUACAO.respiro;
   return candidatosDe(
-    daSituacao(c).filter((s) => (!respira || s.situacao === 'heranca' || s.situacao === 'urna') && e.idade - (ultima.get(s.situacao!) ?? -Infinity) >= VEZ_DA_SITUACAO.espera[s.situacao!]),
+    daSituacao(c).filter((s) => (!respira || s.situacao === 'heranca' || s.situacao === 'urna' || DO_DONO.has(s.situacao)) && e.idade - (ultima.get(s.situacao!) ?? -Infinity) >= VEZ_DA_SITUACAO.espera[s.situacao!]),
     e,
     memoria,
     'diretor',
@@ -227,7 +230,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //    Nem o laço com a outra vida: ele tem ano certo. O velório e o dia do sonho são deste ano: passam na frente do resto (na fila, um em cada cinco sonhos realizados morria com a cena marcada).
   //    Depois dele, a continuação do que quem joga escolheu passa na frente do que o mundo marcou: a resposta não chega anos depois do prazo.
   const naFrente = (a: ItemAgenda): number =>
-    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') || a.evento.startsWith('o_dia_do_sonho_') ? 2 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(e.historico[a.origem ?? -1]?.escolha !== undefined);
+    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') || a.evento.startsWith('o_dia_do_sonho_') ? 2 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
@@ -242,7 +245,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     // (a mãe que morreu aos 45 estava à mesa aos 48, brigando pelo sal).
     const comFonte = !item.fonte || (e.entidades[item.fonte] !== undefined && e.entidades[item.fonte]!.vivo !== false);
     // A comemoração de quem conseguiu, cinco anos depois, já não é comemoração: a história que tem prazo sai da fila.
-    const nasceu = item.origem === null ? undefined : e.historico[item.origem]?.ano;
+    const nasceu = entradaDe(e, item.origem)?.ano;
     if (s?.vence !== undefined && nasceu !== undefined && e.ano - nasceu > s.vence) {
       e.agenda.splice(e.agenda.indexOf(item), 1);
       continue;
@@ -259,7 +262,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
       agendado = { s, ator, causa: 'diretor', causas, saliencia: 1, urgente: true, ...(item.fonte ? { fonte: item.fonte } : {}) };
     } else if ((agendado && s && comFonte && elegivel(s, e, ator)) || (s && s.onde !== 'fora' && !cabeAqui(s, e))) {
       // Outro vem antes, ou a história só cabe no Brasil e quem joga está fora: fica para depois. Muitos anos fora, e ela já não é de ninguém.
-      const marcada = item.origem === null ? undefined : e.historico[item.origem]?.ano;
+      const marcada = entradaDe(e, item.origem)?.ano;
       if (marcada !== undefined && !cabeAqui(s, e) && e.ano - marcada > ANOS_ESPERANDO_A_VOLTA) e.agenda.splice(e.agenda.indexOf(item), 1);
       else item.ano = e.ano + 1;
     } else {
@@ -298,14 +301,16 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // 3b. A situação dura de hoje (sem trabalho, doente, devendo): depois do que tem data, antes do sorteio do ano.
   //     A vez é de quem ainda não leu: a cena de uma das últimas vidas volta pelo sorteio, com o peso da memória.
   const situacao = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'heranca' || !lidaHaPouco(memoria, x.s.id));
-  if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
-
+  const dura = situacao.filter((x) => !DO_DONO.has(x.s.situacao));
+  if (dura.length > 0) return sortearPorSaliencia(e, dura);
   // 3c. Ano de eleição: a urna tem a vez dela. No sorteio com o resto da vida, quem vota de quatro em quatro anos votava uma vez.
   const urna = candidatosDe(daIdade.filter((s) => s.condicoes?.['pais.eleicao'] === true && s.situacao !== 'urna'), e, memoria, 'diretor', () => false);
   if (urna.length > 0 && aleatorio(e.rng) < VEZ_DA_URNA) return sortearPorSaliencia(e, urna);
   // A vida lembra o que quem joga vem fazendo: a cena que cobra o costume disputava com o mundo inteiro e sumia a cada cena nova.
   const lembrancas = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
   if (lembrancas.length > 0 && aleatorio(e.rng) < VEZ_DO_COSTUME) return sortearPorSaliencia(e, lembrancas);
+  // O negócio e as posses (I-450): a vez de quem tem o que administrar.
+  if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
   // 4. Sorteio pelo ritmo da idade, entre eventos e iniciativas de personagens.
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;
   // Quem está na sua vida e resolveu agir tem a vez dele: disputar com as centenas de cenas do mundo, uma por uma, fazia

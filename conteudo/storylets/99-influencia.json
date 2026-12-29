@@ -2,7 +2,7 @@
   {
     "id": "pedem_sua_opiniao",
     "idade": [25, 95],
-    "peso": 87,
+    "peso": 160,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "marcas": ["conquista_querida"] },
@@ -17,7 +17,7 @@
   {
     "id": "o_partido_bate_na_porta",
     "idade": [25, 85],
-    "peso": 71,
+    "peso": 490,
     "repetivel": true,
     "intervalo": 8,
     "condicoes": { "patrimonio": { "max": 1000000000 }, "marcas": ["conquista_voz"] },
@@ -30,7 +30,7 @@
     ]
   },
   {
-    "id": "o_conselho_te_chama",
+    "id": "o_conselho_te_chama", "situacao": "negocio",
     "idade": [25, 90],
     "peso": 1100,
     "repetivel": true,

@@ -1,6 +1,6 @@
 [
   {
-    "id": "inquilino_sumiu", "peso": 35,
+    "id": "inquilino_sumiu", "peso": 54,
     "idade": [20, 95],
     "condicoes": { "marcas": ["senhorio"] },
     "repetivel": true,
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "id": "inquilino_dos_sonhos", "peso": 40,
+    "id": "inquilino_dos_sonhos", "peso": 57,
     "idade": [20, 95],
     "condicoes": { "marcas": ["senhorio"] },
     "texto": "O seu inquilino paga adiantado, conserta as coisas sozinho e mandou um bolo no Natal. Agora ele quer comprar o imóvel.",
@@ -58,7 +58,7 @@
     ]
   },
   {
-    "id": "reuniao_de_condominio", "peso": 15,
+    "id": "reuniao_de_condominio", "peso": 49,
     "idade": [20, 95],
     "condicoes": { "marcas": ["imovel"] },
     "repetivel": true,
@@ -85,7 +85,7 @@
     ]
   },
   {
-    "id": "vista_da_cobertura", "peso": 900,
+    "id": "vista_da_cobertura", "situacao": "posses", "peso": 900,
     "idade": [20, 95],
     "condicoes": { "marcas": ["cobertura"] },
     "texto": "Sábado de sol na cobertura. Da piscina, dá para ver a cidade inteira e o vizinho de baixo reclamando do barulho.",
@@ -110,7 +110,7 @@
     ]
   },
   {
-    "id": "mansao_vazia", "peso": 2500,
+    "id": "mansao_vazia", "situacao": "posses", "peso": 2500,
     "idade": [25, 99],
     "condicoes": { "marcas": ["mansao"] },
     "texto": "Doze quartos, sete banheiros e um eco no corredor. Os funcionários da mansão te chamam pelo sobrenome; os filhos dos funcionários, de \"ti{o|a}\".",
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "id": "ponto_comercial", "peso": 36,
+    "id": "ponto_comercial", "peso": 55,
     "idade": [20, 95],
     "condicoes": { "marcas": ["imovel_comercial"] },
     "texto": "Uma rede de farmácias quer alugar o seu imóvel comercial por dez anos, pagando bem. Um café de bairro, charmoso e sem garantia, também quer.",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "shopping_lotado", "peso": 2500,
+    "id": "shopping_lotado", "situacao": "posses", "peso": 2500,
     "idade": [25, 99],
     "condicoes": { "marcas": ["shopping"] },
     "texto": "Natal no seu shopping: estacionamento lotado, fila no cinema e um lojista histórico pedindo desconto no aluguel para não fechar.",
@@ -185,7 +185,7 @@
     ]
   },
   {
-    "id": "fim_de_semana_no_sitio", "peso": 180,
+    "id": "fim_de_semana_no_sitio", "situacao": "posses", "peso": 180,
     "idade": [20, 95],
     "condicoes": { "marcas": ["sitio"] },
     "repetivel": true,
@@ -212,7 +212,7 @@
     ]
   },
   {
-    "id": "feriado_na_praia",
+    "id": "feriado_na_praia", "situacao": "posses",
     "peso": 160,
     "idade": [20, 99],
     "condicoes": { "marcas": ["casa_de_praia"] },
@@ -240,7 +240,7 @@
     ]
   },
   {
-    "id": "safra_ou_geada", "peso": 1500,
+    "id": "safra_ou_geada", "situacao": "posses", "peso": 1500,
     "idade": [20, 99],
     "condicoes": { "marcas": ["fazenda"] },
     "repetivel": true,
@@ -269,7 +269,7 @@
     ]
   },
   {
-    "id": "ilha_particular",
+    "id": "ilha_particular", "situacao": "posses",
     "peso": 2500, "idade": [25, 99],
     "condicoes": { "marcas": ["ilha"] },
     "texto": "Na sua ilha, o único barulho é o mar. Um velejador perdido pede para atracar no seu píer durante a tempestade.",
@@ -295,7 +295,7 @@
   },
   {
     "id": "moto_na_chuva",
-    "peso": 62,
+    "peso": 540,
     "idade": [18, 70],
     "condicoes": { "marcas": ["moto"] },
     "repetivel": true,
@@ -324,7 +324,7 @@
     ]
   },
   {
-    "id": "multa_e_batida", "peso": 27,
+    "id": "multa_e_batida", "peso": 100,
     "idade": [18, 90],
     "condicoes": { "marcas": ["carro"] },
     "repetivel": true,
@@ -357,7 +357,7 @@
     ]
   },
   {
-    "id": "carro_de_luxo_na_rua", "peso": 850,
+    "id": "carro_de_luxo_na_rua", "situacao": "posses", "peso": 850,
     "idade": [18, 95],
     "condicoes": { "marcas": ["carro_de_luxo"] },
     "repetivel": true,
@@ -384,7 +384,7 @@
     ]
   },
   {
-    "id": "helicoptero_no_teto",
+    "id": "helicoptero_no_teto", "situacao": "posses",
     "peso": 2500, "idade": [20, 99],
     "condicoes": { "marcas": ["helicoptero"] },
     "repetivel": true,
@@ -411,7 +411,7 @@
     ]
   },
   {
-    "id": "festa_no_iate",
+    "id": "festa_no_iate", "situacao": "posses",
     "escala": { "referencia": 10000000, "teto": 30000000 },
     "valores": { "preco": 60000 },
     "peso": 2500, "idade": [20, 99],
@@ -440,7 +440,7 @@
     ]
   },
   {
-    "id": "jatinho_para_onde",
+    "id": "jatinho_para_onde", "situacao": "posses",
     "peso": 2500, "idade": [20, 99],
     "condicoes": { "marcas": ["jatinho"] },
     "repetivel": true,
@@ -467,7 +467,7 @@
     ]
   },
   {
-    "id": "joias_no_cofre",
+    "id": "joias_no_cofre", "situacao": "posses",
     "peso": 100,
     "idade": [20, 99],
     "condicoes": { "marcas": ["joias"] },
@@ -493,7 +493,7 @@
     ]
   },
   {
-    "id": "leilao_da_obra", "peso": 2500,
+    "id": "leilao_da_obra", "situacao": "posses", "peso": 2500,
     "idade": [25, 99],
     "condicoes": { "marcas": ["obra_de_arte"] },
     "texto": "Uma casa de leilões estrangeira avalia a sua obra de arte pelo triplo do que você pagou. Um museu público quer a mesma obra emprestada por dois anos.",
@@ -518,7 +518,7 @@
     ]
   },
   {
-    "id": "cavalo_campeao", "peso": 1300,
+    "id": "cavalo_campeao", "situacao": "posses", "peso": 1300,
     "idade": [18, 95],
     "condicoes": { "marcas": ["cavalo"] },
     "texto": "O seu cavalo de raça foi convidado para um torneio grande. O treinador diz que ele está pronto; o veterinário, que ele está cansado.",
@@ -548,7 +548,7 @@
     ]
   },
   {
-    "id": "dono_do_clube",
+    "id": "dono_do_clube", "situacao": "posses",
     "escala": { "referencia": 1000000000, "teto": 1500000000 },
     "valores": { "preco": 20000000 },
     "peso": 2500, "idade": [25, 99],

@@ -141,7 +141,7 @@
     "id": "o_radio_da_avo",
     "ator": ["avo"],
     "idade": [6, 11],
-    "peso": 9,
+    "peso": 2.9,
     "epoca": [1945, 2300],
     "perto": true,
     "condicoes": { "semMarcas": ["ator.escondido_radio"], "ator.vinculo": { "min": 30 } },

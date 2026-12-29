@@ -349,7 +349,7 @@
     ]
   },
   {
-    "id": "quarenta_e_nove",
+    "id": "quarenta_e_nove", "situacao": "negocio",
     "idade": [24, 88],
     "peso": 1100,
     "condicoes": { "empresa.valor": { "min": 200000 }, "empresa.participacao": { "min": 0.03, "max": 0.5 } },
@@ -581,7 +581,7 @@
   {
     "id": "dois_cartazes",
     "idade": [18, 85],
-    "peso": 9,
+    "peso": 53,
     "texto": "Dois cartazes anunciam a inauguração da mesma oficina-escola no bairro. O mais bonito tem a data errada. O outro traz um número de contrato que ninguém sabe ler. Cada um tem a foto de um inaugurador diferente.",
     "resumo": "viu dois cartazes inaugurarem o mesmo prédio",
     "escolhas": [

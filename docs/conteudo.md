@@ -498,7 +498,7 @@ A história de um país usa `"onde": "fora"` com `"lugar.uf": ["Paraguai", "Urug
 
 ## Quando a cena tem a vez
 
-- **`situacao`:** a situação dura de que a cena fala (sem trabalho, o corpo, a dívida, o sonho). Ela tem a vez enquanto a situação dura e volta depois de alguns anos (`regras.ts › VEZ_DA_SITUACAO`). As pessoas da vida têm a delas (`VEZ_DAS_PESSOAS`), e a urna, a do ano de eleição (`VEZ_DA_URNA`).
+- **`situacao`:** a situação dura de que a cena fala (sem trabalho, o corpo, a dívida, o sonho), ou o dia a dia de quem tem empresa (`negocio`) e fortuna (`posses`), que vem depois dela. Ela tem a vez enquanto a situação dura e volta depois de alguns anos (`regras.ts › VEZ_DA_SITUACAO`). As pessoas da vida têm a delas (`VEZ_DAS_PESSOAS`), e a urna, a do ano de eleição (`VEZ_DA_URNA`).
 - **`vence: N`:** a história marcada perde o sentido N anos depois da causa (zero: só no ano dela). No último ano, passa na frente das outras.
 - **`{faz}`:** quanto tempo passou desde a causa ("um ano", "três anos"). A fila atrasa, e o texto não mente.
 - **`soNova: true`:** quem leu a cena numa das últimas vidas fica só com a linha que a trouxe.

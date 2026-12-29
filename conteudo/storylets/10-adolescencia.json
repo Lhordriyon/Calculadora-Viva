@@ -290,7 +290,7 @@
   {
     "id": "titulo_eleitor",
     "idade": [16, 17],
-    "peso": 13,
+    "peso": 18,
     "texto": "Aos {idade}, você já pode tirar o título de eleitor. O grupo da família está em guerra por causa da eleição desde março.",
     "resumo": "decidiu se tirava o título de eleitor",
     "escolhas": [
@@ -315,7 +315,7 @@
   {
     "id": "festa_sem_pais",
     "idade": [15, 17],
-    "peso": 15,
+    "peso": 26,
     "texto": "{quem_viaja} no fim de semana. A casa vazia está te olhando.",
     "resumo": "ficou com a casa vazia no fim de semana",
     "trechos": {

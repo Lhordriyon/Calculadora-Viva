@@ -243,8 +243,11 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | A história marcada no último ano do prazo passa na frente das outras | agente (29/12, I-415) | um terço das continuações morria na fila |
 | A faculdade de saúde é uma área, e a vaga diz a profissão | agente (29/12, I-425) | o diploma dizia "enfermagem" e abria consultório de dentista |
 | A eleição é uma regra só, da folha Carreira e das cenas; no ano dela, quem sonha governar ou já tem cargo é chamado | agente (29/12, I-442) | o sonho passava quarenta anos sem convite, e uma cena dava o salário de vereador sem o cargo |
-| Quem tem um cargo vê uma cena do mandato a cada três anos (`situacao: no_cargo`) | agente (29/12, I-441) | a cena da obra ou hospital vinha em 0,2% das vidas; quem se elegia não governava |
+| Quem tem um cargo vê uma cena do mandato a cada quatro anos (`situacao: no_cargo`) | agente (29/12, I-441) | a cena da obra ou hospital vinha em 0,2% das vidas; quem se elegia não governava |
 | O laço (vínculo, confiança, mágoa) não muda com quem foi embora, a não ser na cena que é com a pessoa | agente (29/12, I-440) | o pai que sumiu se aproximava no almoço de domingo |
+| A entrada do livro se acha pelo número (`entradaDe`), nunca por `historico[número]` | agente (29/12, I-451) | uma causa em cada três caía na entrada vizinha |
+| Quem tem empresa vê uma cena dela a cada três anos, e quem tem fortuna, uma das posses a cada quatro (`situacao: negocio`, `posses`), depois da situação dura | agente (29/12, I-450) | o dono passava 1% dos anos numa cena da empresa |
+| Robô sem o sonho de governar só se candidata em uma vida de cada cinco | agente (29/12, I-450) | dois em cada três viravam políticos, e o túnel media outro país |
 | O peso das cenas sorteadas sai de `npm run pesos`: cada uma aparece em pelo menos 0,6% das vidas ou em 30% das vidas em que cabe, o que for menor, com teto de 2.500 | agente (29/12, I-449) | por quatro vezes a prova das 10.000 vidas achou cena que ninguém via, e o conserto era um palpite por cena |
 | O cartão da vida não conta o mesmo fim por duas causas | agente (29/12, I-449) | "foi eleita prefeita" ocupava dois dos três pontos de virada |
 | O portão da família aceita até 60% de vidas com mais de um filho e até 70% de heranças entre irmãos (eram 40% e 50%) | agente (29/12), sobre I-318 | a conversa sobre o segundo filho passou a chegar a todo casal, e o teto antigo era menor do que a família brasileira; o piso continua |

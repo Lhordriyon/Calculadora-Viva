@@ -1,6 +1,6 @@
 [
   {
-    "id": "o_produto_envelheceu",
+    "id": "o_produto_envelheceu", "situacao": "negocio",
     "idade": [20, 85],
     "condicoes": { "marcas": ["empresa.lancamento"], "empresa.produto_idade": { "min": 9 }, "empresa.capacidade": true },
     "peso": 31,
@@ -79,7 +79,7 @@
     ]
   },
   {
-    "id": "primeiro_funcionario",
+    "id": "primeiro_funcionario", "situacao": "negocio",
     "idade": [18, 75],
     "condicoes": { "empresa.idade": { "max": 4 }, "empresa.valor": { "min": 20000 } },
     "peso": 200,
@@ -118,7 +118,7 @@
     ]
   },
   {
-    "id": "investidor_anjo",
+    "id": "investidor_anjo", "situacao": "negocio",
     "idade": [18, 70],
     "condicoes": {
       "empresa.valor": { "min": 30000, "max": 3000000 },
@@ -163,7 +163,7 @@
     ]
   },
   {
-    "id": "rodada_grande",
+    "id": "rodada_grande", "situacao": "negocio",
     "idade": [20, 75],
     "condicoes": { "empresa.valor": { "min": 3000000, "max": 500000000 }, "empresa.tracao": { "min": 10 } },
     "peso": 2500,
@@ -197,7 +197,7 @@
     ]
   },
   {
-    "id": "abrir_capital",
+    "id": "abrir_capital", "situacao": "negocio",
     "idade": [25, 85],
     "condicoes": {
       "empresa.valor": { "min": 200000000 },
@@ -263,7 +263,7 @@
     ]
   },
   {
-    "id": "proposta_de_compra",
+    "id": "proposta_de_compra", "situacao": "negocio",
     "idade": [25, 88],
     "condicoes": { "empresa.valor": { "min": 500000 }, "empresa.tracao": { "min": 6 } },
     "peso": 140,
@@ -291,7 +291,7 @@
     ]
   },
   {
-    "id": "concorrente_gigante",
+    "id": "concorrente_gigante", "situacao": "negocio",
     "idade": [20, 78],
     "condicoes": { "empresa.valor": { "min": 50000, "max": 100000000 }, "empresa.concorrente": { "min": 50 } },
     "peso": 44,
@@ -332,7 +332,7 @@
     ]
   },
   {
-    "id": "processo_trabalhista", "peso": 57,
+    "id": "processo_trabalhista", "situacao": "negocio", "peso": 57,
     "escala": { "base": "empresa", "referencia": 5000000, "teto": 500000000 },
     "valores": { "preco": 30000 },
     "idade": [20, 85],
@@ -375,7 +375,7 @@
     ]
   },
   {
-    "id": "fiscalizacao", "peso": 25,
+    "id": "fiscalizacao", "situacao": "negocio", "peso": 25,
     "escala": { "base": "empresa", "referencia": 2000000, "teto": 1000000000 },
     "valores": { "preco": 12000 },
     "idade": [22, 85],
@@ -446,7 +446,7 @@
     ]
   },
   {
-    "id": "dez_anos_de_empresa",
+    "id": "dez_anos_de_empresa", "situacao": "negocio",
     "trechos": { "equipe": [{ "se": { "empresa.funcionarios": { "max": 1.5 } }, "texto": "A equipe inteira cabe numa bicicleta." }, { "texto": "E dá emprego para {empresa.funcionarios} pessoas." }] },
     "escala": { "referencia": 2000000, "teto": 50000000 },
     "valores": { "preco": 10000 },
@@ -478,7 +478,7 @@
     ]
   },
   {
-    "id": "capa_de_revista",
+    "id": "capa_de_revista", "situacao": "negocio",
     "idade": [25, 95],
     "condicoes": { "empresa.valor": { "min": 5000000000 } },
     "peso": 2500,
@@ -504,7 +504,7 @@
     ]
   },
   {
-    "id": "retirada_demais",
+    "id": "retirada_demais", "situacao": "negocio",
     "idade": [22, 85],
     "condicoes": { "empresa.retirada": { "min": 0.05 }, "empresa.valor": { "min": 50000 } },
     "peso": 68,
@@ -530,7 +530,7 @@
     ]
   },
   {
-    "id": "ano_de_prejuizo",
+    "id": "ano_de_prejuizo", "situacao": "negocio",
     "escala": { "base": "empresa", "referencia": 1000000, "teto": 20000000000 },
     "valores": { "preco": 20000 },
     "idade": [22, 85],
@@ -570,7 +570,7 @@
     ]
   },
   {
-    "id": "funcionario_genial",
+    "id": "funcionario_genial", "situacao": "negocio",
     "peso": 79,
     "escala": { "base": "empresa", "referencia": 2000000, "teto": 50000000 },
     "valores": { "preco": 20000 },
@@ -606,7 +606,7 @@
     ]
   },
   {
-    "id": "expandir_na_alta",
+    "id": "expandir_na_alta", "situacao": "negocio",
     "escala": { "base": "empresa", "referencia": 10000000, "teto": 5000000000 },
     "valores": { "preco": 100000, "emprestimo": 150000 },
     "idade": [22, 72],
@@ -656,7 +656,7 @@
     ]
   },
   {
-    "id": "crise_no_setor",
+    "id": "crise_no_setor", "situacao": "negocio",
     "peso": 32,
     "escala": { "base": "empresa", "referencia": 5000000, "teto": 30000000000 },
     "valores": { "preco": 100000 },
@@ -698,7 +698,7 @@
     ]
   },
   {
-    "id": "produto_viralizou",
+    "id": "produto_viralizou", "situacao": "negocio",
     "idade": [18, 75],
     "condicoes": {
       "empresa.setor": ["tecnologia", "cultura", "comercio"],
@@ -727,7 +727,7 @@
     ]
   },
   {
-    "id": "safra_da_fazenda",
+    "id": "safra_da_fazenda", "situacao": "negocio",
     "idade": [20, 85],
     "condicoes": { "empresa.setor": "agro", "empresa.valor": true },
     "peso": 1100,
@@ -763,7 +763,7 @@
     ]
   },
   {
-    "id": "depois_da_venda",
+    "id": "depois_da_venda", "situacao": "negocio",
     "idade": [30, 85],
     "condicoes": {
       "marcaHa": [{ "marca": "vendeu_empresa", "min": 1, "max": 6 }],

@@ -381,7 +381,7 @@
     }
   },
   {
-    "id": "ferias_do_dono",
+    "id": "ferias_do_dono", "situacao": "negocio",
     "peso": 92,
     "idade": [25, 85],
     "condicoes": { "empresa.dependencia": { "min": 70 }, "empresa.valor": { "min": 300000 } },
@@ -414,7 +414,7 @@
     ]
   },
   {
-    "id": "carta_branca", "peso": 2500,
+    "id": "carta_branca", "situacao": "negocio", "peso": 2500,
     "idade": [25, 85],
     "condicoes": { "empresa.dependencia": { "min": 45 }, "empresa.valor": { "min": 20000000 } },
     "texto": "Quem dirige a maior área d{empresa:o|a} {empresa} pediu carta branca: orçamento próprio, equipe própria e você longe das reuniões dela.",
@@ -447,7 +447,7 @@
     ]
   },
   {
-    "id": "tudo_pela_sua_mesa",
+    "id": "tudo_pela_sua_mesa", "situacao": "negocio",
     "idade": [35, 90],
     "peso": 900,
     "condicoes": { "empresa.dependencia": { "min": 75 }, "empresa.valor": { "min": 2000000 } },
@@ -473,7 +473,7 @@
     ]
   },
   {
-    "id": "quem_manda_se_voce_faltar",
+    "id": "quem_manda_se_voce_faltar", "situacao": "negocio",
     "idade": [55, 95],
     "peso": 2500,
     "condicoes": { "empresa.dependencia": { "min": 60 }, "empresa.valor": { "min": 50000000 } },
@@ -497,7 +497,7 @@
     ]
   },
   {
-    "id": "a_empresa_anda_sozinha",
+    "id": "a_empresa_anda_sozinha", "situacao": "negocio",
     "peso": 2500, "idade": [25, 99],
     "condicoes": { "empresa.dependencia": { "max": 25 }, "empresa.valor": { "min": 5000000 } },
     "texto": "{empresa:O|A} {empresa} atravessou uma crise inteira, com recall, CPI e tudo, sem te ligar nenhuma vez. Você soube pelo jornal, e sorriu.",
