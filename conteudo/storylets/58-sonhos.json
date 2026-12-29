@@ -509,6 +509,10 @@
       "marcas": [
         "projeto_presidencia"
       ],
+      "semMarcas": [
+        "politico",
+        "ex_politico"
+      ],
       "eu.cargo": false
     },
     "texto": "Você subiu num caixote de feira, com um microfone que chiava, para falar com trinta pessoas e dois cachorros. Era o primeiro comício da sua vida.",

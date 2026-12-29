@@ -79,6 +79,7 @@ export function Projetos({ aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Pr
                     <li key={i} class={x.feita ? 'feita' : ''}>
                       {x.feita ? '✓ ' : '○ '}
                       {x.texto}
+                      {x.jaFoi && <small> · você já chegou aqui</small>}
                       {!x.feita && x.ajuda.length > 0 && oQueAjuda(vida, conteudo, x.ajuda) && <small> · ajuda: {oQueAjuda(vida, conteudo, x.ajuda)}</small>}
                     </li>
                   ))}

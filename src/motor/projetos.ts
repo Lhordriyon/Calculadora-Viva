@@ -71,10 +71,33 @@ export function projetosAtivos(e: EstadoVida, c: Conteudo): ProjetoAtivo[] {
   return saida;
 }
 
-/** Cada etapa do projeto e se ela já está feita (o estado de agora diz). */
-export function etapasDe(e: EstadoVida, p: Pick<ProjetoAtivo, 'def' | 'com'>): { texto: string; feita: boolean; ajuda: readonly string[] }[] {
+/** As etapas que a linha ✦ já contou desde que o sonho começou: quantas de uma vez, e quais (o save de antes só tem quantas). */
+function etapasContadas(e: EstadoVida, p: Pick<ProjetoAtivo, 'def'> & { causa?: number | null }): { quantas: number; quais: Set<number> } {
+  const prefixo = `projeto:${p.def.id}#etapas`;
+  const quais = new Set<number>();
+  let quantas = 0;
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (p.causa != null && h.id <= p.causa) break;
+    if (!h.instancia?.startsWith(prefixo)) continue;
+    const [n, mapa = ''] = h.instancia.slice(prefixo.length).split(':');
+    quantas = Math.max(quantas, Number(n) || 0);
+    [...mapa].forEach((x, k) => x === '1' && quais.add(k));
+  }
+  return { quantas, quais };
+}
+
+/**
+ * Cada etapa do projeto e se ela já está feita (o estado de agora diz). `jaFoi`: a que já esteve feita e hoje não está
+ * (o mandato que acabou, o milhão que voltou a ser menos).
+ */
+export function etapasDe(e: EstadoVida, p: Pick<ProjetoAtivo, 'def' | 'com'> & { causa?: number | null }): { texto: string; feita: boolean; jaFoi: boolean; ajuda: readonly string[] }[] {
   const ctx = contexto(e, { ator: p.com });
-  return p.def.etapas.map((x) => ({ texto: capitalizar(renderizar(x.texto, ctx)), feita: atende(x.feita, e, p.com), ajuda: x.ajuda ?? [] }));
+  const { quais } = etapasContadas(e, p);
+  return p.def.etapas.map((x, i) => {
+    const feita = atende(x.feita, e, p.com);
+    return { texto: capitalizar(renderizar(x.texto, ctx)), feita, jaFoi: !feita && quais.has(i), ajuda: x.ajuda ?? [] };
+  });
 }
 
 /** O nome e o objetivo do projeto, com a pessoa (quando é com alguém). */
@@ -181,7 +204,7 @@ function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
     ...(p.causa !== null ? { causas: [p.causa] } : {}),
   });
   const ctx = contexto(e, { ator: p.com });
-  const nada = fim === 'vencido' && p.def.nemComecou !== undefined && !p.def.etapas.some((x) => atende(x.feita, e, p.com));
+  const nada = fim === 'vencido' && p.def.nemComecou !== undefined && etapasContadas(e, p).quantas === 0 && !p.def.etapas.some((x) => atende(x.feita, e, p.com));
   entrada.texto = capitalizar(renderizar(nada ? p.def.nemComecou! : textos.texto, ctx));
   entrada.resumo = renderizar(textos.resumo, ctx);
   // O sonho que passou adiante lembra de quem era (bloco S3).
@@ -254,18 +277,13 @@ export function deQuemEraOSonho(e: EstadoVida, id: string): string | undefined {
  * contado neste sonho, a linha do tempo ganha uma linha ✦ com a etapa e quantas faltam, com o começo do sonho de causa.
  */
 /** "Gente que sabe…" vira "gente que sabe…"; "R$ 1 milhão" fica como está. */
-const minusculaInicial = (t: string): string => (/^[A-ZÀ-Ú][a-zà-ú]/.test(t) ? t[0]!.toLocaleLowerCase('pt-BR') + t.slice(1) : t);
+const minusculaInicial = (t: string): string => (/^[A-ZÀ-Ú][a-zà-ú\s]/.test(t) ? t[0]!.toLocaleLowerCase('pt-BR') + t.slice(1) : t);
 
 function anunciarEtapas(e: EstadoVida, p: ProjetoAtivo): void {
   const etapas = etapasDe(e, p);
   const feitas = etapas.filter((x) => x.feita).length;
   const prefixo = `projeto:${p.def.id}#etapas`;
-  let contadas = 0;
-  for (let i = e.historico.length - 1; i >= 0; i--) {
-    const h = e.historico[i]!;
-    if (p.causa !== null && h.id <= p.causa) break;
-    if (h.instancia?.startsWith(prefixo)) contadas = Math.max(contadas, Number(h.instancia.slice(prefixo.length)) || 0);
-  }
+  const contadas = etapasContadas(e, p).quantas;
   if (feitas <= contadas || feitas >= etapas.length + 1) return;
   const ultima = [...etapas].reverse().find((x) => x.feita)!;
   const { nome } = nomeDoProjeto(e, p.def, p.com);
@@ -274,7 +292,7 @@ function anunciarEtapas(e: EstadoVida, p: ProjetoAtivo): void {
     tipo: 'regra',
     causa: 'regra',
     ref: 'regra:projeto_etapa',
-    instancia: `${prefixo}${feitas}`,
+    instancia: `${prefixo}${feitas}:${etapas.map((x) => (x.feita || x.jaFoi ? 1 : 0)).join('')}`,
     texto: `✦ ${nome}: ${minusculaInicial(ultima.texto.replace(/ \([^)]*\)$/, ''))}. ${feitas} de ${etapas.length} etapas do sonho${falta === 0 ? '; agora falta só ele' : ''}.`,
     ...(p.causa !== null ? { causas: [p.causa] } : {}),
   });

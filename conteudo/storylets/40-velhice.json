@@ -61,7 +61,7 @@
     "marco": true,
     "repetivel": true,
     "intervalo": 4,
-    "condicoes": { "renda": { "min": 10000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "renda": { "min": 10000 }, "cargo": false, "semMarcas": ["aposentado"] },
     "texto": "[Chegou a hora de pedir a aposentadoria.|Os anos de trabalho já dão para pedir a aposentadoria.|O tempo de contribuição finalmente chegou lá.] [O INSS marcou a perícia para daqui a oito meses, numa terça-feira às sete da manhã.|A agência fica a duas conduções de casa, e a senha é a 87.|O aplicativo pede uma foto do rosto e não reconhece o seu.|Falta um papel de uma firma que fechou em outro século.]",
     "resumo": "chegou à hora da aposentadoria",
     "escolhas": [
@@ -78,7 +78,7 @@
       {
         "texto": "Aposentar pelo INSS: {eu.beneficio_mes} por mês",
         "resumo": "se aposentou pelo INSS",
-        "condicoes": { "algumaMarca": ["clt", "empreendedor", "influencer", "socio", "vereador"], "semMarcas": ["servidor"] },
+        "condicoes": { "algumaMarca": ["clt", "empreendedor", "influencer", "socio", "vereador", "ex_politico"], "semMarcas": ["servidor"] },
         "soSeCabe": true,
         "resultado": {
           "texto": "Depois de três perícias e uma fila que deu volta no quarteirão, o benefício saiu.",
@@ -87,7 +87,7 @@
       },
       {
         "texto": "Pedir o benefício mínimo",
-        "condicoes": { "semMarcas": ["servidor", "clt", "empreendedor", "influencer", "socio", "vereador"] },
+        "condicoes": { "semMarcas": ["servidor", "clt", "empreendedor", "influencer", "socio", "vereador", "ex_politico"] },
         "soSeCabe": true,
         "resumo": "se aposentou com um salário mínimo",
         "resultado": {
@@ -111,7 +111,7 @@
     "idade": [55, 61],
     "peso": 2500,
     "tensao": 1,
-    "condicoes": { "marcas": ["previdencia"], "marcaHa": [{ "marca": "previdencia", "min": 10 }], "semMarcas": ["aposentado", "cursando"], "renda": { "min": 40000 } },
+    "condicoes": { "marcas": ["previdencia"], "marcaHa": [{ "marca": "previdencia", "min": 10 }], "semMarcas": ["aposentado", "cursando"], "cargo": false, "renda": { "min": 40000 } },
     "texto": "Carta do plano de previdência: pelo que você guardou, já dá para parar. Está escrito em letra miúda, no pé da segunda folha, como quem torce para você não ler.",
     "resumo": "descobriu que já dava para parar de trabalhar",
     "escolhas": [

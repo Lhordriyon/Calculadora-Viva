@@ -267,7 +267,7 @@
     },
     "repetivel": true,
     "intervalo": 6,
-    "texto": "[No formulário do banco, a linha da profissão. A caneta parou no ar.|Um formulário simples, até a linha da profissão. Você leu o resto inteiro antes de voltar a ela.|Na ficha do hotel, pediram a profissão. O rapaz da recepção esperou, educado, com a chave na mão.] Faz tempo que você não põe o despertador, e o dinheiro guardado não reclama: só diminui.",
+    "texto": "[No formulário do banco, a linha da profissão. A caneta parou no ar.|Um formulário simples, até a linha da profissão. Você leu o resto inteiro antes de voltar a ela.|Na ficha do hotel, pediram a profissão. O rapaz da recepção esperou, educado, com a chave na mão.] Ninguém espera você às oito, e o dinheiro guardado não reclama: só diminui.",
     "resumo": "parou na linha da profissão de um formulário",
     "escolhas": [
       {

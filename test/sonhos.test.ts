@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { conteudo } from '../src/conteudo.ts';
 import { regraDaCarreira } from '../src/motor/carreira.ts';
 import { ganhar } from '../src/motor/livro.ts';
-import { anoDosProjetos, diaDoSonho, E_AGORA, PASTA_DO_SONHO, projetosAtivos, qualidadeDoProjeto, sonhar, SONHO_QUE_FICOU } from '../src/motor/projetos.ts';
+import { anoDosProjetos, diaDoSonho, E_AGORA, etapasDe, PASTA_DO_SONHO, projetosAtivos, qualidadeDoProjeto, sonhar, SONHO_QUE_FICOU } from '../src/motor/projetos.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import { apresentarStorylet, elegivel } from '../src/motor/storylets.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
@@ -236,7 +236,7 @@ describe('o caminho do sonho à vista (bloco S3)', () => {
     e.idade += 1;
     anoDosProjetos(e, c);
     const linha = e.historico.at(-1)!;
-    expect(linha.instancia).toBe('projeto:estrela#etapas2');
+    expect(linha.instancia).toBe('projeto:estrela#etapas2:110');
     expect(linha.texto).toBe('✦ Virar estrela: gente que sabe quem você é. 2 de 3 etapas do sonho.');
     const antes = e.historico.length;
     anoDosProjetos(e, c);
@@ -244,6 +244,28 @@ describe('o caminho do sonho à vista (bloco S3)', () => {
     eu.n['fama'] = 45;
     anoDosProjetos(e, c);
     expect(e.historico.at(-1)!.texto).toBe('✦ Virar estrela: gente parando você na rua para uma foto. 3 de 3 etapas do sonho; agora falta só ele.');
+  });
+});
+
+describe('o sonho que não veio lembra do caminho feito (I-475)', () => {
+  it('quem teve mandato não ouve "nenhuma candidatura" no fim do prazo, e a folha diz que ela já chegou lá', () => {
+    const e = adolescente(104);
+    responderMarco(e, 2);
+    const eu = e.entidades['eu']!;
+    const [p] = projetosAtivos(e, c).filter((x) => x.def.id === 'presidencia');
+    expect(p).toBeDefined();
+    eu.t['cargo'] = 'vereador';
+    e.ano += 2;
+    e.idade += 2;
+    anoDosProjetos(e, c);
+    eu.t['cargo'] = '';
+    expect(etapasDe(e, p!)[0]).toMatchObject({ feita: false, jaFoi: true });
+    e.ano += 60;
+    e.idade += 39;
+    anoDosProjetos(e, c);
+    const fim = e.historico.find((h) => h.instancia === 'projeto:presidencia#vencido')!;
+    expect(fim.texto).not.toMatch(/nenhuma candidatura/);
+    expect(fim.texto).toMatch(/palácio ficou para outro/);
   });
 });
 

@@ -35,7 +35,6 @@
     "intervalo": 2,
     "trechos": {
       "onde": [
-        { "se": { "cargo": "presidente" }, "texto": "do país" },
         { "se": { "cargo": "governador" }, "texto": "do estado" },
         { "texto": "da cidade" }
       ]
@@ -46,9 +45,21 @@
       {
         "texto": "A obra grande",
         "resumo": "escolheu uma obra grande e fotogênica",
+        "condicoes": { "cargo": ["prefeito", "governador"] },
+        "soSeCabe": true,
         "resultado": {
-          "texto": "Ponte, viaduto, placa com o seu nome. O desemprego {onde} caiu e a popularidade subiu.",
-          "efeitos": { "lugar.desemprego": -0.006, "pais.impulso": 0.3, "eu.popularidade": 6, "eu.influencia": 2 }
+          "texto": "[Ponte, viaduto, placa com o seu nome.|Uma avenida nova, com a fita cortada duas vezes, porque a primeira foto saiu tremida.|Um túnel, um elevado e uma estátua que ninguém pediu.] O desemprego {onde} caiu e a popularidade subiu.",
+          "efeitos": { "lugar.desemprego": -0.006, "eu.popularidade": 6, "eu.influencia": 2 }
+        }
+      },
+      {
+        "texto": "A obra grande, em todo o país",
+        "resumo": "abriu obras grandes no país inteiro",
+        "condicoes": { "cargo": "presidente" },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Ponte, ferrovia, placa com o seu nome em nove estados. O desemprego do país caiu e a popularidade subiu.",
+          "efeitos": { "lugar.desemprego": -0.006, "pais.impulso": 0.5, "eu.popularidade": 6, "eu.influencia": 2 }
         }
       },
       {
@@ -64,7 +75,7 @@
         "resumo": "guardou o dinheiro do orçamento",
         "resultado": {
           "texto": "Contas em dia e cara de gestor. A oposição chamou de \"governo parado\".",
-          "efeitos": { "eu.popularidade": -2, "pais.impulso": -0.2 }
+          "efeitos": { "eu.popularidade": -2, "eu.influencia": 2 }
         }
       }
     ]
@@ -222,14 +233,21 @@
     "condicoes": { "cargo": ["vereador", "deputado_estadual", "deputado_federal", "senador"] },
     "repetivel": true,
     "intervalo": 2,
-    "texto": "Votação importante no plenário. O partido manda votar a favor; a sua base eleitoral, contra; a sua consciência ainda não decidiu.",
+    "trechos": {
+      "assunto": [
+        { "se": { "cargo": "vereador" }, "texto": "[Vão votar o aumento da passagem de ônibus. O painel do plenário está quebrado, e o voto é de viva voz.|Vão votar a mudança da feira de quinta para longe do centro. Os feirantes vieram, com as caixas.|Vão votar o fim da linha de ônibus da madrugada. Na galeria, uma enfermeira ainda está de jaleco.|Vão votar o prédio de trinta andares ao lado da praça. A maquete não tem a sombra.]" },
+        { "se": { "cargo": "deputado_estadual" }, "texto": "[Vão votar o pedágio na estrada que leva ao hospital. São duas da manhã, e a galeria não esvaziou.|Vão votar o fechamento de quarenta escolas com poucos alunos. Numa delas, você já fez comício.|Vão votar a venda da companhia de água. O café do plenário acabou às onze.]" },
+        { "texto": "[Vão votar mais três anos de trabalho antes da aposentadoria. O painel já está aceso, e só falta o seu nome.|Vão votar a mineração numa terra que você visitou uma vez. Alguém lá lembrou o seu nome.|Vão votar o corte na verba das universidades. No seu celular, quarenta mensagens e nenhuma igual.|Vão votar o imposto da cesta básica. O relator garante que ninguém vai notar.]" }
+      ]
+    },
+    "texto": "{assunto} O partido manda votar a favor; a sua base eleitoral, contra; a sua consciência ainda não decidiu.",
     "resumo": "enfrentou uma votação polêmica",
     "escolhas": [
       {
         "texto": "Votar com o partido",
         "resumo": "votou com o partido contra a própria base",
         "resultado": {
-          "texto": "O partido te deu uma relatoria. A base te deu um apelido.",
+          "texto": "[O partido te deu uma relatoria. A base te deu um apelido.|O líder do partido apertou a sua mão na frente das câmeras. Em casa, a vizinha não respondeu ao bom-dia.|Passou por um voto. O partido sabe de quem foi, e a base também.]",
           "efeitos": { "eu.influencia": 5, "eu.popularidade": -6 }
         }
       },
@@ -237,7 +255,7 @@
         "texto": "Votar com a base",
         "resumo": "votou com a base contra o partido", "costume": "firme",
         "resultado": {
-          "texto": "O partido te tirou da comissão. A base encheu a sua caixa de mensagens de coração.",
+          "texto": "[O partido te tirou da comissão. A base encheu a sua caixa de mensagens de coração.|Perderam por pouco, e o partido pôs a sua cadeira perto da porta. Na rua, um motorista buzinou e acenou.|Você votou contra, e o microfone do líder ficou aberto tempo demais. A base fez camiseta com a frase dele.]",
           "efeitos": { "eu.influencia": -4, "eu.popularidade": 7 }
         }
       }
@@ -1327,6 +1345,7 @@
     "repetivel": true,
     "intervalo": 8,
     "trechos": { "convite": [
+      { "se": { "marcas": ["ex_politico"] }, "texto": "[O partido ligou antes do almoço. Tem uma vaga para a Câmara da cidade, e o seu nome ainda abre porta. Em algumas ruas, também fecha.|A Câmara da cidade renova as cadeiras este ano. Uma delas já foi sua, e o garçom do café de lá ainda sabe como você toma o seu.|O presidente do partido veio pessoalmente, com pão de queijo. Quer alguém que já conheça o caminho da Câmara da cidade.]" },
       { "se": { "jaViveu": "a_urna_do_sonho" }, "texto": "Outra eleição na cidade, outra vaga na chapa. O presidente do partido guardou a sua foto três por quatro. \"Você ainda discorda do jornal?\", perguntou." },
       { "texto": "É ano de eleição para a Câmara da cidade. O partido da esquina tem uma vaga na chapa, uma foto três por quatro sua e nenhuma objeção. O jornal das oito começa em dez minutos." }
     ] },

@@ -750,7 +750,8 @@ function causasDaVirada(e: EstadoVida, melhorou: boolean, politicas: number): nu
     for (const m of h.mudancas ?? []) {
       // As regras do ano (o empurrão que se desfaz) não contam: só quem decidiu.
       if (m.r !== undefined) continue;
-      if (!decreto && m.c === 'pais.impulso' && h.ano >= e.ano - 3 && m.d !== undefined && m.d !== 0 && m.d > 0 === melhorou) {
+      // E só o que tinha força para isso: um empurrãozinho não é a causa de um ciclo de crescimento.
+      if (!decreto && m.c === 'pais.impulso' && h.ano >= e.ano - 3 && m.d !== undefined && Math.abs(m.d) >= 0.5 && m.d > 0 === melhorou) {
         causas.push(h.id);
         decreto = true;
         break;

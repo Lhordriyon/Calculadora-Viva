@@ -61,21 +61,21 @@
     "intervalo": 4,
     "trechos": {
       "presente": [
-        { "se": { "ator.gosto": "futebol" }, "texto": "uma camisa do time, autografada por um reserva" },
-        { "se": { "ator.gosto": "novela" }, "texto": "um ingresso para a peça do ator da novela das nove" },
-        { "se": { "ator.gosto": "pescaria" }, "texto": "uma vara de pesca que custou mais do que deveria" },
-        { "se": { "ator.gosto": "cozinha" }, "texto": "uma panela de ferro, daquelas que passam de mãe para filha" },
+        { "se": { "ator.gosto": "futebol" }, "texto": "[uma camisa do time, autografada por um reserva|dois lugares na arquibancada, do lado da sombra]" },
+        { "se": { "ator.gosto": "novela" }, "texto": "[um ingresso para a peça do ator da novela das nove|a caixa com todos os capítulos da novela de vinte anos atrás]" },
+        { "se": { "ator.gosto": "pescaria" }, "texto": "[uma vara de pesca que custou mais do que deveria|uma caixa de iscas organizada por cor e por peixe]" },
+        { "se": { "ator.gosto": "cozinha" }, "texto": "[uma panela de ferro, daquelas que passam de mãe para filha|uma faca boa, com a bainha de couro]" },
         { "se": { "ator.gosto": "musica" }, "texto": "um ingresso para o show das músicas que {ator:ele|ela} canta no chuveiro" },
         { "se": { "ator.gosto": "fe" }, "texto": "um terço benzido na romaria" },
-        { "se": { "ator.gosto": "plantas" }, "texto": "uma muda de orquídea rara e um adubo com nome científico" },
+        { "se": { "ator.gosto": "plantas" }, "texto": "[uma muda de orquídea rara e um adubo com nome científico|um regador de cobre e doze vasos de barro]" },
         { "se": { "ator.gosto": "jogos" }, "texto": "o jogo que {ator:ele|ela} estava namorando na vitrine" },
         { "se": { "ator.gosto": "livros" }, "texto": "a primeira edição de um livro que {ator:ele|ela} citava sempre" },
-        { "se": { "ator.gosto": "carros" }, "texto": "um dia de piloto num autódromo do interior" },
-        { "se": { "ator.gosto": "viagem" }, "texto": "um fim de semana numa pousada com rede e café colonial" },
-        { "se": { "ator.gosto": "danca" }, "texto": "um pacote de aulas de forró para dois" },
+        { "se": { "ator.gosto": "carros" }, "texto": "[um dia de piloto num autódromo do interior|a miniatura do primeiro carro que {ator:ele|ela} teve, na cor certa]" },
+        { "se": { "ator.gosto": "viagem" }, "texto": "[um fim de semana numa pousada com rede e café colonial|uma mala pequena, já com a passagem dentro]" },
+        { "se": { "ator.gosto": "danca" }, "texto": "[um pacote de aulas de forró para dois|um par de sapatos de dança, no número certo|a entrada para o baile do clube, com mesa perto da banda]" },
         { "se": { "ator.gosto": "bichos" }, "texto": "uma caminha de bicho que ninguém vai usar, porque o bicho prefere o sofá" },
-        { "se": { "ator.gosto": "politica" }, "texto": "a biografia de um ex-presidente, com orelha marcada" },
-        { "texto": "uma caixa de linhas e agulhas importadas" }
+        { "se": { "ator.gosto": "politica" }, "texto": "[a biografia de um ex-presidente, com orelha marcada|um jornal do dia em que {ator:ele|ela} nasceu, emoldurado]" },
+        { "texto": "[uma caixa de linhas e agulhas importadas|uma foto antiga dos dois, restaurada e na moldura|o doce da infância {ator:dele|dela}, que só uma confeitaria ainda faz]" }
       ]
     },
     "texto": "Sem data nenhuma, você deu a {ator} {presente}. Acertou em cheio: [era exatamente o que {ator:ele|ela} queria e nunca ia pedir|{ator:ele|ela} mostrou para três vizinhos no mesmo dia|{ator:ele|ela} disse que não precisava, e não largou mais].",
