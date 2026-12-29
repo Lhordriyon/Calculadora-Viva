@@ -163,6 +163,8 @@ export interface Ano {
   privacao: boolean;
   /** Quanto o custo do ano passou da renda (saiu da reserva ou do crédito). */
   deficit: number;
+  /** Quem não tem salário vive de bico e do auxílio: o que entrou, o que saiu e o que sobrou (a linha de `trabalho.ts`). */
+  bicos?: { entra: number; auxilio: number; sai: number } | undefined;
 }
 
 /** O que o país faz no bolso neste ano (pais.ts › bolsoDoPais); o que faltar fica no de sempre. */
@@ -229,6 +231,7 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
 
   let privacao = false;
   let deficit = 0;
+  let bicos: Ano['bicos'];
   if (e.idade >= 18) {
     const custoVida = (e.entidades['lugar']?.n['custo_vida'] ?? 1) * custoDaTerra(e);
     const pobre = renda < LINHA_DA_POBREZA;
@@ -245,6 +248,7 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
     fluxos.push({ campo: 'dinheiro', d: liquida - renda, p: 'tesouro', r: liquida < renda ? 'imposto' : 'imposto_mais_baixo' });
     fluxos.push({ campo: 'dinheiro', d: recebido - liquida, p: 'mercado', r: 'bico' });
     fluxos.push({ campo: 'dinheiro', d: auxilio, p: 'tesouro', r: 'auxilio' });
+    if (renda <= 0 && !dono && recebido > 0) bicos = { entra: recebido, auxilio, sai: consumo + Math.max(0, sobra) * gastoDaSobra(e) };
     if (sobra >= 0) {
       const gasto = gastoDaSobra(e);
       n['dinheiro'] += sobra * (1 - gasto);
@@ -277,7 +281,7 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
   if (moraFora(e)) for (const f of fluxos) if (f.p === 'mercado') f.p = 'exterior';
   acertarCaixaDeQuemJoga(e, reg);
   anotarCaixa(reg, 'eu', antes, n, 'economia', fluxos);
-  return { comida, privacao, deficit };
+  return { comida, privacao, deficit, bicos };
 }
 
 export { limiteDeCredito };

@@ -118,7 +118,7 @@
   {
     "id": "telefone_de_longe",
     "onde": "qualquer",
-    "ator": ["mae", "pai", "avo"],
+    "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo"], "repetivel": true, "intervalo": 6,
     "idade": [18, 80],
     "condicoes": { "marcas": ["ator.mora_longe", "ator.doente"], "semMarcas": ["ator.rompido"] },
     "peso": 7,
@@ -150,6 +150,14 @@
         "resultado": {
           "texto": "Você decorou o horário da visita e o nome da enfermeira. {ator} disse que estava tudo bem, todas as noites, no mesmo tom.",
           "efeitos": { "ator.vinculo": -4, "ator.magoa": 4, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Prometer ir no fim do mês",
+        "resumo": "prometeu ir ver {ator.quem} no hospital, de longe",
+        "resultado": {
+          "texto": "{ator} disse que ia esperar, e já perguntou o que você queria comer quando chegasse.",
+          "efeitos": { "marcas": ["ator.prometeu_visita"], "ator.vinculo": 1 }
         }
       }
     ]

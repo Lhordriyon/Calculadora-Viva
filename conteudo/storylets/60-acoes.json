@@ -497,11 +497,30 @@
     "efeitos": { "ator.vinculo": 12, "felicidade": 0.75, "dinheiro": -1800 }
   },
   {
+    "id": "a_visita_prometida",
+    "onde": "qualquer",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "visitar {ator}, enfim",
+    "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo"],
+    "idade": [10, 110],
+    "condicoes": { "marcas": ["ator.prometeu_visita"] },
+    "trechos": {
+      "chegada": [
+        { "se": { "ator.doente": true }, "texto": "{ator} já tinha avisado a enfermeira do sábado." },
+        { "texto": "{ator} já estava em casa, e tinha feito café para dois." }
+      ]
+    },
+    "texto": "Você tinha prometido, e foi. {chegada} [Vocês falaram de tudo, menos do hospital.|A visita de uma hora durou a tarde inteira.|Na saída, {ator} segurou a sua mão um pouco mais.]",
+    "resumo": "cumpriu a visita que prometeu a {ator.quem}",
+    "efeitos": { "ator.vinculo": 11, "ator.confianca": 5, "ator.magoa": -5, "ator.saude": 3, "felicidade": 0.75, "dinheiro": -200, "removerMarcas": ["ator.prometeu_visita"] }
+  },
+  {
     "id": "cuidar_de_doente",
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "cuidar de {ator}",
-    "ator": ["mae", "pai", "avo", "amor", "filho", "amigo"],
+    "ator": ["mae", "pai", "avo", "amor", "filho", "amigo", "irmao"],
     "idade": [12, 110],
     "condicoes": { "ator.doente": true },
     "texto": "Você [dormiu no hospital numa cadeira dura|levou {ator} em todas as consultas|aprendeu o nome de cada remédio e a hora de cada um]. [Cuidar cansa, e ninguém dá medalha por isso.|O corredor do hospital virou caminho de casa.|{ator} reclamou da comida e agradeceu a companhia.]",

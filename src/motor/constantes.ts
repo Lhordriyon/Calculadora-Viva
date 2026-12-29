@@ -83,6 +83,9 @@ export type ContaDeFora = (typeof CONTAS_DE_FORA)[number];
 /** As contas do país (moeda.ts): entidades com saldo, do lado de lá de todo dinheiro que vem de fora da vida. */
 export const CONTAS = ['mercado', 'banco', 'tesouro', 'bc', 'exterior'] as const;
 /** Os setores da economia (os de mundo.json › setores): cada um tem o seu mercado, com o ciclo de oferta e procura (negocio.ts). */
+/** As áreas da faculdade (o curso com nome, como Computação, é da área tecnologia). */
+export const CURSOS = ['saude', 'tecnologia', 'educacao', 'negocios', 'engenharia', 'artes'] as const;
+
 export const SETORES = ['comercio', 'servicos', 'industria', 'construcao', 'agro', 'tecnologia', 'saude', 'educacao', 'publico', 'transporte', 'financas', 'cultura'] as const;
 export type Conta = (typeof CONTAS)[number];
 /** Contraparte de uma mudança de dinheiro: uma entidade da vida, uma conta de fora ou a reavaliação (preço que mudou). */

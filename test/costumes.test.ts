@@ -10,7 +10,7 @@ import { passo, viverAteOFim } from './apoio.ts';
 const c = carregarConteudo();
 const vidas: EstadoVida[] = [];
 beforeAll(() => {
-  for (let s = 1; s <= 30; s++) {
+  for (let s = 1; s <= 60; s++) {
     const e = nascer(c, { semente: s * 31, ano: 2026 });
     viverAteOFim(e, c, s, 'aleatoria');
     vidas.push(e);
@@ -32,7 +32,7 @@ describe('o costume', () => {
       expect(a!.ref).not.toBe(b!.ref);
       expect(h.texto).toContain(textoDasEscolhas([a!, b!]));
     }
-    expect(cenas).toBeGreaterThan(40);
+    expect(cenas).toBeGreaterThan(80);
   });
 
   it('nenhuma escolha é lembrada duas vezes por estas cenas', () => {
@@ -57,7 +57,7 @@ describe('o costume', () => {
     for (const k of COSTUMES) expect(escolhasQueVoltam(e, k)).toBeNull();
   });
 
-  it('em trinta vidas, cada vida ouve pelo menos duas vezes, em média, o que fez de si', () => {
+  it('em sessenta vidas, cada vida ouve pelo menos duas vezes, em média, o que fez de si', () => {
     expect(vidas.reduce((n, e) => n + e.historico.filter((h) => h.cobra).length, 0) / vidas.length).toBeGreaterThan(2);
   });
 });

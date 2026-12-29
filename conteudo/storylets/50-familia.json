@@ -671,10 +671,10 @@
   },
   {
     "id": "luto",
-    "tipo": "npc",
-    "ator": ["mae", "pai", "avo", "amigo", "amor", "filho"],
-    "idade": [10, 110],
-    "condicoes": { "marcaHa": [{ "marca": "ator.faleceu", "max": 0 }] },
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": ["avo", "amigo", "irmao", "amor"],
+    "condicoes": { "ator.vivo": false },
     "tensao": 3,
     "texto": "O velório de {ator} [encheu a casa|teve mais gente do que cadeira|teve a música que {ator:ele|ela} pediu]. [Depois, ficou o silêncio e um monte de coisas para decidir.|Depois, ficaram os papéis, as plantas e um telefone que ninguém mais atende.|Na volta, a casa parecia maior.]",
     "resumo": "perdeu {ator.quem}",
@@ -708,6 +708,16 @@
           "texto": "Toda quinta, cinquenta minutos. Você aprendeu que saudade não se resolve, se carrega melhor.",
           "repete": "De volta à terapia de quinta, com outro nome na conversa.",
           "efeitos": { "agendar": [{"evento": "o_nome_dito_rindo", "em": [1, 2]}], "felicidade": 2.5, "dinheiro": -2400 }
+        }
+      },
+      {
+        "texto": "Ligar para quem também gostava {ator:dele|dela}",
+        "resumo": "ligou para quem também gostava de {ator}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "A ligação durou duas horas. Cada um tinha uma história de {ator} que o outro não conhecia.",
+          "repete": "Mais uma ligação comprida. A lista de quem ligar está ficando curta.",
+          "efeitos": { "felicidade": 1.5, "mae.vinculo": 3, "pai.vinculo": 3 }
         }
       }
     ]

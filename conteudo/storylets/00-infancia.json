@@ -37,8 +37,8 @@
       {
         "texto": "\"Vó\"",
         "resumo": "disse \"vó\" antes de \"mamãe\" e ganhou a avó para sempre",
-        "condicoes": { "avo.vivo": true, "algumaMarca": ["avo.mora_junto", "criado_pela_vo"] },
-        "bloqueio": "a vó não mora perto",
+        "condicoes": { "avo.vivo": true, "avo.mora_longe": false },
+        "bloqueio": "a vó mora longe",
         "resultado": {
           "texto": "A vó {avo} ganhou o bolão e não deixou ninguém esquecer. O pudim foi dela, e {o neto|a neta}, também.",
           "efeitos": { "avo.vinculo": 8, "felicidade": 2 }

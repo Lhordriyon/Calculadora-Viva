@@ -17,9 +17,12 @@ import type { Conteudo } from './conteudo.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { faseDe, tendenciaDe, taxaDaPopulacao, type Momento } from './pais.ts';
 import { patrimonioDe, patrimonioTotal } from './campos.ts';
-import { somar } from './livro.ts';
+import { contexto } from './contexto.ts';
+import type { Ano } from './economia.ts';
+import { lancar, novaEntrada, somar } from './livro.ts';
 import { ANOS_DE_RESERVA, CHANCE_APERTO_NEGOCIO, DEMISSAO_JOGADOR, fatorDoChefe, fatorDoNome, IDADE_APOSENTADORIA, VARIACAO_NEGOCIO } from './regras.ts';
-import { aleatorio, normal } from './rng.ts';
+import { aleatorio, normal, sortear } from './rng.ts';
+import { capitalizar, formatarDinheiro, renderizar } from './texto.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
 /** A entrada que trouxe a fase atual do país (para ser causa do que ela provoca); null no normal. */
@@ -88,6 +91,33 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
 }
 
 /** O padrão de vida comendo a reserva: déficit no ano e reserva para menos de ANOS_DE_RESERVA anos. */
+/** De quantos em quantos anos a linha dos bicos volta, até que idade ela vale, e a fortuna de quem já não vive disso. */
+const BICOS = { intervalo: 12, idade: 65, patrimonio: 150_000 } as const;
+
+/**
+ * Quem não tem salário vive de bico (e do auxílio), e a conta diz isso: de onde veio o dinheiro, quanto custou o ano e o
+ * que sobrou. Uma vez quando a fase começa, e de novo se ela volta. Antes, o patrimônio subia na faculdade sem ninguém
+ * saber de onde (I-326).
+ */
+export function linhaDosBicos(e: EstadoVida, c: Conteudo, bicos: Ano['bicos']): void {
+  if (!bicos || e.idade >= BICOS.idade || patrimonioDe(e.entidades['eu']!) > BICOS.patrimonio) return;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano > e.ano - BICOS.intervalo; i--) if (e.historico[i]!.ref === 'regra:bicos') return;
+  const ac = c.mundo.acontecimentos['bicos'];
+  if (!ac) return;
+  const entra = bicos.entra + bicos.auxilio;
+  const resto = entra - bicos.sai;
+  const ctx = contexto(e, {
+    textos: {
+      entra: formatarDinheiro(entra),
+      donde: bicos.auxilio >= 1 ? 'de bico e de auxílio' : 'de bico',
+      sai: formatarDinheiro(bicos.sai),
+      resto: Math.abs(resto) < 100 ? 'não sobrou nada' : resto > 0 ? `sobraram ${formatarDinheiro(resto)}` : `faltaram ${formatarDinheiro(-resto)}`,
+    },
+    trechos: ac.trechos,
+  });
+  lancar(e, { ...novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:bicos', texto: capitalizar(renderizar(sortear(e.rng, ac.textos), ctx)).trim() }), resumo: renderizar(ac.resumo, ctx) }, []);
+}
+
 export function regraDoPadrao(e: EstadoVida, c: Conteudo, deficit: number): void {
   const padrao = e.entidades['eu']!.q['padrao_alto'];
   if (!padrao || deficit <= 0) return;

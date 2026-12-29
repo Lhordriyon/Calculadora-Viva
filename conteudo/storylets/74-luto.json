@@ -1,0 +1,428 @@
+[
+  {
+    "id": "luto_cedo",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": ["mae", "pai", "avo", "irmao"],
+    "condicoes": { "ator.vivo": false },
+    "tensao": 3,
+    "trechos": {
+      "abertura": [
+        { "se": { "idade": { "max": 9 } }, "texto": "Disseram que {ator} foi viajar. Depois disseram a verdade. A casa encheu de gente falando baixo, e todo mundo passou a mão na sua cabeça." },
+        { "se": { "ator.magoa": { "min": 30 } }, "texto": "Vocês tinham brigado. No velório de {ator}, disseram que você era forte, e você só pensava na última coisa que tinha dito." },
+        { "texto": "No velório de {ator}, todo mundo disse que você era forte. Na segunda-feira, a escola continuava no mesmo lugar, com prova marcada." }
+      ]
+    },
+    "texto": "{abertura}",
+    "resumo": "perdeu {ator.quem} muito cedo",
+    "escolhas": [
+      {
+        "texto": "Dormir com uma roupa {ator:dele|dela}",
+        "resumo": "dormiu meses com uma roupa de {ator.quem}",
+        "resultado": {
+          "texto": "O cheiro durou até o fim do mês. A roupa ficou, dobrada embaixo do travesseiro.",
+          "repete": "De novo uma roupa embaixo do travesseiro.",
+          "efeitos": { "felicidade": 2, "agendar": [{ "evento": "o_que_ficou_no_armario", "em": [5, 10] }] }
+        }
+      },
+      {
+        "texto": "Cuidar de quem ficou",
+        "resumo": "cuidou da casa depois da morte de {ator.quem}",
+        "costume": "presente",
+        "condicoes": { "idade": { "min": 8 } },
+        "bloqueio": "você ainda não alcança o fogão",
+        "resultado": {
+          "texto": "Você aprendeu a fazer arroz, a perguntar se todo mundo tinha comido e a chorar no banho, que é onde ninguém escuta.",
+          "repete": "Você já sabia fazer o arroz. Ninguém devia ter prática nisso.",
+          "efeitos": { "felicidade": -1, "mae.vinculo": 6, "pai.vinculo": 6, "agendar": [{ "evento": "o_luto_que_esperou", "em": [6, 14] }] }
+        }
+      },
+      {
+        "texto": "Contar para a professora",
+        "resumo": "contou para a professora que {ator.quem} tinha morrido",
+        "resultado": {
+          "texto": "Ela não disse nada. Deixou você apagar a lousa todos os dias, até o fim do ano.",
+          "repete": "Era outra professora. Ela puxou uma cadeira para perto da sua.",
+          "efeitos": { "felicidade": 2.5, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Fingir que está tudo bem",
+        "resumo": "fingiu que estava tudo bem depois da morte de {ator.quem}",
+        "resultado": {
+          "texto": "Ninguém perguntou duas vezes. Você pegou prática nisso, e prática demora a passar.",
+          "efeitos": { "felicidade": -1.5, "agendar": [{ "evento": "o_luto_que_esperou", "em": [3, 9] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "luto_de_quem_te_criou",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": ["mae", "pai"],
+    "condicoes": { "ator.vivo": false },
+    "tensao": 3,
+    "trechos": {
+      "abertura": [
+        { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês não estavam se falando direito, e no velório todo mundo sabia. {ator} deixou uma casa cheia, uma pasta de documentos e um assunto pela metade." },
+        { "se": { "marcas": ["mora_fora"] }, "texto": "O voo chegou a tempo do enterro de {ator}, por pouco. Depois, sobrou a casa: a geladeira ligada, os óculos {ator:dele|dela} em cima da mesa e um telefone que ainda tocava." },
+        { "texto": "Depois do velório de {ator}, sobrou a casa: [a geladeira cheia|o rádio na mesma estação|o café comprado para o mês inteiro], os óculos {ator:dele|dela} em cima da mesa e um telefone que ainda tocava." }
+      ]
+    },
+    "texto": "{abertura}",
+    "resumo": "enterrou {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Arrumar tudo devagar, gaveta por gaveta",
+        "resumo": "arrumou a casa de {ator.quem} gaveta por gaveta",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Levou três semanas. Numa lata de biscoito, você achou [o seu primeiro dente|todos os seus boletins|um bilhete seu, com erro de português].",
+          "repete": "Outra casa, outras gavetas. Desta vez, você sabia que a lata de biscoito era a última.",
+          "efeitos": { "felicidade": 2, "dinheiro": -800, "agendar": [{ "evento": "o_que_ficou_no_armario", "em": [2, 6] }] }
+        }
+      },
+      {
+        "texto": "Chamar a família para dividir as lembranças",
+        "resumo": "dividiu com a família as coisas de {ator.quem}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ninguém quis a louça boa, e todo mundo quis a mesma foto. Tiraram cópia.",
+          "repete": "A mesma mesa, com uma cadeira a menos.",
+          "efeitos": { "felicidade": 1, "irmao.vinculo": 6, "mae.vinculo": 4, "pai.vinculo": 4 }
+        }
+      },
+      {
+        "texto": "Voltar ao trabalho na segunda",
+        "resumo": "voltou ao trabalho na segunda depois de enterrar {ator.quem}",
+        "costume": "trabalho",
+        "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
+        "bloqueio": "não há trabalho onde se esconder",
+        "resultado": {
+          "texto": "Você não parou um dia. A casa ficou fechada, com a conta de luz chegando no nome {ator:dele|dela}.",
+          "repete": "De novo a segunda-feira, de novo a casa fechada. O luto já sabia o caminho.",
+          "efeitos": { "felicidade": -0.5, "dinheiro": 3000, "saude": -0.5, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }
+        }
+      },
+      {
+        "texto": "Procurar terapia",
+        "resumo": "procurou terapia depois da morte de {ator.quem}",
+        "condicoes": { "dinheiro": { "min": 2400 } },
+        "bloqueio": "terapia não cabe no orçamento agora",
+        "resultado": {
+          "texto": "Toda quinta, cinquenta minutos. Na primeira, você falou do trabalho. Na sexta, falou de {ator}.",
+          "repete": "De volta à cadeira de quinta. Desta vez, você falou de {ator} já no primeiro dia.",
+          "efeitos": { "felicidade": 2.5, "dinheiro": -2400, "agendar": [{ "evento": "o_nome_dito_rindo", "em": [1, 2] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "luto_do_par",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": ["amor"],
+    "condicoes": { "ator.vivo": false },
+    "tensao": 3,
+    "trechos": {
+      "abertura": [
+        { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês andavam dormindo de costas um para o outro. Na volta do enterro de {ator}, a cama ficou com um lado só, e era o seu." },
+        { "texto": "Na volta do enterro de {ator}, a casa tinha [duas escovas de dente, dois travesseiros e uma pessoa|dois pratos no escorredor e uma pessoa|dois casacos atrás da porta e uma pessoa]." }
+      ]
+    },
+    "texto": "{abertura}",
+    "resumo": "enterrou {ator}",
+    "escolhas": [
+      {
+        "texto": "Deixar tudo no lugar",
+        "resumo": "deixou no lugar as coisas de {ator}",
+        "resultado": {
+          "texto": "A escova ficou lá até o outro ano. Quem visitava via, e ninguém comentou.",
+          "repete": "Você deixou tudo no lugar outra vez. A casa já sabia como era.",
+          "efeitos": { "felicidade": 1, "agendar": [{ "evento": "o_que_ficou_no_armario", "em": [1, 3] }] }
+        }
+      },
+      {
+        "texto": "Doar as roupas no mesmo mês",
+        "resumo": "doou as roupas de {ator} no mesmo mês",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Meses depois, no ponto, alguém usava o casaco azul. Você deixou o ônibus passar e esperou o próximo.",
+          "efeitos": { "felicidade": 0.5, "eu.popularidade": 2 }
+        }
+      },
+      {
+        "texto": "Se jogar no trabalho",
+        "resumo": "se jogou no trabalho depois de enterrar {ator}",
+        "costume": "trabalho",
+        "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
+        "bloqueio": "não há trabalho onde se esconder",
+        "resultado": {
+          "texto": "Você saía cedo e voltava tarde, para encontrar a casa já dormindo.",
+          "efeitos": { "felicidade": -1, "dinheiro": 3000, "saude": -1, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }
+        }
+      },
+      {
+        "texto": "Procurar um grupo de quem também ficou",
+        "resumo": "entrou num grupo de quem também ficou só",
+        "resultado": {
+          "texto": "Toda terça, oito cadeiras em roda. Na quarta semana, você riu, e ninguém estranhou.",
+          "repete": "A mesma roda, e você já sabia onde ficava o café.",
+          "efeitos": { "felicidade": 2.5, "amigo.vinculo": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "luto_do_filho",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": ["filho"],
+    "condicoes": { "ator.vivo": false },
+    "tensao": 3,
+    "trechos": {
+      "abertura": [
+        { "se": { "ator.idade": { "max": 17 } }, "texto": "Não existe palavra para quem perde um filho. O quarto de {ator} está do jeito que {ator:ele|ela} deixou, com a cama por fazer." },
+        { "se": { "ator.magoa": { "min": 35 } }, "texto": "Não existe palavra para quem perde um filho, nem para quem perde brigado. A última mensagem de {ator} ainda está sem resposta." },
+        { "texto": "Não existe palavra para quem perde um filho. No velório de {ator}, ninguém sabia o que dizer, e quase todo mundo disse alguma coisa." }
+      ]
+    },
+    "texto": "{abertura}",
+    "resumo": "enterrou {ator.quem}",
+    "escolhas": [
+      {
+        "texto": "Falar o nome {ator:dele|dela} todos os dias",
+        "resumo": "falou o nome de {ator} todos os dias",
+        "resultado": {
+          "texto": "No começo, as pessoas mudavam de assunto. Depois, passaram a contar histórias {ator:dele|dela} para você.",
+          "efeitos": { "felicidade": 2.5, "amor.vinculo": 5 }
+        }
+      },
+      {
+        "texto": "Ajudar outra família que passa por isso",
+        "resumo": "ajudou outra família depois da morte de {ator}",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Você não levou conselho. Levou café e sentou do lado, que era o que tinha faltado na sua vez.",
+          "efeitos": { "felicidade": 1.5, "eu.popularidade": 3 }
+        }
+      },
+      {
+        "texto": "Se jogar no trabalho",
+        "resumo": "se jogou no trabalho depois da morte de {ator}",
+        "costume": "trabalho",
+        "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
+        "bloqueio": "não há trabalho onde se esconder",
+        "resultado": {
+          "texto": "Na firma, ninguém sabia olhar para você. Você aproveitou para não olhar para ninguém.",
+          "efeitos": { "felicidade": -2, "dinheiro": 3000, "saude": -1, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }
+        }
+      },
+      {
+        "texto": "Procurar terapia",
+        "resumo": "procurou terapia depois da morte de {ator}",
+        "condicoes": { "dinheiro": { "min": 2400 } },
+        "bloqueio": "terapia não cabe no orçamento agora",
+        "resultado": {
+          "texto": "Nas três primeiras quintas, você não disse nada. Na quarta, disse o nome {ator:dele|dela}.",
+          "efeitos": { "felicidade": 2.5, "dinheiro": -2400, "agendar": [{ "evento": "o_nome_dito_rindo", "em": [2, 5] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "luto_de_quem_estava_longe",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": ["irmao", "avo", "mae", "pai"],
+    "condicoes": { "ator.vivo": false },
+    "tensao": 3,
+    "trechos": {
+      "abertura": [
+        { "se": { "ator.ausente": true }, "texto": "{ator} foi embora quando você ainda era criança. A notícia chegou por uma prima, com o endereço do velório e um “achei que você devia saber”." },
+        { "se": { "ator.magoa": { "min": 30 } }, "texto": "A última conversa com {ator} tinha acabado em briga. A notícia veio por outra pessoa, com cuidado, como se você pudesse quebrar." },
+        { "texto": "Você e {ator} se falavam no aniversário, e nem sempre. [Quem ligou para contar precisou dizer o sobrenome.|A notícia chegou no meio de uma reunião.|Na foto do velório, você reconheceu a camisa antes do rosto.]" }
+      ]
+    },
+    "texto": "{abertura}",
+    "resumo": "perdeu {ator.quem}, com quem mal falava",
+    "escolhas": [
+      {
+        "texto": "Ir ao velório e sentar no fundo",
+        "resumo": "foi ao velório de {ator.quem} e sentou no fundo",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Alguém contou que {ator} falava de você. Você quis perguntar o quê, e não perguntou.",
+          "repete": "De novo a última fileira. Desta vez, guardaram o lugar.",
+          "efeitos": { "dinheiro": -300, "felicidade": 1, "mae.vinculo": 4, "pai.vinculo": 4 }
+        }
+      },
+      {
+        "texto": "Mandar uma coroa de flores",
+        "resumo": "mandou flores para o velório de {ator.quem}",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "A floricultura pediu uma frase para a faixa. Você ditou só o seu nome.",
+          "efeitos": { "dinheiro": -400, "felicidade": -1, "agendar": [{ "evento": "o_luto_que_esperou", "em": [2, 8] }] }
+        }
+      },
+      {
+        "texto": "Ligar para quem você ainda pode ligar",
+        "resumo": "ligou para quem ainda podia depois da morte de {ator.quem}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você abriu a agenda e foi descendo. A terceira pessoa perguntou se tinha acontecido alguma coisa.",
+          "efeitos": { "felicidade": 1, "amigo.vinculo": 5, "mae.vinculo": 5, "pai.vinculo": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_hora_da_visita",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 3,
+    "ator": ["mae", "pai", "avo", "irmao", "filho", "amigo"],
+    "condicoes": { "marcas": ["ator.doente"], "semMarcas": ["ator.rompido"] },
+    "tensao": 2,
+    "trechos": {
+      "abertura": [
+        { "se": { "idade": { "max": 17 } }, "texto": "{ator.quem} está no hospital. A visita é das três às quatro, e a sua última aula acaba às cinco." },
+        { "se": { "ator.magoa": { "min": 30 } }, "texto": "{ator.quem} está internad{ator:o|a}. Vocês não andam bem, e mesmo assim alguém achou que você devia saber." },
+        { "texto": "{ator.quem} está internad{ator:o|a}. [A visita é das três às quatro, em dia de semana.|A família combinou quem vai em cada dia, e o sábado está vazio.|O quarto é o 214, e a cadeira do lado está vazia.|Pela voz no telefone, é sério. Pela conversa, não é nada.]" }
+      ]
+    },
+    "texto": "{abertura}",
+    "resumo": "soube que {ator.quem} estava no hospital",
+    "escolhas": [
+      {
+        "texto": "Ir na próxima visita",
+        "resumo": "foi visitar {ator.quem} no hospital",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você levou [laranja|uma revista de palavras cruzadas|o travesseiro de casa]. {ator} contou a mesma história duas vezes, e você riu nas duas.",
+          "repete": "Você já sabia o caminho, o andar e o nome da enfermeira. {ator} já sabia que você vinha.",
+          "efeitos": { "dinheiro": -150, "ator.vinculo": 8, "ator.saude": 3, "ator.magoa": -6, "felicidade": 0.5 }
+        }
+      },
+      {
+        "texto": "Ligar toda noite",
+        "resumo": "ligou toda noite para {ator.quem} no hospital",
+        "resultado": {
+          "texto": "Você ligou às oito, todas as noites. {ator} já atendia dizendo o seu nome.",
+          "efeitos": { "ator.vinculo": 2, "ator.saude": 1 }
+        }
+      },
+      {
+        "texto": "Prometer ir no fim de semana",
+        "resumo": "prometeu visitar {ator.quem} no hospital",
+        "resultado": {
+          "texto": "{ator} disse que ia esperar, e perguntou se você ainda gosta de bolo de fubá.",
+          "efeitos": { "marcas": ["ator.prometeu_visita"], "ator.vinculo": 1 }
+        }
+      },
+      {
+        "texto": "Dizer que não vai dar",
+        "resumo": "disse a {ator.quem} que não ia dar para visitar",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "{ator} disse que entendia a sua correria. Entendia, e contou os dias.",
+          "efeitos": { "ator.magoa": 12, "ator.confianca": -6, "ator.vinculo": -4, "marcas": ["ator.nao_apareceu"] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_cria_voce_agora",
+    "apenasAgendado": true,
+    "condicoes": { "idade": { "max": 17 }, "semMarcas": ["casa_nova"] },
+    "tensao": 3,
+    "trechos": {
+      "abertura": [
+        { "se": { "idade": { "max": 7 } }, "texto": "Os adultos conversaram na cozinha, com a porta fechada. Era sobre você: quem ia ficar com quem, e em que quarto." },
+        { "texto": "Na reunião da família, falaram de você como se você não estivesse na sala. Faltava decidir onde você ia morar. Aí alguém perguntou o que você achava." }
+      ]
+    },
+    "texto": "{abertura}",
+    "resumo": "ficou sem quem cuidasse de você em casa",
+    "escolhas": [
+      {
+        "texto": "Ir morar com a vó",
+        "resumo": "foi morar com a vó depois de ficar sem os pais",
+        "condicoes": { "avo.vivo": true, "avo.mora_longe": false },
+        "bloqueio": "a vó não está por perto para isso",
+        "resultado": {
+          "texto": "A vó {avo} liberou a gaveta de cima e nunca mais comprou pão para uma pessoa só.",
+          "efeitos": { "felicidade": 3, "avo.vinculo": 10, "marcas": ["casa_nova", "criado_pela_vo", "avo.mora_junto"] }
+        }
+      },
+      {
+        "texto": "Ficar com quem é mais velho em casa",
+        "resumo": "ficou em casa, com quem já era maior de idade",
+        "condicoes": { "irmaos": { "min": 1 }, "irmao.vivo": true, "irmao.idade": { "min": 18 } },
+        "bloqueio": "ninguém em casa é maior de idade",
+        "resultado": {
+          "texto": "{irmao} trocou o turno, aprendeu a fazer marmita e a assinar bilhete da escola. A assinatura nunca ficou boa.",
+          "efeitos": { "felicidade": 2, "irmao.vinculo": 12, "marcas": ["casa_nova"] }
+        }
+      },
+      {
+        "texto": "Ir para a casa da tia",
+        "resumo": "foi morar com a tia depois de ficar sem os pais",
+        "resultado": {
+          "texto": "Três primos, um banheiro e um colchão que de dia era sofá. Quando o seu nome entrou na lista da louça, você soube que era da casa.",
+          "efeitos": { "felicidade": 1.5, "eu.popularidade": 1, "marcas": ["casa_nova"] }
+        }
+      },
+      {
+        "texto": "Ficar com a vizinha que tem a chave",
+        "resumo": "foi criad{o|a} pela vizinha que tinha a chave de casa",
+        "resultado": {
+          "texto": "Ela não era da família. Assinou o papel no fórum com a mão tremendo e fez bolo na volta.",
+          "efeitos": { "felicidade": 2, "inteligencia": 1, "marcas": ["casa_nova"] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_casa_que_te_recebeu",
+    "idade": [21, 55],
+    "peso": 9,
+    "condicoes": { "marcas": ["casa_nova"] },
+    "texto": "A casa que te recebeu quando você ficou só está com [infiltração no teto da sala|a geladeira amarrada com barbante|o telhado pedindo para cair]. Ninguém pediu nada. Só comentaram, olhando para outro lado.",
+    "resumo": "soube que a casa que te recebeu precisava de conserto",
+    "escolhas": [
+      {
+        "texto": "Pagar o conserto inteiro",
+        "resumo": "pagou o conserto da casa que te recebeu",
+        "costume": "presente",
+        "condicoes": { "dinheiro": { "min": 5000 } },
+        "bloqueio": "o conserto custa uns R$ 5 mil",
+        "resultado": {
+          "texto": "Quiseram devolver em prestações. Você disse que já tinha recebido adiantado, faz muito tempo.",
+          "efeitos": { "dinheiro": -5000, "felicidade": 4, "avo.vinculo": 6, "irmao.vinculo": 6 }
+        }
+      },
+      {
+        "texto": "Ir lá no domingo e pôr a mão na massa",
+        "resumo": "consertou no domingo a casa que te recebeu",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ficou torto, e ficou bom. No almoço, o seu lugar na mesa era o mesmo de antes.",
+          "efeitos": { "dinheiro": -400, "felicidade": 3, "saude": -0.5, "avo.vinculo": 5, "irmao.vinculo": 5 }
+        }
+      },
+      {
+        "texto": "Fingir que não entendeu",
+        "resumo": "fingiu não entender que a casa que te recebeu precisava de ajuda",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Mudaram de assunto na hora, com muita educação. Foi a educação que ficou na sua cabeça.",
+          "efeitos": { "felicidade": -2.5, "avo.vinculo": -4, "irmao.vinculo": -6 }
+        }
+      }
+    ]
+  }
+]

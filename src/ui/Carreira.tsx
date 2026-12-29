@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { Cidade } from './Cidade.tsx';
 import { esferas, proximaConquista, type Esfera } from '../motor/influencia.ts';
 import { Folha } from './Folha.tsx';
-import { carreiraDe, chanceDeEntrar, faixaDeIdade, nomeDoCargo, noGenero, salarioDoCargo } from '../motor/carreira.ts';
+import { carreiraDe, chanceDeEntrar, pesoDoDiploma, faixaDeIdade, nomeDoCargo, noGenero, salarioDoCargo } from '../motor/carreira.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { DefCargo, DefCarreira } from '../motor/esquema.ts';
@@ -116,7 +116,7 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
         <div class="confirmar">
           <p>
             <b>{noGenero(sel.k.nome, g)}</b>: {porMes(salarioDoCargo(sel.k, 0))} no começo, até {porMes(sel.k.salario[1])} como {noGenero(sel.k.cargos.at(-1)!, g)}.
-            {sel.motivo ? ` Agora não: ${sel.motivo}.` : ` ${aFila(vida, sel.k)}Chance de passar: ${pct(chanceDeEntrar(vida, sel.k))}.`}
+            {sel.motivo ? ` Agora não: ${sel.motivo}.` : ` ${aFila(vida, sel.k)}Chance de passar: ${pct(chanceDeEntrar(vida, sel.k))}.${pesoDoDiploma(vida, sel.k) > 1 ? ` O seu diploma${nomeDoCurso(vida) ? ` de ${nomeDoCurso(vida)}` : ''} é da área e põe você na frente de quem não tem.` : ''}`}
             {ondeAbreMais(vida, conteudo, sel.k) ? ` Esse ramo é bem mais forte em ${ondeAbreMais(vida, conteudo, sel.k)}.` : ''}
           </p>
           <div class="escolhas-origem">

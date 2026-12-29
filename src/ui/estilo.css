@@ -864,22 +864,23 @@ button {
   color: var(--texto-suave);
 }
 
-/* O balanço do ano (o patrimônio, os aluguéis) é contexto, não acontecimento: uma linha pequena e neutra. */
-.entrada .balanco {
-  margin-top: 6px;
+/* As contas do ano são contexto, não acontecimento: uma linha pequena e neutra, acima da primeira cena, fora do cartão dela. */
+.ano > .balanco {
+  grid-column: 1 / -1;
+  margin: 0 0 -4px 52px;
   color: var(--texto-suave);
   font-size: 13px;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
 
-.entrada .balanco .ruim {
+.ano > .balanco .ruim {
   color: var(--ruim);
 }
 
 /* Uma linha só: na faixa estreita, fica o patrimônio, e o resto (os aluguéis) está no extrato da folha Dinheiro. */
 @container vida (max-width: 24em) {
-  .entrada .balanco .extra {
+  .ano > .balanco .extra {
     display: none;
   }
 }

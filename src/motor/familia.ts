@@ -19,6 +19,7 @@ import { GESTOR, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
+import { agendarLuto, agendarVisita, jeitoDeMorrer } from './luto.ts';
 import type { Conteudo } from './conteudo.ts';
 import { AMIGOS, EXES, FILHOS, IRMAOS, MAX_FILHOS, ehAmigo, ehEx, ehFilho, ehIrmao, papelBase, type Visao } from './constantes.ts';
 import { contexto } from './contexto.ts';
@@ -62,7 +63,6 @@ import {
   RETORNO_VINCULO,
   PAQUERA_AMOR,
   PERDA_DO_PATRIMONIO,
-  VINCULO_DA_FALTA,
   VINCULO_DA_VONTADE,
   chanceDeAmor,
   chanceDoNamoroEsfriar,
@@ -186,6 +186,8 @@ function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): 
   const qual = (en.n['magoa'] ?? 0) >= MAGOA_REMORSO ? 'magoa' : longe ? 'longe' : (en.n['vinculo'] ?? 0) >= 55 ? 'perto' : null;
   const ctx = contexto(e, { ator: papel });
   const partes = qual ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual === 'perto' && en.q['mora_longe'] ? 'de_longe' : qual]), ctx)] : [];
+  // A visita que você prometeu e não deu tempo.
+  if (en.q['prometeu_visita']) partes.push(capitalizar(renderizar(sortear(e.rng, c.mundo.despedidas.promessa), ctx)));
   // A vontade que ficou guardada também fica dita.
   const vontade = c.mundo.vontades.find((v) => (en.q[v.id]?.v ?? 0) > 0);
   if (vontade) partes.push(capitalizar(renderizar(vontade.nunca, ctx)));
@@ -193,15 +195,19 @@ function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): 
 }
 
 /**
- * A falta: alguém próximo passou o ano doente, e quem joga não apareceu (nenhum storylet com a pessoa no ano, e
- * vocês não moram juntos). Vira entrada visível, com a doença como causa: a mágoa sobe (quem ama mais, espera mais),
- * a confiança cai, e a pessoa guarda a falta (`nao_apareceu`), que vira a lembrança ruim. Uma vez por doença.
+ * A falta: quem adoeceu longe de casa perguntou se você vinha (luto.ts › agendarVisita), você prometeu, e o ano virou sem
+ * vocês se verem. Vira entrada visível, com a promessa de causa: a mágoa sobe (quem ama mais, espera mais), a confiança
+ * cai, e a pessoa guarda a falta (`nao_apareceu`), que vira a lembrança ruim. Quem não foi perguntado não falta.
  */
-function faltaNoAno(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, longe: number, doente: Qualidade | undefined): void {
-  if (!doente || doente.v <= 0 || doente.idade >= e.idade || longe === 0 || convivem(e, papel, en)) return;
-  if ((en.n['vinculo'] ?? 0) < VINCULO_DA_FALTA || en.q['ausente'] || en.q['rompido']) return;
-  const ja = en.q['nao_apareceu'];
-  if (ja && ja.v > 0 && ja.idade >= doente.idade) return;
+function promessaNoAno(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, regAno: Mudanca[]): void {
+  const promessa = en.q['prometeu_visita'];
+  if (!promessa || promessa.v <= 0 || promessa.ano >= e.ano) return;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano >= promessa.ano; i--) {
+    const h = e.historico[i]!;
+    // Qualquer encontro depois da promessa a cumpre: a cena com a pessoa ou a visita que você escolheu na ficha do ano.
+    if (h.id > (promessa.causa ?? 0) && h.ator === papel && (h.escolha || h.tipo === 'acao')) return void perder(e, regAno, papel, 'prometeu_visita', 'relacao');
+  }
+  const causa = promessa.causa;
   acontecer(
     e,
     c,
@@ -211,10 +217,11 @@ function faltaNoAno(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, lon
       somar(e, reg, papel, 'magoa', MAGOA_DA_FALTA + (en.n['vinculo'] ?? 0) * 0.12);
       somar(e, reg, papel, 'confianca', -CONFIANCA_DA_FALTA);
       somar(e, reg, papel, 'vinculo', -4);
+      perder(e, reg, papel, 'prometeu_visita');
       ganhar(e, reg, papel, 'nao_apareceu', id);
     },
     {},
-    doente.causa === null ? [] : [doente.causa],
+    causa === null ? [] : [causa],
   );
 }
 
@@ -300,6 +307,7 @@ export function regrasDosPersonagens(
   regAno: Mudanca[],
   fase: Pick<Momento, 'desemprego' | 'retorno'> = { desemprego: 1, retorno: 0 },
   idDoAno: number | null = null,
+  memoria?: MemoriaJogador,
 ): void {
   const eu = e.entidades['eu']!;
   const lugar = e.entidades['lugar'];
@@ -319,8 +327,6 @@ export function regrasDosPersonagens(
     const traco = c.tracos.get(en.t['traco'] ?? '');
     const setor = c.setores.get(en.t['setor'] ?? '');
     const fatorDoenca = traco?.doenca ?? 1;
-    // A doença do ano que passou (a cura deste ano não apaga a falta de quem não apareceu).
-    const doenteNoAno = en.q['doente'];
 
     // ---- saúde, doença, morte
     const deriva = derivaSaude(papel === 'pet' ? idade * 6 : idade, en.n['saude'] ?? 70);
@@ -337,6 +343,7 @@ export function regrasDosPersonagens(
             somar(e, reg, papel, 'saude', -DOENCA_QUEDA);
             somar(e, reg, 'eu', 'felicidade', -(en.n['vinculo'] ?? 50) * 0.04);
           });
+          agendarVisita(e, c, papel, en, en.q['doente']!.causa!);
         }
       } else if (en.q['doente'] && aleatorio(e.rng) < CHANCE_CURA) {
         // A cura de quem está longe (o irmão, o ex) ou é do trabalho não vira notícia: a doença virou, e a falta, se houve, também.
@@ -364,12 +371,12 @@ export function regrasDosPersonagens(
     if (aleatorio(e.rng) < risco) {
       // O jeito de morrer combina com a idade (a do bicho conta em anos de gente).
       const idadeGente = papel === 'pet' ? idade * 6 : idade;
-      const jeitos = c.mundo.mortesPersonagem.filter((m) => !m.idade || (idadeGente >= m.idade[0] && idadeGente <= m.idade[1]));
       // A epidemia só assina a morte na parte do risco que ela trouxe, e aí quem a causou também é a causa desta.
       const peste = papel === 'pet' ? 1 : riscoDaEpidemia(e, en);
       const daPeste = peste > 1 && aleatorio(e.rng) < 1 - 1 / peste;
       const origem = daPeste ? lugar?.q['epidemia']?.causa : null;
-      acontecer(e, c, papel, 'faleceu', (reg, id) => morrerPersonagem(e, papel, reg, id), { como: daPeste ? 'na epidemia, numa semana em que o hospital não tinha mais corredor' : sortear(e.rng, jeitos).texto, fecho: fechoDaMorte(e, c, papel, en) }, origem ? [origem] : []);
+      const morte = acontecer(e, c, papel, 'faleceu', (reg, id) => morrerPersonagem(e, papel, reg, id), { como: daPeste ? 'na epidemia, numa semana em que o hospital não tinha mais corredor' : jeitoDeMorrer(e, c, papel, idadeGente, memoria), fecho: fechoDaMorte(e, c, papel, en) }, origem ? [origem] : []);
+      agendarLuto(e, c, papel, en, morte.id);
       continue;
     }
 
@@ -477,7 +484,7 @@ export function regrasDosPersonagens(
     const deFora = ehEx(papel) || DO_TRABALHO.has(papel);
     if (!deFora) vontadesNoAno(e, c, papel, en, regAno);
     const longe = relacaoNoAno(e, papel, en, traco?.perdao ?? PERDAO_BASE, regAno);
-    if (!deFora) faltaNoAno(e, c, papel, en, longe, doenteNoAno);
+    if (!deFora) promessaNoAno(e, c, papel, en, regAno);
 
     // ---- vínculo: volta para o jeito da família, menos a mágoa; esfria no ano sem contato da vida adulta
     const v = en.n['vinculo'] ?? 50;

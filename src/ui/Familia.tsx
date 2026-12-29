@@ -145,6 +145,8 @@ function Opiniao({ vida, id, en }: { vida: EstadoVida; id: string; en: Entidade 
 
 /** A vontade que a pessoa guarda (mundo.json › vontades), com o tempo que ela espera. */
 function Vontade({ vida, conteudo, en }: { vida: EstadoVida; conteudo: Conteudo; en: Entidade }) {
+  // A visita prometida (luto.ts) passa na frente: ela tem prazo, o ano que vem.
+  if (en.vivo !== false && en.q['prometeu_visita']) return <p class="vontade">Espera a visita que você prometeu{en.q['doente'] ? ', no hospital' : ''}.</p>;
   const v = conteudo.mundo.vontades.find((x) => (en.q[x.id]?.v ?? 0) > 0);
   if (!v) return null;
   const desde = anosDaMarca(vida, en.q[v.id]!);

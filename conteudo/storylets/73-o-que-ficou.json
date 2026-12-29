@@ -10,7 +10,7 @@
       "amigo",
       "amor",
       "filho"
-    ],
+    , "irmao"],
     "condicoes": {
       "ator.vivo": false
     },
@@ -74,7 +74,7 @@
       "amigo",
       "amor",
       "filho"
-    ],
+    , "irmao"],
     "condicoes": {
       "ator.vivo": false
     },
@@ -126,7 +126,7 @@
       "amigo",
       "amor",
       "filho"
-    ],
+    , "irmao"],
     "condicoes": {
       "ator.vivo": false
     },
@@ -176,7 +176,7 @@
           "efeitos": {
             "felicidade": 3.5,
             "mae.vinculo": 3,
-            "irmao.vinculo": 4
+            "pai.vinculo": 3
           }
         }
       }

@@ -222,7 +222,8 @@ describe('o que cada pessoa acha de você', () => {
 });
 
 describe('o que você deixou de fazer', () => {
-  function maeDoente(): EstadoVida {
+  /** A mãe foi para o hospital no ano passado e, com `promessa`, ouviu de quem joga que a visita vinha. */
+  function maeDoente(promessa: boolean): EstadoVida {
     const e = adulto();
     const reg: Mudanca[] = [];
     ganhar(e, reg, 'mae', 'doente', null);
@@ -230,27 +231,44 @@ describe('o que você deixou de fazer', () => {
     e.entidades['mae']!.q['doente']!.ano = e.ano - 1;
     e.entidades['mae']!.n['vinculo'] = 70;
     e.entidades['mae']!.n['sem_contato'] = 1;
+    if (promessa) {
+      const disse = novaEntrada(e, { tipo: 'evento', causa: 'escolha', ref: 'a_hora_da_visita', ator: 'mae', texto: 'x', resumo: 'prometeu visitar a sua mãe no hospital' });
+      disse.idade = e.idade - 1;
+      disse.ano = e.ano - 1;
+      const m: Mudanca[] = [];
+      ganhar(e, m, 'mae', 'prometeu_visita', disse.id);
+      e.entidades['mae']!.q['prometeu_visita']!.ano = e.ano - 1;
+      lancar(e, disse, m);
+    }
     return e;
   }
 
-  it('alguém próximo passa o ano doente e você não aparece: a falta vira entrada, mágoa e a pior lembrança', () => {
-    const e = maeDoente();
+  it('você prometeu a visita e não foi: a falta vira entrada, mágoa e a pior lembrança, com a promessa de causa', () => {
+    const e = maeDoente(true);
     regrasDosPersonagens(e, c, []);
     const falta = e.historico.find((h) => h.ref === 'regra:nao_apareceu');
     expect(falta?.ator).toBe('mae');
+    expect(e.historico.find((h) => h.id === falta!.causas![0])?.ref).toBe('a_hora_da_visita');
     expect(e.entidades['mae']!.n['magoa'] ?? 0).toBeGreaterThan(15);
     expect(e.entidades['mae']!.q['nao_apareceu']).toBeDefined();
     expect(deQuando(e, 'mae', e.entidades['mae']!, 'ruim')).toBe('de quando você não apareceu quando ela estava doente, aos 30');
-    // Uma vez por doença.
+    // Uma vez por promessa.
     regrasDosPersonagens(e, c, []);
     expect(e.historico.filter((h) => h.ref === 'regra:nao_apareceu')).toHaveLength(1);
   });
 
-  it('quem visitou no ano não falta', () => {
-    const e = maeDoente();
-    e.entidades['mae']!.n['sem_contato'] = 0;
+  it('sem pergunta, não há mágoa: quem adoeceu e não ouviu promessa nenhuma não cobra a visita', () => {
+    const e = maeDoente(false);
     regrasDosPersonagens(e, c, []);
     expect(e.historico.some((h) => h.ref === 'regra:nao_apareceu')).toBe(false);
+  });
+
+  it('quem cumpriu a promessa não falta', () => {
+    const e = maeDoente(true);
+    lancar(e, novaEntrada(e, { tipo: 'acao', causa: 'acao', ref: 'a_visita_prometida', ator: 'mae', texto: 'x' }), []);
+    regrasDosPersonagens(e, c, []);
+    expect(e.historico.some((h) => h.ref === 'regra:nao_apareceu')).toBe(false);
+    expect(e.entidades['mae']!.q['prometeu_visita']).toBeUndefined();
   });
 });
 

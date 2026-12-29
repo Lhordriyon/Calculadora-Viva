@@ -646,6 +646,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     morreu_devendo: ['saldo'],
     mudou_de_cidade: ['para'],
     voltou_para_o_brasil: ['para'],
+    bicos: ['entra', 'donde', 'sai', 'resto'],
   };
   for (const [g, ac] of Object.entries(c.mundo.acontecimentos)) {
     const extras = new Set(['como', 'fecho', ...(DA_REGRA[g] ?? []), ...Object.keys(ac.trechos ?? {})]);
@@ -655,6 +656,14 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   // A despedida fala de quem morreu (o ator, ainda vivo quando o texto é escrito) e da relação com ele.
   for (const [qual, textos] of Object.entries(c.mundo.despedidas)) {
     textos.forEach((t, i) => verificarModelo(t, `mundo.json › despedidas.${qual}[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
+  }
+  // Como as pessoas (e os bichos) morrem: a condição lê a vida de quem morreu, e sempre sobra um jeito para cada idade.
+  c.mundo.mortesPersonagem.forEach((m, i) => {
+    conferirCondicao(m.se, `mundo.json › mortesPersonagem[${i}]`, m.bicho ? ['pet'] : PAPEIS, { sistema: 'texto', decide: false });
+    verificarModelo(m.texto, `mundo.json › mortesPersonagem[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS);
+  });
+  for (const bicho of [false, true]) for (let idade = bicho ? 5 : 0; idade <= 110; idade++) {
+    if (!c.mundo.mortesPersonagem.some((m) => (m.bicho ?? false) === bicho && !m.se && (!m.idade || (idade >= m.idade[0] && idade <= m.idade[1])))) erro('mundo.json › mortesPersonagem', `aos ${idade} anos${bicho ? ' (bicho)' : ''} falta um jeito sem condição`);
   }
   for (const v of c.mundo.vontades) {
     const onde = `mundo.json › vontades › ${v.id}`;

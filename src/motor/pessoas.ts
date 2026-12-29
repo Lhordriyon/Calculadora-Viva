@@ -346,7 +346,7 @@ export function morrerPersonagem(e: EstadoVida, papel: string, reg: Mudanca[], c
     // qualidades `quer_…`) deixa remorso; quem estava perto se despediu.
     const magoa = en.n['magoa'] ?? 0;
     const longe = en.n['sem_contato'] ?? 0;
-    const vontade = Object.entries(en.q).some(([q, v]) => q.startsWith('quer_') && v.v > 0);
+    const vontade = Object.entries(en.q).some(([q, v]) => (q.startsWith('quer_') || q === 'prometeu_visita') && v.v > 0);
     // A distância do ex é o normal de quem se separou: só a mágoa que ficou deixa remorso.
     const longeDemais = !ehEx(papel) && longe >= ANOS_REMORSO;
     if (en.tipo === 'pessoa' && vinculo >= 25 && (magoa >= MAGOA_REMORSO || longeDemais || vontade)) {

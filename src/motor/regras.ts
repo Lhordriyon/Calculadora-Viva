@@ -374,6 +374,12 @@ export const ANOS_REMORSO = 4;
  * MAGOA_DA_FALTA mais um pedaço do vínculo (quem ama mais, espera mais), a confiança cai e o vínculo esfria.
  */
 export const VINCULO_DA_FALTA = 35;
+/**
+ * O luto (luto.ts): de que idade em diante quem joga vive o velório; o vínculo que faz de alguém uma perda com cena; até
+ * que idade a criança precisa de quem a crie; de quando ela decide se visita; quantos anos quem esperou em vão passa sem
+ * avisar; e o quanto o jeito de morrer já lido cede a vez.
+ */
+export const LUTO = { idade: 4, dosPais: 25, daCasa: 40, doAmigo: 35, idadeDeSerCriado: 16, idadeDaVisita: 10, anosSemAvisar: 5, repetido: 6 } as const;
 export const MAGOA_DA_FALTA = 12;
 export const CONFIANCA_DA_FALTA = 10;
 /**
@@ -1023,3 +1029,5 @@ export const PESO_DO_BOM_ESTAGIO = 8;
 /** Quem colou chega ao primeiro emprego sem saber aquilo. */
 export const PESO_DE_TER_COLADO = 8;
 export const ANOS_DO_DIPLOMA_NOVO = 4;
+/** O diploma da área, na vaga que não o exige: quem tem passa na frente de quem não tem (mundo.json › carreiras › area). */
+export const DIPLOMA_NA_AREA = 1.6;

@@ -7,7 +7,7 @@
 import { anoDaTerra, corpoNaEpidemia } from './gaia.ts';
 import { moraFora } from './fora.ts';
 import { anoDeLa } from './la-fora.ts';
-import { regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
+import { linhaDosBicos, regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
 import { abrirContas, anoDaMoeda } from './moeda.ts';
 import { AMIGOS, ATRIBUTOS, FILHOS, type Ativo } from './constantes.ts';
@@ -346,7 +346,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     cenaDoAperto(x.e, x.c, x.idRegras);
   },
   personagens: (x) => {
-    regrasDosPersonagens(x.e, x.c, x.reg, x.fase!, x.idRegras);
+    regrasDosPersonagens(x.e, x.c, x.reg, x.fase!, x.idRegras, x.memoria);
     anoDaImitacao(x.e, x.c);
     anoDoEco(x.e, x.c);
     anoDosConflitos(x.e, x.c);
@@ -360,7 +360,10 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   poder: (x) => regraDoPoder(x.e, x.c, x.fase!, x.reg),
   // A coroa: a ilha anda e quem tem coroa recebe a dotação da forma escolhida (coroa.ts).
   coroa: (x) => regraDaCoroa(x.e, x.c, x.reg),
-  padrao: (x) => regraDoPadrao(x.e, x.c, x.economia!.deficit),
+  padrao: (x) => {
+    regraDoPadrao(x.e, x.c, x.economia!.deficit);
+    linhaDosBicos(x.e, x.c, x.economia!.bicos);
+  },
   // Os projetos (projetos.ts): a meta alcançada é conquista; o prazo passado, fracasso; com o ano já vivido.
   projetos: (x) => anoDosProjetos(x.e, x.c),
   // Os segredos correm pelos círculos, e o rastro dos crimes chega à justiça (dike.ts).

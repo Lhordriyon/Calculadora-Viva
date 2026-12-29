@@ -134,8 +134,8 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
   // 1. Agendados vencidos: o primeiro que ainda cabe; os outros esperam um ano. A coroa e o Regime não esperam na fila.
-  //    Nem o laço com a outra vida: ele tem ano certo.
-  const naFrente = (a: ItemAgenda): number => Number(respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta);
+  //    Nem o laço com a outra vida: ele tem ano certo. O velório é deste ano: passa na frente do resto.
+  const naFrente = (a: ItemAgenda): number => (respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 2 : Number(a.evento === 'luto' || a.evento.startsWith('luto_')));
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {

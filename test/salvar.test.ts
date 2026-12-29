@@ -38,9 +38,15 @@ describe('save', () => {
   it('cabe com folga no localStorage', () => {
     // Os mercados de cada setor (H3) anotam a oferta e a obra de 11 setores por ano no livro: uns 80 KB numa vida longa.
     // O localStorage aguenta uns 5 MB; o livro vai compacto (compacto.ts), e 450 KB é folga. A vida do meio de vinte: uma só dependia da semente.
-    const tamanhos = Array.from({ length: 20 }, (_, i) => escreverSave({ ...saveVazio(), vida: viverAteOFim(nascer(c, { semente: i + 1, ano: 2026 }), c, i + 1, 'cautelosa') }).length).sort((x, y) => x - y);
+    // A mais longa se mede por ano vivido: quem chega aos 108 com um grupo de empresas tem mais livro, e não um livro mais gordo.
+    const vidas = Array.from({ length: 20 }, (_, i) => {
+      const vida = viverAteOFim(nascer(c, { semente: i + 1, ano: 2026 }), c, i + 1, 'cautelosa');
+      return { idade: vida.idade, letras: escreverSave({ ...saveVazio(), vida }).length };
+    });
+    const tamanhos = vidas.map((v) => v.letras).sort((x, y) => x - y);
     expect(tamanhos[10]).toBeLessThan(450_000);
-    expect(tamanhos.at(-1)).toBeLessThan(650_000);
+    expect(Math.max(...vidas.map((v) => v.letras / v.idade))).toBeLessThan(7_000);
+    expect(tamanhos.at(-1)).toBeLessThan(1_000_000);
   }, 60_000);
 
   it('o livro compacto volta igual, e o save por extenso de antes ainda abre', () => {

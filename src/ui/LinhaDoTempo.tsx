@@ -29,7 +29,7 @@ interface PropsItem {
   nova: boolean;
   inflacao: boolean;
   nomeDe: (papel: string) => string | undefined;
-  /** O balanço do ano (e os aluguéis), numa linha discreta na primeira entrada visível dele. */
+  /** O balanço do ano (e os aluguéis), numa linha discreta antes da primeira entrada visível dele. */
   balanco: Chip[];
   /** A causa de um ano anterior, no que aconteceu com quem joga (eventos, iniciativas dos outros, a morte). */
   porque: { idade: number; texto: string } | null;
@@ -49,6 +49,18 @@ function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, ant
   const marco = ehMarco(h, conteudo);
   return (
     <li class={`ano ${h.tipo}${marco ? ' marco' : ''}${antiga ? ' antiga' : ''}`} data-id={h.id}>
+      {/* As contas do ano vêm antes da cena, em linha própria: não são efeito do que aconteceu nela. */}
+      {balanco.length > 0 && (
+        <p class="balanco">
+          Contas do ano:{' '}
+          {balanco.map((c, i) => (
+            <span class={[c.ruim && 'ruim', i > 0 && 'extra'].filter(Boolean).join(' ') || undefined} key={c.texto}>
+              {i > 0 ? ' · ' : ''}
+              {c.texto}
+            </span>
+          ))}
+        </p>
+      )}
       <span class="idade" aria-label={`${h.idade} anos`}>
         {h.idade}
       </span>
@@ -101,17 +113,6 @@ function ItemDoLivro({ h, nova, inflacao, nomeDe, balanco, porque, capitulo, ant
               </li>
             ))}
           </ul>
-        )}
-        {/* O balanço do ano é contexto, não acontecimento: uma linha pequena, sem cor de destaque. */}
-        {balanco.length > 0 && (
-          <p class="balanco">
-            {balanco.map((c, i) => (
-              <span class={[c.ruim && 'ruim', i > 0 && 'extra'].filter(Boolean).join(' ') || undefined} key={c.texto}>
-                {i > 0 ? ' · ' : ''}
-                {c.texto}
-              </span>
-            ))}
-          </p>
         )}
       </div>
     </li>

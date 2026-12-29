@@ -120,6 +120,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.despediu',
   // a falta: quem adoeceu e não viu você no ano guarda a falta
   ...de(PROXIMOS, 'nao_apareceu'),
+  ...de(PROXIMOS.filter((x) => x !== 'amor'), 'prometeu_visita'),
   // os filhos que quem joga teve (o segundo não apaga o primeiro)
   'eu.filhos',
   // a segunda chance acaba com o namoro (o amor que vira ex de novo, ou que morre)
@@ -376,7 +377,7 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
+export const AGENDADOS_PELO_MOTOR = ['luto', 'luto_cedo', 'luto_de_quem_te_criou', 'luto_do_par', 'luto_do_filho', 'luto_de_quem_estava_longe', 'a_hora_da_visita', 'quem_cria_voce_agora', 'mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
@@ -512,8 +513,11 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(de(PESSOAS, 'magoa'), 'o ponto para onde o vínculo volta, a chance de o personagem brigar ou ajudar e o remorso na morte', true),
   ...ler(de(PESSOAS, 'sem_contato'), 'o vínculo esfria no ano longe; morrer longe deixa remorso', true),
   ...ler(de(PESSOAS, 'confianca'), 'a confiança volta devagar para a base', false),
-  ...ler(de(PROXIMOS, 'nao_apareceu'), 'a falta: uma por doença', true),
-  ...ler(de(PROXIMOS, 'rompido'), 'a falta: quem rompeu com você não espera a visita', true),
+  ...ler(de(PROXIMOS, 'nao_apareceu'), 'a visita no hospital: quem esperou em vão há pouco não avisa da próxima', true),
+  ...ler(de(PROXIMOS.filter((x) => x !== 'amor'), 'prometeu_visita'), 'a falta: a visita prometida que o ano não viu vira mágoa', true),
+  ...ler(de(PROXIMOS.filter((x) => x !== 'amor'), 'prometeu_visita'), 'luto: morrer à espera da visita deixa remorso', false),
+  ...ler(['eu.casa_nova'], 'luto: a criança que já tem quem a crie não é repartida de novo', true),
+  ...ler(de(PROXIMOS, 'rompido'), 'a visita no hospital: quem rompeu com você não pergunta se você vem', true),
   ...ler(
     ['eu.fama', 'eu.nivel', 'eu.cargo', 'eu.filhos', 'eu.formado', 'eu.workaholic', 'eu.nome_sujo', 'eu.apostador', 'eu.condenado', 'eu.corrupto'],
     'o que as pessoas acham de quem joga (relacoes.ts › visoesDe): muda a chance de ajudar e de brigar',
@@ -821,8 +825,9 @@ export const ETAPAS_DO_ANO = [
   },
   {
     id: 'padrao',
-    nome: 'o padrão de vida: a conta que chega quando a reserva acaba',
-    le: ['ano.economia', ...BOLSO, 'eu.padrao_alto'],
+    nome: 'o padrão de vida: a conta que chega quando a reserva acaba, e de onde vem o dinheiro de quem vive de bico',
+    // A linha dos bicos diz de onde veio o dinheiro de quem não tem salário (e a de quem está na faculdade é outra).
+    le: ['ano.economia', ...BOLSO, 'eu.padrao_alto', 'eu.cursando', 'eu.genero', 'eu.nascimento', 'eu.vivo'],
     escreve: ['agenda'],
   },
   {

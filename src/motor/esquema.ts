@@ -9,6 +9,7 @@ import { COSTUMES } from './costumes.ts';
 import {
   ATIVOS,
   ATRIBUTOS,
+  CURSOS,
   CATEGORIAS_MORTE,
   CONTAS_DE_FORA,
   CLASSES,
@@ -619,6 +620,8 @@ export const GATILHOS = [
   'rival_conhecido',
   'gestor_avisou',
   'gestor_saiu',
+  // o ano de quem não tem salário: o que entrou de bico, o que saiu e o que sobrou (trabalho.ts)
+  'bicos',
 ] as const;
 export type Gatilho = (typeof GATILHOS)[number];
 
@@ -853,6 +856,8 @@ export const DefCarreira = z.strictObject({
   requisitos: Condicoes.optional(),
   /** O requisito como a interface mostra ("faculdade de saúde"). */
   exige: z.string(),
+  /** Os cursos que ajudam a entrar e a subir sem serem exigidos: o diploma na área pesa (carreira.ts › diplomaNaArea). */
+  area: z.array(z.enum(CURSOS)).min(1).optional(),
   /** Chance base de passar na seleção. */
   chance: z.number().min(0.01).max(1),
   /** Atributo que mais ajuda a entrar e a subir. */
@@ -990,7 +995,11 @@ export const Mundo = z.strictObject({
   tracos: z.array(Traco).min(6),
   tracosJogador: z.array(TracoJogador).min(4),
   /** Como morre um personagem ("dormindo", "depois de uma internação"): completa "morreu aos N anos, ...". */
-  mortesPersonagem: z.array(z.strictObject({ texto: z.string(), idade: FaixaIdade.optional() })).min(4),
+  /**
+   * Como as pessoas da vida morrem: pela idade e pelo estado delas (`se`: quem não estava doente não morre depois de uma
+   * internação longa). `bicho`: só os bichos (a idade deles conta em anos de gente).
+   */
+  mortesPersonagem: z.array(z.strictObject({ texto: z.string(), idade: FaixaIdade.optional(), se: Condicoes.optional(), bicho: z.literal(true).optional(), /** O quanto este jeito é comum (1): a doença de quem estava doente pesa mais. */ peso: z.number().positive().optional() })).min(4),
   /** O que as regras anuais dos personagens contam na linha do tempo (adoeceu, perdeu o emprego...). */
   acontecimentos: z.record(
     z.enum(GATILHOS),
@@ -1041,7 +1050,7 @@ export const Mundo = z.strictObject({
    * O que a morte de alguém deixa dito, pelo que foi a relação: a mágoa que ficou (`magoa`), os anos sem se falar
    * (`longe`) ou a despedida de quem estava perto (`perto`). O texto vê a pessoa como `{ator}`.
    */
-  despedidas: z.strictObject({ magoa: z.array(z.string()).min(2), longe: z.array(z.string()).min(2), perto: z.array(z.string()).min(2), /** Perto no afeto, em outra cidade ou país: quem não podia estar lá. */ de_longe: z.array(z.string()).min(2) }),
+  despedidas: z.strictObject({ magoa: z.array(z.string()).min(2), /** A visita que quem joga prometeu e não deu tempo. */ promessa: z.array(z.string()).min(2), longe: z.array(z.string()).min(2), perto: z.array(z.string()).min(2), /** Perto no afeto, em outra cidade ou país: quem não podia estar lá. */ de_longe: z.array(z.string()).min(2) }),
   /**
    * O que cada pessoa pode querer da vida (familia.ts › vontadesNoAno). A vontade é a qualidade `id` na pessoa: nasce
    * de uma iniciativa dela (conteúdo) e sai realizada por uma ação de quem joga, ou pela vida (`feita`), ou se perde
