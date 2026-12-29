@@ -178,7 +178,7 @@
     ]
   },
   {
-    "id": "a_conversa_que_faltava",
+    "id": "a_conversa_que_faltava", "comRompido": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "irmao", "amigo", "filho", "amor"],
     "idade": [12, 100],

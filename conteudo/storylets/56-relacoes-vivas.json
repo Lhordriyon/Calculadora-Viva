@@ -212,7 +212,7 @@
     ]
   },
   {
-    "id": "saudade_de_voce",
+    "id": "saudade_de_voce", "comRompido": true,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo"],

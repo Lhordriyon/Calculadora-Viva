@@ -29,7 +29,7 @@
   {
     "id": "greve_da_federal", "marco": true, "dourado": false,
     "idade": [18, 24],
-    "condicoes": { "curso": true, "marcas": ["cursando"], "pais.pol_pesquisa": { "max": 0 } },
+    "condicoes": { "curso": true, "marcas": ["cursando"], "semMarcas": ["particular", "faculdade_da_familia"], "pais.pol_pesquisa": { "max": 0 } },
     "peso": 90,
     "texto": "Sem verba, a federal entrou em greve: o laboratório fechou, a bolsa acabou e o restaurante universitário serve arroz com esperança. Ninguém sabe quando a aula volta.",
     "resumo": "viu a faculdade parar por falta de verba",

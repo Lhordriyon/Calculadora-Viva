@@ -22,7 +22,7 @@ import type { Efeitos, Escolha, Resultado, Storylet, Teste } from './esquema.ts'
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { morrerSePreciso } from './morte.ts';
 import { VARIOS } from './constantes.ts';
-import { temRelacao } from './relacoes.ts';
+import { convivem, temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
 import { inedito, primeiroInedito, semRemateVelho, temaRecente } from './inedito.ts';
 import { aleatorio, comRamo, sortear } from './rng.ts';
@@ -72,6 +72,19 @@ function falaDeAusente(s: Storylet): boolean {
   return r;
 }
 
+const falaDeRompidoCache = new WeakMap<Storylet, boolean>();
+const DA_FAMILIA_E_AMIGOS = /^(mae|pai|avo|irmao|amigo|filho)\d*$/;
+
+/**
+ * Quem disse que não quer mais ver você não manda piada no grupo nem pede carona: a iniciativa dele só vale na cena que
+ * conta com o rompimento (`comRompido`, ou a que consulta `ator.rompido`). Quem mora na mesma casa continua ali.
+ */
+function falaDeRompido(s: Storylet): boolean {
+  let r = falaDeRompidoCache.get(s);
+  if (r === undefined) falaDeRompidoCache.set(s, (r = Boolean(s.comRompido || s.apenasAgendado) || tipoDe(s) !== 'npc' || aceitaMorto(s) || JSON.stringify(s.condicoes ?? {}).includes('.rompido"')));
+  return r;
+}
+
 /** Papéis que podem ocupar o ator agora (sem ator: um só candidato, `undefined`). */
 export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined)[] {
   if (!s.ator) return [undefined];
@@ -80,7 +93,7 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
   const papeis = s.ator.some((p) => VARIOS[p]) ? s.ator.flatMap((p): readonly string[] => VARIOS[p] ?? [p]) : s.ator;
   return papeis.filter((p) => {
     const en = e.entidades[p];
-    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p)));
+    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(en.q['rompido'] && DA_FAMILIA_E_AMIGOS.test(p) && !falaDeRompido(s) && !convivem(e, p, en)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p)));
   });
 }
 

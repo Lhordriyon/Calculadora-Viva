@@ -6,7 +6,7 @@ import type { Conteudo } from './conteudo.ts';
 import { naArea } from './campos.ts';
 import { movimentar } from './economia.ts';
 import { moraFora } from './fora.ts';
-import { somar } from './livro.ts';
+import { ganhar, perder, somar } from './livro.ts';
 import { ANOS_DO_DIPLOMA_NOVO, AVISO_DE_JUBILAMENTO, MENSALIDADE, NOTAS_NO_NOME, NOTAS_PARADAS, NOTAS_POR_ANO, PESO_DE_TER_COLADO, PESO_DO_BOM_ESTAGIO, PESO_DO_TRABALHO_NAS_NOTAS } from './regras.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
@@ -16,13 +16,32 @@ export function alvoDasNotas(e: EstadoVida): number {
   return Math.max(0, Math.min(100, NOTAS_PARADAS + (eu.n['inteligencia'] ?? 50) * 0.7 - ((eu.n['renda'] ?? 0) > 0 ? PESO_DO_TRABALHO_NAS_NOTAS : 0)));
 }
 
+/** A mensalidade que a família prometeu sai do bolso dos pais. Quando ele não alcança, o boleto muda de nome: é de quem estuda. */
+function aFamiliaPaga(e: EstadoVida, reg: Mudanca[], escola: string): void {
+  const quem = ['mae', 'pai']
+    .map((p) => e.entidades[p])
+    .filter((x) => x !== undefined && x.vivo !== false && !x.q['ausente'] && (x.n['dinheiro'] ?? 0) >= MENSALIDADE)
+    .sort((a, b) => (b!.n['dinheiro'] ?? 0) - (a!.n['dinheiro'] ?? 0))[0];
+  if (quem) {
+    somar(e, reg, quem.id, 'dinheiro', -MENSALIDADE, 'faculdade', escola);
+    return;
+  }
+  const eu = e.entidades['eu']!;
+  const causa = eu.q['faculdade_da_familia']!.causa;
+  perder(e, reg, 'eu', 'faculdade_da_familia', 'faculdade');
+  ganhar(e, reg, 'eu', 'particular', causa, 'faculdade');
+}
+
 export function anoDaFaculdade(e: EstadoVida, _c: Conteudo, reg: Mudanca[]): void {
   const eu = e.entidades['eu']!;
   const cursando = eu.q['cursando'];
   if (!cursando || !eu.t['curso']) return;
   const notas = eu.n['notas'] ?? 50;
   somar(e, reg, 'eu', 'notas', (alvoDasNotas(e) - notas) * NOTAS_POR_ANO, 'faculdade');
-  if (eu.q['particular']) movimentar(e, reg, { dinheiro: -MENSALIDADE, contraparte: moraFora(e) ? 'exterior' : 'mercado' }, 'eu', 'faculdade');
+  const escola = moraFora(e) ? 'exterior' : 'mercado';
+  if (eu.q['particular']) {
+    if (!eu.q['bolsa_integral']) movimentar(e, reg, { dinheiro: -MENSALIDADE, contraparte: escola }, 'eu', 'faculdade');
+  } else if (eu.q['faculdade_da_familia']?.ano === cursando.ano) aFamiliaPaga(e, reg, escola);
   // O último aviso vem uma vez por curso, com a matrícula de causa.
   const avisado = e.agenda.some((a) => a.evento === 'jubilamento') || e.historico.some((h) => h.ref === 'jubilamento' && h.ano >= cursando.ano);
   if (!avisado && e.ano - cursando.ano >= 2 && (eu.n['notas'] ?? 50) < AVISO_DE_JUBILAMENTO) {

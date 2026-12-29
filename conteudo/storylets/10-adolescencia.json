@@ -431,7 +431,7 @@
         "bloqueio": "a mensalidade não cabe no orçamento de casa",
         "resultado": {
           "texto": "{quem_assina} fez as contas, suspirou e assinou o contrato. Você ganhou um campus com wi-fi e lanchonete cara.",
-          "efeitos": { "felicidade": 3, "marcas": ["cursando"] }
+          "efeitos": { "felicidade": 3, "marcas": ["cursando", "faculdade_da_familia"] }
         }
       }
     ]

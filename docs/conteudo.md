@@ -489,6 +489,7 @@ A história de um país usa `"onde": "fora"` com `"lugar.uf": ["Paraguai", "Urug
 ## A cena que sabe onde e com quem acontece
 
 - **`perto: true`:** a cena precisa da pessoa ali (a cozinha, o banco do carro). Quem mora em outra cidade não entra no sorteio dela; a que já estava marcada acontece numa visita, com a frase de `mundo.json › visitas`.
+- **`comRompido: true`:** a iniciativa também vale para quem rompeu com quem joga. Sem ela, quem rompeu só entra em cena que consulta `ator.rompido` ou que já estava marcada.
 - **`cadaUm: true`:** o marco de cada pessoa (o casamento de cada filho). Sem ele, a cena já vivida com alguém não volta na mesma vida com outra pessoa.
 - **`emCasa: true`:** a cena é na casa de quem joga. Quem foi para a casa de repouso não a tem mais.
 - **`semContato: true`** (na cena ou na opção): vocês não se falaram, então os anos sem contato continuam contando.

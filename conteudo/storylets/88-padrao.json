@@ -5,7 +5,7 @@
     "idade": [27, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 150000 }, "semMarcas": ["padrao_alto", "aposentado"] },
     "peso": 40,
-    "texto": "Com o salário novo, todo mundo à sua volta trocou de [carro|bairro|escola dos filhos] ao mesmo tempo. [O colega da mesa ao lado mostrou fotos de Orlando.|O condomínio novo tem piscina com borda infinita e taxa infinita também.|Até o seu dentista passou a te chamar de doutor{|a}.]",
+    "texto": "Todo mundo que ganha mais ou menos o que você ganha trocou de [carro|bairro|escola dos filhos] ao mesmo tempo. [O colega da mesa ao lado mostrou fotos de Orlando.|O condomínio novo tem piscina com borda infinita e taxa infinita também.|Até o seu dentista passou a te chamar de doutor{|a}.]",
     "resumo": "viu o padrão de vida querer subir junto com o salário",
     "escolhas": [
       {

@@ -388,11 +388,17 @@
     "idade": [20, 70],
     "condicoes": { "felicidade": { "max": 50 }, "semMarcas": ["faz_terapia"] },
     "peso": 2,
-    "texto": "Você percebeu que [está chorando no banho|acorda às quatro da manhã|briga com todo mundo] sem motivo claro. Alguém sugere terapia; seu tio diz que terapia é \"coisa de rico\".",
+    "texto": "Você percebeu que [está chorando no banho|acorda às quatro da manhã|briga com todo mundo] sem motivo claro. {sugestao}",
+    "trechos": {
+      "sugestao": [
+        { "se": { "jaViveu": "o_nome_dito_rindo" }, "texto": "O número da terapeuta do luto ainda está no celular, e desta vez ninguém morreu." },
+        { "texto": "Alguém sugere terapia; seu tio diz que terapia é \"coisa de rico\"." }
+      ]
+    },
     "resumo": "pensou em começar terapia",
     "escolhas": [
       {
-        "texto": "Começar a terapia",
+        "texto": "Marcar a primeira sessão",
         "resumo": "começou terapia",
         "resultado": {
           "texto": "Toda quarta, cinquenta minutos falando de você para alguém que só pergunta \"e como você se sente?\". Funciona, devagar.",

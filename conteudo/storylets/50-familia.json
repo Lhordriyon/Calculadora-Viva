@@ -142,7 +142,7 @@
     ]
   },
   {
-    "id": "cuidar_da_doenca",
+    "id": "cuidar_da_doenca", "comRompido": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amor", "filho"],
     "idade": [14, 95],
@@ -487,7 +487,7 @@
     ]
   },
   {
-    "id": "reconciliacao",
+    "id": "reconciliacao", "comRompido": true,
     "onde": "qualquer",
     "peso": 5,
     "tipo": "npc",
@@ -595,7 +595,7 @@
     ]
   },
   {
-    "id": "amigo_em_apuros",
+    "id": "amigo_em_apuros", "comRompido": true,
     "emCasa": true,
     "perto": true,
     "escala": { "referencia": 300000, "teto": 200000 },

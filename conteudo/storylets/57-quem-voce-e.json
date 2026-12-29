@@ -726,7 +726,7 @@
     "efeitos": { "felicidade": 3, "saude": 1, "ator.vinculo": 2 }
   },
   {
-    "id": "filho_nao_veio",
+    "id": "filho_nao_veio", "comRompido": true,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [60, 110],

@@ -437,6 +437,7 @@
         { "se": { "eu.sonho_perdido": "familia_grande" }, "texto": "No domingo, a mesa ficou pronta às onze, para o tanto de gente de sempre. Você pôs um prato a mais e depois tirou." },
         { "se": { "eu.sonho_perdido": "amor_da_vida", "marcas": ["namoro"] }, "texto": "Nas bodas de um casal amigo, leram o número de anos no microfone, e a festa inteira aplaudiu. {amor} fez a conta de vocês nos dedos e parou na segunda mão." },
         { "se": { "eu.sonho_perdido": "amor_da_vida" }, "texto": "No banco da praça, um casal de oitenta anos dividia um guarda-chuva. Não estava chovendo. Você deu a volta no quarteirão para ver de novo." },
+        { "se": { "eu.sonho_perdido": "fortuna", "patrimonio": { "min": 5000000 } }, "texto": "O gerente ligou com o número do ano. Era um número grande, e não era aquele. Você agradeceu e ficou com o telefone na mão." },
         { "se": { "eu.sonho_perdido": "fortuna" }, "texto": "O carro que você ia comprar passou devagar, com outra pessoa dentro. Ela procurava vaga." },
         { "se": { "eu.sonho_perdido": "lugar_no_mundo" }, "texto": "Você ainda diminui o passo na frente de placa de \"vende-se\". Hoje parou, leu o telefone inteiro e seguiu." },
         { "se": { "eu.sonho_perdido": "volta_ao_mundo" }, "texto": "Um alfinete caiu do mapa da parede. Você passou um tempo procurando de que país ele era." },

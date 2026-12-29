@@ -75,7 +75,7 @@
     "repetivel": true,
     "intervalo": 4,
     "onde": "qualquer",
-    "condicoes": { "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "condicoes": { "ator.ft_feito": ["oficina", "faculdade", "casa", "musica", "mudar", "arte", "poupar"], "ator.dinheiro": { "max": 150000 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
     "trechos": {
       "chegada": [
         { "se": { "marcas": ["ator.mora_longe"] }, "texto": "{ator} tocou a campainha [no domingo|numa quarta à noite], vind{ator:o|a} de {ator.cidade} com uma mala só, e perguntou se tinha café." },

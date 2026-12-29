@@ -438,7 +438,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.popularidade'], 'poder: a imagem pesa em toda eleição e começa o mandato; baixa, derruba o cargo', true),
   ...ler(['eu.cargo', 'eu.mandato'], 'poder: salário, fim do mandato e reeleição', true),
   ...ler(['eu.carreira', 'eu.nivel'], 'carreira: cargo, promoção, salário e fama', true),
-  ...ler(['eu.notas', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular'], 'faculdade: as notas e o estágio pesam na primeira vaga, a mensalidade sai da conta e as notas baixas trazem o último aviso', true),
+  ...ler(['eu.notas', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular', 'eu.bolsa_integral', 'eu.faculdade_da_familia'], 'faculdade: as notas e o estágio pesam na primeira vaga, a mensalidade sai da conta e as notas baixas trazem o último aviso', true),
   ...ler(['eu.nome_no_oficio'], 'carreira: o nome na área pesa na promoção, na demissão e na próxima vaga', true),
   ...ler(['pais.impulso'], 'país: o decreto empurra o crescimento, a inflação e a dívida', true),
   ...ler(['pais.crescimento'], 'país: a fase do ciclo, salários, empresas, desemprego, inflação e aprovação', true),
@@ -828,8 +828,8 @@ export const ETAPAS_DO_ANO = [
     nome: 'a faculdade (notas, mensalidade, o último aviso) e a carreira: promoção, fama e o fim da carreira',
     // No cargo, a carreira para; com a coroa ou o Regime, ela fica para trás (o cargo vitalício vira o trabalho).
     // O chefe que gosta de quem joga promove mais; o sonho de virar estrela dá a garra no palco (bloco S1).
-    le: [...ESFERAS, 'eu.notas', 'eu.cursando', 'eu.curso', 'eu.formado', 'eu.tecnico_*', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular', 'lugar.exterior', ...BOLSO, 'ctr.*', 'eu.nome_sujo', 'agenda', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
-    escreve: [...BOLSO, 'ctr.*', 'agenda', 'eu.notas', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor'],
+    le: [...ESFERAS, 'eu.notas', 'eu.cursando', 'eu.curso', 'eu.formado', 'eu.tecnico_*', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular', 'eu.bolsa_integral', 'eu.faculdade_da_familia', 'pessoa.dinheiro', 'pessoa.ausente', 'lugar.exterior', ...BOLSO, 'ctr.*', 'eu.nome_sujo', 'agenda', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
+    escreve: [...BOLSO, 'ctr.*', 'agenda', 'eu.notas', 'eu.particular', 'eu.faculdade_da_familia', 'pessoa.dinheiro', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor'],
   },
   {
     id: 'poder',

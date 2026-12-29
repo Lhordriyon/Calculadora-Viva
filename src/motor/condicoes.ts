@@ -57,12 +57,22 @@ function caminhoDaChave(chave: string): string {
 /** `carreira`, numa condição, é o ofício que se exerce: quem se aposentou guarda o dele (`eu.carreira`), e não vai ao plantão. */
 const oficioDeHoje = (e: EstadoVida): string => (e.entidades['eu']?.q['aposentado'] ? '' : (e.entidades['eu']?.t['carreira'] ?? ''));
 
+/**
+ * O valor que uma condição compara. Quem não existe mais como negócio não tem propaganda zero nem lucro baixo: a empresa que
+ * fechou só atende "não tem" (`false`). Lida como zero, a "melhor engenheira" pedia demissão quatro anos depois de fecharem as portas.
+ */
+function valorNaCondicao(e: EstadoVida, ent: string, campo: string): number | string | boolean | undefined {
+  const en = e.entidades[ent];
+  if (en?.tipo === 'empresa' && en.vivo === false && campo !== 'nome') return undefined;
+  return ler(e, ent, campo);
+}
+
 function testarCaminho(caminho: string, pedido: ValorCondicao): Teste {
   // O dinheiro que uma escolha pede é o que se tem à mão (bolso.ts): o aplicado se vende na hora de pagar.
   if (caminho === 'dinheiro') return (e) => compara(naMao(e), pedido);
   if (caminho === 'carreira') return (e) => compara(oficioDeHoje(e), pedido);
   const { ent, campo } = separar(caminho);
-  return (e, ator) => compara(ler(e, entidadeDe(ent, ator), campo), pedido);
+  return (e, ator) => compara(valorNaCondicao(e, entidadeDe(ent, ator), campo), pedido);
 }
 
 /** Lista só com as checagens que a condição usa (qualidades primeiro, que são as que mais eliminam). */
@@ -131,7 +141,7 @@ export function atendeDireto(cond: Condicoes | undefined, e: EstadoVida, ator?: 
   for (const [chave, pedido] of Object.entries(cond)) {
     if (pedido === undefined || (ESPECIAIS.has(chave) && chave !== 'inflacao')) continue;
     const { ent, campo } = separar(caminhoDaChave(chave));
-    if (!compara(chave === 'dinheiro' ? naMao(e) : chave === 'carreira' ? oficioDeHoje(e) : ler(e, entidadeDe(ent, ator), campo), pedido as ValorCondicao)) return false;
+    if (!compara(chave === 'dinheiro' ? naMao(e) : chave === 'carreira' ? oficioDeHoje(e) : valorNaCondicao(e, entidadeDe(ent, ator), campo), pedido as ValorCondicao)) return false;
   }
   return true;
 }

@@ -301,7 +301,7 @@
     ]
   },
   {
-    "id": "amigo_sumiu_e_voltou",
+    "id": "amigo_sumiu_e_voltou", "comRompido": true,
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [22, 75],

@@ -518,6 +518,7 @@
         },
         "fracasso": {
           "texto": "Visualizou e não respondeu. Acontece nas melhores famílias.",
+          "repete": "[Marcaram num café. Você tomou os dois.|Resposta em três dias: \"semana corrida\".|O número existia. A vontade, só de um lado.]",
           "resumo": "levou um vácuo depois de um papo ótimo",
           "efeitos": { "felicidade": -3 }
         }

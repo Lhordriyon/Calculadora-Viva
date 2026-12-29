@@ -81,7 +81,7 @@
     ]
   },
   {
-    "id": "chantagem_do_caso",
+    "id": "chantagem_do_caso", "comRompido": true,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["colega", "ex", "amigo", "irmao"],

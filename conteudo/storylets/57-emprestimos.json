@@ -74,6 +74,7 @@
         "resumo": "negou um empréstimo a {ator.quem}",
         "resultado": {
           "texto": "Você explicou as suas contas. {ator} disse que entendia e desligou rápido.",
+          "repete": "[\"Tudo bem, eu já imaginava\", disse {ator}.|Você disse não de novo. {ator} mudou de assunto.]",
           "efeitos": { "ator.magoa": 10, "ator.vinculo": -3 }
         }
       }
@@ -105,7 +106,7 @@
     }
   },
   {
-    "id": "cobra_voce",
+    "id": "cobra_voce", "comRompido": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "irmao", "amigo"],
     "idade": [18, 110],
@@ -148,7 +149,7 @@
     ]
   },
   {
-    "id": "devedor_some",
+    "id": "devedor_some", "comRompido": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "irmao", "amigo", "filho"],
     "peso": 900, "idade": [18, 110],

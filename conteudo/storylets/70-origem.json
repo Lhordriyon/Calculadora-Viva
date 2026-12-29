@@ -630,7 +630,7 @@
     "id": "balcao_de_crianca",
     "idade": [9, 14],
     "condicoes": { "marcas": ["negocio_familiar"] },
-    "texto": "No negócio da família, você ganhou um banquinho atrás do balcão. Os clientes mais antigos te chamam de \"patrãozinho\" ou \"patroazinha\".",
+    "texto": "No negócio da família, você ganhou um banquinho atrás do balcão. Os clientes mais antigos te chamam de \"{patrãozinho|patroazinha}\".",
     "resumo": "cresceu atrás do balcão do negócio da família",
     "trechos": {
       "quem_suspira": [

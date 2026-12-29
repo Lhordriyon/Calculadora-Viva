@@ -651,6 +651,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     voltou_para_o_brasil: ['para'],
     bicos: ['entra', 'donde', 'resto'],
     mesada: ['entra'],
+    demitido: ['como_perdeu'],
     rival_no_lugar: ['saida'],
     rival_conhecido: ['quem_era'],
   };

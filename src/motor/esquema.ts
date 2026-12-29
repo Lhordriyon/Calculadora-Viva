@@ -469,6 +469,8 @@ export const Storylet = z
      * dela. A que já estava marcada acontece numa visita, e o texto conta que a pessoa veio (mundo.json › visitas).
      */
     perto: z.literal(true).optional(),
+    /** A iniciativa também vale para quem rompeu com quem joga (a doença, a cobrança, a tentativa de fazer as pazes). */
+    comRompido: z.literal(true).optional(),
     /** A cena é na casa de quem joga (o sofá, o quintal, a campainha): quem foi para a casa de repouso já não a tem. */
     emCasa: z.literal(true).optional(),
     /** O marco de cada pessoa (o casamento de cada filho). Sem isto, a cena vivida com uma pessoa não volta na mesma vida com outra: o fundo da família é um só. */

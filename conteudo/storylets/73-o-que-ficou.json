@@ -181,7 +181,7 @@
         "texto": "Contar a história que fez rir",
         "resumo": "contou em casa a história engraçada de {ator}",
         "resultado": {
-          "texto": "Riram alto demais para um jantar de semana. Pediram a outra, a do guarda-chuva.",
+          "texto": "Você saiu da sessão e contou em casa, no jantar. Riram alto demais para um dia de semana e pediram a outra, a do guarda-chuva.",
           "efeitos": {
             "felicidade": 3.5,
             "mae.vinculo": 3,

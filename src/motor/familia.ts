@@ -157,6 +157,12 @@ function jaPerdeuOEmprego(e: EstadoVida, papel: string, en: Entidade): number {
   return e.historico.reduce((n, h) => n + (h.ref === 'regra:demitido' && h.ator === papel && h.ano >= (en.nascimento ?? 0) ? 1 : 0), 0);
 }
 
+/** O emprego novo do irmão não vira notícia; na segunda demissão, a frase conta que ele tinha voltado, ou a mesma perda viria duas vezes. */
+function comoPerdeu(e: EstadoVida, papel: string, en: Entidade, irmao: boolean): string {
+  const ocupacao = en.t['ocupacao'] ?? '';
+  return irmao && jaPerdeuOEmprego(e, papel, en) > 0 ? `tinha arrumado trabalho de novo, como ${ocupacao}, e perdeu` : `perdeu o emprego de ${ocupacao}`;
+}
+
 function rendaDaClasse(e: EstadoVida, c: Conteudo): number {
   const classe = c.mundo.classes[e.entidades['eu']!.n['classe_origem'] ?? 2] ?? c.mundo.classes[2]!;
   const [a, b] = classe.renda;
@@ -494,7 +500,7 @@ export function regrasDosPersonagens(
               ganhar(e, reg, papel, 'desempregado', id);
               somar(e, reg, papel, 'renda', -(en.n['renda'] ?? 0) * 0.7);
             },
-            {},
+            { como_perdeu: comoPerdeu(e, papel, en, irmao) },
             pelaFase === null ? [] : [pelaFase],
           );
         } else if (en.q['desempregado'] && !en.q['doente'] && aleatorio(e.rng) < RECOLOCACAO / desemprego) {
@@ -996,7 +1002,7 @@ export function personagensAgem(e: EstadoVida, c: Conteudo, memoria: MemoriaJoga
     const en = e.entidades[papel];
     if (!lista || !en || !e.vivo) continue;
     const vivo = en.vivo !== false;
-    const elegiveis = lista.filter((s) => (vivo || atoresPossiveis(s, e).includes(papel)) && elegivel(s, e, papel) && (s.escolhas || !contadaHaPouco(e, s.id)));
+    const elegiveis = lista.filter((s) => atoresPossiveis(s, e).includes(papel) && elegivel(s, e, papel) && (s.escolhas || !contadaHaPouco(e, s.id)));
     if (elegiveis.length === 0) continue;
     e.rng = ramo(sorteio, papel);
     // A chance de agir vem do storylet mais tenso e do traço; a saliência só é calculada se alguém age.

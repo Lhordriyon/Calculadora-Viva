@@ -126,6 +126,9 @@
         "cursando",
         "particular"
       ],
+      "semMarcas": [
+        "bolsa_integral"
+      ],
       "curso": true,
       "marcaHa": [
         {
@@ -177,8 +180,8 @@
         "sucesso": {
           "texto": "Primeiro lugar por três centésimos. A mensalidade sumiu, e o colega do segundo lugar também, do seu grupo.",
           "efeitos": {
-            "removerMarcas": [
-              "particular"
+            "marcas": [
+              "bolsa_integral"
             ],
             "eu.notas": 8,
             "felicidade": 6
@@ -1142,6 +1145,10 @@
     "condicoes": {
       "marcas": [
         "cursando"
+      ],
+      "semMarcas": [
+        "particular",
+        "faculdade_da_familia"
       ],
       "curso": "tecnologia",
       "marcaHa": [
