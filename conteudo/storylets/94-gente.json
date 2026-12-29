@@ -670,7 +670,7 @@
   {
     "id": "greve_dos_onibus",
     "idade": [16, 70],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true, "semMarcas": ["aposentado", "carro"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado", "carro"] },
     "peso": 1,
     "repetivel": true,
     "intervalo": 8,

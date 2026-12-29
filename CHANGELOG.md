@@ -31,6 +31,7 @@ O dono achou incoerências jogando. Esta atualização conserta cada uma e as qu
 - **O bolão da firma** (`76-bolao.json`, I-434): quem entrou, quem entrou quando tinha trocado e quem explicou a probabilidade vivem segundas-feiras diferentes.
 - **A urna com mais jeitos de aparecer e os números do país na história** (I-433). A herança passa a ser medida dentro de cada jeito de jogar (I-432).
 - **A cena vivida com uma pessoa não volta com outra** (`storylets.ts`, I-435): o fundo da família chegava pela mãe e, três anos depois, pelo pai. O marco de cada um leva `cadaUm`.
+- **A frase cabe em quem a lê** (I-437): quem não tem emprego não lê mais "voltou para o trabalho", quem tem uma filha só lê o nome dela em vez de "as crianças", e o casaco guardado de quem morreu tem três fins para cada escolha.
 - **A pesquisa cabe na época** (`ciencia.ts`, I-436): em 2010, o laboratório não entrega mais um chip para IA. E 32 cenas quase nunca vistas ganharam peso.
 - **A sua parte no grupo é uma conta só:** o conselho e a folha Dinheiro mostravam valores diferentes, porque um deles esquecia a rede de países, o espaço e as patentes.
 - **Dois segredos de casa** (I-428): a demissão escondida e o rádio da avó, que volta dez anos depois.

@@ -154,6 +154,7 @@
         { "texto": "O primeiro pagamento caiu num dia de chuva. Um salário mínimo, na data certa. Você foi ao banco só para ver a data." }
       ],
       "ativa": [
+        { "se": { "semMarcas": ["clt", "servidor", "empreendedor", "socio", "influencer", "profissional"] }, "texto": "O benefício cai no dia certo; os bicos, no dia que dá. Você ficou com os dois, e ninguém precisou saber qual paga o quê." },
         { "se": { "patrimonio": { "min": 1000000 } }, "texto": "Você assinou e voltou para o trabalho a tempo da reunião das três. Quem depende de você nem soube que você se aposentou." },
         { "texto": "O benefício paga a casa. O resto paga a passagem, o café e o assunto. Quem depende de você nem soube que você se aposentou." }
       ],

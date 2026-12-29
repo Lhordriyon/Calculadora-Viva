@@ -265,7 +265,7 @@
     "rotulo": "estudar para o técnico",
     "idade": [15, 40],
     "condicoes": { "marcas": ["no_curso_tecnico"] },
-    "texto": "Você [refez a prova antiga até acertar de olho fechado|ficou depois da aula com o professor, que não tem pressa nem casa perto|estudou no intervalo do trabalho, com a apostila dentro da revista|explicou a matéria para um colega e só aí entendeu]. [No ônibus, a apostila virou travesseiro.|A mão já sabe mais do que a cabeça.]",
+    "texto": "Você [refez a prova antiga até acertar de olho fechado|ficou depois da aula com o professor, que não tem pressa nem casa perto|estudou na fila do posto, com a apostila dentro da revista|explicou a matéria para um colega e só aí entendeu]. [No ônibus, a apostila virou travesseiro.|A mão já sabe mais do que a cabeça.]",
     "resumo": "estudou para o curso técnico",
     "efeitos": { "inteligencia": 2.5, "felicidade": -0.3, "eu.nome_no_oficio": 4, "qualidades": { "estudo": 1 } }
   }

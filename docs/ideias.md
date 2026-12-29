@@ -2341,6 +2341,7 @@ Propostas da mesma auditoria que valem uma fatia, por fazer (dizem como o mundo 
 - **I-434 · O bolão da firma (a sorte grande de quem não estava atrás dela):** sete cenas. Quem entra toda semana, quem entra quando tem trocado e quem explica a probabilidade vivem segundas-feiras diferentes, e o prêmio é raro (`76-bolao.json`).
 - **I-435 · A cena vivida não volta com outra pessoa (feita):** o fundo da família chegou pela mãe aos 23 e, de novo, pelo pai aos 26. A cena sem data marcada passa a valer uma vez por vida, seja com quem for; o marco de cada um (o casamento de cada filho) leva `cadaUm`.
 - **I-436 · A pesquisa cabe na época (feita):** o laboratório entregava um chip para IA em 2010. A linha de pesquisa passa pela mesma lei do tempo das cenas; a que já começou segue. Junto, 32 cenas que apareciam menos de 6 vezes em 10.000 vidas ganharam peso.
+- **I-437 · A frase cabe em quem a lê (feita):** a vida lida até o fim dizia "voltou para o trabalho" a quem não trabalhava havia anos, "pela geladeira" sobre um amigo que não se via há 7 anos e "as crianças" a quem tem uma filha só. O casaco guardado acabava sempre com a mesma frase. Uma guarda lê todas as cenas, opções e desfechos.
 
 **O que já estava no ar destas semanas e faltava anotar**
 - **I-410 · Uma ficha só para o balanço do ano;** a frase que não supõe o parentesco; o porquê do governo explicado (`oQueOGovernoFez`).

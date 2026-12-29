@@ -430,7 +430,7 @@
       "sonho": [
         { "se": { "eu.sonho_perdido": "estrela" }, "texto": "Tocou no rádio do mercado uma música que podia ser sua. Você ficou parad{o|a} no corredor do arroz até o fim dela." },
         { "se": { "eu.sonho_perdido": "imperio" }, "texto": "Demoliram a esquina onde ia ser a sua primeira loja. Você sempre soube onde ia ficar o balcão." },
-        { "se": { "eu.sonho_perdido": "presidencia" }, "texto": "Na posse do presidente, você corrigiu o discurso em voz alta, da poltrona. Ficou melhor. Só a sala ouviu." },
+        { "se": { "eu.sonho_perdido": "presidencia" }, "texto": "O presidente falou na televisão, e você corrigiu o discurso em voz alta, da poltrona. Ficou melhor. Só a sala ouviu." },
         { "se": { "eu.sonho_perdido": "familia_grande" }, "texto": "No domingo, a mesa ficou pronta às onze, para o tanto de gente de sempre. Você pôs um prato a mais e depois tirou." },
         { "se": { "eu.sonho_perdido": "amor_da_vida", "marcas": ["namoro"] }, "texto": "Nas bodas de um casal amigo, leram o número de anos no microfone, e a festa inteira aplaudiu. {amor} fez a conta de vocês nos dedos e parou na segunda mão." },
         { "se": { "eu.sonho_perdido": "amor_da_vida" }, "texto": "No banco da praça, um casal de oitenta anos dividia um guarda-chuva. Não estava chovendo. Você deu a volta no quarteirão para ver de novo." },

@@ -134,7 +134,7 @@
     "rotulo": "voltar a estudar",
     "idade": [22, 50],
     "condicoes": { "algumaMarca": ["largou_faculdade", "trabalhou_cedo"], "semMarcas": ["cursando", "formado"] },
-    "texto": "{passo} [Estudar depois do trabalho cansa, mas dá orgulho.|A cadeira é a mesma da escola, e as suas costas não.|A turma tem gente de dezenove e de sessenta, e todo mundo pede a borracha.]",
+    "texto": "{passo} [Estudar de noite cansa, mas dá orgulho.|A cadeira é a mesma da escola, e as suas costas não.|A turma tem gente de dezenove e de sessenta, e todo mundo pede a borracha.]",
     "trechos": {
       "passo": [
         { "se": { "marcas": ["largou_faculdade"] }, "texto": "Você [pediu o histórico na antiga faculdade, e ainda estava lá|assistiu a duas matérias soltas à noite, para ver se o corpo aguentava|comprou um caderno novo, que é sempre o primeiro passo]." },
@@ -458,7 +458,7 @@
       "efeitos": { "saude": 3, "removerMarcas": ["fumante"], "marcas": ["ex_fumante"] }
     },
     "fracasso": {
-      "texto": "[Durou até a primeira briga no trabalho.|Durou três semanas e um churrasco.|Durou até o primeiro boleto atrasado.]",
+      "texto": "[Durou até a primeira briga de trânsito.|Durou três semanas e um churrasco.|Durou até o primeiro boleto atrasado.]",
       "repete": "[Recaiu de novo.|De novo, não durou.]",
       "efeitos": { "felicidade": -0.5 }
     }
@@ -522,7 +522,7 @@
     "trechos": {
       "ida": [
         { "se": { "marcas": ["ator.outro_pais"] }, "texto": "Você juntou dinheiro, comprou a passagem de avião com quatro meses de antecedência e foi ver {ator} em {ator.cidade}. [Na mala, só presente: a roupa foi no corpo, um casaco por cima do outro.|O moço do passaporte perguntou o motivo da viagem. Você disse o nome de {ator}.|No desembarque, {ator} segurava um papel com o seu nome, por graça.]" },
-        { "se": { "patrimonio": { "min": 1500000 } }, "texto": "Você [desmarcou a semana inteira|deixou o trabalho com quem sabe tocar|fez uma mala pequena de propósito] e foi ver {ator} em {ator.cidade}." },
+        { "se": { "patrimonio": { "min": 1500000 }, "algumaMarca": ["clt", "servidor", "empreendedor", "socio", "influencer", "profissional"] }, "texto": "Você [desmarcou a semana inteira|deixou o trabalho com quem sabe tocar|fez uma mala pequena de propósito] e foi ver {ator} em {ator.cidade}." },
         { "texto": "Você juntou dinheiro, [viajou uma noite e meio dia|esperou uma promoção de feriado|dividiu a viagem com um primo] e foi ver {ator} em {ator.cidade}." }
       ]
     },
@@ -596,8 +596,8 @@
     "trechos": {
       "ligacao": [
         { "se": { "idade": { "max": 17 } }, "texto": "Você e {amigo} passaram [a noite trocando áudio de dez minutos|horas no telefone, até alguém da casa mandar desligar|o fim de semana numa conversa que começou na escola e não acabou]." },
-        { "se": { "idade": { "max": 29 } }, "texto": "Você ligou para {amigo} [depois do trabalho|num domingo de ressaca|para contar uma fofoca que não podia esperar|só para saber como estava]." },
-        { "se": { "idade": { "max": 59 } }, "texto": "Você ligou para {amigo} [no caminho do trabalho, no viva-voz|numa terça à noite, sem motivo nenhum|só para saber como estava|e ficaram duas horas no telefone]." },
+        { "se": { "idade": { "max": 29 } }, "texto": "Você ligou para {amigo} [no fim do dia|num domingo de ressaca|para contar uma fofoca que não podia esperar|só para saber como estava]." },
+        { "se": { "idade": { "max": 59 } }, "texto": "Você ligou para {amigo} [no meio do trânsito, no viva-voz|numa terça à noite, sem motivo nenhum|só para saber como estava|e ficaram duas horas no telefone]." },
         { "texto": "Você ligou para {amigo} [para saber do joelho, da pressão e dos netos dos outros|e ficaram duas horas no telefone, como antigamente|só para ouvir a voz|no aniversário, e depois em mais três domingos]." }
       ],
       "conversa": [

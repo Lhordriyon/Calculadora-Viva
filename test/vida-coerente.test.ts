@@ -101,6 +101,20 @@ describe('quem tem chefe', () => {
       .filter((s) => !s.ator && !JSON.stringify(s.condicoes ?? {}).match(/tem_chefe|"carreira"|cursando/));
     expect(soltas.map((s) => s.id)).toEqual([]);
   });
+
+  it('a frase que supõe um trabalho, em cena, opção ou desfecho, só chega a quem tem um (I-437)', () => {
+    const fala = /(depois|no caminho|na porta|no meio|no intervalo|no grupo|voltou para o|deixou o|briga no|desmaiar no|não usa no) d?o? ?trabalho|chefe perguntando|herói\{\|na\} da firma/;
+    const seguro = /renda|tem_chefe|"carreira"|clt|profissional|empreendedor|empresa/;
+    const frases = (o: unknown, preso: boolean): string[] => {
+      if (typeof o === 'string') return !preso && fala.test(o) ? [o] : [];
+      if (Array.isArray(o)) return o.flatMap((x) => frases(x, preso));
+      if (!o || typeof o !== 'object') return [];
+      const { se, condicoes, ...resto } = o as Record<string, unknown>;
+      return frases(Object.values(resto), preso || seguro.test(JSON.stringify([se ?? {}, condicoes ?? {}])));
+    };
+    const soltas = c.storylets.filter((s) => !s.apenasAgendado && !s.ator?.some((a) => a === 'colega' || a === 'chefe')).flatMap((s) => frases(s, false).map((f) => `${s.id}: ${f.slice(0, 90)}`));
+    expect(soltas).toEqual([]);
+  });
 });
 
 describe('o trabalho de quem herda', () => {

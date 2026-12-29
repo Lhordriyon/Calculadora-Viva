@@ -12,6 +12,7 @@
     "trechos": {
       "sinal": [
         { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[pelas ligações cada vez mais curtas|pela passagem que nunca comprava|pelo jeito de mudar de assunto]" },
+        { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "[por um conhecido em comum|pela foto da casa à venda|porque a notícia deu a volta na família]" },
         { "texto": "[pela geladeira|pelo celular de tela trincada|pelo jeito de mudar de assunto]" }
       ]
     },
@@ -41,12 +42,13 @@
     "idade": [20, 60],
     "condicoes": { "marcas": ["pai_mae"], "filho.idade": { "max": 10 }, "ator.idade": { "min": 16, "max": 80 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
     "intervalo": 2,
-    "texto": "Você pediu a {ator} para ficar com as crianças no fim de semana. [Era isso ou desmaiar no trabalho.|Fazia três meses que você não dormia uma noite inteira.|Você precisava de um sábado sem ninguém pedindo nada.]",
-    "resumo": "pediu socorro a {ator} com as crianças",
+    "trechos": { "com": [{ "se": { "filhos": { "min": 2 } }, "texto": "as crianças" }, { "texto": "{filho}" }] },
+    "texto": "Você pediu a {ator} para ficar com {com} no fim de semana. [Era isso ou dormir em pé na fila do mercado.|Fazia três meses que você não dormia uma noite inteira.|Você precisava de um sábado sem ninguém pedindo nada.]",
+    "resumo": "pediu socorro a {ator} com {com}",
     "teste": { "decide": "favor" },
     "sucesso": {
-      "texto": "{ator} ficou com as crianças o fim de semana inteiro, {porque}. Você dormiu doze horas e acordou outra pessoa.",
-      "repete": "{ator} ficou com as crianças de novo, {porque}.",
+      "texto": "{ator} ficou com {com} o fim de semana inteiro, {porque}. Você dormiu doze horas e acordou outra pessoa.",
+      "repete": "{ator} ficou com {com} de novo, {porque}.",
       "resumo": "teve um fim de semana de descanso graças a {ator}",
       "efeitos": { "saude": 2, "felicidade": 3, "ator.vinculo": 2 }
     },

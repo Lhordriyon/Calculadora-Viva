@@ -343,7 +343,7 @@
         "texto": "Passar",
         "resumo": "não entrou na moeda digital", "costume": "cauteloso",
         "resultado": {
-          "texto": "Você não entrou. A moeda [subiu, caiu e sumiu|nunca mais foi notícia|virou piada no grupo do trabalho].",
+          "texto": "Você não entrou. A moeda [subiu, caiu e sumiu|nunca mais foi notícia|virou piada no grupo da família].",
           "efeitos": { "inteligencia": 0.5 }
         }
       }

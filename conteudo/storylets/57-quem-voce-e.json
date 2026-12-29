@@ -837,12 +837,13 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 5,
-    "texto": "{ator} disse que as crianças perguntam de você [como quem pergunta de um tio que mora longe|na hora de dormir, todo dia|e que já não sabe mais o que responder].",
+    "trechos": { "perguntam": [{ "se": { "filhos": { "min": 2 } }, "texto": "as crianças perguntam" }, { "texto": "{filho} pergunta" }], "sabem": [{ "se": { "filhos": { "min": 2 } }, "texto": "as crianças não sabem" }, { "texto": "{filho} não sabe" }], "contam": [{ "se": { "filhos": { "min": 2 } }, "texto": "As crianças fizeram" }, { "texto": "{filho} fez" }] },
+    "texto": "{ator} disse que {perguntam} de você [como quem pergunta de um tio que mora longe|na hora de dormir, todo dia|e que já não sabe mais o que responder].",
     "resumo": "{ator} cobrou sua ausência com os filhos",
     "escolhas": [
       {
-        "texto": "Tirar o sábado para as crianças",
-        "resumo": "tirou o sábado para as crianças",
+        "texto": "Tirar o sábado inteiro para isso",
+        "resumo": "tirou o sábado para brincar em casa",
         "resultado": {
           "texto": "Parque, sorvete e uma bola furada. No fim do dia, ninguém queria ir embora.",
           "efeitos": { "filho.vinculo": 6, "ator.magoa": -6, "felicidade": 1 }
@@ -852,15 +853,15 @@
         "texto": "Dizer que faz o que pode",
         "resumo": "disse a {ator} que faz o que pode",
         "resultado": {
-          "texto": "{ator} disse que sabe. E que as crianças não sabem.",
+          "texto": "{ator} disse que sabe. E que {sabem}.",
           "efeitos": { "ator.magoa": 5 }
         }
       },
       {
-        "texto": "Prometer as férias com eles",
-        "resumo": "prometeu férias com as crianças",
+        "texto": "Prometer as férias em família",
+        "resumo": "prometeu férias em família",
         "resultado": {
-          "texto": "As crianças fizeram contagem regressiva no calendário. Você vai ter de ir.",
+          "texto": "{contam} contagem regressiva no calendário. Você vai ter de ir.",
           "efeitos": { "ator.confianca": -3, "filho.vinculo": 2 }
         }
       }

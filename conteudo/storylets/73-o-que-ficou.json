@@ -94,7 +94,7 @@
         "texto": "Usar num dia importante",
         "resumo": "usou num dia importante o que era de {ator}",
         "resultado": {
-          "texto": "Ninguém notou. Você notou o tempo todo, e o dia foi melhor por isso.",
+          "texto": "[Ninguém notou. Você notou o tempo todo, e o dia foi melhor por isso.|Alguém elogiou. Você disse de quem era, e a conversa foi até tarde.|A manga ficou curta. No fim do dia, já parecia feita para você.]",
           "efeitos": {
             "felicidade": 3.5
           }
@@ -105,7 +105,7 @@
         "resumo": "deu a quem tinha frio o que era de {ator}",
         "costume": "rua",
         "resultado": {
-          "texto": "Serviu direitinho em alguém que nunca {ator:o|a} conheceu. {ator} teria dado antes.",
+          "texto": "[Serviu direitinho em alguém que nunca {ator:o|a} conheceu. {ator} teria dado antes.|Na semana seguinte, você viu {ator:o casaco|o lenço} dobrando a esquina, com pressa. Ficou bem em outra pessoa.|A moça do abrigo perguntou se você tinha certeza. Você tirou um fio solto, com cuidado, e entregou.]",
           "efeitos": {
             "felicidade": 2.5,
             "eu.popularidade": 2
@@ -116,7 +116,7 @@
         "texto": "Guardar de novo",
         "resumo": "guardou de novo o que era de {ator}",
         "resultado": {
-          "texto": "Voltou para o mesmo cabide. Há coisas que a gente não guarda: visita.",
+          "texto": "[Voltou para o mesmo cabide. Há coisas que a gente não guarda: visita.|Você trocou a naftalina e fechou a porta sem fazer barulho.|Ficou na frente desta vez, onde a mão encosta sem procurar.]",
           "efeitos": {
             "felicidade": 1
           }

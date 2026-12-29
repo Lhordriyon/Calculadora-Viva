@@ -993,7 +993,7 @@
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
-    "texto": "Uma semana horrível, um colega fumando na porta do trabalho, e a vontade voltou com tudo depois de anos sem fumar.",
+    "texto": "Uma semana horrível, alguém fumando na porta da padaria, e a vontade voltou com tudo depois de anos sem fumar.",
     "resumo": "sentiu vontade de voltar a fumar",
     "escolhas": [
       {

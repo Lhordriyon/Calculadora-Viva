@@ -335,7 +335,7 @@
     "idade": [18, 65],
     "condicoes": { "saude": { "min": 50 }, "semMarcas": ["doador"] },
     "peso": 1.5,
-    "texto": "Uma campanha de doação de sangue passou [no trabalho|na igreja|na faculdade|no posto do bairro]. Tem suco, bolacha e um adesivo escrito \"eu doei\".",
+    "texto": "Uma campanha de doação de sangue passou [na praça do centro|na igreja|na faculdade|no posto do bairro]. Tem suco, bolacha e um adesivo escrito \"eu doei\".",
     "resumo": "viu uma campanha de doação de sangue",
     "escolhas": [
       {

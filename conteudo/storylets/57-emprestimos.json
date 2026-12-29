@@ -141,7 +141,7 @@
         "texto": "Desconversar",
         "resumo": "desconversou quando {ator.quem} cobrou", "costume": "calado",
         "resultado": {
-          "texto": "Você mudou de assunto com uma habilidade que não usa no trabalho. {ator} percebeu, e anotou.",
+          "texto": "Você mudou de assunto com uma habilidade que não usa em mais nada. {ator} percebeu, e anotou.",
           "efeitos": { "ator.magoa": 10, "ator.confianca": -8 }
         }
       }

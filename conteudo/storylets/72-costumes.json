@@ -511,6 +511,7 @@
       68
     ],
     "peso": 40,
+    "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
     "tensao": 2,
     "texto": "A mão formigou no meio do trabalho, e você esperou passar para terminar o que estava fazendo. {antes} O corpo, que não tem crachá, resolveu bater ponto.",
     "resumo": "sentiu o corpo cobrar o trabalho",

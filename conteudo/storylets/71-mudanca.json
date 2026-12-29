@@ -125,7 +125,7 @@
     "condicoes": { "marcas": ["ator.mora_longe", "ator.doente"], "semMarcas": ["ator.rompido"] },
     "peso": 7,
     "tensao": 2,
-    "texto": "[O telefone toca às seis da manhã, e às seis da manhã nunca é bom. {ator} foi parar no hospital em {ator.cidade}.|A mensagem chegou no meio de uma reunião: {ator} está no hospital, em {ator.cidade}.|Quem contou foi um primo, já no terceiro dia: {ator} está no hospital em {ator.cidade}.] [\"Não precisa vir\", dizem, com a voz de quem precisa.|Mandaram uma foto sorrindo, com o soro aparecendo no canto.|No áudio, ao fundo, alguém diz para não assustar você.]",
+    "texto": "[O telefone toca às seis da manhã, e às seis da manhã nunca é bom. {ator} foi parar no hospital em {ator.cidade}.|A mensagem chegou no meio do almoço: {ator} está no hospital, em {ator.cidade}.|Quem contou foi um primo, já no terceiro dia: {ator} está no hospital em {ator.cidade}.] [\"Não precisa vir\", dizem, com a voz de quem precisa.|Mandaram uma foto sorrindo, com o soro aparecendo no canto.|No áudio, ao fundo, alguém diz para não assustar você.]",
     "resumo": "soube de longe que {ator.quem} estava no hospital",
     "escolhas": [
       {
