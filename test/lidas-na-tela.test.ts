@@ -260,7 +260,7 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
   it('quem morreu não sustenta mais a briga de dinheiro na mesa', () => {
     // Num ano ou noutro, algo mais urgente (uma eleição, um aperto) passa antes da fila; basta que ela ande em alguma vida.
     let saiu = 0;
-    for (const semente of [3, 5, 6, 7, 8, 9]) {
+    for (let semente = 3; semente <= 20; semente++) {
       const e = ate(semente, 40);
       if (!e.vivo) continue;
       // Dois anos depois da última história: a fila não está devendo a vez à vida de hoje.
