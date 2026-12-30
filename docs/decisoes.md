@@ -2347,3 +2347,11 @@ A auditoria conferiu 151.334 entradas em 468 vidas de 160 dinastias, sem encontr
 No túnel completo todas as cenas apareceram e as contas fecharam em 4.256.574 entradas. A aula chegou a 23,1% das vidas, com 3.023 aceites e 1.153 recusas. As 664 bancas, os 892 cafés e as 80 cobranças tinham a causa, a pessoa e o intervalo corretos. De 34 pedidos de desculpas, 26 foram aceitos. As 59 heranças diretas que tinham anúncio de neto preservaram a criança, a data e a lembrança.
 
 Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vigésima passou de 86,6% para 86,9%. As assinaturas por mil passaram de 899 para 897 e os toques por vida de 486,0 para 485,8, ainda acima da meta de 480. O maior estado na amostra de 1.040 vidas passou de 958 KB para 1.317 KB (meta de 1 MB), com mediana de 545 KB. As frequências de tentar uma oferta hostil, receber uma proposta contra a própria empresa e emitir ações ficaram abaixo dos alvos do H7. Não alterei as regras da bolsa para compensar as diferenças desta amostra. A CPU marcou 166,63 ms por vida, sem comparação alternada entre máquinas.
+
+## Zero storylets mortos, com teste direto (30/12/2026, I-516)
+
+**Decisão do dono:** só a meta "Zero storylets mortos" mudou. A cena que não apareceu nas 10.000 vidas, mas que uma vida jogada do começo alcança, vira aviso no relatório; a que nenhuma alcança é impossível e continua reprovando. As outras dez metas ficam como estavam.
+
+**Como se prova:** `scripts/alcance.ts` joga até 4.000 vidas por cena (as quatro estratégias, todas as classes, o ano e o ofício que ela pede, até três gerações), só com os comandos de quem joga. O robô prefere a resposta que leva à cena; o estado não é montado e o sorteio não é escolhido. O aviso traz a semente, para refazer a vida.
+
+**O que achou no primeiro uso:** `contaram_da_demissao` era impossível (0 em mais de 500 vidas jogadas atrás dela). Com a causa corrigida, apareceu em 2 de 290.

@@ -63,6 +63,7 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **Três gerações lidas inteiras** (I-491): o amigo que levou dinheiro responde por ele; quem concorreu e perdeu não ficou "sem candidatura"; a aposentadoria de servidor vem com o tempo de serviço; o concurso aponta o último ano de estudo; o filho formado não pede a faculdade; e a mesma cena montada não volta no ano seguinte com a mesma pessoa.
 - **O que tem data chega na data** (I-490): `primeiro_balanco_na_bolsa` e `cade_investiga` são marcados pela estreia e pelo truste (`empresa.ts › marcarDaPrincipal`); `a_casa_que_te_recebeu`, por quem acolheu. Quem herda conta como tempo cheio no cargo, e `idadeDeSubir` fecha a escada dos 58 aos 65. `textoDoDesfecho` reconhece a frase já lida sem olhar o nome; `semOParentesco` (`relacoes.ts`); a causa da volta em `lugar.ts`; `mundoEsperando` espera menos dos 18 aos 24; `npm run pesos` acertou os pesos de novo (a cena que coube e nunca veio pode passar do teto comum).
 - **O sonho de governar espera quem está no cargo** (I-461), e "vocês duas" é "vocês duas" (I-462).
+- **Quem contou chegou primeiro** (`segredos.ts`, I-516): o amigo que sabia da sua demissão nunca conseguia contar ao seu par, porque o par sempre descobria sozinho no mesmo ano. A prova das 10.000 vidas agora separa a cena rara, que é aviso, da impossível, que reprova (`scripts/alcance.ts`).
 
 ---
 
