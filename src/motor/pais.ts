@@ -588,6 +588,9 @@ function fraseDoVoto(voto: DefGoverno, vencedor: DefGoverno, ficou: boolean): st
 /** O ano como a outra vida o viveu (retorno.ts): vale até quem joga governar, porque aí o país passa a ser outro. */
 const anoVivido = (e: EstadoVida): [number, number, string, string] | undefined => (governoAtual(e) === 'voce' ? undefined : e.retorno?.pais?.[e.ano]);
 
+/** Como se conta que um governo longo acabou: pelo ano, sem sorteio, para a mesma frase não voltar em cada eleição de uma vida (I-500). */
+const CANSOU = [', e o país cansou.', ', e quem votou pela primeira vez não lembrava de outro.', '. O retrato na parede da prefeitura saiu e deixou a marca do prego.', ', e a troca encheu a praça por uma tarde.', '. No dia seguinte, metade das bandeiras das janelas tinha sumido.'];
+
 function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined, saiu: number | null): void {
   const n = e.entidades['pais']!.n;
   const eleitos = c.mundo.governos.filter((g) => g.eleito);
@@ -608,7 +611,7 @@ function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined,
   const parte = partes[eleitos.indexOf(vencedor)]!;
   const votos = Math.round(limitar(50 + 30 * (parte - 0.5) + normal(e.rng, 0, 3), 50.6, 72));
   const ficou = vencedor === incumbente;
-  const texto = `A posse, depois das eleições: ${anuncioDaEleicao(e, vencedor, ficou, votos, saiu !== null)}${!ficou && seguidos >= 3 ? ` Foram ${seguidos * 4} anos seguidos de ${semArtigo(incumbente!)}, e o país cansou.` : ''}${voto ? ` ${fraseDoVoto(voto.governo, vencedor, ficou)}` : ''}`;
+  const texto = `A posse, depois das eleições: ${anuncioDaEleicao(e, vencedor, ficou, votos, saiu !== null)}${!ficou && seguidos >= 3 ? ` Foram ${seguidos * 4} anos seguidos de ${semArtigo(incumbente!)}${CANSOU[Math.floor(e.ano / 4) % CANSOU.length]}` : ''}${voto ? ` ${fraseDoVoto(voto.governo, vencedor, ficou)}` : ''}`;
   const causas: number[] = [];
   if (voto?.governo === vencedor && voto.entrada !== null) causas.push(voto.entrada);
   // Quem governava e perdeu numa recessão ou numa crise: a fase pesou no voto.

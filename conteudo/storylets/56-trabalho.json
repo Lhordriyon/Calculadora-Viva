@@ -146,14 +146,14 @@
   {
     "id": "chefe_magoado_cobra",
     "onde": "qualquer",
-    "peso": 900,
+    "peso": 5000,
     "tipo": "npc",
     "ator": ["chefe"],
     "afinidade": "briga",
     "idade": [18, 70],
     "repetivel": true,
     "intervalo": 5,
-    "condicoes": { "ator.magoa": { "min": 16 } },
+    "condicoes": { "ator.magoa": { "min": 10 } },
     "texto": "{ator} marcou uma \"reunião de alinhamento\" com você, às oito da manhã de segunda, com a porta fechada. Ainda lembra {ator.magoa_de}.",
     "resumo": "foi chamad{o|a} para uma conversa de porta fechada com {ator.quem}",
     "escolhas": [

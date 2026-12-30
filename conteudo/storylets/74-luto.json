@@ -268,7 +268,7 @@
         { "se": { "ator.vinculo": { "min": 55 } }, "texto": "Houve um tempo em que você e {ator.quem} se falavam toda semana. Depois foi “a gente combina”. [A última mensagem era sua: um joinha.|No telefone {ator:dele|dela}, o seu nome estava entre os favoritos.|{ator} guardava um bilhete seu na carteira, dobrado em quatro.]" },
         { "se": { "marcas": ["ator.em_repouso"] }, "texto": "[Na casa de repouso, a colega de quarto de {ator} sabia o seu nome, o seu trabalho e a sua desculpa.|Na casa de repouso, entregaram uma sacola: o pente, o rádio de pilha e a sua foto, com a data atrás.] Você assinou o recibo." },
         { "se": { "ator.papel": ["mae", "pai"] }, "texto": "Você e {ator.quem} se falavam no aniversário, e nem sempre. [Na gaveta da cozinha {ator:dele|dela}, tinha uma lista de telefones. O seu estava riscado e escrito de novo, três vezes.|A vizinha {ator:dele|dela} abriu a porta e disse “você deve ser quem não vinha”. Falou sem maldade.|Na estante {ator:dele|dela}, a sua foto mais nova tinha dez anos.]" },
-        { "texto": "Você e {ator} se falavam no aniversário, e nem sempre. [Quem ligou para contar explicou quem era {ator}, por via das dúvidas.|A notícia chegou numa mensagem curta, entre duas propagandas.|Na foto do velório, você reconheceu a camisa antes do rosto.]" }
+        { "texto": "Você e {ator} se falavam no aniversário, e nem sempre. [Quem ligou para contar demorou a achar o seu número, e pediu desculpas por isso.|A notícia chegou numa mensagem curta, entre duas propagandas.|Na foto do velório, você reconheceu a camisa antes do rosto.]" }
       ]
     },
     "texto": "{abertura}",

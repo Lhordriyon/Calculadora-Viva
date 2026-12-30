@@ -159,6 +159,10 @@ export function acontecer(
   return lancar(e, entrada, reg);
 }
 
+/** Quem acabou de perder o emprego não perde o seguinte em dois anos: a irmã "parou de vender o que faz" aos 49 e de novo aos 51 (I-500). */
+const ANOS_NO_EMPREGO_NOVO = 5;
+const perdeuHaPouco = (e: EstadoVida, papel: string): boolean => e.historico.some((h) => h.ref === 'regra:demitido' && h.ator === papel && e.ano - h.ano < ANOS_NO_EMPREGO_NOVO);
+
 /** Quantas vezes esta pessoa já foi demitida (do livro): quem já passou por isso escolhe firma mais firme e guarda contato. */
 function jaPerdeuOEmprego(e: EstadoVida, papel: string, en: Entidade): number {
   return e.historico.reduce((n, h) => n + (h.ref === 'regra:demitido' && h.ator === papel && h.ano >= (en.nascimento ?? 0) ? 1 : 0), 0);
@@ -212,6 +216,17 @@ function naMesaDosPais(e: EstadoVida, papel: string, en: Entidade): boolean {
   });
 }
 
+/** O laço com que a mãe ou o pai da mesma cidade ainda vê você no aniversário e no Natal, mesmo sem você procurar. */
+const LACO_DO_NATAL = 45;
+
+/**
+ * A mãe e o pai que moram na sua cidade, sem mágoa grande e com o laço de pé, cobram a visita, mas não viram um estranho
+ * de quem ninguém lembra: a conta dos anos sem conversa para antes do remorso, e só volta a andar quando o laço esfria (I-500).
+ */
+function aindaNoNatal(papel: string, en: Entidade): boolean {
+  return (papel === 'mae' || papel === 'pai') && !en.q['mora_longe'] && !en.q['ausente'] && !en.q['rompido'] && (en.n['vinculo'] ?? 0) >= LACO_DO_NATAL && (en.n['magoa'] ?? 0) < MAGOA_REMORSO && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO - 1;
+}
+
 /**
  * A relação no ano: a mágoa passa no ritmo do perdão (do traço), a confiança volta devagar para a base, e o ano longe
  * de quem joga conta como ano sem contato (quem convive, não). Devolve os anos sem contato do começo do ano, que o
@@ -226,7 +241,7 @@ function relacaoNoAno(e: EstadoVida, papel: string, en: Entidade, perdao: number
   if (Math.abs(confianca) >= 0.5) somar(e, regAno, papel, 'confianca', -confianca * VOLTA_CONFIANCA, 'relacao');
   if (convivem(e, papel, en) || naMesaDosPais(e, papel, en)) {
     if (longe > 0) definirNumero(e, regAno, papel, 'sem_contato', 0, 'relacao');
-  } else somar(e, regAno, papel, 'sem_contato', 1, 'relacao');
+  } else if (!aindaNoNatal(papel, en)) somar(e, regAno, papel, 'sem_contato', 1, 'relacao');
   return longe;
 }
 
@@ -503,7 +518,7 @@ export function regrasDosPersonagens(
         // Desemprego do lugar (relativo a 8%) vezes o momento do país, conforme o setor sente o ciclo.
         const desemprego = (desempregoOndeMora(e, c, en) / 0.08) * (1 + (fase.desemprego - 1) * (setor?.ciclo ?? 1));
         // Quem vivia sem emprego (o ex-dono, quem passou a vida anterior numa coroa) não tem de onde ser demitido.
-        if (!en.q['desempregado'] && en.t['ocupacao'] && aleatorio(e.rng) < DEMISSAO_BASE * desemprego * (traco?.emprego ?? 1) * epocaNoSetor(e, c, en.t['setor']) * apertoDoSetor(e, en.t['setor']) && aleatorio(e.rng) < 1 / (1 + jaPerdeuOEmprego(e, papel, en))) {
+        if (!en.q['desempregado'] && en.t['ocupacao'] && !perdeuHaPouco(e, papel) && aleatorio(e.rng) < DEMISSAO_BASE * desemprego * (traco?.emprego ?? 1) * epocaNoSetor(e, c, en.t['setor']) * apertoDoSetor(e, en.t['setor']) && aleatorio(e.rng) < 1 / (1 + jaPerdeuOEmprego(e, papel, en))) {
           // Numa recessão ou crise, a fase do país entra como causa da demissão (ela aumentou a chance).
           const pelaFase = fase.desemprego > 1 && (setor?.ciclo ?? 1) > 0 ? causaDaFase(e) : null;
           acontecer(

@@ -301,7 +301,7 @@
   },
   {
     "id": "final_da_copa",
-    "peso": 13000,
+    "peso": 15000,
     "idade": [18, 37],
     "condicoes": { "carreira": "jogador_futebol", "nivel": { "min": 2 } },
     "texto": "Final da Copa do Mundo, pênaltis, cinco a cinco. O técnico aponta para você.",
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "id": "turne_nacional", "peso": 11000,
+    "id": "turne_nacional", "peso": 15000,
     "idade": [18, 70],
     "condicoes": { "carreira": "cantor", "nivel": { "min": 1 } },
     "texto": "Turnê por trinta cidades em quarenta dias. O empresário diz que é agora ou nunca; a sua garganta diz que é nunca.",

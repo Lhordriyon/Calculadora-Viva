@@ -241,7 +241,7 @@
     "id": "programa_de_moradia",
     "idade": [22, 60],
     "condicoes": { "classe": { "max": 1 }, "marcas": ["pais.expansao"], "semMarcas": ["casa_propria"] },
-    "peso": 2500,
+    "peso": 15000,
     "texto": "O programa de moradia do governo abriu inscrições: apartamento com parcela que cabe no bolso, no fim da linha do ônibus, com sorteio na televisão.",
     "resumo": "se viu diante das inscrições de um programa de moradia",
     "escolhas": [

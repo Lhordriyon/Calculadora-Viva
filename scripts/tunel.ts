@@ -116,7 +116,8 @@ const DINASTIAS_DE_LINHAGEM = Math.max(2, Math.round(JOGADORES / 12));
 const LINHAGENS_DE_COROA = ['realeza', 'regime'];
 
 // As vidas que nascem antes de hoje (a lei do tempo, I-296): contam para storylet morto e têm meta própria, fora das outras métricas.
-const VIDAS_DE_ANTES = Math.max(4, Math.round(JOGADORES / 5));
+// Metade dos jogadores por ano e estratégia (~1.500 vidas): com 600, a cena que cabe em quinze anos de um século dependia de sorte (I-500).
+const VIDAS_DE_ANTES = Math.max(4, Math.round(JOGADORES / 2));
 const ANOS_DE_ANTES = [1822, 1872, 1900, 1940, 1970, 1990];
 type ComoEntra = { em: 'antes' } | { em: 'tensao' } | { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
 const fila: { t: Tarefa; como: ComoEntra }[] = [];

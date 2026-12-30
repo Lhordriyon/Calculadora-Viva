@@ -157,7 +157,7 @@
         "resumo": "tirou um ano sabático depois de ser demitid{o|a}", "costume": "risco",
         "resultado": {
           "texto": "Com a rescisão, você viajou, dormiu, leu e descobriu que o tédio também cansa.",
-          "efeitos": { "dinheiro": 12000, "renda": { "definir": 0 }, "felicidade": 3, "agendar": [{ "evento": "o_ano_sabatico_acabou", "em": 1 }] }
+          "efeitos": { "dinheiro": 12000, "renda": { "definir": 0 }, "felicidade": 3, "marcas": ["ano_sabatico"], "agendar": [{ "evento": "o_ano_sabatico_acabou", "em": 1 }] }
         }
       }
     ]
@@ -165,7 +165,7 @@
   {
     "id": "o_ano_sabatico_acabou",
     "apenasAgendado": true,
-    "vence": 4,
+    "vence": 2,
     "condicoes": { "renda": { "max": 9000 }, "cargo": false, "semMarcas": ["aposentado", "cursando", "concurseiro"] },
     "texto": "[O ano sabático acabou numa segunda-feira, sem avisar. O despertador não tocou, e você acordou às seis assim mesmo.|Fez um ano que você entregou o crachá. A mala ainda está no corredor, e a areia dela já foi varrida duas vezes.|Uma pessoa da firma antiga escreveu: “E aí, já descansou?” O ano sabático completou doze meses ontem.]",
     "resumo": "viu o ano sabático acabar",
@@ -178,12 +178,12 @@
         "teste": { "atributo": "inteligencia", "dificuldade": 45 },
         "sucesso": {
           "texto": "Perguntaram o que você fez no ano em branco do currículo. Você contou, e a entrevista virou conversa. A vaga era sua antes do café esfriar.",
-          "efeitos": { "emprego": "da_area", "marcas": ["clt"], "felicidade": 4 }
+          "efeitos": { "emprego": "da_area", "marcas": ["clt"], "removerMarcas": ["ano_sabatico"], "felicidade": 4 }
         },
         "fracasso": {
           "texto": "O ano em branco do currículo falou mais alto que os outros vinte. Você voltou, por menos, para uma vaga que antes teria passado adiante.",
           "resumo": "voltou ao trabalho ganhando menos, depois do ano sabático",
-          "efeitos": { "emprego": "o_que_aparecer", "renda": { "definir": 30000 }, "marcas": ["clt"], "felicidade": -3 }
+          "efeitos": { "emprego": "o_que_aparecer", "renda": { "definir": 30000 }, "marcas": ["clt"], "removerMarcas": ["ano_sabatico"], "felicidade": -3 }
         }
       },
       {
@@ -191,7 +191,7 @@
         "resumo": "aceitou a primeira vaga depois do ano sabático",
         "resultado": {
           "texto": "Chamaram na quinta. Na sexta, você já sabia o nome de todo mundo e a senha do café.",
-          "efeitos": { "emprego": "o_que_aparecer", "renda": { "definir": 30000 }, "marcas": ["clt"], "felicidade": 1 }
+          "efeitos": { "emprego": "o_que_aparecer", "renda": { "definir": 30000 }, "marcas": ["clt"], "removerMarcas": ["ano_sabatico"], "felicidade": 1 }
         }
       },
       {
@@ -353,7 +353,7 @@
         "costume": "folga",
         "resultado": {
           "texto": "Você caprichou na letra. Do outro lado do balcão, a pessoa leu, olhou em volta e baixou a voz: “E como é?”",
-          "efeitos": { "marcas": ["vive_do_que_tem"], "felicidade": 6 }
+          "efeitos": { "marcas": ["vive_do_que_tem"], "removerMarcas": ["ano_sabatico"], "felicidade": 6 }
         }
       }
     ]
@@ -594,7 +594,7 @@
     "idade": [38, 70],
     "peso": 820,
     "condicoes": { "algumaMarca": ["sedentario", "workaholic", "fumante"] },
-    "texto": "O aparelho de pressão [da farmácia|do exame da empresa|da feira de saúde da praça] apitou. [A atendente fez aquela cara de quem vai chamar o gerente.|Mediram duas vezes, para ter certeza. Tinham certeza.]",
+    "texto": "O aparelho de pressão [da farmácia|do posto de saúde|da feira de saúde da praça] apitou. [A atendente fez aquela cara de quem vai chamar o gerente.|Mediram duas vezes, para ter certeza. Tinham certeza.]",
     "resumo": "levou um susto com a pressão alta",
     "escolhas": [
       {

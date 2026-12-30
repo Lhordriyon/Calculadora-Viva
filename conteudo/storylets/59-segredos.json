@@ -355,7 +355,7 @@
     "id": "a_festa_escondida",
     "ator": ["amigo"],
     "idade": [14, 17],
-    "peso": 4,
+    "peso": 14,
     "condicoes": { "mae.vivo": true, "semMarcas": ["mae.escondido_festa"], "ator.idade": { "min": 13 } },
     "texto": "{ator} chamou para uma festa no sábado, numa casa que ninguém sabe direito de quem é. Para {mae}, a ideia era você passar a noite estudando na casa {ator:dele|dela}.",
     "resumo": "foi chamad{o|a} por {ator.quem} para uma festa",

@@ -557,7 +557,7 @@
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [42, 90],
-    "condicoes": { "marcas": ["pai_mae"], "ator.idade": { "min": 18, "max": 30 }, "ator.traco": "devoto" },
+    "condicoes": { "marcas": ["pai_mae"], "ator.idade": { "min": 18, "max": 35 }, "ator.traco": "devoto" },
     "texto": "{ator} anunciou que vai passar dois anos numa missão da igreja no interior do Amazonas, sem internet e com muita fé.",
     "resumo": "viu {ator} partir para uma missão",
     "escolhas": [
@@ -578,7 +578,7 @@
         }
       }
     ],
-    "peso": 90
+    "peso": 900
   },
   {
     "id": "filho_primeiro_salario",

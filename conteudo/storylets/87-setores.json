@@ -156,9 +156,9 @@
   {
     "id": "segundo_carro",
     "idade": [20, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "nivel": { "max": 1 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "nivel": { "max": 1 }, "semMarcas": ["aposentado"], "pais.desemprego": { "max": 9 } },
     "peso": 15000,
-    "texto": "Com a economia aquecida, sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
+    "texto": "Tem semana em que sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
     "resumo": "pensou em montar uma pequena frota",
     "escolhas": [
       {
@@ -511,14 +511,24 @@
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app", "entregador"], "nivel": { "max": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
-    "texto": "Com a economia parada, o frete sumiu e o diesel subiu. [O caminhão parado custa mais que o caminhão andando.|Os aplicativos baixaram a tarifa de novo.|O posto da estrada aceita fiado só de quem é conhecido.]",
+    "trechos": {
+      "de_quem": [
+        { "se": { "carreira": ["entregador"] }, "texto": "[A moto parada custa mais que a moto andando.|A fila de entregadores na porta da lanchonete dobrou, e os pedidos não.]" },
+        { "texto": "[O carro parado custa mais que o carro andando.|Você rodou duas horas vazi{o|a}, ouvindo o rádio explicar a crise.]" }
+      ],
+      "veiculo": [
+        { "se": { "carreira": ["entregador"] }, "texto": "A moto" },
+        { "texto": "O carro" }
+      ]
+    },
+    "texto": "Com a economia parada, as chamadas sumiram e o combustível subiu. {de_quem} Os aplicativos baixaram a tarifa de novo.",
     "resumo": "viu o trabalho no transporte minguar na recessão",
     "escolhas": [
       {
         "texto": "Rodar mais horas",
         "resumo": "passou a rodar mais horas para ganhar o mesmo",
         "resultado": {
-          "texto": "Madrugada, estrada e café de posto. O dinheiro fechou o mês; as costas, não.",
+          "texto": "Madrugada, avenida vazia e café de posto. O dinheiro fechou o mês; as costas, não.",
           "efeitos": { "saude": -3, "felicidade": -1 }
         }
       },
@@ -526,7 +536,7 @@
         "texto": "Aceitar ganhar menos",
         "resumo": "aceitou ganhar menos no transporte",
         "resultado": {
-          "texto": "Você cortou a viagem de férias e o churrasco de domingo. O caminhão continua sendo seu, pelo menos.",
+          "texto": "Você cortou a viagem de férias e o churrasco de domingo. {veiculo} continua na sua garagem, pelo menos.",
           "efeitos": { "rendaFator": 0.8, "felicidade": -1 }
         }
       },
@@ -534,7 +544,7 @@
         "texto": "Mudar de ramo",
         "resumo": "largou o transporte e mudou de ramo",
         "resultado": {
-          "texto": "Você vendeu a carteira de clientes e foi trabalhar num depósito de material de construção. Menos estrada, menos dinheiro, mais jantar em casa.",
+          "texto": "Você desinstalou o aplicativo e foi trabalhar num depósito de material de construção. Menos rua, menos dinheiro, mais jantar em casa.",
           "efeitos": { "renda": { "definir": 26000 }, "eu.ocupacao": { "definir": "estoquista" }, "eu.setor": { "definir": "comercio" }, "felicidade": 1 }
         }
       }

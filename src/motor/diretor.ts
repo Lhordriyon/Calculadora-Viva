@@ -139,8 +139,10 @@ const SO_NESTE_ANO: ReadonlySet<string> = new Set(['primeiro_voto', 'festa_80'])
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
 /** O golpe do ano (I-492): a crise que demite demite neste ano. Na fila das marcadas, três em cada quatro demissões chegavam anos depois da crise que as causou, ou não chegavam. */
 const DESTE_ANO: ReadonlySet<string> = new Set(['demissao', 'demissao_com_fortuna', 'o_contrato_de_la', 'negocio_no_aperto']);
+/** O velório é do ano da morte: o de qualquer pessoa, e o da avó que criou quem joga (I-500). */
+const ehVelorio = (id: string): boolean => id === 'luto' || id === 'vo_partiu' || id.startsWith('luto_');
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
-const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && !DESTE_ANO.has(s.id) && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== 'luto' && !s.id.startsWith('luto_') && !s.id.startsWith('o_dia_do_sonho_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
+const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && !DESTE_ANO.has(s.id) && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && !ehVelorio(s.id) && !s.id.startsWith('o_dia_do_sonho_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
 
 /** A história marcada que só cabe a quem governa (a conta do partido, a ponte prometida) é cena do mandato: não espera por outra. */
 const pedeCargo = (s: Storylet | undefined): boolean => s?.condicoes?.['cargo'] !== undefined || s?.condicoes?.['eu.cargo'] !== undefined;
@@ -163,7 +165,7 @@ const nasceuEm = (e: EstadoVida, a: ItemAgenda): number | undefined => (DESTE_AN
 const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefined ? 0 : e.ano - a.desde);
 
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
-const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga']);
+const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga']);
 
 /** O dia de votar para presidente: a cena em que quem joga escolhe um bloco. */
 const URNAS: ReadonlySet<string> = new Set(['primeiro_voto', 'eleicao_geral', 'eleicao_das_bandeiras']);
@@ -207,15 +209,19 @@ export function daSituacaoDeHoje(e: EstadoVida, c: Conteudo, memoria: MemoriaJog
 
 /** Marcada por uma escolha: desta vida, ou da de quem veio antes (o que a herança trouxe aponta o começo desta). */
 const daEscolha = (e: EstadoVida, a: ItemAgenda): boolean => a.origem !== null && (entradaDe(e, a.origem)?.escolha !== undefined || a.origem === e.historico[0]?.id);
-/** O peso no teto da régua (scripts/pesos.ts › PESO_DA_QUE_QUASE_NUNCA_CABE). */
+/** O peso no teto da régua (scripts/pesos.ts › PESO_DA_QUE_QUASE_NUNCA_CABE): só ele quer dizer que a cena quase nunca cabe. */
 const PESO_DE_RARA = 15_000;
-const ehRara = (s: Storylet): boolean => (s.peso ?? 1) >= PESO_DE_RARA && !s.marco && !s.apenasAgendado && !s.cobra && (s.tipo === undefined || s.tipo === 'evento');
+/** A cena de um tempo que passou (a tevê na praça, a fila do telefone) cabe em poucas vidas e em poucos anos delas: também é rara. */
+const deOutraEpoca = (s: Storylet): boolean => s.epoca !== undefined && s.epoca[1] <= 2025;
+const ehRara = (s: Storylet): boolean => ((s.peso ?? 1) >= PESO_DE_RARA || deOutraEpoca(s)) && !s.marco && !s.apenasAgendado && !s.cobra && (s.tipo === undefined || s.tipo === 'evento');
 /** Uma rara de cada vez: quem tem um império cabe em muitas, e a vida dele não é só isso. */
 const ENTRE_RARAS = 3;
-function raraHaPouco(e: EstadoVida, c: Conteudo): boolean {
+/** A continuação de uma escolha só cede a vez a uma rara depois destes anos sem nenhuma: quem acabou de herdar ouve antes o que ficou marcado. */
+const SEM_RARA_HA_MUITO = 6;
+function raraHaPouco(e: EstadoVida, c: Conteudo, anos: number = ENTRE_RARAS): boolean {
   for (let i = e.historico.length - 1; i >= 0; i--) {
     const h = e.historico[i]!;
-    if (h.ano <= e.ano - ENTRE_RARAS) return false;
+    if (h.ano <= e.ano - anos) return false;
     const s = h.ref === undefined ? undefined : c.porId.get(h.ref);
     if (s && ehRara(s)) return true;
   }
@@ -265,9 +271,14 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   }
   // 0c'. A cena que a régua mediu como rara (`npm run pesos`: cabe em poucas vidas, e quase nunca veio) tem a vez no ano em que cabe,
   //      se o que está marcado pode esperar um ano (I-490). O peso sozinho não a trazia: ele só vale no sorteio, e ela perdia antes, na fila.
-  //      A continuação do que quem joga escolheu não espera por ela: é a vida dele respondendo.
-  if (!raraHaPouco(e, c) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
-    const raras = candidatosDe(daIdade.filter(ehRara), e, memoria, 'diretor', () => true).filter((x) => !lidaHaPouco(memoria, x.s.id));
+  //      A continuação do que quem joga escolheu espera por ela um ano, uma vez só, quando faz tempo que nenhuma vem (I-500): sem isso, ela barrava metade das vezes,
+  //      e quem tinha um império cabia na capa da revista em 33 vidas sem que ela viesse em nenhuma.
+  const cede = (e.historico[0]?.ano ?? e.ano) <= e.ano - SEM_RARA_HA_MUITO && !raraHaPouco(e, c, SEM_RARA_HA_MUITO);
+  if (!raraHaPouco(e, c) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !(daEscolha(e, a) && (!cede || a.desde !== undefined)) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+    const raras = candidatosDe(daIdade.filter(ehRara), e, memoria, 'diretor', () => true)
+      .filter((x) => !lidaHaPouco(memoria, x.s.id))
+      // O peso das cenas de época foi medido entre elas: diante das outras raras, todas pesam igual.
+      .map((x) => (deOutraEpoca(x.s) ? { ...x, saliencia: Math.max(x.saliencia, PESO_DE_RARA) } : x));
     if (raras.length > 0) return sortearPorSaliencia(e, raras);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
@@ -281,7 +292,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //    Nem o laço com a outra vida: ele tem ano certo. O velório e o dia do sonho são deste ano: passam na frente do resto (na fila, um em cada cinco sonhos realizados morria com a cena marcada).
   //    Depois dele, a continuação do que quem joga escolheu passa na frente do que o mundo marcou: a resposta não chega anos depois do prazo.
   const naFrente = (a: ItemAgenda): number =>
-    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') || a.evento.startsWith('o_dia_do_sonho_') ? 2 : DESTE_ANO.has(a.evento) ? 1.75 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
+    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : ehVelorio(a.evento) || a.evento.startsWith('o_dia_do_sonho_') ? 2 : DESTE_ANO.has(a.evento) ? 1.75 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {

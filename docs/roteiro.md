@@ -32,7 +32,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] A visão no repositório (`docs/visao/`) e o caçador noturno (I-291)
 - [x] Os sete buracos (28/12, I-292), as leis de base como fiscais (I-293) e as dez mecânicas (I-294); o que cada uma faz está em `docs/visao/panteao.md`
 - [x] A visão inteira no repositório, com o mapa de quem mora onde (`docs/visao/arquitetura.md`), e o medidor de variedade no túnel (I-295)
-- [x] As incoerências que o dono achou jogando, e as que a leitura de nove vidas inteiras achou (30/12, I-319 a I-499)
+- [x] As incoerências que o dono achou jogando, e as que a leitura de nove vidas inteiras achou (30/12, I-319 a I-500)
 - [ ] **A próxima fatia (I-296):** todo o panteão funcionando, uma frente por vez, cada uma com as 10.000 vidas e no ar na web e no APK:
   1. as entidades que faltam ou valem em parte (`docs/visao/panteao.md`): feitas em 28/12;
   2. um robô de tensão para cada lei (`docs/visao/convivio.md`), e os erros plantados na Petra: feito em 28/12 (`test/tensao.test.ts`);

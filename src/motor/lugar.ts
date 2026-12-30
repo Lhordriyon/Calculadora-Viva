@@ -327,6 +327,8 @@ export function anoDoLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   if (!eu || eu.n['estrato'] === undefined) return;
   const atual = eu.n['estrato'];
   const maximo = eu.n['estrato_max'] ?? atual;
+  // A partir dos 30 a faixa é só de quem joga: o dinheiro que foi embora precisa ter sido dela, e não da casa em que nasceu (I-500).
+  if (e.idade >= 30 && atual >= ESTRATO_DE_MARCO && !eu.q['teve_dinheiro']) ganhar(e, reg, 'eu', 'teve_dinheiro', null, 'lugar');
   const agora = lugarNoPais(e, c);
   const novo = estratoComFolga(e, atual, agora);
   if (novo === atual) return;

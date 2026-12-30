@@ -198,6 +198,8 @@ export function anoDosSegredos(e: EstadoVida, c: Conteudo): void {
       const ouvinte: string = ouvintes[sortearIndice(e.rng, pesos)]!;
       const origem = en.q[sabeDe(def.id)]?.causa;
       if (ouvinte === alvo) {
+        // Quem não devia saber soube: o boato do mesmo segredo já não tem o que aumentar (I-500).
+        e.agenda = e.agenda.filter((a) => a.evento !== 'o_boato_cresceu' || e.historico.find((h) => h.id === a.origem)?.instancia !== `${REF_SOUBE}#${def.id}`);
         e.agenda.push({ evento: def.revelacao, ano: e.ano, origem: origem ?? null, ator: alvo, fonte: quem });
         break;
       }

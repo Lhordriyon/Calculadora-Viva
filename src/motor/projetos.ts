@@ -192,8 +192,8 @@ export function operarProjeto(e: EstadoVida, c: Conteudo, op: OperacaoProjeto, r
 type Fim = 'conquista' | 'vencido' | 'semTempo';
 
 /** O fim do projeto vira acontecimento, com o começo de causa; a qualidade sai de quem joga e da pessoa. */
-function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
-  const textos = fim === 'conquista' ? p.def.conquista : fim === 'semTempo' ? (p.def.semTempo ?? p.def.vencido) : (p.def.vencidoSe?.find((x) => atende(x.se, e, p.com)) ?? p.def.vencido);
+function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim, ateOFim = false): void {
+  const textos = ateOFim ? p.def.ateOFim! : fim === 'conquista' ? p.def.conquista : fim === 'semTempo' ? (p.def.semTempo ?? p.def.vencido) : (p.def.vencidoSe?.find((x) => atende(x.se, e, p.com)) ?? p.def.vencido);
   esquecerAviso(e, p.def.id);
   const entrada = novaEntrada(e, {
     tipo: 'evento',
@@ -215,9 +215,10 @@ function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
   const q = qualidadeDoProjeto(p.def.id);
   perder(e, reg, 'eu', q);
   if (p.com) perder(e, reg, p.com, q);
-  somar(e, reg, 'eu', 'felicidade', fim === 'conquista' ? FELICIDADE_DA_CONQUISTA : FELICIDADE_DO_PRAZO_VENCIDO);
+  if (!ateOFim) somar(e, reg, 'eu', 'felicidade', fim === 'conquista' ? FELICIDADE_DA_CONQUISTA : FELICIDADE_DO_PRAZO_VENCIDO);
   lancar(e, entrada, reg);
-  if (!p.def.sonho) return;
+  // No ano do luto não há festa nem "e agora?": o luto é a cena.
+  if (!p.def.sonho || ateOFim) return;
   if (fim === 'conquista' && c.porId.has(diaDoSonho(p.def.id))) e.agenda.push({ evento: diaDoSonho(p.def.id), ano: e.ano, origem: entrada.id });
   // Dois sonhos que acabam juntos são uma conversa só: a cena fala do último, e a segunda diria a mesma frase.
   if (fim !== 'conquista' && (e.agenda.some((a) => a.evento === SONHO_QUE_FICOU) || (e.vistos[SONHO_QUE_FICOU] ?? []).some((idade) => e.idade - idade < 5))) return;
@@ -346,6 +347,7 @@ export function anoDosProjetos(e: EstadoVida, c: Conteudo): void {
     if (p.def.sonho && !atende(p.def.meta, e, p.com)) anunciarEtapas(e, p);
     if (p.com && e.entidades[p.com]!.vivo === false) terminar(e, c, p, 'semTempo');
     else if (atende(p.def.meta, e, p.com)) terminar(e, c, p, 'conquista');
+    else if (p.def.ateOFim && (e.entidades['eu']?.q['viuvo']?.ano ?? -Infinity) >= p.desde) terminar(e, c, p, 'conquista', true);
     else if (e.ano - p.desde >= prazoDe(e, p.def) && !aCaminho(e, p)) terminar(e, c, p, 'vencido');
     else avisarDoPrazo(e, c, p);
   }

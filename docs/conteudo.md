@@ -208,6 +208,7 @@ Quem governa decide a defesa e encomenda armamento; a guerra nasce da relação 
 Quem tem coroa escolhe como ela recebe (`docs/motor.md › A coroa`). O conteúdo lê e, quando a história pede, muda a forma.
 - **`pais.coroa` e `ilha.coroa`** (texto: `salario`, `impostos` ou `taxa`; vazio é o salário) são a forma da coroa do Brasil e da ilha. Condição: `"pais.coroa": "taxa"`. Efeito: `"pais.coroa": { "definir": "salario" }`. A dotação de quem reina acompanha a forma na hora.
 - **A ilha** (`ilha`): `{ilha.nome}`, `{ilha.populacao}` (com ponto de milhar: "2.300"), `{ilha.pib}` e `{ilha.pib_per_capita}` no texto; `"ilha.populacao": { "min": 3000 }` nas condições; `"ilha.populacao": 200` nos efeitos (o porto novo que trouxe gente). Texto que fala da ilha pede a marca `micronacao`.
+- **`comprarBem`** (efeito, id de `mundo.json › bens`): compra o item à vista, com o que há na conta e nos investimentos, pela mesma regra da folha Dinheiro; sem o dinheiro, nada acontece (por isso a opção pede `dinheiro` com o preço do catálogo).
 - **`fundarIlha`** (efeito, `true`): a ilha nasce, com o nome da cidade natal de quem fundou. Só a jogada "fundar um país" usa.
 - **Os agendados do motor:** a rua contra a taxa, o barco de mudança e a conta da parte dos impostos chegam depois do decreto; a ilha que cresceu, quando ela passa de 2.600 habitantes; a greve na ilha, quando a popularidade de quem é soberano cai abaixo de 30.
 - Quem tem cargo (`"cargo": false` exclui) não recebe proposta de emprego: a renda de quem reina é a dotação.

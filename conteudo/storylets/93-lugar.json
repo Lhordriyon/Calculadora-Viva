@@ -90,6 +90,7 @@
       92
     ],
     "condicoes": {
+      "marcas": ["teve_dinheiro"],
       "eu.estrato_max": {
         "min": 4
       },

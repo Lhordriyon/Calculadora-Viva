@@ -1405,7 +1405,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 11000,
+    "peso": 15000,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -1877,7 +1877,7 @@
       75
     ],
     "onde": "qualquer",
-    "peso": 12000,
+    "peso": 15000,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -2741,7 +2741,7 @@
       85
     ],
     "onde": "qualquer",
-    "peso": 12000,
+    "peso": 15000,
     "tensao": 2,
     "condicoes": {
       "carreira": [
@@ -4459,7 +4459,7 @@
       18,
       75
     ],
-    "peso": 12000,
+    "peso": 15000,
     "tensao": 2,
     "condicoes": {
       "carreira": [

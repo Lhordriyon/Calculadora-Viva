@@ -382,7 +382,8 @@
       ],
       "visita": [
         { "se": { "empresa.valor": true }, "texto": "N{empresa:o|a} {empresa}, a conversa parou quando você entrou. Alguém perguntou se era inspeção." },
-        { "texto": "Foram gentis. Sua mesa já tinha a caneca de outra pessoa." }
+        { "se": { "algumaMarca": ["clt", "servidor"] }, "texto": "Foram gentis. Sua mesa já tinha a caneca de outra pessoa." },
+        { "texto": "O pessoal do ponto abriu espaço no banco e perguntou se você tinha voltado. Você disse que era só visita." }
       ]
     },
     "texto": "{segunda} Às sete, percebeu que não havia para o quê.",

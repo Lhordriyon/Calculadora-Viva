@@ -1177,6 +1177,8 @@ export const Mundo = z.strictObject({
       /** O prazo que venceu sem nenhuma etapa feita: quem nunca começou não passou quarenta anos tentando. */
       nemComecou: z.string().optional(),
       desistencia: z.strictObject({ texto: z.string(), resumo: z.string() }),
+      /** O amor que só a morte acabou: o sonho de uma vida a dois se cumpriu, com ou sem as bodas (I-500). */
+      ateOFim: z.strictObject({ texto: z.string(), resumo: z.string() }).optional(),
       semTempo: z.strictObject({ texto: z.string(), resumo: z.string() }).optional(),
     }),
   ),

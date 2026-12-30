@@ -10,7 +10,7 @@
       "renda": { "max": 0 },
       "patrimonio": { "max": 400000 },
       "marcas": ["namoro"],
-      "semMarcas": ["ator.escondido_demissao", "cursando", "concurseiro", "aposentado", "empreendedor", "vive_do_que_tem"]
+      "semMarcas": ["ano_sabatico", "ator.escondido_demissao", "cursando", "concurseiro", "aposentado", "empreendedor", "vive_do_que_tem"]
     },
     "texto": "Você está sem emprego, e {ator} ainda não sabe. Às sete e dez, passou o café, desejou bom trabalho e ficou na porta até você virar a esquina.",
     "resumo": "saiu de casa para um emprego que não existia mais",

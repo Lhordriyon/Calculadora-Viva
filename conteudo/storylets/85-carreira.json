@@ -1272,7 +1272,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 13000,
+    "peso": 15000,
     "idade": [30, 90],
     "condicoes": { "carreira": ["professor", "professor_universitario"] },
     "repetivel": true,

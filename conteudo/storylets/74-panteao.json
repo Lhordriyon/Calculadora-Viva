@@ -457,7 +457,7 @@
           "chance": 0.62
         },
         "sucesso": {
-          "texto": "Da sala, você ouviu água, silêncio, um prato, mais silêncio, e então uma risada que tentou parar. Na sobremesa, os dois já discutiam futebol, sem passar por você.",
+          "texto": "Da sala, você ouviu água, silêncio, um prato, mais silêncio, e então uma risada que tentou parar. Na sobremesa, a discussão já era sobre futebol, e nenhuma frase passou por você.",
           "efeitos": {
             "felicidade": 5,
             "ator.vinculo": 4,

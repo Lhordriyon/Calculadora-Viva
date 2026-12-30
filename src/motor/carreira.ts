@@ -141,6 +141,7 @@ export function largarEmprego(e: EstadoVida, reg: Mudanca[]): void {
   definirTexto(e, reg, 'eu', 'carreira', '');
   definirNumero(e, reg, 'eu', 'nivel', 0);
   perder(e, reg, 'eu', 'servidor');
+  perder(e, reg, 'eu', 'ano_sabatico');
   perder(e, reg, 'eu', 'salario_em_dolar');
 }
 
@@ -173,6 +174,7 @@ export function empregarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], qu
   const setor = eu.t['setor'];
   if (eu.t['carreira'] !== def.id) entrarNaProfissao(e, reg, def, setorAntes);
   perder(e, reg, 'eu', 'vive_do_que_tem');
+  perder(e, reg, 'eu', 'ano_sabatico');
   // Quem trabalha no setor de outro (o programador do banco) fica com o setor que a cena disse.
   if (renda !== null && setor && !qualquer) definirTexto(e, reg, 'eu', 'setor', setor);
   const fora = nacaoOndeMora(e, c);

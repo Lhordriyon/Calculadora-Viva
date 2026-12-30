@@ -332,6 +332,7 @@
   },
   {
     "id": "festa_de_80",
+    "peso": 8,
     "tipo": "acao",
     "verbo": "familia",
     "rotulo": "festa dos 80 de {ator}",

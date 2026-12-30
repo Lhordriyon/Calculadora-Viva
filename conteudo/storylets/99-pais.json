@@ -120,7 +120,7 @@
         { "texto": "chega dividindo o país, com {pais.aprovacao}% de aprovação" }
       ]
     },
-    "texto": "Eleição para presidente. O assunto é {pauta}; {governo} {clima}. [O debate da TV terminou com dois candidatos falando ao mesmo tempo.|O cunhado já avisou em quem você deveria votar.|A urna está no mesmo colégio de sempre, com a mesma fila de sempre.|A mesária é a sua professora da quarta série, e ela lembra da sua letra.|Na fila, um homem ensaia o número em voz baixa, como quem reza.|O carro de som fez silêncio pela primeira vez em dois meses, e a rua estranhou.]",
+    "texto": "Eleição para presidente. O assunto é {pauta}; {governo} {clima}. [O debate da TV terminou com dois candidatos falando ao mesmo tempo.|O cunhado já avisou em quem você deveria votar.|A urna está no mesmo colégio de sempre, com a mesma fila de sempre.|A mesária estudou com você na quarta série e lembra da sua letra.|Na fila, um homem ensaia o número em voz baixa, como quem reza.|O carro de som fez silêncio pela primeira vez em dois meses, e a rua estranhou.]",
     "resumo": "votou para presidente",
     "escolhas": [
       {

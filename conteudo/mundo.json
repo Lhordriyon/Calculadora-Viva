@@ -1306,6 +1306,7 @@
       "meta": {"marcaHa": [{"marca": "casado", "min": 25}]},
       "prazo": 40,
       "conquista": {"texto": "Bodas de prata. Na festa, alguém pediu o segredo, e vocês d{nos:ois|uas} responderam ao mesmo tempo coisas diferentes, e riram da mesma coisa.", "resumo": "realizou o sonho de um amor para a vida toda"},
+      "ateOFim": {"texto": "Foi para a vida toda. O cinema costuma cortar esta parte, a da casa quieta depois. Você não trocaria o filme.", "resumo": "viveu um amor até o fim da vida de quem amava"},
       "nemComecou": "O amor de cinema não apareceu, ou apareceu e ninguém avisou. Você aprendeu a fazer café para uma pessoa só, e o café é bom.",
       "aCaminho": { "marcaHa": [{ "marca": "casado", "min": 8 }] },
       "vencidoSe": [
@@ -4482,7 +4483,7 @@
       "Você ia ligar. Fazia {ator.sem_contato} anos que ia ligar.",
       "Na agenda {ator:dele|dela}, o seu nome ainda estava com o telefone antigo. {ator.sem_contato} anos sem uma conversa.",
       "{ator.sem_contato} anos sem uma conversa de verdade. No celular, a última mensagem era um parabéns, com atraso.",
-      "Ninguém mais lembrava por que vocês tinham parado de se falar. Nem você."
+      "Ninguém tinha brigado. Foram {ator.sem_contato} anos assim, um aniversário de cada vez."
     ],
     "perto": [
       "Você estava lá até o fim. Veio a lembrança {ator.lembranca}.",
@@ -4626,7 +4627,7 @@
       "de": "do caso",
       "alvos": ["amor"],
       "gravidade": 12,
-      "revelacao": "contaram_do_caso",
+      "revelacao": "contaram_do_caso", "fofoca": 1.6, "aoAlvo": 1.5,
       "soube": {
         "textos": [
           "{ator} ficou sabendo do caso. Quem contou foi {fonte.quem}, [num café que era para ser rápido|baixinho, num aniversário de família|por mensagem, com três pontos de exclamação].",
@@ -4661,8 +4662,7 @@
       "de": "da festa",
       "alvos": ["mae"],
       "gravidade": 4,
-      "revelacao": "contaram_da_festa",
-      "fofoca": 1.3,
+      "revelacao": "contaram_da_festa", "fofoca": 3, "aoAlvo": 3,
       "acaba": { "idade": { "min": 19 } },
       "soube": {
         "textos": [
@@ -4678,8 +4678,7 @@
       "de": "do esquema",
       "alvos": ["chefe"],
       "gravidade": 14,
-      "revelacao": "contaram_do_esquema",
-      "fofoca": 0.7,
+      "revelacao": "contaram_do_esquema", "fofoca": 1.2,
       "soube": {
         "textos": [
           "{ator} ficou sabendo do dinheiro por fora. Quem contou foi {fonte.quem}, [no cafezinho|no happy hour, depois da segunda cerveja].",
@@ -4697,9 +4696,7 @@
         "filho"
       ],
       "gravidade": 5,
-      "revelacao": "contaram_do_exame",
-      "fofoca": 1.6,
-      "aoAlvo": 3,
+      "revelacao": "contaram_do_exame", "fofoca": 3, "aoAlvo": 4,
       "soube": {
         "textos": [
           "{ator} ficou sabendo do seu exame. Quem contou foi {fonte.quem}, [baixinho, no corredor|numa ligação que começou com \"não conta que fui eu\"].",

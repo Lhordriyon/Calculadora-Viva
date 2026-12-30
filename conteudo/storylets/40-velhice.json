@@ -387,11 +387,11 @@
     ]
   },
   {
-    "id": "vo_partiu", "peso": 150,
-    "tipo": "npc",
+    "id": "vo_partiu",
+    "onde": "qualquer",
+    "apenasAgendado": true,
     "ator": ["avo"],
-    "idade": [5, 110],
-    "condicoes": { "marcas": ["criado_pela_vo"], "marcaHa": [{ "marca": "ator.faleceu", "max": 0 }] },
+    "condicoes": { "marcas": ["criado_pela_vo"], "ator.vivo": false },
     "tensao": 3,
     "texto": "A vó {avo} se foi, do jeito que ela pedia nas orações. A cozinha dela ficou com cheiro de café por semanas.",
     "resumo": "perdeu a vó {avo}",

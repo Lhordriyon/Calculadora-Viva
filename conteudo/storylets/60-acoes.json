@@ -810,7 +810,7 @@
     "verbo": "sair",
     "rotulo": "ir ao baile da saudade",
     "idade": [60, 110],
-    "texto": "Baile da saudade toda sexta: [bolero|forró pé de serra|valsa], salgadinho frio e um par que pisa no seu pé com muito carinho.",
+    "texto": "Baile da saudade toda sexta: [bolero|forró pé de serra|valsa|samba-canção], [salgadinho frio|ponche doce demais|bolo de milho que alguém trouxe de casa] e [um par que pisa no seu pé com muito carinho|uma banda que faz pausa quando o joelho do baterista pede|uma dança para cada pessoa que ficou sentada|um par que conta os passos em voz alta|a cadeira do canto, onde se fala mal da música e ninguém vai embora].",
     "resumo": "dançou no baile da saudade",
     "efeitos": { "felicidade": 0.75, "saude": 0.5, "dinheiro": -150 }
   },
