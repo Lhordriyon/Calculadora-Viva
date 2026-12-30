@@ -8,7 +8,7 @@ import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
 import { caculaDe, entradaDe, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
 import { dizerQuemE } from './frase.ts';
-import { atende, causaQuePesou, causasDe, motivoBloqueio } from './condicoes.ts';
+import { atende, atendeSemAtor, causaQuePesou, causasDe, motivoBloqueio } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { tipoDe } from './conteudo.ts';
@@ -109,10 +109,13 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
   const mortos = aceitaMorto(s);
   // O conteúdo escreve "filho" (ou "irmao", "ex"); com mais de um, o storylet vale para cada um (instâncias diferentes).
   const papeis = s.ator.some((p) => VARIOS[p]) ? s.ator.flatMap((p): readonly string[] => VARIOS[p] ?? [p]) : s.ator;
-  return papeis.filter((p) => {
-    const en = e.entidades[p];
-    return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(en.q['rompido'] && DA_FAMILIA_E_AMIGOS.test(p) && !falaDeRompido(s) && !convivem(e, p, en)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p)));
-  });
+  return papeis.filter((p) => podeEstar(s, e, p, mortos));
+}
+
+/** Esta pessoa pode estar na cena: existe, está viva (ou a cena é de quem morreu), presente e por perto quando a cena pede. */
+function podeEstar(s: Storylet, e: EstadoVida, p: string, mortos: boolean): boolean {
+  const en = e.entidades[p];
+  return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(en.q['rompido'] && DA_FAMILIA_E_AMIGOS.test(p) && !falaDeRompido(s) && !convivem(e, p, en)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p)));
 }
 
 /** Depois da separação, a criança mora com um dos dois: o outro não está na cozinha na terça-feira. */
@@ -140,6 +143,15 @@ function vividaComOutra(s: Storylet, e: EstadoVida, ator: string | undefined): b
   }
   return papeis.some((p) => p !== ator && (e.vistos[instanciaDe(s, p)]?.length ?? 0) > 0);
 }
+
+/** O que não depende de quem está na cena: a idade, o lugar, a época e as condições sobre quem joga e o mundo. */
+export const naHora = (s: Storylet, e: EstadoVida): boolean =>
+  !(s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) && !(s.epoca && (e.ano < s.epoca[0] || e.ano > s.epoca[1])) && cabeAqui(s, e) && atendeSemAtor(s.condicoes, e);
+const NINGUEM: (string | undefined)[] = [];
+/** Com quem a cena pode acontecer agora ([undefined] na que não tem ator): o filtro barato vem antes de olhar cada pessoa. */
+export const comQuemCabe = (s: Storylet, e: EstadoVida): (string | undefined)[] => (naHora(s, e) ? atoresPossiveis(s, e).filter((a) => elegivel(s, e, a)) : NINGUEM);
+/** A cena que já passou por `naHora` cabe com esta pessoa? (Só para papéis que a cena aceita.) */
+export const cabeCom = (s: Storylet, e: EstadoVida, papel: string): boolean => podeEstar(s, e, papel, aceitaMorto(s)) && elegivel(s, e, papel);
 
 export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): boolean {
   if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) return false;

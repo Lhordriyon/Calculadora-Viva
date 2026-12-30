@@ -13,7 +13,7 @@ import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
 import { concorrenteSemDono, mexerNaConcorrente } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
-import { anosDaMarca, entradaDe, idadeDe, ler, patrimonioTotal } from './campos.ts';
+import { anosDaMarca, comEstadoParado, entradaDe, idadeDe, ler, patrimonioTotal } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { aEmpresa, empresaDe, generoDoNome, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
@@ -83,7 +83,8 @@ import {
 } from './regras.ts';
 import { convivem, temRelacao, visaoDe } from './relacoes.ts';
 import { aleatorio, comRamo, inteiro, normal, raiz, ramo, sortear, sortearIndice } from './rng.ts';
-import { aplicarStorylet, atoresPossiveis, elegivel } from './storylets.ts';
+import type { Storylet } from './esquema.ts';
+import { aplicarStorylet, cabeCom, naHora } from './storylets.ts';
 import { causaDaFase } from './trabalho.ts';
 import { capitalizar, renderizar } from './texto.ts';
 import type { Entidade, Entrada, EstadoVida, Genero, MemoriaJogador, Mudanca, Qualidade } from './tipos.ts';
@@ -1131,12 +1132,18 @@ function contadaHaPouco(e: EstadoVida, id: string): boolean {
 export function personagensAgem(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined): Candidato[] {
   const comEscolha: Candidato[] = [];
   const sorteio = raiz(e.rng);
+  // O que vale para todos (a idade de quem joga, o lugar, o ano) se confere uma vez por lista, e de novo só depois que
+  // alguém age e muda a vida.
+  const naHoraDe = new Map<Storylet[], Storylet[]>();
   for (const papel of PAPEIS_QUE_AGEM) {
     const lista = c.npcPorPapel.get(papelBase(papel));
     const en = e.entidades[papel];
     if (!lista || !en || !e.vivo) continue;
     const vivo = en.vivo !== false;
-    const elegiveis = lista.filter((s) => atoresPossiveis(s, e).includes(papel) && elegivel(s, e, papel) && (s.escolhas || !contadaHaPouco(e, s.id)));
+    let agora = naHoraDe.get(lista);
+    if (!agora) naHoraDe.set(lista, (agora = lista.filter((s) => naHora(s, e))));
+    const cabem = agora;
+    const elegiveis = comEstadoParado(e, () => cabem.filter((s) => cabeCom(s, e, papel) && (s.escolhas || !contadaHaPouco(e, s.id))));
     if (elegiveis.length === 0) continue;
     e.rng = ramo(sorteio, papel);
     // A chance de agir vem do storylet mais tenso e do traço; a saliência só é calculada se alguém age.
@@ -1155,7 +1162,10 @@ export function personagensAgem(e: EstadoVida, c: Conteudo, memoria: MemoriaJoga
     const s = elegiveis[i]!;
     const escolhido: Candidato = { s, ator: papel, causa: 'npc', causas: causasDe(s.condicoes, e, papel), saliencia: pesos[i]!, urgente: (s.tensao ?? 1) >= 2 };
     if (s.escolhas) comEscolha.push(escolhido);
-    else aplicarStorylet(e, c, s, papel, 'npc', { causas: escolhido.causas });
+    else {
+      aplicarStorylet(e, c, s, papel, 'npc', { causas: escolhido.causas });
+      naHoraDe.clear();
+    }
   }
   return comEscolha;
 }

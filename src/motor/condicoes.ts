@@ -18,7 +18,10 @@ const ESPECIAIS = new Set(['marcas', 'algumaMarca', 'semMarcas', 'marcaHa', 'gen
 
 /** A história já veio num ano anterior, com qualquer pessoa no papel. */
 function jaViveu(e: EstadoVida, id: string): boolean {
-  for (const [k, idades] of Object.entries(e.vistos)) if ((k === id || k.startsWith(`${id}#`)) && idades.some((i) => i < e.idade)) return true;
+  const antes = (idades: number[] | undefined): boolean => idades !== undefined && idades.some((i) => i < e.idade);
+  if (antes(e.vistos[id])) return true;
+  const comAlguem = `${id}#`;
+  for (const k in e.vistos) if (k.startsWith(comAlguem) && antes(e.vistos[k])) return true;
   return false;
 }
 
@@ -115,6 +118,24 @@ function compilar(cond: Condicoes): Teste {
 }
 
 const compiladas = new WeakMap<Condicoes, Teste>();
+
+/** As cláusulas que não falam do ator: valem (ou não) para a cena inteira, antes de olhar pessoa por pessoa. */
+const semAtorCache = new WeakMap<Condicoes, Condicoes | null>();
+const falaDoAtor = (x: unknown): boolean => JSON.stringify(x).includes('ator');
+export function atendeSemAtor(cond: Condicoes | undefined, e: EstadoVida): boolean {
+  if (!cond) return true;
+  let parte = semAtorCache.get(cond);
+  if (parte === undefined) {
+    const p: Record<string, unknown> = {};
+    for (const [chave, v] of Object.entries(cond)) {
+      if (v === undefined || falaDoAtor(chave)) continue;
+      if (chave === 'marcas' || chave === 'semMarcas' || chave === 'marcaHa') p[chave] = (v as unknown[]).filter((x) => !falaDoAtor(x));
+      else if (!falaDoAtor(v)) p[chave] = v;
+    }
+    semAtorCache.set(cond, (parte = Object.keys(p).length > 0 ? (p as Condicoes) : null));
+  }
+  return parte === null || atende(parte, e);
+}
 
 export function atende(cond: Condicoes | undefined, e: EstadoVida, ator?: string): boolean {
   if (!cond) return true;

@@ -1021,6 +1021,25 @@ export function valorDosTitulos(e: EstadoVida): number {
 
 /** Patrimônio de quem joga: o de fora, os títulos, a parte nas empresas e os bens. */
 export function patrimonioTotal(e: EstadoVida): number {
+  return parado?.e === e ? (parado.patrimonio ??= somaDoPatrimonio(e)) : somaDoPatrimonio(e);
+}
+
+/**
+ * Enquanto se pergunta quais das 1.700 cenas cabem hoje, nada muda: o que é caro de somar (os bens, os títulos, as partes
+ * nas empresas) se soma uma vez. `f` só lê o estado.
+ */
+let parado: { e: EstadoVida; patrimonio?: number } | null = null;
+export function comEstadoParado<T>(e: EstadoVida, f: () => T): T {
+  if (parado) return f();
+  parado = { e };
+  try {
+    return f();
+  } finally {
+    parado = null;
+  }
+}
+
+function somaDoPatrimonio(e: EstadoVida): number {
   return patrimonioDe(e.entidades['eu']!) + valorDosTitulos(e) + parteNasEmpresas(e) + valorDosBens(e) + saldoEntrePessoas(e);
 }
 

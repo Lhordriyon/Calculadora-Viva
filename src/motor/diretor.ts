@@ -10,7 +10,7 @@
  * Um storylet com escolha por ano (o toque é do jogador); agendados e marcos
  * passam na frente; personagens que agem entram na disputa.
  */
-import { entradaDe, lerCaminho } from './campos.ts';
+import { comEstadoParado, entradaDe, lerCaminho } from './campos.ts';
 import { causasDe, clausulas, idadeDaCausaMaisRecente } from './condicoes.ts';
 import { respostaDaSucessao } from './sucessao.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -25,7 +25,7 @@ import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, V
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, inteiro, sortearIndice } from './rng.ts';
-import { aceitaMorto, atoresPossiveis, elegivel, instanciaDe, cabeAqui } from './storylets.ts';
+import { aceitaMorto, atoresPossiveis, comQuemCabe, elegivel, instanciaDe, cabeAqui } from './storylets.ts';
 import type { EstadoVida, ItemAgenda, MemoriaJogador } from './tipos.ts';
 
 export interface Candidato {
@@ -71,14 +71,11 @@ export function candidatosDe(
   causa: 'diretor' | 'npc',
   urgente: (s: Storylet) => boolean,
 ): Candidato[] {
-  const saida: Candidato[] = [];
-  for (const s of lista) {
-    const atores = preferidos(s, e, atoresPossiveis(s, e).filter((a) => elegivel(s, e, a)));
-    for (const ator of atores) {
-      saida.push({ s, ator, causa, causas: [], saliencia: saliencia(s, e, ator, memoria), urgente: urgente(s) });
-    }
-  }
-  return saida;
+  return comEstadoParado(e, () => {
+    const saida: Candidato[] = [];
+    for (const s of lista) for (const ator of preferidos(s, e, comQuemCabe(s, e))) saida.push({ s, ator, causa, causas: [], saliencia: saliencia(s, e, ator, memoria), urgente: urgente(s) });
+    return saida;
+  });
 }
 
 /** Sorteia pela saliência; as causas são calculadas só para quem acontece (as das iniciativas já vêm prontas). */

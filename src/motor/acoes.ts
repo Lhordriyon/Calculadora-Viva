@@ -10,12 +10,13 @@ import { causasDe, clausulas } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { VERBOS, type Verbo } from './constantes.ts';
+import { comEstadoParado } from './campos.ts';
 import { contexto } from './contexto.ts';
 import { preferidos } from './diretor.ts';
 import type { Storylet } from './esquema.ts';
 import { fichasDoAno } from './regras.ts';
 import { comRamo, criarRng } from './rng.ts';
-import { aplicarStorylet, atoresPossiveis, decisaoDoTeste, elegivel, instanciaDe } from './storylets.ts';
+import { aplicarStorylet, atoresPossiveis, comQuemCabe, decisaoDoTeste, elegivel, instanciaDe } from './storylets.ts';
 import { renderizar } from './texto.ts';
 import type { Entrada, EstadoVida, MemoriaJogador } from './tipos.ts';
 
@@ -71,7 +72,8 @@ export function feitasNoAno(e: EstadoVida): Set<string> {
 }
 
 /** Todas as ações possíveis do verbo agora, da que mais combina com o estado para a que menos combina. */
-export function acoesDoVerbo(e: EstadoVida, deHoje: Conteudo, verbo: Verbo): AcaoPossivel[] {
+export const acoesDoVerbo = (e: EstadoVida, deHoje: Conteudo, verbo: Verbo): AcaoPossivel[] => comEstadoParado(e, () => asAcoes(e, deHoje, verbo));
+function asAcoes(e: EstadoVida, deHoje: Conteudo, verbo: Verbo): AcaoPossivel[] {
   const c = doTempo(deHoje, e.ano);
   const feitas = feitasNoAno(e);
   const lista: { s: Storylet; ator: string | undefined; nota: number }[] = [];
@@ -79,7 +81,7 @@ export function acoesDoVerbo(e: EstadoVida, deHoje: Conteudo, verbo: Verbo): Aca
     if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) continue;
     let melhor: { ator: string | undefined; nota: number } | null = null;
     if (feitas.has(s.id)) continue;
-    for (const ator of preferidos(s, e, atoresPossiveis(s, e).filter((a) => elegivel(s, e, a)))) {
+    for (const ator of preferidos(s, e, comQuemCabe(s, e))) {
       const n = nota(s, e, ator);
       if (!melhor || n > melhor.nota + 1e-9) melhor = { ator, nota: n };
     }
