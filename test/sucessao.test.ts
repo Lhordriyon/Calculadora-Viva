@@ -206,6 +206,10 @@ describe('a sucessão na herança', () => {
     expect(governoAtual(h)).toBe('voce');
     expect(h.pendente?.storylet).toBe('sucessao_regime');
     escolher(h, c, 0);
+    // O velório de quem deixou o Regime vem logo atrás da resposta, no mesmo ano (I-518).
+    expect(h.pendente?.storylet).toMatch(/^luto/);
+    expect(h.ano - h.entidades[h.pendente!.ator!]!.morte!).toBeLessThanOrEqual(1);
+    escolher(h, c, 0);
     avancarAno(h, c);
     expect(h.entidades['eu']!.t['cargo']).toBe('ditador');
     expect(governoAtual(h)).toBe('voce');

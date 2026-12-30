@@ -83,7 +83,7 @@
     "id": "vizinho_barulhento",
     "emCasa": true,
     "idade": [22, 85],
-    "condicoes": { "lugar.capital": true },
+    "condicoes": { "lugar.capital": true, "eu.em_predio": { "min": 1 } },
     "peso": 3300,
     "texto": "O vizinho de cima descobriu a caixa de som [e o sertanejo|e o funk|e o pagode|e o karaokê] numa terça às duas da manhã. O grupo do prédio já tem quarenta mensagens e nenhuma solução.",
     "resumo": "teve um vizinho barulhento",
@@ -1374,9 +1374,11 @@
   },
   {
     "id": "adocao_chegou",
+    "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["fila_adocao"] },
-    "texto": "O telefone tocou numa quarta à tarde: a Vara da Infância tem um bebê para você conhecer. Uma semana depois, {filho} chegou em casa com um macacão emprestado e um choro que só parava no seu colo.",
+    "trechos": { "quem_liga": [{ "se": { "marcas": ["lugar.exterior"] }, "texto": "a assistente social, com três horas de fuso e a papelada dos dois países pronta," }, { "texto": "a Vara da Infância" }] },
+    "texto": "O telefone tocou numa quarta à tarde: {quem_liga} tem um bebê para você conhecer. Uma semana depois, {filho} chegou em casa com um macacão emprestado e um choro que só parava no seu colo.",
     "resumo": "adotou {filho}",
     "efeitos": {
       "personagens": ["filho"],

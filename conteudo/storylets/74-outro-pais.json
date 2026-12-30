@@ -146,6 +146,7 @@
       60
     ],
     "condicoes": {
+      "eu.carreira": false,
       "algumaMarca": [
         "lingua_de_la",
         "lugar.fala_portugues"

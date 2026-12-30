@@ -123,7 +123,7 @@ function Grafico({ c, i, aoEscolher }: { c: Curva; i: number; aoEscolher: (i: nu
           ›
         </button>
       </div>
-      <p class="grafico-historia">{p.entrada ? curto(p.entrada.texto) : DO_PAIS.includes(c.id) ? 'Nenhuma notícia do país neste ano.' : 'O livro não conta nada deste ano.'}</p>
+      <p class="grafico-historia">{p.entrada ? <>{p.soDoAno && <b>No mesmo ano: </b>}{curto(p.entrada.texto)}</> : DO_PAIS.includes(c.id) ? 'Nenhuma notícia do país neste ano.' : 'O livro não conta nada deste ano.'}</p>
       {p.incompleto && <p class="grafico-aviso">Valor aproximado: o livro não diz de quem era uma empresa que veio na herança.</p>}
     </section>
   );

@@ -12,6 +12,11 @@
         { "se": { "marcaHa": [{ "marca": "namoro", "min": 7 }] }, "texto": "[Depois de tantos anos, a casa ficou silenciosa de um jeito novo.|Vocês dividem a cama, as contas e a senha da internet, e quase mais nada.|Faz tempo que você e {ator} só combinam horário.]" },
         { "texto": "O namoro esfriou." }
       ],
+      "criancas": [
+        { "se": { "marcas": ["pai_mae"], "filhos": { "min": 2 }, "filho.idade": { "max": 17 } }, "texto": " As crianças passaram a ter dois quartos, duas escovas de dente e um calendário na geladeira." },
+        { "se": { "marcas": ["pai_mae"], "filhos": { "min": 1 }, "filho.idade": { "max": 17 } }, "texto": " {filho} passou a ter dois quartos, duas escovas de dente e um calendário na geladeira." },
+        { "texto": "" }
+      ],
       "devagar": [
         { "se": { "marcaHa": [{ "marca": "namoro", "min": 5 }] }, "texto": "[Ninguém terminou. Primeiro foi o sofá, depois uma mala na casa da mãe, depois a chave em cima da geladeira. Um dia, já tinha acabado.|Ninguém disse a palavra. {ator} levou os livros numa semana e as plantas na outra. O que sobrou na estante eram os seus.]" },
         { "texto": "Ninguém terminou. Vocês pararam de marcar, depois de responder, depois de lembrar. Um dia, já tinha acabado." }
@@ -39,7 +44,7 @@
           "efeitos": { "ator.vinculo": 10, "felicidade": 2 }
         },
         "fracasso": {
-          "texto": "{ator} foi na viagem, mas não quis tentar, {porque}. Na volta, pediu para descer duas quadras antes de casa, e não era pela vaga. Acabou ali, no meio-fio.",
+          "texto": "{ator} foi na viagem, mas não quis tentar, {porque}. Na volta, pediu para descer duas quadras antes de casa, e não era pela vaga. Acabou ali, no meio-fio.{criancas}",
           "resumo": "tentou salvar o namoro com {ator} e terminou mesmo assim",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 16, "felicidade": -6 }
         }
@@ -48,7 +53,7 @@
         "texto": "Terminar numa conversa honesta",
         "resumo": "terminou o namoro com {ator} numa conversa honesta", "costume": "firme",
         "resultado": {
-          "texto": "[Vocês conversaram até tarde, choraram um pouco e combinaram de não virar inimigos. Por enquanto, deu certo.|Dividiram os discos, as panelas e os amigos em comum. Os amigos deram mais trabalho.|{ator} disse o que estava errado, você disse o que faltou, e as duas listas eram quase a mesma. Terminaram com um abraço comprido.]",
+          "texto": "[Vocês conversaram até tarde, choraram um pouco e combinaram de não virar inimigos. Por enquanto, deu certo.|Dividiram os discos, as panelas e os amigos em comum. Os amigos deram mais trabalho.|{ator} disse o que estava errado, você disse o que faltou, e as duas listas eram quase a mesma. Terminaram com um abraço comprido.]{criancas}",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 8, "felicidade": -4 }
         }
       },
@@ -56,7 +61,7 @@
         "texto": "Deixar morrer devagar",
         "resumo": "deixou o namoro com {ator} morrer devagar", "costume": "ausente",
         "resultado": {
-          "texto": "{devagar}",
+          "texto": "{devagar}{criancas}",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 14, "ator.confianca": -8, "felicidade": -3 }
         }
       }

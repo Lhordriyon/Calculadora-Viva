@@ -23,6 +23,8 @@ export interface Ponto {
   valor: number;
   /** O que aconteceu ali: a entrada do ano que mais mexeu no indicador (ou a que mais pesou na vida); null no ano calado. */
   entrada: Entrada | null;
+  /** A entrada é só do mesmo ano: ela não mexeu no indicador, e a tela não a mostra como a causa (I-519). */
+  soDoAno?: true;
   /** O livro não guarda tudo o que a conta pedia neste ano: o valor é aproximado. */
   incompleto?: true;
 }
@@ -304,9 +306,9 @@ function peso(h: Entrada, id: Indicador): number {
  * A entrada de cada ano que a curva aponta: a que mais mexeu no indicador. Sem nenhuma, na vida, a que mais pesou; no
  * país, a notícia do ano, e nunca uma história de quem joga (a festa de família não explica o PIB).
  */
-function oQueAconteceu(vida: EstadoVida, id: Indicador): Map<number, Entrada> {
+function oQueAconteceu(vida: EstadoVida, id: Indicador): Map<number, { h: Entrada; pesou: boolean }> {
   const doPais = DEFS[id].caminho?.startsWith('pais.') ?? false;
-  const melhor = new Map<number, { h: Entrada; nota: number }>();
+  const melhor = new Map<number, { h: Entrada; pesou: boolean; nota: number }>();
   for (const h of vida.historico) {
     if (!h.texto || !(doPais ? visivel(h) : naLinhaDoTempo(h))) continue;
     const p = peso(h, id);
@@ -314,9 +316,9 @@ function oQueAconteceu(vida: EstadoVida, id: Indicador): Map<number, Entrada> {
     // Primeiro quem mexeu no indicador; depois, o tamanho do acontecimento.
     const nota = (p > 0 ? 1e6 + Math.min(p, 9e5) + (p > 9e5 ? Math.log10(p) : 0) : 0) + Math.min(impacto(h), 900);
     const atual = melhor.get(h.ano);
-    if (!atual || nota > atual.nota) melhor.set(h.ano, { h, nota });
+    if (!atual || nota > atual.nota) melhor.set(h.ano, { h, pesou: p > 0, nota });
   }
-  return new Map([...melhor].map(([ano, x]) => [ano, x.h]));
+  return melhor;
 }
 
 export function curva(vida: EstadoVida, id: Indicador): Curva {
@@ -324,7 +326,7 @@ export function curva(vida: EstadoVida, id: Indicador): Curva {
   const incompletos = new Set<number>();
   const valores = def.caminho ? campoPorAno(vida, def.caminho) : patrimonioPorAno(vida, incompletos);
   const entradas = oQueAconteceu(vida, id);
-  const pontos = anosDa(vida).map(({ ano, idade }): Ponto => ({ ano, idade, valor: valores.get(ano) ?? 0, entrada: entradas.get(ano) ?? null, ...(incompletos.has(ano) ? { incompleto: true as const } : {}) }));
+  const pontos = anosDa(vida).map(({ ano, idade }): Ponto => ({ ano, idade, valor: valores.get(ano) ?? 0, entrada: entradas.get(ano)?.h ?? null, ...(entradas.get(ano)?.pesou === false ? { soDoAno: true as const } : {}), ...(incompletos.has(ano) ? { incompleto: true as const } : {}) }));
   return { id, nome: def.nome, unidade: def.unidade, cor: def.cor, pontos };
 }
 

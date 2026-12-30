@@ -11,7 +11,7 @@
     "intervalo": 3,
     "trechos": {
       "pedido": [
-        { "se": { "dinheiro": { "max": 6000 } }, "texto": "[Faltou dinheiro, e você bateu na porta de {ator}.|Você fez as contas três vezes e foi falar com {ator}.|O mês acabou antes do mês, e você foi falar com {ator}.]" },
+        { "se": { "dinheiro": { "max": 6000 } }, "texto": "[Faltou dinheiro, e você pensou primeiro em {ator}.|Você fez as contas três vezes e foi falar com {ator}.|O mês acabou antes do mês, e você foi falar com {ator}.]" },
         { "texto": "[Você pediu dinheiro emprestado a {ator}.|O que você tinha não chegava aonde você queria chegar, e {ator} tinha guardado.]" }
       ],
       "como": [

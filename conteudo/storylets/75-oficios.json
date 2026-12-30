@@ -933,7 +933,7 @@
             "felicidade": -6,
             "eu.nome_no_oficio": -5,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }
@@ -1071,7 +1071,7 @@
             "felicidade": -6,
             "saude": -3,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           },
           "resumo": "viu um recruta se ferir na travessia"
@@ -1270,7 +1270,7 @@
             "eu.nome_no_oficio": -9,
             "felicidade": -4,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }
@@ -1648,7 +1648,7 @@
             "eu.nome_no_oficio": 3,
             "felicidade": -5,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }
@@ -1724,7 +1724,7 @@
             "eu.nome_no_oficio": -10,
             "felicidade": -6,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ],
             "eu.popularidade": 2
           }
@@ -1975,7 +1975,7 @@
             "eu.nome_no_oficio": 3,
             "felicidade": -4,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }
@@ -2173,7 +2173,7 @@
             "eu.nome_no_oficio": -12,
             "felicidade": -7,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           },
           "resumo": "fez uma aposentada perder as economias"
@@ -2312,7 +2312,7 @@
             "felicidade": -7,
             "dinheiro": 2000,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }
@@ -2376,7 +2376,7 @@
             "eu.nome_no_oficio": -6,
             "felicidade": -6,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }
@@ -2994,7 +2994,7 @@
             "dinheiro": 3000,
             "felicidade": -7,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }
@@ -3110,7 +3110,7 @@
             "eu.nome_no_oficio": -5,
             "felicidade": -4,
             "marcas": [
-              "remorso"
+              "culpa_do_oficio"
             ]
           }
         }

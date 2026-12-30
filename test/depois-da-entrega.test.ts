@@ -8,7 +8,7 @@ import { linhaEscolhida } from '../src/motor/ciencia.ts';
 import { conferirContas } from '../src/motor/contas.ts';
 import { atualizarDona } from '../src/motor/dona.ts';
 import { editaisDoAno } from '../src/motor/estado.ts';
-import { anoDasFrentes, type EscolhaDeFrente } from '../src/motor/frente-operar.ts';
+import { anoDasFrentes, motivoFrente, type EscolhaDeFrente } from '../src/motor/frente-operar.ts';
 import { cabeConstruir, livreDe, num, operadora, pagar, pibDaqui } from '../src/motor/frentes.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { lancar, novaEntrada } from '../src/motor/livro.ts';
@@ -162,8 +162,10 @@ describe('comprar e vender um país (F02, F04, F05, F35)', () => {
   });
   it('quem muda para um jeito mais cuidadoso paga a adaptação do que já abriu (F21)', () => {
     const { e, xs } = grupo(['saude'], 1e12);
-    faz(e, { acao: 'postura', postura: 'pressa' });
+    // Sem país nenhum, não há jeito de atuar lá fora para mudar (I-518).
+    expect(motivoFrente(e, c, { acao: 'postura', postura: 'pressa' })).toMatch(/outro país/);
     faz(e, { acao: 'nacao', id: c.frentes.nacoes[0]!.id });
+    faz(e, { acao: 'postura', postura: 'pressa' });
     const antes = xs[0]!.n['caixa']!;
     faz(e, { acao: 'postura', postura: 'escuta' });
     expect(xs[0]!.n['caixa']!).toBeLessThan(antes);

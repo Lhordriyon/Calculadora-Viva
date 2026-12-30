@@ -334,6 +334,8 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
     const eu = e.entidades['eu']!;
     eu.t['curso'] = 'negocios';
     eu.t['carreira'] = 'advogado';
+    // O curso desta vida não foi escolhido numa cena: vale a área.
+    for (const h of e.historico) if (h.mudancas) h.mudancas = h.mudancas.filter((m) => m.c !== 'eu.curso');
     ganhar(e, [], 'eu', 'formado', null);
     const lido = lerSave(escreverSave({ ...saveVazio(), vida: e }), c);
     expect(lido.vida?.entidades['eu']!.t['curso']).toBe('direito');

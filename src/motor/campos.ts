@@ -165,6 +165,8 @@ const PESSOA: Record<string, DefCampo> = {
   ja_na_area: { tipo: 'num', sistema: 'mente', derivado: true },
   /** 1 para quem tem chefe: vive de salário, e não do próprio negócio, por conta ou da aposentadoria. */
   tem_chefe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
+  /** 1 para quem mora em prédio: o vizinho de cima, o síndico e o elevador só existem nele (I-518). */
+  em_predio: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   traco: { tipo: 'texto', sistema: 'carater' },
   /** O sonho que a pessoa recebeu de quem joga (id de mundo.json › projetos com `sonho`, bloco S3): quem herda começa a vida com ele. */
   sonho: { tipo: 'texto', sistema: 'historia' },
@@ -811,6 +813,15 @@ export function filhosVivos(e: EstadoVida): Entidade[] {
     .sort((a, b) => a.nascimento! - b.nascimento!);
 }
 
+const COM_QUINTAL: ReadonlySet<string> = new Set(['casa', 'mansao']);
+const COM_PALACIO: ReadonlySet<string> = new Set(['governador', 'presidente', 'rei', 'ditador']);
+/** Mora em prédio quem não tem casa com quintal, não mora no palácio do cargo nem na casa grande da família. */
+function moraEmPredio(e: EstadoVida, eu: Entidade): boolean {
+  if (COM_PALACIO.has(eu.t['cargo'] ?? '')) return false;
+  const lar = Object.values(e.entidades).find((b) => b.tipo === 'bem' && b.q['moradia']);
+  return lar ? !COM_QUINTAL.has(lar.t['item'] ?? '') : (eu.n['classe_origem'] ?? 0) < 5 || Boolean(eu.q['independente']);
+}
+
 /** O filho mais novo (vivo, se houver): quem o texto chama de {cacula}. Sem filho nenhum, o papel "filho". */
 export function caculaDe(e: EstadoVida): string {
   return filhosVivos(e).at(-1)?.id ?? filhosDe(e).at(-1)?.id ?? 'filho';
@@ -1270,6 +1281,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return ent === 'eu' ? (jaNaArea(e, en) ? 1 : 0) : undefined;
       case 'tem_chefe':
         return ent === 'eu' ? (temChefe(en) ? 1 : 0) : undefined;
+      case 'em_predio':
+        return ent === 'eu' ? (moraEmPredio(e, en) ? 1 : 0) : undefined;
       case 'renda_da_casa':
         return ['mae', 'pai'].reduce((s, p) => {
           const quem = e.entidades[p];

@@ -29,6 +29,8 @@ export const FILHOS = ['filho', 'filho2', 'filho3', 'filho4'] as const;
 export const MAX_FILHOS = FILHOS.length;
 /** No texto, {cacula} ({cacula:o|a}) é o filho mais novo; {filho} é sempre o primeiro, e {ator}, o filho de quem se trata. */
 export const CACULA = 'cacula';
+/** O velório é do ano da morte: o de qualquer pessoa, e o da avó que criou quem joga (I-500). */
+export const ehVelorio = (id: string): boolean => id === 'luto' || id === 'vo_partiu' || id.startsWith('luto_');
 /** Quem joga e a outra pessoa da cena, na concordância do plural: {nos:os dois|as duas}. */
 export const NOS = 'nos';
 

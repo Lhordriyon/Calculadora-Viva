@@ -1002,6 +1002,8 @@ export function regraDoFundo(e: EstadoVida, c: Conteudo): void {
   if (quem && (e.entidades[quem]!.n['dinheiro'] ?? 0) >= 2e6) e.agenda.push({ evento: 'fundo_da_familia', ano: e.ano, origem: null, ator: quem });
 }
 
+/** Depois destes anos de namoro, a casa é dos dois (a mesma conta da cena do namoro que esfria). */
+const ANOS_DE_CASA_JUNTOS = 5;
 /** A conversa da casa dos pais: a de quem conta o aluguel e a de quem podia comprar o prédio (I-510). */
 const DA_CASA = ['sair_de_casa', 'a_chave_no_criado_mudo'] as const;
 const FORTUNA_DA_CHAVE = 3_000_000;
@@ -1014,7 +1016,9 @@ const FORTUNA_DA_CHAVE = 3_000_000;
 export function regraDaCasa(e: EstadoVida, c: Conteudo): void {
   const eu = e.entidades['eu']!;
   if (e.idade < 19 || eu.q['independente']) return;
-  const propria = eu.q['casado'] ?? eu.q['casa_propria'];
+  // Quem já criou filho ou divide a vida há anos com alguém não ouve "tem gente da sua idade que mora sozinha" (I-518).
+  const namoro = eu.q['namoro'];
+  const propria = eu.q['casado'] ?? eu.q['casa_propria'] ?? (namoro && (eu.q['pai_mae'] || e.ano - namoro.ano >= ANOS_DE_CASA_JUNTOS) ? namoro : undefined);
   if (propria || (e.idade > IDADE_DA_CASA.fim && !eu.q['mora_com_pais'])) {
     const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:casa_sua', texto: '', calada: true });
     const reg: Mudanca[] = [];
@@ -1023,7 +1027,7 @@ export function regraDaCasa(e: EstadoVida, c: Conteudo): void {
     lancar(e, entrada, reg);
     return;
   }
-  if (eu.q['mora_com_pais'] || e.idade > IDADE_DA_CASA.fim || !c.porId.has('sair_de_casa') || DA_CASA.some((id) => e.vistos[id] || e.agenda.some((a) => a.evento === id))) return;
+  if (eu.q['mora_com_pais'] || eu.q['pai_mae'] || e.idade > IDADE_DA_CASA.fim || !c.porId.has('sair_de_casa') || DA_CASA.some((id) => e.vistos[id] || e.agenda.some((a) => a.evento === id))) return;
   if (e.idade >= IDADE_DA_CASA.certa || ((eu.n['renda'] ?? 0) > 0 && aleatorio(e.rng) < CHANCE_DE_SAIR_DE_CASA)) e.agenda.push({ evento: DA_CASA[patrimonioTotal(e) >= FORTUNA_DA_CHAVE || (eu.n['classe_origem'] ?? 0) >= 5 ? 1 : 0], ano: e.ano, origem: oQuePagaOAluguel(e) });
 }
 

@@ -544,6 +544,7 @@
     "ator": ["irmao"],
     "idade": [50, 100],
     "condicoes": { "marcaHa": [{ "marca": "ator.aposentado", "max": 1 }], "semMarcas": ["ator.rompido"] },
+    "trechos": { "projeto": [{ "se": { "marcas": ["ator.mora_longe"] }, "texto": "Vocês começaram a mesma horta em duas cidades, com foto toda tarde. Nenhuma das duas deu nada; a conversa, sim." }, { "texto": "Vocês começaram uma horta no quintal de {ator}. A horta não deu nada; a conversa de toda tarde, sim." }] },
     "texto": "{ator} se aposentou e descobriu o tempo livre: liga todo dia às nove da manhã para contar o que viu no jornal.",
     "resumo": "virou {o ouvinte|a ouvinte} oficial de {ator}, que se aposentou",
     "escolhas": [
@@ -561,7 +562,7 @@
         "condicoes": { "dinheiro": { "min": 200 } },
         "bloqueio": "nem a horta cabe no mês",
         "resultado": {
-          "texto": "Vocês começaram uma horta no quintal de {ator}. A horta não deu nada; a conversa de toda tarde, sim.",
+          "texto": "{projeto}",
           "efeitos": { "ator.vinculo": 6, "felicidade": 2, "dinheiro": -200 }
         }
       },

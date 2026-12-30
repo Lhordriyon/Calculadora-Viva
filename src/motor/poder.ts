@@ -107,6 +107,9 @@ export function motivoParaNaoOperarPoder(e: EstadoVida, c: Conteudo, op: Operaca
   if (def.seguidos !== undefined && mandatosSeguidos(e, def) >= def.seguidos) return `já foram ${def.seguidos} mandatos seguidos`;
   if ((eu.n['influencia'] ?? 0) < def.influencia) return `precisa de influência ${def.influencia}`;
   if (tentouEsteAno(e, 'poder:candidatarCargo') || disputouNoAno(e)) return 'uma candidatura por eleição';
+  const semDireitos = inelegivel(e);
+  if (semDireitos) return semDireitos;
+  if (recusouAUrna(e, c)) return 'você já decidiu ficar fora desta eleição';
   const falta = faltaNaMao(e, def.campanha);
   if (falta) return `a campanha ${falta}`;
   return null;
@@ -156,6 +159,24 @@ export const jaConcorreu = (e: EstadoVida): boolean => e.historico.some(urnaDe);
 /** Já houve uma candidatura neste ano, por uma cena. */
 function disputouNoAno(e: EstadoVida): boolean {
   for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) if (urnaDe(e.historico[i]!)) return true;
+  return false;
+}
+
+/** Anos sem poder se candidatar depois de uma condenação. */
+export const ANOS_INELEGIVEL = 8;
+/** Quem foi condenado perdeu os direitos políticos por oito anos: nem a folha nem a cena põem o nome na urna (I-518). */
+export function inelegivel(e: EstadoVida): string | null {
+  const q = e.entidades['eu']!.q['condenado'];
+  return q && q.v > 0 && e.ano - q.ano < ANOS_INELEGIVEL ? `a condenação tirou os seus direitos políticos até ${q.ano + ANOS_INELEGIVEL}` : null;
+}
+
+/** Neste ano, uma cena já ofereceu a urna e a resposta foi não. */
+function recusouAUrna(e: EstadoVida, c: Conteudo): boolean {
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) {
+    const h = e.historico[i]!;
+    const opcoes = h.escolha && h.ref ? c.porId.get(h.ref)?.escolhas : undefined;
+    if (opcoes?.some((x) => x.teste?.eleicao) && !opcoes[h.escolha!.indice]?.teste?.eleicao) return true;
+  }
   return false;
 }
 

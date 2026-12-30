@@ -31,7 +31,6 @@ import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.t
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import type { EscolhaOrigem } from '../src/motor/origem.ts';
-import { respostaDaSucessao } from '../src/motor/sucessao.ts';
 import { decidir, decidirAcao, decidirDinheiro, ESTRATEGIAS, type Estrategia } from '../src/motor/robos.ts';
 import { aleatorio, criarRng } from '../src/motor/rng.ts';
 import { defCampo } from '../src/motor/campos.ts';
@@ -86,7 +85,6 @@ const noLimite = new Map<string, { preso: number; anos: number }>();
 let restoMaximo = 0;
 let lutos = 0;
 let lutosNaHora = 0;
-let lutosDepoisDaSucessao = 0;
 
 interface Foto {
   inicio: Map<string, Record<string, number>>;
@@ -134,9 +132,6 @@ function conferirAno(e: EstadoVida, foto: Foto, onde: string): void {
     if (h.ref === 'luto' && ator?.morte !== undefined) {
       lutos++;
       if (h.ano - ator.morte <= 1) lutosNaHora++;
-      // A resposta da coroa ou do Regime vem no primeiro ano de quem herda (regra do dono), e o velório vem logo depois, no ano seguinte a ela:
-      // aconteceu com quem herdou o Regime do amigo que morreu. Só este caso, e só por um ano (I-516).
-      else if (h.ano - ator.morte === 2 && e.historico.some((x) => x.ano === h.ano - 1 && x.ref !== undefined && respostaDaSucessao(x.ref))) lutosDepoisDaSucessao++;
       else achar('velório com dois anos ou mais de atraso', `${onde}: ${h.ator} morreu em ${ator.morte}, o velório veio em ${h.ano}`);
     } else if (h.tipo === 'npc' && h.ref && !h.ref.startsWith('regra:') && ator && ator.vivo === false && ator.morte !== undefined && ator.morte < h.ano) {
       achar(`morto agindo: ${h.ref}`, `${onde}: ${h.ator} morreu em ${ator.morte}, e a entrada é de ${h.ano}: ${h.texto.slice(0, 80)}`);
@@ -313,7 +308,7 @@ linhas.push(`| Medida | Valor |`);
 linhas.push(`|---|---|`);
 linhas.push(`| Problemas achados | ${num(total)} |`);
 linhas.push(`| Maior resto do dinheiro do mundo (deveria ser zero) | R$ ${restoMaximo.toFixed(2).replace('.', ',')} |`);
-linhas.push(`| Velórios no ano da morte ou no seguinte | ${num(lutosNaHora)} de ${num(lutos)}${lutosDepoisDaSucessao ? ` (${lutosDepoisDaSucessao} no ano depois da resposta da coroa ou do Regime)` : ''} |`);
+linhas.push(`| Velórios no ano da morte ou no seguinte | ${num(lutosNaHora)} de ${num(lutos)} |`);
 linhas.push(`| Anos adultos colados no limite | ${[...noLimite].map(([k, x]) => `${k} ${((x.preso / x.anos) * 100).toFixed(1).replace('.', ',')}%`).join(', ')} |`);
 linhas.push(`| Vidas de Petra (o robô que força a barra) | ${num(PETRAS)} |`);
 linhas.push(

@@ -71,7 +71,7 @@ export function motivoFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente): s
     case 'sair':
       return passoEm(e, op.id) > 0 ? null : 'você não tem operação lá';
     case 'postura':
-      return !(op.postura in POSTURAS) ? 'jeito desconhecido' : posturaDe(e) === op.postura ? 'já é assim' : faltaCaixa(e, custoDaPostura(e, c, op.postura), reais, true);
+      return !(op.postura in POSTURAS) ? 'jeito desconhecido' : !c.frentes.nacoes.some((d) => passoEm(e, d.id) > 0) ? 'abra uma operação em outro país primeiro' : posturaDe(e) === op.postura ? 'já é assim' : faltaCaixa(e, custoDaPostura(e, c, op.postura), reais, true);
     case 'alcada':
       if (!ALCADAS.includes(op.nivel)) return 'nível desconhecido';
       if (num(e, `alc_${op.nivel}`) > 0 === op.sim) return 'já é assim';

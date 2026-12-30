@@ -332,6 +332,9 @@
         "min": 25
       }
     },
+    "trechos": {
+      "ano_fora": [{ "se": { "eu.carreira": ["cantor"] }, "texto": "Duzentos shows, quarenta cidades, um hotel igual ao outro. Na última noite, o estádio cantou a sua música sem você precisar cantar." }, { "texto": "Quarenta cidades, um hotel igual ao outro e o mesmo frio na barriga toda noite. Na última, a plateia ficou de pé antes de você entrar." }]
+    },
     "texto": "O convite chegou: um ano inteiro de estrada, cidade por cidade, o maior palco da sua vida. Em casa, alguém pergunta baixinho quantos aniversários você vai perder.",
     "resumo": "recebeu o convite para a maior turnê da vida",
     "escolhas": [
@@ -339,7 +342,7 @@
         "texto": "Cair na estrada",
         "resumo": "caiu na estrada na maior turnê da vida",
         "resultado": {
-          "texto": "Duzentos shows, quarenta cidades, um hotel igual ao outro. Na última noite, o estádio cantou a sua música sem você precisar cantar.",
+          "texto": "{ano_fora}",
           "efeitos": {
             "eu.fama": 14,
             "dinheiro": 150000,
@@ -349,7 +352,7 @@
         }
       },
       {
-        "texto": "Fazer metade da turnê e voltar no meio",
+        "texto": "Fazer metade da estrada e voltar no meio",
         "resumo": "fez metade da turnê e voltou para casa no meio",
         "resultado": {
           "texto": "Você fez os melhores seis meses da sua vida e voltou a tempo do aniversário que importava. O empresário reclamou; você não.",

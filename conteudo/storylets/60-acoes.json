@@ -613,7 +613,7 @@
     "verbo": "familia",
     "rotulo": "almoço de domingo",
     "idade": [6, 40],
-    "condicoes": { "familia": ["acolhedora", "religiosa", "empreendedora"] },
+    "condicoes": { "familia": ["acolhedora", "religiosa", "empreendedora"], "semMarcas": ["mae.mora_longe", "pai.mora_longe"] },
     "texto": "Almoço de domingo em casa: [lasanha|frango assado com farofa|macarronada|feijoada|peixe no forno], [briga por política e sobremesa que ninguém fez|um tio que chega na hora da louça|três conversas ao mesmo tempo e a TV ligada|a mesma piada de sempre, e todo mundo ri]. [Mesmo assim, todo mundo voltou no domingo seguinte.|Sobrou para a semana inteira.|A mesa era para seis, e couberam onze.]",
     "resumo": "foi a todos os almoços de domingo",
     "efeitos": { "mae.vinculo": 4, "pai.vinculo": 4, "felicidade": 0.3 }

@@ -3,12 +3,12 @@
  * escolha e apresentação com escolha. Evento, ação e ação de personagem
  * passam todos por aqui.
  */
-import { apurar, cargoDaUrna, chanceDeEleicao } from './poder.ts';
+import { apurar, cargoDaUrna, chanceDeEleicao, inelegivel } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
-import { entradaDe, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
+import { caculaDe, entradaDe, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
 import { dizerQuemE } from './frase.ts';
-import { atende, causaQuePesou, motivoBloqueio } from './condicoes.ts';
+import { atende, causaQuePesou, causasDe, motivoBloqueio } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
 import { tipoDe } from './conteudo.ts';
@@ -23,12 +23,13 @@ import { comViagem, escalaDe, naEscala } from './escala.ts';
 import type { Efeitos, Escolha, Resultado, Storylet, Teste } from './esquema.ts';
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { morrerSePreciso } from './morte.ts';
-import { VARIOS } from './constantes.ts';
+import { CACULA, ehVelorio, VARIOS } from './constantes.ts';
 import { convivem, temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
 import { inedito, primeiroInedito, semNomes, semRemateVelho, temaRecente } from './inedito.ts';
 import { aleatorio, comRamo, sortear } from './rng.ts';
 import { qualidadeDoProjeto } from './projetos.ts';
+import { respostaDaSucessao } from './sucessao.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
 import type { Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
 
@@ -420,6 +421,9 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
       opcao.disponivel = false;
       opcao.motivo = 'esse sonho você já realizou';
       opcao.fora = true;
+    } else if (esc.teste?.eleicao && inelegivel(e)) {
+      opcao.disponivel = false;
+      opcao.motivo = inelegivel(e)!;
     } else if (custoDaEscolha(esc) > naMao + 0.5) {
       opcao.disponivel = false;
       opcao.motivo = `precisa de ${formatarDinheiro(custoDaEscolha(esc))} na mão`;
@@ -557,6 +561,8 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
     ...(base.pressa ? { pressa: true } : {}),
   });
   const reg: Mudanca[] = [];
+  // O caçula da pergunta é o de antes da resposta: o bebê que nasce nela não olha o próprio berço (I-518).
+  const cacula = caculaDe(e);
   const ef: ContextoEfeito = { origem: entrada.id, ator, fonte: base.fonte, reg, valores: { ...s.valores } };
   // A pessoa decide pelo que viveu até aqui: antes dos efeitos certos da escolha (o pedido em si não pesa na resposta).
   const d = esc.teste?.decide && ator ? decisaoDoTeste(e, c, esc.teste, ator, esc.sucesso, base.instancia) : null;
@@ -578,7 +584,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   } else resultado = esc.resultado!;
   aplicarEfeitos(e, c, resultado.efeitos, ef);
   if (porque?.entrada !== undefined) entrada.causas = [...new Set([porque.entrada, ...(entrada.causas ?? [])])];
-  const apelidos = base.fonte ? { fonte: base.fonte, ...ef.criados } : ef.criados;
+  const apelidos = { [CACULA]: cacula, ...(base.fonte ? { fonte: base.fonte } : {}), ...ef.criados };
   const ctx = contexto(e, { ator, valores: ef.valores, trechos, apelidos, textos: { ...ef.textos, ...(porque ? { porque: porque.texto } : {}) } });
   entrada.resumo = renderizar(s.resumo, ctx);
   entrada.escolha = { indice, texto: base.opcao, resumo: urna ?? renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
@@ -624,5 +630,23 @@ export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa
     fonte: p.fonte,
     pressa,
   }));
+  if (respostaDaSucessao(s.id)) velorioDoAno(e, c);
   falarComoNaEpoca(e, c, inicio);
+}
+
+/**
+ * A resposta da coroa e do Regime passa na frente de tudo no primeiro ano (regra do dono), e empurrava o velório de quem
+ * deixou a coroa para o ano seguinte, dois anos depois da morte. Respondida, o velório vem logo atrás, no mesmo ano (I-518).
+ */
+function velorioDoAno(e: EstadoVida, c: Conteudo): void {
+  if (!e.vivo || e.pendente) return;
+  const item = e.agenda.find((a) => ehVelorio(a.evento) && a.desde !== undefined && a.desde <= e.ano);
+  const s = item && c.porId.get(item.evento);
+  if (!item || !s || !elegivel(s, e, item.ator)) return;
+  e.agenda.splice(e.agenda.indexOf(item), 1);
+  const causas = [...(item.origem === null ? [] : [item.origem]), ...causasDe(s.condicoes, e, item.ator)];
+  comRamo(e, `${e.ano}:velorio`, () => {
+    if (s.escolhas) apresentarStorylet(e, s, item.ator, 'diretor', causas, item.fonte, c);
+    else aplicarStorylet(e, c, s, item.ator, 'diretor', { causas });
+  });
 }

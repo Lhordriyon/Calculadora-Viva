@@ -3,14 +3,21 @@
     "id": "o_dia_do_sonho_estrela",
     "onde": "qualquer",
     "apenasAgendado": true,
-    "texto": "O estádio está cheio, e o barulho chega antes de você subir. Da coxia, dá para ver gente com o seu nome escrito na camiseta. Falta um minuto para a primeira música.",
+    "trechos": {
+      "falta": [{ "se": { "eu.carreira": ["cantor"] }, "texto": "Falta um minuto para a primeira música." }, { "texto": "Falta um minuto, e alguém arruma a sua gola." }],
+      "comeco": [{ "se": { "eu.carreira": ["cantor"] }, "texto": "Você abriu com a música que tocava no rádio da cozinha quando era criança." }, { "texto": "Você pediu silêncio e contou do rádio da cozinha de quando era criança, onde tudo começou." }],
+      "metade": [{ "se": { "eu.carreira": ["cantor"] }, "texto": "Metade do estádio cantou junto; a outra metade chorou." }, { "texto": "Metade do estádio riu junto; a outra metade chorou." }],
+      "abrir": [{ "se": { "eu.carreira": ["cantor"] }, "texto": "Abrir com a primeira música que aprendeu" }, { "texto": "Contar como tudo começou" }],
+      "abriu": [{ "se": { "eu.carreira": ["cantor"] }, "texto": "abriu o show do estádio com a primeira música que aprendeu" }, { "texto": "contou a um estádio cheio como tudo começou" }]
+    },
+    "texto": "O estádio está cheio, e o barulho chega antes de você entrar. Dos bastidores, dá para ver gente com o seu nome escrito na camiseta. {falta}",
     "resumo": "viveu o dia do estádio cheio",
     "escolhas": [
       {
-        "texto": "Abrir com a primeira música que aprendeu",
-        "resumo": "abriu o show do estádio com a primeira música que aprendeu",
+        "texto": "{abrir}",
+        "resumo": "{abriu}",
         "resultado": {
-          "texto": "Você abriu com a música que tocava no rádio da cozinha quando era criança. Metade do estádio cantou junto; a outra metade chorou.",
+          "texto": "{comeco} {metade}",
           "efeitos": {
             "felicidade": 9,
             "inteligencia": 1
@@ -21,7 +28,7 @@
         "texto": "Anunciar a turnê pelo mundo",
         "resumo": "anunciou a turnê pelo mundo no palco do estádio",
         "resultado": {
-          "texto": "No fim do show, você anunciou dois anos de estrada em cinco continentes. O empresário comemorou; o seu joelho, nem tanto.",
+          "texto": "No fim da noite, você anunciou dois anos de estrada em cinco continentes. O empresário comemorou; o seu joelho, nem tanto.",
           "efeitos": {
             "eu.fama": 10,
             "dinheiro": 400000,

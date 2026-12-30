@@ -748,25 +748,25 @@
     { "texto": "à espera de um transplante que estava perto", "peso": 5, "idade": [16, 75], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "do diabetes que passou vinte anos tratando como detalhe", "peso": 5, "idade": [50, 95], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "do coração, numa tarde de quarta-feira", "peso": 2, "idade": [40, 120] },
-    { "texto": "de um infarto, na fila do banco", "peso": 2, "idade": [42, 85] },
-    { "texto": "de um derrame, na cozinha, com o café no fogo", "peso": 2, "idade": [48, 120], "se": { "semMarcas": ["ator.em_repouso"] } },
-    { "texto": "do coração, que ninguém sabia que era fraco", "idade": [25, 60] },
+    { "texto": "de um infarto, na fila do banco", "peso": 2, "idade": [42, 85], "se": { "ator.doente": false } },
+    { "texto": "de um derrame, na cozinha, com o café no fogo", "peso": 2, "idade": [48, 120], "se": { "ator.doente": false, "semMarcas": ["ator.em_repouso"] } },
+    { "texto": "do coração, que ninguém sabia que era fraco", "idade": [25, 60], "se": { "ator.doente": false } },
     { "texto": "de uma pneumonia que começou como gripe", "peso": 1.5, "idade": [55, 120] },
     { "texto": "de uma queda no banheiro, dessas que parecem pouca coisa", "idade": [70, 120] },
     { "texto": "de complicações de uma cirurgia que era para ser simples", "peso": 0.8, "idade": [18, 120] },
     { "texto": "de uma infecção que começou como uma dor de garganta", "idade": [0, 50] },
     { "texto": "de uma doença rara que nenhum médico da cidade soube explicar", "idade": [0, 45] },
     { "texto": "de uma meningite que levou três dias", "idade": [0, 25] },
-    { "texto": "num acidente bobo, desses que ninguém espera", "peso": 0.6, "idade": [10, 90] },
+    { "texto": "num acidente bobo, desses que ninguém espera", "peso": 0.6, "idade": [10, 90], "se": { "ator.doente": false } },
     { "texto": "num acidente de moto voltando do trabalho", "peso": 0.7, "idade": [18, 60], "se": {"semMarcas": ["ator.aposentado", "ator.desempregado"], "ator.ocupacao": true} },
     { "texto": "num acidente de trabalho que a firma chamou de fatalidade", "peso": 0.6, "idade": [18, 65], "se": {"semMarcas": ["ator.aposentado", "ator.desempregado", "ator.dono_do_negocio"], "ator.ocupacao": true} },
-    { "texto": "num acidente na estrada, na véspera de um feriado", "peso": 0.7, "idade": [16, 75] },
-    { "texto": "num atropelamento, a duas quadras de casa", "peso": 0.6, "idade": [8, 90] },
-    { "texto": "num banho de rio, no verão, num lugar que conhecia de cor", "idade": [6, 40] },
-    { "texto": "na cheia que levou a rua de baixo", "peso": 3, "idade": [0, 120], "se": {"marcas": ["lugar.cheia"]} },
-    { "texto": "numa semana de calor que o hospital não esperava", "peso": 3, "idade": [65, 120], "se": {"marcas": ["lugar.seca"]} },
-    { "texto": "de uma bala perdida que nunca teve dono", "idade": [6, 80], "se": {"pais.violencia": {"min": 55}} },
-    { "texto": "num assalto, por um celular", "idade": [16, 75], "se": {"pais.violencia": {"min": 50}} },
+    { "texto": "num acidente na estrada, na véspera de um feriado", "peso": 0.7, "idade": [16, 75], "se": { "ator.doente": false } },
+    { "texto": "num atropelamento, a duas quadras de casa", "peso": 0.6, "idade": [8, 90], "se": { "ator.doente": false } },
+    { "texto": "num banho de rio, no verão, num lugar que conhecia de cor", "idade": [6, 40], "se": { "ator.doente": false } },
+    { "texto": "na cheia que levou a rua de baixo", "peso": 3, "idade": [0, 120], "se": {"marcas": ["lugar.cheia"], "semMarcas": ["ator.mora_longe"]} },
+    { "texto": "numa semana de calor que o hospital não esperava", "peso": 3, "idade": [65, 120], "se": {"marcas": ["lugar.seca"], "semMarcas": ["ator.mora_longe"]} },
+    { "texto": "de uma bala perdida que nunca teve dono", "idade": [6, 80], "se": {"ator.doente": false, "pais.violencia": {"min": 55}} },
+    { "texto": "num assalto, por um celular", "idade": [16, 75], "se": {"ator.doente": false, "pais.violencia": {"min": 50}} },
     { "texto": "dormindo no lugar de sempre, com o focinho entre as patas", "idade": [60, 120], "bicho": true },
     { "texto": "de velhice, no colo de quem mais gostava", "idade": [66, 120], "bicho": true },
     { "texto": "no veterinário, com a sua mão no pelo", "peso": 5, "se": {"ator.doente": true}, "bicho": true },
@@ -1223,6 +1223,10 @@
       "prazo": 35,
       "conquista": {"texto": "Numa fila de aeroporto, uma criança apontou para você e disse o seu nome inteiro, sem errar uma letra. Você virou estrela, e a primeira ligação foi para quem duvidou.", "resumo": "realizou o sonho de virar estrela"},
       "nemComecou": "O palco ficou nas conversas de madrugada e no espelho do banheiro. Trinta e cinco anos depois, o espelho ainda acha que você tinha chance.",
+      "vencidoSe": [
+        {"se": {"eu.fama": {"min": 40}}, "texto": "O tamanho que você sonhou não veio. Vieram a foto na rua, o autógrafo no mercado e uma carreira inteira. Quem ensaiava no espelho do banheiro acharia muito.", "resumo": "ficou a um passo do estrelato que tinha sonhado"},
+        {"se": {"eu.carreira": ["cantor", "ator", "influenciador", "modelo", "escritor", "chef", "jogador_futebol", "atleta", "jornalista"]}, "texto": "Você vive do que sonhou, e o nome não cresceu do tamanho do sonho. De vez em quando, alguém na fila olha duas vezes. De vez em quando basta.", "resumo": "viveu do sonho sem virar estrela"}
+      ],
       "vencido": {"texto": "Trinta e cinco anos atrás dos holofotes, e eles nunca vieram do jeito sonhado. O violão, a câmera e a camisa continuam no armário, prontos para um dia que ainda pode chegar.", "resumo": "viu o sonho de virar estrela ficar para trás"},
       "desistencia": {"texto": "Você guardou o sonho de ser estrela numa caixa no fundo do armário. De vez em quando, ela faz barulho.", "resumo": "desistiu do sonho de virar estrela"}
     },
@@ -1264,8 +1268,11 @@
       "conquista": {"texto": "No primeiro dia no palácio, você sentou na cadeira, olhou a mesa enorme e pensou na escola pública, no caixote de feira, no microfone que chiava. O país agora é responsabilidade sua.", "resumo": "realizou o sonho de chegar ao topo do país"},
       "nemComecou": "Quarenta anos discutindo com o jornal das oito, e nenhuma candidatura. O jornal nunca respondeu, e você nunca deixou de ter razão.",
       "aCaminho": {"eu.cargo": ["vereador", "prefeito", "deputado_estadual", "deputado_federal", "governador", "senador"]},
+      "vencidoSe": [
+        {"se": {"eu.cargo": true}, "texto": "O prazo que você se deu passou, e o palácio ficou para outro. O gabinete que você tem é menor, com menos bandeira, e na segunda-feira abre às oito.", "resumo": "governou, mas não o país inteiro"}
+      ],
       "vencido": {"texto": "Muitos anos depois daquela noite no chão do quarto, o palácio ficou para outro. Você ainda acha que governaria melhor, e talvez tenha razão.", "resumo": "viu o sonho do palácio ficar para outro"},
-      "desistencia": {"texto": "Você largou a política. Os amigos da época ainda ligam em ano de eleição, e você deixa tocar.", "resumo": "desistiu do sonho de governar o país"}
+      "desistencia": {"texto": "Você parou de querer o palácio. Em ano de eleição para presidente, ainda batem na sua porta, e você deixa bater.", "resumo": "desistiu do sonho de governar o país"}
     },
     {
       "id": "familia_grande",
@@ -1284,6 +1291,7 @@
       "prazo": 30,
       "conquista": {"texto": "No almoço de domingo faltou cadeira, faltou prato e sobrou barulho. Você olhou a mesa cheia, os três falando ao mesmo tempo, e entendeu que era isso.", "resumo": "realizou o sonho da casa cheia"},
       "vencidoSe": [
+        { "se": { "filhos": { "max": 0 }, "semMarcas": ["namoro", "casado"] }, "texto": "A casa não encheu. Teve alguém, teve plano e teve até nome escolhido. Hoje tem você, e uma mesa com cadeira de sobra para quem aparecer.", "resumo": "viu a casa cheia ficar só no plano" },
         { "se": { "marcas": ["sem_filhos"], "algumaMarca": ["namoro", "casado"], "filhos": { "max": 0 } }, "texto": "A casa cheia que você sonhou virou outra: a de dois, com plantas na varanda. Foi escolha, e a escolha foi sua. Num domingo ou outro, você ainda conta as cadeiras.", "resumo": "trocou o sonho da casa cheia por uma casa de dois" }
       ],
       "nemComecou": "A mesa grande que você imaginou ficou na loja. A sua é pequena, tem uma cadeira a mais, e de vez em quando ela serve.",
@@ -1310,6 +1318,7 @@
       "nemComecou": "O amor de cinema não apareceu, ou apareceu e ninguém avisou. Você aprendeu a fazer café para uma pessoa só, e o café é bom.",
       "aCaminho": { "marcaHa": [{ "marca": "casado", "min": 8 }] },
       "vencidoSe": [
+        { "se": { "marcas": ["viuvo"], "semMarcas": ["namoro", "casado"] }, "texto": "O amor foi para a vida inteira; a vida é que foi curta. As bodas de prata ficaram numa conta que só você continua fazendo.", "resumo": "perdeu o amor da vida antes das bodas de prata" },
         { "se": { "algumaMarca": ["namoro", "casado"] }, "texto": "Você contou os anos que faltam para as bodas de prata, e a conta passou do prazo que tinha se dado. O amor veio tarde. Mas veio, e agora está na cozinha, perguntando se você quer café.", "resumo": "achou o amor mais tarde do que tinha sonhado" }
       ],
       "vencido": {"texto": "O amor de cinema não ficou para a vida inteira. Ficaram as fotos, as músicas e a certeza de que você amou de verdade.", "resumo": "viu o amor para a vida toda ficar no meio do filme"},

@@ -379,7 +379,7 @@
     "trechos": {
       "elogio": [
         { "se": { "ator.visao": "orgulho" }, "texto": "mostrou sua foto para a vizinha, para a moça da farmácia e para um desconhecido no ônibus. Quem conhece {ator:ele|ela} já sabe a sua vida inteira de cor." },
-        { "se": { "ator.visao": "cuida_dos_filhos" }, "texto": "disse no almoço de domingo que você é {um pai melhor|uma mãe melhor} do que {ator:ele|ela} foi. Disse rápido, olhando para o prato, mas disse." },
+        { "se": { "ator.visao": "cuida_dos_filhos" }, "texto": "disse, no meio de outra conversa, que você é {um pai melhor|uma mãe melhor} do que {ator:ele|ela} foi. Disse rápido, e mudou de assunto, mas disse." },
         { "se": { "ator.visao": "generoso" }, "texto": "contou para a família inteira que você ajudou quando precisou. Aumentou o valor, como sempre." },
         { "se": { "ator.visao": "de_palavra" }, "texto": "disse que, de todo mundo, você é quem cumpre o que promete. Disse isso na frente da sua tia, que não cumpre." },
         { "texto": "[disse para a vizinha que você liga, visita e lembra das datas. A vizinha ficou com inveja e foi ligar para o filho.|contou no salão que você aparece sem ser chamad{o|a} e ainda leva o pão. O salão inteiro quis saber o seu signo.|disse ao médico que não precisa de acompanhante, porque tem você. O médico anotou o seu telefone.]" }

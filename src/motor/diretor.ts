@@ -19,7 +19,7 @@ import { ritmoDaHistoria, ritmoDaIdade } from './agon.ts';
 import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
-import type { Situacao } from './constantes.ts';
+import { ehVelorio, type Situacao } from './constantes.ts';
 import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, VEZ_DA_LACUNA, ENTRE_PASSOS_DO_SONHO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
   VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
@@ -140,8 +140,6 @@ const SO_NESTE_ANO: ReadonlySet<string> = new Set(['primeiro_voto', 'festa_80'])
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
 /** O golpe do ano (I-492): a crise que demite demite neste ano. Na fila das marcadas, três em cada quatro demissões chegavam anos depois da crise que as causou, ou não chegavam. */
 const DESTE_ANO: ReadonlySet<string> = new Set(['demissao', 'demissao_com_fortuna', 'o_contrato_de_la', 'negocio_no_aperto']);
-/** O velório é do ano da morte: o de qualquer pessoa, e o da avó que criou quem joga (I-500). */
-const ehVelorio = (id: string): boolean => id === 'luto' || id === 'vo_partiu' || id.startsWith('luto_');
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
 const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && !DESTE_ANO.has(s.id) && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && !ehVelorio(s.id) && !s.id.startsWith('o_dia_do_sonho_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
 

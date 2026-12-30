@@ -141,7 +141,8 @@
       ]
     },
     "marco": true,
-    "texto": "Hoje, à tarde, você percebeu que a última voz que ouviu foi a do elevador, e foi ontem. A casa está limpa. É isso que assusta: ninguém para sujar.",
+    "trechos": { "voz": [{ "se": { "eu.cargo": true }, "texto": "a última pessoa que falou com você sem pedir nada foi a moça do café, e foi ontem" }, { "se": { "eu.em_predio": { "min": 1 } }, "texto": "a última voz que ouviu foi a do elevador, e foi ontem" }, { "texto": "a última voz que ouviu foi a do rádio, e foi ontem" }] },
+    "texto": "Hoje, à tarde, você percebeu que {voz}. A casa está limpa. É isso que assusta: ninguém para sujar.",
     "resumo": "percebeu o silêncio da casa na velhice",
     "escolhas": [
       {

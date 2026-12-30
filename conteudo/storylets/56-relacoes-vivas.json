@@ -36,17 +36,21 @@
     "idade": [10, 110],
     "condicoes": { "ator.magoa": { "min": 20 } },
     "intervalo": 1,
+    "trechos": {
+      "ouviu_e": [{ "se": { "marcas": ["ator.mora_longe"] }, "texto": "{ator} ouviu até o fim e ficou na linha mais um tempo" }, { "texto": "{ator} ouviu até o fim e te abraçou" }],
+      "saiu": [{ "se": { "marcas": ["ator.mora_longe"] }, "texto": "\"Desculpa não apaga\", disse {ator}, e desligou" }, { "texto": "\"Desculpa não apaga\", disse {ator}, e foi embora da cozinha" }]
+    },
     "texto": "Você foi pedir desculpas a {ator}. A mágoa vinha {ator.magoa_de}, e você sabia.",
     "resumo": "pediu desculpas a {ator}",
     "teste": { "decide": "perdao" },
     "sucesso": {
-      "texto": "[{ator} ouviu até o fim e te abraçou|{ator} disse que estava esperando isso fazia tempo|Foi difícil começar e fácil terminar: {ator} aceitou], {porque}.",
+      "texto": "[{ouviu_e}|{ator} disse que estava esperando isso fazia tempo|Foi difícil começar e fácil terminar: {ator} aceitou], {porque}.",
       "repete": "{ator} aceitou as desculpas de novo.",
       "resumo": "fez as pazes com {ator}",
       "efeitos": { "ator.magoa": -35, "ator.vinculo": 6, "ator.confianca": 4, "felicidade": 1 }
     },
     "fracasso": {
-      "texto": "[{ator} ouviu, mas não aceitou|\"Desculpa não apaga\", disse {ator}, e foi embora da cozinha|{ator} aceitou da boca para fora], {porque}.",
+      "texto": "[{ator} ouviu, mas não aceitou|{saiu}|{ator} aceitou da boca para fora], {porque}.",
       "repete": "{ator} ainda não aceitou.",
       "efeitos": { "ator.magoa": -8, "felicidade": -1 }
     }
@@ -136,7 +140,7 @@
     "sucesso": {
       "texto": "[{ator} ficou quiet{ator:o|a} um tempo e depois disse: \"você tem razão\"|Doeu dos dois lados, mas {ator} ouviu até o fim], {porque}.",
       "repete": "{ator} ouviu de novo, e de novo levou a sério.",
-      "efeitos": { "felicidade": 4, "ator.confianca": 8, "ator.magoa": 8, "ator.vinculo": -2 }
+      "efeitos": { "felicidade": 4, "ator.confianca": 8, "ator.magoa": -4 }
     },
     "fracasso": {
       "texto": "[{ator} bateu a porta e ficou uma semana sem atender|Você e {ator} brigaram, e a briga virou assunto no grupo da família]. {ator:Ele|Ela} não quis ouvir, {porque}.",
@@ -264,24 +268,30 @@
     "peso": 6900,
     "onde": "qualquer",
     "idade": [16, 110],
-    "condicoes": { "marcas": ["remorso"] },
+    "condicoes": { "algumaMarca": ["remorso", "culpa_do_oficio"] },
     "repetivel": true,
     "intervalo": 7,
-    "texto": "No meio de um dia qualquer, [no ônibus|na fila do mercado|escovando os dentes], bate a lembrança de quem morreu sem vocês acertarem as contas. Dá vontade de ligar, e não tem para quem.",
-    "resumo": "sentiu o remorso de uma despedida que não houve",
+    "trechos": {
+      "volta": [{ "se": { "marcas": ["remorso"] }, "texto": "bate a lembrança de quem morreu sem vocês acertarem as contas. Dá vontade de ligar, e não tem para quem." }, { "texto": "volta aquela decisão do trabalho. Você refaz a cena, escolhe o certo e, no fim, ela acaba do mesmo jeito." }],
+      "do_que": [{ "se": { "marcas": ["remorso"] }, "texto": "sentiu o remorso de uma despedida que não houve" }, { "texto": "lembrou do erro no trabalho que nunca consertou" }],
+      "na_terapia": [{ "se": { "marcas": ["remorso"] }, "texto": "Você aprendeu que culpa não traz ninguém de volta, mas pesa menos dita em voz alta." }, { "texto": "Você aprendeu que culpa não conserta o que foi feito, mas pesa menos dita em voz alta." }],
+      "a_quem": [{ "se": { "marcas": ["remorso"] }, "texto": "escreveu uma carta para quem já tinha partido" }, { "texto": "escreveu uma carta para quem pagou pelo seu erro" }]
+    },
+    "texto": "No meio de um dia qualquer, [no ônibus|na fila do mercado|escovando os dentes], {volta}",
+    "resumo": "{do_que}",
     "escolhas": [
       {
         "texto": "Procurar terapia",
         "resumo": "procurou terapia para o remorso",
         "condicoes": { "dinheiro": { "min": 1500 } },
         "bloqueio": "terapia custa, e o dinheiro não deixa",
-        "resultado": { "texto": "Toda quinta, cinquenta minutos. Você aprendeu que culpa não traz ninguém de volta, mas pesa menos dita em voz alta.", "efeitos": { "dinheiro": -1500, "felicidade": 4, "removerMarcas": ["remorso"] } }
+        "resultado": { "texto": "Toda quinta, cinquenta minutos. {na_terapia}", "efeitos": { "dinheiro": -1500, "felicidade": 4, "removerMarcas": ["remorso", "culpa_do_oficio"] } }
       },
       {
         "texto": "Escrever uma carta",
-        "resumo": "escreveu uma carta para quem já tinha partido", "costume": "firme",
+        "resumo": "{a_quem}", "costume": "firme",
         "teste": { "chance": 0.5 },
-        "sucesso": { "texto": "Você escreveu tudo o que não disse. Guardou a carta numa caixa, e dormiu bem pela primeira vez em meses.", "efeitos": { "felicidade": 3, "removerMarcas": ["remorso"] } },
+        "sucesso": { "texto": "Você escreveu tudo o que não disse. Guardou a carta numa caixa, e dormiu bem pela primeira vez em meses.", "efeitos": { "felicidade": 3, "removerMarcas": ["remorso", "culpa_do_oficio"] } },
         "fracasso": { "texto": "Você escreveu três linhas e rasgou. Ainda não.", "efeitos": { "felicidade": -1 } }
       },
       {

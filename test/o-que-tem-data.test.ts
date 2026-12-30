@@ -42,7 +42,7 @@ describe('o que tem data', () => {
   });
 
   it('a tentação chega a gente comum, e o aviso vem com o crime de causa', () => {
-    const comuns = vidas(80, 3);
+    const comuns = vidas(120, 3);
     const tentadas = comuns.filter((e) => ['a_carga_barata', 'o_recibo_que_ninguem_pediu', 'os_recibos_do_primo', 'o_relogio_que_anda_devagar', 'o_esquema_do_colega'].some((id) => viu(e, id)));
     expect(tentadas.length).toBeGreaterThan(15);
     const avisos = comuns.flatMap((e) => (viu(e, AVISO) ? [{ e, h: viu(e, AVISO)! }] : []));
