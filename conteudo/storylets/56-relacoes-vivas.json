@@ -113,7 +113,7 @@
         { "se": { "ator.gosto": "viagem" }, "texto": "[Pegaram a estrada sem destino e acabaram numa cidadezinha com festa de santo|Desceram na rodoviária errada e gostaram mais dela|Foram ver o mar fora de temporada, de casaco, com a praia toda para vocês]" },
         { "se": { "ator.gosto": "danca" }, "texto": "[Foram a um baile de forró, e {ator} dançou melhor do que você|Afastaram o sofá e dançaram na sala, com a vizinha batendo no teto|Fizeram uma aula de gafieira. O professor elogiou {ator} e olhou para o seu pé]" },
         { "se": { "ator.gosto": "bichos" }, "texto": "[Passaram o dia num abrigo de bichos e quase voltaram com três|Levaram o cachorro da rua ao veterinário e deram a ele um nome de gente|Foram ao zoológico, e {ator:ele|ela} conversou com a arara]" },
-        { "se": { "ator.gosto": "politica" }, "texto": "[Assistiram ao debate na TV e brigaram com o apresentador, {nos:os dois|as duas} do mesmo lado|Foram a uma reunião da associação de moradores, e {ator:ele|ela} pediu a palavra quatro vezes|Passaram a tarde discutindo o país na calçada, e o país continuou igual]" },
+        { "se": { "ator.gosto": "politica" }, "texto": "[Assistiram ao debate na TV e brigaram com o apresentador, {nos:os dois|as duas} do mesmo lado|Foram a uma reunião da associação de moradores, e {ator} pediu a palavra quatro vezes|Passaram a tarde discutindo o país na calçada, e o país continuou igual]" },
         { "texto": "[Passaram a tarde fazendo crochê e falando mal da vizinhança|Arrumaram a caixa de fotos antigas e puseram nome atrás de cada uma|Tomaram café na varanda até escurecer, e ninguém acendeu a luz]" }
       ]
     },

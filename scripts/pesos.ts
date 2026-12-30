@@ -47,16 +47,24 @@ const ANOS_DE_ANTES = [1822, 1872, 1900, 1940, 1970, 1990];
 const PASTA = new URL('../conteudo/storylets/', import.meta.url);
 
 /** As cenas que o sorteio do ano escolhe: as marcadas, as ações, os marcos e as que têm a vez própria não disputam por peso. */
-const sorteada = (s: Storylet): boolean => (s.tipo === undefined || s.tipo === 'evento') && !s.apenasAgendado && !s.marco && (s.situacao === undefined || s.situacao === 'negocio' || s.situacao === 'posses');
+const sorteada = (s: Storylet): boolean => (s.tipo === undefined || s.tipo === 'evento' || s.tipo === 'npc') && !s.apenasAgendado && !s.marco && (s.situacao === undefined || s.situacao === 'negocio' || s.situacao === 'posses');
 
 /** Quem nasce em 2026 não chega à idade da cena dentro da época dela: ela só existe para quem nasceu antes (I-496). */
 const doPassado = (s: Storylet): boolean => (s.epoca?.[1] ?? 9999) < 2026 + (s.idade?.[0] ?? 0);
+
+/** O nome da marca sem o dono ("ator.escondido_demissao", "amor.escondido_demissao"). */
+const semDono = (m: string): string => m.replace(/^(ator|amor|mae|pai|avo|filho|irmao|amigo|eu|pet|ex|rival|chefe|colega)\./, '');
+const listas = (o: unknown, chave: string): string[] => [...JSON.stringify(o ?? {}).matchAll(new RegExp(`"${chave}":\\[([^\\]]*)\\]`, 'g'))].flatMap((m) => [...m[1]!.matchAll(/"([^"]+)"/g)].map((x) => semDono(x[1]!)));
+/** As marcas que os desfechos da cena dão (sem olhar o que ela pede). */
+const marcasQueDa = (s: Storylet): Set<string> => new Set([s.efeitos, ...(s.escolhas ?? []).flatMap((x) => [x.efeitos, x.resultado?.efeitos, x.sucesso?.efeitos, x.fracasso?.efeitos])].flatMap((ef) => listas(ef, 'marcas')));
+const marcasQuePede = (s: Storylet): string[] => [...(s.condicoes?.marcas ?? []), ...(s.condicoes?.marcaHa ?? []).map((x) => x.marca)].map(semDono);
 
 type Conta = Record<string, [coube: number, veio: number]>;
 
 function contar(c: Conteudo, semente: number, jogadores: number[], vidasPorJogador: number, epocas: boolean): Conta {
   const conta: Conta = {};
   const cenas = c.storylets.filter(sorteada);
+  const dePessoa = cenas.filter((s) => s.tipo === 'npc');
   for (const j of jogadores) {
     const est = ESTRATEGIAS[j % ESTRATEGIAS.length]!;
     let memoria = novaMemoria();
@@ -75,13 +83,13 @@ function contar(c: Conteudo, semente: number, jogadores: number[], vidasPorJogad
         if (!e.vivo || e.pendente) continue;
         avancarAno(e, c, memoria);
         // Dois anos em cada três bastam: a cena que cabe num ano só ainda é vista em dois terços das vidas dela.
-        if (e.vivo && e.idade % 3 !== 0) for (const x of c.eventosPorIdade[e.idade] ?? []) {
+        if (e.vivo && e.idade % 3 !== 0) for (const x of [...(c.eventosPorIdade[e.idade] ?? []), ...dePessoa.filter((y) => e.idade >= (y.idade?.[0] ?? 0) && e.idade <= (y.idade?.[1] ?? 120))]) {
           if (coube.has(x.id) || !sorteada(x)) continue;
           if (x.ator ? x.ator.some((a) => e.entidades[a] !== undefined && (e.entidades[a]!.vivo !== false || aceitaMorto(x)) && elegivel(x, e, a)) : elegivel(x, e, undefined)) coube.add(x.id);
         }
       }
       const veio = new Set(Object.keys(e.vistos).map((i) => i.split('#')[0]!));
-      for (const x of c.storylets) if (x.apenasAgendado && veio.has(x.id)) (conta[x.id] ??= [0, 0])[1]++;
+      for (const x of c.storylets) if (!sorteada(x) && veio.has(x.id)) (conta[x.id] ??= [0, 0])[1]++;
       for (const x of cenas) {
         const v = veio.has(x.id);
         if (!v && !coube.has(x.id)) continue;
@@ -140,7 +148,7 @@ if (!isMainThread) {
       if (!n) continue;
       // Nas vidas do passado, só se acerta a cena que é do passado: o resto se mede em quem nasce hoje.
       if (epocas && !doPassado(s)) continue;
-      if (n[1] > TETO_GERAL * total && !DE_TODA_VIDA.has(s.id)) {
+      if (n[1] > TETO_GERAL * total && s.tipo !== 'npc' && !DE_TODA_VIDA.has(s.id)) {
         mudar.set(s.id, Math.max(1, Number((((s.peso ?? 1) * TETO_GERAL * total * 0.85) / n[1]).toPrecision(2))));
         continue;
       }
@@ -166,6 +174,24 @@ if (!isMainThread) {
         if (!n || n[1] >= TETO_DA_RAIZ * total || (epocas && !doPassado(x))) continue;
         const peso = Math.min(PESO_DA_QUE_QUASE_NUNCA_CABE, Number(((x.peso ?? 1) * Math.min(passo, (TETO_DA_RAIZ * total) / (n[1] + 0.5))).toPrecision(2)));
         if (peso > (mudar.get(x.id) ?? x.peso ?? 1)) { mudar.set(x.id, peso); secas.push(`${s.id} (${veio}) ← ${x.id} ${x.peso ?? 1}→${peso}`); }
+      }
+    }
+    // A cena que pede uma marca rara (o síndico, a memória que falha, a demissão escondida) depende das cenas que dão a marca
+    // (I-509): se quase não coube em vida nenhuma, sobe a que dá a marca mais rara das que ela pede.
+    const dao = new Map<string, Storylet[]>();
+    for (const x of c.storylets) for (const m of marcasQueDa(x)) dao.set(m, [...(dao.get(m) ?? []), x]);
+    const oferta = (m: string): number => (dao.has(m) ? dao.get(m)!.reduce((n, x) => n + (conta[x.id]?.[1] ?? 0), 0) : Infinity);
+    for (const s of c.storylets) {
+      if (s.apenasAgendado || (epocas && !doPassado(s))) continue;
+      const veio = conta[s.id]?.[1] ?? 0;
+      if (veio >= ALVO_DA_CADEIA * total || (conta[s.id]?.[0] ?? 0) >= 4 * ALVO_DA_CADEIA * total) continue;
+      const marca = marcasQuePede(s).filter((m) => dao.has(m)).sort((a, b) => oferta(a) - oferta(b))[0];
+      if (!marca || oferta(marca) >= TETO_DA_RAIZ * total) continue;
+      for (const x of new Set(dao.get(marca)!.flatMap((y) => (sorteada(y) ? [y] : y.apenasAgendado ? raizesDe(y.id) : [])))) {
+        const n = conta[x.id];
+        if (!n || n[1] >= TETO_DA_RAIZ * total) continue;
+        const peso = Math.min(PESO_DA_QUE_QUASE_NUNCA_CABE, Number(((x.peso ?? 1) * Math.min(3, (TETO_DA_RAIZ * total) / (n[1] + 0.5))).toPrecision(2)));
+        if (peso > (mudar.get(x.id) ?? x.peso ?? 1)) { mudar.set(x.id, peso); secas.push(`${s.id} (${veio}) ← ${marca} ← ${x.id} ${x.peso ?? 1}→${peso}`); }
       }
     }
     console.log(`  cadeias secas: ${secas.join(', ')}`);

@@ -627,6 +627,8 @@ export const SEM_OFICIO_HA_MUITO = 8;
 /** No ano sem nada marcado, a chance de alguém bater na porta com um motivo e um pedido (demiurgo.ts). */
 export const VEZ_DE_QUEM_CHEGA = 0.1;
 /** A tentação pequena (o recibo falso, a carga barata) tem a vez em parte dos anos livres de quem está limpo, e não volta logo (I-506). */
+/** O sonho de pé tem um passo no ano seguinte ao da promessa e, depois, um a cada tantos anos (I-508). */
+export const ENTRE_PASSOS_DO_SONHO = 3;
 export const VEZ_DA_TENTACAO = 0.15;
 export const ENTRE_TENTACOES = 15;
 /** A chance de o ano ser da cena que lembra duas escolhas de quem joga (costumes.ts), quando há duas para lembrar (I-444). */

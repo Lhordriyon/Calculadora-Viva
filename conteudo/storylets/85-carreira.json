@@ -1565,9 +1565,16 @@
       {
         "texto": "Continuar trabalhando",
         "resumo": "continuou trabalhando durante a greve",
-        "resultado": {
+        "teste": { "chance": 0.4 },
+        "sucesso": {
           "texto": "Você trabalhou por três, ouviu piadinha por meses e recebeu o reajuste que os outros conseguiram.",
-          "efeitos": { "felicidade": -1 }
+          "resumo": "furou a greve e recebeu o reajuste dos outros",
+          "efeitos": { "rendaFator": 1.06, "felicidade": -1.5 }
+        },
+        "fracasso": {
+          "texto": "Você trabalhou por três, e a greve acabou sem reajuste. Os dias dela foram descontados dos outros; o silêncio no corredor, de você.",
+          "resumo": "furou a greve, e o reajuste não saiu",
+          "efeitos": { "felicidade": -1.5 }
         }
       }
     ]

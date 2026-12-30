@@ -557,7 +557,7 @@
         "resumo": "entregou a chave do carro a {ator}",
         "costume": "firme",
         "resultado": {
-          "texto": "Você pôs na mão de {ator:dele|dela} e fechou os dedos. Agora descobriu o ônibus, que é de graça, e o motorista Valdir, que espera você sentar.",
+          "texto": "Você pôs na mão {ator:dele|dela} e fechou os dedos. Agora descobriu o ônibus, que é de graça, e o motorista Valdir, que espera você sentar.",
           "efeitos": {
             "marcas": [
               "parou_de_dirigir"

@@ -112,7 +112,8 @@ export function moraJunto(e: EstadoVida, en: Entidade): boolean {
 export function convivem(e: EstadoVida, id: string, en: Entidade): boolean {
   const eu = e.entidades['eu']!;
   if (id === 'amor') return tem(eu, 'namoro') || tem(eu, 'casado');
-  if (ehFilho(id)) return e.ano - (en.nascimento ?? e.ano) < 18;
+  // O filho mora em casa até os 24, se não casou nem foi para longe (I-508): a filha de 21 que jantava com você "não aparecia há anos".
+  if (ehFilho(id)) { const anos = e.ano - (en.nascimento ?? e.ano); return anos < 18 || (anos < 24 && !tem(en, 'mora_longe') && !tem(en, 'casado') && !tem(en, 'ausente') && !tem(en, 'rompido')); }
   // Quem mora com você, e quem você visita toda semana (`por_perto`: a cuidadora com almoço de domingo, a casa ao lado), não fica anos sem se falar.
   if (moraJunto(e, en) || (tem(en, 'por_perto') && !tem(en, 'mora_longe'))) return true;
   if (id === 'mae' || id === 'pai') return !tem(en, 'ausente') && !tem(en, 'mora_longe') && moraComOsPais(e);

@@ -41,6 +41,8 @@ export function viverAteOFim(e: EstadoVida, c: Conteudo, semente = 1, estrategia
 export function quandoTiverVez(e: EstadoVida, c: Conteudo, evento: string): Candidato | null {
   const hoje = escolherDoAno(e, c, undefined, []);
   if (hoje?.s.id === evento || !e.agenda.some((a) => a.evento === evento)) return hoje;
+  // A que passou na frente já veio: no ano seguinte ela não disputa a vez de novo.
+  if (hoje) e.vistos[hoje.s.id] = [...(e.vistos[hoje.s.id] ?? []), e.idade];
   e.ano += 1;
   e.idade += 1;
   return escolherDoAno(e, c, undefined, []);

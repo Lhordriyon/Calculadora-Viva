@@ -175,8 +175,11 @@ export function generoDoNome(e: EstadoVida, nome: string): Genero {
   const sobrenome = e.sobrenome.split(' ').at(-1) ?? e.sobrenome;
   // A empresa da família é "a" (a Silva, a Ribeiro Rodrigues Participações), com qualquer um dos sobrenomes.
   if (primeira === sobrenome || e.sobrenome.split(' ').includes(primeira) || / Participações$/.test(nome) || primeira.startsWith(e.entidades['eu']!.nome)) return 'f';
-  return /o$/i.test(primeira) ? 'm' : 'f';
+  return NEGOCIO_MASCULINO.has(primeira) ? 'm' : 'f';
 }
+
+/** Os nomes que levam "o": o que vem de sobrenome é "a" ("a Carvalho Engenharia"), termine como terminar. */
+const NEGOCIO_MASCULINO: ReadonlySet<string> = new Set(['Banco', 'Colégio', 'Cursinho', 'Empório', 'Estúdio', 'Expresso', 'Frigorífico', 'Grupo', 'Instituto', 'Laboratório', 'Mercadinho', 'Studio', 'Sítio']);
 
 const ARTIGOS = { a: ['o', 'a'], A: ['O', 'A'], da: ['do', 'da'], na: ['no', 'na'] } as const;
 

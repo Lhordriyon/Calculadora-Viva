@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { quandoTiverVez } from './apoio.ts';
 import { conteudo as c } from '../src/conteudo.ts';
 import { escreverSave, lerSave, saveVazio } from '../src/jogo/salvar.ts';
 import { operar } from '../src/motor/carteira.ts';
 import { causasDe } from '../src/motor/condicoes.ts';
-import { escolherDoAno } from '../src/motor/diretor.ts';
 import { ganhar } from '../src/motor/livro.ts';
 import { apresentarStorylet, elegivel, opcoesDe } from '../src/motor/storylets.ts';
 import type { Entrada, EstadoVida } from '../src/motor/tipos.ts';
@@ -84,7 +84,7 @@ describe('a sorte grande (S4)', () => {
     const copia = lerSave(salvo, c).vida!;
     for (const vida of [e, copia]) {
       idade(vida, 23 + prazo);
-      const retorno = escolherDoAno(vida, c, undefined, [])!;
+      const retorno = quandoTiverVez(vida, c, volta)!;
       expect(retorno.s.id).toBe(volta);
       apresentarStorylet(vida, retorno.s, undefined, 'diretor', retorno.causas);
       expect(vida.pendente?.causas).toEqual([chance.id]);

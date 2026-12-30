@@ -1434,7 +1434,7 @@
     "repetivel": true,
     "intervalo": 4,
     "trechos": { "convite": [
-      { "se": { "jaViveu": "a_cadeira_do_prefeito" }, "texto": "Outro mandato no fim. A prefeitura está em obras de novo, com a sua cadeira de vereador{|a} encostada na parede. A cidade quer saber para onde você vai." },
+      { "se": { "jaViveu": "a_cadeira_do_prefeito" }, "texto": "[Outro mandato no fim. A prefeitura está em obras de novo, com a sua cadeira de vereador{|a} encostada na parede. A cidade quer saber para onde você vai.|De novo dezembro, de novo duas cadeiras. O dono da padaria cansou dos retratos e abriu uma lista de apostas ao lado do pão doce.]" },
       { "texto": "Seu mandato acaba em dezembro, e o do prefeito também. Na padaria, já perguntam qual das duas cadeiras você quer. O dono pôs os seus dois retratos no balcão, um de cada lado do açucareiro." }
     ] },
     "texto": "{convite}",
@@ -1565,7 +1565,7 @@
     "repetivel": true,
     "intervalo": 8,
     "trechos": { "convite": [
-      { "se": { "jaViveu": "o_degrau_do_estado" }, "texto": "A caravana voltou, agora com seis carros e um mapa. Marcaram nele, a lápis, cada lugar onde alguém sabe o seu nome. São mais lugares do que você pensava." },
+      { "se": { "jaViveu": "o_degrau_do_estado" }, "texto": "[A caravana voltou, agora com seis carros e um mapa. Marcaram nele, a lápis, cada lugar onde alguém sabe o seu nome. São mais lugares do que você pensava.|Desta vez, vieram de ônibus fretado. Quem abriu a porta foi uma moça que era criança na primeira visita. Trouxe o mesmo queijo.]" },
       { "texto": "Uma caravana de três carros parou na sua porta. Vieram de cidades que você só conhece pelo nome na placa. \"Lá não tem ninguém que fale por nós\", disseram. Trouxeram queijo." }
     ] },
     "texto": "{convite}",
@@ -1676,7 +1676,7 @@
     "repetivel": true,
     "intervalo": 8,
     "trechos": { "convite": [
-      { "se": { "jaViveu": "o_palacio_do_estado" }, "texto": "A pesquisa saiu de novo, e o seu nome subiu sozinho. Um jornal já desenhou você na cadeira do governador. Acertou o nariz." },
+      { "se": { "jaViveu": "o_palacio_do_estado" }, "texto": "[A pesquisa saiu de novo, e o seu nome subiu sozinho. Um jornal já desenhou você na cadeira do governador. Acertou o nariz.|O seu nome voltou à pesquisa do estado, desta vez com a pergunta seguinte: \"rejeita ou só não conhece?\". Quem não conhece diminuiu.]" },
       { "texto": "Puseram o seu nome numa pesquisa sem perguntar. Você está em terceiro para o governo do estado, e em segundo para o Senado. Em casa, o telefone toca até na hora do banho." }
     ] },
     "texto": "{convite}",

@@ -613,6 +613,8 @@ export const DefSetor = z.strictObject({
   risco: z.number().min(0.3).max(3).optional(),
   /** Nomes de empresa ({sobrenome}, {nome}, {o|a}). Sem nomes, não dá para abrir empresa no setor. */
   empresas: z.array(z.string().min(3)).min(2).optional(),
+  /** Os nomes das maiores do país neste setor (I-508): um instituto de idiomas não é a maior empresa do Brasil. */
+  grandes: z.array(z.string().min(3)).min(2).optional(),
   /** Quanto a empresa do setor ganha com o dólar subindo (exporta: positivo; importa: negativo). */
   cambio: z.number().min(-1).max(1).optional(),
   /** Quanto ela ganha com a tarifa alta na fronteira (a indústria protegida: positivo; quem vende importado: negativo). */

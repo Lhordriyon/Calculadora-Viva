@@ -20,7 +20,7 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
+import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, ENTRE_PASSOS_DO_SONHO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
   VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
@@ -179,6 +179,19 @@ function nadaSePerde(e: EstadoVida, c: Conteudo): boolean {
 /** O ano de que o prazo conta: o da causa. A demissão conta do ano dela: a do terceiro ano da crise saía da fila porque a crise era antiga. */
 const nasceuEm = (e: EstadoVida, a: ItemAgenda): number | undefined => (DESTE_ANO.has(a.evento) ? (a.desde ?? a.ano) : entradaDe(e, a.origem)?.ano);
 
+/** Os sonhos que esperam um passo: de pé há um ano ou mais e sem cena nenhuma, ou há três anos sem a próxima (as marcas `projeto_*` que as cenas de sonho pedem). */
+function sonhosSemPasso(e: EstadoVida, c: Conteudo): string[] {
+  const q = e.entidades['eu']!.q;
+  const saida: string[] = [];
+  for (const id in q) {
+    if (!id.startsWith('projeto_') || q[id]!.ano >= e.ano) continue;
+    const cenas = daSituacao(c).filter((s) => s.situacao === 'sonho' && s.condicoes?.marcas?.includes(id));
+    const ultima = Math.max(-Infinity, ...cenas.map((s) => e.vistos[s.id]?.at(-1) ?? -Infinity).filter((i) => i >= q[id]!.idade));
+    if (cenas.length > 0 && e.idade - ultima >= ENTRE_PASSOS_DO_SONHO) saida.push(id);
+  }
+  return saida;
+}
+
 /** As cenas do dia a dia que oferecem um crime pequeno: sem profissão, cargo nem fortuna no meio, com uma resposta que deixa rastro. */
 const tentacoesCache = new WeakMap<Conteudo, ReadonlySet<string>>();
 function tentacoes(c: Conteudo): ReadonlySet<string> {
@@ -294,6 +307,14 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if (e.entidades['eu']?.t['cargo'] && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !pedeCargo(c.porId.get(a.evento))))) {
     const doCargo = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'no_cargo');
     if (doCargo.length > 0) return sortearPorSaliencia(e, doCargo);
+  }
+  // 0b''. O sonho que alguém pôs na cabeça tem o primeiro passo dele logo (I-508): quem sonhou em ser estrela aos 16 ouvia o
+  // microfone do bar aos 39, e um em cada três não ouvia nunca. Os outros passos vêm de três em três anos: quem
+  // já tinha tudo para a volta ao mundo aos 58 recebia as passagens aos 73.
+  const semPasso = sonhosSemPasso(e, c);
+  if (semPasso.length > 0 && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+    const passo = candidatosDe(daIdade.filter((s) => s.situacao === 'sonho' && semPasso.some((id) => s.condicoes?.marcas?.includes(id))), e, memoria, 'diretor', () => true);
+    if (passo.length > 0) return sortearPorSaliencia(e, passo);
   }
   // 0c. Quem está sem trabalho e já deu a vez no ano passado a uma lembrança marcada não dá de novo: a que pode esperar espera.
   const doAnoPassado = c.porId.get(e.historico.findLast((h) => h.ano === e.ano - 1 && h.ref !== undefined && c.porId.has(h.ref))?.ref ?? '');

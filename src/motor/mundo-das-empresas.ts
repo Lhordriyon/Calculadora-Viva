@@ -224,7 +224,7 @@ function sorteioDoPais(e: EstadoVida, c: Conteudo): { grandes: Grande[]; ricos: 
   for (let i = 0; i < 10; i++) {
     const s = sortear(rg, setores);
     // "Carlos, dono da Reformas do Thiago": o nome de batismo fica com quem é dono, e a grande leva só sobrenome.
-    const nome = semNomeDeGente(sortear(rg, s.empresas!), s.empresas!).replaceAll('{sobrenome}', sortear(rg, sobrenomes));
+    const nome = semNomeDeGente(sortear(rg, s.grandes ?? s.empresas!), s.grandes ?? s.empresas!).replaceAll('{sobrenome}', sortear(rg, sobrenomes));
     sortear(rg, c.mundo.nomes.m);
     grandes.push({ nome, setor: s, base: 0.045 * Math.pow(0.8, i) * Math.exp(normal(rg, 0, 0.1)) });
   }

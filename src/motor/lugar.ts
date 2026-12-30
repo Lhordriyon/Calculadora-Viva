@@ -11,6 +11,7 @@
  * mercado de um setor no Brasil (um quarto, a metade), a fatia no mundo (1%) e a lista das maiores empresas do país
  * (entrar nela, ser a primeira). Cada um vem uma vez por vida, com a decisão que mais fez o grupo de causa.
  */
+import { aEmpresa, generoDoNome } from './empresa.ts';
 import { inedito } from './inedito.ts';
 import type { Conteudo } from './conteudo.ts';
 import { empresasDe, fronteiraEm, indicadoresDoPais, patrimonioDe, patrimonioTotal } from './campos.ts';
@@ -576,9 +577,11 @@ export function anoDosGrandes(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void 
     } else definirTexto(e, reg, 'pais', 'mais_rico', nomeRico, 'grandes');
   }
   if (antesEmpresa !== nomeEmpresa) {
-    if (pode && noticias.length === 0 && antesEmpresa && antesEmpresa !== VOCE && !empresa.seu) {
+    if (pode && noticias.length === 0 && antesEmpresa && antesEmpresa !== VOCE && !empresa.seu && empresas.some((x) => x.nome === antesEmpresa)) {
       const antes = empresas.find((x) => x.nome === antesEmpresa);
-      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${inedito(e, () => sortear(e.rng, [`${empresa.nome} passou ${antesEmpresa} e é agora a maior empresa do país.`, `A maior empresa do país agora é outra: saiu ${antesEmpresa}, entrou ${empresa.nome}.`, `${antesEmpresa} perdeu o primeiro lugar para ${empresa.nome}, e a revista já trocou a capa.`, `${empresa.nome} fechou o ano na frente de ${antesEmpresa}: é a maior do país.`, `No ranking das empresas, ${empresa.nome} e ${antesEmpresa} trocaram de lugar. A de cima manda flores; a de baixo, currículos.`, `Reunião de portas fechadas o dia inteiro: ${antesEmpresa} caiu para o segundo lugar, e ${empresa.nome} é a maior do país.`]))}${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${empresa.nome} virou a maior empresa do país` });
+      const dela = (f: 'a' | 'A' | 'da'): string => aEmpresa({ nome: nomeEmpresa, genero: generoDoNome(e, nomeEmpresa) }, f);
+      const antiga = (f: 'a' | 'A' | 'da'): string => aEmpresa({ nome: antesEmpresa, genero: generoDoNome(e, antesEmpresa) }, f);
+      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${inedito(e, () => sortear(e.rng, [`${dela('A')} passou ${antiga('a')} e é agora a maior empresa do país.`, `A maior empresa do país agora é outra: saiu ${antiga('a')}, entrou ${dela('a')}.`, `${antiga('A')} perdeu o primeiro lugar para ${dela('a')}, e a revista já trocou a capa.`, `${dela('A')} fechou o ano na frente ${antiga('da')}: é a maior do país.`, `No ranking das empresas, ${dela('a')} e ${antiga('a')} trocaram de lugar. A de cima manda flores; a de baixo, currículos.`, `Reunião de portas fechadas o dia inteiro: ${antiga('a')} caiu para o segundo lugar, e ${dela('a')} é a maior do país.`]))}${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${dela('A')} virou a maior empresa do país` });
     } else definirTexto(e, reg, 'pais', 'maior_empresa', nomeEmpresa, 'grandes');
   }
   for (const n of noticias) {

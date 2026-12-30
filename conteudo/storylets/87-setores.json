@@ -264,11 +264,24 @@
     "resumo": "teve o salário parcelado na crise",
     "escolhas": [
       {
+        "texto": "Atravessar com o que você tem guardado",
+        "resumo": "atravessou o salário parcelado com o que tinha guardado",
+        "condicoes": { "eu.dinheiro": { "min": 8000 } },
+        "soSeCabe": true,
+        "efeitos": { "dinheiro": -8000 },
+        "resultado": {
+          "texto": "Você pagou as contas em dia com o dinheiro que era de outra coisa. O atrasado caiu no fim do ano, sem correção e sem bilhete.",
+          "efeitos": { "dinheiro": 6000 }
+        }
+      },
+      {
         "texto": "Pegar empréstimo consignado",
+        "condicoes": { "eu.dinheiro": { "max": 7999 } },
+        "soSeCabe": true,
         "resumo": "pegou um consignado para atravessar o salário parcelado",
         "resultado": {
           "texto": "O banco aprovou em cinco minutos, com juros de quem sabe que você não tem escolha.",
-          "efeitos": { "dinheiro": 8000, "divida": 10000 }
+          "efeitos": { "divida": 10000, "felicidade": -0.5 }
         }
       },
       {

@@ -96,7 +96,7 @@
     "rotulo": "fazer um curso online",
     "idade": [19, 64],
     "condicoes": { "semMarcas": ["cursando"] },
-    "texto": "Você comprou um curso online de {curso}, [assistiu até o fim|assistiu metade, o que já é acima da média|pegou o certificado e mandou para o grupo da família|fez todos os exercícios, inclusive os opcionais|viu as aulas lavando louça|terminou às três da manhã de um domingo].",
+    "texto": "Você comprou um curso online de {curso}. [Assistiu até o fim.|Assistiu metade, o que já é acima da média.|Pegou o certificado e mandou para o grupo da família.|Fez todos os exercícios, inclusive os opcionais.|Viu as aulas lavando louça.|Terminou às três da manhã de um domingo.]",
     "resumo": "fez um curso online",
     "trechos": {
       "curso": [

@@ -26,6 +26,7 @@ Você achou incoerências jogando. Consertei cada uma, joguei mais de vinte vida
 - **As pessoas da sua vida têm a vez.** O pedido de padrinho, o segredo de família e a briga do casal agora acontecem. Magoar de novo quem ainda está magoado dói quase o dobro, e pode acabar em rompimento.
 - **O diploma abre a porta no ano dele,** e o emprego oferecido numa cena é um emprego de verdade.
 - **O dia do sonho não fica na fila.** Um em cada cinco sonhos realizados ficava sem a sua cena.
+- **O sonho anda.** A primeira chance vem no ano seguinte ao da promessa, e os próximos passos, de três em três anos. Antes, uma em cada três pessoas que sonhavam com o palco nunca subia nele.
 - **Menos repetição.** A cena que você viveu numa das últimas vidas espera a vez dela, e o jogo procura uma frase que a sua vida ainda não leu. O conselho só aparece na linha do tempo quando tem novidade; a ata completa fica na folha Dinheiro.
 - **Segredos de casa.** Você perdeu o emprego e saiu de casa como todo dia. Ou quebrou o rádio da avó, e ela reparou. Alguém pode contar antes de você.
 - **O jeitinho deixa rastro.** O relógio da luz que anda devagar e o recibo falso no imposto podem voltar, anos depois, numa intimação.

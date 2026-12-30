@@ -46,6 +46,8 @@ export function motivoParaNaoResponder(e: EstadoVida, c: Conteudo, op: OperacaoP
   const x = esperasDe(e, c).find((y) => y.evento === op.evento);
   if (!x) return 'ninguém espera essa resposta';
   if (e.pendente) return 'responda primeiro ao que aconteceu este ano';
+  // "Deixar para o ano que vem" e responder na mesma tarde contradizia a própria resposta (I-508). Quem tem só um ano ainda pode.
+  if (x.item.ano > e.ano + 1 && e.historico.some((h) => h.id === x.item.origem && h.ano === e.ano)) return 'você acabou de pedir um tempo: a resposta é a partir do ano que vem';
   if (x.item.ator && e.entidades[x.item.ator]?.vivo === false) return 'quem perguntou já morreu';
   if (!atende(c.porId.get(op.evento)!.condicoes, e, x.item.ator)) return 'a vida mudou, e a pergunta não cabe mais';
   return null;

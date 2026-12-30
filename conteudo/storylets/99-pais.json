@@ -325,7 +325,7 @@
         "texto": "A corrente verde: rio limpo",
         "resumo": "votou na corrente verde",
         "resultado": {
-          "texto": "Voto na corrente verde. Na saída, você juntou três santinhos do chão e se sentiu parte do plano.",
+          "texto": "Você votou na corrente verde. Na saída, você juntou três santinhos do chão e se sentiu parte do plano.",
           "efeitos": {
             "removerMarcas": [
               "voto_frente_popular",
@@ -346,7 +346,7 @@
         "texto": "O bloco do trabalho: vaga e salário",
         "resumo": "votou no bloco do trabalho",
         "resultado": {
-          "texto": "Voto no bloco do trabalho. Na fila, falaram de vaga, de obra e de quanto está o quilo da carne.",
+          "texto": "Você votou no bloco do trabalho. Na fila, falaram de vaga, de obra e de quanto está o quilo da carne.",
           "efeitos": {
             "removerMarcas": [
               "voto_frente_popular",
@@ -367,7 +367,7 @@
         "texto": "A coalizão dos costumes: família e fé",
         "resumo": "votou na coalizão dos costumes",
         "resultado": {
-          "texto": "Voto na coalizão dos costumes. O porteiro piscou para você; a vizinha, não.",
+          "texto": "Você votou na coalizão dos costumes. O porteiro piscou para você; a vizinha, não.",
           "efeitos": {
             "removerMarcas": [
               "voto_frente_popular",
@@ -388,7 +388,7 @@
         "texto": "O centrão: um pouco de tudo",
         "resumo": "votou no centrão",
         "resultado": {
-          "texto": "Voto no centrão. Entre três bandeiras novas, você escolheu quem já sabe onde fica o banheiro do Congresso.",
+          "texto": "Você votou no centrão. Entre três bandeiras novas, você escolheu quem já sabe onde fica o banheiro do Congresso.",
           "repete": "[De novo no centrão. Eles ganham alguma coisa; você, talvez.|Centrão outra vez: um pouco de tudo.|Mais uma vez no centrão.]",
           "efeitos": {
             "removerMarcas": [

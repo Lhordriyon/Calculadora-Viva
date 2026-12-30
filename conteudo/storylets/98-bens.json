@@ -190,14 +190,14 @@
     "condicoes": { "marcas": ["sitio"] },
     "repetivel": true,
     "intervalo": 5,
-    "texto": "Fim de semana no sítio: piscina verde, pé de manga carregado e um caseiro que avisa que \"a bomba d'água pifou de novo\".",
+    "texto": "[Fim de semana no sítio: piscina verde, pé de manga carregado e um caseiro que avisa que \"a bomba d'água pifou de novo\".|A chave do sítio enferrujou no gancho. O caseiro mandou foto de um tatu na varanda e perguntou se você ainda vinha.|Caiu manga a semana inteira no sítio. Se ninguém for buscar, avisou o caseiro, as abelhas ficam com a escritura.|Choveu o que precisava, e o sítio está verde até onde não devia. Tem um sapo morando na churrasqueira.]",
     "resumo": "passou um fim de semana no sítio",
     "escolhas": [
       {
         "texto": "Chamar a família inteira",
         "resumo": "levou a família inteira para o sítio",
         "resultado": {
-          "texto": "Churrasco, truco e uma tia que dormiu na rede o dia todo. A bomba foi consertada com fita.",
+          "texto": "[Churrasco, truco e uma tia que dormiu na rede o dia todo. A bomba foi consertada com fita.|Levaram colchão, violão e três sobremesas iguais. No domingo, ninguém achava o próprio chinelo.|As crianças subiram na mangueira, os adultos ficaram embaixo mandando descer. Um dos adultos subiu também.|Faltou carvão, e o almoço saiu às cinco no fogão a lenha. Foi votado o melhor da história do sítio.]",
           "efeitos": { "felicidade": 4, "mae.vinculo": 3, "dinheiro": -2000 }
         }
       },
@@ -205,7 +205,7 @@
         "texto": "Ir sozinh{o|a} para descansar",
         "resumo": "foi sozinh{o|a} ao sítio para descansar",
         "resultado": {
-          "texto": "Silêncio, rede e nenhum sinal de celular. Você dormiu onze horas.",
+          "texto": "[Silêncio, rede e nenhum sinal de celular. Você dormiu onze horas.|Você leu metade de um livro e olhou a outra metade do tempo para o mato. Voltou com barro no tapete do carro.|De noite, você apagou a luz da varanda para ver melhor. Tinha esquecido quanta estrela cabe.|Você podou, varreu, consertou um degrau e só falou com o galo. Ele falou mais.]",
           "efeitos": { "saude": 3, "felicidade": 2 }
         }
       }
@@ -218,14 +218,14 @@
     "condicoes": { "marcas": ["casa_de_praia"] },
     "repetivel": true,
     "intervalo": 4,
-    "texto": "Feriadão chegando, e todo parente que você tem descobriu que você tem casa de praia.",
+    "texto": "[Feriadão chegando, e todo parente que você tem descobriu que você tem casa de praia.|O grupo da família mudou de nome outra vez. Agora se chama \"Praia no feriado\", e ninguém perguntou a você.|Previsão de sol para o feriado. Às oito da manhã, já tinham dividido os quartos da sua casa de praia, e o seu ficou com um primo.]",
     "resumo": "recebeu a família na casa de praia",
     "escolhas": [
       {
         "texto": "Receber todo mundo",
         "resumo": "recebeu a família inteira na casa de praia",
         "resultado": {
-          "texto": "Dezessete pessoas, um banheiro entupido e as melhores fotos do ano.",
+          "texto": "[Dezessete pessoas, um banheiro entupido e as melhores fotos do ano.|Teve fila para o chuveiro, sorteio para o ventilador e um peixe que ninguém sabia limpar. Pediram para repetir.|Choveu os três dias. Jogaram buraco até o baralho ficar sem o sete de copas, e ninguém quis ir embora.]",
           "efeitos": { "felicidade": 3, "mae.vinculo": 4, "pai.vinculo": 4, "dinheiro": -4000 }
         }
       },
@@ -233,7 +233,7 @@
         "texto": "Alugar por temporada",
         "resumo": "alugou a casa de praia no feriado",
         "resultado": {
-          "texto": "Turistas pagaram bem e deixaram areia até no teto. A família descobriu e ficou ofendida.",
+          "texto": "[Turistas pagaram bem e deixaram areia até no teto. A família descobriu e ficou ofendida.|O casal que alugou deixou a casa mais limpa do que achou, e um bilhete com a lista do que está quebrado. A família achou o anúncio na internet.]",
           "efeitos": { "dinheiro": 9000, "mae.vinculo": -2 }
         }
       }
@@ -245,7 +245,7 @@
     "condicoes": { "marcas": ["fazenda"] },
     "repetivel": true,
     "intervalo": 3,
-    "texto": "Na fazenda, o agrônomo avisa: dá para plantar mais cedo e pegar o preço alto, mas tem previsão de geada.",
+    "texto": "[Na fazenda, o agrônomo avisa: dá para plantar mais cedo e pegar o preço alto, mas tem previsão de geada.|O vizinho da fazenda já pôs o trator na terra. O agrônomo olha para o céu e para a planilha, e as duas dizem coisas diferentes: preço alto agora, risco de geada em junho.|As sementes estão no galpão da fazenda. Plantar já pega a melhor cotação do ano, se junho não gelar. O agrônomo disse \"se\" três vezes.]",
     "resumo": "decidiu a safra da fazenda",
     "escolhas": [
       {
@@ -253,18 +253,18 @@
         "resumo": "arriscou plantar cedo na fazenda",
         "teste": { "chance": 0.55 },
         "sucesso": {
-          "texto": "A geada não veio e o preço veio. A melhor safra da história da fazenda.",
+          "texto": "[A geada não veio e o preço veio. A melhor safra da história da fazenda.|Junho passou sem gelar, e o caminhão saiu cheio na semana do preço alto. O agrônomo pediu uma foto da balança.]",
           "efeitos": { "dinheiro": 900000, "felicidade": 3 }
         },
         "fracasso": {
-          "texto": "A geada veio numa madrugada de junho. Metade da lavoura perdida.",
+          "texto": "[A geada veio numa madrugada de junho. Metade da lavoura perdida.|Às quatro da manhã, o campo estava branco e bonito. Às dez, estava preto, e era metade da safra.]",
           "efeitos": { "dinheiro": -500000, "felicidade": -4 }
         }
       },
       {
         "texto": "Esperar a época certa",
         "resumo": "esperou a época certa para plantar",
-        "resultado": { "texto": "Safra normal, preço normal, sono normal.", "efeitos": { "dinheiro": 200000 } }
+        "resultado": { "texto": "[Safra normal, preço normal, sono normal.|Plantou quando se planta e colheu quando se colhe. O preço foi o de todo mundo, e a geada pegou o vizinho.]", "efeitos": { "dinheiro": 200000 } }
       }
     ]
   },
