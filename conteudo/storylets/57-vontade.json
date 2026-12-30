@@ -52,7 +52,7 @@
         "texto": "Ir e perguntar como se faz",
         "resumo": "perguntou a {ator.quem} como se consegue",
         "resultado": {
-          "texto": "[{ator} pegou um guardanapo e desenhou os três anos: onde quase desistiu, quem deu a mão, o dia em que chorou no banheiro. Você guardou o guardanapo.|\"Eu fazia um pedaço por dia, mesmo no dia ruim\", disse {ator}. \"No dia ruim, o pedaço era pequeno.\" Você anotou só a segunda frase.|{ator} não soube explicar. Abriu a agenda daquele ano e mostrou: quase tudo riscado, e as mesmas três palavras voltando toda segunda-feira.]",
+          "texto": "[{ator} pegou um guardanapo e desenhou os três anos: onde quase desistiu, quem deu a mão, o dia em que chorou no banheiro. Você guardou o guardanapo.|\"Eu fazia um pedaço por dia, mesmo no dia ruim\", disse {ator}. \"No dia ruim, o pedaço era pequeno.\" Você anotou só a segunda frase.|{ator} não soube explicar. Abriu a agenda daquele ano e mostrou: quase tudo riscado, e toda segunda-feira as mesmas três palavras, \"começar de novo\".]",
           "efeitos": { "inteligencia": 2, "ator.confianca": 6, "ator.vinculo": 3 }
         }
       },

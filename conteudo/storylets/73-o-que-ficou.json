@@ -379,6 +379,10 @@
       "segunda": [
         { "se": { "marcaHa": [{ "marca": "aposentado", "min": 2 }] }, "texto": "A aposentadoria já fez aniversário, e o corpo não soube. Segunda-feira, você acordou às seis, fez o café e sentou, pront{o|a}." },
         { "texto": "Primeira segunda-feira de aposentadoria. Você acordou às seis, fez o café e sentou, pront{o|a}." }
+      ],
+      "visita": [
+        { "se": { "empresa.valor": true }, "texto": "N{empresa:o|a} {empresa}, a conversa parou quando você entrou. Alguém perguntou se era inspeção." },
+        { "texto": "Foram gentis. Sua mesa já tinha a caneca de outra pessoa." }
       ]
     },
     "texto": "{segunda} Às sete, percebeu que não havia para o quê.",
@@ -414,7 +418,7 @@
         "resumo": "voltou ao trabalho para um café na primeira segunda",
         "costume": "trabalho",
         "resultado": {
-          "texto": "Foram gentis. Sua mesa já tinha a caneca de outra pessoa. O café continuava ruim, e isso ajudou.",
+          "texto": "{visita} O café continuava ruim, e isso ajudou.",
           "efeitos": {
             "felicidade": -1,
             "eu.influencia": 1

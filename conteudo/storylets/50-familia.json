@@ -673,16 +673,16 @@
     "ator": ["amigo"],
     "apenasAgendado": true,
     "vence": 9,
-    "condicoes": { "ator.dinheiro": { "min": 1000 }, "semMarcas": ["ator.rompido"] },
+    "condicoes": { "semMarcas": ["ator.rompido"] },
     "texto": "{ator} mandou mensagem sobre aquele dinheiro emprestado.",
     "resumo": "{ator.quem} acertou o dinheiro emprestado",
-    "teste": { "chance": 0.6 },
+    "teste": { "decide": "pagar" },
     "sucesso": {
-      "texto": "Devolveu {transferido}, com juros de amizade: um churrasco.",
+      "texto": "Devolveu {transferido}, {porque}, com juros de amizade: um churrasco.",
       "efeitos": { "transferir": { "de": "ator", "para": "eu", "devolve": true }, "ator.vinculo": 5 }
     },
     "fracasso": {
-      "texto": "Disse que ia pagar mês que vem. Faz três meses que é mês que vem.",
+      "texto": "Disse que ia pagar mês que vem, {porque}. Faz três meses que é mês que vem.",
       "resumo": "{ator.quem} sumiu com o dinheiro emprestado",
       "efeitos": { "ator.vinculo": -10, "felicidade": -2 }
     }
@@ -944,7 +944,13 @@
       "ator.dinheiro": { "max": 60000 },
       "patrimonio": { "min": 20000 }
     },
-    "texto": "{ator} está tentando a vida e o dinheiro não fecha. Pediu ajuda [para a entrada de um apartamento|para pagar a faculdade|para abrir um pequeno negócio].",
+    "texto": "{ator} está tentando a vida e o dinheiro não fecha. Pediu ajuda {para_que}.",
+    "trechos": {
+      "para_que": [
+        { "se": { "ator.idade": { "max": 22 } }, "texto": "[para pagar a faculdade|para o aluguel de um quarto perto da faculdade]" },
+        { "texto": "[para a entrada de um apartamento|para abrir um pequeno negócio|para comprar o carro com que trabalha]" }
+      ]
+    },
     "resumo": "{ator.quem} pediu ajuda para começar a vida",
     "escolhas": [
       {

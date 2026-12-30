@@ -63,7 +63,13 @@
     "idade": [60, 85],
     "condicoes": { "marcas": ["aposentado"], "semMarcas": ["aposentadoria_ativa"] },
     "peso": 110,
-    "texto": "Aposentad{o|a} há pouco, você descobriu que a semana tem sete dias e todos são segunda-feira. O sofá está ficando com o seu formato.",
+    "trechos": {
+      "quando": [
+        { "se": { "marcaHa": [{ "marca": "aposentado", "min": 3 }] }, "texto": "A aposentadoria já tem anos, e a semana continua com sete segundas-feiras. O sofá ficou com o seu formato." },
+        { "texto": "Aposentad{o|a} há pouco, você descobriu que a semana tem sete dias e todos são segunda-feira. O sofá está ficando com o seu formato." }
+      ]
+    },
+    "texto": "{quando}",
     "resumo": "teve que decidir o que fazer da aposentadoria",
     "escolhas": [
       {

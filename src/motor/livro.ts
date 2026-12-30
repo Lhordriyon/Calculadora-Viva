@@ -105,6 +105,8 @@ export function somarQualidade(e: EstadoVida, reg: Mudanca[], ent: string, nome:
   const q = en.q[nome];
   if (q && q.v > 0) {
     q.v += delta;
+    // O que soma ano a ano aponta a última vez: quem estudou dos 18 aos 56 passou no concurso pelo que estudou aos 56.
+    if (delta > 0 && causa !== null) q.causa = causa;
     if (q.v <= 0) {
       delete en.q[nome];
       reg.push(r ? { c: `${ent}.${nome}`, q: -1, r } : { c: `${ent}.${nome}`, q: -1 });

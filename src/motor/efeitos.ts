@@ -12,6 +12,7 @@ import { pesosDoPerfil, realocar } from './carteira.ts';
 import { comprarPorEfeito, venderParteDosTitulos } from './tesouro.ts';
 import { acertarDotacao, fundarIlha } from './coroa.ts';
 import { defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
+import { oQueLevou } from './decisao.ts';
 import type { Conteudo } from './conteudo.ts';
 import { abaterDivida, contrairEmprestimo, multiplicarDivida, renegociar } from './dividas.ts';
 import { movimentar } from './economia.ts';
@@ -76,12 +77,6 @@ const jaMorreu = (e: EstadoVida, id: string): boolean => {
 /** O salário que o conteúdo tem em mente quando escreve um aumento, e o maior aumento que uma cena dá em proporção. */
 const SALARIO_ESCRITO = 60_000;
 const AUMENTO_MAXIMO = 0.15;
-
-/** O que a pessoa recebeu de quem joga da última vez, pelo livro: o amigo que levou R$ 12 mil não acerta com R$ 3 mil. */
-function oQueLevou(e: EstadoVida, quem: string): number {
-  const m = e.historico.findLast((h) => h.mudancas?.some((x) => x.c === `${quem}.dinheiro` && x.p === 'eu' && (x.d ?? 0) > 0))?.mudancas;
-  return m?.find((x) => x.c === `${quem}.dinheiro` && x.p === 'eu')?.d ?? 0;
-}
 
 /** O aumento (ou o corte) de R$ 500 por mês escrito para um salário comum vale a mesma proporção num salário grande. */
 function noTamanhoDoSalario(d: number, renda: number): number {

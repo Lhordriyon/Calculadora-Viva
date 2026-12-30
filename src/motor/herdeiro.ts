@@ -679,7 +679,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     // Trabalho é trabalho: a fortuna dos pais abre a porta da profissão, não paga salário de banqueiro a quem não tem banco.
     trabalhoDeQuemHerda(e, c, reg, naFaixa(e, c.mundo.classes[Math.min(classe, CLASSE_DA_PROFISSAO)]!.renda) * 0.7, abertura.id);
     if (idade >= IDADE_APOSENTADORIA) {
-      definirNumero(e, reg, 'eu', 'renda', beneficioDe(eu));
+      definirNumero(e, reg, 'eu', 'renda', beneficioDe(eu, idade));
       ganhar(e, reg, 'eu', 'aposentado', abertura.id);
     }
   }

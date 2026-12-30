@@ -225,10 +225,17 @@ export function comRepeticao(d: Decisao, pedido: Pedido, vezes: number, entrada:
   };
 }
 
+/** O que a pessoa recebeu de quem joga da última vez, pelo livro: o amigo que levou R$ 12 mil não acerta com R$ 3 mil. */
+export function oQueLevou(e: EstadoVida, quem: string): number {
+  const m = e.historico.findLast((h) => h.mudancas?.some((x) => x.c === `${quem}.dinheiro` && x.p === 'eu' && (x.d ?? 0) > 0))?.mudancas;
+  return m?.find((x) => x.c === `${quem}.dinheiro` && x.p === 'eu')?.d ?? 0;
+}
+
 /** O dinheiro que o desfecho bom tira da pessoa e dá a quem joga (o empréstimo, o Pix): o que ela precisa ter. */
 export function valorDoPedido(ef: Efeitos | undefined, e: EstadoVida, ator: string): number | undefined {
   const t = ef?.transferir;
   if (!t || entidadeDe(t.de, ator) !== ator || entidadeDe(t.para, ator) !== 'eu') return undefined;
+  if (t.devolve) return oQueLevou(e, ator);
   if (t.valor !== undefined) return t.valor;
   const tem = Math.max(0, e.entidades[ator]?.n['dinheiro'] ?? 0);
   return Math.min(tem * (t.fracao ?? 0), t.max ?? Infinity);

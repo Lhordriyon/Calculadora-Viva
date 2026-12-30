@@ -140,6 +140,8 @@
     "trechos": {
       "abertura": [
         { "se": { "marcas": ["casa_de_idosos"] }, "texto": "Na volta do enterro de {ator}, a segunda cadeira da varanda já tinha sido recolhida. Você pediu para trazerem de volta, e trouxeram." },
+        { "se": { "marcas": ["republica_de_velhos"] }, "texto": "Na volta do enterro de {ator}, a lista da geladeira ainda tinha os remédios {ator:dele|dela}. Ninguém da casa quis riscar, e pediram que fosse você." },
+        { "se": { "marcas": ["mora_com_filho"] }, "texto": "Na volta do enterro de {ator}, a casa inteira falava baixo. No quarto de vocês havia dois travesseiros e uma pessoa." },
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. Você ainda dorme de um lado só da cama, e compra pão para duas pessoas." },
         { "se": { "ator.magoa": { "min": 35 } }, "texto": "Vocês andavam dormindo de costas {nos:um para o outro|uma para a outra}. Na volta do enterro de {ator}, a cama ficou com um lado só, e era o seu." },
         { "texto": "Na volta do enterro de {ator}, a casa tinha [duas escovas de dente, dois travesseiros e uma pessoa|dois pratos no escorredor e uma pessoa|dois casacos atrás da porta e uma pessoa]." }

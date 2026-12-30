@@ -150,6 +150,9 @@ function assumir(e: EstadoVida, reg: Mudanca[], def: DefCargo, origem: number): 
 const DE_URNA = /^(foi (re)?eleit[oa] |perdeu a eleição para )/;
 const urnaDe = (h: Entrada): boolean => DE_URNA.test(h.escolha?.resumo ?? h.resumo ?? '');
 
+/** Quem joga já concorreu a alguma coisa, ganhando ou perdendo. */
+export const jaConcorreu = (e: EstadoVida): boolean => e.historico.some(urnaDe);
+
 /** Já houve uma candidatura neste ano, por uma cena. */
 function disputouNoAno(e: EstadoVida): boolean {
   for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) if (urnaDe(e.historico[i]!)) return true;

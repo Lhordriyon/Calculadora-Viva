@@ -445,7 +445,7 @@
       ],
       "fecho": [
         { "se": { "eu.sonho_perdido": "amor_da_vida", "marcas": ["namoro"] }, "texto": "O número que você queria não vem mais. A pergunta é o que fazer com os anos que vêm." },
-        { "texto": "[Aquilo não veio. A pergunta é o que fazer com o espaço que ficou.|Não foi. Agora há tempo, e tempo também pede dono.|Passou. O que você põe no lugar é a parte que ainda se escolhe.]" }
+        { "texto": "[Aquilo não veio. A pergunta é o que fazer com o espaço que ficou.|Não foi. Agora há tempo, e tempo também pede dono.|O tempo daquilo passou. O que você põe no lugar é a parte que ainda se escolhe.]" }
       ]
     },
     "texto": "{sonho} {fecho}",

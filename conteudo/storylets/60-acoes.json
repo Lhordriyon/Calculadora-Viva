@@ -406,7 +406,7 @@
     "rotulo": "pagar academia",
     "idade": [16, 80],
     "condicoes": { "dinheiro": { "min": 1400 } },
-    "texto": "Você pagou o ano inteiro de academia e [foi três vezes por semana. O espelho agradeceu.|foi três vezes por semana. A balança não mudou de ideia.|foi quase todo dia até junho, e quase nunca depois. As escadas ficaram mais curtas assim mesmo.|virou amigo do professor de musculação. Ele conta as repetições; você conta a vida.|pegou o horário das seis, o dos aposentados. Foi a turma mais forte que você já viu.|aprendeu a usar um aparelho que estava usando de costas desde março.]",
+    "texto": "Você pagou o ano inteiro de academia e [foi três vezes por semana. O espelho agradeceu.|foi três vezes por semana. A balança não mudou de ideia.|foi quase todo dia até junho, e quase nunca depois. As escadas ficaram mais curtas assim mesmo.|virou amig{o|a} do professor de musculação. Ele conta as repetições; você conta a vida.|pegou o horário das seis, o dos aposentados. Foi a turma mais forte que você já viu.|aprendeu a usar um aparelho que estava usando de costas desde março.]",
     "resumo": "fez academia",
     "efeitos": { "saude": 0.8, "aparencia": 0.8, "dinheiro": -1400 }
   },
@@ -1031,7 +1031,13 @@
     "idade": [18, 95],
     "condicoes": { "marcas": ["caiu_golpe"] },
     "intervalo": 10,
-    "texto": "Depois do golpe, você ativou todas as travas do banco, trocou senhas e saiu de três grupos de família. Agora desconfia até de mensagem da própria mãe.",
+    "texto": "Depois do golpe, você ativou todas as travas do banco, trocou senhas e saiu de três grupos de família. {desconfia}",
+    "trechos": {
+      "desconfia": [
+        { "se": { "mae.vivo": true }, "texto": "Agora desconfia até de mensagem da própria mãe." },
+        { "texto": "Agora desconfia até de mensagem de feliz aniversário." }
+      ]
+    },
     "resumo": "blindou as contas contra golpes",
     "efeitos": { "felicidade": 0.25, "inteligencia": 0.5 }
   },

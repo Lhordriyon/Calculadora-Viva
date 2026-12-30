@@ -457,7 +457,7 @@ export const Storylet = z
     /** Alguém ajuda e some: a cena do outro lado (`volta`) e o que essa pessoa fez, antes do nome (retorno.ts). */
     lacuna: z.strictObject({ volta: z.string(), feito: z.string() }).optional(),
     /** O assunto da cena (a pessoa em aperto): outra do mesmo assunto, com a mesma pessoa, espera uns anos (inedito.ts). */
-    tema: z.enum(['aperto']).optional(),
+    tema: z.string().regex(/^[a-z_]+$/).optional(),
     /** A cena marcada que não responde a nada que quem joga fez: quem a leu numa das últimas vidas fica só com a linha que a trouxe. */
     soNova: z.boolean().optional(),
     /** A cena que cobra um costume: só chega com duas escolhas dele ainda não lembradas, que o texto cita em {antes}. */

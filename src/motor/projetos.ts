@@ -16,6 +16,7 @@ import { contexto } from './contexto.ts';
 import type { DefProjeto } from './esquema.ts';
 import { definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { filhosVivos, patrimonioTotal } from './campos.ts';
+import { jaConcorreu } from './poder.ts';
 import { futuroDaMeta, planoAvisado, prazoDe } from './pronoia.ts';
 import { PRONOIA, FELICIDADE_DA_CONQUISTA, FELICIDADE_DA_DESISTENCIA, FELICIDADE_DO_PRAZO_VENCIDO, MAX_PROJETOS, MAX_SONHOS } from './regras.ts';
 import { temRelacao } from './relacoes.ts';
@@ -204,7 +205,7 @@ function terminar(e: EstadoVida, c: Conteudo, p: ProjetoAtivo, fim: Fim): void {
     ...(p.causa !== null ? { causas: [p.causa] } : {}),
   });
   const ctx = contexto(e, { ator: p.com });
-  const nada = fim === 'vencido' && p.def.nemComecou !== undefined && etapasContadas(e, p).quantas === 0 && !p.def.etapas.some((x) => atende(x.feita, e, p.com));
+  const nada = fim === 'vencido' && p.def.nemComecou !== undefined && etapasContadas(e, p).quantas === 0 && !p.def.etapas.some((x) => atende(x.feita, e, p.com)) && !(p.def.id === 'presidencia' && jaConcorreu(e));
   entrada.texto = capitalizar(renderizar(nada ? p.def.nemComecou! : textos.texto, ctx));
   entrada.resumo = renderizar(textos.resumo, ctx);
   // O sonho que passou adiante lembra de quem era (bloco S3).

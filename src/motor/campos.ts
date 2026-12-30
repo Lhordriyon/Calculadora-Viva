@@ -357,6 +357,7 @@ export function fronteiraEm(ano: number): number {
 const PISO_DO_INSS = 20_000;
 const TETO_DO_INSS = 98_000;
 const TETO_DO_SERVIDOR = 400_000;
+const ANOS_DE_SERVICO_PUBLICO = 20;
 
 /** Quem vive do próprio negócio: tem empresa que o sustenta e nenhuma profissão. Quem abriu a loja e arrumou emprego vive do emprego. */
 export const viveDoProprioNegocio = (eu: Entidade): boolean => !eu.t['carreira'] && Boolean(eu.q['empreendedor'] || eu.q['socio'] || eu.q['herdeiro_negocio']);
@@ -392,10 +393,17 @@ function herancaRecente(e: EstadoVida, eu: Entidade): number {
   return veio >= 0.3 * Math.max(0, patrimonioTotal(e)) ? veio : 0;
 }
 
-/** A aposentadoria sai do salário: 70% dele, do salário mínimo ao teto do INSS (ou ao do serviço público). */
-export function beneficioDe(eu: Entidade): number {
+/**
+ * A aposentadoria sai do salário: 70% dele, do salário mínimo ao teto do INSS. O que o serviço público paga a mais vem
+ * com o tempo nele, inteiro aos vinte anos: quem passou no concurso aos 57 não leva aos 62 a pensão de uma carreira.
+ */
+export function beneficioDe(eu: Entidade, idade: number): number {
   const renda = 0.7 * (eu.n['renda'] ?? 0);
-  return Math.round(eu.q['servidor'] ? Math.max(60_000, Math.min(TETO_DO_SERVIDOR, renda)) : Math.max(PISO_DO_INSS, Math.min(TETO_DO_INSS, renda)));
+  const inss = Math.max(PISO_DO_INSS, Math.min(TETO_DO_INSS, renda));
+  const servidor = eu.q['servidor'];
+  if (!servidor) return Math.round(inss);
+  const inteira = Math.max(60_000, Math.min(TETO_DO_SERVIDOR, renda));
+  return Math.round(inss + (inteira - inss) * Math.min(1, Math.max(0, idade - servidor.idade) / ANOS_DE_SERVICO_PUBLICO));
 }
 
 export function indiceDeSalarios(e: EstadoVida): number {
@@ -1233,9 +1241,9 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
       case 'empresas':
         return ent === 'eu' ? empresasDe(e).length : 0;
       case 'beneficio':
-        return ent === 'eu' ? beneficioDe(en) : undefined;
+        return ent === 'eu' ? beneficioDe(en, e.idade) : undefined;
       case 'beneficio_mes':
-        return ent === 'eu' ? beneficioDe(en) / 12 : undefined;
+        return ent === 'eu' ? beneficioDe(en, e.idade) / 12 : undefined;
       case 'heranca':
         return ent === 'eu' ? herancaRecente(e, en) : undefined;
       case 'plano_ha':
