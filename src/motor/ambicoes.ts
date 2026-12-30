@@ -68,6 +68,8 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade, passados: Entrada[])
   // Quem já tem diploma não volta ao primeiro dia de aula, e o filho que ainda vai se formar já está na faculdade dele.
   if (p.id === 'faculdade' && jaTemDiploma(e, p, x)) return 0;
   let v = p.tracos.includes(x.t['traco'] ?? '') ? 3 : 1;
+  // Cada pessoa quer a sua coisa: o plano que outra pessoa da roda tem, ou acabou de ter, puxa menos (numa vida lida, sete resolveram cuidar da saúde).
+  if (p.id !== 'perdoar') v /= 1 + Object.values(e.entidades).filter((y) => y !== x && y.tipo === 'pessoa' && (y.t['ft_plano'] === p.id || y.t['ft_feito'] === p.id)).length;
   const magoa = x.n['magoa'] ?? 0;
   if (p.id === 'perdoar') return magoa >= 20 ? 4 * v : 0;
   if (p.id === 'mudar') v *= 0.6 + magoa / 30;

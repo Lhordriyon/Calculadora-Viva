@@ -30,6 +30,8 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **A régua dos pesos enxerga a cadeia inteira** (`scripts/pesos.ts`, I-482): onze cenas não apareciam em dez mil vidas, porque dependiam de outra que quase não vinha, falavam de quem já morreu ou só cabiam em sete anos de um século.
 - **A vida do filho adulto** (`familia.ts › vidaDoFilho`, `herdeiro.ts`, I-484): casa e tem o primeiro filho durante a vida de quem o criou, e quem herda chega com essa família. Antes, o par e a criança saíam de um sorteio na abertura da vida nova. Também: a linha do grupo diz "comprou a Metalúrgica", com artigo, e a trilionária não entra mais na fila da catarata.
 - **A cena marcada no último ano dela** (`diretor.ts`, I-485): passa na frente da falta de trabalho e das outras cenas do mandato. O curso técnico se oferece depois do ENEM, e a aula da noite acontece no ano em que se estuda.
+- **O trabalho das cenas é o seu** (I-486): 17 cenas pedem o ofício certo, as de empregado pedem quem tem chefe (`tem_chefe`), e o desfecho que muda o setor muda a profissão (`emprego: "o_que_aparecer"`, ou `eu.ocupacao` com o ofício que a cena mostrou). O validador recusa o contrário.
+- **Cada um quer a sua coisa** (`ambicoes.ts`, `inedito.ts`, I-487): o plano que outra pessoa da roda tem puxa menos, a frase lida é reconhecida também com "ele" e "dela", e a saúde ganhou dez finais.
 - **O sonho de governar espera quem está no cargo** (I-461), e "vocês duas" é "vocês duas" (I-462).
 
 ---
