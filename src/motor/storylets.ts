@@ -26,7 +26,7 @@ import { morrerSePreciso } from './morte.ts';
 import { CACULA, ehVelorio, VARIOS } from './constantes.ts';
 import { convivem, temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
-import { inedito, primeiroInedito, semNomes, semRemateVelho, temaRecente } from './inedito.ts';
+import { inedito, linhaDeVolta, semNomes, semRemateVelho, temaRecente, tudoLido } from './inedito.ts';
 import { aleatorio, comRamo, sortear } from './rng.ts';
 import { qualidadeDoProjeto } from './projetos.ts';
 import { respostaDaSucessao } from './sucessao.ts';
@@ -41,11 +41,14 @@ export const INTERVALO_PADRAO = 5;
  * tem `repete`, sai a versão curta ("Deu certo de novo.", "Calote outra vez."):
  * a linha do tempo não conta duas vezes, palavra por palavra, o que já contou.
  */
-export function textoDoDesfecho(e: EstadoVida, r: Resultado, ctx: ContextoTexto): string {
+export function textoDoDesfecho(e: EstadoVida, r: Resultado, ctx: ContextoTexto, instancia?: string): string {
   const inteiro = inedito(e, () => capitalizar(renderizar(r.texto, ctx)));
   const repete = r.repete;
-  // O desfecho guardado pode ter o "para onde foi o dinheiro" no fim: o começo igual já é a mesma frase.
-  if (repete === undefined || !e.historico.some((h) => h.resultado !== undefined && semNomes(h.resultado).startsWith(semNomes(inteiro)))) return inteiro;
+  if (repete === undefined) return inteiro;
+  // O desfecho guardado pode ter o "para onde foi o dinheiro" no fim, ou ter perdido o remate já lido: a primeira frase
+  // igual já é a mesma história. "Mandou de novo" só vale para quem já mandou: com outra pessoa, não é de novo (I-522).
+  const comeco = semNomes(inteiro.split(/(?<=[.!?”"])\s+/)[0]!);
+  if (!e.historico.some((h) => h.resultado !== undefined && (instancia === undefined || !h.instancia?.includes('#') || h.instancia === instancia) && semNomes(h.resultado).startsWith(comeco))) return inteiro;
   return inedito(e, () => capitalizar(renderizar(repete, ctx)));
 }
 
@@ -272,7 +275,10 @@ function anoSeguido(e: EstadoVida, s: Storylet, ator: string | undefined, fez: s
   const anos = e.vistos[instanciaDe(s, ator)] ?? [];
   let seguidos = 1;
   while (anos.at(-1 - seguidos) === e.idade - seguidos) seguidos++;
-  if (seguidos < 3) return primeiroInedito(e, [`${fez}, mais um ano.`, `${fez}, outra vez.`, `${fez}, de novo.`]);
+  if (seguidos < 3) {
+    const jeitos = [`${fez}, mais um ano.`, `${fez}, outra vez.`, `${fez}, de novo.`];
+    return jeitos.find((t) => !tudoLido(e, t)) ?? linhaDeVolta(e, fez, anos);
+  }
   const ordinal = ORDINAIS[seguidos - 3];
   return ordinal ? `${fez}, pelo ${ordinal} ano seguido.` : `${fez}: ${seguidos} anos seguidos.`;
 }
@@ -303,9 +309,12 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   };
   // Ação de todo ano: o remate que esta vida já leu não volta.
   const enxuto = (texto: string): string => (s.tipo === 'acao' || s.tipo === 'npc' ? semRemateVelho(e, texto) : texto);
-  entrada.texto = extras.repeticao
-    ? anoSeguido(e, s, ator, capitalizar(renderizar(s.resumo, contexto(e, op))))
-    : enxuto(comQuemE(e, ator, inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator, extras.fonte), contexto(e, op))))));
+  const fez = capitalizar(renderizar(s.resumo, contexto(e, op)));
+  if (extras.repeticao) entrada.texto = anoSeguido(e, s, ator, fez);
+  else {
+    const cena = inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator, extras.fonte), contexto(e, op))));
+    entrada.texto = s.tipo === 'acao' && tudoLido(e, cena) ? linhaDeVolta(e, fez, e.vistos[entrada.instancia!] ?? []) : enxuto(comQuemE(e, ator, cena));
+  }
   let resumo = s.resumo;
   let morte = s.efeitos?.morte;
   let porque: number | undefined;
@@ -321,7 +330,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
       entrada.resposta = sim ? 'sim' : 'nao';
     }
     aplicarEfeitos(e, c, r.efeitos, ef);
-    entrada.resultado = comODestino(e, reg, enxuto(textoDoDesfecho(e, r, contexto(e, op))));
+    entrada.resultado = comODestino(e, reg, enxuto(textoDoDesfecho(e, r, contexto(e, op), entrada.instancia)));
     if (r.resumo) resumo = r.resumo;
     morte ??= r.efeitos?.morte;
   }
@@ -546,6 +555,13 @@ export interface BaseDaEscolha {
   pressa?: boolean;
 }
 
+/** A mesma resposta à mesma cena, com o desfecho já lido: a linha diz que foi de novo ("Cortou as mordomias, como aos 61."). */
+function contadoDeNovo(e: EstadoVida, texto: string, r: Resultado, fez: string, base: BaseDaEscolha): string {
+  if (r.repete !== undefined || !tudoLido(e, texto)) return texto;
+  const anos = e.historico.filter((h) => h.instancia === base.instancia && h.resultado !== undefined && semNomes(h.resultado).startsWith(semNomes(texto).slice(0, 40))).map((h) => h.idade);
+  return anos.length > 0 ? linhaDeVolta(e, fez, [...anos, e.idade]) : texto;
+}
+
 /** Aplica a escolha (efeitos certos, teste e desfecho) e lança a entrada no livro, com a causa do jogador. */
 export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: number, base: BaseDaEscolha): Entrada {
   const esc = s.escolhas![indice]!;
@@ -592,7 +608,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   guardarLacuna(e, s);
   // Pedir um tempo: a pergunta fica aberta até o prazo, e o silêncio também é uma resposta (prazos.ts).
   if (esc.espera) e.agenda.push({ evento: esc.espera.silencio, ano: e.ano + esc.espera.anos, origem: entrada.id, ...(ator ? { ator } : {}), responde: s.id });
-  entrada.resultado = comODestino(e, reg, textoDoDesfecho(e, resultado, ctx));
+  entrada.resultado = comODestino(e, reg, contadoDeNovo(e, textoDoDesfecho(e, resultado, ctx, base.instancia), resultado, capitalizar(entrada.escolha.resumo), base));
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   reorganizarGrupo(e, reg);

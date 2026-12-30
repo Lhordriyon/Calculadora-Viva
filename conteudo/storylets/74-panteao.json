@@ -65,7 +65,7 @@
         "texto": "Contar de onde veio",
         "resumo": "contou a {ator} de onde vinha aquele jeito",
         "resultado": {
-          "texto": "Você contou de quem tinha puxado, e que essa pessoa também tinha puxado de alguém. {ator} fez as contas nos dedos e parou na bisavó, que ninguém sabia que era assim.",
+          "texto": "[Você contou de quem tinha puxado, e que essa pessoa também tinha puxado de alguém. {ator} fez as contas nos dedos e parou na bisavó, que ninguém sabia que era assim.|{ator} achou graça e quis saber o que mais vinha no pacote. Você listou os defeitos primeiro.|Você contou a primeira vez que se pegou fazendo igual a quem te criou. {ator} ficou olhando para as próprias mãos.]",
           "efeitos": {
             "ator.vinculo": 6,
             "felicidade": 3
@@ -76,7 +76,7 @@
         "texto": "Pedir que faça diferente",
         "resumo": "pediu que {ator} não repetisse o seu jeito",
         "resultado": {
-          "texto": "{ator} ouviu até o fim, coisa que você também faz quando já decidiu. \"Então por que você faz?\" Ficou sem resposta, e a pergunta ficou na casa.",
+          "texto": "{ator} ouviu até o fim, coisa que você também faz quando já decidiu. \"Então por que você faz?\" Ficou sem resposta, e a pergunta ficou na casa.", "repete": "[{ator} disse que ia tentar, no mesmo tom com que você promete essas coisas.|\"Agora já foi\", disse {ator}, e riu do seu jeito, que é o mesmo.]",
           "efeitos": {
             "ator.vinculo": -3,
             "ator.confianca": 3,
@@ -89,7 +89,7 @@
         "resumo": "reparou no próprio jeito em {ator} e não disse nada",
         "costume": "calado",
         "resultado": {
-          "texto": "Você guardou para si. À noite, no espelho, tentou descobrir com quem tinha aprendido.",
+          "texto": "[Você guardou para si. À noite, no espelho, tentou descobrir com quem tinha aprendido.|Você não disse nada, e reparou que não dizer nada também era do seu jeito.]",
           "efeitos": {
             "felicidade": 2
           }

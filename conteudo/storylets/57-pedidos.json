@@ -21,13 +21,13 @@
     "teste": { "decide": "aceitar" },
     "sucesso": {
       "texto": "{ator} aceitou, {porque}. Você mandou {transferido} e não tocou mais no assunto, que é o jeito certo de ajudar.",
-      "repete": "{ator} aceitou de novo, {porque}.",
+      "repete": "{ator} aceitou de novo, {porque}. [Desta vez, foi {ator:ele|ela} que mudou de assunto.|O dinheiro já tinha destino antes de cair.|{ator:Ele|Ela} anotou o valor num papel, e você fingiu que não viu.|Na semana seguinte, chegou um bolo na sua casa, sem bilhete.]",
       "resumo": "ajudou {ator} com dinheiro quando o mês apertou",
       "efeitos": { "transferir": { "de": "eu", "para": "ator", "fracao": 0.05, "max": 10000 }, "ator.vinculo": 6, "ator.confianca": 3, "felicidade": 2 }
     },
     "fracasso": {
       "texto": "{ator} agradeceu e recusou, {porque}. Mas guardou a oferta, dava para ver.",
-      "repete": "Recusou de novo, {porque}.",
+      "repete": "Recusou de novo, {porque}. [Você deixou a porta aberta.|Trocou de assunto rápido.|Agradeceu duas vezes.]",
       "efeitos": { "ator.vinculo": 2 }
     }
   },
@@ -48,13 +48,13 @@
     "teste": { "decide": "favor" },
     "sucesso": {
       "texto": "{ator} ficou com {com} o fim de semana inteiro, {porque}. Você dormiu doze horas e acordou outra pessoa.",
-      "repete": "{ator} ficou com {com} de novo, {porque}.",
+      "repete": "{ator} ficou com {com} de novo, {porque}. [Você dormiu até tarde.|No domingo, ninguém queria voltar.|Você não fez nada, e deu trabalho.]",
       "resumo": "teve um fim de semana de descanso graças a {ator}",
       "efeitos": { "saude": 2, "felicidade": 3, "ator.vinculo": 2 }
     },
     "fracasso": {
       "texto": "{ator} disse que não ia dar, {porque}. Você fez o fim de semana sozinh{o|a}, com um café na mão e outro esperando.",
-      "repete": "Não deu de novo, {porque}.",
+      "repete": "Não deu de novo, {porque}. [O fim de semana teve desenho, macarrão e pouca paciência.|Você se virou, que é o que se faz.]",
       "efeitos": { "felicidade": -2, "saude": -1 }
     }
   },

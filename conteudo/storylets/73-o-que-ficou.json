@@ -94,7 +94,7 @@
         "texto": "Usar num dia importante",
         "resumo": "usou num dia importante o que era de {ator}",
         "resultado": {
-          "texto": "[Ninguém notou. Você notou o tempo todo, e o dia foi melhor por isso.|Alguém elogiou. Você disse de quem era, e a conversa foi até tarde.|A manga ficou curta. No fim do dia, já parecia feita para você.]",
+          "texto": "[Ninguém notou. Você notou o tempo todo, e o dia foi melhor por isso.|Alguém elogiou. Você disse de quem era, e a conversa foi até tarde.|{ator:A manga ficou curta. No fim do dia, já parecia feita para você|O nó saiu torto. Você deixou assim, que era como ela usava}.|Você passou a mão no tecido antes de cada conversa difícil. Foram três.]",
           "efeitos": {
             "felicidade": 3.5
           }

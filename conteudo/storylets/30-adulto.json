@@ -1247,7 +1247,7 @@
         "texto": "Pagar a festa ({festa})",
         "resumo": "pagou a festa de formatura de {ator}",
         "resultado": {
-          "texto": "[Você dançou a valsa com {ator} e pisou no pé três vezes. Foi perfeito.|Às quatro da manhã, os sapatos estavam todos embaixo da mesa, e {ator} ainda dançava.]",
+          "texto": "[Você dançou a valsa com {ator} e pisou no pé três vezes. Foi perfeito.|Às quatro da manhã, os sapatos estavam todos embaixo da mesa, e {ator} ainda dançava.|{ator} pegou o microfone para agradecer, olhou para a sua mesa e não conseguiu. Bateram palma assim mesmo.|O parente que ninguém convidou fez o melhor discurso da noite.]",
           "efeitos": { "dinheiro": -6000, "felicidade": 8, "custo": -12000 }
         }
       },
@@ -1255,7 +1255,7 @@
         "texto": "Dar um abraço demorado",
         "resumo": "abraçou {ator} na formatura até amassar a beca", "costume": "presente",
         "resultado": {
-          "texto": "[Um abraço de um minuto inteiro. {ator} fingiu que achou exagero.|{ator} disse \"calma\" no seu ouvido e não soltou primeiro.]",
+          "texto": "[Um abraço de um minuto inteiro. {ator} fingiu que achou exagero.|{ator} disse \"calma\" no seu ouvido e não soltou primeiro.|O capelo caiu no chão, e {nos:nenhum dos dois|nenhuma das duas} foi atrás.]",
           "efeitos": { "felicidade": 6, "custo": -12000 }
         }
       }

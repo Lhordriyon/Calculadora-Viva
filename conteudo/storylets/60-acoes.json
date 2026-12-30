@@ -113,16 +113,17 @@
     "verbo": "estudar",
     "rotulo": "fazer uma pós",
     "idade": [23, 55],
-    "condicoes": { "marcas": ["formado"], "dinheiro": { "min": 4000 } },
+    "condicoes": { "marcas": ["formado"], "marcaHa": [{ "marca": "formado", "min": 1 }], "dinheiro": { "min": 4000 } },
     "intervalo": 6,
     "texto": "[Você fez uma pós aos sábados.|Um ano de sábados na sala de aula, e a pós acabou em dezembro.|Você entrou numa pós à distância, com aula às dez da noite.] [O diploma veio com moldura.|O TCC foi escrito de madrugada.|A turma virou grupo de churrasco.|O professor faltou metade das aulas e deu dez a todo mundo.|A sala tinha gente de vinte e de sessenta anos, e todo mundo penou na mesma matéria.] {pergunta}",
     "resumo": "fez uma pós-graduação",
     "trechos": {
       "pergunta": [
-        { "se": { "pai.ausente": false, "pai.vivo": true, "pai.sem_contato": { "max": 1 } }, "texto": "{pai} perguntou se agora você é doutor{|a}." },
-        { "se": { "mae.vivo": true, "mae.ausente": false, "mae.sem_contato": { "max": 1 } }, "texto": "{mae} perguntou se agora você é doutor{|a}." },
-        { "se": { "pai.vivo": false, "pai.ausente": false }, "texto": "Você lembrou de {pai}, que ia perguntar se agora você é doutor{|a}." },
-        { "texto": "No almoço de domingo, perguntaram se agora você é doutor{|a}." }
+        { "se": { "carreira": ["medico"] }, "texto": "[Você aprendeu a tratar o que não sabia nem o nome, e agora sabe também o que não tem jeito.|Quem já te chamava de doutor{|a} continuou chamando, agora com encaminhamento.|No plantão seguinte, você discordou do livro, com página e parágrafo.]" },
+        { "se": { "pai.ausente": false, "pai.vivo": true, "pai.sem_contato": { "max": 1 } }, "texto": "[{pai} perguntou se agora você é doutor{|a}.|{pai} mostrou o certificado para o porteiro, que já tinha visto.|{pai} quis saber quando você acaba de estudar.]" },
+        { "se": { "mae.vivo": true, "mae.ausente": false, "mae.sem_contato": { "max": 1 } }, "texto": "[{mae} perguntou se agora você é doutor{|a}.|{mae} pendurou mais um quadro no corredor e reclamou da falta de parede.|{mae} perguntou se desta vez você dormiu.]" },
+        { "se": { "pai.vivo": false, "pai.ausente": false }, "texto": "[Você lembrou de {pai}, que ia perguntar se agora você é doutor{|a}.|Você guardou uma cópia do certificado na pasta de {pai}, sem saber explicar por quê.]" },
+        { "texto": "[No almoço de domingo, perguntaram se agora você é doutor{|a}.|Em casa, ninguém perguntou nada: já conhecem a cara de quem entregou o trabalho às cinco da manhã.|No dia da entrega, o arquivo se chamava \"final_final_agora_vai\".]" }
       ]
     },
     "efeitos": { "inteligencia": 2.5, "dinheiro": -4000, "rendaFator": 1.03 }
@@ -314,14 +315,18 @@
     "efeitos": { "felicidade": -0.25 },
     "teste": { "atributo": "aparencia", "dificuldade": 55 },
     "trechos": {
+      "fracassou": [
+        { "se": { "eu.popularidade": { "min": 35 } }, "texto": "[O algoritmo te ignorou o ano inteiro. Quem te para na rua ainda fala do vídeo antigo.|O número de seguidores continua enorme; o de gente assistindo cabe numa sala de aula.|O vídeo bom saiu no dia em que o país inteiro só falava de outra coisa.]" },
+        { "texto": "[O algoritmo te ignorou o ano inteiro. Os seguidores também.|Você postou todo dia para as mesmas trezentas pessoas, e duas eram da família.|O vídeo bom saiu no dia em que o país inteiro só falava de outra coisa.]" }
+      ],
       "viral": [
         { "se": { "idade": { "max": 29 } }, "texto": "[Viralizou de novo.|Mais uma publi paga.|O algoritmo gostou outra vez.]" },
-        { "se": { "idade": { "max": 44 } }, "texto": "[Viralizou de novo, agora com público que paga boleto.|Mais uma publi, e uma marca que já te chama pelo nome.|Outro vídeo rodou, e a publi pagou as contas do trimestre.]" },
+        { "se": { "idade": { "max": 44 } }, "texto": "[Viralizou de novo, agora com público que paga boleto.|Mais uma publi, e uma marca que já te chama pelo nome.|Outro vídeo rodou, e a publi pagou as contas do trimestre.|Um vídeo de quarenta segundos pagou quatro aluguéis.|Copiaram a sua ideia, e a marca veio atrás do original.]" },
         { "texto": "[Viralizou de novo, para espanto dos sobrinhos dos outros.|Mais uma publi: a experiência também dá clique.|A internet descobriu você outra vez.]" }
       ],
       "ignorado": [
         { "se": { "idade": { "max": 29 } }, "texto": "[O algoritmo te ignorou de novo.|Mais um ano falando sozinh{o|a}.|Os seguidores sumiram outra vez.]" },
-        { "se": { "idade": { "max": 44 } }, "texto": "[O algoritmo te ignorou de novo; a geração nova dança melhor.|Mais um ano de vídeo para os mesmos de sempre.|Os vídeos bons ficaram de novo para os quarenta seguidores fiéis.]" },
+        { "se": { "idade": { "max": 44 } }, "texto": "[O algoritmo te ignorou de novo; a geração nova dança melhor.|Mais um ano de vídeo para os mesmos de sempre.|Os vídeos bons ficaram de novo para os seguidores fiéis.|Mudaram a regra da plataforma numa terça, e a sua conta não soube.]" },
         { "texto": "[O algoritmo não gosta de gente da sua idade, de novo.|Outro ano postando para os amigos de sempre.|Mais um ano de vídeo que só a família assistiu.]" }
       ]
     },
@@ -331,7 +336,7 @@
       "efeitos": { "dinheiro": 5000, "felicidade": 1 }
     },
     "fracasso": {
-      "texto": "[O algoritmo te ignorou o ano inteiro. Os seguidores também.|Você postou todo dia para as mesmas trezentas pessoas, e duas eram da família.|O vídeo bom saiu no dia em que o país inteiro só falava de outra coisa.]",
+      "texto": "{fracassou}",
       "repete": "{ignorado}",
       "efeitos": { "dinheiro": 300, "felicidade": -0.75 }
     }
@@ -729,12 +734,12 @@
     "teste": { "atributo": "aparencia", "dificuldade": 50 },
     "sucesso": {
       "texto": "[Trocou contato com alguém interessante. A conversa continuou no dia seguinte.|Dançou com alguém que pisava no pé e ria disso. Marcaram de se ver de novo.|Uma conversa na fila do banheiro virou a melhor parte da noite, e um número novo no celular.]",
-      "repete": "[Mais um número novo no celular.|De novo, a conversa rendeu.]",
+      "repete": "[Mais um número novo no celular.|De novo, a conversa rendeu.|Alguém riu da sua pior piada, e isso já diz muito.|Saíram do lugar juntos e pararam para comer pastel às três da manhã.|Trocaram contato e, no dia seguinte, os dois mandaram mensagem ao mesmo tempo.]",
       "efeitos": { "felicidade": 1.2, "qualidades": { "paquera": 1 } }
     },
     "fracasso": {
       "texto": "[Voltou para casa sozinh{o|a}, com o pé doendo e uma história boa para contar.|Ninguém interessante, mas a música estava boa.|A conversa mais longa da noite foi com o segurança.]",
-      "repete": "[Sozinh{o|a} de novo, com outra história.|Voltou sozinh{o|a} outra vez.|Outra noite sem par, mas com música boa.]",
+      "repete": "[Sozinh{o|a} de novo, com outra história.|Voltou sozinh{o|a} outra vez.|Outra noite sem par, mas com música boa.|Você deu o número errado sem querer e só percebeu em casa.|A pessoa mais interessante da noite estava ali para falar da ex.|Às onze você já queria a sua cama, e foi atrás dela.]",
       "efeitos": { "felicidade": -0.25 }
     }
   },
@@ -752,12 +757,12 @@
     "teste": { "atributo": "felicidade", "dificuldade": 62 },
     "sucesso": {
       "texto": "No meio da noite, a timidez cansou e foi embora. Você conversou com alguém por horas.",
-      "repete": "A timidez cedeu de novo.",
+      "repete": "[A timidez cedeu de novo.|Você falou primeiro, e a voz só tremeu na segunda palavra.|Desta vez, foi a outra pessoa que ficou sem graça.]",
       "efeitos": { "felicidade": 1, "qualidades": { "paquera": 1 } }
     },
     "fracasso": {
       "texto": "[Você ficou no canto, mexendo no celular, e saiu mais cedo.|Você ensaiou três frases e não usou nenhuma.]",
-      "repete": "[O canto da festa, de novo.|Saiu cedo outra vez.]",
+      "repete": "[O canto da festa, de novo.|Saiu cedo outra vez.|Você ajudou a lavar a louça para ter com quem conversar.]",
       "efeitos": { "felicidade": -0.75 }
     }
   },
@@ -1100,12 +1105,12 @@
     "teste": { "atributo": "felicidade", "dificuldade": 55 },
     "sucesso": {
       "texto": "Conheceu alguém que ri das mesmas coisas. Sem pressa, desta vez.",
-      "repete": "Conheceu mais alguém, sem pressa.",
+      "repete": "[Conheceu mais alguém, sem pressa.|Um café virou caminhada, e a caminhada virou outro café.|Contaram um ao outro as separações, e riram nos mesmos pontos.]",
       "efeitos": { "felicidade": 1, "qualidades": { "paquera": 1 } }
     },
     "fracasso": {
       "texto": "Cada encontro lembrava por que você estava sozinh{o|a}. Melhor assim, por enquanto.",
-      "repete": "Ainda não era a hora.",
+      "repete": "[Ainda não era a hora.|Você passou a noite comparando, e percebeu.|A pessoa era ótima. Você voltou para casa aliviad{o|a} por estar em casa.]",
       "efeitos": { "felicidade": -0.5 }
     }
   },
@@ -1155,17 +1160,18 @@
         { "texto": "[um projeto que ninguém queria|um serviço com prazo impossível|uma consultoria para um cliente famoso por não pagar|um cliente de fora que só fala por e-mail|um serviço que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo]" }
       ],
       "de_novo": [
-        { "se": { "idade": { "max": 29 } }, "texto": "[Deu certo de novo, e o seu nome começou a circular.|De novo, o pagamento caiu no prazo.|Outra vez, deu certo; o portfólio agradece.]" },
-        { "se": { "idade": { "max": 39 } }, "texto": "[Deu certo de novo.|Outra vez, deu certo, e veio indicação junto.|De novo, entregue e pago.]" },
-        { "se": { "idade": { "max": 49 } }, "texto": "[Deu certo de novo; a essa altura, o cliente já te procura.|Mais um trabalho grande entregue.|De novo, o pagamento caiu sem cobrança.]" },
-        { "se": { "idade": { "max": 59 } }, "texto": "[Deu certo outra vez, com a experiência fazendo metade do serviço.|De novo, cliente satisfeito e conta paga.|Mais um, com a calma de quem já viu de tudo.]" },
-        { "texto": "[Ainda dá conta: deu certo outra vez.|Deu certo de novo, e o cliente pediu para você não se aposentar.|Mais um entregue, no seu ritmo.]" }
+        { "se": { "idade": { "max": 29 } }, "texto": "[Deu certo de novo, e o seu nome começou a circular.|De novo, o pagamento caiu no prazo.|Outra vez, deu certo; o portfólio agradece.|Entregou, recebeu e dormiu catorze horas.|O cliente pagou e pediu o seu contato para um primo.|Ficou melhor que o anterior, e você sabe por quê.]" },
+        { "se": { "idade": { "max": 39 } }, "texto": "[Deu certo de novo.|Outra vez, deu certo, e veio indicação junto.|De novo, entregue e pago.|O cliente pagou adiantado, o que assustou todo mundo.|Terminou uma semana antes, e você não contou para ninguém.|Pagaram direitinho, com nota fiscal e tudo.|Saiu do papel e saiu bem feito.]" },
+        { "se": { "idade": { "max": 49 } }, "texto": "[Deu certo de novo; a essa altura, o cliente já te procura.|Mais um trabalho grande entregue.|De novo, o pagamento caiu sem cobrança.|Você cobrou caro, e ninguém piscou.|Metade do serviço foi dizer ao cliente o que ele não precisava.|Ficou pronto numa quinta, e a sexta foi toda sua.|O concorrente ligou para dar parabéns, a contragosto.]" },
+        { "se": { "idade": { "max": 59 } }, "texto": "[Deu certo outra vez, com a experiência fazendo metade do serviço.|De novo, cliente satisfeito e conta paga.|Mais um, com a calma de quem já viu de tudo.|Um rapaz da equipe anotou tudo o que você disse, até a piada.|Você resolveu em uma tarde o que tinha travado três meses.|O cliente quis assinar o próximo antes de pagar este.]" },
+        { "se": { "marcas": ["aposentado"] }, "texto": "[Aposentadoria no nome, trabalho entregue na mão do cliente.|Deu certo, e em casa perguntaram de novo para que serve a aposentadoria.|Mais um entregue, no seu ritmo.|O cliente nem sabia que você tinha se aposentado.]" },
+        { "texto": "[Ainda dá conta: deu certo outra vez.|Deu certo de novo, e o cliente pediu para você não se aposentar.|Mais um entregue, no seu ritmo.|Você recusou o prazo deles, deu o seu e cumpriu.]" }
       ],
       "calote": [
-        { "se": { "idade": { "max": 29 } }, "texto": "[Calote outra vez.|De novo, o cliente sumiu.|Calote de novo, e sem adiantamento.]" },
-        { "se": { "idade": { "max": 44 } }, "texto": "[Calote de novo; o contrato devia ter sido mais claro.|Outra vez, o pagamento não veio inteiro.|De novo, metade do dinheiro ficou pelo caminho.]" },
-        { "se": { "idade": { "max": 59 } }, "texto": "[Calote outra vez, e na sua idade isso já não surpreende.|De novo, o cliente sumiu, e o advogado custa mais que a dívida.|Mais um calote para a coleção.]" },
-        { "texto": "[Calote de novo. Você já conta com isso.|Outra vez, o cliente sumiu; a experiência não protege de tudo.]" }
+        { "se": { "idade": { "max": 29 } }, "texto": "[Calote outra vez.|De novo, o cliente sumiu.|Calote de novo, e sem adiantamento.|O número do cliente agora cai na caixa postal.|Pagaram metade e chamaram de parceria.]" },
+        { "se": { "idade": { "max": 44 } }, "texto": "[Calote de novo; o contrato devia ter sido mais claro.|Outra vez, o pagamento não veio inteiro.|De novo, metade do dinheiro ficou pelo caminho.|O cliente adorou, elogiou e sumiu.|A empresa do cliente fechou antes da última parcela.|Mudaram o pedido quatro vezes e não pagaram nenhuma.]" },
+        { "se": { "idade": { "max": 59 } }, "texto": "[Calote outra vez, e na sua idade isso já não surpreende.|De novo, o cliente sumiu, e o advogado custa mais que a dívida.|Mais um calote para a coleção.|O sócio do cliente jura que o outro sócio pagou.|Ofereceram um consórcio no lugar do dinheiro.]" },
+        { "texto": "[Calote de novo. Você já conta com isso.|Outra vez, o cliente sumiu; a experiência não protege de tudo.|O cliente disse que pagaria na segunda, sem dizer de que ano.]" }
       ]
     },
     "sucesso": {
@@ -1196,9 +1202,9 @@
         { "texto": "Você juntou o que deu," }
       ],
       "volta": [
-        { "se": { "idade": { "max": 25 } }, "texto": "[Repetiu o roteiro da outra vez, e ele ainda era bom.|O mesmo caminho, outra vez, e com mais amigos.]" },
-        { "se": { "idade": { "max": 39 } }, "texto": "[Voltou ao mesmo lugar, que fingiu lembrar de você.|O roteiro de sempre, agora com protetor solar e seguro-viagem.|Repetiu o destino, e dessa vez sobrou dinheiro para a volta.]" },
-        { "texto": "[O mesmo caminho da juventude, mais devagar e com mais histórias.|Repetiu a viagem antiga e descobriu que quem mudou foi você.|Refez a viagem de antigamente, com seguro e remédio de pressão na mochila.]" }
+        { "se": { "idade": { "max": 25 } }, "texto": "[Repetiu o roteiro da outra vez, e ele ainda era bom.|O mesmo caminho, outra vez, e com mais amigos.|Perdeu o ônibus certo, pegou o errado e conheceu a melhor cidade da viagem.]" },
+        { "se": { "idade": { "max": 39 } }, "texto": "[Voltou ao mesmo lugar, que fingiu lembrar de você.|O roteiro de sempre, agora com protetor solar e seguro-viagem.|Repetiu o destino, e dessa vez sobrou dinheiro para a volta.|Dormiu em rede, em chão e num quarto com ar, e do ar você não se arrependeu.]" },
+        { "texto": "[O mesmo caminho da juventude, mais devagar e com mais histórias.|Repetiu a viagem antiga e descobriu que quem mudou foi você.|Refez a viagem de antigamente, com seguro e remédio de pressão na mochila.|No albergue, perguntaram se você era {o professor|a professora} da turma. Você deu nota para todo mundo.|Trocou três cachoeiras por uma varanda, e a viagem ficou melhor.]" }
       ]
     },
     "sucesso": {
@@ -1208,7 +1214,7 @@
     },
     "fracasso": {
       "texto": "[Na fronteira com a Bolívia, uma intoxicação alimentar e um pronto-socorro de plantão.|No meio da Chapada, uma mala perdida e um tornozelo torcido.|Num ônibus quebrado na serra, dois dias de espera e uma gripe.] Mesmo assim, valeu a história.",
-      "repete": "[Deu errado de novo, e rendeu outra história.|Outra viagem torta, outra história.]",
+      "repete": "[Deu errado de novo, e rendeu outra história.|Outra viagem torta, outra história.|A mochila foi parar em outra cidade e voltou três semanas depois de você.|Choveu os doze dias. No décimo, você já conhecia a cozinheira da pousada pelo apelido.]",
       "efeitos": { "saude": -4, "felicidade": 0.5 }
     }
   },

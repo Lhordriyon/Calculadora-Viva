@@ -51,14 +51,37 @@ export function primeiroInedito(e: EstadoVida, textos: readonly string[]): strin
   return textos.find((t) => frasesDe(t).every((f) => !vezes.has(f))) ?? textos[0]!;
 }
 
+/** Esta vida já leu todas as frases do texto. O que traz número é informação nova: o valor e o ano são outros. */
+export function tudoLido(e: EstadoVida, texto: string): boolean {
+  if (/\d/.test(texto)) return false;
+  const vezes = vezesDe(e);
+  const fs = frasesDe(texto);
+  return fs.length > 0 && fs.every((f) => vezes.has(f));
+}
+
+const ORDINAL_DA_VEZ = ['segunda', 'terceira', 'quarta', 'quinta', 'sexta', 'sétima', 'oitava', 'nona', 'décima'];
+/**
+ * O que quem joga faz de novo sem frase nova para contar: uma linha curta que lembra a vez anterior ("Pediu conselho a
+ * Gustavo, como aos 31."), em vez da mesma cena palavra por palavra (I-522). `anos` são as idades desta mesma história,
+ * com a de agora; com outra pessoa é a primeira vez, e a linha não diz "de novo".
+ */
+export function linhaDeVolta(e: EstadoVida, fez: string, anos: readonly number[]): string {
+  if (anos.length < 2) return `${fez}.`;
+  const vezes = vezesDe(e);
+  const jeitos = [`${fez}, de novo.`, `${fez}, outra vez.`, `${fez}, como aos ${anos.at(-2)}.`];
+  const n = anos.length;
+  return jeitos.find((t) => frasesDe(t).every((f) => !vezes.has(f))) ?? `${fez}, pela ${ORDINAL_DA_VEZ[n - 2] ?? `${n}ª`} vez.`;
+}
+
 /**
  * O remate já lido não se repete: a ação que quem joga faz todo ano perde, do fim para o começo, as frases que esta vida
- * já leu, e fica o que aconteceu ("Você sentou para conversar com Ana."). A primeira frase fica sempre.
+ * já leu, e fica o que aconteceu ("Você sentou para conversar com Ana."). A primeira frase fica sempre, e a que diz o que
+ * quem joga fez também: sem ela, sobrava só "José perguntou se estava tudo bem" (I-522).
  */
 export function semRemateVelho(e: EstadoVida, texto: string): string {
   const vezes = vezesDe(e);
   const partes = texto.split(/(?<=[.!?”"])\s+/);
-  const lida = (f: string): boolean => f.length >= LETRAS && (vezes.get(semNomes(f)) ?? 0) > 0;
+  const lida = (f: string): boolean => f.length >= LETRAS && !/(?<!\p{L})vocês?(?!\p{L})/iu.test(f) && (vezes.get(semNomes(f)) ?? 0) > 0;
   while (partes.length > 1 && lida(partes.at(-1)!)) partes.pop();
   return partes.join(' ');
 }

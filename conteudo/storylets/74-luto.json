@@ -100,8 +100,8 @@
         "resumo": "dividiu com a família as coisas de {ator.quem}",
         "costume": "presente",
         "resultado": {
-          "texto": "Ninguém quis a louça boa, e todo mundo quis a mesma foto. Tiraram cópia.",
-          "repete": "A mesma mesa, com uma cadeira a menos.",
+          "texto": "[Ninguém quis a louça boa, e todo mundo quis a mesma foto. Tiraram cópia.|Cada um escolheu uma coisa e explicou por quê. Ninguém explicou direito.|O rádio foi para quem consertava, a panela para quem cozinhava, e o caderno de contas, ninguém teve coragem de levar.|Sobrou um molho de chaves que não abria porta nenhuma. Repartiram as chaves.]",
+          "repete": "[A mesma mesa, com uma cadeira a menos.|Desta vez, a partilha foi rápida: todo mundo já sabia o que dói levar.|Dividiram tudo em uma tarde e ficaram até de noite.]",
           "efeitos": { "felicidade": 1, "irmao.vinculo": 6, "mae.vinculo": 4, "pai.vinculo": 4 }
         }
       },
