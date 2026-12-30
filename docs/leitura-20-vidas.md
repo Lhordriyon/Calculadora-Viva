@@ -6,7 +6,7 @@
 - **Peso das causas:** 20 quebram a história, 95 incomodam e 37 são detalhes.
 - **As três mais graves:** o bebê recém-nascido que fala (5 vidas); quem foi condenado, ou recusou a eleição, continua se elegendo (3 vidas); a adoção que nunca chega para quem mora fora (2 vidas).
 
-Este é um retrato parcial: a leitura das outras vidas continua e pode juntar causas novas ou mudar os números.
+Este é um retrato parcial. O plano era ler 100 vidas, e a leitura parou nas 20 primeiras. O lote seguinte, de 40, foi interrompido antes de entregar qualquer achado, e nada dele entrou aqui.
 
 ## Como foi feito
 
