@@ -546,7 +546,7 @@
         "min": 25000
       }
     },
-    "texto": "Você subiu na calçada. Devagar, sem ninguém perto, e a única vítima foi uma lixeira. Mas {ator} estava no banco do lado e não disse nada até em casa.",
+    "trechos": {"caminho": [{"se": {"marcas": ["memoria_falha"]}, "texto": "Você errou a entrada da própria rua e, na volta, subiu na calçada."}, {"texto": "Você subiu na calçada."}], "exame": [{"se": {"marcas": ["memoria_falha"]}, "texto": "Passou raspando. Na saída, a examinadora perguntou o endereço, e você leu na etiqueta da carteira."}, {"texto": "Passou no exame com a melhor nota do dia. A examinadora tinha setenta e um."}]}, "texto": "{caminho} Devagar, sem ninguém perto, e a única vítima foi uma lixeira. Mas {ator} estava no banco do lado e não disse nada até em casa.",
     "resumo": "subiu na calçada com o carro",
     "escolhas": [
       {
@@ -586,7 +586,7 @@
           "dificuldade": 58
         },
         "sucesso": {
-          "texto": "Passou no exame com a melhor nota do dia. A examinadora tinha setenta e um.",
+          "texto": "{exame}",
           "efeitos": {
             "felicidade": 3,
             "ator.vinculo": -2
@@ -1702,6 +1702,45 @@
             ],
             "felicidade": 1.5
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_escova_a_mais",
+    "onde": "qualquer",
+    "idade": [67, 97],
+    "peso": 5500,
+    "tensao": 2,
+    "condicoes": { "marcas": ["amor_tardio"], "semMarcas": ["casado", "casa_de_idosos"] },
+    "texto": "Tem uma escova de dentes a mais no seu banheiro desde março. Ninguém falou dela. Hoje apareceu também um travesseiro, desses altos, que não é seu.",
+    "resumo": "viu o amor da velhice chegar com um travesseiro",
+    "escolhas": [
+      {
+        "texto": "Abrir uma gaveta",
+        "resumo": "abriu uma gaveta para o amor da velhice",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você tirou de lá as pilhas velhas e os manuais. No domingo, a gaveta já tinha três camisas, um remédio de pressão e um rádio que só pega uma estação.",
+          "efeitos": { "felicidade": 6, "dinheiro": -300 }
+        }
+      },
+      {
+        "texto": "Combinar: cada um na sua casa",
+        "resumo": "quis o amor da velhice, mas cada um na sua casa",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Quarta na sua, sábado na outra. Vocês chegam de banho tomado e vão embora antes de brigar pela louça. O travesseiro ficou.",
+          "efeitos": { "felicidade": 3, "saude": 2 }
+        }
+      },
+      {
+        "texto": "Perguntar o que significa aquilo",
+        "resumo": "perguntou o que um travesseiro queria dizer",
+        "costume": "calado",
+        "resultado": {
+          "texto": "\"É um travesseiro\", ouviu. Vocês riram até doer, e ninguém respondeu à pergunta. A escova continua lá.",
+          "efeitos": { "felicidade": 2, "inteligencia": 2 }
         }
       }
     ]

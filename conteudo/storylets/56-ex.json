@@ -39,7 +39,7 @@
           "efeitos": { "ator.vinculo": 10, "felicidade": 2 }
         },
         "fracasso": {
-          "texto": "{ator} foi na viagem, mas não quis tentar, {porque}. Na volta, pediu para descer duas quadras antes de casa, e não era pela vaga.",
+          "texto": "{ator} foi na viagem, mas não quis tentar, {porque}. Na volta, pediu para descer duas quadras antes de casa, e não era pela vaga. Acabou ali, no meio-fio.",
           "resumo": "tentou salvar o namoro com {ator} e terminou mesmo assim",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 16, "felicidade": -6 }
         }

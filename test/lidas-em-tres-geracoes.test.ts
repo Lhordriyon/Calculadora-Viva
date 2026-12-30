@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { beneficioDe } from '../src/motor/campos.ts';
 import { valorDoPedido } from '../src/motor/decisao.ts';
+import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
 import { somarQualidade } from '../src/motor/livro.ts';
 import { jaConcorreu } from '../src/motor/poder.ts';
 import { atende } from '../src/motor/condicoes.ts';
@@ -73,3 +74,29 @@ describe('três gerações lidas inteiras (I-491)', () => {
     expect(conferidas).toBe(3);
   });
 });
+
+it('a concorrência que veio com a herança não chega como gente nova (I-494)', () => {
+  let vistas = 0;
+  const r = criarRng(494);
+  for (let semente = 1; semente <= 60 && vistas < 2; semente++) {
+    let e = nascer(c, { semente, ano: 2026 });
+    const jogar = (): void => {
+      while (e.vivo) {
+        if (e.pendente) escolher(e, c, decidir('aleatoria', e, c, r));
+        else avancarAno(e, c);
+      }
+    };
+    jogar();
+    if (!Object.values(e.entidades).some((x) => x.tipo === 'empresa')) continue;
+    if (!herdeiroPossivel(e, c)) continue;
+    e = continuarComoHerdeiro(e, c);
+    const desde = e.ano;
+    jogar();
+    for (const h of e.historico.filter((x) => x.ref === 'regra:rival_chegou')) {
+      const rival = Object.values(e.entidades).find((x) => x.tipo === 'empresa' && h.texto.includes(x.nome));
+      if (rival?.q['fundada']) expect(rival.q['fundada'].ano).toBeGreaterThanOrEqual(desde);
+    }
+    if (e.historico.some((x) => x.texto.startsWith('A briga veio junto com a empresa.'))) vistas++;
+  }
+  expect(vistas).toBeGreaterThan(0);
+}, 120_000);
