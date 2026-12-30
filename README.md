@@ -29,6 +29,8 @@ A leitura de vinte vidas tinha deixado 95 passagens que incomodavam sem quebrar 
 - **Quem abre um negócio deixa de estar desempregado,** e a conta da casa muda junto.
 - **O apuro de quem mora fora não é o do Brasil,** e a manchete daqui não chega como se fosse de lá.
 - **Letra grande, texto inteiro.** Com a letra em 1,45, três em cada dez histórias precisavam rolar por dentro do cartão. Agora são menos de duas.
+- **A apuração do Carnaval chega.** Quem pagava para virar enredo quase nunca via o resultado do desfile.
+- **Quem nasce no passado lê o passado.** Nada de caminhão em 1873 nem cinema antes de o cinema chegar.
 - **O ano passa um pouco mais rápido.** As mesmas vidas, com cerca de 14% menos conta para o celular fazer.
 
 **O que não chegou:** o número de toques por vida continua acima da meta. A maior parte são escolhas que você quer fazer, e cortar uma delas seria tirar jogo.

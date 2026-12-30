@@ -2364,10 +2364,11 @@ Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vig�
 - **Reabrir duas perguntas no mesmo ano não é defeito.** O caçador noturno de 30/12 acusou três cenas da mesma pessoa num ano; duas eram perguntas que quem joga chamou de volta. A auditoria deixou de contar essas, e a dinastia entrou na catraca.
 - **Gráficos e mapa só leem.** A curva mostra a cena que mexeu no número; sem nenhuma, mostra o acontecimento com "No mesmo ano", e não como motivo.
 
-## Cada frase no seu lugar (30/12/2026, I-522 a I-526)
+## Cada frase no seu lugar (30/12/2026, I-522 a I-529)
 
 - **A frase repetida se conserta onde nasce.** As linhas de regra ganharam variações; as cenas ganharam trechos pelo estado. Nenhuma cena saiu.
 - **Oito anos para voltar a dizer quem é.** "Seu amigo Paulo" volta quando a pessoa some da história por oito anos: antes disso, o nome basta.
+- **A cena se ajusta ao ano, e não o contrário.** Quando a condição certa quase nunca acontece, o texto muda conforme o estado; apertar a condição só esconde a cena (I-527).
 - **O respiro cede antes da letra.** Quem aumentou a letra do celular quer a letra grande: o cartão encolhe margem e entrelinha, nunca o texto.
 - **Velocidade só vale com a mesma história.** Cada passo foi comparado pelo resumo do livro inteiro das vidas, igual antes e depois.
 - **Dois limites pedem outra conta, e quem decide é o dono:** 30 ms por vida (hoje, cerca de 360) e 480 toques por vida (hoje, cerca de 515). Os números e a proposta estão nas I-524 e I-526; os limites ficaram como estavam.

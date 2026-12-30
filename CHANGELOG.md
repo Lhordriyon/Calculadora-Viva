@@ -6,7 +6,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ## Cada frase no seu lugar · 30/12/2026
 
-As 95 causas que "incomodam" da leitura de vinte vidas, juntadas pela raiz (I-522 a I-526). Sem cena nem mecânica nova.
+As 95 causas que "incomodam" da leitura de vinte vidas, juntadas pela raiz (I-522 a I-529). Sem cena nem mecânica nova.
 
 - **A memória das frases** (`inedito.ts`): a comparação ignora nomes e números, e a frase já lida perde para a que ainda não veio.
 - **O motor diz o que fez**: votos, perdão, mudança de cidade, parcela, licitação, carro, INSS e cargo de quem volta falam do que aconteceu (`decisao.ts`, `poder.ts`, `mudanca.ts`, `ambicoes.ts`). A resposta não repete a mágoa que a abertura acabou de contar.
@@ -18,6 +18,8 @@ As 95 causas que "incomodam" da leitura de vinte vidas, juntadas pela raiz (I-52
 - **Na cena montada, quem pede tem nome** (`demiurgo.json`): o mundo no meio da frase tirava o sujeito do pedido.
 - **O texto do evento** (`Palco.tsx`, `estilo.css › .apertado`): com a história já fora da tela, a entrelinha e as margens cedem antes de o texto rolar. A letra não muda.
 - **Tempo por vida** (`storylets.ts › comQuemCabe`, `campos.ts › comEstadoParado`): o filtro barato vem antes, e o patrimônio se soma uma vez enquanto nada muda. O livro das vidas comparadas sai igual byte a byte.
+- **A cena marcada chega no ano dela** (`diretor.ts`): a que vence hoje passa na frente da atrasada, e o validador recusa a marcada para depois do próprio prazo.
+- **A fala de época** (`mundo.json › antes`): treze trocas acabavam antes de o invento existir; o validador confere a tabela, e os epitáfios entraram nela.
 - **O teste da tentação** joga vidas até completar a prova, em vez de 120 de uma vez, que passavam do minuto na máquina do CI.
 
 ---
