@@ -1314,6 +1314,32 @@ button {
   }
 }
 
+/* A história saiu inteira e o texto ainda não coube (Palco.tsx): a entrelinha e as margens cedem antes de ele rolar. A
+   letra não muda, e as opções continuam com 48 px ou mais. */
+.cartao-evento.apertado {
+  padding-block: 10px;
+}
+
+.cartao-evento.apertado .quando {
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.cartao-evento.apertado .texto {
+  margin-bottom: 8px;
+  line-height: 1.32;
+}
+
+.cartao-evento.apertado .opcoes {
+  gap: 5px;
+}
+
+.cartao-evento.apertado .opcao {
+  min-height: 48px;
+  padding-block: 6px;
+  line-height: 1.25;
+}
+
 .opcao:active:not(:disabled) {
   border-color: var(--texto-suave);
   background: var(--superficie-2);

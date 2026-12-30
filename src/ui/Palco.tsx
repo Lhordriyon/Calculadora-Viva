@@ -72,6 +72,8 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
       const fresta = (texto ? parseFloat(getComputedStyle(texto).lineHeight) || 28 : 28) * 1.5;
       linha.style.setProperty('--min-vida', `${sobra}px`);
       linha.classList.toggle('sem-historia', sobra < fresta);
+      // A história já saiu e ainda falta: um quarto dos textos que rolavam escondia menos de uma linha. O respiro cede (I-525).
+      if (sobra < fresta && texto && texto.scrollHeight > texto.clientHeight + 1) c.classList.add('apertado');
     };
     ceder();
     const olho = new ResizeObserver(ceder);
