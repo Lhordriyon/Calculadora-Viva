@@ -283,7 +283,7 @@
       "festa": [
         { "se": { "ator.traco": "gastador" }, "texto": "A festa vai ter cascata de camarão e trinta e seis parcelas." },
         { "se": { "ator.traco": "mao_fechada" }, "texto": "A festa vai ser no salão da igreja, com salgadinho contado." },
-        { "texto": "[A festa vai ser no quintal da família, com som alugado e gambiarra de luz.|Vai ser num sábado às onze da manhã, porque à tarde o salão é de outra pessoa.|A lista começou com quarenta convidados e já está em cento e doze, sem contar crianças.|O convite tem foto dos noivos na praia, de costas, olhando o horizonte.]" }
+        { "texto": "[A festa vai ser no quintal da família, com som alugado e gambiarra de luz.|Vai ser num sábado às onze da manhã, porque à tarde o salão é de outra pessoa.|A lista começou com quarenta convidados e já está em cento e trinta, sem contar crianças.|O convite tem foto dos noivos na praia, de costas, olhando o horizonte.]" }
       ]
     },
     "texto": "[{ator} vai casar e quer você no altar, de {padrinho|madrinha}.|Casamento de {ator}. O convite de {padrinho|madrinha} é seu, e veio com o seu nome escrito à mão.|{ator} ligou rindo e chorando. Vai casar, e nem perguntou se você aceita ser {padrinho|madrinha}.] {festa}",

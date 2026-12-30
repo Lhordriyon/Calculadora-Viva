@@ -7,6 +7,7 @@
         "min": 1
       }
     },
+    "escala": { "base": "crime", "referencia": 15000, "teto": 50000000 },
     "tensao": 3,
     "trechos": {
       "quanto": [
@@ -29,6 +30,8 @@
       {
         "texto": "Contar tudo e devolver",
         "resumo": "confessou um crime antigo e devolveu o dinheiro",
+        "condicoes": { "eu.cargo": false },
+        "soSeCabe": true,
         "resultado": {
           "texto": "A escrivã digitou com dois dedos, sem levantar os olhos. No fim, perguntou se você queria água. Fazia anos que você não dormia uma noite inteira, e dormiu.",
           "efeitos": {
@@ -40,6 +43,16 @@
               "corrupto"
             ]
           }
+        }
+      },
+      {
+        "texto": "Contar tudo, devolver e subir à tribuna",
+        "resumo": "confessou um crime no meio do mandato e devolveu o dinheiro",
+        "condicoes": { "eu.cargo": true },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Você leu a confissão em voz alta, no microfone. No plenário, as cadeiras em volta da sua ficaram vazias. Na padaria, um senhor apertou a sua mão e não disse nada.",
+          "efeitos": { "eu.rastro": -100, "dinheiro": -15000, "eu.popularidade": -20, "eu.influencia": -8, "felicidade": 1, "removerMarcas": ["corrupto"] }
         }
       },
       {
@@ -63,7 +76,7 @@
           "texto": "O juiz leu a sentença em quatro minutos. Prestação de serviço numa creche, por dois anos, e o seu nome num papel que qualquer pessoa pode pedir. Você aprendeu a trocar fralda.",
           "efeitos": {
             "eu.rastro": -100,
-            "dinheiro": -25000,
+            "dinheiro": -15000,
             "eu.popularidade": -12,
             "felicidade": -6,
             "eu.nome_no_oficio": -10,
@@ -195,6 +208,7 @@
   },
   {
     "id": "o_carro_branco_na_esquina",
+    "escala": { "base": "crime", "referencia": 9000, "teto": 50000000 },
     "idade": [
       20,
       95
@@ -251,7 +265,7 @@
   {
     "id": "o_relogio_que_anda_devagar",
     "idade": [22, 80],
-    "peso": 60,
+    "peso": 1500,
     "epoca": [1955, 2045],
     "condicoes": { "patrimonio": { "max": 300000 }, "renda": { "min": 9000 }, "eu.rastro": { "max": 5 } },
     "texto": "Um homem de colete tocou a campainha e ofereceu um serviço que não está em panfleto nenhum: o relógio da luz passa a andar mais devagar. \"Metade da rua já fez\", disse, olhando para a outra metade.",

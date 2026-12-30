@@ -1,21 +1,16 @@
 [
   {
     "id": "trabalhar_para_que", "peso": 700,
-    "idade": [
-      18,
-      24
-    ],
+    "idade": [18, 29],
     "marco": true,
     "condicoes": {
       "patrimonio": {
-        "min": 20000000
+        "min": 5000000
       },
       "renda": {
         "max": 0
       },
       "semMarcas": [
-        "cursando",
-        "formado",
         "concurseiro",
         "profissional",
         "influencer"

@@ -98,11 +98,12 @@ describe('quem governa empurra o crescimento na direção certa', () => {
 });
 
 describe('o trabalho reage ao mundo', () => {
-  function demissoes(setor: string, fase: 'normal' | 'crise', servidor = false): number {
+  function demissoes(setor: string, fase: 'normal' | 'crise', servidor = false, comChefe = true): number {
     let n = 0;
     for (let i = 0; i < 2000; i++) {
       const e = adulto(setor, fase, misturar(3, i));
       if (servidor) ganhar(e, [], 'eu', 'servidor', null);
+      else if (comChefe) ganhar(e, [], 'eu', 'clt', null);
       e.rng = criarRng(misturar(17, i));
       regraDoTrabalho(e, c, momentoTipico(fase), []);
       const item = e.agenda.find((a) => a.evento === 'demissao');
@@ -120,6 +121,8 @@ describe('o trabalho reage ao mundo', () => {
     expect(normal).toBeGreaterThan(10);
     expect(crise).toBeGreaterThan(2 * normal);
     expect(demissoes('construcao', 'crise', true)).toBe(0);
+    // Sem chefe, ninguém demite: o pedreiro por conta sente a crise na renda (I-492).
+    expect(demissoes('construcao', 'crise', false, false)).toBe(0);
   });
 
   it('o salário anda com o setor e com a fase', () => {

@@ -1263,7 +1263,7 @@
       "conquista": {"texto": "No primeiro dia no palácio, você sentou na cadeira, olhou a mesa enorme e pensou na escola pública, no caixote de feira, no microfone que chiava. O país agora é responsabilidade sua.", "resumo": "realizou o sonho de chegar ao topo do país"},
       "nemComecou": "Quarenta anos discutindo com o jornal das oito, e nenhuma candidatura. O jornal nunca respondeu, e você nunca deixou de ter razão.",
       "aCaminho": {"eu.cargo": ["vereador", "prefeito", "deputado_estadual", "deputado_federal", "governador", "senador"]},
-      "vencido": {"texto": "Quarenta anos depois daquela noite no chão do quarto, o palácio ficou para outro. Você ainda acha que governaria melhor, e talvez tenha razão.", "resumo": "viu o sonho do palácio ficar para outro"},
+      "vencido": {"texto": "Muitos anos depois daquela noite no chão do quarto, o palácio ficou para outro. Você ainda acha que governaria melhor, e talvez tenha razão.", "resumo": "viu o sonho do palácio ficar para outro"},
       "desistencia": {"texto": "Você largou a política. Os amigos da época ainda ligam em ano de eleição, e você deixa tocar.", "resumo": "desistiu do sonho de governar o país"}
     },
     {

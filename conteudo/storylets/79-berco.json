@@ -489,7 +489,7 @@
       20,
       42
     ],
-    "peso": 60,
+    "peso": 200,
     "tipo": "npc",
     "ator": [
       "amor"
@@ -565,7 +565,7 @@
       15,
       65
     ],
-    "peso": 2500,
+    "peso": 4000,
     "texto": "O bebê da casa ao lado parou de chorar, e isso é pior. A moça da saúde passou na rua ontem e deixou uma colherinha de duas pontas: uma mede o açúcar, a outra, o sal. A mãe está com ela na mão e não sabe ler o papel.",
     "resumo": "acudiu o bebê da casa ao lado com a colherinha do soro",
     "escolhas": [

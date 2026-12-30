@@ -297,9 +297,10 @@ export function anoDasConcorrentes(e: EstadoVida, c: Conteudo, fase: Momento, re
 /**
  * O mercado tem tamanho (o que o país compra do setor): se, depois do ano de todas, a clientela das empresas do setor
  * passa dele, quem cede é a concorrente (a de fora), na proporção da clientela de cada uma; só no que ainda sobrar, as
- * do grupo. Sem isso, a concorrente que cresceu depois das do grupo deixava o setor com mais clientes que o país.
+ * do grupo. Sem isso, a concorrente que cresceu depois das do grupo deixava o setor com mais clientes que o país. Vale também depois que quem joga vende a última empresa: as de fora ficam,
+ * e o país que encolhe encolhe para elas (I-496).
  */
-function caberNoMercado(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
+export function caberNoMercado(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const porSetor = new Map<string, Entidade[]>();
   for (const x of Object.values(e.entidades)) {
     if (x.tipo !== 'empresa' || x.vivo === false || !((x.n['demanda'] ?? 0) > 0)) continue;

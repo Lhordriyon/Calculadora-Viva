@@ -1364,7 +1364,7 @@
           "ajuste": 0.2
         },
         "sucesso": {
-          "texto": "[Foram oitocentas portas e dois cachorros que não gostaram de você. Na apuração, faltava uma urna, e era a da sua rua. Eleit{o|a}.|Você tomou café em cento e doze cozinhas e não recusou nenhum. Ganhou a cadeira e uma gastrite. Eleit{o|a}.|Numa das portas, uma senhora pediu um ônibus que passasse antes das seis. Você anotou na mão, e ganhou com a mão ainda manchada. Eleit{o|a}.]",
+          "texto": "[Foram oitocentas portas e dois cachorros que não gostaram de você. Na apuração, faltava uma urna, e era a da sua rua. Eleit{o|a}.|Você tomou café em oitenta e sete cozinhas e não recusou nenhum. Ganhou a cadeira e uma gastrite. Eleit{o|a}.|Numa das portas, uma senhora pediu um ônibus que passasse antes das seis. Você anotou na mão, e ganhou com a mão ainda manchada. Eleit{o|a}.]",
           "efeitos": {
             "felicidade": 8
           }

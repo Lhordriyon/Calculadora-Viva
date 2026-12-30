@@ -44,7 +44,7 @@
     "ator": ["mae", "pai"],
     "preferir": "+ator.dinheiro",
     "idade": [18, 34],
-    "peso": 8,
+    "peso": 40,
     "condicoes": { "ator.dinheiro": { "min": 300000 }, "patrimonio": { "max": 5000 }, "ator.vinculo": { "min": 30 }, "algumaMarca": ["privacao", "nome_sujo", "sorriso_fechado"], "semMarcas": ["ator.rompido", "ator.ausente"] },
     "tensao": 2,
     "afinidade": "ajuda",

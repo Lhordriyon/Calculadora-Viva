@@ -383,7 +383,7 @@
     ]
   },
   {
-    "id": "vo_partiu", "peso": 40,
+    "id": "vo_partiu", "peso": 150,
     "tipo": "npc",
     "ator": ["avo"],
     "idade": [5, 110],

@@ -18,7 +18,7 @@
       "onde_ele_estava": [
         { "se": { "idade": { "max": 15 } }, "texto": "[A redação era sobre a família. Você escreveu {ator} no presente, e a professora não corrigiu.|No meio do recreio, alguém riu igual a {ator}, e você foi sentar no banheiro.]" },
         { "se": { "ator.vinculo": { "max": 45 } }, "texto": "[Num domingo, alguém na rua andava igual a {ator}. Você apertou o passo para alcançar, e não era.|Num domingo, você achou uma mensagem de {ator} que nunca respondeu. Eram duas linhas.]" },
-        { "texto": "[Domingo, fila do mercado. Tocou a música de {ator}, e você largou o carrinho no corredor do arroz.|Num domingo qualquer, você pôs um prato a mais na mesa: o de {ator}. Ficou olhando para ele até a comida esfriar.|Você foi ligar para contar uma novidade a {ator}. O dedo já estava no nome.|Achou um bilhete de {ator} dentro de um livro, marcando a página trinta. Você nunca soube se era para você.]" }
+        { "texto": "[Domingo, fila do mercado. Tocou a música de {ator}, e você largou o carrinho no corredor do arroz.|Num domingo qualquer, você pôs um prato a mais na mesa: o de {ator}. Ficou olhando para ele até a comida esfriar.|Você foi ligar para contar uma novidade a {ator}. O dedo já estava no nome.|Você achou um bilhete de {ator} dentro de um livro, marcando a página trinta. Você nunca soube se era para você.]" }
       ]
     },
     "texto": "{onde_ele_estava} [O luto que você adiou tinha guardado o lugar na fila.|Fazia tempo. Para o luto, fazia uma semana.|Você tinha deixado para sentir depois. Era agora o depois.]",

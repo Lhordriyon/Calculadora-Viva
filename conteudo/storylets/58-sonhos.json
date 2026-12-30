@@ -78,6 +78,8 @@
       {
         "texto": "Uma casa cheia: filhos, cachorro e Natal barulhento",
         "resumo": "sonhou com uma casa cheia de família",
+        "condicoes": { "semMarcas": ["sem_filhos"] },
+        "soSeCabe": true,
         "resultado": {
           "texto": "Você contou de cabeça quantas cadeiras cabem numa mesa de domingo. Vai precisar de uma mesa maior.",
           "efeitos": {

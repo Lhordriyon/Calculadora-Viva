@@ -81,7 +81,7 @@
       1932,
       1935
     ],
-    "peso": 2500,
+    "peso": 5000,
     "condicoes": {
       "genero": "f"
     },
@@ -166,7 +166,7 @@
       1932,
       1936
     ],
-    "peso": 8900,
+    "peso": 13000,
     "condicoes": {
       "genero": "m",
       "mae.vivo": true

@@ -50,7 +50,7 @@ describe('a conta do tamanho de quem paga', () => {
   });
 
   it('a condição de dinheiro sobe junto com o preço, e nunca fecha a porta de quem já entrava', () => {
-    for (const s of c.storylets.filter((x) => x.escala && x.escala.base !== 'empresa')) {
+    for (const s of c.storylets.filter((x) => x.escala && x.escala.base !== 'empresa' && x.escala.base !== 'crime')) {
       for (const tem of [0, 1e4, 1e6, 1e9, 1e12, 6e13]) {
         const e = com(tem);
         const maior = naEscala(s, escalaDe(e, s));

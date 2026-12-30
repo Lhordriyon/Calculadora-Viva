@@ -379,17 +379,19 @@ interface MarcoDoGrupo {
   id: string;
   /** Dourado: o topo do que um grupo chega a ser. */
   ouro?: boolean;
+  /** A história que o marco destrava, com ele de causa: solta no sorteio, ela perdia a vez para o império inteiro (I-496). */
+  historia?: string;
 }
 
 /** Os marcos do grupo (qualidades de quem joga, uma vez por vida). */
 export const MARCOS_DO_GRUPO: readonly MarcoDoGrupo[] = [
-  { id: 'grupo_mil' },
-  { id: 'grupo_dez_mil' },
+  { id: 'grupo_mil', historia: 'a_avenida_com_o_seu_nome' },
+  { id: 'grupo_dez_mil', historia: 'o_sindicato_dos_dez_mil' },
   { id: 'grupo_cem_mil' },
   { id: 'grupo_um_milhao', ouro: true },
-  { id: 'milesimo_do_mercado' },
+  { id: 'milesimo_do_mercado', historia: 'o_ministro_liga' },
   { id: 'centesimo_do_mercado', ouro: true },
-  { id: 'grupo_la_fora' },
+  { id: 'grupo_la_fora', historia: 'o_logo_no_aeroporto' },
   { id: 'entre_as_maiores' },
   { id: 'a_maior_do_pais', ouro: true },
 ];
@@ -456,6 +458,7 @@ export function marcosDoGrupo(e: EstadoVida, c: Conteudo): void {
   }
   if (marcos.length === 0) return;
   const causa = causaDaRiqueza(e, 'cima', 40, 1, doGrupo);
+  let espera = 1;
   for (const m of marcos) {
     const def = MARCOS_DO_GRUPO.find((x) => x.id === m.id)!;
     const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `porte:${def.ouro ? 'marco' : 'marco_menor'}:${m.id}`, texto: m.texto, resumo: m.resumo, ...(causa !== null ? { causas: [causa] } : {}) });
@@ -463,6 +466,13 @@ export function marcosDoGrupo(e: EstadoVida, c: Conteudo): void {
     ganhar(e, r, 'eu', m.id, entrada.id, 'grupo');
     if (m.tambem) ganhar(e, r, 'eu', m.tambem, entrada.id, 'grupo');
     lancar(e, entrada, r);
+    for (const id of [m.id, m.tambem]) {
+      const historia = MARCOS_DO_GRUPO.find((x) => x.id === id)?.historia;
+      if (!historia || !c.porId.has(historia) || e.agenda.some((a) => a.evento === historia)) continue;
+      // Dois marcos no mesmo ano contam uma história de cada vez.
+      e.agenda.push({ evento: historia, ano: e.ano + espera, origem: entrada.id });
+      espera += 2;
+    }
   }
 }
 

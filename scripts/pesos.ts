@@ -49,7 +49,8 @@ const PASTA = new URL('../conteudo/storylets/', import.meta.url);
 /** As cenas que o sorteio do ano escolhe: as marcadas, as ações, os marcos e as que têm a vez própria não disputam por peso. */
 const sorteada = (s: Storylet): boolean => (s.tipo === undefined || s.tipo === 'evento') && !s.apenasAgendado && !s.marco && (s.situacao === undefined || s.situacao === 'negocio' || s.situacao === 'posses');
 
-const doPassado = (s: Storylet): boolean => (s.epoca?.[1] ?? 9999) < 2026;
+/** Quem nasce em 2026 não chega à idade da cena dentro da época dela: ela só existe para quem nasceu antes (I-496). */
+const doPassado = (s: Storylet): boolean => (s.epoca?.[1] ?? 9999) < 2026 + (s.idade?.[0] ?? 0);
 
 type Conta = Record<string, [coube: number, veio: number]>;
 

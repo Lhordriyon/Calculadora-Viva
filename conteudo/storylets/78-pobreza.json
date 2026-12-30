@@ -413,7 +413,7 @@
     "peso": 160,
     "condicoes": {
       "classe_origem": {
-        "max": 3
+        "max": 2
       },
       "patrimonio": {
         "max": 8000

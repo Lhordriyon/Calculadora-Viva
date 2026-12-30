@@ -428,7 +428,7 @@
     "situacao": "tristeza",
     "idade": [20, 85],
     "peso": 6,
-    "condicoes": { "felicidade": { "max": 48 } },
+    "condicoes": { "felicidade": { "max": 48 }, "semMarcas": ["republica_de_velhos", "casa_de_idosos", "mora_com_filho"] },
     "texto": "A louça tem três dias. Você olha para ela do sofá, e ela olha para você. O telefone tocou duas vezes. Você sabia quem era e não levantou.",
     "resumo": "deixou a louça na pia por três dias",
     "escolhas": [
@@ -907,18 +907,10 @@
     "onde": "qualquer",
     "idade": [18, 50],
     "condicoes": { "semMarcas": ["tatuagem_do_amor"] },
-    "peso": 160,
+    "peso": 2500,
     "texto": "Você está decidid{o|a} a fazer uma tatuagem. Já escolheu o estúdio; falta escolher o que vai ficar na sua pele para sempre.",
     "resumo": "decidiu fazer uma tatuagem",
     "escolhas": [
-      {
-        "texto": "Uma frase em latim",
-        "resumo": "tatuou uma frase em latim",
-        "resultado": {
-          "texto": "Uma frase linda que você jura saber traduzir. O tatuador ficou com dó de corrigir.",
-          "efeitos": { "felicidade": 2, "aparencia": 1 }
-        }
-      },
       {
         "texto": "O nome de quem você ama",
         "resumo": "tatuou o nome de {amor}",
@@ -927,6 +919,14 @@
         "resultado": {
           "texto": "O nome de {amor} em letra cursiva, no braço. {amor} amou. Sua mãe, menos.",
           "efeitos": { "felicidade": 3, "amor.vinculo": 6, "marcas": ["tatuagem_do_amor"] }
+        }
+      },
+      {
+        "texto": "Uma frase em latim",
+        "resumo": "tatuou uma frase em latim",
+        "resultado": {
+          "texto": "Uma frase linda que você jura saber traduzir. O tatuador ficou com dó de corrigir.",
+          "efeitos": { "felicidade": 2, "aparencia": 1 }
         }
       },
       {
@@ -944,7 +944,7 @@
     "onde": "qualquer",
     "idade": [20, 70],
     "condicoes": { "marcas": ["tatuagem_do_amor"], "semMarcas": ["namoro", "casado", "viuvo"] },
-    "peso": 14000,
+    "peso": 15000,
     "texto": "O nome de quem já não está na sua vida continua no seu braço, em letra cursiva. Toda vez que você pega o ônibus de manga curta, alguém pergunta.",
     "resumo": "teve que decidir o que fazer com a tatuagem do ex",
     "escolhas": [

@@ -66,6 +66,9 @@ describe('o dinheiro segue o tamanho do salário', () => {
     expect(lerCaminho(adulto(2_400_000), 'eu.beneficio')).toBe(98_000);
     const servidor = adulto(300_000);
     servidor.entidades['eu']!.q['servidor'] = marca(servidor);
+    // Quem acabou de passar no concurso se aposenta pelo INSS; com vinte anos de serviço, a pensão é a inteira (I-491).
+    expect(lerCaminho(servidor, 'eu.beneficio')).toBe(98_000);
+    servidor.entidades['eu']!.q['servidor']!.idade = 20;
     expect(lerCaminho(servidor, 'eu.beneficio')).toBe(210_000);
   });
 

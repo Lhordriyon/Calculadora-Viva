@@ -371,7 +371,7 @@
     "condicoes": { "marcas": ["carro"] }
   },
   {
-    "idade": [28, 90],
+    "idade": [28, 58],
     "texto": "Viajou [duas|três] vezes no ano e nunca teve que voltar cedo por causa de reunião de escola.",
     "condicoes": { "marcas": ["sem_filhos"] }
   },

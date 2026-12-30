@@ -276,3 +276,17 @@ describe('teste 9: a subsidiária quebra sozinha', () => {
     conferir(e);
   });
 });
+
+it('sem empresa nenhuma de quem joga, as de fora ainda cabem no país que encolheu (I-496)', () => {
+  const e = adulto(9, 1e6);
+  abrirConcorrente(e, c, [], 'tecnologia', 60, 0);
+  const x = concorrentesNoSetor(e, 'tecnologia')[0]!;
+  const mercado = partesDoMercado(e, c, 'tecnologia').reduce((t, p) => t + p.demanda, 0);
+  x.n['demanda'] = mercado * 1.1;
+  expect(conferirEstado(e, c).some((p) => p.includes('passa do que o país compra'))).toBe(true);
+  const reg: Mudanca[] = [];
+  regraDaEmpresa(e, c, momentoTipico('normal'), reg);
+  expect(empresasDe(e)).toHaveLength(0);
+  expect(conferirEstado(e, c).filter((p) => p.includes('passa do que o país compra'))).toEqual([]);
+  expect(reg.some((m) => m.c === `${x.id}.demanda`)).toBe(true);
+});

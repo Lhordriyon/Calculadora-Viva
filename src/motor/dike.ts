@@ -25,6 +25,10 @@ export function crimesDe(e: EstadoVida): { entrada: Entrada; peso: number }[] {
   return crimes;
 }
 
+/** Quanto os crimes que ainda têm rastro puseram no bolso de quem joga. */
+export const rendeuDosCrimes = (e: EstadoVida): number =>
+  crimesDe(e).reduce((s, x) => s + (x.entrada.mudancas ?? []).reduce((t, m) => t + (m.c === 'eu.dinheiro' ? Math.max(0, m.d ?? 0) : 0), 0), 0);
+
 /** A chance de a intimação chegar neste ano. */
 export const chanceDeSerPego = (e: EstadoVida): number => Math.min(DIKE.teto, DIKE.porPonto * (e.entidades['eu']?.n['rastro'] ?? 0));
 

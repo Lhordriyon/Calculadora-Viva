@@ -1051,7 +1051,7 @@
     "condicoes": { "algumaMarca": ["separado", "viuvo"], "semMarcas": ["namoro"] },
     "trechos": {
       "depois": [
-        { "se": { "marcas": ["viuvo"] }, "texto": "Com a aliança ainda na gaveta da cabeceira" },
+        { "se": { "marcas": ["viuvo"] }, "texto": "Com o outro casaco ainda atrás da porta" },
         { "texto": "Depois da separação" }
       ],
       "depois_resumo": [

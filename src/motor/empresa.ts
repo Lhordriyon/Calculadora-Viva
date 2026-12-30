@@ -36,7 +36,7 @@ import { prepararGiro } from './sisic.ts';
 import { sisicAtivo } from './mandato-sisic.ts';
 import { anoDaHolding, garantirRegistro, profundidade } from './societario.ts';
 import { fecharUnidadesDe, garantirUnidades, mudarCapacidade, moverUnidade, operarUnidade, produtivasDe, unidadesDe } from './unidades.ts';
-import { anoDasConcorrentes, mexerNaConcorrente, principalDe } from './concorrentes.ts';
+import { anoDasConcorrentes, caberNoMercado, mexerNaConcorrente, principalDe } from './concorrentes.ts';
 import { analiseDoCade, custoAdicionalDoAno } from './demonstracoes.ts';
 import { anoDosConselhos } from './governanca.ts';
 import { caixaAplicado } from './valor.ts';
@@ -679,7 +679,7 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
   // antes, para o dividendo subir até a holding no mesmo ano.
   for (const emp of empresasDe(e)) garantirRegistro(e, emp);
   const empresas = empresasDe(e).sort((a, b) => profundidade(e, b) - profundidade(e, a));
-  if (empresas.length === 0) { fecharServicos?.(); return; }
+  if (empresas.length === 0) { fecharServicos?.(); caberNoMercado(e, c, reg); return; }
   const carteira = new Map<Entidade,number>();
   if (fracaoInicio && mercado?.renda_fixa !== undefined) for (const x of empresas) {
     const capital = caixaDeTesouraria(e,x) * fracaoInicio;

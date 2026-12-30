@@ -129,7 +129,8 @@ const daFaculdade = (s: Storylet): boolean => s.marco === true && s.condicoes?.c
 /** O fim do curso: quem cumpriu os anos se forma no ano em que cumpriu, e não quando a fila deixar (um em cada cinco esperava de dois a sete anos). */
 const FORMATURAS: ReadonlySet<string> = new Set(['formatura', 'formatura_tardia', 'formatura_de_medicina']);
 /** A escolha do curso (quem passou escolhe no mesmo ano, e não um ano depois de já estar cursando), a formatura e o primeiro emprego. */
-const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (FORMATURAS.has(s.id) || s.id.startsWith('curso_nota_') || s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
+const ANTES_DO_EMPREGO = 'trabalhar_para_que';
+const doPrimeiroTrabalho = (s: Storylet): boolean => s.marco === true && (s.id === ANTES_DO_EMPREGO || FORMATURAS.has(s.id) || s.id.startsWith('curso_nota_') || s.id === 'primeiro_emprego' || s.id === 'o_diploma_e_o_cracha' || (s.condicoes?.curso !== undefined && (s.condicoes.marcas ?? []).includes('formado')));
 /** A prova que abre a faculdade: é aos 17, e quem não pôde faz aos 18, antes do primeiro emprego. Na fila das marcadas, uma vida em três nunca a fazia (I-439). */
 const PROVAS: ReadonlySet<string> = new Set(['enem', 'o_vestibular', 'bolsa_na_faculdade']);
 /** O que cai num ano só da vida: o primeiro voto e a festa dos oitenta. */
@@ -231,6 +232,9 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     // O primeiro voto cai num ano só dos quatro, e os oitenta, num ano só: o emprego e a cena da faculdade têm outros anos (I-439).
     const doVoto = candidatosDe(daIdade.filter((s) => SO_NESTE_ANO.has(s.id)), e, memoria, 'diretor', () => true);
     const doTrabalho = candidatosDe(daIdade.filter(doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
+    // Quem já tem uma fortuna decide se trabalha antes de alguém lhe oferecer o primeiro emprego (I-496).
+    const daFortuna = doTrabalho.find((x) => x.s.id === ANTES_DO_EMPREGO);
+    if (daFortuna) return daFortuna;
     if (doTrabalho.some((x) => x.s.id !== 'primeiro_emprego')) return sortearPorSaliencia(e, doTrabalho);
     if (doVoto.length > 0) return doVoto[0]!;
     // A candidatura tem o ano dela (I-442): quem quer a urna só pode decidir quando há eleição.

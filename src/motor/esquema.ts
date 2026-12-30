@@ -494,8 +494,8 @@ export const Storylet = z
     afinidade: z.enum(['ajuda', 'briga']).optional(),
     /** Valores em reais de hoje usados no texto como {nome_do_valor}. */
     valores: z.record(z.string().regex(/^[a-z_]+$/), z.number()).optional(),
-    /** As contas crescem com a fortuna (conta e aplicações), com o valor da empresa ou, no que o trabalho paga, com a renda, a partir da referência e até o teto (escala.ts). */
-    escala: z.strictObject({ base: z.enum(['fortuna', 'empresa', 'renda']).optional(), referencia: z.number().positive(), teto: z.number().positive() }).optional(),
+    /** As contas crescem com a fortuna (conta e aplicações), com o valor da empresa ou, no que o trabalho paga, com a renda, ou com o que o crime rendeu, a partir da referência e até o teto (escala.ts). */
+    escala: z.strictObject({ base: z.enum(['fortuna', 'empresa', 'renda', 'crime']).optional(), referencia: z.number().positive(), teto: z.number().positive() }).optional(),
     trechos: z.record(z.string().regex(/^[a-z_]+$/), z.array(Trecho).min(2)).optional(),
     texto: z.string().min(1),
     /** Frase no passado para o cartão da vida. Em storylets de personagem, com sujeito ("{ator.quem} perdeu o emprego"). */

@@ -52,6 +52,11 @@ Você achou incoerências jogando. Consertei cada uma, joguei mais de vinte vida
 - **O que tem data chega.** O primeiro balanço depois da bolsa e a investigação do Cade vêm no ano seguinte ao que os causou. E quem fala de você fala direito: seu pai lembra do dia no trabalho dele.
 - **A mesma frase, só uma vez.** Numa vida, 24 frases voltavam iguais. Agora são umas 10, quase todas de número ou de nome.
 - **O cargo muda a cena.** A votação polêmica tem onze assuntos, da rua da feira à reforma, conforme o que você governa. Quem tem mandato não recebe convite para parar.
+- **A crise demite no ano dela.** De cada 140 demissões, só 16 chegavam no ano da crise que as causou. Agora chegam 94 em cada 106, e só é demitido quem tem chefe.
+- **O país cansa, e você percebe.** Quando o povo passa a acreditar em quem manda, ou deixa de acreditar, sai uma linha com o motivo.
+- **A eleição tem o ano dela.** Quem vive 70 anos vota umas três vezes para presidente. Antes, nem duas.
+- **Crime se paga pelo que rendeu.** Quem aceitava R$ 1,5 milhão de propina "devolvia tudo" com R$ 15 mil. Agora devolve o que levou.
+- **O tamanho do grupo vira história.** Passar de dez mil funcionários traz o sindicato à sua porta.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 
 **Para testar:** forme-se, mude para Boston ou Lisboa, more uns dez anos lá e abra a folha País.

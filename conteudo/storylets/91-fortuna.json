@@ -72,7 +72,7 @@
     "id": "pai_rico_filho_nobre_neto_pobre",
     "idade": [22, 60],
     "condicoes": { "dinastia": { "min": 3, "max": 3 }, "patrimonio": { "min": 1000000 } },
-    "peso": 3000,
+    "peso": 15000,
     "texto": "Terceira geração. O avô dizia que \"pai rico, filho nobre, neto pobre\" e todo mundo ria. Agora a fortuna da família, {patrimonio}, está na sua mão e o ditado parece menos engraçado.",
     "resumo": "encarou o ditado do pai rico, filho nobre, neto pobre",
     "escolhas": [

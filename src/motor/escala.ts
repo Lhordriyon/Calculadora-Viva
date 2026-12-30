@@ -2,9 +2,12 @@
  * O tamanho da conta. Um storylet com `escala` cresce com a fortuna (ou com a empresa) de quem o vive: o que está escrito
  * vale até a referência, e dali em diante sobe na mesma proporção, até um teto que ainda faz sentido na história. Quem tem
  * menos que a referência paga o que está escrito, sempre. O número que o texto diz ({preco}) é o mesmo que sai da conta.
+ * Com a base `crime`, quem confessa devolve o que o crime rendeu, até onde o bolso alcança: a propina de R$ 1,5 milhão não se
+ * devolve com R$ 15 mil (I-496).
  * Com a base `renda`, o que cresce é o que o trabalho paga: a hora extra de quem ganha dez vezes mais vale dez vezes mais.
  */
 import { naMao } from './bolso.ts';
+import { rendeuDosCrimes } from './dike.ts';
 import { precoDaViagem } from './fora.ts';
 import type { Efeitos, Escolha, Resultado, Storylet } from './esquema.ts';
 import type { Entidade, EstadoVida } from './tipos.ts';
@@ -19,7 +22,9 @@ function redondo(v: number): number {
   return Math.round(v / casa) * casa;
 }
 
-type Base = 'fortuna' | 'empresa' | 'renda';
+type Base = 'fortuna' | 'empresa' | 'renda' | 'crime';
+/** O bloco em que a pessoa acerta as contas com a justiça: o rastro vai a zero. */
+const ACERTO = -100;
 
 /** O que muda com a escala em cada bloco de efeitos. Com a fortuna de base, só o que sai; com a empresa, também o que entra nela; com a renda, só o que entra. */
 function mudarEfeitos(ef: Efeitos | undefined, base: Base, f: (v: number) => number): Efeitos | undefined {
@@ -28,6 +33,10 @@ function mudarEfeitos(ef: Efeitos | undefined, base: Base, f: (v: number) => num
   if (base === 'renda') {
     if (r.dinheiro !== undefined && r.dinheiro > 0) r.dinheiro = f(r.dinheiro);
     if (r.investir !== undefined && r.investir > 0) r.investir = f(r.investir);
+    return r;
+  }
+  if (base === 'crime') {
+    if (r['eu.rastro'] === ACERTO && r.dinheiro !== undefined) r.dinheiro = f(r.dinheiro);
     return r;
   }
   if (r.dinheiro !== undefined && r.dinheiro < 0) r.dinheiro = f(r.dinheiro);
@@ -81,6 +90,7 @@ function maiorValor(s: Storylet): number {
 /** Quantas vezes o valor escrito, para quem vive isto agora. Sem `escala`, ou abaixo da referência, é 1. */
 export function escalaDe(e: EstadoVida, s: Storylet): number {
   if (!s.escala) return 1;
+  if (s.escala.base === 'crime') return Math.max(1, Math.min(rendeuDosCrimes(e), naMao(e), s.escala.teto) / s.escala.referencia);
   // A porta da escolha e o preço dela medem a mesma coisa: o que se tem à mão (bolso.ts).
   const tem = s.escala.base === 'empresa' ? (e.entidades['empresa']?.n['valor'] ?? 0) : s.escala.base === 'renda' ? (e.entidades['eu']?.n['renda'] ?? 0) : naMao(e);
   const pib = e.entidades['pais']?.n['pib'];
