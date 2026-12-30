@@ -61,6 +61,13 @@ function temQuemPague(e: EstadoVida, x: Entidade, custo: number): boolean {
   return (papel === 'mae' || papel === 'pai' || papel === 'irmao' || papel === 'avo') && (e.entidades['eu']!.n['classe_origem'] ?? 0) >= 5;
 }
 
+/** A casa que o pai comprou é da mãe também: ela não pede ao banco, quinze anos depois, o financiamento da primeira (I-515). */
+function casaDoCasal(e: EstadoVida, x: Entidade): boolean {
+  const outro = x.id === 'mae' ? e.entidades['pai'] : x.id === 'pai' ? e.entidades['mae'] : undefined;
+  if (!outro || outro.q['ausente'] || x.q['ausente'] || e.entidades['eu']!.q['pais_separados']) return false;
+  return outro.t['ft_plano'] === 'casa' || e.historico.some((h) => h.ator === outro.id && h.ref === 'regra:plano_deu' && h.ano >= (outro.nascimento ?? 0) && h.resumo?.endsWith('comprar a casa própria'));
+}
+
 /** O quanto um plano serve a esta pessoa agora: o jeito, a idade, o bolso, o emprego do país e a relação com quem joga. */
 function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade, passados: Entrada[]): number {
   if (!p.papeis.includes(papelDe(x.id))) return 0;
@@ -77,6 +84,7 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade, passados: Entrada[])
   if ((p.id === 'poupar' || p.id === 'casa') && temQuemPague(e, x, custoDoPlano(e, p))) return 0;
   if (p.id === 'poupar' && sobra >= 6) return 0;
   if (p.id === 'casa' && (sobra >= 4 || (x.n['renda'] ?? 0) >= 2 * custoDoPlano(e, p))) return 0;
+  if (p.id === 'casa' && casaDoCasal(e, x)) return 0;
   if (p.id === 'oficina' && (x.q['dono_do_negocio'] || /^don[oa] d/.test(x.t['ocupacao'] ?? ''))) return 0;
   // Quem já tem diploma não volta ao primeiro dia de aula, e o filho que ainda vai se formar já está na faculdade dele.
   if (p.id === 'faculdade' && jaTemDiploma(e, p, x)) return 0;

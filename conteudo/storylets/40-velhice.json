@@ -186,7 +186,7 @@
         "costume": "trabalho",
         "resultado": {
           "texto": "{ativa}",
-          "efeitos": { "eu.renda": { "copiar": "eu.beneficio" }, "felicidade": 2, "saude": -1.5, "marcas": ["aposentado"] }
+          "efeitos": { "eu.renda": { "copiar": "eu.beneficio" }, "dinheiro": 6000, "felicidade": 2, "saude": -1.5, "marcas": ["aposentado"] }
         }
       }
     ]

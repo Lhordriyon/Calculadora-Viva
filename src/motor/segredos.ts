@@ -58,6 +58,9 @@ function fala(e: EstadoVida, id: string, en: Entidade | undefined): en is Entida
 
 const tem = (en: Entidade | undefined, q: string): boolean => (en?.q[q]?.v ?? 0) > 0;
 
+/** A cena em que o segredo vem à tona sem ninguém contar, por tema. */
+const DESCOBERTA_SOZINHA: Readonly<Record<string, string>> = { demissao: 'a_demissao_vem_a_tona' };
+
 /** Os ids com a qualidade, em ordem (o sorteio não depende da ordem em que as pessoas chegaram ao estado). */
 function comAQualidade(e: EstadoVida, q: string): string[] {
   return Object.keys(e.entidades)
@@ -200,6 +203,9 @@ export function anoDosSegredos(e: EstadoVida, c: Conteudo): void {
       if (ouvinte === alvo) {
         // Quem não devia saber soube: o boato do mesmo segredo já não tem o que aumentar (I-500).
         e.agenda = e.agenda.filter((a) => a.evento !== 'o_boato_cresceu' || e.historico.find((h) => h.id === a.origem)?.instancia !== `${REF_SOUBE}#${def.id}`);
+        // Quem contou chegou antes do acaso: a cena em que o segredo se descobre sozinho (o guarda-chuva na portaria) não vem mais (I-515).
+        const sozinho = DESCOBERTA_SOZINHA[def.id];
+        if (sozinho) e.agenda = e.agenda.filter((a) => a.evento !== sozinho);
         e.agenda.push({ evento: def.revelacao, ano: e.ano, origem: origem ?? null, ator: alvo, fonte: quem });
         break;
       }

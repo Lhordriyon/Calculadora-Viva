@@ -278,7 +278,7 @@
     "verbo": "trabalhar",
     "rotulo": "fazer entregas extras",
     "idade": [18, 60],
-    "condicoes": { "algumaMarca": ["entregador", "motoqueiro"], "cargo": false },
+    "condicoes": { "algumaMarca": ["entregador", "motoqueiro"], "cargo": false, "renda": { "max": 90000 } },
     "texto": "Você rodou entregando até tarde da noite, [na chuva|no frio de julho|com o celular em 3% de bateria|com duas pizzas e um bolo no mesmo baú|com o pneu careca e a capa de chuva emprestada].",
     "resumo": "fez entregas extras",
     "efeitos": { "dinheiro": 4800, "saude": -0.3 },

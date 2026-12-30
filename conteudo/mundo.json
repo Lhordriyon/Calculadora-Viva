@@ -4501,7 +4501,7 @@
       "Você ia ligar. Fazia {ator.sem_contato} anos que ia ligar.",
       "Na agenda {ator:dele|dela}, o seu nome ainda estava com o telefone antigo. {ator.sem_contato} anos sem uma conversa.",
       "{ator.sem_contato} anos sem uma conversa de verdade. No celular, a última mensagem era um parabéns, com atraso.",
-      "Ninguém tinha brigado. Foram {ator.sem_contato} anos assim, um aniversário de cada vez."
+      "Ninguém decidiu nada. Foram {ator.sem_contato} anos assim, um aniversário de cada vez."
     ],
     "perto": [
       "Você estava lá até o fim. Veio a lembrança {ator.lembranca}.",

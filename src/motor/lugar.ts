@@ -188,6 +188,8 @@ function estratoComFolga(e: EstadoVida, atual: number, agora: Lugar): number {
 
 /** De cada real a mais de salário, o que sobra em vez de virar gasto e imposto. */
 const PARTE_DO_SALARIO_QUE_FICA = 0.4;
+/** A faixa nova olha os últimos vinte anos. */
+const JANELA_DA_VIDA = 20;
 
 const CAMPOS_DE_QUEM_JOGA = new Set<string>(['eu.dinheiro', ...ATIVOS.map((a) => `eu.${a}`)]);
 
@@ -231,6 +233,31 @@ function oQueOSalarioTrouxe(e: EstadoVida, h: Entrada): number {
   return d <= 0 ? 0 : Math.min(d, e.entidades['eu']?.n['renda'] ?? 0) * (e.ano - h.ano) * PARTE_DO_SALARIO_QUE_FICA;
 }
 
+/**
+ * O que cada emprego pôs na conta, das promoções inclusive, até o seguinte: quem entrou de programador aos 25 e chegou a
+ * diretor ficou rico por ali, e a linha dizia "porque aos 18, você virou entregador de aplicativo" (I-515).
+ */
+function empregosDaVida(e: EstadoVida, desde: number): { id: number; v: number }[] {
+  const deltas = (h: Entrada): number => (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.renda' ? (m.d ?? 0) : 0), 0);
+  let renda = (e.entidades['eu']?.n['renda'] ?? 0) - e.historico.reduce((s, h) => s + deltas(h), 0);
+  const saida: { id: number; v: number }[] = [];
+  let emprego: { id: number; v: number } | null = null;
+  let ano = e.historico[0]?.ano ?? e.ano;
+  const contar = (ate: number): void => {
+    if (emprego) emprego.v += Math.max(0, renda) * Math.max(0, ate - Math.max(ano, desde)) * PARTE_DO_SALARIO_QUE_FICA;
+    ano = ate;
+  };
+  for (const h of e.historico) {
+    if (h.ano > ano) contar(h.ano);
+    const d = deltas(h);
+    renda += d;
+    if (d > 0 && contaUmPorque(h) && h.mudancas?.some((m) => m.c === 'eu.ocupacao' || m.c === 'eu.carreira')) saida.push((emprego = { id: h.id, v: 0 }));
+    else if (renda < 1) emprego = null;
+  }
+  contar(e.ano);
+  return saida;
+}
+
 /** A entrada tem uma frase para o porquê (virada.ts › frase): a decisão de quem joga, ou o que veio dos outros e do país. */
 function contaUmPorque(h: Entrada): boolean {
   if (h.escolha) return true;
@@ -251,9 +278,13 @@ export function causaDaRiqueza(e: EstadoVida, para: 'cima' | 'baixo', anos: numb
     // O empréstimo de outra pessoa não é riqueza: a promissória é dívida (promissorias.ts), fora de eu.divida.
     if (!contaUmPorque(h) || h.mudancas?.some((m) => m.c.startsWith('prm'))) continue;
     const mov = movimento(h, so);
-    const v = para === 'cima' ? Math.max(mov.saldo, mov.semente, so ? 0 : oQueOSalarioTrouxe(e, h)) : -mov.saldo;
+    const deEmprego = h.mudancas?.some((m) => m.c === 'eu.ocupacao' || m.c === 'eu.carreira');
+    const v = para === 'cima' ? Math.max(mov.saldo, mov.semente, so || deEmprego ? 0 : oQueOSalarioTrouxe(e, h)) : -mov.saldo;
     if (v >= minimo && (!melhor || v > melhor.v)) melhor = { id: h.id, v };
   }
+  // O emprego vale pelo que pagou nesta janela, mesmo que tenha começado antes dela; na volta, só o que veio depois da queda explica.
+  if (para === 'cima' && !so)
+    for (const x of empregosDaVida(e, e.ano - anos)) if (x.v >= minimo && (!melhor || x.v > melhor.v) && (anos >= JANELA_DA_VIDA || e.historico.some((h) => h.id === x.id && h.ano >= e.ano - anos))) melhor = x;
   return melhor?.id ?? null;
 }
 
@@ -365,7 +396,7 @@ export function anoDoLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   // O salto de quem herda (da metade de cima ao 0,1%) é notícia, mesmo para quem já esteve lá no colo dos pais.
   // A volta se explica pelo que veio depois da queda: o negócio de 19 anos antes já tinha dado o que deu (I-490).
   const queda = voltou ? e.historico.findLast((h) => h.ref?.startsWith('lugar:caiu:')) : undefined;
-  const anos = queda ? Math.max(1, e.ano - queda.ano) : voltou ? 8 : 20;
+  const anos = queda ? Math.max(1, e.ano - queda.ano) : voltou ? 8 : JANELA_DA_VIDA;
   const causa = novo > atual && adulto ? causaDaRiqueza(e, 'cima', anos, Math.max(10_000, agora.riqueza * 0.05)) : null;
   if (novo > atual && adulto && (!voltou || (novo - atual >= 2 && causa !== null) || quedaContada(e, novo))) {
     const texto = voltou ? `Você voltou para ${ESTRATOS[novo]!.nome}.` : textoDaSubida(e, novo, agora);

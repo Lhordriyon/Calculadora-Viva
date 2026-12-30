@@ -139,7 +139,7 @@
     "condicoes": {
       "ator.vivo": false
     },
-    "texto": "[\"Você reparou\", disse a terapeuta, \"que hoje falou de {ator} rindo?\" Você não tinha reparado. A quinta-feira ficou mais clara.|Você contou à terapeuta o dia em que {ator} errou o caminho e jurou que era atalho. Contou imitando a voz. Ela esperou você acabar de rir e só então olhou o relógio.|A terapeuta perguntou de {ator}, e você começou pela receita. Ela anotou a receita.|Você chegou à sessão com uma história de {ator} que tinha esquecido. É boba. Você contou duas vezes.]",
+    "texto": "[\"Você reparou\", disse a terapeuta, \"que hoje falou de {ator} rindo?\" Você não tinha reparado. A quinta-feira ficou mais clara.|Você contou à terapeuta o dia em que {ator} errou o caminho e jurou que era atalho. Contou imitando a voz. Ela esperou você acabar de rir e só então olhou o relógio.|A terapeuta perguntou de {ator}, e você começou pela receita. Ela anotou a receita.|Você chegou à sessão com uma história de {ator} que tinha esquecido. É boba. Você contou duas vezes.|Você riu no meio de uma frase e pediu desculpa. “Do que você riu?”, perguntou a terapeuta. {ator} teria rido também.|A caixa de lenços ficou no meio da mesa a sessão inteira, e ninguém pegou nenhum. Você tinha passado a hora falando de {ator}.]",
     "resumo": "falou de {ator} rindo na terapia",
     "escolhas": [
       {
