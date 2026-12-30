@@ -59,7 +59,7 @@ function fala(e: EstadoVida, id: string, en: Entidade | undefined): en is Entida
 const tem = (en: Entidade | undefined, q: string): boolean => (en?.q[q]?.v ?? 0) > 0;
 
 /** A cena em que o segredo vem à tona sem ninguém contar, por tema. */
-const DESCOBERTA_SOZINHA: Readonly<Record<string, string>> = { demissao: 'a_demissao_vem_a_tona' };
+export const DESCOBERTA_SOZINHA: Readonly<Record<string, string>> = { demissao: 'a_demissao_vem_a_tona', radio: 'o_botao_na_samambaia' };
 
 /** Os ids com a qualidade, em ordem (o sorteio não depende da ordem em que as pessoas chegaram ao estado). */
 function comAQualidade(e: EstadoVida, q: string): string[] {

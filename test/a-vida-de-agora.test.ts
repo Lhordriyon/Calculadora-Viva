@@ -3,6 +3,7 @@ import { carregarConteudo } from '../scripts/disco.ts';
 import { lerCaminho } from '../src/motor/campos.ts';
 import { ganhar } from '../src/motor/livro.ts';
 import { ANOS_INELEGIVEL, inelegivel, motivoParaNaoOperarPoder } from '../src/motor/poder.ts';
+import { esperasDe, motivoParaNaoResponder } from '../src/motor/prazos.ts';
 import { aplicarEscolha, opcoesDe } from '../src/motor/storylets.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
@@ -88,5 +89,14 @@ describe('a cena olha a vida de agora (I-518)', () => {
     ganhar(e, [], 'eu', 'culpa_do_oficio', null);
     const h = aplicarEscolha(e, c, cena('remorso_aperta'), 2, { tipo: 'evento', ref: 'remorso_aperta', instancia: 'remorso_aperta', texto: '', opcao: '' });
     expect(h.resumo).toMatch(/erro no trabalho/);
+  });
+
+  it('o prazo vencido não aceita mais resposta, mesmo com o silêncio na fila', () => {
+    const e = ate(5, 34);
+    e.agenda.push({ evento: 'a_pergunta_que_ninguem_repetiu', ano: e.ano, origem: null, ator: 'amor', responde: 'amor_quer_casar' });
+    expect(esperasDe(e, c).some((x) => x.evento === 'amor_quer_casar')).toBe(true);
+    e.ano++;
+    expect(esperasDe(e, c).some((x) => x.evento === 'amor_quer_casar')).toBe(false);
+    expect(motivoParaNaoResponder(e, c, { tipo: 'responder', evento: 'amor_quer_casar' } as never)).toMatch(/ninguém espera/);
   });
 });

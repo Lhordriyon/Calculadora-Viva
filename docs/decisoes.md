@@ -2355,3 +2355,11 @@ Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vig�
 **Como se prova:** `scripts/alcance.ts` joga até 4.000 vidas por cena (as quatro estratégias, todas as classes, o ano e o ofício que ela pede, até três gerações), só com os comandos de quem joga. O robô prefere a resposta que leva à cena; o estado não é montado e o sorteio não é escolhido. O aviso traz a semente, para refazer a vida.
 
 **O que achou no primeiro uso:** `contaram_da_demissao` era impossível (0 em mais de 500 vidas jogadas atrás dela). Com a causa corrigida, apareceu em 2 de 290.
+
+## A cena olha a vida de agora (30/12/2026, I-515, I-518 e I-519)
+
+- **O velório de quem deixa o Regime vem no mesmo ano da resposta.** A dúvida era se dava para adiantar o velório sem adiar a resposta do primeiro ano. Dá: a resposta continua sendo a primeira pergunta, e o velório entra logo atrás dela, com o sorteio num ramo próprio. A exceção da auditoria (I-516) saiu.
+- **Oito anos inelegível.** É o prazo da lei brasileira depois de uma condenação. Vale igual na folha e na cena, porque a regra mora num lugar só (`poder.ts › inelegivel`).
+- **O prazo vencido fecha a pergunta,** mesmo quando a cena do silêncio ainda espera a vez na fila. Para quem joga, o combinado é o prazo.
+- **Reabrir duas perguntas no mesmo ano não é defeito.** O caçador noturno de 30/12 acusou três cenas da mesma pessoa num ano; duas eram perguntas que quem joga chamou de volta. A auditoria deixou de contar essas, e a dinastia entrou na catraca.
+- **Gráficos e mapa só leem.** A curva mostra a cena que mexeu no número; sem nenhuma, mostra o acontecimento com "No mesmo ano", e não como motivo.

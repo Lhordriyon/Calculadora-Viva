@@ -4,6 +4,26 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A cena olha a vida de agora · 30/12/2026
+
+Vinte vidas lidas por outra sessão (`docs/leitura-20-vidas.md`), conferidas no código e consertadas pela raiz (I-515, I-518 e I-519).
+
+- **O velório depois da resposta** (`storylets.ts › velorioDoAno`): quem herda o Regime ou a coroa responde no primeiro ano, e o velório vem em seguida, no mesmo ano. A exceção que a auditoria tinha para isso saiu.
+- **Inelegível por oito anos** (`poder.ts`): vale na folha e na cena. A recusa na cena da urna também vale na folha.
+- **O caçula de antes do parto** responde pela cena do novo bebê.
+- **O prazo vencido não aceita resposta** (`prazos.ts`): com o silêncio na fila, a pergunta seguia aberta, e uma mãe teve um bebê aos 51.
+- **Quem confessou não é descoberto depois** (`efeitos.ts`): o botão do rádio devolvido não aparece mais na terra anos mais tarde.
+- **`culpa_do_oficio`** separa o erro no trabalho do remorso por quem morreu.
+- **`eu.em_predio`**: o elevador e o vizinho de cima são de quem mora em prédio.
+- **Quem mora longe**: pedido de desculpas, horta com o irmão, cheia, almoço de domingo e seca olham onde a pessoa está.
+- **O sonho perdido** diz por que se perdeu: a fama que já veio, a viuvez, o cargo que já se tem.
+- **O emprego que pagou é a causa da subida** (`lugar.ts › empregosDaVida`), e não a última coisa do ano.
+- **O balcão do INSS** deixou de ter uma resposta sempre melhor.
+- **Gráficos e mapa** no menu (`Graficos.tsx`, `Mapa.tsx`), só leitura. "No mesmo ano" quando a cena não mexeu no número.
+- **A auditoria e o túnel** acompanham duas regras: a pergunta que quem joga reabre não é cena empilhada, e a lembrança do avô que já foi vivida não volta igual.
+
+---
+
 ## O que se promete é o que se paga · 30/12/2026
 
 Mais quatro famílias jogadas no navegador, uma de classe média, uma pobre, uma rica e uma bilionária, oito gerações lidas inteiras (I-512 a I-514).

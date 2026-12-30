@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20vida%20lida%20at%C3%A9%20o%20fim-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20cena%20olha%20a%20vida%20de%20agora-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1667-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -15,6 +15,28 @@
 
 ---
 
+## A cena olha a vida de agora · 30/12/2026
+
+Vinte vidas lidas do começo ao fim deram vinte pontos em que a história se contradizia. Os vinte foram conferidos no código e consertados na causa.
+
+**O que chegou**
+
+- **Quem morre tem o velório no ano dele, também no palácio.** Quem herdava o Regime respondia à sucessão, e o velório vinha dois anos depois. Agora vem logo em seguida, no mesmo ano.
+- **Condenado não se elege.** Quem perde os direitos políticos fica oito anos fora da urna. E quem deixa a eleição para a próxima deixa mesmo.
+- **Nem toda estrela canta.** A cena da turnê, do palco e do dia do sonho agora fala do ofício da pessoa.
+- **Quem mora longe está longe.** Ninguém mais bate a porta da sua cozinha morando em outro estado, nem é levado pela cheia da sua rua.
+- **O bebê que nasce não pergunta por si mesmo.** Quem olha dentro do berço é o irmão mais velho.
+- **A culpa do trabalho é do trabalho.** Um erro no ofício trazia o remorso de quem perdeu alguém.
+- **Pedir um tempo tem prazo.** A pergunta sobre mais um filho ainda aceitava resposta seis anos depois.
+- **Quem casa ou vive junto vai para a própria casa,** e o elevador só aparece para quem mora em prédio.
+- **Quem herda tem a mãe de verdade.** Quem chegou à vida do seu pai cinco anos antes do fim aparecia como "sua mãe", em quase um herdeiro de cada cinco.
+- **O que se promete é o que se paga.** O INSS paga o valor do botão, a última parcela da família encerra a dívida, e a faculdade a distância leva quatro anos.
+- **Gráficos e mapa, no menu.** O patrimônio, a felicidade, a saúde e o país em curvas, e o mapa com a sua casa, as empresas e as pessoas. O gráfico só aponta um motivo quando ele mexeu mesmo naquele número.
+
+**O que não chegou:** as 95 passagens que incomodam sem quebrar a história, o texto que ainda rola com letra grande, e o número de toques por vida. Ficam para a próxima.
+
+**Para testar:** abra o menu, toque em Gráficos e depois em Mapa. E candidate-se depois de uma condenação.
+
 ## A vida lida até o fim · 29/12/2026
 
 Você achou incoerências jogando. Consertei cada uma, joguei mais de vinte vidas inteiras no navegador, li do começo ao fim e consertei o que achei nelas também.
@@ -22,8 +44,6 @@ Você achou incoerências jogando. Consertei cada uma, joguei mais de vinte vida
 - **Mudar de país muda tudo.** Governo, economia, cidades, salário e notícias são os de lá. O que acontece no Brasil chega pela família. Se você herda a vida de quem morava aqui, começa aqui.
 - **Pagar funciona como na vida.** Se a conta não basta, o jogo olha os investimentos. Se nem assim dá, diz quanto falta. Compra de bilhões não vai mais para o cheque especial.
 - **Quem morre faz falta.** O velório é no ano em que acontece, e a criança que ficou precisa de alguém que a crie.
-- **Quem herda tem a mãe de verdade.** Quem chegou à vida do seu pai cinco anos antes do fim aparecia como "sua mãe". Acontecia com quase um em cada cinco herdeiros.
-- **O que se promete é o que se paga.** O INSS paga o valor do botão, a última parcela do empréstimo da família encerra a dívida, e a faculdade de quatro anos leva quatro anos.
 - **As contas do ano se explicam** numa linha só delas, e só quando algo mudou.
 - **As pessoas da sua vida têm a vez.** O pedido de padrinho, o segredo de família e a briga do casal agora acontecem. Magoar de novo quem ainda está magoado dói quase o dobro, e pode acabar em rompimento.
 - **O diploma abre a porta no ano dele,** e o emprego oferecido numa cena é um emprego de verdade.

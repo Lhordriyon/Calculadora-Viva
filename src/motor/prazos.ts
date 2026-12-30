@@ -36,7 +36,8 @@ const daEspera = (c: Conteudo, evento: string): NonNullable<Escolha['espera']> |
 export function esperasDe(e: EstadoVida, c: Conteudo): Espera[] {
   return e.agenda
     .flatMap((item) => {
-      const x = item.responde ? daEspera(c, item.responde) : undefined;
+      // O prazo vencido já foi respondido pelo silêncio, mesmo que a cena dele ainda espere a vez (I-518).
+      const x = item.responde && item.ano >= e.ano ? daEspera(c, item.responde) : undefined;
       return x ? [{ evento: item.responde!, assunto: renderizar(x.assunto, contexto(e, { ator: item.ator })), ano: item.ano, item }] : [];
     })
     .sort((a, b) => a.ano - b.ano);

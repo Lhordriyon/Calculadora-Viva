@@ -37,6 +37,7 @@ import { defCampo } from '../src/motor/campos.ts';
 import { VERBOS } from '../src/motor/constantes.ts';
 import { sortearOperacao, TIPOS_DE_OPERACAO } from './neural/operacoes.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
+import { retomada } from '../src/motor/prazos.ts';
 import { agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 const args = process.argv.slice(2);
@@ -109,7 +110,8 @@ function conferirAno(e: EstadoVida, foto: Foto, onde: string): void {
   const cenas = new Map<string, string[]>();
   for (let i = foto.conferidas; i < e.historico.length; i++) {
     const h = e.historico[i]!;
-    if (!h.ator || h.tipo === 'acao' || !h.ref || !c.porId.has(h.ref)) continue;
+    // A pergunta que quem joga reabriu é a mesma conversa, e foi ele quem chamou: não é o jogo empilhando cenas.
+    if (!h.ator || h.tipo === 'acao' || !h.ref || !c.porId.has(h.ref) || retomada(e, h)) continue;
     const k = `${h.ano}:${h.ator}`;
     cenas.set(k, [...(cenas.get(k) ?? []), h.ref]);
   }

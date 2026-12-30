@@ -1623,12 +1623,16 @@ function rodarDinastia(c: Conteudo, t: Extract<Tarefa, { tipo: 'dinastia' }>): D
     const anuncio = herdeiro.parentesco === 'filho'
       ? e.historico.find((h) => (h.ref === 'netos' || h.ref === 'o_primeiro_neto') && h.ator === herdeiro.entidade?.id)
       : undefined;
+    // A lembrança já vivida com quem herda não se repete: a receita passa à cena seguinte, e a cantiga acaba ali (I-513).
+    const lembranca = anuncio?.escolha?.indice === 0 ? 'o_bocejo_no_fim' : 'ate_dar_o_ponto';
+    const jaVivida = e.historico.some((h) => h.ref === lembranca && h.ator === herdeiro.entidade?.id);
     e = continuarComoHerdeiro(e, c);
     neto = null;
     if (anuncio) {
-      const evento = anuncio.escolha?.indice === 0 ? 'o_bocejo_no_fim' : 'ate_dar_o_ponto';
+      const evento = !jaVivida ? lembranca : lembranca === 'ate_dar_o_ponto' ? 'o_papel_com_duas_letras' : null;
+      const cenas = e.agenda.filter((a) => a.ator === 'filho' && a.origem === e.historico[0]!.id && (a.evento === evento || a.evento === lembranca));
       neto = e.entidades['filho']?.nascimento === anuncio.ano && e.entidades['eu']!.q['pai_mae']?.ano === anuncio.ano
-        && e.agenda.some((a) => a.evento === evento && a.ator === 'filho' && a.origem === e.historico[0]!.id);
+        && (evento ? cenas.length === 1 && cenas[0]!.evento === evento : cenas.length === 0);
       if (!neto) {
         r.invariantes++;
         if (!r.exemploDeInvariante) r.exemploDeInvariante = `geração ${g + 1}, a criança ou a lembrança do anúncio de ${anuncio.ano} se perdeu`;

@@ -2,6 +2,7 @@
  * Aplica os efeitos de um storylet. Toda mudança vai para o registro da
  * entrada que a causou (o livro-razão); `ator` resolve os caminhos "ator.x".
  */
+import { DESCOBERTA_SOZINHA } from './segredos.ts';
 import { moraFora } from './fora.ts';
 import { seguirProposta } from './diretoria.ts';
 import { aplicarV, motivoV } from './conexoes.ts';
@@ -268,6 +269,9 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   for (const caminho of ef.removerMarcas ?? []) {
     const q = qualidade(caminho, ator);
     perder(e, reg, q.ent, q.nome);
+    // Quem confessou não é descoberto depois: o botão que a neta devolveu não aparece na terra quinze anos mais tarde (I-518).
+    const sozinho = q.nome.startsWith('escondido_') ? DESCOBERTA_SOZINHA[q.nome.slice(10)] : undefined;
+    if (sozinho) e.agenda = e.agenda.filter((a) => a.evento !== sozinho);
   }
   for (const caminho of ef.marcas ?? []) {
     const q = qualidade(caminho, ator);

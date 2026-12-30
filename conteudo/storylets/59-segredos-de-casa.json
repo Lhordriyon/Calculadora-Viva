@@ -232,7 +232,6 @@
     "id": "o_botao_na_samambaia",
     "ator": ["avo"],
     "peso": 1,
-    "condicoes": { "marcas": ["ator.escondido_radio"] },
     "apenasAgendado": true,
     "onde": "qualquer",
     "texto": "{ator} pediu ajuda para trocar a samambaia de vaso. No meio da terra, você achou o botão do rádio. {ator:Ele|Ela} nem levantou os olhos. \"Achou? Está aí faz {faz}.\"",
