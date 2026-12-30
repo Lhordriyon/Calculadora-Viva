@@ -113,7 +113,8 @@ describe('o plano dos outros', () => {
         const comeco = e.historico.findLast((x) => x.id < h.id && x.ref === 'regra:plano_comeca' && x.ator === h.ator);
         if (!comeco || comeco.calada) {
           semComeco++;
-          expect(h.texto).toContain(`queria ${quer.quer}.`);
+          // O que a pessoa queria vem sempre dito, em seis jeitos (I-488).
+          expect(h.texto).toContain(`${quer.quer}.`);
         } else {
           comComeco++;
           expect(h.causas?.length).toBeGreaterThan(0);

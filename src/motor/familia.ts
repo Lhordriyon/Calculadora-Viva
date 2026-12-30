@@ -167,7 +167,9 @@ function jaPerdeuOEmprego(e: EstadoVida, papel: string, en: Entidade): number {
 /** O emprego novo do irmão não vira notícia; na segunda demissão, a frase conta que ele tinha voltado, ou a mesma perda viria duas vezes. */
 function comoPerdeu(e: EstadoVida, papel: string, en: Entidade, irmao: boolean): string {
   const ocupacao = en.t['ocupacao'] ?? '';
-  return irmao && jaPerdeuOEmprego(e, papel, en) > 0 ? `tinha arrumado trabalho de novo, como ${ocupacao}, e perdeu` : `perdeu o emprego de ${ocupacao}`;
+  const vezes = irmao ? jaPerdeuOEmprego(e, papel, en) : 0;
+  if (vezes === 0) return `perdeu o emprego de ${ocupacao}`;
+  return vezes === 1 ? `tinha arrumado trabalho de novo, como ${ocupacao}, e perdeu` : `perdeu mais um emprego, agora o de ${ocupacao}`;
 }
 
 function rendaDaClasse(e: EstadoVida, c: Conteudo): number {

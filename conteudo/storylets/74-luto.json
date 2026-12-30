@@ -112,7 +112,7 @@
         "condicoes": { "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
         "soSeCabe": true,
         "resultado": {
-          "texto": "Você não parou um dia. {casa}",
+          "texto": "[Você não parou um dia.|Na segunda, você foi a primeira pessoa a chegar.|Você pediu mais trabalho, e deram.] {casa}",
           "repete": "De novo o trabalho, de novo a casa fechada. O luto já sabia o caminho.",
           "efeitos": { "felicidade": -0.5, "dinheiro": 3000, "saude": -0.5, "agendar": [{ "evento": "o_luto_que_esperou", "em": [1, 4] }] }
         }
@@ -277,7 +277,7 @@
         "resumo": "foi se despedir de {ator.quem} e sentou no fundo",
         "costume": "presente",
         "resultado": {
-          "texto": "Alguém contou que {ator} falava de você. Você quis perguntar o quê, e não perguntou.",
+          "texto": "[Alguém contou que {ator} falava de você. Você quis perguntar o quê, e não perguntou.|Da última fileira, dava para ouvir quem chorava e quem só tossia. Você tossiu.|Uma criança se virou no banco e perguntou quem você era. A resposta demorou.]",
           "repete": "De novo a última fileira. Desta vez, guardaram o lugar.",
           "efeitos": { "dinheiro": -300, "felicidade": 1, "mae.vinculo": 4, "pai.vinculo": 4 }
         }
@@ -287,7 +287,7 @@
         "resumo": "mandou uma coroa de flores para {ator.quem}",
         "costume": "ausente",
         "resultado": {
-          "texto": "A floricultura pediu uma frase para a faixa. Você ditou só o seu nome.",
+          "texto": "[A floricultura pediu uma frase para a faixa. Você ditou só o seu nome.|A coroa chegou antes de muita gente. Na foto que mandaram, ela aparece mais do que você teria aparecido.|Perguntaram se era para família ou amigos, porque a fita muda de cor. Você escolheu a branca.]",
           "efeitos": { "dinheiro": -400, "felicidade": -1, "agendar": [{ "evento": "o_luto_que_esperou", "em": [2, 8] }] }
         }
       },
@@ -296,7 +296,7 @@
         "resumo": "ligou para quem ainda podia depois da morte de {ator.quem}",
         "costume": "presente",
         "resultado": {
-          "texto": "Você abriu a agenda e foi descendo. A terceira pessoa perguntou se tinha acontecido alguma coisa.",
+          "texto": "[Você abriu a agenda e foi descendo. A terceira pessoa perguntou se tinha acontecido alguma coisa.|Você ligou para quem não ouvia sua voz desde o Natal retrasado. Falaram de chuva por vinte minutos, e foi ótimo.|O primeiro número tinha mudado de dono. O segundo atendeu na metade do primeiro toque.]",
           "efeitos": { "felicidade": 1, "mae.vinculo": 5, "pai.vinculo": 5 }
         }
       }
@@ -326,7 +326,7 @@
         "resumo": "foi visitar {ator.quem} no hospital",
         "costume": "presente",
         "resultado": {
-          "texto": "Você levou [laranja|uma revista de palavras cruzadas|o travesseiro de casa|um pijama novo]. {ator} contou a mesma história duas vezes, e você riu nas duas.",
+          "texto": "[Você levou laranja. {ator} contou a mesma história duas vezes, e você riu nas duas.|Você levou uma revista de palavras cruzadas. Fizeram metade, e a outra metade ficou para a próxima, com a caneta dentro.|Você levou o travesseiro de casa. {ator} pôs o do hospital na cadeira e disse que agora eram duas visitas.|Você levou um pijama novo. {ator} reclamou da cor e vestiu na mesma hora.|Você levou um rádio pequeno. Ouviram o jogo baixinho, com a enfermeira parando na porta a cada lance.]",
           "repete": "Você já sabia o caminho, o andar e o nome da enfermeira. {ator} já sabia que você vinha.",
           "efeitos": { "dinheiro": -150, "ator.vinculo": 8, "ator.saude": 3, "ator.magoa": -6, "felicidade": 0.5 }
         }
@@ -335,7 +335,7 @@
         "texto": "Ligar toda noite",
         "resumo": "ligou toda noite para {ator.quem} no hospital",
         "resultado": {
-          "texto": "Você ligou às oito, todas as noites. {ator} já atendia dizendo o seu nome.",
+          "texto": "[Você ligou às oito, todas as noites. {ator} já atendia dizendo o seu nome.|Você ligava depois do jantar. {ator} contava o cardápio inteiro do hospital, sempre com nota.|Numa das noites, quem atendeu foi a enfermeira: “{ator} já dormiu, mas deixou um recado para você”. Era boa-noite.]",
           "efeitos": { "ator.vinculo": 2, "ator.saude": 1 }
         }
       },
@@ -352,7 +352,7 @@
         "resumo": "disse a {ator.quem} que não ia dar para visitar",
         "costume": "ausente",
         "resultado": {
-          "texto": "{ator} disse que entendia a sua correria. Entendia, e contou os dias.",
+          "texto": "[{ator} disse que entendia a sua correria. Entendia, e contou os dias.|Do outro lado, {ator} disse “imagina” três vezes. Na terceira, já era outra palavra.|{ator} mandou um joinha. Um minuto depois, uma foto da janela.]",
           "efeitos": { "ator.magoa": 12, "ator.confianca": -6, "ator.vinculo": -4, "marcas": ["ator.nao_apareceu"] }
         }
       }

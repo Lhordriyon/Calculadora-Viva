@@ -15,7 +15,7 @@
         "texto": "Ter mais um",
         "resumo": "teve {filho}",
         "resultado": {
-          "texto": "Nasceu {filho}. A casa ficou menor, o carro ficou menor e o coração, por algum motivo, ficou maior.",
+          "texto": "[Nasceu {filho}. A casa ficou menor, o carro ficou menor e o coração, por algum motivo, ficou maior.|Nasceu {filho}, numa madrugada de chuva. {cacula} olhou dentro do berço e perguntou quando devolvem.|Nasceu {filho}. O macacão guardado serviu, com a mancha antiga e tudo.]",
           "efeitos": {
             "felicidade": 5,
             "saude": -2,
@@ -33,7 +33,7 @@
         "texto": "A família está completa",
         "resumo": "decidiu que a família estava completa",
         "resultado": {
-          "texto": "Vocês doaram o berço para a vizinha e guardaram só o macacão. Por via das dúvidas, ninguém joga nada fora.",
+          "texto": "[Vocês doaram o berço para a vizinha e guardaram só o macacão. Por via das dúvidas, ninguém joga nada fora.|A mesa tem o número certo de cadeiras. {ator} contou, você contou, e deu igual.]",
           "efeitos": { "felicidade": 1, "marcas": ["familia_completa"] }
         }
       },

@@ -17,6 +17,7 @@ import { statusDosBens } from './bens.ts';
 import { noGenero, largarEmprego, tentouEsteAno } from './carreira.ts';
 import type { Conteudo } from './conteudo.ts';
 import { faltaNaMao } from './bolso.ts';
+import { primeiroInedito } from './inedito.ts';
 import { tirarDeQuemJoga } from './empresa.ts';
 import type { DefCargo } from './esquema.ts';
 import type { Momento } from './pais.ts';
@@ -303,7 +304,11 @@ export function regraDoPoder(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mud
   definirNumero(e, fim, 'eu', 'renda', 0);
   definirTexto(e, fim, 'eu', 'ocupacao', '');
   ganhar(e, fim, 'eu', 'ex_politico', entrada.id);
-  entrada.texto = `O mandato de ${nome} acabou. O telefone tocou bem menos na semana seguinte.`;
+  entrada.texto = primeiroInedito(e, [
+    `O mandato de ${nome} acabou. O telefone tocou bem menos na semana seguinte.`,
+    `Acabou o mandato de ${nome}. A sala levou uma manhã para esvaziar, e quem carregou as caixas foi você.`,
+    `No último dia como ${nome}, você apagou a luz da sala. No seguinte, passou na frente do prédio e ninguém se levantou.`,
+  ]);
   entrada.resumo = `deixou o cargo de ${nome}`;
   lancar(e, entrada, fim);
 }

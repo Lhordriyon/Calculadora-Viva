@@ -410,7 +410,7 @@
         "texto": "Aparecer no domingo",
         "resumo": "apareceu para ver {ator.quem} no domingo", "costume": "presente",
         "resultado": {
-          "texto": "Você chegou sem avisar. {ator:Ele|Ela} fingiu que não estava {ator:emocionado|emocionada} por exatamente dois minutos.",
+          "texto": "[Você chegou sem avisar. {ator:Ele|Ela} fingiu que não estava {ator:emocionado|emocionada} por exatamente dois minutos.|{ator:Ele|Ela} abriu a porta, olhou para trás de você e perguntou se tinha acontecido alguma coisa. Não tinha. Almoçaram até as cinco.|Você levou um bolo de padaria. Na mesa já tinha outro, igual, e {ator:ele|ela} jurou que era coincidência.]",
           "efeitos": { "dinheiro": -150, "ator.vinculo": 6, "ator.magoa": -10 }
         }
       },
@@ -418,7 +418,7 @@
         "texto": "Ligar e prometer ir",
         "resumo": "ligou para {ator.quem} e prometeu ir", "costume": "ausente",
         "resultado": {
-          "texto": "{ator:Ele|Ela} disse que vai esperar. Disse também que já esperou outras vezes.",
+          "texto": "[{ator:Ele|Ela} disse que vai esperar. Disse também que já esperou outras vezes.|{ator:Ele|Ela} perguntou o dia, a hora e o que você quer comer. Anotou, e leu de volta.]",
           "efeitos": { "ator.vinculo": 2, "ator.magoa": -3, "ator.confianca": -2 }
         }
       },

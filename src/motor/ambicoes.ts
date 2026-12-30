@@ -113,6 +113,9 @@ function queCabem(e: EstadoVida, p: DefPlano, x: Entidade, lista: DefPlano['come
 /** Uma das frases, pelo sorteio da vida. */
 const uma = <T>(e: EstadoVida, lista: readonly T[]): T => lista[Math.floor(aleatorio(e.rng) * lista.length)]!;
 
+/** O que a pessoa queria, para quem não leu o começo do plano. */
+const QUERIA = ['{ator.quem} queria {quer}.', '{ator.quem} cismou de {quer}.', 'Fazia tempo que {ator.quem} falava em {quer}.', 'O plano de {ator} era {quer}.', '{ator.quem} passou uns anos tentando {quer}.', 'Todo mundo sabia que {ator.quem} sonhava em {quer}.'];
+
 /** Depois de "sua ex Helena queria…", a frase seguinte não repete o nome. */
 const falandoDeQuem = (frase: string): string =>
   frase.replace(/^\{ator\.quem\} /, '{ator:Ele|Ela} ').replace(/ de \{ator\}(?= |,|\.)/, ' {ator:dele|dela}').replace(/ a \{ator\}(?= |,|\.)/, ' a {ator:ele|ela}');
@@ -180,7 +183,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     const comeco = e.historico.findLast((h) => h.ref === 'regra:plano_comeca' && h.ator === x.id && h.ano === x.n['fr_plano_ano']);
     // Quem leu o começo do plano vê o porquê embaixo; quem não leu precisa saber o que a pessoa queria.
     const contado = comeco !== undefined && !comeco.calada;
-    const desfecho = inedito(e, () => escreve(e, contado ? uma(e, lista) : `{ator.quem} queria ${p.quer}. ${falandoDeQuem(uma(e, lista))}`, x.id));
+    const desfecho = inedito(e, () => escreve(e, contado ? uma(e, lista) : `${uma(e, QUERIA).replace('{quer}', p.quer)} ${falandoDeQuem(uma(e, lista))}`, x.id));
     // Um desfecho por ano na linha do tempo; o de quem recebeu ajuda sempre aparece.
     const mostra = ajuda > 0 || (contou === 0 && (x.n['vinculo'] ?? 0) >= 50);
     if (mostra) contou++;

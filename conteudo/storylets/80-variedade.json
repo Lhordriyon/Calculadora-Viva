@@ -424,7 +424,7 @@
     "id": "mutirao_da_laje",
     "peso": 600,
     "idade": [22, 55],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "classe_origem": { "max": 1 }, "semMarcas": ["casa_propria"] },
+    "condicoes": { "patrimonio": { "max": 250000 }, "classe_origem": { "max": 1 }, "semMarcas": ["casa_propria"] },
     "texto": "Os vizinhos toparam um mutirão para bater a laje da sua casa no sábado. Você entra com o cimento, a carne e a cerveja; eles entram com as costas.",
     "resumo": "chamou os vizinhos para bater a laje da casa",
     "escolhas": [

@@ -585,7 +585,7 @@
     "tensao": 2,
     "repetivel": true,
     "intervalo": 4,
-    "texto": "Vocês estão pensando em ter um filho. {amor} já escolheu três nomes; você já fez as contas duas vezes.",
+    "texto": "[Vocês estão pensando em ter um filho. {amor} já escolheu três nomes; você já fez as contas duas vezes.|{amor} parou na vitrine de uma loja de bebê e não disse nada. Em casa, disse: \"e se fosse agora?\"|O assunto do filho voltou para a mesa do café, entre o pão e a conta de luz. Desta vez, ninguém mudou de assunto.]",
     "resumo": "pensou em ter filhos com {amor}",
     "escolhas": [
       {

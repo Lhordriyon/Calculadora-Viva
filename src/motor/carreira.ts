@@ -18,7 +18,7 @@ import type { DefCarreira } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { verbaDe } from './pesquisa.ts';
 import { nomeDoDiploma } from './faculdade.ts';
-import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA } from './regras.ts';
+import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA, tempoNoCargo } from './regras.ts';
 import { aleatorio, sortear, sortearIndice } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
@@ -299,7 +299,10 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
   const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).promocao : 1;
   // Quem sonha em virar estrela treina mais, ensaia mais e aparece mais: sobe com o dobro da chance no palco (bloco S1).
   const garra = def.fama && eu.q['projeto_estrela'] ? GARRA_DO_SONHO : 1;
-  const chance = Math.min(0.9, Math.max(0, def.promocao * (1 + (talento - 60) / 80) * piramide * verbaDe(e, def.verba) * doChefe * garra * fatorDoNome(eu.n['nome_no_oficio'] ?? 50).promocao));
+  // No palco e no campo, um ano muda tudo; no resto, o tempo de casa conta.
+  const desde = def.fama ? undefined : e.historico.findLast((h) => h.mudancas?.some((m) => m.c === 'eu.nivel' || m.c === 'eu.carreira'));
+  const espera = def.fama ? 1 : tempoNoCargo(e.ano - (desde?.ano ?? e.ano), nivel);
+  const chance = Math.min(0.9, Math.max(0, def.promocao * espera * (1 + (talento - 60) / 80) * piramide * verbaDe(e, def.verba) * doChefe * garra * fatorDoNome(eu.n['nome_no_oficio'] ?? 50).promocao));
   if (aleatorio(e.rng) >= chance) return;
   const sobe: Mudanca[] = [];
   const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'carreira:promocao', texto: '' });

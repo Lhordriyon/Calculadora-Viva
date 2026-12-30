@@ -48,6 +48,8 @@ Você achou incoerências jogando. Consertei cada uma, joguei mais de vinte vida
 - **Quem herda sabe quem é.** A primeira linha diz a sua profissão, e o plano que você já cumpriu uma vez continua cumprido, mesmo que o número caia depois.
 - **Seus filhos crescem na sua frente.** O filho adulto casa e tem filho enquanto você vive, e você é chamado. Antes, dois em cada três herdeiros com filho apareciam com uma criança de que os avós nunca tinham ouvido falar.
 - **O trabalho das cenas é o seu.** Mecânico não atende mais telefone, dono de loja não leva bronca de gerente, e quem larga tudo para ser marceneiro vira marceneiro. Aceitar o que aparecer agora dá um emprego com nome e cargo.
+- **Subir leva tempo.** Ninguém mais vira diretora de escola aos 28: os anos no cargo contam na promoção. E quem já manda não recebe mais a cena de quem está na ponta.
+- **A mesma frase, só uma vez.** Numa vida, 24 frases voltavam iguais. Agora são umas 10, quase todas de número ou de nome.
 - **O cargo muda a cena.** A votação polêmica tem onze assuntos, da rua da feira à reforma, conforme o que você governa. Quem tem mandato não recebe convite para parar.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 

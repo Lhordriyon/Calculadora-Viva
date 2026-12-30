@@ -228,7 +228,7 @@
       {
         "texto": "Ligar na hora",
         "resumo": "ligou para {ator} depois de anos", "costume": "presente",
-        "resultado": { "texto": "{ator} atendeu no primeiro toque e chorou no segundo minuto. Vocês combinaram de se ver, e dessa vez é sério.", "efeitos": { "ator.vinculo": 10, "ator.magoa": -6, "felicidade": 3 } }
+        "resultado": { "texto": "[{ator} atendeu no primeiro toque e chorou no segundo minuto. Vocês combinaram de se ver, e dessa vez é sério.|{ator} atendeu dizendo o seu nome inteiro, como quem confere. A conversa durou uma hora, e ninguém perguntou por que demorou tanto.|Vocês falaram ao mesmo tempo, pararam ao mesmo tempo e riram. Depois disso, ficou fácil.]", "efeitos": { "ator.vinculo": 10, "ator.magoa": -6, "felicidade": 3 } }
       },
       {
         "texto": "Responder com um emoji",

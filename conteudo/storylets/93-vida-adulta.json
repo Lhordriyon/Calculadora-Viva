@@ -862,7 +862,7 @@
         "texto": "Sugerir só o cartório",
         "resumo": "sugeriu que {ator} casasse só no cartório",
         "resultado": {
-          "texto": "Você falou do preço do buffet com convicção. {ator} casou no cartório, com almoço em casa, e até hoje lembra do seu discurso sobre buffet.",
+          "texto": "[Você falou do preço do buffet com convicção. {ator} casou no cartório, com almoço em casa, e até hoje lembra do seu discurso sobre buffet.|{ator} casou numa quinta, no cartório, entre um inventário e uma segunda via. O almoço foi bom. A festa que não teve é assunto todo Natal.]",
           "efeitos": { "ator.vinculo": -6, "felicidade": 1, "marcas": ["ator.casado"] }
         }
       }

@@ -1245,7 +1245,7 @@
   {
     "id": "plantao_lotado",
     "idade": [22, 64],
-    "condicoes": { "eu.tem_chefe": { "min": 1 }, "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "nivel": { "max": 2 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 4000,
     "repetivel": true,
     "intervalo": 8,
@@ -1453,7 +1453,7 @@
   {
     "id": "tarifa_do_app",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "nivel": { "max": 1 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 7500,
     "repetivel": true,
     "intervalo": 6,
@@ -1610,7 +1610,7 @@
     "id": "atendimento_robo",
     "onde": "qualquer",
     "idade": [20, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["telemarketing"], "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["telemarketing"], "nivel": { "max": 0 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 4000,
     "texto": "A empresa trocou metade do atendimento por um robô que pede desculpas melhor que você. A outra metade vai \"treinar o robô\".",
     "resumo": "viu o atendimento ser trocado por um robô",

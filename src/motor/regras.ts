@@ -95,6 +95,12 @@ export const PESO_CONFORTO_BENS = 0.6;
 /** Carreira: a chance de subir de cargo cai a cada degrau (multiplica por isto a cada nível); no palco, cai mais. */
 export const PIRAMIDE = 0.8;
 export const PIRAMIDE_DA_FAMA = 0.45;
+/**
+ * O tempo no cargo pesa na promoção: quem chegou no ano passado espera, quem já faz aquilo há anos é o próximo da fila. A
+ * chance cheia vem aos 3 anos no primeiro cargo, 4 no segundo, e assim por diante; a que mais cresce chega a uma vez e
+ * meia. Numa vida lida, a professora virou diretora de escola aos 28, três anos depois de efetiva (I-489).
+ */
+export const tempoNoCargo = (anos: number, nivel: number): number => Math.max(0.1, Math.min(1.5, anos / (3 + nivel)));
 /** Quem sonha em virar estrela (bloco S1) sobe com esta vez a chance numa carreira de holofote: a garra do sonho. */
 export const GARRA_DO_SONHO = 2;
 /** Truste: quanto custa comprar uma concorrente (fração do valor da empresa) e quantas compras fazem um truste. */

@@ -229,7 +229,7 @@
   {
     "id": "quartel_sem_verba",
     "idade": [18, 60],
-    "condicoes": { "carreira": "militar", "pais.pol_defesa": { "max": 0 } },
+    "condicoes": { "carreira": "militar", "nivel": { "max": 4 }, "pais.pol_defesa": { "max": 0 } },
     "peso": 15000,
     "texto": "Com a defesa desmobilizada, o quartel cortou o treino de tiro, o rancho de sábado e a promoção da sua turma. O caminhão do batalhão anda empurrado, e o coronel chama isso de \"exercício\".",
     "resumo": "viu o quartel ficar sem verba",

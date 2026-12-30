@@ -32,6 +32,8 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **A cena marcada no último ano dela** (`diretor.ts`, I-485): passa na frente da falta de trabalho e das outras cenas do mandato. O curso técnico se oferece depois do ENEM, e a aula da noite acontece no ano em que se estuda.
 - **O trabalho das cenas é o seu** (I-486): 17 cenas pedem o ofício certo, as de empregado pedem quem tem chefe (`tem_chefe`), e o desfecho que muda o setor muda a profissão (`emprego: "o_que_aparecer"`, ou `eu.ocupacao` com o ofício que a cena mostrou). O validador recusa o contrário.
 - **Cada um quer a sua coisa** (`ambicoes.ts`, `inedito.ts`, I-487): o plano que outra pessoa da roda tem puxa menos, a frase lida é reconhecida também com "ele" e "dela", e a saúde ganhou dez finais.
+- **A mesma frase, só uma vez** (I-488): 24 → 10 frases repetidas por vida (80 vidas). Variantes nas cenas que mais voltavam; `o_amor_quer_voltar` só com quem se mudou junto; o mutirão da laje não chega a quem já tem R$ 250 mil.
+- **O cargo leva o seu tempo** (`regras.ts › tempoNoCargo`, I-489): a chance de promoção cresce com os anos no cargo; 44 cenas de ofício ganharam o cargo máximo (`nivel`); a demissão da escola e do hospital tem texto próprio.
 - **O sonho de governar espera quem está no cargo** (I-461), e "vocês duas" é "vocês duas" (I-462).
 
 ---

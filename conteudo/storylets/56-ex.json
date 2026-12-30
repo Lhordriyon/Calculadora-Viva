@@ -25,7 +25,7 @@
         { "texto": "[As mensagens de {ator} encurtaram até virar \"ok\" e um joinha.|{ator} já não pergunta como foi o seu dia, e você já não repara.|Vocês jantam olhando cada um para o seu celular.|{ator} esqueceu a data de vocês, e você só lembrou no dia seguinte.]" }
       ]
     },
-    "texto": "{esfriou} {sinal} Numa sexta à noite, com a pizza esfriando também, veio a pergunta: \"a gente ainda está junto?\"",
+    "texto": "{esfriou} {sinal} [Numa sexta à noite, com a pizza esfriando também, veio a pergunta: \"a gente ainda está junto?\"|Na volta do mercado, com as sacolas na mão, {ator} perguntou: \"a gente está bem?\" O sinal abriu, e ninguém atravessou.|Num domingo de chuva, uma mala apareceu aberta em cima da cama, sem nada dentro. Ninguém disse de quem era a ideia.]",
     "resumo": "viu o namoro com {ator} esfriar",
     "escolhas": [
       {
@@ -34,7 +34,7 @@
         "efeitos": { "dinheiro": -400 },
         "teste": { "decide": "chance" },
         "sucesso": {
-          "texto": "{ator} topou tentar, {porque}. Vocês viajaram no fim de semana, sem celular, e voltaram com assunto para mais um ano.",
+          "texto": "{ator} topou tentar, {porque}. [Vocês viajaram no fim de semana, sem celular, e voltaram com assunto para mais um ano.|Terça virou dia de jantar fora de casa, mesmo que seja pastel. Na quarta terça, vocês perderam a hora.|Vocês pintaram a sala num sábado, de uma cor que ninguém queria. Riram dela o ano inteiro.]",
           "resumo": "salvou o namoro com {ator}",
           "efeitos": { "ator.vinculo": 10, "felicidade": 2 }
         },
@@ -48,7 +48,7 @@
         "texto": "Terminar numa conversa honesta",
         "resumo": "terminou o namoro com {ator} numa conversa honesta", "costume": "firme",
         "resultado": {
-          "texto": "Vocês conversaram até a pizza acabar, choraram um pouco e combinaram de não virar inimigos. Por enquanto, deu certo.",
+          "texto": "[Vocês conversaram até tarde, choraram um pouco e combinaram de não virar inimigos. Por enquanto, deu certo.|Dividiram os discos, as panelas e os amigos em comum. Os amigos deram mais trabalho.|{ator} disse o que estava errado, você disse o que faltou, e as duas listas eram quase a mesma. Terminaram com um abraço comprido.]",
           "efeitos": { "removerMarcas": ["namoro"], "ator.magoa": 8, "felicidade": -4 }
         }
       },

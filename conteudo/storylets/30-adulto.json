@@ -95,7 +95,14 @@
     },
     "repetivel": true,
     "intervalo": 3,
-    "texto": "Reunião de quinze minutos por vídeo. A palavra \"[reestruturação|sinergia|realinhamento]\" aparece quatro vezes. A sua câmera estava desligada; a deles, não. No fim, pediram o crachá de volta.",
+    "trechos": {
+      "aviso": [
+        { "se": {"carreira": ["programador", "cientista_dados", "contador", "analista_investimentos", "bancario", "jornalista", "publicitario", "engenheiro", "arquiteto", "advogado", "telemarketing", "treinador_de_maquinas"]}, "texto": "[Reunião de quinze minutos por vídeo. A palavra \"reestruturação\" aparece quatro vezes. A sua câmera estava desligada; a deles, não. No fim, pediram o crachá de volta.|O convite da reunião chegou às oito para as oito e quinze, sem assunto. Falaram \"realinhamento\" duas vezes e o seu nome, uma. No fim, pediram o crachá de volta.|O seu acesso parou de funcionar antes do telefonema. A moça do RH leu um texto que falava em \"sinergia\" e pediu o crachá de volta.]" },
+        { "se": { "carreira": ["professor", "professor_universitario", "enfermeiro", "medico", "tecnico_enfermagem", "psicologo"] }, "texto": "[O quadro de horários do mês saiu com um buraco, e o buraco era você. A diretoria usou a palavra \"readequação\". No fim, pediram o crachá de volta.|Chamaram você entre um turno e outro. A verba acabou antes do ano, disseram, e olharam para o relógio da parede. No fim, pediram o crachá de volta.]" },
+        { "texto": "[O gerente chamou você na sala do fundo no fim do turno. Tinha duas cadeiras e um envelope. No fim, pediram o crachá de volta.|A escala da semana saiu sem o seu nome. Você achou que era erro de digitação, e o encarregado olhou para o chão. Pediram o crachá de volta.|Pagaram o mês certo, o que já era estranho. Embaixo do recibo tinha outro papel, com um lugar para assinar. Pediram o crachá de volta.]" }
+      ]
+    },
+    "texto": "{aviso}",
     "resumo": "foi demitid{o|a}",
     "escolhas": [
       {
@@ -116,7 +123,7 @@
           }
         },
         "fracasso": {
-          "texto": "O negócio fechou em um ano. A rescisão foi junto, e deixou recado.",
+          "texto": "[O negócio fechou em um ano. A rescisão foi junto, e deixou recado.|O ponto era bom para quem passava de carro, e todo mundo passava. Em um ano, você devolveu as chaves e a rescisão.]",
           "resumo": "gastou a rescisão num negócio que quebrou",
           "efeitos": { "renda": { "definir": 0 }, "divida": 15000, "felicidade": -6 }
         }
@@ -137,11 +144,11 @@
         "efeitos": { "dinheiro": 12000 },
         "teste": { "atributo": "inteligencia", "dificuldade": 45 },
         "sucesso": {
-          "texto": "Em dois meses, emprego novo e um chefe menos pior que o anterior.",
+          "texto": "[Em dois meses, emprego novo e um chefe menos pior que o anterior.|Uma pessoa da firma antiga indicou você na nova. O café de lá é melhor.|Na décima primeira entrevista, perguntaram qual era o seu defeito. Você disse “entrevista”, e deram a vaga.]",
           "efeitos": { "renda": 4000, "felicidade": 2 }
         },
         "fracasso": {
-          "texto": "Você aceitou um salário menor. Era isso ou o cheque especial.",
+          "texto": "[Você aceitou um salário menor. Era isso ou o cheque especial.|A vaga pagava menos e ficava mais longe. Você assinou com a caneta deles.|O anúncio dizia “salário a combinar”. Combinaram para baixo.]",
           "efeitos": { "renda": -10000, "felicidade": -4 }
         }
       },

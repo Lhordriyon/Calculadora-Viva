@@ -286,7 +286,7 @@
         { "texto": "[A festa vai ser no quintal da família, com som alugado e gambiarra de luz.|Vai ser num sábado às onze da manhã, porque à tarde o salão é de outra pessoa.|A lista começou com quarenta convidados e já está em cento e doze, sem contar crianças.|O convite tem foto dos noivos na praia, de costas, olhando o horizonte.]" }
       ]
     },
-    "texto": "{ator} vai casar e quer você no altar, de {padrinho|madrinha}. {festa}",
+    "texto": "[{ator} vai casar e quer você no altar, de {padrinho|madrinha}.|Casamento de {ator}. O convite de {padrinho|madrinha} é seu, e veio com o seu nome escrito à mão.|{ator} ligou rindo e chorando. Vai casar, e nem perguntou se você aceita ser {padrinho|madrinha}.] {festa}",
     "resumo": "foi chamad{o|a} para {padrinho|madrinha} no casamento de {ator}",
     "escolhas": [
       {
@@ -310,7 +310,7 @@
           "efeitos": { "ator.vinculo": 8, "felicidade": 3 }
         },
         "fracasso": {
-          "texto": "O discurso teve uma piada sobre um namoro antigo de {ator} que só você achou engraçada.",
+          "texto": "[O discurso teve uma piada sobre um namoro antigo de {ator} que só você achou engraçada.|Você trocou o nome de quem estava casando com {ator}. O salão inteiro corrigiu, em coro.]",
           "efeitos": { "ator.magoa": 10, "felicidade": -2 }
         }
       },
@@ -342,7 +342,7 @@
         "bloqueio": "o presente de {padrinho|madrinha} não cabe no mês",
         "efeitos": { "ator.filhos": 1, "marcas": ["ator.pai_mae"] },
         "resultado": {
-          "texto": "Você deu uma correntinha de ouro e segurou o bebê na foto como quem segura um troféu.",
+          "texto": "[Você deu uma correntinha de ouro e segurou o bebê na foto como quem segura um troféu.|O presente veio numa caixa maior que o bebê. {ator} disse que não precisava, e já estava abrindo.|Você deu um berço de madeira boa. Três crianças ainda vão dormir nele, e {ator} faz questão de contar de quem veio.]",
           "efeitos": { "dinheiro": -800, "ator.vinculo": 10, "felicidade": 2 }
         }
       },
@@ -351,7 +351,7 @@
         "resumo": "batizou o filho de {ator}",
         "efeitos": { "ator.filhos": 1, "marcas": ["ator.pai_mae"] },
         "resultado": {
-          "texto": "Você chegou de roupa emprestada e saiu de {padrinho|madrinha}. O bebê chorou a missa inteira, menos no seu colo.",
+          "texto": "[Você chegou de roupa emprestada e saiu de {padrinho|madrinha}. O bebê chorou a missa inteira, menos no seu colo.|Na hora da foto, o bebê agarrou o seu dedo e não soltou mais. {ator} fingiu que tinha entrado um cisco no olho.]",
           "efeitos": { "ator.vinculo": 7, "felicidade": 2 }
         }
       },

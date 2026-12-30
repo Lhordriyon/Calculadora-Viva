@@ -10,7 +10,7 @@
     "condicoes": {
       "carreira": [
         "entregador"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -72,7 +72,7 @@
     "condicoes": {
       "carreira": [
         "motorista_app"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -132,7 +132,7 @@
     "condicoes": {
       "carreira": [
         "vendedor"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -193,7 +193,7 @@
     "condicoes": {
       "carreira": [
         "garcom"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -253,7 +253,7 @@
     "condicoes": {
       "carreira": [
         "pedreiro"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -315,7 +315,7 @@
     "condicoes": {
       "carreira": [
         "cozinheiro"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -386,7 +386,7 @@
     "condicoes": {
       "carreira": [
         "telemarketing"
-      ],
+      ], "nivel": { "max": 0 },
       "renda": {
         "min": 1
       },
@@ -641,7 +641,7 @@
     "condicoes": {
       "carreira": [
         "cabeleireiro"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -715,7 +715,7 @@
     "condicoes": {
       "carreira": [
         "eletricista"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -777,7 +777,7 @@
     "condicoes": {
       "carreira": [
         "mecanico"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -899,7 +899,7 @@
     "condicoes": {
       "carreira": [
         "policial"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -1026,7 +1026,7 @@
     "condicoes": {
       "carreira": [
         "militar"
-      ],
+      ], "nivel": { "max": 3 },
       "renda": {
         "min": 1
       },
@@ -1102,7 +1102,7 @@
     "condicoes": {
       "carreira": [
         "servidor_publico"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -1164,7 +1164,7 @@
     "condicoes": {
       "carreira": [
         "professor"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -1226,7 +1226,7 @@
     "condicoes": {
       "carreira": [
         "professor_universitario"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -1289,7 +1289,7 @@
     "condicoes": {
       "carreira": [
         "enfermeiro"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -1349,7 +1349,7 @@
     "condicoes": {
       "carreira": [
         "medico"
-      ],
+      ], "nivel": { "max": 3 },
       "renda": {
         "min": 1
       },
@@ -1679,7 +1679,7 @@
     "condicoes": {
       "carreira": [
         "delegado"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -1806,7 +1806,7 @@
     "condicoes": {
       "carreira": [
         "engenheiro"
-      ],
+      ], "nivel": { "max": 3 },
       "renda": {
         "min": 1
       },
@@ -1943,7 +1943,7 @@
     "condicoes": {
       "carreira": [
         "programador"
-      ],
+      ], "nivel": { "max": 3 },
       "renda": {
         "min": 1
       },
@@ -2006,7 +2006,7 @@
     "condicoes": {
       "carreira": [
         "cientista_dados"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -2205,7 +2205,7 @@
     "condicoes": {
       "carreira": [
         "bancario"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -2278,7 +2278,7 @@
     "condicoes": {
       "carreira": [
         "jornalista"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -2342,7 +2342,7 @@
     "condicoes": {
       "carreira": [
         "publicitario"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -2530,7 +2530,7 @@
     "condicoes": {
       "carreira": [
         "piloto"
-      ],
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },
@@ -2746,7 +2746,7 @@
     "condicoes": {
       "carreira": [
         "cantor"
-      ],
+      ], "nivel": { "max": 0 },
       "renda": {
         "min": 1
       },
@@ -4228,7 +4228,7 @@
     "condicoes": {
       "carreira": [
         "treinador_de_maquinas"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },
@@ -4405,7 +4405,7 @@
     "condicoes": {
       "carreira": [
         "zelador_de_rua"
-      ],
+      ], "nivel": { "max": 1 },
       "renda": {
         "min": 1
       },

@@ -43,7 +43,7 @@
   {
     "id": "giz_do_proprio_bolso",
     "idade": [22, 64],
-    "condicoes": { "carreira": ["professor"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "carreira": ["professor"], "nivel": { "max": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "Corte de verba na educação: a escola pediu para os professores \"economizarem material\". Você já compra o giz, o papel e o lanche de um aluno.",
     "resumo": "deu aula na escola com corte de verba",
@@ -156,7 +156,7 @@
   {
     "id": "segundo_carro",
     "idade": [20, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "nivel": { "max": 1 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "texto": "Com a economia aquecida, sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
     "resumo": "pensou em montar uma pequena frota",
@@ -227,7 +227,7 @@
   {
     "id": "clientes_em_panico",
     "idade": [22, 64],
-    "condicoes": { "carreira": ["bancario", "analista_investimentos"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "carreira": ["bancario", "analista_investimentos"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "Na crise, os clientes do banco entraram em pânico: todo mundo quer sacar tudo, agora, e quem atende é você.",
     "resumo": "atendeu clientes em pânico na crise",
@@ -318,7 +318,7 @@
     "id": "gorjeta_boa",
     "peso": 7500,
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["garcom", "cozinheiro", "chef"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["garcom", "cozinheiro", "chef"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "repetivel": true,
     "intervalo": 6,
     "texto": "Com a economia aquecida, o restaurante lotou todos os dias e as gorjetas dobraram. Um cliente fixo deixou um bilhete: \"o melhor atendimento da cidade\".",
@@ -328,7 +328,7 @@
   {
     "id": "pedreiro_vale_ouro",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["pedreiro"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["pedreiro"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "texto": "Com o boom de obras, quem sabe assentar tijolo virou disputado: três construtoras querem você para ontem, e uma oferece carro da empresa.",
     "resumo": "foi disputad{o|a} pelas construtoras no boom",
@@ -392,7 +392,7 @@
   {
     "id": "clinica_particular_contrata",
     "idade": [22, 64],
-    "condicoes": { "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 4000,
     "texto": "Com a economia aquecida, uma rede de clínicas particulares está contratando e paga o dobro do hospital. A consulta lá dura doze minutos, com cronômetro.",
     "resumo": "foi chamad{o|a} para trabalhar numa rede de clínicas particulares",
@@ -426,7 +426,7 @@
   {
     "id": "cursinho_paga_bem",
     "idade": [22, 64],
-    "condicoes": { "carreira": ["professor", "professor_universitario"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "carreira": ["professor", "professor_universitario"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "texto": "Um cursinho pré-vestibular quer você para dar aulas à noite: paga por hora o que a escola paga por semana. Os alunos chamam o professor pelo apelido e o apelido aparece no outdoor.",
     "resumo": "foi chamad{o|a} para dar aulas num cursinho",
@@ -509,7 +509,7 @@
   {
     "id": "frete_sumiu",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app", "entregador"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app", "entregador"], "nivel": { "max": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "Com a economia parada, o frete sumiu e o diesel subiu. [O caminhão parado custa mais que o caminhão andando.|Os aplicativos baixaram a tarifa de novo.|O posto da estrada aceita fiado só de quem é conhecido.]",
     "resumo": "viu o trabalho no transporte minguar na recessão",

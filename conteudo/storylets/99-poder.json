@@ -1346,7 +1346,7 @@
     "intervalo": 8,
     "trechos": { "convite": [
       { "se": { "marcas": ["ex_politico"] }, "texto": "[O partido ligou antes do almoço. Tem uma vaga para a Câmara da cidade, e o seu nome ainda abre porta. Em algumas ruas, também fecha.|A Câmara da cidade renova as cadeiras este ano. Uma delas já foi sua, e o garçom do café de lá ainda sabe como você toma o seu.|O presidente do partido veio pessoalmente, com pão de queijo. Quer alguém que já conheça o caminho da Câmara da cidade.]" },
-      { "se": { "jaViveu": "a_urna_do_sonho" }, "texto": "Outra eleição na cidade, outra vaga na chapa. O presidente do partido guardou a sua foto três por quatro. \"Você ainda discorda do jornal?\", perguntou." },
+      { "se": { "jaViveu": "a_urna_do_sonho" }, "texto": "[Outra eleição na cidade, outra vaga na chapa. O presidente do partido guardou a sua foto três por quatro. \"Você ainda discorda do jornal?\", perguntou.|O partido da esquina pintou a parede de novo, e o seu nome continua na lista. A tinta secou antes de você responder.|Ano de urna. Na padaria, dois vizinhos já discutem em quem votar para a Câmara da cidade, e um deles apontou para você com o pão.|O telefone do partido tocou no mesmo mês da outra vez. \"A cadeira está vazia, e a cidade continua com o mesmo buraco na rua\", disseram.]" },
       { "texto": "É ano de eleição para a Câmara da cidade. O partido da esquina tem uma vaga na chapa, uma foto três por quatro sua e nenhuma objeção. O jornal das oito começa em dez minutos." }
     ] },
     "texto": "{convite}",
@@ -1364,13 +1364,13 @@
           "ajuste": 0.2
         },
         "sucesso": {
-          "texto": "Foram oitocentas portas e dois cachorros que não gostaram de você. Na apuração, faltava uma urna, e era a da sua rua. Eleit{o|a}.",
+          "texto": "[Foram oitocentas portas e dois cachorros que não gostaram de você. Na apuração, faltava uma urna, e era a da sua rua. Eleit{o|a}.|Você tomou café em cento e doze cozinhas e não recusou nenhum. Ganhou a cadeira e uma gastrite. Eleit{o|a}.|Numa das portas, uma senhora pediu um ônibus que passasse antes das seis. Você anotou na mão, e ganhou com a mão ainda manchada. Eleit{o|a}.]",
           "efeitos": {
             "felicidade": 8
           }
         },
         "fracasso": {
-          "texto": "Faltaram quarenta e um votos. Você sabe o nome de quinze pessoas que prometeram e não foram. Elas ainda acenam.",
+          "texto": "[Faltaram quarenta e um votos. Você sabe o nome de quinze pessoas que prometeram e não foram. Elas ainda acenam.|Choveu no domingo, e a sua rua é a que alaga. Você perdeu por menos gente do que cabe num ônibus.|Você gastou dois pares de sapato e perdeu para um homem que gastou um alto-falante.]",
           "efeitos": {
             "felicidade": -3
           }
@@ -1387,13 +1387,13 @@
           "ajuste": 0.8
         },
         "sucesso": {
-          "texto": "O seu rosto ficou em cada poste da cidade por três meses. No quarto, ele tinha uma cadeira. Eleit{o|a}, e com um calo de apertar mão.",
+          "texto": "[O seu rosto ficou em cada poste da cidade por três meses. No quarto, ele tinha uma cadeira. Eleit{o|a}, e com um calo de apertar mão.|A carreata parou o trânsito por duas horas. Metade buzinou de apoio, e a outra metade só queria passar. Eleit{o|a}.|O jingle era ruim o bastante para ninguém esquecer. No dia da posse, a banda da escola tocou ele. Eleit{o|a}.]",
           "efeitos": {
             "felicidade": 7
           }
         },
         "fracasso": {
-          "texto": "O santinho cobriu a calçada da escola inteira, e no dia seguinte você ajudou a varrer. Não deu. Um menino guardou um de lembrança.",
+          "texto": "[O santinho cobriu a calçada da escola inteira, e no dia seguinte você ajudou a varrer. Não deu. Um menino guardou um de lembrança.|O carro de som passou tantas vezes que a rua aprendeu a letra e esqueceu o número. Não deu.|O outdoor caiu na véspera, com o vento, em cima do carro de um eleitor. Não deu.]",
           "efeitos": {
             "felicidade": -4
           }
@@ -1403,7 +1403,7 @@
         "texto": "Deixar para a próxima",
         "resumo": "deixou a candidatura para a próxima eleição",
         "resultado": {
-          "texto": "A vaga ficou com o dono da farmácia. À noite, você discutiu com o jornal das oito, e o jornal ganhou.",
+          "texto": "[A vaga ficou com o dono da farmácia. À noite, você discutiu com o jornal das oito, e o jornal ganhou.|Puseram no seu lugar um professor de natação. Ele prometeu uma piscina, e você votou nele.|Você disse que este ano não. O presidente do partido riscou o seu nome a lápis, de leve.|A chapa fechou sem você. No domingo da urna, você ficou reparando em como a escola estava mal pintada.|A foto três por quatro voltou pelo correio, com um bilhete: “para quando der”.]",
           "efeitos": {
             "felicidade": -2
           }
@@ -1929,7 +1929,7 @@
         },
         "costume": "firme",
         "sucesso": {
-          "texto": "Foram três horas lendo o que você prometeu e o que você fez, em duas colunas. A segunda era menor. Reeleit{o|a}, mesmo assim. Ou por isso.",
+          "texto": "[Foram três horas lendo o que você prometeu e o que você fez, em duas colunas. A segunda era menor. Reeleit{o|a}, mesmo assim. Ou por isso.|Choveu, e ninguém foi embora. Uma mulher pediu para você repetir a parte da ponte que não saiu. Você repetiu. Reeleit{o|a}.]",
           "efeitos": {
             "felicidade": 8,
             "eu.popularidade": 4

@@ -318,7 +318,7 @@
         }
       ]
     },
-    "texto": "Eleição para presidente, e desta vez os blocos menores cresceram. O assunto é {pauta}; {governo} {clima}. [No debate, falaram de rio, de fábrica e de família, todos ao mesmo tempo.|O vizinho trocou a bandeira da janela pela terceira vez no mês.|No ponto de ônibus, três desconhecidos discutiram um viaduto que ainda não existe.|O jingle de um deles gruda, e você já se pegou cantando na louça.|O santinho novo veio impresso em papel reciclado, em capacete e em terço.]",
+    "texto": "[Eleição para presidente, e desta vez os blocos menores cresceram.|Ano de urna para presidente, com mais bandeira na rua do que poste.|Tem eleição para presidente, e três blocos que ninguém levava a sério apareceram na pesquisa.] O assunto é {pauta}; {governo} {clima}. [No debate, falaram de rio, de fábrica e de família, todos ao mesmo tempo.|O vizinho trocou a bandeira da janela pela terceira vez no mês.|No ponto de ônibus, três desconhecidos discutiram um viaduto que ainda não existe.|O jingle de um deles gruda, e você já se pegou cantando na louça.|O santinho novo veio impresso em papel reciclado, em capacete e em terço.]",
     "resumo": "votou para presidente",
     "escolhas": [
       {

@@ -7,7 +7,7 @@ import { carreiraDe, regraDaCarreira } from '../src/motor/carreira.ts';
 import { aplicarEfeitos } from '../src/motor/efeitos.ts';
 import type { Efeitos } from '../src/motor/esquema.ts';
 import { continuarComoHerdeiro, herdeiroPossivel, IMPOSTO_HERANCA } from '../src/motor/herdeiro.ts';
-import { ganhar } from '../src/motor/livro.ts';
+import { definirTexto, ganhar, lancar, novaEntrada } from '../src/motor/livro.ts';
 import { criarPersonagem, morrerPersonagem } from '../src/motor/pessoas.ts';
 import { mandatosSeguidos, proximaEleicao, regraDoPoder } from '../src/motor/poder.ts';
 import { elegivel } from '../src/motor/storylets.ts';
@@ -92,6 +92,26 @@ describe('carreira', () => {
     expect(indice).toBeGreaterThan(1);
   });
 
+  it('quem chegou ao cargo no ano passado sobe bem menos do que quem está nele há cinco anos', () => {
+    const sobe = (anos: number) => {
+      let n = 0;
+      for (let s = 1; s <= 120; s++) {
+        const e = adulto(s);
+        const eu = e.entidades['eu']!;
+        const reg: Mudanca[] = [];
+        definirTexto(e, reg, 'eu', 'carreira', 'programador');
+        lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'teste:vaga', texto: '' }), reg);
+        Object.assign(eu.t, { setor: 'tecnologia', ocupacao: 'programador' });
+        Object.assign(eu.n, { nivel: 0, renda: 60000, inteligencia: 70 });
+        e.ano += anos;
+        regraDaCarreira(e, c, []);
+        n += eu.n['nivel'] ?? 0;
+      }
+      return n;
+    };
+    expect(sobe(1)).toBeLessThan(sobe(5) / 2);
+  });
+
   it('o cargo sobe com os anos, e uma demissão de storylet encerra a carreira', () => {
     const e = adulto(6);
     const eu = e.entidades['eu']!;
@@ -99,7 +119,7 @@ describe('carreira', () => {
     eu.n['nivel'] = 0;
     eu.n['renda'] = 60000;
     eu.n['inteligencia'] = 90;
-    for (let i = 0; i < 40 && (eu.n['nivel'] ?? 0) < 2; i++) regraDaCarreira(e, c, []);
+    for (let i = 0; i < 40 && (eu.n['nivel'] ?? 0) < 2; i++, e.ano++) regraDaCarreira(e, c, []);
     expect(eu.n['nivel']).toBeGreaterThanOrEqual(2);
     expect(eu.n['renda']).toBeGreaterThan(60000);
     expect(e.historico.some((h) => h.ref === 'carreira:promocao')).toBe(true);

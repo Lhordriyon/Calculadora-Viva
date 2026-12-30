@@ -787,7 +787,7 @@
     },
     "adoeceu": {
       "textos": [
-        "{ator.quem} {queda}. [A família inteira virou especialista em bula.|O grupo da família só fala disso.|Ninguém dormiu direito naquela semana.|A geladeira virou mural de horário de remédio.|Cada visita trouxe uma sopa e um palpite.|O médico falou devagar, o que nunca é bom sinal.|Alguém achou um chá na internet, e alguém escondeu o chá.|A pasta de exames já não fecha.|A tia fez promessa sem perguntar quem ia pagar.]"
+        "{ator.quem} {queda}. [A família inteira virou especialista em bula.|O grupo da família só fala disso.|Ninguém dormiu direito naquela semana.|A geladeira virou mural de horário de remédio.|Cada visita trouxe uma sopa e um palpite.|O médico falou devagar, o que nunca é bom sinal.|Alguém achou um chá na internet, e alguém escondeu o chá.|A pasta de exames já não fecha.|O calendário da cozinha ganhou um círculo por semana.|Todo mundo passou a falar mais baixo perto {ator:dele|dela}.|Quem nunca ligava ligou.|A tia fez promessa sem perguntar quem ia pagar.]"
       ],
       "trechos": {
         "queda": [
@@ -957,7 +957,7 @@
     },
     "separou": {
       "textos": [
-        "{ator.quem} se separou. [Ninguém se surpreendeu, mas todo mundo fingiu.|A divisão dos móveis levou mais tempo que o casamento.|Agora {ator:ele|ela} fala muito em \"recomeço\" e entrou na academia.|O grupo da família ficou dois dias em silêncio, um recorde.]"
+        "{ator.quem} [se separou|voltou a morar sozinh{ator:o|a}: o casamento acabou|assinou a separação numa terça-feira]. [Ninguém se surpreendeu, mas todo mundo fingiu.|A divisão dos móveis levou mais tempo que o casamento.|Agora {ator:ele|ela} fala muito em \"recomeço\" e entrou na academia.|O grupo da família ficou dois dias em silêncio, um recorde.]"
       ],
       "resumo": "{ator.quem} se separou"
     },
@@ -1695,7 +1695,7 @@
     "crise": {
       "textos": [
         "{ator:O|A} {ator} entrou em crise: [bancos quebrando|a bolsa derretendo|fila no seguro-desemprego de lá]. Aqui, [o dólar acordou nervoso e o noticiário aprendeu a pronunciar o nome do ministro de lá|a bolsa caiu antes do café e o dólar subiu antes do almoço|quem tem dívida em dólar parou de dormir].",
-        "Começou uma crise n{ator:o|a} {ator}. [Quem vende {ator.produtos} para lá está sem resposta de e-mail.|O dólar subiu antes do café.|A bolsa daqui caiu por solidariedade.]"
+        "[Começou uma crise n{ator:o|a} {ator}.|Os bancos d{ator:o|a} {ator} amanheceram de porta fechada.|{ator:O|A} {ator} parou de comprar, e o mundo percebeu na mesma semana.] [Quem vende {ator.produtos} para lá está sem resposta de e-mail.|O dólar subiu antes do café.|A bolsa daqui caiu por solidariedade.]"
       ],
       "resumo": "{ator:o|a} {ator} entrou em crise"
     },
@@ -1831,7 +1831,7 @@
       "nome": "economia aquecida",
       "textos": [
         "[O país entrou num ciclo de crescimento.|A economia engatou a quinta marcha.|O país voltou a crescer, e o jornal achou isso notícia.] [Tem placa de \"contrata-se\" em toda esquina.|O shopping abriu outra ala e a fila do restaurante dobrou.|Todo mundo que você conhece trocou de emprego, para melhor.|O açougue voltou a embrulhar picanha.|O cunhado abriu um negócio, e dessa vez tinha cliente.]",
-        "A economia acelerou. [O pedreiro só tem data para março.|A feira ganhou uma segunda rua.|Guindaste no horizonte virou paisagem.|O crédito ficou fácil e as concessionárias, cheias.|Até o tio pessimista admitiu que \"as coisas melhoraram\".]"
+        "[A economia acelerou.|A economia pegou no tranco.|O dinheiro voltou a andar depressa.|Os números do país subiram, e desta vez deu para ver da janela.] [O pedreiro só tem data para março.|A feira ganhou uma segunda rua.|Guindaste no horizonte virou paisagem.|O crédito ficou fácil e as concessionárias, cheias.|Até o tio pessimista admitiu que \"as coisas melhoraram\".]"
       ],
       "choque": [
         "O preço das commodities disparou lá fora [e o dinheiro entrou pelo porto: soja, minério e petróleo valendo ouro.|e o interior do país virou canteiro de obras.|e até a cidade pequena ganhou concessionária nova.]", "Lá fora, todo mundo resolveu comprar ao mesmo tempo, e o Brasil vende. [O preço do minério subiu e levou o humor do país junto.|A estrada do porto virou uma fila só.|A cidade do interior inaugurou a segunda agência de banco.]"

@@ -62,7 +62,7 @@
         },
         "bloqueio": "não há trabalho para onde voltar",
         "resultado": {
-          "texto": "Na segunda, às seis, a sua luz já estava acesa. O luto é paciente e sabe o endereço da firma.",
+          "texto": "[Na segunda, às seis, a sua luz já estava acesa. O luto é paciente e sabe o endereço da firma.|Você respondeu todas as mensagens atrasadas, inclusive as que ninguém esperava mais. O nome de {ator} ficou de fora.|Você pegou o serviço de dois. No fim do mês, elogiaram o seu ritmo, e ninguém perguntou de onde vinha.]",
           "efeitos": {
             "dinheiro": 1500,
             "felicidade": -3.5,
@@ -759,7 +759,7 @@
     "ator": [
       "filho"
     ],
-    "texto": "[{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. Os amigos {ator:dele|dela} agora falam assim. Ninguém sabe de onde veio.|No portão da escola, um amigo de {ator} soltou a sua gíria, aquela, a errada. {ator} olhou para você e fez que não com a cabeça, bem devagar.]",
+    "texto": "[{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. Os amigos {ator:dele|dela} agora falam assim. Ninguém sabe de onde veio.|Dois adolescentes que você nunca viu usaram a sua gíria, a errada, na fila do mercado. Um deles estuda com {ator}.|No portão da escola, um amigo de {ator} soltou a sua gíria, aquela, a errada. {ator} olhou para você e fez que não com a cabeça, bem devagar.]",
     "resumo": "viu a própria gíria errada voltar por {ator}",
     "escolhas": [
       {

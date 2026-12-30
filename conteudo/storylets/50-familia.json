@@ -167,7 +167,7 @@
         "texto": "Cuidar pessoalmente",
         "resumo": "cuidou de {ator.quem} doente",
         "resultado": {
-          "texto": "Você dormiu em cadeira de hospital, aprendeu o nome dos remédios e o das enfermeiras. {ator} melhorou devagar.",
+          "texto": "[Você dormiu em cadeira de hospital, aprendeu o nome dos remédios e o das enfermeiras. {ator} melhorou devagar.|Você virou a pessoa da pasta: exame, receita, pedido, carimbo. {ator} melhorou, e a pasta também.|Foram dezenove noites. {ator} fingia dormir para você dormir, e você fingia também.]",
           "efeitos": {
             "felicidade": -3,
             "saude": -1,
@@ -183,7 +183,7 @@
         "condicoes": { "patrimonio": { "min": 15000 } },
         "bloqueio": "o tratamento custa mais do que você tem",
         "resultado": {
-          "texto": "O hospital parcelou metade; a outra metade foi à vista, sua. O exame saiu em dois dias.",
+          "texto": "[O hospital parcelou metade; a outra metade foi à vista, sua. O exame saiu em dois dias.|O quarto tinha televisão, sofá e um cardápio. A conta veio numa pasta bonita. O exame, no dia seguinte.]",
           "efeitos": { "dinheiro": -12000, "ator.saude": 12, "ator.vinculo": 6 }
         }
       },
@@ -191,7 +191,7 @@
         "texto": "Confiar nos médicos e seguir a vida",
         "resumo": "deixou {ator.quem} com os médicos e seguiu a vida", "costume": "ausente",
         "resultado": {
-          "texto": "{medicos} Você ligou toda semana.",
+          "texto": "{medicos} [Você ligou toda semana.|Você perguntava no grupo e lia a resposta no elevador.|Às quintas, você passava uma mensagem e esperava os dois risquinhos.]",
           "efeitos": { "ator.saude": 3, "felicidade": -1, "ator.vinculo": -2 }
         }
       }

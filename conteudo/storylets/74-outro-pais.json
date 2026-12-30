@@ -1013,7 +1013,12 @@
       "marcaHa": [
         {
           "marca": "mora_fora",
-          "min": 3
+          "min": 3,
+          "max": 9
+        },
+        {
+          "marca": "namoro",
+          "min": 10
         }
       ],
       "ator.vinculo": {
@@ -1022,7 +1027,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 7,
+    "peso": 300,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "{amor} estava olhando fotos da rua de vocês, a de antes. \"A gente veio por quanto tempo mesmo?\" Você tinha dito dois anos. Faz mais.",
