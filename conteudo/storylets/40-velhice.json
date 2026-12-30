@@ -154,6 +154,7 @@
     "trechos": {
       "pago": [
         { "se": { "patrimonio": { "min": 1000000 } }, "texto": "O primeiro pagamento caiu num dia de chuva, no meio de números maiores. Foi o único que você imprimiu." },
+        { "se": { "eu.beneficio": { "min": 20001 } }, "texto": "O primeiro pagamento caiu num dia de chuva, na data certa. Você foi ao banco só para ver a data." },
         { "texto": "O primeiro pagamento caiu num dia de chuva. Um salário mínimo, na data certa. Você foi ao banco só para ver a data." }
       ],
       "ativa": [
@@ -163,6 +164,7 @@
       ],
       "conta": [
         { "se": { "patrimonio": { "min": 1000000 } }, "texto": "Com o que você tem guardado, o benefício não muda nem o mês. A moça do balcão insistiu: é seu, faz anos que é seu. Faltava alguém vir buscar." },
+        { "se": { "eu.beneficio": { "min": 20001 } }, "texto": "A moça do INSS somou a sua vida numa calculadora: cada emprego, cada ano sem nenhum. Teve um de que nem você lembrava. Ela virou a tela, para você conferir." },
         { "se": { "algumaMarca": ["clt", "servidor", "empreendedor", "socio", "influencer", "profissional"] }, "texto": "A moça do INSS somou a sua vida numa calculadora: carteira assinada, carnê pago, carnê que você jurava ter pago. Deu o mínimo. Ela virou a tela, para você conferir." },
         { "texto": "A moça do balcão perguntou quando você trabalhou com carteira. Você disse que trabalhou a vida inteira; com carteira, nunca. Ela parou de digitar e explicou, devagar, que aos 65 existe um benefício para isso." }
       ]
@@ -172,10 +174,10 @@
     "escolhas": [
       {
         "texto": "Pedir o benefício: {eu.beneficio_mes} por mês",
-        "resumo": "passou a receber o benefício mínimo",
+        "resumo": "passou a receber o benefício do INSS",
         "resultado": {
           "texto": "{pago}",
-          "efeitos": { "renda": { "definir": 20000 }, "felicidade": 4, "marcas": ["aposentado"] }
+          "efeitos": { "eu.renda": { "copiar": "eu.beneficio" }, "felicidade": 4, "marcas": ["aposentado"] }
         }
       },
       {
@@ -184,7 +186,7 @@
         "costume": "trabalho",
         "resultado": {
           "texto": "{ativa}",
-          "efeitos": { "renda": { "definir": 26000 }, "felicidade": 2, "saude": -1.5, "marcas": ["aposentado"] }
+          "efeitos": { "eu.renda": { "copiar": "eu.beneficio" }, "felicidade": 2, "saude": -1.5, "marcas": ["aposentado"] }
         }
       }
     ]

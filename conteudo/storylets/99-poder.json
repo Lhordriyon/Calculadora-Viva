@@ -1271,7 +1271,7 @@
       ]
     },
     "trechos": {
-      "nome": [
+      "oferta": [
         {
           "se": {
             "avo.vivo": false
@@ -1283,7 +1283,7 @@
         }
       ]
     },
-    "texto": "{nome} Em troca, quer o seu para uma praça com o nome da sogra dele. A rua, por enquanto, se chama Projetada 4 e não tem esgoto.",
+    "texto": "{oferta} Em troca, quer o seu para uma praça com o nome da sogra dele. A rua, por enquanto, se chama Projetada 4 e não tem esgoto.",
     "resumo": "recebeu a oferta de pôr o nome da família numa rua",
     "escolhas": [
       {

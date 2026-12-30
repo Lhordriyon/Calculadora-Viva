@@ -302,7 +302,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   const enxuto = (texto: string): string => (s.tipo === 'acao' || s.tipo === 'npc' ? semRemateVelho(e, texto) : texto);
   entrada.texto = extras.repeticao
     ? anoSeguido(e, s, ator, capitalizar(renderizar(s.resumo, contexto(e, op))))
-    : enxuto(comQuemE(e, ator, inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), contexto(e, op))))));
+    : enxuto(comQuemE(e, ator, inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator, extras.fonte), contexto(e, op))))));
   let resumo = s.resumo;
   let morte = s.efeitos?.morte;
   let porque: number | undefined;
@@ -477,8 +477,15 @@ function tempoDesde(e: EstadoVida, origem: number | undefined): string {
 }
 
 /** O texto da cena, com a visita antes quando ela precisa da pessoa ali e a pessoa mora em outra cidade. */
-function textoDaCena(e: EstadoVida, c: Conteudo | undefined, s: Storylet, ator: string | undefined): string {
+function textoDaCena(e: EstadoVida, c: Conteudo | undefined, s: Storylet, ator: string | undefined, fonte?: string): string {
   const en = ator ? e.entidades[ator] : undefined;
+  // Na cena de duas pessoas, a outra também pode morar longe: o irmão da Guiana não almoça aqui sem ter vindo (I-512).
+  const deLa = fonte && CENAS_DE_DOIS.has(s.id) ? e.entidades[fonte] : undefined;
+  if (c && s.perto && deLa?.q['mora_longe'] && deLa.t['cidade']) {
+    const v = c.mundo.visitasDeDois;
+    const lista = !en?.q['mora_longe'] || !en.t['cidade'] ? v.soAOutra : en.t['cidade'] === deLa.t['cidade'] ? v.juntos : v.cadaUm;
+    return `${sortear(e.rng, lista).replaceAll('{cidade_da_fonte}', deLa.t['cidade'])} ${s.texto}`;
+  }
   return c && s.perto && en?.q['mora_longe'] && en.t['cidade'] ? `${sortear(e.rng, c.mundo.visitas)} ${s.texto}` : s.texto;
 }
 
@@ -503,7 +510,7 @@ export function apresentarStorylet(
     storylet: s.id,
     instancia: instanciaDe(s, ator),
     causa,
-    texto: comQuemE(e, ator, inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), ctx)))),
+    texto: comQuemE(e, ator, inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator, fonte), ctx)))),
     causas: [...new Set([...(voltam ?? []).map((h) => h.id), ...causas])],
     opcoes,
     marca: marcaDasOpcoes(escrito),

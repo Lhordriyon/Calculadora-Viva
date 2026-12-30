@@ -461,6 +461,8 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     }
     if (s.teste?.decide) lerDaDecisao(atores, tipo, onde);
     for (const [nome, trechos] of Object.entries(s.trechos ?? {})) {
+      // A variável do jogo ganha do trecho: "{nome}" virava o nome de quem joga, no lugar da frase (I-512).
+      if ((VARIAVEIS_GLOBAIS as readonly string[]).includes(nome)) erro(onde, `trechos.${nome}: é o nome de uma variável do jogo, e o trecho nunca apareceria`);
       trechos.forEach((t, i) => conferirCondicao(t.se, `${onde} › trechos.${nome}[${i}]`, atores, { sistema: 'texto', decide: false }));
       if (trechos[trechos.length - 1]!.se) erro(onde, `trechos.${nome}: o último trecho não pode ter condição (é o padrão)`);
     }
@@ -667,6 +669,8 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     textos.forEach((t, i) => verificarModelo(t, `mundo.json › despedidas.${qual}[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
   }
   c.mundo.visitas.forEach((t, i) => verificarModelo(t, `mundo.json › visitas[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
+  // A cidade da outra pessoa entra pelo motor, antes do texto (storylets.ts › textoDaCena).
+  for (const t of Object.values(c.mundo.visitasDeDois).flat()) verificarModelo(t, 'mundo.json › visitasDeDois', new Set(['fonte', 'cidade_da_fonte']), new Set(), marcasDoPapel, erro, PAPEIS);
   for (const x of [...Object.values(c.mundo.crenca.cansou).flat(), ...c.mundo.crenca.acredita, ...c.mundo.crenca.passou]) verificarModelo(x, 'mundo.json › crenca', new Set(), new Set(), marcasDoPapel, erro, []);
   for (const [qual, t] of Object.entries(c.mundo.terra)) {
     for (const x of [...t.comeca, ...t.acaba]) verificarModelo(x, `mundo.json › terra.${qual}`, new Set(['onde']), new Set(), marcasDoPapel, erro, []);

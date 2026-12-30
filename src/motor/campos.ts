@@ -161,6 +161,8 @@ const PESSOA: Record<string, DefCampo> = {
   falta_do_curso: { tipo: 'num', sistema: 'mente', derivado: true },
   /** 1 para quem trabalha no que estudou (a profissão pede diploma, ou o setor é o do curso); 0 para o diploma que ficou de fora. */
   na_area: { tipo: 'num', sistema: 'mente', derivado: true },
+  /** 1 para quem já trabalhou no que estudou, hoje ou antes: a proposta de quem acabou de se formar não é para essa pessoa. */
+  ja_na_area: { tipo: 'num', sistema: 'mente', derivado: true },
   /** 1 para quem tem chefe: vive de salário, e não do próprio negócio, por conta ou da aposentadoria. */
   tem_chefe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   traco: { tipo: 'texto', sistema: 'carater' },
@@ -197,6 +199,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** Quantas empresas quem joga tem (o grupo; 0 para os outros). */
   /** O que está parado na conta agora (sem o aplicado: para pagar, vale a conta e os investimentos, bolso.ts). */
   na_conta: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
+  /** A dívida que nem a conta nem os investimentos cobrem: quem tem o dinheiro à mão não está atolado (bolso.ts). */
+  divida_descoberta: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
   /** Quanto caiu na conta na herança deste ano ou do ano passado, quando ela muda alguma coisa (ao menos 30% do que se tem); senão, 0. */
   heranca: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
   /** O que a aposentadoria pagaria hoje, por ano e por mês (`beneficioDe`). */
@@ -364,6 +368,14 @@ export const viveDoProprioNegocio = (eu: Entidade): boolean => !eu.t['carreira']
 
 /** Trabalha no que estudou: a profissão pede diploma, ou o setor é o do curso. */
 export const naArea = (eu: Entidade): boolean => Boolean(eu.q['formado']) && (eu.n['renda'] ?? 0) > 0 && (OFICIOS_COM_DIPLOMA.has(eu.t['carreira'] ?? '') || (PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? []).includes(eu.t['carreira'] ?? '') || SETOR_DO_CURSO[eu.t['curso'] ?? ''] === eu.t['setor']);
+
+/** Já exerceu o que estudou (do livro): o engenheiro sênior demitido aos 43 não volta como trainee recém-formado (I-512). */
+function jaNaArea(e: EstadoVida, eu: Entidade): boolean {
+  if (!eu.q['formado']) return false;
+  if (naArea(eu)) return true;
+  const daArea = PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? [];
+  return e.historico.some((h) => h.mudancas?.some((m) => m.c === 'eu.carreira' && typeof m.t === 'string' && (OFICIOS_COM_DIPLOMA.has(m.t) || daArea.includes(m.t))));
+}
 
 /** Tem chefe: vive de salário (nem do próprio negócio, nem dono no ofício, nem por conta, nem de um cargo, nem da aposentadoria). */
 export const temChefe = (eu: Entidade): boolean => (eu.n['renda'] ?? 0) > 0 && (eu.n['nivel'] ?? 0) < (CARGO_DE_DONO[eu.t['carreira'] ?? ''] ?? Infinity) && !eu.q['aposentado'] && !eu.t['cargo'] && !viveDoProprioNegocio(eu) && !OFICIOS_POR_CONTA.has(eu.t['carreira'] ?? '') && Boolean(eu.t['carreira'] || eu.q['clt'] || eu.q['servidor']);
@@ -1254,6 +1266,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
       }
       case 'na_area':
         return ent === 'eu' ? (naArea(en) ? 1 : 0) : undefined;
+      case 'ja_na_area':
+        return ent === 'eu' ? (jaNaArea(e, en) ? 1 : 0) : undefined;
       case 'tem_chefe':
         return ent === 'eu' ? (temChefe(en) ? 1 : 0) : undefined;
       case 'renda_da_casa':
@@ -1287,6 +1301,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return saiuDaqui(e, en) ? 1 : 0;
       case 'na_conta':
         return ent === 'eu' ? Math.max(0, en.n['dinheiro'] ?? 0) : undefined;
+      case 'divida_descoberta':
+        return ent === 'eu' ? Math.max(0, (en.n['divida'] ?? 0) - Math.max(0, en.n['dinheiro'] ?? 0) - investidoDe(en)) : undefined;
       case 'titulos':
         return ent === 'eu' ? valorDosTitulos(e) : 0;
       case 'folego':

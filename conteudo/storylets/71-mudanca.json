@@ -132,7 +132,7 @@
         "texto": "Ir hoje, do jeito que der",
         "resumo": "largou tudo e foi ver {ator.quem} no hospital", "costume": "presente",
         "resultado": {
-          "texto": "Você chegou com a roupa do corpo. {ator} reclamou do preço da passagem durante dez minutos, sem soltar a sua mão.",
+          "texto": "[Você chegou com a roupa do corpo. {ator} reclamou do preço da passagem durante dez minutos, sem soltar a sua mão.|Você dormiu sentad{o|a} na cadeira do acompanhante. De manhã, {ator} tinha posto o próprio cobertor em cima de você.|O horário de visita já tinha acabado. A enfermeira olhou a sua mala, olhou {ator} e foi conferir uma coisa no fim do corredor.]",
           "efeitos": { "viagem": { "longe": 2600 }, "rendaFator": 0.98, "ator.vinculo": 14, "ator.saude": 4, "ator.sem_contato": { "definir": 0 } }
         }
       },

@@ -4,6 +4,21 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O que se promete é o que se paga · 30/12/2026
+
+Mais duas famílias jogadas no navegador, uma de classe média e uma pobre, quatro gerações lidas inteiras (I-512).
+
+- **O amor da velhice é uma pessoa** (`77-velhice.json`, `pessoas.ts`): tem nome, vive com você e acaba quando ela vai embora. Antes, a casa continuava "em silêncio" e outro namoro chegava por cima.
+- **O INSS paga o que está no botão**: dizia R$ 8,2 mil por mês e pagava R$ 1,7 mil.
+- **A última parcela é a última** (`promissorias.ts`): o empréstimo da família deixava R$ 50 devidos para sempre, e a mãe negava ajuda por causa deles.
+- **A dívida que assusta é a que você não cobre** (`campos.ts › divida_descoberta`): quem tem um milhão aplicado não ouve mais que a conta virou bola de neve, nem esconde a fatura.
+- **Quem já foi engenheiro sênior não volta como trainee** (`ja_na_area`), e o negócio que fecha leva mesmo a rescisão.
+- **O irmão que mora longe vem antes de sentar à mesa** (`storylets.ts`), e o primeiro domingo na cidade nova é o do ano em que se chega.
+- **Vinte anos sem ligar para a mãe viram remorso**; antes, doíam menos que a morte de um chefe.
+- **Mais frases** para a doença na família, a visita ao hospital e o laboratório que perde a verba. O validador recusa o trecho com nome de variável, que punha "Rita" no lugar de uma frase.
+
+---
+
 ## Quem fechou, fechou · 30/12/2026
 
 Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa de cada coisa errada que apareceu nelas.

@@ -148,7 +148,7 @@
       ],
       "de_quem": [
         { "se": { "marcas": ["pai_mae"] }, "texto": "dos filhos" },
-        { "se": { "amigo.vivo": true }, "texto": "de {amigo}" },
+        { "se": { "amigo.vivo": true, "semMarcas": ["amigo.mora_longe"] }, "texto": "de {amigo}" },
         { "texto": "do banco da praça" }
       ]
     },

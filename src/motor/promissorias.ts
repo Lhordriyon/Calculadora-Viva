@@ -39,8 +39,8 @@ export { credorDe, devedorDe, entreVoceE, numeroDaPessoa, papelDaPessoa, promiss
 export const FECHAR_SEM_DINHEIRO = ['perdao', 'calote', 'morte', 'saiu'] as const;
 type FechoSemDinheiro = (typeof FECHAR_SEM_DINHEIRO)[number];
 
-/** Arredonda para R$ 50, como as transferências. */
-const emCinquentas = (v: number): number => Math.round(v / 50) * 50;
+/** A parcela sobe para os R$ 50 de cima: arredondada para baixo, sobravam R$ 50 devidos depois da última (I-512). */
+const emCinquentas = (v: number): number => Math.ceil(v / 50 - 1e-9) * 50;
 
 /**
  * Abre a promissória da entrada `origem`: quem emprestou, quem deve, o valor (o dinheiro já andou, na mesma entrada) e em

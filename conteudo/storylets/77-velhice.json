@@ -1010,13 +1010,15 @@
         "resumo": "começou a namorar na velhice",
         "costume": "risco",
         "resultado": {
-          "texto": "No cinema, a sessão das duas, quinze lugares ocupados. Vocês deram a mão no comercial. O seu coração, segundo o relógio, fez exercício.",
+          "texto": "O nome é {amor}. No cinema, a sessão das duas, quinze lugares ocupados. Vocês deram a mão no comercial. O seu coração, segundo o relógio, fez exercício.",
           "efeitos": {
             "felicidade": 7,
             "saude": 1,
             "marcas": [
+              "namoro",
               "amor_tardio"
-            ]
+            ],
+            "personagens": ["amor"]
           }
         }
       },
@@ -1062,13 +1064,14 @@
     ],
     "condicoes": {
       "marcas": [
-        "amor_tardio"
+        "amor_tardio",
+        "namoro"
       ],
       "ator.idade": {
         "min": 18
       }
     },
-    "texto": "Você contou do namoro no almoço. {ator} parou com o garfo no ar. \"Na sua idade?\" A pessoa em questão está na sala, vendo as fotos da parede, e ouve bem.",
+    "texto": "Você contou do namoro no almoço. {ator} parou com o garfo no ar. \"Na sua idade?\" {amor} está na sala, vendo as fotos da parede, e ouve bem.",
     "resumo": "contou à família um namoro na velhice",
     "escolhas": [
       {
@@ -1089,7 +1092,7 @@
         "resumo": "assinou um contrato para acalmar a família",
         "costume": "cauteloso",
         "resultado": {
-          "texto": "Separação de bens, três testemunhas e bolo. Depois da assinatura, a pessoa tirou do bolso duas alianças de coco. \"Isto não está no papel.\"",
+          "texto": "Separação de bens, três testemunhas e bolo. Depois da assinatura, {amor} tirou do bolso duas alianças de coco. \"Isto não está no papel.\"",
           "efeitos": {
             "ator.confianca": 4,
             "felicidade": 3,
@@ -1105,6 +1108,7 @@
           "texto": "Voltou a ser o almoço de sempre. {ator} só notou em agosto que você parou de cantar na cozinha.",
           "efeitos": {
             "removerMarcas": [
+              "namoro",
               "amor_tardio"
             ],
             "felicidade": -6,
@@ -1716,8 +1720,8 @@
     "idade": [67, 97],
     "peso": 15000,
     "tensao": 2,
-    "condicoes": { "marcas": ["amor_tardio"], "semMarcas": ["casado", "casa_de_idosos"] },
-    "texto": "Tem uma escova de dentes a mais no seu banheiro desde março. Ninguém falou dela. Hoje apareceu também um travesseiro, desses altos, que não é seu.",
+    "condicoes": { "marcas": ["amor_tardio", "namoro"], "semMarcas": ["casado", "casa_de_idosos"] },
+    "texto": "Tem uma escova de dentes a mais no seu banheiro desde março. É de {amor}, e vocês nunca falaram dela. Hoje apareceu também um travesseiro, desses altos.",
     "resumo": "viu o amor da velhice chegar com um travesseiro",
     "escolhas": [
       {
@@ -1743,7 +1747,7 @@
         "resumo": "perguntou o que um travesseiro queria dizer",
         "costume": "calado",
         "resultado": {
-          "texto": "\"É um travesseiro\", ouviu. Vocês riram até doer, e ninguém respondeu à pergunta. A escova continua lá.",
+          "texto": "\"É um travesseiro\", disse {amor}. Vocês riram até doer, e ninguém respondeu à pergunta. A escova continua lá.",
           "efeitos": { "felicidade": 2, "inteligencia": 2 }
         }
       }
@@ -1798,14 +1802,16 @@
         "resumo": "se declarou para a companhia da fila do posto",
         "costume": "risco",
         "resultado": {
-          "texto": "\"Demorou\", ouviu. O tornozelo não deixou dançar. Dançaram sentados.",
+          "texto": "\"Demorou\", disse {amor}. O tornozelo não deixou dançar. Vocês dançaram sem levantar da cadeira.",
           "efeitos": {
             "removerMarcas": [
               "amizade_de_fila"
             ],
             "marcas": [
+              "namoro",
               "amor_tardio"
             ],
+            "personagens": ["amor"],
             "felicidade": 7
           }
         }

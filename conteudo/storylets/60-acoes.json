@@ -891,7 +891,7 @@
     "rotulo": "cortar gastos",
     "idade": [18, 90],
     "condicoes": { "patrimonio": { "max": 20000000 }, "custo": { "min": 12000 } },
-    "texto": "Você cancelou [três streamings|a academia que não frequentava|o delivery de quinta-feira] e trocou de plano de celular. [A vida ficou mais barata e um pouco mais sem graça.|O extrato do mês seguinte coube numa página.|Você descobriu três cobranças de que nem lembrava.|A primeira semana foi difícil; a segunda, nem tanto.]",
+    "texto": "Você cancelou [três streamings|a assinatura que ninguém lembrava de ter feito|o delivery de quinta-feira] e trocou de plano de celular. [A vida ficou mais barata e um pouco mais sem graça.|O extrato do mês seguinte coube numa página.|Você descobriu três cobranças de que nem lembrava.|A primeira semana foi difícil; a segunda, nem tanto.]",
     "resumo": "cortou gastos",
     "efeitos": { "custo": -1500, "felicidade": -0.5 }
   },

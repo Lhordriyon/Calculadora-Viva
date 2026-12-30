@@ -881,7 +881,7 @@
     "id": "juros_altos_na_fatura",
     "situacao": "divida",
     "idade": [18, 90],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.juros": { "min": 13 }, "divida": { "min": 3000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "pais.juros": { "min": 13 }, "divida": { "min": 3000 }, "eu.divida_descoberta": { "min": 1 } },
     "repetivel": true,
     "intervalo": 6,
     "peso": 18,

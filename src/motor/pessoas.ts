@@ -228,7 +228,8 @@ export function arquivarEx(e: EstadoVida, reg: Mudanca[]): string | undefined {
   esquecerVontades(e, 'amor', reg);
   const slot = lugarDeEx(e, reg);
   moverPessoa(e, 'amor', slot, reg);
-  // A segunda chance era com esta pessoa: acabou junto.
+  // O amor da velhice e a segunda chance eram com esta pessoa: acabaram junto.
+  perder(e, reg, 'eu', 'amor_tardio');
   perder(e, reg, 'eu', 'voltou_com_o_ex');
   return slot;
 }
@@ -358,7 +359,8 @@ export function morrerPersonagem(e: EstadoVida, papel: string, reg: Mudanca[], c
   if (papel === 'mae' || papel === 'pai') aoMorrerQuemReina(e, en, causa);
   const vinculo = en.n['vinculo'] ?? 50;
   // Quem é do trabalho dói menos, e não deixa remorso nem despedida de família.
-  if (papel === 'colega' || papel === 'chefe') somar(e, reg, 'eu', 'felicidade', -(1 + vinculo * 0.06));
+  // O ex de quem não se tem notícia há anos também: não dói mais que a amiga da vida inteira (I-512).
+  if (papel === 'colega' || papel === 'chefe' || (ehEx(papel) && (en.n['sem_contato'] ?? 0) >= ANOS_REMORSO && (en.n['magoa'] ?? 0) < MAGOA_REMORSO)) somar(e, reg, 'eu', 'felicidade', -(1 + vinculo * 0.06));
   else if (papel !== 'paixao') {
     somar(e, reg, 'eu', 'felicidade', -(3 + vinculo * 0.14));
     // A relação pesa no luto: morrer magoado, longe há anos ou com uma vontade guardada (mundo.json › vontades: as
@@ -368,7 +370,9 @@ export function morrerPersonagem(e: EstadoVida, papel: string, reg: Mudanca[], c
     const vontade = Object.entries(en.q).some(([q, v]) => (q.startsWith('quer_') || q === 'prometeu_visita') && v.v > 0);
     // A distância do ex é o normal de quem se separou: só a mágoa que ficou deixa remorso.
     const longeDemais = !ehEx(papel) && longe >= ANOS_REMORSO;
-    if (en.tipo === 'pessoa' && vinculo >= 25 && (magoa >= MAGOA_REMORSO || longeDemais || vontade)) {
+    // De quem é de casa, o laço que esfriou não livra do remorso: vinte anos sem ligar para a mãe doíam menos que um chefe (I-512).
+    const deCasa = (['mae', 'pai', 'avo'].includes(papel) || ehIrmao(papel) || ehFilho(papel)) && !en.q['ausente'] && !en.q['rompido'];
+    if (en.tipo === 'pessoa' && (vinculo >= 25 || deCasa) && (magoa >= MAGOA_REMORSO || longeDemais || vontade)) {
       somar(e, reg, 'eu', 'felicidade', -(3 + magoa * 0.06 + Math.min(longe, 10) * 0.4 + (vontade ? 2 : 0)));
       perder(e, reg, 'eu', 'despediu');
       perder(e, reg, 'eu', 'remorso');
@@ -383,6 +387,7 @@ export function morrerPersonagem(e: EstadoVida, papel: string, reg: Mudanca[], c
     const namoro = e.entidades['eu']!.q['namoro'];
     const uniao = namoro !== undefined && anosDaMarca(e, namoro) >= ANOS_UNIAO;
     perder(e, reg, 'eu', 'namoro');
+    perder(e, reg, 'eu', 'amor_tardio');
     perder(e, reg, 'eu', 'voltou_com_o_ex');
     if (perder(e, reg, 'eu', 'casado') || uniao) ganhar(e, reg, 'eu', 'viuvo', causa);
   }

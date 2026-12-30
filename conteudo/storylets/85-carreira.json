@@ -242,7 +242,7 @@
     "id": "emprego_saude",
     "idade": [21, 45],
     "marco": true,
-    "condicoes": {
+    "condicoes": { "eu.ja_na_area": { "max": 0 },
       "marcas": ["formado"],
       "renda": { "max": 15000 },
       "semMarcas": [
@@ -332,7 +332,7 @@
     "id": "emprego_tecnologia",
     "idade": [21, 45],
     "marco": true,
-    "condicoes": {
+    "condicoes": { "eu.ja_na_area": { "max": 0 },
       "marcas": ["formado"],
       "renda": { "max": 15000 },
       "semMarcas": [
@@ -413,7 +413,7 @@
     "id": "emprego_educacao",
     "idade": [21, 45],
     "marco": true,
-    "condicoes": {
+    "condicoes": { "eu.ja_na_area": { "max": 0 },
       "marcas": ["formado"],
       "renda": { "max": 15000 },
       "semMarcas": [
@@ -501,7 +501,7 @@
     "id": "emprego_negocios",
     "idade": [21, 45],
     "marco": true,
-    "condicoes": {
+    "condicoes": { "eu.ja_na_area": { "max": 0 },
       "marcas": ["formado"],
       "renda": { "max": 15000 },
       "semMarcas": [
@@ -586,7 +586,7 @@
     "id": "emprego_direito",
     "idade": [21, 45],
     "marco": true,
-    "condicoes": {
+    "condicoes": { "eu.ja_na_area": { "max": 0 },
       "marcas": ["formado"],
       "renda": { "max": 15000 },
       "semMarcas": ["servidor", "empreendedor", "socio", "herdeiro_negocio", "aposentado", "influencer", "profissional", "concurseiro"],
@@ -632,7 +632,7 @@
     "id": "emprego_engenharia",
     "idade": [21, 45],
     "marco": true,
-    "condicoes": {
+    "condicoes": { "eu.ja_na_area": { "max": 0 },
       "marcas": ["formado"],
       "renda": { "max": 15000 },
       "semMarcas": [
@@ -725,7 +725,7 @@
     "id": "emprego_artes",
     "idade": [21, 45],
     "marco": true,
-    "condicoes": {
+    "condicoes": { "eu.ja_na_area": { "max": 0 },
       "marcas": ["formado"],
       "renda": { "max": 15000 },
       "semMarcas": [

@@ -125,7 +125,7 @@
         "fracasso": {
           "texto": "[O negócio fechou em um ano. A rescisão foi junto, e deixou recado.|O ponto era bom para quem passava de carro, e todo mundo passava. Em um ano, você devolveu as chaves e a rescisão.]",
           "resumo": "gastou a rescisão num negócio que quebrou",
-          "efeitos": { "renda": { "definir": 0 }, "divida": 15000, "felicidade": -6 }
+          "efeitos": { "renda": { "definir": 0 }, "dinheiro": -12000, "divida": 15000, "felicidade": -6 }
         }
       },
       {
@@ -1231,7 +1231,7 @@
     "peso": 4,
     "repetivel": true,
     "intervalo": 6,
-    "condicoes": { "divida": { "min": 30000 } },
+    "condicoes": { "divida": { "min": 30000 }, "eu.divida_descoberta": { "min": 10000 } },
     "texto": "A dívida virou bola de neve: {divida}. Um feirão de renegociação promete \"limpar seu nome\" com um desconto de [dar inveja|parar o trânsito|fazer o gerente chorar].",
     "resumo": "foi engolid{o|a} por uma dívida que virou bola de neve",
     "escolhas": [
