@@ -930,6 +930,19 @@
       ],
       "resumo": "{ator.quem} teve um filho"
     },
+    "neto_nasceu": {
+      "textos": [
+        "{ator.quem} teve [um menino|uma menina]. {contou}"
+      ],
+      "resumo": "{ator.quem} teve um filho",
+      "trechos": {
+        "contou": [
+          { "se": { "marcas": ["ator.rompido"] }, "texto": "[Você soube por outra pessoa, que achou que você já sabia.|Ninguém da casa ligou. A notícia chegou por um vizinho, com o nome errado.]" },
+          { "se": { "marcas": ["avo_coruja"] }, "texto": "[O berço foi o mesmo da outra vez, com uma demão de tinta.|Você já sabia segurar, e segurou como se não soubesse.|A família brigou pelo nome e concordou no apelido.]" },
+          { "texto": "[Você ficou sabendo depois do batizado.|Mandaram avisar quando a criança já sentava sozinha.|Você guardou a data e não achou para quem contar.]" }
+        ]
+      }
+    },
     "mudou_de_cidade": {
       "textos": [
         "{ator.quem} se mudou para {para}, [atrás de um emprego melhor|atrás de um amor|para fugir do aluguel|sem explicar direito por quê]. [Agora vocês se falam por áudio de três minutos.|A despedida foi na rodoviária, com pão de queijo e choro.|Ficou a promessa de visitar no feriado.]"

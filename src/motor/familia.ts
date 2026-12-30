@@ -6,6 +6,7 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
+import { lembrancaDosAvos } from './netos.ts';
 import { acertarFronteira, cidadeNoBrasil, moraFora } from './fora.ts';
 import { daNacao } from './nacoes.ts';
 import { desempregoOndeMora } from './mudanca.ts';
@@ -52,6 +53,7 @@ import {
   DOENCA_POR_ANO,
   DOENCA_QUEDA,
   IDADE_APOSENTADORIA,
+  FILHO_ADULTO,
   IRMAO_CASA,
   IRMAO_MUDA,
   IRMAO_PRIMEIRO_EMPREGO,
@@ -568,7 +570,10 @@ export function regrasDosPersonagens(
 
     // ---- a vida do irmão ao fundo: casar, ter filho, separar, se mudar (chega como notícia)
     if (irmao) vidaDoIrmao(e, c, papel, en, idade, regAno, idDoAno);
-    if (ehFilho(papel)) filhoVoltaParaOBrasil(e, c, papel, en, idade);
+    if (ehFilho(papel)) {
+      vidaDoFilho(e, c, papel, en, idade, idDoAno);
+      filhoVoltaParaOBrasil(e, c, papel, en, idade);
+    }
   }
 }
 
@@ -855,6 +860,31 @@ function vidaDoIrmao(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, id
       ganhar(e, reg, papel, 'mora_longe', id);
     }, { para: onde });
   }
+}
+
+/**
+ * O filho adulto casa e tem filho durante a vida de quem o criou, e quem joga fica sabendo: de perto, como cena; de longe
+ * ou de relações cortadas, como notícia. É desta vida que sai a família de quem herda (herdeiro.ts): ninguém herda com um
+ * par ou com uma criança de que os avós nunca ouviram falar.
+ */
+function vidaDoFilho(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, idade: number, idDoAno: number | null): void {
+  if (idade < FILHO_ADULTO.de || idade > FILHO_ADULTO.ate) return;
+  const perto = (en.n['vinculo'] ?? 0) >= VINCULO_DE_QUEM_CHAMA && !en.q['rompido'];
+  const marcada = (evento: string): boolean => e.agenda.some((a) => a.evento === evento && a.ator === papel);
+  const convidar = (evento: string): boolean => {
+    if (!perto || !c.porId.has(evento)) return false;
+    if (!marcada(evento)) e.agenda.push({ evento, ano: e.ano, origem: idDoAno, ator: papel });
+    return true;
+  };
+  if (!en.q['casado']) {
+    if (aleatorio(e.rng) < FILHO_ADULTO.casa && !convidar('casamento_do_filho'))
+      acontecer(e, c, papel, 'casou', (reg, id) => ganhar(e, reg, papel, 'casado', id));
+  }
+  if (en.q['pai_mae'] || lembrancaDosAvos(en) || marcada('netos')) return;
+  if (aleatorio(e.rng) >= (en.q['casado'] ? FILHO_ADULTO.temFilho : FILHO_ADULTO.temFilhoSo)) return;
+  // A primeira criança da família chega como cena; as dos outros filhos, como notícia.
+  if (!e.entidades['eu']!.q['avo_coruja'] && convidar('netos')) return;
+  acontecer(e, c, papel, 'neto_nasceu', (reg, id) => ganhar(e, reg, papel, 'pai_mae', id));
 }
 
 /** Para onde vai quem se muda: uma cidade de verdade daqui e, de vez em quando, uma de fora onde já há brasileiros. */

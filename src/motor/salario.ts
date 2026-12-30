@@ -54,7 +54,8 @@ function quemOfereceu(e: EstadoVida, de: string): Entidade | undefined {
     return x && minhas.includes(x) ? x : undefined;
   }
   const oferta = e.historico.findLast((h) => h.ref === 'frente:oferta_de_bonus' && h.ano === e.ano)?.texto;
-  const nela = minhas.filter((x) => oferta?.startsWith(`${x.nome} teve`));
+  // A frase já saiu sem artigo (“Farma Boa teve…”) e hoje sai com ele (“A Farma Boa teve…”).
+  const nela = minhas.filter((x) => oferta?.replace(/^[OA] /, '').startsWith(`${x.nome} teve`));
   return nela.length === 1 ? nela[0] : undefined;
 }
 

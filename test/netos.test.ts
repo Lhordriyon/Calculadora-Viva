@@ -56,6 +56,30 @@ describe('a vida que o filho já tinha (S5)', () => {
     }
   });
 
+  it('quem herda não chega com um par ou uma criança de que a vida anterior nunca soube (I-484)', () => {
+    let casados = 0;
+    for (let semente = 1; semente <= 80; semente++) {
+      const e = familia(semente);
+      const casou = semente % 2 === 0;
+      if (casou) {
+        ganhar(e, [], 'filho', 'casado', null);
+        ganhar(e, [], 'filho', 'pai_mae', null);
+      }
+      const ano = e.ano;
+      passar(e, 6);
+      morrer(e, c);
+      const h = continuarComoHerdeiro(e, c);
+      expect(!!h.entidades['filho'], `semente ${semente}`).toBe(casou);
+      expect(!!h.entidades['eu']!.q['casado']).toBe(casou);
+      if (!casou) continue;
+      casados++;
+      expect(h.entidades['filho']!.nascimento).toBe(ano);
+      expect(h.entidades['eu']!.q['casado']!.ano).toBe(ano);
+      expect(h.entidades['amor']).toBeDefined();
+    }
+    expect(casados).toBe(40);
+  });
+
   it('o anúncio pelo sonho já vale aos vinte anos e não se repete pela outra cena', () => {
     const e = familia();
     passar(e, -10);

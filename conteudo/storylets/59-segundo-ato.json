@@ -1124,7 +1124,7 @@
             "saude": -1,
             "marcas": [
               "avo_coruja",
-              "ator.cantiga_de_ninar"
+              "ator.pai_mae", "ator.cantiga_de_ninar"
             ],
             "ator.vinculo": 6
           }
@@ -1139,7 +1139,7 @@
             "felicidade": 5,
             "marcas": [
               "avo_coruja",
-              "ator.bolo_de_sabado"
+              "ator.pai_mae", "ator.bolo_de_sabado"
             ], "agendar": [{ "evento": "ate_dar_o_ponto", "em": 8 }]
           }
         }

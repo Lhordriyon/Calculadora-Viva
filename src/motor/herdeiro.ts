@@ -397,16 +397,25 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
       eu.q['pai_mae'] = { v: 1, ano: primeiro.nascimento ?? e.ano, idade: Math.max(0, idade - (e.ano - (primeiro.nascimento ?? e.ano))), causa: abertura.id };
     }
   } else if (lembranca || idade >= 22) {
-    if (idade >= 22 && aleatorio(e.rng) < Math.min(0.75, 0.2 + (idade - 22) * 0.04)) {
+    // O filho casou e teve filho aos olhos de quem morreu (familia.ts › vidaDoFilho): a vida nova começa com essa família, e
+    // com nenhuma outra. O namoro de até três anos a família podia não conhecer. De quem não é filho, ninguém contou nada.
+    const deCasa = filho.parentesco === 'filho';
+    const casou = deCasa ? comoPersonagem?.q['casado'] : undefined;
+    if (casou) {
       criarPersonagem(e, c, 'amor', doHerdeiro);
-      const anos = inteiro(e.rng, 1, Math.max(1, Math.min(25, idade - 20)));
+      const antes = Math.min(2, Math.max(0, casou.ano - filho.nascimento - 18));
+      eu.q['namoro'] = { v: 1, ano: casou.ano - antes, idade: casou.ano - antes - filho.nascimento, causa: abertura.id };
+      eu.q['casado'] = { v: 1, ano: casou.ano, idade: casou.ano - filho.nascimento, causa: abertura.id };
+    } else if (idade >= 22 && aleatorio(e.rng) < (deCasa ? 0.3 : Math.min(0.75, 0.2 + (idade - 22) * 0.04))) {
+      criarPersonagem(e, c, 'amor', doHerdeiro);
+      const anos = inteiro(e.rng, 1, deCasa ? 3 : Math.max(1, Math.min(25, idade - 20)));
       eu.q['namoro'] = { v: 1, ano: e.ano - anos, idade: idade - anos, causa: abertura.id };
-      if (anos >= 3 && aleatorio(e.rng) < 0.6) eu.q['casado'] = { v: 1, ano: e.ano - anos + 2, idade: idade - anos + 2, causa: abertura.id };
+      if (!deCasa && anos >= 3 && aleatorio(e.rng) < 0.6) eu.q['casado'] = { v: 1, ano: e.ano - anos + 2, idade: idade - anos + 2, causa: abertura.id };
     }
-    // O sorteio só completa o que a história ainda não contou.
-    if (lembranca || (idade >= 24 && aleatorio(e.rng) < (eu.q['namoro'] ? 0.7 : 0.25))) {
+    const nasceuEm = lembranca?.nascimento ?? (deCasa ? comoPersonagem?.q['pai_mae']?.ano : undefined);
+    if (nasceuEm !== undefined || (!deCasa && idade >= 24 && aleatorio(e.rng) < (eu.q['namoro'] ? 0.7 : 0.25))) {
       const idNeto = criarPersonagem(e, c, 'filho', doHerdeiro) ?? 'filho';
-      const idadeFilho = lembranca ? e.ano - lembranca.nascimento : idade - inteiro(e.rng, 24, Math.min(40, idade));
+      const idadeFilho = nasceuEm !== undefined ? e.ano - nasceuEm : idade - inteiro(e.rng, 24, Math.min(40, idade));
       const neto = e.entidades[idNeto]!;
       neto.nascimento = e.ano - idadeFilho;
       neto.n['vinculo'] = Math.round(limitar(70 + normal(e.rng, 0, 10), 10, 95));

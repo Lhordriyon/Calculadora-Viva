@@ -251,7 +251,7 @@
   {
     "id": "o_relogio_que_anda_devagar",
     "idade": [22, 80],
-    "peso": 13,
+    "peso": 60,
     "epoca": [1955, 2045],
     "condicoes": { "patrimonio": { "max": 300000 }, "renda": { "min": 9000 }, "eu.rastro": { "max": 5 } },
     "texto": "Um homem de colete tocou a campainha e ofereceu um serviço que não está em panfleto nenhum: o relógio da luz passa a andar mais devagar. \"Metade da rua já fez\", disse, olhando para a outra metade.",

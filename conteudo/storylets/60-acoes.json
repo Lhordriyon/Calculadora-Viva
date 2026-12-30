@@ -655,7 +655,7 @@
     "rotulo": "cuidar dos netos",
     "idade": [45, 110],
     "ator": ["filho"],
-    "condicoes": { "marcaHa": [{ "marca": "avo_coruja", "max": 16 }], "algumaMarca": ["ator.cantiga_de_ninar", "ator.bolo_de_sabado"], "semMarcas": ["ator.rompido"] },
+    "condicoes": { "marcaHa": [{ "marca": "avo_coruja", "max": 16 }], "algumaMarca": ["ator.pai_mae", "ator.cantiga_de_ninar", "ator.bolo_de_sabado"], "semMarcas": ["ator.rompido"] },
     "texto": "Você deu uma folga a {ator} e ficou com a criança. [Você reaprendeu a esconder biscoito.|O sofá não sobreviveu.|Você contou as mesmas histórias que ouviu da sua avó.]",
     "resumo": "cuidou dos netos",
     "efeitos": { "ator.vinculo": 5, "felicidade": 1, "saude": -0.3 }

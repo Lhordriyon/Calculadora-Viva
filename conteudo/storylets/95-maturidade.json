@@ -96,12 +96,8 @@
     "id": "netos_nas_ferias",
     "idade": [52, 90],
     "ator": ["filho"],
-    "condicoes": {
-      "marcaHa": [{ "marca": "avo_coruja", "min": 5, "max": 16 }],
-      "algumaMarca": ["ator.cantiga_de_ninar", "ator.bolo_de_sabado"],
-      "semMarcas": ["ator.rompido"]
-    },
-    "peso": 2600,
+    "condicoes": { "marcas": ["avo_coruja"], "marcaHa": [{ "marca": "ator.pai_mae", "min": 4, "max": 15 }], "semMarcas": ["ator.rompido"] },
+    "peso": 600,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Férias escolares: {ator} quer deixar a criança com você \"só por duas semanas\". Já mandou a lista de alergias, o horário da tela e um aviso: \"não pode refrigerante\".",

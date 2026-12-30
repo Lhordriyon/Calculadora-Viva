@@ -341,6 +341,9 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'irmao.separado',
   'irmao.filhos',
   'irmao.pai_mae',
+  // a vida do filho adulto: o casamento e a primeira criança
+  'filho.casado',
+  'filho.pai_mae',
   ...de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'mora_longe'),
   ...de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'outro_pais'),
   // mudar de cidade (mudanca.ts): o lugar inteiro, de onde se veio e onde cada um ficou
@@ -383,7 +386,7 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['luto', 'luto_cedo', 'luto_de_quem_te_criou', 'luto_do_par', 'luto_do_filho', 'luto_de_quem_estava_longe', 'a_hora_da_visita', 'quem_cria_voce_agora', 'mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_mulher_da_cadeira', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'o_plano_na_mesa_da_cozinha', 'o_brinde_na_cozinha', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
+export const AGENDADOS_PELO_MOTOR = ['casamento_do_filho', 'netos', 'luto', 'luto_cedo', 'luto_de_quem_te_criou', 'luto_do_par', 'luto_do_filho', 'luto_de_quem_estava_longe', 'a_hora_da_visita', 'quem_cria_voce_agora', 'mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_mulher_da_cadeira', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'o_plano_na_mesa_da_cozinha', 'o_brinde_na_cozinha', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
@@ -407,6 +410,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.plano_esticado'], 'os projetos e a previsão: o plano que ganhou mais tempo vence mais tarde', true),
   ...ler(['eu.projeto_estrela'], 'carreira: quem sonha em virar estrela sobe com o dobro da chance numa carreira de holofote', true),
   ...ler(FILHOS.map((f) => `${f}.sonho`), 'herdeiro: quem herda começa a vida com o sonho que recebeu (bloco S3)', true),
+  ...ler(['filho.casado', 'filho.pai_mae'], 'herdeiro: quem herda chega com o par e a criança que a vida anterior viu chegar', true),
   ...ler(['filho.cantiga_de_ninar', 'filho.bolo_de_sabado'], 'herança do filho que deu a notícia e lembrança dos avós (S5)', true),
   ...ler(['eu.saude'], 'mortalidade', true),
   ...ler(['eu.felicidade'], 'retorno da felicidade', false),
@@ -758,7 +762,7 @@ export const ETAPAS_DO_ANO = [
     // A morte de quem reinava (o pai ou a mãe de quem é príncipe ou herdeiro do Regime) agenda a sucessão (sucessao.ts).
     // O colega e o chefe vêm com o trabalho de quem joga (a ocupação, a renda, o negócio, o cargo), e quem chega ganha um
     // nome que ninguém da vida tem.
-    le: ['eu.mora_fora', 'eu.carreira', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
+    le: ['eu.avo_coruja', 'eu.mora_fora', 'eu.carreira', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
       'ano.fase',
       'pessoa.*',
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)

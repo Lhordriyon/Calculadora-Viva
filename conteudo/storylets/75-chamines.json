@@ -261,7 +261,7 @@
   },
   {
     "id": "o_banco_do_portao",
-    "peso": 2400,
+    "peso": 2500,
     "idade": [16, 32],
     "epoca": [1955, 1980],
     "tensao": 4,
@@ -297,7 +297,7 @@
   },
   {
     "id": "os_primos_da_roca",
-    "peso": 7,
+    "peso": 7.6,
     "idade": [12, 60],
     "epoca": [1950, 1980],
     "texto": "Às quatro da manhã, bateram palmas no portão. Seu primo, a mulher dele, três crianças, um colchão enrolado e uma galinha viva. Vieram num caminhão, onze dias. \"É só até achar um canto\", ele disse.",
@@ -356,7 +356,7 @@
   },
   {
     "id": "os_bracos_cruzados",
-    "peso": 370,
+    "peso": 1400,
     "idade": [18, 62],
     "epoca": [1953, 1988],
     "tensao": 3,
@@ -438,7 +438,7 @@
   },
   {
     "id": "a_carta_que_demora",
-    "peso": 36,
+    "peso": 61,
     "idade": [16, 62],
     "epoca": [1945, 1994],
     "ator": ["amigo", "irmao"],
@@ -485,7 +485,7 @@
   },
   {
     "id": "a_fila_do_telefone",
-    "peso": 1300,
+    "peso": 2200,
     "idade": [24, 60],
     "epoca": [1972, 1995],
     "condicoes": { "dinheiro": { "min": 4000 } },
@@ -536,7 +536,7 @@
   },
   {
     "id": "a_etiqueta_por_cima",
-    "peso": 1500,
+    "peso": 2500,
     "idade": [18, 72],
     "epoca": [1981, 1994],
     "tensao": 2,
@@ -571,7 +571,7 @@
   },
   {
     "id": "a_maquina_do_escritorio",
-    "peso": 1300,
+    "peso": 2000,
     "idade": [26, 62],
     "epoca": [1984, 1999],
     "tensao": 2,

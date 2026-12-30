@@ -365,6 +365,8 @@ export const RECOLOCACAO = 0.38;
 export const IRMAO_PRIMEIRO_EMPREGO = 0.35;
 export const IRMAO_CASA = 0.07;
 export const IRMAO_TEM_FILHO = 0.12;
+/** O filho adulto de quem joga: entre que idades casa e tem o primeiro filho, e a chance de cada coisa por ano. */
+export const FILHO_ADULTO = { de: 23, ate: 42, casa: 0.07, temFilho: 0.2, temFilhoSo: 0.025 };
 export const IRMAO_SEPARA = 0.012;
 export const IRMAO_MUDA = 0.025;
 /**

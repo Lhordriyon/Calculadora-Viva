@@ -426,7 +426,7 @@
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [36, 80],
-    "condicoes": { "ator.idade": { "min": 17, "max": 35 } },
+    "condicoes": { "ator.idade": { "min": 17, "max": 35 }, "semMarcas": ["ator.casado"] },
     "peso": 12,
     "texto": "{ator} vai trazer alguém para o almoço de domingo: \"é sério\", avisou. Você já limpou a casa duas vezes e ensaiou três perguntas.",
     "resumo": "conheceu o namoro sério de {ator}",

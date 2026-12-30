@@ -647,6 +647,7 @@ export const GATILHOS = [
   // a vida de quem está longe (a rede): chega como notícia
   'casou',
   'teve_filho',
+  'neto_nasceu',
   'mudou_de_cidade',
   'voltou_para_o_brasil',
   'separou',

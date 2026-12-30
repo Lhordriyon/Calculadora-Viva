@@ -825,28 +825,28 @@
   },
   {
     "id": "casamento_do_filho",
-    "cadaUm": true,
+    "apenasAgendado": true,
+    "vence": 1,
     "ator": ["filho"],
-    "idade": [45, 85],
-    "condicoes": { "ator.idade": { "min": 23, "max": 42 } },
+    "condicoes": { "ator.idade": { "min": 23, "max": 44 }, "semMarcas": ["ator.casado", "ator.rompido"] },
     "peso": 310,
-    "texto": "{ator} vai casar e quer saber se você ajuda com a festa. [Já tem até salão visitado.|O casal fez uma planilha com três abas.|O DJ já foi contratado, \"de leve\".]",
+    "texto": "[{ator} vai casar e quer saber se você ajuda com a festa. Já tem até salão visitado.|{ator} vai casar e quer saber se você ajuda com a festa. O casal fez uma planilha com três abas.|{ator} pediu para falar com você antes do almoço, sem a família em volta. Vai casar. Só depois do abraço veio a segunda parte: o preço do salão.|No meio da louça, {ator} disse que vai casar e continuou enxugando o mesmo prato. A festa ainda não tem tamanho. Está esperando você dizer qual é.]",
     "resumo": "ajudou a decidir o casamento de {ator}",
     "escolhas": [
       {
         "texto": "Bancar a festa toda",
         "resumo": "bancou a festa de casamento de {ator}",
         "resultado": {
-          "texto": "Teve buffet, banda e lembrancinha com o nome do casal. Você dançou a valsa e pagou o cheque, nessa ordem.",
-          "efeitos": { "dinheiro": -60000, "ator.vinculo": 12, "felicidade": 4 }
+          "texto": "[Teve buffet, banda e lembrancinha com o nome do casal. Você dançou a valsa e pagou o cheque, nessa ordem.|Vieram duzentas pessoas, e você conhecia quarenta. No fim da noite, {ator} achou você sentad{o|a} na cozinha do salão, sem sapato, e ficou ali também.]",
+          "efeitos": { "dinheiro": -60000, "ator.vinculo": 12, "felicidade": 4, "marcas": ["ator.casado"] }
         }
       },
       {
         "texto": "Ajudar com uma parte",
         "resumo": "ajudou com parte da festa de casamento de {ator}",
         "resultado": {
-          "texto": "Você pagou o bolo e a bebida. O resto o casal parcelou. Ficou uma festa bonita e uma dívida educativa.",
-          "efeitos": { "dinheiro": -15000, "ator.vinculo": 5, "felicidade": 2 }
+          "texto": "[Você pagou o bolo e a bebida. O resto o casal parcelou. Ficou uma festa bonita e uma dívida educativa.|A festa coube no quintal, com mesa emprestada de três vizinhos. Sobrou bolo para a semana inteira, e ninguém reclamou.]",
+          "efeitos": { "dinheiro": -15000, "ator.vinculo": 5, "felicidade": 2, "marcas": ["ator.casado"] }
         }
       },
       {
@@ -854,7 +854,7 @@
         "resumo": "sugeriu que {ator} casasse só no cartório",
         "resultado": {
           "texto": "Você falou do preço do buffet com convicção. {ator} casou no cartório, com almoço em casa, e até hoje lembra do seu discurso sobre buffet.",
-          "efeitos": { "ator.vinculo": -6, "felicidade": 1 }
+          "efeitos": { "ator.vinculo": -6, "felicidade": 1, "marcas": ["ator.casado"] }
         }
       }
     ]

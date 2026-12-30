@@ -1,3 +1,5 @@
+import { entradaDe } from './campos.ts';
+import { FILHOS } from './constantes.ts';
 import { ganhar } from './livro.ts';
 import type { Entidade, EstadoVida } from './tipos.ts';
 
@@ -12,6 +14,19 @@ export function lembrancaDosAvos(pessoa: Entidade | undefined) {
 
 /** Antes do S5 os dois anúncios se referiam sempre a {filho}. Só a escolha que deu a marca vale como evidência. */
 export function migrarNetos(e: EstadoVida): void {
+  migrarPrimeiro(e);
+  // Antes de I-484 o anúncio não gravava no filho que ele já tinha a criança.
+  for (const id of FILHOS) {
+    const filho = e.entidades[id];
+    const q = filho?.q['cantiga_de_ninar'] ?? filho?.q['bolo_de_sabado'];
+    if (!filho || !q || filho.q['pai_mae']) continue;
+    const h = entradaDe(e, q.causa);
+    if (h) ganhar(e, (h.mudancas ??= []), id, 'pai_mae', h.id);
+    filho.q['pai_mae'] = { ...q };
+  }
+}
+
+function migrarPrimeiro(e: EstadoVida): void {
   const primeiro = e.entidades['filho'];
   if (!primeiro) return;
   const anuncio = (id: string | undefined) => id === 'netos' || id === 'o_primeiro_neto';
