@@ -1171,14 +1171,14 @@
     "repetivel": true,
     "intervalo": 12,
     "condicoes": { "marcas": ["investidor"], "eu.na_conta": { "min": 5000 } },
-    "texto": "O dinheiro voltou a se acumular na conta: {dinheiro}. Você abre o aplicativo de investimentos com a seriedade de [um cirurgião|um piloto de avião|quem desarma bomba].",
+    "texto": "[O dinheiro voltou a se acumular na conta: {dinheiro}. Você abre o aplicativo de investimentos com a seriedade de quem desarma bomba.|Sobrou dinheiro de novo: {dinheiro} parados na conta. O banco mandou três mensagens esta semana, todas com o seu primeiro nome.|{dinheiro} na conta, sem destino. Num domingo à noite, você puxa um papel e escreve três colunas: guardar, gastar, esperar.]",
     "resumo": "decidiu o destino de uma sobra",
     "escolhas": [
       {
         "texto": "Investir quase tudo",
         "resumo": "investiu mais uma sobra",
         "resultado": {
-          "texto": "Mais um tijolinho no muro. Você nem sente falta, e o muro cresce.",
+          "texto": "[Mais um tijolinho no muro. Você nem sente falta, e o muro cresce.|Você confirmou com a digital e guardou o celular. No mês seguinte, nem lembrou que aquele dinheiro existia. Era essa a ideia.]",
           "efeitos": { "investir": 1000000, "inteligencia": 1 }
         }
       },
@@ -1186,14 +1186,14 @@
         "texto": "Gastar com a família",
         "resumo": "gastou a sobra com a família", "costume": "presente",
         "resultado": {
-          "texto": "Rodízio, cinema e sorvete para todo mundo. Investimento em memória também rende.",
+          "texto": "[Rodízio, cinema e sorvete para todo mundo. Investimento em memória também rende.|Vocês foram à praia numa quarta-feira, fora de temporada. Choveu nos dois dias, e ninguém quis voltar antes.]",
           "efeitos": { "dinheiro": -5000, "felicidade": 5 }
         }
       },
       {
         "texto": "Deixar como está",
         "resumo": "deixou o dinheiro parado", "costume": "cauteloso",
-        "resultado": { "texto": "Você fechou o aplicativo. A inflação agradece a preferência.", "efeitos": {} }
+        "resultado": { "texto": "[Você fechou o aplicativo. A inflação agradece a preferência.|Ficou na conta, à mão, para o caso de precisar. O caso de precisar não veio. A inflação veio.]", "efeitos": {} }
       }
     ]
   },

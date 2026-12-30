@@ -241,7 +241,7 @@
         "sabe",
         "perto"
       ],
-      "texto": "Só na porta, já de saída, pediu para ficar uns meses.",
+      "texto": "Só na porta, já de saída, {ator} pediu para ficar uns meses.",
       "resumo": "recebeu de {ator} o pedido para morar junto por uns meses",
       "escolhas": [
         {
@@ -299,7 +299,7 @@
         "sabe",
         "plano"
       ],
-      "texto": "Então tirou da bolsa um papel: precisava que você assinasse ter visto uma coisa que você não viu.",
+      "texto": "Então {ator} tirou da bolsa um papel: precisava que você assinasse ter visto uma coisa que você não viu.",
       "resumo": "recebeu de {ator} um papel para assinar sem ter visto nada",
       "escolhas": [
         {
@@ -423,7 +423,7 @@
         "sem_trabalho",
         "magoa"
       ],
-      "texto": "Queria deixar com você as chaves e a lista: três plantas, um peixe e a conta que vence dia dez.",
+      "texto": "{ator} queria deixar com você as chaves e a lista: três plantas, um peixe e a conta que vence dia dez.",
       "resumo": "ficou com as chaves da casa de {ator}",
       "escolhas": [
         {
@@ -475,7 +475,7 @@
         "casa",
         "longe"
       ],
-      "texto": "Pediu uma palavra sua. Você conhecia quem decidia, e {ator} conhecia você.",
+      "texto": "{ator} pediu uma palavra sua. Você conhecia quem decidia, e quem pedia conhecia você.",
       "resumo": "foi procurad{o|a} por {ator} para dar uma palavra com quem decide",
       "escolhas": [
         {
@@ -528,7 +528,7 @@
         "perto",
         "magoa"
       ],
-      "texto": "Pôs o celular na mesa, gravando, e pediu que você contasse uma história da família.",
+      "texto": "{ator} pôs o celular na mesa, gravando, e pediu que você contasse uma história da família.",
       "resumo": "contou uma história da família para {ator} gravar",
       "escolhas": [
         {
@@ -578,7 +578,7 @@
         "perto",
         "viagem"
       ],
-      "texto": "Queria aprender o que você sabe fazer. Trouxe caderno.",
+      "texto": "{ator} queria aprender o que você sabe fazer. Trouxe caderno.",
       "resumo": "recebeu {ator} de caderno na mão, querendo aprender",
       "escolhas": [
         {
@@ -631,7 +631,7 @@
         "plano",
         "sem_trabalho"
       ],
-      "texto": "Ao levantar, pediu uma coisa só: que ninguém soubesse daquela visita.",
+      "texto": "Ao levantar, {ator} pediu uma coisa só: que ninguém soubesse daquela visita.",
       "resumo": "ouviu de {ator} o pedido para não contar da visita",
       "escolhas": [
         {

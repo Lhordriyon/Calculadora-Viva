@@ -42,16 +42,21 @@ describe('o que tem data', () => {
   });
 
   it('a tentação chega a gente comum, e o aviso vem com o crime de causa', () => {
-    const comuns = vidas(120, 3);
-    const tentadas = comuns.filter((e) => ['a_carga_barata', 'o_recibo_que_ninguem_pediu', 'os_recibos_do_primo', 'o_relogio_que_anda_devagar', 'o_esquema_do_colega'].some((id) => viu(e, id)));
-    expect(tentadas.length).toBeGreaterThan(15);
-    const avisos = comuns.flatMap((e) => (viu(e, AVISO) ? [{ e, h: viu(e, AVISO)! }] : []));
+    // Até 120 vidas; para assim que a prova está completa (as 120 de uma vez passavam do minuto na máquina do CI).
+    const TENTACOES = ['a_carga_barata', 'o_recibo_que_ninguem_pediu', 'os_recibos_do_primo', 'o_relogio_que_anda_devagar', 'o_esquema_do_colega'];
+    const comuns: EstadoVida[] = [];
+    const tentadas = () => comuns.filter((e) => TENTACOES.some((id) => viu(e, id))).length;
+    const avisados = () => comuns.flatMap((e) => (viu(e, AVISO) ? [{ e, h: viu(e, AVISO)! }] : []));
+    const intimados = () => comuns.filter((e) => viu(e, INTIMACAO)).length;
+    for (let k = 0; k < 120 && (tentadas() <= 15 || avisados().length <= 4 || intimados() <= 4); k++) comuns.push(jogar(c, ESTR[k % 4]!, misturar(3, 506, k), undefined).e);
+    expect(tentadas()).toBeGreaterThan(15);
+    const avisos = avisados();
     expect(avisos.length).toBeGreaterThan(4);
     for (const { e, h } of avisos) {
       const crime = e.historico.find((x) => h.causas?.includes(x.id) && x.mudancas?.some((m) => m.c === 'eu.rastro' && (m.d ?? 0) > 0));
       expect(crime, `${e.semente}`).toBeDefined();
       expect(e.historico.filter((x) => x.ref === AVISO)).toHaveLength(1);
     }
-    expect(comuns.filter((e) => viu(e, INTIMACAO)).length).toBeGreaterThan(4);
-  });
+    expect(intimados()).toBeGreaterThan(4);
+  }, 120_000);
 });
