@@ -1,0 +1,199 @@
+/* Os gráficos da vida e do país (Graficos.tsx): uma linha por indicador, nas cores do tema. */
+
+.graficos-abas,
+.mapa-abas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+.graficos-abas button,
+.mapa-abas button {
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.graficos-abas button[aria-pressed='true'],
+.mapa-abas button[aria-pressed='true'] {
+  border-color: var(--destaque);
+  background: var(--destaque-suave);
+  color: var(--destaque-forte);
+}
+.graficos-abas button:focus-visible,
+.mapa-abas button:focus-visible,
+.grafico-passo:focus-visible,
+.grafico-tela:focus-visible {
+  outline: 3px solid var(--inteligencia);
+  outline-offset: 2px;
+}
+
+.grafico {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+.grafico-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+.grafico-topo h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 17px;
+}
+.grafico-topo h3::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cor);
+}
+.grafico-faixa {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.grafico-tela {
+  position: relative;
+  height: 112px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--borda);
+  cursor: crosshair;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.grafico-tela svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.grafico-tela line,
+.grafico-tela path {
+  vector-effect: non-scaling-stroke;
+}
+.grafico-linha {
+  fill: none;
+  stroke: var(--cor);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.grafico-grade {
+  stroke: var(--borda);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.grafico-zero {
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.grafico-mira {
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+}
+.grafico-ponto {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid var(--superficie);
+  border-radius: 50%;
+  background: var(--cor);
+  pointer-events: none;
+}
+
+.grafico-anos {
+  position: relative;
+  height: 1.5em;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.grafico-anos span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.grafico-anos span.primeiro {
+  transform: none;
+}
+.grafico-anos span.ultimo {
+  transform: translateX(-100%);
+}
+
+.grafico-leitura {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.grafico-leitura p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 10px;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+}
+.grafico-leitura b {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+.grafico-valor {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.grafico-variacao {
+  align-self: center;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+.grafico-passo {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.grafico-passo:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.grafico-historia {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--borda);
+  font-size: 15px;
+  line-height: 1.4;
+  /* A altura não pula a cada ano: cabem quatro linhas, e a história mais curta deixa o espaço. */
+  min-height: 5.6em;
+}
