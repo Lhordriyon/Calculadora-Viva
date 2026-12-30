@@ -1200,16 +1200,8 @@
       "ator.dinheiro": { "max": 40000 }
     },
     "tensao": 2,
-    "trechos": {
-      "onde": [
-        { "se": { "ator.setor": "industria" }, "texto": "na fábrica" },
-        { "se": { "ator.setor": "construcao" }, "texto": "na obra" },
-        { "se": { "ator.setor": "comercio" }, "texto": "na loja" },
-        { "texto": "de anos" }
-      ]
-    },
-    "texto": "{ator.quem} perdeu o emprego {onde} na crise e não quer pedir ajuda. Mas o aluguel venceu, e você sabe disso.",
-    "resumo": "viu {ator.quem} perder o emprego na crise",
+    "texto": "{ator.quem} ainda não achou trabalho, a crise não ajuda, e {ator:ele|ela} não quer pedir nada a ninguém. Mas o aluguel venceu, e você sabe disso.",
+    "resumo": "viu {ator.quem} sem trabalho no meio da crise",
     "escolhas": [
       {
         "texto": "Pagar o aluguel por uns meses",

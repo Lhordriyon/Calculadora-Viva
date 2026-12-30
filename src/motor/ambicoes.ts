@@ -244,7 +244,9 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     // Quem divide a casa com você não aparece sem avisar nem convida para conhecer a própria cozinha.
     const emCasa = x.id === 'amor' && convivem(e, x.id, x);
     const volta = emCasa ? (certo ? 'o_brinde_na_cozinha' : 'o_plano_na_mesa_da_cozinha') : certo ? 'o_convite_de_quem_conseguiu' : 'a_volta_de_quem_tentou';
-    if (mostra && c.porId.has(volta) && !x.q['rompido'] && (x.n['magoa'] ?? 0) < 45 && !e.vistos[`${volta}#${x.id}`] && !e.agenda.some((a) => a.evento === volta) && !cenaRecente(e, VOLTAS_DE_PLANO, ENTRE_VOLTAS_DE_PLANO) && aleatorio(e.rng) < VOLTA_DO_PLANO)
+    // Nem quem mora na mesma casa (a mãe de quem ainda não saiu) toca a campainha com uma mala.
+    const jaEstaEmCasa = volta === 'a_volta_de_quem_tentou' && convivem(e, x.id, x) && x.id !== 'amigo';
+    if (mostra && !jaEstaEmCasa && c.porId.has(volta) && !x.q['rompido'] && (x.n['magoa'] ?? 0) < 45 && !e.vistos[`${volta}#${x.id}`] && !e.agenda.some((a) => a.evento === volta) && !cenaRecente(e, VOLTAS_DE_PLANO, ENTRE_VOLTAS_DE_PLANO) && aleatorio(e.rng) < VOLTA_DO_PLANO)
       e.agenda.push({ evento: volta, ano: e.ano + 1, origem: fim.id, ator: x.id });
   }
   aRivalAge(e);

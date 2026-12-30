@@ -18,6 +18,10 @@ Vinte vidas lidas por outra sessão (`docs/leitura-20-vidas.md`), conferidas no 
 - **Quem mora longe**: pedido de desculpas, horta com o irmão, cheia, almoço de domingo e seca olham onde a pessoa está.
 - **O sonho perdido** diz por que se perdeu: a fama que já veio, a viuvez, o cargo que já se tem.
 - **O emprego que pagou é a causa da subida** (`lugar.ts › empregosDaVida`), e não a última coisa do ano.
+- **Quem mora na mesma casa** (`ambicoes.ts`): o pai não "aparece sem avisar" na cozinha onde você também mora, e a doença do par ou do filho pequeno não se acompanha por telefone.
+- **A visita ao hospital custa a viagem**, e a pelada de sábado não aproxima quem mora em outra cidade.
+- **Quem tem dinheiro não espera quatro meses** na fila do posto nem no exame do par.
+- **"Perdeu o emprego na loja"** agora fala de quem está sem trabalho, qualquer que tenha sido o ofício.
 - **O balcão do INSS** deixou de ter uma resposta sempre melhor.
 - **Gráficos e mapa** no menu (`Graficos.tsx`, `Mapa.tsx`), só leitura. "No mesmo ano" quando a cena não mexeu no número.
 - **A auditoria e o túnel** acompanham duas regras: a pergunta que quem joga reabre não é cena empilhada, e a lembrança do avô que já foi vivida não volta igual.

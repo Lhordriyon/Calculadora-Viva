@@ -4,9 +4,13 @@
     "idade": [20, 50],
     "condicoes": { "semMarcas": ["pelada"] },
     "peso": 2600,
-    "texto": "O pessoal da [firma|rua|faculdade] tem uma pelada toda quinta e precisa de mais um. {quem_jura} jura que o nível é baixo, o que, no futebol amador, sempre é mentira.",
+    "texto": "{convite} {quem_jura} jura que o nível é baixo, o que, no futebol amador, sempre é mentira.",
     "resumo": "foi chamad{o|a} para a pelada de quinta",
     "trechos": {
+      "convite": [
+        { "se": { "marcas": ["boleiro"] }, "texto": "O pessoal da [firma|rua|faculdade] descobriu que você joga e quer você na pelada de quinta também." },
+        { "texto": "O pessoal da [firma|rua|faculdade] tem uma pelada toda quinta e precisa de mais um." }
+      ],
       "quem_jura": [
         { "se": { "amigo.vivo": true, "amigo.mora_longe": false }, "texto": "{amigo}" },
         { "texto": "O organizador" }
@@ -33,7 +37,7 @@
         "texto": "Ir só para o churrasco depois",
         "resumo": "virou sóci{o|a} só do churrasco da pelada", "costume": "folga",
         "resultado": {
-          "texto": "Você não toca na bola, mas a carne é com você. O time te considera o melhor reforço do ano.",
+          "texto": "Nessa, você não toca na bola, mas a carne é com você. O time te considera o melhor reforço do ano.",
           "efeitos": { "felicidade": 2, "amigo.vinculo": 3, "saude": -0.5 }
         }
       }

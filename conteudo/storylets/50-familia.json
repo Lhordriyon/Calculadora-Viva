@@ -152,12 +152,21 @@
     "intervalo": 4,
     "texto": "[{ator.quem} está internad{ator:o|a}.|Levaram {ator.quem} para o hospital de madrugada.|O exame de {ator.quem} voltou, e o médico pediu para conversar pessoalmente.] {espera} [Todo mundo olha para você.|O grupo da família pede notícia de hora em hora.|Alguém tem de decidir, e todo mundo olha para você.]",
     "trechos": {
+      "de_longe": [
+        { "se": { "ator.papel": "amor" }, "texto": "[Você passava no quarto na volta da rua, olhando o relógio.|Você perguntava no grupo e lia a resposta no elevador.]" },
+        { "se": { "ator.idade": { "max": 23 } }, "texto": "[Você passava no quarto na volta da rua, olhando o relógio.|Você perguntava no grupo e lia a resposta no elevador.]" },
+        { "texto": "[Você ligou toda semana.|Você perguntava no grupo e lia a resposta no elevador.|Às quintas, você passava uma mensagem e esperava os dois risquinhos.]" }
+      ],
       "espera": [
         { "se": { "ator.dinheiro": { "min": 400000 } }, "texto": "[O médico falou em tratamento longo.|O plano cobre quase tudo, e o quase tem seis páginas.|A família inteira se revezou no hospital.]" },
+        { "se": { "ator.papel": "amor", "patrimonio": { "min": 400000 } }, "texto": "[O médico falou em tratamento longo.|O plano cobre quase tudo, e o quase tem seis páginas.|A família inteira se revezou no hospital.]" },
+        { "se": { "ator.idade": { "max": 23 }, "patrimonio": { "min": 400000 } }, "texto": "[O médico falou em tratamento longo.|O plano cobre quase tudo, e o quase tem seis páginas.|A família inteira se revezou no hospital.]" },
         { "texto": "[O médico falou em tratamento longo.|A fila do exame no SUS é de quatro meses.|A família inteira se revezou no hospital.]" }
       ],
       "medicos": [
         { "se": { "ator.dinheiro": { "min": 400000 } }, "texto": "Os médicos fizeram o que podiam, e podiam bastante." },
+        { "se": { "ator.papel": "amor", "patrimonio": { "min": 400000 } }, "texto": "Os médicos fizeram o que podiam, e podiam bastante." },
+        { "se": { "ator.idade": { "max": 23 }, "patrimonio": { "min": 400000 } }, "texto": "Os médicos fizeram o que podiam, e podiam bastante." },
         { "texto": "O SUS fez o que podia, e podia bastante." }
       ]
     },
@@ -191,7 +200,7 @@
         "texto": "Confiar nos médicos e seguir a vida",
         "resumo": "deixou {ator.quem} com os médicos e seguiu a vida", "costume": "ausente",
         "resultado": {
-          "texto": "{medicos} [Você ligou toda semana.|Você perguntava no grupo e lia a resposta no elevador.|Às quintas, você passava uma mensagem e esperava os dois risquinhos.]",
+          "texto": "{medicos} {de_longe}",
           "efeitos": { "ator.saude": 3, "felicidade": -1, "ator.vinculo": -2 }
         }
       }
