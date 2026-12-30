@@ -305,7 +305,7 @@
   {
     "id": "e_agora",
     "onde": "qualquer",
-    "apenasAgendado": true, "vence": 2,
+    "apenasAgendado": true, "vence": 4,
     "texto": "Faz {faz} que o sonho chegou. [De manhã, você acorda sem pressa pela primeira vez em muito tempo|Numa terça-feira qualquer, você se pega olhando a janela sem pressa nenhuma|No meio de um almoço de domingo, a conversa para e você fica no silêncio], e vem a pergunta que ninguém avisou que viria depois: e agora?",
     "resumo": "se perguntou o que viria depois do sonho realizado",
     "escolhas": [
@@ -528,7 +528,7 @@
       40,
       99
     ],
-    "peso": 5000,
+    "peso": 6200,
     "condicoes": {
       "ator.sonho": true
     },

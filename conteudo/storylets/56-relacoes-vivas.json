@@ -256,7 +256,7 @@
   },
   {
     "id": "remorso_aperta",
-    "peso": 120,
+    "peso": 130,
     "onde": "qualquer",
     "idade": [16, 110],
     "condicoes": { "marcas": ["remorso"] },

@@ -553,7 +553,7 @@
   },
   {
     "id": "teste_por_indicacao",
-    "peso": 9400,
+    "peso": 15000,
     "idade": [16, 24],
     "condicoes": { "marcas": ["filho_de_famoso"], "carreira": "" },
     "texto": "Uma diretora de elenco liga: tem um papel na próxima novela, e o seu sobrenome ajuda muito. Os colegas de teatro que fazem teste há anos ficaram sabendo.",
@@ -769,7 +769,7 @@
     ]
   },
   {
-    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 1900,
+    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 2100,
     "ator": ["mae", "pai"],
     "idade": [20, 40],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"], "empresa.valor": false },

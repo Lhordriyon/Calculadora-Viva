@@ -114,7 +114,7 @@
     "onde": "qualquer",
     "idade": [18, 90],
     "condicoes": { "marcas": ["projeto_sair_das_dividas"], "divida": { "min": 1 } },
-    "peso": 4700,
+    "peso": 7700,
     "texto": "Num domingo, você sentou com todas as faturas, uma planilha e um café forte. A soma do fim deu um susto, e depois um plano.",
     "resumo": "fez a planilha de todas as dívidas",
     "escolhas": [
@@ -134,7 +134,7 @@
     "id": "apartamento_decorado",
     "idade": [20, 75],
     "condicoes": { "marcas": ["projeto_casa_propria"], "semMarcas": ["casa_propria"] },
-    "peso": 470,
+    "peso": 520,
     "texto": "Você visitou o apartamento decorado de um lançamento. Os móveis eram menores do que os de verdade, e o corretor sorria maior do que o normal.",
     "resumo": "visitou um apartamento decorado",
     "escolhas": [
@@ -154,7 +154,7 @@
     "id": "plano_de_negocios",
     "idade": [18, 70],
     "condicoes": { "marcas": ["projeto_negocio_proprio"], "semMarcas": ["empreendedor"] },
-    "peso": 290,
+    "peso": 320,
     "texto": "Você passou três noites escrevendo um plano de negócios. Tem tabela, tem logotipo e tem uma página inteira só sobre o nome.",
     "resumo": "escreveu um plano de negócios",
     "escolhas": [
@@ -233,7 +233,7 @@
     "id": "academia_de_janeiro",
     "idade": [25, 85],
     "condicoes": { "marcas": ["projeto_cuidar_da_saude"], "semMarcas": ["ativo"] },
-    "peso": 140,
+    "peso": 160,
     "texto": "Você fez a matrícula na academia do bairro, com a determinação de quem já fez isso outras vezes.",
     "resumo": "se matriculou na academia",
     "escolhas": [
@@ -259,7 +259,7 @@
     "onde": "qualquer",
     "idade": [18, 70],
     "condicoes": { "marcas": ["projeto_primeiro_milhao"], "patrimonio": { "min": 50000, "max": 999999 } },
-    "peso": 320,
+    "peso": 530,
     "texto": "Você fez as contas de quanto falta para o primeiro milhão. O número assustou, e depois deu vontade.",
     "resumo": "fez as contas do primeiro milhão",
     "escolhas": [

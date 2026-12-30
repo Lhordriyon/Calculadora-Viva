@@ -5,7 +5,7 @@
       17,
       48
     ],
-    "peso": 350,
+    "peso": 1400,
     "texto": "A aula acaba às dez. O último ônibus sai às dez para as dez. Na porta da escola, Joana guarda o alicate na mochila. “Aprendi a desmontar tudo. Na hora de montar, já estou no ponto.”",
     "resumo": "conheceu Joana no ponto da escola",
     "escolhas": [
@@ -310,7 +310,7 @@
       21,
       68
     ],
-    "peso": 100,
+    "peso": 190,
     "texto": "Um rádio de madeira aparece na feira. Ao girar o botão, você escuta alguém chamar as ruas pelo nome. Bia, da barraca ao lado, sorri. “É meu pai. Ele ainda avisa onde a luz caiu.”",
     "resumo": "ouviu um mapa da cidade no rádio",
     "escolhas": [
@@ -573,7 +573,7 @@
       19,
       95
     ],
-    "peso": 2300,
+    "peso": 2700,
     "condicoes": {
       "marcas": [
         "matricula_do_caio"

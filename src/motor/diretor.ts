@@ -139,6 +139,9 @@ const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== u
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
 const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== 'luto' && !s.id.startsWith('luto_') && !s.id.startsWith('o_dia_do_sonho_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
 
+/** A história marcada que só cabe a quem governa (a conta do partido, a ponte prometida) é cena do mandato: não espera por outra. */
+const pedeCargo = (s: Storylet | undefined): boolean => s?.condicoes?.['cargo'] !== undefined || s?.condicoes?.['eu.cargo'] !== undefined;
+
 /**
  * É agora ou nunca: a história marcada que tem prazo (`vence`) e está no último ano dele. Ela não cede a vez à vida de hoje
  * e passa na frente das que ainda podem esperar. Sem isto, quatro em cada dez histórias marcadas morriam na fila (I-415).
@@ -215,13 +218,13 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
   // 0b'. O mandato também passa em quatro anos (I-441): quem governa tem a cena do cargo antes da lembrança que pode esperar.
-  if (e.entidades['eu']?.t['cargo'] && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+  if (e.entidades['eu']?.t['cargo'] && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !pedeCargo(c.porId.get(a.evento))))) {
     const doCargo = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'no_cargo');
     if (doCargo.length > 0) return sortearPorSaliencia(e, doCargo);
   }
   // 0c. Quem está sem trabalho e já deu a vez no ano passado a uma lembrança marcada não dá de novo: a que pode esperar espera.
   const doAnoPassado = c.porId.get(e.historico.findLast((h) => h.ano === e.ano - 1 && h.ref !== undefined && c.porId.has(h.ref))?.ref ?? '');
-  if (doAnoPassado?.apenasAgendado && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+  if (doAnoPassado?.apenasAgendado && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     const semTrabalho = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'sem_trabalho');
     if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
   }

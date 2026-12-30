@@ -1,6 +1,6 @@
 [
   {
-    "id": "inquilino_sumiu", "peso": 54,
+    "id": "inquilino_sumiu", "peso": 75,
     "idade": [20, 95],
     "condicoes": { "marcas": ["senhorio"] },
     "repetivel": true,
@@ -240,7 +240,7 @@
     ]
   },
   {
-    "id": "safra_ou_geada", "situacao": "posses", "peso": 1900,
+    "id": "safra_ou_geada", "situacao": "posses", "peso": 2300,
     "idade": [20, 99],
     "condicoes": { "marcas": ["fazenda"] },
     "repetivel": true,
@@ -493,7 +493,7 @@
     ]
   },
   {
-    "id": "leilao_da_obra", "situacao": "posses", "peso": 10000,
+    "id": "leilao_da_obra", "situacao": "posses", "peso": 15000,
     "idade": [25, 99],
     "condicoes": { "marcas": ["obra_de_arte"] },
     "texto": "Uma casa de leilões estrangeira avalia a sua obra de arte pelo triplo do que você pagou. Um museu público quer a mesma obra emprestada por dois anos.",

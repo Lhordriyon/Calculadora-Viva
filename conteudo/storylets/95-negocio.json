@@ -402,7 +402,7 @@
   {
     "id": "a_engenheira_saiu", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 130,
+    "peso": 180,
     "condicoes": { "empresa.pd": { "max": 0.001 }, "empresa.qualidade": { "max": 45 } },
     "texto": "A melhor engenheira {empresa:do|da} {empresa} pediu demissão. Disse que foi para uma empresa \"que ainda pesquisa alguma coisa\".",
     "resumo": "perdeu a melhor engenheira {empresa:do|da} {empresa}",

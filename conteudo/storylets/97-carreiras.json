@@ -1,7 +1,7 @@
 [
   {
     "id": "plantao_que_nao_acaba",
-    "peso": 250,
+    "peso": 320,
     "idade": [22, 70],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem"] },
     "repetivel": true,
@@ -29,7 +29,7 @@
   },
   {
     "id": "paciente_famoso",
-    "peso": 250,
+    "peso": 390,
     "idade": [22, 75],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem", "psicologo", "dentista", "veterinario"] },
     "texto": "Um paciente muito famoso aparece no seu plantão, de boné e óculos escuros. Um portal de fofoca oferece dinheiro por uma foto do prontuário.",
@@ -149,7 +149,7 @@
   },
   {
     "id": "ocorrencia_perigosa",
-    "peso": 13000,
+    "peso": 15000,
     "idade": [18, 60],
     "condicoes": { "carreira": ["policial", "bombeiro", "militar"] },
     "repetivel": true,
@@ -402,7 +402,7 @@
     ]
   },
   {
-    "id": "hit_viral", "peso": 4400,
+    "id": "hit_viral", "peso": 6100,
     "idade": [14, 60],
     "condicoes": { "carreira": ["cantor", "influenciador"] },
     "texto": "Um vídeo seu explodiu: vinte milhões de visualizações em dois dias. Gravadoras, marcas e um agente de cabelo estranho querem uma reunião.",
@@ -478,7 +478,7 @@
   },
   {
     "id": "livro_viralizou",
-    "peso": 3000,
+    "peso": 3300,
     "idade": [18, 90],
     "condicoes": { "carreira": "escritor" },
     "texto": "O seu livro, publicado há três anos sem ninguém notar, virou série de streaming. A editora quer outro em seis meses.",
@@ -622,7 +622,7 @@
     ]
   },
   {
-    "id": "promocao_em_outra_cidade", "peso": 4900,
+    "id": "promocao_em_outra_cidade", "peso": 7000,
     "idade": [25, 60],
     "condicoes": {
       "carreira": [

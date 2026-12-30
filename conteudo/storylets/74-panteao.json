@@ -241,7 +241,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 130,
+    "peso": 140,
     "texto": "A prefeitura marcou uma reunião para ouvir o bairro. Havia oitenta cadeiras, café para oitenta e, na primeira fila, você. O funcionário começou assim mesmo: “Boa noite a todos.”",
     "resumo": "foi a única pessoa numa reunião da prefeitura",
     "escolhas": [
@@ -303,7 +303,7 @@
       },
       "lugar.exterior": false
     },
-    "peso": 1200,
+    "peso": 1400,
     "texto": "Você separou a manhã para resolver um papel, levou livro, água e um pão. Em sete minutos estava na calçada com tudo pronto, o pão inteiro e uma manhã que não era de ninguém.",
     "resumo": "ganhou uma manhã inteira de uma repartição",
     "escolhas": [
@@ -1184,7 +1184,7 @@
   {
     "id": "a_vaquinha_do_buraco",
     "idade": [18, 85],
-    "peso": 86,
+    "peso": 110,
     "condicoes": { "pais.crenca": { "max": 42 }, "lugar.exterior": false },
     "texto": "O buraco da esquina fez um ano, com direito a bolo e vela. Ninguém mais liga para a prefeitura: passaram uma lata para o cimento, e ela parou na sua frente.",
     "resumo": "foi ao aniversário de um ano de um buraco",

@@ -59,7 +59,7 @@
       18,
       95
     ],
-    "peso": 50,
+    "peso": 60,
     "condicoes": {
       "pais.estudo_agua": {
         "min": 3
@@ -412,7 +412,7 @@
       18,
       95
     ],
-    "peso": 4700,
+    "peso": 6000,
     "condicoes": {
       "pais.estudo_pontes": {
         "min": 4
@@ -525,7 +525,7 @@
       18,
       95
     ],
-    "peso": 5,
+    "peso": 100,
     "condicoes": {
       "ator.vivo": false,
       "marcaHa": [
@@ -633,7 +633,7 @@
       18,
       95
     ],
-    "peso": 4,
+    "peso": 33,
     "condicoes": {
       "ator.vivo": false,
       "marcaHa": [
@@ -809,7 +809,7 @@
       20,
       90
     ],
-    "peso": 400,
+    "peso": 600,
     "repetivel": true,
     "intervalo": 15,
     "condicoes": {
@@ -1006,6 +1006,7 @@
   {
     "id": "cento_e_vinte_dias",
     "apenasAgendado": true,
+    "vence": 1,
     "repetivel": true,
     "intervalo": 1,
     "condicoes": {

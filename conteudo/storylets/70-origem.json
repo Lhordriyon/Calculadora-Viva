@@ -99,7 +99,7 @@
   },
   {
     "id": "cursinho_comunitario",
-    "peso": 42,
+    "peso": 50,
     "idade": [16, 19],
     "condicoes": { "classe_origem": { "max": 2 }, "semMarcas": ["cursando", "formado"] },
     "texto": "Um cursinho popular abriu inscrições no centro comunitário: professores voluntários, apostila xerocada e aula à noite.",
@@ -125,7 +125,7 @@
   },
   {
     "id": "intercambio_pago",
-    "peso": 65,
+    "peso": 78,
     "idade": [15, 19],
     "condicoes": { "classe_origem": { "min": 3 }, "mae.vivo": true, "mae.dinheiro": { "min": 80000 }, "semMarcas": ["fala_ingles"] },
     "texto": "{mae} acha que um ano fora vai te fazer bem. \"Inglês fluente, maturidade, currículo.\" O pacote de intercâmbio custa o preço de um carro.",
@@ -535,7 +535,7 @@
     "ator": ["mae", "pai"],
     "idade": [22, 38],
     "condicoes": { "ator.dono_do_negocio": true },
-    "peso": 2500,
+    "peso": 3000,
     "texto": "{ator.quem} quer passar o negócio adiante: \"ser {ator.ocupacao} não é só trabalho, é o nome da família\".",
     "resumo": "teve a chance de assumir o negócio da família",
     "escolhas": [
@@ -583,7 +583,7 @@
   },
   {
     "id": "negocio_em_crise",
-    "peso": 13000,
+    "peso": 15000,
     "idade": [25, 70],
     "condicoes": { "marcas": ["herdeiro_negocio"], "inflacao": { "min": 6 } },
     "tensao": 2,
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "id": "festa_surpresa", "peso": 74,
+    "id": "festa_surpresa", "peso": 120,
     "idade": [15, 70],
     "condicoes": { "familia": "acolhedora", "mae.vivo": true },
     "repetivel": true,
@@ -758,7 +758,7 @@
   },
   {
     "id": "aprovado_concurso_estudo",
-    "peso": 1600,
+    "peso": 1900,
     "idade": [20, 58],
     "condicoes": { "concurso": { "min": 3 }, "semMarcas": ["servidor"] },
     "repetivel": true,
@@ -989,7 +989,7 @@
     ]
   },
   {
-    "id": "recaida_cigarro", "peso": 8000,
+    "id": "recaida_cigarro", "peso": 8100,
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
@@ -1069,7 +1069,7 @@
     ]
   },
   {
-    "id": "lembranca_primeiro_amor", "peso": 6900,
+    "id": "lembranca_primeiro_amor", "peso": 7200,
     "onde": "qualquer",
     "idade": [25, 90],
     "condicoes": { "marcas": ["primeiro_amor"], "paixao.vinculo": { "min": 20 } },
@@ -1116,7 +1116,7 @@
     "id": "investimento_furado",
     "idade": [28, 80],
     "condicoes": { "patrimonio": { "min": 300000 } },
-    "peso": 47,
+    "peso": 49,
     "texto": "Um conhecido do clube te chamou para um fundo \"exclusivo\" que rende o dobro do mercado. Ele mostra o próprio extrato no celular, com o dedo cobrindo metade da tela.",
     "resumo": "foi chamad{o|a} para um investimento bom demais para ser verdade",
     "escolhas": [
@@ -1148,7 +1148,7 @@
     "id": "oportunidade_de_negocio",
     "idade": [24, 55],
     "condicoes": { "semMarcas": ["empreendedor", "socio"] },
-    "peso": 74,
+    "peso": 130,
     "texto": "Um conhecido quer abrir [uma hamburgueria artesanal|uma loja de açaí|uma empresa de energia solar|um aplicativo de entrega de marmita] e precisa de um sócio. \"Não tem como dar errado\", ele diz, o que sempre preocupa.",
     "resumo": "teve a chance de virar sócio num negócio",
     "escolhas": [

@@ -2,7 +2,7 @@
   {
     "id": "reencontro_da_turma",
     "idade": [45, 80],
-    "peso": 61,
+    "peso": 100,
     "texto": "Alguém criou o grupo \"Turma de [formatura|escola|faculdade] — 30 anos\" e marcou um reencontro num restaurante com nome em inglês. Metade da turma ficou careca; a outra metade, coach.",
     "resumo": "foi chamad{o|a} para o reencontro de trinta anos da turma",
     "escolhas": [
@@ -36,7 +36,7 @@
     "id": "namorar_depois_dos_60",
     "idade": [56, 88],
     "condicoes": { "semMarcas": ["namoro"], "algumaMarca": ["viuvo", "separado"] },
-    "peso": 200,
+    "peso": 240,
     "texto": "Os filhos dos amigos instalaram um aplicativo de namoro no seu celular \"só para ver\". A foto de perfil é de um casamento de quinze anos atrás, e já tem três mensagens esperando.",
     "resumo": "pensou em namorar de novo depois dos sessenta",
     "escolhas": [
@@ -62,7 +62,7 @@
     "id": "aposentadoria_ativa",
     "idade": [60, 85],
     "condicoes": { "marcas": ["aposentado"], "semMarcas": ["aposentadoria_ativa"] },
-    "peso": 65,
+    "peso": 73,
     "texto": "Aposentad{o|a} há pouco, você descobriu que a semana tem sete dias e todos são segunda-feira. O sofá está ficando com o seu formato.",
     "resumo": "teve que decidir o que fazer da aposentadoria",
     "escolhas": [
@@ -249,7 +249,7 @@
     "id": "baile_da_terceira_idade",
     "idade": [60, 95],
     "condicoes": { "semMarcas": ["baile"] },
-    "peso": 37,
+    "peso": 52,
     "texto": "O centro comunitário tem baile às quintas: [forró|samba de gafieira|bolero] com banda ao vivo, salgadinho e gente que dança melhor que você jamais dançou.",
     "resumo": "foi chamad{o|a} para o baile da terceira idade",
     "escolhas": [
@@ -276,7 +276,7 @@
     "onde": "qualquer",
     "idade": [60, 98],
     "condicoes": { "semMarcas": ["escreveu_memorias"] },
-    "peso": 33,
+    "peso": 37,
     "trechos": { "trecho_quem": [{ "se": { "marcas": ["pai_mae"] }, "texto": "{filho}" }, { "texto": "Um amigo" }] },
     "texto": "Você tem histórias demais para caber em almoço de domingo. {trecho_quem} sugeriu escrever um livro de memórias \"para a família não esquecer\".",
     "resumo": "pensou em escrever um livro de memórias",
@@ -311,7 +311,7 @@
     "id": "doar_em_vida",
     "idade": [62, 98],
     "condicoes": { "patrimonio": { "min": 3000000 }, "marcas": ["pai_mae"] },
-    "peso": 82,
+    "peso": 120,
     "texto": "Com {patrimonio} no nome e a vida bem resolvida, você pensa no que fazer com tanto. {filho} acha que é cedo para falar disso; o contador acha que é tarde.",
     "resumo": "pensou em doar parte da fortuna em vida",
     "escolhas": [

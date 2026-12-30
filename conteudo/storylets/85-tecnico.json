@@ -1,8 +1,8 @@
 [
   {
     "id": "o_folheto_da_escola_tecnica",
-    "idade": [15, 32],
-    "peso": 34,
+    "idade": [18, 34],
+    "peso": 6000,
     "epoca": [1944, 2300],
     "condicoes": { "lugar.exterior": false, "semMarcas": ["cursando", "formado", "no_curso_tecnico", "tecnico_eletrica", "tecnico_saude", "tecnico_cozinha"], "patrimonio": { "max": 2000000 } },
     "texto": "No mural da padaria, entre um gato perdido e um sofá à venda, um folheto da escola técnica: dois anos, à noite, de graça. A moça do caixa disse que o filho dela saiu de lá empregado. Disse duas vezes.",

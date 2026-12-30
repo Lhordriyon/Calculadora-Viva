@@ -11,7 +11,7 @@
       20,
       85
     ],
-    "peso": 230,
+    "peso": 1400,
     "tensao": 1,
     "condicoes": {
       "ator.idade": {
@@ -500,7 +500,7 @@
       22,
       62
     ],
-    "peso": 530,
+    "peso": 2200,
     "condicoes": {
       "algumaMarca": [
         "largou_faculdade",
@@ -881,7 +881,7 @@
       24,
       85
     ],
-    "peso": 40,
+    "peso": 54,
     "texto": "Terça à noite. Nenhuma conta vence, ninguém ligou e o celular está em 4%. Faz tempo que uma noite não era só sua.",
     "resumo": "ganhou uma terça-feira à noite sem nada para fazer",
     "escolhas": [

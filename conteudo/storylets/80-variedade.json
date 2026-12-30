@@ -296,7 +296,7 @@
     ]
   },
   {
-    "id": "tentar_a_vida_na_europa", "peso": 8300,
+    "id": "tentar_a_vida_na_europa", "peso": 8500,
     "idade": [22, 55],
     "condicoes": { "marcaHa": [{ "marca": "passaporte_europeu", "min": 1 }] },
     "texto": "Com o passaporte europeu na gaveta, um conhecido em Lisboa jura que arruma emprego para você em uma semana. \"Lá ninguém morre de bala perdida\", ele diz, e manda foto de um pastel de nata.",
@@ -327,7 +327,7 @@
     ]
   },
   {
-    "id": "transito_de_sp", "peso": 2500,
+    "id": "transito_de_sp", "peso": 2800,
     "idade": [22, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.cidade_sp": true, "renda": { "min": 15000 }, "semMarcas": ["motoqueiro"] },
     "texto": "Você passa três horas por dia no trânsito. Já ouviu todos os podcasts do mundo e dois audiolivros sobre produtividade, o que é irônico.",
@@ -415,7 +415,7 @@
   },
   {
     "id": "mutirao_da_laje",
-    "peso": 400,
+    "peso": 600,
     "idade": [22, 55],
     "condicoes": { "patrimonio": { "max": 20000000 }, "classe_origem": { "max": 1 }, "semMarcas": ["casa_propria"] },
     "texto": "Os vizinhos toparam um mutirão para bater a laje da sua casa no sábado. Você entra com o cimento, a carne e a cerveja; eles entram com as costas.",
@@ -570,7 +570,7 @@
     ]
   },
   {
-    "id": "casa_na_praia", "peso": 60,
+    "id": "casa_na_praia", "peso": 99,
     "idade": [35, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "classe": { "min": 4 } },
     "texto": "Um corretor apareceu com uma casa de praia \"abaixo do preço de mercado\", com varanda, rede e uma infiltração que ele chamou de charme.",
@@ -632,7 +632,7 @@
   },
   {
     "id": "convite_para_candidatura",
-    "peso": 640,
+    "peso": 890,
     "idade": [28, 60],
     "condicoes": { "traco": "carismatico", "semMarcas": ["politizado", "vereador"] },
     "texto": "Um partido pequeno, de nome comprido e sigla de quatro letras, quer você como candidat{o|a} a vereador{|a}. \"Você conversa com todo mundo, isso é meio caminho\", diz o presidente municipal.",
@@ -758,7 +758,7 @@
   },
   {
     "id": "mestrado_fora",
-    "peso": 4600,
+    "peso": 5900,
     "idade": [22, 35],
     "condicoes": { "traco": "esperto", "marcas": ["formado"], "semMarcas": ["fala_ingles"] },
     "texto": "Um professor indicou você para um mestrado com bolsa numa universidade do exterior. A bolsa paga o aluguel, se o aluguel for pequeno.",
@@ -784,7 +784,7 @@
   },
   {
     "id": "carregar_a_geladeira",
-    "peso": 860,
+    "peso": 900,
     "idade": [18, 45],
     "condicoes": { "traco": "forte", "amigo.vivo": true, "amigo.mora_longe": false },
     "texto": "{amigo} vai se mudar e chamou \"só você\" para carregar a geladeira, o sofá-cama e uma máquina de lavar que pesa o mesmo que um carro.",
@@ -810,7 +810,7 @@
   },
   {
     "id": "este_e_o_ano",
-    "peso": 540,
+    "peso": 640,
     "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "traco": "otimista" },
@@ -856,7 +856,7 @@
   },
   {
     "id": "natal_com_politica",
-    "peso": 280,
+    "peso": 290,
     "idade": [18, 85],
     "condicoes": { "familia": "conflituosa", "mae.vivo": true },
     "repetivel": true,
@@ -883,7 +883,7 @@
     ]
   },
   {
-    "id": "proposta_pelo_negocio", "peso": 5000,
+    "id": "proposta_pelo_negocio", "peso": 6500,
     "idade": [35, 80],
     "condicoes": { "marcas": ["herdeiro_negocio"] },
     "texto": "Uma rede grande quer comprar o negócio da família. A proposta vem num envelope pardo e tem mais zeros do que você esperava.",
@@ -914,7 +914,7 @@
   },
   {
     "id": "promessa_da_mae",
-    "peso": 390,
+    "peso": 440,
     "idade": [18, 70],
     "condicoes": { "familia": "religiosa", "mae.vivo": true },
     "trechos": {

@@ -95,7 +95,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 720,
+    "peso": 960,
     "texto": "Com o dólar a {pais.cambio}, tudo o que a sua firma compra lá fora ficou caro: [o fornecedor reajustou a tabela inteira|o chefe cortou o cafezinho e o bônus|o estoque está pela metade].",
     "resumo": "viu o dólar alto apertar a firma",
     "escolhas": [
@@ -433,7 +433,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "preferir": "+ator.relacao",
     "condicoes": { "inteligencia": { "min": 58 }, "ator.relacao": { "min": 40 }, "semMarcas": ["fala_ingles"] },
-    "peso": 35,
+    "peso": 42,
     "texto": "Abriu uma bolsa de estudos em {ator.cidade}: um ano de faculdade lá, [casa de família incluída|com uma prova em língua estrangeira|e um formulário de vinte páginas].",
     "resumo": "teve a chance de estudar fora",
     "escolhas": [
@@ -464,7 +464,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 25 } },
-    "peso": 11000,
+    "peso": 12000,
     "repetivel": true,
     "intervalo": 6,
     "texto": "A cúpula internacional deste ano é em {ator.cidade}, e o anfitrião quer [uma foto apertando a sua mão|o seu apoio numa votação que ninguém entende|que o Brasil compre mais {ator.produtos} deles].",
@@ -501,7 +501,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 30 } },
-    "peso": 11000,
+    "peso": 15000,
     "texto": "O embaixador que fala pelos {ator.paises} pede uma audiência e um favor: [tarifa menor para os produtos deles|que o Brasil vote com eles no conselho internacional|uma base de pesquisa no litoral, \"só para ciência\"].",
     "resumo": "recebeu um pedido de um embaixador",
     "escolhas": [

@@ -434,7 +434,7 @@
         "medicina"
       ]
     },
-    "peso": 54,
+    "peso": 77,
     "tensao": 2,
     "texto": "\"Tem algum médico aí?\", gritaram no ônibus parado. Você olhou em volta, esperando que alguém se levantasse. Depois lembrou do que estudou.",
     "resumo": "foi chamad{o|a} para uma emergência na rua",
@@ -554,7 +554,7 @@
         }
       ]
     },
-    "peso": 2000,
+    "peso": 3200,
     "tensao": 2,
     "texto": "Chegou uma carta do hemocentro, sem nome, como manda a regra: \"a bolsa daquele dia foi para uma cirurgia. Hoje fiz sete anos. A minha mãe que está escrevendo\".",
     "resumo": "recebeu a carta de quem ganhou o seu sangue",
@@ -608,7 +608,7 @@
         "escreveu_memorias"
       ]
     },
-    "peso": 310,
+    "peso": 440,
     "tensao": 2,
     "texto": "Alguém da família achou o caderno das suas memórias e leu inteiro, numa noite. De manhã, veio com uma pergunta só: \"por que você nunca me contou a página quarenta?\"",
     "resumo": "teve as próprias memórias lidas pela família",

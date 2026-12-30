@@ -262,3 +262,4 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | A decisão do grupo só vira linha com novidade ou a cada quatro anos | agente (29/12, I-473) | a mesma linha saía todo ano |
 | A etapa do sonho cumprida uma vez conta para sempre | agente (29/12, I-475) | a etapa sumia quando o patrimônio caía, e o fim do sonho mentia |
 | A cena marcada por outra vem em pelo menos 0,2% das vidas; se não vem, sobe o peso de quem abre a cadeia. A cena só do passado aparece em 3% das vidas de lá | agente (29/12, I-482) | onze cenas mortas na prova das 10.000 vidas |
+| O par e o filho de quem herda são os que a vida anterior viu chegar; só o namoro de até três anos pode ser novidade | agente (30/12, I-484) | o avô morria sem saber da neta de 11 anos |

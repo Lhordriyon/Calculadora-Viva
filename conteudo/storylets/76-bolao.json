@@ -2,7 +2,7 @@
   {
     "id": "o_bolao_da_firma",
     "idade": [21, 62],
-    "peso": 98,
+    "peso": 1400,
     "epoca": [1971, 2300],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "lugar.exterior": false, "patrimonio": { "max": 3000000 } },
     "texto": "Toda sexta, dona Neide passa pelas mesas com um envelope pardo e uma lista. É o bolão da firma: os mesmos seis números há catorze anos, o aniversário de um cachorro que já morreu inclusive. Ela para na sua mesa.",

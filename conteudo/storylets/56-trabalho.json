@@ -397,7 +397,7 @@
   {
     "id": "homenagem_no_trabalho",
     "onde": "qualquer",
-    "peso": 67,
+    "peso": 1700,
     "ator": ["colega", "chefe"],
     "idade": [18, 80],
     "condicoes": { "ator.vivo": false, "marcaHa": [{ "marca": "ator.faleceu", "max": 1 }] },

@@ -2,7 +2,7 @@
   {
     "id": "o_preco_remarcado",
     "idade": [16, 99],
-    "peso": 8900,
+    "peso": 13000,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "min": 6 } },
@@ -60,7 +60,7 @@
   {
     "id": "o_credito_sumiu",
     "idade": [18, 99],
-    "peso": 1200,
+    "peso": 2000,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "max": -4 } },

@@ -433,7 +433,7 @@
   {
     "id": "vicio_aposta",
     "idade": [19, 70],
-    "peso": 4100,
+    "peso": 6200,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "marcaHa": [{ "marca": "apostador", "min": 2 }] },
@@ -626,7 +626,7 @@
   {
     "id": "carro",
     "idade": [20, 55],
-    "peso": 91,
+    "peso": 120,
     "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["carro"], "renda": { "min": 20000 } },
     "valores": { "usado": 25000 },
     "texto": "O carro dos sonhos está em sessenta parcelas \"que cabem no seu bolso\". O vendedor tem [um dente de ouro e muita certeza|um sorriso de propaganda e pouca paciência|uma gravata estampada e uma calculadora suspeita].",
@@ -708,7 +708,7 @@
     "id": "primeiro_investimento",
     "onde": "qualquer",
     "idade": [19, 75],
-    "peso": 36,
+    "peso": 59,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "patrimonio": { "max": 19999999 }, "eu.na_conta": { "min": 5000 }, "semMarcas": ["investidor"] },

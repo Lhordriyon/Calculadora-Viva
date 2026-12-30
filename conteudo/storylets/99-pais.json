@@ -512,7 +512,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 7300,
+    "peso": 12000,
     "texto": "A corrente verde, em que você votou, pôs fiscal no rio e painel de sol na escola. O peixe voltou ao córrego do bairro; a conta do imposto veio junto.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -711,7 +711,7 @@
     "condicoes": { "pais.governo": "centrao", "marcaHa": [{ "marca": "voto_centrao", "min": 2, "max": 4 }] },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 5700,
+    "peso": 8700,
     "texto": "O centrão, em que você votou, fez o que sempre faz: um pouco de tudo para todo mundo e uma ponte na cidade do relator do orçamento. A dívida do governo chegou a {pais.divida}% do PIB.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
@@ -758,7 +758,7 @@
     },
     "repetivel": true,
     "intervalo": 6,
-    "peso": 660,
+    "peso": 990,
     "texto": "O desemprego passou de {pais.desemprego}%. Na empresa, a palavra \"reestruturação\" apareceu num e-mail com cópia para todo mundo.",
     "resumo": "trabalhou com medo de ser demitid{o|a} no desemprego alto",
     "escolhas": [
@@ -841,7 +841,7 @@
     "condicoes": { "pais.inflacao": { "min": 8 }, "classe": { "max": 4 } },
     "repetivel": true,
     "intervalo": 6,
-    "peso": 970,
+    "peso": 1200,
     "texto": "A inflação passou de {pais.inflacao}% e o carrinho de compras que custava trezentos agora custa trezentos e quarenta, com menos coisa dentro.",
     "resumo": "enfrentou a inflação no mercado",
     "escolhas": [
@@ -914,7 +914,7 @@
     "condicoes": { "pais.juros": { "min": 13 }, "eu.na_conta": { "min": 15000 } },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 230,
+    "peso": 270,
     "texto": "Com a Selic em {pais.juros}%, até a tia aposentada virou especialista em renda fixa. O seu dinheiro parado na conta, enquanto isso, só encolhe.",
     "resumo": "decidiu o que fazer com o dinheiro parado nos juros altos",
     "escolhas": [
@@ -1461,7 +1461,7 @@
     "condicoes": { "pais.pobreza": { "min": 31 }, "classe": { "min": 3 } },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 250,
+    "peso": 300,
     "texto": "Com {pais.pobreza}% do país na pobreza, tem mais gente pedindo comida no sinal. O vizinho perdeu o emprego e, depois, a vergonha de pedir ajuda.",
     "resumo": "viu a pobreza bater na porta do vizinho",
     "escolhas": [

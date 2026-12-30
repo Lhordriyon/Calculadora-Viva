@@ -17,7 +17,7 @@
 
 ## A vida lida até o fim · 29/12/2026
 
-Você achou incoerências jogando. Consertei cada uma, joguei dezesseis vidas inteiras no navegador, li do começo ao fim e consertei o que achei nelas também.
+Você achou incoerências jogando. Consertei cada uma, joguei mais de vinte vidas inteiras no navegador, li do começo ao fim e consertei o que achei nelas também.
 
 - **Mudar de país muda tudo.** Governo, economia, cidades, salário e notícias são os de lá. O que acontece no Brasil chega pela família. Se você herda a vida de quem morava aqui, começa aqui.
 - **Pagar funciona como na vida.** Se a conta não basta, o jogo olha os investimentos. Se nem assim dá, diz quanto falta. Compra de bilhões não vai mais para o cheque especial.
@@ -46,6 +46,7 @@ Você achou incoerências jogando. Consertei cada uma, joguei dezesseis vidas in
 - **Quem tem empresa vive a empresa.** A greve, a encomenda grande, a engenheira que pediu as contas: as cenas do negócio têm a vez delas a cada três anos. Antes, quase não vinham.
 - **A vida lembra o que você faz.** Quase três vezes por vida, uma cena cita duas escolhas suas e o que elas dizem de você.
 - **Quem herda sabe quem é.** A primeira linha diz a sua profissão, e o plano que você já cumpriu uma vez continua cumprido, mesmo que o número caia depois.
+- **Seus filhos crescem na sua frente.** O filho adulto casa e tem filho enquanto você vive, e você é chamado. Antes, dois em cada três herdeiros com filho apareciam com uma criança de que os avós nunca tinham ouvido falar.
 - **O cargo muda a cena.** A votação polêmica tem onze assuntos, da rua da feira à reforma, conforme o que você governa. Quem tem mandato não recebe convite para parar.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 

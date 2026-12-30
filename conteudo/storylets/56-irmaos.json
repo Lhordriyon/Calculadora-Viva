@@ -492,7 +492,7 @@
     ]
   },
   {
-    "id": "ceia_de_natal", "peso": 60,
+    "id": "ceia_de_natal", "peso": 140,
     "ator": ["irmao"],
     "idade": [25, 75],
     "condicoes": { "mae.vivo": true, "ator.idade": { "min": 22 }, "semMarcas": ["ator.rompido"] },

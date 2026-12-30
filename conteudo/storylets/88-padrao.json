@@ -4,7 +4,7 @@
     "onde": "qualquer",
     "idade": [27, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 150000 }, "semMarcas": ["padrao_alto", "aposentado"] },
-    "peso": 45,
+    "peso": 58,
     "texto": "Todo mundo que ganha mais ou menos o que você ganha trocou de [carro|bairro|escola dos filhos] ao mesmo tempo. [O colega da mesa ao lado mostrou fotos de Orlando.|O condomínio novo tem piscina com borda infinita e taxa infinita também.|Até o seu dentista passou a te chamar de doutor{|a}.]",
     "resumo": "viu o padrão de vida querer subir junto com o salário",
     "escolhas": [
@@ -263,7 +263,7 @@
     ]
   },
   {
-    "id": "franquia", "peso": 58,
+    "id": "franquia", "peso": 61,
     "idade": [28, 62],
     "condicoes": {
       "patrimonio": { "min": 300000 },
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "id": "moeda_digital", "peso": 87,
+    "id": "moeda_digital", "peso": 100,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "min": 50000 } },
     "texto": "Um colega jura que uma moeda digital nova vai [multiplicar por dez|chegar à Lua|aposentar o dólar] até o fim do ano. Ele já comprou um carro com o lucro, segundo ele mesmo.",
@@ -391,7 +391,7 @@
     "onde": "qualquer",
     "idade": [26, 60],
     "condicoes": { "padrao": "simples", "renda": { "min": 60000 } },
-    "peso": 150,
+    "peso": 240,
     "trechos": {
       "trecho_quem": [
         { "se": { "marcas": ["casado"] }, "texto": "Na janta, a família" },

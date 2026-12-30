@@ -259,7 +259,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["aposentado"]
     },
-    "peso": 12000,
+    "peso": 14000,
     "texto": "Na crise, o governo do estado parcelou o salário dos servidores: um terço no dia 10, o resto \"assim que possível\".",
     "resumo": "teve o salário parcelado na crise",
     "escolhas": [
@@ -550,7 +550,7 @@
       "marcas": ["pais.expansao"],
       "renda": { "min": 30000 }
     },
-    "peso": 620,
+    "peso": 650,
     "texto": "A empresa em que você trabalha foi comprada por um grupo estrangeiro, e as opções de ações que vinham no contrato viraram dinheiro de verdade. O grupo de mensagens do time virou uma festa de figurinhas.",
     "resumo": "viu as ações da empresa virarem dinheiro",
     "escolhas": [

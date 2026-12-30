@@ -931,7 +931,7 @@
         "profissional"
       ]
     },
-    "peso": 110,
+    "peso": 140,
     "texto": "Com a economia aquecida, uma concorrente te ligou com uma proposta 30% maior. O seu chefe ainda não sabe; o LinkedIn da concorrente, sim.",
     "resumo": "recebeu uma proposta melhor com a economia aquecida",
     "escolhas": [
@@ -972,7 +972,7 @@
     "id": "bolsa_derreteu",
     "idade": [22, 95],
     "condicoes": { "acoes": { "min": 20000 }, "pais.ret_acoes": { "max": -15 } },
-    "peso": 1700,
+    "peso": 1800,
     "texto": "A bolsa fechou o ano em {pais.ret_acoes}% e as suas ações foram junto: agora valem {eu.acoes}. O aplicativo da corretora abre com uma mensagem sobre \"visão de longo prazo\".",
     "resumo": "viu as ações derreterem na queda da bolsa",
     "escolhas": [
@@ -1008,7 +1008,7 @@
     "id": "dolar_disparou",
     "idade": [20, 80],
     "condicoes": { "pais.ret_dolar": { "min": 12 }, "patrimonio": { "min": 30000, "max": 20000000 } },
-    "peso": 400,
+    "peso": 480,
     "texto": "O dólar subiu {pais.ret_dolar}% no ano e a viagem dos sonhos, comprada em parcelas, ficou com cara de pesadelo cambial. {quem}",
     "resumo": "viu o dólar disparar antes da viagem dos sonhos",
     "escolhas": [
@@ -1085,7 +1085,7 @@
     "id": "imovel_valorizou",
     "idade": [30, 85],
     "condicoes": { "marcas": ["pais.expansao", "casa_propria"], "patrimonio": { "min": 150000 } },
-    "peso": 120,
+    "peso": 130,
     "texto": "O bairro valorizou com a economia aquecida e um corretor quer comprar a sua casa por um valor que você nem sonhava.",
     "resumo": "recebeu uma proposta alta pela casa",
     "escolhas": [
@@ -1114,7 +1114,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["servidor", "concurseiro", "aposentado"]
     },
-    "peso": 260,
+    "peso": 470,
     "texto": "Na crise, todo mundo quer estabilidade: o concurso da prefeitura teve trezentos candidatos por vaga, e a sua prima é um deles.",
     "resumo": "pensou em fazer concurso na crise",
     "escolhas": [
@@ -1246,7 +1246,7 @@
     "id": "plantao_lotado",
     "idade": [22, 64],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "setor": "saude", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 130,
+    "peso": 150,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Plantão de vinte e quatro horas, corredor lotado e um colega que faltou. A chefe pergunta se você \"dá uma força\" e emenda mais doze horas.",
@@ -1272,7 +1272,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 6400,
+    "peso": 9600,
     "idade": [30, 90],
     "condicoes": { "setor": "educacao" },
     "repetivel": true,
@@ -1296,7 +1296,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 7700,
+    "peso": 9200,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1611,7 +1611,7 @@
     "onde": "qualquer",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 490,
+    "peso": 510,
     "texto": "A empresa trocou metade do atendimento por um robô que pede desculpas melhor que você. A outra metade vai \"treinar o robô\".",
     "resumo": "viu o atendimento ser trocado por um robô",
     "escolhas": [

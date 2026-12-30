@@ -2,7 +2,7 @@
   {
     "id": "netos",
     "apenasAgendado": true,
-    "vence": 1,
+    "vence": 3,
     "onde": "qualquer",
     "peso": 180,
     "ator": ["filho"],
@@ -31,7 +31,7 @@
   {
     "id": "volta_terra",
     "idade": [35, 65],
-    "peso": 520,
+    "peso": 550,
     "condicoes": { "marcaHa": [{ "marca": "longe_da_terra", "min": 8 }] },
     "texto": "Bateu saudade de {cidade_natal}. O cheiro da rua, o sotaque, a padaria da esquina que ainda faz o pão do jeito certo.",
     "resumo": "sentiu saudade de {cidade_natal}",
@@ -215,7 +215,7 @@
   {
     "id": "hidroginastica",
     "idade": [62, 88],
-    "peso": 61,
+    "peso": 64,
     "condicoes": { "semMarcas": ["ativo"] },
     "texto": "A turma da hidroginástica te convidou. Dizem que é mais fofoca que exercício, mas [a água é morna|o professor é animado|tem café depois].",
     "resumo": "foi convidad{o|a} para a hidroginástica",
@@ -309,7 +309,7 @@
   {
     "id": "testamento",
     "idade": [72, 95],
-    "peso": 48,
+    "peso": 50,
     "condicoes": { "patrimonio": { "min": 50000 } },
     "texto": "Hora de pensar no que fica. Seu patrimônio: {patrimonio}. Seus herdeiros: atentos.",
     "resumo": "fez o testamento",

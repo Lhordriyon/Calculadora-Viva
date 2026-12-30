@@ -28,6 +28,8 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **Quem herda diz em que trabalha** (`herdeiro.ts`, I-479), e o casal de anos se separa como quem mora junto (I-480).
 - **O nome da empresa com o artigo dela** (I-481): trinta frases do conteúdo e cinco do motor.
 - **A régua dos pesos enxerga a cadeia inteira** (`scripts/pesos.ts`, I-482): onze cenas não apareciam em dez mil vidas, porque dependiam de outra que quase não vinha, falavam de quem já morreu ou só cabiam em sete anos de um século.
+- **A vida do filho adulto** (`familia.ts › vidaDoFilho`, `herdeiro.ts`, I-484): casa e tem o primeiro filho durante a vida de quem o criou, e quem herda chega com essa família. Antes, o par e a criança saíam de um sorteio na abertura da vida nova. Também: a linha do grupo diz "comprou a Metalúrgica", com artigo, e a trilionária não entra mais na fila da catarata.
+- **A cena marcada no último ano dela** (`diretor.ts`, I-485): passa na frente da falta de trabalho e das outras cenas do mandato. O curso técnico se oferece depois do ENEM, e a aula da noite acontece no ano em que se estuda.
 - **O sonho de governar espera quem está no cargo** (I-461), e "vocês duas" é "vocês duas" (I-462).
 
 ---

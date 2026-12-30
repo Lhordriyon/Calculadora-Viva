@@ -612,7 +612,7 @@
       "empresa.valor": true,
       "semMarcas": ["passou_o_comando"]
     },
-    "peso": 8500,
+    "peso": 15000,
     "texto": "Você já tem idade para passar o comando d{empresa:o|a} {empresa}. {filho}, que trabalha lá há anos, espera a conversa; o conselho também.",
     "resumo": "pensou em passar o comando da empresa para {filho}",
     "escolhas": [
@@ -645,7 +645,7 @@
     "id": "assalto_na_rua",
     "idade": [16, 85],
     "condicoes": { "lugar.capital": true },
-    "peso": 33,
+    "peso": 39,
     "repetivel": true,
     "intervalo": 12,
     "texto": "Levaram seu celular na saída do [metrô|ponto de ônibus|caixa eletrônico], numa moto, em dois segundos. Ficou o susto, a mão tremendo e o boletim de ocorrência para fazer.",
@@ -673,7 +673,7 @@
     "id": "greve_dos_onibus",
     "idade": [16, 70],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado", "carro"] },
-    "peso": 150,
+    "peso": 170,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Greve de ônibus. A cidade amanheceu com fila de aplicativo, bicicleta alugada esgotada e o chefe perguntando no grupo \"quem vai conseguir vir?\".",
@@ -743,7 +743,7 @@
   {
     "id": "copa_do_mundo",
     "idade": [18, 100],
-    "peso": 30,
+    "peso": 31,
     "repetivel": true,
     "intervalo": 4,
     "trechos": {
