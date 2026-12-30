@@ -4,7 +4,7 @@ import { lerCaminho } from '../src/motor/campos.ts';
 import { ganhar } from '../src/motor/livro.ts';
 import { ANOS_INELEGIVEL, inelegivel, motivoParaNaoOperarPoder } from '../src/motor/poder.ts';
 import { esperasDe, motivoParaNaoResponder } from '../src/motor/prazos.ts';
-import { aplicarEscolha, opcoesDe } from '../src/motor/storylets.ts';
+import { aplicarEscolha, aplicarStorylet, opcoesDe } from '../src/motor/storylets.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
@@ -97,6 +97,24 @@ describe('a cena olha a vida de agora (I-518)', () => {
     expect(esperasDe(e, c).some((x) => x.evento === 'amor_quer_casar')).toBe(true);
     e.ano++;
     expect(esperasDe(e, c).some((x) => x.evento === 'amor_quer_casar')).toBe(false);
+    // A fila remarca o silêncio para o ano seguinte, e o prazo combinado continua o mesmo.
+    const item = e.agenda.at(-1)!;
+    item.desde = item.ano;
+    item.ano = e.ano + 1;
+    expect(esperasDe(e, c).some((x) => x.evento === 'amor_quer_casar')).toBe(false);
     expect(motivoParaNaoResponder(e, c, { tipo: 'responder', evento: 'amor_quer_casar' } as never)).toMatch(/ninguém espera/);
+  });
+
+  it('a pelada do bairro não aproxima o amigo que mora longe', () => {
+    const e = ate(5, 34);
+    const amigo = e.entidades['amigo']!;
+    amigo.vivo = true;
+    amigo.n['vinculo'] = 50;
+    ganhar(e, [], 'amigo', 'mora_longe', null);
+    aplicarStorylet(e, c, cena('pelada'), undefined, 'acao');
+    expect(amigo.n['vinculo']).toBe(50);
+    delete amigo.q['mora_longe'];
+    aplicarStorylet(e, c, cena('pelada'), undefined, 'acao');
+    expect(amigo.n['vinculo']).toBeGreaterThan(50);
   });
 });

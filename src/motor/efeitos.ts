@@ -45,6 +45,8 @@ export interface ContextoEfeito {
   textos?: Record<string, string>;
   /** Os trechos que a cena mostrou: o ofício que ela nomeou é o que a pessoa passa a ter. */
   trechos?: Storylet['trechos'];
+  /** A ação é de estar junto (a pelada, a festa da cidade): só aproxima quem mora perto. */
+  presencial?: boolean;
 }
 
 /** O ofício que a cena dá: "roupeiro|roupeira" no gênero de quem joga, ou "{virar}", o trecho que a própria cena mostrou. */
@@ -148,6 +150,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     // Nem se aproxima quem foi embora: o almoço de domingo e a ligação para casa são com quem ficou (I-440). A cena que é com
     // a pessoa (o ator, ou o pai que reaparece) continua valendo.
     if (ent !== ator && RELACAO.has(campo) && e.entidades[ent]!.q['ausente']) continue;
+    // A pelada de sábado não aproxima o amigo que mora a três mil quilômetros (I-518).
+    if (ctx.presencial && ent !== ator && RELACAO.has(campo) && typeof valor === 'number' && valor > 0 && e.entidades[ent]!.q['mora_longe']) continue;
     const def = defCampo(ent, campo);
     if (!def || def.derivado) continue;
     // Dinheiro, investimento e dívida de alguém por caminho ("mae.dinheiro": 5000) também têm contraparte.

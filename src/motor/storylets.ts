@@ -291,7 +291,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   // Antes dos efeitos: a cena que acaba com a marca que a trouxe continua tendo a marca de porquê.
   const pesou = causaQuePesou(s.condicoes, e, ator, extras.causas);
   const reg: Mudanca[] = [];
-  const ef: ContextoEfeito = { origem: entrada.id, ator, reg, valores: { ...s.valores } };
+  const ef: ContextoEfeito = { origem: entrada.id, ator, reg, valores: { ...s.valores }, presencial: s.tipo === 'acao' && s.verbo !== 'familia' };
   const trechos = fixarTrechos(e, s.trechos, ator);
   aplicarEfeitos(e, c, s.efeitos, ef);
   const op: { ator: string | undefined; valores: Record<string, number> | undefined; trechos: Storylet['trechos']; apelidos: Record<string, string> | undefined; textos?: Record<string, string> } = {

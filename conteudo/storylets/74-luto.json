@@ -318,6 +318,7 @@
       "abertura": [
         { "se": { "idade": { "max": 17 } }, "texto": "{ator.quem} está no hospital. A visita é das três às quatro, e a sua última aula acaba às cinco." },
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "{ator.quem} está internad{ator:o|a}. Vocês não andam bem, e mesmo assim alguém achou que você devia saber." },
+        { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[{ator.quem} está internad{ator:o|a}, a uma viagem daqui. A notícia veio pelo grupo da família, com o nome do hospital e mais nada.|{ator.quem} foi internad{ator:o|a}. Você soube por telefone e procurou a passagem enquanto ainda ouvia.]" },
         { "texto": "{ator.quem} está internad{ator:o|a}. [A visita é das três às quatro, em dia de semana.|A família combinou quem vai em cada dia, e o sábado está vazio.|O quarto é o 214, e a cadeira do lado está vazia.|Pela voz no telefone, é sério. Pela conversa, não é nada.]" }
       ]
     },
@@ -331,7 +332,7 @@
         "resultado": {
           "texto": "[Você levou laranja. {ator} contou a mesma história duas vezes, e você riu nas duas.|Você levou uma revista de palavras cruzadas. Fizeram metade, e a outra metade ficou para a próxima, com a caneta dentro.|Você levou o travesseiro de casa. {ator} pôs o do hospital na cadeira e disse que agora eram duas visitas.|Você levou um pijama novo. {ator} reclamou da cor e vestiu na mesma hora.|Você levou um rádio pequeno. Ouviram o jogo baixinho, com a enfermeira parando na porta a cada lance.]",
           "repete": "Você já sabia o caminho, o andar e o nome da enfermeira. {ator} já sabia que você vinha.",
-          "efeitos": { "dinheiro": -150, "ator.vinculo": 8, "ator.saude": 3, "ator.magoa": -6, "felicidade": 0.5 }
+          "efeitos": { "viagem": { "perto": 150, "longe": 1800 }, "ator.vinculo": 8, "ator.saude": 3, "ator.magoa": -6, "felicidade": 0.5 }
         }
       },
       {
