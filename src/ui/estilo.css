@@ -1952,6 +1952,419 @@ button {
   border: 1px solid var(--borda);
 }
 
+/* Os gráficos da vida e do país (Graficos.tsx): uma linha por indicador, nas cores do tema. */
+
+.graficos-abas,
+.mapa-abas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+.graficos-abas button,
+.mapa-abas button {
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.graficos-abas button[aria-pressed='true'],
+.mapa-abas button[aria-pressed='true'] {
+  border-color: var(--texto);
+  background: var(--texto);
+  color: var(--superficie);
+}
+.graficos-abas button:focus-visible,
+.mapa-abas button:focus-visible,
+.grafico-passo:focus-visible,
+.grafico-tela:focus-visible {
+  outline: 3px solid var(--inteligencia);
+  outline-offset: 2px;
+}
+
+.grafico {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+.grafico-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+.grafico-topo h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 17px;
+}
+.grafico-topo h3::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cor);
+}
+.grafico-faixa {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.grafico-tela {
+  position: relative;
+  height: 112px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--borda);
+  cursor: crosshair;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.grafico-tela svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.grafico-tela line,
+.grafico-tela path {
+  vector-effect: non-scaling-stroke;
+}
+.grafico-linha {
+  fill: none;
+  stroke: var(--cor);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.grafico-linha.aproximada {
+  stroke-dasharray: 3 4;
+}
+.grafico-grade {
+  stroke: var(--borda);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.grafico-zero {
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.grafico-mira {
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+}
+.grafico-ponto {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid var(--superficie);
+  border-radius: 50%;
+  background: var(--cor);
+  pointer-events: none;
+}
+
+.grafico-anos {
+  position: relative;
+  height: 1.5em;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.grafico-anos span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.grafico-anos span.primeiro {
+  transform: none;
+}
+.grafico-anos span.ultimo {
+  transform: translateX(-100%);
+}
+
+.grafico-leitura {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.grafico-leitura p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 10px;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+}
+.grafico-leitura b {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+.grafico-valor {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.grafico-variacao {
+  align-self: center;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+.grafico-passo {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.grafico-passo[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+.grafico-historia {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--borda);
+  font-size: 15px;
+  line-height: 1.4;
+  /* A altura não pula a cada ano: cabem quatro linhas, e a história mais curta deixa o espaço. */
+  min-height: 5.6em;
+}
+.grafico-aviso {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* O mapa (Mapa.tsx): contornos nas cores do tema; cada lugar que se toca no desenho tem também um botão de 44 px na lista. */
+
+.mapa-onde {
+  margin: 10px 0 8px;
+}
+
+.mapa-tela {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie-2);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.mapa-tela svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mapa-tela path {
+  fill: var(--superficie);
+  stroke: var(--texto-suave);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.mapa-tela path.fora {
+  fill: color-mix(in srgb, var(--superficie) 45%, var(--superficie-2));
+  stroke: var(--borda);
+  cursor: default;
+}
+.mapa-tela path.tem {
+  fill: color-mix(in srgb, var(--texto) 24%, var(--superficie));
+  stroke: var(--texto);
+  stroke-width: 1;
+}
+.mapa-tela path.crise {
+  fill: color-mix(in srgb, var(--ruim) 26%, var(--superficie));
+  stroke: var(--ruim);
+  stroke-width: 1;
+}
+.mapa-tela path.escolhido {
+  stroke: var(--texto);
+  stroke-width: 2.2;
+}
+.mapa-ponto {
+  stroke: var(--superficie);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.mapa-miudo {
+  fill: var(--superficie);
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.mapa-tela g.escolhido .mapa-miudo,
+.mapa-tela g.escolhido .mapa-ponto {
+  stroke: var(--texto);
+  stroke-width: 2.2;
+}
+
+.mapa-bolinha {
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cor);
+}
+/* A crise pinta o lugar inteiro: na legenda, um quadrado, e não um ponto. */
+.mapa-bolinha.area {
+  border: 1px solid var(--cor);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--cor) 26%, var(--superficie));
+}
+.mapa-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.mapa-legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mapa-ficha {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie);
+}
+.mapa-ficha h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.mapa-ficha h3 small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 500;
+}
+.mapa-ficha h4 {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+.mapa-ficha > .meta {
+  margin: 8px 0 0;
+}
+.mapa-marcas {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.mapa-marcas li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.mapa-marcas li > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.mapa-marcas b {
+  font-size: 14px;
+}
+.mapa-marcas .mapa-bolinha {
+  transform: translateY(1px);
+}
+
+.mapa-lugares {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mapa-lugares.curtos {
+  font-size: 15px;
+  grid-template-columns: repeat(auto-fill, minmax(7em, 1fr));
+}
+.mapa-lugares button {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mapa-lugares button.tem {
+  border-color: var(--texto-suave);
+}
+.mapa-lugares button[aria-pressed='true'] {
+  border-color: var(--texto);
+  background: color-mix(in srgb, var(--texto) 16%, var(--superficie));
+}
+.mapa-lugares button small {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 500;
+}
+.mapa-lugares button:focus-visible,
+.mapa-outros summary:focus-visible {
+  outline: 3px solid var(--inteligencia);
+  outline-offset: 2px;
+}
+.mapa-outros {
+  margin-top: 12px;
+}
+.mapa-outros summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  color: var(--texto);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .menu-save {
   margin: 24px 0 4px;
   font-size: 19px;

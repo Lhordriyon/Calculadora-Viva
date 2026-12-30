@@ -19,6 +19,9 @@ interface Props {
   aoImportar: (save: Save) => void;
   /** Quem joga apagou a observação: o que ele pulou é esquecido também. */
   aoEsquecerPressa: () => void;
+  /** Os gráficos da vida e do país, e o mapa (as duas folhas abrem no lugar do menu). */
+  aoGraficos?: () => void;
+  aoMapa?: () => void;
 }
 
 /** O que o save trazido tem, para quem vai trocar saber o que está trocando. */
@@ -29,7 +32,7 @@ function descrever(s: Save): string {
   return `${vida}; ${terminadas} neste save.`;
 }
 
-export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, aoEsquecerPressa }: Props) {
+export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, aoEsquecerPressa, aoGraficos, aoMapa }: Props) {
   const [mensagem, setMensagem] = useState('');
   const [colando, setColando] = useState(false);
   const [trazido, setTrazido] = useState<Save | null>(null);
@@ -64,6 +67,20 @@ export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, a
 
   return (
     <Folha id="titulo-menu" titulo="Menu" aoFechar={aoFechar}>
+        {save.vida && (aoGraficos || aoMapa) && (
+          <div class="acoes">
+            {aoGraficos && (
+              <button class="botao secundario" type="button" onClick={aoGraficos}>
+                Gráficos da vida e do país
+              </button>
+            )}
+            {aoMapa && (
+              <button class="botao secundario" type="button" onClick={aoMapa}>
+                Mapa
+              </button>
+            )}
+          </div>
+        )}
         <div class="acoes">
           <button class="botao secundario" type="button" onClick={aoNovaVida}>
             Começar outra vida

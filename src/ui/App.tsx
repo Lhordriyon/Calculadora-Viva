@@ -25,6 +25,8 @@ import { Dinheiro } from './Dinheiro.tsx';
 import { CartaoVida, type VidaNaoVivida } from './CartaoVida.tsx';
 import { Familia } from './Familia.tsx';
 import { Folha, IrAPergunta } from './Folha.tsx';
+import { Graficos } from './Graficos.tsx';
+import { Mapa } from './Mapa.tsx';
 import { Pais } from './Pais.tsx';
 import { Projetos } from './Projetos.tsx';
 import { LinhaDoTempo } from './LinhaDoTempo.tsx';
@@ -68,7 +70,7 @@ const endereco = (() => {
   }
 })();
 
-type Folha = 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | null;
+type Folha = 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | null;
 
 export function App() {
   const [save, setSave] = useState<Save>(() => carregar(conteudo));
@@ -428,7 +430,9 @@ export function App() {
       {folha === 'carreira' && <Carreira vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'pais' && <Pais aoCarreira={() => setFolha('carreira')} aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} />}
+      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
+      {folha === 'graficos' && <Graficos vida={vida} aoFechar={() => setFolha(null)} />}
+      {folha === 'mapa' && <Mapa vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}
       {tropeco && (
         <Folha id="titulo-tropeco" titulo={tropeco.tipo === 'motor' ? 'O jogo tropeçou' : 'O save não gravou'} aoFechar={() => setTropeco(null)}>
           {tropeco.tipo === 'motor' ? (
