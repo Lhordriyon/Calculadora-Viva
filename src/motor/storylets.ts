@@ -6,7 +6,8 @@
 import { apurar, cargoDaUrna, chanceDeEleicao } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
-import { entradaDe, investidoDe, lerCaminho, patrimonioTotal } from './campos.ts';
+import { entradaDe, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
+import { dizerQuemE } from './frase.ts';
 import { atende, causaQuePesou, motivoBloqueio } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -45,6 +46,16 @@ export function textoDoDesfecho(e: EstadoVida, r: Resultado, ctx: ContextoTexto)
   // O desfecho guardado pode ter o "para onde foi o dinheiro" no fim: o começo igual já é a mesma frase.
   if (repete === undefined || !e.historico.some((h) => h.resultado !== undefined && semNomes(h.resultado).startsWith(semNomes(inteiro)))) return inteiro;
   return inedito(e, () => capitalizar(renderizar(repete, ctx)));
+}
+
+/** A idade de quem já sabe contar quem é quem: antes dela, o amigo acaba de aparecer na pracinha. */
+const IDADE_DAS_APRESENTACOES = 8;
+/** O texto com o parentesco de quem aparece pela primeira vez nesta vida (frase.ts › dizerQuemE). */
+function comQuemE(e: EstadoVida, ator: string | undefined, texto: string): string {
+  const en = ator ? e.entidades[ator] : undefined;
+  if (!ator || !en?.nome || e.idade < IDADE_DAS_APRESENTACOES) return texto;
+  if (e.historico.some((h) => !h.calada && (h.texto?.includes(en.nome!) || h.resultado?.includes(en.nome!)))) return texto;
+  return dizerQuemE(texto, ator, en.nome, String(ler(e, ator, 'quem') ?? ''));
 }
 
 export function instanciaDe(s: Storylet, ator?: string): string {
@@ -291,7 +302,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   const enxuto = (texto: string): string => (s.tipo === 'acao' || s.tipo === 'npc' ? semRemateVelho(e, texto) : texto);
   entrada.texto = extras.repeticao
     ? anoSeguido(e, s, ator, capitalizar(renderizar(s.resumo, contexto(e, op))))
-    : enxuto(inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), contexto(e, op)))));
+    : enxuto(comQuemE(e, ator, inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), contexto(e, op))))));
   let resumo = s.resumo;
   let morte = s.efeitos?.morte;
   let porque: number | undefined;
@@ -363,7 +374,7 @@ function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: nu
   // O empréstimo que entra na conta: o que importa é quanto fica devendo.
   if (fiado >= 1 && (esc.efeitos?.dinheiro ?? 0) + (esc.resultado?.efeitos?.dinheiro ?? 0) > 0) return `${texto} (fica devendo ${formatarDinheiro(fiado)})`;
   const total = naHora + fiado;
-  if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : naHora > naMao + 1 ? (crianca ? ', que a família paga' : `, e ${formatarDinheiro(naHora - naMao)} viram dívida`) : ''})`;
+  if (total >= 1 && total >= patrimonio * 1e-5) return `${texto} (${formatarDinheiro(total)}${naHora < 1 ? ', financiado' : naHora > naMao + 1 ? (crianca ? (naMao >= 1 ? ', e a família completa' : ', que a família paga') : `, e ${formatarDinheiro(naHora - naMao)} viram dívida`) : ''})`;
   return seErrar >= 1000 && seErrar >= patrimonio * 0.2 ? `${texto} (risco de ${formatarDinheiro(seErrar)})` : texto;
 }
 
@@ -492,7 +503,7 @@ export function apresentarStorylet(
     storylet: s.id,
     instancia: instanciaDe(s, ator),
     causa,
-    texto: inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), ctx))),
+    texto: comQuemE(e, ator, inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator), ctx)))),
     causas: [...new Set([...(voltam ?? []).map((h) => h.id), ...causas])],
     opcoes,
     marca: marcaDasOpcoes(escrito),

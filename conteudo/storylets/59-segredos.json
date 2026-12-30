@@ -175,7 +175,7 @@
     "onde": "qualquer",
     "ator": ["amor"],
     "idade": [20, 75],
-    "peso": 12000,
+    "peso": 15000,
     "condicoes": { "marcas": ["namoro"], "semMarcas": ["ator.escondido_divida"], "divida": { "min": 5000 } },
     "texto": "A fatura chegou, e o número era maior do que o seu salário. {ator} perguntou, de passagem, se estava tudo certo com as contas.",
     "resumo": "ouviu {ator.quem} perguntar das contas",

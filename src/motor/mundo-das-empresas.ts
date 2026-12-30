@@ -19,6 +19,7 @@ import { semNomeDeGente } from './empresa.ts';
 import { aleatorio, criarRng, misturar, normal, sortear } from './rng.ts';
 import { RESTO_DO_MUNDO } from './regras.ts';
 import { ofertaDe, precoDoSetor } from './negocio.ts';
+import { doTempo } from './tempo.ts';
 import type { Entidade, EstadoVida } from './tipos.ts';
 
 /** O país da empresa (um dos quatro de fora), ou undefined para a do Brasil. */
@@ -202,10 +203,13 @@ const SORTEIOS = new Map<string, { grandes: Grande[]; ricos: Rico[] }>();
  * cada grande (a primeira perto de 4,5% do PIB) e de cada fortuna (a primeira perto de 1,4%). O i-ésimo mais rico é
  * dono da i-ésima grande.
  */
-function sorteioDoPais(e: EstadoVida, c: Conteudo): { grandes: Grande[]; ricos: Rico[] } {
-  const chave = `${e.semente}|${e.sobrenome}`;
+function sorteioDoPais(e: EstadoVida, deHoje: Conteudo): { grandes: Grande[]; ricos: Rico[] } {
+  const comeco = e.historico[0]?.ano ?? e.ano;
+  const chave = `${e.semente}|${e.sobrenome}|${comeco}`;
   const guardado = SORTEIOS.get(chave);
   if (guardado) return guardado;
+  // Os nomes são os do ano em que a vida começou: a "Costa Filmes" era a maior do país em 1848, e recarregar o jogo em outra época trocava a lista (I-511).
+  const c = doTempo(deHoje, comeco);
   const setores = [...c.setores.values()].filter((s) => s.empresas && s.empresas.length > 0);
   const familia = e.sobrenome.split(' ').at(-1) ?? e.sobrenome;
   const sobrenomes = c.mundo.sobrenomes.filter((x) => x !== familia);

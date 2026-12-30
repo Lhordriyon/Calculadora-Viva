@@ -40,7 +40,7 @@
         "texto": "Ficar e visitar nas férias",
         "resumo": "ficou longe e matou a saudade de {cidade_natal} nas férias", "costume": "ausente",
         "resultado": {
-          "texto": "Duas semanas por ano de comida de mãe e sotaque de casa. Dá para aguentar o resto.",
+          "texto": "Duas semanas por ano de comida da infância e sotaque de casa. Dá para aguentar o resto.",
           "efeitos": { "dinheiro": -2000, "felicidade": 2 }
         }
       },

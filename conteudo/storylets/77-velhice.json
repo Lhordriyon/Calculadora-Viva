@@ -1346,7 +1346,8 @@
       68,
       96
     ],
-    "peso": 1700,
+    "condicoes": { "marcas": ["longe_da_terra"], "lugar.exterior": false },
+    "peso": 4000,
     "tensao": 2,
     "texto": "O ônibus de excursão para a cidade onde você nasceu sai às seis. São onze horas de estrada, com parada para banheiro a cada duas, votadas em assembleia.",
     "resumo": "pensou em voltar à cidade onde nasceu",

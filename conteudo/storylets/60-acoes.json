@@ -238,7 +238,13 @@
     "rotulo": "fazer hora extra",
     "idade": [18, 70],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "marcas": ["clt"], "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
-    "texto": "Você [fez hora extra todo sábado|cobriu as férias de dois colegas|respondeu e-mail no domingo|ficou até o segurança apagar a luz do corredor|fechou o relatório de fim de ano]. [O chefe notou.|O chefe não notou.|O banco notou, e agradeceu.|O porteiro da noite já sabe o seu nome.|O jantar esfriou, mas o extrato esquentou.]",
+    "trechos": {
+      "a_mais": [
+        { "se": { "carreira": ["programador", "cientista_dados", "contador", "analista_investimentos", "bancario", "jornalista", "publicitario", "engenheiro", "arquiteto", "advogado", "treinador_de_maquinas"] }, "texto": "[fez hora extra todo sábado|cobriu as férias de dois colegas|respondeu e-mail no domingo|ficou até o segurança apagar a luz do corredor|fechou o relatório de fim de ano]" },
+        { "texto": "[fez hora extra todo sábado|cobriu as férias de dois colegas|pegou os feriados que ninguém queria|dobrou o turno na semana do Natal|ficou para fechar a porta quase toda noite]" }
+      ]
+    },
+    "texto": "Você {a_mais}. [O chefe notou.|O chefe não notou.|O banco notou, e agradeceu.|O porteiro da noite já sabe o seu nome.|O jantar esfriou, mas o extrato esquentou.]",
     "resumo": "fez hora extra",
     "escala": { "base": "renda", "referencia": 60000, "teto": 400000 },
     "efeitos": { "dinheiro": 5500, "saude": -0.3, "felicidade": -0.5 }
@@ -550,6 +556,7 @@
       "ida": [
         { "se": { "marcas": ["ator.outro_pais"] }, "texto": "Você juntou dinheiro, comprou a passagem de avião com quatro meses de antecedência e foi ver {ator} em {ator.cidade}. [Na mala, só presente: a roupa foi no corpo, um casaco por cima do outro.|O moço do passaporte perguntou o motivo da viagem. Você disse o nome de {ator}.|No desembarque, {ator} segurava um papel com o seu nome, por graça.]" },
         { "se": { "patrimonio": { "min": 1500000 }, "algumaMarca": ["clt", "servidor", "empreendedor", "socio", "influencer", "profissional"] }, "texto": "Você [desmarcou a semana inteira|deixou o trabalho com quem sabe tocar|fez uma mala pequena de propósito] e foi ver {ator} em {ator.cidade}." },
+        { "se": { "patrimonio": { "min": 500000 } }, "texto": "Você [comprou a passagem na véspera|deixou o celular em casa|fez uma mala pequena de propósito] e foi ver {ator} em {ator.cidade}." },
         { "texto": "Você juntou dinheiro, [viajou uma noite e meio dia|esperou uma promoção de feriado|dividiu a viagem com um primo] e foi ver {ator} em {ator.cidade}." }
       ]
     },
@@ -883,7 +890,7 @@
     "verbo": "poupar",
     "rotulo": "cortar gastos",
     "idade": [18, 90],
-    "condicoes": { "custo": { "min": 12000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "custo": { "min": 12000 } },
     "texto": "Você cancelou [três streamings|a academia que não frequentava|o delivery de quinta-feira] e trocou de plano de celular. [A vida ficou mais barata e um pouco mais sem graça.|O extrato do mês seguinte coube numa página.|Você descobriu três cobranças de que nem lembrava.|A primeira semana foi difícil; a segunda, nem tanto.]",
     "resumo": "cortou gastos",
     "efeitos": { "custo": -1500, "felicidade": -0.5 }
@@ -955,7 +962,7 @@
     "verbo": "poupar",
     "rotulo": "pensar na aposentadoria",
     "idade": [35, 62],
-    "condicoes": { "renda": { "min": 40000 }, "eu.na_conta": { "min": 6000 } },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 40000 }, "eu.na_conta": { "min": 6000 } },
     "trechos": {
       "feito": [
         { "se": { "marcas": ["previdencia"] }, "texto": "pôs mais dinheiro no plano da aposentadoria" },
@@ -1043,9 +1050,10 @@
     "tipo": "acao",
     "verbo": "saude",
     "rotulo": "treinar no clube",
-    "idade": [13, 24],
+    "idade": [13, 20],
     "condicoes": { "marcas": ["base_clube"], "semMarcas": ["joelho_ruim"] },
-    "texto": "Treino de manhã, escola à tarde, fisioterapia à noite. O técnico do clube [apostou em você|gritou com você|fez as duas coisas, nessa ordem].",
+    "trechos": { "tarde": [{ "se": { "idade": { "max": 17 } }, "texto": "escola à tarde" }, { "se": { "marcas": ["cursando"] }, "texto": "faculdade à tarde" }, { "texto": "mais treino à tarde" }] },
+    "texto": "Treino de manhã, {tarde}, fisioterapia à noite. O técnico do clube [apostou em você|gritou com você|fez as duas coisas, nessa ordem].",
     "resumo": "treinou nas categorias de base",
     "efeitos": { "saude": 1.2, "inteligencia": -0.5, "felicidade": 0.25 }
   },
@@ -1056,7 +1064,7 @@
     "verbo": "poupar",
     "rotulo": "blindar as contas do banco",
     "idade": [18, 95],
-    "condicoes": { "marcas": ["caiu_golpe"] },
+    "condicoes": { "marcas": ["caiu_golpe"], "marcaHa": [{ "marca": "caiu_golpe", "max": 3 }] },
     "intervalo": 10,
     "texto": "Depois do golpe, você ativou todas as travas do banco, trocou senhas e saiu de três grupos de família. {desconfia}",
     "trechos": {
@@ -1139,8 +1147,8 @@
     "teste": { "chance": 0.55 },
     "trechos": {
       "ritmo": [
-        { "se": { "eu.tem_chefe": true }, "texto": "[trabalhou nele depois do expediente, até dezembro|entregou de madrugada, com o crachá do outro emprego no pescoço|deu a ele todos os sábados do ano]" },
-        { "texto": "[mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar|recusou três feriados por causa dele|refez tudo em outubro, do zero|dormiu com o caderno na cabeceira]" }
+        { "se": { "eu.tem_chefe": true }, "texto": "[trabalhou nisso depois do expediente, até dezembro|entregou de madrugada, com o crachá do outro emprego no pescoço|pôs ali todos os sábados do ano]" },
+        { "texto": "[mergulhou de cabeça o ano inteiro|não viu o sol até dezembro|virou noites até entregar|perdeu três feriados por causa disso|refez tudo em outubro, do zero|dormiu com o caderno na cabeceira]" }
       ],
       "servico": [
         { "se": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] }, "texto": "[uma obra com prazo impossível|uma reforma que já tinha dado errado com outro|um contrato com o governo, com o prazo do governo]" },
@@ -1286,6 +1294,29 @@
     "texto": "{pai} virou cavalinho, avião e monstro debaixo da cama, nessa ordem. A coluna dele reclamou depois.",
     "resumo": "brincou com o pai até ele cansar",
     "efeitos": { "pai.vinculo": 3, "felicidade": 1 }
+  },
+  {
+    "id": "mesa_na_calcada",
+    "tipo": "acao",
+    "verbo": "sair",
+    "rotulo": "pôr a mesa na calçada",
+    "idade": [18, 80],
+    "intervalo": 3,
+    "condicoes": { "lugar.exterior": false, "semMarcas": ["comecou_um_costume"] },
+    "texto": "Na sexta, você pôs uma mesa na calçada, com um dominó em cima e quatro cadeiras que não combinavam.",
+    "resumo": "pôs uma mesa de dominó na calçada",
+    "teste": { "chance": 0.45 },
+    "sucesso": {
+      "texto": "Sentou [o porteiro do prédio da frente|a moça da farmácia|um senhor que só perguntou as horas]. Na sexta seguinte, quando você abriu a porta, a mesa já estava na rua, e não era a sua.",
+      "repete": "Desta vez, sentaram os quatro. Na sexta seguinte, a mesa já estava na rua, e não era a sua.",
+      "resumo": "começou o dominó da calçada",
+      "efeitos": { "felicidade": 2, "marcas": ["comecou_um_costume"], "eu.costume_da_rua": { "definir": "o dominó da calçada" } }
+    },
+    "fracasso": {
+      "texto": "[Ninguém sentou. Um cachorro dormiu embaixo da mesa até a hora de recolher.|Choveu às sete, e o dominó secou na área de serviço.|Duas pessoas pararam, perguntaram se era rifa e foram embora.]",
+      "repete": "[De novo, só o cachorro ficou.|A rua ainda acha que é rifa.]",
+      "efeitos": { "felicidade": 0.3 }
+    }
   },
   {
     "id": "passear_de_carrinho",

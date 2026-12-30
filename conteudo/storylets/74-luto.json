@@ -90,7 +90,7 @@
         "texto": "Arrumar tudo devagar, gaveta por gaveta",
         "resumo": "arrumou a casa de {ator.quem} gaveta por gaveta",
         "resultado": {
-          "texto": "Levou três semanas. Numa lata de biscoito, você achou [o seu primeiro dente|todos os seus boletins|um bilhete seu, com erro de português].",
+          "texto": "[Levou três semanas. Numa lata de biscoito, você achou o seu primeiro dente.|Levou três semanas. Numa lata de biscoito, você achou todos os seus boletins.|Levou três semanas. Numa lata de biscoito, você achou um bilhete seu, com erro de português.|Um saco para doar, um para guardar e um que ninguém soube nomear. O terceiro foi para casa com você.|No bolso de cada casaco havia um guardanapo dobrado. Num deles, uma lista: o seu nome vinha primeiro.|Na última gaveta, embaixo do forro, estavam os cartões de todos os aniversários. Os seus tinham a data anotada atrás.]",
           "repete": "Outra casa, outras gavetas. Desta vez, você sabia que a lata de biscoito era a última.",
           "efeitos": { "felicidade": 2, "dinheiro": -800, "agendar": [{ "evento": "o_que_ficou_no_armario", "em": [2, 6] }] }
         }

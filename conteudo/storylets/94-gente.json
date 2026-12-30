@@ -37,7 +37,8 @@
     ]
   },
   {
-    "id": "festa_surpresa_para", "peso": 3.4,
+    "id": "festa_surpresa_para",
+    "emCasa": true, "peso": 3.4,
     "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "amor", "amigo", "avo"],
@@ -672,7 +673,7 @@
   {
     "id": "greve_dos_onibus",
     "idade": [16, 70],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado", "carro"] },
+    "condicoes": { "patrimonio": { "max": 1500000 }, "lugar.capital": true, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado", "carro"] },
     "peso": 6600,
     "repetivel": true,
     "intervalo": 8,

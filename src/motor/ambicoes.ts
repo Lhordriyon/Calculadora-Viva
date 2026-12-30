@@ -8,7 +8,7 @@
  *
  * Na pessoa: `ft_plano` é o que ela quer, `fr_plano_ano` quando começou, `fr_plano_ajuda` quanto recebeu de quem joga.
  */
-import { indiceDeSalarios } from './campos.ts';
+import { indiceDeSalarios, patrimonioTotal } from './campos.ts';
 import { cenaRecente, inedito } from './inedito.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
@@ -52,6 +52,15 @@ function planosPassados(e: EstadoVida, x: Entidade): Entrada[] {
 /** O que quem reina ainda pode querer: o corpo, a música, a viagem, o perdão. */
 const DE_QUEM_REINA: ReadonlySet<string> = new Set(['corpo', 'musica', 'trilha', 'perdoar']);
 
+/** Quantas entradas da casa é preciso ter para que ninguém da casa precise juntar uma. */
+const FORTUNA_DE_CASA = 40;
+/** O par e os filhos de quem tem uma fortuna, e a família de berço muito rico, não juntam moeda para a entrada da casa (I-510). */
+function temQuemPague(e: EstadoVida, x: Entidade, custo: number): boolean {
+  const papel = papelDe(x.id);
+  if (papel === 'filho' || papel === 'amor') return patrimonioTotal(e) >= FORTUNA_DE_CASA * custo;
+  return (papel === 'mae' || papel === 'pai' || papel === 'irmao' || papel === 'avo') && (e.entidades['eu']!.n['classe_origem'] ?? 0) >= 5;
+}
+
 /** O quanto um plano serve a esta pessoa agora: o jeito, a idade, o bolso, o emprego do país e a relação com quem joga. */
 function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade, passados: Entrada[]): number {
   if (!p.papeis.includes(papelDe(x.id))) return 0;
@@ -65,6 +74,7 @@ function vontadeDe(e: EstadoVida, p: DefPlano, x: Entidade, passados: Entrada[])
   const n = e.entidades['pais']?.n ?? {};
   // Quem tem de sobra não junta para a casa, nem abre a primeira loja sendo dono de uma rede.
   const sobra = (x.n['dinheiro'] ?? 0) / custoDoPlano(e, p);
+  if ((p.id === 'poupar' || p.id === 'casa') && temQuemPague(e, x, custoDoPlano(e, p))) return 0;
   if (p.id === 'poupar' && sobra >= 6) return 0;
   if (p.id === 'casa' && (sobra >= 4 || (x.n['renda'] ?? 0) >= 2 * custoDoPlano(e, p))) return 0;
   if (p.id === 'oficina' && (x.q['dono_do_negocio'] || /^don[oa] d/.test(x.t['ocupacao'] ?? ''))) return 0;

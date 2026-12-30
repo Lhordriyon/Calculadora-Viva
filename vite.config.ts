@@ -27,7 +27,13 @@ export default defineConfig({
     // arquivo próprio permite reaproveitar o cache e jogar sem conexão.
     rolldownOptions: {
       output: {
-        codeSplitting: { groups: [{ name: 'historias', test: /[\\/]conteudo[\\/]storylets[\\/]/ }] },
+        // Em quatro partes: o aparelho só guarda para jogar sem internet o arquivo de até 2 MiB, e o acervo cresce (I-511).
+        codeSplitting: {
+          groups: [['a', '[0-5]'], ['b', '[67]'], ['c', '8|9[0-4]'], ['d', '9[5-9]|[^0-9]']].map(([parte, comeco]) => ({
+            name: `historias-${parte}`,
+            test: new RegExp(`[\\\\/]conteudo[\\\\/]storylets[\\\\/](${comeco})`),
+          })),
+        },
       },
     },
   },

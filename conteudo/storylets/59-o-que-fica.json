@@ -189,7 +189,7 @@
         "resumo": "repetiu o teste de Bia sem gravar ninguém",
         "resultado": {
           "texto": "Desta vez o aviso chegou depois do apagão. Bia cancelou a demonstração e abriu os dois aparelhos na mesa.",
-          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "onde_os_minutos_se_perdiam", "em": 2 }] }
+          "efeitos": { "inteligencia": 3, "felicidade": 1, "agendar": [{ "evento": "onde_os_minutos_se_perdiam", "em": 2 }] }
         }
       },
       {
@@ -253,7 +253,7 @@
   {
     "id": "a_cerca_da_mata",
     "idade": [18, 90],
-    "peso": 12000,
+    "peso": 15000,
     "condicoes": { "pais.via_mata": { "min": 1 } },
     "trechos": {
       "lado": [
@@ -277,7 +277,7 @@
         "resumo": "mudou o ponto de encontro da turma para a feira",
         "resultado": {
           "texto": "Saindo da feira, a turma toda chega a tempo. Três pessoas que moram do outro lado passaram a andar mais.",
-          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "a_volta_do_carrinho", "em": 1 }] }
+          "efeitos": { "inteligencia": 3, "felicidade": 1, "agendar": [{ "evento": "a_volta_do_carrinho", "em": 1 }] }
         }
       },
       {

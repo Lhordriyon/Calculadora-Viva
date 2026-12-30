@@ -137,17 +137,22 @@
   },
   {
     "id": "mudar_para_a_praia",
+    "emCasa": true,
     "idade": [55, 85],
     "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia"], "lugar.litoral": false },
     "peso": 2500,
     "trechos": {
+      "motivo": [
+        { "se": { "marcas": ["casa_propria"] }, "texto": "A casa da cidade valorizou" },
+        { "texto": "O aluguel na cidade subiu de novo" }
+      ],
       "de_quem": [
         { "se": { "marcas": ["pai_mae"] }, "texto": "dos filhos" },
         { "se": { "amigo.vivo": true }, "texto": "de {amigo}" },
         { "texto": "do banco da praça" }
       ]
     },
-    "texto": "Você vive dizendo que um dia vai morar na praia. O apartamento da cidade valorizou; uma casa [pé na areia|a duas quadras do mar|com rede na varanda] está à venda, e o \"um dia\" bateu na porta.",
+    "texto": "Você vive dizendo que um dia vai morar na praia. {motivo}; uma casa [pé na areia|a duas quadras do mar|com rede na varanda] está à venda, e o \"um dia\" bateu na porta.",
     "resumo": "pensou em se mudar para a praia",
     "escolhas": [
       {

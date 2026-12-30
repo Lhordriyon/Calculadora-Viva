@@ -82,7 +82,7 @@
     "id": "peso_do_sobrenome",
     "idade": [22, 75],
     "condicoes": { "dinastia": { "min": 2 } },
-    "peso": 3000,
+    "peso": 15000,
     "texto": "No banco, no cartório e no clube, o sobrenome {sobrenome} abre portas e cria expectativas. O gerente lembra de quem veio antes de você; o porteiro também, por outros motivos.",
     "resumo": "sentiu o peso do sobrenome da família",
     "escolhas": [
@@ -158,7 +158,7 @@
     "id": "carta_na_gaveta",
     "idade": [20, 90],
     "condicoes": { "dinastia": { "min": 2 } },
-    "peso": 3000,
+    "peso": 15000,
     "texto": "Arrumando as coisas da casa, você achou uma carta antiga, com a letra de quem veio antes de você: [\"cuida bem do que é nosso\"|\"não deixa ninguém te dizer quem você é\"|\"a família é o que fica\"]. Não tinha data, só uma mancha de café.",
     "resumo": "achou uma carta antiga da família",
     "escolhas": [
@@ -387,7 +387,7 @@
           "efeitos": { "patrimonioFator": 1.5, "felicidade": 3 }
         },
         "fracasso": {
-          "texto": "Você se endividou para comprar e o mercado virou. A holding encolheu e os irmãos, com o dinheiro na mão, mandaram flores.",
+          "texto": "Você pôs tudo o que tinha à mão, e o mercado virou. A holding encolheu e os irmãos, com o dinheiro na mão, mandaram flores.",
           "resumo": "comprou a parte dos irmãos e viu a holding encolher",
           "efeitos": { "patrimonioFator": 0.7, "felicidade": -5 }
         }

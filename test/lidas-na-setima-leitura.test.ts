@@ -25,6 +25,8 @@ describe('o amor que só a morte acabou', () => {
     const eu = e.entidades['eu']!;
     for (const q of Object.keys(eu.q)) if (q.startsWith('projeto_') || ['casado', 'namoro', 'viuvo'].includes(q)) delete eu.q[q];
     eu.q['projeto_amor_da_vida'] = marca(e, e.ano - 24);
+    // A semente pode já ter outro sonho acabado na fila: aqui, só conta o deste.
+    e.agenda = [];
     if (viuvo) eu.q['viuvo'] = marca(e, e.ano);
     else eu.q['casado'] = marca(e, e.ano - 12);
     anoDosProjetos(e, c);

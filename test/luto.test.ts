@@ -114,8 +114,11 @@ describe('a visita', () => {
     mae.vivo = true;
     mae.n['vinculo'] = 70;
     for (const q of ['ausente', 'rompido', 'mora_junto', 'mora_longe', 'nao_apareceu']) delete mae.q[q];
-    delete e.entidades['eu']!.q['mora_com_os_pais'];
+    delete e.entidades['eu']!.q['mora_com_pais'];
+    ganhar(e, reg, 'eu', 'independente', null);
     ganhar(e, reg, 'mae', 'doente', null);
+    // Nem visita recente: entre uma pergunta e outra, a doença é só notícia.
+    for (const k of Object.keys(e.vistos)) if (k.startsWith('a_hora_da_visita') || k.startsWith('telefone_de_longe')) delete e.vistos[k];
     const marcadas = () => e.agenda.filter((a) => a.ator === 'mae' && (a.evento === 'a_hora_da_visita' || a.evento === 'telefone_de_longe')).length;
     e.agenda = [];
     agendarVisita(e, c, 'mae', mae, 1);

@@ -121,7 +121,10 @@ const LINHAGENS_DE_COROA = ['realeza', 'regime'];
 // Metade dos jogadores por ano e estratégia (~1.500 vidas): com 600, a cena que cabe em quinze anos de um século dependia de sorte (I-500).
 const VIDAS_DE_ANTES = Math.max(4, Math.round(JOGADORES / 2));
 const ANOS_DE_ANTES = [1822, 1872, 1900, 1940, 1970, 1990];
-type ComoEntra = { em: 'antes' } | { em: 'tensao' } | { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
+// Quem já sabe o que quer ser: algumas vidas de cada profissão (robos.ts › comVocacao, I-511). Contam para storylet morto, fora das outras métricas:
+// com um delegado em mil vidas, as histórias de delegado dependiam de sorte.
+const VIDAS_POR_VOCACAO = Math.max(1, Math.round(JOGADORES / 10));
+type ComoEntra = { em: 'vocacao' } | { em: 'antes' } | { em: 'tensao' } | { em: 'vidas' } | { em: 'semMemoria' } | { em: 'escolhida'; classe: number; fortuna: boolean } | { em: 'dinastia' } | { em: 'dinastiaDeLinhagem' };
 const fila: { t: Tarefa; como: ComoEntra }[] = [];
 ESTRATEGIAS.forEach((estrategia, s) => {
   for (let j = 0; j < JOGADORES; j++)
@@ -141,6 +144,9 @@ c.mundo.linhagens.forEach((l) => {
       fila.push({ t: { tipo: 'origem', semente: misturar(SEMENTE, 505, l.classe, s, k, l.id.length), estrategia, origem: { linhagem: l.id } }, como: { em: 'escolhida', classe: l.classe, fortuna: false } });
   });
 });
+for (const [i, k] of c.mundo.carreiras.entries())
+  for (const [s, estrategia] of (['cautelosa', 'arriscada'] as const).entries())
+    for (let n = 0; n < VIDAS_POR_VOCACAO; n++) fila.push({ t: { tipo: 'origem', semente: misturar(SEMENTE, 1511, i, s, n), estrategia, origem: {}, vocacao: k.id }, como: { em: 'vocacao' } });
 for (const classe of [6, 7]) {
   ESTRATEGIAS.forEach((estrategia, s) => {
     for (let k = 0; k < (classe === 7 ? VIDAS_POR_TRILHAO : VIDAS_POR_FORTUNA); k++) fila.push({ t: { tipo: 'origem', semente: misturar(SEMENTE, 606, classe, s, k), estrategia, origem: { classe } }, como: { em: 'escolhida', classe, fortuna: true } });
@@ -195,6 +201,7 @@ const saves: { total: number; livro: number }[] = [];
 /** A dissuasão (bloco E): os anos de ameaça com o quartel fraco (abaixo de 50) e forte, e as guerras que começaram neles. */
 const ameacaDoQuartel = { fraco: { anos: 0, guerras: 0 }, forte: { anos: 0, guerras: 0 } };
 const escolhidas: { classe: number; vida: Vida }[] = [];
+const comVocacao: Vida[] = [];
 const fortunas: Vida[] = [];
 const geracoes: Geracao[] = [];
 /** As gerações das dinastias que nasceram na família real ou no Regime (bloco F). */
@@ -226,6 +233,8 @@ fila.forEach(({ t, como }, i) => {
       ameacaDoQuartel[q].anos += r.ameaca[q].anos;
       ameacaDoQuartel[q].guerras += r.ameaca[q].guerras;
     }
+  } else if (r.tipo === 'origem' && como.em === 'vocacao') {
+    comVocacao.push(r.vida);
   } else if (r.tipo === 'origem' && como.em === 'escolhida') {
     escolhidas.push({ classe: como.classe, vida: r.vida });
     if (como.fortuna) fortunas.push(r.vida);
@@ -261,7 +270,7 @@ for (const v of vidas) {
   for (const id of new Set([...v.eventos, ...v.acoes, ...v.jogadas])) vidasCom.set(id, (vidasCom.get(id) ?? 0) + 1);
 }
 // Storylet morto é o que nenhuma vida vê: nem as sorteadas, nem as de origem escolhida, nem as dos herdeiros.
-for (const x of [...escolhidas.map((v) => v.vida), ...antigas.map((r) => r.vida), ...geracoes, ...geracoesDeLinhagem]) for (const id of [...x.eventos, ...x.acoes, ...x.jogadas]) ocorrencias.set(id, (ocorrencias.get(id) ?? 0) + 1);
+for (const x of [...escolhidas.map((v) => v.vida), ...comVocacao, ...antigas.map((r) => r.vida), ...geracoes, ...geracoesDeLinhagem]) for (const id of [...x.eventos, ...x.acoes, ...x.jogadas]) ocorrencias.set(id, (ocorrencias.get(id) ?? 0) + 1);
 const mortos = c.storylets.filter((s) => (ocorrencias.get(s.id) ?? 0) === 0).map((s) => s.id);
 const raros = c.storylets
   .filter((s) => {

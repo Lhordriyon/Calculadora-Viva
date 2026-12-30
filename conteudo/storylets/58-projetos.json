@@ -132,6 +132,7 @@
   },
   {
     "id": "apartamento_decorado",
+    "emCasa": true,
     "idade": [20, 75],
     "condicoes": { "marcas": ["projeto_casa_propria"], "semMarcas": ["casa_propria"] },
     "peso": 12000,

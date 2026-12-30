@@ -111,7 +111,7 @@ describe('mudar de área é mudar de ofício (I-486)', () => {
     for (let s = 1; s <= 40; s++) {
       const e = adulto(s);
       const eu = e.entidades['eu']!;
-      aplicar(e, emprego('desempregado', 0));
+      aplicar(e, emprego('desempregado', 1));
       expect(eu.t['carreira']).not.toBe('');
       expect(eu.t['setor']).toBe(defCarreira(c, eu.t['carreira']!)!.setor);
       expect(eu.n['renda']).toBeGreaterThan(0);

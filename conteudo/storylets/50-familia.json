@@ -946,7 +946,7 @@
     "idade": [40, 95],
     "condicoes": { "semMarcas": ["mora_com_filho"],
       "marcas": ["pai_mae"],
-      "ator.idade": { "min": 20 },
+      "ator.idade": { "min": 20, "max": 40 },
       "ator.dinheiro": { "max": 60000 },
       "patrimonio": { "min": 20000 }
     },
@@ -1029,7 +1029,7 @@
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["pet"],
-    "peso": 9000, "idade": [8, 100],
+    "peso": 15000, "idade": [8, 100],
     "condicoes": { "pet.idade": { "min": 9 }, "pet.saude": { "max": 70 } },
     "texto": "{pet} está velhinh{pet:o|a}: [dorme o dia inteiro|não sobe mais no sofá|late para a porta sem ninguém]. O veterinário falou em remédio para a vida toda.",
     "resumo": "{ator.quem} envelheceu",

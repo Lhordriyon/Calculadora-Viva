@@ -1074,6 +1074,10 @@
     "trechos": {
       "espera": [
         {
+          "se": { "eu.costume_da_rua": "o dominó da calçada" },
+          "texto": "com as pedras já viradas para baixo"
+        },
+        {
           "se": {
             "eu.costume_da_rua": "a sopa da rua"
           },

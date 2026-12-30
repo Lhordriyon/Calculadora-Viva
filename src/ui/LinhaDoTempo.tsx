@@ -7,7 +7,7 @@ import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { capitulosDe, type Capitulo } from '../motor/capitulos.ts';
 import { porqueDe } from '../motor/virada.ts';
 import { conteudo } from '../conteudo.ts';
-import { chipsDoBalanco, chipDosAlugueis, chipsDe, contasSaoNoticia, contasVistas, type ContasVistas, ehMarco, naLinhaDoTempo, resumirDiretorias, type Chip } from './formato.ts';
+import { chipsDoBalanco, chipDosAlugueis, chipsDe, contasSaoNoticia, contasVistas, type ContasVistas, ehMarco, naLinhaDoTempo, resumirDiretorias, semContaRepetida, type Chip } from './formato.ts';
 import { Icone } from './Icones.tsx';
 
 /** O verbo de uma ação ("Estudar"), para a etiqueta da entrada. */
@@ -186,6 +186,8 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
     const m = new Map<number, Chip[]>();
     let regra: Entrada | undefined;
     let vistas: ContasVistas | undefined;
+    let contaDita: ContasVistas | undefined;
+    let ditaAos = 0;
     for (const h of historico) {
       // Só a entrada das regras do ano tem as contas: a notícia calada que vem depois dela não ocupa o lugar.
       if (h.ref === 'ano') regra = h;
@@ -193,8 +195,10 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
         const { chips, contas } = balancoGuardado(regra, partes, participacao);
         // O mesmo número todo ano é ruído: a linha volta quando as contas mudaram.
         if (chips.length > 0 && contasSaoNoticia(contas, vistas)) {
-          m.set(h.id, chips);
+          m.set(h.id, semContaRepetida(chips, contas, contaDita));
           vistas = contas;
+          // A conta dita vale por dez anos: depois disso, ninguém lembra do número.
+          if (!contaDita || h.idade - ditaAos >= 10 || semContaRepetida(chips, contas, contaDita).length === chips.length) [contaDita, ditaAos] = [contas, h.idade];
         }
         regra = undefined;
       }

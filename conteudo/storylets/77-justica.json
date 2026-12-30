@@ -260,6 +260,7 @@
   },
   {
     "id": "o_relogio_que_anda_devagar",
+    "emCasa": true,
     "idade": [22, 80],
     "peso": 480,
     "epoca": [1955, 2085],

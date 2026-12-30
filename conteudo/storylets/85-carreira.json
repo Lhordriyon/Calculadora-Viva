@@ -1083,6 +1083,7 @@
   },
   {
     "id": "imovel_valorizou",
+    "emCasa": true,
     "idade": [30, 85],
     "condicoes": { "marcas": ["pais.expansao", "casa_propria"], "patrimonio": { "min": 150000 } },
     "peso": 3300,

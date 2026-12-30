@@ -319,7 +319,7 @@
   },
   {
     "id": "segunda_chance",
-    "emCasa": true, "peso": 2900,
+    "emCasa": true, "peso": 15000,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],
@@ -404,7 +404,7 @@
   },
   {
     "id": "ex_cobra",
-    "peso": 12000,
+    "peso": 15000,
     "tipo": "npc",
     "ator": ["ex"],
     "afinidade": "briga",

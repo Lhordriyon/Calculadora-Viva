@@ -31,7 +31,7 @@ import { conferirEstado, folgaDoDinheiro } from '../src/motor/invariantes.ts';
 import type { EscolhaOrigem } from '../src/motor/origem.ts';
 import { jaAgiu } from '../src/motor/acoes.ts';
 import { lembrarVida, novaMemoria } from '../src/motor/memoria.ts';
-import { decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
+import { comVocacao, decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
 import { aleatorio, criarRng, misturar, type Rng } from '../src/motor/rng.ts';
 import type { Entrada, EstadoVida, MemoriaJogador } from '../src/motor/tipos.ts';
 import { agir, avancarAno, escolher, nascer, observarOAno } from '../src/motor/vida.ts';
@@ -1436,8 +1436,8 @@ export interface Geracao {
 export type Tarefa =
   /** Um jogador: vidas seguidas com a mesma memória (ou sem ela, para medir o efeito da memória). */
   | { tipo: 'jogador'; semente: number; estrategia: Estrategia; idEstrategia: number; jogador: number; vidas: number; usarMemoria: boolean; guardar: boolean; livro: boolean }
-  /** Uma vida de origem escolhida (classe, linhagem, fortuna). */
-  | { tipo: 'origem'; semente: number; estrategia: Estrategia; origem: EscolhaOrigem }
+  /** Uma vida de origem escolhida (classe, linhagem, fortuna), ou com a profissão escolhida (a vocação). */
+  | { tipo: 'origem'; semente: number; estrategia: Estrategia; origem: EscolhaOrigem; vocacao?: string }
   /** Uma vida que nasce antes de hoje (tempo.ts). */
   | { tipo: 'antes'; semente: number; estrategia: Estrategia; ano: number }
   /** Um robô de tensão ou um jogador extremo força uma lei (tensao.ts). */
@@ -1640,7 +1640,7 @@ export function executar(c: Conteudo, t: Tarefa): Resultado {
     const jogada = jogar(c, t.estrategia, t.semente, undefined, undefined, undefined, t.ano);
     return { tipo: 'antes', vida: medir(c, jogada, t.estrategia), foraDoTempo: foraDoTempo(jogada.e, c) };
   }
-  return { tipo: 'origem', vida: medir(c, jogar(c, t.estrategia, t.semente, undefined, t.origem), t.estrategia) };
+  return { tipo: 'origem', vida: medir(c, comVocacao(c, t.vocacao, () => jogar(c, t.estrategia, t.semente, undefined, t.origem)), t.estrategia) };
 }
 
 /** O que a vida fez do capitalismo vivo, lido do livro e do estado (missão Capitalismo vivo). */

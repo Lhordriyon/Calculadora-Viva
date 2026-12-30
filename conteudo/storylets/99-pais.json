@@ -576,7 +576,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 9000,
+    "peso": 15000,
     "texto": "O bloco do trabalho, em que você votou, abriu canteiro de obra em todo canto. O desemprego está em {pais.desemprego}%, a sua rua está em buracos e a placa promete para março.",
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [

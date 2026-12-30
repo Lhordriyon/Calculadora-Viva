@@ -897,7 +897,8 @@
           "texto": "Você cortou o streaming, a pizza de sexta e a academia que não usava. O lugar virou o papel de parede do celular.",
           "efeitos": {
             "custoFator": 0.85,
-            "felicidade": -1
+            "felicidade": -1,
+            "agendar": [{ "evento": "a_placa_ainda_torta", "em": [4, 7] }]
           }
         }
       },
@@ -908,7 +909,8 @@
           "texto": "O dono contou a história da casa por uma hora e meia, e você ouviu cada minuto. Ele disse que espera.",
           "efeitos": {
             "felicidade": 3,
-            "inteligencia": 1
+            "inteligencia": 1,
+            "agendar": [{ "evento": "a_placa_ainda_torta", "em": [4, 7] }]
           }
         }
       },
@@ -918,7 +920,8 @@
         "resultado": {
           "texto": "Você tirou a foto e seguiu. Lugar bonito tem em todo canto; o difícil é o lugar que é seu.",
           "efeitos": {
-            "felicidade": 1
+            "felicidade": 1,
+            "agendar": [{ "evento": "a_placa_ainda_torta", "em": [4, 7] }]
           }
         }
       }
@@ -1004,6 +1007,8 @@
       {
         "texto": "Juntar para a primeira viagem longe",
         "resumo": "começou a juntar para a primeira viagem longe",
+        "condicoes": { "patrimonio": { "max": 2000000 } },
+        "soSeCabe": true,
         "resultado": {
           "texto": "Você abriu uma caixinha no banco com o nome do primeiro alfinete. Dois anos.",
           "efeitos": {
@@ -1020,6 +1025,8 @@
       {
         "texto": "Ir agora, no cartão",
         "resumo": "foi na primeira viagem longe parcelando no cartão",
+        "condicoes": { "patrimonio": { "max": 2000000 } },
+        "soSeCabe": true,
         "resultado": {
           "texto": "Doze vezes sem juros, trinta dias de felicidade. O primeiro alfinete virou foto.",
           "efeitos": {
@@ -1039,8 +1046,19 @@
           "efeitos": {
             "dinheiro": -3000,
             "felicidade": 3,
-            "saude": 1
+            "saude": 1,
+            "agendar": [{ "evento": "o_alfinete_de_longe", "em": [2, 4] }]
           }
+        }
+      },
+      {
+        "texto": "Comprar hoje a passagem do alfinete mais longe",
+        "resumo": "foi na primeira viagem longe sem marcar a volta",
+        "condicoes": { "patrimonio": { "min": 2000001 } },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "A moça da companhia perguntou a data da volta. Você deixou em branco, e ela sorriu como quem também queria. O primeiro alfinete virou foto.",
+          "efeitos": { "dinheiro": -60000, "felicidade": 6, "marcas": ["viajou_longe"] }
         }
       }
     ]
@@ -1090,7 +1108,8 @@
           "texto": "Você foi para um continente só, com a promessa de ir ao próximo no ano que vem. A volta ao mundo vai de prestação.",
           "efeitos": {
             "dinheiro": -40000,
-            "felicidade": 4
+            "felicidade": 4,
+            "agendar": [{ "evento": "o_ultimo_alfinete", "em": [4, 6] }]
           }
         }
       },
@@ -1100,7 +1119,8 @@
         "resultado": {
           "texto": "Você tirou as passagens do carrinho, devagar, uma por uma. O mapa continua na parede, esperando.",
           "efeitos": {
-            "felicidade": -2
+            "felicidade": -2,
+            "agendar": [{ "evento": "o_carrinho_de_novo", "em": [3, 5] }]
           }
         }
       }
@@ -1271,6 +1291,103 @@
             "inteligencia": 1
           }
         }
+      }
+    ]
+  },
+  {
+    "id": "o_alfinete_de_longe",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["projeto_volta_ao_mundo"], "semMarcas": ["viajou_longe"] },
+    "texto": "O Pantanal tem um alfinete só. O resto do mapa continua do outro lado da sala, e uma visita perguntou por que os outros alfinetes ainda não têm foto.",
+    "resumo": "olhou de novo para os alfinetes sem foto do mapa",
+    "escolhas": [
+      {
+        "texto": "Escolher um de olhos fechados e ir",
+        "resumo": "foi para o país que o dedo escolheu no mapa",
+        "costume": "risco",
+        "resultado": { "texto": "O dedo caiu num país que você precisou procurar. Lá, uma senhora ensinou você a pedir café. Você ainda sabe pedir.", "efeitos": { "dinheiro": -18000, "felicidade": 6, "inteligencia": 1, "marcas": ["viajou_longe"] } }
+      },
+      {
+        "texto": "Pôr mais um alfinete no Brasil",
+        "resumo": "pôs mais um alfinete no Brasil antes de sair dele",
+        "resultado": { "texto": "Desta vez foi o Jalapão, de caminhonete, com poeira até no sanduíche. Na volta, você abriu a caixinha da viagem longe. Agora falta só ela.", "efeitos": { "dinheiro": -4000, "felicidade": 3, "agendar": [{ "evento": "viagem_realizada", "em": 2 }] } }
+      },
+      {
+        "texto": "Dar um alfinete à visita",
+        "resumo": "deixou uma visita espetar o próprio lugar no mapa",
+        "costume": "presente",
+        "resultado": { "texto": "Ela espetou uma cidade que não estava nos seus planos e contou por quê até as onze. O mapa agora tem um alfinete que não é seu, e é para ele que você mais olha.", "efeitos": { "felicidade": 2, "inteligencia": 1 } }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_alfinete",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["projeto_volta_ao_mundo"], "semMarcas": ["volta_ao_mundo"] },
+    "texto": "Um continente por ano, menos nos anos em que não deu. A mochila já sabe o caminho do aeroporto. No mapa da parede, falta um alfinete ganhar foto.",
+    "resumo": "ficou a um alfinete de completar a volta ao mundo",
+    "escolhas": [
+      {
+        "texto": "Ir buscar a última foto",
+        "resumo": "completou a volta ao mundo, um continente por vez",
+        "resultado": { "texto": "Na última foto você saiu de olho fechado, e não deixou ninguém tirar outra. O mapa ficou na parede, cheio, e a sala pareceu maior.", "efeitos": { "dinheiro": -40000, "felicidade": 10, "inteligencia": 2, "marcas": ["volta_ao_mundo"] } }
+      },
+      {
+        "texto": "Deixar um lugar sem conhecer",
+        "resumo": "deixou de propósito um lugar do mapa sem conhecer",
+        "costume": "folga",
+        "resultado": { "texto": "Você tirou o último alfinete e guardou no bolso. Quem conheceu tudo não tem mais para onde olhar, você diz, e às vezes acredita.", "efeitos": { "felicidade": 2 } }
+      }
+    ]
+  },
+  {
+    "id": "o_carrinho_de_novo",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["projeto_volta_ao_mundo"], "semMarcas": ["volta_ao_mundo"] },
+    "texto": "O site lembrou de você: \"seu carrinho está com saudade\". As doze passagens ainda estavam lá, mais caras, na mesma ordem em que você tinha escolhido.",
+    "resumo": "reencontrou a volta ao mundo no carrinho de compras",
+    "escolhas": [
+      {
+        "texto": "Ir desta vez",
+        "resumo": "deu a volta ao mundo na segunda chance",
+        "resultado": { "texto": "Você avisou quem precisava e não pediu opinião. Doze países depois, a chave de casa ainda abria a porta, e isso também foi uma chegada.", "efeitos": { "dinheiro": -130000, "felicidade": 10, "inteligencia": 2, "marcas": ["volta_ao_mundo"] } }
+      },
+      {
+        "texto": "Ficar com três das doze",
+        "resumo": "trocou a volta ao mundo por três lugares escolhidos",
+        "resultado": { "texto": "Você tirou nove do carrinho. As três que ficaram duraram dois meses, sem correr de aeroporto em aeroporto.", "efeitos": { "dinheiro": -30000, "felicidade": 5, "agendar": [{ "evento": "o_ultimo_alfinete", "em": [4, 6] }] } }
+      },
+      {
+        "texto": "Esvaziar o carrinho",
+        "resumo": "esvaziou o carrinho da volta ao mundo",
+        "costume": "cauteloso",
+        "resultado": { "texto": "O site perguntou se você tinha certeza. Você olhou em volta, para quem estava na sala, e respondeu que sim.", "efeitos": { "felicidade": -1, "amor.vinculo": 3, "filho.vinculo": 3 } }
+      }
+    ]
+  },
+  {
+    "id": "a_placa_ainda_torta",
+    "apenasAgendado": true,
+    "condicoes": { "marcas": ["projeto_lugar_no_mundo"], "semMarcas": ["sitio", "casa_de_praia", "fazenda"] },
+    "texto": "Você passou de novo pela estrada do lugar. A placa ainda estava torta, com o telefone apagado pelo sol, e a mangueira tinha crescido para cima do telhado. O dono estava no portão, como se soubesse o dia.",
+    "resumo": "passou de novo pelo lugar que queria para si",
+    "escolhas": [
+      {
+        "texto": "Comprar desta vez (R$ 650 mil)",
+        "resumo": "comprou o lugar que tinha visto anos antes",
+        "condicoes": { "dinheiro": { "min": 650000 } },
+        "bloqueio": "o lugar custa R$ 650 mil",
+        "resultado": { "texto": "\"Demorou\", disse o dono, e foi buscar a chave no bolso da camisa. Ela já estava lá.", "efeitos": { "comprarBem": "sitio", "felicidade": 5 } }
+      },
+      {
+        "texto": "Alugar a casa por um verão",
+        "resumo": "alugou por um verão o lugar que queria",
+        "resultado": { "texto": "Foram noventa dias com a mangueira na frente. No último, você varreu a varanda como se fosse sua, e por noventa dias foi.", "efeitos": { "dinheiro": -9000, "saude": 1, "felicidade": 5 } }
+      },
+      {
+        "texto": "Endireitar a placa e ir embora",
+        "resumo": "endireitou a placa do lugar que queria e foi embora",
+        "resultado": { "texto": "Você achou uma pedra e calçou o pé da placa. Pelo retrovisor, ela ficou reta até a curva.", "efeitos": { "felicidade": 1, "inteligencia": 1 } }
       }
     ]
   }

@@ -597,5 +597,85 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_cracha_e_o_extrato",
+    "idade": [20, 61],
+    "peso": 700,
+    "marco": true,
+    "dourado": false,
+    "condicoes": { "patrimonio": { "min": 10000000 }, "renda": { "min": 1, "max": 120000 }, "cargo": false, "algumaMarca": ["clt", "entregador"], "semMarcas": ["aposentado", "profissional", "influencer", "empreendedor", "socio", "herdeiro_negocio"] },
+    "trechos": {
+      "objeto": [
+        { "se": { "marcas": ["entregador"] }, "texto": "A bag térmica está pendurada atrás da porta, ainda molhada. O aplicativo das entregas paga onze reais pela corrida da noite. O do banco mostra {patrimonio}." },
+        { "texto": "O crachá ficou em cima da mesa, ao lado do extrato. Um diz a que horas você entra. O outro diz {patrimonio}." }
+      ],
+      "largou": [
+        { "se": { "marcas": ["entregador"] }, "texto": "Você deu a bag ao rapaz da portaria, que estava começando. Na primeira noite de chuva, ficou na janela contando as motos." },
+        { "texto": "Você devolveu o crachá e abraçou quem estava no corredor. Na segunda-feira, acordou às seis do mesmo jeito." }
+      ],
+      "ficou": [
+        { "se": { "marcas": ["entregador"] }, "texto": "De moto, ninguém pergunta o seu sobrenome. Às vezes a gorjeta é de dois reais, e você agradece os dois." },
+        { "texto": "Você gosta do que faz lá, e lá ninguém pergunta do extrato. Na segunda, chegou no horário." }
+      ]
+    },
+    "texto": "{objeto} Em casa, alguém perguntou por que você ainda acorda cedo. Era curiosidade, sem maldade nenhuma.",
+    "resumo": "pensou se ainda precisava do emprego",
+    "escolhas": [
+      {
+        "texto": "Pedir demissão",
+        "resumo": "largou o emprego de que não precisava",
+        "resultado": { "texto": "{largou}", "efeitos": { "renda": { "definir": 0 }, "removerMarcas": ["entregador", "clt"], "felicidade": 2 } }
+      },
+      {
+        "texto": "Continuar, porque gosta",
+        "resumo": "continuou no emprego porque gostava dele",
+        "costume": "trabalho",
+        "resultado": { "texto": "{ficou}", "efeitos": { "felicidade": 3, "saude": -0.5 } }
+      },
+      {
+        "texto": "Contar aos colegas quanto tem",
+        "resumo": "contou aos colegas de trabalho o tamanho da fortuna",
+        "resultado": { "texto": "Fez-se um silêncio, e alguém riu. No outro dia, ninguém mais deixou você entrar na vaquinha do bolo: disseram que não precisava, e não era gentileza.", "efeitos": { "felicidade": -2, "inteligencia": 2, "colega.vinculo": -4 } }
+      }
+    ]
+  },
+  {
+    "id": "a_chave_no_criado_mudo",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": { "semMarcas": ["independente", "mora_com_pais", "casa_propria"] },
+    "trechos": {
+      "quem_podia": [
+        { "se": { "patrimonio": { "min": 3000000 } }, "texto": "Você podia" },
+        { "texto": "A sua família podia" }
+      ],
+      "quem_deixou": [
+        { "se": { "mae.vivo": true }, "texto": "{mae} deixou" },
+        { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} deixou" },
+        { "texto": "Alguém deixou" }
+      ]
+    },
+    "texto": "{quem_podia} comprar o prédio, e você ainda dorme no quarto de criança, com as estrelas de plástico coladas no teto. {quem_deixou} no criado-mudo o caderno de imóveis do jornal, dobrado na página certa, sem dizer nada.",
+    "resumo": "decidiu se saía do quarto de criança",
+    "escolhas": [
+      {
+        "texto": "Comprar um apartamento só seu",
+        "resumo": "saiu de casa e comprou o próprio apartamento",
+        "condicoes": { "patrimonio": { "min": 900000 } },
+        "bloqueio": "o apartamento custa R$ 900 mil",
+        "resultado": { "texto": "Na primeira noite havia um colchão, uma pizza e um eco. Você colou uma estrela no teto novo, uma só.", "efeitos": { "dinheiro": -900000, "felicidade": 5, "marcas": ["independente", "casa_propria"] } }
+      },
+      {
+        "texto": "Alugar um lugar comum, sem contar nada",
+        "resumo": "saiu de casa para um apartamento alugado, sem contar que era ric{o|a}",
+        "resultado": { "texto": "Dois quartos, um vizinho que canta e um síndico que cobra a vaga. Ninguém sabe de nada, e pedem açúcar a você como a qualquer pessoa.", "efeitos": { "custo": 18000, "felicidade": 4, "inteligencia": 1, "marcas": ["independente"] } }
+      },
+      {
+        "texto": "Ficar com as estrelas do teto",
+        "resumo": "ficou na casa da família por mais um tempo",
+        "resultado": { "texto": "O jornal voltou para a sala, dobrado do mesmo jeito. À noite, com a luz apagada, três estrelas ainda acendem.", "efeitos": { "felicidade": 1, "mae.vinculo": 3, "pai.vinculo": 3, "marcas": ["mora_com_pais"], "agendar": [{ "evento": "apartamento_de_presente", "em": [2, 3] }] } }
+      }
+    ]
   }
 ]

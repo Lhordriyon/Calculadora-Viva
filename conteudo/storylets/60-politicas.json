@@ -256,7 +256,7 @@
       60
     ],
     "condicoes": {
-      "patrimonio": { "max": 20000000 },
+      "patrimonio": { "max": 300000 },
       "pais.pol_trabalho": {
         "max": 0
       }

@@ -119,7 +119,7 @@
     "situacao": "salario_curto",
     "peso": 90,
     "idade": [18, 40],
-    "condicoes": { "patrimonio": { "max": 300000 }, "lugar.uf": "AM", "renda": { "max": 28000 }, "semMarcas": ["clt", "servidor", "mudou_sp"] },
+    "condicoes": { "patrimonio": { "max": 300000 }, "lugar.uf": "AM", "renda": { "max": 28000 }, "semMarcas": ["servidor", "mudou_sp"] },
     "texto": "A fábrica de motos da Zona Franca está contratando para a linha de montagem: carteira assinada, ônibus fretado e um uniforme que você vai lavar todo domingo.",
     "resumo": "teve a chance de entrar numa fábrica da Zona Franca",
     "escolhas": [
@@ -483,7 +483,8 @@
     ]
   },
   {
-    "id": "carteira_da_diarista", "peso": 1500,
+    "id": "carteira_da_diarista",
+    "emCasa": true, "peso": 1500,
     "idade": [30, 85],
     "condicoes": { "classe": { "min": 3 }, "renda": { "min": 60000 } },
     "texto": "A diarista que trabalha na sua casa há seis anos pediu para ter carteira assinada. Ela conhece a sua casa melhor que você.",

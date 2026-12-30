@@ -181,7 +181,7 @@
         "fracasso": {
           "texto": "O olheiro foi embora no intervalo, antes do seu melhor lance. A várzea continua lá todo domingo, e você também.",
           "efeitos": {
-            "eu.fama": 1,
+            "eu.fama": 2,
             "felicidade": -2,
             "saude": 1
           }
@@ -214,7 +214,7 @@
         "projeto_estrela"
       ],
       "eu.fama": {
-        "min": 3,
+        "min": 1,
         "max": 44
       }
     },
@@ -264,6 +264,54 @@
             "felicidade": 4,
             "eu.fama": 2
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_fila_do_teste",
+    "situacao": "sonho",
+    "peso": 4,
+    "idade": [18, 60],
+    "condicoes": { "marcas": ["projeto_estrela"], "eu.fama": { "min": 1, "max": 24 }, "cargo": false, "semMarcas": ["aposentado", "cursando"] },
+    "texto": "Teste aberto, sábado, sete da manhã: três minutos por pessoa. {ja_subiu} Às quatro, a fila já dobrava o quarteirão, e o homem do café conhecia todo mundo pelo nome.",
+    "resumo": "ficou sabendo de um teste aberto para rostos novos",
+    "trechos": {
+      "ja_subiu": [
+        { "se": { "marcas": ["musico"] }, "texto": "Você levou o violão e a música que o dono do bar pedia." },
+        { "se": { "marcas": ["criador_conteudo"] }, "texto": "Dois da fila conheciam você do celular." },
+        { "texto": "Você levou uma cena decorada e um documento com foto." }
+      ]
+    },
+    "escolhas": [
+      {
+        "texto": "Entrar e largar o resto, se passar",
+        "resumo": "fez o teste aberto para valer",
+        "teste": { "atributo": "aparencia", "dificuldade": 62 },
+        "sucesso": {
+          "texto": "Pediram para repetir a frase rindo. Depois, chorando. Na terça, o telefone: três falas, nome no crédito e uma marmita com a tampa escrita.",
+          "resumo": "passou no teste aberto e virou {ator|atriz}",
+          "efeitos": { "emprego": "ator", "eu.fama": 6, "felicidade": 6 }
+        },
+        "fracasso": {
+          "texto": "Você tinha três minutos e usou um. Na saída, a moça da prancheta escreveu alguma coisa ao lado do seu nome, e não era um número.",
+          "efeitos": { "eu.fama": 2, "felicidade": -2 }
+        }
+      },
+      {
+        "texto": "Entrar só para ver no que dá",
+        "resumo": "fez o teste aberto sem contar para ninguém",
+        "resultado": {
+          "texto": "Chamaram para um comercial de sabão. Você apareceu por quatro segundos, de costas, e a família inteira pausou na hora certa.",
+          "efeitos": { "eu.fama": 5, "dinheiro": 1800, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Dar o seu lugar a quem estava atrás",
+        "resumo": "deu o lugar na fila do teste a quem vinha atrás",
+        "resultado": {
+          "texto": "O ônibus dela saía às nove. Passou. Na primeira entrevista, contou da fila e disse o seu nome inteiro, sem errar.",
+          "efeitos": { "eu.fama": 7, "eu.popularidade": 2, "felicidade": 1 }
         }
       }
     ]

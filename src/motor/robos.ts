@@ -278,6 +278,8 @@ function melhorPor(estrategia: 'cautelosa' | 'arriscada', avaliacoes: Avaliacao[
   return melhores.length === 1 ? melhores[0]! : sortear(rng, melhores);
 }
 
+const escolheCurso = (esc: Corpo): boolean => esc.resultado?.efeitos?.['eu.curso'] !== undefined;
+
 /** Índice da escolha que a estratégia faz na pendência atual. */
 export function decidir(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): number {
   const p = e.pendente;
@@ -291,6 +293,9 @@ export function decidir(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng:
   const espera = disponiveis.find((i) => escolhas[i]!.espera);
   if (espera !== undefined && aleatorio(rng) < (estrategia === 'cautelosa' ? 0.4 : 0.1)) return espera;
   const av = disponiveis.map((i) => avaliarEscolha(escolhas[i]!, e, c, p.ator));
+  // O curso é gosto, não aposta: o ponto de saúde do plantão contava como "o maior risco", e quarenta e uma de quarenta e uma arriscadas iam para a
+  // saúde (I-511). Metade das vidas virava gente do hospital, e ofícios inteiros quase não tinham quem os exercesse.
+  if (disponiveis.every((i) => escolheCurso(escolhas[i]!))) return disponiveis[av.reduce((m, a, i) => (a.esperado > av[m]!.esperado + 1e-9 ? i : m), 0)]!;
   return disponiveis[melhorPor(estrategia, av, rng)]!;
 }
 
@@ -518,12 +523,29 @@ const pode = (e: EstadoVida, c: Conteudo, op: Operacao): boolean => motivoParaNa
 /** A fama do sonho de virar estrela (`mundo.json › projetos › estrela`): a carreira que chega lá é a que o robô sonhador tenta. */
 const FAMA_DO_SONHO = 60;
 
+/**
+ * Quem já sabe o que quer ser (I-511): o túnel joga algumas vidas de cada profissão, com o robô atrás dela, porque um delegado em mil vidas
+ * não basta para ver as histórias de delegado. Vale só durante a vida jogada em `comVocacao`.
+ */
+let chamado: { carreira: string; curso?: string | undefined } | null = null;
+export function comVocacao<T>(c: Conteudo, carreira: string | undefined, viver: () => T): T {
+  const antes = chamado;
+  const curso = c.mundo.carreiras.find((k) => k.id === carreira)?.requisitos?.curso;
+  chamado = carreira ? { carreira, curso: Array.isArray(curso) ? curso[0] : typeof curso === 'string' ? curso : undefined } : null;
+  try {
+    return viver();
+  } finally {
+    chamado = antes;
+  }
+}
+
 /** Vagas: a cautelosa busca estabilidade e salário, a arriscada o topo mais alto (palco, mercado), a aleatória sorteia. */
 /**
  * A vocação de cada vida (0,2 a 1,8 por profissão, tirada da semente, sem mexer no sorteio): gente de verdade não escolhe
  * só pelo salário, e sem isso os robôs passavam por meia dúzia das 49 profissões.
  */
 export function vocacao(semente: number, carreira: string): number {
+  if (chamado) return carreira === chamado.carreira || carreira === chamado.curso ? 3 : 0.2;
   let h = (semente ^ 0x9e3779b9) >>> 0;
   for (let i = 0; i < carreira.length; i++) h = Math.imul(h ^ carreira.charCodeAt(i), 0x01000193) >>> 0;
   h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
@@ -537,6 +559,7 @@ function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng
   const renda = eu.n['renda'] ?? 0;
   const vagas = c.mundo.carreiras.filter((k) => pode(e, c, { tipo: 'candidatar', carreira: k.id }));
   if (vagas.length === 0) return [];
+  if (chamado) return atual?.id !== chamado.carreira && vagas.some((k) => k.id === chamado!.carreira) ? [{ tipo: 'candidatar', carreira: chamado.carreira }] : [];
   // Quem sonha persegue o sonho (bloco S1): com o sonho de virar estrela, tenta o palco que leva à fama do sonho, mesmo
   // ganhando menos (a porta que a vida abriu: o bar, a câmera, a várzea, o teatro).
   if (eu.q['projeto_estrela'] && (atual?.fama ?? 0) < FAMA_DO_SONHO && e.idade <= 40) {

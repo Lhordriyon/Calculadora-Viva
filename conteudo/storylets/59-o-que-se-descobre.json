@@ -810,8 +810,6 @@
       90
     ],
     "peso": 360,
-    "repetivel": true,
-    "intervalo": 15,
     "condicoes": {
       "empresa.valor": {
         "min": 200000

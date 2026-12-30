@@ -232,6 +232,8 @@ describe('o que toda vida lia cede a vez (I-392)', () => {
       e.ano += 3;
       e.idade += 3;
       delete e.vistos['a_maquina_da_sala'];
+      // Sem sonho à espera do primeiro passo, que tem a vez antes.
+      for (const q of Object.keys(e.entidades['eu']!.q)) if (q.startsWith('projeto_')) delete e.entidades['eu']!.q[q];
       e.agenda = [{ evento: 'a_maquina_da_sala', ano: e.ano, origem: null }];
       return escolherDoAno(e, c, memoria, [])?.s.id;
     };
@@ -425,6 +427,7 @@ describe('o que mais três vidas inteiras mostraram (I-401 a I-406)', () => {
 
   it('com duas filhas, a notícia diz qual', () => {
     const e = ate(5, 30);
+    for (const id of Object.keys(e.entidades)) if (id.startsWith('filho')) delete e.entidades[id];
     for (const [id, genero, nome] of [['filho', 'f', 'Antônia'], ['filho2', 'f', 'Elaine']] as const) {
       criarPersonagem(e, c, 'filho', []);
       Object.assign(e.entidades[id]!, { genero, nome });
@@ -458,6 +461,7 @@ describe('a fila das histórias marcadas (I-406 a I-415)', () => {
   function comFila(marcadas: { evento: string; haAnos: number; ator?: string }[]): EstadoVida {
     const e = ate(5, 45);
     e.agenda.length = 0;
+    delete e.entidades['eu']!.t['cargo'];
     for (const m of marcadas) {
       // A semente pode já ter vivido a cena: aqui, é a primeira vez.
       delete e.vistos[m.evento];

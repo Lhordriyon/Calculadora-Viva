@@ -7,13 +7,13 @@
     "ator": ["mae", "pai", "avo", "irmao", "amigo", "filho"],
     "preferir": "-ator.dinheiro",
     "idade": [18, 95],
-    "condicoes": { "ator.idade": { "min": 18 }, "ator.dinheiro": { "max": 4000 }, "dinheiro": { "min": 6000 }, "eu.divida": { "max": 3000 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "condicoes": { "ator.idade": { "min": 18 }, "ator.dinheiro": { "max": 4000 }, "patrimonio": { "max": 20000000 }, "dinheiro": { "min": 6000 }, "eu.divida": { "max": 3000 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
     "intervalo": 4,
     "trechos": {
       "sinal": [
         { "se": { "marcas": ["ator.mora_longe"] }, "texto": "[pelas ligações cada vez mais curtas|pela passagem que nunca comprava|pelo jeito de mudar de assunto]" },
         { "se": { "ator.sem_contato": { "min": 2 } }, "texto": "[pelo que contou um conhecido em comum|pela foto da casa à venda|pelo que andam comentando na família]" },
-        { "texto": "[pela geladeira|pelo celular de tela trincada|pelo jeito de mudar de assunto]" }
+        { "texto": "[pela conta dobrada em cima da mesa|pelo celular de tela trincada|pelo jeito de mudar de assunto]" }
       ]
     },
     "texto": "Você percebeu que o dinheiro de {ator} anda curto {sinal} e ofereceu ajuda, sem rodeio.",

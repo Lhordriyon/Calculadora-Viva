@@ -13,7 +13,7 @@ import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
 import { concorrenteSemDono, mexerNaConcorrente } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
-import { anosDaMarca, entradaDe, idadeDe, ler } from './campos.ts';
+import { anosDaMarca, entradaDe, idadeDe, ler, patrimonioTotal } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { aEmpresa, empresaDe, generoDoNome, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
@@ -153,6 +153,8 @@ export function acontecer(
   // De quem foi embora, a notícia que chega é a da morte: o emprego, a doença e a aposentadoria dele ninguém contou.
   if (e.entidades[papel]?.q['ausente'] && gatilho !== 'faleceu') entrada.calada = true;
   if ((gatilho === 'adoeceu' || gatilho === 'curou') && !contamADoenca(e, papel, gatilho)) entrada.calada = true;
+  // O melhor amigo só chega no primeiro dia da escolinha: "sua amiga Sofia parou de comer" vinha três anos antes de vocês se conhecerem (I-511).
+  if (papel === 'amigo' && !e.vistos['primeiro_dia_escola'] && e.idade < 7 && !e.entidades['eu']?.q['amigo_de_infancia']) entrada.calada = true;
   const reg: Mudanca[] = [];
   aplicar(reg, entrada.id);
   // O dinheiro que vai e volta entre vocês é conversa: quem acabou de receber a última parcela não está há anos sem notícia sua.
@@ -997,6 +999,10 @@ export function regraDoFundo(e: EstadoVida, c: Conteudo): void {
   if (quem && (e.entidades[quem]!.n['dinheiro'] ?? 0) >= 2e6) e.agenda.push({ evento: 'fundo_da_familia', ano: e.ano, origem: null, ator: quem });
 }
 
+/** A conversa da casa dos pais: a de quem conta o aluguel e a de quem podia comprar o prédio (I-510). */
+const DA_CASA = ['sair_de_casa', 'a_chave_no_criado_mudo'] as const;
+const FORTUNA_DA_CHAVE = 3_000_000;
+
 /**
  * Sair da casa dos pais tem hora (I-501): com o primeiro salário a conversa pode vir em qualquer ano, e aos 25 ela vem.
  * Era uma cena de sorteio, e em 400 vidas ela veio uma vez: quase todo adulto nunca tinha saído da casa da mãe, e pagava
@@ -1014,8 +1020,8 @@ export function regraDaCasa(e: EstadoVida, c: Conteudo): void {
     lancar(e, entrada, reg);
     return;
   }
-  if (eu.q['mora_com_pais'] || e.idade > IDADE_DA_CASA.fim || !c.porId.has('sair_de_casa') || e.vistos['sair_de_casa'] || e.agenda.some((a) => a.evento === 'sair_de_casa')) return;
-  if (e.idade >= IDADE_DA_CASA.certa || ((eu.n['renda'] ?? 0) > 0 && aleatorio(e.rng) < CHANCE_DE_SAIR_DE_CASA)) e.agenda.push({ evento: 'sair_de_casa', ano: e.ano, origem: oQuePagaOAluguel(e) });
+  if (eu.q['mora_com_pais'] || e.idade > IDADE_DA_CASA.fim || !c.porId.has('sair_de_casa') || DA_CASA.some((id) => e.vistos[id] || e.agenda.some((a) => a.evento === id))) return;
+  if (e.idade >= IDADE_DA_CASA.certa || ((eu.n['renda'] ?? 0) > 0 && aleatorio(e.rng) < CHANCE_DE_SAIR_DE_CASA)) e.agenda.push({ evento: DA_CASA[patrimonioTotal(e) >= FORTUNA_DA_CHAVE || (eu.n['classe_origem'] ?? 0) >= 5 ? 1 : 0], ano: e.ano, origem: oQuePagaOAluguel(e) });
 }
 
 /**

@@ -36,7 +36,8 @@ describe('a casa dos pais', () => {
       adultos++;
       const eu = e.entidades['eu']!;
       expect(Boolean(eu.q['independente'] || eu.q['mora_com_pais'])).toBe(true);
-      if (e.vistos['sair_de_casa'] || e.vistos['sair_de_casa_cedo']) ouviram++;
+      // A conversa é a de quem paga aluguel, a de quem é rico e dorme no quarto de criança, ou a da república da faculdade.
+      if (['sair_de_casa', 'sair_de_casa_cedo', 'a_chave_no_criado_mudo', 'a_republica'].some((id) => e.vistos[id])) ouviram++;
     }
     expect(ouviram / adultos).toBeGreaterThan(0.7);
   });

@@ -1372,6 +1372,7 @@
   },
   {
     "id": "o_vizinho_que_so_acenava",
+    "emCasa": true,
     "idade": [
       22,
       95
@@ -1581,6 +1582,7 @@
   },
   {
     "id": "a_ceia_as_seis",
+    "emCasa": true,
     "idade": [
       18,
       95

@@ -629,14 +629,16 @@ export const VEZ_DE_QUEM_CHEGA = 0.1;
 /** A tentação pequena (o recibo falso, a carga barata) tem a vez em parte dos anos livres de quem está limpo, e não volta logo (I-506). */
 /** O sonho de pé tem um passo no ano seguinte ao da promessa e, depois, um a cada tantos anos (I-508). */
 export const ENTRE_PASSOS_DO_SONHO = 3;
-export const VEZ_DA_TENTACAO = 0.15;
+export const VEZ_DA_TENTACAO = 0.25;
 export const ENTRE_TENTACOES = 15;
+/** A chance, a cada ano sem pressa, de alguém ajudar e sumir: uma vez por vida, e é a porta do retorno. */
+export const VEZ_DA_LACUNA = 0.4;
 /** A chance de o ano ser da cena que lembra duas escolhas de quem joga (costumes.ts), quando há duas para lembrar (I-444). */
 export const VEZ_DO_COSTUME = 0.35;
 /** Quem tem empresa: depois destes anos sem uma história do negócio, ela passa na frente do que pode esperar. */
 export const SEM_NEGOCIO_HA_MUITO = 5;
 /** Depois destes anos sem nenhuma, a cena que lembra as escolhas passa na frente do que está marcado e pode esperar. */
-export const SEM_COSTUME_HA_MUITO = 9;
+export const SEM_COSTUME_HA_MUITO = 6;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
 export const VEZ_DA_URNA = 0.4;
 /** Quem passou uma eleição inteira sem que a urna aparecesse vota na próxima: a eleição tem data, e a lembrança marcada, não (I-495). */

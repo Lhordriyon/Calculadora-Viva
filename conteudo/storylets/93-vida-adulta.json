@@ -81,6 +81,7 @@
   },
   {
     "id": "vizinho_barulhento",
+    "emCasa": true,
     "idade": [22, 85],
     "condicoes": { "lugar.capital": true },
     "peso": 3300,
@@ -91,7 +92,7 @@
         "texto": "Reclamar com o síndico",
         "resumo": "reclamou do vizinho com o síndico",
         "resultado": {
-          "texto": "Você mandou e-mail com print, horário e trecho do regimento. O síndico respondeu com um áudio de oito minutos. O barulho diminuiu; você virou \"aquele do e-mail\".",
+          "texto": "Você mandou e-mail com print, horário e trecho do regimento. O síndico respondeu com um áudio de oito minutos. O barulho diminuiu; você virou \"a pessoa do e-mail\".",
           "efeitos": { "marcas": ["reclamou_condominio"], "felicidade": 1 }
         }
       },
@@ -146,6 +147,7 @@
   },
   {
     "id": "obra_do_predio",
+    "emCasa": true,
     "idade": [25, 90],
     "condicoes": { "marcas": ["sindico"] },
     "peso": 15000,
@@ -243,7 +245,7 @@
       "efeitos": { "dinheiro": 12000, "amigo.vinculo": 8, "felicidade": 2, "removerMarcas": ["emprestou_ao_amigo"] }
     },
     "fracasso": {
-      "texto": "{amigo} pediu mais seis meses. Depois mais seis. Depois parou de responder. O dinheiro sumiu, e a amizade foi atrás.",
+      "texto": "{amigo} pediu mais seis meses. Depois mais seis. Depois parou de responder. O dinheiro sumiu, e a amizade ficou com um assunto proibido.",
       "resumo": "levou um calote de {amigo}",
       "efeitos": {
         "amigo.vinculo": -25,
@@ -463,6 +465,7 @@
   },
   {
     "id": "o_cachorro_que_nao_late",
+    "emCasa": true,
     "situacao": "tristeza",
     "idade": [14, 95],
     "peso": 6,
@@ -667,7 +670,7 @@
   },
   {
     "id": "heranca_do_tio",
-    "idade": [25, 85],
+    "idade": [25, 58],
     "peso": 1400,
     "texto": "Um tio-avô que você viu duas vezes na vida morreu e deixou para você [um terreno no interior|uma casa velha na praia|um sítio que ninguém visitava], com o que vier junto. O advogado avisa: \"às vezes vem dívida\".",
     "resumo": "herdou um imóvel de um tio distante",
@@ -736,6 +739,7 @@
   },
   {
     "id": "reforma_da_casa",
+    "emCasa": true,
     "idade": [28, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["casa_propria"] },
     "peso": 7200,

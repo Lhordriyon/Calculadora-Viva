@@ -2959,7 +2959,8 @@
     ]
   },
   {
-    "id": "sequestro_frustrado", "situacao": "posses",
+    "id": "sequestro_frustrado",
+    "emCasa": true, "situacao": "posses",
     "escala": { "referencia": 2000000000, "teto": 1000000000 },
     "valores": { "preco": 50000000 },
     "idade": [

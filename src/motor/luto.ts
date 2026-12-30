@@ -62,6 +62,9 @@ export function cenaDoLuto(e: EstadoVida, papel: string, en: Entidade): string |
 export function agendarLuto(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, morte: number): void {
   const cena = cenaDoLuto(e, papel, en);
   if (cena && c.porId.has(cena)) e.agenda.push({ evento: cena, ano: e.ano, origem: morte, ator: papel });
+  // A casa da família fica para resolver quando o segundo dos dois se vai, e não quarenta anos depois (I-511).
+  const outro = papel === 'mae' ? 'pai' : papel === 'pai' ? 'mae' : null;
+  if (outro && e.idade >= 18 && e.entidades[outro]?.vivo === false && !e.vistos['casa_dos_pais'] && c.porId.has('casa_dos_pais') && !e.agenda.some((a) => a.evento === 'casa_dos_pais')) e.agenda.push({ evento: 'casa_dos_pais', ano: e.ano + 1, origem: morte });
   if ((papel !== 'mae' && papel !== 'pai') || e.idade < 1 || e.idade > LUTO.idadeDeSerCriado || !c.porId.has('quem_cria_voce_agora')) return;
   const cuida = ['mae', 'pai'].some((x) => x !== papel && e.entidades[x] && e.entidades[x]!.vivo !== false && !e.entidades[x]!.q['ausente']);
   if (!cuida && !e.entidades['eu']!.q['casa_nova']) e.agenda.push({ evento: 'quem_cria_voce_agora', ano: e.ano + 1, origem: morte });

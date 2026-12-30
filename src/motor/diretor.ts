@@ -20,11 +20,11 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, ENTRE_PASSOS_DO_SONHO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
+import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, VEZ_DA_LACUNA, ENTRE_PASSOS_DO_SONHO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
   VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
-import { aleatorio, sortearIndice } from './rng.ts';
+import { aleatorio, inteiro, sortearIndice } from './rng.ts';
 import { aceitaMorto, atoresPossiveis, elegivel, instanciaDe, cabeAqui } from './storylets.ts';
 import type { EstadoVida, ItemAgenda, MemoriaJogador } from './tipos.ts';
 
@@ -153,11 +153,16 @@ const pedeCargo = (s: Storylet | undefined): boolean => s?.condicoes?.['cargo'] 
  * e passa na frente das que ainda podem esperar. Sem isto, quatro em cada dez histórias marcadas morriam na fila (I-415).
  */
 function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
-  if (atrasoDe(e, a) >= AGON.atrasoQueApressa) return true;
+  return atrasoDe(e, a) >= AGON.atrasoQueApressa || venceHoje(e, c, a);
+}
+/** O prazo da própria história acaba neste ano. */
+function venceHoje(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
   const vence = c.porId.get(a.evento)?.vence;
   const marcada = nasceuEm(e, a);
   return vence !== undefined && marcada !== undefined && e.ano - marcada >= vence;
 }
+/** Se não vier neste ano, não vem mais: o prazo dela acaba, ou a fila a encerra no ano que vem. */
+const sePerdeNesteAno = (e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean => venceHoje(e, c, a) || atrasoDe(e, a) >= AGON.atrasoQueEncerra - 1;
 
 /**
  * Tudo o que está marcado para este ano aguenta mais um sem se perder: nada com data, nada no último ano do prazo, nada que
@@ -203,6 +208,13 @@ function tentacoes(c: Conteudo): ReadonlySet<string> {
   }
   return v;
 }
+const lacunasCache = new WeakMap<Conteudo, Storylet[]>();
+/** As cenas em que alguém ajuda e some, sem que se saiba quem foi. */
+function lacunas(c: Conteudo): Storylet[] {
+  let v = lacunasCache.get(c);
+  if (!v) lacunasCache.set(c, (v = c.storylets.filter((s) => s.lacuna)));
+  return v;
+}
 const tentadoHaPouco = (e: EstadoVida, c: Conteudo): boolean => [...tentacoes(c)].some((id) => e.idade - (e.vistos[id]?.at(-1) ?? -Infinity) < ENTRE_TENTACOES);
 
 /** Há quantos anos a história marcada espera na fila, além do ano que era o dela. */
@@ -217,11 +229,20 @@ const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 
   // A nave que alguém pagou parte no dia: de cada cinco lançamentos, dois ficavam na fila até a morte de quem pagou (I-507).
   'rumo_a_lua', 'chegada_em_marte', 'memorial_da_missao', 'mensagem_de_marte', 'barco_de_mudanca',
   // O segredo que chegou a quem não devia: a conversa é no ano em que contaram (I-503).
+  // Quem finge que trabalha finge por um ano: na fila, a vaga nova chegava antes de alguém descobrir (I-511).
+  'a_demissao_vem_a_tona',
   'contaram_da_demissao', 'contaram_da_divida', 'contaram_da_festa', 'contaram_do_boletim', 'contaram_do_caso', 'contaram_do_esquema', 'contaram_do_exame', 'contaram_do_radio']);
 
 /** O dia de votar para presidente: a cena em que quem joga escolhe um bloco. */
 const URNAS: ReadonlySet<string> = new Set(['primeiro_voto', 'eleicao_geral', 'eleicao_das_bandeiras']);
 const daUrnaNacional = (s: Storylet): boolean => URNAS.has(s.id);
+
+/** Há quantos anos quem joga perdeu o último salário (ou saiu da escola sem achar um). */
+function anosParado(e: EstadoVida): number {
+  const h = e.historico.findLast((x) => x.mudancas?.some((m) => (m.c === 'eu.renda' && (m.d ?? 0) < -6000) || (m.c === 'eu.cursando' && m.q === -1)));
+  return h ? e.ano - h.ano : e.idade - 18;
+}
+const PARADO_HA_MUITO = 3;
 
 /** O dia a dia de quem tem empresa e de quem tem fortuna: vem depois da situação dura, e não a adia (I-450). */
 const DO_DONO: ReadonlySet<string | undefined> = new Set(['negocio', 'posses']);
@@ -264,7 +285,8 @@ const daEscolha = (e: EstadoVida, a: ItemAgenda): boolean => a.origem !== null &
 /** O peso no teto da régua (scripts/pesos.ts › PESO_DA_QUE_QUASE_NUNCA_CABE): só ele quer dizer que a cena quase nunca cabe. */
 const PESO_DE_RARA = 15_000;
 /** A cena de um tempo que passou (a tevê na praça, a fila do telefone) cabe em poucas vidas e em poucos anos delas: também é rara. */
-const deOutraEpoca = (s: Storylet): boolean => s.epoca !== undefined && s.epoca[1] <= 2025;
+/** Quem nasce de 2026 em diante não chega à idade dela enquanto a época dura. */
+const deOutraEpoca = (s: Storylet): boolean => s.epoca !== undefined && s.epoca[1] - (s.idade?.[0] ?? 0) < 2026;
 const ehRara = (s: Storylet): boolean => ((s.peso ?? 1) >= PESO_DE_RARA || deOutraEpoca(s)) && !s.marco && !s.apenasAgendado && !s.cobra && (s.tipo === undefined || s.tipo === 'evento');
 /** Uma rara de cada vez: quem tem um império cabe em muitas, e a vida dele não é só isso. */
 const ENTRE_RARAS = 3;
@@ -318,11 +340,18 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     const passo = candidatosDe(daIdade.filter((s) => s.situacao === 'sonho' && semPasso.some((id) => s.condicoes?.marcas?.includes(id))), e, memoria, 'diretor', () => true);
     if (passo.length > 0) return sortearPorSaliencia(e, passo);
   }
-  // 0c. Quem está sem trabalho e já deu a vez no ano passado a uma lembrança marcada não dá de novo: a que pode esperar espera.
-  const doAnoPassado = c.porId.get(e.historico.findLast((h) => h.ano === e.ano - 1 && h.ref !== undefined && c.porId.has(h.ref))?.ref ?? '');
-  if (doAnoPassado?.apenasAgendado && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
-    const semTrabalho = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'sem_trabalho');
-    if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
+  // 0c. Quem está sem trabalho procura trabalho, e não espera o respiro das outras durezas: a fila das marcadas, a conta de luz e o
+  //     dente tomavam o ano, e uma vida em trinta passava dez anos ou mais parada (uma advogada, dos 36 aos 65) sem que ninguém perguntasse (I-511).
+  //     Uma fila cheia tem sempre alguém com três anos de atraso: aqui só não espera quem se perderia neste ano.
+  //     Depois de três anos parado, nem ela.
+  if (e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && (!sePerdeNesteAno(e, c, a) || anosParado(e) >= PARADO_HA_MUITO)))) {
+    // O mês que não fecha também não espera: o aperto de quem está em privação cabia em 41 anos de 400 vidas e não veio em nenhum.
+    for (const qual of e.entidades['eu']!.q['privacao'] ? (['sem_trabalho', 'divida', 'aperto'] as const) : (['sem_trabalho'] as const)) {
+      const ultima = Math.max(-Infinity, ...daSituacao(c).filter((s) => s.situacao === qual).map((s) => e.vistos[s.id]?.at(-1) ?? -Infinity));
+      if (e.idade - ultima < VEZ_DA_SITUACAO.espera[qual]) continue;
+      const cabem = candidatosDe(daIdade.filter((s) => s.situacao === qual), e, memoria, 'diretor', () => true);
+      if (cabem.length > 0) return sortearPorSaliencia(e, cabem);
+    }
   }
   // 0c. A urna tem data (I-495): quem passou uma eleição inteira sem vê-la vota nesta, se o que está marcado pode esperar um ano.
   if (e.idade >= 18 + URNA_ESPERA && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
@@ -354,7 +383,9 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     if (doNegocio.length > 0) return sortearPorSaliencia(e, doNegocio);
   }
   // 0c''''. O que a vida fez de quem joga também não espera para sempre: depois de anos sem uma cena que o lembre, ela passa na frente (I-502).
-  if (e.idade >= 24 && !e.historico.some((h) => h.cobra && h.ano > e.ano - SEM_COSTUME_HA_MUITO) && nadaSePerde(e, c)) {
+  // Depois do dobro dos anos, basta que o marcado possa esperar um ano: com a fila sempre cheia, uma vida inteira passava sem ouvir o que fez de si (I-511).
+  const semLembranca = (anos: number): boolean => !e.historico.some((h) => h.cobra && h.ano > e.ano - anos);
+  if (e.idade >= 24 && semLembranca(SEM_COSTUME_HA_MUITO) && (nadaSePerde(e, c) || (semLembranca(2 * SEM_COSTUME_HA_MUITO) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))))) {
     const lembranca = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (lembranca.length > 0) return sortearPorSaliencia(e, lembranca);
   }
@@ -362,6 +393,11 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if (e.idade >= 20 && !((e.entidades['eu']?.n['rastro'] ?? 0) > 0) && !tentadoHaPouco(e, c) && nadaSePerde(e, c) && aleatorio(e.rng) < VEZ_DA_TENTACAO) {
     const tentam = candidatosDe(daIdade.filter((s) => tentacoes(c).has(s.id)), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (tentam.length > 0) return sortearPorSaliencia(e, tentam);
+  }
+  // E a lacuna é a porta do retorno (retorno.ts): sem alguém que ajude e suma, não há vida para onde voltar, e só uma em cada seis abria essa porta (I-511).
+  if (e.idade >= 28 && !lacunas(c).some((s) => e.vistos[s.id]) && nadaSePerde(e, c) && aleatorio(e.rng) < VEZ_DA_LACUNA) {
+    const somem = candidatosDe(daIdade.filter((s) => s.lacuna), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (somem.length > 0) return sortearPorSaliencia(e, somem);
   }
   // 0c''''''. O mundo tem a vez dele, antes do que a fila marcou sem ninguém escolher (I-509): numa vida adulta de 54 anos, 23 eram de cena marcada
   // e só um era do mundo, com seiscentas cenas disputando aquele ano. O que quem joga escolheu, o que tem data e o que não aguenta esperar vêm antes.
@@ -512,7 +548,12 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   //     A vez é de quem ainda não leu: a cena de uma das últimas vidas volta pelo sorteio, com o peso da memória.
   const situacao = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'heranca' || !lidaHaPouco(memoria, x.s.id));
   const dura = situacao.filter((x) => !DO_DONO.has(x.s.situacao));
-  if (dura.length > 0) return sortearPorSaliencia(e, dura);
+  // Primeiro a dureza, depois a cena dela: o peso é medido entre cenas, e o aperto do prato (200) calava a dívida (4) para sempre (I-511).
+  if (dura.length > 0) {
+    const quais = [...new Set(dura.map((x) => x.s.situacao))];
+    const qual = quais[inteiro(e.rng, 0, quais.length - 1)];
+    return sortearPorSaliencia(e, dura.filter((x) => x.s.situacao === qual));
+  }
   // 3c. Ano de eleição: a urna tem a vez dela. No sorteio com o resto da vida, quem vota de quatro em quatro anos votava uma vez.
   const urna = candidatosDe(daIdade.filter((s) => s.condicoes?.['pais.eleicao'] === true && s.situacao !== 'urna'), e, memoria, 'diretor', () => false);
   if (urna.length > 0 && aleatorio(e.rng) < VEZ_DA_URNA) return sortearPorSaliencia(e, urna);

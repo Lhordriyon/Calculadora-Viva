@@ -155,6 +155,9 @@ describe('de quem é a receita (S6)', () => {
     const assinatura = e.historico.at(-1)!;
     expect(e.agenda).toContainEqual({ evento: 'a_assinatura_na_receita', ator: 'filho2', origem: assinatura.id, ano: e.ano + 3 });
     passar(e, 3);
+    // Com trabalho: quem está parado tem a vaga na frente, e a assinatura espera um ano.
+    e.entidades['eu']!.n['renda'] = 40000;
+    e.entidades['eu']!.t['ocupacao'] = 'vendedora';
     const distante = reabrir(e);
     ganhar(distante, [], 'filho2', 'rompido', null);
     expect(escolherDoAno(distante, c, undefined, [])?.s.id).not.toBe('a_assinatura_na_receita');

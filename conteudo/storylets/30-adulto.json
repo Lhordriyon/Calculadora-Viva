@@ -227,6 +227,22 @@
     },
     "escolhas": [
       {
+        "texto": "Voltar para a sua área, degraus abaixo",
+        "resumo": "tentou voltar para a própria área",
+        "condicoes": { "marcas": ["formado"] },
+        "soSeCabe": true,
+        "teste": { "chance": 0.55 },
+        "sucesso": {
+          "texto": "A mesa era menor, e o café, igual. Na segunda semana, alguém bem mais novo perguntou como você sabia fazer aquilo.",
+          "resumo": "voltou a trabalhar na própria área, degraus abaixo",
+          "efeitos": { "emprego": "da_area", "felicidade": 3 }
+        },
+        "fracasso": {
+          "texto": "O e-mail começava com “infelizmente”. Você guardou numa pasta, com os outros, em ordem de data.",
+          "efeitos": { "felicidade": -2 }
+        }
+      },
+      {
         "texto": "Aceitar qualquer coisa",
         "resumo": "aceitou o primeiro emprego que apareceu",
         "resultado": {
@@ -362,7 +378,7 @@
     "id": "casa_propria",
     "idade": [27, 55],
     "peso": 12000,
-    "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["casa_propria"], "renda": { "min": 25000, "max": 150000 } },
+    "condicoes": { "patrimonio": { "max": 600000 }, "semMarcas": ["casa_propria"], "renda": { "min": 25000, "max": 150000 } },
     "valores": { "avista": 200000 },
     "texto": "O programa habitacional abriu inscrições: casa de dois quartos, [longe de tudo, perto de nada|no fim da última linha de ônibus|num conjunto onde todas as casas são iguais]. Mas sua.",
     "resumo": "pensou em comprar a casa própria",
@@ -455,7 +471,7 @@
     "idade": [28, 50],
     "peso": 15000,
     "condicoes": { "marcas": ["zoou_amigo"], "amigo.vivo": true },
-    "texto": "Primeiro dia no emprego novo. Entra na sala {amigo:o novo diretor|a nova diretora}: é {amigo}, de quem você riu no recreio.",
+    "texto": "Reunião de segunda-feira, café fraco. Entra na sala {amigo:o novo diretor|a nova diretora}: é {amigo}, de quem você riu no recreio.",
     "resumo": "descobriu que {amigo}, de quem riu no recreio, era {amigo:seu novo chefe|sua nova chefe}",
     "escolhas": [
       {
@@ -486,7 +502,7 @@
   {
     "id": "reencontro_paixao",
     "idade": [36, 58],
-    "peso": 9000,
+    "peso": 15000,
     "condicoes": { "marcaHa": [{ "marca": "primeiro_amor", "min": 20 }] },
     "texto": "{paixao} curtiu uma foto sua [de muitos anos atrás|de quando você ainda tinha franja|da festa junina da escola] e mandou um \"oi, sumid{o|a}\".",
     "resumo": "recebeu uma mensagem de {paixao}, o primeiro amor",
@@ -734,8 +750,9 @@
     ]
   },
   {
-    "id": "casa_dos_pais", "peso": 1100,
-    "idade": [18, 95],
+    "id": "casa_dos_pais",
+    "apenasAgendado": true,
+    "vence": 6,
     "condicoes": { "mae.vivo": false, "pai.vivo": false, "classe_origem": { "min": 2 } },
     "tensao": 2,
     "texto": "{pai} e {mae} já se foram. Ficou a casa da família, com [os potes de sorvete cheios de feijão|a gaveta de documentos em ordem|o rádio que ninguém desliga].",

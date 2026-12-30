@@ -119,6 +119,11 @@ function semServicoAoNascer(e: EstadoVida): string {
   return quem.length === 2 ? ' Naquele mês, os dois estavam sem serviço.' : ` Naquele mês, ${quem[0]!.nome} estava sem serviço.`;
 }
 
+/** Dois sobrenomes diferentes: "Nicolas Cavalcanti Cavalcanti" saía de um sorteio que não olhava para o outro (I-511). */
+function doisSobrenomes(um: string, outro: string, todos: readonly string[]): string {
+  return `${um} ${outro !== um || todos.length < 2 ? outro : todos[(todos.indexOf(um) + 1) % todos.length]!}`;
+}
+
 export function nascer(deHoje: Conteudo, op: OpcoesNascimento): EstadoVida {
   const c = doTempo(deHoje, op.ano);
   const rng = criarRng(op.semente);
@@ -145,7 +150,7 @@ export function nascer(deHoje: Conteudo, op: OpcoesNascimento): EstadoVida {
   };
   const nome = limparNome(escolha?.nome) || sortear(rng, c.mundo.nomes[genero]);
   e.entidades['eu'] = novaEntidade({ id: 'eu', tipo: 'pessoa', nome, genero, nascimento: op.ano, vivo: true });
-  e.sobrenome = limparNome(escolha?.sobrenome) || `${sortear(rng, c.mundo.sobrenomes)} ${sortear(rng, c.mundo.sobrenomes)}`;
+  e.sobrenome = limparNome(escolha?.sobrenome) || doisSobrenomes(sortear(rng, c.mundo.sobrenomes), sortear(rng, c.mundo.sobrenomes), c.mundo.sobrenomes);
   gerarOrigem(e, c, op.origem);
   paisInicial(e, c);
   exteriorInicial(e, c);

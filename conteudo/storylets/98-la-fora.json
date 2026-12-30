@@ -230,7 +230,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": {
       "ator.crescimento": { "min": 6 },
-      "setor": ["agro", "industria", "transporte"], "tem_chefe": { "min": 1 },
+      "setor": ["agro", "industria", "transporte"], "tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
@@ -277,7 +277,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": {
       "marcas": ["ator.sancao"],
-      "setor": ["agro", "industria", "transporte"], "tem_chefe": { "min": 1 },
+      "setor": ["agro", "industria", "transporte"], "tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado", "servidor"]
     },

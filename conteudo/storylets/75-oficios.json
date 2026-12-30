@@ -1679,7 +1679,7 @@
     "condicoes": {
       "carreira": [
         "delegado"
-      ], "nivel": { "max": 1 },
+      ], "nivel": { "max": 2 },
       "renda": {
         "min": 1
       },

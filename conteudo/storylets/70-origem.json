@@ -898,7 +898,7 @@
   },
   {
     "id": "aperto_do_mes",
-    "situacao": "divida", "peso": 4,
+    "situacao": "divida", "peso": 14,
     "idade": [18, 80],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["privacao"] },
     "tensao": 2,

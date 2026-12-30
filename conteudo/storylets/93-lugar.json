@@ -85,20 +85,9 @@
   },
   {
     "id": "os_amigos_de_antes",
-    "idade": [
-      30,
-      92
-    ],
-    "condicoes": {
-      "marcas": ["teve_dinheiro"],
-      "eu.estrato_max": {
-        "min": 4
-      },
-      "eu.estrato": {
-        "max": 2
-      }
-    },
-    "peso": 15000,
+    "apenasAgendado": true,
+    "vence": 3,
+    "condicoes": { "marcas": ["teve_dinheiro"], "eu.estrato_max": { "min": 4 }, "eu.estrato": { "max": 2 } },
     "texto": "Desde que o dinheiro foi embora, o telefone parou de tocar. Os convites sumiram, e quem chamava você de parceiro agora chama de \"aquele\". [O porteiro do prédio antigo continua dando bom-dia|O garçom do restaurante de antes fingiu não reconhecer você|Só uma pessoa da época do dinheiro mandou mensagem no aniversário].",
     "resumo": "viu os amigos do tempo do dinheiro sumirem",
     "escolhas": [

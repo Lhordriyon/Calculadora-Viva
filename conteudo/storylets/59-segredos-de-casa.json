@@ -35,7 +35,7 @@
         "costume": "calado",
         "resultado": {
           "texto": "A biblioteca abre às oito e tem ventilador. Você leu os classificados, depois o resto do jornal, e chegou em casa às seis e meia, com cara de trânsito.",
-          "efeitos": { "felicidade": -2, "inteligencia": 1, "marcas": ["ator.escondido_demissao"], "agendar": [{ "evento": "a_demissao_vem_a_tona", "em": [1, 2] }] }
+          "efeitos": { "felicidade": -2, "inteligencia": 1, "marcas": ["ator.escondido_demissao"], "agendar": [{ "evento": "a_demissao_vem_a_tona", "em": 1 }] }
         }
       },
       {
@@ -45,7 +45,7 @@
         "bloqueio": "isso pede alguém de confiança fora de casa",
         "resultado": {
           "texto": "{amigo} emprestou uma mesa nos fundos e o telefone. \"E em casa?\" Você disse que em casa estava tudo bem. Em casa ainda estava.",
-          "efeitos": { "amigo.vinculo": 4, "marcas": ["ator.escondido_demissao", "amigo.sabe_demissao"], "agendar": [{ "evento": "a_demissao_vem_a_tona", "em": [1, 3] }] }
+          "efeitos": { "amigo.vinculo": 4, "marcas": ["ator.escondido_demissao", "amigo.sabe_demissao"], "agendar": [{ "evento": "a_demissao_vem_a_tona", "em": 1 }] }
         }
       }
     ]

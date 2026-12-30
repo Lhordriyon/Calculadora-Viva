@@ -320,11 +320,11 @@ export function lugarAoNascer(e: EstadoVida, c: Conteudo, herdeiro = false): voi
   lancar(e, novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `lugar:nasceu:${k}`, texto }), []);
 }
 
-/** A última linha do lugar foi uma queda: a subida de agora é uma volta que se conta (a queda calada volta calada). */
-function quedaContada(e: EstadoVida): boolean {
+/** A última linha do lugar foi uma queda para mais baixo do que isto: a subida de agora é uma volta que se conta (a queda calada volta calada). */
+function quedaContada(e: EstadoVida, novo: number): boolean {
   for (let i = e.historico.length - 1; i >= 0; i--) {
     const ref = e.historico[i]!.ref;
-    if (ref?.startsWith('lugar:')) return ref.startsWith('lugar:caiu:');
+    if (ref?.startsWith('lugar:')) return ref.startsWith('lugar:caiu:') && Number(ref.split(':')[2]) < novo;
   }
   return false;
 }
@@ -345,13 +345,17 @@ export function anoDoLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const novo = estratoComFolga(e, atual, agora);
   if (novo === atual) return;
   const adulto = e.idade >= 18;
+  // A roda some no ano seguinte ao da queda, e não quinze anos depois, quando o sorteio deixar (I-511).
+  if (novo < atual && novo <= 2 && maximo >= ESTRATO_DE_MARCO && e.idade >= 30 && eu.q['teve_dinheiro'] && c.porId.has('os_amigos_de_antes') && !e.vistos['os_amigos_de_antes'] && !e.agenda.some((a) => a.evento === 'os_amigos_de_antes')) {
+    e.agenda.push({ evento: 'os_amigos_de_antes', ano: e.ano + 1, origem: causaDaRiqueza(e, 'baixo', 6, 10_000) ?? eu.q['teve_dinheiro'].causa ?? e.historico.at(-1)!.id });
+  }
   const voltou = novo <= maximo;
   // O salto de quem herda (da metade de cima ao 0,1%) é notícia, mesmo para quem já esteve lá no colo dos pais.
   // A volta se explica pelo que veio depois da queda: o negócio de 19 anos antes já tinha dado o que deu (I-490).
   const queda = voltou ? e.historico.findLast((h) => h.ref?.startsWith('lugar:caiu:')) : undefined;
   const anos = queda ? Math.max(1, e.ano - queda.ano) : voltou ? 8 : 20;
   const causa = novo > atual && adulto ? causaDaRiqueza(e, 'cima', anos, Math.max(10_000, agora.riqueza * 0.05)) : null;
-  if (novo > atual && adulto && (!voltou || (novo - atual >= 2 && causa !== null) || quedaContada(e))) {
+  if (novo > atual && adulto && (!voltou || (novo - atual >= 2 && causa !== null) || quedaContada(e, novo))) {
     const texto = voltou ? `Você voltou para ${ESTRATOS[novo]!.nome}.` : textoDaSubida(e, novo, agora);
     const marco = !voltou && novo >= ESTRATO_DE_MARCO;
     const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: `lugar:${marco ? 'marco' : voltou ? 'voltou' : 'entrou'}:${novo}`, texto, resumo: resumoDaSubida(novo, voltou).replace('bilionário', bilionario(e)), ...(causa !== null ? { causas: [causa] } : {}) });

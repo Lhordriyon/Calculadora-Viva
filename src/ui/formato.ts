@@ -349,19 +349,31 @@ export interface ContasVistas {
   total: number;
   /** A parte que mais pesou (o salário guardado, os remédios, a inflação, a bolsa). */
   maior: string;
+  /** O que entrou menos o que saiu da conta. */
+  conta?: number;
 }
 export function contasVistas(regra: Entrada, participacao: Participacoes): ContasVistas {
   const p = partesDoBalanco(regra, participacao);
   const maior = (Object.entries(p) as [string, number][]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]!;
-  return { total: Object.values(p).reduce((s, v) => s + v, 0), maior: maior[0] };
+  return { total: Object.values(p).reduce((s, v) => s + v, 0), maior: maior[0], conta: p.conta };
 }
+/** O sobe e desce de todo ano da bolsa só é notícia quando é três vezes o último que se contou. */
+const OSCILACAO_DA_BOLSA = 3;
 /** As contas são notícia quando mudaram: viraram de sinal, dobraram, caíram pela metade, ou outra coisa passou a pesar mais. O mesmo número, todo ano, é ruído. */
 export function contasSaoNoticia(agora: ContasVistas, antes: ContasVistas | undefined): boolean {
   if (!antes) return true;
   const [a, b] = [agora.total, antes.total];
   if (Math.abs(a - b) < 2000) return false;
   if (Math.sign(a) !== Math.sign(b)) return true;
-  return Math.abs(a) > Math.abs(b) * 1.8 || Math.abs(a) < Math.abs(b) / 1.8 || (agora.maior !== antes.maior && Math.abs(a - b) > Math.abs(b) * 0.25);
+  const vezes = agora.maior === 'investimentos' && antes.maior === 'investimentos' ? OSCILACAO_DA_BOLSA : 1.8;
+  return Math.abs(a) > Math.abs(b) * vezes || Math.abs(a) < Math.abs(b) / vezes || (agora.maior !== antes.maior && Math.abs(a - b) > Math.abs(b) * 0.25);
+}
+
+/** A sobra (ou a falta) do ano quase igual à última contada sai da linha: fica só o que mudou. */
+export function semContaRepetida(chips: readonly Chip[], agora: ContasVistas, antes: ContasVistas | undefined): Chip[] {
+  const [a, b] = [agora.conta ?? 0, antes?.conta ?? 0];
+  if (chips.length < 2 || b === 0 || Math.sign(a) !== Math.sign(b) || Math.abs(a - b) > Math.abs(b) * 0.3) return [...chips];
+  return chips.filter((x) => !/^[+−-]/.test(x.texto));
 }
 
 /** Os aluguéis do ano, na linha do balanço. */
