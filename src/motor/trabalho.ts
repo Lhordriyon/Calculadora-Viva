@@ -17,7 +17,7 @@ import { momentoOndeVive } from './la-fora.ts';
 import type { Conteudo } from './conteudo.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { faseDe, tendenciaDe, taxaDaPopulacao, type Momento } from './pais.ts';
-import { patrimonioDe, patrimonioTotal } from './campos.ts';
+import { patrimonioDe, patrimonioTotal, temChefe } from './campos.ts';
 import { contexto } from './contexto.ts';
 import type { Ano } from './economia.ts';
 import { lancar, novaEntrada, somar } from './livro.ts';
@@ -96,6 +96,8 @@ export function regraDoTrabalho(e: EstadoVida, c: Conteudo, fase: Momento, reg: 
     if (piora > 0 && aleatorio(e.rng) < CHANCE_APERTO_NEGOCIO * piora) agendarJa(e, c, 'negocio_no_aperto', causaDaFase(e));
     return;
   }
+  // Só é demitido quem tem quem o demita: o pedreiro por conta e o sócio do escritório sentem a crise na renda.
+  if (!temChefe(eu)) return;
   const lugar = (e.entidades['lugar']?.n['desemprego'] ?? 0.08) / 0.08;
   // O chefe magoado demite mais fácil; o que gosta de você segura o seu nome na lista.
   const chefe = e.entidades['chefe'];

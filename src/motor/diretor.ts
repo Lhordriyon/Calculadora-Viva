@@ -136,8 +136,10 @@ const PROVAS: ReadonlySet<string> = new Set(['enem', 'o_vestibular', 'bolsa_na_f
 const SO_NESTE_ANO: ReadonlySet<string> = new Set(['primeiro_voto', 'festa_80']);
 /** A história marcada que aguenta mais um ano: nem aperto, nem gente chegando, nem a coroa, nem o laço com a outra vida, que tem ano certo. */
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
+/** O golpe do ano (I-492): a crise que demite demite neste ano. Na fila das marcadas, três em cada quatro demissões chegavam anos depois da crise que as causou, ou não chegavam. */
+const DESTE_ANO: ReadonlySet<string> = new Set(['demissao', 'demissao_com_fortuna', 'o_contrato_de_la', 'negocio_no_aperto']);
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
-const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== 'luto' && !s.id.startsWith('luto_') && !s.id.startsWith('o_dia_do_sonho_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
+const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && !DESTE_ANO.has(s.id) && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && s.id !== 'luto' && !s.id.startsWith('luto_') && !s.id.startsWith('o_dia_do_sonho_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
 
 /** A história marcada que só cabe a quem governa (a conta do partido, a ponte prometida) é cena do mandato: não espera por outra. */
 const pedeCargo = (s: Storylet | undefined): boolean => s?.condicoes?.['cargo'] !== undefined || s?.condicoes?.['eu.cargo'] !== undefined;
@@ -149,9 +151,12 @@ const pedeCargo = (s: Storylet | undefined): boolean => s?.condicoes?.['cargo'] 
 function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
   if (atrasoDe(e, a) >= AGON.atrasoQueApressa) return true;
   const vence = c.porId.get(a.evento)?.vence;
-  const marcada = entradaDe(e, a.origem)?.ano;
+  const marcada = nasceuEm(e, a);
   return vence !== undefined && marcada !== undefined && e.ano - marcada >= vence;
 }
+
+/** O ano de que o prazo conta: o da causa. A demissão conta do ano dela: a do terceiro ano da crise saía da fila porque a crise era antiga. */
+const nasceuEm = (e: EstadoVida, a: ItemAgenda): number | undefined => (DESTE_ANO.has(a.evento) ? (a.desde ?? a.ano) : entradaDe(e, a.origem)?.ano);
 
 /** Há quantos anos a história marcada espera na fila, além do ano que era o dela. */
 const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefined ? 0 : e.ano - a.desde);
@@ -263,7 +268,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //    Nem o laço com a outra vida: ele tem ano certo. O velório e o dia do sonho são deste ano: passam na frente do resto (na fila, um em cada cinco sonhos realizados morria com a cena marcada).
   //    Depois dele, a continuação do que quem joga escolheu passa na frente do que o mundo marcou: a resposta não chega anos depois do prazo.
   const naFrente = (a: ItemAgenda): number =>
-    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') || a.evento.startsWith('o_dia_do_sonho_') ? 2 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
+    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : a.evento === 'luto' || a.evento.startsWith('luto_') || a.evento.startsWith('o_dia_do_sonho_') ? 2 : DESTE_ANO.has(a.evento) ? 1.75 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
@@ -278,7 +283,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     // (a mãe que morreu aos 45 estava à mesa aos 48, brigando pelo sal).
     const comFonte = !item.fonte || (e.entidades[item.fonte] !== undefined && e.entidades[item.fonte]!.vivo !== false);
     // A comemoração de quem conseguiu, cinco anos depois, já não é comemoração: a história que tem prazo sai da fila.
-    const nasceu = entradaDe(e, item.origem)?.ano;
+    const nasceu = nasceuEm(e, item);
     if (s?.vence !== undefined && nasceu !== undefined && e.ano - nasceu > s.vence) {
       e.agenda.splice(e.agenda.indexOf(item), 1);
       continue;

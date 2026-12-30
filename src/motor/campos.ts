@@ -366,7 +366,7 @@ export const viveDoProprioNegocio = (eu: Entidade): boolean => !eu.t['carreira']
 export const naArea = (eu: Entidade): boolean => Boolean(eu.q['formado']) && (eu.n['renda'] ?? 0) > 0 && (OFICIOS_COM_DIPLOMA.has(eu.t['carreira'] ?? '') || (PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? []).includes(eu.t['carreira'] ?? '') || SETOR_DO_CURSO[eu.t['curso'] ?? ''] === eu.t['setor']);
 
 /** Tem chefe: vive de salário (nem do próprio negócio, nem dono no ofício, nem por conta, nem de um cargo, nem da aposentadoria). */
-const temChefe = (eu: Entidade): boolean => (eu.n['renda'] ?? 0) > 0 && (eu.n['nivel'] ?? 0) < (CARGO_DE_DONO[eu.t['carreira'] ?? ''] ?? Infinity) && !eu.q['aposentado'] && !eu.t['cargo'] && !viveDoProprioNegocio(eu) && !OFICIOS_POR_CONTA.has(eu.t['carreira'] ?? '') && Boolean(eu.t['carreira'] || eu.q['clt'] || eu.q['servidor']);
+export const temChefe = (eu: Entidade): boolean => (eu.n['renda'] ?? 0) > 0 && (eu.n['nivel'] ?? 0) < (CARGO_DE_DONO[eu.t['carreira'] ?? ''] ?? Infinity) && !eu.q['aposentado'] && !eu.t['cargo'] && !viveDoProprioNegocio(eu) && !OFICIOS_POR_CONTA.has(eu.t['carreira'] ?? '') && Boolean(eu.t['carreira'] || eu.q['clt'] || eu.q['servidor']);
 
 /**
  * A entrada do livro com este número (I-451). O número não é a posição: as contas do ano abrem antes das notícias e fecham

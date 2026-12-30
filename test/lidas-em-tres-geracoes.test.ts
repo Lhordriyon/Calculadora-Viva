@@ -5,7 +5,10 @@ import { beneficioDe } from '../src/motor/campos.ts';
 import { valorDoPedido } from '../src/motor/decisao.ts';
 import { somarQualidade } from '../src/motor/livro.ts';
 import { jaConcorreu } from '../src/motor/poder.ts';
-import { nascer } from '../src/motor/vida.ts';
+import { atende } from '../src/motor/condicoes.ts';
+import { criarRng } from '../src/motor/rng.ts';
+import { decidir } from '../src/motor/robos.ts';
+import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 const c = carregarConteudo();
 
@@ -44,5 +47,29 @@ describe('três gerações lidas inteiras (I-491)', () => {
     const s = c.porId.get('amigo_devolve')!;
     expect(valorDoPedido(s.sucesso!.efeitos, e, 'amigo')).toBe(9600);
     expect(s.condicoes).not.toHaveProperty('ator.dinheiro');
+  });
+
+  it('a demissão do terceiro ano da crise chega neste ano, na frente da lembrança marcada (I-492)', () => {
+    const demissao = c.porId.get('demissao')!;
+    let conferidas = 0;
+    for (let semente = 1; semente <= 12 && conferidas < 3; semente++) {
+      const e = nascer(c, { semente, ano: 2026 });
+      const r = criarRng(semente);
+      while (e.vivo && e.idade < 45) {
+        if (e.idade >= 28 && atende(demissao.condicoes, e) && !e.agenda.some((a) => a.evento.startsWith('luto')) && !(e.vistos['demissao'] ?? []).some((i) => e.idade - i < 4)) {
+          const crise = e.historico.findLast((h) => h.ano <= e.ano - 3)!;
+          e.agenda = [{ evento: 'filho_adolescente', ano: e.ano + 1, origem: crise.id }, { evento: 'demissao', ano: e.ano + 1, origem: crise.id }];
+          avancarAno(e, c);
+          if (atende(demissao.condicoes, e) && !e.historico.some((h) => h.ano === e.ano && h.tipo === 'evento' && h.ref?.startsWith('luto'))) {
+            expect(e.pendente?.storylet).toBe('demissao');
+            conferidas++;
+          }
+          break;
+        }
+        avancarAno(e, c);
+        while (e.vivo && e.pendente) escolher(e, c, decidir('aleatoria', e, c, r));
+      }
+    }
+    expect(conferidas).toBe(3);
   });
 });
