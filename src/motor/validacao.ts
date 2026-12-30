@@ -665,6 +665,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     textos.forEach((t, i) => verificarModelo(t, `mundo.json › despedidas.${qual}[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
   }
   c.mundo.visitas.forEach((t, i) => verificarModelo(t, `mundo.json › visitas[${i}]`, new Set(), new Set(), marcasDoPapel, erro, PAPEIS));
+  for (const x of [...Object.values(c.mundo.crenca.cansou).flat(), ...c.mundo.crenca.acredita, ...c.mundo.crenca.passou]) verificarModelo(x, 'mundo.json › crenca', new Set(), new Set(), marcasDoPapel, erro, []);
   for (const [qual, t] of Object.entries(c.mundo.terra)) {
     for (const x of [...t.comeca, ...t.acaba]) verificarModelo(x, `mundo.json › terra.${qual}`, new Set(['onde']), new Set(), marcasDoPapel, erro, []);
   }

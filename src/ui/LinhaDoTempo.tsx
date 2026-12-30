@@ -20,7 +20,7 @@ function verboDe(h: Entrada, c: Conteudo): string | undefined {
 /** Operações da folha (e regras que contam algo) pelo grupo do ref: "empresa:abrir" → Empresa. */
 const GRUPOS: Record<string, string> = { horizonte: 'Horizontes', descoberta: 'Descoberta', rede: 'Comunidade', laboratorio: 'Ciência', empresa: 'Empresa', bens: 'Compra', carreira: 'Carreira', poder: 'Política', carteira: 'Dinheiro', testamento: 'Testamento', jogada: 'Fortuna', lugar: 'No país', porte: 'Grupo', conselho: 'Grupo', valor: 'Grupo' };
 /** O que aconteceu fora da sua casa, pelo assunto: a posse é política, a crise lá de fora é do mundo, o ciclo é economia. */
-const DO_MUNDO: Record<string, string> = { governo: 'Política', exterior: 'O mundo', guerra: 'O mundo', defesa: 'O mundo', era: 'A época', pesquisa: 'Ciência', grandes: 'Os mais ricos' };
+const DO_MUNDO: Record<string, string> = { governo: 'Política', exterior: 'O mundo', guerra: 'O mundo', defesa: 'O mundo', era: 'A época', pesquisa: 'Ciência', grandes: 'Os mais ricos', crenca: 'O país' };
 function etiquetaDoMundo(ref: string | undefined): string {
   return DO_MUNDO[ref?.split(':')[0] ?? ''] ?? 'Economia';
 }

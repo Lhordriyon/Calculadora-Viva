@@ -1105,6 +1105,8 @@ export const Mundo = z.strictObject({
    * O que a morte de alguém deixa dito, pelo que foi a relação: a mágoa que ficou (`magoa`), os anos sem se falar
    * (`longe`) ou a despedida de quem estava perto (`perto`). O texto vê a pessoa como `{ator}`.
    */
+  /** A crença do país (doxa.ts): o que se conta quando ele cansa (pelo que mais pesou), volta a acreditar, ou o cansaço passa. */
+  crenca: z.strictObject({ cansou: z.record(z.enum(['aprovacao', 'inflacao', 'violencia', 'pobreza', 'escandalo']), z.array(z.string()).min(2)), acredita: z.array(z.string()).min(3), passou: z.array(z.string()).min(3) }),
   /** A terra de cada região (gaia.ts): o que se conta quando a seca, a cheia, a safra ou a epidemia começa e acaba. */
   terra: z.record(z.enum(['seca', 'cheia', 'safra', 'epidemia']), z.strictObject({ comeca: z.array(z.string()).min(4), acaba: z.array(z.string()).min(4) })),
   /** O que o texto diz quando a cena precisa da pessoa ali e ela mora em outra cidade: veio de visita. */

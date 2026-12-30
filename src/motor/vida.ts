@@ -22,7 +22,7 @@ import { economiaDoAno, padraoDe, type Ano as AnoEconomico } from './economia.ts
 import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
 import { anoDasFrentes } from './frente-operar.ts';
 import { anoDoRastro } from './dike.ts';
-import { anoDaCrenca } from './doxa.ts';
+import { anoDaCrenca, noticiaDaCrenca } from './doxa.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import { anoDoSaber, corpoNaEra } from './eras.ts';
 import { fatorDaVidaLonga } from './frentes.ts';
@@ -307,6 +307,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     regraDaPesquisa(x.e, x.c);
     anoDoSaber(x.e, x.c, x.reg);
     anoDaCrenca(x.e, x.reg);
+    noticiaDaCrenca(x.e, x.c);
   },
   mercado: (x) => {
     x.mercado = mercadoDoAno(x.e, x.c, x.fase!.id, x.reg, x.fase!.cambio);

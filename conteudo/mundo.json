@@ -4359,6 +4359,41 @@
     { "id": "politica", "nome": "política" },
     { "id": "artesanato", "nome": "trabalhos manuais" }
   ],
+  "crenca": {
+    "cansou": {
+      "aprovacao": [
+        "O país cansou de quem manda. Na padaria ninguém mais discute política: todo mundo concorda, e isso é pior.",
+        "O discurso começou, e a praça continuou conversando. Cansaram até de vaiar.",
+        "O nome de quem governa virou jeito de reclamar da chuva. O país cansou, e nem faz questão de esconder."
+      ],
+      "inflacao": [
+        "O preço mudou antes de a tinta da placa secar. O país parou de acreditar em quem diz que vai passar.",
+        "Prometeram segurar os preços pela terceira vez, e ninguém levantou os olhos do prato. O país cansou."
+      ],
+      "violencia": [
+        "A rua ganhou mais um portão, e o portão ganhou mais um cadeado. Ninguém espera mais que alguém resolva: o país cansou.",
+        "Às oito da noite, a rua já era só dos cachorros. O país deixou de acreditar em quem jurou cuidar dela."
+      ],
+      "pobreza": [
+        "A fila do prato de comida dobrou a esquina, e o discurso continuou do mesmo tamanho. O país cansou.",
+        "Tem família inteira dormindo na marquise do banco. Quem passa já não pergunta de quem é a culpa: é de todos eles."
+      ],
+      "escandalo": [
+        "Depois da sua queda, o país passou a rir quando alguém jura que é honesto. Riem baixo, e riem de todos.",
+        "O seu nome virou exemplo do que não se faz, e quem governa hoje paga a conta junto. O país parou de acreditar."
+      ]
+    },
+    "acredita": [
+      "Alguém achou uma carteira na praça e devolveu com o dinheiro dentro. Não foi notícia, e é essa a notícia: o país voltou a acreditar.",
+      "A reunião do bairro teve gente em pé, e a ata saiu com três ideias que serviam. O país anda acreditando em quem manda.",
+      "O fiscal chegou na hora, e a obra acabou no prazo. O país olhou de novo para conferir, e resolveu acreditar."
+    ],
+    "passou": [
+      "O cansaço passou. O país voltou a reclamar em voz alta, que é o jeito dele de esperar alguma coisa.",
+      "Na padaria, dois vizinhos discutiram política até o café esfriar. Fazia anos que ninguém se dava ao trabalho.",
+      "O país ainda desconfia, mas voltou a fazer pergunta. Quem governa estranhou, e respondeu uma."
+    ]
+  },
   "terra": {
     "seca": {
       "comeca": [

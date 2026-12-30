@@ -59,7 +59,7 @@ const LEIS: { nome: string; mostra: string; minimo: number; soDepois?: true; pis
   { nome: 'Kratos', mostra: 'o cargo que desgasta', minimo: 0.05, pista: ref(/^poder:/, /^governo:/) },
   { nome: 'Ethnos', mostra: 'o costume da rua', minimo: 0.05, soDepois: true, pista: ref('a_panela_na_calcada', /^o_povo_da_rua/) },
   { nome: 'Gaia', mostra: 'a seca, a cheia, a epidemia', minimo: 0.6, pista: ou(ref(/^terra:/), doArquivo('76-terra')) },
-  { nome: 'Doxa', mostra: 'a crença do país em quem manda', minimo: 0.1, pista: ref('a_reuniao_que_ninguem_foi', 'a_fila_que_andou', 'a_vaquinha_do_buraco', 'a_cor_do_banco', 'o_cartaz_da_vacina') },
+  { nome: 'Doxa', mostra: 'a crença do país em quem manda', minimo: 0.1, pista: ref('a_reuniao_que_ninguem_foi', 'a_fila_que_andou', 'a_vaquinha_do_buraco', 'a_cor_do_banco', 'o_cartaz_da_vacina', /^crenca:/) },
   { nome: 'Pronoia', mostra: 'a conta que chega antes', minimo: 0.05, pista: ref('a_conta_do_plano') },
   { nome: 'Eco', mostra: 'o gesto do antepassado', minimo: 0.15, soDepois: true, pista: ref('o_mesmo_gesto', 'eco:percebeu') },
   { nome: 'O Retorno, a lacuna', mostra: 'alguém ajuda e some', minimo: 0.1, pista: ref('a_conta_ja_paga', 'a_carteira_devolvida', 'a_mao_na_mochila', 'a_carta_sem_nome') },

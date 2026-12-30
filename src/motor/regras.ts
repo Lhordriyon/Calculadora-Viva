@@ -217,7 +217,7 @@ export const PRONOIA = { olha: 5, avisa: [2, 5], intervalo: 8, estica: 1.6 } as 
 /** Éris: até quantos anos atrás um motivo ainda acende uma briga, quanto dura o plano que alguém pagou, o intervalo entre brigas e a chance por ano. */
 export const ERIS = { memoria: 2, plano: 12, intervalo: 6, chance: 0.6 } as const;
 /** Doxa: o quanto a crença anda por ano, no máximo; o peso no voto; e o escândalo de quem joga, com os anos em que se lembra dele. */
-export const DOXA = { passo: 2, noVoto: 40, escandalo: 12, memoria: 8 } as const;
+export const DOXA = { passo: 2, noVoto: 40, escandalo: 12, memoria: 8, cansou: 38, passou: 46, acredita: 62, entreNoticias: 6 } as const;
 /** Dike: a chance por ponto de rastro, o teto, o quanto ele cresce por ano, em quantos anos prescreve e o quanto se apaga depois. */
 export const DIKE = { porPonto: 0.004, teto: 0.35, cresce: 1.5, prescreve: 15, apaga: 8 } as const;
 /** A chance de o corpo falhar: o quanto cada ano antes de 2026 soma (sem vacina, sem hospital perto) e a de cada época de lá em diante. */
