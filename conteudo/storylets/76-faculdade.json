@@ -243,16 +243,16 @@
       "marcaHa": [
         {
           "marca": "cursando",
-          "max": 1
+          "max": 2
         }
       ]
     },
-    "texto": "Primeira semana. Você já se perdeu no campus duas vezes, e uma delas acabou numa aula de geologia. Alguém pinta a sua testa. Alguém pergunta de onde você é, e espera mesmo a resposta.",
-    "resumo": "viveu a primeira semana de faculdade",
+    "texto": "Semana do trote, com a faculdade inteira na rua. Você ainda se perde no campus: ontem, foi parar numa aula de geologia. Alguém pinta a sua testa por engano. Alguém pergunta de onde você é, e espera mesmo a resposta.",
+    "resumo": "viveu a semana do trote na faculdade",
     "escolhas": [
       {
         "texto": "Ir a tudo",
-        "resumo": "foi a todas as festas de calouro",
+        "resumo": "foi a todas as festas da semana do trote",
         "costume": "folga",
         "resultado": {
           "texto": "Você conheceu oitenta pessoas e guardou três. As três sabem o seu telefone de cor até hoje.",
@@ -268,7 +268,7 @@
       },
       {
         "texto": "Procurar a biblioteca",
-        "resumo": "trocou a festa de calouro pela biblioteca",
+        "resumo": "trocou a festa do trote pela biblioteca",
         "costume": "calado",
         "resultado": {
           "texto": "Terceiro andar, janela, tomada que funciona. Você não contou a ninguém e virou a pessoa que sempre tem lugar.",

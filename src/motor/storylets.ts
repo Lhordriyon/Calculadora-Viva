@@ -171,7 +171,7 @@ export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): 
     }
   }
   if (vividaComOutra(s, e, ator)) return false;
-  return (!s.cobra || escolhasQueVoltam(e, s.cobra, s.cobraSo) !== null) && atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
+  return (!s.cobra || escolhasQueVoltam(e, s.cobra) !== null) && atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
 }
 
 /** As vendas da empresa que cada escolha faz (em qualquer desfecho dela). */
@@ -535,7 +535,7 @@ export function apresentarStorylet(
   const fator = escalaDe(e, escrito);
   const s = comViagem(e, naEscala(escrito, fator), ator);
   // A cena que cobra um costume cita as escolhas que o fizeram, e elas são a causa.
-  const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra, s.cobraSo) : null;
+  const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra) : null;
   const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, textos: { faz: tempoDesde(e, causas[0]), ...(voltam ? { antes: textoDasEscolhas(voltam) } : {}) } });
   const opcoes = opcoesDoCartao(e, s, ator, ctx);
   if (opcoes.length > 0 && !opcoes.some((o) => o.disponivel)) opcoes[0]!.disponivel = true;

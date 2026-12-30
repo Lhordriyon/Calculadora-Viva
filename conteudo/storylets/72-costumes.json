@@ -914,19 +914,18 @@
     "id": "a_roda_dos_tombos",
     "onde": "qualquer",
     "cobra": "risco",
-    "cobraSo": "tombo",
     "idade": [
       24,
       92
     ],
     "peso": 40,
     "tensao": 2,
-    "texto": "Na roda, começaram a contar quem já se deu pior. Fizeram silêncio na sua vez: todo mundo queria ouvir. {antes} E isso era só o começo da história.",
-    "resumo": "contou os próprios tombos numa roda",
+    "texto": "Na roda, começaram a contar quem já arriscou mais. Fizeram silêncio na sua vez: todo mundo queria ouvir. {antes} E isso era só o começo da história.",
+    "resumo": "contou numa roda o que já arriscou",
     "escolhas": [
       {
         "texto": "Contar até o pior",
-        "resumo": "contou numa roda o pior tombo",
+        "resumo": "contou numa roda até o que deu errado",
         "costume": "firme",
         "resultado": {
           "texto": "Riram com você, que é diferente de rir de você. Um deles pagou a rodada e o outro pediu conselho.",

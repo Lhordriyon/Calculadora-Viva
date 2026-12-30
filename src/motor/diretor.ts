@@ -322,12 +322,12 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     if (doTrabalho.length > 0) return sortearPorSaliencia(e, doTrabalho);
   }
   // 0b. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera.
-  if (Boolean(e.entidades['eu']?.q['cursando']) && e.agenda.every((a) => a.ano > e.ano || podeEsperar(e, c.porId.get(a.evento)))) {
+  if (Boolean(e.entidades['eu']?.q['cursando']) && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !venceHoje(e, c, a)))) {
     const doCurso = candidatosDe(daIdade.filter(daFaculdade), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
   // 0b'. O mandato também passa em quatro anos (I-441): quem governa tem a cena do cargo antes da lembrança que pode esperar.
-  if (e.entidades['eu']?.t['cargo'] && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !pedeCargo(c.porId.get(a.evento))))) {
+  if (e.entidades['eu']?.t['cargo'] && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !venceHoje(e, c, a) && !pedeCargo(c.porId.get(a.evento))))) {
     const doCargo = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'no_cargo');
     if (doCargo.length > 0) return sortearPorSaliencia(e, doCargo);
   }
@@ -416,7 +416,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //    Nem o laço com a outra vida: ele tem ano certo. O velório e o dia do sonho são deste ano: passam na frente do resto (na fila, um em cada cinco sonhos realizados morria com a cena marcada).
   //    Depois dele, a continuação do que quem joga escolheu passa na frente do que o mundo marcou: a resposta não chega anos depois do prazo.
   const naFrente = (a: ItemAgenda): number =>
-    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : ehVelorio(a.evento) || a.evento.startsWith('o_dia_do_sonho_') ? 2 : DESTE_ANO.has(a.evento) ? 1.75 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
+    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : ehVelorio(a.evento) || a.evento.startsWith('o_dia_do_sonho_') ? 2 : DESTE_ANO.has(a.evento) ? 1.75 : venceHoje(e, c, a) ? 1.6 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {

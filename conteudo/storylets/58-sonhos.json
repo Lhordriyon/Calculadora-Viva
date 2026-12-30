@@ -680,7 +680,6 @@
       85
     ],
     "condicoes": {
-      "pais.eleicao": true,
       "marcas": [
         "projeto_presidencia"
       ],
@@ -693,7 +692,13 @@
         "senador"
       ]
     },
-    "texto": "O debate da TV, ao vivo, cronômetro na tela. O adversário acabou de mentir sobre você com um sorriso no rosto, e você tem um minuto para responder.",
+    "texto": "{arena}, ao vivo, cronômetro na tela. O adversário acabou de mentir sobre você com um sorriso no rosto, e você tem um minuto para responder.",
+    "trechos": {
+      "arena": [
+        { "se": { "pais.eleicao": true }, "texto": "O debate da TV" },
+        { "texto": "O programa de domingo pôs frente a frente dois políticos que não se cumprimentam, você e o outro" }
+      ]
+    },
     "resumo": "enfrentou o adversário num debate ao vivo",
     "escolhas": [
       {

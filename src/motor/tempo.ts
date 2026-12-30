@@ -177,6 +177,9 @@ function trocar(s: string, trocas: readonly Troca[]): string {
   return t;
 }
 
+/** Uma frase como se dizia no ano (o validador confere a tabela com ela). */
+export const naEpoca = (c: Conteudo, ano: number, s: string): string => trocar(s, trocasDe(c.mundo.antes).filter((x) => ano < x.ate));
+
 /** As linhas que o próprio motor escreveu (a safra, a conta, a notícia), desde esta posição do livro, no jeito de falar da época. */
 export function falarComoNaEpoca(e: EstadoVida, c: Conteudo, desde: number): void {
   if (e.ano >= HOJE) return;

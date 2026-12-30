@@ -113,6 +113,14 @@ describe('validador', () => {
     expect(errosCom([{ id: 'eleicao_generica', idade: [20, 60], texto: 'O partido do seu tio ganhou a eleição.', resumo: 'viu uma eleição', efeitos: { felicidade: 1 } }])).not.toMatch(/partido/);
   });
 
+  it('recusa marcar uma cena para depois do prazo dela: ela sairia da fila antes de chegar', () => {
+    const cena = { apenasAgendado: true, texto: 'O dia chegou.', resumo: 'viu o dia chegar', efeitos: { felicidade: 1 } };
+    const marca = (em: number | number[]) => ({ id: 'a_promessa', idade: [20, 60], texto: 'Ficou combinado.', resumo: 'combinou', efeitos: { felicidade: 1, agendar: [{ evento: 'o_dia', em }] } });
+    expect(errosCom([marca(2), { ...cena, id: 'o_dia', vence: 1 }])).toMatch(/nunca chegaria/);
+    expect(errosCom([marca([1, 4]), { ...cena, id: 'o_dia', vence: 3 }])).toMatch(/nunca chegaria/);
+    expect(errosCom([marca(2), { ...cena, id: 'o_dia', vence: 2 }])).not.toMatch(/nunca chegaria/);
+  });
+
   it('com ator filho, recusa "filho" no lugar do ator (o storylet vale para cada filho, e {filho} é o primeiro)', () => {
     const base = { tipo: 'npc', ator: ['filho'], idade: [30, 60], condicoes: { marcas: ['pai_mae'], 'ator.idade': { min: 5 } } };
     const noTexto = errosCom([{ ...base, id: 'desenho_do_primeiro', texto: '{filho} fez um desenho.', resumo: '{ator} fez um desenho', efeitos: { felicidade: 1, 'ator.vinculo': 2 } }]);

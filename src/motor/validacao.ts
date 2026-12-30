@@ -21,6 +21,7 @@ import { AGENDADOS_PELO_MOTOR, ESCRITAS_DO_MOTOR, LEITURAS_DO_MOTOR, PAPEIS_DOS_
 import { DESTINOS } from './herdeiro.ts';
 import { verificarPortugues } from './portugues.ts';
 import { IDADE_MAXIMA } from './regras.ts';
+import { desdeQuando, naEpoca } from './tempo.ts';
 import { analisarModelo, comprimentoMaximo } from './texto.ts';
 
 export const VARIAVEIS_GLOBAIS = ['nome', 'sobrenome', 'nomeCompleto', 'cidade', 'cidade_natal', 'nacao_de_la', 'uf', 'idade', 'ano', 'dinheiro', 'patrimonio', 'salario', 'divida', 'prejuizo'] as const;
@@ -429,6 +430,9 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
         if (ag.fonte && (!ag.sobre || !atores?.length)) erro(b.onde, `agenda "${ag.evento}" com quem contou ("fonte") pede "sobre" e um ator no storylet`);
         if (ag.fonte && !c.mundo.segredos.some((x) => x.revelacao === ag.evento)) erro(b.onde, `"fonte" só vale para a revelação de um segredo, e "${ag.evento}" não é`);
         if (Array.isArray(ag.em) && ag.em[0] > ag.em[1]) erro(b.onde, `faixa de agendamento invertida para "${ag.evento}"`);
+        // O prazo conta do ano da causa: marcada para depois dele, a cena sai da fila antes de chegar.
+        const espera = Array.isArray(ag.em) ? ag.em[1] : ag.em;
+        if (alvo?.vence !== undefined && espera > alvo.vence) erro(b.onde, `agenda "${ag.evento}" para ${espera} anos depois, e ela vence em ${alvo.vence}: nunca chegaria`);
       }
     }
   }
@@ -493,6 +497,12 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
       }
     });
     if (!c.storylets.some((s) => JSON.stringify(s.condicoes ?? {}).includes(`projeto_${p.id}`))) aviso(onde, 'nenhum storylet lê o projeto: ele vive sem histórias próprias');
+  }
+  // A troca de época que acaba antes de o invento chegar deixa um buraco de anos: o cinema de 1918 aparecia em 1909.
+  for (const x of c.mundo.antes) {
+    if (desdeQuando(c.mundo.inventos, x.de).ano <= x.ate) continue;
+    const { ano, oque } = desdeQuando(c.mundo.inventos, naEpoca(c, x.ate, x.de));
+    if (ano > x.ate) erro('mundo.json › antes', `a troca de "${x.de}" acaba em ${x.ate}, e "${oque}" só existe a partir de ${ano}`);
   }
   // Os segredos: a revelação existe, só acontece agendada e tem o alvo de ator; quando acaba é condição do estado.
   for (const sg of c.mundo.segredos) {
