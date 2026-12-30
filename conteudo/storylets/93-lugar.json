@@ -534,6 +534,84 @@
     ]
   },
   {
+    "id": "o_hospital_que_fecha_as_seis", "situacao": "negocio", "apenasAgendado": true, "repetivel": true, "intervalo": 2,
+    "condicoes": { "algumaMarca": ["grupo_cem_mil", "grupo_um_milhao"], "empresa.valor": true },
+    "escala": { "base": "fortuna", "referencia": 500000000, "teto": 60000000 },
+    "trechos": {
+      "visita": [
+        { "se": { "marcas": ["grupo_um_milhao"] }, "texto": "Um milhão de pessoas recebem do grupo no dia cinco. Trinta prefeitos vieram falar com você, na mesma van. Nas cidades deles, o maior patrão é você, e o hospital fecha às seis da tarde." },
+        { "texto": "Cem mil pessoas recebem do grupo no dia cinco, e há uma cidade inteira que vive disso. O prefeito de lá pediu uma hora com você. O hospital fecha às seis da tarde." }
+      ]
+    },
+    "texto": "{visita} E quem trabalha de noite trabalha para você.",
+    "resumo": "soube que o hospital fecha antes do turno da noite do grupo",
+    "escolhas": [
+      {
+        "texto": "Pagar o hospital aberto a noite toda",
+        "resumo": "pagou para o hospital da cidade abrir de noite",
+        "resultado": {
+          "texto": "Na primeira madrugada, entrou um menino com febre que não era filho de ninguém do grupo. O plantonista anotou a hora: três e doze.",
+          "efeitos": { "dinheiro": -4000000, "eu.popularidade": 6, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Abrir uma clínica só para quem tem crachá",
+        "resumo": "abriu uma clínica só para os funcionários do grupo",
+        "resultado": {
+          "texto": "A clínica ficou linda. Do lado de fora da cerca, uma mulher com uma criança no colo perguntou se podia usar o crachá do cunhado.",
+          "efeitos": { "empresa.tracao": 2, "eu.popularidade": -2, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Dizer que hospital é com o governo",
+        "resumo": "disse que o hospital da cidade era assunto do governo", "costume": "ausente",
+        "resultado": {
+          "texto": "Era verdade. Agradeceram o café e saíram às quatro e meia, para dar tempo de passar no hospital.",
+          "efeitos": { "eu.influencia": 1, "eu.popularidade": -4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_de_quem_ficou_pequeno", "situacao": "negocio", "apenasAgendado": true, "repetivel": true, "intervalo": 2,
+    "condicoes": { "algumaMarca": ["centesimo_do_mercado", "entre_as_maiores", "a_maior_do_pais"], "empresa.valor": true },
+    "trechos": {
+      "quem": [
+        { "se": { "marcas": ["a_maior_do_pais"] }, "texto": "A maior empresa do país é sua, e a carta veio escrita à mão. Dona Celeste" },
+        { "se": { "marcas": ["entre_as_maiores"] }, "texto": "Na semana em que saiu a lista das maiores empresas do país, chegou uma carta escrita à mão. Dona Iracema" },
+        { "texto": "Chegou à presidência do grupo uma carta escrita à mão. Dona Zulmira" }
+      ]
+    },
+    "texto": "{quem} trabalha no mesmo ramo que você há quarenta anos, com seis funcionários e o nome dela na porta. Não pede dinheiro. Quer saber se, com o grupo desse tamanho, ainda sobra lugar para ela.",
+    "resumo": "recebeu a carta de quem ficou pequeno perto do grupo",
+    "escolhas": [
+      {
+        "texto": "Dar a ela um contrato com o grupo",
+        "resumo": "deu um contrato do grupo a uma empresa pequena do ramo",
+        "resultado": {
+          "texto": "[Os seis viraram onze. Todo Natal chega um doce de leite na portaria da sede, e nunca subiu inteiro.|Ela leu o contrato três vezes, com régua. Mudou uma vírgula, e a vírgula estava certa.]",
+          "efeitos": { "empresa.tracao": -1, "eu.popularidade": 4, "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Fazer uma proposta pela empresa dela",
+        "resumo": "comprou a empresa de quem escreveu a carta",
+        "resultado": {
+          "texto": "[Ela pediu uma noite e assinou com a caneta dela, não com a sua. Na segunda-feira, alguém do jurídico trocou a placa.|Ela aceitou e pediu para levar a placa. Levou no colo, no banco da frente do táxi.]",
+          "efeitos": { "dinheiro": -900000, "negocio": { "demanda": 0.03 }, "felicidade": -1 }
+        }
+      },
+      {
+        "texto": "Responder que mercado é assim mesmo",
+        "resumo": "respondeu a uma empresa pequena que mercado é assim mesmo", "costume": "firme",
+        "resultado": {
+          "texto": "[Ela pôs a sua resposta numa moldura, atrás do balcão. Em março, uma repórter entrou para comprar e saiu com a matéria.|A carta voltou com a sua resposta grampeada e uma linha embaixo: \"Era só para saber\".]",
+          "efeitos": { "eu.influencia": 2, "eu.popularidade": -5 }
+        }
+      }
+    ]
+  },
+  {
     "id": "a_maior_empresa_na_cidade",
     "idade": [
       24,

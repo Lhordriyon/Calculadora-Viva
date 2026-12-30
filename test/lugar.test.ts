@@ -7,11 +7,13 @@ import { carregarConteudo } from '../scripts/disco.ts';
 import { patrimonioTotal } from '../src/motor/campos.ts';
 import { motivoParaNaoOperar, operar, type Operacao } from '../src/motor/carteira.ts';
 import { conferirContas } from '../src/motor/contas.ts';
+import { atende } from '../src/motor/condicoes.ts';
+import { apresentarStorylet } from '../src/motor/storylets.ts';
 import { regraDaEmpresa } from '../src/motor/empresa.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { momentoTipico } from '../src/motor/pais.ts';
 import { lancar, novaEntrada, somar } from '../src/motor/livro.ts';
-import { anoDoLugar, anoDosGrandes, ESTRATOS, lugarNoPais, marcosDoGrupo, percentilDaRiqueza } from '../src/motor/lugar.ts';
+import { anoDoLugar, anoDosGrandes, ESTRATOS, lugarNoPais, MARCOS_DO_GRUPO, marcosDoGrupo, percentilDaRiqueza } from '../src/motor/lugar.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import { grupoNoMundo, maisRicosDoPais } from '../src/motor/mundo-das-empresas.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
@@ -180,6 +182,33 @@ describe('os marcos do grupo (I-171)', () => {
     expect(linha[0]!.texto).toMatch(/mil funcionários/);
     expect(linha[0]!.causas?.length).toBe(1);
     expect(e.entidades['eu']!.q['grupo_mil']?.causa).toBe(linha[0]!.id);
+  });
+});
+
+describe('cada marco do grupo destrava uma história (I-496, I-498)', () => {
+  it('todos os nove, e as que se repetem dizem outra coisa em cada marco', () => {
+    for (const m of MARCOS_DO_GRUPO) expect(c.porId.has(m.historia), m.id).toBe(true);
+    const e = adulto(20, 4_000_000_000);
+    const eu = e.entidades['eu']!;
+    e.entidades['empresa'] ??= { ...eu, id: 'empresa', tipo: 'empresa', n: { valor: 1e9 }, t: {}, q: {} };
+    const ler = (id: string, marcas: string[]): string => {
+      const q = eu.q;
+      eu.q = Object.fromEntries(marcas.map((m) => [m, { v: 1, ano: e.ano, idade: e.idade, causa: null }]));
+      const s = c.porId.get(id)!;
+      expect(atende(s.condicoes, e), marcas.join()).toBe(true);
+      apresentarStorylet(e, s, undefined, 'diretor', [], undefined, c);
+      const t = e.pendente!.texto;
+      eu.q = q;
+      return t;
+    };
+    const textos = [
+      ler('o_hospital_que_fecha_as_seis', ['grupo_cem_mil']),
+      ler('o_hospital_que_fecha_as_seis', ['grupo_cem_mil', 'grupo_um_milhao']),
+      ler('a_carta_de_quem_ficou_pequeno', ['centesimo_do_mercado']),
+      ler('a_carta_de_quem_ficou_pequeno', ['centesimo_do_mercado', 'entre_as_maiores']),
+      ler('a_carta_de_quem_ficou_pequeno', ['entre_as_maiores', 'a_maior_do_pais']),
+    ];
+    expect(new Set(textos).size).toBe(5);
   });
 });
 

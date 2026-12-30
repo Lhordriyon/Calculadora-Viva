@@ -380,20 +380,20 @@ interface MarcoDoGrupo {
   /** Dourado: o topo do que um grupo chega a ser. */
   ouro?: boolean;
   /** A história que o marco destrava, com ele de causa: solta no sorteio, ela perdia a vez para o império inteiro (I-496). */
-  historia?: string;
+  historia: string;
 }
 
 /** Os marcos do grupo (qualidades de quem joga, uma vez por vida). */
 export const MARCOS_DO_GRUPO: readonly MarcoDoGrupo[] = [
   { id: 'grupo_mil', historia: 'a_avenida_com_o_seu_nome' },
   { id: 'grupo_dez_mil', historia: 'o_sindicato_dos_dez_mil' },
-  { id: 'grupo_cem_mil' },
-  { id: 'grupo_um_milhao', ouro: true },
+  { id: 'grupo_cem_mil', historia: 'o_hospital_que_fecha_as_seis' },
+  { id: 'grupo_um_milhao', ouro: true, historia: 'o_hospital_que_fecha_as_seis' },
   { id: 'milesimo_do_mercado', historia: 'o_ministro_liga' },
-  { id: 'centesimo_do_mercado', ouro: true },
+  { id: 'centesimo_do_mercado', ouro: true, historia: 'a_carta_de_quem_ficou_pequeno' },
   { id: 'grupo_la_fora', historia: 'o_logo_no_aeroporto' },
-  { id: 'entre_as_maiores' },
-  { id: 'a_maior_do_pais', ouro: true },
+  { id: 'entre_as_maiores', historia: 'a_carta_de_quem_ficou_pequeno' },
+  { id: 'a_maior_do_pais', ouro: true, historia: 'a_carta_de_quem_ficou_pequeno' },
 ];
 const FUNCIONARIOS: readonly [string, number, string][] = [
   ['grupo_mil', 1000, 'O grupo passou de mil funcionários. Na festa de fim de ano, ninguém mais sabe o nome de todo mundo.'],

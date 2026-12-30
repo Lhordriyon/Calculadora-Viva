@@ -34,6 +34,7 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **Cada um quer a sua coisa** (`ambicoes.ts`, `inedito.ts`, I-487): o plano que outra pessoa da roda tem puxa menos, a frase lida é reconhecida também com "ele" e "dela", e a saúde ganhou dez finais.
 - **A mesma frase, só uma vez** (I-488): 24 → 10 frases repetidas por vida (80 vidas). Variantes nas cenas que mais voltavam; `o_amor_quer_voltar` só com quem se mudou junto; o mutirão da laje não chega a quem já tem R$ 250 mil.
 - **O cargo leva o seu tempo** (`regras.ts › tempoNoCargo`, I-489): a chance de promoção cresce com os anos no cargo; 44 cenas de ofício ganharam o cargo máximo (`nivel`); a demissão da escola e do hospital tem texto próprio.
+- **Cada marco do grupo destrava uma história** (I-498): o hospital que fecha antes do turno da noite e a carta de quem ficou pequeno no mesmo ramo.
 - **A aposentadoria sai da vida inteira de trabalho** (`campos.ts › mediaDosSalarios`, I-497), e não do último salário. O golpe do gerente leva no máximo quatro anos de renda, e a amiga que ficou rica fica rica de verdade.
 - **Quem confessa devolve o que levou** (`escala.ts`, `dike.ts`, I-496): era R$ 15 mil para uma propina de R$ 1,5 milhão. Quem tem cargo confessa na tribuna.
 - **O marco do grupo conta a história dele** (`lugar.ts`, I-496): mil funcionários, dez mil, o crachá em outra língua e o real de cada mil agendam a cena, com o marco de causa.
