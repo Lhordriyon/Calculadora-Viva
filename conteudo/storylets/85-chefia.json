@@ -1,0 +1,481 @@
+[
+  {
+    "id": "a_cadeira_da_chefia",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "ator": [
+      "colega"
+    ],
+    "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      },
+      "semMarcas": [
+        "ficou_no_oficio"
+      ]
+    },
+    "texto": "A vaga de chefe abriu na terça. Na quarta te chamaram num canto: é sua, se você quiser. {ator}, que trabalha do seu lado, também queria, e já sabe quem foi chamad{o|a}.",
+    "resumo": "ouviu que a vaga de chefe podia ser sua",
+    "escolhas": [
+      {
+        "texto": "Aceitar a vaga",
+        "resumo": "aceitou a vaga de chefe",
+        "resultado": {
+          "texto": "O cargo agora é de {cargo}. O salário subiu, e o almoço ficou mais curto: quando você chega, a conversa da mesa muda de assunto.",
+          "efeitos": {
+            "subirDeCargo": true,
+            "saude": -1,
+            "ator.magoa": 8,
+            "ator.vinculo": -4,
+            "agendar": [
+              {
+                "evento": "o_nome_na_lista",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Indicar {ator} no seu lugar",
+        "resumo": "indicou {ator.quem} para a vaga de chefe",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você disse o nome {ator:dele|dela} antes de pensar duas vezes. Na segunda, {ator} mudou de mesa e levou a sua caneca, por engano ou de lembrança.",
+          "efeitos": {
+            "ator.vinculo": 14,
+            "ator.confianca": 14,
+            "eu.nome_no_oficio": 4,
+            "marcas": [
+              "ficou_no_oficio"
+            ],
+            "colega": "vira_chefe",
+            "agendar": [
+              {
+                "evento": "quem_voce_indicou",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ficar no ofício e pedir aumento",
+        "resumo": "ficou no ofício e não quis ser chefe",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você disse que manda bem no trabalho e mal em gente. Acharam graça e deram um aumento para você não sair. Quem veio de fora para a vaga pediu que você explicasse tudo.",
+          "efeitos": {
+            "rendaFator": 1.08,
+            "eu.nome_no_oficio": 14,
+            "felicidade": 2,
+            "marcas": [
+              "ficou_no_oficio"
+            ],
+            "agendar": [
+              {
+                "evento": "quem_aprende_com_voce",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_na_lista",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "ator": [
+      "colega"
+    ],
+    "condicoes": {
+      "nivel": {
+        "min": 1
+      },
+      "eu.tem_chefe": {
+        "min": 1
+      }
+    },
+    "texto": "Veio de cima: a sua equipe perde uma pessoa até sexta. O nome mais barato de cortar é o de {ator}, que comia do seu lado antes de você virar chefe.",
+    "resumo": "teve de cortar alguém da equipe",
+    "escolhas": [
+      {
+        "texto": "Cortar {ator}",
+        "resumo": "mandou embora {ator.quem}",
+        "resultado": {
+          "texto": "Você falou olhando para a mesa. {ator} agradeceu, o que foi pior, e saiu com uma caixa de papelão e a planta da janela.",
+          "efeitos": {
+            "felicidade": -4,
+            "colega": "sai",
+            "agendar": [
+              {
+                "evento": "do_outro_lado_da_mesa",
+                "em": [
+                  3,
+                  7
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Oferecer uma parte do seu salário",
+        "resumo": "cortou do próprio salário para não mandar ninguém embora",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Acharam a conta estranha e aceitaram. A equipe soube na mesma tarde, e o café passou a chegar na sua mesa sem ninguém pedir.",
+          "efeitos": {
+            "rendaFator": 0.9,
+            "ator.vinculo": 14,
+            "ator.confianca": 10,
+            "eu.nome_no_oficio": 5,
+            "agendar": [
+              {
+                "evento": "a_equipe_que_ficou",
+                "em": [
+                  3,
+                  7
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Cortar quem reclama menos",
+        "resumo": "mandou embora quem menos reclamava",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Saiu quem não ia fazer cena. Na reunião, você disse “critério técnico”, e a equipe inteira olhou para a mesma cadeira.",
+          "efeitos": {
+            "felicidade": -2,
+            "ator.confianca": -10,
+            "ator.magoa": 6,
+            "eu.nome_no_oficio": -5,
+            "agendar": [
+              {
+                "evento": "do_outro_lado_da_mesa",
+                "em": [
+                  3,
+                  7
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "do_outro_lado_da_mesa",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      }
+    },
+    "texto": "Faz {faz} que alguém saiu da sua equipe com uma caixa de papelão. Hoje essa pessoa está do outro lado da mesa, com uma caneta: é ela quem assina, ou não, o que você veio pedir.",
+    "resumo": "reencontrou quem tinha mandado embora, do outro lado da mesa",
+    "escolhas": [
+      {
+        "texto": "Pedir desculpas antes do pedido",
+        "resumo": "pediu desculpas a quem tinha mandado embora",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "“Eu teria feito igual”, ouviu você. A assinatura saiu torta, mas saiu, e vocês respiraram ao mesmo tempo.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "felicidade": 4
+          }
+        },
+        "fracasso": {
+          "texto": "“Desculpa aceita”, ouviu você. O papel voltou na segunda, com um não de três letras e nenhuma explicação.",
+          "efeitos": {
+            "eu.nome_no_oficio": -3,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Fingir que não reconheceu",
+        "resumo": "fingiu não reconhecer quem tinha mandado embora",
+        "costume": "calado",
+        "resultado": {
+          "texto": "“A gente se conhece”, disse a pessoa, e disse de onde, com data. O pedido foi negado com muita educação e o seu nome completo.",
+          "efeitos": {
+            "eu.nome_no_oficio": -8,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Mandar outra pessoa no seu lugar",
+        "resumo": "mandou outra pessoa encarar quem tinha mandado embora",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Foi alguém novo, que não sabia de nada, e voltou com o papel assinado. Perguntaram por que não foi você, e a resposta demorou um segundo a mais.",
+          "efeitos": {
+            "chefe.confianca": -6,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_equipe_que_ficou",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      }
+    },
+    "texto": "Chegou um recado de alguém que era da sua equipe no ano em que o corte saiu do seu salário, há {faz}. Hoje essa pessoa escolhe quem contratar, e o primeiro nome da lista dela é o seu.",
+    "resumo": "foi lembrad{o|a} por alguém que não deixou cair",
+    "escolhas": [
+      {
+        "texto": "Ir trabalhar com ela",
+        "resumo": "foi trabalhar com quem não tinha deixado cair",
+        "resultado": {
+          "texto": "Mesmo ofício, outra porta. No primeiro dia, já sabiam a história do corte, em três versões, todas melhores do que a verdade.",
+          "efeitos": {
+            "rendaFator": 1.2,
+            "eu.nome_no_oficio": 6,
+            "felicidade": 2,
+            "colega": "sai"
+          }
+        }
+      },
+      {
+        "texto": "Contar para a sua chefia",
+        "resumo": "usou o convite para pedir aumento",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Descobriram em dois dias que havia verba. Faltava só alguém de fora querer você.",
+          "efeitos": {
+            "rendaFator": 1.12,
+            "felicidade": 2
+          }
+        },
+        "fracasso": {
+          "texto": "Ouviu parabéns e um tapinha no ombro. A vaga de lá foi para outra pessoa na sexta.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Indicar alguém da equipe de agora",
+        "resumo": "indicou alguém da equipe para a vaga boa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você mandou o nome de quem precisava mais. Meses depois, ganhou um cartão com a letra de uma criança que você não conhece.",
+          "efeitos": {
+            "eu.nome_no_oficio": 8,
+            "felicidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_voce_indicou",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "chefe"
+    ],
+    "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      },
+      "marcas": [
+        "ficou_no_oficio"
+      ]
+    },
+    "texto": "{ator} é chefe desde que você disse o nome {ator:dele|dela} no lugar do seu, há {faz}. Abriu outra vaga do mesmo tamanho, e {ator} parou do seu lado sem dizer nada, esperando você dizer.",
+    "resumo": "viu {ator.quem}, que tinha indicado, abrir outra vaga",
+    "escolhas": [
+      {
+        "texto": "Pedir a vaga",
+        "resumo": "pediu a vaga a {ator.quem}, que tinha indicado",
+        "teste": {
+          "decide": "favor",
+          "ajuste": 0.5
+        },
+        "sucesso": {
+          "texto": "{ator} topou, {porque}. O seu cargo agora é de {cargo}, e a caneca voltou para a sua mesa.",
+          "efeitos": {
+            "subirDeCargo": true,
+            "removerMarcas": [
+              "ficou_no_oficio"
+            ],
+            "felicidade": 4
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que não dava, {porque}. Vocês almoçaram separados até quinta.",
+          "efeitos": {
+            "ator.vinculo": -6,
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que está bem onde está",
+        "resumo": "disse a {ator.quem} que estava bem no ofício",
+        "costume": "firme",
+        "resultado": {
+          "texto": "{ator} riu, aliviad{ator:o|a}. A vaga foi para quem queria, e o serviço difícil continuou chegando primeiro na sua mão, com pedido de por favor.",
+          "efeitos": {
+            "eu.nome_no_oficio": 6,
+            "ator.vinculo": 4,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Trocar a vaga por um aumento",
+        "resumo": "cobrou de {ator.quem} a indicação, em dinheiro",
+        "resultado": {
+          "texto": "O aumento veio no mês seguinte. O bom-dia de {ator} também mudou de valor.",
+          "efeitos": {
+            "rendaFator": 1.1,
+            "ator.magoa": 10,
+            "ator.confianca": -8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_aprende_com_voce",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      }
+    },
+    "texto": "Mandaram alguém de dezenove anos aprender com você, porque aqui ninguém faz esse serviço como {nome}. Trouxe caderno. Pergunta o porquê de tudo, e às vezes você não sabe.",
+    "resumo": "recebeu alguém de dezenove anos para ensinar",
+    "escolhas": [
+      {
+        "texto": "Ensinar do jeito demorado",
+        "resumo": "ensinou o ofício do jeito demorado",
+        "costume": "presente",
+        "resultado": {
+          "texto": "O serviço atrasou três semanas e depois nunca mais. No caderno, as suas frases vinham com data, como se fossem importantes.",
+          "efeitos": {
+            "saude": -1,
+            "eu.nome_no_oficio": 9,
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "o_caderno_de_volta",
+                "em": [
+                  6,
+                  12
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ensinar só o que cai no serviço",
+        "resumo": "ensinou só o que caía no serviço",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Em um mês, dava conta de tudo o que era igual. No primeiro caso diferente, o caderno não tinha a página, e te chamaram em casa.",
+          "efeitos": {
+            "eu.nome_no_oficio": 3,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que aprender é olhando",
+        "resumo": "mandou aprender olhando",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Olhou por duas semanas e pediu para trocar de setor. O caderno ficou na gaveta, com uma página escrita e o seu nome com ponto de interrogação.",
+          "efeitos": {
+            "eu.nome_no_oficio": -5,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_caderno_de_volta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": {},
+    "texto": "Faz {faz} que alguém de dezenove anos anotava o que você dizia. O caderno voltou hoje, passado a limpo, com capa dura e o seu nome na primeira página. É com ele que ensinam quem chega.",
+    "resumo": "recebeu de volta o caderno de quem aprendeu com você",
+    "escolhas": [
+      {
+        "texto": "Corrigir a página doze",
+        "resumo": "corrigiu a página doze do próprio caderno",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Você nunca disse aquilo. Ou disse, numa sexta. Riscou, escreveu do lado e devolveu; a edição nova saiu com a correção e um agradecimento.",
+          "efeitos": {
+            "inteligencia": 1,
+            "felicidade": 4,
+            "eu.nome_no_oficio": 6
+          }
+        }
+      },
+      {
+        "texto": "Guardar um na estante de casa",
+        "resumo": "guardou em casa o caderno com o seu nome",
+        "resultado": {
+          "texto": "Ficou entre o dicionário e o livro de receitas. Toda visita que passa a mão na lombada pergunta, e você finge que não esperava a pergunta.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Perguntar quanto rende o caderno",
+        "resumo": "cobrou pelo caderno que ensina o ofício",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Rendia, e ninguém tinha pensado em dividir. Dividiram. O cartão de fim de ano, que vinha à mão, passou a vir impresso.",
+          "efeitos": {
+            "dinheiro": 9000,
+            "eu.nome_no_oficio": -4
+          }
+        }
+      }
+    ]
+  }
+]

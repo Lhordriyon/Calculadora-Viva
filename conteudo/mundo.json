@@ -2889,7 +2889,7 @@
       "chance": 0.75,
       "talento": "aparencia",
       "salario": [24000, 96000],
-      "cargos": ["vendedor|vendedora", "vendedor do mês|vendedora do mês", "gerente de loja", "gerente regional"],
+      "chefia": 2, "cargos": ["vendedor|vendedora", "vendedor do mês|vendedora do mês", "gerente de loja", "gerente regional"],
       "promocao": 0.17, "eras": [1, 0.85, 0.85, 0.7, 0.7, 0.7]
     },
     {
@@ -2900,7 +2900,7 @@
       "chance": 0.8,
       "talento": "aparencia",
       "salario": [22000, 50000],
-      "cargos": ["garçom|garçonete", "garçom de restaurante caro|garçonete de restaurante caro", "maître"],
+      "chefia": 2, "cargos": ["garçom|garçonete", "garçom de restaurante caro|garçonete de restaurante caro", "maître"],
       "promocao": 0.12
     },
     {
@@ -2912,7 +2912,7 @@
       "chance": 0.8,
       "talento": "saude",
       "salario": [30000, 96000],
-      "cargos": ["ajudante", "pedreiro|pedreira", "mestre de obras", "empreiteiro|empreiteira"],
+      "chefia": 2, "cargos": ["ajudante", "pedreiro|pedreira", "mestre de obras", "empreiteiro|empreiteira"],
       "promocao": 0.15
     },
     {
@@ -2924,7 +2924,7 @@
       "chance": 0.7,
       "talento": "inteligencia",
       "salario": [26000, 72000],
-      "cargos": ["auxiliar de cozinha", "cozinheiro|cozinheira", "chefe de cozinha"],
+      "chefia": 2, "cargos": ["auxiliar de cozinha", "cozinheiro|cozinheira", "chefe de cozinha"],
       "promocao": 0.15, "eras": [1, 1, 1, 1, 1.1, 1.1]
     },
     {
@@ -2935,7 +2935,7 @@
       "chance": 0.9,
       "talento": "inteligencia",
       "salario": [20000, 36000],
-      "cargos": ["atendente", "supervisor de turno|supervisora de turno"],
+      "chefia": 1, "cargos": ["atendente", "supervisor de turno|supervisora de turno"],
       "promocao": 0.12, "eras": [1, 0.35, 0.3, 0.25, 0.2, 0.2]
     },
     {
@@ -2947,7 +2947,7 @@
       "chance": 0.85,
       "talento": "saude",
       "salario": [20000, 46000],
-      "cargos": ["safrista", "tratorista", "capataz"],
+      "chefia": 2, "cargos": ["safrista", "tratorista", "capataz"],
       "promocao": 0.1, "eras": [1, 0.9, 0.8, 0.6, 0.5, 0.5]
     },
     {
@@ -2958,7 +2958,7 @@
       "chance": 0.7,
       "talento": "saude",
       "salario": [30000, 72000],
-      "cargos": [
+      "chefia": 2, "cargos": [
         "operador de linha|operadora de linha",
         "operador líder|operadora líder",
         "supervisor de produção|supervisora de produção"
@@ -2974,7 +2974,7 @@
       "chance": 0.75,
       "talento": "saude",
       "salario": [28000, 56000],
-      "cargos": ["vigilante", "chefe de segurança"],
+      "chefia": 1, "cargos": ["vigilante", "chefe de segurança"],
       "promocao": 0.1
     },
     {
@@ -3048,7 +3048,7 @@
       "chance": 0.35,
       "talento": "saude",
       "salario": [60000, 180000],
-      "cargos": ["soldado", "cabo", "sargento", "tenente", "capitão|capitã"],
+      "chefia": 2, "cargos": ["soldado", "cabo", "sargento", "tenente", "capitão|capitã"],
       "promocao": 0.14,
       "estavel": true,
       "idade": [18, 35]
@@ -3062,7 +3062,7 @@
       "chance": 0.3,
       "talento": "saude",
       "salario": [62000, 170000],
-      "cargos": ["soldado", "cabo", "sargento", "tenente"],
+      "chefia": 2, "cargos": ["soldado", "cabo", "sargento", "tenente"],
       "promocao": 0.12,
       "estavel": true,
       "idade": [18, 30]
@@ -3076,7 +3076,7 @@
       "chance": 0.45,
       "talento": "saude",
       "salario": [40000, 320000],
-      "cargos": ["recruta", "cabo", "sargento", "tenente", "coronel", "general"],
+      "chefia": 2, "cargos": ["recruta", "cabo", "sargento", "tenente", "coronel", "general"],
       "promocao": 0.12,
       "estavel": true,
       "idade": [17, 30],
@@ -3091,7 +3091,7 @@
       "chance": 0.25,
       "talento": "inteligencia",
       "salario": [55000, 220000],
-      "cargos": [
+      "chefia": 2, "cargos": [
         "analista",
         "analista sênior",
         "coordenador|coordenadora",
@@ -3110,7 +3110,7 @@
       "chance": 0.65,
       "talento": "inteligencia",
       "salario": [42000, 130000],
-      "cargos": [
+      "chefia": 2, "cargos": [
         "professor substituto|professora substituta",
         "professor efetivo|professora efetiva",
         "coordenador pedagógico|coordenadora pedagógica",
@@ -3146,7 +3146,7 @@
       "chance": 0.6,
       "talento": "inteligencia",
       "salario": [55000, 160000],
-      "cargos": ["enfermeiro|enfermeira", "enfermeiro-chefe|enfermeira-chefe", "gerente de enfermagem"],
+      "chefia": 1, "cargos": ["enfermeiro|enfermeira", "enfermeiro-chefe|enfermeira-chefe", "gerente de enfermagem"],
       "promocao": 0.12, "eras": [1, 1, 1.3, 1.3, 1.3, 1.3]
     },
     {
@@ -3158,7 +3158,7 @@
       "chance": 0.45,
       "talento": "inteligencia",
       "salario": [96000, 840000],
-      "cargos": ["residente", "plantonista", "especialista", "chefe de equipe", "diretor clínico|diretora clínica"],
+      "chefia": 3, "cargos": ["residente", "plantonista", "especialista", "chefe de equipe", "diretor clínico|diretora clínica"],
       "promocao": 0.18
     },
     {
@@ -3182,7 +3182,7 @@
       "chance": 0.55,
       "talento": "inteligencia",
       "salario": [48000, 240000],
-      "cargos": [
+      "chefia": 2, "cargos": [
         "psicólogo|psicóloga",
         "psicólogo de agenda cheia|psicóloga de agenda cheia",
         "supervisor clínico|supervisora clínica"
@@ -3229,7 +3229,7 @@
       "chance": 0.2,
       "talento": "inteligencia",
       "salario": [240000, 420000],
-      "cargos": ["delegado|delegada", "delegado regional|delegada regional", "chefe da polícia civil"],
+      "chefia": 2, "cargos": ["delegado|delegada", "delegado regional|delegada regional", "chefe da polícia civil"],
       "promocao": 0.1,
       "estavel": true
     },
@@ -3243,7 +3243,7 @@
       "chance": 0.12,
       "talento": "inteligencia",
       "salario": [250000, 520000],
-      "cargos": [
+      "chefia": 3, "cargos": [
         "terceiro-secretário|terceira-secretária",
         "conselheiro|conselheira",
         "ministro|ministra",
@@ -3261,7 +3261,7 @@
       "chance": 0.55,
       "talento": "inteligencia",
       "salario": [90000, 480000],
-      "cargos": [
+      "chefia": 3, "cargos": [
         "engenheiro trainee|engenheira trainee",
         "engenheiro pleno|engenheira plena",
         "engenheiro sênior|engenheira sênior",
@@ -3296,7 +3296,7 @@
       "chance": 0.5,
       "talento": "inteligencia",
       "salario": [60000, 720000],
-      "cargos": [
+      "chefia": 3, "cargos": [
         "programador júnior|programadora júnior",
         "programador pleno|programadora plena",
         "programador sênior|programadora sênior",
@@ -3318,7 +3318,7 @@
       "chance": 0.35,
       "talento": "inteligencia",
       "salario": [110000, 800000],
-      "cargos": [
+      "chefia": 2, "cargos": [
         "cientista de dados júnior",
         "cientista de dados",
         "líder de dados",
@@ -3369,7 +3369,7 @@
       "chance": 0.55,
       "talento": "inteligencia",
       "salario": [55000, 260000],
-      "cargos": ["caixa", "gerente de contas", "gerente de agência", "superintendente regional"],
+      "chefia": 2, "cargos": ["caixa", "gerente de contas", "gerente de agência", "superintendente regional"],
       "promocao": 0.13, "eras": [1, 0.5, 0.45, 0.4, 0.35, 0.35]
     },
     {
@@ -3395,7 +3395,7 @@
       "chance": 0.5,
       "talento": "inteligencia",
       "salario": [55000, 500000],
-      "cargos": ["redator|redatora", "diretor de criação|diretora de criação", "dono de agência|dona de agência"],
+      "chefia": 1, "cargos": ["redator|redatora", "diretor de criação|diretora de criação", "dono de agência|dona de agência"],
       "promocao": 0.14, "eras": [1, 0.7, 0.7, 0.7, 0.7, 0.7]
     },
     {
@@ -3419,7 +3419,7 @@
       "chance": 0.55,
       "talento": "inteligencia",
       "salario": [80000, 400000],
-      "cargos": [
+      "chefia": 2, "cargos": [
         "agrônomo de campo|agrônoma de campo",
         "consultor do agro|consultora do agro",
         "gerente de fazenda grande"
@@ -3435,7 +3435,7 @@
       "chance": 0.4,
       "talento": "inteligencia",
       "salario": [100000, 660000],
-      "cargos": ["copiloto", "comandante", "comandante de voo internacional", "chefe de pilotos"],
+      "chefia": 3, "cargos": ["copiloto", "comandante", "comandante de voo internacional", "chefe de pilotos"],
       "promocao": 0.14, "eras": [1, 1, 1, 0.9, 0.8, 1.6]
     },
     {
@@ -3600,11 +3600,11 @@
     {"id": "treinador_de_maquinas", "nome": "treinador de máquinas|treinadora de máquinas", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 50}, "pais.epoca": {"min": 1}}, "area": ["tecnologia", "engenharia"],
       "exige": "inteligência 50 e a época das máquinas que respondem", "chance": 0.5, "talento": "inteligencia", "salario": [44000, 240000], "cargos": ["anotador|anotadora", "treinador de máquinas|treinadora de máquinas", "auditor de máquinas|auditora de máquinas"], "promocao": 0.15},
     {"id": "tecnico_de_proteses", "nome": "técnico de próteses|técnica de próteses", "setor": "saude", "requisitos": {"inteligencia": {"min": 48}, "pais.epoca": {"min": 2}}, "area": ["saude", "engenharia"],
-      "exige": "inteligência 48 e a época do corpo consertado", "chance": 0.55, "talento": "inteligencia", "salario": [50000, 200000], "cargos": ["ajustador de próteses|ajustadora de próteses", "técnico de próteses|técnica de próteses", "chefe da oficina de corpos"], "promocao": 0.14},
+      "exige": "inteligência 48 e a época do corpo consertado", "chance": 0.55, "talento": "inteligencia", "salario": [50000, 200000], "chefia": 2, "cargos": ["ajustador de próteses|ajustadora de próteses", "técnico de próteses|técnica de próteses", "chefe da oficina de corpos"], "promocao": 0.14},
     {"id": "mecanico_de_baterias", "nome": "mecânico de baterias|mecânica de baterias", "setor": "industria", "requisitos": {"saude": {"min": 45}, "pais.epoca": {"min": 3}}, "exige": "saúde 45 e a época da luz barata", "chance": 0.65, "talento": "saude", "salario": [40000, 130000], "cargos": ["ajudante de bateria", "mecânico de baterias|mecânica de baterias", "dono da estação de troca|dona da estação de troca"], "promocao": 0.14},
-    {"id": "zelador_de_rua", "nome": "zelador de rua|zeladora de rua", "setor": "servicos", "requisitos": {"pais.epoca": {"min": 4}}, "exige": "a época das ruas quietas", "chance": 0.9, "talento": "aparencia", "salario": [34000, 96000], "cargos": ["zelador de rua|zeladora de rua", "zelador de praça|zeladora de praça", "coordenador do bairro|coordenadora do bairro"], "promocao": 0.13},
+    {"id": "zelador_de_rua", "nome": "zelador de rua|zeladora de rua", "setor": "servicos", "requisitos": {"pais.epoca": {"min": 4}}, "exige": "a época das ruas quietas", "chance": 0.9, "talento": "aparencia", "salario": [34000, 96000], "chefia": 2, "cargos": ["zelador de rua|zeladora de rua", "zelador de praça|zeladora de praça", "coordenador do bairro|coordenadora do bairro"], "promocao": 0.13},
     {"id": "tecnico_de_orbita", "nome": "técnico de órbita|técnica de órbita", "setor": "tecnologia", "requisitos": {"inteligencia": {"min": 52}, "saude": {"min": 50}, "pais.epoca": {"min": 5}}, "area": ["engenharia", "tecnologia"],
-      "exige": "inteligência 52, saúde 50 e a época do céu habitado", "chance": 0.75, "talento": "inteligencia", "salario": [120000, 560000], "cargos": ["aprendiz de órbita", "técnico de órbita|técnica de órbita", "chefe de estação"], "promocao": 0.12}
+      "exige": "inteligência 52, saúde 50 e a época do céu habitado", "chance": 0.75, "talento": "inteligencia", "salario": [120000, 560000], "chefia": 2, "cargos": ["aprendiz de órbita", "técnico de órbita|técnica de órbita", "chefe de estação"], "promocao": 0.12}
   ],
   "inventos": [
     { "desde": 2005, "exato": true, "nomes": ["A Nuvem", "Nuvem"] },

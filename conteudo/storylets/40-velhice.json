@@ -104,7 +104,7 @@
         "resultado": {
           "texto": "Você disse que vai parar \"daqui a pouco\". {aposta}",
           "repete": "{de_novo}",
-          "efeitos": { "felicidade": -1, "inteligencia": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_mesa_do_canto", "em": [2, 4] }], "felicidade": -1, "inteligencia": 1 }
         }
       }
     ]
@@ -303,7 +303,7 @@
         "sucesso": {
           "texto": "Ninguém viu. Você jura que foi charme.",
           "resumo": "levou um tombo e disfarçou com charme",
-          "efeitos": { "felicidade": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_queda_que_viram", "em": [1, 3] }], "felicidade": 1 }
         },
         "fracasso": {
           "texto": "Quebrou o fêmur. A recuperação foi longa e cheia de novela.",
@@ -328,7 +328,7 @@
         "bloqueio": "você não tem filhos",
         "resultado": {
           "texto": "Você assinou o testamento e ligou para {filho} só para ouvir a voz.",
-          "efeitos": { "felicidade": 3 }
+          "efeitos": { "agendar": [{ "evento": "o_papel_do_cartorio", "em": [1, 4], "sobre": "filho" }], "eu.testamento": {"definir": "filho"}, "felicidade": 3 }
         }
       },
       {
@@ -361,7 +361,7 @@
         "resumo": "fez um discurso de quarenta minutos nos oitenta anos",
         "resultado": {
           "texto": "Você falou por quarenta minutos. Riram, choraram e cochilaram, nessa ordem.",
-          "efeitos": { "felicidade": 5 }
+          "efeitos": { "agendar": [{ "evento": "a_pagina_vinte_e_seis", "em": [1, 3] }], "felicidade": 5 }
         }
       },
       {

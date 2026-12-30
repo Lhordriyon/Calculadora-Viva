@@ -210,6 +210,18 @@ export function causasDe(cond: Condicoes | undefined, e: EstadoVida, ator?: stri
     const posse = entradaQueDefiniu(e, 'eu', 'cargo');
     if (posse !== null && !causas.includes(posse)) causas.push(posse);
   }
+  // Ler o ofício, o curso ou o degrau é consultar a porta por onde se entrou: a noite da enfermeira descende da seleção em
+  // que ela passou, e a cena de quem manda, da promoção (I-531).
+  for (const [campo, pedido] of [['carreira', cond.carreira ?? cond['eu.carreira']], ['curso', cond.curso ?? cond['eu.curso']]] as const) {
+    if (pedido === undefined || pedido === '' || pedido === false) continue;
+    const porta = entradaQueDefiniu(e, 'eu', campo);
+    if (porta !== null && !causas.includes(porta)) causas.push(porta);
+  }
+  const degrau = cond['nivel'] ?? cond['eu.nivel'];
+  if (degrau && typeof degrau === 'object' && !Array.isArray(degrau) && (degrau.min ?? 0) > 0) {
+    const subida = entradaQueDecidiu(e, 'eu.nivel');
+    if (subida !== null && !causas.includes(subida)) causas.push(subida);
+  }
   // Ler uma política é consultar quem a decidiu: o que acontece com ela em vigor descende da posse ou da reforma que a pôs ali.
   for (const k of Object.keys(cond)) {
     if (!k.startsWith('pais.pol_')) continue;

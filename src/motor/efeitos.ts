@@ -23,10 +23,10 @@ import { decidirNoNegocio, valorNaEmpresa } from './negocio.ts';
 import { cabeAVista } from './bolso.ts';
 import type { Efeitos, Storylet } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, perder, somar, somarQualidade } from './livro.ts';
-import { criarPersonagem, morrerPersonagem, promover } from './pessoas.ts';
+import { colegaViraChefe, criarPersonagem, morrerPersonagem, partir, promover } from './pessoas.ts';
 import { abrirPromissoria, fecharPromissoria, pagarPromissoria, promissoriasCom, prorrogarPromissoria } from './promissorias.ts';
 import { inteiro } from './rng.ts';
-import { empregarPorEfeito, noGenero } from './carreira.ts';
+import { empregarPorEfeito, noGenero, subirDeCargo } from './carreira.ts';
 import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
 import { magoaQueDoi } from './regras.ts';
 
@@ -304,6 +304,20 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.legado) definirNumero(e, reg, 'pais', `via_${ef.legado.id}`, ef.legado.via + 1);
   if (ef.passarSonho) passarSonho(e, c, reg);
   if (ef.largarSonhoHerdado) largarSonhoHerdado(e, c, reg);
+  if (ef.subirDeCargo) {
+    const subiu = subirDeCargo(e, c, reg);
+    if (subiu) (ctx.textos ??= {})['cargo'] = subiu.cargo;
+  }
+  if (ef.colega === 'vira_chefe') {
+    colegaViraChefe(e, reg);
+    // É a mesma pessoa no papel novo: dali em diante, o texto e o que se agenda falam dela como chefe.
+    if (ator === 'colega') (ctx.criados ??= {})['ator'] = 'chefe';
+  } else if (ef.colega === 'sai') {
+    // Quem saiu deixa o papel vazio, e o desfecho ainda fala dessa pessoa.
+    const quem = e.entidades['colega'];
+    if (quem && ator === 'colega') ctx.textos = { ...ctx.textos, ator: quem.nome, 'ator.quem': quem.nome };
+    partir(e, 'colega', reg);
+  }
   if (ef.promover) {
     const de = ef.promover.de === 'ator' ? (ator ?? 'ator') : ef.promover.de;
     const quem = e.entidades[de];
@@ -312,7 +326,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     if (ef.promover.de === 'ator' && quem && e.entidades[ef.promover.para] === quem) (ctx.criados ??= {})['ator'] = ef.promover.para;
   }
   // O que se agenda junto com o nascimento de um filho (a adolescência, a formatura) é sobre esse filho.
-  const sobre = ctx.criados?.['filho'] ?? ator;
+  // O colega que virou chefe é a mesma pessoa, noutro papel; o que saiu do trabalho deixa o papel para outro, e a cena de depois não é sobre ele.
+  const sobre = ctx.criados?.['filho'] ?? (ef.colega === 'vira_chefe' ? 'chefe' : ef.colega === 'sai' ? undefined : ator);
   for (const ag of ef.agendar ?? []) {
     const anos = typeof ag.em === 'number' ? ag.em : inteiro(e.rng, ag.em[0], ag.em[1]);
     const quem = ag.sobre ?? sobre;

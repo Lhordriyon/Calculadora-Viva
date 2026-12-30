@@ -1,4 +1,8 @@
 {
+  "joelho_ruim": { "porAno": { "saude": -0.2 } },
+  "operou_catarata": { "porAno": { "saude": 0.15 } },
+  "mora_na_praia": { "porAno": { "felicidade": 0.5, "saude": 0.1 } },
+  "aposentadoria_ativa": { "porAno": { "felicidade": 0.5, "saude": 0.2 } },
   "culpa_do_oficio": { "porAno": { "felicidade": -0.3 }, "epitafio": "Acertou quase sempre no trabalho, e só falava da vez em que errou." },
   "casa_nova": { "epitafio": "Foi criad{o|a} por quem podia ter dito não, e passou a vida devolvendo." },
   "soube_a_fome": { "epitafio": "Nunca deixou ninguém sair da sua casa sem comer, nem o carteiro." },

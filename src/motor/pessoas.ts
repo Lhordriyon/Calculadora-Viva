@@ -154,6 +154,14 @@ export function levarParaAEmpresa(e: EstadoVida, de: string, para: 'rival' | 'ge
   chegar(e, para, novo, reg);
 }
 
+/** O colega fica com a vaga de chefe (I-530): a mesma pessoa, com a memória dela, no lugar de quem mandava até ontem. */
+export function colegaViraChefe(e: EstadoVida, reg: Mudanca[]): void {
+  const antes = e.entidades['colega'];
+  if (!antes || antes.vivo === false) return;
+  partir(e, 'chefe', reg);
+  moverPessoa(e, 'colega', 'chefe', reg);
+}
+
 /** Alguém chega à vida num papel (o colega e o chefe do emprego novo), com número e ocupação, e tudo no livro. */
 export function chegar(e: EstadoVida, papel: string, en: Entidade, reg: Mudanca[]): void {
   ocuparPapel(e, papel, en, reg);

@@ -176,6 +176,10 @@ const EFEITOS_FIXOS = {
    * cenas. Numa lista, vale a primeira cujos requisitos a pessoa cumpre (a última, se nenhuma). Sem `renda`, o salário é o do primeiro cargo.
    */
   emprego: z.union([id, z.array(id).min(2)]).optional(),
+  /** Sobe um cargo na profissão, com o salário dele ({cargo} no texto): a chefia aceita (carreira.ts › subirDeCargo). */
+  subirDeCargo: z.literal(true).optional(),
+  /** Quem divide a mesa com você: fica com a vaga e passa a ser a chefia, ou sai do trabalho. */
+  colega: z.enum(['vira_chefe', 'sai']).optional(),
   custo: Ajuste.optional(),
   /** Soma ao custo anual uma fração do patrimônio de agora (o padrão de vida que sobe com o que se tem). */
   custoDoPatrimonio: z.number().gt(0).max(0.2).optional(),
@@ -926,6 +930,8 @@ export const DefCarreira = z.strictObject({
   /** Salário anual no primeiro e no último cargo (reais de hoje). */
   salario: Intervalo,
   cargos: z.array(TextoGenero).min(2).max(6),
+  /** O cargo em que se passa a mandar em gente: a subida até ele é uma pergunta (a_cadeira_da_chefia), e não um sorteio (I-530). */
+  chefia: z.number().int().min(1).max(5).optional(),
   /** Quanto cada época multiplica as vagas deste ofício (eras.ts), da de 2026 em diante; a última vale dali para a frente. */
   eras: z.array(z.number().min(0.1).max(3)).min(2).optional(),
   /** Chance anual de subir de cargo (antes do talento). */

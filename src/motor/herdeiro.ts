@@ -144,9 +144,13 @@ export function motivoParaNaoOperarTestamento(e: EstadoVida, op: OperacaoTestame
 /** Quem deixa tudo para o bicho recebe a ligação do advogado (o storylet), a partir dos 25. */
 const HERANCA_DO_BICHO = 'o_bicho_herdeiro';
 const IDADE_DA_HERANCA_DO_BICHO = 25;
+/** O filho que leva tudo acha o papel anos depois, e os irmãos existem (I-532). */
+const PAPEL_NA_GAVETA = 'o_papel_do_cartorio';
 
 export function operarTestamento(e: EstadoVida, op: OperacaoTestamento, reg: Mudanca[], origem: number): { texto: string; resumo: string } {
   definirTexto(e, reg, 'eu', 'testamento', op.para);
+  // Outro testamento, outro papel na gaveta.
+  if (e.agenda.some((a) => a.evento === PAPEL_NA_GAVETA)) e.agenda = e.agenda.filter((a) => a.evento !== PAPEL_NA_GAVETA);
   const nome = (id: string): string => e.entidades[id]?.nome ?? '';
   switch (op.para) {
     case 'filho':
@@ -154,6 +158,7 @@ export function operarTestamento(e: EstadoVida, op: OperacaoTestamento, reg: Mud
     case 'filho3':
     case 'filho4': {
       const irmaos = filhosVivos(e).length - 1;
+      if (irmaos > 0 && !e.historico.some((h) => h.ref === PAPEL_NA_GAVETA)) e.agenda.push({ evento: PAPEL_NA_GAVETA, ano: e.ano + 2, origem, ator: op.para });
       const resto = irmaos > 0 ? ` ${irmaos === 1 ? 'O irmão fica' : 'Os irmãos ficam'} sem a parte da lei.` : '';
       return { texto: `Fez testamento: tudo para ${nome(op.para)}.${resto}`, resumo: `deixou tudo para ${nome(op.para)} em testamento` };
     }

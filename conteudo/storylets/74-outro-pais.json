@@ -11,8 +11,7 @@
         "resumo": "comemorou o primeiro ano em {cidade} com um jantar",
         "resultado": {
           "texto": "O feijão levou três horas e saiu quase igual. O quase fez todo mundo rir, e depois ficar quieto.",
-          "efeitos": {
-            "felicidade": 3.5,
+          "efeitos": { "agendar": [{ "evento": "o_almoco_de_sabado", "em": [1, 3] }], "felicidade": 3.5,
             "dinheiro": -200
           }
         }
@@ -47,8 +46,7 @@
         "resumo": "contou os dias para visitar o Brasil",
         "resultado": {
           "texto": "O calendário da cozinha tem um risco por dia. O risco virou desenho, e o desenho, uma casa com telhado de barro.",
-          "efeitos": {
-            "felicidade": -1.5,
+          "efeitos": { "agendar": [{ "evento": "a_passagem_no_calendario", "em": [1, 2], "sobre": "mae" }], "felicidade": -1.5,
             "mae.vinculo": 3,
             "amigo.vinculo": 2
           }
@@ -924,8 +922,7 @@
         "costume": "calado",
         "resultado": {
           "texto": "A resposta veio no ônibus, inteira, em duas línguas.",
-          "efeitos": {
-            "felicidade": -3
+          "efeitos": { "agendar": [{ "evento": "a_mesma_fila", "em": [2, 5] }], "felicidade": -3
           }
         }
       }
@@ -1363,8 +1360,7 @@
         "costume": "calado",
         "resultado": {
           "texto": "A caixinha venceu em agosto. A fé, não.",
-          "efeitos": {
-            "saude": -4,
+          "efeitos": { "agendar": [{ "evento": "a_pedra_que_ficou", "em": [1, 3] }], "saude": -4,
             "felicidade": 0.5
           }
         }
@@ -1398,8 +1394,7 @@
         "costume": "rua",
         "resultado": {
           "texto": "Agora é toda quarta. Ele traz o vinho e não entende o tutu, mas repete.",
-          "efeitos": {
-            "felicidade": 4,
+          "efeitos": { "agendar": [{ "evento": "a_chave_do_vizinho", "em": [2, 5] }], "felicidade": 4,
             "eu.popularidade": 2
           }
         }
@@ -1410,8 +1405,7 @@
         "costume": "presente",
         "resultado": {
           "texto": "Meia xícara, um dente de alho. Ele anotou \"dente\" e desenhou um dente.",
-          "efeitos": {
-            "felicidade": 3,
+          "efeitos": { "agendar": [{ "evento": "a_chave_do_vizinho", "em": [2, 5] }], "felicidade": 3,
             "inteligencia": 0.5
           }
         }
@@ -1664,9 +1658,8 @@
         },
         "bloqueio": "não há trabalho onde usar",
         "resultado": {
-          "texto": "Você mostrou na firma como faziam lá. Metade não serve aqui. A outra metade virou a sua promoção.",
-          "efeitos": {
-            "rendaFator": 1.12,
+          "texto": "Você mostrou na firma como faziam lá. Metade não serve aqui. A outra metade virou aumento.",
+          "efeitos": { "agendar": [{ "evento": "a_outra_metade", "em": [2, 4] }], "eu.nome_no_oficio": 8, "rendaFator": 1.12,
             "felicidade": 2,
             "inteligencia": 1
           }
@@ -1817,8 +1810,7 @@
         "costume": "cauteloso",
         "resultado": {
           "texto": "Em um ano o patrão era outro, e o colchão, de outro. O primo mandou foto da neve assim mesmo.",
-          "efeitos": {
-            "dinheiro": 3000,
+          "efeitos": { "agendar": [{ "evento": "a_foto_da_neve", "em": [3, 7] }], "dinheiro": 3000,
             "felicidade": -1
           }
         }
@@ -1828,8 +1820,7 @@
         "resumo": "recusou o convite para trabalhar fora",
         "resultado": {
           "texto": "\"Tá certo\", disse o primo, e perguntou do pessoal, da rua, do time. Perguntou tudo duas vezes.",
-          "efeitos": {
-            "felicidade": 1,
+          "efeitos": { "agendar": [{ "evento": "a_foto_da_neve", "em": [3, 7] }], "felicidade": 1,
             "inteligencia": 1
           }
         }

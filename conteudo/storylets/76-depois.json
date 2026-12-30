@@ -1,0 +1,696 @@
+[
+  {
+    "id": "o_almoco_de_sabado",
+    "onde": "fora",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Faz {faz} do jantar do feijão. Quem raspou a panela naquela noite voltou com uma proposta: um almoço brasileiro por mês, pago, na casa dela. A lista já tem dezoito nomes, e só quatro são brasileiros.",
+    "resumo": "recebeu proposta para cozinhar o feijão que deu certo",
+    "escolhas": [
+      {
+        "texto": "Cozinhar todo mês",
+        "resumo": "passou a cozinhar o almoço brasileiro todo mês",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "No terceiro mês, a fila saía pela porta. A farinha de mandioca subiu de preço no bairro inteiro, e a culpa era sua.",
+          "efeitos": {
+            "dinheiro": 6000,
+            "saude": -1,
+            "felicidade": 2,
+            "eu.popularidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Ensinar a receita e sentar à mesa",
+        "resumo": "ensinou o feijão a quem nunca viu o Brasil",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Erraram o ponto por dois meses. No terceiro, você comeu um feijão quase certo, feito por quem nunca viu o Brasil, e repetiu.",
+          "efeitos": {
+            "felicidade": 4.5,
+            "eu.popularidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que feijão é coisa de casa",
+        "resumo": "guardou o feijão para os de casa",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Continuou sendo só para quem você chama. A lista de dezoito nomes virou um almoço de batata, e nunca mais tocaram no assunto.",
+          "efeitos": {
+            "felicidade": 1.5,
+            "eu.popularidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_passagem_no_calendario",
+    "onde": "fora",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "mae"
+    ],
+    "texto": "O último risco do calendário caiu hoje, {faz} depois do primeiro. {ator} pergunta se a visita é este ano, com a voz de quem já varreu o quarto.",
+    "resumo": "ouviu {ator.quem} perguntar da visita prometida",
+    "escolhas": [
+      {
+        "texto": "Ir",
+        "resumo": "foi ver {ator.quem}, como tinha riscado no calendário",
+        "costume": "presente",
+        "resultado": {
+          "texto": "O quarto estava varrido, e o bolo, pronto desde a véspera. {ator} te achou magr{o|a} na chegada e na partida, depois de quinze dias comendo.",
+          "efeitos": {
+            "viagem": {
+              "longe": 1800
+            },
+            "ator.vinculo": 12,
+            "ator.confianca": 5,
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Pagar para {ator} vir",
+        "resumo": "trouxe {ator.quem} para ver onde você mora",
+        "costume": "presente",
+        "resultado": {
+          "texto": "{ator} trouxe goiabada, remédio e uma opinião sobre a sua cozinha. Chorou na volta. A goiabada durou até junho.",
+          "efeitos": {
+            "dinheiro": -6000,
+            "ator.vinculo": 14,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Deixar para o ano que vem",
+        "resumo": "adiou a visita a {ator.quem}",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "“Claro, tem o trabalho”, disse {ator}. No dia seguinte você comprou um calendário novo, e ele ficou sem nenhum risco.",
+          "efeitos": {
+            "ator.magoa": 9,
+            "ator.vinculo": -5,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_pedra_que_ficou",
+    "onde": "fora",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "A fisgada voltou, {faz} depois do remédio vencido, e desta vez não cabia em caixinha nenhuma. Na emergência, perguntaram desde quando. Você fez a conta em silêncio.",
+    "resumo": "viu voltar a dor que tinha tratado com remédio vencido",
+    "escolhas": [
+      {
+        "texto": "Dizer desde quando e internar",
+        "resumo": "internou lá fora para tratar a dor adiada",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Teria sido uma tarde. Foram onze dias, uma cirurgia e uma conta com vírgula no lugar errado, ou no lugar certo.",
+          "efeitos": {
+            "dinheiro": -15000,
+            "saude": 4,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Ir se tratar no Brasil",
+        "resumo": "foi ao Brasil tratar a dor adiada",
+        "resultado": {
+          "texto": "No posto do seu bairro antigo, você disse “fisgada”, e a enfermeira nem levantou os olhos: escreveu, e era isso mesmo.",
+          "efeitos": {
+            "viagem": {
+              "longe": 1800
+            },
+            "saude": 3,
+            "felicidade": 2,
+            "mae.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Sair antes de internar",
+        "resumo": "saiu do hospital antes de internar",
+        "teste": {
+          "chance": 0.35
+        },
+        "sucesso": {
+          "texto": "A pedra saiu sozinha, na madrugada de quinta. Você guardou num potinho, como prova de alguma coisa.",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": 2
+          }
+        },
+        "fracasso": {
+          "texto": "Voltou de ambulância no sábado. O mesmo plantonista abriu a mesma ficha e não disse nada, e isso foi o pior.",
+          "efeitos": {
+            "saude": -14,
+            "dinheiro": -9000,
+            "felicidade": -4
+          }
+        },
+        "costume": "risco"
+      }
+    ]
+  },
+  {
+    "id": "a_mesma_fila",
+    "onde": "fora",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "A mesma fila, {faz} depois. Um rapaz perguntou “de onde *mesmo*?”, e desta vez não era com você: era com uma moça que chegou há pouco e ainda procura as palavras.",
+    "resumo": "viu fazerem com outra pessoa a pergunta que tinha engolido",
+    "escolhas": [
+      {
+        "texto": "Responder por ela",
+        "resumo": "respondeu por quem ainda procurava as palavras",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você disse, nas duas línguas, tudo o que tinha ficado no ônibus da outra vez. Ela te esperou na calçada só para perguntar onde se compra feijão.",
+          "efeitos": {
+            "felicidade": 5.5,
+            "eu.popularidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Ir para o lado dela, sem dizer nada",
+        "resumo": "ficou ao lado de quem ouvia a pergunta",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você trocou de lugar na fila e ficou ali. A pergunta não teve resposta nem segunda vez.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Olhar para o chão",
+        "resumo": "olhou para o chão outra vez",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O chão daquela loja é cinza, com pintas pretas. Você já conhecia.",
+          "efeitos": {
+            "felicidade": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_chave_do_vizinho",
+    "onde": "fora",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "O vizinho da frente não apareceu na quarta. No seu capacho estava a chave dele, com um papel: “caso eu não acene”. Faz {faz} que ele bateu na sua porta com uma torta.",
+    "resumo": "achou no capacho a chave do vizinho",
+    "escolhas": [
+      {
+        "texto": "Entrar e cuidar dele",
+        "resumo": "cuidou do vizinho que só acenava",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Era o joelho, e era o orgulho. Você fez arroz para dois durante um mês. No outono, ele te deu a mesa da sala, com as medidas escritas, para você não discutir.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Chamar o filho dele",
+        "resumo": "chamou o filho do vizinho",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "O filho veio em seis horas, pela primeira vez em três anos. Na quarta seguinte eram três pratos, e o seu estava servido.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "inteligencia": 0.5
+          }
+        }
+      },
+      {
+        "texto": "Devolver a chave por baixo da porta",
+        "resumo": "devolveu a chave ao vizinho sem entrar",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Dois dias depois ele acenou da janela, de pé, com a mão mais baixa. Você acenou de volta e trocou o capacho.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_outra_metade",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      }
+    },
+    "texto": "Faz {faz} que metade do que você trouxe de fora virou o jeito da casa. Agora querem a outra metade, a que não serve aqui, e já puseram o seu nome no cartaz.",
+    "resumo": "foi chamad{o|a} a trazer o resto do que aprendeu fora",
+    "escolhas": [
+      {
+        "texto": "Fazer igual é lá",
+        "resumo": "tentou fazer aqui igual era lá fora",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 68
+        },
+        "sucesso": {
+          "texto": "Deu certo contra a opinião de todo mundo, inclusive a sua. No mês seguinte, chamaram de tradição da casa.",
+          "efeitos": {
+            "rendaFator": 1.14,
+            "eu.nome_no_oficio": 12,
+            "felicidade": 4
+          }
+        },
+        "fracasso": {
+          "texto": "Lá, o trem chega na hora, e o plano contava com isso. O cartaz com o seu nome demorou mais para sair da parede do que o plano para acabar.",
+          "efeitos": {
+            "eu.nome_no_oficio": -10,
+            "felicidade": -3
+          }
+        },
+        "costume": "risco"
+      },
+      {
+        "texto": "Adaptar antes de prometer",
+        "resumo": "adaptou ao Brasil o que tinha aprendido fora",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Três meses de conversa com quem faz o serviço. Ficou meio de lá e meio de cá, e ninguém mais lembra qual parte era a sua ideia.",
+          "efeitos": {
+            "rendaFator": 1.05,
+            "eu.nome_no_oficio": 8,
+            "inteligencia": 1,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Dizer que aquilo não serve aqui",
+        "resumo": "disse que o jeito de fora não servia aqui",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você explicou por quê, com exemplo. Tiraram o cartaz, e passaram a te perguntar as coisas antes de imprimir.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "felicidade": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_foto_da_neve",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "O primo voltou, {faz} depois do convite que você não aceitou: mais magro, com uma mala boa e um sotaque que ele jura que não tem. O patrão de lá ainda pergunta se ele conhece alguém.",
+    "resumo": "viu voltar o primo que tinha chamado para morar fora",
+    "escolhas": [
+      {
+        "texto": "Desta vez, ir",
+        "resumo": "aceitou, anos depois, o convite de morar fora",
+        "costume": "risco",
+        "condicoes": {
+          "renda": {
+            "max": 70000
+          },
+          "patrimonio": {
+            "max": 400000
+          },
+          "semMarcas": [
+            "aposentado",
+            "servidor",
+            "empreendedor",
+            "ja_morou_fora"
+          ],
+          "cargo": false
+        },
+        "bloqueio": "a sua vida já está plantada aqui",
+        "resultado": {
+          "texto": "O primo te deu o casaco dele, o mapa do bairro e um conselho sobre o chuveiro. O colchão era outro, a cozinha era a mesma.",
+          "efeitos": {
+            "mudarCidade": "pais_rico",
+            "renda": {
+              "definir": 62000
+            },
+            "eu.ocupacao": {
+              "definir": "ajudante de cozinha"
+            },
+            "custo": {
+              "definir": 50000
+            },
+            "dinheiro": -6000,
+            "felicidade": 2,
+            "marcas": [
+              "papeis_em_dia"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Emprestar um dinheiro para ele recomeçar",
+        "resumo": "ajudou o primo que voltou a recomeçar",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele abriu uma portinha que vende um pão com nome difícil. O primeiro foi seu, e você achou parecido com o nosso, o que não era para dizer.",
+          "efeitos": {
+            "dinheiro": -5000,
+            "felicidade": 3.5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Contar o que você fez com o não",
+        "resumo": "contou ao primo a vida de quem ficou",
+        "resultado": {
+          "texto": "Você falou da rua, do trabalho, de quem nasceu e de quem morreu. Ele ouviu até o fim e disse: “eu perdi isso tudo”. Você nunca tinha visto por esse lado.",
+          "efeitos": {
+            "felicidade": 4.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_rapaz_do_pastel",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Faz {faz} daquele domingo sem rumo. O rapaz do pastel já separa o seu sem perguntar o sabor. Hoje ele se debruçou no balcão: a feira inteira sabe de uma vaga boa, e ninguém de fora sabe.",
+    "resumo": "ouviu de uma vaga boa pelo rapaz do pastel",
+    "escolhas": [
+      {
+        "texto": "Pedir que ele fale de você",
+        "resumo": "conseguiu trabalho melhor por indicação da feira",
+        "teste": {
+          "chance": 0.6
+        },
+        "sucesso": {
+          "texto": "Ele falou com a prima, que falou com o cunhado. Na entrevista, a primeira pergunta foi o sabor do pastel.",
+          "efeitos": {
+            "rendaFator": 1.13,
+            "felicidade": 3
+          }
+        },
+        "fracasso": {
+          "texto": "A vaga era do cunhado antes de ser vaga. O rapaz pediu desculpas em pastel, por três domingos.",
+          "efeitos": {
+            "felicidade": 1,
+            "eu.popularidade": 2
+          }
+        },
+        "costume": "risco"
+      },
+      {
+        "texto": "Chamar a feira para o seu aniversário",
+        "resumo": "juntou a feira toda no aniversário",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Vieram onze pessoas que você não sabia que conhecia. A cidade, que tinha um limão na geladeira, passou a ter vizinhança.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 4,
+            "dinheiro": -250
+          }
+        }
+      },
+      {
+        "texto": "Agradecer e pagar o pastel",
+        "resumo": "agradeceu a dica da feira e foi embora",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ele não falou mais de vaga. O pastel continuou bom, e o troco, certo.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_papel_do_cartorio",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "ator.idade": {
+        "min": 14
+      },
+      "filhos": {
+        "min": 2
+      },
+      "eu.testamento": true
+    },
+    "texto": "Faz {faz} que você assinou. Hoje {ator} achou o papel do cartório na gaveta dos remédios: tudo para {ator:ele|ela}, e nada para os irmãos. Leu duas vezes e veio até a sala, com o papel na mão.",
+    "resumo": "viu {ator.quem} achar o testamento na gaveta",
+    "escolhas": [
+      {
+        "texto": "Explicar o porquê",
+        "resumo": "explicou o testamento a {ator.quem}",
+        "teste": {
+          "decide": "ouvir",
+          "ajuste": -0.3
+        },
+        "sucesso": {
+          "texto": "{ator} ouviu até o fim, {porque}. Não concordou. Disse que divide depois, por conta própria, e você acreditou.",
+          "efeitos": {
+            "ator.confianca": 6,
+            "ator.vinculo": 3,
+            "felicidade": 2
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que não queria ser o motivo da briga dos outros, {porque}. O papel passou o jantar em cima da mesa, entre o arroz e o feijão.",
+          "efeitos": {
+            "ator.magoa": 12,
+            "felicidade": -3
+          }
+        },
+        "costume": "firme"
+      },
+      {
+        "texto": "Rasgar o papel",
+        "resumo": "rasgou o testamento e deixou tudo igual para os filhos",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Rasgado em quatro, na frente {ator:dele|dela}: agora vale a lei, partes iguais. {ator} juntou os pedaços e jogou fora sem ler de novo.",
+          "efeitos": {
+            "eu.testamento": {
+              "definir": ""
+            },
+            "ator.vinculo": 8,
+            "ator.confianca": 8,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Mandar guardar onde estava",
+        "resumo": "mandou {ator.quem} guardar o testamento de volta",
+        "costume": "calado",
+        "resultado": {
+          "texto": "{ator} guardou. Desde então, cada vez que um irmão liga, {ator:ele|ela} atende em outro cômodo.",
+          "efeitos": {
+            "ator.magoa": 14,
+            "ator.confianca": -6,
+            "felicidade": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_pagina_vinte_e_seis",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Alguém anotou inteiro o discurso dos seus oitenta anos. A família lê em partes, como novela. Na página vinte e seis você promete contar uma história “outro dia”. Vieram cobrar.",
+    "resumo": "foi cobrad{o|a} pela história prometida no discurso",
+    "escolhas": [
+      {
+        "texto": "Contar a história toda",
+        "resumo": "contou à família a história prometida no discurso",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Levou a tarde e uma garrafa de café. Era sobre um erro seu, e no fim perguntaram outras três. O caderno ganhou mais dez páginas.",
+          "efeitos": {
+            "felicidade": 6,
+            "filho.vinculo": 6,
+            "filho.confianca": 6,
+            "amor.vinculo": 3
+          }
+        }
+      },
+      {
+        "texto": "Contar uma versão melhor",
+        "resumo": "contou uma versão melhorada da história prometida",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Na sua versão chovia, e você corria. Quem estava lá naquele dia sorriu para o prato e não corrigiu.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": -0.5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não lembra",
+        "resumo": "disse que não lembrava da história prometida",
+        "costume": "calado",
+        "resultado": {
+          "texto": "“Então está bem”, disseram. A página vinte e seis ficou com um espaço em branco embaixo, do tamanho da história.",
+          "efeitos": {
+            "felicidade": -2,
+            "filho.confianca": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_queda_que_viram",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "Você caiu de novo no mesmo corredor, {faz} depois da queda que ninguém viu. Desta vez viram. A primeira pergunta foi “de novo?”, e você demorou a responder, o que já respondeu.",
+    "resumo": "caiu de novo, e desta vez viram",
+    "escolhas": [
+      {
+        "texto": "Contar da outra e pôr barra na casa",
+        "resumo": "contou da queda escondida e adaptou a casa",
+        "costume": "cauteloso",
+        "condicoes": {
+          "semMarcas": [
+            "casa_adaptada"
+          ]
+        },
+        "bloqueio": "a casa já tem barra",
+        "resultado": {
+          "texto": "Barra no banheiro, luz no corredor, tapete no lixo. A casa ficou com cara de hospital por uma semana e com cara de sua no resto da vida.",
+          "efeitos": {
+            "dinheiro": -3000,
+            "saude": -2,
+            "felicidade": 1,
+            "marcas": [
+              "casa_adaptada"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Culpar o chinelo",
+        "resumo": "culpou o chinelo pela segunda queda",
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "O chinelo foi para o lixo, com cerimônia. Você passou a andar com a mão na parede, só até chegar gente.",
+          "efeitos": {
+            "saude": -4,
+            "felicidade": 0.5
+          }
+        },
+        "fracasso": {
+          "texto": "O osso do quadril não quis saber do chinelo. Foram dois meses olhando o mesmo teto e aprendendo o nome de todas as enfermeiras.",
+          "efeitos": {
+            "saude": -14,
+            "felicidade": -4
+          }
+        },
+        "costume": "calado"
+      }
+    ]
+  },
+  {
+    "id": "a_mesa_do_canto",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": {
+      "eu.tem_chefe": {
+        "min": 1
+      },
+      "semMarcas": [
+        "aposentado"
+      ],
+      "cargo": false
+    },
+    "texto": "Você disse que ia parar “daqui a pouco”. Faz {faz}. Mudaram a sua mesa para o canto e puseram ao lado alguém que nasceu no ano em que você comprou este casaco. A aposentadoria está em {eu.beneficio_mes} por mês.",
+    "resumo": "viu a própria mesa ir para o canto",
+    "escolhas": [
+      {
+        "texto": "Aposentar agora",
+        "resumo": "se aposentou depois de adiar",
+        "resultado": {
+          "texto": "Você ensinou onde fica a chave do armário e o segredo da máquina de café. O casaco ficou no gancho até alguém perguntar de quem era.",
+          "efeitos": {
+            "agendar": [
+              {
+                "evento": "a_primeira_segunda_feira",
+                "em": 1
+              }
+            ],
+            "eu.renda": {
+              "copiar": "eu.beneficio"
+            },
+            "felicidade": 5,
+            "marcas": [
+              "aposentado"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pedir para ficar só de manhã",
+        "resumo": "passou a trabalhar só de manhã",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Às onze e meia você já está de chapéu. O salário caiu junto, e o almoço, que era em vinte minutos, voltou a ser uma refeição.",
+          "efeitos": {
+            "rendaFator": 0.6,
+            "saude": 4,
+            "felicidade": 4.5
+          }
+        }
+      },
+      {
+        "texto": "Ficar como está",
+        "resumo": "ficou no trabalho mesmo com a mesa no canto",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Do canto se vê tudo. Quando deu problema, vieram perguntar em fila, e o novato anotou. A coluna não achou graça.",
+          "efeitos": {
+            "saude": -3,
+            "felicidade": 1.5,
+            "eu.nome_no_oficio": 6
+          }
+        }
+      }
+    ]
+  }
+]

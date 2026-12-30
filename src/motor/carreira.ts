@@ -156,11 +156,14 @@ export function viveDoNegocio(e: EstadoVida): boolean {
 
 /** Larga o emprego atual (de qualquer origem): o salário em dólar, que era dele, acaba junto. */
 export function largarEmprego(e: EstadoVida, reg: Mudanca[]): void {
+  // A vaga de chefe e a equipe eram daquele trabalho.
+  if (e.agenda.some((a) => DAQUELE_TRABALHO.has(a.evento))) e.agenda = e.agenda.filter((a) => !DAQUELE_TRABALHO.has(a.evento));
   definirNumero(e, reg, 'eu', 'renda', 0);
   definirTexto(e, reg, 'eu', 'ocupacao', '');
   definirTexto(e, reg, 'eu', 'carreira', '');
   definirNumero(e, reg, 'eu', 'nivel', 0);
   perder(e, reg, 'eu', 'servidor');
+  perder(e, reg, 'eu', 'ficou_no_oficio');
   perder(e, reg, 'eu', 'ano_sabatico');
   perder(e, reg, 'eu', 'salario_em_dolar');
 }
@@ -265,6 +268,37 @@ export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira,
   };
 }
 
+/** Sobe um degrau na profissão, com o salário e o que ele traz. Devolve o cargo novo e se a pessoa deixou o serviço público. */
+export function subirDeCargo(e: EstadoVida, c: Conteudo, reg: Mudanca[]): { cargo: string; saiuDoEstado: boolean } | null {
+  const eu = e.entidades['eu']!;
+  const def = carreiraDe(e, c);
+  const nivel = eu.n['nivel'] ?? 0;
+  if (!def || nivel >= def.cargos.length - 1) return null;
+  definirNumero(e, reg, 'eu', 'nivel', nivel + 1);
+  somar(e, reg, 'eu', 'renda', (eu.n['renda'] ?? 0) * (salarioDoCargo(def, nivel + 1) / salarioDoCargo(def, nivel) - 1));
+  // A assessoria da prefeitura não promove a âncora do jornal: quem sobe no próprio ofício deixa o serviço público, e a estabilidade fica lá.
+  const saiuDoEstado = Boolean(eu.q['servidor']) && !def.estavel && eu.t['setor'] === 'publico' && def.setor !== 'publico';
+  if (saiuDoEstado) {
+    perder(e, reg, 'eu', 'servidor');
+    definirTexto(e, reg, 'eu', 'setor', def.setor);
+  }
+  return { cargo: nomeDoCargo(def, nivel + 1, eu.genero), saiuDoEstado };
+}
+
+/** As cenas marcadas que só valem no trabalho em que nasceram. */
+const DAQUELE_TRABALHO: ReadonlySet<string> = new Set(['a_cadeira_da_chefia', 'o_nome_na_lista', 'quem_voce_indicou', 'quem_aprende_com_voce']);
+
+/** A cadeira de chefe se oferece uma vez na vida; quem a recusou fica no ofício, e ninguém pergunta de novo no mesmo trabalho. */
+const CADEIRA = 'a_cadeira_da_chefia';
+/** O que a subida até a chefia vira: a pergunta deste ano (`true`: ninguém sobe por sorteio), ou nada (sobe como qualquer cargo). */
+function aCadeiraEstaVaga(e: EstadoVida, def: DefCarreira, nivel: number): boolean {
+  if (def.chefia !== nivel + 1) return false;
+  const colega = e.entidades['colega'];
+  if (!colega || colega.vivo === false || e.historico.some((h) => h.ref === CADEIRA)) return false;
+  e.agenda.push({ evento: CADEIRA, ano: e.ano, origem: entradaQueDefiniu(e, 'eu', 'carreira'), ator: 'colega' });
+  return true;
+}
+
 /** O que a coroa, o Regime e a ilha viram na vida de quem os assume. */
 const OQUE_VIROU_O_TRABALHO: Record<string, string> = { rei: 'A coroa virou o trabalho', ditador: 'O Regime virou o trabalho', soberano: 'A ilha virou o trabalho' };
 
@@ -312,6 +346,8 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
   if (!trabalhando || !def || nivel >= ultimo) return;
   // Quem já está na lista de cortes não é promovido no mesmo ano.
   if (e.agenda.some((a) => a.evento === 'demissao' || a.evento === 'demissao_com_fortuna' || a.evento === 'o_contrato_de_la')) return;
+  // A cadeira está na mesa, ou já foi recusada neste trabalho: não há sorteio.
+  if (def.chefia === nivel + 1 && (eu.q['ficou_no_oficio'] || e.agenda.some((a) => a.evento === CADEIRA))) return;
   const talento = eu.n[def.talento] ?? 50;
   // Pirâmide: cada degrau é mais difícil que o anterior; no palco, muito mais (pouca gente chega ao topo).
   const piramide = Math.pow(def.fama ? PIRAMIDE_DA_FAMA : PIRAMIDE, nivel);
@@ -327,18 +363,10 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
   const espera = def.fama ? 1 : tempoNoCargo(desde ? e.ano - desde.ano : 3 + nivel, nivel) * idadeDeSubir(e.idade);
   const chance = Math.min(0.9, Math.max(0, def.promocao * espera * (1 + (talento - 60) / 80) * piramide * verbaDe(e, def.verba) * doChefe * garra * fatorDoNome(eu.n['nome_no_oficio'] ?? 50).promocao));
   if (aleatorio(e.rng) >= chance) return;
+  if (aCadeiraEstaVaga(e, def, nivel)) return;
   const sobe: Mudanca[] = [];
   const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'carreira:promocao', texto: '' });
-  definirNumero(e, sobe, 'eu', 'nivel', nivel + 1);
-  const renda = eu.n['renda'] ?? 0;
-  somar(e, sobe, 'eu', 'renda', renda * (salarioDoCargo(def, nivel + 1) / salarioDoCargo(def, nivel) - 1));
-  const cargo = nomeDoCargo(def, nivel + 1, eu.genero);
-  // A assessoria da prefeitura não promove a âncora do jornal: quem sobe no próprio ofício deixa o serviço público, e a estabilidade fica lá.
-  const saiuDoEstado = Boolean(eu.q['servidor']) && !def.estavel && eu.t['setor'] === 'publico' && def.setor !== 'publico';
-  if (saiuDoEstado) {
-    perder(e, sobe, 'eu', 'servidor');
-    definirTexto(e, sobe, 'eu', 'setor', def.setor);
-  }
+  const { cargo, saiuDoEstado } = subirDeCargo(e, c, sobe)!;
   entrada.texto = `${saiuDoEstado ? 'Trocou o serviço público pelo mercado, sem estabilidade' : 'Subiu de cargo'}: agora é ${cargo}, com ${formatarDinheiro((eu.n['renda'] ?? 0) / 12)} por mês.`;
   entrada.resumo = `virou ${cargo}`;
   lancar(e, entrada, sobe);

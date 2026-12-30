@@ -18,7 +18,7 @@
         "resumo": "saiu andando por {cidade} até conhecer alguém", "costume": "folga",
         "resultado": {
           "texto": "Você se perdeu duas vezes e acabou numa feira. O rapaz do pastel perguntou de onde era esse sotaque, e a conversa durou três pastéis.",
-          "efeitos": { "felicidade": 2.5, "dinheiro": -80, "saude": 0.5 }
+          "efeitos": { "agendar": [{ "evento": "o_rapaz_do_pastel", "em": [1, 3] }], "felicidade": 2.5, "dinheiro": -80, "saude": 0.5 }
         }
       },
       {
@@ -26,7 +26,7 @@
         "resumo": "passou o primeiro domingo em {cidade} trabalhando", "costume": "trabalho",
         "resultado": {
           "texto": "Na segunda, você chegou com tudo pronto. Notaram o serviço. Do domingo, ninguém perguntou.",
-          "efeitos": { "dinheiro": 900, "felicidade": -1.5 }
+          "efeitos": { "eu.nome_no_oficio": 5, "chefe.confianca": 5, "dinheiro": 900, "felicidade": -1.5 }
         }
       }
     ]
