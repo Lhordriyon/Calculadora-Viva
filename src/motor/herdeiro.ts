@@ -16,7 +16,7 @@ import { ATIVOS, CURSOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from '
 import { sobrinhosDe } from './arvore.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { abrirContas } from './moeda.ts';
-import { beneficioDe, bensDe, classeDoPatrimonio, empresasDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
+import { beneficioDe, bensDe, classeDoPatrimonio, empresasDe, entradaDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
 import { defDoBem } from './bens.ts';
 import { trabalhoDeQuemHerda } from './carreira.ts';
 import { financiamentoDe, idLivre } from './contratos.ts';
@@ -302,8 +302,26 @@ function outroPaiDe(antiga: EstadoVida, filho: Entidade | undefined): Entidade |
   if (chegou < 0) return undefined;
   let par = 0;
   for (const o of ocupacoes.slice(0, chegou)) if (o.papel === 'amor') par = o.pessoa;
+  // Na família que já chegou pronta (a abertura da vida), o par e os filhos entram juntos, em qualquer ordem.
+  if (par <= 0) par = ocupacoes.find((o) => o.papel === 'amor' && o.desde === ocupacoes[chegou]!.desde)?.pessoa ?? 0;
   if (par <= 0) return undefined;
   return Object.values(antiga.entidades).find((x) => x.tipo === 'pessoa' && x.pessoa === par && x.id !== 'eu');
+}
+
+/** Até esta idade, quem chega à casa cria a criança junto e vira o outro pai ou a outra mãe dela; depois, é o par de quem morreu. */
+const IDADE_DE_CRIAR = 12;
+
+/**
+ * Se o par de quem morreu é o outro pai (ou a outra mãe) de quem herda. Não é quando a criança nasceu de outra pessoa que
+ * ainda está na vida, nem quando o par chegou depois de ela crescer: a namorada de cinco anos do pai virava "sua mãe" (I-513).
+ */
+function parCriou(antiga: EstadoVida, filho: Entidade | undefined, amor: Entidade, outro: Entidade | undefined): boolean {
+  if (outro) return outro.id === amor.id;
+  const desde = antiga.ocupacoes?.findLast((o) => o.papel === 'amor' && o.pessoa === amor.pessoa)?.desde;
+  const minha = antiga.ocupacoes?.find((o) => o.pessoa === filho?.pessoa)?.desde;
+  if (desde === undefined || minha === undefined || desde <= minha) return true;
+  const chegou = entradaDe(antiga, desde) ?? antiga.historico.find((h) => h.id >= desde);
+  return !chegou || filho?.nascimento === undefined || chegou.ano - filho.nascimento < IDADE_DE_CRIAR;
 }
 
 export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVida {
@@ -421,7 +439,10 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
       neto.n['vinculo'] = Math.round(limitar(70 + normal(e.rng, 0, 10), 10, 95));
       eu.q['pai_mae'] = { v: 1, ano: neto.nascimento, idade: idade - idadeFilho, causa: abertura.id };
       if (idadeFilho < 22) eu.n['custo'] = (eu.n['custo'] ?? 0) + 12000;
-      if (lembranca) e.agenda.push({ evento: lembranca.evento, ano: Math.max(e.ano + 1, neto.nascimento + 7), origem: abertura.id, ator: idNeto });
+      // Se a cena já foi vivida com quem herda perguntando, quem pergunta agora é a geração seguinte, com as duas letras no papel (I-513).
+      const jaVivida = lembranca && antiga.historico.some((h) => h.ref === lembranca.evento && h.ator === comoPersonagem?.id);
+      const cena = jaVivida ? lembranca.depois : lembranca?.evento;
+      if (lembranca && cena && c.porId.has(cena)) e.agenda.push({ evento: cena, ano: Math.max(e.ano + 1, neto.nascimento + 7), origem: abertura.id, ator: idNeto });
       if (idadeFilho < 14) e.agenda.push({ evento: 'filho_adolescente', ano: e.ano + 14 - idadeFilho, origem: abertura.id, ator: idNeto });
       if (idadeFilho < 21) e.agenda.push({ evento: 'filho_formatura', ano: e.ano + inteiro(e.rng, 21, 24) - idadeFilho, origem: abertura.id, ator: idNeto });
     }
@@ -429,7 +450,9 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
 
   // ---- a família que restou
   const amor = antiga.entidades['amor'];
-  const coPai = !novosPais && !amor ? outroPaiDe(antiga, comoPersonagem) : undefined;
+  const deSangueDele = novosPais ? undefined : outroPaiDe(antiga, comoPersonagem);
+  const criou = !novosPais && amor !== undefined && parCriou(antiga, comoPersonagem, amor, deSangueDele);
+  const coPai = criou ? undefined : deSangueDele;
   if (novosPais) {
     // Quem herda não é filho de quem morreu: os pais são outros (do sobrinho, o irmão de quem morreu é um deles; do
     // par e do amigo, a família deles).
@@ -487,7 +510,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
       morto.t = { ocupacao: velho.t['ocupacao'] ?? '', setor: velho.t['setor'] ?? '' };
       e.entidades[filho.parentesco] = morto;
     }
-  } else if (amor) {
+  } else if (amor && criou) {
     // Quem dividia a vida com quem morreu é o outro pai ou a outra mãe (com a metade do patrimônio, se eram casados).
     const outro = structuredClone(amor);
     outro.id = outroSlot;
@@ -716,7 +739,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   const doacao = espolio.doacao >= 1 ? `; ${formatarDinheiro(espolio.doacao)} foram para a causa do testamento` : '';
   const metade = doacao ? 'metade do resto' : 'metade de tudo';
   // Para o filho, quem ficou com a metade é o outro pai ou a outra mãe: dizer só o nome deixava a pergunta "quem é?".
-  const quemFicou = amor && filho.parentesco === 'filho' ? `${amor.genero === velho.genero ? (ela ? 'sua outra mãe' : 'seu outro pai') : amor.genero === 'f' ? 'sua mãe' : 'seu pai'}, ${amor.nome}` : amor ? `${amor.nome}, ${velho.q['casado'] ? (amor.genero === 'f' ? 'a esposa' : 'o marido') : amor.genero === 'f' ? 'a companheira' : 'o companheiro'} del${ela ? 'a' : 'e'}` : '';
+  const quemFicou = amor && criou ? `${amor.genero === velho.genero ? (ela ? 'sua outra mãe' : 'seu outro pai') : amor.genero === 'f' ? 'sua mãe' : 'seu pai'}, ${amor.nome}` : amor ? `${amor.nome}, ${velho.q['casado'] ? (amor.genero === 'f' ? 'a esposa' : 'o marido') : amor.genero === 'f' ? 'a companheira' : 'o companheiro'} del${ela ? 'a' : 'e'}` : '';
   const sozinho = irmaosVivos[0];
   const comIrmaos =
     espolio.doIrmaos < 1 || !sozinho

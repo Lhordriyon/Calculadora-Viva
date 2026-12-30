@@ -752,7 +752,7 @@
   {
     "id": "casa_dos_pais",
     "apenasAgendado": true,
-    "vence": 6,
+    "vence": 2,
     "condicoes": { "mae.vivo": false, "pai.vivo": false, "classe_origem": { "min": 2 } },
     "tensao": 2,
     "texto": "{pai} e {mae} já se foram. Ficou a casa da família, com [os potes de sorvete cheios de feijão|a gaveta de documentos em ordem|o rádio que ninguém desliga].",
@@ -966,12 +966,43 @@
           "texto": "A primeira aula foi às onze da noite, na mesa da cozinha. Você anotou tudo, até a piada do professor.",
           "efeitos": {
             "dinheiro": -14000,
-            "inteligencia": 6,
+            "inteligencia": 3,
             "felicidade": -2,
-            "renda": 6000,
-            "marcas": ["formado"],
-            "eu.curso": { "definir": "negocios" }
+            "agendar": [{ "evento": "a_ultima_prova_da_noite", "em": 4 }]
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ultima_prova_da_noite",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": { "semMarcas": ["formado"] },
+    "texto": "Quatro anos de aula na mesa da cozinha, e a última prova fecha à meia-noite. São onze e dez. [O filtro da geladeira pinga no silêncio.|A internet piscou duas vezes, como quem avisa.|O vizinho escolheu hoje para montar um armário.]",
+    "resumo": "chegou à última prova da faculdade a distância",
+    "escolhas": [
+      {
+        "texto": "Responder até o último minuto",
+        "resumo": "fez a última prova da faculdade a distância",
+        "teste": { "chance": 0.8 },
+        "sucesso": {
+          "texto": "Você enviou às onze e cinquenta e oito. A tela disse “recebido”, sem ponto de exclamação. Você pôs um por conta própria.",
+          "resumo": "terminou a faculdade a distância, quatro anos depois",
+          "efeitos": { "inteligencia": 3, "felicidade": 5, "renda": 6000, "marcas": ["formado"], "eu.curso": { "definir": "negocios" } }
+        },
+        "fracasso": {
+          "texto": "Faltou meio ponto. A recuperação foi num sábado de sol, e você passou raspando, com protetor solar no nariz e sem ir à praia.",
+          "resumo": "terminou a faculdade a distância na recuperação",
+          "efeitos": { "dinheiro": -900, "inteligencia": 3, "felicidade": 2, "renda": 6000, "marcas": ["formado"], "eu.curso": { "definir": "negocios" } }
+        }
+      },
+      {
+        "texto": "Fechar o computador e dormir",
+        "resumo": "parou a uma prova do diploma",
+        "resultado": {
+          "texto": "Você dormiu oito horas, coisa que não fazia desde o primeiro semestre. A faculdade ainda manda e-mail, sempre com o seu nome errado.",
+          "efeitos": { "saude": 3, "felicidade": -3 }
         }
       }
     ]

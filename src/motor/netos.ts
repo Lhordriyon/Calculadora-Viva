@@ -6,9 +6,9 @@ import type { Entidade, EstadoVida } from './tipos.ts';
 /** A lembrança é de quem teve a criança. O ano é o do nascimento, inclusive se o outro avô herdou antes. */
 export function lembrancaDosAvos(pessoa: Entidade | undefined) {
   const cantiga = pessoa?.q['cantiga_de_ninar'];
-  if (cantiga) return { nascimento: cantiga.ano, evento: 'o_bocejo_no_fim', objeto: 'a cantiga' };
+  if (cantiga) return { nascimento: cantiga.ano, evento: 'o_bocejo_no_fim', depois: undefined, objeto: 'a cantiga' };
   const bolo = pessoa?.q['bolo_de_sabado'];
-  if (bolo) return { nascimento: bolo.ano, evento: 'ate_dar_o_ponto', objeto: 'a receita de bolo' };
+  if (bolo) return { nascimento: bolo.ano, evento: 'ate_dar_o_ponto', depois: 'o_papel_com_duas_letras', objeto: 'a receita de bolo' };
   return undefined;
 }
 

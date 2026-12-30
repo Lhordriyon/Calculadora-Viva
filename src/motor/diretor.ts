@@ -224,6 +224,8 @@ const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefine
 const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga',
   // O primeiro domingo na cidade nova é o do ano em que se chegou, não dois anos depois (I-512).
   'primeiro_domingo_longe',
+  // A última prova é quatro anos depois da primeira aula (I-513).
+  'a_ultima_prova_da_noite',
   // O advogado liga no ano seguinte ao do testamento, e o bicho não vive muito (I-509).
   'o_bicho_herdeiro',
   // O fundo que existe desde o nascimento abre aos 21 (familia.ts › regraDoFundo).

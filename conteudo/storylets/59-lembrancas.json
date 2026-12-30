@@ -79,5 +79,40 @@
         }
       }
     ]
+  },
+  {
+    "id": "o_papel_com_duas_letras",
+    "perto": true,
+    "apenasAgendado": true,
+    "ator": ["filho"],
+    "condicoes": { "ator.idade": { "min": 7 }, "semMarcas": ["ator.rompido"] },
+    "texto": "{ator} achou a receita do bolo de sábado numa conta de luz, com duas letras no verso. A de cima diz “até dar o ponto”. A de baixo é a sua, em mililitros. “Qual das duas eu sigo?”",
+    "resumo": "achou as duas letras na receita do bolo de sábado",
+    "escolhas": [
+      {
+        "texto": "A de cima, no olho",
+        "resumo": "ensinou o bolo de sábado sem medir",
+        "resultado": {
+          "texto": "O primeiro virou pudim. No segundo, {ator} parou de mexer um instante antes de você avisar. Era o ponto.",
+          "efeitos": { "marcas": ["ator.receita_de_casa"], "ator.vinculo": 6, "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "A de baixo, na medida",
+        "resumo": "ensinou o bolo de sábado em mililitros",
+        "resultado": {
+          "texto": "Saiu igual ao último e ao próximo. {ator} deu nota nove e disse que faltava alguém errar.",
+          "efeitos": { "marcas": ["ator.receita_de_casa"], "ator.confianca": 5, "inteligencia": 1, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Deixar uma linha em branco embaixo",
+        "resumo": "deixou espaço para a terceira letra na receita",
+        "resultado": {
+          "texto": "{ator} escreveu com lápis, para o caso de mudar de ideia: “canela”. Só isso. Nunca mais saiu.",
+          "efeitos": { "marcas": ["ator.receita_de_casa"], "ator.vinculo": 3, "ator.confianca": 3, "felicidade": 3 }
+        }
+      }
+    ]
   }
 ]

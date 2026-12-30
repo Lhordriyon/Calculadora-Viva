@@ -413,6 +413,8 @@ export function regrasDosPersonagens(
     const fatorDoenca = traco?.doenca ?? 1;
 
     // ---- saúde, doença, morte
+    /** Os exames voltaram sem susto este ano: a morte, se vier, vem noutro (I-513). */
+    let boaNova = false;
     const deriva = papel === 'pet' ? derivaSaude(idade * 6, en.n['saude'] ?? 70) : derivaDaPessoa(idade, en.n['saude'] ?? 70);
     somar(e, regAno, papel, 'saude', (deriva < 0 ? deriva * fatorDoenca : deriva) + normal(e.rng, 0, 1.5) - (en.q['doente'] ? DOENCA_POR_ANO : 0) - (papel === 'pet' ? 0 : apertoDaPessoa(e, en, idade)), 'saude');
     if (papel !== 'pet') {
@@ -430,8 +432,8 @@ export function regrasDosPersonagens(
           if (!e.historico.at(-1)!.calada) agendarVisita(e, c, papel, en, en.q['doente']!.causa!);
         }
       } else if (en.q['doente'] && aleatorio(e.rng) < CHANCE_CURA) {
-        // A cura de quem está longe (o irmão, o ex) ou é do trabalho não vira notícia: a doença virou, e a falta, se houve, também.
-        if (ehIrmao(papel) || ehEx(papel) || DO_TRABALHO.has(papel)) {
+        // A cura do ex ou de quem é do trabalho não vira notícia. A do irmão vira: a doença dele foi, e até a foto do hospital chegou (I-513).
+        if (ehEx(papel) || DO_TRABALHO.has(papel)) {
           perder(e, regAno, papel, 'doente', 'saude');
           somar(e, regAno, papel, 'saude', 6, 'saude');
         } else {
@@ -439,6 +441,7 @@ export function regrasDosPersonagens(
             perder(e, reg, papel, 'doente');
             somar(e, reg, papel, 'saude', 6);
           });
+          boaNova = !e.historico.at(-1)!.calada;
         }
       }
     }
@@ -452,7 +455,7 @@ export function regrasDosPersonagens(
       continue;
     }
     const risco = papel === 'pet' ? riscoDeMorte(idade * 6, en.n['saude'] ?? 80) : Math.min(1, riscoDeMorte(idade, en.n['saude'] ?? 70) * corpoDaPessoa(e, en));
-    if (aleatorio(e.rng) < risco) {
+    if (aleatorio(e.rng) < risco && !boaNova) {
       // O jeito de morrer combina com a idade (a do bicho conta em anos de gente).
       const idadeGente = papel === 'pet' ? idade * 6 : idade;
       // A epidemia só assina a morte na parte do risco que ela trouxe, e aí quem a causou também é a causa desta.
