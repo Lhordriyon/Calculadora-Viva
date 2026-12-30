@@ -239,7 +239,7 @@
   },
   {
     "id": "cidadania_italiana",
-    "peso": 210,
+    "peso": 260,
     "idade": [20, 60],
     "condicoes": {
       "lugar.regiao": ["sul", "sudeste"],
@@ -303,7 +303,7 @@
     ]
   },
   {
-    "id": "tentar_a_vida_na_europa", "peso": 8500,
+    "id": "tentar_a_vida_na_europa", "peso": 15000,
     "idade": [22, 55],
     "condicoes": { "marcaHa": [{ "marca": "passaporte_europeu", "min": 1 }] },
     "texto": "Com o passaporte europeu na gaveta, um conhecido em Lisboa jura que arruma emprego para você em uma semana. \"Lá ninguém morre de bala perdida\", ele diz, e manda foto de um pastel de nata.",
@@ -334,7 +334,7 @@
     ]
   },
   {
-    "id": "transito_de_sp", "peso": 2800,
+    "id": "transito_de_sp", "peso": 5500,
     "idade": [22, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.cidade_sp": true, "renda": { "min": 15000 }, "semMarcas": ["motoqueiro"] },
     "texto": "Você passa três horas por dia no trânsito. Já ouviu todos os podcasts do mundo e dois audiolivros sobre produtividade, o que é irônico.",
@@ -422,7 +422,7 @@
   },
   {
     "id": "mutirao_da_laje",
-    "peso": 600,
+    "peso": 2500,
     "idade": [22, 55],
     "condicoes": { "patrimonio": { "max": 250000 }, "classe_origem": { "max": 1 }, "semMarcas": ["casa_propria"] },
     "texto": "Os vizinhos toparam um mutirão para bater a laje da sua casa no sábado. Você entra com o cimento, a carne e a cerveja; eles entram com as costas.",
@@ -482,7 +482,7 @@
     ]
   },
   {
-    "id": "carteira_da_diarista", "peso": 43,
+    "id": "carteira_da_diarista", "peso": 76,
     "idade": [30, 85],
     "condicoes": { "classe": { "min": 3 }, "renda": { "min": 60000 } },
     "texto": "A diarista que trabalha na sua casa há seis anos pediu para ter carteira assinada. Ela conhece a sua casa melhor que você.",
@@ -514,7 +514,7 @@
     ]
   },
   {
-    "id": "consorcio", "peso": 240,
+    "id": "consorcio", "peso": 400,
     "idade": [24, 60],
     "condicoes": { "classe": { "min": 1, "max": 3 }, "renda": { "min": 18000 }, "semMarcas": ["carro"] },
     "texto": "O gerente do banco ofereceu um consórcio de carro: \"sem juros, só uma taxinha de administração\". Você pode ser contemplad{o|a} no primeiro mês ou no sexagésimo.",
@@ -577,7 +577,7 @@
     ]
   },
   {
-    "id": "casa_na_praia", "peso": 99,
+    "id": "casa_na_praia", "peso": 100,
     "idade": [35, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "classe": { "min": 4 } },
     "texto": "Um corretor apareceu com uma casa de praia \"abaixo do preço de mercado\", com varanda, rede e uma infiltração que ele chamou de charme.",
@@ -639,7 +639,7 @@
   },
   {
     "id": "convite_para_candidatura",
-    "peso": 890,
+    "peso": 1600,
     "idade": [28, 60],
     "condicoes": { "traco": "carismatico", "semMarcas": ["politizado", "vereador"] },
     "texto": "Um partido pequeno, de nome comprido e sigla de quatro letras, quer você como candidat{o|a} a vereador{|a}. \"Você conversa com todo mundo, isso é meio caminho\", diz o presidente municipal.",
@@ -664,7 +664,7 @@
   },
   {
     "id": "apresentacao_para_a_diretoria",
-    "peso": 630,
+    "peso": 1500,
     "onde": "qualquer",
     "idade": [20, 50],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "traco": "timido", "renda": { "min": 15000 } },
@@ -698,7 +698,7 @@
   },
   {
     "id": "bater_o_pe_com_o_chefe",
-    "peso": 480,
+    "peso": 910,
     "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "traco": "teimoso", "renda": { "min": 15000 }, "semMarcas": ["empreendedor", "socio"] },
@@ -732,7 +732,7 @@
   },
   {
     "id": "cara_de_comercial",
-    "peso": 310,
+    "peso": 330,
     "idade": [16, 30],
     "condicoes": { "traco": "bonito" },
     "texto": "Um olheiro de agência te parou no shopping e entregou um cartão: \"Você tem cara de comercial de margarina\". Era um elogio.",
@@ -765,7 +765,7 @@
   },
   {
     "id": "mestrado_fora",
-    "peso": 5900,
+    "peso": 10000,
     "idade": [22, 35],
     "condicoes": { "traco": "esperto", "marcas": ["formado"], "semMarcas": ["fala_ingles"] },
     "texto": "Um professor indicou você para um mestrado com bolsa numa universidade do exterior. A bolsa paga o aluguel, se o aluguel for pequeno.",
@@ -791,7 +791,7 @@
   },
   {
     "id": "carregar_a_geladeira",
-    "peso": 900,
+    "peso": 2500,
     "idade": [18, 45],
     "condicoes": { "traco": "forte", "amigo.vivo": true, "amigo.mora_longe": false },
     "texto": "{amigo} vai se mudar e chamou \"só você\" para carregar a geladeira, o sofá-cama e uma máquina de lavar que pesa o mesmo que um carro.",
@@ -817,7 +817,7 @@
   },
   {
     "id": "este_e_o_ano",
-    "peso": 640,
+    "peso": 870,
     "onde": "qualquer",
     "idade": [22, 60],
     "condicoes": { "traco": "otimista" },
@@ -863,7 +863,7 @@
   },
   {
     "id": "natal_com_politica",
-    "peso": 290,
+    "peso": 630,
     "idade": [18, 85],
     "condicoes": { "familia": "conflituosa", "mae.vivo": true },
     "repetivel": true,
@@ -890,7 +890,7 @@
     ]
   },
   {
-    "id": "proposta_pelo_negocio", "peso": 6500,
+    "id": "proposta_pelo_negocio", "peso": 8900,
     "idade": [35, 80],
     "condicoes": { "marcas": ["herdeiro_negocio"] },
     "texto": "Uma rede grande quer comprar o negócio da família. A proposta vem num envelope pardo e tem mais zeros do que você esperava.",
@@ -921,7 +921,7 @@
   },
   {
     "id": "promessa_da_mae",
-    "peso": 440,
+    "peso": 600,
     "idade": [18, 70],
     "condicoes": { "familia": "religiosa", "mae.vivo": true },
     "trechos": {

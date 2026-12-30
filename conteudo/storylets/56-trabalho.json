@@ -98,7 +98,7 @@
   {
     "id": "chefe_injusto",
     "onde": "qualquer",
-    "peso": 270,
+    "peso": 340,
     "ator": ["chefe"],
     "idade": [18, 70],
     "repetivel": true,
@@ -397,7 +397,7 @@
   {
     "id": "homenagem_no_trabalho",
     "onde": "qualquer",
-    "peso": 1700,
+    "peso": 6200,
     "ator": ["colega", "chefe"],
     "idade": [18, 80],
     "condicoes": { "ator.vivo": false, "marcaHa": [{ "marca": "ator.faleceu", "max": 1 }] },

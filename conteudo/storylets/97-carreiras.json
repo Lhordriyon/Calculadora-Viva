@@ -1,7 +1,7 @@
 [
   {
     "id": "plantao_que_nao_acaba",
-    "peso": 320,
+    "peso": 950,
     "idade": [22, 70],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem"], "nivel": { "max": 3 } },
     "repetivel": true,
@@ -29,7 +29,7 @@
   },
   {
     "id": "paciente_famoso",
-    "peso": 390,
+    "peso": 500,
     "idade": [22, 75],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem", "psicologo", "dentista", "veterinario"] },
     "texto": "Um paciente muito famoso aparece no seu plantão, de boné e óculos escuros. Um portal de fofoca oferece dinheiro por uma foto do prontuário.",
@@ -301,7 +301,7 @@
   },
   {
     "id": "final_da_copa",
-    "peso": 8100,
+    "peso": 13000,
     "idade": [18, 37],
     "condicoes": { "carreira": "jogador_futebol", "nivel": { "min": 2 } },
     "texto": "Final da Copa do Mundo, pênaltis, cinco a cinco. O técnico aponta para você.",
@@ -402,7 +402,7 @@
     ]
   },
   {
-    "id": "hit_viral", "peso": 6100,
+    "id": "hit_viral", "peso": 8500,
     "idade": [14, 60],
     "condicoes": { "carreira": ["cantor", "influenciador"] },
     "texto": "Um vídeo seu explodiu: vinte milhões de visualizações em dois dias. Gravadoras, marcas e um agente de cabelo estranho querem uma reunião.",
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "id": "turne_nacional", "peso": 10000,
+    "id": "turne_nacional", "peso": 11000,
     "idade": [18, 70],
     "condicoes": { "carreira": "cantor", "nivel": { "min": 1 } },
     "texto": "Turnê por trinta cidades em quarenta dias. O empresário diz que é agora ou nunca; a sua garganta diz que é nunca.",
@@ -478,7 +478,7 @@
   },
   {
     "id": "livro_viralizou",
-    "peso": 3300,
+    "peso": 5700,
     "idade": [18, 90],
     "condicoes": { "carreira": "escritor" },
     "texto": "O seu livro, publicado há três anos sem ninguém notar, virou série de streaming. A editora quer outro em seis meses.",
@@ -622,7 +622,7 @@
     ]
   },
   {
-    "id": "promocao_em_outra_cidade", "peso": 7000,
+    "id": "promocao_em_outra_cidade", "peso": 11000,
     "idade": [25, 60],
     "condicoes": {
       "carreira": [
@@ -664,7 +664,7 @@
   },
   {
     "id": "paparazzi",
-    "peso": 2200,
+    "peso": 2300,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 35 } },
     "repetivel": true,
@@ -717,7 +717,7 @@
   },
   {
     "id": "cancelado",
-    "peso": 2300,
+    "peso": 2400,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 30 } },
     "texto": "Um post seu de doze anos atrás voltou do túmulo. Em uma hora, você é o assunto mais falado do país, e não do jeito bom.",

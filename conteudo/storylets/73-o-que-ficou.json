@@ -434,7 +434,7 @@
         "medicina"
       ]
     },
-    "peso": 77,
+    "peso": 160,
     "tensao": 2,
     "texto": "\"Tem algum médico aí?\", gritaram no ônibus parado. Você olhou em volta, esperando que alguém se levantasse. Depois lembrou do que estudou.",
     "resumo": "foi chamad{o|a} para uma emergência na rua",
@@ -608,7 +608,7 @@
         "escreveu_memorias"
       ]
     },
-    "peso": 440,
+    "peso": 710,
     "tensao": 2,
     "texto": "Alguém da família achou o caderno das suas memórias e leu inteiro, numa noite. De manhã, veio com uma pergunta só: \"por que você nunca me contou a página quarenta?\"",
     "resumo": "teve as próprias memórias lidas pela família",

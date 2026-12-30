@@ -355,7 +355,7 @@
     ]
   },
   {
-    "id": "ex_nas_redes", "peso": 450,
+    "id": "ex_nas_redes", "peso": 540,
     "onde": "qualquer",
     "ator": ["ex"],
     "idade": [16, 75],
@@ -451,7 +451,7 @@
     "id": "ex_namora_amigo",
     "ator": ["ex"],
     "idade": [18, 60],
-    "peso": 720,
+    "peso": 1300,
     "condicoes": { "amigo.vivo": true, "amigo.mora_longe": false, "semMarcas": ["ator.casou", "amigo.rompido", "ex_com_o_amigo"], "ator.idade": { "min": 18 } },
     "texto": "No churrasco de domingo, {amigo} chegou de mãos dadas com {ator.quem}. Os dois olharam para você ao mesmo tempo, com a mesma cara de quem ensaiou a frase no carro.",
     "resumo": "descobriu que {ator.quem} estava namorando {amigo}",
@@ -484,7 +484,7 @@
   },
   {
     "id": "ex_saudade_de_quem_foi",
-    "peso": 270,
+    "peso": 500,
     "onde": "qualquer",
     "ator": ["ex"],
     "idade": [25, 100],

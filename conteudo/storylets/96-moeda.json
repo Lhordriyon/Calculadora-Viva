@@ -2,7 +2,7 @@
   {
     "id": "o_preco_remarcado",
     "idade": [16, 99],
-    "peso": 13000,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "min": 6 } },

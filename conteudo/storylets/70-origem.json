@@ -151,8 +151,8 @@
   },
   {
     "id": "carro_de_presente",
-    "peso": 2500,
-    "idade": [18, 24],
+    "peso": 13000,
+    "idade": [18, 29],
     "condicoes": { "classe_origem": { "min": 4 }, "pai.dinheiro": { "min": 150000 }, "pai.ausente": false, "pai.vivo": true, "semMarcas": ["carro"] },
     "texto": "Seu aniversário de {idade} anos. Na garagem, um carro com laço vermelho. Na porta, {pai} filmando sua reação para o grupo da família.",
     "resumo": "ganhou um carro de presente",
@@ -284,7 +284,7 @@
     "id": "herdeiro_gastao",
     "idade": [20, 45],
     "condicoes": { "classe_origem": { "min": 4 }, "patrimonio": { "min": 150000 } },
-    "peso": 520,
+    "peso": 920,
     "texto": "Com o dinheiro da família por trás, a vida ficou fácil demais: [camarote toda semana|um carro esportivo por ano|uma lancha com o seu nome]. Um amigo de infância comenta que você está gastando como se não houvesse amanhã.",
     "resumo": "gastou como herdeir{o|a}",
     "escolhas": [
@@ -373,7 +373,7 @@
   },
   {
     "id": "dizimo",
-    "peso": 1700,
+    "peso": 3000,
     "idade": [22, 70],
     "condicoes": { "algumaMarca": ["grupo_da_igreja"], "renda": { "min": 15000 } },
     "texto": "O pastor falou de dízimo três domingos seguidos olhando para você. {sinal}",
@@ -536,7 +536,7 @@
     "ator": ["mae", "pai"],
     "idade": [22, 38],
     "condicoes": { "ator.dono_do_negocio": true },
-    "peso": 3000,
+    "peso": 5600,
     "texto": "{ator.quem} quer passar o negócio adiante: \"ser {ator.ocupacao} não é só trabalho, é o nome da família\".",
     "resumo": "teve a chance de assumir o negócio da família",
     "escolhas": [
@@ -759,7 +759,7 @@
   },
   {
     "id": "aprovado_concurso_estudo",
-    "peso": 1900,
+    "peso": 2600,
     "idade": [20, 58],
     "condicoes": { "concurso": { "min": 3 }, "semMarcas": ["servidor"] },
     "repetivel": true,
@@ -957,7 +957,7 @@
     ]
   },
   {
-    "id": "aluguel_caro", "peso": 4100,
+    "id": "aluguel_caro", "peso": 7700,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 10000 }, "semMarcas": ["casa_propria"] },
     "texto": "O aluguel em {cidade} subiu de novo. O que você paga num quarto daria uma casa inteira no interior.",
@@ -990,7 +990,7 @@
     ]
   },
   {
-    "id": "recaida_cigarro", "peso": 8100,
+    "id": "recaida_cigarro", "peso": 11000,
     "onde": "qualquer",
     "idade": [20, 85],
     "condicoes": { "marcas": ["ex_fumante"] },
@@ -1117,7 +1117,7 @@
     "id": "investimento_furado",
     "idade": [28, 80],
     "condicoes": { "patrimonio": { "min": 300000 } },
-    "peso": 49,
+    "peso": 86,
     "texto": "Um conhecido do clube te chamou para um fundo \"exclusivo\" que rende o dobro do mercado. Ele mostra o próprio extrato no celular, com o dedo cobrindo metade da tela.",
     "resumo": "foi chamad{o|a} para um investimento bom demais para ser verdade",
     "escolhas": [

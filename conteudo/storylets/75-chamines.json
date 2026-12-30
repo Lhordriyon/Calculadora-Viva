@@ -356,7 +356,7 @@
   },
   {
     "id": "os_bracos_cruzados",
-    "peso": 1400,
+    "peso": 2100,
     "idade": [18, 62],
     "epoca": [1953, 1988],
     "tensao": 3,
@@ -438,7 +438,7 @@
   },
   {
     "id": "a_carta_que_demora",
-    "peso": 61,
+    "peso": 71,
     "idade": [16, 62],
     "epoca": [1945, 1994],
     "ator": ["amigo", "irmao"],
@@ -485,7 +485,7 @@
   },
   {
     "id": "a_fila_do_telefone",
-    "peso": 2200,
+    "peso": 3900,
     "idade": [24, 60],
     "epoca": [1972, 1995],
     "condicoes": { "dinheiro": { "min": 4000 } },
@@ -571,7 +571,7 @@
   },
   {
     "id": "a_maquina_do_escritorio",
-    "peso": 2000,
+    "peso": 2500,
     "idade": [26, 62],
     "epoca": [1984, 1999],
     "tensao": 2,

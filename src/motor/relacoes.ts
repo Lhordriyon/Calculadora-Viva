@@ -256,12 +256,29 @@ const QUEM_PELO_PAPEL: Record<string, readonly [string, string]> = {
  */
 export function semONome(texto: string, id: string, en: Entidade): string {
   const ela = en.genero === 'f';
-  let t = texto;
+  let t = semOParentesco(texto, id, en);
   for (const nome of nomesDe(id, en)) {
     const [de, com, so] = expressoesDe(nome);
     t = t.replace(de, ela ? 'dela' : 'dele').replace(com, ela ? 'com ela' : 'com ele').replace(so, ela ? 'ela' : 'ele');
   }
   return t;
+}
+
+const PARENTESCO: Record<string, string> = { mae: 'mãe', pai: 'pai' };
+/** De quem é a mãe da frase: "a mãe de um aluno" e "a mãe chegar" numa cena com criança são de outra pessoa. */
+const DE_OUTRA_PESSOA = /(?<!\p{L})(crianças?|menin[oa]s?|alun[oa]s?)(?!\p{L})/u;
+
+/** O pai não lembra do "trabalho do pai", lembra do trabalho dele: o parentesco com artigo também vira pronome. */
+function semOParentesco(texto: string, id: string, en: Entidade): string {
+  const ela = en.genero === 'f';
+  const quem = PARENTESCO[id] ?? (id === 'avo' ? (ela ? 'a?vó' : 'a?vô') : undefined);
+  if (quem === undefined || DE_OUTRA_PESSOA.test(texto)) return texto;
+  const n = `${quem}(?: ${escapar(en.nome)})?(?![\\p{L}])(?! d[aoe]s? )`;
+  const p = ela ? 'ela' : 'ele';
+  return texto
+    .replace(new RegExp(`(?<![\\p{L}])d[oa] ${n}`, 'gu'), `d${p}`)
+    .replace(new RegExp(`(?<![\\p{L}])(?:à|ao) ${n}`, 'gu'), `a ${p}`)
+    .replace(new RegExp(`(?<![\\p{L}])[oa] ${n}`, 'gu'), p);
 }
 
 /** As expressões de cada nome, montadas uma vez ("de Pedro", "com o Pedro", "Pedro", sem pegar pedaço de palavra). */

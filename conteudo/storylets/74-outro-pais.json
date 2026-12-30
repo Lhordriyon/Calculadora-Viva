@@ -74,7 +74,7 @@
         }
       ]
     },
-    "peso": 100,
+    "peso": 120,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Você entende a conta de luz, o médico e o chefe. O que ainda escapa é a piada: todo mundo ri, e você ri meio segundo depois.",
@@ -159,7 +159,7 @@
         "min": 1
       }
     },
-    "peso": 350,
+    "peso": 420,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O chefe da cozinha viu você consertar a planilha da firma em dez minutos. \"O que você fazia no seu país?\" Você respondeu. Ele parou de cortar cebola.",
@@ -560,7 +560,7 @@
       90
     ],
     "onde": "fora",
-    "peso": 140,
+    "peso": 170,
     "tensao": 1.5,
     "texto": "Na última prateleira de um mercadinho, atrás do molho de peixe, uma lata de guaraná. Uma só, amassada, a preço de jantar.",
     "resumo": "achou um guaraná num mercadinho de lá",
@@ -734,7 +734,7 @@
         "papeis_em_dia"
       ]
     },
-    "peso": 130,
+    "peso": 140,
     "tensao": 2.5,
     "onde": "fora",
     "texto": "A carta do governo de lá tem três páginas e um prazo. Seu visto vence em noventa dias. No balcão, uma senhora com crachá diz que \"depende\", e olha para o seu sapato.",
@@ -819,7 +819,7 @@
         "jurou_la"
       ]
     },
-    "peso": 77,
+    "peso": 81,
     "tensao": 2,
     "onde": "fora",
     "texto": "Sala com bandeira, trinta e duas pessoas, vinte e um países. Pedem que todos repitam uma frase, e o seu sotaque aparece na palavra \"sempre\". Depois disso, você também é de {cidade}, no papel.",
@@ -1309,7 +1309,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 140,
+    "peso": 170,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Doeu de noite, e você descobriu que não sabe dizer \"fisgada\" na língua de lá. No hospital, pediram o seguro antes do nome.",
@@ -1528,7 +1528,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 490,
+    "peso": 550,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O médico de {cidade} é ótimo e fala depressa. Você passou a responder em português quando está com sono. Um dia vai ser preciso escolher em que língua envelhecer.",
@@ -1588,7 +1588,7 @@
     "repetivel": true,
     "intervalo": 12,
     "onde": "fora",
-    "peso": 150,
+    "peso": 210,
     "tensao": 1.5,
     "texto": "Véspera de Natal em {cidade}. Aqui se janta às seis e se dorme às dez. À meia-noite, você está na cozinha, de meia, com um panetone e o telefone na mão.",
     "resumo": "passou o Natal lá fora",
@@ -1709,7 +1709,7 @@
         "mora_fora"
       ]
     },
-    "peso": 450,
+    "peso": 570,
     "tensao": 1.5,
     "texto": "No fundo do armário, o casaco pesado de quando você morava fora. Aqui nunca fez frio para ele. No bolso, uma passagem de ônibus e uma moeda que não compra nada.",
     "resumo": "achou o casaco de quando morava fora",
@@ -1770,7 +1770,7 @@
         "empreendedor"
       ]
     },
-    "peso": 650,
+    "peso": 940,
     "tensao": 1.5,
     "texto": "{amigo} mora fora há dois anos e ligou com barulho de cozinha ao fundo: o patrão assina o contrato, o visto vem junto, e há um colchão até o dia trinta. \"Mas tem de ser agora.\"",
     "resumo": "recebeu de {amigo} um convite para trabalhar fora",
@@ -1962,7 +1962,7 @@
       16,
       95
     ],
-    "peso": 1200,
+    "peso": 1400,
     "condicoes": {
       "lugar.uf": [
         "Portugal",
@@ -2005,7 +2005,7 @@
       16,
       95
     ],
-    "peso": 1000,
+    "peso": 1200,
     "condicoes": {
       "lugar.uf": [
         "Suriname",
@@ -2061,7 +2061,7 @@
       16,
       95
     ],
-    "peso": 5200,
+    "peso": 7300,
     "condicoes": {
       "lugar.uf": [
         "Japão",
@@ -2124,7 +2124,7 @@
       16,
       95
     ],
-    "peso": 3000,
+    "peso": 3500,
     "condicoes": {
       "lugar.uf": [
         "Noruega",

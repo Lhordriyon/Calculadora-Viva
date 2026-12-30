@@ -43,7 +43,7 @@
     "id": "cripto_fomo",
     "idade": [18, 80],
     "condicoes": { "cripto": { "max": 500 }, "pais.ret_cripto": { "min": 60 }, "patrimonio": { "min": 20000 } },
-    "peso": 200,
+    "peso": 340,
     "texto": "A cripto subiu {pais.ret_cripto}% este ano. O cunhado trocou de carro, o vizinho largou o emprego e você ganhou o de sempre. Dá uma coceira no dedo.",
     "resumo": "sentiu a coceira de entrar na cripto na alta",
     "escolhas": [
@@ -121,7 +121,7 @@
       "pais.ret_renda_fixa": { "min": 5 },
       "patrimonio": { "min": 20000 }
     },
-    "peso": 470,
+    "peso": 760,
     "texto": "Com os juros nas alturas, a renda fixa pagou {pais.ret_renda_fixa}% acima da inflação. No Brasil, às vezes o mais seguro é também o que paga mais.",
     "resumo": "viu a renda fixa pagar bem com os juros altos",
     "escolhas": [
@@ -159,7 +159,7 @@
     "id": "alugueis_dos_fundos",
     "idade": [20, 95],
     "condicoes": { "fii": { "min": 50000 }, "pais.ret_fii": { "min": 4 } },
-    "peso": 87,
+    "peso": 180,
     "texto": "Os fundos imobiliários pagaram aluguel todo mês, sem inquilino ligando de madrugada por causa de cano estourado. Você tem {eu.fii} neles.",
     "resumo": "recebeu os aluguéis dos fundos imobiliários",
     "escolhas": [
@@ -257,7 +257,7 @@
     "id": "gerente_do_banco",
     "idade": [22, 85],
     "condicoes": { "eu.na_conta": { "min": 30000 }, "investido": { "max": 5000 } },
-    "peso": 140,
+    "peso": 270,
     "texto": "O gerente do banco ligou: viu {dinheiro} parados na sua conta e tem \"a solução ideal\", um título de capitalização e um fundo com taxa de 2% ao ano.",
     "resumo": "recebeu a ligação do gerente do banco com a solução ideal",
     "escolhas": [

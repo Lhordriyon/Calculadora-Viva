@@ -146,7 +146,7 @@ if (!isMainThread) {
       const alvo = Math.min(ALVO_DE_QUEM_COUBE * n[0], (abre(s) ? ALVO_DE_QUEM_ABRE : epocas ? ALVO_DO_PASSADO : ALVO_GERAL) * total);
       if (n[1] >= alvo) continue;
       const passo = Math.min(PASSO_MAXIMO, (alvo + 0.5) / (n[1] + 0.5));
-      const peso = Math.min(abre(s) ? PESO_DE_QUEM_ABRE : n[0] < QUASE_NUNCA_CABE * total ? PESO_DA_QUE_QUASE_NUNCA_CABE : PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
+      const peso = Math.min(abre(s) ? PESO_DE_QUEM_ABRE : n[0] < QUASE_NUNCA_CABE * total || n[1] === 0 ? PESO_DA_QUE_QUASE_NUNCA_CABE : PESO_MAXIMO, Number(((s.peso ?? 1) * passo).toPrecision(2)));
       if (peso > (s.peso ?? 1)) mudar.set(s.id, peso);
     }
     // A cena que só vem marcada depende de quem a marca: se ela quase não chega, sobe o peso da cena sorteada que abre a cadeia.

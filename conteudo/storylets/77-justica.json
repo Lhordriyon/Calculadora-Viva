@@ -95,7 +95,7 @@
       25,
       75
     ],
-    "peso": 71,
+    "peso": 91,
     "condicoes": {
       "renda": {
         "min": 30000
@@ -143,7 +143,7 @@
       18,
       70
     ],
-    "peso": 49,
+    "peso": 86,
     "condicoes": {
       "dinheiro": {
         "min": 1500
@@ -288,7 +288,7 @@
   {
     "id": "os_recibos_do_primo",
     "idade": [25, 75],
-    "peso": 73,
+    "peso": 160,
     "epoca": [1970, 2300],
     "condicoes": { "renda": { "min": 45000 }, "patrimonio": { "max": 5000000 }, "eu.rastro": { "max": 5 }, "semMarcas": ["servidor"] },
     "texto": "Véspera de entregar o imposto de renda. No almoço, o primo de alguém ofereceu recibos de dentista em branco, a cem reais a folha. \"Todo mundo tem dente\", disse, e sorriu com os dele.",

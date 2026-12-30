@@ -769,7 +769,7 @@
     ]
   },
   {
-    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 2100,
+    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 2500,
     "ator": ["mae", "pai"],
     "idade": [20, 40],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"], "empresa.valor": false },
@@ -963,7 +963,7 @@
         }
       }
     ],
-    "peso": 5600
+    "peso": 6700
   },
   {
     "id": "anos_depois_do_poder",
@@ -1046,7 +1046,7 @@
   {
     "id": "acusado_de_nepotismo",
     "idade": [18, 60],
-    "peso": 7400,
+    "peso": 10000,
     "condicoes": { "marcas": ["nepotismo"], "fama": { "min": 15 } },
     "texto": "Uma reportagem lista todos os papéis, vagas e contratos que você conseguiu por causa do sobrenome. A hashtag está em primeiro lugar.",
     "resumo": "foi acusad{o|a} de nepotismo",

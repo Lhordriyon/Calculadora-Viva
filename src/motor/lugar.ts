@@ -333,7 +333,10 @@ export function anoDoLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const adulto = e.idade >= 18;
   const voltou = novo <= maximo;
   // O salto de quem herda (da metade de cima ao 0,1%) é notícia, mesmo para quem já esteve lá no colo dos pais.
-  const causa = novo > atual && adulto ? causaDaRiqueza(e, 'cima', 20, Math.max(10_000, agora.riqueza * 0.05)) : null;
+  // A volta se explica pelo que veio depois da queda: o negócio de 19 anos antes já tinha dado o que deu (I-490).
+  const queda = voltou ? e.historico.findLast((h) => h.ref?.startsWith('lugar:caiu:')) : undefined;
+  const anos = queda ? Math.max(1, e.ano - queda.ano) : voltou ? 8 : 20;
+  const causa = novo > atual && adulto ? causaDaRiqueza(e, 'cima', anos, Math.max(10_000, agora.riqueza * 0.05)) : null;
   if (novo > atual && adulto && (!voltou || (novo - atual >= 2 && causa !== null) || quedaContada(e))) {
     const texto = voltou ? `Você voltou para ${ESTRATOS[novo]!.nome}.` : textoDaSubida(e, novo, agora);
     const marco = !voltou && novo >= ESTRATO_DE_MARCO;

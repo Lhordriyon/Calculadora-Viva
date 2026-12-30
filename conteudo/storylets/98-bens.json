@@ -1,6 +1,6 @@
 [
   {
-    "id": "inquilino_sumiu", "peso": 75,
+    "id": "inquilino_sumiu", "peso": 79,
     "idade": [20, 95],
     "condicoes": { "marcas": ["senhorio"] },
     "repetivel": true,
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "id": "inquilino_dos_sonhos", "peso": 57,
+    "id": "inquilino_dos_sonhos", "peso": 100,
     "idade": [20, 95],
     "condicoes": { "marcas": ["senhorio"] },
     "texto": "O seu inquilino paga adiantado, conserta as coisas sozinho e mandou um bolo no Natal. Agora ele quer comprar o imóvel.",
@@ -58,7 +58,7 @@
     ]
   },
   {
-    "id": "reuniao_de_condominio", "peso": 49,
+    "id": "reuniao_de_condominio", "peso": 58,
     "idade": [20, 95],
     "condicoes": { "marcas": ["imovel"] },
     "repetivel": true,
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "id": "ponto_comercial", "peso": 58,
+    "id": "ponto_comercial", "peso": 74,
     "idade": [20, 95],
     "condicoes": { "marcas": ["imovel_comercial"] },
     "texto": "Uma rede de farmácias quer alugar o seu imóvel comercial por dez anos, pagando bem. Um café de bairro, charmoso e sem garantia, também quer.",
@@ -240,7 +240,7 @@
     ]
   },
   {
-    "id": "safra_ou_geada", "situacao": "posses", "peso": 2300,
+    "id": "safra_ou_geada", "situacao": "posses", "peso": 2600,
     "idade": [20, 99],
     "condicoes": { "marcas": ["fazenda"] },
     "repetivel": true,
@@ -295,7 +295,7 @@
   },
   {
     "id": "moto_na_chuva",
-    "peso": 600,
+    "peso": 1200,
     "idade": [18, 70],
     "condicoes": { "marcas": ["moto"] },
     "repetivel": true,

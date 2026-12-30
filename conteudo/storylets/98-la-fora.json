@@ -3,7 +3,7 @@
     "id": "dolar_barato",
     "idade": [18, 85],
     "condicoes": { "pais.cambio": { "max": 4.3 }, "patrimonio": { "min": 20000 } },
-    "peso": 220,
+    "peso": 330,
     "repetivel": true,
     "intervalo": 10,
     "texto": "Com o dólar a {pais.cambio}, [metade do seu grupo de amigos postou foto em aeroporto|o celular importado custa quase o mesmo que o daqui|a loja de eletrônicos parece promoção de fim de ano em março].",
@@ -95,7 +95,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 960,
+    "peso": 1900,
     "texto": "Com o dólar a {pais.cambio}, tudo o que a sua firma compra lá fora ficou caro: [o fornecedor reajustou a tabela inteira|o chefe cortou o cafezinho e o bônus|o estoque está pela metade].",
     "resumo": "viu o dólar alto apertar a firma",
     "escolhas": [
@@ -192,7 +192,7 @@
     "idade": [16, 90],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.crise"] },
-    "peso": 49,
+    "peso": 52,
     "texto": "A crise n{ator:o|a} {ator} chegou até a sua rua: [o primo que morava lá voltou com duas malas e uma dívida|o pedido de {ator.produtos} foi cancelado|a vaga que você tentava sumiu do site].",
     "resumo": "sentiu a crise lá fora chegar perto",
     "escolhas": [
@@ -234,7 +234,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 2500,
+    "peso": 15000,
     "texto": "{ator:O|A} {ator} está crescendo como nunca e comprando {ator.produtos} do Brasil sem pechinchar. No seu trabalho, [o turno da noite voltou|o caminhão não para|tem fila de navio no porto].",
     "resumo": "viu o mundo lá fora comprar tudo do Brasil",
     "escolhas": [
@@ -405,7 +405,7 @@
     "id": "saudade_de_la",
     "idade": [25, 95],
     "condicoes": { "marcaHa": [{ "marca": "viajou_para_fora", "min": 3, "max": 20 }] },
-    "peso": 7400,
+    "peso": 11000,
     "texto": "Anos depois da viagem para fora, você ainda [conta a história do metrô em toda festa|tem o ímã na geladeira|compara o café de lá com o daqui, sempre em desvantagem para o de lá].",
     "resumo": "lembrou da viagem para fora",
     "escolhas": [
@@ -464,7 +464,7 @@
     "idade": [30, 95],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "pais.governo": "voce", "ator.relacao": { "min": 25 } },
-    "peso": 12000,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 6,
     "texto": "A cúpula internacional deste ano é em {ator.cidade}, e o anfitrião quer [uma foto apertando a sua mão|o seu apoio numa votação que ninguém entende|que o Brasil compre mais {ator.produtos} deles].",
@@ -625,7 +625,7 @@
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 1600,
+    "peso": 2500,
     "texto": "Com a tarifa alta na fronteira, [a fábrica da cidade voltou a contratar|o importado sumiu da prateleira|a peça que vinha de fora agora custa o dobro]. No seu trabalho, isso virou [hora extra|corte de custos|assunto de toda reunião].",
     "resumo": "sentiu a fronteira fechada no trabalho",
     "escolhas": [

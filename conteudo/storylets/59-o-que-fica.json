@@ -2,7 +2,7 @@
   {
     "id": "a_sexta_de_lucia",
     "idade": [18, 68],
-    "peso": 970,
+    "peso": 1700,
     "trechos": {
       "como": [
         { "se": { "pais.estudo_tempo": { "min": 2 } }, "texto": "o aplicativo de agenda achou um horário melhor para ela" },
@@ -253,7 +253,7 @@
   {
     "id": "a_cerca_da_mata",
     "idade": [18, 90],
-    "peso": 1500,
+    "peso": 2200,
     "condicoes": { "pais.via_mata": { "min": 1 } },
     "trechos": {
       "lado": [
@@ -341,7 +341,7 @@
   {
     "id": "sessenta_pares",
     "idade": [18, 80],
-    "peso": 280,
+    "peso": 740,
     "texto": "Odete faz sapatos numa oficina no fim da rua e pediu a sua ajuda com uma conta. Uma loja encomendou 60 pares, e o couro deu para 48. Hoje a loja ainda devolveu seis para conserto, com o número do lote borrado.",
     "resumo": "ajudou Odete com uma encomenda que não fechava",
     "escolhas": [

@@ -876,7 +876,7 @@
         "profissional"
       ]
     },
-    "peso": 74,
+    "peso": 110,
     "texto": "A empresa propôs cortar 25% dos salários por um ano \"para não demitir ninguém\". O e-mail termina com \"contamos com a compreensão de todos\".",
     "resumo": "recebeu uma proposta de corte de salário na crise",
     "escolhas": [
@@ -931,7 +931,7 @@
         "profissional"
       ]
     },
-    "peso": 140,
+    "peso": 250,
     "texto": "Com a economia aquecida, uma concorrente te ligou com uma proposta 30% maior. O seu chefe ainda não sabe; o LinkedIn da concorrente, sim.",
     "resumo": "recebeu uma proposta melhor com a economia aquecida",
     "escolhas": [
@@ -1008,7 +1008,7 @@
     "id": "dolar_disparou",
     "idade": [20, 80],
     "condicoes": { "pais.ret_dolar": { "min": 12 }, "patrimonio": { "min": 30000, "max": 20000000 } },
-    "peso": 480,
+    "peso": 680,
     "texto": "O dólar subiu {pais.ret_dolar}% no ano e a viagem dos sonhos, comprada em parcelas, ficou com cara de pesadelo cambial. {quem}",
     "resumo": "viu o dólar disparar antes da viagem dos sonhos",
     "escolhas": [
@@ -1085,7 +1085,7 @@
     "id": "imovel_valorizou",
     "idade": [30, 85],
     "condicoes": { "marcas": ["pais.expansao", "casa_propria"], "patrimonio": { "min": 150000 } },
-    "peso": 130,
+    "peso": 210,
     "texto": "O bairro valorizou com a economia aquecida e um corretor quer comprar a sua casa por um valor que você nem sonhava.",
     "resumo": "recebeu uma proposta alta pela casa",
     "escolhas": [
@@ -1272,7 +1272,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 9600,
+    "peso": 13000,
     "idade": [30, 90],
     "condicoes": { "carreira": ["professor", "professor_universitario"] },
     "repetivel": true,
@@ -1296,7 +1296,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 9200,
+    "peso": 10000,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1454,7 +1454,7 @@
     "id": "tarifa_do_app",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "nivel": { "max": 1 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 7500,
+    "peso": 15000,
     "repetivel": true,
     "intervalo": 6,
     "texto": "O aplicativo mudou a tarifa de novo: agora a corrida curta paga menos que o pedágio. No grupo dos motoristas, já se fala em parar.",
@@ -1611,7 +1611,7 @@
     "onde": "qualquer",
     "idade": [20, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["telemarketing"], "nivel": { "max": 0 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 4000,
+    "peso": 15000,
     "texto": "A empresa trocou metade do atendimento por um robô que pede desculpas melhor que você. A outra metade vai \"treinar o robô\".",
     "resumo": "viu o atendimento ser trocado por um robô",
     "escolhas": [

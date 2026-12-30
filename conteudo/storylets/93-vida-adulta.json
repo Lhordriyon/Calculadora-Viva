@@ -3,7 +3,7 @@
     "id": "pelada_de_quinta",
     "idade": [20, 50],
     "condicoes": { "semMarcas": ["pelada"] },
-    "peso": 130,
+    "peso": 200,
     "texto": "O pessoal da [firma|rua|faculdade] tem uma pelada toda quinta e precisa de mais um. {quem_jura} jura que o nível é baixo, o que, no futebol amador, sempre é mentira.",
     "resumo": "foi chamad{o|a} para a pelada de quinta",
     "trechos": {
@@ -43,7 +43,7 @@
     "id": "joelho_da_pelada",
     "idade": [28, 65],
     "condicoes": { "marcaHa": [{ "marca": "pelada", "min": 3 }] },
-    "peso": 13000,
+    "peso": 15000,
     "texto": "Numa dividida boba na pelada, o joelho fez um barulho que ninguém quer ouvir. O ortopedista olha a ressonância e pergunta, sem levantar os olhos: \"quantos anos você tem mesmo?\"",
     "resumo": "machucou o joelho na pelada",
     "escolhas": [
@@ -83,7 +83,7 @@
     "id": "vizinho_barulhento",
     "idade": [22, 85],
     "condicoes": { "lugar.capital": true },
-    "peso": 87,
+    "peso": 190,
     "texto": "O vizinho de cima descobriu a caixa de som [e o sertanejo|e o funk|e o pagode|e o karaokê] numa terça às duas da manhã. O grupo do prédio já tem quarenta mensagens e nenhuma solução.",
     "resumo": "teve um vizinho barulhento",
     "escolhas": [
@@ -188,7 +188,7 @@
     "id": "amigo_pede_dinheiro",
     "idade": [24, 75],
     "condicoes": { "dinheiro": { "min": 15000 }, "amigo.vivo": true },
-    "peso": 370,
+    "peso": 530,
     "texto": "{amigo} liga com voz de quem ensaiou: precisa de dinheiro [para fechar o aluguel|para pagar uma cirurgia do pai|para um negócio que \"não tem como dar errado\"]. Promete devolver em dois anos.",
     "resumo": "recebeu um pedido de dinheiro de {amigo}",
     "escolhas": [
@@ -257,7 +257,7 @@
     "id": "viagem_dos_sonhos",
     "idade": [24, 70],
     "condicoes": { "patrimonio": { "min": 25000, "max": 19999999 }, "semMarcas": ["viajou_longe"] },
-    "peso": 63,
+    "peso": 160,
     "texto": "Você vive dizendo que um dia vai [conhecer a Europa|ver a neve em Bariloche|fazer o Caminho de Santiago|conhecer o Japão|ver as cataratas]. O \"um dia\" está ficando velho.",
     "resumo": "pensou na viagem dos sonhos",
     "escolhas": [
@@ -334,7 +334,7 @@
     "onde": "qualquer",
     "idade": [18, 65],
     "condicoes": { "saude": { "min": 50 }, "semMarcas": ["doador"] },
-    "peso": 67,
+    "peso": 80,
     "texto": "Uma campanha de doação de sangue passou [na praça do centro|na igreja|na faculdade|no posto do bairro]. Tem suco, bolacha e um adesivo escrito \"eu doei\".",
     "resumo": "viu uma campanha de doação de sangue",
     "escolhas": [
@@ -360,7 +360,7 @@
     "id": "compativel_para_medula",
     "idade": [20, 60],
     "condicoes": { "marcaHa": [{ "marca": "doador", "min": 2 }] },
-    "peso": 7700,
+    "peso": 15000,
     "texto": "O hemocentro ligou: você é compatível para doar medula para alguém que não conhece, em outro estado. A chance de isso acontecer era de uma em cem mil.",
     "resumo": "descobriu que era compatível para doar medula a um desconhecido",
     "escolhas": [
@@ -502,7 +502,7 @@
     "onde": "qualquer",
     "idade": [28, 52],
     "condicoes": { "patrimonio": { "max": 3000000 }, "renda": { "min": 30000 }, "semMarcas": ["aposentado", "mudou_de_vida"] },
-    "peso": 84,
+    "peso": 89,
     "trechos": {
       "virar": [
         { "se": { "saude": { "min": 80 } }, "texto": "professor{|a} de yoga" },
@@ -558,7 +558,7 @@
     "onde": "qualquer",
     "idade": [22, 64],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "marcas": ["clt"], "renda": { "min": 1 }, "semMarcas": ["aposentado"] },
-    "peso": 110,
+    "peso": 140,
     "texto": "Chegou chefe novo [de outra empresa|vindo da matriz|que tem metade da sua idade]. Primeira reunião: \"aqui a gente vai trabalhar com metas\". Na segunda, ele já sabe o seu nome errado.",
     "resumo": "ganhou um chefe novo",
     "escolhas": [
@@ -597,7 +597,7 @@
     "id": "convite_para_palestrar",
     "idade": [30, 70],
     "condicoes": { "marcas": ["formado"], "renda": { "min": 60000 } },
-    "peso": 90,
+    "peso": 160,
     "texto": "Uma faculdade convidou você para falar sobre [carreira|o que faz no trabalho|como chegou até aqui] para uma turma de calouros. Vinte minutos, microfone e cem pessoas olhando o celular.",
     "resumo": "foi convidad{o|a} para palestrar numa faculdade",
     "escolhas": [
@@ -628,7 +628,7 @@
     "id": "bolao_do_trabalho",
     "idade": [18, 90],
     "condicoes": { "patrimonio": { "max": 19999999 }, "eu.tem_chefe": { "min": 1 } },
-    "peso": 110,
+    "peso": 310,
     "repetivel": true,
     "intervalo": 10,
     "texto": "O bolão da loteria da virada passou pela mesa: cinquenta reais a cota. Todo ano alguém diz \"esse ano vai\", e todo ano o ano não vai.",
@@ -668,7 +668,7 @@
   {
     "id": "heranca_do_tio",
     "idade": [25, 85],
-    "peso": 46,
+    "peso": 81,
     "texto": "Um tio-avô que você viu duas vezes na vida morreu e deixou para você [um terreno no interior|uma casa velha na praia|um sítio que ninguém visitava], com o que vier junto. O advogado avisa: \"às vezes vem dívida\".",
     "resumo": "herdou um imóvel de um tio distante",
     "escolhas": [
@@ -702,7 +702,7 @@
     "onde": "qualquer",
     "idade": [22, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "padrao": ["confortavel", "luxo"], "dinheiro": { "min": 10000 } },
-    "peso": 220,
+    "peso": 290,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Você está há uma semana olhando [um relógio caro|uma bicicleta de corrida|uma televisão do tamanho da parede|um sofá que reclina sozinho]. O algoritmo também.",
@@ -738,7 +738,7 @@
     "id": "reforma_da_casa",
     "idade": [28, 75],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["casa_propria"] },
-    "peso": 410,
+    "peso": 570,
     "texto": "A casa está pedindo reforma: [o banheiro é do dono anterior do dono anterior|a cozinha não fecha a porta do armário|o piso range em três lugares|a infiltração tem nome e personalidade].",
     "resumo": "teve que decidir uma reforma em casa",
     "escolhas": [
@@ -907,7 +907,7 @@
     "onde": "qualquer",
     "idade": [18, 50],
     "condicoes": { "semMarcas": ["tatuagem_do_amor"] },
-    "peso": 98,
+    "peso": 160,
     "texto": "Você está decidid{o|a} a fazer uma tatuagem. Já escolheu o estúdio; falta escolher o que vai ficar na sua pele para sempre.",
     "resumo": "decidiu fazer uma tatuagem",
     "escolhas": [
@@ -1006,7 +1006,7 @@
     "id": "bloco_de_carnaval",
     "idade": [18, 70],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true },
-    "peso": 120,
+    "peso": 340,
     "repetivel": true,
     "intervalo": 5,
     "texto": "É carnaval e o bloco da sua rua sai às oito da manhã com fantasia obrigatória. O grupo de amigos já decidiu o tema; você ainda não decidiu se vai.",
@@ -1042,7 +1042,7 @@
     "id": "geada_no_sul",
     "idade": [20, 90],
     "condicoes": { "lugar.regiao": "sul" },
-    "peso": 180,
+    "peso": 250,
     "repetivel": true,
     "intervalo": 7,
     "texto": "A geada pintou o quintal de branco e o termômetro marcou zero. Na cidade, todo mundo virou especialista em fogão a lenha e chimarrão.",
@@ -1114,7 +1114,7 @@
     "id": "pescaria_no_pantanal",
     "idade": [18, 85],
     "condicoes": { "lugar.regiao": "centro_oeste" },
-    "peso": 350,
+    "peso": 420,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Um amigo te chama para uma pescaria de três dias [no Pantanal|no rio Araguaia|numa represa do interior]: barco, rede, mosquito e conversa que não acaba.",
@@ -1142,7 +1142,7 @@
     "id": "ressaca_do_mar",
     "idade": [20, 90],
     "condicoes": { "lugar.litoral": true },
-    "peso": 210,
+    "peso": 270,
     "repetivel": true,
     "intervalo": 10,
     "texto": "A ressaca do mar levou [metade da calçada da orla|o quiosque do seu Zé|a areia da praia inteira]. A prefeitura promete obra; o mar não promete nada.",
@@ -1178,7 +1178,7 @@
     "id": "noite_de_stand_up",
     "idade": [20, 50],
     "condicoes": { "traco": ["carismatico", "otimista"] },
-    "peso": 690,
+    "peso": 980,
     "texto": "Um bar abriu microfone aberto às quartas e os amigos juram que você é a pessoa mais engraçada da turma. Cinco minutos no palco, sem cachê e sem piedade.",
     "resumo": "pensou em fazer stand-up num bar",
     "escolhas": [
@@ -1210,7 +1210,7 @@
     "id": "convite_para_o_palco_grande",
     "idade": [22, 60],
     "condicoes": { "marcaHa": [{ "marca": "comediante", "min": 1 }] },
-    "peso": 6800,
+    "peso": 10000,
     "texto": "Aquele produtor do bar ligou: tem um festival de humor e sobrou uma vaga. É num teatro de verdade, com ingresso e tudo.",
     "resumo": "foi chamad{o|a} para um festival de humor",
     "escolhas": [
@@ -1334,7 +1334,7 @@
     "id": "pensar_em_adotar",
     "idade": [28, 55],
     "condicoes": { "semMarcas": ["pai_mae", "fila_adocao"], "patrimonio": { "min": 20000 } },
-    "peso": 180,
+    "peso": 290,
     "texto": "Você pensa cada vez mais em adotar uma criança. [Uma reportagem sobre abrigos não sai da sua cabeça.|Uma amiga adotou e não fala de outra coisa.|Você tem amor sobrando e quarto vazio.]",
     "resumo": "pensou em adotar uma criança",
     "escolhas": [

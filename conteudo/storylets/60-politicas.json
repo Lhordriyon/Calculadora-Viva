@@ -62,7 +62,7 @@
         "max": 0
       }
     },
-    "peso": 350,
+    "peso": 470,
     "texto": "A obra do viaduto parou. A pista sobe, faz uma curva bonita e termina no ar, com um cone de cada lado.",
     "resumo": "viu a obra do bairro parar pela metade",
     "escolhas": [
@@ -152,7 +152,7 @@
         "max": 0
       }
     },
-    "peso": 49,
+    "peso": 63,
     "texto": "Com a fiscalização frouxa, a fábrica perto de casa trocou o filtro por uma promessa. À tarde, o bairro inteiro sente o cheiro.",
     "resumo": "viveu com a fumaça da fábrica",
     "escolhas": [
@@ -211,7 +211,7 @@
         "min": 1
       }
     },
-    "peso": 280,
+    "peso": 310,
     "texto": "A lei nova garantiu dois domingos de folga por mês. O chefe leu em voz alta, como quem lê bula.",
     "resumo": "ganhou dois domingos de folga por mês",
     "escolhas": [
@@ -261,7 +261,7 @@
         "max": 0
       }
     },
-    "peso": 810,
+    "peso": 2000,
     "texto": "Com as leis mais frouxas, a vaga agora é por hora: chamam quando precisam e param de chamar quando não precisam. O aplicativo da escala toca às cinco da manhã.",
     "resumo": "encarou o trabalho por hora",
     "escolhas": [

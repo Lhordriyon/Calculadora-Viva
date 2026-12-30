@@ -367,7 +367,7 @@
       14,
       60
     ],
-    "peso": 90,
+    "peso": 100,
     "texto": "O carteiro está na porta com uma carta para você. Quem recebe é que paga, e esta veio de longe: custa dois dias de trabalho. Não diz de quem é. Se você não pagar, ela volta.",
     "resumo": "precisou pagar para saber quem escrevia",
     "escolhas": [
@@ -422,7 +422,7 @@
       8,
       40
     ],
-    "peso": 920,
+    "peso": 1600,
     "texto": "O imperador tem catorze anos, e a lei diz dezoito. Perguntaram se ele queria esperar. “Quero já”, respondeu, e virou adulto por decreto. No mesmo dia, meia cidade de catorze anos tentou a mesma frase em casa.",
     "resumo": "viu o imperador virar adulto por decreto aos catorze",
     "escolhas": [
@@ -472,7 +472,7 @@
       16,
       30
     ],
-    "peso": 77,
+    "peso": 79,
     "texto": "No baile, ninguém pode conversar sozinho. Usam o leque. Aberto é sim, fechado é não, e encostado no queixo ninguém sabe, mas todo mundo diz que sabe. Do outro lado do salão, um leque acabou de fazer as três coisas.",
     "resumo": "recebeu um recado de leque num baile",
     "escolhas": [
@@ -521,7 +521,7 @@
       14,
       60
     ],
-    "peso": 720,
+    "peso": 780,
     "texto": "A lei proibiu trazer gente presa em navio. Nesta madrugada, há um navio sem luz perto da praia e vinte homens esperando na areia. Você viu. Eles ainda não viram você.",
     "resumo": "viu um navio proibido chegar de madrugada",
     "escolhas": [
@@ -619,7 +619,7 @@
       14,
       60
     ],
-    "peso": 970,
+    "peso": 1700,
     "texto": "A febre desembarcou com os marinheiros. Penduraram um pano amarelo no cais, e quem pode subiu a serra. O médico ficou, com dois ajudantes. Hoje são um. Ele perguntou quem sabe ferver água.",
     "resumo": "viu a febre esvaziar a cidade",
     "escolhas": [
@@ -671,7 +671,7 @@
       6,
       70
     ],
-    "peso": 370,
+    "peso": 550,
     "texto": "O trem corre a trinta e cinco quilômetros por hora. Um doutor escreveu que o corpo não aguenta e que as senhoras podem perder o juízo. Os trilhos têm catorze quilômetros e acabam num brejo. Todo mundo veio ver.",
     "resumo": "viu o primeiro trem partir",
     "escolhas": [
@@ -727,7 +727,7 @@
       10,
       65
     ],
-    "peso": 360,
+    "peso": 500,
     "texto": "Esticaram um fio de cobre até a capital. Dizem que uma notícia chega em um minuto. Dona Eulália trouxe um par de meias para o filho e quer que mandem pelo fio.",
     "resumo": "conheceu o telégrafo",
     "escolhas": [

@@ -279,7 +279,7 @@
     "id": "time_a_venda", "situacao": "posses",
     "idade": [35, 85],
     "condicoes": { "patrimonio": { "min": 300000000 } },
-    "peso": 3900,
+    "peso": 5300,
     "texto": "O time de futebol da sua cidade virou SAF e está à venda. A torcida já pichou o seu nome no muro do estádio, com carinho, por enquanto.",
     "resumo": "pensou em comprar o time de futebol da cidade",
     "escolhas": [
@@ -321,7 +321,7 @@
     "id": "holding_da_familia",
     "idade": [30, 80],
     "condicoes": { "classe_origem": { "min": 6 }, "irmaos": { "min": 1 } },
-    "peso": 9400,
+    "peso": 13000,
     "texto": "Os irmãos querem vender a parte da família na holding para um fundo estrangeiro. O preço é ótimo; o voto que desempata é o seu.",
     "resumo": "teve o voto decisivo sobre vender a holding da família",
     "escolhas": [

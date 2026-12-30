@@ -1,7 +1,7 @@
 [
   {
     "id": "convite_do_partido",
-    "peso": 250,
+    "peso": 370,
     "idade": [25, 70],
     "condicoes": { "influencia": { "min": 18 }, "cargo": "", "semMarcas": ["politico", "filiado"] },
     "texto": "Um partido que ninguém sabe direito o que defende convida você para se candidatar. Dizem que você tem \"nome\", \"dinheiro\" e \"o perfil que o povo quer\".",
@@ -498,7 +498,7 @@
   },
   {
     "id": "depois_do_cargo",
-    "peso": 250,
+    "peso": 260,
     "idade": [25, 99],
     "condicoes": { "algumaMarca": ["derrubado", "renunciou", "ex_politico"], "cargo": "" },
     "texto": "Fora do poder, você recebe convites para palestras, livros e um conselho de empresa que paga bem para você não fazer nada.",

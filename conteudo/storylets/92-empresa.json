@@ -270,7 +270,7 @@
     "id": "proposta_de_compra", "situacao": "negocio",
     "idade": [25, 88],
     "condicoes": { "empresa.valor": { "min": 500000 }, "empresa.tracao": { "min": 6 } },
-    "peso": 140,
+    "peso": 150,
     "repetivel": true,
     "intervalo": 12,
     "texto": "Um grupo [estrangeiro|de São Paulo|de investidores de sobrenome difícil|do agronegócio] quer comprar {empresa:o|a} {empresa} inteir{empresa:o|a}, por bem mais do que vale no papel. A proposta tem prazo: até sexta.",
@@ -619,7 +619,7 @@
       "empresa.tracao": { "min": 8 },
       "marcas": ["pais.expansao"]
     },
-    "peso": 690,
+    "peso": 730,
     "texto": "Com o país crescendo, {empresa:o|a} {empresa} pode [abrir filial em outra capital|começar a exportar|comprar a concorrente pequena do bairro]. Precisa de dinheiro e de coragem, nessa ordem.",
     "resumo": "teve a chance de expandir a empresa na economia aquecida",
     "escolhas": [

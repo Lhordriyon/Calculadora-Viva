@@ -428,7 +428,7 @@
   {
     "id": "ninguem_conhece", "situacao": "negocio",
     "idade": [18, 95],
-    "peso": 410,
+    "peso": 670,
     "condicoes": { "empresa.marketing": { "max": 0.001 }, "empresa.marca": { "max": 40 } },
     "texto": "Numa feira do setor, ninguém tinha ouvido falar {empresa:do|da} {empresa}. Um cliente em potencial confundiu com uma marca de detergente.",
     "resumo": "descobriu que ninguém conhecia {empresa:o|a} {empresa}",

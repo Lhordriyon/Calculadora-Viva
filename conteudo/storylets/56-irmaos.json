@@ -182,7 +182,7 @@
     "perto": true,
     "ator": ["irmao"],
     "idade": [18, 95],
-    "peso": 1200,
+    "peso": 1300,
     "condicoes": { "marcaHa": [{ "marca": "ator.doente", "min": 1 }], "ator.saude": { "max": 70 }, "semMarcas": ["ator.rompido"] },
     "repetivel": true,
     "intervalo": 6,

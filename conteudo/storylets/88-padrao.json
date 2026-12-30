@@ -4,7 +4,7 @@
     "onde": "qualquer",
     "idade": [27, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 150000 }, "semMarcas": ["padrao_alto", "aposentado"] },
-    "peso": 58,
+    "peso": 78,
     "texto": "Todo mundo que ganha mais ou menos o que você ganha trocou de [carro|bairro|escola dos filhos] ao mesmo tempo. [O colega da mesa ao lado mostrou fotos de Orlando.|O condomínio novo tem piscina com borda infinita e taxa infinita também.|Até o seu dentista passou a te chamar de doutor{|a}.]",
     "resumo": "viu o padrão de vida querer subir junto com o salário",
     "escolhas": [
@@ -233,7 +233,7 @@
     "id": "fazenda_a_venda",
     "idade": [35, 75],
     "condicoes": { "patrimonio": { "min": 1500000 } },
-    "peso": 110,
+    "peso": 160,
     "texto": "Um corretor de botina e caminhonete oferece uma fazenda no [oeste da Bahia|Mato Grosso|Tocantins|sul do Pará]: [soja|gado|café], porteira fechada, \"negócio de pai para filho\". O preço é quase tudo o que você tem.",
     "resumo": "recebeu a oferta de uma fazenda",
     "escolhas": [
@@ -263,7 +263,7 @@
     ]
   },
   {
-    "id": "franquia", "peso": 61,
+    "id": "franquia", "peso": 98,
     "idade": [28, 62],
     "condicoes": {
       "patrimonio": { "min": 300000 },
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "id": "moeda_digital", "peso": 100,
+    "id": "moeda_digital", "peso": 190,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "min": 50000 } },
     "texto": "Um colega jura que uma moeda digital nova vai [multiplicar por dez|chegar à Lua|aposentar o dólar] até o fim do ano. Ele já comprou um carro com o lucro, segundo ele mesmo.",
@@ -353,7 +353,7 @@
     "id": "convite_do_luxo",
     "idade": [24, 70],
     "condicoes": { "padrao": "luxo", "semMarcas": ["aposentado"] },
-    "peso": 770,
+    "peso": 860,
     "repetivel": true,
     "intervalo": 6,
     "valores": { "preco": 25000 },

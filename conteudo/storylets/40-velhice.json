@@ -31,7 +31,7 @@
   {
     "id": "volta_terra",
     "idade": [35, 65],
-    "peso": 550,
+    "peso": 780,
     "condicoes": { "marcaHa": [{ "marca": "longe_da_terra", "min": 8 }] },
     "texto": "Bateu saudade de {cidade_natal}. O cheiro da rua, o sotaque, a padaria da esquina que ainda faz o pão do jeito certo.",
     "resumo": "sentiu saudade de {cidade_natal}",
@@ -189,7 +189,7 @@
     "id": "hobby_horta",
     "emCasa": true,
     "idade": [50, 85],
-    "peso": 50,
+    "peso": 120,
     "condicoes": { "semMarcas": ["horta"] },
     "texto": "[O quintal tem sol de manhã e um pedaço de terra sem uso.|A laje pega sol a tarde inteira.|Sobrou um canteiro esquecido no fundo do quintal.] Você imagina tomates.",
     "resumo": "pensou em plantar uma horta",
@@ -215,7 +215,7 @@
   {
     "id": "hidroginastica",
     "idade": [62, 88],
-    "peso": 64,
+    "peso": 88,
     "condicoes": { "semMarcas": ["ativo"] },
     "texto": "A turma da hidroginástica te convidou. Dizem que é mais fofoca que exercício, mas [a água é morna|o professor é animado|tem café depois].",
     "resumo": "foi convidad{o|a} para a hidroginástica",
@@ -239,7 +239,7 @@
     "id": "reencontro_amigo",
     "idade": [58, 88],
     "condicoes": { "marcas": ["amigo_de_infancia"], "amigo.vivo": true },
-    "peso": 130,
+    "peso": 190,
     "texto": "{amigo} te liga depois de muito tempo. Quer marcar um café \"antes que a gente fique velho\". [Vocês já estão velhos.|Já passou da hora faz tempo.|Os dois riem da piada, que ninguém mais acharia graça.]",
     "resumo": "foi chamad{o|a} por {amigo} para um café",
     "escolhas": [
@@ -275,7 +275,7 @@
     "id": "queda",
     "onde": "qualquer",
     "idade": [70, 100],
-    "peso": 42,
+    "peso": 56,
     "repetivel": true,
     "intervalo": 8,
     "texto": "[Um tapete traiçoeiro no corredor.|Um degrau que não estava ali ontem.|Um chinelo molhado no banheiro.] O chão chegou mais rápido do que você lembrava.",
@@ -309,7 +309,7 @@
   {
     "id": "testamento",
     "idade": [72, 95],
-    "peso": 50,
+    "peso": 64,
     "condicoes": { "patrimonio": { "min": 50000 } },
     "texto": "Hora de pensar no que fica. Seu patrimônio: {patrimonio}. Seus herdeiros: atentos.",
     "resumo": "fez o testamento",

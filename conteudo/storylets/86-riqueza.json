@@ -92,7 +92,7 @@
       "renda": { "max": 150000 },
       "semMarcas": ["herdeiro_negocio", "padrao_alto"]
     },
-    "peso": 790,
+    "peso": 1700,
     "texto": "Você cresceu com [motorista|casa de praia|viagem duas vezes por ano] e se acostumou. Só que agora quem paga a conta é você, e a conta não fecha com o que você ganha.",
     "resumo": "teve que decidir o padrão de vida que conseguia bancar",
     "escolhas": [
@@ -181,7 +181,7 @@
       "ator.renda": { "max": 60000 },
       "semMarcas": ["ator.rompido"]
     },
-    "peso": 290,
+    "peso": 330,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }] },
     "texto": "{ator} te liga com a voz de quem ensaiou: precisa de um empréstimo \"só até o mês que vem\" para não perder o apartamento na {fase}.",
     "resumo": "foi pedid{o|a} em empréstimo por {ator}",

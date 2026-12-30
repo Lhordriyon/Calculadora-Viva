@@ -256,7 +256,7 @@
   },
   {
     "id": "remorso_aperta",
-    "peso": 130,
+    "peso": 220,
     "onde": "qualquer",
     "idade": [16, 110],
     "condicoes": { "marcas": ["remorso"] },
@@ -287,7 +287,7 @@
     ]
   },
   {
-    "id": "data_da_partida", "peso": 24,
+    "id": "data_da_partida", "peso": 31,
     "idade": [16, 110],
     "condicoes": { "algumaMarca": ["remorso", "despediu"] },
     "repetivel": true,

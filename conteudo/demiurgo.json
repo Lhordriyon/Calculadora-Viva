@@ -56,7 +56,7 @@
     },
     {
       "id": "casa",
-      "peso": 15000,
+      "peso": 9000,
       "motor": "Thymos",
       "se": {
         "ator.ft_plano": "casa"

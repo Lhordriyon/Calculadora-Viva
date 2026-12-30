@@ -195,7 +195,7 @@
     "id": "layoff_por_email",
     "idade": [22, 64],
     "condicoes": { "setor": "tecnologia", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 620,
+    "peso": 890,
     "texto": "Às quatro da manhã, o e-mail da sede: \"layoff global\". Metade do time sumiu do chat antes do café; a outra metade espera a sua vez em silêncio.",
     "resumo": "viveu um layoff global na tecnologia",
     "escolhas": [
@@ -259,7 +259,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["aposentado"]
     },
-    "peso": 14000,
+    "peso": 15000,
     "texto": "Na crise, o governo do estado parcelou o salário dos servidores: um terço no dia 10, o resto \"assim que possível\".",
     "resumo": "teve o salário parcelado na crise",
     "escolhas": [
@@ -316,7 +316,7 @@
   },
   {
     "id": "gorjeta_boa",
-    "peso": 7500,
+    "peso": 8400,
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["garcom", "cozinheiro", "chef"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "repetivel": true,
@@ -550,7 +550,7 @@
       "marcas": ["pais.expansao"],
       "renda": { "min": 30000 }
     },
-    "peso": 650,
+    "peso": 1000,
     "texto": "A empresa em que você trabalha foi comprada por um grupo estrangeiro, e as opções de ações que vinham no contrato viraram dinheiro de verdade. O grupo de mensagens do time virou uma festa de figurinhas.",
     "resumo": "viu as ações da empresa virarem dinheiro",
     "escolhas": [
@@ -583,7 +583,7 @@
     "id": "festival_lotado",
     "idade": [20, 64],
     "condicoes": { "carreira": ["cantor"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 7500,
+    "peso": 15000,
     "texto": "Com o país crescendo, todo festival quer atração. Você foi chamad{o|a} para [um festival de inverno na serra|uma turnê pelo interior|abrir o show de uma banda famosa] e o telefone não para.",
     "resumo": "teve a agenda cheia de shows na expansão",
     "escolhas": [

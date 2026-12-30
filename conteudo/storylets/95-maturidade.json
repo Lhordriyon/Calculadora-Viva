@@ -36,7 +36,7 @@
     "id": "namorar_depois_dos_60",
     "idade": [56, 88],
     "condicoes": { "semMarcas": ["namoro"], "algumaMarca": ["viuvo", "separado"] },
-    "peso": 240,
+    "peso": 250,
     "texto": "Os filhos dos amigos instalaram um aplicativo de namoro no seu celular \"só para ver\". A foto de perfil é de um casamento de quinze anos atrás, e já tem três mensagens esperando.",
     "resumo": "pensou em namorar de novo depois dos sessenta",
     "escolhas": [
@@ -62,7 +62,7 @@
     "id": "aposentadoria_ativa",
     "idade": [60, 85],
     "condicoes": { "marcas": ["aposentado"], "semMarcas": ["aposentadoria_ativa"] },
-    "peso": 73,
+    "peso": 110,
     "texto": "Aposentad{o|a} há pouco, você descobriu que a semana tem sete dias e todos são segunda-feira. O sofá está ficando com o seu formato.",
     "resumo": "teve que decidir o que fazer da aposentadoria",
     "escolhas": [
@@ -133,7 +133,7 @@
     "id": "mudar_para_a_praia",
     "idade": [55, 85],
     "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia"], "lugar.litoral": false },
-    "peso": 46,
+    "peso": 89,
     "trechos": {
       "de_quem": [
         { "se": { "marcas": ["pai_mae"] }, "texto": "dos filhos" },
@@ -215,7 +215,7 @@
     "id": "golpe_do_falso_neto",
     "idade": [62, 98],
     "condicoes": { "semMarcas": ["caiu_golpe"] },
-    "peso": 51,
+    "peso": 57,
     "trechos": {
       "conferiu": [
         { "se": { "marcaHa": [{ "marca": "avo_coruja", "min": 8 }] }, "texto": "Você desligou e ligou para o neto de verdade, que estava em casa jogando videogame." },
@@ -249,7 +249,7 @@
     "id": "baile_da_terceira_idade",
     "idade": [60, 95],
     "condicoes": { "semMarcas": ["baile"] },
-    "peso": 52,
+    "peso": 77,
     "texto": "O centro comunitário tem baile às quintas: [forró|samba de gafieira|bolero] com banda ao vivo, salgadinho e gente que dança melhor que você jamais dançou.",
     "resumo": "foi chamad{o|a} para o baile da terceira idade",
     "escolhas": [
@@ -276,7 +276,7 @@
     "onde": "qualquer",
     "idade": [60, 98],
     "condicoes": { "semMarcas": ["escreveu_memorias"] },
-    "peso": 37,
+    "peso": 72,
     "trechos": { "trecho_quem": [{ "se": { "marcas": ["pai_mae"] }, "texto": "{filho}" }, { "texto": "Um amigo" }] },
     "texto": "Você tem histórias demais para caber em almoço de domingo. {trecho_quem} sugeriu escrever um livro de memórias \"para a família não esquecer\".",
     "resumo": "pensou em escrever um livro de memórias",
@@ -311,7 +311,7 @@
     "id": "doar_em_vida",
     "idade": [62, 98],
     "condicoes": { "patrimonio": { "min": 3000000 }, "marcas": ["pai_mae"] },
-    "peso": 120,
+    "peso": 130,
     "texto": "Com {patrimonio} no nome e a vida bem resolvida, você pensa no que fazer com tanto. {filho} acha que é cedo para falar disso; o contador acha que é tarde.",
     "resumo": "pensou em doar parte da fortuna em vida",
     "escolhas": [

@@ -351,7 +351,7 @@
   {
     "id": "quarenta_e_nove", "situacao": "negocio",
     "idade": [24, 88],
-    "peso": 1700,
+    "peso": 2200,
     "condicoes": { "empresa.valor": { "min": 200000 }, "empresa.participacao": { "min": 0.03, "max": 0.5 } },
     "texto": "O envelope da assembleia traz dois papéis. Num, está a sua parte {empresa:do|da} {empresa}: menos da metade. No outro, a linha de quem preside a reunião está em branco. A secretária continua de pé.",
     "resumo": "abriu o envelope da assembleia com menos da metade da empresa",
@@ -581,7 +581,7 @@
   {
     "id": "dois_cartazes",
     "idade": [18, 85],
-    "peso": 100,
+    "peso": 310,
     "texto": "Dois cartazes anunciam a inauguração da mesma oficina-escola no bairro. O mais bonito tem a data errada. O outro traz um número de contrato que ninguém sabe ler. Cada um tem a foto de um inaugurador diferente.",
     "resumo": "viu dois cartazes inaugurarem o mesmo prédio",
     "escolhas": [
@@ -750,7 +750,7 @@
         "resumo": "procurou os ouvintes do minuto que não foi gravado",
         "resultado": {
           "texto": "Quatro pessoas lembravam da noite. Duas lembravam do minuto, e não do mesmo minuto.",
-          "efeitos": { "eu.influencia": 1, "inteligencia": 1, "agendar": [{ "evento": "o_caderno_molhado", "em": 1 }] }
+          "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "o_caderno_molhado", "em": 1 }] }
         }
       },
       {
@@ -766,7 +766,7 @@
         "resumo": "respeitou o minuto que alguém quis apagar",
         "resultado": {
           "texto": "Bia rebobinou e guardou. Disse que, se fosse a voz dela, também queria.",
-          "efeitos": { "felicidade": 2, "agendar": [{ "evento": "a_manchete_do_onibus", "em": 1 }] }
+          "efeitos": { "felicidade": 3, "agendar": [{ "evento": "a_manchete_do_onibus", "em": 1 }] }
         }
       }
     ]
@@ -778,19 +778,19 @@
     "resumo": "ouviu duas versões do minuto que a rádio não gravou",
     "escolhas": [
       {
+        "texto": "Perguntar a quem operava a mesa",
+        "resumo": "perguntou ao operador da rádio por que ele desligou",
+        "resultado": {
+          "texto": "Ele não lembra de promessa nenhuma. Lembra que desligou porque alguém chorou no estúdio.",
+          "efeitos": { "inteligencia": 3, "felicidade": 2, "agendar": [{ "evento": "a_manchete_do_onibus", "em": 1 }] }
+        }
+      },
+      {
         "texto": "Guardar as duas versões",
         "resumo": "guardou as duas versões do minuto que faltava",
         "resultado": {
           "texto": "Ficaram lado a lado no arquivo, cada uma com o seu dono. A vizinha pediu para a dela ficar por cima.",
           "efeitos": { "inteligencia": 2, "agendar": [{ "evento": "so_por_hoje", "em": 1 }] }
-        }
-      },
-      {
-        "texto": "Perguntar a quem operava a mesa",
-        "resumo": "perguntou ao operador da rádio por que ele desligou",
-        "resultado": {
-          "texto": "Ele não lembra de promessa nenhuma. Lembra que desligou porque alguém chorou no estúdio.",
-          "efeitos": { "inteligencia": 1, "felicidade": -1, "agendar": [{ "evento": "a_manchete_do_onibus", "em": 1 }] }
         }
       },
       {
@@ -846,7 +846,7 @@
         "resumo": "pediu ao jornal a correção da manchete",
         "resultado": {
           "texto": "A correção saiu na página nove. Metade do bairro ainda espera o ônibus prometido, e a outra metade reclama da página nove.",
-          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "um_minuto_em_branco", "em": 1 }] }
+          "efeitos": { "inteligencia": 2, "felicidade": -1, "agendar": [{ "evento": "so_por_hoje", "em": 1 }] }
         }
       },
       {
@@ -862,7 +862,7 @@
         "resumo": "deixou a manchete da rádio sem resposta",
         "resultado": {
           "texto": "Em um mês a capa embrulhava peixe. Bia guardou um exemplar, dentro da caixa da fita.",
-          "efeitos": { "felicidade": 1, "eu.influencia": -1 }
+          "efeitos": { "felicidade": 1, "eu.influencia": -1, "agendar": [{ "evento": "so_por_hoje", "em": 2 }] }
         }
       }
     ]

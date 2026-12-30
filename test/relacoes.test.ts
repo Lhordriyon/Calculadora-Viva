@@ -125,6 +125,11 @@ describe('a relação com cada pessoa', () => {
     expect(semONome('foi ao casamento de Pedro', 'amigo', amigo)).toBe('foi ao casamento dele');
     expect(semONome('brigou com o Pedro', 'amigo', amigo)).toBe('brigou com ele');
     expect(semONome('cuidou de sua mãe doente', 'mae', e.entidades['mae']!)).toBe('cuidou dela doente');
+    // O parentesco também: o pai não fala do "trabalho do pai" (I-490). A mãe dos outros continua sendo a dos outros.
+    expect(semONome('passou um dia no trabalho do pai', 'pai', e.entidades['pai']!)).toBe('passou um dia no trabalho dele');
+    expect(semONome('pediu à mãe o dinheiro do dentista', 'mae', e.entidades['mae']!)).toBe('pediu a ela o dinheiro do dentista');
+    expect(semONome('dividiu o prato com a mãe', 'mae', e.entidades['mae']!)).toBe('dividiu o prato com ela');
+    expect(semONome('procurou a mãe de um aluno que dormia no carro', 'mae', e.entidades['mae']!)).toBe('procurou a mãe de um aluno que dormia no carro');
   });
 
   it('morrer magoado ou longe deixa remorso; quem estava perto se despediu', () => {

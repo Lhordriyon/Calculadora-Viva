@@ -278,7 +278,7 @@
       48,
       90
     ],
-    "peso": 310,
+    "peso": 490,
     "tensao": 3,
     "condicoes": {
       "empresa.valor": {
@@ -937,7 +937,7 @@
       22,
       90
     ],
-    "peso": 2500,
+    "peso": 4800,
     "tensao": 2,
     "condicoes": {
       "empresa.valor": {

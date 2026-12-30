@@ -310,7 +310,7 @@
       21,
       68
     ],
-    "peso": 190,
+    "peso": 320,
     "texto": "Um rádio de madeira aparece na feira. Ao girar o botão, você escuta alguém chamar as ruas pelo nome. Bia, da barraca ao lado, sorri. “É meu pai. Ele ainda avisa onde a luz caiu.”",
     "resumo": "ouviu um mapa da cidade no rádio",
     "escolhas": [
@@ -481,6 +481,12 @@
             "felicidade": 2,
             "marcas": [
               "escuta_aberta"
+            ],
+            "agendar": [
+              {
+                "evento": "seis_minutos_antes",
+                "em": [2, 3]
+              }
             ]
           }
         }
@@ -506,7 +512,7 @@
       18,
       72
     ],
-    "peso": 57,
+    "peso": 140,
     "condicoes": {
       "pais.rua_v": {
         "max": 0

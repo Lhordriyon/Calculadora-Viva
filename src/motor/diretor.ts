@@ -157,7 +157,7 @@ function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
 const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefined ? 0 : e.ano - a.desde);
 
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
-const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca']);
+const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga']);
 
 /** O dia a dia de quem tem empresa e de quem tem fortuna: vem depois da situação dura, e não a adia (I-450). */
 const DO_DONO: ReadonlySet<string | undefined> = new Set(['negocio', 'posses']);
@@ -195,6 +195,23 @@ export function daSituacaoDeHoje(e: EstadoVida, c: Conteudo, memoria: MemoriaJog
   );
 }
 
+/** Marcada por uma escolha: desta vida, ou da de quem veio antes (o que a herança trouxe aponta o começo desta). */
+const daEscolha = (e: EstadoVida, a: ItemAgenda): boolean => a.origem !== null && (entradaDe(e, a.origem)?.escolha !== undefined || a.origem === e.historico[0]?.id);
+/** O peso no teto da régua (scripts/pesos.ts › PESO_DA_QUE_QUASE_NUNCA_CABE). */
+const PESO_DE_RARA = 15_000;
+const ehRara = (s: Storylet): boolean => (s.peso ?? 1) >= PESO_DE_RARA && !s.marco && !s.apenasAgendado && !s.cobra && (s.tipo === undefined || s.tipo === 'evento');
+/** Uma rara de cada vez: quem tem um império cabe em muitas, e a vida dele não é só isso. */
+const ENTRE_RARAS = 3;
+function raraHaPouco(e: EstadoVida, c: Conteudo): boolean {
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ano <= e.ano - ENTRE_RARAS) return false;
+    const s = h.ref === undefined ? undefined : c.porId.get(h.ref);
+    if (s && ehRara(s)) return true;
+  }
+  return false;
+}
+
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
   // 0. Quem cumpriu os anos do curso se forma; quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
@@ -227,6 +244,13 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if (doAnoPassado?.apenasAgendado && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     const semTrabalho = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'sem_trabalho');
     if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
+  }
+  // 0c'. A cena que a régua mediu como rara (`npm run pesos`: cabe em poucas vidas, e quase nunca veio) tem a vez no ano em que cabe,
+  //      se o que está marcado pode esperar um ano (I-490). O peso sozinho não a trazia: ele só vale no sorteio, e ela perdia antes, na fila.
+  //      A continuação do que quem joga escolheu não espera por ela: é a vida dele respondendo.
+  if (!raraHaPouco(e, c) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+    const raras = candidatosDe(daIdade.filter(ehRara), e, memoria, 'diretor', () => true).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (raras.length > 0) return sortearPorSaliencia(e, raras);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
   // O mundo que esperou demais só toma a vez da história que a fila já adiou: a que cai hoje cai hoje.
@@ -316,6 +340,9 @@ const doMundo = (s: Storylet): boolean =>
  * vida inteira via quatro das seiscentas cenas: nenhum peso salva quem está na última fila.
  */
 function mundoEsperando(e: EstadoVida, c: Conteudo, anos: number = AGON.mundoEspera): boolean {
+  // O jovem espera menos: dos 18 aos 24 a fila das provas, do voto e do diploma tomava todos os anos, e quem nasce rico
+  // cabia no carro de presente em 794 vidas de 3.000 sem ganhar em nenhuma (I-490).
+  anos = Math.min(anos, Math.max(2, e.idade - 18));
   if (e.idade < 18 + anos) return false;
   for (let i = e.historico.length - 1; i >= 0; i--) {
     const h = e.historico[i]!;

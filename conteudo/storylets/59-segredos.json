@@ -502,7 +502,7 @@
     "id": "o_esquema_do_colega",
     "ator": ["colega"],
     "idade": [22, 65],
-    "peso": 920,
+    "peso": 1200,
     "condicoes": { "chefe.vivo": true, "semMarcas": ["chefe.escondido_esquema", "ator.sabe_esquema"], "ator.idade": { "min": 20 } },
     "texto": "{ator} chamou você para um café fora da firma e explicou, baixinho, como dá para tirar um dinheiro por fora do contrato com o fornecedor. Só falta a sua assinatura.",
     "resumo": "ouviu {ator.quem} propor um dinheiro por fora",
@@ -686,7 +686,7 @@
       42,
       82
     ],
-    "peso": 350,
+    "peso": 380,
     "condicoes": {
       "semMarcas": [
         "ator.escondido_exame",
