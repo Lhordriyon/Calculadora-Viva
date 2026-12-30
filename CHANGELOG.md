@@ -34,6 +34,7 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **Cada um quer a sua coisa** (`ambicoes.ts`, `inedito.ts`, I-487): o plano que outra pessoa da roda tem puxa menos, a frase lida é reconhecida também com "ele" e "dela", e a saúde ganhou dez finais.
 - **A mesma frase, só uma vez** (I-488): 24 → 10 frases repetidas por vida (80 vidas). Variantes nas cenas que mais voltavam; `o_amor_quer_voltar` só com quem se mudou junto; o mutirão da laje não chega a quem já tem R$ 250 mil.
 - **O cargo leva o seu tempo** (`regras.ts › tempoNoCargo`, I-489): a chance de promoção cresce com os anos no cargo; 44 cenas de ofício ganharam o cargo máximo (`nivel`); a demissão da escola e do hospital tem texto próprio.
+- **O que tem data chega na data** (I-490): `primeiro_balanco_na_bolsa` e `cade_investiga` são marcados pela estreia e pelo truste (`empresa.ts › marcarDaPrincipal`); `a_casa_que_te_recebeu`, por quem acolheu. Quem herda conta como tempo cheio no cargo, e `idadeDeSubir` fecha a escada dos 58 aos 65. `textoDoDesfecho` reconhece a frase já lida sem olhar o nome.
 - **O sonho de governar espera quem está no cargo** (I-461), e "vocês duas" é "vocês duas" (I-462).
 
 ---
