@@ -626,6 +626,14 @@ export function motivoParaNaoOperarNegocio(e: EstadoVida, c: Conteudo, op: Opera
 export const NOME_DO_PRECO: Record<Preco, string> = { popular: 'o preço popular', medio: 'o preço de mercado', premium: 'o preço premium' };
 const NOME_DO_SALARIO: Record<Salario, string> = { piso: 'o piso da categoria', mercado: 'o salário de mercado', acima: 'acima do mercado' };
 
+/** "8% das vendas em marketing e nada em pesquisa": o zero se diz por extenso (I-504). */
+function oQueVaiPara(marketing: number, pd: number): string {
+  const p = (x: number): string => `${Math.round(x * 100)}%`;
+  if (marketing <= 0 && pd <= 0) return 'tudo de volta no caixa: nada de marketing, nada de pesquisa';
+  if (marketing <= 0) return `${p(pd)} das vendas em pesquisa e desenvolvimento, e nada em marketing`;
+  return `${p(marketing)} das vendas em marketing e ${pd > 0 ? p(pd) : 'nada'} em pesquisa e desenvolvimento`;
+}
+
 /** A decisão vira estado (com a entrada de causa) e a frase da linha do tempo. */
 export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, reg: Mudanca[], nomeDaEmpresa: string): { texto: string; resumo: string } {
   const id = op.empresa ?? 'empresa';
@@ -641,7 +649,7 @@ export function operarNegocio(e: EstadoVida, c: Conteudo, op: OperacaoNegocio, r
       somar(e, reg, id, 'marketing', op.marketing - (emp.n['marketing'] ?? 0), 'negocio');
       somar(e, reg, id, 'pd', op.pd - (emp.n['pd'] ?? 0), 'negocio');
       return {
-        texto: `${nomeDaEmpresa} passou a pôr ${Math.round(op.marketing * 100)}% das vendas em marketing e ${Math.round(op.pd * 100)}% em pesquisa e desenvolvimento.`,
+        texto: `${nomeDaEmpresa} passou a pôr ${oQueVaiPara(op.marketing, op.pd)}.`,
         resumo: `mudou as verbas de marketing e de pesquisa de ${nomeDaEmpresa}`,
       };
     case 'expandir': {

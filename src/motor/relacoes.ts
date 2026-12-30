@@ -268,7 +268,8 @@ export function semONome(texto: string, id: string, en: Entidade): string {
     const [de, com, so] = expressoesDe(nome);
     t = t.replace(de, ela ? 'dela' : 'dele').replace(com, ela ? 'com ela' : 'com ele').replace(so, ela ? 'ela' : 'ele');
   }
-  return t;
+  // "Sua filha Ana" pode virar dois pronomes seguidos (o papel e o nome): fica um.
+  return t.replace(/(?<!\p{L})(d?el[ae]) el[ae](?!\p{L})/gu, '$1');
 }
 
 const PARENTESCO: Record<string, string> = { mae: 'mãe', pai: 'pai' };

@@ -4505,7 +4505,10 @@
     "de_longe": [
       "Na última ligação, {ator:ele|ela} perguntou se você estava comendo direito. Veio a lembrança {ator.lembranca}.",
       "Vocês se falaram na véspera, sobre nada. A distância nunca foi tão grande quanto no dia seguinte.",
-      "Morava longe e era de perto. Veio a lembrança {ator.lembranca}."
+      "Morava longe e era de perto. Veio a lembrança {ator.lembranca}.",
+      "A passagem para as férias já estava comprada. Veio a lembrança {ator.lembranca}.",
+      "{ator:Ele|Ela} guardava o seu áudio mais antigo e punha para as visitas ouvirem. Foi a vizinha quem contou.",
+      "Na estrada, você ensaiou o que ia dizer. Chegou e só conseguiu arrumar a gola {ator:dele|dela}."
     ]
   },
   "vontades": [

@@ -16,3 +16,9 @@ export function acertarCidade(s: string): string {
     return `${/^\p{Lu}/u.test(prep) ? nova[0]!.toUpperCase() + nova.slice(1) : nova} ${ele ?? ela}`;
   });
 }
+
+const DA_EMPRESA: Readonly<Record<string, readonly [string, string]>> = { em: ['no', 'na'], de: ['do', 'da'], por: ['pelo', 'pela'], a: ['ao', 'à'] };
+/** "O produto de A Batista Eventos" vira "da Batista Eventos": a preposição e o artigo com que o nome da empresa vem (I-504). */
+export function acertarArtigo(s: string): string {
+  return s.replace(/(?<!\p{L})(em|de|por|a) ([AO]) (?=\p{Lu})/gu, (_, prep: string, artigo: string) => `${DA_EMPRESA[prep]![artigo === 'O' ? 0 : 1]} `).replace(/(?<=\p{L},? )([AO]) (?=\p{Lu})/gu, (_, artigo: string) => `${artigo.toLowerCase()} `);
+}

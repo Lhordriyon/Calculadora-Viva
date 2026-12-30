@@ -556,7 +556,13 @@
     "ator": ["amigo"],
     "idade": [14, 40],
     "condicoes": { "ator.vinculo": { "min": 30 }, "semMarcas": ["ator.mora_longe", "ator.rompido"] },
-    "texto": "{ator} vai se mudar para [o outro lado do país|outro estado|uma cidade a um dia de ônibus] por causa de [um emprego|um amor|uma bolsa de estudos].",
+    "trechos": {
+      "motivo": [
+        { "se": { "ator.idade": { "max": 17 } }, "texto": "por causa do trabalho [do pai|da mãe], e ninguém perguntou a opinião {ator:dele|dela}" },
+        { "texto": "por causa de [um emprego|um amor|uma bolsa de estudos]" }
+      ]
+    },
+    "texto": "{ator} vai se mudar para [o outro lado do país|outro estado|uma cidade a um dia de ônibus] {motivo}.",
     "resumo": "{ator.quem} se mudou para longe",
     "escolhas": [
       {

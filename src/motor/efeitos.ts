@@ -7,7 +7,7 @@ import { seguirProposta } from './diretoria.ts';
 import { aplicarV, motivoV } from './conexoes.ts';
 import { largarSonhoHerdado, passarSonho, responderAoPrazo, sonhar } from './projetos.ts';
 import { ATIVOS, ATRIBUTOS, type PapelNovo } from './constantes.ts';
-import { ganharCidadania, mudarPorEfeito } from './mudanca.ts';
+import { cidadeDeQuemMoraLonge, ganharCidadania, mudarPorEfeito } from './mudanca.ts';
 import { pesosDoPerfil, realocar } from './carteira.ts';
 import { comprarPorEfeito, venderParteDosTitulos } from './tesouro.ts';
 import { motivoParaNaoOperarBem, operarBem } from './bens.ts';
@@ -271,6 +271,9 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   }
   for (const caminho of ef.marcas ?? []) {
     const q = qualidade(caminho, ator);
+    // Quem vai embora numa cena vai para algum lugar: sem a cidade, o telefonema de anos depois vinha do hospital "em" nada (I-504).
+    const foi = q.nome === 'mora_longe' ? e.entidades[q.ent] : undefined;
+    if (foi && !foi.t['cidade'] && c && !jaMorreu(e, q.ent)) definirTexto(e, reg, q.ent, 'cidade', cidadeDeQuemMoraLonge(e, c, foi));
     if (q.ent === ator || !jaMorreu(e, q.ent)) ganhar(e, reg, q.ent, q.nome, origem);
   }
   for (const [caminho, delta] of Object.entries(ef.qualidades ?? {})) {

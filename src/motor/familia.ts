@@ -263,7 +263,7 @@ function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): 
   // Quem esperou no hospital e não viu você chegar não teve você na cabeceira: fica a visita que não houve.
   const falta = en.q['nao_apareceu'];
   const faltou = qual === 'perto' && falta !== undefined && e.ano - falta.ano <= 3;
-  const partes = qual && !faltou ? [renderizar(sortear(e.rng, c.mundo.despedidas[qual !== 'perto' ? qual : en.q['mora_longe'] ? 'de_longe' : en.q['doente'] ? 'perto' : 'de_repente']), ctx)] : [];
+  const partes = qual && !faltou ? [inedito(e, () => renderizar(sortear(e.rng, c.mundo.despedidas[qual !== 'perto' ? qual : en.q['mora_longe'] ? 'de_longe' : en.q['doente'] ? 'perto' : 'de_repente']), ctx))] : [];
   // A visita que você prometeu e não deu tempo.
   if (en.q['prometeu_visita'] || faltou) partes.push(capitalizar(renderizar(sortear(e.rng, c.mundo.despedidas.promessa), ctx)));
   // A vontade que ficou guardada também fica dita.

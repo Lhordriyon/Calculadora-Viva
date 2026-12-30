@@ -454,7 +454,13 @@
     "repetivel": true,
     "intervalo": 8,
     "peso": 15000,
-    "texto": "O bloco liberal, em que você votou, cortou impostos e programas sociais. A economia cresceu {pais.crescimento}% no ano; a fila do posto e o pedinte no sinal também.",
+    "texto": "O bloco liberal, em que você votou, cortou impostos e programas sociais. {conta}",
+    "trechos": {
+      "conta": [
+        { "se": { "pais.crescimento": { "min": 1 } }, "texto": "A economia cresceu {pais.crescimento}% no ano; a fila do posto e o pedinte no sinal também." },
+        { "texto": "A economia não cresceu no ano. A fila do posto e o pedinte no sinal, sim." }
+      ]
+    },
     "resumo": "viu de perto o governo em que votou",
     "escolhas": [
       {
