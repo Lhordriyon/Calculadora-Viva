@@ -56,6 +56,7 @@ Você achou incoerências jogando. Consertei cada uma, joguei mais de vinte vida
 - **O país cansa, e você percebe.** Quando o povo passa a acreditar em quem manda, ou deixa de acreditar, sai uma linha com o motivo.
 - **A eleição tem o ano dela.** Quem vive 70 anos vota umas três vezes para presidente. Antes, nem duas.
 - **Crime se paga pelo que rendeu.** Quem aceitava R$ 1,5 milhão de propina "devolvia tudo" com R$ 15 mil. Agora devolve o que levou.
+- **A aposentadoria olha a vida inteira.** Quem foi gerente por dezesseis anos e terminou fazendo reforma se aposentava com R$ 1,7 mil. Agora conta a média de todos os salários.
 - **O tamanho do grupo vira história.** Passar de dez mil funcionários traz o sindicato à sua porta.
 - **Cada época com o que ela tinha.** Em 1967, o conselho não descobre mais uma inteligência artificial.
 

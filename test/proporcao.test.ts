@@ -60,9 +60,9 @@ describe('o dinheiro segue o tamanho do salário', () => {
     expect(e.entidades['eu']!.n['dinheiro']!).toBeGreaterThanOrEqual(690_000);
   });
 
-  it('a aposentadoria sai do salário: do mínimo ao teto do INSS, e mais no serviço público', () => {
+  it('a aposentadoria sai da média dos salários: do mínimo ao teto do INSS, e mais no serviço público', () => {
     expect(lerCaminho(adulto(18_000), 'eu.beneficio')).toBe(20_000);
-    expect(lerCaminho(adulto(60_000), 'eu.beneficio')).toBe(42_000);
+    expect(lerCaminho(adulto(60_000), 'eu.beneficio')).toBe(48_000);
     expect(lerCaminho(adulto(2_400_000), 'eu.beneficio')).toBe(98_000);
     const servidor = adulto(300_000);
     servidor.entidades['eu']!.q['servidor'] = marca(servidor);

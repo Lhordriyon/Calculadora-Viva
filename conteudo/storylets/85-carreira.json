@@ -816,14 +816,14 @@
     "repetivel": true,
     "intervalo": 3,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "a crise" }, { "texto": "a recessão" }] },
-    "texto": "Com {fase}, o movimento do seu negócio caiu pela metade. O contador fala em \"segurar o caixa\" como quem fala em segurar uma onda com as mãos.",
+    "texto": "[Com {fase}, o movimento do seu negócio caiu pela metade. O contador fala em \"segurar o caixa\" como quem fala em segurar uma onda com as mãos.|Com {fase}, quem comprava do seu negócio à vista pede para anotar, e quem anotava sumiu. O caderno está cheio, e o caixa, não.|O telefone do seu negócio passou a semana sem tocar. Na quinta, tocou: era o fornecedor, também preocupado com {fase}.]",
     "resumo": "viu o negócio apertar com {fase}",
     "escolhas": [
       {
         "texto": "Cortar custos e segurar",
         "resumo": "cortou custos para segurar o negócio",
         "resultado": {
-          "texto": "Você cortou o café, o estoque e duas pessoas. O negócio ficou de pé, menor e mais triste.",
+          "texto": "[Você cortou o café, o estoque e o que mais doía cortar. O negócio ficou de pé, menor e mais triste.|Você passou a abrir mais tarde e a fechar mais cedo, e renegociou até o aluguel. Sobrou o negócio e uma planilha que você sabe de cor.]",
           "efeitos": { "rendaFator": 0.85, "felicidade": -2 }
         }
       },
@@ -1427,6 +1427,8 @@
       {
         "texto": "Fazer reforma por conta",
         "resumo": "começou a fazer reformas por conta própria",
+        "condicoes": { "renda": { "max": 70000 } },
+        "soSeCabe": true,
         "resultado": {
           "texto": "Cartão de visita impresso na gráfica da esquina e o primeiro cliente: a vizinha, que pagou em dia e em bolo.",
           "efeitos": {

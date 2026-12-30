@@ -1,10 +1,12 @@
 /** I-491: o que três gerações lidas inteiras mostraram, consertado na causa. */
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
-import { beneficioDe } from '../src/motor/campos.ts';
+import { beneficioDe, lerCaminho, mediaDosSalarios } from '../src/motor/campos.ts';
 import { valorDoPedido } from '../src/motor/decisao.ts';
 import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
-import { somarQualidade } from '../src/motor/livro.ts';
+import { comViagem } from '../src/motor/escala.ts';
+import { lancar, novaEntrada, somar, somarQualidade } from '../src/motor/livro.ts';
+import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { jaConcorreu } from '../src/motor/poder.ts';
 import { atende } from '../src/motor/condicoes.ts';
 import { criarRng } from '../src/motor/rng.ts';
@@ -100,3 +102,46 @@ it('a concorrência que veio com a herança não chega como gente nova (I-494)',
   }
   expect(vistas).toBeGreaterThan(0);
 }, 120_000);
+
+describe('mais uma geração lida inteira (I-497)', () => {
+  const adulto = (idade: number): EstadoVida => {
+    const e = nascer(c, { semente: 3, ano: 2026 });
+    e.idade = idade;
+    e.ano = e.anoNascimento + idade;
+    return e;
+  };
+  const muda = (e: EstadoVida, idade: number, d: number): void => {
+    const reg: Mudanca[] = [];
+    const h = novaEntrada(e, { tipo: 'evento', causa: 'escolha', texto: 'Trabalho.' });
+    h.idade = idade;
+    h.ano = e.anoNascimento + idade;
+    somar(e, reg, 'eu', 'renda', d);
+    lancar(e, h, reg);
+  };
+
+  it('o INSS olha a vida de trabalho, e não só o último salário', () => {
+    const e = adulto(65);
+    muda(e, 25, 60_000);
+    muda(e, 40, 60_000);
+    muda(e, 55, -100_000);
+    // Quinze anos a 60 mil, quinze a 120 mil e onze a 20 mil.
+    expect(mediaDosSalarios(e)).toBeCloseTo((15 * 60_000 + 15 * 120_000 + 11 * 20_000) / 41, 0);
+    expect(lerCaminho(e, 'eu.beneficio')).toBeGreaterThan(50_000);
+  });
+
+  it('o golpe num negócio pequeno não deixa dívida de fortuna', () => {
+    const e = adulto(60);
+    const eu = e.entidades['eu']!;
+    Object.assign(eu.n, { renda: 30_000, dinheiro: 1_000_000 });
+    const s = c.porId.get('socio_sumiu')!;
+    const fator = (): number => comViagem(e, s, undefined).escolhas![0]!.fracasso!.efeitos!.patrimonioFator!;
+    expect(fator()).toBeCloseTo(0.88, 5);
+    eu.n['renda'] = 400_000;
+    expect(fator()).toBe(0.5);
+  });
+
+  it('quem trabalha não é chamado para a casa de repouso', () => {
+    const s = c.porId.get('a_casa_ficou_grande')!;
+    expect(s.condicoes?.['eu.tem_chefe']).toEqual({ max: 0 });
+  });
+});

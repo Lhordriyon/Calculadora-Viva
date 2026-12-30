@@ -839,7 +839,7 @@
     "ator": ["filho"],
     "condicoes": { "ator.idade": { "min": 23, "max": 44 }, "semMarcas": ["ator.casado", "ator.rompido"] },
     "peso": 310,
-    "texto": "[{ator} vai casar e quer saber se você ajuda com a festa. Já tem até salão visitado.|{ator} vai casar e quer saber se você ajuda com a festa. O casal fez uma planilha com três abas.|{ator} pediu para falar com você antes do almoço, sem a família em volta. Vai casar. Só depois do abraço veio a segunda parte: o preço do salão.|No meio da louça, {ator} disse que vai casar e continuou enxugando o mesmo prato. A festa ainda não tem tamanho. Está esperando você dizer qual é.]",
+    "texto": "[{ator} vai casar e quer saber se você ajuda com a festa. Já tem até salão visitado.|{ator} vai casar e quer saber se você ajuda com a festa. O casal fez uma planilha com três abas.|{ator} pediu para falar com você antes do almoço, sem a família em volta. Vai casar. Só depois do abraço veio a segunda parte: o preço do salão.|No meio do almoço, {ator} disse que vai casar e continuou cortando a mesma batata. A festa ainda não tem tamanho. Está esperando você dizer qual é.]",
     "resumo": "ajudou a decidir o casamento de {ator}",
     "escolhas": [
       {

@@ -352,7 +352,7 @@
         "resumo": "ficou feliz de verdade com a riqueza de {ator}",
         "resultado": {
           "texto": "Você foi na festa da casa nova, elogiou a piscina e não pediu nada. {ator} disse que você é dos poucos que não mudaram.",
-          "efeitos": { "ator.vinculo": 8, "felicidade": 1 }
+          "efeitos": { "ator.dinheiro": 3000000, "ator.vinculo": 8, "felicidade": 1 }
         }
       },
       {
@@ -363,11 +363,11 @@
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "{ator} te pôs para cuidar de um dos negócios, de noite e aos sábados, sem largar o que você já faz. A amizade ganhou planilha, e por enquanto as duas vão bem.",
-          "efeitos": { "rendaFator": 1.3, "ator.vinculo": 2 }
+          "efeitos": { "ator.dinheiro": 3000000, "rendaFator": 1.3, "ator.vinculo": 2 }
         },
         "fracasso": {
           "texto": "{ator} disse que \"misturar amizade e negócio não dá certo\". Você concordou sorrindo e chorou no elevador.",
-          "efeitos": { "ator.vinculo": -6, "felicidade": -2 }
+          "efeitos": { "ator.dinheiro": 3000000, "ator.vinculo": -6, "felicidade": -2 }
         }
       },
       {
@@ -375,7 +375,7 @@
         "resumo": "se afastou de {ator} depois que ficou ric{ator:o|a}",
         "resultado": {
           "texto": "A piscina, os amigos novos, a conversa sobre vinho: não era mais o seu lugar. Vocês viraram curtida em foto.",
-          "efeitos": { "ator.vinculo": -10 }
+          "efeitos": { "ator.dinheiro": 3000000, "ator.vinculo": -10 }
         }
       }
     ]

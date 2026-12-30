@@ -33,7 +33,7 @@
     ]
   },
   {
-    "id": "socio_sumiu", "situacao": "negocio",
+    "id": "socio_sumiu", "situacao": "negocio", "perdaAte": 4,
     "idade": [25, 70],
     "condicoes": {
       "algumaMarca": ["empreendedor", "socio", "herdeiro_negocio"],
@@ -55,17 +55,17 @@
       {
         "texto": "Processar e ir atrás",
         "resumo": "processou quem sumiu com o dinheiro da empresa",
-        "efeitos": { "patrimonioFator": 0.5, "dinheiro": -15000, "empresaFator": 0.6 },
+        "efeitos": { "dinheiro": -15000, "empresaFator": 0.6 },
         "teste": { "chance": 0.35 },
         "sucesso": {
           "texto": "Três anos de processo e um advogado teimoso depois, a justiça bloqueou os bens do fugitivo. Parte do dinheiro voltou.",
           "resumo": "recuperou na justiça parte do dinheiro roubado da empresa",
-          "efeitos": { "dinheiro": 150000, "felicidade": 3 }
+          "efeitos": { "patrimonioFator": 0.8, "felicidade": 3 }
         },
         "fracasso": {
-          "texto": "O processo andou, parou e andou de novo. O fugitivo, ninguém sabe onde andou.",
-          "resumo": "perdeu metade do patrimônio num golpe dentro da própria empresa",
-          "efeitos": { "felicidade": -3 }
+          "texto": "O processo andou, parou e andou de novo. O fugitivo, ninguém sabe onde andou, e as dívidas sabiam o seu endereço.",
+          "resumo": "pagou as dívidas de um golpe dentro da própria empresa",
+          "efeitos": { "patrimonioFator": 0.5, "felicidade": -3 }
         }
       },
       {

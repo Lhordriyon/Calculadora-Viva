@@ -495,6 +495,8 @@ export const Storylet = z
     /** Valores em reais de hoje usados no texto como {nome_do_valor}. */
     valores: z.record(z.string().regex(/^[a-z_]+$/), z.number()).optional(),
     /** As contas crescem com a fortuna (conta e aplicações), com o valor da empresa ou, no que o trabalho paga, com a renda, ou com o que o crime rendeu, a partir da referência e até o teto (escala.ts). */
+    /** O que um fator tira do patrimônio cabe nestes anos de renda: o golpe num negócio pequeno não deixa dívida de fortuna (escala.ts). */
+    perdaAte: z.number().positive().optional(),
     escala: z.strictObject({ base: z.enum(['fortuna', 'empresa', 'renda', 'crime']).optional(), referencia: z.number().positive(), teto: z.number().positive() }).optional(),
     trechos: z.record(z.string().regex(/^[a-z_]+$/), z.array(Trecho).min(2)).optional(),
     texto: z.string().min(1),

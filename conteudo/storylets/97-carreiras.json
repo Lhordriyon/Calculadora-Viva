@@ -599,15 +599,15 @@
     "idade": [20, 70],
     "condicoes": { "carreira": ["pedreiro", "eletricista", "engenheiro", "arquiteto"] },
     "repetivel": true,
-    "intervalo": 5,
-    "texto": "A obra está três semanas atrasada, o cliente ameaça processo e o material barato que chegou não é o que foi comprado.",
+    "intervalo": 9,
+    "texto": "[A obra está três semanas atrasada, o cliente ameaça processo e o material barato que chegou não é o que foi comprado.|O caminhão descarregou o ferro errado: mais fino, mais barato e sem nota. A entrega é na sexta, e o dono da obra já convidou a família para ver.|O cimento veio vencido, com a data raspada. Faltam doze dias para a entrega, e o depósito não atende o telefone.]",
     "resumo": "enfrentou uma obra atrasada",
     "escolhas": [
       {
         "texto": "Refazer com o material certo",
         "resumo": "refez uma obra com o material certo",
         "resultado": {
-          "texto": "Você pagou a diferença do bolso e entregou atrasado e direito. O cliente indicou você para a família.",
+          "texto": "[Você pagou a diferença do bolso e entregou atrasado e direito. O cliente indicou você para a família.|Você mandou tudo de volta e refez no fim de semana. Ninguém viu o que havia embaixo do reboco. Você viu, e dormiu bem.]",
           "efeitos": { "dinheiro": -15000, "felicidade": 2, "eu.nivel": 1 }
         }
       },
@@ -615,7 +615,7 @@
         "texto": "Entregar como está",
         "resumo": "entregou uma obra com material barato",
         "resultado": {
-          "texto": "Entregou no prazo. A rachadura apareceu no ano seguinte, e o cliente também.",
+          "texto": "[Entregou no prazo. A rachadura apareceu no ano seguinte, e o cliente também.|A festa de entrega foi bonita. Quando a banda parou, você ouviu um estalo, e só você olhou para a parede.]",
           "efeitos": { "eu.rastro": 10, "dinheiro": 8000, "felicidade": -2 }
         }
       }

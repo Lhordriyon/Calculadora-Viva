@@ -633,6 +633,7 @@
     {
       "id": "ambicioso",
       "nome": { "m": "ambicioso", "f": "ambiciosa" },
+      "porque": "só pensa no próximo passo",
       "ajuda": 0.9,
       "briga": 1.3,
       "vinculo": -3,

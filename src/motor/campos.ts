@@ -393,13 +393,46 @@ function herancaRecente(e: EstadoVida, eu: Entidade): number {
   return veio >= 0.3 * Math.max(0, patrimonioTotal(e)) ? veio : 0;
 }
 
+const mediaCache = new WeakMap<EstadoVida, { n: number; renda: number; media: number }>();
+
 /**
- * A aposentadoria sai do salário: 70% dele, do salário mínimo ao teto do INSS. O que o serviço público paga a mais vem
+ * A média do que o trabalho pagou, ano a ano, dos 18 até hoje (os anos sem renda não contam), refeita pelo livro: a renda
+ * de hoje menos cada mudança dela. Quem foi gerente por dezesseis anos e terminou fazendo reforma não se aposenta com o
+ * salário da reforma (I-497).
+ */
+export function mediaDosSalarios(e: EstadoVida): number {
+  const agora = e.entidades['eu']?.n['renda'] ?? 0;
+  const velho = mediaCache.get(e);
+  if (velho && velho.n === e.historico.length && velho.renda === agora) return velho.media;
+  let r = agora;
+  for (const h of e.historico) for (const m of h.mudancas ?? []) if (m.c === 'eu.renda') r -= m.d ?? 0;
+  let soma = 0;
+  let anos = 0;
+  let idade = e.historico[0]?.idade ?? e.idade;
+  const fechar = (ate: number): void => {
+    for (; idade < ate; idade++) {
+      if (idade < 18 || r <= 0) continue;
+      soma += r;
+      anos++;
+    }
+  };
+  for (const h of e.historico) {
+    fechar(h.idade);
+    for (const m of h.mudancas ?? []) if (m.c === 'eu.renda') r += m.d ?? 0;
+  }
+  fechar(e.idade + 1);
+  const media = anos > 0 ? soma / anos : agora;
+  mediaCache.set(e, { n: e.historico.length, renda: agora, media });
+  return media;
+}
+
+/**
+ * A aposentadoria sai do que a vida de trabalho pagou: 80% da média dos salários, do salário mínimo ao teto do INSS. O que o serviço público paga a mais vem
  * com o tempo nele, inteiro aos vinte anos: quem passou no concurso aos 57 não leva aos 62 a pensão de uma carreira.
  */
-export function beneficioDe(eu: Entidade, idade: number): number {
+export function beneficioDe(eu: Entidade, idade: number, media = eu.n['renda'] ?? 0): number {
   const renda = 0.7 * (eu.n['renda'] ?? 0);
-  const inss = Math.max(PISO_DO_INSS, Math.min(TETO_DO_INSS, renda));
+  const inss = Math.max(PISO_DO_INSS, Math.min(TETO_DO_INSS, 0.8 * media));
   const servidor = eu.q['servidor'];
   if (!servidor) return Math.round(inss);
   const inteira = Math.max(60_000, Math.min(TETO_DO_SERVIDOR, renda));
@@ -1241,9 +1274,9 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
       case 'empresas':
         return ent === 'eu' ? empresasDe(e).length : 0;
       case 'beneficio':
-        return ent === 'eu' ? beneficioDe(en, e.idade) : undefined;
+        return ent === 'eu' ? beneficioDe(en, e.idade, mediaDosSalarios(e)) : undefined;
       case 'beneficio_mes':
-        return ent === 'eu' ? beneficioDe(en, e.idade) / 12 : undefined;
+        return ent === 'eu' ? beneficioDe(en, e.idade, mediaDosSalarios(e)) / 12 : undefined;
       case 'heranca':
         return ent === 'eu' ? herancaRecente(e, en) : undefined;
       case 'plano_ha':

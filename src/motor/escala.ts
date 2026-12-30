@@ -103,10 +103,31 @@ export function naEscala(s: Storylet, fator: number | undefined): Storylet {
   return !s.escala || fator === undefined || fator <= 1 ? s : mudarStorylet(s, (v) => redondo(v * fator));
 }
 
+/** O golpe do tamanho do negócio (`perdaAte`): o que o fator leva não passa de tantos anos do que o trabalho paga. */
+function comPerda(e: EstadoVida, s: Storylet): Storylet {
+  if (s.perdaAte === undefined) return s;
+  const tem = naMao(e);
+  const piso = tem > 0 ? Math.max(0, 1 - (s.perdaAte * (e.entidades['eu']?.n['renda'] ?? 0)) / tem) : 0;
+  const ef = (x: Efeitos): Efeitos => {
+    if (x.patrimonioFator === undefined || x.patrimonioFator >= 1) return x;
+    const r: Efeitos = { ...x };
+    r.patrimonioFator = Math.max(x.patrimonioFator, piso);
+    return r;
+  };
+  const res = <T extends Resultado | undefined>(r: T): T => (r?.efeitos ? { ...r, efeitos: ef(r.efeitos) } : r);
+  return {
+    ...s,
+    ...(s.escolhas
+      ? { escolhas: s.escolhas.map((x) => ({ ...x, ...(x.efeitos ? { efeitos: ef(x.efeitos) } : {}), ...(x.resultado ? { resultado: res(x.resultado) } : {}), ...(x.sucesso ? { sucesso: res(x.sucesso) } : {}), ...(x.fracasso ? { fracasso: res(x.fracasso) } : {}) })) }
+      : {}),
+  };
+}
+
 const viajaCache = new WeakMap<Storylet, boolean>();
 
 /** O storylet com a viagem no preço de quem mora onde a pessoa mora: o que o botão diz, o que a porta pede e o que sai da conta são o mesmo número. */
-export function comViagem(e: EstadoVida, s: Storylet, ator: string | undefined): Storylet {
+export function comViagem(e: EstadoVida, escrito: Storylet, ator: string | undefined): Storylet {
+  const s = comPerda(e, escrito);
   let viaja = viajaCache.get(s);
   if (viaja === undefined) viajaCache.set(s, (viaja = JSON.stringify([s.efeitos, s.escolhas]).includes('"viagem"')));
   if (!viaja) return s;

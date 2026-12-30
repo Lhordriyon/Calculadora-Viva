@@ -12,6 +12,9 @@
       "filho"
     ],
     "condicoes": {
+      "eu.tem_chefe": {
+        "max": 0
+      },
       "ator.idade": {
         "min": 25
       },
