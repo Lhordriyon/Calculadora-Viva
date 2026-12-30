@@ -101,6 +101,8 @@ export const PIRAMIDE_DA_FAMA = 0.45;
  * meia. Numa vida lida, a professora virou diretora de escola aos 28, três anos depois de efetiva (I-489).
  */
 export const tempoNoCargo = (anos: number, nivel: number): number => Math.max(0.1, Math.min(1.5, anos / (3 + nivel)));
+/** A escada para perto do fim: dos 58 aos 65 a promoção fica rara, e depois disso ninguém vira diretor pela primeira vez. */
+export const idadeDeSubir = (idade: number): number => Math.max(0, Math.min(1, (IDADE_APOSENTADORIA - idade) / 7));
 /** Quem sonha em virar estrela (bloco S1) sobe com esta vez a chance numa carreira de holofote: a garra do sonho. */
 export const GARRA_DO_SONHO = 2;
 /** Truste: quanto custa comprar uma concorrente (fração do valor da empresa) e quantas compras fazem um truste. */

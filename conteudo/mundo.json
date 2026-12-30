@@ -1282,6 +1282,9 @@
       "meta": {"filhos": {"min": 3}, "algumaMarca": ["namoro", "casado"]},
       "prazo": 30,
       "conquista": {"texto": "No almoço de domingo faltou cadeira, faltou prato e sobrou barulho. Você olhou a mesa cheia, os três falando ao mesmo tempo, e entendeu que era isso.", "resumo": "realizou o sonho da casa cheia"},
+      "vencidoSe": [
+        { "se": { "marcas": ["sem_filhos"], "algumaMarca": ["namoro", "casado"], "filhos": { "max": 0 } }, "texto": "A casa cheia que você sonhou virou outra: a de dois, com plantas na varanda. Foi escolha, e a escolha foi sua. Num domingo ou outro, você ainda conta as cadeiras.", "resumo": "trocou o sonho da casa cheia por uma casa de dois" }
+      ],
       "nemComecou": "A mesa grande que você imaginou ficou na loja. A sua é pequena, tem uma cadeira a mais, e de vez em quando ela serve.",
       "vencido": {"texto": "A casa não encheu como você sonhou. Mas quem está nela sabe o caminho da cozinha de olhos fechados, e isso também é família.", "resumo": "viu a casa ficar menor do que sonhou"},
       "desistencia": {"texto": "Você desistiu da casa cheia. A casa ficou silenciosa, e você ainda não sabe se gosta.", "resumo": "desistiu do sonho da casa cheia"}
@@ -3700,7 +3703,7 @@
     { "ate": 1920, "de": "a lista de telefones na cabeça", "por": "a lista de fregueses na cabeça" },
     { "ate": 1957, "de": "que antes nem olhava o seu currículo", "por": "que antes nem perguntava o seu nome" },
     { "ate": 1915, "de": "abriu o estúdio de", "por": "abriu a oficina de" },
-    { "ate": 1935, "de": "O viaduto liga", "por": "A ponte liga" },
+    { "ate": 1960, "de": "O viaduto liga", "por": "A ponte liga" },
     { "ate": 1868, "de": "a linha de ônibus que o bairro pedia", "por": "a ponte que o bairro pedia" },
     { "ate": 1935, "de": "O convite tem foto dos noivos na praia, de costas, olhando o horizonte", "por": "O convite veio escrito à mão, com um borrão bem no nome da noiva" },
     { "ate": 1950, "de": "mandou 41 fotos no primeiro dia, todas iguais", "por": "escreveu sete páginas no primeiro dia, todas sobre o nariz" },
@@ -3725,6 +3728,7 @@
     { "ate": 1950, "de": "voltou a ser área de serviço", "por": "voltou a ser quintal" },
     { "ate": 1950, "de": "com faixa e som", "por": "com faixa e sanfona" },
     { "ate": 1910, "de": "numa construtora que mudou de nome", "por": "numa sociedade que mudou de nome" },
+    { "ate": 2003, "de": "tirou foto do seu estande com o celular na altura do peito", "por": "desenhou o seu estande inteiro numa caderneta, com as medidas" },
     { "ate": 1850, "de": "tirou foto antes", "por": "copiou num caderno antes" },
     { "ate": 1850, "de": "a foto", "por": "a pintura" },
     { "ate": 1850, "de": "foto", "por": "pintura" },
@@ -3770,7 +3774,6 @@
     { "ate": 1950, "de": "Fazenda de soja, caminhonete na garagem", "por": "Fazenda de café, cavalo na porta" },
     { "ate": 1950, "de": "no trailer do circo", "por": "na carroça do circo" },
     { "ate": 1985, "de": "de marketing", "por": "de anúncio" },
-    { "ate": 2003, "de": "tirou foto do seu estande com o celular na altura do peito", "por": "desenhou o seu estande inteiro numa caderneta, com as medidas" },
     { "ate": 1996, "de": "vazou na internet", "por": "correu o comércio da cidade, copiado à mão" },
     { "ate": 1940, "de": "serviço de postos de saúde", "por": "serviço de casas de saúde" },
     { "ate": 1930, "de": "A fila do posto", "por": "A fila da enfermaria" },
@@ -4441,6 +4444,7 @@
       "Fazia {ator.sem_contato} anos que vocês não conversavam de verdade, e agora não dá mais.",
       "Você soube pelo grupo da família. Fazia {ator.sem_contato} anos que não ligava.",
       "Você ia ligar. Fazia {ator.sem_contato} anos que ia ligar.",
+      "Na agenda {ator:dele|dela}, o seu nome ainda estava com o telefone antigo. {ator.sem_contato} anos sem uma conversa.",
       "{ator.sem_contato} anos sem uma conversa de verdade. No celular, a última mensagem era um parabéns, com atraso.",
       "Ninguém mais lembrava por que vocês tinham parado de se falar. Nem você."
     ],
@@ -4455,6 +4459,8 @@
       "A última mensagem {ator:dele|dela} era uma foto borrada do almoço. Você ampliou até virar só cor.",
       "Vocês tinham deixado um assunto para depois, bobo, desses que cabem em qualquer dia. Veio a lembrança {ator.lembranca}.",
       "No bolso do casaco {ator:dele|dela} havia uma lista de compras, e o último item era para você.",
+      "O café que {ator:ele|ela} passou de manhã ainda estava morno na garrafa. Ninguém teve coragem de jogar fora.",
+      "Na gaveta {ator:dele|dela}, um presente embrulhado, com o seu nome e sem data.",
       "Na véspera, vocês tinham falado de bobagem. Veio a lembrança {ator.lembranca}.",
       "Vocês tinham um almoço marcado para domingo. No velório, contaram a história {ator.lembranca}, e todo mundo riu chorando.",
       "Não deu tempo de dizer nada. Ficou a lembrança {ator.lembranca}, e a esperança de que {ator:ele|ela} também lembrasse."

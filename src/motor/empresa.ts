@@ -551,6 +551,14 @@ export function venderSubsidiarias(e: EstadoVida, c: Conteudo, reg: Mudanca[], p
 }
 
 /**
+ * O que a bolsa e o truste trazem no ano seguinte tem data: pelo sorteio, a janela curta fechava antes da vez, e em
+ * 10.000 vidas ninguém viu o primeiro balanço nem a investigação (I-490). A cena fala da empresa que se cuida de perto.
+ */
+function marcarDaPrincipal(e: EstadoVida, id: string, evento: string, origem: number): void {
+  if (id === PRINCIPAL && !e.agenda.some((a) => a.evento === evento)) e.agenda.push({ evento, ano: e.ano + 1, origem });
+}
+
+/**
  * A empresa vai para a bolsa: passa a valer mais (tem preço todo dia), quem
  * joga vende um pedaço da parte dele na estreia, pelo preço da fase do país,
  * e ela depende menos dele (conselho, auditoria, balanço público). Devolve o
@@ -562,6 +570,7 @@ export function abrirCapital(e: EstadoVida, reg: Mudanca[], origem: number, id =
   somar(e, reg, id, 'valor', (emp.n['valor'] ?? 0) * PREMIO_DA_BOLSA);
   ganhar(e, reg, id, 'na_bolsa', origem);
   somar(e, reg, id, 'dependencia', -GOVERNANCA_DA_BOLSA);
+  marcarDaPrincipal(e, id, 'primeiro_balanco_na_bolsa', origem);
   return venderParte(e, reg, FRACAO_NA_ESTREIA, precoDeVenda(momentoDoPais(e).empresa), id);
 }
 
@@ -1057,7 +1066,10 @@ function comprarAConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: En
   }
   somarQualidade(e, reg, id, 'aquisicoes', 1, origem);
   const truste = (emp.q['aquisicoes']?.v ?? 0) >= AQUISICOES_TRUSTE && ganhar(e, reg, id, 'truste', origem);
-  if (truste) somar(e, reg, id, 'tracao', 5);
+  if (truste) {
+      somar(e, reg, id, 'tracao', 5);
+      marcarDaPrincipal(e, id, 'cade_investiga', origem);
+    }
   // A condição do Cade: a comprada vende a menor unidade que produz (se tiver mais de uma), funcionando, ao mercado.
   let condicao = '';
   if (cade.decisao === 'condicao') {
@@ -1250,7 +1262,10 @@ export function operarEmpresa(e: EstadoVida, c: Conteudo, op: OperacaoEmpresa, r
     }
     somarQualidade(e, reg, id, 'aquisicoes', 1, origem);
     const truste = (emp.q['aquisicoes']?.v ?? 0) >= AQUISICOES_TRUSTE && ganhar(e, reg, id, 'truste', origem);
-    if (truste) somar(e, reg, id, 'tracao', 5);
+    if (truste) {
+      somar(e, reg, id, 'tracao', 5);
+      marcarDaPrincipal(e, id, 'cade_investiga', origem);
+    }
     const junto = delas > 0 ? `, com ${delas === 1 ? 'a subsidiária' : `as ${delas.toLocaleString('pt-BR')} subsidiárias`} dela` : '';
     const fim = truste ? ' Com essa, metade do mercado tem o seu sobrenome: é um truste, e o governo vai reparar.' : '';
     return {
@@ -1386,6 +1401,7 @@ function fundir(e: EstadoVida, c: Conteudo, reg: Mudanca[], alvo: string, absorv
   if (mesmoRamo) {
     somarQualidade(e, reg, alvo, 'aquisicoes', 1 + (b.q['aquisicoes']?.v ?? 0), origem);
     truste = (a.q['aquisicoes']?.v ?? 0) >= AQUISICOES_TRUSTE && ganhar(e, reg, alvo, 'truste', origem);
+    if (truste) marcarDaPrincipal(e, alvo, 'cade_investiga', origem);
   }
   // O que a absorvida montou nas frentes passa a ser da que fica.
   passarFrentes(e, reg, b, a, 'fusao');

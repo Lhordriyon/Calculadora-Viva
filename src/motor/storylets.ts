@@ -25,7 +25,7 @@ import { morrerSePreciso } from './morte.ts';
 import { VARIOS } from './constantes.ts';
 import { convivem, temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
-import { inedito, primeiroInedito, semRemateVelho, temaRecente } from './inedito.ts';
+import { inedito, primeiroInedito, semNomes, semRemateVelho, temaRecente } from './inedito.ts';
 import { aleatorio, comRamo, sortear } from './rng.ts';
 import { qualidadeDoProjeto } from './projetos.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
@@ -43,7 +43,7 @@ export function textoDoDesfecho(e: EstadoVida, r: Resultado, ctx: ContextoTexto)
   const inteiro = inedito(e, () => capitalizar(renderizar(r.texto, ctx)));
   const repete = r.repete;
   // O desfecho guardado pode ter o "para onde foi o dinheiro" no fim: o começo igual já é a mesma frase.
-  if (repete === undefined || !e.historico.some((h) => h.resultado?.startsWith(inteiro))) return inteiro;
+  if (repete === undefined || !e.historico.some((h) => h.resultado !== undefined && semNomes(h.resultado).startsWith(semNomes(inteiro)))) return inteiro;
   return inedito(e, () => capitalizar(renderizar(repete, ctx)));
 }
 

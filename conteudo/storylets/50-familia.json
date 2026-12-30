@@ -805,7 +805,7 @@
         "resumo": "ligou para quem também gostava de {ator}",
         "costume": "presente",
         "resultado": {
-          "texto": "A ligação durou duas horas. Cada um tinha uma história de {ator} que o outro não conhecia.",
+          "texto": "[A ligação durou duas horas. Cada um tinha uma história de {ator} que o outro não conhecia.|Do outro lado, a pessoa atendeu e não falou nada. Vocês ficaram um tempo assim, ouvindo a respiração, e depois não pararam mais.]",
           "repete": "Mais uma ligação comprida. A lista de quem ligar está ficando curta.",
           "efeitos": { "felicidade": 1.5, "mae.vinculo": 3, "pai.vinculo": 3 }
         }

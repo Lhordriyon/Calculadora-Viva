@@ -379,7 +379,7 @@
         "bloqueio": "a vó não está por perto para isso",
         "resultado": {
           "texto": "A vó {avo} liberou a gaveta de cima e nunca mais comprou pão para uma pessoa só.",
-          "efeitos": { "felicidade": 3, "avo.vinculo": 10, "marcas": ["casa_nova", "criado_pela_vo", "avo.mora_junto"] }
+          "efeitos": { "felicidade": 3, "avo.vinculo": 10, "marcas": ["casa_nova", "criado_pela_vo", "avo.mora_junto"], "agendar": [{ "evento": "a_casa_que_te_recebeu", "em": [16, 24] }] }
         }
       },
       {
@@ -389,7 +389,7 @@
         "bloqueio": "ninguém em casa é maior de idade",
         "resultado": {
           "texto": "{irmao} trocou o turno, aprendeu a fazer marmita e a assinar bilhete da escola. A assinatura nunca ficou boa.",
-          "efeitos": { "felicidade": 2, "irmao.vinculo": 12, "marcas": ["casa_nova"] }
+          "efeitos": { "felicidade": 2, "irmao.vinculo": 12, "marcas": ["casa_nova"], "agendar": [{ "evento": "a_casa_que_te_recebeu", "em": [16, 24] }] }
         }
       },
       {
@@ -397,7 +397,7 @@
         "resumo": "foi morar com a tia depois de ficar sem os pais",
         "resultado": {
           "texto": "Três primos, um banheiro e um colchão que de dia era sofá. Quando o seu nome entrou na lista da louça, você soube que era da casa.",
-          "efeitos": { "felicidade": 1.5, "eu.popularidade": 1, "marcas": ["casa_nova"] }
+          "efeitos": { "felicidade": 1.5, "eu.popularidade": 1, "marcas": ["casa_nova"], "agendar": [{ "evento": "a_casa_que_te_recebeu", "em": [16, 24] }] }
         }
       },
       {
@@ -405,7 +405,7 @@
         "resumo": "foi criad{o|a} pela vizinha que tinha a chave de casa",
         "resultado": {
           "texto": "Ela não era da família. Assinou o papel no fórum com a mão tremendo e fez bolo na volta.",
-          "efeitos": { "felicidade": 2, "inteligencia": 1, "marcas": ["casa_nova"] }
+          "efeitos": { "felicidade": 2, "inteligencia": 1, "marcas": ["casa_nova"], "agendar": [{ "evento": "a_casa_que_te_recebeu", "em": [16, 24] }] }
         }
       }
     ]

@@ -59,9 +59,7 @@
       "peso": 15000,
       "motor": "Thymos",
       "se": {
-        "marcas": [
-          "ator.quer_a_casa"
-        ]
+        "ator.ft_plano": "casa"
       },
       "texto": "{ator} anda com a foto de uma casa no celular e mostra a qualquer um que pare."
     },
