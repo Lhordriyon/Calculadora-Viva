@@ -185,7 +185,7 @@
             "renda": { "definir": 22000 },
             "felicidade": -3,
             "marcas": ["clt"],
-            "eu.setor": { "definir": "servicos" }
+            "emprego": "o_que_aparecer"
           }
         }
       },
@@ -226,7 +226,7 @@
         "sucesso": {
           "texto": "Ele não disse nada. Bateu a pedra, pegou o telefone e ligou para a filha, que tem uma gráfica. Na quinta, você já tinha tinta até o cotovelo.",
           "resumo": "arrumou trabalho na mesa de dominó",
-          "efeitos": { "renda": { "definir": 26000 }, "marcas": ["clt"], "eu.setor": { "definir": "servicos" }, "felicidade": 5 }
+          "efeitos": { "renda": { "definir": 26000 }, "marcas": ["clt"], "eu.ocupacao": { "definir": "ajudante de gráfica" }, "eu.setor": { "definir": "servicos" }, "felicidade": 5 }
         },
         "fracasso": {
           "texto": "O da esquerda também já esteve. O da direita ficou dois anos. Ninguém arrumou vaga para ninguém, e você voltou para casa mais leve.",
@@ -285,7 +285,7 @@
         "resumo": "voltou a trabalhar com o que apareceu",
         "resultado": {
           "texto": "O crachá veio com a foto do dia da entrevista: você está com cara de quem dormiu bem. Durou até quarta-feira.",
-          "efeitos": { "renda": { "definir": 38000 }, "marcas": ["clt"], "eu.setor": { "definir": "servicos" }, "felicidade": 1 }
+          "efeitos": { "renda": { "definir": 38000 }, "marcas": ["clt"], "emprego": "o_que_aparecer", "felicidade": 1 }
         }
       },
       {
@@ -964,7 +964,7 @@
             "renda": { "definir": 90000 },
             "felicidade": 5,
             "removerMarcas": ["profissional"],
-            "eu.setor": { "definir": "cultura" }
+            "eu.ocupacao": { "definir": "comentarista de TV" }, "eu.setor": { "definir": "cultura" }
           }
         },
         "fracasso": {
@@ -974,7 +974,7 @@
             "renda": { "definir": 30000 },
             "felicidade": -3,
             "removerMarcas": ["profissional"],
-            "eu.setor": { "definir": "cultura" }
+            "eu.ocupacao": { "definir": "técnico de time de várzea|técnica de time de várzea" }, "eu.setor": { "definir": "cultura" }
           }
         }
       },
@@ -998,25 +998,25 @@
         "resumo": "jogou até o corpo pedir",
         "teste": { "atributo": "saude", "dificuldade": 60 },
         "sucesso": {
-          "texto": "Mais duas temporadas, um título no interior e uma despedida com faixa e chuva de papel picado.",
+          "texto": "Mais duas temporadas, um título no interior e uma despedida com faixa e papel picado. Na segunda, você já era da comissão técnica.",
           "resumo": "se despediu do futebol com um título",
           "efeitos": {
             "dinheiro": 60000,
             "renda": { "definir": 30000 },
             "felicidade": 3,
             "removerMarcas": ["profissional"],
-            "eu.setor": { "definir": "cultura" }
+            "eu.ocupacao": { "definir": "auxiliar técnico|auxiliar técnica" }, "eu.setor": { "definir": "cultura" }
           }
         },
         "fracasso": {
-          "texto": "O joelho decidiu por você numa quarta-feira chuvosa.",
+          "texto": "O joelho decidiu por você numa quarta-feira chuvosa. O clube arrumou um lugar na rouparia.",
           "resumo": "encerrou a carreira com o joelho estourado",
           "efeitos": {
             "saude": -10,
             "renda": { "definir": 20000 },
             "removerMarcas": ["profissional"],
             "marcas": ["joelho_ruim"],
-            "eu.setor": { "definir": "cultura" }
+            "eu.ocupacao": { "definir": "roupeiro do clube|roupeira do clube" }, "eu.setor": { "definir": "cultura" }
           }
         }
       }

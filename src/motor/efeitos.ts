@@ -18,13 +18,13 @@ import { movimentar } from './economia.ts';
 import { abrirCapital, abrirPorEfeito, empresaComSubsidiarias, fecharEmpresa, multiplicarEmpresa, recomprar, rodadaDeInvestimento, unirRival, venderParte, venderSubsidiarias } from './empresa.ts';
 import { decidirNoNegocio, valorNaEmpresa } from './negocio.ts';
 import { cabeAVista } from './bolso.ts';
-import type { Efeitos } from './esquema.ts';
+import type { Efeitos, Storylet } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, perder, somar, somarQualidade } from './livro.ts';
 import { criarPersonagem, morrerPersonagem, promover } from './pessoas.ts';
 import { abrirPromissoria, fecharPromissoria, pagarPromissoria, promissoriasCom, prorrogarPromissoria } from './promissorias.ts';
 import { inteiro } from './rng.ts';
-import { empregarPorEfeito } from './carreira.ts';
-import type { EstadoVida, Mudanca } from './tipos.ts';
+import { empregarPorEfeito, noGenero } from './carreira.ts';
+import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
 import { magoaQueDoi } from './regras.ts';
 
 export interface ContextoEfeito {
@@ -40,6 +40,15 @@ export interface ContextoEfeito {
   criados?: Record<string, string>;
   /** Palavras que os efeitos decidiram, para o texto ({pagou}: "à vista" ou "em parcelas"). */
   textos?: Record<string, string>;
+  /** Os trechos que a cena mostrou: o ofício que ela nomeou é o que a pessoa passa a ter. */
+  trechos?: Storylet['trechos'];
+}
+
+/** O ofício que a cena dá: "roupeiro|roupeira" no gênero de quem joga, ou "{virar}", o trecho que a própria cena mostrou. */
+function oficioDaCena(texto: string, ctx: ContextoEfeito, genero: Genero | undefined): string {
+  const trecho = /^\{([a-z_]+)\}$/.exec(texto)?.[1];
+  if (!trecho) return noGenero(texto, genero);
+  return (ctx.trechos?.[trecho]?.[0]?.texto ?? '').replace(/\{([^{}|]*)\|([^{}|]*)\}/g, genero === 'f' ? '$2' : '$1');
 }
 
 function ajustar(atual: number, ajuste: number | { definir: number }): number {
@@ -155,7 +164,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
       else if (campo === 'valor' && e.entidades[ent]!.tipo === 'empresa' && e.entidades[ent]!.n['capacidade'] !== undefined) valorNaEmpresa(e, c, reg, ent, valor);
       else somar(e, reg, ent, campo, campo === 'magoa' ? magoaQueDoi(e.entidades[ent]!.n['magoa'] ?? 0, valor) : valor, undefined, p);
     } else if (typeof valor === 'object' && 'definir' in valor) {
-      if (typeof valor.definir === 'string') definirTexto(e, reg, ent, campo, valor.definir);
+      if (typeof valor.definir === 'string') definirTexto(e, reg, ent, campo, ent === 'eu' && campo === 'ocupacao' ? oficioDaCena(valor.definir, ctx, eu.genero) : valor.definir);
       else definirNumero(e, reg, ent, campo, valor.definir, undefined, p);
     } else if (typeof valor === 'object' && 'copiar' in valor) {
       const v = lerCaminho(e, String(valor.copiar), ator);

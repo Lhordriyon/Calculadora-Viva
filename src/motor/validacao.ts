@@ -890,6 +890,9 @@ function verificarTextos(
     for (const [nome, r] of [['sucesso', esc.sucesso], ['fracasso', esc.fracasso], ['resultado', esc.resultado]] as const) {
       if (!r) continue;
       const criados = new Set([...daEscolha, ...criadosPor(r.efeitos)]);
+      // Quem muda de área muda de ofício: sem isso, o mecânico que virou programador continuava mecânico (I-486).
+      const ef = { ...esc.efeitos, ...r.efeitos };
+      if (ef['eu.setor'] !== undefined && !ef.emprego && ef['eu.ocupacao'] === undefined && !ef.marcas?.includes('empresa.sustenta')) erro(`${o} › ${nome}`, 'muda o setor (eu.setor) sem dizer o ofício: use emprego ou eu.ocupacao');
       ver(r.texto, `${o} › ${nome}`, criados, exigidas, decideNaEscolha && nome !== 'resultado');
       if (r.repete) ver(r.repete, `${o} › ${nome} › repete`, criados, exigidas, decideNaEscolha && nome !== 'resultado');
       if (r.resumo) ver(r.resumo, `${o} › ${nome} › resumo`, criados, exigidas);

@@ -436,7 +436,7 @@
             "felicidade": 4,
             "renda": { "definir": 24000 },
             "marcas": ["clt"],
-            "eu.setor": { "definir": "servicos" }
+            "emprego": "o_que_aparecer"
           }
         }
       },
@@ -458,7 +458,7 @@
           "texto": "O caminhoneiro ia só até a metade, mas conhecia alguém que conhecia alguém. Você nunca chegou à vaga. Na metade do caminho, precisavam de gente na segunda.",
           "efeitos": {
             "renda": { "definir": 21000 },
-            "eu.setor": { "definir": "servicos" },
+            "emprego": "o_que_aparecer",
             "felicidade": 3
           }
         }

@@ -817,7 +817,7 @@
         "soSeCabe": true,
         "resultado": {
           "texto": "Você não sabia mais dar nó em gravata nem senha em computador. {ator} esperou na portaria com dois cafés. No fim do mês, o salário caiu, e você conferiu três vezes.",
-          "efeitos": { "renda": { "definir": 42000 }, "marcas": ["clt"], "eu.setor": { "definir": "servicos" }, "felicidade": 7, "ator.vinculo": 8 }
+          "efeitos": { "renda": { "definir": 42000 }, "marcas": ["clt"], "eu.ocupacao": { "definir": "auxiliar de escritório" }, "eu.setor": { "definir": "servicos" }, "felicidade": 7, "ator.vinculo": 8 }
         }
       },
       {

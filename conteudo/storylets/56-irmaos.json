@@ -306,7 +306,7 @@
         "efeitos": { "marcas": ["ator.casado"], "removerMarcas": ["ator.separado"] },
         "teste": { "atributo": "inteligencia", "dificuldade": 50 },
         "sucesso": {
-          "texto": "O discurso fez a festa rir e chorar, na ordem certa. Até o padre pediu o texto.",
+          "texto": "[O discurso fez a festa rir e chorar, na ordem certa. Até o padre pediu o texto.|Você contou a história do dia em que {ator} se perdeu na feira e foi achad{ator:o|a} vendendo laranja. Teve gente rindo até o bolo.|Você tinha três páginas e falou uma frase, olhando para {ator}. O garçom parou no meio do salão com a bandeja na mão.|O microfone falhou na segunda linha, e você terminou no grito, em cima de uma cadeira. {ator} guardou o papel, com a marca do sapato.]",
           "efeitos": { "ator.vinculo": 8, "felicidade": 3 }
         },
         "fracasso": {

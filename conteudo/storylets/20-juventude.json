@@ -263,9 +263,7 @@
           "resumo": "reprovou no concurso por uma questão",
           "efeitos": {
             "felicidade": -5,
-            "agendar": [{ "evento": "prova_concurso", "em": [1, 2] }],
-            "eu.setor": { "definir": "publico" }
-          }
+            "agendar": [{ "evento": "prova_concurso", "em": [1, 2] }] }
         }
       },
       {
@@ -278,7 +276,7 @@
             "felicidade": 1,
             "removerMarcas": ["concurseiro"],
             "marcas": ["clt"],
-            "eu.setor": { "definir": "servicos" }
+            "emprego": "o_que_aparecer"
           }
         }
       }

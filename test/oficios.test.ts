@@ -102,3 +102,33 @@ describe('as cenas de ofício', () => {
     for (const k of c.mundo.carreiras) expect(cenas.some((s) => (s.condicoes!['carreira'] as string[]).includes(k.id)), k.id).toBe(true);
   });
 });
+
+describe('mudar de área é mudar de ofício (I-486)', () => {
+  const comTrecho = (e: EstadoVida, ef: Efeitos, texto: string): void => aplicarEfeitos(e, c, ef, { reg: [], ator: undefined, origem: 0, valores: {}, trechos: { virar: [{ texto }] } } as never);
+
+  it('quem aceita o que aparecer sai com um ofício de verdade, com o setor dele', () => {
+    const vistos = new Set<string>();
+    for (let s = 1; s <= 40; s++) {
+      const e = adulto(s);
+      const eu = e.entidades['eu']!;
+      aplicar(e, emprego('desempregado', 0));
+      expect(eu.t['carreira']).not.toBe('');
+      expect(eu.t['setor']).toBe(defCarreira(c, eu.t['carreira']!)!.setor);
+      expect(eu.n['renda']).toBeGreaterThan(0);
+      vistos.add(eu.t['carreira']!);
+    }
+    expect(vistos.size).toBeGreaterThanOrEqual(5);
+  });
+
+  it('largar tudo dá o ofício que a cena nomeou, no gênero de quem joga', () => {
+    const ef = c.porId.get('largar_tudo')!.escolhas![1]!.sucesso!.efeitos!;
+    const e = adulto();
+    comTrecho(e, ef, 'marceneir{o|a}');
+    expect(e.entidades['eu']!.t['ocupacao']).toBe(e.entidades['eu']!.genero === 'f' ? 'marceneira' : 'marceneiro');
+  });
+
+  it('o robô do atendimento é de quem atende telefone, e a oficina não vira restaurante', () => {
+    expect(c.porId.get('atendimento_robo')!.condicoes!['carreira']).toEqual(['telemarketing']);
+    expect(c.porId.get('clientes_sumiram')!.trechos!['onde']!.map((x) => x.texto)).toEqual(['o salão', 'a oficina', 'o restaurante']);
+  });
+});

@@ -239,9 +239,7 @@
             "saude": -12,
             "felicidade": -10,
             "removerMarcas": ["base_clube"],
-            "marcas": ["joelho_ruim"],
-            "eu.setor": { "definir": "cultura" }
-          }
+            "marcas": ["joelho_ruim"] }
         }
       },
       {

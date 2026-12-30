@@ -2,8 +2,8 @@
   {
     "id": "hospital_sem_insumo",
     "idade": [22, 64],
-    "condicoes": { "setor": "saude", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 390,
+    "condicoes": { "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "peso": 4000,
     "texto": "Na crise, o hospital ficou sem luva, sem gaze e sem metade da equipe. A diretoria pede \"criatividade\"; o paciente do leito 7 pede água.",
     "resumo": "trabalhou num hospital sem insumos na crise",
     "escolhas": [
@@ -43,7 +43,7 @@
   {
     "id": "giz_do_proprio_bolso",
     "idade": [22, 64],
-    "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "carreira": ["professor"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "Corte de verba na educação: a escola pediu para os professores \"economizarem material\". Você já compra o giz, o papel e o lanche de um aluno.",
     "resumo": "deu aula na escola com corte de verba",
@@ -76,7 +76,7 @@
   {
     "id": "filial_fechando",
     "idade": [18, 64],
-    "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "comercio", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "Na crise, a rede de lojas onde você trabalha vai fechar a sua filial. O gerente oferece duas opções: transferência para o outro lado da cidade ou o acerto.",
     "resumo": "viu a loja onde trabalhava fechar na crise",
@@ -102,7 +102,7 @@
   {
     "id": "vendas_recorde",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "repetivel": true,
     "intervalo": 6,
@@ -130,7 +130,7 @@
   {
     "id": "turno_extra_na_fabrica",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "texto": "A fábrica abriu um terceiro turno com a economia aquecida. A hora extra paga em dobro, e o seu corpo cobra em triplo.",
     "resumo": "foi chamad{o|a} para o turno extra na fábrica",
@@ -156,7 +156,7 @@
   {
     "id": "segundo_carro",
     "idade": [20, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "texto": "Com a economia aquecida, sobra corrida e falta carro: um colega sugere alugar um segundo carro e colocar o primo para rodar no turno da noite.",
     "resumo": "pensou em montar uma pequena frota",
@@ -194,7 +194,7 @@
   {
     "id": "layoff_por_email",
     "idade": [22, 64],
-    "condicoes": { "setor": "tecnologia", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "setor": "tecnologia", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 620,
     "texto": "Às quatro da manhã, o e-mail da sede: \"layoff global\". Metade do time sumiu do chat antes do café; a outra metade espera a sua vez em silêncio.",
     "resumo": "viveu um layoff global na tecnologia",
@@ -227,7 +227,7 @@
   {
     "id": "clientes_em_panico",
     "idade": [22, 64],
-    "condicoes": { "setor": "financas", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "carreira": ["bancario", "analista_investimentos"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "Na crise, os clientes do banco entraram em pânico: todo mundo quer sacar tudo, agora, e quem atende é você.",
     "resumo": "atendeu clientes em pânico na crise",
@@ -284,8 +284,8 @@
   {
     "id": "shows_cancelados",
     "idade": [20, 64],
-    "condicoes": { "setor": "cultura", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 1300,
+    "condicoes": { "carreira": ["cantor", "ator"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "peso": 4000,
     "texto": "Na crise, os shows foram cancelados, os editais encolheram e os clientes de frila sumiram. A agenda de trabalho ficou parecendo agenda de férias.",
     "resumo": "viu o trabalho de cultura sumir na crise",
     "escolhas": [
@@ -316,9 +316,9 @@
   },
   {
     "id": "gorjeta_boa",
-    "peso": 2500,
+    "peso": 7500,
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["garcom", "cozinheiro", "chef"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "repetivel": true,
     "intervalo": 6,
     "texto": "Com a economia aquecida, o restaurante lotou todos os dias e as gorjetas dobraram. Um cliente fixo deixou um bilhete: \"o melhor atendimento da cidade\".",
@@ -328,7 +328,7 @@
   {
     "id": "pedreiro_vale_ouro",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "construcao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["pedreiro"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "texto": "Com o boom de obras, quem sabe assentar tijolo virou disputado: três construtoras querem você para ontem, e uma oferece carro da empresa.",
     "resumo": "foi disputad{o|a} pelas construtoras no boom",
@@ -366,7 +366,7 @@
   {
     "id": "quebra_de_safra",
     "idade": [18, 64],
-    "condicoes": { "setor": "agro", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "setor": "agro", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "A seca na hora errada quebrou a safra pela metade. Na fazenda, o patrão fala em \"ano perdido\" e olha para a lista de funcionários.",
     "resumo": "viu a safra quebrar",
@@ -376,7 +376,7 @@
         "resumo": "ficou na fazenda no ano da quebra de safra",
         "resultado": {
           "texto": "Ano magro, salário atrasado e um patrão que, no fim, lembrou de quem ficou.",
-          "efeitos": { "felicidade": -1, "dinheiro": -2000 }
+          "efeitos": { "felicidade": 1, "eu.nome_no_oficio": 4, "dinheiro": -2000 }
         }
       },
       {
@@ -384,7 +384,7 @@
         "resumo": "trocou o campo pela cidade depois da quebra de safra",
         "resultado": {
           "texto": "Você trocou o pó da estrada pelo pó da cidade. O salário é menor, a chuva não manda mais em você.",
-          "efeitos": { "renda": { "definir": 22000 }, "eu.setor": { "definir": "servicos" }, "felicidade": -1 }
+          "efeitos": { "renda": { "definir": 22000 }, "emprego": "o_que_aparecer", "felicidade": -1 }
         }
       }
     ]
@@ -392,8 +392,8 @@
   {
     "id": "clinica_particular_contrata",
     "idade": [22, 64],
-    "condicoes": { "setor": "saude", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 300,
+    "condicoes": { "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "peso": 4000,
     "texto": "Com a economia aquecida, uma rede de clínicas particulares está contratando e paga o dobro do hospital. A consulta lá dura doze minutos, com cronômetro.",
     "resumo": "foi chamad{o|a} para trabalhar numa rede de clínicas particulares",
     "escolhas": [
@@ -426,7 +426,7 @@
   {
     "id": "cursinho_paga_bem",
     "idade": [22, 64],
-    "condicoes": { "setor": "educacao", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "condicoes": { "carreira": ["professor", "professor_universitario"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "peso": 15000,
     "texto": "Um cursinho pré-vestibular quer você para dar aulas à noite: paga por hora o que a escola paga por semana. Os alunos chamam o professor pelo apelido e o apelido aparece no outdoor.",
     "resumo": "foi chamad{o|a} para dar aulas num cursinho",
@@ -468,7 +468,7 @@
   {
     "id": "ferias_coletivas",
     "idade": [18, 64],
-    "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "industria", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "patrimonio": { "max": 20000000 }, "setor": "industria", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "A fábrica deu férias coletivas de um mês, depois de dois. No terceiro, veio a proposta do RH: reduzir jornada e salário, ou entrar na lista do programa de demissão voluntária.",
     "resumo": "viu a fábrica parar na recessão",
@@ -509,7 +509,7 @@
   {
     "id": "frete_sumiu",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app", "entregador"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
     "peso": 15000,
     "texto": "Com a economia parada, o frete sumiu e o diesel subiu. [O caminhão parado custa mais que o caminhão andando.|Os aplicativos baixaram a tarifa de novo.|O posto da estrada aceita fiado só de quem é conhecido.]",
     "resumo": "viu o trabalho no transporte minguar na recessão",
@@ -535,7 +535,7 @@
         "resumo": "largou o transporte e mudou de ramo",
         "resultado": {
           "texto": "Você vendeu a carteira de clientes e foi trabalhar num depósito de material de construção. Menos estrada, menos dinheiro, mais jantar em casa.",
-          "efeitos": { "renda": { "definir": 26000 }, "eu.setor": { "definir": "comercio" }, "felicidade": 1 }
+          "efeitos": { "renda": { "definir": 26000 }, "eu.ocupacao": { "definir": "estoquista" }, "eu.setor": { "definir": "comercio" }, "felicidade": 1 }
         }
       }
     ]
@@ -545,7 +545,7 @@
     "idade": [22, 64],
     "condicoes": {
       "eu.tem_chefe": { "min": 1 },
-      "setor": "tecnologia",
+      "setor": "tecnologia", "tem_chefe": { "min": 1 },
       "semMarcas": ["aposentado"],
       "marcas": ["pais.expansao"],
       "renda": { "min": 30000 }
@@ -582,8 +582,8 @@
   {
     "id": "festival_lotado",
     "idade": [20, 64],
-    "condicoes": { "setor": "cultura", "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 2500,
+    "condicoes": { "carreira": ["cantor"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
+    "peso": 7500,
     "texto": "Com o país crescendo, todo festival quer atração. Você foi chamad{o|a} para [um festival de inverno na serra|uma turnê pelo interior|abrir o show de uma banda famosa] e o telefone não para.",
     "resumo": "teve a agenda cheia de shows na expansão",
     "escolhas": [
@@ -624,9 +624,16 @@
   {
     "id": "clientes_sumiram",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 2500,
-    "texto": "Na crise, os clientes cortaram primeiro o que dá para fazer em casa: [o salão|a academia|o restaurante|o estúdio de unhas] está às moscas e o aluguel, em dia só por teimosia.",
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["garcom", "cozinheiro", "chef", "cabeleireiro", "mecanico"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
+    "peso": 7500,
+    "trechos": {
+      "onde": [
+        { "se": { "carreira": ["cabeleireiro"] }, "texto": "o salão" },
+        { "se": { "carreira": ["mecanico"] }, "texto": "a oficina" },
+        { "texto": "o restaurante" }
+      ]
+    },
+    "texto": "Na crise, os clientes cortaram primeiro o que dá para fazer em casa: {onde} está às moscas, e o aluguel, em dia só por teimosia.",
     "resumo": "viu os clientes sumirem na recessão",
     "escolhas": [
       {

@@ -215,6 +215,7 @@
             "felicidade": -1,
             "marcas": ["clt"],
             "pai.vinculo": 6,
+            "eu.ocupacao": { "definir": "estagiário|estagiária" },
             "eu.setor": { "copiar": "pai.setor" }
           }
         }
@@ -1186,7 +1187,6 @@
             "renda": 15000,
             "marcas": ["empreendedor"],
             "felicidade": 3,
-            "eu.setor": { "definir": "comercio" },
             "abrirEmpresa": { "setor": "comercio", "valor": 40000, "participacao": 0.3 }
           }
         },

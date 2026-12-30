@@ -537,6 +537,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   // A pessoa decide pelo que viveu até aqui: antes dos efeitos certos da escolha (o pedido em si não pesa na resposta).
   const d = esc.teste?.decide && ator ? decisaoDoTeste(e, c, esc.teste, ator, esc.sucesso, base.instancia) : null;
   const trechos = fixarTrechos(e, s.trechos, ator);
+  if (trechos) ef.trechos = trechos;
   aplicarEfeitos(e, c, esc.efeitos, ef);
   let porque: { texto: string; entrada?: number } | undefined;
   let resultado: Resultado;

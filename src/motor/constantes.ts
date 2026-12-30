@@ -43,6 +43,8 @@ export const OFICIOS_COM_DIPLOMA: ReadonlySet<string> = new Set(['professor', 'p
 export const SETOR_DO_CURSO: Readonly<Record<string, string>> = { saude: 'saude', tecnologia: 'tecnologia', educacao: 'educacao', negocios: 'financas', artes: 'cultura' };
 /** O primeiro emprego de quem se formou, pelo curso (o efeito `emprego: "da_area"`): vale a primeira cujos requisitos a pessoa cumpre. */
 export const PRIMEIRO_OFICIO: Readonly<Record<string, readonly string[]>> = { saude: ['medico', 'enfermeiro'], tecnologia: ['programador'], educacao: ['professor'], negocios: ['contador'], direito: ['advogado'], engenharia: ['engenheiro'], artes: ['publicitario'] };
+/** O emprego de quem aceita o que aparecer (o efeito `emprego: "o_que_aparecer"`): portas que abrem sem diploma. Sorteia uma que a pessoa consiga fazer. */
+export const O_QUE_APARECER = ['vendedor', 'garcom', 'cozinheiro', 'telemarketing', 'operario', 'seguranca', 'cabeleireiro', 'pedreiro'] as const;
 /** Quem trabalha por conta: sem carteira assinada e sem chefe. */
 export const OFICIOS_POR_CONTA: ReadonlySet<string> = new Set(['entregador', 'motorista_app', 'jogador_futebol', 'cantor', 'ator', 'influenciador', 'modelo', 'escritor', 'atleta']);
 /** O cargo a partir do qual a profissão é um negócio próprio (dono de oficina, sócio do escritório): dali em diante, sem chefe. Um teste confere com mundo.json › carreiras. */

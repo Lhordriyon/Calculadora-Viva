@@ -700,7 +700,7 @@
           "texto": "Você aparecia às terças. O contracheque aparecia todo mês.",
           "efeitos": {
             "renda": 96000,
-            "eu.setor": { "definir": "publico" },
+            "eu.ocupacao": { "definir": "assessor de gabinete|assessora de gabinete" }, "eu.setor": { "definir": "publico" },
             "eu.influencia": 5,
             "marcas": ["nomeado"],
             "agendar": [{ "evento": "operacao_no_gabinete", "em": [3, 8] }]
@@ -784,7 +784,7 @@
           "efeitos": {
             "abrirEmpresa": { "setor": "agro", "de": "ator", "fracao": 0.4 },
             "marcas": ["herdeiro_negocio"],
-            "eu.setor": { "definir": "agro" },
+            "eu.ocupacao": { "definir": "fazendeiro|fazendeira" }, "eu.setor": { "definir": "agro" },
             "ator.vinculo": 6
           }
         }

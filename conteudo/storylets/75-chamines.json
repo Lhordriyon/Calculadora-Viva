@@ -360,7 +360,7 @@
     "idade": [18, 62],
     "epoca": [1953, 1988],
     "tensao": 3,
-    "condicoes": { "eu.setor": "industria", "renda": { "min": 1 }, "semMarcas": ["aposentado", "empreendedor"] },
+    "condicoes": { "eu.setor": "industria", "tem_chefe": { "min": 1 }, "renda": { "min": 1 }, "semMarcas": ["aposentado", "empreendedor"] },
     "texto": "O apito tocou, e ninguém ligou as máquinas. O silêncio foi a coisa mais alta que você já ouviu ali dentro. Querem o mesmo que o preço do pão já levou. Da passarela, a gerência anota nomes. Ainda não anotou o seu.",
     "resumo": "viu a fábrica parar",
     "escolhas": [

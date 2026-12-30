@@ -503,7 +503,16 @@
     "idade": [28, 52],
     "condicoes": { "patrimonio": { "max": 3000000 }, "renda": { "min": 30000 }, "semMarcas": ["aposentado", "mudou_de_vida"] },
     "peso": 84,
-    "texto": "Num domingo à noite, a ideia volta: largar o emprego e virar [cozinheir{o|a}|marceneir{o|a}|professor{|a} de yoga|fotógraf{o|a} de casamento|guia de turismo]. O salário de hoje paga as contas; a vontade paga o resto.",
+    "trechos": {
+      "virar": [
+        { "se": { "saude": { "min": 80 } }, "texto": "professor{|a} de yoga" },
+        { "se": { "inteligencia": { "min": 68 } }, "texto": "guia de turismo" },
+        { "se": { "aparencia": { "min": 60 } }, "texto": "fotógraf{o|a} de casamento" },
+        { "se": { "felicidade": { "max": 50 } }, "texto": "marceneir{o|a}" },
+        { "texto": "cozinheir{o|a}" }
+      ]
+    },
+    "texto": "Num domingo à noite, a ideia volta: largar o emprego e virar {virar}. O salário de hoje paga as contas; a vontade paga o resto.",
     "resumo": "pensou em largar tudo para mudar de profissão",
     "escolhas": [
       {
@@ -525,7 +534,7 @@
             "renda": { "definir": 45000 },
             "felicidade": 8,
             "marcas": ["mudou_de_vida"],
-            "eu.setor": { "definir": "servicos" }
+            "eu.ocupacao": { "definir": "{virar}" }, "eu.setor": { "definir": "servicos" }
           }
         },
         "fracasso": {

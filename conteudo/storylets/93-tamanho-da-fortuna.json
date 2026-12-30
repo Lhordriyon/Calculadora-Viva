@@ -36,7 +36,7 @@
             "marcas": [
               "clt"
             ],
-            "eu.setor": {
+            "emprego": "telemarketing", "eu.setor": {
               "definir": "servicos"
             },
             "inteligencia": 2,

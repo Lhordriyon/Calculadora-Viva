@@ -45,7 +45,7 @@
     "condicoes": {
       "eu.tem_chefe": { "min": 1 },
       "pais.cambio": { "min": 6 },
-      "setor": ["agro", "industria"],
+      "setor": ["agro", "industria"], "tem_chefe": { "min": 1 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
@@ -91,7 +91,7 @@
     "idade": [18, 64],
     "condicoes": {
       "pais.cambio": { "min": 6.2 },
-      "setor": ["comercio", "tecnologia", "saude"],
+      "setor": ["comercio", "tecnologia", "saude"], "tem_chefe": { "min": 1 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
@@ -106,7 +106,7 @@
         "sucesso": {
           "texto": "Trocou de lado: agora o dólar alto é festa, não crise. A carteira de trabalho agradece.",
           "resumo": "trocou de emprego por uma exportadora",
-          "efeitos": { "eu.setor": { "definir": "agro" }, "rendaFator": 1.1 }
+          "efeitos": { "eu.ocupacao": { "definir": "analista de exportação" }, "eu.setor": { "definir": "agro" }, "rendaFator": 1.1 }
         },
         "fracasso": {
           "texto": "A exportadora estava cheia de gente com a mesma ideia. Você voltou ao estoque pela metade.",
@@ -230,7 +230,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": {
       "ator.crescimento": { "min": 6 },
-      "setor": ["agro", "industria", "transporte"],
+      "setor": ["agro", "industria", "transporte"], "tem_chefe": { "min": 1 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
@@ -277,7 +277,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": {
       "marcas": ["ator.sancao"],
-      "setor": ["agro", "industria", "transporte"],
+      "setor": ["agro", "industria", "transporte"], "tem_chefe": { "min": 1 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado", "servidor"]
     },
@@ -300,7 +300,7 @@
         "sucesso": {
           "texto": "Achou vaga num setor que não depende de navio. Respirou fundo pela primeira vez no ano.",
           "resumo": "mudou de setor para fugir da sanção",
-          "efeitos": { "eu.setor": { "definir": "servicos" }, "felicidade": 2 }
+          "efeitos": { "eu.ocupacao": { "definir": "responsável pela logística de uma rede de mercados" }, "eu.setor": { "definir": "servicos" }, "felicidade": 2 }
         },
         "fracasso": {
           "texto": "Todo mundo do porto teve a mesma ideia ao mesmo tempo. Você voltou para a fila.",
@@ -324,7 +324,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": {
       "marcas": ["ator.acordo"],
-      "setor": ["agro", "industria", "comercio"],
+      "setor": ["agro", "industria", "comercio"], "tem_chefe": { "min": 1 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
@@ -621,7 +621,7 @@
     "idade": [18, 64],
     "condicoes": {
       "pais.pol_comercio": { "min": 2 },
-      "setor": ["industria", "comercio", "tecnologia"],
+      "setor": ["industria", "comercio", "tecnologia"], "tem_chefe": { "min": 1 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado"]
     },
@@ -668,7 +668,7 @@
       "eu.tem_chefe": { "min": 1 },
       "patrimonio": { "max": 20000000 },
       "pais.pol_comercio": { "max": 0 },
-      "setor": "industria",
+      "setor": "industria", "tem_chefe": { "min": 1 },
       "renda": { "min": 1 },
       "semMarcas": ["aposentado", "servidor"]
     },

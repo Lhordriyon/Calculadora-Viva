@@ -8,7 +8,7 @@
  */
 import { moraFora, nacaoOndeMora, salarioDaNacao } from './fora.ts';
 import { entradaQueDefiniu, indiceDeSalarios, viveDoProprioNegocio } from './campos.ts';
-import { OFICIOS_POR_CONTA, PRIMEIRO_OFICIO } from './constantes.ts';
+import { O_QUE_APARECER, OFICIOS_POR_CONTA, PRIMEIRO_OFICIO } from './constantes.ts';
 import { influenciaPessoal } from './influencia.ts';
 import { atende } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -19,7 +19,7 @@ import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar
 import { verbaDe } from './pesquisa.ts';
 import { nomeDoDiploma } from './faculdade.ts';
 import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA } from './regras.ts';
-import { aleatorio, sortearIndice } from './rng.ts';
+import { aleatorio, sortear, sortearIndice } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
 
@@ -163,15 +163,18 @@ function entrarNaProfissao(e: EstadoVida, reg: Mudanca[], def: DefCarreira, seto
 /** O emprego que uma cena deu (efeito `emprego`): a profissão começa, com o salário da cena ou, sem ele, o do primeiro cargo. */
 export function empregarPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], quais: string | readonly string[], renda: number | null, setorAntes: string | undefined): void {
   const eu = e.entidades['eu']!;
-  const lista = quais === 'da_area' ? (PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? []) : typeof quais === 'string' ? [quais] : quais;
+  const qualquer = quais === 'o_que_aparecer';
+  const lista = qualquer ? O_QUE_APARECER : quais === 'da_area' ? (PRIMEIRO_OFICIO[eu.t['curso'] ?? ''] ?? []) : typeof quais === 'string' ? [quais] : quais;
   const defs = lista.map((x) => defCarreira(c, x)).filter((x) => x !== undefined);
-  const def = defs.find((d) => !d.requisitos || atende(d.requisitos, e)) ?? defs.at(-1);
-  if (!def || eu.t['cargo']) return;
+  const cabem = defs.filter((d) => !d.requisitos || atende(d.requisitos, e));
+  if (eu.t['cargo']) return;
+  const def = (qualquer && cabem.length > 0 ? sortear(e.rng, cabem) : cabem[0]) ?? defs.at(-1);
+  if (!def) return;
   const setor = eu.t['setor'];
   if (eu.t['carreira'] !== def.id) entrarNaProfissao(e, reg, def, setorAntes);
   perder(e, reg, 'eu', 'vive_do_que_tem');
   // Quem trabalha no setor de outro (o programador do banco) fica com o setor que a cena disse.
-  if (renda !== null && setor) definirTexto(e, reg, 'eu', 'setor', setor);
+  if (renda !== null && setor && !qualquer) definirTexto(e, reg, 'eu', 'setor', setor);
   const fora = nacaoOndeMora(e, c);
   definirNumero(e, reg, 'eu', 'renda', renda ?? Math.round(salarioDoCargo(def, eu.n['nivel'] ?? 0) * (fora ? salarioDaNacao(fora) : 1) * indiceDeSalarios(e)));
 }

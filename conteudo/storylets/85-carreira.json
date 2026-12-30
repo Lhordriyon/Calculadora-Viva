@@ -803,7 +803,7 @@
             "renda": { "definir": 38000 },
             "felicidade": 2,
             "marcas": ["clt"],
-            "eu.setor": { "definir": "cultura" }
+            "eu.ocupacao": { "definir": "assistente de produção" }, "eu.setor": { "definir": "cultura" }
           }
         }
       }
@@ -1160,7 +1160,7 @@
             "renda": { "definir": 24000 },
             "felicidade": 3,
             "marcas": ["clt"],
-            "eu.setor": { "definir": "servicos" }
+            "emprego": "o_que_aparecer"
           }
         },
         "fracasso": {
@@ -1245,8 +1245,8 @@
   {
     "id": "plantao_lotado",
     "idade": [22, 64],
-    "condicoes": { "eu.tem_chefe": { "min": 1 }, "setor": "saude", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 150,
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "peso": 4000,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Plantão de vinte e quatro horas, corredor lotado e um colega que faltou. A chefe pergunta se você \"dá uma força\" e emenda mais doze horas.",
@@ -1274,7 +1274,7 @@
     "id": "ex_aluno",
     "peso": 9600,
     "idade": [30, 90],
-    "condicoes": { "setor": "educacao" },
+    "condicoes": { "carreira": ["professor", "professor_universitario"] },
     "repetivel": true,
     "intervalo": 12,
     "trechos": {
@@ -1291,7 +1291,7 @@
     "id": "proposta_remota",
     "idade": [22, 60],
     "condicoes": {
-      "setor": "tecnologia",
+      "setor": "tecnologia", "tem_chefe": { "min": 1 },
       "marcas": ["fala_ingles", "pais.expansao"],
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
@@ -1321,7 +1321,7 @@
   {
     "id": "black_friday",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "comercio", "tem_chefe": { "min": 1 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 15000,
     "repetivel": true,
     "intervalo": 6,
@@ -1349,7 +1349,7 @@
   {
     "id": "robos_na_fabrica",
     "idade": [22, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "industria", "tem_chefe": { "min": 1 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
     "peso": 15000,
     "texto": "A fábrica comprou robôs e metade do setor vai ser \"realocada\". Ninguém sabe para onde; os robôs também não.",
     "resumo": "viu a fábrica trocar gente por robôs",
@@ -1399,7 +1399,7 @@
     "idade": [20, 64],
     "condicoes": {
       "patrimonio": { "max": 20000000 },
-      "setor": "construcao",
+      "setor": "construcao", "tem_chefe": { "min": 1 },
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "renda": { "min": 12000 },
       "semMarcas": ["empreendedor", "aposentado"]
@@ -1433,7 +1433,7 @@
             "renda": { "definir": 28000 },
             "marcas": ["empreendedor"],
             "felicidade": 2,
-            "eu.setor": { "definir": "construcao" }
+            "eu.ocupacao": { "definir": "empreiteiro|empreiteira" }, "eu.setor": { "definir": "construcao" }
           }
         }
       }
@@ -1443,7 +1443,7 @@
     "id": "safra_recorde",
     "peso": 15000,
     "idade": [18, 64],
-    "condicoes": { "setor": "agro", "marcas": ["pais.expansao"], "semMarcas": ["aposentado"] },
+    "condicoes": { "setor": "agro", "tem_chefe": { "min": 1 }, "marcas": ["pais.expansao"], "semMarcas": ["aposentado"] },
     "repetivel": true,
     "intervalo": 5,
     "texto": "Safra recorde com a economia aquecida: o patrão distribuiu bônus, churrasco e um discurso emocionado sobre a chuva.",
@@ -1453,8 +1453,8 @@
   {
     "id": "tarifa_do_app",
     "idade": [18, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "transporte", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 2500,
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app"], "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "peso": 7500,
     "repetivel": true,
     "intervalo": 6,
     "texto": "O aplicativo mudou a tarifa de novo: agora a corrida curta paga menos que o pedágio. No grupo dos motoristas, já se fala em parar.",
@@ -1498,7 +1498,7 @@
     "idade": [24, 64],
     "condicoes": {
       "eu.tem_chefe": { "min": 1 },
-      "setor": "financas",
+      "setor": "financas", "tem_chefe": { "min": 1 },
       "marcas": ["pais.expansao"],
       "renda": { "min": 40000 },
       "semMarcas": ["aposentado"]
@@ -1573,8 +1573,8 @@
   {
     "id": "edital_de_cultura",
     "idade": [20, 70],
-    "condicoes": { "setor": "cultura", "semMarcas": ["aposentado"] },
-    "peso": 720,
+    "condicoes": { "carreira": ["cantor", "ator", "escritor"], "semMarcas": ["aposentado"] },
+    "peso": 4000,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Saiu o edital de cultura da prefeitura: o formulário tem trinta páginas e pede uma \"contrapartida social\" que ninguém sabe o que é.",
@@ -1610,8 +1610,8 @@
     "id": "atendimento_robo",
     "onde": "qualquer",
     "idade": [20, 64],
-    "condicoes": { "patrimonio": { "max": 20000000 }, "setor": "servicos", "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 510,
+    "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["telemarketing"], "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
+    "peso": 4000,
     "texto": "A empresa trocou metade do atendimento por um robô que pede desculpas melhor que você. A outra metade vai \"treinar o robô\".",
     "resumo": "viu o atendimento ser trocado por um robô",
     "escolhas": [
@@ -1631,7 +1631,7 @@
         "sucesso": {
           "texto": "Você trocou o fone de atendimento pelo de programador{|a}. O primeiro salário da área nova pagou o curso em um mês.",
           "resumo": "trocou o atendimento pela programação",
-          "efeitos": { "rendaFator": 1.4, "inteligencia": 3, "eu.setor": { "definir": "tecnologia" } }
+          "efeitos": { "renda": { "definir": 60000 }, "inteligencia": 3, "emprego": "programador", "eu.setor": { "definir": "tecnologia" } }
         },
         "fracasso": {
           "texto": "O curso era bom, mas o tempo não deu. A lista de cortes, sim.",

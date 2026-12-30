@@ -4,7 +4,14 @@
     "situacao": "salario_curto",
     "idade": [19, 34],
     "condicoes": { "lugar.regiao": ["nordeste", "norte"], "renda": { "max": 36000 }, "semMarcas": ["mudou_sp"] },
-    "texto": "Um primo que mora em São Paulo arrumou uma vaga [na cozinha de um restaurante caro|num call center que nunca dorme|no atendimento de uma loja de departamento] e um colchão na sala dele. \"Aqui o dinheiro gira\", ele garante.",
+    "trechos": {
+      "vaga": [
+        { "se": { "inteligencia": { "min": 58 } }, "texto": "atendente num call center que nunca dorme" },
+        { "se": { "aparencia": { "min": 55 } }, "texto": "vendedor{|a} numa loja de departamento" },
+        { "texto": "auxiliar de cozinha num restaurante caro" }
+      ]
+    },
+    "texto": "Um primo que mora em São Paulo arrumou uma vaga de {vaga} e um colchão na sala dele. \"Aqui o dinheiro gira\", ele garante.",
     "resumo": "recebeu um convite para tentar a vida em São Paulo",
     "escolhas": [
       {
@@ -17,7 +24,7 @@
             "renda": 7000,
             "mae.vinculo": -6,
             "felicidade": -1,
-            "eu.setor": { "definir": "servicos" }
+            "eu.ocupacao": { "definir": "{vaga}" }, "eu.setor": { "definir": "servicos" }
           }
         }
       },
