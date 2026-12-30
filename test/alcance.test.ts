@@ -1,0 +1,33 @@
+/** O teste direto da meta "Zero storylets mortos" (I-516): a cena que não apareceu só é aviso se uma vida jogada do começo chega a ela. */
+import { describe, expect, it } from 'vitest';
+import { procurar, procurasDe, rumoDe } from '../scripts/alcance.ts';
+import { carregarConteudo } from '../scripts/disco.ts';
+
+const c = carregarConteudo();
+
+describe('a cena que não apareceu', () => {
+  it('é achada numa vida jogada do nascimento: alguém conta ao par da demissão escondida', () => {
+    // Até a I-516, a descoberta sozinha caía no mesmo ano e tirava a marca antes: ninguém nunca contava.
+    const r = procurar(c, { alvo: 'contaram_da_demissao', semente: 20356034, estrategia: 'primeira', ano: 2026, classe: 1 });
+    expect(r).not.toBeNull();
+    expect(r!.idade).toBeGreaterThanOrEqual(18);
+  }, 60_000);
+
+  it('a impossível não é achada: sem cena que leve a ela, nenhuma vida chega', () => {
+    const impossivel = { ...c.porId.get('contaram_da_demissao')!, id: 'cena_impossivel', condicoes: { marcas: ['marca_que_ninguem_da'] } };
+    const com = { ...c, porId: new Map([...c.porId, ['cena_impossivel', impossivel]]), storylets: [...c.storylets, impossivel] };
+    expect([...rumoDe(com, 'cena_impossivel').passos.keys()]).toEqual(['cena_impossivel']);
+    for (const p of procurasDe(com, 'cena_impossivel', 7, 0, 4)) expect(procurar(com, p)).toBeNull();
+  }, 60_000);
+
+  it('prefere a resposta que dá mais do que a cena pede', () => {
+    const { passos } = rumoDe(c, 'contaram_da_demissao');
+    expect(passos.get('o_cracha_na_mochila#2')!).toBeLessThan(passos.get('o_cracha_na_mochila#1')!);
+  });
+
+  it('procura em todas as classes e nas quatro estratégias', () => {
+    const l = procurasDe(c, 'show_no_bar', 1, 0, 128);
+    expect(new Set(l.map((p) => p.estrategia)).size).toBe(4);
+    expect(new Set(l.map((p) => p.classe)).size).toBe(9);
+  });
+});

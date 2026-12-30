@@ -203,7 +203,7 @@ export function anoDosSegredos(e: EstadoVida, c: Conteudo): void {
       if (ouvinte === alvo) {
         // Quem não devia saber soube: o boato do mesmo segredo já não tem o que aumentar (I-500).
         e.agenda = e.agenda.filter((a) => a.evento !== 'o_boato_cresceu' || e.historico.find((h) => h.id === a.origem)?.instancia !== `${REF_SOUBE}#${def.id}`);
-        // Quem contou chegou antes do acaso: a cena em que o segredo se descobre sozinho (o guarda-chuva na portaria) não vem mais (I-515).
+        // Quem contou chegou antes do acaso: a cena em que o segredo se descobre sozinho (o guarda-chuva na portaria) não vem mais (I-516).
         const sozinho = DESCOBERTA_SOZINHA[def.id];
         if (sozinho) e.agenda = e.agenda.filter((a) => a.evento !== sozinho);
         e.agenda.push({ evento: def.revelacao, ano: e.ano, origem: origem ?? null, ator: alvo, fonte: quem });

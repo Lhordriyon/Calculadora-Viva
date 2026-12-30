@@ -5,7 +5,8 @@
  *
  * Opções: --vidas=N (total aproximado), --sem-arquivo, --semente=N, --paralelo=N (trabalhadores; 1 roda tudo aqui).
  * Só o túnel inteiro escreve docs/metricas.md; um parcial (outro total ou outra semente) escreve dist-tunel.md.
- * Sai com código 1 se uma meta quebrar: storylet morto, storylet
+ * Sai com código 1 se uma meta quebrar: storylet morto (o que não apareceu e que nenhuma vida jogada atrás dele alcança:
+ * alcance.ts; o que alguma alcança é só aviso), storylet
  * não-repetível repetido na mesma vida ou estratégia fixa dominante.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -27,6 +28,7 @@ import { anoDoExterior } from '../src/motor/diplomacia.ts';
 import { formatarDinheiro } from '../src/motor/texto.ts';
 import { DEFESA, PESQUISA } from '../src/motor/regras.ts';
 import { ROBOS } from './tensao.ts';
+import { LOTE_DA_PROCURA, procurasDe, VIDAS_DA_PROCURA, type Achado } from './alcance.ts';
 import { ANO, executar, QUARTEL_FRACO, type DoJogador, type Geracao, type HistoriaDasDividas, type Resultado, type Tarefa, type Vida } from './tunel-vida.ts';
 import { assinaturasPorBloco, correlacao, postos, desvio, media, mobilidade, ordenar, percentil, saturacao } from './medidas.ts';
 
@@ -272,6 +274,21 @@ for (const v of vidas) {
 // Storylet morto é o que nenhuma vida vê: nem as sorteadas, nem as de origem escolhida, nem as dos herdeiros.
 for (const x of [...escolhidas.map((v) => v.vida), ...comVocacao, ...antigas.map((r) => r.vida), ...geracoes, ...geracoesDeLinhagem]) for (const id of [...x.eventos, ...x.acoes, ...x.jogadas]) ocorrencias.set(id, (ocorrencias.get(id) ?? 0) + 1);
 const mortos = c.storylets.filter((s) => (ocorrencias.get(s.id) ?? 0) === 0).map((s) => s.id);
+// O teste direto (alcance.ts, I-516): a cena que não apareceu é procurada em vidas jogadas do começo ao fim. A que uma delas alcança ficou
+// de fora por azar, e é aviso; a que nenhuma alcança é impossível, e reprova. O túnel parcial não procura: com menos vidas, faltam muitas.
+const alcancadas = new Map<string, Achado>();
+if (TOTAL >= 10000 || args.has('alcance')) {
+  for (const alvo of mortos) {
+    for (let de = 0; de < VIDAS_DA_PROCURA && !alcancadas.has(alvo); de += LOTE_DA_PROCURA) {
+      const lote = procurasDe(c, alvo, SEMENTE, de, Math.min(VIDAS_DA_PROCURA, de + LOTE_DA_PROCURA));
+      for (const r of await executarTodas(lote.map((procura) => ({ tipo: 'alcance', procura })))) if (r.tipo === 'alcance' && r.achado && !alcancadas.has(alvo)) alcancadas.set(alvo, r.achado);
+    }
+  }
+}
+const impossiveis = mortos.filter((id) => !alcancadas.has(id));
+const ondeApareceu = (a: Achado): string =>
+  `semente ${a.semente}, ${a.estrategia}${a.classe === undefined ? '' : `, classe ${a.classe}`}${a.vocacao ? `, ${a.vocacao}` : ''}, geração ${a.geracao}, aos ${a.idade}, em ${a.anoDaCena}`;
+const avisoDasAlcancadas = [...alcancadas].map(([id, a]) => `\`${id}\` (${ondeApareceu(a)})`).join('; ');
 const raros = c.storylets
   .filter((s) => {
     const n = vidasCom.get(s.id) ?? 0;
@@ -1260,7 +1277,11 @@ const entradasDasDividas = todasAsVidas.reduce((s, v) => s + v.entradasConferida
 const invariantesQuebrados = todasAsVidas.reduce((s, v) => s + v.invariantes, 0) + invariantesNasDinastias;
 const anosConferidos = todasAsVidas.reduce((s, v) => s + v.idade, 0);
 const metas = [
-  ['Zero storylets mortos', mortos.length === 0, `${mortos.length} mortos`],
+  [
+    'Zero storylets mortos',
+    impossiveis.length === 0,
+    `${impossiveis.length} mortos${alcancadas.size ? `; aviso: ${alcancadas.size} não apareceram nesta rodada, mas uma vida jogada do começo chega: ${avisoDasAlcancadas}` : ''}`,
+  ],
   [
     'O estado é íntegro depois de cada ano: números finitos e nos limites, o dinheiro do mundo somando zero, as dívidas nos contratos, o tempo e a família coerentes, a clientela dentro do mercado (missão AAA)',
     invariantesQuebrados === 0,
@@ -1973,7 +1994,8 @@ for (const d of dilemas) {
 l();
 l('## Storylets');
 l();
-l(`- **Mortos (nunca aparecem):** ${mortos.length ? mortos.map((m) => `\`${m}\``).join(', ') : 'nenhum'}`);
+l(`- **Mortos (nunca aparecem):** ${impossiveis.length ? impossiveis.map((m) => `\`${m}\``).join(', ') : 'nenhum'}`);
+if (alcancadas.size) l(`- **Aviso, não apareceram nesta rodada (mas uma vida jogada do começo chega a cada uma: alcance.ts):** ${avisoDasAlcancadas}`);
 l(`- **Raros (em menos de 0,5% das vidas):** ${raros.length ? raros.map((m) => `\`${m}\``).join(', ') : 'nenhum'}`);
 // As histórias na beira (I-174): a contagem, não a porcentagem arredondada, das 20 que menos aparecem (e ainda aparecem).
 l(`- **Na beira (as 20 que menos aparecem, em vidas de ${num(vidas.length, 0)}):** ${[...vidasCom].filter(([, n]) => n > 0).sort((a, b) => a[1] - b[1]).slice(0, 20).map(([id, n]) => `\`${id}\` ${n}`).join(' · ')}`);
@@ -2130,7 +2152,8 @@ console.log(`Idade média ${num(media(idades))} · patrimônio mediano ${formata
 for (const r of porEstrategia) {
   console.log(`  ${r.estrategia.padEnd(10)} idade ${num(r.idade)} · patrimônio ${formatarDinheiro(r.patrimonio)} · felicidade ${num(r.felicidade)} · storylets ${num(r.eventos)} · ações ${num(r.acoes)} · V5 ${pct(r.saturacaoV5, 0)}`);
 }
-if (mortos.length) console.log(`Mortos: ${mortos.join(', ')}`);
+if (impossiveis.length) console.log(`Mortos: ${impossiveis.join(', ')}`);
+if (alcancadas.size) console.log(`Aviso, não apareceram mas podem acontecer: ${avisoDasAlcancadas}`);
 // A margem da meta "zero mortos": quem apareceu até 5 vezes pode sumir na próxima mudança, sem ninguém ter mexido nele.
 const porUmFio = c.storylets.map((x) => [x.id, ocorrencias.get(x.id) ?? 0] as const).filter(([, n]) => n <= 5).sort((a, b) => a[1] - b[1]);
 // `--cenas=59-vida-inteira,91-piloto`: quantas vezes cada cena desses arquivos aconteceu.

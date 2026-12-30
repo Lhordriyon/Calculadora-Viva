@@ -40,6 +40,7 @@ import { alvoDaTracao, cargaDaMesa, empresaDe } from '../src/motor/empresa.ts';
 import { parceirosDe } from '../src/motor/diplomacia.ts';
 import { ameacaDeGuerra } from '../src/motor/guerra.ts';
 import { inimigoDe } from '../src/motor/campos.ts';
+import { procurar, type Achado, type Procura } from './alcance.ts';
 import { rodarTensao, type DaTensao } from './tensao.ts';
 import { conferirContas, conferirContratos, conferirDividas, conferirPromissorias, devedoresDasPromissorias, extrato, garantiasDosContratos } from '../src/motor/contas.ts';
 
@@ -1442,6 +1443,8 @@ export type Tarefa =
   | { tipo: 'antes'; semente: number; estrategia: Estrategia; ano: number }
   /** Um robô de tensão ou um jogador extremo força uma lei (tensao.ts). */
   | { tipo: 'tensao'; robo: string; semente: number }
+  /** Uma vida jogada atrás de uma cena que não apareceu nas outras (alcance.ts). */
+  | { tipo: 'alcance'; procura: Procura }
   /** Uma dinastia: a vida e as dos herdeiros, até `geracoes` (a primeira nasce numa linhagem, se pedida). */
   | { tipo: 'dinastia'; semente: number; estrategia: Estrategia; geracoes: number; linhagem?: string };
 
@@ -1486,7 +1489,11 @@ export interface DeAntes {
   /** O que a vida leu antes de existir: "referência «coisa» em ano: texto". */
   foraDoTempo: string[];
 }
-export type Resultado = DoJogador | DaOrigem | DaDinastia | DeAntes | DaTensao;
+export interface DoAlcance {
+  tipo: 'alcance';
+  achado: Achado | null;
+}
+export type Resultado = DoJogador | DaOrigem | DaDinastia | DeAntes | DaTensao | DoAlcance;
 
 /**
  * O custo de cada etapa do ano (fatia 1.3): a CPU, e o que cada uma deixa no livro quando `bytes` mede. E a dissuasão
@@ -1636,6 +1643,7 @@ export function executar(c: Conteudo, t: Tarefa): Resultado {
   if (t.tipo === 'jogador') return rodarJogador(c, t);
   if (t.tipo === 'dinastia') return rodarDinastia(c, t);
   if (t.tipo === 'tensao') return rodarTensao(c, t.robo, t.semente);
+  if (t.tipo === 'alcance') return { tipo: 'alcance', achado: procurar(c, t.procura) };
   if (t.tipo === 'antes') {
     const jogada = jogar(c, t.estrategia, t.semente, undefined, undefined, undefined, t.ano);
     return { tipo: 'antes', vida: medir(c, jogada, t.estrategia), foraDoTempo: foraDoTempo(jogada.e, c) };
