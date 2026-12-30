@@ -881,7 +881,7 @@
     "idade": [43, 85],
     "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "casado", "min": 25, "max": 27 }] },
     "peso": 15000,
-    "texto": "Vinte e cinco anos de casad{o|a} com {amor}. [O grupo da família quer festa.|Os filhos prepararam um vídeo com fotos antigas.|Vocês {nos:dois|duas} nem lembravam da data, e riram disso.]",
+    "texto": "Vinte e cinco anos de casad{o|a} com {amor}. [O grupo da família quer festa.|Alguém preparou um vídeo com fotos antigas.|Vocês {nos:dois|duas} nem lembravam da data, e riram disso.]",
     "resumo": "fez vinte e cinco anos de casamento com {amor}",
     "escolhas": [
       {

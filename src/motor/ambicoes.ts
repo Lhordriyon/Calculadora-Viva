@@ -17,7 +17,7 @@ import { faltaNaMao } from './bolso.ts';
 import { movimentar } from './economia.ts';
 import type { DefPlano } from './esquema.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, perder, somar } from './livro.ts';
-import { AJUDA_ENTRE_ELES, ANOS_DO_MESMO_PLANO, ENTRE_VOLTAS_DE_PLANO, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
+import { AJUDA_ENTRE_ELES, ANOS_DO_MESMO_PLANO, ENTRE_VOLTAS_DE_PLANO, VOLTA_DA_RENDA, VOLTA_DO_PLANO, VONTADE_DE_COMECAR } from './regras.ts';
 import { convivem } from './relacoes.ts';
 import { aleatorio, sortear } from './rng.ts';
 import { formatarDinheiro as reais, renderizar } from './texto.ts';
@@ -201,7 +201,12 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     const ajuda = causas.length;
     if (certo) {
       if (p.ganho > 0) somar(e, reg, x.id, 'dinheiro', Math.round(custo * p.ganho), 'plano', 'mercado');
-      if (p.ocupacao && !x.q['desempregado']) {
+      // Quem abriu a loja estando sem trabalho deixou de estar: antes, meses depois, lia-se que arrumou emprego "de novo".
+      if (p.ocupacao && x.q['desempregado']) {
+        perder(e, reg, x.id, 'desempregado', 'plano');
+        somar(e, reg, x.id, 'renda', Math.round((x.n['renda'] ?? 0) * VOLTA_DA_RENDA), 'plano');
+      }
+      if (p.ocupacao) {
         const trabalho = sortear(e.rng, p.ocupacao)[x.genero === 'f' ? 1 : 0];
         // Pai, mãe e irmãos têm emprego que o país atinge (trabalho.ts); o dos outros aparece na folha Família.
         if (/^(mae|pai|irmao)/.test(x.id)) {

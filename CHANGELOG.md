@@ -6,7 +6,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ## A cena olha a vida de agora · 30/12/2026
 
-Vinte vidas lidas por outra sessão (`docs/leitura-20-vidas.md`), conferidas no código e consertadas pela raiz (I-515, I-518 e I-519).
+Vinte vidas lidas por outra sessão (`docs/leitura-20-vidas.md`, no branch `claude/leitura-20-vidas`), conferidas no código e consertadas pela raiz (I-515, I-518 e I-519).
 
 - **O velório depois da resposta** (`storylets.ts › velorioDoAno`): quem herda o Regime ou a coroa responde no primeiro ano, e o velório vem em seguida, no mesmo ano. A exceção que a auditoria tinha para isso saiu.
 - **Inelegível por oito anos** (`poder.ts`): vale na folha e na cena. A recusa na cena da urna também vale na folha.

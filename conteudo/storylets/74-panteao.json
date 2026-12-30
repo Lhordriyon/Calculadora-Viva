@@ -111,6 +111,17 @@
     },
     "peso": 750,
     "tensao": 2,
+    "trechos": {
+      "desafinou": [
+        { "se": { "carreira": "cantor" }, "texto": "A professora reconheceu você na porta e pediu para começar do zero mesmo assim. Do zero, você desafinou. Riram as duas pontas do piano." },
+        { "texto": "Você desafinou com tanta convicção que o pianista parou para procurar a nota. Voltou para casa rindo, sem vontade de contar." }
+      ],
+      "afinou": [
+        { "se": { "carreira": "cantor" }, "texto": "Na terceira aula, a professora pediu silêncio para ouvir você. Fazia anos que ninguém ouvia a sua voz sem comprar ingresso." },
+        { "se": { "jaViveu": "ouvido_para_musica" }, "texto": "Na terceira aula, a professora pediu silêncio para ouvir você. A última pessoa a fazer isso foi o professor da escola, no meio de uma turma que não afinava." },
+        { "texto": "Na terceira aula, a professora pediu silêncio para ouvir você. Era a primeira vez que alguém pedia silêncio por causa da sua voz." }
+      ]
+    },
     "texto": "Procurando uma pilha, você abriu a gaveta dos talvez: um folheto de aula de canto, um número sem nome, a chave de uma bicicleta que ninguém lembra. Fazia tempo que nada na sua vida podia dar errado.",
     "resumo": "abriu a gaveta das coisas que nunca tentou",
     "escolhas": [
@@ -121,7 +132,7 @@
           "chance": 0.6
         },
         "sucesso": {
-          "texto": "Na terceira aula, a professora pediu silêncio para ouvir você. Era a primeira vez que alguém pedia silêncio por causa da sua voz.",
+          "texto": "{afinou}",
           "efeitos": {
             "felicidade": 6,
             "eu.popularidade": 1,
@@ -129,7 +140,7 @@
           }
         },
         "fracasso": {
-          "texto": "Você desafinou com tanta convicção que o pianista parou para procurar a nota. Voltou para casa rindo, sem vontade de contar.",
+          "texto": "{desafinou}",
           "efeitos": {
             "felicidade": -1.5,
             "dinheiro": -300

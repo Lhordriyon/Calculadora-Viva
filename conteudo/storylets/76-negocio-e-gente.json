@@ -288,7 +288,7 @@
         "min": 20
       }
     },
-    "texto": "Você mostrou a {ator} a sala do fundo, com a cadeira que um dia seria {ator:dele|dela}. {ator:Ele|Ela} passou a mão no encosto e disse, sem levantar a voz: “eu não quero”. No corredor, Lúcia, que toca o turno há nove anos, fingiu que lia um aviso.",
+    "texto": "Você mostrou a {ator} a sala do fundo, com a cadeira que um dia seria {ator:dele|dela}. {ator:Ele|Ela} passou a mão no encosto e disse, sem levantar a voz: “eu não quero”. No corredor, Lúcia, que toca o turno e conhece cada parafuso, fingiu que lia um aviso.",
     "resumo": "ouviu de {ator} que não queria a empresa",
     "escolhas": [
       {

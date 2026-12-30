@@ -478,7 +478,7 @@
         "texto": "Usar mesmo assim",
         "resumo": "usou as joias numa festa de gala",
         "resultado": {
-          "texto": "Você brilhou na foto oficial. Voltou para casa conferindo o pescoço a cada cinco minutos.",
+          "texto": "Você brilhou na foto oficial. Voltou para casa conferindo o fecho a cada cinco minutos.",
           "efeitos": { "felicidade": 3, "aparencia": 2, "eu.fama": 2 }
         }
       },

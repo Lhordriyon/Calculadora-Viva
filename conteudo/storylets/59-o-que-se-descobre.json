@@ -539,7 +539,7 @@
         "ator.ausente"
       ]
     },
-    "texto": "Na partilha das coisas de {ator}, sobrou uma caixa que ninguém disputou: formas de sapato, de madeira, cada uma com o nome de um vizinho escrito a lápis. Metade deles ainda mora na rua.",
+    "texto": "Na partilha das coisas de {ator}, sobrou uma caixa que ninguém conhecia: formas de sapato, de madeira, cada uma com o nome de um vizinho a lápis. Foi o primeiro ofício {ator:dele|dela}, antes do que todo mundo viu.",
     "resumo": "achou a caixa de formas de sapato que era de {ator}",
     "escolhas": [
       {

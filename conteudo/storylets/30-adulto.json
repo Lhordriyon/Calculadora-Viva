@@ -610,7 +610,7 @@
     "idade": [38, 70],
     "peso": 12000,
     "condicoes": { "algumaMarca": ["sedentario", "workaholic", "fumante"] },
-    "texto": "O aparelho de pressão [da farmácia|do posto de saúde|da feira de saúde da praça] apitou. [A atendente fez aquela cara de quem vai chamar o gerente.|Mediram duas vezes, para ter certeza. Tinham certeza.]",
+    "texto": "O aparelho de pressão [da farmácia|do consultório|da feira de saúde da praça] apitou. [A atendente fez aquela cara de quem vai chamar o gerente.|Mediram duas vezes, para ter certeza. Tinham certeza.]",
     "resumo": "levou um susto com a pressão alta",
     "escolhas": [
       {

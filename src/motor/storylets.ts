@@ -54,11 +54,13 @@ export function textoDoDesfecho(e: EstadoVida, r: Resultado, ctx: ContextoTexto,
 
 /** A idade de quem já sabe contar quem é quem: antes dela, o amigo acaba de aparecer na pracinha. */
 const IDADE_DAS_APRESENTACOES = 8;
-/** O texto com o parentesco de quem aparece pela primeira vez nesta vida (frase.ts › dizerQuemE). */
+/** Depois de tantos anos sem uma linha, quem lê já não sabe quem é Igor: o parentesco volta. */
+const ANOS_PARA_ESQUECER = 8;
+/** O texto com o parentesco de quem aparece pela primeira vez, ou volta depois de anos (frase.ts › dizerQuemE). */
 function comQuemE(e: EstadoVida, ator: string | undefined, texto: string): string {
   const en = ator ? e.entidades[ator] : undefined;
   if (!ator || !en?.nome || e.idade < IDADE_DAS_APRESENTACOES) return texto;
-  if (e.historico.some((h) => !h.calada && (h.texto?.includes(en.nome!) || h.resultado?.includes(en.nome!)))) return texto;
+  if (e.historico.some((h) => !h.calada && e.ano - h.ano < ANOS_PARA_ESQUECER && (h.texto?.includes(en.nome!) || h.resultado?.includes(en.nome!)))) return texto;
   return dizerQuemE(texto, ator, en.nome, String(ler(e, ator, 'quem') ?? ''));
 }
 

@@ -793,7 +793,7 @@ function virarFase(e: EstadoVida, c: Conteudo, antes: Fase, nova: Fase, deFora: 
   const ctx = contexto(e, { ator: 'pais' });
   // Quem mora fora sabe pela família e pelo jornal de lá: a esquina que fechou não é a dele.
   // O texto do choque conta a pancada de fora; o boom que tira o país da crise para a recessão é a crise que afrouxou.
-  const contaOChoque = doChoque && !(deFora === 'boom' && ORDEM_DAS_FASES[nova] < ORDEM_DAS_FASES.normal);
+  const contaOChoque = doChoque && !moraFora(e) && !(deFora === 'boom' && ORDEM_DAS_FASES[nova] < ORDEM_DAS_FASES.normal);
   const contado = contaOChoque ? def.choque! : (def.de?.[antes]?.textos ?? (moraFora(e) ? def.longe : undefined) ?? def.textos);
   entrada.texto = inedito(e, () => capitalizar(renderizar(sortear(e.rng, contado), ctx)));
   if (contado !== def.longe && !contaOChoque) entrada.texto = deLonge(e, entrada.texto);

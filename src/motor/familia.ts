@@ -724,7 +724,9 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
   const heranca = e.historico.find((h) => h.ref === 'herdeiro')?.ano;
   const deAntes = heranca !== undefined && semDono && (semDono.q['fundada']?.ano ?? e.ano) < heranca;
   const jaTeve = e.historico.some((h) => h.ref === 'regra:rival_chegou' || h.ref === 'regra:rival_no_lugar');
-  const deVolta = saiu ? undefined : jaTeve ? 'Empresa nova, concorrência nova: a de antes ficou para trás.' : deAntes ? 'A briga veio junto com a empresa.' : undefined;
+  // Quem comprou a concorrente não abriu empresa nova: o lugar dela é que não fica vazio.
+  const comprou = e.historico.some((h) => /^empresa:(adquirir|opa)$/.test(h.ref ?? '') && e.ano - h.ano <= 2 && (h.mudancas?.length ?? 0) > 3);
+  const deVolta = saiu ? undefined : comprou ? 'A concorrente de antes agora é do seu grupo, e o lugar dela não ficou vazio.' : jaTeve ? 'Empresa nova, concorrência nova: a de antes ficou para trás.' : deAntes ? 'A briga veio junto com a empresa.' : undefined;
   const en = pessoaDoTrabalho(e, c, 'rival', negocio);
   // Quem vem com a empresa não tem o ano da família (a saúde que anda): só o traço, o vínculo e o negócio.
   delete en.n['saude'];

@@ -575,7 +575,13 @@
       ]
     },
     "intervalo": 4,
-    "texto": "A engenheira de {cidade} voltou com o mapa de outro bairro e três alfinetes: a casa, a água e a rua. “Um de cada vez. E me deixe medir antes do discurso.”",
+    "trechos": {
+      "engenheira": [
+        { "se": { "jaViveu": "testar_onde_se_mora" }, "texto": "A engenheira de {cidade} voltou com o mapa de outro bairro" },
+        { "texto": "Uma engenheira de {cidade} pediu meia hora e abriu na mesa o mapa de um bairro" }
+      ]
+    },
+    "texto": "{engenheira} e três alfinetes: a casa, a água e a rua. “Um de cada vez. E me deixe medir antes do discurso.”",
     "resumo": "testou num bairro um jeito melhor de morar",
     "escolhas": [
       {

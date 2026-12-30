@@ -256,7 +256,7 @@ export function apurar(e: EstadoVida, c: Conteudo, reg: Mudanca[], eleicao: stri
  */
 export function votosDaUrna(chance: number, ganhou: boolean, acaso: number): number {
   const base = 50 + (chance - 0.5) * 36 + acaso + (ganhou ? 4 : -4);
-  const votos = ganhou ? (base < 51 ? 51 + (51 - base) / 3 : base) : base > 49 ? 49 - (base - 49) / 1.5 : base;
+  const votos = ganhou ? (base < 51 ? 51 + (51 - base) / 3 : base) : base > 49 ? 49 - (base - 49) / 3 : base;
   return Math.round(Math.min(78, Math.max(4, votos)));
 }
 

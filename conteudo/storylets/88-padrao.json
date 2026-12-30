@@ -26,7 +26,7 @@
         "texto": "Subir um degrau só",
         "resumo": "subiu um degrau no padrão de vida",
         "resultado": {
-          "texto": "Trocou o sofá, fez a viagem que vivia adiando e manteve o carro velho, que agora você chama de clássico.",
+          "texto": "Trocou o sofá, fez a viagem que vivia adiando e manteve a geladeira velha, que agora você chama de clássica.",
           "efeitos": { "custo": 12000, "felicidade": 2 }
         }
       },

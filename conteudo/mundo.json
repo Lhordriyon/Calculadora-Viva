@@ -849,7 +849,7 @@
       ],
       "trechos": {
         "jeito": [
-          { "se": { "marcas": ["cursando"] }, "texto": "[O mês é por conta de {ator.quem}: a mesada cai no dia cinco, com uma pergunta sobre as notas.|{ator.quem} paga a faculdade, o aluguel e o almoço, e chama isso de investimento.|{ator.quem} deposita a mesada e esquece de avisar. Você nunca esquece de conferir.]" },
+          { "se": { "marcas": ["cursando"] }, "texto": "[O mês é por conta de {ator.quem}: a mesada cai no dia cinco, com uma pergunta sobre as notas.|{ator.quem} paga a passagem, o xerox e o almoço, e chama isso de investimento.|{ator.quem} deposita a mesada e esquece de avisar. Você nunca esquece de conferir.]" },
           { "texto": "[Sem salário, o mês é por conta de {ator.quem}, que pergunta do currículo toda quinta.|{ator.quem} deposita no dia cinco. No dia quatro, liga para saber das novidades.]" }
         ]
       },
@@ -886,8 +886,14 @@
     "faleceu": {
       "textos": [
         "{ator.quem} morreu aos {ator.idade} anos, {como}. {fecho}",
-        "{ator.quem} se foi aos {ator.idade} anos, {como}. [O velório encheu.|Ninguém sabia o que fazer com as coisas {ator:dele|dela}.|O telefone tocou a semana inteira, e era sempre a mesma pergunta.] {fecho}"
+        "{ator.quem} se foi aos {ator.idade} anos, {como}. {depois} {fecho}"
       ],
+      "trechos": {
+        "depois": [
+          { "se": { "ator.papel": "pet" }, "texto": "[A vasilha ficou no canto da cozinha por uma semana.|Ninguém sentou no lugar {ator:dele|dela} do sofá até domingo.|A casa ficou com um silêncio de quatro patas.]" },
+          { "texto": "[O velório encheu.|Ninguém sabia o que fazer com as coisas {ator:dele|dela}.|O telefone tocou a semana inteira, e era sempre a mesma pergunta.]" }
+        ]
+      },
       "resumo": "{ator.quem} morreu"
     },
     "nao_vingou": {
@@ -953,8 +959,15 @@
     },
     "mudou_de_cidade": {
       "textos": [
-        "{ator.quem} se mudou para {para}, [atrás de um emprego melhor|atrás de um amor|para fugir do aluguel|sem explicar direito por quê]. [Agora vocês se falam por áudio de três minutos.|A despedida foi na rodoviária, com pão de queijo e choro.|Ficou a promessa de visitar no feriado.]"
+        "{ator.quem} se mudou para {para}, {porque_foi}. [Agora vocês se falam por áudio de três minutos.|A despedida foi na rodoviária, com pão de queijo e choro.|Ficou a promessa de visitar no feriado.]"
       ],
+      "trechos": {
+        "porque_foi": [
+          { "se": { "algumaMarca": ["ator.casado"] }, "texto": "[atrás de um emprego melhor|com a casa inteira num caminhão só|sem explicar direito por quê]" },
+          { "se": { "ator.dinheiro": { "min": 200000 } }, "texto": "[atrás de um amor|atrás de um emprego melhor|sem explicar direito por quê]" },
+          { "texto": "[atrás de um emprego melhor|atrás de um amor|para fugir do aluguel|sem explicar direito por quê]" }
+        ]
+      },
       "resumo": "{ator.quem} foi morar em {para}"
     },
     "voltou_para_o_brasil": {
@@ -1725,10 +1738,10 @@
   "noticias": {
     "crise": {
       "textos": [
-        "{ator:O|A} {ator} entrou em crise: [bancos quebrando|a bolsa derretendo|fila no seguro-desemprego de lá]. Aqui, [o dólar acordou nervoso e o noticiário aprendeu a pronunciar o nome do ministro de lá|a bolsa caiu antes do café e o dólar subiu antes do almoço|quem tem dívida em dólar parou de dormir].",
-        "[Começou uma crise n{ator:o|a} {ator}.|Os bancos d{ator:o|a} {ator} amanheceram de porta fechada.|{ator:O|A} {ator} parou de comprar, e o mundo percebeu na mesma semana.] [Quem vende {ator.produtos} para lá está sem resposta de e-mail.|O dólar subiu antes do café.|A bolsa daqui caiu por solidariedade.]"
+        "Os {ator.paises} entraram em crise: [bancos quebrando|a bolsa derretendo|fila no seguro-desemprego de lá]. Aqui, [o dólar acordou nervoso e o noticiário decorou o nome do ministro de lá|a bolsa caiu antes do café e o dólar subiu antes do almoço|quem tem dívida em dólar parou de dormir].",
+        "[Os {ator.paises} entraram em crise de um dia para o outro.|Os {ator.paises} amanheceram com os bancos de porta fechada.|Os {ator.paises} pararam de comprar, e o mundo percebeu na mesma semana.] [Quem vende {ator.produtos} para lá está sem resposta de e-mail.|O dólar subiu antes do café.|A bolsa daqui caiu por solidariedade.]"
       ],
-      "resumo": "{ator:o|a} {ator} entrou em crise"
+      "resumo": "os {ator.paises} entraram em crise"
     },
     "boom": {
       "textos": [
@@ -1781,7 +1794,7 @@
     },
     "cura": {
       "textos": [
-        "Um laboratório [da universidade federal|de um instituto público] anunciou [a vacina contra a dengue|um remédio barato para a pressão alta|um tratamento do câncer mais comum, de graça no SUS]: dez anos de [bolsa, edital e café requentado|pipeta, relatório e congresso] pagos pelo Tesouro. O posto de saúde recebe [no ano que vem|antes do que o ministro prometeu]."
+        "Um laboratório [da universidade federal|de um instituto público] anunciou [uma vacina nova contra a dengue|uma vacina contra a malária|a vacina que faltava contra a febre do mosquito]: dez anos de [bolsa, edital e café requentado|pipeta, relatório e congresso] pagos pelo Tesouro. O posto de saúde recebe [no ano que vem|antes do que o ministro prometeu]."
       ],
       "resumo": "um laboratório público daqui anunciou uma cura"
     },
@@ -2604,7 +2617,7 @@
       "status": 2,
       "marca": "casa_de_praia",
       "feminino": true,
-      "descricao": "Todo feriado aparece um parente que você não via desde 2009."
+      "descricao": "Todo feriado aparece um parente que você não via fazia quinze anos."
     },
     {
       "id": "fazenda",

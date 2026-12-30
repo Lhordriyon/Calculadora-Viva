@@ -89,14 +89,14 @@
     "idade": [16, 70],
     "condicoes": { "ator.idade": { "min": 45 }, "ator.sozinho": true },
     "peso": 10,
-    "texto": "{ator.quem} está namorando de novo. Descobriu-se pelas fotos: jantar, praia e uma pessoa sorrindo ao lado que ninguém da família conhece.",
-    "resumo": "viu {ator.quem} namorando de novo",
+    "texto": "{ator.quem} anda saindo com alguém. Descobriu-se pelas fotos: jantar, praia e uma pessoa sorrindo ao lado que ninguém da família conhece.",
+    "resumo": "viu {ator.quem} saindo com alguém",
     "escolhas": [
       {
         "texto": "Desconfiar de tudo",
         "resumo": "desconfiou do novo amor de {ator}",
         "resultado": {
-          "texto": "Você investigou a pessoa nas redes e fez perguntas no almoço que pareciam um interrogatório. {ator} percebeu.",
+          "texto": "Você investigou a pessoa nas redes e fez perguntas no almoço que pareciam um interrogatório. {ator} percebeu. No mês seguinte, contou que tinha acabado, e não contou por quê.",
           "efeitos": { "ator.vinculo": -7 }
         }
       },
@@ -104,7 +104,7 @@
         "texto": "Chamar os dois para um almoço",
         "resumo": "recebeu o novo amor de {ator} para um almoço",
         "resultado": {
-          "texto": "Você fez lasanha e se esforçou. A pessoa nova trouxe sobremesa e contou uma piada boa. {ator} ficou radiante.",
+          "texto": "Você fez lasanha e se esforçou. A pessoa nova trouxe sobremesa e contou uma piada boa. {ator} ficou radiante. O namoro durou um verão; a receita da sobremesa ficou na família.",
           "efeitos": { "ator.vinculo": 8, "felicidade": 1 }
         }
       },

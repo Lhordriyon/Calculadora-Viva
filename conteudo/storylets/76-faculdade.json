@@ -730,7 +730,7 @@
         "texto": "A que paga",
         "resumo": "fez um estágio que pagava bem",
         "resultado": {
-          "texto": "Você sabe tudo sobre bandeja de impressora e guardou o primeiro dinheiro da vida. No currículo, a impressora virou \"processos\".",
+          "texto": "Você sabe tudo sobre bandeja de impressora e guardou o primeiro dinheiro que a faculdade rendeu. No currículo, a impressora virou \"processos\".",
           "efeitos": {
             "dinheiro": 9000,
             "felicidade": 1,

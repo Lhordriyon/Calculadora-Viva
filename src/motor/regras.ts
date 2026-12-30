@@ -229,6 +229,8 @@ export const VONTADE_DE_COMECAR = 0.15;
 export const AJUDA_ENTRE_ELES = 0.1;
 /** Quanto tempo a mesma pessoa leva para tentar de novo o mesmo plano. */
 export const ANOS_DO_MESMO_PLANO = 12;
+/** Quem perdeu o emprego ficou com 30% da renda; o negócio próprio devolve quase tudo (0,3 × 3 = 0,9). */
+export const VOLTA_DA_RENDA = 2;
 export const VOLTA_DO_PLANO = 0.25;
 /** Anos entre duas cenas de fim de plano alheio, seja de quem for: a vida é de quem joga. */
 export const ENTRE_VOLTAS_DE_PLANO = 14;

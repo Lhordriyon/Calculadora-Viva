@@ -1008,8 +1008,8 @@
         "viajou_longe"
       ]
     },
-    "texto": "Você pendurou um mapa-múndi na parede e começou a espetar alfinetes nos lugares que quer ver. Já tem mais alfinete do que parede.",
-    "resumo": "pendurou o mapa da volta ao mundo na parede",
+    "texto": "O mapa-múndi da sala já tem mais alfinete do que parede. Cada um é um lugar que você quer ver, e todos continuam longe.",
+    "resumo": "contou os alfinetes do mapa da volta ao mundo",
     "escolhas": [
       {
         "texto": "Juntar para a primeira viagem longe",
@@ -1097,7 +1097,7 @@
         "texto": "Ir: um ano inteiro de estrada",
         "resumo": "deu a volta ao mundo em um ano de estrada",
         "resultado": {
-          "texto": "Você fechou a casa, deixou a planta com a vizinha e foi. Doze países, um ano, e nenhuma vontade de explicar para ninguém.",
+          "texto": "Você fechou a casa, deixou a planta com a vizinha e foi. Doze países em três meses, e nenhuma vontade de explicar para ninguém.",
           "efeitos": {
             "dinheiro": -120000,
             "felicidade": 10,

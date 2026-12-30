@@ -95,9 +95,15 @@ describe('as curvas saem do livro', () => {
 
   it('o ano que o livro não guarda inteiro vem marcado: a curva errada nunca passa calada', () => {
     // Um herdeiro que recebeu um grupo e perdeu uma empresa dele no caminho.
-    const { e, fotos } = viver(111, 'arriscada', undefined, continuarComoHerdeiro(viver(3777, 'arriscada', { linhagem: 'realeza' } as never).e, c));
+    // Qual semente perde a empresa muda com o conteúdo: procura-se a primeira.
     const incompletos = new Set<number>();
-    const serie = patrimonioPorAno(e, incompletos);
+    let vida = viver(111, 'arriscada');
+    let serie = patrimonioPorAno(vida.e, incompletos);
+    for (let s = 3777; s < 3797 && incompletos.size === 0; s++) {
+      vida = viver(111, 'arriscada', undefined, continuarComoHerdeiro(viver(s, 'arriscada', { linhagem: 'realeza' } as never).e, c));
+      serie = patrimonioPorAno(vida.e, incompletos);
+    }
+    const { fotos } = vida;
     expect(incompletos.size).toBeGreaterThan(0);
     for (const [ano, f] of fotos) if (Math.abs(serie.get(ano)! - f['patrimonio']!) > Math.max(50, Math.abs(f['patrimonio']!) * 0.001)) expect(incompletos.has(ano), String(ano)).toBe(true);
     for (const v of vidas) {

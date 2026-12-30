@@ -474,7 +474,7 @@
         "texto": "Agradar o anfitrião",
         "resumo": "agradou o anfitrião da cúpula internacional",
         "resultado": {
-          "texto": "Sorriu, assinou e posou. A relação esquentou; a oposição daqui chamou de \"subserviência\".",
+          "texto": "[Sorriu, assinou e posou. A relação esquentou; a oposição daqui chamou de \"subserviência\".|O aperto de mão durou quarenta segundos, e os fotógrafos pediram mais dez. O anfitrião guardou a foto na sala.|Você elogiou o prato típico, repetiu e assinou. No Brasil, disseram que foi o prato mais caro da história.]",
           "efeitos": { "ator.relacao": 10, "eu.popularidade": -2 }
         }
       },
@@ -482,7 +482,7 @@
         "texto": "Discursar duro contra eles",
         "resumo": "discursou duro contra o anfitrião da cúpula",
         "resultado": {
-          "texto": "O discurso viralizou aqui e foi traduzido mal lá. A popularidade subiu; o embaixador deles, nem tanto.",
+          "texto": "[O discurso viralizou aqui e foi traduzido mal lá. A popularidade subiu; o embaixador deles, nem tanto.|Você largou o papel e falou de improviso. Aqui virou camiseta; lá, nota de repúdio.|O anfitrião tirou o fone de tradução no segundo parágrafo. Aqui, aplaudiram até a tosse.]",
           "efeitos": { "ator.relacao": -10, "eu.popularidade": 4 }
         }
       },

@@ -239,7 +239,7 @@
     "ator": ["filho"],
     "idade": [24, 70],
     "condicoes": { "ator.idade": { "min": 5, "max": 11 }, "pet.vivo": false, "semMarcas": ["ator.quer_um_bicho"] },
-    "texto": "{ator} pediu um cachorro pela décima vez. [Prometeu que ia passear, dar comida e limpar a sujeira.|Fez um cartaz com desenho e assinatura.|Já tem até nome escolhido, e é nome de jogador de futebol.]",
+    "texto": "{ator} pediu um cachorro pela décima vez. [Prometeu que ia passear, dar comida e limpar a sujeira.|Fez um cartaz com desenho e assinatura.|Já escolheu o nome três vezes, e mudou nas três.]",
     "resumo": "{ator} pediu um bicho de estimação",
     "escolhas": [
       {"texto": "Ir ao abrigo no sábado", "resumo": "levou {ator} ao abrigo para escolher um bicho", "condicoes": {"dinheiro": {"min": 250}}, "resultado": {"texto": "Vocês foram só olhar. Voltaram com {pet} no colo de {ator}, que não deixou mais ninguém segurar.", "efeitos": {"dinheiro": -250, "felicidade": 3, "ator.vinculo": 10, "personagens": ["pet"]}}},

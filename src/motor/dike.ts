@@ -48,7 +48,7 @@ export function anoDoRastro(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     e.agenda.push({ evento: INTIMACAO, ano: e.ano, origem: maior.entrada.id });
     return;
   }
-  if (rastro >= DIKE.rastroDoAviso && e.idade >= 20 && !e.vistos[AVISO] && c.porId.has(AVISO) && !e.agenda.some((a) => a.evento === AVISO || a.evento === INTIMACAO) && aleatorio(e.rng) < DIKE.avisa) {
+  if (rastro >= DIKE.rastroDoAviso && e.idade >= 20 && !e.vistos[AVISO] && !e.vistos[INTIMACAO] && c.porId.has(AVISO) && !e.agenda.some((a) => a.evento === AVISO || a.evento === INTIMACAO) && aleatorio(e.rng) < DIKE.avisa) {
     e.agenda.push({ evento: AVISO, ano: e.ano, origem: crimes.reduce((a, b) => (b.peso > a.peso ? b : a)).entrada.id });
   }
   somar(e, reg, 'eu', 'rastro', Math.min(100 - rastro, DIKE.cresce), 'rastro');

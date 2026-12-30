@@ -121,7 +121,7 @@
         { "texto": "[Passaram a tarde fazendo crochê e falando mal da vizinhança|Arrumaram a caixa de fotos antigas e puseram nome atrás de cada uma|Tomaram café na varanda até escurecer, e ninguém acendeu a luz]" }
       ]
     },
-    "texto": "{programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Antes de acabar, {ator} já perguntou quando seria o próximo.|{ator} tirou onze fotos e só uma prestou. Virou a foto do perfil.|Ninguém olhou a hora até escurecer.|Na volta, {ator} dormiu no banco do carona.|{ator} pagou o café e não aceitou discussão.|Choveu, e ninguém quis ir embora.|{ator} chegou meia hora antes, de banho tomado.|Você esqueceu o celular em casa e só percebeu à noite.|{ator} guardou o guardanapo com a data.]",
+    "texto": "[Um dia inteiro com {ator}.|Você e {ator} tiraram um dia só para isso.|{ator} escolheu o programa, e você foi.|Sábado com {ator}, sem pressa.|Você ligou para {ator} e perguntou o que ia ser. Já estava decidido.] {programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Antes de acabar, {ator:ele|ela} já perguntou quando seria o próximo.|{ator} tirou onze fotos e só uma prestou. Virou a foto do perfil.|Você só lembrou do celular à noite.|{ator} guardou o guardanapo com a data.]",
     "resumo": "passou um dia com {ator} fazendo o que {ator:ele|ela} ama",
     "efeitos": { "dinheiro": -120, "ator.vinculo": 6, "felicidade": 1 }
   },
@@ -138,7 +138,7 @@
     "resumo": "disse umas verdades a {ator}",
     "trechos": {
       "conta_velha": [
-        { "se": { "ator.papel": ["mae", "pai"], "idade": { "min": 26 } }, "texto": "[coisas de dez anos atrás|coisas de quando você ainda morava lá]" },
+        { "se": { "ator.papel": ["mae", "pai"], "idade": { "min": 26 } }, "texto": "[coisas de muitos anos atrás|coisas de quando você ainda morava lá]" },
         { "se": { "ator.papel": ["mae", "pai"] }, "texto": "coisas de quando você era criança" },
         { "texto": "[coisas que tinham ficado guardadas|uma lista que nem você sabia que tinha]" }
       ]
@@ -266,7 +266,7 @@
     "idade": [20, 40],
     "condicoes": { "marcaHa": [{ "marca": "formado", "max": 1 }], "ator.vinculo": { "min": 50 }, "ator.magoa": { "max": 30 }, "semMarcas": ["ator.ausente"] },
     "tensao": 2,
-    "texto": "{ator} [imprimiu a foto da sua formatura e colou na geladeira, do lado do ímã da pizzaria|mostrou o seu diploma para a vizinha, o padeiro e o moço do gás|mandou sua foto de beca em onze grupos de mensagem].",
+    "texto": "{ator} [imprimiu a foto da sua formatura e colou na geladeira, do lado do ímã da pizzaria|mostrou a sua foto de beca para a vizinha, o padeiro e o moço do gás|mandou o vídeo de você recebendo o canudo em onze grupos de mensagem].",
     "resumo": "{ator} encheu a família de orgulho da sua formatura",
     "efeitos": { "felicidade": 3, "ator.vinculo": 3, "ator.confianca": 3 }
   },

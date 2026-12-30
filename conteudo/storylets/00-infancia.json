@@ -65,15 +65,21 @@
         { "texto": "Em casa, sobra colo e falta dinheiro: o mês aperta" }
       ],
       "quem_trabalha": [
+        { "se": { "marcas": ["principe"] }, "texto": "a agenda do Palácio voltou inteira" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{mae} e {pai} precisam trabalhar" },
         { "texto": "{mae} precisa voltar a trabalhar" }
+      ],
+      "reuniao": [
+        { "se": { "marcas": ["principe"] }, "texto": "A reunião é no salão azul, com ata, e termina na cozinha, como toda decisão importante" },
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "A família se reúne na sala de jantar, com as agendas abertas" },
+        { "texto": "A família se reúne na cozinha, como em toda decisão importante" }
       ],
       "a_vo": [
         { "se": { "avo.vivo": true }, "texto": "A vó {avo}" },
         { "texto": "A vó" }
       ]
     },
-    "texto": "A licença acabou, {quem_trabalha} e alguém tem que ficar com você. A família se reúne na cozinha, como em toda decisão importante.",
+    "texto": "A licença acabou, {quem_trabalha} e alguém tem que ficar com você. {reuniao}.",
     "resumo": "fez a família inteira refazer a rotina",
     "escolhas": [
       {
@@ -197,7 +203,7 @@
       ],
       "encontro": [
         { "se": { "marcas": ["amigo_de_infancia"] }, "texto": "Na carteira do lado, {amigo}, {amigo:o mesmo|a mesma} do balde da pracinha," },
-        { "se": { "marcas": ["pre_escola"], "classe_origem": { "max": 2 } }, "texto": "Na carteira do lado, {amigo}, da sua turma da pré-escola," },
+        { "se": { "marcas": ["pre_escola"] }, "texto": "Na carteira do lado, {amigo}, da sua turma da pré-escola," },
         { "se": { "classe_origem": { "min": 4 } }, "texto": "Na carteira do lado, {amigo}, que mora no seu condomínio," },
         { "texto": "Na carteira do lado, {amigo}, que mora na sua rua," }
       ],

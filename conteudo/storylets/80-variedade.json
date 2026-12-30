@@ -67,7 +67,7 @@
   {
     "id": "a_fila_do_carro_pipa",
     "idade": [7, 15],
-    "condicoes": { "marcas": ["lugar.seca"] },
+    "condicoes": { "marcas": ["lugar.seca"], "classe_origem": { "max": 3 } },
     "texto": "A seca deste ano veio forte. A água chega de quinze em quinze dias, e quem está primeiro na fila enche mais balde. O seu bate no joelho quando está cheio.",
     "resumo": "cresceu um ano na fila da água",
     "escolhas": [

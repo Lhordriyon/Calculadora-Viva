@@ -295,14 +295,20 @@
     "condicoes": { "cargo": ["presidente", "rei", "ditador"] },
     "repetivel": true,
     "intervalo": 1,
-    "texto": "A equipe econômica traz três caminhos: cortar impostos e aquecer tudo, gastar pesado em obras ou apertar o cinto para segurar a inflação.",
+    "trechos": {
+      "reuniao": [
+        { "se": { "jaViveu": "decreto_da_economia" }, "texto": "[A equipe econômica voltou com a mesma pasta e uma capa nova. Dentro, os três caminhos de sempre: menos imposto, mais obra ou menos gasto.|Outra reunião da economia. Desta vez trouxeram gráfico colorido: imposto para baixo, obra para cima ou cinto apertado.|O ministro da Fazenda pediu dez minutos e ficou duas horas. No fim, era o de antes: cortar imposto, abrir obra ou fechar a torneira.|A equipe econômica discorda entre si, em três cadeiras: uma quer menos imposto, outra quer canteiro de obras, a terceira só quer que parem de gastar.|Começo do ano, café frio e três planilhas na mesa: a do imposto, a das obras e a do aperto. Os autores não se olham.]" },
+        { "texto": "A equipe econômica traz três caminhos: cortar impostos e aquecer tudo, gastar pesado em obras ou apertar o cinto para segurar a inflação." }
+      ]
+    },
+    "texto": "{reuniao}",
     "resumo": "decidiu o rumo da economia do país",
     "escolhas": [
       {
         "texto": "Cortar impostos",
         "resumo": "cortou impostos para aquecer a economia",
         "resultado": {
-          "texto": "Lojas cheias, bolsa subindo e uma conta que vai chegar daqui a uns anos.",
+          "texto": "[Lojas cheias, bolsa subindo e uma conta que vai chegar daqui a uns anos.|O empresário agradeceu em público e pediu mais em particular. O comércio contratou.|Sobrou dinheiro no bolso de quem compra e faltou no cofre de quem governa. Você sabia.]",
           "efeitos": { "pais.impulso": 1.5, "pais.inflacao": 1.5, "eu.popularidade": 6 }
         }
       },
@@ -310,7 +316,7 @@
         "texto": "Gastar em obras",
         "resumo": "gastou pesado em obras pelo país",
         "resultado": {
-          "texto": "Canteiro de obras em todo canto e desemprego caindo. O déficit também é uma obra.",
+          "texto": "[Canteiro de obras em todo canto e desemprego caindo. O déficit também é uma obra.|Capacete amarelo virou item de foto oficial. Teve emprego, teve poeira e teve inflação.|Ponte, creche e um viaduto que ninguém pediu. O país trabalhou, e os preços foram atrás.]",
           "efeitos": { "pais.impulso": 1, "lugar.desemprego": -0.01, "pais.inflacao": 2, "eu.popularidade": 8 }
         }
       },
@@ -616,7 +622,7 @@
         "resumo": "brigou na Justiça para manter o monopólio",
         "teste": { "atributo": "influencia", "dificuldade": 50 },
         "sucesso": {
-          "texto": "Dez anos de recursos e o caso morreu de velhice. {empresa:O|A} {empresa} seguiu dona do mercado.",
+          "texto": "Foram tantos recursos que o caso morreu de velhice antes da hora. {empresa:O|A} {empresa} seguiu dona do mercado.",
           "efeitos": { "dinheiro": -3000000, "empresa.tracao": 2, "eu.influencia": 3 }
         },
         "fracasso": {
@@ -1637,7 +1643,7 @@
         "texto": "Agradecer e ficar onde está",
         "resumo": "recusou disputar uma eleição maior",
         "resultado": {
-          "texto": "Você ficou com o queijo e com o mapa. O próximo da lista deles aceitou e nunca mais voltou àquelas cidades.",
+          "texto": "Você ficou com o queijo. O próximo da lista deles aceitou e nunca mais voltou àquelas cidades.",
           "efeitos": {
             "felicidade": 1,
             "eu.popularidade": 2,

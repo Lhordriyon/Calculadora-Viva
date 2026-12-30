@@ -33,7 +33,7 @@
     "peso": 2
   },
   {
-    "causa": "de câncer, depois de uma luta longa e cheia de piadas ruins",
+    "causa": "de câncer, descoberto tarde, com piadas ruins até a última semana",
     "categoria": "doenca",
     "idade": [30, 120],
     "condicoes": { "saude": { "max": 45 } },

@@ -476,7 +476,7 @@
     "id": "namoro",
     "onde": "qualquer",
     "idade": [16, 75],
-    "condicoes": { "semMarcas": ["namoro"] },
+    "condicoes": { "semMarcas": ["namoro", "casado", "amor_tardio"] },
     "peso": 4,
     "repetivel": true,
     "intervalo": 3,

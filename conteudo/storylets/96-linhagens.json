@@ -36,9 +36,9 @@
     "escolhas": [
       {
         "texto": "Internato na Suíça",
-        "resumo": "foi para um internato na Suíça",
+        "resumo": "passou um ano num internato na Suíça",
         "resultado": {
-          "texto": "Neve, latim e colegas que eram herdeiros de outras coisas. Você voltou nas férias falando com sotaque de lugar nenhum.",
+          "texto": "Neve, latim e colegas que eram herdeiros de outras coisas. O frio e a imprensa venceram num ano só: você voltou para casa falando com sotaque de lugar nenhum.",
           "efeitos": { "inteligencia": 6, "ator.vinculo": -8, "marcas": ["fala_ingles"] }
         }
       },
@@ -203,7 +203,13 @@
     "repetivel": true,
     "intervalo": 4,
     "peso": 12,
-    "texto": "O primeiro-ministro traz uma reforma impopular para a sua assinatura: cortar gastos agora para o país crescer depois. Pela Constituição, você pode atrasar tudo por um ano.",
+    "trechos": {
+      "papel": [
+        { "se": { "jaViveu": "assinatura_real" }, "texto": "[Outra reforma na bandeja, com a mesma promessa: cortar agora para crescer depois. O primeiro-ministro trouxe a própria caneta, por precaução.|O primeiro-ministro mudou, a pasta mudou de cor e a reforma é prima da anterior: menos gasto hoje, mais país amanhã. Falta a sua assinatura.|A reforma deste mandato tem quatrocentas páginas e um resumo de uma: vai doer. Você ainda pode segurar por um ano.]" },
+        { "texto": "O primeiro-ministro traz uma reforma impopular para a sua assinatura: cortar gastos agora para o país crescer depois. Pela Constituição, você pode atrasar tudo por um ano." }
+      ]
+    },
+    "texto": "{papel}",
     "resumo": "decidiu o que assinar como monarca",
     "escolhas": [
       {
@@ -232,7 +238,13 @@
     "repetivel": true,
     "intervalo": 6,
     "peso": 12,
-    "texto": "Vazou a planilha de gastos do Palácio: quarenta mil reais por mês só em flores. A oposição chama de escândalo; o florista, de contrato.",
+    "trechos": {
+      "planilha": [
+        { "se": { "jaViveu": "mordomias_reais" }, "texto": "[Vazou outra planilha do Palácio. As flores saíram da lista; entraram onze carros para seis motoristas.|O jornal publicou a conta de luz do Palácio, com foto de uma sala acesa às três da manhã. A sala está vazia há dois reinados.|Desta vez foi o cardápio: lagosta numa terça-feira comum. O cozinheiro jura que era camarão.]" },
+        { "texto": "Vazou a planilha de gastos do Palácio: quarenta mil reais por mês só em flores. A oposição chama de escândalo; o florista, de contrato." }
+      ]
+    },
+    "texto": "{planilha}",
     "resumo": "enfrentou o escândalo das mordomias do Palácio",
     "escolhas": [
       {

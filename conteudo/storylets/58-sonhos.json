@@ -122,9 +122,13 @@
         "max": 19
       }
     },
-    "texto": "Chegou a primeira chance de verdade, e ela tem quatro portas: o microfone aberto do bar da esquina, a câmera emprestada de um amigo, o campo de várzea com um olheiro na arquibancada e o teste do grupo de teatro. Dá para entrar em uma só.",
+    "texto": "{chance}, e ela tem quatro portas: o microfone aberto do bar da esquina, a câmera emprestada de um amigo, o campo de várzea com um olheiro na arquibancada e o teste do grupo de teatro. Dá para entrar em uma só.",
     "resumo": "escolheu por onde começar a virar estrela",
     "trechos": {
+      "chance": [
+        { "se": { "carreira": ["cantor", "ator", "jogador_futebol", "influenciador"] }, "texto": "Você já vive disso e quase ninguém sabe o seu nome. Chegou a chance de mudar" },
+        { "texto": "Chegou a primeira chance de verdade" }
+      ],
       "telefonema": [
         { "se": { "idade": { "max": 24 } }, "texto": "Na segunda, o telefone tocou: um clube grande queria ver você treinar." },
         { "texto": "Na segunda, o telefone tocou: queriam saber quem tinha treinado aquele menino da ponta, o que correu com você." }
@@ -240,7 +244,7 @@
           "chance": 0.5
         },
         "sucesso": {
-          "texto": "Você postou todo dia por um mês, e o país inteiro passou a cantar o refrão. Sem empresário, sem vírgula estranha.",
+          "texto": "Você postou todo dia por um mês, e o país inteiro passou a cantar o refrão. Sem empresário e sem contrato: só você, o celular e um refrão.",
           "efeitos": {
             "eu.fama": 14,
             "felicidade": 3
@@ -634,7 +638,7 @@
         "texto": "Aceitar o padrinho",
         "resumo": "aceitou um padrinho político",
         "resultado": {
-          "texto": "As portas abriram, a TV ligou e o partido sorriu. Os favores, por enquanto, ficaram num caderninho que não é seu.",
+          "texto": "As portas abriram, a TV ligou e o partido sorriu. O favor foi cobrado na mesma semana: dois sobrinhos dele no seu gabinete, e nenhum sabe usar a impressora.",
           "efeitos": {
             "eu.popularidade": 8,
             "dinheiro": 50000,
@@ -676,6 +680,7 @@
       85
     ],
     "condicoes": {
+      "pais.eleicao": true,
       "marcas": [
         "projeto_presidencia"
       ],
@@ -802,7 +807,7 @@
         "texto": "Adotar uma criança que precisa de casa",
         "resumo": "adotou uma criança para encher o quarto vazio",
         "resultado": {
-          "texto": "Foram meses de papelada e uma tarde de abraço. O quarto encheu de uma vez: de fralda, de visita e de um choro que você já reconhece de longe.",
+          "texto": "Foram meses de papelada e uma tarde de abraço. {cacula} chegou no colo da assistente social, e o quarto encheu de uma vez: de fralda, de visita e de um choro que você já reconhece de longe.",
           "efeitos": {
             "felicidade": 7,
             "dinheiro": -8000,

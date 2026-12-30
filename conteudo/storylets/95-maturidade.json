@@ -139,7 +139,7 @@
     "id": "mudar_para_a_praia",
     "emCasa": true,
     "idade": [55, 85],
-    "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia"], "lugar.litoral": false },
+    "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia", "casa_de_praia"], "lugar.litoral": false },
     "peso": 2500,
     "trechos": {
       "motivo": [

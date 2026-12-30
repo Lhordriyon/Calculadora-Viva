@@ -709,7 +709,7 @@ export const ETAPAS_DO_ANO = [
     // Os conselhos e a pesquisa olham o grupo inteiro, o país e o mundo; as pessoas, tudo o que pesa num plano.
     le: ['*'],
     escreve: ['agenda', ...LADO_DE_LA, 'pais.fr_*', 'pais.ft_*', 'eu.fr_*', 'eu.ft_*', 'pessoa.fr_*', 'pessoa.ft_*', 'empresa.fr_*', 'empresa.caixa', 'empresa.divida', 'empresa.valor', 'empresa.concorrente', 'empresa.marca', 'fora.relacao', 'pais.aprovacao', 'pais.violencia', 'eu.popularidade', 'eu.fama', 'eu.influencia', 'eu.felicidade',
-      'pessoa.dinheiro', 'pessoa.ocupacao', 'pessoa.setor', 'pessoa.vinculo', 'pessoa.saude', 'pessoa.magoa', 'pessoa.doente', 'pessoa.rompido', 'pessoa.sem_contato'],
+      'pessoa.dinheiro', 'pessoa.ocupacao', 'pessoa.setor', 'pessoa.vinculo', 'pessoa.saude', 'pessoa.magoa', 'pessoa.doente', 'pessoa.desempregado', 'pessoa.renda', 'pessoa.rompido', 'pessoa.sem_contato'],
   },
   {
     id: 'bens',
@@ -855,7 +855,7 @@ export const ETAPAS_DO_ANO = [
     id: 'padrao',
     nome: 'o padrão de vida: a conta que chega quando a reserva acaba, e de onde vem o dinheiro de quem vive de bico',
     // A linha dos bicos diz de onde veio o dinheiro de quem não tem salário (e a de quem está na faculdade é outra).
-    le: ['ano.economia', ...BOLSO, 'eu.padrao_alto', 'eu.cursando', 'eu.genero', 'eu.nascimento', 'eu.vivo', 'pessoa.nome', 'pessoa.genero', 'pessoa.vivo'],
+    le: ['ano.economia', ...BOLSO, 'eu.padrao_alto', 'eu.cursando', 'eu.curso', 'eu.genero', 'eu.nascimento', 'eu.vivo', 'pessoa.nome', 'pessoa.genero', 'pessoa.vivo'],
     escreve: ['agenda'],
   },
   {

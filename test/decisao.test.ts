@@ -107,7 +107,10 @@ describe('a pessoa decide (Ω2)', () => {
       expect(h.resultado).toMatch(/porque|sem |depois de|como /);
       if (h.causas?.[0] === falta) {
         achou = true;
-        expect(h.resultado).toMatch(/lembra de quando você faltou ao aniversário/);
+        // A abertura já diz de onde vem a mágoa: a resposta não conta a mesma história na frase seguinte (I-523).
+        expect(h.texto).toMatch(/de quando você faltou ao aniversário/);
+        expect(h.resultado).not.toMatch(/faltou ao aniversário/);
+        expect(h.resultado).toMatch(/porque ainda está magoad[oa] com você/);
       }
     }
     expect(achou).toBe(true);

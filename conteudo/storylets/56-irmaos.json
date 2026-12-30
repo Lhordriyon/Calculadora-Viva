@@ -283,7 +283,7 @@
       "festa": [
         { "se": { "ator.traco": "gastador" }, "texto": "A festa vai ter cascata de camarão e trinta e seis parcelas." },
         { "se": { "ator.traco": "mao_fechada" }, "texto": "A festa vai ser no salão da igreja, com salgadinho contado." },
-        { "texto": "[A festa vai ser no quintal da família, com som alugado e gambiarra de luz.|Vai ser num sábado às onze da manhã, porque à tarde o salão é de outra pessoa.|A lista começou com quarenta convidados e já está em cento e trinta, sem contar crianças.|O convite tem foto dos noivos na praia, de costas, olhando o horizonte.]" }
+        { "texto": "[A festa vai ser no quintal da família, com som alugado e gambiarra de luz.|Vai ser num sábado às onze da manhã, porque à tarde o salão é de outra pessoa.|A lista começou com quarenta convidados e já está em cento e trinta, sem contar crianças.|O convite tem foto do casal na praia, de costas, olhando o horizonte.]" }
       ]
     },
     "texto": "[{ator} vai casar e quer você no altar, de {padrinho|madrinha}.|Casamento de {ator}. O convite de {padrinho|madrinha} é seu, e veio com o seu nome escrito à mão.|{ator} ligou rindo e chorando. Vai casar, e nem perguntou se você aceita ser {padrinho|madrinha}.] {festa}",
@@ -296,7 +296,7 @@
         "bloqueio": "a festa custa mais do que sobra no mês",
         "efeitos": { "marcas": ["ator.casado"], "removerMarcas": ["ator.separado"] },
         "resultado": {
-          "texto": "[Você pagou o som e o bolo e dançou com a família inteira do outro lado. {ator} chorou no seu ombro na valsa.|Você pagou o bolo e o som. O som parou no meio da valsa, e o salão inteiro cantou o resto. {ator} diz que foi a melhor parte.|Você ficou de cuidar das alianças e conferiu o bolso onze vezes. Na hora, a mão de {ator} tremia mais que a sua.]",
+          "texto": "[Você pagou o som e o bolo e dançou com a família inteira do outro lado. {ator} chorou no seu ombro na valsa.|Você pagou o bolo e o som. O som parou no meio da valsa, e a festa inteira cantou o resto. {ator} diz que foi a melhor parte.|Você ficou de cuidar das alianças e conferiu o bolso onze vezes. Na hora, a mão de {ator} tremia mais que a sua.]",
           "efeitos": { "dinheiro": -2000, "ator.vinculo": 10, "felicidade": 2 }
         }
       },

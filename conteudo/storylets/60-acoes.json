@@ -531,7 +531,13 @@
     "preferir": "-ator.vinculo",
     "idade": [12, 30],
     "condicoes": { "semMarcas": ["independente", "ator.ausente"] },
-    "texto": "[Você e {ator} consertaram o chuveiro num sábado, com um vídeo pausado e dois palpites.|{ator} pediu ajuda com a feira, e você passou a carregar as sacolas toda quarta.|Você e {ator} pegaram a mesma série para ver, um episódio por noite, sem adiantar.|Você desceu para o jantar sem ninguém chamar, e {ator} fingiu que era normal.|Faltou gás no domingo. Você e {ator} jantaram pão com ovo na casa da vizinha e riram até a volta.]",
+    "trechos": {
+      "tempo": [
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "[Você e {ator} pegaram a mesma série para ver, um episódio por noite, sem adiantar.|{ator} desmarcou uma reunião e ensinou você a fazer o único prato que sabe. Saiu salgado.|Você desceu para o jantar sem ninguém chamar, e {ator} fingiu que era normal.|Faltou luz no sábado, e a casa enorme virou uma só: a vela, o baralho, você e {ator}.]" },
+        { "texto": "[Você e {ator} consertaram o chuveiro num sábado, com um vídeo pausado e dois palpites.|{ator} pediu ajuda com a feira, e você passou a carregar as sacolas toda quarta.|Você e {ator} pegaram a mesma série para ver, um episódio por noite, sem adiantar.|Você desceu para o jantar sem ninguém chamar, e {ator} fingiu que era normal.|Faltou gás no domingo. Você e {ator} jantaram pão com ovo na casa da vizinha e riram até a volta.]" }
+      ]
+    },
+    "texto": "{tempo}",
     "resumo": "passou um tempo com {ator}, em casa",
     "efeitos": { "ator.vinculo": 6, "felicidade": 0.5 }
   },

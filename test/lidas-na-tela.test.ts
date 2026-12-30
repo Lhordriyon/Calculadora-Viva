@@ -520,7 +520,7 @@ describe('o que a vida de quem nasceu em 1937 mostrou (I-416 a I-420)', () => {
     expect(atende(s.condicoes, e, 'filho')).toBe(true);
     e.entidades['filho']!.nascimento = e.ano - 19;
     expect(atende(s.condicoes, e, 'filho')).toBe(false);
-    const luta = c.mortes.find((m) => m.causa.includes('luta longa'))!;
+    const luta = c.mortes.find((m) => m.causa.includes('piadas ruins'))!;
     expect(luta.condicoes?.['saude']).toEqual({ max: 45 });
   });
 });

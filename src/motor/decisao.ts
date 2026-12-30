@@ -13,7 +13,7 @@ import { entidadeDe, entreVoceE, lerCaminho } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { Pedido, Visao } from './constantes.ts';
 import type { Efeitos } from './esquema.ts';
-import { fraseDaEntrada, historiaCom, ROTULO_DA_VISAO, temRelacao, visoesDe } from './relacoes.ts';
+import { fraseDaEntrada, historiaCom, lembrancasDe, ROTULO_DA_VISAO, temRelacao, visoesDe } from './relacoes.ts';
 import { PERDAO_BASE, PESO_DO_SEGREDO } from './regras.ts';
 import { sabeDe, segredosAtivos } from './segredos.ts';
 import { formatarDinheiro } from './texto.ts';
@@ -293,7 +293,10 @@ export function porqueDaResposta(e: EstadoVida, c: Conteudo, id: string, pedido:
   const en = e.entidades[id];
   const f = en?.genero === 'f';
   const o = (m: string): string => (f ? `${m.slice(0, -1)}a` : m);
-  const ditas = lembrancasDitas(e, id);
+  const ditas = new Set(lembrancasDitas(e, id));
+  // O pedido de desculpas abre dizendo de onde vem a mágoa: a resposta não conta a mesma história na frase seguinte.
+  const daMagoa = pedido === 'perdao' ? lembrancasDe(e, id).ruim?.entrada : undefined;
+  if (daMagoa !== undefined) ditas.add(daMagoa);
   const m = motivoDaResposta(d, sim, ditas);
   if (!en || !m) return { texto: SEM_MOTIVO[pedido][sim ? 'sim' : 'nao'].replace('{pronto}', o('pronto')) };
   const lembra = m.entrada !== undefined && !ditas.has(m.entrada) ? fraseDaEntrada(e, id, en, m.entrada) : '';

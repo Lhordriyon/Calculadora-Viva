@@ -664,7 +664,7 @@
     "ator": [
       "filho"
     ],
-    "texto": "[{ator} apareceu na cozinha às onze da noite, sem fone e sem celular, e sentou. Não disse nada. Aos catorze eram monossílabos; agora é um silêncio com assunto dentro.|{ator} perguntou se você ainda estava com fome. Já tinham jantado. Puxou a cadeira e ficou olhando o saleiro.|A luz da cozinha acendeu tarde da noite. Era {ator}, de pé na frente da geladeira aberta, sem pegar nada.]",
+    "texto": "[{ator} apareceu na cozinha às onze da noite, sem fone e sem celular, e sentou. Não disse nada. Antes eram monossílabos; agora é um silêncio com assunto dentro.|{ator} perguntou se você ainda estava com fome. Já tinham jantado. Puxou a cadeira e ficou olhando o saleiro.|A luz da cozinha acendeu tarde da noite. Era {ator}, de pé na frente da geladeira aberta, sem pegar nada.]",
     "resumo": "viu {ator} sentar na cozinha com assunto",
     "escolhas": [
       {
@@ -764,7 +764,13 @@
     "ator": [
       "filho"
     ],
-    "texto": "[{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. Os amigos {ator:dele|dela} agora falam assim. Ninguém sabe de onde veio.|Dois adolescentes que você nunca viu usaram a sua gíria, a errada, na fila do mercado. Um deles estuda com {ator}.|No portão da escola, um amigo de {ator} soltou a sua gíria, aquela, a errada. {ator} olhou para você e fez que não com a cabeça, bem devagar.]",
+    "trechos": {
+      "voltou": [
+        { "se": { "ator.idade": { "max": 17 } }, "texto": "[{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. Os amigos {ator:dele|dela} agora falam assim. Ninguém sabe de onde veio.|Dois adolescentes que você nunca viu usaram a sua gíria, a errada, na fila do mercado. Um deles estuda com {ator}.|No portão da escola, um amigo de {ator} soltou a sua gíria, aquela, a errada. {ator} olhou para você e fez que não com a cabeça, bem devagar.]" },
+        { "texto": "[{ator} mandou uma mensagem no grupo da família usando a sua gíria, aquela, a errada. No trabalho {ator:dele|dela}, agora todo mundo fala assim. Ninguém sabe de onde veio.|Um colega de {ator}, que você nunca viu, soltou a sua gíria, a errada, na fila do mercado. {ator} olhou para você e fez que não com a cabeça, bem devagar.]" }
+      ]
+    },
+    "texto": "{voltou}",
     "resumo": "viu a própria gíria errada voltar por {ator}",
     "escolhas": [
       {

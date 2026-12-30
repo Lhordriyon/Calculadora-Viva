@@ -2980,7 +2980,7 @@
         "texto": "Segurança de chefe de Estado: {preco}",
         "resumo": "contratou segurança de chefe de Estado",
         "resultado": {
-          "texto": "Carro blindado, três seguranças e nenhuma ida à padaria sozinh{o|a}, nunca mais.",
+          "texto": "Carro blindado, três seguranças e, na primeira ida à padaria, quatro pães: um para cada um.",
           "efeitos": {
             "dinheiro": -50000000.0,
             "felicidade": -3

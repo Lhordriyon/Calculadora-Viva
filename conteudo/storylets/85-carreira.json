@@ -217,7 +217,7 @@
     "id": "o_canudo_no_armario",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["formado"], "renda": { "min": 1 }, "patrimonio": { "max": 20000000 }, "eu.na_area": { "max": 0 }, "eu.idade": { "max": 48 }, "cargo": false, "semMarcas": ["servidor", "aposentado"] },
-    "texto": "Você subiu na cadeira para pegar a árvore de Natal, e o canudo do diploma caiu na sua cabeça. A fita ainda estava inteira. [Ninguém nunca tinha aberto.|O nome por extenso parecia o de outra pessoa.]",
+    "texto": "Você subiu na cadeira para pegar a árvore de Natal, e o canudo do diploma caiu na sua cabeça. A fita ainda estava inteira. [Fazia anos que ninguém abria.|O nome por extenso parecia o de outra pessoa.]",
     "resumo": "levou o próprio diploma na cabeça",
     "escolhas": [
       {

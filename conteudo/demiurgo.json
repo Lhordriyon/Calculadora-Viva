@@ -88,7 +88,7 @@
           "ator.sabe_esquema"
         ]
       },
-      "texto": "{ator} sabe de uma coisa sua que você nunca contou, e falou do tempo duas vezes antes de sentar, como quem não sabe.",
+      "texto": "{ator} sabe de uma coisa que vocês não comentam, e falou do tempo duas vezes antes de sentar, como quem não sabe.",
       "atores": [
         "colega"
       ],
@@ -535,7 +535,7 @@
           "texto": "Contar a que todo mundo conta",
           "resumo": "contou a {ator} a história de sempre",
           "resultado": {
-            "texto": "Você contou a do casamento na chuva. {ator} já sabia de cor, e mexia a boca junto, meio segundo antes.",
+            "texto": "Você contou a da kombi atolada na chuva. {ator} já sabia de cor, e mexia a boca junto, meio segundo antes.",
             "efeitos": {
               "ator.vinculo": 3,
               "felicidade": 2
