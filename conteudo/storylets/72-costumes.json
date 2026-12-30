@@ -914,6 +914,7 @@
     "id": "a_roda_dos_tombos",
     "onde": "qualquer",
     "cobra": "risco",
+    "cobraSo": "tombo",
     "idade": [
       24,
       92

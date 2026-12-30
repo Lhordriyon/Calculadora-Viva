@@ -59,6 +59,8 @@ const POR_PESSOA = 1200;
 const MESES_DA_CHEGADA = 2;
 /** Quem recomeça por baixo na cidade nova ganha esta parte do que ganharia. */
 const RECOMECO = 0.7;
+/** A partir desta parte do salário de antes, ninguém recomeçou por baixo: só ganha um pouco menos. */
+const QUASE_O_MESMO = 0.85;
 /** O salário de entrada de quem chega sem emprego e acha um (na cidade de custo médio). */
 const PRIMEIRO_SALARIO = 24000;
 /** A casa de quem sai da dos pais (na cidade de custo médio). */
@@ -382,13 +384,14 @@ export function operarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca, r
   trocarDeLugar(e, c, reg, cidade, origem);
   somar(e, reg, 'eu', 'felicidade', humor);
   let emprego = '';
+  const antesDaMudanca = eu.n['renda'] ?? 0;
   if (previa.trabalho === 'procura') {
     const deu = aleatorio(e.rng) < previa.chance;
     if (pais && !noMesmo && !deu) apertarOCinto(e, reg, previa.rendaRecomeco);
     definirNumero(e, reg, 'eu', 'renda', Math.round(deu ? previa.rendaLa : previa.rendaRecomeco));
     if (!deu && (eu.n['nivel'] ?? 0) > 0) somar(e, reg, 'eu', 'nivel', -1);
     const mes = formatarDinheiro((eu.n['renda'] ?? 0) / 12);
-    emprego = deu ? ` Achou trabalho na sua área, por ${mes} por mês.` : pais && !noMesmo ? ` ${sortear(e.rng, ['O diploma ficou na mala. Você começou lavando prato', 'Ninguém leu o seu currículo até o fim. Você começou na faxina', 'O primeiro trabalho foi carregar caixa, de madrugada', 'O primeiro crachá veio com o nome errado, numa cozinha'])}: ${mes} por mês.` : ` Na sua área ninguém chamou, e você recomeçou por baixo: ${mes} por mês.`;
+    emprego = deu ? ` Achou trabalho na sua área, por ${mes} por mês.` : pais && !noMesmo ? ` ${sortear(e.rng, ['O diploma ficou na mala. Você começou lavando prato', 'Ninguém leu o seu currículo até o fim. Você começou na faxina', 'O primeiro trabalho foi carregar caixa, de madrugada', 'O primeiro crachá veio com o nome errado, numa cozinha'])}: ${mes} por mês.` : previa.rendaRecomeco >= antesDaMudanca * QUASE_O_MESMO ? ` A vaga que apareceu na sua área pedia o mesmo e pagava um pouco menos: ${mes} por mês.` : ` Na sua área ninguém chamou, e você recomeçou por baixo: ${mes} por mês.`;
   } else if (previa.trabalho === 'desempregado') {
     if (aleatorio(e.rng) < previa.chance) {
       definirNumero(e, reg, 'eu', 'renda', Math.round(previa.rendaLa));

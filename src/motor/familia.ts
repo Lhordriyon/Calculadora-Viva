@@ -131,7 +131,8 @@ const E_CONVERSA: ReadonlySet<Gatilho> = new Set<Gatilho>(['divida_quitada', 'qu
 function contamADoenca(e: EstadoVida, papel: string, gatilho: 'adoeceu' | 'curou'): boolean {
   const en = e.entidades[papel]!;
   const ultima = e.historico.findLast((h) => h.ref === 'regra:adoeceu' && h.ator === papel && h.ano >= (en.nascimento ?? 0));
-  if (gatilho === 'curou') return ultima !== undefined && !ultima.calada && e.ano - ultima.ano >= NOTICIA_DE_DOENCA.cura;
+  // A cura fecha a história que a tela abriu: quem leu que o pai adoeceu lê que ele melhorou, no ano que for.
+  if (gatilho === 'curou') return ultima !== undefined && !ultima.calada && e.ano > ultima.ano;
   if (ehEx(papel)) return false;
   if ((en.n['vinculo'] ?? 0) < NOTICIA_DE_DOENCA.vinculo) return false;
   const contada = e.historico.findLast((h) => h.ref === 'regra:adoeceu' && h.ator === papel && !h.calada && h.ano >= (en.nascimento ?? 0));
@@ -275,6 +276,9 @@ function fechoDaMorte(e: EstadoVida, c: Conteudo, papel: string, en: Entidade): 
   return partes.join(' ');
 }
 
+/** O que se faz por telefone: conversa, pedido e cobrança não são a visita que você prometeu. */
+const DE_LONGE: ReadonlySet<string> = new Set(['conversar_de_verdade', 'dizer_umas_verdades', 'pedir_conselho', 'pedir_emprestado', 'pedir_um_pix', 'cobrar_divida', 'oferecer_ajuda', 'pedir_desculpas']);
+
 /**
  * A falta: quem adoeceu longe de casa perguntou se você vinha (luto.ts › agendarVisita), você prometeu, e o ano virou sem
  * vocês se verem. Vira entrada visível, com a promessa de causa: a mágoa sobe (quem ama mais, espera mais), a confiança
@@ -285,8 +289,8 @@ function promessaNoAno(e: EstadoVida, c: Conteudo, papel: string, en: Entidade, 
   if (!promessa || promessa.v <= 0 || promessa.ano >= e.ano) return;
   for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano >= promessa.ano; i--) {
     const h = e.historico[i]!;
-    // Qualquer encontro depois da promessa a cumpre: a cena com a pessoa ou a visita que você escolheu na ficha do ano.
-    if (h.id > (promessa.causa ?? 0) && h.ator === papel && (h.escolha || h.tipo === 'acao')) return void perder(e, regAno, papel, 'prometeu_visita', 'relacao');
+    // Um encontro depois da promessa a cumpre: a cena com a pessoa ou a visita que você escolheu na ficha do ano. Ligar, não.
+    if (h.id > (promessa.causa ?? 0) && h.ator === papel && (h.escolha || (h.tipo === 'acao' && !(h.ref && DE_LONGE.has(h.ref))))) return void perder(e, regAno, papel, 'prometeu_visita', 'relacao');
   }
   const causa = promessa.causa;
   acontecer(
@@ -984,8 +988,13 @@ export function regraDoAmor(e: EstadoVida, c: Conteudo): void {
   const ultima = paquera ? ultimaPaquera(e) : null;
   const deOntem = ultima !== null && e.ano - (entradaDe(e, ultima)?.ano ?? 0) <= 1;
   const chance = deOntem ? CHANCE_DO_REENCONTRO : chanceDeAmor(e.idade) * (1 + PAQUERA_AMOR * Math.min(3, paquera?.v ?? 0)) * aparencia * (traco?.amor ?? 1);
-  if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro', ano: e.ano, origem: ultima });
+  // A noite de dois ou três anos atrás ainda explica o encontro; a de cinco, não (a fila do posto não veio do samba).
+  const explica = ultima !== null && e.ano - (entradaDe(e, ultima)?.ano ?? 0) <= PAQUERA_QUE_EXPLICA ? ultima : null;
+  if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro', ano: e.ano, origem: explica });
 }
+
+/** Até quantos anos depois a paquera é a causa de um namoro. */
+const PAQUERA_QUE_EXPLICA = 3;
 
 /** A última entrada em que o trabalho pagou melhor: é ela que dá para o aluguel. */
 const oQuePagaOAluguel = (e: EstadoVida): number | null => e.historico.findLast((h) => h.mudancas?.some((m) => m.c === 'eu.renda' && (m.d ?? 0) > 0))?.id ?? null;

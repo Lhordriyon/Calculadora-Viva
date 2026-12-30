@@ -155,12 +155,16 @@ export function precoDaTroca(e: EstadoVida, x: Entidade): number {
   return !dona || dona.id === x.id || (parteEfetiva(e, dona) > 1 - 1e-9 && parteEfetiva(e, x) > 1 - 1e-9) ? 0 : Math.round(valorDasFrentes(dona));
 }
 
+/** Os países sem litoral (código ISO): lá não chega navio. */
+const SEM_MAR = new Set('AFG AND ARM AUT AZE BLR BOL BWA BFA BDI BTN KAZ TCD SVK SWZ ETH HUN LAO LSO LIE LUX MKD MWI MLI MDA MNG NPL NER PRY KGZ CAF CZE RWA SMR SRB SSD CHE TJK TKM UGA UZB VAT ZMB ZWE XKX'.split(' '));
+const temMar = (d: { iso?: string | undefined } | undefined): boolean => d?.iso !== undefined && !SEM_MAR.has(d.iso);
+
 export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, reg: Mudanca[], origem: number): { texto: string; resumo: string } {
   const relato = (resumo: string, texto = `Você ${resumo}.`): { texto: string; resumo: string } => ({ texto, resumo });
   switch (op.acao) {
     case 'nacao':
-      // O primeiro país da rede: dois anos depois, o porto que a abastece fecha na época do vento.
-      if (c.frentes.nacoes.every((d) => passoEm(e, d.id) === 0)) e.agenda.push({ evento: 'o_ultimo_navio_do_ano', ano: e.ano + 2, origem });
+      // O primeiro país da rede com mar: dois anos depois, o porto que a abastece fecha na época do vento.
+      if (temMar(c.frentes.nacoes.find((d) => d.id === op.id)) && c.frentes.nacoes.every((d) => !temMar(d) || passoEm(e, d.id) === 0)) e.agenda.push({ evento: 'o_ultimo_navio_do_ano', ano: e.ano + 2, origem });
       return fazerNacao(e, c, reg, op.id);
     case 'sair':
       return sairDa(e, c, reg, op.id);
@@ -198,7 +202,7 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       porTxt(e, reg, `nome_${op.regiao}`, x.nome);
       somar(e, reg, x.id, 'vinculo', 5);
       somar(e, reg, x.id, 'confianca', 6);
-      return relato(`entregou uma região do mundo a ${x.nome}`, `${x.nome} agora comanda a região ${regiao}. Comprou uma mala boa e um caderno, e perguntou se você confia mesmo.`);
+      return relato(`entregou uma região do mundo a ${x.nome}`, `${x.nome} agora comanda a região ${regiao}. Vai comandar daqui, com o relógio de lá na parede: comprou uma mala boa para as viagens e perguntou se você confia mesmo.`);
     }
     case 'operadora': {
       const x = e.entidades[op.empresa]!;

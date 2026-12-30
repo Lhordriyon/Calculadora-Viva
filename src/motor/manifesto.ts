@@ -841,7 +841,7 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'poder',
     nome: 'o poder: influência, popularidade, mandato e queda',
-    le: [...ESFERAS, ...CONQUISTAS_DO_PODER, 'ano.fase', ...PATRIMONIO, 'empresa.subsidiarias', 'eu.cargo', 'eu.mandato', 'eu.influencia', 'eu.popularidade', 'eu.fama', 'eu.renda', 'eu.ocupacao', 'eu.genero', 'eu.politico', 'eu.ex_politico', 'eu.filho_de_politico', 'eu.monarca', 'eu.principe', 'eu.ditador', 'eu.herdeiro_regime', 'eu.micronacao', 'ilha.coroa'],
+    le: [...ESFERAS, ...CONQUISTAS_DO_PODER, 'ano.fase', ...PATRIMONIO, 'empresa.subsidiarias', 'eu.cargo', 'eu.mandato', 'eu.influencia', 'eu.popularidade', 'eu.fama', 'eu.renda', 'eu.ocupacao', 'eu.genero', 'lugar.uf', 'eu.politico', 'eu.ex_politico', 'eu.filho_de_politico', 'eu.monarca', 'eu.principe', 'eu.ditador', 'eu.herdeiro_regime', 'eu.micronacao', 'ilha.coroa'],
     escreve: [...CONQUISTAS_DO_PODER, 'eu.cargo', 'eu.mandato', 'eu.influencia', 'eu.popularidade', 'eu.ex_politico', 'eu.ocupacao', 'eu.renda', 'agenda'],
   },
   {

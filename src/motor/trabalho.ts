@@ -118,6 +118,8 @@ const BICOS = { intervalo: 12, idade: 65, patrimonio: 150_000 } as const;
  */
 export function linhaDosBicos(e: EstadoVida, c: Conteudo, bicos: Ano['bicos']): void {
   if (!bicos || e.idade >= BICOS.idade || patrimonioDe(e.entidades['eu']!) > BICOS.patrimonio) return;
+  // Passou no vestibular e ainda não escolheu o curso: a conta da faculdade vem depois da aula.
+  if (e.entidades['eu']!.q['cursando'] && !e.entidades['eu']!.t['curso']) return;
   const ref = bicos.mesada ? 'mesada' : 'bicos';
   for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano > e.ano - BICOS.intervalo; i--) if (e.historico[i]!.ref === `regra:${ref}`) return;
   const ac = c.mundo.acontecimentos[ref];

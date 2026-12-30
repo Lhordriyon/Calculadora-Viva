@@ -41,8 +41,9 @@ function contar(e: EstadoVida): Map<string, Entrada[]> {
  * As duas escolhas que a cena vai lembrar: as mais recentes ainda não cobradas, de anos passados e de histórias
  * diferentes. Sem as duas, a cena não acontece.
  */
-export function escolhasQueVoltam(e: EstadoVida, costume: string): [Entrada, Entrada] | null {
-  const lista = contar(e).get(costume);
+export function escolhasQueVoltam(e: EstadoVida, costume: string, so?: 'tombo'): [Entrada, Entrada] | null {
+  const todas = contar(e).get(costume);
+  const lista = so ? todas?.filter(foiTombo) : todas;
   if (!lista || lista.length < 2) return null;
   let nova: Entrada | undefined;
   for (let i = lista.length - 1; i >= 0; i--) {
@@ -53,6 +54,9 @@ export function escolhasQueVoltam(e: EstadoVida, costume: string): [Entrada, Ent
   }
   return null;
 }
+
+/** O risco que doeu: a escolha que tirou alegria. */
+const foiTombo = (h: Entrada): boolean => (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.felicidade' ? (m.d ?? 0) : 0), 0) < 0;
 
 /** "Aos 22, você ficou até tarde…; aos 34, se jogou no trabalho…." */
 export function textoDasEscolhas([a, b]: readonly [Entrada, Entrada]): string {

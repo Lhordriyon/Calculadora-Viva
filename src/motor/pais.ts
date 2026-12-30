@@ -20,7 +20,7 @@ import { desgasteDoPoder, oVotoDela } from './poder.ts';
 import { deLonge, moraFora } from './fora.ts';
 import { POLITICAS, type Fase, type Politica } from './constantes.ts';
 import { MOEDA } from './regras.ts';
-import { classeDoPatrimonio, indicadoresDoPais, inimigoDe, patrimonioTotal } from './campos.ts';
+import { entradaQueDefiniu, classeDoPatrimonio, indicadoresDoPais, inimigoDe, patrimonioTotal } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import type { DefFase, DefGoverno, EfeitoDePolitica } from './esquema.ts';
@@ -623,6 +623,15 @@ function eleicao(e: EstadoVida, c: Conteudo, incumbente: DefGoverno | undefined,
   posse(e, vencedor, texto, resumo, causas, ficou ? Math.min(95, (n['aprovacao'] ?? 50) + 3) : 55 + normal(e.rng, 0, 5));
 }
 
+/** A coroa na cabeça de quem joga: a urna de presidente acaba, e a tela diz (a eleição sumia sem ninguém contar). */
+function contarACoroa(e: EstadoVida): void {
+  const h = novaEntrada(e, { tipo: 'mundo', causa: 'regra', ref: 'governo:coroa', texto: 'O seu retrato foi para a parede das repartições. Eleição para presidente não tem mais: a faixa virou peça de museu, e o país agora assina com a sua coroa.' });
+  h.resumo = 'viu o país trocar a eleição de presidente pela sua coroa';
+  const posse = entradaQueDefiniu(e, 'eu', 'cargo');
+  if (posse !== null) h.causas = [posse];
+  lancar(e, h, []);
+}
+
 /** O cargo que governava saiu de cena há pouco (o mandato acabou, a queda, a renúncia): a entrada que conta isso. */
 function causaDaSaida(e: EstadoVida): number | null {
   const q = e.entidades['eu']?.q ?? {};
@@ -651,6 +660,7 @@ function quemGoverna(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     if (atual !== 'voce') {
       definirTexto(e, reg, 'pais', 'governo', 'voce', 'pais');
       definirNumero(e, reg, 'pais', 'aprovacao', arred(e.entidades['eu']!.n['popularidade'] ?? 50), 'pais');
+      if (e.entidades['eu']!.t['cargo'] === 'rei' && atual !== undefined) contarACoroa(e);
     }
     return;
   }

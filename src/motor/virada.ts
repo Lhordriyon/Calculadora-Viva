@@ -188,6 +188,13 @@ interface Leitura {
 }
 
 /** A consequência que melhor conta a história: pesa o impacto, o que conta a vida e a distância no tempo. */
+/** Até esta distância, em anos, a causa e o fim se ligam na cabeça de quem lê o cartão. */
+const ANOS_QUE_SE_ENTENDEM = 12;
+
+/** A consequência nasce da causa, ou de uma coisa que nasceu dela. */
+const doisPassos = (origem: number, d: Entrada, porId: ReadonlyMap<number, Entrada>): boolean =>
+  (d.causas ?? []).some((x) => x === origem || (porId.get(x)?.causas ?? []).includes(origem));
+
 function melhorConsequencia(origem: Entrada, descendentes: Entrada[], ler: (h: Entrada) => Leitura): Entrada {
   let melhor = descendentes[0]!;
   let nota = -Infinity;
@@ -335,8 +342,11 @@ export function pontosDeVirada(e: EstadoVida, c?: Conteudo, limite = 3): PontoDe
     const alcance = Math.max(...lista.map((d) => d.idade)) - en.idade;
     // Causas do jogador pesam um pouco mais: o cartão conta a vida que ele causou; e a causa que já é um momento da vida, mais ainda.
     const peso = pesoDasConsequencias(lista, ler) * (f.doJogador ? 1.25 : 1) * (ler(en).conta ? CAUSA_QUE_CONTA : 1);
-    const historia = semARotina(lista, ler);
-    candidatos.push({ origem: en, frase: f, ultima: melhorConsequencia(en, historia.length > 0 ? historia : lista, ler), total: lista.length, peso, alcance });
+    // O cartão mostra a causa e o fim, sem o caminho: o fim que se entende sozinho está a um ou dois passos, ou a poucos anos
+    // ("aos 26, começou a namorar → aos 78, entrou num negócio" era verdade, por vinte e três elos que ninguém via).
+    const perto = lista.filter((d) => d.idade - en.idade <= ANOS_QUE_SE_ENTENDEM || doisPassos(en.id, d, porId));
+    const historia = semARotina(perto, ler);
+    candidatos.push({ origem: en, frase: f, ultima: melhorConsequencia(en, historia.length > 0 ? historia : perto.length > 0 ? perto : lista, ler), total: lista.length, peso, alcance });
   }
   // Mais peso primeiro; empate, a que alcançou mais longe.
   candidatos.sort((a, b) => b.peso - a.peso || b.alcance - a.alcance || a.origem.idade - b.origem.idade);

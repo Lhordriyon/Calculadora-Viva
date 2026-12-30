@@ -70,8 +70,28 @@ export function profissaoComCargo(nome: string, cargo: string): string {
 
 /** Quem fez o curso técnico que forma para esta vaga (I-309). */
 export const temOTecnico = (e: EstadoVida, def: DefCarreira): boolean => def.tecnico !== undefined && Boolean(e.entidades['eu']!.q[def.tecnico.marca]);
-/** O cargo por onde se entra: quem tem o curso técnico não começa de ajudante. */
-export const cargoDeEntrada = (e: EstadoVida, def: DefCarreira): number => (temOTecnico(e, def) ? def.tecnico!.nivel : 0);
+/** O cargo por onde se entra: quem tem o curso técnico não começa de ajudante, e quem já esteve na profissão volta perto de onde parou. */
+export const cargoDeEntrada = (e: EstadoVida, def: DefCarreira): number => Math.max(temOTecnico(e, def) ? def.tecnico!.nivel : 0, cargoDeQuemVolta(e, def));
+
+/** Quem volta entra um degrau abaixo do mais alto que teve, e mais um a cada dez anos fora (a autora publicada voltava como inédita). */
+const ANOS_FORA_POR_CARGO = 10;
+export function cargoDeQuemVolta(e: EstadoVida, def: DefCarreira): number {
+  let nela = false;
+  let nivel = 0;
+  let maior = 0;
+  let saiu = 0;
+  for (const h of e.historico) {
+    for (const m of h.mudancas ?? []) {
+      if (m.c === 'eu.nivel') nivel += m.d ?? 0;
+      else if (m.c === 'eu.carreira') {
+        if (nela && m.t !== def.id) saiu = h.ano;
+        nela = m.t === def.id;
+      }
+    }
+    if (nela && nivel > maior) maior = nivel;
+  }
+  return Math.max(0, Math.min(def.cargos.length - 1, Math.round(maior) - 1 - Math.floor(Math.max(0, e.ano - (nela ? e.ano : saiu)) / ANOS_FORA_POR_CARGO)));
+}
 
 /** Quanto o seu diploma, da faculdade ou do curso técnico, pesa numa vaga da área dele (1 quando não pesa). */
 export function pesoDoDiploma(e: EstadoVida, def: DefCarreira): number {
@@ -240,7 +260,7 @@ export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira,
   registrar(e, reg, def, origem);
   const cargo = nomeDoCargo(def, nivel, eu.genero);
   return {
-    texto: `Passou! Agora é ${profissaoComCargo(nome, cargo)}, com ${formatarDinheiro((eu.n['renda'] ?? 0) / 12)} por mês.`,
+    texto: `${nivel > 0 && cargoDeQuemVolta(e, def) === nivel ? 'Passou, e o ofício lembrava de você' : 'Passou'}! Agora é ${profissaoComCargo(nome, cargo)}, com ${formatarDinheiro((eu.n['renda'] ?? 0) / 12)} por mês.`,
     resumo: `virou ${nome}`,
   };
 }

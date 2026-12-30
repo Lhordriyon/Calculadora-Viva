@@ -589,6 +589,9 @@ function momentoDoSetor(e: EstadoVida, c: Conteudo, setor: string | undefined, q
   return '';
 }
 
+/** Esta pessoa ou empresa já esteve em primeiro, com notícia: agora ela voltou, e a notícia diz isso. */
+const jaFoiOPrimeiro = (e: EstadoVida, campo: string, nome: string): boolean => e.historico.some((h) => h.ref === `grandes:${campo}` && h.mudancas?.some((m) => m.c === `pais.${campo}` && m.t === nome));
+
 /** O primeiro de uma lista, com a folga: quem estava lá continua até alguém passá-lo por 15%. */
 function primeiroComFolga(lista: readonly NoRanking[], antes: string | undefined): NoRanking | undefined {
   const topo = lista[0];
@@ -620,7 +623,7 @@ export function anoDosGrandes(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void 
   if (antesRico !== nomeRico) {
     if (pode && antesRico && antesRico !== VOCE && !rico.seu) {
       const antes = ricos.find((x) => x.nome === antesRico);
-      noticias.push({ ref: 'grandes:mais_rico', campo: 'mais_rico', valor: nomeRico, texto: `${inedito(e, () => sortear(e.rng, [`${rico.nome}, ${rico.de}, passou ${antesRico} e é agora a pessoa mais rica do país.`, `A lista das fortunas tem novo topo: ${rico.nome}, ${rico.de}, no lugar de ${antesRico}.`, `${antesRico} caiu para o segundo lugar das fortunas. O primeiro agora é de ${rico.nome}, ${rico.de}.`, `Mudou a capa da revista das fortunas: no alto, ${rico.nome}, ${rico.de}; embaixo, ${antesRico}, olhando para cima.`, `Bastou um pregão: ${rico.nome}, ${rico.de}, amanheceu à frente de ${antesRico}.`]))}${momentoDoSetor(e, c, rico.setor, 'ganhou', 'a fortuna') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'a fortuna')}`, resumo: `${rico.nome} virou a pessoa mais rica do país` });
+      noticias.push({ ref: 'grandes:mais_rico', campo: 'mais_rico', valor: nomeRico, texto: `${inedito(e, () => sortear(e.rng, jaFoiOPrimeiro(e, 'mais_rico', nomeRico) ? [`${rico.nome}, ${rico.de}, voltou a ser a pessoa mais rica do país. ${antesRico} ficou em segundo.`, `De volta ao alto da lista das fortunas: ${rico.nome}, ${rico.de}, no lugar que era de ${antesRico}.`] : [`${rico.nome}, ${rico.de}, passou ${antesRico} e é agora a pessoa mais rica do país.`, `A lista das fortunas tem novo topo: ${rico.nome}, ${rico.de}, no lugar de ${antesRico}.`, `${antesRico} caiu para o segundo lugar das fortunas. O primeiro agora é de ${rico.nome}, ${rico.de}.`, `Mudou a capa da revista das fortunas: no alto, ${rico.nome}, ${rico.de}; embaixo, ${antesRico}, olhando para cima.`, `Bastou um pregão: ${rico.nome}, ${rico.de}, amanheceu à frente de ${antesRico}.`]))}${momentoDoSetor(e, c, rico.setor, 'ganhou', 'a fortuna') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'a fortuna')}`, resumo: `${rico.nome} virou a pessoa mais rica do país` });
     } else definirTexto(e, reg, 'pais', 'mais_rico', nomeRico, 'grandes');
   }
   if (antesEmpresa !== nomeEmpresa) {
@@ -628,7 +631,7 @@ export function anoDosGrandes(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void 
       const antes = empresas.find((x) => x.nome === antesEmpresa);
       const dela = (f: 'a' | 'A' | 'da'): string => aEmpresa({ nome: nomeEmpresa, genero: generoDoNome(e, nomeEmpresa) }, f);
       const antiga = (f: 'a' | 'A' | 'da'): string => aEmpresa({ nome: antesEmpresa, genero: generoDoNome(e, antesEmpresa) }, f);
-      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${inedito(e, () => sortear(e.rng, [`${dela('A')} passou ${antiga('a')} e é agora a maior empresa do país.`, `A maior empresa do país agora é outra: saiu ${antiga('a')}, entrou ${dela('a')}.`, `${antiga('A')} perdeu o primeiro lugar para ${dela('a')}, e a revista já trocou a capa.`, `${dela('A')} fechou o ano na frente ${antiga('da')}: é a maior do país.`, `No ranking das empresas, ${dela('a')} e ${antiga('a')} trocaram de lugar. A de cima manda flores; a de baixo, currículos.`, `Reunião de portas fechadas o dia inteiro: ${antiga('a')} caiu para o segundo lugar, e ${dela('a')} é a maior do país.`]))}${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${dela('A')} virou a maior empresa do país` });
+      noticias.push({ ref: 'grandes:maior_empresa', campo: 'maior_empresa', valor: nomeEmpresa, texto: `${inedito(e, () => sortear(e.rng, jaFoiOPrimeiro(e, 'maior_empresa', nomeEmpresa) ? [`${dela('A')} voltou a ser a maior empresa do país, no lugar ${antiga('da')}.`, `De novo no topo: ${dela('a')} retomou ${antiga('da')} o primeiro lugar entre as empresas.`] : [`${dela('A')} passou ${antiga('a')} e é agora a maior empresa do país.`, `A maior empresa do país agora é outra: saiu ${antiga('a')}, entrou ${dela('a')}.`, `${antiga('A')} perdeu o primeiro lugar para ${dela('a')}, e a revista já trocou a capa.`, `${dela('A')} fechou o ano na frente ${antiga('da')}: é a maior do país.`, `No ranking das empresas, ${dela('a')} e ${antiga('a')} trocaram de lugar. A de cima manda flores; a de baixo, currículos.`, `Reunião de portas fechadas o dia inteiro: ${antiga('a')} caiu para o segundo lugar, e ${dela('a')} é a maior do país.`]))}${momentoDoSetor(e, c, empresa.setor, 'ganhou', 'o valor') || momentoDoSetor(e, c, antes?.setor, 'perdeu', 'o valor')}`, resumo: `${dela('A')} virou a maior empresa do país` });
     } else definirTexto(e, reg, 'pais', 'maior_empresa', nomeEmpresa, 'grandes');
   }
   for (const n of noticias) {

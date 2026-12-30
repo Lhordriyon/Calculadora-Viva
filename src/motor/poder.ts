@@ -45,7 +45,49 @@ export function cargoDe(e: EstadoVida, c: Conteudo): DefCargo | undefined {
 /** "de Campinas", "de SP", "do Brasil". */
 export function ondeDoCargo(e: EstadoVida, def: DefCargo): string {
   const lugar = e.entidades['lugar'];
-  return def.onde.replace('{cidade}', lugar?.nome ?? '').replace('{uf}', lugar?.t['uf'] ?? '');
+  const [artigo, nome] = ESTADOS[lugar?.t['uf'] ?? ''] ?? ['', lugar?.t['uf'] ?? ''];
+  const com = { de: { o: 'do', a: 'da', '': 'de' }[artigo], por: { o: 'pelo', a: 'pela', '': 'por' }[artigo] };
+  return def.onde.replace('{cidade}', lugar?.nome ?? '').replace(/(de|por) \{uf\}/, (_, p: 'de' | 'por') => `${com[p]} ${nome}`);
+}
+
+/** O estado como se fala: "pelo Rio Grande do Sul", "por Minas Gerais" (saía "por RS" e "por DF"). */
+const ESTADOS: Record<string, readonly ['o' | 'a' | '', string]> = {
+  AC: ['o', 'Acre'], AL: ['', 'Alagoas'], AP: ['o', 'Amapá'], AM: ['o', 'Amazonas'], BA: ['a', 'Bahia'], CE: ['o', 'Ceará'], DF: ['o', 'Distrito Federal'], ES: ['o', 'Espírito Santo'], GO: ['', 'Goiás'],
+  MA: ['o', 'Maranhão'], MT: ['', 'Mato Grosso'], MS: ['', 'Mato Grosso do Sul'], MG: ['', 'Minas Gerais'], PA: ['o', 'Pará'], PB: ['a', 'Paraíba'], PR: ['o', 'Paraná'], PE: ['', 'Pernambuco'], PI: ['o', 'Piauí'],
+  RJ: ['o', 'Rio de Janeiro'], RN: ['o', 'Rio Grande do Norte'], RS: ['o', 'Rio Grande do Sul'], RO: ['', 'Rondônia'], RR: ['', 'Roraima'], SC: ['', 'Santa Catarina'], SP: ['', 'São Paulo'], SE: ['', 'Sergipe'], TO: ['o', 'Tocantins'],
+};
+
+/** O nome do cargo onde você está: na capital federal, quem senta na assembleia é deputado distrital. */
+export function nomeDaCadeira(e: EstadoVida, def: DefCargo): string {
+  const nome = def.id === 'deputado_estadual' && e.entidades['lugar']?.t['uf'] === 'DF' ? 'deputado distrital|deputada distrital' : def.nome;
+  return noGenero(nome, e.entidades['eu']!.genero);
+}
+
+/** A urna de uma cena, pelo id do cargo: a reeleição (`mesmo`) é de quem já está lá. */
+export function daUrna(e: EstadoVida, eleicao: string): string | null {
+  if (eleicao === 'mesmo' || eleicao === 'presidente') return null;
+  const daCidade = eleicao === 'vereador' || eleicao === 'prefeito';
+  return foraDaUrna(e, { esfera: daCidade ? 'municipal' : 'geral', onde: daCidade ? 'de {cidade}' : 'por {uf}' });
+}
+
+/** Há quantos anos você mora na cidade (ou no estado) onde quer se eleger; quem nunca se mudou, desde sempre. */
+function anosDeCasa(e: EstadoVida, campo: 'nome' | 'uf'): number {
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (e.ano - h.ano >= ANOS_DE_DOMICILIO) return Infinity;
+    if (h.mudancas?.some((m) => m.c === `lugar.${campo}`)) return e.ano - h.ano;
+  }
+  return Infinity;
+}
+
+/** Quem chegou outro dia não se elege na cidade que mal sabe o seu nome. */
+const ANOS_DE_DOMICILIO = 2;
+
+/** Por que a urna deste lugar não é sua: o Distrito Federal não tem prefeito nem Câmara de cidade, e quem acabou de chegar espera. */
+export function foraDaUrna(e: EstadoVida, def: Pick<DefCargo, 'esfera' | 'onde'>): string | null {
+  if (def.esfera === 'municipal' && e.entidades['lugar']?.t['uf'] === 'DF') return 'o Distrito Federal não elege prefeito nem vereador';
+  const campo = def.onde.includes('{cidade}') ? 'nome' : def.onde.includes('{uf}') ? 'uf' : null;
+  return campo && anosDeCasa(e, campo) < ANOS_DE_DOMICILIO ? 'você chegou outro dia: a lei pede tempo de moradia' : null;
 }
 
 /** O ano da próxima eleição para o cargo (eleição municipal nos anos múltiplos de 4; geral, dois anos depois). */
@@ -101,8 +143,11 @@ export function motivoParaNaoOperarPoder(e: EstadoVida, c: Conteudo, op: Operaca
   if (e.entidades['pais']?.q['regime'] && def.esfera === 'geral') return 'sob o Regime, não há eleição';
   if (eu.q['sem_voto'] || (eu.genero === 'f' && e.ano < VOTO_DA_MULHER)) return `a lei de ${e.ano} não deixa mulher votar nem se candidatar`;
   if (e.idade < def.idade) return `só a partir dos ${def.idade} anos`;
+  const daqui = foraDaUrna(e, def);
+  if (daqui && def.esfera === 'municipal' && e.entidades['lugar']?.t['uf'] === 'DF') return daqui;
   const ano = proximaEleicao(e.ano, def);
   if (ano !== e.ano) return `a próxima eleição é em ${ano}`;
+  if (daqui) return daqui;
   if (atual && atual.id !== def.id && (eu.n['mandato'] ?? 0) > MEIO_DO_MANDATO) return 'cumpra metade do mandato antes';
   if (def.seguidos !== undefined && mandatosSeguidos(e, def) >= def.seguidos) return `já foram ${def.seguidos} mandatos seguidos`;
   if ((eu.n['influencia'] ?? 0) < def.influencia) return `precisa de influência ${def.influencia}`;
@@ -123,7 +168,7 @@ export function mandatosSeguidos(e: EstadoVida, def: DefCargo): number {
   const eu = e.entidades['eu']!;
   if (eu.t['cargo'] !== def.id) return 0;
   const o = eu.genero === 'f' ? 'a' : 'o';
-  const nome = noGenero(def.nome, eu.genero);
+  const nome = nomeDaCadeira(e, def);
   const onde = ondeDoCargo(e, def);
   let n = 0;
   for (let i = e.historico.length - 1; i >= 0; i--) {
@@ -142,7 +187,7 @@ function assumir(e: EstadoVida, reg: Mudanca[], def: DefCargo, origem: number): 
   definirTexto(e, reg, 'eu', 'cargo', def.id);
   definirNumero(e, reg, 'eu', 'mandato', def.mandato);
   definirNumero(e, reg, 'eu', 'renda', Math.round(def.salario * indiceDeSalarios(e)));
-  definirTexto(e, reg, 'eu', 'ocupacao', noGenero(def.nome, eu.genero));
+  definirTexto(e, reg, 'eu', 'ocupacao', nomeDaCadeira(e, def));
   definirTexto(e, reg, 'eu', 'setor', 'publico');
   // O mandato começa com a imagem de quem ganhou, mais a lua de mel (quem venceu tem ao menos o crédito de quem votou).
   definirNumero(e, reg, 'eu', 'popularidade', Math.min(90, Math.max(45, (eu.n['popularidade'] ?? 50) + 5)));
@@ -194,7 +239,7 @@ export function apurar(e: EstadoVida, c: Conteudo, reg: Mudanca[], eleicao: stri
   if (!def) return null;
   const eu = e.entidades['eu']!;
   const o = eu.genero === 'f' ? 'a' : 'o';
-  const nome = noGenero(def.nome, eu.genero);
+  const nome = nomeDaCadeira(e, def);
   if (!ganhou) {
     somar(e, reg, 'eu', 'influencia', 2);
     return `perdeu a eleição para ${nome}`;
@@ -203,6 +248,16 @@ export function apurar(e: EstadoVida, c: Conteudo, reg: Mudanca[], eleicao: stri
   const onde = ondeDoCargo(e, def);
   assumir(e, reg, def, origem);
   return `foi ${reeleito ? 're' : ''}eleit${o} ${nome} ${onde}`;
+}
+
+/**
+ * A votação: a chance diz onde ela cai, com o acaso do dia. Quem perde e era favorito perde por pouco, e não sempre com
+ * 49%; o que passaria do meio volta para o lado de cá (onze de dezessete derrotas lidas tinham o mesmo número).
+ */
+export function votosDaUrna(chance: number, ganhou: boolean, acaso: number): number {
+  const base = 50 + (chance - 0.5) * 36 + acaso + (ganhou ? 4 : -4);
+  const votos = ganhou ? (base < 51 ? 51 + (51 - base) / 3 : base) : base > 49 ? 49 - (base - 49) / 1.5 : base;
+  return Math.round(Math.min(78, Math.max(4, votos)));
 }
 
 /** A candidatura nasce da anterior (a reeleição, a revanche da derrota, o degrau seguinte) ou, a primeira, da filiação. */
@@ -225,8 +280,8 @@ export function operarPoder(
   const custo = tirarDeQuemJoga(e, reg, def.campanha, 'mercado');
   const chance = chanceDeEleicao(e, c, def);
   const ganhou = aleatorio(e.rng) < chance;
-  const votos = Math.round(Math.min(78, Math.max(4, 50 + (chance - 0.5) * 36 + normal(e.rng, 0, 4) + (ganhou ? 4 : -4))));
-  const nome = noGenero(def.nome, eu.genero);
+  const votos = votosDaUrna(chance, ganhou, normal(e.rng, 0, 4));
+  const nome = nomeDaCadeira(e, def);
   const onde = ondeDoCargo(e, def);
   const o = eu.genero === 'f' ? 'a' : 'o';
   if (ganhou) {
@@ -237,7 +292,7 @@ export function operarPoder(
     const verbo = reeleito ? `reeleit${o}` : `eleit${o}`;
     const qual = mandato > 1 ? ` para o ${mandato}º mandato` : '';
     return {
-      texto: `Eleições de ${e.ano}: você foi ${verbo} ${nome} ${onde}${qual}, com ${Math.max(51, votos)}% dos votos e uma campanha de ${formatarDinheiro(custo)}.`,
+      texto: `Eleições de ${e.ano}: você foi ${verbo} ${nome} ${onde}${qual}, com ${votos}% dos votos e uma campanha de ${formatarDinheiro(custo)}.`,
       resumo: `foi ${verbo} ${nome} ${onde}`,
       causas,
     };
@@ -248,8 +303,8 @@ export function operarPoder(
   return {
     texto:
       derrota > 1
-        ? `Eleições de ${e.ano}: ${Math.min(49, votos)}% dos votos para ${nome} ${onde} não bastaram. Foi a ${derrota}ª derrota, e a campanha custou ${formatarDinheiro(custo)}.`
-        : `Eleições de ${e.ano}: ${Math.min(49, votos)}% dos votos para ${nome} ${onde} não bastaram. A campanha custou ${formatarDinheiro(custo)}, e o seu nome ficou mais conhecido.`,
+        ? `Eleições de ${e.ano}: ${votos}% dos votos para ${nome} ${onde} não bastaram. Foi a ${derrota}ª derrota, e a campanha custou ${formatarDinheiro(custo)}.`
+        : `Eleições de ${e.ano}: ${votos}% dos votos para ${nome} ${onde} não bastaram. A campanha custou ${formatarDinheiro(custo)}, e o seu nome ficou mais conhecido.`,
     resumo,
     causas,
   };
@@ -323,7 +378,7 @@ export function regraDoPoder(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mud
   // O fim do mandato descende da eleição que o deu: o que vem depois do cargo (ex_politico) também.
   const posse = entradaQueDefiniu(e, 'eu', 'cargo');
   const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'poder:fim_do_mandato', texto: '', ...(posse !== null ? { causas: [posse] } : {}) });
-  const nome = noGenero(def.nome, eu.genero);
+  const nome = nomeDaCadeira(e, def);
   definirTexto(e, fim, 'eu', 'cargo', '');
   definirNumero(e, fim, 'eu', 'renda', 0);
   definirTexto(e, fim, 'eu', 'ocupacao', '');

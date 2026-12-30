@@ -66,7 +66,7 @@ export function Projetos({ aoHorizonte, vida, conteudo, aoOperar, aoFechar }: Pr
             return (
               <div class="projeto" key={p.def.id}>
                 <p>
-                  <b>{p.def.sonho ? '✦ ' : ''}{nome}</b> · {etapas.filter((x) => x.feita).length} de {etapas.length} etapas · {falta > 1 ? `faltam ${anos(falta)}` : jaVai ? 'o prazo espera: você está a caminho' : 'último ano'}
+                  <b>{p.def.sonho ? '✦ ' : ''}{nome}</b> · {etapas.filter((x) => x.feita).length} de {etapas.length} etapas · {jaVai ? `${falta > 1 ? `faltam ${anos(falta)}, e ` : ''}o prazo espera: você está a caminho` : falta > 1 ? `faltam ${anos(falta)}` : 'último ano'}
                 </p>
                 {p.def.sonho && (
                   <p class="meta">

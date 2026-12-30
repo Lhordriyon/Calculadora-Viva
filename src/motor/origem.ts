@@ -129,6 +129,7 @@ function sortearTraco(rng: Rng, c: Conteudo, tipo: DefFamilia, evitar?: string):
   return tracos[sortearIndice(rng, tracos.map((t) => 1 + (tipo.tracos[t.id] ?? 0)))]!;
 }
 
+const IDADE_DE_CONCURSO = 21;
 function idadeDaMae(rng: Rng, classe: number): number {
   return Math.round(limitar(normal(rng, 21 + classe * 2, 4.5), 15, 44));
 }
@@ -198,10 +199,15 @@ export function gerarOrigem(e: EstadoVida, c: Conteudo, op: EscolhaOrigem = {}):
   const idadePai = Math.max(16, idadeMae + inteiro(rng, -2, 8));
   const pai = pessoa('pai', 'm', e.ano - idadePai, sortearTraco(rng, c, tipo, mae.t['traco']), tipo.vinculo, 74 + classe.saude);
   e.entidades['pai'] = pai;
-  const daMae = sortear(rng, classe.ocupacoes);
+  // Farda, concurso e diploma pedem idade: o pai de 16 anos não era policial militar.
+  const daIdade = (idade: number): typeof classe.ocupacoes => {
+    const cabem = classe.ocupacoes.filter((o) => idade >= IDADE_DE_CONCURSO || !['publico', 'saude', 'educacao', 'financas'].includes(typeof o.setor === 'string' ? o.setor : ''));
+    return cabem.length > 1 ? cabem : classe.ocupacoes;
+  };
+  const daMae = sortear(rng, daIdade(idadeMae));
   ocupar(mae, daMae);
   // O pai faz outra coisa (duas pessoas donas de "metade dos portos do continente" é demais).
-  ocupar(pai, sortear(rng, classe.ocupacoes.filter((o) => o !== daMae)));
+  ocupar(pai, sortear(rng, daIdade(idadePai).filter((o) => o !== daMae)));
   if (tipo.id === 'empreendedora') {
     const dono = aleatorio(rng) < 0.5 ? mae : pai;
     dono.t['ocupacao'] = dono.genero === 'f' ? classe.negocio.f : classe.negocio.m;

@@ -1066,7 +1066,7 @@ function comprarAConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: En
   if (dono && daRival) {
     if (!hostil && !e.entidades['gestor'] && idadeDe(e, dono) < 67) {
       levarParaAEmpresa(e, 'rival', 'gestor', reg);
-      fica = ` ${dono.nome} ficou para tocar o negócio com você${fracao < 1 ? `, com ${Math.round((1 - fracao) * 100)}% da empresa` : ''}.`;
+      fica = ` ${dono.nome} veio junto: agora ajuda a tocar ${aEmpresa(emp)}${fracao < 1 ? ` e guardou ${Math.round((1 - fracao) * 100)}% do que era ${dono.genero === 'f' ? 'dela' : 'dele'}` : ''}.`;
     } else {
       partir(e, 'rival', reg);
       if (hostil) fica = ` ${dono.nome} saiu do conselho sem apertar a sua mão.`;

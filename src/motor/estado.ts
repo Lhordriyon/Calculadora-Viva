@@ -152,6 +152,10 @@ const disputado = (e: EstadoVida, id: string): boolean => num(e, `lance_${id}`) 
 const podeDisputar = (x: Entidade, o: DefObra): boolean => !x.q['holding'] && x.n['capacidade'] !== undefined && x.t['setor'] === o.setor;
 /** O consórcio de quem vem de fora pontua um pouco menos: a comissão pede documento traduzido. */
 const DE_FORA_NO_EDITAL = 0.08;
+/** Abaixo disto, por ano, a empresa ganhou um pedaço da obra, e não a ferrovia inteira. */
+const LOTE_PEQUENO = 20_000_000;
+/** Os editais de obra de verdade, com placa e engenheiro; os outros são serviço entregue. */
+const DE_CHAO: ReadonlySet<string> = new Set(['hospital', 'escola', 'saneamento', 'moradia', 'iluminacao', 'centro', 'ferrovia', 'porto', 'energia', 'rodovia', 'laboratorio', 'acude', 'drenagem']);
 /** Os três editais do ano: o que mais falta ao país, com um pouco de acaso no que chega à mesa. O disputado continua entre os três: ganhar um não abre outro. */
 export function editaisDoAno(e: EstadoVida, c: Conteudo): Edital[] {
   const pib = pibDaqui(e);
@@ -215,7 +219,7 @@ export function disputar(e: EstadoVida, c: Conteudo, reg: Mudanca[], id: string,
     extra += ' Quem governa é você, e a manchete escreveu isso com letras grandes.';
   }
   return {
-    texto: `${aEmpresa(x, 'A')} ganhou a licitação (${obra.nome}): ${reais(valor)} por ano até ${e.ano + ANOS_DE_CONTRATO}, com o contrato protegido da concorrência. A garantia de ${reais(garantia)} fica presa no caixa ${aEmpresa(fiador, 'da')} até o fim. Agora é entregar o que falta: acabar com ${obra.falta}.${extra}`,
+    texto: `${aEmpresa(x, 'A')} ganhou a licitação (${obra.nome}${valor < LOTE_PEQUENO ? ', um lote pequeno' : ''}): ${reais(valor)} por ano até ${e.ano + ANOS_DE_CONTRATO}, com o contrato protegido da concorrência. A garantia de ${reais(garantia)} fica presa no caixa ${aEmpresa(fiador, 'da')} até o fim. Agora é entregar ${valor < LOTE_PEQUENO ? `a sua parte contra ${obra.falta}` : `o que falta: acabar com ${obra.falta}`}.${extra}`,
     resumo: `ganhou uma licitação (${obra.nome})`,
   };
 }
@@ -282,7 +286,8 @@ function anoDosContratos(e: EstadoVida, c: Conteudo): void {
   const lances = (l: readonly DefObra[]): number[] => [...new Set(l.flatMap((o) => decisaoSobre(e, 'frente:lance', `pais.fr_lic_${o.id}`)))];
   if (atrasos.length > 0) {
     const nome = atrasos[0]!.nome;
-    contar(e, 'atraso', `A obra atrasou (${nome}). O custo subiu, e ${noBanco >= 1 ? `faltou caixa: ${reais(noBanco)} viraram dívida no banco` : 'a empresa pagou a diferença'}. ${daVez(e, nome, ['A placa com a data de entrega ganhou um adesivo.', 'Culparam a chuva. Não choveu.', 'O engenheiro parou de atender no terceiro mês.', 'O prefeito inaugurou a metade que ficou pronta.'])}`, `atrasou uma obra pública (${nome})`, reg, lances(atrasos));
+    const servico = !DE_CHAO.has(atrasos[0]!.id);
+    contar(e, 'atraso', `${servico ? 'O serviço' : 'A obra'} atrasou (${nome}). O custo subiu, e ${noBanco >= 1 ? `faltou caixa: ${reais(noBanco)} viraram dívida no banco` : 'a empresa pagou a diferença'}. ${daVez(e, nome, servico ? ['A primeira entrega chegou, e era da segunda.', 'O fiscal ligou três vezes. Na quarta, veio.', 'O caminhão saiu. A nota fiscal ficou.', 'A reunião para explicar o atraso começou atrasada.'] : ['A placa com a data de entrega ganhou um adesivo.', 'Culparam a chuva. Não choveu.', 'O engenheiro parou de atender no terceiro mês.', 'O prefeito inaugurou a metade que ficou pronta.'])}`, `atrasou ${servico ? 'um serviço público' : 'uma obra pública'} (${nome})`, reg, lances(atrasos));
   } else if (fins.length > 0) contar(e, 'entrega', `Contrato cumprido (${fins[0]!.nome}). A proteção acaba aqui: no próximo edital, a concorrência volta a entrar pela porta da frente.`, `entregou uma obra pública (${fins[0]!.nome})`, reg, lances(fins));
   else contar(e, 'contratos', perdidos.length > 0 ? 'O contrato público seguiu com quem ficou com a empresa.' : 'Os contratos com o governo andaram.', 'os contratos com o governo andaram', reg, lances(perdidos.length > 0 ? perdidos : andaram), true);
 }

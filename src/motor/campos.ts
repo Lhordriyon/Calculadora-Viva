@@ -1291,7 +1291,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
       case 'eleicao':
         return e.ano % 4 === 2;
       case 'eleicao_municipal':
-        return e.ano % 4 === 0;
+        // O Distrito Federal não elege prefeito nem vereador.
+        return e.ano % 4 === 0 && e.entidades['lugar']?.t['uf'] !== 'DF';
       case 'anos_no_cargo': {
         const posse = ent === 'eu' ? entradaQueDefiniu(e, 'eu', 'cargo') : null;
         return posse === null ? 0 : e.ano - (e.historico.find((h) => h.id === posse)?.ano ?? e.ano);

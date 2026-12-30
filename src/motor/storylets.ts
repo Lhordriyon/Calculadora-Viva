@@ -3,7 +3,7 @@
  * escolha e apresentação com escolha. Evento, ação e ação de personagem
  * passam todos por aqui.
  */
-import { apurar, cargoDaUrna, chanceDeEleicao, inelegivel } from './poder.ts';
+import { apurar, cargoDaUrna, chanceDeEleicao, daUrna, inelegivel } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
 import { caculaDe, entradaDe, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
@@ -31,7 +31,7 @@ import { aleatorio, comRamo, sortear } from './rng.ts';
 import { qualidadeDoProjeto } from './projetos.ts';
 import { respostaDaSucessao } from './sucessao.ts';
 import { capitalizar, formatarDinheiro, renderizar, type ContextoTexto } from './texto.ts';
-import type { Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
+import type { Entidade, Causa, Entrada, EstadoVida, Mudanca, OpcaoPendente, TipoEntrada } from './tipos.ts';
 
 /** Anos mínimos entre repetições de um storylet repetível sem intervalo próprio. */
 export const INTERVALO_PADRAO = 5;
@@ -157,7 +157,7 @@ export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): 
     }
   }
   if (vividaComOutra(s, e, ator)) return false;
-  return (!s.cobra || escolhasQueVoltam(e, s.cobra) !== null) && atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
+  return (!s.cobra || escolhasQueVoltam(e, s.cobra, s.cobraSo) !== null) && atende(s.condicoes, e, ator) && !ofertaSemDinheiro(s, e);
 }
 
 /** As vendas da empresa que cada escolha faz (em qualquer desfecho dela). */
@@ -371,7 +371,7 @@ function precoNoBotao(esc: Escolha, texto: string, patrimonio: number, naMao: nu
   const parte = (ef: Efeitos | undefined): number => {
     const t = ef?.transferir ?? ef?.emprestar;
     const da = t?.de === 'eu' && t.valor === undefined ? Math.min(naMao * (t.fracao ?? 0), t.max ?? Infinity) : 0;
-    return naMao * Math.max(0, 1 - (ef?.patrimonioFator ?? 1)) + da + (ef?.negocio?.aporte ?? 0) + naMao * (ef?.abrirEmpresa?.fracao ?? 0) + naConta * (ef?.comprarTitulo?.fracao ?? 0) + (ef?.recomprar ? recompra() : 0);
+    return naMao * Math.max(0, 1 - (ef?.patrimonioFator ?? 1)) + da + (ef?.negocio?.aporte ?? 0) + naMao * (ef?.abrirEmpresa?.de && ef.abrirEmpresa.de !== 'eu' ? 0 : (ef?.abrirEmpresa?.fracao ?? 0)) + naConta * (ef?.comprarTitulo?.fracao ?? 0) + (ef?.recomprar ? recompra() : 0);
   };
   // Ninguém manda mais do que tem: o Pix sai do tamanho do que há na mão.
   const aMais = (ef: Efeitos | undefined): number => Math.max(0, saiDaConta(ef) - Math.max(0, -(ef?.dinheiro ?? 0)) - naMao);
@@ -430,9 +430,9 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
       opcao.disponivel = false;
       opcao.motivo = 'esse sonho você já realizou';
       opcao.fora = true;
-    } else if (esc.teste?.eleicao && inelegivel(e)) {
+    } else if (esc.teste?.eleicao && (inelegivel(e) ?? daUrna(e, esc.teste.eleicao))) {
       opcao.disponivel = false;
-      opcao.motivo = inelegivel(e)!;
+      opcao.motivo = (inelegivel(e) ?? daUrna(e, esc.teste.eleicao))!;
     } else if (custoDaEscolha(esc) > naMao + 0.5) {
       opcao.disponivel = false;
       opcao.motivo = `precisa de ${formatarDinheiro(custoDaEscolha(esc))} na mão`;
@@ -521,7 +521,7 @@ export function apresentarStorylet(
   const fator = escalaDe(e, escrito);
   const s = comViagem(e, naEscala(escrito, fator), ator);
   // A cena que cobra um costume cita as escolhas que o fizeram, e elas são a causa.
-  const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra) : null;
+  const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra, s.cobraSo) : null;
   const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, textos: { faz: tempoDesde(e, causas[0]), ...(voltam ? { antes: textoDasEscolhas(voltam) } : {}) } });
   const opcoes = opcoesDoCartao(e, s, ator, ctx);
   if (opcoes.length > 0 && !opcoes.some((o) => o.disponivel)) opcoes[0]!.disponivel = true;
@@ -579,6 +579,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   const reg: Mudanca[] = [];
   // O caçula da pergunta é o de antes da resposta: o bebê que nasce nela não olha o próprio berço (I-518).
   const cacula = caculaDe(e);
+  const eu = (): Entidade => e.entidades['eu']!;
   const ef: ContextoEfeito = { origem: entrada.id, ator, fonte: base.fonte, reg, valores: { ...s.valores } };
   // A pessoa decide pelo que viveu até aqui: antes dos efeitos certos da escolha (o pedido em si não pesa na resposta).
   const d = esc.teste?.decide && ator ? decisaoDoTeste(e, c, esc.teste, ator, esc.sucesso, base.instancia) : null;
@@ -598,6 +599,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
       entrada.resposta = sim ? 'sim' : 'nao';
     }
   } else resultado = esc.resultado!;
+  const oficio = eu().t['carreira'] ? (eu().t['ocupacao'] ?? '') : '';
   aplicarEfeitos(e, c, resultado.efeitos, ef);
   if (porque?.entrada !== undefined) entrada.causas = [...new Set([porque.entrada, ...(entrada.causas ?? [])])];
   const apelidos = { [CACULA]: cacula, ...(base.fonte ? { fonte: base.fonte } : {}), ...ef.criados };
@@ -608,7 +610,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   guardarLacuna(e, s);
   // Pedir um tempo: a pergunta fica aberta até o prazo, e o silêncio também é uma resposta (prazos.ts).
   if (esc.espera) e.agenda.push({ evento: esc.espera.silencio, ano: e.ano + esc.espera.anos, origem: entrada.id, ...(ator ? { ator } : {}), responde: s.id });
-  entrada.resultado = comODestino(e, reg, contadoDeNovo(e, textoDoDesfecho(e, resultado, ctx, base.instancia), resultado, capitalizar(entrada.escolha.resumo), base));
+  entrada.resultado = comODestino(e, reg, saindoDoEmprego(oficio, eu(), contadoDeNovo(e, textoDoDesfecho(e, resultado, ctx, base.instancia), resultado, capitalizar(entrada.escolha.resumo), base)));
   // O ex que voltou é o amor agora: a entrada fala dele pelo papel novo.
   if (ef.criados?.['ator']) entrada.ator = ef.criados['ator'];
   reorganizarGrupo(e, reg);
@@ -616,6 +618,13 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   lancar(e, entrada, reg);
   morrerSePreciso(e, c, resultado.efeitos?.morte ?? esc.efeitos?.morte, entrada.id);
   return entrada;
+}
+
+/** Quem já lê no desfecho que o emprego acabou não precisa ouvir de novo. */
+const FALA_DO_EMPREGO = /emprego|demi[ts]|crachá|contas|carteira|larg|aposent|rescis|carta|chefe|cargo|firma/i;
+/** A cena que encerra a carreira diz que encerrou: quem assumiu a fazenda deixava de ser especialista sem uma linha sobre isso. */
+function saindoDoEmprego(antes: string, eu: Entidade, texto: string): string {
+  return antes === '' || (eu.t['carreira'] ?? '') !== '' || eu.t['cargo'] || eu.q['aposentado'] || FALA_DO_EMPREGO.test(texto) ? texto : `${texto} Para isso, você pediu as contas: já não é ${antes}.`;
 }
 
 /** O jogador responde à pendência: efeitos da escolha, teste, desfecho e entrada no livro. */

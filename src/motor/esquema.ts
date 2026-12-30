@@ -464,6 +464,8 @@ export const Storylet = z
     soNova: z.boolean().optional(),
     /** A cena que cobra um costume: só chega com duas escolhas dele ainda não lembradas, que o texto cita em {antes}. */
     cobra: z.enum(COSTUMES).optional(),
+    /** Só cobra as escolhas que deram errado (a roda dos tombos lembrava uma viagem boa). */
+    cobraSo: z.literal('tombo').optional(),
     /** Onde a história cabe: sem isto, só no Brasil; `qualquer`, também em outro país; `fora`, só em outro país. */
     onde: z.enum(['qualquer', 'fora']).optional(),
     /**

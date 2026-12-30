@@ -287,7 +287,10 @@ function anunciarEtapas(e: EstadoVida, p: ProjetoAtivo): void {
   const prefixo = `projeto:${p.def.id}#etapas`;
   const contadas = etapasContadas(e, p).quantas;
   if (feitas <= contadas || feitas >= etapas.length + 1) return;
-  const ultima = [...etapas].reverse().find((x) => x.feita)!;
+  // O sonho que recomeçou não festeja de novo o que a vida já fez: o primeiro mandato de vinte anos atrás conta, calado.
+  const vividas = etapasContadas(e, { def: p.def }).quais;
+  const nova = etapas.findLast((x, i) => x.feita && !vividas.has(i));
+  const ultima = nova ?? etapas.findLast((x) => x.feita)!;
   const { nome } = nomeDoProjeto(e, p.def, p.com);
   const falta = etapas.length - feitas;
   const entrada = novaEntrada(e, {
@@ -300,7 +303,7 @@ function anunciarEtapas(e: EstadoVida, p: ProjetoAtivo): void {
   });
   entrada.resumo = `chegou a ${feitas} de ${etapas.length} etapas do sonho de ${p.def.objetivo}`;
   // O que já estava feito quando o sonho começou (a filha de nove anos de quem herdou o sonho da casa cheia) conta, e não é passo novo.
-  if (contadas === 0 && e.ano - p.desde <= 1) entrada.calada = true;
+  if (!nova || (contadas === 0 && e.ano - p.desde <= 1)) entrada.calada = true;
   lancar(e, entrada, []);
 }
 
