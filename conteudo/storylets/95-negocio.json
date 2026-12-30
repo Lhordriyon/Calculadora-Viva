@@ -40,7 +40,7 @@
   {
     "id": "estrutura_parada", "situacao": "negocio",
     "idade": [18, 90],
-    "peso": 800,
+    "peso": 480,
     "repetivel": true,
     "intervalo": 4,
     "condicoes": { "empresa.ocupacao": { "max": 0.7 }, "empresa.capacidade": { "min": 100000 } },
@@ -178,7 +178,7 @@
   {
     "id": "o_recall", "situacao": "negocio",
     "idade": [20, 95],
-    "peso": 810,
+    "peso": 490,
     "condicoes": { "empresa.preco": "premium", "empresa.qualidade": { "max": 48 } },
     "texto": "Um lote {empresa:do|da} {empresa} voltou com defeito, e alguém filmou. O vídeo tem mais visualizações que a sua propaganda.",
     "resumo": "teve um lote com defeito filmado",

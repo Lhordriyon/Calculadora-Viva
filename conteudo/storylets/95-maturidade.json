@@ -2,7 +2,7 @@
   {
     "id": "reencontro_da_turma",
     "idade": [45, 80],
-    "peso": 100,
+    "peso": 2500,
     "texto": "Alguém criou o grupo \"Turma de [formatura|escola|faculdade] — 30 anos\" e marcou um reencontro num restaurante com nome em inglês. Metade da turma ficou careca; a outra metade, coach.",
     "resumo": "foi chamad{o|a} para o reencontro de trinta anos da turma",
     "escolhas": [
@@ -36,7 +36,7 @@
     "id": "namorar_depois_dos_60",
     "idade": [56, 88],
     "condicoes": { "semMarcas": ["namoro"], "algumaMarca": ["viuvo", "separado"] },
-    "peso": 250,
+    "peso": 5200,
     "texto": "Os filhos dos amigos instalaram um aplicativo de namoro no seu celular \"só para ver\". A foto de perfil é de um casamento de quinze anos atrás, e já tem três mensagens esperando.",
     "resumo": "pensou em namorar de novo depois dos sessenta",
     "escolhas": [
@@ -62,7 +62,7 @@
     "id": "aposentadoria_ativa",
     "idade": [60, 85],
     "condicoes": { "marcas": ["aposentado"], "semMarcas": ["aposentadoria_ativa"] },
-    "peso": 110,
+    "peso": 2500,
     "trechos": {
       "quando": [
         { "se": { "marcaHa": [{ "marca": "aposentado", "min": 3 }] }, "texto": "A aposentadoria já tem anos, e a semana continua com sete segundas-feiras. O sofá ficou com o seu formato." },
@@ -103,7 +103,7 @@
     "idade": [52, 90],
     "ator": ["filho"],
     "condicoes": { "marcas": ["avo_coruja"], "marcaHa": [{ "marca": "ator.pai_mae", "min": 4, "max": 15 }], "semMarcas": ["ator.rompido"] },
-    "peso": 600,
+    "peso": 6200,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Férias escolares: {ator} quer deixar a criança com você \"só por duas semanas\". Já mandou a lista de alergias, o horário da tela e um aviso: \"não pode refrigerante\".",
@@ -139,7 +139,7 @@
     "id": "mudar_para_a_praia",
     "idade": [55, 85],
     "condicoes": { "patrimonio": { "min": 300000 }, "semMarcas": ["mora_na_praia"], "lugar.litoral": false },
-    "peso": 89,
+    "peso": 2500,
     "trechos": {
       "de_quem": [
         { "se": { "marcas": ["pai_mae"] }, "texto": "dos filhos" },
@@ -179,7 +179,7 @@
     "id": "cirurgia_de_catarata",
     "idade": [60, 95],
     "condicoes": { "semMarcas": ["operou_catarata"] },
-    "peso": 51,
+    "peso": 1200,
     "trechos": {
       "opera": [
         { "se": { "patrimonio": { "min": 1500000 } }, "texto": "[O oftalmologista tem vaga na quinta. Quem não tem vaga na agenda é você.|A clínica ligou duas vezes para marcar. Você não reconheceu o número: não estava enxergando o número.]" },
@@ -221,7 +221,7 @@
     "id": "golpe_do_falso_neto",
     "idade": [62, 98],
     "condicoes": { "semMarcas": ["caiu_golpe"] },
-    "peso": 57,
+    "peso": 1400,
     "trechos": {
       "conferiu": [
         { "se": { "marcaHa": [{ "marca": "avo_coruja", "min": 8 }] }, "texto": "Você desligou e ligou para o neto de verdade, que estava em casa jogando videogame." },
@@ -255,7 +255,7 @@
     "id": "baile_da_terceira_idade",
     "idade": [60, 95],
     "condicoes": { "semMarcas": ["baile"] },
-    "peso": 77,
+    "peso": 1500,
     "texto": "O centro comunitário tem baile às quintas: [forró|samba de gafieira|bolero] com banda ao vivo, salgadinho e gente que dança melhor que você jamais dançou.",
     "resumo": "foi chamad{o|a} para o baile da terceira idade",
     "escolhas": [
@@ -282,7 +282,7 @@
     "onde": "qualquer",
     "idade": [60, 98],
     "condicoes": { "semMarcas": ["escreveu_memorias"] },
-    "peso": 72,
+    "peso": 2000,
     "trechos": { "trecho_quem": [{ "se": { "marcas": ["pai_mae"] }, "texto": "{filho}" }, { "texto": "Um amigo" }] },
     "texto": "Você tem histórias demais para caber em almoço de domingo. {trecho_quem} sugeriu escrever um livro de memórias \"para a família não esquecer\".",
     "resumo": "pensou em escrever um livro de memórias",
@@ -317,7 +317,7 @@
     "id": "doar_em_vida",
     "idade": [62, 98],
     "condicoes": { "patrimonio": { "min": 3000000 }, "marcas": ["pai_mae"] },
-    "peso": 130,
+    "peso": 3700,
     "texto": "Com {patrimonio} no nome e a vida bem resolvida, você pensa no que fazer com tanto. {filho} acha que é cedo para falar disso; o contador acha que é tarde.",
     "resumo": "pensou em doar parte da fortuna em vida",
     "escolhas": [

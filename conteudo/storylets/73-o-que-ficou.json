@@ -439,7 +439,7 @@
         "medicina"
       ]
     },
-    "peso": 160,
+    "peso": 3600,
     "tensao": 2,
     "texto": "\"Tem algum médico aí?\", gritaram no ônibus parado. Você olhou em volta, esperando que alguém se levantasse. Depois lembrou do que estudou.",
     "resumo": "foi chamad{o|a} para uma emergência na rua",
@@ -501,7 +501,7 @@
         "min": 25
       }
     },
-    "peso": 240,
+    "peso": 7500,
     "tensao": 2,
     "texto": "Na sala de espera da terapia, alguém que você conhece fingia ler uma revista de cabeça para baixo. Era a primeira vez {ator:dele|dela}. Era {ator}.",
     "resumo": "encontrou {ator.quem} na sala de espera da terapia",
@@ -559,7 +559,7 @@
         }
       ]
     },
-    "peso": 3200,
+    "peso": 15000,
     "tensao": 2,
     "texto": "Chegou uma carta do hemocentro, sem nome, como manda a regra: \"a bolsa daquele dia foi para uma cirurgia. Hoje fiz sete anos. A minha mãe que está escrevendo\".",
     "resumo": "recebeu a carta de quem ganhou o seu sangue",
@@ -613,7 +613,7 @@
         "escreveu_memorias"
       ]
     },
-    "peso": 710,
+    "peso": 5000,
     "tensao": 2,
     "texto": "Alguém da família achou o caderno das suas memórias e leu inteiro, numa noite. De manhã, veio com uma pergunta só: \"por que você nunca me contou a página quarenta?\"",
     "resumo": "teve as próprias memórias lidas pela família",

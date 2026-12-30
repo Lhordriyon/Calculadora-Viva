@@ -636,7 +636,7 @@ export const VEZ_DO_COSTUME = 0.35;
 /** Quem tem empresa: depois destes anos sem uma história do negócio, ela passa na frente do que pode esperar. */
 export const SEM_NEGOCIO_HA_MUITO = 5;
 /** Depois destes anos sem nenhuma, a cena que lembra as escolhas passa na frente do que está marcado e pode esperar. */
-export const SEM_COSTUME_HA_MUITO = 14;
+export const SEM_COSTUME_HA_MUITO = 9;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
 export const VEZ_DA_URNA = 0.4;
 /** Quem passou uma eleição inteira sem que a urna aparecesse vota na próxima: a eleição tem data, e a lembrança marcada, não (I-495). */

@@ -876,7 +876,7 @@
         "profissional"
       ]
     },
-    "peso": 110,
+    "peso": 1400,
     "texto": "A empresa propôs cortar 25% dos salários por um ano \"para não demitir ninguém\". O e-mail termina com \"contamos com a compreensão de todos\".",
     "resumo": "recebeu uma proposta de corte de salário na crise",
     "escolhas": [
@@ -931,7 +931,7 @@
         "profissional"
       ]
     },
-    "peso": 250,
+    "peso": 3400,
     "texto": "Com a economia aquecida, uma concorrente te ligou com uma proposta 30% maior. O seu chefe ainda não sabe; o LinkedIn da concorrente, sim.",
     "resumo": "recebeu uma proposta melhor com a economia aquecida",
     "escolhas": [
@@ -972,7 +972,7 @@
     "id": "bolsa_derreteu",
     "idade": [22, 95],
     "condicoes": { "acoes": { "min": 20000 }, "pais.ret_acoes": { "max": -15 } },
-    "peso": 1800,
+    "peso": 12000,
     "texto": "A bolsa fechou o ano em {pais.ret_acoes}% e as suas ações foram junto: agora valem {eu.acoes}. O aplicativo da corretora abre com uma mensagem sobre \"visão de longo prazo\".",
     "resumo": "viu as ações derreterem na queda da bolsa",
     "escolhas": [
@@ -1008,7 +1008,7 @@
     "id": "dolar_disparou",
     "idade": [20, 80],
     "condicoes": { "pais.ret_dolar": { "min": 12 }, "patrimonio": { "min": 30000, "max": 20000000 } },
-    "peso": 680,
+    "peso": 12000,
     "texto": "O dólar subiu {pais.ret_dolar}% no ano e a viagem dos sonhos, comprada em parcelas, ficou com cara de pesadelo cambial. {quem}",
     "resumo": "viu o dólar disparar antes da viagem dos sonhos",
     "escolhas": [
@@ -1085,7 +1085,7 @@
     "id": "imovel_valorizou",
     "idade": [30, 85],
     "condicoes": { "marcas": ["pais.expansao", "casa_propria"], "patrimonio": { "min": 150000 } },
-    "peso": 210,
+    "peso": 3300,
     "texto": "O bairro valorizou com a economia aquecida e um corretor quer comprar a sua casa por um valor que você nem sonhava.",
     "resumo": "recebeu uma proposta alta pela casa",
     "escolhas": [
@@ -1114,7 +1114,7 @@
       "algumaMarca": ["pais.recessao", "pais.crise"],
       "semMarcas": ["servidor", "concurseiro", "aposentado"]
     },
-    "peso": 470,
+    "peso": 7200,
     "texto": "Na crise, todo mundo quer estabilidade: o concurso da prefeitura teve trezentos candidatos por vaga, e a sua prima é um deles.",
     "resumo": "pensou em fazer concurso na crise",
     "escolhas": [
@@ -1188,7 +1188,7 @@
     ]
   },
   {
-    "id": "pais_na_crise",
+    "id": "pais_na_crise", "peso": 4.2,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [16, 70],
@@ -1246,7 +1246,7 @@
     "id": "plantao_lotado",
     "idade": [22, 64],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "nivel": { "max": 2 }, "renda": { "min": 12000 }, "semMarcas": ["aposentado"] },
-    "peso": 4000,
+    "peso": 500,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Plantão de vinte e quatro horas, corredor lotado e um colega que faltou. A chefe pergunta se você \"dá uma força\" e emenda mais doze horas.",
@@ -1272,7 +1272,7 @@
   },
   {
     "id": "ex_aluno",
-    "peso": 15000,
+    "peso": 9000,
     "idade": [30, 90],
     "condicoes": { "carreira": ["professor", "professor_universitario"] },
     "repetivel": true,
@@ -1296,7 +1296,7 @@
       "renda": { "min": 20000 },
       "semMarcas": ["aposentado"]
     },
-    "peso": 10000,
+    "peso": 15000,
     "texto": "Com a economia aquecida, uma empresa de fora te oferece salário em moeda forte para trabalhar de casa. A reunião diária é às dez da noite.",
     "resumo": "recebeu uma proposta para trabalhar de casa para fora",
     "escolhas": [
@@ -1541,7 +1541,7 @@
     "id": "greve_do_servidor",
     "idade": [22, 64],
     "condicoes": { "marcas": ["servidor"], "semMarcas": ["aposentado"] },
-    "peso": 2500,
+    "peso": 12000,
     "repetivel": true,
     "intervalo": 8,
     "texto": "O sindicato chamou greve por reajuste: os salários estão congelados há três anos e o preço do feijão, não.",
@@ -1583,7 +1583,7 @@
     "id": "edital_de_cultura",
     "idade": [20, 70],
     "condicoes": { "carreira": ["cantor", "ator", "escritor"], "semMarcas": ["aposentado"] },
-    "peso": 4000,
+    "peso": 500,
     "repetivel": true,
     "intervalo": 6,
     "texto": "Saiu o edital de cultura da prefeitura: o formulário tem trinta páginas e pede uma \"contrapartida social\" que ninguém sabe o que é.",

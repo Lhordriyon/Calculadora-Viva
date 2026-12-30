@@ -45,6 +45,7 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **O crime pequeno chega a gente comum** (`diretor.ts`, `dike.ts`, I-506). Antes, dois terços dos crimes eram propina de político. Quem tem rastro percebe um carro branco na esquina antes da intimação.
 - **O que tem data não espera a vez** (I-507): a nave que você pagou parte no ano dela, e o fundo da família muito rica abre aos 21. Nova cena: a doação em vida, no cartório.
 - **O sonho anda** (I-508): a primeira chance vem no ano seguinte ao da promessa, e os outros passos, de três em três anos. Em 400 vidas, os sonhos realizados vão de 82 para 137. E as maiores empresas do país têm nome e tamanho de empresa grande.
+- **As cenas que quase ninguém via** (`scripts/pesos.ts`, `diretor.ts`, I-509): vinte e nove histórias apareciam em cinco vidas de dez mil, ou em nenhuma. Agora a régua mede também as que uma pessoa traz e as que dependem de outra, e o apartamento que os pais dão vem depois do aluguel que eles pagam.
 - **A aposentadoria sai da vida inteira de trabalho** (`campos.ts › mediaDosSalarios`, I-497), e não do último salário. O golpe do gerente leva no máximo quatro anos de renda, e a amiga que ficou rica fica rica de verdade.
 - **Quem confessa devolve o que levou** (`escala.ts`, `dike.ts`, I-496): era R$ 15 mil para uma propina de R$ 1,5 milhão. Quem tem cargo confessa na tribuna.
 - **O marco do grupo conta a história dele** (`lugar.ts`, I-496): mil funcionários, dez mil, o crachá em outra língua e o real de cada mil agendam a cena, com o marco de causa.

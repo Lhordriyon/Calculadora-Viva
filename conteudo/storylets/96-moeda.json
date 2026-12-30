@@ -60,7 +60,7 @@
   {
     "id": "o_credito_sumiu",
     "idade": [18, 99],
-    "peso": 2000,
+    "peso": 12000,
     "repetivel": true,
     "intervalo": 6,
     "condicoes": { "patrimonio": { "max": 20000000 }, "pais.moeda": { "max": -4 } },

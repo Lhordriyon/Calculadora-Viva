@@ -1,7 +1,7 @@
 [
   {
     "id": "plantao_que_nao_acaba",
-    "peso": 950,
+    "peso": 340,
     "idade": [22, 70],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem"], "nivel": { "max": 3 } },
     "repetivel": true,
@@ -149,7 +149,7 @@
   },
   {
     "id": "ocorrencia_perigosa",
-    "peso": 15000,
+    "peso": 9000,
     "idade": [18, 60],
     "condicoes": { "carreira": ["policial", "bombeiro", "militar"], "nivel": { "max": 3 } },
     "repetivel": true,
@@ -181,7 +181,7 @@
     ]
   },
   {
-    "id": "deploy_de_sexta", "peso": 15000,
+    "id": "deploy_de_sexta", "peso": 9000,
     "idade": [20, 65],
     "condicoes": { "carreira": ["programador", "cientista_dados"], "nivel": { "max": 3 } },
     "repetivel": true,
@@ -213,7 +213,7 @@
     ]
   },
   {
-    "id": "proposta_em_dolar", "peso": 9000,
+    "id": "proposta_em_dolar", "peso": 5400,
     "idade": [22, 60],
     "condicoes": {
       "carreira": ["programador", "cientista_dados", "engenheiro", "arquiteto"],
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "id": "aluno_impossivel", "peso": 15000,
+    "id": "aluno_impossivel", "peso": 9000,
     "idade": [22, 70],
     "condicoes": { "carreira": ["professor", "professor_universitario", "pesquisador"], "nivel": { "max": 2 } },
     "repetivel": true,
@@ -301,7 +301,7 @@
   },
   {
     "id": "final_da_copa",
-    "peso": 15000,
+    "peso": 1900,
     "idade": [18, 37],
     "condicoes": { "carreira": "jogador_futebol", "nivel": { "min": 2 } },
     "texto": "Final da Copa do Mundo, pênaltis, cinco a cinco. O técnico aponta para você.",
@@ -331,7 +331,7 @@
     ]
   },
   {
-    "id": "proposta_da_europa", "peso": 9000,
+    "id": "proposta_da_europa", "peso": 2600,
     "idade": [18, 32],
     "condicoes": { "carreira": ["jogador_futebol", "atleta"], "nivel": { "min": 1 } },
     "texto": "Um clube europeu faz uma proposta milionária. A torcida do seu time faz faixa pedindo para você ficar.",
@@ -372,7 +372,7 @@
   },
   {
     "id": "lesao_grave",
-    "peso": 2500,
+    "peso": 320,
     "idade": [18, 37],
     "condicoes": { "carreira": ["jogador_futebol", "atleta"] },
     "texto": "Uma pancada no treino, um barulho no joelho e o médico do clube faz cara de quem já viu esse filme.",
@@ -402,7 +402,7 @@
     ]
   },
   {
-    "id": "hit_viral", "peso": 8500,
+    "id": "hit_viral", "peso": 400,
     "idade": [14, 60],
     "condicoes": { "carreira": ["cantor", "influenciador"] },
     "texto": "Um vídeo seu explodiu: vinte milhões de visualizações em dois dias. Gravadoras, marcas e um agente de cabelo estranho querem uma reunião.",
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "id": "turne_nacional", "peso": 15000,
+    "id": "turne_nacional", "peso": 400,
     "idade": [18, 70],
     "condicoes": { "carreira": "cantor", "nivel": { "min": 1 } },
     "texto": "Turnê por trinta cidades em quarenta dias. O empresário diz que é agora ou nunca; a sua garganta diz que é nunca.",
@@ -452,7 +452,7 @@
     ]
   },
   {
-    "id": "papel_da_vida", "peso": 2500,
+    "id": "papel_da_vida", "peso": 320,
     "idade": [16, 70],
     "condicoes": { "carreira": ["ator", "modelo"] },
     "texto": "Um diretor importante oferece o papel principal de um filme difícil: você precisa engordar vinte quilos e raspar a cabeça. Uma marca de cosméticos oferece o triplo por uma campanha.",
@@ -478,7 +478,7 @@
   },
   {
     "id": "livro_viralizou",
-    "peso": 5700,
+    "peso": 430,
     "idade": [18, 90],
     "condicoes": { "carreira": "escritor" },
     "texto": "O seu livro, publicado há três anos sem ninguém notar, virou série de streaming. A editora quer outro em seis meses.",
@@ -504,7 +504,7 @@
   },
   {
     "id": "critico_no_salao",
-    "peso": 2500,
+    "peso": 320,
     "idade": [20, 75],
     "condicoes": { "carreira": ["chef", "cozinheiro"] },
     "texto": "Um crítico gastronômico famoso está no salão, disfarçado de turista. O garçom já percebeu; o fogão, não.",
@@ -563,7 +563,7 @@
   },
   {
     "id": "noite_de_corridas",
-    "peso": 9000,
+    "peso": 3200,
     "idade": [16, 65],
     "condicoes": { "carreira": ["entregador", "motorista_app"], "nivel": { "max": 1 } },
     "repetivel": true,
@@ -622,7 +622,7 @@
     ]
   },
   {
-    "id": "promocao_em_outra_cidade", "peso": 11000,
+    "id": "promocao_em_outra_cidade", "peso": 6600,
     "idade": [25, 60],
     "condicoes": {
       "carreira": [
@@ -664,7 +664,7 @@
   },
   {
     "id": "paparazzi",
-    "peso": 2300,
+    "peso": 12000,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 35 } },
     "repetivel": true,
@@ -691,7 +691,7 @@
     ]
   },
   {
-    "id": "contrato_publicitario", "peso": 2500,
+    "id": "contrato_publicitario", "peso": 12000,
     "idade": [16, 85],
     "condicoes": { "fama": { "min": 40 } },
     "texto": "Uma marca de cerveja, ou de banco, ou de sandália, quer o seu rosto na campanha do ano. O cachê tem sete dígitos.",
@@ -717,7 +717,7 @@
   },
   {
     "id": "cancelado",
-    "peso": 2400,
+    "peso": 12000,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 30 } },
     "texto": "Um post seu de doze anos atrás voltou do túmulo. Em uma hora, você é o assunto mais falado do país, e não do jeito bom.",
@@ -751,7 +751,7 @@
   },
   {
     "id": "fa_obcecado",
-    "peso": 2500,
+    "peso": 12000,
     "idade": [16, 90],
     "condicoes": { "fama": { "min": 50 } },
     "texto": "Um fã aparece todo dia no mesmo lugar onde você está. Hoje ele sabia o nome do seu bicho de estimação.",

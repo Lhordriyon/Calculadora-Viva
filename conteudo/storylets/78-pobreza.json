@@ -6,7 +6,7 @@
       6,
       12
     ],
-    "peso": 33,
+    "peso": 28,
     "condicoes": {
       "classe_origem": {
         "max": 1
@@ -737,7 +737,7 @@
       35,
       95
     ],
-    "peso": 180,
+    "peso": 1700,
     "condicoes": {
       "marcas": [
         "soube_a_fome"
@@ -793,7 +793,7 @@
       25,
       90
     ],
-    "peso": 180,
+    "peso": 2400,
     "condicoes": {
       "marcas": [
         "soube_a_fome"
@@ -846,7 +846,7 @@
       18,
       45
     ],
-    "peso": 2500,
+    "peso": 12000,
     "condicoes": {
       "classe_origem": {
         "max": 1

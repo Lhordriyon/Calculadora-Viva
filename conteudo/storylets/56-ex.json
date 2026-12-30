@@ -64,7 +64,7 @@
   },
   {
     "id": "ex_reencontro",
-    "peso": 440,
+    "peso": 9100,
     "ator": ["ex"],
     "idade": [20, 85],
     "condicoes": { "ator.sem_contato": { "min": 3 } },
@@ -122,7 +122,7 @@
   },
   {
     "id": "ex_casou",
-    "peso": 3,
+    "peso": 12000,
     "tipo": "npc",
     "ator": ["ex"],
     "idade": [22, 75],
@@ -161,7 +161,7 @@
   {
     "id": "ex_liga_de_madrugada",
     "onde": "qualquer",
-    "peso": 3,
+    "peso": 3100,
     "tipo": "npc",
     "ator": ["ex"],
     "idade": [18, 65],
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "id": "ex_internado", "peso": 2500,
+    "id": "ex_internado", "peso": 12000,
     "ator": ["ex"],
     "idade": [20, 95],
     "condicoes": { "marcas": ["ator.doente"], "ator.saude": { "max": 70 }, "ator.vinculo": { "min": 15 } },
@@ -270,7 +270,7 @@
   {
     "id": "voltar_com_o_ex",
     "emCasa": true,
-    "peso": 20,
+    "peso": 12000,
     "tipo": "npc",
     "ator": ["ex"],
     "idade": [18, 80],
@@ -319,7 +319,7 @@
   },
   {
     "id": "segunda_chance",
-    "emCasa": true, "peso": 600,
+    "emCasa": true, "peso": 2900,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["amor"],
@@ -355,7 +355,7 @@
     ]
   },
   {
-    "id": "ex_nas_redes", "peso": 540,
+    "id": "ex_nas_redes", "peso": 4800,
     "onde": "qualquer",
     "ator": ["ex"],
     "idade": [16, 75],
@@ -404,7 +404,7 @@
   },
   {
     "id": "ex_cobra",
-    "peso": 3,
+    "peso": 12000,
     "tipo": "npc",
     "ator": ["ex"],
     "afinidade": "briga",
@@ -451,7 +451,7 @@
     "id": "ex_namora_amigo",
     "ator": ["ex"],
     "idade": [18, 60],
-    "peso": 1300,
+    "peso": 12000,
     "condicoes": { "amigo.vivo": true, "amigo.mora_longe": false, "semMarcas": ["ator.casou", "amigo.rompido", "ex_com_o_amigo"], "ator.idade": { "min": 18 } },
     "texto": "No churrasco de domingo, {amigo} chegou de mãos dadas com {ator.quem}. Os dois olharam para você ao mesmo tempo, com a mesma cara de quem ensaiou a frase no carro.",
     "resumo": "descobriu que {ator.quem} estava namorando {amigo}",
@@ -484,7 +484,7 @@
   },
   {
     "id": "ex_saudade_de_quem_foi",
-    "peso": 500,
+    "peso": 9000,
     "onde": "qualquer",
     "ator": ["ex"],
     "idade": [25, 100],

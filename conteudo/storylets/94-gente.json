@@ -1,6 +1,6 @@
 [
   {
-    "id": "carona_de_madrugada", "perto": true, "peso": 2,
+    "id": "carona_de_madrugada", "perto": true, "peso": 9.3,
     "tipo": "npc",
     "ator": ["mae", "pai", "amigo", "filho"],
     "idade": [20, 75],
@@ -37,7 +37,7 @@
     ]
   },
   {
-    "id": "festa_surpresa_para",
+    "id": "festa_surpresa_para", "peso": 3.4,
     "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "amor", "amigo", "avo"],
@@ -87,7 +87,7 @@
     "ator": ["mae", "pai"],
     "idade": [16, 70],
     "condicoes": { "ator.idade": { "min": 45 }, "ator.sozinho": true },
-    "peso": 2,
+    "peso": 10,
     "texto": "{ator.quem} está namorando de novo. Descobriu-se pelas fotos: jantar, praia e uma pessoa sorrindo ao lado que ninguém da família conhece.",
     "resumo": "viu {ator.quem} namorando de novo",
     "escolhas": [
@@ -118,7 +118,7 @@
     ]
   },
   {
-    "id": "celular_dos_pais", "perto": true, "peso": 4,
+    "id": "celular_dos_pais", "perto": true, "peso": 19,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [25, 75],
@@ -167,7 +167,7 @@
     "ator": ["mae", "pai"],
     "idade": [25, 80],
     "condicoes": { "ator.idade": { "min": 58, "max": 80 }, "marcas": ["ator.aposentado"] },
-    "peso": 2,
+    "peso": 10,
     "trechos": {
       "pedido": [
         { "se": { "ator.dinheiro": { "min": 200000 } }, "texto": "e quer saber se você acha ridículo" },
@@ -221,7 +221,7 @@
     "ator": ["pai", "mae"],
     "idade": [18, 70],
     "condicoes": { "ator.traco": ["ausente", "gastador", "brigao", "piadista"], "semMarcas": ["meio_irmao"] },
-    "peso": 2,
+    "peso": 33,
     "texto": "Num almoço de família, depois do segundo copo, {ator.quem} contou um segredo antigo: você tem [um meio-irmão|uma meia-irmã] que mora em outra cidade e que nunca soube de você.",
     "resumo": "descobriu que tinha um meio-irmão de quem nunca soube",
     "escolhas": [
@@ -306,7 +306,7 @@
     "ator": ["amigo"],
     "idade": [22, 75],
     "condicoes": { "ator.vinculo": { "min": 35 }, "ator.sem_contato": { "min": 1 }, "semMarcas": ["ator.doente"] },
-    "peso": 2,
+    "peso": 11,
     "texto": "{ator} sumiu por quase um ano: não respondia, não aparecia, não postava. Hoje mandou uma mensagem curta: \"tô melhor. dá pra gente conversar?\"",
     "resumo": "recebeu {ator} de volta depois de um ano sumido",
     "escolhas": [
@@ -343,7 +343,7 @@
     "ator": ["amigo"],
     "idade": [28, 70],
     "condicoes": { "ator.vinculo": { "min": 30 } },
-    "peso": 4,
+    "peso": 8.7,
     "texto": "{ator} ficou ric{ator:o|a}: [vendeu uma empresa de aplicativo|ganhou um processo antigo|acertou na cripto]. Agora tem casa com piscina e um grupo novo de amigos com nomes compostos.",
     "resumo": "viu {ator} ficar ric{ator:o|a}",
     "escolhas": [
@@ -387,7 +387,7 @@
     "ator": ["filho"],
     "idade": [38, 75],
     "condicoes": { "ator.idade": { "min": 17, "max": 28 } },
-    "peso": 7,
+    "peso": 670,
     "texto": "{ator} quer fazer [um curso de piloto|intercâmbio de um ano|uma pós no exterior|uma faculdade particular de medicina] e trouxe uma planilha com o custo, que você leu duas vezes.",
     "resumo": "teve que decidir se pagava um curso caro para {ator}",
     "escolhas": [
@@ -427,7 +427,7 @@
     "ator": ["filho"],
     "idade": [36, 80],
     "condicoes": { "ator.idade": { "min": 17, "max": 35 }, "semMarcas": ["ator.casado"] },
-    "peso": 12,
+    "peso": 380,
     "texto": "{ator} vai trazer alguém para o almoço de domingo: \"é sério\", avisou. Você já limpou a casa duas vezes e ensaiou três perguntas.",
     "resumo": "conheceu o namoro sério de {ator}",
     "escolhas": [
@@ -464,7 +464,7 @@
     "ator": ["amor"],
     "idade": [25, 60],
     "condicoes": { "marcas": ["namoro"], "ator.idade": { "min": 25, "max": 55 } },
-    "peso": 2,
+    "peso": 9.9,
     "texto": "{amor} quer largar o emprego e [fazer faculdade de novo|abrir um ateliê|virar professor{amor:|a}|estudar para concurso]. Vai ficar um tempo sem salário, e quer saber se vocês aguentam.",
     "resumo": "teve que decidir se apoiava {amor} a mudar de carreira",
     "escolhas": [
@@ -500,7 +500,7 @@
     "ator": ["amor"],
     "idade": [22, 75],
     "condicoes": { "marcas": ["namoro"] },
-    "peso": 1.5,
+    "peso": 8.3,
     "repetivel": true,
     "intervalo": 8,
     "texto": "A família de {amor} chamou vocês para passar as férias [numa casa alugada na praia|no sítio do tio|num cruzeiro em grupo]: catorze pessoas, um banheiro e um sogro que acorda às cinco.",
@@ -539,7 +539,7 @@
     "ator": ["mae", "pai"],
     "idade": [25, 75],
     "condicoes": { "marcas": ["ator.aposentado"], "empresa.valor": true, "ator.idade": { "max": 82 } },
-    "peso": 3,
+    "peso": 80,
     "texto": "{ator.quem} se aposentou e está entediad{ator:o|a}. Quer \"dar uma ajuda\" n{empresa:o|a} {empresa}: já tem até crachá improvisado e opinião sobre o atendimento.",
     "resumo": "recebeu a oferta de {ator.quem} para ajudar na empresa",
     "escolhas": [
@@ -574,7 +574,7 @@
     "ator": ["filho"],
     "idade": [40, 85],
     "condicoes": { "ator.idade": { "min": 19, "max": 40 }, "empresa.valor": true, "semMarcas": ["filho_na_empresa"] },
-    "peso": 18,
+    "peso": 12000,
     "texto": "{ator} quer trabalhar n{empresa:o|a} {empresa}. Diz que é pela experiência; você desconfia que é pelo almoço de graça. Os funcionários antigos estão de olho.",
     "resumo": "teve que decidir se {ator} trabalharia na empresa",
     "escolhas": [
@@ -645,7 +645,7 @@
     "id": "assalto_na_rua",
     "idade": [16, 85],
     "condicoes": { "lugar.capital": true },
-    "peso": 47,
+    "peso": 130,
     "repetivel": true,
     "intervalo": 12,
     "texto": "Levaram seu celular na saída do [metrô|ponto de ônibus|caixa eletrônico], numa moto, em dois segundos. Ficou o susto, a mão tremendo e o boletim de ocorrência para fazer.",
@@ -673,7 +673,7 @@
     "id": "greve_dos_onibus",
     "idade": [16, 70],
     "condicoes": { "patrimonio": { "max": 20000000 }, "lugar.capital": true, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado", "carro"] },
-    "peso": 310,
+    "peso": 6600,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Greve de ônibus. A cidade amanheceu com fila de aplicativo, bicicleta alugada esgotada e o chefe perguntando no grupo \"quem vai conseguir vir?\".",
@@ -743,7 +743,7 @@
   {
     "id": "copa_do_mundo",
     "idade": [18, 100],
-    "peso": 55,
+    "peso": 840,
     "repetivel": true,
     "intervalo": 4,
     "trechos": {
@@ -785,7 +785,7 @@
     "id": "bateu_o_carro",
     "idade": [18, 85],
     "condicoes": { "marcas": ["carro"] },
-    "peso": 93,
+    "peso": 2200,
     "repetivel": true,
     "intervalo": 10,
     "texto": "Você bateu o carro [num cruzamento sem sinal|na garagem do shopping|na traseira de um carro de autoescola]. Ninguém se machucou; o para-choque, sim.",
@@ -826,7 +826,7 @@
     "id": "vaquinha_do_vizinho",
     "condicoes": { "patrimonio": { "max": 20000000 } },
     "idade": [18, 90],
-    "peso": 61,
+    "peso": 1400,
     "repetivel": true,
     "intervalo": 8,
     "texto": "Um vizinho do bairro [perdeu a casa num incêndio|precisa de uma cirurgia|vai tentar uma vaga na seleção de vôlei] e abriu uma vaquinha. O link chegou no grupo da rua com um coração.",

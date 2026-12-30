@@ -1,6 +1,6 @@
 [
   {
-    "id": "inquilino_sumiu", "peso": 79,
+    "id": "inquilino_sumiu", "peso": 1600,
     "idade": [20, 95],
     "condicoes": { "marcas": ["senhorio"] },
     "repetivel": true,
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "id": "inquilino_dos_sonhos", "peso": 100,
+    "id": "inquilino_dos_sonhos", "peso": 1300,
     "idade": [20, 95],
     "condicoes": { "marcas": ["senhorio"] },
     "texto": "O seu inquilino paga adiantado, conserta as coisas sozinho e mandou um bolo no Natal. Agora ele quer comprar o imóvel.",
@@ -58,7 +58,7 @@
     ]
   },
   {
-    "id": "reuniao_de_condominio", "peso": 58,
+    "id": "reuniao_de_condominio", "peso": 1200,
     "idade": [20, 95],
     "condicoes": { "marcas": ["imovel"] },
     "repetivel": true,
@@ -85,7 +85,7 @@
     ]
   },
   {
-    "id": "vista_da_cobertura", "situacao": "posses", "peso": 900,
+    "id": "vista_da_cobertura", "situacao": "posses", "peso": 320,
     "idade": [20, 95],
     "condicoes": { "marcas": ["cobertura"] },
     "texto": "Sábado de sol na cobertura. Da piscina, dá para ver a cidade inteira e o vizinho de baixo reclamando do barulho.",
@@ -110,7 +110,7 @@
     ]
   },
   {
-    "id": "mansao_vazia", "situacao": "posses", "peso": 2500,
+    "id": "mansao_vazia", "situacao": "posses", "peso": 540,
     "idade": [25, 99],
     "condicoes": { "marcas": ["mansao"] },
     "texto": "Doze quartos, sete banheiros e um eco no corredor. Os funcionários da mansão te chamam pelo sobrenome; os filhos dos funcionários, de \"ti{o|a}\".",
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "id": "ponto_comercial", "peso": 74,
+    "id": "ponto_comercial", "peso": 2000,
     "idade": [20, 95],
     "condicoes": { "marcas": ["imovel_comercial"] },
     "texto": "Uma rede de farmácias quer alugar o seu imóvel comercial por dez anos, pagando bem. Um café de bairro, charmoso e sem garantia, também quer.",
@@ -240,7 +240,7 @@
     ]
   },
   {
-    "id": "safra_ou_geada", "situacao": "posses", "peso": 2600,
+    "id": "safra_ou_geada", "situacao": "posses", "peso": 2700,
     "idade": [20, 99],
     "condicoes": { "marcas": ["fazenda"] },
     "repetivel": true,
@@ -295,7 +295,7 @@
   },
   {
     "id": "moto_na_chuva",
-    "peso": 1200,
+    "peso": 12000,
     "idade": [18, 70],
     "condicoes": { "marcas": ["moto"] },
     "repetivel": true,
@@ -324,7 +324,7 @@
     ]
   },
   {
-    "id": "multa_e_batida", "peso": 100,
+    "id": "multa_e_batida", "peso": 1400,
     "idade": [18, 90],
     "condicoes": { "marcas": ["carro"] },
     "repetivel": true,
@@ -493,7 +493,7 @@
     ]
   },
   {
-    "id": "leilao_da_obra", "situacao": "posses", "peso": 15000,
+    "id": "leilao_da_obra", "situacao": "posses", "peso": 9000,
     "idade": [25, 99],
     "condicoes": { "marcas": ["obra_de_arte"] },
     "texto": "Uma casa de leilões estrangeira avalia a sua obra de arte pelo triplo do que você pagou. Um museu público quer a mesma obra emprestada por dois anos.",

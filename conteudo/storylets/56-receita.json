@@ -31,7 +31,7 @@
     }
   },
   {
-    "id": "a_banca_de_bolos",
+    "id": "a_banca_de_bolos", "peso": 510,
     "perto": true,
     "tipo": "npc",
     "idade": [28, 110],
@@ -76,7 +76,7 @@
     ]
   },
   {
-    "id": "o_cafe_da_praca",
+    "id": "o_cafe_da_praca", "peso": 200,
     "perto": true,
     "tipo": "npc",
     "idade": [28, 110],

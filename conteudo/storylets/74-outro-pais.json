@@ -74,7 +74,7 @@
         }
       ]
     },
-    "peso": 120,
+    "peso": 530,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Você entende a conta de luz, o médico e o chefe. O que ainda escapa é a piada: todo mundo ri, e você ri meio segundo depois.",
@@ -159,7 +159,7 @@
         "min": 1
       }
     },
-    "peso": 420,
+    "peso": 2900,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O chefe da cozinha viu você consertar a planilha da firma em dez minutos. \"O que você fazia no seu país?\" Você respondeu. Ele parou de cortar cebola.",
@@ -391,7 +391,7 @@
     },
     "tensao": 3,
     "onde": "fora",
-    "peso": 5,
+    "peso": 30,
     "texto": "O telefone tocou às três da manhã, e você soube antes de atender: {ator.quem} se foi. O próximo voo sai às sete, com duas conexões, e custa o que custa.",
     "resumo": "soube de longe que {ator.quem} tinha morrido",
     "escolhas": [
@@ -486,7 +486,7 @@
     },
     "tensao": 3,
     "onde": "fora",
-    "peso": 5,
+    "peso": 15000,
     "texto": "{ator} morreu em {cidade}, longe de tudo o que veio antes. O funcionário pergunta, com toda a delicadeza de um formulário: \"o corpo fica ou volta?\"",
     "resumo": "perdeu {ator.quem} longe da terra",
     "escolhas": [
@@ -560,7 +560,7 @@
       90
     ],
     "onde": "fora",
-    "peso": 170,
+    "peso": 720,
     "tensao": 1.5,
     "texto": "Na última prateleira de um mercadinho, atrás do molho de peixe, uma lata de guaraná. Uma só, amassada, a preço de jantar.",
     "resumo": "achou um guaraná num mercadinho de lá",
@@ -673,7 +673,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 130,
+    "peso": 720,
     "tensao": 1.5,
     "texto": "Sábado, salão de igreja, cheiro de alho. Metade dos brasileiros de {cidade} está ali: um dá aula, uma faz unha, outro conserta tudo. Na entrada, um mural: precisa-se, vende-se, alguém viu meu primo.",
     "resumo": "achou os brasileiros de {cidade}",
@@ -734,7 +734,7 @@
         "papeis_em_dia"
       ]
     },
-    "peso": 140,
+    "peso": 620,
     "tensao": 2.5,
     "onde": "fora",
     "texto": "A carta do governo de lá tem três páginas e um prazo. Seu visto vence em noventa dias. No balcão, uma senhora com crachá diz que \"depende\", e olha para o seu sapato.",
@@ -819,7 +819,7 @@
         "jurou_la"
       ]
     },
-    "peso": 81,
+    "peso": 280,
     "tensao": 2,
     "onde": "fora",
     "texto": "Sala com bandeira, trinta e duas pessoas, vinte e um países. Pedem que todos repitam uma frase, e o seu sotaque aparece na palavra \"sempre\". Depois disso, você também é de {cidade}, no papel.",
@@ -889,7 +889,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 320,
+    "peso": 740,
     "tensao": 1.5,
     "texto": "\"Você é de onde?\" Você respondeu o bairro de {cidade}. \"Não, de onde *mesmo*?\" Na fila, duas pessoas olharam para o chão.",
     "resumo": "ouviu lá fora que não era de lá",
@@ -950,7 +950,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 8,
+    "peso": 140,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "No banco, a moça fala rápido, e {ator}, na ponta dos pés, traduz para você. Traduz os juros, o prazo e, no fim, uma parte que ela disse baixo. \"Essa eu não vou traduzir\", avisa.",
@@ -1027,7 +1027,7 @@
     },
     "repetivel": true,
     "intervalo": 8,
-    "peso": 300,
+    "peso": 1200,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "{amor} estava olhando fotos da rua de vocês, a de antes. \"A gente veio por quanto tempo mesmo?\" Você tinha dito dois anos. Faz mais.",
@@ -1097,7 +1097,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 190,
+    "peso": 910,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Dez anos. Aqui, reparam no seu sotaque; no Brasil, da última vez, também repararam. Você pensa em duas línguas e briga em uma terceira, feita das outras duas.",
@@ -1231,7 +1231,7 @@
     },
     "repetivel": true,
     "intervalo": 7,
-    "peso": 120,
+    "peso": 550,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Três semanas no Brasil, duas malas de presente. Em cada casa, um bolo; em cada bolo, a mesma pergunta: \"e quando volta?\". No quinto bolo, a pergunta era sua.",
@@ -1309,7 +1309,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 170,
+    "peso": 800,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Doeu de noite, e você descobriu que não sabe dizer \"fisgada\" na língua de lá. No hospital, pediram o seguro antes do nome.",
@@ -1385,7 +1385,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 150,
+    "peso": 480,
     "tensao": 1.5,
     "texto": "Durante dois anos, o vizinho da frente só acenou. Ontem ele bateu na porta com uma torta, e explicou, devagar, que tinha perdido a esposa e não sabia cozinhar para uma pessoa só.",
     "resumo": "recebeu uma torta do vizinho lá fora",
@@ -1528,7 +1528,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 550,
+    "peso": 2400,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "O médico de {cidade} é ótimo e fala depressa. Você passou a responder em português quando está com sono. Um dia vai ser preciso escolher em que língua envelhecer.",
@@ -1588,7 +1588,7 @@
     "repetivel": true,
     "intervalo": 12,
     "onde": "fora",
-    "peso": 210,
+    "peso": 760,
     "tensao": 1.5,
     "texto": "Véspera de Natal em {cidade}. Aqui se janta às seis e se dorme às dez. À meia-noite, você está na cozinha, de meia, com um panetone e o telefone na mão.",
     "resumo": "passou o Natal lá fora",
@@ -1709,7 +1709,7 @@
         "mora_fora"
       ]
     },
-    "peso": 570,
+    "peso": 6200,
     "tensao": 1.5,
     "texto": "No fundo do armário, o casaco pesado de quando você morava fora. Aqui nunca fez frio para ele. No bolso, uma passagem de ônibus e uma moeda que não compra nada.",
     "resumo": "achou o casaco de quando morava fora",
@@ -1759,7 +1759,9 @@
       45
     ],
     "condicoes": {
-      "amigo.vivo": true,
+      "patrimonio": {
+        "max": 400000
+      },
       "renda": {
         "max": 70000
       },
@@ -1770,14 +1772,14 @@
         "empreendedor"
       ]
     },
-    "peso": 940,
+    "peso": 7200,
     "tensao": 1.5,
-    "texto": "{amigo} mora fora há dois anos e ligou com barulho de cozinha ao fundo: o patrão assina o contrato, o visto vem junto, e há um colchão até o dia trinta. \"Mas tem de ser agora.\"",
-    "resumo": "recebeu de {amigo} um convite para trabalhar fora",
+    "texto": "Um primo seu mora fora há dois anos e ligou com barulho de cozinha ao fundo: o patrão assina o contrato, o visto vem junto, e há um colchão até o dia trinta. \"Mas tem de ser agora.\"",
+    "resumo": "recebeu de um primo um convite para trabalhar fora",
     "escolhas": [
       {
         "texto": "Ir",
-        "resumo": "foi trabalhar fora a convite de {amigo}",
+        "resumo": "foi trabalhar fora a convite de um primo",
         "costume": "risco",
         "condicoes": {
           "dinheiro": {
@@ -1786,7 +1788,7 @@
         },
         "bloqueio": "exige R$ 6 mil para a passagem",
         "resultado": {
-          "texto": "Você vendeu a bicicleta, a televisão e a dúvida. {amigo} esperou no desembarque com um cartaz escrito errado.",
+          "texto": "Você vendeu a bicicleta, a televisão e a dúvida. O primo esperou no desembarque com um cartaz escrito errado.",
           "efeitos": {
             "mudarCidade": "pais_rico",
             "renda": {
@@ -1800,7 +1802,6 @@
             },
             "dinheiro": -6000,
             "felicidade": 2,
-            "amigo.vinculo": 8,
             "marcas": [
               "papeis_em_dia"
             ]
@@ -1809,10 +1810,10 @@
       },
       {
         "texto": "Pedir um ano para juntar dinheiro",
-        "resumo": "pediu um ano ao amigo antes de morar fora",
+        "resumo": "pediu um ano ao primo antes de morar fora",
         "costume": "cauteloso",
         "resultado": {
-          "texto": "Em um ano o patrão era outro, e o colchão, de outro. {amigo} mandou foto da neve assim mesmo.",
+          "texto": "Em um ano o patrão era outro, e o colchão, de outro. O primo mandou foto da neve assim mesmo.",
           "efeitos": {
             "dinheiro": 3000,
             "felicidade": -1
@@ -1823,10 +1824,10 @@
         "texto": "Ficar",
         "resumo": "recusou o convite para trabalhar fora",
         "resultado": {
-          "texto": "\"Tá certo\", disse {amigo}, e perguntou do pessoal, da rua, do time. Perguntou tudo duas vezes.",
+          "texto": "\"Tá certo\", disse o primo, e perguntou do pessoal, da rua, do time. Perguntou tudo duas vezes.",
           "efeitos": {
             "felicidade": 1,
-            "amigo.vinculo": 3
+            "inteligencia": 1
           }
         }
       }
@@ -1851,7 +1852,7 @@
         "max": 29
       }
     },
-    "peso": 150,
+    "peso": 15000,
     "tensao": 1.5,
     "texto": "{ator} achou o seu outro passaporte na gaveta das contas. \"Isso passa para mim?\" Passa. {ator} já sabia: estava com o formulário impresso.",
     "resumo": "ouviu {ator} pedir a cidadania do outro país",
@@ -1909,7 +1910,7 @@
       16,
       95
     ],
-    "peso": 820,
+    "peso": 5900,
     "condicoes": {
       "lugar.uf": [
         "Paraguai",
@@ -1962,7 +1963,7 @@
       16,
       95
     ],
-    "peso": 1400,
+    "peso": 6200,
     "condicoes": {
       "lugar.uf": [
         "Portugal",
@@ -2005,7 +2006,7 @@
       16,
       95
     ],
-    "peso": 1200,
+    "peso": 9300,
     "condicoes": {
       "lugar.uf": [
         "Suriname",
@@ -2061,7 +2062,7 @@
       16,
       95
     ],
-    "peso": 7300,
+    "peso": 15000,
     "condicoes": {
       "lugar.uf": [
         "Japão",
@@ -2124,7 +2125,7 @@
       16,
       95
     ],
-    "peso": 3500,
+    "peso": 9900,
     "condicoes": {
       "lugar.uf": [
         "Noruega",

@@ -3,7 +3,7 @@
     "id": "alavancagem",
     "idade": [30, 70],
     "condicoes": { "marcas": ["pais.expansao"], "patrimonio": { "min": 800000 } },
-    "peso": 400,
+    "peso": 8200,
     "texto": "Com a economia aquecida, um gestor de fala mansa sugere \"alavancar\": pegar dinheiro emprestado contra os seus investimentos para dobrar a aposta. Ele usa a palavra \"oportunidade\" sete vezes.",
     "resumo": "foi convidad{o|a} a alavancar os investimentos",
     "escolhas": [
@@ -87,12 +87,12 @@
   {
     "id": "padrao_de_vida",
     "idade": [24, 55],
-    "condicoes": {
+    "condicoes": { "patrimonio": { "max": 2000000 },
       "classe_origem": { "min": 4 },
       "renda": { "max": 150000 },
       "semMarcas": ["herdeiro_negocio", "padrao_alto"]
     },
-    "peso": 1700,
+    "peso": 12000,
     "texto": "Você cresceu com [motorista|casa de praia|viagem duas vezes por ano] e se acostumou. Só que agora quem paga a conta é você, e a conta não fecha com o que você ganha.",
     "resumo": "teve que decidir o padrão de vida que conseguia bancar",
     "escolhas": [
@@ -181,7 +181,7 @@
       "ator.renda": { "max": 60000 },
       "semMarcas": ["ator.rompido"]
     },
-    "peso": 330,
+    "peso": 4200,
     "trechos": { "fase": [{ "se": { "marcas": ["pais.crise"] }, "texto": "crise" }, { "texto": "recessão" }] },
     "texto": "{ator} te liga com a voz de quem ensaiou: precisa de um empréstimo \"só até o mês que vem\" para não perder o apartamento na {fase}.",
     "resumo": "foi pedid{o|a} em empréstimo por {ator}",
@@ -269,7 +269,7 @@
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 80],
-    "peso": 3,
+    "peso": 23,
     "tema": "aperto",
     "escala": { "referencia": 400000, "teto": 200000 },
     "valores": { "preco": 6000 },
@@ -316,11 +316,11 @@
     ]
   },
   {
-    "id": "vaga_na_empresa_dele", "perto": true, "peso": 2,
+    "id": "vaga_na_empresa_dele", "perto": true, "peso": 12000,
     "tipo": "npc",
     "ator": ["amigo", "amor"],
     "idade": [20, 60],
-    "condicoes": {
+    "condicoes": { "patrimonio": { "max": 3000000 },
       "marcas": ["pais.expansao"],
       "renda": { "min": 12000, "max": 60000 },
       "semMarcas": ["servidor", "empreendedor", "aposentado"],
@@ -355,7 +355,7 @@
     ]
   },
   {
-    "id": "aposentadoria_nao_da",
+    "id": "aposentadoria_nao_da", "peso": 1.5,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [25, 95],

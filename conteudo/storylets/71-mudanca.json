@@ -95,7 +95,7 @@
     "id": "o_seu_sotaque",
     "idade": [23, 90],
     "condicoes": { "marcaHa": [{ "marca": "longe_da_terra", "min": 5 }] },
-    "peso": 160,
+    "peso": 3200,
     "texto": "No telefone, uma prima ri: \"você está falando igual gente de {cidade}\". Em {cidade}, no mesmo dia, perguntaram de que lugar você era.",
     "resumo": "descobriu que tinha sotaque nos dois lugares",
     "escolhas": [
@@ -169,7 +169,7 @@
     "ator": ["mae", "pai", "avo"],
     "idade": [30, 80],
     "condicoes": { "marcas": ["ator.mora_longe"], "semMarcas": ["ator.rompido"], "ator.idade": { "min": 68 }, "renda": { "min": 24000 } },
-    "peso": 820,
+    "peso": 6600,
     "texto": "{ator} já não sobe a escada de casa em {ator.cidade} sem parar no meio. No telefone, a escada nunca é assunto; quem contou foi a vizinha.",
     "resumo": "pensou em trazer {ator.quem} para perto",
     "escolhas": [
@@ -212,7 +212,7 @@
     "id": "transferencia_da_firma",
     "idade": [26, 56],
     "condicoes": { "eu.tem_chefe": { "min": 1 }, "renda": { "min": 40000 }, "semMarcas": ["aposentado", "servidor", "empreendedor", "socio", "herdeiro_negocio"], "eu.cargo": false },
-    "peso": 130,
+    "peso": 6600,
     "texto": "A firma vai abrir uma operação longe de {cidade} e quer você lá: salário um quarto maior, passagem paga e resposta até sexta. O chefe chama de \"oportunidade\"; o colega que recusou chamou de outra coisa.",
     "resumo": "recebeu uma proposta de transferência",
     "escolhas": [
@@ -266,7 +266,7 @@
     "id": "uma_vida_menor",
     "idade": [35, 75],
     "condicoes": { "lugar.custo_vida": { "min": 1.2 }, "custo": { "min": 24000 }, "eu.cargo": false },
-    "peso": 11000,
+    "peso": 13000,
     "texto": "Você passou [duas horas|uma hora e quarenta] parad{o|a} no trânsito de {cidade}, atrás de um caminhão com a frase \"devagar também é pressa\". Um conhecido se mudou para o interior e manda foto da varanda. Todo dia. Da mesma varanda.",
     "resumo": "pensou em trocar {cidade} pelo interior",
     "escolhas": [
@@ -318,7 +318,7 @@
     "id": "a_caixa_que_nunca_abre",
     "idade": [25, 95],
     "condicoes": { "eu.mudou_de_cidade": { "min": 2 } },
-    "peso": 410,
+    "peso": 4200,
     "texto": "Tem uma caixa que atravessou todas as suas mudanças sem ser aberta. Está escrito \"diversos\" com uma letra que já não é a sua.",
     "resumo": "encontrou a caixa que nunca abriu nas mudanças",
     "escolhas": [
@@ -345,7 +345,7 @@
     "ator": ["amigo", "irmao", "filho"],
     "idade": [20, 85],
     "condicoes": { "marcas": ["ator.mora_longe"], "ator.cidade": true, "ator.idade": { "min": 18 }, "semMarcas": ["ator.rompido"] },
-    "peso": 41,
+    "peso": 730,
     "trechos": {
       "pedido": [
         { "se": { "ator.saiu_daqui": { "min": 1 } }, "texto": "e quer ver se {cidade} ainda é a mesma. A lista tem [a padaria da esquina|o portão da escola|a banca de revista], que fechou, e ninguém teve coragem de avisar." },

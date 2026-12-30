@@ -148,7 +148,7 @@
         "bloqueio": "ninguém em casa banca aluguel",
         "resultado": {
           "texto": "Independência com patrocínio. {pai} paga o aluguel e liga toda semana para saber se você está comendo.",
-          "efeitos": { "custo": { "definir": 6000 }, "felicidade": 3, "marcas": ["independente"], "pai.vinculo": 3 }
+          "efeitos": { "custo": { "definir": 6000 }, "felicidade": 3, "marcas": ["independente"], "pai.vinculo": 3, "agendar": [{ "evento": "apartamento_de_presente", "em": [2, 3] }] }
         }
       }
     ]
@@ -290,7 +290,7 @@
     "id": "entregador_chuva",
     "idade": [18, 50],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["entregador"] },
-    "peso": 2000,
+    "peso": 12000,
     "repetivel": true,
     "intervalo": 8,
     "texto": "[Chuva forte|Temporal de verão|Garoa que virou tempestade], pedido com bônus dobrado e a moto pedindo revisão há [três meses|meio ano|tempo demais].",
@@ -337,7 +337,7 @@
     "id": "cartao_credito",
     "condicoes": { "patrimonio": { "max": 20000000 } },
     "idade": [18, 26],
-    "peso": 2500,
+    "peso": 12000,
     "valores": { "limite": 3000 },
     "texto": "Chegou seu primeiro cartão de crédito, com limite de {limite} e uma carta do banco te dando parabéns. [Desconfie de quem te dá parabéns por dívida.|O envelope até brilha.|Junto, um folheto sobre \"realizar sonhos\".]",
     "resumo": "recebeu o primeiro cartão de crédito",
@@ -401,7 +401,7 @@
   {
     "id": "bet",
     "idade": [18, 50],
-    "peso": 160,
+    "peso": 2600,
     "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["apostador"] },
     "valores": { "aposta": 500 },
     "texto": "Um anúncio garante que dá para ficar rico apostando em [escanteio de jogo da segunda divisão da Bulgária|cartão amarelo de jogo do Cazaquistão|placar exato de um campeonato que você nem sabia que existia]. [O jogador do anúncio sorri demais.|O bônus de boas-vindas pisca em verde.]",
@@ -632,7 +632,7 @@
   {
     "id": "carro",
     "idade": [20, 55],
-    "peso": 160,
+    "peso": 3400,
     "condicoes": { "patrimonio": { "max": 20000000 }, "semMarcas": ["carro"], "renda": { "min": 20000 } },
     "valores": { "usado": 25000 },
     "texto": "O carro dos sonhos está em sessenta parcelas \"que cabem no seu bolso\". O vendedor tem [um dente de ouro e muita certeza|um sorriso de propaganda e pouca paciência|uma gravata estampada e uma calculadora suspeita].",
@@ -671,7 +671,7 @@
     "id": "criptomoeda",
     "condicoes": { "patrimonio": { "max": 20000000 } },
     "idade": [20, 55],
-    "peso": 190,
+    "peso": 4300,
     "valores": { "aposta": 3000 },
     "texto": "[Um primo|Um colega de trabalho|O cunhado de um amigo] jura que a moeda digital do cachorrinho vai multiplicar por mil. Ele já comprou [um tênis|uma bicicleta elétrica|um relógio que brilha no escuro] com o lucro.",
     "resumo": "ouviu o primo falar da moeda do cachorrinho",
@@ -714,7 +714,7 @@
     "id": "primeiro_investimento",
     "onde": "qualquer",
     "idade": [19, 75],
-    "peso": 81,
+    "peso": 840,
     "repetivel": true,
     "intervalo": 5,
     "condicoes": { "patrimonio": { "max": 19999999 }, "eu.na_conta": { "min": 5000 }, "semMarcas": ["investidor"] },
@@ -763,7 +763,7 @@
   {
     "id": "intercambio",
     "idade": [18, 28],
-    "peso": 15000,
+    "peso": 9000,
     "condicoes": { "algumaMarca": ["medalhista", "pesquisador"], "semMarcas": ["fala_ingles"] },
     "valores": { "custo": 8000 },
     "texto": "Apareceu uma chance de intercâmbio de seis meses fora do país. Neve, inglês e saudade de feijão. Custa {custo}, entre passagem e casaco.",
@@ -791,7 +791,7 @@
     "id": "mei_negocio",
     "idade": [20, 55],
     "condicoes": { "patrimonio": { "max": 20000000 }, "marcas": ["vendedor_nato"], "semMarcas": ["empreendedor"] },
-    "peso": 1400,
+    "peso": 12000,
     "texto": "Aquela vontade de vender que você tem desde criança voltou. [Bolo de pote|Marmita fitness|Capinha de celular|Açaí no copo] dá dinheiro, dizem.",
     "resumo": "pensou em abrir o próprio negócio",
     "escolhas": [
@@ -830,7 +830,7 @@
     "id": "confeitaria_da_vo",
     "idade": [25, 55],
     "condicoes": { "marcaHa": [{ "marca": "receita_da_vo", "min": 15 }] },
-    "peso": 11000,
+    "peso": 15000,
     "texto": "Num almoço de domingo, alguém prova o bolo de fubá {da_vo} e decreta: \"isso aqui vendia\".",
     "resumo": "ouviu que o bolo da vó vendia",
     "trechos": {
@@ -880,7 +880,7 @@
   {
     "id": "show_no_bar",
     "idade": [19, 32],
-    "peso": 15000,
+    "peso": 9000,
     "condicoes": { "marcas": ["banda"] },
     "texto": "A banda conseguiu um show no bar do bairro. Cachê: bebida liberada e \"visibilidade\".",
     "resumo": "fez um show com a banda",
@@ -914,7 +914,7 @@
     "id": "viralizou",
     "idade": [15, 32],
     "condicoes": { "marcas": ["criador_conteudo"] },
-    "peso": 1300,
+    "peso": 13000,
     "texto": "Um vídeo seu viralizou: dois milhões de visualizações [de você caindo da bicicleta|explicando matemática com funk|dançando na fila do banco|{imitando}].",
     "resumo": "viralizou com um vídeo",
     "trechos": {
@@ -957,7 +957,7 @@
   {
     "id": "ainda_mora_com_pais",
     "idade": [29, 40],
-    "peso": 15000,
+    "peso": 9000,
     "condicoes": { "marcaHa": [{ "marca": "mora_com_pais", "min": 8 }] },
     "texto": "Você está com {idade} anos e ainda mora {com_quem}. As tias perguntam no Natal. Os vizinhos perguntam no portão.",
     "resumo": "ainda morava com os pais aos {idade}",

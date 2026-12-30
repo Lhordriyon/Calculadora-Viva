@@ -3141,7 +3141,7 @@
   },
   {
     "id": "convite_para_ministro", "situacao": "posses",
-    "peso": 2500, "idade": [
+    "peso": 320, "idade": [
       35,
       85
     ],
@@ -3269,7 +3269,7 @@
         "min": 50
       }
     },
-    "peso": 2500,
+    "peso": 540,
     "texto": "A Câmara aprovou dar o seu nome a uma rua. É a rua do cemitério, mas é uma rua.",
     "resumo": "virou nome de rua",
     "efeitos": {

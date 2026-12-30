@@ -182,7 +182,7 @@
     "perto": true,
     "ator": ["irmao"],
     "idade": [18, 95],
-    "peso": 1300,
+    "peso": 11000,
     "condicoes": { "marcaHa": [{ "marca": "ator.doente", "min": 1 }], "ator.saude": { "max": 70 }, "semMarcas": ["ator.rompido"] },
     "repetivel": true,
     "intervalo": 6,
@@ -225,7 +225,7 @@
     "tipo": "npc",
     "ator": ["irmao"],
     "idade": [20, 85],
-    "peso": 2,
+    "peso": 190,
     "condicoes": { "marcas": ["ator.desempregado"], "ator.idade": { "min": 22 }, "semMarcas": ["ator.rompido"] },
     "repetivel": true,
     "intervalo": 8,
@@ -368,7 +368,7 @@
   },
   {
     "id": "sabado_com_os_sobrinhos",
-    "peso": 2000,
+    "peso": 9000,
     "ator": ["irmao"],
     "idade": [18, 75],
     "condicoes": { "ator.idade": { "max": 50 }, "marcas": ["ator.pai_mae"], "semMarcas": ["ator.mora_longe", "ator.rompido"] },
@@ -406,7 +406,7 @@
     ]
   },
   {
-    "id": "irmao_mora_longe", "peso": 180,
+    "id": "irmao_mora_longe", "peso": 960,
     "onde": "qualquer",
     "ator": ["irmao"],
     "idade": [20, 90],
@@ -457,7 +457,7 @@
   },
   {
     "id": "irmao_separou",
-    "emCasa": true, "peso": 12,
+    "emCasa": true, "peso": 15000,
     "tipo": "npc",
     "ator": ["irmao"],
     "idade": [20, 90],
@@ -492,7 +492,7 @@
     ]
   },
   {
-    "id": "ceia_de_natal", "peso": 140,
+    "id": "ceia_de_natal", "peso": 1600,
     "ator": ["irmao"],
     "idade": [25, 75],
     "condicoes": { "mae.vivo": true, "ator.idade": { "min": 22 }, "semMarcas": ["ator.rompido"] },
@@ -539,7 +539,7 @@
   },
   {
     "id": "irmao_aposentou",
-    "peso": 750,
+    "peso": 5800,
     "onde": "qualquer",
     "ator": ["irmao"],
     "idade": [50, 100],

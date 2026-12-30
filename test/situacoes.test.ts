@@ -13,6 +13,7 @@ import { elegivel, opcoesDe } from '../src/motor/storylets.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 import { contasSaoNoticia } from '../src/ui/formato.ts';
+import { quandoTiverVez } from './apoio.ts';
 
 const c = carregarConteudo();
 const cena = (id: string) => c.porId.get(id)!;
@@ -249,7 +250,7 @@ describe('o que a leitura de uma vida inteira achou', () => {
     const velha = e.historico.findLast((h) => h.ano <= e.ano - 5)!;
     const nova = e.historico.findLast((h) => h.ano === e.ano - 1 || h.ano === e.ano)!;
     e.agenda = [{ evento: s.id, ano: e.ano, origem: nova.id, ator: quem }];
-    expect(escolherDoAno(structuredClone(e), c, undefined, [])?.s.id).toBe(s.id);
+    expect(quandoTiverVez(structuredClone(e), c, s.id)?.s.id).toBe(s.id);
     e.agenda = [{ evento: s.id, ano: e.ano, origem: velha.id, ator: quem }];
     expect(escolherDoAno(e, c, undefined, [])?.s.id).not.toBe(s.id);
     expect(e.agenda).toEqual([]);

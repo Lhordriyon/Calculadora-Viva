@@ -4,7 +4,7 @@
     "onde": "qualquer",
     "idade": [27, 60],
     "condicoes": { "patrimonio": { "max": 20000000 }, "renda": { "min": 150000 }, "semMarcas": ["padrao_alto", "aposentado"] },
-    "peso": 78,
+    "peso": 8500,
     "texto": "Todo mundo que ganha mais ou menos o que você ganha trocou de [carro|bairro|escola dos filhos] ao mesmo tempo. [O colega da mesa ao lado mostrou fotos de Orlando.|O condomínio novo tem piscina com borda infinita e taxa infinita também.|Até o seu dentista passou a te chamar de doutor{|a}.]",
     "resumo": "viu o padrão de vida querer subir junto com o salário",
     "escolhas": [
@@ -105,7 +105,7 @@
     ]
   },
   {
-    "id": "piramide_no_grupo",
+    "id": "piramide_no_grupo", "peso": 6.7,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "amor"],
@@ -156,7 +156,7 @@
     ]
   },
   {
-    "id": "fiador",
+    "id": "fiador", "peso": 3.5,
     "tipo": "npc",
     "ator": ["amigo", "amor", "filho"],
     "tema": "aperto",
@@ -233,7 +233,7 @@
     "id": "fazenda_a_venda",
     "idade": [35, 75],
     "condicoes": { "patrimonio": { "min": 1500000 } },
-    "peso": 160,
+    "peso": 2600,
     "texto": "Um corretor de botina e caminhonete oferece uma fazenda no [oeste da Bahia|Mato Grosso|Tocantins|sul do Pará]: [soja|gado|café], porteira fechada, \"negócio de pai para filho\". O preço é quase tudo o que você tem.",
     "resumo": "recebeu a oferta de uma fazenda",
     "escolhas": [
@@ -263,7 +263,7 @@
     ]
   },
   {
-    "id": "franquia", "peso": 98,
+    "id": "franquia", "peso": 1300,
     "idade": [28, 62],
     "condicoes": {
       "patrimonio": { "min": 300000 },
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "id": "moeda_digital", "peso": 190,
+    "id": "moeda_digital", "peso": 2500,
     "idade": [20, 60],
     "condicoes": { "patrimonio": { "min": 50000 } },
     "texto": "Um colega jura que uma moeda digital nova vai [multiplicar por dez|chegar à Lua|aposentar o dólar] até o fim do ano. Ele já comprou um carro com o lucro, segundo ele mesmo.",
@@ -353,7 +353,7 @@
     "id": "convite_do_luxo",
     "idade": [24, 70],
     "condicoes": { "padrao": "luxo", "semMarcas": ["aposentado"] },
-    "peso": 860,
+    "peso": 12000,
     "repetivel": true,
     "intervalo": 6,
     "valores": { "preco": 25000 },
@@ -391,7 +391,7 @@
     "onde": "qualquer",
     "idade": [26, 60],
     "condicoes": { "padrao": "simples", "renda": { "min": 60000 } },
-    "peso": 240,
+    "peso": 1700,
     "trechos": {
       "trecho_quem": [
         { "se": { "marcas": ["casado"] }, "texto": "Na janta, a família" },

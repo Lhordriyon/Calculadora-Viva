@@ -210,6 +210,8 @@ const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefine
 
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
 const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga',
+  // O advogado liga no ano seguinte ao do testamento, e o bicho não vive muito (I-509).
+  'o_bicho_herdeiro',
   // O fundo que existe desde o nascimento abre aos 21 (familia.ts › regraDoFundo).
   'fundo_da_familia',
   // A nave que alguém pagou parte no dia: de cada cinco lançamentos, dois ficavam na fila até a morte de quem pagou (I-507).
@@ -333,7 +335,8 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //      e quem tinha um império cabia na capa da revista em 33 vidas sem que ela viesse em nenhuma.
   const cede = (e.historico[0]?.ano ?? e.ano) <= e.ano - SEM_RARA_HA_MUITO && !raraHaPouco(e, c, SEM_RARA_HA_MUITO);
   if (!raraHaPouco(e, c) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !(daEscolha(e, a) && (!cede || a.desde !== undefined)) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
-    const raras = candidatosDe(daIdade.filter(ehRara), e, memoria, 'diretor', () => true)
+    // A que uma pessoa traz também: o processo da rival e o formulário da filha perdiam o ano para a fila (I-509).
+    const raras = [...candidatosDe(daIdade.filter(ehRara), e, memoria, 'diretor', () => true), ...dePersonagens.filter((x) => (x.s.peso ?? 1) >= PESO_DE_RARA)]
       .filter((x) => !lidaHaPouco(memoria, x.s.id))
       // O peso das cenas de época foi medido entre elas: diante das outras raras, todas pesam igual.
       .map((x) => (deOutraEpoca(x.s) ? { ...x, saliencia: Math.max(x.saliencia, PESO_DE_RARA) } : x));
@@ -359,6 +362,13 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if (e.idade >= 20 && !((e.entidades['eu']?.n['rastro'] ?? 0) > 0) && !tentadoHaPouco(e, c) && nadaSePerde(e, c) && aleatorio(e.rng) < VEZ_DA_TENTACAO) {
     const tentam = candidatosDe(daIdade.filter((s) => tentacoes(c).has(s.id)), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (tentam.length > 0) return sortearPorSaliencia(e, tentam);
+  }
+  // 0c''''''. O mundo tem a vez dele, antes do que a fila marcou sem ninguém escolher (I-509): numa vida adulta de 54 anos, 23 eram de cena marcada
+  // e só um era do mundo, com seiscentas cenas disputando aquele ano. O que quem joga escolheu, o que tem data e o que não aguenta esperar vêm antes.
+  if (mundoEsperando(e, c, AGON.mundoNaoEspera) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !(daEscolha(e, a) && a.desde === undefined) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))
+    && candidatosDe(daIdade.filter((s) => s.marco), e, memoria, 'diretor', () => true).length === 0) {
+    const mundo = candidatosDe(daIdade.filter(doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (mundo.length > 0) return sortearPorSaliencia(e, mundo);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
   // O mundo que esperou demais só toma a vez da história que a fila já adiou: a que cai hoje cai hoje.
@@ -463,9 +473,11 @@ function negocioHaPouco(e: EstadoVida, c: Conteudo): boolean {
   return true;
 }
 
+/** O primeiro encontro e o telefonema de longe chegam a quase toda vida por regra própria: não contam como a vez do mundo (I-509). */
+const DE_TODA_VIDA: ReadonlySet<string> = new Set(['namoro', 'telefone_de_longe']);
 /** A cena do mundo: o evento que não tem data, situação nem hábito por trás, com ou sem alguém da vida no papel. A pessoa que age por conta própria (`npc`) tem a vez dela. */
 const doMundo = (s: Storylet): boolean =>
-  !doOficio(s) && !s.marco && !s.apenasAgendado && !s.cobra && s.situacao === undefined && (s.tipo === undefined || s.tipo === 'evento') && s.condicoes?.['pais.eleicao'] !== true;
+  !DE_TODA_VIDA.has(s.id) && !doOficio(s) && !s.marco && !s.apenasAgendado && !s.cobra && s.situacao === undefined && (s.tipo === undefined || s.tipo === 'evento') && s.condicoes?.['pais.eleicao'] !== true;
 
 /**
  * O mundo também tem vez (I-469): depois de `AGON.mundoEspera` anos adultos sem uma cena dele, o próximo ano sem data

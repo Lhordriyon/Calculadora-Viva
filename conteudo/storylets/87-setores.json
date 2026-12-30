@@ -3,7 +3,7 @@
     "id": "hospital_sem_insumo",
     "idade": [22, 64],
     "condicoes": { "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 4000,
+    "peso": 500,
     "texto": "Na crise, o hospital ficou sem luva, sem gaze e sem metade da equipe. A diretoria pede \"criatividade\"; o paciente do leito 7 pede água.",
     "resumo": "trabalhou num hospital sem insumos na crise",
     "escolhas": [
@@ -195,7 +195,7 @@
     "id": "layoff_por_email",
     "idade": [22, 64],
     "condicoes": { "setor": "tecnologia", "tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 890,
+    "peso": 12000,
     "texto": "Às quatro da manhã, o e-mail da sede: \"layoff global\". Metade do time sumiu do chat antes do café; a outra metade espera a sua vez em silêncio.",
     "resumo": "viveu um layoff global na tecnologia",
     "escolhas": [
@@ -298,7 +298,7 @@
     "id": "shows_cancelados",
     "idade": [20, 64],
     "condicoes": { "carreira": ["cantor", "ator"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 4000,
+    "peso": 500,
     "texto": "Na crise, os shows foram cancelados, os editais encolheram e os clientes de frila sumiram. A agenda de trabalho ficou parecendo agenda de férias.",
     "resumo": "viu o trabalho de cultura sumir na crise",
     "escolhas": [
@@ -329,7 +329,7 @@
   },
   {
     "id": "gorjeta_boa",
-    "peso": 8400,
+    "peso": 400,
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["garcom", "cozinheiro", "chef"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
     "repetivel": true,
@@ -406,7 +406,7 @@
     "id": "clinica_particular_contrata",
     "idade": [22, 64],
     "condicoes": { "carreira": ["tecnico_enfermagem", "enfermeiro", "medico"], "nivel": { "max": 2 }, "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 4000,
+    "peso": 500,
     "texto": "Com a economia aquecida, uma rede de clínicas particulares está contratando e paga o dobro do hospital. A consulta lá dura doze minutos, com cronômetro.",
     "resumo": "foi chamad{o|a} para trabalhar numa rede de clínicas particulares",
     "escolhas": [
@@ -523,7 +523,7 @@
     "id": "frete_sumiu",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["motorista_app", "entregador"], "nivel": { "max": 1 }, "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 15000,
+    "peso": 9000,
     "trechos": {
       "de_quem": [
         { "se": { "carreira": ["entregador"] }, "texto": "[A moto parada custa mais que a moto andando.|A fila de entregadores na porta da lanchonete dobrou, e os pedidos não.]" },
@@ -573,7 +573,7 @@
       "marcas": ["pais.expansao"],
       "renda": { "min": 30000 }
     },
-    "peso": 1000,
+    "peso": 12000,
     "texto": "A empresa em que você trabalha foi comprada por um grupo estrangeiro, e as opções de ações que vinham no contrato viraram dinheiro de verdade. O grupo de mensagens do time virou uma festa de figurinhas.",
     "resumo": "viu as ações da empresa virarem dinheiro",
     "escolhas": [
@@ -606,7 +606,7 @@
     "id": "festival_lotado",
     "idade": [20, 64],
     "condicoes": { "carreira": ["cantor"], "semMarcas": ["aposentado"], "marcas": ["pais.expansao"] },
-    "peso": 15000,
+    "peso": 9000,
     "texto": "Com o país crescendo, todo festival quer atração. Você foi chamad{o|a} para [um festival de inverno na serra|uma turnê pelo interior|abrir o show de uma banda famosa] e o telefone não para.",
     "resumo": "teve a agenda cheia de shows na expansão",
     "escolhas": [
@@ -648,7 +648,7 @@
     "id": "clientes_sumiram",
     "idade": [18, 64],
     "condicoes": { "patrimonio": { "max": 20000000 }, "carreira": ["garcom", "cozinheiro", "chef", "cabeleireiro", "mecanico"], "semMarcas": ["aposentado"], "algumaMarca": ["pais.recessao", "pais.crise"] },
-    "peso": 7500,
+    "peso": 350,
     "trechos": {
       "onde": [
         { "se": { "carreira": ["cabeleireiro"] }, "texto": "o salão" },

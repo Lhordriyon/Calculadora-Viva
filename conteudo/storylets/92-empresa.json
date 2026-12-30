@@ -459,7 +459,7 @@
       "marcaHa": [{ "marca": "empresa.fundada", "min": 10, "max": 12 }],
       "empresa.valor": { "min": 300000 }
     },
-    "peso": 1100,
+    "peso": 400,
     "texto": "{empresa:O|A} {empresa} fez dez anos. [Teve bolo com o logotipo.|A equipe gravou um vídeo com depoimentos.|Um cliente antigo mandou flores.] Hoje vale {empresa.valor}. {equipe}",
     "resumo": "comemorou dez anos da própria empresa",
     "escolhas": [
@@ -618,7 +618,7 @@
       "empresa.tracao": { "min": 8 },
       "marcas": ["pais.expansao"]
     },
-    "peso": 730,
+    "peso": 440,
     "texto": "Com o país crescendo, {empresa:o|a} {empresa} pode [abrir filial em outra capital|começar a exportar|comprar a concorrente pequena do bairro]. Precisa de dinheiro e de coragem, nessa ordem.",
     "resumo": "teve a chance de expandir a empresa na economia aquecida",
     "escolhas": [

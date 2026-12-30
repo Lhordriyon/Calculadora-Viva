@@ -553,7 +553,7 @@
   },
   {
     "id": "teste_por_indicacao",
-    "peso": 15000,
+    "peso": 13000,
     "idade": [16, 24],
     "condicoes": { "marcas": ["filho_de_famoso"], "carreira": "" },
     "texto": "Uma diretora de elenco liga: tem um papel na próxima novela, e o seu sobrenome ajuda muito. Os colegas de teatro que fazem teste há anos ficaram sabendo.",
@@ -769,7 +769,7 @@
     ]
   },
   {
-    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 2500,
+    "id": "assumir_a_fazenda", "situacao": "negocio", "peso": 15000,
     "ator": ["mae", "pai"],
     "idade": [20, 40],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"], "empresa.valor": false },
@@ -881,7 +881,7 @@
   },
   {
     "id": "naturalizacao",
-    "peso": 2300,
+    "peso": 9000,
     "idade": [16, 30],
     "condicoes": { "marcas": ["filho_de_imigrantes"] },
     "texto": "Os papéis da naturalização dos seus pais finalmente saíram. A cerimônia é sexta-feira, com hino e bandeira, e a família quer você lá de roupa nova.",
@@ -963,7 +963,7 @@
         }
       }
     ],
-    "peso": 6700
+    "peso": 15000
   },
   {
     "id": "anos_depois_do_poder",
@@ -1046,7 +1046,7 @@
   {
     "id": "acusado_de_nepotismo",
     "idade": [18, 60],
-    "peso": 10000,
+    "peso": 15000,
     "condicoes": { "marcas": ["nepotismo"], "fama": { "min": 15 } },
     "texto": "Uma reportagem lista todos os papéis, vagas e contratos que você conseguiu por causa do sobrenome. A hashtag está em primeiro lugar.",
     "resumo": "foi acusad{o|a} de nepotismo",

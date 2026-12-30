@@ -38,7 +38,7 @@
     ]
   },
   {
-    "id": "amor_proposta_fora",
+    "id": "amor_proposta_fora", "peso": 11,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 60],
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "id": "amor_sempre_trabalhando", "peso": 3,
+    "id": "amor_sempre_trabalhando", "peso": 37,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -211,7 +211,7 @@
   },
   {
     "id": "amor_quadro_de_tarefas",
-    "emCasa": true, "peso": 4,
+    "emCasa": true, "peso": 25,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -259,7 +259,7 @@
     "efeitos": { "dinheiro": 3000, "ator.vinculo": 4, "felicidade": 1 }
   },
   {
-    "id": "amor_viaja_demais",
+    "id": "amor_viaja_demais", "peso": 3.8,
     "tensao": 2, "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 75],
@@ -314,7 +314,7 @@
     ]
   },
   {
-    "id": "filho_briga_na_escola", "peso": 4,
+    "id": "filho_briga_na_escola", "peso": 240,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -355,7 +355,7 @@
     ]
   },
   {
-    "id": "filho_passou_longe",
+    "id": "filho_passou_longe", "peso": 180,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [34, 75],
@@ -402,7 +402,7 @@
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [40, 85],
-    "peso": 18,
+    "peso": 15000,
     "condicoes": {
       "marcas": ["pai_mae"],
       "ator.idade": { "min": 22, "max": 45 },
@@ -527,7 +527,7 @@
     "id": "filho_foi_embora",
     "tipo": "npc",
     "ator": ["filho"],
-    "peso": 40, "idade": [45, 95],
+    "peso": 12000, "idade": [45, 95],
     "condicoes": { "marcas": ["pai_mae"], "ator.idade": { "min": 21 }, "ator.traco": ["ausente", "ambicioso", "trabalhador"] },
     "texto": "{ator} se mudou para outro país e manda foto de neve, de mercado caro e de um apartamento do tamanho do seu banheiro.",
     "resumo": "viu {ator} ir morar fora do país",
@@ -578,10 +578,10 @@
         }
       }
     ],
-    "peso": 900
+    "peso": 15000
   },
   {
-    "id": "filho_primeiro_salario",
+    "id": "filho_primeiro_salario", "peso": 19,
     "perto": true,
     "tipo": "npc",
     "ator": ["filho"],
@@ -607,7 +607,7 @@
       "ator.traco": ["mao_fechada", "ambicioso", "rigido"],
       "semMarcas": ["investidor"]
     },
-    "peso": 40,
+    "peso": 8700,
     "texto": "{ator} mandou uma planilha \"para a sua velhice\": quanto investir, onde, e uma aba chamada \"pare de comprar coisa na TV\".",
     "resumo": "recebeu de {ator} um plano para a velhice",
     "escolhas": [

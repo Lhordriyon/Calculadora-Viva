@@ -1713,7 +1713,7 @@
       22,
       45
     ],
-    "peso": 2100,
+    "peso": 9000,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1786,7 +1786,7 @@
       22,
       60
     ],
-    "peso": 2500,
+    "peso": 12000,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1862,7 +1862,7 @@
       23,
       60
     ],
-    "peso": 1400,
+    "peso": 9800,
     "tensao": 2,
     "condicoes": {
       "marcas": [
@@ -1944,7 +1944,7 @@
       34,
       70
     ],
-    "peso": 44,
+    "peso": 450,
     "tensao": 2,
     "condicoes": {
       "marcaHa": [

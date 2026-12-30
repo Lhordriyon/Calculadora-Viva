@@ -1,6 +1,6 @@
 [
   {
-    "id": "oferece_ajuda",
+    "id": "oferece_ajuda", "peso": 29,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amor"],
     "idade": [18, 75],
@@ -44,7 +44,7 @@
     "ator": ["mae", "pai"],
     "preferir": "+ator.dinheiro",
     "idade": [18, 34],
-    "peso": 40,
+    "peso": 15000,
     "condicoes": { "ator.dinheiro": { "min": 300000 }, "patrimonio": { "max": 5000 }, "ator.vinculo": { "min": 30 }, "algumaMarca": ["privacao", "nome_sujo", "sorriso_fechado"], "semMarcas": ["ator.rompido", "ator.ausente"] },
     "tensao": 2,
     "afinidade": "ajuda",
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "id": "nega_ajuda",
+    "id": "nega_ajuda", "peso": 2.5,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],
@@ -224,7 +224,7 @@
   },
   {
     "id": "passou_mal_de_novo",
-    "onde": "qualquer", "peso": 10,
+    "onde": "qualquer", "peso": 160,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
     "idade": [16, 90],
@@ -422,7 +422,7 @@
     ]
   },
   {
-    "id": "parcela_da_tv", "peso": 5,
+    "id": "parcela_da_tv", "peso": 240,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [18, 70],
@@ -499,7 +499,7 @@
   {
     "id": "reconciliacao", "comRompido": true,
     "onde": "qualquer",
-    "peso": 5,
+    "peso": 49,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [25, 75],
@@ -584,7 +584,7 @@
     ]
   },
   {
-    "id": "padrinho_casamento", "peso": 4,
+    "id": "padrinho_casamento", "peso": 100,
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [23, 42],
@@ -611,7 +611,7 @@
     ]
   },
   {
-    "id": "amigo_em_apuros", "comRompido": true,
+    "id": "amigo_em_apuros", "peso": 6, "comRompido": true,
     "emCasa": true,
     "perto": true,
     "escala": { "referencia": 300000, "teto": 200000 },
@@ -694,7 +694,7 @@
     }
   },
   {
-    "id": "amigo_lembra_zoeira",
+    "id": "amigo_lembra_zoeira", "peso": 48,
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [15, 40],
@@ -719,7 +719,7 @@
     ]
   },
   {
-    "id": "pais_aposentados", "peso": 3,
+    "id": "pais_aposentados", "peso": 50,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["mae", "pai"],
@@ -819,7 +819,7 @@
     ]
   },
   {
-    "id": "briga_de_casal", "peso": 2,
+    "id": "briga_de_casal", "peso": 51,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -865,7 +865,7 @@
     ]
   },
   {
-    "id": "fim_do_amor",
+    "id": "fim_do_amor", "peso": 24,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -912,7 +912,7 @@
     "efeitos": { "felicidade": 2.5, "amor.vinculo": 4 }
   },
   {
-    "id": "filho_adolescente_porta", "perto": true, "peso": 4,
+    "id": "filho_adolescente_porta", "perto": true, "peso": 84,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["filho"],
@@ -940,7 +940,7 @@
     ]
   },
   {
-    "id": "filho_pede_ajuda", "peso": 7,
+    "id": "filho_pede_ajuda", "peso": 3200,
     "tipo": "npc",
     "ator": ["filho"],
     "idade": [40, 95],
@@ -1002,7 +1002,7 @@
     "ator": ["filho"],
     "idade": [50, 110],
     "condicoes": { "marcas": ["pai_mae"], "ator.vinculo": { "max": 45 } },
-    "peso": 48,
+    "peso": 15000,
     "texto": "{ator} quase não liga. As visitas viraram mensagens; as mensagens viraram figurinhas de bom-dia.",
     "resumo": "ficou longe de {ator}",
     "escolhas": [
@@ -1029,7 +1029,7 @@
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["pet"],
-    "peso": 24, "idade": [8, 100],
+    "peso": 9000, "idade": [8, 100],
     "condicoes": { "pet.idade": { "min": 9 }, "pet.saude": { "max": 70 } },
     "texto": "{pet} está velhinh{pet:o|a}: [dorme o dia inteiro|não sobe mais no sofá|late para a porta sem ninguém]. O veterinário falou em remédio para a vida toda.",
     "resumo": "{ator.quem} envelheceu",

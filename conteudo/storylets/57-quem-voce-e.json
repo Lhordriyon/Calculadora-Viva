@@ -1,6 +1,6 @@
 [
   {
-    "id": "vontade_ver_o_mar",
+    "id": "vontade_ver_o_mar", "peso": 1.1,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
@@ -39,7 +39,7 @@
     "efeitos": { "dinheiro": -350, "ator.vinculo": 10, "ator.magoa": -6, "felicidade": 3, "removerMarcas": ["ator.quer_o_mar"] }
   },
   {
-    "id": "vontade_voltar_a_terra",
+    "id": "vontade_voltar_a_terra", "peso": 2.5,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
@@ -87,7 +87,7 @@
     ]
   },
   {
-    "id": "amor_quer_casar",
+    "id": "amor_quer_casar", "peso": 1.6,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -146,7 +146,7 @@
     ]
   },
   {
-    "id": "cobranca_do_casamento",
+    "id": "cobranca_do_casamento", "peso": 12,
     "onde": "qualquer",
     "tipo": "npc",
     "ator": ["amor"],
@@ -186,7 +186,7 @@
     ]
   },
   {
-    "id": "cobranca_do_filho",
+    "id": "cobranca_do_filho", "peso": 8200,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 60],
@@ -261,7 +261,7 @@
     "efeitos": { "dinheiro": -250, "felicidade": 3, "ator.vinculo": 10, "personagens": ["pet"], "removerMarcas": ["ator.quer_um_bicho"] }
   },
   {
-    "id": "vontade_casa_propria",
+    "id": "vontade_casa_propria", "peso": 240,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["filho"],
@@ -289,7 +289,7 @@
     "efeitos": { "transferir": { "de": "eu", "para": "ator", "fracao": 0.2, "max": 120000 }, "ator.vinculo": 12, "ator.magoa": -10, "felicidade": 3, "removerMarcas": ["ator.quer_a_casa"] }
   },
   {
-    "id": "vontade_viagem_com_amigo",
+    "id": "vontade_viagem_com_amigo", "peso": 6.2,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["amigo"],
@@ -316,7 +316,7 @@
     "efeitos": { "dinheiro": -2500, "ator.vinculo": 12, "ator.magoa": -8, "felicidade": 4, "removerMarcas": ["ator.quer_a_viagem"] }
   },
   {
-    "id": "vontade_festa_de_80",
+    "id": "vontade_festa_de_80", "peso": 1800,
     "tensao": 2,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
@@ -434,7 +434,7 @@
     ]
   },
   {
-    "id": "so_aparece_por_dinheiro",
+    "id": "so_aparece_por_dinheiro", "peso": 3,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "irmao"],
     "idade": [18, 90],
@@ -473,7 +473,7 @@
     ]
   },
   {
-    "id": "amigo_pede_de_novo",
+    "id": "amigo_pede_de_novo", "peso": 1.3,
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [20, 85],
@@ -636,7 +636,7 @@
     ]
   },
   {
-    "id": "jantar_esfriou",
+    "id": "jantar_esfriou", "peso": 4,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 80],
@@ -830,11 +830,11 @@
     "efeitos": { "felicidade": 2, "ator.vinculo": 3 }
   },
   {
-    "id": "as_criancas_perguntam", "peso": 300,
+    "id": "as_criancas_perguntam", "peso": 1900,
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [22, 80],
-    "condicoes": { "ator.visao": "longe_dos_filhos", "marcas": ["namoro", "pai_mae"], "filho.vivo": true, "filho.idade": { "max": 17 } },
+    "condicoes": { "ator.visao": ["longe_dos_filhos", "casado_com_o_trabalho"], "marcas": ["namoro", "pai_mae"], "filho.vivo": true, "filho.idade": { "min": 3, "max": 17 } },
     "tensao": 2,
     "repetivel": true,
     "intervalo": 5,
@@ -869,7 +869,7 @@
     ]
   },
   {
-    "id": "esperou_por_voce",
+    "id": "esperou_por_voce", "peso": 4.9,
     "cadaUm": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "amor", "filho"],
@@ -918,7 +918,7 @@
     "ator": ["amor"],
     "idade": [18, 95],
     "condicoes": { "marcas": ["namoro"], "ator.magoa": { "min": 45 } },
-    "peso": 600,
+    "peso": 800,
     "tensao": 3,
     "repetivel": true,
     "intervalo": 4,

@@ -106,7 +106,7 @@
     }
   },
   {
-    "id": "cobra_voce", "comRompido": true,
+    "id": "cobra_voce", "peso": 18, "comRompido": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "irmao", "amigo"],
     "idade": [18, 110],
@@ -152,7 +152,7 @@
     "id": "devedor_some", "comRompido": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "irmao", "amigo", "filho"],
-    "peso": 900, "idade": [18, 110],
+    "peso": 15000, "idade": [18, 110],
     "condicoes": { "ator.te_deve": { "min": 1 }, "ator.atraso_da_divida": { "min": 2 } },
     "trechos": {
       "sumico": [

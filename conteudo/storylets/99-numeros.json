@@ -2,7 +2,7 @@
   {
     "id": "pib_recorde",
     "idade": [20, 70],
-    "peso": 1300,
+    "peso": 12000,
     "condicoes": { "pais.pib": { "min": 2.0e13 }, "pais.crescimento": { "min": 2.5 }, "eu.tem_chefe": { "min": 1 }, "semMarcas": ["aposentado"] },
     "repetivel": true,
     "intervalo": 15,
@@ -50,7 +50,7 @@
   },
   {
     "id": "desigualdade_no_jornal",
-    "peso": 110,
+    "peso": 350,
     "idade": [16, 95],
     "condicoes": { "pais.gini": { "min": 0.55 } },
     "repetivel": true,
@@ -83,7 +83,7 @@
   },
   {
     "id": "idh_muito_alto",
-    "peso": 140,
+    "peso": 2500,
     "idade": [20, 95],
     "condicoes": { "pais.idh": { "min": 0.82 } },
     "texto": "Saiu o relatório da ONU: o Brasil tem IDH de {pais.idh} e entrou no clube dos países de desenvolvimento humano muito alto. O posto do bairro tem médico, e a escola, professor de física.",
@@ -152,7 +152,7 @@
   },
   {
     "id": "pais_envelhece",
-    "peso": 75,
+    "peso": 1600,
     "idade": [40, 95],
     "condicoes": { "pais.populacao": { "max": 2.08e8 } },
     "texto": "O censo confirmou: o Brasil encolheu para {pais.populacao} de habitantes. Nasce menos gente do que morre, a escola do bairro fechou e no lugar abriu uma clínica de fisioterapia.",

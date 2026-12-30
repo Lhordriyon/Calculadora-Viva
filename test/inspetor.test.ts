@@ -107,7 +107,7 @@ describe('o que o Observatório achou e foi consertado', () => {
     apresentarStorylet(e, c.porId.get('demissao')!, undefined, 'diretor', []);
     expect(e.pendente!.opcoes[0]!.texto).toMatch(/R\$/);
     apresentarStorylet(e, c.porId.get('salario_parcelado')!, undefined, 'diretor', []);
-    expect(e.pendente!.opcoes[0]!.texto).toMatch(/fica devendo R\$/);
+    expect(e.pendente!.opcoes.find((x) => !x.fora)!.texto).toMatch(/R\$ 10 mil, financiado/);
   });
 
   it('a mesma ideia não se testa duas vezes na vida', () => {

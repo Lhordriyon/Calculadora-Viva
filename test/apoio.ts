@@ -39,11 +39,13 @@ export function viverAteOFim(e: EstadoVida, c: Conteudo, semente = 1, estrategia
 
 /** A cena que o diretor escolhe quando a marcada chega a ter a vez: depois de um ano de fila, ela pode esperar um ano (I-387), nunca sumir. */
 export function quandoTiverVez(e: EstadoVida, c: Conteudo, evento: string): Candidato | null {
-  const hoje = escolherDoAno(e, c, undefined, []);
-  if (hoje?.s.id === evento || !e.agenda.some((a) => a.evento === evento)) return hoje;
-  // A que passou na frente já veio: no ano seguinte ela não disputa a vez de novo.
-  if (hoje) e.vistos[hoje.s.id] = [...(e.vistos[hoje.s.id] ?? []), e.idade];
-  e.ano += 1;
-  e.idade += 1;
-  return escolherDoAno(e, c, undefined, []);
+  // Uma cena rara e a vez do mundo podem passar na frente, cada uma num ano; no terceiro, a marcada vem.
+  for (let ano = 0; ; ano++) {
+    const hoje = escolherDoAno(e, c, undefined, []);
+    if (hoje?.s.id === evento || ano === 2 || !e.agenda.some((a) => a.evento === evento)) return hoje;
+    // A que passou na frente já veio: no ano seguinte ela não disputa a vez de novo.
+    if (hoje) e.vistos[hoje.s.id] = [...(e.vistos[hoje.s.id] ?? []), e.idade];
+    e.ano += 1;
+    e.idade += 1;
+  }
 }

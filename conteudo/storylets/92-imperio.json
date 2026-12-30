@@ -449,7 +449,7 @@
   {
     "id": "tudo_pela_sua_mesa", "situacao": "negocio",
     "idade": [35, 90],
-    "peso": 1900,
+    "peso": 660,
     "condicoes": { "empresa.dependencia": { "min": 75 }, "empresa.valor": { "min": 2000000 } },
     "texto": "N{empresa:o|a} {empresa}, tudo passa pela sua mesa: a compra de clipes, a cor do logotipo, o nome do cachorro da recepção. O médico pediu um exame, e a sua agenda não tem espaço até março.",
     "resumo": "percebeu que tudo na própria empresa passava pela sua mesa",

@@ -66,7 +66,7 @@
       "rival"
     ],
     "afinidade": "ajuda",
-    "peso": 4,
+    "peso": 870,
     "idade": [
       18,
       95
@@ -216,7 +216,7 @@
       "rival"
     ],
     "afinidade": "ajuda",
-    "peso": 7,
+    "peso": 12000,
     "idade": [
       18,
       95
@@ -283,7 +283,7 @@
       "rival"
     ],
     "afinidade": "briga",
-    "peso": 3,
+    "peso": 110,
     "idade": [
       18,
       95
@@ -348,7 +348,7 @@
       "rival"
     ],
     "afinidade": "briga",
-    "peso": 72,
+    "peso": 15000,
     "idade": [
       18,
       95
@@ -427,7 +427,7 @@
       "rival"
     ],
     "afinidade": "ajuda",
-    "peso": 5,
+    "peso": 1100,
     "tensao": 2,
     "idade": [
       18,
@@ -493,7 +493,7 @@
     "ator": [
       "rival"
     ],
-    "peso": 2,
+    "peso": 69,
     "idade": [
       22,
       95

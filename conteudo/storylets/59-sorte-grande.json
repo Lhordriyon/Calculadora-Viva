@@ -8,7 +8,7 @@
       "eu.fama": { "min": 12 },
       "semMarcas": ["sorte_grande"]
     },
-    "peso": 1400,
+    "peso": 12000,
     "texto": "A sorte grande chegou no intervalo de um ensaio. A atração do domingo perdeu o voo. A produtora viu um vídeo seu, reconheceu você no corredor e ofereceu oito minutos em rede nacional.",
     "resumo": "teve oito minutos na TV de domingo",
     "escolhas": [
@@ -99,7 +99,7 @@
       "eu.popularidade": { "min": 40 },
       "semMarcas": ["sorte_grande"]
     },
-    "peso": 1000,
+    "peso": 12000,
     "texto": "A sorte grande ligou a cobrar. O programa que vai ouvir os eleitores do país perdeu um convidado. Seu nome foi o mais pedido na enquete da cidade. O carro da TV já está na porta do gabinete.",
     "resumo": "recebeu o convite para o programa dos eleitores",
     "escolhas": [
