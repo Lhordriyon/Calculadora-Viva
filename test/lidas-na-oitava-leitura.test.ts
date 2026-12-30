@@ -25,7 +25,7 @@ describe('quem está sem trabalho', () => {
   it('não passa dez anos parado sem que a vida pergunte', () => {
     let longas = 0;
     let adultas = 0;
-    for (let s = 1; s <= 80; s++) {
+    for (let s = 1; s <= 320; s++) {
       const e = nascer(c, { semente: s * 17, ano: 2026 });
       const r = criarRng(s);
       let seguidos = 0;
@@ -42,9 +42,10 @@ describe('quem está sem trabalho', () => {
       adultas++;
       if (maior >= 10) longas++;
     }
-    expect(adultas).toBeGreaterThan(50);
+    // Trezentas vidas: em oitenta, uma vida a mais já passava do limite (medido em 630: 1,1%).
+    expect(adultas).toBeGreaterThan(200);
     expect(longas / adultas).toBeLessThan(0.02);
-  });
+  }, 180_000);
 
   it('com diploma, pode voltar à própria área', () => {
     const e = comIdade(5, 35);

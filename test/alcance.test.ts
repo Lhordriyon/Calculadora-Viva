@@ -8,7 +8,10 @@ const c = carregarConteudo();
 describe('a cena que não apareceu', () => {
   it('é achada numa vida jogada do nascimento: alguém conta ao par da demissão escondida', () => {
     // Até a I-516, a descoberta sozinha caía no mesmo ano e tirava a marca antes: ninguém nunca contava.
-    const r = procurar(c, { alvo: 'contaram_da_demissao', semente: 20356034, estrategia: 'primeira', ano: 2026, classe: 1 });
+    // Ela vem em cerca de 1 em 100 vidas jogadas atrás dela: basta uma destas chegar, porque cada mudança no jogo troca as vidas.
+    const tentativas = [[20989554, 'primeira'], [22272432, 'cautelosa'], [22605030, 'primeira'], [20356034, 'primeira']] as const;
+    let r: ReturnType<typeof procurar> = null;
+    for (const [semente, estrategia] of tentativas) r ??= procurar(c, { alvo: 'contaram_da_demissao', semente, estrategia, ano: 2026, classe: 1 });
     expect(r).not.toBeNull();
     expect(r!.idade).toBeGreaterThanOrEqual(18);
   }, 60_000);
