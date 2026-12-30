@@ -1,10 +1,46 @@
 [
   {
-    "id": "fundo_da_familia",
-    "tipo": "npc",
+    "id": "a_doacao_em_vida",
+    "marco": true,
     "ator": ["mae", "pai"],
     "preferir": "+ator.dinheiro",
-    "idade": [18, 26],
+    "idade": [30, 55],
+    "condicoes": { "classe_origem": { "min": 4 }, "ator.idade": { "min": 60 }, "ator.dinheiro": { "min": 5000000 }, "semMarcas": ["ator.rompido", "ator.ausente"] },
+    "texto": "{ator.quem} marcou hora no cartório para passar uma parte do que tem para o seu nome ainda em vida. [\"Inventário é briga com firma reconhecida\", disse.|Levou a própria caneta, por desconfiança das do cartório.|Chegou quarenta minutos antes, com uma pasta de elástico.]",
+    "resumo": "ouviu {ator.quem} propor a doação em vida",
+    "escolhas": [
+      {
+        "texto": "Assinar a parte que {ator:ele|ela} propôs",
+        "resumo": "recebeu em vida uma parte da herança de {ator.quem}",
+        "efeitos": { "transferir": { "de": "ator", "para": "eu", "fracao": 0.2 } },
+        "resultado": {
+          "texto": "O tabelião leu tudo em voz alta, sem respirar. {transferido} mudaram de nome. {ator.quem} guardou o resto e a caneta.",
+          "efeitos": { "felicidade": 3, "ator.vinculo": 3 }
+        }
+      },
+      {
+        "texto": "Pedir a sua parte inteira agora",
+        "resumo": "pediu a herança inteira a {ator.quem} ainda em vida",
+        "efeitos": { "transferir": { "de": "ator", "para": "eu", "fracao": 0.45 } },
+        "resultado": {
+          "texto": "{ator.quem} assinou: {transferido}. Na saída, perguntou se você também queria o carro para ir embora. Você não soube se era piada.",
+          "efeitos": { "felicidade": -2, "ator.vinculo": -14, "ator.magoa": 10 }
+        }
+      },
+      {
+        "texto": "Dizer que não tem pressa",
+        "resumo": "recusou a doação em vida de {ator.quem}",
+        "resultado": {
+          "texto": "Vocês saíram do cartório sem assinar nada e foram almoçar. {ator.quem} pagou a conta e falou de você para o garçom.",
+          "efeitos": { "felicidade": 4, "ator.vinculo": 10 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "fundo_da_familia",
+    "apenasAgendado": true,
+    "ator": ["mae", "pai"],
     "condicoes": { "classe_origem": { "min": 5 }, "ator.dinheiro": { "min": 2000000 } },
     "tensao": 3,
     "texto": "{ator.quem} chamou você para uma reunião com o advogado da família: existe um fundo no seu nome desde que você nasceu. [O advogado fala em \"responsabilidade\" quatro vezes.|O contrato tem mais páginas que o seu livro favorito.|Tem café, água com gás e um silêncio de velório.]",

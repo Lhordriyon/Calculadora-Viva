@@ -219,7 +219,7 @@ export const ERIS = { memoria: 2, plano: 12, intervalo: 6, chance: 0.6 } as cons
 /** Doxa: o quanto a crença anda por ano, no máximo; o peso no voto; e o escândalo de quem joga, com os anos em que se lembra dele. */
 export const DOXA = { passo: 2, noVoto: 40, escandalo: 12, memoria: 8, cansou: 38, passou: 46, acredita: 62, entreNoticias: 6 } as const;
 /** Dike: a chance por ponto de rastro, o teto, o quanto ele cresce por ano, em quantos anos prescreve e o quanto se apaga depois. */
-export const DIKE = { porPonto: 0.004, teto: 0.35, cresce: 1.5, prescreve: 15, apaga: 8 } as const;
+export const DIKE = { porPonto: 0.004, teto: 0.35, cresce: 1.5, prescreve: 15, apaga: 8, rastroDoAviso: 14, avisa: 0.2 } as const;
 /** A chance de o corpo falhar: o quanto cada ano antes de 2026 soma (sem vacina, sem hospital perto) e a de cada época de lá em diante. */
 export const CORPO_DE_ANTES = 0.012;
 export const CORPO_NA_ERA = [1, 0.98, 0.88, 0.86, 0.82, 0.78] as const;
@@ -301,6 +301,8 @@ export const PRIVACAO_FELICIDADE = 2;
 /** Quando a doença de alguém vira notícia: o vínculo, os anos entre duas da mesma pessoa, a saúde que é sempre grave e quantos anos de doença fazem da alta uma notícia. */
 export const NOTICIA_DE_DOENCA = { vinculo: 45, intervalo: 8, grave: 35, cura: 2 } as const;
 
+/** A idade em que o fundo da família abre para quem nasceu nele. */
+export const IDADE_DO_FUNDO = 21;
 /** A mesada: a fortuna de quem paga, e até que idade (mais tarde, para quem ainda estuda). */
 export const MESADA = { fortuna: 400_000, ate: 25, ateCursando: 31 } as const;
 /** Com esta reserva, ninguém vive de bico nem recebe auxílio: vive do que tem. */
@@ -624,6 +626,9 @@ export const ENTRE_OFICIOS = 5;
 export const SEM_OFICIO_HA_MUITO = 8;
 /** No ano sem nada marcado, a chance de alguém bater na porta com um motivo e um pedido (demiurgo.ts). */
 export const VEZ_DE_QUEM_CHEGA = 0.1;
+/** A tentação pequena (o recibo falso, a carga barata) tem a vez em parte dos anos livres de quem está limpo, e não volta logo (I-506). */
+export const VEZ_DA_TENTACAO = 0.15;
+export const ENTRE_TENTACOES = 15;
 /** A chance de o ano ser da cena que lembra duas escolhas de quem joga (costumes.ts), quando há duas para lembrar (I-444). */
 export const VEZ_DO_COSTUME = 0.35;
 /** Quem tem empresa: depois destes anos sem uma história do negócio, ela passa na frente do que pode esperar. */

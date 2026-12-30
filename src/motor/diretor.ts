@@ -20,7 +20,7 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { AGON, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
+import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
   VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
@@ -179,11 +179,28 @@ function nadaSePerde(e: EstadoVida, c: Conteudo): boolean {
 /** O ano de que o prazo conta: o da causa. A demissão conta do ano dela: a do terceiro ano da crise saía da fila porque a crise era antiga. */
 const nasceuEm = (e: EstadoVida, a: ItemAgenda): number | undefined => (DESTE_ANO.has(a.evento) ? (a.desde ?? a.ano) : entradaDe(e, a.origem)?.ano);
 
+/** As cenas do dia a dia que oferecem um crime pequeno: sem profissão, cargo nem fortuna no meio, com uma resposta que deixa rastro. */
+const tentacoesCache = new WeakMap<Conteudo, ReadonlySet<string>>();
+function tentacoes(c: Conteudo): ReadonlySet<string> {
+  let v = tentacoesCache.get(c);
+  if (!v) {
+    const deixaRastro = (s: Storylet): boolean => (s.escolhas ?? []).some((x) => [x.resultado, x.sucesso, x.fracasso].some((r) => Number(r?.efeitos?.['eu.rastro'] ?? 0) > 0));
+    v = new Set(c.storylets.filter((s) => (s.tipo === undefined || s.tipo === 'evento') && !s.apenasAgendado && !s.condicoes?.carreira && !s.condicoes?.cargo && !s.id.startsWith('demiurgo_') && deixaRastro(s)).map((s) => s.id));
+    tentacoesCache.set(c, v);
+  }
+  return v;
+}
+const tentadoHaPouco = (e: EstadoVida, c: Conteudo): boolean => [...tentacoes(c)].some((id) => e.idade - (e.vistos[id]?.at(-1) ?? -Infinity) < ENTRE_TENTACOES);
+
 /** Há quantos anos a história marcada espera na fila, além do ano que era o dela. */
 const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefined ? 0 : e.ano - a.desde);
 
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
 const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga',
+  // O fundo que existe desde o nascimento abre aos 21 (familia.ts › regraDoFundo).
+  'fundo_da_familia',
+  // A nave que alguém pagou parte no dia: de cada cinco lançamentos, dois ficavam na fila até a morte de quem pagou (I-507).
+  'rumo_a_lua', 'chegada_em_marte', 'memorial_da_missao', 'mensagem_de_marte', 'barco_de_mudanca',
   // O segredo que chegou a quem não devia: a conversa é no ano em que contaram (I-503).
   'contaram_da_demissao', 'contaram_da_divida', 'contaram_da_festa', 'contaram_do_boletim', 'contaram_do_caso', 'contaram_do_esquema', 'contaram_do_exame', 'contaram_do_radio']);
 
@@ -316,6 +333,11 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if (e.idade >= 24 && !e.historico.some((h) => h.cobra && h.ano > e.ano - SEM_COSTUME_HA_MUITO) && nadaSePerde(e, c)) {
     const lembranca = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (lembranca.length > 0) return sortearPorSaliencia(e, lembranca);
+  }
+  // 0c'''''. A tentação é a porta da Dike: sem ela, só político tinha rastro, e a justiça não existia para gente comum (I-506).
+  if (e.idade >= 20 && !((e.entidades['eu']?.n['rastro'] ?? 0) > 0) && !tentadoHaPouco(e, c) && nadaSePerde(e, c) && aleatorio(e.rng) < VEZ_DA_TENTACAO) {
+    const tentam = candidatosDe(daIdade.filter((s) => tentacoes(c).has(s.id)), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (tentam.length > 0) return sortearPorSaliencia(e, tentam);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
   // O mundo que esperou demais só toma a vez da história que a fila já adiou: a que cai hoje cai hoje.

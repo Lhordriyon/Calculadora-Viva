@@ -45,6 +45,7 @@ import {
   CHANCE_DE_SAIR_DE_CASA,
   CHANCE_DO_REENCONTRO,
   IDADE_DA_CASA,
+  IDADE_DO_FUNDO,
   ANOS_REMORSO,
   ANOS_SEM_MESA,
   CONFIANCA_DA_FALTA,
@@ -983,6 +984,18 @@ export function regraDoAmor(e: EstadoVida, c: Conteudo): void {
 
 /** A última entrada em que o trabalho pagou melhor: é ela que dá para o aluguel. */
 const oQuePagaOAluguel = (e: EstadoVida): number | null => e.historico.findLast((h) => h.mudancas?.some((m) => m.c === 'eu.renda' && (m.d ?? 0) > 0))?.id ?? null;
+
+/**
+ * O fundo no seu nome "desde que você nasceu" abre aos 21 (I-507). Era sorteado: cinco em cada cem filhos de família muito
+ * rica o recebiam, e o herdeiro de um trilhão passava dos vinte aos quarenta e cinco sem ver um real da casa.
+ */
+export function regraDoFundo(e: EstadoVida, c: Conteudo): void {
+  if (e.idade !== IDADE_DO_FUNDO || (e.entidades['eu']!.n['classe_origem'] ?? 0) < 5 || !c.porId.has('fundo_da_familia') || e.vistos['fundo_da_familia']) return;
+  const quem = ['mae', 'pai']
+    .filter((p) => e.entidades[p] && e.entidades[p]!.vivo !== false && !e.entidades[p]!.q['ausente'] && !e.entidades[p]!.q['rompido'])
+    .sort((a, b) => (e.entidades[b]!.n['dinheiro'] ?? 0) - (e.entidades[a]!.n['dinheiro'] ?? 0))[0];
+  if (quem && (e.entidades[quem]!.n['dinheiro'] ?? 0) >= 2e6) e.agenda.push({ evento: 'fundo_da_familia', ano: e.ano, origem: null, ator: quem });
+}
 
 /**
  * Sair da casa dos pais tem hora (I-501): com o primeiro salário a conversa pode vir em qualquer ano, e aos 25 ela vem.

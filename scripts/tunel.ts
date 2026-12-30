@@ -107,6 +107,8 @@ const VIDAS_POR_LINHAGEM = Math.max(3, Math.round(JOGADORES / 12));
 // Metade dos jogadores por classe e estratégia (~500 vidas): com 200, a opção mais rara de uma jogada rara
 // (salvar o país, que pede crise e R$ 200 bilhões) saía 1 ou 2 vezes, e a reação dela às vezes morria por sorteio.
 const VIDAS_POR_FORTUNA = Math.max(3, Math.round(JOGADORES / 2));
+// O dobro para quem nasce trilionário: só ele manda gente a Marte, e com 250 vidas a resposta da colônia vinha uma ou duas vezes (I-507).
+const VIDAS_POR_TRILHAO = VIDAS_POR_FORTUNA * 2;
 // Dinastias: quando a vida acaba e há filho ou filha viva, a história continua com essa pessoa (até 5 gerações).
 const DINASTIAS = Math.max(4, Math.round(JOGADORES / 3));
 const MAX_GERACOES = 5;
@@ -141,7 +143,7 @@ c.mundo.linhagens.forEach((l) => {
 });
 for (const classe of [6, 7]) {
   ESTRATEGIAS.forEach((estrategia, s) => {
-    for (let k = 0; k < VIDAS_POR_FORTUNA; k++) fila.push({ t: { tipo: 'origem', semente: misturar(SEMENTE, 606, classe, s, k), estrategia, origem: { classe } }, como: { em: 'escolhida', classe, fortuna: true } });
+    for (let k = 0; k < (classe === 7 ? VIDAS_POR_TRILHAO : VIDAS_POR_FORTUNA); k++) fila.push({ t: { tipo: 'origem', semente: misturar(SEMENTE, 606, classe, s, k), estrategia, origem: { classe } }, como: { em: 'escolhida', classe, fortuna: true } });
   });
 }
 ESTRATEGIAS.forEach((estrategia, s) => {
@@ -1716,7 +1718,7 @@ for (const [nome, ok, detalhe] of portoes3) l(`| ${nome} | ${ok ? '✅' : '❌'}
 l();
 l('## Portões do incremento 5 (brincar de deus)');
 l();
-l(`${fortunas.length} vidas que nascem bilionárias ou trilionárias (${VIDAS_POR_FORTUNA} por classe e estratégia), além das sorteadas e das dinastias.`);
+l(`${fortunas.length} vidas que nascem bilionárias ou trilionárias (${VIDAS_POR_FORTUNA} e ${VIDAS_POR_TRILHAO} por estratégia), além das sorteadas e das dinastias.`);
 l();
 l('| Portão | Situação | Valor |');
 l('|---|---|---|');

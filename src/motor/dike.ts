@@ -10,6 +10,8 @@ import { aleatorio } from './rng.ts';
 import type { Entrada, EstadoVida, Mudanca } from './tipos.ts';
 
 export const INTIMACAO = 'a_intimacao';
+/** O aviso antes da intimação: quem já tem rastro para isso percebe que alguém está olhando, uma vez na vida (I-506). */
+export const AVISO = 'o_carro_branco_na_esquina';
 
 /** As entradas que deixaram rastro (as decisões, não o ano que passa) desde a última vez que ele foi a zero. */
 export function crimesDe(e: EstadoVida): { entrada: Entrada; peso: number }[] {
@@ -45,6 +47,9 @@ export function anoDoRastro(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     const maior = crimes.reduce((a, b) => (b.peso > a.peso ? b : a));
     e.agenda.push({ evento: INTIMACAO, ano: e.ano, origem: maior.entrada.id });
     return;
+  }
+  if (rastro >= DIKE.rastroDoAviso && e.idade >= 20 && !e.vistos[AVISO] && c.porId.has(AVISO) && !e.agenda.some((a) => a.evento === AVISO || a.evento === INTIMACAO) && aleatorio(e.rng) < DIKE.avisa) {
+    e.agenda.push({ evento: AVISO, ano: e.ano, origem: crimes.reduce((a, b) => (b.peso > a.peso ? b : a)).entrada.id });
   }
   somar(e, reg, 'eu', 'rastro', Math.min(100 - rastro, DIKE.cresce), 'rastro');
 }

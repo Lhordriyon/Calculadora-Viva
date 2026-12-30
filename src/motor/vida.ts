@@ -46,7 +46,7 @@ import { anoDoEco } from './eco.ts';
 import { anoDaImitacao } from './mimesis.ts';
 import { anoDaFaculdade } from './faculdade.ts';
 import { regraDoPoder } from './poder.ts';
-import { personagensAgem, regraDaCasa, regraDoAmor, regrasDosPersonagens } from './familia.ts';
+import { personagensAgem, regraDaCasa, regraDoAmor, regraDoFundo, regrasDosPersonagens } from './familia.ts';
 import { ganhar, lancar, perder, somar } from './livro.ts';
 import { morrer } from './morte.ts';
 import { anoDoLugar, anoDosGrandes, lugarAoNascer, marcosDoGrupo } from './lugar.ts';
@@ -399,6 +399,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   amor: (x) => {
     regraDoAmor(x.e, x.c);
     regraDaCasa(x.e, x.c);
+    regraDoFundo(x.e, x.c);
   },
   iniciativas: (x) => {
     x.dePersonagens = personagensAgem(x.e, x.c, x.memoria);
