@@ -68,7 +68,7 @@ export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, a
   return (
     <Folha id="titulo-menu" titulo="Menu" aoFechar={aoFechar}>
         {save.vida && (aoGraficos || aoMapa) && (
-          <div class="acoes ver-a-vida">
+          <div class="acoes">
             {aoGraficos && (
               <button class="botao secundario" type="button" onClick={aoGraficos}>
                 Gráficos da vida e do país

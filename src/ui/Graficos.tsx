@@ -3,7 +3,6 @@ import type { EstadoVida } from '../motor/tipos.ts';
 import { curva, DA_VIDA, DO_PAIS, escalaDe, marcasDeAno, type Curva, type Unidade } from './curvas.ts';
 import { Folha } from './Folha.tsx';
 import { anos, dinheiroCurto } from './formato.ts';
-import './graficos.css';
 
 const L = 320;
 const A = 96;
@@ -11,6 +10,8 @@ const A = 96;
 const numero = (v: number, casas = 1): string => v.toFixed(casas).replace('.', ',').replace(/^-/, '−');
 
 export function valorDito(v: number, unidade: Unidade): string {
+  // O resto da conta de trás para frente (−0,0001) é zero, e não "−R$ 0".
+  if (Math.abs(v) < (unidade === 'porcento' ? 0.05 : 0.5)) v = 0;
   return unidade === 'reais' ? dinheiroCurto(v) : unidade === 'pontos' ? String(Math.round(v)) : `${numero(v)}%`;
 }
 
@@ -33,7 +34,19 @@ function Grafico({ c, i, aoEscolher }: { c: Curva; i: number; aoEscolher: (i: nu
   const { min, max } = escalaDe(c);
   const x = (k: number): number => (n <= 1 ? L / 2 : (k / (n - 1)) * L);
   const y = (v: number): number => A - 4 - ((v - min) / (max - min)) * (A - 8);
-  const linha = c.pontos.map((p, k) => `${k === 0 ? 'M' : 'L'}${x(k).toFixed(1)} ${y(p.valor).toFixed(1)}`).join('');
+  // O trecho aproximado sai da linha cheia e vai tracejado (o segmento é aproximado se uma das pontas é).
+  const trecho = (sim: boolean): string => {
+    let d = '';
+    let solto = true;
+    c.pontos.forEach((p, k) => {
+      const seg = k > 0 && Boolean(p.incompleto || c.pontos[k - 1]!.incompleto) === sim;
+      if (seg) d += `${solto ? `M${x(k - 1).toFixed(1)} ${y(c.pontos[k - 1]!.valor).toFixed(1)}` : ''}L${x(k).toFixed(1)} ${y(p.valor).toFixed(1)}`;
+      solto = !seg;
+    });
+    return d;
+  };
+  const linha = trecho(false);
+  const aproximada = trecho(true);
   const p = c.pontos[i]!;
   const antes = c.pontos[i - 1];
   const marcas = marcasDeAno(c.pontos);
@@ -81,6 +94,7 @@ function Grafico({ c, i, aoEscolher }: { c: Curva; i: number; aoEscolher: (i: nu
           ))}
           <line class="grafico-mira" x1={x(i)} x2={x(i)} y1="0" y2={A} />
           <path class="grafico-linha" d={linha} />
+          {aproximada && <path class="grafico-linha aproximada" d={aproximada} />}
         </svg>
         <span class="grafico-ponto" style={{ left: `${(x(i) / L) * 100}%`, top: `${(y(p.valor) / A) * 100}%` }} />
       </div>
@@ -92,7 +106,7 @@ function Grafico({ c, i, aoEscolher }: { c: Curva; i: number; aoEscolher: (i: nu
         ))}
       </div>
       <div class="grafico-leitura">
-        <button type="button" class="grafico-passo" aria-label="Ano anterior" disabled={i === 0} onClick={() => aoEscolher(i - 1)}>
+        <button type="button" class="grafico-passo" aria-label="Ano anterior" aria-disabled={i === 0} onClick={() => aoEscolher(Math.max(0, i - 1))}>
           ‹
         </button>
         <p aria-live="polite">
@@ -105,11 +119,12 @@ function Grafico({ c, i, aoEscolher }: { c: Curva; i: number; aoEscolher: (i: nu
           </span>
           {antes && <span class="grafico-variacao">{variacaoDita(p.valor - antes.valor, c.unidade)} no ano</span>}
         </p>
-        <button type="button" class="grafico-passo" aria-label="Ano seguinte" disabled={i === n - 1} onClick={() => aoEscolher(i + 1)}>
+        <button type="button" class="grafico-passo" aria-label="Ano seguinte" aria-disabled={i === n - 1} onClick={() => aoEscolher(Math.min(n - 1, i + 1))}>
           ›
         </button>
       </div>
-      <p class="grafico-historia">{p.entrada ? curto(p.entrada.texto) : 'O livro não conta nada deste ano.'}</p>
+      <p class="grafico-historia">{p.entrada ? curto(p.entrada.texto) : DO_PAIS.includes(c.id) ? 'Nenhuma notícia do país neste ano.' : 'O livro não conta nada deste ano.'}</p>
+      {p.incompleto && <p class="grafico-aviso">Valor aproximado: o livro não diz de quem era uma empresa que veio na herança.</p>}
     </section>
   );
 }
@@ -121,7 +136,7 @@ export function Graficos({ vida, aoFechar }: { vida: EstadoVida; aoFechar: () =>
   const [escolhido, setEscolhido] = useState<number | null>(null);
   const i = Math.min(escolhido ?? vida.idade, vida.idade);
   return (
-    <Folha id="titulo-graficos" titulo="Gráficos" classe="graficos" aoFechar={aoFechar}>
+    <Folha id="titulo-graficos" titulo="Gráficos" aoFechar={aoFechar}>
       <div class="graficos-abas">
         <button type="button" aria-pressed={aba === 'vida'} onClick={() => setAba('vida')}>
           A sua vida
@@ -130,7 +145,7 @@ export function Graficos({ vida, aoFechar }: { vida: EstadoVida; aoFechar: () =>
           O país
         </button>
       </div>
-      <p class="meta">Toque numa curva para ver o ano, o valor e o que aconteceu ali. Os valores em reais são de hoje.</p>
+      <p class="meta">Toque numa curva para ver o ano, o valor e o que aconteceu ali.{aba === 'vida' ? ' O dinheiro está em reais de hoje, sem a inflação.' : ''}</p>
       {curvas.map((c) => (
         <Grafico key={c.id} c={c} i={i} aoEscolher={setEscolhido} />
       ))}

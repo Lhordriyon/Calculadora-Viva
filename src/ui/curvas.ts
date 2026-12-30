@@ -12,7 +12,7 @@ import { ATIVOS } from '../motor/constantes.ts';
 import { patrimonioTotal } from '../motor/campos.ts';
 import { impacto } from '../motor/virada.ts';
 import type { Entidade, Entrada, EstadoVida, Mudanca, TipoEntidade } from '../motor/tipos.ts';
-import { naLinhaDoTempo } from './formato.ts';
+import { naLinhaDoTempo, visivel } from './formato.ts';
 
 export type Indicador = 'patrimonio' | 'felicidade' | 'saude' | 'crescimento' | 'inflacao' | 'divida';
 export type Unidade = 'reais' | 'pontos' | 'porcento';
@@ -23,6 +23,8 @@ export interface Ponto {
   valor: number;
   /** O que aconteceu ali: a entrada do ano que mais mexeu no indicador (ou a que mais pesou na vida); null no ano calado. */
   entrada: Entrada | null;
+  /** O livro não guarda tudo o que a conta pedia neste ano: o valor é aproximado. */
+  incompleto?: true;
 }
 
 export interface Curva {
@@ -79,29 +81,21 @@ const TIPO_PELO_ID: [RegExp, TipoEntidade][] = [
 ];
 
 /**
- * O patrimônio no fim de cada ano. O estado é copiado e desfeito de trás para frente: os números, pelas variações; os
- * textos (de quem é a empresa, quem deve a promissória), pelo valor que o livro tinha escrito antes; o que já saiu do
- * estado (o bem vendido, o título que venceu) volta com o que o livro diz que ele tinha. O limite conhecido: a empresa
- * que saiu do estado volta sem o número permanente (o livro não o guarda), e as subsidiárias que eram dela ficam fora da
- * conta nos anos em que ela existia (a curva lê menos do que havia; medido: 1 vida em 48, um grupo com a holding vendida).
+ * O patrimônio no fim de cada ano. O estado é copiado e desfeito de trás para frente: os números, pelas variações; de quem
+ * é cada empresa, pelo que o livro tinha escrito até ali; o que já saiu do estado (o bem vendido, o título que venceu)
+ * volta com o que o livro diz que ele tinha.
+ *
+ * O limite: a empresa que veio na herança não tem a dona escrita no livro, e, se ela sai do grupo durante a vida, ninguém
+ * mais sabe de quem era. `incompletos` recebe esses anos, e a tela avisa. Medido em 160 vidas e nos 136 herdeiros delas: a
+ * primeira geração bate em todos os anos, e todo ano que não bate num herdeiro vem marcado.
  */
-export function patrimonioPorAno(vida: EstadoVida): Map<number, number> {
+export function patrimonioPorAno(vida: EstadoVida, incompletos?: Set<number>): Map<number, number> {
   const entidades: Record<string, Entidade> = {};
   for (const id in vida.entidades) {
     const en = vida.entidades[id]!;
     entidades[id] = { ...en, n: { ...en.n }, t: { ...en.t } };
   }
   const copia: EstadoVida = { ...vida, entidades };
-  // O texto que cada mudança apagou: o que a mudança anterior do mesmo caminho tinha escrito ('' antes da primeira).
-  const antes = new Map<Mudanca, string>();
-  const ultimo = new Map<string, string>();
-  for (const h of vida.historico) {
-    for (const m of h.mudancas ?? []) {
-      if (m.t === undefined) continue;
-      antes.set(m, ultimo.get(m.c) ?? '');
-      ultimo.set(m.c, m.t);
-    }
-  }
   // A empresa que muda de lugar no grupo (`papel`): o livro anota os números e os textos que mudam, e o resto (o número
   // permanente, o nome, o texto que ficou vazio) vai junto sem anotação. Desfazer a troca é trocar isso de volta.
   const trocas = new Map<Mudanca, [string, string]>();
@@ -125,11 +119,104 @@ export function patrimonioPorAno(vida: EstadoVida): Map<number, number> {
     }
     fechar();
   }
+  // O texto que cada mudança apagou ('' antes da primeira), para o que não é empresa.
+  const antes = new Map<Mudanca, string>();
+  const ultimo = new Map<string, string>();
+  // De quem era cada empresa, lugar por lugar e entrada por entrada: a dona e a sócia que o livro escreveu até ali.
+  type Donos = Record<string, string>;
+  const donos = new Map<string, { i: number; t: Donos }[]>();
+  const agora = new Map<string, Donos>();
+  const partes = new Map<string, number>();
+  // A empresa que já veio com a vida (a herança) não tem a dona escrita no livro: leva uma ficha ('?empresa3.dona'), que
+  // anda com ela pelas trocas. A que chega ao fim se lê no estado de hoje; a que se perdeu no caminho fica sem resposta.
+  for (const h of vida.historico) {
+    for (const m of h.mudancas ?? []) if (m.d !== undefined && /^empresa\w*\.participacao$/.test(m.c)) partes.set(m.c.slice(0, m.c.indexOf('.')), (partes.get(m.c.slice(0, m.c.indexOf('.'))) ?? 0) - m.d);
+  }
+  for (const id in vida.entidades) if (vida.entidades[id]!.tipo === 'empresa') partes.set(id, (partes.get(id) ?? 0) + (vida.entidades[id]!.n['participacao'] ?? 0));
+  const iniciais = new Map<string, Donos>();
+  for (const [id, parte] of partes) if (Math.abs(parte) > 1e-6) iniciais.set(id, { dona: `?${id}.dona`, socia: `?${id}.socia` });
+  for (const [id, t] of iniciais) agora.set(id, t);
+  vida.historico.forEach((h, i) => {
+    const mexidas = new Set<string>();
+    let daTroca: [string, string, string][] = [];
+    for (const m of h.mudancas ?? []) {
+      const ponto = m.c.indexOf('.');
+      const id = m.c.slice(0, ponto);
+      const campo = m.c.slice(ponto + 1);
+      if (!id.startsWith('empresa')) {
+        if (m.t !== undefined) {
+          antes.set(m, ultimo.get(m.c) ?? '');
+          ultimo.set(m.c, m.t);
+        }
+        continue;
+      }
+      if (campo === 'participacao' && m.d !== undefined) partes.set(id, (partes.get(id) ?? 0) + m.d);
+      if (m.t !== undefined && (campo === 'dona' || campo === 'socia')) {
+        if (m.r === 'papel') daTroca.push([id, campo, m.t]);
+        else agora.set(id, { ...agora.get(id), [campo]: m.t });
+        mexidas.add(id);
+      }
+      const troca = trocas.get(m);
+      if (!troca) continue;
+      const [a, b] = troca;
+      const [da, db] = [agora.get(a) ?? {}, agora.get(b) ?? {}];
+      agora.set(a, db);
+      agora.set(b, da);
+      for (const [x, k, t] of daTroca) agora.set(x, { ...agora.get(x), [k]: t });
+      daTroca = [];
+      // O lugar que ficou vazio não tem dona: a próxima empresa que entrar nele começa do zero.
+      for (const x of troca) {
+        if (partes.has(x) && Math.abs(partes.get(x)!) < 1e-6) agora.set(x, {});
+        mexidas.add(x);
+      }
+    }
+    for (const id of mexidas) {
+      const lista = donos.get(id) ?? [];
+      lista.push({ i, t: agora.get(id) ?? {} });
+      donos.set(id, lista);
+    }
+  });
+  const fichas = new Map<string, string>();
+  for (const [id, t] of agora) for (const k of ['dona', 'socia']) if (t[k]?.[0] === '?') fichas.set(t[k], vida.entidades[id]?.t[k] ?? '');
   const vazia = (id: string): Entidade => ({ id, tipo: 'empresa', nome: '', n: {}, t: {}, q: {} });
   const conta = (): number => {
     const v = patrimonioTotal(copia);
     return Number.isFinite(v) ? v : 0;
   };
+  /** Põe em cada empresa a dona e a sócia que ela tinha logo depois da entrada `i`. */
+  let semResposta = false;
+  const acertarDonos = (i: number): void => {
+    semResposta = false;
+    for (const [id, lista] of donos) {
+      const x = entidades[id];
+      if (!x) continue;
+      const t = lista.findLast((k) => k.i <= i)?.t ?? iniciais.get(id) ?? {};
+      const ler = (k: string, sem: string): string => {
+        const v = t[k];
+        if (v?.[0] !== '?') return v ?? sem;
+        if (!fichas.has(v) && (x.n['valor'] ?? 0) > 0) semResposta = true;
+        return fichas.get(v) ?? sem;
+      };
+      x.t = { ...x.t, dona: ler('dona', id.startsWith('empresaR') ? 'mercado' : ''), socia: ler('socia', '') };
+    }
+  };
+  /**
+   * A empresa que fechou volta sem o número (o livro não o guarda). Se só ela está sem número e só um número é citado
+   * como dona sem ninguém o ter, é o dela. Diz se ainda falta alguém: a dona citada que nenhuma empresa é.
+   */
+  const numerar = (): boolean => {
+    const dePe = Object.values(entidades).filter((x) => x.tipo === 'empresa' && x.vivo !== false && ((x.n['valor'] ?? 0) > 0.5 || (x.n['participacao'] ?? 0) > 1e-6));
+    const numeros = new Set(dePe.map((x) => x.registro));
+    const orfaos = new Set<number>();
+    for (const x of dePe) for (const ref of [x.t['dona'], x.t['socia']]) if (ref?.[0] === '#' && !numeros.has(Number(ref.slice(1)))) orfaos.add(Number(ref.slice(1)));
+    if (orfaos.size === 0) return false;
+    // Ninguém é dono de si mesmo: a que cita o número como dona não é a do número.
+    const sem = dePe.filter((x) => x.registro === undefined && !x.id.startsWith('empresaR') && !orfaos.has(Number(x.t['dona']?.slice(1))));
+    if (sem.length !== 1 || orfaos.size !== 1) return true;
+    sem[0]!.registro = [...orfaos][0]!;
+    return false;
+  };
+  let faltava = false;
   const saida = new Map<number, number>([[vida.ano, conta()]]);
   let ano = vida.ano;
   let mexeu = false;
@@ -137,9 +224,16 @@ export function patrimonioPorAno(vida: EstadoVida): Map<number, number> {
   for (let i = vida.historico.length - 1; i >= 0; i--) {
     const h = vida.historico[i]!;
     if (h.ano < ano) {
-      if (mexeu) valor = conta();
+      if (mexeu) {
+        acertarDonos(i);
+        faltava = numerar() || semResposta;
+        valor = conta();
+      }
       mexeu = false;
-      while (h.ano < ano) saida.set(--ano, valor);
+      while (h.ano < ano) {
+        saida.set(--ano, valor);
+        if (faltava) incompletos?.add(ano);
+      }
     }
     const ms = h.mudancas;
     if (!ms) continue;
@@ -155,8 +249,8 @@ export function patrimonioPorAno(vida: EstadoVida): Map<number, number> {
         entidades[b] = { ...ea, id: b, n: eb.n };
         mexeu = true;
       }
-      // Os textos de uma troca de lugar já voltaram com a troca.
-      if (m.r === 'papel' && m.t !== undefined && m.c.startsWith('empresa')) continue;
+      // Os textos das empresas vêm de `acertarDonos`.
+      if (m.t !== undefined && m.c.startsWith('empresa')) continue;
       const ponto = m.c.indexOf('.');
       const id = m.c.slice(0, ponto);
       const campo = m.c.slice(ponto + 1);
@@ -179,6 +273,12 @@ export function patrimonioPorAno(vida: EstadoVida): Map<number, number> {
       else en.t[campo] = antes.get(m) ?? '';
       mexeu = true;
     }
+    // Desfeita a fundação (ou a compra), o lugar está vazio: a empresa que esteve ali antes tinha outro número.
+    for (const m of ms) {
+      const id = m.c.slice(0, m.c.indexOf('.'));
+      const x = m.c.endsWith('.participacao') && id.startsWith('empresa') ? entidades[id] : undefined;
+      if (x && Math.abs(x.n['participacao'] ?? 0) < 1e-6 && Math.abs(x.n['valor'] ?? 0) < 1) entidades[id] = vazia(id);
+    }
   }
   return saida;
 }
@@ -200,15 +300,19 @@ function peso(h: Entrada, id: Indicador): number {
   return Math.abs(s);
 }
 
-/** A entrada de cada ano que a curva aponta: a que mais mexeu no indicador; sem nenhuma, a que mais pesou na vida. */
+/**
+ * A entrada de cada ano que a curva aponta: a que mais mexeu no indicador. Sem nenhuma, na vida, a que mais pesou; no
+ * país, a notícia do ano, e nunca uma história de quem joga (a festa de família não explica o PIB).
+ */
 function oQueAconteceu(vida: EstadoVida, id: Indicador): Map<number, Entrada> {
   const doPais = DEFS[id].caminho?.startsWith('pais.') ?? false;
   const melhor = new Map<number, { h: Entrada; nota: number }>();
   for (const h of vida.historico) {
-    if (!h.texto || !naLinhaDoTempo(h)) continue;
+    if (!h.texto || !(doPais ? visivel(h) : naLinhaDoTempo(h))) continue;
     const p = peso(h, id);
-    // Primeiro quem mexeu no indicador; depois, no país, a notícia do mundo; por fim, o tamanho do acontecimento.
-    const nota = (p > 0 ? 1e6 + Math.min(p, 9e5) + (p > 9e5 ? Math.log10(p) : 0) : doPais && h.tipo === 'mundo' ? 1e3 : 0) + Math.min(impacto(h), 900);
+    if (doPais && p === 0 && h.tipo !== 'mundo') continue;
+    // Primeiro quem mexeu no indicador; depois, o tamanho do acontecimento.
+    const nota = (p > 0 ? 1e6 + Math.min(p, 9e5) + (p > 9e5 ? Math.log10(p) : 0) : 0) + Math.min(impacto(h), 900);
     const atual = melhor.get(h.ano);
     if (!atual || nota > atual.nota) melhor.set(h.ano, { h, nota });
   }
@@ -217,16 +321,17 @@ function oQueAconteceu(vida: EstadoVida, id: Indicador): Map<number, Entrada> {
 
 export function curva(vida: EstadoVida, id: Indicador): Curva {
   const def = DEFS[id];
-  const valores = def.caminho ? campoPorAno(vida, def.caminho) : patrimonioPorAno(vida);
+  const incompletos = new Set<number>();
+  const valores = def.caminho ? campoPorAno(vida, def.caminho) : patrimonioPorAno(vida, incompletos);
   const entradas = oQueAconteceu(vida, id);
-  const pontos = anosDa(vida).map(({ ano, idade }): Ponto => ({ ano, idade, valor: valores.get(ano) ?? 0, entrada: entradas.get(ano) ?? null }));
+  const pontos = anosDa(vida).map(({ ano, idade }): Ponto => ({ ano, idade, valor: valores.get(ano) ?? 0, entrada: entradas.get(ano) ?? null, ...(incompletos.has(ano) ? { incompleto: true as const } : {}) }));
   return { id, nome: def.nome, unidade: def.unidade, cor: def.cor, pontos };
 }
 
-/** Os anos marcados no eixo: de 10 em 10 (de 5 em 5 na vida curta, de 20 em 20 na longa), pela idade. */
+/** Os anos marcados no eixo, pela idade: no máximo quatro, para caberem lado a lado com a letra grande. */
 export function marcasDeAno(pontos: readonly Ponto[]): Ponto[] {
   const n = pontos.length - 1;
-  const passo = n <= 12 ? (n <= 4 ? 1 : 5) : n <= 60 ? 10 : 20;
+  const passo = [1, 2, 5, 10, 20, 25, 50].find((p) => n / p < 4) ?? 50;
   return pontos.filter((p) => p.idade % passo === 0);
 }
 

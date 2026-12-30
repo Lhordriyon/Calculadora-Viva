@@ -11,6 +11,7 @@ import { jaAgiu } from '../src/motor/acoes.ts';
 import { patrimonioTotal } from '../src/motor/campos.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
 import { decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
+import { continuarComoHerdeiro } from '../src/motor/herdeiro.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import type { EstadoVida } from '../src/motor/tipos.ts';
 import { agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
@@ -20,8 +21,8 @@ const c = carregarConteudo();
 const CAMPOS = ['eu.felicidade', 'eu.saude', 'pais.crescimento', 'pais.inflacao', 'pais.divida'] as const;
 
 /** Uma vida inteira, com a foto do fim de cada ano (depois das ações do ano, antes de o ano seguinte começar). */
-function viver(semente: number, estrategia: Estrategia, origem?: { classe: number }): { e: EstadoVida; fotos: Map<number, Record<string, number>> } {
-  const e = nascer(c, { semente, ano: 2026, ...(origem ? { origem } : {}) });
+function viver(semente: number, estrategia: Estrategia, origem?: { classe: number }, pronta?: EstadoVida): { e: EstadoVida; fotos: Map<number, Record<string, number>> } {
+  const e = pronta ?? nascer(c, { semente, ano: 2026, ...(origem ? { origem } : {}) });
   const robo = criarRng(semente);
   const fotos = new Map<number, Record<string, number>>();
   const foto = (): void => {
@@ -79,12 +80,30 @@ describe('as curvas saem do livro', () => {
           expect(p.entrada.texto.length).toBeGreaterThan(0);
         }
       }
-      expect(k.pontos.filter((p) => p.entrada).length).toBeGreaterThan(e.idade / 2);
+      // No país, só a notícia do país ou o que mexeu no número: nunca uma história de quem joga.
+      if (DO_PAIS.includes(id)) {
+        const caminho = { crescimento: 'pais.crescimento', inflacao: 'pais.inflacao', divida: 'pais.divida' }[id as 'divida'];
+        for (const p of k.pontos) if (p.entrada) expect(p.entrada.tipo === 'mundo' || p.entrada.mudancas?.some((m) => m.c === caminho), p.entrada.texto).toBe(true);
+      } else expect(k.pontos.filter((p) => p.entrada).length).toBeGreaterThan(e.idade / 2);
       const { min, max } = escalaDe(k);
       expect(max).toBeGreaterThan(min);
       const marcas = marcasDeAno(k.pontos);
       expect(marcas.length).toBeGreaterThan(1);
-      expect(marcas.length).toBeLessThanOrEqual(7);
+      expect(marcas.length).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('o ano que o livro não guarda inteiro vem marcado: a curva errada nunca passa calada', () => {
+    // Um herdeiro que recebeu um grupo e perdeu uma empresa dele no caminho.
+    const { e, fotos } = viver(111, 'arriscada', undefined, continuarComoHerdeiro(viver(3777, 'arriscada', { linhagem: 'realeza' } as never).e, c));
+    const incompletos = new Set<number>();
+    const serie = patrimonioPorAno(e, incompletos);
+    expect(incompletos.size).toBeGreaterThan(0);
+    for (const [ano, f] of fotos) if (Math.abs(serie.get(ano)! - f['patrimonio']!) > Math.max(50, Math.abs(f['patrimonio']!) * 0.001)) expect(incompletos.has(ano), String(ano)).toBe(true);
+    for (const v of vidas) {
+      const nenhum = new Set<number>();
+      patrimonioPorAno(v.e, nenhum);
+      expect(nenhum.size).toBe(0);
     }
   });
 
