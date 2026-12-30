@@ -482,10 +482,9 @@
     ]
   },
   {
-    "id": "capa_de_revista", "situacao": "negocio",
+    "id": "capa_de_revista", "marco": true,
     "idade": [25, 95],
     "condicoes": { "empresa.valor": { "min": 5000000000 } },
-    "peso": 15000,
     "texto": "Uma revista de negócios pôs você na capa: {empresa:o|a} {empresa} passou de R$ 5 bilhões. [Seu tio imprimiu a capa e emoldurou.|O grupo da família mandou figurinha de unicórnio.|Um ex-professor mandou mensagem dizendo que sempre soube.]",
     "resumo": "virou capa de revista com a própria empresa",
     "escolhas": [

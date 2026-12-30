@@ -66,8 +66,11 @@ export const CRIVO = {
 /** A carteira da holding: a parte em ações na baixa (recessão ou crise) e no normal; o resto fica no Tesouro. */
 export const CARTEIRA = { acoesNaBaixa: 0.6, acoesNoNormal: 0.25 } as const;
 
-/** O honorário da dupla por ano: 0,2% do que vale o grupo dela, com o mínimo de R$ 2 milhões. */
-export const HONORARIO = { fracao: 0.002, minimo: 2_000_000 } as const;
+/**
+ * O honorário da dupla por ano: 0,2% do que vale o grupo dela, com o mínimo de R$ 2 milhões. Nunca passa de 5% do que o
+ * grupo lucrou: num grupo de R$ 1,3 trilhão, os 0,2% levavam tudo o que as empresas mandavam para a holding (I-503).
+ */
+export const HONORARIO = { fracao: 0.002, minimo: 2_000_000, doLucro: 0.05 } as const;
 
 /** A holding que contratou a dupla, se houver. */
 export function holdingDaDupla(e: EstadoVida): Entidade | undefined {
@@ -106,8 +109,10 @@ function doGrupoDaDupla(e: EstadoVida, h: Entidade): Entidade[] {
 
 /** O honorário deste ano. */
 export function honorarioDaDupla(e: EstadoVida, h: Entidade): number {
-  const valor = doGrupoDaDupla(e, h).reduce((s, x) => s + Math.max(0, x.n['valor'] ?? 0), 0);
-  return Math.round(Math.max(HONORARIO.minimo, valor * HONORARIO.fracao));
+  const grupo = doGrupoDaDupla(e, h);
+  const valor = grupo.reduce((s, x) => s + Math.max(0, x.n['valor'] ?? 0), 0);
+  const lucro = grupo.reduce((s, x) => s + (x.n['lucro'] ?? 0), 0);
+  return Math.round(Math.max(HONORARIO.minimo, Math.min(valor * HONORARIO.fracao, lucro * HONORARIO.doLucro)));
 }
 
 /** O que a holding guarda antes de pôr dinheiro em qualquer coisa: dois anos de honorário. */

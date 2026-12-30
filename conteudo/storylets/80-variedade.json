@@ -454,6 +454,7 @@
     "idade": [18, 65],
     "condicoes": {
       "classe": { "max": 1 },
+      "marcas": ["independente"],
       "semMarcas": ["casa_propria", "mora_com_pais"],
       "algumaMarca": ["privacao", "nome_sujo", "rotativo"]
     },
@@ -468,7 +469,7 @@
         "bloqueio": "não há para onde voltar",
         "resultado": {
           "texto": "Seu quarto virou depósito, mas voltou a ser seu. {mae} reorganizou a geladeira como quem reorganiza a vida.",
-          "efeitos": { "marcas": ["mora_com_pais"], "mae.vinculo": 3, "felicidade": -2 }
+          "efeitos": { "marcas": ["mora_com_pais"], "removerMarcas": ["independente"], "mae.vinculo": 3, "felicidade": -2 }
         }
       },
       {

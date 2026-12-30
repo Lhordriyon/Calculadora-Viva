@@ -599,6 +599,13 @@ export function chanceDoNamoroEsfriar(idade: number): number {
 }
 /** Quantos anos uma conversa que começou numa saída continua de pé sem outra saída. */
 export const ANOS_DA_PAQUERA = 3;
+/** No ano seguinte a uma conversa que rendeu, a chance de vocês se verem de novo (I-501). */
+export const CHANCE_DO_REENCONTRO = 0.6;
+/** Sair da casa dos pais (I-501): com salário, a chance por ano; aos 25 a conversa vem; depois dos 30 a casa é sua. */
+export const CHANCE_DE_SAIR_DE_CASA = 0.3;
+export const IDADE_DA_CASA = { certa: 25, fim: 30 } as const;
+/** O mínimo que o mês custa a quem mora com os pais, em relação a quem mora só. */
+export const PARTE_NA_CASA_DOS_PAIS = 0.6;
 /** Até quantos anos sem falar com a mãe ou o pai você ainda aparece no Natal deles, e encontra os irmãos. */
 export const ANOS_SEM_MESA = 4;
 /** Cada ponto de paquera (sair, conhecer gente) aumenta a chance em tanto, até 3 pontos. */
@@ -610,8 +617,19 @@ export const ANOS_UNIAO = 5;
 export const ATIVIDADE_PERSONAGEM = 0.22;
 /** No ano de sorteio em que alguém da sua vida resolveu agir, a chance de a história ser dessa pessoa, e não do mundo. */
 export const VEZ_DAS_PESSOAS = 0.3;
+/** No ano livre de quem tem uma profissão, a chance de a história ser do ofício, e os anos entre uma e outra. */
+export const VEZ_DO_OFICIO = 0.5;
+export const ENTRE_OFICIOS = 5;
+/** Depois destes anos sem nenhuma, a história do ofício passa na frente do que está marcado e pode esperar. */
+export const SEM_OFICIO_HA_MUITO = 8;
+/** No ano sem nada marcado, a chance de alguém bater na porta com um motivo e um pedido (demiurgo.ts). */
+export const VEZ_DE_QUEM_CHEGA = 0.1;
 /** A chance de o ano ser da cena que lembra duas escolhas de quem joga (costumes.ts), quando há duas para lembrar (I-444). */
 export const VEZ_DO_COSTUME = 0.35;
+/** Quem tem empresa: depois destes anos sem uma história do negócio, ela passa na frente do que pode esperar. */
+export const SEM_NEGOCIO_HA_MUITO = 5;
+/** Depois destes anos sem nenhuma, a cena que lembra as escolhas passa na frente do que está marcado e pode esperar. */
+export const SEM_COSTUME_HA_MUITO = 14;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
 export const VEZ_DA_URNA = 0.4;
 /** Quem passou uma eleição inteira sem que a urna aparecesse vota na próxima: a eleição tem data, e a lembrança marcada, não (I-495). */

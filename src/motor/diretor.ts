@@ -20,7 +20,8 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { AGON, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DO_COSTUME } from './regras.ts';
+import { AGON, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
+  VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
@@ -158,6 +159,23 @@ function noUltimoAno(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
   return vence !== undefined && marcada !== undefined && e.ano - marcada >= vence;
 }
 
+/**
+ * Tudo o que está marcado para este ano aguenta mais um sem se perder: nada com data, nada no último ano do prazo, nada que
+ * a fila já esteja para encerrar. É a pergunta da vida de hoje que esperou anos (o ofício, o negócio, o costume): quem tem
+ * um império sempre tem uma marcada atrasada, e ela calava as outras para sempre (I-503). Com duas ou mais na fila, tomar o
+ * ano fazia uma delas passar do prazo: aí a fila anda primeiro. O que cai neste ano pela primeira vez cai neste ano.
+ */
+function nadaSePerde(e: EstadoVida, c: Conteudo): boolean {
+  if (e.agenda.filter((a) => a.ano <= e.ano).length > 1) return false;
+  return e.agenda.every((a) => {
+    if (a.ano > e.ano) return true;
+    const s = c.porId.get(a.evento);
+    const marcada = nasceuEm(e, a);
+    const acaba = s?.vence !== undefined && marcada !== undefined && e.ano - marcada >= s.vence;
+    return a.desde !== undefined && !DO_DIA.has(a.evento) && esperaUmAno(e, s) && !acaba && atrasoDe(e, a) < AGON.atrasoQueEncerra - 1;
+  });
+}
+
 /** O ano de que o prazo conta: o da causa. A demissão conta do ano dela: a do terceiro ano da crise saía da fila porque a crise era antiga. */
 const nasceuEm = (e: EstadoVida, a: ItemAgenda): number | undefined => (DESTE_ANO.has(a.evento) ? (a.desde ?? a.ano) : entradaDe(e, a.origem)?.ano);
 
@@ -165,7 +183,9 @@ const nasceuEm = (e: EstadoVida, a: ItemAgenda): number | undefined => (DESTE_AN
 const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefined ? 0 : e.ano - a.desde);
 
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
-const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga']);
+const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga',
+  // O segredo que chegou a quem não devia: a conversa é no ano em que contaram (I-503).
+  'contaram_da_demissao', 'contaram_da_divida', 'contaram_da_festa', 'contaram_do_boletim', 'contaram_do_caso', 'contaram_do_esquema', 'contaram_do_exame', 'contaram_do_radio']);
 
 /** O dia de votar para presidente: a cena em que quem joga escolhe um bloco. */
 const URNAS: ReadonlySet<string> = new Set(['primeiro_voto', 'eleicao_geral', 'eleicao_das_bandeiras']);
@@ -281,6 +301,22 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
       .map((x) => (deOutraEpoca(x.s) ? { ...x, saliencia: Math.max(x.saliencia, PESO_DE_RARA) } : x));
     if (raras.length > 0) return sortearPorSaliencia(e, raras);
   }
+  // 0c''. Quem passou anos na profissão sem uma história dela (I-501): a carreira do jogador dura doze anos, e a fila tomava todos.
+  if (e.entidades['eu']?.t['carreira'] && !oficioHaPouco(e, c, SEM_OFICIO_HA_MUITO) && (e.historico[0]?.ano ?? e.ano) <= e.ano - SEM_OFICIO_HA_MUITO && nadaSePerde(e, c)) {
+    const daProfissao = candidatosDe(daIdade.filter(doOficio), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (daProfissao.length > 0) return sortearPorSaliencia(e, daProfissao);
+  }
+  // 0c'''. O negócio de quem tem negócio (I-503): a fila marcada de um império tomava 57% dos anos, e a fusão, a sucessora e a capa de revista
+  // ficavam vinte anos na lista sem vir.
+  if (e.entidades['empresa'] && !negocioHaPouco(e, c) && nadaSePerde(e, c)) {
+    const doNegocio = daSituacaoDeHoje(e, c, memoria).filter((x) => DO_DONO.has(x.s.situacao) && !lidaHaPouco(memoria, x.s.id));
+    if (doNegocio.length > 0) return sortearPorSaliencia(e, doNegocio);
+  }
+  // 0c''''. O que a vida fez de quem joga também não espera para sempre: depois de anos sem uma cena que o lembre, ela passa na frente (I-502).
+  if (e.idade >= 24 && !e.historico.some((h) => h.cobra && h.ano > e.ano - SEM_COSTUME_HA_MUITO) && nadaSePerde(e, c)) {
+    const lembranca = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (lembranca.length > 0) return sortearPorSaliencia(e, lembranca);
+  }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
   // O mundo que esperou demais só toma a vez da história que a fila já adiou: a que cai hoje cai hoje.
   const mundoNaVez = mundoEsperando(e, c, AGON.mundoNaoEspera) && e.agenda.every((a) => a.ano > e.ano || a.desde !== undefined);
@@ -359,9 +395,34 @@ function anosDeFila(e: EstadoVida, c: Conteudo): number {
   return anos;
 }
 
+/** A cena do ofício (o plantão, a lesão, a proposta da Europa): só cabe em quem tem aquela profissão. */
+const doOficio = (s: Storylet): boolean =>
+  s.condicoes?.['carreira'] !== undefined && !s.marco && !s.apenasAgendado && !s.cobra && s.situacao === undefined && (s.tipo === undefined || s.tipo === 'evento');
+
+/** Faz quantos anos que esta vida ouviu uma história do próprio ofício. */
+function oficioHaPouco(e: EstadoVida, c: Conteudo, anos: number = ENTRE_OFICIOS): boolean {
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ano <= e.ano - anos) return false;
+    const s = h.ref === undefined ? undefined : c.porId.get(h.ref);
+    if (s && doOficio(s)) return true;
+  }
+  return false;
+}
+
+/** Nestes anos veio uma história do negócio ou das posses? */
+function negocioHaPouco(e: EstadoVida, c: Conteudo): boolean {
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ano <= e.ano - SEM_NEGOCIO_HA_MUITO) return false;
+    if (h.ref !== undefined && DO_DONO.has(c.porId.get(h.ref)?.situacao)) return true;
+  }
+  return true;
+}
+
 /** A cena do mundo: o evento que não tem data, situação nem hábito por trás, com ou sem alguém da vida no papel. A pessoa que age por conta própria (`npc`) tem a vez dela. */
 const doMundo = (s: Storylet): boolean =>
-  !s.marco && !s.apenasAgendado && !s.cobra && s.situacao === undefined && (s.tipo === undefined || s.tipo === 'evento') && s.condicoes?.['pais.eleicao'] !== true;
+  !doOficio(s) && !s.marco && !s.apenasAgendado && !s.cobra && s.situacao === undefined && (s.tipo === undefined || s.tipo === 'evento') && s.condicoes?.['pais.eleicao'] !== true;
 
 /**
  * O mundo também tem vez (I-469): depois de `AGON.mundoEspera` anos adultos sem uma cena dele, o próximo ano sem data
@@ -403,6 +464,11 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // A vida lembra o que quem joga vem fazendo: a cena que cobra o costume disputava com o mundo inteiro e sumia a cada cena nova.
   const lembrancas = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
   if (lembrancas.length > 0 && aleatorio(e.rng) < VEZ_DO_COSTUME) return sortearPorSaliencia(e, lembrancas);
+  // O ofício também tem vez (I-501): o plantão do médico cabia em 223 vidas de 600 e vinha em uma; a lesão do jogador, em nenhuma de 74.
+  if (e.entidades['eu']?.t['carreira'] && aleatorio(e.rng) < VEZ_DO_OFICIO && !oficioHaPouco(e, c)) {
+    const daProfissao = candidatosDe(daIdade.filter(doOficio), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (daProfissao.length > 0) return sortearPorSaliencia(e, daProfissao);
+  }
   // O negócio e as posses (I-450): a vez de quem tem o que administrar.
   // Mas nem ela deixa o mundo esperar demais: quem tem uma empresa ainda mora numa rua.
   if (situacao.length > 0 && !mundoEsperando(e, c, AGON.mundoNaoEspera)) return sortearPorSaliencia(e, situacao);
@@ -410,6 +476,12 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // o pedido de padrinho, o segredo de família e a briga do casal não virem nunca (zero em 440 vidas).
   const ineditas = dePersonagens.filter((x) => !lidaHaPouco(memoria, x.s.id));
   if (ineditas.length > 0 && aleatorio(e.rng) < VEZ_DAS_PESSOAS) return sortearPorSaliencia(e, ineditas);
+  // Quem bate na porta com um motivo (as cenas que o Demiurgo monta) também é gente da sua vida, e disputava com o mundo inteiro:
+  // aparecia em 14% das vidas (I-501).
+  if (aleatorio(e.rng) < VEZ_DE_QUEM_CHEGA) {
+    const chegam = candidatosDe(daIdade.filter((s) => s.id.startsWith('demiurgo_')), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    if (chegam.length > 0) return sortearPorSaliencia(e, chegam);
+  }
   if (mundoEsperando(e, c)) {
     const mundo = candidatosDe(daIdade.filter(doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (mundo.length > 0) return sortearPorSaliencia(e, mundo);

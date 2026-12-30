@@ -359,6 +359,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.longe_da_terra',
   'eu.mudou_sp',
   'eu.independente',
+  'eu.mora_com_pais',
   ...de(['mae', 'pai', 'avo', 'irmao', 'filho', 'amigo'], 'cidade'),
 ];
 
@@ -386,7 +387,7 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['vo_partiu', 'casamento_do_filho', 'netos', 'luto', 'luto_cedo', 'luto_de_quem_te_criou', 'luto_do_par', 'luto_do_filho', 'luto_de_quem_estava_longe', 'a_hora_da_visita', 'quem_cria_voce_agora', 'mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_mulher_da_cadeira', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'o_plano_na_mesa_da_cozinha', 'o_brinde_na_cozinha', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'primeiro_balanco_na_bolsa', 'a_avenida_com_o_seu_nome', 'o_sindicato_dos_dez_mil', 'o_ministro_liga', 'o_logo_no_aeroporto', 'o_hospital_que_fecha_as_seis', 'a_carta_de_quem_ficou_pequeno', 'cade_investiga', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
+export const AGENDADOS_PELO_MOTOR = ['vo_partiu', 'sair_de_casa', 'casamento_do_filho', 'netos', 'luto', 'luto_cedo', 'luto_de_quem_te_criou', 'luto_do_par', 'luto_do_filho', 'luto_de_quem_estava_longe', 'a_hora_da_visita', 'quem_cria_voce_agora', 'mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_mulher_da_cadeira', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'o_plano_na_mesa_da_cozinha', 'o_brinde_na_cozinha', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'namoro', 'namoro_esfriou', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'primeiro_balanco_na_bolsa', 'a_avenida_com_o_seu_nome', 'o_sindicato_dos_dez_mil', 'o_ministro_liga', 'o_logo_no_aeroporto', 'o_hospital_que_fecha_as_seis', 'a_carta_de_quem_ficou_pequeno', 'cade_investiga', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
@@ -684,7 +685,7 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'economia',
     nome: 'a economia de quem joga: inflação, juros, salário, imposto, gastos',
-    le: [...TERRA_AQUI, 'lugar.exterior', 'eu.cursando', 'eu.nascimento', 'pessoa.vivo', 'pessoa.ausente', 'pessoa.rompido', 'pessoa.dinheiro', 'tit.valor', 'eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
+    le: [...TERRA_AQUI, 'eu.independente', 'eu.mora_com_pais', 'eu.casado', 'eu.casa_propria', 'lugar.exterior', 'eu.cursando', 'eu.nascimento', 'pessoa.vivo', 'pessoa.ausente', 'pessoa.rompido', 'pessoa.dinheiro', 'tit.valor', 'eu.sisic', 'empresa.sustenta', 'ano.mercado', ...BOLSO, 'ctr.*', 'tit.valor', 'eu.renda', 'eu.custo', 'eu.padrao', 'eu.aposentado', 'eu.servidor', 'eu.cargo', 'eu.nome_sujo', 'lugar.custo_vida', 'pais.inflacao', 'pais.juros', ...POLITICAS_DO_PAIS,
       // O mercado comporta uma parte do PIB, dividida com o caixa que as holdings com a dupla do valor aplicam (campos.ts › parteQueCabe).
       'pais.pib', 'pais.populacao', 'pais.crise', 'pais.recessao', 'eu.tesouraria_v', 'eu.prioridade_v', 'empresa.caixa', 'empresa.holding',
       'empresa.pais', 'empresa.receita', 'empresa.lucro', 'empresa.divida', 'empresa.receber_v', 'empresa.dupla_do_valor', 'empresa.vivo'],
@@ -779,6 +780,8 @@ export const ETAPAS_DO_ANO = [
       'eu.familia',
       'eu.irmaos',
       'eu.mora_com_pais',
+      'eu.independente',
+      'eu.casa_propria',
       'eu.namoro',
       'eu.casado',
       'eu.paquera',
@@ -875,7 +878,7 @@ export const ETAPAS_DO_ANO = [
     nome: 'o lugar no país e os marcos do grupo: a faixa nova, a volta e a queda, com o porquê',
     // A riqueza de quem joga e a dos pais, a régua do país (o PIB per capita e o Gini), a lista dos mais ricos e das
     // maiores empresas, os funcionários e as fatias do grupo; o porquê lê o livro.
-    le: [...PATRIMONIO, ...LUGAR, ...MARCOS_DO_LUGAR, 'eu.genero', 'eu.vivo', 'eu.nome', 'pessoa.*', 'pais.pib', 'pais.populacao', 'pais.pobreza', 'pais.educacao', 'pais.*', 'empresa.*', 'unidade.*', 'empresaR.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'livro'],
+    le: [...PATRIMONIO, ...LUGAR, ...MARCOS_DO_LUGAR, 'eu.genero', 'eu.renda', 'eu.vivo', 'eu.nome', 'pessoa.*', 'pais.pib', 'pais.populacao', 'pais.pobreza', 'pais.educacao', 'pais.*', 'empresa.*', 'unidade.*', 'empresaR.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'livro'],
     escreve: [...LUGAR, ...MARCOS_DO_LUGAR, 'agenda'],
   },
   {
@@ -895,9 +898,9 @@ export const ETAPAS_DO_ANO = [
   },
   {
     id: 'amor',
-    nome: 'o amor que aparece e o namoro que esfria',
-    le: ['eu.paquera', 'eu.namoro', 'eu.casado', 'eu.aparencia', 'eu.traco', 'eu.pai_mae', 'eu.sem_filhos', 'eu.familia_completa', 'eu.filhos', 'eu.fila_adocao', 'eu.genero', 'pessoa.genero', 'pessoa.nascimento', 'pessoa.vinculo', 'pessoa.vivo'],
-    escreve: ['agenda'],
+    nome: 'o amor que aparece, o namoro que esfria e a hora de sair da casa dos pais',
+    le: ['eu.independente', 'eu.mora_com_pais', 'eu.casa_propria', 'eu.renda', 'eu.paquera', 'eu.namoro', 'eu.casado', 'eu.aparencia', 'eu.traco', 'eu.pai_mae', 'eu.sem_filhos', 'eu.familia_completa', 'eu.filhos', 'eu.fila_adocao', 'eu.genero', 'pessoa.genero', 'pessoa.nascimento', 'pessoa.vinculo', 'pessoa.vivo'],
+    escreve: ['agenda', 'eu.independente', 'eu.mora_com_pais'],
   },
   { id: 'iniciativas', nome: 'o que os personagens resolvem fazer (o conteúdo)', le: ['*'], escreve: ['*'] },
   { id: 'diretor', nome: 'o storylet do ano, o agendado ou a linha curta (o conteúdo)', le: ['*'], escreve: ['*'] },

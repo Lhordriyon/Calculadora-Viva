@@ -40,6 +40,15 @@ function ate(semente: number, idade: number): EstadoVida {
   return e;
 }
 
+/** Uma vida que chegou a esta idade sem sair do Brasil. */
+function ateDaqui(idade: number): EstadoVida {
+  for (let s = 7; s < 60; s++) {
+    const e = ate(s, idade);
+    if (e.vivo && !e.entidades['lugar']!.q['exterior']) return e;
+  }
+  throw new Error('nenhuma vida serviu');
+}
+
 describe('quem herda vive o luto (I-384)', () => {
   function morreComFilho(semente: number, comPar: boolean): EstadoVida {
     const e = nascer(c, { semente, ano: 2026 });
@@ -103,7 +112,8 @@ describe('as contas do ano numa ficha só', () => {
 
 describe('a mesma ação, muitos anos', () => {
   it('conta os anos em vez de dizer sempre "mais um ano"', () => {
-    const e = ate(6, 24);
+    // Quem não vinha treinando antes: a conta começa aqui.
+    const e = [6, 7, 8, 9, 10, 11].map((s) => ate(s, 24)).find((x) => x.vivo && !x.historico.some((h) => h.ref === 'academia' && h.ano >= x.ano - 1))!;
     const textos: string[] = [];
     for (let i = 0; i < 4 && e.vivo; i++) {
       e.entidades['eu']!.n['dinheiro'] = 100_000;
@@ -304,8 +314,9 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
 
   it('ver quem mora em outro país custa a passagem de avião; em outra cidade daqui, a estrada', () => {
     const s = c.porId.get('visitar_de_longe')!;
-    const e = ate(7, 30);
+    const e = ateDaqui(30);
     garantir(e);
+    for (const q of ['mora_longe', 'outro_pais']) delete e.entidades['amigo']!.q[q];
     const custo = (): number => -(comViagem(e, s, 'amigo').efeitos?.dinheiro as number);
     ganhar(e, [], 'amigo', 'mora_longe', null);
     const daqui = custo();
@@ -388,7 +399,9 @@ describe('o que mais três vidas inteiras mostraram (I-401 a I-406)', () => {
   });
 
   it('a notícia do Brasil chega de longe a quem mora fora', () => {
-    const e = ate(7, 30);
+    const e = ateDaqui(30);
+    // Quem tem cargo não larga o mandato para morar fora.
+    delete e.entidades['eu']!.t['cargo'];
     expect(deLonge(e, 'A inflação caiu.')).toBe('A inflação caiu.');
     irPara(e, la);
     expect(deLonge(e, 'A inflação caiu.')).toMatch(/Brasil.* A inflação caiu\.$/);

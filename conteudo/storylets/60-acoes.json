@@ -498,8 +498,8 @@
     "rotulo": "visitar {ator}",
     "ator": ["mae", "pai", "avo"],
     "preferir": "-ator.vinculo",
-    "idade": [12, 110],
-    "condicoes": { "semMarcas": ["ator.ausente"] },
+    "idade": [18, 110],
+    "condicoes": { "marcas": ["independente"], "semMarcas": ["ator.ausente", "ator.mora_junto"] },
     "trechos": {
       "visita": [
         { "se": { "ator.idade": { "min": 78 } }, "texto": "[{ator} contou a mesma história duas vezes, e você riu nas duas.|Você organizou os remédios da semana e ficou para o café.|{ator} te chamou pelo nome de um primo, e você respondeu assim mesmo.]" },
@@ -509,6 +509,33 @@
     "texto": "Você passou [um fim de semana|um feriado prolongado|um domingo de almoço demorado|uns dias] com {ator}. {visita}",
     "resumo": "passou uns dias com {ator}",
     "efeitos": { "ator.vinculo": 7, "felicidade": 0.4, "dinheiro": -150 }
+  },
+  {
+    "id": "um_sabado_em_casa",
+    "perto": true,
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "ficar com {ator}",
+    "ator": ["mae", "pai"],
+    "preferir": "-ator.vinculo",
+    "idade": [12, 30],
+    "condicoes": { "semMarcas": ["independente", "ator.ausente"] },
+    "texto": "[Você e {ator} consertaram o chuveiro num sábado, com um vídeo pausado e dois palpites.|{ator} pediu ajuda com a feira, e você passou a carregar as sacolas toda quarta.|Você e {ator} pegaram a mesma série para ver, um episódio por noite, sem adiantar.|Você desceu para o jantar sem ninguém chamar, e {ator} fingiu que era normal.|Faltou gás no domingo. Você e {ator} jantaram pão com ovo na casa da vizinha e riram até a volta.]",
+    "resumo": "passou um tempo com {ator}, em casa",
+    "efeitos": { "ator.vinculo": 6, "felicidade": 0.5 }
+  },
+  {
+    "id": "visitar_a_avo",
+    "perto": true,
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "visitar a vó {ator}",
+    "ator": ["avo"],
+    "idade": [13, 30],
+    "condicoes": { "semMarcas": ["independente", "ator.ausente", "ator.mora_junto"] },
+    "texto": "Você passou [os domingos|as tardes de quinta|metade das férias] com a vó {ator}. [Ela ensinou um jogo de baralho e escondeu cartas na manga.|Você arrumou o celular dela, e ela arrumou o seu cabelo.|Teve café fraco, bolo forte e uma história diferente da mesma foto.|Ela contou de um namorado que ninguém da família conhecia.]",
+    "resumo": "passou um tempo com a vó {ator}",
+    "efeitos": { "ator.vinculo": 6, "felicidade": 0.5 }
   },
   {
     "id": "visitar_de_longe",

@@ -15,7 +15,7 @@
   "motivos": [
     {
       "id": "magoa",
-      "peso": 500,
+      "peso": 15000,
       "motor": "Lete",
       "se": {
         "ator.magoa": {
@@ -36,6 +36,7 @@
     },
     {
       "id": "sem_trabalho",
+      "peso": 2500,
       "motor": "Ergane",
       "se": {
         "marcas": [
@@ -46,6 +47,7 @@
     },
     {
       "id": "doente",
+      "peso": 700,
       "motor": "Ananke",
       "se": {
         "marcas": [
@@ -56,7 +58,7 @@
     },
     {
       "id": "casa",
-      "peso": 9000,
+      "peso": 3000,
       "motor": "Thymos",
       "se": {
         "ator.ft_plano": "casa"
@@ -65,7 +67,7 @@
     },
     {
       "id": "viagem",
-      "peso": 4000,
+      "peso": 15000,
       "motor": "Thymos",
       "se": {
         "marcas": [
@@ -76,6 +78,7 @@
     },
     {
       "id": "sabe",
+      "peso": 15000,
       "motor": "Pheme",
       "se": {
         "algumaMarca": [
@@ -92,11 +95,11 @@
       "idade": [
         17,
         92
-      ],
-      "peso": 1200
+      ]
     },
     {
       "id": "plano",
+      "peso": 500,
       "motor": "Mímesis",
       "se": {
         "ator.traco": "ambicioso"

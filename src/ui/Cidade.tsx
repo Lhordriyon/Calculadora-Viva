@@ -3,6 +3,7 @@ import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { DefNacao } from '../motor/esquema.ts';
 import { cidadesDaNacao, moraFora, nacaoOndeMora } from '../motor/fora.ts';
+import { acertarCidade } from '../motor/frase.ts';
 import { daNacao } from '../motor/nacoes.ts';
 import { previaDaMudanca, type PreviaDaMudanca } from '../motor/mudanca.ts';
 import { cidadesPorRegiao } from '../motor/origem.ts';
@@ -171,7 +172,7 @@ export function Cidade({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteud
           {motivo && <p class="nota">Agora não: {motivo}.</p>}
           <div class="escolhas-origem">
             <button type="button" class="botao" aria-disabled={motivo !== null} onClick={() => aoOperar(op)}>
-              {p.pais ? (p.visto && p.visto.chance < 1 ? 'Pedir o visto e ir' : p.visto ? `Morar ${daNacao(p.pais, 'na')}` : `Mudar para ${p.cidade}`) : `Mudar para ${p.cidade}`}
+              {p.pais ? (p.visto && p.visto.chance < 1 ? 'Pedir o visto e ir' : p.visto ? `Morar ${daNacao(p.pais, 'na')}` : acertarCidade(`Mudar para ${p.cidade}`)) : acertarCidade(`Mudar para ${p.cidade}`)}
             </button>
             <button type="button" class="botao secundario" onClick={() => setCidade('')}>
               Ficar aqui

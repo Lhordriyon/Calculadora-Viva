@@ -60,7 +60,7 @@ describe('sorteio por domínio', () => {
 
   it('comprar outra coisa antes não muda a resposta da vaga', () => {
     let conferidas = 0;
-    for (let semente = 1; semente <= 40; semente++) {
+    for (let semente = 1; semente <= 120 && conferidas < 8; semente++) {
       const antes = ate24(semente);
       if (!antes.vivo) continue;
       const depois = structuredClone(antes);

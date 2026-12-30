@@ -1,7 +1,7 @@
 [
   {
     "id": "primeiro_domingo_longe",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 2,
     "texto": "Primeiro domingo de verdade em {cidade}. A geladeira tem [um limão e meia pizza|água, mostarda e esperança|o que sobrou da mudança], e o telefone não toca, porque aqui ninguém tem o seu número.",
     "resumo": "passou o primeiro domingo em {cidade}",
     "escolhas": [

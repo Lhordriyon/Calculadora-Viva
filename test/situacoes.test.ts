@@ -28,10 +28,10 @@ function ate(semente: number, idade: number): EstadoVida {
   return e;
 }
 
-/** Quem joga aos 40, sem salário, sem fila marcada e sem nada guardado. */
+/** Quem joga aos 39 (aos 40 é ano de eleição, e a urna tem a vez dela), sem salário, sem fila marcada e sem nada guardado. */
 function semTrabalho(): EstadoVida {
   for (let s = 1; s < 60; s++) {
-    const e = ate(s, 40);
+    const e = ate(s, 39);
     if (!e.vivo || !e.entidades['lugar'] || e.entidades['lugar'].q['exterior']) continue;
     const eu = e.entidades['eu']!;
     Object.assign(eu.n, { renda: 0, saude: 85, felicidade: 75, dinheiro: 3000 });

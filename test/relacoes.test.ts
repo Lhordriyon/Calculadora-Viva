@@ -21,6 +21,8 @@ function adulto(semente = 7): EstadoVida {
   for (const en of Object.values(e.entidades)) if (en.nascimento !== undefined) en.nascimento -= 0;
   e.entidades['mae']!.vivo = true;
   delete e.entidades['pai']!.q['ausente'];
+  // Aos trinta, com a própria casa.
+  ganhar(e, [], 'eu', 'independente', null);
   return e;
 }
 

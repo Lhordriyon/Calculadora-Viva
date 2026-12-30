@@ -90,9 +90,9 @@
   },
   {
     "id": "sair_de_casa",
-    "idade": [18, 28],
+    "apenasAgendado": true,
+    "onde": "qualquer",
     "condicoes": { "semMarcas": ["independente", "mora_com_pais"] },
-    "peso": 2500,
     "valores": { "aluguel": 1200 },
     "texto": "{quem_comenta} comentou, sem olhar para você, que \"tem gente da sua idade que já mora sozinha\". Um quarto [perto do centro|no bairro vizinho|perto da faculdade] custa {aluguel} por mês.",
     "resumo": "decidiu se saía de casa",
@@ -114,7 +114,7 @@
         "resumo": "saiu de casa para dividir apartamento com amigos",
         "resultado": {
           "texto": "Louça acumulada, conta de luz dividida em planilha e liberdade total para comer cereal no jantar.",
-          "efeitos": { "custo": { "definir": 18000 }, "felicidade": 5, "marcas": ["independente"] }
+          "efeitos": { "custo": { "definir": 14000 }, "felicidade": 5, "marcas": ["independente"] }
         }
       },
       {
@@ -476,6 +476,10 @@
     "repetivel": true,
     "intervalo": 3,
     "trechos": {
+      "comeco": [
+        { "se": { "paquera": { "min": 1 } }, "texto": "[O número novo no celular tocou, e era a pessoa daquela noite.|A pessoa da última saída mandou mensagem: \"lembra de mim?\" Você lembrava.|Vocês tinham marcado de se ver de novo, e desta vez ninguém desmarcou.]" },
+        { "texto": "Você conhece alguém {onde}." }
+      ],
       "encontro": [
         { "se": { "marcas": ["mora_fora"] }, "texto": "[num restaurante em que nenhum dos dois sabia ler o cardápio|num bar com música ao vivo|numa feira de domingo, debaixo de um guarda-chuva só]" },
         { "texto": "[num rodízio de pizza|num boteco com música ao vivo|numa feira de domingo|na fila do pastel, que andou devagar demais e ninguém reclamou]" }
@@ -506,7 +510,7 @@
         }
       ]
     },
-    "texto": "Você conhece alguém {onde}. [A conversa flui como se vocês já se conhecessem.|Vocês riem das mesmas coisas, o que é raro.|Três horas passam como dez minutos.|Vocês discordam de tudo, e é divertido.|Tem gosto de música boa e de sotaque de outro lugar.]",
+    "texto": "{comeco} [A conversa flui como se vocês já se conhecessem.|Vocês riem das mesmas coisas, o que é raro.|Três horas passam como dez minutos.|Vocês discordam de tudo, e é divertido.|Tem gosto de música boa e de sotaque de outro lugar.]",
     "resumo": "conheceu alguém especial",
     "escolhas": [
       {

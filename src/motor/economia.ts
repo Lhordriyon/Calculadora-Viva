@@ -10,6 +10,7 @@
  * especial e o pagamento com o que sobra vão para eles também.
  */
 import { custoDaTerra } from './gaia.ts';
+import { moraComOsPais } from './relacoes.ts';
 import { moraFora } from './fora.ts';
 import { sisicAtivo } from './mandato-sisic.ts';
 import { empresasDe, parteQueCabe, parteQueCabeNaClasse, valorDosTitulos } from './campos.ts';
@@ -17,6 +18,7 @@ import { ATIVOS, LIQUIDEZ, PADRAO_PADRAO, PADROES, type Ativo, type Padrao } fro
 import { acompanharCaixa, creditoNovo, jurosDoAno, limiteDeCredito, rotativos, saldoDe } from './contratos.ts';
 import { anotar } from './livro.ts';
 import {
+  PARTE_NA_CASA_DOS_PAIS,
   GASTO_DA_SOBRA,
   GASTO_DO_PATRIMONIO,
   IDADE_GASTO_VELHICE,
@@ -249,7 +251,8 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
     // Quem mora fora não paga o imposto novo daqui nem recebe o auxílio, e o bico de lá paga o preço de lá.
     const fora = moraFora(e);
     const liquida = pobre || fora ? renda : renda * (1 + (pais.imposto ?? 0));
-    const consumo = Math.max((n['custo'] ?? 0) * custoDaTerra(e), pisoCusto(e.idade) * custoVida);
+    // Quem ainda mora com os pais divide a casa e a panela: o mínimo do mês é menor (I-501).
+    const consumo = Math.max((n['custo'] ?? 0) * custoDaTerra(e), pisoCusto(e.idade) * custoVida * (moraComOsPais(e) ? PARTE_NA_CASA_DOS_PAIS : 1));
     // Quem não tem salário vive de bico e do auxílio, se precisa: o filho de quem pode vive da mesada (e o dinheiro sai de
     // quem paga), e quem tem reserva de sobra não serve mesa nem entra na fila do auxílio.
     const quemPaga = renda <= 0 && !dono ? quemDaMesada(e) : undefined;

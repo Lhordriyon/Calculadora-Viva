@@ -185,6 +185,9 @@ function estratoComFolga(e: EstadoVida, atual: number, agora: Lugar): number {
 
 // ---------------------------------------------------------------- o porquê: a decisão que mais trouxe ou levou
 
+/** De cada real a mais de salário, o que sobra em vez de virar gasto e imposto. */
+const PARTE_DO_SALARIO_QUE_FICA = 0.4;
+
 const CAMPOS_DE_QUEM_JOGA = new Set<string>(['eu.dinheiro', ...ATIVOS.map((a) => `eu.${a}`)]);
 
 /** É um lugar onde a riqueza de quem joga fica (a conta, os investimentos, as empresas do grupo, os bens, os títulos). */
@@ -221,6 +224,12 @@ function movimento(h: Entrada, so: ((c: string) => boolean) | undefined): { sald
   return { saldo, semente };
 }
 
+/** O que a decisão que aumentou a renda já pôs na conta, tirando o que a vida gastou no caminho. */
+function oQueOSalarioTrouxe(e: EstadoVida, h: Entrada): number {
+  const d = (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.renda' ? (m.d ?? 0) : 0), 0);
+  return d <= 0 ? 0 : Math.min(d, e.entidades['eu']?.n['renda'] ?? 0) * (e.ano - h.ano) * PARTE_DO_SALARIO_QUE_FICA;
+}
+
 /** A entrada tem uma frase para o porquê (virada.ts › frase): a decisão de quem joga, ou o que veio dos outros e do país. */
 function contaUmPorque(h: Entrada): boolean {
   if (h.escolha) return true;
@@ -230,6 +239,8 @@ function contaUmPorque(h: Entrada): boolean {
 /**
  * A causa de uma subida (a decisão que mais trouxe nos últimos `anos`) ou de uma queda (a que mais levou): a entrada,
  * se ela mexeu com pelo menos `minimo`. `so` limita aos caminhos de uma parte do patrimônio (o grupo).
+ * Vale também o que aconteceu neste ano (a herança da mãe explica a faixa nova melhor que a do pai, oito anos antes), e o
+ * salário conta pelo que trouxe desde então: quem se elegeu aos 46 ficou rico pelo cargo, e não pelo dia em que aplicou (I-501).
  */
 export function causaDaRiqueza(e: EstadoVida, para: 'cima' | 'baixo', anos: number, minimo: number, so?: (c: string) => boolean): number | null {
   let melhor: { id: number; v: number } | null = null;
@@ -237,9 +248,9 @@ export function causaDaRiqueza(e: EstadoVida, para: 'cima' | 'baixo', anos: numb
     const h = e.historico[i]!;
     if (h.ano < e.ano - anos) break;
     // O empréstimo de outra pessoa não é riqueza: a promissória é dívida (promissorias.ts), fora de eu.divida.
-    if (h.ano >= e.ano || !contaUmPorque(h) || h.mudancas?.some((m) => m.c.startsWith('prm'))) continue;
+    if (!contaUmPorque(h) || h.mudancas?.some((m) => m.c.startsWith('prm'))) continue;
     const mov = movimento(h, so);
-    const v = para === 'cima' ? Math.max(mov.saldo, mov.semente) : -mov.saldo;
+    const v = para === 'cima' ? Math.max(mov.saldo, mov.semente, so ? 0 : oQueOSalarioTrouxe(e, h)) : -mov.saldo;
     if (v >= minimo && (!melhor || v > melhor.v)) melhor = { id: h.id, v };
   }
   return melhor?.id ?? null;

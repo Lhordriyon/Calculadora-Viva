@@ -8,6 +8,7 @@ import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { DefCargo, DefCarreira } from '../motor/esquema.ts';
 import { moraFora } from '../motor/fora.ts';
+import { acertarCidade } from '../motor/frase.ts';
 import { candidatosDe, ondeAbreMais, vagasDe } from '../motor/vagas.ts';
 import { anosNoPoder, cargoDe, chanceDeEleicao, desgasteDoPoder, ondeDoCargo, proximaEleicao } from '../motor/poder.ts';
 import { FORMAS_DA_COROA, type FormaDaCoroa } from '../motor/constantes.ts';
@@ -170,7 +171,7 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
 function aFila(vida: EstadoVida, k: DefCarreira): string {
   if (moraFora(vida)) return '';
   const vagas = vagasDe(vida, k);
-  return `${vagas === 1 ? 'Uma vaga' : `${vagas} vagas`} em ${vida.entidades['lugar']?.nome ?? 'sua cidade'} para ${candidatosDe(vagas, k)} pessoas. `;
+  return acertarCidade(`${vagas === 1 ? 'Uma vaga' : `${vagas} vagas`} em ${vida.entidades['lugar']?.nome ?? 'sua cidade'} para ${candidatosDe(vagas, k)} pessoas. `);
 }
 
 /** Uma profissão da lista: o salário do começo ao topo e a chance (ou o motivo de não poder agora). */

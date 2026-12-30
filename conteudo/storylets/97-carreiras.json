@@ -213,7 +213,7 @@
     ]
   },
   {
-    "id": "proposta_em_dolar", "peso": 2600,
+    "id": "proposta_em_dolar", "peso": 9000,
     "idade": [22, 60],
     "condicoes": {
       "carreira": ["programador", "cientista_dados", "engenheiro", "arquiteto"],
@@ -331,7 +331,7 @@
     ]
   },
   {
-    "id": "proposta_da_europa", "peso": 2500,
+    "id": "proposta_da_europa", "peso": 9000,
     "idade": [18, 32],
     "condicoes": { "carreira": ["jogador_futebol", "atleta"], "nivel": { "min": 1 } },
     "texto": "Um clube europeu faz uma proposta milionária. A torcida do seu time faz faixa pedindo para você ficar.",
@@ -563,7 +563,7 @@
   },
   {
     "id": "noite_de_corridas",
-    "peso": 2500,
+    "peso": 9000,
     "idade": [16, 65],
     "condicoes": { "carreira": ["entregador", "motorista_app"], "nivel": { "max": 1 } },
     "repetivel": true,

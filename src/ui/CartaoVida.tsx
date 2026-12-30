@@ -1,3 +1,4 @@
+import { acertarCidade } from '../motor/frase.ts';
 import { Retornos } from './Retornos.tsx';
 import type { Retorno } from '../motor/tipos.ts';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -195,7 +196,7 @@ export function CartaoVida({ resumo, historico, endereco, aoFechar, aoNovaVida, 
           )}
           {resumo.herdeiro?.onde && (
             <p class="nota">
-              {resumo.herdeiro.nome} mora em {resumo.herdeiro.onde}, e é lá que a história continua.
+              {acertarCidade(`${resumo.herdeiro.nome} mora em ${resumo.herdeiro.onde}, e é lá que a história continua.`)}
             </p>
           )}
           {resumo.herdeiro && (

@@ -13,7 +13,7 @@ import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
 import { concorrenteSemDono, mexerNaConcorrente } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
-import { anosDaMarca, idadeDe, ler } from './campos.ts';
+import { anosDaMarca, entradaDe, idadeDe, ler } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { empresaDe, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
@@ -42,6 +42,9 @@ import {
   CHANCE_PERDA_PATRIMONIO,
   DEMISSAO_BASE,
   ANOS_DA_PAQUERA,
+  CHANCE_DE_SAIR_DE_CASA,
+  CHANCE_DO_REENCONTRO,
+  IDADE_DA_CASA,
   ANOS_REMORSO,
   ANOS_SEM_MESA,
   CONFIANCA_DA_FALTA,
@@ -159,9 +162,10 @@ export function acontecer(
   return lancar(e, entrada, reg);
 }
 
-/** Quem acabou de perder o emprego não perde o seguinte em dois anos: a irmã "parou de vender o que faz" aos 49 e de novo aos 51 (I-500). */
+/** Quem acabou de perder o emprego não perde o seguinte em dois anos: a irmã "parou de vender o que faz" aos 49 e de novo aos 51 (I-500). Nem quem acabou de abrir a loja a fecha no mesmo ano (I-501). */
 const ANOS_NO_EMPREGO_NOVO = 5;
-const perdeuHaPouco = (e: EstadoVida, papel: string): boolean => e.historico.some((h) => h.ref === 'regra:demitido' && h.ator === papel && e.ano - h.ano < ANOS_NO_EMPREGO_NOVO);
+const perdeuHaPouco = (e: EstadoVida, papel: string): boolean =>
+  e.historico.some((h) => h.ator === papel && ((h.ref === 'regra:demitido' && e.ano - h.ano < ANOS_NO_EMPREGO_NOVO) || (e.ano - h.ano < 2 && (h.mudancas?.some((m) => m.c === `${papel}.ocupacao`) ?? false))));
 
 /** Quantas vezes esta pessoa já foi demitida (do livro): quem já passou por isso escolhe firma mais firme e guarda contato. */
 function jaPerdeuOEmprego(e: EstadoVida, papel: string, en: Entidade): number {
@@ -968,8 +972,35 @@ export function regraDoAmor(e: EstadoVida, c: Conteudo): void {
   const paquera = eu.q['paquera'];
   const traco = c.tracosJogador.get(eu.t['traco'] ?? '');
   const aparencia = 0.6 + (eu.n['aparencia'] ?? 50) / 125;
-  const chance = chanceDeAmor(e.idade) * (1 + PAQUERA_AMOR * Math.min(3, paquera?.v ?? 0)) * aparencia * (traco?.amor ?? 1);
-  if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro', ano: e.ano, origem: paquera ? ultimaPaquera(e) : null });
+  // Quem trocou contato no ano passado ouve a resposta: "marcaram de se ver de novo" não podia ficar no ar (I-501).
+  const ultima = paquera ? ultimaPaquera(e) : null;
+  const deOntem = ultima !== null && e.ano - (entradaDe(e, ultima)?.ano ?? 0) <= 1;
+  const chance = deOntem ? CHANCE_DO_REENCONTRO : chanceDeAmor(e.idade) * (1 + PAQUERA_AMOR * Math.min(3, paquera?.v ?? 0)) * aparencia * (traco?.amor ?? 1);
+  if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro', ano: e.ano, origem: ultima });
+}
+
+/** A última entrada em que o trabalho pagou melhor: é ela que dá para o aluguel. */
+const oQuePagaOAluguel = (e: EstadoVida): number | null => e.historico.findLast((h) => h.mudancas?.some((m) => m.c === 'eu.renda' && (m.d ?? 0) > 0))?.id ?? null;
+
+/**
+ * Sair da casa dos pais tem hora (I-501): com o primeiro salário a conversa pode vir em qualquer ano, e aos 25 ela vem.
+ * Era uma cena de sorteio, e em 400 vidas ela veio uma vez: quase todo adulto nunca tinha saído da casa da mãe, e pagava
+ * o despejo de um aluguel que nunca teve. Quem casa, compra a casa ou passa dos trinta já tem o próprio endereço.
+ */
+export function regraDaCasa(e: EstadoVida, c: Conteudo): void {
+  const eu = e.entidades['eu']!;
+  if (e.idade < 19 || eu.q['independente']) return;
+  const propria = eu.q['casado'] ?? eu.q['casa_propria'];
+  if (propria || (e.idade > IDADE_DA_CASA.fim && !eu.q['mora_com_pais'])) {
+    const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:casa_sua', texto: '', calada: true });
+    const reg: Mudanca[] = [];
+    if (eu.q['mora_com_pais']) perder(e, reg, 'eu', 'mora_com_pais');
+    ganhar(e, reg, 'eu', 'independente', propria?.causa ?? entrada.id);
+    lancar(e, entrada, reg);
+    return;
+  }
+  if (eu.q['mora_com_pais'] || e.idade > IDADE_DA_CASA.fim || !c.porId.has('sair_de_casa') || e.vistos['sair_de_casa'] || e.agenda.some((a) => a.evento === 'sair_de_casa')) return;
+  if (e.idade >= IDADE_DA_CASA.certa || ((eu.n['renda'] ?? 0) > 0 && aleatorio(e.rng) < CHANCE_DE_SAIR_DE_CASA)) e.agenda.push({ evento: 'sair_de_casa', ano: e.ano, origem: oQuePagaOAluguel(e) });
 }
 
 /**

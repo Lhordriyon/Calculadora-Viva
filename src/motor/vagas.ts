@@ -6,6 +6,7 @@
 import type { Conteudo } from './conteudo.ts';
 import { vagasNaEra } from './eras.ts';
 import type { DefCarreira } from './esquema.ts';
+import { acertarCidade } from './frase.ts';
 import { moraFora } from './fora.ts';
 import { ANOS_NA_FILA, FILA_ANDA, FORCA_DO_POLO, FORCA_DO_RAMO, TAMANHO_DA_CIDADE, VAGA_NO_BOLSO, VAGAS_DO_OFICIO } from './regras.ts';
 import { aleatorio, criarRng, misturar } from './rng.ts';
@@ -70,7 +71,7 @@ export function fatorDaVaga(e: EstadoVida, def: DefCarreira, vezes: number): num
 /** Não abriu vaga neste ano, na cidade onde você mora. */
 export function semVaga(e: EstadoVida, def: DefCarreira): string | null {
   if (moraFora(e) || vagasDe(e, def) > 0) return null;
-  return def.estavel ? 'não abriu concurso este ano' : `não abriu vaga em ${e.entidades['lugar']?.nome ?? 'sua cidade'} este ano`;
+  return def.estavel ? 'não abriu concurso este ano' : acertarCidade(`não abriu vaga em ${e.entidades['lugar']?.nome ?? 'sua cidade'} este ano`);
 }
 
 /** Quanta gente disputa as vagas, para a chance de quem é mediano. */

@@ -13,6 +13,7 @@
  */
 import { classeDoPatrimonio, patrimonioTotal, quemE } from './campos.ts';
 import { ehFilho, ehIrmao, GOSTOS, papelBase, VISOES_RUINS, type Gosto, type Humor, type Visao } from './constantes.ts';
+import { IDADE_DA_CASA } from './regras.ts';
 import type { Entidade, Entrada, EstadoVida, Ocupacao } from './tipos.ts';
 
 // ---- quem era quem (a identidade de pessoas)
@@ -92,13 +93,19 @@ export function gostoDe(en: Entidade): Gosto {
 
 const tem = (en: Entidade, q: string): boolean => (en.q[q]?.v ?? 0) > 0;
 
+/** Quem joga ainda mora com os pais: a criança, quem escolheu ficar e quem ainda não saiu (até os trinta). */
+export function moraComOsPais(e: EstadoVida): boolean {
+  const eu = e.entidades['eu']!;
+  return e.idade < 18 || tem(eu, 'mora_com_pais') || (e.idade <= IDADE_DA_CASA.fim && !tem(eu, 'independente') && !tem(eu, 'casado') && !tem(eu, 'casa_propria'));
+}
+
 /**
  * Quem mora na sua casa: a avó da infância, enquanto você também mora lá, e quem você levou para morar com você depois
  * de adulto (`mora_junto`, que as cenas de cuidar dos pais dão).
  */
 export function moraJunto(e: EstadoVida, en: Entidade): boolean {
   const q = en.q['mora_junto'];
-  return Boolean(q && q.v > 0) && (q!.idade >= 18 || e.idade < 18 || tem(e.entidades['eu']!, 'mora_com_pais'));
+  return Boolean(q && q.v > 0) && (q!.idade >= 18 || moraComOsPais(e));
 }
 
 /** Quem convive com quem joga no dia a dia: o ano não conta como ano sem contato. */
@@ -108,14 +115,14 @@ export function convivem(e: EstadoVida, id: string, en: Entidade): boolean {
   if (ehFilho(id)) return e.ano - (en.nascimento ?? e.ano) < 18;
   // Quem mora com você, e quem você visita toda semana (`por_perto`: a cuidadora com almoço de domingo, a casa ao lado), não fica anos sem se falar.
   if (moraJunto(e, en) || (tem(en, 'por_perto') && !tem(en, 'mora_longe'))) return true;
-  if (id === 'mae' || id === 'pai') return !tem(en, 'ausente') && (e.idade < 18 || tem(eu, 'mora_com_pais'));
+  if (id === 'mae' || id === 'pai') return !tem(en, 'ausente') && !tem(en, 'mora_longe') && moraComOsPais(e);
   // O neto que mora com os pais vê a avó da mesma cidade no almoço de domingo.
   if (id === 'avo') return e.idade < 18 && !tem(en, 'mora_longe');
   if (id === 'amigo') return e.idade < 18;
   // O colega e o chefe são de todo dia: só existem enquanto quem joga trabalha com eles.
   if (id === 'colega' || id === 'chefe' || id === 'gestor') return true;
   // Os irmãos dividem a casa enquanto quem joga mora com os pais e o irmão ainda não saiu de casa.
-  if (ehIrmao(id)) return (e.idade < 18 || tem(eu, 'mora_com_pais')) && e.ano - (en.nascimento ?? e.ano) < 24 && !tem(en, 'mora_longe') && !tem(en, 'casado');
+  if (ehIrmao(id)) return moraComOsPais(e) && e.ano - (en.nascimento ?? e.ano) < 24 && !tem(en, 'mora_longe') && !tem(en, 'casado');
   return false;
 }
 

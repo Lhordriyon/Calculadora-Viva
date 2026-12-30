@@ -259,4 +259,22 @@ describe('o espaço e as patentes têm a mesma dona', () => {
     for (const r of ['espaco', 'patente', 'nacao']) expect(entrou(hs, chamada(e, mercearia)!.id, r), r).toBe(1);
     inteiro(e);
   });
+
+  it('a última patente rende o último real, os laboratórios trocam de dona, e a verba é da que paga (I-503)', () => {
+    const { e, grande, mercearia } = duas();
+    const n = e.entidades['pais']!.n;
+    faz(e, { acao: 'ciencia', valor: 0.05 } as never);
+    n['fr_ciencia_verba'] = 0.05;
+    // Só sobrou a patente de um real, e a dona dela está sem caixa.
+    for (const k of Object.keys(n)) if (k.startsWith('fr_nac_') || k.startsWith('fr_esp_')) n[k] = 0;
+    n['fr_royalties'] = 1;
+    n['fr_tem_dona'] = 1;
+    const dona = chamada(e, grande)!;
+    Object.assign(dona.n, { fr_rede: 0, fr_espaco: 0, fr_patentes: 1 });
+    e.entidades['banco']!.n['dinheiro']! += dona.n['caixa']!;
+    dona.n['caixa'] = 0;
+    umAno(e);
+    expect(chamada(e, grande)!.n['caixa']).toBeGreaterThanOrEqual(0);
+    expect(chamada(e, mercearia)!.n['caixa']).toBeGreaterThan(0);
+  });
 });

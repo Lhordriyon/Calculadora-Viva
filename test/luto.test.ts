@@ -66,6 +66,9 @@ describe('como as pessoas morrem', () => {
 describe('o velório tem cena', () => {
   it('mãe e pai sempre têm; o irmão distante tem a cena do silêncio; o bicho tem a dele', () => {
     const e = ate(3, 30);
+    // Com a própria casa: quem mora com a mãe não passou nove anos sem falar com ela.
+    e.entidades['eu']!.q['independente'] ??= { v: 1, ano: e.ano, idade: e.idade, causa: null };
+    delete e.entidades['eu']!.q['mora_com_pais'];
     const en = (v: number) => ({ ...e.entidades['mae']!, q: {}, n: { ...e.entidades['mae']!.n, vinculo: v, sem_contato: 0 } });
     expect(cenaDoLuto(e, 'mae', en(10))).toBe('luto_de_quem_te_criou');
     // Anos sem se falar: o velório é o de quem estava longe, por mais laço que tenha sobrado.
@@ -177,6 +180,8 @@ describe('o hospital e o cemitério não viram rotina (I-376, I-381)', () => {
 
   it('quem você cuidava não é “quem estava longe”, e a segunda perda distante fica na linha da morte', () => {
     const e = ate(3, 34);
+    // A avó que criou tem o velório dela.
+    delete e.entidades['eu']!.q['criado_pela_vo'];
     const avo = e.entidades['avo'] ?? e.entidades['pai']!;
     Object.assign(avo.n, { vinculo: 5, sem_contato: 9 });
     delete avo.q['mora_junto'];

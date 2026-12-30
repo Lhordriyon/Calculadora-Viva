@@ -228,15 +228,17 @@ export function previsaoDaCiencia(e: EstadoVida, c: Conteudo): { teto: number; g
 }
 
 export function anoDaCiencia(e: EstadoVida, c: Conteudo): void {
-  const x = operadora(e);
+  const dona = operadora(e);
   const royalties = num(e, 'royalties');
-  if (!x || e.idade < 18) return;
+  if (!dona || e.idade < 18) return;
   const reg: Mudanca[] = [];
   if (royalties >= 1) {
-    receber(e, reg, x, royalties, 'mercado', 'patente');
+    receber(e, reg, dona, royalties, 'mercado', 'patente');
     porNum(e, reg, 'royalties', Math.floor(royalties * 0.9));
-    atualizarDona(e, c, reg, x);
+    atualizarDona(e, c, reg, dona);
   }
+  // A patente que rendeu o último real solta os laboratórios: quem paga a pesquisa passa a ser outra, e a verba é da que paga (I-503).
+  const x = operadora(e) ?? dona;
   const verba = verbaDoAno(e);
   const quemMandou = decisaoSobre(e, 'frente:bonus', 'pais.fr_ciencia_extra', ...guardados(e).map((g) => `${g.x.id}.fr_bonus_ciencia`));
   const recorrente = Math.min(verba, livreDe(e, x) * verbaDaCiencia(e));

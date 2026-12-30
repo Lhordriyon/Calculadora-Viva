@@ -10,7 +10,8 @@
  */
 import { moradiaDe, sairDe } from './bens.ts';
 import { tentouEsteAno, viveDoNegocio } from './carreira.ts';
-import { moraJunto } from './relacoes.ts';
+import { acertarCidade } from './frase.ts';
+import { moraComOsPais, moraJunto } from './relacoes.ts';
 import { chanceNaArea, cidadeNoBrasil, cidadesDaNacao, custoDeVidaDaNacao, desempregoDaNacao, marcasDaNacao, moraFora, nacaoDaCidade, nacaoOndeMora, primeiroSalarioDaNacao, salarioDaNacao, vistoPara, type Visto } from './fora.ts';
 import { IRMAOS, FILHOS, ehAmigo } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -230,7 +231,7 @@ function despesaNaCidade(e: EstadoVida, nome: string, custoDeVida: number, fator
   else if (eu.q['casa_propria']) custo *= ALUGUEL_DE_NOVO;
   custo *= fator;
   if (eu.t['casa_em'] === nome) custo /= ALUGUEL_DE_NOVO;
-  return e.idade >= 18 && (eu.q['mora_com_pais'] || !eu.q['independente']) ? Math.max(custo, CASA_NOVA * custoDeVida) : custo;
+  return e.idade >= 18 && moraComOsPais(e) ? Math.max(custo, CASA_NOVA * custoDeVida) : custo;
 }
 
 export function motivoParaNaoOperarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca): string | null {
@@ -360,7 +361,7 @@ export function operarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca, r
     if (!sim) {
       somar(e, reg, 'amor', 'vinculo', -4);
       somar(e, reg, 'eu', 'felicidade', -2);
-      return { texto: `Você queria mudar para ${cidade.nome}. ${par.nome} disse que não ia, ${pq.texto}. As caixas de papelão ficaram dobradas atrás da porta.`, resumo: `quis mudar para ${cidade.nome}, e ${par.nome} não quis`, ...(causas ? { causas } : {}) };
+      return { texto: acertarCidade(`Você queria mudar para ${cidade.nome}. ${par.nome} disse que não ia, ${pq.texto}. As caixas de papelão ficaram dobradas atrás da porta.`), resumo: acertarCidade(`quis mudar para ${cidade.nome}, e ${par.nome} não quis`), ...(causas ? { causas } : {}) };
     }
     aceito = ` ${par.nome} topou, ${pq.texto}.`;
   }
@@ -397,7 +398,7 @@ export function operarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca, r
   if ((pais || veioDeFora) && !noMesmo) return { texto: `${chegada(e, antes, cidade)}${aceito}${foram}${emprego}`, resumo: pais ? `foi morar ${daNacao(pais, 'na')}` : `voltou para o Brasil`, ...(causas ? { causas } : {}) };
   const volta = eu.t['cidade_natal'] === cidade.nome;
   const inicio = volta ? sortear(e.rng, [`Voltou para ${cidade.nome}. A rua era a mesma, e você, não.`, `Voltou para ${cidade.nome}, e o porteiro perguntou se era visita.`]) : sortear(e.rng, [`Trocou ${antes} por ${cidade.nome}, com a vida dentro de um caminhão.`, `Saiu de ${antes} de madrugada e chegou a ${cidade.nome} com fome e com a chave errada.`, `Mudou de ${antes} para ${cidade.nome}. O sofá não passou na porta, e ficou na calçada, para quem quisesse.`, `Deixou ${antes} num domingo e acordou em ${cidade.nome} numa segunda, sem saber onde ficava a padaria.`]);
-  return { texto: `${inicio}${aceito}${foram}${emprego}`, resumo: volta ? `voltou para ${cidade.nome}` : `se mudou de ${antes} para ${cidade.nome}`, ...(causas ? { causas } : {}) };
+  return { texto: acertarCidade(`${inicio}${aceito}${foram}${emprego}`), resumo: acertarCidade(volta ? `voltou para ${cidade.nome}` : `se mudou de ${antes} para ${cidade.nome}`), ...(causas ? { causas } : {}) };
 }
 
 const lista = (nomes: string[]): string => (nomes.length < 2 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}`);
@@ -423,9 +424,9 @@ function apertarOCinto(e: EstadoVida, reg: Mudanca[], renda: number): void {
 
 /** A frase da chegada a outro país, ou da volta ao Brasil. */
 function chegada(e: EstadoVida, antes: string, cidade: Lugar): string {
-  if (!cidade.pais) return sortear(e.rng, [`Voltou para o Brasil com duas malas e pediu um pão na chapa em português, só para ouvir.`, `Deixou ${antes} e desembarcou em ${cidade.nome} com a mala cheia de presente e de casaco inútil.`, `Voltou. No aeroporto, chorou na placa da saída, e o rapaz do táxi fingiu que era alergia.`]);
+  if (!cidade.pais) return acertarCidade(sortear(e.rng, [`Voltou para o Brasil com duas malas e pediu um pão na chapa em português, só para ouvir.`, `Deixou ${antes} e desembarcou em ${cidade.nome} com a mala cheia de presente e de casaco inútil.`, `Voltou. No aeroporto, chorou na placa da saída, e o rapaz do táxi fingiu que era alergia.`]));
   const la = daNacao(cidade.pais, 'na');
-  return sortear(e.rng, [`Foi morar ${la}. A vida coube em duas malas de vinte e três quilos, e sobrou gente do lado de fora do vidro.`, `Trocou ${antes} por ${cidade.nome}. No primeiro dia, pediu um café e recebeu outra coisa.`, `Desembarcou em ${cidade.nome} com um casaco emprestado e o endereço de um primo de um amigo.`, `Mudou-se para ${cidade.nome}, ${la}. O silêncio da primeira noite tinha outro sotaque.`]);
+  return acertarCidade(sortear(e.rng, [`Foi morar ${la}. A vida coube em duas malas de vinte e três quilos, e sobrou gente do lado de fora do vidro.`, `Trocou ${antes} por ${cidade.nome}. No primeiro dia, pediu um café e recebeu outra coisa.`, `Desembarcou em ${cidade.nome} com um casaco emprestado e o endereço de um primo de um amigo.`, `Mudou-se para ${cidade.nome}, ${la}. O silêncio da primeira noite tinha outro sotaque.`]));
 }
 
 /** A cidadania do país em que se mora (a cena conta o juramento). */
@@ -555,15 +556,15 @@ export function assentarHerdeiro(e: EstadoVida, c: Conteudo, antiga: EstadoVida,
   if (orfao) return `Sem ninguém que cuidasse de você em ${daqui}, você voltou para ${minha}, a terra da família.`;
   const ondeE = cidade.pais ? `${minha}, ${daNacao(cidade.pais, 'na')}` : minha;
   const velho = antiga.entidades['eu']!.nome;
-  return moraFora(antiga) ? `Você mora em ${ondeE}, e a vida é lá: quem vivia em ${daqui} era ${velho}.` : `Você mora em ${ondeE}, longe da casa de ${velho}.`;
+  return acertarCidade(moraFora(antiga) ? `Você mora em ${ondeE}, e a vida é lá: quem vivia em ${daqui} era ${velho}.` : `Você mora em ${ondeE}, longe da casa de ${velho}.`);
 }
 
 /** Quem herda no país de fora diz desde quando: quem nasceu lá, e quem foi levado. */
 function morouLa(e: EstadoVida, c: Conteudo, cidade: string, chegou: number | undefined): string {
   const d = nacaoDaCidade(c, cidade);
   const la = d ? `${cidade}, ${daNacao(d, 'na')}` : cidade;
-  if (chegou === undefined) return `Você mora em ${la}.`;
+  if (chegou === undefined) return acertarCidade(`Você mora em ${la}.`);
   const idade = chegou - e.anoNascimento;
-  if (idade < 0) return `Você nasceu e mora em ${la}: a família chegou lá em ${chegou}.`;
-  return `Você mora em ${la}, para onde a família foi em ${chegou}, quando você tinha ${idade === 1 ? '1 ano' : idade === 0 ? 'meses de vida' : `${idade} anos`}.`;
+  if (idade < 0) return acertarCidade(`Você nasceu e mora em ${la}: a família chegou lá em ${chegou}.`);
+  return acertarCidade(`Você mora em ${la}, para onde a família foi em ${chegou}, quando você tinha ${idade === 1 ? '1 ano' : idade === 0 ? 'meses de vida' : `${idade} anos`}.`);
 }

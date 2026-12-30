@@ -5,6 +5,7 @@
  *   {amigo:o|a}       concordância com o gênero de um personagem
  *   [um|outro|mais]   alternância sorteada (combinatória barata contra repetição)
  */
+import { acertarCidade } from './frase.ts';
 import { sortear, type Rng } from './rng.ts';
 import type { Genero } from './tipos.ts';
 
@@ -49,7 +50,7 @@ export function renderizar(modelo: string, ctx: ContextoTexto): string {
     const valor = resolver(m[1]!, ctx);
     saida += abreFrase(saida) ? capitalizar(valor) : valor;
   }
-  return saida + comAlternancias.slice(fim);
+  return acertarCidade(saida + comAlternancias.slice(fim));
 }
 
 /** Depois de "Dr. " não começa frase. */

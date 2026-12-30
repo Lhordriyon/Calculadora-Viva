@@ -22,6 +22,7 @@ import { cidadeNoBrasil } from './fora.ts';
 import { caixaSolto, donaDe, empresaDoRegistro, refDaEmpresa } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { DefSetor } from './esquema.ts';
+import { acertarCidade } from './frase.ts';
 import { definirTexto, ganhar, perder, somar } from './livro.ts';
 import { custoDeVidaDa } from './origem.ts';
 import { novaEntidade } from './pessoas.ts';
@@ -76,7 +77,7 @@ export function formaDe(c: Conteudo, forma: string | undefined, setor?: DefSetor
 /** "a fábrica de Campinas", "o laboratório de Recife". */
 export function nomeDaUnidade(c: Conteudo, un: Entidade): string {
   const f = formaDe(c, un.t['forma']);
-  return `${f.f ? 'a' : 'o'} ${f.nome} de ${un.t['cidade'] ?? '?'}`;
+  return acertarCidade(`${f.f ? 'a' : 'o'} ${f.nome} de ${un.t['cidade'] ?? '?'}`);
 }
 
 /** A forma que produz no setor da empresa (a do catálogo; sem ela, "unidade"). */
@@ -566,5 +567,5 @@ function tirarDaEmpresa(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: Entidad
 /** "Fábrica de Campinas": o nome curto da unidade (a entidade guarda; o texto usa nomeDaUnidade, com o artigo). */
 export function rotulo(c: Conteudo, un: Entidade): string {
   const f = formaDe(c, un.t['forma']);
-  return `${f.nome.slice(0, 1).toUpperCase()}${f.nome.slice(1)} de ${un.t['cidade'] ?? '?'}`;
+  return acertarCidade(`${f.nome.slice(0, 1).toUpperCase()}${f.nome.slice(1)} de ${un.t['cidade'] ?? '?'}`);
 }
