@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20cena%20olha%20a%20vida%20de%20agora-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Cada%20frase%20no%20seu%20lugar-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1667-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -14,6 +14,26 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## Cada frase no seu lugar · 30/12/2026
+
+A leitura de vinte vidas tinha deixado 95 passagens que incomodavam sem quebrar a história. Juntei as 95 pela causa, conferi cada uma no código e consertei na raiz.
+
+**O que chegou**
+
+- **O jogo diz o que fez.** Quando você perdoa, recusa, vota ou muda de cidade, a frase conta o que aconteceu com você, e não uma parecida.
+- **Menos frase repetida.** O jogo guarda o que a sua vida já leu e procura outro jeito de dizer. A mesma linha inteira volta bem menos.
+- **Cada ramo fala do seu serviço.** A concorrente de quem tem um banco ou uma fazenda não abre mais "uma vitrine na frente da sua porta", e o recall, a encomenda grande e o primeiro contêiner mudam com o setor.
+- **Quem morre não morre sempre do mesmo jeito.** As causas e as despedidas ganharam variações.
+- **O concurso tem resultado.** Quem estudava anos podia nunca saber se passou.
+- **Quem abre um negócio deixa de estar desempregado,** e a conta da casa muda junto.
+- **O apuro de quem mora fora não é o do Brasil,** e a manchete daqui não chega como se fosse de lá.
+- **Letra grande, texto inteiro.** Com a letra em 1,45, três em cada dez histórias precisavam rolar por dentro do cartão. Agora são menos de duas.
+- **O ano passa um pouco mais rápido.** As mesmas vidas, com cerca de 14% menos conta para o celular fazer.
+
+**O que não chegou:** o número de toques por vida continua acima da meta. A maior parte são escolhas que você quer fazer, e cortar uma delas seria tirar jogo.
+
+**Para testar:** aumente a letra do celular e jogue dez anos. Depois abra uma empresa que não seja loja e veja como a concorrente fala.
 
 ## A cena olha a vida de agora · 30/12/2026
 
@@ -32,8 +52,6 @@ Vinte vidas lidas do começo ao fim deram vinte pontos em que a história se con
 - **Quem herda tem a mãe de verdade.** Quem chegou à vida do seu pai cinco anos antes do fim aparecia como "sua mãe", em quase um herdeiro de cada cinco.
 - **O que se promete é o que se paga.** O INSS paga o valor do botão, a última parcela da família encerra a dívida, e a faculdade a distância leva quatro anos.
 - **Gráficos e mapa, no menu.** O patrimônio, a felicidade, a saúde e o país em curvas, e o mapa com a sua casa, as empresas e as pessoas. O gráfico só aponta um motivo quando ele mexeu mesmo naquele número.
-
-**O que não chegou:** as 95 passagens que incomodam sem quebrar a história, o texto que ainda rola com letra grande, e o número de toques por vida. Ficam para a próxima.
 
 **Para testar:** abra o menu, toque em Gráficos e depois em Mapa. E candidate-se depois de uma condenação.
 

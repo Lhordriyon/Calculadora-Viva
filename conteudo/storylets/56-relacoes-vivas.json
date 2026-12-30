@@ -121,7 +121,7 @@
         { "texto": "[Passaram a tarde fazendo crochê e falando mal da vizinhança|Arrumaram a caixa de fotos antigas e puseram nome atrás de cada uma|Tomaram café na varanda até escurecer, e ninguém acendeu a luz]" }
       ]
     },
-    "texto": "[Um dia inteiro com {ator}.|Você e {ator} tiraram um dia só para isso.|{ator} escolheu o programa, e você foi.|Sábado com {ator}, sem pressa.|Você ligou para {ator} e perguntou o que ia ser. Já estava decidido.] {programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Antes de acabar, {ator:ele|ela} já perguntou quando seria o próximo.|{ator} tirou onze fotos e só uma prestou. Virou a foto do perfil.|Você só lembrou do celular à noite.|{ator} guardou o guardanapo com a data.]",
+    "texto": "[Um dia inteiro com {ator}.|Você e {ator} tiraram um dia só para isso.|{ator} escolheu o programa, e você foi.|Sábado com {ator}, sem pressa.|Você ligou para {ator} e perguntou o que ia ser. Já estava decidido.] {programa}. [Foi o melhor dia de {ator} no mês, e {ator:ele|ela} fez questão de dizer.|{ator} contou para todo mundo, com detalhes que não aconteceram.|Antes de acabar, {ator:ele|ela} já perguntou quando seria o próximo.|{ator} tirou onze fotos e só uma prestou. Virou a foto do perfil.|Ninguém olhou a hora.|{ator} guardou o guardanapo com a data.]",
     "resumo": "passou um dia com {ator} fazendo o que {ator:ele|ela} ama",
     "efeitos": { "dinheiro": -120, "ator.vinculo": 6, "felicidade": 1 }
   },

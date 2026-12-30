@@ -959,7 +959,7 @@
     },
     "mudou_de_cidade": {
       "textos": [
-        "{ator.quem} se mudou para {para}, {porque_foi}. [Agora vocês se falam por áudio de três minutos.|A despedida foi na rodoviária, com pão de queijo e choro.|Ficou a promessa de visitar no feriado.]"
+        "{ator.quem} se mudou para {para}, {porque_foi}. [Agora vocês se falam por áudio de três minutos.|A despedida teve pão de queijo e choro.|Ficou a promessa de visitar no feriado.]"
       ],
       "trechos": {
         "porque_foi": [
@@ -1309,7 +1309,7 @@
       ],
       "meta": {"filhos": {"min": 3}, "algumaMarca": ["namoro", "casado"]},
       "prazo": 30,
-      "conquista": {"texto": "No almoço de domingo faltou cadeira, faltou prato e sobrou barulho. Você olhou a mesa cheia, os três falando ao mesmo tempo, e entendeu que era isso.", "resumo": "realizou o sonho da casa cheia"},
+      "conquista": {"texto": "No almoço de domingo faltou cadeira, faltou prato e sobrou barulho. Você olhou a mesa cheia, com os três em volta, e entendeu que era isso.", "resumo": "realizou o sonho da casa cheia"},
       "vencidoSe": [
         { "se": { "filhos": { "max": 0 }, "semMarcas": ["namoro", "casado"] }, "texto": "A casa não encheu. Teve alguém, teve plano e teve até nome escolhido. Hoje tem você, e uma mesa com cadeira de sobra para quem aparecer.", "resumo": "viu a casa cheia ficar só no plano" },
         { "se": { "marcas": ["sem_filhos"], "algumaMarca": ["namoro", "casado"], "filhos": { "max": 0 } }, "texto": "A casa cheia que você sonhou virou outra: a de dois, com plantas na varanda. Foi escolha, e a escolha foi sua. Num domingo ou outro, você ainda conta as cadeiras.", "resumo": "trocou o sonho da casa cheia por uma casa de dois" }
@@ -4664,7 +4664,7 @@
       "nunca": "Ficou faltando a festa de 80 anos.",
       "ate": 80,
       "perdida": {
-        "textos": ["{ator.quem} fez 80 anos num almoço de domingo comum. Disse que não queria festa mesmo. Ninguém acreditou."],
+        "textos": ["Os 80 anos de {ator.quem} passaram num almoço de domingo comum. {ator:Ele|Ela} disse que não queria festa mesmo. Ninguém acreditou."],
         "resumo": "você não fez a festa de 80 anos de {ator.quem}",
         "magoa": 6
       }

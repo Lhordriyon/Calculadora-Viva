@@ -4,6 +4,24 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Cada frase no seu lugar · 30/12/2026
+
+As 95 causas que "incomodam" da leitura de vinte vidas, juntadas pela raiz (I-522 a I-526). Sem cena nem mecânica nova.
+
+- **A memória das frases** (`inedito.ts`): a comparação ignora nomes e números, e a frase já lida perde para a que ainda não veio.
+- **O motor diz o que fez**: votos, perdão, mudança de cidade, parcela, licitação, carro, INSS e cargo de quem volta falam do que aconteceu (`decisao.ts`, `poder.ts`, `mudanca.ts`, `ambicoes.ts`). A resposta não repete a mágoa que a abertura acabou de contar.
+- **Cada ramo com o seu serviço** (`ambicoes.ts`, `a_encomenda_grande`, `o_recall`, `primeiro_container`): trechos por `empresa.setor`.
+- **Parente que abre negócio** deixa de estar `desempregado`, com renda nova.
+- **O concurso** (`aprovado_concurso_estudo`) é marco: quem estudou anos vê o resultado.
+- **O aviso da justiça** não chega depois da intimação (`dike.ts`).
+- **O parentesco volta** a ser dito depois de oito anos sem a pessoa aparecer (`storylets.ts › comQuemE`).
+- **Na cena montada, quem pede tem nome** (`demiurgo.json`): o mundo no meio da frase tirava o sujeito do pedido.
+- **O texto do evento** (`Palco.tsx`, `estilo.css › .apertado`): com a história já fora da tela, a entrelinha e as margens cedem antes de o texto rolar. A letra não muda.
+- **Tempo por vida** (`storylets.ts › comQuemCabe`, `campos.ts › comEstadoParado`): o filtro barato vem antes, e o patrimônio se soma uma vez enquanto nada muda. O livro das vidas comparadas sai igual byte a byte.
+- **O teste da tentação** joga vidas até completar a prova, em vez de 120 de uma vez, que passavam do minuto na máquina do CI.
+
+---
+
 ## A cena olha a vida de agora · 30/12/2026
 
 Vinte vidas lidas por outra sessão (`docs/leitura-20-vidas.md`, no branch `claude/leitura-20-vidas`), conferidas no código e consertadas pela raiz (I-515, I-518 e I-519).
