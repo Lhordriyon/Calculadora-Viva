@@ -329,6 +329,9 @@ function quedaContada(e: EstadoVida, novo: number): boolean {
   return false;
 }
 
+/** Aos 30 a riqueza da família deixa de contar (`riquezaDoLugar`); no ano seguinte a maior faixa passa a ser a da própria pessoa. */
+const IDADE_DA_PROPRIA_FAIXA = 31;
+
 /**
  * O ano do lugar: a faixa de quem joga anda (com a folga para cair), e a mudança vira linha a partir dos 18 — a
  * faixa nova (marco a partir do 1%), a volta e a queda com causa. A queda sem causa (a família que deixa de pesar
@@ -338,10 +341,19 @@ export function anoDoLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const eu = e.entidades['eu'];
   if (!eu || eu.n['estrato'] === undefined) return;
   const atual = eu.n['estrato'];
-  const maximo = eu.n['estrato_max'] ?? atual;
+  let maximo = eu.n['estrato_max'] ?? atual;
   // A partir dos 30 a faixa é só de quem joga: o dinheiro que foi embora precisa ter sido dela, e não da casa em que nasceu (I-500).
-  if (e.idade >= 30 && atual >= ESTRATO_DE_MARCO && !eu.q['teve_dinheiro']) ganhar(e, reg, 'eu', 'teve_dinheiro', null, 'lugar');
+  // Vale o que a pessoa tem agora: aos 30, a faixa guardada ainda é a da casa dos pais, e quem recusou o fundo ouvia que "o dinheiro foi embora" (I-514).
   const agora = lugarNoPais(e, c);
+  if (e.idade >= 30 && agora.estrato >= ESTRATO_DE_MARCO && !eu.q['teve_dinheiro']) ganhar(e, reg, 'eu', 'teve_dinheiro', null, 'lugar');
+  // A maior faixa da casa dos pais não é de quem saiu dela: quem fazia a própria fortuna aos 42 "voltava" para onde nunca esteve (I-514).
+  if (e.idade === IDADE_DA_PROPRIA_FAIXA) {
+    const minha = Math.max(atual, agora.estrato, ...e.historico.filter((h) => h.ref?.startsWith('lugar:marco:')).map((h) => Number(h.ref!.split(':')[2])));
+    if (minha < maximo) {
+      somar(e, reg, 'eu', 'estrato_max', minha - maximo, 'lugar');
+      maximo = minha;
+    }
+  }
   const novo = estratoComFolga(e, atual, agora);
   if (novo === atual) return;
   const adulto = e.idade >= 18;

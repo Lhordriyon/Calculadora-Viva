@@ -241,8 +241,11 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
   const divida = (d.get('eu.divida') ?? 0) + pago;
   // Investir só troca o dinheiro de lugar: aparece como "investiu", sem o "−R$" do caixa.
   const soInvestiu = investido >= 1 && Math.abs(caixa + investido) < 1;
-  if (!soInvestiu && Math.abs(caixa) >= 1) chips.push({ texto: `${sinal(caixa)}${dinheiro(caixa)}`, cor: 'var(--dinheiro)', ruim: caixa < 0 });
-  if (Math.abs(investido) >= 1) chips.push({ texto: `${investido > 0 ? 'investiu' : 'resgatou'} ${dinheiro(investido)}`, cor: 'var(--dinheiro)' });
+  // A compra paga com o que estava aplicado é uma compra: o jantar dizia "resgatou R$ 600", e não quanto custou (I-514).
+  const pagouComResgate = h.tipo !== 'dinheiro' && investido <= -1 && caixa + investido <= -1;
+  const saldo = pagouComResgate ? caixa + investido : caixa;
+  if (!soInvestiu && Math.abs(saldo) >= 1) chips.push({ texto: `${sinal(saldo)}${dinheiro(saldo)}`, cor: 'var(--dinheiro)', ruim: saldo < 0 });
+  if (!pagouComResgate && Math.abs(investido) >= 1) chips.push({ texto: `${investido > 0 ? 'investiu' : 'resgatou'} ${dinheiro(investido)}`, cor: 'var(--dinheiro)' });
   if (pago >= 1) chips.push({ texto: `pagou ${dinheiro(pago)} da dívida`, cor: 'var(--dinheiro)' });
   if (Math.abs(divida) >= 1) chips.push({ texto: `dívida ${sinal(divida)}${dinheiro(divida)}`, ruim: divida > 0, cor: 'var(--dinheiro)' });
   const renda = d.get('eu.renda') ?? 0;

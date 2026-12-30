@@ -225,7 +225,7 @@
         "texto": "Assinar com o empresário",
         "resumo": "assinou com um empresário depois do vídeo que viralizou",
         "resultado": {
-          "texto": "O contrato tinha doze páginas e uma vírgula estranha. Mas a agenda encheu, e o primeiro cachê pagou o aluguel de três meses.",
+          "texto": "O contrato tinha doze páginas e uma vírgula estranha. Mas a agenda encheu, e o primeiro cachê veio com um zero a mais do que você esperava.",
           "efeitos": {
             "eu.fama": 8,
             "dinheiro": 30000,

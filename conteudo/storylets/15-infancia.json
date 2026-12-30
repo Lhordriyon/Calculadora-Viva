@@ -330,7 +330,7 @@
   {
     "id": "briga_na_cozinha",
     "idade": [5, 12],
-    "condicoes": { "familia": "conflituosa" },
+    "condicoes": { "familia": "conflituosa", "pai.ausente": false, "pai.vivo": true, "mae.vivo": true, "semMarcas": ["pais_separados"] },
     "trechos": {
       "no_quarto": [
         { "se": { "irmaos": { "min": 1 } }, "texto": "Seu irmão menor chora no quarto, ou é você que está com vontade." },

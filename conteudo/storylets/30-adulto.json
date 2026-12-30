@@ -755,7 +755,13 @@
     "vence": 2,
     "condicoes": { "mae.vivo": false, "pai.vivo": false, "classe_origem": { "min": 2 } },
     "tensao": 2,
-    "texto": "{pai} e {mae} já se foram. Ficou a casa da família, com [os potes de sorvete cheios de feijão|a gaveta de documentos em ordem|o rádio que ninguém desliga].",
+    "trechos": {
+      "quem_foi": [
+        { "se": { "pai.ausente": true }, "texto": "{pai} tinha ido embora muito antes, e agora {mae} também se foi." },
+        { "texto": "{pai} e {mae} já se foram." }
+      ]
+    },
+    "texto": "{quem_foi} Ficou a casa da família, com [os potes de sorvete cheios de feijão|a gaveta de documentos em ordem|o rádio que ninguém desliga].",
     "resumo": "decidiu o destino da casa dos pais",
     "escolhas": [
       {

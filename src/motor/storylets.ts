@@ -172,6 +172,8 @@ function vendasDa(esc: Escolha): { fracao: number; premio: number }[] {
 }
 /** O plano que quem joga já teve e não deu tempo de cumprir. */
 const jaPerdeu = (e: EstadoVida, id: string): boolean => e.historico.some((h) => h.instancia === `projeto:${id}#vencido` || h.instancia === `projeto:${id}#semTempo`);
+/** O sonho que esta vida já realizou: a volta ao mundo saía duas vezes, com a mesma chegada (I-514). */
+const jaRealizou = (e: EstadoVida, id: string): boolean => e.historico.some((h) => h.instancia === `projeto:${id}#conquista`);
 /** Os sonhos que a escolha começa: quem já tem o plano de pé não o começa de novo. */
 const sonhosDa = (esc: Escolha): string[] => [esc.resultado, esc.sucesso, esc.fracasso].flatMap((r) => (r?.efeitos?.sonhar ? [r.efeitos.sonhar] : []));
 const semQuemPague = (e: EstadoVida, v: { fracao: number; premio: number }): string | null => (e.entidades['empresa'] ? semComprador(e, precoDaVenda(e, v.fracao, v.premio)) : null);
@@ -413,6 +415,10 @@ export function opcoesDe(e: EstadoVida, s: Storylet, ator: string | undefined, c
       // O sonho que não veio não volta à mesa como novidade (nas vidas lidas, o lugar no mundo falhava aos 76 e era oferecido aos 77).
       opcao.disponivel = false;
       opcao.motivo = 'esse sonho já passou por você';
+      opcao.fora = true;
+    } else if (sonhosDa(esc).some((id) => jaRealizou(e, id))) {
+      opcao.disponivel = false;
+      opcao.motivo = 'esse sonho você já realizou';
       opcao.fora = true;
     } else if (custoDaEscolha(esc) > naMao + 0.5) {
       opcao.disponivel = false;

@@ -121,7 +121,7 @@
       "pergunta": [
         { "se": { "pai.ausente": false, "pai.vivo": true, "pai.sem_contato": { "max": 1 } }, "texto": "{pai} perguntou se agora você é doutor{|a}." },
         { "se": { "mae.vivo": true, "mae.ausente": false, "mae.sem_contato": { "max": 1 } }, "texto": "{mae} perguntou se agora você é doutor{|a}." },
-        { "se": { "pai.vivo": false }, "texto": "Você lembrou de {pai}, que ia perguntar se agora você é doutor{|a}." },
+        { "se": { "pai.vivo": false, "pai.ausente": false }, "texto": "Você lembrou de {pai}, que ia perguntar se agora você é doutor{|a}." },
         { "texto": "No almoço de domingo, perguntaram se agora você é doutor{|a}." }
       ]
     },
@@ -820,7 +820,7 @@
         { "se": { "idade": { "max": 13 } }, "texto": "[Comeu algodão-doce até enjoar.|Gastou a mesada inteira na pescaria.|Ganhou um peixinho que durou uma semana.]" },
         { "se": { "idade": { "max": 59 }, "ex.vivo": true }, "texto": "[Encontrou metade da escola e um ex que fingiu não te ver.|Dançou com a cidade inteira olhando.|Gastou mais em pastel do que pretendia.]" },
         { "se": { "idade": { "max": 59 } }, "texto": "[Encontrou metade da escola na mesma fila do banheiro.|Dançou com a cidade inteira olhando.|Gastou mais em pastel do que pretendia.|Não brigou com ninguém, o que é um recorde.]" },
-        { "texto": "[Encontrou os filhos de quem estudou com você.|Sentou na mesma barraca de sempre, que tem o mesmo dono de sempre.|Reclamou do som alto e ficou até o fim.]" }
+        { "texto": "[Encontrou os filhos de quem estudou com você.|Sentou na mesma barraca de sempre, que tem o mesmo dono de sempre.|Reclamou do som alto e ficou até o fim.|A moça do caixa chamou você pelo nome e já separou o pastel de sempre.|Um menino pediu ajuda na pescaria, e vocês dois ganharam o mesmo chaveiro.|Na missa campal, guardaram uma cadeira de plástico para você, na sombra.|O locutor leu o seu recado no alto-falante e errou o sobrenome.]" }
       ]
     },
     "texto": "A festa da cidade teve [rodeio|quermesse|show de dupla sertaneja|parque de diversões com a mesma roda-gigante de sempre] e você foi em todas as noites. {noite}",
@@ -1303,7 +1303,7 @@
     "idade": [18, 80],
     "intervalo": 3,
     "condicoes": { "lugar.exterior": false, "semMarcas": ["comecou_um_costume"] },
-    "texto": "Na sexta, você pôs uma mesa na calçada, com um dominó em cima e quatro cadeiras que não combinavam.",
+    "texto": "[Na sexta, você pôs uma mesa na calçada, com um dominó em cima e quatro cadeiras que não combinavam.|Sexta-feira, sete da noite: o dominó na mesa, a mesa na calçada, e você fingindo que passava por ali.|Você tentou de novo o dominó na calçada, desta vez com café na garrafa e um copo para cada cadeira.|Você levou o dominó para a calçada e embaralhou as pedras fazendo mais barulho do que precisava.]",
     "resumo": "pôs uma mesa de dominó na calçada",
     "teste": { "chance": 0.45 },
     "sucesso": {
@@ -1314,7 +1314,7 @@
     },
     "fracasso": {
       "texto": "[Ninguém sentou. Um cachorro dormiu embaixo da mesa até a hora de recolher.|Choveu às sete, e o dominó secou na área de serviço.|Duas pessoas pararam, perguntaram se era rifa e foram embora.]",
-      "repete": "[De novo, só o cachorro ficou.|A rua ainda acha que é rifa.]",
+      "repete": "[De novo, só o cachorro ficou.|A rua ainda acha que é rifa.|Um menino levou o duplo seis de lembrança.|A vizinha acenou da janela, com pena, e fechou a cortina.]",
       "efeitos": { "felicidade": 0.3 }
     }
   },

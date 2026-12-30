@@ -137,9 +137,13 @@
     "idade": [2, 4],
     "peso": 5,
     "condicoes": { "familia": "conflituosa" },
-    "texto": "As brigas em casa acordam você de madrugada. As paredes são finas e as vozes, altas.",
+    "texto": "{briga}",
     "resumo": "acordava de madrugada com as brigas em casa",
     "trechos": {
+      "briga": [
+        { "se": { "pai.ausente": true, "mae.vivo": true }, "texto": "De madrugada, {mae} briga ao telefone. Do outro lado, uma voz fininha, que você não sabe de quem é. As paredes são finas, e você acorda." },
+        { "texto": "As brigas em casa acordam você de madrugada. As paredes são finas e as vozes, altas." }
+      ],
       "quem_vem": [
         { "se": { "mae.vivo": true }, "texto": "{mae}" },
         { "texto": "Alguém" }

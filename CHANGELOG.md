@@ -6,13 +6,17 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ## O que se promete é o que se paga · 30/12/2026
 
-Mais três famílias jogadas no navegador, uma de classe média, uma pobre e uma rica, seis gerações lidas inteiras (I-512, I-513).
+Mais quatro famílias jogadas no navegador, uma de classe média, uma pobre, uma rica e uma bilionária, oito gerações lidas inteiras (I-512 a I-514).
 
 - **Quem herda tem a mãe de verdade** (`herdeiro.ts`, I-513): quem chegou à vida do pai cinco anos antes do fim virava "sua mãe". Acontecia com 39 de 206 herdeiros. Agora é quem teve a criança, ou quem a criou desde pequena.
 - **A faculdade a distância leva os quatro anos que promete**, com a última prova. O diploma chegava no ano seguinte.
 - **A receita do bolo não se repete na geração seguinte**: agora há duas letras no papel, e quem pergunta escolhe qual seguir.
 - **A doença do irmão tem fim**, e ninguém recebe bons exames e morre no mesmo ano.
 - **O amor da velhice é uma pessoa** (`77-velhice.json`, `pessoas.ts`): tem nome, vive com você e acaba quando ela vai embora. Antes, a casa continuava "em silêncio" e outro namoro chegava por cima.
+- **A fortuna dos pais não é a sua** (`lugar.ts`, I-514): quem saía da casa rica sem levar nada ouvia que "o dinheiro foi embora", e quem ficava rico por conta própria "voltava" para onde nunca esteve.
+- **O sonho realizado não volta à mesa** (`storylets.ts`): a volta ao mundo era oferecida, feita e contada duas vezes, com as mesmas palavras.
+- **Sem casal, não há briga de casal**: na casa de quem cresceu só com a mãe, a briga de madrugada é ao telefone. E os irmãos só votam a venda da holding quando ela já é deles.
+- **A compra mostra o preço** (`formato.ts`): o jantar pago com o que estava aplicado dizia "resgatou R$ 600"; agora diz −R$ 600.
 - **O INSS paga o que está no botão**: dizia R$ 8,2 mil por mês e pagava R$ 1,7 mil.
 - **A última parcela é a última** (`promissorias.ts`): o empréstimo da família deixava R$ 50 devidos para sempre, e a mãe negava ajuda por causa deles.
 - **A dívida que assusta é a que você não cobre** (`campos.ts › divida_descoberta`): quem tem um milhão aplicado não ouve mais que a conta virou bola de neve, nem esconde a fatura.

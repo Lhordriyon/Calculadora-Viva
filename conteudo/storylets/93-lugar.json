@@ -441,7 +441,14 @@
       }
     },
     "peso": 15000,
-    "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar. [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|O porteiro passou a chamar você de doutor{|a}, e ninguém no prédio é doutor].",
+    "trechos": {
+      "conta": [
+        { "se": { "patrimonio": { "min": 10000000000 } }, "texto": "A sua fortuna passou de dez bilhões de reais. Um jornal fez a conta: gastando R$ 1 milhão por dia, levaria mais de 27 anos para acabar." },
+        { "se": { "patrimonio": { "min": 3000000000 } }, "texto": "A sua fortuna passou de três bilhões de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 80 anos para acabar." },
+        { "texto": "A sua fortuna passou de um bilhão de reais. Um jornal fez a conta: gastando R$ 100 mil por dia, levaria mais de 27 anos para acabar." }
+      ]
+    },
+    "texto": "{conta} [Um deputado pediu, no plenário, que você pagasse a dívida do estado dele|Na TV, perguntaram se dinheiro traz felicidade e esperaram a sua resposta|O porteiro passou a chamar você de doutor{|a}, e ninguém no prédio é doutor].",
     "resumo": "viu a fortuna passar de um bilhão de reais",
     "escolhas": [
       {

@@ -636,10 +636,10 @@
         "delegado",
         "engenheiro",
         "vendedor",
-        "bancario",
         "jornalista"
       ],
-      "nivel": { "min": 1 }
+      "nivel": { "min": 1, "max": 1 },
+      "patrimonio": { "max": 20000000 }
     },
     "texto": "Promoção grande para {eu.ocupacao}: salário bem maior e o cargo que você queria. Só que em outra cidade, longe de todo mundo.",
     "resumo": "recebeu uma promoção em outra cidade",

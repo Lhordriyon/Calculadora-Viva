@@ -491,7 +491,7 @@
       ],
       "fez": [
         { "se": { "marcas": ["mora_fora"] }, "texto": "[apontou para o prato errado e comeu até o fim|cantou junto todas as músicas|corrigiu a sua pronúncia e pediu que você corrigisse a do seu nome]" },
-        { "texto": "[pediu a conta e dividiu até os centavos, rindo|cantou junto a música errada|contou a mesma história duas vezes, e a segunda foi melhor|provou do seu prato antes de perguntar]" }
+        { "texto": "[pediu a conta e dividiu até os centavos, rindo|cantou junto a música errada|contou a mesma história duas vezes, melhor na segunda|provou do seu prato antes de perguntar]" }
       ],
       "onde": [
         {

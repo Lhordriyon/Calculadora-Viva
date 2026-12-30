@@ -763,7 +763,7 @@ export const ETAPAS_DO_ANO = [
     // A morte de quem reinava (o pai ou a mãe de quem é príncipe ou herdeiro do Regime) agenda a sucessão (sucessao.ts).
     // O colega e o chefe vêm com o trabalho de quem joga (a ocupação, a renda, o negócio, o cargo), e quem chega ganha um
     // nome que ninguém da vida tem.
-    le: ['eu.criado_pela_vo', 'eu.avo_coruja', 'eu.amigo_de_infancia', 'eu.mora_fora', 'eu.carreira', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
+    le: ['eu.criado_pela_vo', 'eu.amor_tardio', 'eu.avo_coruja', 'eu.amigo_de_infancia', 'eu.mora_fora', 'eu.carreira', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
       'ano.fase',
       'pessoa.*',
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)
@@ -817,7 +817,7 @@ export const ETAPAS_DO_ANO = [
       'lugar.desemprego',
       ...FASE,
     ],
-    escreve: [...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'eu.custo', 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.paquera', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
+    escreve: ['eu.amor_tardio', ...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'eu.custo', 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.paquera', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
   },
   {
     id: 'trabalho',
