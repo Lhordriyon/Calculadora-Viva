@@ -34,6 +34,7 @@ Cinco vidas inteiras jogadas no navegador e lidas do começo ao fim, e a causa d
 - **Cada um quer a sua coisa** (`ambicoes.ts`, `inedito.ts`, I-487): o plano que outra pessoa da roda tem puxa menos, a frase lida é reconhecida também com "ele" e "dela", e a saúde ganhou dez finais.
 - **A mesma frase, só uma vez** (I-488): 24 → 10 frases repetidas por vida (80 vidas). Variantes nas cenas que mais voltavam; `o_amor_quer_voltar` só com quem se mudou junto; o mutirão da laje não chega a quem já tem R$ 250 mil.
 - **O cargo leva o seu tempo** (`regras.ts › tempoNoCargo`, I-489): a chance de promoção cresce com os anos no cargo; 44 cenas de ofício ganharam o cargo máximo (`nivel`); a demissão da escola e do hospital tem texto próprio.
+- **A urna tem data** (`diretor.ts`, I-495): de 1,7 para 3,1 votos para presidente por vida. E o amigo que pagou o mercado no Pix passa a saber da dívida que você escondeu, e pode contar.
 - **Mais duas gerações lidas** (I-494): a concorrente herdada não chega como gente nova; a memória que falha pesa no volante; o namoro que acaba diz que acabou; o amor da velhice continua depois do almoço de família.
 - **A crise demite no ano dela** (`diretor.ts`, `trabalho.ts`, I-492): 94 de 106 demissões chegam no mesmo ano; eram 16 de 140, e um terço sumia.
 - **O país que cansa avisa** (`doxa.ts`, I-493): a crença muda de lado e vira linha, com o que pesou e a causa. Aparecia em 2% das vidas; agora, em 83%.

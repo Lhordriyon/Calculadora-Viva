@@ -20,7 +20,7 @@ import { fatorDoCansaco } from './krisis.ts';
 import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import type { Situacao } from './constantes.ts';
-import { AGON, PESO_DO_PROJETO, VEZ_DA_SITUACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DO_COSTUME } from './regras.ts';
+import { AGON, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DO_COSTUME } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, sortearIndice } from './rng.ts';
@@ -164,6 +164,10 @@ const atrasoDe = (e: EstadoVida, a: ItemAgenda): number => (a.desde === undefine
 /** Conhecer alguém é coisa do dia: na fila das marcadas, o primeiro encontro ia dos 23 para os 28 anos, e uma vida em dez ficava sem amor (I-431). A prova final do curso técnico e a segunda chance na faculdade também têm data. */
 const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'a_prova_de_novo', 'a_prova_do_quadro_de_luz', 'a_primeira_veia', 'o_prato_da_banca', 'primeiro_balanco_na_bolsa', 'cade_investiga']);
 
+/** O dia de votar para presidente: a cena em que quem joga escolhe um bloco. */
+const URNAS: ReadonlySet<string> = new Set(['primeiro_voto', 'eleicao_geral', 'eleicao_das_bandeiras']);
+const daUrnaNacional = (s: Storylet): boolean => URNAS.has(s.id);
+
 /** O dia a dia de quem tem empresa e de quem tem fortuna: vem depois da situação dura, e não a adia (I-450). */
 const DO_DONO: ReadonlySet<string | undefined> = new Set(['negocio', 'posses']);
 
@@ -249,6 +253,11 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   if (doAnoPassado?.apenasAgendado && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     const semTrabalho = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'sem_trabalho');
     if (semTrabalho.length > 0) return sortearPorSaliencia(e, semTrabalho);
+  }
+  // 0c. A urna tem data (I-495): quem passou uma eleição inteira sem vê-la vota nesta, se o que está marcado pode esperar um ano.
+  if (e.idade >= 18 + URNA_ESPERA && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+    const urna = candidatosDe(daIdade.filter(daUrnaNacional), e, memoria, 'diretor', () => true);
+    if (urna.length > 0 && !e.historico.some((h) => h.ano > e.ano - URNA_ESPERA && h.ref !== undefined && URNAS.has(h.ref))) return sortearPorSaliencia(e, urna);
   }
   // 0c'. A cena que a régua mediu como rara (`npm run pesos`: cabe em poucas vidas, e quase nunca veio) tem a vez no ano em que cabe,
   //      se o que está marcado pode esperar um ano (I-490). O peso sozinho não a trazia: ele só vale no sorteio, e ela perdia antes, na fila.

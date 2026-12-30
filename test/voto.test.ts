@@ -3,7 +3,9 @@ import { carregarConteudo } from '../scripts/disco.ts';
 import type { Mudanca } from '../src/motor/tipos.ts';
 import { motivoParaNaoOperarPoder, oVotoDela } from '../src/motor/poder.ts';
 import { elegivel } from '../src/motor/storylets.ts';
-import { nascer } from '../src/motor/vida.ts';
+import { decidir } from '../src/motor/robos.ts';
+import { criarRng } from '../src/motor/rng.ts';
+import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 const c = carregarConteudo();
 const adulta = (ano: number, genero: 'f' | 'm') => {
@@ -45,3 +47,17 @@ describe('A queda de quem governa', () => {
     expect(mexe('queda_do_trono')).toBe(true);
   });
 });
+
+it('a urna tem data: ninguém passa a vida adulta inteira sem votar para presidente (I-495)', () => {
+  let votos = 0;
+  for (let semente = 700; semente < 716; semente++) {
+    const e = nascer(c, { semente, ano: 2026 });
+    const r = criarRng(semente);
+    while (e.vivo) {
+      if (e.pendente) escolher(e, c, decidir('aleatoria', e, c, r));
+      else avancarAno(e, c);
+    }
+    votos += e.historico.filter((h) => h.ref === 'primeiro_voto' || h.ref === 'eleicao_geral' || h.ref === 'eleicao_das_bandeiras').length;
+  }
+  expect(votos / 16).toBeGreaterThan(2);
+}, 120_000);

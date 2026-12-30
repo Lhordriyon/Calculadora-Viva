@@ -614,6 +614,8 @@ export const VEZ_DAS_PESSOAS = 0.3;
 export const VEZ_DO_COSTUME = 0.35;
 /** No ano de eleição em que a vida não tem nada mais urgente, a chance de a história ser a da urna. */
 export const VEZ_DA_URNA = 0.4;
+/** Quem passou uma eleição inteira sem que a urna aparecesse vota na próxima: a eleição tem data, e a lembrança marcada, não (I-495). */
+export const URNA_ESPERA = 16;
 /** Quanto o vínculo médio com quem está perto puxa a felicidade de base (por ponto acima de 50). */
 export const PESO_VINCULO_FELICIDADE = 0.09;
 /** Acima disso, mais vínculo não traz mais felicidade de base (retorno decrescente). */

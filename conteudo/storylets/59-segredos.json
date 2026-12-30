@@ -240,7 +240,7 @@
         "resumo": "escondeu de {ator.quem} a dívida da bet",
         "resultado": {
           "texto": "\"Esse banco vive errando\", você disse, e pagou o mercado no Pix de um amigo. Em casa, apagou o aplicativo. Por uma semana.",
-          "efeitos": { "divida": 3000, "felicidade": 1, "marcas": ["ator.escondido_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [3, 6] }] }
+          "efeitos": { "divida": 3000, "felicidade": 1, "marcas": ["ator.escondido_divida", "amigo.sabe_divida"], "agendar": [{ "evento": "a_divida_vem_a_tona", "em": [3, 6] }] }
         }
       },
       {
