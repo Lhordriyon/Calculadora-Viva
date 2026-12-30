@@ -165,14 +165,14 @@
         "max": 40
       }
     },
-    "texto": "Um conhecido abriu o porta-malas e mostrou: [televisões|celulares|pneus novos], na caixa, por um terço do preço. Você perguntou de onde vinham. Ele respondeu \"de longe\".",
+    "texto": "Um conhecido abriu o porta-malas e mostrou: [televisões|celulares|caixas de som], na caixa, por um terço do preço. Você perguntou de onde vinham. Ele respondeu \"de longe\".",
     "resumo": "viu uma mercadoria barata demais num porta-malas",
     "escolhas": [
       {
         "texto": "Comprar um e não perguntar",
         "resumo": "comprou mercadoria roubada",
         "resultado": {
-          "texto": "Funciona perfeitamente. Na semana seguinte, o jornal mostrou o motorista do caminhão, com a cabeça enfaixada, e você mudou de canal na televisão nova.",
+          "texto": "Funciona perfeitamente. Na semana seguinte, o jornal mostrou o motorista do caminhão, com a cabeça enfaixada, e você mudou de canal.",
           "efeitos": {
             "dinheiro": -900,
             "custo": -200,

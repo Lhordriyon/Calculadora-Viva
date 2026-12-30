@@ -3628,7 +3628,7 @@
     { "desde": 1940, "nomes": ["salário mínimo", "novelas?", "postos?", "estacionamento", "semáforo", "aeroportos?", "passou o voo", "voo de volta", "no avião", "um avião na", "tratores", "trator"] },
     { "desde": 1932, "nomes": ["escola de samba", "camisetas?", "apartamentos?", "condomínio", "creches?", "picolé", "enfermeira do posto"] },
     { "desde": 1930, "nomes": ["Copa"], "exato": true },
-    { "desde": 1925, "nomes": ["ônibus", "caminh(?:ão|ões)", "carros?", "motos?", "gasolina", "garagem", "rádios?", "microfones?", "gravar um disco", "aposentadoria", "pizzas?", "asfalto", "refrigerante", "imposto de renda", "frentista", "motorista", "taxista", "tomada"] },
+    { "desde": 1925, "nomes": ["declaração de imposto", "ônibus", "caminh(?:ão|ões)", "carros?", "motos?", "gasolina", "garagem", "rádios?", "microfones?", "gravar um disco", "aposentadoria", "pizzas?", "asfalto", "refrigerante", "imposto de renda", "frentista", "motorista", "taxista", "tomada"] },
     { "desde": 1918, "nomes": ["telefon\\p{L}*", "elevador(?:es)?", "ventilador(?:es)?", "samba", "filmes?", "cinema"] },
     { "desde": 1908, "nomes": ["futebol", "figurinhas?", "vestibular"] },
     { "desde": 2010, "nomes": ["hashtags?", "timeline", "views", "visualizações", "stor(?:y|ies)", "postou", "postava", "postar", "perfil profissional", "grupos? de mensage(?:m|ns)", "sinergia", "happy hours?", "emojis?", "reunião de quinze minutos por vídeo"] },
@@ -3672,7 +3672,7 @@
     { "desde": 1970, "nomes": ["televisão a cores", "TV em cores", "metrô", "FGTS", "satélite\\p{L}*", "calculadora", "boletos?", "IPTU"] },
     { "desde": 1964, "nomes": ["Banco Central", "correção monetária", "título do Tesouro", "casa própria financiada", "pílula"] },
     { "desde": 1956, "nomes": ["Brasília", "fuscas?", "bossa nova", "montadoras?", "supermercados?", "conveniência", "liquidificador"] },
-    { "desde": 1950, "nomes": ["televis\\p{L}+", "TVs?", "tevê", "novela das (?:seis|sete|oito|nove)", "geladeiras?", "máquina de lavar", "transplante", "Copa do Mundo", "antibiótico"] },
+    { "desde": 1950, "nomes": ["televis\\p{L}+", "TVs?", "tevê", "mud(?:ou|ar) de canal", "caixas? de som", "novela das (?:seis|sete|oito|nove)", "geladeiras?", "máquina de lavar", "transplante", "Copa do Mundo", "antibiótico"] },
     { "desde": 1943, "exato": true, "nomes": ["CLT"] },
     { "desde": 1943, "nomes": ["carteira assinada", "carteira de trabalho", "décimo terceiro", "FGTS"] }
   ],
