@@ -3,7 +3,7 @@
     "id": "proposta_sao_paulo",
     "situacao": "salario_curto",
     "idade": [19, 34],
-    "condicoes": { "lugar.regiao": ["nordeste", "norte"], "renda": { "max": 36000 }, "semMarcas": ["mudou_sp"] },
+    "condicoes": { "patrimonio": { "max": 300000 }, "lugar.regiao": ["nordeste", "norte"], "renda": { "max": 36000 }, "semMarcas": ["mudou_sp"] },
     "trechos": {
       "vaga": [
         { "se": { "inteligencia": { "min": 58 } }, "texto": "atendente num call center que nunca dorme" },
@@ -119,7 +119,7 @@
     "situacao": "salario_curto",
     "peso": 90,
     "idade": [18, 40],
-    "condicoes": { "lugar.uf": "AM", "renda": { "max": 28000 }, "semMarcas": ["clt", "servidor", "mudou_sp"] },
+    "condicoes": { "patrimonio": { "max": 300000 }, "lugar.uf": "AM", "renda": { "max": 28000 }, "semMarcas": ["clt", "servidor", "mudou_sp"] },
     "texto": "A fábrica de motos da Zona Franca está contratando para a linha de montagem: carteira assinada, ônibus fretado e um uniforme que você vai lavar todo domingo.",
     "resumo": "teve a chance de entrar numa fábrica da Zona Franca",
     "escolhas": [
@@ -177,7 +177,7 @@
     "id": "vaga_no_agro",
     "situacao": "salario_curto", "peso": 11,
     "idade": [18, 45],
-    "condicoes": {
+    "condicoes": { "patrimonio": { "max": 300000 },
       "lugar.regiao": "centro_oeste",
       "lugar.interior": true,
       "renda": { "max": 45000 },
@@ -398,7 +398,7 @@
     "id": "vaga_na_capital",
     "situacao": "salario_curto", "peso": 30,
     "idade": [18, 32],
-    "condicoes": { "lugar.interior": true, "renda": { "max": 40000 }, "semMarcas": ["mudou_sp"] },
+    "condicoes": { "patrimonio": { "max": 300000 }, "lugar.interior": true, "renda": { "max": 40000 }, "semMarcas": ["mudou_sp"] },
     "texto": "Abriu uma vaga boa na capital do estado. Lá tem metrô, show internacional e um aluguel que custa o salário de um primo.",
     "resumo": "teve a chance de se mudar para a capital",
     "escolhas": [

@@ -14,7 +14,7 @@
         "texto": "Virar av{ô|ó} babá",
         "resumo": "virou av{ô|ó} babá",
         "resultado": {
-          "texto": "Você reaprendeu a trocar fralda. Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
+          "texto": "[Você reaprendeu a trocar fralda.|A fralda agora fecha de outro jeito, e ninguém tinha avisado.|Na primeira fralda, você gastou três.] Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
           "efeitos": { "felicidade": 8, "saude": -1, "marcas": ["avo_coruja", "ator.pai_mae", "ator.cantiga_de_ninar"] }
         }
       },
@@ -63,6 +63,10 @@
     "condicoes": { "renda": { "min": 10000 }, "cargo": false, "semMarcas": ["aposentado"] },
     "texto": "[Chegou a hora de pedir a aposentadoria.|Os anos de trabalho já dão para pedir a aposentadoria.|O tempo de contribuição finalmente chegou lá.] [O INSS marcou a perícia para daqui a oito meses, numa terça-feira às sete da manhã.|A agência fica a duas conduções de casa, e a senha é a 87.|O aplicativo pede uma foto do rosto e não reconhece o seu.|Falta um papel de uma firma que fechou em outro século.]",
     "resumo": "chegou à hora da aposentadoria",
+    "trechos": {
+      "aposta": [{ "se": { "eu.tem_chefe": { "min": 1 } }, "texto": "Os colegas já fizeram um bolão." }, { "texto": "Quem já ouviu isso antes foi o contador." }],
+      "de_novo": [{ "se": { "eu.tem_chefe": { "min": 1 } }, "texto": "[Adiou de novo. O bolão segue aberto.|De novo, \"daqui a pouco\".]" }, { "texto": "[Adiou de novo. O contador nem anotou.|De novo, \"daqui a pouco\".]" }]
+    },
     "escolhas": [
       {
         "texto": "Aposentar como servidor{|a}: {eu.beneficio_mes} por mês",
@@ -98,8 +102,8 @@
         "texto": "Continuar trabalhando enquanto der",
         "resumo": "adiou a aposentadoria para continuar trabalhando", "costume": "trabalho",
         "resultado": {
-          "texto": "Você disse que vai parar \"daqui a pouco\". Os colegas já fizeram um bolão.",
-          "repete": "[Adiou de novo. O bolão segue aberto.|De novo, \"daqui a pouco\".]",
+          "texto": "Você disse que vai parar \"daqui a pouco\". {aposta}",
+          "repete": "{de_novo}",
           "efeitos": { "felicidade": -1, "inteligencia": 1 }
         }
       }

@@ -143,8 +143,8 @@
         }
       ]
     },
-    "texto": "A concorrente fechou as portas. A clientela dela bateu na porta {empresa:do|da} {empresa} na mesma semana, e metade da equipe dela mandou currículo.",
-    "resumo": "viu a concorrente quebrar",
+    "texto": "[Uma concorrente fechou as portas.|Uma concorrente amanheceu com um papel colado na porta: \"encerramos as atividades\".|O caminhão de mudança levou até o letreiro de uma concorrente.] A clientela dela bateu na porta {empresa:do|da} {empresa} na mesma semana, e metade da equipe dela mandou currículo.",
+    "resumo": "viu uma concorrente quebrar",
     "escolhas": [
       {
         "texto": "Contratar a equipe dela",

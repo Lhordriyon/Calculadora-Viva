@@ -152,6 +152,11 @@ export function nomeDaEmpresa(e: EstadoVida, setor: DefSetor | undefined, sobren
     .replaceAll('{o|a}', eu.genero === 'f' ? 'a' : 'o');
 }
 
+/** O modelo de nome sem nome de batismo ("Mercadinho do Daniel"): serve à empresa que tem, ou vai ter, outra pessoa como dona. */
+export function semNomeDeGente(modelo: string, modelos: readonly string[]): string {
+  return modelo.includes('{nome}') ? (modelos.find((m) => !m.includes('{nome}')) ?? '{sobrenome} & Cia.') : modelo;
+}
+
 /** Um nome que nenhuma outra empresa usa, do grupo ou da concorrência: a "Metalúrgica Silva" quis comprar a concorrente "Metalúrgica Silva". */
 function nomeNovo(e: EstadoVida, setor: DefSetor | undefined): string {
   const usados = new Set(Object.values(e.entidades).filter((x) => x.tipo === 'empresa').map((x) => x.nome));

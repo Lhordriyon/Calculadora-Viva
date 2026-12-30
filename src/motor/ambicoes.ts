@@ -114,7 +114,24 @@ function queCabem(e: EstadoVida, p: DefPlano, x: Entidade, lista: DefPlano['come
 const uma = <T>(e: EstadoVida, lista: readonly T[]): T => lista[Math.floor(aleatorio(e.rng) * lista.length)]!;
 
 /** O que a pessoa queria, para quem não leu o começo do plano. */
-const QUERIA = ['{ator.quem} queria {quer}.', '{ator.quem} cismou de {quer}.', 'Fazia tempo que {ator.quem} falava em {quer}.', 'O plano de {ator} era {quer}.', '{ator.quem} passou uns anos tentando {quer}.', 'Todo mundo sabia que {ator.quem} sonhava em {quer}.'];
+const QUERIA: readonly { frase: string; marca: string }[] = [
+  { frase: '{ator.quem} queria {quer}.', marca: ' queria ' },
+  { frase: '{ator.quem} cismou de {quer}.', marca: ' cismou de ' },
+  { frase: 'Fazia tempo que {ator.quem} falava em {quer}.', marca: 'Fazia tempo que ' },
+  { frase: 'O plano de {ator} era {quer}.', marca: 'O plano de ' },
+  { frase: '{ator.quem} passou uns anos tentando {quer}.', marca: ' passou uns anos tentando ' },
+  { frase: 'Todo mundo sabia que {ator.quem} sonhava em {quer}.', marca: 'Todo mundo sabia que ' },
+  { frase: 'Havia anos que {ator.quem} prometia {quer}.', marca: 'Havia anos que ' },
+  { frase: '{ator.quem} tinha jurado {quer}.', marca: ' tinha jurado ' },
+  { frase: 'No Natal, {ator.quem} tinha prometido {quer}.', marca: 'No Natal, ' },
+  { frase: 'De uns tempos para cá, {ator.quem} só falava em {quer}.', marca: 'De uns tempos para cá, ' },
+];
+
+/** O começo da frase que faz mais tempo que não aparece: "Todo mundo sabia que…" abria quatro notícias em cinco anos (I-499). */
+function queria(e: EstadoVida): string {
+  const lidas = e.historico.filter((h) => !h.calada && (h.ref === 'regra:plano_deu' || h.ref === 'regra:plano_nao')).slice(-QUERIA.length + 3).map((h) => h.texto);
+  return uma(e, QUERIA.filter((q) => !lidas.some((x) => x.includes(q.marca)))).frase;
+}
 
 /** Depois de "sua ex Helena queria…", a frase seguinte não repete o nome. */
 const falandoDeQuem = (frase: string): string =>
@@ -183,7 +200,7 @@ export function anoDasAmbicoes(e: EstadoVida, c: Conteudo): void {
     const comeco = e.historico.findLast((h) => h.ref === 'regra:plano_comeca' && h.ator === x.id && h.ano === x.n['fr_plano_ano']);
     // Quem leu o começo do plano vê o porquê embaixo; quem não leu precisa saber o que a pessoa queria.
     const contado = comeco !== undefined && !comeco.calada;
-    const desfecho = inedito(e, () => escreve(e, contado ? uma(e, lista) : `${uma(e, QUERIA).replace('{quer}', p.quer)} ${falandoDeQuem(uma(e, lista))}`, x.id));
+    const desfecho = inedito(e, () => escreve(e, contado ? uma(e, lista) : `${queria(e).replace('{quer}', p.quer)} ${falandoDeQuem(uma(e, lista))}`, x.id));
     // Um desfecho por ano na linha do tempo; o de quem recebeu ajuda sempre aparece.
     const mostra = ajuda > 0 || (contou === 0 && (x.n['vinculo'] ?? 0) >= 50);
     if (mostra) contou++;

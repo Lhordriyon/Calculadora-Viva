@@ -124,6 +124,12 @@
     },
     "texto": "Chegou a primeira chance de verdade, e ela tem quatro portas: o microfone aberto do bar da esquina, a câmera emprestada de um amigo, o campo de várzea com um olheiro na arquibancada e o teste do grupo de teatro. Dá para entrar em uma só.",
     "resumo": "escolheu por onde começar a virar estrela",
+    "trechos": {
+      "telefonema": [
+        { "se": { "idade": { "max": 24 } }, "texto": "Na segunda, o telefone tocou: um clube grande queria ver você treinar." },
+        { "texto": "Na segunda, o telefone tocou: queriam saber quem tinha treinado aquele menino da ponta, o que correu com você." }
+      ]
+    },
     "escolhas": [
       {
         "texto": "O microfone do bar da esquina",
@@ -163,11 +169,11 @@
           "dificuldade": 65
         },
         "sucesso": {
-          "texto": "Você fez o gol do jogo de bicicleta, meio sem querer, e o olheiro anotou o seu nome num guardanapo. Na segunda, o telefone tocou.",
+          "texto": "Você fez o gol do jogo de bicicleta, meio sem querer, e o olheiro anotou o seu nome num guardanapo. {telefonema}",
           "efeitos": {
             "marcas": [
-              "boleiro"
-            ],
+              "boleiro", "base_clube"
+            ], "agendar": [{ "evento": "carreira_futebol", "em": [1, 2] }],
             "eu.fama": 6,
             "felicidade": 4
           }

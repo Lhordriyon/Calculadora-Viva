@@ -61,7 +61,12 @@
     "condicoes": { "semMarcas": ["ator.ausente", "ator.rompido"], "dinheiro": { "min": 300 } },
     "intervalo": 4,
     "trechos": {
+      "reacao": [
+        { "se": { "marcas": ["ator.doente"] }, "texto": "[{ator:Ele|Ela} pôs na mesinha, na frente dos remédios.|A enfermeira pediu para ver, e {ator} explicou duas vezes.|{ator:Ele|Ela} disse que não precisava, e dormiu com a mão em cima.]" },
+        { "texto": "[Acertou em cheio: era exatamente o que {ator:ele|ela} queria e nunca ia pedir.|{ator:Ele|Ela} mostrou para três vizinhos no mesmo dia.|{ator:Ele|Ela} disse que não precisava, e não largou mais.|{ator:Ele|Ela} perguntou quanto custou, e você mentiu para baixo.|{ator:Ele|Ela} abriu com cuidado, para guardar o papel.|{ator:Ele|Ela} ficou um tempo sem dizer nada, que é o jeito {ator:dele|dela} de dizer.]" }
+      ],
       "presente": [
+        { "se": { "ator.gosto": "futebol", "marcas": ["ator.doente"] }, "texto": "um radinho de pilha, para ouvir o jogo da cama" },
         { "se": { "ator.gosto": "futebol" }, "texto": "[uma camisa do time, autografada por um reserva|dois lugares na arquibancada, do lado da sombra]" },
         { "se": { "ator.gosto": "novela" }, "texto": "[um ingresso para a peça do ator da novela das nove|a caixa com todos os capítulos da novela de vinte anos atrás]" },
         { "se": { "ator.gosto": "pescaria" }, "texto": "[uma vara de pesca que custou mais do que deveria|uma caixa de iscas organizada por cor e por peixe]" },
@@ -79,7 +84,7 @@
         { "texto": "[uma caixa de linhas e agulhas importadas|uma foto antiga dos dois, restaurada e na moldura|o doce da infância {ator:dele|dela}, que só uma confeitaria ainda faz]" }
       ]
     },
-    "texto": "Sem data nenhuma, você deu a {ator} {presente}. Acertou em cheio: [era exatamente o que {ator:ele|ela} queria e nunca ia pedir|{ator:ele|ela} mostrou para três vizinhos no mesmo dia|{ator:ele|ela} disse que não precisava, e não largou mais].",
+    "texto": "Sem data nenhuma, você deu a {ator} {presente}. {reacao}",
     "resumo": "deu a {ator} o presente certo",
     "efeitos": { "dinheiro": -300, "ator.vinculo": 6, "ator.magoa": -5 }
   },

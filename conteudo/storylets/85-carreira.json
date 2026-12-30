@@ -1058,7 +1058,7 @@
     "id": "bico_na_expansao",
     "situacao": "salario_curto",
     "idade": [18, 60],
-    "condicoes": { "marcas": ["pais.expansao"], "renda": { "max": 40000 } },
+    "condicoes": { "marcas": ["pais.expansao"], "renda": { "max": 40000 }, "patrimonio": { "max": 300000 } },
     "peso": 2,
     "texto": "A cidade está crescendo e sobra serviço: um conhecido oferece trabalho extra nos fins de semana, pesado, mas pago em dia.",
     "resumo": "pegou trabalho extra com a economia aquecida",
@@ -1142,7 +1142,7 @@
     "idade": [18, 64],
     "condicoes": {
       "marcas": ["pais.crise"],
-      "renda": { "max": 9000 },
+      "renda": { "max": 9000 }, "patrimonio": { "max": 250000 },
       "semMarcas": ["cursando", "concurseiro", "aposentado"]
     },
     "peso": 7,

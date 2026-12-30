@@ -185,8 +185,8 @@
     "idade": [20, 65],
     "condicoes": { "carreira": ["programador", "cientista_dados"], "nivel": { "max": 3 } },
     "repetivel": true,
-    "intervalo": 5,
-    "texto": "Sexta, 17h48. O chefe pede para subir uma atualização \"rapidinha\" no sistema que todo o país usa no fim de semana.",
+    "intervalo": 8,
+    "texto": "[Sexta, 17h48. O chefe pede para subir uma atualização \"rapidinha\" no sistema que todo o país usa no fim de semana.|Véspera de feriado, e a mensagem do chefe tem duas palavras: \"sobe hoje?\" O colega que testa já está na estrada.]",
     "resumo": "decidiu sobre um deploy de sexta-feira",
     "escolhas": [
       {
@@ -194,7 +194,7 @@
         "resumo": "subiu uma atualização na sexta-feira à tarde",
         "teste": { "atributo": "inteligencia", "dificuldade": 62 },
         "sucesso": {
-          "texto": "Funcionou de primeira. Ninguém acreditou, nem você. O chefe lembrou disso na avaliação.",
+          "texto": "[Funcionou de primeira. Ninguém acreditou, nem você. O chefe lembrou disso na avaliação.|Você ficou olhando a tela até as onze, esperando cair. Não caiu. Na segunda, o chefe falou do assunto como se fosse sorte dele.]",
           "efeitos": { "eu.nivel": 1, "felicidade": 2 }
         },
         "fracasso": {

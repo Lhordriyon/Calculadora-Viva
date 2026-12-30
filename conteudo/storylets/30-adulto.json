@@ -157,7 +157,50 @@
         "resumo": "tirou um ano sabático depois de ser demitid{o|a}", "costume": "risco",
         "resultado": {
           "texto": "Com a rescisão, você viajou, dormiu, leu e descobriu que o tédio também cansa.",
-          "efeitos": { "dinheiro": 12000, "renda": { "definir": 0 }, "felicidade": 3 }
+          "efeitos": { "dinheiro": 12000, "renda": { "definir": 0 }, "felicidade": 3, "agendar": [{ "evento": "o_ano_sabatico_acabou", "em": 1 }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ano_sabatico_acabou",
+    "apenasAgendado": true,
+    "vence": 4,
+    "condicoes": { "renda": { "max": 9000 }, "cargo": false, "semMarcas": ["aposentado", "cursando", "concurseiro"] },
+    "texto": "[O ano sabático acabou numa segunda-feira, sem avisar. O despertador não tocou, e você acordou às seis assim mesmo.|Fez um ano que você entregou o crachá. A mala ainda está no corredor, e a areia dela já foi varrida duas vezes.|Uma pessoa da firma antiga escreveu: “E aí, já descansou?” O ano sabático completou doze meses ontem.]",
+    "resumo": "viu o ano sabático acabar",
+    "escolhas": [
+      {
+        "texto": "Voltar para a sua área",
+        "resumo": "voltou para a área depois do ano sabático",
+        "condicoes": { "marcas": ["formado"] },
+        "soSeCabe": true,
+        "teste": { "atributo": "inteligencia", "dificuldade": 45 },
+        "sucesso": {
+          "texto": "Perguntaram o que você fez no ano em branco do currículo. Você contou, e a entrevista virou conversa. A vaga era sua antes do café esfriar.",
+          "efeitos": { "emprego": "da_area", "marcas": ["clt"], "felicidade": 4 }
+        },
+        "fracasso": {
+          "texto": "O ano em branco do currículo falou mais alto que os outros vinte. Você voltou, por menos, para uma vaga que antes teria passado adiante.",
+          "resumo": "voltou ao trabalho ganhando menos, depois do ano sabático",
+          "efeitos": { "emprego": "o_que_aparecer", "renda": { "definir": 30000 }, "marcas": ["clt"], "felicidade": -3 }
+        }
+      },
+      {
+        "texto": "Aceitar a primeira vaga que chamar",
+        "resumo": "aceitou a primeira vaga depois do ano sabático",
+        "resultado": {
+          "texto": "Chamaram na quinta. Na sexta, você já sabia o nome de todo mundo e a senha do café.",
+          "efeitos": { "emprego": "o_que_aparecer", "renda": { "definir": 30000 }, "marcas": ["clt"], "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Emendar outro ano",
+        "resumo": "emendou o segundo ano sem trabalhar",
+        "costume": "folga",
+        "resultado": {
+          "texto": "O segundo ano não tem nome bonito. Os amigos pararam de perguntar da viagem e começaram a perguntar se está tudo bem.",
+          "efeitos": { "felicidade": 2, "saude": 2 }
         }
       }
     ]

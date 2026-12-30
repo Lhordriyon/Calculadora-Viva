@@ -200,7 +200,7 @@
     "id": "carreira_futebol",
     "apenasAgendado": true,
     "vence": 5,
-    "condicoes": { "marcas": ["base_clube"] },
+    "condicoes": { "idade": { "max": 26 }, "marcas": ["base_clube"] },
     "trechos": {
       "o_resto": [
         { "se": { "idade": { "max": 17 } }, "texto": "e os estudos estão pela metade" },

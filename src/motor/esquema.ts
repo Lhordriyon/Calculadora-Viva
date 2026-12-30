@@ -250,6 +250,8 @@ const EFEITOS_FIXOS = {
   /** Mais prazo para o que se deve entre quem joga e a pessoa: o vencimento anda e o atraso zera. */
   prorrogar: z.strictObject({ com: Ref, anos: z.number().int().min(1).max(5) }).optional(),
   /** A ilha nasce (a jogada "fundar um país"): o país de quem joga, com população, PIB e imposto (coroa.ts). */
+  /** Compra à vista um item do catálogo (mundo.json › bens): a cena que vende o lugar do sonho entrega a escritura (I-499). */
+  comprarBem: z.string().regex(/^[a-z_]+$/).optional(),
   fundarIlha: z.literal(true).optional(),
   /** Vende essa fração de cada título do Tesouro de quem joga pelo preço do dia (o medo do calote, a conta que apertou): 1 vende todos. */
   venderTitulos: z.number().gt(0).max(1).optional(),

@@ -15,6 +15,7 @@ import { empresasDe, patrimonioTotal, parteEfetiva } from './campos.ts';
 import { PARCEIROS, type Parceiro } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { DefEstrangeiro, DefSetor } from './esquema.ts';
+import { semNomeDeGente } from './empresa.ts';
 import { aleatorio, criarRng, misturar, normal, sortear } from './rng.ts';
 import { RESTO_DO_MUNDO } from './regras.ts';
 import { ofertaDe, precoDoSetor } from './negocio.ts';
@@ -222,7 +223,9 @@ function sorteioDoPais(e: EstadoVida, c: Conteudo): { grandes: Grande[]; ricos: 
   const grandes: Grande[] = [];
   for (let i = 0; i < 10; i++) {
     const s = sortear(rg, setores);
-    const nome = sortear(rg, s.empresas!).replaceAll('{sobrenome}', sortear(rg, sobrenomes)).replaceAll('{nome}', sortear(rg, c.mundo.nomes.m)).replaceAll('{o|a}', 'o');
+    // "Carlos, dono da Reformas do Thiago": o nome de batismo fica com quem é dono, e a grande leva só sobrenome.
+    const nome = semNomeDeGente(sortear(rg, s.empresas!), s.empresas!).replaceAll('{sobrenome}', sortear(rg, sobrenomes));
+    sortear(rg, c.mundo.nomes.m);
     grandes.push({ nome, setor: s, base: 0.045 * Math.pow(0.8, i) * Math.exp(normal(rg, 0, 0.1)) });
   }
   if (SORTEIOS.size >= 64) SORTEIOS.delete(SORTEIOS.keys().next().value!);

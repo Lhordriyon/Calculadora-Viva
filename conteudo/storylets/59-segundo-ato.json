@@ -587,7 +587,7 @@
   {
     "id": "a_pasta_do_sonho",
     "apenasAgendado": true, "vence": 2,
-    "texto": "Arrumando as coisas de quem se foi, você achou uma pasta escrita SONHO em letra de forma, com três clipes e uma mancha de café. Dentro, o sonho inteiro, com anotações nas margens: \"não desistir\", \"ligar pro primo\", \"tentar de novo em março\".",
+    "texto": "[Arrumando as coisas de quem se foi, você achou uma pasta escrita SONHO em letra de forma, com três clipes e uma mancha de café.|A pasta estava onde ninguém procura: embaixo do forro da gaveta das meias. Na capa, SONHO, em letra de forma.|Dentro da mala que nunca viajou, havia uma pasta com elástico. Na capa, SONHO, sublinhado duas vezes.] Dentro, o sonho inteiro, com anotações nas margens: \"não desistir\", \"ligar pro primo\", \"tentar de novo em março\".",
     "resumo": "achou a pasta do sonho de quem veio antes",
     "escolhas": [
       {
@@ -604,7 +604,7 @@
         "texto": "Seguir as anotações das margens",
         "resumo": "seguiu as anotações da pasta do sonho",
         "resultado": {
-          "texto": "Você ligou para o primo. O primo não lembrava de nada, mas indicou outro primo, e o outro primo lembrava de tudo.",
+          "texto": "[Você ligou para o primo. O primo não lembrava de nada, mas indicou outro primo, e o outro primo lembrava de tudo.|Um dos telefones ainda atendia. Do outro lado, alguém disse: \"achei que ninguém ia ligar\", e falou por uma hora.]",
           "efeitos": {
             "inteligencia": 2,
             "felicidade": 2
@@ -615,7 +615,7 @@
         "texto": "Rir das anotações e chorar no fim",
         "resumo": "riu e chorou com a pasta do sonho",
         "resultado": {
-          "texto": "Você riu da letra torta, do café derramado e do \"tentar de novo em março\". Na última página, parou de rir. Tudo bem.",
+          "texto": "[Você riu da letra torta e do \"tentar de novo em março\". Na última página, parou de rir. Tudo bem.|Você riu do primo, que está na pasta em todas as páginas. A última tinha só uma data, e era do ano passado.]",
           "efeitos": {
             "felicidade": 3,
             "saude": 1
@@ -879,7 +879,19 @@
     "resumo": "viu o lugar que queria para si",
     "escolhas": [
       {
+        "texto": "Comprar, antes que alguém compre (R$ 650 mil)",
+        "resumo": "comprou o lugar que viu numa viagem",
+        "condicoes": { "dinheiro": { "min": 650000 } },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Você assinou em cima do capô do carro, porque a mesa ainda não existia. O dono antigo tirou a placa e pediu para ficar com ela.",
+          "efeitos": { "comprarBem": "sitio", "felicidade": 4 }
+        }
+      },
+      {
         "texto": "Apertar o cinto e juntar para ele",
+        "condicoes": { "dinheiro": { "max": 649999 } },
+        "soSeCabe": true,
         "resumo": "apertou o cinto para juntar o dinheiro do lugar que viu",
         "resultado": {
           "texto": "Você cortou o streaming, a pizza de sexta e a academia que não usava. O lugar virou o papel de parede do celular.",
@@ -1118,7 +1130,7 @@
         "texto": "Virar av{ô|ó} babá",
         "resumo": "virou av{ô|ó} babá",
         "resultado": {
-          "texto": "Você reaprendeu a trocar fralda. Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
+          "texto": "[Você reaprendeu a trocar fralda.|A fralda agora fecha de outro jeito, e ninguém tinha avisado.|Na primeira fralda, você gastou três.] Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
           "efeitos": {
             "felicidade": 8,
             "saude": -1,

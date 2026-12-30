@@ -26,7 +26,7 @@ import { reserva, sisicAtivo } from './mandato-sisic.ts';
 import { donaDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { jeitoDoGestor, jogadasDoNegocio } from './diretoria.ts';
-import { encerrarEmpresa, fundar } from './empresa.ts';
+import { encerrarEmpresa, fundar, semNomeDeGente } from './empresa.ts';
 import { definirNumero, definirTexto, ganhar, perder, somar } from './livro.ts';
 import { anoDoNegocio, atratividade, economiaDo, garraDaRival, mercadoDaEmpresa, mercadoDoSetor, motivoParaNaoOperarNegocio, operarNegocio, somarDemanda, type AnoDoNegocio, type OperacaoNegocio, ehOperacaoDeNegocio } from './negocio.ts';
 import type { Momento } from './pais.ts';
@@ -111,10 +111,10 @@ function nomeDaConcorrente(e: EstadoVida, c: Conteudo, setor: string, rng: Rng):
   const sobrenomes = c.mundo.sobrenomes.filter((x) => x !== familia);
   const usados = new Set(Object.values(e.entidades).filter((x) => x.tipo === 'empresa').map((x) => x.nome));
   for (let i = 0; i < 6; i++) {
-    const nome = sortear(rng, s?.empresas ?? ['{sobrenome} & Cia.'])
-      .replaceAll('{sobrenome}', sortear(rng, sobrenomes))
-      .replaceAll('{nome}', sortear(rng, c.mundo.nomes.m))
-      .replaceAll('{o|a}', 'o');
+    // A dona chega depois do nome: "Benedita, com Mercadinho do Daniel" não é nome de empresa dela (I-499).
+    const modelos = s?.empresas ?? ['{sobrenome} & Cia.'];
+    const nome = semNomeDeGente(sortear(rng, modelos), modelos).replaceAll('{sobrenome}', sortear(rng, sobrenomes));
+    sortear(rng, c.mundo.nomes.m);
     if (!usados.has(nome)) return nome;
   }
   return `${sortear(rng, sobrenomes)} & Cia.`;

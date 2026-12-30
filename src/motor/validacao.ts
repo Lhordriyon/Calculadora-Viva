@@ -117,6 +117,8 @@ function escritasDe(ef: Efeitos, atores: readonly string[] | undefined): { camin
   // Vender os títulos do Tesouro põe o preço do dia na conta; comprar tira da conta (ou põe na renda fixa).
   if (ef.venderTitulos !== undefined || ef.comprarTitulo) out.push({ caminho: 'eu.dinheiro', sistema: 'dinheiro' });
   if (ef.comprarTitulo) out.push({ caminho: 'eu.renda_fixa', sistema: 'dinheiro' });
+  // A cena que entrega a escritura: sai o dinheiro (e os investimentos), entra o bem.
+  if (ef.comprarBem) out.push(...['dinheiro', ...ATIVOS].map((a) => ({ caminho: `eu.${a}`, sistema: 'dinheiro' as Sistema })));
   // A ilha nasce com gente e PIB.
   if (ef.fundarIlha) out.push({ caminho: 'ilha.populacao', sistema: 'mundo' }, { caminho: 'ilha.pib', sistema: 'mundo' });
   if (ef.dinheiro || ef.divida || ef.dividaFator !== undefined || ef.investir) {
@@ -893,6 +895,7 @@ function verificarTextos(
       const criados = new Set([...daEscolha, ...criadosPor(r.efeitos)]);
       // Quem muda de área muda de ofício: sem isso, o mecânico que virou programador continuava mecânico (I-486).
       const ef = { ...esc.efeitos, ...r.efeitos };
+      if (ef.comprarBem && !c.mundo.bens.some((b) => b.id === ef.comprarBem)) erro(`${o} › ${nome}`, `bem desconhecido: ${ef.comprarBem}`);
       if (ef['eu.setor'] !== undefined && !ef.emprego && ef['eu.ocupacao'] === undefined && !ef.marcas?.includes('empresa.sustenta')) erro(`${o} › ${nome}`, 'muda o setor (eu.setor) sem dizer o ofício: use emprego ou eu.ocupacao');
       ver(r.texto, `${o} › ${nome}`, criados, exigidas, decideNaEscolha && nome !== 'resultado');
       if (r.repete) ver(r.repete, `${o} › ${nome} › repete`, criados, exigidas, decideNaEscolha && nome !== 'resultado');
