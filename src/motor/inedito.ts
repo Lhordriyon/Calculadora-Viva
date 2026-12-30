@@ -63,6 +63,15 @@ export function semRemateVelho(e: EstadoVida, texto: string): string {
   return partes.join(' ');
 }
 
+/**
+ * A operação da folha repetida perde a explicação que esta vida já leu ("O dinheiro não existia: o banco o criou ao
+ * emprestar", quatro vezes no mesmo ano, I-505). A frase com número fica: é informação, e o número é outro.
+ */
+export function semExplicacaoVelha(e: EstadoVida, texto: string): string {
+  const vezes = vezesDe(e);
+  return texto.split(/(?<=[.!?”"])\s+(?=[\p{Lu}“"])/u).filter((f, i) => i === 0 || /\d/.test(f) || f.length < LETRAS || !vezes.has(semNomes(f))).join(' ');
+}
+
 /** Uma destas cenas aconteceu, com qualquer pessoa, há menos de tantos anos. */
 export const cenaRecente = (e: EstadoVida, ids: readonly string[], anos: number): boolean => Object.entries(e.vistos).some(([k, v]) => ids.some((id) => k === id || k.startsWith(`${id}#`)) && e.idade - (v.at(-1) ?? -Infinity) < anos);
 

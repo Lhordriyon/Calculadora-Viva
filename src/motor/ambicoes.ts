@@ -35,10 +35,13 @@ export const planoDe = (c: Conteudo, x: Entidade): DefPlano | undefined => c.fre
 export const custoDoPlano = (e: EstadoVida, p: DefPlano): number => Math.round(p.custo * indiceDeSalarios(e));
 export const terminaEm = (p: DefPlano, x: Entidade): number => (x.n['fr_plano_ano'] ?? 0) + p.anos;
 
+/** Profissão que já pede faculdade: a mãe arquiteta não "passa no vestibular" aos quarenta (I-505). */
+const COM_DIPLOMA = /^(médic|advogad|engenheir|juiz|juíz|cirurgi|arquitet|contador|professor|analista de sistemas|farmac|jornalista|dentista|enfermeir|psicólog|veterinári|economista|pesquisador|cientista|promotor|procurador)/;
 /** O diploma já veio (a formatura do filho, um trabalho que o plano dá) ou já está marcado para ele. */
 const jaTemDiploma = (e: EstadoVida, p: DefPlano, x: Entidade): boolean =>
   Boolean(e.vistos[`filho_formatura#${x.id}`]) ||
   e.agenda.some((a) => a.evento === 'filho_formatura' && a.ator === x.id) ||
+  COM_DIPLOMA.test(x.t['ocupacao'] ?? '') ||
   (p.ocupacao ?? []).some((par) => par.includes(x.t['ocupacao'] ?? '') || par.includes(x.t['ft_trabalho'] ?? ''));
 
 /** Os planos que esta pessoa já terminou (o fim do resumo diz qual), do mais novo para o mais velho, lidos do livro. */

@@ -248,18 +248,29 @@ export function valorDoPedido(ef: Efeitos | undefined, e: EstadoVida, ator: stri
 const PESO_DA_LEMBRANCA_NO_PORQUE = 0.35;
 
 /** O motivo que mais pesou para o lado da resposta (o maior a favor no sim, o maior contra no não), com a lembrança na frente. */
-export function motivoDaResposta(d: Decisao, sim: boolean): Motivo | undefined {
+export function motivoDaResposta(d: Decisao, sim: boolean, ditas?: ReadonlySet<number>): Motivo | undefined {
   let melhor: Motivo | undefined;
   let nota = -Infinity;
   for (const m of d.motivos) {
     if (sim ? m.peso <= 0 : m.peso >= 0) continue;
-    const n = Math.abs(m.peso) + (m.entrada !== undefined ? PESO_DA_LEMBRANCA_NO_PORQUE : 0);
+    const contada = m.entrada !== undefined && ditas?.has(m.entrada);
+    const n = Math.abs(m.peso) * (contada ? 0.6 : 1) + (m.entrada !== undefined && !contada ? PESO_DA_LEMBRANCA_NO_PORQUE : 0);
     if (n > nota) {
       melhor = m;
       nota = n;
     }
   }
   return melhor;
+}
+
+/**
+ * As lembranças que esta pessoa já disse em voz alta como motivo. A mãe explicava cinco respostas, em quinze anos, com a
+ * mesma tarde (I-505): a já contada pesa menos na hora de dizer o porquê e, se ainda for a que mais pesou, vem sem a história.
+ */
+function lembrancasDitas(e: EstadoVida, id: string): ReadonlySet<number> {
+  const ditas = new Set<number>();
+  for (const h of e.historico) if (h.resposta && h.ator === id && h.causas) for (const x of h.causas) ditas.add(x);
+  return ditas;
 }
 
 /** Sem motivo que se destaque, a resposta vem com o jeito de cada pedido. */
@@ -282,9 +293,10 @@ export function porqueDaResposta(e: EstadoVida, c: Conteudo, id: string, pedido:
   const en = e.entidades[id];
   const f = en?.genero === 'f';
   const o = (m: string): string => (f ? `${m.slice(0, -1)}a` : m);
-  const m = motivoDaResposta(d, sim);
+  const ditas = lembrancasDitas(e, id);
+  const m = motivoDaResposta(d, sim, ditas);
   if (!en || !m) return { texto: SEM_MOTIVO[pedido][sim ? 'sim' : 'nao'].replace('{pronto}', o('pronto')) };
-  const lembra = m.entrada !== undefined ? fraseDaEntrada(e, id, en, m.entrada) : '';
+  const lembra = m.entrada !== undefined && !ditas.has(m.entrada) ? fraseDaEntrada(e, id, en, m.entrada) : '';
   const eu = e.entidades['eu']!;
   const g = eu.genero === 'f' ? 'f' : 'm';
   let texto: string;

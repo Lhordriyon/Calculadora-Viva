@@ -1088,8 +1088,8 @@ function comprarAConcorrente(e: EstadoVida, c: Conteudo, reg: Mudanca[], emp: En
   const parte = `${Math.round(fracao * 100)}%`;
   return {
     texto: hostil
-      ? `A oferta hostil deu certo: ${aEmpresa(emp)} comprou ${parte} ${aEmpresa({ nome, genero: comprada.genero }, 'da')} na bolsa, por ${formatarDinheiro(preco)}, com o prêmio aos acionistas. Ela continua de pé, com o nome, as unidades e a clientela, agora no seu grupo.${fica}${fim}`
-      : `${aEmpresa(emp, 'A')} comprou ${parte} ${aEmpresa({ nome, genero: comprada.genero }, 'da')}, por ${formatarDinheiro(preco)}. Ela continua de pé, com o nome, as unidades e a clientela, agora no seu grupo.${fica}${fim}`,
+      ? `A oferta hostil deu certo: ${aEmpresa(emp)} comprou ${parte} ${aEmpresa({ nome, genero: comprada.genero }, 'da')} na bolsa, por ${formatarDinheiro(preco)}, com o prêmio aos acionistas. ${comprada.genero === 'm' ? 'Ele' : 'Ela'} continua de pé, com o nome, as unidades e a clientela, agora no seu grupo.${fica}${fim}`
+      : `${aEmpresa(emp, 'A')} comprou ${parte} ${aEmpresa({ nome, genero: comprada.genero }, 'da')}, por ${formatarDinheiro(preco)}. ${comprada.genero === 'm' ? 'Ele' : 'Ela'} continua de pé, com o nome, as unidades e a clientela, agora no seu grupo.${fica}${fim}`,
     resumo: truste ? `montou um truste com ${aEmpresa(emp)}` : hostil ? `tomou ${aEmpresa({ nome, genero: comprada.genero })} numa oferta hostil` : `comprou ${parte} ${aEmpresa({ nome, genero: comprada.genero }, 'da')}`,
   };
 }
@@ -1220,12 +1220,13 @@ export function operarEmpresa(e: EstadoVida, c: Conteudo, op: OperacaoEmpresa, r
       const perdido = tirarDeQuemJoga(e, reg, custoDaOpa(e, id) * BOLSA.custoDaOferta, 'mercado');
       mexerNaConcorrente(e, reg, emp, BOLSA.forcaQueFica);
       if (dono) somar(e, reg, 'rival', 'magoa', BOLSA.magoaDaOferta);
-      const nomeDela = alvo?.nome ?? dono?.t['negocio'] ?? 'a concorrente';
+      const nome = alvo?.nome ?? dono?.t['negocio'];
+      const nomeDela = nome ? aEmpresa({ nome, genero: alvo?.genero ?? generoDoNome(e, nome) }) : 'a concorrente';
       return {
         texto: dono
-          ? `A oferta hostil por ${nomeDela} não passou: os acionistas ficaram com ${dono.nome}. Os bancos e os advogados custaram ${formatarDinheiro(perdido)}, e a concorrência saiu mais unida.`
-          : `A oferta hostil por ${nomeDela} não passou: os acionistas não venderam. Os bancos e os advogados custaram ${formatarDinheiro(perdido)}, e a concorrência saiu mais unida.`,
-        resumo: dono ? `perdeu a oferta hostil pela concorrente de ${dono.nome}` : `perdeu a oferta hostil por ${nomeDela}`,
+          ? `A oferta hostil para comprar ${nomeDela} não passou: os acionistas ficaram com ${dono.nome}. Os bancos e os advogados custaram ${formatarDinheiro(perdido)}, e a concorrência saiu mais unida.`
+          : `A oferta hostil para comprar ${nomeDela} não passou: os acionistas não venderam. Os bancos e os advogados custaram ${formatarDinheiro(perdido)}, e a concorrência saiu mais unida.`,
+        resumo: dono ? `perdeu a oferta hostil pela concorrente de ${dono.nome}` : `não conseguiu comprar ${nomeDela} na oferta hostil`,
       };
     }
     if (dono && !hostil) {
@@ -1233,7 +1234,7 @@ export function operarEmpresa(e: EstadoVida, c: Conteudo, op: OperacaoEmpresa, r
       if (aleatorio(e.rng) >= d.chance) {
         const pq = porqueDaResposta(e, c, 'rival', 'aceitar', d, false);
         return {
-          texto: `${dono.nome} não quis vender a ${dono.t['negocio'] ?? 'concorrente'}, ${pq.texto}.`,
+          texto: `${dono.nome} não quis vender ${dono.t['negocio'] ? aEmpresa({ nome: dono.t['negocio'], genero: generoDoNome(e, dono.t['negocio']) }) : 'a concorrente'}, ${pq.texto}.`,
           resumo: `ouviu um não de ${dono.nome} pela concorrente`,
           ...(pq.entrada !== undefined ? { causas: [pq.entrada] } : {}),
         };

@@ -654,7 +654,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
     bicos: ['entra', 'donde', 'resto'],
     mesada: ['entra'],
     demitido: ['como_perdeu'],
-    rival_no_lugar: ['saida'],
+    rival_no_lugar: ['saida', 'com_o_negocio'],
     rival_conhecido: ['quem_era'],
   };
   for (const [g, ac] of Object.entries(c.mundo.acontecimentos)) {

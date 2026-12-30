@@ -11,6 +11,7 @@
  * é decisão do jogador, mas não gasta a ficha do ano.
  */
 import { acertarArtigo } from './frase.ts';
+import { semExplicacaoVelha } from './inedito.ts';
 import { motivoFrente, operarFrente, type OperacaoFrente } from './frente-operar.ts';
 import { motivoH, operarH, type OperacaoH } from './horizontes.ts';
 import { ehOperacaoDeGrupo, motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
@@ -229,7 +230,7 @@ function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   const lancarCom = (grupo: string, fazer: (origem: number) => { texto: string; resumo: string; causas?: number[] }, ref = `${grupo}:${op.tipo}`): Entrada => {
     const entrada = novaEntrada(e, { tipo: 'dinheiro', causa: 'acao', ref, texto: '' });
     const { texto, resumo, causas } = fazer(entrada.id);
-    entrada.texto = acertarArtigo(texto);
+    entrada.texto = semExplicacaoVelha(e, acertarArtigo(texto));
     entrada.resumo = acertarArtigo(resumo);
     if (causas && causas.length > 0) entrada.causas = causas;
     return lancar(e, entrada, reg);

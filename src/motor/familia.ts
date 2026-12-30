@@ -15,7 +15,7 @@ import { concorrenteSemDono, mexerNaConcorrente } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
 import { anosDaMarca, entradaDe, idadeDe, ler } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
-import { empresaDe, nomeDaEmpresa } from './empresa.ts';
+import { aEmpresa, empresaDe, generoDoNome, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
@@ -647,6 +647,7 @@ const SAIDA_DO_RIVAL: Record<string, (nome: string) => string> = {
   quebrou: (nome) => `${nome} fechou as portas de vez.`,
   idade: (nome) => `${nome} se aposentou e vendeu o ponto.`,
   nova: (nome) => `${nome} perdeu o lugar de quem mais incomoda.`,
+  vendeu: (nome) => `${nome} vendeu o negócio e foi cuidar da vida.`,
 };
 
 function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAno: Mudanca[]): void {
@@ -706,7 +707,8 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
     return;
   }
   // A concorrência já tinha nome: a notícia diz para onde foi quem estava lá.
-  const saiu = antes && { antigo: antes.nome, porque: antes.vivo === false ? 'morreu' : antes.t['setor'] !== setor ? 'setor' : quebrou ? 'quebrou' : idadeDe(e, antes) >= RIVAL.idadeDeSair ? 'idade' : 'nova' };
+  const saiu = antes && { antigo: antes.nome, porque: antes.vivo === false ? 'morreu' : antes.t['setor'] !== setor ? 'setor' : quebrou ? 'quebrou' : idadeDe(e, antes) >= RIVAL.idadeDeSair ? 'idade' : antes.t['negocio'] === negocio ? 'vendeu' : 'nova' };
+  const com_o_negocio = aEmpresa({ nome: negocio, genero: generoDoNome(e, negocio) });
   // Quem já teve empresa e abre outra, anos depois, não lê de novo que "a concorrência agora tem nome": ela já teve.
   // Quem herdou a empresa herdou a briga: a concorrente já estava lá na vida de quem deixou (I-494).
   const heranca = e.historico.find((h) => h.ref === 'herdeiro')?.ano;
@@ -728,7 +730,7 @@ function rivalNoAno(e: EstadoVida, c: Conteudo, emp: Entidade | undefined, regAn
       chegar(e, 'rival', en, reg);
       assumir(reg);
     },
-    saiu ? { saida: SAIDA_DO_RIVAL[saiu.porque]!(saiu.antigo) } : deVolta ? { saida: deVolta } : {},
+    saiu ? { saida: SAIDA_DO_RIVAL[saiu.porque]!(saiu.antigo), com_o_negocio } : deVolta ? { saida: deVolta, com_o_negocio } : {},
   );
 }
 
