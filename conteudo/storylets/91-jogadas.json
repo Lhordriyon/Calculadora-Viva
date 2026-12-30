@@ -1167,7 +1167,7 @@
   },
   {
     "id": "apuracao_do_carnaval",
-    "apenasAgendado": true,
+    "apenasAgendado": true, "vence": 1,
     "condicoes": {
       "marcas": [
         "enredo"

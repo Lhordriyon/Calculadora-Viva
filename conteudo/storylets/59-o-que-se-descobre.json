@@ -821,7 +821,14 @@
         "min": 20000
       }
     },
-    "texto": "Uma rede de lojas quer comprar tudo o que {empresa:o|a} {empresa} fizer em três meses. O contrato tem quarenta páginas. Na trigésima oitava, em letra pequena: “pagamento em cento e vinte dias”.",
+    "trechos": {
+      "quem": [
+        { "se": { "empresa.setor": ["servicos", "saude", "educacao", "financas", "cultura", "tecnologia"] }, "texto": "Uma empresa enorme quer {empresa:o|a} {empresa} só para ela por três meses" },
+        { "se": { "empresa.setor": ["transporte", "construcao"] }, "texto": "Uma multinacional quer todas as equipes {empresa:do|da} {empresa} por três meses" },
+        { "texto": "Uma rede de lojas quer comprar tudo o que {empresa:o|a} {empresa} fizer em três meses" }
+      ]
+    },
+    "texto": "{quem}. O contrato tem quarenta páginas. Na trigésima oitava, em letra pequena: “pagamento em cento e vinte dias”.",
     "resumo": "recebeu uma encomenda enorme, com pagamento em cento e vinte dias",
     "escolhas": [
       {

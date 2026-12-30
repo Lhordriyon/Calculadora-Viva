@@ -1,4 +1,5 @@
 import { empresasDe } from './campos.ts';
+import { aEmpresa } from './empresa.ts';
 import { ENSAIOS, ensaio, type Cadeira, type Ensaio, type Ramo } from './fronteiras.ts';
 import { definirNumero, definirTexto, lancar, novaEntrada, somar } from './livro.ts';
 import { reserva, sisicAtivo } from './mandato-sisic.ts';
@@ -19,6 +20,18 @@ export const unidade = (e: EstadoVida, r: Ramo) => grupo(e).find(x => x.t['nucle
 export const financiadora = (e: EstadoVida) => grupo(e).sort((a, b) => dinheiroLivre(e, b) - dinheiroLivre(e, a))[0];
 export const sorte = (e: EstadoVida, chave: number) => misturar(e.semente, e.ano, chave) % 100;
 export const causas = (e: EstadoVida, refs: string[]) => [...new Set(refs.map(ref => e.historico.findLast(h => h.ref === ref)?.id).filter((id): id is number => id !== undefined))];
+
+/** Como uma experiência dá errado: cada tentativa da vida conta de um jeito. */
+const ERROS_DE_LABORATORIO = [
+  'O teste deu certo na segunda-feira e nunca mais.',
+  'O resultado bonito era um cabo solto.',
+  'Funcionou com todo mundo da equipe e com ninguém de fora.',
+  'Refizeram a conta três vezes, e nas três ela apontou para o começo.',
+  'Descobriram um jeito que não funciona, e mais dois parecidos.',
+  'A chuva entrou pelo teto do laboratório e levou seis meses de caderno.',
+  'Uma pesquisadora provou que a pergunta estava errada. Ganhou um bolo, e todo mundo ganhou mais um ano de trabalho.',
+  'O protótipo passou em tudo, menos na mão de quem ia usar.',
+];
 
 /** O andamento de rotina: fica no livro, com as contas, e fora da linha do tempo. */
 const MIUDEZA = /^(oficina|linha|oferta):(?!viagem)/;
@@ -87,11 +100,12 @@ export function anoDoLaboratorio(e: EstadoVida, reg: Mudanca[]) {
   somar(e, r, empresa.id, 'valor', -custo, 'laboratorio');
   somar(e, r, 'pais', 'investido_h', custo);
   const origem = eu(e).t['projeto_h'] === p.id ? ['horizonte:estudar'] : ['horizonte:mandato', 'governanca:sisic'];
-  const pago = empresa.nome + ' investiu ' + reais(custo) + '.';
+  const pago = aEmpresa(empresa, 'A') + ' investiu ' + reais(custo) + '.';
   if (falhou) {
     somar(e, r, 'pais', 'falhas_h', 1);
-    const relato = p.nome + '. A experiência deu errado, e o ano se perdeu. ' + pago +
-      (descobriu(e, 'iris') ? ' Íris anotou o erro para não repetir.' : ' O que já estava pronto continua valendo.');
+    // A falha não se conta duas vezes do mesmo jeito: anda uma frase a cada tentativa desta vida.
+    const erros = pais(e).n['falhas_h'] ?? 0;
+    const relato = '“' + p.nome + '” não saiu do lugar este ano. ' + ERROS_DE_LABORATORIO[(erros + ENSAIOS.indexOf(p)) % ERROS_DE_LABORATORIO.length]! + ' ' + pago + (descobriu(e, 'iris') ? ' Íris anotou o erro para não repetir.' : '');
     relatar(relato);
     // A experiência que o conselho escolheu e não deu certo é rotina de laboratório: fica no relatório, sem virar notícia da vida.
     if (eu(e).t['projeto_h'] !== p.id) {

@@ -200,8 +200,8 @@
         }
       },
       {
-        "texto": "Ser voluntário na fila do posto",
-        "resumo": "foi voluntário na fila da vacina feita aqui", "costume": "rua",
+        "texto": "Ajudar na fila do posto",
+        "resumo": "foi voluntári{o|a} na fila da vacina feita aqui", "costume": "rua",
         "resultado": {
           "texto": "Você perdeu um dia de trabalho distribuindo senha e água. Tomou a vacina no fim do turno, com a enfermeira do isopor.",
           "efeitos": { "saude": 3, "felicidade": 3, "dinheiro": -200 }
@@ -246,7 +246,7 @@
         "condicoes": { "dinheiro": { "min": 50000 } },
         "bloqueio": "precisa de R$ 50 mil na conta",
         "resultado": {
-          "texto": "Você virou sóci{o|a} de um laboratório que ainda funciona no fundo de uma garagem. O contrato tem doze páginas, e dez falam de propriedade intelectual.",
+          "texto": "Você entrou com o dinheiro e 30% do nome. Ela ficou com a ciência; você, com a parte que ninguém queria: tocar o negócio, no fundo de uma garagem.",
           "efeitos": { "dinheiro": -50000, "abrirEmpresa": { "setor": "tecnologia", "valor": 160000, "participacao": 0.3 } }
         }
       },

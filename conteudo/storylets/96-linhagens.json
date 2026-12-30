@@ -90,7 +90,7 @@
     "idade": [22, 40],
     "condicoes": { "algumaMarca": ["principe", "monarca"], "semMarcas": ["casado"] },
     "trechos": { "antes_disso": [{ "se": { "marcas": ["namoro"] }, "texto": "Você terminou o namoro numa cozinha, sem fotógrafo. Doeu mais do que coube na nota oficial. " }, { "texto": "" }] },
-    "texto": "Chegou o assunto que o Palácio adia há anos: casamento. Há um nobre estrangeiro de boa família e um acordo comercial esperando a assinatura. E há o seu coração, que não foi consultado.",
+    "texto": "Chegou o assunto que o Palácio adia há anos: casamento. Há um par da nobreza estrangeira, de boa família, e um acordo comercial esperando a assinatura. E há o seu coração, que não foi consultado.",
     "resumo": "decidiu com quem a coroa ia se casar",
     "escolhas": [
       {

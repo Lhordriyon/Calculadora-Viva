@@ -734,6 +734,13 @@
   ],
   "mortesPersonagem": [
     { "texto": "dormindo, sem incomodar ninguém, do jeito que sempre quis", "peso": 2, "idade": [70, 120], "se": { "ator.doente": false } },
+    { "texto": "no meio da sesta, com o ventilador ligado e o jornal aberto no peito", "peso": 1.5, "idade": [66, 120], "se": { "ator.doente": false } },
+    { "texto": "numa manhã de domingo, com a mesa do café já posta", "peso": 1.5, "idade": [60, 120], "se": { "ator.doente": false } },
+    { "texto": "na cadeira de sempre, no quintal, com o chinelo ao lado", "idade": [70, 120], "se": { "ator.doente": false } },
+    { "texto": "depois de contar a mesma história pela terceira vez no dia, e de rir dela", "idade": [74, 120], "se": { "ator.doente": false } },
+    { "texto": "numa noite fria de julho, com duas cobertas e o rádio baixinho", "idade": [66, 120], "se": { "ator.doente": false } },
+    { "texto": "de uma embolia, no dia em que ia voltar para casa", "peso": 5, "idade": [35, 120], "se": {"ator.doente": true} },
+    { "texto": "dos rins, que pararam depois do resto", "peso": 4, "idade": [45, 120], "se": {"marcaHa": [{"marca": "ator.doente", "min": 1}]} },
     { "texto": "na poltrona, com a novela ligada e o volume alto", "idade": [68, 120], "se": { "ator.doente": false } },
     { "texto": "depois do almoço, quando disse que ia só deitar um pouco", "idade": [68, 120], "se": { "ator.doente": false } },
     { "texto": "três dias depois do próprio aniversário, com bolo ainda na geladeira", "idade": [72, 120] },
@@ -899,7 +906,7 @@
     },
     "perdeu_patrimonio": {
       "textos": [
-        "{ator.quem} perdeu um bom pedaço do patrimônio na crise: [as ações da família caíram pela metade|o fundo em que estava quase tudo derreteu|a terra perdeu valor, e o banco cobrou o que tinha emprestado|os aluguéis atrasaram, e dois inquilinos sumiram]. [Ninguém passou necessidade, mas o clima no jantar mudou.|O motorista foi dispensado, e o almoço de domingo ficou mais curto.|Pela primeira vez, a família falou de dinheiro na frente das crianças.]"
+        "{ator.quem} perdeu um bom pedaço do patrimônio na crise: [as ações da família caíram pela metade|o fundo em que estava quase tudo derreteu|a terra perdeu valor, e o banco cobrou o que tinha emprestado|os aluguéis atrasaram, e dois inquilinos sumiram]. [Ninguém passou necessidade, mas o clima no jantar mudou.|O motorista foi dispensado, e o almoço de domingo ficou mais curto.|Pela primeira vez, a família falou de dinheiro à mesa.]"
       ],
       "resumo": "{ator.quem} perdeu parte do patrimônio na crise"
     },
@@ -1050,7 +1057,7 @@
       ],
       "meta": { "divida": { "max": 0 }, "semMarcas": ["nome_sujo"] },
       "prazo": 8,
-      "conquista": { "texto": "Você pagou o último boleto e ficou olhando o saldo zerado por um tempo, sem acreditar. Dormiu como não dormia fazia anos.", "resumo": "saiu das dívidas" },
+      "conquista": { "texto": "Você pagou o último boleto atrasado, e o banco não tem mais nada para cobrar no cheque nem no empréstimo. Ficou um tempo olhando a tela, sem acreditar. Dormiu como não dormia fazia anos.", "resumo": "saiu das dívidas" },
       "vencido": { "texto": "Oito anos depois de prometer que ia sair das dívidas, você ainda deve. O banco nunca esquece o seu aniversário.", "resumo": "não saiu das dívidas no prazo que se deu" },
       "desistencia": { "texto": "Você desistiu de sair das dívidas, por enquanto. A planilha ficou numa aba esquecida do navegador.", "resumo": "desistiu de sair das dívidas" }
     },
@@ -1182,7 +1189,7 @@
       ],
       "meta": { "marcas": ["casado"] },
       "prazo": 10,
-      "conquista": { "texto": "Teve choro, teve tio dançando sozinho e teve sim. Você casou, e ainda acha estranho dizer \"meu marido\" ou \"minha mulher\" em voz alta.", "resumo": "casou, como queria" },
+      "conquista": { "texto": "Teve choro, teve tio dançando sozinho e teve sim. Você casou, e a aliança bateu em tudo o que você pegou na primeira semana.", "resumo": "casou, como queria" },
       "aCaminho": { "marcas": ["namoro"] },
       "vencido": { "texto": "Dez anos querendo casar, e a vida foi passando com convite dos outros na geladeira.", "resumo": "não casou no prazo que se deu" },
       "desistencia": { "texto": "Você desistiu de casar. Descobriu que dá para viver bem dos dois jeitos, e escolheu o outro.", "resumo": "desistiu de casar" }

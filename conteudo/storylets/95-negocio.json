@@ -6,7 +6,7 @@
     "repetivel": true,
     "intervalo": 4,
     "condicoes": { "empresa.ocupacao": { "min": 1.15 }, "empresa.obra": { "max": 0 } },
-    "texto": "A fila de pedidos {empresa:do|da} {empresa} passou de três meses: o mercado quer comprar {empresa.demanda} por ano, e a estrutura entrega {empresa.capacidade}. O gerente de operações entrou na sua sala com uma planta de ampliação e um sorriso de quem já sabe a resposta.",
+    "texto": "A fila de quem espera {empresa:pelo|pela} {empresa} passou de três meses: a procura chegou a {empresa.demanda} por ano, e a equipe já trabalha no limite. O gerente de operações entrou na sua sala com uma planta de ampliação e um sorriso de quem já sabe a resposta.",
     "resumo": "viu a fila de pedidos {empresa:do|da} {empresa} passar de três meses",
     "escolhas": [
       {
@@ -180,27 +180,43 @@
     "idade": [20, 95],
     "peso": 490,
     "condicoes": { "empresa.preco": "premium", "empresa.qualidade": { "max": 48 } },
-    "texto": "Um lote {empresa:do|da} {empresa} voltou com defeito, e alguém filmou. O vídeo tem mais visualizações que a sua propaganda.",
-    "resumo": "teve um lote com defeito filmado",
+    "trechos": {
+      "oque": [
+        { "se": { "empresa.setor": "transporte" }, "texto": "Uma carga {empresa:do|da} {empresa} chegou aberta, molhada e três dias depois, e alguém filmou" },
+        { "se": { "empresa.setor": "construcao" }, "texto": "Uma parede {empresa:do|da} {empresa} rachou de cima a baixo no primeiro mês, e alguém filmou" },
+        { "se": { "empresa.setor": ["servicos", "saude", "educacao", "financas", "cultura"] }, "texto": "Um atendimento {empresa:do|da} {empresa} deu errado do começo ao fim, e alguém filmou" },
+        { "texto": "Um lote {empresa:do|da} {empresa} voltou com defeito, e alguém filmou" }
+      ],
+      "conserto": [
+        { "se": { "empresa.setor": ["servicos", "saude", "educacao", "financas", "cultura", "transporte", "construcao"] }, "texto": "Refazer tudo de graça, para todo mundo" },
+        { "texto": "Fazer o recall" }
+      ],
+      "refez": [
+        { "se": { "empresa.setor": ["servicos", "saude", "educacao", "financas", "cultura", "transporte", "construcao"] }, "texto": "Serviço refeito, nota pública e verba nova para treinar a equipe" },
+        { "texto": "Recall completo, nota pública e verba nova para a engenharia" }
+      ]
+    },
+    "texto": "{oque}. O vídeo tem mais visualizações que a sua propaganda.",
+    "resumo": "viu um erro {empresa:do|da} {empresa} viralizar em vídeo",
     "escolhas": [
       {
-        "texto": "Fazer o recall",
-        "resumo": "fez o recall {empresa:do|da} {empresa}",
+        "texto": "{conserto}",
+        "resumo": "assumiu o erro {empresa:do|da} {empresa} e refez tudo",
         "resultado": {
-          "texto": "Recall completo, nota pública e verba nova para a engenharia. Doeu nas vendas e salvou o nome.",
+          "texto": "{refez}. Doeu nas vendas e salvou o nome.",
           "efeitos": { "negocio": { "demanda": -0.05, "pd": 0.08 }, "empresa.marca": 3 }
         }
       },
       {
         "texto": "Abafar",
-        "resumo": "tentou abafar o defeito {empresa:do|da} {empresa}",
+        "resumo": "tentou abafar o erro {empresa:do|da} {empresa}",
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "O vídeo sumiu da timeline. Desta vez.",
           "efeitos": { "felicidade": 1 }
         },
         "fracasso": {
-          "texto": "A reportagem saiu no domingo. Ninguém lembrava do produto; todo mundo lembra do escândalo.",
+          "texto": "A reportagem saiu no domingo. Ninguém lembrava do caso; todo mundo lembra do escândalo.",
           "efeitos": { "empresa.marca": -20, "negocio": { "demanda": -0.2 }, "felicidade": -3 }
         }
       }
@@ -247,14 +263,24 @@
     "idade": [20, 95],
     "peso": 120,
     "condicoes": { "empresa.exporta": ["federacao", "celeste", "liga", "pacto"] },
-    "texto": "O primeiro container {empresa:do|da} {empresa} saiu do porto. No escritório, alguém pendurou um mapa-múndi e começou a espetar alfinetes.",
-    "resumo": "viu o primeiro container {empresa:do|da} {empresa} sair do porto",
+    "trechos": {
+      "saiu": [
+        { "se": { "empresa.setor": ["tecnologia", "servicos", "educacao", "saude", "financas", "cultura", "transporte", "construcao"] }, "texto": "[O primeiro contrato de fora {empresa:do|da} {empresa} chegou assinado, em outra língua.|A primeira fatura {empresa:do|da} {empresa} para fora do país saiu em outra moeda.]" },
+        { "texto": "O primeiro container {empresa:do|da} {empresa} saiu do porto." }
+      ],
+      "foto": [
+        { "se": { "empresa.setor": ["tecnologia", "servicos", "educacao", "saude", "financas", "cultura", "transporte", "construcao"] }, "texto": "foto com o contrato na moldura" },
+        { "texto": "foto com o container" }
+      ]
+    },
+    "texto": "{saiu} No escritório, alguém pendurou um mapa-múndi e começou a espetar alfinetes.",
+    "resumo": "viu {empresa:o|a} {empresa} vender para fora pela primeira vez",
     "escolhas": [
       {
         "texto": "Comemorar com a equipe",
         "resumo": "comemorou a primeira exportação com a equipe",
         "resultado": {
-          "texto": "Churrasco no pátio, foto com o container e um discurso seu com a palavra \"globalização\" três vezes.",
+          "texto": "Churrasco no pátio, {foto} e um discurso seu com a palavra \"globalização\" três vezes.",
           "efeitos": { "felicidade": 3, "empresa.marca": 2 }
         }
       },

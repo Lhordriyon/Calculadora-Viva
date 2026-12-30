@@ -134,7 +134,7 @@
     "idade": [7, 12],
     "condicoes": { "amigo.vivo": true },
     "texto": "Tarde inteira no videogame de {amigo}. A mãe de {amigo} fez pipoca e mandou vocês saírem do sofá três vezes.",
-    "resumo": "jogou videogame na casa do amigo",
+    "resumo": "jogou videogame na casa de {amigo}",
     "efeitos": { "amigo.vinculo": 3, "felicidade": 2, "saude": -1 }
   },
   {

@@ -251,7 +251,7 @@
     "idade": [25, 90],
     "condicoes": { "patrimonio": { "min": 50000000 } },
     "peso": 340,
-    "texto": "Um family office oferece cuidar de tudo: investimentos, impostos, seguros e até o presente de aniversário da sua tia. A taxa é pequena, dizem; o patrimônio é que é grande.",
+    "texto": "Um family office oferece cuidar de tudo: investimentos, impostos, seguros e até o presente de aniversário que você sempre esquece. A taxa é pequena, dizem; o patrimônio é que é grande.",
     "resumo": "recebeu a oferta de um family office",
     "escolhas": [
       {
@@ -356,9 +356,9 @@
   {
     "id": "holding_da_familia",
     "idade": [30, 80],
-    "condicoes": { "classe_origem": { "min": 6 }, "irmaos": { "min": 1 }, "mae.vivo": false, "pai.vivo": false },
+    "condicoes": { "classe_origem": { "min": 6 }, "irmaos": { "min": 1 }, "irmao.vivo": true, "mae.vivo": false, "pai.vivo": false },
     "peso": 15000,
-    "texto": "Os irmãos querem vender a parte da família na holding para um fundo estrangeiro. O preço é ótimo; o voto que desempata é o seu.",
+    "texto": "Tem proposta pela parte da família na holding, de um fundo estrangeiro. {irmao} quer vender, os primos estão divididos, e o voto que desempata é o seu.",
     "resumo": "teve o voto decisivo sobre vender a holding da família",
     "escolhas": [
       {

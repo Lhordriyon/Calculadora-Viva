@@ -619,7 +619,7 @@
       "marcas": ["pais.expansao"]
     },
     "peso": 440,
-    "texto": "Com o país crescendo, {empresa:o|a} {empresa} pode [abrir filial em outra capital|começar a exportar|comprar a concorrente pequena do bairro]. Precisa de dinheiro e de coragem, nessa ordem.",
+    "texto": "Com o país crescendo, {empresa:o|a} {empresa} pode [abrir filial em outra capital|dobrar a equipe|entrar na cidade vizinha antes da concorrente]. Precisa de dinheiro e de coragem, nessa ordem.",
     "resumo": "teve a chance de expandir a empresa na economia aquecida",
     "escolhas": [
       {

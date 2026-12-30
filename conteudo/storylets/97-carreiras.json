@@ -480,8 +480,8 @@
     "id": "livro_viralizou",
     "peso": 430,
     "idade": [18, 90],
-    "condicoes": { "carreira": "escritor" },
-    "texto": "O seu livro, publicado há três anos sem ninguém notar, virou série de streaming. A editora quer outro em seis meses.",
+    "condicoes": { "carreira": "escritor", "eu.nivel": { "min": 1 }, "eu.fama": { "max": 45 } },
+    "texto": "O seu livro, o que quase ninguém tinha notado, virou série de streaming. A editora quer outro em seis meses.",
     "resumo": "viu o próprio livro virar série",
     "escolhas": [
       {

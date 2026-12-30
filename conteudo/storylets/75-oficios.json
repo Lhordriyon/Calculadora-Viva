@@ -1363,7 +1363,7 @@
         "resumo": "sentou para dar uma notícia ruim",
         "costume": "presente",
         "resultado": {
-          "texto": "Era o almoxarifado. Vocês sentaram em caixas de luva. Anos depois, a filha contou a alguém: \"ele sentou\". Foi só o que ela guardou.",
+          "texto": "Era o almoxarifado. Vocês sentaram em caixas de luva. Anos depois, a filha contou a alguém: \"sentou com a gente\". Foi só o que ela guardou.",
           "efeitos": {
             "eu.nome_no_oficio": 11,
             "felicidade": 1.5,
@@ -2890,7 +2890,7 @@
       },
       "cargo": false
     },
-    "texto": "A sua sobrinha perguntou se você também existia quando o telefone descarregava. Todos riram. Você olhou o telefone: dois por cento.",
+    "texto": "Uma menina de seis anos, no almoço de domingo, perguntou se você também existia quando o telefone descarregava. Todos riram. Você olhou o telefone: dois por cento.",
     "resumo": "ouviu de uma criança se existia sem o telefone",
     "escolhas": [
       {
@@ -3019,7 +3019,7 @@
       },
       "cargo": false
     },
-    "texto": "Saiu o livro. O vilão tem o bigode, o carro e a frase preferida do seu tio. Ele comprou três exemplares e marcou um almoço.",
+    "texto": "Saiu o seu livro novo. O vilão tem o bigode, o carro e a frase preferida do seu tio. Ele comprou três exemplares e marcou um almoço.",
     "resumo": "pôs a família num livro",
     "escolhas": [
       {

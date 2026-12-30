@@ -297,6 +297,11 @@ function oQueMagoou(e: EstadoVida, id: string): number[] {
 /** De quantos em quantos anos a concorrência é notícia. */
 const ANOS_ENTRE_AS_DA_RIVAL = 4;
 
+/** Quem recebe o cliente num ponto, quem estoca e carrega, quem vende uma coisa que se pega na mão. */
+const DE_PORTA = ['comercio', 'servicos', 'saude', 'educacao', 'cultura'] as const;
+const DE_CARGA = ['comercio', 'industria', 'agro', 'transporte', 'construcao'] as const;
+const DE_PRODUTO = ['comercio', 'industria', 'agro', 'cultura'] as const;
+
 /** Quem é dono da concorrente olha o que você fez no ano e responde: copia, corteja o seu cliente ou recua. */
 function aRivalAge(e: EstadoVida): void {
   const r = e.entidades['rival'];
@@ -309,7 +314,9 @@ function aRivalAge(e: EstadoVida): void {
   let resumo: string;
   let causas: number[] = [];
   // A mesma cena só volta depois das outras (I-265): sai a que esta vida ainda não leu.
-  const cena = (...cenas: string[]): string => inedito(e, () => uma(e, cenas));
+  // A cena de vitrine é de quem tem vitrine, e a de caminhão, de quem carrega: a transportadora não perdia cliente com a sacola na mão.
+  const ramo = emp.t['setor'] ?? '';
+  const cena = (...cenas: (string | readonly [readonly string[], string])[]): string => inedito(e, () => uma(e, cenas.flatMap((x) => (typeof x === 'string' ? [x] : x[0].includes(ramo) ? [x[1]] : []))));
   const ela = r.genero === 'f';
   const cauteloso = ['mao_fechada', 'rigido', 'fragil'].includes(r.t['traco'] ?? '');
   if (magoa >= 25) {
@@ -321,7 +328,7 @@ function aRivalAge(e: EstadoVida): void {
       `${r.nome} respondeu às avaliações da sua empresa, uma por uma, com o telefone ${ela ? 'dela' : 'dele'} no fim.`,
       `No almoço do setor, ${r.nome} contou a briga de vocês como piada. Riram. Dois compradores pararam de ligar para você.`,
       `${r.nome} contratou a pessoa que mais sabia dos seus preços. Na primeira semana, todos os dela ficaram um real abaixo.`,
-      `Alguém mandou para a imprensa uma foto antiga do seu depósito alagado. A foto era de ${r.nome}, que estava lá naquele dia, ajudando.`,
+      [DE_CARGA, `Alguém mandou para a imprensa uma foto antiga do seu depósito alagado. A foto era de ${r.nome}, que estava lá naquele dia, ajudando.`],
     );
     resumo = `${r.nome} falou mal da sua empresa`;
     // O que magoou é a causa, e não a última licitação.
@@ -329,9 +336,9 @@ function aRivalAge(e: EstadoVida): void {
   } else if (forte && cauteloso) {
     somar(e, reg, 'empresa', 'concorrente', -3, 'rival');
     texto = cena(
-      `${r.nome} fechou uma loja e culpou o mercado. O mercado, no caso, é você.`,
-      `${r.nome} desistiu da entrega no mesmo dia. O aviso na porta diz "por enquanto" há três meses.`,
-      `${r.nome} vendeu dois caminhões. Um deles agora trabalha para você, com a marca antiga aparecendo por baixo da tinta.`,
+      `${r.nome} fechou uma filial e culpou o mercado. O mercado, no caso, é você.`,
+      [DE_CARGA, `${r.nome} desistiu da entrega no mesmo dia. O aviso na porta diz "por enquanto" há três meses.`],
+      [DE_CARGA, `${r.nome} vendeu dois caminhões. Um deles agora trabalha para você, com a marca antiga aparecendo por baixo da tinta.`],
       `${r.nome} tirou a sua empresa da reunião de segunda. Agora só fala da própria casa, que tem goteira.`,
       `${r.nome} aumentou o preço sem alarde. Os clientes ${ela ? 'dela' : 'dele'} notaram antes do fim do dia, e você também.`,
       `${r.nome} apagou o letreiro às seis, uma hora mais cedo. “Economia”, disse ao vizinho, que também já compra de você.`,
@@ -342,33 +349,34 @@ function aRivalAge(e: EstadoVida): void {
   } else if (forte) {
     somar(e, reg, 'empresa', 'concorrente', 4, 'rival');
     texto = cena(
-      `${r.nome} copiou o que você faz melhor: o mesmo prazo, a mesma embalagem, quase o mesmo sorriso. Copiar também é elogio.`,
-      `${r.nome} comprou o seu produto, desmontou numa mesa e chamou a equipe inteira para olhar. Em seis meses, tinha um igual.`,
-      `${r.nome} contratou o seu fornecedor de embalagem e pediu "a mesma, noutra cor". A cor é quase a mesma.`,
+      [DE_PRODUTO, `${r.nome} copiou o que você faz melhor: o mesmo prazo, a mesma embalagem, quase o mesmo sorriso. Copiar também é elogio.`],
+      [['industria', 'tecnologia'], `${r.nome} comprou o seu produto, desmontou numa mesa e chamou a equipe inteira para olhar. Em seis meses, tinha um igual.`],
+      [DE_PRODUTO, `${r.nome} contratou o seu fornecedor de embalagem e pediu "a mesma, noutra cor". A cor é quase a mesma.`],
+      `${r.nome} copiou o que você faz melhor: o mesmo prazo, a mesma proposta, quase o mesmo sorriso. Copiar também é elogio.`,
       `${r.nome} pôs no ar uma campanha com a sua frase, trocando duas palavras. Uma delas era melhor que a sua.`,
-      `${r.nome} mandou o filho estagiar numa loja sua, com outro sobrenome no crachá. Ele aprendeu bem, e rápido.`,
-      `O produto novo de ${r.nome} saiu com o mesmo defeito do seu. Era o defeito que os clientes gostavam.`,
-      `${r.nome} pintou a loja da cor da sua. O carteiro já errou duas vezes.`,
+      `${r.nome} mandou o filho estagiar na sua empresa, com outro sobrenome no crachá. Ele aprendeu bem, e rápido.`,
+      [['industria', 'tecnologia', 'comercio'], `O produto novo de ${r.nome} saiu com o mesmo defeito do seu. Era o defeito que os clientes gostavam.`],
+      `${r.nome} pintou a fachada da cor da sua. O carteiro já errou duas vezes.`,
       `Na feira do setor, ${r.nome} tirou foto do seu estande com o celular na altura do peito. No ano seguinte, o ${ela ? 'dela' : 'dele'} tinha a mesma planta no mesmo canto.`,
-      `${r.nome} contratou quem treinava a sua equipe. Agora os dois lados do balcão dizem “bom dia” do mesmo jeito.`,
+      [DE_PORTA, `${r.nome} contratou quem treinava a sua equipe. Agora os dois lados do balcão dizem “bom dia” do mesmo jeito.`],
       `O manual de atendimento de ${r.nome} vazou na internet. A página doze era a sua, com o seu erro de digitação.`,
     );
     resumo = `${r.nome} copiou a sua empresa`;
   } else {
     somar(e, reg, 'empresa', 'concorrente', 2, 'rival');
     texto = cena(
-      `${r.nome} abriu um ponto bem na frente do seu. A vitrine dá para a sua porta, de propósito.`,
+      [DE_PORTA, `${r.nome} abriu um ponto bem na frente do seu. A vitrine dá para a sua porta, de propósito.`],
       `${r.nome} ligou para os seus vinte maiores clientes na mesma semana. Quatro aceitaram conversar.`,
-      `${r.nome} passou a abrir uma hora antes de você. Quem chega cedo agora compra lá.`,
+      [DE_PORTA, `${r.nome} passou a abrir uma hora antes de você. Quem chega cedo agora compra lá.`],
       `${r.nome} ofereceu o primeiro mês de graça a quem saísse da sua empresa. Saiu gente que você conhecia pelo nome.`,
       `${r.nome} patrocinou a festa do bairro, com faixa e som. A sua empresa foi convidada a assistir.`,
-      `${r.nome} pôs o entregador para esperar na porta do seu cliente, com o pacote pronto, antes de o cliente pedir.`,
+      [['comercio', 'industria', 'transporte'], `${r.nome} pôs o entregador para esperar na porta do seu cliente, com o pacote pronto, antes de o cliente pedir.`],
       `${r.nome} pagou à vista um contrato que você ia pagar em três vezes. O fornecedor pediu desculpas, sorrindo.`,
-      `${r.nome} ficou com o ponto da esquina, o que você namorava desde o começo. Mandou o café da inauguração para você, em copo de papel.`,
+      [DE_PORTA, `${r.nome} ficou com o ponto da esquina, o que você namorava desde o começo. Mandou o café da inauguração para você, em copo de papel.`],
       `${r.nome} decorou o aniversário dos seus melhores clientes. Você descobriu por um deles, que mostrou o bolo.`,
       `${r.nome} contratou o seu melhor vendedor. Ele se despediu de você com um abraço comprido e a lista de telefones na cabeça.`,
-      `${r.nome} fechou com a prefeitura a entrega que era sua. Na foto da assinatura, a caneta era da sua empresa.`,
-      `${r.nome} começou a atender no domingo. O seu cliente mais fiel pediu desculpas na segunda, com a sacola ${ela ? 'dela' : 'dele'} na mão.`,
+      `${r.nome} fechou com a prefeitura o contrato que era seu. Na foto da assinatura, a caneta era da sua empresa.`,
+      [['comercio'], `${r.nome} começou a atender no domingo. O seu cliente mais fiel pediu desculpas na segunda, com a sacola ${ela ? 'dela' : 'dele'} na mão.`],
     );
     resumo = `${r.nome} avançou sobre a sua clientela`;
   }
