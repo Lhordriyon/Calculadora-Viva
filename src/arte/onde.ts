@@ -80,8 +80,8 @@ export function nivelDaCasa(vida: EstadoVida): number {
   const eu = vida.entidades['eu']!;
   if (['rei', 'ditador', 'soberano', 'presidente'].includes(eu.t['cargo'] ?? '') || (eu.q['principe'] && vida.idade < 25)) return 9;
   const bens = bensDe(vida);
-  const tem = (m: string): boolean => bens.some((b) => b.t['modelo'] === m);
-  const mora = bens.find((b) => b.q['moradia'])?.t['modelo'];
+  const tem = (m: string): boolean => bens.some((b) => b.t['item'] === m);
+  const mora = bens.find((b) => b.q['moradia'])?.t['item'];
   if (mora === 'mansao' && (tem('casa_de_praia') || tem('ilha'))) return 8;
   const comprada = ({ kitnet: 1, apartamento: 4, casa: 5, cobertura: 6, mansao: 7 } as Record<string, number>)[mora ?? ''];
   if (comprada !== undefined) return comprada;

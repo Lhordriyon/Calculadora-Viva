@@ -25,7 +25,7 @@ export function bicho(nome: string, t: number, pula = false): Quadro {
 /** O que a pessoa comprou ou conquistou aparece no lugar onde fica. */
 export function posses(q: Quadro, onde: Onde, vida: EstadoVida, t: number): void {
   const eu = vida.entidades['eu']!;
-  const modelos = new Set(bensDe(vida).map((b) => b.t['modelo'] ?? ''));
+  const modelos = new Set(bensDe(vida).map((b) => b.t['item'] ?? ''));
   if (onde === 'casa') {
     const parede = [22, 160, 60, 124].map((x) => x);
     let i = 0;
