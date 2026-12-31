@@ -888,7 +888,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 740,
+    "peso": 2600,
     "tensao": 1.5,
     "texto": "\"Você é de onde?\" Você respondeu o bairro de {cidade}. \"Não, de onde *mesmo*?\" Na fila, duas pessoas olharam para o chão.",
     "resumo": "ouviu lá fora que não era de lá",
@@ -1307,7 +1307,7 @@
         "lugar.fala_portugues"
       ]
     },
-    "peso": 800,
+    "peso": 2000,
     "onde": "fora",
     "tensao": 1.5,
     "texto": "Doeu de noite, e você descobriu que não sabe dizer \"fisgada\" na língua de lá. No hospital, pediram o seguro antes do nome.",
@@ -1383,7 +1383,7 @@
       ]
     },
     "onde": "fora",
-    "peso": 480,
+    "peso": 1500,
     "tensao": 1.5,
     "texto": "Durante dois anos, o vizinho da frente só acenou. Ontem ele bateu na porta com uma torta, e explicou, devagar, que tinha perdido a esposa e não sabia cozinhar para uma pessoa só.",
     "resumo": "recebeu uma torta do vizinho lá fora",
@@ -1768,7 +1768,7 @@
         "empreendedor"
       ]
     },
-    "peso": 7200,
+    "peso": 13000,
     "tensao": 1.5,
     "texto": "Um primo seu mora fora há dois anos e ligou com barulho de cozinha ao fundo: o patrão assina o contrato, o visto vem junto, e há um colchão até o dia trinta. \"Mas tem de ser agora.\"",
     "resumo": "recebeu de um primo um convite para trabalhar fora",

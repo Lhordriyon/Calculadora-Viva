@@ -692,5 +692,323 @@
         }
       }
     ]
+  },
+  {
+    "id": "quem_consertava_a_impressora",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Faz {faz} do estágio da impressora. O técnico que vinha consertá-la toda semana abriu uma firma e ligou para você: das pessoas de lá, só uma sabia o nome dele.",
+    "resumo": "recebeu a ligação do técnico da impressora do estágio",
+    "escolhas": [
+      {
+        "texto": "Pedir uma porta de entrada",
+        "resumo": "pediu trabalho ao técnico da impressora",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Ele falou de você para um cliente grande, com uma frase só: “chega na hora e lê o manual”. Bastou.",
+          "efeitos": {
+            "rendaFator": 1.1,
+            "eu.nome_no_oficio": 8,
+            "felicidade": 3
+          }
+        },
+        "fracasso": {
+          "texto": "Ele falou de você para três clientes. Os três queriam alguém com experiência em alguma coisa além de bandeja.",
+          "efeitos": {
+            "eu.nome_no_oficio": 2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Pôr um dinheiro na firma dele",
+        "resumo": "pôs dinheiro na firma do técnico da impressora",
+        "condicoes": {
+          "dinheiro": {
+            "min": 5000
+          }
+        },
+        "bloqueio": "não sobra para emprestar",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele devolveu em um ano, em notas pequenas, com um pouco a mais e uma impressora usada. A impressora nunca enguiçou.",
+          "efeitos": {
+            "dinheiro": 1500,
+            "felicidade": 3,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Desejar sorte",
+        "resumo": "desejou sorte ao técnico da impressora",
+        "resultado": {
+          "texto": "Ele agradeceu e perguntou da bandeja. Você disse que nunca mais viu uma bandeja, e os dois acharam isso um progresso.",
+          "efeitos": {
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_visita_da_outra_mala",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Faz {faz} do semestre fora. Quem dividia o quarto e a receita de sopa com você desceu no aeroporto daqui, com uma mala e uma proposta: trabalhar de casa para a empresa de lá.",
+    "resumo": "recebeu a visita de quem dividiu o quarto no intercâmbio",
+    "escolhas": [
+      {
+        "texto": "Aceitar e trabalhar em outro fuso",
+        "resumo": "foi trabalhar de casa para uma empresa de fora",
+        "costume": "risco",
+        "condicoes": {
+          "renda": {
+            "min": 1,
+            "max": 400000
+          },
+          "cargo": false,
+          "semMarcas": [
+            "servidor",
+            "aposentado",
+            "empreendedor"
+          ]
+        },
+        "bloqueio": "a sua vida de hoje não cabe em outro fuso",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 62
+        },
+        "sucesso": {
+          "texto": "As reuniões são às cinco da manhã, de camisa e pijama. O dinheiro chega em outra moeda e, convertido, faz você reler o extrato.",
+          "efeitos": {
+            "rendaFator": 1.3,
+            "saude": -2,
+            "felicidade": 3
+          }
+        },
+        "fracasso": {
+          "texto": "O teste foi às quatro da manhã. Você respondeu tudo certo, na língua errada.",
+          "efeitos": {
+            "felicidade": -1.5,
+            "saude": -1
+          }
+        }
+      },
+      {
+        "texto": "Mostrar a cidade e falar de tudo, menos trabalho",
+        "resumo": "mostrou a cidade a quem veio do intercâmbio",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Pastel, praça, ônibus lotado. Na despedida vocês trocaram de receita: a sopa ficou, o pastel foi.",
+          "efeitos": {
+            "dinheiro": -400,
+            "felicidade": 5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Dizer que está sem tempo",
+        "resumo": "não teve tempo para a visita do intercâmbio",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Vocês se viram quinze minutos, no portão de embarque. A sopa você ainda faz, e ela nunca mais teve o mesmo nome.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mochila_no_seu_ombro",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "filho"
+    ],
+    "condicoes": {
+      "ator.idade": {
+        "min": 22
+      }
+    },
+    "texto": "A criança que você ninava já lê placa de ônibus. {ator} mudou de horário e pergunta se você busca na escola todo dia, com a pressa de quem não tem um plano B.",
+    "resumo": "ouviu {ator.quem} pedir ajuda para buscar a criança na escola",
+    "escolhas": [
+      {
+        "texto": "Buscar todo dia",
+        "resumo": "buscou a criança de {ator} na escola todos os dias",
+        "costume": "presente",
+        "resultado": {
+          "texto": "São seis quadras. A mochila vai no seu ombro, e a conversa, na frente. {ator} ganhou uma promoção, e você, um desenho em que aparece com quatro braços.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 6,
+            "ator.vinculo": 10,
+            "ator.confianca": 8,
+            "ator.magoa": -8
+          }
+        }
+      },
+      {
+        "texto": "Buscar às terças e quintas",
+        "resumo": "buscou a criança de {ator} na escola duas vezes por semana",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Terça é dia de sorvete, quinta é dia de não contar do sorvete. Nos outros dias, {ator} se virou, e disse que se virou.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Dizer que já criou os seus",
+        "resumo": "não quis buscar a criança de {ator} na escola",
+        "costume": "folga",
+        "resultado": {
+          "texto": "{ator} disse que entendia. A criança aprendeu a voltar com a vizinha, e hoje chama a vizinha para a festa da escola.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": -2,
+            "ator.magoa": 12,
+            "ator.vinculo": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_quinta_do_cafe",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "condicoes": {
+      "amigo.vivo": true
+    },
+    "texto": "O café virou toda quinta. Hoje {amigo} chegou {amigo:pontual e perdido|pontual e perdida}: pediu o de sempre, pagou duas vezes e, na saída, perguntou onde era a rua de casa.",
+    "resumo": "viu {amigo} se perder na volta do café",
+    "escolhas": [
+      {
+        "texto": "Ir junto ao médico",
+        "resumo": "levou {amigo} ao médico",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Era remédio trocado, três caixas iguais com nomes diferentes. Você escreveu os horários na tampa, e {amigo} leu em voz alta, para provar que ainda manda.",
+          "efeitos": {
+            "dinheiro": -600,
+            "felicidade": 4,
+            "amigo.saude": 8,
+            "amigo.vinculo": 12,
+            "amigo.confianca": 8
+          }
+        }
+      },
+      {
+        "texto": "Avisar a família",
+        "resumo": "avisou a família de {amigo}",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A família agradeceu e trancou a porta. {amigo} passou a tomar café em casa às quintas, sem saber quem tinha contado, e desconfiando.",
+          "efeitos": {
+            "felicidade": -2,
+            "amigo.saude": 5,
+            "amigo.magoa": 10
+          }
+        }
+      },
+      {
+        "texto": "Levar até a porta e não comentar",
+        "resumo": "levou {amigo} em casa e não contou a ninguém",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Vocês foram conversando, como se fosse passeio. Na quinta seguinte você já esperava na esquina. Na outra, {amigo} não veio.",
+          "efeitos": {
+            "felicidade": -1,
+            "amigo.vinculo": 5,
+            "amigo.saude": -10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_gaveta_de_baixo",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "condicoes": {
+      "marcas": [
+        "amor_tardio"
+      ],
+      "amor.vivo": true
+    },
+    "texto": "A gaveta de {amor} virou duas, e as duas viraram o armário. Hoje, procurando uma pilha, {amor} perguntou o que acontece com {amor:ele|ela} nesta casa se você for primeiro.",
+    "resumo": "ouviu {amor} perguntar o que acontece depois",
+    "escolhas": [
+      {
+        "texto": "Pôr {amor} no testamento",
+        "resumo": "deixou tudo para {amor} em testamento",
+        "costume": "firme",
+        "condicoes": {
+          "marcas": [
+            "pai_mae"
+          ]
+        },
+        "bloqueio": "sem filhos, não há quem dispute a casa",
+        "resultado": {
+          "texto": "O cartório leu em voz alta, e {amor} ouviu olhando para o chão. Os seus filhos souberam no domingo. O almoço acabou antes do café.",
+          "efeitos": {
+            "eu.testamento": {
+              "definir": "amor"
+            },
+            "amor.vinculo": 14,
+            "amor.confianca": 12,
+            "felicidade": 3,
+            "filho.magoa": 16
+          }
+        }
+      },
+      {
+        "texto": "Guardar um dinheiro no nome {amor:dele|dela}",
+        "resumo": "guardou um dinheiro no nome de {amor}",
+        "costume": "presente",
+        "condicoes": {
+          "dinheiro": {
+            "min": 20000
+          }
+        },
+        "bloqueio": "não há tanto na conta",
+        "resultado": {
+          "texto": "Uma conta com o nome {amor:dele|dela}, para {amor:ele|ela} não depender da bondade de ninguém. {amor} disse que não precisava, e decorou a senha.",
+          "efeitos": {
+            "dinheiro": -20000,
+            "amor.vinculo": 8,
+            "amor.confianca": 10,
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Dizer que você não vai a lugar nenhum",
+        "resumo": "disse a {amor} que não ia a lugar nenhum",
+        "costume": "calado",
+        "resultado": {
+          "texto": "{amor} riu, porque era para rir. À noite, tirou as camisas do armário e pôs de volta na gaveta.",
+          "efeitos": {
+            "amor.magoa": 12,
+            "amor.confianca": -8,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
   }
 ]

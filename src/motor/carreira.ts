@@ -99,8 +99,13 @@ export function pesoDoDiploma(e: EstadoVida, def: DefCarreira): number {
   return temOTecnico(e, def) || (eu.q['formado'] && (def.area as readonly string[] | undefined)?.includes(eu.t['curso'] ?? '')) ? DIPLOMA_NA_AREA : 1;
 }
 
-/** Lá fora, quem é de lá passa na frente. */
-const VAGA_DE_QUEM_CHEGA = 0.6;
+/** Lá fora pesam duas coisas: o diploma que ninguém reconhece e a língua que ainda não sai (I-532). Juntas, a vaga cai a 0,6. */
+const VAGA_SEM_O_DIPLOMA = 0.77;
+const VAGA_SEM_A_LINGUA = 0.78;
+const vagaDeQuemChega = (e: EstadoVida): number =>
+  moraFora(e) ? (e.entidades['eu']!.q['reconhecido_la'] ? 1 : VAGA_SEM_O_DIPLOMA) * (faltaALingua(e) ? VAGA_SEM_A_LINGUA : 1) : 1;
+/** Mora onde se fala outra língua e ainda não aprendeu a de lá. */
+export const faltaALingua = (e: EstadoVida): boolean => moraFora(e) && !e.entidades['lugar']!.q['fala_portugues'] && !e.entidades['eu']!.q['lingua_de_la'];
 /** Quem esconde o sorriso (o dente arrancado porque tratar era caro, 78-pobreza.json) passa menos nas seleções. */
 const VAGA_DE_QUEM_ESCONDE_O_SORRISO = 0.85;
 
@@ -113,7 +118,7 @@ export function chanceDeEntrar(e: EstadoVida, def: DefCarreira): number {
   // Lá fora, o aperto é o da cidade onde se procura, que anda com a economia de lá (la-fora.ts).
   const fase = moraFora(e) ? momentoDe('normal', 0, (e.entidades['lugar']!.n['desemprego'] ?? 0.08) * 100, 0) : momentoDoPais(e);
   // Quem conhece gente entra mais fácil: a influência pessoal (os laços fortes e a fama) abre a porta.
-  return Math.min(0.95, Math.max(0.02, ((def.chance * pesoDoDiploma(e, def) * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * fatorDoNome(Math.max(0, Math.min(100, (e.entidades['eu']!.t['setor'] === def.setor ? (e.entidades['eu']!.n['nome_no_oficio'] ?? 50) : 50) + (def.requisitos ? nomeDoDiploma(e) : 0)))).vaga * (moraFora(e) && !e.entidades['eu']!.q['reconhecido_la'] ? VAGA_DE_QUEM_CHEGA : 1) * (e.entidades['eu']!.q['sorriso_fechado'] ? VAGA_DE_QUEM_ESCONDE_O_SORRISO : 1) * fatorDaVaga(e, def, vezesNaFila(e, naoPassou(e, def)))));
+  return Math.min(0.95, Math.max(0.02, ((def.chance * pesoDoDiploma(e, def) * (1 + (talento - 55) / 60) * verbaDe(e, def.verba)) / Math.sqrt(fase.desemprego)) * (1 + influenciaPessoal(e) / 200) * fatorDoNome(Math.max(0, Math.min(100, (e.entidades['eu']!.t['setor'] === def.setor ? (e.entidades['eu']!.n['nome_no_oficio'] ?? 50) : 50) + (def.requisitos ? nomeDoDiploma(e) : 0)))).vaga * vagaDeQuemChega(e) * (e.entidades['eu']!.q['sorriso_fechado'] ? VAGA_DE_QUEM_ESCONDE_O_SORRISO : 1) * fatorDaVaga(e, def, vezesNaFila(e, naoPassou(e, def)))));
 }
 
 /** Já tentou uma vaga neste ano (as tentativas ficam no livro). */

@@ -1,7 +1,7 @@
 /** A vida comum que volta (1.108, I-530 a I-532): a vaga de chefe, o ofício que explica a cena, e o testamento assinado. */
 import { describe, expect, it } from 'vitest';
 import { conteudo as c } from '../src/conteudo.ts';
-import { defCarreira, largarEmprego, regraDaCarreira } from '../src/motor/carreira.ts';
+import { chanceDeEntrar, defCarreira, largarEmprego, regraDaCarreira } from '../src/motor/carreira.ts';
 import { causasDe } from '../src/motor/condicoes.ts';
 import { aplicarEfeitos } from '../src/motor/efeitos.ts';
 import { operarTestamento } from '../src/motor/herdeiro.ts';
@@ -129,5 +129,24 @@ describe('o testamento assinado na cena', () => {
     expect(papel()).toMatchObject([{ ator: 'filho2' }]);
     operarTestamento(e, { tipo: 'testamento', para: 'causa' }, [], e.historico.at(-1)!.id);
     expect(papel()).toHaveLength(0);
+  });
+});
+
+describe('a língua de lá (I-532)', () => {
+  it('sem a língua a vaga fica mais longe; aprender, ou morar onde se fala português, abre a porta', () => {
+    const { e } = naVespera();
+    const def = { ...defCarreira(c, 'vendedor')!, chance: 0.2 };
+    const lugar = e.entidades['lugar']!;
+    const eu = e.entidades['eu']!;
+    const marca = { v: 1, ano: e.ano, idade: e.idade, causa: 0 };
+    lugar.q['exterior'] = marca;
+    delete lugar.q['fala_portugues'];
+    const sem = chanceDeEntrar(e, def);
+    eu.q['lingua_de_la'] = marca;
+    const com = chanceDeEntrar(e, def);
+    expect(com).toBeGreaterThan(sem * 1.2);
+    delete eu.q['lingua_de_la'];
+    lugar.q['fala_portugues'] = marca;
+    expect(chanceDeEntrar(e, def)).toBeCloseTo(com, 5);
   });
 });

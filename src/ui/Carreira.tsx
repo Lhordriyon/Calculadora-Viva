@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { Cidade } from './Cidade.tsx';
 import { esferas, proximaConquista, type Esfera } from '../motor/influencia.ts';
 import { Folha } from './Folha.tsx';
-import { cargoDeEntrada, carreiraDe, chanceDeEntrar, temOTecnico, pesoDoDiploma, faixaDeIdade, nomeDoCargo, noGenero, salarioDoCargo } from '../motor/carreira.ts';
+import { cargoDeEntrada, carreiraDe, chanceDeEntrar, faltaALingua, temOTecnico, pesoDoDiploma, faixaDeIdade, nomeDoCargo, noGenero, salarioDoCargo } from '../motor/carreira.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { DefCargo, DefCarreira } from '../motor/esquema.ts';
@@ -130,6 +130,7 @@ function Trabalho({ vida, conteudo, aoOperar }: Omit<Props, 'aoFechar'>) {
           <p>
             <b>{noGenero(sel.k.nome, g)}</b>: {porMes(salarioDoCargo(sel.k, cargoDeEntrada(vida, sel.k)))} {cargoDeEntrada(vida, sel.k) > 0 ? `como ${noGenero(sel.k.cargos[cargoDeEntrada(vida, sel.k)]!, g)}, que é por onde você entra` : 'no começo'}, até {porMes(sel.k.salario[1])} como {noGenero(sel.k.cargos.at(-1)!, g)}.
             {sel.motivo ? ` Agora não: ${sel.motivo}.` : ` ${aFila(vida, sel.k)}Chance de passar: ${pct(chanceDeEntrar(vida, sel.k))}.${pesoDoDiploma(vida, sel.k) > 1 ? ` ${temOTecnico(vida, sel.k) ? 'O seu curso técnico' : `O seu diploma${nomeDoCurso(vida) ? ` de ${nomeDoCurso(vida)}` : ''}`} é da área e põe você na frente de quem não tem.` : ''}`}
+            {!sel.motivo && faltaALingua(vida) ? ' Sem falar a língua daqui, a vaga fica mais longe.' : ''}
             {ondeAbreMais(vida, conteudo, sel.k) ? ` Esse ramo é bem mais forte em ${ondeAbreMais(vida, conteudo, sel.k)}.` : ''}
           </p>
           <div class="escolhas-origem">

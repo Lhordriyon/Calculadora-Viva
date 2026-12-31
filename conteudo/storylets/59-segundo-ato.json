@@ -1158,7 +1158,7 @@
         "resumo": "virou av{ô|ó} babá",
         "resultado": {
           "texto": "[Você reaprendeu a trocar fralda.|A fralda agora fecha de outro jeito, e ninguém tinha avisado.|Na primeira fralda, você gastou três.] Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
-          "efeitos": {
+          "efeitos": { "agendar": [{ "evento": "a_mochila_no_seu_ombro", "em": [6, 8] }],
             "felicidade": 8,
             "saude": -1,
             "marcas": [

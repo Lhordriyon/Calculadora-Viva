@@ -1731,7 +1731,7 @@
         "costume": "presente",
         "resultado": {
           "texto": "Você tirou de lá as pilhas velhas e os manuais. No domingo, a gaveta já tinha três camisas, um remédio de pressão e um rádio que só pega uma estação.",
-          "efeitos": { "felicidade": 6, "dinheiro": -300 }
+          "efeitos": { "agendar": [{ "evento": "a_gaveta_de_baixo", "em": [1, 3] }], "amor.vinculo": 6, "felicidade": 6, "dinheiro": -300 }
         }
       },
       {

@@ -555,7 +555,7 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.tecnico_eletrica', 'eu.tecnico_saude', 'eu.tecnico_cozinha'], 'carreira: a vaga e o cargo de entrada de quem fez o curso técnico', true),
   ...ler(['eu.cidadania', 'eu.passaporte_europeu', 'eu.formado', 'eu.fala_ingles'], 'morar fora: a chance do visto e a vaga na área', true),
   ...ler(['eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la'], 'morar fora: o contrato de lá acaba menos para quem tem papel', true),
-  ...ler(['eu.reconhecido_la'], 'morar fora: a vaga numa profissão', true),
+  ...ler(['eu.reconhecido_la', 'eu.lingua_de_la', 'lugar.fala_portugues'], 'morar fora: a vaga numa profissão', true),
   ...ler(['eu.sorriso_fechado'], 'a pobreza que se vê: a vaga numa profissão', true),
   ...ler(['eu.casa_em'], 'mudar de cidade: quem volta à cidade da casa própria deixa de pagar aluguel', true),
   ...ler(['lugar.nome', 'lugar.uf', 'lugar.regiao'], 'mudar de cidade: o preço da mudança e quem volta a ficar perto', true),

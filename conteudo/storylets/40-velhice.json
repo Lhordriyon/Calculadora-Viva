@@ -15,7 +15,7 @@
         "resumo": "virou av{ô|ó} babá",
         "resultado": {
           "texto": "[Você reaprendeu a trocar fralda.|A fralda agora fecha de outro jeito, e ninguém tinha avisado.|Na primeira fralda, você gastou três.] Na terceira noite, gravou no celular a única cantiga que dava sono. Até hoje se ouve seu bocejo no fim.",
-          "efeitos": { "felicidade": 8, "saude": -1, "marcas": ["avo_coruja", "ator.pai_mae", "ator.cantiga_de_ninar"] }
+          "efeitos": { "agendar": [{ "evento": "a_mochila_no_seu_ombro", "em": [6, 8] }], "felicidade": 8, "saude": -1, "marcas": ["avo_coruja", "ator.pai_mae", "ator.cantiga_de_ninar"] }
         }
       },
       {
@@ -246,7 +246,7 @@
     "id": "reencontro_amigo",
     "idade": [58, 88],
     "condicoes": { "marcas": ["amigo_de_infancia"], "amigo.vivo": true },
-    "peso": 3300,
+    "peso": 14000,
     "texto": "{amigo} te liga depois de muito tempo. Quer marcar um café \"antes que a gente fique velho\". [Vocês já estão velhos.|Já passou da hora faz tempo.|Os dois riem da piada, que ninguém mais acharia graça.]",
     "resumo": "foi chamad{o|a} por {amigo} para um café",
     "escolhas": [
@@ -257,7 +257,7 @@
         "bloqueio": "não há briga nenhuma para resolver",
         "resultado": {
           "texto": "Vocês falaram da sociedade que quebrou e, pela primeira vez, riram disso.",
-          "efeitos": { "felicidade": 8, "removerMarcas": ["brigou_com_amigo"] }
+          "efeitos": { "agendar": [{ "evento": "a_quinta_do_cafe", "em": [1, 3] }], "amigo.vinculo": 10, "amigo.magoa": -20, "felicidade": 8, "removerMarcas": ["brigou_com_amigo"] }
         }
       },
       {
@@ -265,7 +265,7 @@
         "resumo": "reencontrou {amigo} para um café de quatro horas", "costume": "presente",
         "resultado": {
           "texto": "O café durou quatro horas. Vocês falaram do biscoito do primeiro dia de escola como se fosse ontem.",
-          "efeitos": { "felicidade": 6 }
+          "efeitos": { "agendar": [{ "evento": "a_quinta_do_cafe", "em": [1, 3] }], "amigo.vinculo": 8, "felicidade": 6 }
         }
       },
       {
@@ -315,8 +315,8 @@
   },
   {
     "id": "testamento",
-    "idade": [72, 95],
-    "peso": 1800,
+    "idade": [66, 95],
+    "peso": 14000,
     "condicoes": { "patrimonio": { "min": 50000 } },
     "texto": "Hora de pensar no que fica. Seu patrimônio: {patrimonio}. Seus herdeiros: atentos.",
     "resumo": "fez o testamento",
@@ -328,7 +328,7 @@
         "bloqueio": "você não tem filhos",
         "resultado": {
           "texto": "Você assinou o testamento e ligou para {filho} só para ouvir a voz.",
-          "efeitos": { "agendar": [{ "evento": "o_papel_do_cartorio", "em": [1, 4], "sobre": "filho" }], "eu.testamento": {"definir": "filho"}, "felicidade": 3 }
+          "efeitos": { "agendar": [{ "evento": "o_papel_do_cartorio", "em": [1, 2], "sobre": "filho" }], "eu.testamento": {"definir": "filho"}, "felicidade": 3 }
         }
       },
       {

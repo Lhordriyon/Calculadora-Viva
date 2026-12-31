@@ -731,8 +731,7 @@
         "resumo": "fez um estágio que pagava bem",
         "resultado": {
           "texto": "Você sabe tudo sobre bandeja de impressora e guardou o primeiro dinheiro que a faculdade rendeu. No currículo, a impressora virou \"processos\".",
-          "efeitos": {
-            "dinheiro": 9000,
+          "efeitos": { "agendar": [{ "evento": "quem_consertava_a_impressora", "em": [3, 6] }], "dinheiro": 9000,
             "felicidade": 1,
             "eu.notas": -1
           }
@@ -809,8 +808,7 @@
         },
         "sucesso": {
           "texto": "Você voltou com um sotaque emprestado, uma receita de sopa e a certeza de que o mundo cabe em duas malas.",
-          "efeitos": {
-            "marcas": [
+          "efeitos": { "agendar": [{ "evento": "a_visita_da_outra_mala", "em": [4, 8] }], "marcas": [
               "fala_ingles"
             ],
             "eu.notas": 4,
