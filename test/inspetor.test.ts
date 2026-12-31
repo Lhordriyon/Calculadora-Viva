@@ -86,9 +86,12 @@ describe('o que o Observatório achou e foi consertado', () => {
   });
 
   it('a fase do país mexe no preço do negócio, não no do caixa', () => {
-    const emp = { n: { valor: 100, caixa: 40 } } as never;
-    expect(precoSemOCaixa(emp, 100, 1.5)).toBeCloseTo(40 + 60 * 1.5);
-    expect(precoSemOCaixa({ n: { valor: 100, caixa: 500 } } as never, 300, 0.5)).toBeCloseTo(100 + 200 * 0.5);
+    const emp = { n: { valor: 100, caixa: 40 }, q: { fundada: { ano: 2030 } } } as never;
+    expect(precoSemOCaixa(emp, 100, 1.5, 2031)).toBeCloseTo(40 + 60 * 1.5);
+    expect(precoSemOCaixa({ n: { valor: 100, caixa: 500 }, q: {} } as never, 300, 0.5, 2031)).toBeCloseTo(100 + 200 * 0.5);
+    // No ano em que abre não há prêmio, e o desconto da crise continua (I-534).
+    expect(precoSemOCaixa(emp, 100, 1.5, 2030)).toBeCloseTo(100);
+    expect(precoSemOCaixa(emp, 100, 0.5, 2030)).toBeCloseTo(40 + 60 * 0.5);
   });
 
   it('a rede, o espaço e as patentes contam no patrimônio, pela parte de quem joga', () => {

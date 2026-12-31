@@ -79,7 +79,7 @@ export function controladoraEmpresa(e: EstadoVida, emp: Entidade): Entidade | un
 export function precoDaParticipacao(e: EstadoVida, emp: Entidade, fracao: number): number {
   const parte = emp.n['participacao'] ?? 1;
   const alem = vendeInteira(parte, fracao) ? valorDasFrentes(emp) : valorDasParticipacoes(e, emp);
-  return precoSemOCaixa(emp, Math.max(0, emp.n['valor'] ?? 0) + alem, precoDeVenda(momentoDoPais(e).empresa)) * parte * Math.max(0, Math.min(1, fracao));
+  return precoSemOCaixa(emp, Math.max(0, emp.n['valor'] ?? 0) + alem, precoDeVenda(momentoDoPais(e).empresa), e.ano) * parte * Math.max(0, Math.min(1, fracao));
 }
 
 /** Por que não dá para tirar tanto do caixa: o que falta, e o que está lá mas já tem dono. */

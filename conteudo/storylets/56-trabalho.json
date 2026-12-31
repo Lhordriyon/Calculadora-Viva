@@ -196,7 +196,7 @@
     "ator": ["colega"],
     "afinidade": "briga",
     "idade": [18, 70],
-    "condicoes": { "ator.traco": ["ambicioso", "brigao", "gastador"], "ator.magoa": { "max": 40 } },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "ator.traco": ["ambicioso", "brigao", "gastador"], "ator.magoa": { "max": 40 } },
     "texto": "{ator} apresentou a sua ideia como {ator:dele|dela} na reunião, palavra por palavra, até a piada do começo.",
     "resumo": "viu {ator.quem} apresentar a sua ideia como {ator:dele|dela}",
     "escolhas": [
@@ -282,7 +282,7 @@
     "idade": [18, 70],
     "repetivel": true,
     "intervalo": 6,
-    "condicoes": { "ator.confianca": { "min": 55 } },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "ator.confianca": { "min": 55 } },
     "texto": "Você esqueceu o prazo do relatório, e {ator} terminou por você, sem ninguém pedir. A chefia nem ficou sabendo.",
     "resumo": "foi cobert{o|a} por {ator.quem} num prazo esquecido",
     "escolhas": [
@@ -320,7 +320,7 @@
     "peso": 8900,
     "ator": ["colega"],
     "idade": [18, 65],
-    "condicoes": { "semMarcas": ["namoro", "casado"], "ator.vinculo": { "min": 46 }, "ator.idade": { "min": 18, "max": 70 } },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "semMarcas": ["namoro", "casado"], "ator.vinculo": { "min": 46 }, "ator.idade": { "min": 18, "max": 70 } },
     "texto": "Faz meses que o café com {ator} dura mais do que o café. Hoje, no elevador, {ator:ele|ela} perguntou se você topa jantar, \"sem ser coisa de trabalho\".",
     "resumo": "foi chamad{o|a} para jantar por {ator.quem}",
     "escolhas": [
@@ -364,7 +364,7 @@
     "idade": [18, 75],
     "repetivel": true,
     "intervalo": 6,
-    "condicoes": { "marcas": ["ator.doente"], "ator.saude": { "max": 70 } },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "marcas": ["ator.doente"], "ator.saude": { "max": 70 } },
     "texto": "{ator} está de licença médica, e o trabalho {ator:dele|dela} caiu no seu colo, junto com o seu.",
     "resumo": "segurou o trabalho de {ator.quem}, de licença médica",
     "escolhas": [
@@ -400,7 +400,7 @@
     "peso": 9000,
     "ator": ["colega", "chefe"],
     "idade": [18, 80],
-    "condicoes": { "ator.vivo": false, "marcaHa": [{ "marca": "ator.faleceu", "max": 1 }] },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "ator.vivo": false, "marcaHa": [{ "marca": "ator.faleceu", "max": 1 }] },
     "texto": "A empresa fez um minuto de silêncio por {ator.quem}. A cadeira {ator:dele|dela} ficou vazia a semana inteira, e ninguém teve coragem de mudar a caneca de lugar.",
     "resumo": "perdeu {ator.quem}, do trabalho",
     "escolhas": [
@@ -438,7 +438,7 @@
     "ator": ["colega"],
     "idade": [22, 65],
     "peso": 12000,
-    "condicoes": { "marcas": ["namoro"], "semMarcas": ["amor.escondido_caso"], "ator.vinculo": { "min": 45 }, "ator.idade": { "min": 20 } },
+    "condicoes": { "eu.tem_chefe": { "min": 1 }, "marcas": ["namoro"], "semMarcas": ["amor.escondido_caso"], "ator.vinculo": { "min": 45 }, "ator.idade": { "min": 20 } },
     "texto": "Festa de fim de ano da firma. Depois da terceira caipirinha, {ator} disse que sempre teve uma queda por você, e a mão {ator:dele|dela} ficou no seu braço mais tempo do que devia.",
     "resumo": "teve uma noite de tentação com {ator.quem} na festa da firma",
     "escolhas": [

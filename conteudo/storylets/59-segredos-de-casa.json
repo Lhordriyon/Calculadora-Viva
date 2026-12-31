@@ -12,7 +12,7 @@
       "marcas": ["namoro"],
       "eu.anos_parado": { "max": 1 },
       "marcaHa": [{ "marca": "namoro", "min": 2 }],
-      "semMarcas": ["ano_sabatico", "ator.escondido_demissao", "cursando", "concurseiro", "aposentado", "empreendedor", "vive_do_que_tem"]
+      "semMarcas": ["mora_com_pais", "ano_sabatico", "ator.escondido_demissao", "cursando", "concurseiro", "aposentado", "empreendedor", "vive_do_que_tem"]
     },
     "texto": "Você está sem emprego, e {ator} ainda não sabe. Às sete e dez, passou o café, desejou bom trabalho e ficou na porta até você virar a esquina.",
     "resumo": "saiu de casa para um emprego que não existia mais",

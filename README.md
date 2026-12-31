@@ -29,6 +29,8 @@ Medi quantas escolhas uma cena posterior lembra e aponta como causa. Na carreira
 - **A velhice tem dia seguinte.** A queda escondida, a aposentadoria adiada, o neto que você ninou, o café com o amigo de infância e a gaveta do amor tardio.
 - **O testamento assinado vale.** Na cena, "deixar tudo" para um filho era só uma frase. Agora é o que acontece, e ele acha o papel na gaveta.
 
+- **Causas falsas consertadas.** Entregador de aplicativo não tem mais chefe nem "firma"; ninguém esconde do par uma demissão de antes do namoro; e o nome sujo só aponta uma escolha sua quando ela pesou na dívida.
+
 **O que não chegou:** cidades, países e profissões novas. Aqui só entrou o que faltava às escolhas que já existiam.
 
 **Para testar:** trabalhe uns anos no mesmo emprego até a vaga de chefe aparecer, e indique o colega. Ou more fora e não aprenda a língua.

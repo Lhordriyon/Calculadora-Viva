@@ -182,26 +182,33 @@ function deQueSeTrata(e: EstadoVida, c: Conteudo, ct: Entidade): string {
 
 /**
  * O porquê de um atraso: a entrada que fez a dívida; no cheque especial, as que mais sacaram nele (até duas, das que
- * aparecem na linha do tempo).
+ * aparecem na linha do tempo). A escolha só é a causa se pesou: quem devia o ano inteiro de contas não sujou o nome pelo
+ * livro de R$ 200 (I-536).
  */
 function causasDe(e: EstadoVida, ct: Entidade): number[] {
   const origem = origemDe(ct);
   if (origem !== null) return [origem];
   const saques: { id: number; valor: number }[] = [];
+  let total = 0;
   for (let i = e.historico.length - 1; i >= 0; i--) {
     const h = e.historico[i]!;
     if (h.ano < (ct.nascimento ?? e.ano)) break;
-    if (h.tipo === 'regra' || h.tipo === 'linha') continue;
     let v = 0;
     for (const m of h.mudancas ?? []) if (m.c === `${ct.id}.saldo` && m.r === 'saque' && m.d !== undefined) v += m.d;
+    total += Math.max(0, v);
+    if (h.tipo === 'regra' || h.tipo === 'linha') continue;
     if (v > 0) saques.push({ id: h.id, valor: v });
   }
   return saques
+    .filter((x) => x.valor >= PESOU_NO_SAQUE * total)
     .sort((a, b) => b.valor - a.valor)
     .slice(0, 2)
     .map((x) => x.id)
     .sort((a, b) => a - b);
 }
+
+/** A parte dos saques que uma escolha precisa ter feito para ser o porquê do nome sujo. */
+const PESOU_NO_SAQUE = 0.2;
 
 /** Uma entrada própria no livro para o que muda a história (o nome que suja ou limpa, a dívida que caduca). */
 function contar(e: EstadoVida, ref: string, texto: string, resumo: string, causas: number[], fazer: (reg: Mudanca[], id: number) => void): Entrada {

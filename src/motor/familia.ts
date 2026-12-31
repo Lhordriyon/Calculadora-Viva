@@ -13,14 +13,13 @@ import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
 import { concorrenteSemDono, mexerNaConcorrente } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
-import { anosDaMarca, comEstadoParado, entradaDe, idadeDe, ler, patrimonioTotal } from './campos.ts';
+import { anosDaMarca, comEstadoParado, entradaDe, idadeDe, ler, patrimonioTotal, temChefe } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { aEmpresa, empresaDe, generoDoNome, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
-import { viveDoNegocio } from './carreira.ts';
 import { inedito } from './inedito.ts';
 import { agendarLuto, agendarVisita, jeitoDeMorrer } from './luto.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -609,11 +608,12 @@ export function regrasDosPersonagens(
   }
 }
 
-/** Quem joga trabalha com gente: empregado (colega e chefe) ou dono do negócio (o colega do dia a dia); sem trabalho, ninguém. */
-function trabalhoDeQuemJoga(e: EstadoVida): 'empregado' | 'dono' | null {
+/** Quem joga trabalha com gente: empregado (colega e chefe) ou por conta, do negócio ou do ofício (o colega do dia a dia); sem trabalho, ninguém. */
+function trabalhoDeQuemJoga(e: EstadoVida): 'empregado' | 'por_conta' | null {
   const eu = e.entidades['eu']!;
   if (e.idade < 16 || (eu.n['renda'] ?? 0) <= 0 || !eu.t['ocupacao'] || eu.q['aposentado'] || eu.t['cargo']) return null;
-  return viveDoNegocio(e) ? 'dono' : 'empregado';
+  // Quem vive por conta (o aplicativo, o palco) ou já é a dona da casa não tem quem mande: "o patrão é um algoritmo" (I-535).
+  return temChefe(eu) ? 'empregado' : 'por_conta';
 }
 
 /**

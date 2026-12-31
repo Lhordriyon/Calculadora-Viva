@@ -175,3 +175,21 @@ describe('a demissão escondida do par (I-533)', () => {
     expect(atende(so, e)).toBe(false);
   });
 });
+
+describe('quem trabalha por conta não tem chefe (I-535)', () => {
+  it('o entregador tem colega de rua e nenhum chefe; o vendedor tem os dois', () => {
+    const comOficio = (oficio: string): EstadoVida => {
+      const { e } = naVespera();
+      const eu = e.entidades['eu']!;
+      eu.t['carreira'] = oficio;
+      eu.t['ocupacao'] = oficio;
+      eu.n['nivel'] = 0;
+      avancarAno(e, c);
+      return e;
+    };
+    const rua = comOficio('entregador');
+    expect(rua.entidades['colega']).toBeDefined();
+    expect(rua.entidades['chefe']).toBeUndefined();
+    expect(comOficio('vendedor').entidades['chefe']).toBeDefined();
+  });
+});

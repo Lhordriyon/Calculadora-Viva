@@ -881,7 +881,12 @@
     "idade": [43, 85],
     "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "casado", "min": 25, "max": 27 }] },
     "peso": 15000,
-    "texto": "Vinte e cinco anos de casad{o|a} com {amor}. [O grupo da família quer festa.|Alguém preparou um vídeo com fotos antigas.|Vocês {nos:dois|duas} nem lembravam da data, e riram disso.]",
+    "trechos": { "ha": [
+      { "se": { "marcaHa": [{ "marca": "casado", "max": 25 }] }, "texto": "Vinte e cinco anos de casad{o|a}" },
+      { "se": { "marcaHa": [{ "marca": "casado", "max": 26 }] }, "texto": "As bodas de prata atrasaram um ano: são vinte e seis de casad{o|a}" },
+      { "texto": "As bodas de prata atrasaram dois anos: são vinte e sete de casad{o|a}" }
+    ] },
+    "texto": "{ha} com {amor}. [O grupo da família quer festa.|Alguém preparou um vídeo com fotos antigas.|Vocês {nos:dois|duas} nem lembravam da data, e riram disso.]",
     "resumo": "fez vinte e cinco anos de casamento com {amor}",
     "escolhas": [
       {
