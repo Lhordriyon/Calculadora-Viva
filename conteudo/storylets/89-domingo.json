@@ -47,7 +47,7 @@
         }
       ]
     },
-    "texto": "O domingo passado não tinha nada marcado, e acabou sendo {aquilo}. Hoje {ator} perguntou, como quem não quer nada, se dava para repetir.",
+    "texto": "O domingo passado, sem nada marcado, virou {aquilo}. Hoje {ator} perguntou, como quem não quer nada, se dava para repetir.",
     "resumo": "ouviu {ator} pedir para repetir um domingo",
     "escolhas": [
       {
