@@ -117,7 +117,7 @@
   {
     "id": "zona_franca",
     "situacao": "salario_curto",
-    "peso": 90,
+    "peso": 15000,
     "idade": [18, 40],
     "condicoes": { "patrimonio": { "max": 300000 }, "lugar.uf": "AM", "renda": { "max": 28000 }, "semMarcas": ["servidor", "mudou_sp"] },
     "texto": "A fábrica de motos da Zona Franca está contratando para a linha de montagem: carteira assinada, ônibus fretado e um uniforme que você vai lavar todo domingo.",
