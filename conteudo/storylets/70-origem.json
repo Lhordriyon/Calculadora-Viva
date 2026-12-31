@@ -27,7 +27,7 @@
         "resumo": "ajudou a família no trabalho desde criança",
         "resultado": {
           "texto": "Você {bico} e aprendeu a contar dinheiro rápido. A lição de casa ficou para a madrugada.",
-          "efeitos": { "dinheiro": 300, "inteligencia": -2, "mae.vinculo": 8, "marcas": ["trabalhou_cedo"] }
+          "efeitos": { "dinheiro": 300, "inteligencia": -2, "mae.vinculo": 8 }
         }
       },
       {

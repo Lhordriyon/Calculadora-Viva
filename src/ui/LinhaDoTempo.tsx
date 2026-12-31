@@ -1,6 +1,7 @@
 import { memo } from 'preact/compat';
 import { useMemo } from 'preact/hooks';
 import { parteEfetiva } from '../motor/campos.ts';
+import { nomeNaEpoca } from '../motor/pessoas.ts';
 import { NOMES_VERBO } from '../motor/acoes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
@@ -32,7 +33,7 @@ function etiquetaDoGrupo(ref: string | undefined): string | undefined {
 interface PropsItem {
   h: Entrada;
   nova: boolean;
-  nomeDe: (papel: string) => string | undefined;
+  nomeDe: (papel: string, entrada: number) => string | undefined;
   /** O balanço do ano (e os aluguéis), numa linha discreta antes da primeira entrada visível dele. */
   balanco: Chip[];
   /** A causa de um ano anterior, no que aconteceu com quem joga (eventos, iniciativas dos outros, a morte). */
@@ -46,7 +47,7 @@ interface PropsItem {
 }
 
 function ItemDoLivro({ h, nova, nomeDe, balanco, porque, capitulo, antiga, detalhes }: PropsItem) {
-  const chips = chipsDe(h, nomeDe);
+  const chips = chipsDe(h, (papel) => nomeDe(papel, h.id));
   const verbo = h.tipo === 'mundo' ? etiquetaDoMundo(h.ref) : h.tipo === 'dinheiro' || h.tipo === 'regra' ? etiquetaDoGrupo(h.ref) : verboDe(h, conteudo);
   // Os marcos da vida (o ENEM, o primeiro emprego, a aposentadoria…) ganham o destaque dourado.
   // E as conquistas da influência (poder.ts › conquistasDoAno) e o sonho realizado.
@@ -171,7 +172,7 @@ const ANOS_SEM_REPETIR = 12;
 
 export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesde: number }) {
   const historico = vida.historico;
-  const nomeDe = (papel: string) => vida.entidades[papel]?.nome;
+  const nomeDe = (papel: string, entrada: number) => nomeNaEpoca(vida, papel, entrada);
   // A parte de quem joga em cada empresa (a chave muda só quando alguma parte muda).
   const partes = Object.values(vida.entidades)
     .filter((x) => x.tipo === 'empresa')

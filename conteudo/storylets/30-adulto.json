@@ -951,7 +951,7 @@
   {
     "id": "voltar_estudar",
     "idade": [30, 55],
-    "condicoes": { "algumaMarca": ["largou_faculdade", "trabalhou_cedo"], "semMarcas": ["formado", "cursando"] },
+    "condicoes": { "algumaMarca": ["largou_faculdade", "trabalhou_cedo"], "semMarcas": ["formado", "cursando"], "patrimonio": { "max": 2000000 } },
     "peso": 12000,
     "valores": { "mensalidade": 300 },
     "texto": "Uma faculdade a distância promete diploma em quatro anos, com aulas às [onze da noite|seis da manhã|horas que você conseguir] e mensalidade de {mensalidade}.",
