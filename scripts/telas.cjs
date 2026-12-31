@@ -922,28 +922,37 @@ async function tarefaDuploViver(browser, c) {
   }
 }
 
-/** f13: toque duplo (120 ms) em cada verbo: o 2º toque escolhe uma ação sem a pessoa ver a lista? */
+/**
+ * f13: toque duplo (120 ms) em cada verbo: o 2º toque escolhe uma ação sem a pessoa ver a lista? O verbo de uma ação só faz
+ * num toque (e o da última ficha vira o ano): ali, os dois toques têm de dar no mesmo que um.
+ */
 async function tarefaDuploVerbos(browser, c) {
   const res = [];
-  for (let i = 0; i < 8; i++) {
+  const tocar = async (i, vezes) => {
     const { ctx, page } = await abrir(browser, c);
     try {
       const verbos = page.locator('.palco .verbos button');
-      if (i >= (await verbos.count())) break;
+      if (i >= (await verbos.count())) return null;
       const nome = ((await verbos.nth(i).textContent()) || '').trim().slice(0, 20);
+      const direto = (await verbos.nth(i).locator('.acao-direta').count()) > 0;
       const pt = await centro(verbos.nth(i));
       const antes = await estado(page);
-      // O botão que já diz a ação faz num toque: às cegas, ali, é o segundo toque fazer outra.
-      const direto = (await verbos.nth(i).locator('.acao-direta').count()) ? 1 : 0;
-      await page.touchscreen.tap(pt[0], pt[1]);
-      await espera(120);
-      await page.touchscreen.tap(pt[0], pt[1]);
-      await espera(400);
-      const depois = await estado(page);
-      res.push({ verbo: nome, agiu: depois.entradas > antes.entradas + direto || depois.anos !== antes.anos || depois.idade !== antes.idade });
+      for (let k = 0; k < vezes; k++) {
+        if (k > 0) await espera(120);
+        await page.touchscreen.tap(pt[0], pt[1]);
+      }
+      await espera(520 - 120 * (vezes - 1));
+      return { nome, direto, antes, depois: await estado(page) };
     } finally {
       await ctx.close();
     }
+  };
+  const mudou = (a, b) => b.entradas > a.entradas || b.anos !== a.anos || b.idade !== a.idade;
+  for (let i = 0; i < 8; i++) {
+    const dois = await tocar(i, 2);
+    if (!dois) break;
+    const base = dois.direto ? (await tocar(i, 1)).depois : dois.antes;
+    res.push({ verbo: dois.nome, agiu: mudou(base, dois.depois) });
   }
   return { tipo: 'duploVerbos', ...c, rotulo: rotulo(c), verbos: res };
 }

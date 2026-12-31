@@ -47,7 +47,7 @@
     "rotulo": "casar com {ator}",
     "ator": ["amor"],
     "idade": [20, 80],
-    "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "namoro", "min": 1 }], "semMarcas": ["casado", "ator.rompido"], "ator.idade": { "min": 18 } },
+    "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "namoro", "min": 2 }], "semMarcas": ["casado", "ator.rompido"], "ator.idade": { "min": 18 } },
     "intervalo": 2,
     "texto": "Você pediu {ator} em casamento. [No restaurante de sempre, com o garçom fingindo que não via.|Em casa, de pijama, que era como vocês eram de verdade.|No meio do almoço de domingo, na frente da família inteira, o que foi coragem ou loucura.]",
     "resumo": "pediu {ator} em casamento",

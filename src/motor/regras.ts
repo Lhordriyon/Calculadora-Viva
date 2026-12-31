@@ -589,10 +589,10 @@ export const CHANCE_DE_OUTRA_SURPRESA = 0.012;
 /** Chance anual de alguém aparecer na vida de quem está sem namoro (antes de paquera, aparência e traço). */
 export function chanceDeAmor(idade: number): number {
   if (idade < 16) return 0;
-  if (idade < 18) return 0.06;
-  if (idade < 30) return 0.18;
-  if (idade < 45) return 0.12;
-  if (idade < 60) return 0.07;
+  if (idade < 18) return 0.12;
+  if (idade < 30) return 0.28;
+  if (idade < 45) return 0.18;
+  if (idade < 60) return 0.09;
   return 0.035;
 }
 /**
@@ -600,20 +600,20 @@ export function chanceDeAmor(idade: number): number {
  * ela, a pergunta disputava o ano com centenas de cenas, e 16% das vidas casavam.
  */
 export function chanceDeQuererCasar(idade: number): number {
-  return idade < 23 ? 0.05 : idade < 45 ? 0.2 : idade < 65 ? 0.1 : 0.04;
+  return idade < 25 ? 0.02 : idade < 28 ? 0.06 : idade < 45 ? 0.13 : idade < 65 ? 0.07 : 0.03;
 }
 /** Chance por ano de um casamento de quatro anos ou mais entrar em crise: quase nada para quem se gosta, muito para quem guarda mágoa (I-540). */
 export function chanceDeCriseNoCasamento(vinculo: number, magoa: number): number {
-  return 0.006 + 0.05 * Math.max(0, 1 - vinculo / 75) + 0.03 * Math.min(1, magoa / 30);
+  return 0.012 + 0.06 * Math.max(0, 1 - vinculo / 75) + 0.04 * Math.min(1, magoa / 30);
 }
 /**
  * Chance por ano de um namoro sem casamento esfriar, pela idade (o namoro de adolescente dura pouco), antes do vínculo:
  * com o vínculo de quem acabou de chegar (70), vale 70% disso; com 40, inteira.
  */
 export function chanceDoNamoroEsfriar(idade: number): number {
-  if (idade < 21) return 0.25;
-  if (idade < 26) return 0.15;
-  if (idade < 31) return 0.08;
+  if (idade < 21) return 0.35;
+  if (idade < 26) return 0.25;
+  if (idade < 31) return 0.14;
   if (idade < 41) return 0.05;
   return 0.04;
 }

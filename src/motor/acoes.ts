@@ -31,6 +31,14 @@ export interface OpcaoDeAcao {
   dica?: string;
 }
 
+/** A frase que cabe em duas linhas no botão do verbo, num celular de 360 com a letra normal. */
+const CABE_NO_BOTAO = 22;
+/**
+ * O verbo com uma ação só diz qual é e faz num toque (I-539). O pedido a alguém continua na lista, que mostra como a pessoa
+ * está para ele, e a frase comprida também.
+ */
+export const ehDireta = (opcoes: readonly OpcaoDeAcao[]): boolean => opcoes.length === 1 && !opcoes[0]!.dica && opcoes[0]!.rotulo.length <= CABE_NO_BOTAO;
+
 export interface AcaoDisponivel extends OpcaoDeAcao {
   verbo: Verbo;
   /** Todas as ações possíveis do verbo agora (a primeira é a do botão). */

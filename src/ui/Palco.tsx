@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
 import type { Operacao } from '../motor/carteira.ts';
 import { esperasDe, motivoParaNaoResponder } from '../motor/prazos.ts';
-import { fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
+import { ehDireta, fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
 import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import type { Verbo } from '../motor/constantes.ts';
@@ -188,20 +188,17 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                   type="button"
                   key={a.verbo}
                   style={{ '--cor': COR_DO_VERBO[a.verbo] }}
-                  onClick={() => {
+                  onClick={(ev) => {
                     if (cedo()) return;
-                    if (a.opcoes.length > 1) return setAberto(a.verbo);
+                    // Só faz num toque o botão que está dizendo o que faz: com a letra grande, ele mostra o verbo e abre a lista.
+                    if (!ev.currentTarget.querySelector<HTMLElement>('.acao-direta')?.offsetParent) return setAberto(a.verbo);
                     mudouEm.current = performance.now();
                     aoAgir(a.verbo, { id: a.s.id, ator: a.ator });
                   }}
                 >
                   <Icone nome={ICONE_DO_VERBO[a.verbo]} tamanho={20} classe="ico" />
-                  {a.opcoes.length === 1 ? (
-                    <b class="acao-direta">
-                      {a.rotulo}
-                      {a.dica && <small class="dica">{a.dica}</small>}
-                    </b>
-                  ) : <b>{NOMES_VERBO[a.verbo]}</b>}
+                  {ehDireta(a.opcoes) && <b class="acao-direta">{a.rotulo}</b>}
+                  <b class="nome-do-verbo">{NOMES_VERBO[a.verbo]}</b>
                   {a.opcoes.some((o) => o.novo) && (
                     <span class="ponto-novo">
                       <span class="so-leitor">, tem novidade</span>

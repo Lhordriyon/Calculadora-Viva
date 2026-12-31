@@ -1048,8 +1048,23 @@ button {
   color: var(--cor);
 }
 
+/* O verbo de uma ação só diz a ação, onde ela cabe em duas linhas; no palco estreito (letra grande), fica o nome do verbo, e o toque abre a lista. */
+.verbos .verbo .acao-direta {
+  display: none;
+  font-size: 14px;
+  line-height: 1.1;
+}
+
 /* O ícone só aparece quando cabe sem apertar o nome. */
 @container palco (min-width: 19em) {
+  .verbos .verbo .acao-direta {
+    display: block;
+  }
+
+  .verbos .verbo .acao-direta + .nome-do-verbo {
+    display: none;
+  }
+
   .verbos .verbo .ico {
     display: block;
   }

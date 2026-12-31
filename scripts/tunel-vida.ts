@@ -29,7 +29,7 @@ import { motivoParaNaoOperar, operar, perfilDe } from '../src/motor/carteira.ts'
 import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
 import { conferirEstado, folgaDoDinheiro } from '../src/motor/invariantes.ts';
 import type { EscolhaOrigem } from '../src/motor/origem.ts';
-import { acoesDoVerbo, jaAgiu } from '../src/motor/acoes.ts';
+import { acoesDisponiveis, acoesDoVerbo, ehDireta, jaAgiu } from '../src/motor/acoes.ts';
 import { lembrarVida, novaMemoria } from '../src/motor/memoria.ts';
 import { comVocacao, decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
 import { aleatorio, criarRng, misturar, type Rng } from '../src/motor/rng.ts';
@@ -271,11 +271,11 @@ export function viver(c: Conteudo, e: EstadoVida, estrategia: Estrategia, robo: 
       toques += folha === null || folha === aberta ? gestos : gestos + 1;
       aberta = op.tipo === 'jogada' ? null : folha;
     }
-    // Cada ação são dois toques (o verbo e a ação na lista), ou um, quando o verbo só tem uma e o botão já diz qual (I-539);
+    // Cada ação são dois toques (o verbo e a ação na lista), ou um, quando o botão já diz a única ação dele (I-539);
     // se sobra ficha, o +1 ano é mais um.
     for (let a = decidirAcao(estrategia, e, c, robo); a && e.vivo && !e.pendente; a = jaAgiu(e) ? null : decidirAcao(estrategia, e, c, robo)) {
       const t = performance.now();
-      const uma = acoesDoVerbo(e, c, a.verbo).length === 1;
+      const uma = acoesDoVerbo(e, c, a.verbo).length === 1 && ehDireta(acoesDisponiveis(e, c).find((x) => x.verbo === a.verbo)!.opcoes);
       msDaConferencia += performance.now() - t;
       agir(e, c, a.verbo, a.escolha);
       toques += uma ? 1 : 2;

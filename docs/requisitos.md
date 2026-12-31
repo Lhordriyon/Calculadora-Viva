@@ -265,5 +265,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | O par e o filho de quem herda são os que a vida anterior viu chegar; só o namoro de até três anos pode ser novidade | agente (30/12, I-484) | o avô morria sem saber da neta de 11 anos |
 | Quem ama há dois anos ou mais pode perguntar se casam (uma vez por amor, dos 21 aos 75), pela idade e pelo vínculo; o casamento de quatro anos ou mais entra em crise pelo vínculo e pela mágoa (uma vez) | agente (31/12, I-540) | 11% das vidas acabavam casadas: a pergunta disputava o ano com 1.700 cenas |
 | Pedir perdão de novo ajuda um pouco, em vez de atrapalhar | agente (31/12, I-538) | a chance caía de 38% para 4% na quarta tentativa |
-| O verbo com uma ação só age num toque, com o nome dela no botão | agente (31/12, I-539) | 24 toques por vida não escolhiam nada |
+| O verbo com uma ação só age num toque, com o nome dela no botão, onde a frase cabe e não é um pedido a alguém | agente (31/12, I-539) | 24 toques por vida não escolhiam nada |
 | Quem recomeça em outra cidade desce um degrau com o salário dele; no palco sem patrão, a subida vale 0,85 | agente (31/12, I-542) | a renda do craque se multiplicava por onze a cada mudança |
