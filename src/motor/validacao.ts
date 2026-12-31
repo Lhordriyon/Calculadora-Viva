@@ -863,6 +863,8 @@ function verificarTextos(
   if (blocos.some((b) => b.efeitos.fecharEmpresa)) extras.add('sobra');
   if (blocos.some((b) => b.efeitos.recomprar || b.efeitos.votos)) extras.add('custo');
   if (blocos.some((b) => b.efeitos.pagar)) extras.add('pagou');
+  if (blocos.some((b) => b.efeitos.espalhar)) extras.add('ouviram');
+  if (blocos.some((b) => b.efeitos.corrigir)) extras.add('correcao');
   // A chefia aceita: o nome do cargo novo (carreira.ts › subirDeCargo).
   if (blocos.some((b) => b.efeitos.subirDeCargo)) extras.add('cargo');
   const exigidasStorylet = new Set(qualidadesGarantidas(s.condicoes));

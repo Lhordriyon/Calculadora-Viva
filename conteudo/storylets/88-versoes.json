@@ -1,0 +1,366 @@
+[
+  {
+    "id": "o_envelope_da_quadra",
+    "onde": "qualquer",
+    "idade": [
+      18,
+      68
+    ],
+    "peso": 5200,
+    "tensao": 2,
+    "ator": [
+      "colega"
+    ],
+    "condicoes": {
+      "amigo.vivo": true,
+      "amigo.sem_contato": {
+        "max": 1
+      },
+      "semMarcas": [
+        "amigo.rompido",
+        "amigo.da_quadra",
+        "amigo.mora_longe"
+      ]
+    },
+    "texto": "A vaquinha da quadra do bairro sumiu: R$ 800, num envelope. No café, {ator} contou que viu {amigo} sair de lá com ele na sexta. Você não viu nada, e todo mundo na mesa olhou para você.",
+    "resumo": "ouviu de {ator} que {amigo} saiu com o envelope da vaquinha",
+    "escolhas": [
+      {
+        "texto": "Passar adiante o que ouviu",
+        "resumo": "espalhou que {amigo} saiu com o envelope da vaquinha",
+        "resultado": {
+          "texto": "Você contou a {ouviram}. No domingo, a história já tinha uma mochila e uma desculpa. {amigo} ainda não sabia de nada.",
+          "efeitos": {
+            "espalhar": "amigo",
+            "marcas": [
+              "amigo.da_quadra"
+            ],
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "o_envelope_apareceu",
+                "em": 1,
+                "sobre": "amigo"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Perguntar a {amigo} antes",
+        "resumo": "perguntou a {amigo} antes de repetir a história do envelope",
+        "costume": "firme",
+        "resultado": {
+          "texto": "“Está comigo”, disse {amigo}, e mostrou os recibos: cadeado, dobradiça, uma lata de tinta. Na segunda, {ator} ouviu de você a história inteira e foi buscar mais café.",
+          "efeitos": {
+            "amigo.vinculo": 6,
+            "amigo.confianca": 6,
+            "ator.vinculo": -2,
+            "felicidade": 2,
+            "marcas": [
+              "amigo.da_quadra"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não viu nada",
+        "resumo": "disse que não tinha visto nada",
+        "costume": "calado",
+        "resultado": {
+          "texto": "“Eu também não estou acusando ninguém”, disse {ator}. Na mesa ao lado, alguém já tinha parado de mastigar.",
+          "efeitos": {
+            "ator.vinculo": -1,
+            "felicidade": -1,
+            "marcas": [
+              "amigo.da_quadra"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_envelope_apareceu",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "ator": [
+      "amigo"
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_historia"
+      ]
+    },
+    "texto": "O envelope apareceu na reunião da quadra, cheio de recibos: {ator} tinha trocado o cadeado e a dobradiça com o dinheiro. Ninguém tinha perguntado. Faz meses que {ator} não vai ao jogo, e {ator:ele|ela} não sabe quem espalhou a história.",
+    "resumo": "soube que {ator} nunca tinha ficado com o dinheiro",
+    "escolhas": [
+      {
+        "texto": "Contar a {ator} que foi você",
+        "resumo": "contou a {ator} que tinha espalhado a história",
+        "costume": "firme",
+        "teste": {
+          "decide": "perdao",
+          "ajuste": -0.6
+        },
+        "sucesso": {
+          "texto": "{ator} ficou um tempo girando a bola na mão. Depois disse que preferia mesmo ouvir de você, {porque}. No sábado, foi ao jogo.",
+          "resumo": "contou a verdade, e {ator} ficou",
+          "efeitos": {
+            "corrigir": "todos",
+            "removerMarcas": [
+              "ator.escondido_historia"
+            ],
+            "ator.magoa": 6,
+            "ator.confianca": 8,
+            "felicidade": 2
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} agradeceu por ter ouvido de você e pediu que você não procurasse mais, {porque}. Na segunda, você contou a todo mundo o que houve. O jogo de sábado ficou com um a menos.",
+          "resumo": "contou a verdade e perdeu a amizade de {ator}",
+          "efeitos": {
+            "corrigir": "todos",
+            "removerMarcas": [
+              "ator.escondido_historia"
+            ],
+            "marcas": ["ator.encerrou", "ator.rompido"],
+            "ator.vinculo": -25,
+            "ator.magoa": 10,
+            "felicidade": -5,
+            "agendar": [
+              {
+                "evento": "a_bola_no_portao",
+                "em": [
+                  5,
+                  9
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Desmentir, sem dizer que foi você",
+        "resumo": "desmentiu a história do envelope, sem contar a {ator} que foi você",
+        "resultado": {
+          "texto": "{correcao} {ator} voltou ao jogo, sem entender por que de repente todo mundo pagava o refrigerante.",
+          "efeitos": {
+            "corrigir": "todos",
+            "marcas": [
+              "corrigiu_a_historia"
+            ],
+            "ator.vinculo": 2,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Deixar o assunto morrer",
+        "resumo": "deixou a história do envelope como estava",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O assunto não morreu, só ficou baixo. {ator} arrumou outro jogo, do outro lado da avenida.",
+          "efeitos": {
+            "ator.vinculo": -10,
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "contaram_da_historia",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "ator": [
+      "amigo"
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.escondido_historia"
+      ]
+    },
+    "trechos": {
+      "disse": [
+        {
+          "se": {
+            "marcas": [
+              "corrigiu_a_historia"
+            ]
+          },
+          "texto": "Contou também que você foi atrás de cada um para desmentir. “Só faltou eu”, disse {ator}."
+        },
+        {
+          "texto": "“Eu perguntei a você se sabia de alguma coisa”, disse {ator}."
+        }
+      ]
+    },
+    "texto": "{ator} tocou a campainha sem avisar. {fonte.quem} tinha contado de quem saiu a história do envelope. {disse}",
+    "resumo": "viu {ator} descobrir quem espalhou a história do envelope",
+    "escolhas": [
+      {
+        "texto": "Admitir, sem explicar",
+        "resumo": "admitiu a {ator} que tinha espalhado a história",
+        "teste": {
+          "decide": "perdao",
+          "ajuste": -1
+        },
+        "sucesso": {
+          "texto": "{ator} esperou uma desculpa, e você não deu nenhuma. {ator:Ele|Ela} entrou, {porque}, e pediu um café sem açúcar, que era como tomava quando estava com raiva.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.escondido_historia"
+            ],
+            "ator.magoa": 12,
+            "ator.confianca": -4,
+            "felicidade": -1
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} ouviu do lado de fora, {porque}. Pediu que você não telefonasse. Encostou o portão com cuidado, para não bater.",
+          "resumo": "perdeu a amizade de {ator}",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.escondido_historia"
+            ],
+            "marcas": ["ator.encerrou", "ator.rompido"],
+            "ator.vinculo": -30,
+            "ator.confianca": -15,
+            "ator.magoa": 14,
+            "felicidade": -6,
+            "agendar": [
+              {
+                "evento": "a_bola_no_portao",
+                "em": [
+                  5,
+                  9
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dizer que só repetiu o que ouviu",
+        "resumo": "disse a {ator} que só tinha repetido o que ouviu",
+        "resultado": {
+          "texto": "“Eu sei”, disse {ator}. “Repetiu.” E foi embora a pé, passando pela quadra.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.escondido_historia"
+            ],
+            "marcas": ["ator.encerrou", "ator.rompido"],
+            "ator.vinculo": -30,
+            "ator.confianca": -20,
+            "ator.magoa": 18,
+            "felicidade": -5,
+            "agendar": [
+              {
+                "evento": "a_bola_no_portao",
+                "em": [
+                  5,
+                  9
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_versao_antiga",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "colega",
+      "amor",
+      "irmao",
+      "mae",
+      "pai"
+    ],
+    "condicoes": {
+      "marcas": [
+        "ator.guarda_a_versao",
+        "amigo.da_quadra"
+      ],
+      "amigo.vivo": true
+    },
+    "texto": "No meio do almoço, {ator} disse que com {amigo} era bom contar o dinheiro duas vezes. O que houve de verdade nunca tinha chegado a {ator:ele|ela}. A história do envelope, sim, e tinha sido contada por você.",
+    "resumo": "ouviu de {ator} a versão antiga do envelope",
+    "escolhas": [
+      {
+        "texto": "Contar o que houve, com os recibos",
+        "resumo": "levou a {ator} a história certa do envelope",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você contou do cadeado, da dobradiça e da sua parte na história. {ator} demorou a responder. “E {amigo} sabe que você falou aquilo?”",
+          "efeitos": {
+            "corrigir": "ator",
+            "ator.confianca": 3,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Passar o arroz",
+        "resumo": "deixou {ator} com a versão antiga do envelope",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você passou o arroz. Antes da sobremesa, {ator} já tinha contado o caso ao resto da mesa, com uma mochila.",
+          "efeitos": {
+            "felicidade": -2,
+            "ator.vinculo": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_bola_no_portao",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": [
+      "amigo"
+    ],
+    "condicoes": {
+      "marcas": ["ator.encerrou", "ator.rompido"]
+    },
+    "texto": "Faz {faz} que {ator} pediu para você não procurar mais, e você não procurou. Neste sábado, uma bola bateu no seu portão. Era {ator:ele|ela}. “Falta gente”, disse, olhando para a rua.",
+    "resumo": "viu {ator} voltar ao portão, sem ser chamad{ator:o|a}",
+    "escolhas": [
+      {
+        "texto": "Calçar o tênis",
+        "resumo": "voltou a jogar com {ator}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Vocês perderam de quatro. Na volta, {ator} falou do trabalho, do joelho e do tempo. Do envelope, nada. O cadeado da quadra ainda era o mesmo.",
+          "efeitos": {
+            "removerMarcas": ["ator.encerrou", "ator.rompido"],
+            "ator.magoa": -25,
+            "ator.vinculo": 18,
+            "ator.confianca": 6,
+            "felicidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não joga mais",
+        "resumo": "disse a {ator} que não jogava mais",
+        "resultado": {
+          "texto": "{ator} fez que sim com a cabeça, quicou a bola duas vezes e desceu a rua. Dessa vez, foi você quem fechou o portão.",
+          "efeitos": {
+            "removerMarcas": ["ator.encerrou", "ator.rompido"],
+            "ator.magoa": -10,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  }
+]

@@ -4836,6 +4836,14 @@
           "{fonte} contou do rádio a {ator}. {ator} [olhou para a bola e depois para você|achou graça, e prometeu não contar, o que nunca é bom sinal]."
         ],
         "resumo": "você viu a história do rádio chegar a {ator.quem}"
+      } },
+    { "id": "historia", "nome": "a história do envelope", "de": "da história do envelope", "alvos": ["amigo"], "gravidade": 4, "revelacao": "contaram_da_historia", "fofoca": 1.5, "aoAlvo": 1,
+      "soube": {
+        "textos": [
+          "{ator} ficou sabendo de quem saiu a história do envelope. {fonte} contou [na fila do pão|no meio de outra conversa].",
+          "{fonte} contou a {ator} que foi você quem espalhou a história do envelope. {ator} [lembrou de uma coisa que tinha contado a você|passou a falar mais baixo perto de você]."
+        ],
+        "resumo": "você viu chegar a {ator.quem} quem espalhou a história do envelope"
       } }
   ]
 }
