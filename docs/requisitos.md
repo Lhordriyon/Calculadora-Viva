@@ -275,3 +275,4 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Quem recusa o pedido de desculpas encerra o assunto: o jogo não oferece de novo, e só a pessoa pode voltar | dono (31/12, a ordem, I-557) | insistir até a pessoa ceder não é perdão |
 | Aos 16 e 17 anos, a chance de alguém aparecer é de 30% por ano | agente (31/12, I-558) | o primeiro namoro caía aos 25, na mediana, e quase nunca acabava |
 | Sem o sim da pessoa ninguém se muda para a sua casa nem de cidade com você; quem sai encerra só a parte futura da conta | dono (31/12, a ordem, I-560) | morar junto é decisão de cada um, e o passado pago não se refaz |
+| O domingo guardado vira tradição só quando outra pessoa chama; recusar patrocínio não muda o prazer, e a saída da última pessoa encerra o combinado sem mágoa nem perda de felicidade | dono (31/12, a ordem, I-561) | o que ninguém vende não pode ter preço escondido |

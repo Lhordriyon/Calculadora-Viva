@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20casa%20de%20portas%20diferentes-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1717-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20domingo%20que%20ningu%C3%A9m%20vende-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1721-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,21 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## O domingo que ninguém vende · 31/12/2026
+
+O domingo passado não tinha nada marcado. Alguém perguntou se dava para repetir.
+
+**O que chegou**
+
+- **Um dia guardado.** Você pode guardar os domingos para jogar, para pintar, para ajudar alguém ou só para descansar. O que se faz depende de quem chamou, e vem quem quer.
+- **Recusar dinheiro não tira nada.** Uma loja pode oferecer R$ 6 mil para pôr uma faixa atrás de vocês. Sem a faixa, o domingo continua tão bom quanto era. Com ela, faz metade do bem.
+- **Vira tradição quando não depende de você.** Num domingo em que você está de cama, outra pessoa chama todo mundo. Só então o costume pode passar a quem herda.
+- **Acaba sem culpa.** Se a última pessoa para de vir, o combinado termina, e ninguém fica devendo.
+
+**O que não chegou:** um calendário para organizar a semana. É uma decisão só, e a vida segue.
+
+**Para testar:** depois dos 19, mantenha alguém por perto e espere o pedido de repetir um domingo.
 
 ## A casa de portas diferentes · 31/12/2026
 

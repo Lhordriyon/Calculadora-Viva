@@ -4,6 +4,16 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O domingo que ninguém vende · 31/12/2026
+
+Um dia que não se vende (I-561).
+
+- **O domingo** (`domingo.ts`, `89-domingo.json`): descanso, esporte, arte ou voluntariado, pelo jeito de quem chamou; quem vem decide vir, e pode parar.
+- **A faixa:** recusar o patrocínio deixa o bem do ano igual; aceitar corta pela metade e afasta gente.
+- **A tradição:** exige que outra pessoa chame, e só então passa a quem herda e vinha.
+
+---
+
 ## A casa de portas diferentes · 31/12/2026
 
 Cada pessoa da casa responde por si (I-560).

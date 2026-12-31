@@ -146,6 +146,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   votos.ts             a conta dos votos: o que comprar ou cancelar um lote faz com a sua parte, o menor lote que dá a maioria, o preço e quem autoriza (a folha, o conselho e a cena usam a mesma)
   versoes.ts           o que se conta de alguém: quem ouviu cada versão, quem recebeu a correção e quem guarda a antiga
   portas.ts            como cada pessoa quer morar, quem aceita o convite ou a mudança de cidade, e o aluguel dividido com o amigo
+  domingo.ts           o domingo guardado: quem vem, o bem que faz, a faixa da loja, a tradição que passa a quem herda e o fim sem culpa
   recursos.ts          o recurso: a remessa que descobre a folha da subsidiária espera o conselho fiscal, e o prazo vencido não assina
   pares.ts             o estoque da oficina por modelo, número e lado; a troca não é venda
   societario.ts        a empresa como pessoa jurídica: o número permanente, a dona e a sócia, a parte efetiva, nenhum ciclo, os dividendos que sobem pela propriedade, a holding, a diluição pelo aporte e as participações que sobem quando a dona sai
