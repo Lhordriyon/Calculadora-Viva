@@ -28,7 +28,7 @@ Cento e dois pés de sapato são quantos pares? Depende de quantos são do pé d
 
 **O que não chegou:** o recurso vale só da subsidiária para a empresa que a controla. Da sua empresa para a sua conta, nada mudou.
 
-**Para testar:** tenha uma holding e uma subsidiária, e tente mandar para cima todo o caixa da subsidiária.
+**Para testar:** com uma holding e uma subsidiária, abra Dinheiro › Empresas › A estrutura do grupo e mande para cima todo o caixa da subsidiária.
 
 ## A chave no seu bolso · 31/12/2026
 
