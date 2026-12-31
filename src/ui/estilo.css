@@ -3061,3 +3061,90 @@ button {
 .cidades-de-la { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
 .cidades-de-la li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
 .cidades-de-la span { color: var(--texto-suave); font-size: 0.9em; }
+
+/* O menu Agir: os rumos, os passos de cada um e o preço antes de confirmar. */
+.botao-agir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+}
+
+.botao-agir small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.agir .rumos {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.agir .rumo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+}
+
+.agir .rumo b,
+.agir .rumo small {
+  display: block;
+}
+
+.agir .rumo small {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.agir .rumo .ico {
+  flex: none;
+  color: var(--destaque-forte);
+}
+
+.agir .rumo.fechado b,
+.agir .rumo[aria-disabled='true'] b {
+  color: var(--texto-suave);
+}
+
+.agir .custos {
+  margin: 0 0 14px;
+}
+
+.agir .custo {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.agir .custo dt {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.agir .custo dd {
+  margin: 2px 0 0;
+}
+
+.agir .custo p {
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.agir .botao {
+  width: 100%;
+  margin-top: 8px;
+}

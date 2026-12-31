@@ -10,6 +10,7 @@
  * disparou. Toda operação vira uma entrada do livro (tipo "dinheiro", causa "acao"):
  * é decisão do jogador, mas não gasta a ficha do ano.
  */
+import { motivoParaNaoMatricular, operarMatricula, type OperacaoMatricula } from './matricula.ts';
 import { acertarArtigo } from './frase.ts';
 import { semExplicacaoVelha } from './inedito.ts';
 import { motivoFrente, operarFrente, type OperacaoFrente } from './frente-operar.ts';
@@ -123,6 +124,7 @@ export type Operacao =
   | OperacaoDivida
   | OperacaoCarreira
   | OperacaoMudanca
+  | OperacaoMatricula
   | OperacaoPoder
   | OperacaoTestamento
   | OperacaoJogada
@@ -170,6 +172,7 @@ export function motivoParaNaoOperar(e: EstadoVida, deHoje: Conteudo, op: Operaca
   if (ehOperacaoDeDivida(op)) return motivoParaNaoOperarDivida(e, op);
   if (ehOperacaoDeCarreira(op)) return motivoParaNaoOperarCarreira(e, c, op);
   if (ehOperacaoDeMudanca(op)) return motivoParaNaoOperarMudanca(e, c, op);
+  if (op.tipo === 'faculdade') return motivoParaNaoMatricular(e, op);
   if (ehOperacaoDePoder(op)) return motivoParaNaoOperarPoder(e, c, op);
   if (ehOperacaoDeTestamento(op)) return motivoParaNaoOperarTestamento(e, op);
   if (ehOperacaoDeJogada(op)) return motivoParaNaoOperarJogada(e, c, op);
@@ -258,6 +261,7 @@ function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
   if (ehOperacaoDeDivida(op)) return lancarCom('divida', (id) => operarDivida(e, c, op, reg, id));
   if (ehOperacaoDeCarreira(op)) return lancarCom('carreira', (id) => operarCarreira(e, c, op, reg, id));
   if (ehOperacaoDeMudanca(op)) return lancarCom('mudanca', (id) => operarMudanca(e, c, op, reg, id));
+  if (op.tipo === 'faculdade') return lancarCom('faculdade', (id) => operarMatricula(e, op, reg, id), `faculdade:${op.acao}`);
   if (ehOperacaoDePoder(op)) return lancarCom('poder', (id) => operarPoder(e, c, op, reg, id));
   if (ehOperacaoDeTestamento(op)) return lancarCom('testamento', (id) => operarTestamento(e, op, reg, id));
   if (ehOperacaoDePais(op)) return lancarCom('pais', () => operarPais(e, c, op, reg));

@@ -10,6 +10,7 @@
  * (saúde perdida, dívida contraída, chance de morrer). Gastar dinheiro ou
  * perder felicidade com certeza é custo, não risco.
  */
+import { chanceNaPublica, CURSOS_DA_MATRICULA } from './matricula.ts';
 import { moraFora, vistoPara } from './fora.ts';
 import { custoDeVidaDa, desempregoDa } from './origem.ts';
 import { marteEspera } from './alem.ts';
@@ -422,6 +423,7 @@ export function decidirDinheiro(estrategia: Estrategia, e: EstadoVida, c: Conteu
   ops.push(...daEmpresa);
   if (!daEmpresa.some((op) => op.tipo === 'vender' || op.tipo === 'fundir')) ops.push(...gerirNegocio(estrategia, e, c, rng));
   ops.push(
+    ...decidirEstudo(estrategia, e, c, rng),
     ...decidirCarreira(estrategia, e, c, rng),
     ...decidirMudanca(estrategia, e, c, rng),
     ...decidirPoder(estrategia, e, c, rng),
@@ -550,6 +552,17 @@ export function vocacao(semente: number, carreira: string): number {
   for (let i = 0; i < carreira.length; i++) h = Math.imul(h ^ carreira.charCodeAt(i), 0x01000193) >>> 0;
   h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
   return 0.2 + (((h ^ (h >>> 13)) >>> 0) / 4294967296) * 1.6;
+}
+
+/** O menu Agir: a cautelosa tenta a pública de novo, a arriscada larga o curso no meio, a aleatória faz os dois. */
+function decidirEstudo(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {
+  if (e.idade < 17 || e.idade > 45 || estrategia === 'primeira') return [];
+  const largar = { tipo: 'faculdade', acao: 'largar' } as const;
+  if (e.entidades['eu']!.q['cursando']) return estrategia !== 'cautelosa' && aleatorio(rng) < 0.03 && pode(e, c, largar) ? [largar] : [];
+  if (e.entidades['eu']!.q['formado'] || estrategia === 'arriscada' || aleatorio(rng) >= (estrategia === 'cautelosa' && e.idade <= 25 ? 0.15 : 0.02)) return [];
+  const curso = sortear(rng, CURSOS_DA_MATRICULA.filter((x) => x.id !== 'medicina'));
+  const publica = { tipo: 'faculdade', acao: 'entrar', curso: curso.id, via: chanceNaPublica(e, curso.id) >= 0.35 ? 'publica' : 'particular' } as const;
+  return pode(e, c, publica) ? [publica] : [];
 }
 
 function decidirCarreira(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {

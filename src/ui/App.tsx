@@ -24,6 +24,7 @@ import { Horizontes } from './Horizontes.tsx';
 import { Dinheiro } from './Dinheiro.tsx';
 import { CartaoVida, type VidaNaoVivida } from './CartaoVida.tsx';
 import { Familia } from './Familia.tsx';
+import { Agir } from './Agir.tsx';
 import { Folha, IrAPergunta } from './Folha.tsx';
 import { Graficos } from './Graficos.tsx';
 import { Mapa } from './Mapa.tsx';
@@ -70,7 +71,7 @@ const endereco = (() => {
   }
 })();
 
-type Folha = 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | null;
+type Folha = 'agir' | 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | null;
 
 export function App() {
   const [save, setSave] = useState<Save>(() => carregar(conteudo));
@@ -333,7 +334,8 @@ export function App() {
     if (!primeira) return porque ? dizer(`Agora não: ${porque}.`) : undefined;
     setRecado(null);
     // A jogada conta uma história: a folha fecha para ela aparecer na linha do tempo (e uma ida à Lua pode acabar a vida).
-    if (feitas.some((op) => op.tipo === 'jogada') || nova.pendente) setFolha(null);
+    // O que se começa no menu Agir também: o resultado se lê na hora.
+    if (folha === 'agir' || feitas.some((op) => op.tipo === 'jogada') || nova.pendente) setFolha(null);
     concluir(nova, primeira, ...outras);
   }
 
@@ -388,6 +390,7 @@ export function App() {
         aoVerCartao={() => setFolha('cartao')}
         aoNovaVida={pedirNovaVida}
         aoAbrirPlanos={() => setFolha('planos')}
+        aoAbrirAgir={() => setFolha('agir')}
         herdeiro={resumo?.herdeiro ?? null}
         aoContinuar={continuar}
         aoOperar={operarDinheiro}
@@ -427,6 +430,7 @@ export function App() {
       {(folha === 'dinheiro' || folha === 'empresas') && <Dinheiro iniciarEmpresas={folha === 'empresas'} aoExpansao={() => setFolha('expansao')} aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'expansao' && <Expansao abrirCidade={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'horizontes' && <Horizontes vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} empresas={() => setFolha('empresas')} />}
+      {folha === 'agir' && <Agir vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoVerTudo={() => setFolha('carreira')} aoFechar={() => setFolha(null)} />}
       {folha === 'carreira' && <Carreira vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'pais' && <Pais aoCarreira={() => setFolha('carreira')} aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}

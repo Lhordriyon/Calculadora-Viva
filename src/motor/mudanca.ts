@@ -55,6 +55,8 @@ export const DESTINOS_DA_MUDANCA = ['capital', 'interior', 'litoral', 'emprego',
 const SALARIO_PELO_CUSTO = 0.6;
 /** O frete e a passagem: no mesmo estado, na mesma região, no resto do país; e por pessoa que vai junto. */
 const FRETE = { uf: 2500, regiao: 4500, pais: 8000 } as const;
+/** Quem sai da casa dos pais não tem sofá para levar: vai de ônibus, com a mala. */
+const DE_MALA = { uf: 250, regiao: 450, pais: 900, fora: 7000 } as const;
 const POR_PESSOA = 1200;
 /** Os meses de despesa na chegada: a caução, a geladeira, a comida fora de casa. */
 const MESES_DA_CHEGADA = 2;
@@ -205,7 +207,8 @@ export function previaDaMudanca(e: EstadoVida, c: Conteudo, nome: string): Previ
   const rendaLa = trabalho === 'procura' ? rendaHoje * salario : trabalho === 'desempregado' ? (pais ? primeiroSalarioDaNacao(pais) : PRIMEIRO_SALARIO * cidade.salario) * indiceDeSalarios(e) : rendaHoje;
   const familia = lacosDe(e);
   const casa = respostasDaCasa(e, c);
-  const frete = noMesmo ? FRETE.pais : fora || aqui ? FRETE_LA_FORA : cidade.uf === lugar.t['uf'] ? FRETE.uf : regiaoDa(cidade.uf) === lugar.t['regiao'] ? FRETE.regiao : FRETE.pais;
+  const trecho = noMesmo ? 'pais' : fora || aqui ? 'fora' : cidade.uf === lugar.t['uf'] ? 'uf' : regiaoDa(cidade.uf) === lugar.t['regiao'] ? 'regiao' : 'pais';
+  const frete = moraComOsPais(e) ? DE_MALA[trecho] : trecho === 'fora' ? FRETE_LA_FORA : FRETE[trecho];
   const vao = [...(parDe(e) ? ['amor'] : []), ...familia.filter((en) => vaiJunto(e, en, casa)).map((en) => en.id)];
   const visto = pais && !noMesmo ? vistoPara(e, pais, patrimonioDe(eu)) : undefined;
   const precoDoVisto = visto && visto.chance < 1 ? PRECO_DO_VISTO : 0;
@@ -247,7 +250,8 @@ function despesaNaCidade(e: EstadoVida, nome: string, custoDeVida: number, fator
   else if (eu.q['casa_propria']) custo *= ALUGUEL_DE_NOVO;
   custo *= fator;
   if (eu.t['casa_em'] === nome) custo /= ALUGUEL_DE_NOVO;
-  return e.idade >= 18 && moraComOsPais(e) ? Math.max(custo, CASA_NOVA * custoDeVida) : custo;
+  // Quem tem casa quitada aqui paga aluguel lá: ninguém mora de graça na cidade nova.
+  return e.idade >= 18 && (moraComOsPais(e) || (custo < 1 && eu.t['casa_em'] !== nome)) ? Math.max(custo, CASA_NOVA * custoDeVida) : custo;
 }
 
 export function motivoParaNaoOperarMudanca(e: EstadoVida, c: Conteudo, op: OperacaoMudanca): string | null {

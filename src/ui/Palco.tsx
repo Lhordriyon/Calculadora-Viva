@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
 import type { Operacao } from '../motor/carteira.ts';
+import { oQueVemDepois } from '../motor/depois.ts';
 import { esperasDe, motivoParaNaoResponder } from '../motor/prazos.ts';
 import { ehDireta, fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
 import type { Parentesco } from '../motor/herdeiro.ts';
@@ -13,6 +14,8 @@ import { useVoltar } from './voltar.ts';
 
 /** Tempo em que as opções ignoram toques logo depois de aparecer (evita escolher sem querer num toque duplo). */
 const CARENCIA_MS = 450;
+/** Com que idade o menu Agir aparece: a primeira porta (o trabalho) abre aos 16. */
+const IDADE_DE_AGIR = 16;
 
 interface Props {
   vida: EstadoVida;
@@ -25,13 +28,15 @@ interface Props {
   aoNovaVida: () => void;
   /** Os planos de quem joga (a folha Planos): começar, ver as etapas, desistir. */
   aoAbrirPlanos: () => void;
+  /** O menu Agir: mudar de cidade ou de país, trocar de trabalho, entrar na faculdade ou largar. */
+  aoAbrirAgir: () => void;
   /** Quem pode continuar a história depois da morte (filho ou filha viva; sem filho, sobrinho ou sobrinha). */
   herdeiro: { nome: string; idade: number; genero: 'f' | 'm'; parentesco: Parentesco } | null;
   aoContinuar: () => void;
   aoOperar: (op: Operacao) => void;
 }
 
-export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao, aoNovaVida, aoAbrirPlanos, herdeiro, aoContinuar, aoOperar }: Props) {
+export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao, aoNovaVida, aoAbrirPlanos, aoAbrirAgir, herdeiro, aoContinuar, aoOperar }: Props) {
   const p = vida.pendente;
   // A carência: logo depois que um evento aparece ou fecha, ou que a lista de um verbo abre ou fecha, os toques
   // são ignorados (o segundo toque de um toque duplo não pode escolher nem passar o ano por você). Um ano novo
@@ -85,6 +90,20 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
     };
   }, [chave]);
 
+  // Nas cenas de faculdade, de trabalho e de mudança, cada opção diz o que vem com ela.
+  const depois = useMemo(() => {
+    const cena = p ? conteudo.porId.get(p.storylet) : undefined;
+    if (!p || !cena) return [];
+    return p.opcoes.map((_, i) => {
+      const esc = cena.escolhas?.[i];
+      try {
+        return esc && oQueVemDepois(vida, conteudo, cena, esc, p.ator);
+      } catch {
+        return undefined;
+      }
+    });
+  }, [chave]);
+
   if (p) {
     const ilustra = ['o_onibus_das_dez','dezoito_assinaturas','a_conta_da_van','a_ladeira_das_dez','a_chave_de_boca'].includes(p.storylet)
       ? 'joana' : ['o_radio_da_cozinha','o_chiado_no_telescopio','o_arquivo_da_chuva','a_primeira_escuta'].includes(p.storylet) ? 'bia' : ['a_padaria_apagada','a_visita_de_caio'].includes(p.storylet) ? 'helena' : '';
@@ -112,6 +131,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
               >
                 {o.texto}
                 {o.motivo && <small>{o.motivo}</small>}
+                {o.disponivel && !o.motivo && depois[i] && <small>{depois[i]}</small>}
               </button>
             ))}
           </div>
@@ -216,6 +236,18 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             aoOperar({ tipo: 'responder', evento: espera.evento });
           }}>
             Responder: {espera.assunto} <small>até {espera.ano}</small>
+          </button>
+        )}
+        {vida.idade >= IDADE_DE_AGIR && (
+          <button
+            class="botao botao-agir"
+            type="button"
+            onClick={() => {
+              if (cedo()) return;
+              aoAbrirAgir();
+            }}
+          >
+            Agir <small>cidade, país, trabalho, faculdade</small>
           </button>
         )}
         {/* Com escolhas sobrando, viver o ano é a opção secundária; sem nenhuma (o bebê), é a principal. */}

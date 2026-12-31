@@ -101,7 +101,7 @@ export function impacto(h: Entrada): number {
 }
 
 /** Ganhar ou perder uma eleição, o fim do mandato e o que muda a empresa (abrir, vender, juntar, abrir o capital). */
-const REFS_QUE_CONTAM = new Set(['poder:candidatarCargo', 'poder:fim_do_mandato', 'mudanca:mudar_cidade', 'empresa:abrir', 'empresa:vender', 'empresa:fundir', 'empresa:abrirCapital']);
+const REFS_QUE_CONTAM = new Set(['poder:candidatarCargo', 'poder:fim_do_mandato', 'mudanca:mudar_cidade', 'faculdade:entrar', 'faculdade:largar', 'empresa:abrir', 'empresa:vender', 'empresa:fundir', 'empresa:abrirCapital']);
 /** Qualidades que, quando chegam, mudam a vida: o casamento, o cargo, a coroa, o regime. */
 const QUALIDADES_QUE_CONTAM = new Set(['eu.casado', 'eu.politico', 'eu.monarca', 'eu.ditador']);
 const EMPRESA_FUNDADA = /^empresa\d*\.fundada$/;

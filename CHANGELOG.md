@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Agir · 31/12/2026
+
+- **O menu Agir** (`caminhos.ts`, `matricula.ts`, `Agir.tsx`), dos 16 anos em diante, no palco: mudar de cidade, mudar de país, trocar de trabalho, entrar na faculdade ou largar. Cada passo mostra dinheiro, tempo, pessoas e chance antes de confirmar.
+- **O que cada opção rende** (`depois.ts`): a cena de curso, emprego ou mudança diz a conta embaixo do botão.
+- **Mudar tem preço de verdade:** quem sai da casa dos pais vai de ônibus com a mala, e quem deixa uma casa quitada paga aluguel na cidade nova.
+
+---
+
 ## O domingo que ninguém vende · 31/12/2026
 
 Um dia que não se vende (I-561).

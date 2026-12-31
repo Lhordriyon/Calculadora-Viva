@@ -223,7 +223,8 @@ function anotarPais(e: EstadoVida, p: PaisDaVida): void {
 /** A folha em que cada ordem mora (App.tsx); `null` é a que se dá da tela do ano, num toque. */
 function folhaDaOrdem(tipo: string): string | null {
   if (tipo === 'responder') return null;
-  if (['candidatar', 'candidatarCargo', 'mudar_cidade'].includes(tipo)) return 'carreira';
+  if (['candidatar', 'mudar_cidade', 'faculdade'].includes(tipo)) return 'agir';
+  if (tipo === 'candidatarCargo') return 'carreira';
   if (['comecar_projeto', 'desistir_projeto'].includes(tipo)) return 'planos';
   if (['politica', 'diplomacia', 'sistema', 'paz', 'coroa'].includes(tipo)) return 'pais';
   if (['testamento', 'cuidar'].includes(tipo)) return 'familia';
