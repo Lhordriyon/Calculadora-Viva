@@ -589,7 +589,7 @@ export const CHANCE_DE_OUTRA_SURPRESA = 0.012;
 /** Chance anual de alguém aparecer na vida de quem está sem namoro (antes de paquera, aparência e traço). */
 export function chanceDeAmor(idade: number): number {
   if (idade < 16) return 0;
-  if (idade < 18) return 0.12;
+  if (idade < 18) return 0.3;
   if (idade < 30) return 0.28;
   if (idade < 45) return 0.18;
   if (idade < 60) return 0.09;

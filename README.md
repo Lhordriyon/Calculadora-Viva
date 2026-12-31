@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20par%2C%20o%20recurso%20e%20o%20voto-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1708-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20envelope%20da%20quadra-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1714-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,22 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## O envelope da quadra · 31/12/2026
+
+O dinheiro da vaquinha sumiu. Alguém no café diz que viu a sua colega com o envelope. Você não viu nada.
+
+**O que chegou**
+
+- **O que você repassa tem dono.** Passar a história adiante, perguntar a ela antes ou dizer que não viu nada muda quem ainda fala com você no ano seguinte.
+- **Desmentir não alcança todo mundo.** Só muda de ideia quem ouviu a correção. Quem ficou com a versão antiga pode repeti-la num almoço, anos depois.
+- **Não é não.** Se a pessoa não aceita as suas desculpas, o jogo para de oferecer o pedido. Se um dia ela voltar, é ela que bate no portão.
+- **Fingir que está tudo bem cobra.** A crise do casamento que ninguém quis ver volta de dois a quatro anos depois. E, na terapia, quem decide ficar é a pessoa.
+- **O primeiro amor vem mais cedo.** Metade das vidas simuladas só namorava depois dos 25. Agora, um quarto já namora aos 16.
+
+**O que não chegou:** mais finais diferentes. Quase toda vida simulada ainda termina rica, e isso fica para uma versão só dela.
+
+**Para testar:** tenha uma amizade do trabalho e outra de fora, e espere a história do envelope.
 
 ## O par, o recurso e o voto · 31/12/2026
 
