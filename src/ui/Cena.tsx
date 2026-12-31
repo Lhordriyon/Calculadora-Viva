@@ -2,11 +2,11 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { ALTURA, LARGURA, PES } from '../arte/base.ts';
 import { aparenciaDe, chaveDoRosto, deCasa, figurante, quemAparece } from '../arte/elenco.ts';
-import { pessoa, type Aparencia } from '../arte/gente.ts';
+import { pessoa, retrato, type Aparencia } from '../arte/gente.ts';
 import type { NomeLugar } from '../arte/lugares.ts';
 import { sombra } from '../arte/moveis.ts';
-import { bicho, posses } from '../arte/objetos.ts';
-import { desenharLugar, nomeDoLugar, ondeAcontece, ondeTrabalha, type Onde } from '../arte/onde.ts';
+import { bicho, naFrente } from '../arte/objetos.ts';
+import { desenharLugar, naParede, nomeDoLugar, ondeAcontece, ondeTrabalha, type Onde } from '../arte/onde.ts';
 import { Quadro, sorte } from '../arte/quadro.ts';
 import type { NomeRoupa } from '../arte/roupas.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -133,6 +133,8 @@ export function Cena({ vida, conteudo, parada, children }: Props) {
     return () => olho.disconnect();
   }, []);
 
+  // O retrato na parede é o rosto da pessoa, recortado do retrato dela.
+  const fotos = useMemo(() => (onde === 'casa' ? naParede(vida, figuras.map((f) => f.id)).map((id) => { const r = retrato(aparenciaDe(vida, id, rostos, true), {}); const f = new Quadro(14, 14, 27); f.colar(r, -9, -11, false); return f; }) : []), [vida, onde, figuras]);
   const dpr = pontosDaTela();
   let k = Math.max(1, Math.round((largura * dpr) / 160));
   while (LARGURA * k < largura * dpr) k++;
@@ -148,8 +150,7 @@ export function Cena({ vida, conteudo, parada, children }: Props) {
     const q = new Quadro(LARGURA, ALTURA, 9);
     const k = t.current;
     const mao = toques.current;
-    desenharLugar(q, onde, vida, conteudo, { t: k, semente: vida.semente % 1000, noite, ligado: (nome, padrao) => (mao.ligado[nome] ? !padrao : padrao), canal: (nome) => mao.canal[nome] ?? 0 });
-    posses(q, onde, vida, k);
+    desenharLugar(q, onde, vida, conteudo, { t: k, semente: vida.semente % 1000, noite, ligado: (nome, padrao) => (mao.ligado[nome] ? !padrao : padrao), canal: (nome) => mao.canal[nome] ?? 0 }, fotos);
     const andou = quieto ? 9 : k - entrou.current;
     for (const [i, [roupa, idade, mulher, x]] of (onde !== 'casa' && onde !== 'rua' ? (DE_PLANTAO[onde] ?? []) : []).entries()) {
       if (figuras.some((f) => Math.abs(f.x - x) < 16) && figuras.length > 3) continue;
@@ -167,6 +168,7 @@ export function Cena({ vida, conteudo, parada, children }: Props) {
       sombra(q, x, PES + f.y, f.ap ? 14 : 10, 13);
       q.colar(g, x - (g.w >> 1), PES + f.y - g.h + 2 - sobe - passo, f.x > 100 && f.id !== 'eu');
     }
+    if (onde === 'casa') naFrente(q, vida, k);
     const r = reacao.current;
     if (r && k - r.t < 18) efeito(q, r.tipo, figuras[0]?.x ?? 100, k - r.t, altura(figuras[0]));
     mao.pontos = mao.pontos.filter((a) => k - a.t < 5);
@@ -238,7 +240,7 @@ export function Cena({ vida, conteudo, parada, children }: Props) {
         <div class="abas-da-cena" role="group" aria-label="Onde olhar">
           {(['casa', 'rua', ...(trabalho ? ['trabalho' as const] : [])] as const).map((a) => (
             <button type="button" key={a} aria-pressed={aba === a || (a === 'casa' && aba === 'trabalho' && !trabalho)} onClick={() => setAba(a)}>
-              <span>{a === 'casa' ? 'Casa' : a === 'rua' ? 'Rua' : noTrabalho}</span>
+              <span>{a === 'casa' ? 'Casa' : a === 'rua' ? (vida.entidades['lugar']?.nome ?? 'Rua') : noTrabalho}</span>
             </button>
           ))}
         </div>

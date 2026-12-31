@@ -3,10 +3,12 @@ import { casa } from '../arte/casa.ts';
 import { ALTURA, LARGURA, PES, type Ctx } from '../arte/base.ts';
 import { CIDADES, cidade } from '../arte/cidade.ts';
 import { figurante } from '../arte/elenco.ts';
-import { pessoa } from '../arte/gente.ts';
+import { pessoa, retrato } from '../arte/gente.ts';
 import { LUGARES, type NomeLugar } from '../arte/lugares.ts';
 import { sombra } from '../arte/moveis.ts';
-import { bicho } from '../arte/objetos.ts';
+import { calcadaDaEpoca, ceuDaEpoca, EPOCAS } from '../arte/epoca.ts';
+import { oMundoNaRua, type Sinais } from '../arte/mundo-na-rua.ts';
+import { bicho, NO_CHAO, posses } from '../arte/objetos.ts';
 import { pais } from '../arte/pais.ts';
 import { Quadro } from '../arte/quadro.ts';
 import type { NomeRoupa } from '../arte/roupas.ts';
@@ -15,7 +17,7 @@ import { Desenho } from './Rosto.tsx';
 
 /** O número do lançamento que este aparelho já viu. Cresce a cada etapa: a tela abre uma vez por etapa nova. */
 const CHAVE = 'trajetoria.novidades';
-const ETAPA = '1';
+const ETAPA = '2';
 export function novidadesPorVer(): boolean {
   try {
     return localStorage.getItem(CHAVE) !== ETAPA;
@@ -31,7 +33,7 @@ export function viuNovidades(): void {
   }
 }
 
-const ctx = (t: number, nivel = 0, noite = false): Ctx => ({ t, semente: 41, noite, nivel, epoca: 'hoje', ligado: (_, p) => p, canal: () => t >> 4 });
+const ctx = (t: number, nivel = 0, noite = false): Ctx => ({ t, semente: 41, noite, nivel, epoca: 'hoje', era: 'telas', ligado: (_, p) => p, canal: () => t >> 4 });
 function gente(q: Quadro, t: number, quem: readonly (readonly [number, number, boolean, NomeRoupa, string])[]): void {
   for (const [i, [x, idade, mulher, roupa, semente]] of quem.entries()) {
     const g = pessoa(figurante(semente, idade, mulher, roupa), { pisca: (t + i * 7) % 25 === 0, respira: ((t + i * 5) >> 3) % 2, acena: (t + i * 23) % 60 < 10 && (t >> 1) % 2 === 0 });
@@ -52,7 +54,17 @@ const TROCA = 16;
 const TRABALHOS: readonly (readonly [NomeLugar, NomeRoupa])[] = [['hospital', 'jaleco'], ['cozinha', 'cozinha'], ['palco', 'palco'], ['obra', 'obra'], ['tribunal', 'toga'], ['roca', 'roca'], ['estadio', 'atleta'], ['orbita', 'astronauta']];
 const FORA: readonly (readonly [string, string])[] = [['JPN', 'extremo'], ['EGY', 'oriente'], ['FRA', 'europa'], ['USA', 'norte'], ['IND', 'asia'], ['KEN', 'austral']];
 
-const ITENS: readonly { titulo: string; texto: string; desenho: (t: number) => Quadro }[] = [
+const NA_RUA: readonly (readonly [Sinais, number])[] = [[{ chuva: true }, 2], [{ fase: 'crise' }, 8], [{ eleicao: true }, 5], [{ fase: 'expansao' }, 8], [{ terra: 'seca' }, 1], [{ terra: 'cheia' }, 3]];
+const RUA_DA_EPOCA = [0, 5, 5, 2, 6, 8, 8, 4, 1, 7, 8] as const;
+const COMPRADO = new Set(['formado', 'arte', 'chave0', 'chave1', 'musico']);
+const FOTOS = (['vo', 'pa'] as const).map((n, i) => { const f = new Quadro(14, 14, 27); f.colar(retrato(figurante(n, 70 - i * 30, i === 0, 'camiseta'), {}), -9, -11, false); return f; });
+
+const ITENS: readonly { titulo: string; texto: string; novo?: boolean; desenho: (t: number) => Quadro }[] = [
+  { titulo: 'A rua conta o ano', novo: true, texto: 'Chuva, cheia e seca. Placa de aluga na crise, obra quando a economia aquece, bandeirinha em ano de eleição. Olhe a rua pelo botão com o nome da sua cidade.', desenho: cena((q, t) => { const [s, tipo] = NA_RUA[Math.floor(t / TROCA) % NA_RUA.length]!; const x = ctx(t); cidade(q, CIDADES[tipo]!, x); oMundoNaRua(q, s, x); }) },
+  { titulo: 'Onze épocas', novo: true, texto: 'Da vela ao céu habitado, cada época tem a sua rua, a sua luz e o seu aparelho na sala. Antes de 1930 a oficina é ferraria e o caminhão é carro de boi. Na criação do personagem, escolha o ano em que nasce.', desenho: cena((q, t) => { const n = Math.floor(t / TROCA) % EPOCAS.length; const x = { ...ctx(t), era: EPOCAS[n]!, epoca: n < 3 ? ('antiga' as const) : ('hoje' as const) }; cidade(q, CIDADES[RUA_DA_EPOCA[n]!]!, x); ceuDaEpoca(q, x.era, x); calcadaDaEpoca(q, x.era, x); }) },
+  { titulo: 'A sua casa conta a sua vida', novo: true, texto: 'O retrato de quem você ama na parede, com o rosto da pessoa. O diploma, o quadro, as chaves dos imóveis. No chão, o brinquedo do filho, a conta atrasada, o remédio.', desenho: cena((q, t) => { const nivel = [4, 3, 1, 5][Math.floor(t / (TROCA * 2)) % 4]!; casa(q, ctx(t, nivel)); posses(q, 'casa', COMPRADO, t, nivel, 0, FOTOS); gente(q, t, [[100, 34, true, 'florido', 'ma']]); for (const [i, nome] of (['contas', 'brinquedos'] as const).entries()) NO_CHAO[nome]!(q, t, i === 0 ? 34 : 148, 145); }) },
+  { titulo: 'Mais lugar, menos placa', novo: true, texto: 'O nome e os botões ocupam uma linha só. O resto é a cena.', desenho: cena((q, t) => { casa(q, ctx(t, 7)); gente(q, t, [[86, 44, true, 'gala', 'ri'], [122, 12, false, 'escolar', 'fr']]); }) },
+
   { titulo: 'A sua vida em cena', texto: 'O terço de cima da tela mostra onde você está e quem está com você. Muda a cada história.', desenho: cena((q, t) => { casa(q, ctx(t, 4)); gente(q, t, [[74, 34, false, 'social', 'pa'], [126, 32, true, 'florido', 'ma'], [100, 6, true, 'escolar', 'fi']]); }) },
   { titulo: 'Rostos que envelhecem', texto: 'Você e cada pessoa da sua vida têm rosto. Os filhos puxam os pais, e o cabelo embranquece com os anos.', desenho: cena((q, t) => { casa(q, ctx(t, 3)); gente(q, t, ([1, 7, 15, 28, 48, 66, 86] as const).map((i, k) => [36 + k * 21, i, true, (i < 2 ? 'body' : i < 12 ? 'escolar' : i < 20 ? 'moletom' : 'camiseta') as NomeRoupa, 'helo'] as const)); }) },
   { titulo: 'Toque em quem quiser', texto: 'A pessoa acena e diz o que lembra de você. O bicho pula, a luz apaga, a televisão muda de canal.', desenho: cena((q, t) => { casa(q, ctx(t, 5, t % 48 > 30)); gente(q, t % 60 < 30 ? t % 10 : t, [[88, 58, true, 'camiseta', 'vo']]); const b = bicho('Pipoca', t, t % 14 < 4); q.colar(b, 116, PES + 4 - b.h - (t % 14 < 4 ? 4 : 0)); }) },
@@ -67,12 +79,14 @@ export function Novidades({ aoFechar }: { aoFechar: () => void }) {
   const tamanho = useMemo(() => Math.min(480, (typeof innerWidth === 'number' ? innerWidth : 390) - 40), []);
   return (
     <Folha id="titulo-novidades" titulo="Carne e Osso" classe="novidades" aoFechar={aoFechar}>
-      <p class="meta">O Trajetória agora se vê. O que mudou nesta atualização:</p>
+      <p class="meta">O Trajetória agora se vê. As quatro primeiras são desta atualização:</p>
       <ul class="lista-novidades">
         {ITENS.map((i) => (
           <li key={i.titulo}>
             <Desenho w={160} h={104} tamanho={tamanho} desenhar={i.desenho} />
-            <h3>{i.titulo}</h3>
+            <h3>
+              {i.novo && <b class="novo">novo</b>} {i.titulo}
+            </h3>
             <p>{i.texto}</p>
           </li>
         ))}

@@ -98,8 +98,8 @@ export function pais(q: Quadro, iso: string, regiao: string, x: Ctx): void {
   detalhe(q, detalheDe(iso, c), 42 + Math.floor(s('dx') * 18), 134, t);
   f.gentePassando(q, 128, t, semente + 3, 3);
   // A bandeira no mastro, com o vento.
-  q.ret(164, 48, 2, 78, 5); q.px(164, 47, 19);
+  q.ret(141, 64, 4, 64, 0); q.ret(142, 65, 2, 62, 5); q.px(142, 64, 19);
   const b = bandeira(iso);
-  for (let i = 0; i < 24; i++) { const d = Math.round(Math.sin((t + i * 1.4) / 4) * (0.4 + i / 14)); q.ret(166 + i, 49 + d, 1, 18, 0); for (let j = 0; j < 16; j++) q.px(166 + i, 50 + d + j, b.ler(i, j)); }
-  q.ret(190, 49 + Math.round(Math.sin((t + 33) / 4) * 2), 1, 18, 0);
+  for (let i = 0; i < 24; i++) { const d = Math.round(Math.sin((t + i * 1.4) / 4) * (0.4 + i / 14)); q.ret(145 + i, 66 + d, 1, 18, 0); for (let j = 0; j < 16; j++) q.px(145 + i, 67 + d + j, b.ler(i, j)); }
+  q.ret(169, 66 + Math.round(Math.sin((t + 33) / 4) * 2), 1, 18, 0);
 }

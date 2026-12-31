@@ -53,6 +53,8 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+/** A etapa das novidades já vista: a tela abre uma vez por etapa, e a régua mede o jogo depois dela. */
+const ETAPA = (fs.readFileSync(path.join(__dirname, '../src/ui/Novidades.tsx'), 'utf8').match(/const ETAPA = '(\d+)'/) ?? [])[1] ?? '1';
 const zlib = require('node:zlib');
 
 const RAIZ = path.resolve(__dirname, '..');
@@ -166,17 +168,17 @@ async function abrir(browser, { save = null, w = 360, h = 780, k = 1, tema = 'da
     });
   }
   if (save) {
-    await ctx.addInitScript((texto) => {
+    await ctx.addInitScript(([texto, etapa]) => {
       try {
         if (location.protocol.startsWith('http') && !sessionStorage.getItem('telas')) {
           localStorage.setItem('trajetoria', texto);
-          localStorage.setItem('trajetoria.novidades', '1');
+          localStorage.setItem('trajetoria.novidades', etapa);
           sessionStorage.setItem('telas', '1');
         }
       } catch {
         // about:blank não tem armazenamento
       }
-    }, lerSave(save).texto);
+    }, [lerSave(save).texto, ETAPA]);
   }
   const page = await ctx.newPage();
   const erros = [];
@@ -1222,17 +1224,17 @@ async function tarefaFalhas(browser) {
       window.__telasAdiantado = 0;
       performance.now = () => real() + window.__telasAdiantado;
     });
-    await ctx.addInitScript((t) => {
+    await ctx.addInitScript(([t, etapa]) => {
       try {
         if (location.protocol.startsWith('http') && !sessionStorage.getItem('telas')) {
           localStorage.setItem('trajetoria', t);
-          localStorage.setItem('trajetoria.novidades', '1');
+          localStorage.setItem('trajetoria.novidades', etapa);
           sessionStorage.setItem('telas', '1');
         }
       } catch {
         // about:blank não tem armazenamento
       }
-    }, texto);
+    }, [texto, ETAPA]);
     if (antesDeAbrir) await ctx.addInitScript(antesDeAbrir);
     const page = await ctx.newPage();
     const erros = [];

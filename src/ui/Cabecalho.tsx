@@ -47,7 +47,6 @@ function Numero({ valor }: { valor: number }) {
 
 export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinheiro, aoAbrirPais, aoAbrirMenu, compacto = false, parada = false }: Props) {
   const eu = vida.entidades['eu']!;
-  const lugar = vida.entidades['lugar'];
   const n = eu.n;
   const dinheiro = n['dinheiro'] ?? 0;
   // O resto do dinheiro (investido, empresas, bens) entra no patrimônio; o detalhe fica na folha Dinheiro.
@@ -95,10 +94,8 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
             <h1>
               {eu.nome} <span class="sobrenome">{vida.sobrenome}</span>
             </h1>
-            <p class="sub">
-              {titulo && <b class="titulo-nobre">{titulo} · </b>}
-              {anos(vida.idade)} · {lugar?.nome}
-            </p>
+            <p class="sub">{anos(vida.idade)}</p>
+            {titulo && <b class="titulo-nobre">{titulo}</b>}
           </div>
           <div class="botoes-topo">
             <button class="icone" type="button" aria-label="Família" onClick={aoAbrirFamilia}>
@@ -109,9 +106,6 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
             </button>
             <button class="icone" type="button" aria-label="Carreira e poder" onClick={aoAbrirCarreira}>
               <Icone nome="trabalhar" />
-            </button>
-            <button class="icone da-carteira" type="button" aria-label="Dinheiro e investimentos" onClick={aoAbrirDinheiro}>
-              <Icone nome="carteira" />
             </button>
           </div>
         </div>

@@ -52,9 +52,9 @@ export function casinha(q: Quadro, x: number, chao: number, w: number, c: number
 export function poste(q: Quadro, x: number, chao: number, noite: boolean, antigo = false): void {
   q.ret(x, chao - 52, 2, 52, 0); if (antigo) { q.ret(x - 3, chao - 60, 8, 9, 0); q.ret(x - 2, chao - 59, 6, 7, noite ? 20 : 5); } else { q.ret(x, chao - 53, 12, 2, 0); q.ret(x + 8, chao - 51, 5, 2, noite ? 20 : 5); if (noite) for (let j = 0; j < 40; j += 2) q.trama(x + 8 - (j >> 2), chao - 48 + j, 6 + (j >> 1), 1, 20, 4); }
 }
-export function carro(q: Quadro, x: number, chao: number, c: number, s: number, espelho = false, tipo: 'carro' | 'onibus' | 'caminhao' | 'moto' | 'policia' | 'esporte' | 'charrete' = 'carro'): void {
+export function carro(q: Quadro, x: number, chao: number, c: number, s: number, espelho = false, tipo: 'carro' | 'onibus' | 'caminhao' | 'moto' | 'policia' | 'esporte' | 'charrete' | 'calhambeque' | 'redondo' | 'capsula' = 'carro'): void {
   const w = tipo === 'onibus' ? 62 : tipo === 'caminhao' ? 58 : tipo === 'moto' ? 22 : 40;
-  const h = tipo === 'onibus' ? 28 : tipo === 'caminhao' ? 30 : tipo === 'esporte' ? 12 : 16;
+  const h = tipo === 'onibus' ? 28 : tipo === 'caminhao' ? 30 : tipo === 'esporte' ? 12 : tipo === 'calhambeque' ? 22 : 16;
   objeto(q, Math.round(x), chao - h, w, h, (o) => {
     const m = (i: number, l: number): number => (espelho ? w - i - l : i);
     const r = (i: number, j: number, l: number, a: number, k: number): void => o.ret(m(i, l), j, l, a, k);
@@ -62,6 +62,9 @@ export function carro(q: Quadro, x: number, chao: number, c: number, s: number, 
     else if (tipo === 'caminhao') { r(0, 0, 40, 25, 5); r(0, 0, 40, 2, 6); r(6, 8, 28, 6, c); r(42, 8, 16, 17, c); r(47, 11, 9, 6, 28); }
     else if (tipo === 'moto') { r(4, 6, 13, 4, c); r(2, 4, 8, 3, 1); r(15, 1, 2, 8, 4); }
     else if (tipo === 'charrete') { r(4, 2, 20, 9, 12); r(4, 2, 20, 2, 11); r(24, 8, 16, 1, 13); }
+    else if (tipo === 'calhambeque') { r(4, 0, 20, 2, 1); r(6, 2, 2, 8, 1); r(21, 2, 2, 8, 1); r(4, 9, 22, 9, c); r(25, 11, 13, 7, c); r(4, 15, 34, 2, s); r(37, 11, 2, 3, 20); }
+    else if (tipo === 'redondo') { o.elipse(espelho ? 21 : 18, 9, 16, 8, c); r(1, 9, 38, 4, c); r(1, 12, 38, 1, s); r(9, 3, 7, 5, 28); r(18, 3, 8, 5, 28); r(37, 8, 2, 2, 20); }
+    else if (tipo === 'capsula') { o.elipse(20, 8, 18, 7, 6); r(3, 9, 34, 4, c); r(8, 3, 24, 6, 28); r(19, 2, 1, 7, 6); r(36, 9, 3, 1, 19); }
     else { r(0, h - 10, 40, 7, c); r(0, h - 5, 40, 2, s); r(8, 0, 21, h - 9, c); r(10, 1, 8, h - 10, 28); r(20, 1, 7, h - 10, 28); r(38, h - 9, 2, 2, 20); r(0, h - 9, 2, 2, 16); if (tipo === 'policia') { r(0, h - 8, 40, 3, 6); r(15, 0, 4, 1, 16); r(19, 0, 4, 1, 26); } }
     for (const i of tipo === 'moto' ? [3, 18] : [8, w - 9]) { o.elipse(espelho ? w - 1 - i : i, h - 4, 3, 3, 0); o.px(espelho ? w - 1 - i : i, h - 4, 5); }
   });

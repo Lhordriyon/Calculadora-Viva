@@ -15,6 +15,21 @@
 
 ---
 
+## Carne e Osso, etapa 2 · 31/12/2026
+
+O lugar agora conta o ano, a época e a sua vida.
+
+**O que chegou**
+
+- **A rua conta o ano.** Chuva, cheia, seca, safra e epidemia; placa de aluga na crise, obra quando a economia aquece, bandeirinha e carro de som em ano de eleição, aviões e sacos de areia na guerra.
+- **Onze épocas.** Da vela ao céu habitado, cada época do jogo tem a sua casa e a sua rua: o aparelho da sala, a luz do teto, o que passa no céu, o que roda na rua. Antes de 1930 a oficina é ferraria, a cozinha tem fogão a lenha e a estrada tem carro de boi.
+- **A casa conta a sua vida.** O retrato de quem você ama na parede, com o rosto da pessoa (quem já morreu vem primeiro). O diploma, o quadro, as chaves dos imóveis, a camisa do clube, o violão. No chão, o brinquedo do filho, a conta atrasada, o remédio, a mochila.
+- **Mais lugar na tela.** O nome e os botões de cima ocupam uma linha só, e o botão da rua leva o nome da sua cidade.
+
+**O que não chegou:** os momentos em tela cheia, as 80 ações novas e o topo com perda. São as próximas etapas.
+
+**Para testar:** em casa, olhe a parede e o chão; depois toque no botão com o nome da cidade e viva alguns anos olhando a rua.
+
 ## Carne e Osso, etapa 1 · 31/12/2026
 
 O jogo agora se vê.

@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Carne e Osso, etapa 2 · 31/12/2026
+
+- **Época** (`epoca.ts`): as onze épocas do jogo (cinco de antes de 2026 e seis de depois) com aparelho, luz, céu, calçada e veículo próprios; antes de 1930, oito lugares de trabalho mudam (`lugares.ts › deAntes`).
+- **O país na rua** (`mundo-na-rua.ts`, `onde.ts › sinaisDe`): a terra da região, a fase do ciclo, o ano de eleição e a guerra viram desenho na calçada.
+- **A vida em casa** (`objetos.ts`, `onde.ts › naParede`): o retrato de quem se ama com o rosto da pessoa, o que se comprou na parede de cada uma das dez casas, e até dois sinais da vida no chão.
+- **A placa** (`Cabecalho.tsx`): uma linha com o nome e a idade, três botões; o título de nobreza vira uma faixa de ouro.
+- **Teste da arte** (`test/arte.test.ts`): os mínimos do lançamento conferidos no desenho (fases, tons, cabelos, roupas, estados, casas, cidades, trabalhos, países, épocas), no recorte que o celular mostra.
+
 ## Carne e Osso, etapa 1 · 31/12/2026
 
 - **Cena viva** (`src/arte/`, `Cena.tsx`): pixel art desenhada por código, em camadas, para toda história do jogo. O lugar sai do texto, do trabalho, da casa, da cidade e do país; as pessoas, de quem a história cita.

@@ -1,3 +1,4 @@
+import type { Epoca } from './epoca.ts';
 import { Quadro, sorte } from './quadro.ts';
 
 /** O tamanho em que toda cena é desenhada; a tela mostra o miolo, encostado embaixo. */
@@ -34,6 +35,8 @@ export interface Ctx {
   nivel: number;
   /** O tamanho da época: antes de 1950, hoje ou o futuro. */
   epoca: 'antiga' | 'hoje' | 'futuro';
+  /** A época do jogo: cada uma tem a sua luz, o seu aparelho e a sua rua. */
+  era: Epoca;
   /** O que quem joga ligou ou desligou com o dedo. */
   ligado: (nome: string, padrao: boolean) => boolean;
   /** Quantas vezes o dedo tocou: a TV muda de canal. */

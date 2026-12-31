@@ -1,4 +1,10 @@
-import { bensDe, patrimonioTotal } from '../motor/campos.ts';
+import { terraAqui } from '../motor/gaia.ts';
+import { anoDeEleicao, faseDe } from '../motor/pais.ts';
+import { oMundoNaRua, type Sinais } from './mundo-na-rua.ts';
+import { oQueTem, posses } from './objetos.ts';
+import { eraDe } from '../motor/eras.ts';
+import { calcadaDaEpoca, ceuDaEpoca, EPOCAS, type Epoca } from './epoca.ts';
+import { bensDe, inimigoDe, patrimonioTotal } from '../motor/campos.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { nacaoOndeMora } from '../motor/fora.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
@@ -7,7 +13,7 @@ import { casa, NIVEIS_DE_CASA } from './casa.ts';
 import { cidade, NOME_DO_TIPO, tipoDaCidade } from './cidade.ts';
 import { LUGARES, type NomeLugar } from './lugares.ts';
 import { pais } from './pais.ts';
-import type { Quadro } from './quadro.ts';
+import { sorte, type Quadro } from './quadro.ts';
 
 /** Onde a cena acontece: em casa, na rua (a cidade ou o país onde se mora), no trabalho ou num dos lugares da vida. */
 export type Onde = 'casa' | 'rua' | NomeLugar;
@@ -93,14 +99,29 @@ export function nivelDaCasa(vida: EstadoVida): number {
   return conta(p > 40e6 ? 7 : p > 4e6 || r > 900000 ? 6 : r > 260000 || p > 1.2e6 ? 5 : r > 95000 || p > 250000 ? 4 : r > 45000 || p > 60000 ? 3 : r > 19000 || p > 9000 ? 1 : 0);
 }
 
-export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca'>): void {
-  const epoca = vida.ano < 1945 ? 'antiga' : vida.ano >= 2100 ? 'futuro' : 'hoje';
-  const ctx: Ctx = { ...x, epoca, nivel: onde === 'casa' ? nivelDaCasa(vida) : 0 };
-  if (onde === 'casa') return casa(q, ctx);
-  if (onde !== 'rua') return LUGARES[onde](q, ctx);
+/** O que o ano trouxe e a rua mostra. Lá fora, só a chuva e a guerra: a terra, o ciclo e a urna são do Brasil. */
+export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
+  const chuva = sorte(vida.semente, `chuva${vida.ano}`) < 0.18;
+  const guerra = Boolean(inimigoDe(vida)?.q['guerra']);
+  if (fora) return { chuva, guerra };
+  const fase = faseDe(vida);
+  const terra = terraAqui(vida);
+  return { chuva: chuva && terra !== 'seca', guerra, ...(terra ? { terra } : {}), ...(fase !== 'normal' ? { fase } : {}), eleicao: anoDeEleicao(vida.ano) };
+}
+
+export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {
+  const era = eraDe(vida, c).id as Epoca;
+  const epoca = vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje';
+  const ctx: Ctx = { ...x, epoca, era, nivel: onde === 'casa' ? nivelDaCasa(vida) : 0 };
+  if (onde === 'casa') { casa(q, ctx); return posses(q, onde, oQueTem(vida), x.t, ctx.nivel, era === 'telas' ? 0 : 1, fotos); }
+  if (onde !== 'rua') { LUGARES[onde](q, ctx); return posses(q, onde, oQueTem(vida), x.t, 0); }
   const fora = nacaoOndeMora(vida, c);
-  if (fora) return pais(q, fora.iso, fora.regiao, ctx);
-  return cidade(q, tipoDaCidade(vida.entidades['lugar']?.nome ?? '', vida.ano, vida.entidades['eu']!.n['classe_origem'] ?? 3), ctx);
+  if (fora) pais(q, fora.iso, fora.regiao, ctx);
+  else cidade(q, tipoDaCidade(vida.entidades['lugar']?.nome ?? '', vida.ano, vida.entidades['eu']!.n['classe_origem'] ?? 3), ctx);
+  ceuDaEpoca(q, era, ctx);
+  calcadaDaEpoca(q, era, ctx);
+  oMundoNaRua(q, sinaisDe(vida, Boolean(fora)), ctx);
+  posses(q, onde, oQueTem(vida), x.t, 0);
 }
 
 const NOMES: Record<NomeLugar, string> = {
@@ -112,4 +133,15 @@ export function nomeDoLugar(onde: Onde, vida: EstadoVida, c: Conteudo): string {
   const fora = nacaoOndeMora(vida, c);
   const lugar = vida.entidades['lugar']?.nome ?? '';
   return fora ? `em ${lugar}, ${fora.nome}` : `em ${lugar}: ${NOME_DO_TIPO[tipoDaCidade(lugar, vida.ano, vida.entidades['eu']!.n['classe_origem'] ?? 3)]}`;
+}
+
+/** De quem é o retrato na parede: primeiro quem já morreu, depois quem se ama e não mora mais aqui. */
+export function naParede(vida: EstadoVida, emCasa: readonly string[]): string[] {
+  const e = vida.entidades;
+  const ha = (id: string): boolean => e[id] !== undefined && e[id]!.tipo === 'pessoa';
+  const filhos = Object.keys(e).filter((k) => k.startsWith('filho') && ha(k));
+  const mortos = ['mae', 'pai', 'amor', ...filhos, 'avo'].filter((id) => ha(id) && e[id]!.vivo === false);
+  const longe = ['amor', ...filhos, 'mae', 'pai', 'avo'].filter((id) => ha(id) && e[id]!.vivo !== false && !emCasa.includes(id));
+  const perto = ['mae', 'pai', 'amor'].filter((id) => ha(id) && e[id]!.vivo !== false);
+  return [...new Set([...mortos, ...longe, ...perto])].slice(0, 2);
 }

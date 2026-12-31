@@ -23,7 +23,7 @@ export function Capa() {
       (t: number): Quadro => {
         const n = Math.floor(t / FICA);
         const q = new Quadro(LARGURA, ALTURA, 9);
-        const ctx: Ctx = { t, semente: 41, noite: n % 3 === 2, nivel: 0, epoca: 'hoje', ligado: (_, p) => p, canal: () => 0 };
+        const ctx: Ctx = { t, semente: 41, noite: n % 3 === 2, nivel: 0, epoca: 'hoje', era: 'telas', ligado: (_, p) => p, canal: () => 0 };
         cidade(q, RUAS[n % RUAS.length]!, ctx);
         for (const [i, [x, idade, roupa]] of IDADES.entries()) {
           const vez = t % 40 >= i * 8 && t % 40 < i * 8 + 8;
