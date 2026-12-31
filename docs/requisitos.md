@@ -274,3 +274,4 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | A correção de uma história só muda quem a recebeu; quem não recebeu guarda a versão antiga, e quem chega na vaga não ouviu nenhuma | dono (31/12, a ordem, I-557) | corrigir à distância apagaria o custo de ter repassado |
 | Quem recusa o pedido de desculpas encerra o assunto: o jogo não oferece de novo, e só a pessoa pode voltar | dono (31/12, a ordem, I-557) | insistir até a pessoa ceder não é perdão |
 | Aos 16 e 17 anos, a chance de alguém aparecer é de 30% por ano | agente (31/12, I-558) | o primeiro namoro caía aos 25, na mediana, e quase nunca acabava |
+| Sem o sim da pessoa ninguém se muda para a sua casa nem de cidade com você; quem sai encerra só a parte futura da conta | dono (31/12, a ordem, I-560) | morar junto é decisão de cada um, e o passado pago não se refaz |

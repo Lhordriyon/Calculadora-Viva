@@ -4,6 +4,16 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A casa de portas diferentes · 31/12/2026
+
+Cada pessoa da casa responde por si (I-560).
+
+- **As portas** (`portas.ts`, campo `porta`): cuidado, privacidade ou endereço, pelo jeito e pelo corpo de cada um. O convite e a mudança de cidade passam por `decidir`, e sem o sim a pessoa não vai.
+- **A casa dividida** (`divide_a_casa`): o amigo paga a parte dele enquanto mora; quem sai encerra a conta futura, sem mexer no que já foi pago. Três cenas em `89-portas.json`.
+- **A prévia da mudança** (`Cidade.tsx`): mostra quem não vai e por quê.
+
+---
+
 ## O envelope da quadra · 31/12/2026
 
 Um fato tem fonte, versões e quem ouviu cada uma (I-556 a I-558).
