@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20chave%20no%20seu%20bolso-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1704-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20par%2C%20o%20recurso%20e%20o%20voto-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1708-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,21 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## O par, o recurso e o voto · 31/12/2026
+
+Cento e dois pés de sapato são quantos pares? Depende de quantos são do pé direito.
+
+**O que chegou**
+
+- **A conta de Odete.** Sessenta pés esquerdos e quarenta e dois direitos na prateleira, e a escola esperando um número. O que você escreve no pedido aparece na mesa no dia da entrega. E o menino que troca de tamanho não vira uma segunda venda.
+- **A sua empresa pode dizer não.** Mandar para a holding o dinheiro que paga a folha de uma subsidiária agora abre um recurso. Quem decide é o conselho fiscal, não quem deu a ordem. Se o prazo vencer sem assinatura, o dinheiro fica onde está. A folha mostra antes quanto passa na hora.
+- **Uma ação faz diferença.** Com 4.900 dos 10.000 votos, comprar 101 dá a maioria. Cancelar 200 empata, e cancelar 201 dá a maioria. A cena traz os números da sua empresa, com o preço de cada caminho.
+- **Trinta dias para a equipe.** Quando aparece um comprador, quem trabalha com você pode pedir um prazo e trazer outra proposta. Se quem aprendeu a fechar a porta com você ainda está na sua vida, é essa pessoa que volta.
+
+**O que não chegou:** o recurso vale só da subsidiária para a empresa que a controla. Da sua empresa para a sua conta, nada mudou.
+
+**Para testar:** tenha uma holding e uma subsidiária, e tente mandar para cima todo o caixa da subsidiária.
 
 ## A chave no seu bolso · 31/12/2026
 
