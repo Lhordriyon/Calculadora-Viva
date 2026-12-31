@@ -604,7 +604,7 @@ export function chanceDeQuererCasar(idade: number): number {
 }
 /** Chance por ano de um casamento de quatro anos ou mais entrar em crise: quase nada para quem se gosta, muito para quem guarda mágoa (I-540). */
 export function chanceDeCriseNoCasamento(vinculo: number, magoa: number): number {
-  return 0.012 + 0.06 * Math.max(0, 1 - vinculo / 75) + 0.04 * Math.min(1, magoa / 30);
+  return 0.008 + 0.06 * Math.max(0, 1 - vinculo / 75) + 0.04 * Math.min(1, magoa / 30);
 }
 /**
  * Chance por ano de um namoro sem casamento esfriar, pela idade (o namoro de adolescente dura pouco), antes do vínculo:
