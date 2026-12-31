@@ -32,7 +32,7 @@ Contei como terminam as vidas do jogo. Muita gente namorava e quase ninguém cas
 
 **O que não chegou:** as 64 profissões ainda não têm todas a mesma quantidade de história.
 
-**Para testar:** escolha "o que aparecer" no primeiro emprego. E namore dois anos.
+**Para testar:** aos 18, escolha "Carteira assinada, na primeira que chamar". E namore por mais de dois anos.
 
 ## O que você escolheu volta · 31/12/2026
 
