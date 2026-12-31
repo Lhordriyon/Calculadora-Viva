@@ -30,7 +30,9 @@ Contei como terminam as vidas do jogo. Muita gente namorava e quase ninguém cas
 - **Mais histórias que juntam peças da sua vida:** o que você fez, o que o mundo vive e o que alguém pede.
 - **Causas falsas consertadas.** O emprego que você perdeu aos 26 não explica mais o salário dos 40, e o paciente famoso do veterinário agora é um gato.
 
-**O que não chegou:** as 64 profissões ainda não têm todas a mesma quantidade de história.
+- **Duas histórias que ninguém via.** Quem entra na banda da garagem agora chega ao show no bar, e a fábrica da Zona Franca aparece para quem mora no Amazonas.
+
+**O que não chegou:** as 64 profissões ainda não têm todas a mesma quantidade de história. E, na conta de 10.000 vidas, os finais diferentes não aumentaram: 895 em cada mil, contra 902 antes. O meio da vida mudou mais do que o fim.
 
 **Para testar:** aos 18, escolha "Carteira assinada, na primeira que chamar". E namore por mais de dois anos.
 
