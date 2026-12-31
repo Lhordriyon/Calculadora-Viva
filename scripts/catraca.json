@@ -2,5 +2,6 @@
   { "semente": 1272193, "estrategia": "aleatoria", "achou": "a mensalidade deixava a conta negativa sem contrato (28/12)" },
   { "semente": 1422654, "estrategia": "arriscada", "origem": { "linhagem": "realeza" }, "achou": "a mensalidade deixava a conta negativa sem contrato (28/12)" },
   { "semente": 1866118, "estrategia": "arriscada", "achou": "o livro guardava o negócio do rival errado (28/12)" },
-  { "semente": 21916301, "estrategia": "cautelosa", "origem": { "linhagem": "realeza" }, "achou": "a pergunta reaberta contava outra cena para o mesmo pedido (30/12)" }
+  { "semente": 21916301, "estrategia": "cautelosa", "origem": { "linhagem": "realeza" }, "achou": "a pergunta reaberta contava outra cena para o mesmo pedido (30/12)" },
+  { "semente": 1042542, "estrategia": "arriscada", "origem": { "classe": 0 }, "achou": "a chefe recém-chegada ouvia o segredo no ano em que a antiga saiu (31/12)" }
 ]

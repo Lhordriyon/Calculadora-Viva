@@ -56,6 +56,12 @@ function fala(e: EstadoVida, id: string, en: Entidade | undefined): en is Entida
   return temRelacao(id, en) && en.vivo !== false && PAPEIS_QUE_FALAM.has(papelBase(id)) && idadeDe(e, en) >= IDADE_DE_CONTAR;
 }
 
+/** Quem chegou à vida neste ano (o chefe do lugar do outro) ainda não ouviu nada: a notícia corre a partir do ano seguinte (I-543). */
+function acabouDeChegar(e: EstadoVida, id: string): boolean {
+  const desde = e.ocupacoes?.findLast((o) => o.papel === id)?.desde;
+  return desde !== undefined && desde > 0 && (e.historico.findLast((h) => h.ano < e.ano)?.id ?? -1) < desde;
+}
+
 const tem = (en: Entidade | undefined, q: string): boolean => (en?.q[q]?.v ?? 0) > 0;
 
 /** A cena em que o segredo vem à tona sem ninguém contar, por tema. */
@@ -119,7 +125,7 @@ function ouvintesDe(e: EstadoVida, def: DefSegredo, quem: string, alvo: string):
   const circulo = circuloDe(quem);
   const sabe = sabeDe(def.id);
   const saida = Object.keys(e.entidades)
-    .filter((id) => id !== quem && id !== 'eu' && circulo.has(papelBase(id)) && fala(e, id, e.entidades[id]) && !tem(e.entidades[id], sabe))
+    .filter((id) => id !== quem && id !== 'eu' && circulo.has(papelBase(id)) && fala(e, id, e.entidades[id]) && !tem(e.entidades[id], sabe) && !acabouDeChegar(e, id))
     .filter((id) => !e.entidades[id]!.q[escondidoDe(def.id)] || id === alvo)
     .sort();
   if (!saida.includes(alvo) && (e.entidades[quem]!.n['magoa'] ?? 0) >= MAGOA_DA_VINGANCA) saida.push(alvo);
@@ -154,7 +160,7 @@ function contar(e: EstadoVida, c: Conteudo, def: DefSegredo, fonte: string, ouvi
 function perceber(e: EstadoVida, def: DefSegredo, alvo: string): void {
   const sabe = sabeDe(def.id);
   const novos = Object.keys(e.entidades)
-    .filter((id) => id !== 'eu' && id !== alvo && fala(e, id, e.entidades[id]) && !tem(e.entidades[id], sabe) && atende(def.sabem, e, id))
+    .filter((id) => id !== 'eu' && id !== alvo && fala(e, id, e.entidades[id]) && !tem(e.entidades[id], sabe) && !acabouDeChegar(e, id) && atende(def.sabem, e, id))
     .sort();
   if (novos.length === 0) return;
   const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:segredo_percebido', texto: '' });
