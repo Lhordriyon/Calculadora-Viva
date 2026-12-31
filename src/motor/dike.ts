@@ -34,6 +34,20 @@ export const rendeuDosCrimes = (e: EstadoVida): number =>
 /** A chance de a intimação chegar neste ano. */
 export const chanceDeSerPego = (e: EstadoVida): number => Math.min(DIKE.teto, DIKE.porPonto * (e.entidades['eu']?.n['rastro'] ?? 0));
 
+/** A qualidade de quem está preso: enquanto ela dura, só chega o que é de lá dentro (storylets.ts › elegivel). */
+export const NA_PRISAO = 'na_prisao';
+/** A cena da soltura. */
+export const SOLTURA = 'a_porta_abre';
+/** Depois de tantos anos, a porta abre mesmo que a agenda tenha perdido a soltura no caminho. */
+const PENA_MAIOR = 6;
+
+/** Ninguém fica preso para sempre: se a soltura marcada se perdeu (a fila a adiou até cair), o motor marca outra. */
+export function anoDaPena(e: EstadoVida, c: Conteudo): void {
+  const pena = e.entidades['eu']!.q[NA_PRISAO];
+  if (!pena || !c.porId.has(SOLTURA) || e.agenda.some((a) => a.evento === SOLTURA)) return;
+  if (e.ano - pena.ano >= PENA_MAIOR) e.agenda.push({ evento: SOLTURA, ano: e.ano, origem: pena.causa });
+}
+
 export function anoDoRastro(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const rastro = e.entidades['eu']!.n['rastro'] ?? 0;
   if (rastro <= 0) return;

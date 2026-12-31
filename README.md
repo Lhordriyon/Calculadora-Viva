@@ -15,6 +15,20 @@
 
 ---
 
+## Carne e Osso, etapa 3 · 31/12/2026
+
+Doze momentos da vida agora param tudo e tomam a tela inteira.
+
+**O que chegou**
+
+- **Doze momentos grandes.** O casamento, o filho que chega, a formatura, a posse, a fama, o primeiro milhão, a partida para outro país, a aposentadoria, a falência, a prisão, o luto e a morte. Cada um tem a própria cena, que se mexe, com o seu rosto e o de quem está com você, e uma frase só.
+- **A prisão existe.** Crime deixa rastro, e quem some com as provas recebe a polícia em casa. Preso, você perde a renda, a casa vira cela e a vida é a de lá: o primeiro dia, o pátio, a cozinha, o dia de visita. A porta abre anos depois, e a certidão volta numa entrevista de emprego. O golpe de Estado que falha também leva para lá.
+- **Ver agora.** Em Menu › Novidades, toque no nome de um momento para ver a cena com o seu rosto.
+
+**O que não chegou:** as 80 ações novas (inclusive as erradas, que vão levar à prisão por caminhos mais curtos) e o topo com perda. São as próximas etapas.
+
+**Para testar:** abra Menu › Novidades e toque em Casamento, Fama e Prisão. Depois viva uma vida: a formatura, o casamento, os filhos e os lutos chegam sozinhos.
+
 ## Carne e Osso, etapa 2 · 31/12/2026
 
 O lugar agora conta o ano, a época e a sua vida.

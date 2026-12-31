@@ -1,3 +1,4 @@
+import { momentosEntre, UMA_VEZ, type Chegou } from '../arte/quando.ts';
 import { nascerDeRetorno, vidasDeRetorno } from '../motor/retorno.ts';
 import type { Retorno } from '../motor/tipos.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -23,6 +24,7 @@ import { Expansao } from './Expansao.tsx';
 import { Horizontes } from './Horizontes.tsx';
 import { Dinheiro } from './Dinheiro.tsx';
 import { CartaoVida, type VidaNaoVivida } from './CartaoVida.tsx';
+import { momentoDeTeste, momentoJaVisto, momentosLigados, marcarMomento, TelaDoMomento } from './Momento.tsx';
 import { Familia } from './Familia.tsx';
 import { Agir } from './Agir.tsx';
 import { Folha, IrAPergunta } from './Folha.tsx';
@@ -86,6 +88,8 @@ export function App() {
   const [tropeco, setTropeco] = useState<{ tipo: 'motor' | 'save'; erro?: string; mensagem?: string } | null>(null);
   /** O cartão abriu sozinho porque a vida acabou agora (a despedida: a frase da morte chega antes do resto). */
   const [despedida, setDespedida] = useState(false);
+  /** Os momentos grandes à espera da tela inteira: um por vez, na ordem em que pesam. */
+  const [momentos, setMomentos] = useState<(Chegou & { previa?: boolean })[]>(() => momentoDeTeste());
   const vistas = useRef(save.vida?.historico.length ?? 0);
   const novasDesde = vistas.current;
   const vida = save.vida;
@@ -185,6 +189,14 @@ export function App() {
   }, []);
 
   function guardar(novo: Save) {
+    // Os momentos grandes saem da diferença entre a vida de antes e a de depois: o motor não sabe que eles existem.
+    if (save.vida && novo.vida && momentosLigados()) {
+      const chegou = momentosEntre(save.vida, novo.vida, conteudo).filter((m) => !UMA_VEZ.includes(m.id) || !momentoJaVisto(novo.vida!, m.id));
+      if (chegou.length) {
+        for (const m of chegou) if (UMA_VEZ.includes(m.id)) marcarMomento(novo.vida, m.id);
+        setMomentos((fila) => [...fila, ...chegou.slice(0, 2)]);
+      }
+    }
     salvarDepois(novo);
     setSave(novo);
   }
@@ -441,9 +453,10 @@ export function App() {
       {folha === 'pais' && <Pais aoCarreira={() => setFolha('carreira')} aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoNovidades={() => setFolha('novidades')} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
-      {folha === 'novidades' && <Novidades aoFechar={() => setFolha(null)} />}
+      {folha === 'novidades' && <Novidades aoFechar={() => setFolha(null)} aoVer={vida?.vivo ? (id) => setMomentos([{ id, previa: true }]) : undefined} />}
       {folha === 'graficos' && <Graficos vida={vida} aoFechar={() => setFolha(null)} />}
       {folha === 'mapa' && <Mapa vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}
+      {momentos[0] && vida && <TelaDoMomento key={`${momentos[0].id}${momentos.length}`} momento={momentos[0]} vida={vida} conteudo={mundo} aoFechar={() => setMomentos((fila) => fila.slice(1))} />}
       {tropeco && (
         <Folha id="titulo-tropeco" titulo={tropeco.tipo === 'motor' ? 'O jogo tropeçou' : 'O save não gravou'} aoFechar={() => setTropeco(null)}>
           {tropeco.tipo === 'motor' ? (

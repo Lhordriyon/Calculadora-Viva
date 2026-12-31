@@ -22,7 +22,7 @@ import { anoDoPais, bolsoDoPais, escolaPublica, fatorDaSaudePublica, paisInicial
 import { economiaDoAno, padraoDe, type Ano as AnoEconomico } from './economia.ts';
 import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
 import { anoDasFrentes } from './frente-operar.ts';
-import { anoDoRastro } from './dike.ts';
+import { anoDaPena, anoDoRastro } from './dike.ts';
 import { anoDaCrenca, noticiaDaCrenca } from './doxa.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
 import { anoDoSaber, corpoNaEra } from './eras.ts';
@@ -408,6 +408,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     comRamo(x.e, `${x.e.ano}:domingo`, () => anoDoDomingo(x.e, x.c, () => aleatorio(x.e.rng)));
     comRamo(x.e, `${x.e.ano}:casa`, () => anoDaCasa(x.e, x.c, () => aleatorio(x.e.rng)));
     if ((x.e.entidades['eu']!.n['rastro'] ?? 0) > 0) comRamo(x.e, `${x.e.ano}:rastro`, () => anoDoRastro(x.e, x.c, x.reg));
+    anoDaPena(x.e, x.c);
   },
   // O lugar no país e os marcos do grupo (lugar.ts): a faixa nova, a volta e a queda, com o porquê.
   lugar: (x) => {

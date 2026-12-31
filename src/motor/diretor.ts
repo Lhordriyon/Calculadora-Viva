@@ -10,6 +10,7 @@
  * Um storylet com escolha por ano (o toque é do jogador); agendados e marcos
  * passam na frente; personagens que agem entram na disputa.
  */
+import { NA_PRISAO, SOLTURA } from './dike.ts';
 import { anosParado, comEstadoParado, entradaDe, lerCaminho } from './campos.ts';
 import { causasDe, clausulas, idadeDaCausaMaisRecente } from './condicoes.ts';
 import { respostaDaSucessao } from './sucessao.ts';
@@ -311,7 +312,34 @@ function fila(lista: Storylet[], nome: string, cabe: (s: Storylet) => boolean): 
   return achada;
 }
 
+/**
+ * Lá dentro, o ano é de lá: só chega o que a pena marcou, com a soltura na frente. O resto da agenda espera um ano de
+ * cada vez, e o que esperou demais passa sem quem joga (o casamento do irmão não aguarda a pena acabar).
+ */
+function doAnoNaPrisao(e: EstadoVida, c: Conteudo): Candidato | null {
+  let achou: Candidato | null = null;
+  const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => Number(y.evento === SOLTURA) - Number(x.evento === SOLTURA) || x.ano - y.ano);
+  for (const item of devidos) {
+    const s = c.porId.get(item.evento);
+    const deLa = s?.condicoes?.marcas?.includes(NA_PRISAO) === true;
+    if (s && deLa && !achou && elegivel(s, e, undefined)) {
+      e.agenda.splice(e.agenda.indexOf(item), 1);
+      const causas = causasDe(s.condicoes, e, undefined);
+      if (item.origem !== null) causas.unshift(item.origem);
+      achou = { s, ator: undefined, causa: 'diretor', causas, saliencia: 1, urgente: true };
+    } else if (!s || (deLa && !achou) || atrasoDe(e, item) >= AGON.atrasoQueEncerra) {
+      // A cena de lá que não cabe (a visita de quem já morreu) e a de fora que esperou demais saem da fila.
+      e.agenda.splice(e.agenda.indexOf(item), 1);
+    } else {
+      item.desde ??= item.ano;
+      item.ano = e.ano + 1;
+    }
+  }
+  return achou;
+}
+
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
+  if (e.entidades['eu']?.q[NA_PRISAO]) return doAnoNaPrisao(e, c);
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
   // 0. Quem cumpriu os anos do curso se forma; quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
   //     agenda (metade dos formados levava seis anos, e um terço nunca a via). Acontece uma vez: o resto da fila atrasa um ano só.

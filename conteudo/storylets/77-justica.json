@@ -96,7 +96,13 @@
           "texto": "Você queimou a pasta no quintal, de noite. O vizinho perguntou se era churrasco. Agora são dois crimes, e o segundo tem testemunha.",
           "efeitos": {
             "eu.rastro": 18,
-            "felicidade": -3
+            "felicidade": -3,
+            "agendar": [
+              {
+                "evento": "o_mandado_dos_papeis",
+                "em": [1, 2]
+              }
+            ]
           }
         }
       }

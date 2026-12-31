@@ -147,6 +147,14 @@ async function abrir(browser, { save = null, w = 360, h = 780, k = 1, tema = 'da
     const corpo = cssOriginal.get(url).replace(/font-size:\s*([\d.]+)px/g, (_, n) => `font-size:${(parseFloat(n) * k).toFixed(3)}px`);
     await route.fulfill({ status: 200, contentType: 'text/css; charset=utf-8', body: corpo });
   });
+  // Os momentos grandes tomam a tela inteira e esperam um toque: a régua mede o jogo sem eles e os mede à parte (tarefaMomentos).
+  await ctx.addInitScript(() => {
+    try {
+      localStorage.setItem('trajetoria.momentos', '0');
+    } catch {
+      // Sem armazenamento, os momentos aparecem e a tarefa que tropeçar neles diz.
+    }
+  });
   // O nascimento sorteia a semente com crypto.getRandomValues: uma sequência fixa deixa a vida igual a cada rodada.
   await ctx.addInitScript((semente) => {
     let s = semente;
@@ -1210,6 +1218,58 @@ async function tarefaAbas(browser, c) {
   }
 }
 
+const MOMENTOS = ['casamento', 'prisao', 'fama', 'falencia', 'morte', 'filho:filho', 'formatura', 'luto:mae', 'posse', 'milhao', 'partida', 'aposentadoria'];
+/** Os doze momentos grandes (Carne e Osso, etapa 3), abertos pelo endereço: a tela inteira, a arte, a frase e o botão. */
+async function tarefaMomentos(browser, c) {
+  const { ctx, page, erros } = await abrir(browser, c);
+  const ruins = [];
+  let abertos = 0;
+  let menorArte = 1;
+  try {
+    for (const m of MOMENTOS) {
+      await page.goto(`${URL_BASE}#momento=${m}`, { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      const tela = page.locator('.momento');
+      try {
+        await tela.waitFor({ timeout: 8000 });
+      } catch {
+        ruins.push(`${m}: não abriu`);
+        continue;
+      }
+      await espera(120);
+      const x = await page.evaluate(() => {
+        const r = (s) => document.querySelector(s)?.getBoundingClientRect();
+        const cena = r('.momento-cena');
+        const botao = r('.momento .botao');
+        const tudo = r('.momento');
+        const tela = document.querySelector('.momento-cena canvas');
+        const pintada = (() => {
+          const d = tela.getContext('2d').getImageData(0, 0, tela.width, tela.height).data;
+          const cores = new Set();
+          for (let i = 0; i < d.length; i += 4 * 97) cores.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+          return cores.size;
+        })();
+        const cortados = [...document.querySelectorAll('.momento-texto h2, .momento-texto p, .momento .botao')].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().bottom > innerHeight + 1).map((e) => e.textContent.slice(0, 30));
+        return { arte: cena.height / innerHeight, cheia: tudo.width >= innerWidth - 1 && tudo.height >= innerHeight - 1, botao: botao.height, dentro: botao.bottom <= innerHeight + 1, cortados, pintada, largura: document.documentElement.scrollWidth - innerWidth };
+      });
+      abertos++;
+      menorArte = Math.min(menorArte, x.arte);
+      if (!x.cheia) ruins.push(`${m}: não toma a tela`);
+      if (x.arte < 0.35) ruins.push(`${m}: arte em ${Math.round(x.arte * 100)}%`);
+      if (x.botao < 43.5 || !x.dentro) ruins.push(`${m}: botão ${Math.round(x.botao)} px${x.dentro ? '' : ', fora da tela'}`);
+      if (x.cortados.length) ruins.push(`${m}: cortado «${x.cortados[0]}»`);
+      if (x.pintada < 8) ruins.push(`${m}: cena vazia (${x.pintada} cores)`);
+      if (x.largura > 1) ruins.push(`${m}: ${x.largura} px para o lado`);
+      await page.locator('.momento .botao').click();
+      await espera(80);
+      if (await tela.count()) ruins.push(`${m}: não fecha`);
+    }
+    return { tipo: 'momentos', ...c, rotulo: `momentos ${rotulo(c)}`, erros, abertos, ruins, menorArte };
+  } finally {
+    await ctx.close();
+  }
+}
+
 /**
  * As falhas tratadas (missão Ascensão AAA, I-150): o save que o esquema aceita e o desenho não aguenta, o motor que
  * lança um erro num toque e o armazenamento que recusa gravar. Em nenhuma o jogo fica mudo ou em branco.
@@ -1477,6 +1537,7 @@ function planejar() {
     for (const save of ['grupo', 'pesquisa']) for (const tema of ['dark', 'light']) for (const k of [1, 1.15, 1.45]) tarefa(1, `empresas ${save} k${k} ${tema}`, (b) => tarefaEmpresas(b, { save, w: 360, h: 780, k, tema }));
     for (const folha of ['expansao', 'pais', 'bens']) for (const tema of ['dark', 'light']) for (const k of [1, 1.15, 1.45]) tarefa(1, `abas ${folha} k${k} ${tema}`, (b) => tarefaAbas(b, { save: 'grupo', folha, w: 360, h: 780, k, tema }));
     tarefa(1, 'voltar do sistema', (b) => tarefaVoltar(b, { save: 'real', w: 360, h: 780, k: 1, tema: 'dark' }));
+    for (const [w, h] of [[360, 780], [390, 844]]) for (const k of w === 360 ? [1, 1.15, 1.45] : [1]) for (const tema of ['dark', 'light']) tarefa(1, `momentos ${w} k${k} ${tema}`, (b) => tarefaMomentos(b, { save: 'filhos', w, h, k, tema }));
   }
   if (ativos.has('falhas')) tarefa(3, 'falhas tratadas', (b) => tarefaFalhas(b));
   for (const c of telas.values()) tarefa(1, rotulo(c), (b) => tarefaTela(b, c));
@@ -1740,6 +1801,9 @@ function avaliar(res) {
     criterio(9, 'Expansão, País e Dinheiro: abas que abrem', abas, (x) => x.abas, '≥', 4);
     criterio(9, 'Expansão, País e Dinheiro: elementos fora da largura, em toda aba (dois temas; 1,0, 1,15 e 1,45)', abas, (x) => x.fora.length, '≤', 0, { porque: (x) => x.fora.slice(0, 4).join(', ') });
     criterio(9, 'Expansão, País e Dinheiro: botões com menos de 44 px', abas, (x) => x.pequenos.length, '≤', 0, { porque: (x) => x.pequenos.slice(0, 4).join(', ') });
+    const mom = de('momentos');
+    criterio(9, 'Momentos grandes: os doze abrem (360 × 780 em 1,0, 1,15 e 1,45 e 390 × 844; dois temas)', mom, (x) => x.abertos, '≥', 12);
+    criterio(9, 'Momentos grandes: tela cheia, arte em ≥ 35% da altura, botão ≥ 44 px dentro da tela, nada cortado, fecha no toque', mom, (x) => x.ruins.length, '≤', 0, { porque: (x) => x.ruins.slice(0, 4).join('; ') });
     criterio(9, 'Menu: o título é "Menu"', linhas.filter((x) => x.f === 'menu' && !x.semBotao), (x) => Number(x.tituloMenu === 'Menu'), '≥', 1, { mostrar: (p) => `"${p.m.tituloMenu}"` });
   }
   if (est && ativos.has('estatico')) {

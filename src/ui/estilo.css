@@ -3437,3 +3437,114 @@ button {
 .cartao-evento.apertado .quando {
   display: none;
 }
+
+/* O momento grande: a tela inteira, a cena em cima e uma frase embaixo. */
+.momento {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1a1322;
+  color: #fdf8ec;
+  animation: momento-entra 0.45s ease-out;
+}
+.momento-cena {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.momento-cena .desenho {
+  flex: none;
+  display: block;
+}
+.momento-texto {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+  border-top: 3px solid #f8c747;
+  background: #2f2740;
+}
+.momento-fala {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.momento-fala p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #fdf8ec;
+}
+.momento-fala .momento-quando {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #aeaaba;
+}
+.momento-fala h2 {
+  margin: 0;
+  font-family: var(--titulo, inherit);
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: #f8c747;
+  overflow-wrap: anywhere;
+}
+.momento-texto .botao {
+  min-height: 48px;
+}
+.m-morte .momento-texto,
+.m-luto .momento-texto {
+  border-top-color: #aeaaba;
+}
+.m-morte .momento-fala h2,
+.m-luto .momento-fala h2 {
+  color: #dcd9dc;
+}
+.m-prisao .momento-texto,
+.m-falencia .momento-texto {
+  border-top-color: #cc3a40;
+}
+.m-prisao .momento-fala h2,
+.m-falencia .momento-fala h2 {
+  color: #f0705a;
+}
+@keyframes momento-entra {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .momento {
+    animation: none;
+  }
+}
+.previas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.previas button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+}

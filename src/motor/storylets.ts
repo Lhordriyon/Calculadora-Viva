@@ -3,6 +3,7 @@
  * escolha e apresentação com escolha. Evento, ação e ação de personagem
  * passam todos por aqui.
  */
+import { NA_PRISAO } from './dike.ts';
 import { apurar, cargoDaUrna, chanceDeEleicao, daUrna, inelegivel } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
@@ -157,6 +158,8 @@ export function elegivel(s: Storylet, e: EstadoVida, ator: string | undefined): 
   if (s.idade && (e.idade < s.idade[0] || e.idade > s.idade[1])) return false;
   if (!cabeAqui(s, e) || !jaExiste(e, s)) return false;
   if (s.emCasa && e.entidades['eu']?.q['casa_de_idosos']) return false;
+  // Quem está preso só vive o que é de lá dentro (dike.ts): a ficha do ano, as jogadas e as cenas.
+  if (e.entidades['eu']?.q[NA_PRISAO] && !s.condicoes?.marcas?.includes(NA_PRISAO)) return false;
   if (s.tema && temaRecente(e, s, ator)) return false;
   if (s.epoca && (e.ano < s.epoca[0] || e.ano > s.epoca[1])) return false;
   const vezes = e.vistos[instanciaDe(s, ator)];

@@ -1,0 +1,683 @@
+[
+  {
+    "id": "o_mandado_dos_papeis",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "tensao": 3,
+    "texto": "Seis da manhã, três policiais na porta e o vizinho na janela, de roupão. O delegado leu o mandado devagar, como quem lê cardápio. A pasta que você queimou no quintal tinha cópia no cartório, e o vizinho do churrasco assinou como testemunha.",
+    "resumo": "recebeu a polícia em casa, de manhã cedo",
+    "escolhas": [
+      {
+        "texto": "Estender os pulsos",
+        "resumo": "entregou-se à polícia na porta de casa",
+        "resultado": {
+          "texto": "Deixaram você trocar de camisa. Levaram você devagar pela rua inteira. Na delegacia, tiraram os cadarços do seu sapato. A sentença saiu em quatro meses: três anos, em regime fechado.",
+          "efeitos": {
+            "marcas": [
+              "na_prisao"
+            ],
+            "renda": {
+              "definir": 0
+            },
+            "eu.rastro": -100,
+            "removerMarcas": [
+              "corrupto"
+            ],
+            "agendar": [
+              {
+                "evento": "o_primeiro_dia_la_dentro",
+                "em": 1
+              },
+              {
+                "evento": "dia_de_visita",
+                "em": 2
+              },
+              {
+                "evento": "domingo_sem_visita",
+                "em": 2
+              },
+              {
+                "evento": "a_porta_abre",
+                "em": 3
+              }
+            ],
+            "felicidade": -12,
+            "eu.popularidade": -10
+          }
+        }
+      },
+      {
+        "texto": "Pular o muro dos fundos",
+        "resumo": "tentou fugir da polícia pelo muro dos fundos",
+        "teste": {
+          "atributo": "saude",
+          "dificuldade": 60
+        },
+        "sucesso": {
+          "texto": "Três muros, um cachorro e um telhado de zinco. Você agora compra pão de boné, em outro bairro, e atende por um nome que escolheu no caminho.",
+          "efeitos": {
+            "marcas": [
+              "foragido"
+            ],
+            "renda": {
+              "definir": 0
+            },
+            "felicidade": -8,
+            "eu.rastro": 15,
+            "agendar": [
+              {
+                "evento": "o_bone_denunciou",
+                "em": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "O segundo muro era mais alto do que parecia. O policial que ajudou você a descer foi gentil. O juiz, que somou a fuga à pena, não foi: quatro anos.",
+          "efeitos": {
+            "marcas": [
+              "na_prisao"
+            ],
+            "renda": {
+              "definir": 0
+            },
+            "eu.rastro": -100,
+            "removerMarcas": [
+              "corrupto"
+            ],
+            "agendar": [
+              {
+                "evento": "o_primeiro_dia_la_dentro",
+                "em": 1
+              },
+              {
+                "evento": "dia_de_visita",
+                "em": 2
+              },
+              {
+                "evento": "domingo_sem_visita",
+                "em": 2
+              },
+              {
+                "evento": "a_porta_abre",
+                "em": 4
+              }
+            ],
+            "felicidade": -14,
+            "saude": -4,
+            "eu.popularidade": -12
+          }
+        }
+      },
+      {
+        "texto": "Ligar para o advogado caro",
+        "resumo": "pagou caro para tentar responder em liberdade",
+        "condicoes": {
+          "dinheiro": {
+            "min": 60000
+          }
+        },
+        "soSeCabe": true,
+        "efeitos": {
+          "dinheiro": -60000
+        },
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 55
+        },
+        "sucesso": {
+          "texto": "O habeas corpus saiu antes do almoço. Pena convertida: dois anos de serviço num asilo e uma nota de honorários com mais zeros que a acusação.",
+          "efeitos": {
+            "marcas": [
+              "condenado"
+            ],
+            "eu.rastro": -100,
+            "felicidade": -5,
+            "eu.popularidade": -8,
+            "removerMarcas": [
+              "corrupto"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "O advogado chegou de terno claro, falou vinte minutos em latim e perdeu. Cobrou do mesmo jeito. Três anos, em regime fechado.",
+          "efeitos": {
+            "marcas": [
+              "na_prisao"
+            ],
+            "renda": {
+              "definir": 0
+            },
+            "eu.rastro": -100,
+            "removerMarcas": [
+              "corrupto"
+            ],
+            "agendar": [
+              {
+                "evento": "o_primeiro_dia_la_dentro",
+                "em": 1
+              },
+              {
+                "evento": "dia_de_visita",
+                "em": 2
+              },
+              {
+                "evento": "domingo_sem_visita",
+                "em": 2
+              },
+              {
+                "evento": "a_porta_abre",
+                "em": 3
+              }
+            ],
+            "felicidade": -13,
+            "eu.popularidade": -10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_bone_denunciou",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "foragido"
+      ]
+    },
+    "tensao": 3,
+    "texto": "Dois anos comprando pão de boné, na mesma padaria, no mesmo horário. Foi a moça do caixa que estranhou: ninguém usa boné às seis da manhã, todo dia, em dia de chuva. Os policiais esperaram você pagar.",
+    "resumo": "foi encontrad{o|a} pela polícia depois de dois anos fugindo",
+    "escolhas": [
+      {
+        "texto": "Pedir para terminar o café",
+        "resumo": "foi pres{o|a} na padaria, depois de dois anos de fuga",
+        "resultado": {
+          "texto": "Deixaram. Você tomou o pingado devagar, pagou, deixou o troco e o boné no balcão. Com a fuga na conta, a pena ficou em cinco anos.",
+          "efeitos": {
+            "marcas": [
+              "na_prisao"
+            ],
+            "removerMarcas": [
+              "foragido",
+              "corrupto"
+            ],
+            "eu.rastro": -100,
+            "felicidade": -10,
+            "eu.popularidade": -8,
+            "agendar": [
+              {
+                "evento": "o_primeiro_dia_la_dentro",
+                "em": 1
+              },
+              {
+                "evento": "dia_de_visita",
+                "em": 2
+              },
+              {
+                "evento": "domingo_sem_visita",
+                "em": 2
+              },
+              {
+                "evento": "a_porta_abre",
+                "em": 5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Correr pela porta dos fundos",
+        "resumo": "tentou fugir de novo e foi pres{o|a} na rua de trás",
+        "resultado": {
+          "texto": "A porta dos fundos dava num corredor, e o corredor, em outro policial. Ele estava comendo um sonho. Cinco anos, e a padaria ganhou uma história.",
+          "efeitos": {
+            "marcas": [
+              "na_prisao"
+            ],
+            "removerMarcas": [
+              "foragido",
+              "corrupto"
+            ],
+            "eu.rastro": -100,
+            "felicidade": -12,
+            "saude": -2,
+            "eu.popularidade": -10,
+            "agendar": [
+              {
+                "evento": "o_primeiro_dia_la_dentro",
+                "em": 1
+              },
+              {
+                "evento": "dia_de_visita",
+                "em": 2
+              },
+              {
+                "evento": "domingo_sem_visita",
+                "em": 2
+              },
+              {
+                "evento": "a_porta_abre",
+                "em": 5
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_primeiro_dia_la_dentro",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ]
+    },
+    "tensao": 2,
+    "texto": "A cela é para oito e moram quatorze. Seu Nonato, o mais antigo, explicou as regras em um minuto: não se mexe no que é dos outros, não se pergunta por que ninguém veio parar aqui, e a cama de baixo é de quem chegou primeiro.",
+    "resumo": "aprendeu as regras da cela",
+    "escolhas": [
+      {
+        "texto": "Ficar na sua e contar os dias",
+        "resumo": "contou os dias na parede da cela",
+        "resultado": {
+          "texto": "Você riscou a parede com um prego. No sétimo risco, alguém perguntou se era enfeite. Não era, mas ficou sendo.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      },
+      {
+        "texto": "Ensinar seu Nonato a ler",
+        "resumo": "ensinou o companheiro de cela a ler",
+        "resultado": {
+          "texto": "Começaram pelo nome dele. No fim do ano, ele leu a própria sentença em voz alta, devagar, e pediu para você conferir se era aquilo mesmo. Era.",
+          "efeitos": {
+            "inteligencia": 1,
+            "felicidade": 4,
+            "marcas": [
+              "professor_de_cela"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entrar no time do pátio",
+        "resumo": "entrou no time do pátio",
+        "teste": {
+          "atributo": "saude",
+          "dificuldade": 50
+        },
+        "sucesso": {
+          "texto": "Lateral do time da ala B. O juiz é um agente de colete, e mesmo assim ninguém discute impedimento. Você nunca correu tanto na vida.",
+          "efeitos": {
+            "saude": 3,
+            "felicidade": 3
+          }
+        },
+        "fracasso": {
+          "texto": "Na primeira dividida você descobriu que aqui ninguém tira o pé. O enfermeiro disse que em três semanas você volta a pisar.",
+          "efeitos": {
+            "saude": -5,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dia_de_visita",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ],
+      "mae.vivo": true
+    },
+    "tensao": 2,
+    "texto": "Domingo, dia de visita. A fila lá fora começa às cinco da manhã. {mae} veio de roupa clara, como mandam, com um bolo que a revista cortou em doze fatias para olhar por dentro.",
+    "resumo": "recebeu a visita de {mae} na prisão",
+    "escolhas": [
+      {
+        "texto": "Dizer que está tudo bem",
+        "resumo": "disse a {mae} que estava tudo bem lá dentro",
+        "resultado": {
+          "texto": "Você falou do feijão, que nem é tão ruim, e do time do pátio. Do resto não falou. {mae} fingiu que acreditou, e os dois ficaram gratos pelo fingimento.",
+          "efeitos": {
+            "felicidade": 2,
+            "mae.vinculo": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir desculpa, sem explicar",
+        "resumo": "pediu desculpa a {mae} no dia de visita",
+        "resultado": {
+          "texto": "{mae} segurou a sua mão por cima da mesa de cimento até o agente avisar que não pode. Disse que desculpa se pede lá fora, de pé, e que ela espera.",
+          "efeitos": {
+            "felicidade": 4,
+            "mae.vinculo": 8,
+            "mae.magoa": -10
+          }
+        }
+      },
+      {
+        "texto": "Pedir que não venha mais",
+        "resumo": "pediu a {mae} que não voltasse à prisão",
+        "resultado": {
+          "texto": "Você disse que aquilo não era lugar para ela. {mae} guardou o pote vazio na sacola e respondeu que lugar de mãe é ela quem escolhe. No domingo seguinte, estava na fila.",
+          "efeitos": {
+            "felicidade": 1,
+            "mae.vinculo": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "domingo_sem_visita",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ],
+      "mae.vivo": false
+    },
+    "tensao": 2,
+    "texto": "Domingo, dia de visita. O guarda chama os nomes sem pressa, e o seu não está na lista. No pátio, as famílias dos outros dividem bolo em cima de mesas de cimento.",
+    "resumo": "passou o dia de visita sem visita",
+    "escolhas": [
+      {
+        "texto": "Ficar no pátio assim mesmo",
+        "resumo": "ficou no pátio vendo as visitas dos outros",
+        "resultado": {
+          "texto": "Uma senhora que você nunca viu trouxe uma fatia num guardanapo e disse que sobrou. Não tinha sobrado: ela cortou a dela ao meio.",
+          "efeitos": {
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Voltar para a cela e escrever uma carta",
+        "resumo": "escreveu da cela uma carta que não sabia para quem mandar",
+        "resultado": {
+          "texto": "Você escreveu quatro páginas e, na hora do envelope, ficou com a caneta no ar. Guardou a carta dentro do livro. Ainda está lá.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_porta_abre",
+    "apenasAgendado": true,
+    "repetivel": true,
+    "intervalo": 1,
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ]
+    },
+    "tensao": 3,
+    "trechos": {
+      "aula": [
+        {
+          "se": {
+            "marcas": [
+              "professor_de_cela"
+            ]
+          },
+          "texto": " Seu Nonato veio até a grade e leu, sem gaguejar, o seu alvará inteiro."
+        },
+        {
+          "texto": ""
+        }
+      ]
+    },
+    "texto": "Chamaram o seu nome às seis, com \"e os pertences\". Devolveram um embrulho de papel pardo: o relógio parado, a carteira, os cadarços.{aula} O portão é mais barulhento por fora do que por dentro.",
+    "resumo": "saiu da prisão",
+    "escolhas": [
+      {
+        "texto": "Ir a pé, devagar, olhando tudo",
+        "resumo": "saiu da prisão e voltou para casa a pé",
+        "resultado": {
+          "texto": "Você andou onze quarteirões e parou em todas as vitrines. Comprou um pastel e comeu em pé, na calçada, sem ninguém mandar sentar. O troco veio numa nota que você ainda não conhecia.",
+          "efeitos": {
+            "removerMarcas": [
+              "na_prisao"
+            ],
+            "marcas": [
+              "ex_detento"
+            ],
+            "felicidade": 14,
+            "agendar": [
+              {
+                "evento": "a_certidao_na_entrevista",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Procurar trabalho no mesmo dia",
+        "resumo": "saiu da prisão e foi direto procurar trabalho",
+        "resultado": {
+          "texto": "Você entrou em sete lugares com o embrulho na mão. No oitavo, um depósito de bebidas, o dono olhou o embrulho, olhou você e perguntou se dava para começar na segunda.",
+          "efeitos": {
+            "removerMarcas": [
+              "na_prisao"
+            ],
+            "marcas": [
+              "ex_detento"
+            ],
+            "felicidade": 9,
+            "renda": {
+              "definir": 1700
+            },
+            "agendar": [
+              {
+                "evento": "a_certidao_na_entrevista",
+                "em": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Prometer voltar para dar aula",
+        "resumo": "saiu da prisão prometendo voltar como professor",
+        "condicoes": {
+          "marcas": [
+            "professor_de_cela"
+          ]
+        },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Você voltou na quinta seguinte, pela porta da frente, com um crachá de visitante. Seu Nonato estava na primeira carteira, de caderno aberto, e tinha trazido mais dois.",
+          "efeitos": {
+            "removerMarcas": [
+              "na_prisao"
+            ],
+            "marcas": [
+              "ex_detento"
+            ],
+            "felicidade": 16,
+            "inteligencia": 1,
+            "eu.influencia": 1,
+            "agendar": [
+              {
+                "evento": "a_certidao_na_entrevista",
+                "em": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_certidao_na_entrevista",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "ex_detento"
+      ]
+    },
+    "tensao": 2,
+    "texto": "A vaga era boa e a conversa ia bem, até a moça do escritório empurrar um formulário pela mesa: certidão de antecedentes, \"só protocolo\". A caneta dela ficou parada no ar, esperando.",
+    "resumo": "teve de falar da prisão numa entrevista de emprego",
+    "escolhas": [
+      {
+        "texto": "Contar antes que o papel conte",
+        "resumo": "contou da prisão na entrevista, antes de perguntarem",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 52
+        },
+        "sucesso": {
+          "texto": "Você contou em três frases, sem enfeite. Ela ouviu, anotou e disse que na família dela também teve um que saiu no ano passado. Você começa no dia primeiro.",
+          "efeitos": {
+            "felicidade": 8,
+            "renda": {
+              "definir": 3200
+            }
+          }
+        },
+        "fracasso": {
+          "texto": "Você contou em três frases, sem enfeite. Ela agradeceu a sinceridade, com a voz de quem agradece um folheto. Ligaram na sexta para dizer que a vaga tinha sido preenchida.",
+          "efeitos": {
+            "felicidade": -5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que perdeu os documentos",
+        "resumo": "escondeu a prisão numa entrevista de emprego",
+        "resultado": {
+          "texto": "Ganhou trinta dias para trazer a certidão. Foram trinta dias de salário e de susto cada vez que alguém batia na porta da sala. No trigésimo primeiro, você não voltou.",
+          "efeitos": {
+            "dinheiro": 2800,
+            "felicidade": -6
+          }
+        }
+      },
+      {
+        "texto": "Levantar e agradecer o café",
+        "resumo": "desistiu de uma vaga para não mostrar a certidão",
+        "resultado": {
+          "texto": "Na calçada, você amassou o formulário e jogou fora. Depois voltou, catou, alisou no joelho e levou para casa: papel custa.",
+          "efeitos": {
+            "felicidade": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ler_na_cela",
+    "tipo": "acao",
+    "verbo": "estudar",
+    "rotulo": "ler o que tem na cela",
+    "idade": [
+      18,
+      99
+    ],
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ]
+    },
+    "intervalo": 1,
+    "texto": "A biblioteca é um caixote com [um dicionário sem a letra M|três romances de banca e um código penal|uma enciclopédia do volume 4 ao 9]. Você leu tudo, e depois leu de novo.",
+    "resumo": "leu todos os livros do caixote da prisão",
+    "efeitos": {
+      "inteligencia": 1.5,
+      "felicidade": 1
+    }
+  },
+  {
+    "id": "flexao_no_patio",
+    "tipo": "acao",
+    "verbo": "saude",
+    "rotulo": "malhar no pátio",
+    "idade": [
+      18,
+      99
+    ],
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ]
+    },
+    "intervalo": 1,
+    "texto": "Duas horas de sol por dia. Você [fez barra no travessão do gol|correu em volta da quadra até perder a conta|fez flexão com um galão de água nas costas], e pela primeira vez em anos dormiu cansad{o|a} do corpo, não da cabeça.",
+    "resumo": "malhou no pátio da prisão",
+    "efeitos": {
+      "saude": 2,
+      "felicidade": 1
+    }
+  },
+  {
+    "id": "cozinha_da_ala",
+    "tipo": "acao",
+    "verbo": "trabalhar",
+    "rotulo": "trabalhar na cozinha",
+    "idade": [
+      18,
+      99
+    ],
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ]
+    },
+    "intervalo": 1,
+    "texto": "Quatrocentas marmitas antes das onze. Você [descascou batata até sonhar com batata|aprendeu a temperar feijão para quatrocentos|virou o responsável pelo arroz, cargo de confiança]. Cada três dias de trabalho descontam um da pena, e pagam um pouco.",
+    "resumo": "trabalhou na cozinha da prisão",
+    "efeitos": {
+      "dinheiro": 900,
+      "felicidade": 1,
+      "saude": -0.5
+    }
+  },
+  {
+    "id": "carta_da_cela",
+    "tipo": "acao",
+    "verbo": "familia",
+    "rotulo": "escrever para casa",
+    "idade": [
+      18,
+      99
+    ],
+    "onde": "qualquer",
+    "condicoes": {
+      "marcas": [
+        "na_prisao"
+      ],
+      "mae.vivo": true
+    },
+    "intervalo": 1,
+    "texto": "Você escreveu para {mae} em papel de caderno, [com letra de forma, para ela ler sem óculos|contando só as partes que dão para contar|e desenhou a planta da cela no verso]. A resposta veio em doze dias, com cheiro de casa.",
+    "resumo": "escreveu da prisão para {mae}",
+    "efeitos": {
+      "felicidade": 2,
+      "mae.vinculo": 4
+    }
+  }
+]

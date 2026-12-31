@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Carne e Osso, etapa 3 · 31/12/2026
+
+- Doze momentos grandes em tela cheia, com cena animada e o rosto de quem joga: casamento, filho, formatura, posse, fama, primeiro milhão, partida, aposentadoria, falência, prisão, luto e morte. Saem da diferença entre a vida de antes e a de depois de cada passo; o motor não sabe deles.
+- A prisão de verdade: a marca `na_prisao`, o mandado de quem queima os papéis da intimação, a fuga, a cela (só chega o que é de lá dentro, e a ficha do ano só tem o que se faz lá), a soltura marcada por causa (e remarcada pelo motor se a agenda a perder) e a certidão na entrevista. O golpe que falha leva à cela.
+- Novidades com prévia de nove momentos com o rosto de quem joga.
+- A régua da tela mede os doze momentos (tela cheia, arte em pelo menos 35% da altura, botão de 44 px dentro da tela, nada cortado).
+- O bicho adotado na vida adulta grava a marca que as cenas do bicho pedem; antes de 1955, quem procura emprego leva carta de recomendação.
+
 ## Carne e Osso, etapa 2 · 31/12/2026
 
 - **Época** (`epoca.ts`): as onze épocas do jogo (cinco de antes de 2026 e seis de depois) com aparelho, luz, céu, calçada e veículo próprios; antes de 1930, oito lugares de trabalho mudam (`lugares.ts › deAntes`).

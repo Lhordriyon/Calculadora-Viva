@@ -97,7 +97,7 @@
         "fracasso": {
           "texto": "Um capitão avisou o governo duas horas antes. Os tanques nem saíram do quartel, e você foi pres{o|a} de farda, ao vivo, na frente das câmeras que tinha convocado.",
           "resumo": "tentou um golpe de Estado e foi pres{o|a}",
-          "efeitos": { "marcas": ["golpista", "condenado"], "eu.influencia": -35, "eu.popularidade": -20, "eu.fama": 15, "felicidade": -15 }
+          "efeitos": { "marcas": ["golpista", "condenado", "na_prisao"], "renda": { "definir": 0 }, "eu.influencia": -35, "eu.popularidade": -20, "eu.fama": 15, "felicidade": -15, "agendar": [{ "evento": "o_primeiro_dia_la_dentro", "em": 1 }, { "evento": "dia_de_visita", "em": 2 }, { "evento": "domingo_sem_visita", "em": 2 }, { "evento": "a_porta_abre", "em": 5 }] }
         }
       },
       {
@@ -121,7 +121,7 @@
         "fracasso": {
           "texto": "Os generais pegaram o dinheiro e entregaram você. A operação da Polícia Federal teve nome de constelação e helicóptero na porta de casa.",
           "resumo": "financiou um golpe que deu errado e foi pres{o|a}",
-          "efeitos": { "marcas": ["golpista", "condenado"], "eu.influencia": -35, "eu.popularidade": -25, "eu.fama": 15, "felicidade": -15 }
+          "efeitos": { "marcas": ["golpista", "condenado", "na_prisao"], "renda": { "definir": 0 }, "eu.influencia": -35, "eu.popularidade": -25, "eu.fama": 15, "felicidade": -15, "agendar": [{ "evento": "o_primeiro_dia_la_dentro", "em": 1 }, { "evento": "dia_de_visita", "em": 2 }, { "evento": "domingo_sem_visita", "em": 2 }, { "evento": "a_porta_abre", "em": 5 }] }
         }
       },
       {
