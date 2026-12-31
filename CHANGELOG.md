@@ -4,6 +4,17 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O envelope da quadra · 31/12/2026
+
+Um fato tem fonte, versões e quem ouviu cada uma (I-556 a I-558).
+
+- **As versões** (`versoes.ts`, segredo `historia`): a história repassada chega a quem está na mesa, e a correção só a quem a recebe. Quem não estava guarda a versão antiga, e a colega nova não herda nenhuma. Cinco cenas em `88-versoes.json`.
+- **A recusa encerra:** quem disse não ao pedido de desculpas sai das ações de pedir perdão e de fazer as pazes. Se voltar, é a pessoa que procura.
+- **A crise do casamento** (I-556): fingir que está tudo bem traz `a_gaveta_vazia` de 2 a 4 anos depois, e na terapia quem decide é o par, pelo que há entre vocês, não uma moeda de 60%.
+- **O primeiro amor** (I-558): aos 16 e 17, a chance de alguém aparecer vai de 12% para 30% por ano. A mediana do primeiro namoro cai de 25 para 22 anos.
+
+---
+
 ## O par, o recurso e o voto · 31/12/2026
 
 Três contas que o jogo passa a fazer de verdade (I-552 a I-555).

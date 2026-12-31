@@ -13,6 +13,7 @@ import { pesosDoPerfil, realocar } from './carteira.ts';
 import { comprarPorEfeito, venderParteDosTitulos } from './tesouro.ts';
 import { motivoParaNaoOperarBem, operarBem } from './bens.ts';
 import { acertarDotacao, fundarIlha } from './coroa.ts';
+import { corrigir, espalhar } from './versoes.ts';
 import { compromissosCom, quemFechava, defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
 import { abrirCompromisso, fecharCompromisso, responderAEquipe } from './compromissos.ts';
 import { negociarVotos, votosParaMaioria } from './controle.ts';
@@ -323,6 +324,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     partir(e, 'colega', reg);
   }
   if (ef.prometer) abrirCompromisso(e, reg, ef.prometer.trato, ef.prometer.com ?? ator ?? '', ef.prometer.anos, origem);
+  if (ef.espalhar) (ctx.textos ??= {})['ouviram'] = espalhar(e, reg, ef.espalhar, origem);
+  if (ef.corrigir) (ctx.textos ??= {})['correcao'] = corrigir(e, reg, ef.corrigir === 'ator' ? ator : undefined);
   if (ef.equipe) responderAEquipe(e, reg, ef.equipe, origem);
   if (ef.pares) mexerNosPares(e, reg, ef.pares.faz, ef.pares.prometidos);
   if (ef.votos) {

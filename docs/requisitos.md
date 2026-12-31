@@ -271,3 +271,6 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | A conversa de sair de casa vem no ano em que é marcada | agente (31/12, I-551) | uma vida em cada cinco casava ou passava dos 30 com ela na fila |
 | A remessa que deixaria menos de três meses de folha na subsidiária fica no papel até o conselho fiscal decidir; o prazo vencido mantém o dinheiro onde estava; da empresa para a conta de quem joga e da controladora para baixo, nada muda | dono (31/12, a ordem) e agente (os números, I-553) | quem decide o recurso não pode ser quem deu a ordem, e silêncio não é assinatura |
 | A conta da maioria mora num arquivo só (`votos.ts`), em 10.000 votos, e empate não é maioria | dono (31/12, a ordem, I-554) | uma segunda conta na tela acabaria dizendo outro número |
+| A correção de uma história só muda quem a recebeu; quem não recebeu guarda a versão antiga, e quem chega na vaga não ouviu nenhuma | dono (31/12, a ordem, I-557) | corrigir à distância apagaria o custo de ter repassado |
+| Quem recusa o pedido de desculpas encerra o assunto: o jogo não oferece de novo, e só a pessoa pode voltar | dono (31/12, a ordem, I-557) | insistir até a pessoa ceder não é perdão |
+| Aos 16 e 17 anos, a chance de alguém aparecer é de 30% por ano | agente (31/12, I-558) | o primeiro namoro caía aos 25, na mediana, e quase nunca acabava |

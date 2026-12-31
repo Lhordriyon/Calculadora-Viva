@@ -186,6 +186,10 @@ const EFEITOS_FIXOS = {
   cumprir: z.enum(['feito', 'recusado']).optional(),
   /** Quem aprendeu com você passa a ser da sua vida, se houver lugar de amigo (compromissos.ts). */
   virarAmigo: z.literal(true).optional(),
+  /** Quem joga repete uma história sobre esta pessoa a quem está por perto (versoes.ts); o texto diz a quem em {ouviram}. */
+  espalhar: z.enum(['amigo']).optional(),
+  /** A correção vai a quem ouviu, ou só à pessoa da cena (versoes.ts); o texto diz a quem chegou em {correcao}. */
+  corrigir: z.enum(['todos', 'ator']).optional(),
   /** A resposta à proposta da equipe pela empresa (compromissos.ts): mexe na relação com quem aprendeu a fechar com você; quem vendeu traz essa pessoa para a vida. */
   equipe: z.enum(['vendeu', 'preterida', 'ouvida']).optional(),
   /** O estoque da oficina de Odete (pares.ts): contar o que há, completar os lados, entregar, trocar um par ou devolver a venda; `prometidos` é o que se disse que ia. */

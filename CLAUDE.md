@@ -144,6 +144,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   carteira.ts          investimentos por classe, mercado do ano, perfil, operações da folha Dinheiro
   empresa.ts           o grupo de quem joga (até 60 empresas): abrir, crescer, retirar, aportar, vender, comprar a concorrente (o controle, sem fundir; o Cade), fundir, bolsa (emitir, recomprar, a oferta hostil e a oferta contra quem perdeu a maioria), a mesa de quem manda, quebrar
   votos.ts             a conta dos votos: o que comprar ou cancelar um lote faz com a sua parte, o menor lote que dá a maioria, o preço e quem autoriza (a folha, o conselho e a cena usam a mesma)
+  versoes.ts           o que se conta de alguém: quem ouviu cada versão, quem recebeu a correção e quem guarda a antiga
   recursos.ts          o recurso: a remessa que descobre a folha da subsidiária espera o conselho fiscal, e o prazo vencido não assina
   pares.ts             o estoque da oficina por modelo, número e lado; a troca não é venda
   societario.ts        a empresa como pessoa jurídica: o número permanente, a dona e a sócia, a parte efetiva, nenhum ciclo, os dividendos que sobem pela propriedade, a holding, a diluição pelo aporte e as participações que sobem quando a dona sai

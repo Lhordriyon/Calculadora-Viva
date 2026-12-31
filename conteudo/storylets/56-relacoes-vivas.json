@@ -34,7 +34,7 @@
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "amor", "filho"],
     "preferir": "+ator.magoa",
     "idade": [10, 110],
-    "condicoes": { "ator.magoa": { "min": 20 } },
+    "condicoes": { "semMarcas": ["ator.encerrou"], "ator.magoa": { "min": 20 } },
     "intervalo": 1,
     "trechos": {
       "ouviu_e": [{ "se": { "marcas": ["ator.mora_longe"] }, "texto": "{ator} ouviu até o fim e ficou na linha mais um tempo" }, { "texto": "{ator} ouviu até o fim e te abraçou" }],
@@ -356,7 +356,7 @@
     "rotulo": "as pazes com {ator}",
     "ator": ["mae", "pai", "avo", "amigo", "irmao", "amor", "filho"],
     "idade": [14, 110],
-    "condicoes": { "marcas": ["ator.rompido"] },
+    "condicoes": { "marcas": ["ator.rompido"], "semMarcas": ["ator.encerrou"] },
     "intervalo": 2,
     "texto": "Você foi atrás de {ator} [com um bolo|com uma carta escrita à mão|sem avisar, na porta de casa|com um primo de mediador] para tentar fazer as pazes.",
     "resumo": "tentou fazer as pazes com {ator}",

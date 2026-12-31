@@ -559,6 +559,7 @@
   {
     "id": "separacao",
     "onde": "qualquer",
+    "ator": ["amor"],
     "idade": [28, 70],
     "peso": 6900,
     "condicoes": { "marcas": ["casado", "namoro"], "marcaHa": [{ "marca": "casado", "min": 4 }] },
@@ -569,14 +570,14 @@
         "texto": "Terapia de casal",
         "resumo": "tentou terapia de casal com {amor}",
         "efeitos": { "dinheiro": -3000 },
-        "teste": { "chance": 0.6 },
+        "teste": { "decide": "chance", "ajuste": 0.6 },
         "sucesso": {
-          "texto": "Vocês reaprenderam a conversar. E a rir das mesmas coisas.",
+          "texto": "{amor} quis tentar, {porque}. Vocês reaprenderam a conversar. E a rir das mesmas coisas.",
           "resumo": "salvou o casamento com {amor} na terapia",
-          "efeitos": { "felicidade": 5 }
+          "efeitos": { "felicidade": 5, "ator.vinculo": 10, "ator.magoa": -10 }
         },
         "fracasso": {
-          "texto": "A terapeuta foi gentil: alguns finais são começos.",
+          "texto": "{amor} foi às quatro sessões e, na última, disse que não voltava, {porque}. A terapeuta foi gentil: alguns finais são começos.",
           "resumo": "se separou de {amor} depois da terapia",
           "efeitos": { "felicidade": -5, "removerMarcas": ["casado", "namoro"], "marcas": ["separado"] }
         }
@@ -599,7 +600,51 @@
         "resumo": "fingiu que o casamento ia bem",
         "resultado": {
           "texto": "Vocês continuaram junt{nos:os|as}, cada {nos:um|uma} no seu celular, cada {nos:um|uma} no seu lado da cama.",
-          "efeitos": { "felicidade": -5 }
+          "efeitos": { "felicidade": -5, "ator.vinculo": -8, "ator.magoa": 6, "agendar": [{ "evento": "a_gaveta_vazia", "em": [2, 4], "sobre": "amor" }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_gaveta_vazia",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "ator": ["amor"],
+    "condicoes": { "marcas": ["casado", "namoro"] },
+    "texto": "Você foi guardar as meias e a gaveta de {ator} estava vazia. {ator:Ele|Ela} estava na cozinha, de sapato. “Faz {faz} que eu espero você tocar no assunto”, disse. “Vou passar um tempo fora.”",
+    "resumo": "achou vazia a gaveta de {ator}",
+    "escolhas": [
+      {
+        "texto": "Pedir para {ator} ficar e, dessa vez, falar",
+        "resumo": "pediu a {ator} para ficar, e falou",
+        "teste": { "decide": "chance" },
+        "sucesso": {
+          "texto": "{ator} ouviu até o fim e ficou, {porque}. As meias passaram uma semana numa sacola, ao lado da cama. No domingo, voltaram para a gaveta.",
+          "resumo": "falou o que calava, e {ator} ficou",
+          "efeitos": { "ator.vinculo": 12, "ator.magoa": -12, "felicidade": 4 }
+        },
+        "fracasso": {
+          "texto": "Você falou tudo o que devia ter falado antes. {ator} chorou, concordou com cada palavra e foi, {porque}.",
+          "resumo": "falou tarde, e {ator} foi embora",
+          "efeitos": { "felicidade": -6, "removerMarcas": ["casado", "namoro"], "marcas": ["separado"] }
+        }
+      },
+      {
+        "texto": "Concordar que acabou",
+        "resumo": "se separou de {ator}, sem briga",
+        "resultado": {
+          "texto": "Você ajudou a levar a sacola, que estava leve demais para tantos anos. No portão, {ator} devolveu a chave na sua mão, e não no gancho.",
+          "efeitos": { "felicidade": -3, "removerMarcas": ["casado", "namoro"], "marcas": ["separado"] }
+        }
+      },
+      {
+        "texto": "Fechar a gaveta, sem dizer nada",
+        "resumo": "viu a gaveta vazia e não disse nada",
+        "resultado": {
+          "texto": "Você fechou a gaveta e guardou as suas meias na de cima. Ouviu o portão. A água do café, que {ator} tinha posto no fogo, ainda fervia.",
+          "resumo": "calou, e {ator} foi embora",
+          "efeitos": { "felicidade": -7, "ator.magoa": 12, "removerMarcas": ["casado", "namoro"], "marcas": ["separado"] }
         }
       }
     ]

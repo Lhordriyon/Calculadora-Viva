@@ -1108,8 +1108,8 @@ function maisUmDaEpoca(e: EstadoVida, c: Conteudo, amor: Entidade, namoro: Quali
 
 /** O casamento também esfria: a conversa séria vem do que há entre vocês, com o casamento de causa (I-540). */
 function casamentoEmCrise(e: EstadoVida, c: Conteudo, casado: Qualidade, amor: Entidade): void {
-  if (e.idade < 28 || e.idade > 70 || e.idade - casado.idade < 4 || amor.q['doente'] || e.vistos['separacao'] || !c.porId.has('separacao') || e.agenda.some((a) => a.evento === 'separacao')) return;
-  if (aleatorio(e.rng) < chanceDeCriseNoCasamento(amor.n['vinculo'] ?? 60, amor.n['magoa'] ?? 0)) e.agenda.push({ evento: 'separacao', ano: e.ano, origem: casado.causa });
+  if (e.idade < 28 || e.idade > 70 || e.idade - casado.idade < 4 || amor.q['doente'] || e.vistos['separacao#amor'] || !c.porId.has('separacao') || e.agenda.some((a) => a.evento === 'separacao')) return;
+  if (aleatorio(e.rng) < chanceDeCriseNoCasamento(amor.n['vinculo'] ?? 60, amor.n['magoa'] ?? 0)) e.agenda.push({ evento: 'separacao', ano: e.ano, origem: casado.causa, ator: 'amor' });
 }
 
 /** O outro caminho do namoro: quem gosta de você há dois anos ou mais pergunta se vocês vão casar, uma vez (I-540). */
