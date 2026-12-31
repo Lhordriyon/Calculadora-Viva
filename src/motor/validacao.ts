@@ -863,6 +863,7 @@ function verificarTextos(
   if (blocos.some((b) => b.efeitos.fecharEmpresa)) extras.add('sobra');
   if (blocos.some((b) => b.efeitos.recomprar || b.efeitos.votos)) extras.add('custo');
   if (blocos.some((b) => b.efeitos.pagar)) extras.add('pagou');
+  if (blocos.some((b) => b.efeitos.guardarDomingo)) extras.add('quem_veio');
   if (blocos.some((b) => b.efeitos.dividirACasa)) extras.add('divide');
   if (blocos.some((b) => b.efeitos.espalhar)) extras.add('ouviram');
   if (blocos.some((b) => b.efeitos.corrigir)) extras.add('correcao');

@@ -29,6 +29,7 @@ import { resgatarDe } from './economia.ts';
 import { lugarAoNascer, MARCOS_DO_GRUPO } from './lugar.ts';
 import { agendarLuto } from './luto.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada } from './livro.ts';
+import { domingoQueFica } from './domingo.ts';
 import { PASTA_DO_SONHO, qualidadeDoProjeto } from './projetos.ts';
 import { criarPersonagem, nomeLivre, novaEntidade, registrarPessoas, reservarNomes } from './pessoas.ts';
 import { gostoSorteado } from './origem.ts';
@@ -803,7 +804,13 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     // A pasta do sonho: no primeiro ano, quem herdou acha as anotações de quem veio antes (uma cena, não uma linha).
     e.agenda.push({ evento: PASTA_DO_SONHO, ano: e.ano, origem: abertura.id });
   }
-  const herdouSonho = sonhoHerdado ? ` E deixou um sonho para você terminar: ${sonhoHerdado.objetivo}.` : '';
+  // O domingo que virou tradição não era só de quem morreu (domingo.ts): quem vinha continua com ele.
+  const domingo = domingoQueFica(antiga, comoPersonagem);
+  if (domingo) {
+    definirTexto(e, daAbertura, 'eu', 'domingo', domingo);
+    for (const q of ['guarda_o_domingo', 'domingo_tradicao']) ganhar(e, daAbertura, 'eu', q, abertura.id);
+  }
+  const herdouSonho = `${sonhoHerdado ? ` E deixou um sonho para você terminar: ${sonhoHerdado.objetivo}.` : ''}${domingo ? ' Os domingos continuam guardados: a lista de quem traz o quê está com você.' : ''}`;
   const memoria = lembranca && neto ? ` Ficou na família ${lembranca.objeto} da infância de ${neto.nome}.` : '';
   abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${oficio}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${memoria}${herdouSonho}${ondeMora ? ` ${ondeMora}` : ''} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
   abertura.resumo = espolio.deixou >= 1 ? `herdou ${formatarDinheiro(espolio.deixou)} da família` : 'começou sem herança';

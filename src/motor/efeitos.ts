@@ -15,6 +15,7 @@ import { motivoParaNaoOperarBem, operarBem } from './bens.ts';
 import { acertarDotacao, fundarIlha } from './coroa.ts';
 import { corrigir, espalhar } from './versoes.ts';
 import { dividirACasa } from './portas.ts';
+import { fecharDomingo, guardarDomingo } from './domingo.ts';
 import { compromissosCom, quemFechava, defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
 import { abrirCompromisso, fecharCompromisso, responderAEquipe } from './compromissos.ts';
 import { negociarVotos, votosParaMaioria } from './controle.ts';
@@ -325,6 +326,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     partir(e, 'colega', reg);
   }
   if (ef.prometer) abrirCompromisso(e, reg, ef.prometer.trato, ef.prometer.com ?? ator ?? '', ef.prometer.anos, origem);
+  if (ef.guardarDomingo) (ctx.textos ??= {})['quem_veio'] = guardarDomingo(e, c, reg, ef.guardarDomingo, ator, origem);
+  if (ef.fecharDomingo) fecharDomingo(e, reg);
   if (ef.dividirACasa) (ctx.textos ??= {})['divide'] = dividirACasa(e, reg, origem) || 'amigos';
   if (ef.espalhar) (ctx.textos ??= {})['ouviram'] = espalhar(e, reg, ef.espalhar, origem);
   if (ef.corrigir) (ctx.textos ??= {})['correcao'] = corrigir(e, reg, ef.corrigir === 'ator' ? ator : undefined);

@@ -1,0 +1,288 @@
+[
+  {
+    "id": "o_domingo_livre",
+    "perto": true,
+    "onde": "qualquer",
+    "tipo": "npc",
+    "ator": [
+      "amor",
+      "filho",
+      "amigo",
+      "irmao"
+    ],
+    "idade": [
+      19,
+      78
+    ],
+    "peso": 900,
+    "condicoes": {
+      "ator.idade": {
+        "min": 6
+      },
+      "ator.vinculo": {
+        "min": 45
+      },
+      "semMarcas": [
+        "guarda_o_domingo",
+        "ator.mora_longe",
+        "ator.rompido"
+      ]
+    },
+    "trechos": {
+      "aquilo": [
+        {
+          "se": {
+            "ator.chama_para": "esporte"
+          },
+          "texto": "a quadra vazia, uma bola murcha e um placar que ninguém soube dizer"
+        },
+        {
+          "se": {
+            "ator.chama_para": "arte"
+          },
+          "texto": "tinta na mesa da cozinha, jornal embaixo e um cachorro azul que era para ser cavalo"
+        },
+        {
+          "texto": "servir o almoço da casa de idosos da rua de trás, em que {ator} ganhou no dominó"
+        }
+      ]
+    },
+    "texto": "O domingo passado não tinha nada marcado, e acabou sendo {aquilo}. Hoje {ator} perguntou se dava para repetir na semana que vem. Perguntou como quem não quer nada.",
+    "resumo": "ouviu {ator} pedir para repetir um domingo",
+    "escolhas": [
+      {
+        "texto": "Guardar todo domingo para isso",
+        "resumo": "guardou os domingos para o que {ator} pediu",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você riscou os domingos no calendário da geladeira, até dezembro. Já vieram: {quem_veio}.",
+          "efeitos": {
+            "guardarDomingo": "dele",
+            "felicidade": 2,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Guardar o domingo, mas para descansar",
+        "resumo": "guardou os domingos para descansar",
+        "resultado": {
+          "texto": "Rede, rádio baixo e nenhum relógio na mesa. O combinado é não combinar nada. Já vieram: {quem_veio}.",
+          "efeitos": {
+            "guardarDomingo": "descanso",
+            "felicidade": 2,
+            "ator.vinculo": 2,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Deixar os domingos soltos",
+        "resumo": "preferiu não prometer os domingos a ninguém",
+        "resultado": {
+          "texto": "Você disse que ia ver. {ator} disse que tudo bem, e estava mesmo: no domingo seguinte, cada um dormiu até tarde.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_patrocinio_do_domingo",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "vence": 3,
+    "condicoes": {
+      "marcas": [
+        "guarda_o_domingo"
+      ]
+    },
+    "valores": {
+      "oferta": 6000
+    },
+    "trechos": {
+      "dia": [
+        {
+          "se": {
+            "eu.domingo": "esporte"
+          },
+          "texto": "ver vocês na quadra"
+        },
+        {
+          "se": {
+            "eu.domingo": "arte"
+          },
+          "texto": "ver as pinturas secando no varal"
+        },
+        {
+          "se": {
+            "eu.domingo": "voluntariado"
+          },
+          "texto": "ver a fila do almoço de domingo"
+        },
+        {
+          "texto": "passar na frente da casa e ouvir vocês rindo"
+        }
+      ]
+    },
+    "texto": "O dono da loja da esquina gostou de {dia}. Oferece {oferta} para pôr uma faixa da loja atrás de vocês e filmar dois domingos por mês. \"Vocês nem vão notar\", disse.",
+    "resumo": "recebeu uma oferta para patrocinar o domingo",
+    "escolhas": [
+      {
+        "texto": "Dizer que o domingo não está à venda",
+        "resumo": "recusou dinheiro para pôr uma faixa no domingo",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele guardou o cartão e perguntou se podia vir sem a faixa. Podia. No domingo seguinte, trouxe um bolo da mãe dele e não filmou nada.",
+          "efeitos": {
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Aceitar a faixa",
+        "resumo": "aceitou uma faixa de loja no domingo",
+        "resultado": {
+          "texto": "O dinheiro entrou na terça. No domingo, alguém pediu para repetir a risada, porque a primeira tinha saído tremida.",
+          "efeitos": {
+            "dinheiro": 6000,
+            "marcas": [
+              "domingo_com_faixa"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "quem_chamou_foi_outro",
+    "perto": true,
+    "onde": "qualquer",
+    "ator": [
+      "amor",
+      "filho",
+      "irmao",
+      "amigo"
+    ],
+    "apenasAgendado": true,
+    "vence": 3,
+    "condicoes": {
+      "marcas": [
+        "guarda_o_domingo",
+        "ator.no_domingo"
+      ]
+    },
+    "trechos": {
+      "faixa": [
+        {
+          "se": {
+            "marcas": [
+              "domingo_com_faixa"
+            ]
+          },
+          "texto": " A faixa da loja tinha ficado dobrada no armário, e ninguém foi buscar."
+        },
+        {
+          "texto": ""
+        }
+      ]
+    },
+    "texto": "Domingo, você acordou com febre e não avisou ninguém. Às dez, ouviu a porta: {ator} já tinha chamado todo mundo, com a lista de quem traz o quê.{faixa} Pela primeira vez, o domingo de vocês começou sem você.",
+    "resumo": "viu {ator} chamar todo mundo para o domingo",
+    "escolhas": [
+      {
+        "texto": "Ir de cobertor, só para olhar",
+        "resumo": "foi de cobertor ver o domingo que {ator} chamou",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você ficou na cadeira do canto, de cobertor e chá. Ninguém perguntou como fazia. {ator} já sabia, e fez diferente.",
+          "efeitos": {
+            "marcas": [
+              "domingo_tradicao"
+            ],
+            "removerMarcas": [
+              "domingo_com_faixa"
+            ],
+            "felicidade": 4,
+            "ator.vinculo": 5
+          }
+        }
+      },
+      {
+        "texto": "Ficar na cama e ouvir de longe",
+        "resumo": "ouviu da cama o domingo que {ator} chamou",
+        "resultado": {
+          "texto": "Deu para ouvir tudo pela janela. No fim, {ator} deixou um prato coberto na sua porta e um bilhete: \"semana que vem é na minha vez\".",
+          "efeitos": {
+            "marcas": [
+              "domingo_tradicao"
+            ],
+            "removerMarcas": [
+              "domingo_com_faixa"
+            ],
+            "felicidade": 3,
+            "ator.confianca": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_que_vinha",
+    "onde": "qualquer",
+    "ator": [
+      "amor",
+      "filho",
+      "irmao",
+      "amigo"
+    ],
+    "apenasAgendado": true,
+    "vence": 2,
+    "condicoes": {
+      "marcas": [
+        "guarda_o_domingo"
+      ]
+    },
+    "trechos": {
+      "era": [
+        {
+          "se": {
+            "marcas": [
+              "domingo_tradicao"
+            ]
+          },
+          "texto": "Era a última pessoa que ainda vinha, e já tinha chamado os outros tantas vezes quanto você."
+        },
+        {
+          "texto": "Era a última pessoa que ainda vinha."
+        }
+      ]
+    },
+    "texto": "{ator} avisou que não vem mais aos domingos. Não foi briga: a semana {ator:dele|dela} mudou, e a sua também. {era} O calendário da geladeira continua riscado até dezembro.",
+    "resumo": "ouviu que {ator} não viria mais aos domingos",
+    "escolhas": [
+      {
+        "texto": "Tirar os riscos do calendário",
+        "resumo": "encerrou os domingos guardados, sem dívida com ninguém",
+        "resultado": {
+          "texto": "Você apagou os riscos com a borracha do lápis. Foram bons domingos. Nenhum precisa ser devolvido.",
+          "efeitos": {
+            "fecharDomingo": true,
+            "ator.vinculo": 1
+          }
+        }
+      },
+      {
+        "texto": "Continuar, nem que seja só você",
+        "resumo": "continuou com os domingos, mesmo sem companhia",
+        "resultado": {
+          "texto": "No domingo seguinte você foi, na mesma hora. Era outro silêncio. Não era ruim.",
+          "efeitos": {
+            "felicidade": 0.5
+          }
+        }
+      }
+    ]
+  }
+]

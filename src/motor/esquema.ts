@@ -186,6 +186,10 @@ const EFEITOS_FIXOS = {
   cumprir: z.enum(['feito', 'recusado']).optional(),
   /** Quem aprendeu com você passa a ser da sua vida, se houver lugar de amigo (compromissos.ts). */
   virarAmigo: z.literal(true).optional(),
+  /** Guardar o domingo (domingo.ts): para o que a pessoa da cena chamou, ou para descansar; o texto diz quem veio em {quem_veio}. */
+  guardarDomingo: z.enum(['dele', 'descanso']).optional(),
+  /** O domingo guardado acaba, sem dívida com ninguém. */
+  fecharDomingo: z.literal(true).optional(),
   /** Dividir o aluguel com o amigo, se ele aceita (portas.ts); o texto diz o nome dele em {divide}, ou "amigos". */
   dividirACasa: z.literal(true).optional(),
   /** Quem joga repete uma história sobre esta pessoa a quem está por perto (versoes.ts); o texto diz a quem em {ouviram}. */
