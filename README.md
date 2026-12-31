@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20voc%C3%AA%20escolheu%20volta-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1676-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Vidas%20mais%20diferentes-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1696-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,25 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## Vidas mais diferentes · 31/12/2026
+
+Contei como terminam as vidas do jogo. Muita gente namorava e quase ninguém casava. E quem não estudava virava quase sempre a mesma pessoa.
+
+**O que chegou**
+
+- **Dez ofícios de muita gente.** Doméstica, auxiliar administrativo, caixa, caminhoneiro, motorista de ônibus, gari, costureira, cuidador, agente de saúde e feirante. Cada um tem um aperto que é só dele, e a resposta volta anos depois.
+- **O primeiro emprego não é mais sempre o escritório.** São treze portas, e o texto fala da que abriu para você.
+- **O amor pergunta.** Quem está junto há dois anos ou mais pode ouvir o pedido, e você pode pedir quando quiser. Antes, casar dependia de sorte ou de declarar um plano.
+- **O casamento também entra em crise,** pelo que há entre vocês dois, e não por sorteio.
+- **Pedir desculpas de novo ajuda.** Antes, cada tentativa piorava a seguinte. Mágoa grande continua difícil.
+- **Menos toque à toa.** Quando um botão só tem uma coisa para fazer, ele diz qual é e faz.
+- **Mais histórias que juntam peças da sua vida:** o que você fez, o que o mundo vive e o que alguém pede.
+- **Causas falsas consertadas.** O emprego que você perdeu aos 26 não explica mais o salário dos 40, e o paciente famoso do veterinário agora é um gato.
+
+**O que não chegou:** as 64 profissões ainda não têm todas a mesma quantidade de história.
+
+**Para testar:** escolha "o que aparecer" no primeiro emprego. E namore dois anos.
 
 ## O que você escolheu volta · 31/12/2026
 

@@ -4,6 +4,19 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Vidas mais diferentes · 31/12/2026
+
+Mais variedade com os motores que já existem (I-537 a I-541).
+
+- **Dez profissões** (`mundo.json › carreiras`, `75-oficios-da-rua.json`): vinte cenas, cada dilema com a continuação dele. A primeira carteira assinada sorteia treze portas, e o trecho que fala da profissão se decide depois do efeito (`storylets.ts › trechosDoOficio`).
+- **O casamento é uma regra** (`familia.ts › querCasar`, `casamentoEmCrise`): a pergunta vem pela idade, pelo tempo e pelo vínculo; a crise, pelo vínculo e pela mágoa. Pedir em casamento não exige mais um plano.
+- **O perdão** (`decisao.ts`): insistir amolece e a distância pesa menos. O túnel passou a contar o pedido de verdade, e não a cena da receita.
+- **O verbo de uma ação só** (`Palco.tsx`) age num toque e diz o que faz. A conta de toques do túnel segue a tela: a folha aberta conta uma vez por ano.
+- **As cenas montadas** (`demiurgo.json`) ganham peso, sem mudar nenhuma peça.
+- **A subida explicada pelo emprego** (`lugar.ts`) só conta enquanto ele durou.
+
+---
+
 ## O que você escolheu volta · 31/12/2026
 
 As cinco frentes da vida comum (cidade, outro país, carreira, faculdade e velhice): só o que faltava, com 24 cenas de consequência (I-530 a I-532).
