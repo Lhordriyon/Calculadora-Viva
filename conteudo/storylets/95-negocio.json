@@ -6,7 +6,13 @@
     "repetivel": true,
     "intervalo": 4,
     "condicoes": { "empresa.ocupacao": { "min": 1.15 }, "empresa.obra": { "max": 0 } },
-    "texto": "A fila de quem espera {empresa:pelo|pela} {empresa} passou de três meses: a procura chegou a {empresa.demanda} por ano, e a equipe já trabalha no limite. O gerente de operações entrou na sua sala com uma planta de ampliação e um sorriso de quem já sabe a resposta.",
+    "trechos": {
+      "planta": [
+        { "se": { "empresa.demanda": { "max": 1000000 } }, "texto": "Quem trabalha com você desenhou num guardanapo onde caberia mais gente, e deixou ao lado do caixa." },
+        { "texto": "O gerente de operações entrou na sua sala com uma planta de ampliação e um sorriso de quem já sabe a resposta." }
+      ]
+    },
+    "texto": "A fila de quem espera {empresa:pelo|pela} {empresa} passou de três meses: a procura chegou a {empresa.demanda} por ano, e a equipe já trabalha no limite. {planta}",
     "resumo": "viu a fila de pedidos {empresa:do|da} {empresa} passar de três meses",
     "escolhas": [
       {

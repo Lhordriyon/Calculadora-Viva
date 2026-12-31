@@ -11,6 +11,7 @@ Cada pessoa da casa responde por si (I-560).
 - **As portas** (`portas.ts`, campo `porta`): cuidado, privacidade ou endereço, pelo jeito e pelo corpo de cada um. O convite e a mudança de cidade passam por `decidir`, e sem o sim a pessoa não vai.
 - **A casa dividida** (`divide_a_casa`): o amigo paga a parte dele enquanto mora; quem sai encerra a conta futura, sem mexer no que já foi pago. Três cenas em `89-portas.json`.
 - **A prévia da mudança** (`Cidade.tsx`): mostra quem não vai e por quê.
+- **A lojinha não tem gerente de operações** (I-569): a cena da fila de pedidos fala do tamanho do negócio que você tem.
 
 ---
 

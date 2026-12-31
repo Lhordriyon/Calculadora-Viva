@@ -42,7 +42,7 @@
       },
       {
         "texto": "Indicar {ator} no seu lugar",
-        "resumo": "indicou {ator.quem} para a vaga de chefe",
+        "resumo": "indicou {ator} para a vaga de chefe",
         "costume": "presente",
         "resultado": {
           "texto": "Você disse o nome {ator:dele|dela} antes de pensar duas vezes. Na segunda, {ator} mudou de mesa e levou a sua caneca, por engano ou de lembrança.",
