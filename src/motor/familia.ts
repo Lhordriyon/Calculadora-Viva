@@ -74,6 +74,8 @@ import {
   PERDA_DO_PATRIMONIO,
   VINCULO_DA_VONTADE,
   chanceDeAmor,
+  chanceDeCriseNoCasamento,
+  chanceDeQuererCasar,
   chanceDoNamoroEsfriar,
   chanceDoenca,
   derivaDaPessoa,
@@ -1101,6 +1103,22 @@ function maisUmDaEpoca(e: EstadoVida, c: Conteudo, amor: Entidade, namoro: Quali
   return true;
 }
 
+/** O casamento também esfria: a conversa séria vem do que há entre vocês, com o casamento de causa (I-540). */
+function casamentoEmCrise(e: EstadoVida, c: Conteudo, casado: Qualidade, amor: Entidade): void {
+  if (e.idade < 28 || e.idade > 70 || e.idade - casado.idade < 4 || amor.q['doente'] || e.vistos['separacao'] || !c.porId.has('separacao') || e.agenda.some((a) => a.evento === 'separacao')) return;
+  if (aleatorio(e.rng) < chanceDeCriseNoCasamento(amor.n['vinculo'] ?? 60, amor.n['magoa'] ?? 0)) e.agenda.push({ evento: 'separacao', ano: e.ano, origem: casado.causa });
+}
+
+/** O outro caminho do namoro: quem gosta de você há dois anos ou mais pergunta se vocês vão casar, uma vez (I-540). */
+function querCasar(e: EstadoVida, c: Conteudo, namoro: Qualidade, amor: Entidade): boolean {
+  if (!c.porId.has('amor_quer_casar') || e.idade < 21 || e.idade > 75 || e.ano - (amor.nascimento ?? e.ano) < 20 || amor.q['quer_casar'] || amor.q['rompido']) return false;
+  if (e.agenda.some((a) => a.evento === 'amor_quer_casar')) return true;
+  if (e.idade - namoro.idade < 2 || (e.vistos['amor_quer_casar#amor']?.at(-1) ?? -1) >= namoro.idade) return false;
+  if (aleatorio(e.rng) >= chanceDeQuererCasar(e.idade) * Math.min(1.3, (amor.n['vinculo'] ?? 60) / 60)) return false;
+  e.agenda.push({ evento: 'amor_quer_casar', ano: e.ano, origem: namoro.causa, ator: 'amor' });
+  return true;
+}
+
 /**
  * O namoro que não virou casamento esfria: a chance cresce na juventude e com o vínculo baixo, e a regra agenda o
  * storylet "namoro_esfriou" com o começo do namoro como causa. O fim é escolha de quem joga (terminar, salvar, deixar
@@ -1109,7 +1127,10 @@ function maisUmDaEpoca(e: EstadoVida, c: Conteudo, amor: Entidade, namoro: Quali
 function namoroEsfria(e: EstadoVida, c: Conteudo, namoro: Qualidade): void {
   const eu = e.entidades['eu']!;
   const amor = e.entidades['amor'];
-  if ((eu.q['casado']?.v ?? 0) > 0 || !amor || amor.vivo === false || e.idade - namoro.idade < 1) return;
+  if (!amor || amor.vivo === false) return;
+  if ((eu.q['casado']?.v ?? 0) > 0) return casamentoEmCrise(e, c, eu.q['casado']!, amor);
+  if (e.idade - namoro.idade < 1) return;
+  if (querCasar(e, c, namoro, amor)) return;
   if (!c.porId.has('namoro_esfriou') || e.agenda.some((a) => a.evento === 'namoro_esfriou')) return;
   const chance = chanceDoNamoroEsfriar(e.idade) * Math.max(0.3, 1.4 - (amor.n['vinculo'] ?? 60) / 100);
   if (aleatorio(e.rng) < chance) e.agenda.push({ evento: 'namoro_esfriou', ano: e.ano, origem: namoro.causa, ator: 'amor' });

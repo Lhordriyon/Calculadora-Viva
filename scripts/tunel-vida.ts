@@ -29,7 +29,7 @@ import { motivoParaNaoOperar, operar, perfilDe } from '../src/motor/carteira.ts'
 import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
 import { conferirEstado, folgaDoDinheiro } from '../src/motor/invariantes.ts';
 import type { EscolhaOrigem } from '../src/motor/origem.ts';
-import { jaAgiu } from '../src/motor/acoes.ts';
+import { acoesDoVerbo, jaAgiu } from '../src/motor/acoes.ts';
 import { lembrarVida, novaMemoria } from '../src/motor/memoria.ts';
 import { comVocacao, decidir, decidirAcao, decidirDinheiro, type Estrategia } from '../src/motor/robos.ts';
 import { aleatorio, criarRng, misturar, type Rng } from '../src/motor/rng.ts';
@@ -220,6 +220,18 @@ function anotarPais(e: EstadoVida, p: PaisDaVida): void {
   }
 }
 
+/** A folha em que cada ordem mora (App.tsx); `null` é a que se dá da tela do ano, num toque. */
+function folhaDaOrdem(tipo: string): string | null {
+  if (tipo === 'responder') return null;
+  if (['candidatar', 'candidatarCargo', 'mudar_cidade'].includes(tipo)) return 'carreira';
+  if (['comecar_projeto', 'desistir_projeto'].includes(tipo)) return 'planos';
+  if (['politica', 'diplomacia', 'sistema', 'paz', 'coroa'].includes(tipo)) return 'pais';
+  if (['testamento', 'cuidar'].includes(tipo)) return 'familia';
+  if (tipo === 'horizonte') return 'horizontes';
+  if (tipo === 'frente') return 'expansao';
+  return 'dinheiro';
+}
+
 /** Joga uma vida já começada até o fim, como a interface: dinheiro (sem gastar a ficha), a ficha do ano e as escolhas. */
 export function viver(c: Conteudo, e: EstadoVida, estrategia: Estrategia, robo: Rng, memoria: MemoriaJogador | undefined): Omit<Jogada, 'e' | 'ms' | 'riquezaOrigem'> {
   let toques = 0;
@@ -247,17 +259,26 @@ export function viver(c: Conteudo, e: EstadoVida, estrategia: Estrategia, robo: 
       toques++;
       continue;
     }
-    // Mexer no dinheiro, comprar, tentar vaga, se candidatar: abrir a folha, escolher e confirmar (três toques por operação).
+    // Mexer no dinheiro, comprar, tentar vaga, se candidatar: abrir a folha (uma vez no ano: ela fica aberta entre uma
+    // ordem e outra, e só a jogada a fecha), escolher e confirmar.
+    let aberta: string | null = null;
     for (const op of decidirDinheiro(estrategia, e, c, robo)) {
       if (motivoParaNaoOperar(e, c, op) !== null) continue;
       operar(e, c, op);
       operacoes++;
-      toques += 3;
+      const folha = folhaDaOrdem(op.tipo);
+      const gestos = folha === null || op.tipo === 'comecar_projeto' ? 1 : 2; // começar um plano é tocar nele, sem confirmar
+      toques += folha === null || folha === aberta ? gestos : gestos + 1;
+      aberta = op.tipo === 'jogada' ? null : folha;
     }
-    // Cada ação são dois toques (o verbo e a ação na lista); se sobra ficha, o +1 ano é mais um.
+    // Cada ação são dois toques (o verbo e a ação na lista), ou um, quando o verbo só tem uma e o botão já diz qual (I-539);
+    // se sobra ficha, o +1 ano é mais um.
     for (let a = decidirAcao(estrategia, e, c, robo); a && e.vivo && !e.pendente; a = jaAgiu(e) ? null : decidirAcao(estrategia, e, c, robo)) {
+      const t = performance.now();
+      const uma = acoesDoVerbo(e, c, a.verbo).length === 1;
+      msDaConferencia += performance.now() - t;
       agir(e, c, a.verbo, a.escolha);
-      toques += 2;
+      toques += uma ? 1 : 2;
     }
     if (e.vivo && !e.pendente) {
       if (!jaAgiu(e)) toques++;

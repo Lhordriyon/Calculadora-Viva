@@ -92,7 +92,7 @@
     "tipo": "npc",
     "ator": ["amor"],
     "idade": [21, 75],
-    "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "namoro", "min": 3 }], "semMarcas": ["casado", "ator.quer_casar", "ator.rompido"] },
+    "condicoes": { "marcas": ["namoro"], "marcaHa": [{ "marca": "namoro", "min": 2 }], "semMarcas": ["casado", "ator.quer_casar", "ator.rompido"] },
     "tensao": 2,
     "trechos": {
       "festa": [

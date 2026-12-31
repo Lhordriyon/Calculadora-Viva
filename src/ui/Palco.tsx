@@ -178,7 +178,8 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                 </>
               )}
             </p>
-            {/* O verbo é um botão curto; tocar abre a lista das ações dele (o ponto marca o que é novo).
+            {/* O verbo é um botão curto; tocar abre a lista das ações dele (o ponto marca o que é novo). Com uma ação só, a
+                lista não decidia nada: o botão já diz qual é, e um toque faz (I-539).
                 O ícone só aparece quando cabe sem cortar o nome. */}
             <div class="verbos">
               {acoes.map((a) => (
@@ -189,11 +190,18 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                   style={{ '--cor': COR_DO_VERBO[a.verbo] }}
                   onClick={() => {
                     if (cedo()) return;
-                    setAberto(a.verbo);
+                    if (a.opcoes.length > 1) return setAberto(a.verbo);
+                    mudouEm.current = performance.now();
+                    aoAgir(a.verbo, { id: a.s.id, ator: a.ator });
                   }}
                 >
                   <Icone nome={ICONE_DO_VERBO[a.verbo]} tamanho={20} classe="ico" />
-                  <b>{NOMES_VERBO[a.verbo]}</b>
+                  {a.opcoes.length === 1 ? (
+                    <b class="acao-direta">
+                      {a.rotulo}
+                      {a.dica && <small class="dica">{a.dica}</small>}
+                    </b>
+                  ) : <b>{NOMES_VERBO[a.verbo]}</b>}
                   {a.opcoes.some((o) => o.novo) && (
                     <span class="ponto-novo">
                       <span class="so-leitor">, tem novidade</span>

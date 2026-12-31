@@ -933,12 +933,14 @@ async function tarefaDuploVerbos(browser, c) {
       const nome = ((await verbos.nth(i).textContent()) || '').trim().slice(0, 20);
       const pt = await centro(verbos.nth(i));
       const antes = await estado(page);
+      // O botão que já diz a ação faz num toque: às cegas, ali, é o segundo toque fazer outra.
+      const direto = (await verbos.nth(i).locator('.acao-direta').count()) ? 1 : 0;
       await page.touchscreen.tap(pt[0], pt[1]);
       await espera(120);
       await page.touchscreen.tap(pt[0], pt[1]);
       await espera(400);
       const depois = await estado(page);
-      res.push({ verbo: nome, agiu: depois.entradas !== antes.entradas || depois.anos !== antes.anos || depois.idade !== antes.idade });
+      res.push({ verbo: nome, agiu: depois.entradas > antes.entradas + direto || depois.anos !== antes.anos || depois.idade !== antes.idade });
     } finally {
       await ctx.close();
     }

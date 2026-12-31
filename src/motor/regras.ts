@@ -591,6 +591,17 @@ export function chanceDeAmor(idade: number): number {
   return 0.035;
 }
 /**
+ * Chance por ano de o par perguntar se vocês vão casar, depois de dois anos de namoro, antes do vínculo (I-540). Sem
+ * ela, a pergunta disputava o ano com centenas de cenas, e 16% das vidas casavam.
+ */
+export function chanceDeQuererCasar(idade: number): number {
+  return idade < 23 ? 0.05 : idade < 45 ? 0.2 : idade < 65 ? 0.1 : 0.04;
+}
+/** Chance por ano de um casamento de quatro anos ou mais entrar em crise: quase nada para quem se gosta, muito para quem guarda mágoa (I-540). */
+export function chanceDeCriseNoCasamento(vinculo: number, magoa: number): number {
+  return 0.006 + 0.05 * Math.max(0, 1 - vinculo / 75) + 0.03 * Math.min(1, magoa / 30);
+}
+/**
  * Chance por ano de um namoro sem casamento esfriar, pela idade (o namoro de adolescente dura pouco), antes do vínculo:
  * com o vínculo de quem acabou de chegar (70), vale 70% disso; com 40, inteira.
  */
