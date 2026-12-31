@@ -40,14 +40,14 @@
           "se": {
             "ator.chama_para": "arte"
           },
-          "texto": "tinta na mesa da cozinha, jornal embaixo e um cachorro azul que era para ser cavalo"
+          "texto": "tinta na mesa da cozinha e um cachorro azul que era para ser cavalo"
         },
         {
           "texto": "servir o almoço da casa de idosos da rua de trás, em que {ator} ganhou no dominó"
         }
       ]
     },
-    "texto": "O domingo passado não tinha nada marcado, e acabou sendo {aquilo}. Hoje {ator} perguntou se dava para repetir na semana que vem. Perguntou como quem não quer nada.",
+    "texto": "O domingo passado não tinha nada marcado, e acabou sendo {aquilo}. Hoje {ator} perguntou, como quem não quer nada, se dava para repetir.",
     "resumo": "ouviu {ator} pedir para repetir um domingo",
     "escolhas": [
       {
@@ -252,14 +252,14 @@
               "domingo_tradicao"
             ]
           },
-          "texto": "Era a última pessoa que ainda vinha, e já tinha chamado os outros tantas vezes quanto você."
+          "texto": "Era a última pessoa que vinha, e chamava os outros tanto quanto você."
         },
         {
           "texto": "Era a última pessoa que ainda vinha."
         }
       ]
     },
-    "texto": "{ator} avisou que não vem mais aos domingos. Não foi briga: a semana {ator:dele|dela} mudou, e a sua também. {era} O calendário da geladeira continua riscado até dezembro.",
+    "texto": "{ator} avisou que não vem mais aos domingos. Não foi briga: a semana {ator:dele|dela} mudou, e a sua também. {era} O calendário segue riscado até dezembro.",
     "resumo": "ouviu que {ator} não viria mais aos domingos",
     "escolhas": [
       {
