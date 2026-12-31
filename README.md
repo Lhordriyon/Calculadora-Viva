@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20envelope%20da%20quadra-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1714-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20casa%20de%20portas%20diferentes-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1717-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,21 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## A casa de portas diferentes · 31/12/2026
+
+A mala da sua mãe está na sala. O quarto está pronto. Falta ela querer.
+
+**O que chegou**
+
+- **Ninguém se muda sem dizer sim.** Quem mora com você tem um jeito de morar: uns pedem cuidado, outros uma porta que feche, outros o endereço onde a vida deles está. Convidar é perguntar, e a resposta vem com o porquê.
+- **Mudar de cidade é de cada um.** Antes de você confirmar a mudança, a folha diz quem vai junto, quem fica e por que motivo.
+- **Dividir o aluguel tem nome.** Sair de casa com amigos agora é com o seu amigo. A porta do quarto, o barulho e a pia são dele também.
+- **Quem sai não leva nem devolve o passado.** Quando alguém vai embora, a parte dele na conta acaba dali para a frente. O que já foi pago fica pago.
+
+**O que não chegou:** escolher o quarto de cada um numa planta. A casa vive nas histórias, não numa tela de gestão.
+
+**Para testar:** aos 18 ou 20 e poucos, escolha dividir apartamento com amigos. Mais tarde, convide a sua mãe para morar com você.
 
 ## O envelope da quadra · 31/12/2026
 
@@ -44,7 +59,7 @@ Cento e dois pés de sapato são quantos pares? Depende de quantos são do pé d
 
 **O que não chegou:** o recurso vale só da subsidiária para a empresa que a controla. Da sua empresa para a sua conta, nada mudou.
 
-**Para testar:** tenha uma holding e uma subsidiária, e tente mandar para cima todo o caixa da subsidiária.
+**Para testar:** com uma holding e uma subsidiária, abra Dinheiro › Empresas › A estrutura do grupo e mande para cima todo o caixa da subsidiária.
 
 ## A chave no seu bolso · 31/12/2026
 
@@ -56,9 +71,9 @@ A chave do trabalho está com você, e a sua mãe estreia no coral em quarenta m
 - **Quem pode dizer não, diz.** O colega aceita ou recusa pelo que há entre vocês. E, se alguém ainda não sabe fechar a casa, o jogo diz por quê.
 - **A promessa é da pessoa.** Trocar de chefe não apaga a noite que você deve ao colega. Pedir demissão leva a chave embora, mas não a dívida.
 - **O reencontro, anos depois, é o que aconteceu.** Quem você ensinou pode ter ficado, ido para o concorrente, mudado de cidade ou morrido. Se você não ensinou, a história é essa. Só pergunta do coral quem soube dele.
-- **Sair de casa voltou a ser uma conversa.** Uma vida em cada três deixava a casa dos pais sem ninguém comentar. Agora são duas em cada dez, em geral de quem casou ou comprou a própria casa antes.
+- **Sair de casa voltou a ser uma conversa.** Muita gente deixava a casa dos pais sem ninguém comentar. Na conta de 10.000 vidas, a conversa passou de 38% para 51% delas. Quem casa ou compra casa cedo continua saindo sem ela.
 
-**O que não chegou:** a noite do coral é para quem trabalha num lugar com porta para fechar, tem a mãe por perto e não tem carro. Aparece em uma de cada seis vidas.
+**O que não chegou:** a noite do coral é rara. Ela pede um trabalho com porta para fechar, a mãe por perto e nenhum carro, e veio em 4% das 10.000 vidas da prova. E os finais diferentes continuam no mesmo lugar: 892 em cada mil.
 
 **Para testar:** trabalhe numa loja, escola ou oficina, sem carro, com a mãe na mesma cidade.
 

@@ -4,6 +4,16 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A casa de portas diferentes · 31/12/2026
+
+Cada pessoa da casa responde por si (I-560).
+
+- **As portas** (`portas.ts`, campo `porta`): cuidado, privacidade ou endereço, pelo jeito e pelo corpo de cada um. O convite e a mudança de cidade passam por `decidir`, e sem o sim a pessoa não vai.
+- **A casa dividida** (`divide_a_casa`): o amigo paga a parte dele enquanto mora; quem sai encerra a conta futura, sem mexer no que já foi pago. Três cenas em `89-portas.json`.
+- **A prévia da mudança** (`Cidade.tsx`): mostra quem não vai e por quê.
+
+---
+
 ## O envelope da quadra · 31/12/2026
 
 Um fato tem fonte, versões e quem ouviu cada uma (I-556 a I-558).
@@ -20,6 +30,8 @@ Um fato tem fonte, versões e quem ouviu cada uma (I-556 a I-558).
 Três contas que o jogo passa a fazer de verdade (I-552 a I-555).
 
 - **O estoque por modelo, número e lado** (`pares.ts`, entidade `lote`): um par são dois lados do mesmo modelo e número; a troca repõe o par sem contar outra venda. Duas cenas em `87-par-e-voto.json`.
+- **O save do império** (`compacto.ts`): o dicionário do livro numera os nomes pelo uso, e a vida de quem tem muitas empresas ocupa de 3% a 4% menos. Save antigo abre igual.
+- **O nome de quem era** (`pessoas.ts › nomeNaEpoca`, I-564): a ficha de vínculo e de mágoa diz o nome de quem estava ali na época, e não o de quem veio depois. A faculdade a distância e a conversa de sair de casa param de dizer o que não cabe.
 - **O recurso** (`recursos.ts`, entidade `rec`): a remessa de quem joga que deixa menos de três meses de folha na subsidiária fica no papel. O conselho fiscal assina se o ano cobriu a folha, nega se a empresa perdeu dinheiro, e o prazo de dois anos vence sem assinar. A folha e a estrutura do ano saem de uma conta só (`negocio.ts › folhaDoAno`), que o conselho também usa.
 - **Os votos** (`votos.ts`): a conta da maioria é a mesma na folha, no conselho e na cena; autorização, ações à venda e caixa são conferidos nesta ordem, antes de qualquer pagamento.
 - **Os trinta dias** (`92-empresa.json › proposta_de_compra`): a equipe compra 51% pelo preço justo, e quem jogava fica com 49%.
@@ -32,8 +44,9 @@ O que se promete a uma pessoa, e o que é da casa (I-546 a I-551).
 
 - **O compromisso** (`compromissos.ts`, entidade `cmp`): a pessoa (o número que ela já tem), a casa, a entrada que o fez, o prazo e como acabou. Trocar de chefe não o transfere, quem ocupa a vaga não o herda, e ele só nasce da resposta registrada.
 - **A noite do coral** (`86-chave.json`, oito cenas): a conta dos minutos mora no motor e a tela a mostra; de 6 a 12 anos depois, uma de cinco cenas, conforme o que aconteceu com quem você ensinou ou não.
-- **A conversa de sair de casa** vem no ano dela (I-551): 67% → 79% das vidas a ouvem antes dos 32.
+- **A conversa de sair de casa** vem no ano dela (I-551): 38,0% → 51,4% das vidas da prova.
 - **O diretor separa as cenas por tipo uma vez só** (`diretor.ts › fila`, I-549): 5,6% menos conta por vida, em cinco rodadas alternadas, com as 150 vidas idênticas.
+- **A prova:** 10.000 vidas nas 11 etapas, na primeira. A noite do coral vem em 4,3% das vidas. Assinaturas 895 → 892 por mil e vidas com um ex em 20,4%: as duas metas seguem abertas, e a próxima versão cuida das causas (I-556). Toques 489,4 → 488,9; votos que elegem 21,8% → 22,2%.
 
 ---
 

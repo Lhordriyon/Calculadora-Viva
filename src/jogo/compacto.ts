@@ -10,16 +10,20 @@ import type { EstadoVida, Mudanca } from '../motor/tipos.ts';
 type Curta = (number | string | null)[];
 
 export function compactarVida(vida: EstadoVida): unknown {
-  const nomes: string[] = [];
-  const lugar = new Map<string, number>();
-  const de = (s: string | undefined): number => {
-    if (s === undefined) return 0;
-    const ja = lugar.get(s);
-    if (ja !== undefined) return ja;
-    nomes.push(s);
-    lugar.set(s, nomes.length);
-    return nomes.length;
+  // O nome mais usado ganha o número mais curto: num grupo de muitas empresas, a mesma conta aparece milhares de vezes.
+  const usos = new Map<string, number>();
+  const contar = (s: string | undefined): void => {
+    if (s !== undefined) usos.set(s, (usos.get(s) ?? 0) + 1);
   };
+  for (const h of vida.historico)
+    for (const m of h.mudancas ?? []) {
+      contar(m.c);
+      contar(m.r);
+      contar(m.p);
+    }
+  const nomes = [...usos].sort((a, b) => b[1] - a[1]).map(([nome]) => nome);
+  const lugar = new Map(nomes.map((nome, i) => [nome, i + 1]));
+  const de = (s: string | undefined): number => (s === undefined ? 0 : lugar.get(s)!);
   const curta = (m: Mudanca): Curta => {
     const x: Curta = [de(m.c), m.d ?? null, de(m.r), de(m.p), m.q ?? 0, m.t ?? 0];
     while (x.length > 1 && (x.at(-1) === 0 || x.at(-1) === null) && !(x.length === 2 && x[1] === 0)) x.pop();

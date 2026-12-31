@@ -5,8 +5,8 @@
       18,
       80
     ],
-    "peso": 4900,
-    "texto": "Odete, que faz sapatos no fim da rua, esvaziou a prateleira no balcão: 60 pés esquerdos e 42 direitos, todos do preto da escola, número 36. A escola quer saber hoje quantos pares leva. Ela já somou: 102 pés.",
+    "peso": 14000,
+    "texto": "Odete, sapateira no fim da rua, esvaziou a prateleira no balcão: 60 pés esquerdos e 42 direitos, todos do preto da escola, número 36. Ela somou 102 pés. A escola quer saber hoje quantos pares leva.",
     "resumo": "ajudou Odete a contar os pés de sapato da escola",
     "escolhas": [
       {
@@ -215,7 +215,7 @@
         }
       ]
     },
-    "texto": "Os trinta dias venceram. {quem} Com um empréstimo do banco, compram 51% d{empresa:o|a} {empresa} pelo preço justo, sem prêmio, e você fica com 49%. O grupo de fora ainda quer tudo, pagando um pouco menos do que oferecia.",
+    "texto": "Os trinta dias venceram. {quem} Querem 51% d{empresa:o|a} {empresa} pelo preço justo, com empréstimo do banco, e você fica com 49%. O grupo de fora ainda quer tudo, por um pouco menos.",
     "resumo": "ouviu a proposta da equipe pela empresa",
     "escolhas": [
       {
@@ -290,7 +290,7 @@
           "texto": "{eu.quem_fechava}, que dirige a empresa desde a venda, aceita vender umas ações para trocar o telhado de casa, com uma condição: continuar na direção."
         },
         {
-          "texto": "A sócia que dirige a empresa aceita vender algumas das dela, com uma condição: continuar na direção."
+          "texto": "A sócia que dirige a empresa vende algumas das dela, se continuar na direção."
         }
       ],
       "assina": [
