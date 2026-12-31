@@ -32,6 +32,9 @@ Um fato tem fonte, versões e quem ouviu cada uma (I-556 a I-558).
 - **A recusa encerra:** quem disse não ao pedido de desculpas sai das ações de pedir perdão e de fazer as pazes. Se voltar, é a pessoa que procura.
 - **A crise do casamento** (I-556): fingir que está tudo bem traz `a_gaveta_vazia` de 2 a 4 anos depois, e na terapia quem decide é o par, pelo que há entre vocês, não uma moeda de 60%.
 - **O primeiro amor** (I-558): aos 16 e 17, a chance de alguém aparecer vai de 12% para 30% por ano. A mediana do primeiro namoro cai de 25 para 22 anos.
+- **O que ele empurrou** (I-567): o namoro da escola não tira ninguém da casa dos pais em silêncio, e o primeiro encontro cede um ano ao primeiro passo de um sonho. A chance do palco em até três anos vai de 59% para 72%.
+- **A história chega** (I-568): a do envelope aparecia em 0,5% das vidas da amostra e vai a 20%. E o fim do sonho do império deixa de citar a empresa que você já vendeu.
+- **Um mercado só** (I-566): a carteira de quem joga e o caixa que a dupla do valor aplica dividem o mercado uma vez por ano; antes, somavam um pouco mais que ele.
 
 ---
 
@@ -45,6 +48,8 @@ Três contas que o jogo passa a fazer de verdade (I-552 a I-555).
 - **O recurso** (`recursos.ts`, entidade `rec`): a remessa de quem joga que deixa menos de três meses de folha na subsidiária fica no papel. O conselho fiscal assina se o ano cobriu a folha, nega se a empresa perdeu dinheiro, e o prazo de dois anos vence sem assinar. A folha e a estrutura do ano saem de uma conta só (`negocio.ts › folhaDoAno`), que o conselho também usa.
 - **Os votos** (`votos.ts`): a conta da maioria é a mesma na folha, no conselho e na cena; autorização, ações à venda e caixa são conferidos nesta ordem, antes de qualquer pagamento.
 - **Os trinta dias** (`92-empresa.json › proposta_de_compra`): a equipe compra 51% pelo preço justo, e quem jogava fica com 49%.
+- **O link do app** (`android.yml`): a troca do APK apaga o antigo antes de subir o novo, e um erro 500 do GitHub no meio da 1.110 deixou a página sem arquivo. O envio agora tenta até cinco vezes.
+- **A prova, antes e depois:** o maior save da amostra cai de 1.035 para 993 KB e volta ao limite de 1 MB; finais diferentes 892 → 893 por mil vidas (a meta é 918); repetição na 20ª vida 83,4% → 84,0%; vidas com um ex 20,4% → 20,4% (a meta é 25%); tempo de máquina por vida 290 → 285 ms; toques 488,9 → 489,3 (a meta é 480).
 
 ---
 

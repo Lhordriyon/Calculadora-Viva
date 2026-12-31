@@ -1274,7 +1274,10 @@
       "prazo": 40,
       "conquista": {"texto": "O contador ligou às sete da manhã, rindo de nervoso: a empresa passou de cem milhões. Você desligou, olhou a fachada com o seu sobrenome e, por um minuto, não teve reunião nenhuma.", "resumo": "realizou o sonho de construir um império"},
       "nemComecou": "O império ficou num caderno, com o nome da empresa na capa e as folhas em branco. O nome, todo mundo concorda, era ótimo.",
-      "vencido": {"texto": "Quarenta anos construindo, e o império não chegou aos cem milhões. Mas ali em cima da porta continua o seu sobrenome, e tem muita gente que paga o aluguel com o salário que você criou.", "resumo": "viu o sonho do império ficar no meio do caminho"},
+      "vencidoSe": [
+        {"se": {"empresa.valor": true}, "texto": "O prazo passou, e o império não chegou aos cem milhões. Mas ali em cima da porta continua o seu sobrenome, e tem gente que paga o aluguel com o salário que você criou.", "resumo": "viu o sonho do império ficar no meio do caminho"}
+      ],
+      "vencido": {"texto": "O prazo do império passou, e a empresa já não era sua. A placa é outra. No bairro, ainda usam o seu sobrenome para ensinar o caminho a quem é de fora.", "resumo": "viu o sonho do império ficar no meio do caminho"},
       "desistencia": {"texto": "Você desistiu do império. Dormiu oito horas pela primeira vez em anos, e não soube se aquilo era derrota ou sabedoria.", "resumo": "desistiu do sonho de construir um império"}
     },
     {
