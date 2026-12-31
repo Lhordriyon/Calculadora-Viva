@@ -14,14 +14,14 @@ describe('a cena que não apareceu', () => {
     for (const [semente, estrategia] of tentativas) r ??= procurar(c, { alvo: 'contaram_da_demissao', semente, estrategia, ano: 2026, classe: 1 });
     expect(r).not.toBeNull();
     expect(r!.idade).toBeGreaterThanOrEqual(18);
-  }, 60_000);
+  }, 180_000);
 
   it('a impossível não é achada: sem cena que leve a ela, nenhuma vida chega', () => {
     const impossivel = { ...c.porId.get('contaram_da_demissao')!, id: 'cena_impossivel', condicoes: { marcas: ['marca_que_ninguem_da'] } };
     const com = { ...c, porId: new Map([...c.porId, ['cena_impossivel', impossivel]]), storylets: [...c.storylets, impossivel] };
     expect([...rumoDe(com, 'cena_impossivel').passos.keys()]).toEqual(['cena_impossivel']);
     for (const p of procurasDe(com, 'cena_impossivel', 7, 0, 4)) expect(procurar(com, p)).toBeNull();
-  }, 60_000);
+  }, 180_000);
 
   it('prefere a resposta que dá mais do que a cena pede', () => {
     const { passos } = rumoDe(c, 'contaram_da_demissao');

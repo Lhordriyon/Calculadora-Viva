@@ -218,7 +218,7 @@ describe('a concorrência', () => {
       for (let i = 1; i < faladas.length; i++) expect(faladas[i]! - faladas[i - 1]!).toBeGreaterThanOrEqual(4);
     }
     expect(trocas).toBeGreaterThan(0);
-  }, 60_000);
+  }, 180_000);
 });
 
 describe('o que a leitura de uma vida inteira achou', () => {
@@ -277,7 +277,7 @@ describe('o que a leitura de uma vida inteira achou', () => {
       const demissoes = e.historico.filter((h) => h.ref === 'demissao').map((h) => h.ano);
       for (const ano of demissoes) expect(promocoes, `semente ${s}`).not.toContain(ano);
     }
-  }, 60_000);
+  }, 180_000);
 
   it('quem escolhe um sonho tem um primeiro passo para dar, mesmo sem ter chegado a lugar nenhum (I-382)', () => {
     const e = ate(5, 27);

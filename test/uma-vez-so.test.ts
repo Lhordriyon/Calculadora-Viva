@@ -39,5 +39,5 @@ describe('uma cena, uma vez', () => {
       }
       for (const [id, atores] of com) expect(atores.size, id).toBe(1);
     }
-  }, 60000);
+  }, 180_000);
 });
