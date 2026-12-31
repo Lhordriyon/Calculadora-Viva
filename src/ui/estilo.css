@@ -1,14 +1,14 @@
 :root {
   color-scheme: light dark;
   /* Noite e ouro: no claro, papel creme com ouro velho; no escuro, azul-noite com ouro. */
-  --fundo: #f6f2ea;
-  --superficie: #fffdf8;
-  --superficie-2: #eee7d9;
-  --texto: #1d1b17;
-  --texto-suave: #665d4f;
-  --borda: #e2d7c3;
+  --fundo: #f4ead7;
+  --superficie: #fdf8ec;
+  --superficie-2: #eadfc8;
+  --texto: #1a1322;
+  --texto-suave: #594f63;
+  --borda: #c9bba0;
   /* O ouro: --destaque pinta fundos (botão, ponto); --destaque-forte é o ouro de texto, legível na superfície. */
-  --destaque: #d9a321;
+  --destaque: #f8c747;
   --destaque-forte: #855a00;
   --destaque-texto: #1f1604;
   --destaque-suave: #f7eac6;
@@ -21,23 +21,27 @@
   --violeta: #6a4fc9;
   --turquesa: #0f7f72;
   --ruim: #b8322f;
-  --sombra: 0 10px 30px rgb(70 50 20 / 0.14);
-  --raio: 18px;
+  --sombra: 0 4px 0 0 var(--degrau);
+  /* Tudo é reto como o desenho; a moldura e o degrau são os do quadrinho. */
+  --canto: 2px;
+  --moldura: #51486a;
+  --degrau: #b9ab8e;
+  --tinta: #1a1322;
   --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fundo: #0b0f17;
-    --superficie: #121a27;
-    --superficie-2: #1a2434;
-    --texto: #f2eee6;
-    --texto-suave: #9ca7ba;
-    --borda: #263349;
-    --destaque: #e8b84a;
+    --fundo: #1a1322;
+    --superficie: #2f2740;
+    --superficie-2: #3a3150;
+    --texto: #fdf8ec;
+    --texto-suave: #bdb6c9;
+    --borda: #51486a;
+    --destaque: #f8c747;
     --destaque-forte: #f4cd6c;
     --destaque-texto: #1a1204;
-    --destaque-suave: #2e2612;
+    --destaque-suave: #4a3a24;
     --saude: #45d98e;
     --felicidade: #ff9450;
     --inteligencia: #6aa2ff;
@@ -46,8 +50,10 @@
     --vinculo: #f08ac8;
     --violeta: #a594ff;
     --turquesa: #3fd1bf;
-    --ruim: #ff7a72;
-    --sombra: 0 10px 30px rgb(0 0 0 / 0.5);
+    --ruim: #ff8a80;
+    --moldura: #7d7690;
+    --degrau: #0f0b16;
+    --sombra: 0 4px 0 0 var(--degrau);
   }
 }
 
@@ -113,6 +119,7 @@ button {
 .botao {
   display: flex;
   flex-wrap: wrap;
+  align-content: center;
   align-items: center;
   justify-content: center;
   gap: 0 8px;
@@ -120,9 +127,10 @@ button {
   min-height: 52px;
   padding: 12px 18px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--canto);
   font-weight: 700;
   font-size: 18px;
+  box-shadow: 0 4px 0 0 var(--degrau);
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 0.08s ease, background 0.15s ease;
@@ -137,8 +145,11 @@ a.botao {
   text-decoration: none;
 }
 
-.botao:active {
-  transform: scale(0.98);
+.botao:active,
+.verbo:active,
+.opcao:active {
+  transform: translateY(4px);
+  box-shadow: none;
 }
 
 .botao:focus-visible,
@@ -149,8 +160,8 @@ a.botao {
 }
 
 .botao.secundario {
-  border: 1px solid var(--borda);
-  background: var(--superficie-2);
+  border: 3px solid var(--moldura);
+  background: var(--superficie);
   color: var(--texto);
 }
 
@@ -169,7 +180,7 @@ a.botao {
   min-width: 44px;
   min-height: 44px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--canto);
   background: transparent;
   font-size: 22px;
   line-height: 1;
@@ -247,7 +258,7 @@ button {
 .abertura .marca {
   width: 72px;
   height: 72px;
-  border-radius: 16px;
+  border-radius: var(--canto);
 }
 
 /* O nome do jogo como na barra da marca: ouro, espaçado, com o lema embaixo. */
@@ -279,7 +290,7 @@ button {
 
 .abertura .aviso-save {
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--destaque-suave);
   color: var(--texto);
   font-size: 16px;
@@ -292,47 +303,39 @@ button {
 }
 
 .abertura .v-capa {
-  position: relative;
-  isolation: isolate;
   display: grid;
   justify-items: center;
-  align-items: end;
+  align-content: center;
+  gap: 14px;
   flex: 1 0 auto;
   margin: 0 -20px;
-  min-height: clamp(250px, 42dvh, 580px);
-  padding: calc(135px + env(safe-area-inset-top)) 10px 24px;
-  background: #081b25;
+  padding: 0 0 6px;
+  overflow: hidden;
 }
 
-.v-capa img, .v-capa::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.v-capa .desenho {
+  justify-self: center;
+  max-height: 52dvh;
   object-fit: cover;
-  object-position: 50% 34%;
-  z-index: -1;
-}
-
-.v-capa::after {
-  content: '';
-  background: linear-gradient(transparent 54%, #051721aa 76%, #061521 98%);
+  object-position: 50% 100%;
+  border-bottom: 4px solid var(--tinta);
+  box-shadow: 0 4px 0 0 #f8c747;
 }
 
 .v-capa h1 {
-  color: #fff3ce;
+  color: var(--texto);
   text-align: center;
-  letter-spacing: .09em;
+  letter-spacing: 0.09em;
   font-size: clamp(28px, 9vw, 48px);
-  gap: 10px;
-  text-shadow: 0 2px 8px #061521;
+  font-weight: 900;
+  gap: 4px;
 }
 
 .v-capa h1 small {
   font-size: 12px;
   line-height: 1.4;
-  color: #ffd07c;
-  letter-spacing: .2em;
+  color: var(--destaque-forte);
+  letter-spacing: 0.2em;
 }
 
 .consentimento {
@@ -355,7 +358,7 @@ button {
   min-width: 5.5rem;
   padding: 0 0.75rem;
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--canto);
   background: none;
   color: inherit;
   font: inherit;
@@ -377,7 +380,7 @@ button {
 .v-criar { display: flex; align-items: center; gap: 12px; }
 .v-criar .marca { width: 44px; height: 44px; flex-shrink: 0; }
 .v-criar h1 { font-size: 22px; letter-spacing: 0; text-transform: none; }
-.v-barra-caixa { height: 7px; margin: 0 0 12px; border-radius: 6px; background: var(--borda); }
+.v-barra-caixa { height: 7px; margin: 0 0 12px; border-radius: var(--canto); background: var(--borda); }
 .v-barra-caixa i { display: block; height: 100%; border-radius: inherit; background: var(--turquesa); }
 .v-barra-caixa.saida i { background: var(--felicidade); }
 
@@ -409,7 +412,7 @@ button {
   min-height: 44px;
   padding: 8px 14px;
   border: 2px solid var(--borda);
-  border-radius: 99px;
+  border-radius: var(--canto);
   background: var(--superficie);
   font-size: 15px;
   font-weight: 600;
@@ -435,53 +438,259 @@ button {
   max-height: 46dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: calc(2px + env(safe-area-inset-top)) 16px 2px;
-  background: var(--fundo);
-  border-bottom: 1px solid var(--borda);
+  padding: 6px 12px 0;
+  background: var(--superficie);
+  border-top: 3px solid var(--tinta);
 }
 
-/* Durante um evento: só o nome, os botões e o dinheiro, para o cartão do evento ter a tela. */
-.cabecalho.compacto .sub,
-.cabecalho.compacto .selo-pais,
-.cabecalho.compacto .indicadores,
+/* Durante um evento: as quatro barras e o dinheiro (com a letra grande, só o dinheiro). */
 .cabecalho.compacto .saldo .item:not(.dinheiro) {
   display: none;
 }
 
-.cabecalho .topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+@container cabecalho (max-width: 17em) {
+  .cabecalho.compacto .indicadores {
+    display: none;
+  }
 }
 
-/* O nome numa linha só (o sobrenome menor): o que não couber vira reticências, e os botões ficam no lugar. */
-.cabecalho h1 {
-  flex: 1;
+.linha-do-dinheiro {
+  display: flex;
+  align-items: center;
+  gap: 0 12px;
+}
+
+/* A cena: o lugar ao fundo e as pessoas na frente, na parte de cima da tela. A altura cede para a letra grande e para o
+   evento comprido (Palco.tsx), sempre pela parede: o chão e as pessoas ficam presos embaixo. */
+.cena {
+  position: relative;
+  flex: none;
+  height: var(--cena, clamp(27dvh, 100dvh - 32em, 38dvh));
+  container: cena / size;
+  overflow: hidden;
+  background: var(--tinta);
+  font-size: 14px;
+}
+
+.cena.com-evento {
+  height: var(--cena, 38dvh);
+}
+
+.desenho {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.cena-tela {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  max-width: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.rosto {
+  display: block;
+  flex: none;
+}
+
+.rosto,
+.pessoa > .retrato {
+  border: 3px solid var(--tinta);
+  outline: 3px solid #f8c747;
+  outline-offset: -1px;
+}
+
+.rosto.partiu {
+  outline-color: var(--moldura);
+  filter: grayscale(1);
+}
+
+/* O nome e os botões, por cima da parede da cena. */
+.cena .topo {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  left: 10px;
+  right: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.cena .topo > * {
+  pointer-events: auto;
+}
+
+.placa {
   min-width: 0;
+  max-width: 100%;
+  padding: 5px 9px 6px;
+  background: var(--tinta);
+  color: #fdf8ec;
+  box-shadow: 0 3px 0 0 #51486a;
+}
+
+/* O nome numa linha só: o que não couber vira reticências, e os botões ficam no lugar. */
+.placa h1 {
   margin: 0;
   overflow: hidden;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.cabecalho h1 .sobrenome {
-  color: var(--texto-suave);
-  font-size: 16px;
+.placa .sobrenome {
+  font-size: 14px;
   font-weight: 600;
+  opacity: 0.8;
+}
+
+.placa .sub {
+  margin: 0;
+  color: #dcd9dc;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.placa .titulo-nobre {
+  color: #f8c747;
+}
+
+.botoes-topo {
+  display: grid;
+  grid-template-columns: 44px 44px;
+  gap: 7px 6px;
+  flex: none;
+  margin-left: auto;
 }
 
 .botoes-topo .icone {
-  color: var(--texto);
+  display: grid;
+  place-items: center;
+  background: var(--tinta);
+  color: #f8c747;
+  box-shadow: 0 3px 0 0 #51486a;
 }
 
-.cabecalho .sub {
-  margin: -2px 0 0;
-  color: var(--texto-suave);
-  font-size: 13px;
+.botoes-topo .icone:active,
+.abas-da-cena button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Com a letra grande ou a cena baixa, o alto fica numa linha só: o retrato com a idade, o nome e três botões (a carteira abre pelo
+   dinheiro, logo abaixo). */
+.idade-curta {
+  display: none;
+}
+
+@container cena (max-width: 20em) or (max-height: 16.5em) {
+  .placa {
+    padding: 0 6px;
+  }
+
+  .placa h1 {
+    font-size: 16px;
+    line-height: 44px;
+  }
+
+  .placa .sub,
+  .placa .sobrenome,
+  .botoes-topo .da-carteira {
+    display: none;
+  }
+
+  .idade-curta {
+    display: block;
+    z-index: 1;
+    align-self: flex-end;
+    margin: 0 -5px 0 -26px;
+    padding: 0 3px;
+    background: var(--tinta);
+    color: #f8c747;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .botoes-topo {
+    grid-template-columns: repeat(3, 44px);
+  }
+
+  .cena .topo .rosto {
+    height: 44px;
+    overflow: hidden;
+  }
+
+  .cena .topo .retrato {
+    margin-top: -13px;
+  }
+}
+
+/* Olhar a casa, a rua ou o trabalho: a régua embaixo da cena é baixa, o alvo do toque sobe até 44 px. */
+.cena.com-abas .cena-tela {
+  bottom: 1.8em;
+}
+
+.abas-da-cena {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  gap: 3px;
+}
+
+.abas-da-cena button {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.abas-da-cena span {
+  flex: 1;
+  height: 1.8em;
+  border-top: 3px solid var(--tinta);
+  background: #3a3150;
+  color: #dcd9dc;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.abas-da-cena [aria-pressed='true'] span {
+  background: #f8c747;
+  color: #1a1322;
+}
+
+/* O que a pessoa diz quando você toca nela. */
+.balao {
+  position: absolute;
+  right: 10px;
+  left: 10px;
+  z-index: 2;
+  width: fit-content;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 7px 10px;
+  border: 3px solid var(--tinta);
+  background: #fdf8ec;
+  color: #1a1322;
+  font-size: 14px;
   line-height: 1.3;
+  pointer-events: none;
 }
 
 .titulo-nobre {
@@ -496,8 +705,8 @@ button {
   display: block;
   max-width: 100%;
   min-height: 44px;
-  margin: -9px 0 -11px;
-  padding: 9px 0 11px;
+  margin: 0;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--texto-suave);
@@ -505,7 +714,7 @@ button {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
-  text-align: left;
+  text-align: right;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -514,6 +723,12 @@ button {
   margin-right: 4px;
   vertical-align: -3px;
   color: var(--cor-fase);
+}
+
+.selo-pais .nome-fase,
+.selo-pais .ano-pais {
+  display: block;
+  white-space: nowrap;
 }
 
 .selo-pais .nome-fase {
@@ -542,52 +757,49 @@ button {
 .selo-pais:focus-visible {
   outline: 3px solid var(--inteligencia);
   outline-offset: -2px;
-  border-radius: 8px;
+  border-radius: var(--canto);
 }
 
-/* Os quatro indicadores em 2×2, sem caixa: o nome suave, o número e uma barra fina na cor de cada um.
-   Se o nome e o número não cabem lado a lado (letra grande), o número desce; nada é cortado. */
+/* Os quatro indicadores: em uma linha só quando os nomes cabem, em 2×2 com a letra grande. Nada é cortado. */
 .indicadores {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px 16px;
-  margin-top: 4px;
+  gap: 4px 12px;
 }
 
 .indicador {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  column-gap: 6px;
+  gap: 0 6px;
   min-width: 0;
-  font-size: 13px;
-  line-height: 1.2;
+  font-size: 12px;
+  line-height: 1.25;
 }
 
-.nome-indicador {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.indicador .rotulo {
   color: var(--texto-suave);
 }
 
-/* O ícone só aparece quando cabe sem empurrar o número para baixo. */
-.nome-indicador .ico {
-  display: none;
-  flex: none;
-  color: var(--cor);
-}
+@container cabecalho (min-width: 17em) {
+  .indicadores {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
 
-@container cabecalho (min-width: 19.5em) {
-  .nome-indicador .ico {
-    display: block;
+  .indicador .rotulo {
+    flex: 1 0 100%;
+  }
+
+  .indicador .barra {
+    flex: 1;
   }
 }
 
 .indicador b {
   color: var(--texto);
-  font-size: 15px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -630,9 +842,9 @@ button {
 
 /* O medidor: a trilha é a mesma cor, mais clara; o valor é uma escala (anima sem refazer o layout). */
 .barra {
-  height: 5px;
-  margin-top: 2px;
-  border-radius: 99px;
+  height: 9px;
+  border: 2px solid var(--tinta);
+  border-radius: var(--canto);
   background: color-mix(in srgb, var(--cor, var(--texto-suave)) 20%, transparent);
   overflow: hidden;
 }
@@ -653,9 +865,9 @@ button {
   align-items: baseline;
   align-content: center;
   gap: 0 10px;
-  width: 100%;
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 44px;
-  margin-top: 2px;
   padding: 3px 0;
   border: 0;
   background: none;
@@ -681,7 +893,7 @@ button {
 }
 
 /* Na tela estreita com a letra grande, o cargo sai do cabeçalho (ele está na folha Carreira) e o dinheiro cabe. */
-@container cabecalho (max-width: 12em) {
+@container cabecalho (max-width: 20em) {
   .saldo .cargo {
     display: none;
   }
@@ -690,7 +902,7 @@ button {
 .saldo:focus-visible {
   outline: 3px solid var(--inteligencia);
   outline-offset: 2px;
-  border-radius: 8px;
+  border-radius: var(--canto);
 }
 
 /* ---------------------------------------------------------------- linha do tempo */
@@ -702,7 +914,7 @@ button {
   container: vida / inline-size;
   scrollbar-width: thin;
   scrollbar-color: var(--borda) transparent;
-  min-height: min(20dvh, 180px);
+  min-height: min(14dvh, 120px);
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
@@ -760,7 +972,7 @@ button {
   place-items: center;
   width: 40px;
   height: 32px;
-  border-radius: 99px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   color: var(--texto-suave);
   font-size: 14px;
@@ -896,7 +1108,7 @@ button {
 
 .chip {
   padding: 2px 9px;
-  border-radius: 99px;
+  border-radius: var(--canto);
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -918,7 +1130,7 @@ button {
   margin-top: 2px;
   padding: 10px 12px 12px;
   border: 1px solid color-mix(in srgb, var(--destaque) 55%, var(--borda));
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: linear-gradient(135deg, var(--destaque-suave), color-mix(in srgb, var(--destaque-suave) 30%, var(--superficie)));
 }
 
@@ -937,7 +1149,7 @@ button {
 .entrada.morte {
   padding: 12px 14px;
   border: 1px solid color-mix(in srgb, var(--texto) 12%, transparent);
-  border-radius: var(--raio);
+  border-radius: var(--canto);
   background: var(--texto);
   color: var(--fundo);
   box-shadow: var(--sombra);
@@ -977,7 +1189,7 @@ button {
   gap: 8px;
   padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
   background: var(--fundo);
-  border-top: 1px solid var(--borda);
+  border-top: 3px solid var(--tinta);
 }
 
 .palco > * {
@@ -1022,24 +1234,33 @@ button {
 }
 
 .verbos {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
 }
 
 /* A cor do verbo (a do atributo que ele mexe) fica só na borda; o nome nunca é cortado (quebra linha). */
 .verbos .verbo {
-  min-height: 44px;
+  min-height: 46px;
   flex-direction: row;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px 6px 12px;
-  border: 1px solid color-mix(in srgb, var(--cor) 55%, var(--borda));
+  position: relative;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 2px;
+  border: 3px solid color-mix(in srgb, var(--cor) 60%, var(--moldura));
 }
 
 .verbos .verbo b {
-  flex: 1;
+  display: block;
   min-width: 0;
-  font-size: 16px;
-  line-height: 1.2;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+@container palco (max-width: 14.5em) {
+  .verbos .verbo b {
+    font-size: 12.6px;
+  }
 }
 
 .verbos .verbo .ico {
@@ -1048,34 +1269,24 @@ button {
   color: var(--cor);
 }
 
-/* O verbo de uma ação só diz a ação, onde ela cabe em duas linhas; no palco estreito (letra grande), fica o nome do verbo, e o toque abre a lista. */
-.verbos .verbo .acao-direta {
-  display: none;
-  font-size: 14px;
-  line-height: 1.1;
-}
-
 /* O ícone só aparece quando cabe sem apertar o nome. */
 @container palco (min-width: 19em) {
-  .verbos .verbo .acao-direta {
-    display: block;
-  }
-
-  .verbos .verbo .acao-direta + .nome-do-verbo {
-    display: none;
-  }
-
   .verbos .verbo .ico {
     display: block;
   }
 }
 
 .ponto-novo {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--destaque-forte);
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  background: var(--texto);
+}
+
+.cabecalho.sai {
+  display: none;
 }
 
 .verbo {
@@ -1089,7 +1300,7 @@ button {
   overflow: hidden;
   padding: 6px 10px;
   border: 2px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
   text-align: left;
   cursor: pointer;
@@ -1188,6 +1399,43 @@ button {
   font-weight: 700;
 }
 
+/* O pé do palco: o ano e o Agir lado a lado, no polegar. */
+.pe {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.pe .viver {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.pe .botao-agir {
+  flex: 1 1 auto;
+  width: auto;
+  padding: 8px 12px;
+}
+
+@container palco (max-width: 19em) {
+  .pe .botao-agir {
+    padding: 8px;
+  }
+
+  .este-ano {
+    display: none;
+  }
+
+  .pe .botao.viver {
+    padding: 8px 4px;
+    font-size: 17px;
+  }
+
+  .pe .viver .sobram {
+    font-size: 13px;
+  }
+}
+
 /* Viver mais 1 ano: em ouro só quando não há o que escolher (o bebê). Com escolhas sobrando, é o
    secundário e diz quantas sobram, para o ano não passar sem querer. Sempre numa linha. */
 .botao.viver {
@@ -1220,7 +1468,7 @@ button {
 .novo {
   flex: none;
   padding: 0 6px;
-  border-radius: 99px;
+  border-radius: var(--canto);
   background: var(--destaque-forte);
   color: var(--fundo);
   font-size: 11px;
@@ -1235,23 +1483,7 @@ button {
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px 16px 16px;
-  border-radius: 20px;
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-  border: 1px solid var(--borda);
-}
-
-/* O fio de ouro no topo do cartão: o momento é este. */
-.cartao-evento::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 18px;
-  right: 18px;
-  height: 2px;
-  border-radius: 0 0 2px 2px;
-  background: linear-gradient(90deg, transparent, var(--destaque), transparent);
+  padding: 4px 0 0;
 }
 
 .cartao-evento .quando {
@@ -1269,8 +1501,8 @@ button {
   overscroll-behavior: contain;
   /* Quando o texto rola, uma sombra na borda diz que há mais (o fundo "local" a cobre nas pontas). */
   background:
-    linear-gradient(var(--superficie) 40%, transparent) top / 100% 18px no-repeat local,
-    linear-gradient(transparent, var(--superficie) 60%) bottom / 100% 18px no-repeat local,
+    linear-gradient(var(--fundo) 40%, transparent) top / 100% 18px no-repeat local,
+    linear-gradient(transparent, var(--fundo) 60%) bottom / 100% 18px no-repeat local,
     linear-gradient(color-mix(in srgb, var(--texto) 22%, transparent), transparent) top / 100% 8px no-repeat scroll,
     linear-gradient(transparent, color-mix(in srgb, var(--texto) 22%, transparent)) bottom / 100% 8px no-repeat scroll;
   margin: 0 0 14px;
@@ -1285,17 +1517,19 @@ button {
 .opcoes {
   flex: none;
   display: grid;
-  gap: 8px;
+  gap: 10px;
+  padding-bottom: 4px;
 }
 
 .opcao {
   display: block;
   width: 100%;
   min-height: 52px;
-  padding: 11px 14px;
-  border: 1px solid var(--borda);
-  border-radius: 14px;
-  background: var(--fundo);
+  padding: 11px 13px;
+  border: 3px solid var(--moldura);
+  border-radius: var(--canto);
+  background: var(--superficie);
+  box-shadow: 0 4px 0 0 var(--degrau);
   text-align: left;
   font-weight: 650;
   line-height: 1.35;
@@ -1415,7 +1649,7 @@ button {
   overflow: hidden;
   border: 1px solid var(--borda);
   border-bottom: 0;
-  border-radius: 22px 22px 0 0;
+  border-radius: var(--canto);
   background: var(--fundo);
   box-shadow: 0 -18px 60px rgb(0 0 0 / 0.2);
   animation: subir 0.25s ease both;
@@ -1521,7 +1755,7 @@ button {
 .borboleta {
   margin-top: 16px;
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  border-radius: var(--canto);
   background: var(--superficie);
   padding: 0 14px;
 }
@@ -1610,7 +1844,7 @@ button {
 
 .viradas li {
   padding: 12px 14px;
-  border-radius: 15px;
+  border-radius: var(--canto);
   background: var(--superficie);
   border: 1px solid var(--borda);
   box-shadow: 0 3px 10px rgb(0 0 0 / 0.04);
@@ -1635,7 +1869,7 @@ button {
 
 .capitulos li {
   padding: 12px 14px;
-  border-radius: 15px;
+  border-radius: var(--canto);
   background: var(--superficie);
   border: 1px solid var(--borda);
 }
@@ -1684,7 +1918,7 @@ button {
 
 .numeros div {
   padding: 10px;
-  border-radius: 12px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   font-size: 13px;
   color: var(--texto-suave);
@@ -1732,7 +1966,7 @@ button {
 
 .pessoa {
   padding: 12px 14px;
-  border-radius: 15px;
+  border-radius: var(--canto);
   background: var(--superficie);
   border: 1px solid var(--borda);
   box-shadow: 0 3px 10px rgb(0 0 0 / 0.04);
@@ -1904,7 +2138,7 @@ button {
 
 .dinheiro-folha .confirmar {
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
   border: 1px solid var(--borda);
 }
@@ -1915,7 +2149,7 @@ button {
 
 .empresa-cartao {
   padding: 12px 14px;
-  border-radius: 15px;
+  border-radius: var(--canto);
   background: var(--superficie);
   border: 1px solid var(--borda);
   box-shadow: 0 3px 10px rgb(0 0 0 / 0.04);
@@ -1961,7 +2195,7 @@ button {
   grid-template-columns: 1fr auto;
   gap: 0 10px;
   padding: 10px 14px;
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
   border: 1px solid var(--borda);
 }
@@ -1989,7 +2223,7 @@ button {
   display: block;
   width: 100%;
   margin-top: 16px;
-  border-radius: 14px;
+  border-radius: var(--canto);
   border: 1px solid var(--borda);
 }
 
@@ -2007,7 +2241,7 @@ button {
   min-height: 48px;
   padding: 8px 10px;
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   color: var(--texto);
   font: inherit;
@@ -2034,7 +2268,7 @@ button {
   margin-top: 16px;
   padding: 12px;
   border: 1px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
 }
 .grafico-topo {
@@ -2173,7 +2407,7 @@ button {
   width: 44px;
   height: 44px;
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   color: var(--texto);
   font: inherit;
@@ -2212,7 +2446,7 @@ button {
   place-items: center;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
@@ -2300,7 +2534,7 @@ button {
   margin-top: 12px;
   padding: 12px;
   border: 1px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
 }
 .mapa-ficha h3 {
@@ -2361,7 +2595,7 @@ button {
   min-height: 48px;
   padding: 8px 12px;
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   color: var(--texto);
   font: inherit;
@@ -2399,7 +2633,7 @@ button {
   min-height: 48px;
   padding: 8px 12px;
   border: 1px solid var(--borda);
-  border-radius: 12px;
+  border-radius: var(--canto);
   color: var(--texto);
   font-size: 15px;
   font-weight: 600;
@@ -2416,7 +2650,7 @@ button {
   min-height: 88px;
   padding: 10px 12px;
   border: 1px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   color: var(--texto);
   font: inherit;
@@ -2427,7 +2661,7 @@ button {
 .save-trazido {
   margin-top: 16px;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--destaque-suave);
 }
 
@@ -2447,7 +2681,7 @@ button {
   margin: 0 auto;
   padding: 12px 16px;
   border: 1px solid var(--destaque-forte);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
   color: var(--texto);
   font: inherit;
@@ -2534,7 +2768,7 @@ button {
   min-height: 52px;
   padding: 8px 12px;
   border: 2px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
   color: var(--texto);
   text-align: left;
@@ -2575,7 +2809,7 @@ button {
 
 .degraus li {
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--canto);
   border: 1px solid var(--borda);
   color: var(--texto-suave);
   font-size: 12px;
@@ -2618,7 +2852,7 @@ button {
 
 .bem-meu {
   padding: 10px 12px;
-  border-radius: 15px;
+  border-radius: var(--canto);
   background: var(--superficie);
   border: 1px solid var(--borda);
   box-shadow: 0 3px 10px rgb(0 0 0 / 0.04);
@@ -2662,7 +2896,7 @@ button {
   min-height: 48px;
   padding: 10px 14px;
   border: 2px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie);
   color: var(--texto);
   font: inherit;
@@ -2835,7 +3069,7 @@ button {
   gap: 4px;
   padding: 4px;
   background: var(--superficie-2);
-  border-radius: 16px;
+  border-radius: var(--canto);
 }
 .financas-nav button {
   flex: 1 1 auto;
@@ -2843,7 +3077,7 @@ button {
   padding: 6px 8px;
   background: transparent;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--canto);
   font-size: 14px;
   font-weight: 650;
   color: var(--texto-suave);
@@ -2863,7 +3097,7 @@ button {
 .sisic-capa {
   background: radial-gradient(ellipse at 95% 0%, #174e52, transparent 70%), #102433;
   border: 1px solid #29505a;
-  border-radius: 20px;
+  border-radius: var(--canto);
   padding: 16px;
   color: #fff;
 }
@@ -2907,7 +3141,7 @@ button {
   color: var(--texto);
   background: var(--superficie);
   border: 1px solid var(--borda);
-  border-radius: 16px;
+  border-radius: var(--canto);
   text-align: left;
 }
 .hz-portal > span:last-child { margin-left: auto; font-size: 24px; }
@@ -2931,14 +3165,14 @@ button {
   padding: 15px;
   background: var(--superficie);
   border: 1px solid var(--borda);
-  border-radius: 18px;
+  border-radius: var(--canto);
   font-size: 16px;
 }
 .hz-bloco > * { min-width: 0; }
 .hz-bloco p { line-height: 1.46; }
-.hz progress { width: 100%; height: 9px; border: none; appearance: none; background: var(--superficie-2); border-radius: 8px; overflow: hidden; accent-color: var(--turquesa); }
+.hz progress { width: 100%; height: 9px; border: none; appearance: none; background: var(--superficie-2); border-radius: var(--canto); overflow: hidden; accent-color: var(--turquesa); }
 .hz progress::-webkit-progress-bar { background: var(--superficie-2); }
-.hz progress::-webkit-progress-value { background: var(--turquesa); border-radius: 8px; }
+.hz progress::-webkit-progress-value { background: var(--turquesa); border-radius: var(--canto); }
 .hz progress + small { margin-top: -6px; }
 .sisic-ata { display: grid; gap: 8px; padding: 12px 0; line-height: 1.46; }
 .sisic-ata h4, .sisic-ata p { margin: 0; }
@@ -2953,7 +3187,7 @@ button {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  border-radius: 13px;
+  border-radius: var(--canto);
   padding: 10px 12px;
   background: var(--superficie-2);
   border: 1px solid transparent;
@@ -2972,12 +3206,9 @@ button {
 
 /* Efeito em cadeia */
 #mesa-do-sisic { scroll-margin-top: 84px; }
-.v-abas { display: flex; gap: 4px; flex-wrap: wrap; background: var(--superficie-2); padding: 4px; border-radius: 14px; }
-.v-abas button { min-height: 46px; min-width: 0; flex: 1 1 74px; font-size: 14px; width: auto; border: none; color: var(--texto); background: transparent; border-radius: 10px; padding: 7px 4px; font-weight: 650; }
+.v-abas { display: flex; gap: 4px; flex-wrap: wrap; background: var(--superficie-2); padding: 4px; border-radius: var(--canto); }
+.v-abas button { min-height: 46px; min-width: 0; flex: 1 1 74px; font-size: 14px; width: auto; border: none; color: var(--texto); background: transparent; border-radius: var(--canto); padding: 7px 4px; font-weight: 650; }
 .v-abas button[aria-pressed=true] { color: white; background: #14645d; }
-.v-panorama { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; }
-.cartao-evento .v-panorama { margin: 0 0 10px; max-height: 15dvh; flex: none; }
-@media (max-height: 620px) { .cartao-evento .v-panorama { display: none; } }
 .sisic .v-conta { margin: 0; padding: 0; border: none; background: transparent; overflow-wrap: anywhere; }
 .sisic .v-conta summary { font-weight: 500; min-height: 44px; padding: 10px 0; }
 
@@ -3025,7 +3256,7 @@ button {
   padding: 12px 14px;
   border-style: solid;
   border-width: 1px;
-  border-radius: 14px;
+  border-radius: var(--canto);
   overflow-wrap: anywhere;
 }
 .proximos article p { margin: 0; line-height: 1.45; }
@@ -3037,7 +3268,7 @@ button {
 .fluxo dd.bom { color: var(--dinheiro); }
 .fluxo dd.ruim { color: var(--ruim); }
 .passos { display: flex; gap: 4px; margin-block: 8px; }
-.passos span { flex: 1 1 0; height: 8px; background: var(--borda); border-radius: 4px; }
+.passos span { flex: 1 1 0; height: 8px; background: var(--borda); border-radius: var(--canto); }
 .passos span.feito,
 .fio > span { background: var(--destaque); }
 .fio { display: block; height: 4px; margin-top: 6px; background: var(--borda); border-radius: 2px; overflow: hidden; }
@@ -3045,7 +3276,7 @@ button {
 .regiao { padding: 8px 0 12px 10px; border-left: 2px solid var(--borda); }
 .nivel { padding-left: 10px; border-left: 3px solid var(--borda); }
 .expansao-portal { margin-block: 12px; }
-.dinheiro-folha summary { min-height: 44px; padding-block: 11px; font-weight: 650; cursor: pointer; }
+.folha summary { min-height: 44px; padding-block: 11px; font-weight: 650; cursor: pointer; }
 .dinheiro-folha .politica summary { display: flex; align-items: center; border-bottom: 1px solid var(--borda); }
 .politica summary::before { content: '›'; width: 16px; flex: none; }
 .politica details[open] summary::before { transform: rotate(90deg); }
@@ -3091,7 +3322,7 @@ button {
   min-height: 56px;
   padding: 10px 14px;
   border: 1px solid var(--borda);
-  border-radius: 14px;
+  border-radius: var(--canto);
   background: var(--superficie-2);
   color: var(--texto);
   font: inherit;
@@ -3147,4 +3378,43 @@ button {
 .agir .botao {
   width: 100%;
   margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------- novidades do lançamento */
+
+.novidades .meta {
+  font-size: 16px;
+}
+
+.lista-novidades {
+  display: grid;
+  gap: 22px;
+  margin: 12px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-novidades .desenho {
+  max-width: 100%;
+  border: 3px solid var(--tinta);
+}
+
+.lista-novidades h3 {
+  margin: 8px 0 2px;
+  font-size: 18px;
+}
+
+.lista-novidades p {
+  margin: 0;
+}
+
+.pessoa > .rosto,
+.pessoa > .retrato {
+  float: left;
+  margin: 3px 14px 6px 3px;
+}
+
+/* O texto comprido ficou com a tela toda: a idade já está no retrato e a pergunta, nas opções. */
+.cartao-evento.apertado .quando {
+  display: none;
 }

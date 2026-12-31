@@ -4,6 +4,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Carne e Osso, etapa 1 · 31/12/2026
+
+- **Cena viva** (`src/arte/`, `Cena.tsx`): pixel art desenhada por código, em camadas, para toda história do jogo. O lugar sai do texto, do trabalho, da casa, da cidade e do país; as pessoas, de quem a história cita.
+- **Rosto** (`gente.ts`, `elenco.ts`): sete fases de idade, 8 tons de pele, 16 cabelos, 6 formatos, roupa pelo ofício, pela riqueza e pela época.
+- **Tela nova**: a cena em cima, uma faixa com as barras e o dinheiro, e o texto com os botões embaixo. O retrato de cada um na folha Família. A capa também é desenhada.
+- **Novidades** (`Novidades.tsx`): abre uma vez depois de atualizar e fica no menu.
+- **Régua da tela**: a altura da cena entra na medida, e a faixa da história divide com ela o espaço que era só dela.
+
 ## Agir · 31/12/2026
 
 - **O menu Agir** (`caminhos.ts`, `matricula.ts`, `Agir.tsx`), dos 16 anos em diante, no palco: mudar de cidade, mudar de país, trocar de trabalho, entrar na faculdade ou largar. Cada passo mostra dinheiro, tempo, pessoas e chance antes de confirmar.

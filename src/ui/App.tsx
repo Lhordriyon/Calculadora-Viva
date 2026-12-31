@@ -28,6 +28,7 @@ import { Agir } from './Agir.tsx';
 import { Folha, IrAPergunta } from './Folha.tsx';
 import { Graficos } from './Graficos.tsx';
 import { Mapa } from './Mapa.tsx';
+import { Novidades, novidadesPorVer, viuNovidades } from './Novidades.tsx';
 import { Pais } from './Pais.tsx';
 import { Projetos } from './Projetos.tsx';
 import { LinhaDoTempo } from './LinhaDoTempo.tsx';
@@ -47,7 +48,9 @@ import { useVoltar } from './voltar.ts';
 function rolar(linha: HTMLElement, id: number | null, suave: boolean): void {
   const fim = linha.scrollHeight - linha.clientHeight;
   let alvo = fim;
-  const el = id === null ? null : linha.querySelector<HTMLElement>(`[data-id="${id}"]`);
+  const entrada = id === null ? null : linha.querySelector<HTMLElement>(`[data-id="${id}"]`);
+  // A pergunta acabou de ser lida no palco: o que se quer ver é a resposta e o que ela causou.
+  const el = entrada?.querySelector<HTMLElement>('.escolhida') ?? entrada;
   if (el) alvo = Math.min(fim, Math.max(0, el.getBoundingClientRect().top - linha.getBoundingClientRect().top + linha.scrollTop - 12));
   linha.scrollTo({ top: alvo, behavior: suave ? 'smooth' : 'auto' });
 }
@@ -71,11 +74,12 @@ const endereco = (() => {
   }
 })();
 
-type Folha = 'agir' | 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | null;
+type Folha = 'agir' | 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | 'novidades' | null;
 
 export function App() {
   const [save, setSave] = useState<Save>(() => carregar(conteudo));
-  const [folha, setFolha] = useState<Folha>(null);
+  // Quem atualizou vê uma vez o que há de novo; quem nunca jogou começa direto a vida.
+  const [folha, setFolha] = useState<Folha>(() => (save.vida && novidadesPorVer() ? 'novidades' : null));
   /** "Nova vida" (no menu, no palco, no cartão) abre a escolha da origem em vez de sortear. */
   const [escolhendoVida, setEscolhendoVida] = useState(false);
   /** O que deu errado e quem joga precisa saber: o motor que tropeçou num toque, ou o save que o aparelho não gravou. */
@@ -86,6 +90,7 @@ export function App() {
   const novasDesde = vistas.current;
   const vida = save.vida;
 
+  useEffect(viuNovidades, []);
   useEffect(() => aplicarExplicacoes(explica(save.vidas)), [save.vidas]);
 
   useEffect(() => {
@@ -377,6 +382,7 @@ export function App() {
         aoAbrirPais={() => setFolha('pais')}
         aoAbrirMenu={() => setFolha('menu')}
         compacto={Boolean(vida.pendente)}
+        parada={folha !== null}
       />
       <main class={`vida${vida.pendente ? ' com-evento' : ''}`} ref={setLinha}>
         <LinhaDoTempo vida={vida} novasDesde={novasDesde} />
@@ -434,7 +440,8 @@ export function App() {
       {folha === 'carreira' && <Carreira vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'pais' && <Pais aoCarreira={() => setFolha('carreira')} aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
+      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoNovidades={() => setFolha('novidades')} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
+      {folha === 'novidades' && <Novidades aoFechar={() => setFolha(null)} />}
       {folha === 'graficos' && <Graficos vida={vida} aoFechar={() => setFolha(null)} />}
       {folha === 'mapa' && <Mapa vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}
       {tropeco && (

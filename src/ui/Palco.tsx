@@ -3,7 +3,7 @@ import { conteudo } from '../conteudo.ts';
 import type { Operacao } from '../motor/carteira.ts';
 import { oQueVemDepois } from '../motor/depois.ts';
 import { esperasDe, motivoParaNaoResponder } from '../motor/prazos.ts';
-import { ehDireta, fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
+import { fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
 import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import type { Verbo } from '../motor/constantes.ts';
@@ -14,6 +14,8 @@ import { useVoltar } from './voltar.ts';
 
 /** Tempo em que as opções ignoram toques logo depois de aparecer (evita escolher sem querer num toque duplo). */
 const CARENCIA_MS = 450;
+/** A menor altura da cena num evento comprido (px): cabe a pessoa em pé, com o nome por cima da parede. */
+const MENOR_CENA = 188;
 /** Com que idade o menu Agir aparece: a primeira porta (o trabalho) abre aos 16. */
 const IDADE_DE_AGIR = 16;
 
@@ -67,26 +69,50 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
   const cartao = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const c = cartao.current;
-    const linha = c?.closest('#app')?.querySelector<HTMLElement>('main.vida');
-    if (!c || !linha) return;
+    // A raiz fica guardada: na hora de desfazer, o cartão já saiu da página.
+    const raiz = c?.closest('#app');
+    const linha = raiz?.querySelector<HTMLElement>('main.vida');
+    if (!c || !raiz || !linha) return;
     const texto = c.querySelector<HTMLElement>('.texto');
+    const cena = raiz.querySelector<HTMLElement>('.cena');
+    const faixa = raiz.querySelector<HTMLElement>('.cabecalho');
+    const daCena = (px: number) => cena?.style.setProperty('--cena', `${Math.round(px)}px`);
+    const desfazer = () => {
+      linha.style.removeProperty('--min-vida');
+      linha.classList.remove('sem-historia');
+      cena?.style.removeProperty('--cena');
+      faixa?.classList.remove('sai');
+      c.classList.remove('apertado');
+    };
+    const falta = () => c.scrollHeight - c.clientHeight + (texto ? texto.scrollHeight - texto.clientHeight : 0);
+    // Quem cede, nesta ordem: a história de trás, a parede da cena (as pessoas, embaixo, ficam inteiras), a faixa do
+    // dinheiro e o respiro do cartão. Só a escolha nunca cede.
     const ceder = () => {
-      const falta = c.scrollHeight - c.clientHeight + (texto ? texto.scrollHeight - texto.clientHeight : 0);
-      if (falta <= 1) return;
-      const sobra = Math.max(0, linha.clientHeight - falta);
+      desfazer();
+      let f = falta();
+      if (f <= 1) return;
+      const sobra = linha.clientHeight - f;
       const fresta = (texto ? parseFloat(getComputedStyle(texto).lineHeight) || 28 : 28) * 1.5;
-      linha.style.setProperty('--min-vida', `${sobra}px`);
-      linha.classList.toggle('sem-historia', sobra < fresta);
-      // A história já saiu e ainda falta: um quarto dos textos que rolavam escondia menos de uma linha. O respiro cede (I-525).
-      if (sobra < fresta && texto && texto.scrollHeight > texto.clientHeight + 1) c.classList.add('apertado');
+      linha.style.setProperty('--min-vida', `${sobra < fresta ? 0 : sobra}px`);
+      if (sobra >= fresta) return;
+      linha.classList.add('sem-historia');
+      if (cena && (f = falta()) > 1) daCena(Math.max(MENOR_CENA, cena.clientHeight - f));
+      if (falta() > 1) faixa?.classList.add('sai');
+      if (falta() > 1) c.classList.add('apertado');
+      if (cena && (f = c.scrollHeight - c.clientHeight) > 1) daCena(Math.max(0, cena.clientHeight - f));
+      // O que sobrou da conta volta para a cena.
+      const antes = cena?.clientHeight ?? 0;
+      if (falta() <= 1 && linha.clientHeight > 1) {
+        daCena(antes + linha.clientHeight);
+        if (falta() > 1) daCena(antes);
+      }
     };
     ceder();
     const olho = new ResizeObserver(ceder);
     olho.observe(c);
     return () => {
       olho.disconnect();
-      linha.style.removeProperty('--min-vida');
-      linha.classList.remove('sem-historia');
+      desfazer();
     };
   }, [chave]);
 
@@ -105,12 +131,9 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
   }, [chave]);
 
   if (p) {
-    const ilustra = ['o_onibus_das_dez','dezoito_assinaturas','a_conta_da_van','a_ladeira_das_dez','a_chave_de_boca'].includes(p.storylet)
-      ? 'joana' : ['o_radio_da_cozinha','o_chiado_no_telescopio','o_arquivo_da_chuva','a_primeira_escuta'].includes(p.storylet) ? 'bia' : ['a_padaria_apagada','a_visita_de_caio'].includes(p.storylet) ? 'helena' : '';
     return (
       <div class="palco com-evento">
         <section class="cartao-evento" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
-          {ilustra && <img width="1152" height="384" class="v-panorama" alt="" src={import.meta.env.BASE_URL+'cenas/'+ilustra+'.webp'} />}
           <p class="quando">
             {anos(vida.idade)} · {vida.ano} · <b>o que você faz?</b>
           </p>
@@ -188,7 +211,8 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             <p class="quando titulo-escolhas" id="titulo-ficha">
               <b>Suas escolhas</b> ·{' '}
               {fichasUsadas(vida) > 0 ? 'mais ' : ''}
-              {restantes === 1 ? 'uma' : restantes} este ano
+              {restantes === 1 ? 'uma' : restantes}
+              <span class="este-ano"> este ano</span>
               {vida.idade >= 17 && (
                 <>
                   {' · '}
@@ -198,9 +222,8 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                 </>
               )}
             </p>
-            {/* O verbo é um botão curto; tocar abre a lista das ações dele (o ponto marca o que é novo). Com uma ação só, a
-                lista não decidia nada: o botão já diz qual é, e um toque faz (I-539).
-                O ícone só aparece quando cabe sem cortar o nome. */}
+            {/* O verbo é um botão curto; tocar abre a lista das ações dele (o ponto marca o que é novo). Três por linha: a
+                história do ano fica à vista. O ícone só aparece quando cabe sem cortar o nome. */}
             <div class="verbos">
               {acoes.map((a) => (
                 <button
@@ -208,17 +231,13 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                   type="button"
                   key={a.verbo}
                   style={{ '--cor': COR_DO_VERBO[a.verbo] }}
-                  onClick={(ev) => {
+                  onClick={() => {
                     if (cedo()) return;
-                    // Só faz num toque o botão que está dizendo o que faz: com a letra grande, ele mostra o verbo e abre a lista.
-                    if (!ev.currentTarget.querySelector<HTMLElement>('.acao-direta')?.offsetParent) return setAberto(a.verbo);
-                    mudouEm.current = performance.now();
-                    aoAgir(a.verbo, { id: a.s.id, ator: a.ator });
+                    setAberto(a.verbo);
                   }}
                 >
                   <Icone nome={ICONE_DO_VERBO[a.verbo]} tamanho={20} classe="ico" />
-                  {ehDireta(a.opcoes) && <b class="acao-direta">{a.rotulo}</b>}
-                  <b class="nome-do-verbo">{NOMES_VERBO[a.verbo]}</b>
+                  <b>{NOMES_VERBO[a.verbo]}</b>
                   {a.opcoes.some((o) => o.novo) && (
                     <span class="ponto-novo">
                       <span class="so-leitor">, tem novidade</span>
@@ -238,6 +257,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             Responder: {espera.assunto} <small>até {espera.ano}</small>
           </button>
         )}
+        <div class="pe">
         {vida.idade >= IDADE_DE_AGIR && (
           <button
             class="botao botao-agir"
@@ -247,7 +267,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
               aoAbrirAgir();
             }}
           >
-            Agir <small>cidade, país, trabalho, faculdade</small>
+            Agir
           </button>
         )}
         {/* Com escolhas sobrando, viver o ano é a opção secundária; sem nenhuma (o bebê), é a principal. */}
@@ -265,6 +285,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             {acoes.length > 0 && <small class="sobram"> · sobram {restantes}</small>}
           </span>
         </button>
+        </div>
       </div>
     );
   }

@@ -6,6 +6,7 @@ import type { Conteudo } from '../motor/conteudo.ts';
 import { cidadesPorRegiao, TALENTOS_DA_CRIACAO, type EscolhaOrigem, type Gosto, type Talento, type Talentos } from '../motor/origem.ts';
 import { doTempo, HOJE } from '../motor/tempo.ts';
 import type { Genero } from '../motor/tipos.ts';
+import { Capa } from './Capa.tsx';
 import { Marca } from './Marca.tsx';
 import { Consentimento } from './Observacao.tsx';
 import { LINK_APK, NO_APP } from './formato.ts';
@@ -150,7 +151,7 @@ export function Abertura({ conteudo, vidas, aviso, aoNascer, retornos, aoVoltarN
     <main class={escolhendo ? 'abertura' : 'abertura v-inicio'}>
       {escolhendo ? <header class="v-criar"><Marca /><h1>Criar o personagem</h1></header> : <>
         <header class="v-capa">
-          <img src={import.meta.env.BASE_URL + 'cenas/trajetoria.webp'} alt="" />
+          <Capa />
           <h1>Trajetória<small>sua vida, suas escolhas</small></h1>
         </header>
         <p class="v-lema">O que você faz hoje pode mudar a vida de quem vem depois.</p>

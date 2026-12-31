@@ -9,7 +9,9 @@ import { ATRIBUTOS } from '../motor/constantes.ts';
 import { capitalizar } from '../motor/texto.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { anos, CORES, dinheiroCurto, NOMES } from './formato.ts';
-import { Icone, ICONE_DO_ATRIBUTO } from './Icones.tsx';
+import { Cena } from './Cena.tsx';
+import { Icone } from './Icones.tsx';
+import { Rosto } from './Rosto.tsx';
 
 interface Props {
   vida: EstadoVida;
@@ -21,6 +23,8 @@ interface Props {
   aoAbrirMenu: () => void;
   /** Durante um evento: só o nome, os botões e o dinheiro, para o cartão do evento ter a tela. */
   compacto?: boolean;
+  /** Uma folha cobre a tela: a cena para. */
+  parada?: boolean;
 }
 
 /** A variação a partir da qual o número do cabeçalho dá o pulso (o vaivém de um ponto por ano não conta). */
@@ -41,7 +45,7 @@ function Numero({ valor }: { valor: number }) {
   );
 }
 
-export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinheiro, aoAbrirPais, aoAbrirMenu, compacto = false }: Props) {
+export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinheiro, aoAbrirPais, aoAbrirMenu, compacto = false, parada = false }: Props) {
   const eu = vida.entidades['eu']!;
   const lugar = vida.entidades['lugar'];
   const n = eu.n;
@@ -80,49 +84,46 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
   const nomeDaFase = nomeFase ? capitalizar(nomeFase) : 'Economia normal';
   const pais = la?.d.nome ?? vida.entidades['pais']?.nome ?? 'país';
   return (
-    <header class={`cabecalho${compacto ? ' compacto' : ''}`}>
-      <div class="topo">
-        <h1>
-          {eu.nome} <span class="sobrenome">{vida.sobrenome}</span>
-        </h1>
-        <div class="botoes-topo">
-          <button class="icone" type="button" aria-label="Família" onClick={aoAbrirFamilia}>
-            <Icone nome="familia" />
-          </button>
-          <button class="icone" type="button" aria-label="Carreira e poder" onClick={aoAbrirCarreira}>
-            <Icone nome="trabalhar" />
-          </button>
-          <button class="icone" type="button" aria-label="Dinheiro e investimentos" onClick={aoAbrirDinheiro}>
-            <Icone nome="carteira" />
-          </button>
-          <button class="icone" type="button" aria-label="Menu" onClick={aoAbrirMenu}>
-            <Icone nome="menu" />
-          </button>
+    <>
+      <Cena vida={vida} conteudo={conteudo} parada={parada}>
+        <div class="topo">
+          <Rosto vida={vida} id="eu" tamanho={62} />
+          <span class="idade-curta" aria-hidden="true">
+            {vida.idade}
+          </span>
+          <div class="placa">
+            <h1>
+              {eu.nome} <span class="sobrenome">{vida.sobrenome}</span>
+            </h1>
+            <p class="sub">
+              {titulo && <b class="titulo-nobre">{titulo} · </b>}
+              {anos(vida.idade)} · {lugar?.nome}
+            </p>
+          </div>
+          <div class="botoes-topo">
+            <button class="icone" type="button" aria-label="Família" onClick={aoAbrirFamilia}>
+              <Icone nome="familia" />
+            </button>
+            <button class="icone" type="button" aria-label="Menu" onClick={aoAbrirMenu}>
+              <Icone nome="menu" />
+            </button>
+            <button class="icone" type="button" aria-label="Carreira e poder" onClick={aoAbrirCarreira}>
+              <Icone nome="trabalhar" />
+            </button>
+            <button class="icone da-carteira" type="button" aria-label="Dinheiro e investimentos" onClick={aoAbrirDinheiro}>
+              <Icone nome="carteira" />
+            </button>
+          </div>
         </div>
-      </div>
-      <p class="sub">
-        {titulo && <b class="titulo-nobre">{titulo} · </b>}
-        {anos(vida.idade)} · {lugar?.nome}, {lugar?.t['uf']}
-      </p>
-      {/* O selo da economia abre a folha do país: texto que quebra linha, nunca cortado; o "›" diz que é tocável. */}
-      <button class={`selo-pais ${fase}`} type="button" aria-label={`${nomeDaFase}, ${pais}, ${vida.ano}: ver o país`} onClick={aoAbrirPais}>
-        <Icone nome={icoFase} tamanho={16} classe="ico" />
-        <span class="nome-fase">{nomeDaFase}</span>
-        <span class="ano-pais">{` · ${vida.ano}`}</span>
-        <span class="seta-pais" aria-hidden="true">
-          ›
-        </span>
-      </button>
+      </Cena>
+      <header class={`cabecalho${compacto ? ' compacto' : ''}`}>
       {/* O estado é terciário: rótulo suave, número e uma barra fina na cor do atributo, sem caixa. */}
       <div class="indicadores" key={vida.semente}>
         {ATRIBUTOS.map((a) => {
           const valor = Math.round(n[a] ?? 0);
           return (
             <div class="indicador" key={a} style={{ '--cor': CORES[a] }}>
-              <span class="nome-indicador">
-                <Icone nome={ICONE_DO_ATRIBUTO[a]} tamanho={16} classe="ico" />
-                <span class="rotulo">{NOMES[a]}</span>
-              </span>
+              <span class="rotulo">{NOMES[a]}</span>
               <Numero valor={valor} />
               <div class="barra" role="meter" aria-label={NOMES[a]} aria-valuemin={0} aria-valuemax={100} aria-valuenow={valor} style={{ '--v': valor / 100 }}>
                 <span />
@@ -131,6 +132,7 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
           );
         })}
       </div>
+      <div class="linha-do-dinheiro">
       {/* O dinheiro numa linha de texto que quebra: nenhum valor é cortado. Abre a folha Dinheiro. */}
       <button class="saldo" type="button" onClick={aoAbrirDinheiro}>
         <span class="item dinheiro">
@@ -154,6 +156,21 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
           </span>
         )}
       </button>
-    </header>
+      {/* O selo da economia abre a folha do país; o "›" diz que é tocável. */}
+      <button class={`selo-pais ${fase}`} type="button" aria-label={`${nomeDaFase}, ${pais}, ${vida.ano}: ver o país`} onClick={aoAbrirPais}>
+        <span class="nome-fase">
+          <Icone nome={icoFase} tamanho={16} classe="ico" />
+          {capitalizar(nomeDaFase.replace(/^Economia /, ''))}
+        </span>
+        <span class="ano-pais">
+          {vida.ano}
+          <span class="seta-pais" aria-hidden="true">
+            ›
+          </span>
+        </span>
+      </button>
+      </div>
+      </header>
+    </>
   );
 }

@@ -1,0 +1,115 @@
+import { bensDe, patrimonioTotal } from '../motor/campos.ts';
+import type { Conteudo } from '../motor/conteudo.ts';
+import { nacaoOndeMora } from '../motor/fora.ts';
+import type { EstadoVida } from '../motor/tipos.ts';
+import type { Ctx } from './base.ts';
+import { casa, NIVEIS_DE_CASA } from './casa.ts';
+import { cidade, NOME_DO_TIPO, tipoDaCidade } from './cidade.ts';
+import { LUGARES, type NomeLugar } from './lugares.ts';
+import { pais } from './pais.ts';
+import type { Quadro } from './quadro.ts';
+
+/** Onde a cena acontece: em casa, na rua (a cidade ou o país onde se mora), no trabalho ou num dos lugares da vida. */
+export type Onde = 'casa' | 'rua' | NomeLugar;
+
+/** O cenário de cada ofício. */
+const DO_OFICIO: readonly (readonly [NomeLugar, string])[] = [
+  ['estrada', 'entregador motorista_app caminhoneiro motorista_onibus piloto'], ['loja', 'vendedor caixa feirante cabeleireiro'], ['cozinha', 'garcom cozinheiro chef domestica'],
+  ['obra', 'pedreiro engenheiro arquiteto eletricista gari zelador_de_rua'], ['fabrica', 'operario costureira'], ['oficina', 'mecanico mecanico_de_baterias'],
+  ['escritorio', 'telemarketing administrativo programador publicitario jornalista escritor treinador_de_maquinas servidor_publico'], ['hospital', 'cuidador agente_saude tecnico_enfermagem enfermeiro medico dentista psicologo tecnico_de_proteses'],
+  ['escola', 'professor professor_universitario'], ['quartel', 'seguranca policial bombeiro militar delegado'], ['tribunal', 'advogado juiz diplomata'], ['laboratorio', 'pesquisador cientista_dados'],
+  ['banco', 'contador analista_investimentos bancario'], ['palco', 'cantor ator influenciador modelo'], ['estadio', 'jogador_futebol atleta'], ['roca', 'rural veterinario agronomo'], ['orbita', 'tecnico_de_orbita'],
+];
+const OFICIO = new Map<string, NomeLugar>(DO_OFICIO.flatMap(([l, s]) => s.split(' ').map((o) => [o, l] as const)));
+const DO_SETOR: Record<string, NomeLugar> = { comercio: 'loja', servicos: 'escritorio', construcao: 'obra', industria: 'fabrica', transporte: 'estrada', agro: 'roca', saude: 'hospital', educacao: 'escola', tecnologia: 'escritorio', financas: 'banco', cultura: 'palco', publico: 'quartel', energia: 'fabrica', internet: 'escritorio', alimentos: 'cozinha' };
+
+/** O trabalho de quem joga, se ele tem um. */
+export function ondeTrabalha(vida: EstadoVida): NomeLugar | null {
+  const eu = vida.entidades['eu']!;
+  if (eu.q['na_prisao']) return 'prisao';
+  if (eu.t['cargo']) return 'gabinete';
+  const carreira = OFICIO.get(eu.t['carreira'] ?? '');
+  if (carreira) return carreira;
+  const empresa = vida.entidades['empresa'];
+  if (empresa) return DO_SETOR[empresa.t['setor'] ?? ''] ?? 'escritorio';
+  if ((eu.n['renda'] ?? 0) >= 1 && !eu.q['aposentado']) return DO_SETOR[eu.t['setor'] ?? ''] ?? 'escritorio';
+  if (vida.idade >= 6 && vida.idade < 18) return 'escola';
+  return eu.q['cursando'] ? 'faculdade' : null;
+}
+
+/** As pistas do texto, da mais certa à mais fraca. */
+const PISTAS: readonly (readonly [RegExp, Onde | 'trabalho'])[] = [
+  [/\b(vel[óo]rio|caix[ãa]o|enterro|cemit[ée]rio|coroa de flores)/i, 'velorio'],
+  [/\b(cela|pres[íi]dio|cadeia|penitenci[áa]ria)\b/i, 'prisao'],
+  [/\b(hospital|UTI|m[ée]dic[oa]|pronto-socorro|posto de sa[úu]de|cirurgia|consult[óo]rio|enferm|exame de sangue|vacina|parto|maternidade|SUS)\b/i, 'hospital'],
+  [/\b(delegacia|delegad[oa]|pol[íi]cia|viatura|blitz|alistamento|quartel)\b/i, 'quartel'],
+  [/\b(tribunal|ju[íi]z[a]?|audi[êe]ncia|processo na justi[çc]a|advogad[oa]|cart[óo]rio|testamento|inventário)\b/i, 'tribunal'],
+  [/\b(prefeit[oa]|vereador|deputad|senador|presidente da rep|governador|elei[çc][ãa]o|urna|candidat|minist[ée]rio|Congresso|palanque|Constitui[çc][ãa]o|decreto|soberan|coroa|Regime|ministr[oa]|partidos?|campanha|gener(?:al|ais)|CPI|assessor(?:es)?|governo quer)\b/i, 'gabinete'],
+  [/\b(aeroporto|embarque|passaporte|voo|avi[ãa]o)\b/i, 'aeroporto'],
+  [/\b(formatura|vestibular|campus|faculdade|universidade|TCC|calouro|reitor)\b/i, 'faculdade'],
+  [/\b(sala de aula|recreio|professora?|escola|prova de|turma|li[çc][ãa]o|merenda|ENEM|boletim|feira de ci[êe]ncias|diretora? da escola|col[ée]gio)\b/i, 'escola'],
+  [/\b(est[áa]dio|gol|campeonato|pelada|futebol|torcida|treino|est[áa]dio)\b/i, 'estadio'],
+  [/\b(palco|show|plateia|microfone|teatro|banda|viol[ãa]o|ensaio|c[âa]mera|televis[ãa]o te)\b/i, 'palco'],
+  [/\b(praia|mar|areia|guarda-sol|litoral)\b/i, 'praia'],
+  [/\b(festa|anivers[áa]rio|bolo|casamento|carnaval|S[ãa]o Jo[ãa]o|Natal|r[ée]veillon|balada|baile)\b/i, 'festa'],
+  [/\b(bar|boteco|chope|cerveja|cacha[çc]a|roda de samba)\b/i, 'bar'],
+  [/\b(ro[çc]a|fazenda|s[íi]tio|colheita|lavoura|safra|gado|planta[çc][ãa]o|horta)\b/i, 'roca'],
+  [/\b(laborat[óo]rio|pesquisa|cientista|experimento|patente)\b/i, 'laboratorio'],
+  [/\b([óo]rbita|foguete|astronauta|a Lua|Marte|sat[ée]lite|esta[çc][ãa]o espacial)\b/i, 'orbita'],
+  [/\b((?:o|do|ao|os|um) bancos?(?! d[oe] )|gerente do banco|empr[ée]stimo|a bolsa|a[çc][õo]es|investimento|bilh(?:ão|ões)|corretora|acionista|conselho)\b/i, 'banco'],
+  [/\b(oficina|conserto|motor|pneu)\b/i, 'oficina'],
+  [/\b(obra|reforma|pedreiro|tijolo|laje)\b/i, 'obra'],
+  [/\b(f[áa]brica|linha de montagem|galp[ãa]o)\b/i, 'fabrica'],
+  [/\b(padaria|restaurante|cozinha do|gar[çc]om|receita)\b/i, 'cozinha'],
+  [/\b(loja|mercad(?:o|inho)|feira|vitrine|shopping|supermercado|camel[ôo])\b/i, 'loja'],
+  [/\b(estrada|rodovi[áa]ria|caminh[ãa]o|viagem de carro|van das dez|van)\b/i, 'estrada'],
+  [/\b(chefe|colega de|escrit[óo]rio|reuni[ãa]o|crach[áa]|demiss|promo[çc][ãa]o|sal[áa]rio|expediente|plant[ãa]o|cliente|fornecedor|empresa|neg[óo]cio|s[óo]ci[oa]|concorrente|RH|curr[íi]culo|entrevista)\b/i, 'trabalho'],
+  [/\b(rua|cal[çc]ada|pra[çc]a|esquina|[ôo]nibus|metr[ôo]|bairro|vizinh|port[ãa]o|parque|ponto de|tr[âa]nsito|cidade|sem[áa]foro|passeata|protesto)\b/i, 'rua'],
+];
+export function ondeAcontece(vida: EstadoVida, texto: string, id: string): Onde {
+  if (/^(luto|vo_partiu)/.test(id)) return 'velorio';
+  const achou = PISTAS.find(([r]) => r.test(texto))?.[1];
+  if (achou === 'trabalho') return ondeTrabalha(vida) ?? 'escritorio';
+  // Antes dos 4, a criança está em casa ou no posto; a escola de quem já cresceu é a dos filhos.
+  if (vida.idade < 4 && achou && !['hospital', 'rua', 'festa', 'praia', 'velorio'].includes(achou)) return 'casa';
+  return achou ?? 'casa';
+}
+
+/** O nível da casa: a que se comprou, a da família na infância e a que o dinheiro aluga. */
+export function nivelDaCasa(vida: EstadoVida): number {
+  const eu = vida.entidades['eu']!;
+  if (['rei', 'ditador', 'soberano', 'presidente'].includes(eu.t['cargo'] ?? '') || (eu.q['principe'] && vida.idade < 25)) return 9;
+  const bens = bensDe(vida);
+  const tem = (m: string): boolean => bens.some((b) => b.t['modelo'] === m);
+  const mora = bens.find((b) => b.q['moradia'])?.t['modelo'];
+  if (mora === 'mansao' && (tem('casa_de_praia') || tem('ilha'))) return 8;
+  const comprada = ({ kitnet: 1, apartamento: 4, casa: 5, cobertura: 6, mansao: 7 } as Record<string, number>)[mora ?? ''];
+  if (comprada !== undefined) return comprada;
+  const antigo = vida.ano < 1945;
+  const conta = (k: number): number => (antigo && (k === 1 || k === 3 || k === 4) ? 2 : antigo && k === 6 ? 7 : k);
+  if (vida.idade < 18 || (vida.idade < 27 && !(eu.n['custo'] ?? 0))) return conta([0, 2, 3, 4, 6, 7, 8, 8][Math.max(0, Math.min(7, Math.round(eu.n['classe_origem'] ?? 3)))]!);
+  const p = patrimonioTotal(vida);
+  const r = eu.n['renda'] ?? 0;
+  return conta(p > 40e6 ? 7 : p > 4e6 || r > 900000 ? 6 : r > 260000 || p > 1.2e6 ? 5 : r > 95000 || p > 250000 ? 4 : r > 45000 || p > 60000 ? 3 : r > 19000 || p > 9000 ? 1 : 0);
+}
+
+export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca'>): void {
+  const epoca = vida.ano < 1945 ? 'antiga' : vida.ano >= 2100 ? 'futuro' : 'hoje';
+  const ctx: Ctx = { ...x, epoca, nivel: onde === 'casa' ? nivelDaCasa(vida) : 0 };
+  if (onde === 'casa') return casa(q, ctx);
+  if (onde !== 'rua') return LUGARES[onde](q, ctx);
+  const fora = nacaoOndeMora(vida, c);
+  if (fora) return pais(q, fora.iso, fora.regiao, ctx);
+  return cidade(q, tipoDaCidade(vida.entidades['lugar']?.nome ?? '', vida.ano, vida.entidades['eu']!.n['classe_origem'] ?? 3), ctx);
+}
+
+const NOMES: Record<NomeLugar, string> = {
+  loja: 'na loja', cozinha: 'na cozinha', obra: 'na obra', fabrica: 'na fábrica', oficina: 'na oficina', escritorio: 'no escritório', hospital: 'no hospital', escola: 'na escola', quartel: 'na delegacia', tribunal: 'no tribunal', laboratorio: 'no laboratório', banco: 'na mesa de negócios', palco: 'no palco', estadio: 'no campo', roca: 'na roça', estrada: 'na estrada', gabinete: 'no gabinete', orbita: 'em órbita', velorio: 'no velório', prisao: 'na prisão', praia: 'na praia', festa: 'na festa', bar: 'no bar', faculdade: 'na faculdade', aeroporto: 'no aeroporto',
+};
+export function nomeDoLugar(onde: Onde, vida: EstadoVida, c: Conteudo): string {
+  if (onde === 'casa') return `em casa: ${NIVEIS_DE_CASA[nivelDaCasa(vida)]}`;
+  if (onde !== 'rua') return NOMES[onde];
+  const fora = nacaoOndeMora(vida, c);
+  const lugar = vida.entidades['lugar']?.nome ?? '';
+  return fora ? `em ${lugar}, ${fora.nome}` : `em ${lugar}: ${NOME_DO_TIPO[tipoDaCidade(lugar, vida.ano, vida.entidades['eu']!.n['classe_origem'] ?? 3)]}`;
+}

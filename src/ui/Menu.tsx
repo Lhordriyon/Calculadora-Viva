@@ -22,6 +22,8 @@ interface Props {
   /** Os gráficos da vida e do país, e o mapa (as duas folhas abrem no lugar do menu). */
   aoGraficos?: () => void;
   aoMapa?: () => void;
+  /** A tela de novidades do lançamento. */
+  aoNovidades?: () => void;
 }
 
 /** O que o save trazido tem, para quem vai trocar saber o que está trocando. */
@@ -32,7 +34,7 @@ function descrever(s: Save): string {
   return `${vida}; ${terminadas} neste save.`;
 }
 
-export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, aoEsquecerPressa, aoGraficos, aoMapa }: Props) {
+export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, aoEsquecerPressa, aoGraficos, aoMapa, aoNovidades }: Props) {
   const [mensagem, setMensagem] = useState('');
   const [colando, setColando] = useState(false);
   const [trazido, setTrazido] = useState<Save | null>(null);
@@ -69,6 +71,11 @@ export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, a
     <Folha id="titulo-menu" titulo="Menu" aoFechar={aoFechar}>
         {save.vida && (aoGraficos || aoMapa) && (
           <div class="acoes">
+            {aoNovidades && (
+              <button class="botao" type="button" onClick={aoNovidades}>
+                Novidades: Carne e Osso
+              </button>
+            )}
             {aoGraficos && (
               <button class="botao secundario" type="button" onClick={aoGraficos}>
                 Gráficos da vida e do país

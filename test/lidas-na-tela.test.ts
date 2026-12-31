@@ -238,7 +238,7 @@ describe('o que toda vida lia cede a vez (I-392)', () => {
       return escolherDoAno(e, c, memoria, [])?.s.id;
     };
     // Uma vida em que a máquina é a história do ano para quem nunca a leu (noutras, uma cena rara ou a do mundo passa na frente).
-    const semente = Array.from({ length: 30 }, (_, i) => 11 + i).find((s) => marcada(novaMemoria(), s) === 'a_maquina_da_sala');
+    const semente = Array.from({ length: 90 }, (_, i) => 11 + i).find((s) => marcada(novaMemoria(), s) === 'a_maquina_da_sala');
     expect(semente).toBeDefined();
     const memoria = novaMemoria();
     memoria.recencia['a_maquina_da_sala'] = 1;
@@ -386,8 +386,8 @@ describe('o que mais três vidas inteiras mostraram (I-401 a I-406)', () => {
   };
 
   it('quem é cidadão do país em que mora não renova visto, nem quem volta a morar lá', () => {
-    const e = ate(7, 30);
-    irPara(e, la);
+    // A primeira vida que aceita a mudança (quem governa ou estuda numa pública fica onde está).
+    const e = [7, 8, 9, 10, 11].map((x) => ate(x, 30)).find((x) => (irPara(x, la), x.entidades['lugar']!.nome === la))!;
     e.ano += 3;
     e.idade += 3;
     const s = c.porId.get('os_papeis')!;

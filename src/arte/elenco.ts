@@ -1,0 +1,182 @@
+import { FILHOS, IRMAOS, papelBase } from '../motor/constantes.ts';
+import { patrimonioTotal } from '../motor/campos.ts';
+import type { Entidade, EstadoVida } from '../motor/tipos.ts';
+import { COR_BRANCO, COR_GRISALHO, herdar, type Aparencia, type Estado } from './gente.ts';
+import { escolher, sorte } from './quadro.ts';
+import type { NomeRoupa } from './roupas.ts';
+
+/** O rosto com que a pessoa nasceu: não muda com a idade, a roupa nem o papel que ela ocupa. */
+export type Tracos = ReturnType<typeof herdar>;
+/** Os rostos já conhecidos, pelo nome e pelo ano de nascimento: quem era filho numa vida é quem joga na outra, com a mesma cara. */
+export type Rostos = Map<string, Tracos>;
+
+export const chaveDoRosto = (en: Entidade): string => `${en.nome}|${en.nascimento ?? 0}`;
+const IRMAO = new Set<string>(IRMAOS);
+const FILHO = new Set<string>(FILHOS);
+
+/** A cor da pele do Brasil dos censos: metade da gente no meio da escala. */
+function peleDoBrasil(chave: string): number {
+  const s = sorte(chave, 'censo');
+  return s < 0.13 ? 0 : s < 0.29 ? 1 : s < 0.45 ? 2 : s < 0.61 ? 3 : s < 0.75 ? 4 : s < 0.86 ? 5 : s < 0.94 ? 6 : 7;
+}
+
+export function tracosDe(vida: EstadoVida, id: string, rostos: Rostos): Tracos {
+  const en = vida.entidades[id];
+  if (!en) return herdar(id, false);
+  const chave = chaveDoRosto(en);
+  const pronto = rostos.get(chave);
+  if (pronto) return pronto;
+  const mulher = en.genero === 'f';
+  const de = (x: string): Aparencia | undefined => (vida.entidades[x] ? ({ ...tracosDe(vida, x, rostos), idade: 30, roupa: 'camiseta', estado: 'saudavel' } as Aparencia) : undefined);
+  let t: Tracos;
+  if (id === 'eu' || IRMAO.has(id)) t = herdar(chave, mulher, de('mae'), de('pai'));
+  else if (FILHO.has(id)) t = herdar(chave, mulher, vida.entidades['eu']!.genero === 'f' ? de('eu') : de('amor'), vida.entidades['eu']!.genero === 'f' ? de('amor') : de('eu'));
+  else if (id === 'mae' && vida.entidades['avo'] && vida.entidades['avo']!.genero === 'f') t = herdar(chave, true, de('avo'));
+  else {
+    t = herdar(chave, mulher);
+    // Fora do sangue, a pele segue o censo, e o cabelo de tinta clara fica para quem tem a pele para ele.
+    const pele = peleDoBrasil(chave);
+    t = { ...t, pele, corCabelo: pele >= 4 ? [0, 0, 1][Math.floor(sorte(chave, 'cc') * 3)]! : t.corCabelo };
+  }
+  rostos.set(chave, t);
+  return t;
+}
+
+const CORES_DE_ROUPA: readonly (readonly [number, number])[] = [[17, 16], [27, 26], [23, 22], [19, 18], [29, 21], [31, 30], [16, 15], [6, 5], [26, 25], [22, 21]];
+
+/** O uniforme de cada ofício, pelo nome do trabalho (o de quem joga vem da carreira; o dos outros, da ocupação escrita). */
+const OFICIOS: readonly (readonly [RegExp, NomeRoupa])[] = [
+  [/m[ée]dic|enferm|dentista|cirurgi|veterin|farmac|cuidador|agente de sa|agente_saude|pesquisador|cientista|biom|fisio|protes/i, 'jaleco'],
+  [/policia|delegad|seguran|vigia|vigilante/i, 'policia'],
+  [/bombeir/i, 'bombeiro'],
+  [/militar|sargento|general|coronel/i, 'general'],
+  [/juiz|juíza|desembarg/i, 'toga'],
+  [/advogad|contador|contabil|analista|bancári|bancari|diplomata|corretor|economista|gerente|diretor|execut|empres|financ|investi/i, 'terno'],
+  [/profess/i, 'professor'],
+  [/mecân|mecan|operári|operari|eletric|solda|metal|orbita|encanador|técnic|tecnic/i, 'mecanico'],
+  [/pedreir|obra|engenheir|arquitet|gari|pintor|carpint/i, 'obra'],
+  [/cozinh|chef|padeir|confeit|garç|garcom|merend/i, 'cozinha'],
+  [/rural|agro|boia|pescador|marisq|lavrador|fazend|sitiant|roça|agricult/i, 'roca'],
+  [/entregador|motoboy|carteiro/i, 'entregador'],
+  [/piloto|comissári|motorista_onibus|motorista de ônibus/i, 'piloto'],
+  [/futebol|atleta|treinador|jogador/i, 'atleta'],
+  [/cantor|ator|atriz|modelo|influenc|músic|music|artista|palco/i, 'palco'],
+  [/jornal|public|program|desenv|escrit|social|admin|servidor|telemark|recepc|secret|psic/i, 'social'],
+];
+
+/** O que cada um veste, pela ordem do que mais pesa: o estado, a idade, a época, o trabalho e o dinheiro. */
+function roupaDe(vida: EstadoVida, en: Entidade, idade: number, estado: Estado, emCasa: boolean): NomeRoupa {
+  const eu = vida.entidades['eu']!;
+  const sou = en.id === 'eu';
+  if (estado === 'preso') return 'preso';
+  if (estado === 'luto') return 'luto';
+  if (idade < 1) return 'body';
+  if (idade < 4) return 'macacaozinho';
+  const antiga = vida.ano < 1945;
+  const chave = chaveDoRosto(en);
+  if (antiga && idade >= 14) return en.genero === 'f' ? 'antiga_saia' : 'antiga';
+  if (idade < 18) return emCasa ? (sorte(chave, 'rm') < 0.5 ? 'listrada' : idade > 12 ? 'moletom' : 'camiseta') : 'escolar';
+  if (estado === 'doente' && emCasa === false) return 'hospital';
+  if (sou) {
+    const cargo = eu.t['cargo'] ?? '';
+    if (cargo) return /monarca|rei|soberan|coroa/i.test(cargo) ? 'realeza' : /presidente|regime|ditador/i.test(cargo) ? 'presidente' : 'terno';
+  }
+  const oficio = sou ? (eu.t['carreira'] ?? '') : (en.t['ocupacao'] ?? '');
+  const trabalha = oficio !== '' && !en.q['aposentado'] && !(sou ? (en.n['renda'] ?? 0) < 1 : false);
+  const farda = trabalha ? OFICIOS.find(([r]) => r.test(oficio))?.[1] : undefined;
+  if (farda && !(emCasa && sorte(chave, `folga${vida.ano >> 1}`) < 0.35)) return farda;
+  const rico = sou ? patrimonioTotal(vida) : ['amor', 'filho'].includes(papelBase(en.id)) ? patrimonioTotal(vida) * 0.7 : (en.n['dinheiro'] ?? 0);
+  const classe = sou || en.id !== 'amor' ? (eu.n['classe_origem'] ?? 3) : 3;
+  if (vida.ano >= 2120) return 'futuro';
+  if (rico > 20e6) return en.genero === 'f' ? escolher(['gala', 'blazer', 'gala'], chave, 'r') : escolher(['terno', 'linho', 'terno'], chave, 'r');
+  if (rico > 1.5e6) return en.genero === 'f' ? escolher(['blazer', 'florido'], chave, 'r') : escolher(['linho', 'polo', 'social'], chave, 'r');
+  if (rico < 4000 && classe <= 1) return escolher(['gasta', 'regata', 'camiseta'], chave, 'p');
+  return en.genero === 'f' ? escolher(['florido', 'camiseta', 'moletom', 'polo', 'florido'], chave, 'v') : escolher(['camiseta', 'polo', 'regata', 'listrada', 'moletom'], chave, 'v');
+}
+
+export function estadoDe(vida: EstadoVida, en: Entidade): Estado {
+  const n = en.n;
+  const deEsteAno = (q: string, anos = 0): boolean => en.q[q] !== undefined && vida.ano - en.q[q]!.ano <= anos;
+  if (en.id === 'eu') {
+    if (en.q['na_prisao']) return 'preso';
+    const partiu = Object.values(vida.entidades).some((x) => x.id !== 'eu' && x.tipo === 'pessoa' && x.vivo === false && x.morte !== undefined && vida.ano - x.morte <= 0 && ['mae', 'pai', 'avo', 'amor', 'filho', 'irmao', 'amigo'].includes(papelBase(x.id)));
+    if (partiu && vida.idade >= 4) return 'luto';
+    if ((n['saude'] ?? 80) < 28) return 'doente';
+    if (deEsteAno('acidentado')) return 'ferido';
+    if ((n['fama'] ?? 0) >= 60) return 'famoso';
+    if ((n['felicidade'] ?? 50) < 22 || (en.q['workaholic'] && (n['felicidade'] ?? 50) < 45)) return 'exausto';
+    return (n['felicidade'] ?? 50) >= 72 ? 'feliz' : 'saudavel';
+  }
+  if (en.q['doente'] || (n['saude'] ?? 80) < 22) return 'doente';
+  if ((n['magoa'] ?? 0) >= 45 || (en.q['desempregado'] && sorte(chaveDoRosto(en), 'd') < 0.5)) return 'exausto';
+  return (n['vinculo'] ?? 50) >= 78 ? 'feliz' : 'saudavel';
+}
+
+/** A pessoa como ela está hoje: o rosto de nascença, a idade, o cabelo que embranquece, a roupa e o estado. */
+export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa = true): Aparencia {
+  const en = vida.entidades[id]!;
+  const idade = Math.max(0, id === 'eu' ? vida.idade : (en.vivo === false && en.morte ? en.morte : vida.ano) - (en.nascimento ?? vida.ano));
+  const chave = chaveDoRosto(en);
+  const t = tracosDe(vida, id, rostos);
+  const estado = estadoDe(vida, en);
+  const roupa = roupaDe(vida, en, idade, estado, emCasa);
+  const grisalho = 42 + sorte(chave, 'gr') * 16;
+  const corCabelo = idade > grisalho + 20 ? COR_BRANCO : idade > grisalho ? COR_GRISALHO : t.corCabelo;
+  // O homem perde cabelo com a idade, e a criança ainda não tem barba nem o corte de gente grande.
+  const calvo = !t.mulher && idade > 48 && sorte(chave, 'calvo') < 0.35;
+  return {
+    ...t,
+    idade,
+    corCabelo,
+    cabelo: calvo ? 0 : t.cabelo,
+    barba: idade < 19 ? 0 : t.barba,
+    oculos: t.oculos ? idade > 7 : idade > 46 && sorte(chave, 'oc') < 0.5,
+    roupa,
+    estado,
+    ...(['camiseta', 'listrada', 'polo', 'moletom', 'regata', 'florido', 'blazer', 'body', 'social'].includes(roupa) ? { tinta: escolher(CORES_DE_ROUPA, `${chave}${vida.ano >> 2}`, 'tinta') } : {}),
+  };
+}
+
+/** Gente que quem joga não conhece pelo nome: o rosto sai do lugar que ela ocupa na cena. */
+export function figurante(semente: string, idade: number, mulher: boolean, roupa: NomeRoupa, estado: Estado = 'saudavel'): Aparencia {
+  const t = herdar(semente, mulher);
+  const pele = peleDoBrasil(semente);
+  return { ...t, pele, corCabelo: idade > 60 ? COR_BRANCO : idade > 50 ? COR_GRISALHO : pele >= 4 ? 0 : t.corCabelo, idade, roupa, estado, tinta: escolher(CORES_DE_ROUPA, semente, 't') };
+}
+
+const ESCAPAR = /[.*+?^${}()|[\]\\]/g;
+/** Quem está na cena: quem o texto diz pelo nome, quem é o assunto dela e, sem ninguém, quem mora com quem joga. */
+export function quemAparece(vida: EstadoVida, texto: string, ator?: string, fonte?: string): string[] {
+  const vivos = Object.values(vida.entidades).filter((x) => (x.tipo === 'pessoa' || x.tipo === 'animal') && x.id !== 'eu');
+  const lista: string[] = [];
+  const por = (id: string | undefined): void => {
+    if (id && id !== 'eu' && vida.entidades[id] && !lista.includes(id)) lista.push(id);
+  };
+  if (ator && vida.entidades[ator]?.vivo !== false) por(ator);
+  if (fonte && vida.entidades[fonte]?.vivo !== false) por(fonte);
+  for (const x of vivos) if (x.vivo !== false && x.nome && new RegExp(`(^|[^\\p{L}])${x.nome.replace(ESCAPAR, '\\$&')}([^\\p{L}]|$)`, 'u').test(texto)) por(x.id);
+  // "a sua mãe", "os seus pais", "seu irmão": o texto que diz o parentesco sem o nome.
+  const dito: readonly [RegExp, string][] = [[/\b(sua|a) mãe\b|\bseus pais\b|\bsua família\b/i, 'mae'], [/\b(seu|o) pai\b|\bseus pais\b|\bsua família\b/i, 'pai'], [/\bsua avó\b|\ba vó\b|\bsua vó\b/i, 'avo']];
+  for (const [r, id] of dito) if (r.test(texto) && vida.entidades[id]?.vivo !== false) por(id);
+  return lista.slice(0, 4);
+}
+
+/** Quem mora com quem joga: os pais até ele sair de casa; depois, o par, os filhos pequenos e o bicho. */
+export function deCasa(vida: EstadoVida): string[] {
+  const e = vida.entidades;
+  const vivo = (id: string): boolean => e[id] !== undefined && e[id]!.vivo !== false;
+  const eu = e['eu']!;
+  const lista: string[] = [];
+  const comPais = vida.idade < 18 || (vida.idade < 27 && !(eu.n['custo'] ?? 0));
+  if (comPais) {
+    if (vivo('mae')) lista.push('mae');
+    if (vivo('pai') && !eu.q['pais_separados']) lista.push('pai');
+    if (!lista.length && vivo('avo')) lista.push('avo');
+    for (const i of IRMAOS) if (vivo(i) && vida.ano - (e[i]!.nascimento ?? 0) < 22 && lista.length < 3) lista.push(i);
+  } else {
+    if (vivo('amor') && (eu.q['casado'] || eu.q['mora_junto'] || eu.q['namoro'])) lista.push('amor');
+    for (const f of FILHOS) if (vivo(f) && vida.ano - (e[f]!.nascimento ?? 0) < 21) lista.push(f);
+  }
+  if (vivo('pet')) lista.push('pet');
+  return lista.slice(0, 4);
+}

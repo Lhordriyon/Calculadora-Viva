@@ -2,7 +2,7 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20domingo%20que%20ningu%C3%A9m%20vende-17716A)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Carne%20e%20Osso%201-17716A)
 ![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1721-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
@@ -14,6 +14,23 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## Carne e Osso, etapa 1 · 31/12/2026
+
+O jogo agora se vê.
+
+**O que chegou**
+
+- **A sua vida em cena.** O terço de cima da tela mostra onde você está e quem está com você, em qualquer história do jogo.
+- **Rostos.** Você e cada pessoa têm rosto, que envelhece. Os filhos puxam os pais.
+- **Tudo responde ao toque.** A pessoa acena e diz o que lembra de você; o bicho pula, a luz apaga, a TV muda de canal.
+- **Casa, rua e trabalho.** Três botões embaixo da cena mostram a sua casa (dez níveis), a sua cidade ou o seu país, e o lugar onde você trabalha.
+- **Agir.** A partir dos 16, mude de cidade ou de país, troque de trabalho, entre na faculdade ou largue, quando quiser.
+- **Tela de novidades.** Abre uma vez depois de atualizar e fica no menu.
+
+**O que não chegou:** os momentos em tela cheia, as 80 ações novas e o topo com perda. São as próximas etapas.
+
+**Para testar:** toque em quem está na cena e, depois, em Rua e Trabalho.
 
 ## O domingo que ninguém vende · 31/12/2026
 

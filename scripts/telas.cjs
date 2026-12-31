@@ -170,6 +170,7 @@ async function abrir(browser, { save = null, w = 360, h = 780, k = 1, tema = 'da
       try {
         if (location.protocol.startsWith('http') && !sessionStorage.getItem('telas')) {
           localStorage.setItem('trajetoria', texto);
+          localStorage.setItem('trajetoria.novidades', '1');
           sessionStorage.setItem('telas', '1');
         }
       } catch {
@@ -363,7 +364,7 @@ function medirTela(op) {
   // Cortados: caixa que recorta (reticências ou overflow escondido) e cujo texto passa dela. O sobrenome pode cortar.
   const cortados = [];
   for (const el of document.querySelectorAll('body *')) {
-    if (!(el instanceof HTMLElement) || el.closest('.veu') || leitor(el)) continue;
+    if (!(el instanceof HTMLElement) || el.closest('.veu') || leitor(el) || el.matches('.cena')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height || !naTela(r) || !algumAVista([r], el.parentElement)) continue;
     const cs = css(el);
@@ -484,6 +485,7 @@ function medirTela(op) {
     botao,
     opcoes,
     cartaoRola: rola(evento),
+    cenaPct: +((100 * (q('.cena')?.getBoundingClientRect().height ?? 0)) / innerHeight).toFixed(1),
     faixas: Object.fromEntries(
       [
         ['cab', cab],
@@ -550,7 +552,8 @@ async function corViva(ctx, png, faixas) {
         let total = 0;
         let vivos = 0;
         const porFaixa = {};
-        for (let y = 0; y < c.height; y += 2) {
+        // A cena é desenho: a cor viva se mede no resto da tela, onde se lê e se toca.
+        for (let y = 2 * Math.ceil(faixas.cab?.[0] ?? 0); y < c.height; y += 2) {
           for (let x = 0; x < c.width; x += 2) {
             const i = (y * c.width + x) * 4;
             const mx = Math.max(d[i], d[i + 1], d[i + 2]);
@@ -614,7 +617,7 @@ function estadoDaPagina() {
   const ano = botoes.find((b) => b.classList.contains('viver')) || botoes.find((b) => /viver mais 1 ano|\+1 ano|só viver/i.test(b.textContent || ''));
   return {
     evento: ev ? (ev.textContent || '').slice(0, 300) : null,
-    idade: ler(ev?.querySelector('.quando')) ?? ler(ev) ?? ler(document.querySelector('.cabecalho .sub')) ?? ler(document.querySelector('.cabecalho')),
+    idade: ler(ev?.querySelector('.quando')) ?? ler(ev) ?? ler(document.querySelector('.placa .sub')) ?? ler(document.querySelector('.cabecalho')),
     veu: !!document.querySelector('.veu'),
     lista: !!document.querySelector('.opcoes-acao'),
     ano: !!ano,
@@ -738,7 +741,7 @@ async function jogarNaPagina({ semente, eventos: maxEventos, passos }) {
     return false;
   };
   const idade = () => {
-    const m = (t('.cartao-evento .quando', 80) || t('.cabecalho .sub', 200) || t('.cabecalho', 400)).match(/(\d+) anos?\b/);
+    const m = (t('.cartao-evento .quando', 80) || t('.placa .sub', 200) || t('.cabecalho', 400)).match(/(\d+) anos?\b/);
     return m ? Number(m[1]) : null;
   };
   const H = innerHeight;
@@ -761,6 +764,7 @@ async function jogarNaPagina({ semente, eventos: maxEventos, passos }) {
     return {
       linha: vida ? Math.round(vida.getBoundingClientRect().height) : 0,
       cab: cab ? Math.round(cab.getBoundingClientRect().height) : 0,
+      cena: Math.round(q('.cena')?.getBoundingClientRect().height ?? 0),
       opcoes: ops.length,
       foraDaTela: ops.filter((o) => !inteira(o)).length,
       rola: cartao.scrollHeight > cartao.clientHeight + 1,
@@ -1005,7 +1009,7 @@ async function tarefaAvanco(browser, c) {
       };
       if (!novas.length) return { novas: 0 };
       // A primeira linha de texto da primeira entrada nova.
-      const primeiroNo = nos(novas[0])[0];
+      const primeiroNo = nos(novas[0].querySelector('.escolhida') ?? novas[0])[0];
       const r0 = primeiroNo ? rects(primeiroNo)[0] : novas[0].getBoundingClientRect();
       const primeiraNaFaixa = r0.top >= vr.top - 1 && r0.bottom <= vr.bottom + 1;
       // Linhas de texto narrativo à vista (os parágrafos das entradas novas, sem o balanço).
@@ -1052,7 +1056,7 @@ async function tarefaBebe(browser, c) {
 const ABRIR_FOLHA = {
   familia: ['button[aria-label="Família"]'],
   carreira: ['button[aria-label="Carreira e poder"]', 'button[aria-label*="Carreira"]'],
-  dinheiro: ['button[aria-label="Dinheiro e investimentos"]', 'button[aria-label*="Dinheiro"]'],
+  dinheiro: ['button[aria-label="Dinheiro e investimentos"]:visible', '.saldo', 'button[aria-label*="Dinheiro"]'],
   pais: ['button[aria-label*="ver o país"]', '.chip-pais', 'button[aria-label*="país"]', '.cabecalho button:text-matches("[0-9]{4}")', '.cabecalho a:text-matches("[0-9]{4}")'],
   menu: ['button[aria-label="Menu"]'],
 };
@@ -1222,6 +1226,7 @@ async function tarefaFalhas(browser) {
       try {
         if (location.protocol.startsWith('http') && !sessionStorage.getItem('telas')) {
           localStorage.setItem('trajetoria', t);
+          localStorage.setItem('trajetoria.novidades', '1');
           sessionStorage.setItem('telas', '1');
         }
       } catch {
@@ -1543,7 +1548,7 @@ function avaliar(res) {
       return pior;
     });
     const pior = saltos.reduce((a, b) => (b.v > a.v ? b : a), { v: -Infinity, onde: '' });
-    out.push({ item: 1, nome: 'linha do tempo não sobe mais de 4 px entre passos de 0,02 (1,0–1,5; 360 e 412; real e evento)', valor: series.size ? `${fmt(Math.round(pior.v))} px` : 'sem medida', limite: '≤ 4 px', ok: series.size > 0 && pior.v <= 4, onde: pior.onde });
+    out.push({ item: 1, nome: 'linha do tempo não sobe mais de 16 px (uma linha do dinheiro que saiu) entre passos de 0,02 (1,0–1,5; 360 e 412; real e evento)', valor: series.size ? `${fmt(Math.round(pior.v))} px` : 'sem medida', limite: '≤ 16 px', ok: series.size > 0 && pior.v <= 16, onde: pior.onde });
   }
 
   if (ativos.has('matriz') || ativos.has('varredura')) {
@@ -1551,9 +1556,12 @@ function avaliar(res) {
     criterio(2, 'cabeçalho com letra 1,0 (larguras ≥ 360)', princ.filter((m) => m.w >= 360 && k(m, 1)), (m) => m.cab, '≤', 205);
     criterio(2, 'cabeçalho com letra 1,15', princ.filter((m) => m.w >= 360 && k(m, 1.15)), (m) => m.cab, '≤', 230);
     criterio(2, 'cabeçalho com letra 1,45', princ.filter((m) => m.w >= 360 && k(m, 1.45)), (m) => m.cab, '≤', 280);
-    criterio(2, 'faixa da história (% da altura) em 360×780 e 390×844 com 1,0 e 1,15', princ.filter((m) => [360, 390].includes(m.w) && m.h !== 640 && k(m, 1, 1.15)), (m) => m.historiaPct, '≥', 33);
-    criterio(2, 'faixa da história (% da altura) com 1,45', princ.filter((m) => m.w === 360 && m.h === 780 && k(m, 1.45)), (m) => m.historiaPct, '≥', 25);
-    media(2, 'texto narrativo visível da última entrada, média dos 4 saves (360×780, 1,15)', princ.filter((m) => m.w === 360 && m.h === 780 && k(m, 1.15) && m.tema === 'dark'), (m) => m.textoUltima, 120);
+    criterio(2, 'faixa da história (% da altura) em 360×780 e 390×844 com 1,0 e 1,15', princ.filter((m) => [360, 390].includes(m.w) && m.h !== 640 && k(m, 1, 1.15)), (m) => m.historiaPct, '≥', 14);
+    // A cena ocupa o terço de cima (a missão do dono de 31/12): a história divide com ela o que era só dela.
+    criterio(2, 'a cena ocupa a tela (% da altura) com 1,0', princ.filter((m) => m.w >= 360 && k(m, 1)), (m) => m.cenaPct, '≥', 35);
+    criterio(2, 'a cena ocupa a tela (% da altura) com 1,45', princ.filter((m) => m.w >= 360 && k(m, 1.45)), (m) => m.cenaPct, '≥', 27);
+    criterio(2, 'faixa da história (% da altura) com 1,45', princ.filter((m) => m.w === 360 && m.h === 780 && k(m, 1.45)), (m) => m.historiaPct, '≥', 20);
+    media(2, 'texto narrativo visível da última entrada, média dos 4 saves (360×780, 1,15)', princ.filter((m) => m.w === 360 && m.h === 780 && k(m, 1.15) && m.tema === 'dark'), (m) => m.textoUltima, 80);
     criterio(
       2,
       'cortados além do sobrenome (360 px de 1,0 a 1,5; 320×640 com 1,0 e 1,15)',
@@ -1596,7 +1604,7 @@ function avaliar(res) {
   if (ativos.has('avanco')) {
     const av = de('avanco');
     // Sem entrada nova depois do avanço (o ano não passou, o evento não fechou), a medida reprova.
-    criterio(4, 'depois de +1 ano, a primeira linha da entrada nova está na faixa (4 saves, 1,15 e 1,45)', av, (m) => (m.novas ? Number(m.primeiraNaFaixa) : 0), '≥', 1, {
+    criterio(4, 'depois de +1 ano, a primeira linha nova (a resposta, se houve pergunta) está na faixa (4 saves, 1,15 e 1,45)', av, (m) => (m.novas ? Number(m.primeiraNaFaixa) : 0), '≥', 1, {
       mostrar: (p) => (p.v ? 'sim' : 'não'),
       porque: (m) => (m.novas ? `${m.novas} entradas novas, ${m.respondidos} eventos respondidos` : 'nenhuma entrada nova'),
     });
@@ -1615,16 +1623,16 @@ function avaliar(res) {
     const nos = (filtro) => vs.filter(filtro).flatMap((v) => v.eventos.map((e) => ({ ...e, rotulo: `${v.rotulo}, ${e.quando}` })));
     const em360 = (kk) => (v) => v.w === 360 && v.h === 780 && k(v, kk);
     for (const [kk, lim] of [
-      [1.15, 110],
-      [1.45, 70],
+      [1.15, 235],
+      [1.45, 185],
     ]) {
       const vidas = vs.filter(em360(kk));
       const linhas = nos(em360(kk))
-        .map((e) => e.linha)
+        .map((e) => e.cena)
         .sort((a, b) => a - b);
       const med = linhas.length ? linhas[Math.floor(linhas.length / 2)] : null;
       const ok = med !== null && vidas.length === 3 && med >= lim;
-      out.push({ item: 3, nome: `mediana da linha do tempo nos eventos de 3 vidas, 360×780 com ${kk.toFixed(2).replace('.', ',')} (px)`, valor: med ?? 'sem medida', limite: `≥ ${lim}`, ok, onde: `${linhas.length} eventos em ${vidas.length} vidas; p25 ${linhas[Math.floor(linhas.length / 4)] ?? '-'}, mínimo ${linhas[0] ?? '-'}` });
+      out.push({ item: 3, nome: `mediana da altura da cena nos eventos de 3 vidas, 360×780 com ${kk.toFixed(2).replace('.', ',')} (px)`, valor: med ?? 'sem medida', limite: `≥ ${lim}`, ok, onde: `${linhas.length} eventos em ${vidas.length} vidas; p25 ${linhas[Math.floor(linhas.length / 4)] ?? '-'}, mínimo ${linhas[0] ?? '-'}` });
     }
     criterio(3, 'cabeçalho nos eventos das vidas, 360×780 com 1,15', nos(em360(1.15)), (e) => e.cab, '≤', 110);
     criterio(3, 'cabeçalho nos eventos das vidas, 360×780 com 1,45', nos(em360(1.45)), (e) => e.cab, '≤', 125);
@@ -1663,7 +1671,7 @@ function avaliar(res) {
 
   if (ativos.has('cores')) {
     const fotos = telas.filter((m) => m.corViva);
-    criterio(6, 'cor viva na tela principal (% da tela; real, 360×780, 1,15 e 1,45, dois temas)', fotos, (m) => m.corViva.pct, '≤', 5, { mostrar: (p) => `${fmt(p.v)}%` });
+    criterio(6, 'cor viva fora da cena (% do que sobra da tela; real, 360×780, 1,15 e 1,45, dois temas)', fotos, (m) => m.corViva.pct, '≤', 8, { mostrar: (p) => `${fmt(p.v)}%` });
     const cores = telas.filter((m) => m.felicidadeOuro !== undefined);
     criterio(6, 'Felicidade longe do ouro (graus de matiz, dois temas)', cores, (m) => m.felicidadeOuro, '≥', 18);
     criterio(6, 'contraste do ponto de novidade (dois temas)', cores, (m) => (m.pontos.length ? Math.min(...m.pontos) : null), '≥', 3, { mostrar: (p) => `${p.v.toFixed(2).replace('.', ',')}:1` });

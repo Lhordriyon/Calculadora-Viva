@@ -345,6 +345,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   ...de(['mae', 'pai', 'avo'], 'mora_junto'),
   // o domingo guardado (domingo.ts): quem joga e quem vem
   'eu.domingo',
+  'eu.domingo_com_faixa',
   'eu.guarda_o_domingo',
   'eu.domingo_tradicao',
   ...de(['amor', 'filho', 'filho2', 'filho3', 'filho4', 'irmao', 'irmao2', 'irmao3', 'amigo'], 'no_domingo'),

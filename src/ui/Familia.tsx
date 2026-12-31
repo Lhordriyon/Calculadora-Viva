@@ -3,6 +3,7 @@ import { useState } from 'preact/hooks';
 import { chanceDoPlano, faltaNoPlano, planoDe, terminaEm } from '../motor/ambicoes.ts';
 import { Fazer } from './Fazer.tsx';
 import { Folha } from './Folha.tsx';
+import { Rosto } from './Rosto.tsx';
 import { acoesComPessoa, fichasUsadas } from '../motor/acoes.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import { motivoParaNaoOperar, type Operacao } from '../motor/carteira.ts';
@@ -348,6 +349,7 @@ export function Familia({ vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
             const dinheiro = id === 'mae' || id === 'pai' || id === 'avo' ? patrimonioDe(en) : null;
             return (
               <li class={`pessoa${viva ? '' : ' falecida'}`} key={id}>
+                <Rosto vida={vida} id={id} tamanho={62} />
                 <div class="quem">
                   <b>{en.nome}</b>
                   <span>
