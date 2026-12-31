@@ -15,6 +15,8 @@ Mais variedade com os motores que já existem (I-537 a I-541).
 - **As cenas montadas** (`demiurgo.json`) ganham peso, sem mudar nenhuma peça.
 - **A subida explicada pelo emprego** (`lugar.ts`) só conta enquanto ele durou.
 - **A derrota na urna** (`storylets.ts`) não aponta mais como causa o cargo que a pessoa já tinha (I-545).
+- **Duas cenas que cabiam e nunca vinham** (I-550): o show da banda é marcado pela escolha, a Zona Franca tem a vez das raras, e `scripts/pesos.ts` não tira mais essa vez.
+- **A prova:** 10.000 vidas nas 11 etapas. Toques por vida 513,0 → 489,4; V20 83,0% → 83,5%; assinaturas 902 → 895 (a meta de 918 continua aberta, I-544); vidas com ex 24,9% → 20,4%.
 
 ---
 
