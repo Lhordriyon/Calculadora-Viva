@@ -21,7 +21,7 @@ import { ALCADA, mandatoDoConselho, reserva } from './mandato-sisic.ts';
 import { controladaPor } from './societario.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
 import { cicloDoPais, oPais, paisDaEmpresa } from './mundo-das-empresas.ts';
-import { fatorDaMaoDeObra, SALARIOS, type Salario, exportacaoDe, alcanceDaCampanha, atratividade, fatorDoInsumo, forcaDaConcorrente, precoDoSetor, temMidia, custoDaObra, custoDeExportar, custoDoLancamento, economiaDo, jurosDaEmpresa, motivoParaNaoOperarNegocio, ocupacaoDe, ofertaDe, operarNegocio, PRECOS, espacoNoMercado, procura, velhiceDoProduto, type OperacaoNegocio, type Preco } from './negocio.ts';
+import { folhaDoAno, exportacaoDe, alcanceDaCampanha, atratividade, fatorDoInsumo, forcaDaConcorrente, precoDoSetor, temMidia, custoDaObra, custoDeExportar, custoDoLancamento, economiaDo, jurosDaEmpresa, motivoParaNaoOperarNegocio, ocupacaoDe, ofertaDe, operarNegocio, PRECOS, espacoNoMercado, procura, velhiceDoProduto, type OperacaoNegocio, type Preco } from './negocio.ts';
 import { estruturaDe } from './unidades.ts';
 import { CREDITO_DA_EMPRESA, ATRATIVIDADE_NO_CRESCIMENTO, CONCORRENCIA, CAPITAL_MINIMO_EMPRESA } from './regras.ts';
 import { formatarDinheiro as reais, pedidosDiante } from './texto.ts';
@@ -208,8 +208,7 @@ export function prepararGiro(e:EstadoVida,c:Conteudo,grupo:readonly Entidade[],f
     const eco=economiaDo(setor);
     const estrutura=estruturaDe(e,c,x);
     const p=PRECOS[(x.t.preco as Preco) || 'medio'];
-    const fixo=(estrutura.capacidadePelaCidade*eco.fixo+estrutura.porteDoApoio) *
-      SALARIOS[(x.t.salario as Salario) || 'mercado'].fixo * (x.t.pais ? 1 : fatorDaMaoDeObra(e));
+    const fixo=folhaDoAno(e,c,x,estrutura);
     const obrigacoes=fixo+(n.divida ?? 0)*(jurosDaEmpresa(e)+CREDITO_DA_EMPRESA.amortizacao);
     if(caixa(x)>=obrigacoes+reserva(e,x))continue;
     const margem=precoDoSetor(ofertaDe(e,x.t.setor))*p.preco*(x.q.guerra ? 1-CONCORRENCIA.corteNaGuerra : 1)*

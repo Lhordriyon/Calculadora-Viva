@@ -273,7 +273,7 @@ export function areaDaOperacao(tipo: string, acao = ''): Area {
   if (tipo === 'promissoria' || tipo === 'compromisso') return 'relacoes';
   if (tipo === 'projeto' || tipo === 'responder') return 'planos';
   if (tipo === 'jogada') return 'jogada';
-  if (['criarHolding', 'paraAHolding', 'fundarSubsidiaria', 'aportarNaControlada', 'dividendosDaControlada', 'venderParticipacao', 'venderSubsidiaria', 'transferirCaixa', 'dupla', 'governanca'].includes(tipo)) return 'grupo';
+  if (['criarHolding', 'paraAHolding', 'fundarSubsidiaria', 'aportarNaControlada', 'dividendosDaControlada', 'venderParticipacao', 'venderSubsidiaria', 'transferirCaixa', 'retirarOrdem', 'dupla', 'governanca'].includes(tipo)) return 'grupo';
   return 'empresa';
 }
 

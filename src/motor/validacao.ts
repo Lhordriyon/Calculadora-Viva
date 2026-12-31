@@ -861,7 +861,7 @@ function verificarTextos(
   if (blocos.some((b) => b.efeitos.rodada)) extras.add('rodada');
   if (blocos.some((b) => b.efeitos.venderEmpresa || b.efeitos.venderSubsidiarias || b.efeitos.abrirCapital)) extras.add('venda');
   if (blocos.some((b) => b.efeitos.fecharEmpresa)) extras.add('sobra');
-  if (blocos.some((b) => b.efeitos.recomprar)) extras.add('custo');
+  if (blocos.some((b) => b.efeitos.recomprar || b.efeitos.votos)) extras.add('custo');
   if (blocos.some((b) => b.efeitos.pagar)) extras.add('pagou');
   // A chefia aceita: o nome do cargo novo (carreira.ts › subirDeCargo).
   if (blocos.some((b) => b.efeitos.subirDeCargo)) extras.add('cargo');

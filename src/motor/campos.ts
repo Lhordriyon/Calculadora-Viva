@@ -5,10 +5,11 @@
  */
 import { PAIS_V, PESSOA_V, TEXTOS_V } from './atlas.ts';
 import { ENSAIOS, PASTAS, PERGUNTAS, RAMO_IDS } from './fronteiras.ts';
-import { ATIVOS, CARGO_DE_DONO, CLASSES, CONTAS, ENTIDADES, FILHOS, OFICIOS_COM_DIPLOMA, OFICIOS_POR_CONTA, PARCEIROS, POLITICAS, PRIMEIRO_OFICIO, SETOR_DO_CURSO, papelBase } from './constantes.ts';
+import { AMIGOS, ATIVOS, CARGO_DE_DONO, CLASSES, CONTAS, ENTIDADES, FILHOS, OFICIOS_COM_DIPLOMA, OFICIOS_POR_CONTA, PARCEIROS, POLITICAS, PRIMEIRO_OFICIO, SETOR_DO_CURSO, papelBase } from './constantes.ts';
 import { ANOS_DO_CURSO, HOLDING, BOLSA, GENTE_DE_ANTES, LONGO_PRAZO, MAX_EMPRESAS, MAX_FUNCIONARIOS, PAIS_EM_2026, PARTE_DA_CLASSE_NO_PIB, PARTE_DO_MERCADO_NO_PIB, RENDA_DE_ANTES, VALOR_POR_FUNCIONARIO } from './regras.ts';
 import { deQuando, gostoDe, humorDe, visaoDe } from './relacoes.ts';
 import type { Entidade, Entrada, EstadoVida, Qualidade } from './tipos.ts';
+import { motivoDosVotos, precoDosVotos, votosDe, votosParaMaioria } from './votos.ts';
 
 /** Sistemas do jogo: uma ação precisa mexer em pelo menos dois; um campo precisa ser lido por dois. */
 export type Sistema = 'corpo' | 'humor' | 'mente' | 'dinheiro' | 'relacoes' | 'carreira' | 'carater' | 'origem' | 'mundo' | 'poder' | 'historia';
@@ -170,6 +171,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** 1 para quem mora em prédio: o vizinho de cima, o síndico e o elevador só existem nele (I-518). */
   em_predio: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   traco: { tipo: 'texto', sistema: 'carater' },
+  /** O nome de quem aprendeu a fechar a casa e ainda está na sua vida; vazio se ninguém (quemFechava). */
+  quem_fechava: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** Onde foi parar quem aprendeu com você: 'concorrente', 'longe' ou, vazio, a mesma casa (compromissos.ts). */
   destino: { tipo: 'texto', sistema: 'relacoes' },
   /** O sonho que a pessoa recebeu de quem joga (id de mundo.json › projetos com `sonho`, bloco S3): quem herda começa a vida com ele. */
@@ -647,6 +650,29 @@ const COMPROMISSO: Record<string, DefCampo> = {
   prazo: { tipo: 'num', sistema: 'relacoes' },
 };
 
+/** A ordem de mandar o caixa para cima que a subsidiária contestou (recursos.ts): `rec<entrada>`. */
+const RECURSO: Record<string, DefCampo> = {
+  nome: { tipo: 'texto', sistema: 'poder', derivado: true },
+  /** O número da empresa que contestou. */
+  empresa: { tipo: 'texto', sistema: 'dinheiro' },
+  valor: { tipo: 'num', sistema: 'dinheiro', reais: true },
+  prazo: { tipo: 'num', sistema: 'poder' },
+};
+
+/** O estoque de uma oficina, por modelo, número e lado (pares.ts): `lote`. */
+const LOTE: Record<string, DefCampo> = {
+  nome: { tipo: 'texto', sistema: 'dinheiro', derivado: true },
+  modelo: { tipo: 'texto', sistema: 'dinheiro' },
+  numero: { tipo: 'texto', sistema: 'dinheiro' },
+  esquerdos: { tipo: 'num', sistema: 'dinheiro', limites: [0, Infinity] },
+  direitos: { tipo: 'num', sistema: 'dinheiro', limites: [0, Infinity] },
+  prometidos: { tipo: 'num', sistema: 'relacoes' },
+  vendidos: { tipo: 'num', sistema: 'dinheiro', limites: [0, Infinity] },
+  trocas: { tipo: 'num', sistema: 'historia' },
+  /** Pares que se prometeu e a prateleira não tinha. */
+  faltaram: { tipo: 'num', sistema: 'relacoes', derivado: true },
+};
+
 /**
  * A unidade operacional (unidades.ts, missão Capitalismo vivo, I-158): o estabelecimento de uma pessoa jurídica (a
  * fábrica, a loja, o laboratório), com a empresa dona pelo número dela, a forma, a cidade, a capacidade que vende (a
@@ -686,6 +712,15 @@ const EMPRESA: Record<string, DefCampo> = {
   clientes_h: { tipo: 'num', sistema: 'dinheiro' },
   /** Recomprar a maioria cabe no bolso de quem joga? (1 ou 0; a história da oferta contra quem joga, bloco H7). */
   recompra_cabe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
+  /** Os seus votos em 10.000 e os lotes que decidem quem manda (controle.ts). */
+  votos_seus: { tipo: 'num', sistema: 'poder', derivado: true, milhar: true },
+  votos_a_comprar: { tipo: 'num', sistema: 'poder', derivado: true, milhar: true },
+  votos_a_cancelar: { tipo: 'num', sistema: 'poder', derivado: true, milhar: true },
+  votos_do_empate: { tipo: 'num', sistema: 'poder', derivado: true, milhar: true },
+  preco_de_comprar: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
+  preco_de_cancelar: { tipo: 'num', sistema: 'dinheiro', derivado: true, reais: true },
+  comprar_votos_cabe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
+  cancelar_votos_cabe: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   /** A sobra (positiva) ou a falta de oferta no setor dela, em % (negocio.ts › anoDosSetores). */
   sobra_no_setor: { tipo: 'num', sistema: 'carreira', derivado: true },
   /** O que a empresa deve aos bancos (negocio.ts): paga o juro e 10% por ano, do caixa. */
@@ -784,6 +819,8 @@ export function camposDe(ent: string): Record<string, DefCampo> {
   if (ent.startsWith('tit')) return TITULO;
   if (ent.startsWith('prm')) return PROMISSORIA;
   if (ent.startsWith('cmp')) return COMPROMISSO;
+  if (ent.startsWith('rec')) return RECURSO;
+  if (ent.startsWith('lote')) return LOTE;
   if ((CONTAS as readonly string[]).includes(ent)) return CONTA;
   if (ent.startsWith('setor_')) return SETOR;
   if (ent.startsWith('unidade')) return UNIDADE;
@@ -1089,6 +1126,11 @@ export function papelDaPessoa(e: EstadoVida, quem: string | undefined): string |
 }
 
 /** As promissórias da vida, da mais antiga para a mais nova. */
+/** Quem aprendeu a fechar a casa e ainda está na vida de quem joga (compromissos.ts): o papel que ocupa hoje. */
+export function quemFechava(e: EstadoVida): string | undefined {
+  return ['aprendiz', ...AMIGOS].find((p) => e.entidades[p]?.q['sabe_fechar'] && e.entidades[p]!.vivo !== false);
+}
+
 /** O que quem joga prometeu e ainda não fechou (compromissos.ts). */
 export function compromissosDe(e: EstadoVida): Entidade[] {
   const saida: Entidade[] = [];
@@ -1320,6 +1362,26 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         const eu = e.entidades['eu'];
         return falta > 0 && custo > 0 && donaDe(en)==='eu' && (en.n.participacao_socia ?? 0)<=1-BOLSA.controle && eu !== undefined && custo <= Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu) ? 1 : 0;
       }
+      case 'quem_fechava':
+        return e.entidades[quemFechava(e) ?? '']?.nome ?? '';
+      case 'votos_seus':
+        return votosDe(en.n['participacao'] ?? 1);
+      case 'votos_a_comprar':
+        return votosParaMaioria(en.n['participacao'] ?? 1, 'comprar');
+      case 'votos_a_cancelar':
+        return votosParaMaioria(en.n['participacao'] ?? 1, 'cancelar');
+      case 'votos_do_empate':
+        return Math.max(0, votosParaMaioria(en.n['participacao'] ?? 1, 'cancelar') - 1);
+      case 'preco_de_comprar':
+        return precoDosVotos(e, en, votosParaMaioria(en.n['participacao'] ?? 1, 'comprar'));
+      case 'preco_de_cancelar':
+        return precoDosVotos(e, en, votosParaMaioria(en.n['participacao'] ?? 1, 'cancelar'));
+      case 'comprar_votos_cabe':
+        return motivoDosVotos(e, en, 'comprar', votosParaMaioria(en.n['participacao'] ?? 1, 'comprar')) ? 0 : 1;
+      case 'cancelar_votos_cabe':
+        return motivoDosVotos(e, en, 'cancelar', votosParaMaioria(en.n['participacao'] ?? 1, 'cancelar')) ? 0 : 1;
+      case 'faltaram':
+        return Math.max(0, (en.n['prometidos'] ?? 0) - (en.n['vendidos'] ?? 0) - Math.min(en.n['esquerdos'] ?? 0, en.n['direitos'] ?? 0));
       case 'sobra_no_setor':
         return (e.entidades[`setor_${en.t['setor'] ?? ''}`]?.n['oferta'] ?? 100) - 100;
       case 'te_deve':

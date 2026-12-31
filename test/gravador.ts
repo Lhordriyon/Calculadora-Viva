@@ -34,6 +34,8 @@ export function generico(id: string): string {
   if (/^tit\d/.test(id)) return 'tit';
   if (/^prm\d/.test(id)) return 'prm';
   if (/^cmp\d/.test(id)) return 'cmp';
+  if (/^rec\d/.test(id)) return 'rec';
+  if (/^lote(_b)?$/.test(id)) return 'lote';
   return id;
 }
 

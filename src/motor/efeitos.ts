@@ -13,8 +13,10 @@ import { pesosDoPerfil, realocar } from './carteira.ts';
 import { comprarPorEfeito, venderParteDosTitulos } from './tesouro.ts';
 import { motivoParaNaoOperarBem, operarBem } from './bens.ts';
 import { acertarDotacao, fundarIlha } from './coroa.ts';
-import { compromissosCom, defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
-import { abrirCompromisso, fecharCompromisso } from './compromissos.ts';
+import { compromissosCom, quemFechava, defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
+import { abrirCompromisso, fecharCompromisso, responderAEquipe } from './compromissos.ts';
+import { negociarVotos, votosParaMaioria } from './controle.ts';
+import { mexerNosPares } from './pares.ts';
 import { lugarDeAmigo } from './familia.ts';
 import { oQueLevou } from './decisao.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -321,11 +323,20 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     partir(e, 'colega', reg);
   }
   if (ef.prometer) abrirCompromisso(e, reg, ef.prometer.trato, ef.prometer.com ?? ator ?? '', ef.prometer.anos, origem);
+  if (ef.equipe) responderAEquipe(e, reg, ef.equipe, origem);
+  if (ef.pares) mexerNosPares(e, reg, ef.pares.faz, ef.pares.prometidos);
+  if (ef.votos) {
+    const emp = e.entidades['empresa'];
+    const como = ef.votos === 'comprar' ? 'comprar' : 'cancelar';
+    if (emp) ctx.valores['custo'] = negociarVotos(e, reg, emp, como, votosParaMaioria(emp.n['participacao'] ?? 1, como) - (ef.votos === 'empatar' ? 1 : 0));
+  }
   if (ef.cumprir) for (const x of compromissosCom(e, ator)) fecharCompromisso(e, reg, x, ef.cumprir);
-  if (ef.virarAmigo && ator) {
+  // Quem aprendeu com você e comprou a empresa fica na sua vida.
+  const chegando = ef.virarAmigo ? ator : ef.equipe === 'vendeu' && quemFechava(e) === 'aprendiz' ? 'aprendiz' : undefined;
+  if (chegando) {
     const vaga = lugarDeAmigo(e);
     if (vaga) {
-      promover(e, c, ator, vaga, reg);
+      promover(e, c, chegando, vaga, reg);
       (ctx.criados ??= {})['ator'] = vaga;
     }
   }

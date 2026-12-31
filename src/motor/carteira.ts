@@ -14,6 +14,7 @@ import { acertarArtigo } from './frase.ts';
 import { semExplicacaoVelha } from './inedito.ts';
 import { motivoFrente, operarFrente, type OperacaoFrente } from './frente-operar.ts';
 import { motivoH, operarH, type OperacaoH } from './horizontes.ts';
+import { abrirRecurso, contestada, ehOperacaoDeRecurso, motivoParaNaoRecorrer, motivoParaNaoRetirar, retirarOrdem, type OperacaoRecurso } from './recursos.ts';
 import { ehOperacaoDeGrupo, motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
 import { ehOperacaoDeUnidade, motivoParaNaoOperarUnidade, operarUnidade, type OperacaoUnidade } from './unidades.ts';
 import { ehOperacaoDeGovernanca, motivoParaNaoOperarGovernanca, operarGovernanca, type OperacaoGovernanca } from './governanca.ts';
@@ -103,6 +104,7 @@ export type Operacao =
   | OperacaoH
   | OperacaoFrente
   | OperacaoGrupo
+  | OperacaoRecurso
   | OperacaoUnidade
   | OperacaoGovernanca
   | OperacaoEmpresa
@@ -156,7 +158,8 @@ export function motivoParaNaoOperar(e: EstadoVida, deHoje: Conteudo, op: Operaca
   if (e.pendente && !soPreferencia(op)) return 'responda primeiro à pergunta do ano';
   if (op.tipo === 'horizonte') return motivoH(e, c, op);
   if (op.tipo === 'frente') return motivoFrente(e, c, op);
-  if (ehOperacaoDeGrupo(op)) return motivoParaNaoOperarGrupo(e, c, op);
+  if (ehOperacaoDeGrupo(op)) return motivoParaNaoOperarGrupo(e, c, op) ?? motivoParaNaoRecorrer(e, c, op);
+  if (ehOperacaoDeRecurso(op)) return motivoParaNaoRetirar(e, op);
   if (ehOperacaoDeUnidade(op)) return motivoParaNaoOperarUnidade(e, c, op);
   if (ehOperacaoDeGovernanca(op)) return motivoParaNaoOperarGovernanca(e, op);
   if (ehOperacaoDeEmpresa(op)) return motivoParaNaoOperarEmpresa(e, c, op);
@@ -241,7 +244,10 @@ function executarOperacao(e: EstadoVida, c: Conteudo, op: Operacao): Entrada {
     return entrada;
   }
   if (op.tipo === 'horizonte') return lancarCom('horizonte', id => operarH(e, c, op, reg, id), 'horizonte:' + op.acao);
+  // A subsidiária pode contestar a remessa que deixa a folha descoberta (recursos.ts): quem decide não é quem mandou.
+  if (op.tipo === 'transferirCaixa' && contestada(e, c, op)) return lancarCom('grupo', (id) => abrirRecurso(e, c, op, reg, id), 'grupo:recurso');
   if (ehOperacaoDeGrupo(op)) return lancarCom('grupo', (id) => operarGrupo(e, c, op, reg, id));
+  if (ehOperacaoDeRecurso(op)) return lancarCom('grupo', () => retirarOrdem(e, op, reg));
   if (ehOperacaoDeUnidade(op)) return lancarCom('unidade', (id) => operarUnidade(e, c, op, reg, id));
   if (ehOperacaoDeGovernanca(op)) return lancarCom('governanca', () => operarGovernanca(e, op, reg));
   if (ehOperacaoDeEmpresa(op)) return lancarCom('empresa', (id) => operarEmpresa(e, c, op, reg, id));

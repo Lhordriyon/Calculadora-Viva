@@ -32,6 +32,8 @@ import { regraDaEmpresa } from './empresa.ts';
 import { confortoDosBens, regraDosBens } from './bens.ts';
 import { regraDasDividas } from './dividas.ts';
 import { anoDosCompromissos } from './compromissos.ts';
+import { osVotosDaDiretora } from './controle.ts';
+import { anoDosRecursos } from './recursos.ts';
 import { anoDasPromissorias } from './promissorias.ts';
 import { anoDosProjetos } from './projetos.ts';
 import { anoDosSegredos } from './segredos.ts';
@@ -332,6 +334,8 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     const temGrupo=x.e.entidades.empresa?.vivo !== false && !!x.e.entidades.empresa;
     const antes=temGrupo ? parteNasEmpresas(x.e) : 0;
     regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado, () => anoDosHorizontes(x.e, x.c, x.reg), x.fracaoInicio);
+    anoDosRecursos(x.e, x.c);
+    osVotosDaDiretora(x.e);
     if(temGrupo) x.variacaoEmpresarial=parteNasEmpresas(x.e)-antes;
   },
   // As frentes (frente-operar.ts): o bônus, a pesquisa, o mundo, o espaço, o Estado e os planos das pessoas.

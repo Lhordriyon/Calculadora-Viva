@@ -1,22 +1,21 @@
 /** Reconquista de participação. Toda cotação considera as empresas abaixo
  * da emissora. Os valores individuais do jogo NÃO incluem essas participações.
  * Negociação de lote privado e recompra em bolsa usam as mesmas contas. */
-import { donaDe, empresasDe, parteEfetiva, refDaEmpresa, valorDasParticipacoes } from './campos.ts';
+import { donaDe, empresasDe, parteEfetiva, refDaEmpresa } from './campos.ts';
+import { tirarDeQuemJoga } from './empresa.ts';
 import { controladoraEmpresa } from './grupo.ts';
 import { definirNumero, definirTexto, somar } from './livro.ts';
-import { mandatoDoConselho, reserva } from './mandato-sisic.ts';
+import { mandatoDoConselho } from './mandato-sisic.ts';
+import { depoisDoLote, disponivelParaCapital, eps, folga, motivoDosVotos, parte, precoDosVotos, precoIntegral, SEM_CAIXA, sociosConcordam, VOTOS, votosParaMaioria } from './votos.ts';
+export { depoisDoLote, disponivelParaCapital, motivoDosVotos, parte, precoDosVotos, precoIntegral, SEM_CAIXA, VOTOS, votosDe, votosParaMaioria, type Modalidade } from './votos.ts';
 import { controladaPor, entidadeDaDona } from './societario.ts';
 import { formatarDinheiro as reais } from './texto.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 export const METAS = [0,51,75,100] as const;
 export type Meta = typeof METAS[number];
-const eps = 1e-9;
-/** O motivo que se resolve com dinheiro de outra empresa do grupo ou com o de quem joga: as regras comparam com ele. */
-export const SEM_CAIXA = 'Não sobra caixa depois da reserva e das dívidas.';
 export const percentual = (n:number) => (n*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
-export const parte = (x:Entidade) => x.n.participacao ?? 1;
-export const precoIntegral = (e:EstadoVida,x:Entidade) => Math.max(0,x.n.valor ?? 0)+valorDasParticipacoes(e,x);
+
 export function metaDoGrupo(e:EstadoVida): Meta {
   const t = e.entidades.eu!.t;
   if (mandatoDoConselho(e) !== 'geral') return 0;
@@ -32,16 +31,6 @@ export function caminhoDoDono(e:EstadoVida,x:Entidade) {
   const origem = caminho.find(a=>parte(a)<1-eps);
   return {caminho,fraca,origem,efetiva:parteEfetiva(e,x)};
 }
-
-// Um balanço com sobra pontual não basta. Guardar o giro, o serviço da
-// dívida e um ano de perda antes de autorizar uma saída de capital.
-// A reserva já inclui o que está preso em garantia de obra e na pesquisa.
-const folga=(e:EstadoVida,x:Entidade)=>{
-  const n=x.n;
-  const protegido = reserva(e,x) + (n.divida ?? 0) + Math.max(0,-(n.lucro ?? 0));
-  return Math.min((n.caixa ?? 0)-protegido, (n.valor ?? 0)-(x.q.holding ? 0 : 6000));
-};
-export const disponivelParaCapital=(e:EstadoVida,x:Entidade)=>Math.max(0,folga(e,x));
 
 export interface Oferta {
   x:Entidade;
@@ -97,8 +86,7 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta,quem?:Pagadora):Ofer
   // O acionista minoritário pode fazer oferta, mas não mandar no caixa.
   // Para cancelar papéis sem maioria, os demais votam a favor somente
   // dentro do valor justo e se não houver prejuízo sem cobertura.
-  const acordo = antes>.5 || !!x.q.acordo_de_acionistas ||
-    (fator<=1+eps && (n.lucro ?? 0)>=-disponivelParaCapital(e,x)*.2 && !(n.divida && (n.caixa ?? 0)<n.divida*1.5));
+  const acordo = sociosConcordam(e,x,fator);
   const caixa=acordo ? limite(x) : 0;
   const habilitada = mae ? controladaPor(e,mae) : donaDe(x)==='eu';
   const daMae=mae && habilitada && !mae.t.pais ? limite(mae) : 0;
@@ -108,14 +96,14 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta,quem?:Pagadora):Ofer
   const oferta=parceira ? socia : mercado;
   const ganhoDireto=Math.min(daMae/Math.max(teto,1),meta-antes,oferta);
   const cancelar=Math.min(caixa/Math.max(teto,1),Math.max(0,1-antes/Math.max(meta,eps)),oferta);
-  const ganhoIndireto=antes/Math.max(eps,1-cancelar)-antes;
+  const ganhoIndireto=depoisDoLote(antes,cancelar,'cancelar')-antes;
   const direta=!!mae && (quem ? quem==='dona' : daMae>0 && ganhoDireto>=ganhoIndireto-eps);
   const pagadora=direta ? mae! : x;
   const precisa=Math.max(0,direta ? meta-antes : 1-antes/Math.max(meta,eps));
   const liquido=direta ? daMae : caixa;
   const lote=Math.max(0,Math.min(precisa,oferta,liquido/Math.max(teto,1)));
   const preco=Math.min(liquido,Math.ceil(Math.round(teto*lote*100)/100));
-  const depois=direta ? antes+lote : antes/Math.max(eps,1-lote);
+  const depois=depoisDoLote(antes,lote,direta?'comprar':'cancelar');
   // O dinheiro que falta é o do que está à venda; o resto depende de outro sócio querer vender.
   const falta=Math.max(0,Math.ceil(Math.round(Math.min(precisa,oferta)*teto*100)/100)-liquido);
   const semOferta=precisa>oferta+eps;
@@ -135,20 +123,53 @@ export function cotar(e:EstadoVida,x:Entidade,objetivo:Meta,quem?:Pagadora):Ofer
     daSocia:parceira?lote:0,fator,meta,falta,semOferta,outra,motivo};
 }
 
+/** O lote mudou de mão ou deixou de existir: as partes de quem ficou. */
+function repartir(e:EstadoVida,reg:Mudanca[],x:Entidade,modalidade:Oferta['modalidade'],lote:number,depois:number,daSocia:number) {
+  const resto=Math.max(0,(x.n.participacao_socia ?? 0)-daSocia);
+  const nova=modalidade==='cancelar' ? resto/(1-lote) : resto;
+  definirNumero(e,reg,x.id,'participacao_socia',nova,'recompra');
+  if(x.t.socia && nova<=eps) definirTexto(e,reg,x.id,'socia','');
+  definirNumero(e,reg,x.id,'participacao',Math.min(1-nova,depois),'recompra');
+  definirNumero(e,reg,x.id,'ano_recompra_v',e.ano);
+}
+
+/** Compra (você paga) ou cancela (a empresa paga) um lote contado em votos. Devolve o preço, ou 0 se não pôde. */
+export function negociarVotos(e:EstadoVida,reg:Mudanca[],x:Entidade,modalidade:Oferta['modalidade'],votos:number):number {
+  if(motivoDosVotos(e,x,modalidade,votos))return 0;
+  const preco=precoDosVotos(e,x,votos);
+  const lote=votos/VOTOS;
+  const depois=depoisDoLote(parte(x),lote,modalidade);
+  if(modalidade==='comprar') tirarDeQuemJoga(e,reg,preco,'mercado');
+  else {
+    somar(e,reg,x.id,'caixa',-preco,'recompra','mercado');
+    somar(e,reg,x.id,'valor',-preco,'recompra');
+  }
+  repartir(e,reg,x,modalidade,lote,depois,0);
+  return preco;
+}
+
+/** A cena dos votos, uma vez na vida: quem tem um pouco menos da metade, e o que falta está à venda. */
+export const CENA_DOS_VOTOS='os_votos_que_faltam';
+export function osVotosDaDiretora(e:EstadoVida) {
+  const x=e.entidades.empresa;
+  if(!x || x.vivo===false || donaDe(x)!=='eu' || parte(x)<.4 || parte(x)>.5 || x.q.acordo_de_acionistas || mandatoDoConselho(e)==='geral')return;
+  // Quem acabou de vender à equipe não ouve no mesmo mês que dá para voltar atrás.
+  const venda=e.entidades.eu!.q.vendeu_a_equipe;
+  if(venda && e.ano-venda.ano<2)return;
+  if(e.vistos[CENA_DOS_VOTOS] || e.agenda.some(a=>a.evento===CENA_DOS_VOTOS))return;
+  if(motivoDosVotos(e,x,'comprar',votosParaMaioria(parte(x),'comprar')) && motivoDosVotos(e,x,'cancelar',votosParaMaioria(parte(x),'cancelar')))return;
+  e.agenda.push({evento:CENA_DOS_VOTOS,ano:e.ano,origem:e.historico.findLast(h=>h.mudancas?.some(m=>m.c===x.id+'.participacao'))?.id ?? null});
+}
+
 // Recalcular imediatamente antes de gastar. O dinheiro sai uma vez e o
 // vendedor externo recebe pela conta de mercado, como nas aquisições.
 export function liquidar(e:EstadoVida,reg:Mudanca[],x:Entidade,objetivo:Meta,quem?:Pagadora) {
   const o=cotar(e,x,objetivo,quem);
   if(o.motivo) return null;
   const {pagadora,preco,modalidade,lote,antes,depois}=o;
-  const resto=Math.max(0,(x.n.participacao_socia ?? 0)-o.daSocia);
-  const nova=modalidade==='cancelar' ? resto/(1-lote) : resto;
   somar(e,reg,pagadora.id,'caixa',-preco,'recompra','mercado');
   somar(e,reg,pagadora.id,'valor',-preco,'recompra');
-  definirNumero(e,reg,x.id,'participacao_socia',nova,'recompra');
-  if(x.t.socia && nova<=eps) definirTexto(e,reg,x.id,'socia','');
-  definirNumero(e,reg,x.id,'participacao',Math.min(1-nova,depois),'recompra');
-  definirNumero(e,reg,x.id,'ano_recompra_v',e.ano);
+  repartir(e,reg,x,modalidade,lote,depois,o.daSocia);
   const acao=modalidade==='comprar' ? pagadora.nome+' comprou uma parte de '+x.nome : x.nome+' recomprou e cancelou ações';
   const texto=(antes<=.5 && modalidade==='cancelar' ? 'Com aprovação dos sócios, ' : '')+acao+' por '+reais(preco)+' ('+o.vendedor+'). A participação '+(donaDe(x)==='eu'?'direta do dono':'da controladora')+
     ' passou de '+percentual(antes)+' para '+percentual(parte(x))+'.';

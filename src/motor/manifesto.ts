@@ -271,7 +271,13 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'cmp.trato',
   'cmp.origem',
   'cmp.prazo',
+  // a ordem que a subsidiária contestou (recursos.ts) e o estoque da oficina de Odete (pares.ts)
+  'rec.empresa',
+  'rec.valor',
+  'rec.prazo',
+  ...['modelo', 'numero', 'esquerdos', 'direitos', 'prometidos', 'vendidos', 'trocas'].map((x) => `lote.${x}`),
   'eu.tem_a_chave',
+  'eu.vendeu_a_equipe',
   'colega.sabe_fechar',
   'aprendiz.destino',
   'aprendiz.faleceu',
@@ -398,7 +404,7 @@ export const SEGREDOS = (segredos: readonly { id: string; alvos: readonly string
   segredos.flatMap((s) => [...PAPEIS_DOS_SEGREDOS.map((p) => `${p}.sabe_${s.id}`), ...s.alvos.map((p) => `${p}.escondido_${s.id}`)]);
 
 /** Storylets que as regras do motor agendam (o amor que aparece, a demissão, o negócio e o padrão de vida no aperto). */
-export const AGENDADOS_PELO_MOTOR = ['a_chave_no_bolso', 'a_noite_que_voce_deve', 'a_primeira_noite_sozinha', 'a_ordem_da_casa', 'a_porta_do_outro_lado', 'a_foto_de_uma_porta', 'a_chave_de_volta', 'fundo_da_familia', 'o_carro_branco_na_esquina', 'vo_partiu', 'sair_de_casa', 'a_chave_no_criado_mudo', 'casa_dos_pais', 'os_amigos_de_antes', 'casamento_do_filho', 'netos', 'luto', 'luto_cedo', 'luto_de_quem_te_criou', 'luto_do_par', 'luto_do_filho', 'luto_de_quem_estava_longe', 'a_hora_da_visita', 'quem_cria_voce_agora', 'mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_mulher_da_cadeira', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'o_plano_na_mesa_da_cozinha', 'o_brinde_na_cozinha', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'a_cadeira_da_chefia', 'o_papel_do_cartorio', 'namoro', 'namoro_esfriou', 'amor_quer_casar', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'primeiro_balanco_na_bolsa', 'a_avenida_com_o_seu_nome', 'o_sindicato_dos_dez_mil', 'o_ministro_liga', 'o_logo_no_aeroporto', 'o_hospital_que_fecha_as_seis', 'a_carta_de_quem_ficou_pequeno', 'cade_investiga', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto', 'o_papel_com_duas_letras'];
+export const AGENDADOS_PELO_MOTOR = ['os_votos_que_faltam', 'a_chave_no_bolso', 'a_noite_que_voce_deve', 'a_primeira_noite_sozinha', 'a_ordem_da_casa', 'a_porta_do_outro_lado', 'a_foto_de_uma_porta', 'a_chave_de_volta', 'fundo_da_familia', 'o_carro_branco_na_esquina', 'vo_partiu', 'sair_de_casa', 'a_chave_no_criado_mudo', 'casa_dos_pais', 'os_amigos_de_antes', 'casamento_do_filho', 'netos', 'luto', 'luto_cedo', 'luto_de_quem_te_criou', 'luto_do_par', 'luto_do_filho', 'luto_de_quem_estava_longe', 'a_hora_da_visita', 'quem_cria_voce_agora', 'mais_um_a_caminho', 'o_berco_vazio', 'o_seu_jeito_nele', 'o_ultimo_navio_do_ano', 'a_diretora_e_a_obra', 'a_mulher_da_cadeira', 'a_lista_do_que_e_seu', 'o_boato_cresceu', 'o_povo_da_rua_1', 'o_povo_da_rua_2', 'o_povo_da_rua_3', 'o_povo_da_rua_4', 'retorno_conta', 'retorno_carteira', 'retorno_calcada', 'retorno_carta', 'a_conta_do_plano', 'o_mesmo_gesto', 'o_dinheiro_entre_eles', 'dois_que_nao_se_falam', 'a_intimacao', 'o_convite_de_quem_conseguiu', 'a_volta_de_quem_tentou', 'o_plano_na_mesa_da_cozinha', 'o_brinde_na_cozinha', 'filho', 'filho_dos_dois', 'gravidez_surpresa', 'jubilamento', 'o_primeiro_inverno', 'a_volta_de_fora', 'o_contrato_de_la', 'primeiro_domingo_longe', 'a_volta_para_casa', 'filho_na_escola_nova', 'demissao_com_fortuna', 'quem_ensina_iris', 'o_nome_da_nascente', 'quem_cuida_de_quem_cuida', 'a_ultima_vaga', 'a_cadeira_da_chefia', 'o_papel_do_cartorio', 'namoro', 'namoro_esfriou', 'amor_quer_casar', 'irmao_nasce', 'casamento_do_irmao', 'padrinho_do_sobrinho', 'demissao', 'negocio_no_aperto', 'padrao_aperta', 'empresa_quebrou', 'queda_do_cargo', 'queda_do_trono', 'nome_sujo', 'depois_do_calote', 'greve_na_ilha', 'rua_contra_a_taxa_da_coroa', 'barco_de_mudanca', 'a_conta_da_coroa', 'a_ilha_cresceu', 'a_vacina_no_posto', 'satelite_na_tv', 'socio_da_patente', 'a_convocacao', 'filho_convocado', 'sucessao_coroa', 'sucessao_regime', 'o_bicho_herdeiro', 'a_opa_da_rival', 'a_opa_do_fundo', 'primeiro_balanco_na_bolsa', 'a_avenida_com_o_seu_nome', 'o_sindicato_dos_dez_mil', 'o_ministro_liga', 'o_logo_no_aeroporto', 'o_hospital_que_fecha_as_seis', 'a_carta_de_quem_ficou_pequeno', 'cade_investiga', 'o_dia_do_sonho_estrela', 'o_dia_do_sonho_imperio', 'o_dia_do_sonho_presidencia', 'o_dia_do_sonho_familia_grande', 'o_dia_do_sonho_amor_da_vida', 'e_agora', 'e_agora_com_tudo', 'o_sonho_que_ficou', 'a_pasta_do_sonho', 'o_bocejo_no_fim', 'ate_dar_o_ponto', 'o_papel_com_duas_letras'];
 
 export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['eu.contou_passageiros','eu.van_da_turma','eu.turno_da_escola','eu.turno_da_fabrica','eu.rede_de_aprendizes',
@@ -470,6 +476,11 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
   ...ler(['cmp.com', 'cmp.trato', 'cmp.prazo'], 'compromissos: a quem se deve, a cena que cobra e a promessa que vence', true),
   ...ler(['cmp.casa'], 'compromissos: a casa em que se prometeu', false),
   ...ler(['cmp.origem'], 'compromissos: a noite prometida é a causa de quem ficou sem ela', false),
+  ...ler(['rec.empresa', 'rec.valor', 'rec.prazo'], 'recursos: a ordem contestada espera o conselho fiscal até o prazo', true),
+  ...ler(['eu.vendeu_a_equipe'], 'controle: quem vendeu à equipe só negocia os votos dois anos depois', true),
+  ...ler(['empresa.votos_seus', 'empresa.participacao'], 'controle: quem tem um pouco menos da metade negocia os votos que faltam', true),
+  ...ler(['lote.modelo', 'lote.numero', 'lote.esquerdos', 'lote.direitos'], 'pares: só fazem par os dois lados do mesmo modelo e número', true),
+  ...ler(['lote.prometidos', 'lote.vendidos', 'lote.trocas'], 'pares: o que se prometeu, o que saiu e a troca, que não é venda', false),
   ...ler(['colega.sabe_fechar'], 'compromissos: quem já sabe fechar a casa não aprende de novo', false),
   ...ler(['aprendiz.vinculo', 'aprendiz.confianca', 'aprendiz.faleceu'], 'compromissos: quem gosta de quem ensinou fica mais; sem ela, quem volta é a chave', true),
   ...ler(['eu.tem_a_chave'], 'compromissos: quem sai da casa devolve a chave e perde a autoridade', true),
@@ -720,7 +731,7 @@ export const ETAPAS_DO_ANO = [
     escreve: [
       ...[...PAIS_V, 'patentes_v', 'medidas_v', 'tecnologia', 'saude', 'educacao', 'falhas_h', 'investido_h', 'carta_h', 'habitat_h', ...['pais', ...PARCEIROS].map(x => 'rede_' + x), ...ENSAIOS.flatMap(x => ['estudo_' + x.id, 'ano_' + x.id])].map(x => 'pais.' + x),
       ...[...PESSOA_V, ...TEXTOS_V, 'via_h', 'ano_familia', 'filhos_inicio', 'par_h', 'consulta_h', 'projeto_h', 'relatorio_h', 'diario_h', 'ano_guia', 'filhos', 'pai_mae', 'sem_filhos', 'custo', 'saude', 'felicidade', 'aparencia', 'inteligencia', ...RAMO_IDS.map(x => 'plano_' + x)].map(x => 'eu.' + x),
-      'ano.variacaoEmpresarial', 'pais.fr_*', 'pais.ft_*', 'pessoa.saude', 'pessoa.traco', 'pessoa.setor', 'pessoa.trabalho', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
+      'ano.variacaoEmpresarial', 'pais.fr_*', 'pais.ft_*', 'pessoa.saude', 'pessoa.traco', 'pessoa.setor', 'pessoa.trabalho', 'eu.sisic', ...LADO_DE_LA, 'unidade.*', 'pais.peso_do_grupo', 'pais.crescimento', 'pais.pib', 'pais.renda_potencial', 'pessoa.magoa', 'pessoa.negocio', 'pessoa.vinculo', 'pais.pol_impostos', 'empresa.*', ...BOLSO, 'ctr.*', 'rec.*', 'lugar.desemprego', 'pais.divida', 'agenda'],
   },
   {
     id: 'frentes',
@@ -766,7 +777,7 @@ export const ETAPAS_DO_ANO = [
     id: 'compromissos',
     nome: 'o que quem joga prometeu: a chave da casa, quem aprende, a noite que se deve e a noite do coral',
     // Quem chega ganha um nome que ninguém da vida tem: por isso ela lê os nomes de todo mundo.
-    le: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.ocupacao', 'eu.carreira', 'eu.renda', 'eu.mora_fora', 'eu.nome', 'lugar.nome', 'fora.nome', 'pais.nome', 'prm.nome', ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'bem.item', 'bem.vivo', 'pessoa.*'],
+    le: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.ocupacao', 'eu.carreira', 'eu.renda', 'eu.mora_fora', 'eu.nome', 'lugar.nome', 'fora.nome', 'pais.nome', 'prm.nome', 'rec.nome', 'lote.nome', ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'bem.item', 'bem.vivo', 'pessoa.*'],
     escreve: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.felicidade', 'pessoa.*'],
   },
   {
@@ -836,6 +847,8 @@ export const ETAPAS_DO_ANO = [
       'tit.nome',
       'prm.nome',
       'cmp.nome',
+      'rec.nome',
+      'lote.nome',
       'unidade.nome',
       'ilha.nome',
       'fora.nome',

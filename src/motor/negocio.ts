@@ -255,6 +255,11 @@ export interface AnoDoNegocio {
   empregosDepois: number;
 }
 
+/** A folha e a estrutura de um ano: a capacidade pela cidade, o apoio, o salário que se paga e o mercado de trabalho. */
+export function folhaDoAno(e: EstadoVida, c: Conteudo, emp: Entidade, estrutura = estruturaDe(e, c, emp)): number {
+  return (estrutura.capacidadePelaCidade * economiaDo(c.setores.get(emp.t['setor'] ?? '')).fixo + estrutura.porteDoApoio) * SALARIOS[salario(emp)].fixo * (paisDaEmpresa(emp) ? 1 : fatorDaMaoDeObra(e));
+}
+
 /**
  * O ano de uma empresa: a obra fica pronta, a demanda anda, vende o que dá, paga os custos e o imposto, distribui os
  * dividendos, fecha o caixa (vendendo capacidade, se precisar), a qualidade e a marca andam, e o valor vai para os
@@ -309,7 +314,7 @@ export function anoDoNegocio(e: EstadoVida, c: Conteudo, emp: Entidade, fase: Mo
   const variavel = centavos(cambioDeLa * entregue * (1 - eco.margem) * p.custo * (pais ? 1 : 1 + Math.max(0, -(setor?.cambio ?? 0)) * dolar) * fatorDoInsumo(e, c, emp) * estrutura.fatorDoCentro);
   // A folha anda com o mercado de trabalho (desemprego baixo, gente cara) e com a cidade de cada unidade (o salário e o
   // aluguel do lugar, comparados com os da sede); as unidades de apoio pagam o porte delas.
-  const fixo = centavos(cambioDeLa * (estrutura.capacidadePelaCidade * eco.fixo + estrutura.porteDoApoio) * SALARIOS[salario(emp)].fixo * (pais ? 1 : fatorDaMaoDeObra(e)));
+  const fixo = centavos(cambioDeLa * folhaDoAno(e, c, emp, estrutura));
   const campanha = centavos(vendas * (n['marketing'] ?? 0));
   const pesquisa = centavos(vendas * (n['pd'] ?? 0));
   const verbas = campanha + pesquisa;

@@ -273,6 +273,12 @@
     "peso": 150,
     "repetivel": true,
     "intervalo": 12,
+    "trechos": {
+      "pedido": [
+        { "se": { "eu.quem_fechava": true }, "texto": "{eu.quem_fechava}, que já fechou a casa com você, soube da oferta e pediu trinta dias para juntar gente e trazer outra." },
+        { "texto": "A notícia desceu até a copa antes do elevador. A equipe pediu trinta dias para trazer outra proposta." }
+      ]
+    },
     "texto": "Um grupo [estrangeiro|de São Paulo|de investidores de sobrenome difícil|do agronegócio] quer comprar {empresa:o|a} {empresa} inteir{empresa:o|a}, por bem mais do que vale no papel. A proposta tem prazo: até sexta.",
     "resumo": "recebeu uma oferta para vender a própria empresa",
     "escolhas": [
@@ -290,6 +296,16 @@
         "resultado": {
           "texto": "Você assinou, recebeu {venda} e saiu do prédio com uma caixa de papelão e um sorriso que não cabia nela.",
           "efeitos": { "venderEmpresa": { "fracao": 1, "premio": 1.5 }, "marcas": ["vendeu_empresa"], "felicidade": 3 }
+        }
+      },
+      {
+        "texto": "Dar trinta dias para a equipe",
+        "resumo": "deu trinta dias para a equipe fazer outra proposta",
+        "condicoes": { "empresa.dona": "eu", "empresa.participacao": { "min": 0.995 } },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "{pedido} Você respondeu ao grupo que a sexta-feira tinha mudado de mês.",
+          "efeitos": { "agendar": [{ "evento": "os_trinta_dias", "em": 1 }], "felicidade": 1 }
         }
       }
     ]

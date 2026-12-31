@@ -1,0 +1,375 @@
+[
+  {
+    "id": "pes_soltos",
+    "idade": [
+      18,
+      80
+    ],
+    "peso": 4900,
+    "texto": "Odete, que faz sapatos no fim da rua, esvaziou a prateleira no balcão: 60 pés esquerdos e 42 direitos, todos do preto da escola, número 36. A escola quer saber hoje quantos pares leva. Ela já somou: 102 pés.",
+    "resumo": "ajudou Odete a contar os pés de sapato da escola",
+    "escolhas": [
+      {
+        "texto": "Dividir por dois e escrever 51 pares",
+        "resumo": "escreveu 51 pares no pedido da escola",
+        "resultado": {
+          "texto": "A escola reservou 51. Odete olhou para a prateleira, depois para o número, depois para você. Guardou a dúvida junto com o recibo.",
+          "efeitos": {
+            "eu.influencia": 1,
+            "felicidade": 1,
+            "pares": {
+              "faz": "contar",
+              "prometidos": 51
+            },
+            "agendar": [
+              {
+                "evento": "a_entrega_dos_pares",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Escrever 42: os outros 18 não têm par",
+        "resumo": "contou 42 pares, e não 51",
+        "resultado": {
+          "texto": "A escola reservou 42. Os dezoito esquerdos que sobraram voltaram para a prateleira, virados para a parede, como quem espera ser tirado para dançar.",
+          "efeitos": {
+            "inteligencia": 2,
+            "pares": {
+              "faz": "contar"
+            },
+            "agendar": [
+              {
+                "evento": "a_entrega_dos_pares",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Pagar o couro de 18 direitos: R$ 540",
+        "resumo": "pagou o couro dos pés que faltavam",
+        "resultado": {
+          "texto": "Odete costurou três noites seguidas. Sessenta pares, e nenhum pé sozinho. Ela separou o primeiro para lembrar do rosto de quem fosse usar.",
+          "efeitos": {
+            "dinheiro": -540,
+            "felicidade": 2,
+            "pares": {
+              "faz": "completar"
+            },
+            "agendar": [
+              {
+                "evento": "a_entrega_dos_pares",
+                "em": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_entrega_dos_pares",
+    "apenasAgendado": true,
+    "condicoes": {
+      "lote.prometidos": {
+        "min": 1
+      }
+    },
+    "trechos": {
+      "conta": [
+        {
+          "se": {
+            "lote.faltaram": {
+              "min": 1
+            }
+          },
+          "texto": "Dia da entrega na escola: 51 nomes na lista e 42 pares na mesa. Os outros nove eram todos pés esquerdos."
+        },
+        {
+          "texto": "Dia da entrega na escola: {lote.prometidos} nomes na lista e {lote.prometidos} pares na mesa, como estava escrito."
+        }
+      ],
+      "fim": [
+        {
+          "se": {
+            "lote.faltaram": {
+              "min": 1
+            }
+          },
+          "texto": "Nove alunos levaram um vale com a letra de Odete."
+        },
+        {
+          "texto": "A lista fechou sem nenhum nome sobrando."
+        }
+      ]
+    },
+    "texto": "{conta} Um menino volta com a caixa aberta: ganhou 36 e calça 32. Odete tem um 32 na prateleira. A diretora pergunta como anotar.",
+    "resumo": "entregou os sapatos da escola com Odete",
+    "escolhas": [
+      {
+        "texto": "Trocar o par e escrever “troca”",
+        "resumo": "trocou o par do menino sem contar outra venda",
+        "resultado": {
+          "texto": "Saiu um 32, entrou um 36. No caderno: {lote.vendidos} vendas e uma troca. Odete procurou a venda que faltava e não achou, porque não faltava nenhuma. {fim}",
+          "efeitos": {
+            "pares": {
+              "faz": "trocar"
+            },
+            "inteligencia": 1,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Devolver o dinheiro à escola",
+        "resumo": "devolveu à escola o dinheiro de um par",
+        "resultado": {
+          "texto": "O par voltou para a caixa, e a conta desceu para {lote.vendidos} vendas. O menino voltou para casa como veio, de chinelo, contando que quase teve sapato. {fim}",
+          "efeitos": {
+            "pares": {
+              "faz": "devolver"
+            },
+            "eu.influencia": 1,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Deixar com ele, com jornal na ponta",
+        "resumo": "mandou o menino embora com o sapato grande",
+        "resultado": {
+          "texto": "Ele saiu andando como quem usa nadadeiras. Odete ficou olhando até a esquina e tirou o 32 da prateleira, tarde demais. {fim}",
+          "efeitos": {
+            "pares": {
+              "faz": "entregar"
+            },
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_trinta_dias",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.dona": "eu",
+      "empresa.participacao": {
+        "min": 0.995
+      }
+    },
+    "trechos": {
+      "quem": [
+        {
+          "se": {
+            "eu.quem_fechava": true
+          },
+          "texto": "{eu.quem_fechava} voltou no último dia, com gente que já trabalhou com vocês."
+        },
+        {
+          "se": {
+            "gestor.vivo": true
+          },
+          "texto": "{gestor}, {gestor:o diretor|a diretora}, entrou com uma pasta fina e falou pela equipe."
+        },
+        {
+          "texto": "Três pessoas da equipe entraram com uma pasta fina, e uma falou por todas."
+        }
+      ],
+      "segunda": [
+        {
+          "se": {
+            "eu.quem_fechava": true
+          },
+          "texto": "Na primeira noite, {eu.quem_fechava} fechou: luz, janela, fundos, chave. Depois voltou para conferir, como você fazia."
+        },
+        {
+          "texto": "Na segunda-feira, o crachá de todo mundo era o mesmo, e a sala grande virou refeitório."
+        }
+      ],
+      "fora": [
+        {
+          "se": {
+            "eu.quem_fechava": true
+          },
+          "texto": "{eu.quem_fechava} apertou a sua mão, disse que entendia e levou a pasta debaixo do braço."
+        },
+        {
+          "texto": "O grupo mandou uma cesta de frutas para a equipe. Ninguém abriu o celofane."
+        }
+      ],
+      "fica": [
+        {
+          "se": {
+            "eu.quem_fechava": true
+          },
+          "texto": "{eu.quem_fechava} pediu a pasta de volta: “a ordem serve para outra porta”."
+        },
+        {
+          "texto": "Você guardou só a pasta da equipe. Estava grampeada torto e tinha o nome de todo mundo."
+        }
+      ]
+    },
+    "texto": "Os trinta dias venceram. {quem} Com um empréstimo do banco, compram 51% d{empresa:o|a} {empresa} pelo preço justo, sem prêmio, e você fica com 49%. O grupo de fora ainda quer tudo, pagando um pouco menos do que oferecia.",
+    "resumo": "ouviu a proposta da equipe pela empresa",
+    "escolhas": [
+      {
+        "texto": "Vender 51% à equipe",
+        "resumo": "vendeu 51% da empresa a quem trabalhou com você",
+        "resultado": {
+          "texto": "Você recebeu {venda}. {segunda}",
+          "efeitos": {
+            "venderEmpresa": {
+              "fracao": 0.51,
+              "premio": 1
+            },
+            "equipe": "vendeu",
+            "empresa.dependencia": -20,
+            "empresa.tracao": 1,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Vender tudo ao grupo de fora",
+        "resumo": "vendeu a empresa inteira depois de ouvir a equipe",
+        "resultado": {
+          "texto": "O grupo pagou {venda}. {fora}",
+          "efeitos": {
+            "equipe": "preterida",
+            "venderEmpresa": {
+              "fracao": 1,
+              "premio": 1.35
+            },
+            "marcas": [
+              "vendeu_empresa"
+            ],
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Ficar com a empresa inteira",
+        "resumo": "ouviu as duas propostas e ficou com a empresa",
+        "resultado": {
+          "texto": "Você agradeceu as duas propostas. {fica}",
+          "efeitos": {
+            "equipe": "ouvida",
+            "empresa.tracao": 1,
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_votos_que_faltam",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": {
+      "empresa.dona": "eu",
+      "empresa.votos_seus": {
+        "min": 4000,
+        "max": 5000
+      }
+    },
+    "trechos": {
+      "quem": [
+        {
+          "se": {
+            "marcas": [
+              "vendeu_a_equipe"
+            ],
+            "eu.quem_fechava": true
+          },
+          "texto": "{eu.quem_fechava}, que dirige a empresa desde a venda, aceita vender umas ações para trocar o telhado de casa, com uma condição: continuar na direção."
+        },
+        {
+          "texto": "A sócia que dirige a empresa aceita vender algumas das dela, com uma condição: continuar na direção."
+        }
+      ],
+      "assina": [
+        {
+          "se": {
+            "marcas": [
+              "vendeu_a_equipe"
+            ],
+            "eu.quem_fechava": true
+          },
+          "texto": "{eu.quem_fechava} assinou"
+        },
+        {
+          "texto": "A sócia assinou"
+        }
+      ]
+    },
+    "texto": "Das 10.000 ações d{empresa:o|a} {empresa}, {empresa.votos_seus} são suas, e isso não é maioria. {quem}",
+    "resumo": "negociou os votos que faltavam para mandar na empresa",
+    "escolhas": [
+      {
+        "texto": "Comprar {empresa.votos_a_comprar} ações: {empresa.preco_de_comprar}",
+        "resumo": "comprou os votos que faltavam para mandar na empresa",
+        "condicoes": {
+          "empresa.comprar_votos_cabe": true
+        },
+        "bloqueio": "falta dinheiro na sua conta",
+        "resultado": {
+          "texto": "Você pagou {custo} do seu bolso e passou da metade. {assina} a venda e, na linha de baixo, o contrato para continuar na direção.",
+          "efeitos": {
+            "votos": "comprar",
+            "empresa.dependencia": -10,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "A empresa cancelar {empresa.votos_a_cancelar}: {empresa.preco_de_cancelar}",
+        "resumo": "fez a empresa cancelar ações até ter a maioria",
+        "condicoes": {
+          "empresa.cancelar_votos_cabe": true
+        },
+        "bloqueio": "os sócios ou o caixa da empresa não deixam",
+        "resultado": {
+          "texto": "O caixa da empresa pagou {custo}, e as ações deixaram de existir. As suas são as mesmas de ontem, e hoje mandam.",
+          "efeitos": {
+            "votos": "cancelar",
+            "empresa.dependencia": -10,
+            "felicidade": 1
+          }
+        }
+      },
+      {
+        "texto": "Cancelar {empresa.votos_do_empate}, uma a menos",
+        "resumo": "empatou os votos da empresa por uma ação",
+        "condicoes": {
+          "empresa.cancelar_votos_cabe": true
+        },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Metade para cada lado, na vírgula. Na primeira votação deu empate até na marca do café, e o assunto ficou para a próxima.",
+          "efeitos": {
+            "votos": "empatar",
+            "empresa.dependencia": -10,
+            "inteligencia": 1,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Ficar como está",
+        "resumo": "continuou com menos da metade da empresa",
+        "resultado": {
+          "texto": "Você tem a maior parte e não tem a última palavra. Por enquanto, ninguém precisou dela.",
+          "efeitos": {
+            "felicidade": 1
+          }
+        }
+      }
+    ]
+  }
+]

@@ -12,7 +12,7 @@
  * Quem aprende (`aprendiz`) segue a vida dela: fica na casa, vai para a porta do outro lado, muda de cidade ou morre. O
  * reencontro, anos depois, é o do que aconteceu de verdade (`cenaDoReencontro`).
  */
-import { bensDe, compromissosCom, compromissosDe, entradaQueDefiniu, idadeDe, papelDaPessoa } from './campos.ts';
+import { bensDe, compromissosCom, compromissosDe, entradaQueDefiniu, idadeDe, papelDaPessoa, quemFechava } from './campos.ts';
 import { defBem } from './bens.ts';
 import type { Conteudo } from './conteudo.ts';
 import { idLivre } from './contratos.ts';
@@ -185,4 +185,14 @@ function aNoiteDoCoral(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
     chegar(e, 'aprendiz', ela, reg);
   }
   e.agenda.push({ evento: CHAVE, ano: e.ano, origem: emprego, ator: 'colega' });
+}
+
+/** A resposta de quem joga à proposta da equipe (I-555), para quem aprendeu a fechar com você, se essa pessoa a trouxe. */
+export function responderAEquipe(e: EstadoVida, reg: Mudanca[], como: 'vendeu' | 'preterida' | 'ouvida', origem: number): void {
+  if (como === 'vendeu') ganhar(e, reg, 'eu', 'vendeu_a_equipe', origem);
+  const papel = quemFechava(e);
+  if (!papel) return;
+  somar(e, reg, papel, 'vinculo', { vendeu: 12, preterida: -6, ouvida: 2 }[como]);
+  if (como === 'vendeu') somar(e, reg, papel, 'confianca', 8);
+  if (como === 'preterida') somar(e, reg, papel, 'magoa', 8);
 }

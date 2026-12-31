@@ -9,3 +9,4 @@ Toda vez que um arquivo da lei muda, a Themis escreve aqui o que mudou e por qu�
 | 2026-12-29 | `src/motor/contas.ts` | o extrato diz Mesada quando o pai ou a mãe paga o mês de quem estuda (I-362) |
 | 2026-12-30 | `src/motor/livro.ts` | a qualidade que soma aponta a última vez que somou |
 | 2026-12-31 | `src/motor/livro.ts` | a promessa entre pessoas (cmp) não tem dinheiro próprio: o livro a trata como os outros contratos sem caixa (I-547) |
+| 2026-12-31 | `src/motor/livro.ts` | a ordem contestada (rec) e o estoque da oficina (lote) não guardam dinheiro, como o compromisso (cmp): entram na lista de quem não tem bolso |

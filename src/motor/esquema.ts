@@ -186,6 +186,12 @@ const EFEITOS_FIXOS = {
   cumprir: z.enum(['feito', 'recusado']).optional(),
   /** Quem aprendeu com você passa a ser da sua vida, se houver lugar de amigo (compromissos.ts). */
   virarAmigo: z.literal(true).optional(),
+  /** A resposta à proposta da equipe pela empresa (compromissos.ts): mexe na relação com quem aprendeu a fechar com você; quem vendeu traz essa pessoa para a vida. */
+  equipe: z.enum(['vendeu', 'preterida', 'ouvida']).optional(),
+  /** O estoque da oficina de Odete (pares.ts): contar o que há, completar os lados, entregar, trocar um par ou devolver a venda; `prometidos` é o que se disse que ia. */
+  pares: z.strictObject({ faz: z.enum(['contar', 'completar', 'entregar', 'trocar', 'devolver']), prometidos: z.number().int().min(1).optional() }).optional(),
+  /** Negocia o lote de ações que decide quem manda (controle.ts): você compra, a empresa cancela, ou cancela um a menos e empata. {custo} é o que custou. */
+  votos: z.enum(['comprar', 'cancelar', 'empatar']).optional(),
   custo: Ajuste.optional(),
   /** Soma ao custo anual uma fração do patrimônio de agora (o padrão de vida que sobe com o que se tem). */
   custoDoPatrimonio: z.number().gt(0).max(0.2).optional(),

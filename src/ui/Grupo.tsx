@@ -6,6 +6,7 @@ import { sisicAtivo } from '../motor/mandato-sisic.ts';
  * mídia, e a governança (quem decide o dia a dia). Cada botão é uma operação do motor (carteira.ts), com o motivo à vista
  * quando não dá.
  */
+import { contestada, MESES_DE_FOLHA, passaNaHora, PRAZO_DO_RECURSO, recursoDe } from '../motor/recursos.ts';
 import { CRIVO, honorarioDaDupla, NOMES_DA_DUPLA, QUALIDADE_DA_DUPLA, sobADupla } from '../motor/valor.ts';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
@@ -113,7 +114,13 @@ function MoverCaixa({ vida, conteudo, aoOperar, de }: Base & { de: Entidade }) {
   const valor = lerValor(texto);
   const sobe = destino.id === 'eu' || destino.id === mae?.id;
   const socios = (de.n['participacao'] ?? 1) < 1 || (de.n['participacao_socia'] ?? 0) > 0;
-  const explica = sobe
+  // A subsidiária contesta o que deixa a folha descoberta (recursos.ts): quem joga vê antes até onde passa na hora.
+  const op = { tipo: 'transferirCaixa' as const, de: de.id, para: destino.id, valor };
+  const passa = destino.id === mae?.id ? passaNaHora(vida, conteudo, de) : caixa;
+  const recurso = recursoDe(vida, conteudo, de);
+  const explica = valor >= 1 && contestada(vida, conteudo, op)
+    ? `${passa >= 1 ? `Passam na hora ${formatarDinheiro(passa)}. Acima disso` : 'Hoje'}, faltaria dinheiro para ${MESES_DE_FOLHA} meses de folha, e a empresa contesta: o conselho fiscal decide em até ${PRAZO_DO_RECURSO} anos, e o dinheiro espera no caixa dela.`
+    : sobe
     ? `O dinheiro sai do caixa ${aEmpresa(de, 'da')} e vai para ${destino.nome}, como dividendo extraordinário${socios ? '; os outros sócios recebem a parte deles' : ''}. ${aEmpresa(de, 'A')} fica com menos para obras e para a crise.`
     : `O dinheiro sai do caixa ${aEmpresa(de, 'da')} e entra no ${aEmpresa(vida.entidades[destino.id] ?? de, 'da')}: serve para obra, crise ou dívida. Se ela tiver outros sócios, a parte da controladora cresce.`;
   return (
@@ -121,6 +128,16 @@ function MoverCaixa({ vida, conteudo, aoOperar, de }: Base & { de: Entidade }) {
       <p class="nota">
         <b>Mover caixa.</b> {aEmpresa(de, 'A')} tem {formatarDinheiro(caixa)} {preso >= 1 ? `livres. Outros ${formatarDinheiro(preso)} estão presos em garantia de obra ou na pesquisa.` : 'em caixa.'}
       </p>
+      {recurso && (
+        <>
+          <p class="nota">
+            <b>Ordem contestada.</b> {formatarDinheiro(recurso.valor)} esperam a resposta d{recurso.quem} até {recurso.prazo}. Sem assinatura, o dinheiro fica aqui.
+          </p>
+          <Acao vida={vida} conteudo={conteudo} aoOperar={aoOperar} op={{ tipo: 'retirarOrdem', empresa: de.id }}>
+            Retirar a ordem
+          </Acao>
+        </>
+      )}
       <label class="nota rotulo-campo">
         Para
         <select class="campo" value={destino.id} onChange={(ev) => setPara((ev.target as HTMLSelectElement).value)}>
@@ -146,7 +163,7 @@ function MoverCaixa({ vida, conteudo, aoOperar, de }: Base & { de: Entidade }) {
           </button>
         ))}
       </div>
-      <Acao vida={vida} conteudo={conteudo} aoOperar={(op) => (setTexto(''), aoOperar(op))} op={{ tipo: 'transferirCaixa', de: de.id, para: destino.id, valor }} explica={explica}>
+      <Acao vida={vida} conteudo={conteudo} aoOperar={(op) => (setTexto(''), aoOperar(op))} op={op} explica={explica}>
         {valor >= 1 ? `Mover ${formatarDinheiro(valor)} para ${destino.nome}` : `Digite quanto mover para ${destino.nome}`}
       </Acao>
     </>

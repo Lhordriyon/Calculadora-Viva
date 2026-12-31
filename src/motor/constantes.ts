@@ -129,7 +129,7 @@ export const MODALIDADES = ['credito', 'emprestimo', 'financiamento', 'acordo'] 
 export type Modalidade = (typeof MODALIDADES)[number];
 
 /** Entidades da vida: quem joga, as pessoas, o lugar, o país, os países de fora, a empresa (quando quem joga tem uma) e a ilha (o país que quem joga fundou). */
-export const ENTIDADES = ['eu', ...PAPEIS, 'lugar', 'pais', ...PARCEIROS, 'empresa', 'ilha'] as const;
+export const ENTIDADES = ['eu', ...PAPEIS, 'lugar', 'pais', ...PARCEIROS, 'empresa', 'ilha', 'lote'] as const;
 
 /**
  * Como a coroa recebe (coroa.ts): o salário da Casa Real (fixo), uma parte dos impostos (uma fatia da arrecadação, que
