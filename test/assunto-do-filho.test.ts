@@ -22,11 +22,11 @@ function casal(semente: number, mesmo: boolean): EstadoVida {
   return e;
 }
 
-/** O que a regra do amor traz em até dez anos, sem mais nada acontecer. */
+/** O que a regra do amor traz sobre filho em até dez anos, sem mais nada acontecer (o pedido e o esfriar são outros assuntos). */
 function conversaEmDezAnos(e: EstadoVida): string | undefined {
   for (let i = 0; i < 10; i++) {
     regraDoAmor(e, c);
-    const x = e.agenda.find((a) => a.evento !== 'namoro_esfriou' && a.ator === 'amor');
+    const x = e.agenda.find((a) => a.evento !== 'namoro_esfriou' && a.evento !== 'amor_quer_casar' && a.ator === 'amor');
     if (x) {
       expect(x.origem, 'a conversa diz de onde veio').toBe(0);
       return x.evento;
