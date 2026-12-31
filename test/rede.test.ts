@@ -260,6 +260,7 @@ describe('o colega e o chefe', () => {
     const eu = e.entidades['eu']!;
     eu.t['ocupacao'] = 'analista de sistemas';
     eu.n['renda'] = 60000;
+    eu.q['clt'] = { v: 1, ano: e.ano, idade: e.idade, causa: null };
     return e;
   }
   const ano = (e: EstadoVida): void => {

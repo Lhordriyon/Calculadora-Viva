@@ -89,6 +89,8 @@ describe('D02 e D03: o que é seu por dois caminhos', () => {
       const { e, xs: [a, b, n] } = grupo('educacao', 'comercio', 'saude');
       filha(e, b!, a!, 0.7);
       filha(e, n!, b!, 0.6);
+      // Um ano de vida: quem abriu hoje ainda não tem o prêmio da economia aquecida (I-534).
+      e.ano += 1;
       return { e, a: a!, b: b!, n: n! };
     };
     const um = monta();

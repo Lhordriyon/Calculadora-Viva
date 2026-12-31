@@ -26,17 +26,19 @@ function vidaQueSeMuda(): { e: EstadoVida; casas: string[] } {
   const e = nascer(c, { semente: 2207, ano: 2026, origem: { classe: 7 } });
   const robo = criarRng(7);
   const casas = [e.entidades['lugar']!.nome];
-  const planos: Record<number, string> = { 22: e.entidades['lugar']!.nome === 'Recife' ? 'Salvador' : 'Recife', 30: 'Lisboa', 45: 'São Paulo' };
+  // O plano espera o ano em que dá: a cidade que recusa aos 30 pode aceitar aos 32.
+  const planos: [number, string][] = [[22, e.entidades['lugar']!.nome === 'Recife' ? 'Salvador' : 'Recife'], [30, 'Lisboa'], [45, 'São Paulo']];
   while (e.vivo && e.idade < 60) {
     if (e.pendente) {
       escolher(e, c, decidir('arriscada', e, c, robo));
       continue;
     }
-    const destino = planos[e.idade];
+    const destino = planos[0] && e.idade >= planos[0][0] ? planos[0][1] : undefined;
     if (destino && e.entidades['lugar']!.nome !== destino) {
       const op = { tipo: 'mudar_cidade', cidade: destino } as const;
       if (motivoParaNaoOperar(e, c, op) === null) operar(e, c, op);
       if (e.entidades['lugar']!.nome !== casas.at(-1)) casas.push(e.entidades['lugar']!.nome);
+      if (e.entidades['lugar']!.nome === destino) planos.shift();
     }
     for (const op of decidirDinheiro('arriscada', e, c, robo)) if (op.tipo !== 'mudar_cidade' && motivoParaNaoOperar(e, c, op) === null) operar(e, c, op);
     for (let a = decidirAcao('arriscada', e, c, robo); a && e.vivo && !e.pendente; a = jaAgiu(e) ? null : decidirAcao('arriscada', e, c, robo)) agir(e, c, a.verbo, a.escolha);
