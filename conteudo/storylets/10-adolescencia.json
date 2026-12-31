@@ -416,9 +416,9 @@
       },
       {
         "texto": "Pular o ENEM e ir trabalhar",
-        "resumo": "trocou o ENEM por um emprego",
+        "resumo": "trocou o ENEM por um trabalho de diária",
         "resultado": {
-          "texto": "Enquanto a turma fazia a prova, você recebia o primeiro salário. Os dois lados se acharam espertos.",
+          "texto": "Enquanto a turma fazia a prova, você descarregava caminhão e recebia por diária. Os dois lados se acharam espertos.",
           "efeitos": { "dinheiro": 1500, "felicidade": 1, "marcas": ["trabalhou_cedo"] }
         }
       },

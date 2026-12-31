@@ -6,7 +6,7 @@
 import { apurar, cargoDaUrna, chanceDeEleicao, daUrna, inelegivel } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
-import { caculaDe, entradaDe, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
+import { caculaDe, entradaDe, entradaQueDefiniu, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
 import { dizerQuemE } from './frase.ts';
 import { atende, atendeSemAtor, causaQuePesou, causasDe, motivoBloqueio } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
@@ -610,6 +610,8 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
     if ((e.entidades['eu']?.n['sem_arriscar'] ?? 0) > 0) definirNumero(e, reg, 'eu', 'sem_arriscar', 0);
     const sim = aleatorio(e.rng) < (d ? d.chance : chanceDeSucesso(esc.teste, e, ator, c));
     resultado = (sim ? esc.sucesso : esc.fracasso)!;
+    // Ter sido eleito explica o convite, nunca a derrota: "perdeu, porque você foi eleito vereador" era causa falsa.
+    if (esc.teste.eleicao && !sim && entrada.porque && entrada.porque === entradaQueDefiniu(e, 'eu', 'cargo')) entrada.porque = 0;
     if (esc.teste.eleicao) urna = apurar(e, c, reg, esc.teste.eleicao, sim, entrada.id);
     if (d && esc.teste.decide && ator) {
       porque = porqueDaResposta(e, c, ator, esc.teste.decide, d, sim);

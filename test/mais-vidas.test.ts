@@ -1,6 +1,8 @@
 /** Mais vidas diferentes (1.109, I-537 a I-540): a primeira vaga, o perdão de quem volta a pedir, o casamento e a crise. */
 import { describe, expect, it } from 'vitest';
 import { conteudo as c } from '../src/conteudo.ts';
+import { jogar } from '../scripts/tunel-vida.ts';
+import { ESTRATEGIAS } from '../src/motor/robos.ts';
 import { comRepeticao } from '../src/motor/decisao.ts';
 import { regraDoAmor } from '../src/motor/familia.ts';
 import { criarPersonagem } from '../src/motor/pessoas.ts';
@@ -88,4 +90,21 @@ describe('o perdão', () => {
     expect(comRepeticao(d, 'perdao', 1, undefined).chance).toBeGreaterThan(0.3);
     expect(comRepeticao(d, 'dinheiro', 1, undefined).chance).toBeLessThan(0.3);
   });
+});
+
+describe('o porquê de uma derrota na urna', () => {
+  it('nunca é o cargo que a pessoa já tinha', () => {
+    let derrotas = 0;
+    for (let s = 0; s < 80; s++) {
+      const { e } = jogar(c, ESTRATEGIAS[s % 4]!, 910_000 + s, undefined);
+      const porId = new Map(e.historico.map((h) => [h.id, h]));
+      for (const h of e.historico) {
+        const esc = h.escolha && c.porId.get(h.ref ?? '')?.escolhas?.[h.escolha.indice];
+        if (!esc || !esc.teste?.eleicao || esc.teste.eleicao === 'mesmo' || h.mudancas?.some((m) => m.c === 'eu.cargo')) continue;
+        derrotas++;
+        expect(porId.get(h.porque ?? 0)?.mudancas?.some((m) => m.c === 'eu.cargo' && m.t) ?? false).toBe(false);
+      }
+    }
+    expect(derrotas).toBeGreaterThan(5);
+  }, 120_000);
 });

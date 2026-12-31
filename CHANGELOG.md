@@ -9,11 +9,12 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 Mais variedade com os motores que já existem (I-537 a I-541).
 
 - **Dez profissões** (`mundo.json › carreiras`, `75-oficios-da-rua.json`): vinte cenas, cada dilema com a continuação dele. A primeira carteira assinada sorteia treze portas, e o trecho que fala da profissão se decide depois do efeito (`storylets.ts › trechosDoOficio`).
-- **O casamento é uma regra** (`familia.ts › querCasar`, `casamentoEmCrise`): a pergunta vem pela idade, pelo tempo e pelo vínculo; a crise, pelo vínculo e pela mágoa. Pedir em casamento não exige mais um plano.
+- **O casamento é uma regra** (`familia.ts › querCasar`, `casamentoEmCrise`): a pergunta vem pela idade, pelo tempo e pelo vínculo; a crise, pelo vínculo e pela mágoa. Pedir em casamento não exige mais um plano. Quem é jovem conhece mais gente, e o namoro dessa idade acaba mais: o primeiro amor não é sempre o último.
 - **O perdão** (`decisao.ts`): insistir amolece e a distância pesa menos. O túnel passou a contar o pedido de verdade, e não a cena da receita.
-- **O verbo de uma ação só** (`Palco.tsx`) age num toque e diz o que faz. A conta de toques do túnel segue a tela: a folha aberta conta uma vez por ano.
+- **O verbo de uma ação só** (`Palco.tsx`) age num toque e diz o que faz, onde a frase cabe e não é um pedido a alguém. A conta de toques do túnel segue a tela: a folha aberta conta uma vez por ano.
 - **As cenas montadas** (`demiurgo.json`) ganham peso, sem mudar nenhuma peça.
 - **A subida explicada pelo emprego** (`lugar.ts`) só conta enquanto ele durou.
+- **A derrota na urna** (`storylets.ts`) não aponta mais como causa o cargo que a pessoa já tinha (I-545).
 
 ---
 
