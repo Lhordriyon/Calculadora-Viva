@@ -134,6 +134,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.independente',
   'eu.formado',
   'eu.namoro',
+  'eu.amor_tardio',
   'eu.casado',
   'eu.pai_mae',
   'eu.viuvo',

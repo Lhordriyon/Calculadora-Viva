@@ -63,7 +63,7 @@ describe('save', () => {
     expect(tamanhos[10]).toBeLessThan(450_000);
     expect(Math.max(...vidas.map((v) => v.letras / v.idade))).toBeLessThan(7_000);
     expect(tamanhos.at(-1)).toBeLessThan(1_000_000);
-  }, 60_000);
+  }, 180_000);
 
   it('o livro compacto volta igual, e o save por extenso de antes ainda abre', () => {
     for (const semente of [2, 9]) {

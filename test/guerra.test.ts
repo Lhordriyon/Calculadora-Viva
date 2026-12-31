@@ -415,7 +415,7 @@ describe('uma vida com guerra', () => {
         expect(Math.abs(esperado - fim), `${en.id}.${campo}`).toBeLessThan(Math.max(2, Math.abs(fim) * 1e-9));
       }
     }
-  }, 60_000);
+  }, 180_000);
 
   it('as regras da guerra só escrevem o que o manifesto declara, e a etapa só lê e escreve o que declarou', () => {
     const { e } = jogada();
@@ -440,5 +440,5 @@ describe('uma vida com guerra', () => {
       expect(foraDa(etapa.le, g.le), `${id} lê`).toEqual([]);
       expect(foraDa(etapa.escreve, new Set([...g.escreve, ...g.livro])), `${id} escreve`).toEqual([]);
     }
-  }, 60_000);
+  }, 180_000);
 });

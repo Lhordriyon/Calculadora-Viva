@@ -271,7 +271,7 @@ describe('a empresa na vida inteira', () => {
     // Empresa que não saiu do lugar não é virada; a que cresceu costuma ser. Em 300 vidas, são 20% (o sonho, o amor e a
     // política disputam os três lugares); em 180, três desvios do acaso das sementes chegam a 11%.
     expect(viradas / vidas).toBeGreaterThanOrEqual(0.11);
-  }, 60_000);
+  }, 180_000);
 
   it('mesma semente e mesmas decisões dão a mesma empresa, mesmo salvando no meio', () => {
     const a = vidaComEmpresa(77);

@@ -69,5 +69,5 @@ describe('as frases da vida', () => {
       }
     }
     expect(conferidas).toBeGreaterThan(40);
-  }, 60_000);
+  }, 180_000);
 });

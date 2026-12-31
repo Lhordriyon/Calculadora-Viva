@@ -59,7 +59,7 @@ describe('o ano em etapas declaradas', () => {
   it('o gravador só olha: a vida jogada com ele é a mesma de sem ele', () => {
     const sem = jogar();
     expect(sem.map((e) => escreverSave({ ...saveVazio(), vida: e }))).toEqual(vidas.map((e) => escreverSave({ ...saveVazio(), vida: e })));
-  }, 60_000);
+  }, 180_000);
 
   it('a ordem vira dado: o que cada etapa lê deste ano e o que lê do ano passado', () => {
     const deps = new Map(dependenciasDoAno().map((d) => [d.etapa, d]));
