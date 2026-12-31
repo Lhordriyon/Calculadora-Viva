@@ -28,6 +28,7 @@ As cinco frentes da vida comum (cidade, outro país, carreira, faculdade e velhi
 - **Dezessete continuações** (`76-depois.json`) de outro país, da cidade nova, da faculdade e da velhice.
 - **Quatro marcas que nada faziam** (joelho, catarata, praia, aposentadoria ativa) mexem um pouco no corpo e no ânimo de cada ano (`marcas.json`).
 - **Achado jogando duas vidas no navegador** (I-533 a I-536): a demissão escondida de quem você ainda não conhecia; o chefe de quem trabalha por conta; o nome sujo "por causa" de um livro de R$ 200; as bodas de prata no ano errado; e abrir uma empresa e vendê-la no mesmo ano, que dava lucro.
+- **Achado na prova das 10.000 vidas** (I-542 e I-543): o degrau perdido na mudança ficava com o salário do de cima, e a renda do craque se multiplicava; e a chefe recém-chegada ouvia a fofoca no ano em que a antiga saía.
 
 ---
 
