@@ -1151,10 +1151,12 @@ function receitaDaFamilia(historico: Entrada[], porId: Map<number, Entrada>) {
           && ((aula.ref === 'ensinar_o_bolo' && aula.resposta === 'sim') || aula.ref === 'ate_dar_o_ponto');
       });
       if (!aprendeu || h.tipo !== 'npc') r.erros++;
-    } else if (h.ref === 'a_assinatura_na_receita') {
-      r.cobrancas++;
+    } else if (h.ref === 'pedir_desculpas') {
+      // A medida contava só a cena da receita (2 respostas em 2.000 vidas); o pedido de verdade é a ação (I-538).
       if (h.resposta === 'sim') r.perdoes++;
       if (h.resposta === 'nao') r.semPerdao++;
+    } else if (h.ref === 'a_assinatura_na_receita') {
+      r.cobrancas++;
       if (!h.causas?.some((id) => {
         const placa = porId.get(id);
         return placa && placa.ator === h.ator && h.ano - placa.ano >= 3 && placa.escolha?.indice === 2

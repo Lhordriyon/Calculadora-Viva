@@ -85,7 +85,8 @@ interface Pesos {
 const PESOS: Record<Pedido, Pesos> = {
   dinheiro: { base: 0.2, vinculo: 0.8, confianca: 1.1, magoa: 1, traco: 'ajuda', deu: 0.9, pediu: 0.8, aperto: 1, longe: 1, repetido: 1 },
   favor: { base: 0.5, vinculo: 1, confianca: 0.5, magoa: 0.9, traco: 'ajuda', deu: 0.7, pediu: 0.3, aperto: 0.6, longe: 1, repetido: 0.8 },
-  perdao: { base: 1, vinculo: 0.9, confianca: 0.4, magoa: 0.8, traco: 'perdao', deu: 0.3, pediu: 0, aperto: 0, longe: 0.6, repetido: 0.6 },
+  // No perdão, a distância pesa menos (quem está magoado já está distante, e contaria duas vezes), e voltar a pedir amolece (I-538).
+  perdao: { base: 1, vinculo: 0.6, confianca: 0.4, magoa: 0.8, traco: 'perdao', deu: 0.3, pediu: 0, aperto: 0, longe: 0.4, repetido: -0.5 },
   chance: { base: 0.2, vinculo: 1.2, confianca: 0.8, magoa: 1, traco: 'perdao', deu: 0.2, pediu: 0, aperto: 0, longe: 0.5, repetido: 0.8 },
   pagar: { base: 0.8, vinculo: 0.5, confianca: 0, magoa: 0.6, traco: null, deu: 0.3, pediu: 0, aperto: 1.4, longe: 0.6, repetido: 0.6 },
   prazo: { base: 0.5, vinculo: 0.7, confianca: 1, magoa: 0.8, traco: 'perdao', deu: 0.5, pediu: 0, aperto: 0, longe: 0.6, repetido: 1 },
@@ -211,7 +212,7 @@ export function decidir(e: EstadoVida, c: Conteudo, id: string, pedido: Pedido, 
 }
 
 /**
- * O mesmo pedido, à mesma pessoa, nos últimos dois anos: a insistência pesa contra. Conta à parte porque depende do
+ * O mesmo pedido, à mesma pessoa, nos últimos dois anos: a insistência pesa contra, menos no perdão. Conta à parte porque depende do
  * storylet (a instância), não da pessoa.
  */
 export function comRepeticao(d: Decisao, pedido: Pedido, vezes: number, entrada: number | undefined): Decisao {
@@ -355,7 +356,7 @@ export function porqueDaResposta(e: EstadoVida, c: Conteudo, id: string, pedido:
       texto = `porque faz ${m.anos} anos que vocês não conversam de verdade`;
       break;
     case 'repetido':
-      texto = 'porque você pediu a mesma coisa faz pouco tempo';
+      texto = m.peso > 0 ? 'porque você voltou a pedir' : 'porque você pediu a mesma coisa faz pouco tempo';
       break;
     case 'deve':
       texto = `porque você ainda deve ${formatarDinheiro(entreVoceE(e, id).voceDeve)} a ${f ? 'ela' : 'ele'}`;

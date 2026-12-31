@@ -11,7 +11,7 @@
     20,
     92
   ],
-  "peso": 160,
+  "peso": 2000,
   "motivos": [
     {
       "id": "magoa",
@@ -36,7 +36,7 @@
     },
     {
       "id": "sem_trabalho",
-      "peso": 2500,
+      "peso": 7000,
       "motor": "Ergane",
       "se": {
         "marcas": [
@@ -47,7 +47,7 @@
     },
     {
       "id": "doente",
-      "peso": 700,
+      "peso": 2500,
       "motor": "Ananke",
       "se": {
         "marcas": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "casa",
-      "peso": 3000,
+      "peso": 8000,
       "motor": "Thymos",
       "se": {
         "ator.ft_plano": "casa"
@@ -99,7 +99,7 @@
     },
     {
       "id": "plano",
-      "peso": 500,
+      "peso": 2500,
       "motor": "Mímesis",
       "se": {
         "ator.traco": "ambicioso"
