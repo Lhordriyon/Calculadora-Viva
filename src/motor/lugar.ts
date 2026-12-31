@@ -227,10 +227,17 @@ function movimento(h: Entrada, so: ((c: string) => boolean) | undefined): { sald
   return { saldo, semente };
 }
 
-/** O que a decisão que aumentou a renda já pôs na conta, tirando o que a vida gastou no caminho. */
+const mudouARenda = (h: Entrada): number => (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.renda' ? (m.d ?? 0) : 0), 0);
+
+/**
+ * O que a decisão que aumentou a renda já pôs na conta, tirando o que a vida gastou no caminho. O aumento conta até o ano
+ * em que se perdeu: o emprego dos 25 que acabou aos 26 não explica a subida dos 40 (I-541).
+ */
 function oQueOSalarioTrouxe(e: EstadoVida, h: Entrada): number {
-  const d = (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.renda' ? (m.d ?? 0) : 0), 0);
-  return d <= 0 ? 0 : Math.min(d, e.entidades['eu']?.n['renda'] ?? 0) * (e.ano - h.ano) * PARTE_DO_SALARIO_QUE_FICA;
+  const d = mudouARenda(h);
+  if (d <= 0) return 0;
+  const fim = e.historico.find((x) => x.id > h.id && mudouARenda(x) <= -0.9 * d);
+  return (fim ? d : Math.min(d, e.entidades['eu']?.n['renda'] ?? 0)) * ((fim?.ano ?? e.ano) - h.ano) * PARTE_DO_SALARIO_QUE_FICA;
 }
 
 /**
@@ -238,8 +245,7 @@ function oQueOSalarioTrouxe(e: EstadoVida, h: Entrada): number {
  * diretor ficou rico por ali, e a linha dizia "porque aos 18, você virou entregador de aplicativo" (I-515).
  */
 function empregosDaVida(e: EstadoVida, desde: number): { id: number; v: number }[] {
-  const deltas = (h: Entrada): number => (h.mudancas ?? []).reduce((s, m) => s + (m.c === 'eu.renda' ? (m.d ?? 0) : 0), 0);
-  let renda = (e.entidades['eu']?.n['renda'] ?? 0) - e.historico.reduce((s, h) => s + deltas(h), 0);
+  let renda = (e.entidades['eu']?.n['renda'] ?? 0) - e.historico.reduce((s, h) => s + mudouARenda(h), 0);
   const saida: { id: number; v: number }[] = [];
   let emprego: { id: number; v: number } | null = null;
   let ano = e.historico[0]?.ano ?? e.ano;
@@ -249,7 +255,7 @@ function empregosDaVida(e: EstadoVida, desde: number): { id: number; v: number }
   };
   for (const h of e.historico) {
     if (h.ano > ano) contar(h.ano);
-    const d = deltas(h);
+    const d = mudouARenda(h);
     renda += d;
     if (d > 0 && contaUmPorque(h) && h.mudancas?.some((m) => m.c === 'eu.ocupacao' || m.c === 'eu.carreira')) saida.push((emprego = { id: h.id, v: 0 }));
     else if (renda < 1) emprego = null;

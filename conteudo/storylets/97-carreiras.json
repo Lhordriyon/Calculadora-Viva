@@ -32,7 +32,15 @@
     "peso": 500,
     "idade": [22, 75],
     "condicoes": { "carreira": ["medico", "enfermeiro", "tecnico_enfermagem", "psicologo", "dentista", "veterinario"] },
-    "texto": "Um paciente muito famoso aparece no seu plantão, de boné e óculos escuros. Um portal de fofoca oferece dinheiro por uma foto do prontuário.",
+    "trechos": {
+      "chega": [
+        { "se": { "carreira": ["veterinario"] }, "texto": "Uma pessoa muito famosa aparece na sua clínica, de boné e óculos escuros, com um gato na caixa e outro nome na ficha" },
+        { "se": { "carreira": ["dentista", "psicologo"] }, "texto": "Um paciente muito famoso aparece no seu consultório, de boné e óculos escuros" },
+        { "texto": "Um paciente muito famoso aparece no seu plantão, de boné e óculos escuros" }
+      ],
+      "foto": [{ "se": { "carreira": ["veterinario"] }, "texto": "da ficha" }, { "texto": "do prontuário" }]
+    },
+    "texto": "{chega}. Um portal de fofoca oferece dinheiro por uma foto {foto}.",
     "resumo": "atendeu um paciente famoso",
     "escolhas": [
       {
@@ -45,7 +53,7 @@
       },
       {
         "texto": "Vender a foto",
-        "resumo": "vendeu a foto do prontuário de um paciente famoso",
+        "resumo": "vendeu a foto da ficha de um paciente famoso",
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "Ninguém descobriu de onde veio. O dinheiro veio; o sono, nem tanto.",
