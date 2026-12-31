@@ -96,6 +96,11 @@ export const PESO_CONFORTO_BENS = 0.6;
 export const PIRAMIDE = 0.8;
 export const PIRAMIDE_DA_FAMA = 0.45;
 /**
+ * No palco e no campo sem patrão, ninguém de dentro abre a porta. É a média do que o chefe pesava ali (0,84 a 0,86, medida em
+ * 1.200 vidas) quando a regra dava chefe a todo mundo (I-535): sem ela, tirar o chefe falso dobrava os bilionários (I-542).
+ */
+export const PALCO_SEM_PADRINHO = 0.85;
+/**
  * O tempo no cargo pesa na promoção: quem chegou no ano passado espera, quem já faz aquilo há anos é o próximo da fila. A
  * chance cheia vem aos 3 anos no primeiro cargo, 4 no segundo, e assim por diante; a que mais cresce chega a uma vez e
  * meia. Numa vida lida, a professora virou diretora de escola aos 28, três anos depois de efetiva (I-489).

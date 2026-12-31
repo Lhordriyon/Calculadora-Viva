@@ -18,7 +18,7 @@ import type { DefCarreira } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { verbaDe } from './pesquisa.ts';
 import { nomeDoDiploma } from './faculdade.ts';
-import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PIRAMIDE_DA_FAMA, idadeDeSubir, tempoNoCargo } from './regras.ts';
+import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PALCO_SEM_PADRINHO, PIRAMIDE_DA_FAMA, idadeDeSubir, tempoNoCargo } from './regras.ts';
 import { aleatorio, sortear, sortearIndice } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
@@ -359,7 +359,7 @@ export function regraDaCarreira(e: EstadoVida, c: Conteudo, reg: Mudanca[]): voi
   // Sem verba, ninguém sobe: com a ciência cortada, o laboratório não abre vaga de chefe.
   // O chefe pesa: quem gosta de você promove mais; magoado, segura a promoção.
   const chefe = e.entidades['chefe'];
-  const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).promocao : 1;
+  const doChefe = chefe && chefe.vivo !== false ? fatorDoChefe(chefe.n['vinculo'] ?? 50, chefe.n['magoa'] ?? 0).promocao : def.fama ? PALCO_SEM_PADRINHO : 1;
   // Quem sonha em virar estrela treina mais, ensaia mais e aparece mais: sobe com o dobro da chance no palco (bloco S1).
   const garra = def.fama && eu.q['projeto_estrela'] ? GARRA_DO_SONHO : 1;
   // No palco e no campo, um ano muda tudo; no resto, o tempo de casa conta.

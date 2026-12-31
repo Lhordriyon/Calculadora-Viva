@@ -9,7 +9,7 @@
  * quem guarda. Nenhuma das duas é sempre a melhor.
  */
 import { moradiaDe, sairDe } from './bens.ts';
-import { tentouEsteAno, viveDoNegocio } from './carreira.ts';
+import { carreiraDe, salarioDoCargo, tentouEsteAno, viveDoNegocio } from './carreira.ts';
 import { acertarCidade } from './frase.ts';
 import { moraComOsPais, moraJunto } from './relacoes.ts';
 import { chanceNaArea, cidadeNoBrasil, cidadesDaNacao, custoDeVidaDaNacao, desempregoDaNacao, marcasDaNacao, moraFora, nacaoDaCidade, nacaoOndeMora, primeiroSalarioDaNacao, salarioDaNacao, vistoPara, type Visto } from './fora.ts';
@@ -59,6 +59,15 @@ const POR_PESSOA = 1200;
 const MESES_DA_CHEGADA = 2;
 /** Quem recomeça por baixo na cidade nova ganha esta parte do que ganharia. */
 const RECOMECO = 0.7;
+/**
+ * Quem recomeça desce um degrau e ganha como quem está nele, nunca mais que 70% do que ganhava (I-542). Descer o degrau com o
+ * salário do de cima fazia a renda do craque se multiplicar por onze a cada mudança de cidade.
+ */
+function salarioDoRecomeco(e: EstadoVida, c: Conteudo): number {
+  const def = carreiraDe(e, c);
+  const nivel = e.entidades['eu']!.n['nivel'] ?? 0;
+  return def && nivel > 0 ? Math.min(RECOMECO, salarioDoCargo(def, nivel - 1) / salarioDoCargo(def, nivel)) : RECOMECO;
+}
 /** A partir desta parte do salário de antes, ninguém recomeçou por baixo: só ganha um pouco menos. */
 const QUASE_O_MESMO = 0.85;
 /** O salário de entrada de quem chega sem emprego e acha um (na cidade de custo médio). */
@@ -206,7 +215,7 @@ export function previaDaMudanca(e: EstadoVida, c: Conteudo, nome: string): Previ
     despesaLa,
     rendaHoje,
     rendaLa,
-    rendaRecomeco: trabalho === 'procura' ? (pais && !noMesmo ? Math.min(primeiroSalarioDaNacao(pais) * indiceDeSalarios(e), rendaLa * 0.9) : rendaLa * RECOMECO) : trabalho === 'desempregado' ? 0 : rendaHoje,
+    rendaRecomeco: trabalho === 'procura' ? (pais && !noMesmo ? Math.min(primeiroSalarioDaNacao(pais) * indiceDeSalarios(e), rendaLa * 0.9) : rendaLa * salarioDoRecomeco(e, c)) : trabalho === 'desempregado' ? 0 : rendaHoje,
     trabalho,
     chance: trabalho === 'procura' || trabalho === 'desempregado' ? (pais && !noMesmo && trabalho === 'procura' ? chanceNaArea(e, pais) : chanceDeTrabalho(eu.n['inteligencia'] ?? 50, desemprego)) : 1,
     vao,
