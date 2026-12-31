@@ -38,6 +38,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] Mais vidas diferentes: dez ofícios, o casamento, o perdão e os toques (31/12, I-537 a I-541)
 - [x] A chave no seu bolso: a promessa é da pessoa, a chave é da casa (31/12, I-546 a I-551)
 - [x] O par, o recurso e o voto: o estoque por lado, a remessa contestada e a conta dos votos (31/12, I-552 a I-555)
+- [x] O envelope da quadra: o que se conta de alguém tem fonte e consequência (31/12, I-556 a I-558, I-566 a I-568)
 - [ ] **A próxima fatia (I-296):** todo o panteão funcionando, uma frente por vez, cada uma com as 10.000 vidas e no ar na web e no APK:
   1. as entidades que faltam ou valem em parte (`docs/visao/panteao.md`): feitas em 28/12;
   2. um robô de tensão para cada lei (`docs/visao/convivio.md`), e os erros plantados na Petra: feito em 28/12 (`test/tensao.test.ts`);
