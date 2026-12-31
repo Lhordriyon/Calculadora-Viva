@@ -11,6 +11,21 @@
     "texto": "Hora de arrumar trabalho. No celular, três possibilidades e {mensagem_de}: \"{recado}\"",
     "resumo": "foi procurar o primeiro emprego",
     "trechos": {
+      "a_vaga": [
+        { "se": { "carreira": ["telemarketing"] }, "texto": "Chamou o telemarketing: vale-refeição e um fone que aperta a orelha oito horas por dia." },
+        { "se": { "carreira": ["vendedor"] }, "texto": "Chamou a loja de sapatos. Em um mês, você sabia o número das pessoas antes de elas sentarem." },
+        { "se": { "carreira": ["garcom"] }, "texto": "Chamou o restaurante por quilo: quarenta mesas, duas mãos e um sapato que não era para isso." },
+        { "se": { "carreira": ["cozinheiro"] }, "texto": "Chamou a cozinha de um restaurante. O primeiro mês foi só cebola, e ninguém perguntou por que você chorava." },
+        { "se": { "carreira": ["operario"] }, "texto": "Chamou a fábrica, turno das seis às duas. A máquina tem nome. O seu, aprenderam na segunda semana." },
+        { "se": { "carreira": ["seguranca"] }, "texto": "Chamou a portaria de um prédio comercial, com terno emprestado. Você fica em pé para os outros ficarem tranquilos." },
+        { "se": { "carreira": ["cabeleireiro"] }, "texto": "Chamou o salão do bairro. Você lava, varre e escuta, e escutar é metade do serviço." },
+        { "se": { "carreira": ["pedreiro"] }, "texto": "Chamou a obra: capacete, marmita às onze e um muro que está lá até hoje." },
+        { "se": { "carreira": ["domestica"] }, "texto": "Chamou uma casa de família. Em um mês, você sabia onde eles guardam tudo, inclusive as brigas." },
+        { "se": { "carreira": ["caixa"] }, "texto": "Chamou o mercado: bom-dia para trezentas pessoas por turno, e umas quarenta respondem." },
+        { "se": { "carreira": ["gari"] }, "texto": "Chamou a limpeza urbana, às cinco da manhã. A cidade acorda limpa e acha que é assim mesmo." },
+        { "se": { "carreira": ["cuidador"] }, "texto": "Chamou a família de um senhor de noventa anos. Ele acha que quem precisa de cuidado é você, e em alguns dias tem razão." },
+        { "texto": "Chamou um escritório: uma mesa sem janela, uma planilha que ninguém explica e a senha do café." }
+      ],
       "recado": [
         { "se": { "classe_origem": { "min": 4 } }, "texto": "[falei com um diretor, é só você dizer que sim|perguntaram no clube o que você faz, e eu mudei de assunto|o seu primo já está na segunda empresa, viu?]" },
         { "texto": "[já viu aquela vaga que eu te mandei?|a filha da vizinha arrumou emprego, viu?|tem vaga no mercado da esquina, hein]" }
@@ -29,16 +44,11 @@
     },
     "escolhas": [
       {
-        "texto": "Carteira assinada no telemarketing",
-        "resumo": "começou a trabalhar de carteira assinada no telemarketing",
+        "texto": "Carteira assinada, na primeira que chamar",
+        "resumo": "assinou a carteira na primeira vaga que chamou",
         "resultado": {
-          "texto": "Carteira assinada, vale-refeição e um fone que aperta a orelha oito horas por dia.",
-          "efeitos": {"emprego": "telemarketing",
-            "renda": { "definir": 26000 },
-            "felicidade": -2,
-            "marcas": ["clt"],
-            "eu.setor": { "definir": "servicos" }
-          }
+          "texto": "{a_vaga}",
+          "efeitos": { "emprego": "o_que_aparecer", "felicidade": -1, "marcas": ["clt"] }
         }
       },
       {

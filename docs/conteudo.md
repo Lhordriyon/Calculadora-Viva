@@ -516,6 +516,7 @@ A história de um país usa `"onde": "fora"` com `"lugar.uf": ["Paraguai", "Urug
 
 ## O trabalho e o plano nas condições
 
+- **`emprego: "o_que_aparecer"`** sorteia uma porta que abre sem diploma. O trecho que escolhe por `carreira` é lido depois do efeito: o desfecho fala da vaga que veio.
 - **`emprego: "da_area"`** (efeito) dá a primeira vaga do curso. **`eu.na_area`** diz se quem se formou trabalha no que estudou, e **`eu.tem_chefe`**, se vive de salário.
 - **O curso `saude` é uma área:** o diploma abre enfermagem, consultório, clínica e veterinária, e a vaga diz a profissão. A medicina tem a marca `medicina`.
 - **`ator.plano_ha`:** há quantos anos a pessoa está no plano dela. No plano, `deu` aceita entradas `{ ate, texto }`, para o que saiu rápido e o que demorou.

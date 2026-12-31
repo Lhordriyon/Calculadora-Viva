@@ -576,6 +576,9 @@ function contadoDeNovo(e: EstadoVida, texto: string, r: Resultado, fez: string, 
   return anos.length > 0 ? linhaDeVolta(e, fez, [...anos, e.idade]) : texto;
 }
 
+/** Os trechos que escolhem pela profissão de quem joga. */
+const trechosDoOficio = (trechos: Storylet['trechos']): Storylet['trechos'] => trechos && Object.fromEntries(Object.entries(trechos).filter(([, lista]) => lista.some((t) => t.se?.carreira)));
+
 /** Aplica a escolha (efeitos certos, teste e desfecho) e lança a entrada no livro, com a causa do jogador. */
 export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: number, base: BaseDaEscolha): Entrada {
   const esc = s.escolhas![indice]!;
@@ -617,7 +620,9 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
   aplicarEfeitos(e, c, resultado.efeitos, ef);
   if (porque?.entrada !== undefined) entrada.causas = [...new Set([porque.entrada, ...(entrada.causas ?? [])])];
   const apelidos = { [CACULA]: cacula, ...(base.fonte ? { fonte: base.fonte } : {}), ...ef.criados };
-  const ctx = contexto(e, { ator, valores: ef.valores, trechos, apelidos, textos: { ...ef.textos, ...(porque ? { porque: porque.texto } : {}) } });
+  // O desfecho que dá um emprego fala do que veio: o trecho escolhido pela profissão olha a nova, e os outros ficam como estavam na pergunta.
+  const contados = resultado.efeitos?.emprego ? { ...trechos, ...fixarTrechos(e, trechosDoOficio(s.trechos), ator) } : trechos;
+  const ctx = contexto(e, { ator, valores: ef.valores, trechos: contados, apelidos, textos: { ...ef.textos, ...(porque ? { porque: porque.texto } : {}) } });
   entrada.resumo = renderizar(s.resumo, ctx);
   entrada.escolha = { indice, texto: base.opcao, resumo: urna ?? renderizar(resultado.resumo ?? esc.resumo, ctx), ...(esc.costume ? { costume: esc.costume } : {}) };
   if (s.cobra) entrada.cobra = s.cobra;

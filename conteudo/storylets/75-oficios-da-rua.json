@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "praticamente_da_familia",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "domestica"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "A patroa mostrou o quarto dos fundos: cama, ventilador, janela para o tanque. “Você é praticamente da família.” A família dorme no andar de cima. O contrato ficou para depois.",
+    "resumo": "ouviu que era praticamente da família",
+    "escolhas": [
+      {
+        "texto": "Pedir a carteira assinada",
+        "resumo": "pediu a carteira assinada à família da casa",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ela disse que ia ver com o contador. Você disse que esperava, e esperou em pé, na sala. Na segunda, o carimbo estava lá.",
+          "efeitos": {
+            "rendaFator": 1.12,
+            "eu.nome_no_oficio": 6,
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "a_menina_da_casa",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Aceitar o quarto",
+        "resumo": "foi morar no quarto dos fundos do trabalho",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você economizou o aluguel e perdeu o horário de sair. À noite, a menina da casa descia com o caderno: a lição, ela só fazia com você.",
+          "efeitos": {
+            "dinheiro": 5000,
+            "felicidade": -3,
+            "saude": -1,
+            "agendar": [
+              {
+                "evento": "a_menina_da_casa",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ficar com três casas em vez de uma",
+        "resumo": "trocou a casa fixa por três diárias",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Três chaves no mesmo chaveiro, três jeitos de dobrar toalha. Nenhuma diz que você é da família, e as três pagam no dia.",
+          "efeitos": {
+            "rendaFator": 1.06,
+            "saude": -1.5,
+            "eu.nome_no_oficio": 4,
+            "felicidade": 1.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_menina_da_casa",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Faz {faz} do quarto dos fundos. A menina daquela casa passou na faculdade e apareceu na sua porta com uma lista de documentos na mão. Na lacuna “quem ajudou você a chegar até aqui”, ela tinha escrito um nome só.",
+    "resumo": "viu o próprio nome na ficha da menina da casa",
+    "escolhas": [
+      {
+        "texto": "Ir à festa dela",
+        "resumo": "foi à festa da menina da casa onde trabalhou",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Puseram você na mesa da família. Desta vez, na mesa mesmo, com nome no cartão. A patroa levantou para buscar o seu prato.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Pedir ajuda com a sua papelada",
+        "resumo": "voltou a estudar com a ajuda da menina da casa",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Ela veio aos sábados, com o mesmo caderno de capa dura. Você errava, e ela dizia o que você dizia: “de novo, sem pressa”.",
+          "efeitos": {
+            "inteligencia": 5,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Corrigir a acentuação e devolver",
+        "resumo": "corrigiu a ficha da menina da casa",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Faltava um acento no seu nome. Ela riu, chorou e pôs o acento. Você ficou no portão até o carro virar a esquina.",
+          "efeitos": {
+            "felicidade": 3.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_planilha_do_chefe",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "administrativo"
+      ],
+      "nivel": {
+        "max": 2
+      },
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Na planilha que você monta há dois anos, uma despesa aparece todo mês com o mesmo valor e nenhum nome. O chefe pediu para “deixar essa linha quietinha”.",
+    "resumo": "achou uma linha sem nome na planilha",
+    "escolhas": [
+      {
+        "texto": "Perguntar de quem é",
+        "resumo": "perguntou de quem era a despesa sem nome",
+        "costume": "firme",
+        "resultado": {
+          "texto": "“É da firma.” Você perguntou de qual pessoa da firma. A linha sumiu em maio, e em junho a sua mesa mudou para longe da impressora.",
+          "efeitos": {
+            "eu.nome_no_oficio": 9,
+            "chefe.vinculo": -8,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "a_auditoria_da_planilha",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Guardar uma cópia e ficar na sua",
+        "resumo": "guardou uma cópia da planilha",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "A cópia foi para casa, dentro de uma revista de palavras cruzadas. Você nunca mais fez palavras cruzadas em paz.",
+          "efeitos": {
+            "felicidade": -1.5,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "a_auditoria_da_planilha",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Deixar quietinha",
+        "resumo": "deixou quieta a despesa sem nome",
+        "costume": "calado",
+        "resultado": {
+          "texto": "No fim do ano veio um bônus que ninguém explicou, com o mesmo valor da linha. Você gastou depressa.",
+          "efeitos": {
+            "dinheiro": 3000,
+            "chefe.vinculo": 6,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "a_auditoria_da_planilha",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_auditoria_da_planilha",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Dois auditores sentaram à sua frente com a planilha de {faz} atrás e uma garrafa de café só para eles. O dedo de um deles parou na linha sem nome. “Quem montou isto foi você?”",
+    "resumo": "respondeu à auditoria sobre uma planilha antiga",
+    "escolhas": [
+      {
+        "texto": "Contar tudo, com data",
+        "resumo": "contou tudo aos auditores",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Levou uma tarde. Eles anotaram, agradeceram e levaram a garrafa de café. No mês seguinte, ofereceram a você a sala que tinha ficado vazia.",
+          "efeitos": {
+            "eu.nome_no_oficio": 14,
+            "rendaFator": 1.08,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Dizer que só digitava",
+        "resumo": "disse à auditoria que só digitava",
+        "costume": "calado",
+        "teste": {
+          "chance": 0.5
+        },
+        "sucesso": {
+          "texto": "Acreditaram, e isso doeu mais do que se tivessem desconfiado. A linha virou problema de outra pessoa.",
+          "efeitos": {
+            "felicidade": -1.5
+          }
+        },
+        "fracasso": {
+          "texto": "O auditor virou a tela. O nome de quem salvou o arquivo era o seu, em todas as vezes.",
+          "efeitos": {
+            "eu.nome_no_oficio": -15,
+            "rendaFator": 0.9,
+            "felicidade": -5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_pacote_de_leite",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "caixa"
+      ],
+      "nivel": {
+        "max": 2
+      },
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Uma senhora pôs na esteira pão, sabão e uma lata de leite. No fim da conta, faltavam onze reais. Ela começou a tirar a lata, bem devagar, e a fila começou a suspirar.",
+    "resumo": "viu faltar onze reais para uma lata de leite",
+    "escolhas": [
+      {
+        "texto": "Passar o seu cartão",
+        "resumo": "pagou a lata de leite de uma cliente",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você passou o cartão com o corpo virado, para a câmera não ver. A câmera viu. O gerente viu a câmera e não disse nada, e no mês seguinte também não.",
+          "efeitos": {
+            "dinheiro": -11,
+            "felicidade": 3.5,
+            "agendar": [
+              {
+                "evento": "o_troco_da_lata",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Chamar a fila para ajudar",
+        "resumo": "juntou a fila para pagar uma lata de leite",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Foram moedas de sete pessoas. A fila que suspirava saiu conversando, e o caixa fechou com três reais a mais.",
+          "efeitos": {
+            "felicidade": 4,
+            "eu.popularidade": 4,
+            "agendar": [
+              {
+                "evento": "o_troco_da_lata",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Chamar o fiscal e cancelar",
+        "resumo": "cancelou a lata de leite no caixa",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O fiscal veio com a chave, a máquina apitou, e a lata voltou para a prateleira. Ela agradeceu. Foi essa a pior parte.",
+          "efeitos": {
+            "eu.nome_no_oficio": 4,
+            "felicidade": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_troco_da_lata",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "No fim do turno, uma moça de uniforme novo pôs onze reais na sua mão, em moedas, contados. Faz {faz} que faltou esse dinheiro na esteira. “Era para o bebê lá de casa”, disse. “Ele está enorme.”",
+    "resumo": "recebeu de volta os onze reais da lata de leite",
+    "escolhas": [
+      {
+        "texto": "Aceitar as moedas",
+        "resumo": "aceitou de volta os onze reais",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você fechou a mão, e ela respirou. Devia estar ensaiando aquilo desde o ponto de ônibus.",
+          "efeitos": {
+            "dinheiro": 11,
+            "felicidade": 5.5
+          }
+        }
+      },
+      {
+        "texto": "Dizer para ele passar adiante",
+        "resumo": "mandou passar adiante os onze reais",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Na semana seguinte, no caixa ao lado, faltaram quatro reais a alguém. Você ouviu as moedas antes de ver a moça.",
+          "efeitos": {
+            "felicidade": 6,
+            "eu.popularidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carga_de_flores",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "caminhoneiro"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Quatro toneladas de flores, novecentos quilômetros, entrega às seis. Às duas da manhã, a estrada começou a ter duas faixas no meio. O posto mais perto vende café e uma coisa que não é café.",
+    "resumo": "ficou com sono no meio de uma viagem",
+    "escolhas": [
+      {
+        "texto": "Encostar e dormir",
+        "resumo": "encostou o caminhão para dormir",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "As flores chegaram às dez, meio de cabeça baixa. O dono da floricultura descontou do frete e, no Dia das Mães, pediu você pelo nome: era quem chegava.",
+          "efeitos": {
+            "dinheiro": -1200,
+            "saude": 2,
+            "eu.nome_no_oficio": 7,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "a_curva_da_estrada",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Tomar o que não é café",
+        "resumo": "dirigiu a noite inteira à base de rebite",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.62
+        },
+        "sucesso": {
+          "texto": "Às seis em ponto, com flores em pé e olhos que não fechavam. Você só dormiu na quinta-feira.",
+          "efeitos": {
+            "dinheiro": 2500,
+            "saude": -5,
+            "eu.nome_no_oficio": 4,
+            "agendar": [
+              {
+                "evento": "a_curva_da_estrada",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Uma curva que não era curva. As flores se espalharam por oitenta metros de acostamento, e o socorro disse que parecia de propósito.",
+          "efeitos": {
+            "dinheiro": -9000,
+            "saude": -14,
+            "eu.nome_no_oficio": -8,
+            "felicidade": -4,
+            "agendar": [
+              {
+                "evento": "a_curva_da_estrada",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ligar o rádio e cantar",
+        "resumo": "cantou a noite inteira para não dormir",
+        "costume": "rua",
+        "resultado": {
+          "texto": "Um colega respondeu na mesma frequência, também com sono. Cantaram até Minas, cada um numa cabine. Vocês nunca se viram.",
+          "efeitos": {
+            "dinheiro": 1200,
+            "saude": -2,
+            "felicidade": 3.5,
+            "agendar": [
+              {
+                "evento": "a_curva_da_estrada",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_curva_da_estrada",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Um homem fez sinal no acostamento, no mesmo trecho das flores, {faz} depois. O caminhão dele estava inteiro. Ele, não: não dormia desde o outro lado do país.",
+    "resumo": "achou outro motorista sem dormir na estrada",
+    "escolhas": [
+      {
+        "texto": "Levar a carga dele até o posto",
+        "resumo": "ajudou um motorista sem dormir a chegar ao posto",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você foi e voltou a pé pelo caminhão que ficou. Ele dormiu onze horas. Deixou pago no posto um almoço no seu nome, sem data para vencer.",
+          "efeitos": {
+            "saude": -1,
+            "felicidade": 5,
+            "eu.popularidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Contar da noite das flores",
+        "resumo": "contou a um motorista a noite das flores",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você contou como foi, sem enfeitar. Ele desligou o motor no meio da história. Era um bom lugar para parar.",
+          "efeitos": {
+            "felicidade": 3.5,
+            "eu.nome_no_oficio": 3
+          }
+        }
+      },
+      {
+        "texto": "Dar uma buzinada e seguir",
+        "resumo": "passou direto por um motorista cansado",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "No rádio, vinte quilômetros depois, pediram cuidado com um trecho. Você abaixou o volume.",
+          "efeitos": {
+            "felicidade": -6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ultimo_da_linha",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "motorista_onibus"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Meia-noite e dez, ponto final. No último banco dorme um menino de uniforme, com a mochila abraçada. O bairro dele ficou onze pontos atrás, e a garagem fecha à meia-noite e meia.",
+    "resumo": "achou um menino dormindo no último ônibus",
+    "escolhas": [
+      {
+        "texto": "Dar a volta e levar o menino",
+        "resumo": "voltou onze pontos para levar um menino em casa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "A mãe estava no ponto, de chinelo, olhando para o lado certo da rua. A empresa descontou o diesel. Ela trouxe um bolo à garagem, com o número da linha em cima.",
+          "efeitos": {
+            "dinheiro": -180,
+            "felicidade": 5,
+            "eu.popularidade": 4,
+            "eu.nome_no_oficio": 3,
+            "agendar": [
+              {
+                "evento": "o_menino_da_linha",
+                "em": [
+                  6,
+                  12
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ligar para a mãe e esperar com ele",
+        "resumo": "esperou com um menino no ponto final",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Ela levou quarenta minutos. Ele contou da escola, do jogo, do pai. A garagem fechou, e você dormiu no banco da frente.",
+          "efeitos": {
+            "saude": -0.5,
+            "felicidade": 3.5,
+            "agendar": [
+              {
+                "evento": "o_menino_da_linha",
+                "em": [
+                  6,
+                  12
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Deixar com o vigia da garagem",
+        "resumo": "deixou um menino com o vigia da garagem",
+        "costume": "calado",
+        "resultado": {
+          "texto": "O vigia fez o que pôde. No dia seguinte, o último banco estava vazio, e no outro também. Você passou a olhar pelo espelho antes de desligar a luz.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_menino_da_linha",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Na volta para casa, quem sentou ao seu lado no ônibus tinha barba, um crachá de estagiário e o jeito de abraçar a mochila. “Onze pontos”, ele disse. Faz {faz} daquela noite.",
+    "resumo": "reencontrou o menino do último ônibus",
+    "escolhas": [
+      {
+        "texto": "Descer no ponto dele e conhecer a casa",
+        "resumo": "visitou a casa do menino do último ônibus",
+        "costume": "presente",
+        "resultado": {
+          "texto": "A mãe abriu a porta e pôs a mão na boca. Tinha bolo. Aparentemente sempre tem bolo. Você saiu de lá à meia-noite e dez.",
+          "efeitos": {
+            "felicidade": 6
+          }
+        }
+      },
+      {
+        "texto": "Perguntar se ele ainda dorme em ônibus",
+        "resumo": "riu com o menino do último ônibus",
+        "costume": "folga",
+        "resultado": {
+          "texto": "“Só no seu.” Ele estuda para projetar linhas de ônibus. A primeira que desenhou termina onze pontos depois.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_envelope_no_lixo",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "gari"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Dentro de um saco rasgado, um envelope pardo com oito mil reais e um nome escrito a lápis. O caminhão já buzinou. O colega olhou para você, depois para o céu.",
+    "resumo": "achou oito mil reais no lixo",
+    "escolhas": [
+      {
+        "texto": "Procurar o nome",
+        "resumo": "devolveu os oito mil reais do lixo",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Era o dinheiro de uma cirurgia, guardado num lugar tão seguro que a família jogou fora. O velho quis dar metade. Você aceitou o café e a história inteira.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.nome_no_oficio": 8,
+            "eu.popularidade": 6,
+            "agendar": [
+              {
+                "evento": "a_rua_do_envelope",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dividir com o colega",
+        "resumo": "dividiu com o colega o dinheiro do lixo",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Quatro mil para cada um, e um combinado de nunca falar disso. Vocês falam disso toda sexta, sem dizer a palavra.",
+          "efeitos": {
+            "dinheiro": 4000,
+            "felicidade": -2,
+            "agendar": [
+              {
+                "evento": "a_rua_do_envelope",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Entregar na prefeitura",
+        "resumo": "entregou à prefeitura o dinheiro do lixo",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Deram um recibo, um aperto de mão e uma foto no mural. O velho do envelope levou sete meses para provar que o nome a lápis era o dele.",
+          "efeitos": {
+            "eu.nome_no_oficio": 5,
+            "felicidade": 1,
+            "agendar": [
+              {
+                "evento": "a_rua_do_envelope",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_rua_do_envelope",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "A rua do envelope pardo mudou de caminhão e de número, {faz} depois. Na casa do nome a lápis, a porta está aberta, com gente saindo de roupa escura. Sobre a mesa há um caderno de presença.",
+    "resumo": "passou pela casa do nome a lápis",
+    "escolhas": [
+      {
+        "texto": "Entrar e assinar",
+        "resumo": "assinou o caderno na casa do nome a lápis",
+        "costume": "presente",
+        "resultado": {
+          "texto": "No caderno, embaixo de “de onde conhecia”, você escreveu “da rua”. A filha leu, olhou para você e pediu que sentasse.",
+          "efeitos": {
+            "felicidade": 2.5,
+            "eu.popularidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Varrer a calçada antes da saída",
+        "resumo": "varreu a calçada para a saída do nome a lápis",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Ninguém pediu. Você varreu até o portão da vizinha. Quando saíram, saíram por um chão sem uma folha.",
+          "efeitos": {
+            "felicidade": 3.5
+          }
+        }
+      },
+      {
+        "texto": "Atravessar a rua",
+        "resumo": "atravessou a rua para não passar na casa do envelope",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Do outro lado, o saco do dia pesava pouco. Você conferiu mesmo assim.",
+          "efeitos": {
+            "felicidade": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_vestido_de_madrinha",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "costureira"
+      ],
+      "nivel": {
+        "max": 2
+      },
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Sábado tem casamento, e a madrinha engordou, emagreceu e chorou desde a última prova. São nove da noite de sexta. A noiva é outra cliente sua, e as duas não se falam.",
+    "resumo": "ajustou um vestido na véspera do casamento",
+    "escolhas": [
+      {
+        "texto": "Virar a noite na máquina",
+        "resumo": "virou a noite para salvar um vestido",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Às seis da manhã, o vestido caiu como se tivesse nascido nela. Na foto, as duas aparecem abraçadas. Foi a costura que você mais gostou de não aparecer.",
+          "efeitos": {
+            "dinheiro": 600,
+            "eu.nome_no_oficio": 12,
+            "saude": -1.5,
+            "felicidade": 3,
+            "agendar": [
+              {
+                "evento": "a_vitrine_da_esquina",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Contar às duas o que cada uma disse",
+        "resumo": "reconciliou a noiva e a madrinha com um alfinete na boca",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você falou com alfinetes na boca, para poder negar depois. A noiva veio de roupão. Ajustaram o vestido a seis mãos.",
+          "efeitos": {
+            "felicidade": 5,
+            "eu.popularidade": 4,
+            "eu.nome_no_oficio": 4,
+            "agendar": [
+              {
+                "evento": "a_vitrine_da_esquina",
+                "em": [
+                  2,
+                  5
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não dá",
+        "resumo": "recusou um ajuste na véspera",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ela foi de vestido emprestado, com um xale por cima. O xale foi muito elogiado, e o nome da loja do xale também.",
+          "efeitos": {
+            "eu.nome_no_oficio": -6,
+            "saude": 1,
+            "felicidade": -0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_vitrine_da_esquina",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "A madrinha daquele casamento abriu uma loja na esquina, {faz} depois, e quer dez vestidos seus na vitrine. A etiqueta, ela já mandou fazer: com o nome dela.",
+    "resumo": "recebeu uma encomenda com a etiqueta de outra pessoa",
+    "escolhas": [
+      {
+        "texto": "Costurar o seu nome por dentro",
+        "resumo": "costurou o próprio nome por dentro dos vestidos",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Pequeno, na barra, com linha da mesma cor. No terceiro mês, uma cliente virou a barra do avesso e perguntou quem era.",
+          "efeitos": {
+            "dinheiro": 4000,
+            "eu.nome_no_oficio": 12,
+            "felicidade": 4
+          }
+        }
+      },
+      {
+        "texto": "Só com o seu nome na etiqueta",
+        "resumo": "exigiu o próprio nome na etiqueta",
+        "costume": "firme",
+        "teste": {
+          "atributo": "inteligencia",
+          "dificuldade": 58
+        },
+        "sucesso": {
+          "texto": "Ela mediu você de cima a baixo, que é o que você faz com os outros. Mandou refazer as etiquetas.",
+          "efeitos": {
+            "rendaFator": 1.15,
+            "eu.nome_no_oficio": 14,
+            "felicidade": 5
+          }
+        },
+        "fracasso": {
+          "texto": "Ela achou outra pessoa, mais barata e sem nome. A vitrine ficou bonita. As barras, você viu do ônibus, estavam tortas.",
+          "efeitos": {
+            "felicidade": -2,
+            "eu.nome_no_oficio": 3
+          }
+        }
+      },
+      {
+        "texto": "Entregar os dez e receber",
+        "resumo": "costurou dez vestidos para a vitrine de outra pessoa",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Pagou direito e no dia. Você passa na esquina devagar, como quem olha uma foto em que não saiu.",
+          "efeitos": {
+            "dinheiro": 7000,
+            "felicidade": -0.5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_nome_trocado",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "cuidador"
+      ],
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Seu Osvaldo tem noventa e um anos e hoje chamou você de Célia. Célia era a mulher dele. Ele quer saber por que você demorou tanto no mercado.",
+    "resumo": "foi chamad{o|a} pelo nome da mulher de um paciente",
+    "escolhas": [
+      {
+        "texto": "Dizer que tinha fila",
+        "resumo": "entrou na história de um velho que esperava a mulher",
+        "costume": "presente",
+        "resultado": {
+          "texto": "“Tinha fila.” Ele aceitou e pediu para ver o que você trouxe. Trouxe laranja, você disse. Era a fruta certa.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.nome_no_oficio": 7,
+            "agendar": [
+              {
+                "evento": "a_carta_da_familia",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Contar a verdade com calma",
+        "resumo": "contou a um velho que a mulher dele tinha morrido",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele chorou como se fosse hoje, porque era hoje. À tarde, perguntou de novo. Você respirou fundo antes de responder.",
+          "efeitos": {
+            "felicidade": -4,
+            "eu.nome_no_oficio": 2,
+            "agendar": [
+              {
+                "evento": "a_carta_da_familia",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Perguntar como ela era",
+        "resumo": "pediu a um velho que contasse da mulher",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ela dançava mal e ria alto, tinha medo de sapo e ganhava no truco. Ele falou até anoitecer. Você anotou, porque alguém tinha de saber.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1,
+            "eu.nome_no_oficio": 9,
+            "agendar": [
+              {
+                "evento": "a_carta_da_familia",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_da_familia",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "Seu Osvaldo morreu numa terça, depois do almoço, com a tevê ligada. A família chegou em três carros. Na sala, falam dele como quem descreve uma foto, e a neta perguntou a você como ele era.",
+    "resumo": "contou à família quem era um velho de quem cuidou",
+    "escolhas": [
+      {
+        "texto": "Contar de Célia e das laranjas",
+        "resumo": "contou à família de um paciente o que ele lembrava",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Contou do truco, do sapo, das laranjas. Os três carros ficaram até de noite. A neta pediu para gravar a segunda metade.",
+          "efeitos": {
+            "felicidade": 4.5,
+            "eu.nome_no_oficio": 10,
+            "eu.popularidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir só o rádio de pilha dele",
+        "resumo": "guardou o rádio de um velho de quem cuidou",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Deram sem perguntar por quê. O rádio pega uma estação só, a que tocava quando ele dançava com ninguém na cozinha.",
+          "efeitos": {
+            "felicidade": 3
+          }
+        }
+      },
+      {
+        "texto": "Sair pela porta de serviço",
+        "resumo": "saiu sem se despedir da casa de um paciente",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Você deixou a chave no prato da entrada. No sábado, a mão ainda procurava a hora do remédio dele.",
+          "efeitos": {
+            "felicidade": -4,
+            "saude": -1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_casa_do_portao_azul",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "agente_saude"
+      ],
+      "nivel": {
+        "max": 1
+      },
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "No portão azul, ninguém atende há três visitas. Hoje a cortina mexeu. A vizinha diz que ali mora uma moça grávida e um homem que não gosta de visita.",
+    "resumo": "bateu de novo no portão azul",
+    "escolhas": [
+      {
+        "texto": "Voltar amanhã, na hora em que ele trabalha",
+        "resumo": "voltou ao portão azul na hora certa",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "Ela abriu uma fresta. Você mediu a pressão dela pela fresta mesmo, e deixou um papel com um telefone, dobrado dentro da receita da vitamina.",
+          "efeitos": {
+            "felicidade": 2,
+            "eu.nome_no_oficio": 10,
+            "agendar": [
+              {
+                "evento": "o_telefone_dobrado",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Chamar ajuda agora",
+        "resumo": "chamou ajuda no portão azul",
+        "costume": "risco",
+        "teste": {
+          "chance": 0.55
+        },
+        "sucesso": {
+          "texto": "Vieram duas pessoas do serviço social e uma viatura sem sirene. Ela saiu com uma sacola e não olhou para trás. Olhou para você.",
+          "efeitos": {
+            "felicidade": 3,
+            "eu.nome_no_oficio": 9,
+            "saude": -1,
+            "agendar": [
+              {
+                "evento": "o_telefone_dobrado",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "Ele atendeu a porta, simpático, e ofereceu café a todo mundo. Na visita seguinte, o portão tinha outro cadeado.",
+          "efeitos": {
+            "felicidade": -5,
+            "agendar": [
+              {
+                "evento": "o_telefone_dobrado",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Marcar “ausente” na ficha",
+        "resumo": "marcou o portão azul como ausente",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "Quatro letras a mais e a rua ficava completa. A ficha saiu perfeita. A cortina mexeu de novo quando você virou a esquina.",
+          "efeitos": {
+            "felicidade": -5,
+            "eu.nome_no_oficio": -3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_telefone_dobrado",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 3,
+    "texto": "O telefone tocou às onze da noite. Do outro lado, primeiro só um choro de bebê. Depois, uma voz baixa: “é do portão azul. Você disse que eu podia ligar”.",
+    "resumo": "recebeu a ligação do portão azul",
+    "escolhas": [
+      {
+        "texto": "Ir buscar as duas",
+        "resumo": "foi buscar mãe e filha no portão azul",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você foi de carona com a enfermeira do posto. A menina passou a noite na sua sala, numa gaveta forrada de toalha. Chama-se Vitória. A mãe disse que ainda ia pensar no motivo.",
+          "efeitos": {
+            "felicidade": 6,
+            "saude": -1,
+            "eu.popularidade": 4,
+            "eu.nome_no_oficio": 8
+          }
+        }
+      },
+      {
+        "texto": "Ficar na linha até o socorro chegar",
+        "resumo": "ficou ao telefone com a moça do portão azul",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Trinta e quatro minutos. Você falou de vacina, de fralda e do tempo, até ouvir uma porta abrir e a voz certa dizer boa-noite.",
+          "efeitos": {
+            "felicidade": 4.5,
+            "eu.nome_no_oficio": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_ponto_da_feira",
+    "idade": [
+      18,
+      75
+    ],
+    "onde": "qualquer",
+    "peso": 15000,
+    "tensao": 2,
+    "condicoes": {
+      "carreira": [
+        "feirante"
+      ],
+      "nivel": {
+        "max": 2
+      },
+      "renda": {
+        "min": 1
+      },
+      "cargo": false
+    },
+    "texto": "Um homem de prancheta oferece o ponto da esquina, o que pega o sol e a saída da igreja. É do seu Zito, que está internado há dois meses. “Ponto vazio é ponto livre.”",
+    "resumo": "recebeu a oferta do ponto de outro feirante",
+    "escolhas": [
+      {
+        "texto": "Ficar com o ponto",
+        "resumo": "ficou com o ponto de um feirante internado",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Vendeu tudo antes das dez. O pastel ao lado parou de vir com caldo de cana, e ninguém explicou por quê.",
+          "efeitos": {
+            "rendaFator": 1.15,
+            "eu.popularidade": -6,
+            "felicidade": -1,
+            "agendar": [
+              {
+                "evento": "a_volta_do_seu_zito",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Tocar a banca dele até ele voltar",
+        "resumo": "cuidou da banca de um feirante internado",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Duas bancas, uma pessoa, quatro tipos de alface. A feira inteira ajudou a gritar o preço. O dinheiro do Zito ficou numa lata, contado.",
+          "efeitos": {
+            "saude": -2,
+            "felicidade": 4,
+            "eu.popularidade": 8,
+            "eu.nome_no_oficio": 6,
+            "agendar": [
+              {
+                "evento": "a_volta_do_seu_zito",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dizer que o ponto tem dono",
+        "resumo": "defendeu o ponto de um feirante internado",
+        "costume": "firme",
+        "resultado": {
+          "texto": "O homem da prancheta anotou o seu nome. No mês seguinte, a fiscalização achou três problemas numa balança que nunca tinha dado problema.",
+          "efeitos": {
+            "dinheiro": -700,
+            "felicidade": 2,
+            "eu.popularidade": 6,
+            "agendar": [
+              {
+                "evento": "a_volta_do_seu_zito",
+                "em": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_volta_do_seu_zito",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "texto": "Seu Zito voltou, {faz} depois da internação, com metade do peso e o mesmo chapéu. Parou na esquina, olhou o ponto e depois olhou para você. A feira inteira ficou arrumando tomate.",
+    "resumo": "viu voltar o feirante que estava internado",
+    "escolhas": [
+      {
+        "texto": "Pôr uma banca ao lado da dele",
+        "resumo": "dividiu a esquina com o seu Zito",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ele grita o preço, e você carrega a caixa. No fim da manhã, a conta fecha em duas latas. Ele diz que a sua alface melhorou, o que é mentira de amigo.",
+          "efeitos": {
+            "felicidade": 5,
+            "rendaFator": 1.06,
+            "eu.popularidade": 5
+          }
+        }
+      },
+      {
+        "texto": "Comprar o ponto dele",
+        "resumo": "comprou o ponto do seu Zito",
+        "costume": "firme",
+        "condicoes": {
+          "dinheiro": {
+            "min": 8000
+          }
+        },
+        "bloqueio": "não há tanto na conta",
+        "resultado": {
+          "texto": "Ele cobrou o que valia, com recibo em papel de pão. No sábado seguinte veio como freguês, e reclamou do preço.",
+          "efeitos": {
+            "dinheiro": -8000,
+            "rendaFator": 1.18,
+            "felicidade": 2
+          }
+        }
+      },
+      {
+        "texto": "Fingir que arruma tomate",
+        "resumo": "não falou com o seu Zito na volta",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ele esperou um pouco, tirou o chapéu e pôs de novo. Os tomates nunca estiveram tão alinhados.",
+          "efeitos": {
+            "felicidade": -4,
+            "eu.popularidade": -4
+          }
+        }
+      }
+    ]
+  }
+]

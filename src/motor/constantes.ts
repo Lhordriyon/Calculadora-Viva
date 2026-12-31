@@ -46,11 +46,11 @@ export const SETOR_DO_CURSO: Readonly<Record<string, string>> = { saude: 'saude'
 /** O primeiro emprego de quem se formou, pelo curso (o efeito `emprego: "da_area"`): vale a primeira cujos requisitos a pessoa cumpre. */
 export const PRIMEIRO_OFICIO: Readonly<Record<string, readonly string[]>> = { saude: ['medico', 'enfermeiro'], tecnologia: ['programador'], educacao: ['professor'], negocios: ['contador'], direito: ['advogado'], engenharia: ['engenheiro'], artes: ['publicitario'] };
 /** O emprego de quem aceita o que aparecer (o efeito `emprego: "o_que_aparecer"`): portas que abrem sem diploma. Sorteia uma que a pessoa consiga fazer. */
-export const O_QUE_APARECER = ['vendedor', 'garcom', 'cozinheiro', 'telemarketing', 'operario', 'seguranca', 'cabeleireiro', 'pedreiro'] as const;
+export const O_QUE_APARECER = ['vendedor', 'garcom', 'cozinheiro', 'telemarketing', 'operario', 'seguranca', 'cabeleireiro', 'pedreiro', 'domestica', 'caixa', 'gari', 'cuidador', 'administrativo'] as const;
 /** Quem trabalha por conta: sem carteira assinada e sem chefe. */
-export const OFICIOS_POR_CONTA: ReadonlySet<string> = new Set(['entregador', 'motorista_app', 'jogador_futebol', 'cantor', 'ator', 'influenciador', 'modelo', 'escritor', 'atleta']);
+export const OFICIOS_POR_CONTA: ReadonlySet<string> = new Set(['entregador', 'motorista_app', 'jogador_futebol', 'cantor', 'ator', 'influenciador', 'modelo', 'escritor', 'atleta', 'feirante']);
 /** O cargo a partir do qual a profissão é um negócio próprio (dono de oficina, sócio do escritório): dali em diante, sem chefe. Um teste confere com mundo.json › carreiras. */
-export const CARGO_DE_DONO: Readonly<Record<string, number>> = { entregador: 2, motorista_app: 2, pedreiro: 3, cabeleireiro: 2, eletricista: 3, mecanico: 2, dentista: 1, advogado: 3, arquiteto: 2, contador: 2, analista_investimentos: 2, publicitario: 2, veterinario: 1, mecanico_de_baterias: 2 };
+export const CARGO_DE_DONO: Readonly<Record<string, number>> = { entregador: 2, motorista_app: 2, pedreiro: 3, cabeleireiro: 2, eletricista: 3, mecanico: 2, dentista: 1, advogado: 3, arquiteto: 2, contador: 2, analista_investimentos: 2, publicitario: 2, veterinario: 1, mecanico_de_baterias: 2, domestica: 3, caminhoneiro: 2, costureira: 3 };
 /** Quem contou o segredo, na revelação (segredos.ts): o texto chama essa pessoa de {fonte} ({fonte.quem}, {fonte:ele|ela}). */
 export const FONTE = 'fonte';
 
