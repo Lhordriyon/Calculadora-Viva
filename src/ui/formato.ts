@@ -257,8 +257,8 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
     // Quem acabou de chegar não ganhou 65 de vínculo: o começo da relação é a cena, e não uma ficha.
     const chegou = papel === 'amor' && (d.get('amor.vinculo') ?? 0) >= 40;
     const v = chegou ? 0 : Math.round(d.get(`${papel}.vinculo`) ?? 0);
-    // O amor pode mudar de pessoa ao longo da vida: o chip fala do casal, não de um nome.
-    const quem = papel === 'amor' ? 'do casal' : nomeDe(papel) ? `com ${nomeDe(papel)}` : '';
+    // Quem já era ex aparecia como "vínculo do casal", na mesma linha em que a mágoa dizia o nome da pessoa.
+    const quem = nomeDe(papel) ? `com ${nomeDe(papel)}` : papel === 'amor' ? 'do casal' : '';
     if (Math.abs(v) >= VINCULO_MINIMO && quem) chips.push({ texto: `vínculo ${quem} ${sinal(v)}${Math.abs(v)}`, cor: 'var(--vinculo)', ruim: v < 0 });
     // A mágoa e a confiança só falam da pessoa (o nome), porque é dela que se trata.
     const nome = nomeDe(papel);

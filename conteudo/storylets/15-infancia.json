@@ -39,7 +39,7 @@
     "condicoes": { "classe_origem": { "max": 2 } },
     "texto": "Caixa de isopor, sol de rachar e um grito ensaiado: \"olha o picolé!\". O lucro foi pequeno; o orgulho, enorme.",
     "resumo": "vendeu picolé na praça ainda criança",
-    "efeitos": { "dinheiro": 150, "saude": -1, "felicidade": 1, "marcas": ["trabalhou_cedo"] }
+    "efeitos": { "dinheiro": 150, "saude": -1, "felicidade": 1 }
   },
   {
     "id": "ajudar_na_roca",
