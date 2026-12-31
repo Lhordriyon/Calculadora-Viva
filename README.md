@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Cada%20frase%20no%20seu%20lugar-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1667-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-O%20que%20voc%C3%AA%20escolheu%20volta-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1676-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,24 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## O que você escolheu volta · 31/12/2026
+
+Medi quantas escolhas uma cena posterior lembra e aponta como causa. Na carreira e em outro país, era uma em cada oito. O trabalho foi para onde faltava.
+
+**O que chegou**
+
+- **Virar chefe é uma pergunta.** A vaga chega com quem come ao seu lado. Aceite, indique essa pessoa ou fique no ofício: muda o cargo, o salário e quem manda em quem. Depois vem a conta: o corte de um nome, o reencontro do outro lado da mesa, a chefia que você mesmo indicou.
+- **A língua de lá abre porta.** Quem mora fora e aprende a língua consegue trabalho com mais facilidade. A folha Carreira diz quando ela ainda atrapalha.
+- **O que você fez longe volta.** O jantar do primeiro ano, a pergunta engolida na fila, o remédio vencido, o vizinho que só acenava e o convite recusado têm continuação.
+- **O domingo sem rumo na cidade nova rende.** O rapaz do pastel sabe de uma vaga.
+- **O estágio que paga e o semestre fora também voltam,** anos depois, com alguém que lembra de você.
+- **A velhice tem dia seguinte.** A queda escondida, a aposentadoria adiada, o neto que você ninou, o café com o amigo de infância e a gaveta do amor tardio.
+- **O testamento assinado vale.** Na cena, "deixar tudo" para um filho era só uma frase. Agora é o que acontece, e ele acha o papel na gaveta.
+
+**O que não chegou:** cidades, países e profissões novas. Aqui só entrou o que faltava às escolhas que já existiam.
+
+**Para testar:** trabalhe uns anos no mesmo emprego até a vaga de chefe aparecer, e indique o colega. Ou more fora e não aprenda a língua.
 
 ## Cada frase no seu lugar · 30/12/2026
 

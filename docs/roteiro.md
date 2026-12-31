@@ -34,6 +34,7 @@ Ritmo combinado com o dono (06/10/2026): incrementos que vão ao ar inteiros (jo
 - [x] A visão inteira no repositório, com o mapa de quem mora onde (`docs/visao/arquitetura.md`), e o medidor de variedade no túnel (I-295)
 - [x] As incoerências que o dono achou jogando, e as que a leitura de dezessete vidas inteiras achou (30/12, I-319 a I-519)
 - [x] As 95 passagens que incomodavam, a letra grande e o tempo por vida (30/12, I-522 a I-529)
+- [x] As cinco frentes de novo, só no que a escolha não mudava (31/12, I-530 a I-532)
 - [ ] **A próxima fatia (I-296):** todo o panteão funcionando, uma frente por vez, cada uma com as 10.000 vidas e no ar na web e no APK:
   1. as entidades que faltam ou valem em parte (`docs/visao/panteao.md`): feitas em 28/12;
   2. um robô de tensão para cada lei (`docs/visao/convivio.md`), e os erros plantados na Petra: feito em 28/12 (`test/tensao.test.ts`);

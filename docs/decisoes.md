@@ -2372,3 +2372,10 @@ Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vig�
 - **O respiro cede antes da letra.** Quem aumentou a letra do celular quer a letra grande: o cartão encolhe margem e entrelinha, nunca o texto.
 - **Velocidade só vale com a mesma história.** Cada passo foi comparado pelo resumo do livro inteiro das vidas, igual antes e depois.
 - **Dois limites pedem outra conta, e quem decide é o dono:** 30 ms por vida (hoje, cerca de 360) e 480 toques por vida (hoje, cerca de 515). Os números e a proposta estão nas I-524 e I-526; os limites ficaram como estavam.
+
+## O que você escolheu volta (31/12/2026, I-530 a I-532)
+
+- **Medir antes de escrever.** Para cada frente, a parte das escolhas que uma cena posterior cita como causa em até 15 anos. A carreira e o outro país estavam em 13%; as outras, perto de 40%. O trabalho foi para onde faltava.
+- **O degrau da chefia não se sorteia.** Quem recusa fica no ofício naquele emprego; em outro, a porta reabre. Uma vez por vida, a pergunta: repetida, viraria rotina.
+- **A mesma pessoa muda de papel.** O colega indicado vira a chefia com o que lembra de você, em vez de chegar um chefe novo.
+- **O total de quem chega fora não mudou.** A chance de 0,6 foi dividida entre o diploma e a língua: ficou igual para quem acabou de chegar e melhor para quem aprende.

@@ -4,6 +4,19 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## O que você escolheu volta · 31/12/2026
+
+As cinco frentes da vida comum (cidade, outro país, carreira, faculdade e velhice): só o que faltava, com 24 cenas de consequência (I-530 a I-532).
+
+- **A vaga de chefe** (`carreira.ts › aCadeiraEstaVaga`, `85-chefia.json`): vira uma pergunta, uma vez por emprego, em 28 profissões. Aceitar sobe o cargo; indicar faz do colega a sua chefia, com a memória dele; ficar no ofício fecha a porta ali.
+- **A cena do ofício tem causa** (`condicoes.ts › causasDe`): a profissão, o curso e o degrau apontam a escolha que os definiu.
+- **A língua de lá** (`carreira.ts › faltaALingua`) pesa na vaga de quem mora fora, e a folha Carreira diz isso.
+- **O testamento assinado na cena** vale de verdade, e o filho que leva tudo acha o papel na gaveta (`herdeiro.ts`).
+- **Dezessete continuações** (`76-depois.json`) de outro país, da cidade nova, da faculdade e da velhice.
+- **Quatro marcas que nada faziam** (joelho, catarata, praia, aposentadoria ativa) mexem um pouco no corpo e no ânimo de cada ano (`marcas.json`).
+
+---
+
 ## Cada frase no seu lugar · 30/12/2026
 
 As 95 causas que "incomodam" da leitura de vinte vidas, juntadas pela raiz (I-522 a I-529). Sem cena nem mecânica nova.
