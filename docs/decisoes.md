@@ -2379,3 +2379,10 @@ Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vig�
 - **O degrau da chefia não se sorteia.** Quem recusa fica no ofício naquele emprego; em outro, a porta reabre. Uma vez por vida, a pergunta: repetida, viraria rotina.
 - **A mesma pessoa muda de papel.** O colega indicado vira a chefia com o que lembra de você, em vez de chegar um chefe novo.
 - **O total de quem chega fora não mudou.** A chance de 0,6 foi dividida entre o diploma e a língua: ficou igual para quem acabou de chegar e melhor para quem aprende.
+
+## Mais vidas diferentes (31/12/2026, I-537 a I-541)
+
+- **Olhar o que a assinatura não mostra.** A assinatura junta por tipo de trabalho (carteira assinada, negócio próprio…), então dez profissões novas quase não a mexem. Contar as vidas por estado civil mostrou o buraco de verdade: 11% terminavam casadas. A medida fica como está; a causa é que mudou.
+- **O casamento é uma regra, como o fim do namoro.** O namoro que esfria já era agendado pelo vínculo; o que dá certo dependia do sorteio. Os dois caminhos passam a sair do mesmo lugar.
+- **Dois efeitos nos toques, contados à parte.** A lista de uma opção só é toque a menos na mão de quem joga. A folha aberta uma vez por ano é correção da conta. O teto continua 480.
+- **As cenas montadas ganham peso, e as peças ficam iguais.** Elas vinham em 14% das vidas porque o peso era o de uma cena comum contra 1.700.
