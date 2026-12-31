@@ -4,7 +4,7 @@
     "ator": ["amor"],
     "situacao": "sem_trabalho",
     "idade": [20, 62],
-    "peso": 14,
+    "peso": 45,
     "epoca": [1945, 2300],
     "condicoes": {
       "renda": { "max": 0 },
