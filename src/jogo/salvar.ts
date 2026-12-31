@@ -57,7 +57,7 @@ const Qualidade = z.object({ v: z.number(), ano: z.number(), idade: z.number(), 
 
 const Entidade = z.object({
   id: z.string(),
-  tipo: z.enum(['pessoa', 'animal', 'lugar', 'jurisdicao', 'empresa', 'bem', 'contrato', 'titulo', 'promissoria', 'conta', 'setor', 'unidade']),
+  tipo: z.enum(['pessoa', 'animal', 'lugar', 'jurisdicao', 'empresa', 'bem', 'contrato', 'titulo', 'promissoria', 'compromisso', 'conta', 'setor', 'unidade']),
   nome: z.string(),
   genero: z.optional(Genero),
   nascimento: z.optional(z.number()),

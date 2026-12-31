@@ -168,6 +168,8 @@ export function largarEmprego(e: EstadoVida, reg: Mudanca[]): void {
   definirTexto(e, reg, 'eu', 'carreira', '');
   definirNumero(e, reg, 'eu', 'nivel', 0);
   perder(e, reg, 'eu', 'servidor');
+  // A chave é da casa, não de quem sai: a promessa vai junto, a autoridade fica (compromissos.ts).
+  perder(e, reg, 'eu', 'tem_a_chave');
   perder(e, reg, 'eu', 'ficou_no_oficio');
   perder(e, reg, 'eu', 'ano_sabatico');
   perder(e, reg, 'eu', 'salario_em_dolar');

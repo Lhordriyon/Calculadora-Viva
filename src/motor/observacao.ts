@@ -270,7 +270,7 @@ export function areaDaOperacao(tipo: string, acao = ''): Area {
   if (['sistema', 'paz'].includes(tipo)) return 'defesa';
   if (tipo === 'coroa') return 'coroa';
   if (tipo === 'testamento') return 'dinastia';
-  if (tipo === 'promissoria') return 'relacoes';
+  if (tipo === 'promissoria' || tipo === 'compromisso') return 'relacoes';
   if (tipo === 'projeto' || tipo === 'responder') return 'planos';
   if (tipo === 'jogada') return 'jogada';
   if (['criarHolding', 'paraAHolding', 'fundarSubsidiaria', 'aportarNaControlada', 'dividendosDaControlada', 'venderParticipacao', 'venderSubsidiaria', 'transferirCaixa', 'dupla', 'governanca'].includes(tipo)) return 'grupo';

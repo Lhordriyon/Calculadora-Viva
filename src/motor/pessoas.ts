@@ -311,7 +311,7 @@ export function promover(e: EstadoVida, c: Conteudo, de: string, para: string, r
     return;
   }
   // O colega (ou o chefe) que vira o amor ou o melhor amigo é a mesma pessoa, com a memória dela.
-  if ((de === 'colega' || de === 'chefe') && (para === 'amor' || ehAmigo(para))) {
+  if ((de === 'colega' || de === 'chefe' || de === 'aprendiz') && (para === 'amor' || ehAmigo(para))) {
     virarDaFamilia(e, de, para, reg);
     return;
   }
@@ -333,7 +333,7 @@ function herdeiro(e: EstadoVida, papel: string): string {
   if (papel === 'avo') return vivo('mae') ? 'mae' : vivo('pai') ? 'pai' : 'eu';
   if (ehAmigo(papel) || papel === 'paixao' || papel === 'pet') return '';
   // O irmão, o ex, o colega e o chefe têm a família deles: o dinheiro fica com ela.
-  if (ehIrmao(papel) || ehEx(papel) || papel === 'colega' || papel === 'chefe') return '';
+  if (ehIrmao(papel) || ehEx(papel) || papel === 'colega' || papel === 'chefe' || papel === 'aprendiz') return '';
   return 'eu';
 }
 

@@ -291,6 +291,7 @@ function trocarDeLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[], cidade: Lugar
       perder(e, reg, en.id, 'por_perto');
     }
   }
+  perder(e, reg, 'eu', 'tem_a_chave');
   // Os colegas e o chefe são do trabalho daqui: o ano seguinte traz os de lá (familia.ts › genteDoTrabalho).
   for (const id of ['colega', 'chefe']) if (e.entidades[id]) definirTexto(e, reg, id, 'trabalho', '');
 

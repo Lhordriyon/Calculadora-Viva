@@ -121,7 +121,7 @@ export function convivem(e: EstadoVida, id: string, en: Entidade): boolean {
   if (id === 'avo') return e.idade < 18 && !tem(en, 'mora_longe');
   if (id === 'amigo') return e.idade < 18;
   // O colega e o chefe são de todo dia: só existem enquanto quem joga trabalha com eles.
-  if (id === 'colega' || id === 'chefe' || id === 'gestor') return true;
+  if (id === 'colega' || id === 'chefe' || id === 'aprendiz' || id === 'gestor') return true;
   // Os irmãos dividem a casa enquanto quem joga mora com os pais e o irmão ainda não saiu de casa.
   if (ehIrmao(id)) return moraComOsPais(e) && e.ano - (en.nascimento ?? e.ano) < 24 && !tem(en, 'mora_longe') && !tem(en, 'casado');
   return false;

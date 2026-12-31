@@ -31,6 +31,7 @@ import { acordoDaFamilia } from './acordo.ts';
 import { regraDaEmpresa } from './empresa.ts';
 import { confortoDosBens, regraDosBens } from './bens.ts';
 import { regraDasDividas } from './dividas.ts';
+import { anoDosCompromissos } from './compromissos.ts';
 import { anoDasPromissorias } from './promissorias.ts';
 import { anoDosProjetos } from './projetos.ts';
 import { anoDosSegredos } from './segredos.ts';
@@ -344,6 +345,8 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   dividas: (x) => regraDasDividas(x.e, x.c, x.reg),
   // Os empréstimos entre pessoas (promissorias.ts): a parcela, o atraso que magoa, a quitação, o calote.
   promissorias: (x) => anoDasPromissorias(x.e, x.c, x.reg),
+  // O que quem joga prometeu a alguém: a chave, quem aprende, a noite que se deve (compromissos.ts).
+  compromissos: (x) => anoDosCompromissos(x.e, x.c, x.reg),
   privacao: (x) => {
     if (x.economia!.privacao) {
       somar(x.e, x.reg, 'eu', 'felicidade', -PRIVACAO_FELICIDADE, 'economia');

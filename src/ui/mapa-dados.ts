@@ -44,10 +44,11 @@ const PAPEL: Record<string, [string, string]> = {
   colega: ['colega', 'colega'],
   chefe: ['chefe', 'chefe'],
   rival: ['concorrente', 'concorrente'],
+  aprendiz: ['aprendiz', 'aprendiz'],
   gestor: ['gestor', 'gestora'],
 };
 /** Gente que fica na cidade quando quem joga se muda, sem o jogo anotar onde (mudanca.ts › LACOS não a inclui). */
-const SEM_ENDERECO: ReadonlySet<string> = new Set(['ex', 'paixao', 'rival', 'gestor']);
+const SEM_ENDERECO: ReadonlySet<string> = new Set(['ex', 'paixao', 'aprendiz', 'rival', 'gestor']);
 const TERRA: Record<string, string> = { seca: 'Seca', cheia: 'Cheia', epidemia: 'Epidemia' };
 
 /** O papel de um id ("filho2" → "filho"), se for de pessoa. */

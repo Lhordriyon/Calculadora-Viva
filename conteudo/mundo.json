@@ -982,6 +982,13 @@
       ],
       "resumo": "{ator.quem} se separou"
     },
+    "ficou_a_divida": {
+      "textos": [
+        "Você saiu daquele emprego sem devolver a noite que {ator} fechou por você. Vocês trocaram telefone, e a conta ficou em aberto.",
+        "O emprego acabou antes de você pagar a noite que deve a {ator}. \"Não esqueci\", disse {ator:ele|ela} no último dia, e anotou o seu endereço."
+      ],
+      "resumo": "saiu do emprego devendo uma noite a {ator}"
+    },
     "virou_amigo": {
       "textos": [
         "Você saiu daquele emprego, e {ator}, que era do trabalho, não saiu da sua vida: [o almoço de quarta virou sagrado|vocês continuam se falando todo dia, agora sem chefe no meio|a amizade sobreviveu ao crachá]. Virou {ator:o seu melhor amigo|a sua melhor amiga}."

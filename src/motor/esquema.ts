@@ -180,6 +180,12 @@ const EFEITOS_FIXOS = {
   subirDeCargo: z.literal(true).optional(),
   /** Quem divide a mesa com você: fica com a vaga e passa a ser a chefia, ou sai do trabalho. */
   colega: z.enum(['vira_chefe', 'sai']).optional(),
+  /** Quem joga promete (compromissos.ts): o trato, quantos anos até a cena que o cobra, e com quem (sem `com`, o ator). */
+  prometer: z.strictObject({ trato: z.enum(['troca', 'ensino']), anos: z.number().int().min(1).max(5), com: z.enum(PAPEIS).optional() }).optional(),
+  /** Fecha o que quem joga devia ao ator: fez, ou disse que não dá. */
+  cumprir: z.enum(['feito', 'recusado']).optional(),
+  /** Quem aprendeu com você passa a ser da sua vida, se houver lugar de amigo (compromissos.ts). */
+  virarAmigo: z.literal(true).optional(),
   custo: Ajuste.optional(),
   /** Soma ao custo anual uma fração do patrimônio de agora (o padrão de vida que sobe com o que se tem). */
   custoDoPatrimonio: z.number().gt(0).max(0.2).optional(),
@@ -663,6 +669,8 @@ export const GATILHOS = [
   'separou',
   // o colega que virou amigo quando o emprego acabou
   'virou_amigo',
+  // quem fechou a casa por você e ainda espera a noite de volta (compromissos.ts)
+  'ficou_a_divida',
   // o empréstimo entre pessoas (promissorias.ts)
   'divida_quitada',
   'parcela_atrasada',

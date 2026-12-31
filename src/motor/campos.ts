@@ -170,6 +170,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** 1 para quem mora em prédio: o vizinho de cima, o síndico e o elevador só existem nele (I-518). */
   em_predio: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   traco: { tipo: 'texto', sistema: 'carater' },
+  /** Onde foi parar quem aprendeu com você: 'concorrente', 'longe' ou, vazio, a mesma casa (compromissos.ts). */
+  destino: { tipo: 'texto', sistema: 'relacoes' },
   /** O sonho que a pessoa recebeu de quem joga (id de mundo.json › projetos com `sonho`, bloco S3): quem herda começa a vida com ele. */
   sonho: { tipo: 'texto', sistema: 'historia' },
   /** Origem de quem joga: classe (0 a 7), riqueza da família ao nascer e tipo de família. */
@@ -630,6 +632,22 @@ const PROMISSORIA: Record<string, DefCampo> = {
 };
 
 /**
+ * O que quem joga prometeu a alguém (compromissos.ts): `cmp<entrada>`. `com` é o número da pessoa (não o papel: a vaga
+ * que muda de dono não leva a promessa), `casa` é o trabalho em que foi prometido, e `trato` diz o que se deve.
+ */
+const COMPROMISSO: Record<string, DefCampo> = {
+  nome: { tipo: 'texto', sistema: 'relacoes', derivado: true },
+  com: { tipo: 'texto', sistema: 'relacoes' },
+  casa: { tipo: 'texto', sistema: 'carreira' },
+  /** troca (a noite que você deve) ou ensino (quem está aprendendo com você). */
+  trato: { tipo: 'texto', sistema: 'relacoes' },
+  /** A entrada do livro em que se prometeu. */
+  origem: { tipo: 'texto', sistema: 'historia' },
+  /** O ano combinado. */
+  prazo: { tipo: 'num', sistema: 'relacoes' },
+};
+
+/**
  * A unidade operacional (unidades.ts, missão Capitalismo vivo, I-158): o estabelecimento de uma pessoa jurídica (a
  * fábrica, a loja, o laboratório), com a empresa dona pelo número dela, a forma, a cidade, a capacidade que vende (a
  * da empresa é a soma das unidades que produzem), a obra que fica pronta no ano que vem e, na unidade de apoio, o porte
@@ -765,6 +783,7 @@ export function camposDe(ent: string): Record<string, DefCampo> {
   if (ent.startsWith('ctr')) return CONTRATO;
   if (ent.startsWith('tit')) return TITULO;
   if (ent.startsWith('prm')) return PROMISSORIA;
+  if (ent.startsWith('cmp')) return COMPROMISSO;
   if ((CONTAS as readonly string[]).includes(ent)) return CONTA;
   if (ent.startsWith('setor_')) return SETOR;
   if (ent.startsWith('unidade')) return UNIDADE;
@@ -1070,6 +1089,19 @@ export function papelDaPessoa(e: EstadoVida, quem: string | undefined): string |
 }
 
 /** As promissórias da vida, da mais antiga para a mais nova. */
+/** O que quem joga prometeu e ainda não fechou (compromissos.ts). */
+export function compromissosDe(e: EstadoVida): Entidade[] {
+  const saida: Entidade[] = [];
+  for (const id in e.entidades) if (id.startsWith('cmp')) saida.push(e.entidades[id]!);
+  return saida;
+}
+
+/** O que quem joga deve à pessoa que está hoje no papel (e só a ela: a vaga não herda). */
+export function compromissosCom(e: EstadoVida, papel: string | undefined): Entidade[] {
+  const n = papel === undefined ? undefined : e.entidades[papel]?.pessoa;
+  return n === undefined ? [] : compromissosDe(e).filter((x) => x.t['com'] === String(n));
+}
+
 export function promissoriasDe(e: EstadoVida): Entidade[] {
   const saida: Entidade[] = [];
   for (const id in e.entidades) {
@@ -1163,6 +1195,7 @@ const QUEM_COM_NOME: Record<string, [string, string]> = {
   ex: ['seu ex', 'sua ex'],
   colega: ['seu colega', 'sua colega'],
   chefe: ['seu chefe', 'sua chefe'],
+  aprendiz: ['seu aprendiz', 'sua aprendiz'],
 };
 
 export function quemE(id: string, en: Entidade): string {

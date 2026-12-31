@@ -450,7 +450,8 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
       }
     }
     // O segredo que a pessoa sabe pesa na resposta (decisao.ts).
-    for (const sg of c.mundo.segredos) for (const k of concretos(`ator.sabe_${sg.id}`, atores)) ler(k, { sistema: 'relacoes', decide: true, onde: `${onde} (quem sabe do segredo)` });
+    // Quem aprende a fechar a casa não entra nos círculos dos segredos: ninguém conta nada a quem ainda leva caderno.
+    for (const sg of c.mundo.segredos) for (const k of concretos(`ator.sabe_${sg.id}`, atores)) if (separar(k).ent !== 'aprendiz') ler(k, { sistema: 'relacoes', decide: true, onde: `${onde} (quem sabe do segredo)` });
   };
   for (const s of c.storylets) {
     const onde = nomeDe(s);

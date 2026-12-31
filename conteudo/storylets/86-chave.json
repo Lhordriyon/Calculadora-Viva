@@ -1,0 +1,389 @@
+[
+  {
+    "id": "a_chave_no_bolso",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "ator": ["colega"],
+    "condicoes": { "marcas": ["tem_a_chave"], "mae.vivo": true, "aprendiz.vivo": true },
+    "texto": "A chave do trabalho está no seu bolso, e em 40 minutos {mae.quem} estreia no coral. Fechar sozinh{o|a} leva 25; de lá são 22 de ônibus ou 12 de táxi. {ator} já veste o casaco. {aprendiz}, que entrou faz dois meses, pergunta para que serve cada chave.",
+    "resumo": "ficou com a chave do trabalho na noite do coral",
+    "escolhas": [
+      {
+        "texto": "Fechar e ir de táxi, R$ 18 a mais",
+        "resumo": "fechou o trabalho e foi de táxi à estreia no coral",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Fechou em 25 minutos, pagou o táxi e entrou 3 minutos antes da primeira nota. {mae} viu você da terceira fila de cantores, perdeu a entrada e riu.",
+          "efeitos": { "dinheiro": -18, "mae.vinculo": 5, "felicidade": 3, "agendar": [{ "evento": "ninguem_ensinou", "em": [6, 12], "sobre": "aprendiz" }] }
+        }
+      },
+      {
+        "texto": "Pedir a {ator} para fechar hoje",
+        "resumo": "pediu a {ator.quem} para fechar no seu lugar",
+        "condicoes": { "marcas": ["ator.sabe_fechar"] },
+        "bloqueio": "{ator} chegou há pouco e ainda não sabe fechar",
+        "teste": { "decide": "favor", "ajuste": 0.8 },
+        "sucesso": {
+          "texto": "{ator} aceitou, {porque}, e você ficou devendo uma noite. Cinco minutos para passar a chave, 22 de ônibus: chegou 13 minutos antes e ainda escolheu a cadeira.",
+          "efeitos": { "mae.vinculo": 6, "felicidade": 3, "ator.vinculo": 2, "marcas": ["ator.sabe_do_coral"], "prometer": { "trato": "troca", "anos": 1 }, "agendar": [{ "evento": "ninguem_ensinou", "em": [6, 12], "sobre": "aprendiz" }] }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que hoje não, {porque}. A conversa levou cinco minutos e a porta, os 25 de sempre: você entrou 12 minutos depois do começo, na ponta do pé.",
+          "efeitos": { "mae.vinculo": -1, "felicidade": -1, "marcas": ["ator.sabe_do_coral"], "agendar": [{ "evento": "ninguem_ensinou", "em": [6, 12], "sobre": "aprendiz" }] }
+        }
+      },
+      {
+        "texto": "Fechar com {aprendiz}, ensinando",
+        "resumo": "ensinou {aprendiz} a fechar a casa na noite do coral",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Em dupla, fechar leva 35. {aprendiz} anotou a ordem no caderno: luz, janela, fundos, chave. Você não disse por que olhava tanto o relógio, e chegou 17 minutos depois do começo.",
+          "efeitos": { "mae.vinculo": -3, "aprendiz.vinculo": 8, "aprendiz.confianca": 6, "eu.nome_no_oficio": 2, "marcas": ["aprendiz.comecou_a_aprender"], "prometer": { "trato": "ensino", "anos": 1, "com": "aprendiz" }, "agendar": [{ "evento": "ninguem_ensinou", "em": [6, 12], "sobre": "aprendiz" }] }
+        }
+      },
+      {
+        "texto": "Fechar e ir de ônibus",
+        "resumo": "fechou o trabalho e chegou atrasad{o|a} ao coral",
+        "resultado": {
+          "texto": "Fechou em 25, pegou o ônibus e entrou 7 minutos depois do começo. {mae} cantou a primeira música inteira olhando para a porta.",
+          "efeitos": { "mae.vinculo": -1, "felicidade": 1, "agendar": [{ "evento": "ninguem_ensinou", "em": [6, 12], "sobre": "aprendiz" }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_noite_que_voce_deve",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "ator": ["colega", "chefe", "amigo"],
+    "condicoes": { "marcas": ["ator.sabe_do_coral"] },
+    "trechos": {
+      "chave": [
+        { "se": { "marcas": ["tem_a_chave"] }, "texto": "A chave ainda anda no seu bolso." },
+        { "texto": "Só que aquela porta não é mais sua: a chave ficou lá quando você saiu." }
+      ]
+    },
+    "texto": "{ator} fechou no seu lugar na noite do coral, e agora é a sua vez de pagar: sexta tem festa na casa {ator:dele|dela}, do outro lado da cidade. {chave}",
+    "resumo": "ouviu de {ator.quem} que era hora de pagar aquela noite",
+    "escolhas": [
+      {
+        "texto": "Fechar no lugar {ator:dele|dela}",
+        "resumo": "fechou a casa no lugar de {ator.quem}",
+        "condicoes": { "marcas": ["tem_a_chave"] },
+        "bloqueio": "você não trabalha mais lá: quem fecha é outra pessoa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você fechou sozinh{o|a} e conferiu a janela duas vezes. Na segunda havia um pedaço de bolo na sua mesa, com um bilhete: \"quites\".",
+          "efeitos": { "saude": -1, "ator.vinculo": 8, "ator.confianca": 8, "felicidade": 2, "cumprir": "feito" }
+        }
+      },
+      {
+        "texto": "Pagar carregando a mudança de sábado",
+        "resumo": "pagou a noite carregando a mudança de {ator.quem}",
+        "resultado": {
+          "texto": "Na sexta, {ator} se virou sem você. No sábado você subiu uma geladeira por três andares, e ouviu lá em cima que aquilo valia duas noites.",
+          "efeitos": { "saude": -2, "ator.vinculo": 7, "ator.confianca": 4, "felicidade": 1, "cumprir": "feito" }
+        }
+      },
+      {
+        "texto": "Convidar para o próximo coral",
+        "resumo": "convidou {ator.quem} para o coral",
+        "condicoes": { "marcas": ["ator.sabe_do_coral"], "mae.vivo": true },
+        "teste": { "decide": "favor", "ajuste": -0.4 },
+        "sucesso": {
+          "texto": "{ator} aceitou, {porque}, e deu a noite por paga. Foi com a família inteira, sentou na frente e bateu palma na hora errada. {mae} adorou.",
+          "efeitos": { "ator.vinculo": 9, "ator.confianca": 4, "mae.vinculo": 3, "felicidade": 3, "cumprir": "feito" }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que coral não segura porta, {porque}. A festa foi sem {ator:ele|ela}, e a noite que você devia virou assunto da copa.",
+          "efeitos": { "ator.vinculo": -4, "ator.magoa": 6, "cumprir": "recusado" }
+        }
+      },
+      {
+        "texto": "Dizer que não vai dar",
+        "resumo": "não devolveu a noite que devia a {ator.quem}",
+        "costume": "ausente",
+        "resultado": {
+          "texto": "{ator} ouviu até o fim e disse \"tudo bem\" do jeito de quem não está bem. Perdeu a festa, e nunca mais perguntou do coral.",
+          "efeitos": { "ator.vinculo": -8, "ator.confianca": -14, "ator.magoa": 10, "cumprir": "recusado" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_primeira_noite_sozinha",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "ator": ["aprendiz"],
+    "condicoes": { "marcas": ["ator.comecou_a_aprender"], "semMarcas": ["ator.sabe_fechar"] },
+    "trechos": {
+      "chave": [
+        { "se": { "marcas": ["tem_a_chave"] }, "texto": "A chave está com você, e a decisão também." },
+        { "texto": "Você já não trabalha lá, e não é mais você quem entrega a chave. A pergunta veio assim mesmo." }
+      ]
+    },
+    "texto": "{ator} tem a ordem inteira no caderno: luz, janela, fundos, chave. Quer saber se já pode fechar sozinh{ator:o|a}. {chave}",
+    "resumo": "ouviu de {ator} se já dava para fechar a casa sem ajuda",
+    "escolhas": [
+      {
+        "texto": "Entregar a chave e ir embora",
+        "resumo": "deixou {ator} fechar a casa pela primeira vez",
+        "condicoes": { "marcas": ["tem_a_chave"] },
+        "bloqueio": "você não trabalha mais lá: a chave não é sua",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Você só olhou para trás na esquina. De manhã a porta estava trancada, a luz apagada, e o caderno tinha uma linha nova: \"conferir de novo\".",
+          "efeitos": { "ator.vinculo": 8, "ator.confianca": 10, "eu.nome_no_oficio": 3, "felicidade": 2, "marcas": ["ator.sabe_fechar"], "cumprir": "feito" }
+        }
+      },
+      {
+        "texto": "Esperar na calçada e contar do coral",
+        "resumo": "esperou {ator} fechar e contou da noite do coral",
+        "condicoes": { "marcas": ["tem_a_chave"] },
+        "costume": "presente",
+        "resultado": {
+          "texto": "Levou 31 minutos. Na calçada, você contou por que olhava o relógio naquela noite, e quem cantava. {ator} riu: achava que era pressa de ir embora.",
+          "efeitos": { "ator.vinculo": 12, "ator.confianca": 6, "felicidade": 3, "marcas": ["ator.sabe_fechar", "ator.sabe_do_coral"], "cumprir": "feito" }
+        }
+      },
+      {
+        "texto": "Explicar o resto num café",
+        "resumo": "terminou de ensinar {ator} depois de sair do emprego",
+        "condicoes": { "semMarcas": ["tem_a_chave"] },
+        "resultado": {
+          "texto": "Vocês repassaram a ordem com as xícaras fazendo de porta e janela. A chave quem deu foi outra pessoa, na semana seguinte. O caderno já estava pronto.",
+          "efeitos": { "ator.vinculo": 9, "ator.confianca": 6, "felicidade": 2, "marcas": ["ator.sabe_fechar"], "cumprir": "feito" }
+        }
+      },
+      {
+        "texto": "Dizer que ainda não",
+        "resumo": "não quis que {ator} fechasse a casa sem ajuda",
+        "costume": "cauteloso",
+        "resultado": {
+          "texto": "{ator} guardou o caderno na bolsa e não perguntou de novo. Nas semanas seguintes, você reparou que o caderno não saía mais de lá.",
+          "efeitos": { "ator.vinculo": -6, "ator.magoa": 8, "cumprir": "recusado" }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ordem_da_casa",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "ator": ["aprendiz"],
+    "condicoes": { "marcas": ["ator.sabe_fechar"] },
+    "trechos": {
+      "canta": [
+        { "se": { "marcas": ["ator.sabe_do_coral"], "mae.vivo": true }, "texto": "No fim, pergunta se {mae.quem} ainda canta." },
+        { "se": { "marcas": ["ator.sabe_do_coral"] }, "texto": "No fim, diz que ainda lembra do coral, e que sente muito." },
+        { "texto": "Diz também que nunca entendeu a sua pressa naquela primeira noite." }
+      ]
+    },
+    "texto": "Faz {faz} que {ator} aprendeu com você a ordem de fechar. Hoje é {ator:ele|ela} quem abre, fecha e ensina quem chega. Escreveu para contar que a ordem está na parede, com a sua letra. {canta}",
+    "resumo": "soube que {ator} ainda fecha a casa como aprendeu",
+    "escolhas": [
+      {
+        "texto": "Ir ver a parede",
+        "resumo": "foi ver a ordem na parede, e {ator} ficou na sua vida",
+        "costume": "presente",
+        "resultado": {
+          "texto": "O papel amarelou, e alguém acrescentou \"conferir de novo\" com outra letra. Vocês fecharam junt{nos:os|as} e saíram para jantar. Virou costume.",
+          "efeitos": { "ator.vinculo": 14, "felicidade": 5, "virarAmigo": true }
+        }
+      },
+      {
+        "texto": "Chamar {ator} para a sua empresa",
+        "resumo": "chamou {ator} para trabalhar na sua empresa",
+        "condicoes": { "empresa.valor": true },
+        "teste": { "decide": "aceitar", "ajuste": 0.3 },
+        "sucesso": {
+          "texto": "{ator} aceitou, {porque}. Chegou com o caderno debaixo do braço, e na primeira semana mudou o jeito de fechar a {empresa}.",
+          "efeitos": { "ator.vinculo": 10, "empresa.qualidade": 3, "felicidade": 3, "virarAmigo": true }
+        },
+        "fracasso": {
+          "texto": "{ator} agradeceu e ficou onde está, {porque}. \"Se eu sair, quem fecha?\"",
+          "efeitos": { "ator.vinculo": 3 }
+        }
+      },
+      {
+        "texto": "Responder com uma linha a mais",
+        "resumo": "mandou a {ator} uma linha nova para a parede",
+        "resultado": {
+          "texto": "Você mandou só: \"e água nas plantas\". Uma semana depois veio a resposta, uma folha verde dobrada dentro do envelope.",
+          "efeitos": { "ator.vinculo": 4, "felicidade": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_porta_do_outro_lado",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "ator": ["aprendiz"],
+    "condicoes": { "marcas": ["ator.sabe_fechar"] },
+    "trechos": {
+      "canta": [
+        { "se": { "marcas": ["ator.sabe_do_coral"], "mae.vivo": true }, "texto": "Perguntou se {mae.quem} ainda canta." },
+        { "se": { "marcas": ["ator.sabe_do_coral"] }, "texto": "Lembrou do coral, e ficou um pouco em silêncio." },
+        { "texto": "Perguntou, rindo, para onde você corria naquela noite." }
+      ]
+    },
+    "texto": "{ator}, que aprendeu a fechar com você faz {faz}, trocou de porta: foi para o concorrente, ganhando mais, e levou a ordem de cor. Vocês se encontraram na rua. {canta}",
+    "resumo": "encontrou {ator}, que foi para o concorrente",
+    "escolhas": [
+      {
+        "texto": "Dar os parabéns de verdade",
+        "resumo": "deu os parabéns a {ator} pelo emprego novo",
+        "costume": "presente",
+        "resultado": {
+          "texto": "{ator} esperava uma cara feia e ganhou um abraço. Desde então vocês almoçam às quintas, e ninguém fala de trabalho antes do café.",
+          "efeitos": { "ator.vinculo": 14, "felicidade": 4, "virarAmigo": true }
+        }
+      },
+      {
+        "texto": "Perguntar quanto pagam lá",
+        "resumo": "perguntou a {ator} quanto o concorrente paga",
+        "condicoes": { "eu.tem_chefe": { "min": 1 } },
+        "resultado": {
+          "texto": "{ator} disse o número. Você repetiu o número para a chefia no dia seguinte, com a voz mais calma do mundo, e o seu salário subiu um pouco.",
+          "efeitos": { "rendaFator": 1.04, "ator.vinculo": 3 }
+        }
+      },
+      {
+        "texto": "Dizer que esperava mais lealdade",
+        "resumo": "cobrou lealdade de {ator}",
+        "costume": "firme",
+        "resultado": {
+          "texto": "\"Lealdade eu tive com a porta\", respondeu {ator}, e tinha razão: nunca a deixou aberta. Vocês se despediram com um aperto de mão.",
+          "efeitos": { "ator.vinculo": -10, "ator.magoa": 8, "felicidade": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_foto_de_uma_porta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "ator": ["aprendiz"],
+    "condicoes": { "marcas": ["ator.sabe_fechar"] },
+    "trechos": {
+      "canta": [
+        { "se": { "marcas": ["ator.sabe_do_coral"], "mae.vivo": true }, "texto": "Embaixo: \"e o coral, ainda tem?\"" },
+        { "se": { "marcas": ["ator.sabe_do_coral"] }, "texto": "Embaixo: \"penso às vezes naquele coral\"." },
+        { "texto": "Embaixo, só o nome." }
+      ]
+    },
+    "texto": "Chegou a foto de uma porta fechada, em outra cidade. Atrás, a letra de {ator}, que aprendeu com você faz {faz} e foi embora: \"luz, janela, fundos, chave. Aqui também funciona\". {canta}",
+    "resumo": "recebeu de {ator} a foto de uma porta fechada",
+    "escolhas": [
+      {
+        "texto": "Responder na mesma noite",
+        "resumo": "respondeu a {ator} na mesma noite",
+        "costume": "presente",
+        "resultado": {
+          "texto": "A resposta teve resposta, e outra. Hoje vocês se escrevem todo mês, e as portas viraram assunto: a de lá emperra no inverno.",
+          "efeitos": { "ator.vinculo": 12, "felicidade": 4, "virarAmigo": true }
+        }
+      },
+      {
+        "texto": "Guardar a foto na carteira",
+        "resumo": "guardou a foto da porta de {ator}",
+        "resultado": {
+          "texto": "Quando perguntam, você diz que é uma porta que ajudou a fechar. Ninguém entende, e você não explica.",
+          "efeitos": { "felicidade": 3, "eu.nome_no_oficio": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_chave_de_volta",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 2,
+    "condicoes": { "aprendiz.vivo": false, "marcas": ["aprendiz.faleceu"] },
+    "trechos": {
+      "caderno": [
+        { "se": { "marcas": ["aprendiz.sabe_fechar"] }, "texto": "Junto veio o caderno, com a ordem que você ensinou na primeira página." },
+        { "se": { "marcas": ["aprendiz.comecou_a_aprender"] }, "texto": "Junto veio o caderno, com a ordem pela metade." },
+        { "texto": "Nunca chegou a fechar a porta sozinh{aprendiz:o|a}: ninguém tinha ensinado." }
+      ]
+    },
+    "texto": "A família de {aprendiz}, que trabalhou com você e morreu ainda nov{aprendiz:o|a}, mandou uma chave de volta, com o seu nome no chaveiro. {caderno}",
+    "resumo": "recebeu de volta a chave que ficou com {aprendiz}",
+    "escolhas": [
+      {
+        "texto": "Ir falar com a família",
+        "resumo": "foi falar com a família de {aprendiz}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você contou como {aprendiz} perguntava para que servia cada chave. A mãe {aprendiz:dele|dela} não conhecia essa história, e pediu que você contasse de novo.",
+          "efeitos": { "felicidade": -1, "eu.popularidade": 1, "saude": 1 }
+        }
+      },
+      {
+        "texto": "Pendurar a chave em casa",
+        "resumo": "pendurou em casa a chave de {aprendiz}",
+        "resultado": {
+          "texto": "Ficou num prego ao lado da porta. Não abre nada, e é a primeira coisa que você confere antes de sair.",
+          "efeitos": { "felicidade": -2, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ninguem_ensinou",
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "tensao": 1,
+    "ator": ["aprendiz"],
+    "condicoes": { "semMarcas": ["ator.sabe_fechar"] },
+    "trechos": {
+      "antes": [
+        { "se": { "marcas": ["ator.comecou_a_aprender"] }, "texto": "Faz {faz}, {ator} encheu um caderno com a ordem de fechar, e a chave nunca veio." },
+        { "texto": "Faz {faz}, {ator} perguntou para que servia cada chave, e ninguém teve tempo de responder." }
+      ],
+      "onde": [
+        { "se": { "ator.destino": "concorrente" }, "texto": "no concorrente" },
+        { "se": { "ator.destino": "longe" }, "texto": "em outra cidade" },
+        { "texto": "na mesma casa" }
+      ]
+    },
+    "texto": "{antes} Aprendeu errando, {onde}: passou uma noite inteira com a porta aberta. Vocês se cruzaram hoje, e a história saiu como piada, quase toda.",
+    "resumo": "soube como {ator} aprendeu a fechar uma porta",
+    "escolhas": [
+      {
+        "texto": "Contar o que havia naquela noite",
+        "resumo": "contou a {ator} da noite do coral",
+        "condicoes": { "semMarcas": ["ator.sabe_do_coral"] },
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você falou do coral, dos 40 minutos, da conta que fez de cabeça. {ator} ouviu e disse que, se soubesse, tinha segurado a porta.",
+          "efeitos": { "ator.vinculo": 9, "felicidade": 2, "marcas": ["ator.sabe_do_coral"], "virarAmigo": true }
+        }
+      },
+      {
+        "texto": "Pedir desculpa",
+        "resumo": "pediu desculpa a {ator} por não ter ensinado",
+        "resultado": {
+          "texto": "\"Aprendi, não aprendi?\", disse {ator}. Aprendeu. E contou que hoje ensina quem chega já na primeira semana.",
+          "efeitos": { "ator.vinculo": 6, "ator.magoa": -6, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Dizer que errar também ensina",
+        "resumo": "disse a {ator} que errar também ensina",
+        "costume": "firme",
+        "resultado": {
+          "texto": "{ator} concordou depressa demais. Na despedida, conferiu se a porta tinha fechado atrás de você.",
+          "efeitos": { "ator.vinculo": -4, "eu.nome_no_oficio": -2 }
+        }
+      }
+    ]
+  }
+]

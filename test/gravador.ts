@@ -33,6 +33,7 @@ export function generico(id: string): string {
   if (id.startsWith('ctr')) return 'ctr';
   if (/^tit\d/.test(id)) return 'tit';
   if (/^prm\d/.test(id)) return 'prm';
+  if (/^cmp\d/.test(id)) return 'cmp';
   return id;
 }
 

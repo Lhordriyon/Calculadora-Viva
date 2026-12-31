@@ -77,6 +77,7 @@ const TIPO_PELO_ID: [RegExp, TipoEntidade][] = [
   [/^bem\d/, 'bem'],
   [/^tit\d/, 'titulo'],
   [/^prm\d/, 'promissoria'],
+  [/^cmp\d/, 'compromisso'],
   [/^ctr\d/, 'contrato'],
   [/^empresa/, 'empresa'],
   [/^unidade/, 'unidade'],

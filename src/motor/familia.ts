@@ -13,7 +13,7 @@ import { desempregoOndeMora } from './mudanca.ts';
 import { bercoNoAno, maisUmACaminho } from './cloto.ts';
 import { concorrenteSemDono, mexerNaConcorrente } from './concorrentes.ts';
 import { refDaPessoa } from './societario.ts';
-import { anosDaMarca, comEstadoParado, entradaDe, idadeDe, ler, patrimonioTotal, temChefe } from './campos.ts';
+import { compromissosCom, anosDaMarca, comEstadoParado, entradaDe, idadeDe, ler, patrimonioTotal, temChefe } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { aEmpresa, empresaDe, generoDoNome, nomeDaEmpresa } from './empresa.ts';
 import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
@@ -632,7 +632,10 @@ function genteDoTrabalho(e: EstadoVida, c: Conteudo, regAno: Mudanca[]): void {
     // Quem é do trabalho se aposenta aos 67 e dá lugar a outro.
     if (en && (!fica || en.t['trabalho'] !== trabalho || en.vivo === false || idadeDe(e, en) >= IDADE_DE_SAIR_DO_TRABALHO)) {
       const vaga = papel === 'colega' && en.vivo !== false && (en.n['vinculo'] ?? 0) >= VINCULO_QUE_FICA ? lugarDeAmigo(e) : undefined;
+      // A quem você deve uma noite não some com o emprego: fica o telefone, e a conta (compromissos.ts).
+      const deve = papel === 'colega' && !vaga && en.vivo !== false && compromissosCom(e, papel).length > 0 ? lugarDeAmigo(e) : undefined;
       if (vaga) acontecer(e, c, vaga, 'virou_amigo', (reg) => promover(e, c, 'colega', vaga, reg));
+      else if (deve) acontecer(e, c, deve, 'ficou_a_divida', (reg) => promover(e, c, 'colega', deve, reg));
       else partir(e, papel, regAno);
     }
     if (fica && !e.entidades[papel]) chegar(e, papel, pessoaDoTrabalho(e, c, papel, trabalho), regAno);
@@ -824,7 +827,7 @@ function respostaAoGestor(e: EstadoVida): Entrada | undefined {
 }
 
 /** O lugar de amigo para quem chega na vida adulta: um vago, ou o de quem morreu há dois anos ou mais. */
-function lugarDeAmigo(e: EstadoVida): string | undefined {
+export function lugarDeAmigo(e: EstadoVida): string | undefined {
   return (
     AMIGOS.find((x) => x !== 'amigo' && !e.entidades[x]) ??
     AMIGOS.find((x) => {

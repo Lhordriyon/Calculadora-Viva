@@ -13,7 +13,9 @@ import { pesosDoPerfil, realocar } from './carteira.ts';
 import { comprarPorEfeito, venderParteDosTitulos } from './tesouro.ts';
 import { motivoParaNaoOperarBem, operarBem } from './bens.ts';
 import { acertarDotacao, fundarIlha } from './coroa.ts';
-import { defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
+import { compromissosCom, defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
+import { abrirCompromisso, fecharCompromisso } from './compromissos.ts';
+import { lugarDeAmigo } from './familia.ts';
 import { oQueLevou } from './decisao.ts';
 import type { Conteudo } from './conteudo.ts';
 import { abaterDivida, contrairEmprestimo, multiplicarDivida, renegociar } from './dividas.ts';
@@ -317,6 +319,15 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     const quem = e.entidades['colega'];
     if (quem && ator === 'colega') ctx.textos = { ...ctx.textos, ator: quem.nome, 'ator.quem': quem.nome };
     partir(e, 'colega', reg);
+  }
+  if (ef.prometer) abrirCompromisso(e, reg, ef.prometer.trato, ef.prometer.com ?? ator ?? '', ef.prometer.anos, origem);
+  if (ef.cumprir) for (const x of compromissosCom(e, ator)) fecharCompromisso(e, reg, x, ef.cumprir);
+  if (ef.virarAmigo && ator) {
+    const vaga = lugarDeAmigo(e);
+    if (vaga) {
+      promover(e, c, ator, vaga, reg);
+      (ctx.criados ??= {})['ator'] = vaga;
+    }
   }
   if (ef.promover) {
     const de = ef.promover.de === 'ator' ? (ator ?? 'ator') : ef.promover.de;
