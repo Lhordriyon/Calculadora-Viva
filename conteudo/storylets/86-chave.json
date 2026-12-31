@@ -14,7 +14,7 @@
         "resumo": "fechou o trabalho e foi de táxi à estreia no coral",
         "costume": "presente",
         "resultado": {
-          "texto": "Fechou em 25 minutos, pagou o táxi e entrou 3 minutos antes da primeira nota. {mae} viu você da terceira fila de cantores, perdeu a entrada e riu.",
+          "texto": "Você fechou em 25 minutos, pagou o táxi e entrou 3 minutos antes da primeira nota. {mae} viu você da terceira fila de cantores, perdeu a entrada e riu.",
           "efeitos": { "dinheiro": -18, "mae.vinculo": 5, "felicidade": 3, "agendar": [{ "evento": "ninguem_ensinou", "em": [6, 12], "sobre": "aprendiz" }] }
         }
       },
@@ -46,7 +46,7 @@
         "texto": "Fechar e ir de ônibus",
         "resumo": "fechou o trabalho e chegou atrasad{o|a} ao coral",
         "resultado": {
-          "texto": "Fechou em 25, pegou o ônibus e entrou 7 minutos depois do começo. {mae} cantou a primeira música inteira olhando para a porta.",
+          "texto": "Você fechou em 25, pegou o ônibus e entrou 7 minutos depois do começo. {mae} cantou a primeira música inteira olhando para a porta.",
           "efeitos": { "mae.vinculo": -1, "felicidade": 1, "agendar": [{ "evento": "ninguem_ensinou", "em": [6, 12], "sobre": "aprendiz" }] }
         }
       }
