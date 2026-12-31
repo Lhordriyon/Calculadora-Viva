@@ -14,6 +14,8 @@ Três contas que o jogo passa a fazer de verdade (I-552 a I-555).
 - **O recurso** (`recursos.ts`, entidade `rec`): a remessa de quem joga que deixa menos de três meses de folha na subsidiária fica no papel. O conselho fiscal assina se o ano cobriu a folha, nega se a empresa perdeu dinheiro, e o prazo de dois anos vence sem assinar. A folha e a estrutura do ano saem de uma conta só (`negocio.ts › folhaDoAno`), que o conselho também usa.
 - **Os votos** (`votos.ts`): a conta da maioria é a mesma na folha, no conselho e na cena; autorização, ações à venda e caixa são conferidos nesta ordem, antes de qualquer pagamento.
 - **Os trinta dias** (`92-empresa.json › proposta_de_compra`): a equipe compra 51% pelo preço justo, e quem jogava fica com 49%.
+- **O link do app** (`android.yml`): a troca do APK apaga o antigo antes de subir o novo, e um erro 500 do GitHub no meio da 1.110 deixou a página sem arquivo. O envio agora tenta até cinco vezes.
+- **A prova, antes e depois:** o maior save da amostra cai de 1.035 para 993 KB e volta ao limite de 1 MB; finais diferentes 892 → 893 por mil vidas (a meta é 918); repetição na 20ª vida 83,4% → 84,0%; vidas com um ex 20,4% → 20,4% (a meta é 25%); tempo de máquina por vida 290 → 285 ms; toques 488,9 → 489,3 (a meta é 480).
 
 ---
 
