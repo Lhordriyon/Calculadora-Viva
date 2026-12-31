@@ -57,7 +57,7 @@ Cento e dois pés de sapato são quantos pares? Depende de quantos são do pé d
 - **Uma ação faz diferença.** Com 4.900 dos 10.000 votos, comprar 101 dá a maioria. Cancelar 200 empata, e cancelar 201 dá a maioria. A cena traz os números da sua empresa, com o preço de cada caminho.
 - **Trinta dias para a equipe.** Quando aparece um comprador, quem trabalha com você pode pedir um prazo e trazer outra proposta. Se quem aprendeu a fechar a porta com você ainda está na sua vida, é essa pessoa que volta.
 
-**O que não chegou:** o recurso vale só da subsidiária para a empresa que a controla. Da sua empresa para a sua conta, nada mudou.
+**O que não chegou:** o recurso vale só da subsidiária para a empresa que a controla. Da sua empresa para a sua conta, nada mudou. E são histórias de quem chega lá: a conta de Odete aparece em 4 de cada 100 vidas simuladas; a do voto, em 3 de cada mil; a do prazo da equipe, em uma de cada mil.
 
 **Para testar:** com uma holding e uma subsidiária, abra Dinheiro › Empresas › A estrutura do grupo e mande para cima todo o caixa da subsidiária.
 

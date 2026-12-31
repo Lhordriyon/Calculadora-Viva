@@ -11,6 +11,7 @@ import { linhaDosBicos, regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
 import { abrirContas, anoDaMoeda } from './moeda.ts';
 import { AMIGOS, ATRIBUTOS, FILHOS, type Ativo } from './constantes.ts';
+import { mercadoDaDupla } from './valor.ts';
 import { parteNasEmpresas, parteQueCabe, patrimonioTotal } from './campos.ts';
 import { atende } from './condicoes.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -285,6 +286,7 @@ interface Ano {
   mercado?: Record<Ativo, number>;
   economia?: AnoEconomico;
   fracaoInicio?: number;
+  livreParaADupla?: number | undefined;
   variacaoEmpresarial?: number;
   dePersonagens: Candidato[];
   /** O ano terminou: a vida acabou ou o storylet do ano já aconteceu. */
@@ -325,6 +327,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   economia: (x) => {
     // A carteira pessoal e todas as empresas disputam o mesmo limite.
     if (x.e.entidades.eu!.t.tesouraria_v === 'sim') x.fracaoInicio = parteQueCabe(x.e);
+    x.livreParaADupla = mercadoDaDupla(x.e);
     x.economia = economiaDoAno(x.e, x.reg, bolsoDoPais(x.e, x.c), x.mercado);
   },
   empresa: (x) => {
@@ -335,7 +338,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     acordoDaFamilia(x.e);
     const temGrupo=x.e.entidades.empresa?.vivo !== false && !!x.e.entidades.empresa;
     const antes=temGrupo ? parteNasEmpresas(x.e) : 0;
-    regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado, () => anoDosHorizontes(x.e, x.c, x.reg), x.fracaoInicio);
+    regraDaEmpresa(x.e, x.c, x.fase!, x.reg, x.mercado, () => anoDosHorizontes(x.e, x.c, x.reg), x.fracaoInicio, x.livreParaADupla);
     anoDosRecursos(x.e, x.c);
     osVotosDaDiretora(x.e);
     if(temGrupo) x.variacaoEmpresarial=parteNasEmpresas(x.e)-antes;

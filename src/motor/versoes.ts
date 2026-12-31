@@ -8,6 +8,7 @@ import { IRMAOS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { ganhar, perder, somar } from './livro.ts';
 import { temRelacao } from './relacoes.ts';
+import { aleatorio } from './rng.ts';
 import { escondidoDe, sabeDe } from './segredos.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
@@ -17,6 +18,9 @@ export const VERSAO = 'guarda_a_versao';
 /** A cena de quem ainda conta a versão antiga, e quantos anos depois da correção ela pode vir. */
 export const CENA_DA_VERSAO = 'a_versao_antiga';
 const ANOS_ATE_A_VERSAO = 2;
+/** A história do envelope, uma vez na vida, quando quem trabalha com você e a sua amizade de fora convivem: no sorteio ela cabia em nove de cada dez vidas e quase nunca vinha (I-568). */
+export const ENVELOPE = 'o_envelope_da_quadra';
+const CHANCE_DO_ENVELOPE = 0.05;
 /** Quem está por perto quando se comenta alguma coisa, e quantos ouvem. */
 const OUVINTES = ['colega', 'amor', ...IRMAOS, 'mae', 'pai'] as const;
 const QUANTOS_OUVEM = 3;
@@ -69,8 +73,17 @@ function saiuComAVersao(e: EstadoVida): boolean {
   return contou !== undefined && !colega?.q[VERSAO] && !colega?.q[sabeDe(HISTORIA)];
 }
 
+/** Alguém do trabalho conta que viu a sua amizade com o envelope: os dois por perto, e o assunto ainda por acontecer. */
+function oEnvelope(e: EstadoVida, c: Conteudo): void {
+  const amigo = e.entidades['amigo'];
+  if (e.idade < 18 || e.idade > 68 || !recebe('amigo', amigo) || !recebe('colega', e.entidades['colega'])) return;
+  if (amigo.q['da_quadra'] || amigo.q['mora_longe'] || e.entidades['eu']!.q['mora_fora'] || e.vistos[ENVELOPE] || !c.porId.has(ENVELOPE) || e.agenda.some((a) => a.evento === ENVELOPE)) return;
+  if (aleatorio(e.rng) < CHANCE_DO_ENVELOPE) e.agenda.push({ evento: ENVELOPE, ano: e.ano, origem: null, ator: 'colega' });
+}
+
 /** Depois de corrigir, quem ficou com a versão antiga e voltou a falar com você a repete na sua frente, uma vez. */
 export function anoDasVersoes(e: EstadoVida, c: Conteudo): void {
+  oEnvelope(e, c);
   const corrigiu = e.entidades['eu']!.q['corrigiu_a_historia'];
   if (!corrigiu || e.ano - corrigiu.ano < ANOS_ATE_A_VERSAO || !e.entidades['amigo']?.q['da_quadra'] || !c.porId.has(CENA_DA_VERSAO)) return;
   if (e.agenda.some((a) => a.evento === CENA_DA_VERSAO) || Object.keys(e.vistos).some((k) => k.startsWith(`${CENA_DA_VERSAO}#`))) return;

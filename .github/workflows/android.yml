@@ -143,5 +143,7 @@ jobs:
           if ! gh release view android > /dev/null 2>&1; then
             gh release create android --title "Trajetória para Android" --notes "$notas" --latest
           fi
-          gh release upload android Trajetoria.apk Trajetoria.apk.sha256 --clobber
-          gh release edit android --notes "$notas" --latest
+          # A troca apaga o arquivo antigo antes de subir o novo: um erro do GitHub no meio deixava o link sem app.
+          tentar() { for n in 1 2 3 4 5; do "$@" && return 0; echo "tentativa $n falhou"; sleep $((n * 15)); done; return 1; }
+          tentar gh release upload android Trajetoria.apk Trajetoria.apk.sha256 --clobber
+          tentar gh release edit android --notes "$notas" --latest

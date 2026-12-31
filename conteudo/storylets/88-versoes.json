@@ -2,11 +2,8 @@
   {
     "id": "o_envelope_da_quadra",
     "onde": "qualquer",
-    "idade": [
-      18,
-      68
-    ],
-    "peso": 5200,
+    "apenasAgendado": true,
+    "vence": 3,
     "tensao": 2,
     "ator": [
       "colega"
@@ -14,7 +11,7 @@
     "condicoes": {
       "amigo.vivo": true,
       "amigo.sem_contato": {
-        "max": 1
+        "max": 5
       },
       "semMarcas": [
         "amigo.rompido",
@@ -194,7 +191,7 @@
           "texto": "Contou também que você foi atrás de cada um para desmentir. “Só faltou eu”, disse {ator}."
         },
         {
-          "texto": "“Eu perguntei a você se sabia de alguma coisa”, disse {ator}."
+          "texto": "“A quadra inteira sabia, e você também”, disse {ator}. “Fui {ator:o último|a última}.”"
         }
       ]
     },

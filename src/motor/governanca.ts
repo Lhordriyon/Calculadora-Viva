@@ -316,10 +316,10 @@ export function jogadasDoConselho(e: EstadoVida, c: Conteudo, emp: Entidade, niv
  * O ano dos conselhos (depois do das empresas): cada empresa do grupo com autonomia delegada ou autônoma decide as
  * jogadas do jeito do mandato, e o ano de decisões vira uma entrada no livro, com a decisão de quem delegou de causa.
  */
-export function anoDosConselhos(e: EstadoVida, c: Conteudo, empresas: readonly Entidade[], mercado?: Partial<Record<Ativo, number>>, antecipadas:string[]=[]): void {
+export function anoDosConselhos(e: EstadoVida, c: Conteudo, empresas: readonly Entidade[], mercado?: Partial<Record<Ativo, number>>, antecipadas:string[]=[], livre?: number): void {
   // A dupla do valor decide primeiro (valor.ts): as diretorias do grupo dela se reportam a ela.
   if (sisicAtivo(e)) return anoDoSisic(e, c, empresas, antecipadas);
-  anoDaDupla(e, c, mercado);
+  anoDaDupla(e, c, mercado, livre);
   for (const emp of empresas) {
     // A dupla pode ter vendido a empresa neste ano: ela saiu do grupo (deFora) e segue com a diretoria de lá.
     if (emp.vivo === false || !e.entidades[emp.id] || deFora(emp)) continue;
