@@ -59,7 +59,7 @@ export function jogadasDe(e: EstadoVida, c: Conteudo): JogadaDisponivel[] {
   if (!e.vivo || e.pendente) return [];
   const espera = sucessaoPendente(e);
   return c.jogadas
-    .filter((s) => elegivel(s, e, undefined) && !(espera && ehDoPoder(s)))
+    .filter((s) => !s.livre && elegivel(s, e, undefined) && !(espera && ehDoPoder(s)))
     .map((s) => {
       const ctx = contexto(e, { ator: undefined, valores: s.valores, trechos: s.trechos });
       const valor = empresaDe(e)?.n['valor'] ?? 0;
@@ -69,10 +69,44 @@ export function jogadasDe(e: EstadoVida, c: Conteudo): JogadaDisponivel[] {
     .sort((a, b) => a.preco - b.preco);
 }
 
+/** Quantas ações livres cabem num ano: dá para aprontar, não para fazer do ano uma lista. */
+export const LIVRES_POR_ANO = 3;
+
+/** As ações livres já começadas neste ano. */
+export function livresNoAno(e: EstadoVida, c: Conteudo): number {
+  let n = 0;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.idade === e.idade; i--) {
+    const ref = e.historico[i]!.ref;
+    if (ref?.startsWith('jogada:') && c.porId.get(ref.slice(7))?.livre) n++;
+  }
+  return n;
+}
+
+/** A ação livre que quem joga acabou de fazer: a última entrada do livro, se é deste ano e é uma delas. */
+export function livreRecente(e: EstadoVida, c: Conteudo): Entrada | null {
+  const h = e.historico[e.historico.length - 1];
+  return h && h.idade === e.idade && h.ref?.startsWith('jogada:') && c.porId.get(h.ref.slice(7))?.livre ? h : null;
+}
+
+/**
+ * As ações livres (I-540): o que quem joga começa quando quer, pela idade e pela situação. São jogadas com `livre`,
+ * de graça ou quase, e cada uma agenda a consequência que volta anos depois. Na ordem do conteúdo, que é a da folha.
+ */
+export function livresDe(e: EstadoVida, c: Conteudo): JogadaDisponivel[] {
+  if (!e.vivo || e.pendente) return [];
+  return c.jogadas
+    .filter((s) => s.livre && elegivel(s, e, undefined))
+    .map((s) => {
+      const ctx = contexto(e, { ator: undefined, valores: s.valores, trechos: s.trechos });
+      return { s, texto: capitalizar(renderizar(s.texto, ctx)), preco: precoDe(s), opcoes: opcoesDe(e, s, undefined, ctx), custos: (s.escolhas ?? []).map(custoDaEscolha), daEmpresa: (s.escolhas ?? []).map(() => 0) };
+    });
+}
+
 export function motivoParaNaoOperarJogada(e: EstadoVida, c: Conteudo, op: OperacaoJogada): string | null {
   const s = c.porId.get(op.id);
   if (!s || tipoDe(s) !== 'jogada') return 'essa jogada não existe';
   if (!elegivel(s, e, undefined)) return 'agora não dá';
+  if (s.livre && livresNoAno(e, c) >= LIVRES_POR_ANO) return 'você já aprontou bastante este ano';
   // Quem herdou um trono responde a ele antes: sem isto, dava para financiar um golpe contra a própria coroa.
   if (ehDoPoder(s) && sucessaoPendente(e)) return 'antes, responda se quer o trono que herdou';
   const opcao = opcoesDe(e, s, undefined)[op.escolha];

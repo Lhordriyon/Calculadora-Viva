@@ -21,7 +21,7 @@ import { AGENDADOS_PELO_MOTOR, ESCRITAS_DO_MOTOR, LEITURAS_DO_MOTOR, PAPEIS_DOS_
 import { DESTINOS } from './herdeiro.ts';
 import { verificarPortugues } from './portugues.ts';
 import { IDADE_MAXIMA } from './regras.ts';
-import { desdeQuando, naEpoca } from './tempo.ts';
+import { anoDaPeca, desdeQuando, naEpoca } from './tempo.ts';
 import { analisarModelo, comprimentoMaximo } from './texto.ts';
 
 export const VARIAVEIS_GLOBAIS = ['nome', 'sobrenome', 'nomeCompleto', 'cidade', 'cidade_natal', 'nacao_de_la', 'uf', 'idade', 'ano', 'dinheiro', 'patrimonio', 'salario', 'divida', 'prejuizo'] as const;
@@ -1123,5 +1123,28 @@ export function verificarCoerencia(c: Conteudo, problemas: Problema[]): void {
   for (const [m, info] of Object.entries(c.marcas)) if (info.epitafio) conferir(info.epitafio, `marcas.json › ${m}`, false, undefined);
   for (const [g, ac] of Object.entries(c.mundo.acontecimentos)) {
     for (const t of [...ac.textos, ac.resumo]) conferir(t, `mundo.json › acontecimentos.${g}`, false, PAPEIS);
+  }
+  verificarLivres(c, erro);
+}
+
+/**
+ * As ações livres (I-540): cada uma agenda, anos depois, uma consequência que é só dela. É o que deixa o texto da
+ * consequência dizer de qual decisão veio sem mentir: se outra história também a agendasse, a frase seria falsa numa
+ * das duas. A consequência só vem pela agenda (`apenasAgendado`).
+ */
+function verificarLivres(c: Conteudo, erro: Reporter): void {
+  const cadeias = listarCadeias(c).filter((x) => x.via === 'agenda');
+  const quemAgenda = new Map<string, Set<string>>();
+  for (const x of cadeias) quemAgenda.set(x.para, (quemAgenda.get(x.para) ?? new Set()).add(x.de));
+  for (const s of c.jogadas) {
+    if (!s.livre) continue;
+    const onde = `${c.arquivoDe.get(s.id) ?? '?'} › ${s.id}`;
+    const dela = cadeias.filter((x) => x.de === s.id && x.anosMin >= 1 && quemAgenda.get(x.para)!.size === 1 && c.porId.get(x.para)?.apenasAgendado);
+    if (dela.length === 0) erro(onde, 'ação livre sem consequência própria: alguma escolha precisa agendar, para um ano ou mais adiante, uma cena `apenasAgendado` que só ela agenda');
+    // Quem nasce em 1900 não pode começar o que só volta num mundo que ainda não existe.
+    for (const x of dela) {
+      const volta = c.porId.get(x.para)!;
+      if (anoDaPeca(volta) > anoDaPeca(s)) erro(onde, `a consequência "${x.para}" só existe de ${anoDaPeca(volta)} em diante, e a ação já aparece em ${anoDaPeca(s) || 'qualquer ano'}: ponha \`desde\` na ação`);
+    }
   }
 }

@@ -7,7 +7,7 @@ import { carreiraDe, noGenero, nomeDoCargo } from '../motor/carreira.ts';
 import { cargoDe } from '../motor/poder.ts';
 import { ATRIBUTOS } from '../motor/constantes.ts';
 import { capitalizar } from '../motor/texto.ts';
-import type { EstadoVida } from '../motor/tipos.ts';
+import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { anos, CORES, dinheiroCurto, NOMES } from './formato.ts';
 import { Cena } from './Cena.tsx';
 import { Icone } from './Icones.tsx';
@@ -23,6 +23,8 @@ interface Props {
   aoAbrirMenu: () => void;
   /** Durante um evento: só o nome, os botões e o dinheiro, para o cartão do evento ter a tela. */
   compacto?: boolean;
+  /** A ação livre que acabou de acontecer: a cena vai para o lugar dela. */
+  feita?: Entrada | null;
   /** Uma folha cobre a tela: a cena para. */
   parada?: boolean;
 }
@@ -45,7 +47,7 @@ function Numero({ valor }: { valor: number }) {
   );
 }
 
-export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinheiro, aoAbrirPais, aoAbrirMenu, compacto = false, parada = false }: Props) {
+export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinheiro, aoAbrirPais, aoAbrirMenu, compacto = false, parada = false, feita = null }: Props) {
   const eu = vida.entidades['eu']!;
   const n = eu.n;
   const dinheiro = n['dinheiro'] ?? 0;
@@ -84,7 +86,7 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
   const pais = la?.d.nome ?? vida.entidades['pais']?.nome ?? 'país';
   return (
     <>
-      <Cena vida={vida} conteudo={conteudo} parada={parada}>
+      <Cena vida={vida} conteudo={conteudo} parada={parada} feita={feita}>
         <div class="topo">
           <Rosto vida={vida} id="eu" tamanho={62} />
           <span class="idade-curta" aria-hidden="true">

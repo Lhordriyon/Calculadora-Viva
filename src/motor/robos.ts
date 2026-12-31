@@ -40,7 +40,7 @@ import { ehDaEmpresa, ehDoPoder, jogadasDe } from './fortuna.ts';
 import { BOLSA, fracaoDeUmaSubsidiaria, PREMIO_DA_BOLSA, REVERSAO_TRACAO, subsidiariasPorVenda } from './regras.ts';
 import type { Efeitos, Escolha, Storylet } from './esquema.ts';
 import { ESCOLHA_RECUSAR, jogadasDoNegocio, PROPOSTA } from './diretoria.ts';
-import { aleatorio, sortear, type Rng } from './rng.ts';
+import { aleatorio, ramo, sortear, type Rng } from './rng.ts';
 import { chanceDeSucesso, custoDaEscolha, elegivel, instanciaDe, opcoesDe } from './storylets.ts';
 import { esperasDe } from './prazos.ts';
 import { etapasDe, projetosAtivos, projetosPossiveis } from './projetos.ts';
@@ -411,8 +411,10 @@ function decidirFrentes(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng:
  * dinheiro.
  */
 export function decidirDinheiro(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {
-  if (!e.vivo || e.pendente || e.idade < 18 || estrategia === 'primeira') return [];
-  const ops: Operacao[] = [];
+  if (!e.vivo || e.pendente || estrategia === 'primeira') return [];
+  // As ações livres começam cedo (colar na prova, descer de rolimã): antes dos 18, é só o que há na mão.
+  const ops: Operacao[] = decidirLivre(estrategia, e, c, rng);
+  if (e.idade < 18) return ops;
   if (e.idade === 18) {
     const perfil = estrategia === 'cautelosa' ? 'conservador' : estrategia === 'arriscada' ? 'arrojado' : sortear(rng, PERFIS);
     if (perfil !== perfilDe(e)) ops.push({ tipo: 'perfil', perfil, rebalancear: true });
@@ -856,6 +858,27 @@ function decidirBens(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rn
   if (opcoes.length === 0) return [];
   const op = sortear(rng, opcoes);
   return pode(e, c, op) ? [op] : [];
+}
+
+/**
+ * As ações livres (I-540), de vez em quando, como quem joga: a cautelosa quase não apronta (e só o que é ousado ou
+ * engraçado, pela opção mais mansa), a arriscada vai no errado e no arriscado (pela primeira opção, a mais atirada) e a
+ * aleatória em qualquer uma. Sorteia de um ramo da idade: as outras decisões do robô não saem do lugar.
+ */
+function decidirLivre(estrategia: Estrategia, e: EstadoVida, c: Conteudo, rng: Rng): Operacao[] {
+  if (e.idade < 7) return [];
+  const r = ramo(rng, `livre${e.idade}`);
+  if (aleatorio(r) >= (estrategia === 'cautelosa' ? 0.025 : 0.06)) return [];
+  const gosto = estrategia === 'cautelosa' ? ['ousada', 'engracada'] : estrategia === 'arriscada' ? ['errada', 'arriscada'] : null;
+  const lista = c.jogadas.filter((s) => s.livre && (!gosto || gosto.includes(s.livre)) && elegivel(s, e, undefined));
+  if (lista.length === 0) return [];
+  const s = sortear(r, lista);
+  const livres = opcoesDe(e, s, undefined)
+    .map((o, i) => ({ i, livre: o.disponivel }))
+    .filter((x) => x.livre);
+  if (livres.length === 0) return [];
+  const alvo = estrategia === 'cautelosa' ? livres[livres.length - 1]! : estrategia === 'arriscada' ? livres[0]! : sortear(r, livres);
+  return [{ tipo: 'jogada', id: s.id, escolha: alvo.i }];
 }
 
 /**

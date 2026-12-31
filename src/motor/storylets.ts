@@ -680,7 +680,40 @@ export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa
     pressa,
   }));
   if (respostaDaSucessao(s.id)) velorioDoAno(e, c);
+  voltaDoAno(e, c, s);
   falarComoNaEpoca(e, c, inicio);
+}
+
+const voltasCache = new WeakMap<Conteudo, ReadonlySet<string>>();
+/** As cenas que as ações livres agendam (o que quem joga aprontou e volta "anos depois"). */
+export function voltas(c: Conteudo): ReadonlySet<string> {
+  let v = voltasCache.get(c);
+  if (!v) {
+    const ids = c.jogadas.filter((s) => s.livre).flatMap((s) => (s.escolhas ?? []).flatMap((x) => [x.efeitos, x.resultado?.efeitos, x.sucesso?.efeitos, x.fracasso?.efeitos].flatMap((ef) => (ef?.agendar ?? []).map((g) => g.evento))));
+    voltasCache.set(c, (v = new Set(ids.filter((id) => c.porId.get(id)?.apenasAgendado))));
+  }
+  return v;
+}
+
+/**
+ * O que quem joga aprontou volta além da história do ano, nunca no lugar dela: respondida a do ano, a volta que já venceu
+ * vem logo atrás, uma por ano. Quem age a mais ouve a mais, e nenhuma outra história perde a vez por isso.
+ */
+function voltaDoAno(e: EstadoVida, c: Conteudo, respondida: Storylet): void {
+  if (!e.vivo || e.pendente || voltas(c).has(respondida.id)) return;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) {
+    const ref = e.historico[i]!.ref;
+    if (ref !== undefined && voltas(c).has(ref)) return;
+  }
+  const item = e.agenda.filter((a) => a.ano <= e.ano && voltas(c).has(a.evento)).sort((x, y) => x.ano - y.ano)[0];
+  const s = item && c.porId.get(item.evento);
+  if (!item || !s || !elegivel(s, e, item.ator)) return;
+  e.agenda.splice(e.agenda.indexOf(item), 1);
+  const causas = [...(item.origem === null ? [] : [item.origem]), ...causasDe(s.condicoes, e, item.ator)];
+  comRamo(e, `${e.ano}:volta`, () => {
+    if (s.escolhas) apresentarStorylet(e, s, item.ator, 'diretor', causas, item.fonte, c);
+    else aplicarStorylet(e, c, s, item.ator, 'diretor', { causas });
+  });
 }
 
 /**

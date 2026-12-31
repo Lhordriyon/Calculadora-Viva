@@ -7,8 +7,8 @@ import { fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.t
 import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import type { Verbo } from '../motor/constantes.ts';
-import type { EstadoVida } from '../motor/tipos.ts';
-import { anos, parentesco } from './formato.ts';
+import type { Entrada, EstadoVida } from '../motor/tipos.ts';
+import { anos, chipsDe, parentesco } from './formato.ts';
 import { COR_DO_VERBO, Icone, ICONE_DO_VERBO } from './Icones.tsx';
 import { useVoltar } from './voltar.ts';
 
@@ -16,8 +16,8 @@ import { useVoltar } from './voltar.ts';
 const CARENCIA_MS = 450;
 /** A menor altura da cena num evento comprido (px): cabe a pessoa em pé, com o nome por cima da parede. */
 const MENOR_CENA = 188;
-/** Com que idade o menu Agir aparece: a primeira porta (o trabalho) abre aos 16. */
-const IDADE_DE_AGIR = 16;
+/** Com que idade o menu Agir aparece: é quando dá para aprontar por conta própria (as ações livres começam aos 7). */
+const IDADE_DE_AGIR = 7;
 
 interface Props {
   vida: EstadoVida;
@@ -36,16 +36,19 @@ interface Props {
   herdeiro: { nome: string; idade: number; genero: 'f' | 'm'; parentesco: Parentesco } | null;
   aoContinuar: () => void;
   aoOperar: (op: Operacao) => void;
+  /** O que quem joga acabou de aprontar no menu Agir e ainda não leu: fica na tela, no lugar da ficha, até seguir. */
+  feita: Entrada | null;
+  aoSeguir: () => void;
 }
 
-export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao, aoNovaVida, aoAbrirPlanos, aoAbrirAgir, herdeiro, aoContinuar, aoOperar }: Props) {
+export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao, aoNovaVida, aoAbrirPlanos, aoAbrirAgir, herdeiro, aoContinuar, aoOperar, feita, aoSeguir }: Props) {
   const p = vida.pendente;
   // A carência: logo depois que um evento aparece ou fecha, ou que a lista de um verbo abre ou fecha, os toques
   // são ignorados (o segundo toque de um toque duplo não pode escolher nem passar o ano por você). Um ano novo
   // sem evento não tem carência, para quem avança rápido.
   const mudouEm = useRef(-Infinity);
   const cedo = () => performance.now() - mudouEm.current < CARENCIA_MS;
-  const chave = p ? `${vida.idade}:${p.instancia}` : '';
+  const chave = p ? `${vida.idade}:${p.instancia}` : feita ? `feita:${feita.id}` : '';
   const primeira = useRef(true);
   // O verbo aberto (a lista das ações dele); fecha quando o ano ou a ficha mudam.
   // A lista pertence à ficha em que foi aberta. Um efeito atrasado do ano
@@ -89,6 +92,17 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
     // dinheiro e o respiro do cartão. Só a escolha nunca cede.
     const ceder = () => {
       desfazer();
+      // O que se acabou de fazer é a notícia: a história de trás sai e a cena do lugar fica com a altura dela.
+      if (c.classList.contains('feito') && cena) {
+        linha.style.setProperty('--min-vida', '0px');
+        linha.classList.add('sem-historia');
+        if (falta() <= 1) {
+          const antes = cena.clientHeight;
+          daCena(antes + linha.clientHeight);
+          if (falta() > 1) daCena(antes);
+          return;
+        }
+      }
       let f = falta();
       if (f <= 1) return;
       const sobra = linha.clientHeight - f;
@@ -158,6 +172,45 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
               </button>
             ))}
           </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (feita) {
+    const chips = chipsDe(feita, (papel) => vida.entidades[papel]?.nome);
+    const esc = conteudo.porId.get(feita.ref!.slice(7))?.escolhas?.[feita.escolha?.indice ?? 0];
+    const volta = [esc?.efeitos, esc?.resultado?.efeitos, esc?.sucesso?.efeitos, esc?.fracasso?.efeitos].some((ef) => ef?.agendar?.length);
+    return (
+      <div class="palco com-evento">
+        <section class="cartao-evento feito" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
+          <p class="quando">
+            {anos(vida.idade)} · {vida.ano} · <b>você fez</b>
+          </p>
+          {feita.escolha && <p class="escolhida">→ {feita.escolha.texto}</p>}
+          <p class="texto" id="texto-evento">
+            {feita.resultado ?? feita.texto}
+          </p>
+          {chips.length > 0 && (
+            <ul class="chips">
+              {chips.map((c) => (
+                <li class={`chip${c.ruim ? ' ruim' : ''}${c.neutro ? ' neutro' : ''}`} style={c.cor && !c.ruim ? { '--cor': c.cor } : undefined} key={c.texto}>
+                  {c.texto}
+                </li>
+              ))}
+            </ul>
+          )}
+          {volta && <p class="volta">Isso ainda volta. Daqui a uns anos, você vai saber de onde veio.</p>}
+          <button
+            class="botao"
+            type="button"
+            onClick={() => {
+              if (cedo()) return;
+              aoSeguir();
+            }}
+          >
+            Seguir
+          </button>
         </section>
       </div>
     );

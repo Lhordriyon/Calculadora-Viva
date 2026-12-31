@@ -22,11 +22,11 @@ import { fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import { ehVelorio, type Situacao } from './constantes.ts';
 import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, VEZ_DA_LACUNA, ENTRE_PASSOS_DO_SONHO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
-  VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO } from './regras.ts';
+  VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO, PACIENCIA_DA_VOLTA } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, inteiro, sortearIndice } from './rng.ts';
-import { aceitaMorto, atoresPossiveis, comQuemCabe, elegivel, instanciaDe, cabeAqui } from './storylets.ts';
+import { aceitaMorto, atoresPossiveis, comQuemCabe, elegivel, instanciaDe, cabeAqui, voltas } from './storylets.ts';
 import type { EstadoVida, ItemAgenda, MemoriaJogador } from './tipos.ts';
 
 export interface Candidato {
@@ -161,15 +161,23 @@ function venceHoje(e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean {
 const sePerdeNesteAno = (e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean => venceHoje(e, c, a) || atrasoDe(e, a) >= AGON.atrasoQueEncerra - 1;
 
 /**
+ * A volta de uma ação livre não toma o ano de ninguém: ela vem logo atrás da história do ano (storylets.ts › voltaDoAno),
+ * porque quem aprontou a mais ouve a mais. Com quatro voltas por vida no lugar de quatro histórias, tudo o mais encolhia
+ * 7%, e a cena que lembra o que quem joga fez de si caía de 2,2 para 2,0 por vida. Só a que passou anos sem achar um ano
+ * com história (a paciência) entra na fila como uma marcada qualquer.
+ */
+const paciente = (e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean => voltas(c).has(a.evento) && e.ano - (a.desde ?? a.ano) < PACIENCIA_DA_VOLTA;
+
+/**
  * Tudo o que está marcado para este ano aguenta mais um sem se perder: nada com data, nada no último ano do prazo, nada que
  * a fila já esteja para encerrar. É a pergunta da vida de hoje que esperou anos (o ofício, o negócio, o costume): quem tem
  * um império sempre tem uma marcada atrasada, e ela calava as outras para sempre (I-503). Com duas ou mais na fila, tomar o
  * ano fazia uma delas passar do prazo: aí a fila anda primeiro. O que cai neste ano pela primeira vez cai neste ano.
  */
 function nadaSePerde(e: EstadoVida, c: Conteudo): boolean {
-  if (e.agenda.filter((a) => a.ano <= e.ano).length > 1) return false;
+  if (e.agenda.filter((a) => a.ano <= e.ano && !paciente(e, c, a)).length > 1) return false;
   return e.agenda.every((a) => {
-    if (a.ano > e.ano) return true;
+    if (a.ano > e.ano || paciente(e, c, a)) return true;
     const s = c.porId.get(a.evento);
     const marcada = nasceuEm(e, a);
     const acaba = s?.vence !== undefined && marcada !== undefined && e.ano - marcada >= s.vence;
@@ -423,7 +431,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   // 0c''''. O que a vida fez de quem joga também não espera para sempre: depois de anos sem uma cena que o lembre, ela passa na frente (I-502).
   // Depois do dobro dos anos, basta que o marcado possa esperar um ano: com a fila sempre cheia, uma vida inteira passava sem ouvir o que fez de si (I-511).
   const semLembranca = (anos: number): boolean => !e.historico.some((h) => h.cobra && h.ano > e.ano - anos);
-  if (e.idade >= 24 && semLembranca(SEM_COSTUME_HA_MUITO) && (nadaSePerde(e, c) || (semLembranca(2 * SEM_COSTUME_HA_MUITO) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))))) {
+  if (e.idade >= 24 && semLembranca(SEM_COSTUME_HA_MUITO) && (nadaSePerde(e, c) || (semLembranca(2 * SEM_COSTUME_HA_MUITO) && e.agenda.every((a) => a.ano > e.ano || paciente(e, c, a) || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))))) {
     const lembranca = candidatosDe(fila(daIdade, 'cobra', (s) => s.cobra !== undefined), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (lembranca.length > 0) return sortearPorSaliencia(e, lembranca);
   }
@@ -459,6 +467,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
+    if (paciente(e, c, item)) continue;
     const s = c.porId.get(item.evento);
     const quem = quemEsperava(e, s, item);
     if (quem === null) {

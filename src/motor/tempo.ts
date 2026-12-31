@@ -81,7 +81,10 @@ export function anoDaPeca(peca: object): number {
   let v = ANO_DE.get(peca);
   if (v === undefined) {
     const lista = LISTA_DE.get(peca);
-    ANO_DE.set(peca, (v = lista ? desdeQuando(lista, porExtenso(peca)).ano : 0));
+    // A cena pode dizer o próprio ano (`desde`), quando o que a prende à época não é uma palavra da lista: o concurso de
+    // calouros na televisão, a turma de adultos à noite.
+    const dito = (peca as { desde?: unknown }).desde;
+    ANO_DE.set(peca, (v = Math.max(lista ? desdeQuando(lista, porExtenso(peca)).ano : 0, typeof dito === 'number' ? dito : 0)));
   }
   return v;
 }

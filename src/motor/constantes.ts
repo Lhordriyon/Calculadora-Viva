@@ -151,6 +151,15 @@ export const VERBOS = ['estudar', 'trabalhar', 'saude', 'familia', 'sair', 'poup
 export type Verbo = (typeof VERBOS)[number];
 
 export const TIPOS_STORYLET = ['evento', 'acao', 'npc', 'jogada'] as const;
+/**
+ * Onde uma cena se passa, quando o texto não diz (a arte lê; `trabalho` é o lugar do ofício de quem joga). Os nomes são
+ * os dos cenários de `src/arte/lugares.ts`, e um teste confere.
+ */
+export const PALCOS = ['casa', 'rua', 'trabalho', 'loja', 'cozinha', 'obra', 'fabrica', 'oficina', 'escritorio', 'hospital', 'escola', 'quartel', 'tribunal', 'laboratorio', 'banco', 'palco', 'estadio', 'roca', 'estrada', 'gabinete', 'orbita', 'velorio', 'prisao', 'praia', 'festa', 'bar', 'faculdade', 'aeroporto'] as const;
+export type Palco = (typeof PALCOS)[number];
+/** Os jeitos de uma ação livre (as jogadas do menu Agir). */
+export const JEITOS_LIVRES = ['errada', 'arriscada', 'engracada', 'ousada'] as const;
+export type JeitoLivre = (typeof JEITOS_LIVRES)[number];
 export type TipoStorylet = (typeof TIPOS_STORYLET)[number];
 
 /** Classes por patrimônio, da origem ao fim (as mesmas faixas nos dois lados). */

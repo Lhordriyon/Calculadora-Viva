@@ -11,7 +11,7 @@ import { Quadro, sorte } from '../arte/quadro.ts';
 import type { NomeRoupa } from '../arte/roupas.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { lembrancasDe, semONome, temRelacao } from '../motor/relacoes.ts';
-import type { EstadoVida } from '../motor/tipos.ts';
+import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { pintar, pontosDaTela, semMovimento } from './pintar.ts';
 import { gravarRostos, rostos } from './rostos.ts';
 import { vibrar } from './vibrar.ts';
@@ -74,13 +74,16 @@ interface Props {
   parada: boolean;
   /** O nome e os botões, por cima da cena. */
   children?: ComponentChildren;
+  /** A ação livre que acabou de acontecer (I-540): a cena vai para o lugar dela, com quem o texto cita. */
+  feita?: Entrada | null;
 }
 
-export function Cena({ vida, conteudo, parada, children }: Props) {
+export function Cena({ vida, conteudo, parada, children, feita = null }: Props) {
   const p = vida.pendente;
   const [aba, setAba] = useState<'casa' | 'rua' | 'trabalho'>('casa');
   const trabalho = ondeTrabalha(vida);
-  const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet) : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
+  const ali = p ? null : feita;
+  const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, ali.ref!.slice(7), conteudo.porId.get(ali.ref!.slice(7))?.palco) : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
   const caixa = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
   const [balao, setBalao] = useState<Balao | null>(null);
@@ -91,8 +94,8 @@ export function Cena({ vida, conteudo, parada, children }: Props) {
 
   const figuras = useMemo<Figura[]>(() => {
     const emCasa = onde === 'casa';
-    let outros = p ? quemAparece(vida, p.texto, p.ator, p.fonte) : [];
-    if (!p) outros = onde === 'rua' ? [...(['pet', 'amigo'] as const).filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false)] : emCasa ? deCasa(vida) : ['colega', 'chefe', 'gestor'].filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false).slice(0, 2);
+    let outros = p ? quemAparece(vida, p.texto, p.ator, p.fonte) : ali ? quemAparece(vida, ali.texto) : [];
+    if (!p && !ali) outros = onde === 'rua' ? [...(['pet', 'amigo'] as const).filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false)] : emCasa ? deCasa(vida) : ['colega', 'chefe', 'gestor'].filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false).slice(0, 2);
     else if (!outros.length && emCasa) outros = deCasa(vida).slice(0, 2);
     // O bebê nunca está só.
     if (vida.idade < 6 && !outros.some((x) => ['mae', 'pai', 'avo'].includes(x))) outros = [...deCasa(vida).filter((x) => x !== 'pet').slice(0, 1), ...outros].slice(0, 4);
@@ -220,7 +223,7 @@ export function Cena({ vida, conteudo, parada, children }: Props) {
   const meio = largura / 2;
   const noTrabalho = vida.idade < 18 ? 'Escola' : trabalho === 'faculdade' ? 'Estudo' : trabalho === 'prisao' ? 'Cela' : 'Trabalho';
   return (
-    <div class={`cena${p ? ' com-evento' : vida.vivo ? ' com-abas' : ''}`} ref={caixa}>
+    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ' com-abas' : ''}`} ref={caixa}>
       <canvas
         ref={tela}
         class="desenho cena-tela"
@@ -236,7 +239,7 @@ export function Cena({ vida, conteudo, parada, children }: Props) {
           {balao.texto}
         </p>
       )}
-      {!p && vida.vivo && (
+      {!p && !ali && vida.vivo && (
         <div class="abas-da-cena" role="group" aria-label="Onde olhar">
           {(['casa', 'rua', ...(trabalho ? ['trabalho' as const] : [])] as const).map((a) => (
             <button type="button" key={a} aria-pressed={aba === a || (a === 'casa' && aba === 'trabalho' && !trabalho)} onClick={() => setAba(a)}>

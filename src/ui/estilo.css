@@ -3362,6 +3362,107 @@ button {
   color: var(--texto-suave);
 }
 
+.agir .jeitos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.agir .jeito {
+  min-height: 64px;
+  padding: 10px 8px 10px 10px;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--cor-do-jeito, var(--destaque));
+  border-radius: var(--canto);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.agir .jeito.errada { --cor-do-jeito: #b5453c; }
+.agir .jeito.arriscada { --cor-do-jeito: #d08a2e; }
+.agir .jeito.engracada { --cor-do-jeito: #4f9a6a; }
+.agir .jeito.ousada { --cor-do-jeito: #4a7fb8; }
+
+.agir .jeito b,
+.agir .jeito small {
+  display: block;
+}
+
+.agir .jeito small {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.agir .jeito .quantas {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: 6px;
+  padding: 0 5px;
+  border-radius: 12px;
+  background: var(--cor-do-jeito);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.agir .jeito[aria-disabled='true'] b {
+  color: var(--texto-suave);
+}
+
+.agir .subtitulo.primeiro {
+  margin-top: 0;
+}
+
+.cartao-evento.feito .escolhida {
+  margin: 0 0 6px;
+  color: var(--destaque-forte);
+  font-weight: 700;
+}
+
+.cartao-evento.feito .chips {
+  margin: 10px 0 0;
+}
+
+.cartao-evento.feito .volta {
+  margin: 10px 0 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.cartao-evento.feito .botao {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.vista {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 12px;
+  border-radius: var(--canto);
+  background: #1b1a2a;
+}
+
+.vista canvas {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+}
+
+.agir .texto-livre {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
 .agir .custos {
   margin: 0 0 14px;
 }

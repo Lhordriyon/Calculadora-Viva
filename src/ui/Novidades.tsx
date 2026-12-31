@@ -18,7 +18,7 @@ import { Desenho } from './Rosto.tsx';
 
 /** O número do lançamento que este aparelho já viu. Cresce a cada etapa: a tela abre uma vez por etapa nova. */
 const CHAVE = 'trajetoria.novidades';
-const ETAPA = '3';
+const ETAPA = '4';
 export function novidadesPorVer(): boolean {
   try {
     return localStorage.getItem(CHAVE) !== ETAPA;
@@ -53,6 +53,8 @@ const cena = (desenha: (q: Quadro, t: number) => void) => (t: number): Quadro =>
 /** Quanto tempo cada desenho fica antes de trocar pelo seguinte (quadros). */
 const TROCA = 16;
 const TRABALHOS: readonly (readonly [NomeLugar, NomeRoupa])[] = [['hospital', 'jaleco'], ['cozinha', 'cozinha'], ['palco', 'palco'], ['obra', 'obra'], ['tribunal', 'toga'], ['roca', 'roca'], ['estadio', 'atleta'], ['orbita', 'astronauta']];
+/** Onde se apronta: o lugar, a roupa e a idade de quem está lá. */
+const TELHA: readonly (readonly [NomeLugar, NomeRoupa, number])[] = [['praia', 'camiseta', 24], ['bar', 'social', 33], ['palco', 'palco', 19], ['estrada', 'moletom', 27], ['festa', 'florido', 45], ['estadio', 'atleta', 38], ['escola', 'camiseta', 11]];
 const FORA: readonly (readonly [string, string])[] = [['JPN', 'extremo'], ['EGY', 'oriente'], ['FRA', 'europa'], ['USA', 'norte'], ['IND', 'asia'], ['KEN', 'austral']];
 
 const NA_RUA: readonly (readonly [Sinais, number])[] = [[{ chuva: true }, 2], [{ fase: 'crise' }, 8], [{ eleicao: true }, 5], [{ fase: 'expansao' }, 8], [{ terra: 'seca' }, 1], [{ terra: 'cheia' }, 3]];
@@ -75,8 +77,10 @@ const momento = (lista: readonly (readonly [Momento, NomeRoupa, number])[]) => (
 export const PREVIAS: readonly (readonly [Momento, string])[] = [['casamento', 'Casamento'], ['formatura', 'Formatura'], ['fama', 'Fama'], ['posse', 'Posse'], ['milhao', 'Um milhão'], ['partida', 'Partida'], ['aposentadoria', 'Aposentadoria'], ['falencia', 'Falência'], ['prisao', 'Prisão']];
 
 const ITENS: readonly { titulo: string; texto: string; novo?: boolean; previas?: boolean; desenho: (t: number) => Quadro }[] = [
-  { titulo: 'Doze momentos que param a vida', novo: true, previas: true, texto: 'O casamento, o filho que chega, a formatura, a posse, a fama, o primeiro milhão, a partida para outro país, a aposentadoria, a falência, a prisão, o luto e a morte tomam a tela inteira, com você e os seus em cena.', desenho: momento(VITRINE) },
-  { titulo: 'A prisão existe', novo: true, texto: 'Crime deixa rastro. Quem some com as provas recebe a polícia em casa, e lá dentro a vida é outra: a cela, o pátio, o dia de visita e a porta que só abre anos depois.', desenho: momento([['prisao', 'preso', 39]]) },
+  { titulo: 'Dar na telha', novo: true, texto: 'No botão Agir, a partir dos 7 anos: 80 coisas que você começa quando quiser. Erradas, arriscadas, engraçadas e as que você vive adiando. Cada uma tem a sua cena, o efeito na hora e até três por ano.', desenho: cena((q, t) => { const [l, r, idade] = TELHA[Math.floor(t / TROCA) % TELHA.length]!; LUGARES[l](q, ctx(t)); gente(q, t, [[100, idade, Math.floor(t / TROCA) % 2 === 0, r, 'eu']]); }) },
+  { titulo: 'Tudo volta', novo: true, texto: 'O que você apronta não some. Anos depois a cena chega, no lugar em que aconteceu, dizendo de qual decisão veio: a árvore plantada, o nome emprestado, a carta para a pessoa errada.', desenho: cena((q, t) => { const k = Math.floor(t / (TROCA * 2)) % 3; cidade(q, 'interior', { ...ctx(t), semente: 9 }); gente(q, t, [[100, [19, 41, 68][k]!, true, k === 2 ? 'linho' : 'camiseta', 'eu'], ...(k > 0 ? [[58, [30, 12][k - 1]!, false, 'moletom', 'ou'] as const] : [])]); }) },
+  { titulo: 'Doze momentos que param a vida', previas: true, texto: 'O casamento, o filho que chega, a formatura, a posse, a fama, o primeiro milhão, a partida para outro país, a aposentadoria, a falência, a prisão, o luto e a morte tomam a tela inteira, com você e os seus em cena.', desenho: momento(VITRINE) },
+  { titulo: 'A prisão existe', texto: 'Crime deixa rastro. Quem some com as provas recebe a polícia em casa, e lá dentro a vida é outra: a cela, o pátio, o dia de visita e a porta que só abre anos depois.', desenho: momento([['prisao', 'preso', 39]]) },
   { titulo: 'A rua conta o ano', texto: 'Chuva, cheia e seca. Placa de aluga na crise, obra quando a economia aquece, bandeirinha em ano de eleição. Olhe a rua pelo botão com o nome da sua cidade.', desenho: cena((q, t) => { const [s, tipo] = NA_RUA[Math.floor(t / TROCA) % NA_RUA.length]!; const x = ctx(t); cidade(q, CIDADES[tipo]!, x); oMundoNaRua(q, s, x); }) },
   { titulo: 'Onze épocas', texto: 'Da vela ao céu habitado, cada época tem a sua rua, a sua luz e o seu aparelho na sala. Antes de 1930 a oficina é ferraria e o caminhão é carro de boi. Na criação do personagem, escolha o ano em que nasce.', desenho: cena((q, t) => { const n = Math.floor(t / TROCA) % EPOCAS.length; const x = { ...ctx(t), era: EPOCAS[n]!, epoca: n < 3 ? ('antiga' as const) : ('hoje' as const) }; cidade(q, CIDADES[RUA_DA_EPOCA[n]!]!, x); ceuDaEpoca(q, x.era, x); calcadaDaEpoca(q, x.era, x); }) },
   { titulo: 'A sua casa conta a sua vida', texto: 'O retrato de quem você ama na parede, com o rosto da pessoa. O diploma, o quadro, as chaves dos imóveis. No chão, o brinquedo do filho, a conta atrasada, o remédio.', desenho: cena((q, t) => { const nivel = [4, 3, 1, 5][Math.floor(t / (TROCA * 2)) % 4]!; casa(q, ctx(t, nivel)); posses(q, 'casa', COMPRADO, t, nivel, 0, FOTOS); gente(q, t, [[100, 34, true, 'florido', 'ma']]); for (const [i, nome] of (['contas', 'brinquedos'] as const).entries()) NO_CHAO[nome]!(q, t, i === 0 ? 34 : 148, 145); }) },
@@ -89,7 +93,7 @@ const ITENS: readonly { titulo: string; texto: string; novo?: boolean; previas?:
   { titulo: 'O seu trabalho por dentro', texto: 'Cada profissão tem o seu lugar e o seu uniforme. Está no botão Trabalho.', desenho: cena((q, t) => { const [l, r] = TRABALHOS[Math.floor(t / TROCA) % TRABALHOS.length]!; LUGARES[l](q, ctx(t)); gente(q, t, [[100, 36, Math.floor(t / TROCA) % 2 === 0, r, `t${Math.floor(t / TROCA) % 8}`]]); }) },
   { titulo: 'A rua da sua cidade', texto: 'Do povoado à metrópole. Quem se muda vê outra rua pelo botão Rua.', desenho: cena((q, t) => { cidade(q, CIDADES[Math.floor(t / TROCA) % CIDADES.length]!, ctx(t)); }) },
   { titulo: '195 países, cada um com a sua bandeira', texto: 'More fora e a rua vira a de lá.', desenho: cena((q, t) => { const [iso, regiao] = FORA[Math.floor(t / TROCA) % FORA.length]!; pais(q, iso, regiao, ctx(t)); }) },
-  { titulo: 'O botão Agir', texto: 'A partir dos 16: mude de cidade ou de país, troque de trabalho, entre na faculdade ou largue, quando quiser.', desenho: cena((q, t) => { LUGARES.aeroporto(q, ctx(t)); gente(q, t, [[100, 27, false, 'moletom', 'vi']]); }) },
+  { titulo: 'Mudar de vida', texto: 'Também no botão Agir, a partir dos 16: mude de cidade ou de país, troque de trabalho, entre na faculdade ou largue, quando quiser.', desenho: cena((q, t) => { LUGARES.aeroporto(q, ctx(t)); gente(q, t, [[100, 27, false, 'moletom', 'vi']]); }) },
 ];
 
 export function Novidades({ aoFechar, aoVer }: { aoFechar: () => void; aoVer?: ((m: Momento) => void) | undefined }) {

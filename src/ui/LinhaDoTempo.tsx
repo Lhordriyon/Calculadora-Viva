@@ -170,7 +170,8 @@ const RECENTES = 48;
 /** Quantos anos o mesmo porquê fica sem aparecer de novo embaixo das cenas. */
 const ANOS_SEM_REPETIR = 12;
 
-export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesde: number }) {
+/** `lendo` é a entrada que o palco está mostrando num cartão (a ação livre recém-feita): ela só entra na linha depois de lida. */
+export function LinhaDoTempo({ vida, novasDesde, lendo }: { vida: EstadoVida; novasDesde: number; lendo?: number | undefined }) {
   const historico = vida.historico;
   const nomeDe = (papel: string, entrada: number) => nomeNaEpoca(vida, papel, entrada);
   // A parte de quem joga em cada empresa (a chave muda só quando alguma parte muda).
@@ -225,7 +226,7 @@ export function LinhaDoTempo({ vida, novasDesde }: { vida: EstadoVida; novasDesd
   return (
     <ol class="linha-do-tempo" aria-label="Linha do tempo da vida">
       {historico.map((h, i) =>
-        !naLinhaDoTempo(h) || dentro.has(h.id) ? null : (
+        !naLinhaDoTempo(h) || dentro.has(h.id) || h.id === lendo ? null : (
           <Item
             h={resumos.get(h.id)?.entrada ?? h}
             detalhes={resumos.get(h.id)?.detalhes}

@@ -8,6 +8,7 @@ import { bensDe, inimigoDe, patrimonioTotal } from '../motor/campos.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import { nacaoOndeMora } from '../motor/fora.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
+import type { Palco } from '../motor/constantes.ts';
 import type { Ctx } from './base.ts';
 import { casa, NIVEIS_DE_CASA } from './casa.ts';
 import { cidade, NOME_DO_TIPO, tipoDaCidade } from './cidade.ts';
@@ -72,7 +73,9 @@ const PISTAS: readonly (readonly [RegExp, Onde | 'trabalho'])[] = [
   [/\b(chefe|colega de|escrit[óo]rio|reuni[ãa]o|crach[áa]|demiss|promo[çc][ãa]o|sal[áa]rio|expediente|plant[ãa]o|cliente|fornecedor|empresa|neg[óo]cio|s[óo]ci[oa]|concorrente|RH|curr[íi]culo|entrevista)\b/i, 'trabalho'],
   [/\b(rua|cal[çc]ada|pra[çc]a|esquina|[ôo]nibus|metr[ôo]|bairro|vizinh|port[ãa]o|parque|ponto de|tr[âa]nsito|cidade|sem[áa]foro|passeata|protesto)\b/i, 'rua'],
 ];
-export function ondeAcontece(vida: EstadoVida, texto: string, id: string): Onde {
+/** Onde a cena se passa: o que o conteúdo disse (`palco`), ou as pistas do texto. */
+export function ondeAcontece(vida: EstadoVida, texto: string, id: string, palco?: Palco): Onde {
+  if (palco) return palco === 'trabalho' ? (ondeTrabalha(vida) ?? 'escritorio') : palco;
   if (/^(luto|vo_partiu)/.test(id)) return 'velorio';
   const achou = PISTAS.find(([r]) => r.test(texto))?.[1];
   if (achou === 'trabalho') return ondeTrabalha(vida) ?? 'escritorio';

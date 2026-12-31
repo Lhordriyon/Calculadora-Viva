@@ -97,7 +97,8 @@ describe('o registro das decisões', () => {
   it('cada escolha guarda as opções que estavam na mesa, as disponíveis e a escolhida; o total bate com o livro', () => {
     const { vida, e } = robo(4, 'arriscada');
     const escolhas = vida.registros.filter((r) => r.tipo === 'escolha');
-    expect(escolhas.length).toBe(e.historico.filter((h) => h.escolha !== undefined).length);
+    // A ação que quem joga começa (a jogada) também tem opção escolhida no livro, mas é ordem da folha: entra como operação.
+    expect(escolhas.length).toBe(e.historico.filter((h) => h.escolha !== undefined && !h.ref?.startsWith('jogada:')).length);
     for (const r of escolhas) {
       expect(r.opcoes).toBeDefined();
       expect(r.opcoes!.total).toBeGreaterThanOrEqual(1);

@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Carne%20e%20Osso%201-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1721-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Carne%20e%20Osso%204-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1892-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,21 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## Carne e Osso, etapa 4 · 31/12/2026
+
+Agora você apronta quando quiser, e a vida cobra depois.
+
+**O que chegou**
+
+- **Dar na telha.** No botão Agir, a partir dos 7 anos, quatro grupos: Errado, Arriscado, Engraçado e Ousado. São 80 coisas que você começa quando quiser, conforme a idade e a situação: pular a catraca, colar na prova, saltar de paraquedas, largar tudo e viajar, criar uma galinha em casa, cantar no karaokê, plantar uma árvore, dizer ao pai o que nunca disse. Até três por ano.
+- **Cada ação tem a sua cena.** Antes de decidir, você vê o lugar: o ponto de ônibus, a praia, o palco, o bar, a estrada. Depois de decidir, a cena de cima vai para lá e um cartão mostra o que você fez e o que mudou na hora.
+- **Tudo volta.** Cada uma das 80 tem uma consequência só dela, que chega anos depois dizendo de qual decisão veio: o cobrador que lembra de você, a pirâmide que cai, a freguesa que volta, a sombra da árvore. Ela vem além da história do ano, logo atrás dela, e nunca no lugar: quem apronta mais, ouve mais.
+- **Errar tem preço.** Algumas levam ao hospital, ao nome sujo e à prisão da etapa 3, por caminhos curtos.
+
+**O que não chegou:** o topo com perda (rivais, crises, a sucessão disputada e o painel do império). É a próxima etapa.
+
+**Para testar:** numa vida nova, avance até os 7 anos, toque em Agir e escolha Engraçado. Aos 18, abra Errado e Arriscado. Faça duas ou três e continue vivendo: em poucos anos a primeira consequência chega.
 
 ## Carne e Osso, etapa 3 · 31/12/2026
 

@@ -25,6 +25,8 @@ import {
   SETORES,
   SITUACOES,
   TIPOS_FAMILIA,
+  JEITOS_LIVRES,
+  PALCOS,
   TIPOS_STORYLET,
   VERBOS,
   REGIMES, IDEOLOGIAS, FES, CARENCIAS, AREAS_DA_CIENCIA, AREAS_DA_OBRA,
@@ -472,6 +474,12 @@ export const Storylet = z
     rotulo: z.string().min(3).optional(),
     /** Jogadas: onde aparecem; a folha Dinheiro (padrão) ou a de Carreira e poder (o golpe, o autogolpe, a coroa). */
     folha: z.enum(['dinheiro', 'poder']).optional(),
+    /** O ano a partir do qual a cena faz sentido, quando nenhuma palavra da lei do tempo (mundo.json › inventos) a prende à época. */
+    desde: z.number().int().min(1820).max(2100).optional(),
+    /** Onde a cena se passa, para o desenho, quando as palavras do texto não bastam. */
+    palco: z.enum(PALCOS).optional(),
+    /** Jogadas: a ação livre do menu Agir (I-540), pelo jeito dela. Toda ação livre agenda a consequência que volta anos depois. */
+    livre: z.enum(JEITOS_LIVRES).optional(),
     /** Papéis que podem ocupar {ator}: quem age (npc) ou de quem se trata; ou os países de fora (todos do mesmo tipo). */
     ator: z.array(z.enum([...PAPEIS, ...PARCEIROS])).min(1).optional(),
     /** Entre vários atores possíveis, prefere o de menor ("-ator.vinculo") ou maior ("+ator.dinheiro") valor. */
@@ -566,6 +574,7 @@ export const Storylet = z
       erro('verbo e rótulo são só de ações e jogadas');
     }
     if (s.folha && tipo !== 'jogada') erro('folha é só de jogada', 'folha');
+    if (s.livre && (tipo !== 'jogada' || s.folha)) erro('livre é só de jogada, e sem folha', 'livre');
     if (tipo === 'npc' && !s.ator) erro('storylet de personagem precisa de ator', 'ator');
     if (s.preferir && !s.ator) erro('preferir só vale com ator', 'preferir');
   });

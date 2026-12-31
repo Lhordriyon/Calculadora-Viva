@@ -11,6 +11,7 @@ import { motivoParaNaoOperar, operar, type Operacao } from '../motor/carteira.ts
 import { lembrarVida } from '../motor/memoria.ts';
 import type { EscolhaOrigem } from '../motor/origem.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
+import { livreRecente } from '../motor/fortuna.ts';
 import { jaAgiu } from '../motor/acoes.ts';
 import { acoesDisponiveis, agir, avancarAno, escolher, nascer } from '../motor/vida.ts';
 import { geracaoSozinha } from '../motor/daimon.ts';
@@ -178,6 +179,7 @@ export function App() {
   const [pedeCopia, setPedeCopia] = useState(() => pedirACopia(NO_APP, Boolean(save.vida)));
   const avisouDoSave = useRef(false);
   const [recado, setRecado] = useState<string | null>(null);
+  const [lida, setLida] = useState<number | null>(null);
   const relogioDoRecado = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
     avisarSeNaoGravar(() => {
@@ -384,6 +386,9 @@ export function App() {
     );
   }
 
+  // O que você acabou de aprontar no menu Agir (I-540) fica na tela até você seguir: a cena vai para lá e o cartão conta.
+  const recente = vida.vivo && !vida.pendente ? livreRecente(vida, mundo) : null;
+  const feita = recente && recente.id !== lida ? recente : null;
   return (
     <IrAPergunta.Provider value={vida.pendente && folha !== null && folha !== 'menu' && folha !== 'cartao' ? () => setFolha(null) : null}>
       <Cabecalho
@@ -393,11 +398,12 @@ export function App() {
         aoAbrirDinheiro={() => setFolha('dinheiro')}
         aoAbrirPais={() => setFolha('pais')}
         aoAbrirMenu={() => setFolha('menu')}
-        compacto={Boolean(vida.pendente)}
+        compacto={Boolean(vida.pendente) || feita !== null}
+        feita={feita}
         parada={folha !== null}
       />
-      <main class={`vida${vida.pendente ? ' com-evento' : ''}`} ref={setLinha}>
-        <LinhaDoTempo vida={vida} novasDesde={novasDesde} />
+      <main class={`vida${vida.pendente || feita ? ' com-evento' : ''}`} ref={setLinha}>
+        <LinhaDoTempo vida={vida} novasDesde={novasDesde} lendo={feita?.id} />
       </main>
       <Palco
         vida={vida}
@@ -412,6 +418,8 @@ export function App() {
         herdeiro={resumo?.herdeiro ?? null}
         aoContinuar={continuar}
         aoOperar={operarDinheiro}
+        feita={feita}
+        aoSeguir={() => setLida(feita?.id ?? null)}
       />
       {folha === 'cartao' && resumo && (
         <CartaoVida

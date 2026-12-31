@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Carne e Osso, etapa 4 · 31/12/2026
+
+- 80 ações livres no botão Agir, a partir dos 7 anos (20 erradas, 20 arriscadas, 20 engraçadas, 20 ousadas), até três por ano. São storylets `jogada` com o campo `livre`; cada uma agenda uma cena só dela (o validador recusa a que não agenda), e a consequência cita a decisão.
+- Cada ação se abre com a cena do lugar (`palco`, que também vale para qualquer cena do jogo) e, depois de feita, vira um cartão com a escolha, o efeito e o Seguir; a cena de cima vai ao lugar do que se fez.
+- A cena pode dizer o ano em que passa a existir (`desde`), e a ação nunca aparece antes do mundo em que a consequência dela cabe (o validador confere).
+- Os robôs da prova também dão na telha, cada um do seu jeito; a régua da tela mede os quatro grupos, a cena de cada ação e o cartão do que se fez.
+
 ## Carne e Osso, etapa 3 · 31/12/2026
 
 - Doze momentos grandes em tela cheia, com cena animada e o rosto de quem joga: casamento, filho, formatura, posse, fama, primeiro milhão, partida, aposentadoria, falência, prisão, luto e morte. Saem da diferença entre a vida de antes e a de depois de cada passo; o motor não sabe deles.

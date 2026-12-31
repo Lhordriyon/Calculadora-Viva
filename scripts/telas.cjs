@@ -1219,6 +1219,121 @@ async function tarefaAbas(browser, c) {
 }
 
 const MOMENTOS = ['casamento', 'prisao', 'fama', 'falencia', 'morte', 'filho:filho', 'formatura', 'luto:mae', 'posse', 'milhao', 'partida', 'aposentadoria'];
+/** As ações livres (Carne e Osso, etapa 4): os quatro grupos, cada ação com a cena dela, as opções, e o cartão do que se fez. */
+async function tarefaLivres(browser, c) {
+  const { ctx, page, erros } = await abrir(browser, c);
+  const ruins = [];
+  let acoes = 0;
+  let comCena = 0;
+  let abertas = 0;
+  const medir = () =>
+    page.evaluate(() => {
+      const folha = document.querySelector('.agir');
+      const caixa = folha.getBoundingClientRect();
+      const fora = [...folha.querySelectorAll('button, p, h3, .vista')].filter((e) => {
+        const b = e.getBoundingClientRect();
+        return b.width > 0 && (b.right > caixa.right + 1 || b.left < caixa.left - 1 || b.right > innerWidth + 1);
+      });
+      const baixos = [...folha.querySelectorAll('button')].filter((e) => e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 43.5);
+      const tela = folha.querySelector('.vista canvas');
+      let cores = 0;
+      if (tela) {
+        const d = tela.getContext('2d').getImageData(0, 0, tela.width, tela.height).data;
+        const vistas = new Set();
+        for (let i = 0; i < d.length; i += 4 * 97) vistas.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+        cores = vistas.size;
+      }
+      return { fora: fora.map((e) => e.textContent.slice(0, 24)), baixos: baixos.map((e) => e.textContent.slice(0, 24)), cores, vista: folha.querySelector('.vista')?.getBoundingClientRect().height ?? 0, lado: document.documentElement.scrollWidth - innerWidth };
+    });
+  const anotar = (onde, x) => {
+    if (x.fora.length) ruins.push(`${onde}: sai da folha «${x.fora[0]}»`);
+    if (x.baixos.length) ruins.push(`${onde}: botão baixo «${x.baixos[0]}»`);
+    if (x.lado > 1) ruins.push(`${onde}: ${x.lado} px para o lado`);
+  };
+  try {
+    await page.locator('.botao-agir').click({ timeout: 8000 });
+    await page.waitForSelector('.agir .jeito', { timeout: 5000 });
+    await quadros(page);
+    const grupos = await page.locator('.agir .jeito').count();
+    if (grupos !== 4) ruins.push(`${grupos} grupos em vez de 4`);
+    anotar('grupos', await medir());
+    // O primeiro grupo aparece sem rolar: é a novidade da tela.
+    const primeiro = await page.locator('.agir .jeito').first().boundingBox();
+    if (!primeiro || primeiro.y + primeiro.height > c.h) ruins.push('os grupos ficam abaixo da dobra');
+    for (let g = 0; g < grupos; g++) {
+      const grupo = page.locator('.agir .jeito').nth(g);
+      if ((await grupo.getAttribute('aria-disabled')) === 'true') continue;
+      await grupo.click();
+      await quadros(page);
+      const n = await page.locator('.agir .rumo').count();
+      acoes += n;
+      anotar(`grupo ${g}`, await medir());
+      // Três ações de cada grupo, abertas até as opções.
+      for (const i of [0, Math.floor(n / 2), n - 1].filter((v, k, l) => v >= 0 && l.indexOf(v) === k)) {
+        await page.locator('.agir .rumo').nth(i).click();
+        await quadros(page);
+        await espera(60);
+        const x = await medir();
+        abertas++;
+        if (x.cores >= 8 && x.vista >= c.w * 0.4) comCena++;
+        else ruins.push(`grupo ${g}, ação ${i}: cena ${Math.round(x.vista)} px, ${x.cores} cores`);
+        anotar(`grupo ${g}, ação ${i}`, x);
+        if ((await page.locator('.agir .opcao').count()) < 2) ruins.push(`grupo ${g}, ação ${i}: menos de duas opções`);
+        await page.getByRole('button', { name: 'Voltar' }).click();
+        await quadros(page);
+      }
+      await page.getByRole('button', { name: 'Voltar' }).click();
+      await quadros(page);
+    }
+    // Fazer uma: a folha fecha, a cena de cima vai ao lugar e o cartão do que se fez cabe inteiro, com o Seguir.
+    let fez = false;
+    for (let g = 0; g < grupos && !fez; g++) {
+      await page.locator('.agir .jeito').nth(g).click();
+      await quadros(page);
+      const n = await page.locator('.agir .rumo').count();
+      for (let i = 0; i < n && !fez; i++) {
+        await page.locator('.agir .rumo').nth(i).click();
+        await quadros(page);
+        const livre = page.locator('.agir .opcao:not([aria-disabled="true"])');
+        if (await livre.count()) {
+          await livre.first().click();
+          fez = true;
+        } else await page.getByRole('button', { name: 'Voltar' }).click();
+        await quadros(page);
+      }
+      if (!fez) await page.getByRole('button', { name: 'Voltar' }).click();
+    }
+    if (!fez) ruins.push('nenhuma ação estava disponível');
+    else {
+      await page.waitForSelector('.cartao-evento.feito', { timeout: 5000 });
+      await espera(500);
+      const x = await page.evaluate(() => {
+        const cartao = document.querySelector('.cartao-evento.feito');
+        const botao = cartao.querySelector('.botao').getBoundingClientRect();
+        const texto = cartao.querySelector('.texto, p')?.getBoundingClientRect();
+        const cena = document.querySelector('.cena')?.getBoundingClientRect();
+        return { botao: botao.height, dentro: botao.bottom <= innerHeight + 1 && botao.top >= 0, texto: texto ? texto.top >= (cena?.bottom ?? 0) - 1 : false, cena: cena ? cena.height / innerHeight : 0, chips: cartao.querySelectorAll('.chip').length, lado: document.documentElement.scrollWidth - innerWidth, folha: Boolean(document.querySelector('.agir')) };
+      });
+      if (x.folha) ruins.push('a folha não fechou depois de fazer');
+      if (x.botao < 43.5 || !x.dentro) ruins.push(`feito: Seguir ${Math.round(x.botao)} px${x.dentro ? '' : ', fora da tela'}`);
+      if (x.chips < 1) ruins.push('feito: nenhum efeito à vista');
+      if (x.cena < 0.15) ruins.push(`feito: cena em ${Math.round(x.cena * 100)}% da tela`);
+      if (x.lado > 1) ruins.push(`feito: ${x.lado} px para o lado`);
+      await page.locator('.cartao-evento.feito .botao').click();
+      await espera(700);
+      await page.locator('.cartao-evento.feito .botao').click({ timeout: 800 }).catch(() => {});
+      await espera(200);
+      if (await page.locator('.cartao-evento.feito').count()) ruins.push('feito: o Seguir não fecha o cartão');
+    }
+    return { tipo: 'livres', ...c, rotulo: `livres ${rotulo(c)}`, erros, acoes, abertas, comCena, ruins };
+  } catch (e) {
+    ruins.push(`parou: ${String(e.message).split('\n')[0].slice(0, 120)}`);
+    return { tipo: 'livres', ...c, rotulo: `livres ${rotulo(c)}`, erros, acoes, abertas, comCena, ruins };
+  } finally {
+    await ctx.close();
+  }
+}
+
 /** Os doze momentos grandes (Carne e Osso, etapa 3), abertos pelo endereço: a tela inteira, a arte, a frase e o botão. */
 async function tarefaMomentos(browser, c) {
   const { ctx, page, erros } = await abrir(browser, c);
@@ -1538,6 +1653,7 @@ function planejar() {
     for (const folha of ['expansao', 'pais', 'bens']) for (const tema of ['dark', 'light']) for (const k of [1, 1.15, 1.45]) tarefa(1, `abas ${folha} k${k} ${tema}`, (b) => tarefaAbas(b, { save: 'grupo', folha, w: 360, h: 780, k, tema }));
     tarefa(1, 'voltar do sistema', (b) => tarefaVoltar(b, { save: 'real', w: 360, h: 780, k: 1, tema: 'dark' }));
     for (const [w, h] of [[360, 780], [390, 844]]) for (const k of w === 360 ? [1, 1.15, 1.45] : [1]) for (const tema of ['dark', 'light']) tarefa(1, `momentos ${w} k${k} ${tema}`, (b) => tarefaMomentos(b, { save: 'filhos', w, h, k, tema }));
+    for (const [w, h] of [[360, 780], [390, 844]]) for (const k of w === 360 ? [1, 1.15, 1.45] : [1]) for (const tema of ['dark', 'light']) tarefa(1, `livres ${w} k${k} ${tema}`, (b) => tarefaLivres(b, { save: 'filhos', w, h, k, tema }));
   }
   if (ativos.has('falhas')) tarefa(3, 'falhas tratadas', (b) => tarefaFalhas(b));
   for (const c of telas.values()) tarefa(1, rotulo(c), (b) => tarefaTela(b, c));
@@ -1801,6 +1917,9 @@ function avaliar(res) {
     criterio(9, 'Expansão, País e Dinheiro: abas que abrem', abas, (x) => x.abas, '≥', 4);
     criterio(9, 'Expansão, País e Dinheiro: elementos fora da largura, em toda aba (dois temas; 1,0, 1,15 e 1,45)', abas, (x) => x.fora.length, '≤', 0, { porque: (x) => x.fora.slice(0, 4).join(', ') });
     criterio(9, 'Expansão, País e Dinheiro: botões com menos de 44 px', abas, (x) => x.pequenos.length, '≤', 0, { porque: (x) => x.pequenos.slice(0, 4).join(', ') });
+    const liv = de('livres');
+    criterio(9, 'Ações livres: quatro grupos à vista, ≥ 30 ações ao alcance de uma vida de 28 anos, cada ação aberta com a cena dela', liv, (x) => (x.acoes >= 30 && x.comCena === x.abertas ? x.abertas : 0), '≥', 8);
+    criterio(9, 'Ações livres: nada sai da folha, botões ≥ 44 px, e o que se fez cabe na tela com o efeito e o Seguir', liv, (x) => x.ruins.length, '≤', 0, { porque: (x) => x.ruins.slice(0, 4).join('; ') });
     const mom = de('momentos');
     criterio(9, 'Momentos grandes: os doze abrem (360 × 780 em 1,0, 1,15 e 1,45 e 390 × 844; dois temas)', mom, (x) => x.abertos, '≥', 12);
     criterio(9, 'Momentos grandes: tela cheia, arte em ≥ 35% da altura, botão ≥ 44 px dentro da tela, nada cortado, fecha no toque', mom, (x) => x.ruins.length, '≤', 0, { porque: (x) => x.ruins.slice(0, 4).join('; ') });
