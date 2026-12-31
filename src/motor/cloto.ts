@@ -3,7 +3,7 @@
  * e quantas crianças não chegavam aos cinco anos são os do Brasil daquele ano (regras.ts, com a fonte), e a pobreza pesa
  * no berço. Tudo é a diferença até 2026: na vida que começa hoje, nada muda.
  */
-import { naSerie, classeDoPatrimonio, patrimonioTotal } from './campos.ts';
+import { naSerie, classeNoPais, patrimonioTotal } from './campos.ts';
 import { ehFilho, ehIrmao } from './constantes.ts';
 import { BERCO, FILHOS_POR_MULHER, MORTES_ATE_OS_CINCO, SABER } from './regras.ts';
 import type { Entidade, EstadoVida } from './tipos.ts';
@@ -23,7 +23,7 @@ export const riscoDoBerco = (ano: number, classe: number): number => Math.min(0.
 export function bercoNoAno(e: EstadoVida, papel: string, en: Entidade): number {
   const idade = e.ano - (en.nascimento ?? e.ano);
   if (e.ano >= SABER.comeco || idade < 1 || idade > 4 || !(ehFilho(papel) || ehIrmao(papel))) return 0;
-  const classe = ehIrmao(papel) ? (e.entidades['eu']!.n['classe_origem'] ?? 2) : classeDoPatrimonio(patrimonioTotal(e));
+  const classe = ehIrmao(papel) ? (e.entidades['eu']!.n['classe_origem'] ?? 2) : classeNoPais(e, patrimonioTotal(e));
   return riscoDoBerco(e.ano, classe) * (idade === 1 ? BERCO.primeiroAno : (1 - BERCO.primeiroAno) / 3);
 }
 

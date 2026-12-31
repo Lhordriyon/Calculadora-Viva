@@ -11,7 +11,7 @@
  * tempo longe esfriar o vínculo, anotam a falta e cuidam das vontades; um storylet com a pessoa é contato
  * (storylets.ts). Este módulo só lê.
  */
-import { classeDoPatrimonio, patrimonioTotal, quemE } from './campos.ts';
+import { classeNoPais, patrimonioTotal, quemE } from './campos.ts';
 import { ehFilho, ehIrmao, GOSTOS, papelBase, VISOES_RUINS, type Gosto, type Humor, type Visao } from './constantes.ts';
 import { IDADE_DA_CASA } from './regras.ts';
 import type { Entidade, Entrada, EstadoVida, Ocupacao } from './tipos.ts';
@@ -513,7 +513,7 @@ export function visoesDe(e: EstadoVida, id: string, en: Entidade): Opiniao[] {
 
   // O que todo mundo sabe, e o que só quem está perto sabe.
   const perto = convivem(e, id, en) || (en.n['vinculo'] ?? 0) >= 55 || papel === 'amor';
-  const classe = classeDoPatrimonio(patrimonioTotal(e));
+  const classe = classeNoPais(e, patrimonioTotal(e));
   const subiu = classe >= 5 && classe > (eu.n['classe_origem'] ?? 2);
   const famoso = (eu.n['fama'] ?? 0) >= 50;
   const escandalo = tem(eu, 'condenado') || tem(eu, 'corrupto');

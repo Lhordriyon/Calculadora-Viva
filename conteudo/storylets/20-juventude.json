@@ -855,7 +855,7 @@
     "trechos": {
       "da_vo": [
         { "se": { "avo.vivo": true }, "texto": "da vó {avo}, feito por você," },
-        { "se": { "avo.vivo": false }, "texto": "da receita da vó {avo}, que você guardou de cabeça," },
+        { "se": { "avo.vivo": false }, "texto": "da receita da vó {avo}, feito por você," },
         { "texto": "da vó, feito por você," }
       ],
       "confeitaria": [
@@ -877,7 +877,7 @@
             "felicidade": 8,
             "marcas": ["empreendedor", "empresa.sustenta"],
             "eu.setor": { "definir": "comercio" },
-            "abrirEmpresa": { "setor": "comercio", "valor": 40000 }
+            "abrirEmpresa": { "nome": "Confeitaria da Vó {avo}", "setor": "comercio", "valor": 40000 }
           }
         },
         "fracasso": {

@@ -809,7 +809,7 @@ export const ETAPAS_DO_ANO = [
     id: 'corpo',
     nome: 'o corpo e o humor de quem joga: idade, escola, marcas, dívida pesada, conforto',
     // As marcas (marcas.json) leem as qualidades de quem joga, todas.
-    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.rompido', 'pessoa.mora_longe', 'pessoa.em_repouso', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
+    le: ['lugar.nome', 'eu.*', ...PATRIMONIO, 'pais.pib', 'pais.populacao', 'bem.moradia', 'pais.educacao', 'pais.saude', 'lugar.exterior', 'lugar.pais_rico', 'pessoa.desempregado', 'pessoa.ausente', 'pessoa.rompido', 'pessoa.mora_longe', 'pessoa.em_repouso', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.nascimento'],
     escreve: ['eu.saude', 'eu.felicidade', 'eu.inteligencia', 'eu.aparencia', 'eu.sem_arriscar', 'agenda'],
   },
   {
@@ -953,7 +953,7 @@ export const ETAPAS_DO_ANO = [
     id: 'morte',
     nome: 'a morte: a do corpo e a da violência',
     // As causas de morte (mortes.json) leem as qualidades de quem joga e se quem elas citam ainda vive; a empresa sente a falta de quem mandava.
-    le: [...TERRA_AQUI, 'lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.epoca', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
+    le: [...TERRA_AQUI, 'lugar.exterior', 'lugar.pais_rico', 'eu.*', ...PATRIMONIO, 'pais.pib', 'pais.populacao', 'empresa.dependencia', 'empresa.demanda', 'empresa.nome', 'empresa.genero', 'empresa.holding', 'empresa.caixa', 'empresa.vivo', 'lugar.capital', 'pais.saude', 'pais.epoca', 'pais.violencia', 'pais.fr_*', 'pessoa.nome', 'pessoa.vivo'],
     escreve: ['eu.vivo', 'eu.morte', 'empresa.valor', 'empresa.demanda'],
   },
   {

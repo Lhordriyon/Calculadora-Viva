@@ -119,6 +119,8 @@ const Agendamento = z.strictObject({
 const AberturaEmpresa = z
   .strictObject({
     setor: id.optional(),
+    /** O nome, quando a cena já o disse ("Confeitaria da Vó {avo}", com {avo} e {sobrenome}); sem ele, sai do setor. */
+    nome: z.string().max(60).optional(),
     /** O setor de outro caminho ("ator.setor": o negócio da família). */
     copiarSetor: Caminho.optional(),
     /** A empresa nasce valendo isto: o valor que o trabalho criou, sem ninguém pagar. */

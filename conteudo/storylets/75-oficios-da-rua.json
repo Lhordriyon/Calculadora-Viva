@@ -346,7 +346,17 @@
     "onde": "qualquer",
     "apenasAgendado": true,
     "tensao": 2,
-    "texto": "No fim do turno, uma moça de uniforme novo pôs onze reais na sua mão, em moedas, contados. Faz {faz} que faltou esse dinheiro na esteira. “Era para o bebê lá de casa”, disse. “Ele está enorme.”",
+    "texto": "{onde} uma moça de uniforme novo pôs onze reais na sua mão, em moedas, contados. Faz {faz} que faltou esse dinheiro na esteira. “Era para o bebê lá de casa”, disse. “Ele está enorme.”",
+    "trechos": {
+      "onde": [
+        { "se": { "carreira": ["caixa"], "renda": { "min": 1 }, "semMarcas": ["aposentado"] }, "texto": "No fim do turno," },
+        { "texto": "Na calçada do mercado em que você trabalhou," }
+      ],
+      "seguinte": [
+        { "se": { "carreira": ["caixa"], "renda": { "min": 1 }, "semMarcas": ["aposentado"] }, "texto": "no caixa ao lado," },
+        { "texto": "na fila do mercado," }
+      ]
+    },
     "resumo": "recebeu de volta os onze reais da lata de leite",
     "escolhas": [
       {
@@ -366,7 +376,7 @@
         "resumo": "mandou passar adiante os onze reais",
         "costume": "presente",
         "resultado": {
-          "texto": "Na semana seguinte, no caixa ao lado, faltaram quatro reais a alguém. Você ouviu as moedas antes de ver a moça.",
+          "texto": "Na semana seguinte, {seguinte} faltaram quatro reais a alguém. Você ouviu as moedas antes de ver a moça.",
           "efeitos": {
             "felicidade": 6,
             "eu.popularidade": 3

@@ -16,7 +16,7 @@ import { ATIVOS, CURSOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from '
 import { sobrinhosDe } from './arvore.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { abrirContas } from './moeda.ts';
-import { beneficioDe, bensDe, classeDoPatrimonio, empresasDe, entradaDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
+import { beneficioDe, bensDe, classeNoPais, empresasDe, entradaDe, filhosDe, filhosVivos, parteNaEmpresa, parteNasEmpresas, patrimonioTotal, titulosDe, valorDosBens, valorDosTitulos, donaDe, refDaEmpresa } from './campos.ts';
 import { defDoBem } from './bens.ts';
 import { trabalhoDeQuemHerda } from './carreira.ts';
 import { financiamentoDe, idLivre } from './contratos.ts';
@@ -374,7 +374,7 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   const tracoNpc = c.tracos.get(comoPersonagem?.t['traco'] ?? '');
   const traco = c.tracosJogador.get(tracoNpc?.herdeiro ?? '') ?? c.mundo.tracosJogador[sortearIndice(e.rng, c.mundo.tracosJogador.map((t) => t.peso))]!;
   const patrimonioVelho = patrimonioTotal(antiga);
-  const classe = limitar(classeDoPatrimonio(Math.max(0, patrimonioVelho)), 0, c.mundo.classes.length - 1);
+  const classe = limitar(classeNoPais(antiga, Math.max(0, patrimonioVelho)), 0, c.mundo.classes.length - 1);
   // Com o tio ou a tia, o vínculo é o de quem se via nas festas de família.
   const vinculo = comoPersonagem?.n['vinculo'] ?? 45;
   eu.t['traco'] = traco.id;

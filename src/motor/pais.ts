@@ -20,7 +20,7 @@ import { desgasteDoPoder, oVotoDela } from './poder.ts';
 import { deLonge, moraFora } from './fora.ts';
 import { POLITICAS, type Fase, type Politica } from './constantes.ts';
 import { MOEDA } from './regras.ts';
-import { entradaQueDefiniu, classeDoPatrimonio, indicadoresDoPais, inimigoDe, patrimonioTotal } from './campos.ts';
+import { entradaQueDefiniu, classeNoPais, indicadoresDoPais, inimigoDe, patrimonioTotal } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { contexto } from './contexto.ts';
 import type { DefFase, DefGoverno, EfeitoDePolitica } from './esquema.ts';
@@ -991,7 +991,7 @@ export function bolsoDoPais(e: EstadoVida, c: Conteudo): Bolso {
 
 /** Quem é rico (classe 5 ou mais pelo patrimônio) tem plano de saúde, carro blindado e condomínio. */
 function rico(e: EstadoVida): boolean {
-  return classeDoPatrimonio(patrimonioTotal(e)) >= 5;
+  return classeNoPais(e, patrimonioTotal(e)) >= 5;
 }
 
 /** Quem mora fora: o posto de lá não é o SUS, e os homicídios por 100 mil são os de lá (leitura do jogo, não dado de cada país). */

@@ -294,6 +294,22 @@ export function causaDaRiqueza(e: EstadoVida, para: 'cima' | 'baixo', anos: numb
   return melhor?.id ?? null;
 }
 
+/**
+ * O que, sozinho e neste ano, fez passar a porta: sem ele, a riqueza ainda estaria na faixa de antes. A herança do pai aos
+ * 54 levou aos 10% mais ricos, e a linha agradecia ao emprego dos 25 (I-573). Conta a partir de um décimo do que se tem.
+ */
+function aGota(e: EstadoVida, faixa: number, riqueza: number): number | null {
+  const r = regua(e);
+  let melhor: { id: number; v: number } | null = null;
+  for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) {
+    const h = e.historico[i]!;
+    if (!contaUmPorque(h) || h.mudancas?.some((m) => m.c.startsWith('prm'))) continue;
+    const v = movimento(h, undefined).saldo;
+    if (v >= riqueza / 10 && (!melhor || v > melhor.v) && faixaPelaRiqueza(e, riqueza - v, r) < faixa) melhor = { id: h.id, v };
+  }
+  return melhor?.id ?? null;
+}
+
 // ---------------------------------------------------------------- o ano do lugar
 
 function bilionario(e: EstadoVida): string {
@@ -403,7 +419,7 @@ export function anoDoLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   // A volta se explica pelo que veio depois da queda: o negócio de 19 anos antes já tinha dado o que deu (I-490).
   const queda = voltou ? e.historico.findLast((h) => h.ref?.startsWith('lugar:caiu:')) : undefined;
   const anos = queda ? Math.max(1, e.ano - queda.ano) : voltou ? 8 : JANELA_DA_VIDA;
-  const causa = novo > atual && adulto ? causaDaRiqueza(e, 'cima', anos, Math.max(10_000, agora.riqueza * 0.05)) : null;
+  const causa = novo > atual && adulto ? aGota(e, novo, agora.riqueza) ?? causaDaRiqueza(e, 'cima', anos, Math.max(10_000, agora.riqueza * 0.05)) : null;
   if (novo > atual && adulto && (!voltou || (novo - atual >= 2 && causa !== null) || quedaContada(e, novo))) {
     const texto = voltou ? `Você voltou para ${ESTRATOS[novo]!.nome}.` : textoDaSubida(e, novo, agora);
     const marco = !voltou && novo >= ESTRATO_DE_MARCO;

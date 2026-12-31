@@ -10,7 +10,7 @@ import { anoDeLa } from './la-fora.ts';
 import { linhaDosBicos, regraDoPadrao, regraDoTrabalho } from './trabalho.ts';
 import { abrirSetores, anoDosSetores } from './negocio.ts';
 import { abrirContas, anoDaMoeda } from './moeda.ts';
-import { AMIGOS, ATRIBUTOS, FILHOS, type Ativo } from './constantes.ts';
+import { AMIGOS, ATRIBUTOS, FILHOS, IRMAOS, type Ativo } from './constantes.ts';
 import { mercadoDaDupla } from './valor.ts';
 import { parteNasEmpresas, parteQueCabe, patrimonioTotal } from './campos.ts';
 import { atende } from './condicoes.ts';
@@ -91,7 +91,7 @@ import {
 import { aleatorio, comRamo, criarRng, normal, sortear, sortearIndice } from './rng.ts';
 import { aplicarStorylet, apresentarStorylet, atoresPossiveis, elegivel, instanciaDe } from './storylets.ts';
 import { renderizar } from './texto.ts';
-import { VERSAO_ESTADO, type EstadoVida, type Genero, type MemoriaJogador, type Mudanca } from './tipos.ts';
+import { type Entidade, VERSAO_ESTADO, type EstadoVida, type Genero, type MemoriaJogador, type Mudanca } from './tipos.ts';
 
 export { escolher, chanceDeSucesso } from './storylets.ts';
 export { agir, acoesDisponiveis } from './acoes.ts';
@@ -124,6 +124,17 @@ function semServicoAoNascer(e: EstadoVida): string {
   const quem = (['mae', 'pai'] as const).map((id) => e.entidades[id]).filter((x) => x?.vivo && x.q['desempregado'] && !x.q['ausente'] && x.t['ocupacao']);
   if (quem.length === 0) return '';
   return quem.length === 2 ? ' Naquele mês, os dois estavam sem serviço.' : ` Naquele mês, ${quem[0]!.nome} estava sem serviço.`;
+}
+
+/** Os irmãos que já estavam em casa, e o gêmeo: sem isso, o mais velho aparecia aos nove anos, já de cama (I-573). */
+function quemJaEstava(e: EstadoVida): string {
+  const irmaos = IRMAOS.map((id) => e.entidades[id]).filter((x): x is Entidade => Boolean(x) && x!.vivo !== false);
+  const gemeo = irmaos.find((x) => x.q['gemeo']);
+  const velhos = irmaos.filter((x) => x !== gemeo);
+  const um = velhos[0];
+  const anos = um ? e.ano - (um.nascimento ?? e.ano) : 0;
+  const daCasa = !um ? '' : velhos.length > 1 ? ` Já estavam na fila do banheiro: ${velhos.slice(0, -1).map((x) => x.nome).join(', ')} e ${velhos.at(-1)!.nome}.` : ` ${um.nome}, de ${anos} ${anos === 1 ? 'ano' : 'anos'}, virou ${um.genero === 'f' ? 'a irmã mais velha' : 'o irmão mais velho'}.`;
+  return daCasa + (gemeo ? ` Minutos depois, veio ${gemeo.nome}: vocês são ${gemeo.genero === 'f' && e.entidades['eu']!.genero === 'f' ? 'gêmeas' : 'gêmeos'}.` : '');
 }
 
 /** Dois sobrenomes diferentes: "Nicolas Cavalcanti Cavalcanti" saía de um sorteio que não olhava para o outro (I-511). */
@@ -169,7 +180,7 @@ export function nascer(deHoje: Conteudo, op: OpcoesNascimento): EstadoVida {
     ano: op.ano,
     tipo: 'nascimento',
     causa: 'nascimento',
-    texto: renderizar(sortear(rng, textosDeNascimento(e, c)).texto, contexto(e)) + semServicoAoNascer(e),
+    texto: renderizar(sortear(rng, textosDeNascimento(e, c)).texto, contexto(e)) + semServicoAoNascer(e) + quemJaEstava(e),
   });
   // As contas do país (moeda.ts): o dinheiro da família sai do que circula, e a soma de tudo dá zero.
   abrirContas(e);

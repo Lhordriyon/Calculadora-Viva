@@ -8,13 +8,14 @@ import { FILHOS, IRMAOS } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import { decidir } from './decisao.ts';
 import { definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
+import { convivem } from './relacoes.ts';
 import type { Entidade, EstadoVida, Mudanca } from './tipos.ts';
 
 const GUARDA = 'guarda_o_domingo';
 const VEM = 'no_domingo';
 const TRADICAO = 'domingo_tradicao';
 const FAIXA = 'domingo_com_faixa';
-const CENA = { oferta: 'o_patrocinio_do_domingo', outro: 'quem_chamou_foi_outro', ultimo: 'o_ultimo_que_vinha' } as const;
+const CENA = { livre: 'o_domingo_livre', oferta: 'o_patrocinio_do_domingo', outro: 'quem_chamou_foi_outro', ultimo: 'o_ultimo_que_vinha' } as const;
 /** Quem pode vir, na ordem em que se chama. */
 const GENTE = ['amor', ...FILHOS, ...IRMAOS, 'amigo'] as const;
 const QUANTOS = 3;
@@ -25,6 +26,9 @@ const PARAR = { comum: 0.04, adolescente: 0.1, faixa: 0.08, magoa: 0.15 } as con
 /** Por ano: a chance de aparecer alguém querendo pagar, e a de outra pessoa chamar; e depois de quantos anos. */
 const OFERTA = { chance: 0.25, anos: 2 } as const;
 const OUTRO_CHAMA = { chance: 0.3, anos: 3 } as const;
+
+/** Por ano, com alguém em casa que gosta de você: a chance de um domingo sem nada marcado virar o que alguém quer repetir. */
+const PRIMEIRO = { chance: 0.02, de: 24, ate: 74, vinculo: 60 } as const;
 
 const podeVir = (e: EstadoVida, en: Entidade | undefined): en is Entidade =>
   Boolean(en) && en!.vivo !== false && idadeDe(e, en!) >= 5 && !['mora_longe', 'rompido', 'encerrou', 'ausente', 'em_repouso'].some((q) => en!.q[q]);
@@ -49,11 +53,20 @@ export function fecharDomingo(e: EstadoVida, reg: Mudanca[]): void {
   for (const q of [GUARDA, TRADICAO, FAIXA]) perder(e, reg, 'eu', q);
 }
 
+/** O primeiro domingo vem de casa: quem mora com você e gosta de você pede para repetir, uma vez na vida (I-561). */
+function oPrimeiroDomingo(e: EstadoVida, c: Conteudo, sorte: () => number): void {
+  if (e.idade < PRIMEIRO.de || e.idade > PRIMEIRO.ate || !c.porId.has(CENA.livre) || e.agenda.some((a) => a.evento === CENA.livre)) return;
+  if (Object.keys(e.vistos).some((k) => k.split('#')[0] === CENA.livre)) return;
+  const quem = (['filho', 'amor'] as const).find((id) => podeVir(e, e.entidades[id]) && idadeDe(e, e.entidades[id]!) >= 6 && convivem(e, id, e.entidades[id]!) && (e.entidades[id]!.n['vinculo'] ?? 0) >= PRIMEIRO.vinculo);
+  if (quem && sorte() < PRIMEIRO.chance) e.agenda.push({ evento: CENA.livre, ano: e.ano, origem: null, ator: quem });
+}
+
 /** O ano do domingo: faz bem, junta quem vem, e cada pessoa pode parar de vir. */
 export function anoDoDomingo(e: EstadoVida, c: Conteudo, sorte: () => number): void {
   const eu = e.entidades['eu']!;
   const guarda = eu.q[GUARDA];
-  if (!guarda || guarda.ano >= e.ano) return;
+  if (!guarda) return oPrimeiroDomingo(e, c, sorte);
+  if (guarda.ano >= e.ano) return;
   const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'domingo', texto: '', calada: true, ...(guarda.causa !== null ? { causas: [guarda.causa] } : {}) });
   const reg: Mudanca[] = [];
   const vinham = quemVem(e);

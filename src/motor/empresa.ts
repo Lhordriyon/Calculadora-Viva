@@ -277,7 +277,8 @@ export function abrirPorEfeito(e: EstadoVida, c: Conteudo, reg: Mudanca[], a: Ab
     origemDoCapital = de;
   }
   const setorValido = c.setores.has(setor) ? setor : 'comercio';
-  return fundar(e, c, reg, { setor: setorValido, valor, participacao: a.participacao, tracao: a.tracao, de: origemDoCapital }, origem, PRINCIPAL) ? valor : 0;
+  const nome = a.nome?.replaceAll('{avo}', e.entidades['avo']?.nome ?? '').replaceAll('{sobrenome}', e.sobrenome.split(' ').at(-1) ?? e.sobrenome).trim();
+  return fundar(e, c, reg, { setor: setorValido, valor, participacao: a.participacao, tracao: a.tracao, de: origemDoCapital }, origem, PRINCIPAL, nome) ? valor : 0;
 }
 
 /** O contrato grande, o escândalo, a crise do setor: a demanda (os clientes) e o valor andam juntos. */

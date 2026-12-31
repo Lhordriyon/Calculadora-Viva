@@ -25,6 +25,8 @@ O domingo passado não tinha nada marcado. Alguém perguntou se dava para repeti
 - **Recusar dinheiro não tira nada.** Uma loja pode oferecer R$ 6 mil para pôr uma faixa atrás de vocês. Sem a faixa, o domingo continua tão bom quanto era. Com ela, faz metade do bem.
 - **Vira tradição quando não depende de você.** Num domingo em que você está de cama, outra pessoa chama todo mundo. Só então o costume pode passar a quem herda.
 - **Acaba sem culpa.** Se a última pessoa para de vir, o combinado termina, e ninguém fica devendo.
+- **Rico é ter mais que os outros.** Com o país crescendo, quase toda vida terminava "muito rica". Agora a faixa olha o país daquele ano. O seu dinheiro é o mesmo; o lugar dele, não.
+- **O primeiro amor pode acabar.** Quem namora desde a escola às vezes quer descobrir quem é, e diz isso na sua cara.
 
 **O que não chegou:** um calendário para organizar a semana. É uma decisão só, e a vida segue.
 

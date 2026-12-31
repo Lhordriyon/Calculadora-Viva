@@ -1236,6 +1236,26 @@ export function classeDoPatrimonio(p: number): number {
   return LIMITES_CLASSE.findIndex((ate) => p < ate);
 }
 
+/** Quanto uma pessoa produz no país de hoje, diante da de 2026 (nunca menos que 1: antes disso, as faixas são as de 2026). */
+export function paisDianteDe2026(e: EstadoVida): number {
+  const n = e.entidades['pais']?.n;
+  if (!n?.['pib'] || !n['populacao']) return 1;
+  return Math.max(1, n['pib'] / n['populacao'] / (PAIS_EM_2026.pib / PAIS_EM_2026.populacao));
+}
+
+/** De bilhão para cima o nome diz a conta: quem tem um bilhão é bilionário em qualquer ano. */
+const CLASSE_DE_BILHAO = 6;
+
+/**
+ * A classe de um patrimônio no país do ano (I-571): ser rico é ter mais que os outros. Com as faixas paradas nos reais de
+ * 2026 e o país 2,4 vezes maior no fim da vida, mais da metade das vidas terminava "muito rica", ao lado de uma linha que
+ * dizia que ela estava na metade de cima do país (lugar.ts, que já olha o tamanho dele).
+ */
+export function classeNoPais(e: EstadoVida, patrimonio: number): number {
+  const classe = classeDoPatrimonio(patrimonio);
+  return classe >= CLASSE_DE_BILHAO ? classe : classeDoPatrimonio(patrimonio / paisDianteDe2026(e));
+}
+
 export function nomeDaClasse(i: number): string {
   return CLASSES[Math.max(0, Math.min(CLASSES.length - 1, i))]!;
 }
@@ -1318,7 +1338,7 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
       case 'investido':
         return investidoDe(en);
       case 'classe':
-        return classeDoPatrimonio(ent === 'eu' ? patrimonioTotal(e) : patrimonioDe(en));
+        return classeNoPais(e, ent === 'eu' ? patrimonioTotal(e) : patrimonioDe(en));
       case 'nome':
         return en.nome;
       case 'genero':

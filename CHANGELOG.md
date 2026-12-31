@@ -11,6 +11,9 @@ Um dia que não se vende (I-561).
 - **O domingo** (`domingo.ts`, `89-domingo.json`): descanso, esporte, arte ou voluntariado, pelo jeito de quem chamou; quem vem decide vir, e pode parar.
 - **A faixa:** recusar o patrocínio deixa o bem do ano igual; aceitar corta pela metade e afasta gente.
 - **A tradição:** exige que outra pessoa chame, e só então passa a quem herda e vinha.
+- **Rico em relação a quê** (`campos.ts › classeNoPais`, I-571): a classe usa o tamanho do país do ano, e não os reais de 2026. O patrimônio de ninguém muda; o nome da faixa, os serviços e as cenas que dependem dela, sim.
+- **O amor que começou cedo** (`decisao.ts`, I-572): quem namora desde a escola pode não querer tentar de novo, e diz por quê.
+- **Cinco causas certas** (I-573): o nome da confeitaria fica; a herança explica a faixa nova que ela trouxe; a moça do leite acha quem já se aposentou; e a primeira linha da vida apresenta os irmãos que já estavam em casa.
 
 ---
 

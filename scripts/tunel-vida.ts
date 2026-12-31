@@ -17,7 +17,7 @@ const CRESCIMENTO_MAX = 3;
 
 const CONTRA: ReadonlySet<string> = new Set(OFERTAS_CONTRA);
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA } from '../src/motor/diretoria.ts';
-import { classeDoPatrimonio, empresasDe, filhosDe, filhosVivos, indicadoresDoPais, nomeDaClasse, patrimonioTotal } from '../src/motor/campos.ts';
+import { classeNoPais, empresasDe, filhosDe, filhosVivos, indicadoresDoPais, nomeDaClasse, patrimonioTotal } from '../src/motor/campos.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import type { Conteudo } from '../src/motor/conteudo.ts';
 import { REF_SOUBE } from '../src/motor/segredos.ts';
@@ -1236,7 +1236,7 @@ export function medir(c: Conteudo, j: Jogada, estrategia: Estrategia): Vida {
       .filter(([, n]) => n > 0)
       .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0] ?? '-';
   const patrimonio = patrimonioTotal(e);
-  const destino = [nomeDaClasse(classeDoPatrimonio(patrimonio)), carreira, civil, principal, e.morte?.categoria ?? '?'].join('|');
+  const destino = [nomeDaClasse(classeNoPais(e, patrimonio)), carreira, civil, principal, e.morte?.categoria ?? '?'].join('|');
   const classeOrigem = eu.n['classe_origem'] ?? 0;
 
   let mudancasJogador = 0;

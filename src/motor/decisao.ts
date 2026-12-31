@@ -9,7 +9,7 @@
  * porquê da resposta é o motivo que mais pesou para o lado dela: vira o {porque} do texto e a primeira causa da
  * entrada (o livro fica sabendo que o empréstimo de hoje saiu do conserto do carro que você pagou aos 31).
  */
-import { entidadeDe, entreVoceE, lerCaminho } from './campos.ts';
+import { entidadeDe, entreVoceE, idadeDe, lerCaminho } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { Pedido, Visao } from './constantes.ts';
 import type { Efeitos } from './esquema.ts';
@@ -59,7 +59,8 @@ type TipoMotivo =
   | 'deve'
   | 'esperou'
   | 'te_deve'
-  | 'sabe';
+  | 'sabe'
+  | 'cedo';
 
 export interface Decisao {
   chance: number;
@@ -117,6 +118,9 @@ const CHANCE_MINIMA = 0.03;
 const CHANCE_MAXIMA = 0.97;
 /** O que mexe menos do que isto na conta não vira motivo. */
 const MOTIVO_MINIMO = 0.25;
+
+/** O namoro que começou antes de `comecou`: quanto pesa contra tentar de novo cada ano que falta para `adulto`. */
+const CEDO = { comecou: 20, adulto: 27, porAno: 0.45 } as const;
 
 function logistica(z: number): number {
   return 1 / (1 + Math.exp(-z));
@@ -191,6 +195,12 @@ export function decidir(e: EstadoVida, c: Conteudo, id: string, pedido: Pedido, 
     if (!sg.sabem.includes(id)) continue;
     const quando = en.q[sabeDe(sg.def.id)]?.causa;
     somar({ tipo: 'sabe', peso: -sg.def.gravidade / PESO_DO_SEGREDO, segredo: sg.def.de, ...(quando !== null && quando !== undefined ? { entrada: quando } : {}) });
+  }
+  // O amor que começou na escola responde pela idade que tem: quem ainda não sabe quem é quer descobrir (I-572).
+  const comeco = id === 'amor' && pedido === 'chance' ? e.entidades['eu']!.q['namoro'] : undefined;
+  if (comeco && comeco.idade < CEDO.comecou && !e.entidades['eu']!.q['casado'] && !e.entidades['eu']!.q['pai_mae']) {
+    const falta = CEDO.adulto - Math.min(e.idade, idadeDe(e, en));
+    if (falta > 0) somar({ tipo: 'cedo', peso: -CEDO.porAno * falta, ...(comeco.causa !== null ? { entrada: comeco.causa } : {}) });
   }
   if (pedido === 'pagar' && valor === undefined && entre.teDeve > 0) valor = entre.teDeve;
   // Quem não tem não dá: o dinheiro que falta fecha a porta, por mais que a pessoa queira.
@@ -366,6 +376,9 @@ export function porqueDaResposta(e: EstadoVida, c: Conteudo, id: string, pedido:
       break;
     case 'te_deve':
       texto = 'porque ainda está te devendo';
+      break;
+    case 'cedo':
+      texto = 'porque vocês começaram cedo, e quer descobrir quem é por conta própria';
       break;
     case 'sabe':
       texto = `porque sabe ${m.segredo ?? 'do que você esconde'}`;

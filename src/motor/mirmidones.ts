@@ -2,7 +2,7 @@
  * Mirmídones: as outras pessoas vivem sob as mesmas regras de quem joga. A epidemia da região, a época, o posto de
  * saúde e o aperto pesam no corpo da mãe, do irmão e do amigo pela mesma conta que pesam no seu, com o bolso de cada um.
  */
-import { classeDoPatrimonio } from './campos.ts';
+import { classeNoPais } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import { corpoNaEra, vagasNaEra } from './eras.ts';
 import { moraFora } from './fora.ts';
@@ -20,7 +20,7 @@ export const riscoDaEpidemia = (e: EstadoVida, en: Entidade): number =>
 
 /** O quanto o risco do corpo muda para esta pessoa: a época, o posto (para quem não tem plano) e a epidemia. */
 export function corpoDaPessoa(e: EstadoVida, en: Entidade): number {
-  const rica = classeDoPatrimonio(en.n['dinheiro'] ?? 0) >= 5;
+  const rica = classeNoPais(e, en.n['dinheiro'] ?? 0) >= 5;
   return corpoNaEra(e) * (rica ? 1 : postoDeSaude(e)) * riscoDaEpidemia(e, en);
 }
 

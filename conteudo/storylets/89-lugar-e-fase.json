@@ -19,7 +19,7 @@
             "renda": 24000,
             "felicidade": 4,
             "marcas": ["socio"],
-            "abrirEmpresa": { "setor": "servicos", "valor": 60000, "participacao": 0.5 }
+            "abrirEmpresa": { "nome": "Pousada {sobrenome}", "setor": "servicos", "valor": 60000, "participacao": 0.5 }
           }
         },
         "fracasso": {
