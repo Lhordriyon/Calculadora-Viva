@@ -272,7 +272,7 @@
         "resumo": "montou uma banda de garagem",
         "resultado": {
           "texto": "O primeiro ensaio foi tão alto que a vizinha ameaçou chamar a polícia. Para vocês, foi sucesso.",
-          "efeitos": { "felicidade": 5, "marcas": ["banda"] }
+          "efeitos": { "felicidade": 5, "marcas": ["banda"], "agendar": [{ "evento": "show_no_bar", "em": [6, 9] }] }
         }
       },
       {

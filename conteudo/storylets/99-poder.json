@@ -687,7 +687,7 @@
   },
   {
     "id": "o_bicho_herdeiro",
-    "peso": 810,
+    "peso": 15000,
     "idade": [25, 99],
     "condicoes": { "testamento": "pet", "pet.vivo": true, "marcas": ["caramelo"] },
     "texto": "O advogado liga, constrangido: para deixar tudo para {pet}, a lei pede um fundo, um tutor e um relatório anual sobre a ração.",
