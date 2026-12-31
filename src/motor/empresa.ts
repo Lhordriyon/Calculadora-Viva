@@ -39,13 +39,13 @@ import { fecharUnidadesDe, garantirUnidades, mudarCapacidade, moverUnidade, oper
 import { anoDasConcorrentes, caberNoMercado, mexerNaConcorrente, principalDe } from './concorrentes.ts';
 import { analiseDoCade, custoAdicionalDoAno } from './demonstracoes.ts';
 import { anoDosConselhos } from './governanca.ts';
-import { caixaAplicado } from './valor.ts';
+import { caixaAplicado, parteDaDupla } from './valor.ts';
 import { diluirPeloAporte, liberarParticipadas, mudarDona, refDaPessoa } from './societario.ts';
 import { exteriorNaEmpresa } from './diplomacia.ts';
 import { influenciaNegocios } from './influencia.ts';
 import { momentoDoPais, type Momento } from './pais.ts';
 import { faltaNaMao, naMao } from './bolso.ts';
-import { caixaSolto, valorDasFrentes, valorDasParticipacoes, caixaDeTesouraria, parteQueCabe, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
+import { caixaSolto, valorDasFrentes, valorDasParticipacoes, caixaDeTesouraria, todasAsEmpresas, donaDe, empresaDoRegistro, empresasDe, entidadeDe, refDaEmpresa, idadeDe, LUGARES_DE_EMPRESA, lerCaminho, parteNaEmpresa } from './campos.ts';
 import { frentesSairam, jaContou, oQueTemNasFrentes, passarFrentes } from './frentes.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
 import type { Ativo } from './constantes.ts';
@@ -678,7 +678,7 @@ export function alvoDaTracao(e: EstadoVida, c: Conteudo, emp: Entidade, carga = 
  * com a fundação como causa; se a que afunda não é a que quem joga toca, ela
  * vem para a mesa dele (é dela que o evento fala).
  */
-export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>, fecharServicos?: () => void, fracaoInicio = 0): void {
+export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: Mudanca[], mercado?: Partial<Record<Ativo, number>>, fecharServicos?: () => void, fracaoInicio = 0, livreParaADupla?: number): void {
   // Cada empresa sorteia do próprio ramo: comprar ou vender uma não muda a sorte das outras.
   const sorteio = raiz(e.rng);
   reorganizarGrupo(e, reg);
@@ -741,15 +741,14 @@ export function regraDaEmpresa(e: EstadoVida, c: Conteudo, fase: Momento, reg: M
     impostos -= liquido;
   }
   // Os conselhos com autonomia decidem o ano que vem, dentro do mandato que quem joga deu (governanca.ts).
-  anoDosConselhos(e, c, empresasDe(e), mercado, antecipadas);
+  anoDosConselhos(e, c, empresasDe(e), mercado, antecipadas, livreParaADupla);
   // O caixa parado perde para a inflação, como o dinheiro de quem joga (etapa 02): o que a dupla do valor deixou
   // aplicado, e que cabe no mercado, já rendeu acima dela. Sem isto, o caixa das empresas era um abrigo contra a inflação
   // que a conta de ninguém mais tinha, e a bancada achou caixa parado de cinco PIBs.
   const inflacao = (e.entidades['pais']?.n['inflacao'] ?? META_DE_INFLACAO) / 100;
   if (inflacao > 0) {
-    const cabe = parteQueCabe(e);
     for (const emp of todasAsEmpresas(e)) {
-      const parado = (emp.n['caixa'] ?? 0) - caixaAplicado(e, emp) * cabe - (carteira.get(emp) ?? 0);
+      const parado = (emp.n['caixa'] ?? 0) - caixaAplicado(e, emp) * parteDaDupla(e, emp, livreParaADupla) - (carteira.get(emp) ?? 0);
       if (parado >= 1) somar(e, reg, emp.id, 'caixa', -parado * (inflacao / (1 + inflacao)), 'inflacao', 'reavaliacao');
     }
   }

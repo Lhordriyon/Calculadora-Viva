@@ -12,6 +12,8 @@ Um fato tem fonte, versões e quem ouviu cada uma (I-556 a I-558).
 - **A recusa encerra:** quem disse não ao pedido de desculpas sai das ações de pedir perdão e de fazer as pazes. Se voltar, é a pessoa que procura.
 - **A crise do casamento** (I-556): fingir que está tudo bem traz `a_gaveta_vazia` de 2 a 4 anos depois, e na terapia quem decide é o par, pelo que há entre vocês, não uma moeda de 60%.
 - **O primeiro amor** (I-558): aos 16 e 17, a chance de alguém aparecer vai de 12% para 30% por ano. A mediana do primeiro namoro cai de 25 para 22 anos.
+- **O que ele empurrou** (I-567): o namoro da escola não tira ninguém da casa dos pais em silêncio, e o primeiro encontro cede um ano ao primeiro passo de um sonho. A chance do palco em até três anos vai de 59% para 72%.
+- **Um mercado só** (I-566): a carteira de quem joga e o caixa que a dupla do valor aplica dividem o mercado uma vez por ano; antes, somavam um pouco mais que ele.
 
 ---
 

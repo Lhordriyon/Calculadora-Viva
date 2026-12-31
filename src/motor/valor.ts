@@ -22,12 +22,12 @@
  * que pediu. A empresa que quem joga cuida de perto entra no caixa do grupo, mas não é vendida: quem a dirige é você.
  */
 import type { Conteudo } from './conteudo.ts';
-import type { Ativo } from './constantes.ts';
+import { ATIVOS, type Ativo } from './constantes.ts';
 import { lugarLivre, setoresDeEmpresa } from './empresa.ts';
 import { ofertaDe, precoDoSetor } from './negocio.ts';
 import { faseDe } from './pais.ts';
 import { aleatorio, criarRng, misturar } from './rng.ts';
-import { caixaSolto, donaDe, empresaDoRegistro, empresasDe, parteQueCabe, presoDe, refDaEmpresa } from './campos.ts';
+import { caixaSolto, capacidadeDoMercado, donaDe, empresaDoRegistro, empresasDe, parteQueCabe, presoDe, refDaEmpresa } from './campos.ts';
 import { aEmpresa } from './empresa.ts';
 import { motivoParaNaoOperarGrupo, operarGrupo, type OperacaoGrupo } from './grupo.ts';
 import { lancar, novaEntrada, somar } from './livro.ts';
@@ -123,6 +123,23 @@ export function caixaAplicado(e: EstadoVida, h: Entidade): number {
   return livre >= 100_000 ? livre : 0;
 }
 
+/**
+ * O que sobra do mercado para a dupla neste ano, medido na hora em que a carteira de quem joga rende: os dois bolsos do
+ * mesmo dono dividem um mercado só, e cada um calcular a sua parte num momento do ano somava mais que o mercado (I-566).
+ */
+export function mercadoDaDupla(e: EstadoVida): number | undefined {
+  if (!holdingDaDupla(e)) return undefined;
+  const n = e.entidades['eu']?.n ?? {};
+  const daCarteira = ATIVOS.reduce((v, a) => v + Math.max(0, n[a] ?? 0), 0);
+  return Math.max(0, capacidadeDoMercado(e) - parteQueCabe(e) * daCarteira);
+}
+
+/** A parte do caixa aplicado da holding que rende: a de sempre, sem passar do que a carteira deixou livre. */
+export function parteDaDupla(e: EstadoVida, h: Entidade, livre = Infinity): number {
+  const aplicado = caixaAplicado(e, h);
+  return aplicado > 0 ? Math.min(parteQueCabe(e), livre / aplicado) : 0;
+}
+
 function reservaDaHolding(e: EstadoVida, h: Entidade): number {
   return honorarioDaDupla(e, h) * 2 + presoDe(e, h);
 }
@@ -174,7 +191,7 @@ function lista(itens: string[]): string {
  * O ano da dupla (antes das diretorias, que se reportam a ela): o honorário, o caixa que sobe, a dívida quitada, o
  * negócio ruim vendido e o capital posto onde ele mais rende. Uma entrada do livro, com a contratação de causa.
  */
-export function anoDaDupla(e: EstadoVida, c: Conteudo, mercado?: Partial<Record<Ativo, number>>): void {
+export function anoDaDupla(e: EstadoVida, c: Conteudo, mercado?: Partial<Record<Ativo, number>>, livre?: number): void {
   const h = holdingDaDupla(e);
   if (!h || h.vivo === false) return;
   const entrada = novaEntrada(e, { tipo: 'dinheiro', causa: 'regra', ref: 'valor:decidiu', texto: '' });
@@ -246,7 +263,7 @@ export function anoDaDupla(e: EstadoVida, c: Conteudo, mercado?: Partial<Record<
     const emAcoes = fase === 'recessao' || fase === 'crise' ? CARTEIRA.acoesNaBaixa : CARTEIRA.acoesNoNormal;
     // O mercado tem tamanho (uma parte do PIB), e a holding o divide com a carteira de quem joga: acima do que ele
     // comporta, só a parte que cabe rende ou perde, e o resto fica parado em caixa (a mesma regra dos investimentos).
-    const cabe = parteQueCabe(e);
+    const cabe = parteDaDupla(e, h, livre);
     const dasAcoes = Math.round(aplicado * cabe * emAcoes * (mercado.acoes ?? 0));
     const doTesouro = Math.round(aplicado * cabe * (1 - emAcoes) * (mercado.renda_fixa ?? 0));
     const rendeu = dasAcoes + doTesouro;

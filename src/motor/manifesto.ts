@@ -727,7 +727,7 @@ export const ETAPAS_DO_ANO = [
       'pais.pib', 'pais.populacao', 'pais.crise', 'pais.recessao', 'eu.tesouraria_v', 'eu.prioridade_v', 'empresa.caixa', 'empresa.holding',
       'empresa.pais', 'empresa.receita', 'empresa.lucro', 'empresa.divida', 'empresa.receber_v', 'empresa.dupla_do_valor', 'empresa.vivo'],
     // A mesada sai do bolso do pai ou da mãe.
-    escreve: ['ano.fracaoInicio', 'ano.economia', 'ano.inflacao', ...BOLSO, 'ctr.*', 'pessoa.dinheiro'],
+    escreve: ['ano.fracaoInicio', 'ano.livreParaADupla', 'ano.economia', 'ano.inflacao', ...BOLSO, 'ctr.*', 'pessoa.dinheiro'],
   },
   {
     id: 'empresa',
@@ -784,7 +784,7 @@ export const ETAPAS_DO_ANO = [
     id: 'compromissos',
     nome: 'o que quem joga prometeu: a chave da casa, quem aprende, a noite que se deve e a noite do coral',
     // Quem chega ganha um nome que ninguém da vida tem: por isso ela lê os nomes de todo mundo.
-    le: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.ocupacao', 'eu.carreira', 'eu.renda', 'eu.mora_fora', 'eu.nome', 'lugar.nome', 'fora.nome', 'pais.nome', 'prm.nome', 'rec.nome', 'lote.nome', ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'bem.item', 'bem.vivo', 'pessoa.*'],
+    le: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.ocupacao', 'eu.carreira', 'eu.renda', 'eu.mora_fora', 'eu.nome', 'lugar.nome', 'fora.nome', 'pais.nome', 'prm.nome', 'rec.nome', 'lote.nome', 'tit.nome', ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'bem.item', 'bem.vivo', 'pessoa.*'],
     escreve: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.felicidade', 'pessoa.*'],
   },
   {

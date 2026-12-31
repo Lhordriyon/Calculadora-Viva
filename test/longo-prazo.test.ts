@@ -19,7 +19,9 @@ import { ganhar, lancar, novaEntrada } from '../src/motor/livro.ts';
 import { dinheiroDoMundo } from '../src/motor/moeda.ts';
 import { faseDoCrescimento, iniciarNumeros, momentoTipico, taxaDaPopulacao, tendenciaDe } from '../src/motor/pais.ts';
 import { criarPersonagem, novaEntidade } from '../src/motor/pessoas.ts';
+import { ATIVOS } from '../src/motor/constantes.ts';
 import { PAIS_EM_2026 } from '../src/motor/regras.ts';
+import { caixaAplicado, mercadoDaDupla, parteDaDupla } from '../src/motor/valor.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { morrer, nascer } from '../src/motor/vida.ts';
 
@@ -197,6 +199,21 @@ describe('o mercado tem o tamanho do PIB', () => {
     expect(e.entidades[holding]!.n['valor']).toBeCloseTo(e.entidades[holding]!.n['caixa']!, 0);
     for (const x of e.historico) expect(conferirContas(e, x), `${x.ref}`).toEqual([]);
     expect(conferirEstado(e, c)).toEqual([]);
+  });
+
+  it('o caixa que entra na holding no meio do ano não ganha um segundo mercado: fica com o que a carteira deixou (I-566)', () => {
+    const { e, holding } = comDupla(34);
+    const cabe = capacidadeDoMercado(e);
+    dar(e, 'eu', 'renda_fixa', cabe);
+    // Na hora em que a carteira rende, ela ocupa esta parte do mercado.
+    const daCarteira = parteQueCabe(e) * ATIVOS.reduce((v, a) => v + Math.max(0, e.entidades['eu']!.n[a] ?? 0), 0);
+    const livre = mercadoDaDupla(e)!;
+    expect(daCarteira + livre).toBeCloseTo(cabe, -3);
+    // Depois, a holding recebe um mercado inteiro em dividendos.
+    dar(e, holding, 'caixa', cabe);
+    const h = e.entidades[holding]!;
+    expect(parteDaDupla(e, h, livre) * caixaAplicado(e, h) + daCarteira).toBeLessThanOrEqual(cabe * 1.000001);
+    expect(parteQueCabe(e) * caixaAplicado(e, h) + daCarteira).toBeGreaterThan(cabe * 1.2);
   });
 
   it('o caixa parado de uma empresa perde a inflação do ano para o Banco Central', () => {

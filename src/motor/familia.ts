@@ -1033,9 +1033,10 @@ const FORTUNA_DA_CHAVE = 3_000_000;
 export function regraDaCasa(e: EstadoVida, c: Conteudo): void {
   const eu = e.entidades['eu']!;
   if (e.idade < 19 || eu.q['independente']) return;
+  // O namoro que vem da escola não põe ninguém para fora de casa em silêncio: até os 25, a conversa ainda vem (I-567).
   // Quem já criou filho ou divide a vida há anos com alguém não ouve "tem gente da sua idade que mora sozinha" (I-518).
   const namoro = eu.q['namoro'];
-  const propria = eu.q['casado'] ?? eu.q['casa_propria'] ?? (namoro && (eu.q['pai_mae'] || e.ano - namoro.ano >= ANOS_DE_CASA_JUNTOS) ? namoro : undefined);
+  const propria = eu.q['casado'] ?? eu.q['casa_propria'] ?? (namoro && (eu.q['pai_mae'] || (e.idade > IDADE_DA_CASA.certa && e.ano - namoro.ano >= ANOS_DE_CASA_JUNTOS)) ? namoro : undefined);
   if (propria || (e.idade > IDADE_DA_CASA.fim && !eu.q['mora_com_pais'])) {
     const entrada = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'regra:casa_sua', texto: '', calada: true });
     const reg: Mudanca[] = [];

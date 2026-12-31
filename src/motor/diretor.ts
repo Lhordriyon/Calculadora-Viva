@@ -344,8 +344,9 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   // 0b''. O sonho que alguém pôs na cabeça tem o primeiro passo dele logo (I-508): quem sonhou em ser estrela aos 16 ouvia o
   // microfone do bar aos 39, e um em cada três não ouvia nunca. Os outros passos vêm de três em três anos: quem
   // já tinha tudo para a volta ao mundo aos 58 recebia as passagens aos 73.
+  // Quem se apaixona aos 16 e sonha com o palco no mesmo ano tem os dois: o primeiro encontro espera um ano, uma vez só (I-567).
   const semPasso = sonhosSemPasso(e, c);
-  if (semPasso.length > 0 && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+  if (semPasso.length > 0 && e.agenda.every((a) => a.ano > e.ano || ((!DO_DIA.has(a.evento) || (a.evento === 'namoro' && atrasoDe(e, a) === 0)) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     const passo = candidatosDe(fila(daIdade, 'sonho', (s) => s.situacao === 'sonho').filter((s) => semPasso.some((id) => s.condicoes?.marcas?.includes(id))), e, memoria, 'diretor', () => true);
     if (passo.length > 0) return sortearPorSaliencia(e, passo);
   }
