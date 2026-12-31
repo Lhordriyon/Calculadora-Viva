@@ -140,7 +140,7 @@
         }
       ]
     },
-    "texto": "{ator} pôs uma mala na sala e a chave em cima da mesa. {motivo}{aviso} Pagou a metade deste mês e perguntou se ficou devendo. Não ficou. A partir do mês que vem, a outra metade custa {metade} por ano.",
+    "texto": "{ator} pôs uma mala na sala e a chave em cima da mesa. {motivo}{aviso} Pagou a metade deste mês e não ficou devendo. A outra metade, daqui para a frente, custa {metade} por ano.",
     "resumo": "viu {ator} sair da casa que vocês dividiam",
     "escolhas": [
       {
