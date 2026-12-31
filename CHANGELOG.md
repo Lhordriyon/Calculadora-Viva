@@ -10,8 +10,9 @@ O que se promete a uma pessoa, e o que é da casa (I-546 a I-551).
 
 - **O compromisso** (`compromissos.ts`, entidade `cmp`): a pessoa (o número que ela já tem), a casa, a entrada que o fez, o prazo e como acabou. Trocar de chefe não o transfere, quem ocupa a vaga não o herda, e ele só nasce da resposta registrada.
 - **A noite do coral** (`86-chave.json`, oito cenas): a conta dos minutos mora no motor e a tela a mostra; de 6 a 12 anos depois, uma de cinco cenas, conforme o que aconteceu com quem você ensinou ou não.
-- **A conversa de sair de casa** vem no ano dela (I-551): 67% → 79% das vidas a ouvem antes dos 32.
+- **A conversa de sair de casa** vem no ano dela (I-551): 38,0% → 51,4% das vidas da prova.
 - **O diretor separa as cenas por tipo uma vez só** (`diretor.ts › fila`, I-549): 5,6% menos conta por vida, em cinco rodadas alternadas, com as 150 vidas idênticas.
+- **A prova:** 10.000 vidas nas 11 etapas, na primeira. A noite do coral vem em 4,3% das vidas. Assinaturas 895 → 892 por mil e vidas com um ex em 20,4%: as duas metas seguem abertas, e a próxima versão cuida das causas (I-556). Toques 489,4 → 488,9; votos que elegem 21,8% → 22,2%.
 
 ---
 

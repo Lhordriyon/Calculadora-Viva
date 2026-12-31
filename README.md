@@ -25,9 +25,9 @@ A chave do trabalho está com você, e a sua mãe estreia no coral em quarenta m
 - **Quem pode dizer não, diz.** O colega aceita ou recusa pelo que há entre vocês. E, se alguém ainda não sabe fechar a casa, o jogo diz por quê.
 - **A promessa é da pessoa.** Trocar de chefe não apaga a noite que você deve ao colega. Pedir demissão leva a chave embora, mas não a dívida.
 - **O reencontro, anos depois, é o que aconteceu.** Quem você ensinou pode ter ficado, ido para o concorrente, mudado de cidade ou morrido. Se você não ensinou, a história é essa. Só pergunta do coral quem soube dele.
-- **Sair de casa voltou a ser uma conversa.** Uma vida em cada três deixava a casa dos pais sem ninguém comentar. Agora são duas em cada dez, em geral de quem casou ou comprou a própria casa antes.
+- **Sair de casa voltou a ser uma conversa.** Muita gente deixava a casa dos pais sem ninguém comentar. Na conta de 10.000 vidas, a conversa passou de 38% para 51% delas. Quem casa ou compra casa cedo continua saindo sem ela.
 
-**O que não chegou:** a noite do coral é para quem trabalha num lugar com porta para fechar, tem a mãe por perto e não tem carro. Aparece em uma de cada seis vidas.
+**O que não chegou:** a noite do coral é rara. Ela pede um trabalho com porta para fechar, a mãe por perto e nenhum carro, e veio em 4% das 10.000 vidas da prova. E os finais diferentes continuam no mesmo lugar: 892 em cada mil.
 
 **Para testar:** trabalhe numa loja, escola ou oficina, sem carro, com a mãe na mesma cidade.
 
