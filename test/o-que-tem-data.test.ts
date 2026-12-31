@@ -27,7 +27,8 @@ describe('o que tem data', () => {
     const doadas = ricas.map((e) => viu(e, 'a_doacao_em_vida')).filter((h) => h?.mudancas?.some((m) => m.c === 'eu.dinheiro' && (m.d ?? 0) > 0));
     expect(doadas.length).toBeGreaterThan(5);
     for (const h of doadas) {
-      const entrou = h!.mudancas!.filter((m) => m.c === 'eu.dinheiro').reduce((s, m) => s + (m.d ?? 0), 0);
+      // Só o que veio de quem doa: a dívida que o banco desconta na mesma entrada tem a contraparte dela.
+      const entrou = h!.mudancas!.filter((m) => m.c === 'eu.dinheiro' && m.p === h!.ator).reduce((s, m) => s + (m.d ?? 0), 0);
       const saiu = h!.mudancas!.filter((m) => m.c === `${h!.ator}.dinheiro`).reduce((s, m) => s + (m.d ?? 0), 0);
       expect(Math.abs(entrou + saiu)).toBeLessThan(1);
     }

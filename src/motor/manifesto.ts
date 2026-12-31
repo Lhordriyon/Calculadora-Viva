@@ -900,7 +900,7 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'amor',
     nome: 'o amor que aparece, o namoro que esfria, a hora de sair da casa dos pais e a do fundo da família',
-    le: [...PATRIMONIO, 'eu.classe_origem', 'pessoa.ausente', 'pessoa.dinheiro', 'pessoa.rompido', 'eu.independente', 'eu.mora_com_pais', 'eu.casa_propria', 'eu.renda', 'eu.paquera', 'eu.namoro', 'eu.casado', 'eu.aparencia', 'eu.traco', 'eu.pai_mae', 'eu.sem_filhos', 'eu.familia_completa', 'eu.filhos', 'eu.fila_adocao', 'eu.genero', 'pessoa.genero', 'pessoa.nascimento', 'pessoa.vinculo', 'pessoa.vivo'],
+    le: [...PATRIMONIO, 'eu.classe_origem', 'pessoa.ausente', 'pessoa.dinheiro', 'pessoa.rompido', 'eu.independente', 'eu.mora_com_pais', 'eu.casa_propria', 'eu.renda', 'eu.paquera', 'eu.namoro', 'eu.casado', 'eu.aparencia', 'eu.traco', 'eu.pai_mae', 'eu.sem_filhos', 'eu.familia_completa', 'eu.filhos', 'eu.fila_adocao', 'eu.genero', 'pessoa.genero', 'pessoa.nascimento', 'pessoa.vinculo', 'pessoa.vivo', 'pessoa.doente', 'pessoa.magoa', 'pessoa.quer_casar'],
     escreve: ['agenda', 'eu.independente', 'eu.mora_com_pais'],
   },
   { id: 'iniciativas', nome: 'o que os personagens resolvem fazer (o conteúdo)', le: ['*'], escreve: ['*'] },

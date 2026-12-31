@@ -50,7 +50,7 @@ export const O_QUE_APARECER = ['vendedor', 'garcom', 'cozinheiro', 'telemarketin
 /** Quem trabalha por conta: sem carteira assinada e sem chefe. */
 export const OFICIOS_POR_CONTA: ReadonlySet<string> = new Set(['entregador', 'motorista_app', 'jogador_futebol', 'cantor', 'ator', 'influenciador', 'modelo', 'escritor', 'atleta', 'feirante']);
 /** O cargo a partir do qual a profissão é um negócio próprio (dono de oficina, sócio do escritório): dali em diante, sem chefe. Um teste confere com mundo.json › carreiras. */
-export const CARGO_DE_DONO: Readonly<Record<string, number>> = { entregador: 2, motorista_app: 2, pedreiro: 3, cabeleireiro: 2, eletricista: 3, mecanico: 2, dentista: 1, advogado: 3, arquiteto: 2, contador: 2, analista_investimentos: 2, publicitario: 2, veterinario: 1, mecanico_de_baterias: 2, domestica: 3, caminhoneiro: 2, costureira: 3 };
+export const CARGO_DE_DONO: Readonly<Record<string, number>> = { entregador: 2, motorista_app: 2, pedreiro: 3, cabeleireiro: 2, eletricista: 3, mecanico: 2, dentista: 1, advogado: 3, arquiteto: 2, contador: 2, analista_investimentos: 2, publicitario: 2, veterinario: 1, mecanico_de_baterias: 2, domestica: 3, caminhoneiro: 2, costureira: 3, feirante: 2 };
 /** Quem contou o segredo, na revelação (segredos.ts): o texto chama essa pessoa de {fonte} ({fonte.quem}, {fonte:ele|ela}). */
 export const FONTE = 'fonte';
 
