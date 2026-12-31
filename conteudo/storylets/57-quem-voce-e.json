@@ -242,7 +242,7 @@
     "texto": "{ator} pediu um cachorro pela décima vez. [Prometeu que ia passear, dar comida e limpar a sujeira.|Fez um cartaz com desenho e assinatura.|Já escolheu o nome três vezes, e mudou nas três.]",
     "resumo": "{ator} pediu um bicho de estimação",
     "escolhas": [
-      {"texto": "Ir ao abrigo no sábado", "resumo": "levou {ator} ao abrigo para escolher um bicho", "condicoes": {"dinheiro": {"min": 250}}, "resultado": {"texto": "Vocês foram só olhar. Voltaram com {pet} no colo de {ator}, que não deixou mais ninguém segurar.", "efeitos": {"dinheiro": -250, "felicidade": 3, "ator.vinculo": 10, "personagens": ["pet"]}}},
+      {"texto": "Ir ao abrigo no sábado", "resumo": "levou {ator} ao abrigo para escolher um bicho", "condicoes": {"dinheiro": {"min": 250}}, "resultado": {"texto": "Vocês foram só olhar. Voltaram com {pet} no colo de {ator}, que não deixou mais ninguém segurar.", "efeitos": {"dinheiro": -250, "felicidade": 3, "ator.vinculo": 10, "personagens": ["pet"], "marcas": ["caramelo"]}}},
       {"texto": "Prometer para o ano que vem", "resumo": "prometeu um bicho a {ator} para o ano que vem", "resultado": {"texto": "{ator} fez você assinar um papel com a promessa e colou na geladeira, na altura dos seus olhos.", "efeitos": {"marcas": ["ator.quer_um_bicho"]}}},
       {"texto": "Dizer que não e explicar por quê", "resumo": "disse a {ator} que não dava para ter um bicho", "resultado": {"texto": "Você falou do espaço, dos horários e de quem ia limpar. {ator} ouviu até o fim e disse que era injusto. Na quinta, já pedia um peixe.", "efeitos": {"ator.vinculo": -2, "felicidade": -1}}}
     ]
@@ -258,7 +258,7 @@
     "condicoes": { "marcas": ["ator.quer_um_bicho"], "dinheiro": { "min": 250 } },
     "texto": "Vocês voltaram do abrigo com {pet}, [que fez xixi no tapete no primeiro minuto|que dormiu no pé da cama de {ator} na primeira noite|que já chegou mandando na casa]. {ator} não cabia em si.",
     "resumo": "deu um bicho de estimação para {ator}",
-    "efeitos": { "dinheiro": -250, "felicidade": 3, "ator.vinculo": 10, "personagens": ["pet"], "removerMarcas": ["ator.quer_um_bicho"] }
+    "efeitos": { "dinheiro": -250, "felicidade": 3, "ator.vinculo": 10, "personagens": ["pet"], "marcas": ["caramelo"], "removerMarcas": ["ator.quer_um_bicho"] }
   },
   {
     "id": "vontade_casa_propria", "peso": 240,
