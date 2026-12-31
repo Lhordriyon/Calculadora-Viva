@@ -13,6 +13,8 @@ Cada pessoa da casa responde por si (I-560).
 - **A prévia da mudança** (`Cidade.tsx`): mostra quem não vai e por quê.
 - **A lojinha não tem gerente de operações** (I-569): a cena da fila de pedidos fala do tamanho do negócio que você tem.
 
+Na prova de 10.000 vidas, a conversa da porta aparece em 11,8% das vidas, a casa própria de quem mora com você em 3,3% e a mala na sala em 2,1%. Vidas com um ex: 21,8% → 21,7% (a meta é 25%). Finais distintos por mil: 900 → 898 (a meta é 918). Toques por vida: 488,3 → 489,0 (a meta é 480). Repetição na 20ª vida: 83,6% → 83,5%.
+
 ---
 
 ## O envelope da quadra · 31/12/2026
