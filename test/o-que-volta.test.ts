@@ -2,11 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import { conteudo as c } from '../src/conteudo.ts';
 import { chanceDeEntrar, defCarreira, largarEmprego, regraDaCarreira } from '../src/motor/carreira.ts';
-import { causasDe } from '../src/motor/condicoes.ts';
+import { atende, causasDe } from '../src/motor/condicoes.ts';
 import { aplicarEfeitos } from '../src/motor/efeitos.ts';
 import { operarTestamento } from '../src/motor/herdeiro.ts';
-import { definirTexto, lancar, novaEntrada } from '../src/motor/livro.ts';
+import { definirTexto, lancar, novaEntrada, somar } from '../src/motor/livro.ts';
 import { criarPersonagem } from '../src/motor/pessoas.ts';
+import type { Condicoes } from '../src/motor/esquema.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
@@ -148,5 +149,29 @@ describe('a língua de lá (I-532)', () => {
     delete eu.q['lingua_de_la'];
     lugar.q['fala_portugues'] = marca;
     expect(chanceDeEntrar(e, def)).toBeCloseTo(com, 5);
+  });
+});
+
+describe('a demissão escondida do par (I-533)', () => {
+  it('só cabe quando o namoro é mais velho que a demissão', () => {
+    const { e } = naVespera();
+    const cond = c.porId.get('o_cracha_na_mochila')!.condicoes!;
+    const eu = e.entidades['eu']!;
+    criarPersonagem(e, c, 'amor', []);
+    const so = { 'eu.anos_parado': (cond as Record<string, unknown>)['eu.anos_parado'], marcaHa: cond.marcaHa } as Condicoes;
+    const demitir = (): void => {
+      const reg: Mudanca[] = [];
+      const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'teste', texto: 'Perdeu o emprego.', resumo: 'perdeu o emprego' });
+      somar(e, reg, 'eu', 'renda', -eu.n['renda']!);
+      lancar(e, h, reg);
+    };
+    demitir();
+    eu.q['namoro'] = { v: 1, ano: e.ano - 5, idade: e.idade - 5, causa: 0 };
+    expect(atende(so, e)).toBe(true);
+    eu.q['namoro'] = { v: 1, ano: e.ano, idade: e.idade, causa: 0 };
+    expect(atende(so, e)).toBe(false);
+    eu.q['namoro'] = { v: 1, ano: e.ano - 5, idade: e.idade - 5, causa: 0 };
+    e.ano += 4;
+    expect(atende(so, e)).toBe(false);
   });
 });

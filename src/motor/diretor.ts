@@ -10,7 +10,7 @@
  * Um storylet com escolha por ano (o toque é do jogador); agendados e marcos
  * passam na frente; personagens que agem entram na disputa.
  */
-import { comEstadoParado, entradaDe, lerCaminho } from './campos.ts';
+import { anosParado, comEstadoParado, entradaDe, lerCaminho } from './campos.ts';
 import { causasDe, clausulas, idadeDaCausaMaisRecente } from './condicoes.ts';
 import { respostaDaSucessao } from './sucessao.ts';
 import type { Conteudo } from './conteudo.ts';
@@ -236,11 +236,6 @@ const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 
 const URNAS: ReadonlySet<string> = new Set(['primeiro_voto', 'eleicao_geral', 'eleicao_das_bandeiras']);
 const daUrnaNacional = (s: Storylet): boolean => URNAS.has(s.id);
 
-/** Há quantos anos quem joga perdeu o último salário (ou saiu da escola sem achar um). */
-function anosParado(e: EstadoVida): number {
-  const h = e.historico.findLast((x) => x.mudancas?.some((m) => (m.c === 'eu.renda' && (m.d ?? 0) < -6000) || (m.c === 'eu.cursando' && m.q === -1)));
-  return h ? e.ano - h.ano : e.idade - 18;
-}
 const PARADO_HA_MUITO = 3;
 
 /** O dia a dia de quem tem empresa e de quem tem fortuna: vem depois da situação dura, e não a adia (I-450). */

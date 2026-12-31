@@ -519,5 +519,6 @@ A história de um país usa `"onde": "fora"` com `"lugar.uf": ["Paraguai", "Urug
 - **`emprego: "da_area"`** (efeito) dá a primeira vaga do curso. **`eu.na_area`** diz se quem se formou trabalha no que estudou, e **`eu.tem_chefe`**, se vive de salário.
 - **O curso `saude` é uma área:** o diploma abre enfermagem, consultório, clínica e veterinária, e a vaga diz a profissão. A medicina tem a marca `medicina`.
 - **`ator.plano_ha`:** há quantos anos a pessoa está no plano dela. No plano, `deu` aceita entradas `{ ate, texto }`, para o que saiu rápido e o que demorou.
+- **`eu.anos_parado`:** há quantos anos quem joga está sem salário (0 para quem tem um). A cena da demissão pede que ela seja recente e, com o par, que o namoro seja mais velho que ela.
 - **`nemComecou`** (em `mundo.json › projetos`): o fim do sonho que nunca teve uma etapa feita.
 - **`mundo.json › fases › longe`:** a notícia do Brasil contada a quem mora fora.

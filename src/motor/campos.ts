@@ -80,6 +80,8 @@ const PESSOA: Record<string, DefCampo> = {
   anos_da_partida: { tipo: 'num', sistema: 'relacoes', derivado: true },
   /** Há quantos anos acabou o último plano da pessoa, dando certo ou não (99 se faz mais de três, ou nunca teve). */
   plano_ha: { tipo: 'num', sistema: 'relacoes', derivado: true },
+  /** Há quantos anos quem joga está sem salário (0 para quem tem um). */
+  anos_parado: { tipo: 'num', sistema: 'carreira', derivado: true },
   /** O que a pessoa ama (GOSTOS), tirado do nome e do nascimento: o presente certo, o programa junto. */
   gosto: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** O papel da pessoa, sem o número (a mãe, o irmão, o amigo): a frase que só serve para um deles. */
@@ -1171,6 +1173,12 @@ export function quemE(id: string, en: Entidade): string {
   return en.nome;
 }
 
+/** Há quantos anos quem joga perdeu o último salário (ou saiu da escola sem achar um). */
+export function anosParado(e: EstadoVida): number {
+  const h = e.historico.findLast((x) => x.mudancas?.some((m) => (m.c === 'eu.renda' && (m.d ?? 0) < -6000) || (m.c === 'eu.cursando' && m.q === -1)));
+  return h ? e.ano - h.ano : e.idade - 18;
+}
+
 /** Quem mora longe porque foi embora daqui (e não porque você foi): conhece a cidade, e vem ver o que sobrou dela. */
 function planoHa(e: EstadoVida, id: string): number {
   for (let i = e.historico.length - 1; i >= 0 && e.ano - e.historico[i]!.ano <= 3; i--) {
@@ -1326,6 +1334,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         return ent === 'eu' ? beneficioDe(en, e.idade, mediaDosSalarios(e)) / 12 : undefined;
       case 'heranca':
         return ent === 'eu' ? herancaRecente(e, en) : undefined;
+      case 'anos_parado':
+        return ent === 'eu' ? ((en.n['renda'] ?? 0) > 0 ? 0 : anosParado(e)) : undefined;
       case 'plano_ha':
         return planoHa(e, ent);
       case 'anos_da_partida':
