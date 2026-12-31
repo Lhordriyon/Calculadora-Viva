@@ -6,11 +6,11 @@
     "tensao": 2,
     "ator": ["colega"],
     "condicoes": { "marcas": ["tem_a_chave"], "mae.vivo": true, "aprendiz.vivo": true },
-    "texto": "A chave do trabalho está no seu bolso, e em 40 minutos {mae.quem} estreia no coral. Fechar sozinh{o|a} leva 25; de lá são 22 de ônibus ou 12 de táxi. {ator} já veste o casaco. {aprendiz}, que entrou faz dois meses, pergunta para que serve cada chave.",
+    "texto": "A chave do trabalho está no seu bolso, e em 40 minutos {mae.quem} estreia no coral. Fechar leva 25; depois, 22 de ônibus ou 12 de táxi. {ator} já veste o casaco. {aprendiz}, que chegou há dois meses, pergunta para que serve cada chave.",
     "resumo": "ficou com a chave do trabalho na noite do coral",
     "escolhas": [
       {
-        "texto": "Fechar e ir de táxi, R$ 18 a mais",
+        "texto": "Fechar e ir de táxi (R$ 18)",
         "resumo": "fechou o trabalho e foi de táxi à estreia no coral",
         "costume": "presente",
         "resultado": {
