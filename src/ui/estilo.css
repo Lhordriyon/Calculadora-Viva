@@ -3505,20 +3505,20 @@ button {
 .momento-texto .botao {
   min-height: 48px;
 }
-.m-morte .momento-texto,
-.m-luto .momento-texto {
+.momento[data-momento='morte'] .momento-texto,
+.momento[data-momento='luto'] .momento-texto {
   border-top-color: #aeaaba;
 }
-.m-morte .momento-fala h2,
-.m-luto .momento-fala h2 {
+.momento[data-momento='morte'] .momento-fala h2,
+.momento[data-momento='luto'] .momento-fala h2 {
   color: #dcd9dc;
 }
-.m-prisao .momento-texto,
-.m-falencia .momento-texto {
+.momento[data-momento='prisao'] .momento-texto,
+.momento[data-momento='falencia'] .momento-texto {
   border-top-color: #cc3a40;
 }
-.m-prisao .momento-fala h2,
-.m-falencia .momento-fala h2 {
+.momento[data-momento='prisao'] .momento-fala h2,
+.momento[data-momento='falencia'] .momento-fala h2 {
   color: #f0705a;
 }
 @keyframes momento-entra {

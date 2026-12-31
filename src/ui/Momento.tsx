@@ -92,7 +92,7 @@ export function TelaDoMomento({ momento, vida, conteudo, aoFechar }: { momento: 
     return q;
   }, [momento, elenco]);
   return (
-    <div class={`momento m-${momento.id}`} role="dialog" aria-modal="true" aria-labelledby="titulo-momento">
+    <div class="momento" data-momento={momento.id} role="dialog" aria-modal="true" aria-labelledby="titulo-momento">
       <div class="momento-cena">
         <Desenho w={200} h={ALTURA_DO_MOMENTO} tamanho={largura * 1.25} desenhar={desenhar} passo={125} />
       </div>
