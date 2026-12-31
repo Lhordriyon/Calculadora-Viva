@@ -223,6 +223,8 @@ const DO_DIA: ReadonlySet<string> = new Set(['namoro', 'o_ano_sabatico_acabou', 
   'a_ultima_prova_da_noite',
   // O advogado liga no ano seguinte ao do testamento, e o bicho não vive muito (I-509).
   'o_bicho_herdeiro',
+  // A conversa de sair de casa é de quem ainda mora nela: na fila, uma vida em cada cinco se casava ou passava dos 30 antes de ouvi-la (I-551).
+  'sair_de_casa', 'a_chave_no_criado_mudo',
   // O fundo que existe desde o nascimento abre aos 21 (familia.ts › regraDoFundo).
   'fundo_da_familia',
   // A nave que alguém pagou parte no dia: de cada cinco lançamentos, dois ficavam na fila até a morte de quem pagou (I-507).

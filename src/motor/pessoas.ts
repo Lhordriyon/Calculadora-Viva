@@ -6,7 +6,7 @@ import type { Conteudo } from './conteudo.ts';
 import { EXES, FILHOS, IRMAOS, ehAmigo, ehEx, ehFilho, ehIrmao, type PapelQueChega } from './constantes.ts';
 import { anosDaMarca, quemE } from './campos.ts';
 import { movimentar } from './economia.ts';
-import { ganhar, perder, somar, somarRepartido } from './livro.ts';
+import { definirNumero, ganhar, perder, somar, somarRepartido } from './livro.ts';
 import { quemEraQuemMudou } from './relacoes.ts';
 import { aoMorrerQuemReina } from './sucessao.ts';
 import { ANOS_REMORSO, ANOS_UNIAO, MAGOA_REMORSO } from './regras.ts';
@@ -127,6 +127,8 @@ function virarDaFamilia(e: EstadoVida, de: string, para: string, reg: Mudanca[])
     partir(e, para, reg);
   }
   moverPessoa(e, de, para, reg);
+  // Quem vem do trabalho sem corpo contado (quem aprendeu a fechar a casa) ganha o de gente da idade: daqui em diante, ele anda.
+  if (e.entidades[para] && e.entidades[para]!.n['saude'] === undefined) definirNumero(e, reg, para, 'saude', 76);
 }
 
 /**

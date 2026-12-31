@@ -226,8 +226,8 @@ describe('a pessoa de quem se fala é a que se viveu (I-391)', () => {
 
 describe('o que toda vida lia cede a vez (I-392)', () => {
   it('quem leu a máquina nova na vida passada fica com a linha, e o ano é de outra história', () => {
-    const marcada = (memoria: ReturnType<typeof novaMemoria>): string | undefined => {
-      const e = ate(11, 30);
+    const marcada = (memoria: ReturnType<typeof novaMemoria>, semente: number): string | undefined => {
+      const e = ate(semente, 30);
       // Três anos depois da última história: a fila não está devendo a vez, e não é ano de eleição.
       e.ano += 3;
       e.idade += 3;
@@ -237,10 +237,12 @@ describe('o que toda vida lia cede a vez (I-392)', () => {
       e.agenda = [{ evento: 'a_maquina_da_sala', ano: e.ano, origem: null }];
       return escolherDoAno(e, c, memoria, [])?.s.id;
     };
-    expect(marcada(novaMemoria())).toBe('a_maquina_da_sala');
+    // Uma vida em que a máquina é a história do ano para quem nunca a leu (noutras, uma cena rara ou a do mundo passa na frente).
+    const semente = Array.from({ length: 30 }, (_, i) => 11 + i).find((s) => marcada(novaMemoria(), s) === 'a_maquina_da_sala');
+    expect(semente).toBeDefined();
     const memoria = novaMemoria();
     memoria.recencia['a_maquina_da_sala'] = 1;
-    expect(marcada(memoria)).not.toBe('a_maquina_da_sala');
+    expect(marcada(memoria, semente!)).not.toBe('a_maquina_da_sala');
   });
 });
 

@@ -180,6 +180,8 @@ function aNoiteDoCoral(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   if (!e.entidades['aprendiz']) {
     const ela = pessoaDoTrabalho(e, c, 'aprendiz', eu.t['ocupacao'] ?? '');
     ela.nascimento = e.ano - inteiro(e.rng, 18, 21);
+    // O corpo dela só conta quando ela passa a ser da sua vida (vira amiga); aqui, nenhuma decisão o lê.
+    delete ela.n['saude'];
     chegar(e, 'aprendiz', ela, reg);
   }
   e.agenda.push({ evento: CHAVE, ano: e.ano, origem: emprego, ator: 'colega' });

@@ -275,6 +275,7 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'colega.sabe_fechar',
   'aprendiz.destino',
   'aprendiz.faleceu',
+  'aprendiz.vinculo',
   // o país vivo: as estatísticas andam, governos se alternam na eleição e quem governa muda as políticas
   'pais.crescimento',
   'pais.desemprego',
@@ -764,7 +765,8 @@ export const ETAPAS_DO_ANO = [
   {
     id: 'compromissos',
     nome: 'o que quem joga prometeu: a chave da casa, quem aprende, a noite que se deve e a noite do coral',
-    le: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.ocupacao', 'eu.carreira', 'eu.renda', 'eu.mora_fora', 'lugar.nome', 'bem.item', 'pessoa.*'],
+    // Quem chega ganha um nome que ninguém da vida tem: por isso ela lê os nomes de todo mundo.
+    le: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.ocupacao', 'eu.carreira', 'eu.renda', 'eu.mora_fora', 'eu.nome', 'lugar.nome', 'fora.nome', 'pais.nome', 'prm.nome', ...NOMES_DOS_MERCADOS, ...LADO_DE_LA, 'bem.item', 'bem.vivo', 'pessoa.*'],
     escreve: ['cmp.*', 'agenda', 'eu.tem_a_chave', 'eu.felicidade', 'pessoa.*'],
   },
   {
@@ -787,7 +789,8 @@ export const ETAPAS_DO_ANO = [
     // A morte de quem reinava (o pai ou a mãe de quem é príncipe ou herdeiro do Regime) agenda a sucessão (sucessao.ts).
     // O colega e o chefe vêm com o trabalho de quem joga (a ocupação, a renda, o negócio, o cargo), e quem chega ganha um
     // nome que ninguém da vida tem.
-    le: ['eu.criado_pela_vo', 'eu.amor_tardio', 'eu.avo_coruja', 'eu.amigo_de_infancia', 'eu.mora_fora', 'eu.carreira', 'eu.nivel', 'eu.clt', 'eu.servidor', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
+    // Quem deve uma noite ao colega não o perde com o emprego (compromissos.ts).
+    le: ['cmp.com', 'eu.criado_pela_vo', 'eu.amor_tardio', 'eu.avo_coruja', 'eu.amigo_de_infancia', 'eu.mora_fora', 'eu.carreira', 'eu.nivel', 'eu.clt', 'eu.servidor', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
       'ano.fase',
       'pessoa.*',
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)
@@ -860,8 +863,8 @@ export const ETAPAS_DO_ANO = [
     nome: 'a faculdade (notas, mensalidade, o último aviso) e a carreira: promoção, fama e o fim da carreira',
     // No cargo, a carreira para; com a coroa ou o Regime, ela fica para trás (o cargo vitalício vira o trabalho).
     // O chefe que gosta de quem joga promove mais; o sonho de virar estrela dá a garra no palco (bloco S1).
-    le: [...ESFERAS, 'eu.ficou_no_oficio', 'eu.notas', 'eu.ano_sabatico', 'eu.cursando', 'eu.curso', 'eu.formado', 'eu.tecnico_*', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular', 'eu.bolsa_integral', 'eu.faculdade_da_familia', 'pessoa.dinheiro', 'pessoa.ausente', 'lugar.exterior', ...BOLSO, 'ctr.*', 'eu.nome_sujo', 'agenda', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
-    escreve: ['eu.ano_sabatico', 'eu.ficou_no_oficio', ...BOLSO, 'ctr.*', 'agenda', 'eu.notas', 'eu.particular', 'eu.faculdade_da_familia', 'pessoa.dinheiro', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor'],
+    le: [...ESFERAS, 'eu.ficou_no_oficio', 'eu.notas', 'eu.ano_sabatico', 'eu.cursando', 'eu.curso', 'eu.formado', 'eu.tecnico_*', 'eu.bom_estagio', 'eu.colou_na_faculdade', 'eu.particular', 'eu.bolsa_integral', 'eu.faculdade_da_familia', 'pessoa.dinheiro', 'pessoa.ausente', 'lugar.exterior', ...BOLSO, 'ctr.*', 'eu.nome_sujo', 'agenda', 'eu.nome_no_oficio', 'eu.tem_a_chave', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor', 'eu.aposentado', 'eu.genero', 'eu.saude', 'eu.inteligencia', 'eu.aparencia', 'eu.cargo', 'eu.projeto_estrela', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...POLITICAS_DO_PAIS],
+    escreve: ['eu.ano_sabatico', 'eu.ficou_no_oficio', 'eu.tem_a_chave', ...BOLSO, 'ctr.*', 'agenda', 'eu.notas', 'eu.particular', 'eu.faculdade_da_familia', 'pessoa.dinheiro', 'eu.nome_no_oficio', 'eu.carreira', 'eu.nivel', 'eu.ocupacao', 'eu.fama', 'eu.renda', 'eu.salario_em_dolar', 'eu.servidor', 'eu.setor'],
   },
   {
     id: 'poder',
