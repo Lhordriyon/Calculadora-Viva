@@ -26,6 +26,8 @@ Um fato tem fonte, versões e quem ouviu cada uma (I-556 a I-558).
 - **A história chega** (I-568): a do envelope aparecia em 0,5% das vidas da amostra e vai a 20%. E o fim do sonho do império deixa de citar a empresa que você já vendeu.
 - **Um mercado só** (I-566): a carteira de quem joga e o caixa que a dupla do valor aplica dividem o mercado uma vez por ano; antes, somavam um pouco mais que ele.
 
+Na prova de 10.000 vidas, a história do envelope aparece em 19,8% das vidas, o envelope que reaparece em 2,7% e a gaveta vazia em 1,7%. Vidas com um ex: 20,4% → 21,8% (a meta é 25%). Finais distintos por mil: 893 → 900 (a meta é 918). Toques por vida: 489,3 → 488,3 (a meta é 480). Repetição na 20ª vida: 84,0% → 83,6%.
+
 ---
 
 ## O par, o recurso e o voto · 31/12/2026

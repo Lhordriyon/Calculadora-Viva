@@ -34,6 +34,8 @@ A mala da sua mãe está na sala. O quarto está pronto. Falta ela querer.
 
 O dinheiro da vaquinha sumiu. Alguém no café diz que viu a sua colega com o envelope. Você não viu nada.
 
+A história do envelope aparece em cerca de uma vida em cada cinco.
+
 **O que chegou**
 
 - **O que você repassa tem dono.** Passar a história adiante, perguntar a ela antes ou dizer que não viu nada muda quem ainda fala com você no ano seguinte.
