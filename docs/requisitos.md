@@ -267,3 +267,5 @@ Decisões que o agente tomou sozinho, com o porquê. Valem como as do dono (`CLA
 | Pedir perdão de novo ajuda um pouco, em vez de atrapalhar | agente (31/12, I-538) | a chance caía de 38% para 4% na quarta tentativa |
 | O verbo com uma ação só age num toque, com o nome dela no botão, onde a frase cabe e não é um pedido a alguém | agente (31/12, I-539) | 24 toques por vida não escolhiam nada |
 | Quem recomeça em outra cidade desce um degrau com o salário dele; no palco sem patrão, a subida vale 0,85 | agente (31/12, I-542) | a renda do craque se multiplicava por onze a cada mudança |
+| O que se promete a alguém é da pessoa (o número dela), e a chave é da casa: quem sai devolve a chave e continua devendo; quem ocupa a vaga não herda promessa, confiança nem segredo | agente (31/12, I-547) | uma promessa ao "colega" passava para o próximo que ocupasse o papel |
+| A conversa de sair de casa vem no ano em que é marcada | agente (31/12, I-551) | uma vida em cada cinco casava ou passava dos 30 com ela na fila |

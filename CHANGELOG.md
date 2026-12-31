@@ -4,6 +4,17 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## A chave no seu bolso · 31/12/2026
+
+O que se promete a uma pessoa, e o que é da casa (I-546 a I-551).
+
+- **O compromisso** (`compromissos.ts`, entidade `cmp`): a pessoa (o número que ela já tem), a casa, a entrada que o fez, o prazo e como acabou. Trocar de chefe não o transfere, quem ocupa a vaga não o herda, e ele só nasce da resposta registrada.
+- **A noite do coral** (`86-chave.json`, oito cenas): a conta dos minutos mora no motor e a tela a mostra; de 6 a 12 anos depois, uma de cinco cenas, conforme o que aconteceu com quem você ensinou ou não.
+- **A conversa de sair de casa** vem no ano dela (I-551): 67% → 79% das vidas a ouvem antes dos 32.
+- **O diretor separa as cenas por tipo uma vez só** (`diretor.ts › fila`, I-549): 5,6% menos conta por vida, em cinco rodadas alternadas, com as 150 vidas idênticas.
+
+---
+
 ## Vidas mais diferentes · 31/12/2026
 
 Mais variedade com os motores que já existem (I-537 a I-541).

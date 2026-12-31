@@ -2,8 +2,8 @@
 
 [![CI e deploy](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/ci.yml)
 [![App Android](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml/badge.svg)](https://github.com/Lhordriyon/Calculadora-Viva/actions/workflows/android.yml)
-![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-Vidas%20mais%20diferentes-17716A)
-![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1696-2EA043)
+![Atualização](https://img.shields.io/badge/atualiza%C3%A7%C3%A3o-A%20chave%20no%20seu%20bolso-17716A)
+![Histórias](https://img.shields.io/badge/hist%C3%B3rias-1704-2EA043)
 ![Vidas testadas](https://img.shields.io/badge/t%C3%BAnel-10.000%20vidas%20por%20push-1F6FEB)
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B)
 
@@ -14,6 +14,22 @@
 **Instalar no Android:** toque no link acima pelo celular, abra o arquivo `Trajetoria.apk` quando o download terminar e confirme. Se o Android pedir, permita que o navegador instale apps ("fontes desconhecidas"). Para atualizar, baixe de novo e instale por cima: a vida salva continua. O APK é atualizado a cada versão aprovada pelos testes, depois de instalado por cima da anterior num Android emulado ([página da versão](https://github.com/Lhordriyon/Calculadora-Viva/releases/tag/android)).
 
 ---
+
+## A chave no seu bolso · 31/12/2026
+
+A chave do trabalho está com você, e a sua mãe estreia no coral em quarenta minutos. Fechar a porta leva vinte e cinco.
+
+**O que chegou**
+
+- **Uma noite com hora marcada.** Você pode correr de táxi, pedir que alguém feche no seu lugar ou ensinar quem acabou de chegar. O relógio está na tela: o que você escolhe decide se ouve a primeira música, só a última, ou o silêncio depois.
+- **Quem pode dizer não, diz.** O colega aceita ou recusa pelo que há entre vocês. E, se alguém ainda não sabe fechar a casa, o jogo diz por quê.
+- **A promessa é da pessoa.** Trocar de chefe não apaga a noite que você deve ao colega. Pedir demissão leva a chave embora, mas não a dívida.
+- **O reencontro, anos depois, é o que aconteceu.** Quem você ensinou pode ter ficado, ido para o concorrente, mudado de cidade ou morrido. Se você não ensinou, a história é essa. Só pergunta do coral quem soube dele.
+- **Sair de casa voltou a ser uma conversa.** Uma vida em cada três deixava a casa dos pais sem ninguém comentar. Agora são duas em cada dez, em geral de quem casou ou comprou a própria casa antes.
+
+**O que não chegou:** a noite do coral é para quem trabalha num lugar com porta para fechar, tem a mãe por perto e não tem carro. Aparece em uma de cada seis vidas.
+
+**Para testar:** trabalhe numa loja, escola ou oficina, sem carro, com a mãe na mesma cidade.
 
 ## Vidas mais diferentes · 31/12/2026
 
@@ -29,7 +45,6 @@ Contei como terminam as vidas do jogo. Muita gente namorava e quase ninguém cas
 - **Menos toque à toa.** Quando um botão só tem uma coisa para fazer, ele diz qual é e faz.
 - **Mais histórias que juntam peças da sua vida:** o que você fez, o que o mundo vive e o que alguém pede.
 - **Causas falsas consertadas.** O emprego que você perdeu aos 26 não explica mais o salário dos 40, e o paciente famoso do veterinário agora é um gato.
-
 - **Duas histórias que ninguém via.** Quem entra na banda da garagem agora chega ao show no bar, e a fábrica da Zona Franca aparece para quem mora no Amazonas.
 
 **O que não chegou:** as 64 profissões ainda não têm todas a mesma quantidade de história. E, na conta de 10.000 vidas, os finais diferentes não aumentaram: 895 em cada mil, contra 902 antes. O meio da vida mudou mais do que o fim.

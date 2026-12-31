@@ -298,29 +298,42 @@ function raraHaPouco(e: EstadoVida, c: Conteudo, anos: number = ENTRE_RARAS): bo
   return false;
 }
 
+/**
+ * As filas que dependem só do que a cena é (o tipo, o marco, a situação) saem uma vez por lista de idade (I-549): a mesma
+ * ordem, os mesmos pesos, o mesmo sorteio. A lista de cada idade é do conteúdo e não muda durante a vida.
+ */
+const filas = new WeakMap<readonly Storylet[], Map<string, Storylet[]>>();
+function fila(lista: Storylet[], nome: string, cabe: (s: Storylet) => boolean): Storylet[] {
+  let porNome = filas.get(lista);
+  if (!porNome) filas.set(lista, (porNome = new Map()));
+  let achada = porNome.get(nome);
+  if (!achada) porNome.set(nome, (achada = lista.filter(cabe)));
+  return achada;
+}
+
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
   // 0. Quem cumpriu os anos do curso se forma; quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
   //     agenda (metade dos formados levava seis anos, e um terço nunca a via). Acontece uma vez: o resto da fila atrasa um ano só.
   if (e.agenda.every((a) => a.ano > e.ano || esperaUmAno(e, c.porId.get(a.evento)))) {
-    const daProva = candidatosDe(daIdade.filter((s) => PROVAS.has(s.id)), e, memoria, 'diretor', () => true);
+    const daProva = candidatosDe(fila(daIdade, 'provas', (s) => PROVAS.has(s.id)), e, memoria, 'diretor', () => true);
     if (daProva.length > 0) return sortearPorSaliencia(e, daProva);
     // O primeiro voto cai num ano só dos quatro, e os oitenta, num ano só: o emprego e a cena da faculdade têm outros anos (I-439).
-    const doVoto = candidatosDe(daIdade.filter((s) => SO_NESTE_ANO.has(s.id)), e, memoria, 'diretor', () => true);
-    const doTrabalho = candidatosDe(daIdade.filter(doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
+    const doVoto = candidatosDe(fila(daIdade, 'ano', (s) => SO_NESTE_ANO.has(s.id)), e, memoria, 'diretor', () => true);
+    const doTrabalho = candidatosDe(fila(daIdade, 'trabalho', doPrimeiroTrabalho), e, memoria, 'diretor', () => true);
     // Quem já tem uma fortuna decide se trabalha antes de alguém lhe oferecer o primeiro emprego (I-496).
     const daFortuna = doTrabalho.find((x) => x.s.id === ANTES_DO_EMPREGO);
     if (daFortuna) return daFortuna;
     if (doTrabalho.some((x) => x.s.id !== 'primeiro_emprego')) return sortearPorSaliencia(e, doTrabalho);
     if (doVoto.length > 0) return doVoto[0]!;
     // A candidatura tem o ano dela (I-442): quem quer a urna só pode decidir quando há eleição.
-    const daUrna = candidatosDe(daIdade.filter((s) => s.situacao === 'urna'), e, memoria, 'diretor', () => true);
+    const daUrna = candidatosDe(fila(daIdade, 'urna', (s) => s.situacao === 'urna'), e, memoria, 'diretor', () => true);
     if (daUrna.length > 0) return sortearPorSaliencia(e, daUrna);
     if (doTrabalho.length > 0) return sortearPorSaliencia(e, doTrabalho);
   }
   // 0b. O curso passa em quatro ou cinco anos: a cena dele tem a vez, e a lembrança marcada que não tem pressa espera.
   if (Boolean(e.entidades['eu']?.q['cursando']) && e.agenda.every((a) => a.ano > e.ano || (podeEsperar(e, c.porId.get(a.evento)) && !venceHoje(e, c, a)))) {
-    const doCurso = candidatosDe(daIdade.filter(daFaculdade), e, memoria, 'diretor', () => true);
+    const doCurso = candidatosDe(fila(daIdade, 'faculdade', daFaculdade), e, memoria, 'diretor', () => true);
     if (doCurso.length > 0) return sortearPorSaliencia(e, doCurso);
   }
   // 0b'. O mandato também passa em quatro anos (I-441): quem governa tem a cena do cargo antes da lembrança que pode esperar.
@@ -333,7 +346,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   // já tinha tudo para a volta ao mundo aos 58 recebia as passagens aos 73.
   const semPasso = sonhosSemPasso(e, c);
   if (semPasso.length > 0 && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
-    const passo = candidatosDe(daIdade.filter((s) => s.situacao === 'sonho' && semPasso.some((id) => s.condicoes?.marcas?.includes(id))), e, memoria, 'diretor', () => true);
+    const passo = candidatosDe(fila(daIdade, 'sonho', (s) => s.situacao === 'sonho').filter((s) => semPasso.some((id) => s.condicoes?.marcas?.includes(id))), e, memoria, 'diretor', () => true);
     if (passo.length > 0) return sortearPorSaliencia(e, passo);
   }
   // 0c. Quem está sem trabalho procura trabalho, e não espera o respiro das outras durezas: a fila das marcadas, a conta de luz e o
@@ -345,13 +358,13 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     for (const qual of e.entidades['eu']!.q['privacao'] ? (['sem_trabalho', 'divida', 'aperto'] as const) : (['sem_trabalho'] as const)) {
       const ultima = Math.max(-Infinity, ...daSituacao(c).filter((s) => s.situacao === qual).map((s) => e.vistos[s.id]?.at(-1) ?? -Infinity));
       if (e.idade - ultima < VEZ_DA_SITUACAO.espera[qual]) continue;
-      const cabem = candidatosDe(daIdade.filter((s) => s.situacao === qual), e, memoria, 'diretor', () => true);
+      const cabem = candidatosDe(fila(daIdade, `situacao:${qual}`, (s) => s.situacao === qual), e, memoria, 'diretor', () => true);
       if (cabem.length > 0) return sortearPorSaliencia(e, cabem);
     }
   }
   // 0c. A urna tem data (I-495): quem passou uma eleição inteira sem vê-la vota nesta, se o que está marcado pode esperar um ano.
   if (e.idade >= 18 + URNA_ESPERA && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
-    const urna = candidatosDe(daIdade.filter(daUrnaNacional), e, memoria, 'diretor', () => true);
+    const urna = candidatosDe(fila(daIdade, 'nacional', daUrnaNacional), e, memoria, 'diretor', () => true);
     if (urna.length > 0 && !e.historico.some((h) => h.ano > e.ano - URNA_ESPERA && h.ref !== undefined && URNAS.has(h.ref))) return sortearPorSaliencia(e, urna);
   }
   // 0c'. A cena que a régua mediu como rara (`npm run pesos`: cabe em poucas vidas, e quase nunca veio) tem a vez no ano em que cabe,
@@ -361,7 +374,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   const cede = (e.historico[0]?.ano ?? e.ano) <= e.ano - SEM_RARA_HA_MUITO && !raraHaPouco(e, c, SEM_RARA_HA_MUITO);
   if (!raraHaPouco(e, c) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !(daEscolha(e, a) && (!cede || a.desde !== undefined)) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     // A que uma pessoa traz também: o processo da rival e o formulário da filha perdiam o ano para a fila (I-509).
-    const raras = [...candidatosDe(daIdade.filter(ehRara), e, memoria, 'diretor', () => true), ...dePersonagens.filter((x) => (x.s.peso ?? 1) >= PESO_DE_RARA)]
+    const raras = [...candidatosDe(fila(daIdade, 'rara', ehRara), e, memoria, 'diretor', () => true), ...dePersonagens.filter((x) => (x.s.peso ?? 1) >= PESO_DE_RARA)]
       .filter((x) => !lidaHaPouco(memoria, x.s.id))
       // O peso das cenas de época foi medido entre elas: diante das outras raras, todas pesam igual.
       .map((x) => (deOutraEpoca(x.s) ? { ...x, saliencia: Math.max(x.saliencia, PESO_DE_RARA) } : x));
@@ -369,7 +382,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   }
   // 0c''. Quem passou anos na profissão sem uma história dela (I-501): a carreira do jogador dura doze anos, e a fila tomava todos.
   if (e.entidades['eu']?.t['carreira'] && !oficioHaPouco(e, c, SEM_OFICIO_HA_MUITO) && (e.historico[0]?.ano ?? e.ano) <= e.ano - SEM_OFICIO_HA_MUITO && nadaSePerde(e, c)) {
-    const daProfissao = candidatosDe(daIdade.filter(doOficio), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    const daProfissao = candidatosDe(fila(daIdade, 'oficio', doOficio), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (daProfissao.length > 0) return sortearPorSaliencia(e, daProfissao);
   }
   // 0c'''. O negócio de quem tem negócio (I-503): a fila marcada de um império tomava 57% dos anos, e a fusão, a sucessora e a capa de revista
@@ -382,24 +395,24 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   // Depois do dobro dos anos, basta que o marcado possa esperar um ano: com a fila sempre cheia, uma vida inteira passava sem ouvir o que fez de si (I-511).
   const semLembranca = (anos: number): boolean => !e.historico.some((h) => h.cobra && h.ano > e.ano - anos);
   if (e.idade >= 24 && semLembranca(SEM_COSTUME_HA_MUITO) && (nadaSePerde(e, c) || (semLembranca(2 * SEM_COSTUME_HA_MUITO) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !daEscolha(e, a) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))))) {
-    const lembranca = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    const lembranca = candidatosDe(fila(daIdade, 'cobra', (s) => s.cobra !== undefined), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (lembranca.length > 0) return sortearPorSaliencia(e, lembranca);
   }
   // 0c'''''. A tentação é a porta da Dike: sem ela, só político tinha rastro, e a justiça não existia para gente comum (I-506).
   if (e.idade >= 20 && !((e.entidades['eu']?.n['rastro'] ?? 0) > 0) && !tentadoHaPouco(e, c) && nadaSePerde(e, c) && aleatorio(e.rng) < VEZ_DA_TENTACAO) {
-    const tentam = candidatosDe(daIdade.filter((s) => tentacoes(c).has(s.id)), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    const tentam = candidatosDe(fila(daIdade, 'tentacao', (s) => tentacoes(c).has(s.id)), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (tentam.length > 0) return sortearPorSaliencia(e, tentam);
   }
   // E a lacuna é a porta do retorno (retorno.ts): sem alguém que ajude e suma, não há vida para onde voltar, e só uma em cada seis abria essa porta (I-511).
   if (e.idade >= 28 && !lacunas(c).some((s) => e.vistos[s.id]) && nadaSePerde(e, c) && aleatorio(e.rng) < VEZ_DA_LACUNA) {
-    const somem = candidatosDe(daIdade.filter((s) => s.lacuna), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    const somem = candidatosDe(fila(daIdade, 'lacuna', (s) => Boolean(s.lacuna)), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (somem.length > 0) return sortearPorSaliencia(e, somem);
   }
   // 0c''''''. O mundo tem a vez dele, antes do que a fila marcou sem ninguém escolher (I-509): numa vida adulta de 54 anos, 23 eram de cena marcada
   // e só um era do mundo, com seiscentas cenas disputando aquele ano. O que quem joga escolheu, o que tem data e o que não aguenta esperar vêm antes.
   if (mundoEsperando(e, c, AGON.mundoNaoEspera) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !(daEscolha(e, a) && a.desde === undefined) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))
-    && candidatosDe(daIdade.filter((s) => s.marco), e, memoria, 'diretor', () => true).length === 0) {
-    const mundo = candidatosDe(daIdade.filter(doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    && candidatosDe(fila(daIdade, 'marco', (s) => s.marco === true), e, memoria, 'diretor', () => true).length === 0) {
+    const mundo = candidatosDe(fila(daIdade, 'mundo', doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (mundo.length > 0) return sortearPorSaliencia(e, mundo);
   }
   // 0d. A fila cede a vez (I-386): depois de alguns anos seguidos de história marcada, a que pode esperar espera, e a vida de hoje fala.
@@ -534,7 +547,7 @@ function mundoEsperando(e: EstadoVida, c: Conteudo, anos: number = AGON.mundoEsp
 function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
   // 2. Marcos da vida elegíveis acontecem sem sorteio de ritmo.
-  const marcos = candidatosDe(daIdade.filter((s) => s.marco), e, memoria, 'diretor', () => true);
+  const marcos = candidatosDe(fila(daIdade, 'marco', (s) => s.marco === true), e, memoria, 'diretor', () => true);
   if (marcos.length > 0) return sortearPorSaliencia(e, marcos);
 
   // 3. Personagem em crise (tensão alta) passa na frente.
@@ -551,14 +564,14 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
     return sortearPorSaliencia(e, dura.filter((x) => x.s.situacao === qual));
   }
   // 3c. Ano de eleição: a urna tem a vez dela. No sorteio com o resto da vida, quem vota de quatro em quatro anos votava uma vez.
-  const urna = candidatosDe(daIdade.filter((s) => s.condicoes?.['pais.eleicao'] === true && s.situacao !== 'urna'), e, memoria, 'diretor', () => false);
+  const urna = candidatosDe(fila(daIdade, 'eleicao', (s) => s.condicoes?.['pais.eleicao'] === true && s.situacao !== 'urna'), e, memoria, 'diretor', () => false);
   if (urna.length > 0 && aleatorio(e.rng) < VEZ_DA_URNA) return sortearPorSaliencia(e, urna);
   // A vida lembra o que quem joga vem fazendo: a cena que cobra o costume disputava com o mundo inteiro e sumia a cada cena nova.
-  const lembrancas = candidatosDe(daIdade.filter((s) => s.cobra), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+  const lembrancas = candidatosDe(fila(daIdade, 'cobra', (s) => s.cobra !== undefined), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
   if (lembrancas.length > 0 && aleatorio(e.rng) < VEZ_DO_COSTUME) return sortearPorSaliencia(e, lembrancas);
   // O ofício também tem vez (I-501): o plantão do médico cabia em 223 vidas de 600 e vinha em uma; a lesão do jogador, em nenhuma de 74.
   if (e.entidades['eu']?.t['carreira'] && aleatorio(e.rng) < VEZ_DO_OFICIO && !oficioHaPouco(e, c)) {
-    const daProfissao = candidatosDe(daIdade.filter(doOficio), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    const daProfissao = candidatosDe(fila(daIdade, 'oficio', doOficio), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (daProfissao.length > 0) return sortearPorSaliencia(e, daProfissao);
   }
   // O negócio e as posses (I-450): a vez de quem tem o que administrar.
@@ -571,15 +584,15 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // Quem bate na porta com um motivo (as cenas que o Demiurgo monta) também é gente da sua vida, e disputava com o mundo inteiro:
   // aparecia em 14% das vidas (I-501).
   if (aleatorio(e.rng) < VEZ_DE_QUEM_CHEGA) {
-    const chegam = candidatosDe(daIdade.filter((s) => s.id.startsWith('demiurgo_')), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    const chegam = candidatosDe(fila(daIdade, 'demiurgo', (s) => s.id.startsWith('demiurgo_')), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (chegam.length > 0) return sortearPorSaliencia(e, chegam);
   }
   if (mundoEsperando(e, c)) {
-    const mundo = candidatosDe(daIdade.filter(doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+    const mundo = candidatosDe(fila(daIdade, 'mundo', doMundo), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
     if (mundo.length > 0) return sortearPorSaliencia(e, mundo);
   }
   if (situacao.length > 0) return sortearPorSaliencia(e, situacao);
   // 4. Sorteio pelo ritmo da idade, entre eventos e iniciativas de personagens.
   if (aleatorio(e.rng) >= ritmoDaIdade(e)) return null;
-  return sortearPorSaliencia(e, [...candidatosDe(daIdade.filter((s) => !s.marco), e, memoria, 'diretor', () => false), ...dePersonagens]);
+  return sortearPorSaliencia(e, [...candidatosDe(fila(daIdade, 'comum', (s) => !s.marco), e, memoria, 'diretor', () => false), ...dePersonagens]);
 }

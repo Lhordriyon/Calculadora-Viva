@@ -121,6 +121,7 @@ src/motor/             motor puro, sem UI: roda em Node e no navegador
   familia.ts           regras anuais dos personagens (e a relação no ano), regra do amor (e o namoro que esfria), iniciativas; a rede: a vida dos irmãos ao fundo, o colega e o chefe que vêm com o trabalho, a rival e o gestor que vêm com a empresa
   relacoes.ts          a relação com cada pessoa: o gosto, o humor, a convivência, as lembranças e o que a pessoa acha de você (do livro, somado pela pessoa que ocupava o papel)
   decisao.ts           a pessoa decide: o pedido (dinheiro, favor, perdão, outra chance, pagar, prazo, aceitar, ouvir) pelo estado e pela memória dela, e o porquê, que aponta a entrada que pesou
+  compromissos.ts      o que se promete a uma pessoa (com quem, onde, a entrada que o fez, o prazo e como acabou), a chave da casa, a noite do coral e a vida de quem aprendeu
   promissorias.ts      o empréstimo entre pessoas: a promissória (quem emprestou e quem deve, pelo número da pessoa), a parcela, o atraso que magoa, a quitação, o calote e quitar pela folha
   projetos.ts          os projetos (mundo.json › projetos): o que quem joga quer, com etapas que são condições do estado; começar e desistir, o sonho que começa por uma escolha (o efeito `sonhar`) e o que passa adiante (`passarSonho`), e o fim (conquista, prazo vencido, sem tempo) com o começo de causa
   segredos.ts          os segredos (mundo.json › segredos): quem sabe e de quem é escondido, a notícia que corre pelos círculos, a revelação com quem contou ({fonte}) e o segredo que acaba calado
