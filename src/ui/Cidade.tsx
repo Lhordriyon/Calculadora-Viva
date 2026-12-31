@@ -157,6 +157,11 @@ export function Cidade({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteud
           {trabalho && <p>{trabalho}</p>}
           {p.pais && !fora && <p>O dinheiro que você tem fica no Brasil. A relação com quem fica esfria mais rápido.{eu.q['servidor'] ? ' Você deixa o concurso.' : ''}</p>}
           {p.vao.length > (comPar ? 1 : 0) && <p>Vão junto: {nomes(vida, p.vao.filter((id) => id !== 'amor'))}. Quem herdar de você e morar lá começa a vida lá.</p>}
+          {p.casa.filter((x) => !x.vai).map((x) => (
+            <p key={x.quem}>
+              {vida.entidades[x.quem]!.nome} mora com você e não quer ir, {x.porque}. Fica aqui, e a casa de vocês deixa de ser uma só.
+            </p>
+          ))}
           {p.naoVao.map((x) => (
             <p key={x.quem}>
               {vida.entidades[x.quem]!.nome} não quer ir: fica na casa de {vida.entidades[x.com]!.nome}.

@@ -186,6 +186,8 @@ const EFEITOS_FIXOS = {
   cumprir: z.enum(['feito', 'recusado']).optional(),
   /** Quem aprendeu com você passa a ser da sua vida, se houver lugar de amigo (compromissos.ts). */
   virarAmigo: z.literal(true).optional(),
+  /** Dividir o aluguel com o amigo, se ele aceita (portas.ts); o texto diz o nome dele em {divide}, ou "amigos". */
+  dividirACasa: z.literal(true).optional(),
   /** Quem joga repete uma história sobre esta pessoa a quem está por perto (versoes.ts); o texto diz a quem em {ouviram}. */
   espalhar: z.enum(['amigo']).optional(),
   /** A correção vai a quem ouviu, ou só à pessoa da cena (versoes.ts); o texto diz a quem chegou em {correcao}. */

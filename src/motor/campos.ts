@@ -171,6 +171,8 @@ const PESSOA: Record<string, DefCampo> = {
   /** 1 para quem mora em prédio: o vizinho de cima, o síndico e o elevador só existem nele (I-518). */
   em_predio: { tipo: 'num', sistema: 'dinheiro', derivado: true },
   traco: { tipo: 'texto', sistema: 'carater' },
+  /** Como a pessoa quer morar: 'cuidado' (alguém por perto), 'privacidade' (a porta fechada) ou 'endereco' (a rua dela). */
+  porta: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** O nome de quem aprendeu a fechar a casa e ainda está na sua vida; vazio se ninguém (quemFechava). */
   quem_fechava: { tipo: 'texto', sistema: 'relacoes', derivado: true },
   /** Onde foi parar quem aprendeu com você: 'concorrente', 'longe' ou, vazio, a mesma casa (compromissos.ts). */
@@ -1126,6 +1128,14 @@ export function papelDaPessoa(e: EstadoVida, quem: string | undefined): string |
 }
 
 /** As promissórias da vida, da mais antiga para a mais nova. */
+/** O que cada jeito de ser pede da casa; quem não está aqui quer o endereço (portas.ts). */
+const PORTA_DO_TRACO: Record<string, 'cuidado' | 'privacidade'> = { fragil: 'cuidado', carinhoso: 'cuidado', devoto: 'cuidado', rigido: 'privacidade', ausente: 'privacidade', brigao: 'privacidade', mao_fechada: 'privacidade' };
+/** Como a pessoa quer morar: o corpo passa na frente do jeito. */
+export function portaDe(e: EstadoVida, en: Entidade): 'cuidado' | 'privacidade' | 'endereco' {
+  if (en.q['doente'] || (en.n['saude'] ?? 70) < 40 || idadeDe(e, en) >= 82) return 'cuidado';
+  return PORTA_DO_TRACO[en.t['traco'] ?? ''] ?? 'endereco';
+}
+
 /** Quem aprendeu a fechar a casa e ainda está na vida de quem joga (compromissos.ts): o papel que ocupa hoje. */
 export function quemFechava(e: EstadoVida): string | undefined {
   return ['aprendiz', ...AMIGOS].find((p) => e.entidades[p]?.q['sabe_fechar'] && e.entidades[p]!.vivo !== false);
@@ -1362,6 +1372,8 @@ export function ler(e: EstadoVida, ent: string, campo: string): number | string 
         const eu = e.entidades['eu'];
         return falta > 0 && custo > 0 && donaDe(en)==='eu' && (en.n.participacao_socia ?? 0)<=1-BOLSA.controle && eu !== undefined && custo <= Math.max(0, eu.n['dinheiro'] ?? 0) + investidoDe(eu) ? 1 : 0;
       }
+      case 'porta':
+        return en.tipo === 'pessoa' && ent !== 'eu' ? portaDe(e, en) : '';
       case 'quem_fechava':
         return e.entidades[quemFechava(e) ?? '']?.nome ?? '';
       case 'votos_seus':

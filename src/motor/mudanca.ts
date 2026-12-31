@@ -18,6 +18,7 @@ import type { Conteudo } from './conteudo.ts';
 import type { DefNacao } from './esquema.ts';
 import { daNacao } from './nacoes.ts';
 import { decidir, porqueDaResposta } from './decisao.ts';
+import { respostasDaCasa, type QuemMora } from './portas.ts';
 import { faltaNaMao } from './bolso.ts';
 import { tirarDeQuemJoga } from './empresa.ts';
 import { definirNumero, definirTexto, ganhar, perder, renomear, somar, somarQualidade } from './livro.ts';
@@ -123,12 +124,12 @@ function comQuemFica(e: EstadoVida, en: Entidade): Entidade | undefined {
   return ['ex', 'mae', 'pai', 'avo', ...IRMAOS].map((id) => e.entidades[id]).find((x) => x && x.vivo !== false && !x.q['ausente'] && !x.q['mora_longe'] && !moraJunto(e, x) && e.ano - (x.nascimento ?? e.ano) >= 24);
 }
 
-/** Quem mora na mesma casa vai junto: o par, os filhos menores, a avó que mora com você e, na infância, a família inteira. */
-function vaiJunto(e: EstadoVida, en: Entidade): boolean {
+/** Quem mora na mesma casa vai junto: o par, os filhos menores, quem você levou para morar com você e disse que vai (portas.ts) e, na infância, a família inteira. */
+function vaiJunto(e: EstadoVida, en: Entidade, casa: readonly QuemMora[]): boolean {
   const idade = e.ano - (en.nascimento ?? e.ano);
   if (en.q['mora_longe']) return false;
   if (FILHOS.includes(en.id as never)) return idade < 18 && !comQuemFica(e, en);
-  if (moraJunto(e, en)) return true;
+  if (moraJunto(e, en)) return casa.find((x) => x.quem === en.id)?.vai ?? true;
   if (en.id === 'avo') return false;
   if (e.idade >= 18) return false;
   return en.id === 'mae' || en.id === 'pai' || (IRMAOS.includes(en.id as never) && idade < 24);
@@ -175,6 +176,8 @@ export interface PreviaDaMudanca {
   voltam: string[];
   /** O filho adolescente que não quer ir, e com quem ele fica. */
   naoVao: { quem: string; com: string }[];
+  /** Quem mora com você e o que respondeu à mudança (portas.ts). */
+  casa: QuemMora[];
   /** Só para outro país: o país, o visto e o que ele custa mesmo quando não sai. */
   pais?: DefNacao;
   visto?: Visto;
@@ -201,8 +204,9 @@ export function previaDaMudanca(e: EstadoVida, c: Conteudo, nome: string): Previ
   const trabalho = trabalhoDe(e, fora && !noMesmo);
   const rendaLa = trabalho === 'procura' ? rendaHoje * salario : trabalho === 'desempregado' ? (pais ? primeiroSalarioDaNacao(pais) : PRIMEIRO_SALARIO * cidade.salario) * indiceDeSalarios(e) : rendaHoje;
   const familia = lacosDe(e);
+  const casa = respostasDaCasa(e, c);
   const frete = noMesmo ? FRETE.pais : fora || aqui ? FRETE_LA_FORA : cidade.uf === lugar.t['uf'] ? FRETE.uf : regiaoDa(cidade.uf) === lugar.t['regiao'] ? FRETE.regiao : FRETE.pais;
-  const vao = [...(parDe(e) ? ['amor'] : []), ...familia.filter((en) => vaiJunto(e, en)).map((en) => en.id)];
+  const vao = [...(parDe(e) ? ['amor'] : []), ...familia.filter((en) => vaiJunto(e, en, casa)).map((en) => en.id)];
   const visto = pais && !noMesmo ? vistoPara(e, pais, patrimonioDe(eu)) : undefined;
   const precoDoVisto = visto && visto.chance < 1 ? PRECO_DO_VISTO : 0;
   return {
@@ -220,7 +224,8 @@ export function previaDaMudanca(e: EstadoVida, c: Conteudo, nome: string): Previ
     chance: trabalho === 'procura' || trabalho === 'desempregado' ? (pais && !noMesmo && trabalho === 'procura' ? chanceNaArea(e, pais) : chanceDeTrabalho(eu.n['inteligencia'] ?? 50, desemprego)) : 1,
     vao,
     naoVao: familia.flatMap((en) => { const com = en.q['mora_longe'] ? undefined : comQuemFica(e, en); return com ? [{ quem: en.id, com: com.id }] : []; }),
-    ficam: familia.filter((en) => !vaiJunto(e, en) && !en.q['mora_longe']).map((en) => en.id),
+    ficam: familia.filter((en) => !vaiJunto(e, en, casa) && !en.q['mora_longe']).map((en) => en.id),
+    casa,
     voltam: familia.filter((en) => en.q['mora_longe'] && en.t['cidade'] === nome).map((en) => en.id),
     ...(pais ? { pais } : {}),
     ...(visto ? { visto } : {}),
@@ -289,6 +294,7 @@ function trocarDeLugar(e: EstadoVida, c: Conteudo, reg: Mudanca[], cidade: Lugar
       definirTexto(e, reg, en.id, 'cidade', antes);
       ganhar(e, reg, en.id, 'mora_longe', origem);
       perder(e, reg, en.id, 'por_perto');
+      if (e.idade >= 18) perder(e, reg, en.id, 'mora_junto');
     }
   }
   perder(e, reg, 'eu', 'tem_a_chave');
@@ -424,6 +430,7 @@ function quemFoi(e: EstadoVida, previa: PreviaDaMudanca): string {
   const aqui = e.entidades['lugar']!.nome;
   return [
     criancas.length > 0 ? ` ${lista(criancas)} ${criancas.length > 1 ? 'foram' : 'foi'} junto.` : '',
+    ...previa.casa.map((x) => (x.vai ? ` ${nome(x.quem)} foi junto, ${x.porque}.` : ` ${nome(x.quem)} não quis ir, ${x.porque}, e ficou em ${aqui}.`)),
     ...previa.naoVao.map((x) => ` ${nome(x.quem)} não quis ir e ficou em ${aqui}, na casa de ${nome(x.com)}.`),
     adultos.length > 0 ? ` ${lista(adultos)} ${adultos.length > 1 ? 'ficaram' : 'ficou'} em ${aqui}, com a própria vida.` : '',
   ].join('');

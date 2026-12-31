@@ -1,0 +1,288 @@
+[
+  {
+    "id": "a_porta_do_quarto",
+    "perto": true,
+    "onde": "qualquer",
+    "ator": [
+      "amigo"
+    ],
+    "apenasAgendado": true,
+    "vence": 3,
+    "condicoes": {
+      "marcas": [
+        "ator.divide_a_casa"
+      ]
+    },
+    "trechos": {
+      "pede": [
+        {
+          "se": {
+            "ator.porta": "privacidade"
+          },
+          "texto": "{ator} colou um papel na porta do quarto: \"bater e esperar\". Ontem você entrou para pegar um carregador, e {ator:ele|ela} estava ao telefone, chorando."
+        },
+        {
+          "se": {
+            "ator.porta": "cuidado"
+          },
+          "texto": "{ator} ficou três dias com febre, e você só soube pela pia: nenhum copo sujo. Hoje {ator:ele|ela} disse que preferia que alguém tivesse batido na porta."
+        },
+        {
+          "texto": "{ator} leva uma hora e meia até o trabalho. Achou um quarto a dez minutos de lá e contou na cozinha, olhando para o ímã da pizzaria. Ainda não respondeu."
+        }
+      ]
+    },
+    "texto": "Vocês dividem a casa há um ano. {pede}",
+    "resumo": "descobriu como {ator} quer morar",
+    "escolhas": [
+      {
+        "texto": "Combinar do jeito {ator:dele|dela}",
+        "resumo": "combinou a casa do jeito de {ator}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ficou escrito no verso da conta de luz: o que cada um precisa para querer voltar para casa. {ator} pôs a data e guardou na gaveta dos talheres.",
+          "efeitos": {
+            "ator.vinculo": 6,
+            "ator.confianca": 5,
+            "felicidade": 1,
+            "marcas": [
+              "ator.combinou_a_casa"
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Explicar o que você também precisa",
+        "resumo": "disse a {ator} como você quer morar",
+        "costume": "firme",
+        "teste": {
+          "decide": "ouvir",
+          "ajuste": 0.4
+        },
+        "sucesso": {
+          "texto": "{ator} ouviu até o fim, {porque}. Agora a casa tem duas regras: uma de cada.",
+          "efeitos": {
+            "ator.confianca": 4,
+            "ator.vinculo": 3,
+            "felicidade": 2,
+            "marcas": [
+              "ator.combinou_a_casa"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que não era sobre você, {porque}. Lavou o próprio prato e fechou a porta sem bater.",
+          "efeitos": {
+            "ator.magoa": 9,
+            "felicidade": -2
+          }
+        }
+      },
+      {
+        "texto": "Deixar como está",
+        "resumo": "deixou a conversa da casa para depois",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Ninguém falou mais nisso. O papel na geladeira com a conta de luz continuou dividido em dois, certinho.",
+          "efeitos": {
+            "ator.magoa": 8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_mala_na_sala",
+    "perto": true,
+    "onde": "qualquer",
+    "ator": [
+      "amigo"
+    ],
+    "apenasAgendado": true,
+    "vence": 2,
+    "condicoes": {
+      "marcas": [
+        "ator.divide_a_casa"
+      ]
+    },
+    "valores": {
+      "metade": 14400
+    },
+    "trechos": {
+      "motivo": [
+        {
+          "se": {
+            "ator.porta": "privacidade"
+          },
+          "texto": "Achou um lugar pequeno em que a porta é só {ator:dele|dela}."
+        },
+        {
+          "se": {
+            "ator.porta": "cuidado"
+          },
+          "texto": "Vai morar com uma prima, onde alguém pergunta como foi o dia."
+        },
+        {
+          "texto": "Achou um quarto a dez minutos do trabalho."
+        }
+      ],
+      "aviso": [
+        {
+          "se": {
+            "marcas": [
+              "ator.combinou_a_casa"
+            ]
+          },
+          "texto": " Avisou um mês antes, como vocês combinaram."
+        },
+        {
+          "texto": ""
+        }
+      ]
+    },
+    "texto": "{ator} pôs uma mala na sala e a chave em cima da mesa. {motivo}{aviso} Pagou a metade deste mês e perguntou se ficou devendo. Não ficou. A partir do mês que vem, a outra metade custa {metade} por ano.",
+    "resumo": "viu {ator} sair da casa que vocês dividiam",
+    "escolhas": [
+      {
+        "texto": "Ficar com a casa inteira",
+        "resumo": "ficou com a casa inteira depois que {ator} saiu",
+        "resultado": {
+          "texto": "Você levou a mala até o elevador. O quarto vazio virou um lugar para a tábua de passar, e a conta de luz passou a ter um nome só.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.divide_a_casa"
+            ],
+            "custo": 14400,
+            "felicidade": -1,
+            "ator.vinculo": 2
+          }
+        }
+      },
+      {
+        "texto": "Procurar outra pessoa para o quarto",
+        "resumo": "pôs um anúncio para o quarto que {ator} deixou",
+        "resultado": {
+          "texto": "Vieram onze pessoas ver o quarto. Ficou quem perguntou onde guardava a vassoura. Não era {ator}, e ninguém pediu que fosse.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.divide_a_casa"
+            ],
+            "felicidade": -1,
+            "ator.vinculo": 1
+          }
+        }
+      },
+      {
+        "texto": "Pedir que {ator:ele|ela} fique",
+        "resumo": "pediu a {ator} que ficasse na casa",
+        "teste": {
+          "decide": "chance",
+          "ajuste": -0.6
+        },
+        "sucesso": {
+          "texto": "{ator} olhou a mala um tempo e tirou de lá a chaleira, {porque}. Combinaram a casa de novo, e desta vez por escrito.",
+          "efeitos": {
+            "ator.vinculo": 4,
+            "felicidade": 2,
+            "marcas": [
+              "ator.combinou_a_casa"
+            ]
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} agradeceu e foi, {porque}. A chaleira ficou de presente. Você entregou o apartamento e achou um menor.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.divide_a_casa"
+            ],
+            "custo": 5000,
+            "felicidade": -2,
+            "ator.magoa": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_casa_de_quem_mora_com_voce",
+    "perto": true,
+    "onde": "qualquer",
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "apenasAgendado": true,
+    "vence": 2,
+    "condicoes": {
+      "marcas": [
+        "ator.mora_junto"
+      ]
+    },
+    "trechos": {
+      "quer": [
+        {
+          "se": {
+            "ator.porta": "privacidade"
+          },
+          "texto": "Quer uma porta que só {ator:ele|ela} abra."
+        },
+        {
+          "texto": "Fica na rua em que {ator:ele|ela} conhece o padeiro pelo nome."
+        }
+      ]
+    },
+    "texto": "{ator} não pediu opinião. Pôs na mesa do café a planta de um apartamento de um quarto e disse que já conversou com o dono. {quer} \"Aqui é a sua casa\", explicou. \"Eu gosto muito dela.\"",
+    "resumo": "ouviu que {ator.quem} queria a própria casa",
+    "escolhas": [
+      {
+        "texto": "Ajudar na mudança",
+        "resumo": "ajudou {ator.quem} a se mudar para a própria casa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Duas viagens de carro, um vaso no colo e a televisão no banco da frente. Na sua casa sobrou um gancho atrás da porta. Você deixou o gancho.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.mora_junto"
+            ],
+            "marcas": [
+              "ator.por_perto"
+            ],
+            "custo": -6000,
+            "ator.vinculo": 5,
+            "ator.confianca": 4,
+            "felicidade": -1
+          }
+        }
+      },
+      {
+        "texto": "Pedir que {ator:ele|ela} fique",
+        "resumo": "pediu a {ator.quem} que continuasse morando com você",
+        "teste": {
+          "decide": "chance",
+          "ajuste": -0.4
+        },
+        "sucesso": {
+          "texto": "{ator} dobrou a planta e guardou no livro de receitas, {porque}. Com uma condição: a porta do quarto agora tem chave, e a chave é {ator:dele|dela}.",
+          "efeitos": {
+            "ator.vinculo": 3,
+            "felicidade": 2
+          }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que já tinha dado o sinal, {porque}. No sábado seguinte, mandou a foto da mesa posta para dois.",
+          "efeitos": {
+            "removerMarcas": [
+              "ator.mora_junto"
+            ],
+            "marcas": [
+              "ator.por_perto"
+            ],
+            "custo": -6000,
+            "felicidade": -2
+          }
+        }
+      }
+    ]
+  }
+]

@@ -128,8 +128,8 @@
         "texto": "Dividir apartamento com amigos",
         "resumo": "saiu de casa para dividir apartamento com amigos",
         "resultado": {
-          "texto": "Louça acumulada, conta de luz dividida em planilha e liberdade total para comer cereal no jantar.",
-          "efeitos": { "custo": { "definir": 14000 }, "felicidade": 5, "marcas": ["independente"] }
+          "texto": "Louça acumulada, conta de luz dividida em planilha com {divide} e liberdade total para comer cereal no jantar.",
+          "efeitos": { "custo": { "definir": 14000 }, "felicidade": 5, "marcas": ["independente"], "dividirACasa": true }
         }
       },
       {

@@ -38,6 +38,7 @@ import { anoDasPromissorias } from './promissorias.ts';
 import { anoDosProjetos } from './projetos.ts';
 import { anoDosSegredos } from './segredos.ts';
 import { anoDasVersoes } from './versoes.ts';
+import { anoDaCasa } from './portas.ts';
 import { anoDaGestora } from './gestora.ts';
 import { regraDoTesouro } from './tesouro.ts';
 import { regraDaCoroa } from './coroa.ts';
@@ -389,6 +390,7 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   segredos: (x) => {
     anoDosSegredos(x.e, x.c);
     anoDasVersoes(x.e, x.c);
+    comRamo(x.e, `${x.e.ano}:casa`, () => anoDaCasa(x.e, x.c, () => aleatorio(x.e.rng)));
     if ((x.e.entidades['eu']!.n['rastro'] ?? 0) > 0) comRamo(x.e, `${x.e.ano}:rastro`, () => anoDoRastro(x.e, x.c, x.reg));
   },
   // O lugar no país e os marcos do grupo (lugar.ts): a faixa nova, a volta e a queda, com o porquê.

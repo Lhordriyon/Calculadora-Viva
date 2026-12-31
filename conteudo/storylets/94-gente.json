@@ -278,9 +278,15 @@
       {
         "texto": "Levar para morar com você",
         "resumo": "levou {ator} para morar junto",
-        "resultado": {
-          "texto": "Você mudou a mesa para a sala e ganhou uma companhia que comenta a novela e organiza a sua geladeira.",
+        "teste": { "decide": "aceitar", "ajuste": 0.6 },
+        "sucesso": {
+          "texto": "{ator} aceitou, {porque}. Você mudou a mesa para a sala e ganhou uma companhia que comenta a novela e organiza a sua geladeira.",
           "efeitos": { "ator.vinculo": 10, "felicidade": -1, "custo": 6000, "removerMarcas": ["ator.mora_longe"], "marcas": ["cuidou_dos_pais", "ator.mora_junto"], "agendar": [{ "evento": "o_quarto_dos_fundos", "em": [1, 3] }] }
+        },
+        "fracasso": {
+          "texto": "{ator} disse que não, {porque}. Aceitou uma barra no banheiro, um botão para chamar você e o almoço de domingo. A casa continua sendo a {ator:dele|dela}.",
+          "resumo": "ofereceu a casa a {ator.quem}, que preferiu a própria",
+          "efeitos": { "ator.vinculo": 3, "custo": 2000, "marcas": ["ator.por_perto"] }
         }
       },
       {
