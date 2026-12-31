@@ -9,6 +9,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 Três contas que o jogo passa a fazer de verdade (I-552 a I-555).
 
 - **O estoque por modelo, número e lado** (`pares.ts`, entidade `lote`): um par são dois lados do mesmo modelo e número; a troca repõe o par sem contar outra venda. Duas cenas em `87-par-e-voto.json`.
+- **O save do império** (`compacto.ts`): o dicionário do livro numera os nomes pelo uso, e a vida de quem tem muitas empresas ocupa de 3% a 4% menos. Save antigo abre igual.
 - **O recurso** (`recursos.ts`, entidade `rec`): a remessa de quem joga que deixa menos de três meses de folha na subsidiária fica no papel. O conselho fiscal assina se o ano cobriu a folha, nega se a empresa perdeu dinheiro, e o prazo de dois anos vence sem assinar. A folha e a estrutura do ano saem de uma conta só (`negocio.ts › folhaDoAno`), que o conselho também usa.
 - **Os votos** (`votos.ts`): a conta da maioria é a mesma na folha, no conselho e na cena; autorização, ações à venda e caixa são conferidos nesta ordem, antes de qualquer pagamento.
 - **Os trinta dias** (`92-empresa.json › proposta_de_compra`): a equipe compra 51% pelo preço justo, e quem jogava fica com 49%.
