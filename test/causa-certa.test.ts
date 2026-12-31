@@ -4,7 +4,7 @@ import { carregarConteudo } from '../scripts/disco.ts';
 import { operar } from '../src/motor/carteira.ts';
 import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
 import { TROCA_DE_PAPEL } from '../src/motor/livro.ts';
-import { arquivarEx, criarPersonagem } from '../src/motor/pessoas.ts';
+import { arquivarEx, criarPersonagem, nomeNaEpoca } from '../src/motor/pessoas.ts';
 import type { EstadoVida, Mudanca } from '../src/motor/tipos.ts';
 import { nascer } from '../src/motor/vida.ts';
 import { viverAteOFim } from './apoio.ts';
@@ -86,5 +86,26 @@ describe('a troca de papel', () => {
     expect(texto('amor.orgulho')?.q).toBe(-1);
     expect(texto('ex.orgulho')?.q).toBe(1);
     expect(reg.filter((m) => m.d === undefined).every((m) => TROCA_DE_PAPEL.has(m.r ?? ''))).toBe(true);
+  });
+
+  it('a ficha de um amor antigo continua com o nome dele depois que chega outro', () => {
+    const e = nascer(c, { semente: 9, ano: 2026 });
+    e.idade = 30;
+    delete e.entidades['amor'];
+    criarPersonagem(e, c, 'amor', []);
+    const primeira = e.entidades['amor']!.nome;
+    const chegada = e.proximoId - 1;
+    e.proximoId += 10;
+    const termino = e.proximoId - 1;
+    arquivarEx(e, []);
+    e.proximoId += 10;
+    criarPersonagem(e, c, 'amor', []);
+    const segunda = e.entidades['amor']!.nome;
+    expect(segunda).not.toBe(primeira);
+    expect([chegada, chegada + 5, termino].map((id) => nomeNaEpoca(e, 'amor', id))).toEqual([primeira, primeira, primeira]);
+    expect([e.proximoId - 1, e.proximoId + 3].map((id) => nomeNaEpoca(e, 'amor', id))).toEqual([segunda, segunda]);
+    // Quem já saiu da memória da vida fica sem nome, e não com o de outra pessoa.
+    delete e.entidades['ex'];
+    expect(nomeNaEpoca(e, 'amor', chegada + 5)).toBeUndefined();
   });
 });

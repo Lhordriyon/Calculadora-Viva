@@ -72,6 +72,19 @@ export function registrarPessoas(e: EstadoVida, desde: number): void {
   }
 }
 
+/**
+ * O nome de quem estava no papel quando a entrada aconteceu: a mágoa de um amor antigo não troca de dono quando chega outro.
+ * Quem chega numa entrada ocupa o papel a partir da seguinte, e o papel vago fala de quem chegou. Quem já saiu da memória
+ * da vida fica sem nome, nunca com o nome de outra pessoa.
+ */
+export function nomeNaEpoca(e: EstadoVida, papel: string, entrada: number): string | undefined {
+  const quem = (e.ocupacoes ?? []).filter((o) => o.papel === papel);
+  if (quem.length === 0) return e.entidades[papel]?.nome;
+  const antes = quem.findLast((o) => o.desde <= entrada);
+  const pessoa = antes?.pessoa || quem.find((o) => o.desde === entrada + 1 && o.pessoa !== 0)?.pessoa || quem.findLast((o) => o.desde <= entrada && o.pessoa !== 0)?.pessoa;
+  return pessoa ? Object.values(e.entidades).find((en) => en.pessoa === pessoa)?.nome : undefined;
+}
+
 /** A pessoa deixa o papel com tudo o que tem (os números, o jeito, o trabalho, as qualidades): o lugar fica vazio no livro. */
 function deixar(papel: string, en: Entidade, reg: Mudanca[], r: string): void {
   for (const [campo, v] of Object.entries(en.n)) if (v) reg.push({ c: `${papel}.${campo}`, d: -v, r });

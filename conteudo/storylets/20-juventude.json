@@ -104,9 +104,13 @@
     "onde": "qualquer",
     "condicoes": { "semMarcas": ["independente", "mora_com_pais"] },
     "valores": { "aluguel": 1200 },
-    "texto": "{quem_comenta} comentou, sem olhar para você, que \"tem gente da sua idade que já mora sozinha\". Um quarto {onde_fica} custa {aluguel} por mês.",
+    "texto": "{quem_comenta} comentou, sem olhar para você, que \"tem gente da sua idade que já mora sozinha\". {anuncio}",
     "resumo": "decidiu se saía de casa",
     "trechos": {
+      "anuncio": [
+        { "se": { "renda": { "min": 240000 } }, "texto": "Com o que você ganha, dá para escolher o prédio, o andar e a vista. O seu quarto ainda tem adesivo no armário." },
+        { "texto": "Um quarto {onde_fica} custa {aluguel} por mês." }
+      ],
       "onde_fica": [
         { "se": { "marcas": ["cursando"] }, "texto": "perto da faculdade" },
         { "se": { "renda": { "min": 12000 } }, "texto": "[perto do centro|no bairro vizinho|a dez minutos do trabalho]" },
