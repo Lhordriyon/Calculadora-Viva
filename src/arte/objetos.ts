@@ -8,7 +8,8 @@ import { caramelo } from './encena/pecas.ts';
 import { VAGAS } from './epoca.ts';
 import { escrever } from './letras.ts';
 import * as m from './moveis.ts';
-import { apertoDaFamilia, type Onde } from './onde.ts';
+import { apertoDaFamilia } from '../motor/bolso.ts';
+import type { Onde } from './onde.ts';
 import { Quadro, sorte } from './quadro.ts';
 
 /** O bicho da casa: cachorro ou gato, pelo nome, com o rabo que balança. */

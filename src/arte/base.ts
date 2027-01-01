@@ -45,6 +45,8 @@ export interface Ctx {
   mural?: readonly string[];
   /** O aperto da família, à vista: 1, as contas pelo chão; 2, a TV foi vendida e o teto pinga. */
   aperto?: 0 | 1 | 2;
+  /** A televisão de papel que quem joga desenhou no lugar da que foi vendida. */
+  tvDePapel?: boolean;
   /** A família do circo mora no trailer. */
   trailer?: boolean;
 }

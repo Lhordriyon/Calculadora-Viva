@@ -8,7 +8,7 @@ import type { Quadro } from '../quadro.ts';
 import { RODAPE } from '../base.ts';
 import { balao, naCadeira, quarto, salaDeAula } from './lugares.ts';
 import { chuva } from './portao.ts';
-import { adulto, alguem, balanco, entre, gente, gota, sala, toque, type Cenario, type Encenada, type Toque } from './pecas.ts';
+import { adulto, alguem, balanco, entre, gente, gota, sala, toque, vai, type Cenario, type Encenada, type Toque } from './pecas.ts';
 
 type Curso = 'medicina' | 'engenharia' | 'computacao' | 'direito' | 'saude' | 'licenciatura' | 'comunicacao' | 'distancia';
 const mesinha = (q: Quadro, x: number, y: number, w: number): void => objeto(q, x, y, w, 24, (o) => { o.ret(0, 0, w, 4, 11); o.ret(0, 3, w, 2, 12); o.ret(4, 5, 4, 19, 12); o.ret(w - 8, 5, 4, 19, 12); });
@@ -100,6 +100,8 @@ export const primeiroEmprego: Cenario = (q, e) => {
   const { t } = e; const par = adulto(e);
   if (e.quando === 'antes') {
     quarto(q, e); const j = naCadeira(q, e.eu, 62, 146, { bracos: [[-20, 60], [56, 130]], rosto: { vira: 2, olha: t % 40 < 26 ? -1 : 1, expr: t % 40 < 26 ? 'foco' : 'vergonha' } }); objeto(q, j.maos[1][0] - 4, j.maos[1][1] - 12, 9, 15, (o) => { o.ret(0, 0, 9, 15, 1); o.ret(1, 1, 7, 12, 27); });
+    // a tela do celular, aumentada: a luz sai da mão e abre até o quadro
+    for (let x = 0; x < 30; x += 2) for (let y = Math.round(vai(j.maos[1][1] - 8, 60, x / 30)); y < vai(j.maos[1][1] + 2, 146, x / 30); y += 2) q.px(j.maos[1][0] + 4 + x, y + (x % 4 ? 1 : 0), 27);
     objeto(q, 104, 58, 66, 90, (o) => { o.ret(0, 0, 66, 90, 1); o.ret(3, 5, 60, 80, 6); o.ret(3, 5, 60, 11, 26); escrever(o, 14, 8, 'VAGAS', 6); for (let i = 0; i < 3; i++) { const y = 20 + i * 15; o.ret(6, y, 54, 12, i === (t >> 4) % 3 ? 20 : 5); o.ret(9, y + 3, 6, 6, [22, 16, 30][i]!); o.ret(18, y + 3, 26, 2, 3); o.ret(18, y + 7, 16, 2, 4); } const sobe = Math.round((1 - entre(t, 2, 14)) * 18); if (sobe < 18) { o.ret(8, 67 + sobe, 50, Math.max(0, 15 - sobe), 24); o.ret(11, 70 + sobe, 34, 2, 21); if (sobe < 8) o.ret(11, 75 + sobe, 22, 2, 21); } });
     return [toque('eu', 62, 146, j, '“Cinco anos de experiência”. Eu tenho dezoito.'), { x: 104, y: 122, w: 66, h: 26, fala: 'Trim. Mais uma. Trim.' }];
   }

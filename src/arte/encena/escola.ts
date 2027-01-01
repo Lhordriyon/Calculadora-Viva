@@ -133,8 +133,9 @@ export const ouvido: Cenario = (q, e) => {
   if (e.escolha === 0) {
     q.ret(0, 0, q.w, 160, 1); q.ret(0, 50, q.w, 72, 25); for (const x of [0, 168]) for (let i = 0; i < 32; i += 4) q.ret(x + i, 0, 4, 124, i % 8 ? 15 : 16); for (let i = 0; i < 200; i += 10) q.elipse(i, 50, 7, 6, 16); q.ret(0, 122, q.w, 20, 11); q.ret(0, 122, q.w, 2, 10);
     for (let y = 50; y < 126; y++) { const w = Math.round((y - 44) * 0.34); for (let x = 100 - w; x < 100 + w; x++) if ((x + y) % 2) q.px(x, y, 9); }
-    for (let i = 0; i < 4; i++) { const x = 52 + i * 32; const p = balanco(t, 4) * 2; gente(q, colega(e, 30 + i), { bracos: [[-20, 50], [20, -50]], rosto: { vira: 0, expr: 'sorriso', fala: t % 6 < 3 } }, x + p, 116, false, 0); }
-    const j = gente(q, eu, { bracos: [[-46, -70], [46, 70]], rosto: { vira: 0, expr: 'riso', fala: t % 8 < 6 } }, 100, 136); for (let i = 0; i < 4; i++) { const k = (t + i * 10) % 40; nota(q, Math.round(100 + Math.sin(i * 1.9 + k / 8) * (16 + k)), 96 - k, 19); }
+    q.ret(28, 114, 144, 9, 12); q.ret(28, 114, 144, 2, 10); q.ret(28, 122, 144, 1, 0);
+    for (let i = 0; i < 4; i++) { const x = [42, 70, 130, 158][i]!; const p = balanco(t, 4) * 2; gente(q, colega(e, 30 + i), { bracos: [[-20, 50], [20, -50]], rosto: { vira: 0, expr: 'sorriso', fala: t % 6 < 3 } }, x + p, 117); }
+    const j = gente(q, eu, { bracos: [[-46, -70], [46, 70]], rosto: { vira: 0, expr: 'riso', fala: t % 8 < 6 } }, 100, 138); for (let i = 0; i < 4; i++) { const k = (t + i * 10) % 40; nota(q, Math.round(100 + Math.sin(i * 1.9 + k / 8) * (16 + k)), 96 - k, 19); }
     for (const [x, pap] of [[44, 'pai'], [78, 'avo'], [122, 'mae'], [156, 'irmao']] as const) { const a = e.quem(pap) ?? alguem(`plateia do coral ${x}`, 40, x % 4 === 0, 'social'); const jc = costas(q, a, x, 172, 38); if (pap !== 'irmao') { gota(q, jc.cabeca[0] + 13, jc.cabeca[1], t + x); q.ret(jc.cabeca[0] - 15, jc.cabeca[1] - 1 - ((t >> 2) % 2), 6, 7, 6); } toques.push({ x: x - 14, y: 130, w: 28, h: 30, ...(e.quem(pap) ? { quem: pap } : {}), fala: pap === 'irmao' ? 'Acabou? Já pode bater palma?' : 'Não é choro. É o ar-condicionado.' }); }
     toques.push(toque('eu', 100, 136, j, '(Achou a família. Primeira fila. Todos chorando.)')); return toques;
   }

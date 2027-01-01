@@ -138,7 +138,7 @@ const SO_NESTE_ANO: ReadonlySet<string> = new Set(['primeiro_voto', 'festa_80'])
 const podeEsperar = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && (s.tensao ?? 1) <= 1 && esperaUmAno(e, s);
 /** O golpe do ano (I-492): a crise que demite demite neste ano. Na fila das marcadas, três em cada quatro demissões chegavam anos depois da crise que as causou, ou não chegavam.
  * O fundo no nome de quem nasce rico abre aos 21 (familia.ts › regraDoFundo): atrás da fila, um em cada quatro o recebia aos 26 ou não recebia. */
-const DESTE_ANO: ReadonlySet<string> = new Set(['demissao', 'demissao_com_fortuna', 'o_contrato_de_la', 'negocio_no_aperto', 'fundo_da_familia']);
+const DESTE_ANO: ReadonlySet<string> = new Set(['a_tv_foi_embora', 'a_tv_voltou', 'demissao', 'demissao_com_fortuna', 'o_contrato_de_la', 'negocio_no_aperto', 'fundo_da_familia']);
 /** A que tem ano certo não espera nem o primeiro emprego: o velório, gente chegando, a coroa, o último aviso, o laço com a outra vida. */
 const esperaUmAno = (e: EstadoVida, s: Storylet | undefined): boolean => s !== undefined && !DESTE_ANO.has(s.id) && s.efeitos?.personagens === undefined && s.id !== 'jubilamento' && !ehVelorio(s.id) && !s.id.startsWith('o_dia_do_sonho_') && s.id !== e.retorno?.volta && !respostaDaSucessao(s.id);
 

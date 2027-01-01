@@ -138,8 +138,9 @@ export const ladeira: Cenario = (q, e) => {
     rua(q, 360, t);
     emPe(amigo, 52, { lado: 1, tronco: 20, bracos: [[30, 10], [26, 8]], rosto: { vira: 3, expr: 'riso' } }, 'amigo', 'Tá saindo FUMAÇA!');
     emPe(menor, 150, { lado: -1, bracos: [[-96, -96], [-20, -10]], rosto: { vira: -3, expr: 'susto' } }, '', 'Dá pra ver do outro lado!');
-    const y = Math.round(noChao(100)) + 24;
-    const j = gente(q, eu, { bracos: [[-20, -10], [60, 176]], pernas: [[-8, 0], [30, -20]], rosto: { vira: 2, olha: -1, expr: 'susto' } }, 100, y);
+    const pulo = Math.round(Math.abs(Math.sin(t / 2.5)) * 6); const y = Math.round(noChao(100)) + 24 - pulo;
+    tabua(q, 158, Math.round(noChao(158)) + 24, 0, false);
+    const j = gente(q, eu, { descalco: true, bracos: [[-70, -50], [60, 176]], pernas: [[-4, 0], [62, -74]], rosto: { vira: 2, olha: -1, expr: 'susto' } }, 100, y);
     const [mx, my] = j.maos[1];
     objeto(q, mx - 4, my - 22, 10, 21, (o) => { o.elipse(4.5, 5, 4, 5, 27); o.elipse(4.5, 15, 4, 5, 27); o.ret(1, 6, 8, 9, 27); o.ret(2, 4, 1, 5, 25); o.ret(7, 4, 1, 5, 25); o.px(4, 3, 25); });
     q.elipse(mx, my - 7, 2, 2, 28); q.px(mx - 2, my - 9, 0); q.px(mx + 2, my - 6, 0);

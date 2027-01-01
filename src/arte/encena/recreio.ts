@@ -18,7 +18,7 @@ export const oBancoDoRecreio: Cenario = (q, e) => {
   const { t } = e; const eu = escolar(e.eu, e); const novo = turma(e, 1); const toques: Toque[] = []; patio(q, e);
   // a bola e o barulho dos outros, lá atrás
   const junto = e.quando === 'depois' && e.escolha !== 2;
-  for (const n of [4, 5]) { const x = (junto ? [32, 62] : [94, 172])[n - 4]! + Math.round(Math.sin((t + n * 9) / 7) * 4); gente(q, turma(e, n), { bracos: [[-40, -60], [40, 60]], rosto: { vira: n % 2 ? 2 : -2, expr: 'riso' } }, x, 120 + (n % 2) * 3, false, 8); }
+  for (const n of [4, 5]) { const x = (junto ? [32, 62] : [94, 172])[n - 4]! + Math.round(Math.sin((t + n * 9) / 7) * 4); gente(q, turma(e, n), { bracos: [[-40, -60], [40, 60]], rosto: { vira: n % 2 ? 2 : -2, expr: 'riso' } }, x, 136 + (n % 2) * 3, false, 8); }
   banco(q, 128, 148);
   if (e.quando === 'antes' || e.escolha === 2) {
     const passou = e.quando === 'depois'; const k = passou ? t % 60 : 0; const ida = k < 30 ? k / 30 : 2 - k / 30;

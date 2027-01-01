@@ -25,3 +25,17 @@ export function faltaNaMao(e: EstadoVida, valor: number): string | null {
   const resto = empresasDe(e).length > 0 && parteNasEmpresas(e) >= valor ? '; o resto do seu dinheiro está nas empresas, e passa para a conta em Dinheiro › Empresas' : '';
   return `custa ${formatarDinheiro(valor)}, e você tem ${formatarDinheiro(tem)} entre conta e investimentos${resto}`;
 }
+
+/** O dinheiro de quem cria: a mãe, o pai e a avó vivos. Sem ninguém, não há família para contar. */
+export function dinheiroDaFamilia(vida: EstadoVida): number | null {
+  const quem = ['mae', 'pai', 'avo'].map((p) => vida.entidades[p]).filter((p) => p && p.vivo !== false && !p.q['rompido']);
+  return quem.length ? quem.reduce((t, p) => t + (p!.n['dinheiro'] ?? 0), 0) : null;
+}
+
+/** O aperto que se vê na casa de quem ainda mora com a família: quem perdeu o emprego e quanto sobrou. */
+export function apertoDaFamilia(vida: EstadoVida): 0 | 1 | 2 {
+  const tem = dinheiroDaFamilia(vida);
+  if (vida.idade >= 18 || tem === null) return 0;
+  const parado = ['mae', 'pai'].some((k) => { const p = vida.entidades[k]; return p && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && (p.q['desempregado'].idade ?? 0) > 0; });
+  return tem < 300 || (parado && tem < 1500) ? 2 : tem < 1500 || (parado && tem < 30000) ? 1 : 0;
+}

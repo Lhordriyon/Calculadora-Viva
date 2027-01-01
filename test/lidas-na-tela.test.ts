@@ -357,23 +357,30 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
   });
 
   it('quem está na sua vida e resolveu agir tem a vez: o pedido de padrinho não some no meio das cenas do mundo', () => {
-    // Alguns anos têm coisa mais urgente (uma formatura, um aperto, a urna): vale o melhor de seis anos seguidos, em três vidas.
-    const porAno = [3, 11, 12].flatMap((semente) => [27, 28, 29, 30, 31, 32].map((ano) => [semente, ano] as const)).map(([semente, ano]) => {
-      const base = ate(semente, ano);
-      if (!base.entidades['amigo']) return 0;
-      let doAmigo = 0;
-      for (let i = 0; i < 60; i++) {
-        const e = structuredClone(base);
-        e.agenda.length = 0;
-        e.rng = criarRng(1000 + i);
-        garantir(e);
-        const s = c.porId.get('padrinho_casamento')!;
-        const pedido: Candidato = { s, ator: 'amigo', causa: 'npc', causas: [], saliencia: 5, urgente: false };
-        if (escolherDoAno(e, c, undefined, [pedido])?.s.id === s.id) doAmigo++;
+    // Alguns anos têm coisa mais urgente (uma formatura, um aperto, a urna). Vale o melhor de seis anos seguidos, em doze vidas
+    // seguidas: três escolhidas a dedo mudavam de resultado a cada história nova da infância. Em quarenta vidas, dez dão a vez.
+    const s = c.porId.get('padrinho_casamento')!;
+    const pedido: Candidato = { s, ator: 'amigo', causa: 'npc', causas: [], saliencia: 5, urgente: false };
+    let vidas = 0;
+    for (let semente = 1; semente <= 12; semente++) {
+      const e = nascer(c, { semente, ano: 2026 });
+      const r = criarRng(semente);
+      let melhor = 0;
+      for (const idade of [27, 28, 29, 30, 31, 32]) {
+        while (e.vivo && (e.idade < idade || e.pendente)) passo(e, c, r);
+        if (!e.vivo || !e.entidades['amigo']) continue;
+        let doAmigo = 0;
+        for (let i = 0; i < 20; i++) {
+          const x = structuredClone(e);
+          x.agenda.length = 0;
+          x.rng = criarRng(1000 + i);
+          if (escolherDoAno(x, c, undefined, [pedido])?.s.id === s.id) doAmigo++;
+        }
+        melhor = Math.max(melhor, doAmigo);
       }
-      return doAmigo;
-    });
-    expect(Math.max(...porAno)).toBeGreaterThan(6);
+      if (melhor > 2) vidas++;
+    }
+    expect(vidas).toBeGreaterThanOrEqual(2);
   });
 });
 

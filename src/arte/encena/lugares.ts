@@ -53,8 +53,9 @@ export function cozinha(q: Quadro, e: Encenada, panela = true): void {
 /** O quarto de quem cresce: a cama, a escrivaninha, os pôsteres da idade. */
 export function quarto(q: Quadro, e: Encenada, noite = false): void {
   const { nivel } = e.ctx;
-  const cor = [10, 20, 28, 23, 28, 20, 4, 6, 6, 20][nivel] ?? 28;
-  parede(q, RODAPE, nivel === 0 ? 'descascada' : 'lisa', noite ? 25 : cor, noite ? 1 : [11, 9, 27, 22, 27, 19, 3, 5, 5, 19][nivel] ?? 27);
+  const cor = [10, 20, 8, 23, 20, 8, 4, 6, 6, 20][nivel] ?? 8;
+  parede(q, RODAPE, nivel === 0 ? 'descascada' : 'listra', noite ? 25 : cor, noite ? 26 : [11, 9, 9, 24, 9, 9, 5, 5, 5, 9][nivel] ?? 9);
+  if (nivel > 0) q.ret(0, RODAPE - 24, q.w, 2, noite ? 26 : 6);
   chao(q, RODAPE, nivel <= 1 ? 'cimento' : 'tabua', noite ? 2 : nivel <= 1 ? 3 : 11, noite ? 1 : nivel <= 1 ? 2 : 12);
   q.ret(0, RODAPE - 3, q.w, 3, noite ? 2 : 6);
   janela(q, 130, 58, 38, 36, noite ? 25 : 28, e.t, e.eu.idade < 12 ? 27 : 30, (o) => horizonte(o, e.t, e.ctx.semente, noite));

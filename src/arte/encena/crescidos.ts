@@ -325,7 +325,7 @@ export const sonho: Cenario = (q, e) => {
       return toques;
     }
     quarto(q, e); camaDeLado(q, 26, 142, 60, 16);
-    objeto(q, 92, 58, 32, 76, (o) => { o.ret(0, 0, 32, 76, 11); o.ret(3, 3, 26, 70, 28); o.linha(6, 30, 20, 10, 6); });
+    objeto(q, 92, 58, 32, 76, (o) => { o.ret(0, 0, 32, 76, 11); o.ret(3, 3, 26, 70, 28); gente(o, e.eu, { lado: -1, bracos: [[-120, -150], [30, 120]], rosto: { vira: -2, expr: 'riso' } }, 17, 74, false, 0); for (const [x, w] of [[0, 3], [29, 3]] as const) o.ret(x, 0, w, 76, 11); o.linha(6, 30, 20, 10, 6); });
     const d = DANCA[(t >> 3) % 2]!;
     const j = gente(q, e.eu, { bracos: [(t >> 3) % 2 ? [-150, -170] : [-60, -110], [50, 160]], ...(d.tronco ? { tronco: d.tronco } : {}), maosNoRosto: true, pernas: [[-20, 6], [20, -6]], rosto: { vira: 2, expr: 'riso' } }, 138, 152);
     const [x, y] = j.maos[1]; objeto(q, x - 10, y - 4, 7, 8, (o) => { o.ret(0, 0, 7, 8, 12); for (let i = 0; i < 8; i += 2) o.ret(0, i, 2, 1, 20); });

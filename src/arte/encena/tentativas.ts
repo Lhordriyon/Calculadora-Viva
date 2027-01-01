@@ -46,7 +46,7 @@ export const bullying: Cenario = (q, e) => {
     }
     g.forEach((a, i) => gente(q, a, { lado: 1, bracos: [[-20, 20], [20, 30]], pernas: [[14 * balanco(t + i, 2), 0], [-14 * balanco(t + i, 2), 0]], rosto: { vira: 3, expr: 'riso' } }, Math.min(215, [140, 160, 178][i]! + (t >> 1)), 138 + (i % 2) * 5));
     const ja = naCadeira(q, { ...amigo, oculos: false }, 62, 152, { bracos: [[-40, 100], [50, -110]], rosto: { vira: 2, olha: 1, expr: 'serio' } }, 6);
-    const j = naCadeira(q, { ...eu, estado: 'ferido' }, 100, 152, { bracos: [[-30, 20], [44, 160]], maosNoRosto: true, rosto: { vira: -2, olha: 0, expr: t % 40 < 22 ? 'dor' : 'sorriso' } }, 6);
+    const j = naCadeira(q, eu, 100, 152, { bracos: [[-30, 20], [44, 160]], maosNoRosto: true, rosto: { vira: -2, olha: 0, expr: t % 40 < 22 ? 'dor' : 'sorriso' } }, 6); q.ret(j.pes[1][0] - 3, j.pes[1][1] - 9, 7, 5, 6); q.ret(j.pes[1][0], j.pes[1][1] - 8, 2, 3, 16);
     objeto(q, 70, 130, 17, 8, (o) => { o.moldura(0, 1, 7, 6, 1, 28); o.moldura(10, 1, 7, 6, 1, 28); o.ret(7, 2, 3, 2, 6); o.linha(11, 2, 15, 6, 0); });
     toques.push(toque('eu', 100, 152, j, 'A gente ganhou, né? …Mais ou menos.'), toque('amigo', 62, 152, ja, 'Com fita adesiva fica até mais estiloso.'), { x: 68, y: 128, w: 20, h: 12, fala: 'Trincou uma lente. Só uma.' });
     return toques;

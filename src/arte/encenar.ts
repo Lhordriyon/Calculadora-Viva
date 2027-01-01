@@ -1,3 +1,4 @@
+import { aTvFoiEmbora, aTvVoltou, oCanalUnico, oSofaDoVizinho } from './encena/tv.ts';
 import { boletimNaMochila, fiado, jaComi, oPratoComPires, sapatoGrande } from './encena/apertos.ts';
 import { acidenteEmCasa, baldeDaPracinha, primeiraPalavra, primeiroDia } from './encena/comecos.ts';
 import { festaEscondida, festaTema, noiteDaVela, radioDaAvo, sonho } from './encena/crescidos.ts';
@@ -39,6 +40,10 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   enem,
   primeiro_emprego: primeiroEmprego,
   a_terca_em_casa: tercaEmCasa,
+  a_tv_foi_embora: aTvFoiEmbora,
+  o_canal_unico: oCanalUnico,
+  o_sofa_do_vizinho: oSofaDoVizinho,
+  a_tv_voltou: aTvVoltou,
   o_bilhete_no_tenis: bilheteNoTenis,
   o_cracha_na_carteira: crachaNaCarteira,
   o_pote_de_brigadeiro: poteDeBrigadeiro,

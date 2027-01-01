@@ -1,4 +1,4 @@
-import { dinheiroDaFamilia } from '../arte/onde.ts';
+import { dinheiroDaFamilia } from '../motor/bolso.ts';
 import { useRef } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
 import { paisDeLa } from '../motor/la-fora.ts';

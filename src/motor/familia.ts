@@ -6,6 +6,7 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
+import { apertoDaFamilia } from './bolso.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { acertarFronteira, cidadeNoBrasil, moraFora } from './fora.ts';
 import { daNacao } from './nacoes.ts';
@@ -546,7 +547,7 @@ export function regrasDosPersonagens(
               ganhar(e, reg, papel, 'desempregado', id);
               somar(e, reg, papel, 'renda', -(en.n['renda'] ?? 0) * 0.7);
               // Para quem ainda é criança, a demissão de quem cria é uma cena da casa, com escolha, e não uma linha no rodapé. Com reserva de sobra, a conta de luz não depende do brigadeiro.
-              if (!irmao && e.idade >= 6 && e.idade <= 15 && e.ano >= 1985 && (en.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA && !e.vistos['a_terca_em_casa'] && !e.agenda.some((a) => a.evento === 'a_terca_em_casa')) e.agenda.push({ evento: 'a_terca_em_casa', ano: e.ano, origem: id, ator: papel });
+              if (!irmao && e.idade >= 6 && e.idade <= 15 && e.ano >= 1985 && (en.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA && !jaVeio(e, 'a_terca_em_casa') && !e.agenda.some((a) => a.evento === 'a_terca_em_casa')) e.agenda.push({ evento: 'a_terca_em_casa', ano: e.ano, origem: id, ator: papel });
             },
             { como_perdeu: comoPerdeu(e, papel, en, irmao) },
             pelaFase === null ? [] : [pelaFase],
@@ -610,6 +611,29 @@ export function regrasDosPersonagens(
       filhoVoltaParaOBrasil(e, c, papel, en, idade);
     }
   }
+  aTelevisaoDaSala(e, regAno);
+}
+
+/** A cena de uma pessoa fica guardada com quem ela foi vivida (`cena#mae`): vale ter vindo com qualquer uma. */
+const jaVeio = (e: EstadoVida, cena: string): boolean => Object.keys(e.vistos).some((k) => k === cena || k.startsWith(`${cena}#`));
+
+/**
+ * A família que empobrece na infância de quem joga vende a televisão, e a criança vê a hora em que ela sai; quando o
+ * dinheiro volta, ela volta. Antes, a sala ficava sem a TV e o saldo ia a zero sem ninguém dizer nada (32 de 150 infâncias).
+ */
+function aTelevisaoDaSala(e: EstadoVida, regAno: Mudanca[]): void {
+  const eu = e.entidades['eu']!;
+  if (e.idade > 16 || e.ano < 1970 || (eu.n['classe_origem'] ?? 2) < 1 || eu.q['filho_do_circo']) return;
+  const agora = apertoDaFamilia(e);
+  // Quem ainda não tinha memória quando o aperto chegou nunca viu uma televisão em casa: ninguém a leva embora.
+  if (agora < 2 && eu.q['nunca_teve_tv']) perder(e, regAno, 'eu', 'nunca_teve_tv', 'dinheiro');
+  if (e.idade < 4) {
+    if (agora === 2 && !eu.q['nunca_teve_tv']) ganhar(e, regAno, 'eu', 'nunca_teve_tv', null, 'dinheiro');
+    return;
+  }
+  const ator = ['mae', 'pai'].find((p) => { const en = e.entidades[p]; return en && en.vivo !== false && !en.q['ausente'] && !en.q['rompido']; });
+  const evento = agora === 2 && !eu.q['nunca_teve_tv'] ? 'a_tv_foi_embora' : agora < 2 && jaVeio(e, 'a_tv_foi_embora') ? 'a_tv_voltou' : null;
+  if (evento && ator && !jaVeio(e, evento) && !e.agenda.some((a) => a.evento === evento)) e.agenda.push({ evento, ano: e.ano, origem: null, ator });
 }
 
 /** Quem joga trabalha com gente: empregado (colega e chefe) ou por conta, do negócio ou do ofício (o colega do dia a dia); sem trabalho, ninguém. */

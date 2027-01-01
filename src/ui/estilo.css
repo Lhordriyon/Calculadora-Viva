@@ -559,6 +559,11 @@ button {
   white-space: nowrap;
 }
 
+.placa h1.nome-longo {
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+
 .placa .sobrenome {
   font-size: 14px;
   font-weight: 600;
@@ -1101,7 +1106,8 @@ button {
 }
 
 /* O porquê: a causa de um ano anterior, discreta, abaixo do que aconteceu. */
-.entrada .porque {
+.entrada .porque,
+.cartao-evento .porque {
   margin-top: 4px;
   font-size: 14px;
   font-style: italic;
@@ -3452,6 +3458,11 @@ button {
 
 .cartao-evento.feito .chips {
   margin: 10px 0 0;
+}
+
+/* Sem altura para tudo, o porquê cede antes de o texto ser cortado: ele continua na linha do tempo. */
+.cartao-evento.apertado .porque {
+  display: none;
 }
 
 .cartao-evento.feito .volta {

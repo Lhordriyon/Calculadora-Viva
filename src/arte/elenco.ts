@@ -136,7 +136,8 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
     ...(fios ? { fios } : {}),
     cabelo: calvo ? 0 : t.cabelo,
     barba: idade < 19 ? 0 : t.barba,
-    oculos: t.oculos ? idade > 7 : idade > 46 && sorte(chave, 'oc') < 0.5,
+    // Quem joga só ganha os óculos aos 13: antes disso, os óculos do recreio são os do amigo, e ele não os tira mais.
+    oculos: t.oculos ? idade > (id === 'eu' ? 12 : 7) : (id === 'amigo' && Boolean(vida.vistos['bullying_recreio#amigo'] ?? vida.vistos['bullying_recreio'])) || (idade > 46 && sorte(chave, 'oc') < 0.5),
     roupa,
     estado,
     ...(DE_TODO_DIA.includes(roupa) ? { tinta: escolher(CORES_DE_ROUPA, `${chave}${vida.ano >> 2}`, 'tinta') } : {}),

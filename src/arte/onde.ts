@@ -1,3 +1,4 @@
+import { apertoDaFamilia, dinheiroDaFamilia } from '../motor/bolso.ts';
 import { muralDe } from './encena/mural.ts';
 import { terraAqui } from '../motor/gaia.ts';
 import { anoDeEleicao, faseDe } from '../motor/pais.ts';
@@ -86,11 +87,6 @@ export function ondeAcontece(vida: EstadoVida, texto: string, id: string, palco?
   return achou ?? 'casa';
 }
 
-/** O dinheiro de quem cria: a mãe, o pai e a avó vivos. Sem ninguém, não há família para contar. */
-export function dinheiroDaFamilia(vida: EstadoVida): number | null {
-  const quem = ['mae', 'pai', 'avo'].map((p) => vida.entidades[p]).filter((p) => p && p.vivo !== false && !p.q['rompido']);
-  return quem.length ? quem.reduce((t, p) => t + (p!.n['dinheiro'] ?? 0), 0) : null;
-}
 /** Até onde o dinheiro da família vai em cada classe: a casa só muda quando ele sai muito dessa faixa. */
 const FAIXAS: readonly (readonly [number, number])[] = [[-Infinity, 4e3], [3e3, 4e4], [4e4, 2e5], [2e5, 1.1e6], [1.1e6, 5.2e6], [5.2e6, 1e8], [1e8, Infinity]];
 function classeDaFamilia(vida: EstadoVida): number {
@@ -122,13 +118,6 @@ export function nivelDaCasa(vida: EstadoVida): number {
   return conta(p > 40e6 ? 7 : p > 4e6 || r > 900000 ? 6 : r > 260000 || p > 1.2e6 ? 5 : r > 95000 || p > 250000 ? 4 : r > 45000 || p > 60000 ? 3 : r > 19000 || p > 9000 ? 1 : 0);
 }
 
-/** O aperto que se vê na casa de quem ainda mora com a família: quem perdeu o emprego e quanto sobrou. */
-export function apertoDaFamilia(vida: EstadoVida): 0 | 1 | 2 {
-  const tem = dinheiroDaFamilia(vida);
-  if (vida.idade >= 18 || tem === null) return 0;
-  const parado = ['mae', 'pai'].some((k) => { const p = vida.entidades[k]; return p && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && (p.q['desempregado'].idade ?? 0) > 0; });
-  return tem < 300 || (parado && tem < 1500) ? 2 : tem < 1500 || (parado && tem < 30000) ? 1 : 0;
-}
 /** A criança do circo cresce no trailer, enquanto o dinheiro é o de sempre. */
 const noTrailer = (vida: EstadoVida): boolean => vida.idade < 18 && Boolean(vida.entidades['eu']!.q['filho_do_circo']) && !bensDe(vida).some((b) => b.q['moradia']) && nivelDaCasa(vida) <= 5;
 
@@ -145,7 +134,7 @@ export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
 /** O que o desenho precisa saber da vida: a época, a era e o nível da casa. */
 export function ctxDe(vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, comCasa = true): Ctx {
   const era = eraDe(vida, c).id as Epoca;
-  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0, mural: muralDe(vida), ...(comCasa ? { aperto: apertoDaFamilia(vida), trailer: noTrailer(vida) } : {}) };
+  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0, mural: muralDe(vida), ...(comCasa ? { aperto: apertoDaFamilia(vida), tvDePapel: (vida.entidades['eu']!.q['tv_de_papel']?.v ?? 0) > 0, trailer: noTrailer(vida) } : {}) };
 }
 
 export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {

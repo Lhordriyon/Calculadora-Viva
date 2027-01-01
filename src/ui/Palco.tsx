@@ -1,3 +1,4 @@
+import { porqueDe } from '../motor/virada.ts';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { idDaRef } from '../arte/encenar.ts';
 import { conteudo } from '../conteudo.ts';
@@ -182,6 +183,8 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
   if (feita) {
     const chips = chipsDe(feita, (papel) => vida.entidades[papel]?.nome);
     const esc = conteudo.porId.get(idDaRef(feita.ref))?.escolhas?.[feita.escolha?.indice ?? 0];
+    // A volta de uma escolha antiga diz de onde veio na hora em que acontece; na linha do tempo, a frase às vezes não cabe.
+    const porque = porqueDe(feita, new Map(vida.historico.map((h) => [h.id, h])));
     const volta = [esc?.efeitos, esc?.resultado?.efeitos, esc?.sucesso?.efeitos, esc?.fracasso?.efeitos].some((ef) => ef?.agendar?.length);
     return (
       <div class="palco com-evento">
@@ -193,6 +196,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
           <p class="texto" id="texto-evento">
             {feita.resultado ?? feita.texto}
           </p>
+          {porque && <p class="porque">Porque aos {porque.idade}, {porque.texto}.</p>}
           {chips.length > 0 && (
             <ul class="chips">
               {chips.map((c) => (

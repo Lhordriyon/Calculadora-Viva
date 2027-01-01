@@ -535,6 +535,137 @@
     ]
   },
   {
+    "id": "a_tv_foi_embora",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": ["mae", "pai"],
+    "texto": "O dinheiro acabou antes do mês, e dois homens levaram a televisão da sala. Ficaram a antena e um quadrado claro na parede. {ator} disse que ela foi passear.",
+    "resumo": "viu levarem a televisão da sala",
+    "escolhas": [
+      {
+        "texto": "Desenhar uma de papel",
+        "costume": "crianca",
+        "resumo": "desenhou uma televisão no lugar da que foi vendida",
+        "resultado": {
+          "texto": "Ficou com antena de palito e um canal só, o seu. Às oito, {ator} sentou no sofá e assistiu ao jornal inteiro.",
+          "efeitos": { "felicidade": 2, "ator.vinculo": 5, "marcas": ["tv_de_papel"], "agendar": [{ "evento": "o_canal_unico", "em": [1, 2] }] }
+        }
+      },
+      {
+        "texto": "Perguntar quem comprou",
+        "costume": "firme",
+        "resumo": "perguntou quem comprou a televisão da sala",
+        "resultado": {
+          "texto": "Foi o vizinho de trás. Da janela da sala dá para ver a novela, se todo mundo ficar quieto. Vocês ficaram.",
+          "efeitos": { "felicidade": -1, "inteligencia": 1, "ator.confianca": 5, "agendar": [{ "evento": "o_sofa_do_vizinho", "em": [1, 2] }] }
+        }
+      },
+      {
+        "texto": "Dizer que nem gostava dela",
+        "costume": "calado",
+        "resumo": "disse que nem gostava da televisão que venderam",
+        "resultado": {
+          "texto": "{ator} fez que acreditou. À noite, sem combinar, vocês dois ficaram um tempo olhando para o quadrado.",
+          "efeitos": { "felicidade": -2, "ator.vinculo": 3, "ator.confianca": 2, "agendar": [{ "evento": "o_sofa_do_vizinho", "em": [1, 2] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_canal_unico",
+    "encenada": true,
+    "apenasAgendado": true,
+    "texto": "Veio gente da escola fazer trabalho de ciências. Parou na frente da sua televisão de papel e perguntou, muito a sério, que canal ela pega.",
+    "resumo": "recebeu uma visita diante da televisão de papel",
+    "escolhas": [
+      {
+        "texto": "Entrar na tela e dar as notícias",
+        "costume": "presente",
+        "resumo": "deu as notícias de dentro da televisão de papel",
+        "resultado": {
+          "texto": "Você recortou a tela, pôs a cara no buraco e leu a previsão do tempo. O trabalho saiu às dez da noite. Tirou sete.",
+          "efeitos": { "felicidade": 4, "aparencia": 1 }
+        }
+      },
+      {
+        "texto": "Tirar da parede e dobrar",
+        "costume": "calado",
+        "resumo": "tirou da parede a televisão de papel",
+        "resultado": {
+          "texto": "Dobrou em quatro e pôs no meio do caderno. Fizeram o trabalho olhando para a mesa. Tirou nove.",
+          "efeitos": { "felicidade": -2, "inteligencia": 2, "removerMarcas": ["tv_de_papel"] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sofa_do_vizinho",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": ["mae", "pai"],
+    "texto": "Dia de final. O vizinho que comprou a televisão de vocês virou o sofá dele, abriu a janela e gritou que cabem mais três.",
+    "resumo": "foi chamado pelo vizinho que comprou a televisão",
+    "escolhas": [
+      {
+        "texto": "Pular o muro com {ator}",
+        "costume": "presente",
+        "resumo": "viu a final na televisão que tinha sido da sua casa",
+        "resultado": {
+          "texto": "O botão do volume ainda era o que você quebrou. No gol, ninguém lembrou de quem era a televisão.",
+          "efeitos": { "felicidade": 4, "ator.vinculo": 4 }
+        }
+      },
+      {
+        "texto": "Ouvir de casa, com a janela aberta",
+        "costume": "folga",
+        "resumo": "ouviu a final pela janela, na própria sala",
+        "resultado": {
+          "texto": "O grito do vizinho chegava antes de tudo. Vocês comemoraram o gol sem ver, e {ator} narrou como foi. Inventou metade.",
+          "efeitos": { "felicidade": 2, "inteligencia": 1, "ator.vinculo": 3, "ator.confianca": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_tv_voltou",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": ["mae", "pai"],
+    "trechos": { "parede": [{ "se": { "eu.tv_de_papel": { "min": 1 } }, "texto": "A de papel continua na parede, esperando a vez dela." }, { "texto": "O quadrado claro na parede ainda estava lá, esperando." }] },
+    "texto": "{ator} entrou de costas, puxando uma caixa: televisão, em dez vezes. O dinheiro tinha voltado a dar. {parede}",
+    "resumo": "viu a televisão voltar para a sala",
+    "escolhas": [
+      {
+        "texto": "Ligar no volume mais alto",
+        "costume": "crianca",
+        "resumo": "ligou a televisão nova no volume mais alto",
+        "resultado": {
+          "texto": "{ator} mandou abaixar. Depois riu, porque fazia tempo que ninguém precisava mandar.",
+          "efeitos": { "felicidade": 4, "ator.vinculo": 2 }
+        }
+      },
+      {
+        "texto": "Deixar {ator} escolher o canal",
+        "costume": "presente",
+        "resumo": "deixou {ator} escolher o primeiro canal da televisão nova",
+        "resultado": {
+          "texto": "Pôs na novela que tinha parado no meio. A mocinha agora era a vilã, e vocês ficaram até o fim para entender.",
+          "efeitos": { "felicidade": 2, "ator.vinculo": 5, "ator.confianca": 2 }
+        }
+      },
+      {
+        "texto": "Emoldurar a de papel",
+        "costume": "crianca",
+        "condicoes": { "marcas": ["tv_de_papel"] },
+        "resumo": "pôs uma moldura na televisão de papel",
+        "resultado": {
+          "texto": "A nova ficou embaixo; a de papel, em cima, na moldura. Quem entra na sala repara primeiro na que não liga.",
+          "efeitos": { "felicidade": 3, "ator.vinculo": 4 }
+        }
+      }
+    ]
+  },
+  {
     "id": "a_terca_em_casa",
     "encenada": true,
     "apenasAgendado": true,
