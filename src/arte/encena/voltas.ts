@@ -19,6 +19,8 @@ export function mao(q: Quadro, x: number, y: number, k: number, cor: number, bor
 const rolo = (q: Quadro, x: number, y: number, cor: number): void => { q.linha(x, y, x, y - 12, 12); q.linha(x + 1, y, x + 1, y - 12, 13); q.ret(x - 1, y - 15, 8, 2, 2); objeto(q, x - 7, y - 23, 16, 7, (o) => { o.ret(0, 0, 16, 7, cor); o.ret(0, 5, 16, 2, 4); }); };
 
 /** O dia de pintar a sala: a mão de chocolate dos três anos reaparece na terceira demão. */
+/** A cor que a sala tinha antes do dia de pintar. */
+export const tintaVelha = (nivel: number): number => [10, 20, 23, 28, 8, 20, 4, 6, 6, 16][nivel] ?? 23;
 export const maoNaParede: Cenario = (q, e) => {
   const { t } = e;
   const { papel, ap: mae } = adulto(e, ['mae', 'avo', 'pai']);
@@ -60,8 +62,7 @@ export const maoNaParede: Cenario = (q, e) => {
     // a parede nova, com um quadrado velho no meio
     sala(q, e, 0); pintada(200);
     q.ret(82, 73, 28, 30, 255); // o pedaço que ninguém pintou
-    const velha = [10, 20, 23, 28, 8, 20, 4, 6, 6, 16][e.ctx.nivel] ?? 23;
-    q.ret(82, 73, 28, 30, velha === nova ? 20 : velha); q.ret(82, 73, 28, 1, 27); q.ret(109, 73, 1, 30, 27); marca();
+    q.ret(82, 73, 28, 30, tintaVelha(e.ctx.nivel)); q.ret(82, 73, 28, 1, 27); q.ret(109, 73, 1, 30, 27); marca();
     const jm = gente(q, mae, { lado: 1, bracos: [[70, 84], [20, 30]], rosto: { vira: -2, olha: -1, expr: 'sorriso', pisca: t % 25 === 0 } }, 70, 149);
     const j = gente(q, e.eu, { bracos: [[-10, -6], [146, 176]], rosto: { vira: -1, olha: -1, expr: 'riso' } }, 94, 150);
     coracao(q, 96, 62 - ((t >> 2) % 5));

@@ -26,7 +26,7 @@
     "verbo": "estudar",
     "rotulo": "perguntar o porquê de tudo",
     "idade": [3, 6],
-    "texto": "Por que o céu é azul? Por que o vovô é careca? Por que não posso comer areia? Ninguém em casa sabia metade das respostas.",
+    "texto": "Por que o céu é azul? Por que gente velha encolhe? Por que não posso comer areia? Ninguém em casa sabia metade das respostas.",
     "resumo": "perguntou o porquê de tudo",
     "efeitos": { "inteligencia": 2, "mae.vinculo": 1 }
   },
@@ -59,7 +59,7 @@
     "rotulo": "natação no clube",
     "idade": [4, 12],
     "condicoes": { "classe_origem": { "min": 3 } },
-    "texto": "Touca apertada, cloro no nariz e uma medalha de participação que você guardou por vinte anos.",
+    "texto": "Touca apertada, cloro no nariz e uma medalha de participação, que dormiu no pescoço por uma semana.",
     "resumo": "fez natação no clube",
     "efeitos": { "saude": 3, "felicidade": 1 }
   },
@@ -193,7 +193,7 @@
         },
         {
           "se": { "classe_origem": { "min": 3 } },
-          "texto": "uma festa no salão do prédio, com tema de desenho animado"
+          "texto": "uma festa no salão da esquina, com tema de desenho animado"
         },
         { "texto": "um bolo na laje, com brigadeiro feito na véspera e a rua inteira convidada" }
       ]

@@ -191,7 +191,14 @@
     "verbo": "trabalhar",
     "rotulo": "vender doce na escola",
     "idade": [12, 17],
-    "texto": "Você vendeu [brigadeiro|geladinho|trufa de maracujá] na escola. [O lucro virou fone de ouvido.|A diretora fingiu não ver.|Concorrência apareceu na outra sala.]",
+    "texto": "Você vendeu [brigadeiro|geladinho|trufa de maracujá] na escola. {a_venda}",
+    "trechos": {
+      "a_venda": [
+        { "se": { "marcas": ["principe"] }, "texto": "O segurança carregou o isopor. Ninguém pediu fiado, e foi a sua primeira renda sem brasão." },
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "A mesada rende mais, mas aquele dinheiro era seu. O motorista comprou três." },
+        { "texto": "[O lucro virou fone de ouvido.|A diretora fingiu não ver.|Concorrência apareceu na outra sala.]" }
+      ]
+    },
     "resumo": "vendeu doce na escola",
     "efeitos": { "dinheiro": 500, "inteligencia": 0.5, "felicidade": -0.25 }
   },
@@ -213,9 +220,9 @@
     "rotulo": "fazer bico no fim de semana",
     "idade": [14, 17],
     "condicoes": { "classe_origem": { "max": 3 } },
-    "texto": "Fim de semana de bico: [panfletagem no sinal|garçom em festa de quinze anos|ajudante numa oficina]. O dinheiro veio; o dever de casa, não.",
+    "texto": "Fim de semana de bico: [panfletando no sinal|servindo mesa em festa de quinze anos|ajudando numa oficina]. O dinheiro veio; o dever de casa, não.",
     "resumo": "fez bico no fim de semana",
-    "efeitos": { "dinheiro": 1200, "inteligencia": -0.8, "felicidade": -0.25 }
+    "efeitos": { "dinheiro": 600, "inteligencia": -0.8, "felicidade": -0.25 }
   },
   {
     "id": "balcao_negocio",
@@ -631,7 +638,7 @@
     "rotulo": "passar a tarde com a avó",
     "idade": [3, 12],
     "condicoes": { "avo.vivo": true },
-    "texto": "Você passou as tardes com a vó {avo}, [ouvindo histórias de assombração|aprendendo a fazer bolo de fubá|vendo novela que não entendia]. Ela te deixava comer antes do almoço.",
+    "texto": "Você passou as tardes com a vó {avo}, [ouvindo histórias de assombração|aprendendo a fazer bolo de fubá|vendo novela que não entendia]. Ela te deixava comer doce antes do almoço.",
     "resumo": "passou as tardes com a avó",
     "efeitos": { "avo.vinculo": 6, "felicidade": 0.5 }
   },

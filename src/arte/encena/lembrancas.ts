@@ -25,8 +25,9 @@ export const aFoto = (o: Quadro): void => { o.ret(0, 0, 17, 18, 6); o.ret(2, 2, 
 type Pendura = (w: number, h: number, desenho: (o: Quadro) => void, solto?: boolean) => void;
 
 /** O que fica na parede: cada coisa no próprio prego. O número 2 é a lembrança que mudou (o carrinho dado, a segunda foto). */
-export function naParedeDaInfancia(tem: ReadonlySet<string>, pendura: Pendura): void {
-  if (tem.has('mao_de_chocolate')) pendura(18, 18, (o) => mao(o, 8, 13, 0.72, 13), true);
+export function naParedeDaInfancia(tem: ReadonlySet<string>, pendura: Pendura, velha: number): void {
+  // Depois do dia de pintar, a mão mora no quadrado da tinta antiga, que ninguém cobriu.
+  if (tem.has('mao_de_chocolate')) { if (tem.has('em_volta')) pendura(22, 24, (o) => { o.ret(0, 0, 22, 24, velha); o.ret(0, 0, 22, 1, 27); o.ret(21, 0, 1, 24, 27); mao(o, 10, 16, 0.72, 13); }, true); else pendura(18, 18, (o) => mao(o, 8, 13, 0.72, 13), true); }
   if (tem.has('lista_desenhada')) pendura(18, 20, aLista);
   if (tem.has('desenho_do_caramelo')) pendura(20, 16, oDesenho);
   if (tem.has('carrinho_na_parede')) pendura(15, 25, oCarrinho);

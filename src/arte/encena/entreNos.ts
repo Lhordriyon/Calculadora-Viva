@@ -100,7 +100,7 @@ export const brigaEmCasa: Cenario = (q, e) => {
   }
   ceu(q, 100, t, false, 'tarde'); casinha(q, 16, 126, 56, 31, 30, 29, true, 46); casinha(q, 78, 126, 46, 23, 22, 12, true, 40); casinha(q, 130, 126, 54, 17, 16, 25, true, 48);
   q.ret(0, 124, q.w, 36, 4); q.ret(0, 124, q.w, 2, 5); q.ret(0, 146, q.w, 14, 2);
-  const amigo = e.quem('amigo');
+  const amigo = /quarteirão/.test(e.resultado ?? '') ? undefined : e.quem('amigo');
   if (amigo) {
     const j = naCadeira(q, e.eu, 76, 148, { bracos: [[-20, 20], [44, 30]], rosto: { vira: 2, expr: t % 40 < 18 ? 'serio' : 'sorriso', fala: t % 40 < 18 && t % 5 < 3 } }, 9);
     const ja = naCadeira(q, amigo, 120, 148, { bracos: [[-90, -96], [20, 40]], rosto: { vira: -2, expr: t % 40 < 18 ? 'serio' : 'riso' } }, 9);
@@ -153,7 +153,7 @@ export const separacao: Cenario = (q, e) => {
 /** A cadeira vazia. O que cada um faz com ela. */
 export const lutoCedo: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = [];
-  const { papel, ap } = adulto(e); const deLuto: Aparencia = { ...ap, roupa: alguem('luto', 40, ap.mulher, 'luto').roupa };
+  const { papel, ap } = adulto(e); const preto = (a: Aparencia): Aparencia => { const v = alguem('luto', 40, a.mulher, 'luto'); return { ...a, roupa: v.roupa, tinta: v.tinta }; }; const deLuto = preto(ap);
   if (e.quando === 'antes') {
     sala(q, e, 84);
     // O retrato de quem partiu, as flores, as duas velas: é disto que a casa está cheia.
@@ -161,8 +161,10 @@ export const lutoCedo: Cenario = (q, e) => {
     objeto(q, 86, 92, 28, 32, (o) => { o.ret(0, 0, 28, 32, 12); o.ret(2, 2, 24, 28, 19); o.ret(4, 4, 20, 24, 28); const f = new Quadro(20, 24, 28); f.colar(retrato(e.partiu ?? alguem('quem partiu', 66, true, 'florido'), {}), -6, -7, false); o.colar(f, 4, 4, false); for (let i = 0; i < 9; i++) o.ret(19 + i, i, 3, 1, 0); });
     for (const x of [80, 118]) { q.ret(x - 1, 114, 4, 11, 6); q.ret(x, 110 - ((t + x) % 3 > 1 ? 1 : 0), 2, 4, 19); q.px(x, 112, 18); }
     for (const [x, c] of [[86, 31], [91, 6], [96, 19], [103, 31], [109, 6], [114, 30]] as const) { q.elipse(x, 124, 3, 3, 0); q.elipse(x, 124, 2, 2, c); q.ret(x, 127, 1, 4, 22); }
-    for (const [x, k, m] of [[34, 'visita um', true], [170, 'visita dois', false]] as const) gente(q, { ...alguem(k, 50, m, 'luto') }, { bracos: [[-20, 50], [20, -50]], rosto: { vira: x < 100 ? 2 : -2, olha: 1, expr: 'serio', fala: (t + x) % 30 < 6 } }, x, 142);
-    const j = gente(q, e.eu, { bracos: [[-12, 10], [12, -10]], rosto: { vira: t % 50 < 30 ? 3 : 0, expr: t % 50 < 30 ? 'serio' : 'choro' } }, 62, 154);
+    // quem é da casa está no velório; a visita só completa a sala
+    const daCasa = ['pai', 'mae', 'irmao', 'irmao2', 'avo'].filter((p) => p !== papel && e.quem(p));
+    for (const [x, k, m, i] of [[34, 'visita um', true, 0], [170, 'visita dois', false, 1]] as const) gente(q, preto(e.quem(daCasa[i] ?? '') ?? alguem(k, 50, m, 'luto')), { bracos: [[-20, 50], [20, -50]], rosto: { vira: x < 100 ? 2 : -2, olha: 1, expr: 'serio', fala: (t + x) % 30 < 6 } }, x, 142);
+    const j = gente(q, preto(e.eu), { bracos: [[-12, 10], [12, -10]], rosto: { vira: t % 50 < 30 ? 3 : 0, expr: t % 50 < 30 ? 'serio' : 'choro' } }, 62, 154);
     const jm = gente(q, deLuto, { lado: -1, bracos: [[-40, -160], [20, 30]], maosNoRosto: true, rosto: { vira: -2, olha: 1, expr: 'choro' } }, 138, 152);
     toques.push(toque('eu', 62, 154, j, 'Ninguém senta ali. Eu também não.'), toque(papel, 138, 152, jm, 'Vem cá. Fica aqui comigo.'), { x: 84, y: 90, w: 32, h: 60, fala: 'Escolheram a foto em que você também estava. Cortaram você.' });
     return toques;

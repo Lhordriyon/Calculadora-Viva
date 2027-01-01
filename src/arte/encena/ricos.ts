@@ -33,7 +33,7 @@ const colega = (e: Encenada, n: number): Aparencia => escolar(alguem(`colega do 
 const mochila = (q: Quadro, x: number, y: number, cor = 16): void => objeto(q, x, y, 13, 18, (o) => { o.ret(0, 0, 13, 18, cor); o.ret(0, 0, 13, 5, 15); o.ret(3, 9, 7, 6, 15); });
 const tenis = (q: Quadro, x: number, y: number): void => objeto(q, x, y, 11, 6, (o) => { o.ret(0, 0, 5, 6, 27); o.ret(0, 2, 11, 3, 27); o.ret(0, 5, 11, 1, 6); });
 /** O jardim do palácio: a cerca-viva, a fonte e as janelas altas lá atrás. */
-function jardim(q: Quadro, t: number): void {
+export function jardim(q: Quadro, t: number): void {
   ceu(q, 92, t, false); objeto(q, 0, 44, 200, 48, (o) => { o.ret(0, 0, 200, 48, 20); o.ret(0, 0, 200, 4, 19); for (let i = 8; i < 200; i += 24) { o.ret(i, 10, 12, 26, 26); o.ret(i + 1, 11, 10, 12, 27); o.ret(i - 2, 36, 16, 2, 9); } });
   q.ret(0, 90, 200, 14, 21); for (let i = 0; i < 200; i += 8) q.elipse(i + 4, 91, 5, 4, i % 16 ? 22 : 21); q.ret(0, 104, 200, 56, 23); for (let i = 0; i < 44; i++) q.ret((i * 37) % 200, 108 + ((i * 23) % 48), 2, 1, i % 3 ? 22 : 24);
 }

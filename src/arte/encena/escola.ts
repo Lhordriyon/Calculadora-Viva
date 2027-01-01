@@ -21,6 +21,8 @@ export const leuAntes: Cenario = (q, e) => {
     q.ret(60, 65, 84, 15, 12); const n = Math.floor(t / 5) % 11; 'PADARIA'.split('').forEach((s, i) => escrever(q, 65 + i * 11, 67, s, i < n ? 19 : 11, 2));
     const j = gente(q, escolar(e.eu, e), { lado: 1, bracos: [[-20, 20], [104 + balanco(t, 2) * 4, 116]], rosto: { vira: 3, olha: -1, expr: 'sorriso', fala: t % 5 < 3 } }, 56, 150);
     const jm = gente(q, ap, { lado: -1, bracos: [[-30, 150], [20, 30]], maosNoRosto: true, rosto: { vira: -2, olha: 1, expr: 'susto' } }, 128, 150);
+    const acompanha = /olha para o céu/.test(e.texto ?? '') ? null : e.quem('pai') && papel !== 'pai' && !/vizinha/.test(e.texto ?? '') ? { p: 'pai', a: e.quem('pai')! } : { p: '', a: alguem('vizinha da rua', 58, true, 'florido') };
+    if (acompanha) { const jv = gente(q, acompanha.a, { lado: -1, bracos: [[-34, 50], [40, 160]], rosto: { vira: -3, olha: 0, expr: 'susto' } }, 164, 148); toques.push(toque(acompanha.p, 164, 148, jv, 'Eu é que não fui.')); }
     toques.push(toque('eu', 56, 150, j, n > 6 ? 'PA-DA-RI-A. Padaria!' : 'P… A… pa. D… A… da.'), toque(papel, 128, 150, jm, 'Quem te ensinou isso?!'), { x: 56, y: 62, w: 92, h: 20, fala: 'PÃO QUENTE ÀS CINCO. Você leu isso também.' });
     return toques;
   }
@@ -53,10 +55,10 @@ export const naoPara: Cenario = (q, e) => {
     toques.push(toque('eu', x, 154, j, 'Cinco minutinhos! Eu já sento!'), toque('', 164, 140, jp, 'É a quarta vez hoje. São oito e dez.')); return toques;
   }
   if (e.escolha === 0) {
-    const s = ['BA', 'BE', 'BI', 'BO', 'BU']; const n = Math.floor(t / 7) % 6; salaDeAula(q, e, ['']); s.forEach((a, i) => escrever(q, 54 + i * 19, 62, a, i < n ? 19 : 6, 2)); if (n > 4) escrever(q, 76, 79, 'MUITO BEM', 24); else q.ret(54 + n * 19, 75, 14, 2, 19);
+    const s = ['BA', 'BE', 'BI', 'BO', 'BU']; const n = Math.floor(t / 7) % 6; salaDeAula(q, e, ['']); s.forEach((a, i) => escrever(q, 27 + i * 19, 60, a, i < n ? 19 : 6, 2)); if (n > 4) escrever(q, 54, 78, 'MUITO BEM', 24); else q.ret(27 + n * 19, 73, 14, 2, 19);
     relogioDeParede(q, 168, 74, 960 + t / 3);
     const j = naCadeira(q, eu, 82, 140, { bracos: [[-30, 50], [60, 120]], rosto: { vira: 1, olha: -1, expr: n > 4 ? 'riso' : 'serio', fala: t % 7 < 3 } }); carteira(q, 82, 148); livro(q, 82, 122, 16);
-    const jp = gente(q, profe, { lado: -1, bracos: [[-120, -140], [20, 30]], rosto: { vira: -2, olha: 0, expr: 'sorriso' } }, 130, 148); q.linha(jp.maos[0][0], jp.maos[0][1], Math.min(140, 62 + n * 19), 79, 11);
+    const jp = gente(q, profe, { lado: -1, bracos: [[-120, -140], [20, 30]], rosto: { vira: -2, olha: 0, expr: 'sorriso' } }, 130, 148); q.linha(jp.maos[0][0], jp.maos[0][1], Math.min(118, 35 + n * 19), 79, 11);
     toques.push(toque('eu', 82, 140, j, 'Ba… be… BOI! Era boi!'), toque('', 130, 148, jp, 'Devagar. Ninguém está correndo hoje.')); return toques;
   }
   salaDeAula(q, e, ['LEITURA', 'A CASA DA VACA']);
@@ -92,7 +94,7 @@ export const surto: Cenario = (q, e) => {
   objeto(q, 118, 62, 32, 22, (o) => { o.ret(0, 0, 32, 22, 2); for (let i = 0; i < 28; i++) { const k = (i + t) % 14; o.px(2 + i, 11 - (k === 5 ? 6 : k === 6 ? -4 : 0), 24); } });
   q.ret(38, 62, 2, 66, 3); objeto(q, 32, 62, 13, 18, (o) => { o.ret(0, 0, 13, 18, 28); o.ret(1, 6, 11, 11, 20); }); q.px(39, 82 + (t % 9), 27); q.linha(39, 82, 66, 122, 5);
   const j = { cabeca: [78, 120] as [number, number] };
-  camaDeLado(q, 54, 142, 96, 28, () => { const d = gente(q, { ...e.eu, roupa: 'hospital' }, { tronco: -90, cabeca: -90, quadril: 24, pernas: [[90, 90], [90, 90]], bracos: [[90, 90], [90, 90]], rosto: { expr: 'dor', pisca: t % 20 < 8 } }, 112, 146, false, 0); j.cabeca = [d.cabeca[0], d.cabeca[1]]; pintas(q, d.cabeca[0], d.cabeca[1]); });
+  camaDeLado(q, 54, 142, 96, 28, () => { const d = gente(q, { ...e.eu, roupa: 'hospital' }, { tronco: -90, cabeca: -90, quadril: 24, pernas: [[90, 90], [90, 90]], bracos: [[90, 90], [90, 90]], rosto: { expr: 'dor', pisca: t % 20 < 8 } }, 112, 146, false, 0); j.cabeca = [d.cabeca[0], d.cabeca[1]]; for (const [i, k] of [[4, 2], [8, 6], [2, 7], [9, 1], [5, 9], [12, 4]] as const) q.ret(d.cabeca[0] + i - 16, d.cabeca[1] + k - 5, 2, 2, 16); });
   const jm = naCadeira(q, ap, 160, 150, { bracos: [[-60, -100], [30, -40]], rosto: { vira: -3, olha: 1, expr: 'choro' } }, 15);
   toques.push({ x: 60, y: 108, w: 84, h: 34, quem: 'eu', fala: 'Está calor ou está frio?' }, toque(papel, 160, 150, jm, '(A caderneta está na bolsa. Em branco.)')); return toques;
 };
@@ -117,8 +119,10 @@ export const crescer: Cenario = (q, e) => {
   }
   patio(q, e); const eu = escolar(e.eu, e);
   for (let i = 0; i < 3; i++) { const x = 104 + i * 27 + Math.round(Math.sin(t / 8 + i) * 4); const p = balanco(t + i, 1); const jc = gente(q, colega(e, i + 11), { lado: 1, tronco: 10, pernas: [[46 * p, -30], [-46 * p, -30]], bracos: [[-46 * p, 60], [46 * p, 60]], rosto: { vira: 3, expr: 'riso' } }, x, 138 + i * 3 - Math.abs(p) * 2); toques.push(toque('', x, 140, jc, i === 1 ? 'Vem! Falta só uma volta!' : 'Corre!')); }
-  const r = balanco(t, 3); const j = gente(q, eu, { lado: 1, tronco: 34 + r * 3, bracos: [[20, 10], [30, 6]], pernas: [[-10, 0], [14, 0]], rosto: { vira: 3, olha: 1, expr: 'dor' } }, 54, 152); gota(q, j.cabeca[0] + 13, j.cabeca[1] - 4, t); gota(q, j.cabeca[0] - 12, j.cabeca[1] - 2, t + 5);
-  toques.push(toque('eu', 54, 152, j, 'Vai… indo… Eu… já… vou.')); void papel; void ap; return toques;
+  // Corre, mas corre atrás: dá umas passadas, e o fôlego acaba antes da volta.
+  const r = balanco(t, 3); const u = t % 56; const indo = u < 26; const pz = balanco(t, 2); const xe = Math.round(34 + Math.min(u, 26) * 0.9);
+  const j = gente(q, eu, indo ? { lado: 1, tronco: 14, pernas: [[30 * pz, -16], [-30 * pz, -16]], bracos: [[-34 * pz, 50], [34 * pz, 50]], rosto: { vira: 3, olha: 0, expr: 'dor' } } : { lado: 1, tronco: 34 + r * 3, bracos: [[20, 10], [30, 6]], pernas: [[-10, 0], [14, 0]], rosto: { vira: 3, olha: 1, expr: 'dor' } }, xe, 152); gota(q, j.cabeca[0] + 13, j.cabeca[1] - 4, t); gota(q, j.cabeca[0] - 12, j.cabeca[1] - 2, t + 5);
+  toques.push(toque('eu', xe, 152, j, 'Vai… indo… Eu… já… vou.')); void papel; void ap; return toques;
 };
 
 export const ouvido: Cenario = (q, e) => {

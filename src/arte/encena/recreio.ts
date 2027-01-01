@@ -20,10 +20,12 @@ export const oBancoDoRecreio: Cenario = (q, e) => {
   const junto = e.quando === 'depois' && e.escolha !== 2;
   for (const n of [4, 5]) { const x = (junto ? [32, 62] : [94, 172])[n - 4]! + Math.round(Math.sin((t + n * 9) / 7) * 4); gente(q, turma(e, n), { bracos: [[-40, -60], [40, 60]], rosto: { vira: n % 2 ? 2 : -2, expr: 'riso' } }, x, 136 + (n % 2) * 3, false, 8); }
   banco(q, 128, 148);
+  // o bebedouro é a desculpa: sem ele na cena, a ida e a volta não têm motivo
+  if (e.quando === 'depois' && e.escolha === 2) objeto(q, 24, 116, 17, 32, (o) => { o.ret(0, 4, 17, 6, 4); o.ret(1, 4, 15, 2, 6); o.ret(3, 10, 11, 22, 27); o.ret(5, 14, 7, 9, 28); o.ret(11, 0, 2, 5, 3); o.ret(7, 0, 5, 2, 3); for (let i = 0; i < 3; i++) o.px(7, 2 + ((t + i) % 3), 28); });
   if (e.quando === 'antes' || e.escolha === 2) {
     const passou = e.quando === 'depois'; const k = passou ? t % 60 : 0; const ida = k < 30 ? k / 30 : 2 - k / 30;
     const jn = naCadeira(q, novo, 134, 148, { bracos: [[-26, 60], [26, -60]], rosto: { vira: 0, olha: 1, expr: passou ? 'choro' : 'vergonha' } }); lancheira(q, 134, 136, 28);
-    const x = passou ? Math.round(30 + ida * 64) : 60; const p = passou ? balanco(t, 2) * 14 : 0;
+    const x = passou ? Math.round(46 + ida * 48) : 60; const p = passou ? balanco(t, 2) * 14 : 0;
     const j = gente(q, eu, { lado: passou ? (k < 30 ? 1 : -1) : 0, ...(passou ? { pernas: [[p, -p], [-p, p]] as [[number, number], [number, number]] } : {}), bracos: [[-20, 20], passou ? [24, 40] : [50, 120]], rosto: { vira: passou ? (k < 30 ? 3 : -3) : 2, olha: passou ? 1 : 0, expr: passou ? 'vergonha' : 'serio' } }, x, 153);
     if (!passou) { const [mx, my] = j.maos[1]; pao(q, mx, my - 2); }
     toques.push(toque('eu', x, 153, j, passou ? '(Agora eu vou. Agora. Depois da água eu vou.)' : '(Aquela ripa do meio belisca. Eu lembro.)'), toque('', 134, 148, jn, passou ? '…' : '(Se eu mastigar devagar, dá até o sinal.)')); return toques;
@@ -87,7 +89,7 @@ export const oOnibusDaEscola: Cenario = (q, e) => {
   salaDeAula(q, e, ['REDAÇÃO', 'TEMA LIVRE']); const prof = alguem('professora da redacao', 44, true, 'social'); const jp = gente(q, prof, { lado: 0, bracos: [[-40, 70], [40, -70]], rosto: { vira: 2, olha: 0, expr: 'sorriso' } }, 42, 148); objeto(q, 32, 124, 20, 14, (o) => { o.ret(0, 0, 20, 14, 6); escrever(o, 6, 4, '9', 16); });
   const j = gente(q, eu, { bracos: [[-110, -140], [110, 140 + balanco(t, 2) * 10]], rosto: { vira: 2, olha: 0, expr: 'susto' } }, 92, 152); gota(q, j.cabeca[0] - 12, j.cabeca[1] - 6, t);
   objeto(q, 126, 72, 46, 78, (o) => { o.ret(0, 0, 46, 78, 12); o.ret(4, 4, 38, 74, 28); }); const mot = alguem('motorista do escolar', 52, false, 'polo'); const jm = gente(q, mot, { bracos: [[-64, -80], [30, 40]], rosto: { vira: -2, olha: 0, expr: 'serio' } }, 150, 149); const [x, y] = jm.maos[0]; objeto(q, x - 7, y - 2, 15, 20, (o) => { o.ret(0, 0, 15, 15, 26); o.ret(0, 0, 4, 20, 25); o.ret(11, 0, 4, 20, 25); o.ret(7, 1, 1, 13, 19); });
-  q.linha(108, 92, 120, 86, 18); balao(q, 86, 78, 'FOGO!', 16, 1); toques.push(toque('eu', 92, 152, j, 'As chamas iam até… oi, seu motorista.'), toque('', 42, 148, jp, 'O começo está ótimo. O fim entrou pela porta.'), toque('', 150, 149, jm, 'Alguém esqueceu um casaco no ônibus que pegou fogo?')); return toques;
+  balao(q, 92, 95, 'FOGO!', 16, 1); toques.push(toque('eu', 92, 152, j, 'As chamas iam até… oi, seu motorista.'), toque('', 42, 148, jp, 'O começo está ótimo. O fim entrou pela porta.'), toque('', 150, 149, jm, 'Alguém esqueceu um casaco no ônibus que pegou fogo?')); return toques;
 };
 
 /** Os óculos sem lente: dois aros, e o olho inteiro dentro. */

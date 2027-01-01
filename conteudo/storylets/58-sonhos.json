@@ -1208,6 +1208,7 @@
   },
   {
     "id": "a_esquina_para_alugar",
+    "encenada": true,
     "situacao": "sonho",
     "idade": [18, 60],
     "peso": 4,

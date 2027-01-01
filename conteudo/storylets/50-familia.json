@@ -514,8 +514,15 @@
     "ator": ["mae", "pai"],
     "idade": [14, 16],
     "condicoes": { "ator.traco": ["ambicioso", "rigido"], "semMarcas": ["cursando", "formado"] },
-    "texto": "{ator.quem} já decidiu seu futuro: [medicina|direito|engenharia], \"porque dá dinheiro e é profissão de verdade\". Você não foi consultad{o|a}.",
+    "texto": "{ator.quem} já decidiu seu futuro: {curso}, \"porque dá dinheiro e é profissão de verdade\". Você não foi consultad{o|a}.",
     "resumo": "{ator.quem} quis decidir sua profissão",
+    "trechos": {
+      "curso": [
+        { "se": { "ator.traco": "rigido" }, "texto": "direito" },
+        { "se": { "classe_origem": { "max": 2 } }, "texto": "engenharia" },
+        { "texto": "medicina" }
+      ]
+    },
     "escolhas": [
       {
         "texto": "Aceitar o plano da família",
@@ -1270,15 +1277,27 @@
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "condicoes": { "ator.traco": ["ambicioso", "rigido"] },
-    "texto": "{ator} mandou fazer cem cartões de visita com o seu nome. Embaixo, uma palavra só: {Doutor|Doutora}. Amanhã você tem prova de educação física.",
+    "texto": "{ator} mandou fazer cem cartões de visita com o seu nome, {figura} e uma palavra só: {Doutor|Doutora}. Amanhã você tem prova de educação física.",
     "resumo": "ganhou de {ator.quem} cem cartões de visita",
+    "trechos": {
+      "figura": [
+        { "se": { "ator.traco": "rigido" }, "texto": "uma balança da justiça" },
+        { "se": { "classe_origem": { "max": 2 } }, "texto": "um capacete de obra" },
+        { "texto": "um estetoscópio" }
+      ],
+      "no_almoco": [
+        { "se": { "ator.traco": "rigido" }, "texto": "Sua tia já marcou consulta. Um primo trouxe uma multa. Você leu com muita seriedade e receitou recorrer." },
+        { "se": { "classe_origem": { "max": 2 } }, "texto": "Sua tia já pediu orçamento. Um primo mostrou a rachadura da parede. Você olhou com muita seriedade e receitou massa corrida." },
+        { "texto": "Sua tia já marcou consulta. Um primo mostrou o joelho. Você olhou o joelho com muita seriedade e receitou gelo." }
+      ]
+    },
     "escolhas": [
       {
         "texto": "Distribuir no almoço de domingo",
         "costume": "presente",
         "resumo": "distribuiu os cartões no almoço da família",
         "resultado": {
-          "texto": "Sua tia já marcou consulta. Um primo mostrou o joelho. Você olhou o joelho com muita seriedade e receitou gelo. {ator} precisou sair da sala.",
+          "texto": "{no_almoco} {ator} precisou sair da sala.",
           "efeitos": { "felicidade": 1, "ator.vinculo": 6 }
         }
       },

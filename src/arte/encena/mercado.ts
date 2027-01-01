@@ -78,6 +78,8 @@ function lambuzado(q: Quadro, [cx, cy]: readonly [number, number]): void {
 }
 
 /** A birra: o chão do mercado, o chocolate, a mãe e a fila inteira de testemunha. */
+/** O segurança do Palácio, que aprendeu a olhar para o teto. */
+const seguranca = (q: Quadro, t: number): void => { const j = gente(q, alguem('seguranca do palacio', 41, false, 'terno'), { bracosAtras: true, bracos: [[-20, 60], [20, -60]], rosto: { vira: 0, olha: -1, expr: 'serio', pisca: t % 23 === 0 } }, 160, 128, false, 8); q.ret(j.cabeca[0] - 7, j.cabeca[1] - 1, 15, 3, 0); };
 export const birra: Cenario = (q, e) => {
   const { t } = e;
   const { papel, ap: mae } = adulto(e);
@@ -93,7 +95,7 @@ export const birra: Cenario = (q, e) => {
   if (e.quando === 'antes' || (e.escolha === 0 && t < 16)) {
     const grita = e.quando === 'depois';
     corredor(q, 0);
-    fila(q, t, true);
+    fila(q, t, true); if (e.marca('principe')) seguranca(q, t);
     tentacao(q, 42, t, false);
     carrinho(q, 132, 128, 0, false);
     const j = gente(q, mae, { bracos: [[-38, 52], [38, -52]], rosto: { vira: -3, olha: 1, expr: (t >> 4) % 3 === 2 ? 'vergonha' : 'raiva', pisca: t % 29 === 0 } }, 122, 130);

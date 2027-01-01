@@ -42,8 +42,8 @@ export function casa(q: Quadro, x: Ctx): void {
   const parede: typeof m.parede = (o, h, tipo, c, s) => (x.pintada ? m.parede(o, h, 'lisa', ...corNova(nivel)) : m.parede(o, h, tipo, c, s));
   const luz = x.ligado('luz', noite || nivel > 4);
   const ceu = noite ? 25 : 28;
-  const ver = (o: Quadro): void => horizonte(o, t, semente, noite);
-  const verde = (o: Quadro): void => { horizonte(o, t, semente, noite); o.ret(0, o.h - 14, o.w, 14, 22); for (let i = 0; i < o.w; i += 9) o.elipse(i, o.h - 14, 6, 6, (i / 9) % 2 ? 22 : 23); };
+  const ver = (o: Quadro): void => horizonte(o, t, semente, noite, x.cidade);
+  const verde = (o: Quadro): void => { horizonte(o, t, semente, noite, x.cidade); o.ret(0, o.h - 14, o.w, 14, 22); for (let i = 0; i < o.w; i += 9) o.elipse(i, o.h - 14, 6, 6, (i / 9) % 2 ? 22 : 23); };
   const mar = (o: Quadro): void => { const y = Math.round(o.h * 0.55); o.ret(0, y, o.w, o.h - y, 26); for (let i = 0; i < 14; i++) o.ret((i * 23 + (t >> 1)) % o.w, y + 3 + ((i * 7) % (o.h - y - 5)), 6, 1, 28); o.elipse(o.w - 14, 12, 5, 5, noite ? 5 : 19); o.ret(0, o.h - 6, o.w, 6, 20); };
   const tv = x.canal('tv') * 9 + t;
   if (x.trailer) {

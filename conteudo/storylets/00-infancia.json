@@ -62,7 +62,16 @@
     "peso": 1,
     "condicoes": { "mae.vivo": true },
     "trechos": {
+      "fica_em_casa": [
+        { "se": { "marcas": ["principe"] }, "texto": "desmarca a agenda do ano" },
+        { "texto": "larga o emprego" }
+      ],
+      "pediu": [
+        { "se": { "marcas": ["principe"] }, "texto": "{mae} desmarcou o ano inteiro" },
+        { "texto": "{mae} pediu as contas" }
+      ],
       "em_casa": [
+        { "se": { "marcas": ["principe"] }, "texto": "Três embaixadores esperaram no corredor e acabaram jogando dominó" },
         { "se": { "classe_origem": { "min": 4 } }, "texto": "O escritório ligou três vezes na primeira semana. Ela atendeu a primeira" },
         { "texto": "Em casa, sobra colo e falta dinheiro: o mês aperta" }
       ],
@@ -113,12 +122,12 @@
         }
       },
       {
-        "texto": "{mae} larga o emprego",
+        "texto": "{mae} {fica_em_casa}",
         "resumo": "ganhou a mãe em casa o dia inteiro",
         "condicoes": { "mae.renda": { "min": 1 } },
-        "bloqueio": "{mae} não tem emprego para largar",
+        "bloqueio": "{mae} já está em casa",
         "resultado": {
-          "texto": "{mae} pediu as contas. {em_casa}, mas você tem plateia para cada palavra nova.",
+          "texto": "{pediu}. {em_casa}, mas você tem plateia para cada palavra nova.",
           "efeitos": { "inteligencia": 2, "mae.vinculo": 8, "mae.renda": { "definir": 0 }, "marcas": ["mae_em_casa"] }
         }
       }
@@ -136,7 +145,7 @@
           "se": { "classe_origem": { "max": 1 } },
           "texto": "bolo da vizinha, refrigerante de dois litros e o quintal enfeitado"
         },
-        { "texto": "festa no salão do prédio" }
+        { "texto": "festa no salão da esquina, alugado por hora" }
       ],
       "quem_compra": [
         { "se": { "mae.vivo": true }, "texto": "{mae}" },
@@ -734,9 +743,9 @@
         }
       },
       {
-        "texto": "Contratar {ator} como goleiro",
+        "texto": "Contratar {ator} para o gol",
         "costume": "crianca",
-        "resumo": "contratou {ator} como goleiro",
+        "resumo": "contratou {ator} para o gol",
         "resultado": {
           "texto": "Período integral, pago em figurinha, com crachá de papelão. {ator} tomou nove gols no primeiro dia e não foi demitid{ator:o|a}.",
           "efeitos": {
@@ -804,13 +813,13 @@
       "mae",
       "pai"
     ],
-    "texto": "{ator} foi pagar o pão, e um papelão caiu da carteira: “GOLEIRO. TITULAR.” A letra é a sua, de quando {ator:ele|ela} ficou sem trabalho.",
-    "resumo": "descobriu que {ator} guarda o crachá de goleiro na carteira",
+    "texto": "{ator} foi pagar o pão, e um papelão caiu da carteira: “GOLEIR{ator:O|A}. TITULAR.” A letra é a sua, de quando {ator:ele|ela} ficou sem trabalho.",
+    "resumo": "descobriu que {ator} guarda o crachá de goleir{ator:o|a} na carteira",
     "escolhas": [
       {
         "texto": "Renovar o contrato",
         "costume": "crianca",
-        "resumo": "renovou o contrato de goleiro de {ator}",
+        "resumo": "renovou o contrato de {ator} no gol",
         "resultado": {
           "texto": "Mais dois anos, com multa. {ator} assinou no saco do pão e tomou um gol na mesma tarde.",
           "efeitos": {

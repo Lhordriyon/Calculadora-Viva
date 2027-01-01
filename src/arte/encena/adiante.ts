@@ -5,11 +5,18 @@ import { chao, objeto, parede } from '../moveis.ts';
 import { RODAPE } from '../base.ts';
 import type { Quadro } from '../quadro.ts';
 import { balao } from './lugares.ts';
+import { cursoDaFamilia } from './respostas.ts';
 import { adulto, alguem, balanco, caramelo, entre, gente, gota, sala, toque, type Cenario, type Toque } from './pecas.ts';
 
 const padaria = (q: Quadro): void => {
   parede(q, RODAPE, 'lisa', 20, 9); chao(q, RODAPE, 'ladrilho', 6, 5); objeto(q, 24, 54, 76, 15, (o) => { o.ret(0, 0, 76, 15, 16); escrever(o, 10, 4, 'PÃO QUENTE', 6); });
   objeto(q, 22, 76, 64, 54, (o) => { o.ret(0, 0, 64, 54, 11); o.ret(3, 3, 58, 30, 28); o.ret(3, 17, 58, 2, 11); o.ret(0, 34, 64, 20, 12); for (let i = 0; i < 7; i++) { o.ret(6 + i * 8, 10, 6, 6, 18); o.ret(7 + i * 8, 10, 4, 1, 20); o.ret(6 + i * 8, 26, 6, 5, i % 2 ? 31 : 12); o.ret(7 + i * 8, 25, 4, 1, 6); } });
+};
+/** O desenho impresso no cartão: o estetoscópio, a balança ou o capacete. */
+const simbolo = (o: Quadro, x: number, y: number, curso: string): void => {
+  if (curso === 'direito') { o.ret(x + 6, y, 1, 13, 12); o.ret(x + 3, y + 13, 7, 1, 12); o.ret(x + 1, y + 2, 11, 1, 12); for (const a of [x, x + 9]) { o.linha(a + 2, y + 3, a, y + 7, 4); o.linha(a + 2, y + 3, a + 4, y + 7, 4); o.ret(a, y + 7, 5, 2, 18); } }
+  else if (curso === 'engenharia') { o.elipse(x + 6, y + 9, 5, 6, 19); o.ret(x, y + 9, 13, 7, 6); o.ret(x, y + 9, 13, 2, 18); o.ret(x + 5, y + 2, 3, 7, 20); }
+  else { o.linha(x + 2, y, x + 2, y + 4, 2); o.linha(x + 10, y, x + 10, y + 4, 2); o.linha(x + 2, y + 4, x + 6, y + 8, 2); o.linha(x + 10, y + 4, x + 6, y + 8, 2); o.ret(x + 6, y + 8, 1, 4, 2); o.elipse(x + 6, y + 13, 2, 2, 16); }
 };
 const musica = (q: Quadro, x: number, y: number, t: number): void => { for (const d of [0, 9]) { const s = (t + d) % 18; const a = x + Math.round(Math.sin(s / 3) * 4) + d; q.elipse(a, y - s, 2, 1, 30); q.ret(a + 1, y - s - 7, 1, 7, 30); q.ret(a + 1, y - s - 7, 4, 2, 30); } };
 const paoDeForma = (q: Quadro, x: number, y: number): void => objeto(q, x, y, 26, 18, (o) => { o.ret(0, 2, 26, 16, 20); o.ret(0, 0, 22, 4, 11); o.ret(5, 6, 16, 7, 27); o.ret(8, 8, 10, 3, 6); o.ret(23, 5, 3, 10, 16); });
@@ -67,17 +74,18 @@ export const aCartaDoVizinho: Cenario = (q, e) => {
 
 const cartao = (q: Quadro, x: number, y: number, risco = false): void => { q.moldura(x, y, 12, 8, 6, 0); q.ret(x + 2, y + 2, 7, 1, 1); q.ret(x + 2, y + 5, 5, 1, risco ? 16 : 26); if (risco) q.linha(x + 1, y + 5, x + 9, y + 4, 16); };
 export const osCemCartoes: Cenario = (q, e) => {
-  const { t } = e; const toques: Toque[] = []; const depois = e.quando === 'depois'; const { papel, ap } = adulto(e, [e.ator ?? 'mae', 'mae', 'pai']); const titulo = e.eu.mulher ? 'DRA.' : 'DR.'; sala(q, e, depois && e.escolha === 2 ? 0 : 0);
+  const { t } = e; const toques: Toque[] = []; const depois = e.quando === 'depois'; const { papel, ap } = adulto(e, [e.ator ?? 'mae', 'mae', 'pai']); const titulo = e.eu.mulher ? 'DRA.' : 'DR.'; const curso = cursoDaFamilia(e); sala(q, e, depois && e.escolha === 2 ? 0 : 0);
   const mesa = (x: number, y: number, w: number): void => objeto(q, x, y, w, 22, (o) => { o.ret(0, 0, w, 4, 11); o.ret(0, 4, w, 2, 12); o.ret(4, 6, 5, 16, 12); o.ret(w - 9, 6, 5, 16, 12); });
   if (!depois) {
-    objeto(q, 32, 60, 54, 32, (o) => { o.ret(0, 0, 54, 32, 6); o.ret(0, 0, 54, 4, 26); escrever(o, 6, 10, titulo, 1, 2); o.ret(6, 24, 32, 2, 3); o.ret(42, 9, 7, 7, 16); o.ret(44, 7, 3, 11, 6); o.ret(42, 11, 7, 3, 6); }); q.linha(86, 88, 96, 110, 20);
+    objeto(q, 32, 60, 54, 32, (o) => { o.ret(0, 0, 54, 32, 6); o.ret(0, 0, 54, 4, 26); escrever(o, 6, 10, titulo, 1, 2); o.ret(6, 24, 32, 2, 3); simbolo(o, 39, 6, curso); }); q.linha(86, 88, 96, 110, 20);
     const ja = gente(q, ap, { bracos: [[-64, -80], [40, 60]], rosto: { vira: -2, olha: 0, expr: 'riso', fala: t % 6 < 3 } }, 134, 148); const [x, y] = ja.maos[0]; objeto(q, x - 14, y - 9, 20, 16, (o) => { o.ret(0, 0, 20, 16, 26); o.ret(2, 2, 16, 5, 6); escrever(o, 4, 9, '100', 19); }); const j = gente(q, e.eu, { bracos: [[-30, 40], [60, 84]], rosto: { vira: 1, olha: 1, expr: 'susto' } }, 92, 153); cartao(q, j.maos[1][0] - 3, j.maos[1][1] - 7); gota(q, j.cabeca[0] - 12, j.cabeca[1] - 6, t);
-    toques.push(toque(papel, 134, 148, ja, 'Papel de trezentos gramas. Com verniz!'), toque('eu', 92, 153, j, 'Eu tirei cinco em ciências.'), { x: 32, y: 60, w: 54, h: 32, fala: 'Nem o dentista tem um desses.' }); return toques;
+    toques.push(toque(papel, 134, 148, ja, 'Papel de trezentos gramas. Com verniz!'), toque('eu', 92, 153, j, curso === 'medicina' ? 'Eu tirei cinco em ciências.' : curso === 'direito' ? 'Eu não ganho discussão nem em casa.' : 'Meu castelo de areia caiu.'), { x: 32, y: 60, w: 54, h: 32, fala: 'Nem o dentista tem um desses.' }); return toques;
   }
   if (e.escolha === 0) {
     const tia = alguem('a tia da consulta', 55, true, 'florido'); const primo = alguem('o primo do joelho', 13, false, 'camiseta'); const jt = gente(q, tia, { bracos: [[-30, 50], [70, 120]], rosto: { vira: 2, expr: 'riso' } }, 44, 146); cartao(q, jt.maos[1][0] - 4, jt.maos[1][1] - 8); mesa(28, 132, 52); q.ret(38, 127, 14, 5, 6); q.ret(40, 125, 10, 3, 18); q.ret(60, 124, 5, 8, 16);
-    const jp = gente(q, primo, { pernas: [[-4, 0], [70, 10]], bracos: [[-30, 40], [50, 20]], rosto: { vira: -2, expr: 'dor' } }, 142, 150); q.ret(152, 130, 4, 4, 16); const j = gente(q, e.eu, { lado: 0, tronco: 12, bracos: [[-40, -150], [66, 60]], rosto: { vira: 2, olha: 1, expr: 'foco' } }, 106, 153); const ja = gente(q, ap, { bracos: [[-40, -165], [40, 165]], maosNoRosto: true, rosto: { vira: -1, olha: 0, expr: 'choro' } }, 174, 142, false, 9);
-    toques.push(toque('', 44, 146, jt, 'Quinta, às três. Já anotei.'), toque('eu', 106, 153, j, 'Hm. Hmm. Gelo.'), toque('', 142, 150, jp, 'Gelo? Só isso, {doutor}?'.replace('{doutor}', e.eu.mulher ? 'doutora' : 'doutor')), toque(papel, 174, 142, ja, '(Não estou chorando. É a cebola.)')); return toques;
+    const jp = gente(q, primo, curso === 'medicina' ? { pernas: [[-4, 0], [70, 10]], bracos: [[-30, 40], [50, 20]], rosto: { vira: -2, expr: 'dor' } } : { bracos: curso === 'direito' ? [[-70, -165], [30, 40]] : [[-30, 40], [70, 120]], rosto: { vira: curso === 'direito' ? -2 : 2, expr: 'dor' } }, 142, 150);
+    if (curso === 'medicina') q.ret(152, 130, 4, 4, 16); else if (curso === 'direito') { const [mx, my] = jp.maos[0]; objeto(q, mx - 10, my - 10, 15, 19, (o) => { o.ret(0, 0, 15, 19, 20); escrever(o, 1, 2, 'R$', 16); escrever(o, 9, 2, '!', 16); for (let i = 0; i < 3; i++) o.ret(2, 10 + i * 3, 11, 1, 4); }); } else { let [rx, ry] = [156, 60]; for (let i = 0; i < 9; i++) { const nx = rx + (i % 2 ? -4 : 5), ny = ry + 5; q.linha(rx, ry, nx, ny, 1); q.linha(rx + 1, ry, nx + 1, ny, 3); [rx, ry] = [nx, ny]; } } const j = gente(q, e.eu, { lado: 0, tronco: 12, bracos: [[-40, -150], [66, 60]], rosto: { vira: 2, olha: 1, expr: 'foco' } }, 106, 153); const ja = gente(q, ap, { bracos: [[-40, -165], [40, 165]], maosNoRosto: true, rosto: { vira: -1, olha: 0, expr: 'choro' } }, 174, 142, false, 9);
+    toques.push(toque('', 44, 146, jt, 'Quinta, às três. Já anotei.'), toque('eu', 106, 153, j, curso === 'medicina' ? 'Hm. Hmm. Gelo.' : curso === 'direito' ? 'Hm. Hmm. Recorre.' : 'Hm. Hmm. Massa corrida.'), toque('', 142, 150, jp, (curso === 'medicina' ? 'Gelo? Só isso, {doutor}?' : curso === 'direito' ? 'E se eu perder, {doutor}?' : 'E se cair, {doutor}?').replace('{doutor}', e.eu.mulher ? 'doutora' : 'doutor')), toque(papel, 174, 142, ja, '(Não estou chorando. É a cebola.)')); return toques;
   }
   if (e.escolha === 1) {
     for (let i = 0; i < 20; i++) cartao(q, 30 + ((i * 29) % 126), 124 + ((i * 11) % 26), i % 4 !== 0); mesa(70, 126, 66); for (let i = 0; i < 5; i++) cartao(q, 110 + (i % 2), 118 - i * 2, true); const s = balanco(t, 1); const j = gente(q, e.eu, { bracos: [[-30, 60], [30 + s * 5, -50]], rosto: { vira: 0, olha: 1, expr: 'lingua' } }, 96, 142, false, 1); mesa(70, 128, 66); cartao(q, 92, 120, t % 12 > 5); q.linha(j.maos[1][0], j.maos[1][1], j.maos[1][0] - 4, j.maos[1][1] + 6, 16); balao(q, 96, 70, `${37 + (Math.floor(t / 6) % 60)} DE 100`, 16, 1);

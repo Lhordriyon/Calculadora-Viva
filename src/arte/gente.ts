@@ -496,7 +496,8 @@ function cabelo(q: Quadro, a: Aparencia, cx: number, y: number, meia: (j: number
     return;
   }
   switch (a.cabelo) {
-    case 0: { const t = a.pele >= 5 ? 0 : a.pele >= 3 ? 14 : 3; for (let j = 0; j < 8; j++) { const m = meia(j); if (j < 3) q.ret(cx - m, y + j, m * 2 + 1, 1, t); else { q.ret(cx - m, y + j, 2, 1, t); q.ret(cx + m - 1, y + j, 2, 1, t); } } q.ret(cx - 5, y, 6, 1, a.pele >= 5 ? 1 : a.pele >= 3 ? 13 : 4); return; }
+    // Cabelo raspado de gente nova é a cor do cabelo rala na pele; cinza é de quem já tem idade.
+    case 0: if (a.pele < 5 && a.idade < 45) { for (let j = 0; j < 9; j++) { const m = meia(j); for (let i = -m; i <= m; i++) if ((j < 4 || Math.abs(i) >= m - 1) && (i + j) % 2 === 0) q.px(cx + i, y + j, b === 1 ? 12 : b); } return; } else { const t = a.pele >= 5 ? 0 : a.pele >= 3 ? 14 : 3; for (let j = 0; j < 8; j++) { const m = meia(j); if (j < 3) q.ret(cx - m, y + j, m * 2 + 1, 1, t); else { q.ret(cx - m, y + j, 2, 1, t); q.ret(cx + m - 1, y + j, 2, 1, t); } } q.ret(cx - 5, y, 6, 1, a.pele >= 5 ? 1 : a.pele >= 3 ? 13 : 4); return; }
     case 1: gorro(2, (i) => (Math.abs(i) > 6 ? 5 : 2 + (Math.abs(i * 3) % 2)), 7); return;
     case 2: gorro(3, (i) => (i < -3 ? 2 : i < 7 ? 3 + Math.floor((i + 3) / 4) : 6), 7); q.linha(cx - 4, y - 2, cx - 4, y + 1, s); return;
     case 3: gorro(3, (i) => (Math.abs(i) > 7 ? 5 : 1), 7); q.elipse(cx + 1, y - 3, 7, 3, b); q.linha(cx - 4, y - 4, cx + 3, y - 5, l); q.linha(cx - 5, y, cx + 7, y, s); return;

@@ -60,7 +60,7 @@ export function quarto(q: Quadro, e: Encenada, noite = false): void {
   if (nivel > 0) q.ret(0, RODAPE - 24, q.w, 2, noite ? 26 : 6);
   chao(q, RODAPE, nivel <= 1 ? 'cimento' : 'tabua', noite ? 2 : nivel <= 1 ? 3 : 11, noite ? 1 : nivel <= 1 ? 2 : 12);
   q.ret(0, RODAPE - 3, q.w, 3, noite ? 2 : 6);
-  janela(q, 130, 58, 38, 36, noite ? 25 : 28, e.t, e.eu.idade < 12 ? 27 : 30, (o) => horizonte(o, e.t, e.ctx.semente, noite));
+  janela(q, 130, 58, 38, 36, noite ? 25 : 28, e.t, e.eu.idade < 12 ? 27 : 30, (o) => horizonte(o, e.t, e.ctx.semente, noite, e.ctx.cidade));
   if (noite) q.elipse(156, 68, 4, 4, 20);
   if (nivel >= 6) {
     for (let x = 4; x < q.w; x += 28) { q.ret(x, RODAPE - 22, 24, 18, noite ? 26 : 5); q.ret(x + 1, RODAPE - 21, 22, 16, noite ? 25 : 6); } q.ret(0, RODAPE - 25, q.w, 2, nivel >= 8 ? 19 : 11);

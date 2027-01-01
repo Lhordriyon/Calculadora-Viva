@@ -45,10 +45,12 @@ export const bullying: Cenario = (q, e) => {
       return toques;
     }
     g.forEach((a, i) => gente(q, a, { lado: 1, bracos: [[-20, 20], [20, 30]], pernas: [[14 * balanco(t + i, 2), 0], [-14 * balanco(t + i, 2), 0]], rosto: { vira: 3, expr: 'riso' } }, Math.min(215, [140, 160, 178][i]! + (t >> 1)), 138 + (i % 2) * 5));
-    const ja = naCadeira(q, { ...amigo, oculos: false }, 62, 152, { bracos: [[-40, 100], [50, -110]], rosto: { vira: 2, olha: 1, expr: 'serio' } }, 6);
-    const j = naCadeira(q, eu, 100, 152, { bracos: [[-30, 20], [44, 160]], maosNoRosto: true, rosto: { vira: -2, olha: 0, expr: t % 40 < 22 ? 'dor' : 'sorriso' } }, 6); q.ret(j.pes[1][0] - 3, j.pes[1][1] - 9, 7, 5, 6); q.ret(j.pes[1][0], j.pes[1][1] - 8, 2, 3, 16);
-    objeto(q, 70, 130, 17, 8, (o) => { o.moldura(0, 1, 7, 6, 1, 28); o.moldura(10, 1, 7, 6, 1, 28); o.ret(7, 2, 3, 2, 6); o.linha(11, 2, 15, 6, 0); });
-    toques.push(toque('eu', 100, 152, j, 'A gente ganhou, né? …Mais ou menos.'), toque('amigo', 62, 152, ja, 'Com fita adesiva fica até mais estiloso.'), { x: 68, y: 128, w: 20, h: 12, fala: 'Trincou uma lente. Só uma.' });
+    const ja = naCadeira(q, amigo, 62, 152, { bracos: [[-40, 100], [66, 84]], rosto: { vira: 2, olha: 1, expr: 'sorriso' } }, 6);
+    const j = naCadeira(q, eu, 100, 152, { bracos: [[-60, -80], [44, 160]], maosNoRosto: true, rosto: { vira: -2, olha: 0, expr: t % 40 < 22 ? 'dor' : 'sorriso' } }, 6); q.ret(j.pes[1][0] - 3, j.pes[1][1] - 9, 7, 5, 6); q.ret(j.pes[1][0], j.pes[1][1] - 8, 2, 3, 16);
+    // o lanche partido ao meio, uma metade na mão de cada um, e a lancheira aberta no chão
+    for (const [x, y] of [[ja.maos[1][0], ja.maos[1][1]], [j.maos[0][0], j.maos[0][1]]] as const) objeto(q, x - 5, y - 8, 11, 8, (o) => { o.ret(0, 0, 11, 3, 10); o.ret(0, 3, 11, 1, 23); o.ret(0, 4, 11, 1, 19); o.ret(0, 5, 11, 3, 11); });
+    objeto(q, 72, 146, 20, 11, (o) => { o.ret(0, 3, 20, 8, 27); o.ret(0, 3, 20, 2, 28); o.ret(7, 0, 6, 3, 1); o.ret(8, 6, 4, 3, 19); });
+    toques.push(toque('eu', 100, 152, j, 'A gente ganhou, né? …Mais ou menos.'), toque('amigo', 62, 152, ja, 'Metade é sua. Até o mês que vem.'), { x: 70, y: 142, w: 24, h: 16, fala: 'Queijo. Cortado bem no meio, com régua.' });
     return toques;
   }
   g.forEach((a, i) => gente(q, a, { bracos: [[-40, -80], [40, 80]], rosto: { vira: -2, expr: 'riso' } }, [126, 150, 172][i]!, 146 + (i % 2) * 6 - Math.abs(balanco(t + i, 1)) * 2));

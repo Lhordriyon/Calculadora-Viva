@@ -188,14 +188,17 @@ export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Apar
   const q = vida.entidades['eu']!.q;
   // O rosto da casa: sem emprego ou com alguém a menos, ninguém sorri no seu canto.
   const pesado = vida.idade < 18 && Object.values(vida.entidades).some((p) => (['mae', 'pai'].includes(p.id) && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && vida.ano - p.q['desempregado'].ano < 2 && p.q['desempregado'].idade > 0) || (['mae', 'pai', 'avo', 'irmao'].includes(p.id) && p.vivo === false && p.morte !== undefined && vida.ano - p.morte < 1));
+  const alegres: readonly Fazer[] = [danca, violao, corda, embaixadinha];
   for (const { id, ap: como } of gente) {
-    const parado = id !== 'eu' && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18 && (vida.entidades[id]!.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA;
+    const perdeu = vida.entidades[id]?.q['desempregado'];
+    // O jornal dos classificados é do começo: quem está parado há anos já faz outra coisa da vida.
+    const parado = id !== 'eu' && perdeu !== undefined && vida.ano - perdeu.ano < 2 && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18 && (vida.entidades[id]!.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA;
     const ap = pesado || (id === 'eu' && (vida.entidades['eu']!.n['felicidade'] ?? 50) < 35) ? { ...como, triste: true } : como;
     const daEscolha = id === 'eu' && vida.idade % 3 !== 1 ? DA_ESCOLHA.filter(([m, , de, ate]) => (q[m]?.v ?? 0) > 0 && vida.idade >= de && vida.idade <= ate).map((x) => x[1]) : [];
     const lista = (daEscolha.length ? daEscolha : listaDa(ap.idade, rica)).filter((f) => !usadas.has(f));
-    const todas = (lista.length ? lista : listaDa(ap.idade, rica)).filter((f) => vida.ano > 1995 || !COM_APARELHO.includes(f));
+    const todas = (lista.length ? lista : listaDa(ap.idade, rica)).filter((f) => (vida.ano > 1995 || !COM_APARELHO.includes(f)) && !(pesado && alegres.includes(f)));
     // Quem está doente fica no seu canto: o pai saía do hospital dançando de fone.
-    const faz = id !== 'eu' && ap.estado === 'doente' && ap.idade >= 4 ? cochila : parado && !usadas.has(classificados) ? classificados : todas[(vida.ano + Math.floor(sorte(`${id}${vida.semente}`, 'rotina') * 7)) % todas.length]!;
+    const faz = id !== 'eu' && ap.estado === 'doente' && ap.idade >= 4 ? cochila : parado && !usadas.has(classificados) ? classificados : todas[(vida.ano + Math.floor(sorte(`${id}${vida.semente}`, 'rotina') * 7)) % todas.length] ?? cochila;
     usadas.add(faz);
     // Ninguém varre a sala de terno: em casa, a roupa é a de casa.
     mapa.set(id, { faz, ap: FORMAIS.includes(ap.roupa) && ap.estado !== 'luto' ? { ...ap, roupa: ap.idade < 14 ? 'listrada' : sorte(id, 'casa') < 0.5 ? 'camiseta' : 'polo', tinta: CORES_DE_ROUPA[Math.floor(sorte(`${id}${vida.ano >> 1}`, 'cor') * CORES_DE_ROUPA.length)] } : ap });

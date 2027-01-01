@@ -20,7 +20,8 @@
     "apenasAgendado": true,
     "emCasa": true,
     "condicoes": {"marcas": ["mao_de_chocolate"], "mae.vivo": true},
-    "texto": "Dia de pintar a sala. Na terceira demão, a mão de chocolate aparece de novo, do tamanho de uma tangerina. {mae} para com o rolo no ar e olha para você.",
+    "trechos": {"quem_pinta": [{"se": {"marcas": ["principe"]}, "texto": "Dia de pintar a sala. {mae} dispensou os três pintores do Palácio: esta parede é dela"}, {"texto": "Dia de pintar a sala"}]},
+    "texto": "{quem_pinta}. Na terceira demão, a mão de chocolate aparece de novo, do tamanho de uma tangerina. {mae} para com o rolo no ar e olha para você.",
     "resumo": "reencontrou a própria mão de três anos na parede da sala",
     "escolhas": [
       {"texto": "Pôr a mão em cima", "resumo": "salvou da tinta a mão de chocolate da parede", "resultado": {"texto": "Sobra dedo para todo lado. {mae} mediu com os olhos, molhou o rolo e pintou em volta. Quando a visita pergunta que mancha é aquela, ela diz o seu nome.", "efeitos": {"felicidade": 4, "mae.vinculo": 5}}},

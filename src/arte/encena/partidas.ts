@@ -114,7 +114,7 @@ export const enem: Cenario = (q, e) => {
     const j = naCadeira(q, e.eu, 98, 154, acorda ? { bracos: [[-120, -150], [120, 150]], rosto: { vira: 2, expr: 'susto' } } : { queixo: [0, 9], bracos: [[-50, 84], [50, -84]], rosto: { olha: 1, pisca: true, expr: 'sono' } }, 14);
     mesinha(q, 98, 138, 62);
     const [x, y] = jf.maos[1]; objeto(q, x - 15, y - 1, 20, 9, (o) => { o.ret(0, 0, 20, 9, 20); for (let i = 2; i < 8; i += 2) o.ret(2, i, 15, 1, 3); });
-    if (!acorda) for (let i = 0; i < 3; i++) { const v = (t + i * 8) % 24; escrever(q, 110 + i * 4 + (v >> 2), 108 - v, 'Z', 26, 1 + (v > 12 ? 1 : 0)); } else balao(q, 84, 78, 'HÃ?', 16, 2);
+    if (!acorda) for (let i = 0; i < 3; i++) { const v = (t + i * 8) % 24; escrever(q, 110 + i * 4 + (v >> 2), 108 - v, 'Z', 26, 1 + (v > 12 ? 1 : 0)); } else balao(q, 70, 95, 'HÃ?', 16, 1);
     toques.push(toque('eu', 98, 154, j, acorda ? 'JÁ? Mas eu só fechei um olho!' : '(Sonha com um xis enorme.)'), toque('', 146, 150, jf, 'Tempo esgotado. Bom dia.'));
     return toques;
   }

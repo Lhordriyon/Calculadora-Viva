@@ -38,7 +38,8 @@ export function frente(q: Quadro, e: Encenada, noite: boolean, aberto: number, c
     q.ret(x0, topo - 3, w, 3, rico ? 4 : pobre ? 11 : 16); q.ret(x0, topo - 4, w, 1, 0); q.ret(x0, topo + alto - 5, w, 1, 1);
     if (rico) for (let i = 3; i < w; i += 7) { q.elipse(x0 + i, topo - 7, 5, 4, 22); q.px(x0 + i - 1, topo - 9, 23); }
   }
-  objeto(q, 48, topo + 6, 10, 7, (o) => { o.ret(0, 0, 10, 7, 25); escrever(o, 2, 1, '42', 6); });
+  if (nivel >= 9) objeto(q, 45, topo + 4, 14, 15, (o) => { o.ret(0, 0, 14, 11, 16); o.ret(1, 11, 12, 2, 16); o.ret(3, 13, 8, 2, 16); o.ret(3, 5, 8, 4, 19); for (const i of [3, 6, 9]) o.ret(i, 3, 2, 2, 19); });
+  else objeto(q, 48, topo + 6, 10, 7, (o) => { o.ret(0, 0, 10, 7, 25); escrever(o, 2, 1, '42', 6); });
   // o portão, que abre para dentro
   const cor = nivel >= 9 ? 19 : rico ? 1 : pobre ? 15 : 21;
   const larg = Math.round(28 * (1 - aberto * 0.72));

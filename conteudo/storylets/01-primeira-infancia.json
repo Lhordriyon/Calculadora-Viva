@@ -39,7 +39,7 @@
     "peso": 5,
     "condicoes": { "classe_origem": { "max": 1 }, "mae.dinheiro": { "max": 1500 } },
     "texto": "O leite acabou antes do fim do mês. Na despensa, um pacote de fubá e muita criatividade.",
-    "resumo": "passou fome no fim do mês ainda bebê",
+    "resumo": "passou fome no fim do mês, muito pequen{o|a}",
     "escolhas": [
       {
         "texto": "Mingau de fubá até o salário",
@@ -116,8 +116,8 @@
     "idade": [2, 4],
     "peso": 40,
     "condicoes": {"mae.vivo": true},
-    "trechos": {"de_novo": [{"se": {"marcas": ["voluntarioso"]}, "texto": ", como toda sexta"}, {"texto": ""}]},
-    "texto": "{mae} disse não. Você já está no chão do mercado{de_novo}, e o chocolate continua na altura dos seus olhos. A fila do caixa assiste.",
+    "trechos": {"de_novo": [{"se": {"marcas": ["voluntarioso"]}, "texto": ", como toda sexta"}, {"texto": ""}], "sozinha": [{"se": {"marcas": ["principe"]}, "texto": "{mae} quis fazer uma compra como todo mundo, e disse não"}, {"texto": "{mae} disse não"}], "plateia": [{"se": {"marcas": ["principe"]}, "texto": "A fila assiste, e o segurança do Palácio olha para o teto"}, {"texto": "A fila do caixa assiste"}]},
+    "texto": "{sozinha}. Você já está no chão do mercado{de_novo}, e o chocolate continua na altura dos seus olhos. {plateia}.",
     "resumo": "deu um show no mercado por um chocolate",
     "escolhas": [
       {"texto": "Gritar mais alto", "resumo": "ganhou o chocolate no grito", "resultado": {"texto": "Funcionou: {mae} pagou sem olhar para os lados. Em casa, a sua mão ficou carimbada de chocolate na parede da sala. Já passaram pano três vezes. Ela volta.", "efeitos": {"felicidade": 3, "mae.vinculo": -2, "marcas": ["mao_de_chocolate"], "agendar": [{"evento": "a_mao_na_parede", "em": [6, 10]}]}}},
@@ -420,12 +420,12 @@
     "idade": [5, 9],
     "peso": 8.6,
     "condicoes": { "marcas": ["desnutricao"] },
-    "texto": "No posto, a pediatra marca o seu peso no gráfico e franze a testa: você está abaixo da curva. Os meses de mingau deixaram conta.",
+    "texto": "No posto, a pediatra mede você e franze a testa: no gráfico, a sua linha vai por baixo da curva. Os meses de mingau deixaram conta.",
     "resumo": "descobriu no posto que estava abaixo da curva de crescimento",
     "escolhas": [
       {
         "texto": "Merenda reforçada e acompanhamento",
-        "resumo": "recuperou o peso com merenda reforçada e acompanhamento",
+        "resumo": "voltou a crescer com merenda reforçada e acompanhamento",
         "resultado": {
           "texto": "Merenda reforçada na escola e retorno no posto a cada três meses. A curva sobe devagar.",
           "efeitos": { "saude": 4, "felicidade": 1, "removerMarcas": ["desnutricao"] }

@@ -7,7 +7,7 @@ import type { Quadro } from './quadro.ts';
 
 /** Os cenários de trabalho, um para cada família de ofício, e os outros lugares por onde uma vida passa. */
 const placa = (q: Quadro, x: number, y: number, s: string, c: number, fundo: number): void => { const w = larguraDe(s) + 8; m.objeto(q, x - (w >> 1), y, w, 11, (o) => { o.ret(0, 0, w, 11, fundo); escrever(o, 4, 3, s, c); }); };
-const cidadeNaJanela = (x: Ctx) => (o: Quadro): void => horizonte(o, x.t, x.semente, x.noite);
+const cidadeNaJanela = (x: Ctx) => (o: Quadro): void => horizonte(o, x.t, x.semente, x.noite, x.cidade);
 const ceuDe = (x: Ctx): number => (x.noite ? 25 : 28);
 const relogio = (q: Quadro, cx: number, cy: number, t: number): void => { q.elipse(cx, cy, 8, 8, 0); q.elipse(cx, cy, 7, 7, 6); const a = t / 60; q.linha(cx, cy, Math.round(cx + Math.sin(a) * 5), Math.round(cy - Math.cos(a) * 5), 0); q.linha(cx, cy, cx + 3, cy + 1, 16); };
 const computador = (q: Quadro, x: number, chao: number, t: number, era: Epoca): void => {
@@ -146,7 +146,7 @@ export const LUGARES = {
   },
   // ---- quem manda e quem voa
   gabinete: (q, x) => {
-    m.parede(q, RODAPE, 'painel', 11, 12); m.chao(q, RODAPE, 'carpete', 22, 21); m.janela(q, 66, 26, 68, 62, ceuDe(x), x.t, 16, (o) => { horizonte(o, x.t, x.semente, x.noite); o.ret(0, o.h - 8, o.w, 8, 22); }); m.estante(q, 14, RODAPE + 2, 30, 74, 3);
+    m.parede(q, RODAPE, 'painel', 11, 12); m.chao(q, RODAPE, 'carpete', 22, 21); m.janela(q, 66, 26, 68, 62, ceuDe(x), x.t, 16, (o) => { horizonte(o, x.t, x.semente, x.noite, x.cidade); o.ret(0, o.h - 8, o.w, 8, 22); }); m.estante(q, 14, RODAPE + 2, 30, 74, 3);
     q.ret(160, 38, 2, 80, 19); const b = Math.round(Math.sin(x.t / 9)); m.objeto(q, 162, 40, 24, 34, (o) => { for (let j = 0; j < 34; j++) o.ret(0, j, 20 + b - Math.round(Math.sin(j / 6) * 2), 1, 22); o.elipse(10, 14, 7, 6, 19); o.elipse(10, 14, 4, 4, 26); });
     m.objeto(q, 60, RODAPE - 24, 80, 32, (o) => { o.ret(0, 0, 80, 5, 12); o.ret(3, 5, 74, 27, 13); o.ret(8, 9, 28, 19, 12); o.ret(44, 9, 28, 19, 12); }); q.ret(76, RODAPE - 28, 12, 4, 6); m.objeto(q, 114, RODAPE - 32, 9, 8, (o) => { o.ret(0, 2, 9, 6, 16); o.ret(0, 0, 9, 3, 15); });
   },

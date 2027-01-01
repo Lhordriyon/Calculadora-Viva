@@ -5,6 +5,7 @@ import { carro } from './fora.ts';
 import { muralDe, pecaDoMural } from './encena/mural.ts';
 import { dormindoNaSala, LEMBRANCAS, naCalcada, naParedeDaInfancia, noTapete } from './encena/lembrancas.ts';
 import { caramelo } from './encena/pecas.ts';
+import { tintaVelha } from './encena/voltas.ts';
 import { VAGAS } from './epoca.ts';
 import { escrever } from './letras.ts';
 import * as m from './moveis.ts';
@@ -44,6 +45,7 @@ export function oQueTem(vida: EstadoVida): Set<string> {
   if (Object.keys(vida.entidades).some((k) => k.startsWith('filho') && vida.entidades[k]!.vivo !== false && vida.ano - (vida.entidades[k]!.nascimento ?? 0) < 3)) tem.add('berco');
   // O que a infância deixou na casa da família e na calçada dela.
   if (vida.idade < 22) for (const marca of LEMBRANCAS) { const v = eu.q[marca]?.v ?? 0; if (v) tem.add(v > 1 ? `${marca}2` : marca); }
+  if (tem.has('mao_de_chocolate') && (vida.vistos['a_mao_na_parede']?.length ?? 0) > 0 && vida.pendente?.storylet !== 'a_mao_na_parede') tem.add('em_volta');
   for (const k of muralDe(vida)) tem.add(`mural:${k}`);
   const chaves = [...tem].filter((x) => IMOVEIS.includes(x)).length + Math.max(0, bensDe(vida).filter((b) => b.q['alugado']).length - 1);
   for (let k = 0; k < Math.min(5, chaves); k++) tem.add(`chave${k}`);
@@ -58,7 +60,7 @@ export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: n
     let i = pula;
     const fio = nivel === 6 || nivel === 8;
     const pendura = (w: number, h: number, g: (o: Quadro) => void, solto = false): void => { const v = parede[i++]; if (!v) return; if (fio && !solto) { q.ret(v[0] + 2, 0, 1, v[1], 3); q.ret(v[0] + w - 3, 0, 1, v[1], 3); } if (solto) { const o = new Quadro(w, h); g(o); q.colar(o, v[0], v[1]); } else m.objeto(q, v[0], v[1], w, h, g); };
-    naParedeDaInfancia(modelos, pendura);
+    naParedeDaInfancia(modelos, pendura, tintaVelha(nivel));
     noTapete(q, modelos);
     // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa.
     for (const foto of fotos.slice(0, parede.length > 3 ? 2 : 1)) pendura(18, 18, (o) => { o.ret(0, 0, 18, 18, 12); o.ret(1, 1, 16, 16, 19); o.ret(2, 2, 14, 14, 27); o.colar(foto, 2, 2, false); });

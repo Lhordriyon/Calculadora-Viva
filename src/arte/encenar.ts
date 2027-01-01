@@ -16,6 +16,7 @@ import { curso, primeiroEmprego } from './encena/curso.ts';
 import { enem, namoro, paiVolta, listaNoCelular } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
 import { aCoroaPergunta } from './encena/coroa.ts';
+import { esquinaParaAlugar } from './encena/esquina.ts';
 import { ladeira } from './encena/ladeira.ts';
 import { birra } from './encena/mercado.ts';
 import { bilheteNoTenis, crachaNaCarteira, poteDeBrigadeiro, tercaEmCasa } from './encena/terca.ts';
@@ -34,6 +35,7 @@ import { ATOS } from './encena/atos2.ts';
 export const CENARIOS: Readonly<Record<string, Cenario>> = {
   etiqueta_real: etiquetaReal, o_garfo_do_jantar: garfoDoJantar, o_gol_do_muro: golDoMuro, o_carro_na_porta: carroNaPorta, o_motorista_sem_quepe: motoristaSemQuepe, a_greve_do_onibus: greveDoOnibus,
   vacina_no_posto: vacina,
+  a_esquina_para_alugar: esquinaParaAlugar,
   fome_no_fim_do_mes: fomeNoFim,
   creche_ou_vo: crecheOuVo,
   catapora,

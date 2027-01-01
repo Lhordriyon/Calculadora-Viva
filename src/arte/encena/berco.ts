@@ -39,7 +39,7 @@ export const bebeNovo: Cenario = (q, e) => {
   if (e.escolha === 1) {
     const caiu = t > 10; berco(q, 150, 152, t, b, true); const jm = gente(q, ap, { lado: -1, tronco: -6, pernas: [[20, -10], [-20, 0]], bracos: [[-80, -70], [40, 60]], rosto: { vira: -3, expr: 'susto' } }, 112, 150);
     const j = gente(q, e.eu, { pernas: [[-8, 0], [8, 0]], bracos: caiu ? [[-130, -150 + balanco(t, 1) * 14], [130, 150 + balanco(t, 1) * 14]] : [[-20, 20], [80, 90]], rosto: { expr: caiu ? 'raiva' : 'serio', fala: t % 3 < 2 } }, 56, 154);
-    if (!caiu) objeto(q, 78, 118 + t * 3, 9, 11, (o) => { o.ret(0, 0, 9, 11, 28); o.ret(1, 4, 7, 6, 27); }); else { q.elipse(84, 153, 12, 3, 28); for (const [x, y] of [[76, 150], [84, 148], [91, 151], [80, 155]] as const) q.ret(x, y, 3, 2, 6); balao(q, 62, 78, 'BUÁ!'.replace('Á', 'A'), 16, 2); }
+    if (!caiu) objeto(q, 78, 118 + t * 3, 9, 11, (o) => { o.ret(0, 0, 9, 11, 28); o.ret(1, 4, 7, 6, 27); }); else { q.elipse(84, 153, 12, 3, 28); for (const [x, y] of [[76, 150], [84, 148], [91, 151], [80, 155]] as const) q.ret(x, y, 3, 2, 6); balao(q, 62, 78, 'BUÁ!', 16, 2); }
     return [toque('eu', 56, 154, j, 'OLHA PRA MIIIIM!'), toque(papel, 112, 150, jm, 'O copo! O pé! Não pisa!'), { x: 124, y: 108, w: 54, h: 44, quem: ir, fala: 'BUÁÁÁ!' }];
   }
   const ri = t > 16; berco(q, 140, 152, t, b, false); const jm = gente(q, ap, { tronco: ri ? balanco(t, 1) * 5 : 0, bracos: ri ? [[-40, 150], [40, -150]] : [[-20, 20], [20, -20]], maosNoRosto: ri, rosto: { vira: -3, olha: 1, expr: ri ? 'riso' : 'susto' } }, 102, 150);

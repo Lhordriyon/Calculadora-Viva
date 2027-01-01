@@ -1,7 +1,8 @@
-import { escrever } from '../letras.ts';
+import { escrever, larguraDe } from '../letras.ts';
 import { objeto } from '../moveis.ts';
 import { casinha, ceu } from '../fora.ts';
 import type { Quadro } from '../quadro.ts';
+import type { Aparencia } from '../gente.ts';
 import { balao, cozinha, escolar, naCadeira, nuvemDePensar, patio, quarto, salaDeAula } from './lugares.ts';
 import { adulto, alguem, balanco, entre, gente, gota, sala, toque, vai, type Cenario, type Toque } from './pecas.ts';
 
@@ -44,24 +45,28 @@ export const boletimVolta: Cenario = (q, e) => {
   return toques;
 };
 
+/** O curso que a família escolheu: o texto diz qual, e o desenho veste. */
+export const cursoDaFamilia = (e: { texto?: string | undefined }): 'medicina' | 'direito' | 'engenharia' => /direito|balança/.test(e.texto ?? '') ? 'direito' : /engenharia|capacete/.test(e.texto ?? '') ? 'engenharia' : 'medicina';
 /** O jaleco três números maior que o futuro. */
 export const pressao: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = adulto(e);
-  const jaleco = { ...e.eu, roupa: 'jaleco' as const, tinta: [6, 5] as const };
+  const curso = cursoDaFamilia(e); const vestida: Aparencia = curso === 'medicina' ? { ...e.eu, roupa: 'jaleco', tinta: [6, 5] } : { ...e.eu, roupa: curso === 'direito' ? 'terno' : 'obra' };
   if (e.quando === 'antes') {
     sala(q, e, 0);
     objeto(q, 30, 58, 62, 40, (o) => { o.ret(0, 0, 62, 40, 6); escrever(o, 4, 4, 'O SEU FUTURO', 26); ['ESCOLA', 'FACULDADE', 'DOUTOR', 'NETOS'].forEach((s, i) => { o.ret(5, 13 + i * 7, 3, 3, i < 1 + (Math.floor(t / 8) % 5) ? 23 : 5); escrever(o, 11, 12 + i * 7, s, 2); }); });
     const jm = gente(q, ap, { lado: 1, bracos: [[20, 40], [84, 90]], rosto: { vira: 3, expr: 'riso', fala: t % 6 < 3 } }, 76, 152);
     const j = gente(q, e.eu, { bracos: [[-80, -96], [80, 96]], rosto: { vira: -2, olha: t % 30 < 20 ? 1 : -1, expr: 'susto' } }, 128, 153);
-    objeto(q, 111, j.cabeca[1] + 11, 34, 34, (o) => { o.ret(0, 0, 34, 34, 6); o.ret(0, 0, 7, 24, 5); o.ret(27, 0, 7, 24, 5); o.ret(16, 2, 1, 32, 4); o.ret(20, 9, 7, 6, 28); o.ret(11, 0, 11, 4, 28); });
-    objeto(q, j.cabeca[0] - 9, j.cabeca[1] + 9, 19, 12, (o) => { o.linha(0, 0, 4, 7, 3); o.linha(18, 0, 14, 7, 3); o.ret(4, 7, 11, 1, 3); o.elipse(9, 9, 2, 2, 5); });
+    if (curso === 'direito') objeto(q, 111, j.cabeca[1] + 11, 34, 34, (o) => { o.ret(0, 0, 34, 34, 1); o.ret(0, 0, 7, 24, 2); o.ret(27, 0, 7, 24, 2); for (let i = 0; i < 9; i++) o.ret(17 - Math.round((9 - i) * 0.7), i, Math.round((9 - i) * 1.4) + 1, 1, 6); o.ret(16, 2, 3, 14, 16); o.ret(15, 1, 5, 3, 16); o.ret(16, 18, 1, 16, 2); });
+    else if (curso === 'engenharia') { objeto(q, 111, j.cabeca[1] + 11, 34, 34, (o) => { o.ret(0, 0, 34, 34, 18); o.ret(0, 0, 7, 24, 27); o.ret(27, 0, 7, 24, 27); o.ret(7, 14, 20, 3, 20); o.ret(7, 24, 20, 3, 20); o.ret(10, 0, 3, 14, 20); o.ret(21, 0, 3, 14, 20); o.ret(16, 0, 2, 34, 1); }); const [hx, hy] = j.cabeca; objeto(q, hx - 13, hy - 19, 27, 13, (o) => { o.elipse(13, 10, 11, 9, 19); o.ret(0, 9, 27, 3, 18); o.ret(12, 1, 3, 9, 20); }); }
+    else objeto(q, 111, j.cabeca[1] + 11, 34, 34, (o) => { o.ret(0, 0, 34, 34, 6); o.ret(0, 0, 7, 24, 5); o.ret(27, 0, 7, 24, 5); o.ret(16, 2, 1, 32, 4); o.ret(20, 9, 7, 6, 28); o.ret(11, 0, 11, 4, 28); });
+    if (curso === 'medicina') objeto(q, j.cabeca[0] - 9, j.cabeca[1] + 9, 19, 12, (o) => { o.linha(0, 0, 4, 7, 3); o.linha(18, 0, 14, 7, 3); o.ret(4, 7, 11, 1, 3); o.elipse(9, 9, 2, 2, 5); });
     toques.push(toque(papel, 76, 152, jm, 'Olha que lindo! Só falta crescer dentro!'), toque('eu', 128, 153, j, '(Alguém perguntou? Ninguém perguntou.)'), { x: 30, y: 58, w: 62, h: 40, fala: 'Tem até “NETOS” no plano.' });
     return toques;
   }
   if (e.escolha === 0) {
-    quarto(q, e); const j = naCadeira(q, jaleco, 82, 148, { bracos: [[-46, 158], [44, 34 + balanco(t, 2) * 8]], maosNoRosto: true, rosto: { vira: 1, olha: 1, expr: t % 50 < 34 ? 'serio' : 'sono' } });
+    quarto(q, e); const j = naCadeira(q, vestida, 82, 148, { bracos: [[-46, 158], [44, 34 + balanco(t, 2) * 8]], maosNoRosto: true, rosto: { vira: 1, olha: 1, expr: t % 50 < 34 ? 'serio' : 'sono' } });
     objeto(q, 42, 130, 96, 24, (o) => { o.ret(0, 0, 96, 4, 11); o.ret(0, 3, 96, 2, 12); o.ret(4, 5, 4, 19, 12); o.ret(88, 5, 4, 19, 12); });
-    objeto(q, 92, 112, 40, 19, (o) => { o.ret(0, 0, 40, 19, 26); o.ret(4, 4, 32, 11, 6); escrever(o, 7, 7, 'DOUTOR?', 26); }); objeto(q, 48, 116, 20, 15, (o) => { o.ret(0, 0, 20, 5, 16); o.ret(2, 5, 18, 5, 23); o.ret(0, 10, 20, 5, 27); });
+    objeto(q, 88, 112, 48, 19, (o) => { o.ret(0, 0, 48, 19, 26); o.ret(3, 4, 42, 11, 6); const nome = curso.toUpperCase(); escrever(o, 24 - Math.round(larguraDe(nome) / 2), 7, nome, 26); }); objeto(q, 48, 116, 20, 15, (o) => { o.ret(0, 0, 20, 5, 16); o.ret(2, 5, 18, 5, 23); o.ret(0, 10, 20, 5, 27); });
     toques.push(toque('eu', 82, 148, j, 'Doutor. Douto-tor. …Combina com alguém. Comigo, não sei.')); return toques;
   }
   const paz = t > 44; sala(q, e, paz ? 82 : 0); objeto(q, 24, 118, 66, 32, (o) => { o.ret(0, 4, 66, 28, 30); o.ret(3, 0, 60, 18, 31); o.ret(0, 12, 6, 18, 29); o.ret(60, 12, 6, 18, 29); });

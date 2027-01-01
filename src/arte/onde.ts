@@ -134,7 +134,8 @@ export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
 /** O que o desenho precisa saber da vida: a época, a era e o nível da casa. */
 export function ctxDe(vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, comCasa = true): Ctx {
   const era = eraDe(vida, c).id as Epoca;
-  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0, mural: muralDe(vida), pintada: (vida.entidades['eu']!.n['custo'] ?? 0) === 0 && (vida.vistos['a_mao_na_parede']?.length ?? 0) > 0 && vida.pendente?.storylet !== 'a_mao_na_parede', ...(comCasa ? { aperto: apertoDaFamilia(vida), tvDePapel: (vida.entidades['eu']!.q['tv_de_papel']?.v ?? 0) > 0, trailer: noTrailer(vida) } : {}) };
+  const daqui = nacaoOndeMora(vida, c) ? undefined : tipoDaCidade(vida.entidades['lugar']?.nome ?? '', vida.ano, vida.entidades['eu']!.n['classe_origem'] ?? 3);
+  return { ...x, era, ...(daqui ? { cidade: daqui } : {}), epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0, mural: muralDe(vida), pintada: (vida.entidades['eu']!.n['custo'] ?? 0) === 0 && (vida.vistos['a_mao_na_parede']?.length ?? 0) > 0 && vida.pendente?.storylet !== 'a_mao_na_parede', ...(comCasa ? { aperto: apertoDaFamilia(vida), tvDePapel: (vida.entidades['eu']!.q['tv_de_papel']?.v ?? 0) > 0, trailer: noTrailer(vida) } : {}) };
 }
 
 export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {

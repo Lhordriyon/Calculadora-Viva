@@ -144,7 +144,7 @@ export function sala(q: Quadro, e: Encenada, janela = 92): void {
   if (nivel === 2 && !e.ctx.pintada) { q.ret(0, RODAPE - 34, q.w, 2, 22); q.ret(0, RODAPE - 32, q.w, 32, 23); }
   q.ret(0, RODAPE - 4, q.w, 4, rodape); q.ret(0, RODAPE - 1, q.w, 1, 1);
   const grande = nivel >= 5;
-  if (janela) m.janela(q, janela, grande ? 30 : 48, grande ? 46 : 32, grande ? 56 : 30, noite ? 25 : 28, e.t, nivel === 0 ? 255 : nivel >= 9 ? 19 : 20, (o) => horizonte(o, e.t, semente, noite));
+  if (janela) m.janela(q, janela, grande ? 30 : 48, grande ? 46 : 32, grande ? 56 : 30, noite ? 25 : 28, e.t, nivel === 0 ? 255 : nivel >= 9 ? 19 : 20, (o) => horizonte(o, e.t, semente, noite, e.ctx.cidade));
 }
 
 /** Quem está de costas para nós: olhando pela janela ou na plateia. */

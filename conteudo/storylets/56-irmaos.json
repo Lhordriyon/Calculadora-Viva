@@ -24,7 +24,7 @@
     "idade": [3, 10],
     "peso": 40,
     "condicoes": { "ator.idade": { "max": 1 }, "mae.vivo": true },
-    "texto": "{ator} chegou, e a casa inteira passou a girar em volta do berço. Ninguém mais repara no seu desenho na geladeira, nem {mae}.",
+    "texto": "{ator} chegou, e a casa inteira passou a girar em volta do berço. Ninguém mais repara no seu desenho na parede, nem {mae}.",
     "resumo": "lidou com o ciúme de {ator}, que acabou de nascer",
     "escolhas": [
       {

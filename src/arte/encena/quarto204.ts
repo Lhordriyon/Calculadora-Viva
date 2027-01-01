@@ -68,7 +68,7 @@ export const gelatinaDoQuarto: Cenario = (q, e) => {
   });
   objeto(q, 160, 76, 18, 11, (o) => { o.ret(0, 0, 18, 11, 6); escrever(o, 3, 3, '204', 26); });
   const j = gente(q, e.eu, { bracos: [[-20, 30], [24, t % 24 < 10 ? 130 : 20]], rosto: { vira: 2, olha: 0, expr: 'choro' } }, 50, 153);
-  const n = 100 + (Math.floor(t / 4) % 13); objeto(q, 24, 74, 30, 14, (o) => { o.ret(0, 0, 30, 14, 6); escrever(o, 15 - 6, 5, String(n), 27); }); q.ret(40, 88, 3, 3, 0);
+  const n = Math.min(112, 100 + Math.floor(t / 4)); objeto(q, 24, 74, 30, 14, (o) => { o.ret(0, 0, 30, 14, 6); escrever(o, 15 - 6, 5, String(n), 27); }); q.ret(40, 88, 3, 3, 0);
   toques.push(toque('eu', 50, 153, j, `${n}… se eu parar de contar, alguma coisa acontece.`), { x: 74, y: 50, w: 78, h: 72, quem, fala: '(Um aceno, lá do fundo.)' });
   return toques;
 };
