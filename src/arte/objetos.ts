@@ -2,6 +2,8 @@ import { bensDe } from '../motor/campos.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { PES, RODAPE } from './base.ts';
 import { carro } from './fora.ts';
+import { dormindoNaSala, LEMBRANCAS, naCalcada, naParedeDaInfancia, noTapete } from './encena/lembrancas.ts';
+import { caramelo } from './encena/pecas.ts';
 import { VAGAS } from './epoca.ts';
 import { escrever } from './letras.ts';
 import * as m from './moveis.ts';
@@ -24,12 +26,22 @@ export function bicho(nome: string, t: number, pula = false): Quadro {
   return q;
 }
 
+/** O bicho desta vida: o caramelo que entrou pela mochila é sempre um caramelo; os outros saem do nome. */
+export function bichoDe(vida: EstadoVida, id: string, t: number, pula = false): Quadro {
+  if (id !== 'pet' || !vida.entidades['eu']!.q['caramelo']) return bicho(vida.entidades[id]!.nome, t, pula);
+  const q = new Quadro(46, 42);
+  caramelo(q, 20, 40, pula ? 'pula' : t % 160 < 110 ? 'senta' : 'deita', t, false, { coleira: true, velho: vida.ano - (vida.entidades[id]!.nascimento ?? vida.ano) > 9 });
+  return q;
+}
+
 /** O que a pessoa comprou ou conquistou, pelo nome do que se vê. */
 export function oQueTem(vida: EstadoVida): Set<string> {
   const eu = vida.entidades['eu']!;
   const tem = new Set(bensDe(vida).map((b) => b.t['item'] ?? ''));
   for (const marca of ['formado', 'medalhista', 'campea_do_carnaval', 'musico', 'musica_cedo']) if (eu.q[marca]) tem.add(marca);
   if (Object.keys(vida.entidades).some((k) => k.startsWith('filho') && vida.entidades[k]!.vivo !== false && vida.ano - (vida.entidades[k]!.nascimento ?? 0) < 3)) tem.add('berco');
+  // O que a infância deixou na casa da família e na calçada dela.
+  if (vida.idade < 22) for (const marca of LEMBRANCAS) { const v = eu.q[marca]?.v ?? 0; if (v) tem.add(v > 1 ? `${marca}2` : marca); }
   const chaves = [...tem].filter((x) => IMOVEIS.includes(x)).length + Math.max(0, bensDe(vida).filter((b) => b.q['alugado']).length - 1);
   for (let k = 0; k < Math.min(5, chaves); k++) tem.add(`chave${k}`);
   return tem;
@@ -42,7 +54,9 @@ export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: n
     const parede = VAGAS[nivel] ?? [];
     let i = pula;
     const fio = nivel === 6 || nivel === 8;
-    const pendura = (w: number, h: number, g: (o: Quadro) => void): void => { const v = parede[i++]; if (!v) return; if (fio) { q.ret(v[0] + 2, 0, 1, v[1], 3); q.ret(v[0] + w - 3, 0, 1, v[1], 3); } m.objeto(q, v[0], v[1], w, h, g); };
+    const pendura = (w: number, h: number, g: (o: Quadro) => void, solto = false): void => { const v = parede[i++]; if (!v) return; if (fio && !solto) { q.ret(v[0] + 2, 0, 1, v[1], 3); q.ret(v[0] + w - 3, 0, 1, v[1], 3); } if (solto) { const o = new Quadro(w, h); g(o); q.colar(o, v[0], v[1]); } else m.objeto(q, v[0], v[1], w, h, g); };
+    naParedeDaInfancia(modelos, pendura);
+    noTapete(q, modelos);
     // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa.
     for (const foto of fotos.slice(0, parede.length > 3 ? 2 : 1)) pendura(18, 18, (o) => { o.ret(0, 0, 18, 18, 12); o.ret(1, 1, 16, 16, 19); o.ret(2, 2, 14, 14, 27); o.colar(foto, 2, 2, false); });
     if (modelos.has('formado')) pendura(18, 13, (o) => { o.ret(0, 0, 18, 13, 12); o.ret(2, 2, 14, 9, 6); o.ret(4, 4, 10, 1, 3); o.ret(4, 6, 7, 1, 3); o.elipse(13, 8, 1, 1, 16); });
@@ -58,6 +72,7 @@ export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: n
     if (modelos.has('joias') || modelos.has('relogio')) m.objeto(q, 32, RODAPE + 30, 15, 12, (o) => { o.ret(0, 4, 15, 8, 15); o.ret(1, 3, 13, 3, 25); o.elipse(5, 3, 2, 2, 19); o.ret(10, 1 + (t % 12 < 3 ? 1 : 0), 2, 3, 28); });
   }
   if (onde === 'rua' || onde === 'praia') {
+    if (onde === 'rua') naCalcada(q, modelos, t);
     const c = ['superesportivo', 'esportivo', 'suv', 'carro_popular'].find((x) => modelos.has(x));
     if (onde === 'rua' && c) carro(q, 30, 157, c === 'superesportivo' ? 16 : c === 'esportivo' ? 19 : c === 'suv' ? 1 : 27, c === 'superesportivo' ? 15 : c === 'esportivo' ? 18 : c === 'suv' ? 0 : 26, false, c === 'superesportivo' || c === 'esportivo' ? 'esporte' : 'carro');
     else if (onde === 'rua' && modelos.has('moto')) carro(q, 34, 156, 16, 15, false, 'moto');
@@ -93,5 +108,7 @@ const DESENHOS_DO_CHAO: Record<string, (o: Quadro, t: number) => void> = {
 };
 export const NO_CHAO: Record<string, (q: Quadro, t: number, x: number, y: number) => void> = Object.fromEntries(Object.entries(DESENHOS_DO_CHAO).map(([nome, d]) => [nome, (q: Quadro, t: number, x: number, y: number): void => m.objeto(q, x, y, 20, 14, (o) => d(o, t))]));
 export function naFrente(q: Quadro, vida: EstadoVida, t: number): void {
+  const velho = vida.entidades['eu']!.q['caramelo_da_rua'];
+  if ((velho?.v ?? 0) > 1 && vida.ano - velho!.ano < 7 && vida.idade < 22) dormindoNaSala(q, t);
   for (const [i, nome] of sinaisDeCasa(vida).entries()) NO_CHAO[nome]!(q, t, i === 0 ? 34 : 148, 145);
 }

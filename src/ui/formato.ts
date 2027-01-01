@@ -230,7 +230,7 @@ export function chipsDe(h: Entrada, nomeDe: (papel: string) => string | undefine
   const d = variacoes(h);
   for (const a of Object.keys(NOMES) as Atributo[]) {
     const v = Math.round(d.get(`eu.${a}`) ?? 0);
-    if (v !== 0) chips.push({ texto: `${sinal(v)}${Math.abs(v)} ${NOMES[a]}`, cor: CORES[a] });
+    if (v !== 0) chips.push({ texto: `${sinal(v)}${Math.abs(v)} ${NOMES[a]}`, cor: CORES[a], ruim: v < 0 });
   }
   const notas = Math.round(d.get('eu.notas') ?? 0);
   if (notas !== 0) chips.push({ texto: `notas ${sinal(notas)}${Math.abs(notas)}`, cor: 'var(--turquesa)', ruim: notas < 0 });

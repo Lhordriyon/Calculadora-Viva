@@ -10,10 +10,9 @@ export const PAPEIS_NOVOS = ['amor', 'filho', 'paixao', 'pet'] as const;
  * A rede (a missão Ω): pessoas que o motor põe e tira da vida, não um efeito do conteúdo. Os irmãos nascem com a
  * família (os mais novos, depois), o ex é o amor que foi embora e continua existindo, o colega e o chefe vêm com o
  * trabalho; o dono da concorrente (`rival`) e o gestor que dirige a empresa com quem joga (`gestor`) vêm com a empresa
- * (bloco H6); quem aprende a fechar a casa com você (`aprendiz`) vem com a noite do coral (compromissos.ts); os seis
- * rivais de quem chegou ao topo (`opositor` a `opositor6`) vêm com o topo (topo.ts). O conteúdo que fala de um deles pede `"<papel>.vivo"` na condição: sem a pessoa, a condição não vale.
+ * (bloco H6); quem aprende a fechar a casa com você (`aprendiz`) vem com a noite do coral (compromissos.ts). O conteúdo que fala de um deles pede `"<papel>.vivo"` na condição: sem a pessoa, a condição não vale.
  */
-export const PAPEIS_DA_REDE = ['irmao', 'ex', 'colega', 'chefe', 'aprendiz', 'rival', 'gestor', 'opositor'] as const;
+export const PAPEIS_DA_REDE = ['irmao', 'ex', 'colega', 'chefe', 'aprendiz', 'rival', 'gestor'] as const;
 export const PAPEIS = [...PAPEIS_FIXOS, ...PAPEIS_NOVOS, ...PAPEIS_DA_REDE] as const;
 export type Papel = (typeof PAPEIS)[number];
 export type PapelNovo = (typeof PAPEIS_NOVOS)[number];
@@ -73,17 +72,6 @@ export const EXES = ['ex', 'ex2', 'ex3'] as const;
  */
 export const AMIGOS = ['amigo', 'amigo2', 'amigo3'] as const;
 
-/** O que o topo tem para perder (topo.ts). */
-export const ALVOS_DO_TOPO = ['paises', 'fortuna', 'pesquisas', 'aliados', 'familia'] as const;
-/**
- * Os rivais de quem chegou ao topo (topo.ts): seis pessoas com nome, rosto, jeito de atacar e memória do que quem joga
- * fez com cada uma. O conteúdo com `ator: ["opositor"]` vale para qualquer uma delas.
- */
-export const OPOSITORES = ['opositor', 'opositor2', 'opositor3', 'opositor4', 'opositor5', 'opositor6'] as const;
-export function ehOpositor(id: string): boolean {
-  return (OPOSITORES as readonly string[]).includes(id);
-}
-
 export function ehAmigo(id: string): boolean {
   return (AMIGOS as readonly string[]).includes(id);
 }
@@ -95,11 +83,11 @@ export function ehEx(id: string): boolean {
 }
 
 /** Os papéis do conteúdo que valem para várias pessoas: `ator: ["filho"]` vale para cada filho, e o mesmo para irmão e ex. */
-export const VARIOS: Readonly<Record<string, readonly string[]>> = { filho: FILHOS, irmao: IRMAOS, ex: EXES, amigo: AMIGOS, opositor: OPOSITORES };
+export const VARIOS: Readonly<Record<string, readonly string[]>> = { filho: FILHOS, irmao: IRMAOS, ex: EXES, amigo: AMIGOS };
 
 /** O papel do conteúdo que a pessoa ocupa: `filho2` é um filho, `irmao3` é um irmão, `ex2` é um ex, `amigo2` é um amigo. */
 export function papelBase(id: string): string {
-  return ehFilho(id) ? 'filho' : ehIrmao(id) ? 'irmao' : ehEx(id) ? 'ex' : ehAmigo(id) ? 'amigo' : ehOpositor(id) ? 'opositor' : id;
+  return ehFilho(id) ? 'filho' : ehIrmao(id) ? 'irmao' : ehEx(id) ? 'ex' : ehAmigo(id) ? 'amigo' : id;
 }
 
 /**

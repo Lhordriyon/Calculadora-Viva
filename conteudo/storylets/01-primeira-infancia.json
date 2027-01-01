@@ -108,28 +108,17 @@
   },
   {
     "id": "birra_no_mercado",
+    "desde": 1970,
     "idade": [2, 4],
-    "peso": 5,
-    "condicoes": { "marcas": ["voluntarioso"], "mae.vivo": true },
-    "texto": "Você se jogou no chão do supermercado por causa de um chocolate. A fila do caixa assiste em silêncio.",
-    "resumo": "deu um show no supermercado por um chocolate",
+    "peso": 40,
+    "condicoes": {"mae.vivo": true},
+    "trechos": {"de_novo": [{"se": {"marcas": ["voluntarioso"]}, "texto": ", como toda sexta"}, {"texto": ""}]},
+    "texto": "{mae} disse não. Você já está no chão do mercado{de_novo}, e o chocolate continua na altura dos seus olhos. A fila do caixa assiste.",
+    "resumo": "deu um show no mercado por um chocolate",
     "escolhas": [
-      {
-        "texto": "{mae} cede, pelo bem de todos",
-        "resumo": "ganhou o chocolate na base do grito",
-        "resultado": {
-          "texto": "Chocolate na mão, plateia dispersa. Você aprendeu uma lição, e não foi a que {mae} queria.",
-          "efeitos": { "felicidade": 2, "mae.vinculo": -1 }
-        }
-      },
-      {
-        "texto": "{mae} espera a birra passar, firme",
-        "resumo": "perdeu a birra do chocolate e aprendeu a esperar",
-        "resultado": {
-          "texto": "Dez minutos de choro, zero chocolate. No carro, você já esqueceu; {mae}, não.",
-          "efeitos": { "felicidade": -1, "inteligencia": 1, "mae.vinculo": 2 }
-        }
-      }
+      {"texto": "Gritar mais alto", "resumo": "ganhou o chocolate no grito", "resultado": {"texto": "Funcionou: {mae} pagou sem olhar para os lados. Em casa, a sua mão ficou carimbada de chocolate na parede da sala. Já passaram pano três vezes. Ela volta.", "efeitos": {"felicidade": 3, "mae.vinculo": -2, "marcas": ["mao_de_chocolate"], "agendar": [{"evento": "a_mao_na_parede", "em": [6, 10]}]}}},
+      {"texto": "Correr atrás dela", "resumo": "desistiu do chocolate e correu atrás da mãe", "resultado": {"texto": "{mae} já ia longe, contando os passos. Você terminou a compra dentro do carrinho, mandando no mercado. Em casa, desenhou a lista: uma banana, um pão e um chocolate riscado.", "efeitos": {"inteligencia": 1, "felicidade": 2, "mae.vinculo": 3, "marcas": ["lista_desenhada"], "agendar": [{"evento": "a_lista_de_novo", "em": [5, 9]}]}}},
+      {"texto": "Esconder no short", "resumo": "escondeu o chocolate no short", "resultado": {"texto": "Ninguém viu. Só que chocolate derrete, e desce pela perna. {mae} voltou ao caixa com você pela mão, pagou e saiu sem o troco. O resto manchou o tapete da sala.", "efeitos": {"felicidade": -1, "inteligencia": 1, "mae.vinculo": 1, "marcas": ["mancha_no_tapete"], "agendar": [{"evento": "a_visita_e_o_tapete", "em": [6, 10]}]}}}
     ]
   },
   {

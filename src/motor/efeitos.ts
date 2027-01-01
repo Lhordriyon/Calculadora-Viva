@@ -7,7 +7,6 @@ import { moraFora } from './fora.ts';
 import { seguirProposta } from './diretoria.ts';
 import { aplicarV, motivoV } from './conexoes.ts';
 import { largarSonhoHerdado, passarSonho, responderAoPrazo, sonhar } from './projetos.ts';
-import { lembrar, perder as perderNoTopo } from './topo.ts';
 import { ATIVOS, ATRIBUTOS, type PapelNovo } from './constantes.ts';
 import { cidadeDeQuemMoraLonge, ganharCidadania, mudarPorEfeito } from './mudanca.ts';
 import { pesosDoPerfil, realocar } from './carteira.ts';
@@ -304,8 +303,6 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.recomprar) ctx.valores['custo'] = recomprar(e, reg);
   if (ef.planoAvisado) responderAoPrazo(e, c, reg, ef.planoAvisado);
   if (ef.sonhar) sonhar(e, c, reg, ef.sonhar, origem);
-  if (ef.rival) lembrar(e, reg, ator, ef.rival, origem);
-  if (ef.perda) (ctx.textos ??= {})['perdeu'] = perderNoTopo(e, c, reg, ef.perda, ator, origem) || 'nada: não havia mais o que levar';
   if (ef.bairro) {
     if (!e.entidades['pais']!.n['rua_v']) aplicarV(e, { acao: 'bairro', via: 'ouvir' }, reg);
     aplicarV(e, { acao: 'bairro', via: ef.bairro }, reg);

@@ -21,8 +21,6 @@ interface Props {
   /** A linha do lugar e do ano abre a folha do país. */
   aoAbrirPais: () => void;
   aoAbrirMenu: () => void;
-  /** Só para quem chegou ao topo: o painel do império. */
-  aoAbrirImperio?: (() => void) | undefined;
   /** Durante um evento: só o nome, os botões e o dinheiro, para o cartão do evento ter a tela. */
   compacto?: boolean;
   /** A ação livre que acabou de acontecer: a cena vai para o lugar dela. */
@@ -49,7 +47,7 @@ function Numero({ valor }: { valor: number }) {
   );
 }
 
-export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinheiro, aoAbrirPais, aoAbrirMenu, aoAbrirImperio, compacto = false, parada = false, feita = null }: Props) {
+export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinheiro, aoAbrirPais, aoAbrirMenu, compacto = false, parada = false, feita = null }: Props) {
   const eu = vida.entidades['eu']!;
   const n = eu.n;
   const dinheiro = n['dinheiro'] ?? 0;
@@ -102,11 +100,6 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
             {titulo && <b class="titulo-nobre">{titulo}</b>}
           </div>
           <div class="botoes-topo">
-            {aoAbrirImperio && (
-              <button class="icone do-topo" type="button" aria-label="Império" onClick={aoAbrirImperio}>
-                <Icone nome="coroa" />
-              </button>
-            )}
             <button class="icone" type="button" aria-label="Família" onClick={aoAbrirFamilia}>
               <Icone nome="familia" />
             </button>

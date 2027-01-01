@@ -1,3 +1,4 @@
+import { CENARIOS } from '../arte/encenar.ts';
 import { momentosEntre, UMA_VEZ, type Chegou } from '../arte/quando.ts';
 import { nascerDeRetorno, vidasDeRetorno } from '../motor/retorno.ts';
 import type { Retorno } from '../motor/tipos.ts';
@@ -32,8 +33,6 @@ import { Agir } from './Agir.tsx';
 import { Folha, IrAPergunta } from './Folha.tsx';
 import { Graficos } from './Graficos.tsx';
 import { Mapa } from './Mapa.tsx';
-import { Imperio } from './Imperio.tsx';
-import { noTopo } from '../motor/topo.ts';
 import { Novidades, novidadesPorVer, viuNovidades } from './Novidades.tsx';
 import { Pais } from './Pais.tsx';
 import { Projetos } from './Projetos.tsx';
@@ -80,7 +79,15 @@ const endereco = (() => {
   }
 })();
 
-type Folha = 'agir' | 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | 'novidades' | 'imperio' | null;
+type Folha = 'agir' | 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | 'novidades' | null;
+
+/** A vida sem a pergunta de agora, sempre o mesmo objeto para a mesma vida (a cena não recomeça a cada toque). */
+const caladas = new WeakMap<EstadoVida, EstadoVida>();
+function semPergunta(vida: EstadoVida): EstadoVida {
+  let v = caladas.get(vida);
+  if (!v) caladas.set(vida, (v = { ...vida, pendente: null }));
+  return v;
+}
 
 export function App() {
   const [save, setSave] = useState<Save>(() => carregar(conteudo));
@@ -185,6 +192,8 @@ export function App() {
   const boasNoComeco = useRef(save.regua?.boas ?? 0);
   const [recado, setRecado] = useState<string | null>(null);
   const [lida, setLida] = useState<number | null>(null);
+  /** A entrada da história com cena própria que acabou de ser respondida: o desfecho se vê antes de a vida seguir. */
+  const [encenada, setEncenada] = useState<number | null>(null);
   const relogioDoRecado = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
     avisarSeNaoGravar(() => {
@@ -388,7 +397,9 @@ export function App() {
       const entrada = nova.proximoId;
       // Sem tempo de ler, a história aparece menos para quem joga; só com a observação ligada (krisis.ts).
       const pressa = semLer(performance.now() - mostrouEm.current, vida.pendente!.texto) && lerObservacao().ligada;
+      const cena = CENARIOS[vida.pendente!.storylet];
       escolher(nova, conteudo, indice, pressa);
+      setEncenada(cena ? entrada : null);
       concluir(nova, { t: 'escolher', i: indice, entrada, ...(pressa ? { pressa } : {}) });
     });
   }
@@ -410,18 +421,20 @@ export function App() {
 
   // O que você acabou de aprontar no menu Agir (I-540) fica na tela até você seguir: a cena vai para lá e o cartão conta.
   const recente = vida.vivo && !vida.pendente ? livreRecente(vida, mundo) : null;
-  const feita = recente && recente.id !== lida ? recente : null;
+  const emCena = encenada !== null && encenada !== lida ? (vida.historico.findLast((h) => h.id === encenada) ?? null) : null;
+  const feita = emCena ?? (recente && recente.id !== lida ? recente : null);
+  // Enquanto o desfecho está na tela, a pergunta seguinte espera.
+  const visao = emCena && vida.pendente ? semPergunta(vida) : vida;
   const boasDaSessao = Math.max(0, (save.regua?.boas ?? 0) - boasNoComeco.current);
   return (
     <IrAPergunta.Provider value={vida.pendente && folha !== null && folha !== 'menu' && folha !== 'cartao' ? () => setFolha(null) : null}>
       <Cabecalho
-        vida={vida}
+        vida={visao}
         aoAbrirFamilia={() => setFolha('familia')}
         aoAbrirCarreira={() => setFolha('carreira')}
         aoAbrirDinheiro={() => setFolha('dinheiro')}
         aoAbrirPais={() => setFolha('pais')}
         aoAbrirMenu={() => setFolha('menu')}
-        aoAbrirImperio={noTopo(vida) ? () => setFolha('imperio') : undefined}
         compacto={Boolean(vida.pendente) || feita !== null}
         feita={feita}
         parada={folha !== null}
@@ -435,7 +448,7 @@ export function App() {
         <LinhaDoTempo vida={vida} novasDesde={novasDesde} lendo={feita?.id} />
       </main>
       <Palco
-        vida={vida}
+        vida={visao}
         acoes={acoes}
         aoAvancar={maisUmAno}
         aoAgir={agirNoAno}
@@ -491,7 +504,6 @@ export function App() {
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} boasDaSessao={boasDaSessao} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoNovidades={() => setFolha('novidades')} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
       {folha === 'novidades' && <Novidades aoFechar={() => setFolha(null)} aoVer={vida?.vivo ? (id) => setMomentos([{ id, previa: true }]) : undefined} />}
-      {folha === 'imperio' && <Imperio vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}
       {folha === 'graficos' && <Graficos vida={vida} aoFechar={() => setFolha(null)} />}
       {folha === 'mapa' && <Mapa vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}
       {momentos[0] && vida && <TelaDoMomento key={`${momentos[0].id}${momentos.length}`} momento={momentos[0]} vida={vida} conteudo={mundo} aoFechar={() => setMomentos((fila) => fila.slice(1))} />}

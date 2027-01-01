@@ -29,7 +29,8 @@ import {
   PALCOS,
   TIPOS_STORYLET,
   VERBOS,
-  REGIMES, IDEOLOGIAS, FES, CARENCIAS, AREAS_DA_CIENCIA, AREAS_DA_OBRA, ALVOS_DO_TOPO } from './constantes.ts';
+  REGIMES, IDEOLOGIAS, FES, CARENCIAS, AREAS_DA_CIENCIA, AREAS_DA_OBRA,
+} from './constantes.ts';
 
 export { ATRIBUTOS, PAPEIS, PAPEIS_FIXOS, PAPEIS_NOVOS, VERBOS, type Papel, type Verbo } from './constantes.ts';
 export const Atributo = z.enum(ATRIBUTOS);
@@ -224,13 +225,6 @@ const EFEITOS_FIXOS = {
   mudarCidade: z.string().min(3).optional(),
   /** Vira cidadão do país em que mora (fora.ts). */
   cidadania: z.literal(true).optional(),
-  /**
-   * Tira de verdade uma parte do que quem está no topo tem (topo.ts › perder): países, fortuna, pesquisas, um aliado ou
-   * alguém da família. O desfecho diz o que foi em {perdeu}. Com um rival no papel, a força dele pesa no tamanho.
-   */
-  perda: z.strictObject({ de: z.enum(ALVOS_DO_TOPO), parte: z.number().positive().max(0.6) }).optional(),
-  /** O que o rival da cena guarda deste desfecho (topo.ts › lembrar): a derrota em público, o acordo ou a vitória dele; muda a força e a mágoa dele. */
-  rival: z.enum(['humilhado', 'acordo', 'venceu']).optional(),
   /** Começa o sonho da vida (um projeto com `sonho`, projetos.ts › sonhar, bloco S1), com a escolha de causa. */
   sonhar: z.string().regex(/^[a-z_]+$/).optional(),
   /** Passa o último sonho que ficou pelo caminho ao filho mais velho vivo (bloco S3): quem herda começa a vida com ele. */
@@ -486,11 +480,6 @@ export const Storylet = z
     palco: z.enum(PALCOS).optional(),
     /** Jogadas: a ação livre do menu Agir (I-540), pelo jeito dela. Toda ação livre agenda a consequência que volta anos depois. */
     livre: z.enum(JEITOS_LIVRES).optional(),
-    /**
-     * A cena do topo (topo.ts): o ataque de um rival, uma crise que tira `tira`, um passo da sucessão (`fase`) ou a
-     * chegada. Só a regra do topo a marca, e ela vem logo atrás da história do ano.
-     */
-    topo: z.strictObject({ tipo: z.enum(['chegada', 'ataque', 'crise', 'sucessao']), tira: z.enum(ALVOS_DO_TOPO).optional(), fase: z.enum(['abre', 'disputa', 'fim']).optional() }).optional(),
     /** Papéis que podem ocupar {ator}: quem age (npc) ou de quem se trata; ou os países de fora (todos do mesmo tipo). */
     ator: z.array(z.enum([...PAPEIS, ...PARCEIROS])).min(1).optional(),
     /** Entre vários atores possíveis, prefere o de menor ("-ator.vinculo") ou maior ("+ator.dinheiro") valor. */
@@ -568,9 +557,6 @@ export const Storylet = z
     if (s.idade && s.idade[0] > s.idade[1]) erro('idade mínima maior que a máxima', 'idade');
     if (s.escolhas && (s.efeitos || s.teste)) erro('use escolhas ou efeitos/teste, não os dois');
     if (s.intervalo && !s.repetivel && tipo !== 'acao' && tipo !== 'jogada') erro('intervalo só vale para storylet repetível', 'intervalo');
-    if (s.topo && (tipo !== 'evento' || !s.apenasAgendado || !s.escolhas)) erro('a cena do topo é evento só agendado, com escolhas', 'topo');
-    if (s.topo?.tipo === 'crise' && !s.topo.tira) erro('a crise diz o que tira', 'topo');
-    if (s.topo?.tipo === 'sucessao' && !s.topo.fase) erro('a cena da sucessão diz a fase', 'topo');
     if (s.cobra && (tipo !== 'evento' || !s.escolhas || !s.texto.includes('{antes}'))) erro('a cena que cobra um costume é evento com escolhas e cita {antes} no texto', 'cobra');
     if (s.marco && s.apenasAgendado) erro('marco não combina com apenasAgendado', 'marco');
     if (!s.escolhas) conferirDesfechos({ ...s, resultado: undefined }, ctx, false);
@@ -1352,31 +1338,8 @@ export const ArquivoFrentes = z.strictObject({
       nao: z.array(z.union([frase, z.strictObject({ aperto: z.literal(true), texto: frase })])).min(2),
     }),
   ).min(8),
-  /** Os seis rivais de quem chega ao topo (topo.ts): fictícios, com o jeito de atacar, o que cada um quer tirar e quem assume quando ele sai. */
-  rivais: z.array(
-    z.strictObject({
-      id,
-      nome: frase,
-      genero: z.enum(['m', 'f']),
-      idade: z.number().int().min(30).max(70),
-      traco: z.string(),
-      /** O ofício de cada um (a roupa sai dele) e o de quem assume a cadeira. */
-      oficio: frase,
-      oficioDoSucessor: frase,
-      /** "o comprador", "a tribuna": como o painel e o texto o chamam. */
-      estilo: frase,
-      alvo: z.enum(ALVOS_DO_TOPO),
-      retrato: frase,
-      jeito: frase,
-      sucessor: frase,
-      generoDoSucessor: z.enum(['m', 'f']),
-      /** As cenas de ataque deste rival (storylets com `topo.tipo: "ataque"`). */
-      ataques: z.array(id).min(2),
-    }),
-  ).length(6),
 });
 export type Frentes = z.infer<typeof ArquivoFrentes>;
-export type DefRival = Frentes['rivais'][number];
 export type DefNacao = Frentes['nacoes'][number];
 export type DefArea = Frentes['areas'][number];
 export type DefNegocio = Frentes['negocios'][number];

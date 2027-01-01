@@ -22,7 +22,6 @@ import { anoDoPais, bolsoDoPais, escolaPublica, fatorDaSaudePublica, paisInicial
 import { economiaDoAno, padraoDe, type Ano as AnoEconomico } from './economia.ts';
 import { anoDoExterior, exteriorInicial, type Exterior } from './diplomacia.ts';
 import { anoDasFrentes } from './frente-operar.ts';
-import { anoDoTopo } from './topo.ts';
 import { anoDaPena, anoDoRastro } from './dike.ts';
 import { anoDaCrenca, noticiaDaCrenca } from './doxa.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
@@ -90,7 +89,7 @@ import {
   riscoDeMorte,
 } from './regras.ts';
 import { aleatorio, comRamo, criarRng, normal, sortear, sortearIndice } from './rng.ts';
-import { aplicarStorylet, apresentarStorylet, atoresPossiveis, elegivel, instanciaDe, topoDoAno } from './storylets.ts';
+import { aplicarStorylet, apresentarStorylet, atoresPossiveis, elegivel, instanciaDe } from './storylets.ts';
 import { renderizar } from './texto.ts';
 import { type Entidade, VERSAO_ESTADO, type EstadoVida, type Genero, type MemoriaJogador, type Mudanca } from './tipos.ts';
 
@@ -358,8 +357,6 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
   },
   // As frentes (frente-operar.ts): o bônus, a pesquisa, o mundo, o espaço, o Estado e os planos das pessoas.
   frentes: (x) => anoDasFrentes(x.e, x.c),
-  // O topo (topo.ts): os rivais no lugar e a cena que eles, a crise ou os herdeiros marcam para este ano.
-  topo: (x) => anoDoTopo(x.e, x.c),
   bens: (x) => regraDosBens(x.e, x.c, x.reg),
   // Quem cuida do patrimônio de quem joga (gestora.ts), depois do ano dos bens.
   gestora: (x) => anoDaGestora(x.e, x.c, x.reg),
@@ -450,12 +447,10 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
     }
     if (escolhido) {
       aplicarStorylet(e, c, escolhido.s, escolhido.ator, escolhido.causa, { causas: escolhido.causas, ...(escolhido.fonte ? { fonte: escolhido.fonte } : {}) });
-      topoDoAno(e, c);
       return;
     }
     const visiveis = e.historico.slice(x.inicio).filter((h) => h.tipo !== 'regra');
     if (visiveis.length === 0) registrarLinha(e, c);
-    topoDoAno(e, c);
   },
 };
 

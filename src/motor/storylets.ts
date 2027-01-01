@@ -27,7 +27,6 @@ import { morrerSePreciso } from './morte.ts';
 import { CACULA, ehVelorio, VARIOS } from './constantes.ts';
 import { convivem, temRelacao } from './relacoes.ts';
 import { escolhasQueVoltam, textoDasEscolhas } from './costumes.ts';
-import { textosDoTopo } from './topo.ts';
 import { inedito, linhaDeVolta, semNomes, semRemateVelho, temaRecente, tudoLido } from './inedito.ts';
 import { aleatorio, comRamo, sortear } from './rng.ts';
 import { qualidadeDoProjeto } from './projetos.ts';
@@ -540,7 +539,7 @@ export function apresentarStorylet(
   const s = comViagem(e, naEscala(escrito, fator), ator);
   // A cena que cobra um costume cita as escolhas que o fizeram, e elas são a causa.
   const voltam = s.cobra ? escolhasQueVoltam(e, s.cobra) : null;
-  const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, textos: { faz: tempoDesde(e, causas[0]), ...(voltam ? { antes: textoDasEscolhas(voltam) } : {}), ...(c ? textosDoTopo(e, c, s, ator) : {}) } });
+  const ctx = contexto(e, { ator, valores: s.valores, trechos: s.trechos, apelidos: fonte ? { fonte } : undefined, textos: { faz: tempoDesde(e, causas[0]), ...(voltam ? { antes: textoDasEscolhas(voltam) } : {}) } });
   const opcoes = opcoesDoCartao(e, s, ator, ctx);
   if (opcoes.length > 0 && !opcoes.some((o) => o.disponivel)) opcoes[0]!.disponivel = true;
   e.pendente = {
@@ -614,6 +613,7 @@ export function aplicarEscolha(e: EstadoVida, c: Conteudo, s: Storylet, indice: 
     if ((e.entidades['eu']?.n['sem_arriscar'] ?? 0) > 0) definirNumero(e, reg, 'eu', 'sem_arriscar', 0);
     const sim = aleatorio(e.rng) < (d ? d.chance : chanceDeSucesso(esc.teste, e, ator, c));
     resultado = (sim ? esc.sucesso : esc.fracasso)!;
+    entrada.certo = sim;
     // Ter sido eleito explica o convite, nunca a derrota: "perdeu, porque você foi eleito vereador" era causa falsa.
     if (esc.teste.eleicao && !sim && entrada.porque && entrada.porque === entradaQueDefiniu(e, 'eu', 'cargo')) entrada.porque = 0;
     if (esc.teste.eleicao) urna = apurar(e, c, reg, esc.teste.eleicao, sim, entrada.id);
@@ -686,13 +686,12 @@ export function escolher(e: EstadoVida, deHoje: Conteudo, indice: number, pressa
 }
 
 const voltasCache = new WeakMap<Conteudo, ReadonlySet<string>>();
-/** As cenas que vêm além da história do ano: as que as ações livres agendam (o que quem joga aprontou e volta "anos depois") e as do topo. */
+/** As cenas que as ações livres agendam (o que quem joga aprontou e volta "anos depois"). */
 export function voltas(c: Conteudo): ReadonlySet<string> {
   let v = voltasCache.get(c);
   if (!v) {
     const ids = c.jogadas.filter((s) => s.livre).flatMap((s) => (s.escolhas ?? []).flatMap((x) => [x.efeitos, x.resultado?.efeitos, x.sucesso?.efeitos, x.fracasso?.efeitos].flatMap((ef) => (ef?.agendar ?? []).map((g) => g.evento))));
-    // As cenas do topo também vêm atrás da história do ano: o topo dá mais trabalho, não troca uma história por outra.
-    voltasCache.set(c, (v = new Set([...ids.filter((id) => c.porId.get(id)?.apenasAgendado), ...c.storylets.filter((x) => x.topo !== undefined).map((x) => x.id)])));
+    voltasCache.set(c, (v = new Set(ids.filter((id) => c.porId.get(id)?.apenasAgendado))));
   }
   return v;
 }
@@ -701,32 +700,21 @@ export function voltas(c: Conteudo): ReadonlySet<string> {
  * O que quem joga aprontou volta além da história do ano, nunca no lugar dela: respondida a do ano, a volta que já venceu
  * vem logo atrás, uma por ano. Quem age a mais ouve a mais, e nenhuma outra história perde a vez por isso.
  */
-function voltaDoAno(e: EstadoVida, c: Conteudo, respondida: Storylet | null): void {
-  if (!e.vivo || e.pendente || (respondida && voltas(c).has(respondida.id))) return;
+function voltaDoAno(e: EstadoVida, c: Conteudo, respondida: Storylet): void {
+  if (!e.vivo || e.pendente || voltas(c).has(respondida.id)) return;
   for (let i = e.historico.length - 1; i >= 0 && e.historico[i]!.ano === e.ano; i--) {
     const ref = e.historico[i]!.ref;
     if (ref !== undefined && voltas(c).has(ref)) return;
   }
-  // Sem pergunta respondida (o ano em que a história não perguntou nada), só o topo vem: os rivais não esperam a pergunta.
-  const cabe = (id: string): boolean => voltas(c).has(id) && (respondida !== null || c.porId.get(id)?.topo !== undefined);
-  const item = e.agenda.filter((a) => a.ano <= e.ano && cabe(a.evento)).sort((x, y) => x.ano - y.ano)[0];
+  const item = e.agenda.filter((a) => a.ano <= e.ano && voltas(c).has(a.evento)).sort((x, y) => x.ano - y.ano)[0];
   const s = item && c.porId.get(item.evento);
-  if (!item || !s) return;
-  if (!elegivel(s, e, item.ator)) {
-    // A cena do topo que deixou de caber (a pessoa morreu, a disputa fechou) sai da agenda: o topo marca outra no ano que vem.
-    if (s.topo !== undefined) e.agenda.splice(e.agenda.indexOf(item), 1);
-    return;
-  }
+  if (!item || !s || !elegivel(s, e, item.ator)) return;
   e.agenda.splice(e.agenda.indexOf(item), 1);
   const causas = [...(item.origem === null ? [] : [item.origem]), ...causasDe(s.condicoes, e, item.ator)];
   comRamo(e, `${e.ano}:volta`, () => {
     if (s.escolhas) apresentarStorylet(e, s, item.ator, 'diretor', causas, item.fonte, c);
     else aplicarStorylet(e, c, s, item.ator, 'diretor', { causas });
   });
-}
-/** A cena do topo no ano em que a história do ano não perguntou nada (vida.ts › diretor). */
-export function topoDoAno(e: EstadoVida, c: Conteudo): void {
-  voltaDoAno(e, c, null);
 }
 
 /**

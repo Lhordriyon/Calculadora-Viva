@@ -119,6 +119,8 @@ export interface Entrada {
   /** O costume que esta cena cobrou (costumes.ts): as causas são as escolhas que ela lembrou. */
   cobra?: string;
   resultado?: string;
+  /** O teste da escolha deu certo? Só na entrada que teve teste: a cena desenha o desfecho. */
+  certo?: boolean;
   /** A resposta da pessoa, quando ela decidiu (o teste "decide", decisao.ts): o porquê é a primeira causa, se tiver entrada. */
   resposta?: 'sim' | 'nao';
   /** Entradas anteriores que tornaram esta possível (qualidades consultadas, agendamentos). */

@@ -1,0 +1,131 @@
+[
+  {
+    "id": "piloto_de_teste",
+    "desde": 1950,
+    "idade": [9, 13],
+    "peso": 24,
+    "texto": "A turma da ladeira juntou uma tábua, uma corda e quatro rolimãs. Falta freio e falta piloto. Todo mundo olha para você.",
+    "resumo": "virou piloto de teste de um carrinho de rolimã",
+    "trechos": {"cobaia": [{"se": {"amigo.vivo": true}, "texto": "{amigo}"}, {"texto": "{o|a} vizinh{o|a}"}]},
+    "escolhas": [
+      {"texto": "Descer deitad{o|a}, de cabeça", "resumo": "desceu a ladeira de rolimã, de cabeça", "costume": "risco", "teste": {"chance": 0.55}, "sucesso": {"texto": "Você passou a padaria, a banca e o cachorro do seu Zé, nessa ordem, e parou sozinh{o|a} lá embaixo. A rua inteira te carregou de volta. O carrinho número 1 mora na sua parede.", "efeitos": {"felicidade": 8, "eu.popularidade": 4, "marcas": ["carrinho_na_parede"], "agendar": [{"evento": "a_vizinha_e_o_carrinho", "em": [2, 4]}]}}, "fracasso": {"texto": "O meio-fio não saiu da frente. Você voou: braço engessado, três pontos no queixo e uma fila para assinar o gesso. O gesso sai. A cicatriz fica.", "efeitos": {"felicidade": 2, "saude": -4, "marcas": ["cicatriz_no_queixo"], "agendar": [{"evento": "a_historia_do_queixo", "em": [2, 4]}]}}},
+      {"texto": "Descer freando com o chinelo", "resumo": "desceu a ladeira freando com o chinelo", "costume": "cauteloso", "resultado": {"texto": "Funcionou até a metade. O chinelo saiu com um buraco do tamanho do calcanhar e ganhou um prego na parede, como troféu. Você voltou para casa pulando num pé só.", "efeitos": {"felicidade": 5, "eu.popularidade": 2, "marcas": ["chinelo_furado"], "agendar": [{"evento": "o_pe_do_chinelo", "em": [2, 4]}]}}},
+      {"texto": "Mandar {cobaia} primeiro", "resumo": "mandou {cobaia} descer a ladeira primeiro", "condicoes": {"semMarcas": ["voluntarioso"]}, "bloqueio": "você nunca deixou ninguém ir primeiro", "resultado": {"texto": "{cobaia} foi, achou a banca de fruta de frente e saiu com uma melancia na cabeça. Vocês riram até doer. Alguém tirou uma foto, e a foto foi para a sua parede.", "efeitos": {"felicidade": 4, "amigo.vinculo": 3, "marcas": ["foto_da_melancia"], "agendar": [{"evento": "a_divida_da_melancia", "em": [2, 4]}]}}}
+    ]
+  },
+  {
+    "id": "a_mao_na_parede",
+    "apenasAgendado": true,
+    "emCasa": true,
+    "condicoes": {"marcas": ["mao_de_chocolate"], "mae.vivo": true},
+    "texto": "Dia de pintar a sala. Na terceira demão, a mão de chocolate aparece de novo, do tamanho de uma tangerina. {mae} para com o rolo no ar e olha para você.",
+    "resumo": "reencontrou a própria mão de três anos na parede da sala",
+    "escolhas": [
+      {"texto": "Pôr a mão em cima", "resumo": "salvou da tinta a mão de chocolate da parede", "resultado": {"texto": "Sobra dedo para todo lado. {mae} mediu com os olhos, molhou o rolo e pintou em volta. Quando a visita pergunta que mancha é aquela, ela diz o seu nome.", "efeitos": {"felicidade": 4, "mae.vinculo": 5}}},
+      {"texto": "Pedir o rolo e pintar", "resumo": "pintou por cima da própria mão de chocolate", "resultado": {"texto": "Duas demãos, e a parede ficou lisa. {mae} passou a tarde olhando para aquele pedaço, como quem perdeu um brinco. Você também.", "efeitos": {"inteligencia": 1, "felicidade": -1, "mae.vinculo": 1, "removerMarcas": ["mao_de_chocolate"]}}}
+    ]
+  },
+  {
+    "id": "a_lista_de_novo",
+    "apenasAgendado": true,
+    "emCasa": true,
+    "condicoes": {"marcas": ["lista_desenhada"], "mae.vivo": true},
+    "texto": "{mae} está de cama com febre, e a geladeira só tem água e um limão. Na parede continua a lista que você desenhou: a banana, o pão e o chocolate riscado.",
+    "resumo": "foi {o|a} adult{o|a} da casa por um dia",
+    "escolhas": [
+      {"texto": "Ir ao mercado com a lista", "resumo": "foi sozinh{o|a} ao mercado com a lista que tinha desenhado", "resultado": {"texto": "Banana, pão e, desta vez, o chocolate sem risco. Você dividiu em três: um pedaço para ela, um para você e um para amanhã. Amanhã não chegou.", "efeitos": {"felicidade": 3, "inteligencia": 1, "mae.vinculo": 5}}},
+      {"texto": "Fazer uma sopa de limão", "resumo": "fez sopa de limão para a mãe com febre", "resultado": {"texto": "Água quente, um limão e muita convicção. {mae} tomou tudo sem piscar. Ela ainda conta essa história, e a cada vez a sopa tem menos gosto.", "efeitos": {"felicidade": 4, "mae.vinculo": 4}}}
+    ]
+  },
+  {
+    "id": "a_visita_e_o_tapete",
+    "apenasAgendado": true,
+    "emCasa": true,
+    "condicoes": {"marcas": ["mancha_no_tapete"], "mae.vivo": true},
+    "texto": "A visita chegou sem avisar, e a mancha de chocolate está bem no meio do tapete. {mae} olha para você. Você olha para a mancha.",
+    "resumo": "recebeu a visita com uma mancha de chocolate no tapete",
+    "escolhas": [
+      {"texto": "Sentar em cima da mancha", "resumo": "passou a visita inteira sentad{o|a} em cima de uma mancha", "resultado": {"texto": "Você ficou ali a tarde toda, de pernas cruzadas, recusando bolo para não levantar. {mae} levou o bolo até você. Duas fatias.", "efeitos": {"felicidade": 3, "mae.vinculo": 4}}},
+      {"texto": "Contar a história da mancha", "resumo": "contou para a visita de onde veio a mancha do tapete", "resultado": {"texto": "Você contou tudo, com a parte do short. A visita riu até chorar e contou uma pior. {mae} não sabia onde pôr a cara, até começar a rir também.", "efeitos": {"felicidade": 3, "eu.popularidade": 2, "mae.vinculo": 2}}}
+    ]
+  },
+  {
+    "id": "o_caramelo_na_porta",
+    "apenasAgendado": true,
+    "condicoes": {"marcas": ["caramelo_da_rua"]},
+        "texto": "Chove, e o caramelo da rua está deitado no seu portão. O focinho ficou branco. Ele levanta quando te vê, devagar, e abana metade do rabo.",
+    "resumo": "encontrou o caramelo da rua, já velho, no portão de casa",
+    "escolhas": [
+      {"texto": "Abrir o portão", "resumo": "abriu o portão para o caramelo da rua", "resultado": {"texto": "Ele entrou, deu três voltas e deitou no tapete, como quem chega atrasado. Em casa ninguém discutiu: todo mundo já dava pão para ele escondido.", "efeitos": {"felicidade": 6, "eu.popularidade": 1, "qualidades": {"caramelo_da_rua": 1}}}},
+      {"texto": "Levar um cobertor e ficar", "resumo": "passou a chuva no portão com o caramelo da rua", "resultado": {"texto": "Vocês passaram a chuva ali, os dois debaixo do mesmo cobertor. Quando parou, ele se espreguiçou e foi trabalhar: a padaria abre às seis.", "efeitos": {"felicidade": 4, "saude": -1}}}
+    ]
+  },
+  {
+    "id": "o_quintal_da_tia",
+    "apenasAgendado": true,
+    "condicoes": {"marcas": ["desenho_do_caramelo"]},
+    "texto": "No quintal da tia, um cachorro caramelo sai de trás do tanque. Ele tem o dobro do tamanho do seu desenho. Para, cheira a sua mão e pensa.",
+    "resumo": "reencontrou o caramelo no quintal da tia",
+    "escolhas": [
+      {"texto": "Ficar parad{o|a}, de mão aberta", "resumo": "esperou o caramelo lembrar", "resultado": {"texto": "Ele lembrou de uma vez só: derrubou você, o varal e um balde. A tia disse que ele nunca fez isso com ninguém.", "efeitos": {"felicidade": 6}}},
+      {"texto": "Mostrar o desenho para ele", "resumo": "mostrou ao caramelo o desenho que tinha feito", "resultado": {"texto": "Ele cheirou o papel, lambeu o papel e comeu um pedaço do papel. Crítica de arte é assim. O que sobrou voltou para a parede, com a marca do dente.", "efeitos": {"felicidade": 4, "inteligencia": 1}}}
+    ]
+  },
+  {
+    "id": "as_patas_na_calcada",
+    "apenasAgendado": true,
+    "condicoes": {"marcas": ["patas_na_calcada"]},
+    "texto": "O pedreiro veio refazer a calçada. Já quebrou metade. A outra metade é a das quatro patas, e a marreta está no ar.",
+    "resumo": "viu a calçada das patas quase ir embora",
+    "escolhas": [
+      {"texto": "Ficar na frente da marreta", "resumo": "salvou da marreta as patas da calçada", "resultado": {"texto": "O pedreiro suspirou, mediu e fez uma calçada nova com um quadrado velho no meio. Quem passa acha defeito. Você desvia para não pisar.", "efeitos": {"felicidade": 3, "eu.popularidade": 1}}},
+      {"texto": "Carimbar a mão no cimento novo", "resumo": "carimbou a mão no cimento, ao lado das patas", "resultado": {"texto": "Cinco dedos ao lado de quatro patas, andando para o mesmo lado. O pedreiro fingiu que não viu e pôs a data.", "efeitos": {"felicidade": 4, "qualidades": {"patas_na_calcada": 1}}}}
+    ]
+  },
+  {
+    "id": "a_historia_do_queixo",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {"marcas": ["cicatriz_no_queixo"]},
+    "palco": "rua",
+    "texto": "Última fileira do ônibus da excursão. Alguém de quem você gosta encosta o dedo no seu queixo, bem na cicatriz: “O que foi isso?”",
+    "resumo": "explicou a cicatriz do queixo",
+    "escolhas": [
+      {"texto": "Contar do meio-fio", "resumo": "contou a verdade sobre a cicatriz do queixo", "resultado": {"texto": "Você contou com som, gesto e a parte do gesso. Na curva, a cabeça da pessoa veio parar no seu ombro e ficou. Você não se mexeu por quarenta quilômetros.", "efeitos": {"felicidade": 5, "eu.popularidade": 2}}},
+      {"texto": "Dizer que foi um tubarão", "resumo": "disse que a cicatriz do queixo era de tubarão", "resultado": {"texto": "“Tubarão. Dos pequenos.” O ônibus inteiro parou para ouvir. Na volta, o tubarão já tinha quatro metros, e o motorista pediu para contar de novo.", "efeitos": {"felicidade": 4, "eu.popularidade": 4}}}
+    ]
+  },
+  {
+    "id": "a_vizinha_e_o_carrinho",
+    "apenasAgendado": true,
+    "condicoes": {"marcas": ["carrinho_na_parede"]},
+    "texto": "A vizinha de oito anos entrou atrás da bola e parou na frente do carrinho na sua parede. “Ele ainda desce?”",
+    "resumo": "ouviu de uma criança se o carrinho de rolimã ainda desce",
+    "escolhas": [
+      {"texto": "Descer na frente, com ela atrás", "resumo": "desceu a ladeira com a vizinha na garupa", "costume": "risco", "resultado": {"texto": "Ela gritou do começo ao fim, e você também, por outro motivo: seus joelhos não cabem mais. Lá embaixo, ela mandou em você: “De novo.”", "efeitos": {"felicidade": 6, "saude": -1}}},
+      {"texto": "Dar o carrinho, com um freio", "resumo": "deu o carrinho de rolimã para a vizinha", "resultado": {"texto": "Um pedaço de pneu, dois pregos e pronto: agora ele para. Na sua parede ficou o desenho limpo de um carrinho, onde a tinta não pegou sol.", "efeitos": {"felicidade": 3, "inteligencia": 1, "eu.popularidade": 2, "qualidades": {"carrinho_na_parede": 1}}}}
+    ]
+  },
+  {
+    "id": "o_pe_do_chinelo",
+    "apenasAgendado": true,
+    "condicoes": {"marcas": ["chinelo_furado"]},
+    "texto": "Feira da escola: “traga um objeto com história”. Tem medalha, relógio de bisavô e um autógrafo. Você trouxe um chinelo furado.",
+    "resumo": "levou um chinelo furado para a feira da escola",
+    "escolhas": [
+      {"texto": "Contar a descida inteira", "resumo": "contou a história do chinelo para a escola inteira", "resultado": {"texto": "Você subiu na cadeira para a parte da curva. Ganhou do relógio do bisavô por dois votos, e o dono do relógio votou em você.", "efeitos": {"felicidade": 5, "eu.popularidade": 4}}},
+      {"texto": "Dizer que é arte", "resumo": "convenceu a escola de que um chinelo furado era arte", "resultado": {"texto": "Você escreveu num papel: “Freio, borracha sobre ladeira”. A professora de artes ficou quatro minutos em silêncio na frente dele. Ganhou dez.", "efeitos": {"felicidade": 3, "inteligencia": 2}}}
+    ]
+  },
+  {
+    "id": "a_divida_da_melancia",
+    "apenasAgendado": true,
+    "condicoes": {"marcas": ["foto_da_melancia"], "amigo.vivo": true},
+    "texto": "{amigo} está no seu quarto, de frente para a foto da melancia. “Você me mandou primeiro porque sabia, né?”",
+    "resumo": "ouviu de {amigo} a pergunta da melancia",
+    "escolhas": [
+      {"texto": "“Sabia.”", "resumo": "confessou a {amigo} que sabia da banca de fruta", "resultado": {"texto": "{amigo} ficou quiet{amigo:o|a} um tempo, olhando a foto. “Eu também sabia. Fui porque você pediu.” Vocês dividiram o resto do biscoito sem falar nada.", "efeitos": {"felicidade": 2, "amigo.vinculo": 8}}},
+      {"texto": "“Agora é a minha vez”", "resumo": "pagou a dívida da melancia", "resultado": {"texto": "Vocês foram à feira. Você pôs meia melancia na cabeça, no meio da barraca, e esperou a foto. Agora são duas na parede, lado a lado.", "efeitos": {"felicidade": 5, "amigo.vinculo": 5, "qualidades": {"foto_da_melancia": 1}}}}
+    ]
+  }
+]

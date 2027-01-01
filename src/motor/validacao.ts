@@ -9,7 +9,7 @@
 import { MARCAS_DE_FORA } from './fora.ts';
 import { camposDe, defCampo, entidadeValida, separar, type Sistema } from './campos.ts';
 import { CENAS_DE_DOIS } from './eris.ts';
-import { ATIVOS, ATRIBUTOS, CACULA, FONTE, NOS, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPEIS_NOVOS, PARCEIROS, PERFIS, TIPOS_FAMILIA, VARIOS, VERBOS, papelBase, ALVOS_DO_TOPO } from './constantes.ts';
+import { ATIVOS, ATRIBUTOS, CACULA, FONTE, NOS, PADROES, PAPEIS, PAPEIS_DA_REDE, PAPEIS_NOVOS, PARCEIROS, PERFIS, TIPOS_FAMILIA, VARIOS, VERBOS, papelBase } from './constantes.ts';
 import { REGIOES_DO_BRASIL } from './origem.ts';
 import { tipoDe, type Conteudo, type Problema } from './conteudo.ts';
 import { aceitaMorto } from './storylets.ts';
@@ -362,23 +362,7 @@ export function verificarReferencias(c: Conteudo, problemas: Problema[]): void {
   // ---- personagens que um efeito cria e as qualidades que os garantem
   const marcasDoPapel = new Map<string, Set<string>>();
   // A revelação de cada segredo: o motor agenda quando a notícia chega ao alvo.
-  // As cenas do topo, quem marca é a regra do topo (topo.ts): o ataque pelo rival que a tem na lista, a crise e a sucessão pelo ano.
-  const doTopo = c.storylets.filter((x) => x.topo !== undefined);
-  const ataquesDosRivais = new Set(c.frentes.rivais.flatMap((r) => r.ataques));
-  for (const r of c.frentes.rivais) {
-    if (!c.mundo.tracos.some((t) => t.id === r.traco)) erro(`frentes.json › rivais › ${r.id}`, `traço desconhecido "${r.traco}"`);
-    for (const a of r.ataques) if (c.porId.get(a)?.topo?.tipo !== 'ataque') erro(`frentes.json › rivais › ${r.id}`, `o ataque "${a}" não é uma cena de ataque do topo`);
-  }
-  for (const x of doTopo) {
-    if (x.topo!.tipo === 'ataque' && !ataquesDosRivais.has(x.id)) erro(nomeDe(x), 'ataque do topo que nenhum rival faz (storylet morto)');
-    if (x.topo!.tipo === 'ataque' && !x.ator?.includes('opositor')) erro(nomeDe(x), 'o ataque do topo tem o rival de ator ("ator": ["opositor"])');
-    if (x.topo!.tipo === 'chegada' && x.id !== 'o_topo_tem_vizinhos') erro(nomeDe(x), 'a chegada ao topo é uma cena só (o_topo_tem_vizinhos)');
-    // A última opção é a de quem não defende: tem de tirar alguma coisa (a prova do topo joga 20 anos só com ela).
-    const ultima = x.escolhas?.at(-1);
-    if ((x.topo!.tipo === 'ataque' || x.topo!.tipo === 'crise') && !ultima?.resultado?.efeitos?.perda) erro(nomeDe(x), 'a última opção da cena do topo é a de quem não defende: precisa de `perda`');
-  }
-  for (const alvo of ALVOS_DO_TOPO) if (!doTopo.some((x) => x.topo!.tipo === 'crise' && x.topo!.tira === alvo)) erro('storylets', `nenhuma crise do topo tira "${alvo}"`);
-  const agendados = new Set<string>([...AGENDADOS_PELO_MOTOR, ...doTopo.map((x) => x.id), ...c.mundo.segredos.map((x) => x.revelacao), ...c.mundo.eras.flatMap((x) => x.evento ?? [])]);
+  const agendados = new Set<string>([...AGENDADOS_PELO_MOTOR, ...c.mundo.segredos.map((x) => x.revelacao), ...c.mundo.eras.flatMap((x) => x.evento ?? [])]);
   /** Quem agenda cada storylet: o storylet e o bloco de efeitos do agendamento. */
   const agendadoPor = new Map<string, { s: Storylet; ef: Efeitos }[]>();
   for (const s of c.storylets) {
@@ -879,9 +863,6 @@ function verificarTextos(
   if (blocos.some((b) => b.efeitos.fecharEmpresa)) extras.add('sobra');
   if (blocos.some((b) => b.efeitos.recomprar || b.efeitos.votos)) extras.add('custo');
   if (blocos.some((b) => b.efeitos.pagar)) extras.add('pagou');
-  // O que a cena do topo cita (topo.ts › textosDoTopo) e o que a perda tirou.
-  if (s.topo) for (const v of ['lembra', 'herdeiros', 'estilo', 'jeito_de', 'quer', 'familia_longe', 'aliado_perto']) extras.add(v);
-  if (blocos.some((b) => b.efeitos.perda)) extras.add('perdeu');
   if (blocos.some((b) => b.efeitos.guardarDomingo)) extras.add('quem_veio');
   if (blocos.some((b) => b.efeitos.dividirACasa)) extras.add('divide');
   if (blocos.some((b) => b.efeitos.espalhar)) extras.add('ouviram');

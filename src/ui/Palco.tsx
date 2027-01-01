@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { idDaRef } from '../arte/encenar.ts';
 import { conteudo } from '../conteudo.ts';
 import type { Operacao } from '../motor/carteira.ts';
 import { oQueVemDepois } from '../motor/depois.ts';
@@ -179,7 +180,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
 
   if (feita) {
     const chips = chipsDe(feita, (papel) => vida.entidades[papel]?.nome);
-    const esc = conteudo.porId.get(feita.ref!.slice(7))?.escolhas?.[feita.escolha?.indice ?? 0];
+    const esc = conteudo.porId.get(idDaRef(feita.ref))?.escolhas?.[feita.escolha?.indice ?? 0];
     const volta = [esc?.efeitos, esc?.resultado?.efeitos, esc?.sucesso?.efeitos, esc?.fracasso?.efeitos].some((ef) => ef?.agendar?.length);
     return (
       <div class="palco com-evento">
@@ -200,7 +201,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
               ))}
             </ul>
           )}
-          {volta && <p class="volta">Isso ainda volta. Daqui a uns anos, você vai saber de onde veio.</p>}
+          {volta && <p class="volta">Isso ainda volta.</p>}
           <button
             class="botao"
             type="button"

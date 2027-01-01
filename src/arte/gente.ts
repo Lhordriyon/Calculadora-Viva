@@ -18,6 +18,8 @@ export interface Aparencia {
   barba: number;
   sardas: boolean;
   oculos: boolean;
+  /** A queda da ladeira: no ano dela, o curativo e o gesso; depois, a cicatriz no queixo. */
+  queda?: 'gesso' | 'cicatriz' | undefined;
   idade: number;
   mulher: boolean;
   roupa: NomeRoupa;
@@ -64,6 +66,14 @@ const CORPO = [
   { pernas: 12, tronco: 15, larg: 8, cab: 1 },
 ] as const;
 
+/** As medidas do corpo na idade: a criança cresce ano a ano, e não de uma vez aos 12. */
+export function medidas(idade: number): { pernas: number; tronco: number; larg: number } {
+  const f = faseDe(idade);
+  if (f !== 1 && f !== 2) return CORPO[f]!;
+  const k = Math.min(1, (idade - 3) / 15);
+  return { pernas: Math.round(7 + k * 9), tronco: Math.round(10 + k * 6), larg: idade < 8 ? 6 : idade < 15 ? 7 : 8 };
+}
+
 export interface Gesto {
   pisca?: boolean;
   /** 0 ou 1: o peito sobe. */
@@ -71,13 +81,50 @@ export interface Gesto {
   /** Levanta o braço (o aceno de quem foi tocado). */
   acena?: boolean;
   fala?: boolean;
+  /** Para onde o rosto vira: negativo à esquerda, positivo à direita (até 4 pontos). */
+  vira?: number;
+  /** Para onde olha: negativo para cima, positivo para baixo (até 2 pontos). */
+  olha?: number;
+  /** De costas: só o cabelo. */
+  costas?: boolean;
+  /** O que o rosto mostra neste instante, por cima do estado. */
+  expr?: Expressao;
+}
+export const EXPRESSOES = ['sorriso', 'riso', 'susto', 'choro', 'raiva', 'foco', 'vergonha', 'dor', 'sono', 'lingua', 'serio'] as const;
+export type Expressao = (typeof EXPRESSOES)[number];
+
+/** A cabeça sozinha, em 44 × 52: o queixo fica em (22, 39). O corpo com juntas (corpo.ts) a põe onde a pose manda. */
+export function cabecaSolta(a: Aparencia, g: Gesto = {}): Quadro {
+  const q = new Quadro(44, 52);
+  const pele = 7 + a.pele;
+  cabeca(q, a, g, 22, 22, pele, a.pele === 7 ? 0 : pele + 1, ROUPAS[a.roupa], faseDe(a.idade));
+  return q;
+}
+/** A roupa como a pessoa a veste hoje, com a cor dela. */
+export function roupaPintada(a: Aparencia): Roupa {
+  const base: Roupa = ROUPAS[a.roupa];
+  return a.tinta && !base.cabeca ? { ...base, cor: a.tinta[0], sombra: a.tinta[1] } : base;
+}
+/** O tronco sozinho, sem braço nem perna, com o pescoço em cima: a textura que o corpo com juntas inclina. */
+export function troncoSolto(a: Aparencia): Quadro {
+  const k = medidas(a.idade);
+  const q = new Quadro(40, k.tronco + 6);
+  const pele = 7 + a.pele;
+  tronco(q, roupaPintada(a), k.larg, 3, 3 + k.tronco, pele, a.pele === 7 ? 0 : pele + 1, faseDe(a.idade), {}, a, false);
+  return q;
+}
+/** O cabelo comprido que cai atrás dos ombros, no mesmo quadro da cabeça solta. */
+export function cabeloDeTras(a: Aparencia): Quadro {
+  const q = new Quadro(44, 52);
+  atras(q, a, 22, 22);
+  return q;
 }
 
 /** A pessoa de corpo inteiro, em 40 × 72, com os pés na última linha. */
 export function pessoa(a: Aparencia, g: Gesto = {}): Quadro {
   const q = new Quadro(40, 73);
   const f = faseDe(a.idade);
-  const k = CORPO[f]!;
+  const k = medidas(a.idade);
   const pele = 7 + a.pele;
   const somb = a.pele === 7 ? 0 : pele + 1;
   const base: Roupa = ROUPAS[a.roupa];
@@ -92,6 +139,7 @@ export function pessoa(a: Aparencia, g: Gesto = {}): Quadro {
   atras(q, a, cx, cabTopo);
   pernas(q, roupa, k.larg, quadril, k.pernas, pele, f);
   tronco(q, roupa, k.larg, ombro, quadril, pele, somb, f, g, a);
+  if (a.queda === 'gesso') { const y = ombro + Math.round(k.tronco * 0.5); q.linha(cx - 4, ombro + 1, cx + 6, y, 27); q.ret(cx - 5, y, 12, 5, 6); q.ret(cx - 5, y + 4, 12, 1, 5); q.ret(cx - 3, y + 1, 2, 1, 16); q.ret(cx + 1, y + 2, 3, 1, 26); q.ret(cx + 7, y + 1, 2, 3, pele); }
   cabeca(q, a, g, cx, cabTopo, pele, somb, roupa, f);
   if (f === 6) {
     q.ret(6, ombro + 15, 1, CHAO - ombro - 15, 12);
@@ -104,7 +152,7 @@ export function pessoa(a: Aparencia, g: Gesto = {}): Quadro {
 /** O retrato: a cabeça e os ombros, em 32 × 32, no fundo da cor que se pedir. */
 export function retrato(a: Aparencia, g: Gesto = {}, fundo: number = VAZIO): Quadro {
   const f = faseDe(a.idade);
-  const k = CORPO[f]!;
+  const k = medidas(a.idade);
   const topo = CHAO - k.pernas - k.tronco - 17;
   const x = pessoa(a, g).recorte(4 + (f === 6 ? 2 : 0), topo - 6, 32, 32);
   if (fundo === VAZIO) return x;
@@ -152,7 +200,7 @@ function pernas(q: Quadro, r: Roupa, larg: number, y: number, h: number, pele: n
   }
 }
 
-function tronco(q: Quadro, r: Roupa, larg: number, y0: number, y1: number, pele: number, somb: number, f: number, g: Gesto, a: Aparencia): void {
+function tronco(q: Quadro, r: Roupa, larg: number, y0: number, y1: number, pele: number, somb: number, f: number, g: Gesto, a: Aparencia, comBracos = true): void {
   const h = y1 - y0;
   const cor = r.cor;
   const s = r.sombra;
@@ -177,8 +225,10 @@ function tronco(q: Quadro, r: Roupa, larg: number, y0: number, y1: number, pele:
     q.ret(x, y1 - 1, 4, 3, pele);
     q.px(lado < 0 ? x + 3 : x, y1 + 1, somb);
   };
-  braco(-1, false);
-  braco(1, g.acena === true);
+  if (comBracos) {
+    braco(-1, false);
+    braco(1, g.acena === true);
+  }
   // o corpo
   for (let j = 0; j < h; j++) {
     const m = larg - (j === 0 ? 2 : j === 1 ? 1 : 0) - (a.mulher && f >= 2 && f < 6 && j > 5 && j < h - 4 ? 1 : 0);
@@ -231,6 +281,75 @@ function tronco(q: Quadro, r: Roupa, larg: number, y0: number, y1: number, pele:
   }
 }
 
+/** O olho de cada expressão; devolve falso quando é o de sempre. */
+function olhoDaExpressao(q: Quadro, e: Expressao, x: number, y: number, l: number, longe: number, cor: number, risco: number): boolean {
+  const w = 4 - longe;
+  const x0 = l > 0 && longe ? x : x + (l < 0 ? longe : 0);
+  switch (e) {
+    case 'riso': // fechado para cima, de tanto rir
+      q.ret(x0 + 1, y + 1, w - 2, 1, risco); q.px(x0, y + 2, risco); q.px(x0 + w - 1, y + 2, risco); return true;
+    case 'choro': case 'dor': // apertado
+      q.ret(x0, y + 2, w, 1, risco); q.px(l < 0 ? x0 : x0 + w - 1, y + 1, risco);
+      if (e === 'choro') { q.ret(x0 + 1, y + 3, 1, 4, 28); q.px(x0 + 2, y + 4, 27); q.px(x0 + 1, y + 7, 28); }
+      return true;
+    case 'sono': q.ret(x0, y + 3, w, 1, risco); q.px(x0, y + 2, risco); return true;
+    case 'susto': // arregalado, com a pupila pequena
+      q.ret(x0, y - 1, w, 6, 6); q.ret(x0, y - 2, w, 1, risco); q.ret(x0 + (w > 3 ? 1 : 0), y + 1, 2, 2, 0); return true;
+    case 'vergonha': // olha para baixo
+      q.ret(x0, y + 1, w, 1, risco); q.ret(x0, y + 2, w, 2, 6); q.ret(x0 + 1, y + 3, 2, 1, cor); return true;
+    case 'foco': case 'raiva':
+      q.ret(x0, y + 1, w, 3, 6); q.ret(x0, y + 1, w, 1, risco); q.ret(l < 0 ? x0 + 1 : x0 + (w > 3 ? 1 : 0), y + 2, 2, 2, cor); q.px(l < 0 ? x0 + 1 : x0 + 1, y + 2, 0); return true;
+    default: {
+      if (!longe) return false;
+      q.ret(x0, y, w, 4, 6); q.ret(x0, y, w, 1, risco); q.ret(x0 + 1, y + 1, 2, 3, cor); q.ret(x0 + 1, y + 2, 1, 1, 0); return true;
+    }
+  }
+}
+function sobrancelha(q: Quadro, e: Expressao, x: number, y: number, l: number, longe: number, c: number): void {
+  const w = 4 - longe;
+  const fora = l < 0 ? x : x + w - 1;
+  const dentro = l < 0 ? x + w - 1 : x;
+  if (e === 'susto') return q.ret(x, y - 4, w, 1, c);
+  if (e === 'raiva' || e === 'foco') { q.ret(x, y - 1, w, 1, c); q.px(fora, y - 1, VAZIO === 255 ? q.ler(fora, y - 3) : c); q.px(fora, y - 2, c); return; }
+  if (e === 'choro' || e === 'dor' || e === 'vergonha') { q.ret(Math.min(x + 1, x + w - 2), y - 2, 2, 1, c); q.px(dentro, y - 3, c); q.px(fora, y - 1, c); return; }
+  q.ret(x, y - 2 - (e === 'riso' ? 1 : 0), w, 1, c);
+}
+function bocaDaExpressao(q: Quadro, e: Expressao, cx: number, by: number, labio: number): void {
+  switch (e) {
+    case 'sorriso': q.ret(cx - 2, by, 5, 1, labio); q.px(cx - 3, by - 1, labio); q.px(cx + 3, by - 1, labio); return;
+    case 'riso': q.ret(cx - 4, by - 1, 9, 1, 15); q.ret(cx - 3, by, 7, 1, 6); q.ret(cx - 3, by + 1, 7, 1, 15); q.ret(cx - 2, by + 2, 5, 1, 17); q.ret(cx - 1, by + 3, 3, 1, 15); return;
+    case 'susto': q.ret(cx - 1, by - 1, 3, 1, 15); q.ret(cx - 2, by, 5, 2, 0); q.ret(cx - 1, by + 2, 3, 1, 15); return;
+    case 'choro': q.ret(cx - 3, by, 7, 1, 15); q.ret(cx - 3, by + 1, 7, 2, 0); q.ret(cx - 2, by + 2, 5, 1, 17); q.px(cx - 4, by + 2, 15); q.px(cx + 4, by + 2, 15); return;
+    case 'dor': for (let i = -3; i <= 3; i++) q.px(cx + i, by + (i & 1 ? 1 : 0), labio); return;
+    case 'raiva': q.ret(cx - 3, by, 7, 2, 6); q.ret(cx - 3, by - 1, 7, 1, 15); q.ret(cx - 3, by + 2, 7, 1, 15); q.px(cx - 1, by, 4); q.px(cx + 1, by + 1, 4); return;
+    case 'lingua': q.ret(cx - 2, by, 5, 1, labio); q.ret(cx + 1, by + 1, 3, 2, 17); q.px(cx + 2, by + 3, 17); return;
+    case 'vergonha': q.ret(cx - 1, by, 3, 1, labio); q.px(cx + 2, by + 1, labio); return;
+    case 'sono': q.ret(cx - 1, by, 3, 2, 15); return;
+    default: q.ret(cx - 2, by, 5, 1, labio);
+  }
+}
+
+/** A nuca: o cabelo cobre a cabeça até o pescoço, e o chapéu continua lá. */
+function deCostas(q: Quadro, a: Aparencia, cx: number, y: number, meia: (j: number) => number, r: Roupa, f: number, somb: number): void {
+  const [b, l, s] = CABELOS[a.corCabelo]!;
+  const raso = a.cabelo === 0;
+  const ate = f === 0 ? 6 : raso ? 9 : a.cabelo === 1 || a.cabelo === 4 || a.cabelo === 12 ? 13 : 15;
+  const folga = a.cabelo === 11 ? 3 : a.cabelo === 10 || a.cabelo === 13 ? 2 : 1;
+  for (let j = f === 0 ? -1 : -3; j <= ate; j++) {
+    const m = (j < 0 ? Math.max(3, meia(0) + 1 + j * 2) : meia(j)) + (raso ? 0 : folga) - (j === ate ? 2 : 0);
+    q.ret(cx - m, y + j, m * 2 + 1, 1, b);
+    q.ret(cx + m - 2, y + j, 3, 1, s);
+    if (j > 1 && j < ate - 1 && j % 3 === 0) q.ret(cx - m + 2, y + j, 2, 1, l);
+  }
+  q.ret(cx - 5, y - 2, 6, 1, l);
+  q.ret(cx - 4, y + 16, 9, 2, somb);
+  if (a.cabelo === 9) { q.elipse(cx, y - 5, 5, 4, b); q.linha(cx - 3, y - 7, cx, y - 8, l); }
+  if (a.cabelo === 8) { q.ret(cx - 2, y + 4, 5, 2, 16); for (let j = 6; j < 24; j++) q.ret(cx - 2 + Math.round(Math.sin(j / 5)), y + j, j > 20 ? 3 : 5, 1, j % 5 === 0 ? s : b); }
+  if (a.cabelo === 6 || a.cabelo === 7) for (let j = 12; j < 27; j++) { const m = 9 - (j > 24 ? 2 : 0); q.ret(cx - m, y + j, m * 2 + 1, 1, j % 5 === 0 ? s : b); q.ret(cx + m - 2, y + j, 3, 1, s); }
+  if (a.cabelo === 12) for (const d of [-1, 1]) for (let j = 8; j < 26; j++) q.ret(cx + d * 8 - 1, y + j, 3, 1, j === 24 ? 19 : j % 3 === 0 ? s : b);
+  chapeu(q, r, cx, y);
+}
+
 /** O cabelo comprido que fica atrás do corpo. */
 function atras(q: Quadro, a: Aparencia, cx: number, y: number): void {
   const [b, , s] = CABELOS[a.corCabelo]!;
@@ -252,22 +371,31 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   const base = doente && a.pele < 3 ? 20 : pele;
   const meia = (j: number): number => forma[j]! + (f <= 1 && j > 8 && j < 16 ? 1 : 0);
   // as orelhas
-  for (const l of [-1, 1]) { q.ret(cx + l * (meia(9) + 1) - (l < 0 ? 0 : 0), y + 8, 1, 4, l > 0 ? somb : base); }
+  const vira = g.costas ? 0 : (g.vira ?? 0);
+  for (const l of [-1, 1]) if (l * vira < 2) { q.ret(cx + l * (meia(9) + 1) - (l < 0 ? 0 : 0), y + 8, 1, 4, l > 0 ? somb : base); }
   for (let j = 0; j < n; j++) {
     const m = meia(j);
     q.ret(cx - m, y + j, m * 2 + 1, 1, base);
     q.ret(cx + m - (j > 11 ? 2 : 1), y + j, j > 11 ? 3 : 2, 1, somb);
     if (j === n - 1) q.ret(cx - m, y + j, m * 2 + 1, 1, somb);
   }
-  const oy = y + 8;
+  if (g.costas) return deCostas(q, a, cx, y, meia, r, f, somb);
+  const cabX = cx;
+  const oy = y + 8 + (g.olha ?? 0);
   const olho = OLHOS[a.olhos]!;
+  const expr = g.expr;
+  // Virado, o rosto anda para o lado e o olho de longe estreita.
+  cx = cabX + vira;
   const cansado = a.estado === 'exausto' || doente;
   const by0 = oy + 6;
   const triste = a.estado === 'luto' || a.estado === 'preso';
   const contente = a.estado === 'feliz' || a.estado === 'famoso';
   for (const l of [-1, 1] as const) {
     const ex = cx + l * 5 - 1;
-    if (g.pisca) {
+    const longe = l * vira >= 2 ? 1 : 0;
+    if (expr && olhoDaExpressao(q, expr, ex - (l < 0 ? 1 : 0), oy, l, longe, olho, a.pele > 5 ? 0 : 1)) {
+      // a expressão já desenhou o olho
+    } else if (g.pisca) {
       q.ret(ex - (l < 0 ? 1 : 0), oy + 2, 4, 1, a.pele > 5 ? 0 : 1);
     } else {
       const alto = cansado ? 1 : 0;
@@ -282,8 +410,9 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
     // a sobrancelha
     const [sob] = f >= 5 && a.corCabelo >= COR_GRISALHO ? [4] : [CABELOS[a.corCabelo]![2] === 0 ? 0 : CABELOS[a.corCabelo]![0]];
     const cs = a.pele > 5 && sob !== undefined && sob > 11 ? 0 : sob!;
-    const cai = triste || cansado ? 1 : 0;
-    q.ret(ex - (l < 0 ? 1 : 0), oy - 2, 4, 1, cs);
+    const cai = !expr && (triste || cansado) ? 1 : 0;
+    if (expr) sobrancelha(q, expr, ex - (l < 0 ? 1 : 0), oy, l, longe, cs);
+    else q.ret(ex - (l < 0 ? 1 : 0), oy - 2, 4, 1, cs);
     if (cai) { q.px(l < 0 ? ex - 1 : ex + 3, oy - 2, base); q.px(l < 0 ? ex - 1 : ex + 3, oy - 1, cs); }
     if (!a.mulher && f >= 3) q.ret(ex, oy - 3, 2, 1, cs);
     // as bochechas
@@ -302,12 +431,15 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   // a boca
   const by = oy + 7;
   const labio = a.mulher && f >= 2 ? 16 : a.pele > 4 ? 14 : 15;
-  if (g.fala) { q.ret(cx - 2, by, 5, 2, 15); q.ret(cx - 1, by, 3, 1, 6); }
+  if (expr && !g.fala) bocaDaExpressao(q, expr, cx, by, labio);
+  else if (g.fala) { q.ret(cx - 2, by, 5, 2, 15); q.ret(cx - 1, by, 3, 1, 6); }
   else if (contente) { q.ret(cx - 3, by, 7, 1, 15); q.ret(cx - 2, by + 1, 5, 1, 6); q.px(cx - 4, by - 1, 15); q.px(cx + 4, by - 1, 15); q.ret(cx - 1, by + 2, 3, 1, 15); }
   else if (triste || cansado) { q.ret(cx - 2, by, 5, 1, labio); q.px(cx - 3, by + 1, labio); q.px(cx + 3, by + 1, labio); }
   else if (a.boca === 0) { q.ret(cx - 2, by, 5, 1, labio); q.px(cx + 3, by - 1, labio); }
   else if (a.boca === 1) { q.ret(cx - 2, by, 4, 1, labio); if (a.mulher) q.ret(cx - 1, by + 1, 3, 1, 17); }
   else { q.ret(cx - 2, by, 5, 1, labio); q.px(cx - 3, by - 1, labio); q.px(cx + 3, by - 1, labio); }
+  if (a.queda === 'cicatriz') { q.px(cx - 4, y + n - 3, 17); q.px(cx - 3, y + n - 2, 6); q.px(cx - 2, y + n - 2, 17); q.px(cx - 4, y + n - 2, 6); }
+  if (a.queda === 'gesso') { q.ret(cx - 4, y + n - 3, 8, 3, 8); q.ret(cx - 1, y + n - 3, 2, 3, 6); }
   // a barba
   if (!a.mulher && f >= 3 && a.barba) {
     const cb = CABELOS[a.corCabelo]![0];
@@ -316,8 +448,10 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
     if (a.barba === 3) { for (let j = 13; j < n; j++) { const m = meia(j); q.ret(cx - m, y + j, 3, 1, cb); q.ret(cx + m - 2, y + j, 3, 1, cb); } q.ret(cx - 5, by + 2, 11, 2, cb); q.ret(cx - 3, y + n, 7, 1, cb); }
     if (a.barba === 4) q.ret(cx - 2, by + 2, 5, 3, cb);
   }
+  const rx = cx;
+  cx = cabX;
   cabelo(q, a, cx, y, meia, f);
-  if ((a.oculos || f === 6) && a.estado !== 'famoso') for (const l of [-1, 1]) { const x = cx + l * 5 - 3; q.ret(x, oy - 1, 6, 1, 1); q.ret(x, oy + 4, 6, 1, 1); q.ret(x - (l < 0 ? 0 : 0), oy, 1, 4, 1); q.ret(x + 5, oy, 1, 4, 1); q.px(cx, oy, 1); q.px(cx - 1, oy, 1); q.px(cx + 1, oy, 1); }
+  if ((a.oculos || f === 6) && a.estado !== 'famoso') for (const l of [-1, 1]) { const cx = rx; const x = cx + l * 5 - 3; q.ret(x, oy - 1, 6, 1, 1); q.ret(x, oy + 4, 6, 1, 1); q.ret(x - (l < 0 ? 0 : 0), oy, 1, 4, 1); q.ret(x + 5, oy, 1, 4, 1); q.px(cx, oy, 1); q.px(cx - 1, oy, 1); q.px(cx + 1, oy, 1); }
   // aos 40 e tantos, os primeiros fios brancos nas têmporas
   if (f === 4 && a.idade >= 42 && a.corCabelo < CORES_DE_NASCENCA && a.cabelo !== 0) for (const d of [-1, 1]) for (let j = 4; j < 9; j++) if (j % 2 === 0) q.px(cx + d * meia(j), y + j, 4);
   chapeu(q, r, cx, y);
@@ -397,7 +531,8 @@ export function herdar(semente: number | string, mulher: boolean, mae?: Aparenci
   return {
     pele,
     rosto: s('rosto1') < 0.75 && de('rosto') ? de('rosto')!.rosto : Math.floor(s('rosto') * N_ROSTOS),
-    cabelo: estilos[Math.floor(s('cabelo') * estilos.length)]!,
+    // O corte é de cada um: mãe e filho com o mesmo cabelo viram a mesma pessoa em dois tamanhos.
+    cabelo: [0, 1, 2, 3].map((k) => estilos[(Math.floor(s('cabelo') * estilos.length) + k * 3) % estilos.length]!).find((v) => v !== mae?.cabelo && v !== pai?.cabelo) ?? estilos[0]!,
     corCabelo: s('cor1') < 0.85 && de('cor') && de('cor')!.corCabelo < CORES_DE_NASCENCA ? de('cor')!.corCabelo : cores[Math.floor(s('cor') * cores.length)]!,
     olhos: s('olhos1') < 0.85 && de('olhos') ? de('olhos')!.olhos : pele >= 4 ? Math.floor(s('olhos') * 3) : Math.floor(s('olhos') * OLHOS.length),
     nariz: s('nariz1') < 0.8 && de('nariz') ? de('nariz')!.nariz : Math.floor(s('nariz') * 5),

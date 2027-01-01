@@ -5,8 +5,10 @@ import { aparenciaDe, chaveDoRosto, deCasa, figurante, quemAparece } from '../ar
 import { pessoa, retrato, type Aparencia } from '../arte/gente.ts';
 import type { NomeLugar } from '../arte/lugares.ts';
 import { sombra } from '../arte/moveis.ts';
-import { bicho, naFrente } from '../arte/objetos.ts';
-import { desenharLugar, naParede, nomeDoLugar, ondeAcontece, ondeTrabalha, type Onde } from '../arte/onde.ts';
+import type { Toque } from '../arte/encena/pecas.ts';
+import { CENARIOS, idDaRef } from '../arte/encenar.ts';
+import { bichoDe, naFrente } from '../arte/objetos.ts';
+import { ctxDe, desenharLugar, naParede, nomeDoLugar, ondeAcontece, ondeTrabalha, type Onde } from '../arte/onde.ts';
 import { Quadro, sorte } from '../arte/quadro.ts';
 import type { NomeRoupa } from '../arte/roupas.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -81,9 +83,15 @@ interface Props {
 export function Cena({ vida, conteudo, parada, children, feita = null }: Props) {
   const p = vida.pendente;
   const [aba, setAba] = useState<'casa' | 'rua' | 'trabalho'>('casa');
+  // No ano em que a marca ficou na calçada, a tela do ano abre na rua: é lá que se vê.
+  const daRua = ['caramelo_da_rua', 'patas_na_calcada'].some((m) => { const k = vida.entidades['eu']!.q[m]; return k !== undefined && k.v === 1 && k.ano === vida.ano; });
+  useEffect(() => setAba(daRua ? 'rua' : 'casa'), [daRua, vida.semente]);
   const trabalho = ondeTrabalha(vida);
   const ali = p ? null : feita;
-  const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, ali.ref!.slice(7), conteudo.porId.get(ali.ref!.slice(7))?.palco) : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
+  const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, idDaRef(ali.ref), conteudo.porId.get(idDaRef(ali.ref))?.palco) : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
+  // A história com cena própria desenha tudo: o lugar, a pose e, depois da escolha, o que aconteceu.
+  const cenario = CENARIOS[p ? p.storylet : ali ? idDaRef(ali.ref) : ''];
+  const partes = useRef<Toque[]>([]);
   const caixa = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
   const [balao, setBalao] = useState<Balao | null>(null);
@@ -107,6 +115,17 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     return lista;
   }, [vida, onde]);
   useEffect(gravarRostos);
+  const elenco = useMemo(() => {
+    if (!cenario) return null;
+    const guardados = new Map<string, Aparencia | undefined>();
+    const quem = (papel: string): Aparencia | undefined => {
+      if (!guardados.has(papel)) { const en = vida.entidades[papel]; guardados.set(papel, en && en.tipo === 'pessoa' && en.vivo !== false ? aparenciaDe(vida, papel, rostos, true) : undefined); }
+      return guardados.get(papel);
+    };
+    const eu = aparenciaDe(vida, 'eu', rostos, true);
+    // O gesso é do fim da cena, não do começo dela.
+    return { quem, eu: eu.queda === 'gesso' ? { ...eu, queda: undefined } : eu };
+  }, [vida, cenario]);
 
   // O que acabou de acontecer aparece em cima da cabeça: moedas, coração, nuvem.
   const antes = useRef<{ s: number; f: number; d: number; semente: number } | null>(null);
@@ -122,7 +141,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     if (tipo) reacao.current = { tipo, t: t.current };
   }, [vida]);
 
-  const chave = `${vida.semente}:${onde}:${p?.instancia ?? ''}`;
+  const chave = `${vida.semente}:${onde}:${p?.instancia ?? ''}:${cenario && ali ? ali.id : ''}`;
   useEffect(() => {
     entrou.current = t.current;
     setBalao(null);
@@ -141,8 +160,8 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const dpr = pontosDaTela();
   let k = Math.max(1, Math.round((largura * dpr) / 160));
   while (LARGURA * k < largura * dpr) k++;
-  // Na cena baixa (letra grande, evento comprido), o desenho encolhe um passo para as cabeças não ficarem atrás do nome.
-  while ((alta - CIMA) / (k / dpr) < 76 && LARGURA * (k - 1) >= largura * dpr) k--;
+  // Na cena baixa (letra grande, evento comprido), o desenho encolhe um passo: as cabeças e o que está na parede ficam abaixo do nome.
+  while ((alta - CIMA) / (k / dpr) < 112 && LARGURA * (k - 1) >= largura * dpr) k--;
   const escala = k / dpr;
 
   const noite = /\b(noite|madrugada|jantar|de noite|dormir|insônia|sono)\b/i.test(p?.texto ?? '') || (!p && vida.idade % 4 === 3);
@@ -153,6 +172,16 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     const q = new Quadro(LARGURA, ALTURA, 9);
     const k = t.current;
     const mao = toques.current;
+    if (cenario && elenco) {
+      // Sem movimento, a cena fica no quadro que conta a história: o começo da pergunta, o fim da resposta.
+      const passou = quieto ? (ali ? 60 : 3) : k - entrou.current;
+      const marcas = vida.entidades['eu']!.q;
+      const ctx = ctxDe(vida, conteudo, { t: passou, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 });
+      partes.current = cenario(q, { t: passou, quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, eu: elenco.eu, quem: elenco.quem, marca: (m) => (marcas[m]?.v ?? 0) > 0, ctx });
+      mao.pontos = mao.pontos.filter((a) => k - a.t < 5);
+      for (const a of mao.pontos) for (let i = 0; i < 6; i++) { const d = 2 + (k - a.t) * 3; q.px(Math.round(a.x + Math.cos((i * Math.PI) / 3) * d), Math.round(a.y + Math.sin((i * Math.PI) / 3) * d), i % 2 ? 20 : 6); }
+      return pintar(el, q);
+    }
     desenharLugar(q, onde, vida, conteudo, { t: k, semente: vida.semente % 1000, noite, ligado: (nome, padrao) => (mao.ligado[nome] ? !padrao : padrao), canal: (nome) => mao.canal[nome] ?? 0 }, fotos);
     const andou = quieto ? 9 : k - entrou.current;
     for (const [i, [roupa, idade, mulher, x]] of (onde !== 'casa' && onde !== 'rua' ? (DE_PLANTAO[onde] ?? []) : []).entries()) {
@@ -167,7 +196,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
       const chega = f.id === 'eu' && andou < 7 ? (7 - andou) * -7 : 0;
       const passo = f.id === 'eu' && andou < 7 ? andou % 2 : 0;
       const x = f.x + chega;
-      const g = f.ap ? pessoa(f.ap, { pisca: (k + f.fase) % 27 === 0, respira: ((k + f.fase) >> 3) % 2, acena: pulo < 14 && (pulo >> 1) % 2 === 0, fala: pulo < 14 && (k >> 1) % 2 === 0 }) : bicho(f.nome, k + f.fase, pulo < 4);
+      const g = f.ap ? pessoa(f.ap, { pisca: (k + f.fase) % 27 === 0, respira: ((k + f.fase) >> 3) % 2, acena: pulo < 14 && (pulo >> 1) % 2 === 0, fala: pulo < 14 && (k >> 1) % 2 === 0 }) : bichoDe(vida, f.id, k + f.fase, pulo < 4);
       sombra(q, x, PES + f.y, f.ap ? 14 : 10, 13);
       q.colar(g, x - (g.w >> 1), PES + f.y - g.h + 2 - sobe - passo, f.x > 100 && f.id !== 'eu');
     }
@@ -206,6 +235,12 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     const mao = toques.current;
     const alvo = [...figuras].sort((a, b) => b.y - a.y || Math.abs(a.x - x) - Math.abs(b.x - x)).find((f) => Math.abs(f.x - x) < (f.ap ? 15 : 13) && y > PES - altura(f) - 4 && y < PES + 10);
     vibrar('decisao');
+    if (cenario) {
+      mao.pontos.push({ x, y, t: t.current });
+      const parte = [...partes.current].reverse().find((a) => x >= a.x - 2 && x <= a.x + a.w + 2 && y >= a.y - 2 && y <= a.y + a.h + 2);
+      if (parte?.fala) ouvir(parte);
+      return desenhar.current();
+    }
     if (alvo) return falar(alvo);
     mao.pontos.push({ x, y, t: t.current });
     if (onde === 'casa') {
@@ -213,6 +248,10 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
       else mao.canal['tv'] = (mao.canal['tv'] ?? 0) + 1;
     }
     desenhar.current();
+  };
+  const ouvir = (a: Toque): void => {
+    const nome = a.quem && a.quem !== 'eu' ? (vida.entidades[a.quem]?.nome ?? '') : '';
+    setBalao({ x: a.x + a.w / 2, y: PES - a.y, nome, texto: a.fala!, chave: ++toques.current.vez });
   };
   const falar = (f: Figura): void => {
     const mao = toques.current;
@@ -228,7 +267,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
         ref={tela}
         class="desenho cena-tela"
         role="img"
-        aria-label={`${figuras.map((f) => (f.id === 'eu' ? 'Você' : f.nome)).join(', ')}, ${nomeDoLugar(onde, vida, conteudo)}`}
+        aria-label={cenario ? `A cena: ${ali ? (ali.resultado ?? ali.texto) : p!.texto}` : `${figuras.map((f) => (f.id === 'eu' ? 'Você' : f.nome)).join(', ')}, ${nomeDoLugar(onde, vida, conteudo)}`}
         style={{ width: `${LARGURA * escala}px`, height: `${ALTURA * escala}px`, marginLeft: `${(-LARGURA * escala) / 2}px` }}
         onClick={tocar}
       />

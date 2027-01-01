@@ -51,7 +51,7 @@ const OFICIOS: readonly (readonly [RegExp, NomeRoupa])[] = [
   [/bombeir/i, 'bombeiro'],
   [/militar|sargento|general|coronel/i, 'general'],
   [/juiz|juíza|desembarg/i, 'toga'],
-  [/advogad|contador|contabil|analista|bancári|bancari|diplomata|corretor|economista|gerente|diretor|execut|empres|financ|investi|senador|deputad|dono de jornal|dona de jornal/i, 'terno'],
+  [/advogad|contador|contabil|analista|bancári|bancari|diplomata|corretor|economista|gerente|diretor|execut|empres|financ|investi/i, 'terno'],
   [/profess/i, 'professor'],
   [/mecân|mecan|operári|operari|eletric|solda|metal|orbita|encanador|técnic|tecnic/i, 'mecanico'],
   [/pedreir|obra|engenheir|arquitet|gari|pintor|carpint/i, 'obra'],
@@ -83,8 +83,6 @@ function roupaDe(vida: EstadoVida, en: Entidade, idade: number, estado: Estado, 
   }
   const oficio = sou ? (eu.t['carreira'] ?? '') : (en.t['ocupacao'] ?? '');
   const trabalha = oficio !== '' && !en.q['aposentado'] && !(sou ? (en.n['renda'] ?? 0) < 1 : false);
-  // Quem nasceu com o sobrenome não tem uniforme: tem alfaiate.
-  if (/^herdeir/i.test(oficio)) return en.genero === 'f' ? 'gala' : 'linho';
   const farda = trabalha ? OFICIOS.find(([r]) => r.test(oficio))?.[1] : undefined;
   if (farda && !(emCasa && sorte(chave, `folga${vida.ano >> 1}`) < 0.35)) return farda;
   const rico = sou ? patrimonioTotal(vida) : ['amor', 'filho'].includes(papelBase(en.id)) ? patrimonioTotal(vida) * 0.7 : (en.n['dinheiro'] ?? 0);
@@ -128,6 +126,7 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
   const calvo = !t.mulher && idade > 48 && sorte(chave, 'calvo') < 0.35;
   return {
     ...t,
+    ...(id === 'eu' && en.q['cicatriz_no_queixo'] ? { queda: vida.ano - en.q['cicatriz_no_queixo'].ano < 1 ? ('gesso' as const) : ('cicatriz' as const) } : {}),
     idade,
     corCabelo,
     cabelo: calvo ? 0 : t.cabelo,

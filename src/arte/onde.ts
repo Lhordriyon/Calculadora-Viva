@@ -112,10 +112,15 @@ export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
   return { chuva: chuva && terra !== 'seca', guerra, ...(terra ? { terra } : {}), ...(fase !== 'normal' ? { fase } : {}), eleicao: anoDeEleicao(vida.ano) };
 }
 
-export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {
+/** O que o desenho precisa saber da vida: a época, a era e o nível da casa. */
+export function ctxDe(vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, comCasa = true): Ctx {
   const era = eraDe(vida, c).id as Epoca;
-  const epoca = vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje';
-  const ctx: Ctx = { ...x, epoca, era, nivel: onde === 'casa' ? nivelDaCasa(vida) : 0 };
+  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0 };
+}
+
+export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {
+  const ctx = ctxDe(vida, c, x, onde === 'casa');
+  const era = ctx.era;
   if (onde === 'casa') { casa(q, ctx); return posses(q, onde, oQueTem(vida), x.t, ctx.nivel, era === 'telas' ? 0 : 1, fotos); }
   if (onde !== 'rua') { LUGARES[onde](q, ctx); return posses(q, onde, oQueTem(vida), x.t, 0); }
   const fora = nacaoOndeMora(vida, c);

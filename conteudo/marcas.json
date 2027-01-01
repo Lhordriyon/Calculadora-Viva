@@ -1,4 +1,14 @@
 {
+  "mao_de_chocolate": { "porAno": { "felicidade": 0.2 }, "epitafio": "Deixou a mão na parede da sala aos três anos, e ninguém teve coragem de pintar por cima." },
+  "lista_desenhada": { "porAno": { "inteligencia": 0.1 }, "epitafio": "Fez a primeira lista de compras antes de saber escrever." },
+  "mancha_no_tapete": { "porAno": { "felicidade": 0.1 }, "epitafio": "Deixou num tapete a prova do primeiro crime." },
+  "caramelo_da_rua": { "porAno": { "felicidade": 0.4 }, "epitafio": "Dividia o pão com um cachorro que não era de ninguém." },
+  "desenho_do_caramelo": { "porAno": { "felicidade": 0.1 }, "epitafio": "Guardou o desenho de um cachorro que não pôde ficar." },
+  "patas_na_calcada": { "porAno": { "felicidade": -0.1 }, "epitafio": "Nunca pisou em quatro patas que ficaram no cimento da calçada." },
+  "carrinho_na_parede": { "porAno": { "felicidade": 0.3 }, "epitafio": "Foi piloto de um carrinho sem freio, e a rua inteira viu." },
+  "cicatriz_no_queixo": { "porAno": { "felicidade": 0.1 }, "epitafio": "Tinha no queixo a assinatura de uma ladeira." },
+  "chinelo_furado": { "porAno": { "felicidade": 0.2 }, "epitafio": "Freou uma ladeira com um chinelo." },
+  "foto_da_melancia": { "porAno": { "felicidade": 0.2 }, "epitafio": "Tinha na parede a foto de um amigo com uma melancia na cabeça." },
   "joelho_ruim": { "porAno": { "saude": -0.2 } },
   "operou_catarata": { "porAno": { "saude": 0.15 } },
   "mora_na_praia": { "porAno": { "felicidade": 0.5, "saude": 0.1 } },
@@ -246,8 +256,5 @@
   "grupo_la_fora": { "epitafio": "O grupo que construiu dava crachá em outra língua." },
   "entre_as_maiores": { "epitafio": "Construiu uma das 10 maiores empresas do país." },
   "a_maior_do_pais": { "epitafio": "Construiu a maior empresa do país." },
-  "deixou_aprendiz": { "epitafio": "Ensinou o ofício a alguém que ensinou a alguém." },
-  "sucessor_nomeado": {"epitafio": "Escolheu quem ia ficar com tudo, disse o nome em voz alta e aguentou o silêncio."},
-  "imperio_dividido": {"epitafio": "Dividiu em vida, com régua, o que levou a vida para juntar."},
-  "disputa_aberta": {"epitafio": "Nunca disse quem ia ficar com tudo. Os herdeiros ainda estão discutindo."}
+  "deixou_aprendiz": { "epitafio": "Ensinou o ofício a alguém que ensinou a alguém." }
 }

@@ -3,7 +3,7 @@ import { PES } from '../arte/base.ts';
 import { aparenciaDe, quemAparece } from '../arte/elenco.ts';
 import { pessoa } from '../arte/gente.ts';
 import { sombra } from '../arte/moveis.ts';
-import { bicho } from '../arte/objetos.ts';
+import { bichoDe } from '../arte/objetos.ts';
 import { desenharLugar, ondeAcontece } from '../arte/onde.ts';
 import { Quadro } from '../arte/quadro.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -30,7 +30,7 @@ export function Vista({ vida, conteudo, texto, id, largura }: { vida: EstadoVida
       gente.forEach((quem, i) => {
         const en = vida.entidades[quem]!;
         const x = postos[i]!;
-        const g = en.tipo === 'animal' ? bicho(en.nome, t + i * 5, false) : pessoa(aparenciaDe(vida, quem, rostos, emCasa), { pisca: (t + i * 7) % 23 === 0, respira: ((t + i * 3) >> 3) % 2, acena: false, fala: i > 0 && (t >> 2) % 5 === 0 });
+        const g = en.tipo === 'animal' ? bichoDe(vida, quem, t + i * 5) : pessoa(aparenciaDe(vida, quem, rostos, emCasa), { pisca: (t + i * 7) % 23 === 0, respira: ((t + i * 3) >> 3) % 2, acena: false, fala: i > 0 && (t >> 2) % 5 === 0 });
         sombra(q, x, PES, en.tipo === 'animal' ? 10 : 14, 13);
         q.colar(g, x - (g.w >> 1), PES - g.h + 2, x > 100 && quem !== 'eu');
       });

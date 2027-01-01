@@ -100,6 +100,7 @@ const Entrada = z.object({
   escolha: z.optional(z.object({ indice: z.number(), texto: z.string(), resumo: z.string(), costume: z.optional(z.string()) })),
   cobra: z.optional(z.string()),
   resultado: z.optional(z.string()),
+  certo: z.optional(z.boolean()),
   resposta: z.optional(z.enum(['sim', 'nao'])),
   causas: z.optional(z.array(z.number())),
   porque: z.optional(z.number()),
