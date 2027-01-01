@@ -87,7 +87,7 @@ export const surto: Cenario = (q, e) => {
   }
   if (e.certo) {
     sala(q, e, 0); q.ret(70, 54, 72, 50, 0); q.ret(72, 56, 68, 46, 28); q.ret(72, 88, 68, 14, 4); casinha(q, 78, 90, 24, 31, 30, 16, false, 16); casinha(q, 110, 90, 26, 24, 23, 16, false, 16); const ax = 146 - ((t * 2) % 110); for (let i = 0; i < 34; i++) { const x = ax + i; if (x < 72 || x > 139) continue; q.ret(x, i < 7 ? 86 : 80, 1, i < 7 ? 12 : 18, 6); q.ret(x, 92, 1, 2, 16); if (i > 2 && i < 8) q.ret(x, 87, 1, 4, 27); if (i > 17 && i < 22) q.ret(x, 82, 1, 8, 16); if (i > 15 && i < 24) q.ret(x, 85, 1, 2, 16); if (i > 10 && i < 14) q.ret(x, 78, 1, 2, t % 4 < 2 ? 16 : 27); if ((i > 5 && i < 11) || (i > 24 && i < 30)) q.ret(x, 97, 1, 3, 0); } q.ret(105, 56, 2, 46, 6);
-    const jm = costas(q, ap, 126, 148, 46); const j = costas(q, e.eu, 88, 152, 36);
+    const jm = costas(q, ap, 126, 148); const j = costas(q, e.eu, 88, 152);
     toques.push(toque('eu', 88, 152, j, 'Passou a ambulância. Não parou aqui.'), toque(papel, 126, 148, jm, 'Doze dias. Mais dois e acaba.')); return toques;
   }
   parede(q, 116, 'lisa', 28, 27); chao(q, 116, 'ladrilho', 5, 4); q.ret(0, 92, q.w, 2, 29);
@@ -140,7 +140,7 @@ export const ouvido: Cenario = (q, e) => {
     q.ret(28, 114, 144, 9, 12); q.ret(28, 114, 144, 2, 10); q.ret(28, 122, 144, 1, 0);
     for (let i = 0; i < 4; i++) { const x = [42, 70, 130, 158][i]!; const p = balanco(t, 4) * 2; gente(q, colega(e, 30 + i), { bracos: [[-20, 50], [20, -50]], rosto: { vira: 0, expr: 'sorriso', fala: t % 6 < 3 } }, x + p, 117); }
     const j = gente(q, eu, { bracos: [[-46, -70], [46, 70]], rosto: { vira: 0, expr: 'riso', fala: t % 8 < 6 } }, 100, 138); for (let i = 0; i < 4; i++) { const k = (t + i * 10) % 40; nota(q, Math.round(100 + Math.sin(i * 1.9 + k / 8) * (16 + k)), 96 - k, 19); }
-    for (const [x, pap] of [[44, 'pai'], [78, 'avo'], [122, 'mae'], [156, 'irmao']] as const) { const a = e.quem(pap) ?? alguem(`plateia do coral ${x}`, 40, x % 4 === 0, 'social'); const jc = costas(q, a, x, 172, 38); if (pap !== 'irmao') { gota(q, jc.cabeca[0] + 13, jc.cabeca[1], t + x); q.ret(jc.cabeca[0] - 15, jc.cabeca[1] - 1 - ((t >> 2) % 2), 6, 7, 6); } toques.push({ x: x - 14, y: 130, w: 28, h: 30, ...(e.quem(pap) ? { quem: pap } : {}), fala: pap === 'irmao' ? 'Acabou? Já pode bater palma?' : 'Não é choro. É o ar-condicionado.' }); }
+    for (const [x, pap] of [[44, 'pai'], [78, 'avo'], [122, 'mae'], [156, 'irmao']] as const) { const a = e.quem(pap) ?? alguem(`plateia do coral ${x}`, 40, x % 4 === 0, 'social'); const jc = costas(q, a, x, 184); if (pap !== 'irmao') { gota(q, jc.cabeca[0] + 13, jc.cabeca[1], t + x); q.ret(jc.cabeca[0] - 15, jc.cabeca[1] - 1 - ((t >> 2) % 2), 6, 7, 6); } toques.push({ x: x - 14, y: 130, w: 28, h: 30, ...(e.quem(pap) ? { quem: pap } : {}), fala: pap === 'irmao' ? 'Acabou? Já pode bater palma?' : 'Não é choro. É o ar-condicionado.' }); }
     toques.push(toque('eu', 100, 136, j, '(Achou a família. Primeira fila. Todos chorando.)')); return toques;
   }
   parede(q, 116, 'azulejo', 28, 27); chao(q, 116, 'ladrilho', 6, 5); q.ret(64, 58, 3, 60, 3); q.ret(64, 58, 30, 3, 3); objeto(q, 86, 60, 18, 6, (o) => o.ret(0, 0, 18, 6, 4)); for (let i = 0; i < 14; i++) { const k = (t * 3 + i * 11) % 56; q.ret(86 + ((i * 5) % 18), 66 + k, 1, 4, i % 2 ? 27 : 6); }

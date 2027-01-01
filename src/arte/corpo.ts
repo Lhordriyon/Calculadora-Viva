@@ -98,7 +98,7 @@ export function posar(destino: Quadro, a: Aparencia, pose: Pose, x: number, chao
   const larg = lado ? k.larg * 0.78 : k.larg;
   const coxa = Math.max(2.4, k.pernas * 0.5);
   const canela = Math.max(2, k.pernas - 2 - coxa);
-  const bracoL = Math.max(5.2, k.tronco * 0.5);
+  const bracoL = Math.max(4.2, k.tronco * 0.5);
   const wp = f === 0 ? 5 : k.larg <= 6 ? 4.6 : 5.4;
   const wb = f === 0 ? 3.6 : 4;
 
@@ -186,7 +186,7 @@ export function posar(destino: Quadro, a: Aparencia, pose: Pose, x: number, chao
     camada((c) => retalho(c, [[qx - larg, qy - 1], [qx + larg, qy - 1], [Math.max(d[0], e[0]) + 3, Math.max(d[1], qy + 2)], [Math.min(d[0], e[0]) - 3, Math.max(e[1], qy + 2)]], r.corBaixo, r.sombraBaixo), r.sombraBaixo);
   }
   // o tronco: a roupa desenhada em pé, inclinada no ângulo da pose
-  const tx = troncoSolto(a);
+  const tx = troncoSolto(a, pose.rosto?.costas);
   camada((c) => {
     const alcance = k.tronco + 6;
     for (let y = Math.floor(qy - alcance); y <= qy + alcance; y++) for (let xx = Math.floor(qx - alcance); xx <= qx + alcance; xx++) {
@@ -220,5 +220,7 @@ export function posar(destino: Quadro, a: Aparencia, pose: Pose, x: number, chao
   while (topo < CHAO_Y && !q.p.subarray(topo * W, (topo + 1) * W).some((c) => c !== VAZIO)) topo++;
   const j: Juntas = { maos: [fora(maos[0]), fora(maos[1])], pes: [fora([qx + perna[0]!.pe[0], qy + perna[0]!.pe[1]]), fora([qx + perna[1]!.pe[0], qy + perna[1]!.pe[1]])], cabeca: fora([cabX + sen(tr) * 0, cabY - (gira === 0 ? 9 : 0)]), topo: CHAO_Y - topo };
   destino.cabecas?.push(j.cabeca);
+  const pontas = [...j.maos, ...j.pes].map((a) => a[0]);
+  destino.corpos?.push([Math.min(j.cabeca[0] - 15, ...pontas.map((a) => a - 5)), Math.max(j.cabeca[0] + 15, ...pontas.map((a) => a + 5))]);
   return j;
 }

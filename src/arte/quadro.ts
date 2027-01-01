@@ -17,6 +17,8 @@ export class Quadro {
   p: Uint8Array;
   /** Onde está a cabeça de cada pessoa desenhada, para a câmera enquadrar (só quando alguém pede). */
   cabecas?: [number, number][];
+  /** De onde a onde cada corpo vai, com as mãos e os pés: a câmera usa para não cortar ninguém na beira. */
+  corpos?: [number, number][];
   constructor(w: number, h: number, cor: number = VAZIO) {
     this.w = w;
     this.h = h;

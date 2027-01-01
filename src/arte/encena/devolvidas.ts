@@ -169,7 +169,7 @@ export const aJanelaDasSeis: Cenario = (q, e) => {
     return [toque('eu', 64, 142, j, 'A planta estava com sede?'), toque(ir, 146, 134, ji, 'Eu… fui… Ah, você sabe aonde eu fui.')];
   }
   if (e.escolha === 0) {
-    cozinha(q, e, false); costas(q, ap, 142, 150, 42); for (let i = 0; i < 6; i++) q.elipse(128 + ((i * 9 + t) % 28), 96 - ((t + i * 6) % 20), 2, 2, i % 2 ? 6 : 28); for (let i = 0; i < 5; i++) objeto(q, 160, 94 - i * 4, 18, 5, (o) => { o.ret(0, 0, 18, 5, i % 2 ? 6 : 28); });
+    cozinha(q, e, false); costas(q, ap, 142, 150, [[-25, 150], [25, -150]]); for (let i = 0; i < 6; i++) q.elipse(128 + ((i * 9 + t) % 28), 96 - ((t + i * 6) % 20), 2, 2, i % 2 ? 6 : 28); for (let i = 0; i < 5; i++) objeto(q, 160, 94 - i * 4, 18, 5, (o) => { o.ret(0, 0, 18, 5, i % 2 ? 6 : 28); });
     cadeira(q, 70, 152); const j = naCadeira(q, e.eu, 74, 148, { bracos: [[-50, -165], [50, 165]], rosto: { vira: 1, olha: 0, expr: 'sorriso' } }); toques.push(toque('eu', 74, 148, j, '(Não disse nada. É assim que se faz.)'), { x: 124, y: 106, w: 36, h: 46, quem: ir, fala: 'Falta muito? Só me diz se falta muito.' }); return toques;
   }
   quarto(q, e, e.escolha === 1);

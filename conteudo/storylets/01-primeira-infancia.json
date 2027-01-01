@@ -325,7 +325,7 @@
     "escolhas": [
       {
         "texto": "Pedir mais livros",
-        "resumo": "virou {leitor|leitora} de biblioteca antes dos sete anos", "costume": "crianca",
+        "resumo": "virou {leitor|leitora} de biblioteca antes dos colegas", "costume": "crianca",
         "resultado": {
           "texto": "A biblioteca da escola vira o seu lugar favorito. A bibliotecária guarda os lançamentos para você.",
           "efeitos": { "agendar": [{ "evento": "a_ficha_da_biblioteca", "em": [3, 5] }], "inteligencia": 4, "felicidade": 1 }
@@ -793,7 +793,7 @@
         "resultado": {
           "texto": "Retirado, devolvido, retirado. Assinou até quem nunca tinha entrado lá. A sala ficou. O depósito foi para debaixo da escada.",
           "efeitos": {
-            "felicidade": 4,
+            "felicidade": 5,
             "inteligencia": 2
           }
         }
@@ -804,7 +804,7 @@
         "resultado": {
           "texto": "Doze viagens com um carrinho de feira. A sua sala virou a biblioteca da rua, com multa de um biscoito por dia de atraso.",
           "efeitos": {
-            "felicidade": 4,
+            "felicidade": 3,
             "inteligencia": 3
           }
         }

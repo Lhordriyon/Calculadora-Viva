@@ -9,6 +9,10 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - Toda história encenada da infância tem lugar, objeto, pose e reação próprios; dez que vinham só com texto ganharam desenho.
 - Escolhas antigas passam na frente do que o mundo marcou até os 17, e o resultado diz "Porque aos…" na hora em que elas voltam.
 - As ações do ano que começam antes dos 18 têm desenho, e o desenho lê o texto sorteado (a novela, a pescaria, o livro, o avião e o monstro do pai).
+- A idade no corpo: `CRESCE` (`src/arte/gente.ts`) dá pernas, tronco e largura de cada ano dos 3 aos 17; três roupas novas (jardineira, vestidinho e jaqueta), a roupa de casa por idade e o uniforme de calça dos 12 em diante. De costas, o cabelo tem mechas e barra, e a roupa não mostra decote nem cordão; a função `costas` das cenas passou a usar o mesmo corpo das outras.
+- A câmera da cena mede o corpo inteiro (`Quadro.corpos`), não só a cabeça: o braço do goleiro não sai mais pela beira.
+- O rodapé das escolhas cedeu 15 px à história: com a letra em 1,45, ela volta a ter 20% da tela sem a cena baixar.
+- Corrigido antes de publicar: o fundo da tela de novidades apagava o texto; "Porque aos 7… antes dos sete anos"; e a ficha da biblioteca, em que levar os livros ganhava em tudo.
 - Infância rica e real: seis cenas (`src/arte/encena/ricos.ts`), a aula de etiqueta sempre vem para quem nasce no Palácio, e o texto repara quando quem é rico lava louça, descarrega caminhão ou entrega de bicicleta.
 - A história de um irmão mostra esse irmão (aparecia sempre o primeiro da lista), e a sala reveza os irmãos quando são muitos.
 - Notícia de casa na boca de quem a viveu; quem sarou vem contar. O cofrinho de quem é menor não perde para a inflação.

@@ -1,4 +1,4 @@
-import { coresDoCabelo, type Aparencia } from '../gente.ts';
+import { type Aparencia } from '../gente.ts';
 import { horizonte, RODAPE, type Ctx } from '../base.ts';
 import { posar, type Juntas, type Pose } from '../corpo.ts';
 import { figurante } from '../elenco.ts';
@@ -6,7 +6,7 @@ import * as m from '../moveis.ts';
 import { corNova, trailer } from '../casa.ts';
 import { objeto, sombra } from '../moveis.ts';
 import { Quadro } from '../quadro.ts';
-import { ROUPAS, type NomeRoupa } from '../roupas.ts';
+import { type NomeRoupa } from '../roupas.ts';
 
 /** O que a cena encenada sabe: quem está nela, o momento (antes ou depois da escolha) e o que se escolheu. */
 export interface Encenada {
@@ -148,15 +148,7 @@ export function sala(q: Quadro, e: Encenada, janela = 92): void {
 }
 
 /** Quem está de costas para nós: olhando pela janela ou na plateia. */
-export function costas(q: Quadro, a: Aparencia, x: number, chao: number, alto: number): { cabeca: [number, number]; topo: number } {
-  const [b = 1, l = 2, s = 0] = coresDoCabelo(a); const r = ROUPAS[a.roupa]; const [cor, som] = a.tinta ?? [r.cor, r.sombra]; const pele = 7 + a.pele;
-  sombra(q, x, chao, 12, 13);
-  objeto(q, x - 15, chao - alto, 30, alto, (o) => {
-    const pe = Math.round(alto * 0.26);
-    o.ret(9, alto - pe, 5, pe, r.corBaixo); o.ret(16, alto - pe, 5, pe, r.corBaixo); o.ret(8, alto - 3, 6, 3, r.sapato); o.ret(16, alto - 3, 6, 3, r.sapato);
-    o.ret(8, 19, 14, alto - pe - 18, cor); o.ret(19, 20, 3, alto - pe - 19, som); o.ret(5, 20, 3, 11, cor); o.ret(22, 20, 3, 11, som); o.ret(5, 31, 3, 3, pele); o.ret(22, 31, 3, 3, pele);
-    o.ret(12, 17, 6, 3, pele); o.ret(3, 9, 2, 4, pele); o.ret(25, 9, 2, 4, pele);
-    o.elipse(15, 9, 11, 9, b); o.ret(8, 4, 8, 2, l); o.ret(7, 6, 3, 2, l); o.ret(9, 15, 12, 2, s); if (a.mulher) { o.ret(5, 10, 20, 12, b); o.ret(8, 12, 1, 9, s); o.ret(15, 12, 1, 9, s); o.ret(21, 12, 1, 9, s); }
-  });
-  return { cabeca: [x, chao - alto + 9], topo: alto };
+export function costas(q: Quadro, a: Aparencia, x: number, chao: number, bracos: Pose['bracos'] = [[-6, -4], [6, 4]]): { cabeca: [number, number]; topo: number } {
+  const j = gente(q, a, { bracos: bracos!, rosto: { costas: true } }, x, chao);
+  return { cabeca: j.cabeca, topo: chao - j.cabeca[1] + 9 };
 }

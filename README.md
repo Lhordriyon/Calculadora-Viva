@@ -28,6 +28,7 @@ A infância foi refeita cena por cena: você vê o que fez, e o que fez volta an
 - **O que você faz no ano também aparece.** Estudar, vender geladinho, jogar bola ou passar a tarde com a avó: cada ação da infância tem desenho próprio, e o texto e o desenho contam a mesma coisa.
 - **Nascer rico é outra infância.** O motorista de quepe na porta da escola, a aula de etiqueta, o terceiro garfo no jantar. E a casa para quando você resolve lavar a louça.
 - **A casa fala.** O pai conta que arrumou trabalho, e a avó que saiu do hospital vem dizer que sarou.
+- **A idade se vê no corpo.** Bebê, criança, pré-adolescente e jovem têm altura, proporção e roupa próprias. O short do uniforme vira calça aos 12. E quem está de costas tem cabelo, não capacete.
 - **A casa combina com o dinheiro.** Se a família aperta, dois homens levam a televisão, e você escolhe o que fazer com o quadrado vazio na parede. Se o dinheiro volta, ela volta.
 
 **O que não chegou:** dos 18 em diante, nada mudou. Dezoito das 143 escolhas da infância ainda não voltam nem deixam marca à vista, e certas ações repetidas ainda usam o mesmo desenho.

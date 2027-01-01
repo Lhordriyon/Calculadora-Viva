@@ -104,7 +104,7 @@ export const levarDaVenda: Cenario = (q, e) => {
   }
   venda(q);
   if (e.quando === 'antes') {
-    const jd = costas(q, dono(e), 146, 138, 64); balcao(q, 104, 80); balanca(q, 124, 118, t); objeto(q, 40, 106, 44, 24, (o) => { o.ret(0, 4, 44, 20, 12); for (let i = 0; i < 5; i++) { o.ret(2 + i * 8, 0, 7, 12, [12, 16, 18, 12, 30][i]!); o.ret(3 + i * 8, 3, 5, 3, 20); } o.ret(0, 12, 44, 12, 11); });
+    const jd = costas(q, dono(e), 146, 138); balcao(q, 104, 80); balanca(q, 124, 118, t); objeto(q, 40, 106, 44, 24, (o) => { o.ret(0, 4, 44, 20, 12); for (let i = 0; i < 5; i++) { o.ret(2 + i * 8, 0, 7, 12, [12, 16, 18, 12, 30][i]!); o.ret(3 + i * 8, 3, 5, 3, 20); } o.ret(0, 12, 44, 12, 11); });
     const d = t % 30 < 15; const j = gente(q, e.eu, { lado: 1, bracos: [[-20, 30], [d ? 40 : 62, d ? 70 : 88]], rosto: { vira: 3, olha: d ? 0 : 1, expr: 'foco' } }, 46, 154); gota(q, j.cabeca[0] - 12, j.cabeca[1] - 5, t);
     toques.push(toque('eu', 46, 154, j, '(Cabe direitinho no bolso.)'), { x: 130, y: 86, w: 32, h: 40, quem: '', fala: 'Duzentas… duzentas e cinquenta gramas…' }, { x: jd.cabeca[0] + 18, y: 100, w: 20, h: 18, fala: '(A balança não desconfia.)' }); return toques;
   }

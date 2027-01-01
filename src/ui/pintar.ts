@@ -22,8 +22,8 @@ export function pintar(tela: HTMLCanvasElement, q: Quadro): void {
     im.data[j + 3] = 255;
   }
   g.putImageData(im, 0, 0);
-  // Quando a cena é mais alta que o desenho, o céu (ou a parede) continua, e não uma faixa preta.
-  const alto = p[q.w >> 1]!; const pai = tela.parentElement;
+  // Quando a cena é mais alta que o desenho, o céu (ou a parede) continua, e não uma faixa preta. Só atrás da cena: o retrato e a vitrine ficam sobre texto.
+  const alto = p[q.w >> 1]!; const pai = tela.closest<HTMLElement>('.cena, .vista');
   if (pai && alto !== VAZIO && pai.style.backgroundColor !== `rgb(${RGB[alto]!.join(', ')})`) pai.style.backgroundColor = `rgb(${RGB[alto]!.join(', ')})`;
 }
 /** Quantos pontos de verdade da tela valem um ponto do desenho, para nunca borrar. */

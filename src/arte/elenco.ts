@@ -45,7 +45,7 @@ export function tracosDe(vida: EstadoVida, id: string, rostos: Rostos): Tracos {
 export const CORES_DE_ROUPA: readonly (readonly [number, number])[] = [[17, 16], [27, 26], [23, 22], [19, 18], [29, 21], [31, 30], [16, 15], [6, 5], [26, 25], [22, 21]];
 
 /** A roupa de todo dia muda de cor de pessoa para pessoa; o jaleco é branco e o luto é preto em todo mundo. */
-const DE_TODO_DIA: readonly string[] = ['camiseta', 'listrada', 'polo', 'moletom', 'regata', 'florido', 'blazer', 'body', 'social'];
+const DE_TODO_DIA: readonly string[] = ['camiseta', 'listrada', 'polo', 'moletom', 'regata', 'florido', 'blazer', 'body', 'social', 'vestidinho'];
 /** O uniforme de cada ofício, pelo nome do trabalho (o de quem joga vem da carreira; o dos outros, da ocupação escrita). */
 const OFICIOS: readonly (readonly [RegExp, NomeRoupa])[] = [
   [/m[ée]dic|enferm|dentista|cirurgi|veterin|farmac|cuidador|agente de sa|agente_saude|pesquisador|cientista|biom|fisio|protes/i, 'jaleco'],
@@ -77,7 +77,13 @@ function roupaDe(vida: EstadoVida, en: Entidade, idade: number, estado: Estado, 
   const antiga = vida.ano < 1945;
   const chave = chaveDoRosto(en);
   if (antiga && idade >= 14) return en.genero === 'f' ? 'antiga_saia' : 'antiga';
-  if (idade < 18) return emCasa ? (sorte(chave, 'rm') < 0.5 ? 'listrada' : idade > 12 ? 'moletom' : 'camiseta') : 'escolar';
+  // A roupa de casa também cresce: a jardineira e o vestidinho até os 6, a listrada até os 11, a camiseta com calça, e o moletom e a jaqueta dos 15 em diante.
+  if (idade < 18) {
+    if (!emCasa) return 'escolar';
+    const um = sorte(chave, 'rm') < 0.5;
+    if (idade < 7) return en.genero === 'f' && um ? 'vestidinho' : 'jardineira';
+    return idade < 12 ? (um ? 'listrada' : 'regata') : idade < 15 ? (um ? 'camiseta' : 'listrada') : um ? 'moletom' : 'jaqueta';
+  }
   if (estado === 'doente') return emCasa ? 'listrada' : 'hospital';
   if (sou) {
     const cargo = eu.t['cargo'] ?? '';

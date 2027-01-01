@@ -4,12 +4,12 @@ Tirado do jogo rodando no navegador, em 360 × 780 com a letra do sistema em 1,4
 
 | Pasta | O que é |
 |---|---|
-| `vida-comum/` | Uma vida de classe baixa, em Palmas, do nascimento aos 18: 101 telas numeradas, na ordem |
-| `vida-de-princesa/` | Uma vida que nasce no Palácio, em Feira de Santana, do nascimento aos 18: 105 telas, na ordem |
+| `vida-comum/` | Uma vida de classe baixa, em Palmas, do nascimento aos 18: 71 telas numeradas, na ordem |
+| `vida-de-princesa/` | Uma vida que nasce no Palácio, em Feira de Santana, do nascimento aos 18: 73 telas, na ordem |
 | `tres-escolhas/` | As 141 cenas que podem vir antes dos 18 ou que voltam de uma escolha dessa idade: a pergunta e, ao lado, o que acontece em **cada** escolha, inclusive quando dá errado (378 finais). `indice.txt` diz em que folha está cada uma |
 | `tres-cenas.png` | As três primeiras cenas, as que foram aprovadas |
 
-Nenhuma tela foi escolhida por ser boa. A única coisa fora é a imagem da lista de ações aberta, que repete a tela do ano logo antes dela. Nas folhas de `tres-escolhas/`, os nomes são de exemplo ("Léo" ocupa todos os papéis), e as palavras entre chaves, como `{porque}`, no jogo viram texto.
+Nenhuma tela foi escolhida por ser boa. Ficaram fora duas repetições da captura: a lista de ações aberta, que repete a tela do ano logo antes dela, e a foto no meio da animação, que repetia a mesma tela com o mesmo "Seguir". No jogo há um "Seguir" só. As folhas anteriores, encolhidas, tinham perdido cores (rosa virava marrom, verde virava cinza); estas mostram as do jogo. As de `tres-escolhas/` não usam a câmera do jogo, e ali alguém da ponta pode sair cortado. Nelas, os nomes são de exemplo ("Léo" ocupa todos os papéis), e as palavras entre chaves, como `{porque}`, no jogo viram texto.
 
 ## Os cinco ajustes
 
@@ -19,13 +19,19 @@ Nenhuma tela foi escolhida por ser boa. A única coisa fora é a imagem da lista
 4. **Cada pessoa fazendo algo.** Feito: em casa, cada um tem a sua ocupação, e ela muda de ano para ano.
 5. **As três escolhas de cada cena.** Feito, em `tres-escolhas/`.
 
+Depois deles, mais dois:
+
+6. **A idade se vê no corpo.** Feito. O bebê, a criança, o pré-adolescente e o jovem têm altura, proporção e roupa próprias: macacãozinho até os 3, jardineira ou vestidinho até os 6, listrada ou regata até os 11, camiseta aos 12, moletom ou jaqueta aos 15. O uniforme da escola troca o short pela calça aos 12.
+7. **Ninguém cortado na beira.** Feito: a cena se enquadra sozinha em volta das pessoas, com as mãos e os pés. Nas 144 telas destas duas vidas, toda pessoa aparece inteira. Um bicho ou um objeto da ponta ainda pode sair pela metade (o segundo cachorro do passeio de carrinho, aos 2).
+
 ## A leitura: o que está feio, confuso ou repetido
 
 Quem leu estas telas foi quem as fez, uma por uma. **Não é uma leitura independente.** A última de fora foi feita numa versão anterior a esta e deu 6,5 de 10.
 
 **Feio**
-- Cabelo comprido visto de costas vira um bloco liso, quase um capacete (pintar a sala, aos 14).
 - Cinco cenas têm gente demais na largura e ficam pequenas: a festa do namoro, o chinelo na feira da escola, a turma do recreio, o treino com os profissionais e a camisa grande no espelho.
+- Um balão de pensamento ou um calendário, às vezes, tapa os desenhos guardados na parede do quarto (guardar dinheiro, aos 17; o concurso, aos 18).
+- Com texto muito comprido, a cena encolhe e perde o alto: no primeiro dia da escola bilíngue, o "WELCOME" do quadro fica cortado.
 - Com cinco coisas guardadas, falta prego: no Palácio, aos 17, a quinta cobre a primeira.
 
 **Confuso**

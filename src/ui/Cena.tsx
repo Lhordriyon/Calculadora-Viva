@@ -204,22 +204,23 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   // A câmera enquadra quem está na cena: só chega perto quando todo mundo cabe, e anda para o lado de quem ficaria cortado.
   const visto = useMemo(() => {
     if (!cenario || !elenco) return null;
-    const xs: [number, number][] = [], coisas: [number, number][] = [];
+    const xs: [number, number][] = [], corpos: [number, number][] = [], coisas: [number, number][] = [];
     for (const passou of [3, 12, 30, 60]) {
-      const q = new Quadro(LARGURA, ALTURA, 9); q.cabecas = [];
+      const q = new Quadro(LARGURA, ALTURA, 9); q.cabecas = []; q.corpos = [];
       const partes = cenario(q, encenadaDe(naquelaIdade(vida, ali), conteudo, elenco, passou, cenaDe(ali, p)));
       for (const [x] of q.cabecas) if (x > 8 && x < LARGURA - 8) xs.push([x - 17, x + 17]);
+      for (const [a, b] of q.corpos) if (b > 16 && a < LARGURA - 16) corpos.push([a, b]);
       for (const a of partes) if (a.w < 110) coisas.push([a.x, a.x + a.w]);
     }
     const faixa = (l: readonly [number, number][]): [number, number] => [Math.max(0, Math.min(...l.map((a) => a[0]))), Math.min(LARGURA, Math.max(...l.map((a) => a[1])))];
-    return xs.length ? { gente: faixa(xs), tudo: faixa([...xs, ...coisas]) } : null;
+    return xs.length ? { gente: faixa(xs), corpos: faixa([...xs, ...corpos]), tudo: faixa([...xs, ...corpos, ...coisas]) } : null;
   }, [vida, cenario, elenco]);
   let centro = LARGURA / 2;
   if (visto) {
     const cabe = ([a, b]: readonly [number, number], n: number): boolean => b - a <= (largura * dpr) / n;
     while (!cabe(visto.tudo, k) && LARGURA * (k - 1) >= largura * dpr) k--;
     const meia = (largura * dpr) / k / 2;
-    const [a, b] = cabe(visto.tudo, k) ? visto.tudo : visto.gente;
+    const [a, b] = cabe(visto.tudo, k) ? visto.tudo : cabe(visto.corpos, k) ? visto.corpos : visto.gente;
     centro = b - a > meia * 2 ? (a + b) / 2 : Math.min(a + meia, Math.max(b - meia, centro));
     centro = Math.round(Math.max(meia, Math.min(LARGURA - meia, centro)) * 2) / 2;
   }

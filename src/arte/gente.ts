@@ -63,7 +63,7 @@ const CX = 20;
 const CHAO = 71;
 /** Pernas, tronco e recuo da cabeça por fase. */
 const CORPO = [
-  { pernas: 4, tronco: 10, larg: 6, cab: 0.86 },
+  { pernas: 4, tronco: 8, larg: 6, cab: 0.86 },
   { pernas: 9, tronco: 11, larg: 6, cab: 0.92 },
   { pernas: 14, tronco: 14, larg: 7, cab: 1 },
   { pernas: 16, tronco: 16, larg: 8, cab: 1 },
@@ -72,12 +72,15 @@ const CORPO = [
   { pernas: 12, tronco: 15, larg: 8, cab: 1 },
 ] as const;
 
+/** Pernas, tronco e ombro dos 3 aos 17: cresce todo ano, e estica de vez dos 12 aos 15. */
+const CRESCE: readonly (readonly [number, number, number])[] = [
+  [5, 8, 6], [5, 9, 6], [6, 9, 6], [7, 9, 6], [7, 10, 6], [8, 10, 6], [9, 10, 6], [9, 11, 6], [10, 11, 6],
+  [12, 12, 6], [14, 12, 7], [15, 13, 7], [16, 14, 7], [16, 15, 8], [16, 16, 8],
+];
 /** As medidas do corpo na idade: a criança cresce ano a ano, e não de uma vez aos 12. */
 export function medidas(idade: number): { pernas: number; tronco: number; larg: number } {
-  const f = faseDe(idade);
-  if (f !== 1 && f !== 2) return CORPO[f]!;
-  const k = Math.min(1, (idade - 3) / 15);
-  return { pernas: Math.round(7 + k * 9), tronco: Math.round(10 + k * 6), larg: idade < 8 ? 6 : idade < 15 ? 7 : 8 };
+  const c = CRESCE[Math.floor(idade) - 3];
+  return c ? { pernas: c[0], tronco: c[1], larg: c[2] } : CORPO[faseDe(idade)]!;
 }
 
 export interface Gesto {
@@ -106,17 +109,23 @@ export function cabecaSolta(a: Aparencia, g: Gesto = {}): Quadro {
   cabeca(q, a, g, 22, 22, pele, a.pele === 7 ? 0 : pele + 1, ROUPAS[a.roupa], faseDe(a.idade));
   return q;
 }
+/** A bermuda é de criança: do sexto ano em diante, o uniforme e a listrada vêm com calça. */
+function daIdade(a: Aparencia): Roupa {
+  const r: Roupa = ROUPAS[a.roupa];
+  return a.idade >= 12 && a.idade < 18 && (a.roupa === 'escolar' || a.roupa === 'listrada') ? { ...r, baixo: 'calca', corBaixo: 26, sombraBaixo: 25, sapato: a.roupa === 'escolar' ? 1 : 6 } : r;
+}
 /** A roupa como a pessoa a veste hoje, com a cor dela. */
 export function roupaPintada(a: Aparencia): Roupa {
-  const base: Roupa = ROUPAS[a.roupa];
+  const base: Roupa = daIdade(a);
+  if (a.roupa === 'vestidinho' && a.tinta) return { ...base, cor: a.tinta[0], sombra: a.tinta[1], corBaixo: a.tinta[0], sombraBaixo: a.tinta[1] };
   return a.tinta && !base.cabeca ? { ...base, cor: a.tinta[0], sombra: a.tinta[1] } : base;
 }
 /** O tronco sozinho, sem braço nem perna, com o pescoço em cima: a textura que o corpo com juntas inclina. */
-export function troncoSolto(a: Aparencia): Quadro {
+export function troncoSolto(a: Aparencia, costas = false): Quadro {
   const k = medidas(a.idade);
   const q = new Quadro(40, k.tronco + 6);
   const pele = 7 + a.pele;
-  tronco(q, roupaPintada(a), k.larg, 3, 3 + k.tronco, pele, a.pele === 7 ? 0 : pele + 1, faseDe(a.idade), {}, a, false);
+  tronco(q, roupaPintada(a), k.larg, 3, 3 + k.tronco, pele, a.pele === 7 ? 0 : pele + 1, faseDe(a.idade), { costas }, a, false);
   return q;
 }
 /** O cabelo comprido que cai atrás dos ombros, no mesmo quadro da cabeça solta. */
@@ -133,8 +142,7 @@ export function pessoa(a: Aparencia, g: Gesto = {}): Quadro {
   const k = medidas(a.idade);
   const pele = 7 + a.pele;
   const somb = a.pele === 7 ? 0 : pele + 1;
-  const base: Roupa = ROUPAS[a.roupa];
-  const roupa: Roupa = a.tinta && !base.cabeca ? { ...base, cor: a.tinta[0], sombra: a.tinta[1] } : base;
+  const roupa: Roupa = roupaPintada(a);
   const sobe = g.respira ?? 0;
   const quadril = CHAO - k.pernas;
   const ombro = quadril - k.tronco - sobe;
@@ -243,6 +251,12 @@ function tronco(q: Quadro, r: Roupa, larg: number, y0: number, y1: number, pele:
     if (j > h - 3) q.ret(CX - m, y0 + j, 1, 1, s);
   }
   const meio = (x: number, y: number, w: number, hh: number, c: number): void => q.ret(CX + x, y0 + y, w, hh, c);
+  // De costas não há decote, botão nem cordão: só a listra, que dá a volta, e o capuz do moletom.
+  if (g.costas) {
+    if (r.extra === 'listras') for (let j = 3; j < h; j += 3) meio(-larg + 1, j, larg * 2 - 2, 1, r.detalhe);
+    if (r.corte === 'moletom') { meio(-4, 0, 9, 4, s); meio(-3, 4, 7, 1, s); }
+    return;
+  }
   switch (r.corte) {
     case 'camiseta': case 'regata': case 'vestido':
       meio(-3, 0, 7, 1, pele); meio(-2, 1, 5, 1, pele); break;
@@ -347,11 +361,20 @@ function deCostas(q: Quadro, a: Aparencia, cx: number, y: number, meia: (j: numb
     q.ret(cx + m - 2, y + j, 3, 1, s);
     if (j > 1 && j < ate - 1 && j % 3 === 0) q.ret(cx - m + 2, y + j, 2, 1, l);
   }
+  // As mechas descem, cada uma do seu tamanho, e a barra do cabelo não é reta: lisa, a nuca lia como capacete.
+  if (!raso && f > 0) {
+    const crespo = a.cabelo === 10 || a.cabelo === 11;
+    for (let j = -1; j < ate; j++) for (let i = -9; i <= 7; i++) {
+      if (Math.abs(i) > meia(Math.max(0, j)) - 1) continue;
+      if (crespo ? (i * 2 + j * 3) % 7 === 0 : (a.cabelo !== 8 || j < 4) && (i + 9) % 4 === 1 && j > (a.cabelo === 8 ? 0 : 2) + ((i + 9) % 3) && j < ate - ((i + 9) % 5)) q.px(cx + i, y + j, crespo && (i + j) % 2 ? l : s);
+    }
+    for (let i = -7; i <= 7; i++) if (Math.abs(i) < meia(Math.min(ate, 17)) - 1 && (i + 9) % 4 > 1) q.px(cx + i, y + ate + 1, i > 2 ? s : b);
+  }
   q.ret(cx - 5, y - 2, 6, 1, l);
   q.ret(cx - 4, y + 16, 9, 2, somb);
   if (a.cabelo === 9) { q.elipse(cx, y - 5, 5, 4, b); q.linha(cx - 3, y - 7, cx, y - 8, l); }
   if (a.cabelo === 8) { q.ret(cx - 2, y + 4, 5, 2, 16); for (let j = 6; j < 24; j++) q.ret(cx - 2 + Math.round(Math.sin(j / 5)), y + j, j > 20 ? 3 : 5, 1, j % 5 === 0 ? s : b); }
-  if (a.cabelo === 6 || a.cabelo === 7) for (let j = 12; j < 27; j++) { const m = 9 - (j > 24 ? 2 : 0); q.ret(cx - m, y + j, m * 2 + 1, 1, j % 5 === 0 ? s : b); q.ret(cx + m - 2, y + j, 3, 1, s); }
+  if (a.cabelo === 6 || a.cabelo === 7) for (let j = 12; j < 27; j++) { const m = 9 - (j > 24 ? 2 : 0); q.ret(cx - m, y + j, m * 2 + 1, 1, b); q.ret(cx + m - 2, y + j, 3, 1, s); for (let i = -6; i <= 4; i += 4) if (j < 24 + (i & 3)) q.px(cx + i, y + j, s); }
   if (a.cabelo === 12) for (const d of [-1, 1]) for (let j = 8; j < 26; j++) q.ret(cx + d * 8 - 1, y + j, 3, 1, j === 24 ? 19 : j % 3 === 0 ? s : b);
   chapeu(q, r, cx, y);
 }

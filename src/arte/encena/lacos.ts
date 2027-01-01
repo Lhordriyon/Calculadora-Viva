@@ -124,7 +124,7 @@ export const irmaoViu: Cenario = (q, e) => {
   }
   if (e.escolha === 0) {
     cozinha(q, e, false); const ji = naCadeira(q, ir, 62, 146, { bracos: [[-30, 60], t % 6 < 3 ? [50, 152] : [44, 90]], rosto: { vira: 2, olha: 0, expr: 'riso' } }); mesaDe(q, 34, 128, 62); for (let i = 0; i < 4; i++) objeto(q, 40 + (i % 2) * 2, 122 - i * 4, 16, 6, (o) => { o.ret(0, 4, 16, 2, 6); o.ret(3, 0, 10, 4, 12); }); objeto(q, 72, 119, 16, 10, (o) => { o.ret(0, 7, 16, 3, 6); o.ret(3, 1, 10, 6, 11); o.ret(3, 0, 10, 2, 13); });
-    const jc = costas(q, e.eu, 140, 150, 42); for (let i = 0; i < 6; i++) objeto(q, 158, 92 - i * 4, 18, 5, (o) => { o.ret(0, 0, 18, 5, i % 2 ? 6 : 28); }); for (let i = 0; i < 6; i++) q.elipse(124 + ((i * 9 + t) % 28), 96 - ((t + i * 6) % 20), 2, 2, i % 2 ? 6 : 28);
+    const jc = costas(q, e.eu, 140, 150, [[-25, 150], [25, -150]]); for (let i = 0; i < 6; i++) objeto(q, 158, 92 - i * 4, 18, 5, (o) => { o.ret(0, 0, 18, 5, i % 2 ? 6 : 28); }); for (let i = 0; i < 6; i++) q.elipse(124 + ((i * 9 + t) % 28), 96 - ((t + i * 6) % 20), 2, 2, i % 2 ? 6 : 28);
     toques.push(toque('irmao', 62, 146, ji, 'Faltou a panela. E amanhã é mousse.'), { x: 122, y: 106, w: 36, h: 46, quem: 'eu', fala: 'Duas semanas. Eu dancei três músicas.' }); void jc; return toques;
   }
   quarto(q, e);
