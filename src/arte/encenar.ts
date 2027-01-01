@@ -1,3 +1,5 @@
+import { boletimNaMochila, fiado, jaComi, sapatoGrande } from './encena/apertos.ts';
+import { acidenteEmCasa, baldeDaPracinha, primeiraPalavra, primeiroDia } from './encena/comecos.ts';
 import { ladeira } from './encena/ladeira.ts';
 import { birra } from './encena/mercado.ts';
 import type { Cenario } from './encena/pecas.ts';
@@ -7,6 +9,14 @@ import { carameloVelho, maoNaParede, ultimaFileira } from './encena/voltas.ts';
 
 /** As histórias com cena própria: o lugar, os objetos, a pose e o rosto de antes da escolha e de cada desfecho. */
 export const CENARIOS: Readonly<Record<string, Cenario>> = {
+  ja_comi: jaComi,
+  o_fiado_no_caderno: fiado,
+  o_boletim_na_mochila: boletimNaMochila,
+  o_sapato_do_ano_que_vem: sapatoGrande,
+  primeira_palavra: primeiraPalavra,
+  acidente_em_casa: acidenteEmCasa,
+  balde_da_pracinha: baldeDaPracinha,
+  primeiro_dia_escola: primeiroDia,
   birra_no_mercado: birra,
   cachorro_caramelo: caramelada,
   piloto_de_teste: ladeira,
