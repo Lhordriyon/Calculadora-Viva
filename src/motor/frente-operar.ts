@@ -297,7 +297,7 @@ export function operarFrente(e: EstadoVida, c: Conteudo, op: EscolhaDeFrente, re
       somar(e, reg, 'eu', 'fama', 2);
       somar(e, reg, 'eu', 'influencia', 1);
       somar(e, reg, 'eu', 'felicidade', 2);
-      return relato('abriu as portas de um imóvel para o bairro', `Você abriu as portas (${b.nome}) por uma temporada: cursinho de manhã, baile à noite. Sumiram duas colheres e apareceram trinta amigos.`);
+      return relato('abriu as portas de um imóvel para o bairro', `Você abriu as portas (${b.nome}) por uma temporada: aula de manhã, baile à noite. Sumiram duas colheres e apareceram trinta amigos.`);
     }
     case 'emprestar': {
       const r = operarTesouro(e, { tipo: 'comprarTitulo', valor: op.valor, prazo: op.prazo }, reg, origem);
