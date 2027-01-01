@@ -6,7 +6,7 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
-import { apertoDaFamilia } from './bolso.ts';
+import { apertoDaFamilia, reservaDaFamilia } from './bolso.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { acertarFronteira, cidadeNoBrasil, moraFora } from './fora.ts';
 import { daNacao } from './nacoes.ts';
@@ -17,7 +17,7 @@ import { refDaPessoa } from './societario.ts';
 import { compromissosCom, anosDaMarca, comEstadoParado, entradaDe, idadeDe, ler, patrimonioTotal, temChefe } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { aEmpresa, empresaDe, generoDoNome, nomeDaEmpresa } from './empresa.ts';
-import { GESTOR, NOTICIA_DE_DOENCA, RESERVA_QUE_SEGURA, RIVAL, SABER } from './regras.ts';
+import { DO_SALARIO_PERDIDO, GESTOR, NOTICIA_DE_DOENCA, RESERVA_QUE_SEGURA, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
@@ -547,7 +547,7 @@ export function regrasDosPersonagens(
               ganhar(e, reg, papel, 'desempregado', id);
               somar(e, reg, papel, 'renda', -(en.n['renda'] ?? 0) * 0.7);
               // Para quem ainda é criança, a demissão de quem cria é uma cena da casa, com escolha, e não uma linha no rodapé. Com reserva de sobra, a conta de luz não depende do brigadeiro.
-              if (!irmao && e.idade >= 6 && e.idade <= 15 && e.ano >= 1985 && (en.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA && !jaVeio(e, 'a_terca_em_casa') && !e.agenda.some((a) => a.evento === 'a_terca_em_casa')) e.agenda.push({ evento: 'a_terca_em_casa', ano: e.ano, origem: id, ator: papel });
+              if (!irmao && e.idade >= 6 && e.idade <= 15 && e.ano >= 1985 && reservaDaFamilia(e) < RESERVA_QUE_SEGURA && !jaVeio(e, 'a_terca_em_casa') && !e.agenda.some((a) => a.evento === 'a_terca_em_casa')) e.agenda.push({ evento: 'a_terca_em_casa', ano: e.ano, origem: id, ator: papel });
             },
             { como_perdeu: comoPerdeu(e, papel, en, irmao) },
             pelaFase === null ? [] : [pelaFase],
@@ -574,7 +574,9 @@ export function regrasDosPersonagens(
       const dinheiro = en.n['dinheiro'] ?? 0;
       const trabalhando = idade < IDADE_APOSENTADORIA && !en.q['aposentado'] && !en.q['desempregado'];
       const guarda = trabalhando ? (en.n['renda'] ?? 0) * (classe.poupanca + (traco?.poupanca ?? 0)) : 0;
-      const aperto = en.q['desempregado'] ? 6000 * (lugar?.n['custo_vida'] ?? 1) : 0;
+      // Sem o salário, a casa corta o que dá e tira o resto do que estava guardado (a renda de quem foi demitido ficou em 30%).
+      const perdido = irmao ? 0 : (en.n['renda'] ?? 0) * (0.7 / 0.3) * DO_SALARIO_PERDIDO;
+      const aperto = en.q['desempregado'] ? Math.max(6000 * (lugar?.n['custo_vida'] ?? 1), perdido) : 0;
       // Rende um pouco acima da inflação (e sobe e desce com o ciclo); depois dos 65, a saúde e a família consomem parte do que foi guardado.
       const rende = Math.max(0, dinheiro) * ((idade >= IDADE_APOSENTADORIA ? -0.03 : 0.01) + fase.retorno);
       somar(e, regAno, papel, 'dinheiro', guarda - aperto + rende, 'dinheiro', 'mercado');

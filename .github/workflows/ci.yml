@@ -33,8 +33,14 @@ jobs:
         run: npm run auditoria
       - name: Bancada de dinastias (12 gerações; falha se um invariante de escala quebrar)
         run: npm run dinastias:ci
-      - name: Túnel de vento (falha se uma meta quebrar)
+      # As 10.000 vidas provam a versão candidata: na main, num pull request ou quando alguém pede à mão.
+      # Num ramo de trabalho, as mesmas metas, com 2.000 vidas.
+      - name: Túnel de vento inteiro (falha se uma meta quebrar)
+        if: github.ref == 'refs/heads/main' || github.event_name != 'push'
         run: npm run tunel -- --sem-arquivo
+      - name: Túnel de vento rápido, no ramo (falha se uma meta quebrar)
+        if: github.ref != 'refs/heads/main' && github.event_name == 'push'
+        run: npm run tunel:rapido
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

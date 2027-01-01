@@ -8,7 +8,7 @@ import { balao } from './lugares.ts';
 import { cursoDaFamilia } from './respostas.ts';
 import { adulto, alguem, balanco, caramelo, entre, gente, gota, sala, toque, type Cenario, type Toque } from './pecas.ts';
 
-const padaria = (q: Quadro): void => {
+export const padaria = (q: Quadro): void => {
   parede(q, RODAPE, 'lisa', 20, 9); chao(q, RODAPE, 'ladrilho', 6, 5); objeto(q, 24, 54, 76, 15, (o) => { o.ret(0, 0, 76, 15, 16); escrever(o, 10, 4, 'PÃO QUENTE', 6); });
   objeto(q, 22, 76, 64, 54, (o) => { o.ret(0, 0, 64, 54, 11); o.ret(3, 3, 58, 30, 28); o.ret(3, 17, 58, 2, 11); o.ret(0, 34, 64, 20, 12); for (let i = 0; i < 7; i++) { o.ret(6 + i * 8, 10, 6, 6, 18); o.ret(7 + i * 8, 10, 4, 1, 20); o.ret(6 + i * 8, 26, 6, 5, i % 2 ? 31 : 12); o.ret(7 + i * 8, 25, 4, 1, 6); } });
 };
@@ -19,7 +19,7 @@ const simbolo = (o: Quadro, x: number, y: number, curso: string): void => {
   else { o.linha(x + 2, y, x + 2, y + 4, 2); o.linha(x + 10, y, x + 10, y + 4, 2); o.linha(x + 2, y + 4, x + 6, y + 8, 2); o.linha(x + 10, y + 4, x + 6, y + 8, 2); o.ret(x + 6, y + 8, 1, 4, 2); o.elipse(x + 6, y + 13, 2, 2, 16); }
 };
 const musica = (q: Quadro, x: number, y: number, t: number): void => { for (const d of [0, 9]) { const s = (t + d) % 18; const a = x + Math.round(Math.sin(s / 3) * 4) + d; q.elipse(a, y - s, 2, 1, 30); q.ret(a + 1, y - s - 7, 1, 7, 30); q.ret(a + 1, y - s - 7, 4, 2, 30); } };
-const paoDeForma = (q: Quadro, x: number, y: number): void => objeto(q, x, y, 26, 18, (o) => { o.ret(0, 2, 26, 16, 20); o.ret(0, 0, 22, 4, 11); o.ret(5, 6, 16, 7, 27); o.ret(8, 8, 10, 3, 6); o.ret(23, 5, 3, 10, 16); });
+export const paoDeForma = (q: Quadro, x: number, y: number): void => objeto(q, x, y, 26, 18, (o) => { o.ret(0, 2, 26, 16, 20); o.ret(0, 0, 22, 4, 11); o.ret(5, 6, 16, 7, 27); o.ret(8, 8, 10, 3, 6); o.ret(23, 5, 3, 10, 16); });
 export const aMusicaDaBaba: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const depois = e.quando === 'depois'; const baba = alguem('a baba de sempre', 42, true, 'florido'); padaria(q);
   const dorme = depois && e.escolha === 0; const esconde = depois && e.escolha === 1;
@@ -56,7 +56,7 @@ objeto(q, 124, 58, 42, 74, (o) => { o.ret(0, 0, 42, 74, 12); o.ret(3, 3, 36, 71,
   toques.push(toque('', 78, 152, jp, 'ENTROU! O sapato entrou!'), toque('eu', 42, 148, j, 'Esse sapato tem faro de gol!')); return toques;
 };
 
-const envelope = (q: Quadro, x: number, y: number, aberto: boolean): void => objeto(q, x, y, 22, aberto ? 20 : 14, (o) => { o.ret(0, 0, 22, aberto ? 20 : 14, 6); if (aberto) for (let i = 0; i < 5; i++) o.ret(3, 3 + i * 3, 16 - (i % 2) * 4, 1, 3); else { o.linha(0, 0, 11, 7, 4); o.linha(21, 0, 11, 7, 4); o.ret(16, 9, 4, 4, 16); } });
+export const envelope = (q: Quadro, x: number, y: number, aberto: boolean): void => objeto(q, x, y, 22, aberto ? 20 : 14, (o) => { o.ret(0, 0, 22, aberto ? 20 : 14, 6); if (aberto) for (let i = 0; i < 5; i++) o.ret(3, 3 + i * 3, 16 - (i % 2) * 4, 1, 3); else { o.linha(0, 0, 11, 7, 4); o.linha(21, 0, 11, 7, 4); o.ret(16, 9, 4, 4, 16); } });
 export const aCartaDoVizinho: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const depois = e.quando === 'depois'; const jose = { ...alguem('seu José, do portão', 71, false, 'polo'), oculos: false };
   parede(q, RODAPE, 'lisa', 28, 27); chao(q, RODAPE, 'ladrilho', 11, 12); objeto(q, 24, 52, 40, 72, (o) => { o.ret(0, 0, 40, 72, 12); o.ret(3, 3, 34, 69, 11); o.ret(8, 9, 24, 20, 12); o.ret(30, 38, 3, 4, 19); }); objeto(q, 134, 58, 34, 34, (o) => { o.ret(0, 0, 34, 34, 11); o.ret(3, 3, 28, 28, 1); o.ret(16, 3, 2, 28, 11); o.ret(3, 16, 28, 2, 11); o.ret(5, 5, 9, 9, 20); });

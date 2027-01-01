@@ -8,14 +8,14 @@ import { balao, escolar, naCadeira, patio } from './lugares.ts';
 import { calcadao } from './telhas.ts';
 import { adulto, alguem, balanco, gente, gota, sala, toque, type Cenario, type Encenada, type Toque } from './pecas.ts';
 
-const salao = (q: Quadro, e: Encenada): void => sala(q, { ...e, ctx: { ...e.ctx, nivel: 9, trailer: false } }, 0);
+export const salao = (q: Quadro, e: Encenada): void => sala(q, { ...e, ctx: { ...e.ctx, nivel: 9, trailer: false } }, 0);
 /** A mesa de toalha comprida, com a barra dourada. */
-const mesaNobre = (q: Quadro, x: number, y: number, w: number): void => objeto(q, x, y, w, 30, (o) => { o.ret(0, 0, w, 30, 6); for (let i = 6; i < w; i += 11) o.ret(i, 6, 2, 22, 5); o.ret(0, 4, w, 2, 19); o.ret(0, 28, w, 2, 19); });
-const garfo = (q: Quadro, x: number, y: number, h: number): void => { q.ret(x, y, 1, h, 3); q.ret(x - 1, y, 3, 1, 3); q.ret(x - 1, y - 3, 1, 3, 3); q.ret(x + 1, y - 3, 1, 3, 3); };
+export const mesaNobre = (q: Quadro, x: number, y: number, w: number): void => objeto(q, x, y, w, 30, (o) => { o.ret(0, 0, w, 30, 6); for (let i = 6; i < w; i += 11) o.ret(i, 6, 2, 22, 5); o.ret(0, 4, w, 2, 19); o.ret(0, 28, w, 2, 19); });
+export const garfo = (q: Quadro, x: number, y: number, h: number): void => { q.ret(x, y, 1, h, 3); q.ret(x - 1, y, 3, 1, 3); q.ret(x - 1, y - 3, 1, 3, 3); q.ret(x + 1, y - 3, 1, 3, 3); };
 const bola = (q: Quadro, x: number, y: number): void => { q.elipse(x, y, 4, 4, 0); q.elipse(x, y, 3, 3, 6); q.ret(x - 1, y - 1, 2, 2, 1); };
-const quepe = (q: Quadro, x: number, y: number): void => { q.ret(x - 11, y - 6, 22, 7, 0); q.ret(x - 10, y - 5, 20, 4, 2); q.ret(x - 10, y - 2, 20, 2, 19); q.ret(x - 12, y, 25, 2, 0); };
+export const quepe = (q: Quadro, x: number, y: number): void => { q.ret(x - 11, y - 6, 22, 7, 0); q.ret(x - 10, y - 5, 20, 4, 2); q.ret(x - 10, y - 2, 20, 2, 19); q.ret(x - 12, y, 25, 2, 0); };
 /** O carro comprido da família, de lado. Quem vai dentro aparece nas janelas, desenhado antes. */
-function carrao(q: Quadro, x: number, y: number, t: number, e: Encenada, mais: { dentro?: (o: Quadro) => void; anda?: boolean; porta?: boolean } = {}): void {
+export function carrao(q: Quadro, x: number, y: number, t: number, e: Encenada, mais: { dentro?: (o: Quadro) => void; anda?: boolean; porta?: boolean } = {}): void {
   const k = mais.anda && t % 4 > 1 ? -1 : 0;
   q.ret(x + 18, y - 20 + k, 62, 20, 0); q.ret(x + 20, y - 18 + k, 58, 18, 2); q.ret(x + 23, y - 15 + k, 24, 15, 27); q.ret(x + 51, y - 15 + k, 24, 15, 27);
   if (mais.dentro) ate(q, y + 1, mais.dentro);
@@ -30,8 +30,8 @@ function ate(q: Quadro, y: number, desenha: (o: Quadro) => void): void { const o
 const deGala = (a: Aparencia): Aparencia => ({ ...a, roupa: a.mulher ? 'gala' : 'terno' });
 const motorista = (): Aparencia => alguem('motorista da familia', 61, false, 'terno');
 const colega = (e: Encenada, n: number): Aparencia => escolar(alguem(`colega do pátio ${n}`, e.eu.idade, n % 2 === 0, 'escolar'), e);
-const mochila = (q: Quadro, x: number, y: number, cor = 16): void => objeto(q, x, y, 13, 18, (o) => { o.ret(0, 0, 13, 18, cor); o.ret(0, 0, 13, 5, 15); o.ret(3, 9, 7, 6, 15); });
-const tenis = (q: Quadro, x: number, y: number): void => objeto(q, x, y, 11, 6, (o) => { o.ret(0, 0, 5, 6, 27); o.ret(0, 2, 11, 3, 27); o.ret(0, 5, 11, 1, 6); });
+export const mochila = (q: Quadro, x: number, y: number, cor = 16): void => objeto(q, x, y, 13, 18, (o) => { o.ret(0, 0, 13, 18, cor); o.ret(0, 0, 13, 5, 15); o.ret(3, 9, 7, 6, 15); });
+export const tenis = (q: Quadro, x: number, y: number): void => objeto(q, x, y, 11, 6, (o) => { o.ret(0, 0, 5, 6, 27); o.ret(0, 2, 11, 3, 27); o.ret(0, 5, 11, 1, 6); });
 /** O jardim do palácio: a cerca-viva, a fonte e as janelas altas lá atrás. */
 export function jardim(q: Quadro, t: number): void {
   ceu(q, 92, t, false); objeto(q, 0, 44, 200, 48, (o) => { o.ret(0, 0, 200, 48, 20); o.ret(0, 0, 200, 4, 19); for (let i = 8; i < 200; i += 24) { o.ret(i, 10, 12, 26, 26); o.ret(i + 1, 11, 10, 12, 27); o.ret(i - 2, 36, 16, 2, 9); } });

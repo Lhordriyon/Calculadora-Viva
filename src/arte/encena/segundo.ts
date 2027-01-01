@@ -1,0 +1,31 @@
+/**
+ * O segundo momento de uma escolha: o primeiro desenho mostra o ato, e este mostra o que veio dele, com a página que vira no meio.
+ * Cada final tem o seu, tirado do texto do resultado. Quem não está aqui já se transforma na própria cena.
+ */
+import { LARGURA } from '../base.ts';
+import { Quadro, VAZIO } from '../quadro.ts';
+import { ato } from './atos.ts';
+import { DEPOIS1 } from './depois1.ts';
+import { DEPOIS2 } from './depois2.ts';
+import { DEPOIS3 } from './depois3.ts';
+import { DEPOIS4 } from './depois4.ts';
+import type { Passo } from './kit.ts';
+import type { Cenario } from './pecas.ts';
+
+const DEPOIS: Record<string, Record<string, Passo>> = { ...DEPOIS1, ...DEPOIS2, ...DEPOIS3, ...DEPOIS4 };
+/** Quatro segundos e pouco do ato, e a página vira em meio segundo. */
+export const VIRA = 34;
+const VIRADA = 5;
+export const segundoDe = (id: string, escolha: number, certo: boolean): Passo | undefined => DEPOIS[id]?.[`${escolha}${certo ? '' : 'x'}`];
+export const comSegundo = (id: string, cena: Cenario): Cenario => (DEPOIS[id] ? (q, e) => {
+  const passo = e.quando === 'depois' && e.t >= VIRA ? segundoDe(id, e.escolha, e.certo) : undefined;
+  if (!passo) return cena(q, e);
+  const e2 = { ...e, t: e.t - VIRA };
+  if (e2.t >= VIRADA) return ato(passo)(q, e2);
+  cena(q, e);
+  const nova = new Quadro(q.w, q.h, 9);
+  const partes = ato(passo)(nova, e2);
+  const ate = Math.round((LARGURA * (e2.t + 1)) / (VIRADA + 1));
+  for (let y = 0; y < q.h; y++) { for (let x = 0; x < ate; x++) { const cor = nova.ler(x, y); if (cor !== VAZIO) q.px(x, y, cor); } q.ret(ate, y, 2, 1, 6); q.px(ate + 2, y, 0); }
+  return partes;
+} : cena);

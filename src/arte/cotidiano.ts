@@ -1,3 +1,4 @@
+import { reservaDaFamilia } from '../motor/bolso.ts';
 import { RESERVA_QUE_SEGURA } from '../motor/regras.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { posar, type Juntas, type Pose } from './corpo.ts';
@@ -192,7 +193,7 @@ export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Apar
   for (const { id, ap: como } of gente) {
     const perdeu = vida.entidades[id]?.q['desempregado'];
     // O jornal dos classificados é do começo: quem está parado há anos já faz outra coisa da vida.
-    const parado = id !== 'eu' && perdeu !== undefined && vida.ano - perdeu.ano < 2 && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18 && (vida.entidades[id]!.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA;
+    const parado = id !== 'eu' && perdeu !== undefined && vida.ano - perdeu.ano < 2 && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18 && reservaDaFamilia(vida) < RESERVA_QUE_SEGURA;
     const ap = pesado || (id === 'eu' && (vida.entidades['eu']!.n['felicidade'] ?? 50) < 35) ? { ...como, triste: true } : como;
     const daEscolha = id === 'eu' && vida.idade % 3 !== 1 ? DA_ESCOLHA.filter(([m, , de, ate]) => (q[m]?.v ?? 0) > 0 && vida.idade >= de && vida.idade <= ate).map((x) => x[1]) : [];
     const lista = (daEscolha.length ? daEscolha : listaDa(ap.idade, rica)).filter((f) => !usadas.has(f));

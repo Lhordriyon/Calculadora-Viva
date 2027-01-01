@@ -7,7 +7,7 @@ import { Quadro } from '../quadro.ts';
 import { balao } from './lugares.ts';
 import { alguem, balanco, entre, gente, gota, toque, vai, type Cenario, type Toque } from './pecas.ts';
 
-const coroa = (q: Quadro, x: number, y: number): void => objeto(q, x - 10, y - 11, 21, 12, (o) => { o.ret(0, 6, 21, 6, 19); for (const i of [0, 5, 10, 15, 20]) { o.ret(Math.min(19, i), 1, 2, 6, 19); o.px(Math.min(20, i), 0, 20); } o.ret(0, 10, 21, 1, 18); for (const [i, c] of [[4, 27], [10, 16], [16, 27]] as const) o.ret(i, 7, 2, 2, c); });
+export const coroa = (q: Quadro, x: number, y: number): void => objeto(q, x - 10, y - 11, 21, 12, (o) => { o.ret(0, 6, 21, 6, 19); for (const i of [0, 5, 10, 15, 20]) { o.ret(Math.min(19, i), 1, 2, 6, 19); o.px(Math.min(20, i), 0, 20); } o.ret(0, 10, 21, 1, 18); for (const [i, c] of [[4, 27], [10, 16], [16, 27]] as const) o.ret(i, 7, 2, 2, c); });
 /** O salão do Palácio, com a sacada aberta para a multidão. */
 function salaoDaSacada(q: Quadro, t: number, festa: boolean): void {
   parede(q, RODAPE, 'lisa', 16, 15); for (const x of [14, 176]) q.ret(x, 20, 10, RODAPE - 20, 6);

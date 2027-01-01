@@ -1,5 +1,96 @@
 [
   {
+    "id": "o_cafe_dos_dezoito",
+    "encenada": true,
+    "idade": [18, 24],
+    "marco": true,
+    "ator": ["mae", "pai", "avo"],
+    "condicoes": {
+      "patrimonio": { "max": 20000000 },
+      "renda": { "max": 0 },
+      "classe_origem": { "min": 5 },
+      "semMarcas": ["cursando", "formado", "concurseiro", "profissional", "influencer"]
+    },
+    "texto": "{ator} pôs três coisas do lado da sua xícara: um crachá da fundação da família, um cheque em branco e a chave do carro com motorista. “Uma é sua. As outras voltam para a gaveta.” Lá fora, o jardineiro encostou a bicicleta no muro.",
+    "resumo": "escolheu por onde começar, com a mesa posta",
+    "trechos": {
+      "atras": [
+        { "se": { "marcas": ["principe"] }, "texto": "um guarda do Palácio de bicicleta atrás, sem fôlego e sem reverência" },
+        { "texto": "o segurança da família de bicicleta atrás, sem fôlego e de terno" }
+      ]
+    },
+    "escolhas": [
+      {
+        "texto": "O crachá da fundação",
+        "resumo": "começou carimbando papel na fundação da família",
+        "resultado": {
+          "texto": "Mesa ao lado da impressora, e o seu sobrenome na parede, em bronze. No primeiro mês, você carimbou trezentas bolsas de estudo. No segundo, parou para ler uma.",
+          "efeitos": { "emprego": "administrativo", "inteligencia": 1, "ator.vinculo": 3, "marcas": ["clt"] }
+        }
+      },
+      {
+        "texto": "O cheque em branco",
+        "resumo": "pegou o cheque em branco da família para abrir o próprio caminho",
+        "resultado": {
+          "texto": "Você escreveu trezentos mil e errou a vírgula duas vezes. {ator} assinou sem corrigir e destacou o canhoto. “Este fica comigo. Daqui a dois anos, você me conta aonde foi.”",
+          "efeitos": { "transferir": { "de": "ator", "para": "eu", "valor": 300000 }, "felicidade": 1, "agendar": [{ "evento": "o_canhoto_do_cheque", "em": [2, 2] }] }
+        }
+      },
+      {
+        "texto": "Nada disso: caixa do mercado, com outro sobrenome",
+        "resumo": "foi ser caixa de mercado sem contar o sobrenome",
+        "resultado": {
+          "texto": "No crachá, o sobrenome da sua avó. No terceiro mês, {ator} entrou na sua fila com um pão de queijo. Você passou no leitor: R$ 4,50. Ninguém disse nada. O troco foi contado duas vezes.",
+          "efeitos": { "emprego": "caixa", "felicidade": 2, "ator.confianca": 4, "marcas": ["clt"] }
+        }
+      },
+      {
+        "texto": "A bicicleta do jardineiro",
+        "resumo": "saiu para fazer entregas na bicicleta do jardineiro",
+        "resultado": {
+          "texto": "Chuva na cara, bag nas costas e {atras}. A primeira gorjeta foi de dois reais. Você não gastou: está na moldura, ao lado do retrato do bisavô.",
+          "efeitos": { "emprego": "entregador", "renda": { "definir": 32000 }, "saude": 2, "felicidade": 1, "marcas": ["entregador"], "eu.setor": { "definir": "transporte" } }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_canhoto_do_cheque",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": ["mae", "pai", "avo"],
+    "texto": "Dois anos depois, o mesmo café. {ator} tirou da bolsa o canhoto daquele cheque e o pôs ao lado da sua xícara. “Então? Aonde foi?”",
+    "resumo": "teve de contar aonde foi o dinheiro do cheque",
+    "escolhas": [
+      {
+        "texto": "Mostrar o caderno, gasto por gasto",
+        "resumo": "mostrou aonde foi cada real do cheque",
+        "resultado": {
+          "texto": "{ator} leu as vinte páginas e circulou um almoço de novecentos reais. “O resto está certo.” O canhoto foi para a carteira, atrás da foto em que você não tinha dente.",
+          "efeitos": { "ator.confianca": 8, "ator.vinculo": 3, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Devolver uma parte",
+        "resumo": "devolveu uma parte do cheque da família",
+        "condicoes": { "dinheiro": { "min": 30000 } },
+        "bloqueio": "não sobrou o bastante na conta",
+        "resultado": {
+          "texto": "Você preencheu outro cheque, o primeiro com o seu nome embaixo. {ator} nunca foi ao banco com ele. Está na parede do escritório, com moldura, sem fundo nenhum e com muito orgulho.",
+          "efeitos": { "transferir": { "de": "eu", "para": "ator", "valor": 30000 }, "ator.vinculo": 6, "felicidade": 2 }
+        }
+      },
+      {
+        "texto": "Dizer que não sabe",
+        "resumo": "não soube dizer aonde foi o dinheiro do cheque",
+        "resultado": {
+          "texto": "{ator} rasgou o canhoto em quatro, com calma. “Que o dinheiro ia embora eu já sabia. Queria saber se você ia ver por onde.” E passou a manteiga.",
+          "efeitos": { "ator.confianca": -8, "felicidade": -2, "inteligencia": 2 }
+        }
+      }
+    ]
+  },
+  {
     "id": "primeiro_emprego",
     "encenada": true,
     "idade": [18, 24],
@@ -7,6 +98,7 @@
     "condicoes": {
       "patrimonio": { "max": 20000000 },
       "renda": { "max": 0 },
+      "classe_origem": { "max": 4 },
       "semMarcas": ["cursando", "formado", "concurseiro", "profissional", "influencer"]
     },
     "texto": "Hora de arrumar trabalho. {mensagem_de} escreveu: \"{recado}\".",

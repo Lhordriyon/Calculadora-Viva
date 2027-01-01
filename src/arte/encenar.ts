@@ -12,6 +12,8 @@ import { boletimVolta, marquinha, pressao, vizinha } from './encena/respostas.ts
 import { aCataporaDaTurma, aFestaNaSala, oBancoDoRecreio, oOnibusDaEscola, osOculosSemLente } from './encena/recreio.ts';
 import { aCartaDoVizinho, aMusicaDaBaba, osCemCartoes, oSapatoPassaAdiante } from './encena/adiante.ts';
 import { aFotoDaFesta, botaoNaSamambaia, carreiraFutebol, donoDaVenda, naoAcreditaMais, oBoatoCresceu, oVideoQueViralizou, sateliteNaTv, vacinaNoPosto, voPartiu } from './encena/faltavam.ts';
+import { comSegundo } from './encena/segundo.ts';
+import { cafeDosDezoito, canhotoDoCheque } from './encena/cheque.ts';
 import { curso, primeiroEmprego } from './encena/curso.ts';
 import { enem, namoro, paiVolta, listaNoCelular } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
@@ -50,6 +52,8 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   o_que_voce_quer_da_vida: sonho,
   enem,
   primeiro_emprego: primeiroEmprego,
+  o_cafe_dos_dezoito: cafeDosDezoito,
+  o_canhoto_do_cheque: canhotoDoCheque,
   sucessao_coroa: aCoroaPergunta,
   a_terca_em_casa: tercaEmCasa,
   a_tv_foi_embora: aTvFoiEmbora,
@@ -169,5 +173,10 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
 };
 /** O storylet de uma entrada do livro: a ação do menu Agir vem com o prefixo dela. */
 /** O desenho de uma história, de uma travessura ou de uma ação do ano. */
-export const cenarioDe = (id: string): Cenario | undefined => CENARIOS[id] ?? ATOS[id];
+const PRONTOS = new Map<string, Cenario | undefined>();
+/** A cena da história, com o segundo momento de cada escolha. A mesma função a cada pedido: a tela compara. */
+export const cenarioDe = (id: string): Cenario | undefined => {
+  if (!PRONTOS.has(id)) { const cena = CENARIOS[id] ?? ATOS[id]; PRONTOS.set(id, cena && comSegundo(id, cena)); }
+  return PRONTOS.get(id);
+};
 export const idDaRef = (ref: string | undefined): string => (ref ?? '').replace(/^jogada:/, '');

@@ -11,8 +11,8 @@ import { calcadao } from './telhas.ts';
 import { adulto, alguem, balanco, cadeira, coracao, entre, gente, gota, sala, toque, vai, type Cenario, type Encenada, type Toque } from './pecas.ts';
 
 // ---- a árvore da calçada
-const canteiro = (q: Quadro, x: number): void => { q.ret(x - 15, 144, 30, 8, 1); q.ret(x - 14, 145, 28, 6, 12); for (let i = 0; i < 8; i++) q.px(x - 12 + i * 3, 146 + (i % 3), 11); };
-const muda = (q: Quadro, x: number, y: number, t: number): void => { const v = Math.round(Math.sin(t / 7)); q.ret(x, y - 13, 1, 13, 21); q.ret(x - 5 + v, y - 15, 5, 3, 23); q.ret(x + 1 + v, y - 18, 5, 3, 24); q.ret(x - 3 + v, y - 10, 3, 2, 22); };
+export const canteiro = (q: Quadro, x: number): void => { q.ret(x - 15, 144, 30, 8, 1); q.ret(x - 14, 145, 28, 6, 12); for (let i = 0; i < 8; i++) q.px(x - 12 + i * 3, 146 + (i % 3), 11); };
+export const muda = (q: Quadro, x: number, y: number, t: number): void => { const v = Math.round(Math.sin(t / 7)); q.ret(x, y - 13, 1, 13, 21); q.ret(x - 5 + v, y - 15, 5, 3, 23); q.ret(x + 1 + v, y - 18, 5, 3, 24); q.ret(x - 3 + v, y - 10, 3, 2, 22); };
 export const plantarArvore: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; calcadao(q, t); canteiro(q, 108);
   if (e.quando === 'antes') {
@@ -28,7 +28,7 @@ export const plantarArvore: Cenario = (q, e) => {
   const j = gente(q, e.eu, { bracos: [[-44, 60], [44, -60]], rosto: { vira: 2, olha: 0, expr: 'riso' } }, 66, 153); toques.push(toque('eu', 66, 153, j, 'Ela tem nome. Tem que falar com ela.'), toque('', 154, 151, jc, 'Bom dia! Carta para a senhora não tem.'), { x: 92, y: 104, w: 34, h: 46, fala: 'Plantada por mim. Não pise.' }); return toques;
 };
 /** A árvore crescida: o tronco da calçada até acima do telhado, e a sombra embaixo. */
-const grande = (q: Quadro, x: number, t: number, podada: boolean): void => {
+export const grande = (q: Quadro, x: number, t: number, podada: boolean): void => {
   q.trama(x - 62, 146, 124, 10, 2, 7); objeto(q, x - 8, 84, 17, 66, (o) => { o.ret(2, 0, 13, 66, 12); o.ret(3, 0, 4, 66, 11); o.ret(0, 60, 17, 6, 12); o.ret(6, 20, 4, 4, 1); });
   const g = Math.round(Math.sin(t / 9)); for (const [a, b, r, c] of [[-34, 70, 24, 21], [34, 72, 24, 21], [0, 58, 32, 21], [-26, 64, 20, 22], [22, 64, 21, 22], [-2, 52, 24, 22], [-14, 54, 11, 23], [18, 56, 10, 23]] as const) { if (podada && a === 34) continue; q.elipse(x + a + g, b, r, Math.round(r * 0.7), c); }
   for (let i = 0; i < 26; i++) { const a = x - 46 + Math.floor(sorte(i, 'fl') * 92); q.ret(a + g, 44 + Math.floor(sorte(i, 'fm') * 36), 3, 2, i % 3 ? 24 : 19); } for (let i = 0; i < 3; i++) { const v = (t + i * 23) % 70; q.ret(x - 30 + i * 28 + Math.round(Math.sin(v / 5) * 4), 78 + v, 2, 2, 19); }
@@ -46,7 +46,7 @@ export const aSombraDaArvore: Cenario = (q, e) => {
 // ---- a cápsula
 /** O quintal de cada casa: a cerca de tábua, ou o gramado do Palácio. */
 export const quintal = (q: Quadro, t: number, tarde = false, nivel = 3): void => { if (nivel >= 7) { jardim(q, t); return; } ceu(q, 100, t, false, tarde ? 'tarde' : 'claro'); casinha(q, 0, 106, 40, 20, 9, 16, false, 34); for (let x = 30; x < 200; x += 9) { q.ret(x, 80, 8, 28, 11); q.ret(x, 80, 1, 28, 12); q.ret(x + 2, 77, 4, 3, 11); } q.ret(30, 88, 170, 2, 12); q.ret(0, 106, q.w, 54, 23); for (let i = 0; i < 70; i++) q.ret(Math.floor(sorte(i, 'qx') * 200), 108 + Math.floor(sorte(i, 'qy') * 50), 1, 2, i % 3 ? 22 : 24); arvore(q, 176, 112, t, 'copa'); };
-const lata = (q: Quadro, x: number, y: number, aberta: boolean, velha = false): void => { objeto(q, x - 13, y - 13, 27, 14, (o) => { o.ret(0, 0, 27, 14, velha ? 12 : 26); o.ret(0, 3, 27, 7, velha ? 10 : 28); o.elipse(8, 6, 3, 2, 11); o.elipse(18, 6, 3, 2, 11); if (velha) for (let i = 0; i < 9; i++) o.px((i * 7) % 27, (i * 5) % 14, 12); }); if (!aberta) q.ret(x - 14, y - 16, 29, 4, velha ? 11 : 25); else q.ret(x + 17, y - 3, 22, 3, velha ? 11 : 25); };
+export const lata = (q: Quadro, x: number, y: number, aberta: boolean, velha = false): void => { objeto(q, x - 13, y - 13, 27, 14, (o) => { o.ret(0, 0, 27, 14, velha ? 12 : 26); o.ret(0, 3, 27, 7, velha ? 10 : 28); o.elipse(8, 6, 3, 2, 11); o.elipse(18, 6, 3, 2, 11); if (velha) for (let i = 0; i < 9; i++) o.px((i * 7) % 27, (i * 5) % 14, 12); }); if (!aberta) q.ret(x - 14, y - 16, 29, 4, velha ? 11 : 25); else q.ret(x + 17, y - 3, 22, 3, velha ? 11 : 25); };
 const buraco = (q: Quadro, x: number, y: number): void => { q.elipse(x, y, 20, 6, 1); q.elipse(x, y + 1, 18, 4, 0); q.elipse(x + 30, y - 1, 12, 6, 12); q.elipse(x + 30, y - 3, 8, 4, 11); };
 const pa = (q: Quadro, x: number, y: number, g: number): void => { const a = (g * Math.PI) / 180; const [dx, dy] = [Math.sin(a), Math.cos(a)]; for (const k of [0, 1]) q.linha(Math.round(x + k), y, Math.round(x + dx * 30 + k), Math.round(y + dy * 30), 11); const [px, py] = [Math.round(x + dx * 33), Math.round(y + dy * 33)]; q.ret(px - 4, py - 4, 9, 9, 1); q.ret(px - 3, py - 3, 7, 7, 4); q.ret(px - 3, py - 3, 7, 1, 6); };
 export const folha = (q: Quadro, x: number, y: number, n = 5): void => objeto(q, x, y, 20, 6 + n * 3, (o) => { o.ret(0, 0, 20, 6 + n * 3, 20); for (let i = 0; i < n; i++) o.ret(3, 4 + i * 3, 14 - ((i * 5) % 7), 1, 26); });
@@ -66,7 +66,7 @@ export const abrirACapsula: Cenario = (q, e) => {
 };
 
 // ---- a galinha
-function galinha(q: Quadro, x: number, y: number, t: number, pose: 'senta' | 'cisca' | 'galo' = 'senta', espelho = false): void {
+export function galinha(q: Quadro, x: number, y: number, t: number, pose: 'senta' | 'cisca' | 'galo' = 'senta', espelho = false): void {
   const galo = pose === 'galo'; const bica = pose === 'cisca' && t % 8 < 4; const canta = galo && t % 16 < 9;
   const o = new (q.constructor as new (w: number, h: number) => Quadro)(34, 40); const [c, l, s] = galo ? [11, 18, 12] : [6, 6, 5];
   o.elipse(14, 25, 10, 7, c); o.elipse(13, 24, 6, 4, s); for (let i = 0; i < (galo ? 5 : 3); i++) o.linha(5, 24 - i, 1, 15 - i * (galo ? 2 : 1), galo ? [21, 22, 16, 18, 25][i]! : s); o.ret(2, 15, 3, 9, galo ? 21 : c);
@@ -96,13 +96,13 @@ export const aGalinhaEOSindico: Cenario = (q, e) => {
 };
 
 // ---- a tesoura
-const emCasa = (q: Quadro): void => { parede(q, 116, 'azulejo', 28, 6); chao(q, 116, 'ladrilho', 6, 5); q.ret(0, 112, q.w, 4, 27); objeto(q, 126, 108, 46, 46, (o) => { o.ret(0, 0, 46, 10, 6); o.elipse(23, 4, 16, 3, 5); o.ret(18, 10, 10, 36, 6); o.ret(18, 10, 3, 36, 5); o.ret(21, 0, 4, 2, 3); }); };
+export const emCasa = (q: Quadro): void => { parede(q, 116, 'azulejo', 28, 6); chao(q, 116, 'ladrilho', 6, 5); q.ret(0, 112, q.w, 4, 27); objeto(q, 126, 108, 46, 46, (o) => { o.ret(0, 0, 46, 10, 6); o.elipse(23, 4, 16, 3, 5); o.ret(18, 10, 10, 36, 6); o.ret(18, 10, 3, 36, 5); o.ret(21, 0, 4, 2, 3); }); };
 /** O rosto de quem se olha, no espelho. */
-const noEspelho = (q: Quadro, a: Aparencia, pose: Parameters<typeof gente>[2], por?: (o: Quadro, x: number, y: number) => void): void => objeto(q, 124, 52, 50, 52, (o) => { o.ret(0, 0, 50, 52, 12); o.ret(3, 3, 44, 46, 27); o.linha(6, 20, 20, 6, 28); o.linha(6, 26, 26, 6, 28); objeto(o, 2, 2, 46, 48, (g) => { g.ret(0, 0, 46, 48, 27); g.linha(4, 18, 18, 4, 28); const j = gente(g, a, pose, 23, 68, false, 0); por?.(g, j.cabeca[0], j.cabeca[1]); }); });
+export const noEspelho = (q: Quadro, a: Aparencia, pose: Parameters<typeof gente>[2], por?: (o: Quadro, x: number, y: number) => void): void => objeto(q, 124, 52, 50, 52, (o) => { o.ret(0, 0, 50, 52, 12); o.ret(3, 3, 44, 46, 27); o.linha(6, 20, 20, 6, 28); o.linha(6, 26, 26, 6, 28); objeto(o, 2, 2, 46, 48, (g) => { g.ret(0, 0, 46, 48, 27); g.linha(4, 18, 18, 4, 28); const j = gente(g, a, pose, 23, 68, false, 0); por?.(g, j.cabeca[0], j.cabeca[1]); }); });
 const tesoura = (q: Quadro, x: number, y: number, t: number): void => { const a = t % 6 < 3 ? 3 : 1; q.linha(x, y, x + 9, y - 5 - a, 5); q.linha(x, y, x + 9, y - 5 + a, 5); q.elipse(x - 2, y + 2, 2, 2, 16); q.elipse(x - 3, y - 2, 2, 2, 16); };
 const comprido = (a: Aparencia): Aparencia => ({ ...a, cabelo: a.mulher ? 13 : 5 });
-const torta = (q: Quadro, x: number, y: number, c: number): void => { for (const [i, h] of [[-8, 1], [-6, 3], [-4, 1], [-2, 2], [0, 5], [2, 1], [4, 4], [6, 2]] as const) q.ret(x + i, y - 9, 2, h, c); };
-const CABELO = [1, 12, 11, 10, 19, 16, 4, 6]; const tom = (a: Aparencia): number => CABELO[a.corCabelo % 8] ?? 1;
+export const torta = (q: Quadro, x: number, y: number, c: number): void => { for (const [i, h] of [[-8, 1], [-6, 3], [-4, 1], [-2, 2], [0, 5], [2, 1], [4, 4], [6, 2]] as const) q.ret(x + i, y - 9, 2, h, c); };
+const CABELO = [1, 12, 11, 10, 19, 16, 4, 6]; export const tom = (a: Aparencia): number => CABELO[a.corCabelo % 8] ?? 1;
 const tufos = (q: Quadro, x: number, n: number, c: number): void => { for (let i = 0; i < n; i++) q.ret(x - 26 + ((i * 23) % 52), 148 + ((i * 7) % 9), 3 + (i % 2), 1, c); };
 export const cortarOProprioCabelo: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; emCasa(q); const antes = comprido(e.eu); const c = tom(e.eu);

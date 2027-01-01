@@ -114,7 +114,7 @@ export const festaTema: Cenario = (q, e) => {
   return toques;
 };
 
-function radio(q: Quadro, x: number, y: number, t: number, sem: boolean, toca: boolean): void {
+export function radio(q: Quadro, x: number, y: number, t: number, sem: boolean, toca: boolean): void {
   objeto(q, x - 18, y - 24, 36, 24, (o) => { o.ret(2, 0, 32, 24, 11); o.ret(0, 3, 36, 19, 11); o.ret(2, 20, 32, 2, 12); o.ret(4, 5, 17, 13, 13); for (let i = 5; i < 20; i += 2) o.ret(i, 6, 1, 11, 10); o.ret(23, 5, 10, 5, toca ? 20 : 9); o.ret(toca ? 25 + ((t >> 3) % 5) : 27, 5, 1, 5, 16); o.elipse(25, 15, 2, 2, 19); if (sem) { o.px(31, 15, 0); o.px(32, 15, 3); } else o.elipse(31, 15, 2, 2, 19); });
   if (toca) for (let i = 0; i < 3; i++) { const v = (t + i * 7) % 21; const nx = x - 12 + i * 11 + Math.round(Math.sin(v / 3) * 2); q.ret(nx, y - 30 - v, 2, 2, 0); q.ret(nx + 2, y - 35 - v, 1, 6, 0); q.ret(nx + 2, y - 35 - v, 3, 1, 0); }
 }

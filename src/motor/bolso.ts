@@ -6,7 +6,7 @@
  */
 import { empresasDe, investidoDe, parteNasEmpresas } from './campos.ts';
 import { formatarDinheiro } from './texto.ts';
-import type { EstadoVida } from './tipos.ts';
+import type { Entidade, EstadoVida } from './tipos.ts';
 
 export function naMao(e: EstadoVida): number {
   const eu = e.entidades['eu']!;
@@ -32,10 +32,32 @@ export function dinheiroDaFamilia(vida: EstadoVida): number | null {
   return quem.length ? quem.reduce((t, p) => t + (p!.n['dinheiro'] ?? 0), 0) : null;
 }
 
+/** O que entra em casa por ano: o de quem cria e está presente (sem mãe nem pai em casa, o da avó). É o que cai no dia da demissão. */
+export function rendaDaFamilia(vida: EstadoVida): number | null {
+  const em = (papeis: string[]): Entidade[] => papeis.map((p) => vida.entidades[p]).filter((p): p is Entidade => p !== undefined && p.vivo !== false && !p.q['rompido'] && !p.q['ausente']);
+  const pais = em(['mae', 'pai']);
+  const quem = pais.length ? pais : em(['avo']);
+  return quem.length ? quem.reduce((t, p) => t + (p.n['renda'] ?? 0), 0) : null;
+}
+
+/**
+ * Do que a família tinha quando você nasceu, a parte que era a casa: não se gasta no mercado. Quem tinha pouco morava de
+ * aluguel ou de favor; quem tinha muito tinha mais que a casa.
+ */
+export function casaDaFamilia(vida: EstadoVida): number {
+  const tinha = vida.entidades['eu']?.n['riqueza_origem'] ?? 0;
+  const tem = Math.max(0, dinheiroDaFamilia(vida) ?? 0);
+  return tinha < 35_000 ? 0 : Math.min(tem, tinha * 0.8, 400_000 + tinha * 0.05);
+}
+
+/** O que a família tem guardado, fora a casa: é daqui que sai o mês sem salário. */
+export const reservaDaFamilia = (vida: EstadoVida): number => Math.max(0, (dinheiroDaFamilia(vida) ?? 0) - casaDaFamilia(vida));
+
 /** O aperto que se vê na casa de quem ainda mora com a família: quem perdeu o emprego e quanto sobrou. */
 export function apertoDaFamilia(vida: EstadoVida): 0 | 1 | 2 {
   const tem = dinheiroDaFamilia(vida);
   if (vida.idade >= 18 || tem === null) return 0;
   const parado = ['mae', 'pai'].some((k) => { const p = vida.entidades[k]; return p && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && (p.q['desempregado'].idade ?? 0) > 0; });
-  return tem < 300 || (parado && tem < 1500) ? 2 : tem < 1500 || (parado && tem < 30000) ? 1 : 0;
+  const guardado = reservaDaFamilia(vida);
+  return tem < 300 || (parado && guardado < 1500) ? 2 : tem < 1500 || (parado && guardado < 30000) ? 1 : 0;
 }

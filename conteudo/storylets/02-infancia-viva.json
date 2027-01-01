@@ -36,7 +36,8 @@
     "condicoes": {"marcas": ["lista_desenhada"], "mae.vivo": true},
     "trechos": {
       "geladeira": [
-        { "se": { "mae.dinheiro": { "min": 200000 } }, "texto": "a casa inteira folgou no feriado: na geladeira, água e um limão" },
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "a casa inteira folgou no feriado: na geladeira, água e um limão" },
+        { "se": { "classe_origem": { "min": 2 } }, "texto": "sem ela ninguém fez a feira: na geladeira, água e um limão" },
         { "texto": "a geladeira só tem água e um limão" }
       ]
     },

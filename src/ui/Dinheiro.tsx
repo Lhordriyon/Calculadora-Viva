@@ -15,7 +15,7 @@ import { custoDaReforma, custoDeAbrir, NOME_DA_AREA } from '../motor/frente-oper
 import { AREAS_DA_OBRA } from '../motor/constantes.ts';
 import type { AreaDaObra } from '../motor/esquema.ts';
 import { CamadasDaEmpresa, EstruturaDoGrupo, OsMaisRicos } from './Grupo.tsx';
-import { naMao } from '../motor/bolso.ts';
+import { casaDaFamilia, naMao, rendaDaFamilia, reservaDaFamilia } from '../motor/bolso.ts';
 import { donaDe, bensDe, credorDe, devedorDe, empresasDe, investidoDe, parteEfetiva, parteNaEmpresa, patrimonioTotal, promissoriasDe, quemE, titulosDe } from '../motor/campos.ts';
 import { motivoParaNaoOperar, NOMES_PADRAO, perfilDe, type Operacao } from '../motor/carteira.ts';
 import { ATIVOS, PADROES, PERFIS, RETIRADAS, type Ativo, type Padrao, type Perfil } from '../motor/constantes.ts';
@@ -1297,6 +1297,20 @@ function SeuLugar({ vida, conteudo }: { vida: EstadoVida; conteudo: Conteudo }) 
   );
 }
 
+/** O dinheiro de quem cria, separado: o que entra no mês, o que está guardado e a casa, que não se gasta no mercado. */
+function DaFamilia({ vida }: { vida: EstadoVida }) {
+  const renda = rendaDaFamilia(vida);
+  if (vida.idade >= 18 || renda === null) return null;
+  const casa = casaDaFamilia(vida);
+  const parado = ['mae', 'pai'].map((p) => vida.entidades[p]).filter((p) => p && p.vivo !== false && !p.q['ausente'] && p.q['desempregado']);
+  return (
+    <p class="meta">
+      A sua família: entram <b>{formatarDinheiro(renda / 12)}</b> por mês{parado.length ? `, com ${parado.map((p) => p!.nome).join(' e ')} sem emprego` : ''} · guardados <b>{formatarDinheiro(reservaDaFamilia(vida))}</b>
+      {casa > 0 ? ` · a casa vale ${formatarDinheiro(casa)}` : ''}
+    </p>
+  );
+}
+
 export function Dinheiro({ iniciarEmpresas, aoHorizonte, aoExpansao, vida, conteudo, aoOperar, aoFechar }: Props) {
   const temEmpresa = empresasDe(vida).length > 0;
   const areas = vida.idade >= 18 || temEmpresa ? ['Pessoal', 'Empresas', 'Investir', 'Bens'] : ['Pessoal', 'Investir'];
@@ -1316,6 +1330,7 @@ export function Dinheiro({ iniciarEmpresas, aoHorizonte, aoExpansao, vida, conte
           {divida >= 1 ? ` · dívida ${formatarDinheiro(divida)}` : ''}
           {eu.q['nome_sujo'] ? ' · nome sujo' : ''}
         </p>
+        <DaFamilia vida={vida} />
         <SeuLugar vida={vida} conteudo={conteudo} />
         <Extrato vida={vida} />
         <Dividas vida={vida} conteudo={conteudo} aoOperar={aoOperar} />

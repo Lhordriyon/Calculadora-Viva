@@ -1167,4 +1167,6 @@ export const VIVE_DE_RENDA = 5_000_000;
 export const IDADE_DO_NOTICIARIO = 13;
 
 /** O guardado com que a demissão de quem cria não aperta a casa: acima disso, não vira cena de aperto. */
-export const RESERVA_QUE_SEGURA = 300_000;
+export const RESERVA_QUE_SEGURA = 60_000;
+/** Do salário que sumiu, quanto sai do que estava guardado (o resto a casa corta). */
+export const DO_SALARIO_PERDIDO = 0.4;

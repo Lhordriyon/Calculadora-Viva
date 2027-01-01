@@ -12,13 +12,13 @@ import { adulto, alguem, balanco, cadeira, caramelo, coracao, entre, gente, gota
 
 export type Pose = Parameters<typeof gente>[2];
 /** A cena de um ato só: `p` põe alguém de pé, `s` senta, e o toque vai junto. */
-export interface Palco { q: Quadro; e: Encenada; t: number; p: (papel: string, a: Aparencia, pose: Pose, x: number, y: number, fala: string) => ReturnType<typeof gente>; s: (papel: string, a: Aparencia, pose: Pose, x: number, y: number, fala: string, alto?: number) => ReturnType<typeof gente>; toca: (x: number, y: number, w: number, h: number, fala: string) => void }
+export interface Palco { q: Quadro; e: Encenada; t: number; p: (papel: string, a: Aparencia, pose: Pose, x: number, y: number, fala: string) => ReturnType<typeof gente>; s: (papel: string, a: Aparencia, pose: Pose, x: number, y: number, fala: string, alto?: number) => ReturnType<typeof gente>; toca: (x: number, y: number, w: number, h: number, fala: string) => void; toques: (papel: string, x: number, y: number, w: number, h: number, fala: string) => void }
 /** Quem está de luto chora em casa; na quadra que escolheu, joga. */
 const semLuto = (e: Encenada): Encenada => (e.eu.estado === 'luto' ? { ...e, eu: { ...e.eu, estado: 'saudavel', roupa: e.eu.roupa === 'luto' ? 'camiseta' : e.eu.roupa } } : e);
 export const ato = (f: (c: Palco) => void): Cenario => (q, e0) => {
   const e = semLuto(e0);
   const toques: Toque[] = [];
-  f({ q, e, t: e.t, p: (papel, a, pose, x, y, fala) => { const j = gente(q, a, pose, x, y); toques.push(toque(papel, x, y, j, fala)); return j; }, s: (papel, a, pose, x, y, fala, alto = 13) => { const j = naCadeira(q, a, x, y, pose, alto); toques.push(toque(papel, x, y, j, fala)); return j; }, toca: (x, y, w, h, fala) => toques.push({ x, y, w, h, fala }) });
+  f({ q, e, t: e.t, p: (papel, a, pose, x, y, fala) => { const j = gente(q, a, pose, x, y); toques.push(toque(papel, x, y, j, fala || undefined)); return j; }, s: (papel, a, pose, x, y, fala, alto = 13) => { const j = naCadeira(q, a, x, y, pose, alto); toques.push(toque(papel, x, y, j, fala || undefined)); return j; }, toca: (x, y, w, h, fala) => toques.push({ x, y, w, h, fala }), toques: (quem, x, y, w, h, fala) => toques.push({ x, y, w, h, quem, ...(fala ? { fala } : {}) }) });
   return toques;
 };
 export const tem = (e: Encenada, r: RegExp): boolean => r.test(e.texto ?? '');

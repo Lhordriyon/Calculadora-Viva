@@ -62,7 +62,7 @@ export const pularACatraca: Cenario = (q, e) => {
 };
 
 const fiscal = (): Aparencia => ({ ...cobrador(), idade: 46, roupa: 'policia' });
-function pontoDeOnibus(q: Quadro, t: number): void {
+export function pontoDeOnibus(q: Quadro, t: number): void {
   calcadao(q, t); carro(q, 210 - ((t * 2) % 300), 158, 27, 26, true, 'carro');
   objeto(q, 20, 62, 74, 66, (o) => { o.ret(0, 0, 74, 6, 26); o.ret(0, 6, 74, 2, 25); o.ret(3, 8, 3, 58, 3); o.ret(68, 8, 3, 58, 3); o.ret(8, 10, 58, 34, 28); o.linha(12, 40, 30, 12, 6); o.linha(17, 40, 35, 12, 6); o.ret(8, 50, 58, 4, 11); o.ret(8, 54, 58, 1, 12); o.ret(12, 55, 3, 11, 3); o.ret(59, 55, 3, 11, 3); });
   objeto(q, 104, 62, 16, 18, (o) => { o.ret(0, 0, 16, 18, 26); o.ret(3, 3, 10, 7, 6); o.ret(4, 4, 8, 3, 28); o.ret(4, 11, 2, 2, 1); o.ret(10, 11, 2, 2, 1); }); q.ret(111, 80, 2, 52, 3);
@@ -86,12 +86,12 @@ export const oCobradorLembra: Cenario = (q, e) => {
 
 // ---- a venda do bairro
 const dono = (_: Encenada, mais = 0): Aparencia => ({ ...alguem('dono da venda', 58 + mais, false, 'polo'), tinta: [27, 26] as const, oculos: mais > 0, barba: 3 });
-function venda(q: Quadro): void {
+export function venda(q: Quadro): void {
   parede(q, 116, 'lisa', 20, 9); chao(q, 116, 'ladrilho', 16, 15);
   for (const y of [70, 94]) { q.ret(22, y, 156, 3, 11); q.ret(22, y + 3, 156, 1, 12); }
   for (let i = 0; i < 17; i++) { const y = i % 2 ? 70 : 94; const x = 26 + (i >> 1) * 18; const c = [16, 27, 23, 18, 31, 21, 19, 6][i % 8]!; objeto(q, x, y - 13, 10, 13, (o) => { o.ret(0, 0, 10, 13, c); o.ret(0, 4, 10, 4, 6); o.ret(2, 5, 6, 1, 1); }); }
 }
-function balcao(q: Quadro, x: number, w: number): void { objeto(q, x, 118, w, 40, (o) => { o.ret(0, 0, w, 5, 10); o.ret(0, 5, w, 2, 12); o.ret(2, 7, w - 4, 33, 11); for (let i = 8; i < w - 6; i += 14) o.ret(i, 10, 1, 28, 12); }); }
+export function balcao(q: Quadro, x: number, w: number): void { objeto(q, x, 118, w, 40, (o) => { o.ret(0, 0, w, 5, 10); o.ret(0, 5, w, 2, 12); o.ret(2, 7, w - 4, 33, 11); for (let i = 8; i < w - 6; i += 14) o.ret(i, 10, 1, 28, 12); }); }
 const balanca = (q: Quadro, x: number, y: number, t: number): void => { q.ret(x - 8, y - 3, 17, 3, 3); q.ret(x - 1, y - 16, 3, 13, 4); q.linha(x - 11, y - 15 + balanco(t, 4), x + 11, y - 15 - balanco(t, 4), 1); q.elipse(x - 11, y - 11 + balanco(t, 4), 5, 2, 19); q.ret(x - 14, y - 16 + balanco(t, 4), 7, 4, 6); q.elipse(x + 11, y - 11 - balanco(t, 4), 5, 2, 19); q.ret(x + 9, y - 15 - balanco(t, 4), 5, 4, 2); };
 const caderno = (q: Quadro, x: number, y: number, linhas: readonly (readonly [string, boolean])[]): void => objeto(q, x, y, 56, 14 + linhas.length * 11, (o) => { const h = 14 + linhas.length * 11; o.ret(0, 0, 56, h, 20); o.ret(0, 0, 5, h, 16); escrever(o, 12, 4, 'FIADO', 16); linhas.forEach(([s, riscado], i) => { escrever(o, 9, 14 + i * 11, s, 26); o.ret(8, 21 + i * 11, 44, 1, 9); if (riscado) o.ret(8, 16 + i * 11, 42, 2, 16); }); });
 export const levarDaVenda: Cenario = (q, e) => {
@@ -130,7 +130,7 @@ export const oDonoDaquelaVenda: Cenario = (q, e) => {
 };
 
 // ---- o papagaio da avó
-function papagaio(q: Quadro, x: number, y: number, t: number, fala: boolean, coberto = false): void {
+export function papagaio(q: Quadro, x: number, y: number, t: number, fala: boolean, coberto = false): void {
   q.ret(x - 1, y - 40, 2, 8, 3); q.ret(x - 1, y, 2, 1, 3);
   objeto(q, x - 16, y - 34, 32, 36, (o) => {
     if (coberto) { o.ret(0, 0, 32, 36, 6); for (let i = 0; i < 4; i++) { o.ret(i * 8 + 2, 0, 3, 36, 27); o.ret(0, i * 9 + 3, 32, 2, 27); } return; }
@@ -139,7 +139,7 @@ function papagaio(q: Quadro, x: number, y: number, t: number, fala: boolean, cob
     for (let i = 0; i < 32; i += 5) o.ret(i, 0, 1, 34, 3); o.ret(0, 33, 32, 3, 12); o.ret(0, 0, 32, 2, 12);
   });
 }
-function salaDaAvo(q: Quadro, e: Encenada): void { sala(q, { ...e, ctx: { ...e.ctx, trailer: false } }, 0); objeto(q, 26, 60, 24, 18, (o) => { o.ret(0, 0, 24, 18, 12); o.ret(2, 2, 20, 14, 28); o.elipse(12, 9, 5, 5, 8); o.ret(7, 13, 10, 3, 16); }); }
+export function salaDaAvo(q: Quadro, e: Encenada): void { sala(q, { ...e, ctx: { ...e.ctx, trailer: false } }, 0); objeto(q, 26, 60, 24, 18, (o) => { o.ret(0, 0, 24, 18, 12); o.ret(2, 2, 20, 14, 28); o.elipse(12, 9, 5, 5, 8); o.ret(7, 13, 10, 3, 16); }); }
 export const palavraoNoPapagaio: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = avoDe(e); salaDaAvo(q, e);
   if (e.quando === 'antes') {
@@ -166,8 +166,8 @@ export const oPapagaioFala: Cenario = (q, e) => {
 
 // ---- o trote
 export const fone = (q: Quadro, x: number, y: number): void => { q.ret(x - 2, y - 7, 4, 15, 15); q.ret(x - 3, y - 8, 6, 4, 16); q.ret(x - 3, y + 5, 6, 4, 16); };
-const aparelho = (q: Quadro, x: number, y: number, t: number, toca: boolean): void => { const s = toca && t % 4 < 2 ? 1 : 0; objeto(q, x - 12 + s, y - 12, 24, 13, (o) => { o.ret(2, 2, 20, 11, 16); o.ret(0, 9, 24, 4, 15); o.elipse(12, 7, 4, 4, 6); o.elipse(12, 7, 1, 1, 16); }); if (toca) { q.linha(x - 17, y - 12, x - 14, y - 9, 16); q.linha(x + 17, y - 12, x + 14, y - 9, 16); fone(q, x + s, y - 13); } };
-const mesinha = (q: Quadro, x: number): void => objeto(q, x - 15, 130, 30, 24, (o) => { o.ret(0, 0, 30, 4, 10); o.ret(0, 3, 30, 1, 12); o.ret(3, 4, 3, 20, 12); o.ret(24, 4, 3, 20, 12); });
+export const aparelho = (q: Quadro, x: number, y: number, t: number, toca: boolean): void => { const s = toca && t % 4 < 2 ? 1 : 0; objeto(q, x - 12 + s, y - 12, 24, 13, (o) => { o.ret(2, 2, 20, 11, 16); o.ret(0, 9, 24, 4, 15); o.elipse(12, 7, 4, 4, 6); o.elipse(12, 7, 1, 1, 16); }); if (toca) { q.linha(x - 17, y - 12, x - 14, y - 9, 16); q.linha(x + 17, y - 12, x + 14, y - 9, 16); fone(q, x + s, y - 13); } };
+export const mesinha = (q: Quadro, x: number): void => objeto(q, x - 15, 130, 30, 24, (o) => { o.ret(0, 0, 30, 4, 10); o.ret(0, 3, 30, 1, 12); o.ret(3, 4, 3, 20, 12); o.ret(24, 4, 3, 20, 12); });
 const chuvaNaJanela = (q: Quadro, e: Encenada): void => { janela(q, 30, 56, 48, 36, 4, e.t, 20, (o) => { o.ret(0, 0, 48, 36, 4); o.ret(0, 26, 48, 10, 3); for (let i = 0; i < 16; i++) { const y = (i * 13 + e.t * 3) % 40; o.linha((i * 17) % 48, y, ((i * 17) % 48) - 2, y + 4, 28); } }); };
 const senhoraDoTrote = (): Aparencia => ({ ...alguem('senhora do trote', 72, true, 'florido'), oculos: true });
 export const troteNoTelefone: Cenario = (q, e) => {
