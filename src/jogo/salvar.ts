@@ -6,6 +6,7 @@
  * de segurança (CHAVE_COPIA): se o principal estragar, o jogo volta para ela.
  * O mesmo texto sai e entra pelo menu (exportar e importar).
  */
+import { cobrarContasAntigas } from '../motor/contas-antigas.ts';
 import * as z from 'zod/mini';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { EstadoVida, MemoriaJogador } from '../motor/tipos.ts';
@@ -405,6 +406,24 @@ export function gravarJa(): void {
   salvar(save);
 }
 
+/** O teto do save (letras): acima dele, as contas antigas do livro fecham antes da próxima gravação. O limite é 800 KB. */
+export const TETO_DO_SAVE = 720 * 1024;
+/** Quantos anos velhos fecham de cada vez. */
+const ANOS_POR_COBRANCA = 10;
+let gravado = 0;
+
+/**
+ * Se a última gravação passou do teto, fecha as contas mais antigas do livro (motor/contas-antigas.ts). Nada do que
+ * causou alguma coisa sai; a soma de cada campo é a mesma. Devolve o save a usar e quantas entradas o livro encurtou.
+ */
+export function cobrarSeEncheu(save: Save, tamanho: number = gravado): { save: Save; encurtou: number } {
+  if (!save.vida || tamanho <= TETO_DO_SAVE) return { save, encurtou: 0 };
+  const { vida, cobranca } = cobrarContasAntigas(save.vida, ANOS_POR_COBRANCA);
+  if (!cobranca) return { save, encurtou: 0 };
+  const encurtou = save.vida.historico.length - vida.historico.length;
+  return { save: { ...save, vida, ...(save.regua ? { regua: { ...save.regua, ate: Math.max(0, save.regua.ate - encurtou) } } : {}) }, encurtou };
+}
+
 let aoNaoGravar: (() => void) | null = null;
 
 /** Quem quer saber quando o save não gravou (a interface avisa quem joga; null desliga). */
@@ -419,19 +438,24 @@ export function avisarSeNaoGravar(fn: (() => void) | null): void {
  */
 export function salvar(save: Save): boolean {
   const ls = globalThis.localStorage;
+  const gravar = (s: Save): void => {
+    const texto = escreverSave(s);
+    gravado = texto.length;
+    ls.setItem(CHAVE_SAVE, texto);
+  };
   const tentativas: (() => void)[] = [
-    () => ls.setItem(CHAVE_SAVE, escreverSave(save)),
+    () => gravar(save),
     () => {
       ls.removeItem(CHAVE_DA_OBSERVACAO);
-      ls.setItem(CHAVE_SAVE, escreverSave(save));
+      gravar(save);
     },
     () => {
       ls.removeItem(CHAVE_COPIA);
-      ls.setItem(CHAVE_SAVE, escreverSave(save));
+      gravar(save);
     },
     () => {
       const { gravacao: _semOCaminho, ...semGravacao } = save;
-      ls.setItem(CHAVE_SAVE, escreverSave(semGravacao));
+      gravar(semGravacao);
     },
   ];
   if (ls) {

@@ -4,7 +4,7 @@ import type { Retorno } from '../motor/tipos.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
 import { doTempo } from '../motor/tempo.ts';
-import { avisarSeNaoGravar, carregar, confirmarAbertura, escreverSave, gravarJa, salvarDepois, type Save } from '../jogo/salvar.ts';
+import { avisarSeNaoGravar, carregar, confirmarAbertura, escreverSave, gravarJa, cobrarSeEncheu, salvarDepois, type Save } from '../jogo/salvar.ts';
 import { copiarVida } from '../motor/livro.ts';
 import type { Verbo } from '../motor/constantes.ts';
 import { motivoParaNaoOperar, operar, type Operacao } from '../motor/carteira.ts';
@@ -210,8 +210,11 @@ export function App() {
         setMomentos((fila) => [...fila, ...chegou.slice(0, 2)]);
       }
     }
-    salvarDepois(novo);
-    setSave(novo);
+    // O save encheu: as contas antigas fecham agora, e a vida da tela e a gravada continuam a mesma.
+    const { save: cabe, encurtou } = cobrarSeEncheu(novo);
+    vistas.current = Math.max(0, vistas.current - encurtou);
+    salvarDepois(cabe);
+    setSave(cabe);
   }
 
   /**
