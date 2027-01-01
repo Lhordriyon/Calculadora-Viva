@@ -365,10 +365,11 @@
   },
   {
     "id": "enem",
+    "encenada": true,
     "idade": [17, 18],
     "marco": true,
     "condicoes": { "semMarcas": ["cursando", "formado"] },
-    "texto": "Chegou o ENEM: [dois domingos, um cartão-resposta|dois domingos, uma caneta preta|cinco horas por dia, dois domingos seguidos] e uma redação sobre um tema que [ninguém previu|todo mundo previu errado|virou meme na mesma tarde].",
+    "texto": "Chegou o ENEM: dois domingos e uma redação sobre um tema que [ninguém previu|todo mundo previu errado|virou meme na mesma tarde].",
     "resumo": "fez o ENEM",
     "trechos": {
       "geladeira": [
@@ -384,7 +385,7 @@
     },
     "escolhas": [
       {
-        "texto": "Estudar de madrugada por meses",
+        "texto": "Estudar de madrugada",
         "resumo": "estudou de madrugada para o ENEM",
         "efeitos": { "inteligencia": 4, "saude": -2 },
         "teste": { "atributo": "inteligencia", "dificuldade": 52 },
@@ -415,7 +416,7 @@
         }
       },
       {
-        "texto": "Pular o ENEM e ir trabalhar",
+        "texto": "Pular e ir trabalhar",
         "resumo": "trocou o ENEM por um trabalho de diária",
         "resultado": {
           "texto": "Enquanto a turma fazia a prova, você descarregava caminhão e recebia por diária. Os dois lados se acharam espertos.",
@@ -423,7 +424,7 @@
         }
       },
       {
-        "texto": "Faculdade particular, paga pela família",
+        "texto": "Faculdade particular",
         "resumo": "foi para uma faculdade particular paga pela família",
         "condicoes": { "eu.renda_da_casa": { "min": 90000 } },
         "bloqueio": "a mensalidade não cabe no orçamento de casa",

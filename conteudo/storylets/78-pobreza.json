@@ -1,6 +1,7 @@
 [
   {
     "id": "ja_comi",
+    "encenada": true,
     "onde": "qualquer",
     "idade": [
       6,
@@ -136,6 +137,7 @@
   },
   {
     "id": "o_fiado_no_caderno",
+    "encenada": true,
     "onde": "qualquer",
     "idade": [
       7,
@@ -245,6 +247,7 @@
   },
   {
     "id": "o_sapato_do_ano_que_vem",
+    "encenada": true,
     "onde": "qualquer",
     "idade": [
       7,
@@ -607,7 +610,8 @@
     ]
   },
   {
-    "id": "a_noite_da_vela", "vence": 1,
+    "id": "a_noite_da_vela",
+    "encenada": true, "vence": 1,
     "perto": true,
     "onde": "qualquer",
     "tipo": "npc",

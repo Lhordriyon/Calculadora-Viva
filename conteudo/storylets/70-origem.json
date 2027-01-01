@@ -448,6 +448,7 @@
   },
   {
     "id": "separacao_dos_pais",
+    "encenada": true,
     "idade": [5, 17],
     "condicoes": {
       "familia": "conflituosa",

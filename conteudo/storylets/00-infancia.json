@@ -1,6 +1,7 @@
 [
   {
     "id": "primeira_palavra",
+    "encenada": true,
     "onde": "qualquer",
     "idade": [1, 1],
     "peso": 1.4,
@@ -56,6 +57,7 @@
   },
   {
     "id": "creche_ou_vo",
+    "encenada": true,
     "idade": [1, 2],
     "peso": 1,
     "condicoes": { "mae.vivo": true },
@@ -83,7 +85,7 @@
     "resumo": "fez a família inteira refazer a rotina",
     "escolhas": [
       {
-        "texto": "A creche pública do bairro",
+        "texto": "A creche do bairro",
         "resumo": "foi para a creche pública ainda bebê",
         "resultado": {
           "texto": "Na creche, você pegou todas as gripes do bairro e aprendeu a dividir o brinquedo, nessa ordem.",
@@ -101,7 +103,7 @@
         }
       },
       {
-        "texto": "Uma babá em tempo integral",
+        "texto": "Uma babá",
         "resumo": "foi {criado|criada} por uma babá",
         "condicoes": { "classe_origem": { "min": 4 } },
         "bloqueio": "babá é coisa de quem pode",
@@ -111,7 +113,7 @@
         }
       },
       {
-        "texto": "{mae} larga o emprego para ficar com você",
+        "texto": "{mae} larga o emprego",
         "resumo": "ganhou a mãe em casa o dia inteiro",
         "condicoes": { "mae.renda": { "min": 1 } },
         "bloqueio": "{mae} não tem emprego para largar",
@@ -124,6 +126,7 @@
   },
   {
     "id": "festa_tema",
+    "encenada": true,
     "idade": [3, 5],
     "peso": 1.1,
     "trechos": {
@@ -189,6 +192,7 @@
   },
   {
     "id": "primeiro_dia_escola",
+    "encenada": true,
     "idade": [5, 6],
     "marco": true,
     "condicoes": { "amigo.vivo": true },
@@ -238,6 +242,7 @@
   },
   {
     "id": "cachorro_caramelo",
+    "encenada": true,
     "idade": [5, 11],
     "peso": 24,
     "texto": "Um vira-lata caramelo te seguiu da padaria até o portão. Sentou ali, com cara de quem já mora na casa e só esqueceu a chave.",
@@ -361,6 +366,7 @@
   },
   {
     "id": "esporte_depois_da_aula",
+    "encenada": true,
     "idade": [7, 10],
     "peso": 4,
     "texto": "[Hora de escolher|{quem_quer} quer que você escolha|A escola mandou um bilhete para você escolher] uma atividade para depois da aula. Tem escolinha de futebol no bairro, natação no clube e, claro, a tela do celular.",
@@ -473,6 +479,7 @@
   },
   {
     "id": "bullying_recreio",
+    "encenada": true,
     "idade": [8, 12],
     "peso": 4.2,
     "condicoes": { "marcas": ["amigo_de_infancia"], "amigo.vivo": true },

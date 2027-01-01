@@ -478,6 +478,8 @@ export const Storylet = z
     desde: z.number().int().min(1820).max(2100).optional(),
     /** Onde a cena se passa, para o desenho, quando as palavras do texto não bastam. */
     palco: z.enum(PALCOS).optional(),
+    /** Tem desenho próprio do ato e da consequência (src/arte/encenar.ts; um teste confere as duas listas). Na infância, ela vem antes. */
+    encenada: z.boolean().optional(),
     /** Jogadas: a ação livre do menu Agir (I-540), pelo jeito dela. Toda ação livre agenda a consequência que volta anos depois. */
     livre: z.enum(JEITOS_LIVRES).optional(),
     /** Papéis que podem ocupar {ator}: quem age (npc) ou de quem se trata; ou os países de fora (todos do mesmo tipo). */

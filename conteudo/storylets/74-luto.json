@@ -1,6 +1,7 @@
 [
   {
     "id": "luto_cedo",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "ator": ["mae", "pai", "avo", "irmao"],

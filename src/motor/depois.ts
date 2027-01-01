@@ -43,7 +43,7 @@ function doCurso(e: EstadoVida, c: Conteudo, curso: string, medicina: boolean): 
 
 function daProfissao(e: EstadoVida, def: DefCarreira, comeca: number, chega: number): string {
   const nome = noGenero(def.nome, e.entidades['eu']!.genero);
-  return `${nome.charAt(0).toUpperCase()}${nome.slice(1)} costuma ganhar de ${porMes(comeca)} a ${porMes(chega)} por mês`;
+  return `${nome.charAt(0).toUpperCase()}${nome.slice(1)}: de ${porMes(comeca)} a ${porMes(chega)} por mês`;
 }
 
 /** O curso técnico marca a prova do fim, e é ela que dá a vaga. */

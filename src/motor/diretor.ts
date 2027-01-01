@@ -413,7 +413,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //      A continuação do que quem joga escolheu espera por ela um ano, uma vez só, quando faz tempo que nenhuma vem (I-500): sem isso, ela barrava metade das vezes,
   //      e quem tinha um império cabia na capa da revista em 33 vidas sem que ela viesse em nenhuma.
   const cede = (e.historico[0]?.ano ?? e.ano) <= e.ano - SEM_RARA_HA_MUITO && !raraHaPouco(e, c, SEM_RARA_HA_MUITO);
-  if (!raraHaPouco(e, c) && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !(daEscolha(e, a) && (!cede || a.desde !== undefined)) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
+  if (!raraHaPouco(e, c) && daInfancia(e, c, memoria, dePersonagens).length === 0 && e.agenda.every((a) => a.ano > e.ano || (!DO_DIA.has(a.evento) && !(daEscolha(e, a) && (!cede || a.desde !== undefined)) && esperaUmAno(e, c.porId.get(a.evento)) && !noUltimoAno(e, c, a)))) {
     // A que uma pessoa traz também: o processo da rival e o formulário da filha perdiam o ano para a fila (I-509).
     const raras = [...candidatosDe(fila(daIdade, 'rara', ehRara), e, memoria, 'diretor', () => true), ...dePersonagens.filter((x) => (x.s.peso ?? 1) >= PESO_DE_RARA)]
       .filter((x) => !lidaHaPouco(memoria, x.s.id))
@@ -596,6 +596,17 @@ function genteEsperando(e: EstadoVida, c: Conteudo): boolean {
   return false;
 }
 
+/**
+ * Até os 17 anos, a vez é da cena que mostra o ato: o ônibus, a catraca, a ladeira. A que só tem texto espera até quem joga
+ * já ter lido as outras nas últimas vidas. O peso de cada uma foi medido contra centenas de cenas de gente grande, e entre
+ * estas poucas ele fazia da mesma cena a de toda infância: aqui ele pesa pouco.
+ */
+function daInfancia(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato[] {
+  if (e.idade > 17) return [];
+  const comuns = candidatosDe(fila(c.eventosPorIdade[e.idade] ?? [], 'encenada', (s) => s.encenada === true && !s.marco), e, memoria, 'diretor', () => false);
+  return [...comuns, ...dePersonagens.filter((x) => x.s.encenada)].filter((x) => !lidaHaPouco(memoria, x.s.id)).map((x) => ({ ...x, saliencia: x.saliencia ** 0.3 }));
+}
+
 /** A história do ano sem a fila: o marco, a pessoa em crise, a situação dura, o sorteio. */
 function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
@@ -606,6 +617,8 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // 3. Personagem em crise (tensão alta) passa na frente.
   const urgentes = dePersonagens.filter((x) => x.urgente);
   if (urgentes.length > 0) return sortearPorSaliencia(e, urgentes);
+  const encenadas = daInfancia(e, c, memoria, dePersonagens);
+  if (encenadas.length > 0) return aleatorio(e.rng) < ritmoDaIdade(e) ? sortearPorSaliencia(e, encenadas) : null;
   // 3b. A situação dura de hoje (sem trabalho, doente, devendo): depois do que tem data, antes do sorteio do ano.
   //     A vez é de quem ainda não leu: a cena de uma das últimas vidas volta pelo sorteio, com o peso da memória.
   const situacao = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'heranca' || !lidaHaPouco(memoria, x.s.id));

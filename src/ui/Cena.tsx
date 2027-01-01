@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { ESPALHADOS, rotinas } from '../arte/cotidiano.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { ALTURA, LARGURA, PES } from '../arte/base.ts';
 import { aparenciaDe, chaveDoRosto, deCasa, figurante, quemAparece } from '../arte/elenco.ts';
@@ -109,12 +110,14 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     if (vida.idade < 6 && !outros.some((x) => ['mae', 'pai', 'avo'].includes(x))) outros = [...deCasa(vida).filter((x) => x !== 'pet').slice(0, 1), ...outros].slice(0, 4);
     const pessoas = ['eu', ...outros.filter((x) => vida.entidades[x]?.tipo !== 'animal')];
     const bichos = outros.filter((x) => vida.entidades[x]?.tipo === 'animal');
-    const postos = LUGARES_EM_CENA[Math.min(4, pessoas.length - 1)]!;
+    // Sem nada acontecendo, a casa vive: cada um no seu canto, fazendo a sua coisa.
+    const postos = (emCasa && !p && !ali ? ESPALHADOS : LUGARES_EM_CENA)[Math.min(4, pessoas.length - 1)]!;
     const lista: Figura[] = pessoas.map((id, i) => ({ id, x: postos[i]![0], y: postos[i]![1], ap: aparenciaDe(vida, id, rostos, emCasa), nome: vida.entidades[id]!.nome, fase: Math.floor(sorte(chaveDoRosto(vida.entidades[id]!), 'f') * 30) }));
     for (const id of bichos) lista.push({ id, x: postos.length > 3 ? 100 : postos[postos.length - 1]![0] + 30, y: 6, ap: null, nome: vida.entidades[id]!.nome, fase: 3 });
     return lista;
   }, [vida, onde]);
   useEffect(gravarRostos);
+  const afazeres = useMemo(() => (onde === 'casa' && !p && !ali && vida.vivo ? rotinas(vida, figuras.flatMap((f) => (f.ap ? [{ id: f.id, ap: f.ap }] : []))) : null), [figuras]);
   const elenco = useMemo(() => {
     if (!cenario) return null;
     const guardados = new Map<string, Aparencia | undefined>();
@@ -193,6 +196,12 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     for (const f of [...figuras].sort((a, b) => a.y - b.y)) {
       const pulo = k - (mao.pula[f.id] ?? -99);
       const sobe = pulo < 4 ? [3, 6, 5, 2][pulo]! : 0;
+      const afazer = afazeres?.get(f.id);
+      if (afazer) {
+        sombra(q, f.x, PES + f.y, 16, 13);
+        afazer.faz(q, afazer.ap, f.x, PES + f.y - sobe, k + f.fase, pulo < 14);
+        continue;
+      }
       const chega = f.id === 'eu' && andou < 7 ? (7 - andou) * -7 : 0;
       const passo = f.id === 'eu' && andou < 7 ? andou % 2 : 0;
       const x = f.x + chega;

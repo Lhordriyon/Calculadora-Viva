@@ -304,7 +304,8 @@
     ]
   },
   {
-    "id": "catapora", "peso": 1,
+    "id": "catapora",
+    "encenada": true, "peso": 1,
     "idade": [3, 9],
     "texto": "Catapora. Bolinhas no corpo todo, coceira e uma semana inteira sem escola.",
     "resumo": "teve catapora",

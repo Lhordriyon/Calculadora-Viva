@@ -1,6 +1,7 @@
 [
   {
     "id": "o_que_voce_quer_da_vida",
+    "encenada": true,
     "marco": true,
     "idade": [
       15,
@@ -13,11 +14,11 @@
         "projeto_presidencia"
       ]
     },
-    "texto": "Deitad{o|a} no chão do quarto, olhando o teto, você pensa no que quer da vida. Não no que a família espera, nem no que o boletim diz: no que você quer de verdade, daquele jeito que dá frio na barriga.",
+    "texto": "Deitad{o|a} no chão do quarto, olhando o teto. O que você quer da vida? De verdade, daquele jeito que dá frio na barriga.",
     "resumo": "decidiu o que queria da vida",
     "escolhas": [
       {
-        "texto": "Virar estrela: palco, campo ou tela",
+        "texto": "Virar estrela",
         "resumo": "sonhou em virar estrela",
         "resultado": {
           "texto": "Você ensaiou o autógrafo na última página do caderno. Ficou bom.",
@@ -27,7 +28,7 @@
         }
       },
       {
-        "texto": "Construir um império com o meu sobrenome",
+        "texto": "Construir um império",
         "resumo": "sonhou em construir um império",
         "resultado": {
           "texto": "Você desenhou o logotipo da sua empresa no canto da prova de matemática. Ainda não sabe o que ela vai vender.",
@@ -37,7 +38,7 @@
         }
       },
       {
-        "texto": "Chegar ao topo e governar o país",
+        "texto": "Governar o país",
         "resumo": "sonhou em governar o país",
         "resultado": {
           "texto": "Você começou a prestar atenção no jornal das oito e a discordar dele em voz alta.",
@@ -47,7 +48,7 @@
         }
       },
       {
-        "texto": "Ainda não sei, e tudo bem",
+        "texto": "Ainda não sei",
         "resumo": "deixou o sonho para depois", "costume": "cauteloso",
         "resultado": {
           "texto": "Você virou de lado e dormiu ali mesmo, no chão. O sonho pode esperar; a vida ainda nem começou."
@@ -108,6 +109,7 @@
   },
   {
     "id": "o_primeiro_palco",
+    "encenada": true,
     "situacao": "sonho",
     "peso": 4,
     "idade": [
@@ -122,7 +124,7 @@
         "max": 19
       }
     },
-    "texto": "{chance}, e ela tem quatro portas: o microfone aberto do bar da esquina, a câmera emprestada de um amigo, o campo de várzea com um olheiro na arquibancada e o teste do grupo de teatro. Dá para entrar em uma só.",
+    "texto": "{chance}. São quatro portas, e só dá para entrar em uma.",
     "resumo": "escolheu por onde começar a virar estrela",
     "trechos": {
       "chance": [
@@ -136,7 +138,7 @@
     },
     "escolhas": [
       {
-        "texto": "O microfone do bar da esquina",
+        "texto": "O microfone do bar",
         "resumo": "subiu no microfone do bar e não desceu mais",
         "resultado": {
           "texto": "Você cantou três músicas, depois mais cinco, e o dono do bar pediu que você voltasse na sexta. Voltou em todas.",
@@ -150,7 +152,7 @@
         }
       },
       {
-        "texto": "A câmera emprestada do amigo",
+        "texto": "A câmera do amigo",
         "resumo": "ligou a câmera e postou o primeiro vídeo à meia-noite",
         "resultado": {
           "texto": "Você gravou na laje, editou no celular e postou à meia-noite. Às três da manhã, já tinha gente pedindo a parte dois.",
@@ -166,7 +168,7 @@
         }
       },
       {
-        "texto": "A várzea, com o olheiro olhando",
+        "texto": "O olheiro na várzea",
         "resumo": "jogou a várzea na frente de um olheiro",
         "teste": {
           "atributo": "saude",
@@ -192,7 +194,7 @@
         }
       },
       {
-        "texto": "O teste do grupo de teatro",
+        "texto": "O teste de teatro",
         "resumo": "passou no teste do grupo de teatro",
         "resultado": {
           "texto": "Você decorou o texto inteiro em dois dias e ganhou um papel com fala. A plateia era de parentes do elenco, e aplaudiu de pé assim mesmo.",

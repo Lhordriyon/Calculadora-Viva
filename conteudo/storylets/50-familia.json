@@ -263,6 +263,7 @@
   },
   {
     "id": "briga_em_casa",
+    "encenada": true,
     "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai"],
@@ -342,6 +343,7 @@
   },
   {
     "id": "pressao_carreira",
+    "encenada": true,
     "peso": 8, "tensao": 2,
     "tipo": "npc",
     "ator": ["mae", "pai"],
@@ -474,6 +476,7 @@
   },
   {
     "id": "pai_ausente_volta",
+    "encenada": true,
     "tipo": "npc",
     "ator": ["pai"],
     "idade": [10, 45],

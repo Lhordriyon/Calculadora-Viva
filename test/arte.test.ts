@@ -5,6 +5,7 @@ import { ALTURA, LARGURA, type Ctx } from '../src/arte/base.ts';
 import { casa, NIVEIS_DE_CASA } from '../src/arte/casa.ts';
 import { cidade, CIDADES } from '../src/arte/cidade.ts';
 import { figurante } from '../src/arte/elenco.ts';
+import { CENARIOS } from '../src/arte/encenar.ts';
 import { calcadaDaEpoca, ceuDaEpoca, EPOCAS, type Epoca } from '../src/arte/epoca.ts';
 import { CORES_DE_NASCENCA, ESTADOS, FASES, herdar, N_CABELOS, N_ROSTOS, pessoa, retrato } from '../src/arte/gente.ts';
 import { LUGARES, type NomeLugar } from '../src/arte/lugares.ts';
@@ -147,5 +148,12 @@ describe('lugar', () => {
       const a = novo(); const b = novo(); casa(a, ctx(5, 'telas', n)); casa(b, ctx(5, 'telas', n)); posses(b, 'casa', new Set([coisa]), 5, n);
       expect(aVista(b), `${coisa} na casa ${n}`).not.toBe(aVista(a));
     }
+  });
+});
+
+describe('a cena que mostra o ato', () => {
+  it('toda história marcada como encenada tem desenho próprio, e todo desenho próprio está marcado', () => {
+    const marcadas = [...conteudo.porId.values()].filter((s) => s.encenada).map((s) => s.id).sort();
+    expect(marcadas).toEqual(Object.keys(CENARIOS).sort());
   });
 });

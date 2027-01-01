@@ -1,6 +1,7 @@
 [
   {
     "id": "piloto_de_teste",
+    "encenada": true,
     "desde": 1950,
     "idade": [9, 13],
     "peso": 24,
@@ -15,6 +16,7 @@
   },
   {
     "id": "a_mao_na_parede",
+    "encenada": true,
     "apenasAgendado": true,
     "emCasa": true,
     "condicoes": {"marcas": ["mao_de_chocolate"], "mae.vivo": true},
@@ -27,6 +29,7 @@
   },
   {
     "id": "a_lista_de_novo",
+    "encenada": true,
     "apenasAgendado": true,
     "emCasa": true,
     "condicoes": {"marcas": ["lista_desenhada"], "mae.vivo": true},
@@ -39,6 +42,7 @@
   },
   {
     "id": "a_visita_e_o_tapete",
+    "encenada": true,
     "apenasAgendado": true,
     "emCasa": true,
     "condicoes": {"marcas": ["mancha_no_tapete"], "mae.vivo": true},
@@ -51,6 +55,7 @@
   },
   {
     "id": "o_caramelo_na_porta",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": {"marcas": ["caramelo_da_rua"]},
         "texto": "Chove, e o caramelo da rua está deitado no seu portão. O focinho ficou branco. Ele levanta quando te vê, devagar, e abana metade do rabo.",
@@ -62,6 +67,7 @@
   },
   {
     "id": "o_quintal_da_tia",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": {"marcas": ["desenho_do_caramelo"]},
     "texto": "No quintal da tia, um cachorro caramelo sai de trás do tanque. Ele tem o dobro do tamanho do seu desenho. Para, cheira a sua mão e pensa.",
@@ -73,6 +79,7 @@
   },
   {
     "id": "as_patas_na_calcada",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": {"marcas": ["patas_na_calcada"]},
     "texto": "O pedreiro veio refazer a calçada. Já quebrou metade. A outra metade é a das quatro patas, e a marreta está no ar.",
@@ -84,6 +91,7 @@
   },
   {
     "id": "a_historia_do_queixo",
+    "encenada": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "condicoes": {"marcas": ["cicatriz_no_queixo"]},
@@ -97,6 +105,7 @@
   },
   {
     "id": "a_vizinha_e_o_carrinho",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": {"marcas": ["carrinho_na_parede"]},
     "texto": "A vizinha de oito anos entrou atrás da bola e parou na frente do carrinho na sua parede. “Ele ainda desce?”",
@@ -108,6 +117,7 @@
   },
   {
     "id": "o_pe_do_chinelo",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": {"marcas": ["chinelo_furado"]},
     "texto": "Feira da escola: “traga um objeto com história”. Tem medalha, relógio de bisavô e um autógrafo. Você trouxe um chinelo furado.",
@@ -119,6 +129,7 @@
   },
   {
     "id": "a_divida_da_melancia",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": {"marcas": ["foto_da_melancia"], "amigo.vivo": true},
     "texto": "{amigo} está no seu quarto, de frente para a foto da melancia. “Você me mandou primeiro porque sabia, né?”",

@@ -141,6 +141,7 @@
   },
   {
     "id": "o_radio_da_avo",
+    "encenada": true,
     "ator": ["avo"],
     "idade": [6, 11],
     "peso": 2.9,

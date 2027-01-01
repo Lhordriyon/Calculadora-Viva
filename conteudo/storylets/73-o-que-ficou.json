@@ -241,6 +241,7 @@
   },
   {
     "id": "a_marquinha_no_braco",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "Perguntaram da marquinha no seu braço. Você não lembra do dia, só da história: a toalha, a garrafa de café e a noite no pronto-socorro.",
@@ -288,6 +289,7 @@
   },
   {
     "id": "a_vizinha_do_curativo",
+    "encenada": true,
     "apenasAgendado": true,
     "texto": "A vizinha enfermeira, que cuidou da sua queimadura quando você era pequen{o|a}, torceu o pé na escada. Ela ainda lembra que você não chorou. Você não lembra de nada, e o pé dela está do tamanho de um melão.",
     "resumo": "soube que a vizinha do curativo se machucou",

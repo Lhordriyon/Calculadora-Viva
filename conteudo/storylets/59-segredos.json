@@ -353,6 +353,7 @@
   },
   {
     "id": "a_festa_escondida",
+    "encenada": true,
     "ator": ["amigo"],
     "idade": [14, 17],
     "peso": 14,
@@ -941,6 +942,7 @@
   },
   {
     "id": "o_boletim_na_mochila",
+    "encenada": true,
     "ator": [
       "mae"
     ],
@@ -1043,6 +1045,7 @@
   },
   {
     "id": "o_boletim_vem_a_tona",
+    "encenada": true,
     "ator": [
       "mae"
     ],

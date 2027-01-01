@@ -1,6 +1,7 @@
 [
   {
     "id": "vacina_no_posto",
+    "encenada": true,
     "idade": [1, 2],
     "peso": 1,
     "texto": "Campanha de vacinação no posto de saúde. A fila dá a volta no quarteirão, e o boneco da campanha acena para todo mundo, inclusive para quem chora.",
@@ -33,6 +34,7 @@
   },
   {
     "id": "fome_no_fim_do_mes",
+    "encenada": true,
     "idade": [1, 3],
     "peso": 5,
     "condicoes": { "classe_origem": { "max": 1 } },
@@ -67,6 +69,7 @@
   },
   {
     "id": "historias_ou_telas",
+    "encenada": true,
     "idade": [2, 3],
     "peso": 1.1,
     "texto": "Hora de dormir, e você não quer. Em casa, cada um tem a sua técnica.",
@@ -108,6 +111,7 @@
   },
   {
     "id": "birra_no_mercado",
+    "encenada": true,
     "desde": 1970,
     "idade": [2, 4],
     "peso": 40,
@@ -159,6 +163,7 @@
   },
   {
     "id": "pre_escola",
+    "encenada": true,
     "idade": [3, 4],
     "peso": 1.1,
     "texto": "Hora da pré-escola. Ou não: a família discute se você ainda é pequen{o|a} demais para isso.",
@@ -202,6 +207,7 @@
   },
   {
     "id": "peito_chiando",
+    "encenada": true,
     "idade": [1, 4],
     "peso": 5,
     "condicoes": { "algumaMarca": ["prematuro", "desnutricao"] },
@@ -234,6 +240,7 @@
   },
   {
     "id": "acidente_em_casa",
+    "encenada": true,
     "idade": [1, 4],
     "peso": 1,
     "texto": "Você puxou a toalha da mesa, e a toalha veio com tudo que estava em cima. Inclusive a garrafa de café.",
@@ -272,6 +279,7 @@
   },
   {
     "id": "balde_da_pracinha",
+    "encenada": true,
     "idade": [2, 4],
     "peso": 1,
     "condicoes": { "amigo.vivo": true },

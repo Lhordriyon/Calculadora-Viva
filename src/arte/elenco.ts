@@ -42,7 +42,7 @@ export function tracosDe(vida: EstadoVida, id: string, rostos: Rostos): Tracos {
   return t;
 }
 
-const CORES_DE_ROUPA: readonly (readonly [number, number])[] = [[17, 16], [27, 26], [23, 22], [19, 18], [29, 21], [31, 30], [16, 15], [6, 5], [26, 25], [22, 21]];
+export const CORES_DE_ROUPA: readonly (readonly [number, number])[] = [[17, 16], [27, 26], [23, 22], [19, 18], [29, 21], [31, 30], [16, 15], [6, 5], [26, 25], [22, 21]];
 
 /** O uniforme de cada ofício, pelo nome do trabalho (o de quem joga vem da carreira; o dos outros, da ocupação escrita). */
 const OFICIOS: readonly (readonly [RegExp, NomeRoupa])[] = [

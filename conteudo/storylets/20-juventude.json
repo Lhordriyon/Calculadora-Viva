@@ -488,6 +488,7 @@
   },
   {
     "id": "namoro",
+    "encenada": true,
     "onde": "qualquer",
     "idade": [16, 75],
     "condicoes": { "semMarcas": ["namoro", "casado", "amor_tardio"] },

@@ -1,6 +1,9 @@
 import { boletimNaMochila, fiado, jaComi, sapatoGrande } from './encena/apertos.ts';
 import { acidenteEmCasa, baldeDaPracinha, primeiraPalavra, primeiroDia } from './encena/comecos.ts';
 import { festaEscondida, festaTema, noiteDaVela, radioDaAvo, sonho } from './encena/crescidos.ts';
+import { brigaEmCasa, brigaIrmao, historiasOuTelas, lutoCedo, peitoChiando, separacao } from './encena/entreNos.ts';
+import { bullying, esporte, primeiroPalco } from './encena/tentativas.ts';
+import { boletimVolta, marquinha, pressao, vizinha } from './encena/respostas.ts';
 import { enem, namoro, paiVolta } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
 import { ladeira } from './encena/ladeira.ts';
@@ -25,6 +28,19 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   enem,
   pai_ausente_volta: paiVolta,
   namoro,
+  briga_com_o_irmao: brigaIrmao,
+  briga_em_casa: brigaEmCasa,
+  separacao_dos_pais: separacao,
+  luto_cedo: lutoCedo,
+  historias_ou_telas: historiasOuTelas,
+  peito_chiando: peitoChiando,
+  bullying_recreio: bullying,
+  esporte_depois_da_aula: esporte,
+  o_primeiro_palco: primeiroPalco,
+  o_boletim_vem_a_tona: boletimVolta,
+  pressao_carreira: pressao,
+  a_marquinha_no_braco: marquinha,
+  a_vizinha_do_curativo: vizinha,
   ja_comi: jaComi,
   o_fiado_no_caderno: fiado,
   o_boletim_na_mochila: boletimNaMochila,

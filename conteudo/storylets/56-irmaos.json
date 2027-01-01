@@ -53,7 +53,8 @@
     ]
   },
   {
-    "id": "briga_com_o_irmao", "peso": 1,
+    "id": "briga_com_o_irmao",
+    "encenada": true, "peso": 1,
     "ator": ["irmao"],
     "idade": [6, 17],
     "condicoes": { "ator.idade": { "min": 4, "max": 25 }, "semMarcas": ["ator.mora_longe", "ator.casado"] },
