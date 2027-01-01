@@ -487,6 +487,7 @@
     "escolhas": [
       {
         "texto": "Dar uma chance",
+        "costume": "presente",
         "resumo": "deu uma chance para o pai que tinha sumido",
         "teste": { "chance": 0.5 },
         "sucesso": {
@@ -500,6 +501,7 @@
       },
       {
         "texto": "Fechar a porta",
+        "costume": "firme",
         "resumo": "não quis reabrir a porta para o pai ausente",
         "resultado": {
           "texto": "Você respondeu com educação e sem pressa. Tem coisa que não volta, e tudo bem.",

@@ -359,7 +359,9 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   // O colega que virou chefe é a mesma pessoa, noutro papel; o que saiu do trabalho deixa o papel para outro, e a cena de depois não é sobre ele.
   const sobre = ctx.criados?.['filho'] ?? (ef.colega === 'vira_chefe' ? 'chefe' : ef.colega === 'sai' ? undefined : ator);
   for (const ag of ef.agendar ?? []) {
-    const anos = typeof ag.em === 'number' ? ag.em : inteiro(e.rng, ag.em[0], ag.em[1]);
+    const sorteado = typeof ag.em === 'number' ? ag.em : inteiro(e.rng, ag.em[0], ag.em[1]);
+    // O que se fez criança volta antes dos 18: a cena desenhada da infância que caía aos 21 tomava o ano da formatura e do primeiro emprego.
+    const anos = e.idade < 17 && c.porId.get(ag.evento)?.encenada ? Math.max(1, Math.min(sorteado, 17 - e.idade)) : sorteado;
     const quem = ag.sobre ?? sobre;
     // Quem contou o segredo é o ator de agora (a chantagem recusada): a revelação agendada fala dele como {fonte}.
     const fonte = ag.fonte === 'ator' && ator ? { fonte: ator } : {};

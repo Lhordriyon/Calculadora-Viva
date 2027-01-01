@@ -50,6 +50,8 @@ export const COR_BRANCO = 10;
 /** Quantas cores de cabelo nascem com a gente (as outras vêm da tinta ou da idade). */
 export const CORES_DE_NASCENCA = 8;
 export const N_CABELOS = 16;
+/** A base, a luz e a sombra do cabelo, para quem é visto de costas. */
+export const coresDoCabelo = (a: Aparencia): readonly number[] => CABELOS[a.corCabelo]!;
 export const N_ROSTOS = ROSTOS.length;
 const OLHOS = [1, 13, 11, 22, 26, 29] as const;
 

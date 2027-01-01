@@ -506,6 +506,7 @@
   },
   {
     "id": "pais_separados_natal",
+    "encenada": true,
     "peso": 2.7,
     "idade": [8, 40],
     "condicoes": { "marcas": ["pais_separados"], "mae.vivo": true, "pai.vivo": true },
@@ -516,6 +517,7 @@
     "escolhas": [
       {
         "texto": "Ir às duas ceias",
+        "costume": "presente",
         "resumo": "foi às duas ceias de Natal",
         "resultado": {
           "texto": "Você jantou duas vezes e pediu antiácido na farmácia de plantão.",
@@ -524,6 +526,7 @@
       },
       {
         "texto": "Passar com amigos",
+        "costume": "rua",
         "resumo": "passou o Natal com os amigos",
         "resultado": {
           "texto": "Amigo secreto, pizza e ninguém perguntando nada. Os dois mandaram mensagem chateados.",

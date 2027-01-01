@@ -36,8 +36,8 @@
     "texto": "{mae} está de cama com febre, e a geladeira só tem água e um limão. Na parede continua a lista que você desenhou: a banana, o pão e o chocolate riscado.",
     "resumo": "foi {o|a} adult{o|a} da casa por um dia",
     "escolhas": [
-      {"texto": "Ir ao mercado com a lista", "resumo": "foi sozinh{o|a} ao mercado com a lista que tinha desenhado", "resultado": {"texto": "Banana, pão e, desta vez, o chocolate sem risco. Você dividiu em três: um pedaço para ela, um para você e um para amanhã. Amanhã não chegou.", "efeitos": {"felicidade": 3, "inteligencia": 1, "mae.vinculo": 5}}},
-      {"texto": "Fazer uma sopa de limão", "resumo": "fez sopa de limão para a mãe com febre", "resultado": {"texto": "Água quente, um limão e muita convicção. {mae} tomou tudo sem piscar. Ela ainda conta essa história, e a cada vez a sopa tem menos gosto.", "efeitos": {"felicidade": 4, "mae.vinculo": 4}}}
+      {"texto": "Ir ao mercado com a lista", "costume": "presente", "resumo": "foi sozinh{o|a} ao mercado com a lista que tinha desenhado", "resultado": {"texto": "Banana, pão e, desta vez, o chocolate sem risco. Você dividiu em três: um pedaço para ela, um para você e um para amanhã. Amanhã não chegou.", "efeitos": {"felicidade": 3, "inteligencia": 1, "mae.vinculo": 5}}},
+      {"texto": "Fazer uma sopa de limão", "costume": "presente", "resumo": "fez sopa de limão para a mãe com febre", "resultado": {"texto": "Água quente, um limão e muita convicção. {mae} tomou tudo sem piscar. Ela ainda conta essa história, e a cada vez a sopa tem menos gosto.", "efeitos": {"felicidade": 4, "mae.vinculo": 4}}}
     ]
   },
   {
@@ -49,8 +49,8 @@
     "texto": "A visita chegou sem avisar, e a mancha de chocolate está bem no meio do tapete. {mae} olha para você. Você olha para a mancha.",
     "resumo": "recebeu a visita com uma mancha de chocolate no tapete",
     "escolhas": [
-      {"texto": "Sentar em cima da mancha", "resumo": "passou a visita inteira sentad{o|a} em cima de uma mancha", "resultado": {"texto": "Você ficou ali a tarde toda, de pernas cruzadas, recusando bolo para não levantar. {mae} levou o bolo até você. Duas fatias.", "efeitos": {"felicidade": 3, "mae.vinculo": 4}}},
-      {"texto": "Contar a história da mancha", "resumo": "contou para a visita de onde veio a mancha do tapete", "resultado": {"texto": "Você contou tudo, com a parte do short. A visita riu até chorar e contou uma pior. {mae} não sabia onde pôr a cara, até começar a rir também.", "efeitos": {"felicidade": 3, "eu.popularidade": 2, "mae.vinculo": 2}}}
+      {"texto": "Sentar em cima da mancha", "costume": "calado", "resumo": "passou a visita inteira sentad{o|a} em cima de uma mancha", "resultado": {"texto": "Você ficou ali a tarde toda, de pernas cruzadas, recusando bolo para não levantar. {mae} levou o bolo até você. Duas fatias.", "efeitos": {"felicidade": 3, "mae.vinculo": 4}}},
+      {"texto": "Contar a história da mancha", "costume": "firme", "resumo": "contou para a visita de onde veio a mancha do tapete", "resultado": {"texto": "Você contou tudo, com a parte do short. A visita riu até chorar e contou uma pior. {mae} não sabia onde pôr a cara, até começar a rir também.", "efeitos": {"felicidade": 3, "eu.popularidade": 2, "mae.vinculo": 2}}}
     ]
   },
   {
@@ -85,8 +85,8 @@
     "texto": "O pedreiro veio refazer a calçada. Já quebrou metade. A outra metade é a das quatro patas, e a marreta está no ar.",
     "resumo": "viu a calçada das patas quase ir embora",
     "escolhas": [
-      {"texto": "Ficar na frente da marreta", "resumo": "salvou da marreta as patas da calçada", "resultado": {"texto": "O pedreiro suspirou, mediu e fez uma calçada nova com um quadrado velho no meio. Quem passa acha defeito. Você desvia para não pisar.", "efeitos": {"felicidade": 3, "eu.popularidade": 1}}},
-      {"texto": "Carimbar a mão no cimento novo", "resumo": "carimbou a mão no cimento, ao lado das patas", "resultado": {"texto": "Cinco dedos ao lado de quatro patas, andando para o mesmo lado. O pedreiro fingiu que não viu e pôs a data.", "efeitos": {"felicidade": 4, "qualidades": {"patas_na_calcada": 1}}}}
+      {"texto": "Ficar na frente da marreta", "costume": "firme", "resumo": "salvou da marreta as patas da calçada", "resultado": {"texto": "O pedreiro suspirou, mediu e fez uma calçada nova com um quadrado velho no meio. Quem passa acha defeito. Você desvia para não pisar.", "efeitos": {"felicidade": 3, "eu.popularidade": 1}}},
+      {"texto": "Carimbar a mão no cimento novo", "costume": "crianca", "resumo": "carimbou a mão no cimento, ao lado das patas", "resultado": {"texto": "Cinco dedos ao lado de quatro patas, andando para o mesmo lado. O pedreiro fingiu que não viu e pôs a data.", "efeitos": {"felicidade": 4, "qualidades": {"patas_na_calcada": 1}}}}
     ]
   },
   {
@@ -112,7 +112,7 @@
     "resumo": "ouviu de uma criança se o carrinho de rolimã ainda desce",
     "escolhas": [
       {"texto": "Descer na frente, com ela atrás", "resumo": "desceu a ladeira com a vizinha na garupa", "costume": "risco", "resultado": {"texto": "Ela gritou do começo ao fim, e você também, por outro motivo: seus joelhos não cabem mais. Lá embaixo, ela mandou em você: “De novo.”", "efeitos": {"felicidade": 6, "saude": -1}}},
-      {"texto": "Dar o carrinho, com um freio", "resumo": "deu o carrinho de rolimã para a vizinha", "resultado": {"texto": "Um pedaço de pneu, dois pregos e pronto: agora ele para. Na sua parede ficou o desenho limpo de um carrinho, onde a tinta não pegou sol.", "efeitos": {"felicidade": 3, "inteligencia": 1, "eu.popularidade": 2, "qualidades": {"carrinho_na_parede": 1}}}}
+      {"texto": "Dar o carrinho, com um freio", "costume": "cauteloso", "resumo": "deu o carrinho de rolimã para a vizinha", "resultado": {"texto": "Um pedaço de pneu, dois pregos e pronto: agora ele para. Na sua parede ficou o desenho limpo de um carrinho, onde a tinta não pegou sol.", "efeitos": {"felicidade": 3, "inteligencia": 1, "eu.popularidade": 2, "qualidades": {"carrinho_na_parede": 1}}}}
     ]
   },
   {
@@ -135,7 +135,7 @@
     "texto": "{amigo} está no seu quarto, de frente para a foto da melancia. “Você me mandou primeiro porque sabia, né?”",
     "resumo": "ouviu de {amigo} a pergunta da melancia",
     "escolhas": [
-      {"texto": "“Sabia.”", "resumo": "confessou a {amigo} que sabia da banca de fruta", "resultado": {"texto": "{amigo} ficou quiet{amigo:o|a} um tempo, olhando a foto. “Eu também sabia. Fui porque você pediu.” Vocês dividiram o resto do biscoito sem falar nada.", "efeitos": {"felicidade": 2, "amigo.vinculo": 8}}},
+      {"texto": "“Sabia.”", "costume": "firme", "resumo": "confessou a {amigo} que sabia da banca de fruta", "resultado": {"texto": "{amigo} ficou quiet{amigo:o|a} um tempo, olhando a foto. “Eu também sabia. Fui porque você pediu.” Vocês dividiram o resto do biscoito sem falar nada.", "efeitos": {"felicidade": 2, "amigo.vinculo": 8}}},
       {"texto": "“Agora é a minha vez”", "resumo": "pagou a dívida da melancia", "resultado": {"texto": "Vocês foram à feira. Você pôs meia melancia na cabeça, no meio da barraca, e esperou a foto. Agora são duas na parede, lado a lado.", "efeitos": {"felicidade": 5, "amigo.vinculo": 5, "qualidades": {"foto_da_melancia": 1}}}}
     ]
   }

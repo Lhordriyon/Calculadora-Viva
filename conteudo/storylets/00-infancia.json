@@ -167,6 +167,7 @@
       },
       {
         "texto": "O time de futebol {do_pai}",
+        "costume": "crianca",
         "resumo": "fez festa com o tema do time {do_pai}",
         "resultado": {
           "texto": "{festa_do_time} Você agora tem um time, para o bem e para o mal.",
@@ -250,8 +251,8 @@
     "trechos": {"quem_cede": [{"se": {"mae.vivo": true, "semMarcas": ["guarda_do_pai"]}, "texto": "{mae}"}, {"se": {"pai.ausente": false, "pai.vivo": true}, "texto": "{pai}"}, {"texto": "a família"}]},
     "escolhas": [
       {"texto": "Dividir o pão com ele", "resumo": "dividiu o pão com um vira-lata", "costume": "crianca", "resultado": {"texto": "Ele comeu a metade dele e olhou para a sua. Depois foi embora pela calçada, virando a cabeça a cada poste. No dia seguinte, na mesma hora, estava lá.", "efeitos": {"felicidade": 3, "marcas": ["caramelo_da_rua"], "agendar": [{"evento": "o_caramelo_na_porta", "em": [4, 6]}]}}},
-      {"texto": "Levar para dentro, escondido", "resumo": "levou um vira-lata para dentro de casa, escondido", "teste": {"chance": 0.65}, "sucesso": {"texto": "O disfarce durou até o jantar, quando a mochila latiu. {quem_cede} fez um discurso de dez minutos. No fim do discurso, {pet} já estava no melhor lugar do sofá.", "resumo": "adotou {pet}, um vira-lata caramelo", "efeitos": {"felicidade": 6, "personagens": ["pet"], "marcas": ["caramelo"]}}, "fracasso": {"texto": "A mochila latiu no jantar. {quem_cede} disse não, e que uma tia tem quintal. Você ficou na grade até ele virar a esquina. Depois desenhou o cachorro e colou na parede.", "resumo": "tentou ficar com um vira-lata e perdeu a discussão", "efeitos": {"felicidade": -3, "marcas": ["desenho_do_caramelo"], "agendar": [{"evento": "o_quintal_da_tia", "em": [3, 6]}]}}},
-      {"texto": "Fechar o portão", "resumo": "fechou o portão para um vira-lata", "resultado": {"texto": "Choveu a noite inteira, e ele ficou. De manhã, não estava mais. No cimento novo da calçada ficaram quatro patas, indo embora. Ninguém alisou.", "efeitos": {"felicidade": -2, "inteligencia": 1, "marcas": ["patas_na_calcada"], "agendar": [{"evento": "as_patas_na_calcada", "em": [5, 6]}]}}}
+      {"texto": "Levar para dentro, escondido", "costume": "crianca", "resumo": "levou um vira-lata para dentro de casa, escondido", "teste": {"chance": 0.65}, "sucesso": {"texto": "O disfarce durou até o jantar, quando a mochila latiu. {quem_cede} fez um discurso de dez minutos. No fim do discurso, {pet} já estava no melhor lugar do sofá.", "resumo": "adotou {pet}, um vira-lata caramelo", "efeitos": {"felicidade": 6, "personagens": ["pet"], "marcas": ["caramelo"]}}, "fracasso": {"texto": "A mochila latiu no jantar. {quem_cede} disse não, e que uma tia tem quintal. Você ficou na grade até ele virar a esquina. Depois desenhou o cachorro e colou na parede.", "resumo": "tentou ficar com um vira-lata e perdeu a discussão", "efeitos": {"felicidade": -3, "marcas": ["desenho_do_caramelo"], "agendar": [{"evento": "o_quintal_da_tia", "em": [3, 6]}]}}},
+      {"texto": "Fechar o portão", "costume": "cauteloso", "resumo": "fechou o portão para um vira-lata", "resultado": {"texto": "Choveu a noite inteira, e ele ficou. De manhã, não estava mais. No cimento novo da calçada ficaram quatro patas, indo embora. Ninguém alisou.", "efeitos": {"felicidade": -2, "inteligencia": 1, "marcas": ["patas_na_calcada"], "agendar": [{"evento": "as_patas_na_calcada", "em": [5, 6]}]}}}
     ]
   },
   {
@@ -381,6 +382,7 @@
     "escolhas": [
       {
         "texto": "Tela do celular",
+        "costume": "crianca",
         "resumo": "trocou o esporte pela tela do celular",
         "resultado": {
           "texto": "Você subiu de nível em quatro jogos e desceu em fôlego na vida real.",
@@ -389,6 +391,7 @@
       },
       {
         "texto": "Escolinha de futebol",
+        "costume": "crianca",
         "resumo": "entrou na escolinha de futebol do bairro",
         "resultado": {
           "texto": "Você não era quem jogava melhor, mas era quem mais corria. O treinador gostou disso.",
@@ -397,6 +400,7 @@
       },
       {
         "texto": "Natação no clube",
+        "costume": "crianca",
         "resumo": "aprendeu a nadar no clube",
         "resultado": {
           "texto": "Aprendeu a nadar e passou a cheirar a cloro vinte e quatro horas por dia.",
@@ -409,6 +413,7 @@
   },
   {
     "id": "vo_receita",
+    "encenada": true,
     "idade": [7, 12],
     "peso": 5,
     "condicoes": { "marcas": ["criado_pela_vo"], "avo.vivo": true },
@@ -417,6 +422,7 @@
     "escolhas": [
       {
         "texto": "Aprender tudo direitinho",
+        "costume": "presente",
         "resumo": "aprendeu com a vó {avo} a receita secreta do bolo de fubá",
         "resultado": {
           "texto": "Você descobriu o segredo: é o cravo. Ou o carinho. A vó não quis esclarecer.",
@@ -496,6 +502,7 @@
       },
       {
         "texto": "Defender {amigo}",
+        "costume": "firme",
         "resumo": "defendeu {amigo} no recreio",
         "teste": { "chance": 0.5 },
         "sucesso": {

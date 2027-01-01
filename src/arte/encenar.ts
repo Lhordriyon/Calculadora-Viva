@@ -3,6 +3,8 @@ import { acidenteEmCasa, baldeDaPracinha, primeiraPalavra, primeiroDia } from '.
 import { festaEscondida, festaTema, noiteDaVela, radioDaAvo, sonho } from './encena/crescidos.ts';
 import { brigaEmCasa, brigaIrmao, historiasOuTelas, lutoCedo, peitoChiando, separacao } from './encena/entreNos.ts';
 import { bullying, esporte, primeiroPalco } from './encena/tentativas.ts';
+import { asma, crescer, leuAntes, naoPara, ouvido, surto } from './encena/escola.ts';
+import { babaFoi, doisNatais, irmaoViu, maeTrabalha, peneira, receitaDaVo, ultimoBiscoito } from './encena/lacos.ts';
 import { boletimVolta, marquinha, pressao, vizinha } from './encena/respostas.ts';
 import { enem, namoro, paiVolta } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
@@ -37,6 +39,19 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   bullying_recreio: bullying,
   esporte_depois_da_aula: esporte,
   o_primeiro_palco: primeiroPalco,
+  leu_antes_dos_colegas: leuAntes,
+  nao_para_quieto: naoPara,
+  surto_no_bairro: surto,
+  crescer_devagar: crescer,
+  ouvido_para_musica: ouvido,
+  asma_na_educacao_fisica: asma,
+  a_baba_foi_embora: babaFoi,
+  mae_quer_voltar_a_trabalhar: maeTrabalha,
+  peneira,
+  pais_separados_natal: doisNatais,
+  vo_receita: receitaDaVo,
+  o_irmao_viu: irmaoViu,
+  o_ultimo_biscoito: ultimoBiscoito,
   o_boletim_vem_a_tona: boletimVolta,
   pressao_carreira: pressao,
   a_marquinha_no_braco: marquinha,

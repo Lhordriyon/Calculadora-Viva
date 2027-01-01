@@ -535,6 +535,7 @@
     "escolhas": [
       {
         "texto": "Chamar para sair",
+        "costume": "risco",
         "resumo": "chamou alguém para sair",
         "teste": { "atributo": "aparencia", "dificuldade": 40 },
         "sucesso": {

@@ -161,6 +161,7 @@
   },
   {
     "id": "peneira",
+    "encenada": true,
     "idade": [12, 15],
     "peso": 6,
     "condicoes": { "marcas": ["boleiro"] },
@@ -169,6 +170,7 @@
     "escolhas": [
       {
         "texto": "Jogar sem pressão",
+        "costume": "folga",
         "resumo": "jogou a peneira sem pressão e voltou para casa",
         "resultado": {
           "texto": "Você se divertiu como nunca. O olheiro levou outros dois, e tudo bem.",
@@ -177,6 +179,7 @@
       },
       {
         "texto": "Dar tudo de si",
+        "costume": "trabalho",
         "resumo": "deu tudo de si na peneira",
         "teste": { "atributo": "saude", "dificuldade": 75 },
         "sucesso": {
@@ -386,6 +389,7 @@
     "escolhas": [
       {
         "texto": "Estudar de madrugada",
+        "costume": "trabalho",
         "resumo": "estudou de madrugada para o ENEM",
         "efeitos": { "inteligencia": 4, "saude": -2 },
         "teste": { "atributo": "inteligencia", "dificuldade": 52 },
@@ -402,6 +406,7 @@
       },
       {
         "texto": "Fazer de qualquer jeito",
+        "costume": "folga",
         "resumo": "fez o ENEM de qualquer jeito",
         "teste": { "atributo": "inteligencia", "dificuldade": 68 },
         "sucesso": {
@@ -417,6 +422,7 @@
       },
       {
         "texto": "Pular e ir trabalhar",
+        "costume": "trabalho",
         "resumo": "trocou o ENEM por um trabalho de diária",
         "resultado": {
           "texto": "Enquanto a turma fazia a prova, você descarregava caminhão e recebia por diária. Os dois lados se acharam espertos.",

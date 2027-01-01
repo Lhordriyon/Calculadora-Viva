@@ -296,6 +296,7 @@
       },
       {
         "texto": "Puxar de volta",
+        "costume": "crianca",
         "resumo": "brigou por um balde na pracinha",
         "resultado": {
           "texto": "Puxa daqui, puxa de lá, alça arrebentada. Choro dos dois lados, e as mães trocam um olhar de guerra fria.",
@@ -306,6 +307,7 @@
   },
   {
     "id": "leu_antes_dos_colegas",
+    "encenada": true,
     "idade": [6, 7],
     "peso": 6,
     "condicoes": { "algumaMarca": ["leitura_na_infancia", "pre_escola", "creche"] },
@@ -340,6 +342,7 @@
   },
   {
     "id": "nao_para_quieto",
+    "encenada": true,
     "idade": [6, 8],
     "peso": 11,
     "condicoes": { "marcas": ["telas_cedo"], "semMarcas": ["leitura_na_infancia"] },
@@ -373,6 +376,7 @@
   },
   {
     "id": "surto_no_bairro",
+    "encenada": true,
     "idade": [2, 9],
     "peso": 6,
     "condicoes": { "marcas": ["sem_vacina"] },
@@ -395,6 +399,7 @@
       },
       {
         "texto": "Ficar em casa e torcer",
+        "costume": "risco",
         "resumo": "apostou na sorte durante o surto de sarampo",
         "teste": { "chance": 0.5 },
         "sucesso": {
@@ -411,6 +416,7 @@
   },
   {
     "id": "crescer_devagar",
+    "encenada": true,
     "idade": [5, 9],
     "peso": 8.6,
     "condicoes": { "marcas": ["desnutricao"] },
@@ -463,6 +469,7 @@
   },
   {
     "id": "ouvido_para_musica",
+    "encenada": true,
     "idade": [7, 12],
     "peso": 5,
     "condicoes": { "marcas": ["musica_cedo"] },
@@ -489,6 +496,7 @@
   },
   {
     "id": "asma_na_educacao_fisica",
+    "encenada": true,
     "idade": [7, 12],
     "peso": 5,
     "condicoes": { "marcas": ["asma"] },
@@ -528,6 +536,7 @@
   },
   {
     "id": "a_baba_foi_embora",
+    "encenada": true,
     "idade": [4, 9],
     "peso": 233,
     "condicoes": { "marcas": ["criado_pela_baba"] },
@@ -562,6 +571,7 @@
   },
   {
     "id": "mae_quer_voltar_a_trabalhar",
+    "encenada": true,
     "idade": [5, 10],
     "peso": 5,
     "condicoes": { "marcas": ["mae_em_casa"], "mae.vivo": true, "semMarcas": ["guarda_do_pai"] },

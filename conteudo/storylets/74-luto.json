@@ -50,6 +50,7 @@
       },
       {
         "texto": "Fingir que está tudo bem",
+        "costume": "calado",
         "resumo": "fingiu que estava tudo bem depois da morte de {ator.quem}",
         "resultado": {
           "texto": "Ninguém perguntou duas vezes. Você pegou prática nisso, e prática demora a passar.",

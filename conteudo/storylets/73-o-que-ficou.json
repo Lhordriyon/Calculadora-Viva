@@ -193,6 +193,7 @@
   },
   {
     "id": "o_ultimo_biscoito",
+    "encenada": true,
     "perto": true,
     "apenasAgendado": true,
     "ator": [

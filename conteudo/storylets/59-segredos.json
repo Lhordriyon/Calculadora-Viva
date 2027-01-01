@@ -363,6 +363,7 @@
     "escolhas": [
       {
         "texto": "Ir e manter a história do estudo",
+        "costume": "risco",
         "resumo": "foi à festa dizendo que ia estudar",
         "resultado": {
           "texto": "A festa foi tudo o que prometia, e mais um pouco. Você entrou em casa às seis da manhã, com o tênis na mão, e {mae} dormia.",
@@ -371,6 +372,7 @@
       },
       {
         "texto": "Pedir para ir de verdade",
+        "costume": "firme",
         "resumo": "pediu a {mae} para ir à festa",
         "teste": { "atributo": "mae.confianca", "dificuldade": 62 },
         "sucesso": {
@@ -384,6 +386,7 @@
       },
       {
         "texto": "Ficar em casa",
+        "costume": "cauteloso",
         "resumo": "ficou em casa no sábado da festa",
         "resultado": {
           "texto": "Você viu a festa pelos stories. Parecia ótima, o que piorou tudo.",
@@ -394,6 +397,7 @@
   },
   {
     "id": "o_irmao_viu",
+    "encenada": true,
     "perto": true,
     "tipo": "npc",
     "ator": ["irmao"],
@@ -406,6 +410,7 @@
     "escolhas": [
       {
         "texto": "Comprar o silêncio com a sobremesa",
+        "costume": "calado",
         "resumo": "comprou o silêncio de {ator.quem} com a sobremesa do mês",
         "resultado": {
           "texto": "{ator} aceitou a sobremesa de um mês e a louça de duas semanas. Negociou como gente grande.",
@@ -414,6 +419,7 @@
       },
       {
         "texto": "Ameaçar contar o que {ator:ele|ela} apronta",
+        "costume": "firme",
         "resumo": "ameaçou {ator.quem} para não contar da festa",
         "resultado": {
           "texto": "{ator} jurou que não ia contar. Jurou de dedos cruzados, mas jurou.",
@@ -1012,6 +1018,7 @@
       },
       {
         "texto": "Esconder com a ajuda de um cúmplice",
+        "costume": "calado",
         "resumo": "escondeu o boletim de {ator.quem} com a ajuda de {irmao}",
         "condicoes": {
           "irmao.vivo": true,
@@ -1061,6 +1068,7 @@
     "escolhas": [
       {
         "texto": "Contar tudo no caminho de casa",
+        "costume": "firme",
         "resumo": "contou a {ator.quem} do boletim no caminho de casa",
         "resultado": {
           "texto": "{ator} andou dois quarteirões em silêncio. No terceiro, disse que nota se recupera, e que assinatura {ator:dele|dela} só existe uma.",

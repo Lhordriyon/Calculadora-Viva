@@ -171,6 +171,7 @@
       },
       {
         "texto": "Pôr a culpa em outra pessoa",
+        "costume": "calado",
         "resumo": "deixou {irmao} levar a culpa pelo rádio",
         "condicoes": { "irmao.vivo": true, "irmao.idade": { "min": 4 } },
         "bloqueio": "isso pede outra criança em casa",

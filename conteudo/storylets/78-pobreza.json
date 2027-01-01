@@ -19,6 +19,7 @@
     "escolhas": [
       {
         "texto": "Dividir o prato sem dizer nada",
+        "costume": "presente",
         "resumo": "dividiu o prato com a mãe",
         "resultado": {
           "texto": "Você empurrou metade para o lado dela e olhou para a parede. Ela sentou. Vocês comeram devagar, para durar, e falaram de qualquer coisa que não fosse o prato.",
@@ -42,6 +43,7 @@
       },
       {
         "texto": "Dizer que está sem fome",
+        "costume": "calado",
         "resumo": "mentiu que estava sem fome",
         "resultado": {
           "texto": "Os dois mentiram ao mesmo tempo, e o arroz ficou no meio, esfriando. Acabaram rindo. Comeram do mesmo prato, com a mesma colher.",
@@ -154,6 +156,7 @@
     "escolhas": [
       {
         "texto": "Dizer alto, de uma vez",
+        "costume": "firme",
         "resumo": "pediu fiado em voz alta",
         "resultado": {
           "texto": "A fila olhou. Uma mulher atrás de você disse, mais alto ainda: “O meu também, seu Jair.” Depois outra. O caderno era de quase todo mundo.",
@@ -168,6 +171,7 @@
       },
       {
         "texto": "Esperar a venda esvaziar",
+        "costume": "calado",
         "resumo": "esperou a fila acabar para pedir fiado",
         "resultado": {
           "texto": "Quarenta minutos lendo rótulo de lata. O dono esperou a última pessoa sair, pôs um pirulito em cima do arroz e não anotou o pirulito.",
@@ -182,6 +186,7 @@
       },
       {
         "texto": "Trocar o arroz por trabalho",
+        "costume": "trabalho",
         "resumo": "carregou caixas em troca do arroz",
         "resultado": {
           "texto": "Você carregou dezoito caixas, que ele poderia ter carregado sozinho. Voltou com o arroz pago e com a cabeça erguida, que era o que tinha ido buscar.",
@@ -264,6 +269,7 @@
     "escolhas": [
       {
         "texto": "Comemorar o gol do sapato",
+        "costume": "crianca",
         "resumo": "comemorou o gol do sapato",
         "resultado": {
           "texto": "Você correu o pátio de braços abertos, com um pé só calçado. Passaram a pedir sapato em toda falta. Você virou batedor oficial.",
@@ -285,6 +291,7 @@
       },
       {
         "texto": "Sentar e não jogar mais",
+        "costume": "calado",
         "resumo": "parou de jogar por vergonha do sapato",
         "resultado": {
           "texto": "No ano seguinte, o sapato serviu perfeitamente. Os colegas já tinham outro batedor.",
@@ -644,6 +651,7 @@
     "escolhas": [
       {
         "texto": "Fazer um elefante com as mãos",
+        "costume": "presente",
         "resumo": "fez sombras na parede com {ator}",
         "resultado": {
           "texto": "O elefante virou cachorro, o cachorro virou {ator}. Você riu de verdade, e a conta continuou na gaveta, no escuro, onde ninguém a lia.",
@@ -664,6 +672,7 @@
       },
       {
         "texto": "Contar a verdade, do tamanho certo",
+        "costume": "firme",
         "resumo": "explicou a {ator} por que a luz foi cortada",
         "resultado": {
           "texto": "{ator} ouviu, com cara de gerente de banco. No dia seguinte, havia três moedas em cima da conta e um bilhete: “para a luz”.",
@@ -685,6 +694,7 @@
       },
       {
         "texto": "Puxar o fio do poste",
+        "costume": "risco",
         "resumo": "ligou a luz por conta própria",
         "resultado": {
           "texto": "A luz voltou e piscou a noite toda, e você também, de olho no poste. {ator} perguntou se agora vocês eram ladrões. Você demorou demais para responder.",
