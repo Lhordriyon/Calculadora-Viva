@@ -67,6 +67,9 @@ export const ANDAMENTO_DAS_HISTORIAS = [
 ];
 
 export const ESCRITAS_DO_MOTOR: string[] = [
+  // O topo (topo.ts): o que cada um dos seis rivais acha de quem joga.
+  ...de(OPOSITORES, 'vinculo'),
+  ...de(OPOSITORES, 'magoa'),
   ...BENS_QUE_ACABAM,
   // as unidades operacionais (unidades.ts): a sede que a empresa ganha, a obra que fica pronta e a capacidade que muda
   ...['empresa', 'forma', 'cidade', 'capacidade', 'obra', 'porte', 'sede'].map((x) => `unidade.${x}`),
@@ -772,7 +775,7 @@ export const ETAPAS_DO_ANO = [
     nome: 'o topo: os picos do império, os seis rivais no lugar e a cena que eles, uma crise ou os herdeiros marcam para o ano',
     // O topo mede o império inteiro (os países, a pesquisa, o patrimônio, quem está perto) para saber o que há para perder.
     le: ['*'],
-    escreve: ['agenda', 'pais.fr_*', 'pessoa.fr_*', 'pessoa.ft_*', 'pessoa.vinculo', 'pessoa.traco', 'pessoa.trabalho', 'pessoa.ocupacao', 'pessoa.vivo', 'pessoa.nome', 'pessoa.genero', 'pessoa.nascimento'],
+    escreve: ['agenda', 'pais.fr_*', 'pessoa.fr_*', 'pessoa.ft_*', 'pessoa.vinculo', 'pessoa.traco', 'pessoa.trabalho', 'pessoa.ocupacao', 'pessoa.vivo', 'pessoa.nome', 'pessoa.genero', 'pessoa.nascimento', 'pessoa.magoa', 'pessoa.acordo', 'pessoa.humilhado', 'pessoa.venceu'],
   },
   {
     id: 'bens',
