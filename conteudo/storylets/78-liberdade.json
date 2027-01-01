@@ -5901,7 +5901,19 @@
     ],
     "onde": "qualquer",
     "intervalo": 3,
-    "texto": "A ladeira mais comprida do bairro, um carrinho de rolimã feito com [caixote de feira|tábua de armário|a porta velha do banheiro] e nenhum freio, porque freio é para quem pretende parar.",
+    "condicoes": { "semMarcas": ["carrinho_na_parede", "cicatriz_no_queixo", "chinelo_furado", "foto_da_melancia"] },
+    "texto": "{a_ladeira}",
+    "trechos": {
+      "a_ladeira": [
+        {
+          "se": { "marcas": ["desceu_a_ladeira"] },
+          "texto": "A mesma ladeira, e o carrinho remendado com [arame|um cabo de vassoura|a tampa de um isopor]. Ano após ano, alguém jura que ele ficou mais rápido. Freio, continua sem."
+        },
+        {
+          "texto": "A ladeira mais comprida do bairro, um carrinho de rolimã feito com [caixote de feira|tábua de armário|a porta velha do banheiro] e nenhum freio, porque freio é para quem pretende parar."
+        }
+      ]
+    },
     "resumo": "desceu a ladeira num carrinho de rolimã",
     "escolhas": [
       {
@@ -5916,6 +5928,7 @@
           "efeitos": {
             "felicidade": 10,
             "saude": 1,
+            "marcas": ["desceu_a_ladeira"],
             "agendar": [
               {
                 "evento": "a_cicatriz_da_ladeira",
@@ -5932,6 +5945,7 @@
           "efeitos": {
             "felicidade": 4,
             "saude": -5,
+            "marcas": ["desceu_a_ladeira"],
             "agendar": [
               {
                 "evento": "a_cicatriz_da_ladeira",
@@ -5951,7 +5965,8 @@
         "efeitos": {
           "felicidade": 8,
           "eu.popularidade": 2,
-          "agendar": [
+          "marcas": ["desceu_a_ladeira"],
+            "agendar": [
             {
               "evento": "a_cicatriz_da_ladeira",
               "em": [
@@ -5973,6 +5988,7 @@
     "encenada": true,
     "palco": "rua",
     "apenasAgendado": true,
+    "condicoes": { "marcas": ["desceu_a_ladeira"] },
     "onde": "qualquer",
     "tensao": 2,
     "texto": "Você voltou à rua da ladeira onde descia de rolimã. Está asfaltada, com lombada. Uma turma de crianças está no alto, com um carrinho de [caixote|tábua] e rodinhas de patins, discutindo quem tem coragem de ir primeiro.",

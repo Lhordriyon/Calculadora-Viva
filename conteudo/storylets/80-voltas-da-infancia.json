@@ -1,0 +1,478 @@
+[
+  {
+    "id": "a_moca_do_cadastro",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Na fila da [padaria|farmácia], uma mulher de crachá parou na sua frente: “Você é a criança do fubá!” Foi ela que fez o cadastro da sua família, no mês em que o leite acabou.",
+    "resumo": "reencontrou a moça que fez o cadastro da família",
+    "escolhas": [
+      {
+        "texto": "Mostrar quanto cresceu",
+        "resumo": "mostrou à moça do cadastro quanto tinha crescido",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ela mediu você com a mão no próprio ombro, tirou uma foto e pregou no mural da sala dela. Embaixo, à caneta: “o leite chegou”.",
+          "efeitos": {"felicidade": 5, "eu.popularidade": 2}
+        }
+      },
+      {
+        "texto": "Perguntar como faz para ajudar alguém",
+        "resumo": "levou uma vizinha para fazer o cadastro",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Três ruas abaixo havia outra despensa com um pacote só. Você foi na frente, mostrando o caminho, e segurou a senha a manhã inteira.",
+          "efeitos": {"felicidade": 3, "inteligencia": 1, "eu.popularidade": 3}
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_lagartixa_na_lousa",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Seu primeiro ano de escola, e todo mundo já sabia fazer fila. Aí uma lagartixa desceu pela lousa. A turma subiu nas cadeiras, com a professora junto. Você passou um ano inteiro no quintal. Conhece esse bicho.",
+    "resumo": "encontrou uma lagartixa na lousa da escola",
+    "escolhas": [
+      {
+        "texto": "Pegar com a mão",
+        "resumo": "pegou a lagartixa da lousa com a mão",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Você esperou, fez concha e levou até a janela. O rabo ficou, dançando sozinho na mesa da professora. Ninguém mais perguntou por que você não sabia fazer fila.",
+          "efeitos": {"felicidade": 5, "eu.popularidade": 4}
+        }
+      },
+      {
+        "texto": "Pedir silêncio e mostrar como ela anda",
+        "resumo": "ensinou a turma a andar feito lagartixa",
+        "costume": "crianca",
+        "resultado": {
+          "texto": "Dez minutos depois, trinta crianças andavam de barriga no chão, e a professora também. A diretora abriu a porta e fechou de novo.",
+          "efeitos": {"felicidade": 4, "inteligencia": 1.5, "eu.popularidade": 2}
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_toalha_de_novo",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Almoço de domingo, mesa cheia. Uma mão pequena segurou a ponta da toalha. Em cima, a garrafa de café. Em você não ficou marca, mas a mão da sua família foi direto para o seu braço.",
+    "resumo": "viu uma criança puxar a toalha com o café em cima",
+    "escolhas": [
+      {
+        "texto": "Segurar a garrafa",
+        "resumo": "segurou a garrafa de café que ia cair",
+        "costume": "risco",
+        "resultado": {
+          "texto": "A garrafa ficou. O pudim, não: desceu inteiro na sua camisa. A criança riu, lambeu o seu cotovelo e pediu mais.",
+          "efeitos": {"felicidade": 4, "eu.popularidade": 2}
+        }
+      },
+      {
+        "texto": "Pegar a criança no colo",
+        "resumo": "tirou a criança de perto da mesa",
+        "costume": "presente",
+        "resultado": {
+          "texto": "O café caiu no chão onde ela estava, um segundo antes. Ninguém falou nada. Depois todo mundo falou ao mesmo tempo, e a criança dormiu no seu ombro.",
+          "efeitos": {"felicidade": 2, "inteligencia": 1, "mae.vinculo": 4}
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caderneta_em_branco",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {"marcas": ["sem_vacina"]},
+    "texto": "A excursão da escola é para um parque com cachoeira. Pediram a autorização assinada e a cópia da caderneta de vacinação. A sua continua como saiu da gráfica.",
+    "resumo": "precisou da caderneta de vacinação em branco",
+    "escolhas": [
+      {
+        "texto": "Tomar todas de uma vez",
+        "resumo": "tomou todas as vacinas atrasadas de uma vez",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Duas em cada braço, e a enfermeira cantando para distrair. Você foi à cachoeira sem conseguir levantar os braços. Na foto, todo mundo acena, menos você.",
+          "efeitos": {"saude": 3, "felicidade": 2, "removerMarcas": ["sem_vacina"]}
+        }
+      },
+      {
+        "texto": "Ficar, e dizer que não queria ir",
+        "resumo": "perdeu a excursão por causa da caderneta em branco",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você passou a sexta na biblioteca, com o bibliotecário e um livro de cachoeiras. Na segunda, trouxeram para você uma pedra molhada.",
+          "efeitos": {"inteligencia": 2, "felicidade": -2}
+        }
+      }
+    ]
+  },
+  {
+    "id": "plateia_do_chuveiro",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Você saiu do banho e ouviu palmas. Na calçada, embaixo da janela do banheiro, quatro vizinhos em cadeiras de praia. Faz anos que é assim, toda noite às sete. Hoje alguém trouxe pipoca.",
+    "resumo": "descobriu a plateia do banho",
+    "escolhas": [
+      {
+        "texto": "Abrir a janela e dar o bis",
+        "resumo": "deu um bis pela janela do banheiro",
+        "costume": "risco",
+        "resultado": {
+          "texto": "De toalha no pescoço e pente na mão, você cantou até faltar água na rua. Dona Neide pediu a lenta. Você cantou a lenta.",
+          "efeitos": {"felicidade": 6, "eu.popularidade": 4}
+        }
+      },
+      {
+        "texto": "Cobrar a conta de água",
+        "resumo": "cobrou a conta de água da plateia do banho",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "Passaram um chapéu. Deu para a conta, para o xampu e para uma cadeira a mais, que agora é sua, nas noites em que outro canta.",
+          "efeitos": {"felicidade": 3, "dinheiro": 120}
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_apito_da_final",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "trechos": {"o_lugar": [{"se": {"saude": {"min": 70}}, "texto": "andando em volta da quadra"}, {"texto": "no banco, olhando"}]},
+    "texto": "Final entre as turmas, e o juiz ficou preso no trânsito. Alguém apontou para você, que passou o ano inteiro {o_lugar} e sabe a regra de cor. Penduraram o apito no seu pescoço.",
+    "resumo": "ganhou o apito da final entre as turmas",
+    "escolhas": [
+      {
+        "texto": "Apitar o que viu",
+        "resumo": "apitou um pênalti contra a própria turma",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Aos quarenta do segundo tempo, mão na bola. Da sua turma. Você apitou. Vaiaram, perderam e, na segunda, pediram que você apitasse o ano que vem.",
+          "efeitos": {"felicidade": 2, "inteligencia": 1, "eu.popularidade": 4}
+        }
+      },
+      {
+        "texto": "Fechar um olho para a sua turma",
+        "resumo": "não viu a mão na bola da própria turma",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Foi mão. O ginásio viu, a bola viu. Você coçou o olho. Sua turma ergueu a taça, e a cantina batizou um sanduíche de “Juiz Cego”.",
+          "efeitos": {"felicidade": 4, "eu.popularidade": -2}
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_gaveta_da_mae",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {"mae.vivo": true, "marcas": ["mae_em_casa"]},
+    "texto": "Procurando a tesoura, você achou um crachá novo, nunca usado, com a foto de {mae}. A data de início é daquele ano em que ela perguntou, e você disse: “Fica comigo”.",
+    "resumo": "achou o crachá que {mae} nunca usou",
+    "escolhas": [
+      {
+        "texto": "Pôr o crachá do lado do café dela",
+        "resumo": "devolveu a {mae} o crachá que ela nunca usou",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ela olhou a foto antes de olhar para você. “Eu era bonita, hein?” Na segunda, saiu às sete, de batom. Você fez o jantar. Queimou, e ela repetiu.",
+          "efeitos": {"mae.vinculo": 6, "felicidade": 2, "mae.renda": 18000, "removerMarcas": ["mae_em_casa"]}
+        }
+      },
+      {
+        "texto": "Guardar de volta e lavar a louça",
+        "resumo": "guardou o crachá de {mae} sem contar",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você lavou a louça da semana inteira. Ela encostou na porta: “O que você quebrou?” Você disse que nada. Não era bem verdade.",
+          "efeitos": {"mae.vinculo": 3, "mae.confianca": 3, "felicidade": -1, "inteligencia": 1}
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_olheiro_do_pastel",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "texto": "Na barraca de pastel, o olheiro daquela peneira sentou ao seu lado. “Eu lembro de você. Era o único rindo.” Ele empurrou o vinagrete para o seu lado e esperou.",
+    "resumo": "reencontrou o olheiro na barraca de pastel",
+    "escolhas": [
+      {
+        "texto": "Perguntar se ainda dá tempo",
+        "resumo": "pediu outra chance ao olheiro",
+        "costume": "trabalho",
+        "teste": {"atributo": "saude", "dificuldade": 70},
+        "sucesso": {
+          "texto": "Ele jogou uma tampinha para o alto. Você dominou no peito, duas no joelho e chutou no lixo, a dez metros. “Terça, às sete. Sem pastel.”",
+          "resumo": "ganhou do olheiro uma segunda chance",
+          "efeitos": {"felicidade": 6, "marcas": ["base_clube"], "agendar": [{"evento": "carreira_futebol", "em": [2, 4]}]}
+        },
+        "fracasso": {
+          "texto": "Você tentou dominar uma tampinha e chutou o vinagrete. Ele limpou a camisa devagar. “Continua rindo. É o que você faz melhor.”",
+          "resumo": "chutou o vinagrete na frente do olheiro",
+          "efeitos": {"felicidade": 2}
+        }
+      },
+      {
+        "texto": "Chamar o olheiro para o racha de domingo",
+        "resumo": "chamou o olheiro para jogar no racha de domingo",
+        "costume": "folga",
+        "resultado": {
+          "texto": "Ele foi, de sapato. Perdeu um gol feito, caiu sentado e não anotou nada a tarde toda. Agora vem todo domingo, e é sempre o último a ser escolhido.",
+          "efeitos": {"felicidade": 5, "eu.popularidade": 3, "saude": 0.5}
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_anel_no_fundo",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "ator": ["mae", "pai"],
+    "texto": "Festa no clube. {ator} chegou perto demais da borda, e a aliança caiu na parte funda da piscina. Três tentaram e voltaram sem ar. Aí olharam para você, que cheira a cloro desde pequen{o|a}.",
+    "resumo": "viu a aliança de {ator} cair no fundo da piscina",
+    "escolhas": [
+      {
+        "texto": "Mergulhar na primeira respiração",
+        "resumo": "achou a aliança de {ator} no fundo da piscina",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Lá embaixo não tem barulho. Você achou uma moeda, um grampo, um dente e, no ralo, a aliança. Subiu com ela no dedo errado e a festa inteira batendo na água.",
+          "efeitos": {"felicidade": 5, "ator.vinculo": 5, "eu.popularidade": 2}
+        }
+      },
+      {
+        "texto": "Ensinar {ator} a mergulhar e ir junto",
+        "resumo": "ensinou {ator} a mergulhar atrás da aliança",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Levou a tarde. Na décima vez, {ator} desceu segurando a sua mão, de bochecha cheia, e voltou com a aliança e um berro. Foi de roupa mesmo.",
+          "efeitos": {"felicidade": 4, "ator.vinculo": 8, "ator.confianca": 4}
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_bolo_pelo_gosto",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {"avo.vivo": true},
+    "texto": "A mão da vó {avo} anda tremendo, e o domingo está chegando. “Hoje o bolo é seu.” Da receita você não sabe nada. Só o gosto, de tanto lamber a colher.",
+    "resumo": "teve que fazer o bolo de fubá no lugar da vó",
+    "escolhas": [
+      {
+        "texto": "Fazer provando, até dar o gosto",
+        "resumo": "fez o bolo de fubá da vó só pelo gosto",
+        "costume": "crianca",
+        "resultado": {
+          "texto": "Foram quatro massas cruas e uma dor de barriga. Na quinta, a vó provou, fechou os olhos e perguntou quem tinha contado do cravo.",
+          "efeitos": {"felicidade": 5, "saude": -0.5, "avo.vinculo": 5, "marcas": ["receita_da_vo"]}
+        }
+      },
+      {
+        "texto": "Ser a mão dela",
+        "resumo": "fez o bolo de fubá com a vó {avo} ditando",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Ela ditava da cadeira: “Um tanto assim.” “Assim quanto, vó?” “Assim.” Saiu torto e alto. Ela cortou a primeira fatia segurando a sua mão, para a faca não tremer.",
+          "efeitos": {"felicidade": 3, "avo.vinculo": 9, "inteligencia": 1, "marcas": ["receita_da_vo"]}
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_homem_da_escada",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "perto": true,
+    "tipo": "npc",
+    "ator": ["filho", "irmao"],
+    "texto": "O homem da companhia de luz encostou a escada no poste e puxou o fio até a sua janela. {ator} abriu a porta antes de você: “Bom dia. A gente não é ladrão, não, né?”",
+    "resumo": "recebeu o homem da companhia de luz",
+    "escolhas": [
+      {
+        "texto": "Dizer que foi você",
+        "resumo": "assumiu o fio puxado do poste",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Ele anotou, parou e riscou. “Hoje eu vim só cortar o galho.” Deixou o telefone do desconto na conta. {ator} pediu para subir na escada e subiu três degraus.",
+          "efeitos": {"felicidade": 2, "ator.confianca": 6, "ator.vinculo": 3}
+        }
+      },
+      {
+        "texto": "Dizer que foi o vento",
+        "resumo": "culpou o vento pelo fio do poste",
+        "costume": "risco",
+        "resultado": {
+          "texto": "“Vento bom de nó”, ele disse, e cortou. Veio multa. À noite, {ator} acendeu a vela e fez com a mão, na parede, um homem numa escada.",
+          "efeitos": {"felicidade": -1, "dinheiro": -180, "ator.vinculo": 2}
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_bilhete_na_geladeira",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "perto": true,
+    "tipo": "npc",
+    "ator": ["mae", "pai"],
+    "texto": "Desde aquela discussão, você e {ator} só se falam por bilhete na geladeira. O de hoje diz: “ACABOU O LEITE.” Embaixo, menor: “e a graça”.",
+    "resumo": "trocou bilhetes na geladeira com {ator}",
+    "escolhas": [
+      {
+        "texto": "Responder com um desenho",
+        "resumo": "respondeu a {ator} com um desenho na geladeira",
+        "costume": "crianca",
+        "resultado": {
+          "texto": "Você desenhou {ator:um dragão de bermuda|uma dragoa de bobe}. No dia seguinte, o dragão tinha ganhado óculos, e havia leite. Dois litros.",
+          "efeitos": {"ator.vinculo": 6, "felicidade": 3}
+        }
+      },
+      {
+        "texto": "Ir buscar o leite e dizer em voz alta",
+        "resumo": "voltou a falar com {ator} por causa do leite",
+        "costume": "firme",
+        "resultado": {
+          "texto": "“Trouxe o leite.” A casa inteira parou. {ator} respondeu “tá” e, depois de um tempo, “e você, comeu?”. Era isso. Era só isso.",
+          "efeitos": {"ator.vinculo": 5, "ator.confianca": 4, "felicidade": 2}
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_toalha_molhada",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "perto": true,
+    "tipo": "npc",
+    "ator": ["mae", "pai"],
+    "texto": "Você engoliu aquela briga, e ela ficou guardada no quarto. Hoje {ator} achou uma toalha molhada na cama e disse só: “De novo?” A raiva saiu inteira, na hora errada, pela toalha errada.",
+    "resumo": "explodiu com {ator} por causa de uma toalha molhada",
+    "escolhas": [
+      {
+        "texto": "Dizer do que era, de verdade",
+        "resumo": "contou a {ator} o que tinha engolido daquela briga",
+        "costume": "firme",
+        "resultado": {
+          "texto": "Saiu tudo: a roupa, os amigos, o futuro. {ator} sentou na cama, bem em cima da toalha, e ouviu até o fim. Levantou com a roupa encharcada atrás. Ninguém riu. Depois riram.",
+          "efeitos": {"ator.vinculo": 5, "ator.confianca": 5, "felicidade": 2}
+        }
+      },
+      {
+        "texto": "Torcer a toalha no banheiro",
+        "resumo": "torceu a toalha até a raiva passar",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Você torceu até não sair mais água. Pendurou com quatro pregadores. {ator} passou no corredor e, sem dizer nada, deixou uma toalha seca na sua porta.",
+          "efeitos": {"felicidade": 1, "ator.vinculo": 2, "saude": 0.5}
+        }
+      }
+    ]
+  },
+  {
+    "id": "hoje_saio_eu",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "perto": true,
+    "tipo": "npc",
+    "ator": ["mae", "pai"],
+    "texto": "A discussão mal tinha começado, e {ator} pegou o casaco. “Aprendi com você. Hoje quem vai esfriar a cabeça sou eu.” A porta bateu. Na mesa ficaram as chaves de {ator:dele|dela}.",
+    "resumo": "ficou em casa enquanto {ator} saía para esfriar a cabeça",
+    "escolhas": [
+      {
+        "texto": "Ir atrás, com as chaves",
+        "resumo": "foi atrás de {ator} com as chaves",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Você achou {ator} no banco da praça, com um milho. Vocês deram três voltas no quarteirão sem tocar no assunto. Na terceira, o assunto tinha acabado.",
+          "efeitos": {"ator.vinculo": 6, "felicidade": 3}
+        }
+      },
+      {
+        "texto": "Esperar na janela, com a luz acesa",
+        "resumo": "esperou {ator} voltar, com a luz acesa",
+        "costume": "calado",
+        "resultado": {
+          "texto": "Nove, dez, onze horas. {ator} tocou a campainha e viu você abrir antes do segundo toque. “É assim que eu fico quando você sai”, disse.",
+          "efeitos": {"ator.confianca": 6, "ator.vinculo": 3, "inteligencia": 1}
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_casaco_na_cadeira",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "tipo": "npc",
+    "ator": ["mae", "pai", "amor", "amigo", "irmao", "filho"],
+    "texto": "Salão cheio, e uma cadeira vazia com um casaco em cima. {ator} está ao lado dela, de olho na porta. Já disse a quatro pessoas: “Está ocupada.” Ainda não está.",
+    "resumo": "viu que {ator} tinha guardado uma cadeira",
+    "escolhas": [
+      {
+        "texto": "Sentar antes de começar",
+        "resumo": "chegou antes da hora para sentar com {ator}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "{ator} olhou o relógio, olhou você, olhou o relógio. Tirou o casaco da cadeira devagar, como quem ganha uma aposta contra si {ator:mesmo|mesma}.",
+          "efeitos": {"ator.confianca": 8, "ator.vinculo": 4, "felicidade": 2}
+        }
+      },
+      {
+        "texto": "Chegar correndo, com a luz já apagada",
+        "resumo": "chegou no escuro à cadeira que {ator} guardou",
+        "costume": "risco",
+        "resultado": {
+          "texto": "Você pediu licença a onze joelhos. {ator} não virou o rosto, só tirou o casaco. “Eu disse que vinha”, sussurrou para a fileira de trás.",
+          "efeitos": {"ator.confianca": 3, "ator.vinculo": 3, "felicidade": 4}
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_lista_de_juramentos",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "tipo": "npc",
+    "ator": ["mae", "pai", "amor", "amigo", "irmao", "filho"],
+    "texto": "{ator} tirou um papel dobrado da carteira: as suas promessas, numeradas, com data. São catorze. “Não estou cobrando. Escolhe uma. As outras eu rasgo.”",
+    "resumo": "leu a lista de promessas que {ator} guardava",
+    "escolhas": [
+      {
+        "texto": "Escolher a mais velha",
+        "resumo": "cumpriu a promessa mais antiga que fez a {ator}",
+        "costume": "presente",
+        "resultado": {
+          "texto": "Número um: ensinar a assobiar com dois dedos. Levou a tarde e muito cuspe. Quando saiu o primeiro assobio, um táxi parou.",
+          "efeitos": {"ator.confianca": 8, "ator.vinculo": 5, "felicidade": 3}
+        }
+      },
+      {
+        "texto": "Pedir o papel e riscar uma por mês",
+        "resumo": "ficou com a lista de promessas de {ator}",
+        "costume": "trabalho",
+        "resultado": {
+          "texto": "O papel foi para a sua carteira, atrás do dinheiro. Toda vez que você paga o pão, ele aparece. Em um ano, sobraram três. Uma delas é parar de prometer.",
+          "efeitos": {"ator.confianca": 5, "inteligencia": 1, "felicidade": -1}
+        }
+      }
+    ]
+  }
+]

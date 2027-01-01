@@ -100,8 +100,14 @@
     "verbo": "familia",
     "rotulo": "dia no trabalho dos pais",
     "idade": [8, 12],
-    "condicoes": { "pai.vivo": true, "semMarcas": ["pai.ausente"] },
-    "texto": "{pai} te levou para um dia no trabalho dele. Você entendeu pela primeira vez onde ele passava o dia, e por que chegava cansado.",
+    "condicoes": { "pai.vivo": true, "semMarcas": ["pai.ausente", "pai.desempregado"] },
+    "texto": "{o_dia}",
+    "trechos": {
+      "o_dia": [
+        { "se": { "idade": { "max": 9 } }, "texto": "{pai} te levou para um dia no trabalho dele. A palavra era “{pai.ocupacao}”. Você viu de perto o que era isso, e por que ele chegava cansado." },
+        { "texto": "Dia de trabalho com {pai}, {pai.ocupacao}. Dessa vez você ajudou: carregou uma coisa de um lado para o outro, e depois de volta. Ele contou para todo mundo." }
+      ]
+    },
     "resumo": "passou um dia no trabalho do pai",
     "efeitos": { "pai.vinculo": 4, "inteligencia": 1 }
   },

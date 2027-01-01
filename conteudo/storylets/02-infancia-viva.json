@@ -5,6 +5,7 @@
     "desde": 1950,
     "idade": [9, 13],
     "peso": 24,
+    "condicoes": { "semMarcas": ["desceu_a_ladeira"] },
     "texto": "A turma da ladeira juntou uma tábua, uma corda e quatro rolimãs. Falta freio e falta piloto. Todo mundo olha para você.",
     "resumo": "virou piloto de teste de um carrinho de rolimã",
     "trechos": {"cobaia": [{"se": {"amigo.vivo": true}, "texto": "{amigo}"}, {"texto": "{o|a} vizinh{o|a}"}]},
@@ -108,7 +109,7 @@
     "resumo": "explicou a cicatriz do queixo",
     "escolhas": [
       {"texto": "Contar do meio-fio", "resumo": "contou a verdade sobre a cicatriz do queixo", "resultado": {"texto": "Você contou com som, gesto e a parte do gesso. Na curva, a cabeça da pessoa veio parar no seu ombro e ficou. Você não se mexeu por quarenta quilômetros.", "efeitos": {"felicidade": 5, "eu.popularidade": 2}}},
-      {"texto": "Dizer que foi um tubarão", "resumo": "disse que a cicatriz do queixo era de tubarão", "resultado": {"texto": "“Tubarão. Dos pequenos.” O ônibus inteiro parou para ouvir. Na volta, o tubarão já tinha quatro metros, e o motorista pediu para contar de novo.", "efeitos": {"felicidade": 4, "eu.popularidade": 4}}}
+      {"texto": "Dizer que foi um duelo", "resumo": "disse que a cicatriz do queixo era de um duelo", "resultado": {"texto": "“Duelo. De espada. Eu ganhei.” O ônibus inteiro parou para ouvir. Na volta, já eram três espadachins numa ponte, e o motorista pediu para contar de novo.", "efeitos": {"felicidade": 4, "eu.popularidade": 4}}}
     ]
   },
   {

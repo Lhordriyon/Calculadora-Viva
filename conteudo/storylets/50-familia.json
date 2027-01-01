@@ -451,7 +451,7 @@
         "resumo": "bateu de frente com {ator.quem}", "costume": "firme",
         "resultado": {
           "texto": "A discussão durou até o jantar. Ninguém ganhou, mas {nos:os dois|as duas} saíram com razão.",
-          "efeitos": { "ator.vinculo": -9, "felicidade": -1 }
+          "efeitos": { "agendar": [{ "evento": "o_bilhete_na_geladeira", "em": [1, 2] }], "ator.vinculo": -9, "felicidade": -1 }
         }
       },
       {
@@ -459,7 +459,7 @@
         "resumo": "engoliu em seco numa briga em casa", "costume": "calado",
         "resultado": {
           "texto": "Você ficou quiet{o|a}. A raiva foi junto para o quarto e dormiu com você.",
-          "efeitos": { "felicidade": -2.5, "ator.vinculo": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_toalha_molhada", "em": [1, 3] }], "felicidade": -2.5, "ator.vinculo": 1 }
         }
       },
       {
@@ -467,7 +467,7 @@
         "resumo": "saiu de casa para esfriar a cabeça", "costume": "calado",
         "resultado": {
           "texto": "{refugio} Voltou mais calm{o|a}, e {ator} também.",
-          "efeitos": { "felicidade": 1, "amigo.vinculo": 3, "ator.vinculo": -2 }
+          "efeitos": { "agendar": [{ "evento": "hoje_saio_eu", "em": [1, 3] }], "felicidade": 1, "amigo.vinculo": 3, "ator.vinculo": -2 }
         }
       }
     ]

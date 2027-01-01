@@ -62,7 +62,7 @@
         "resumo": "teve a família inscrita no programa social do governo",
         "resultado": {
           "texto": "Duas manhãs na fila do cadastro, uma assistente social paciente e, no mês seguinte, leite e feijão na despensa.",
-          "efeitos": { "saude": 1, "mae.dinheiro": 1500, "felicidade": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_moca_do_cadastro", "em": [5, 8] }], "saude": 1, "mae.dinheiro": 1500, "felicidade": 1 }
         }
       }
     ]
@@ -200,7 +200,7 @@
         "resumo": "ficou mais um ano em casa antes da escola",
         "resultado": {
           "texto": "Mais um ano de quintal, desenho na TV e colo. A escola espera.",
-          "efeitos": { "felicidade": 2, "inteligencia": -1 }
+          "efeitos": { "agendar": [{ "evento": "a_lagartixa_na_lousa", "em": [2, 3] }], "felicidade": 2, "inteligencia": -1 }
         }
       }
     ]
@@ -262,7 +262,7 @@
         "bloqueio": "a família não tem plano",
         "resultado": {
           "texto": "Atendimento em vinte minutos e uma pomada importada. Nem marca fica.",
-          "efeitos": { "saude": -1, "mae.dinheiro": -2500 }
+          "efeitos": { "agendar": [{ "evento": "a_toalha_de_novo", "em": [7, 11] }], "saude": -1, "mae.dinheiro": -2500 }
         }
       },
       {
@@ -405,12 +405,12 @@
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "O surto passou pela rua e não entrou em casa. Sorte, não ciência.",
-          "efeitos": { "felicidade": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_caderneta_em_branco", "em": [3, 6] }], "felicidade": 1 }
         },
         "fracasso": {
           "texto": "Febre alta, manchas e duas semanas no hospital. Você volta para casa {mais magro|mais magra}, e a caderneta, ainda em branco.",
           "resumo": "pegou sarampo e passou duas semanas {internado|internada}",
-          "efeitos": { "saude": -12, "felicidade": -3, "mae.vinculo": 3 }
+          "efeitos": { "agendar": [{ "evento": "a_caderneta_em_branco", "em": [3, 6] }], "saude": -12, "felicidade": -3, "mae.vinculo": 3 }
         }
       }
     ]
@@ -490,7 +490,7 @@
         "resumo": "trocou o coral pelo futebol do recreio", "costume": "crianca",
         "resultado": {
           "texto": "O professor insiste uma vez, depois desiste. Você canta só no chuveiro, e muito bem.",
-          "efeitos": { "saude": 1, "felicidade": 1 }
+          "efeitos": { "agendar": [{ "evento": "plateia_do_chuveiro", "em": [2, 5] }], "saude": 1, "felicidade": 1 }
         }
       }
     ]
@@ -511,7 +511,7 @@
         "bloqueio": "a natação custa caro",
         "resultado": {
           "texto": "Duas vezes por semana na piscina do clube. Um ano depois, o chiado é raro e o fôlego, de atleta.",
-          "efeitos": { "saude": 5, "felicidade": 1, "mae.dinheiro": -2000 }
+          "efeitos": { "agendar": [{ "evento": "o_anel_no_fundo", "em": [3, 5] }], "saude": 5, "felicidade": 1, "mae.dinheiro": -2000 }
         }
       },
       {
@@ -519,7 +519,7 @@
         "resumo": "conviveu com a asma no banco de reserva",
         "resultado": {
           "texto": "Você vira o melhor torcedor da turma. O fôlego fica para depois.",
-          "efeitos": { "saude": -1, "felicidade": -2 }
+          "efeitos": { "agendar": [{ "evento": "o_apito_da_final", "em": [1, 4] }], "saude": -1, "felicidade": -2 }
         }
       },
       {
@@ -527,7 +527,7 @@
         "resumo": "combinou com a professora de correr no próprio ritmo",
         "resultado": {
           "texto": "Ela marcou as voltas em caminhada e deixou você com o apito. No fim do ano, você correu a última inteira.",
-          "efeitos": {
+          "efeitos": { "agendar": [{ "evento": "o_apito_da_final", "em": [1, 4] }],
             "saude": 1,
             "felicidade": 1
           }
@@ -592,7 +592,7 @@
         "resumo": "pediu à mãe para continuar em casa",
         "resultado": {
           "texto": "Ela fica mais um ano. Você não sabe ainda o que isso custou, e ela nunca vai dizer.",
-          "efeitos": { "mae.vinculo": 2, "felicidade": 2 }
+          "efeitos": { "agendar": [{ "evento": "a_gaveta_da_mae", "em": [5, 8] }], "mae.vinculo": 2, "felicidade": 2 }
         }
       }
     ]

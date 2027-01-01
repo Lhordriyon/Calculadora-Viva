@@ -418,7 +418,7 @@
         "resumo": "aprendeu a nadar no clube",
         "resultado": {
           "texto": "Aprendeu a nadar e passou a cheirar a cloro vinte e quatro horas por dia.",
-          "efeitos": { "saude": 3, "felicidade": 1, "marcas": ["nadador"] }
+          "efeitos": { "agendar": [{ "evento": "o_anel_no_fundo", "em": [3, 7] }], "saude": 3, "felicidade": 1, "marcas": ["nadador"] }
         },
         "condicoes": { "classe_origem": { "min": 3 } },
         "bloqueio": "a mensalidade do clube não cabe"
@@ -448,7 +448,7 @@
         "resumo": "preferiu lamber a colher a aprender a receita da vó", "costume": "crianca",
         "resultado": {
           "texto": "Você comeu metade da massa crua. A vó fingiu não ver, como sempre.",
-          "efeitos": { "felicidade": 3 }
+          "efeitos": { "agendar": [{ "evento": "o_bolo_pelo_gosto", "em": [3, 5] }], "felicidade": 3 }
         }
       }
     ]

@@ -575,7 +575,7 @@
         "resumo": "cumpriu o que prometeu a {ator}", "costume": "presente",
         "resultado": {
           "texto": "Você apareceu na hora, do jeito combinado. {ator} ficou {ator:desconfiado|desconfiada} do mesmo jeito, mas sorriu.",
-          "efeitos": { "ator.confianca": 10, "ator.vinculo": 4, "felicidade": -1 }
+          "efeitos": { "agendar": [{ "evento": "o_casaco_na_cadeira", "em": [1, 2] }], "ator.confianca": 10, "ator.vinculo": 4, "felicidade": -1 }
         }
       },
       {
@@ -583,7 +583,7 @@
         "resumo": "prometeu de novo a {ator}",
         "resultado": {
           "texto": "Você jurou. {ator} guardou o juramento junto com os outros.",
-          "efeitos": { "ator.confianca": -6 }
+          "efeitos": { "agendar": [{ "evento": "a_lista_de_juramentos", "em": [1, 3] }], "ator.confianca": -6 }
         }
       },
       {
@@ -591,7 +591,7 @@
         "resumo": "parou de prometer coisas a {ator}", "costume": "ausente",
         "resultado": {
           "texto": "Sem promessa, ninguém se decepciona. {ator} achou estranho, depois achou melhor.",
-          "efeitos": { "ator.confianca": 2 }
+          "efeitos": { "agendar": [{ "evento": "o_casaco_na_cadeira", "em": [1, 3] }], "ator.confianca": 2 }
         }
       }
     ]

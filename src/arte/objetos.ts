@@ -46,7 +46,7 @@ export function daInfancia(vida: EstadoVida): string[] {
   const pintada = vida.vistos['a_mao_na_parede']?.length && !q['mao_de_chocolate'] ? [{ k: 'vago', quando: vida.vistos['birra_no_mercado']?.[0] ?? 0 }] : [];
   return [...marcas, ...mural, ...pintada].sort((a, b) => a.quando - b.quando).map((x) => x.k);
 }
-const DE_ONDE_VEIO: Readonly<Record<string, string>> = { carrinho_na_parede: 'descer_de_rolima', foto_da_melancia: 'descer_de_rolima' };
+const DE_ONDE_VEIO: Readonly<Record<string, string>> = { carrinho_na_parede: 'piloto_de_teste', foto_da_melancia: 'piloto_de_teste' };
 interface NaParede { w: number; h: number; g: (o: Quadro) => void; solto: boolean }
 /** Alguma coisa da infância está pendurada? */
 export const temParede = (modelos: ReadonlySet<string>): boolean => pecasDaParede(modelos, 0).length > 0;

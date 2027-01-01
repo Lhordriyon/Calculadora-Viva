@@ -182,7 +182,7 @@ export const ultimaFileira: Cenario = (q, e) => {
     const j = senta(e.eu, 86, conta ? { bracos: [[-100 - g * 14, -130], [100 + g * 14, 130]], rosto: { vira: todos ? 0 : 3, expr: e.escolha === 1 ? (t % 16 < 8 ? 'riso' : 'susto') : 'riso', fala: false } } : { bracos: [[-10, 30], [12, -24]], rosto: { vira: 3, expr: 'vergonha', pisca: t % 25 === 0 } });
     const jp = senta(alguemEspecial, 120, conta ? { bracos: [[-30, 150], [30, -150]], maosNoRosto: e.escolha === 1, rosto: { vira: -3, expr: e.escolha === 1 ? 'susto' : 'riso' } } : { lado: -1, tronco: -6, bracos: [[-10, 20], [-96, -98]], rosto: { vira: -3, expr: 'sorriso', pisca: t % 31 === 0 } });
     if (!conta && (t >> 2) % 3 < 2) for (const i of [0, 1, 2]) q.px(j.cabeca[0] + 9 + i, j.cabeca[1] + 2 - i * 2, 20);
-    toques.push(toque('eu', 86, 146, j, conta ? (e.escolha === 1 ? 'E aí ele ABRIU A BOCA!' : 'Aí eu vi o meio-fio chegando…') : 'Isso? Ah. Isso.'), toque('', 120, 146, jp, conta ? 'Mentira!' : 'Doeu?'));
+    toques.push(toque('eu', 86, 146, j, conta ? (e.escolha === 1 ? 'E aí ele PUXOU A ESPADA!' : 'Aí eu vi o meio-fio chegando…') : 'Isso? Ah. Isso.'), toque('', 120, 146, jp, conta ? 'Mentira!' : 'Doeu?'));
   }
   const fala: readonly [string, number, boolean, number][] = [['excursao um', 24, true, 34], ['excursao dois', 158, false, 26]];
   for (const [nome, x, mulher] of fala) {
@@ -190,15 +190,13 @@ export const ultimaFileira: Cenario = (q, e) => {
     senta(a, x, todos ? { bracos: [[-20, 20], [20, -20]], rosto: { vira: x < 90 ? 3 : -3, expr: (t >> 3) % 2 ? 'susto' : 'riso' } } : { tomba: 3, rosto: { pisca: true, vira: x < 90 ? -2 : 2 } });
   }
   if (todos) {
-    // o tubarão que a história inventa, por cima das cabeças
+    // o duelo que a história inventa, por cima das cabeças
     const s = Math.min(1, (t - 10) / 30);
-    const w = Math.round(vai(26, 60, s));
-    const bx = 100 - (w >> 1);
+    const w = Math.round(vai(34, 64, s));
     q.elipse(100, 74, (w >> 1) + 11, 15, 0); q.elipse(100, 74, (w >> 1) + 10, 14, 6); q.elipse(91, 90, 3, 2, 6);
-    for (let i = 0; i < w; i++) { const h = Math.round(Math.sin((i / w) * Math.PI) * w * 0.14) + 1; q.ret(bx + i, 75 - h, 1, h, 3); q.ret(bx + i, 75, 1, Math.round(h * 0.7), 5); }
-    for (let k = 0; k < w * 0.11; k++) q.ret(100 - 3 + k, 75 - Math.round(w * 0.14) - Math.round(w * 0.11) + k, 2, Math.round(w * 0.11) - k + 1, 3);
-    for (let k = 0; k < w * 0.15; k++) { q.ret(bx + 2 - k, 75 - k, 3, 1, 3); q.ret(bx + 2 - k, 75 + k, 3, 1, 3); }
-    q.px(bx + w - 8, 72, 0); for (let i = 0; i < 4; i++) q.px(bx + w - 7 + i * 1, 77 + (i % 2), 16);
+    // quem conta, de capa e espada, e um rival a mais a cada curva
+    const figura = (x: number, cor: number, capa: number, lado: 1 | -1): void => { const k = balanco(t + x, 1); q.elipse(x, 68, 3, 3, cor); q.ret(x - 4, 64, 9, 2, capa); q.ret(x - 2, 71, 5, 7, capa); q.ret(x - 2 - lado * 2, 72, 2, 6, capa); q.ret(x - 2, 78, 2, 5, 1); q.ret(x + 1, 78, 2, 5, 1); q.linha(x + lado * 3, 73, x + lado * 12, 70 + k * 4, 2); };
+    figura(s < 1 ? 92 : 80, 9, 16, 1); for (let i = 0; i < (s < 0.5 ? 1 : s < 1 ? 2 : 3); i++) figura((s < 1 ? 110 : 102) + i * 9, 11, [1, 26, 30][i]!, -1);
   } else if (fala.length) toques.push({ x: 8, y: 90, w: 32, h: 50, fala: 'Zzz…' });
   return toques;
 };

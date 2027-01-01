@@ -263,6 +263,25 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
 
   if (vida.vivo) {
     const espera = esperasDe(vida, conteudo).find((x) => motivoParaNaoResponder(vida, conteudo, { tipo: 'responder', evento: x.evento }) === null);
+    /* Com escolhas sobrando, viver o ano é a opção secundária; sem nenhuma (o bebê), é a principal. */
+    const viver = (
+      <button
+        class={`botao grande viver${acoes.length > 0 ? ' secundario' : ''}`}
+        type="button"
+        onClick={() => {
+          if (cedo()) return;
+          aoAvancar();
+        }}
+        aria-label={acoes.length > 0 ? `Viver mais 1 ano, ${restantes === 1 ? 'sem usar a escolha que sobra' : `sem usar as ${restantes} escolhas que sobram`}` : `Viver mais 1 ano: fazer ${vida.idade + 1}`}
+      >
+        <span class="rotulo-viver">
+          Viver mais 1 ano
+          {acoes.length > 0 && <small class="sobram"> · sobram {restantes}</small>}
+        </span>
+      </button>
+    );
+    // Na infância são quatro verbos: o ano cabe na segunda linha deles.
+    const junto = acoes.length === 4 && vida.idade < IDADE_DE_AGIR && !espera;
     return (
       <div class="palco">
         {acoes.length > 0 && (
@@ -304,6 +323,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                   )}
                 </button>
               ))}
+              {junto && viver}
             </div>
           </section>
         )}
@@ -316,6 +336,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             Responder: {espera.assunto} <small>até {espera.ano}</small>
           </button>
         )}
+        {!junto && (
         <div class="pe">
         {vida.idade >= IDADE_DE_AGIR && (
           <button
@@ -329,22 +350,9 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
             Agir
           </button>
         )}
-        {/* Com escolhas sobrando, viver o ano é a opção secundária; sem nenhuma (o bebê), é a principal. */}
-        <button
-          class={`botao grande viver${acoes.length > 0 ? ' secundario' : ''}`}
-          type="button"
-          onClick={() => {
-            if (cedo()) return;
-            aoAvancar();
-          }}
-          aria-label={acoes.length > 0 ? `Viver mais 1 ano, ${restantes === 1 ? 'sem usar a escolha que sobra' : `sem usar as ${restantes} escolhas que sobram`}` : `Viver mais 1 ano: fazer ${vida.idade + 1}`}
-        >
-          <span class="rotulo-viver">
-            Viver mais 1 ano
-            {acoes.length > 0 && <small class="sobram"> · sobram {restantes}</small>}
-          </span>
-        </button>
+        {viver}
         </div>
+        )}
       </div>
     );
   }

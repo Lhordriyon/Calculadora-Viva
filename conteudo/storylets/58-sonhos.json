@@ -565,6 +565,7 @@
   },
   {
     "id": "o_primeiro_comicio",
+    "encenada": true,
     "situacao": "sonho",
     "peso": 4,
     "idade": [

@@ -845,6 +845,10 @@ button {
   color: var(--texto-suave);
 }
 
+.indicador .barra {
+  flex: 1 0 100%;
+}
+
 @container cabecalho (min-width: 12.5em) {
   .indicadores {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -903,10 +907,6 @@ button {
     color: var(--ruim);
     transform: scale(1);
   }
-}
-
-.indicador .barra {
-  flex: 1 0 100%;
 }
 
 /* O medidor: a trilha é a mesma cor, mais clara; o valor é uma escala (anima sem refazer o layout). */
@@ -1198,6 +1198,35 @@ button {
   color: var(--ruim);
 }
 
+/* Com a letra grande na tela estreita, a coluna da idade comia um quinto de cada linha: a idade entra no começo do texto,
+   e a história ocupa a largura toda. */
+@container vida (max-width: 19em) {
+  .ano {
+    display: block;
+  }
+
+  .ano::before {
+    display: none;
+  }
+
+  .ano > .idade {
+    float: left;
+    width: auto;
+    min-width: 1.9em;
+    height: 1.6em;
+    margin: 4px 8px 0 0;
+    padding: 0 5px;
+  }
+
+  .entrada p {
+    line-height: 1.38;
+  }
+
+  .linha-do-tempo {
+    padding-inline: 12px;
+  }
+}
+
 /* Na faixa estreita ficam as duas partes que mais pesaram, e o resto está no extrato da folha Dinheiro. */
 @container vida (max-width: 24em) {
   .ano > .balanco .extra {
@@ -1343,6 +1372,18 @@ button {
 
 .verbos {
   grid-template-columns: repeat(3, 1fr);
+}
+
+/* Com quatro verbos, a segunda linha tinha dois lugares vazios: o ano entra neles, e a história ganha a altura. */
+.verbos .botao.viver {
+  grid-column: span 2;
+  min-height: 46px;
+  margin: 0;
+  padding: 2px 4px;
+}
+
+.verbos .botao.viver .sobram {
+  display: none;
 }
 
 /* A cor do verbo (a do atributo que ele mexe) fica só na borda; o nome nunca é cortado (quebra linha). */

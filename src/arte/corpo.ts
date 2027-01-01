@@ -24,6 +24,8 @@ export interface Pose {
   queixo?: readonly [number, number];
   rosto?: Gesto;
   descalco?: boolean;
+  /** Nadando, no colo ou no alto: sem sombra no chão. */
+  noAr?: boolean;
   /** Os braços passam por trás do corpo. */
   bracosAtras?: boolean;
   /** As pernas passam na frente do tronco (sentado de frente, agachado). */

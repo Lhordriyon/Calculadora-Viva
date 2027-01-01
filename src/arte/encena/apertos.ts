@@ -172,7 +172,7 @@ export const boletimNaMochila: Cenario = (q, e) => {
     const j = naCadeira(q, e.eu, 78, 148, { bracos: [[-30, 60], [44 + g * 5, 40]], rosto: { vira: 1, olha: 1, expr: t % 40 < 28 ? 'foco' : 'riso' } });
     tampo(q, 46, 130, 108); objeto(q, 82, 124, 28, 9, (o) => { o.ret(0, 2, 28, 6, 6); o.ret(13, 0, 2, 7, 5); for (const y of [3, 5]) { o.ret(2, y, 9, 1, 26); o.ret(17, y, 6, 1, 26); } });
     q.linha(j.maos[1][0], j.maos[1][1], j.maos[1][0] + 5, j.maos[1][1] - 6, 19);
-    balao(q, 100, 74, ['7+5', '12', '9X8', '72!'][Math.floor(t / 14) % 4]!, 26, 2);
+    balao(q, 100, 74, ['7+5?', '7+5=12', '9X8?', '9X8=72'][Math.floor(t / 14) % 4]!, 26, 2);
     toques.push(toque('mae', 122, 148, jm, 'E sete vezes oito? Sem olhar.'), toque('eu', 78, 148, j, 'Cinquenta e… seis!'));
     return toques;
   }

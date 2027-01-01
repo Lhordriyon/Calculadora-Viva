@@ -116,6 +116,16 @@ export const oBoatoCresceu: Cenario = (q, e) => {
   const jf = gente(q, { ...alguem('quem pos a mala', 44, true, 'florido') }, { bracos: [[-90, -150], [90, 150]], rosto: { vira: -2, olha: 0, expr: 'riso' } }, 134, 150); objeto(q, 152, 132, 24, 19, (o) => { o.ret(0, 4, 24, 15, 11); o.ret(8, 0, 8, 5, 1); o.ret(9, 2, 6, 3, 5); o.ret(0, 10, 24, 1, 19); o.ret(4, 4, 2, 15, 12); o.ret(18, 4, 2, 15, 12); }); const j = gente(q, e.eu, { bracos: [[-40, 60], [80, 86]], rosto: { vira: 2, olha: 1, expr: 'serio' } }, 82, 152); toques.push(toque('eu', 82, 152, j, 'E essa mala?'), toque('', 134, 150, jf, 'Ficava melhor com a mala!')); return toques;
 };
 
+/** O gato rajado, de frente: orelha em ponta, bigode, rabo em pé. */
+const gatoDeFrente = (o: Quadro, x: number, y: number, t: number): void => {
+  const r = Math.round(Math.sin(t / 4) * 2); for (let i = 0; i < 16; i++) o.ret(x + 11 + Math.round(Math.sin((i + r) / 4) * 2), y - i, 3, 1, i % 5 < 2 ? 12 : 18);
+  o.elipse(x, y - 1, 9, 6, 18);
+  for (let i = 0; i < 7; i++) { const w = i + 1; o.ret(x - 10, y - 24 + i, w, 1, i > 3 && w > 2 ? 18 : 18); o.ret(x + 11 - w, y - 24 + i, w, 1, 18); if (i > 2) { o.ret(x - 9, y - 24 + i, w - 3, 1, 31); o.ret(x + 10 - w + 2, y - 24 + i, w - 3, 1, 31); } }
+  o.elipse(x, y - 13, 10, 7, 18); for (const d of [-4, 0, 4]) o.ret(x + d, y - 20, 1, 4, 12);
+  const pisca = t % 26 < 2; for (const d of [-5, 3]) { if (pisca) o.ret(x + d, y - 13, 3, 1, 1); else { o.ret(x + d, y - 15, 3, 4, 23); o.ret(x + d + 1, y - 15, 1, 4, 0); } }
+  o.ret(x - 2, y - 10, 5, 3, 20); o.ret(x - 1, y - 11, 3, 1, 31); o.px(x, y - 10, 1);
+  for (const d of [0, 2]) { o.linha(x - 6, y - 10 + d, x - 13, y - 12 + d * 2, 6); o.linha(x + 6, y - 10 + d, x + 13, y - 12 + d * 2, 6); }
+};
 export const oVideoQueViralizou: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const tela = (x: number, y: number, dentro: (o: Quadro) => void): void => objeto(q, x, y, 50, 74, (o) => { o.ret(0, 0, 50, 74, 1); o.ret(3, 5, 44, 62, 30); dentro(o); });
   if (e.quando === 'depois' && e.escolha === 2) {
@@ -128,7 +138,7 @@ export const oVideoQueViralizou: Cenario = (q, e) => {
   }
   if (e.escolha === 0) { const emp = alguem('empresario do video', 46, false, 'terno'); const je = gente(q, emp, { bracos: [[-80, -84], [30, 40]], rosto: { vira: -2, olha: 0, expr: 'riso', fala: t % 6 < 3 } }, 146, 148); const [x, y] = je.maos[0]; objeto(q, x - 20, y - 12, 24, 42, (o) => { o.ret(0, 0, 24, 42, 6); for (let i = 0; i < 9; i++) o.ret(3, 4 + i * 3, 18 - ((i * 5) % 8), 1, 4); o.ret(3, 34, 18, 1, 16); o.ret(14, 16, 2, 3, 16); }); const j = gente(q, e.eu, { bracos: [[-30, 40], [76, 60]], rosto: { vira: 2, olha: 1, expr: 'foco' } }, 74, 152); q.linha(j.maos[1][0], j.maos[1][1], j.maos[1][0] + 5, j.maos[1][1] + 4, 26); toques.push(toque('eu', 74, 152, j, 'E essa vírgula aqui?'), toque('', 146, 148, je, 'Qual vírgula? Assina em cima dela.')); return toques; }
   if (e.certo) { const b = balanco(t, 2); objeto(q, 122, 84, 26, 28, (o) => { o.elipse(13, 13, 12, 12, 19); o.elipse(13, 13, 9, 9, 20); o.ret(9, 5, 8, 15, 1); o.ret(10, 7, 6, 11, 28); }); q.ret(134, 112, 2, 38, 1); q.linha(134, 140, 126, 152, 1); q.linha(135, 140, 143, 152, 1); const j = gente(q, e.eu, { bracos: [[-120 + b * 30, -150], [60 - b * 30, 130]], rosto: { vira: 2, olha: 0, expr: 'riso', fala: t % 4 < 2 } }, 80, 152 - Math.abs(b) * 3); nota(q, 52, 104 - (t % 18)); nota(q, 104, 100 - ((t + 9) % 18)); objeto(q, 30, 64, 46, 16, (o) => { o.ret(0, 0, 46, 16, 6); escrever(o, 7, 5, 'DIA 30', 16); }); toques.push(toque('eu', 80, 152, j, 'Todo mundo agora! Vocês sabem o refrão!')); return toques; }
-  tela(106, 64, (o) => { const b = balanco(t, 1); o.ret(6, 42, 38, 8, 1); for (let i = 0; i < 9; i++) o.ret(7 + i * 4, 43, 3, 6, 6); o.ret(16, 26, 18, 16, 18); o.ret(15, 21, 5, 6, 18); o.ret(30, 21, 5, 6, 18); o.ret(20, 31, 2, 3, 1); o.ret(28, 31, 2, 3, 1); o.ret(14, 38 + b, 5, 5, 20); o.ret(31, 38 - b, 5, 5, 20); escrever(o, 9, 56, '9 MILHÕES', 19); }); const j = gente(q, e.eu, { bracos: [[-30, 40], [30, -40]], rosto: { vira: 2, olha: 0, expr: 'vergonha' } }, 70, 152); toques.push(toque('eu', 70, 152, j, 'Ele toca melhor do que eu.'), { x: 105, y: 63, w: 52, h: 76, fala: 'Plim, plom, miau.' }); return toques;
+  tela(106, 64, (o) => { const b = balanco(t, 1); o.ret(6, 42, 38, 8, 1); for (let i = 0; i < 9; i++) o.ret(7 + i * 4, 43, 3, 6, 6); gatoDeFrente(o, 25, 40, t); o.ret(14, 38 + b, 5, 5, 20); o.ret(31, 38 - b, 5, 5, 20); escrever(o, 9, 56, '9 MILHÕES', 19); }); const j = gente(q, e.eu, { bracos: [[-30, 40], [30, -40]], rosto: { vira: 2, olha: 0, expr: 'vergonha' } }, 70, 152); toques.push(toque('eu', 70, 152, j, 'Ele toca melhor do que eu.'), { x: 105, y: 63, w: 52, h: 76, fala: 'Plim, plom, miau.' }); return toques;
 };
 
 export const aFotoDaFesta: Cenario = (q, e) => {

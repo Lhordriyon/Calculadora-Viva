@@ -20,6 +20,8 @@ import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/peq
 import { aCoroaPergunta } from './encena/coroa.ts';
 import { esquinaParaAlugar } from './encena/esquina.ts';
 import { ladeira } from './encena/ladeira.ts';
+import { VOLTARAM } from './encena/voltaram.ts';
+import { primeiroComicio } from './encena/show.ts';
 import { birra } from './encena/mercado.ts';
 import { bilheteNoTenis, crachaNaCarteira, poteDeBrigadeiro, tercaEmCasa } from './encena/terca.ts';
 import { gelatinaDoQuarto, portaDo204, suaVezDeDeitar } from './encena/quarto204.ts';
@@ -36,6 +38,7 @@ import { ATOS } from './encena/atos2.ts';
 
 /** As histórias com cena própria: o lugar, os objetos, a pose e o rosto de antes da escolha e de cada desfecho. */
 export const CENARIOS: Readonly<Record<string, Cenario>> = {
+  ...VOLTARAM,
   etiqueta_real: etiquetaReal, o_garfo_do_jantar: garfoDoJantar, o_gol_do_muro: golDoMuro, o_carro_na_porta: carroNaPorta, o_motorista_sem_quepe: motoristaSemQuepe, a_greve_do_onibus: greveDoOnibus,
   vacina_no_posto: vacina,
   o_prato_da_vizinha: oPratoDaVizinha, o_risco_no_batente: oRiscoNoBatente, a_ficha_da_biblioteca: aFichaDaBiblioteca, os_gibis_do_primo: osGibisDoPrimo,
@@ -137,6 +140,7 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   birra_no_mercado: birra,
   cachorro_caramelo: caramelada,
   piloto_de_teste: ladeira,
+  o_primeiro_comicio: primeiroComicio,
   a_mao_na_parede: maoNaParede,
   o_caramelo_na_porta: carameloVelho,
   a_historia_do_queixo: ultimaFileira,
