@@ -8,7 +8,8 @@ import { avisarSeNaoGravar, carregar, confirmarAbertura, escreverSave, gravarJa,
 import { copiarVida } from '../motor/livro.ts';
 import type { Verbo } from '../motor/constantes.ts';
 import { motivoParaNaoOperar, operar, type Operacao } from '../motor/carteira.ts';
-import { lembrarVida } from '../motor/memoria.ts';
+import { lembrarCenas, lembrarVida } from '../motor/memoria.ts';
+import { avancarRegua, horasEmTexto, novaRegua } from '../motor/novidade.ts';
 import type { EscolhaOrigem } from '../motor/origem.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { livreRecente } from '../motor/fortuna.ts';
@@ -178,6 +179,8 @@ export function App() {
   // O pedido da cópia antes da troca da chave do app: decidido uma vez, ao abrir com uma vida em andamento.
   const [pedeCopia, setPedeCopia] = useState(() => pedirACopia(NO_APP, Boolean(save.vida)));
   const avisouDoSave = useRef(false);
+  // As horas boas desta sessão são as de agora menos as que o aparelho já tinha ao abrir.
+  const boasNoComeco = useRef(save.regua?.boas ?? 0);
   const [recado, setRecado] = useState<string | null>(null);
   const [lida, setLida] = useState<number | null>(null);
   const relogioDoRecado = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -190,7 +193,13 @@ export function App() {
     return () => avisarSeNaoGravar(null);
   }, []);
 
-  function guardar(novo: Save) {
+  function guardar(semRegua: Save) {
+    // A régua lê o que a vida escreveu desde a última vez (novidade.ts). O que já foi visto é o que a memória tinha
+    // no começo desta vida: a do fim já inclui as cenas dela, e a última leitura não pode contar como repetida.
+    const medida = semRegua.regua ?? save.regua ?? novaRegua();
+    const mesmaVida = save.vida && semRegua.vida && save.vida.semente === semRegua.vida.semente && save.vida.anoNascimento === semRegua.vida.anoNascimento;
+    const doComeco = semRegua.gravacao?.memoria ?? (mesmaVida ? save.memoria : semRegua.memoria);
+    const novo: Save = { ...semRegua, regua: semRegua.vida ? avancarRegua(medida, semRegua.vida, conteudo, doComeco) : medida };
     // Os momentos grandes saem da diferença entre a vida de antes e a de depois: o motor não sabe que eles existem.
     if (save.vida && novo.vida && momentosLigados()) {
       const chegou = momentosEntre(save.vida, novo.vida, conteudo).filter((m) => !UMA_VEZ.includes(m.id) || !momentoJaVisto(novo.vida!, m.id));
@@ -215,11 +224,17 @@ export function App() {
     }
   }
 
+  /** A vida largada no meio não acabou, mas o que ela mostrou foi visto: entra no registro permanente antes da próxima. */
+  function memoriaComALargada() {
+    return save.vida?.vivo ? lembrarCenas(save.memoria, save.vida, conteudo) : save.memoria;
+  }
+
   function novaVida(origem?: EscolhaOrigem, ano?: number) {
     setEscolhendoVida(false);
     const nova = nascer(conteudo, { semente: sementeNova(), ano: ano ?? new Date().getFullYear(), ...(origem ? { origem } : {}) });
     vistas.current = 0;
-    guardar({ versao: save.versao, vida: nova, memoria: save.memoria, vidas: save.vidas, gravacao: novaGravacao(nova, save.memoria) });
+    const memoria = memoriaComALargada();
+    guardar({ versao: save.versao, vida: nova, memoria, vidas: save.vidas, gravacao: novaGravacao(nova, memoria) });
     comecarPartida(nova);
     setFolha(null);
   }
@@ -230,7 +245,8 @@ export function App() {
       const nova = nascerDeRetorno(conteudo, sementeNova(), r);
       setEscolhendoVida(false);
       vistas.current = 0;
-      guardar({ versao: save.versao, vida: nova, memoria: save.memoria, vidas: save.vidas, gravacao: novaGravacao(nova, save.memoria) });
+      const memoria = memoriaComALargada();
+      guardar({ versao: save.versao, vida: nova, memoria, vidas: save.vidas, gravacao: novaGravacao(nova, memoria) });
       comecarPartida(nova);
       setFolha(null);
     });
@@ -238,6 +254,7 @@ export function App() {
 
   /** O save que veio de fora (o menu confirma antes): a vida e a memória dele passam a ser as deste aparelho. */
   function importar(novo: Save) {
+    boasNoComeco.current = novo.regua?.boas ?? save.regua?.boas ?? 0;
     vistas.current = novo.vida?.historico.length ?? 0;
     setEscolhendoVida(false);
     setFolha(null);
@@ -245,7 +262,7 @@ export function App() {
   }
 
   function entendiAviso() {
-    setSave({ versao: save.versao, vida: save.vida, memoria: save.memoria, vidas: save.vidas });
+    setSave({ versao: save.versao, vida: save.vida, memoria: save.memoria, vidas: save.vidas, ...(save.regua ? { regua: save.regua } : {}) });
   }
 
   function pedirNovaVida() {
@@ -285,7 +302,7 @@ export function App() {
     const gravacao = save.gravacao ? { ...save.gravacao, comandos: [...save.gravacao.comandos, comando, ...mais] } : undefined;
     const comGravacao = gravacao ? { gravacao } : {};
     if (!nova.vivo && save.vida?.vivo) {
-      guardar({ ...save, vida: nova, memoria: lembrarVida(save.memoria, nova), vidas: save.vidas + 1, ...comGravacao });
+      guardar({ ...save, vida: nova, memoria: lembrarVida(save.memoria, nova, conteudo), vidas: save.vidas + 1, ...comGravacao });
       setDespedida(true);
       setFolha('cartao');
       vibrar('morte');
@@ -389,6 +406,7 @@ export function App() {
   // O que você acabou de aprontar no menu Agir (I-540) fica na tela até você seguir: a cena vai para lá e o cartão conta.
   const recente = vida.vivo && !vida.pendente ? livreRecente(vida, mundo) : null;
   const feita = recente && recente.id !== lida ? recente : null;
+  const boasDaSessao = Math.max(0, (save.regua?.boas ?? 0) - boasNoComeco.current);
   return (
     <IrAPergunta.Provider value={vida.pendente && folha !== null && folha !== 'menu' && folha !== 'cartao' ? () => setFolha(null) : null}>
       <Cabecalho
@@ -403,6 +421,11 @@ export function App() {
         parada={folha !== null}
       />
       <main class={`vida${vida.pendente || feita ? ' com-evento' : ''}`} ref={setLinha}>
+        {!vida.pendente && !feita && (
+          <button class="horas-boas" type="button" onClick={() => setFolha('menu')} aria-label={`Horas boas: ${horasEmTexto(boasDaSessao)} nesta sessão, ${horasEmTexto(save.regua?.boas ?? 0)} ao todo. Abrir o menu.`}>
+            <b>Horas boas</b> {horasEmTexto(boasDaSessao)} · {horasEmTexto(save.regua?.boas ?? 0)} ao todo
+          </button>
+        )}
         <LinhaDoTempo vida={vida} novasDesde={novasDesde} lendo={feita?.id} />
       </main>
       <Palco
@@ -460,7 +483,7 @@ export function App() {
       {folha === 'carreira' && <Carreira vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'pais' && <Pais aoCarreira={() => setFolha('carreira')} aoExpansao={() => setFolha('expansao')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
-      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoNovidades={() => setFolha('novidades')} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
+      {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} boasDaSessao={boasDaSessao} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoNovidades={() => setFolha('novidades')} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
       {folha === 'novidades' && <Novidades aoFechar={() => setFolha(null)} aoVer={vida?.vivo ? (id) => setMomentos([{ id, previa: true }]) : undefined} />}
       {folha === 'graficos' && <Graficos vida={vida} aoFechar={() => setFolha(null)} />}
       {folha === 'mapa' && <Mapa vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}

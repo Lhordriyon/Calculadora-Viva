@@ -1,9 +1,10 @@
+import { reguaDeQuemJaJogava } from '../src/motor/novidade.ts';
 import { expandirVida } from '../src/jogo/compacto.ts';
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { AVISO_COPIA, AVISO_SAVE_ANTIGO, CHAVE_COPIA, CHAVE_SAVE, carregar, confirmarAbertura, escreverSave, gravarJa, avisarSeNaoGravar, importarSave, largarAVida, salvar, salvarDepois, lerComCopia, lerSave, saveCru, saveVazio, temCopiaParaVoltar, voltarACopia, VERSAO_SAVE } from '../src/jogo/salvar.ts';
 import { CHAVE_DA_OBSERVACAO } from '../src/jogo/formato-da-observacao.ts';
-import { lembrarVida } from '../src/motor/memoria.ts';
+import { catalogoAntigo, lembrarVida } from '../src/motor/memoria.ts';
 import { novaGravacao } from '../src/motor/caminho.ts';
 import { criarRng } from '../src/motor/rng.ts';
 import { avancarAno, nascer } from '../src/motor/vida.ts';
@@ -17,10 +18,10 @@ describe('save', () => {
     const robo = criarRng(3);
     while (vida.idade < 35) passo(vida, c, robo);
     const meio = { ...saveVazio(), vida, vidas: 2 };
-    expect(lerSave(escreverSave(meio), c)).toEqual(meio);
+    expect(lerSave(escreverSave(meio), c)).toEqual({ ...meio, regua: reguaDeQuemJaJogava(vida) });
     viverAteOFim(vida, c, 3);
     const fim = { ...saveVazio(), vida, memoria: lembrarVida(saveVazio().memoria, vida), vidas: 3 };
-    expect(lerSave(escreverSave(fim), c)).toEqual(fim);
+    expect(lerSave(escreverSave(fim), c)).toEqual({ ...fim, regua: reguaDeQuemJaJogava(vida) });
   });
 
   it('fechar o jogo com a pergunta na tela não muda a pergunta: a opção que não é para esta pessoa continua escondida', () => {
@@ -46,7 +47,7 @@ describe('save', () => {
     const gravacao = novaGravacao(inicio, saveVazio().memoria);
     gravacao.comandos.push({ t: 'ano' }, { t: 'operar', op: { tipo: 'comecar_projeto', id: 'casa_propria' } }, { t: 'escolher', i: 1, entrada: 7 });
     const save = { ...saveVazio(), vida, gravacao };
-    expect(lerSave(escreverSave(save), c)).toEqual(save);
+    expect(lerSave(escreverSave(save), c)).toEqual({ ...save, regua: reguaDeQuemJaJogava(vida) });
     const outra = { ...save, gravacao: novaGravacao(nascer(c, { semente: 13, ano: 2026 }), saveVazio().memoria) };
     expect(lerSave(escreverSave(outra), c).gravacao).toBeUndefined();
   });
@@ -85,7 +86,8 @@ describe('save', () => {
     const memoria = { vidas: 4, recencia: { enem: 1 } };
     const velho = lerSave(JSON.stringify({ versao: VERSAO_SAVE - 1, vida: { pessoa: {} }, memoria, vidas: 4 }), c);
     expect(velho.vida).toBeNull();
-    expect(velho.memoria).toEqual({ ...memoria, acoes: {} });
+    // Quem já jogava viu o catálogo de então: o registro permanente começa com ele (memoria.ts › catalogoAntigo).
+    expect(velho.memoria).toEqual({ ...memoria, acoes: {}, lidas: catalogoAntigo(c) });
     expect(velho.vidas).toBe(4);
     expect(velho.aviso).toBe(AVISO_SAVE_ANTIGO);
     // o aviso não é gravado

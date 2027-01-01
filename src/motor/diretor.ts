@@ -18,7 +18,7 @@ import type { Conteudo } from './conteudo.ts';
 import type { Storylet } from './esquema.ts';
 import { ritmoDaHistoria, ritmoDaIdade } from './agon.ts';
 import { fatorDoCansaco } from './krisis.ts';
-import { fatorNovidade } from './memoria.ts';
+import { fatorDoInedito, fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import { ehVelorio, type Situacao } from './constantes.ts';
 import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, VEZ_DA_LACUNA, ENTRE_PASSOS_DO_SONHO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
@@ -52,7 +52,7 @@ export function saliencia(s: Storylet, e: EstadoVida, ator: string | undefined, 
   const recente = idadeDaCausaMaisRecente(s.condicoes, e, ator);
   const fresca = recente !== undefined && e.idade - recente <= 2 ? 2 : 1;
   const apoio = doProjeto(s) ? PESO_DO_PROJETO : 1;
-  return (s.peso ?? 1) * especificidade * fatorNovidade(memoria, instancia) * fatorDoCansaco(memoria, instancia) * (1 / (1 + vezes)) * (s.tensao ?? 1) * fresca * apoio * ritmoDaHistoria(s, e);
+  return (s.peso ?? 1) * especificidade * fatorNovidade(memoria, instancia) * fatorDoInedito(memoria, e, s.id, instancia) * fatorDoCansaco(memoria, instancia) * (1 / (1 + vezes)) * (s.tensao ?? 1) * fresca * apoio * ritmoDaHistoria(s, e);
 }
 
 /** Entre vários atores possíveis, o preferido pelo storylet (ou todos, se ele não prefere). */

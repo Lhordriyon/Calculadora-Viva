@@ -1586,7 +1586,7 @@ function rodarJogador(c: Conteudo, t: Extract<Tarefa, { tipo: 'jogador' }>): DoJ
         if (k > 0 && vida.textos.length > 0) r.textos[k] = vida.textos.filter((x) => textosVistos.has(x)).length / vida.textos.length;
         for (const x of vida.textos) textosVistos.add(x);
       }
-      memoria = lembrarVida(memoria, j.e);
+      memoria = lembrarVida(memoria, j.e, c);
     }
   } finally {
     observarOAno(null);

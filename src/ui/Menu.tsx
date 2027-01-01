@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Folha } from './Folha.tsx';
 import { escreverSave, importarSave, type Save } from '../jogo/salvar.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
+import { horasEmTexto } from '../motor/novidade.ts';
 import { exportarSave } from './exportar.ts';
 import { anos, LINK_APK, NO_APP } from './formato.ts';
 import { explica, ligarExplicacoes } from './explicar.ts';
@@ -25,6 +26,8 @@ interface Props {
   aoMapa?: () => void;
   /** A tela de novidades do lançamento. */
   aoNovidades?: () => void;
+  /** As horas boas desta sessão, em segundos (o total está no save). */
+  boasDaSessao?: number;
 }
 
 /** O que o save trazido tem, para quem vai trocar saber o que está trocando. */
@@ -35,7 +38,7 @@ function descrever(s: Save): string {
   return `${vida}; ${terminadas} neste save.`;
 }
 
-export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, aoEsquecerPressa, aoGraficos, aoMapa, aoNovidades }: Props) {
+export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, aoEsquecerPressa, aoGraficos, aoMapa, aoNovidades, boasDaSessao }: Props) {
   const [mensagem, setMensagem] = useState('');
   const [colando, setColando] = useState(false);
   const [trazido, setTrazido] = useState<Save | null>(null);
@@ -101,6 +104,25 @@ export function Menu({ viva, save, conteudo, aoFechar, aoNovaVida, aoImportar, a
             </a>
           )}
         </div>
+        <h3 class="menu-save">Horas boas</h3>
+        <dl class="medidor">
+          <div>
+            <dt>Nesta sessão</dt>
+            <dd>{horasEmTexto(boasDaSessao ?? 0)}</dd>
+          </div>
+          <div>
+            <dt>Ao todo</dt>
+            <dd>{horasEmTexto(save.regua?.boas ?? 0)}</dd>
+          </div>
+          <div>
+            <dt>Tempo lido</dt>
+            <dd>{horasEmTexto(save.regua?.lidos ?? 0)}</dd>
+          </div>
+        </dl>
+        <p class="meta">
+          Conta o tempo de ler uma situação que este aparelho nunca mostrou: {new Set([...Object.keys(save.memoria.lidas ?? {}), ...(save.regua?.nesta ?? [])]).size} cenas já passaram por aqui, em todas as vidas. Cena repetida, relatório do ano e
+          menu valem zero.
+        </p>
         <h3 class="menu-save">O aparelho</h3>
         <div class="acoes">
           <button
