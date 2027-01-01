@@ -7,6 +7,7 @@ import { asma, crescer, leuAntes, naoPara, ouvido, surto } from './encena/escola
 import { babaFoi, contaramDoRadio, doisNatais, irmaoViu, maeTrabalha, peneira, receitaDaVo, ultimoBiscoito } from './encena/lacos.ts';
 import { boletimVolta, marquinha, pressao, vizinha } from './encena/respostas.ts';
 import { aCataporaDaTurma, aFestaNaSala, oBancoDoRecreio, oOnibusDaEscola, osOculosSemLente } from './encena/recreio.ts';
+import { aCartaDoVizinho, aMusicaDaBaba, osCemCartoes, oSapatoPassaAdiante } from './encena/adiante.ts';
 import { curso, primeiroEmprego } from './encena/curso.ts';
 import { enem, namoro, paiVolta, listaNoCelular } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
@@ -83,6 +84,10 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   pressao_carreira: pressao,
   a_marquinha_no_braco: marquinha,
   a_vizinha_do_curativo: vizinha,
+  a_musica_da_baba: aMusicaDaBaba,
+  a_carta_do_vizinho: aCartaDoVizinho,
+  o_sapato_passa_adiante: oSapatoPassaAdiante,
+  os_cem_cartoes: osCemCartoes,
   o_banco_do_recreio: oBancoDoRecreio,
   a_catapora_da_turma: aCataporaDaTurma,
   o_onibus_da_escola: oOnibusDaEscola,

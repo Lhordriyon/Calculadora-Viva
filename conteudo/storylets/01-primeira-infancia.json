@@ -361,7 +361,7 @@
         "resumo": "fez reforço de leitura e alcançou a turma", "costume": "crianca",
         "resultado": {
           "texto": "Três tardes por semana, sílaba por sílaba. No fim do ano, você lê a lista de chamada para a professora.",
-          "efeitos": { "inteligencia": 3, "felicidade": -1, "mae.dinheiro": -1500 }
+          "efeitos": { "agendar": [{ "evento": "a_carta_do_vizinho", "em": [2, 4] }], "inteligencia": 3, "felicidade": -1, "mae.dinheiro": -1500 }
         }
       },
       {
@@ -369,7 +369,7 @@
         "resumo": "ficou para trás na leitura",
         "resultado": {
           "texto": "O tempo passa, a turma lê e você decora. A distância só aumenta.",
-          "efeitos": { "inteligencia": -3, "felicidade": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_carta_do_vizinho", "em": [2, 4] }], "inteligencia": -3, "felicidade": 1 }
         }
       }
     ]
@@ -556,7 +556,7 @@
         "bloqueio": "não há quem fique",
         "resultado": {
           "texto": "{mae} reorganiza a agenda e passa a buscar você na escola às sextas. É pouco, mas é dela.",
-          "efeitos": { "felicidade": -1, "mae.vinculo": 8 }
+          "efeitos": { "agendar": [{ "evento": "a_musica_da_baba", "em": [2, 4] }], "felicidade": -1, "mae.vinculo": 8 }
         }
       },
       {
@@ -564,7 +564,7 @@
         "resumo": "se acostumou com uma babá nova",
         "resultado": {
           "texto": "A nova é eficiente e não canta. Você aprende cedo que as pessoas vão embora.",
-          "efeitos": { "felicidade": -3, "mae.vinculo": -2 }
+          "efeitos": { "agendar": [{ "evento": "a_musica_da_baba", "em": [2, 4] }], "felicidade": -3, "mae.vinculo": -2 }
         }
       }
     ]
@@ -592,6 +592,80 @@
         "resultado": {
           "texto": "Ela fica mais um ano. Você não sabe ainda o que isso custou, e ela nunca vai dizer.",
           "efeitos": { "mae.vinculo": 2, "felicidade": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_musica_da_baba",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Na fila da padaria, alguém cantarola a música de dormir. A sua. Você se vira: é a babá que foi embora, com outra criança no colo.",
+    "resumo": "encontrou na padaria a babá que {o|a} criou",
+    "escolhas": [
+      {
+        "texto": "Cantar o resto da música",
+        "costume": "presente",
+        "resumo": "cantou com a babá na fila da padaria",
+        "resultado": {
+          "texto": "Ela parou no meio do verso. Você cantou o resto, inteiro, na fila do pão. A criança do colo dormiu. Ela pagou e esqueceu o pão.",
+          "efeitos": { "felicidade": 5 }
+        }
+      },
+      {
+        "texto": "Se esconder atrás do pão de forma",
+        "costume": "calado",
+        "resumo": "se escondeu da babá na padaria",
+        "resultado": {
+          "texto": "Ela já tinha visto. Deixou você se esconder e disse alto, para a prateleira: “Como está grande.” Você ficou na ponta dos pés.",
+          "efeitos": { "felicidade": 1, "inteligencia": 2 }
+        }
+      },
+      {
+        "texto": "Perguntar se a outra come tudo",
+        "costume": "firme",
+        "resumo": "perguntou à babá se a outra criança comia tudo",
+        "resultado": {
+          "texto": "“Come nada. Ninguém come como você comia.” Nessa noite, você repetiu o prato duas vezes, para manter o título.",
+          "efeitos": { "felicidade": 3, "saude": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_do_vizinho",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "O vizinho do lado estende um envelope. Esqueceu os óculos, ele diz. Ele esquece os óculos desde que você se entende por gente.",
+    "resumo": "foi chamad{o|a} para ler a carta do vizinho",
+    "escolhas": [
+      {
+        "texto": "Ler, com o dedo na linha",
+        "costume": "firme",
+        "resumo": "leu a carta do vizinho em voz alta",
+        "resultado": {
+          "texto": "Você foi devagar, errou duas palavras e voltou. Era a filha dele: vinha um neto. Ele pediu para ouvir de novo a parte do neto. Quatro vezes.",
+          "efeitos": { "felicidade": 3, "inteligencia": 2 }
+        }
+      },
+      {
+        "texto": "Ensinar a ele a primeira letra",
+        "costume": "presente",
+        "resumo": "ensinou o vizinho a escrever o nome",
+        "resultado": {
+          "texto": "Começaram pelo J, que parece um anzol. Em dezembro, seu José assinou o recibo do gás. O recibo está na parede, no lugar do calendário.",
+          "efeitos": { "felicidade": 5, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Dizer que também esqueceu os seus",
+        "costume": "calado",
+        "resumo": "disse ao vizinho que também esqueceu os óculos",
+        "resultado": {
+          "texto": "Ele riu, você riu, e os dois ficaram olhando o envelope fechado. Ele guardou no bolso da camisa. Ninguém contou a ninguém.",
+          "efeitos": { "felicidade": 1 }
         }
       }
     ]

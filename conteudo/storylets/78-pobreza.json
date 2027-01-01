@@ -314,7 +314,7 @@
         "resumo": "comemorou o gol do sapato",
         "resultado": {
           "texto": "Você correu o pátio de braços abertos, com um pé só calçado. Passaram a pedir sapato em toda falta. Você virou batedor oficial.",
-          "efeitos": {
+          "efeitos": { "agendar": [{ "evento": "o_sapato_passa_adiante", "em": [2, 3] }],
             "felicidade": 6
           }
         }
@@ -324,7 +324,7 @@
         "resumo": "encheu o sapato de jornal",
         "resultado": {
           "texto": "Você lia a ponta do pé antes de calçar. Soube de uma enchente e de um eclipse antes da professora.",
-          "efeitos": {
+          "efeitos": { "agendar": [{ "evento": "o_sapato_passa_adiante", "em": [2, 3] }],
             "inteligencia": 3,
             "felicidade": 1
           }
@@ -336,7 +336,7 @@
         "resumo": "parou de jogar por vergonha do sapato",
         "resultado": {
           "texto": "No ano seguinte, o sapato serviu perfeitamente. Os colegas já tinham outro batedor.",
-          "efeitos": {
+          "efeitos": { "agendar": [{ "evento": "o_sapato_passa_adiante", "em": [2, 3] }],
             "felicidade": -3
           }
         }
@@ -1009,6 +1009,43 @@
             "felicidade": 5,
             "eu.influencia": 1
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_sapato_passa_adiante",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "O sapato do gol ficou pequeno. No portão, uma criança da rua de baixo, descalça, olha para ele como quem olha vitrine.",
+    "resumo": "viu o sapato do gol ficar pequeno",
+    "escolhas": [
+      {
+        "texto": "Dar, com o jornal dentro",
+        "costume": "presente",
+        "resumo": "passou adiante o sapato do gol",
+        "resultado": {
+          "texto": "Ficou dois números maior. “É assim mesmo”, você explicou, com voz de vendedor. No domingo, o sapato entrou no gol de novo. A bola, não.",
+          "efeitos": { "felicidade": 5 }
+        }
+      },
+      {
+        "texto": "Trocar por uma pipa",
+        "costume": "rua",
+        "resumo": "trocou o sapato por uma pipa",
+        "resultado": {
+          "texto": "Negócio fechado na calçada: um sapato por uma pipa e meia. O sapato durou mais dois anos. A pipa, uma tarde. Mas que tarde.",
+          "efeitos": { "felicidade": 4, "saude": 1 }
+        }
+      },
+      {
+        "texto": "Guardar na caixa",
+        "costume": "cauteloso",
+        "resumo": "guardou o sapato do gol numa caixa",
+        "resultado": {
+          "texto": "De vez em quando você abre a caixa e lê a ponta do pé esquerdo. A notícia envelheceu bem. A criança voltou ao portão mais duas vezes.",
+          "efeitos": { "felicidade": -1, "inteligencia": 2 }
         }
       }
     ]
