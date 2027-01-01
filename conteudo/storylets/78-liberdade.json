@@ -6040,7 +6040,7 @@
           "felicidade": 6,
           "agendar": [
             {
-              "evento": "quem_guardou_a_carta",
+              "evento": "a_carta_entregue_errado",
               "em": [
                 4,
                 9
@@ -6101,6 +6101,39 @@
           "texto": "A pessoa dobrou o papel com cuidado e guardou de volta. \"Então continua sendo de alguém melhor.\" Você pensou nessa frase por semanas.",
           "efeitos": {
             "felicidade": -3,
+            "inteligencia": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_carta_entregue_errado",
+    "encenada": true,
+    "palco": "rua",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "tensao": 2,
+    "texto": "Alguém te parou com um papel dobrado em oito, ainda com um resto de perfume. É a sua carta de amor anônima, a que o colega entregou para a pessoa errada. Ela nunca soube do erro. Reconheceu a sua letra num [bilhete|cartão de aniversário|formulário] e veio agradecer.",
+    "resumo": "quem recebeu por engano a carta de amor anônima veio agradecer",
+    "escolhas": [
+      {
+        "texto": "Deixar que a carta seja dela",
+        "resumo": "deixou a carta de amor com quem a recebeu por engano",
+        "resultado": {
+          "texto": "\"Cada palavra\", você disse, e era verdade: só o endereço é que não. A pessoa contou que aquela carta a segurou num ano ruim. Foi embora mais alta do que chegou.",
+          "efeitos": {
+            "felicidade": 8
+          }
+        }
+      },
+      {
+        "texto": "Contar que foi engano",
+        "resumo": "contou que a carta de amor tinha ido para a pessoa errada",
+        "resultado": {
+          "texto": "A pessoa leu de novo, procurando o erro. \"Então eu recebi a sorte de outra pessoa.\" Perguntou se podia ficar com ela mesmo assim. Podia.",
+          "efeitos": {
+            "felicidade": 3,
             "inteligencia": 2
           }
         }

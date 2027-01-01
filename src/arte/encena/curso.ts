@@ -55,7 +55,7 @@ type Vaga = readonly [pista: RegExp, lugar: NomeLugar | 'rua' | 'casa', roupa: N
 const VAGAS: readonly Vaga[] = [
   [/telemarketing/, 'escritorio', 'social', 'fone', 'social', 'Senhor, só um minutinho. Senhor? Senhor?', 'Sorri, que o cliente escuta o sorriso.'],
   [/sapatos/, 'loja', 'polo', 'sapato', 'social', 'Trinta e sete? Eu tinha certeza.', 'Tem o outro pé lá no fundo. Eu acho.'],
-  [/quilo/, 'cozinha', 'social', 'bandeja', 'cozinha', 'Mesa nove! Não, seis! NOVE!', 'Ô novato, a nove já foi embora.'],
+  [/por quilo/, 'cozinha', 'social', 'bandeja', 'cozinha', 'Mesa nove! Não, seis! NOVE!', 'Ô novato, a nove já foi embora.'],
   [/cebola/, 'cozinha', 'cozinha', 'faca', 'cozinha', 'É a cebola. Juro que é a cebola.', 'Falta só esse saco. E aquele.'],
   [/fábrica/, 'fabrica', 'mecanico', 'chave', 'mecanico', 'Bom dia, Judite. Judite é a máquina.', 'Ei, você! Como é que é o seu nome mesmo?'],
   [/portaria/, 'escritorio', 'terno', 'radio', 'social', 'Boa noite. Vai em qual andar?', 'Esse terno não era do Osvaldo?'],

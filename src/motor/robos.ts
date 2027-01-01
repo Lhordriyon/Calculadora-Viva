@@ -1160,6 +1160,8 @@ function vetorDe(esc: Escolha, e: EstadoVida, c: Conteudo): Vetor {
       const outros = Object.keys(ef).filter((k) => k.includes('.')).map((k) => `${k}=${String(ef[k])}`);
       for (const m of [...(ef.marcas ?? []), ...(ef.removerMarcas ?? []).map((x) => `-${x}`), ...(ef.agendar ?? []).map((a) => `>${a.evento}`), ...outros]) marcas.add(m);
       if (ef.transferir) marcas.add(`$${ef.transferir.de}>${ef.transferir.para}`);
+      // Aproximar quem cuida é laço, como `mae.vinculo`: a pessoa é que muda com a casa.
+      if (ef.quemCuida) marcas.add(`mae.vinculo=${ef.quemCuida}`);
       // Começar um sonho (bloco S1) é uma consequência própria, como ganhar uma qualidade: sonhos diferentes não se comparam.
       if (ef.mudarCidade) marcas.add(`~cidade:${ef.mudarCidade}`);
       if (ef.sonhar) marcas.add(`~${ef.sonhar}`);

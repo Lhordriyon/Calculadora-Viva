@@ -30,7 +30,7 @@ export function quemE(c: Palco, quem: string): { papel: string; ap: Aparencia } 
   if (!quem.includes('/')) { const ap = e.quem(quem); if (ap) return { papel: quem, ap }; if (['mae', 'pai', 'avo'].includes(quem)) return adulto(e, [quem]); return { papel: '', ap: alguem(quem, quem === 'irmao' ? Math.max(4, e.eu.idade - 2) : e.eu.idade, !e.eu.mulher, 'listrada') }; }
   const [nome, idade, sexo, roupa] = quem.split('/');
   const anos = !idade ? e.eu.idade : idade.startsWith('+') ? e.eu.idade + +idade : +idade;
-  const ap = alguem(nome!, anos, sexo === 'f' || (sexo === 'x' && !e.eu.mulher), (roupa || 'camiseta') as NomeRoupa);
+  const ap = alguem(nome!, anos, sexo === 'f' || (sexo === 'x' && !e.eu.mulher) || (sexo === '=' && e.eu.mulher), (roupa || 'camiseta') as NomeRoupa);
   return { papel: '', ap: nome!.startsWith('volta da turma') ? { ...ap, oculos: false } : ap };
 }
 export interface Mais { y?: number; vira?: number; olha?: number; roupa?: NomeRoupa; farda?: boolean; lado?: -1 | 0 | 1; tronco?: number; pernas?: Bracos; alto?: number; quadril?: number; cabeca?: 0 | 90 | -90 | 180; tinta?: readonly [number, number]; cala?: boolean; idade?: number; pisca?: boolean; descalco?: boolean; noAr?: boolean; ap?: Partial<Aparencia> }

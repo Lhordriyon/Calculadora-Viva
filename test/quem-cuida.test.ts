@@ -39,3 +39,10 @@ describe('quem cuida da criança', () => {
     expect(rendaDaFamilia(e)).toBe(29000);
   });
 });
+
+describe('a carta anônima', () => {
+  it('quem volta é quem a recebeu: pelo colega, a pessoa errada; em mãos, a certa', () => {
+    const carta = carregarConteudo().storylets.find((s) => s.id === 'carta_para_a_pessoa_errada')!;
+    expect(carta.escolhas!.map((x) => x.efeitos!.agendar!.map((a) => a.evento))).toEqual([['a_carta_entregue_errado'], ['quem_guardou_a_carta']]);
+  });
+});

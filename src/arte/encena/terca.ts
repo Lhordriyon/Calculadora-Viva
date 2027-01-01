@@ -9,7 +9,7 @@ import { adulto, alguem, balanco, coracao, gente, gota, sala, toque, type Cenari
 /** Quem ficou sem trabalho: a mãe ou o pai, o que a vida disser; no desenho, quem cuida. */
 const quem = (e: Encenada) => adulto(e, e.ator ? [e.ator, 'mae', 'pai', 'avo'] : undefined);
 const mesa = (q: Quadro, x: number, y: number, w: number): void => objeto(q, x, y, w, 24, (o) => { o.ret(0, 0, w, 4, 11); o.ret(0, 3, w, 2, 12); o.ret(4, 5, 4, 19, 12); o.ret(w - 8, 5, 4, 19, 12); });
-const cracha = (o: Quadro): void => { o.ret(0, 0, 34, 20, 10); o.ret(1, 1, 32, 18, 20); escrever(o, 2, 3, 'GOLEIRO', 16); o.elipse(7, 13, 3, 3, 9); o.px(6, 13, 0); o.px(8, 13, 0); o.ret(13, 11, 13, 1, 26); o.ret(13, 14, 9, 1, 26); };
+const cracha = (mulher: boolean) => (o: Quadro): void => { o.ret(0, 0, 34, 20, 10); o.ret(1, 1, 32, 18, 20); escrever(o, 2, 3, mulher ? 'GOLEIRA' : 'GOLEIRO', 16); o.elipse(7, 13, 3, 3, 9); o.px(6, 13, 0); o.px(8, 13, 0); o.ret(13, 11, 13, 1, 26); o.ret(13, 14, 9, 1, 26); };
 /** O pote com as moedas: o que já tem dentro é o que se juntou. */
 const pote = (q: Quadro, x: number, y: number, cheio: number): void => objeto(q, x, y, 18, 23, (o) => { o.ret(1, 4, 16, 19, 28); o.ret(0, 0, 18, 4, 16); for (let i = 0; i < cheio; i++) o.ret(3 + (i % 4) * 3, 19 - (i >> 2) * 3, 3, 2, i % 3 ? 19 : 18); o.ret(2, 5, 1, 16, 6); });
 const pizza = (q: Quadro, x: number, y: number, comeram: number): void => objeto(q, x, y, 46, 13, (o) => { o.elipse(23, 7, 22, 6, 11); o.elipse(23, 6, 20, 5, 19); for (let i = 0; i < 9; i++) o.ret(6 + i * 4, 4 + (i % 3) * 2, 3, 2, i < 5 ? 16 : 22); if (comeram) { for (let i = 0; i < 13; i++) o.ret(23 + i, 6, 22 - i, 1 + (i >> 2), 6); } });
@@ -50,7 +50,7 @@ export const tercaEmCasa: Cenario = (q, e) => {
   ceu(q, 96, t, false, 'claro'); casinha(q, 18, 100, 46, 20, 9, 16, false); casinha(q, 142, 100, 42, 28, 27, 12, false); q.ret(0, 98, q.w, 62, 11); for (let i = 0; i < 40; i++) q.ret((i * 53) % 200, 102 + ((i * 29) % 56), 3, 1, 12);
   objeto(q, 104, 82, 72, 58, (o) => { o.ret(0, 0, 72, 3, 6); o.ret(0, 0, 3, 58, 6); o.ret(69, 0, 3, 58, 6); for (let x = 9; x < 69; x += 6) for (let y = 5; y < 56; y += 3) o.px(x, y, 5); });
   const f = (t % 26) / 26; const gol = f > 0.55; const jm = gol ? gente(q, ap, { tronco: -74, cabeca: -90, quadril: 10, pernas: [[70, 90], [50, 80]], bracos: [[-130, -150], [-100, -110]], rosto: { expr: 'susto' } }, 152, 144) : gente(q, ap, { pernas: [[-22, 10], [22, -10]], bracos: [[-80, -110], [80, 110]], rosto: { vira: -2, olha: 1, expr: 'foco' } }, 140, 144);
-  if (!gol) { objeto(q, 123, jm.cabeca[1] + 14, 34, 20, cracha); }
+  if (!gol) { objeto(q, 123, jm.cabeca[1] + 14, 34, 20, cracha(ap.mulher)); }
   const j = gente(q, e.eu, { lado: 1, pernas: [[-10, 0], f < 0.3 ? [60, 40] : [10, 0]], bracos: gol ? [[-110, -120], [110, 120]] : [[-50, -70], [50, 70]], rosto: { vira: 3, expr: gol ? 'riso' : 'foco' } }, 56, 152);
   const b = Math.min(1, f / 0.55); q.elipse(Math.round(74 + b * 42), Math.round(146 - b * 38), 5, 5, 0); q.elipse(Math.round(74 + b * 42), Math.round(146 - b * 38), 4, 4, 6); q.px(Math.round(74 + b * 42), Math.round(146 - b * 38), 1);
   if (gol) balao(q, 62, 72, 'NOVE!', 16, 2);
@@ -84,14 +84,14 @@ export const crachaNaCarteira: Cenario = (q, e) => {
   objeto(q, 108, 112, 78, 44, (o) => { o.ret(0, 0, 78, 5, 11); o.ret(0, 5, 78, 39, 12); o.ret(4, 9, 70, 20, 28); for (let i = 0; i < 6; i++) o.elipse(10 + i * 11, 23, 4, 4, i % 2 ? 19 : 18); o.ret(4, 28, 70, 1, 6); escrever(o, 20, 34, 'PADARIA', 20); });
   if (renova) {
     const jm = gente(q, ap, { lado: 1, tronco: 10, bracos: [[-10, 20], [70, 76 + balanco(t, 1) * 5]], rosto: { vira: 2, olha: 1, expr: 'riso' } }, 86, 152); objeto(q, 106, 96, 30, 17, (o) => { o.ret(0, 0, 30, 17, 10); for (let i = 0; i < Math.min(20, t); i++) o.px(5 + i, 10 + Math.round(Math.sin(i) * 2), 26); });
-    const j = gente(q, e.eu, { lado: 1, bracos: [[-10, 40], [36, 60]], rosto: { vira: 2, expr: 'riso', fala: t % 6 < 3 } }, 48, 154); objeto(q, 48, 131, 34, 20, cracha);
+    const j = gente(q, e.eu, { lado: 1, bracos: [[-10, 40], [36, 60]], rosto: { vira: 2, expr: 'riso', fala: t % 6 < 3 } }, 48, 154); objeto(q, 48, 131, 34, 20, cracha(ap.mulher));
     return [toque('eu', 48, 154, j, 'Multa de dez figurinhas. Raras.'), toque(papel, 86, 152, jm, 'E o décimo terceiro?')];
   }
   const finge = e.quando === 'depois'; const cai = Math.min(1, t / 10);
   const jm = gente(q, ap, { lado: finge ? 1 : 0, bracos: finge ? [[-20, 60], [30, 120]] : [[-40, 80], [44, -70]], rosto: { vira: finge ? 2 : -1, olha: 1, expr: finge ? 'vergonha' : 'susto' } }, 86, 152); objeto(q, jm.maos[1][0] - 7, jm.maos[1][1] - 5, 15, 10, (o) => { o.ret(0, 0, 15, 10, 12); o.ret(7, 0, 1, 10, 13); });
-  if (!finge) objeto(q, 92, Math.round(108 + cai * 28), 34, 20, cracha);
+  if (!finge) objeto(q, 92, Math.round(108 + cai * 28), 34, 20, cracha(ap.mulher));
   const j = gente(q, e.eu, { lado: finge ? 1 : 1, bracos: [[-14, 20], [14, -20]], rosto: { vira: finge ? -3 : 3, olha: finge ? -1 : 1, expr: finge ? 'choro' : 'susto' } }, 46, 154); if (finge) { gota(q, j.cabeca[0] - 6, j.cabeca[1] + 2, t); coracao(q, 86, 84 - ((t >> 2) % 5)); }
-  return [toque('eu', 46, 154, j, finge ? 'Nossa, que sonho bonito. De creme, né?' : 'Essa letra é minha.'), toque(papel, 86, 152, jm, finge ? '(Atrás da identidade. Onde sempre esteve.)' : 'Isso aqui… é documento.'), { x: 90, y: 104, w: 34, h: 54, fala: 'GOLEIRO. TITULAR. Assinado: a diretoria.' }];
+  return [toque('eu', 46, 154, j, finge ? 'Nossa, que sonho bonito. De creme, né?' : 'Essa letra é minha.'), toque(papel, 86, 152, jm, finge ? '(Atrás da identidade. Onde sempre esteve.)' : 'Isso aqui… é documento.'), { x: 90, y: 104, w: 34, h: 54, fala: `GOLEIR${ap.mulher ? 'A' : 'O'}. TITULAR. Assinado: a diretoria.` }];
 };
 
 /** O pote que ninguém gastou. */

@@ -93,7 +93,7 @@ export const oOnibusDaEscola: Cenario = (q, e) => {
 };
 
 /** Os óculos sem lente: dois aros, e o olho inteiro dentro. */
-const comAros = (q: Quadro, [x, y]: readonly [number, number], c: number): void => { for (const d of [-9, 1]) { q.ret(x + d, y - 2, 9, 1, c); q.ret(x + d, y + 5, 9, 1, c); q.ret(x + d, y - 2, 1, 8, c); q.ret(x + d + 8, y - 2, 1, 8, c); } };
+export const comAros = (q: Quadro, [x, y]: readonly [number, number], c: number): void => { for (const d of [-9, 1]) { q.ret(x + d, y - 2, 9, 1, c); q.ret(x + d, y + 5, 9, 1, c); q.ret(x + d, y - 2, 1, 8, c); q.ret(x + d + 8, y - 2, 1, 8, c); } };
 export const osOculosSemLente: Cenario = (q, e) => {
   const { t } = e; const eu = { ...escolar(e.eu, e), oculos: false } as Aparencia; const amigo = escolar(e.quem('amigo') ?? alguem('amigo dos oculos', e.eu.idade, false, 'escolar'), e); const deles = { ...amigo, oculos: false } as Aparencia; const toques: Toque[] = []; const depois = e.quando === 'depois';
   patio(q, e);

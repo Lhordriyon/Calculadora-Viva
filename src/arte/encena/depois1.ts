@@ -1,3 +1,4 @@
+import { comAros } from './recreio.ts';
 /** O segundo momento, parte 1: dos primeiros anos à terça em casa e ao recreio. Cada função desenha o que o texto diz que veio depois. */
 import { escrever } from '../letras.ts';
 import { objeto, televisao } from '../moveis.ts';
@@ -58,7 +59,7 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
     1: (c) => { ruaDeNoite(c); const p = [[70, 92], [70, 78], [74, 66], [84, 64], [76, 72], [78, 88], [100, 88], [102, 100], [98, 88], [80, 90], [78, 102]] as const; p.forEach(([x, y], i) => { const b = p[i + 1]; if (b && c.t > i * 2) c.q.linha(x, y, b[0], b[1], 27); c.q.ret(x - 1, y - 1, 3, 3, 20); }); em(c, 'ator', 132, [[-100, -150], [14, -14]], 'sorriso', 'Aquela é a… Girafa Menor. Pode anotar.', { olha: -2 }); noChao(c, 'eu', 48, 'rosto', 'riso', 'Isso não existe!', { olha: -2 }); },
   },
   o_cracha_na_carteira: {
-    0: (c) => { qui(c, true); corre(c, 'eu', 70, 1, 'riso', 'GOOOL! Está no contrato: pode rir do goleiro!'); bola(c.q, 138, 118); em(c, 'ator', 126, 'alto', 'susto', 'Eu estava assinando!', { tronco: 30 }); papel(c.q, 156, 150, 14, 12, 11); cartaz(c, 100, 60, ['MAIS 2 ANOS'], 26, 20); },
+    0: (c) => { qui(c, true); corre(c, 'eu', 70, 1, 'riso', 'GOOOL! Está no contrato: pode rir de quem agarra!'); bola(c.q, 138, 118); em(c, 'ator', 126, 'alto', 'susto', 'Eu estava assinando!', { tronco: 30 }); papel(c.q, 156, 150, 14, 12, 11); cartaz(c, 100, 60, ['MAIS 2 ANOS'], 26, 20); },
     1: (c) => { comodo(c, 20, 19); objeto(c.q, 92, 88, 74, 62, (o) => { o.ret(0, 0, 74, 62, 11); o.ret(3, 3, 68, 36, 28); for (let i = 0; i < 10; i++) { o.elipse(11 + (i % 5) * 13, 15 + Math.floor(i / 5) * 17, 5, 4, 10); o.ret(8 + (i % 5) * 13, 13 + Math.floor(i / 5) * 17, 6, 1, 20); } escrever(o, 25, 47, 'SONHOS', 19); }); em(c, 'eu', 62, 'joelho', 'choro', '(Não é nada. É o açúcar.)', { cala: true }); },
   },
   o_pote_de_brigadeiro: {
@@ -81,6 +82,7 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
     2: (c) => { aula(c, 'REDAÇÃO', 'NOTA 10'); em(c, 'eu', 62, 'atras', 'vergonha', 'Baseado em fatos… que não aconteceram.', { farda: true }); cartaz(c, 128, 96, ['O ÔNIBUS', 'DE FOGO'], 16, 20); objeto(c.q, 106, 126, 44, 22, (o) => { o.ret(0, 0, 44, 22, 6); o.ret(8, 9, 26, 8, 19); for (let i = 0; i < 4; i++) o.ret(10 + i * 6, 3 + ((i + (c.t >> 2)) % 3), 4, 7, i % 2 ? 18 : 16); o.elipse(14, 18, 2, 2, 1); o.elipse(28, 18, 2, 2, 1); }); },
   },
   os_oculos_sem_lente: {
+    0: (c) => { aula(c, 'CHAMADA', 'QUINTA AULA'); const pr = em(c, 'professora da chamada/46/f/professor', 150, 'le', 'serio', 'Número doze… Que nitidez. Número treze?', { olha: 1 }); comAros(c.q, pr.cabeca, 16); papel(c.q, 150, 130, 20, 14, 26); const a = senta(c, 'amigo', 92, 'boca', 'riso', 'Ela não devolve mais.', { farda: true }); comAros(c.q, a.cabeca, 19); carteira(c.q, 92, 152); senta(c, 'eu', 46, 'rosto', 'riso', 'Presente! E sem óculos.', { farda: true }); carteira(c.q, 46, 152); },
     1: (c) => { c.q.ret(0, 0, 200, 112, 27); c.q.ret(0, 112, 200, 48, 11); em(c, 'eu', 108, 'cabeca', 'lingua', 'Agora sim. Foto séria.', { farda: true }); em(c, 'amigo', 144, [[-90, -150], [90, 150]], 'lingua', 'Essa é a sem graça.', { farda: true }); em(c, 'fotografo da escola/48/m/polo', 54, [[30, 140], [50, 130]], 'serio', 'Eu pedi… Deixa. Valeu.', { lado: 1 }); objeto(c.q, 64, 102, 18, 12, (o) => { o.ret(0, 2, 18, 10, 1); o.elipse(12, 7, 4, 4, 27); }); if (c.t % 24 < 3) c.q.elipse(80, 104, 9, 9, 6); },
     2: (c) => { aula(c, 'PORTUGUÊS'); senta(c, 'amigo', 130, 'boca', 'serio', 'Tudo bem. Eu uso assim mesmo.', { farda: true }); const a = 130; c.q.ret(a - 9, 116, 7, 5, 16); carteira(c.q, 130, 152); senta(c, 'eu', 62, 'joelho', 'vergonha', '(Cabia na minha cara. Eu que não quis.)', { farda: true, cala: true }); carteira(c.q, 62, 152); objeto(c.q, 52, 119, 22, 8, (o) => { o.ret(0, 0, 22, 8, 30); o.ret(0, 3, 22, 1, 19); }); },
   },

@@ -1,4 +1,4 @@
-import { aCicatrizDaLadeira, aGalinhaEOSindico, aMateriaQueVoceColou, aSombraDaArvore, abrirACapsula, capsulaDoTempo, cartaParaAPessoaErrada, colarNaProva, cortarOProprioCabelo, criarUmaGalinha, oBarbeiroPercebeu, plantarArvore, quemGuardouACarta } from './encena/telhas2.ts';
+import { aCartaEntregueErrado, aCicatrizDaLadeira, aGalinhaEOSindico, aMateriaQueVoceColou, aSombraDaArvore, abrirACapsula, capsulaDoTempo, cartaParaAPessoaErrada, colarNaProva, cortarOProprioCabelo, criarUmaGalinha, oBarbeiroPercebeu, plantarArvore, quemGuardouACarta } from './encena/telhas2.ts';
 import { aSenhoraDoTrote, levarDaVenda, oCobradorLembra, oDonoDaquelaVenda, oPapagaioFala, palavraoNoPapagaio, pularACatraca, troteNoTelefone } from './encena/telhas.ts';
 import { aTvFoiEmbora, aTvVoltou, oCanalUnico, oSofaDoVizinho } from './encena/tv.ts';
 import { boletimNaMochila, fiado, jaComi, oPratoComPires, sapatoGrande } from './encena/apertos.ts';
@@ -174,6 +174,7 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   a_materia_que_voce_colou: aMateriaQueVoceColou,
   carta_para_a_pessoa_errada: cartaParaAPessoaErrada,
   quem_guardou_a_carta: quemGuardouACarta,
+  a_carta_entregue_errado: aCartaEntregueErrado,
   descer_de_rolima: ladeira,
   a_cicatriz_da_ladeira: aCicatrizDaLadeira,
 };

@@ -118,8 +118,8 @@ export function nivelDaCasa(vida: EstadoVida): number {
   return conta(p > 40e6 ? 7 : p > 4e6 || r > 900000 ? 6 : r > 260000 || p > 1.2e6 ? 5 : r > 95000 || p > 250000 ? 4 : r > 45000 || p > 60000 ? 3 : r > 19000 || p > 9000 ? 1 : 0);
 }
 
-/** A criança do circo cresce no trailer, enquanto o dinheiro é o de sempre. */
-const noTrailer = (vida: EstadoVida): boolean => vida.idade < 18 && Boolean(vida.entidades['eu']!.q['filho_do_circo']) && !bensDe(vida).some((b) => b.q['moradia']) && nivelDaCasa(vida) <= 5;
+/** A criança do circo cresce no trailer e fica nele enquanto mora com a família e o dinheiro é o de sempre. */
+const noTrailer = (vida: EstadoVida): boolean => (vida.idade < 18 || (vida.idade < 27 && !(vida.entidades['eu']!.n['custo'] ?? 0))) && Boolean(vida.entidades['eu']!.q['filho_do_circo']) && !bensDe(vida).some((b) => b.q['moradia']) && nivelDaCasa(vida) <= 5;
 
 /** O que o ano trouxe e a rua mostra. Lá fora, só a chuva e a guerra: a terra, o ciclo e a urna são do Brasil. */
 export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
