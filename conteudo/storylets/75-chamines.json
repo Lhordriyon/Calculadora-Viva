@@ -12,7 +12,7 @@
         "resumo": "leu a cartilha em voz alta para a família",
         "resultado": {
           "texto": "Ninguém corrigiu. Na terceira semana, você entendeu por quê: na sua casa, você era a única pessoa que sabia o que estava escrito ali.",
-          "efeitos": { "inteligencia": 3, "mae.vinculo": 4, "felicidade": -1 }
+          "efeitos": { "inteligencia": 3, "quemCuida": 4, "felicidade": -1 }
         }
       },
       {
@@ -62,7 +62,7 @@
         "resumo": "guardou o lampião da casa quando a luz chegou",
         "resultado": {
           "texto": "Riram de você até a primeira noite de chuva forte. Aí bateram na sua porta, um por um, pedindo fogo emprestado.",
-          "efeitos": { "felicidade": 1, "mae.vinculo": 3, "eu.popularidade": 2 }
+          "efeitos": { "felicidade": 1, "quemCuida": 3, "eu.popularidade": 2 }
         }
       }
     ]

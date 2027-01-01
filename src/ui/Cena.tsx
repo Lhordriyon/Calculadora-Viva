@@ -348,7 +348,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
         <div class="abas-da-cena" role="group" aria-label="Onde olhar">
           {([...(fora ? ['ano' as const] : []), 'casa', 'rua', ...(trabalho && !fora ? ['trabalho' as const] : [])] as const).map((a) => (
             <button type="button" key={a} aria-pressed={aba === a || (a === 'casa' && aba === 'trabalho' && !trabalho)} onClick={() => setAba(a)}>
-              <span>{a === 'ano' ? NOME_DO_ANO[fora!] : a === 'casa' ? 'Casa' : a === 'rua' ? (cidade && (cidade.length < 10 || !(trabalho || fora)) ? cidade : 'Cidade') : noTrabalho}</span>
+              <span>{a === 'ano' ? NOME_DO_ANO[fora!] : a === 'casa' ? 'Casa' : a === 'rua' ? (cidade && cidade.length < (trabalho || fora ? 10 : 15) ? cidade : 'Cidade') : noTrabalho}</span>
             </button>
           ))}
         </div>

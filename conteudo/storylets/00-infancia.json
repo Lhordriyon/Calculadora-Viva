@@ -271,6 +271,7 @@
   },
   {
     "id": "feira_ciencias",
+    "encenada": true,
     "idade": [8, 11],
     "peso": 3,
     "texto": "[Feira de ciências|Semana da ciência na escola]. Você pode fazer o vulcão de bicarbonato pela milésima vez na história da escola ou montar um robô com sucata e o motor de [um ventilador velho|um carrinho de controle remoto|uma batedeira aposentada].",
@@ -336,6 +337,7 @@
   },
   {
     "id": "mesada",
+    "encenada": true,
     "idade": [8, 11],
     "peso": 3,
     "trechos": {
@@ -455,6 +457,7 @@
   },
   {
     "id": "festa_junina",
+    "encenada": true,
     "idade": [5, 10],
     "peso": 3,
     "trechos": {

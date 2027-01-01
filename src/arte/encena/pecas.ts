@@ -19,6 +19,8 @@ export interface Encenada {
   eu: Aparencia;
   /** O papel de quem a história escolheu (`mae`, `pai`, `irmao2`…), quando ela escolhe alguém. */
   ator?: string | undefined;
+  /** Com os pais separados, quem ficou com a criança (se o texto não cita a mãe). */
+  cuida?: 'pai' | undefined;
   /** O texto da pergunta: a mesma história pode ter motivos diferentes, e o desenho segue o que está escrito. */
   texto?: string | undefined;
   /** O que a escolha causou, com as palavras da tela: a vaga que chamou, o lugar que apareceu. */
@@ -45,7 +47,8 @@ export function gente(q: Quadro, a: Aparencia, pose: Pose, x: number, chao: numb
 export const alguem = (chave: string, idade: number, mulher: boolean, roupa: NomeRoupa): Aparencia => figurante(chave, idade, mulher, roupa);
 /** O adulto que cuida: a mãe, o pai ou a avó, quem houver. Se a história escolheu um deles ("seu pai já decidiu"), é ele. */
 export const adulto = (e: Encenada, ordem: readonly string[] = ['mae', 'pai', 'avo']): { papel: string; ap: Aparencia } => {
-  for (const papel of e.ator && ordem.includes(e.ator) ? [e.ator, ...ordem] : ordem) { const ap = e.quem(papel); if (ap) return { papel, ap }; }
+  const antes = e.ator ?? e.cuida;
+  for (const papel of antes && ordem.includes(antes) ? [antes, ...ordem] : ordem) { const ap = e.quem(papel); if (ap) return { papel, ap }; }
   return { papel: '', ap: alguem('cuidador', 34, true, 'polo') };
 };
 /** Onde a pessoa recebe o dedo. */

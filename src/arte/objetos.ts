@@ -89,9 +89,9 @@ export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: n
     const cada = new Map<number, NaParede>();
     dela.forEach((x, n) => cada.set(n % Math.max(1, parede.length), x));
     for (const [n, x] of cada) if (x.w > 0) noPrego(n, x.w, x.h, x.g, x.solto);
-    // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa. Na infância ele mora no último prego, para não mudar de lugar.
+    // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa. Na infância ele mora sempre no mesmo prego, o quarto, para não mudar de lugar.
     const retrato = (foto: Quadro) => (o: Quadro): void => { o.ret(0, 0, 18, 18, 12); o.ret(1, 1, 16, 16, 19); o.ret(2, 2, 14, 14, 27); o.colar(foto, 2, 2, false); };
-    if (modelos.has('jovem')) { const f = fotos[0]; if (f && !cheios.has(parede.length - 1)) noPrego(parede.length - 1, 18, 18, retrato(f)); }
+    if (modelos.has('jovem')) { const f = fotos[0]; const dele = Math.min(3, parede.length - 1); if (f && !cheios.has(dele)) noPrego(dele, 18, 18, retrato(f)); }
     else for (const foto of fotos.slice(0, parede.length > 3 ? 2 : 1)) pendura(18, 18, retrato(foto));
     if (modelos.has('formado')) pendura(18, 13, (o) => { o.ret(0, 0, 18, 13, 12); o.ret(2, 2, 14, 9, 6); o.ret(4, 4, 10, 1, 3); o.ret(4, 6, 7, 1, 3); o.elipse(13, 8, 1, 1, 16); });
     if (modelos.has('arte')) pendura(18, 15, (o) => { o.ret(0, 0, 18, 15, 19); o.ret(2, 2, 14, 11, 25); o.elipse(6, 6, 2, 2, 20); o.linha(2, 11, 8, 7, 16); o.linha(8, 7, 15, 12, 29); });

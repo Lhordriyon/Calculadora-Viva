@@ -332,6 +332,7 @@
   },
   {
     "id": "o_sapato_que_molha",
+    "encenada": true,
     "idade": [
       7,
       9
@@ -386,6 +387,7 @@
   },
   {
     "id": "onze_passos_secos",
+    "encenada": true,
     "apenasAgendado": true,
     "texto": "Feira da escola. A sola que você inventou depois daquele sapato aberto segura a água por onze passos. Da sua mesa até a dos jurados são trinta.",
     "resumo": "levou à feira da escola uma sola que ainda não funcionava",

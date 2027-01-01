@@ -159,6 +159,7 @@ export function valorEfeitos(ef: Efeitos | undefined, e: EstadoVida, c: Conteudo
   if (ef.abrirCapital && emp && !emp.q['na_bolsa']) v += (PREMIO_DA_BOLSA * parte) / REAIS_POR_PONTO;
   // A recompra da maioria paga o prêmio de quem vende (bloco H7): o resto do que sai da conta volta como parte da empresa.
   if (ef.recomprar && emp) v -= (custoDaRecompra(e) * BOLSA.premioRecompra) / (1 + BOLSA.premioRecompra) / REAIS_POR_PONTO;
+  if (ef.quemCuida) v += ef.quemCuida / VINCULO_POR_PONTO;
   for (const [chave, valor] of Object.entries(ef)) {
     if (!chave.includes('.') || typeof valor !== 'number') continue;
     const { ent, campo } = separar(chave);

@@ -184,6 +184,8 @@ const EFEITOS_FIXOS = {
   subirDeCargo: z.literal(true).optional(),
   /** Quem divide a mesa com você: fica com a vaga e passa a ser a chefia, ou sai do trabalho. */
   colega: z.enum(['vira_chefe', 'sai']).optional(),
+  /** Quanto aproxima (ou afasta) de quem cuida da criança no dia a dia: a mãe, o pai com a guarda ou a avó (campos.ts › quemCuida). */
+  quemCuida: z.number().optional(),
   /** Quem joga promete (compromissos.ts): o trato, quantos anos até a cena que o cobra, e com quem (sem `com`, o ator). */
   prometer: z.strictObject({ trato: z.enum(['troca', 'ensino']), anos: z.number().int().min(1).max(5), com: z.enum(PAPEIS).optional() }).optional(),
   /** Fecha o que quem joga devia ao ator: fez, ou disse que não dá. */

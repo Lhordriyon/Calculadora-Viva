@@ -1,3 +1,4 @@
+import { moraEmOutraCasa } from '../motor/campos.ts';
 import { bichoDe } from '../arte/objetos.ts';
 import { ctxDe } from '../arte/onde.ts';
 import { aparenciaDe } from '../arte/elenco.ts';
@@ -40,5 +41,5 @@ export function elencoDe(vida: EstadoVida, deQuem: string | undefined): Elenco {
 const daHistoria = (quem: Elenco['quem'], ator: string | undefined): Elenco['quem'] => (papel) => (ator && (papel === 'ator' || papel === papelBase(ator)) && quem(ator)) || quem(papel);
 /** O que a cena encenada recebe da vida; o momento, a escolha e o texto vêm de quem a chama. */
 export const encenadaDe = (vida: EstadoVida, conteudo: Conteudo, elenco: Elenco, t: number, resto: Pick<Encenada, 'quando' | 'escolha' | 'certo' | 'ator' | 'texto' | 'resultado'>): Encenada => ({
-  t, ...resto, ...elenco, quem: daHistoria(elenco.quem, resto.ator), bicho: vida.entidades['pet'] && vida.entidades['pet'].vivo !== false ? (k, pula) => bichoDe(vida, 'pet', k, pula) : undefined, marca: (m) => (vida.entidades['eu']!.q[m]?.v ?? 0) > 0, ctx: ctxDe(vida, conteudo, { t, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 }),
+  t, ...resto, ...elenco, cuida: moraEmOutraCasa(vida, 'mae') && !`${resto.texto} ${resto.resultado}`.includes(vida.entidades['mae']?.nome ?? '\0') ? 'pai' : undefined, quem: daHistoria(elenco.quem, resto.ator), bicho: vida.entidades['pet'] && vida.entidades['pet'].vivo !== false ? (k, pula) => bichoDe(vida, 'pet', k, pula) : undefined, marca: (m) => (vida.entidades['eu']!.q[m]?.v ?? 0) > 0, ctx: ctxDe(vida, conteudo, { t, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 }),
 });

@@ -28,7 +28,7 @@ Em `tres-escolhas/` e `acoes-do-ano/` a câmera não é a do jogo, e alguém da 
 ## O que ficou de fora
 
 - Dos 18 em diante, nada mudou.
-- As histórias da infância que são só texto continuam sem desenho próprio. Antes dos 18, elas só entram depois que as desenhadas daquela idade já foram lidas no aparelho.
+- Cerca de 60 histórias só da infância continuam sem desenho próprio. Juntas, são perto de 3 em cada 100 cenas: pedem uma cidade, uma família ou uma época rara, ou só entram depois que as desenhadas daquela idade já foram lidas no aparelho. O primeiro beijo e o cigarro eletrônico na festa ficam sem desenho de propósito.
 - Arte de fora: nenhuma, por ordem.
 
 ## A leitura: o que ainda está feio, confuso ou repetido
@@ -39,16 +39,14 @@ Quem leu estas telas foi quem as fez, uma por uma. **Não é uma leitura indepen
 - Com texto muito comprido, a cena encolhe e perde o alto: o "WELCOME" da escola bilíngue e o balão da porta quebrada, na cena do biscoito, ficam cortados.
 - Cenas com quatro ou cinco pessoas na largura ficam pequenas.
 - Um balão de pensamento ou um calendário, às vezes, tapa os desenhos guardados na parede do quarto.
-- No Palácio, aos 17, com cinco coisas guardadas falta prego, e a quinta cobre a primeira.
 
 **Confuso**
 - "Isso ainda volta" às vezes fala de algo que só volta depois dos 18: a cápsula do tempo, o ENEM, a galinha.
 - Recusar a vacina rende +1 de felicidade na hora, sem sinal de que foi má ideia. O surto, depois, cobra.
 
 **Repetido**
-- O São João tem dois segundos momentos para muitos textos: quem vai três anos seguidos vê o mesmo banco.
-- Lavar a louça, no Palácio, conta uma piada só, com final diferente.
-- Estudar para concurso, aos 18, mostra o mesmo desenho nos dois momentos.
+- Lavar a louça, no Palácio, conta uma piada só, com três finais.
+- Quem escolhe a mesma ação em anos seguidos pode ver o mesmo desenho.
 
 ## Medido
 

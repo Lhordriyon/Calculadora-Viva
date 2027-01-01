@@ -162,7 +162,9 @@ describe('a cena que mostra o ato', () => {
   });
   it('toda ação do ano que existe antes dos 18 tem o desenho do ato', () => {
     const daCrianca = [...conteudo.porId.values()].filter((s) => s.tipo === 'acao' && (s.idade?.[0] ?? 0) < 18).map((s) => s.id).sort();
-    expect(Object.keys(ATOS).sort()).toEqual(daCrianca);
+    expect(daCrianca.filter((id) => !ATOS[id])).toEqual([]);
+    // Nenhum desenho sobra sem ação: o que não é da infância (o concurso, aos 18) existe no conteúdo.
+    expect(Object.keys(ATOS).filter((id) => conteudo.porId.get(id)?.tipo !== 'acao')).toEqual([]);
   });
   it('cada programa do ano cai no desenho do lugar que o texto conta, e não no de uma palavra parecida', () => {
     const desenha = (id: string, texto: string): string => { const q = novo(); ATOS[id]!(q, { t: 10, quando: 'depois', escolha: 0, certo: true, eu: figurante('eu', 14, true, 'camiseta'), texto, resultado: undefined, ator: 'pai', quem: () => figurante('pai', 45, false, 'polo'), marca: () => false, ctx: ctx(10) }); return inteiro(q); };

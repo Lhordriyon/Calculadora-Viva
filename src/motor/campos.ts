@@ -1547,3 +1547,15 @@ export function lerCaminho(e: EstadoVida, caminho: string, ator?: string): numbe
   const { ent, campo } = separar(caminho);
   return ler(e, entidadeDe(ent, ator), campo);
 }
+
+/** Depois da separação, a criança mora com um dos dois: o outro não está na cozinha na terça-feira. */
+export const moraEmOutraCasa = (e: EstadoVida, p: string): boolean => {
+  const eu = e.entidades['eu']!.q;
+  return e.idade < 18 && Boolean(eu['pais_separados']) && p === (eu['guarda_do_pai'] ? 'mae' : 'pai');
+};
+
+/** Quem cuida de quem joga no dia a dia: a mãe, o pai ou a avó, quem estiver vivo, presente e na mesma casa. */
+export const quemCuida = (e: EstadoVida): string | undefined => {
+  const cabe = ['mae', 'pai', 'avo'].filter((p) => { const x = e.entidades[p]; return x && x.vivo !== false && !x.q['ausente']; });
+  return cabe.find((p) => !moraEmOutraCasa(e, p)) ?? cabe[0];
+};

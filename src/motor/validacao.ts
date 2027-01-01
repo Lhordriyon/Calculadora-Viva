@@ -122,6 +122,7 @@ function escritasDe(ef: Efeitos, atores: readonly string[] | undefined): { camin
   if (ef.comprarBem) out.push(...['dinheiro', ...ATIVOS].map((a) => ({ caminho: `eu.${a}`, sistema: 'dinheiro' as Sistema })));
   // A ilha nasce com gente e PIB.
   if (ef.subirDeCargo) out.push({ caminho: 'eu.nivel', sistema: 'carreira' }, { caminho: 'eu.renda', sistema: 'dinheiro' });
+  if (ef.quemCuida) for (const p of ['mae', 'pai', 'avo']) out.push({ caminho: `${p}.vinculo`, sistema: 'relacoes' });
   if (ef.colega) out.push({ caminho: 'colega.vinculo', sistema: 'relacoes' });
   if (ef.fundarIlha) out.push({ caminho: 'ilha.populacao', sistema: 'mundo' }, { caminho: 'ilha.pib', sistema: 'mundo' });
   if (ef.dinheiro || ef.divida || ef.dividaFator !== undefined || ef.investir) {

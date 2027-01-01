@@ -4,7 +4,7 @@
  * contam: têm de ser vendidos antes. Antes, cada botão olhava só a conta, e quem deixava o dinheiro aplicado (ou tinha
  * uma gestora que aplica a sobra) ouvia que não tinha R$ 107 mil com bilhões rendendo (I-320).
  */
-import { empresasDe, investidoDe, parteNasEmpresas } from './campos.ts';
+import { empresasDe, investidoDe, moraEmOutraCasa, parteNasEmpresas } from './campos.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { Entidade, EstadoVida } from './tipos.ts';
 
@@ -37,8 +37,11 @@ export function rendaDaFamilia(vida: EstadoVida): number | null {
   const em = (papeis: string[]): Entidade[] => papeis.map((p) => vida.entidades[p]).filter((p): p is Entidade => p !== undefined && p.vivo !== false && !p.q['rompido'] && !p.q['ausente']);
   const pais = em(['mae', 'pai']);
   const quem = pais.length ? pais : em(['avo']);
-  return quem.length ? quem.reduce((t, p) => t + (p.n['renda'] ?? 0), 0) : null;
+  // Depois da separação, quem foi para outra casa manda a pensão.
+  return quem.length ? quem.reduce((t, p) => t + (p.n['renda'] ?? 0) * (moraEmOutraCasa(vida, p.id) ? PENSAO : 1), 0) : null;
 }
+/** A parte do salário que quem saiu de casa manda para a criança. */
+const PENSAO = 0.3;
 
 /**
  * Do que a família tinha quando você nasceu, a parte que era a casa: não se gasta no mercado. Quem tinha pouco morava de

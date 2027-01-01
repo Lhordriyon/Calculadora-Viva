@@ -1,6 +1,7 @@
 [
   {
     "id": "primeiro_celular",
+    "encenada": true,
     "idade": [11, 13],
     "peso": 4,
     "texto": "Você ganhou seu primeiro celular. Usado, com [a tela trincada no canto|a bateria que dura até o almoço|um adesivo de time que não sai] e a capinha de outra pessoa, mas é seu.",
@@ -258,6 +259,7 @@
   },
   {
     "id": "banda_garagem",
+    "encenada": true,
     "idade": [13, 17],
     "peso": 3.3,
     "texto": "Uns amigos da escola querem montar uma banda na garagem[ do vizinho| da tia de alguém|]. Falta [baterista|baixista|alguém que saiba tocar alguma coisa].",

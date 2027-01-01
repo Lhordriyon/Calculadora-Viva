@@ -218,6 +218,7 @@
   },
   {
     "id": "irmao_mais_velho_defende",
+    "encenada": true,
     "ator": ["irmao"],
     "idade": [8, 15],
     "condicoes": { "ator.idade": { "min": 15, "max": 30 }, "ator.vinculo": { "min": 40 }, "semMarcas": ["ator.mora_longe"] },

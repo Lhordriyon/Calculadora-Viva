@@ -28,7 +28,7 @@
     "idade": [3, 6],
     "texto": "[Por que o céu é azul? Por que gente velha encolhe? Por que não posso comer areia? Ninguém em casa sabia metade das respostas.|Por que a lua segue o carro? Por que formiga não dorme? Responderam \"porque sim\". Você perguntou por que sim.|Você perguntou por que as pessoas morrem. Responderam que já era hora do banho.]",
     "resumo": "perguntou o porquê de tudo",
-    "efeitos": { "inteligencia": 2, "mae.vinculo": 1 }
+    "efeitos": { "inteligencia": 2, "quemCuida": 1 }
   },
   {
     "id": "vender_picole",
@@ -120,7 +120,7 @@
     "condicoes": { "familia": "religiosa" },
     "texto": "Roupa de domingo, banco duro e o cheiro de vela. Depois, pastel na feira: a melhor parte da liturgia.",
     "resumo": "foi à missa com a família",
-    "efeitos": { "mae.vinculo": 2, "felicidade": 1 }
+    "efeitos": { "quemCuida": 2, "felicidade": 1 }
   },
   {
     "id": "soltar_pipa",
@@ -165,6 +165,7 @@
   },
   {
     "id": "apagao_no_morro",
+    "encenada": true,
     "idade": [4, 12],
     "condicoes": { "classe_origem": { "max": 1 } },
     "texto": "Faltou luz no bairro inteiro, de novo. Sem televisão, a vizinhança saiu para a calçada com vela e cadeira de praia.",
@@ -190,6 +191,7 @@
   },
   {
     "id": "aniversario_da_infancia",
+    "encenada": true,
     "idade": [5, 10],
     "trechos": {
       "festa": [
@@ -252,6 +254,7 @@
   },
   {
     "id": "feira_de_ciencias",
+    "encenada": true,
     "idade": [8, 12],
     "texto": "Feira de ciências: a turma vai de vulcão de bicarbonato, como todo ano. Você tem outra ideia, mais difícil.",
     "resumo": "apresentou um trabalho na feira de ciências",
@@ -281,11 +284,12 @@
   },
   {
     "id": "dente_de_leite",
+    "encenada": true,
     "idade": [5, 8],
     "trechos": {
       "pagamento": [
-        { "se": { "classe_origem": { "min": 4 } }, "texto": "cinquenta reais e um bilhete em letra de mãe" },
-        { "texto": "duas moedas de um real" }
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "uma nota de dez novinha e um bilhete em letra conhecida" },
+        { "texto": "dez moedas de um real" }
       ]
     },
     "texto": "Caiu o primeiro dente de leite. Debaixo do travesseiro, a negociação com a fada do dente começa.",
@@ -304,7 +308,7 @@
         "resumo": "guardou o dente de leite numa caixinha", "costume": "crianca",
         "resultado": {
           "texto": "Você guardou o dente \"para sempre\". Sumiu numa mudança, como tudo que é para sempre.",
-          "efeitos": { "felicidade": 1, "mae.vinculo": 1 }
+          "efeitos": { "felicidade": 1, "quemCuida": 1 }
         }
       }
     ]
@@ -394,7 +398,7 @@
         "resumo": "cuidou do caixa da família ainda criança",
         "resultado": {
           "texto": "Você contou o troco certo e ainda vendeu um pacote de bala a mais. Nasceu um comerciante.",
-          "efeitos": { "inteligencia": 2, "dinheiro": 20, "mae.vinculo": 3, "marcas": ["vendedor_nato"] }
+          "efeitos": { "inteligencia": 2, "dinheiro": 20, "quemCuida": 3, "marcas": ["vendedor_nato"] }
         }
       },
       {
@@ -402,13 +406,14 @@
         "resumo": "escapou do caixa da família com a desculpa do dever de casa",
         "resultado": {
           "texto": "Você fez o dever de verdade, para não virar mentira. Saiu caprichado.",
-          "efeitos": { "inteligencia": 2, "mae.vinculo": -1 }
+          "efeitos": { "inteligencia": 2, "quemCuida": -1 }
         }
       }
     ]
   },
   {
     "id": "aula_de_musica",
+    "encenada": true,
     "idade": [7, 12],
     "texto": "A escola abriu aula de música no contraturno: violão, flauta e um teclado com metade das teclas funcionando.",
     "resumo": "experimentou aula de música",
@@ -433,6 +438,7 @@
   },
   {
     "id": "mudanca_de_escola",
+    "encenada": true,
     "idade": [6, 11],
     "condicoes": { "classe_origem": { "min": 3 } },
     "texto": "Os pais querem trocar você de escola: uma mais puxada, longe dos amigos de sempre.",

@@ -16,7 +16,7 @@ import { acertarDotacao, fundarIlha } from './coroa.ts';
 import { corrigir, espalhar } from './versoes.ts';
 import { dividirACasa } from './portas.ts';
 import { fecharDomingo, guardarDomingo } from './domingo.ts';
-import { compromissosCom, quemFechava, defCampo, entidadeDe, lerCaminho, patrimonioDe, separar } from './campos.ts';
+import { compromissosCom, quemFechava, defCampo, entidadeDe, lerCaminho, patrimonioDe, separar, quemCuida } from './campos.ts';
 import { abrirCompromisso, fecharCompromisso, responderAEquipe } from './compromissos.ts';
 import { negociarVotos, votosParaMaioria } from './controle.ts';
 import { mexerNosPares } from './pares.ts';
@@ -146,6 +146,10 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.rodada) ctx.valores['rodada'] = rodadaDeInvestimento(e, reg, ef.rodada.parte);
 
   if (ef.aoOutro && ctx.fonte && e.entidades[ctx.fonte] && !jaMorreu(e, ctx.fonte)) for (const [k, v] of Object.entries(ef.aoOutro)) if (v) somar(e, reg, ctx.fonte, k, v);
+
+  // O carinho do dia a dia é de quem mora com a criança: com a mãe em outra casa, a louça lavada aproxima o pai.
+  const cuida = ef.quemCuida ? quemCuida(e) : undefined;
+  if (cuida && !jaMorreu(e, cuida)) somar(e, reg, cuida, 'vinculo', ef.quemCuida!);
 
   // Campos por caminho ("mae.vinculo": 10, "ator.ocupacao": {"definir": "..."}).
   for (const [chave, valor] of Object.entries(ef)) {

@@ -10,6 +10,7 @@ import { calcadao, dentroDoOnibus, fone } from './telhas.ts';
 import { folha, quintal } from './telhas2.ts';
 import { noEscuro } from './crescidos.ts';
 import * as um from './atos.ts';
+import { comendoNoArraial, estudandoParaConcurso } from './arraial.ts';
 import { dancando, naFilaDoPosto, oPresente, presenteNoLeito, PROGRAMAS } from './programas.ts';
 import { aVendaDeDoces, showNoEstadio, trabalhoDoPai } from './show.ts';
 import { aDois, ato, bola, comQuem, livro, mesa, noSofa, pessoasDaRua, SENTA, tem, type Palco, type Pose } from './atos.ts';
@@ -109,6 +110,6 @@ export const ATOS: Readonly<Record<string, Cenario>> = {
   conversar_de_verdade: um.conversarDeVerdade, pedir_desculpas: um.pedirDesculpas, presente_certo: presente, programa_junto: programaJunto, dizer_umas_verdades: um.umasVerdades, pedir_conselho: um.pedirConselho, visitar_o_tumulo: visitarOTumulo, fazer_as_pazes: fazerAsPazes, cobrar_divida: cobrarDivida, excursao_ao_mar: excursao, pedir_um_pix: pedirUmPix, confessar_o_radio: um.confessarORadio, confessar_o_boletim: um.confessarOBoletim,
   estudar_tabuada: um.estudarTabuada, estudar_escola: um.estudarEscola, olimpiada: um.olimpiada, estudar_enem: um.estudarEnem, cursinho_pago: um.cursinho, estudar_faculdade: estudarFaculdade, ajudar_em_casa: um.ajudarEmCasa, vender_doce: aVendaDeDoces(um.venderDoce), vender_doce_nato: um.franquiaDeDoces, bico_adolescente: um.bicoAdolescente, balcao_negocio: um.balcaoNegocio, conteudo_extra: um.conteudoExtra,
   brincar_na_rua: um.brincarNaRua, esporte_escola: um.esporteDaEscola, pelada: um.pelada, academia: um.academia, parar_de_fumar: pararDeFumar, um_sabado_em_casa: umSabado, visitar_a_avo: um.visitarAAvo, a_visita_prometida: um.visitaPrometida, cuidar_de_doente: um.cuidarDeDoente, brincar_com_irmao_avo: comAvoOuTarde, almoco_domingo: um.almocoDeDomingo, ligar_amigo: um.ligarAmigo, tempo_com_amor: tempoComAmor,
-  brincar_amigos: um.brincarComAmigos, role: um.role, paquerar, paquerar_timido: paquerar, encontro, tocar_no_bar: um.tocarNoBar, praia: um.praia, festa_da_cidade: um.festaDaCidade, sao_joao: um.saoJoao, cofrinho: um.cofrinho, guardar_dinheiro: guardarDinheiro, chimarrao: um.chimarrao, boi_bumba: um.boiBumba, cachoeira: um.cachoeira, show_no_estadio: showNoEstadio, passear_pet: passearPet, treinar_no_clube: um.treinarNoClube, terapia, mochilao,
+  brincar_amigos: um.brincarComAmigos, role: um.role, paquerar, paquerar_timido: paquerar, encontro, tocar_no_bar: um.tocarNoBar, praia: um.praia, festa_da_cidade: um.festaDaCidade, sao_joao: ato(comendoNoArraial), estudar_concurso: ato(estudandoParaConcurso), cofrinho: um.cofrinho, guardar_dinheiro: guardarDinheiro, chimarrao: um.chimarrao, boi_bumba: um.boiBumba, cachoeira: um.cachoeira, show_no_estadio: showNoEstadio, passear_pet: passearPet, treinar_no_clube: um.treinarNoClube, terapia, mochilao,
   ouvir_historia: um.ouvirHistoria, rabiscar_parede: um.rabiscarParede, correr_no_quintal: um.correrNoQuintal, comer_tudo: um.comerTudo, colo_da_avo: um.coloDaAvo, brincar_com_o_pai: um.brincarComOPai, passear_de_carrinho: um.passearDeCarrinho, caprichar_no_oficio: caprichar, estudar_no_tecnico: estudarNoTecnico,
 };

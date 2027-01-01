@@ -7,7 +7,7 @@ import { NA_PRISAO } from './dike.ts';
 import { apurar, cargoDaUrna, chanceDeEleicao, daUrna, inelegivel } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
-import { caculaDe, entradaDe, entradaQueDefiniu, investidoDe, ler, lerCaminho, patrimonioTotal } from './campos.ts';
+import { caculaDe, entradaDe, entradaQueDefiniu, investidoDe, ler, lerCaminho, patrimonioTotal, moraEmOutraCasa } from './campos.ts';
 import { dizerQuemE } from './frase.ts';
 import { atende, atendeSemAtor, causaQuePesou, causasDe, motivoBloqueio } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
@@ -119,11 +119,6 @@ function podeEstar(s: Storylet, e: EstadoVida, p: string, mortos: boolean): bool
   return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(en.q['rompido'] && DA_FAMILIA_E_AMIGOS.test(p) && !falaDeRompido(s) && !convivem(e, p, en)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p)));
 }
 
-/** Depois da separação, a criança mora com um dos dois: o outro não está na cozinha na terça-feira. */
-const moraEmOutraCasa = (e: EstadoVida, p: string): boolean => {
-  const eu = e.entidades['eu']!.q;
-  return e.idade < 18 && Boolean(eu['pais_separados']) && p === (eu['guarda_do_pai'] ? 'mae' : 'pai');
-};
 
 /** Lá fora só acontece o que cabe em qualquer lugar (ou só lá); o resto espera a volta ao Brasil. */
 export const cabeAqui = (s: Storylet, e: EstadoVida): boolean => (moraFora(e) ? s.onde !== undefined : s.onde !== 'fora');

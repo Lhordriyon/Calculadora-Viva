@@ -27,7 +27,7 @@
         "resumo": "ficou sem vacina porque a família leu um boato",
         "resultado": {
           "texto": "O áudio no grupo da família tinha seis minutos e nenhuma fonte. A caderneta fica em branco.",
-          "efeitos": { "mae.vinculo": 1, "felicidade": 1, "marcas": ["sem_vacina"] }
+          "efeitos": { "quemCuida": 1, "felicidade": 1, "marcas": ["sem_vacina"] }
         }
       }
     ]
@@ -54,7 +54,7 @@
         "resumo": "comeu da panela da vizinha nos meses difíceis",
         "resultado": {
           "texto": "A vizinha da frente manda um prato todo dia, \"porque sobrou\". Nunca sobrou.",
-          "efeitos": { "agendar": [{ "evento": "o_prato_da_vizinha", "em": [5, 8] }], "saude": -1, "felicidade": 1, "mae.vinculo": 2 }
+          "efeitos": { "agendar": [{ "evento": "o_prato_da_vizinha", "em": [5, 8] }], "saude": -1, "felicidade": 1, "quemCuida": 2 }
         }
       },
       {
@@ -86,7 +86,7 @@
         "resumo": "dormia ouvindo histórias lidas em voz alta",
         "resultado": {
           "texto": "Toda noite, uma história. Você decora os livros e corrige quem pula uma página.",
-          "efeitos": { "inteligencia": 4, "mae.vinculo": 3, "marcas": ["leitura_na_infancia"] }
+          "efeitos": { "inteligencia": 4, "quemCuida": 3, "marcas": ["leitura_na_infancia"] }
         }
       },
       {
@@ -127,6 +127,7 @@
   },
   {
     "id": "brigas_de_madrugada",
+    "encenada": true,
     "idade": [2, 4],
     "peso": 5,
     "condicoes": { "familia": "conflituosa" },
@@ -148,7 +149,7 @@
         "resumo": "chorava até alguém vir quando havia briga em casa",
         "resultado": {
           "texto": "{quem_vem} vem, e a briga para. Você aprende que o choro funciona, e que a paz dura pouco.",
-          "efeitos": { "felicidade": -2, "mae.vinculo": 2 }
+          "efeitos": { "felicidade": -2, "quemCuida": 2 }
         }
       },
       {
@@ -252,7 +253,7 @@
         "resumo": "passou a noite no pronto-socorro depois de uma queimadura",
         "resultado": {
           "texto": "Seis horas de espera, um enfermeiro gentil e uma pomada. Fica uma marquinha no braço.",
-          "efeitos": { "agendar": [{"evento": "a_marquinha_no_braco", "em": [12, 15]}], "saude": -3, "aparencia": -1, "mae.vinculo": 2 }
+          "efeitos": { "agendar": [{"evento": "a_marquinha_no_braco", "em": [12, 15]}], "saude": -3, "aparencia": -1, "quemCuida": 2 }
         }
       },
       {
@@ -272,7 +273,7 @@
           "texto": "Dez minutos de água corrente e nenhuma pasta de dente, por ordem da vizinha. Ela passou dois dias de curativo e não aceitou nem o bolo.",
           "efeitos": { "agendar": [{"evento": "a_vizinha_do_curativo", "em": [8, 12]}],
             "saude": -2,
-            "mae.vinculo": 1
+            "quemCuida": 1
           }
         }
       }
@@ -395,7 +396,7 @@
         "resumo": "tomou a vacina atrasada durante o surto",
         "resultado": {
           "texto": "Fila de três horas, picada, pirulito. {quem_apaga} apaga o grupo de mensagens do celular.",
-          "efeitos": { "saude": -1, "mae.vinculo": 1, "removerMarcas": ["sem_vacina"] }
+          "efeitos": { "saude": -1, "quemCuida": 1, "removerMarcas": ["sem_vacina"] }
         }
       },
       {
@@ -410,7 +411,7 @@
         "fracasso": {
           "texto": "Febre alta, manchas e duas semanas no hospital. Você volta para casa {mais magro|mais magra}, e a caderneta, ainda em branco.",
           "resumo": "pegou sarampo e passou duas semanas {internado|internada}",
-          "efeitos": { "agendar": [{ "evento": "a_caderneta_em_branco", "em": [3, 6] }], "saude": -12, "felicidade": -3, "mae.vinculo": 3 }
+          "efeitos": { "agendar": [{ "evento": "a_caderneta_em_branco", "em": [3, 6] }], "saude": -12, "felicidade": -3, "quemCuida": 3 }
         }
       }
     ]
@@ -444,6 +445,7 @@
   },
   {
     "id": "crianca_ansiosa",
+    "encenada": true,
     "idade": [6, 10],
     "peso": 6,
     "condicoes": { "marcas": ["ansiedade_cedo"] },

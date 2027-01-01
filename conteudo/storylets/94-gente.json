@@ -714,6 +714,7 @@
   },
   {
     "id": "copa_na_infancia",
+    "encenada": true,
     "idade": [6, 17],
     "peso": 1,
     "repetivel": true,
@@ -726,7 +727,7 @@
         "resumo": "viu a Copa com a família toda", "costume": "crianca",
         "resultado": {
           "texto": "Pipoca no tapete, a tia rezando e um primo que sabe a escalação de uma final que ninguém ali viu. No gol, o cachorro do vizinho foi parar debaixo da cama.",
-          "efeitos": { "felicidade": 3, "mae.vinculo": 2 }
+          "efeitos": { "felicidade": 3, "quemCuida": 2 }
         }
       },
       {

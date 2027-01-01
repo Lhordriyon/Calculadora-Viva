@@ -15,7 +15,7 @@
         { "texto": "A professora [deu uma estrelinha|colou a prova no mural|fingiu que não estava orgulhosa]." }
       ]
     },
-    "efeitos": { "inteligencia": 1.8, "felicidade": -0.3, "mae.vinculo": 1 }
+    "efeitos": { "inteligencia": 1.8, "felicidade": -0.3, "quemCuida": 1 }
   },
   {
     "id": "estudar_escola",
@@ -183,7 +183,7 @@
         { "texto": "Em casa, todo mundo ficou desconfiado e grato, nessa ordem." }
       ]
     },
-    "efeitos": { "felicidade": -0.25, "mae.vinculo": 3, "dinheiro": 50 }
+    "efeitos": { "felicidade": -0.25, "quemCuida": 3, "dinheiro": 50 }
   },
   {
     "id": "vender_doce",
@@ -1264,7 +1264,7 @@
         { "texto": "A tia" }
       ]
     },
-    "efeitos": { "inteligencia": 1.5, "mae.vinculo": 1 }
+    "efeitos": { "inteligencia": 1.5, "quemCuida": 1 }
   },
   {
     "id": "rabiscar_parede",
@@ -1281,7 +1281,7 @@
         { "texto": "Alguém de casa" }
       ]
     },
-    "efeitos": { "inteligencia": 1, "felicidade": 1, "mae.vinculo": -0.5 }
+    "efeitos": { "inteligencia": 1, "felicidade": 1, "quemCuida": -0.5 }
   },
   {
     "id": "correr_no_quintal",
