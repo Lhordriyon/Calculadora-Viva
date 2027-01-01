@@ -139,11 +139,11 @@ function Cidades(props: Props) {
   return <section class="hz-bloco">
     <h3>Quem quer usar</h3>
     <p>Cada lugar vota se entra e pode sair quando quiser. Quem entra ganha um pouco de saúde pública por ano, e a empresa ganha clientes.</p>
-    {consulta && <><p>A votação {consulta === 'carta' ? 'sobre as assembleias de bairro' : `em ${e.entidades[consulta]?.nome}`} sai no ano que vem.</p>
+    {consulta && <><p>{consulta === 'carta' ? 'A votação sobre as assembleias de bairro sai no ano que vem.' : `${e.entidades[consulta]?.nome}: a votação sai no ano que vem.`}</p>
       <Fazer {...props} op={{ acao: 'consulta', local: '' }} texto="Retirar a proposta" /></>}
     {lugares.map(r => <div class="hz-item" key={r}>
       {adesao(e, r) > 0 ? <p><b>{e.entidades[r]!.nome}</b>: {adesao(e, r)} de cada 100 pessoas usam.</p>
-        : <Fazer {...props} op={{ acao: 'consulta', local: r }} texto={`Propor a ${e.entidades[r]!.nome} · ${apoioLocal(e, r)}% a favor hoje`} />}
+        : <Fazer {...props} op={{ acao: 'consulta', local: r }} texto={`Propor a votação: ${e.entidades[r]!.nome} · ${apoioLocal(e, r)}% a favor hoje`} />}
     </div>)}
     {carta && <Fazer {...props} op={{ acao: 'consulta', local: 'carta' }} texto="Propor que os bairros decidam o dinheiro" />}
   </section>;

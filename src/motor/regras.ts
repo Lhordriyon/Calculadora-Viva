@@ -1157,3 +1157,6 @@ export const PESO_DE_TER_COLADO = 8;
 export const ANOS_DO_DIPLOMA_NOVO = 4;
 /** O diploma da área, na vaga que não o exige: quem tem passa na frente de quem não tem (mundo.json › carreiras › area). */
 export const DIPLOMA_NA_AREA = 1.6;
+
+/** A fortuna de quem não depende de salário (reais de hoje): a 4% ao ano, rende mais do que quase todo cargo paga. As frases do emprego mudam daqui para cima. */
+export const VIVE_DE_RENDA = 5_000_000;

@@ -3,6 +3,7 @@
  * (docs/paises.md); o ano dele (crescimento, desemprego, preços, governo) sai daí, do bloco e de um sorteio próprio, que
  * não gasta o da vida nem guarda campo no save. É esse ano que mexe no salário, na vaga e no visto de quem mora lá.
  */
+import { patrimonioTotal } from './campos.ts';
 import type { Fase } from './constantes.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { DefNacao, Ideologia } from './esquema.ts';
@@ -10,7 +11,7 @@ import { desempregoDaNacao, moraFora, nacaoOndeMora, vezesOBrasil } from './fora
 import { definirNumero, lancar, novaEntrada } from './livro.ts';
 import { daNacao, governoDe, IDEOLOGIA, mandatoDe, pibDaNacao, REGIME, regimeDe, sorteDaNacao } from './nacoes.ts';
 import { faseDoCrescimento, momentoDe, momentoDoPais, SAUDE_LA_FORA, VIOLENCIA_LA_FORA, type Momento } from './pais.ts';
-import { DESEMPREGO_NATURAL, PESO_DA_SAUDE_PUBLICA } from './regras.ts';
+import { DESEMPREGO_NATURAL, PESO_DA_SAUDE_PUBLICA, VIVE_DE_RENDA } from './regras.ts';
 import type { EstadoVida, Mudanca } from './tipos.ts';
 
 export interface PaisDeLa {
@@ -102,6 +103,13 @@ export const NOTICIA_DA_FASE: Partial<Record<Fase, string>> = {
   expansao: 'Sobra vaga {na} neste ano. Tem placa de "precisa-se" na porta de lugar que antes nem olhava o seu currículo.',
 };
 
+/** A mesma notícia para quem não depende de vaga: ninguém recusou o currículo de quem vive de renda. */
+const NOTICIA_DE_QUEM_VIVE_DE_RENDA: Partial<Record<Fase, string>> = {
+  crise: 'A economia {da} travou. As lojas do bairro trocaram a vitrine por uma placa, e o seu gerente de lá ligou duas vezes na mesma semana.',
+  recessao: 'A economia {da} encolheu. O restaurante da esquina tirou três pratos do cardápio e passou a fechar na segunda.',
+  expansao: 'Sobra vaga {na} neste ano. Tem placa de "precisa-se" em porta que passou dois anos fechada, e o aluguel do bairro já subiu.',
+};
+
 /** O ano do país onde se mora: o desemprego da cidade anda com ele, e a troca de governo e a crise viram notícia de quem está lá. */
 export function anoDeLa(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   if (!moraFora(e)) return;
@@ -112,7 +120,7 @@ export function anoDeLa(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   const trocou = la.desde === e.ano && governoDe(e, la.d, e.ano - 1).linha !== la.ideologia;
   const texto = trocou
     ? `Teve eleição ${daNacao(la.d, 'na')}, e ganhou um governo de linha ${IDEOLOGIA[la.ideologia].nome}. ${GOVERNO_E_IMIGRANTE[la.ideologia]}`
-    : (NOTICIA_DA_FASE[la.fase] ?? '').replace('{na}', daNacao(la.d, 'na')).replace('{da}', daNacao(la.d, 'da'));
+    : ((patrimonioTotal(e) >= VIVE_DE_RENDA ? NOTICIA_DE_QUEM_VIVE_DE_RENDA[la.fase] : undefined) ?? NOTICIA_DA_FASE[la.fase] ?? '').replace('{na}', daNacao(la.d, 'na')).replace('{da}', daNacao(la.d, 'da'));
   // Cada assunto só volta a virar linha seis anos depois: a vida é de quem joga, não do noticiário de lá.
   const ref = trocou ? 'regra:governo_de_la' : 'regra:economia_de_la';
   if (!texto || e.historico.some((h) => h.ref === ref && e.ano - h.ano < 6)) return;
