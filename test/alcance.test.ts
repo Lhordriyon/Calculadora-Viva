@@ -16,6 +16,13 @@ describe('a cena que não apareceu', () => {
     expect(r!.idade).toBeGreaterThanOrEqual(18);
   }, 180_000);
 
+  it('a história da infância que só tem texto chega a quem já leu as desenhadas', () => {
+    // Ela esperava atrás de um desenho relido, para sempre: o título de eleitor não vinha em nenhuma de 2.000 vidas.
+    const r = procurar(c, { alvo: 'titulo_eleitor', semente: 7, estrategia: 'primeira', ano: 2026 }) ?? procurar(c, { alvo: 'titulo_eleitor', semente: 8, estrategia: 'cautelosa', ano: 2026 });
+    expect(r).not.toBeNull();
+    expect(r!.geracao).toBeGreaterThan(1);
+  }, 180_000);
+
   it('a impossível não é achada: sem cena que leve a ela, nenhuma vida chega', () => {
     const impossivel = { ...c.porId.get('contaram_da_demissao')!, id: 'cena_impossivel', condicoes: { marcas: ['marca_que_ninguem_da'] } };
     const com = { ...c, porId: new Map([...c.porId, ['cena_impossivel', impossivel]]), storylets: [...c.storylets, impossivel] };

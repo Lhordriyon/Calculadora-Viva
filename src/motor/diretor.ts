@@ -624,6 +624,18 @@ function daInfancia(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefi
   return [...comuns, ...dePersonagens.filter((x) => x.s.encenada)].filter((x) => !lidaHaPouco(memoria, x.s.id) && (e.vistos[x.s.id]?.at(-1) ?? -Infinity) <= e.idade - 4).map((x) => ({ ...x, saliencia: x.saliencia ** 0.3 * (x.s.condicoes?.marcas || x.s.condicoes?.algumaMarca ? VOLTA_CEDO : 1) }));
 }
 
+/**
+ * A infância que só tem texto e este aparelho nunca mostrou. Ela espera as desenhadas, mas não para sempre: quando todas as que
+ * cabem no ano já foram lidas, o inédito vale mais que o repetido. Sem isto, trinta cenas esperavam atrás de um desenho relido,
+ * e o título de eleitor não vinha em nenhuma de 2.000 vidas. A volta de uma escolha desta vida continua na frente.
+ */
+function textoInedito(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, cenas: Candidato[]): Candidato[] {
+  const lidas = memoria?.lidas;
+  if (!lidas || e.idade > 17 || cenas.length === 0 || cenas.some((x) => lidas[x.s.id] === undefined || x.s.condicoes?.marcas || x.s.condicoes?.algumaMarca)) return [];
+  const daIdade = fila(c.eventosPorIdade[e.idade] ?? [], 'so texto', (s) => !s.encenada && !s.marco && (s.idade?.[1] ?? 99) <= 19);
+  return candidatosDe(daIdade.filter((s) => lidas[s.id] === undefined && !e.vistos[s.id]), e, memoria, 'diretor', () => false);
+}
+
 /** A história do ano sem a fila: o marco, a pessoa em crise, a situação dura, o sorteio. */
 function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
@@ -637,6 +649,8 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   const cenas = daInfancia(e, c, memoria, dePersonagens);
   // O sonho que se acabou de escolher não espera atrás da rua e da escola: a primeira chance dele vem logo (o teste do passo do sonho).
   const doSonho = cenas.filter((x) => x.s.situacao === 'sonho');
+  const soTexto = doSonho.length > 0 ? [] : textoInedito(e, c, memoria, cenas);
+  if (soTexto.length > 0) return sortearPorSaliencia(e, soTexto);
   const encenadas = doSonho.length > 0 ? doSonho : cenas;
   // Na infância, dois anos vazios seguidos não: uma em cada quatro passava três ou mais sem nada, quase sempre dos 7 aos 10.
   if (encenadas.length > 0) return aleatorio(e.rng) < ritmoDaIdade(e) || !e.historico.some((h) => h.ano === e.ano - 1 && h.escolha !== undefined) ? sortearPorSaliencia(e, encenadas) : null;

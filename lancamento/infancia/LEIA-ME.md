@@ -28,7 +28,7 @@ Em `tres-escolhas/` e `acoes-do-ano/` a câmera não é a do jogo, e alguém da 
 ## O que ficou de fora
 
 - Dos 18 em diante, nada mudou.
-- As histórias da infância que são só texto continuam sem desenho próprio, e muitas não voltam.
+- As histórias da infância que são só texto continuam sem desenho próprio. Antes dos 18, elas só entram depois que as desenhadas daquela idade já foram lidas no aparelho.
 - Arte de fora: nenhuma, por ordem.
 
 ## A leitura: o que ainda está feio, confuso ou repetido

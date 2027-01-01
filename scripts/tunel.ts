@@ -301,7 +301,7 @@ for (let de = 0, lote = LOTE_DA_PROCURA; de < VIDAS_DA_PROCURA && aindaFaltam().
 }
 const impossiveis = mortos.filter((id) => !alcancadas.has(id));
 const ondeApareceu = (a: Achado): string =>
-  `semente ${a.semente}, ${a.estrategia}${a.classe === undefined ? '' : `, classe ${a.classe}`}${a.vocacao ? `, ${a.vocacao}` : ''}${a.atras ? `, atrás de ${a.atras}` : ''}, geração ${a.geracao}, aos ${a.idade}, em ${a.anoDaCena}`;
+  `semente ${a.semente}, ${a.estrategia}${a.classe === undefined ? '' : `, classe ${a.classe}`}${[a.vocacao, a.linhagem, a.familia, a.traco].filter(Boolean).map((x) => `, ${x}`).join('')}${a.atras ? `, atrás de ${a.atras}` : ''}, ${(c.porId.get(a.atras ?? a.alvo)?.idade?.[1] ?? 99) <= 19 ? 'infância' : 'geração'} ${a.geracao}, aos ${a.idade}, em ${a.anoDaCena}`;
 const avisoDasAlcancadas = [...alcancadas].map(([id, a]) => `\`${id}\` (${ondeApareceu(a)})`).join('; ');
 const raros = c.storylets
   .filter((s) => {

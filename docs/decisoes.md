@@ -2356,6 +2356,12 @@ Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vig�
 
 **As vidas que já chegaram (01/01/2027):** a prova de 2.000 vidas deixa de fora umas cinquenta cenas raras, e procurar todas do zero levava horas. `scripts/chegou.json` guarda a vida que chegou a cada uma (semente, estratégia, ano, classe, ofício e a cena que ela perseguia), e a procura começa por essas. A meta é a mesma: a vida é jogada de novo, do nascimento, com o jogo de agora. Se não chega mais, a cena volta para a procura inteira, e a que ninguém alcança reprova. O túnel atualiza o arquivo quando roda fora do CI.
 
+A procura também passou a jogar como o jogo: com a memória entre vidas, em infâncias seguidas quando a cena é só de criança (quem larga a vida e pede outra), com a linhagem e a família que a cena pede, e contando as qualidades que se somam (guardar no cofrinho três vezes).
+
+## O texto inédito da infância (01/01/2027)
+
+As histórias da infância que são só texto esperavam as desenhadas, e esperavam para sempre: com uma cena desenhada possível no ano, mesmo já lida, a só de texto nunca vinha. O título de eleitor não apareceu em nenhuma de 2.000 vidas. Agora, quando todas as desenhadas que cabem no ano já foram lidas neste aparelho, a que nunca foi lida passa na frente (`diretor.ts › textoInedito`). A volta de uma escolha desta vida continua antes dela, e a primeira infância de quem chega não muda.
+
 **O que achou no primeiro uso:** `contaram_da_demissao` era impossível (0 em mais de 500 vidas jogadas atrás dela). Com a causa corrigida, apareceu em 2 de 290.
 
 ## A cena olha a vida de agora (30/12/2026, I-515, I-518 e I-519)

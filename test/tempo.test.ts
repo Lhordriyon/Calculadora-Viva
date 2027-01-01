@@ -13,6 +13,18 @@ import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 const c = carregarConteudo();
 
 describe('Cada coisa tem o seu ano', () => {
+  it('a continuação de um dia da história pode acontecer no ano dela', () => {
+    // O que veio depois do 13 de maio falava em "carona", palavra de 1925: a cena sumia da fila, e ninguém nunca a viu.
+    const nunca: string[] = [];
+    for (const s of c.storylets) {
+      if (!s.epoca) continue;
+      for (const [, evento, , ate] of JSON.stringify(s).matchAll(/"evento":"([^"]+)","em":\[(\d+),(\d+)\]/g)) {
+        const depois = c.porId.get(evento!);
+        if (depois && anoDaPeca(depois) > s.epoca[1] + Number(ate)) nunca.push(`${s.id} -> ${evento}`);
+      }
+    }
+    expect(nunca).toEqual([]);
+  });
   it('quem nasce antes de hoje não lê nada que ainda não existia, e o estado continua íntegro', () => {
     for (const ano of [1822, 1872, 1900, 1940, 1970, 1990]) {
       for (const [i, estrategia] of (['primeira', 'cautelosa', 'arriscada', 'aleatoria'] as const).entries()) {

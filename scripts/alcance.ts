@@ -8,8 +8,10 @@ import type { Conteudo } from '../src/motor/conteudo.ts';
 import type { Condicoes, Efeitos, Storylet } from '../src/motor/esquema.ts';
 import { acoesDoVerbo, jaAgiu } from '../src/motor/acoes.ts';
 import { motivoParaNaoOperar, operar } from '../src/motor/carteira.ts';
-import { CLASSES, VERBOS } from '../src/motor/constantes.ts';
+import { CLASSES, VERBOS, type TipoFamilia } from '../src/motor/constantes.ts';
 import { continuarComoHerdeiro, herdeiroPossivel } from '../src/motor/herdeiro.ts';
+import { lembrarCenas, lembrarVida, novaMemoria } from '../src/motor/memoria.ts';
+import type { EscolhaOrigem } from '../src/motor/origem.ts';
 import { comVocacao, decidir, decidirAcao, decidirDinheiro, ESTRATEGIAS, type AcaoDoRobo, type Estrategia } from '../src/motor/robos.ts';
 import { criarRng, misturar, type Rng } from '../src/motor/rng.ts';
 import { escondidoDe, sabeDe } from '../src/motor/segredos.ts';
@@ -33,7 +35,14 @@ export interface Rumo {
 }
 
 const nome = (q: string): string => q.slice(q.lastIndexOf('.') + 1);
-const pedidas = (x: Condicoes | undefined): string[] => [...(x?.marcas ?? []), ...(x?.algumaMarca ?? [])].map(nome);
+const contagens = new WeakMap<Conteudo, ReadonlySet<string>>();
+/** As qualidades que contam ("guardou no cofrinho" três vezes): a cena as pede pelo número, não pela marca. */
+function contadas(c: Conteudo): ReadonlySet<string> {
+  let achadas = contagens.get(c);
+  if (!achadas) contagens.set(c, (achadas = new Set(c.storylets.flatMap((s) => respostas(s).flatMap((r) => r.efeitos.flatMap((ef) => Object.keys(ef.qualidades ?? {})))))));
+  return achadas;
+}
+const pedidas = (c: Conteudo, x: Condicoes | undefined): string[] => [...(x?.marcas ?? []), ...(x?.algumaMarca ?? []), ...Object.keys(x ?? {}).filter((k) => contadas(c).has(k))].map(nome);
 
 /** Os efeitos de cada resposta de uma cena, com a chave dela. */
 function respostas(s: Storylet): { chave: string; efeitos: Efeitos[] }[] {
@@ -47,7 +56,7 @@ export function rumoDe(c: Conteudo, alvo: string): Rumo {
   const passos = new Map<string, number>([[alvo, 0]]);
   const cena = c.porId.get(alvo);
   const segredo = c.mundo.segredos.find((x) => x.revelacao === alvo);
-  const doAlvo = [...pedidas(cena?.condicoes), ...(segredo ? [escondidoDe(segredo.id), sabeDe(segredo.id)] : [])];
+  const doAlvo = [...pedidas(c, cena?.condicoes), ...(segredo ? [escondidoDe(segredo.id), sabeDe(segredo.id)] : [])];
   let cenas = new Set([alvo]);
   let marcas = new Set(doAlvo);
   const vistas = new Set(cenas);
@@ -57,12 +66,12 @@ export function rumoDe(c: Conteudo, alvo: string): Rumo {
     for (const s of c.storylets) {
       for (const r of respostas(s)) {
         const marca = r.efeitos.some((ef) => (ef.agendar ?? []).some((a) => cenas.has(a.evento)));
-        const da = new Set(r.efeitos.flatMap((ef) => ef.marcas ?? []).map(nome).filter((q) => marcas.has(q)));
+        const da = new Set(r.efeitos.flatMap((ef) => [...(ef.marcas ?? []), ...Object.keys(ef.qualidades ?? {})]).map(nome).filter((q) => marcas.has(q)));
         if ((!marca && da.size === 0) || passos.has(r.chave)) continue;
         // Entre duas respostas à mesma distância, a que dá mais do que a cena pede fica mais perto.
         passos.set(r.chave, d - Math.min(9, da.size + (marca ? 1 : 0)) / 10);
         if (!vistas.has(s.id)) proximas.add(s.id);
-        for (const q of pedidas(s.condicoes)) pedem.add(q);
+        for (const q of pedidas(c, s.condicoes)) pedem.add(q);
       }
     }
     for (const id of proximas) vistas.add(id);
@@ -82,20 +91,44 @@ export interface Procura {
   ano: number;
   classe?: number;
   vocacao?: string;
+  /** A linhagem, o tipo de família e o temperamento que a cena pede, também escolhidos no começo. */
+  linhagem?: string;
+  familia?: TipoFamilia;
+  traco?: string;
 }
 
-/** As vidas em que a cena é procurada: as quatro estratégias, todas as classes, e o ano e o ofício que ela pede. */
+/** A cena marcada não diz a época nem a idade: quem diz é a que a marca (o dia seguinte do 13 de maio só existe para quem viveu o 13 de maio). */
+function deOndeVem(c: Conteudo, alvo: string, diz: (s: Storylet) => boolean): Storylet | undefined {
+  let cenas = new Set([alvo]);
+  for (let d = 0; d < PASSOS; d++) {
+    const antes = c.storylets.filter((s) => respostas(s).some((r) => r.efeitos.some((ef) => (ef.agendar ?? []).some((a) => cenas.has(a.evento)))));
+    const achada = antes.find(diz);
+    if (achada || antes.length === 0) return achada;
+    cenas = new Set(antes.map((s) => s.id));
+  }
+  return undefined;
+}
+
+/** As vidas em que a cena é procurada: as quatro estratégias, todas as classes, e o ano, o ofício, a linhagem, a família e o jeito que ela pede. */
 export function procurasDe(c: Conteudo, alvo: string, semente: number, de: number, ate: number): Procura[] {
   const s = c.porId.get(alvo);
   const oficio = s?.condicoes?.carreira;
   const oficios = oficio === undefined ? [] : Array.isArray(oficio) ? oficio : [oficio];
+  const linhagem = c.mundo.linhagens.find((l) => l.marcas.some((m) => s?.condicoes?.marcas?.includes(m)))?.id;
+  const familia = s?.condicoes?.familia;
+  const traco = s?.condicoes?.traco;
+  const daEpoca = s?.epoca ? s : deOndeVem(c, alvo, (x) => x.epoca !== undefined);
   const saida: Procura[] = [];
   for (let i = de; i < ate; i++) {
     const p: Procura = { alvo, semente: semente + i * 7919, estrategia: ESTRATEGIAS[i % ESTRATEGIAS.length]!, ano: 2026 };
     // Metade nasce como o sorteio quer; a outra metade passa por todas as classes.
     if (i % 8 >= 4) p.classe = Math.floor(i / 8) % CLASSES.length;
-    if (s?.epoca && s.epoca[1] - (s.idade?.[0] ?? 0) < 2026) p.ano = Math.max(1822, s.epoca[0] - (s.idade?.[0] ?? 0) + (i % Math.max(1, s.epoca[1] - s.epoca[0])));
+    const ep = daEpoca?.epoca;
+    if (ep && ep[1] - (daEpoca.idade?.[0] ?? 0) < 2026) p.ano = Math.max(1822, ep[0] - (daEpoca.idade?.[0] ?? 0) + (i % Math.max(1, ep[1] - ep[0])));
     if (oficios.length > 0) p.vocacao = String(oficios[i % oficios.length]);
+    if (linhagem !== undefined) p.linhagem = linhagem;
+    if (typeof familia === 'string') p.familia = familia as TipoFamilia;
+    if (typeof traco === 'string') p.traco = traco;
     saida.push(p);
   }
   return saida;
@@ -117,8 +150,8 @@ export interface Achado extends Omit<Procura, 'junto'> {
 export type Chegou = Record<string, Procura>;
 
 /** A vida a guardar: a que foi jogada, com a cena que ela perseguia. */
-export function vidaDe({ alvo, atras, semente, estrategia, ano, classe, vocacao }: Achado): Procura {
-  return { alvo: atras ?? alvo, semente, estrategia, ano, ...(classe === undefined ? {} : { classe }), ...(vocacao === undefined ? {} : { vocacao }) };
+export function vidaDe({ alvo, atras, geracao: _geracao, idade: _idade, anoDaCena: _ano, ...vida }: Achado): Procura {
+  return { alvo: atras ?? alvo, ...vida };
 }
 
 /** A resposta que mais aproxima da cena, entre as que o jogo deixa dar agora; sem nenhuma, a da estratégia. */
@@ -148,16 +181,29 @@ function agirNoRumo(e: EstadoVida, c: Conteudo, p: Procura, rumo: Rumo, robo: Rn
 /** Joga a vida inteira (e as de quem herda) e diz se a cena apareceu nela. Só usa os comandos de quem joga. */
 export const procurar = (c: Conteudo, p: Procura): Achado | null => procurarJunto(c, p).find((a) => a.alvo === p.alvo) ?? null;
 
-/** A mesma vida, e todas as cenas que faltavam e que ela alcançou, a perseguida e as outras. */
+/**
+ * As infâncias seguidas de quem larga a vida e pede outra (o "Nova vida" do menu), quando a cena é só de criança. A que só tem
+ * texto espera as desenhadas da idade serem lidas (diretor.ts › textoInedito): numa vida só, ela não vem para ninguém.
+ */
+const INFANCIAS = 24;
+
+/** A mesma vida, e todas as cenas que faltavam e que ela alcançou, a perseguida e as outras. Como no jogo, uma vida lembra as de antes. */
 export function procurarJunto(c: Conteudo, { junto = [], ...p }: Procura): Achado[] {
   const faltam = new Set([p.alvo, ...junto]);
   const saida: Achado[] = [];
   const rumo = rumoDe(c, p.alvo);
   const robo = criarRng(misturar(p.semente, 77));
+  const daInfancia = (s: Storylet): boolean => (s.idade?.[1] ?? 99) <= 19;
+  const alvo = c.porId.get(p.alvo);
+  // A cena de criança que a procura espera: a própria, ou a que a marca para depois.
+  const deCrianca = alvo && (daInfancia(alvo) ? alvo : deOndeVem(c, p.alvo, daInfancia));
+  const origem: EscolhaOrigem = { ...(p.classe === undefined ? {} : { classe: p.classe }), ...(p.linhagem === undefined ? {} : { linhagem: p.linhagem }), ...(p.familia === undefined ? {} : { familia: p.familia }), ...(p.traco === undefined ? {} : { traco: p.traco }) };
+  const nova = (n: number): EstadoVida => nascer(c, { semente: n === 1 ? p.semente : misturar(p.semente, n), ano: p.ano, ...(Object.keys(origem).length > 0 ? { origem } : {}) });
+  let memoria = novaMemoria();
   return comVocacao(c, p.vocacao, () => {
-    let e = nascer(c, { semente: p.semente, ano: p.ano, ...(p.classe === undefined ? {} : { origem: { classe: p.classe } }) });
-    for (let geracao = 1; geracao <= GERACOES; geracao++) {
-      while (e.vivo) {
+    let e = nova(1);
+    const viver = (fim: number): void => {
+      while (e.vivo && e.idade < fim) {
         if (e.pendente) {
           escolher(e, c, responder(e, c, p, rumo, robo));
           continue;
@@ -165,15 +211,29 @@ export function procurarJunto(c: Conteudo, { junto = [], ...p }: Procura): Achad
         for (const op of decidirDinheiro(p.estrategia, e, c, robo)) if (motivoParaNaoOperar(e, c, op) === null) operar(e, c, op);
         const a = agirNoRumo(e, c, p, rumo, robo);
         if (a && e.vivo && !e.pendente) agir(e, c, a.verbo, a.escolha);
-        if (e.vivo && !e.pendente) avancarAno(e, c, undefined);
+        if (e.vivo && !e.pendente) avancarAno(e, c, memoria);
       }
+    };
+    const colher = (geracao: number): boolean => {
       for (const h of e.historico) {
         const alvo = h.ref?.startsWith('jogada:') ? h.ref.slice(7) : h.ref;
         if (alvo === undefined || !faltam.delete(alvo)) continue;
         saida.push({ ...p, alvo, ...(alvo === p.alvo ? {} : { atras: p.alvo }), geracao, idade: h.idade, anoDaCena: h.ano });
       }
-      if (!faltam.has(p.alvo)) break;
-      if (geracao === GERACOES || !herdeiroPossivel(e, c)) break;
+      return !faltam.has(p.alvo);
+    };
+    for (let n = 1; deCrianca && n <= INFANCIAS; n++) {
+      if (n > 1) e = nova(n);
+      viver(deCrianca.idade![1] + 1);
+      if (colher(n)) return saida;
+      if (e.vivo && e.vistos[deCrianca.id]) break;
+      memoria = e.vivo ? lembrarCenas(memoria, e, c) : lembrarVida(memoria, e, c);
+    }
+    if (alvo && alvo === deCrianca) return saida;
+    for (let geracao = 1; geracao <= GERACOES; geracao++) {
+      viver(Infinity);
+      if (colher(geracao) || geracao === GERACOES || !herdeiroPossivel(e, c)) break;
+      memoria = lembrarVida(memoria, e, c);
       e = continuarComoHerdeiro(e, c);
     }
     return saida;
