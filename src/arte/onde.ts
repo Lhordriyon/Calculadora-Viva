@@ -1,3 +1,4 @@
+import { muralDe } from './encena/mural.ts';
 import { terraAqui } from '../motor/gaia.ts';
 import { anoDeEleicao, faseDe } from '../motor/pais.ts';
 import { oMundoNaRua, type Sinais } from './mundo-na-rua.ts';
@@ -133,7 +134,7 @@ export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
 /** O que o desenho precisa saber da vida: a época, a era e o nível da casa. */
 export function ctxDe(vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, comCasa = true): Ctx {
   const era = eraDe(vida, c).id as Epoca;
-  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0 };
+  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0, mural: muralDe(vida) };
 }
 
 export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {

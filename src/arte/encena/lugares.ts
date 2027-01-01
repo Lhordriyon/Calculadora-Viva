@@ -5,6 +5,7 @@ import { chao, janela, objeto, parede } from '../moveis.ts';
 import { sorte, type Quadro } from '../quadro.ts';
 import { posar } from '../corpo.ts';
 import type { Aparencia } from '../gente.ts';
+import { noQuarto } from './mural.ts';
 import { alguem, sala, type Encenada } from './pecas.ts';
 
 /** O balão de fala com letra grande, para a palavra que é a cena. */
@@ -57,7 +58,8 @@ export function quarto(q: Quadro, e: Encenada, noite = false): void {
   chao(q, RODAPE, nivel <= 1 ? 'cimento' : 'tabua', noite ? 2 : nivel <= 1 ? 3 : 11, noite ? 1 : nivel <= 1 ? 2 : 12);
   q.ret(0, RODAPE - 3, q.w, 3, noite ? 2 : 6);
   janela(q, 130, 58, 38, 36, noite ? 25 : 28, e.t, e.eu.idade < 12 ? 27 : 30, (o) => horizonte(o, e.t, e.ctx.semente, noite));
-  if (noite) { q.elipse(156, 68, 4, 4, 20); }
+  if (noite) q.elipse(156, 68, 4, 4, 20);
+  noQuarto(q, e.ctx.mural ?? []);
 }
 /** A cama de lado, com a cabeceira à esquerda. */
 export function camaDeLado(q: Quadro, x: number, y: number, w: number, cor: number, quem?: () => void): void {

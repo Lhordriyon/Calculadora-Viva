@@ -1,0 +1,51 @@
+import type { EstadoVida } from '../../motor/tipos.ts';
+import { escrever, larguraDe } from '../letras.ts';
+import { objeto } from '../moveis.ts';
+import type { Quadro } from '../quadro.ts';
+
+interface Peca { w: number; h: number; d: (o: Quadro) => void }
+const papel = (w: number, h: number, d: (o: Quadro) => void, c = 6): Peca => ({ w, h, d: (o) => { o.ret(0, 0, w, h, c); o.ret((w >> 1) - 1, 0, 3, 2, 16); d(o); } });
+const dupla = (o: Quadro, a: number, b: number): void => { for (const [x, c, k] of [[6, 9, a], [12, 12, b]] as const) { o.elipse(x, 8, 2, 2, c); o.ret(x - 2, 11, 5, 4, k); } };
+const foto = (d: (o: Quadro) => void): Peca => ({ w: 19, h: 20, d: (o) => { o.ret(0, 0, 19, 20, 6); o.ret(2, 2, 15, 13, 28); d(o); } });
+const palavra = (s: string): Peca => ({ w: larguraDe(s) + 8, h: 15, d: (o) => { const w = larguraDe(s) + 8; o.ret(0, 0, w, 15, 19); o.ret(2, 2, w - 4, 11, 6); escrever(o, 4, 5, s, 26); } });
+
+/** O que cada escolha da infância pendura na parede de casa. A chave é a cena e a resposta. */
+const PECAS: Readonly<Record<string, Peca>> = {
+  'primeira_palavra#0': palavra('MAMAE'), 'primeira_palavra#1': palavra('PAPAI'), 'primeira_palavra#2': palavra('VO'), 'primeira_palavra#3': palavra('NAO!'),
+  'vacina_no_posto#0': papel(15, 19, (o) => { o.ret(0, 0, 15, 19, 23); o.ret(2, 3, 11, 5, 6); for (let i = 0; i < 6; i++) { o.ret(2 + (i % 3) * 4, 10 + (i > 2 ? 4 : 0), 3, 3, 6); o.px(3 + (i % 3) * 4, 11 + (i > 2 ? 4 : 0), 26); } }),
+  'balde_da_pracinha#0': foto((o) => { o.ret(2, 11, 15, 4, 20); o.ret(6, 6, 7, 7, 9); o.ret(4, 9, 3, 4, 9); o.ret(12, 9, 3, 4, 9); o.ret(9, 3, 1, 3, 12); o.ret(10, 3, 3, 2, 16); }),
+  'pre_escola#0': papel(19, 16, (o) => { o.elipse(8, 10, 5, 3, 24); o.elipse(14, 7, 3, 2, 24); o.px(15, 6, 0); for (const x of [4, 7, 10]) o.ret(x, 6, 2, 2, 16); o.ret(4, 13, 2, 2, 23); o.ret(10, 13, 2, 2, 23); }),
+  'festa_tema#0': papel(20, 18, (o) => { o.elipse(8, 11, 5, 3, 23); o.ret(11, 4, 3, 7, 23); o.ret(11, 3, 7, 3, 23); o.px(15, 4, 0); for (const x of [4, 7, 10]) o.ret(x, 7, 2, 2, 19); o.ret(4, 13, 2, 3, 22); o.ret(10, 13, 2, 3, 22); o.linha(3, 11, 0, 9, 23); }),
+  'festa_tema#1': { w: 24, h: 13, d: (o) => { for (let x = 0; x < 24; x++) { const k = Math.round(x * 0.26); o.ret(x, k, 1, 13 - k * 2, x % 8 < 4 ? 16 : 6); } o.ret(0, 0, 2, 13, 12); } },
+  'festa_tema#2': { w: 18, h: 20, d: (o) => { o.ret(5, 0, 8, 2, 19); for (let y = 2; y < 20; y++) { const k = 4 + Math.round(y * 0.28); o.ret(9 - k, y, k * 2, 1, 16); } o.elipse(9, 10, 3, 3, 19); o.ret(8, 8, 2, 5, 15); } },
+  'primeiro_dia_escola#0': foto((o) => { dupla(o, 6, 6); o.ret(8, 11, 3, 1, 19); }),
+  'o_sapato_do_ano_que_vem#0': { w: 21, h: 15, d: (o) => { o.ret(0, 0, 21, 15, 12); o.ret(2, 2, 17, 11, 20); o.ret(4, 5, 5, 4, 1); o.ret(4, 7, 12, 3, 1); o.ret(4, 10, 13, 1, 6); } },
+  'o_sapato_do_ano_que_vem#1': papel(18, 18, (o) => { o.ret(2, 3, 14, 2, 2); o.elipse(11, 11, 4, 4, 19); o.elipse(12, 10, 4, 4, 1); for (const y of [8, 11, 14]) o.ret(2, y, 4, 1, 4); }, 5),
+  'o_radio_da_avo#0': foto((o) => { o.ret(4, 6, 12, 8, 11); o.ret(5, 8, 5, 4, 13); o.ret(11, 8, 3, 1, 20); o.ret(11, 10, 2, 2, 19); }),
+  'a_noite_da_vela#0': papel(20, 16, (o) => { o.elipse(11, 8, 5, 4, 2); o.elipse(5, 7, 3, 3, 2); o.linha(2, 8, 2, 13, 2); for (const x of [8, 11, 14]) o.ret(x, 11, 2, 3, 2); o.px(4, 6, 19); }, 20),
+  'o_boletim_na_mochila#0': papel(16, 19, (o) => { for (const y of [4, 7, 10]) o.ret(2, y, 8, 1, 4); escrever(o, 11, 12, '7', 23); }),
+  'o_que_voce_quer_da_vida#0': papel(22, 17, (o) => { let y = 9; for (let x = 2; x < 14; x++) { const n = 9 + Math.round(Math.sin(x / 1.4) * 3); o.linha(x, y, x + 1, n, 16); y = n; } o.ret(16, 7, 5, 1, 19); o.ret(18, 5, 1, 5, 19); o.px(17, 9, 19); o.px(19, 9, 19); }),
+  'o_que_voce_quer_da_vida#1': papel(19, 18, (o) => { o.ret(4, 5, 5, 10, 26); o.ret(9, 8, 5, 7, 27); for (const y of [7, 10]) o.ret(5, y, 2, 1, 19); o.ret(2, 15, 15, 1, 2); }),
+  'o_que_voce_quer_da_vida#2': papel(20, 17, (o) => { o.elipse(10, 8, 4, 3, 26); o.ret(3, 8, 15, 2, 26); for (let x = 4; x < 18; x += 3) o.ret(x, 10, 1, 4, 27); o.ret(3, 14, 15, 1, 4); o.ret(10, 2, 4, 2, 23); }),
+  'enem#0': papel(20, 17, (o) => { o.ret(0, 0, 20, 5, 23); o.ret(3, 7, 14, 1, 21); o.ret(3, 10, 9, 1, 3); o.elipse(15, 13, 2, 2, 16); }, 20),
+  'enem#1': papel(20, 17, (o) => { o.ret(0, 0, 20, 5, 23); o.ret(3, 7, 14, 1, 21); escrever(o, 8, 10, '?', 16); }, 20),
+};
+
+/** As peças que esta infância já pendurou, da mais antiga para a mais nova: saem das escolhas que estão no livro. */
+export function muralDe(vida: EstadoVida): readonly string[] {
+  if (vida.idade > 21) return [];
+  return vida.historico.flatMap((x) => {
+    if (!x.escolha || !x.ref) return [];
+    const k = `${x.ref}#${x.escolha.indice}`;
+    // A carta da federal só vai para a parede de quem passou.
+    if (x.ref === 'enem' && !vida.entidades['eu']!.q['cursando']) return [];
+    return PECAS[k] ? [k] : [];
+  });
+}
+export const pecaDoMural = (k: string): Peca | undefined => PECAS[k];
+
+/** As mais novas lado a lado na parede do quarto, acima da cama. */
+export function noQuarto(q: Quadro, mural: readonly string[]): void {
+  let x = 28;
+  mural.slice(-5).forEach((k, i) => { const p = PECAS[k]; if (!p || x + p.w > 126) return; objeto(q, x, 72 + (i % 2) * 5, p.w, p.h, p.d); x += p.w + 3; });
+}

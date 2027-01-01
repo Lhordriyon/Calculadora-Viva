@@ -2,6 +2,7 @@ import { bensDe } from '../motor/campos.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { PES, RODAPE } from './base.ts';
 import { carro } from './fora.ts';
+import { muralDe, pecaDoMural } from './encena/mural.ts';
 import { dormindoNaSala, LEMBRANCAS, naCalcada, naParedeDaInfancia, noTapete } from './encena/lembrancas.ts';
 import { caramelo } from './encena/pecas.ts';
 import { VAGAS } from './epoca.ts';
@@ -42,6 +43,7 @@ export function oQueTem(vida: EstadoVida): Set<string> {
   if (Object.keys(vida.entidades).some((k) => k.startsWith('filho') && vida.entidades[k]!.vivo !== false && vida.ano - (vida.entidades[k]!.nascimento ?? 0) < 3)) tem.add('berco');
   // O que a infância deixou na casa da família e na calçada dela.
   if (vida.idade < 22) for (const marca of LEMBRANCAS) { const v = eu.q[marca]?.v ?? 0; if (v) tem.add(v > 1 ? `${marca}2` : marca); }
+  for (const k of muralDe(vida)) tem.add(`mural:${k}`);
   const chaves = [...tem].filter((x) => IMOVEIS.includes(x)).length + Math.max(0, bensDe(vida).filter((b) => b.q['alugado']).length - 1);
   for (let k = 0; k < Math.min(5, chaves); k++) tem.add(`chave${k}`);
   return tem;
@@ -59,6 +61,8 @@ export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: n
     noTapete(q, modelos);
     // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa.
     for (const foto of fotos.slice(0, parede.length > 3 ? 2 : 1)) pendura(18, 18, (o) => { o.ret(0, 0, 18, 18, 12); o.ret(1, 1, 16, 16, 19); o.ret(2, 2, 14, 14, 27); o.colar(foto, 2, 2, false); });
+    // O que as escolhas penduraram, da mais nova para trás, enquanto houver prego.
+    for (const k of [...modelos].filter((x) => x.startsWith('mural:')).reverse()) { const p = pecaDoMural(k.slice(6)); if (p) pendura(p.w, p.h, p.d); }
     if (modelos.has('formado')) pendura(18, 13, (o) => { o.ret(0, 0, 18, 13, 12); o.ret(2, 2, 14, 9, 6); o.ret(4, 4, 10, 1, 3); o.ret(4, 6, 7, 1, 3); o.elipse(13, 8, 1, 1, 16); });
     if (modelos.has('arte')) pendura(18, 15, (o) => { o.ret(0, 0, 18, 15, 19); o.ret(2, 2, 14, 11, 25); o.elipse(6, 6, 2, 2, 20); o.linha(2, 11, 8, 7, 16); o.linha(8, 7, 15, 12, 29); });
     if (modelos.has('medalhista') || modelos.has('campea_do_carnaval')) pendura(12, 16, (o) => { o.ret(2, 0, 8, 7, 19); o.ret(0, 1, 2, 4, 18); o.ret(10, 1, 2, 4, 18); o.ret(5, 7, 2, 5, 18); o.ret(2, 12, 8, 4, 12); });

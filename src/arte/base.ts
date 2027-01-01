@@ -41,4 +41,6 @@ export interface Ctx {
   ligado: (nome: string, padrao: boolean) => boolean;
   /** Quantas vezes o dedo tocou: a TV muda de canal. */
   canal: (nome: string) => number;
+  /** O que as escolhas da infância penduraram na parede, da mais antiga para a mais nova (encena/mural.ts). */
+  mural?: readonly string[];
 }
