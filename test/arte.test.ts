@@ -1,4 +1,5 @@
 /** A arte do jogo é código: os mínimos do lançamento Carne e Osso conferidos no desenho, e não na lista. */
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { ALTURA, LARGURA, type Ctx } from '../src/arte/base.ts';
@@ -6,7 +7,9 @@ import { casa, NIVEIS_DE_CASA } from '../src/arte/casa.ts';
 import { cidade, CIDADES } from '../src/arte/cidade.ts';
 import { figurante } from '../src/arte/elenco.ts';
 import { ATOS } from '../src/arte/encena/atos2.ts';
+import { ANTES, PRIMEIRO, SEGUNDO } from '../src/arte/encena/conforme.ts';
 import { CENARIOS } from '../src/arte/encenar.ts';
+import { comSegundo } from '../src/arte/encena/segundo.ts';
 import { calcadaDaEpoca, ceuDaEpoca, EPOCAS, type Epoca } from '../src/arte/epoca.ts';
 import { CORES_DE_NASCENCA, ESTADOS, FASES, herdar, N_CABELOS, N_ROSTOS, pessoa, retrato } from '../src/arte/gente.ts';
 import { LUGARES, type NomeLugar } from '../src/arte/lugares.ts';
@@ -160,5 +163,30 @@ describe('a cena que mostra o ato', () => {
   it('toda ação do ano que existe antes dos 18 tem o desenho do ato', () => {
     const daCrianca = [...conteudo.porId.values()].filter((s) => s.tipo === 'acao' && (s.idade?.[0] ?? 0) < 18).map((s) => s.id).sort();
     expect(Object.keys(ATOS).sort()).toEqual(daCrianca);
+  });
+  it('cada programa do ano cai no desenho do lugar que o texto conta, e não no de uma palavra parecida', () => {
+    const desenha = (id: string, texto: string): string => { const q = novo(); ATOS[id]!(q, { t: 10, quando: 'depois', escolha: 0, certo: true, eu: figurante('eu', 14, true, 'camiseta'), texto, resultado: undefined, ator: 'pai', quem: () => figurante('pai', 45, false, 'polo'), marca: () => false, ctx: ctx(10) }); return inteiro(q); };
+    const lugares = ['Passaram a madrugada na beira do rio.', 'Tiraram o violão do armário.', 'Levaram o cachorro da rua ao veterinário.', 'Foram ao karaokê do bairro.', 'Foram juntos à missa das sete e depois tomaram café na padaria da praça.', 'Montaram um quebra-cabeça de mil peças.', 'Jogaram dominó valendo a louça.', 'Foram a um sebo.', 'Foram a uma feira do livro.', 'Trocaram de livro.', 'Foram a um encontro de carros antigos.', 'Pegaram a serra devagar.', 'Lavaram o carro juntos.', 'Foram a um baile de forró.', 'Fizeram uma aula de gafieira.', 'Afastaram o sofá e dançaram na sala.', 'Passaram o dia num abrigo de bichos.', 'Foram ao zoológico.', 'Assistiram ao debate na TV.', 'Foram a uma reunião da associação de moradores.', 'Passaram a tarde discutindo o país na calçada.', 'Passaram a tarde fazendo crochê.', 'Arrumaram a caixa de fotos antigas.', 'Tomaram café na varanda até escurecer.', 'Passaram a tarde no viveiro.', 'Foram ao jardim botânico.', 'Replantaram o jardim inteiro.'];
+    expect(distintos(lugares.map((l) => desenha('programa_junto', l)))).toBe(lugares.length);
+    const conversas = ['Você ligou para Nilo.', 'A louça ficou na pia, e você ficou com Nilo na cozinha até tarde.', 'Você e Nilo deram a volta no quarteirão cinco vezes.', 'Faltou luz, e vocês conversaram no escuro.', 'Você sentou para conversar com Nilo sem celular na mesa.'];
+    expect(distintos(conversas.map((l) => desenha('conversar_de_verdade', l)))).toBe(conversas.length);
+  });
+  it('o final e a pergunta que mudam de frase mudam de desenho', () => {
+    const frases = JSON.stringify(carregarConteudo().storylets);
+    for (const t of [PRIMEIRO, SEGUNDO]) for (const [id, finais] of Object.entries(t)) for (const casos of Object.values(finais)) for (const [r] of casos) { expect(conteudo.porId.get(id)?.encenada, id).toBe(true); expect(r.test(frases), `${id}: ${r}`).toBe(true); }
+    for (const [id, casos] of Object.entries(ANTES)) for (const [r] of casos) expect(r.test(JSON.stringify(conteudo.porId.get(id))), `${id}: ${r}`).toBe(true);
+    const ver = (id: string, t: number, texto: string, resultado?: string): string => { const q = novo(); comSegundo(id, CENARIOS[id]!)(q, { t, quando: resultado === undefined ? 'antes' : 'depois', escolha: 0, certo: true, eu: figurante('eu', 8, true, 'camiseta'), texto, resultado, ator: 'mae', quem: () => figurante('mae', 40, true, 'polo'), marca: () => false, ctx: ctx(10) }); return inteiro(q); };
+    const encontros = ['num rodízio de pizza', 'numa sorveteria com música ao vivo', 'num boteco com música ao vivo', 'numa feira de domingo', 'numa feira de domingo, debaixo de um guarda-chuva só', 'na fila do pastel', 'num restaurante em que nenhum dos dois sabia ler o cardápio'];
+    expect(distintos(encontros.map((l) => ver('namoro', 10, '', `Primeiro encontro ${l}.`)))).toBe(encontros.length);
+    const lugares = ['bolo da vizinha e o quintal enfeitado', 'festa no salão da esquina', 'buffet com animador e mágico'];
+    expect(distintos(lugares.map((l) => ver('festa_tema', 10, l)))).toBe(lugares.length);
+    expect(ver('a_moca_do_cadastro', 10, 'Na fila da padaria')).not.toBe(ver('a_moca_do_cadastro', 10, 'Na fila da farmácia'));
+    expect(ver('luto_cedo', 10, 'O primeiro ano sem ele já passou.')).not.toBe(ver('luto_cedo', 10, 'No velório dele, todo mundo disse que você era forte.'));
+  });
+  it('quem aparece de passagem veste uma roupa que existe', () => {
+    const pasta = new URL('../src/arte/encena/', import.meta.url);
+    const roupas = readdirSync(pasta).flatMap((f) => [...readFileSync(new URL(f, pasta), 'utf8').matchAll(/\/\+?\d*\/[fmx]\/([a-z]+)/g)].map((m) => m[1]!));
+    expect(roupas.length).toBeGreaterThan(100);
+    expect([...new Set(roupas)].filter((r) => !(r in ROUPAS))).toEqual([]);
   });
 });

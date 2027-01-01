@@ -276,21 +276,20 @@ for (const x of [...escolhidas.map((v) => v.vida), ...comVocacao, ...antigas.map
 const mortos = c.storylets.filter((s) => (ocorrencias.get(s.id) ?? 0) === 0).map((s) => s.id);
 // O teste direto (alcance.ts, I-516): a cena que não apareceu é procurada em vidas jogadas do começo ao fim. A que uma delas alcança ficou
 // de fora por azar, e é aviso; a que nenhuma alcança é impossível, e reprova. Com menos vidas faltam mais cenas, e a regra é a mesma: as que
-// faltam são procuradas juntas, em lotes que dobram, e cada uma sai da fila quando alguém a alcança.
+// faltam são procuradas juntas, em lotes que dobram: cada vida persegue uma e vale para todas as que alcançar, e a alcançada sai da fila.
 const alcancadas = new Map<string, Achado>();
 for (let de = 0, lote = LOTE_DA_PROCURA; de < VIDAS_DA_PROCURA; de += lote, lote *= 2) {
   const faltam = mortos.filter((id) => !alcancadas.has(id));
   if (!faltam.length) break;
-  const procuras = faltam.flatMap((alvo) => procurasDe(c, alvo, SEMENTE, de, Math.min(VIDAS_DA_PROCURA, de + lote)));
-  (await executarTodas(procuras.map((procura) => ({ tipo: 'alcance', procura })))).forEach((r, k) => {
-    const alvo = procuras[k]!.alvo;
-    if (r.tipo === 'alcance' && r.achado && !alcancadas.has(alvo)) alcancadas.set(alvo, r.achado);
+  const procuras = faltam.flatMap((alvo) => procurasDe(c, alvo, SEMENTE, de, Math.min(VIDAS_DA_PROCURA, de + lote)).map((p) => ({ ...p, junto: faltam })));
+  (await executarTodas(procuras.map((procura) => ({ tipo: 'alcance', procura })))).forEach((r) => {
+    if (r.tipo === 'alcance') for (const a of r.achados) if (!alcancadas.has(a.alvo)) alcancadas.set(a.alvo, a);
   });
   console.log(`Procura: ${mortos.length - faltam.length} de ${mortos.length} já tinham sido alcançadas; agora ${alcancadas.size}, com ${Math.min(VIDAS_DA_PROCURA, de + lote)} vidas por cena`);
 }
 const impossiveis = mortos.filter((id) => !alcancadas.has(id));
 const ondeApareceu = (a: Achado): string =>
-  `semente ${a.semente}, ${a.estrategia}${a.classe === undefined ? '' : `, classe ${a.classe}`}${a.vocacao ? `, ${a.vocacao}` : ''}, geração ${a.geracao}, aos ${a.idade}, em ${a.anoDaCena}`;
+  `semente ${a.semente}, ${a.estrategia}${a.classe === undefined ? '' : `, classe ${a.classe}`}${a.vocacao ? `, ${a.vocacao}` : ''}${a.atras ? `, atrás de ${a.atras}` : ''}, geração ${a.geracao}, aos ${a.idade}, em ${a.anoDaCena}`;
 const avisoDasAlcancadas = [...alcancadas].map(([id, a]) => `\`${id}\` (${ondeApareceu(a)})`).join('; ');
 const raros = c.storylets
   .filter((s) => {

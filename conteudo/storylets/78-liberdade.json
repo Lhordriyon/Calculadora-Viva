@@ -206,7 +206,7 @@
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
-    "texto": "O cobrador daquele ônibus em que você pulou a catraca virou fiscal da empresa. Ele parou na sua frente no ponto, com quepe e prancheta, e demorou dois segundos para lembrar de onde conhecia a sua cara.",
+    "texto": "O cobrador daquele ônibus, o da história da catraca, virou fiscal da empresa. Ele parou na sua frente no ponto, com quepe e prancheta, e demorou dois segundos para lembrar de onde conhecia a sua cara.",
     "resumo": "o cobrador do ônibus da catraca reconheceu quem joga anos depois",
     "escolhas": [
       {
@@ -6030,7 +6030,7 @@
     ],
     "onde": "qualquer",
     "intervalo": 6,
-    "texto": "Você escreveu uma carta de amor de duas páginas, sem assinar, para [a pessoa da carteira da frente|quem pega o mesmo ônibus|quem trabalha na papelaria]. Dobrou em oito, perfumou e pediu a um colega para entregar.",
+    "texto": "Você escreveu uma carta de amor de duas páginas, sem assinar, para [a pessoa da carteira da frente|quem senta no fundo do ônibus da escola|quem cuida da biblioteca no recreio]. Dobrou em oito, perfumou e pediu a um colega para entregar.",
     "resumo": "mandou uma carta de amor anônima",
     "escolhas": [
       {

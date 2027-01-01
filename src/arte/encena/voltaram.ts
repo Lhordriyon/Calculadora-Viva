@@ -1,5 +1,6 @@
 /** As escolhas da infância que ficavam sem resposta e voltam: a moça do cadastro, a lagartixa, a toalha, a caderneta, o apito, o crachá, a aliança, o bolo, a escada e as brigas. */
 import { ceu } from '../fora.ts';
+import { padaria } from './adiante.ts';
 import { escrever } from '../letras.ts';
 import { chao, objeto } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
@@ -11,6 +12,8 @@ import { balanco, coracao, costas, gota, type Cenario } from './pecas.ts';
 type C = Parameters<Passo>[0];
 interface Volta { antes: Passo; 0: readonly [Passo, Passo]; 1: readonly [Passo, Passo]; '0x'?: readonly [Passo, Passo] }
 const MOCA = 'moca da fila do cadastro/48/f/blazer';
+/** A fila em que os dois se encontram, a que o texto conta: a da padaria ou a da farmácia. */
+const naFilaDe = (c: C): void => { if (/farmácia/.test(c.e.texto ?? '')) { comodo(c, 6, 5, 'ladrilho', 6, 28); cartaz(c, 62, 54, ['FARMÁCIA'], 6, 16); objeto(c.q, 28, 74, 76, 56, (o) => { o.ret(0, 0, 76, 56, 5); for (let k = 0; k < 3; k++) { o.ret(3, 3 + k * 18, 70, 14, 28); for (let i = 0; i < 9; i++) o.ret(6 + i * 7, 7 + k * 18 + ((i + k) % 2) * 2, 5, 10 - ((i + k) % 2) * 2, [6, 16, 26, 23, 19][(i + k) % 5]!); } }); objeto(c.q, 150, 58, 20, 20, (o) => { o.ret(0, 0, 20, 20, 6); o.ret(8, 3, 4, 14, 23); o.ret(3, 8, 14, 4, 23); }); } else { padaria(c.q); } };
 const CRACHA_NO_PESCOCO = (c: C, [x, y]: readonly [number, number]): void => { c.q.linha(x - 4, y + 10, x, y + 19, 16); c.q.linha(x + 4, y + 10, x, y + 19, 16); objeto(c.q, x - 4, y + 19, 9, 8, (o) => { o.ret(0, 0, 9, 8, 6); o.ret(1, 1, 3, 4, 9); o.ret(5, 2, 3, 1, 26); }); };
 /** A lagartixa, com o rabo que fica ou não fica. */
 const lagartixa = (q: Quadro, x: number, y: number, t: number, rabo = true, k = 1): void => { const m = Math.round(Math.sin(t / 2)); q.ret(x, y, 4 * k, 3 * k, 24); q.px(x + k, y + k, 0); q.px(x + 2 * k, y + k, 0); q.ret(x + k, y + 3 * k, 2 * k, 7 * k, 23); for (const d of [4, 8]) { q.ret(x - k, y + d * k + (d === 4 ? m : -m), k * 2, k, 24); q.ret(x + 3 * k, y + d * k - (d === 4 ? m : -m), k * 2, k, 24); } if (rabo) for (let i = 0; i < 6 * k; i++) q.px(x + k + Math.round(Math.sin((i + t) / 2)), y + 10 * k + i, 22); };
@@ -45,8 +48,8 @@ const meuX = (c: C, quem: string): boolean => quemE(c, quem).ap.mulher;
 
 const V: Record<string, Volta> = {
   a_moca_do_cadastro: {
-    antes: (c) => { posto(c); cartaz(c, 52, 60, ['SENHA 31'], 16, 1); const j = em(c, MOCA, 126, 'apontae', 'susto', 'Você é a criança do FUBÁ!'); CRACHA_NO_PESCOCO(c, j.cabeca); em(c, 'eu', 74, 'rosto', 'susto', 'Do… quê?'); em(c, 'quem espera na fila/63/m/polo', 166, 'cruza', 'serio', 'A fila andou.'); },
-    0: [(c) => { posto(c); const j = em(c, MOCA, 120, [[-90, -95], [14, -14]], 'choro', 'Você batia AQUI. Aqui, ó. No meu joelho.'); CRACHA_NO_PESCOCO(c, j.cabeca); em(c, 'eu', 78, 'cintura', 'riso', 'Foi o leite!'); },
+    antes: (c) => { naFilaDe(c); const j = em(c, MOCA, 126, 'apontae', 'susto', 'Você é a criança do FUBÁ!'); CRACHA_NO_PESCOCO(c, j.cabeca); em(c, 'eu', 74, 'rosto', 'susto', 'Do… quê?'); em(c, 'quem espera na fila/63/m/polo', 166, 'cruza', 'serio', 'A fila andou.'); },
+    0: [(c) => { naFilaDe(c); const j = em(c, MOCA, 120, [[-90, -95], [14, -14]], 'choro', 'Você batia AQUI. Aqui, ó. No meu joelho.'); CRACHA_NO_PESCOCO(c, j.cabeca); em(c, 'eu', 78, 'cintura', 'riso', 'Foi o leite!'); },
       (c) => { comodo(c, 20, 19, 'ladrilho', 6, 5); moldura(c, 34, 56, 110, 50, 10, (o) => { for (let i = 0; i < 8; i++) { const x = 9 + (i % 4) * 25, y = 7 + (i >> 2) * 21; if (i === 5) continue; o.ret(x, y, 18, 17, 6); o.ret(x + 1, y + 1, 16, 12, [28, 23, 31, 19][i % 4]!); o.elipse(x + 9, y + 6, 3, 3, [8, 12, 10, 13][i % 4]!); o.ret(x + 5, y + 9, 9, 4, [16, 26, 30][i % 3]!); } o.ret(32, 24, 24, 24, 6); o.ret(33, 25, 22, 17, 24); o.elipse(44, 33, 4, 4, 7 + Math.min(7, c.e.eu.pele)); o.ret(39, 37, 11, 5, 22); o.ret(37, 44, 14, 1, 16); }); em(c, MOCA, 156, 'apontae', 'riso', 'Este aqui deu trabalho. Este aqui deu CERTO.', { vira: -3 }); c.toca(64, 78, 28, 28, '“O leite chegou.”'); }],
     1: [(c) => { rua(c); const j = em(c, MOCA, 122, 'da', 'sorriso', 'Duas manhãs na fila. Você aguenta?'); CRACHA_NO_PESCOCO(c, j.cabeca); papel(c.q, 148, 122, 16, 13); em(c, 'eu', 74, 'aponta', 'foco', 'Eu sei de uma casa. É a do portão azul.'); },
       (c) => { posto(c); passou(c, 'NO CADASTRO'); cartaz(c, 52, 80, ['SENHA 12'], 16, 1); banco(c, 44, 96); senta(c, 'vizinha do pacote/29/f/regata', 88, 'abraca', 'choro', 'Ninguém nunca veio junto.'); noChao(c, 'menino da vizinha/2/m/macacaozinho', 110, 'solto', 'riso', 'Bubu!', { y: 139 }); senta(c, 'eu', 62, [[-14, 14], [60, 120]], 'serio', 'É depois do onze. Eu aviso.'); papel(c.q, 74, 118, 10, 8); }],

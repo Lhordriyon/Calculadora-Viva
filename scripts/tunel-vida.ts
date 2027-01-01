@@ -40,7 +40,7 @@ import { alvoDaTracao, cargaDaMesa, empresaDe } from '../src/motor/empresa.ts';
 import { parceirosDe } from '../src/motor/diplomacia.ts';
 import { ameacaDeGuerra } from '../src/motor/guerra.ts';
 import { inimigoDe } from '../src/motor/campos.ts';
-import { procurar, type Achado, type Procura } from './alcance.ts';
+import { procurarJunto, type Achado, type Procura } from './alcance.ts';
 import { rodarTensao, type DaTensao } from './tensao.ts';
 import { conferirContas, conferirContratos, conferirDividas, conferirPromissorias, devedoresDasPromissorias, extrato, garantiasDosContratos } from '../src/motor/contas.ts';
 
@@ -1515,7 +1515,7 @@ export interface DeAntes {
 }
 export interface DoAlcance {
   tipo: 'alcance';
-  achado: Achado | null;
+  achados: Achado[];
 }
 export type Resultado = DoJogador | DaOrigem | DaDinastia | DeAntes | DaTensao | DoAlcance;
 
@@ -1671,7 +1671,7 @@ export function executar(c: Conteudo, t: Tarefa): Resultado {
   if (t.tipo === 'jogador') return rodarJogador(c, t);
   if (t.tipo === 'dinastia') return rodarDinastia(c, t);
   if (t.tipo === 'tensao') return rodarTensao(c, t.robo, t.semente);
-  if (t.tipo === 'alcance') return { tipo: 'alcance', achado: procurar(c, t.procura) };
+  if (t.tipo === 'alcance') return { tipo: 'alcance', achados: procurarJunto(c, t.procura) };
   if (t.tipo === 'antes') {
     const jogada = jogar(c, t.estrategia, t.semente, undefined, undefined, undefined, t.ano);
     return { tipo: 'antes', vida: medir(c, jogada, t.estrategia), foraDoTempo: foraDoTempo(jogada.e, c) };

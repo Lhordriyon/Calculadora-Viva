@@ -154,7 +154,7 @@ export const crecheOuVo: Cenario = (q, e) => {
   const mae = e.quem('mae') ?? adulto(e).ap;
   const avo = e.quem('avo') ?? alguem('vo da reuniao', 64, true, 'florido');
   if (e.quando === 'antes') {
-    cozinha(q, e);
+    if (/sala de jantar/.test(e.texto ?? '')) sala(q, e, 84); else cozinha(q, e);
     const gentes = [['mae', mae, 62], ['avo', avo, 138]] as [string, Aparencia, number][];
     const pai = e.quem('pai'); if (pai) gentes.splice(1, 0, ['pai', pai, 100]);
     const vez = Math.floor(t / 12) % gentes.length;

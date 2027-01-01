@@ -3,6 +3,7 @@ import { chao, objeto, parede, sofa } from '../moveis.ts';
 import { posar, type Juntas, type Pose } from '../corpo.ts';
 import { RODAPE } from '../base.ts';
 import { ceu } from '../fora.ts';
+import { quintal } from './telhas2.ts';
 import type { Quadro } from '../quadro.ts';
 import type { Aparencia } from '../gente.ts';
 import { balao, camaDeLado, cozinha, naCadeira, nuvemDePensar, quarto, relogioDeParede } from './lugares.ts';
@@ -40,7 +41,10 @@ export const festaTema: Cenario = (q, e) => {
   const eu: Aparencia = { ...e.eu, estado: 'saudavel' };
   const { papel, ap: mae } = adulto(e);
   if (e.quando === 'antes') {
-    sala(q, e, 0);
+    const noQuintal = /quintal/.test(e.texto ?? ''), noSalao = /salão/.test(e.texto ?? '');
+    if (noQuintal) quintal(q, t, false, e.ctx.nivel); else sala(q, e, 0);
+    if (noSalao) { q.ret(0, 0, q.w, 96, 28); q.ret(0, 94, q.w, 3, 27); objeto(q, 62, 54, 76, 12, (o) => { o.ret(0, 0, 76, 12, 30); escrever(o, 5, 3, 'SALÃO DE FESTAS', 20); }); for (let i = 0; i < 5; i++) objeto(q, 146, 148 - i * 5, 22, 6, (o) => o.ret(0, 0, 22, 6, i % 2 ? 5 : 6)); }
+    if (noQuintal) { for (let i = 0; i < 22; i++) { const x = i * 9 + 2, y = 58 + Math.round(Math.sin((i / 21) * Math.PI) * 9); q.linha(x, y, x + 9, 58 + Math.round(Math.sin(((i + 1) / 21) * Math.PI) * 9), 1); for (let k = 0; k < 5; k++) q.ret(x + 1, y + 1 + k, 6 - k, 1, [16, 19, 27, 31][i % 4]!); } objeto(q, 24, 136, 30, 18, (o) => { o.ret(0, 0, 30, 4, 6); o.ret(3, 4, 3, 14, 4); o.ret(24, 4, 3, 14, 4); }); objeto(q, 27, 124, 15, 12, (o) => { o.ret(0, 4, 15, 8, 12); o.ret(0, 2, 15, 3, 31); o.ret(7, 0, 1, 2, 19); }); objeto(q, 45, 119, 7, 17, (o) => { o.ret(2, 0, 3, 4, 16); o.ret(0, 4, 7, 13, 23); o.ret(0, 8, 7, 4, 6); }); }
     const qual = Math.floor(t / 14) % 3;
     // A festa de quem pode: o mágico tira o coelho da cartola enquanto a piscina de bolinha enche.
     if (/mágico/.test(e.texto ?? '')) {

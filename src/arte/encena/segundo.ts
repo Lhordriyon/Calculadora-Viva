@@ -2,6 +2,7 @@
  * O segundo momento de uma escolha: o primeiro desenho mostra o ato, e este mostra o que veio dele, com a página que vira no meio.
  * Cada final tem o seu, tirado do texto do resultado. Quem não está aqui já se transforma na própria cena.
  */
+import { perguntaConforme, primeiroConforme, segundoConforme } from './conforme.ts';
 import { LARGURA } from '../base.ts';
 import { Quadro, VAZIO } from '../quadro.ts';
 import { ato } from './atos.ts';
@@ -22,11 +23,14 @@ export const VIRA = 34;
 const VIRADA = 5;
 export const segundoDe = (id: string, escolha: number, certo: boolean): Passo | undefined => DEPOIS[id]?.[`${escolha}${certo ? '' : 'x'}`];
 export const comSegundo = (id: string, cena: Cenario): Cenario => (DEPOIS[id] ? (q, e) => {
-  const passo = e.quando === 'depois' && e.t >= VIRA ? segundoDe(id, e.escolha, e.certo) : undefined;
-  if (!passo) return cena(q, e);
+  const acabou = e.quando === 'depois';
+  const primeiro = acabou ? primeiroConforme(id, e.escolha, e.certo, e.resultado) : perguntaConforme(id, e.texto);
+  const antes: Cenario = primeiro ? ato(primeiro) : cena;
+  const passo = acabou && e.t >= VIRA ? (segundoConforme(id, e.escolha, e.certo, e.resultado) ?? segundoDe(id, e.escolha, e.certo)) : undefined;
+  if (!passo) return antes(q, e);
   const e2 = { ...e, t: e.t - VIRA };
   if (e2.t >= VIRADA) return ato(passo)(q, e2);
-  cena(q, e);
+  antes(q, e);
   const nova = new Quadro(q.w, q.h, 9);
   const partes = ato(passo)(nova, e2);
   const ate = Math.round((LARGURA * (e2.t + 1)) / (VIRADA + 1));

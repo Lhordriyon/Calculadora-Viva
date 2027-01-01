@@ -69,7 +69,7 @@
     "verbo": "saude",
     "rotulo": "pular corda no recreio",
     "idade": [5, 11],
-    "texto": "\"Um homem bateu em minha porta...\" [Você pulou até errar, e errou feio, e riu mais ainda.|Você chegou a cinquenta sem errar. A rua contou em voz alta.|Você pulou de olho fechado, só pelo barulho da corda no chão.]",
+    "texto": "\"Um homem bateu em minha porta...\" [Você pulou até errar, e errou feio, e riu mais ainda.|Você chegou a cinquenta sem errar. O recreio contou em voz alta.|Você pulou de olho fechado, só pelo barulho da corda no chão.]",
     "resumo": "pulou corda no recreio",
     "efeitos": { "saude": 2, "amigo.vinculo": 2 }
   },

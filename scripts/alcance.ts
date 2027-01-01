@@ -74,6 +74,8 @@ export function rumoDe(c: Conteudo, alvo: string): Rumo {
 
 export interface Procura {
   alvo: string;
+  /** As outras cenas que faltam: a mesma vida vale para todas as que ela alcançar. */
+  junto?: readonly string[];
   semente: number;
   estrategia: Estrategia;
   /** O ano em que a vida nasce, a classe e a profissão: o que quem joga pode escolher no começo. */
@@ -100,7 +102,9 @@ export function procurasDe(c: Conteudo, alvo: string, semente: number, de: numbe
 }
 
 /** Onde a cena apareceu: o bastante para refazer a vida. */
-export interface Achado extends Procura {
+export interface Achado extends Omit<Procura, 'junto'> {
+  /** A cena que a vida perseguia quando chegou a esta, se era outra: sem ela, a vida não se refaz igual. */
+  atras?: string;
   geracao: number;
   idade: number;
   anoDaCena: number;
@@ -131,7 +135,12 @@ function agirNoRumo(e: EstadoVida, c: Conteudo, p: Procura, rumo: Rumo, robo: Rn
 }
 
 /** Joga a vida inteira (e as de quem herda) e diz se a cena apareceu nela. Só usa os comandos de quem joga. */
-export function procurar(c: Conteudo, p: Procura): Achado | null {
+export const procurar = (c: Conteudo, p: Procura): Achado | null => procurarJunto(c, p).find((a) => a.alvo === p.alvo) ?? null;
+
+/** A mesma vida, e todas as cenas que faltavam e que ela alcançou, a perseguida e as outras. */
+export function procurarJunto(c: Conteudo, { junto = [], ...p }: Procura): Achado[] {
+  const faltam = new Set([p.alvo, ...junto]);
+  const saida: Achado[] = [];
   const rumo = rumoDe(c, p.alvo);
   const robo = criarRng(misturar(p.semente, 77));
   return comVocacao(c, p.vocacao, () => {
@@ -147,11 +156,15 @@ export function procurar(c: Conteudo, p: Procura): Achado | null {
         if (a && e.vivo && !e.pendente) agir(e, c, a.verbo, a.escolha);
         if (e.vivo && !e.pendente) avancarAno(e, c, undefined);
       }
-      const h = e.historico.find((x) => x.ref === p.alvo || x.ref === `jogada:${p.alvo}`);
-      if (h) return { ...p, geracao, idade: h.idade, anoDaCena: h.ano };
+      for (const h of e.historico) {
+        const alvo = h.ref?.startsWith('jogada:') ? h.ref.slice(7) : h.ref;
+        if (alvo === undefined || !faltam.delete(alvo)) continue;
+        saida.push({ ...p, alvo, ...(alvo === p.alvo ? {} : { atras: p.alvo }), geracao, idade: h.idade, anoDaCena: h.ano });
+      }
+      if (!faltam.has(p.alvo)) break;
       if (geracao === GERACOES || !herdeiroPossivel(e, c)) break;
       e = continuarComoHerdeiro(e, c);
     }
-    return null;
+    return saida;
   });
 }

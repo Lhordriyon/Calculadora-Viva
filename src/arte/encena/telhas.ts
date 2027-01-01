@@ -1,7 +1,7 @@
 /** O que a criança apronta pelo botão Agir, e a volta: o ônibus com a catraca, a venda, o papagaio, o trote, o cabelo. */
 import { carro, casinha, ceu } from '../fora.ts';
 import type { Aparencia } from '../gente.ts';
-import { escrever } from '../letras.ts';
+import { escrever, larguraDe } from '../letras.ts';
 import { chao, janela, objeto, parede, sofa } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
 import { balao, naCadeira, nuvemDePensar } from './lugares.ts';
@@ -118,7 +118,7 @@ export const levarDaVenda: Cenario = (q, e) => {
 export const oDonoDaquelaVenda: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; venda(q); const velho = { ...dono(e, 12), corCabelo: dono(e, 12).corCabelo };
   if (e.quando === 'antes') {
-    const jd = gente(q, velho, { bracos: [[-36, 20], [36, -20]], rosto: { vira: -2, olha: 0, expr: 'serio' } }, 136, 134); balcao(q, 96, 88); objeto(q, 108, 62, 44, 15, (o) => { o.ret(0, 0, 44, 15, 6); escrever(o, 6, 5, 'AJUDANTE', 16); }); const j = gente(q, e.eu, { bracos: [[-30, 50], [30, -50]], rosto: { vira: 2, olha: 1, expr: 'vergonha' } }, 62, 154); gota(q, j.cabeca[0] - 12, j.cabeca[1] - 4, t);
+    const jd = gente(q, velho, { bracos: [[-36, 20], [36, -20]], rosto: { vira: -2, olha: 0, expr: 'serio' } }, 136, 134); balcao(q, 96, 88); const aviso = /filhote/.test(e.texto ?? '') ? 'O ÚLTIMO' : /crédito/.test(e.texto ?? '') ? 'FIADO SÓ COM FICHA' : /quartinho/.test(e.texto ?? '') ? 'ALUGO QUARTINHO' : 'AJUDANTE'; const la = larguraDe(aviso) + 12; objeto(q, 136 - (la >> 1), 62, la, 15, (o) => { o.ret(0, 0, la, 15, 6); escrever(o, 6, 5, aviso, 16); }); if (aviso === 'O ÚLTIMO') objeto(q, 104, 98, 26, 21, (o) => { o.elipse(13, 8, 6, 6, 18); o.ret(5, 4, 3, 8, 12); o.ret(18, 4, 3, 8, 12); o.ret(10, 7, 2, 2, 0); o.ret(15, 7, 2, 2, 0); o.elipse(13, 11, 3, 2, 20); o.ret(12, 10, 3, 1, 0); o.ret(0, 13, 26, 8, 10); o.ret(0, 13, 26, 2, 9); }); else if (aviso.startsWith('FIADO')) objeto(q, 110, 106, 16, 12, (o) => { o.ret(0, 0, 16, 12, 20); for (let i = 0; i < 3; i++) o.ret(2, 2 + i * 3, 11 - i, 1, 3); }); else if (aviso.startsWith('ALUGO')) objeto(q, 110, 110, 14, 7, (o) => { o.elipse(3, 3, 3, 3, 19); o.px(3, 3, 0); o.ret(6, 3, 8, 2, 19); o.ret(11, 4, 2, 3, 19); }); const j = gente(q, e.eu, { bracos: [[-30, 50], [30, -50]], rosto: { vira: 2, olha: 1, expr: 'vergonha' } }, 62, 154); gota(q, j.cabeca[0] - 12, j.cabeca[1] - 4, t);
     toques.push(toque('eu', 62, 154, j, '(Ele lembra. Será que ele lembra?)'), toque('', 136, 134, jd, 'Pois não.')); return toques;
   }
   if (e.escolha === 0) {
