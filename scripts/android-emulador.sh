@@ -117,11 +117,16 @@ cabecalho() {
       .map((m) => (/ text="([^"]*)"/.exec(m[0])?.[1] || / content-desc="([^"]*)"/.exec(m[0])?.[1] || "").trim())
       .filter(Boolean);
     // Quem é, a idade e a cidade: o resto da árvore depende de onde a rolagem parou.
-    const nome = textos[textos.indexOf("Trajetória") + 1] ?? "";
+    // Desde a tela com a cena viva, o desenho vem antes do nome e se descreve ("Você, Fulana, em casa: sala"). O nome
+    // de antes da atualização, quando dado, é procurado na tela inteira: a versão publicada punha o nome logo depois do
+    // título, e a nova o põe sobre a cena.
+    const depois = textos.slice(textos.indexOf("Trajetória") + 1);
+    const esperado = process.argv[1] ?? "";
+    const nome = esperado && (depois.includes(esperado) || depois.join(" ").includes(esperado)) ? esperado : (depois.find((t) => !/^Você(,|$)/.test(t)) ?? "");
     // O cartão diz mais do que isso ("1 ano · 2027 · o que você faz?"), e o que ele diz a mais muda de versão para versão.
     const quando = (textos.find((t) => /^[0-9]+ anos? · /.test(t)) ?? "").split(" · ").slice(0, 2).join(" · ");
     console.log(nome && quando ? `${nome} | ${quando}` : "");
-  '
+  ' "${1:-}"
 }
 
 # Leva a tela ao topo e espera o cabeçalho com a idade e a cidade. Sem isso, a rolagem decidia o que a árvore mostrava:
@@ -198,7 +203,7 @@ if [ -n "$ANTERIOR" ]; then
   fi
   arvore '(text|content-desc)="Família' || { echo "✗ depois de atualizar, a vida não abriu"; head -c 1500 tela.xml || true; exit 1; }
   ao_topo || { echo "✗ depois de atualizar, a idade e a cidade não apareceram"; head -c 1500 tela.xml || true; exit 1; }
-  depois="$(cabecalho)"
+  depois="$(cabecalho "${antes%% | *}")"
   echo "antes:  $antes"
   echo "depois: $depois"
   [ -n "$antes" ] && [ "$antes" = "$depois" ] || { echo "✗ a vida mudou com a atualização"; exit 1; }
