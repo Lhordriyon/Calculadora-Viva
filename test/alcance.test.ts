@@ -1,6 +1,6 @@
 /** O teste direto da meta "Zero storylets mortos" (I-516): a cena que não apareceu só é aviso se uma vida jogada do começo chega a ela. */
 import { describe, expect, it } from 'vitest';
-import { procurar, procurarJunto, procurasDe, rumoDe } from '../scripts/alcance.ts';
+import { procurar, procurarJunto, procurasDe, rumoDe, vidaDe } from '../scripts/alcance.ts';
 import { carregarConteudo } from '../scripts/disco.ts';
 
 const c = carregarConteudo();
@@ -42,5 +42,7 @@ describe('a cena que não apareceu', () => {
     expect(l.every((a) => a.atras === p.alvo)).toBe(true);
     const ultima = l.at(-1)!;
     expect(procurarJunto(c, { ...p, junto: [ultima.alvo] })).toEqual([ultima]);
+    // A vida guardada em chegou.json refaz o mesmo achado.
+    expect(procurarJunto(c, { ...vidaDe(ultima), junto: [ultima.alvo] })).toEqual([ultima]);
   }, 180_000);
 });

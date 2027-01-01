@@ -28,7 +28,7 @@ import { anoDoExterior } from '../src/motor/diplomacia.ts';
 import { formatarDinheiro } from '../src/motor/texto.ts';
 import { DEFESA, PESQUISA } from '../src/motor/regras.ts';
 import { ROBOS } from './tensao.ts';
-import { LOTE_DA_PROCURA, procurasDe, VIDAS_DA_PROCURA, type Achado } from './alcance.ts';
+import { LOTE_DA_PROCURA, procurasDe, vidaDe, VIDAS_DA_PROCURA, type Achado, type Chegou, type Procura } from './alcance.ts';
 import { ANO, executar, QUARTEL_FRACO, type DoJogador, type Geracao, type HistoriaDasDividas, type Resultado, type Tarefa, type Vida } from './tunel-vida.ts';
 import { assinaturasPorBloco, correlacao, postos, desvio, media, mobilidade, ordenar, percentil, saturacao } from './medidas.ts';
 
@@ -277,15 +277,27 @@ const mortos = c.storylets.filter((s) => (ocorrencias.get(s.id) ?? 0) === 0).map
 // O teste direto (alcance.ts, I-516): a cena que não apareceu é procurada em vidas jogadas do começo ao fim. A que uma delas alcança ficou
 // de fora por azar, e é aviso; a que nenhuma alcança é impossível, e reprova. Com menos vidas faltam mais cenas, e a regra é a mesma: as que
 // faltam são procuradas juntas, em lotes que dobram: cada vida persegue uma e vale para todas as que alcançar, e a alcançada sai da fila.
+// Antes dos lotes, as vidas que já chegaram a essas cenas (scripts/chegou.json) são jogadas de novo: a que ainda chega prova a cena sozinha.
 const alcancadas = new Map<string, Achado>();
-for (let de = 0, lote = LOTE_DA_PROCURA; de < VIDAS_DA_PROCURA; de += lote, lote *= 2) {
-  const faltam = mortos.filter((id) => !alcancadas.has(id));
-  if (!faltam.length) break;
-  const procuras = faltam.flatMap((alvo) => procurasDe(c, alvo, SEMENTE, de, Math.min(VIDAS_DA_PROCURA, de + lote)).map((p) => ({ ...p, junto: faltam })));
-  (await executarTodas(procuras.map((procura) => ({ tipo: 'alcance', procura })))).forEach((r) => {
+const ARQUIVO_DO_CHEGOU = join(RAIZ, 'scripts/chegou.json');
+const chegou: Chegou = JSON.parse(readFileSync(ARQUIVO_DO_CHEGOU, 'utf8'));
+const aindaFaltam = (): string[] => mortos.filter((id) => !alcancadas.has(id));
+const procurarTodas = async (procuras: Procura[], rotulo: string): Promise<void> => {
+  const junto = aindaFaltam();
+  (await executarTodas(procuras.map((p) => ({ tipo: 'alcance', procura: { ...p, junto } })))).forEach((r) => {
     if (r.tipo === 'alcance') for (const a of r.achados) if (!alcancadas.has(a.alvo)) alcancadas.set(a.alvo, a);
   });
-  console.log(`Procura: ${mortos.length - faltam.length} de ${mortos.length} já tinham sido alcançadas; agora ${alcancadas.size}, com ${Math.min(VIDAS_DA_PROCURA, de + lote)} vidas por cena`);
+  for (const [id, a] of alcancadas) chegou[id] = vidaDe(a);
+  const ordem = Object.keys(chegou).filter((id) => c.porId.has(id)).sort();
+  if (!args.has('sem-arquivo')) writeFileSync(ARQUIVO_DO_CHEGOU, `{\n${ordem.map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(chegou[id])}`).join(',\n')}\n}\n`);
+  const faltam = aindaFaltam();
+  console.log(`Procura (${rotulo}, ${procuras.length} vidas): ${alcancadas.size} de ${mortos.length} alcançadas${faltam.length ? `; faltam ${faltam.join(', ')}` : ''}`);
+};
+const jaChegaram = new Map(mortos.flatMap((id) => (chegou[id] ? [[JSON.stringify(chegou[id]), chegou[id]!] as const] : [])));
+if (jaChegaram.size) await procurarTodas([...jaChegaram.values()], 'as que já chegaram');
+for (let de = 0, lote = LOTE_DA_PROCURA; de < VIDAS_DA_PROCURA && aindaFaltam().length; de += lote, lote *= 2) {
+  const ate = Math.min(VIDAS_DA_PROCURA, de + lote);
+  await procurarTodas(aindaFaltam().flatMap((alvo) => procurasDe(c, alvo, SEMENTE, de, ate)), `até ${ate} por cena`);
 }
 const impossiveis = mortos.filter((id) => !alcancadas.has(id));
 const ondeApareceu = (a: Achado): string =>

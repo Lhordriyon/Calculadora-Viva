@@ -215,7 +215,7 @@ export const festaEscondida: Cenario = (q, e) => {
     return gente(q, e.eu, certa ? { bracos: [[-40, 30], [60, 160]], maosNoRosto: true, rosto: { vira: 2, expr: 'vergonha' } } : { ...DANCA[(t >> 2) % 2]!, rosto: { vira: 2, expr: 'riso' } }, 98, 152 - (certa || t % 4 < 2 ? 0 : 2));
   };
   if (e.quando === 'antes') {
-    quarto(q, e); camaDeLado(q, 26, 142, 70, 30);
+    quarto(q, e); camaDeLado(q, 26, 142, 70, 26);
     const ja = naCadeira(q, amigo, 64, 148, { bracos: [[-30, 50], [60, 130]], rosto: { vira: 3, expr: 'riso' } }, 16);
     celular(q, 82, 62, (o) => { o.ret(3, 5, 40, 66, 30); escrever(o, 8, 12, 'FESTA', 19, 1); escrever(o, 8, 22, 'SÁBADO', 6, 1); escrever(o, 14, 32, '22:00', 6, 1); for (let i = 0; i < 6; i++) { const h = 4 + ((t + i * 3) % 7) * 2; o.ret(8 + i * 5, 62 - h, 3, h, [16, 19, 24, 27, 31, 18][i]!); } }, 30);
     const j = gente(q, e.eu, { bracos: [[-30, 50], [40, 165]], maosNoRosto: true, rosto: { vira: t % 40 < 24 ? -3 : 3, olha: 0, expr: t % 40 < 24 ? 'sorriso' : 'vergonha' } }, 150, 152);
@@ -244,7 +244,7 @@ export const festaEscondida: Cenario = (q, e) => {
     return toques;
   }
   if (e.escolha === 1) {
-    quarto(q, e); camaDeLado(q, 26, 142, 88, 30);
+    quarto(q, e); camaDeLado(q, 26, 142, 88, 26);
     const jm = gente(q, mae, { bracos: [[-30, 84], [30, -84]], rosto: { vira: -3, olha: 1, expr: 'serio' } }, 148, 150);
     const j = posar(q, e.eu, { quadril: 20, pernasNaFrente: true, pernas: [[-20, 10], [20, -10]], bracos: [[-44, 84], [44, -84]], rosto: { vira: -4, olha: 1, expr: 'raiva' } }, 82, 146);
     balao(q, 142, 64, 'NÃO.', 16, 2);
@@ -351,7 +351,7 @@ export const sonho: Cenario = (q, e) => {
       toques.push({ x: 50, y: 70, w: 110, h: 60, quem: 'eu', fala: 'Com a estrelinha no fim. Tem que ter a estrelinha.' });
       return toques;
     }
-    quarto(q, e); camaDeLado(q, 26, 142, 60, 16);
+    quarto(q, e); camaDeLado(q, 26, 142, 60, 26);
     objeto(q, 92, 58, 32, 76, (o) => { o.ret(0, 0, 32, 76, 11); o.ret(3, 3, 26, 70, 28); gente(o, e.eu, { lado: -1, bracos: [[-120, -150], [30, 120]], rosto: { vira: -2, expr: 'riso' } }, 17, 74, false, 0); for (const [x, w] of [[0, 3], [29, 3]] as const) o.ret(x, 0, w, 76, 11); o.linha(6, 30, 20, 10, 6); });
     const d = DANCA[(t >> 3) % 2]!;
     const j = gente(q, e.eu, { bracos: [(t >> 3) % 2 ? [-150, -170] : [-60, -110], [50, 160]], ...(d.tronco ? { tronco: d.tronco } : {}), maosNoRosto: true, pernas: [[-20, 6], [20, -6]], rosto: { vira: 2, expr: 'riso' } }, 138, 152);

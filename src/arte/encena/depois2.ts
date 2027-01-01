@@ -20,7 +20,7 @@ const hospital = (c: C): void => { comodo(c, 28, 27); cartaz(c, 44, 62, ['204'],
 export const DEPOIS2: Record<string, Record<string, Passo>> = {
   a_divida_da_melancia: { 0: (c) => { qua(c); moldura(c, 74, 58, 32, 30, 20, (o) => { o.elipse(16, 16, 9, 7, 22); o.elipse(16, 15, 7, 5, 16); o.px(13, 15, 0); o.px(19, 15, 0); }); noChao(c, 'ator', 78, 'come', 'riso', 'Você tinha que ver a sua cara.'); noChao(c, 'eu', 118, 'come', 'riso', 'A MINHA? Você que levou o tombo!'); c.q.ret(94, 148, 10, 4, 16); for (let i = 0; i < 5; i++) c.q.ret(90 + i * 4, 153 - (i % 2), 2, 1, 10); } },
   peneira: {
-    1: (c) => { qua(c, true); cartaz(c, 74, 62, ['CAMISA 7', 'O SEU NOME'], 1, 10); deitado(c, 'eu', 34, 'riso', 'Ele anotou. Você viu? Ele ANOTOU.', 22); bola(c.q, 128, 149); coracao(c.q, 74, 96 - (c.t % 12 >> 2)); c.toca(50, 60, 50, 28, 'O papel de pão. Com uma mancha de manteiga e o seu futuro.'); },
+    1: (c) => { qua(c, true); cartaz(c, 74, 62, ['CAMISA 7', 'O SEU NOME'], 1, 10); deitado(c, 'eu', 34, 'riso', 'Ele anotou. Você viu? Ele ANOTOU.'); bola(c.q, 128, 149); coracao(c.q, 74, 96 - (c.t % 12 >> 2)); c.toca(50, 60, 50, 28, 'O papel de pão. Com uma mancha de manteiga e o seu futuro.'); },
     '1x': (c) => { campinho(c.q, c.t); c.q.trama(0, 88, 200, 72, 12, 2); banco(c, 48, 50); senta(c, 'eu', 72, 'rosto', 'choro', '(Foi a bola. Não, não foi a bola.)', { cala: true }); bola(c.q, 110, 150); costas(c.q, { ...c.e.eu, idade: 55, roupa: 'linho' }, 156, 140); c.toca(142, 90, 30, 52, 'O olheiro, indo embora. Ele nem dobrou o papel.'); },
   },
   carreira_futebol: {
@@ -108,7 +108,7 @@ export const DEPOIS2: Record<string, Record<string, Passo>> = {
   },
   o_primeiro_palco: {
     0: (c) => { LUGARES.bar(c.q, c.e.ctx); passou(c, 'SEXTA'); em(c, 'eu', 74, 'boca', 'riso', 'Essa vocês já sabem. Canta comigo!'); objeto(c.q, 80, 112, 3, 40, (o) => o.ret(0, 0, 3, 40, 3)); for (const [x, n] of [[120, 5], [142, 6], [164, 7]] as const) em(c, `freguesia do bar ${n}/3${n}/${n % 2 ? 'f' : 'm'}/`, x, c.t % 8 < 4 ? 'alto' : 'cintura', 'riso', n === 5 ? 'MAIS UMA!' : '', { y: 155 }); notas(c.q, 92, 104, c.t, 19); cartaz(c, 140, 60, ['CASA CHEIA'], 19, 1); },
-    1: (c) => { qua(c, true); deitado(c, 'eu', 28, 'susto', 'Parte dois? Não tem parte dois!', 22, 76); telaGrande(c, 116, 58, 54, 84, 30, (o) => { escrever(o, 15, 10, '03:07', 20); for (let i = 0; i < 4; i++) { o.ret(7, 20 + i * 14, 40, 11, 6); escrever(o, 10, 23 + i * 14, ['PARTE 2', 'PARTE 2', 'CADÊ?', 'PARTE 2'][i]!, 16); } }); },
+    1: (c) => { qua(c, true); deitado(c, 'eu', 28, 'susto', 'Parte dois? Não tem parte dois!', 26, 76); telaGrande(c, 116, 58, 54, 84, 30, (o) => { escrever(o, 15, 10, '03:07', 20); for (let i = 0; i < 4; i++) { o.ret(7, 20 + i * 14, 40, 11, 6); escrever(o, 10, 23 + i * 14, ['PARTE 2', 'PARTE 2', 'CADÊ?', 'PARTE 2'][i]!, 16); } }); },
     3: (c) => { comodo(c, 15, 1, 'tabua', 12, 13); em(c, 'eu', 92, 'frente', 'riso', 'Era uma fala só! “A carruagem chegou”!'); objeto(c.q, 80, 112, 24, 20, (o) => { for (const [x, y, k] of [[4, 4, 16], [11, 2, 19], [18, 4, 31], [8, 8, 31], [15, 8, 16]] as const) o.elipse(x, y, 3, 3, k); o.ret(8, 11, 8, 9, 22); }); em(c, 'mae', 54, 'aponta', 'choro', 'A MELHOR carruagem que já chegou!'); em(c, 'tia do elenco/54/f/polo', 132, 'alto', 'riso', 'Bravo! É da família!'); em(c, 'avo', 162, 'frente', 'riso', 'Eu chorei na parte do cavalo.'); },
   },
   o_video_que_viralizou: {

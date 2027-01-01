@@ -110,6 +110,17 @@ export interface Achado extends Omit<Procura, 'junto'> {
   anoDaCena: number;
 }
 
+/**
+ * As vidas que já chegaram a uma cena rara, guardadas em `scripts/chegou.json`: a procura refaz essas antes de sortear outras.
+ * Não é dispensa: a vida é jogada de novo, do nascimento, com o jogo de agora. Se ela não chega mais, a cena volta para a procura.
+ */
+export type Chegou = Record<string, Procura>;
+
+/** A vida a guardar: a que foi jogada, com a cena que ela perseguia. */
+export function vidaDe({ alvo, atras, semente, estrategia, ano, classe, vocacao }: Achado): Procura {
+  return { alvo: atras ?? alvo, semente, estrategia, ano, ...(classe === undefined ? {} : { classe }), ...(vocacao === undefined ? {} : { vocacao }) };
+}
+
 /** A resposta que mais aproxima da cena, entre as que o jogo deixa dar agora; sem nenhuma, a da estratégia. */
 function responder(e: EstadoVida, c: Conteudo, p: Procura, rumo: Rumo, robo: Rng): number {
   const pend = e.pendente!;

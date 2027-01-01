@@ -129,7 +129,7 @@ export const aCaixaDeCartoes: Cenario = (q, e) => {
   }
   if (e.escolha === 0) {
     quarto(q, e, true); for (let i = 0; i < 8; i++) { const k = Math.min(7, Math.floor(t / 5)); if (i <= k) cartao(q, 32 + i * 19, 142 + (i % 2) * 6, `${i + 1}`, cores[i]!); }
-    const j = posar(q, e.eu, { quadril: 20, pernasNaFrente: true, pernas: [[-20, 0], [20, 0]], bracos: [[-40, 60], [64, 96]], rosto: { vira: 2, olha: 1, expr: t > 40 ? 'choro' : 'serio' } }, 84, 134); camaDeLado(q, 40, 124, 78, 27); const [x, y] = j.maos[1]; cartao(q, x + 4, y - 5, `${Math.min(8, 1 + Math.floor(t / 5))}`, cores[Math.min(7, Math.floor(t / 5))]!); if (t > 40) gota(q, j.cabeca[0] + 8, j.cabeca[1] + 1, t);
+    const j = posar(q, e.eu, { quadril: 20, pernasNaFrente: true, pernas: [[-20, 0], [20, 0]], bracos: [[-40, 60], [64, 96]], rosto: { vira: 2, olha: 1, expr: t > 40 ? 'choro' : 'serio' } }, 84, 134); camaDeLado(q, 40, 124, 78, 26); const [x, y] = j.maos[1]; cartao(q, x + 4, y - 5, `${Math.min(8, 1 + Math.floor(t / 5))}`, cores[Math.min(7, Math.floor(t / 5))]!); if (t > 40) gota(q, j.cabeca[0] + 8, j.cabeca[1] + 1, t);
     return [toque('eu', 84, 134, j, 'No de sete ele escreveu oito. Passou perto.'), { x: 24, y: 130, w: 150, h: 26, fala: '(Todos os anos, no chão do quarto.)' }];
   }
   if (e.escolha === 1) {

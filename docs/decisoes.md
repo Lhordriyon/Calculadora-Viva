@@ -2354,6 +2354,8 @@ Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vig�
 
 **Como se prova:** `scripts/alcance.ts` joga até 4.000 vidas por cena (as quatro estratégias, todas as classes, o ano e o ofício que ela pede, até três gerações), só com os comandos de quem joga. O robô prefere a resposta que leva à cena; o estado não é montado e o sorteio não é escolhido. O aviso traz a semente, para refazer a vida.
 
+**As vidas que já chegaram (01/01/2027):** a prova de 2.000 vidas deixa de fora umas cinquenta cenas raras, e procurar todas do zero levava horas. `scripts/chegou.json` guarda a vida que chegou a cada uma (semente, estratégia, ano, classe, ofício e a cena que ela perseguia), e a procura começa por essas. A meta é a mesma: a vida é jogada de novo, do nascimento, com o jogo de agora. Se não chega mais, a cena volta para a procura inteira, e a que ninguém alcança reprova. O túnel atualiza o arquivo quando roda fora do CI.
+
 **O que achou no primeiro uso:** `contaram_da_demissao` era impossível (0 em mais de 500 vidas jogadas atrás dela). Com a causa corrigida, apareceu em 2 de 290.
 
 ## A cena olha a vida de agora (30/12/2026, I-515, I-518 e I-519)

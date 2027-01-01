@@ -233,7 +233,7 @@ function conheceu(q: Quadro, e: Encenada, onde: LugarDoEncontro): Toque[] {
 export const namoro: Cenario = (q, e) => {
   const { t } = e;
   const toques: Toque[] = [];
-  const casa = (noite: boolean): void => { if (e.eu.idade < 24) { quarto(q, e, noite); camaDeLado(q, 26, 142, 72, 31); } else { sala(q, e, 130); objeto(q, 26, 118, 74, 30, (o) => { o.ret(0, 0, 74, 22, 30); o.ret(0, 12, 74, 8, 31); o.ret(3, 22, 5, 8, 12); o.ret(66, 22, 5, 8, 12); }); } };
+  const casa = (noite: boolean): void => { if (e.eu.idade < 24) { quarto(q, e, noite); camaDeLado(q, 26, 142, 72, 26); } else { sala(q, e, 130); objeto(q, 26, 118, 74, 30, (o) => { o.ret(0, 0, 74, 22, 30); o.ret(0, 12, 74, 8, 31); o.ret(3, 22, 5, 8, 12); o.ret(66, 22, 5, 8, 12); }); } };
   const conversa = (linhas: readonly (readonly [string, boolean])[], n: number): void => {
     objeto(q, 110, 58, 60, 92, (o) => { o.ret(0, 0, 60, 92, 1); o.ret(3, 4, 54, 82, 28); o.ret(3, 4, 54, 11, 30); o.elipse(10, 9, 4, 4, 31); o.ret(8, 7, 2, 2, 16); o.ret(11, 7, 2, 2, 16); o.ret(8, 9, 5, 1, 16); o.ret(9, 10, 3, 1, 16); o.px(10, 11, 16); });
     linhas.slice(0, n).forEach(([s, minha], i) => { const w = s.length * 4 + 5; const x = minha ? 164 - w : 116; objeto(q, x, 77 + i * 13, w, 10, (o) => { o.ret(0, 0, w, 10, minha ? 24 : 6); escrever(o, 3, 3, s, minha ? 21 : 2); }); });

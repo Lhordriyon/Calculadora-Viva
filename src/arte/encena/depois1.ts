@@ -21,12 +21,12 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
   creche_ou_vo: {
     0: (c) => { qua(c); deitado(c, 'eu', 34, 'dor', 'Atchim!'); fala(c, 80, 74, 'ATCHIM!', 16); em(c, 'ad', 140, 'dae', 'serio', 'Essa é a do Caio. A da semana passada era a da Bia.'); c.q.ret(118, 122, 9, 2, 6); c.q.ret(118, 122, 3, 2, 16); },
     1: (c) => { coz(c); senta(c, 'avo', 130, 'dae', 'sorriso', 'Viu? Já conta até dois. É gênio.', { alto: 18 }); senta(c, 'eu', 70, 'come', 'riso', 'Mais!', { alto: 26 }); mesaCheia(c); pratinho(c.q, 84, 123, 'bolo'); pratinho(c.q, 108, 123, 'bolo'); fala(c, 132, 66, 'GÊNIO!', 22); },
-    2: (c) => { qua(c, true); deitado(c, 'eu', 30, 'sono', 'Zzz…', 31); em(c, 'baba em tempo integral/42/f/polo', 118, 'acena', 'sorriso', 'Dormiu às sete e dez.'); em(c, 'mae', 154, 'dae', 'serio', 'Eu queria ter visto.', { roupa: 'blazer' }); cartaz(c, 140, 62, ['COMEU', 'RIU 2X'], 26); },
+    2: (c) => { qua(c, true); deitado(c, 'eu', 30, 'sono', 'Zzz…'); em(c, 'baba em tempo integral/42/f/polo', 118, 'acena', 'sorriso', 'Dormiu às sete e dez.'); em(c, 'mae', 154, 'dae', 'serio', 'Eu queria ter visto.', { roupa: 'blazer' }); cartaz(c, 140, 62, ['COMEU', 'RIU 2X'], 26); },
     3: (c) => { coz(c); senta(c, 'mae', 68, 'rosto', 'vergonha', 'Vinte, trinta, trinta e dois…', { alto: 18 }); mesaCheia(c, 40, 72); for (let i = 0; i < 5; i++) c.q.ret(84 + i * 5, 121 - (i % 2), 4, 3, 19); noChao(c, 'eu', 136, 'alto', 'riso', 'Ga-to! Ga-to!'); fala(c, 136, 84, 'GATO!', 26); },
   },
   festa_tema: {
     1: (c) => { casa(c, 0); em(c, 'eu', 76, 'alto', 'riso', 'É CAMPEÃO! …De quê?', { roupa: 'atleta', tinta: [16, 15] }); em(c, 'tio do rival/40/m/atleta', 132, 'cruza', 'raiva', 'Criança não escolhe time. Escolheram por você.', { tinta: [23, 22] }); cartaz(c, 104, 62, ['NÓS 1', 'TIO 0'], 6, 1); confete(c.q, c.t); },
-    2: (c) => { qua(c, true); deitado(c, 'eu', 34, 'sono', 'Mais um… voo…', 16, 90); c.q.ret(92, 128, 30, 5, 16); em(c, 'tia da festa/51/f/florido', 146, 'apontae', 'susto', 'Voou, sim. Por cima da mesa do bolo.'); nuvemDePensar(c.q, 66, 78, 26, 11, [70, 112], () => { c.q.ret(52, 75, 22, 5, 16); c.q.elipse(78, 77, 4, 4, 9); }); },
+    2: (c) => { qua(c, true); deitado(c, 'eu', 34, 'sono', 'Mais um… voo…', 26, 90); c.q.ret(92, 128, 30, 5, 16); em(c, 'tia da festa/51/f/florido', 146, 'apontae', 'susto', 'Voou, sim. Por cima da mesa do bolo.'); nuvemDePensar(c.q, 66, 78, 26, 11, [70, 112], () => { c.q.ret(52, 75, 22, 5, 16); c.q.elipse(78, 77, 4, 4, 9); }); },
   },
   primeiro_dia_escola: { 1: (c) => { rua(c, true); em(c, 'eu', 56, 'solto', 'serio', 'O meu estava bom também.', { farda: true }); caixa(c, 66, 128, 14, 10, 26); for (const [x, n] of [[112, 1], [136, 2], [160, 3]] as const) corre(c, ['', 'fundao um//m/', 'fundao dois//f/', 'fundao tres//m/'][n]!, x, 1, 'riso', n === 2 ? 'Quem chegar por último é ovo podre!' : '', { farda: true }); } },
   vo_receita: {

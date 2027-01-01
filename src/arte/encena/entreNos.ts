@@ -91,7 +91,7 @@ export const brigaEmCasa: Cenario = (q, e) => {
     return toques;
   }
   if (e.escolha === 1) {
-    quarto(q, e, true); camaDeLado(q, 30, 146, 104, 27);
+    quarto(q, e, true); camaDeLado(q, 30, 146, 104, 26);
     const j = posar(q, e.eu, { tronco: -90, cabeca: -90, quadril: 24, pernas: [[90, 90], [90, 90]], bracos: [[60, 120], [40, 100]], rosto: { expr: t % 50 < 34 ? 'raiva' : 'choro', pisca: t % 26 === 0 } }, 84, 146);
     rabisco(q, 60, j.cabeca[1] - 26 - ((t >> 2) % 2), t, 16); rabisco(q, 74, j.cabeca[1] - 36, t + 4, 5);
     objeto(q, 150, 132, 26, 16, (o) => { o.ret(0, 0, 26, 3, 11); o.ret(3, 3, 3, 13, 12); o.ret(20, 3, 3, 13, 12); }); 
@@ -213,8 +213,8 @@ export const lutoCedo: Cenario = (q, e) => {
 export const historiasOuTelas: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = adulto(e, ['mae', 'avo', 'pai']);
   const pijama: Aparencia = { ...e.eu, roupa: 'listrada', tinta: [28, 27] };
-  const naCama = (rosto: NonNullable<Parameters<typeof posar>[2]['rosto']>): void => { posar(q, pijama, { tronco: -90, cabeca: -90, quadril: 24, pernas: [[90, 90], [90, 90]], bracos: [[90, 90], [90, 90]], rosto }, 70, 146); objeto(q, 60, 124, 52, 20, (o) => { o.ret(0, 0, 52, 20, 30); o.ret(0, 0, 52, 4, 6); for (let x = 6; x < 52; x += 11) o.ret(x, 9, 4, 4, 19); }); };
-  quarto(q, e, true); camaDeLado(q, 26, 146, 90, 30);
+  const naCama = (rosto: NonNullable<Parameters<typeof posar>[2]['rosto']>): void => { posar(q, pijama, { tronco: -90, cabeca: -90, quadril: 24, pernas: [[90, 90], [90, 90]], bracos: [[90, 90], [90, 90]], rosto }, 70, 146); objeto(q, 60, 124, 52, 20, (o) => { o.ret(0, 0, 52, 20, 26); o.ret(0, 0, 52, 4, 6); for (let x = 6; x < 52; x += 11) o.ret(x, 9, 4, 4, 19); }); };
+  quarto(q, e, true); camaDeLado(q, 26, 146, 90, 26);
   if (e.quando === 'antes') {
     const y = Math.abs(balanco(t, 1)) * 8; const j = gente(q, pijama, { pernas: y ? [[-30, 30], [30, -30]] : [[-8, 0], [8, 0]], bracos: [[-140, -165], [140, 165]], rosto: { expr: 'riso' } }, 70, 130 - y);
     const jm = gente(q, ap, { lado: -1, bracos: [[-60, -84], [-20, 20]], rosto: { vira: -2, olha: -1, expr: t % 30 < 20 ? 'sono' : 'susto' } }, 138, 152);
@@ -232,7 +232,7 @@ export const historiasOuTelas: Cenario = (q, e) => {
   }
   if (e.escolha === 1) {
     for (let y = 0; y < 160; y++) for (let x = 0; x < 200; x++) { const d = Math.hypot((x - 46) / 1.3, y - 118); if (d > 40 || (d > 32 && (x + y) % 2)) q.p[y * 200 + x] = (y >> 1) % 2 && d < 60 && (x + y) % 2 ? 25 : 0; }
-    camaDeLado(q, 26, 146, 90, 25); naCama({ expr: 'serio', olha: 0 });
+    camaDeLado(q, 26, 146, 90, 26); naCama({ expr: 'serio', olha: 0 });
     const c = [27, 31, 19, 23][(t >> 2) % 4]!; objeto(q, 58, 98, 12, 19, (o) => { o.ret(0, 0, 12, 19, 1); o.ret(1, 2, 10, 14, c); o.elipse(6, 9, 3, 3, 6); o.px(5, 8, 0); o.px(7, 8, 0); });
     for (let i = 0; i < 6; i++) q.ret(54 - i * 3, 104 + ((t + i) % 4) * 2, 2, 1, c);
     for (let i = 0; i < 2; i++) { const k = (t + i * 9) % 18; q.ret(74 + k, 96 - (k >> 1), 1, 5, 6); q.ret(72 + k, 100 - (k >> 1), 3, 2, 6); }
@@ -252,7 +252,7 @@ export const peitoChiando: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = adulto(e);
   if (e.quando === 'antes') {
     quarto(q, e, true); for (let i = 0; i < 8; i++) q.px(132 + ((i * 7 + (t >> 1)) % 34), 60 + ((i * 11 + t) % 32), 6);
-    camaDeLado(q, 30, 148, 84, 27); q.ret(56, 133, 30, 2, 26); const tosse = t % 20 < 6;
+    camaDeLado(q, 30, 148, 84, 26); q.ret(56, 133, 30, 2, 27); const tosse = t % 20 < 6;
     const j = posar(q, e.eu, { quadril: 11, pernasNaFrente: true, pernas: [[-60, 60], [60, -60]], tronco: tosse ? 10 : 0, bracos: [[-36, 110], [36, -110]], rosto: { expr: tosse ? 'dor' : 'choro' } }, 70, 146);
     for (let i = 0; i < 3; i++) { const k = (t + i * 5) % 15; q.linha(86 + k, j.cabeca[1] + 12 - i * 5, 89 + k, j.cabeca[1] + 10 - i * 5, 28); q.linha(89 + k, j.cabeca[1] + 10 - i * 5, 92 + k, j.cabeca[1] + 12 - i * 5, 28); }
     if (tosse) balao(q, 96, 76, 'COF! COF!', 16, 1); else balao(q, 96, 76, 'XIIII...', 26, 1);

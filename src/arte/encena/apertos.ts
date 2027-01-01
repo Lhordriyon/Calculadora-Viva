@@ -148,7 +148,7 @@ export const boletimNaMochila: Cenario = (q, e) => {
   const mae = e.quem('mae') ?? adulto(e).ap;
   if (e.quando === 'antes') {
     quarto(q, e);
-    camaDeLado(q, 26, 140, 52, 16);
+    camaDeLado(q, 26, 140, 52, 26);
     const j = gente(q, e.eu, { bracos: [[-18, 46], [20, -50]], bracosAtras: true, rosto: { vira: 3, olha: 0, expr: t % 30 < 18 ? 'vergonha' : 'susto' } }, 96, 150);
     boletim(q, 105, 124 + balanco(t, 3));
     gota(q, j.cabeca[0] - 12, j.cabeca[1] - 8, t);
@@ -158,7 +158,7 @@ export const boletimNaMochila: Cenario = (q, e) => {
   }
   if (e.escolha === 0) {
     if (!e.certo) {
-      quarto(q, e); camaDeLado(q, 26, 140, 52, 16);
+      quarto(q, e); camaDeLado(q, 26, 140, 52, 26);
       const jm = gente(q, mae, { lado: -1, bracos: [[-60, -140], [-50, -150]], rosto: { vira: -2, olha: 1, expr: 'raiva' } }, 140, 150);
       boletim(q, jm.maos[1][0] - 8, jm.maos[1][1] - 12);
       const j = gente(q, e.eu, { bracos: [[-8, -2], [8, 2]], rosto: { vira: 1, olha: 1, expr: 'vergonha' } }, 92, 150);
@@ -247,7 +247,7 @@ export const sapatoGrande: Cenario = (q, e) => {
   }
   if (e.escolha === 1) {
     // o jornal na ponta do sapato, com as notícias do mundo
-    quarto(q, e); camaDeLado(q, 26, 140, 62, 27);
+    quarto(q, e); camaDeLado(q, 26, 140, 62, 26);
     const j = gente(q, eu, { pernasNaFrente: true, quadril: 5, pernas: [[-66, 32], [66, -32]], bracos: [[-50, 110], [50, -110]], rosto: { vira: 0, olha: 1, expr: t % 44 < 30 ? 'foco' : 'susto' } }, 104, 150);
     const qual = Math.floor(t / 22) % 2;
     objeto(q, 88, 126, 32, 22, (o) => { o.ret(0, 0, 32, 22, 6); o.ret(0, 20, 32, 2, 5); escrever(o, 2, 2, qual ? 'ECLIPSE' : 'CHEIA', 0, 1); if (qual) { o.elipse(23, 13, 6, 6, 19); o.elipse(25, 12, 6, 6, 1); } else { for (let x = 14; x < 31; x++) o.ret(x, 13 + Math.round(Math.sin((x + t) / 2)), 1, 7, 27); o.ret(18, 10, 6, 4, 16); } for (const y of [9, 11, 13, 15, 17]) o.ret(2, y, 10, 1, 4); });

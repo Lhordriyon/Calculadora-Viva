@@ -64,7 +64,7 @@ export const DEPOIS3: Record<string, Record<string, Passo>> = {
   },
   separacao_dos_pais: { 1: (c) => { qua(c, true); metade(c, 31, 11); senta(c, 'eu', 50, [[-14, 14], [40, 170]], 'riso', 'Hoje foi omelete. Ontem também. Amanhã, adivinha.'); senta(c, 'mae', 148, [[-40, -170], [14, -14]], 'sorriso', 'E a tarefa? E o dente? E você?'); coracao(c.q, 100, 92 - (c.t % 12 >> 2)); cartaz(c, 148, 62, ['20:00'], 24, 1); } },
   pais_separados_natal: {
-    0: (c) => { qua(c, true); deitado(c, 'eu', 32, 'dor', 'Dois perus. Um de cada lado. Não se falam.', 22); fala(c, 84, 78, 'BLORP!', 23); pratinho(c.q, 136, 152, 'nada'); pratinho(c.q, 136, 149, 'nada'); objeto(c.q, 150, 134, 11, 17, (o) => { o.ret(0, 0, 11, 17, 28); o.ret(1, 7, 9, 9, 6); for (let i = 0; i < 4; i++) o.px(2 + i * 2, 12 - ((c.t + i * 3) % 9), 27); }); },
+    0: (c) => { qua(c, true); deitado(c, 'eu', 32, 'dor', 'Dois perus. Um de cada lado. Não se falam.'); fala(c, 84, 78, 'BLORP!', 23); pratinho(c.q, 136, 152, 'nada'); pratinho(c.q, 136, 149, 'nada'); objeto(c.q, 150, 134, 11, 17, (o) => { o.ret(0, 0, 11, 17, 28); o.ret(1, 7, 9, 9, 6); for (let i = 0; i < 4; i++) o.px(2 + i * 2, 12 - ((c.t + i * 3) % 9), 27); }); },
     1: (c) => { casa(c, 0); em(c, 'eu', 60, 'le', 'vergonha', '“Tudo bem.” Com ponto final. Os dois.'); celular(c.q, 60, 124); telaGrande(c, 100, 58, 64, 84, 6, (o) => { for (const [i, n] of [[0, 'MÃE'], [1, 'PAI']] as const) { escrever(o, 8, 11 + i * 33, n, i ? 26 : 16); o.ret(7, 19 + i * 33, 48, 15, i ? 28 : 31); escrever(o, 11, 24 + i * 33, 'TUDO BEM.', 1); } }); },
   },
   a_ceia_dos_dois: {
