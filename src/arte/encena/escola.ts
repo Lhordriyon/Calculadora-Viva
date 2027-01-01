@@ -20,10 +20,10 @@ export const leuAntes: Cenario = (q, e) => {
     objeto(q, 56, 62, 92, 62, (o) => { o.ret(0, 0, 92, 62, 9); o.ret(0, 20, 92, 7, 16); for (let i = 0; i < 92; i += 12) o.ret(i, 20, 6, 7, 6); o.ret(6, 32, 46, 22, 28); o.ret(6, 46, 46, 8, 11); for (let i = 0; i < 4; i++) { o.elipse(13 + i * 11, 45, 4, 3, 10); o.ret(11 + i * 11, 43, 3, 1, 9); } o.ret(64, 32, 20, 30, 12); o.ret(66, 34, 16, 24, 20); });
     q.ret(60, 65, 84, 15, 12); const n = Math.floor(t / 5) % 11; 'PADARIA'.split('').forEach((s, i) => escrever(q, 65 + i * 11, 67, s, i < n ? 19 : 11, 2));
     const j = gente(q, escolar(e.eu, e), { lado: 1, bracos: [[-20, 20], [104 + balanco(t, 2) * 4, 116]], rosto: { vira: 3, olha: -1, expr: 'sorriso', fala: t % 5 < 3 } }, 56, 150);
-    const jm = gente(q, ap, { lado: -1, bracos: [[-30, 150], [20, 30]], maosNoRosto: true, rosto: { vira: -2, olha: 1, expr: 'susto' } }, 128, 150);
+    const jm = gente(q, ap, { lado: -1, bracos: [[-30, 150], [20, 30]], maosNoRosto: true, rosto: { vira: -2, olha: 1, expr: 'susto' } }, 120, 150);
     const acompanha = /olha para o céu/.test(e.texto ?? '') ? null : e.quem('pai') && papel !== 'pai' && !/vizinha/.test(e.texto ?? '') ? { p: 'pai', a: e.quem('pai')! } : { p: '', a: alguem('vizinha da rua', 58, true, 'florido') };
-    if (acompanha) { const jv = gente(q, acompanha.a, { lado: -1, bracos: [[-34, 50], [40, 160]], rosto: { vira: -3, olha: 0, expr: 'susto' } }, 164, 148); toques.push(toque(acompanha.p, 164, 148, jv, 'Eu é que não fui.')); }
-    toques.push(toque('eu', 56, 150, j, n > 6 ? 'PA-DA-RI-A. Padaria!' : 'P… A… pa. D… A… da.'), toque(papel, 128, 150, jm, 'Quem te ensinou isso?!'), { x: 56, y: 62, w: 92, h: 20, fala: 'PÃO QUENTE ÀS CINCO. Você leu isso também.' });
+    if (acompanha) { const jv = gente(q, acompanha.a, { lado: -1, bracos: [[-34, 50], [40, 160]], rosto: { vira: -3, olha: 0, expr: 'susto' } }, 156, 148); toques.push(toque(acompanha.p, 156, 148, jv, 'Eu é que não fui.')); }
+    toques.push(toque('eu', 56, 150, j, n > 6 ? 'PA-DA-RI-A. Padaria!' : 'P… A… pa. D… A… da.'), toque(papel, 120, 150, jm, 'Quem te ensinou isso?!'), { x: 56, y: 62, w: 92, h: 20, fala: 'PÃO QUENTE ÀS CINCO. Você leu isso também.' });
     return toques;
   }
   if (e.escolha === 0) {

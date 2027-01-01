@@ -218,5 +218,7 @@ export function posar(destino: Quadro, a: Aparencia, pose: Pose, x: number, chao
   const fora = ([mx, my]: readonly [number, number]): [number, number] => [Math.round(espelho ? x + OX - mx : x - OX + mx), Math.round(my + desce)];
   let topo = 0;
   while (topo < CHAO_Y && !q.p.subarray(topo * W, (topo + 1) * W).some((c) => c !== VAZIO)) topo++;
-  return { maos: [fora(maos[0]), fora(maos[1])], pes: [fora([qx + perna[0]!.pe[0], qy + perna[0]!.pe[1]]), fora([qx + perna[1]!.pe[0], qy + perna[1]!.pe[1]])], cabeca: fora([cabX + sen(tr) * 0, cabY - (gira === 0 ? 9 : 0)]), topo: CHAO_Y - topo };
+  const j: Juntas = { maos: [fora(maos[0]), fora(maos[1])], pes: [fora([qx + perna[0]!.pe[0], qy + perna[0]!.pe[1]]), fora([qx + perna[1]!.pe[0], qy + perna[1]!.pe[1]])], cabeca: fora([cabX + sen(tr) * 0, cabY - (gira === 0 ? 9 : 0)]), topo: CHAO_Y - topo };
+  destino.cabecas?.push(j.cabeca);
+  return j;
 }

@@ -243,6 +243,7 @@
     "encenada": true,
     "idade": [1, 4],
     "peso": 1,
+    "condicoes": { "classe_origem": { "max": 4 } },
     "texto": "Você puxou a toalha da mesa, e a toalha veio com tudo que estava em cima. Inclusive a garrafa de café.",
     "resumo": "se queimou puxando a toalha da mesa",
     "escolhas": [

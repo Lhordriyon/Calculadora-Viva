@@ -3,7 +3,7 @@ import { muralDe } from './encena/mural.ts';
 import { terraAqui } from '../motor/gaia.ts';
 import { anoDeEleicao, faseDe } from '../motor/pais.ts';
 import { oMundoNaRua, type Sinais } from './mundo-na-rua.ts';
-import { oQueTem, posses } from './objetos.ts';
+import { oQueTem, posses, temParede } from './objetos.ts';
 import { eraDe } from '../motor/eras.ts';
 import { calcadaDaEpoca, ceuDaEpoca, EPOCAS, type Epoca } from './epoca.ts';
 import { bensDe, inimigoDe, patrimonioTotal } from '../motor/campos.ts';
@@ -141,7 +141,7 @@ export function ctxDe(vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epo
 export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {
   const ctx = ctxDe(vida, c, x, onde === 'casa');
   const era = ctx.era;
-  if (onde === 'casa') { casa(q, ctx); return posses(q, onde, oQueTem(vida), x.t, ctx.nivel, era === 'telas' ? 0 : 1, fotos); }
+  if (onde === 'casa') { const tem = oQueTem(vida); casa(q, { ...ctx, paredeCheia: temParede(tem) }); return posses(q, onde, tem, x.t, ctx.nivel, era === 'telas' ? 0 : 1, fotos); }
   if (onde !== 'rua') { LUGARES[onde](q, ctx); return posses(q, onde, oQueTem(vida), x.t, 0); }
   const fora = nacaoOndeMora(vida, c);
   if (fora) pais(q, fora.iso, fora.regiao, ctx);

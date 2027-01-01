@@ -201,6 +201,28 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   while (LARGURA * k < largura * dpr) k++;
   // Na cena baixa (letra grande, evento comprido), o desenho encolhe um passo: as cabeças e o que está na parede ficam abaixo do nome.
   while ((alta - CIMA) / (k / dpr) < 112 && LARGURA * (k - 1) >= largura * dpr) k--;
+  // A câmera enquadra quem está na cena: só chega perto quando todo mundo cabe, e anda para o lado de quem ficaria cortado.
+  const visto = useMemo(() => {
+    if (!cenario || !elenco) return null;
+    const xs: [number, number][] = [], coisas: [number, number][] = [];
+    for (const passou of [3, 12, 30, 60]) {
+      const q = new Quadro(LARGURA, ALTURA, 9); q.cabecas = [];
+      const partes = cenario(q, encenadaDe(naquelaIdade(vida, ali), conteudo, elenco, passou, cenaDe(ali, p)));
+      for (const [x] of q.cabecas) if (x > 8 && x < LARGURA - 8) xs.push([x - 17, x + 17]);
+      for (const a of partes) if (a.w < 110) coisas.push([a.x, a.x + a.w]);
+    }
+    const faixa = (l: readonly [number, number][]): [number, number] => [Math.max(0, Math.min(...l.map((a) => a[0]))), Math.min(LARGURA, Math.max(...l.map((a) => a[1])))];
+    return xs.length ? { gente: faixa(xs), tudo: faixa([...xs, ...coisas]) } : null;
+  }, [vida, cenario, elenco]);
+  let centro = LARGURA / 2;
+  if (visto) {
+    const cabe = ([a, b]: readonly [number, number], n: number): boolean => b - a <= (largura * dpr) / n;
+    while (!cabe(visto.tudo, k) && LARGURA * (k - 1) >= largura * dpr) k--;
+    const meia = (largura * dpr) / k / 2;
+    const [a, b] = cabe(visto.tudo, k) ? visto.tudo : visto.gente;
+    centro = b - a > meia * 2 ? (a + b) / 2 : Math.min(a + meia, Math.max(b - meia, centro));
+    centro = Math.round(Math.max(meia, Math.min(LARGURA - meia, centro)) * 2) / 2;
+  }
   const escala = k / dpr;
 
   const noite = /\b(noite|madrugada|jantar|de noite|dormir|insônia|sono)\b/i.test(p?.texto ?? '') || (!p && vida.idade % 4 === 3);
@@ -214,7 +236,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     if (cenario && elenco) {
       // Sem movimento, a cena fica no quadro que conta a história: o começo da pergunta, o fim da resposta.
       const passou = quieto ? (ali ? 60 : 3) : k - entrou.current;
-      partes.current = cenario(q, encenadaDe(naquelaIdade(vida, ali), conteudo, elenco, passou, { quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, resultado: ali?.resultado }));
+      partes.current = cenario(q, encenadaDe(naquelaIdade(vida, ali), conteudo, elenco, passou, cenaDe(ali, p)));
       mao.pontos = mao.pontos.filter((a) => k - a.t < 5);
       for (const a of mao.pontos) for (let i = 0; i < 6; i++) { const d = 2 + (k - a.t) * 3; q.px(Math.round(a.x + Math.cos((i * Math.PI) / 3) * d), Math.round(a.y + Math.sin((i * Math.PI) / 3) * d), i % 2 ? 20 : 6); }
       return pintar(el, q);
@@ -305,18 +327,18 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const meio = largura / 2;
   const noTrabalho = vida.idade < 18 ? 'Escola' : trabalho === 'faculdade' ? 'Estudo' : trabalho === 'prisao' ? 'Cela' : 'Trabalho';
   return (
-    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${vida.idade >= 16 ? ' de-adulto' : ''}${comprida > 80 ? ` com-leitura${comprida > 110 ? ' longa' : ''}` : ''}` : ''}`} ref={caixa}>
+    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${vida.idade >= 18 ? ' de-adulto' : ''}${comprida > 80 ? ` com-leitura${comprida > 110 ? ' longa' : ''}` : ''}` : ''}`} ref={caixa}>
       <canvas
         ref={tela}
         class="desenho cena-tela"
         role="img"
         aria-label={cenario ? `A cena: ${ali ? (ali.resultado ?? ali.texto) : p!.texto}` : `${figuras.map((f) => (f.id === 'eu' ? 'Você' : f.nome)).join(', ')}, ${nomeDoLugar(onde, vida, conteudo)}`}
-        style={{ width: `${LARGURA * escala}px`, height: `${ALTURA * escala}px`, marginLeft: `${(-LARGURA * escala) / 2}px` }}
+        style={{ width: `${LARGURA * escala}px`, height: `${ALTURA * escala}px`, marginLeft: `${-centro * escala}px` }}
         onClick={tocar}
       />
       {children}
       {balao && (
-        <p class={`balao${balao.fica ? ' noticia' : ''}`} role="status" key={balao.chave} style={{ bottom: `calc(${(ALTURA - PES + balao.y + 4) * escala}px + ${p ? '0px' : '1.8em'})`, '--x': `${Math.max(12, Math.min(largura - 12, meio + (balao.x - LARGURA / 2) * escala))}px` }}>
+        <p class={`balao${balao.fica ? ' noticia' : ''}`} role="status" key={balao.chave} style={{ bottom: `calc(${(ALTURA - PES + balao.y + 4) * escala}px + ${p ? '0px' : '1.8em'})`, '--x': `${Math.max(12, Math.min(largura - 12, meio + (balao.x - centro) * escala))}px` }}>
           {balao.nome && <b>{balao.nome}: </b>}
           {balao.texto}
         </p>
@@ -333,6 +355,9 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     </div>
   );
 }
+
+/** A hora da cena que se desenha: a pergunta, ou o que veio da resposta. */
+const cenaDe = (ali: Entrada | null, p: EstadoVida['pendente']): Parameters<typeof encenadaDe>[4] => ({ quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, resultado: ali?.resultado });
 
 /** Até onde a cabeça chega, em pontos acima dos pés. */
 function altura(f: Figura | undefined): number {

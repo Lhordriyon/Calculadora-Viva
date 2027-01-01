@@ -37,6 +37,27 @@ export function bichoDe(vida: EstadoVida, id: string, t: number, pula = false): 
   return q;
 }
 
+/** O que as escolhas da infância deixaram na casa, da mais antiga para a mais nova: cada coisa fica no prego em que foi posta. */
+export function daInfancia(vida: EstadoVida): string[] {
+  const q = vida.entidades['eu']!.q;
+  const marcas = LEMBRANCAS.flatMap((m) => { const x = q[m]; return x && x.v ? [{ k: x.v > 1 ? `${m}2` : m, quando: Math.min(x.idade, ...(vida.vistos[DE_ONDE_VEIO[m] ?? ''] ?? [])) }] : []; });
+  const mural = muralDe(vida).map((k) => ({ k: `mural:${k}`, quando: vida.historico.find((h) => h.escolha && `${h.ref}#${h.escolha.indice}` === k)?.idade ?? 99 }));
+  return [...marcas, ...mural].sort((a, b) => a.quando - b.quando).map((x) => x.k);
+}
+const DE_ONDE_VEIO: Readonly<Record<string, string>> = { carrinho_na_parede: 'descer_de_rolima', foto_da_melancia: 'descer_de_rolima' };
+interface NaParede { w: number; h: number; g: (o: Quadro) => void; solto: boolean }
+/** Alguma coisa da infância está pendurada? */
+export const temParede = (modelos: ReadonlySet<string>): boolean => pecasDaParede(modelos, 0).length > 0;
+function pecasDaParede(modelos: ReadonlySet<string>, velha: number): NaParede[] {
+  const r: NaParede[] = [];
+  for (const k of modelos) {
+    if (k.startsWith('mural:')) { const p = pecaDoMural(k.slice(6)); if (p) r.push({ w: p.w, h: p.h, g: p.d, solto: false }); continue; }
+    if (!LEMBRANCAS.some((m) => k === m || k === `${m}2`)) continue;
+    naParedeDaInfancia(new Set(modelos.has('em_volta') ? [k, 'em_volta'] : [k]), (w, h, g, solto = false) => { r.push({ w, h, g, solto }); }, velha);
+  }
+  return r;
+}
+
 /** O que a pessoa comprou ou conquistou, pelo nome do que se vê. */
 export function oQueTem(vida: EstadoVida): Set<string> {
   const eu = vida.entidades['eu']!;
@@ -44,9 +65,8 @@ export function oQueTem(vida: EstadoVida): Set<string> {
   for (const marca of ['formado', 'medalhista', 'campea_do_carnaval', 'musico', 'musica_cedo']) if (eu.q[marca]) tem.add(marca);
   if (Object.keys(vida.entidades).some((k) => k.startsWith('filho') && vida.entidades[k]!.vivo !== false && vida.ano - (vida.entidades[k]!.nascimento ?? 0) < 3)) tem.add('berco');
   // O que a infância deixou na casa da família e na calçada dela.
-  if (vida.idade < 22) for (const marca of LEMBRANCAS) { const v = eu.q[marca]?.v ?? 0; if (v) tem.add(v > 1 ? `${marca}2` : marca); }
+  if (vida.idade < 22) { tem.add('jovem'); for (const k of daInfancia(vida)) tem.add(k); }
   if (tem.has('mao_de_chocolate') && (vida.vistos['a_mao_na_parede']?.length ?? 0) > 0 && vida.pendente?.storylet !== 'a_mao_na_parede') tem.add('em_volta');
-  for (const k of muralDe(vida)) tem.add(`mural:${k}`);
   const chaves = [...tem].filter((x) => IMOVEIS.includes(x)).length + Math.max(0, bensDe(vida).filter((b) => b.q['alugado']).length - 1);
   for (let k = 0; k < Math.min(5, chaves); k++) tem.add(`chave${k}`);
   return tem;
@@ -57,14 +77,19 @@ const IMOVEIS = ['sala_comercial', 'loja', 'galpao', 'predio', 'shopping', 'siti
 export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: number, nivel: number, pula = 0, fotos: readonly Quadro[] = []): void {
   if (onde === 'casa') {
     const parede = VAGAS[nivel] ?? [];
-    let i = pula;
-    const pendura = (w: number, h: number, g: (o: Quadro) => void, solto = false): void => { const v = parede[i++]; if (!v) return; if (solto) { const o = new Quadro(w, h); g(o); q.colar(o, v[0], v[1]); } else m.objeto(q, v[0], v[1], w, h, g); };
-    naParedeDaInfancia(modelos, pendura, tintaVelha(nivel));
+    const dela = pecasDaParede(modelos, tintaVelha(nivel));
+    const cheios = new Set<number>(pula && !dela.length ? [0] : []);
+    const noPrego = (i: number, w: number, h: number, g: (o: Quadro) => void, solto = false): void => { const v = parede[i]; if (!v) return; cheios.add(i); if (solto) { const o = new Quadro(w, h); g(o); q.colar(o, v[0], v[1]); } else m.objeto(q, v[0], v[1], w, h, g); };
+    const pendura = (w: number, h: number, g: (o: Quadro) => void): void => { const i = parede.findIndex((_, k) => !cheios.has(k)); if (i >= 0) noPrego(i, w, h, g); };
     noTapete(q, modelos);
-    // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa.
-    for (const foto of fotos.slice(0, parede.length > 3 ? 2 : 1)) pendura(18, 18, (o) => { o.ret(0, 0, 18, 18, 12); o.ret(1, 1, 16, 16, 19); o.ret(2, 2, 14, 14, 27); o.colar(foto, 2, 2, false); });
-    // O que as escolhas penduraram, da mais nova para trás, enquanto houver prego.
-    for (const k of [...modelos].filter((x) => x.startsWith('mural:')).reverse()) { const p = pecaDoMural(k.slice(6)); if (p) pendura(p.w, p.h, p.d); }
+    // Cada coisa da infância tem o seu prego, na ordem em que chegou, e fica nele. Só quando falta prego a mais nova cobre a mais antiga.
+    const cada = new Map<number, NaParede>();
+    dela.forEach((x, n) => cada.set(n % Math.max(1, parede.length), x));
+    for (const [n, x] of cada) noPrego(n, x.w, x.h, x.g, x.solto);
+    // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa. Na infância ele mora no último prego, para não mudar de lugar.
+    const retrato = (foto: Quadro) => (o: Quadro): void => { o.ret(0, 0, 18, 18, 12); o.ret(1, 1, 16, 16, 19); o.ret(2, 2, 14, 14, 27); o.colar(foto, 2, 2, false); };
+    if (modelos.has('jovem')) { const f = fotos[0]; if (f && !cheios.has(parede.length - 1)) noPrego(parede.length - 1, 18, 18, retrato(f)); }
+    else for (const foto of fotos.slice(0, parede.length > 3 ? 2 : 1)) pendura(18, 18, retrato(foto));
     if (modelos.has('formado')) pendura(18, 13, (o) => { o.ret(0, 0, 18, 13, 12); o.ret(2, 2, 14, 9, 6); o.ret(4, 4, 10, 1, 3); o.ret(4, 6, 7, 1, 3); o.elipse(13, 8, 1, 1, 16); });
     if (modelos.has('arte')) pendura(18, 15, (o) => { o.ret(0, 0, 18, 15, 19); o.ret(2, 2, 14, 11, 25); o.elipse(6, 6, 2, 2, 20); o.linha(2, 11, 8, 7, 16); o.linha(8, 7, 15, 12, 29); });
     if (modelos.has('medalhista') || modelos.has('campea_do_carnaval')) pendura(12, 16, (o) => { o.ret(2, 0, 8, 7, 19); o.ret(0, 1, 2, 4, 18); o.ret(10, 1, 2, 4, 18); o.ret(5, 7, 2, 5, 18); o.ret(2, 12, 8, 4, 12); });

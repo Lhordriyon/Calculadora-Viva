@@ -43,7 +43,7 @@ const estuda: Record<Curso, (q: Quadro, e: Encenada) => Toque[]> = {
 export const curso = (quais: readonly [Curso, Curso, Curso, Curso]): Cenario => (q, e) => {
   if (e.quando === 'depois') return estuda[quais[e.escolha] ?? quais[0]](q, e);
   const { t } = e; sala(q, e, 0); const qual = (t >> 3) % 4; const par = adulto(e); const vo = e.quem('avo') ?? e.quem('irmao') ?? alguem('vizinha curiosa', 60, true, 'florido');
-  tela(q, 63, 66, quais, qual); q.ret(94, 108, 12, 10, 3);
+  tela(q, 63, 74, quais, qual); q.ret(94, 116, 12, 4, 3);
   const jp = gente(q, par.ap, { lado: 1, bracos: [[-20, 30], [88, 92 - balanco(t, 2) * 6]], rosto: { vira: 2, olha: 1, expr: 'sorriso', fala: t % 7 < 3 } }, 44, 146); const jv = gente(q, vo, { lado: -1, bracos: [[-92, -96 + balanco(t, 3) * 6], [20, 40]], rosto: { vira: -2, olha: 1, expr: 'serio', fala: t % 9 < 4 } }, 158, 146);
   mesinha(q, 62, 124, 78); const j = naCadeira(q, e.eu, 100, 158, { bracos: [[-50, -140], [40, 130]], rosto: { vira: qual % 2 ? 1 : -1, olha: 1, expr: 'vergonha' } }, 18); gota(q, j.cabeca[0] + 13, j.cabeca[1] - 6, t);
   return [toque(par.papel, 44, 146, jp, 'Esse! Esse aí tem concurso.'), toque('avo', 158, 146, jv, 'E o que dá casa própria, qual é?'), toque('eu', 100, 158, j, '(Uma linha. A vida inteira numa linha.)')];

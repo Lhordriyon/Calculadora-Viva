@@ -118,10 +118,18 @@ export function estadoDe(vida: EstadoVida, en: Entidade): Estado {
 
 /** O corte de cada idade (até 6, até 12, até 18): menina de cuia ou de cabelo raspado lia como menino, e ninguém atravessa a infância com o mesmo penteado. */
 const DE_MENINA: Readonly<Record<number, readonly [number, number, number]>> = { 4: [12, 5, 13], 5: [5, 8, 6], 6: [12, 6, 6], 7: [8, 7, 7], 8: [8, 8, 7], 9: [9, 8, 9], 10: [9, 11, 11], 11: [9, 11, 11], 12: [12, 12, 13], 13: [5, 13, 13] };
-const DE_MENINO: Readonly<Record<number, readonly [number, number, number]>> = { 0: [1, 1, 1], 1: [1, 1, 3], 2: [4, 2, 2], 3: [4, 3, 14], 4: [4, 4, 2], 13: [4, 10, 10] };
+const DE_MENINO: Readonly<Record<number, readonly [number, number, number]>> = { 0: [1, 1, 1], 1: [1, 1, 3], 2: [4, 2, 2], 3: [4, 3, 2], 4: [4, 4, 2], 13: [4, 10, 10], 14: [2, 4, 3] };
 function corteDaIdade(cabelo: number, mulher: boolean, idade: number): number {
   return idade < 19 ? ((mulher ? DE_MENINA : DE_MENINO)[cabelo]?.[idade < 7 ? 0 : idade < 13 ? 1 : 2] ?? cabelo) : cabelo;
 }
+
+/** Quem raspou a cabeça em casa fica raspado até o barbeiro ver: o cabelo não volta de uma cena para a outra. */
+const raspado = (vida: EstadoVida): boolean => {
+  const anos = vida.vistos['cortar_o_proprio_cabelo'];
+  if (!anos?.length || (vida.vistos['o_barbeiro_percebeu']?.length ?? 0) > 0) return false;
+  const h = vida.historico.findLast((x) => x.ref === 'cortar_o_proprio_cabelo' && x.escolha);
+  return h?.escolha?.indice === 1 && vida.idade - h.idade < 3;
+};
 
 /** A pessoa como ela está hoje: o rosto de nascença, a idade, o cabelo que embranquece, a roupa e o estado. */
 export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa = true): Aparencia {
@@ -144,7 +152,7 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
     corCabelo,
     ...(fios ? { fios } : {}),
     // Sem barba, homem de cabelo até o ombro lia como mulher neste tamanho: o corte comprido vem com ela.
-    cabelo: calvo ? 0 : !t.mulher && t.cabelo === 13 && idade >= 19 && !t.barba ? 10 : corteDaIdade(t.cabelo, t.mulher, idade),
+    cabelo: id === 'eu' && raspado(vida) ? 1 : calvo ? 0 : !t.mulher && t.cabelo === 13 && idade >= 19 && !t.barba ? 10 : corteDaIdade(t.cabelo, t.mulher, idade),
     barba: idade < 19 ? 0 : t.barba,
     // Quem joga só ganha os óculos aos 13: antes disso, os óculos do recreio são os do amigo, e ele não os tira mais.
     oculos: t.oculos ? idade > (id === 'eu' ? 12 : 7) : (id === 'amigo' && Boolean(vida.vistos['bullying_recreio#amigo'] ?? vida.vistos['bullying_recreio'])) || (idade > 46 && sorte(chave, 'oc') < 0.5),

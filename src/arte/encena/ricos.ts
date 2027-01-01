@@ -69,7 +69,7 @@ export const etiquetaReal: Cenario = (q, e) => {
   const p = balanco(t, 1); const bx = 92 + Math.round(Math.sin(t / 6) * 22);
   const jf = gente(q, filho(e), { lado: -1, pernas: [[-30 * p, 10], [30 * p, 10]], bracos: [[-60, -80], [50, 70]], rosto: { vira: -2, olha: 0, expr: 'riso' } }, 128, 150);
   const g = gente(q, alguem('seguranca um', 38, false, 'terno'), { lado: 1, tronco: 16, pernas: [[34 * p, 20], [-34 * p, 20]], bracos: [[60, 90], [80, 96]], rosto: { vira: 3, olha: 0, expr: 'susto' } }, 30 + (t % 8 < 4 ? 2 : 0), 148); gota(q, g.cabeca[0] - 13, g.cabeca[1] - 6, t);
-  gente(q, alguem('seguranca dois', 46, false, 'terno'), { lado: 1, tronco: 34, pernas: [[-28 * p, 0], [28 * p, 0]], bracos: [[30, 40], [40, 50]], rosto: { vira: 2, olha: 1, expr: 'dor' } }, 172, 144);
+  gente(q, alguem('seguranca dois', 46, false, 'terno'), { lado: 1, tronco: 34, pernas: [[-28 * p, 0], [28 * p, 0]], bracos: [[30, 40], [40, 50]], rosto: { vira: 2, olha: 1, expr: 'dor' } }, 160, 140);
   const j = gente(q, e.eu, { lado: 1, pernas: [[-26, 0], [70, 10]], bracos: [[-110, -130], [90, 60]], rosto: { vira: 2, olha: 1, expr: 'riso' } }, 78, 152); q.ret(j.pes[0][0] - 1, 138, 3, 3, 16); bola(q, bx + 14, 148 - Math.abs(Math.round(Math.cos(t / 6) * 16)));
   toques.push(toque('eu', 78, 152, j, 'Passa! Passa! O segurança não sabe marcar!'), toque('', 128, 150, jf, 'Olha o carrinho do de terno!'), toque('', 30, 148, g, 'Alteza… o joelho… a agenda…'));
   return toques;
@@ -98,10 +98,10 @@ export const golDoMuro: Cenario = (q, e) => {
     ceu(q, 104, t, false); q.ret(0, 104, 200, 56, 5); q.ret(0, 104, 200, 2, 3);
     for (const x of [18, 150]) objeto(q, x, 52, 20, 94, (o) => { o.ret(0, 0, 20, 94, 20); o.ret(0, 0, 20, 6, 19); o.ret(4, 14, 12, 70, 9); });
     for (let x = 42; x < 150; x += 9) { q.ret(x, 62, 2, 82, 1); q.ret(x, 58, 2, 4, 19); } q.ret(38, 72, 112, 2, 1); q.ret(38, 128, 112, 2, 1); q.elipse(95, 88, 9, 9, 0); q.elipse(95, 88, 8, 8, 19); q.ret(90, 84, 10, 7, 16); for (const x of [90, 94, 98]) q.ret(x, 81, 2, 3, 16);
-    const jg = gente(q, { ...alguem('guarda do portao', 41, false, 'policia') }, { bracos: [[-14, 10], [24, -40]], rosto: { vira: -2, olha: 1, expr: 'serio', fala: t % 10 < 4 } }, 156, 152); const [gx, gy] = [jg.cabeca[0], jg.cabeca[1]]; q.ret(gx - 10, gy - 22, 20, 12, 0); q.ret(gx - 9, gy - 21, 18, 10, 1); q.ret(gx - 9, gy - 13, 18, 2, 19);
+    const jg = gente(q, { ...alguem('guarda do portao', 41, false, 'policia') }, { bracos: [[-14, 10], [24, -40]], rosto: { vira: -2, olha: 1, expr: 'serio', fala: t % 10 < 4 } }, 152, 152); const [gx, gy] = [jg.cabeca[0], jg.cabeca[1]]; q.ret(gx - 10, gy - 22, 20, 12, 0); q.ret(gx - 9, gy - 21, 18, 10, 1); q.ret(gx - 9, gy - 13, 18, 2, 19);
     const ja = gente(q, am, { bracos: [[-50, 60], [60, 130]], rosto: { vira: 2, olha: -1, expr: 'riso', fala: t % 10 > 5 } }, 108, 153); bola(q, ja.maos[0][0] - 1, ja.maos[0][1] - 3);
     const j = gente(q, e.eu, { bracos: [[-120, -150], [30, 40]], rosto: { vira: 2, olha: 0, expr: 'riso' } }, 56, 153);
-    toques.push(toque('eu', 56, 153, j, 'É comigo! O assunto é comigo!'), toque('', 108, 153, ja, 'Assunto: falta um.'), toque('', 156, 152, jg, 'Audiência só com requerimento. De chuteira, não.'));
+    toques.push(toque('eu', 56, 153, j, 'É comigo! O assunto é comigo!'), toque('', 108, 153, ja, 'Assunto: falta um.'), toque('', 152, 152, jg, 'Audiência só com requerimento. De chuteira, não.'));
     return toques;
   }
   if (e.escolha === 0) {

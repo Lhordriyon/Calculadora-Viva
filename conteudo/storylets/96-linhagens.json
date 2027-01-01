@@ -11,7 +11,7 @@
         "texto": "Prestar atenção na aula",
         "resumo": "decorou a etiqueta do Palácio",
         "resultado": {
-          "texto": "Aos sete, você sabia cumprimentar embaixador em quatro línguas. Aos oito, ainda não sabia andar de bicicleta.",
+          "texto": "Em um ano, você cumprimentava embaixador em quatro línguas. A bicicleta passou o ano encostada no corredor.",
           "efeitos": { "inteligencia": 3, "felicidade": -2, "eu.influencia": 2, "agendar": [{ "evento": "o_garfo_do_jantar", "em": [4, 6] }] }
         }
       },

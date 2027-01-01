@@ -749,7 +749,10 @@ button {
 /* A notícia de casa: fica logo abaixo do nome e dos botões, e quem falou continua à vista. */
 .balao.noticia {
   top: 54px;
+  right: 8px;
   bottom: auto !important;
+  left: 88px;
+  margin: 0;
   padding: 3px 9px;
 }
 

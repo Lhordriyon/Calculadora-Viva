@@ -191,9 +191,9 @@ export const contaramDoRadio: Cenario = (q, e) => {
   if (e.quando === 'antes') {
     const n = Math.min(3, 1 + Math.floor(t / 10)); for (let i = 0; i < n; i++) lencol(q, 66 + i * 38, 35, t + i * 9, [28, 20, 6][i]!, 68, 50 - i * 2);
     
-    const jv = gente(q, vo, { lado: 0, bracos: [[-120, -160], [120, 160]], rosto: { vira: -2, olha: t % 36 < 20 ? 0 : 1, expr: 'serio', pisca: t % 30 < 2 } }, 46 + n * 38, 150); samambaia(q, 170, 157, t); q.ret(177, 146, 3, 3, 19); if (t % 16 < 6) { q.ret(178, 141, 1, 3, 20); q.ret(177, 142, 3, 1, 20); }
+    const jv = gente(q, vo, { lado: 0, bracos: [[-120, -160], [120, 160]], rosto: { vira: -2, olha: t % 36 < 20 ? 0 : 1, expr: 'serio', pisca: t % 30 < 2 } }, 42 + n * 37, 150); samambaia(q, 172, 157, t); q.ret(177, 146, 3, 3, 19); if (t % 16 < 6) { q.ret(178, 141, 1, 3, 20); q.ret(177, 142, 3, 1, 20); }
     const j = gente(q, e.eu, { lado: 1, bracos: [[30, 80], [50, 90]], rosto: { vira: t % 36 < 20 ? 3 : -2, olha: -1, expr: 'vergonha' } }, 44, 152); objeto(q, 34, 126, 30, 16, (o) => { o.ret(0, 4, 30, 12, 11); o.ret(0, 7, 30, 1, 12); o.ret(0, 11, 30, 1, 12); o.ret(3, 0, 24, 5, 6); }); gota(q, j.cabeca[0] + 13, j.cabeca[1] - 6, t);
-    toques.push(toque('avo', 46 + n * 38, 150, jv, '…'), toque('eu', 44, 152, j, '(Três lençóis. Nenhuma palavra.)'), { x: 154, y: 130, w: 30, h: 30, fala: 'A samambaia também sabe.' }); return toques;
+    toques.push(toque('avo', 42 + n * 37, 150, jv, '…'), toque('eu', 44, 152, j, '(Três lençóis. Nenhuma palavra.)'), { x: 154, y: 130, w: 30, h: 30, fala: 'A samambaia também sabe.' }); return toques;
   }
   if (e.escolha === 0) {
     lencol(q, 146, 44, t, 6, 68, 44); mesaDe(q, 88, 134, 56); radio(q, 112, 116, t > 14, t);

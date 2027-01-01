@@ -262,6 +262,21 @@ function escurece(q: Quadro, cx: number, cy: number, r: number): void {
   for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) { const d = Math.hypot(x - cx, (y - cy) * 1.15); if (d < r || (d < r + 7 && (x + y) % 2 === 0)) continue; const i = y * q.w + x; const c = q.p[i]!; q.p[i] = SOMBRA[c] ?? c; if (d > r + 26) q.p[i] = SOMBRA[q.p[i]!] ?? q.p[i]!; }
 }
 const vela = (q: Quadro, x: number, y: number, t: number): void => { q.ret(x - 3, y - 2, 7, 2, 4); q.ret(x - 1, y - 11, 3, 9, 6); q.px(x + 2, y - 8, 5); const f = t % 4 > 1 ? 1 : 0; q.ret(x - 1 + f, y - 17, 2, 5, 18); q.ret(x - 1, y - 15, 3, 3, 19); q.px(x, y - 14, 20); };
+/** Faltou luz no sábado: a mesa, a vela e o baralho (ou só a conversa), com o resto da casa no escuro. */
+export const noEscuro: Cenario = (q, e) => {
+  const { t } = e; const cartas = /baralho/.test(e.texto ?? '');
+  const ap = e.ator ? e.quem(e.ator) : undefined; const par = ap ? { papel: e.ator!, ap } : adulto(e);
+  sala(q, e, 0);
+  const jp = naCadeira(q, par.ap, 138, 148, { bracos: [[-64, cartas ? -120 : -70], [60, 110]], rosto: { vira: -2, olha: cartas && t % 30 < 16 ? 1 : 0, expr: t % 30 < 16 ? 'serio' : 'riso', fala: t % 12 < 6 } }, 15);
+  const j = naCadeira(q, e.eu, 66, 148, { bracos: [[-60, -110], [60, cartas ? 120 : 70]], rosto: { vira: 2, olha: cartas && t % 30 > 18 ? 1 : 0, expr: 'riso', fala: t % 12 > 7 } });
+  mesaLonga(q, 42, 130, 118);
+  if (cartas) {
+    for (const [m, lado] of [[j.maos[1], 1], [jp.maos[0], -1]] as const) for (let i = 0; i < 4; i++) objeto(q, Math.round(m[0]) - 6 + i * 3 * lado, Math.round(m[1]) - 9 + Math.abs(i - 1), 7, 10, (o) => { o.ret(0, 0, 7, 10, 6); o.ret(1, 1, 5, 8, 16); });
+    for (let i = 0; i < 3; i++) { q.ret(92 + i * 7, 127 - i, 9, 3, 0); q.ret(93 + i * 7, 127 - i, 7, 2, 6); q.px(96 + i * 7, 127 - i, i % 2 ? 1 : 16); }
+  }
+  vela(q, 120, 130, t); escurece(q, 104, 110, 50 + (t % 5 === 0 ? 1 : 0));
+  return [toque('eu', 66, 148, j, cartas ? 'Bati! …Espera, isso é um seis ou um nove?' : 'Dá para ouvir até a geladeira pensando.'), toque(par.papel, 138, 148, jp, cartas ? 'No escuro, tudo é coringa.' : 'Quando eu era criança, era assim toda noite.'), { x: 112, y: 108, w: 16, h: 22, fala: 'Fff… quase apagou.' }];
+};
 /** Cortaram a luz: o elefante na parede, as três moedas ou o fio do poste. */
 export const noiteDaVela: Cenario = (q, e) => {
   const { t } = e;
