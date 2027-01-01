@@ -94,7 +94,8 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
     const ceder = () => {
       desfazer();
       // O que se acabou de fazer é a notícia: a história de trás sai e a cena do lugar fica com a altura dela.
-      if (c.classList.contains('feito') && cena) {
+      // Na pergunta também, quando só caberiam poucas linhas: uma frase cortada no meio não conta história nenhuma.
+      if (cena && (c.classList.contains('feito') || linha.clientHeight < 8 * (texto ? parseFloat(getComputedStyle(texto).lineHeight) || 28 : 28))) {
         linha.style.setProperty('--min-vida', '0px');
         linha.classList.add('sem-historia');
         if (falta() <= 1) {

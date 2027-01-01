@@ -1,6 +1,7 @@
 [
   {
     "id": "curso_nota_alta",
+    "encenada": true,
     "idade": [17, 68],
     "peso": 90,
     "marco": true,
@@ -10,7 +11,7 @@
       "curso": "",
       "inteligencia": { "min": 75 }
     },
-    "texto": "Você tem cabeça para quase qualquer curso, e a ficha tem espaço para um. A família tem opinião sobre todos; o mercado, sobre alguns.",
+    "texto": "Você tem cabeça para quase qualquer curso. A família tem opinião sobre todos.",
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {
@@ -54,6 +55,7 @@
   },
   {
     "id": "curso_nota_media",
+    "encenada": true,
     "idade": [17, 68],
     "peso": 90,
     "marco": true,
@@ -63,7 +65,7 @@
       "curso": "",
       "inteligencia": { "min": 55.01, "max": 74.99 }
     },
-    "texto": "A nota dá para muita coisa, mas não para tudo. Na lista de cursos, cada linha é uma vida diferente.",
+    "texto": "A nota dá para muita coisa. Na lista, cada linha é uma vida diferente.",
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {
@@ -102,6 +104,7 @@
   },
   {
     "id": "curso_nota_baixa",
+    "encenada": true,
     "idade": [17, 68],
     "peso": 90,
     "marco": true,
@@ -113,11 +116,11 @@
     },
     "trechos": {
       "entrada": [
-        { "se": { "marcas": ["particular"] }, "texto": "A nota não ajudou, mas uma faculdade sempre aceita quem paga a matrícula." },
-        { "texto": "A sua nota abriu a porta da faculdade. Medicina e direito ficaram do outro lado de outra porta." }
+        { "se": { "marcas": ["particular"] }, "texto": "A nota não ajudou. A faculdade aceita quem paga a matrícula." },
+        { "texto": "A nota abriu uma porta. Medicina e direito ficaram atrás de outra." }
       ]
     },
-    "texto": "{entrada} A escolha agora é de que jeito você quer trabalhar.",
+    "texto": "{entrada}",
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {

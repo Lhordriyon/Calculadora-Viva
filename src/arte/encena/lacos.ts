@@ -180,3 +180,30 @@ export const ultimoBiscoito: Cenario = (q, e) => {
   toques.push(toque('irmao', 138, 146, ji, 'Que briga? Toma, está quente.'), toque('eu', 64, 146, j, 'Aquela. Você sabe qual.'), { x: xic - 8, y: 112, w: 18, h: 18, fala: 'Com o açúcar do jeito que você gosta.' }); return toques;
 };
 function arvoreDeNatalPequena(q: Quadro, x: number, chaoY: number, t: number): void { for (let j = 0; j < 20; j++) { const w = 1 + Math.floor((j % 10) * 0.8) + (j > 9 ? 3 : 0); q.ret(x - w, chaoY - 23 + j, w * 2, 1, j % 10 > 7 ? 21 : 22); } q.ret(x - 1, chaoY - 3, 3, 3, 12); q.ret(x - 1, chaoY - 25, 2, 2, 19); for (const [i, j] of [[-3, 8], [3, 12], [-5, 18], [5, 19], [0, 15]] as const) q.px(x + i, chaoY - 23 + j, (i + (t >> 2)) % 2 ? 16 : 19); }
+
+const lencol = (q: Quadro, x: number, w: number, t: number, c: number, y = 68, h = 62): void => { for (let i = 0; i < w; i++) { const b = Math.round(Math.sin((i + t * 1.2) / 6) * 2); q.ret(x + i, y, 1, h + b, i === 0 || i === w - 1 ? 0 : (i + b) % 9 === 0 ? 5 : c); q.px(x + i, y + h + b, 0); } q.ret(x + 3, y - 3, 2, 6, 11); q.ret(x + w - 5, y - 3, 2, 6, 11); };
+const samambaia = (q: Quadro, x: number, y: number, t: number, mexe = false): void => { const g = mexe ? balanco(t, 2) * 3 : 0; for (let k = -3; k <= 3; k++) for (let i = 0; i < 11; i++) q.ret(x + Math.round(k * i * 0.5 + g * (i / 11)), y - 9 - Math.round(Math.sin((i / 11) * 2.4) * (9 - Math.abs(k))), 2, 2, i % 3 ? 23 : 24); objeto(q, x - 8, y - 10, 16, 12, (o) => { o.ret(0, 0, 16, 4, 17); o.ret(2, 4, 12, 8, 17); o.ret(2, 4, 2, 8, 18); }); };
+const radio = (q: Quadro, x: number, y: number, comBotao: boolean, t: number): void => { objeto(q, x, y, 30, 18, (o) => { o.ret(0, 0, 30, 18, 12); o.ret(2, 2, 15, 14, 9); for (let i = 3; i < 15; i += 2) o.ret(3, i, 13, 1, 12); o.ret(19, 2, 9, 5, 20); o.ret(21 + (comBotao ? (t >> 2) % 5 : 0), 2, 1, 5, 16); o.ret(20, 9, 7, 7, 1); if (comBotao) { o.ret(21, 10, 5, 5, 19); o.ret(23, 10, 1, 3, 12); } }); q.linha(x + 4, y, x - 4, y - 14, 3); };
+
+export const contaramDoRadio: Cenario = (q, e) => {
+  const { t } = e; const toques: Toque[] = []; const vo = e.quem('ator') ?? e.quem('avo') ?? alguem('avo do varal', 68, true, 'florido');
+  ceu(q, 100, t, false, 'claro'); q.ret(0, 84, q.w, 34, 9); for (let y = 84; y < 118; y += 7) for (let x = (y % 2) * 8; x < 200; x += 16) { q.ret(x, y, 1, 7, 12); q.ret(x - 8, y + 6, 16, 1, 12); } q.ret(0, 82, q.w, 3, 11); q.ret(0, 118, q.w, 42, 22); for (let i = 0; i < 60; i++) q.ret((i * 53) % 200, 120 + ((i * 31) % 38), 1, 3, i % 2 ? 23 : 21); q.ret(0, 66, q.w, 1, 2);
+  if (e.quando === 'antes') {
+    const n = Math.min(3, 1 + Math.floor(t / 10)); for (let i = 0; i < n; i++) lencol(q, 66 + i * 38, 35, t + i * 9, [28, 20, 6][i]!, 68, 50 - i * 2);
+    
+    const jv = gente(q, vo, { lado: 0, bracos: [[-120, -160], [120, 160]], rosto: { vira: -2, olha: t % 36 < 20 ? 0 : 1, expr: 'serio', pisca: t % 30 < 2 } }, 46 + n * 38, 150); samambaia(q, 170, 157, t); q.ret(177, 146, 3, 3, 19); if (t % 16 < 6) { q.ret(178, 141, 1, 3, 20); q.ret(177, 142, 3, 1, 20); }
+    const j = gente(q, e.eu, { lado: 1, bracos: [[30, 80], [50, 90]], rosto: { vira: t % 36 < 20 ? 3 : -2, olha: -1, expr: 'vergonha' } }, 44, 152); objeto(q, 34, 126, 30, 16, (o) => { o.ret(0, 4, 30, 12, 11); o.ret(0, 7, 30, 1, 12); o.ret(0, 11, 30, 1, 12); o.ret(3, 0, 24, 5, 6); }); gota(q, j.cabeca[0] + 13, j.cabeca[1] - 6, t);
+    toques.push(toque('avo', 46 + n * 38, 150, jv, '…'), toque('eu', 44, 152, j, '(Três lençóis. Nenhuma palavra.)'), { x: 154, y: 130, w: 30, h: 30, fala: 'A samambaia também sabe.' }); return toques;
+  }
+  if (e.escolha === 0) {
+    lencol(q, 146, 44, t, 6, 68, 44); mesaDe(q, 88, 134, 56); radio(q, 112, 116, t > 14, t);
+    const jv = gente(q, vo, { lado: -1, tronco: -8, bracos: [[-40, t > 14 ? -100 : -70 - balanco(t, 2) * 20], [-30, -60]], rosto: { vira: -2, olha: 1, expr: t > 14 ? 'sorriso' : 'serio' } }, 158, 152); if (t <= 14) { q.ret(jv.maos[0][0] - 3, jv.maos[0][1] - 2, 4, 4, 19); }
+    const k = entre(t, 0, 10); const j = gente(q, e.eu, { lado: 1, bracos: [[10, 20], [60, 70]], rosto: { vira: 3, olha: 1 - k > 0.5 ? 1 : 0, expr: t > 14 ? 'riso' : 'vergonha' } }, 64, 152); for (const i of [0, 1, 2]) q.px(j.maos[1][0] - i * 2, j.maos[1][1] + 2 + i, 12); samambaia(q, 26, 150, t, t < 8);
+    if (t > 14) for (const i of [0, 1, 2]) { const s = (t + i * 7) % 21; const x = 126 + i * 9 - 9 + Math.round(Math.sin((s + i) / 3) * 2); const y = 112 - s * 2; if (y > 58) { q.ret(x, y, 3, 3, [16, 26, 30][i]!); q.ret(x + 3, y - 6, 1, 8, [16, 26, 30][i]!); } }
+    toques.push(toque('avo', 158, 152, jv, 'Rádio se conserta.'), toque('eu', 64, 152, j, 'E o resto?'), { x: 110, y: 112, w: 34, h: 22, fala: 'Trrr… "…e agora, para quem ama…" Pegou!' }); return toques;
+  }
+  for (const [i, c] of [[0, 28], [1, 20], [2, 6]] as const) lencol(q, 8 + i * 62, 56, t + i * 8, c, 68, 42);
+  const jv = gente(q, vo, { lado: -1, bracos: [[-78, -88], [40, 20]], rosto: { vira: -3, olha: 0, expr: 'serio', fala: t % 8 < 3 } }, 124, 152); const j = gente(q, e.eu, { lado: 1, bracos: [[-10, 20], [72, 84]], rosto: { vira: 2, olha: t % 40 < 26 ? 1 : 0, expr: 'vergonha' } }, 74, 152);
+  const [mx, my] = jv.maos[0]; q.ret(mx - 5, my - 2, 7, 2, 11); q.ret(mx - 5, my + 1, 7, 2, 12); q.ret(mx - 1, my - 2, 1, 5, 3);
+  toques.push(toque('avo', 124, 152, jv, 'Quebrar, eu sei. Estou falando de esconder.'), toque('eu', 74, 152, j, '…Foi sem querer.'), { x: mx - 9, y: my - 8, w: 16, h: 16, fala: 'O último prendedor. Era para você.' }); return toques;
+};

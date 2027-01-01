@@ -4,8 +4,9 @@ import { festaEscondida, festaTema, noiteDaVela, radioDaAvo, sonho } from './enc
 import { brigaEmCasa, brigaIrmao, historiasOuTelas, lutoCedo, peitoChiando, separacao } from './encena/entreNos.ts';
 import { bullying, esporte, primeiroPalco } from './encena/tentativas.ts';
 import { asma, crescer, leuAntes, naoPara, ouvido, surto } from './encena/escola.ts';
-import { babaFoi, doisNatais, irmaoViu, maeTrabalha, peneira, receitaDaVo, ultimoBiscoito } from './encena/lacos.ts';
+import { babaFoi, contaramDoRadio, doisNatais, irmaoViu, maeTrabalha, peneira, receitaDaVo, ultimoBiscoito } from './encena/lacos.ts';
 import { boletimVolta, marquinha, pressao, vizinha } from './encena/respostas.ts';
+import { curso } from './encena/curso.ts';
 import { enem, namoro, paiVolta } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
 import { ladeira } from './encena/ladeira.ts';
@@ -28,6 +29,9 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   a_noite_da_vela: noiteDaVela,
   o_que_voce_quer_da_vida: sonho,
   enem,
+  curso_nota_alta: curso(['medicina', 'engenharia', 'computacao', 'direito']),
+  curso_nota_media: curso(['saude', 'computacao', 'licenciatura', 'comunicacao']),
+  curso_nota_baixa: curso(['distancia', 'licenciatura', 'comunicacao', 'saude']),
   pai_ausente_volta: paiVolta,
   namoro,
   briga_com_o_irmao: brigaIrmao,
@@ -52,6 +56,7 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   vo_receita: receitaDaVo,
   o_irmao_viu: irmaoViu,
   o_ultimo_biscoito: ultimoBiscoito,
+  contaram_do_radio: contaramDoRadio,
   o_boletim_vem_a_tona: boletimVolta,
   pressao_carreira: pressao,
   a_marquinha_no_braco: marquinha,

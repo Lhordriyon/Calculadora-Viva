@@ -183,7 +183,7 @@
     ]
   },
   {
-    "id": "contaram_do_radio",
+    "id": "contaram_do_radio", "encenada": true,
     "ator": ["avo"],
     "peso": 1,
     "apenasAgendado": true,

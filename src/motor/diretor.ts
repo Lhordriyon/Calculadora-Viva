@@ -607,7 +607,8 @@ const VOLTA_CEDO = 4;
 function daInfancia(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato[] {
   if (e.idade > 17) return [];
   const comuns = candidatosDe(fila(c.eventosPorIdade[e.idade] ?? [], 'encenada', (s) => s.encenada === true && !s.marco), e, memoria, 'diretor', () => false);
-  return [...comuns, ...dePersonagens.filter((x) => x.s.encenada)].filter((x) => !lidaHaPouco(memoria, x.s.id)).map((x) => ({ ...x, saliencia: x.saliencia ** 0.3 * (x.s.condicoes?.marcas || x.s.condicoes?.algumaMarca ? VOLTA_CEDO : 1) }));
+  // A mesma briga com outro irmão, no ano seguinte, é a mesma tela: entre uma e outra passam quatro anos.
+  return [...comuns, ...dePersonagens.filter((x) => x.s.encenada)].filter((x) => !lidaHaPouco(memoria, x.s.id) && (e.vistos[x.s.id]?.at(-1) ?? -Infinity) <= e.idade - 4).map((x) => ({ ...x, saliencia: x.saliencia ** 0.3 * (x.s.condicoes?.marcas || x.s.condicoes?.algumaMarca ? VOLTA_CEDO : 1) }));
 }
 
 /** A história do ano sem a fila: o marco, a pessoa em crise, a situação dura, o sorteio. */
@@ -621,7 +622,8 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   const urgentes = dePersonagens.filter((x) => x.urgente);
   if (urgentes.length > 0) return sortearPorSaliencia(e, urgentes);
   const encenadas = daInfancia(e, c, memoria, dePersonagens);
-  if (encenadas.length > 0) return aleatorio(e.rng) < ritmoDaIdade(e) ? sortearPorSaliencia(e, encenadas) : null;
+  // Na infância, dois anos vazios seguidos não: uma em cada quatro passava três ou mais sem nada, quase sempre dos 7 aos 10.
+  if (encenadas.length > 0) return aleatorio(e.rng) < ritmoDaIdade(e) || !e.historico.some((h) => h.ano === e.ano - 1 && h.escolha !== undefined) ? sortearPorSaliencia(e, encenadas) : null;
   // 3b. A situação dura de hoje (sem trabalho, doente, devendo): depois do que tem data, antes do sorteio do ano.
   //     A vez é de quem ainda não leu: a cena de uma das últimas vidas volta pelo sorteio, com o peso da memória.
   const situacao = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'heranca' || !lidaHaPouco(memoria, x.s.id));
