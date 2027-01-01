@@ -44,7 +44,7 @@ export const gelatinaDoQuarto: Cenario = (q, e) => {
     for (let i = 0; i < 2; i++) { const k = (t + i * 10) % 20; escrever(q, jd.cabeca[0] + 12 + (k >> 1), jd.cabeca[1] - 12 - k, 'Z', 6, i ? 1 : 2); }
     const j = naCadeira(q, e.eu, 58, 151, { bracos: [[-36, 92], [50, 40]], rosto: { vira: 1, olha: 1, expr: 'foco', fala: t % 6 < 3 } }, 15);
     objeto(q, j.cabeca[0] - 11, j.cabeca[1] + 14, 22, 13, (o) => { o.ret(0, 0, 22, 13, 27); o.ret(1, 1, 20, 10, 6); o.ret(10, 0, 2, 13, 27); for (let i = 0; i < 3; i++) { o.ret(3, 3 + i * 3, 5, 1, 4); o.ret(14, 3 + i * 3, 5, 1, 4); } });
-    const vizinho = gente(q, { ...alguem('senhor da cama ao lado', 71, false, 'hospital') }, { bracos: [[-20, 110], [20, -20]], rosto: { vira: -3, olha: 1, expr: 'sorriso' } }, 166, 152, false, 9);
+    const vizinho = gente(q, { ...alguem('senhor da janela do hospital', 71, false, 'hospital') }, { bracos: [[-20, 110], [20, -20]], rosto: { vira: -3, olha: 1, expr: 'sorriso' } }, 166, 152, false, 9);
     toques.push(toque('eu', 58, 151, j, '“Hélio. Dois prótons. Não faz nada.”'), toque(quem, 112, 149, jd, 'Zzz… dois prótons…'), toque('', 166, 152, vizinho, 'E o ferro? Me disseram que eu não tenho.'));
     return toques;
   }

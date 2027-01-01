@@ -3,7 +3,7 @@ import { escrever } from '../letras.ts';
 import { chao, objeto } from '../moveis.ts';
 import { ceu } from '../fora.ts';
 import { bola } from './atos.ts';
-import { aula, banco, cad, caixa, calendario, cartaz, casa, comodo, coz, deitado, em, fala, moldura, noChao, noSofa, notas, papel, passou, pat, pratinho, qua, qui, quemE, rua, ruaDeNoite, senta, tampo, type Passo } from './kit.ts';
+import { aula, banco, cad, caixa, calendario, cartaz, casa, celular, comodo, coz, deitado, em, fala, moldura, noChao, noSofa, notas, papel, passou, pat, pratinho, qua, qui, quemE, rua, ruaDeNoite, senta, tampo, type Passo } from './kit.ts';
 import { dino } from './crescidos.ts';
 import { carteira, escolar, nuvemDePensar } from './lugares.ts';
 import { balanco, coracao, costas, gota } from './pecas.ts';
@@ -92,9 +92,12 @@ export const DEPOIS6: Record<string, Record<string, Passo>> = {
   separacao_dos_pais: {
     0: (c) => { const { q } = c; comodo(c, 28, 27, 'tabua', 9, 11); passou(c, 'DOMINGO NO PAI'); moldura(c, 128, 60, 34, 26, 28, (o) => { o.elipse(12, 13, 3, 4, 9); o.elipse(21, 15, 3, 3, 9); }); caixa(c, 106, 130, 50, 22, 10, 'FRÁGIL'); senta(c, 'pai', 130, 'da', 'vergonha', 'Comprei o cereal que você gosta. Acho.', { alto: 20 }); noChao(c, 'eu', 72, 'abraca', 'sorriso', 'É o outro. Mas eu como.'); objeto(q, 86, 126, 20, 26, (o) => { o.ret(2, 0, 14, 4, 12); o.ret(0, 3, 20, 23, 16); o.ret(3, 12, 14, 9, 15); }); c.toca(106, 130, 50, 22, 'Uma caixa da mudança. Ainda fechada.'); },
   },
+  primeiro_emprego: {
+    1: (c) => { qua(c, true); passou(c, 'ONZE DA NOITE'); noChao(c, 'eu', 76, 'le', 'sono', 'O algoritmo me deu quatro estrelas.', { roupa: 'entregador' }); celular(c.q, 76, 136, 20); for (let i = 0; i < 5; i++) { const x = 46 + i * 12; c.q.ret(x + 3, 80, 2, 8, i < 4 ? 19 : 4); c.q.ret(x, 83, 8, 2, i < 4 ? 19 : 4); c.q.ret(x + 1, 86, 2, 3, i < 4 ? 19 : 4); c.q.ret(x + 5, 86, 2, 3, i < 4 ? 19 : 4); } objeto(c.q, 124, 124, 27, 28, (o) => { o.ret(0, 0, 27, 28, 16); o.ret(0, 0, 27, 4, 17); o.ret(6, 10, 15, 9, 6); o.ret(10, 12, 7, 5, 16); }); for (let i = 0; i < 3; i++) c.q.ret(128 + i * 9, 152 + ((c.t + i * 5) % 6), 1, 2, 28); c.toca(124, 124, 27, 28, 'A bag, pingando no tapete. Tem cheiro de sete jantares.'); },
+  },
   a_carta_entregue_errado: {
-    0: (c) => { rua(c, true); passou(c, 'NA ESQUINA'); em(c, 'eu', 48, 'acena', 'sorriso', '(Não era para essa pessoa. Agora é.)', { cala: true }); const x = 112 + (c.t % 60 >> 1); em(c, 'a pessoa errada//=/camiseta', x, [[-120, -150], [120, 150]], 'riso', 'OLHOS DE JABUTICABA!', { tinta: [22, 23] }); coracao(c.q, x, 80 - (c.t % 12 >> 2)); },
-    1: (c) => { rua(c, true); banco(c, 62, 76); senta(c, 'eu', 84, 'da', 'riso', 'Podia ter dito “luz da quinta série”. Cortei.'); senta(c, 'a pessoa errada//=/camiseta', 118, 'abracae', 'riso', 'Essa parte eu teria estranhado.', { tinta: [22, 23] }); papel(c.q, 101, 128, 14, 12, 20); },
+    0: (c) => { rua(c, true); passou(c, 'NA ESQUINA'); em(c, 'eu', 48, 'acena', 'sorriso', '(Não era para essa pessoa. Agora é.)', { cala: true }); const x = 112 + (c.t % 60 >> 1); em(c, 'a pessoa errada//=/camiseta', x, [[-120, -150], [120, 150]], 'riso', 'OLHOS DE JABUTICABA!', { tinta: [30, 25] }); coracao(c.q, x, 80 - (c.t % 12 >> 2)); },
+    1: (c) => { rua(c, true); banco(c, 62, 76); senta(c, 'eu', 84, 'da', 'riso', 'Podia ter dito “luz da quinta série”. Cortei.'); senta(c, 'a pessoa errada//=/camiseta', 118, 'abracae', 'riso', 'Essa parte eu teria estranhado.', { tinta: [30, 25] }); papel(c.q, 101, 128, 14, 12, 20); },
   },
   quem_guardou_a_carta: {
     1: (c) => { qua(c, true); deitado(c, 'eu', 30, 'vergonha', '(“De alguém melhor.” Como assim, melhor?)', 26, 76); nuvemDePensar(c.q, 118, 78, 34, 17, [56, 112], () => { objeto(c.q, 104, 68, 28, 19, (o) => { o.ret(0, 0, 28, 19, 31); o.linha(0, 0, 14, 11, 16); o.linha(27, 0, 14, 11, 16); }); });},

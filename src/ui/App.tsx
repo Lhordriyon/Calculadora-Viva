@@ -201,6 +201,8 @@ export function App() {
   }, [linha, lida]);
   /** A entrada da história com cena própria que acabou de ser respondida: o desfecho se vê antes de a vida seguir. */
   const [encenada, setEncenada] = useState<number | null>(null);
+  /** A vida no fim do ato, antes de o ano virar: o topo da cena conta a renda e o país do ano em que ela aconteceu. */
+  const [noAto, setNoAto] = useState<EstadoVida | null>(null);
   const relogioDoRecado = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
     avisarSeNaoGravar(() => {
@@ -356,8 +358,11 @@ export function App() {
       agir(nova, conteudo, verbo, escolha);
       // O que a criança faz se vê na hora, antes de o ano seguinte perguntar outra coisa.
       const ato = nova.historico.find((h) => h.id >= entrada && h.tipo === 'acao');
-      setEncenada(ato && vida.idade < 18 && cenarioDe(ato.ref ?? '') ? ato.id : null);
-      if (nova.vivo && !nova.pendente && jaAgiu(nova)) avancarAno(nova, conteudo, save.memoria);
+      const emQuadro = ato !== undefined && vida.idade < 18 && Boolean(cenarioDe(ato.ref ?? ''));
+      const vira = nova.vivo && !nova.pendente && jaAgiu(nova);
+      setEncenada(emQuadro ? ato.id : null);
+      setNoAto(emQuadro && vira ? copiarVida(nova) : null);
+      if (vira) avancarAno(nova, conteudo, save.memoria);
       concluir(nova, { t: 'agir', verbo, ...(escolha ? { escolha } : {}) });
     });
   }
@@ -442,7 +447,7 @@ export function App() {
   return (
     <IrAPergunta.Provider value={vida.pendente && folha !== null && folha !== 'menu' && folha !== 'cartao' ? () => setFolha(null) : null}>
       <Cabecalho
-        vida={visao}
+        vida={emCena && noAto?.semente === vida.semente ? noAto : visao}
         aoAbrirFamilia={() => setFolha('familia')}
         aoAbrirCarreira={() => setFolha('carreira')}
         aoAbrirDinheiro={() => setFolha('dinheiro')}

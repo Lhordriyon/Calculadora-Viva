@@ -47,7 +47,7 @@ export const DEPOIS2: Record<string, Record<string, Passo>> = {
     2: (c) => { coz(c); senta(c, 'eu', 66, 'frente', 'sorriso', 'O dela era mais forte.', { alto: 18 }); senta(c, 'mae', 134, 'boca', 'sorriso', 'O dela acordava a rua.', { alto: 18 }); mesaCheia(c); cafe(c.q, 80, c.t); cafe(c.q, 100, c.t); cafe(c.q, 120, c.t); c.toca(92, 106, 16, 18, 'A terceira xícara. Ninguém combinou.'); },
   },
   a_gelatina_do_quarto: {
-    0: (c) => { hospital(c); deitado(c, 'ator', 30, 'sono', 'Zzz… hélio…', 28, 70); senta(c, 'eu', 112, 'le', 'foco', '“Ferro. Número vinte e seis. Está no sangue e no portão.”'); livro(c.q, 112, 124, 26); em(c, 'senhor da cama ao lado/71/m/hospital', 152, 'acenae', 'riso', 'Agora pula para o ouro!'); cartaz(c, 130, 62, ['FE  26'], 16, 20, -1, 2); },
+    0: (c) => { hospital(c); deitado(c, 'ator', 30, 'sono', 'Zzz… hélio…', 28, 70); senta(c, 'eu', 112, 'le', 'foco', '“Ferro. Número vinte e seis. Está no sangue e no portão.”'); livro(c.q, 112, 124, 26); em(c, 'senhor da janela do hospital/71/m/hospital', 152, 'acenae', 'riso', 'Agora pula para o ouro!'); cartaz(c, 130, 62, ['FE  26'], 16, 20, -1, 2); },
     1: (c) => { hospital(c); const a = senta(c, 'ator', 62, 'cabeca', 'riso', 'A sua cara! A SUA CARA!'); const b = senta(c, 'eu', 98, 'rosto', 'riso', 'Tem gosto de copo!'); verde(c, a, 2); verde(c, b, 2); corre(c, 'enfermeira do 204/36/f/jaleco', 148, -1, 'susto', 'O que foi?! O que APITOU?!'); fala(c, 130, 64, 'PI-PI-PI!', 16); },
     2: (c) => { rua(c, true); em(c, 'eu', 74, 'solto', 'vergonha', 'Cento e doze. Cento e doze gotas.'); nuvemDePensar(c.q, 124, 78, 30, 14, [84, 108], () => { c.q.ret(119, 66, 10, 13, 28); c.q.ret(121, 64, 6, 2, 3); c.q.ret(124, 79, 1, 6, 3); c.q.ret(123, 84 + (c.t % 8), 2, 3, 27); }); },
   },
