@@ -3354,7 +3354,6 @@ button {
 
 .agir .rumo .ico {
   flex: none;
-  color: var(--destaque-forte);
 }
 
 .agir .rumo.fechado b,
@@ -3373,7 +3372,7 @@ button {
   min-height: 64px;
   padding: 10px 8px 10px 10px;
   border: 1px solid var(--borda);
-  border-left: 4px solid var(--cor-do-jeito, var(--destaque));
+  border-left: 4px solid var(--cor-do-jeito, var(--borda));
   border-radius: var(--canto);
   background: var(--superficie-2);
   color: var(--texto);
@@ -3421,8 +3420,13 @@ button {
 
 .cartao-evento.feito .escolhida {
   margin: 0 0 6px;
-  color: var(--destaque-forte);
   font-weight: 700;
+}
+
+/* O ouro de texto de quem não tem mais nada a pintar: uma regra só, para o ouro continuar raro na folha de estilo. */
+.agir .rumo .ico,
+.cartao-evento.feito .escolhida {
+  color: var(--destaque-forte);
 }
 
 .cartao-evento.feito .chips {
