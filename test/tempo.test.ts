@@ -7,7 +7,7 @@ import { eraDe } from '../src/motor/eras.ts';
 import { GOVERNO_E_IMIGRANTE, NOTICIA_DA_FASE } from '../src/motor/la-fora.ts';
 import { conferirEstado } from '../src/motor/invariantes.ts';
 import { SERVICO } from '../src/motor/nacoes.ts';
-import { desdeQuando, doTempo, falarComoNaEpoca, HOJE } from '../src/motor/tempo.ts';
+import { anoDaPeca, desdeQuando, doTempo, falarComoNaEpoca, HOJE } from '../src/motor/tempo.ts';
 import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 const c = carregarConteudo();
@@ -34,6 +34,21 @@ describe('Cada coisa tem o seu ano', () => {
     }
   });
 
+  it('o casal de 1850 não janta olhando o celular nem espera o sinal abrir (o que a lista não conhecia)', () => {
+    // A lei só barra o que está na lista: estas passavam por não estarem nela (o namoro que esfria, relatado em 1854).
+    const MODERNO = /celular|o sinal abriu|contas? de luz|fi(?:m|ns) de semana|ligou para|ligar para|ligaç(?:ão|ões)|joinha|crachá|mensage(?:m|ns)|táxi|lanchonete|cartão foi recusado/i;
+    for (const ano of [1830, 1850, 1900]) {
+      const antigo = doTempo(c, ano);
+      for (const s of [...antigo.storylets, ...antigo.linhas]) {
+        if (anoDaPeca(s) > ano) continue;
+        const achou = MODERNO.exec(JSON.stringify(s));
+        expect(achou?.[0], `${ano}: ${'id' in s ? s.id : s.texto}`).toBeUndefined();
+      }
+    }
+    const esfria = doTempo(c, 1850).porId.get('namoro_esfriou')!;
+    expect(anoDaPeca(esfria)).toBeLessThanOrEqual(1850);
+    expect(JSON.stringify(esfria)).toContain('Num domingo de chuva');
+  });
   it('de hoje em diante, o mundo é o próprio conteúdo: a lei não mexe em quem nasce agora', () => {
     expect(doTempo(c, HOJE)).toBe(c);
     expect(doTempo(doTempo(c, 1950), HOJE)).toBe(c);
