@@ -57,7 +57,7 @@ export const CONQUISTAS = [
   { id: 'conquista_querida', esfera: 'pessoal', nivel: 40, nome: 'Gente querida no bairro', frase: 'Na padaria, no almoço de domingo e no velório dos outros, todo mundo conhece e gosta.' },
   { id: 'conquista_referencia', esfera: 'pessoal', nivel: 70, nome: 'Referência na cidade', frase: 'Ninguém decide casamento, negócio ou briga sem antes ouvir o que você acha.' },
   { id: 'conquista_portas', esfera: 'pessoal', nivel: 90, nome: 'Um nome que abre portas', frase: 'Basta dizer que é da sua parte: a porta abre, o café vem e a fila some.' },
-  { id: 'conquista_voz', esfera: 'politica', nivel: 40, nome: 'Uma voz que se escuta', frase: 'Quando você fala, vereador anota e jornalista liga de volta.' },
+  { id: 'conquista_voz', esfera: 'politica', nivel: 40, nome: 'Uma voz que se escuta', frase: 'Quando você fala, vereador anota e jornalista volta para perguntar mais.' },
   { id: 'conquista_reis', esfera: 'politica', nivel: 70, nome: 'Quem faz reis', frase: 'Candidato que quer ganhar passa primeiro na sua sala.' },
   { id: 'conquista_trono', esfera: 'politica', nivel: 90, nome: 'O poder por trás do trono', frase: 'Ministro troca, governo cai, e o seu telefone continua tocando.' },
   { id: 'conquista_mercado', esfera: 'negocios', nivel: 40, nome: 'Respeito no mercado', frase: 'Banco dá crédito, fornecedor dá prazo e concorrente dá bom-dia.' },
