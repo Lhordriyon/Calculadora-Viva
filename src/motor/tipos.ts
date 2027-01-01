@@ -269,4 +269,9 @@ export interface MemoriaJogador {
   pressa?: Record<string, number>;
   /** Ações (storylets) já feitas em alguma vida: as outras aparecem como "novo". */
   acoes: Record<string, number>;
+  /**
+   * Tudo o que este aparelho já mostrou, em todas as gerações e dinastias: a cena → quantas vezes (0 é a gêmea de uma
+   * cena vista). Nunca zera nem enfraquece. Sem o campo (a memória de antes), o diretor não distingue o inédito.
+   */
+  lidas?: Record<string, number>;
 }

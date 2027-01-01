@@ -24,7 +24,8 @@ import { FILHOS, ehFilho } from '../motor/constantes.ts';
 import { compactarVida, deBlocos, emBlocos, expandirVida } from './compacto.ts';
 import { CHAVE_DA_OBSERVACAO } from './formato-da-observacao.ts';
 import { VERSAO_ESTADO } from '../motor/tipos.ts';
-import { novaMemoria } from '../motor/memoria.ts';
+import { catalogoAntigo, novaMemoria } from '../motor/memoria.ts';
+import { reguaDeQuemJaJogava, type Regua } from '../motor/novidade.ts';
 
 export const CHAVE_SAVE = 'trajetoria';
 /** A cópia do último save que abriu bem. */
@@ -41,6 +42,8 @@ export interface Save {
   aviso?: string;
   /** A vida em andamento como comandos (caminho.ts): o começo, a memória do começo e o que quem joga fez. */
   gravacao?: Gravacao;
+  /** A régua do que é novo (novidade.ts): o tempo lido neste aparelho e quanto dele era situação nova. Nunca zera. */
+  regua?: Regua;
 }
 
 export const AVISO_SAVE_ANTIGO =
@@ -166,9 +169,10 @@ const Vida = z.object({
 });
 
 /** A memória da versão 1 não tinha `acoes`: lê as duas. */
-const Memoria = z.object({ vidas: z.number(), recencia: Numeros, acoes: z.optional(Numeros), pressa: z.optional(Numeros) });
+const Memoria = z.object({ vidas: z.number(), recencia: Numeros, acoes: z.optional(Numeros), pressa: z.optional(Numeros), lidas: z.optional(Numeros) });
+const EsquemaRegua = z.object({ boas: z.number(), lidos: z.number(), fichas: z.string(), vida: z.string(), ate: z.number(), nesta: z.array(z.string()) });
 /** A memória lida, com o que os saves de antes não tinham. */
-const comoMemoria = (m: z.infer<typeof Memoria>): MemoriaJogador => ({ vidas: m.vidas, recencia: m.recencia, acoes: m.acoes ?? {}, ...(m.pressa ? { pressa: m.pressa } : {}) });
+const comoMemoria = (m: z.infer<typeof Memoria>): MemoriaJogador => ({ vidas: m.vidas, recencia: m.recencia, acoes: m.acoes ?? {}, ...(m.pressa ? { pressa: m.pressa } : {}), ...(m.lidas ? { lidas: m.lidas } : {}) });
 
 const EsquemaSave = z.object({
   versao: z.number(),
@@ -176,6 +180,7 @@ const EsquemaSave = z.object({
   memoria: z.unknown(),
   vidas: z.optional(z.number()),
   gravacao: z.optional(z.unknown()),
+  regua: z.optional(z.unknown()),
 });
 
 /** A gravação da vida (caminho.ts): o começo no esquema da vida, a memória e os comandos (o resto de cada um fica). */
@@ -186,7 +191,9 @@ const EsquemaGravacao = z.object({
 });
 
 /** A gravação que não abre (ou que é de outra vida) só tira o caminho não tomado: a vida e a memória seguem. */
-function lerGravacao(bruta: unknown): Gravacao | undefined {
+const MESMA_MEMORIA = '=';
+
+function lerGravacao(bruta: unknown, doSave: unknown): Gravacao | undefined {
   if (bruta === undefined) return undefined;
   let inteira = bruta;
   try {
@@ -195,6 +202,8 @@ function lerGravacao(bruta: unknown): Gravacao | undefined {
   } catch {
     return undefined;
   }
+  // Durante a vida, a memória do começo é a mesma do save: vai escrita uma vez só.
+  if ((inteira as { memoria?: unknown } | null)?.memoria === MESMA_MEMORIA) inteira = { ...(inteira as object), memoria: doSave };
   const g = EsquemaGravacao.safeParse(inteira);
   if (!g.success) return undefined;
   const inicio = Vida.safeParse(g.data.inicio);
@@ -240,8 +249,12 @@ export function lerSave(texto: string | null, conteudo: Conteudo): Save {
 function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save {
   const lida = Memoria.safeParse(casca.memoria);
   const memoria: MemoriaJogador = lida.success ? comoMemoria(lida.data) : novaMemoria();
-  const base: Save = { ...saveVazio(), memoria, vidas: casca.vidas ?? 0 };
   const tinhaVida = casca.vida !== null && casca.vida !== undefined;
+  // O save de antes do registro permanente: quem já jogou entra com o catálogo de então como visto, e o que foi
+  // escrito depois é o inédito dele. Quem nunca jogou começa com tudo por ver.
+  if (!memoria.lidas) memoria.lidas = tinhaVida || (casca.vidas ?? 0) > 0 || memoria.vidas > 0 ? catalogoAntigo(conteudo) : {};
+  const regua = EsquemaRegua.safeParse(casca.regua);
+  const base: Save = { ...saveVazio(), memoria, vidas: casca.vidas ?? 0, ...(regua.success ? { regua: regua.data } : {}) };
   if (casca.versao !== VERSAO_SAVE) return tinhaVida ? { ...base, aviso: AVISO_SAVE_ANTIGO } : base;
   if (!tinhaVida) return base;
   const vida = Vida.safeParse(expandirVida(casca.vida));
@@ -294,13 +307,19 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
   // A mesma quantidade não garante as mesmas opções: se mudaram, o cartão mostra as de agora, e nada foi cobrado.
   if (v.pendente) refazerSeMudou(v, conteudo);
   // A gravação é da mesma vida (a mesma semente e o mesmo nascimento); senão, fica de fora.
-  const gravacao = lerGravacao(casca.gravacao);
+  const gravacao = lerGravacao(casca.gravacao, casca.memoria);
   const daVida = gravacao && gravacao.inicio.semente === v.semente && gravacao.inicio.anoNascimento === v.anoNascimento;
-  return { ...base, vida: v, ...(daVida ? { gravacao } : {}) };
+  return { ...base, vida: v, ...(daVida ? { gravacao } : {}), ...(base.regua ? {} : { regua: reguaDeQuemJaJogava(v) }) };
 }
 
 export function escreverSave(save: Save): string {
-  return JSON.stringify({ versao: save.versao, vida: save.vida && compactarVida(save.vida), memoria: save.memoria, vidas: save.vidas, ...(save.gravacao ? { gravacao: { ...save.gravacao, comandos: emBlocos('comandos', save.gravacao.comandos) } } : {}) });
+  const memoria = JSON.stringify(save.memoria);
+  const gravacao = save.gravacao && {
+    ...save.gravacao,
+    ...(JSON.stringify(save.gravacao.memoria) === memoria ? { memoria: MESMA_MEMORIA } : {}),
+    comandos: emBlocos('comandos', save.gravacao.comandos),
+  };
+  return JSON.stringify({ versao: save.versao, vida: save.vida && compactarVida(save.vida), memoria: save.memoria, vidas: save.vidas, ...(gravacao ? { gravacao } : {}), ...(save.regua ? { regua: save.regua } : {}) });
 }
 
 /**

@@ -3828,3 +3828,53 @@ button {
 .perdas li.cedeu .ano {
   color: var(--ruim);
 }
+
+/* As horas boas (a régua do que é novo): uma linha no alto da linha do tempo, e os três números no menu. */
+.horas-boas {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--canto);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.horas-boas b {
+  color: var(--texto);
+}
+
+.medidor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.medidor div {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--canto);
+  background: var(--superficie);
+}
+
+.medidor dt {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.medidor dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
