@@ -22,7 +22,7 @@ import { fatorDoInedito, fatorNovidade } from './memoria.ts';
 import { motivoDoNomos } from './nomos.ts';
 import { ehVelorio, type Situacao } from './constantes.ts';
 import { AGON, ENTRE_TENTACOES, PESO_DO_PROJETO, URNA_ESPERA, VEZ_DA_SITUACAO, VEZ_DA_TENTACAO, VEZ_DA_LACUNA, ENTRE_PASSOS_DO_SONHO, VEZ_DA_URNA, VEZ_DAS_PESSOAS, VEZ_DE_QUEM_CHEGA,
-  VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO, PACIENCIA_DA_VOLTA } from './regras.ts';
+  VEZ_DO_COSTUME, VEZ_DO_OFICIO, ENTRE_OFICIOS, SEM_OFICIO_HA_MUITO, SEM_COSTUME_HA_MUITO, SEM_NEGOCIO_HA_MUITO, SEM_GENTE_HA_MUITO, PACIENCIA_DA_VOLTA } from './regras.ts';
 import { quemOcupava } from './relacoes.ts';
 import { lancar, novaEntrada } from './livro.ts';
 import { aleatorio, inteiro, sortearIndice } from './rng.ts';
@@ -404,6 +404,10 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
     const urna = candidatosDe(fila(daIdade, 'nacional', daUrnaNacional), e, memoria, 'diretor', () => true);
     if (urna.length > 0 && !e.historico.some((h) => h.ano > e.ano - URNA_ESPERA && h.ref !== undefined && URNAS.has(h.ref))) return sortearPorSaliencia(e, urna);
   }
+  // 0c. Quem está na sua vida também espera só até certo ponto: o aperto, o estudo e o palanque vinham sempre antes, e havia quem
+  //     passasse dos 16 aos 32 sem que ninguém da família ou dos amigos fizesse nada por conta própria.
+  const daGente = dePersonagens.filter((x) => !lidaHaPouco(memoria, x.s.id));
+  if (daGente.length > 0 && genteEsperando(e, c) && nadaSePerde(e, c)) return sortearPorSaliencia(e, daGente);
   // 0c'. A cena que a régua mediu como rara (`npm run pesos`: cabe em poucas vidas, e quase nunca veio) tem a vez no ano em que cabe,
   //      se o que está marcado pode esperar um ano (I-490). O peso sozinho não a trazia: ele só vale no sorteio, e ela perdia antes, na fila.
   //      A continuação do que quem joga escolheu espera por ela um ano, uma vez só, quando faz tempo que nenhuma vem (I-500): sem isso, ela barrava metade das vezes,
@@ -577,6 +581,17 @@ function mundoEsperando(e: EstadoVida, c: Conteudo, anos: number = AGON.mundoEsp
     if (h.ano < e.ano - anos) return true;
     const s = h.ref === undefined ? undefined : c.porId.get(h.ref);
     if (s && doMundo(s)) return false;
+  }
+  return false;
+}
+
+/** Faz anos demais que ninguém da sua vida agiu por conta própria numa história? */
+function genteEsperando(e: EstadoVida, c: Conteudo): boolean {
+  if (e.idade < 18 + SEM_GENTE_HA_MUITO) return false;
+  for (let i = e.historico.length - 1; i >= 0; i--) {
+    const h = e.historico[i]!;
+    if (h.ano < e.ano - SEM_GENTE_HA_MUITO) return true;
+    if (h.ref !== undefined && c.porId.get(h.ref)?.tipo === 'npc') return false;
   }
   return false;
 }

@@ -3,6 +3,7 @@
  * tem a receber, entrada por entrada; juros, pagamento, atraso, nome sujo, caducar, acordo e leilão seguem as regras de
  * dividas.ts e bens.ts, com o porquê no livro.
  */
+import { reguaDeQuemJaJogava } from '../src/motor/novidade.ts';
 import { describe, expect, it } from 'vitest';
 import { carregarConteudo } from '../scripts/disco.ts';
 import { escreverSave, lerSave, saveVazio } from '../src/jogo/salvar.ts';
@@ -272,7 +273,8 @@ describe('a dívida como contrato', () => {
     operar(e, c, { tipo: 'comprar', item: 'casa', financiar: true });
     contrairEmprestimo(e, [], 20_000, escolha(e, 'parcelou a reforma'));
     const save = { ...saveVazio(), vida: e };
-    expect(lerSave(escreverSave(save), c)).toEqual(save);
+    // Quem já jogava antes da régua ganha a dela ao abrir (novidade.ts); o resto do save é o mesmo.
+    expect(lerSave(escreverSave(save), c)).toEqual({ ...save, regua: reguaDeQuemJaJogava(e) });
     const antigo = structuredClone(e);
     for (const ct of contratosDe(antigo)) delete antigo.entidades[ct.id];
     const lido = lerSave(escreverSave({ ...saveVazio(), vida: antigo }), c).vida!;
@@ -288,6 +290,6 @@ describe('a dívida como contrato', () => {
     const save = { ...saveVazio(), vida: e };
     const lido = lerSave(escreverSave(save), c);
     expect(lido.vida!.entidades[CHEQUE_ESPECIAL]).toBeUndefined();
-    expect(lido).toEqual(save);
+    expect(lido).toEqual({ ...save, regua: reguaDeQuemJaJogava(e) });
   });
 });

@@ -3704,3 +3704,6 @@ button {
   font-size: 18px;
   font-weight: 700;
 }
+
+/* O que não se parte no meio da linha. */
+.inteiro { white-space: nowrap; }

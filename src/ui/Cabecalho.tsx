@@ -1,3 +1,4 @@
+import { dinheiroDaFamilia } from '../arte/onde.ts';
 import { useRef } from 'preact/hooks';
 import { conteudo } from '../conteudo.ts';
 import { paisDeLa } from '../motor/la-fora.ts';
@@ -51,6 +52,7 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
   const eu = vida.entidades['eu']!;
   const n = eu.n;
   const dinheiro = n['dinheiro'] ?? 0;
+  const daFamilia = dinheiroDaFamilia(vida);
   // O resto do dinheiro (investido, empresas, bens) entra no patrimônio; o detalhe fica na folha Dinheiro.
   const patrimonio = patrimonioTotal(vida);
   const divida = n['divida'] ?? 0;
@@ -132,7 +134,22 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
       {/* O dinheiro numa linha de texto que quebra: nenhum valor é cortado. Abre a folha Dinheiro. */}
       <button class="saldo" type="button" onClick={aoAbrirDinheiro}>
         <span class="item dinheiro">
-          Dinheiro <b>{dinheiroCurto(dinheiro)}</b>
+          {/* Criança tem bolso, não conta: o dinheiro da casa é o da família, e é ele que combina com o que se vê. */}
+          {vida.idade < 18 && daFamilia !== null ? (
+            <>
+              Família <b>{dinheiroCurto(Math.max(0, daFamilia))}</b>
+              {dinheiro >= 1 && (
+                <>
+                  {' '}
+                  <span class="inteiro">· seu <b>{dinheiroCurto(dinheiro)}</b></span>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              Dinheiro <b>{dinheiroCurto(dinheiro)}</b>
+            </>
+          )}
           {divida >= 1 && (
             <span class="divida">
               {' '}

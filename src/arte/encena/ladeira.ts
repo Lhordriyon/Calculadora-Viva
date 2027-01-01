@@ -8,11 +8,11 @@ import { adulto, alguem, balanco, caramelo, entre, gente, gota, toque, vai, type
 
 /** A rua inclinada: quanto o chão desce a cada ponto para a direita. */
 const QUEDA = 0.34;
-const noChao = (x: number): number => 92 + x * QUEDA;
+export const noChao = (x: number): number => 92 + x * QUEDA;
 const PLACAS = ['PADARIA', 'BANCA', 'SEU ZE', 'CHAVES', 'SALAO'];
 
 /** As casas da ladeira, uma mais baixa que a outra, passando para trás quando alguém desce. */
-function rua(q: Quadro, anda: number, t: number): void {
+export function rua(q: Quadro, anda: number, t: number): void {
   ceu(q, 160, t, false, 'claro');
   // a cidade lá embaixo, que quase não se mexe
   for (let i = 0; i < 12; i++) { const x = 96 + i * 10 - Math.round((anda / 30) % 10); const h = 10 + Math.floor(sorte(i, 'cid') * 22); q.ret(x, 92 - h + i * 2, 9, 70, i % 2 ? 27 : 4); for (let j = 3; j < h; j += 4) q.px(x + 3, 92 - h + i * 2 + j, 6); }
@@ -45,7 +45,7 @@ function rua(q: Quadro, anda: number, t: number): void {
   }
 }
 /** O carrinho de rolimã na ladeira: a tábua, o eixo de corda e as rodinhas de aço soltando faísca. */
-function tabua(q: Quadro, x: number, y: number, t: number, correndo: boolean, reto = false): void {
+export function tabua(q: Quadro, x: number, y: number, t: number, correndo: boolean, reto = false): void {
   const k = reto ? 0 : QUEDA;
   for (let i = -24; i <= 24; i++) { const yy = Math.round(y + i * k); q.ret(x + i, yy - 1, 1, 1, 0); q.ret(x + i, yy, 1, 3, i % 12 === 0 ? 12 : 18); q.ret(x + i, yy + 2, 1, 1, 11); q.ret(x + i, yy + 3, 1, 1, 0); }
   for (const i of [-17, 17]) {
@@ -54,7 +54,7 @@ function tabua(q: Quadro, x: number, y: number, t: number, correndo: boolean, re
     if (correndo) for (let f = 0; f < 4; f++) { const v = (t * 2 + f * 3 + i) % 8; q.px(x + i - 3 - v, yy + 2 - (v >> 1) + (f % 2), f % 2 ? 20 : 18); }
   }
 }
-const vento = (q: Quadro, t: number): void => { for (let i = 0; i < 9; i++) { const x = 210 - ((t * 17 + i * 41) % 250); const y = 40 + i * 12; for (let k = 0; k < 20; k++) q.px(x + k, Math.round(y + (x + k) * QUEDA * 0.6), i % 3 ? 6 : 28); } };
+export const vento = (q: Quadro, t: number): void => { for (let i = 0; i < 9; i++) { const x = 210 - ((t * 17 + i * 41) % 250); const y = 40 + i * 12; for (let k = 0; k < 20; k++) q.px(x + k, Math.round(y + (x + k) * QUEDA * 0.6), i % 3 ? 6 : 28); } };
 
 const turma = (e: Encenada): { amigo: Aparencia; outra: Aparencia; menor: Aparencia } => ({ amigo: e.quem('amigo') ?? alguem('bruninho da ladeira', 12, false, 'regata'), outra: alguem('menina da ladeira', 12, true, 'camiseta'), menor: alguem('o menor da rua', 7, false, 'gasta') });
 

@@ -5,7 +5,7 @@ import { adulto, alguem, balanco, carrinho, entre, gente, gota, grito, toque, va
 
 const CHAO = 112;
 /** O corredor do mercado: as prateleiras cheias, as etiquetas e o piso encerado. `anda` empurra tudo para o lado. */
-function corredor(q: Quadro, anda: number): void {
+export function corredor(q: Quadro, anda: number): void {
   q.ret(0, 0, q.w, CHAO, 20);
   q.ret(0, 0, q.w, 16, 5);
   for (let x = -((anda >> 1) % 50); x < q.w; x += 50) { q.ret(x + 8, 6, 30, 4, 6); q.ret(x + 8, 10, 30, 1, 20); }
@@ -69,7 +69,7 @@ function fila(q: Quadro, t: number, olham: boolean): void {
   gente(q, seu, { rosto: p(11), bracos: [[-6, -4], [30, 120]] }, 160, 124, false, 10);
   gente(q, dona, { rosto: p(7), bracos: olham ? [[-30, 150], [10, 6]] : [[-6, 0], [8, 6]] }, 183, 131, false, 10);
 }
-function chocolate(q: Quadro, x: number, y: number, mordido: boolean): void {
+export function chocolate(q: Quadro, x: number, y: number, mordido: boolean): void {
   objeto(q, x - 2, y - 8, 6, 9, (o) => { o.ret(0, 4, 6, 5, 16); o.ret(1, 6, 4, 1, 19); o.ret(0, 0, 6, 4, 13); o.px(1, 1, 11); if (mordido) { o.px(0, 0, 255); o.px(1, 0, 255); o.px(0, 1, 255); } });
 }
 /** O chocolate em volta da boca: três tons em nada, um bigode em tudo. */

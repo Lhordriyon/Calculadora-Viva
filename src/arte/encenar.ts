@@ -2,6 +2,7 @@ import { ladeira } from './encena/ladeira.ts';
 import { birra } from './encena/mercado.ts';
 import type { Cenario } from './encena/pecas.ts';
 import { caramelada } from './encena/portao.ts';
+import { dividaDaMelancia, feiraDoChinelo, listaDeNovo, patasNaCalcada, quintalDaTia, visitaETapete, vizinhaECarrinho } from './encena/retornos.ts';
 import { carameloVelho, maoNaParede, ultimaFileira } from './encena/voltas.ts';
 
 /** As histórias com cena própria: o lugar, os objetos, a pose e o rosto de antes da escolha e de cada desfecho. */
@@ -12,6 +13,13 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   a_mao_na_parede: maoNaParede,
   o_caramelo_na_porta: carameloVelho,
   a_historia_do_queixo: ultimaFileira,
+  a_lista_de_novo: listaDeNovo,
+  a_visita_e_o_tapete: visitaETapete,
+  o_quintal_da_tia: quintalDaTia,
+  as_patas_na_calcada: patasNaCalcada,
+  a_vizinha_e_o_carrinho: vizinhaECarrinho,
+  o_pe_do_chinelo: feiraDoChinelo,
+  a_divida_da_melancia: dividaDaMelancia,
 };
 /** O storylet de uma entrada do livro: a ação do menu Agir vem com o prefixo dela. */
 export const idDaRef = (ref: string | undefined): string => (ref ?? '').replace(/^jogada:/, '');

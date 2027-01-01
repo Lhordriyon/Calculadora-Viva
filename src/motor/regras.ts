@@ -637,6 +637,8 @@ export const ANOS_UNIAO = 5;
 export const ATIVIDADE_PERSONAGEM = 0.22;
 /** No ano de sorteio em que alguém da sua vida resolveu agir, a chance de a história ser dessa pessoa, e não do mundo. */
 export const VEZ_DAS_PESSOAS = 0.3;
+/** Depois destes anos adultos sem ninguém da sua vida agir, a próxima iniciativa passa na frente da situação de hoje. */
+export const SEM_GENTE_HA_MUITO = 8;
 /** No ano livre de quem tem uma profissão, a chance de a história ser do ofício, e os anos entre uma e outra. */
 export const VEZ_DO_OFICIO = 0.5;
 export const ENTRE_OFICIOS = 5;

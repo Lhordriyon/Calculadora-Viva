@@ -84,10 +84,28 @@ export function ondeAcontece(vida: EstadoVida, texto: string, id: string, palco?
   return achou ?? 'casa';
 }
 
+/** O dinheiro de quem cria: a mãe, o pai e a avó vivos. Sem ninguém, não há família para contar. */
+export function dinheiroDaFamilia(vida: EstadoVida): number | null {
+  const quem = ['mae', 'pai', 'avo'].map((p) => vida.entidades[p]).filter((p) => p && p.vivo !== false && !p.q['rompido']);
+  return quem.length ? quem.reduce((t, p) => t + (p!.n['dinheiro'] ?? 0), 0) : null;
+}
+/** Até onde o dinheiro da família vai em cada classe: a casa só muda quando ele sai muito dessa faixa. */
+const FAIXAS: readonly (readonly [number, number])[] = [[-Infinity, 4e3], [3e3, 4e4], [4e4, 2e5], [2e5, 1.1e6], [1.1e6, 5.2e6], [5.2e6, 1e8], [1e8, Infinity]];
+function classeDaFamilia(vida: EstadoVida): number {
+  const nasceu = Math.max(0, Math.min(6, Math.round(vida.entidades['eu']!.n['classe_origem'] ?? 3)));
+  const tem = dinheiroDaFamilia(vida);
+  if (tem === null) return nasceu;
+  const [de, ate] = FAIXAS[nasceu]!;
+  if (tem >= de / 4 && tem <= ate * 4) return nasceu;
+  const agora = FAIXAS.findIndex(([a, b]) => tem >= a && tem < b);
+  // Quem já vivia apertado não troca de casa por um mês ruim: aperta mais.
+  return agora < 0 || (nasceu <= 2 && agora < nasceu) ? nasceu : agora;
+}
+
 /** O nível da casa: a que se comprou, a da família na infância e a que o dinheiro aluga. */
 export function nivelDaCasa(vida: EstadoVida): number {
   const eu = vida.entidades['eu']!;
-  if (['rei', 'ditador', 'soberano', 'presidente'].includes(eu.t['cargo'] ?? '') || (eu.q['principe'] && vida.idade < 25)) return 9;
+  if (['rei', 'ditador', 'soberano', 'presidente'].includes(eu.t['cargo'] ?? '') || (eu.q['principe'] && vida.idade < 25 && (dinheiroDaFamilia(vida) ?? 1e9) > 1e7)) return 9;
   const bens = bensDe(vida);
   const tem = (m: string): boolean => bens.some((b) => b.t['item'] === m);
   const mora = bens.find((b) => b.q['moradia'])?.t['item'];
@@ -96,7 +114,7 @@ export function nivelDaCasa(vida: EstadoVida): number {
   if (comprada !== undefined) return comprada;
   const antigo = vida.ano < 1945;
   const conta = (k: number): number => (antigo && (k === 1 || k === 3 || k === 4) ? 2 : antigo && k === 6 ? 7 : k);
-  if (vida.idade < 18 || (vida.idade < 27 && !(eu.n['custo'] ?? 0))) return conta([0, 2, 3, 4, 6, 7, 8, 8][Math.max(0, Math.min(7, Math.round(eu.n['classe_origem'] ?? 3)))]!);
+  if (vida.idade < 18 || (vida.idade < 27 && !(eu.n['custo'] ?? 0))) return conta([0, 2, 3, 4, 6, 7, 8, 8][classeDaFamilia(vida)]!);
   const p = patrimonioTotal(vida);
   const r = eu.n['renda'] ?? 0;
   return conta(p > 40e6 ? 7 : p > 4e6 || r > 900000 ? 6 : r > 260000 || p > 1.2e6 ? 5 : r > 95000 || p > 250000 ? 4 : r > 45000 || p > 60000 ? 3 : r > 19000 || p > 9000 ? 1 : 0);
