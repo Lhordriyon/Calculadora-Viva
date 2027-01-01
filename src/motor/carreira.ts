@@ -7,7 +7,7 @@
  * Mudar de emprego por um storylet (a demissão, o bico) tira a carreira.
  */
 import { moraFora, nacaoOndeMora, salarioDaNacao } from './fora.ts';
-import { entradaQueDefiniu, indiceDeSalarios, viveDoProprioNegocio } from './campos.ts';
+import { entradaQueDefiniu, indiceDeSalarios, patrimonioTotal, viveDoProprioNegocio } from './campos.ts';
 import { O_QUE_APARECER, OFICIOS_POR_CONTA, PRIMEIRO_OFICIO } from './constantes.ts';
 import { influenciaPessoal } from './influencia.ts';
 import { atende } from './condicoes.ts';
@@ -18,7 +18,7 @@ import type { DefCarreira } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, lancar, novaEntrada, perder, somar } from './livro.ts';
 import { verbaDe } from './pesquisa.ts';
 import { nomeDoDiploma } from './faculdade.ts';
-import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PALCO_SEM_PADRINHO, PIRAMIDE_DA_FAMA, idadeDeSubir, tempoNoCargo } from './regras.ts';
+import { DIPLOMA_NA_AREA, fatorDoChefe, fatorDoNome, GARRA_DO_SONHO, IDADE_APOSENTADORIA, VIVE_DE_RENDA, NOME_ESFRIA, NOME_QUE_VAI_JUNTO, PIRAMIDE, PALCO_SEM_PADRINHO, PIRAMIDE_DA_FAMA, idadeDeSubir, tempoNoCargo } from './regras.ts';
 import { aleatorio, sortear, sortearIndice } from './rng.ts';
 import { formatarDinheiro } from './texto.ts';
 import type { EstadoVida, Genero, Mudanca } from './tipos.ts';
@@ -247,7 +247,9 @@ export function operarCarreira(e: EstadoVida, c: Conteudo, op: OperacaoCarreira,
   if (op.tipo === 'demitir') {
     const era = eu.t['ocupacao'] ?? '';
     largarEmprego(e, reg);
-    return { texto: `Pediu demissão${era ? ` (era ${era})` : ''}. A sensação de liberdade durou até o primeiro boleto.`, resumo: 'pediu demissão' };
+    // O boleto só assusta quem vive do salário: com fortuna, a frase é outra (a fortuna é a de `VIVE_DE_RENDA`).
+    const depois = patrimonioTotal(e) >= VIVE_DE_RENDA ? 'O salário era a menor das suas rendas, e no RH todo mundo sabia.' : 'A sensação de liberdade durou até o primeiro boleto.';
+    return { texto: `Pediu demissão${era ? ` (era ${era})` : ''}. ${depois}`, resumo: 'pediu demissão' };
   }
   const def = defCarreira(c, op.carreira)!;
   const nome = noGenero(def.nome, eu.genero);
