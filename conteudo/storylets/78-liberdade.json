@@ -195,7 +195,7 @@
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
-    "texto": "O cobrador daquele ônibus em que você pulou a catraca virou fiscal da empresa. Ele parou na sua frente no ponto, com crachá e prancheta, e demorou dois segundos para lembrar de onde conhecia a sua cara.",
+    "texto": "O cobrador daquele ônibus em que você pulou a catraca virou fiscal da empresa. Ele parou na sua frente no ponto, com quepe e prancheta, e demorou dois segundos para lembrar de onde conhecia a sua cara.",
     "resumo": "o cobrador do ônibus da catraca reconheceu quem joga anos depois",
     "escolhas": [
       {
@@ -3112,7 +3112,7 @@
         "texto": "Deixar atrasar",
         "resumo": "ficou com o nome sujo pelo financiamento de um amigo",
         "resultado": {
-          "texto": "Seis meses depois, o seu cartão foi recusado numa farmácia. A atendente falou baixo, por educação, o que deixou tudo pior.",
+          "texto": "Seis meses depois, uma farmácia se recusou a vender a prazo para você. A atendente falou baixo, por educação, o que deixou tudo pior.",
           "efeitos": {
             "felicidade": -6,
             "marcas": [
@@ -5208,14 +5208,14 @@
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
-    "texto": "A barraca daquele concurso de comer em que você subiu virou lanchonete, com parede e tudo. Na parede tem um mural dos competidores, e a sua foto está lá, de boca cheia. O dono te reconheceu da porta: tem desafio novo.",
-    "resumo": "a lanchonete do concurso de comer pôs a foto no mural e lançou outro desafio",
+    "texto": "A barraca daquele concurso de comer em que você subiu virou pastelaria, com parede e tudo. Na parede tem um mural dos competidores, e a sua foto está lá, de boca cheia. O dono te reconheceu da porta: tem desafio novo.",
+    "resumo": "a pastelaria do concurso de comer pôs a foto no mural e lançou outro desafio",
     "escolhas": [
       {
-        "texto": "Aceitar o desafio do sanduíche de um quilo",
-        "resumo": "aceitou o desafio do sanduíche gigante na lanchonete",
+        "texto": "Aceitar o desafio do pastel de um quilo",
+        "resumo": "aceitou o desafio do pastel gigante na pastelaria",
         "resultado": {
-          "texto": "Quarenta minutos. Você terminou suando, com a lanchonete inteira batendo na mesa. Não paga a conta, ganhou uma faixa e o seu nome batiza o sanduíche por um mês.",
+          "texto": "Quarenta minutos. Você terminou suando, com a pastelaria inteira batendo na mesa. Não paga a conta, ganhou uma faixa e o seu nome batiza o pastel por um mês.",
           "efeitos": {
             "felicidade": 8,
             "saude": -4,
@@ -5225,7 +5225,7 @@
       },
       {
         "texto": "Pedir uma salada, olhando o mural",
-        "resumo": "pediu uma salada na lanchonete do concurso de comer",
+        "resumo": "pediu uma salada na pastelaria do concurso de comer",
         "resultado": {
           "texto": "O dono fez cara de luto. Você comeu a salada debaixo da própria foto, rindo sozinh{o|a}. Ele trouxe um pastel \"só de enfeite\".",
           "efeitos": {
@@ -5741,7 +5741,7 @@
         "texto": "Dizer que é primo de terceiro grau",
         "resumo": "inventou um parentesco para a noiva do casamento",
         "resultado": {
-          "texto": "Ela aceitou, desconfiada. Agora você recebe mensagem de Natal de uma família inteira que não é sua, e responde a todas.",
+          "texto": "Ela aceitou, desconfiada. Agora você recebe cartão de Natal de uma família inteira que não é sua, e responde a todos.",
           "efeitos": {
             "felicidade": 5
           }
@@ -8529,7 +8529,7 @@
     "resumo": "o dono do sítio ofereceu sociedade a quem tinha cuidado do lugar",
     "escolhas": [
       {
-        "texto": "Aceitar e ir todo fim de semana",
+        "texto": "Aceitar e ir todo sábado",
         "resumo": "virou sóci{o|a} da horta do sítio",
         "resultado": {
           "texto": "Sexta à noite você sobe; domingo desce com o porta-malas cheio de couve e a alma lavada. A horta paga a gasolina e sobra para a feira. O resto do lucro não se mede em dinheiro.",
