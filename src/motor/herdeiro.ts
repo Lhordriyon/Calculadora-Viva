@@ -12,7 +12,8 @@
 import { possesDeAgora } from './pais.ts';
 import { lembradoPor } from './eco.ts';
 import { assentarHerdeiro } from './mudanca.ts';
-import { ATIVOS, CURSOS, FILHOS, IRMAOS, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
+import { ATIVOS, CURSOS, FILHOS, IRMAOS, OPOSITORES, PARCEIROS, ehFilho, type Ativo } from './constantes.ts';
+import { repartir } from './topo.ts';
 import { sobrinhosDe } from './arvore.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { abrirContas } from './moeda.ts';
@@ -581,6 +582,13 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
     const en = antiga.entidades[id];
     if (en) e.entidades[id] = recausar(copiaDe(en), abertura.id);
   }
+  // Os rivais do topo não morrem com quem eles atacavam (topo.ts): continuam com a força, a mágoa e o que guardam da família.
+  for (const id of OPOSITORES) {
+    const en = antiga.entidades[id];
+    if (en && en.vivo !== false) e.entidades[id] = recausar(copiaDe(en), abertura.id);
+  }
+  // Quem morreu sem nomear um sucessor (ou dividiu em vida) reparte os países: quem continua fica com a sua parte.
+  const partilhaDoImperio = repartir(antiga, e, c, eu.nome);
   const ondeMora = assentarHerdeiro(e, c, antiga, comoPersonagem, abertura.id, filho.de);
   // O armamento que quem governava encomendou e ainda não chegou entra na capacidade do país herdado: o livro novo não
   // tem a encomenda, e o que foi pago não se perde (guerra.ts).
@@ -813,6 +821,11 @@ export function continuarComoHerdeiro(antiga: EstadoVida, c: Conteudo): EstadoVi
   const herdouSonho = `${sonhoHerdado ? ` E deixou um sonho para você terminar: ${sonhoHerdado.objetivo}.` : ''}${domingo ? ' Os domingos continuam guardados: a lista de quem traz o quê está com você.' : ''}`;
   const memoria = lembranca && neto ? ` Ficou na família ${lembranca.objeto} da infância de ${neto.nome}.` : '';
   abertura.texto = `Você é ${eu.nome} ${e.sobrenome}, ${idade === 1 ? '1 ano' : `${idade} anos`}${oficio}${vida}. ${quem}, ${velho.nome}, morreu ${causa}. ${capitalizar(heranca)}.${memoria}${herdouSonho}${ondeMora ? ` ${ondeMora}` : ''} ${fecho}${sucessao ? ` ${sucessao}` : ''}`;
+  if (partilhaDoImperio) {
+    const p = partilhaDoImperio;
+    const com = p.com.length <= 1 ? (p.com[0] ?? 'os outros') : `${p.com.slice(0, -1).join(', ')} e ${p.com.at(-1)}`;
+    abertura.texto += ` O império foi repartido em ${p.partes} partes, porque ninguém foi nomeado para ficar com tudo: ${p.foram === 1 ? '1 país ficou' : `${p.foram} países ficaram`} com ${com}, e ${p.ficaram === 1 ? '1 ficou' : `${p.ficaram} ficaram`} com você.`;
+  }
   abertura.resumo = espolio.deixou >= 1 ? `herdou ${formatarDinheiro(espolio.deixou)} da família` : 'começou sem herança';
   // Quem está na vida nova ganha número e ocupação desde o começo dela (a identidade de pessoas).
   // Na vida nova, cada pessoa ganha número de novo (o livro antigo ficou para trás, e com ele quem ocupou cada papel).

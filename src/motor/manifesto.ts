@@ -9,7 +9,7 @@
  */
 import { PAIS_V, PESSOA_V, TEXTOS_V } from './atlas.ts';
 import { ENSAIOS, RAMO_IDS } from './fronteiras.ts';
-import { ATIVOS, CONTAS, FILHOS, PARCEIROS, POLITICAS, SETORES } from './constantes.ts';
+import { ATIVOS, CONTAS, FILHOS, PARCEIROS, POLITICAS, SETORES, OPOSITORES } from './constantes.ts';
 
 /** Os mercados de cada setor (negocio.ts › anoDosSetores): a oferta e a obra; e o nome, para quem percorre as entidades. */
 const MERCADOS = SETORES.flatMap((s) => [`setor_${s}.oferta`, `setor_${s}.obra`]);
@@ -424,6 +424,10 @@ export const LEITURAS_DO_MOTOR: LeituraMotor[] = [
     'eu.roteiro_de_pecas','eu.radio_de_madeira','eu.mapa_das_quedas','eu.ouvido_de_bancada','eu.alerta_do_bairro','eu.escuta_aberta'],
     'a linha noturna usa as listas da turma, os fornecedores e a experiência de manutenção para prever ocupação, custo, formação e falhas', true),
   ...ler(['eu.matricula_do_caio'], 'a padaria de Helena: a matrícula paga leva Caio até o fim do curso', true),
+  ...ler(['eu.sucessor_nomeado', 'eu.imperio_dividido', 'eu.disputa_aberta'], 'o topo: a sucessão resolvida não volta à mesa, e a aberta traz a disputa dos herdeiros', true),
+  ...ler(['eu.sucessor_nomeado', 'eu.imperio_dividido', 'eu.disputa_aberta'], 'a herança: quem não nomeou um sucessor reparte os países entre os herdeiros', true),
+  ...ler(de(OPOSITORES, 'humilhado').concat(de(OPOSITORES, 'acordo'), de(OPOSITORES, 'venceu')), 'o topo: o rival humilhado volta antes, o que fez acordo espera uns anos, e o que venceu vem mais forte', true),
+  ...ler(de(OPOSITORES, 'fr_forca'), 'o topo: a força do rival pesa no tamanho do que ele leva', true),
   ...ler(['empresa.fatura', 'empresa.fatura_ano', 'empresa.fatura_custo'], 'negócio: o que falta receber da encomenda entra no valor e na reserva, e a rede paga no terceiro ano', true),
   ...ler(['empresa.pais'], 'o grupo no mundo: a filial vende no mercado do país dela, com o ciclo, o imposto e as cidades de lá', true),
   ...ler(['empresa.dona'], 'societário: quem controla recebe os dividendos, decide pela empresa e conta no patrimônio de quem joga', true),
@@ -761,6 +765,13 @@ export const ETAPAS_DO_ANO = [
     le: ['*'],
     escreve: ['agenda', ...LADO_DE_LA, 'pais.fr_*', 'pais.ft_*', 'eu.fr_*', 'eu.ft_*', 'pessoa.fr_*', 'pessoa.ft_*', 'empresa.fr_*', 'empresa.caixa', 'empresa.divida', 'empresa.valor', 'empresa.concorrente', 'empresa.marca', 'fora.relacao', 'pais.aprovacao', 'pais.violencia', 'eu.popularidade', 'eu.fama', 'eu.influencia', 'eu.felicidade',
       'pessoa.dinheiro', 'pessoa.ocupacao', 'pessoa.setor', 'pessoa.vinculo', 'pessoa.saude', 'pessoa.magoa', 'pessoa.doente', 'pessoa.desempregado', 'pessoa.renda', 'pessoa.rompido', 'pessoa.sem_contato'],
+  },
+  {
+    id: 'topo',
+    nome: 'o topo: os picos do império, os seis rivais no lugar e a cena que eles, uma crise ou os herdeiros marcam para o ano',
+    // O topo mede o império inteiro (os países, a pesquisa, o patrimônio, quem está perto) para saber o que há para perder.
+    le: ['*'],
+    escreve: ['agenda', 'pais.fr_*', 'pessoa.fr_*', 'pessoa.ft_*', 'pessoa.vinculo', 'pessoa.traco', 'pessoa.trabalho', 'pessoa.ocupacao', 'pessoa.vivo', 'pessoa.nome', 'pessoa.genero', 'pessoa.nascimento'],
   },
   {
     id: 'bens',

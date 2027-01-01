@@ -246,5 +246,8 @@
   "grupo_la_fora": { "epitafio": "O grupo que construiu dava crachá em outra língua." },
   "entre_as_maiores": { "epitafio": "Construiu uma das 10 maiores empresas do país." },
   "a_maior_do_pais": { "epitafio": "Construiu a maior empresa do país." },
-  "deixou_aprendiz": { "epitafio": "Ensinou o ofício a alguém que ensinou a alguém." }
+  "deixou_aprendiz": { "epitafio": "Ensinou o ofício a alguém que ensinou a alguém." },
+  "sucessor_nomeado": {"epitafio": "Escolheu quem ia ficar com tudo, disse o nome em voz alta e aguentou o silêncio."},
+  "imperio_dividido": {"epitafio": "Dividiu em vida, com régua, o que levou a vida para juntar."},
+  "disputa_aberta": {"epitafio": "Nunca disse quem ia ficar com tudo. Os herdeiros ainda estão discutindo."}
 }

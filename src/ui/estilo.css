@@ -3649,3 +3649,180 @@ button {
   font: inherit;
   font-weight: 700;
 }
+
+/* O império (etapa 5): o painel desenhado em cima, e embaixo quem quer tirar e quem vai ficar. */
+.icone.do-topo {
+  color: var(--destaque-forte);
+}
+
+.imperio .painel-imperio {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 3px solid var(--tinta);
+}
+
+.imperio-resumo {
+  margin: 10px 0 8px;
+  font-size: 17px;
+}
+
+.imperio-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.imperio-colunas li {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--destaque);
+}
+
+.imperio-colunas li.perdeu {
+  border-left-color: var(--ruim);
+}
+
+.imperio-colunas li.vazia {
+  border-left-color: var(--borda);
+  color: var(--texto-suave);
+}
+
+.imperio-colunas .nome,
+.imperio-colunas .de {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.imperio-colunas b {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.imperio-colunas .barra,
+.rivais .forca {
+  display: block;
+  height: 6px;
+  margin-top: 4px;
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+}
+
+.imperio-colunas .barra i,
+.rivais .forca i {
+  display: block;
+  height: 100%;
+  background: var(--destaque);
+}
+
+.imperio-colunas li.perdeu .barra i,
+.rivais .forca i.forte {
+  background: var(--ruim);
+}
+
+.rivais .forca i.fraca {
+  background: var(--saude);
+}
+
+.imperio h3 {
+  margin: 20px 0 6px;
+  font-size: 18px;
+}
+
+.rivais,
+.herdeiros,
+.perdas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rivais li {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+}
+
+.rivais li.aberto {
+  border-color: var(--tinta);
+}
+
+.rival,
+.herdeiros li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.herdeiros li {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+}
+
+.rival .rosto,
+.herdeiros .rosto {
+  flex: none;
+}
+
+.rival .quem,
+.herdeiros .quem {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rival .estilo,
+.rival .quer,
+.herdeiros .estilo,
+.herdeiros .quer {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.rival .quer {
+  color: var(--ruim);
+}
+
+.rival-mais {
+  padding: 0 12px 10px;
+}
+
+.rival-mais p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+
+.perdas li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--borda);
+  font-size: 15px;
+}
+
+.perdas .ano {
+  flex: none;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.perdas li.cedeu .ano {
+  color: var(--ruim);
+}

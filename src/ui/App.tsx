@@ -31,6 +31,8 @@ import { Agir } from './Agir.tsx';
 import { Folha, IrAPergunta } from './Folha.tsx';
 import { Graficos } from './Graficos.tsx';
 import { Mapa } from './Mapa.tsx';
+import { Imperio } from './Imperio.tsx';
+import { noTopo } from '../motor/topo.ts';
 import { Novidades, novidadesPorVer, viuNovidades } from './Novidades.tsx';
 import { Pais } from './Pais.tsx';
 import { Projetos } from './Projetos.tsx';
@@ -77,7 +79,7 @@ const endereco = (() => {
   }
 })();
 
-type Folha = 'agir' | 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | 'novidades' | null;
+type Folha = 'agir' | 'cartao' | 'menu' | 'familia' | 'dinheiro' | 'carreira' | 'pais' | 'planos' | 'horizontes' | 'expansao' | 'empresas' | 'graficos' | 'mapa' | 'novidades' | 'imperio' | null;
 
 export function App() {
   const [save, setSave] = useState<Save>(() => carregar(conteudo));
@@ -398,6 +400,7 @@ export function App() {
         aoAbrirDinheiro={() => setFolha('dinheiro')}
         aoAbrirPais={() => setFolha('pais')}
         aoAbrirMenu={() => setFolha('menu')}
+        aoAbrirImperio={noTopo(vida) ? () => setFolha('imperio') : undefined}
         compacto={Boolean(vida.pendente) || feita !== null}
         feita={feita}
         parada={folha !== null}
@@ -462,6 +465,7 @@ export function App() {
       {folha === 'planos' && <Projetos aoHorizonte={() => setFolha('horizontes')} vida={vida} conteudo={mundo} aoOperar={operarDinheiro} aoFechar={() => setFolha(null)} />}
       {folha === 'menu' && <Menu viva={vida.vivo} save={save} conteudo={mundo} aoFechar={() => setFolha(null)} aoNovaVida={pedirNovaVida} aoImportar={importar} aoEsquecerPressa={() => guardar({ ...save, memoria: semPressa(save.memoria) })} aoNovidades={() => setFolha('novidades')} aoGraficos={() => setFolha('graficos')} aoMapa={() => setFolha('mapa')} />}
       {folha === 'novidades' && <Novidades aoFechar={() => setFolha(null)} aoVer={vida?.vivo ? (id) => setMomentos([{ id, previa: true }]) : undefined} />}
+      {folha === 'imperio' && <Imperio vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}
       {folha === 'graficos' && <Graficos vida={vida} aoFechar={() => setFolha(null)} />}
       {folha === 'mapa' && <Mapa vida={vida} conteudo={mundo} aoFechar={() => setFolha(null)} />}
       {momentos[0] && vida && <TelaDoMomento key={`${momentos[0].id}${momentos.length}`} momento={momentos[0]} vida={vida} conteudo={mundo} aoFechar={() => setMomentos((fila) => fila.slice(1))} />}
