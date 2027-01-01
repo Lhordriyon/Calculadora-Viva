@@ -180,7 +180,7 @@ export const boletimNaMochila: Cenario = (q, e) => {
     if (t < 40) {
       // de perto: a assinatura que quase convence
       q.ret(0, 0, q.w, q.h, 11); for (let y = 0; y < 160; y += 22) q.ret(0, y, q.w, 1, 12);
-      objeto(q, 34, 48, 132, 130, (o) => { o.ret(0, 0, 132, 130, 6); escrever(o, 10, 20, 'MATEMATICA', 2, 2); escrever(o, 102, 16, '3', 16, 4); o.elipse(107, 26, 15, 14, 255); o.ret(92, 12, 31, 29, 6); escrever(o, 102, 17, '3', 16, 4); for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; o.ret(Math.round(107 + Math.cos(a) * 14), Math.round(27 + Math.sin(a) * 13), 2, 2, 16); } o.ret(10, 74, 112, 1, 3); escrever(o, 10, 78, 'RESPONSAVEL', 3, 1); });
+      objeto(q, 34, 48, 132, 130, (o) => { o.ret(0, 0, 132, 130, 6); escrever(o, 10, 20, 'MATEMÁTICA', 2, 2); escrever(o, 102, 16, '3', 16, 4); o.elipse(107, 26, 15, 14, 255); o.ret(92, 12, 31, 29, 6); escrever(o, 102, 17, '3', 16, 4); for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; o.ret(Math.round(107 + Math.cos(a) * 14), Math.round(27 + Math.sin(a) * 13), 2, 2, 16); } o.ret(10, 74, 112, 1, 3); escrever(o, 10, 78, 'RESPONSÁVEL', 3, 1); });
       const ate = Math.min(1, t / 32);
       let x = 48; let y = 116;
       for (let i = 0; i < 84 * ate; i++) { const nx = 48 + i; const ny = 114 + Math.round(Math.sin(i / 3.2) * (i < 20 ? 9 : 4) - Math.sin(i / 9) * 3); q.linha(x, y, nx, ny, 26); q.linha(x, y + 1, nx, ny + 1, 26); x = nx; y = ny; }

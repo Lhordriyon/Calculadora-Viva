@@ -205,7 +205,7 @@ export const festaEscondida: Cenario = (q, e) => {
   if (e.quando === 'antes') {
     quarto(q, e); camaDeLado(q, 26, 142, 70, 30);
     const ja = naCadeira(q, amigo, 64, 148, { bracos: [[-30, 50], [60, 130]], rosto: { vira: 3, expr: 'riso' } }, 16);
-    celular(q, 82, 62, (o) => { o.ret(3, 5, 40, 66, 30); escrever(o, 8, 12, 'FESTA', 19, 1); escrever(o, 8, 22, 'SABADO', 6, 1); escrever(o, 14, 32, '22:00', 6, 1); for (let i = 0; i < 6; i++) { const h = 4 + ((t + i * 3) % 7) * 2; o.ret(8 + i * 5, 62 - h, 3, h, [16, 19, 24, 27, 31, 18][i]!); } }, 30);
+    celular(q, 82, 62, (o) => { o.ret(3, 5, 40, 66, 30); escrever(o, 8, 12, 'FESTA', 19, 1); escrever(o, 8, 22, 'SÁBADO', 6, 1); escrever(o, 14, 32, '22:00', 6, 1); for (let i = 0; i < 6; i++) { const h = 4 + ((t + i * 3) % 7) * 2; o.ret(8 + i * 5, 62 - h, 3, h, [16, 19, 24, 27, 31, 18][i]!); } }, 30);
     const j = gente(q, e.eu, { bracos: [[-30, 50], [40, 165]], maosNoRosto: true, rosto: { vira: t % 40 < 24 ? -3 : 3, olha: 0, expr: t % 40 < 24 ? 'sorriso' : 'vergonha' } }, 150, 152);
     toques.push(toque('amigo', 64, 148, ja, 'Para todo mundo, a gente está estudando. Matemática.'), toque('eu', 150, 152, j, 'E se a minha mãe ligar?'), { x: 82, y: 62, w: 46, h: 60, fala: 'De quem é a casa? Ninguém sabe.' });
     return toques;
@@ -235,7 +235,7 @@ export const festaEscondida: Cenario = (q, e) => {
     quarto(q, e); camaDeLado(q, 26, 142, 88, 30);
     const jm = gente(q, mae, { bracos: [[-30, 84], [30, -84]], rosto: { vira: -3, olha: 1, expr: 'serio' } }, 148, 150);
     const j = posar(q, e.eu, { quadril: 20, pernasNaFrente: true, pernas: [[-20, 10], [20, -10]], bracos: [[-44, 84], [44, -84]], rosto: { vira: -4, olha: 1, expr: 'raiva' } }, 82, 146);
-    balao(q, 142, 64, 'NAO.', 16, 2);
+    balao(q, 142, 64, 'NÃO.', 16, 2);
     toques.push(toque('mae', 148, 150, jm, 'Não. E “todo mundo vai” não é argumento.'), { x: 66, y: 90, w: 32, h: 56, quem: 'eu', fala: 'Todo mundo vai. TODO. MUNDO.' }); void j;
     return toques;
   }
@@ -303,9 +303,9 @@ export const sonho: Cenario = (q, e) => {
     quarto(q, e);
     const j = deitado(false);
     const qual = Math.floor(t / 16) % 3;
-    nuvemDePensar(q, 88, 84, 52, 21, [j.cabeca[0], j.cabeca[1] - 20], () => {
+    nuvemDePensar(q, 88, 92, 52, 20, [j.cabeca[0], j.cabeca[1] - 20], () => {
       // As três ideias ao mesmo tempo, cada uma pulando na sua vez: a escolha é de quem joga.
-      const y = (i: number): number => 74 - (qual === i && t % 4 < 2 ? 2 : 0);
+      const y = (i: number): number => 82 - (qual === i && t % 4 < 2 ? 2 : 0);
       objeto(q, 46, y(0), 24, 22, (o) => { o.ret(0, 18, 24, 4, 12); for (let k = 0; k < 18; k++) o.ret(12 - (k >> 1), k, (k >> 1) * 2 + 1, 1, 20); o.elipse(12, 9, 2, 2, 9); o.ret(10, 11, 5, 7, 16); });
       objeto(q, 77, y(1), 24, 22, (o) => { for (const [x, h, c] of [[0, 14, 27], [7, 22, 25], [16, 17, 26]] as const) { o.ret(x, 22 - h, 8, h, c); for (let k = 24 - h; k < 20; k += 4) { o.ret(x + 1, k, 2, 2, 19); o.ret(x + 5, k, 2, 2, 19); } } });
       objeto(q, 108, y(2), 26, 22, (o) => { o.elipse(13, 9, 7, 6, 26); o.ret(0, 9, 26, 3, 26); o.ret(2, 12, 22, 7, 27); for (let x = 3; x < 24; x += 5) o.ret(x, 12, 2, 7, 6); o.ret(0, 19, 26, 3, 4); o.ret(13, 0, 1, 4, 2); o.ret(14, 0, 5, 3, 23); });
@@ -335,7 +335,7 @@ export const sonho: Cenario = (q, e) => {
   }
   if (e.escolha === 1) {
     q.ret(0, 0, q.w, q.h, 11); for (let y = 0; y < 160; y += 26) q.ret(0, y, q.w, 1, 12);
-    objeto(q, 30, 48, 140, 130, (o) => { o.ret(0, 0, 140, 130, 6); escrever(o, 8, 18, 'MATEMATICA', 2, 1); escrever(o, 8, 32, '1) 3X + 7 = 22', 2, 1); o.ret(8, 44, 50, 1, 4); escrever(o, 8, 54, '2) 9 X 8 = ?', 2, 1); o.ret(8, 66, 50, 1, 4); escrever(o, 8, 76, '3)', 2, 1); });
+    objeto(q, 30, 48, 140, 130, (o) => { o.ret(0, 0, 140, 130, 6); escrever(o, 8, 18, 'MATEMÁTICA', 2, 1); escrever(o, 8, 32, '1) 3X + 7 = 22', 2, 1); o.ret(8, 44, 50, 1, 4); escrever(o, 8, 54, '2) 9 X 8 = ?', 2, 1); o.ret(8, 66, 50, 1, 4); escrever(o, 8, 76, '3)', 2, 1); });
     const k = Math.min(1, t / 40); const c = 26;
     const tr: readonly (readonly [number, number, number, number])[] = [[108, 112, 108, 78], [108, 78, 120, 78], [120, 78, 120, 112], [120, 90, 132, 90], [132, 90, 132, 112], [104, 112, 156, 112], [132, 98, 146, 98], [146, 98, 146, 112], [114, 70, 120, 62], [120, 62, 126, 70]];
     const n = tr.length * k; let px = 108; let py = 112;

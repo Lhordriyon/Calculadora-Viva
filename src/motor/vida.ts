@@ -253,7 +253,7 @@ function envelhecer(e: EstadoVida, c: Conteudo, reg: Mudanca[]): void {
   if (e.idade >= 18) somar(e, reg, 'eu', 'sem_arriscar', 1, 'rotina');
   const pobreza = pobrezaNoCorpo(e);
   if (pobreza > 0) somar(e, reg, 'eu', 'saude', -pobreza, 'pobreza');
-  somar(e, reg, 'eu', 'felicidade', (felicidadeDeBase(e, c) - (a['felicidade'] ?? 60)) * RETORNO_FELICIDADE + normal(r, 0, 2.5), 'humor');
+  somar(e, reg, 'eu', 'felicidade', (felicidadeDeBase(e, c) - (a['felicidade'] ?? 60)) * RETORNO_FELICIDADE + normal(r, 0, e.idade < 18 ? 1 : 2.5), 'humor');
   somar(e, reg, 'eu', 'inteligencia', derivaInteligencia(e.idade), 'idade');
   // A escola pública que o país mantém (dos 6 aos 17, para quem não está na particular).
   const escola = escolaPublica(e);

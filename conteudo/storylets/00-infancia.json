@@ -921,7 +921,7 @@
         "costume": "presente",
         "resumo": "ensinou o truque da luva de meia",
         "resultado": {
-          "texto": "Meia na mão, desenho animado e muita força de vontade. Você falou como quem voltou da guerra. Chamaram você para dar a mesma palestra em outras duas turmas.",
+          "texto": "Meia na mão, olho no relógio e muita força de vontade. Você falou como quem voltou da guerra. Chamaram você para dar a mesma palestra em outras duas turmas.",
           "efeitos": { "felicidade": 3, "inteligencia": 1 }
         }
       },
@@ -930,7 +930,7 @@
         "costume": "risco",
         "resumo": "ligou as bolinhas do colega com canetinha",
         "resultado": {
-          "texto": "Deu uma girafa. Ninguém mais coçou, para não estragar o desenho. A mãe adorou a girafa e não adorou a canetinha, que era permanente.",
+          "texto": "Deu uma girafa. Ninguém mais coçou, para não estragar o desenho. Em casa, a mãe da girafa adorou o desenho. A canetinha, que era permanente, não.",
           "efeitos": { "felicidade": 5 }
         }
       },

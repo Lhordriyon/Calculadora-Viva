@@ -9,7 +9,7 @@ import { adulto, alguem, balanco, caramelo, entre, gente, gota, toque, vai, type
 /** A rua inclinada: quanto o chão desce a cada ponto para a direita. */
 const QUEDA = 0.34;
 export const noChao = (x: number): number => 92 + x * QUEDA;
-const PLACAS = ['PADARIA', 'BANCA', 'SEU ZE', 'CHAVES', 'SALAO'];
+const PLACAS = ['PADARIA', 'BANCA', 'SEU ZÉ', 'CHAVES', 'SALÃO'];
 
 /** As casas da ladeira, uma mais baixa que a outra, passando para trás quando alguém desce. */
 export function rua(q: Quadro, anda: number, t: number): void {

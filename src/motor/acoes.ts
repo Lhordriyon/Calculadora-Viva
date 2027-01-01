@@ -55,6 +55,10 @@ export const NOMES_VERBO: Record<Verbo, string> = {
   poupar: 'Poupar',
 };
 
+/** Criança não trabalha nem poupa: ela brinca, ajuda e junta no cofrinho. */
+const DE_CRIANCA: Partial<Record<Verbo, string>> = { estudar: 'Aprender', trabalhar: 'Ajudar', poupar: 'Cofrinho' };
+export const nomeDoVerbo = (v: Verbo, idade: number): string => (idade < (v === 'estudar' ? 6 : 14) ? DE_CRIANCA[v] : undefined) ?? NOMES_VERBO[v];
+
 function nota(s: Storylet, e: EstadoVida, ator: string | undefined): number {
   const vezes = e.vistos[instanciaDe(s, ator)]?.length ?? 0;
   return (1 + 0.5 * clausulas(s.condicoes)) * (s.peso ?? 1) / (1 + 0.15 * vezes);

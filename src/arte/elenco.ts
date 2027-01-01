@@ -78,7 +78,7 @@ function roupaDe(vida: EstadoVida, en: Entidade, idade: number, estado: Estado, 
   const chave = chaveDoRosto(en);
   if (antiga && idade >= 14) return en.genero === 'f' ? 'antiga_saia' : 'antiga';
   if (idade < 18) return emCasa ? (sorte(chave, 'rm') < 0.5 ? 'listrada' : idade > 12 ? 'moletom' : 'camiseta') : 'escolar';
-  if (estado === 'doente' && emCasa === false) return 'hospital';
+  if (estado === 'doente') return emCasa ? 'listrada' : 'hospital';
   if (sou) {
     const cargo = eu.t['cargo'] ?? '';
     if (cargo) return /monarca|rei|soberan|coroa/i.test(cargo) ? 'realeza' : /presidente|regime|ditador/i.test(cargo) ? 'presidente' : 'terno';
@@ -86,11 +86,12 @@ function roupaDe(vida: EstadoVida, en: Entidade, idade: number, estado: Estado, 
   const oficio = sou ? (eu.t['carreira'] ?? '') : (en.t['ocupacao'] ?? '');
   const trabalha = oficio !== '' && !en.q['aposentado'] && !(sou ? (en.n['renda'] ?? 0) < 1 : false);
   const farda = trabalha ? OFICIOS.find(([r]) => r.test(oficio))?.[1] : undefined;
-  if (farda && !(emCasa && sorte(chave, `folga${vida.ano >> 1}`) < 0.35)) return farda;
+  // Em casa, o terno está no cabide: a mãe contadora brinca na areia de roupa de casa.
+  if (farda && !(emCasa && (!sou || sorte(chave, `folga${vida.ano >> 1}`) < 0.35))) return farda;
   const rico = sou ? patrimonioTotal(vida) : ['amor', 'filho'].includes(papelBase(en.id)) ? patrimonioTotal(vida) * 0.7 : (en.n['dinheiro'] ?? 0);
   const classe = sou || en.id !== 'amor' ? (eu.n['classe_origem'] ?? 3) : 3;
   if (vida.ano >= 2120) return 'futuro';
-  if (rico > 20e6) return en.genero === 'f' ? escolher(['gala', 'blazer', 'gala'], chave, 'r') : escolher(['terno', 'linho', 'terno'], chave, 'r');
+  if (rico > 20e6 && !(emCasa && !sou && vida.idade < 18)) return en.genero === 'f' ? escolher(['gala', 'blazer', 'gala'], chave, 'r') : escolher(['terno', 'linho', 'terno'], chave, 'r');
   if (rico > 1.5e6) return en.genero === 'f' ? escolher(['blazer', 'florido'], chave, 'r') : escolher(['linho', 'polo', 'social'], chave, 'r');
   if (rico < 4000 && classe <= 1) return escolher(['gasta', 'regata', 'camiseta'], chave, 'p');
   return en.genero === 'f' ? escolher(['florido', 'camiseta', 'moletom', 'polo', 'florido'], chave, 'v') : escolher(['camiseta', 'polo', 'regata', 'listrada', 'moletom'], chave, 'v');

@@ -44,7 +44,13 @@ export const listaDeNovo: Cenario = (q, e) => {
   const { t } = e;
   const { papel, ap } = adulto(e);
   const toques: Toque[] = [];
-  const mae: Aparencia = { ...ap, estado: 'saudavel' };
+  const mae: Aparencia = { ...ap, estado: 'saudavel', roupa: 'listrada' };
+  // O quarto dela e a cozinha, com a parede no meio: a geladeira não fica do lado da cama.
+  const casa = (): void => {
+    sala(q, e, 0);
+    const c = new Quadro(q.w - 104, RODAPE, 6); parede(c, RODAPE, 'azulejo', 6, 28); q.colar(c, 104, 0);
+    objeto(q, 98, -2, 6, RODAPE + 6, (o) => { o.ret(0, 0, 6, RODAPE + 6, 12); o.ret(1, 0, 2, RODAPE + 6, 11); });
+  };
   const quarto = (acordada: 'febre' | 'come' | 'toma'): void => {
     naCama(q, 60, () => {
       const j = posar(q, mae, acordada === 'febre'
@@ -58,7 +64,7 @@ export const listaDeNovo: Cenario = (q, e) => {
   };
   const lista = (x: number, y: number): void => ampliar(q, x, y, 18, 20, 1, aLista);
   if (e.quando === 'antes') {
-    sala(q, e, 0); lista(98, 74);
+    casa(); lista(110, 66);
     quarto('febre');
     // a geladeira aberta: a água, o limão e a luz
     geladeira(q, 146, 148, 5, 4);
@@ -66,11 +72,11 @@ export const listaDeNovo: Cenario = (q, e) => {
     limao(q, 158, 126);
     objeto(q, 168, 101, 8, 46, (o) => { o.ret(0, 0, 8, 46, 6); o.ret(5, 0, 3, 46, 4); o.ret(1, 10, 5, 1, 4); o.ret(1, 26, 5, 1, 4); });
     const j = gente(q, e.eu, { lado: 1, tronco: 6, bracos: [[10, 20], [20, 130]], rosto: { vira: t % 40 < 24 ? 3 : -3, olha: t % 40 < 24 ? 0 : -1, expr: 'susto' } }, 122, 150);
-    toques.push(toque('eu', 122, 150, j, 'Água. E um limão. Um.'), { x: 98, y: 74, w: 18, h: 20, fala: 'A banana, o pão e o chocolate riscado.' });
+    toques.push(toque('eu', 122, 150, j, 'Água. E um limão. Um.'), { x: 110, y: 66, w: 18, h: 20, fala: 'A banana, o pão e o chocolate riscado.' });
     return toques;
   }
   if (e.escolha === 0) {
-    if (t < 30) {
+    if (t < 44) {
       corredor(q, t * 3);
       const p = balanco(t, 1);
       const j = gente(q, e.eu, { lado: 1, tronco: 6, pernas: [[26 * p, 8], [-26 * p, -20]], bracos: [[-16 * p, 10], [66, 110]], rosto: { vira: 3, olha: 1, expr: 'foco' } }, 92, 149 - (t % 4 > 1 ? 1 : 0));
@@ -343,7 +349,7 @@ export const vizinhaECarrinho: Cenario = (q, e) => {
 /** A sala de aula em dia de feira: a lousa, a faixa e os objetos com história. */
 function feira(q: Quadro, t: number): void {
   parede(q, RODAPE, 'lisa', 20, 9); piso(q, RODAPE, 'ladrilho', 5, 4); q.ret(0, 96, q.w, 20, 24); q.ret(0, 95, q.w, 1, 22);
-  objeto(q, 44, 50, 112, 26, (o) => { o.ret(0, 0, 112, 26, 11); o.ret(3, 3, 106, 20, 21); escrever(o, 18, 9, 'OBJETO COM HISTORIA', 6); o.ret(18, 17, 75, 1, 19); });
+  objeto(q, 44, 50, 112, 26, (o) => { o.ret(0, 0, 112, 26, 11); o.ret(3, 3, 106, 20, 21); escrever(o, 18, 9, 'OBJETO COM HISTÓRIA', 6); o.ret(18, 17, 75, 1, 19); });
   for (let i = 0; i < 13; i++) { const b = (i + (t >> 3)) % 2; for (let j = 0; j < 7; j++) q.ret(i * 16 + (j >> 1), 44 + j + b, 12 - j, 1, [16, 19, 27, 23][i % 4]!); }
 }
 const medalha = (o: Quadro): void => { o.ret(2, 0, 2, 6, 16); o.ret(6, 0, 2, 6, 26); o.elipse(5, 9, 4, 4, 19); o.px(4, 8, 20); };

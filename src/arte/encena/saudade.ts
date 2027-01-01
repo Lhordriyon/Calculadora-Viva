@@ -11,7 +11,7 @@ const quemFoi = (e: Encenada) => e.partiu ?? alguem('quem partiu', 66, true, 'fl
 const moldura = (q: Quadro, e: Encenada, x: number, y: number): void => objeto(q, x, y, 24, 28, (o) => { o.ret(0, 0, 24, 28, 12); o.ret(2, 2, 20, 24, 28); const f = new Quadro(20, 24, 28); f.colar(retrato(quemFoi(e), {}), -6, -7, false); o.colar(f, 2, 2, false); });
 /** A folha da redação, com a família de mãos dadas, e quem falta no meio dela. */
 const folha = (q: Quadro, x: number, y: number, pequena = false): void => objeto(q, x, y, pequena ? 18 : 38, pequena ? 20 : 31, (o) => {
-  o.ret(0, 0, 38, 31, 6); if (!pequena) { escrever(o, 5, 2, 'FAMILIA', 26); o.ret(3, 9, 32, 1, 28); }
+  o.ret(0, 0, 38, 31, 6); if (!pequena) { escrever(o, 5, 2, 'FAMÍLIA', 26); o.ret(3, 9, 32, 1, 28); }
   const passo = pequena ? 4 : 8; const chaoDaFolha = pequena ? 12 : 23;
   for (const [i, c, h] of [[0, 16, 10], [1, 27, 12], [2, 19, 7], [3, 30, 11]] as const) { const cx = (pequena ? 3 : 7) + i * passo; const alto = pequena ? h >> 1 : h; o.ret(cx - 1, chaoDaFolha - alto, 3, 3, 9); o.ret(cx - 1, chaoDaFolha - alto + 3, 3, alto - 2, c); if (i < 3) o.ret(cx + 2, chaoDaFolha - 2, passo - 3, 1, 9); }
   for (let i = pequena ? 15 : 25; i < (pequena ? 19 : 30); i += 2) o.ret(2, i, pequena ? 13 : 26, 1, 3); if (!pequena) o.ret(31, 27, 3, 2, 16);
@@ -55,7 +55,7 @@ export const redacaoNoPresente: Cenario = (q, e) => {
     const j = gente(q, eu, { lado: 1, bracos: [[-16, 20], [20, -20]], rosto: { vira: 3, olha: cola ? 0 : -1, expr: cola ? 'sorriso' : 'serio' } }, 52, 154);
     return [toque('eu', 52, 154, j, 'A professora só mexeu nas vírgulas.'), toque(papel, cola ? 120 : 104, 152, jm, cola ? 'A conta de luz que espere.' : '(Lê. Vira a folha. Lê de novo.)'), { x: cola ? 150 : 85, y: cola ? 100 : 120, w: cola ? 22 : 38, h: cola ? 24 : 31, fala: '“Ronca. Gosta de bolo. Me espera.”' }];
   }
-  salaDeAula(q, e, ['REDACAO', 'MINHA FAMILIA']);
+  salaDeAula(q, e, ['REDAÇÃO', 'MINHA FAMÍLIA']);
   if (e.quando === 'antes') {
     const prof = alguem('professora da redação', 44, true, 'professor'); const jp = gente(q, prof, { lado: -1, tronco: -8, bracos: [[-64, -80], [20, 30]], rosto: { vira: -2, olha: 1, expr: 'serio' } }, 150, 150);
     const j = gente(q, eu, { bracos: [[-24, 40], [30, -50]], rosto: { vira: 1, olha: 1, expr: 'serio' } }, 66, 148); carteira(q, 66, 152); folha(q, jp.maos[0][0] - 30, jp.maos[0][1] - 10);

@@ -81,7 +81,7 @@ export const copoDoIrmao: Cenario = (q, e) => {
 /** A caixa da devolução: a história do Natal chegou aos ouvidos de quem ia ser devolvido. */
 export const caixaDaDevolucao: Cenario = (q, e) => {
   const { t } = e; const b = irmao(e, 6); const ir = e.ator ?? 'irmao'; quarto(q, e, false); const depois = e.quando === 'depois';
-  const caixa = (x: number, y: number, fundo: boolean): void => fundo ? objeto(q, x - 24, y - 30, 48, 12, (o) => { o.ret(0, 0, 48, 12, 12); }) : objeto(q, x - 25, y - 25, 50, 26, (o) => { o.ret(0, 0, 50, 26, 10); o.ret(0, 0, 50, 2, 9); o.ret(22, 2, 6, 3, 18); escrever(o, 4, 7, 'DEVOLUCAO', 16); });
+  const caixa = (x: number, y: number, fundo: boolean): void => fundo ? objeto(q, x - 24, y - 30, 48, 12, (o) => { o.ret(0, 0, 48, 12, 12); }) : objeto(q, x - 25, y - 25, 50, 26, (o) => { o.ret(0, 0, 50, 26, 10); o.ret(0, 0, 50, 2, 9); o.ret(22, 2, 6, 3, 18); escrever(o, 4, 7, 'DEVOLUÇÃO', 16); });
   if (!depois || e.escolha === 1) {
     const cx = 124; caixa(cx, 152, true); const jb = gente(q, b, { bracos: depois ? [[-130, -150], [130, 150]] : [[-20, 60], [20, -60]], rosto: { vira: -3, olha: 1, expr: depois ? 'riso' : 'serio' } }, cx, 147 - (depois ? Math.abs(balanco(t, 2)) * 4 : 0), false, 0); caixa(cx, 152, false);
     const selo = depois && t > 8; if (selo) { objeto(q, cx - 20, 139, 40, 12, (o) => { o.ret(0, 0, 40, 12, 6); escrever(o, 4, 4, 'RECUSADA', 16); }); }

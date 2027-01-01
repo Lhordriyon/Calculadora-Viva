@@ -76,7 +76,7 @@ export const surto: Cenario = (q, e) => {
   }
   if (e.escolha === 0) {
     parede(q, 116, 'azulejo', 6, 28); chao(q, 116, 'ladrilho', 5, 4); q.ret(0, 88, q.w, 3, 29);
-    objeto(q, 30, 58, 64, 13, (o) => { o.ret(0, 0, 64, 13, 29); escrever(o, 5, 4, 'POSTO DE SAUDE', 6); });
+    objeto(q, 30, 58, 64, 13, (o) => { o.ret(0, 0, 64, 13, 29); escrever(o, 5, 4, 'POSTO DE SAÚDE', 6); });
     const pic = entre(t, 6, 14); const ja = t > 30; for (let i = 0; i < 2; i++) { const jf = gente(q, alguem(`fila do posto ${i}`, i ? 8 : 40, i === 0, i ? 'camiseta' : 'florido'), { lado: -1, rosto: { vira: -3, expr: 'serio' } }, 150 + i * 26, 148); toques.push(toque('', 150 + i * 26, 148, jf, i ? 'Dói?' : 'Três horas de fila. Três.')); }
     const jm = gente(q, ap, { lado: -1, bracos: [[-40, -60], [30, 100]], rosto: { vira: -2, olha: 1, expr: 'vergonha' } }, 126, 150); objeto(q, jm.maos[1][0] - 3, jm.maos[1][1] - 9, 7, 12, (o) => { o.ret(0, 0, 7, 12, 1); o.ret(1, 1, 5, 9, t % 20 < 10 ? 16 : 5); });
     const j = naCadeira(q, e.eu, 92, 148, { bracos: [[-70, -76], ja ? [40, 150] : [20, -30]], rosto: { vira: ja ? 1 : 3, olha: ja ? 1 : 0, expr: ja ? 'sorriso' : 'dor' } }, 17); const enf = gente(q, { ...alguem('enfermeira do surto', 40, true, 'jaleco'), tinta: [6, 5] }, { lado: 1, bracos: [[20, 50], [vai(50, 78, pic), 88]], rosto: { vira: 3, olha: 1, expr: 'serio' } }, 50, 150);
@@ -124,7 +124,7 @@ export const crescer: Cenario = (q, e) => {
 export const ouvido: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const eu = escolar(e.eu, e); const prof = alguem('professor de musica', 50, false, 'professor');
   if (e.quando === 'antes') {
-    salaDeAula(q, e, ['MUSICA', 'LA LA LA']);
+    salaDeAula(q, e, ['MÚSICA', 'LA LA LA']);
     for (const [x, n] of [[40, 21], [70, 22]] as const) { const jc = gente(q, colega(e, n), { bracos: [[-20, 30], [20, -30]], rosto: { vira: 2, expr: 'susto', fala: t % 4 < 2 } }, x, 146); for (let i = 0; i < 2; i++) { const y = 92 - ((t + i * 9 + n) % 18); nota(q, x - 6 + i * 12 + (t % 3), y, 3); } toques.push(toque('', x, 146, jc, 'LÁÁ… lé… li?')); }
     const j = gente(q, eu, { bracos: [[-46, -60], [46, 60]], queixo: [0, -1], rosto: { vira: 0, expr: 'riso', fala: true } }, 106, 152); for (let i = 0; i < 5; i++) { const k = (t + i * 7) % 35; nota(q, Math.round(106 + Math.sin(i * 2.1 + k / 7) * (10 + k * 0.7)), 104 - k, 19); if (k % 3 === 0) q.px(112 + i * 4, 100 - k, 20); }
     const jp = gente(q, prof, { lado: -1, bracos: [[-120, -150], [50, 150]], rosto: { vira: -2, olha: 1, expr: 'susto' } }, 154, 148); q.linha(jp.maos[0][0], jp.maos[0][1], jp.maos[0][0] - 9, jp.maos[0][1] - 8, 6);

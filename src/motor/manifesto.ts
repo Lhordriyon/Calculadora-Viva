@@ -135,6 +135,8 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.formado',
   'eu.namoro',
   'eu.amor_tardio',
+  // a casa da infância que nunca teve televisão (familia.ts)
+  'eu.nunca_teve_tv',
   'eu.casado',
   'eu.pai_mae',
   'eu.viuvo',

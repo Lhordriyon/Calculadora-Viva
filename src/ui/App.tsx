@@ -1,4 +1,4 @@
-import { CENARIOS } from '../arte/encenar.ts';
+import { cenarioDe } from '../arte/encenar.ts';
 import { momentosEntre, UMA_VEZ, type Chegou } from '../arte/quando.ts';
 import { nascerDeRetorno, vidasDeRetorno } from '../motor/retorno.ts';
 import type { Retorno } from '../motor/tipos.ts';
@@ -191,7 +191,8 @@ export function App() {
   // As horas boas desta sessão são as de agora menos as que o aparelho já tinha ao abrir.
   const boasNoComeco = useRef(save.regua?.boas ?? 0);
   const [recado, setRecado] = useState<string | null>(null);
-  const [lida, setLida] = useState<number | null>(null);
+  // O último desfecho lido, nesta vida: o que veio antes dele também já foi lido (com um número só, a ação do ano e a travessura se revezavam no Seguir, sem fim).
+  const [lida, setLida] = useState<{ semente: number; id: number } | null>(null);
   /** A entrada da história com cena própria que acabou de ser respondida: o desfecho se vê antes de a vida seguir. */
   const [encenada, setEncenada] = useState<number | null>(null);
   const relogioDoRecado = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -345,7 +346,11 @@ export function App() {
     if (!vida?.vivo || vida.pendente) return;
     tentar(() => {
       const nova = copiarVida(vida);
+      const entrada = nova.proximoId;
       agir(nova, conteudo, verbo, escolha);
+      // O que a criança faz se vê na hora, antes de o ano seguinte perguntar outra coisa.
+      const ato = nova.historico.find((h) => h.id >= entrada && h.tipo === 'acao');
+      setEncenada(ato && vida.idade < 18 && cenarioDe(ato.ref ?? '') ? ato.id : null);
       if (nova.vivo && !nova.pendente && jaAgiu(nova)) avancarAno(nova, conteudo, save.memoria);
       concluir(nova, { t: 'agir', verbo, ...(escolha ? { escolha } : {}) });
     });
@@ -397,7 +402,7 @@ export function App() {
       const entrada = nova.proximoId;
       // Sem tempo de ler, a história aparece menos para quem joga; só com a observação ligada (krisis.ts).
       const pressa = semLer(performance.now() - mostrouEm.current, vida.pendente!.texto) && lerObservacao().ligada;
-      const cena = CENARIOS[vida.pendente!.storylet];
+      const cena = cenarioDe(vida.pendente!.storylet);
       escolher(nova, conteudo, indice, pressa);
       setEncenada(cena ? entrada : null);
       concluir(nova, { t: 'escolher', i: indice, entrada, ...(pressa ? { pressa } : {}) });
@@ -421,8 +426,9 @@ export function App() {
 
   // O que você acabou de aprontar no menu Agir (I-540) fica na tela até você seguir: a cena vai para lá e o cartão conta.
   const recente = vida.vivo && !vida.pendente ? livreRecente(vida, mundo) : null;
-  const emCena = encenada !== null && encenada !== lida ? (vida.historico.findLast((h) => h.id === encenada) ?? null) : null;
-  const feita = emCena ?? (recente && recente.id !== lida ? recente : null);
+  const porLer = (id: number): boolean => lida === null || lida.semente !== vida.semente || id > lida.id;
+  const emCena = encenada !== null && porLer(encenada) ? (vida.historico.findLast((h) => h.id === encenada) ?? null) : null;
+  const feita = emCena ?? (recente && porLer(recente.id) ? recente : null);
   // Enquanto o desfecho está na tela, a pergunta seguinte espera.
   const visao = emCena && vida.pendente ? semPergunta(vida) : vida;
   const boasDaSessao = Math.max(0, (save.regua?.boas ?? 0) - boasNoComeco.current);
@@ -461,7 +467,7 @@ export function App() {
         aoContinuar={continuar}
         aoOperar={operarDinheiro}
         feita={feita}
-        aoSeguir={() => setLida(feita?.id ?? null)}
+        aoSeguir={() => setLida(feita ? { semente: vida.semente, id: feita.id } : null)}
       />
       {folha === 'cartao' && resumo && (
         <CartaoVida

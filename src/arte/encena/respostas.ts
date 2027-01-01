@@ -11,7 +11,7 @@ export const boletimVolta: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const mae = e.quem('mae') ?? adulto(e).ap; const eu = escolar(e.eu, e);
   const profe = alguem('professora da reuniao', 46, true, 'professor');
   if (e.quando === 'antes') {
-    salaDeAula(q, e, ['REUNIAO', 'DE PAIS E MESTRES']);
+    salaDeAula(q, e, ['REUNIÃO', 'DE PAIS E MESTRES']);
     const jp = gente(q, profe, { lado: 1, bracos: [[-20, 20], [70, 110]], rosto: { vira: 2, expr: 'sorriso', fala: t % 6 < 3 } }, 50, 150); folha(q, 66, jp.maos[1][1] - 26, true);
     const vira = t > 22; const jm = gente(q, mae, { lado: 0, bracos: [[-20, 40], [20, -40]], rosto: { vira: vira ? 3 : -3, olha: vira ? 1 : 0, expr: vira ? 'raiva' : 'susto' } }, 120, 150);
     const j = gente(q, eu, { queixo: [0, vira ? 4 : 1], bracos: [[-30, 60], [30, -60]], rosto: { vira: 2, olha: vira ? -1 : 0, expr: vira ? 'vergonha' : 'susto' } }, 158, 154); gota(q, j.cabeca[0] + 13, j.cabeca[1] - 7, t); gota(q, j.cabeca[0] - 13, j.cabeca[1] - 4, t + 4);
@@ -28,7 +28,7 @@ export const boletimVolta: Cenario = (q, e) => {
     return toques;
   }
   if (e.certo) {
-    salaDeAula(q, e, ['REUNIAO', 'DE PAIS E MESTRES']);
+    salaDeAula(q, e, ['REUNIÃO', 'DE PAIS E MESTRES']);
     const jm = gente(q, mae, { lado: -1, tronco: -8, bracos: [[-84, -92 - balanco(t, 1) * 8], [30, 60]], rosto: { vira: -3, expr: 'raiva', fala: t % 5 < 3 } }, 106, 150);
     const jp = gente(q, profe, { bracos: [[-40, -140], [40, 140]], rosto: { vira: 2, expr: 'susto' } }, 52, 150); folha(q, 62, 108, true);
     const j = gente(q, eu, { bracosAtras: true, bracos: [[-12, 30], [12, -30]], rosto: { vira: 3, olha: -1, expr: 'sorriso' } }, 156, 154); const k = t % 20; q.ret(j.cabeca[0] + 12 + (k >> 1), j.cabeca[1] + 2 - (k >> 1), 1, 5, 1); q.ret(j.cabeca[0] + 10 + (k >> 1), j.cabeca[1] + 6 - (k >> 1), 3, 2, 1);

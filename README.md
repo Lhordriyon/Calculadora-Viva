@@ -15,6 +15,21 @@
 
 ---
 
+## Dos 0 aos 18 · 01/01/2027 (em teste, ainda fora do app)
+
+A infância foi refeita cena por cena: você vê o que fez, e o que fez volta antes dos 18.
+
+**O que chegou**
+
+- **A cena mostra o ato.** Cada história da infância tem lugar, objeto, pose e reação próprios: a birra no chão do mercado, a ladeira de rolimã, a fila da vacina, o coral, o botão do rádio dentro da samambaia.
+- **A escolha deixa marca à vista.** O desenho vai para a parede, o chinelo furado vira troféu, as patas ficam no cimento, o amigo não tira mais os óculos.
+- **E ela volta.** O biscoito recusado aos 5 vira o banco do recreio aos 9. Na hora em que volta, a tela diz de onde veio: "Porque aos 5, você recusou o biscoito".
+- **A casa combina com o dinheiro.** Se a família aperta, dois homens levam a televisão, e você escolhe o que fazer com o quadrado vazio na parede. Se o dinheiro volta, ela volta.
+
+**O que não chegou:** dos 18 em diante, nada mudou. Algumas escolhas da infância só deixam marca e não voltam como história.
+
+**Para testar:** numa vida nova, recuse o biscoito no primeiro dia de aula, feche o portão para o cachorro ou freie a ladeira com o chinelo, e siga até os 18.
+
 ## Carne e Osso, etapa 4 · 31/12/2026
 
 Agora você apronta quando quiser, e a vida cobra depois.

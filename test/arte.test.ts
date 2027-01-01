@@ -5,6 +5,7 @@ import { ALTURA, LARGURA, type Ctx } from '../src/arte/base.ts';
 import { casa, NIVEIS_DE_CASA } from '../src/arte/casa.ts';
 import { cidade, CIDADES } from '../src/arte/cidade.ts';
 import { figurante } from '../src/arte/elenco.ts';
+import { ATOS } from '../src/arte/encena/atos2.ts';
 import { CENARIOS } from '../src/arte/encenar.ts';
 import { calcadaDaEpoca, ceuDaEpoca, EPOCAS, type Epoca } from '../src/arte/epoca.ts';
 import { CORES_DE_NASCENCA, ESTADOS, FASES, herdar, N_CABELOS, N_ROSTOS, pessoa, retrato } from '../src/arte/gente.ts';
@@ -155,5 +156,9 @@ describe('a cena que mostra o ato', () => {
   it('toda história marcada como encenada tem desenho próprio, e todo desenho próprio está marcado', () => {
     const marcadas = [...conteudo.porId.values()].filter((s) => s.encenada).map((s) => s.id).sort();
     expect(marcadas).toEqual(Object.keys(CENARIOS).sort());
+  });
+  it('toda ação do ano que existe antes dos 18 tem o desenho do ato', () => {
+    const daCrianca = [...conteudo.porId.values()].filter((s) => s.tipo === 'acao' && (s.idade?.[0] ?? 0) < 18).map((s) => s.id).sort();
+    expect(Object.keys(ATOS).sort()).toEqual(daCrianca);
   });
 });

@@ -1,6 +1,7 @@
 [
   {
     "id": "colar_na_prova",
+    "encenada": true,
     "tipo": "jogada",
     "livre": "errada",
     "rotulo": "colar na prova",
@@ -79,11 +80,18 @@
   },
   {
     "id": "a_materia_que_voce_colou",
+    "encenada": true,
+    "trechos": {
+      "teste": [
+        { "se": { "eu.idade": { "max": 17 } }, "texto": "[a prova da bolsa de estudos|o teste do jovem aprendiz]" },
+        { "texto": "[o teste da vaga|a conta que o patrão pede para hoje|a prova da seleção]" }
+      ]
+    },
     "palco": "trabalho",
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
-    "texto": "A matéria daquela prova que você colou na escola voltou, e desta vez não tem perna nem colega da frente: é [o teste da vaga|a conta que o patrão pede para hoje|a prova da seleção], com alguém olhando por cima do seu ombro.",
+    "texto": "A matéria daquela prova que você colou na escola voltou, e desta vez não tem perna nem colega da frente: é {teste}, com alguém olhando por cima do seu ombro.",
     "resumo": "a matéria da prova colada voltou a ser cobrada",
     "escolhas": [
       {
@@ -111,6 +119,7 @@
   },
   {
     "id": "pular_a_catraca",
+    "encenada": true,
     "palco": "rua",
     "tipo": "jogada",
     "livre": "errada",
@@ -191,6 +200,7 @@
   },
   {
     "id": "o_cobrador_lembra",
+    "encenada": true,
     "palco": "rua",
     "apenasAgendado": true,
     "onde": "qualquer",
@@ -223,6 +233,7 @@
   },
   {
     "id": "levar_da_venda",
+    "encenada": true,
     "palco": "loja",
     "tipo": "jogada",
     "livre": "errada",
@@ -299,11 +310,18 @@
   },
   {
     "id": "o_dono_daquela_venda",
+    "encenada": true,
+    "trechos": {
+      "decide": [
+        { "se": { "eu.idade": { "max": 17 } }, "texto": "[quem leva a vaga de ajudante aos sábados|quem fica com o último filhote da ninhada]" },
+        { "texto": "[se a sua ficha de crédito passa|quem leva a vaga de ajudante|para quem aluga o quartinho dos fundos]" }
+      ]
+    },
     "palco": "loja",
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
-    "texto": "O dono daquela venda de onde você saiu sem pagar está na sua frente outra vez, mais velho, do outro lado de um balcão: agora é ele quem decide [se a sua ficha de crédito passa|quem leva a vaga de ajudante|para quem aluga o quartinho dos fundos].",
+    "texto": "O dono daquela venda de onde você saiu sem pagar está na sua frente outra vez, mais velho, do outro lado do balcão: agora é ele quem decide {decide}.",
     "resumo": "reencontrou o dono da venda de onde tinha levado sem pagar",
     "escolhas": [
       {
@@ -4824,6 +4842,7 @@
   },
   {
     "id": "criar_uma_galinha",
+    "encenada": true,
     "desde": 1950,
     "palco": "rua",
     "tipo": "jogada",
@@ -4883,6 +4902,7 @@
   },
   {
     "id": "a_galinha_e_o_sindico",
+    "encenada": true,
     "palco": "casa",
     "apenasAgendado": true,
     "onde": "qualquer",
@@ -5443,6 +5463,7 @@
   },
   {
     "id": "palavrao_no_papagaio",
+    "encenada": true,
     "tipo": "jogada",
     "livre": "engracada",
     "rotulo": "ensinar o papagaio",
@@ -5503,6 +5524,7 @@
   },
   {
     "id": "o_papagaio_fala_na_visita",
+    "encenada": true,
     "palco": "casa",
     "apenasAgendado": true,
     "onde": "qualquer",
@@ -5751,6 +5773,7 @@
   },
   {
     "id": "cortar_o_proprio_cabelo",
+    "encenada": true,
     "tipo": "jogada",
     "livre": "engracada",
     "rotulo": "cortar o próprio cabelo",
@@ -5829,6 +5852,7 @@
   },
   {
     "id": "o_barbeiro_percebeu",
+    "encenada": true,
     "palco": "loja",
     "apenasAgendado": true,
     "onde": "qualquer",
@@ -5864,6 +5888,7 @@
   },
   {
     "id": "descer_de_rolima",
+    "encenada": true,
     "desde": 1950,
     "palco": "rua",
     "tipo": "jogada",
@@ -5944,6 +5969,7 @@
   },
   {
     "id": "a_cicatriz_da_ladeira",
+    "encenada": true,
     "palco": "rua",
     "apenasAgendado": true,
     "onde": "qualquer",
@@ -5977,6 +6003,7 @@
   },
   {
     "id": "carta_para_a_pessoa_errada",
+    "encenada": true,
     "tipo": "jogada",
     "livre": "engracada",
     "rotulo": "mandar carta anônima",
@@ -6032,6 +6059,7 @@
   },
   {
     "id": "quem_guardou_a_carta",
+    "encenada": true,
     "palco": "rua",
     "apenasAgendado": true,
     "onde": "qualquer",
@@ -6064,6 +6092,7 @@
   },
   {
     "id": "trote_no_telefone",
+    "encenada": true,
     "tipo": "jogada",
     "livre": "engracada",
     "rotulo": "passar um trote",
@@ -6121,6 +6150,7 @@
   },
   {
     "id": "a_senhora_do_trote",
+    "encenada": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
@@ -7110,6 +7140,7 @@
   },
   {
     "id": "plantar_uma_arvore",
+    "encenada": true,
     "tipo": "jogada",
     "livre": "ousada",
     "rotulo": "plantar uma árvore",
@@ -7168,6 +7199,7 @@
   },
   {
     "id": "a_sombra_da_arvore",
+    "encenada": true,
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
@@ -7201,6 +7233,7 @@
   },
   {
     "id": "capsula_do_tempo",
+    "encenada": true,
     "desde": 1940,
     "tipo": "jogada",
     "livre": "ousada",
@@ -7257,6 +7290,7 @@
   },
   {
     "id": "abrir_a_capsula",
+    "encenada": true,
     "palco": "casa",
     "apenasAgendado": true,
     "onde": "qualquer",

@@ -1,3 +1,5 @@
+import { aCicatrizDaLadeira, aGalinhaEOSindico, aMateriaQueVoceColou, aSombraDaArvore, abrirACapsula, capsulaDoTempo, cartaParaAPessoaErrada, colarNaProva, cortarOProprioCabelo, criarUmaGalinha, oBarbeiroPercebeu, plantarArvore, quemGuardouACarta } from './encena/telhas2.ts';
+import { aSenhoraDoTrote, levarDaVenda, oCobradorLembra, oDonoDaquelaVenda, oPapagaioFala, palavraoNoPapagaio, pularACatraca, troteNoTelefone } from './encena/telhas.ts';
 import { aTvFoiEmbora, aTvVoltou, oCanalUnico, oSofaDoVizinho } from './encena/tv.ts';
 import { boletimNaMochila, fiado, jaComi, oPratoComPires, sapatoGrande } from './encena/apertos.ts';
 import { acidenteEmCasa, baldeDaPracinha, primeiraPalavra, primeiroDia } from './encena/comecos.ts';
@@ -24,6 +26,7 @@ import type { Cenario } from './encena/pecas.ts';
 import { caramelada } from './encena/portao.ts';
 import { dividaDaMelancia, feiraDoChinelo, listaDeNovo, patasNaCalcada, quintalDaTia, visitaETapete, vizinhaECarrinho } from './encena/retornos.ts';
 import { carameloVelho, maoNaParede, ultimaFileira } from './encena/voltas.ts';
+import { ATOS } from './encena/atos2.ts';
 
 /** As histórias com cena própria: o lugar, os objetos, a pose e o rosto de antes da escolha e de cada desfecho. */
 export const CENARIOS: Readonly<Record<string, Cenario>> = {
@@ -131,6 +134,31 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   a_vizinha_e_o_carrinho: vizinhaECarrinho,
   o_pe_do_chinelo: feiraDoChinelo,
   a_divida_da_melancia: dividaDaMelancia,
+  // o que se apronta pelo botão Agir, e a volta
+  pular_a_catraca: pularACatraca,
+  o_cobrador_lembra: oCobradorLembra,
+  levar_da_venda: levarDaVenda,
+  o_dono_daquela_venda: oDonoDaquelaVenda,
+  palavrao_no_papagaio: palavraoNoPapagaio,
+  o_papagaio_fala_na_visita: oPapagaioFala,
+  trote_no_telefone: troteNoTelefone,
+  a_senhora_do_trote: aSenhoraDoTrote,
+  plantar_uma_arvore: plantarArvore,
+  a_sombra_da_arvore: aSombraDaArvore,
+  capsula_do_tempo: capsulaDoTempo,
+  abrir_a_capsula: abrirACapsula,
+  criar_uma_galinha: criarUmaGalinha,
+  a_galinha_e_o_sindico: aGalinhaEOSindico,
+  cortar_o_proprio_cabelo: cortarOProprioCabelo,
+  o_barbeiro_percebeu: oBarbeiroPercebeu,
+  colar_na_prova: colarNaProva,
+  a_materia_que_voce_colou: aMateriaQueVoceColou,
+  carta_para_a_pessoa_errada: cartaParaAPessoaErrada,
+  quem_guardou_a_carta: quemGuardouACarta,
+  descer_de_rolima: ladeira,
+  a_cicatriz_da_ladeira: aCicatrizDaLadeira,
 };
 /** O storylet de uma entrada do livro: a ação do menu Agir vem com o prefixo dela. */
+/** O desenho de uma história, de uma travessura ou de uma ação do ano. */
+export const cenarioDe = (id: string): Cenario | undefined => CENARIOS[id] ?? ATOS[id];
 export const idDaRef = (ref: string | undefined): string => (ref ?? '').replace(/^jogada:/, '');

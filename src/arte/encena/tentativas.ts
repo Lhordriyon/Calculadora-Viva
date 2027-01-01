@@ -19,7 +19,7 @@ export const bullying: Cenario = (q, e) => {
   patio(q, e);
   if (e.quando === 'antes') {
     const ri = (i: number): number => Math.abs(balanco(t + i * 2, 1)) * 2;
-    g.forEach((a, i) => { const x = [128, 152, 172][i]!; gente(q, a, { lado: -1, bracos: [[-84, -90], [-20, 30]], rosto: { vira: -3, expr: 'riso' } }, x, 146 + (i % 2) * 6 - ri(i)); });
+    g.forEach((a, i) => { const x = [128, 152, 172][i]!; gente(q, a, { lado: -1, bracos: [i ? [-30, 50 + i * 20] : [-84, -90], [-20, 30]], rosto: { vira: -3, expr: 'riso' } }, x, 146 + (i % 2) * 6 - ri(i)); });
     const ja = gente(q, amigo, { queixo: [0, 2], bracos: [[-36, 90], [36, -90]], rosto: { vira: -3, olha: 0, expr: 'choro' } }, 96, 152);
     const j = gente(q, eu, { lado: 1, bracos: [[10, 20], [20, 40]], rosto: { vira: 3, expr: 'susto' } }, 46, 154);
     balao(q, 148, 74, (t >> 4) % 2 ? 'FUNDO DE GARRAFA!' : 'QUATRO OLHOS!', 16, 1);
@@ -65,7 +65,7 @@ export const esporte: Cenario = (q, e) => {
     parede(q, RODAPE, 'lisa', 20, 9); q.ret(0, 98, q.w, 18, 26); chao(q, RODAPE, 'ladrilho', 5, 4);
     objeto(q, 46, 50, 108, 46, (o) => { o.ret(0, 0, 108, 46, 12); o.ret(3, 3, 102, 40, 10); });
     objeto(q, 54, 56, 42, 34, (o) => { o.ret(0, 0, 42, 34, 23); o.ret(0, 24, 42, 10, 6); escrever(o, 7, 27, 'FUTEBOL', 21); o.elipse(21, 12, 8, 8, 6); for (const [x, y] of [[21, 12], [15, 8], [27, 8], [17, 18], [25, 18]] as const) o.ret(x - 1, y - 1, 3, 3, 1); });
-    objeto(q, 104, 58, 42, 34, (o) => { o.ret(0, 0, 42, 34, 27); o.ret(0, 24, 42, 10, 6); escrever(o, 5, 27, 'NATACAO', 26); for (let i = 0; i < 3; i++) for (let x = 0; x < 42; x++) o.px(x, 15 + i * 3 + Math.round(Math.sin((x + t) / 3)), 28); o.elipse(16, 12, 4, 4, 10); o.ret(12, 7, 9, 3, 16); o.linha(20, 14, 31, 8, 10); });
+    objeto(q, 104, 58, 42, 34, (o) => { o.ret(0, 0, 42, 34, 27); o.ret(0, 24, 42, 10, 6); escrever(o, 5, 27, 'NATAÇÃO', 26); for (let i = 0; i < 3; i++) for (let x = 0; x < 42; x++) o.px(x, 15 + i * 3 + Math.round(Math.sin((x + t) / 3)), 28); o.elipse(16, 12, 4, 4, 10); o.ret(12, 7, 9, 3, 16); o.linha(20, 14, 31, 8, 10); });
     const olha = (t >> 5) % 3; const j = gente(q, e.eu, { bracos: [[-20, 20], [40, 130]], rosto: { vira: olha === 0 ? -2 : olha === 1 ? 2 : 0, olha: olha === 2 ? 1 : -1, expr: olha === 2 ? 'sorriso' : 'foco' } }, 100, 153);
     const [x, y] = j.maos[1]; objeto(q, x - 3, y - 10, 9, 13, (o) => { o.ret(0, 0, 9, 13, 1); o.ret(1, 1, 7, 10, [31, 19, 28][(t >> 2) % 3]!); }); if (t % 16 < 6) balao(q, x + 22, y - 24, 'PLIM!', 31, 1);
     toques.push(toque('eu', 100, 153, j, 'Futebol, natação ou só mais uma fase?'), { x: 54, y: 56, w: 42, h: 34, fala: 'Terça e quinta. Trazer chuteira e fôlego.' }, { x: 104, y: 58, w: 42, h: 34, fala: 'Trazer touca. A touca puxa o cabelo.' });

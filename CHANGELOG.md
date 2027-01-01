@@ -4,6 +4,13 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ---
 
+## Dos 0 aos 18 · 01/01/2027 (no ramo de trabalho)
+
+- Toda história encenada da infância tem lugar, objeto, pose e reação próprios; dez que vinham só com texto ganharam desenho.
+- Escolhas antigas passam na frente do que o mundo marcou até os 17, e o resultado diz "Porque aos…" na hora em que elas voltam.
+- A televisão da sala: a família que empobrece a vende diante da criança (quatro cenas novas, com a de papel na parede).
+- Correções: dinheiro e guarda da família, trava da terça em casa, óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa.
+
 ## Carne e Osso, etapa 4 · 31/12/2026
 
 - 80 ações livres no botão Agir, a partir dos 7 anos (20 erradas, 20 arriscadas, 20 engraçadas, 20 ousadas), até três por ano. São storylets `jogada` com o campo `livre`; cada uma agenda uma cena só dela (o validador recusa a que não agenda), e a consequência cita a decisão.

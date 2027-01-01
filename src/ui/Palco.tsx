@@ -5,7 +5,7 @@ import { conteudo } from '../conteudo.ts';
 import type { Operacao } from '../motor/carteira.ts';
 import { oQueVemDepois } from '../motor/depois.ts';
 import { esperasDe, motivoParaNaoResponder } from '../motor/prazos.ts';
-import { fichasUsadas, NOMES_VERBO, type AcaoDisponivel } from '../motor/acoes.ts';
+import { fichasUsadas, nomeDoVerbo, type AcaoDisponivel } from '../motor/acoes.ts';
 import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import type { Verbo } from '../motor/constantes.ts';
@@ -190,7 +190,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
       <div class="palco com-evento">
         <section class="cartao-evento feito" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
           <p class="quando">
-            {anos(vida.idade)} · {vida.ano} · <b>{vida.idade < 4 ? 'e foi assim' : 'você fez'}</b>
+            {anos(feita.idade)} · {feita.ano} · <b>{feita.idade < 4 ? 'e foi assim' : 'você fez'}</b>
           </p>
           {feita.escolha && <p class="escolhida">→ {feita.escolha.texto}</p>}
           <p class="texto" id="texto-evento">
@@ -231,7 +231,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
       <div class="palco">
         <section class="ficha" aria-labelledby="titulo-ficha">
           <p class="quando" id="titulo-ficha">
-            {NOMES_VERBO[lista.verbo]}: o que, exatamente?
+            {nomeDoVerbo(lista.verbo, vida.idade)}: o que, exatamente?
           </p>
           <div class="opcoes-acao">
             {lista.opcoes.map((o) => (
@@ -296,7 +296,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                   }}
                 >
                   <Icone nome={ICONE_DO_VERBO[a.verbo]} tamanho={20} classe="ico" />
-                  <b>{NOMES_VERBO[a.verbo]}</b>
+                  <b>{nomeDoVerbo(a.verbo, vida.idade)}</b>
                   {a.opcoes.some((o) => o.novo) && (
                     <span class="ponto-novo">
                       <span class="so-leitor">, tem novidade</span>

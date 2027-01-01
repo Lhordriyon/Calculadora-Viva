@@ -95,7 +95,8 @@ export function livreRecente(e: EstadoVida, c: Conteudo): Entrada | null {
 export function livresDe(e: EstadoVida, c: Conteudo): JogadaDisponivel[] {
   if (!e.vivo || e.pendente) return [];
   return c.jogadas
-    .filter((s) => s.livre && elegivel(s, e, undefined))
+    // Antes dos 18, só o que tem desenho próprio: a criança que pula a catraca é vista pulando.
+    .filter((s) => s.livre && (s.encenada || e.idade >= 18) && elegivel(s, e, undefined))
     .map((s) => {
       const ctx = contexto(e, { ator: undefined, valores: s.valores, trechos: s.trechos });
       return { s, texto: capitalizar(renderizar(s.texto, ctx)), preco: precoDe(s), opcoes: opcoesDe(e, s, undefined, ctx), custos: (s.escolhas ?? []).map(custoDaEscolha), daEmpresa: (s.escolhas ?? []).map(() => 0) };

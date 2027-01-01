@@ -47,21 +47,21 @@ export const enem: Cenario = (q, e) => {
   const fiscal = alguem('fiscal da prova', 51, false, 'social');
   const prova = (min: number): void => {
     parede(q, RODAPE, 'lisa', 6, 5); q.ret(0, 96, q.w, 20, 28); chao(q, RODAPE, 'ladrilho', 5, 4);
-    objeto(q, 34, 56, 92, 34, (o) => { o.ret(0, 0, 92, 34, 11); o.ret(2, 2, 88, 30, 21); escrever(o, 32, 6, 'ENEM', 6, 2); escrever(o, 17, 22, 'SO CANETA PRETA', 19, 1); });
+    objeto(q, 34, 56, 92, 34, (o) => { o.ret(0, 0, 92, 34, 11); o.ret(2, 2, 88, 30, 21); escrever(o, 32, 6, 'ENEM', 6, 2); escrever(o, 17, 22, 'SÓ CANETA PRETA', 19, 1); });
     relogioDeParede(q, 166, 72, min);
   };
   const sentado = (a: Aparencia, x: number, y: number, pose: Pose = {}): ReturnType<typeof posar> => naCadeira(q, a, x, y, { bracos: [[-30, 60], [44, 30 + balanco(t, 2) * 6]], rosto: { olha: 1, expr: 'foco' }, ...pose }, 14);
   const outros = (): void => { [[36, 'um'], [166, 'dois']].forEach(([x, k]) => { sentado(alguem(`candidato ${k}`, 18, k === 'um', 'camiseta'), x as number, 136); mesinha(q, x as number, 122, 36); q.ret((x as number) - 6, 120, 12, 3, 6); }); };
   if (e.quando === 'antes') {
-    prova(780 + t); outros();
-    const passa = Math.round(133 + Math.sin(t / 18) * 6);
-    const jf = gente(q, fiscal, { lado: Math.cos(t / 18) >= 0 ? 1 : -1, bracos: [[-20, 20], [-14, 20]], bracosAtras: true, pernas: [[14 * balanco(t, 2), 0], [-14 * balanco(t, 2), 0]], rosto: { vira: Math.cos(t / 18) >= 0 ? 3 : -3, olha: 1, expr: 'serio' } }, passa, 142, false, 9);
-    const j = sentado(e.eu, 100, 154, { bracos: [[-46, 160], [44, 30]], maosNoRosto: true, rosto: { vira: 0, olha: t % 40 < 26 ? 1 : -1, expr: t % 40 < 26 ? 'foco' : 'susto' } });
-    gota(q, j.cabeca[0] + 13, j.cabeca[1] - 8, t);
-    mesinha(q, 100, 138, 62);
-    objeto(q, 78, 129, 24, 11, (o) => { o.ret(0, 0, 24, 11, 6); for (let y = 2; y < 10; y += 3) for (let x = 2; x < 22; x += 4) { o.moldura(x, y, 3, 2, 31); } o.ret(2, 2, 2, 1, 0); o.ret(10, 5, 2, 1, 0); }); objeto(q, 104, 131, 18, 9, (o) => { o.ret(0, 0, 18, 9, 20); for (let y = 2; y < 8; y += 2) o.ret(2, y, 13, 1, 3); });
+    // A véspera, no quarto: a prova é no domingo, e a escolha é o que se faz até lá.
+    quarto(q, e, true);
+    objeto(q, 92, 62, 34, 30, (o) => { o.ret(0, 0, 34, 30, 6); o.ret(0, 0, 34, 8, 16); escrever(o, 9, 1, 'ENEM', 6, 1); for (let y = 11; y < 28; y += 6) for (let x = 3; x < 32; x += 6) o.ret(x, y, 4, 3, 5); for (const y of [17, 23]) { o.moldura(2, y - 1, 6, 5, 16, 16); } });
+    const j = naCadeira(q, e.eu, 96, 152, { bracos: [[-46, 160], [44, 30 + balanco(t, 2) * 6]], maosNoRosto: true, rosto: { vira: 1, olha: t % 40 < 26 ? 1 : -1, expr: t % 40 < 26 ? 'foco' : 'susto' } }, 14);
+    gota(q, j.cabeca[0] - 13, j.cabeca[1] - 8, t); mesinha(q, 108, 138, 76);
+    ([[16, 30], [23, 24], [27, 34], [19, 26], [30, 30]] as const).forEach(([c, w], i) => objeto(q, 122 + ((i * 3) % 5), 133 - i * 6, Math.min(w, 24), 6, (o) => { o.ret(0, 0, 34, 6, c); o.ret(0, 1, 3, 4, 6); }));
+    objeto(q, 92, 133, 22, 6, (o) => { o.ret(0, 0, 22, 6, 6); for (let y = 1; y < 6; y += 2) o.ret(2, y, 17, 1, 4); });
     q.linha(j.maos[1][0], j.maos[1][1], j.maos[1][0] - 4, j.maos[1][1] + 5, 0);
-    toques.push(toque('eu', 100, 154, j, '“Discorra.” Sobre ISSO?'), toque('', passa, 142, jf, 'Silêncio. Faltam quatro horas e cinquenta.'), { x: 76, y: 127, w: 28, h: 14, fala: 'Cartão-resposta. Não dobre. Não respire em cima.' });
+    toques.push(toque('eu', 96, 152, j, 'Domingo. Este domingo. O de agora.'), { x: 120, y: 104, w: 30, h: 36, fala: 'Cinco apostilas. Uma delas ainda no plástico.' }, { x: 92, y: 62, w: 34, h: 30, fala: 'Dois domingos circulados de vermelho.' });
     return toques;
   }
   const aprovado = (): void => {
@@ -114,7 +114,7 @@ export const enem: Cenario = (q, e) => {
     const j = naCadeira(q, e.eu, 98, 154, acorda ? { bracos: [[-120, -150], [120, 150]], rosto: { vira: 2, expr: 'susto' } } : { queixo: [0, 9], bracos: [[-50, 84], [50, -84]], rosto: { olha: 1, pisca: true, expr: 'sono' } }, 14);
     mesinha(q, 98, 138, 62);
     const [x, y] = jf.maos[1]; objeto(q, x - 15, y - 1, 20, 9, (o) => { o.ret(0, 0, 20, 9, 20); for (let i = 2; i < 8; i += 2) o.ret(2, i, 15, 1, 3); });
-    if (!acorda) for (let i = 0; i < 3; i++) { const v = (t + i * 8) % 24; escrever(q, 110 + i * 4 + (v >> 2), 108 - v, 'Z', 26, 1 + (v > 12 ? 1 : 0)); } else balao(q, 84, 78, 'HAM?', 16, 2);
+    if (!acorda) for (let i = 0; i < 3; i++) { const v = (t + i * 8) % 24; escrever(q, 110 + i * 4 + (v >> 2), 108 - v, 'Z', 26, 1 + (v > 12 ? 1 : 0)); } else balao(q, 84, 78, 'HÃ?', 16, 2);
     toques.push(toque('eu', 98, 154, j, acorda ? 'JÁ? Mas eu só fechei um olho!' : '(Sonha com um xis enorme.)'), toque('', 146, 150, jf, 'Tempo esgotado. Bom dia.'));
     return toques;
   }
@@ -154,7 +154,7 @@ export const paiVolta: Cenario = (q, e) => {
   const { t } = e;
   const toques: Toque[] = [];
   const pai = e.quem('pai') ?? alguem('pai que voltou', e.eu.idade + 27, false, 'polo');
-  const telefone = (x: number, linhas: () => void): void => { objeto(q, x, 60, 58, 88, (o) => { o.ret(0, 0, 58, 88, 1); o.ret(3, 4, 52, 78, 28); o.ret(3, 4, 52, 12, 26); o.elipse(11, 10, 4, 4, 4); o.elipse(11, 8, 2, 2, 6); o.ret(9, 11, 5, 3, 6); escrever(o, 18, 7, 'NUMERO ?', 6); }); linhas(); };
+  const telefone = (x: number, linhas: () => void): void => { objeto(q, x, 60, 58, 88, (o) => { o.ret(0, 0, 58, 88, 1); o.ret(3, 4, 52, 78, 28); o.ret(3, 4, 52, 12, 26); o.elipse(11, 10, 4, 4, 4); o.elipse(11, 8, 2, 2, 6); o.ret(9, 11, 5, 3, 6); escrever(o, 18, 7, 'NÚMERO ?', 6); }); linhas(); };
   const fala = (x: number, y: number, w: number, texto: string, minha = false): void => objeto(q, x, y, w, 11, (o) => { o.ret(0, 0, w, 11, minha ? 24 : 6); escrever(o, 3, 3, texto, minha ? 21 : 2); });
   if (e.quando === 'antes') {
     quarto(q, e); 
@@ -185,7 +185,7 @@ export const paiVolta: Cenario = (q, e) => {
     return toques;
   }
   if (t < 34) {
-    quarto(q, e); telefone(100, () => { fala(105, 82, 18, 'OI.'); fala(117, 97, 37, e.eu.mulher ? 'OBRIGADA' : 'OBRIGADO', true); if (t > 12) fala(117, 112, 37, 'MAS NAO.', true); });
+    quarto(q, e); telefone(100, () => { fala(105, 82, 18, 'OI.'); fala(117, 97, 37, e.eu.mulher ? 'OBRIGADA' : 'OBRIGADO', true); if (t > 12) fala(117, 112, 37, 'MAS NÃO.', true); });
     const j = gente(q, e.eu, { lado: 1, bracos: [[30, 90], [44, 120]], rosto: { vira: 2, olha: 1, expr: 'serio' } }, 66, 152);
     toques.push(toque('eu', 66, 152, j, '(Lê três vezes. Manda.)'));
     return toques;
@@ -243,14 +243,14 @@ export const namoro: Cenario = (q, e) => {
   if (e.quando === 'antes') {
     casa(true);
     const n = Math.min(4, 1 + Math.floor(t / 9));
-    conversa([['LEMBRA?', false], ['DEPENDE', true], ['DE QUE?', false], ['DO SABOR', true]], n);
+    conversa([['LEMBRA?', false], ['DEPENDE', true], ['DE QUÊ?', false], ['DO SABOR', true]], n);
     if (n === 4 && t % 12 < 8) objeto(q, 116, 130, 18, 9, (o) => { o.ret(0, 0, 18, 9, 6); for (let i = 0; i < 3; i++) o.ret(4 + i * 4, 4 - ((t >> 1) % 3 === i ? 1 : 0), 2, 2, 3); });
     const j = eu({ bracos: [[-20, 110], [30, 120]], rosto: { vira: 2, olha: 1, expr: (t >> 3) % 3 ? 'riso' : 'vergonha' } });
     toques.push({ x: 56, y: 90, w: 32, h: 58, quem: 'eu', fala: '(Ri sozinh{o|a} para o telefone.)'.replace('{o|a}', e.eu.mulher ? 'a' : 'o') }, { x: 110, y: 58, w: 60, h: 92, fala: 'Três horas de conversa. Bateria: 4%.' }); void j;
     return toques;
   }
   if (e.escolha === 1) {
-    casa(false); conversa([['E AI?', false], ['HAHA', true], ['HAHA O QUE?', false]], t > 14 ? 3 : 2);
+    casa(false); conversa([['E AÍ?', false], ['HAHA', true], ['HAHA O QUÊ?', false]], t > 14 ? 3 : 2);
     const j = eu({ bracos: [[-20, 20], [20, -20]], rosto: { vira: -3, olha: -1, expr: 'serio', pisca: t % 22 === 0 } });
     toques.push({ x: 56, y: 90, w: 32, h: 58, quem: 'eu', fala: '(Respondo amanhã. Ou nunca.)' }, { x: 110, y: 58, w: 60, h: 92, fala: 'Visto por último: agora mesmo.' }); void j;
     return toques;

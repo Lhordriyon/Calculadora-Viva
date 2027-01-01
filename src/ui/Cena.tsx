@@ -7,9 +7,9 @@ import { pessoa, retrato, type Aparencia } from '../arte/gente.ts';
 import type { NomeLugar } from '../arte/lugares.ts';
 import { sombra } from '../arte/moveis.ts';
 import type { Toque } from '../arte/encena/pecas.ts';
-import { CENARIOS, idDaRef } from '../arte/encenar.ts';
+import { cenarioDe, idDaRef } from '../arte/encenar.ts';
 import { bichoDe, naFrente } from '../arte/objetos.ts';
-import { ctxDe, desenharLugar, naParede, nomeDoLugar, ondeAcontece, ondeTrabalha, type Onde } from '../arte/onde.ts';
+import { desenharLugar, naParede, nomeDoLugar, ondeAcontece, ondeTrabalha, type Onde } from '../arte/onde.ts';
 import { Quadro, sorte } from '../arte/quadro.ts';
 import type { NomeRoupa } from '../arte/roupas.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
@@ -18,6 +18,7 @@ import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { pintar, pontosDaTela, semMovimento } from './pintar.ts';
 import { gravarRostos, rostos } from './rostos.ts';
 import { vibrar } from './vibrar.ts';
+import { elencoDe, encenadaDe } from './encenada.ts';
 
 /** O tempo de um quadro da cena: oito por segundo. */
 const QUADRO_MS = 125;
@@ -102,7 +103,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const ali = p ? null : feita;
   const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, idDaRef(ali.ref), conteudo.porId.get(idDaRef(ali.ref))?.palco) : aba === 'ano' && fora ? fora : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
   // A história com cena própria desenha tudo: o lugar, a pose e, depois da escolha, o que aconteceu.
-  const cenario = CENARIOS[p ? p.storylet : ali ? idDaRef(ali.ref) : ''];
+  const cenario = cenarioDe(p ? p.storylet : ali ? idDaRef(ali.ref) : '');
   const partes = useRef<Toque[]>([]);
   const caixa = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
@@ -115,7 +116,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const figuras = useMemo<Figura[]>(() => {
     const emCasa = onde === 'casa';
     let outros = p ? quemAparece(vida, p.texto, p.ator, p.fonte) : ali ? quemAparece(vida, ali.texto) : [];
-    if (!p && !ali) outros = onde === 'rua' ? [...(['pet', 'amigo'] as const).filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false)] : emCasa ? deCasa(vida) : ['colega', 'chefe', 'gestor'].filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false).slice(0, 2);
+    if (!p && !ali) outros = onde === 'rua' ? [...(['pet', 'amigo'] as const).filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false)] : emCasa || (aba === 'ano' && vida.idade < 18) ? deCasa(vida).slice(0, emCasa ? 4 : 2) : ['colega', 'chefe', 'gestor'].filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false).slice(0, 2);
     else if (!outros.length && emCasa) outros = deCasa(vida).slice(0, 2);
     // O bebê nunca está só.
     if (vida.idade < 6 && !outros.some((x) => ['mae', 'pai', 'avo'].includes(x))) outros = [...deCasa(vida).filter((x) => x !== 'pet').slice(0, 1), ...outros].slice(0, 4);
@@ -123,25 +124,16 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     const bichos = outros.filter((x) => vida.entidades[x]?.tipo === 'animal');
     // Sem nada acontecendo, a casa vive: cada um no seu canto, fazendo a sua coisa.
     const postos = (emCasa && !p && !ali ? ESPALHADOS : LUGARES_EM_CENA)[Math.min(4, pessoas.length - 1)]!;
-    const lista: Figura[] = pessoas.map((id, i) => ({ id, x: postos[i]![0], y: postos[i]![1], ap: aparenciaDe(vida, id, rostos, emCasa), nome: vida.entidades[id]!.nome, fase: Math.floor(sorte(chaveDoRosto(vida.entidades[id]!), 'f') * 30) }));
+    const lista: Figura[] = pessoas.map((id, i) => ({ id, x: postos[i]![0], y: postos[i]![1], ap: aparenciaDe(vida, id, rostos, emCasa || aba === 'ano'), nome: vida.entidades[id]!.nome, fase: Math.floor(sorte(chaveDoRosto(vida.entidades[id]!), 'f') * 30) }));
     for (const id of bichos) lista.push({ id, x: postos.length > 3 ? 100 : postos[postos.length - 1]![0] + 30, y: 6, ap: null, nome: vida.entidades[id]!.nome, fase: 3 });
     return lista;
-  }, [vida, onde]);
+    // `ali` na conta: sem ele, a casa guardava a foto de três pessoas em pé da cena que acabou de passar.
+  }, [vida, onde, ali]);
   useEffect(gravarRostos);
   const afazeres = useMemo(() => (onde === 'casa' && !p && !ali && vida.vivo ? rotinas(vida, figuras.flatMap((f) => (f.ap ? [{ id: f.id, ap: f.ap }] : []))) : null), [figuras]);
   const elenco = useMemo(() => {
     if (!cenario) return null;
-    const guardados = new Map<string, Aparencia | undefined>();
-    const quem = (papel: string): Aparencia | undefined => {
-      if (!guardados.has(papel)) { const en = vida.entidades[papel]; guardados.set(papel, en && en.tipo === 'pessoa' && en.vivo !== false ? aparenciaDe(vida, papel, rostos, true) : undefined); }
-      return guardados.get(papel);
-    };
-    const eu = aparenciaDe(vida, 'eu', rostos, true);
-    const deQuem = p ? p.ator : ali?.ator;
-    const foi = deQuem ? vida.entidades[deQuem] : undefined;
-    const partiu = foi && foi.tipo === 'pessoa' && foi.vivo === false ? { ...aparenciaDe(vida, deQuem!, rostos, true), estado: 'feliz' as const } : undefined;
-    // O gesso é do fim da cena, não do começo dela.
-    return { quem, partiu, eu: eu.queda === 'gesso' ? { ...eu, queda: undefined } : eu };
+    return elencoDe(vida, p ? p.ator : ali?.ator);
   }, [vida, cenario]);
 
   // O que acabou de acontecer aparece em cima da cabeça: moedas, coração, nuvem.
@@ -152,7 +144,8 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     const agora = { s: n['saude'] ?? 0, f: n['felicidade'] ?? 0, d: n['dinheiro'] ?? 0, semente: vida.semente };
     const a = antes.current;
     antes.current = agora;
-    if (!a || a.semente !== agora.semente) return;
+    // A criança reage ao que viveu, não ao humor do ano: a nuvenzinha na praia não tinha motivo nenhum.
+    if (!a || a.semente !== agora.semente || (vida.idade < 18 && vida.historico.at(-1)?.tipo === 'linha')) return;
     const dinheiro = agora.d - a.d;
     const tipo = agora.s <= a.s - 5 ? 'dor' : agora.f >= a.f + 3 ? 'bom' : agora.f <= a.f - 3 ? 'ruim' : Math.abs(dinheiro) > Math.max(500, Math.abs(a.d) * 0.15) ? (dinheiro > 0 ? 'ganhou' : 'perdeu') : null;
     if (tipo) reacao.current = { tipo, t: t.current };
@@ -192,9 +185,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     if (cenario && elenco) {
       // Sem movimento, a cena fica no quadro que conta a história: o começo da pergunta, o fim da resposta.
       const passou = quieto ? (ali ? 60 : 3) : k - entrou.current;
-      const marcas = vida.entidades['eu']!.q;
-      const ctx = ctxDe(vida, conteudo, { t: passou, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 });
-      partes.current = cenario(q, { t: passou, quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, eu: elenco.eu, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, resultado: ali?.resultado, partiu: elenco.partiu, quem: elenco.quem, marca: (m) => (marcas[m]?.v ?? 0) > 0, ctx });
+      partes.current = cenario(q, encenadaDe(vida, conteudo, elenco, passou, { quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, resultado: ali?.resultado }));
       mao.pontos = mao.pontos.filter((a) => k - a.t < 5);
       for (const a of mao.pontos) for (let i = 0; i < 6; i++) { const d = 2 + (k - a.t) * 3; q.px(Math.round(a.x + Math.cos((i * Math.PI) / 3) * d), Math.round(a.y + Math.sin((i * Math.PI) / 3) * d), i % 2 ? 20 : 6); }
       return pintar(el, q);

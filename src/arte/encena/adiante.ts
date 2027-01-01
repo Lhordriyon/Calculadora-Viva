@@ -8,7 +8,7 @@ import { balao } from './lugares.ts';
 import { adulto, alguem, balanco, caramelo, entre, gente, gota, sala, toque, type Cenario, type Toque } from './pecas.ts';
 
 const padaria = (q: Quadro): void => {
-  parede(q, RODAPE, 'lisa', 20, 9); chao(q, RODAPE, 'ladrilho', 6, 5); objeto(q, 24, 54, 76, 15, (o) => { o.ret(0, 0, 76, 15, 16); escrever(o, 10, 4, 'PAO QUENTE', 6); });
+  parede(q, RODAPE, 'lisa', 20, 9); chao(q, RODAPE, 'ladrilho', 6, 5); objeto(q, 24, 54, 76, 15, (o) => { o.ret(0, 0, 76, 15, 16); escrever(o, 10, 4, 'PÃO QUENTE', 6); });
   objeto(q, 22, 76, 64, 54, (o) => { o.ret(0, 0, 64, 54, 11); o.ret(3, 3, 58, 30, 28); o.ret(3, 17, 58, 2, 11); o.ret(0, 34, 64, 20, 12); for (let i = 0; i < 7; i++) { o.ret(6 + i * 8, 10, 6, 6, 18); o.ret(7 + i * 8, 10, 4, 1, 20); o.ret(6 + i * 8, 26, 6, 5, i % 2 ? 31 : 12); o.ret(7 + i * 8, 25, 4, 1, 6); } });
 };
 const musica = (q: Quadro, x: number, y: number, t: number): void => { for (const d of [0, 9]) { const s = (t + d) % 18; const a = x + Math.round(Math.sin(s / 3) * 4) + d; q.elipse(a, y - s, 2, 1, 30); q.ret(a + 1, y - s - 7, 1, 7, 30); q.ret(a + 1, y - s - 7, 4, 2, 30); } };

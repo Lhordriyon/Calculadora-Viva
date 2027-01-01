@@ -1,14 +1,16 @@
-import { useCallback } from 'preact/hooks';
+import { useCallback, useMemo } from 'preact/hooks';
 import { PES } from '../arte/base.ts';
 import { aparenciaDe, quemAparece } from '../arte/elenco.ts';
 import { pessoa } from '../arte/gente.ts';
 import { sombra } from '../arte/moveis.ts';
 import { bichoDe } from '../arte/objetos.ts';
+import { cenarioDe } from '../arte/encenar.ts';
 import { desenharLugar, ondeAcontece } from '../arte/onde.ts';
 import { Quadro } from '../arte/quadro.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { Desenho } from './Rosto.tsx';
+import { elencoDe, encenadaDe } from './encenada.ts';
 import { rostos } from './rostos.ts';
 
 const POSTOS: readonly (readonly number[])[] = [[100], [84, 122], [100, 66, 134]];
@@ -19,8 +21,15 @@ const NOITE = /\b(noite|madrugada|jantar|de noite|dormir|insônia|sono)\b/i;
  * desenho do palco (o lugar, a casa, a época), sem os toques: nenhuma história aparece só com texto.
  */
 export function Vista({ vida, conteudo, texto, id, largura }: { vida: EstadoVida; conteudo: Conteudo; texto: string; id: string; largura: number }) {
+  const cenario = cenarioDe(id);
+  const elenco = useMemo(() => (cenario ? elencoDe(vida, undefined) : null), [vida, cenario]);
   const desenhar = useCallback(
     (t: number): Quadro => {
+      if (cenario && elenco) {
+        const q = new Quadro(200, 160, 9);
+        cenario(q, encenadaDe(vida, conteudo, elenco, t, { quando: 'antes', escolha: 0, certo: true, ator: undefined, texto, resultado: undefined }));
+        return q;
+      }
       const onde = ondeAcontece(vida, texto, id, conteudo.porId.get(id)?.palco);
       const emCasa = onde === 'casa';
       const gente = ['eu', ...quemAparece(vida, texto).filter((x) => vida.entidades[x])].slice(0, 3);

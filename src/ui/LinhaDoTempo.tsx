@@ -2,7 +2,7 @@ import { memo } from 'preact/compat';
 import { useMemo } from 'preact/hooks';
 import { parteEfetiva } from '../motor/campos.ts';
 import { nomeNaEpoca } from '../motor/pessoas.ts';
-import { NOMES_VERBO } from '../motor/acoes.ts';
+import { nomeDoVerbo } from '../motor/acoes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { capitulosDe, type Capitulo } from '../motor/capitulos.ts';
@@ -15,7 +15,7 @@ import { Icone } from './Icones.tsx';
 function verboDe(h: Entrada, c: Conteudo): string | undefined {
   if (h.tipo !== 'acao' || !h.ref) return undefined;
   const s = c.porId.get(h.ref);
-  return s?.verbo ? NOMES_VERBO[s.verbo] : undefined;
+  return s?.verbo ? nomeDoVerbo(s.verbo, h.idade) : undefined;
 }
 
 /** Operações da folha (e regras que contam algo) pelo grupo do ref: "empresa:abrir" → Empresa. */

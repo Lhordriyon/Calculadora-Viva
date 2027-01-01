@@ -24,10 +24,10 @@ export const primeiraPalavra: Cenario = (q, e) => {
   const toques: Toque[] = [];
   const bebe: Aparencia = { ...e.eu, estado: 'saudavel' };
   sala(q, e, 84);
-  const familia = [['mae', 'MAMAE', e.quem('avo') ? 64 : 48], ['pai', 'PAPAI', 150], ['avo', 'VO', 34]] as const;
+  const familia = [['mae', 'MAMÃE', e.quem('avo') ? 64 : 48], ['pai', 'PAPAI', 150], ['avo', 'VÓ', 34]] as const;
   const ali = familia.flatMap(([papel, palavra, x]) => { const a = e.quem(papel); return a ? [{ papel, palavra, x, a }] : []; });
-  if (ali.length < 2) ali.push({ papel: '' as 'mae', palavra: 'AGUA' as 'VO', x: 150, a: alguem('vizinha do bolao', 44, true, 'florido') });
-  const venceu = e.quando === 'depois' ? (['MAMAE', 'PAPAI', 'VO'] as const)[e.escolha] : undefined;
+  if (ali.length < 2) ali.push({ papel: '' as 'mae', palavra: 'ÁGUA' as 'VÓ', x: 150, a: alguem('vizinha do bolao', 44, true, 'florido') });
+  const venceu = e.quando === 'depois' ? (['MAMÃE', 'PAPAI', 'VÓ'] as const)[e.escolha] : undefined;
   const falou = e.quando === 'depois' && t > 7;
   if (e.quando === 'depois' && e.escolha === 3 && t > 26) {
     // o "não" que pegou gosto: para o mingau, para o banho, para a câmera
@@ -45,7 +45,7 @@ export const primeiraPalavra: Cenario = (q, e) => {
     const j = gente(q, quem, { lado: -1, bracos: [[-50, -84], [-60, -92]], rosto: { vira: -3, olha: 1, expr: t % 18 < 9 ? 'susto' : 'serio' } }, 146, 148);
     if (qual === 0) { q.linha(j.maos[1][0], j.maos[1][1], j.maos[1][0] - 12, j.maos[1][1] + 1, 4); q.ret(j.maos[1][0] - 17, j.maos[1][1] - 1, 6, 4, 20); }
     if (qual === 2) { objeto(q, j.maos[1][0] - 8, j.maos[1][1] - 10, 9, 14, (o) => { o.ret(0, 0, 9, 14, 1); o.ret(1, 1, 7, 11, 28); }); if (t % 9 < 2) q.elipse(j.maos[1][0] - 9, j.maos[1][1] - 7, 3, 3, 6); }
-    balao(q, 86, 70, 'NAO!', 16);
+    balao(q, 86, 70, 'NÃO!', 16);
     toques.push({ x: 74, y: 96, w: 48, h: 54, quem: 'eu', fala: 'Não! Não. Não?' }, toque(papel, 146, 148, j, ['É de banana…', 'É só água…', 'Só uma foto…'][qual]!));
     return toques;
   }
@@ -58,11 +58,11 @@ export const primeiraPalavra: Cenario = (q, e) => {
     // o papel do bolão, com a aposta de cada um
     if (!ganhou) objeto(q, f.x - 11, j.maos[1][1] - 1, 23, 9, (o) => { o.ret(0, 0, 23, 9, perdeu ? 5 : 20); escrever(o, 12 - f.palavra.length * 2, 2, f.palavra, perdeu ? 3 : 15); });
     else coracao(q, f.x + 14, j.cabeca[1] - 10 - ((t >> 1) % 5));
-    toques.push(toque(f.papel, f.x, 148, j, ganhou ? 'FALOU! Falou! Todo mundo ouviu!' : perdeu ? 'Eu ouvi outra coisa.' : `Fala “${f.palavra === 'VO' ? 'vó' : f.palavra === 'MAMAE' ? 'mamãe' : f.palavra === 'PAPAI' ? 'papai' : 'água'}”. Fala.`));
+    toques.push(toque(f.papel, f.x, 148, j, ganhou ? 'FALOU! Falou! Todo mundo ouviu!' : perdeu ? 'Eu ouvi outra coisa.' : `Fala “${f.palavra === 'VÓ' ? 'vó' : f.palavra === 'MAMÃE' ? 'mamãe' : f.palavra === 'PAPAI' ? 'papai' : 'água'}”. Fala.`));
   }
   const abre = e.quando === 'antes' ? t % 12 < 6 : falou;
-  cadeirao(q, 98, 152, () => posar(q, bebe, { quadril: 20, bracos: falou ? [[-130, -150], [130, 150]] : [[-60, -30 - balanco(t, 2) * 30], [60, 30 + balanco(t, 2) * 30]], rosto: { vira: falou && e.escolha < 3 ? (['MAMAE', 'VO'].includes(venceu ?? '') ? -3 : 3) : balanco(t, 9) * 2, expr: abre ? (e.escolha === 3 && falou ? 'raiva' : falou ? 'riso' : 'susto') : 'serio' } }, 98, 152));
-  if (falou) { balao(q, 98, 72, venceu ? `${venceu}!` : 'NAO!', venceu ? 26 : 16); if (venceu) confete(q, t); }
+  cadeirao(q, 98, 152, () => posar(q, bebe, { quadril: 20, bracos: falou ? [[-130, -150], [130, 150]] : [[-60, -30 - balanco(t, 2) * 30], [60, 30 + balanco(t, 2) * 30]], rosto: { vira: falou && e.escolha < 3 ? (['MAMÃE', 'VÓ'].includes(venceu ?? '') ? -3 : 3) : balanco(t, 9) * 2, expr: abre ? (e.escolha === 3 && falou ? 'raiva' : falou ? 'riso' : 'susto') : 'serio' } }, 98, 152));
+  if (falou) { balao(q, 98, 72, venceu ? `${venceu}!` : 'NÃO!', venceu ? 26 : 16); if (venceu) confete(q, t); }
   else if (t % 12 < 6) balao(q, 98, 78, e.quando === 'antes' ? ['MMM', 'PA', 'GU'][Math.floor(t / 12) % 3]! : '...', 3, 1);
   toques.push({ x: 80, y: 100, w: 36, h: 50, quem: 'eu', fala: falou ? (venceu ? 'Hã? O que foi que eu disse?' : 'Não!') : 'Mmm… mmmm…' });
   return toques;

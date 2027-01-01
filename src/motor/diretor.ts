@@ -348,6 +348,14 @@ function doAnoNaPrisao(e: EstadoVida, c: Conteudo): Candidato | null {
 function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   if (e.entidades['eu']?.q[NA_PRISAO]) return doAnoNaPrisao(e, c);
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
+  // 0z. O primeiro passo do sonho só espera a prova que não tem outro ano, o que é deste ano e a resposta que se perderia: a prova aos 17,
+  //     o curso e as voltas da infância empurravam a primeira chance de quem sonhou aos 16 para os 30.
+  const estreantes = e.idade < 30 ? sonhosSemPasso(e, c).filter((id) => !daSituacao(c).some((s) => s.situacao === 'sonho' && s.condicoes?.marcas?.includes(id) && e.vistos[s.id])) : [];
+  if (estreantes.length > 0 && e.agenda.every((a) => a.ano > e.ano || (!DESTE_ANO.has(a.evento) && !ehVelorio(a.evento) && !a.evento.startsWith('curso_') && !venceHoje(e, c, a) && !(daEscolha(e, a) && noUltimoAno(e, c, a))))
+    && (e.idade === 17 || candidatosDe(fila(daIdade, 'provas', (s) => PROVAS.has(s.id)), e, memoria, 'diretor', () => true).length === 0)) {
+    const estreia = candidatosDe(fila(daIdade, 'sonho', (s) => s.situacao === 'sonho').filter((s) => estreantes.some((id) => s.condicoes?.marcas?.includes(id))), e, memoria, 'diretor', () => true);
+    if (estreia.length > 0) return sortearPorSaliencia(e, estreia);
+  }
   // 0. Quem cumpriu os anos do curso se forma; quem se formou, ou saiu da escola, procura trabalho no mesmo ano: a cena do primeiro emprego não espera na fila da
   //     agenda (metade dos formados levava seis anos, e um terço nunca a via). Acontece uma vez: o resto da fila atrasa um ano só.
   if (e.agenda.every((a) => a.ano > e.ano || esperaUmAno(e, c.porId.get(a.evento)))) {
@@ -624,7 +632,10 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   // 3. Personagem em crise (tensão alta) passa na frente.
   const urgentes = dePersonagens.filter((x) => x.urgente);
   if (urgentes.length > 0) return sortearPorSaliencia(e, urgentes);
-  const encenadas = daInfancia(e, c, memoria, dePersonagens);
+  const cenas = daInfancia(e, c, memoria, dePersonagens);
+  // O sonho que se acabou de escolher não espera atrás da rua e da escola: a primeira chance dele vem logo (o teste do passo do sonho).
+  const doSonho = cenas.filter((x) => x.s.situacao === 'sonho');
+  const encenadas = doSonho.length > 0 ? doSonho : cenas;
   // Na infância, dois anos vazios seguidos não: uma em cada quatro passava três ou mais sem nada, quase sempre dos 7 aos 10.
   if (encenadas.length > 0) return aleatorio(e.rng) < ritmoDaIdade(e) || !e.historico.some((h) => h.ano === e.ano - 1 && h.escolha !== undefined) ? sortearPorSaliencia(e, encenadas) : null;
   // 3b. A situação dura de hoje (sem trabalho, doente, devendo): depois do que tem data, antes do sorteio do ano.

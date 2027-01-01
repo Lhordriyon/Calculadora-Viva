@@ -33,7 +33,7 @@ export const LUGARES = {
   // ---- os dezesseis cenários de trabalho
   loja: (q, x) => {
     m.parede(q, RODAPE, 'lisa', 20, 19); m.chao(q, RODAPE, 'ladrilho', 6, 5); prateleira(q, 12, RODAPE + 2, 56, 72, 1, deAntes(x)); prateleira(q, 74, RODAPE + 2, 50, 72, 5, deAntes(x));
-    placa(q, 100, 26, x.epoca === 'antiga' ? 'ARMAZEM' : 'OFERTA', 6, 16);
+    placa(q, 100, 26, x.epoca === 'antiga' ? 'ARMAZÉM' : 'OFERTA', 6, 16);
     m.objeto(q, 132, RODAPE - 24, 54, 34, (o) => { o.ret(0, 6, 54, 28, 27); o.ret(0, 6, 54, 3, 6); o.ret(0, 28, 54, 6, 26); o.ret(8, 0, 14, 7, 2); o.ret(10, 1, 10, 3, (x.t >> 3) % 2 ? 23 : 22); });
     if (deAntes(x)) { q.ret(134, RODAPE - 30, 52, 13, 0); m.objeto(q, 150, RODAPE - 38, 22, 21, (o) => { o.ret(10, 2, 2, 18, 3); o.ret(4, 18, 14, 3, 3); const d = Math.round(Math.sin(x.t / 9) * 2); o.linha(2, 5 + d, 19, 5 - d, 3); o.ret(0, 11 + d, 6, 2, 19); o.ret(15, 11 - d, 6, 2, 19); o.linha(2, 5 + d, 2, 11 + d, 3); o.linha(19, 5 - d, 19, 11 - d, 3); }); q.ret(132, RODAPE - 18, 54, 28, 12); q.ret(132, RODAPE - 18, 54, 3, 13); sacas(q, 34, RODAPE + 30); return; }
     const p = x.t % 40; q.ret(134 + p, RODAPE - 21, 5, 4, 18); q.ret(134 + ((p + 20) % 40), RODAPE - 22, 4, 5, 23);
@@ -94,7 +94,7 @@ export const LUGARES = {
   quartel: (q, x) => {
     m.parede(q, RODAPE, 'lisa', 27, 26); q.ret(0, RODAPE - 30, LARGURA, 30, 25); m.chao(q, RODAPE, 'ladrilho', 4, 3); m.objeto(q, 130, 34, 50, 82, (o) => { o.ret(0, 0, 50, 82, 1); for (let i = 3; i < 50; i += 7) o.ret(i, 0, 3, 82, 4); o.ret(0, 36, 50, 4, 4); });
     m.objeto(q, 24, 34, 44, 30, (o) => { o.ret(0, 0, 44, 30, 11); o.ret(2, 2, 40, 26, 9); o.ret(5, 5, 8, 10, 6); o.ret(17, 5, 8, 10, 6); o.ret(29, 6, 9, 9, 19); o.linha(9, 10, 33, 20, 16); o.ret(16, 18, 10, 7, 28); }); computador(q, 26, RODAPE + 6, x.t, x.era);
-    const g = x.t % 8 < 4; q.ret(92, 30, 16, 5, 0); q.ret(93, 31, 7, 3, g ? 16 : 15); q.ret(100, 31, 7, 3, g ? 26 : 28); placa(q, 100, 42, x.epoca === 'antiga' ? 'GUARDA' : 'POLICIA', 6, 25);
+    const g = x.t % 8 < 4; q.ret(92, 30, 16, 5, 0); q.ret(93, 31, 7, 3, g ? 16 : 15); q.ret(100, 31, 7, 3, g ? 26 : 28); placa(q, 100, 42, x.epoca === 'antiga' ? 'GUARDA' : 'POLÍCIA', 6, 25);
   },
   tribunal: (q, x) => {
     m.parede(q, RODAPE, 'painel', 12, 13); m.chao(q, RODAPE, 'carpete', 16, 15); m.coluna(q, 14, RODAPE + 1); m.coluna(q, 170, RODAPE + 1);
@@ -111,7 +111,7 @@ export const LUGARES = {
       m.parede(q, RODAPE, 'painel', 12, 11); m.chao(q, RODAPE, 'marmore', 4, 3);
       m.objeto(q, 24, RODAPE - 44, 70, 52, (o) => { o.ret(0, 24, 70, 28, 12); o.ret(0, 24, 70, 3, 13); o.ret(0, 0, 70, 3, 19); for (let i = 1; i < 70; i += 5) o.ret(i, 3, 1, 21, 19); o.ret(26, 12, 18, 12, 0); o.ret(27, 13, 16, 11, 11); });
       m.objeto(q, 122, RODAPE - 40, 44, 46, (o) => { o.ret(0, 0, 44, 46, 3); o.ret(3, 3, 38, 40, 2); o.elipse(22, 22, 9, 9, 4); const a = x.t / 12; for (let i = 0; i < 4; i++) o.linha(22, 22, Math.round(22 + Math.cos(a + (i * Math.PI) / 2) * 8), Math.round(22 + Math.sin(a + (i * Math.PI) / 2) * 8), 19); o.ret(36, 10, 3, 6, 19); o.ret(36, 30, 3, 6, 19); });
-      placa(q, 134, 62, 'CASA BANCARIA', 19, 1);
+      placa(q, 134, 62, 'CASA BANCÁRIA', 19, 1);
       return;
     }
     m.parede(q, RODAPE, 'lisa', 1, 0); m.chao(q, RODAPE, 'marmore', 4, 3); m.objeto(q, 24, 28, 152, 46, (o) => { o.ret(0, 0, 152, 46, 25); for (let j = 8; j < 46; j += 9) o.ret(0, j, 152, 1, 26); let a = 30; for (let i = 0; i < 150; i++) { const k = i + (x.t >> 1); const n = Math.round(24 - i * 0.07 + Math.sin(k / 6) * 6 + Math.sin(k / 2.3) * 3); if (i) o.linha(i, a, i, n, n <= a ? 23 : 16); a = n; } });
@@ -122,7 +122,7 @@ export const LUGARES = {
     for (const i of [8, 168]) m.objeto(q, i, RODAPE - 38, 24, 42, (o) => { o.ret(0, 0, 24, 42, 1); o.elipse(12, 11, 7, 7, 3); o.elipse(12, 11, 3 + ((x.t >> 1) % 2), 3, 2); o.elipse(12, 29, 9, 9, 3); o.elipse(12, 29, 4 + ((x.t >> 1) % 2), 4, 2); }); q.ret(100, RODAPE - 28, 1, 34, 4); q.elipse(100, RODAPE - 30, 2, 3, 3);
   },
   estadio: (q, x) => {
-    f.ceu(q, 60, x.t, x.noite); q.ret(0, 46, LARGURA, 48, 3); for (let j = 0; j < 7; j++) for (let i = 0; i < 52; i++) { const o = Math.sin((x.t - i * 2) / 6) > 0.7 ? 2 : 0; q.ret(i * 4 + (j % 2) * 2 - 2, 48 + j * 6 - o, 3, 4, [16, 19, 6, 23, 27, 11, 1][(i * 5 + j * 3) % 7]!); } if (deAntes(x)) { q.ret(0, 92, LARGURA, 10, 12); for (let i = 0; i < LARGURA; i += 9) q.ret(i, 92, 1, 10, 11); } else { q.ret(0, 92, LARGURA, 10, 26); escrever(q, 12, 95, 'GOL!  TRAJETORIA  GOL!  VAI  GOL!', 6); } m.chao(q, 102, 'grama', 23, 22); for (let i = 0; i < LARGURA; i += 40) q.trama(i, 103, 20, 57, 22, 3); q.ret(0, 112, LARGURA, 1, 6);
+    f.ceu(q, 60, x.t, x.noite); q.ret(0, 46, LARGURA, 48, 3); for (let j = 0; j < 7; j++) for (let i = 0; i < 52; i++) { const o = Math.sin((x.t - i * 2) / 6) > 0.7 ? 2 : 0; q.ret(i * 4 + (j % 2) * 2 - 2, 48 + j * 6 - o, 3, 4, [16, 19, 6, 23, 27, 11, 1][(i * 5 + j * 3) % 7]!); } if (deAntes(x)) { q.ret(0, 92, LARGURA, 10, 12); for (let i = 0; i < LARGURA; i += 9) q.ret(i, 92, 1, 10, 11); } else { q.ret(0, 92, LARGURA, 10, 26); escrever(q, 12, 95, 'GOL!  TRAJETÓRIA  GOL!  VAI  GOL!', 6); } m.chao(q, 102, 'grama', 23, 22); for (let i = 0; i < LARGURA; i += 40) q.trama(i, 103, 20, 57, 22, 3); q.ret(0, 112, LARGURA, 1, 6);
     if (!deAntes(x)) for (const i of [20, 176]) { q.ret(i, 16, 3, 80, 4); m.objeto(q, i - 8, 14, 19, 11, (o) => { o.ret(0, 0, 19, 11, 2); for (let k = 0; k < 4; k++) for (let l = 0; l < 2; l++) o.ret(2 + k * 4, 2 + l * 4, 3, 3, 20); }); } m.objeto(q, 72, 72, 56, 36, (o) => { o.ret(0, 0, 56, 2, 6); o.ret(0, 0, 2, 36, 6); o.ret(54, 0, 2, 36, 6); for (let k = 5; k < 54; k += 5) o.ret(k, 2, 1, 30, 5); for (let k = 6; k < 32; k += 5) o.ret(2, k, 52, 1, 5); });
     const b = Math.abs(Math.sin(x.t / 6)) * 14; q.elipse(146, Math.round(RODAPE + 24 - b), 3, 3, 0); q.elipse(146, Math.round(RODAPE + 24 - b), 2, 2, 6);
   },
@@ -186,7 +186,7 @@ export const LUGARES = {
     for (const [i, c] of [[24, 16], [40, 19], [168, 27], [180, 31]] as const) { const b = Math.round(Math.sin((x.t + i) / 9) * 2); q.linha(i, 74, i + 2, RODAPE, 5); m.objeto(q, i - 7 + b, 52, 15, 20, (o) => { o.elipse(7, 8, 6, 8, c); o.ret(4, 3, 2, 4, 6); o.ret(6, 17, 3, 2, c); }); } for (let i = 0; i < 26; i++) q.ret((i * 37 + (x.t >> 2)) % 200, (i * 23 + x.t) % 116, 2, 2, [16, 19, 23, 27, 31, 6][i % 6]!); m.mesa(q, 72, RODAPE + 8, 56, 'bolo'); m.lampada(q, 100, x.t, true, 20);
   },
   bar: (q, x) => {
-    m.parede(q, RODAPE, 'azulejo', 23, 22); q.ret(0, 0, LARGURA, 62, 20); m.chao(q, RODAPE, 'ladrilho', 16, 9); q.ret(20, 58, 78, 3, 12); for (let i = 0; i < 12; i++) m.objeto(q, 23 + i * 6, 44, 4, 14, (o) => { o.ret(1, 0, 2, 5, [22, 11, 28][i % 3]!); o.ret(0, 5, 4, 9, [22, 11, 28][i % 3]!); o.ret(0, 8, 4, 3, 6); }); placa(q, 140, 34, 'BAR DO ZE', 20, 15); m.tvDeTubo(q, 154, 84, x.t);
+    m.parede(q, RODAPE, 'azulejo', 23, 22); q.ret(0, 0, LARGURA, 62, 20); m.chao(q, RODAPE, 'ladrilho', 16, 9); q.ret(20, 58, 78, 3, 12); for (let i = 0; i < 12; i++) m.objeto(q, 23 + i * 6, 44, 4, 14, (o) => { o.ret(1, 0, 2, 5, [22, 11, 28][i % 3]!); o.ret(0, 5, 4, 9, [22, 11, 28][i % 3]!); o.ret(0, 8, 4, 3, 6); }); placa(q, 140, 34, 'BAR DO ZÉ', 20, 15); m.tvDeTubo(q, 154, 84, x.t);
     m.objeto(q, 14, RODAPE - 26, 92, 32, (o) => { o.ret(0, 0, 92, 5, 11); o.ret(0, 5, 92, 27, 12); for (let i = 4; i < 90; i += 14) o.ret(i, 9, 10, 18, 13); }); m.mesa(q, 124, RODAPE + 8, 34, 'nada'); for (const i of [132, 146]) m.objeto(q, i, RODAPE - 22, 6, 12, (o) => { o.ret(0, 2, 6, 10, 19); o.ret(0, 0, 6, 4, 6); }); m.lampada(q, 84, x.t, true, 22);
   },
   faculdade: (q, x) => {

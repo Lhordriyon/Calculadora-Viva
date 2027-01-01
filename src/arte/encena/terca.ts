@@ -35,7 +35,7 @@ export const tercaEmCasa: Cenario = (q, e) => {
   }
   if (e.escolha === 1) {
     sala(q, e, 0); const jm = naCadeira(q, ap, 124, 148, { bracos: [[-60, -88 - balanco(t, 4) * 8], [30, -60]], rosto: { vira: -2, olha: 1, expr: 'serio', fala: t % 6 < 2 } }); const j = naCadeira(q, e.eu, 62, 148, { tronco: 4, bracos: [[-20, 60], [46, 110]], rosto: { vira: 2, olha: 1, expr: 'foco' } }); mesa(q, 38, 130, 112);
-    objeto(q, 64, 82, 54, 48, (o) => { o.ret(0, 0, 54, 48, 20); o.ret(0, 0, 54, 2, 16); const linhas: readonly (readonly [string, string])[] = [['LUZ', '140'], ['GAS', '110'], ['ALUGUEL', '900'], ['FEIRA', '?']]; linhas.slice(0, 1 + Math.min(3, t >> 3)).forEach(([a, b], i) => { escrever(o, 3, 6 + i * 10, a, 2); escrever(o, 39, 6 + i * 10, b, 16); o.ret(2, 13 + i * 10, 50, 1, 27); }); });
+    objeto(q, 64, 82, 54, 48, (o) => { o.ret(0, 0, 54, 48, 20); o.ret(0, 0, 54, 2, 16); const linhas: readonly (readonly [string, string])[] = [['LUZ', '140'], ['GÁS', '110'], ['ALUGUEL', '900'], ['FEIRA', '?']]; linhas.slice(0, 1 + Math.min(3, t >> 3)).forEach(([a, b], i) => { escrever(o, 3, 6 + i * 10, a, 2); escrever(o, 39, 6 + i * 10, b, 16); o.ret(2, 13 + i * 10, 50, 1, 27); }); });
     return [toque('eu', 62, 148, j, 'E se a gente tirar o gás e comer biscoito?'), toque(papel, 124, 148, jm, 'Esta linha é a luz. Esta é a teimosia.'), { x: 64, y: 82, w: 54, h: 48, fala: 'A FEIRA está com um ponto de interrogação.' }];
   }
   if (e.escolha === 2) {
@@ -60,7 +60,7 @@ export const tercaEmCasa: Cenario = (q, e) => {
 /** O bilhete que ficou na palmilha: a cama, o tênis velho e, no sábado, a laje. */
 export const bilheteNoTenis: Cenario = (q, e) => {
   const { t } = e; const { papel, ap } = quem(e);
-  const bilhete = (x: number, y: number): void => objeto(q, x, y, 42, 27, (o) => { o.ret(0, 0, 42, 27, 6); o.ret(20, 0, 1, 27, 4); o.ret(0, 13, 42, 1, 4); escrever(o, 3, 3, 'EXCURSAO', 26); escrever(o, 3, 17, 'R$ 40', 16); });
+  const bilhete = (x: number, y: number): void => objeto(q, x, y, 42, 27, (o) => { o.ret(0, 0, 42, 27, 6); o.ret(20, 0, 1, 27, 4); o.ret(0, 13, 42, 1, 4); escrever(o, 3, 3, 'EXCURSÃO', 26); escrever(o, 3, 17, 'R$ 40', 16); });
   if (e.quando === 'antes' || e.escolha === 0) {
     quarto(q, e); camaDeLado(q, 30, 146, 104, 26); const riem = e.quando === 'depois' && t > 30;
     const jm = naCadeira(q, ap, 82, 146, { queixo: [0, riem ? 0 : 2], bracos: [[-30, 60], [46, 120]], rosto: { vira: riem ? 3 : 1, olha: riem ? 0 : 1, expr: riem ? 'riso' : 'dor' } }, 20); bilhete(94, 92);

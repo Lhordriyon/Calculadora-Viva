@@ -88,7 +88,7 @@ export const oSofaDoVizinho: Cenario = (q, e) => {
       if (!ouve) gente(o, viz, { bracos: [[-40, 60], [60, t % 6 < 3 ? 150 : 176]], rosto: { vira: -1, olha: 1, expr: 'riso', fala: true } }, 20, 76, false, 0);
       o.ret(0, 51, 72, 3, 11);
     });
-    if (!ouve) { balao(q, 66, 70, 'CABE MAIS TRES!', 26, 1); toques.push({ x: 100, y: 62, w: 38, h: 40, fala: 'Final é final! Traz a pipoca!' }); }
+    if (!ouve) { balao(q, 66, 70, 'CABE MAIS TRÊS!', 26, 1); toques.push({ x: 100, y: 62, w: 38, h: 40, fala: 'Final é final! Traz a pipoca!' }); }
     const j = gente(q, e.eu, { lado: 1, bracos: ouve ? [[-130, -160], [130, 160]] : [[-20, 20], [40, 60]], rosto: { vira: 2, olha: -1, expr: ouve ? 'riso' : 'susto' } }, 80, 152); const ja = gente(q, ap, { lado: 1, bracos: ouve ? [[-120, -160], [120, 160]] : [[-20, 30], [50, 160]], maosNoRosto: !ouve, rosto: { vira: 2, olha: -1, expr: ouve ? 'riso' : 'vergonha' } }, 40, 150);
     if (ouve) balao(q, 76, 72, 'GOOOL!', 16, 2);
     toques.push(toque('eu', 80, 152, j, ouve ? 'O grito chegou antes da imagem!' : 'Dá para ir de meia?'), toque(papel, 40, 150, ja, ouve ? 'Eu vi pelo barulho. Foi bonito.' : 'É a nossa. A dele era menor.')); return toques;
@@ -104,7 +104,7 @@ export const aTvVoltou: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = adulto(e); sala(q, e, 0);
   if (e.quando === 'antes') {
     vazio(q, 92, e.marca('tv_de_papel')); const ja = gente(q, ap, { lado: 1, tronco: 6, pernas: [[-10, 0], [12, 0]], bracos: [[30, 66], [66, 80]], rosto: { vira: 2, olha: 0, expr: 'riso' } }, 44, 150);
-    objeto(q, 54, 112, 44, 36, (o) => { o.ret(0, 0, 44, 36, 10); o.ret(0, 0, 44, 3, 9); o.ret(19, 0, 6, 36, 20); escrever(o, 5, 12, 'FRAGIL', 16, 1); o.ret(5, 22, 10, 8, 11); });
+    objeto(q, 54, 112, 44, 36, (o) => { o.ret(0, 0, 44, 36, 10); o.ret(0, 0, 44, 3, 9); o.ret(19, 0, 6, 36, 20); escrever(o, 5, 12, 'FRÁGIL', 16, 1); o.ret(5, 22, 10, 8, 11); });
     const j = gente(q, e.eu, { bracos: [[-130, -160 + balanco(t, 1) * 14], [130, 160 - balanco(t, 1) * 14]], rosto: { vira: -2, expr: 'riso' } }, 148, 153 - Math.abs(balanco(t, 2)) * 4);
     toques.push(toque(papel, 44, 150, ja, 'Dez vezes sem juros. E sem comentários.'), toque('eu', 148, 153, j, 'Do tamanho do quadrado!')); return toques;
   }

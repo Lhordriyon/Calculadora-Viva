@@ -309,6 +309,12 @@
     "idade": [3, 9],
     "texto": "Catapora. Bolinhas no corpo todo, coceira e uma semana inteira sem escola.",
     "resumo": "teve catapora",
+    "trechos": {
+      "distracao": [
+        { "se": { "marcas": ["nunca_teve_tv"] }, "texto": "o gato da vizinha na janela" },
+        { "texto": "desenho animado" }
+      ]
+    },
     "escolhas": [
       {
         "texto": "Coçar escondido",
@@ -322,7 +328,7 @@
         "texto": "Aguentar firme",
         "resumo": "aguentou a catapora sem coçar", "costume": "crianca",
         "resultado": {
-          "texto": "Luva de meia, desenho animado e muita força de vontade. Saiu sem nenhuma marca.",
+          "texto": "Luva de meia, {distracao} e muita força de vontade. Saiu sem nenhuma marca.",
           "efeitos": { "agendar": [{ "evento": "a_catapora_da_turma", "em": [3, 4] }], "saude": 1, "felicidade": -1 }
         }
       }

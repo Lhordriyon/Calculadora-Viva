@@ -29,6 +29,8 @@ export interface Encenada {
   quem: (papel: string) => Aparencia | undefined;
   /** As marcas que a vida já deixou em quem joga. */
   marca: (nome: string) => boolean;
+  /** O bicho da casa, de quatro, olhando para a direita. */
+  bicho?: ((t: number, pula: boolean) => Quadro) | undefined;
   ctx: Ctx;
 }
 /** Uma parte da cena que responde ao toque: o retângulo e o que se ouve. */
@@ -62,6 +64,8 @@ export function grito(q: Quadro, x: number, y: number, t: number, cor = 16): voi
     q.linha(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r), Math.round(x + Math.cos(a) * (r + 4)), Math.round(y + Math.sin(a) * (r + 4)), cor);
   }
 }
+/** A cadeira de lado, com o encosto à esquerda: quem senta na mesa senta em alguma coisa. */
+export const cadeira = (q: Quadro, x: number, chao: number, espelho = false): void => { const o = new Quadro(24, 36); o.ret(1, 0, 4, 36, 11); o.ret(1, 0, 4, 2, 10); o.ret(1, 18, 20, 4, 10); o.ret(1, 21, 20, 1, 12); o.ret(17, 22, 3, 14, 12); o.contorno(); q.colar(o, x - 12, chao - 35, espelho); };
 export function coracao(q: Quadro, x: number, y: number, cor = 16): void {
   q.ret(x - 2, y, 2, 2, cor); q.ret(x + 1, y, 2, 2, cor); q.ret(x - 2, y + 1, 5, 2, cor); q.ret(x - 1, y + 3, 3, 1, cor); q.px(x, y + 4, cor); q.px(x - 1, y + 1, 6);
 }
@@ -131,7 +135,7 @@ export function sala(q: Quadro, e: Encenada, janela = 92): void {
   const { nivel, noite, semente } = e.ctx;
   if (e.ctx.trailer) return trailer(q, e.t, janela > 0);
   const cores: readonly (readonly [Parameters<typeof m.parede>[2], number, number, Parameters<typeof m.chao>[2], number, number, number])[] = [
-    ['descascada', 10, 11, 'cimento', 3, 2, 11], ['lisa', 20, 9, 'ladrilho', 5, 4, 9], ['lisa', 23, 22, 'ladrilho', 16, 15, 21], ['lisa', 28, 27, 'tabua', 10, 11, 6], ['listra', 8, 9, 'tabua', 11, 12, 6],
+    ['descascada', 10, 11, 'cimento', 3, 2, 11], ['lisa', 20, 9, 'ladrilho', 5, 4, 9], ['lisa', 23, 22, 'ladrilho', 16, 15, 21], ['listra', 20, 9, 'tabua', 10, 11, 6], ['listra', 8, 9, 'tabua', 11, 12, 6],
     ['lisa', 20, 19, 'tabua', 10, 11, 6], ['lisa', 4, 3, 'marmore', 5, 6, 6], ['painel', 6, 5, 'marmore', 6, 9, 5], ['lisa', 6, 5, 'marmore', 8, 20, 5], ['painel', 16, 15, 'marmore', 6, 5, 19],
   ];
   const [tipo, c, s, piso, pc, ps, rodape] = cores[nivel] ?? cores[2]!;

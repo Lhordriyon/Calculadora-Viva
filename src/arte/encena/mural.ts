@@ -11,7 +11,7 @@ const palavra = (s: string): Peca => ({ w: larguraDe(s) + 8, h: 15, d: (o) => { 
 
 /** O que cada escolha da infância pendura na parede de casa. A chave é a cena e a resposta. */
 const PECAS: Readonly<Record<string, Peca>> = {
-  'primeira_palavra#0': palavra('MAMAE'), 'primeira_palavra#1': palavra('PAPAI'), 'primeira_palavra#2': palavra('VO'), 'primeira_palavra#3': palavra('NAO!'),
+  'primeira_palavra#0': palavra('MAMÃE'), 'primeira_palavra#1': palavra('PAPAI'), 'primeira_palavra#2': palavra('VÓ'), 'primeira_palavra#3': palavra('NÃO!'),
   'vacina_no_posto#0': papel(15, 19, (o) => { o.ret(0, 0, 15, 19, 23); o.ret(2, 3, 11, 5, 6); for (let i = 0; i < 6; i++) { o.ret(2 + (i % 3) * 4, 10 + (i > 2 ? 4 : 0), 3, 3, 6); o.px(3 + (i % 3) * 4, 11 + (i > 2 ? 4 : 0), 26); } }),
   'balde_da_pracinha#0': foto((o) => { o.ret(2, 11, 15, 4, 20); o.ret(6, 6, 7, 7, 9); o.ret(4, 9, 3, 4, 9); o.ret(12, 9, 3, 4, 9); o.ret(9, 3, 1, 3, 12); o.ret(10, 3, 3, 2, 16); }),
   'pre_escola#0': papel(19, 16, (o) => { o.elipse(8, 10, 5, 3, 24); o.elipse(14, 7, 3, 2, 24); o.px(15, 6, 0); for (const x of [4, 7, 10]) o.ret(x, 6, 2, 2, 16); o.ret(4, 13, 2, 2, 23); o.ret(10, 13, 2, 2, 23); }),

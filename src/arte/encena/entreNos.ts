@@ -31,7 +31,7 @@ export const brigaIrmao: Cenario = (q, e) => {
     if (motivo === 'roupa') objeto(q, c - 18, my - 4, 36, 22, (o) => { o.ret(0, 0, 36, 7, 19); o.ret(8, 0, 20, 22, 19); o.ret(14, 0, 8, 3, 9); o.elipse(20, 13, 5, 4, 12); o.elipse(15, 17, 2, 2, 13); });
     if (motivo === 'pote') objeto(q, c - 16, my - 15, 33, 24, (o) => { o.ret(0, 0, 33, 4, 27); o.ret(2, 4, 29, 20, 28); o.ret(4, 9, 25, 9, 20); escrever(o, 7, 11, 'MEU!', 16); o.ret(5, 20, 8, 2, 13); });
     if (motivo === 'fio') { for (let i = -18; i < 19; i++) q.ret(c + i, my + Math.round(Math.sin((i + t) / 4) * 1.5), 1, 2, 6); objeto(q, c - 5, my - 5, 11, 11, (o) => { o.ret(0, 0, 11, 11, 6); o.ret(4, 3, 3, 5, 19); }); }
-    if (motivo === 'tabela') objeto(q, c - 17, my - 16, 34, 26, (o) => { o.ret(0, 0, 34, 26, 6); escrever(o, 4, 2, 'LOUCA', 26); for (let y = 9; y < 25; y += 5) { o.ret(2, y, 30, 1, 4); o.ret(25, y + 1, 4, 3, y < 20 ? 16 : 5); } });
+    if (motivo === 'tabela') objeto(q, c - 17, my - 16, 34, 26, (o) => { o.ret(0, 0, 34, 26, 6); escrever(o, 4, 2, 'LOUÇA', 26); for (let y = 9; y < 25; y += 5) { o.ret(2, y, 30, 1, 4); o.ret(25, y + 1, 4, 3, y < 20 ? 16 : 5); } });
     if (motivo === 'apelido') { rabisco(q, 64 + puxa, j.cabeca[1] - 22, t); balao(q, 130, my - 52, 'PIPOCA!', 30, 1); }
     toques.push(toque('eu', 64, 153, j, 'Você COMEÇOU! Você sempre começa!'), toque(papel, 136, 153, ji, 'Eu? EU?! Olha quem fala!'), { x: 136, y: 58, w: 44, h: 20, fala: 'O vizinho, na parede: “Ô DE CASA!”' });
     return toques;
@@ -216,7 +216,7 @@ export const historiasOuTelas: Cenario = (q, e) => {
   if (e.quando === 'antes') {
     const y = Math.abs(balanco(t, 1)) * 8; const j = gente(q, pijama, { pernas: y ? [[-30, 30], [30, -30]] : [[-8, 0], [8, 0]], bracos: [[-140, -165], [140, 165]], rosto: { expr: 'riso' } }, 70, 130 - y);
     const jm = gente(q, ap, { lado: -1, bracos: [[-60, -84], [-20, 20]], rosto: { vira: -2, olha: -1, expr: t % 30 < 20 ? 'sono' : 'susto' } }, 138, 152);
-    objeto(q, jm.maos[0][0] - 8, jm.maos[0][1] - 9, 15, 12, (o) => { o.ret(0, 0, 15, 12, 16); o.ret(3, 3, 9, 5, 19); }); balao(q, 106, 70, 'NAO!', 16, 2);
+    objeto(q, jm.maos[0][0] - 8, jm.maos[0][1] - 9, 15, 12, (o) => { o.ret(0, 0, 15, 12, 16); o.ret(3, 3, 9, 5, 19); }); balao(q, 106, 70, 'NÃO!', 16, 2);
     toques.push(toque('eu', 70, 130, j, 'Não tô com sono! NÃO TÔ!'), toque(papel, 138, 152, jm, 'São dez horas. Da noite. Da minha vida.'));
     return toques;
   }

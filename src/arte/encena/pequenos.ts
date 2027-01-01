@@ -73,7 +73,7 @@ export const vacina: Cenario = (q, e) => {
 function despensa(q: Quadro, x: number, y: number, cheia: number): void {
   objeto(q, x, y, 48, 54, (o) => {
     o.ret(0, 0, 48, 54, 12); o.ret(3, 3, 42, 48, 13); for (const j of [18, 34]) { o.ret(3, j, 42, 2, 11); }
-    o.ret(17, 6, 19, 12, 19); o.ret(17, 6, 19, 3, 18); escrever(o, 19, 11, 'FUBA', 15);
+    o.ret(17, 6, 19, 12, 19); o.ret(17, 6, 19, 3, 18); escrever(o, 19, 11, 'FUBÁ', 15);
     const potes: readonly (readonly [number, number, number, number, number])[] = [[5, 23, 9, 11, 6], [16, 23, 9, 11, 6], [27, 25, 8, 9, 13], [37, 25, 7, 9, 13], [5, 39, 10, 11, 16], [17, 41, 9, 9, 27], [28, 38, 8, 12, 6], [5, 8, 9, 10, 26]];
     for (const [i, j, w, h, c] of potes.slice(0, cheia)) { o.ret(i, j, w, h, c); o.ret(i, j + 3, w, 3, c === 6 ? 26 : 20); }
   });
@@ -105,7 +105,7 @@ export const fomeNoFim: Cenario = (q, e) => {
   if (e.escolha === 0) {
     cozinha(q, e);
     const dia = Math.floor(t / 14) % 3;
-    objeto(q, 92, 60, 34, 22, (o) => { o.ret(0, 0, 34, 22, 6); o.ret(0, 0, 34, 6, 16); escrever(o, [5, 3, 3][dia]!, 9, ['CAFE', 'ALMOCO', 'JANTA'][dia]!.slice(0, 7), 1); });
+    objeto(q, 92, 60, 34, 22, (o) => { o.ret(0, 0, 34, 22, 6); o.ret(0, 0, 34, 6, 16); escrever(o, [5, 3, 3][dia]!, 9, ['CAFÉ', 'ALMOÇO', 'JANTA'][dia]!.slice(0, 7), 1); });
     const leva = t % 14 < 7;
     const jm = gente(q, mae, { lado: -1, bracos: [[-40, -50], leva ? [-76, -92] : [-60, -60]], rosto: { vira: -3, olha: 1, expr: 'sorriso' } }, 122, 150);
     const j = cadeirinha(78, true, { bracos: [[-60, -80], [60, 80]], rosto: { vira: 2, olha: leva ? 0 : 1, expr: leva ? 'susto' : 'sorriso' } });
@@ -128,7 +128,7 @@ export const fomeNoFim: Cenario = (q, e) => {
   }
   if (t < 46) {
     parede(q, RODAPE, 'lisa', 20, 9); q.ret(0, 92, q.w, 24, 23); chao(q, RODAPE, 'ladrilho', 5, 4);
-    objeto(q, 50, 58, 100, 15, (o) => { o.ret(0, 0, 100, 15, 26); escrever(o, 14, 5, 'CADASTRO DA FAMILIA', 6); });
+    objeto(q, 50, 58, 100, 15, (o) => { o.ret(0, 0, 100, 15, 26); escrever(o, 14, 5, 'CADASTRO DA FAMÍLIA', 6); });
     const ja = gente(q, alguem('assistente social paciente', 44, true, 'professor'), { lado: -1, bracos: [[-50, -80], [-50, -70 - balanco(t, 1) * 12]], rosto: { vira: -2, olha: 1, expr: 'sorriso' } }, 142, 144, false, 0);
     const jm = gente(q, mae, { lado: 1, bracos: [[30, 90], [60, 84]], rosto: { vira: 3, olha: 0, expr: 'serio', fala: t % 6 < 3 } }, 84, 150);
     objeto(q, 104, 122, 72, 28, (o) => { o.ret(0, 0, 72, 4, 10); o.ret(0, 3, 72, 25, 11); o.ret(0, 26, 72, 2, 12); }); objeto(q, 116, 115, 20, 8, (o) => { o.ret(0, 2, 20, 6, 6); for (const k of [3, 5]) o.ret(3, k, Math.min(13, t >> 1), 1, 26); });
@@ -249,14 +249,17 @@ export const catapora: Cenario = (q, e) => {
     return toques;
   }
   sala(q, e, 0);
-  objeto(q, 124, 104, 50, 46, (o) => { o.ret(0, 34, 50, 12, 12); o.ret(2, 0, 46, 34, 1); o.ret(4, 2, 42, 29, 24); const x = 6 + (t % 30); o.ret(4, 24, 42, 7, 23); o.elipse(x + 3, 19, 5, 5, 18); o.px(x + 5, 17, 0); o.elipse(x + 1, 13, 2, 3, 18); const x2 = 6 + ((t + 14) % 30); o.ret(x2, 20, 6, 4, 27); o.px(x2 + 4, 21, 0); });
+  const gato = /gato/.test(e.resultado ?? '');
+  // Na casa que nunca teve televisão, o programa é o gato da vizinha na janela.
+  if (gato) objeto(q, 124, 60, 48, 50, (o) => { o.ret(0, 0, 48, 50, 12); o.ret(3, 3, 42, 42, 28); o.ret(23, 3, 2, 42, 12); const r = Math.round(balanco(t, 2) * 3); o.elipse(30, 36, 8, 9, 2); o.elipse(30, 24, 6, 5, 2); o.ret(25, 17, 3, 4, 2); o.ret(33, 17, 3, 4, 2); o.px(28, 24, 23); o.px(32, 24, 23); o.linha(38, 42, 42 + (r >> 1), 32 - r, 2); o.linha(39, 42, 43 + (r >> 1), 32 - r, 2); o.ret(0, 45, 48, 5, 11); });
+  else objeto(q, 124, 104, 50, 46, (o) => { o.ret(0, 34, 50, 12, 12); o.ret(2, 0, 46, 34, 1); o.ret(4, 2, 42, 29, 24); const x = 6 + (t % 30); o.ret(4, 24, 42, 7, 23); o.elipse(x + 3, 19, 5, 5, 18); o.px(x + 5, 17, 0); o.elipse(x + 1, 13, 2, 3, 18); const x2 = 6 + ((t + 14) % 30); o.ret(x2, 20, 6, 4, 27); o.px(x2 + 4, 21, 0); });
   sofa(q, 40, 146, 76, 23, 21, 24);
   const treme = t % 24 < 14 ? balanco(t, 1) : 0;
-  const j = posar(q, eu, { quadril: 18, pernasNaFrente: true, pernas: [[-20, 0], [20, 0]], bracos: [[-64, -40], [64, 40]], rosto: { vira: 3, expr: t % 24 < 14 ? 'foco' : 'sorriso' } }, 78 + treme, 150);
+  const j = posar(q, eu, { quadril: 18, pernasNaFrente: true, pernas: [[-20, 0], [20, 0]], bracos: [[-50, -150], [50, 150]], rosto: { vira: 3, expr: t % 24 < 14 ? 'foco' : 'sorriso' } }, 78 + treme, 150);
   pintas(q, j.cabeca, Math.max(2, 8 - Math.floor(t / 14)));
-  for (const [x, y] of j.maos) objeto(q, x - 5, y - 5, 10, 13, (o) => { o.ret(1, 0, 8, 13, 6); o.ret(1, 9, 8, 2, 16); o.ret(1, 0, 8, 2, 5); });
-  const jm = gente(q, mae, { lado: 1, bracos: [[10, 20], [30, 60]], rosto: { vira: 3, olha: 1, expr: 'sorriso' } }, 36, 152);
-  toques.push(toque('eu', 78, 150, j, 'Eu. Não. Vou. Coçar.'), toque(papel, 36, 152, jm, 'Que orgulho. Eu teria coçado.'), { x: 124, y: 104, w: 50, h: 34, fala: 'O mesmo desenho, pela quarta vez.' });
+  for (const [x, y] of j.maos) objeto(q, x - 5, y - 9, 11, 16, (o) => { o.elipse(5, 5, 4, 5, 16); o.ret(1, 5, 9, 11, 16); o.ret(1, 7, 9, 2, 6); o.ret(1, 11, 9, 2, 6); o.ret(1, 14, 9, 2, 19); o.ret(3, 1, 5, 2, 19); });
+  const jm = gente(q, mae, { lado: 1, bracos: [[10, 20], [30, 60]], rosto: { vira: 3, olha: 1, expr: 'sorriso' } }, 42, 153);
+  toques.push(toque('eu', 78, 150, j, 'Eu. Não. Vou. Coçar.'), toque(papel, 42, 153, jm, 'Que orgulho. Eu teria coçado.'), gato ? { x: 124, y: 60, w: 48, h: 50, fala: 'Ele também está se coçando. Isso não ajuda.' } : { x: 124, y: 104, w: 50, h: 34, fala: 'O mesmo desenho, pela quarta vez.' });
   return toques;
 };
 
@@ -270,7 +273,7 @@ export const preEscola: Cenario = (q, e) => {
   if (e.quando === 'antes') {
     ceu(q, 96, t, false); casinha(q, 30, 110, 140, 20, 9, 16, false, 40, 'reto');
     for (let i = 0; i < 5; i++) { q.moldura(38 + i * 26, 78, 17, 15, 28, 26); q.ret(38 + i * 26, 93, 17, 2, [16, 19, 23, 27, 31][i]!); }
-    objeto(q, 62, 58, 76, 13, (o) => { o.ret(0, 0, 76, 13, 27); escrever(o, 10, 4, 'PRE-ESCOLA', 6, 1); for (const [x, c] of [[4, 19], [56, 16], [66, 24]] as const) o.elipse(x + 1, 6, 2, 2, c); });
+    objeto(q, 62, 58, 76, 13, (o) => { o.ret(0, 0, 76, 13, 27); escrever(o, 10, 4, 'PRÉ-ESCOLA', 6, 1); for (const [x, c] of [[4, 19], [56, 16], [66, 24]] as const) o.elipse(x + 1, 6, 2, 2, c); });
     q.ret(0, 108, q.w, 52, 4); q.ret(0, 108, q.w, 1, 1); for (let x = 0; x < 200; x += 24) q.ret(x, 130, 1, 30, 3);
     const avo = e.quem('avo') ?? alguem('tia que acha cedo', 58, true, 'florido');
     const p = balanco(t, 3) * 4;

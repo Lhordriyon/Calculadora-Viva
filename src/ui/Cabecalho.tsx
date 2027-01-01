@@ -151,7 +151,8 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
             </>
           ) : (
             <>
-              Dinheiro <b>{dinheiroCurto(dinheiro)}</b>
+              {/* Aos 18 o número troca de dono: até ontem era o da família. */}
+              {vida.idade < 22 && daFamilia !== null ? 'Seu dinheiro' : 'Dinheiro'} <b>{dinheiroCurto(dinheiro)}</b>
             </>
           )}
           {divida >= 1 && (
