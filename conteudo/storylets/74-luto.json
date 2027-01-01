@@ -10,6 +10,8 @@
     "trechos": {
       "abertura": [
         { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator}, {ator.quem}, já passou. Em casa, ninguém diz o nome. Na escola, já esqueceram que era de você que falavam baixo." },
+        { "se": { "marcas": ["ator.monarca"] }, "texto": "Três dias de bandeira a meio mastro. Na televisão, {ator} era a história do país. Em casa, era {ator.quem}, e o trono ficou com um pano preto em cima. Ninguém sabia se podia abraçar você." },
+        { "se": { "jaViveu": "luto_cedo" }, "texto": "De novo a sala cheia, de novo o café na garrafa térmica. Desta vez é {ator}, {ator.quem}. Você já sabia onde ficavam as cadeiras extras, e foi isso que fez a sua tia chorar." },
         { "se": { "idade": { "max": 9 } }, "texto": "Disseram que {ator}, {ator.quem}, foi viajar. Depois disseram a verdade. A casa encheu de gente falando baixo, e todo mundo passou a mão na sua cabeça." },
         { "se": { "ator.magoa": { "min": 30 } }, "texto": "Vocês tinham brigado. No velório de {ator}, {ator.quem}, disseram que você era forte, e você só pensava na última coisa que tinha dito." },
         { "texto": "No velório de {ator}, {ator.quem}, todo mundo disse que você era forte. Na segunda-feira, a escola continuava no mesmo lugar, com prova marcada." }

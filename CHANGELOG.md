@@ -8,6 +8,10 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 - Toda história encenada da infância tem lugar, objeto, pose e reação próprios; dez que vinham só com texto ganharam desenho.
 - Escolhas antigas passam na frente do que o mundo marcou até os 17, e o resultado diz "Porque aos…" na hora em que elas voltam.
+- As ações do ano que começam antes dos 18 têm desenho, e o desenho lê o texto sorteado (a novela, a pescaria, o livro, o avião e o monstro do pai).
+- Infância rica e real: seis cenas (`src/arte/encena/ricos.ts`), a aula de etiqueta sempre vem para quem nasce no Palácio, e o texto repara quando quem é rico lava louça, descarrega caminhão ou entrega de bicicleta.
+- A história de um irmão mostra esse irmão (aparecia sempre o primeiro da lista), e a sala reveza os irmãos quando são muitos.
+- Notícia de casa na boca de quem a viveu; quem sarou vem contar. O cofrinho de quem é menor não perde para a inflação.
 - A televisão da sala: a família que empobrece a vende diante da criança (quatro cenas novas, com a de papel na parede).
 - Correções: dinheiro e guarda da família, trava da terça em casa, óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa.
 

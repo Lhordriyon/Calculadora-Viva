@@ -129,14 +129,14 @@ export const separacao: Cenario = (q, e) => {
     return toques;
   }
   if (e.escolha === 0) {
-    ceu(q, 96, t, false); casinha(q, 18, 130, 84, 20, 9, 16, false, 62); q.ret(0, 126, q.w, 34, 4); q.ret(0, 126, q.w, 2, 5); q.ret(0, 148, q.w, 12, 2);
+    ceu(q, 96, t, false); const nobre = e.ctx.nivel >= 7; if (nobre) { objeto(q, 0, 50, 128, 78, (o) => { o.ret(0, 0, 128, 78, 20); o.ret(0, 0, 128, 5, 19); for (let i = 26; i < 128; i += 30) if (i < 60 || i > 90) { o.ret(i, 14, 14, 30, 26); o.ret(i + 1, 15, 12, 13, 27); } o.ret(62, 30, 42, 48, 6); o.ret(62, 30, 42, 3, 19); }); for (let i = 130; i < 200; i += 10) q.ret(i, 92, 2, 36, 1); q.ret(128, 98, 72, 2, 19); } else casinha(q, 18, 130, 84, 20, 9, 16, false, 62); q.ret(0, 126, q.w, 34, 4); q.ret(0, 126, q.w, 2, 5); q.ret(0, 148, q.w, 12, 2);
     objeto(q, 72, 92, 22, 36, (o) => { o.ret(0, 0, 22, 36, 1); o.ret(2, 2, 18, 34, 19); });
     const jm = gente(q, mae, { bracos: [[-20, 20], [140, t % 8 < 4 ? 160 : 185]], rosto: { vira: 2, expr: t % 40 < 24 ? 'sorriso' : 'choro' } }, 52, 146);
-    const k = entre(t, 10, 50); const p = k < 1 && k > 0 ? balanco(t, 2) : 0;
-    const jp = gente(q, pai, { lado: -1, bracos: [[-70, -100], [20, 20]], rosto: { vira: -3, expr: 'sorriso' } }, 160, 142); carro(q, 138, 157, 26, 25);
-    const x = Math.round(vai(80, 112, k)); const j = gente(q, e.eu, { lado: 1, pernas: [[16 * p, 0], [-16 * p, 0]], bracos: [[20, 30], [40, 130]], rosto: { vira: t % 30 < 12 ? -3 : 3, expr: 'serio' } }, x, 154);
+    const k = entre(t, 10, 50); const p = k < 1 && k > 0 ? balanco(t, 2) : 0; carro(q, 148, 138, nobre ? 1 : 26, nobre ? 2 : 25);
+    const jp = gente(q, pai, { lado: -1, bracos: [[-70, -100], [20, 20]], rosto: { vira: -3, expr: 'sorriso' } }, 142, 144);
+    const x = Math.round(vai(80, 106, k)); const j = gente(q, e.eu, { lado: 1, pernas: [[16 * p, 0], [-16 * p, 0]], bracos: [[20, 30], [40, 130]], rosto: { vira: t % 30 < 12 ? -3 : 3, expr: 'serio' } }, x, 154);
     objeto(q, x - 15, j.cabeca[1] + 12, 9, 15, (o) => { o.ret(0, 0, 9, 15, 16); o.ret(1, 8, 7, 5, 15); });
-    toques.push(toque('mae', 52, 146, jm, 'Domingo às seis! Escova de dente!'), toque('pai', 160, 142, jp, 'Comprei o cereal errado de novo.'), toque('eu', x, 154, j, 'A mochila já sabe o caminho.'));
+    toques.push(toque('mae', 52, 146, jm, 'Domingo às seis! Escova de dente!'), toque('pai', 142, 144, jp, 'Comprei o cereal errado de novo.'), toque('eu', x, 154, j, 'A mochila já sabe o caminho.'));
     return toques;
   }
   cozinha(q, e, true);

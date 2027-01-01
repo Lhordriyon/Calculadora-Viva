@@ -83,6 +83,7 @@
     "encenada": true,
     "trechos": {
       "teste": [
+        { "se": { "eu.idade": { "max": 17 }, "classe_origem": { "min": 4 } }, "texto": "[a prova oral, com a banca inteira|o simulado que o colégio cola no mural, com nome e nota]" },
         { "se": { "eu.idade": { "max": 17 } }, "texto": "[a prova da bolsa de estudos|o teste do jovem aprendiz]" },
         { "texto": "[o teste da vaga|a conta que o patrão pede para hoje|a prova da seleção]" }
       ]

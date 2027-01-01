@@ -135,7 +135,8 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
     idade,
     corCabelo,
     ...(fios ? { fios } : {}),
-    cabelo: calvo ? 0 : t.cabelo,
+    // Menino de trança solta até o ombro lia como menina: o corte comprido chega com os 16.
+    cabelo: calvo ? 0 : !t.mulher && idade < 16 && t.cabelo === 13 ? 10 : t.cabelo,
     barba: idade < 19 ? 0 : t.barba,
     // Quem joga só ganha os óculos aos 13: antes disso, os óculos do recreio são os do amigo, e ele não os tira mais.
     oculos: t.oculos ? idade > (id === 'eu' ? 12 : 7) : (id === 'amigo' && Boolean(vida.vistos['bullying_recreio#amigo'] ?? vida.vistos['bullying_recreio'])) || (idade > 46 && sorte(chave, 'oc') < 0.5),

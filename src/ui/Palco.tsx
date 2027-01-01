@@ -10,7 +10,7 @@ import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import type { Verbo } from '../motor/constantes.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
-import { anos, chipsDe, parentesco } from './formato.ts';
+import { aosAnos, anos, chipsDe, parentesco } from './formato.ts';
 import { COR_DO_VERBO, Icone, ICONE_DO_VERBO } from './Icones.tsx';
 import { useVoltar } from './voltar.ts';
 
@@ -196,7 +196,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
           <p class="texto" id="texto-evento">
             {feita.resultado ?? feita.texto}
           </p>
-          {porque && <p class="porque">Porque aos {porque.idade}, {porque.texto}.</p>}
+          {porque && <p class="porque">Porque {aosAnos(porque.idade)}, {porque.texto}.</p>}
           {chips.length > 0 && (
             <ul class="chips">
               {chips.map((c) => (

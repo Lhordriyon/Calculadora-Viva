@@ -213,6 +213,7 @@
       "encontro": [
         { "se": { "marcas": ["amigo_de_infancia"] }, "texto": "Na carteira do lado, {amigo}, {amigo:o mesmo|a mesma} do balde da pracinha," },
         { "se": { "marcas": ["pre_escola"] }, "texto": "Na carteira do lado, {amigo}, da sua turma da pré-escola," },
+        { "se": { "marcas": ["principe"] }, "texto": "Na carteira do lado, {amigo}, que nunca tinha visto um segurança na porta da sala," },
         { "se": { "classe_origem": { "min": 4 } }, "texto": "Na carteira do lado, {amigo}, que mora no seu condomínio," },
         { "texto": "Na carteira do lado, {amigo}, que mora na sua rua," }
       ],

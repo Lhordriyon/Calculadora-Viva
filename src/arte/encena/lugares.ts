@@ -62,6 +62,11 @@ export function quarto(q: Quadro, e: Encenada, noite = false): void {
   q.ret(0, RODAPE - 3, q.w, 3, noite ? 2 : 6);
   janela(q, 130, 58, 38, 36, noite ? 25 : 28, e.t, e.eu.idade < 12 ? 27 : 30, (o) => horizonte(o, e.t, e.ctx.semente, noite));
   if (noite) q.elipse(156, 68, 4, 4, 20);
+  if (nivel >= 6) {
+    for (let x = 4; x < q.w; x += 28) { q.ret(x, RODAPE - 22, 24, 18, noite ? 26 : 5); q.ret(x + 1, RODAPE - 21, 22, 16, noite ? 25 : 6); } q.ret(0, RODAPE - 25, q.w, 2, nivel >= 8 ? 19 : 11);
+    const [c, s] = nivel >= 9 ? [16, 15] : nivel === 8 ? [26, 25] : [22, 21]; for (const x of [122, 168]) { q.ret(x, 52, 9, 48, 0); q.ret(x + 1, 52, 7, 47, noite ? s : c); for (const k of [2, 5]) q.ret(x + k, 54, 1, 44, noite ? 1 : s); q.ret(x, 78, 9, 2, 19); } q.ret(118, 49, 63, 4, 19);
+    q.ret(16, 140, 168, 20, noite ? s : c); q.ret(16, 140, 168, 1, 19); q.ret(20, 143, 160, 1, 19);
+  }
   noQuarto(q, e.ctx.mural ?? []);
 }
 /** A cama de lado, com a cabeceira à esquerda. */

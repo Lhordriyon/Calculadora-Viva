@@ -2,13 +2,14 @@ import { memo } from 'preact/compat';
 import { useMemo } from 'preact/hooks';
 import { parteEfetiva } from '../motor/campos.ts';
 import { nomeNaEpoca } from '../motor/pessoas.ts';
+import { cenarioDe, idDaRef } from '../arte/encenar.ts';
 import { nomeDoVerbo } from '../motor/acoes.ts';
 import type { Conteudo } from '../motor/conteudo.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { capitulosDe, type Capitulo } from '../motor/capitulos.ts';
 import { porqueDe } from '../motor/virada.ts';
 import { conteudo } from '../conteudo.ts';
-import { chipsDoBalanco, chipDosAlugueis, chipsDe, contasSaoNoticia, contasVistas, type ContasVistas, ehMarco, naLinhaDoTempo, resumirDiretorias, semContaRepetida, type Chip } from './formato.ts';
+import { aosAnos, chipsDoBalanco, chipDosAlugueis, chipsDe, contasSaoNoticia, contasVistas, type ContasVistas, ehMarco, naLinhaDoTempo, resumirDiretorias, semContaRepetida, type Chip } from './formato.ts';
 import { Icone } from './Icones.tsx';
 
 /** O verbo de uma ação ("Estudar"), para a etiqueta da entrada. */
@@ -32,7 +33,7 @@ function etiquetaDoGrupo(ref: string | undefined): string | undefined {
 
 interface PropsItem {
   h: Entrada;
-  /** Acabou de ser lida inteira no palco: aqui fica a escolha, e o resto a um toque. */
+  /** Tem cena própria e acabou de ser lida inteira no palco: aqui ficam a escolha e o que deu, e a pergunta a um toque. */
   lida: boolean;
   nova: boolean;
   nomeDe: (papel: string, entrada: number) => string | undefined;
@@ -98,17 +99,16 @@ function ItemDoLivro({ h, lida, nova, nomeDe, balanco, porque, capitulo, antiga,
         )}
         {lida ? (
           <details class="ja-lida">
-            <summary>→ {h.escolha!.texto}</summary>
+            <summary class="escolhida">→ {h.escolha!.texto}</summary>
             <p>{h.texto}</p>
-            <p class="resultado">{h.resultado}</p>
-            {porque && <p class="porque">Porque aos {porque.idade}, {porque.texto}.</p>}
+            {porque && <p class="porque">Porque {aosAnos(porque.idade)}, {porque.texto}.</p>}
           </details>
         ) : (
           <>
             {h.escolha && <p class="escolhida">→ {h.escolha.texto}</p>}
-            {h.resultado && <p class="resultado">{h.resultado}</p>}
           </>
         )}
+        {h.resultado && <p class="resultado">{h.resultado}</p>}
         {capitulo && (
           <p class="capitulo">
             <span class="etiqueta">capítulo</span> {capitulo.titulo}, {capitulo.de === capitulo.ate ? `aos ${capitulo.de}` : `dos ${capitulo.de} aos ${capitulo.ate}`}
@@ -117,7 +117,7 @@ function ItemDoLivro({ h, lida, nova, nomeDe, balanco, porque, capitulo, antiga,
         {/* Acabou de ser lido inteiro no cartão: aqui vai junto do texto, e não cortado no fim da linha. */}
         {porque && !lida && (
           <p class="porque">
-            Porque aos {porque.idade}, {porque.texto}.
+            Porque {aosAnos(porque.idade)}, {porque.texto}.
           </p>
         )}
         {chips.length > 0 && (
@@ -244,7 +244,7 @@ export function LinhaDoTempo({ vida, novasDesde, lendo }: { vida: EstadoVida; no
           <Item
             h={resumos.get(h.id)?.entrada ?? h}
             detalhes={resumos.get(h.id)?.detalhes}
-            lida={h.idade === vida.idade && h.tipo !== 'acao' && Boolean(h.escolha && h.resultado) && !resumos.has(h.id)}
+            lida={h.idade === vida.idade && h.tipo !== 'acao' && Boolean(h.escolha && h.resultado && cenarioDe(idDaRef(h.ref))) && !resumos.has(h.id)}
             nova={i >= novasDesde}
             nomeDe={nomeDe}
             balanco={balancos.get(h.id) ?? []}

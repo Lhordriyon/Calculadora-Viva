@@ -55,7 +55,7 @@ function rolar(linha: HTMLElement, id: number | null, suave: boolean): void {
   let alvo = fim;
   const entrada = id === null ? null : linha.querySelector<HTMLElement>(`[data-id="${id}"]`);
   // A pergunta acabou de ser lida no palco: o que se quer ver é a resposta e o que ela causou.
-  const el = entrada?.querySelector<HTMLElement>('.escolhida') ?? entrada;
+  const el = entrada?.querySelector<HTMLElement>('.escolhida, .ja-lida') ?? entrada;
   if (el) alvo = Math.min(fim, Math.max(0, el.getBoundingClientRect().top - linha.getBoundingClientRect().top + linha.scrollTop - 12));
   linha.scrollTo({ top: alvo, behavior: suave ? 'smooth' : 'auto' });
 }
@@ -103,13 +103,15 @@ export function App() {
   const [momentos, setMomentos] = useState<(Chegou & { previa?: boolean })[]>(() => momentoDeTeste());
   const vistas = useRef(save.vida?.historico.length ?? 0);
   const novasDesde = vistas.current;
+  // Com um desfecho no palco, o que o ano trouxe ainda não foi visto na linha do tempo.
+  const lendoAgora = useRef(false);
   const vida = save.vida;
 
   useEffect(viuNovidades, []);
   useEffect(() => aplicarExplicacoes(explica(save.vidas)), [save.vidas]);
 
   useEffect(() => {
-    vistas.current = vida?.historico.length ?? 0;
+    if (!lendoAgora.current) vistas.current = vida?.historico.length ?? 0;
   });
 
   // A linha do tempo rola por dentro, entre o cabeçalho e o palco. Quando cresce, ela mostra o começo da
@@ -193,6 +195,10 @@ export function App() {
   const [recado, setRecado] = useState<string | null>(null);
   // O último desfecho lido, nesta vida: o que veio antes dele também já foi lido (com um número só, a ação do ano e a travessura se revezavam no Seguir, sem fim).
   const [lida, setLida] = useState<{ semente: number; id: number } | null>(null);
+  // Depois do "Seguir", a entrada que acabou de ser lida entra na linha: é nela que a história recomeça.
+  useEffect(() => {
+    if (linha) rolar(linha, ancora.current, false);
+  }, [linha, lida]);
   /** A entrada da história com cena própria que acabou de ser respondida: o desfecho se vê antes de a vida seguir. */
   const [encenada, setEncenada] = useState<number | null>(null);
   const relogioDoRecado = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -429,6 +435,7 @@ export function App() {
   const porLer = (id: number): boolean => lida === null || lida.semente !== vida.semente || id > lida.id;
   const emCena = encenada !== null && porLer(encenada) ? (vida.historico.findLast((h) => h.id === encenada) ?? null) : null;
   const feita = emCena ?? (recente && porLer(recente.id) ? recente : null);
+  lendoAgora.current = feita !== null;
   // Enquanto o desfecho está na tela, a pergunta seguinte espera.
   const visao = emCena && vida.pendente ? semPergunta(vida) : vida;
   const boasDaSessao = Math.max(0, (save.regua?.boas ?? 0) - boasNoComeco.current);

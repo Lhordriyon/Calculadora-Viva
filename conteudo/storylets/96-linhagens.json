@@ -1,7 +1,7 @@
 [
   {
     "id": "etiqueta_real",
-    "encenada": true, "peso": 23,
+    "encenada": true, "marco": true,
     "idade": [4, 8],
     "condicoes": { "marcas": ["principe"] },
     "texto": "Aula de etiqueta no Palácio: garfo de peixe, reverência e como acenar sem mexer o cotovelo. Lá fora, o filho do jardineiro chuta uma bola contra o muro.",
@@ -266,6 +266,7 @@
   },
   {
     "id": "sucessao_coroa",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "marcas": ["principe", "pais.monarquia"], "semMarcas": ["monarca", "ditador"] },
@@ -305,7 +306,7 @@
         "texto": "Abdicar e viver a sua vida",
         "resumo": "abdicou do trono para viver a própria vida",
         "resultado": {
-          "texto": "Você assinou a abdicação e foi tomar um café na padaria. Pela primeira vez, ninguém se curvou. Foi estranho e foi ótimo.",
+          "texto": "Você assinou a abdicação e foi tomar um café na padaria. Pela primeira vez, ninguém se curvou. O dinheiro da família ficou com a família: o café foi você que pagou.",
           "efeitos": {
             "marcas": ["abdicou"],
             "removerMarcas": ["principe"],
@@ -319,7 +320,7 @@
         "texto": "Propor o fim da monarquia",
         "resumo": "propôs um plebiscito para acabar com a monarquia",
         "resultado": {
-          "texto": "O país votou pela república, e você virou a pessoa que devolveu o trono. Metade te chama de traidor, metade de herói.",
+          "texto": "O país votou pela república, e o Palácio virou museu. A família se mudou e levou o dinheiro dela; o seu é o que está na sua conta. Na porta, metade grita traição e metade bate palma.",
           "efeitos": {
             "marcas": ["abdicou"],
             "removerMarcas": ["principe", "pais.monarquia"],

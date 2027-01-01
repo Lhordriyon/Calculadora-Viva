@@ -707,7 +707,14 @@ async function tocarEEsperar(page, locator) {
 async function responderEvento(page, escolher) {
   const ops = page.locator('.cartao-evento .opcao:not([disabled])');
   const n = await ops.count();
-  return n > 0 && tocarEEsperar(page, ops.nth(escolher(n)));
+  if (!n || !(await tocarEEsperar(page, ops.nth(escolher(n))))) return false;
+  return seguir(page);
+}
+
+/** O desfecho com cena própria fica na tela até o "Seguir": lido, a vida segue. */
+async function seguir(page) {
+  const botao = page.locator('.cartao-evento.feito .botao');
+  return (await botao.count()) ? tocarEEsperar(page, botao) : true;
 }
 
 /**
@@ -805,7 +812,9 @@ async function jogarNaPagina({ semente, eventos: maxEventos, passos }) {
       r.travou = `uma folha abriu sozinha aos ${r.idade}`;
       break;
     }
-    if (q('.cartao-evento')) {
+    if (q('.cartao-evento.feito')) {
+      if (!(await tocar(() => q('.cartao-evento.feito .botao')))) r.travou = `desfecho sem resposta aos ${r.idade}`;
+    } else if (q('.cartao-evento')) {
       r.eventos.push(medirEvento());
       const i = qual(todos('.cartao-evento .opcao:not([disabled])').length || 1);
       if (!(await tocar(() => todos('.cartao-evento .opcao:not([disabled])')[i]))) r.travou = `evento sem resposta aos ${r.idade}`;
@@ -859,6 +868,12 @@ async function tarefaDuploEvento(browser, c) {
         if ((await estado(page)).veu) break;
         continue;
       }
+      if (await page.$('.cartao-evento.feito')) {
+        await espera(480);
+        await page.locator('.cartao-evento.feito .botao').click();
+        await espera(200);
+        continue;
+      }
       if (e.evento) {
         await espera(480);
         const ops = page.locator('.cartao-evento .opcao:not([disabled])');
@@ -907,6 +922,12 @@ async function tarefaDuploViver(browser, c) {
     for (let i = 0; i < 16; i++) {
       const e = await estado(page);
       if (e.fim || e.veu) break;
+      if (await page.$('.cartao-evento.feito')) {
+        await espera(500);
+        await page.locator('.cartao-evento.feito .botao').click();
+        await espera(200);
+        continue;
+      }
       if (e.evento) {
         await espera(500);
         const pt = await centro(page.locator('.cartao-evento .opcao:not([disabled])').last());
@@ -1053,7 +1074,7 @@ async function tarefaBebe(browser, c) {
       const e = await estado(page);
       if (!e.evento) break;
       await espera(500);
-      await page.locator('.cartao-evento .opcao:not([disabled])').first().click();
+      await page.locator('.cartao-evento .opcao:not([disabled]), .cartao-evento.feito .botao').first().click();
       await espera(250);
     }
     const m = await page.evaluate(medirTela, { rotulos: [] });
@@ -1423,7 +1444,7 @@ async function tarefaFalhas(browser) {
   const texto = (page, sel) => page.textContent(sel, { timeout: 2000 }).catch(() => '');
   const viverOuResponder = async (page) => {
     await adiantar(page);
-    const opcao = await page.$('.cartao-evento .opcao:not([disabled])');
+    const opcao = (await page.$('.cartao-evento .opcao:not([disabled])')) ?? (await page.$('.cartao-evento.feito .botao'));
     if (opcao) await opcao.click();
     else await page.click('.botao.viver');
     await espera(900);

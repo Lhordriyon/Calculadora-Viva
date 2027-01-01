@@ -472,22 +472,18 @@ button {
   font-size: 14px;
 }
 
-/* A parede da casa guarda o que a vida deixou: na tela do ano ela aparece inteira, abaixo da placa do nome. */
-.cena.com-abas {
+/* A parede da casa guarda o que a infância deixou: na tela do ano ela aparece inteira, abaixo da placa do nome.
+   Do adulto em diante, a história fica com esse espaço. */
+.cena.com-abas:not(.de-adulto) {
   height: var(--cena, clamp(35dvh, 100dvh - 32em, 40dvh));
 }
 
 /* O ano que trouxe um texto comprido cede um pouco de parede para ele caber. */
-/* Quem já paga as contas tem a linha da renda a mais: a cena cede, e a segunda fila de escolhas aparece inteira. */
-.cena.com-abas.de-adulto {
-  height: var(--cena, clamp(29dvh, 100dvh - 35em, 40dvh));
-}
-
-.cena.com-abas.com-leitura {
+.cena.com-abas.com-leitura:not(.de-adulto) {
   height: var(--cena, clamp(29dvh, 100dvh - 32em, 40dvh));
 }
 
-.cena.com-abas.com-leitura.longa {
+.cena.com-abas.com-leitura.longa:not(.de-adulto) {
   height: var(--cena, clamp(25dvh, 100dvh - 34em, 40dvh));
 }
 

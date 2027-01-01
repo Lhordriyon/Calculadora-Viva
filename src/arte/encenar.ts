@@ -15,6 +15,7 @@ import { aFotoDaFesta, botaoNaSamambaia, carreiraFutebol, donoDaVenda, naoAcredi
 import { curso, primeiroEmprego } from './encena/curso.ts';
 import { enem, namoro, paiVolta, listaNoCelular } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
+import { aCoroaPergunta } from './encena/coroa.ts';
 import { ladeira } from './encena/ladeira.ts';
 import { birra } from './encena/mercado.ts';
 import { bilheteNoTenis, crachaNaCarteira, poteDeBrigadeiro, tercaEmCasa } from './encena/terca.ts';
@@ -44,6 +45,7 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   o_que_voce_quer_da_vida: sonho,
   enem,
   primeiro_emprego: primeiroEmprego,
+  sucessao_coroa: aCoroaPergunta,
   a_terca_em_casa: tercaEmCasa,
   a_tv_foi_embora: aTvFoiEmbora,
   o_canal_unico: oCanalUnico,

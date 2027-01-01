@@ -125,11 +125,11 @@ export const golDoMuro: Cenario = (q, e) => {
 export const carroNaPorta: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const eu = escolar(e.eu, e); const mot = motorista();
   if (e.quando === 'antes') {
-    patio(q, e); q.ret(0, 140, 200, 20, 2); q.ret(0, 138, 200, 3, 5); carrao(q, 64, 122, t, e, { porta: true });
+    patio(q, e); q.ret(0, 140, 200, 20, 2); q.ret(0, 138, 200, 3, 5); carrao(q, 64, 122, t, e, { dentro: (o) => gente(o, eu, { bracos: [[-60, 150], [60, -150]], rosto: { vira: -2, olha: 1, expr: 'vergonha' } }, 99, 148, false, 0) });
     for (const [x, n] of [[30, 1], [50, 2]] as const) { const jj = gente(q, colega(e, n), { bracos: [[-20, 20], [20, -20]], rosto: { vira: 2, olha: 0, expr: 'susto', fala: n === 1 && t % 20 < 10 } }, x, 138 + n * 7); toques.push(toque('', x, 138 + n * 7, jj, n === 1 ? 'É casamento de quem?' : 'Tem frigobar?')); } bola(q, 44, 152);
     const jm = gente(q, mot, { lado: -1, tronco: -18, bracos: [[-60, -84], [30, -60]], rosto: { vira: -2, olha: 1, expr: 'sorriso' } }, 168, 151); quepe(q, jm.cabeca[0], jm.cabeca[1] - 9);
-    const j = gente(q, eu, { bracos: [[-60, 150], [60, -150]], maosNoRosto: true, rosto: { vira: -2, olha: 1, expr: 'vergonha' } }, 128, 155); if (t % 30 < 16) balao(q, 50, 84, 'OOOH!', 16, 1);
-    toques.push(toque('eu', 128, 155, j, '(Chão, pode abrir. Agora.)'), toque('', 168, 151, jm, 'Tenha um excelente ditado.'), { x: 64, y: 104, w: 60, h: 40, fala: 'Tem frigobar. Com suco de caixinha.' });
+    if (t % 30 < 16) balao(q, 50, 84, 'OOOH!', 16, 1);
+    toques.push({ x: 84, y: 98, w: 30, h: 26, quem: 'eu', fala: '(Chão, pode abrir. Agora.)' }, toque('', 168, 151, jm, 'Tenha um excelente ditado.'), { x: 64, y: 104, w: 60, h: 40, fala: 'Tem frigobar. Com suco de caixinha.' });
     return toques;
   }
   if (e.escolha === 0) {
@@ -157,12 +157,12 @@ export const carroNaPorta: Cenario = (q, e) => {
 export const motoristaSemQuepe: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const mot = { ...motorista(), idade: 68 }; calcadao(q, t); q.ret(0, 142, 200, 18, 2);
   if (e.quando === 'antes') {
-    carrao(q, 12, 124, t, e); const jm = gente(q, mot, { bracos: [[-30, 40], [30, -90]], rosto: { vira: 2, olha: 1, expr: t % 30 < 18 ? 'sorriso' : 'choro' } }, 126, 153); quepe(q, 124, 140);
-    const j = gente(q, e.eu, { bracos: [[-20, 20], [30, 40]], rosto: { vira: -2, olha: 0, expr: 'serio' } }, 160, 154); toques.push(toque('eu', 160, 154, j, 'Último dia? Último MESMO?'), toque('', 126, 153, jm, 'Foi nesta esquina que eu aprendi a andar devagar.'));
+    carrao(q, -2, 124, t, e); const jm = gente(q, mot, { bracos: [[-30, 40], [30, -90]], rosto: { vira: 2, olha: 1, expr: t % 30 < 18 ? 'sorriso' : 'choro' } }, 110, 153); quepe(q, 108, 140);
+    const j = gente(q, e.eu, { bracos: [[-20, 20], [30, 40]], rosto: { vira: -2, olha: 0, expr: 'serio' } }, 146, 154); toques.push(toque('eu', 146, 154, j, 'Último dia? Último MESMO?'), toque('', 110, 153, jm, 'Foi nesta esquina que eu aprendi a andar devagar.'));
     return toques;
   }
   if (e.escolha === 0) {
-    carrao(q, 46, 122, t, e, { anda: true, dentro: (o) => { gente(o, mot, { rosto: { vira: 2, olha: 0, expr: 'riso' } }, 110, 145, false, 0); const a = gente(o, e.eu, { rosto: { vira: t % 20 < 10 ? 2 : 0, expr: 'riso', fala: t % 6 < 3 } }, 80, 145, false, 0); quepe(o, a.cabeca[0], a.cabeca[1] - 9); } }); balao(q, 96, 82, '80 KM/H', 16, 1);
+    carrao(q, 46, 122, t, e, { anda: true, dentro: (o) => { gente(o, mot, { rosto: { vira: 2, olha: 0, expr: 'riso' } }, 110, 145, false, 0); const a = gente(o, e.eu, { rosto: { vira: t % 20 < 10 ? 2 : 0, expr: 'riso', fala: t % 6 < 3 } }, 80, 145, false, 0); quepe(o, a.cabeca[0], a.cabeca[1] - 9); } }); balao(q, 142, 78, '80 KM/H', 16, 1);
     for (let i = 0; i < 5; i++) { const k = (t * 4 + i * 11) % 44; q.ret(44 - k, 126 + i * 5, 9, 1, 6); } toques.push({ x: 64, y: 98, w: 30, h: 26, quem: 'eu', fala: 'O quepe agora é meu!' }, { x: 96, y: 98, w: 30, h: 26, fala: 'Segura! Hoje eu não estou de serviço.' });
     return toques;
   }

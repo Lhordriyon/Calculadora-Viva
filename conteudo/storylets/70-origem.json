@@ -458,14 +458,24 @@
       "mae.vinculo": { "max": 60 }
     },
     "tensao": 2,
-    "texto": "Os pais sentaram você no sofá e disseram que iam se separar \"mas que nada vai mudar\". Mudou tudo.",
+    "trechos": {
+      "o_dia": [
+        { "se": { "marcas": ["principe"] }, "texto": "Seus pais mandaram sair até os guardas. Disseram que iam se separar, \"mas que nada vai mudar\". Os jornais souberam antes do jantar. Mudou tudo" },
+        { "texto": "Seus pais chamaram você para o sofá e disseram que iam se separar, \"mas que nada vai mudar\". Mudou tudo" }
+      ],
+      "com_a_mae": [
+        { "se": { "marcas": ["principe"] }, "texto": "O Palácio ficou com você e {mae}. Fim de semana sim, fim de semana não, um carro oficial levava a sua mochila até {pai}, que virou visita" },
+        { "texto": "Fim de semana sim, fim de semana não, você arrumava uma mochila. {pai} virou visita" }
+      ]
+    },
+    "texto": "{o_dia}.",
     "resumo": "viu os pais se separarem",
     "escolhas": [
       {
         "texto": "Morar com a mãe",
         "resumo": "foi morar com a mãe depois da separação",
         "resultado": {
-          "texto": "Fim de semana sim, fim de semana não, você arrumava uma mochila. {pai} virou visita.",
+          "texto": "{com_a_mae}.",
           "efeitos": { "felicidade": -4, "mae.vinculo": 8, "pai.vinculo": -10, "marcas": ["pais_separados"] }
         }
       },

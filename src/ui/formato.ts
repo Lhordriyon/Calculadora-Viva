@@ -396,3 +396,6 @@ export function parentesco(h: { genero: 'f' | 'm'; parentesco: Parentesco }): st
 export function anos(n: number): string {
   return n === 1 ? '1 ano' : `${n} anos`;
 }
+
+/** Com que idade, no meio da frase: "aos 5", "com 1 ano", "ainda bebê". */
+export const aosAnos = (idade: number): string => (idade < 1 ? 'ainda bebê' : idade === 1 ? 'com 1 ano' : `aos ${idade}`);

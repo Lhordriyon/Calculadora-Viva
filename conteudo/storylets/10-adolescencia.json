@@ -448,6 +448,10 @@
         { "se": { "mae.vivo": false }, "texto": "Você imprimiu o resultado e colou na geladeira, do lado da foto de {mae}." },
         { "texto": "Você imprimiu o resultado e colou na geladeira." }
       ],
+      "a_conta": [
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "{quem_assina} assinou sem ler o valor e perguntou se tinha estacionamento" },
+        { "texto": "{quem_assina} fez as contas, suspirou e assinou o contrato" }
+      ],
       "quem_assina": [
         { "se": { "pai.ausente": false, "pai.vivo": true, "semMarcas": ["pai.voltou"] }, "texto": "{pai}" },
         { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae}" },
@@ -503,7 +507,7 @@
         "condicoes": { "eu.renda_da_casa": { "min": 90000 } },
         "bloqueio": "a mensalidade não cabe no orçamento de casa",
         "resultado": {
-          "texto": "{quem_assina} fez as contas, suspirou e assinou o contrato. Você ganhou um campus com wi-fi e lanchonete cara.",
+          "texto": "{a_conta}. Você ganhou um campus com wi-fi e lanchonete cara.",
           "efeitos": { "felicidade": 3, "marcas": ["cursando", "faculdade_da_familia"] }
         }
       }
