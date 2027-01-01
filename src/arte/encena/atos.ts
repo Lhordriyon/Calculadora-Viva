@@ -169,8 +169,33 @@ export const cuidarDeDoente = ato((c) => { const { q, e, t } = c; LUGARES.hospit
 // ---- sair
 export const soltarPipa = ato((c) => { const { q, e, t } = c; ceu(q, 130, t, false, 'claro'); for (let i = 0; i < 6; i++) casinha(q, i * 36 - 6, 130, 32, [20, 28, 31, 24, 18, 6][i]!, 12, 16, false, 16 + (i % 3) * 5); q.ret(0, 128, q.w, 32, 4); q.ret(0, 128, q.w, 2, 3); const pipa = (x: number, y: number, a: number, b: number): void => { for (let i = -8; i <= 8; i++) { const w = 8 - Math.abs(i); q.ret(x - w, y + i, w * 2 + 1, 1, i < 0 ? a : b); } q.linha(x, y - 8, x, y + 8, 1); q.linha(x - 8, y, x + 8, y, 1); for (let i = 0; i < 7; i++) q.ret(x + Math.round(Math.sin(t / 3 + i) * 3), y + 10 + i * 4, 3, 2, i % 2 ? a : b); }; const px = 132 + Math.round(Math.sin(t / 6) * 7), py = 70 + Math.round(Math.cos(t / 5) * 4); pipa(44, 66, 27, 6); pipa(168, 84, 22, 19); const j = c.p('eu', e.eu, { bracos: [[110, 130], [130 + balanco(t, 2) * 10, 150]], rosto: { vira: 2, olha: -1, expr: 'riso' } }, 84, 154, 'Dá linha! Dá linha! …Cadê o fio?'); q.linha(j.maos[1][0], j.maos[1][1], px, py, 6); pipa(px, py, 16, 19); });
 export const videogame = ato((c) => { const { q, e, t } = c; noSofa(c); const am = amigo(e); c.s('eu', e.eu, { bracos: [[-30, 50], [30, -50]], tomba: balanco(t, 2) * 2, rosto: { vira: 3, olha: 0, expr: 'foco' } }, 54, 148, 'Sai da frente! Sai da MINHA metade da tela!'); c.s('amigo', am, { bracos: [[-30, 50], [30, -50]], tomba: -balanco(t, 2) * 2, rosto: { vira: 3, olha: 0, expr: 'riso', fala: t % 5 < 3 } }, 92, 148, 'Última. Juro. Só mais essa.'); for (const x of [54, 92]) objeto(q, x - 7, 131, 15, 7, (o) => { o.ret(0, 0, 15, 7, 1); o.ret(2, 2, 3, 1, 6); o.px(11, 2, 16); o.px(13, 3, 19); }); objeto(q, 130, 82, 48, 36, (o) => { o.ret(0, 0, 48, 36, 1); o.ret(2, 2, 44, 30, 25); o.ret(2, 24, 44, 8, 22); const x = 6 + ((t * 3) % 32); o.ret(x, 16, 6, 8, 16); o.ret(x + 8, 12, 5, 5, 19); o.ret(30, 8, 10, 3, 24); escrever(o, 4, 4, `${1000 + t * 10}`.slice(0, 5), 6); }); objeto(q, 128, 118, 52, 24, (o) => { o.ret(0, 0, 52, 24, 11); o.ret(16, 6, 20, 6, 3); }); });
+/** O balanço alto: quem empurra fica atrás, e a criança vai até o céu. */
+function noBalanco(c: Parameters<Parameters<typeof ato>[0]>[0]): void {
+  const { q, e, t } = c; const v = Math.sin(t / 6); const a = v * 0.62;
+  for (const x of [88, 176]) { q.linha(x, 64, x - 9, 150, 16); q.linha(x + 1, 64, x - 8, 150, 16); q.linha(x, 64, x + 9, 150, 15); q.linha(x + 1, 64, x + 10, 150, 15); }
+  q.ret(84, 61, 98, 5, 0); q.ret(85, 62, 96, 3, 19);
+  const bx = 132 + Math.round(Math.sin(a) * 66), by = 66 + Math.round(Math.cos(a) * 66);
+  const { papel, ap } = adulto(e); c.p(papel, ap, { lado: 1, bracos: v < -0.5 ? [[70, 90], [80, 96]] : [[40, 60], [52, 74]], rosto: { vira: 2, olha: v > 0.3 ? -1 : 0, expr: v > 0.7 ? 'susto' : 'sorriso' } }, 56, 150, 'Mais alto não! …Está bem. Só mais um.');
+  q.linha(126, 66, bx - 9, by - 2, 2); q.linha(138, 66, bx + 9, by - 2, 2);
+  const u = Math.round(v * 24);
+  gente(q, e.eu, { lado: 1, quadril: 8, pernasNaFrente: true, tronco: u / 3, pernas: [[74 + u / 2, 40 + u], [70 + u / 2, 34 + u]], bracos: [[-130, -165], [130, 165]], rosto: { vira: 2, olha: v > 0 ? -1 : 0, expr: 'riso', fala: t % 7 < 3 } }, bx, by + 20, false, 0);
+  q.ret(bx - 12, by + 9, 24, 4, 0); q.ret(bx - 11, by + 10, 22, 2, 11);
+  c.toca(96, 60, 76, 92, 'Eu vi o outro lado do muro!');
+}
+/** A gangorra: um sobe, o outro desce, e ninguém concorda com o peso de ninguém. */
+function naGangorra(c: Parameters<Parameters<typeof ato>[0]>[0]): void {
+  const { q, e, t } = c; const d = Math.round(Math.sin(t / 7) * 15); const am = amigo(e);
+  q.ret(95, 128, 11, 24, 0); q.ret(96, 129, 9, 22, 27); q.ret(93, 150, 15, 3, 1);
+  for (let x = -62; x <= 62; x++) { const y = 128 + Math.round((x / 62) * d); q.ret(100 + x, y, 1, 5, 0); q.ret(100 + x, y + 1, 1, 3, Math.abs(x) % 16 < 8 ? 16 : 18); }
+  const senta = (ap: Aparencia, x: number, y: number, lado: 1 | -1, alto: boolean): void => { gente(q, ap, { lado, quadril: 8, pernasNaFrente: true, pernas: [[64 * lado, 4], [56 * lado, -4]], bracos: alto ? [[-130, -150], [130, 150]] : [[-20 * lado, 50 * lado], [34 * lado, 70 * lado]], rosto: { vira: 2 * lado as 2 | -2, olha: alto ? 1 : -1, expr: alto ? 'riso' : 'foco', fala: alto && t % 6 < 3 } }, x, y, false, 0); };
+  senta(e.eu, 48, 145 - d, 1, d > 5); senta(am, 152, 145 + d, -1, d < -5);
+  c.toca(30, 76, 40, 76, 'Desce não! Deixa eu aqui em cima!'); c.toca(132, 76, 40, 76, 'Agora você fica aí o recreio inteiro.');
+}
 export const parquinho = ato((c) => {
   const { q, e, t } = c; pracinha(q, t, false, e.ctx.nivel); const k = t % 52;
+  // Na segunda vez é o balanço; na terceira, a gangorra.
+  if (tem(e, /de novo/)) { noBalanco(c); return; }
+  if (tem(e, /outra vez|mais uma vez/)) { naGangorra(c); return; }
   // o balanço vazio, ao fundo
   for (const x of [148, 172]) q.linha(160, 84, x, 122, 26); q.ret(150, 84, 22, 2, 26); { const a = Math.round(Math.sin(t / 6) * 5); q.linha(156, 86, 154 + a, 112, 3); q.linha(166, 86, 164 + a, 112, 3); q.ret(152 + a, 112, 14, 2, 11); }
   objeto(q, 62, 78, 78, 74, (o) => { for (const x of [58, 72]) o.ret(x, 0, 3, 74, 16); for (let y = 16; y < 72; y += 9) o.ret(58, y, 17, 2, 19); o.ret(52, 12, 22, 4, 11); for (let i = 0; i < 52; i++) { const y = 12 + Math.round((1 - i / 52) * 54); o.ret(i, y, 2, 6, i % 8 < 4 ? 27 : 26); o.ret(i, y - 4, 2, 3, 28); } });

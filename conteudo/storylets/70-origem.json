@@ -531,7 +531,7 @@
         "resumo": "foi às duas ceias de Natal",
         "resultado": {
           "texto": "Você jantou duas vezes e pediu antiácido na farmácia de plantão.",
-          "efeitos": { "felicidade": 1, "mae.vinculo": 3, "pai.vinculo": 3, "saude": -0.5 }
+          "efeitos": { "agendar": [{ "evento": "a_ceia_dos_dois", "em": [1, 2] }], "felicidade": 1, "mae.vinculo": 3, "pai.vinculo": 3, "saude": -0.5 }
         }
       },
       {
@@ -540,7 +540,7 @@
         "resumo": "passou o Natal com os amigos",
         "resultado": {
           "texto": "Amigo secreto, pizza e ninguém perguntando nada. Os dois mandaram mensagem chateados.",
-          "efeitos": { "felicidade": 2, "amigo.vinculo": 5, "mae.vinculo": -3, "pai.vinculo": -3 }
+          "efeitos": { "agendar": [{ "evento": "a_ceia_dos_dois", "em": [1, 2] }], "felicidade": 2, "amigo.vinculo": 5, "mae.vinculo": -3, "pai.vinculo": -3 }
         }
       }
     ]
@@ -1459,6 +1459,46 @@
         "resultado": {
           "texto": "Um papelzinho por dia: “Hoje, chuva às 15h. Ass.: o joelho.” Você acerta mais que o jornal. Alguém deixou uma pomada na caixa de correio, sem nome.",
           "efeitos": { "felicidade": 5, "eu.popularidade": 2, "saude": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ceia_dos_dois",
+    "encenada": true,
+    "apenasAgendado": true,
+    "condicoes": {
+      "marcas": [
+        "pais_separados"
+      ],
+      "mae.vivo": true,
+      "pai.vivo": true
+    },
+    "texto": "Natal outra vez, e uma ceia só. {mae} de um lado da mesa, {pai} do outro, e o peru no meio, sem saber para onde olhar.",
+    "resumo": "juntou pai e mãe na mesma ceia de Natal",
+    "escolhas": [
+      {
+        "texto": "Sentar no meio",
+        "resumo": "sentou entre o pai e a mãe na ceia",
+        "resultado": {
+          "texto": "Você passou o arroz de um para o outro a noite toda. À meia-noite, os dois pediram a mesma coisa: o pescoço do peru. Riram, e ninguém explicou.",
+          "efeitos": {
+            "felicidade": 5,
+            "mae.vinculo": 3,
+            "pai.vinculo": 3
+          }
+        }
+      },
+      {
+        "texto": "Pôr os dois para lavar a louça",
+        "resumo": "pôs pai e mãe para lavar a louça juntos",
+        "resultado": {
+          "texto": "Uma lavava, o outro secava, e não quebraram nada. Foram embora em horários diferentes, com a mesma sobra de peru.",
+          "efeitos": {
+            "felicidade": 4,
+            "mae.vinculo": 2,
+            "pai.vinculo": 2
+          }
         }
       }
     ]

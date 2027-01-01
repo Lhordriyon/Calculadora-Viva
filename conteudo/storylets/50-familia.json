@@ -664,11 +664,11 @@
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "Ele apareceu no domingo marcado, com um bolo e um pedido de desculpas. Não dá para recuperar o tempo, mas dá para começar.",
-          "efeitos": { "pai.vinculo": 30, "removerMarcas": ["pai.ausente"], "marcas": ["pai.voltou"], "felicidade": 4 }
+          "efeitos": { "agendar": [{ "evento": "o_segundo_bolo", "em": [1, 2] }], "pai.vinculo": 30, "removerMarcas": ["pai.ausente"], "marcas": ["pai.voltou"], "felicidade": 4 }
         },
         "fracasso": {
           "texto": "Ele marcou duas vezes e não apareceu em nenhuma. Você parou de esperar, de novo.",
-          "efeitos": { "pai.vinculo": 5, "felicidade": -4 }
+          "efeitos": { "agendar": [{ "evento": "a_caixa_de_cartoes", "em": [1, 3] }], "pai.vinculo": 5, "felicidade": -4 }
         }
       },
       {
@@ -677,7 +677,7 @@
         "resumo": "não quis reabrir a porta para o pai ausente",
         "resultado": {
           "texto": "Você respondeu com educação e sem pressa. Tem coisa que não volta, e tudo bem.",
-          "efeitos": { "felicidade": 1, "pai.vinculo": -5 }
+          "efeitos": { "agendar": [{ "evento": "a_caixa_de_cartoes", "em": [1, 3] }], "felicidade": 1, "pai.vinculo": -5 }
         }
       }
     ]
@@ -1317,6 +1317,86 @@
         "resultado": {
           "texto": "Deu cinco andares. {ator} entrou, viu e segurou a porta com o pé, para não bater vento. Ninguém falou de faculdade naquela noite.",
           "efeitos": { "felicidade": 3, "ator.vinculo": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_de_cartoes",
+    "encenada": true,
+    "apenasAgendado": true,
+    "condicoes": {
+      "pai.vivo": true
+    },
+    "texto": "Chegou uma caixa de sapato, com a letra de {pai}. Dentro, um cartão de aniversário para cada ano em que ele não apareceu. Nenhum tinha sido mandado.",
+    "resumo": "recebeu do pai uma caixa de cartões nunca mandados",
+    "escolhas": [
+      {
+        "texto": "Ler todos, na ordem",
+        "resumo": "leu, na ordem, os cartões que o pai nunca mandou",
+        "resultado": {
+          "texto": "Nos primeiros, ele acertava a idade. No meio, errou por um ano. No último não tinha parabéns: só o seu nome, bem escrito.",
+          "efeitos": {
+            "felicidade": 2,
+            "pai.vinculo": 8
+          }
+        }
+      },
+      {
+        "texto": "Mandar um de volta",
+        "resumo": "mandou ao pai um cartão de parabéns atrasado",
+        "resultado": {
+          "texto": "“Parabéns atrasado”, você escreveu. Ele ligou no mesmo dia e não soube o que dizer. Ficaram os dois ali, na linha.",
+          "efeitos": {
+            "felicidade": 3,
+            "pai.vinculo": 12
+          }
+        }
+      },
+      {
+        "texto": "Guardar sem ler",
+        "resumo": "guardou a caixa do pai em cima do armário",
+        "resultado": {
+          "texto": "Foi para cima do armário. Você sabe quantos são. Por enquanto, isso basta.",
+          "efeitos": {
+            "felicidade": -1,
+            "pai.vinculo": -2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_segundo_bolo",
+    "encenada": true,
+    "apenasAgendado": true,
+    "condicoes": {
+      "pai.vivo": true
+    },
+    "texto": "{pai} tem vindo aos domingos, e fica de pé. Hoje trouxe um bolo feito por ele, torto, e parou na porta, esperando você dizer onde é o lugar dele.",
+    "resumo": "recebeu o pai com um bolo torto na porta",
+    "escolhas": [
+      {
+        "texto": "Apontar a cadeira do seu lado",
+        "resumo": "pôs o pai na cadeira do lado",
+        "resultado": {
+          "texto": "Ele sentou na beirada, como visita. No fim do bolo, já estava encostado. No domingo seguinte, foi direto para ela.",
+          "efeitos": {
+            "felicidade": 4,
+            "pai.vinculo": 10
+          }
+        }
+      },
+      {
+        "texto": "Comer na calçada",
+        "resumo": "comeu o bolo na calçada e ouviu o pai até o fim",
+        "resultado": {
+          "texto": "Vocês comeram no meio-fio, com a mão. Ele contou onde esteve, e não era nenhum lugar bonito. Você ouviu até o fim.",
+          "efeitos": {
+            "felicidade": 2,
+            "inteligencia": 1,
+            "pai.vinculo": 7
+          }
         }
       }
     ]

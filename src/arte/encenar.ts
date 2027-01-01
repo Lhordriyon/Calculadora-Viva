@@ -29,12 +29,15 @@ import { caramelada } from './encena/portao.ts';
 import { dividaDaMelancia, feiraDoChinelo, listaDeNovo, patasNaCalcada, quintalDaTia, visitaETapete, vizinhaECarrinho } from './encena/retornos.ts';
 import { carameloVelho, maoNaParede, ultimaFileira } from './encena/voltas.ts';
 import { carroNaPorta, etiquetaReal, garfoDoJantar, golDoMuro, greveDoOnibus, motoristaSemQuepe } from './encena/ricos.ts';
+import { aCaixaDeCartoes, aCeiaDosDois, aFichaDaBiblioteca, aJanelaDasSeis, oPratoDaVizinha, oRiscoNoBatente, osGibisDoPrimo, oSegundoBolo } from './encena/devolvidas.ts';
 import { ATOS } from './encena/atos2.ts';
 
 /** As histórias com cena própria: o lugar, os objetos, a pose e o rosto de antes da escolha e de cada desfecho. */
 export const CENARIOS: Readonly<Record<string, Cenario>> = {
   etiqueta_real: etiquetaReal, o_garfo_do_jantar: garfoDoJantar, o_gol_do_muro: golDoMuro, o_carro_na_porta: carroNaPorta, o_motorista_sem_quepe: motoristaSemQuepe, a_greve_do_onibus: greveDoOnibus,
   vacina_no_posto: vacina,
+  o_prato_da_vizinha: oPratoDaVizinha, o_risco_no_batente: oRiscoNoBatente, a_ficha_da_biblioteca: aFichaDaBiblioteca, os_gibis_do_primo: osGibisDoPrimo,
+  a_caixa_de_cartoes: aCaixaDeCartoes, o_segundo_bolo: oSegundoBolo, a_ceia_dos_dois: aCeiaDosDois, a_janela_das_seis: aJanelaDasSeis,
   a_esquina_para_alugar: esquinaParaAlugar,
   fome_no_fim_do_mes: fomeNoFim,
   creche_ou_vo: crecheOuVo,

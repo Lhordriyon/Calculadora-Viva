@@ -15,7 +15,10 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - A televisão da sala: a família que empobrece a vende diante da criança (quatro cenas novas, com a de papel na parede).
 - A parede guarda a infância: cada coisa que uma escolha pendura tem o seu prego, na ordem em que chegou, e fica nele até os 21; a parede pintada continua pintada. Seis escolhas que não deixavam nada à vista ganharam a sua peça. Com a letra grande, a parede aparece até os 17.
 - A câmera enquadra quem está na cena (`src/ui/Cena.tsx`): só chega perto quando todo mundo cabe, e nada importante fica embaixo da barra. A janela mostra a cidade onde se mora.
-- O cabelo de quem raspou a cabeça só volta depois do barbeiro; o penteado acompanha a idade. A viagem de barco se passa no barco; o sábado sem luz, no escuro; o passeio de carrinho tem três cenas, uma para cada texto.
+- O cabelo de quem raspou a cabeça só volta depois do barbeiro; o penteado acompanha a idade. A viagem de barco se passa no barco; o sábado sem luz, no escuro; o passeio de carrinho tem três cenas, uma para cada texto, e a pracinha também: o escorregador, o balanço e a gangorra.
+- Oito cenas de volta (`src/arte/encena/devolvidas.ts`): o prato da vizinha, o risco no batente, a ficha da biblioteca, os gibis do primo, a ceia dos dois, a caixa de cartões, o segundo bolo e a janela das seis. 125 das 143 escolhas da infância deixam marca ou abrem uma história antes dos 18 (eram 113).
+- No Palácio, os quadros saem de baixo da barra do nome; a mão pintada por cima deixa o prego vago, e o resto da parede não anda.
+- Todas as telas de duas infâncias e as escolhas das 141 cenas estão em `lancamento/infancia/`, com a leitura do que ainda está feio, confuso ou repetido.
 - Correções: dinheiro e guarda da família, trava da terça em casa, óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa.
 
 ## Carne e Osso, etapa 4 · 31/12/2026

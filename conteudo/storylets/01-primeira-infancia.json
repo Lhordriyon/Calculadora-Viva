@@ -54,7 +54,7 @@
         "resumo": "comeu da panela da vizinha nos meses difíceis",
         "resultado": {
           "texto": "A vizinha da frente manda um prato todo dia, \"porque sobrou\". Nunca sobrou.",
-          "efeitos": { "saude": -1, "felicidade": 1, "mae.vinculo": 2 }
+          "efeitos": { "agendar": [{ "evento": "o_prato_da_vizinha", "em": [5, 8] }], "saude": -1, "felicidade": 1, "mae.vinculo": 2 }
         }
       },
       {
@@ -328,7 +328,7 @@
         "resumo": "virou {leitor|leitora} de biblioteca antes dos sete anos", "costume": "crianca",
         "resultado": {
           "texto": "A biblioteca da escola vira o seu lugar favorito. A bibliotecária guarda os lançamentos para você.",
-          "efeitos": { "inteligencia": 4, "felicidade": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_ficha_da_biblioteca", "em": [3, 5] }], "inteligencia": 4, "felicidade": 1 }
         }
       },
       {
@@ -336,7 +336,7 @@
         "resumo": "aprendeu a ler e foi direto para os gibis", "costume": "crianca",
         "resultado": {
           "texto": "Os gibis do primo duram uma semana. Você aprende o que é uma onomatopeia antes de saber o que é uma vírgula.",
-          "efeitos": { "inteligencia": 2, "felicidade": 3 }
+          "efeitos": { "agendar": [{ "evento": "os_gibis_do_primo", "em": [3, 5] }], "inteligencia": 2, "felicidade": 3 }
         }
       }
     ]
@@ -429,7 +429,7 @@
         "resumo": "voltou a crescer com merenda reforçada e acompanhamento",
         "resultado": {
           "texto": "Merenda reforçada na escola e retorno no posto a cada três meses. A curva sobe devagar.",
-          "efeitos": { "saude": 4, "felicidade": 1, "removerMarcas": ["desnutricao"] }
+          "efeitos": { "agendar": [{ "evento": "o_risco_no_batente", "em": [2, 4] }], "saude": 4, "felicidade": 1, "removerMarcas": ["desnutricao"] }
         }
       },
       {
@@ -437,7 +437,7 @@
         "resumo": "cresceu menos do que podia",
         "resultado": {
           "texto": "O dinheiro não estica. Você cresce, mas menos do que podia, e cansa antes dos outros na educação física.",
-          "efeitos": { "saude": -2, "aparencia": -1 }
+          "efeitos": { "agendar": [{ "evento": "o_risco_no_batente", "em": [2, 4] }], "saude": -2, "aparencia": -1 }
         }
       }
     ]
@@ -667,6 +667,188 @@
         "resultado": {
           "texto": "Ele riu, você riu, e os dois ficaram olhando o envelope fechado. Ele guardou no bolso da camisa. Ninguém contou a ninguém.",
           "efeitos": { "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_prato_da_vizinha",
+    "encenada": true,
+    "apenasAgendado": true,
+    "texto": "A luz da vizinha da frente não acendeu hoje: ela está de cama. No armário ainda tem um prato dela, de flor azul, do tempo em que “sobrava” todo dia.",
+    "resumo": "achou no armário o prato da vizinha que dividia a comida",
+    "escolhas": [
+      {
+        "texto": "Levar o prato cheio",
+        "resumo": "levou um prato cheio para a vizinha que dividia o dela",
+        "resultado": {
+          "texto": "Arroz, feijão e um ovo, bem devagar, para não virar. “Não precisava.” “Sobrou”, você disse. Ela riu até tossir.",
+          "efeitos": {
+            "felicidade": 5,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Devolver o prato, lavado",
+        "resumo": "devolveu o prato lavado, e a vizinha não quis de volta",
+        "resultado": {
+          "texto": "Ela passou o dedo na flor azul. “Fica com ele. Prato que volta vazio dá azar.” Na semana seguinte, ele voltou cheio.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Deixar para amanhã",
+        "resumo": "deixou a vizinha para amanhã, e ela veio antes",
+        "resultado": {
+          "texto": "No dia seguinte, ela já estava de pé, na sua porta, com outro prato. “Sobrou.” Agora são dois no armário.",
+          "efeitos": {
+            "felicidade": 1,
+            "saude": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_risco_no_batente",
+    "encenada": true,
+    "apenasAgendado": true,
+    "trechos": {
+      "quem": [
+        {
+          "se": {
+            "mae.vivo": true,
+            "semMarcas": [
+              "guarda_do_pai"
+            ]
+          },
+          "texto": "{mae}"
+        },
+        {
+          "se": {
+            "pai.vivo": true,
+            "pai.ausente": false
+          },
+          "texto": "{pai}"
+        },
+        {
+          "texto": "Alguém"
+        }
+      ],
+      "risco": [
+        {
+          "se": {
+            "marcas": [
+              "desnutricao"
+            ]
+          },
+          "texto": "O do ano passado está um dedo abaixo. Só um."
+        },
+        {
+          "texto": "O do ano passado está quatro dedos abaixo: a merenda apareceu."
+        }
+      ]
+    },
+    "texto": "No batente da porta tem um risco a lápis para cada ano seu. {quem} põe você de costas, com um livro na cabeça. {risco}",
+    "resumo": "foi medid{o|a} no batente da porta, com um livro na cabeça",
+    "escolhas": [
+      {
+        "texto": "Ficar na ponta do pé",
+        "resumo": "ficou na ponta do pé no dia de medir",
+        "resultado": {
+          "texto": "“Calcanhar no chão.” O risco desceu, mas ficou acima do outro. Você passou a semana conferindo, como se desse para crescer entre o café e a janta.",
+          "efeitos": {
+            "felicidade": 3,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Medir quem está medindo",
+        "resumo": "subiu no banco e mediu quem media",
+        "resultado": {
+          "texto": "Você subiu no banquinho e fez o risco de quem media, lá em cima, com a data. Desde então, é esse o risco a passar.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_ficha_da_biblioteca",
+    "encenada": true,
+    "apenasAgendado": true,
+    "texto": "A biblioteca da escola vai virar depósito. A bibliotecária abriu a gaveta e mostrou a sua ficha: frente, verso e um papel colado para continuar.",
+    "resumo": "viu a própria ficha no dia em que a biblioteca ia fechar",
+    "escolhas": [
+      {
+        "texto": "Ler a ficha em voz alta no pátio",
+        "resumo": "leu a ficha no pátio, e a escola assinou pela biblioteca",
+        "resultado": {
+          "texto": "Retirado, devolvido, retirado. Assinou até quem nunca tinha entrado lá. A sala ficou. O depósito foi para debaixo da escada.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 2
+          }
+        }
+      },
+      {
+        "texto": "Levar os livros para casa",
+        "resumo": "levou os livros da escola e abriu uma biblioteca na sala",
+        "resultado": {
+          "texto": "Doze viagens com um carrinho de feira. A sua sala virou a biblioteca da rua, com multa de um biscoito por dia de atraso.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 3
+          }
+        }
+      },
+      {
+        "texto": "Pedir só a ficha",
+        "resumo": "guardou a ficha da biblioteca que fechou",
+        "resultado": {
+          "texto": "Ela tirou o grampo e deu. Na última linha, com a letra dela: “devolver: quando quiser”. Disse que era alergia, e assoou o nariz.",
+          "efeitos": {
+            "felicidade": 1,
+            "inteligencia": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_gibis_do_primo",
+    "encenada": true,
+    "apenasAgendado": true,
+    "texto": "O primo veio buscar os gibis. Estão todos aqui, na ordem, e com uma coisa a mais: no canto de cada página, você desenhou um boneco que corre quando se folheia.",
+    "resumo": "devolveu os gibis do primo com um boneco em cada página",
+    "escolhas": [
+      {
+        "texto": "Folhear para ele ver",
+        "resumo": "fez o boneco dos gibis correr para o primo",
+        "resultado": {
+          "texto": "O boneco correu, tropeçou e caiu na última página. Ele folheou onze vezes e levou um só: “os outros ficam. Termina a história”.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1
+          }
+        }
+      },
+      {
+        "texto": "Mostrar o gibi que você fez",
+        "resumo": "mostrou ao primo o gibi que fez com grampo e sem vírgula",
+        "resultado": {
+          "texto": "Vinte páginas, grampo no meio, um herói e nenhuma vírgula. Ele leu sem levantar a cabeça e perguntou se tinha o número dois.",
+          "efeitos": {
+            "felicidade": 3,
+            "inteligencia": 3
+          }
         }
       }
     ]

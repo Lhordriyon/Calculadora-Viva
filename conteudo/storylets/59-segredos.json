@@ -414,7 +414,7 @@
         "resumo": "comprou o silêncio de {ator.quem} com a sobremesa do mês",
         "resultado": {
           "texto": "{ator} aceitou a sobremesa de um mês e a louça de duas semanas. Negociou como gente grande.",
-          "efeitos": { "marcas": ["ator.sabe_festa"], "ator.vinculo": 2, "felicidade": -1 }
+          "efeitos": { "agendar": [{ "evento": "a_janela_das_seis", "em": [1, 3] }], "marcas": ["ator.sabe_festa"], "ator.vinculo": 2, "felicidade": -1 }
         }
       },
       {
@@ -423,7 +423,7 @@
         "resumo": "ameaçou {ator.quem} para não contar da festa",
         "resultado": {
           "texto": "{ator} jurou que não ia contar. Jurou de dedos cruzados, mas jurou.",
-          "efeitos": { "marcas": ["ator.sabe_festa"], "ator.magoa": 8, "ator.vinculo": -3 }
+          "efeitos": { "agendar": [{ "evento": "a_janela_das_seis", "em": [1, 3] }], "marcas": ["ator.sabe_festa"], "ator.magoa": 8, "ator.vinculo": -3 }
         }
       },
       {
@@ -432,11 +432,11 @@
         "teste": { "decide": "favor" },
         "sucesso": {
           "texto": "{ator} prometeu guardar, {porque}. Vocês viraram cúmplices, coisa que dura mais que qualquer festa.",
-          "efeitos": { "marcas": ["ator.sabe_festa"], "ator.vinculo": 3 }
+          "efeitos": { "agendar": [{ "evento": "a_janela_das_seis", "em": [1, 3] }], "marcas": ["ator.sabe_festa"], "ator.vinculo": 3 }
         },
         "fracasso": {
           "texto": "{ator} disse que ia pensar, {porque}. Você passou a semana sendo muito simpátic{o|a}.",
-          "efeitos": { "marcas": ["ator.sabe_festa"], "ator.magoa": 4 }
+          "efeitos": { "agendar": [{ "evento": "a_janela_das_seis", "em": [1, 3] }], "marcas": ["ator.sabe_festa"], "ator.magoa": 4 }
         }
       }
     ]
@@ -1236,6 +1236,56 @@
         "resultado": {
           "texto": "Quarenta copos, duas da manhã. Vocês falaram mal de todo mundo que já tinha ido embora. Ela sabia mais nomes do que você.",
           "efeitos": { "felicidade": 3, "mae.vinculo": 4, "mae.confianca": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_janela_das_seis",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": [
+      "irmao"
+    ],
+    "condicoes": {
+      "ator.idade": {
+        "min": 11
+      }
+    },
+    "texto": "Seis da manhã. {ator} entrou pela janela, com o tênis na mão, e deu de cara com você na beira da cama. Aquela janela já foi sua.",
+    "resumo": "pegou {ator} entrando pela janela às seis da manhã",
+    "escolhas": [
+      {
+        "texto": "Sorrir e não dizer nada",
+        "resumo": "sorriu e não disse nada a {ator}",
+        "resultado": {
+          "texto": "Foi o que {ator} fez com você, e funcionou igual: louça lavada por duas semanas, sem ninguém pedir.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.vinculo": 2
+          }
+        }
+      },
+      {
+        "texto": "Ensinar qual taco range",
+        "resumo": "ensinou a {ator} qual taco do chão range",
+        "resultado": {
+          "texto": "“O terceiro, da direita.” {ator} decorou. Na semana seguinte rangeu assim mesmo: você tinha esquecido de contar do quarto.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.vinculo": 7
+          }
+        }
+      },
+      {
+        "texto": "Perguntar como foi a festa",
+        "resumo": "ouviu {ator} contar a festa até clarear",
+        "resultado": {
+          "texto": "Foi ruim. Ninguém dançou, e o som acabou às onze. Vocês comeram o bolo que veio no guardanapo, no chão, até clarear.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 9
+          }
         }
       }
     ]

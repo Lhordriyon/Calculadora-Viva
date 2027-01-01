@@ -42,7 +42,9 @@ export function daInfancia(vida: EstadoVida): string[] {
   const q = vida.entidades['eu']!.q;
   const marcas = LEMBRANCAS.flatMap((m) => { const x = q[m]; return x && x.v ? [{ k: x.v > 1 ? `${m}2` : m, quando: Math.min(x.idade, ...(vida.vistos[DE_ONDE_VEIO[m] ?? ''] ?? [])) }] : []; });
   const mural = muralDe(vida).map((k) => ({ k: `mural:${k}`, quando: vida.historico.find((h) => h.escolha && `${h.ref}#${h.escolha.indice}` === k)?.idade ?? 99 }));
-  return [...marcas, ...mural].sort((a, b) => a.quando - b.quando).map((x) => x.k);
+  // A mão que foi pintada por cima deixa o prego vago: o que estava nos outros não muda de lugar.
+  const pintada = vida.vistos['a_mao_na_parede']?.length && !q['mao_de_chocolate'] ? [{ k: 'vago', quando: vida.vistos['birra_no_mercado']?.[0] ?? 0 }] : [];
+  return [...marcas, ...mural, ...pintada].sort((a, b) => a.quando - b.quando).map((x) => x.k);
 }
 const DE_ONDE_VEIO: Readonly<Record<string, string>> = { carrinho_na_parede: 'descer_de_rolima', foto_da_melancia: 'descer_de_rolima' };
 interface NaParede { w: number; h: number; g: (o: Quadro) => void; solto: boolean }
@@ -51,6 +53,7 @@ export const temParede = (modelos: ReadonlySet<string>): boolean => pecasDaPared
 function pecasDaParede(modelos: ReadonlySet<string>, velha: number): NaParede[] {
   const r: NaParede[] = [];
   for (const k of modelos) {
+    if (k === 'vago') { r.push({ w: 0, h: 0, g: () => {}, solto: true }); continue; }
     if (k.startsWith('mural:')) { const p = pecaDoMural(k.slice(6)); if (p) r.push({ w: p.w, h: p.h, g: p.d, solto: false }); continue; }
     if (!LEMBRANCAS.some((m) => k === m || k === `${m}2`)) continue;
     naParedeDaInfancia(new Set(modelos.has('em_volta') ? [k, 'em_volta'] : [k]), (w, h, g, solto = false) => { r.push({ w, h, g, solto }); }, velha);
@@ -85,7 +88,7 @@ export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: n
     // Cada coisa da infância tem o seu prego, na ordem em que chegou, e fica nele. Só quando falta prego a mais nova cobre a mais antiga.
     const cada = new Map<number, NaParede>();
     dela.forEach((x, n) => cada.set(n % Math.max(1, parede.length), x));
-    for (const [n, x] of cada) noPrego(n, x.w, x.h, x.g, x.solto);
+    for (const [n, x] of cada) if (x.w > 0) noPrego(n, x.w, x.h, x.g, x.solto);
     // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa. Na infância ele mora no último prego, para não mudar de lugar.
     const retrato = (foto: Quadro) => (o: Quadro): void => { o.ret(0, 0, 18, 18, 12); o.ret(1, 1, 16, 16, 19); o.ret(2, 2, 14, 14, 27); o.colar(foto, 2, 2, false); };
     if (modelos.has('jovem')) { const f = fotos[0]; if (f && !cheios.has(parede.length - 1)) noPrego(parede.length - 1, 18, 18, retrato(f)); }
