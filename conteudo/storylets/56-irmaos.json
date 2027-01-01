@@ -190,7 +190,7 @@
         "resumo": "fez as pazes com {ator} dividindo o último biscoito",
         "resultado": {
           "texto": "Você dividiu o biscoito no meio, do jeito mais justo que existe: um parte, o outro escolhe. {ator} escolheu o maior, claro.",
-          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 5]}], "ator.vinculo": 6, "ator.magoa": -8 }
+          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 3]}], "ator.vinculo": 6, "ator.magoa": -8 }
         }
       },
       {
@@ -199,7 +199,7 @@
         "resumo": "brigou com {ator} até o fim",
         "resultado": {
           "texto": "Você ganhou a briga e perdeu o resto da semana: {ator} passou a fingir que você não existe, com muito talento.",
-          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 5]}], "ator.magoa": 12, "ator.vinculo": -5, "felicidade": 1 }
+          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 3]}], "ator.magoa": 12, "ator.vinculo": -5, "felicidade": 1 }
         }
       },
       {
@@ -207,7 +207,7 @@
         "resumo": "dedurou {ator} para a família",
         "resultado": {
           "texto": "{ator} ficou de castigo, e o sofá inteiro ficou para você. {ator:Ele|Ela} jurou vingança, e irmão cumpre.",
-          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 5]}], "ator.magoa": 10, "ator.confianca": -10, "felicidade": 1 }
+          "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 3]}], "ator.magoa": 10, "ator.confianca": -10, "felicidade": 1 }
         }
       }
     ]

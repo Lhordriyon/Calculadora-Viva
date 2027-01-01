@@ -1,3 +1,4 @@
+import { RESERVA_QUE_SEGURA } from '../motor/regras.ts';
 import type { EstadoVida } from '../motor/tipos.ts';
 import { posar, type Juntas, type Pose } from './corpo.ts';
 import { CORES_DE_ROUPA } from './elenco.ts';
@@ -186,7 +187,7 @@ export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Apar
   // O rosto da casa: sem emprego ou com alguém a menos, ninguém sorri no seu canto.
   const pesado = vida.idade < 18 && Object.values(vida.entidades).some((p) => (['mae', 'pai'].includes(p.id) && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && vida.ano - p.q['desempregado'].ano < 2 && p.q['desempregado'].idade > 0) || (['mae', 'pai', 'avo', 'irmao'].includes(p.id) && p.vivo === false && p.morte !== undefined && vida.ano - p.morte < 1));
   for (const { id, ap: como } of gente) {
-    const parado = id !== 'eu' && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18;
+    const parado = id !== 'eu' && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18 && (vida.entidades[id]!.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA;
     const ap = pesado || (id === 'eu' && (vida.entidades['eu']!.n['felicidade'] ?? 50) < 35) ? { ...como, triste: true } : como;
     const daEscolha = id === 'eu' && vida.idade % 3 !== 1 ? DA_ESCOLHA.filter(([m, , de, ate]) => (q[m]?.v ?? 0) > 0 && vida.idade >= de && vida.idade <= ate).map((x) => x[1]) : [];
     const lista = (daEscolha.length ? daEscolha : listaDa(ap.idade)).filter((f) => !usadas.has(f));

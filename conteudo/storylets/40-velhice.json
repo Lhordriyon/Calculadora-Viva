@@ -391,6 +391,7 @@
   },
   {
     "id": "vo_partiu",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "ator": ["avo"],

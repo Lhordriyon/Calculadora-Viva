@@ -188,11 +188,11 @@ export const lutoCedo: Cenario = (q, e) => {
   }
   if (e.escolha === 2) {
     const limpa = Math.min(1, t / 60); salaDeAula(q, e, ['AULA DE HOJE', '7 X 8 = 56']);
-    for (let i = 0; i < Math.floor(limpa * 84); i++) q.ret(54 + i, 56, 1, 26, 21);
-    const x = Math.round(54 + limpa * 84); const j = gente(q, escolar(e.eu, e), { lado: 1, pernas: [[-4, 0], [4, 0]], bracos: [[20, 20], [120 + balanco(t, 2) * 14, 150]], rosto: { vira: 2, olha: -1, expr: limpa < 1 ? 'foco' : 'sorriso' } }, Math.min(132, x - 8), 138);
+    q.ret(23, 55, Math.floor(limpa * 98), 28, e.ctx.nivel >= 5 ? 6 : 21);
+    const x = Math.round(23 + limpa * 98); const j = gente(q, escolar(e.eu, e), { lado: 1, pernas: [[-4, 0], [4, 0]], bracos: [[20, 20], [120 + balanco(t, 2) * 14, 150]], rosto: { vira: 2, olha: -1, expr: limpa < 1 ? 'foco' : 'sorriso' } }, Math.max(36, x - 8), 138);
     const [mx, my] = j.maos[1]; objeto(q, mx - 4, my - 4, 11, 6, (o) => { o.ret(0, 0, 11, 3, 11); o.ret(0, 3, 11, 3, 6); }); for (let i = 0; i < 6; i++) q.px(mx - 5 + i * 3, my + 4 + ((t + i * 5) % 24), 6);
     const jp = gente(q, alguem('professora da lousa', 44, true, 'professor'), { lado: -1, bracos: [[-20, 50], [20, -50]], rosto: { vira: -2, expr: 'sorriso' } }, 166, 150);
-    toques.push(toque('eu', 120, 138, j, 'Amanhã também?'), toque('', 166, 150, jp, 'Amanhã também. O ano inteiro.'));
+    toques.push(toque('eu', Math.max(36, x - 8), 138, j, 'Amanhã também?'), toque('', 166, 150, jp, 'Amanhã também. O ano inteiro.'));
     return toques;
   }
   parede(q, RODAPE, 'azulejo', 28, 27); chao(q, RODAPE, 'ladrilho', 5, 4);

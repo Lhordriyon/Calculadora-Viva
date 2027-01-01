@@ -96,7 +96,7 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
             {vida.idade}
           </span>
           <div class="placa">
-            <h1>
+            <h1 class={eu.nome.length >= 8 ? 'nome-longo' : undefined}>
               {eu.nome} <span class="sobrenome">{vida.sobrenome}</span>
             </h1>
             <p class="sub">{anos(vida.idade)}</p>

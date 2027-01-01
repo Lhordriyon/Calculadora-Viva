@@ -179,9 +179,11 @@
   },
   {
     "id": "a_vacina_no_posto",
+    "encenada": true,
     "apenasAgendado": true,
     "texto": "A vacina feita aqui chegou ao posto do bairro: fila dobrando o quarteirão às seis da manhã, enfermeira com isopor e um vizinho jurando que leu no grupo da família que ela pega wi-fi.",
     "resumo": "viu chegar ao posto a vacina feita aqui",
+    "trechos": { "de_que": [{ "se": { "idade": { "max": 17 } }, "texto": "de aula" }, { "texto": "de trabalho" }] },
     "escolhas": [
       {
         "texto": "Encarar a fila no primeiro dia",
@@ -203,7 +205,7 @@
         "texto": "Ajudar na fila do posto",
         "resumo": "foi voluntári{o|a} na fila da vacina feita aqui", "costume": "rua",
         "resultado": {
-          "texto": "Você perdeu um dia de trabalho distribuindo senha e água. Tomou a vacina no fim do turno, com a enfermeira do isopor.",
+          "texto": "Você perdeu um dia {de_que} distribuindo senha e água. Tomou a vacina no fim do turno, com a enfermeira do isopor.",
           "efeitos": { "saude": 3, "felicidade": 3, "dinheiro": -200 }
         }
       }
@@ -211,6 +213,7 @@
   },
   {
     "id": "satelite_na_tv",
+    "encenada": true,
     "apenasAgendado": true,
     "texto": "A escola parou para ver na TV, {faz} depois, o lançamento do satélite feito aqui. Todo mundo já sabia o fim. Na contagem regressiva, a sala gritou junto mesmo assim; no \"zero\", a professora chorou e disse que era alergia.",
     "resumo": "viu o satélite daqui subir na TV da escola",

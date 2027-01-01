@@ -467,7 +467,7 @@ function sortearDoAno(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | unde
   //    Nem o laço com a outra vida: ele tem ano certo. O velório e o dia do sonho são deste ano: passam na frente do resto (na fila, um em cada cinco sonhos realizados morria com a cena marcada).
   //    Depois dele, a continuação do que quem joga escolheu passa na frente do que o mundo marcou: a resposta não chega anos depois do prazo.
   const naFrente = (a: ItemAgenda): number =>
-    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : ehVelorio(a.evento) || a.evento.startsWith('o_dia_do_sonho_') ? 2 : DESTE_ANO.has(a.evento) ? 1.75 : venceHoje(e, c, a) ? 1.6 : noUltimoAno(e, c, a) ? 1.5 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
+    respostaDaSucessao(a.evento) || a.evento === e.retorno?.volta ? 3 : ehVelorio(a.evento) || a.evento.startsWith('o_dia_do_sonho_') ? 2 : DESTE_ANO.has(a.evento) ? 1.75 : venceHoje(e, c, a) ? 1.6 : noUltimoAno(e, c, a) ? 1.5 : daCrianca(e, c, a) ? 1.3 : DO_DIA.has(a.evento) ? 1.25 : Number(entradaDe(e, a.origem)?.escolha !== undefined);
   const devidos = e.agenda.filter((a) => a.ano <= e.ano).sort((x, y) => naFrente(y) - naFrente(x) || x.ano - y.ano);
   let agendado: Candidato | null = null;
   for (const item of devidos) {
@@ -598,6 +598,9 @@ function genteEsperando(e: EstadoVida, c: Conteudo): boolean {
 
 /** Na infância, a cena que responde a uma escolha de antes vale por quatro: o que se fez aos 2 volta antes dos 18. */
 const VOLTA_CEDO = 4;
+
+/** O que a criança escolheu volta enquanto ela é criança: até os 17, passa na frente do namoro e da máquina nova, que têm a vida inteira. */
+const daCrianca = (e: EstadoVida, c: Conteudo, a: ItemAgenda): boolean => e.idade <= 17 && c.porId.get(a.evento)?.encenada === true && daEscolha(e, a);
 
 /**
  * Até os 17 anos, a vez é da cena que mostra o ato: o ônibus, a catraca, a ladeira. A que só tem texto espera até quem joga

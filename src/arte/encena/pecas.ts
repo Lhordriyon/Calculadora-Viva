@@ -41,9 +41,9 @@ export function gente(q: Quadro, a: Aparencia, pose: Pose, x: number, chao: numb
   return posar(q, a, pose, x, chao, espelho);
 }
 export const alguem = (chave: string, idade: number, mulher: boolean, roupa: NomeRoupa): Aparencia => figurante(chave, idade, mulher, roupa);
-/** O adulto que cuida: a mãe, o pai ou a avó, quem houver. */
+/** O adulto que cuida: a mãe, o pai ou a avó, quem houver. Se a história escolheu um deles ("seu pai já decidiu"), é ele. */
 export const adulto = (e: Encenada, ordem: readonly string[] = ['mae', 'pai', 'avo']): { papel: string; ap: Aparencia } => {
-  for (const papel of ordem) { const ap = e.quem(papel); if (ap) return { papel, ap }; }
+  for (const papel of e.ator && ordem.includes(e.ator) ? [e.ator, ...ordem] : ordem) { const ap = e.quem(papel); if (ap) return { papel, ap }; }
   return { papel: '', ap: alguem('cuidador', 34, true, 'polo') };
 };
 /** Onde a pessoa recebe o dedo. */

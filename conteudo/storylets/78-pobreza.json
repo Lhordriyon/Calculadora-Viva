@@ -253,6 +253,7 @@
   },
   {
     "id": "o_dono_da_venda",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "A venda vai fechar. Seu Jair está velho e queima os cadernos antigos numa lata, no quintal. São quarenta anos de fiado. Ele chamou você para ajudar, “porque você carrega caixa direito”.",

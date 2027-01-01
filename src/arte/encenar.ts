@@ -8,6 +8,7 @@ import { babaFoi, contaramDoRadio, doisNatais, irmaoViu, maeTrabalha, peneira, r
 import { boletimVolta, marquinha, pressao, vizinha } from './encena/respostas.ts';
 import { aCataporaDaTurma, aFestaNaSala, oBancoDoRecreio, oOnibusDaEscola, osOculosSemLente } from './encena/recreio.ts';
 import { aCartaDoVizinho, aMusicaDaBaba, osCemCartoes, oSapatoPassaAdiante } from './encena/adiante.ts';
+import { aFotoDaFesta, botaoNaSamambaia, carreiraFutebol, donoDaVenda, naoAcreditaMais, oBoatoCresceu, oVideoQueViralizou, sateliteNaTv, vacinaNoPosto, voPartiu } from './encena/faltavam.ts';
 import { curso, primeiroEmprego } from './encena/curso.ts';
 import { enem, namoro, paiVolta, listaNoCelular } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
@@ -84,6 +85,16 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   pressao_carreira: pressao,
   a_marquinha_no_braco: marquinha,
   a_vizinha_do_curativo: vizinha,
+  o_botao_na_samambaia: botaoNaSamambaia,
+  satelite_na_tv: sateliteNaTv,
+  nao_acredita_mais: naoAcreditaMais,
+  a_vacina_no_posto: vacinaNoPosto,
+  o_dono_da_venda: donoDaVenda,
+  vo_partiu: voPartiu,
+  o_boato_cresceu: oBoatoCresceu,
+  o_video_que_viralizou: oVideoQueViralizou,
+  a_foto_da_festa: aFotoDaFesta,
+  carreira_futebol: carreiraFutebol,
   a_musica_da_baba: aMusicaDaBaba,
   a_carta_do_vizinho: aCartaDoVizinho,
   o_sapato_passa_adiante: oSapatoPassaAdiante,

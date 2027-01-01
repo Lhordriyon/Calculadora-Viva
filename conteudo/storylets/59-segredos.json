@@ -443,6 +443,7 @@
   },
   {
     "id": "a_foto_da_festa",
+    "encenada": true,
     "ator": ["mae"],
     "peso": 1,
     "apenasAgendado": true,

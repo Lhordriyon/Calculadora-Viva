@@ -209,6 +209,7 @@
   },
   {
     "id": "o_video_que_viralizou",
+    "encenada": true,
     "situacao": "sonho",
     "peso": 4,
     "idade": [

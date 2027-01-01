@@ -915,6 +915,7 @@
   },
   {
     "id": "o_boato_cresceu",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "tensao": 2,

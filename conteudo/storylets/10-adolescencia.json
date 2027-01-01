@@ -201,6 +201,7 @@
   },
   {
     "id": "carreira_futebol",
+    "encenada": true,
     "apenasAgendado": true,
     "vence": 5,
     "condicoes": { "idade": { "max": 26 }, "marcas": ["base_clube"] },

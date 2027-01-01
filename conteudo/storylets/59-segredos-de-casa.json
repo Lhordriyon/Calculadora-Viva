@@ -234,6 +234,7 @@
   },
   {
     "id": "o_botao_na_samambaia",
+    "encenada": true,
     "ator": ["avo"],
     "peso": 1,
     "apenasAgendado": true,

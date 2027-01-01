@@ -269,7 +269,7 @@
         "resumo": "foi {atendido|atendida} pela vizinha depois de uma queimadura",
         "resultado": {
           "texto": "Dez minutos de água corrente e nenhuma pasta de dente, por ordem da vizinha. Ela passou dois dias de curativo e não aceitou nem o bolo.",
-          "efeitos": { "agendar": [{"evento": "a_vizinha_do_curativo", "em": [11, 15]}],
+          "efeitos": { "agendar": [{"evento": "a_vizinha_do_curativo", "em": [8, 12]}],
             "saude": -2,
             "mae.vinculo": 1
           }

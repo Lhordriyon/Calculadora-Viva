@@ -559,6 +559,7 @@
   },
   {
     "id": "nao_acredita_mais",
+    "encenada": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "amor", "amigo", "irmao", "filho"],
     "idade": [14, 95],
