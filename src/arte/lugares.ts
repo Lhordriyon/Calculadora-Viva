@@ -29,6 +29,12 @@ const deAntes = (x: Ctx): boolean => EPOCAS.indexOf(x.era) < 3;
 const fogaoALenha = (q: Quadro, x: number, chao: number, t: number): void => m.objeto(q, x, chao - 30, 50, 30, (o) => { o.ret(0, 4, 50, 26, 12); for (let j = 8; j < 30; j += 6) o.ret(0, j, 50, 1, 11); for (let i = 6 + ((0) % 2) * 6; i < 50; i += 12) o.ret(i, 4, 1, 26, 11); o.ret(0, 0, 50, 5, 3); o.ret(16, 14, 18, 12, 0); o.ret(18, 16, 14, 10, (t >> 1) % 2 ? 18 : 19); o.ret(21 + ((t >> 1) % 3) * 2, 18, 4, 8, 16); o.elipse(12, 0, 6, 3, 1); o.elipse(36, 0, 7, 3, 2); });
 const sacas = (q: Quadro, x: number, chao: number): void => { for (const [i, j, c] of [[0, 0, 10], [15, 0, 9], [7, -10, 10]] as const) m.objeto(q, x + i, chao - 13 + j, 15, 13, (o) => { o.elipse(7, 7, 7, 6, c); o.ret(5, 0, 5, 3, c); o.ret(5, 2, 5, 1, 12); o.ret(4, 7, 7, 1, 11); }); };
 
+/** O bar sem a mesa da cerveja: o da roda de samba, em que criança também canta. */
+export const salaoDoBar = (q: Quadro, x: Ctx): void => {
+  m.parede(q, RODAPE, 'azulejo', 23, 22); q.ret(0, 0, LARGURA, 62, 20); m.chao(q, RODAPE, 'ladrilho', 16, 9); q.ret(20, 58, 78, 3, 12); for (let i = 0; i < 12; i++) m.objeto(q, 23 + i * 6, 44, 4, 14, (o) => { o.ret(1, 0, 2, 5, [22, 11, 28][i % 3]!); o.ret(0, 5, 4, 9, [22, 11, 28][i % 3]!); o.ret(0, 8, 4, 3, 6); }); placa(q, 140, 34, 'BAR DO ZÉ', 20, 15); m.tvDeTubo(q, 154, 84, x.t);
+  m.objeto(q, 14, RODAPE - 26, 92, 32, (o) => { o.ret(0, 0, 92, 5, 11); o.ret(0, 5, 92, 27, 12); for (let i = 4; i < 90; i += 14) o.ret(i, 9, 10, 18, 13); }); m.lampada(q, 84, x.t, true, 22);
+};
+
 export const LUGARES = {
   // ---- os dezesseis cenários de trabalho
   loja: (q, x) => {
@@ -185,10 +191,7 @@ export const LUGARES = {
     m.parede(q, RODAPE, 'lisa', 30, 1); m.chao(q, RODAPE, 'tabua', 12, 13); for (let i = 0; i < 13; i++) { const y = 26 + Math.round(Math.sin((i / 12) * Math.PI) * 12); q.ret(8 + i * 15, y - 2, 15, 1, 5); for (let j = 0; j < 8; j++) q.ret(10 + i * 15 + (j >> 1), y + j, 9 - j, 1, [16, 19, 23, 27, 31][i % 5]!); }
     for (const [i, c] of [[24, 16], [40, 19], [168, 27], [180, 31]] as const) { const b = Math.round(Math.sin((x.t + i) / 9) * 2); q.linha(i, 74, i + 2, RODAPE, 5); m.objeto(q, i - 7 + b, 52, 15, 20, (o) => { o.elipse(7, 8, 6, 8, c); o.ret(4, 3, 2, 4, 6); o.ret(6, 17, 3, 2, c); }); } for (let i = 0; i < 26; i++) q.ret((i * 37 + (x.t >> 2)) % 200, (i * 23 + x.t) % 116, 2, 2, [16, 19, 23, 27, 31, 6][i % 6]!); m.mesa(q, 72, RODAPE + 8, 56, 'bolo'); m.lampada(q, 100, x.t, true, 20);
   },
-  bar: (q, x) => {
-    m.parede(q, RODAPE, 'azulejo', 23, 22); q.ret(0, 0, LARGURA, 62, 20); m.chao(q, RODAPE, 'ladrilho', 16, 9); q.ret(20, 58, 78, 3, 12); for (let i = 0; i < 12; i++) m.objeto(q, 23 + i * 6, 44, 4, 14, (o) => { o.ret(1, 0, 2, 5, [22, 11, 28][i % 3]!); o.ret(0, 5, 4, 9, [22, 11, 28][i % 3]!); o.ret(0, 8, 4, 3, 6); }); placa(q, 140, 34, 'BAR DO ZÉ', 20, 15); m.tvDeTubo(q, 154, 84, x.t);
-    m.objeto(q, 14, RODAPE - 26, 92, 32, (o) => { o.ret(0, 0, 92, 5, 11); o.ret(0, 5, 92, 27, 12); for (let i = 4; i < 90; i += 14) o.ret(i, 9, 10, 18, 13); }); m.mesa(q, 124, RODAPE + 8, 34, 'nada'); for (const i of [132, 146]) m.objeto(q, i, RODAPE - 22, 6, 12, (o) => { o.ret(0, 2, 6, 10, 19); o.ret(0, 0, 6, 4, 6); }); m.lampada(q, 84, x.t, true, 22);
-  },
+  bar: (q, x) => { salaoDoBar(q, x); m.mesa(q, 124, RODAPE + 8, 34, 'nada'); for (const i of [132, 146]) m.objeto(q, i, RODAPE - 22, 6, 12, (o) => { o.ret(0, 2, 6, 10, 19); o.ret(0, 0, 6, 4, 6); }); },
   faculdade: (q, x) => {
     f.ceu(q, RODAPE, x.t, x.noite); m.chao(q, RODAPE, 'grama', 23, 22); m.objeto(q, 34, 46, 132, 72, (o) => { o.ret(0, 22, 132, 50, 8); for (let j = 0; j < 22; j++) o.ret(66 - j * 3, j, j * 6, 1, j > 18 ? 5 : 6); for (let i = 8; i < 130; i += 20) { o.ret(i, 26, 8, 40, 6); o.ret(i + 6, 26, 2, 40, 5); } o.ret(56, 40, 20, 32, 12); o.ret(0, 66, 132, 6, 5); escrever(o, 45, 14, 'FACULDADE', 1); }); for (let j = 0; j < 40; j++) q.ret(84 - (j >> 1), 118 + j, 32 + j, 1, 9); f.arvore(q, 20, 124, x.t); f.arvore(q, 182, 122, x.t, 'ipe'); f.gentePassando(q, 132, x.t, x.semente, 3);
   },
