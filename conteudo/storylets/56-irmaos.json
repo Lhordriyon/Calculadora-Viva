@@ -179,9 +179,13 @@
         { "se": { "ator.traco": "rigido" }, "texto": "porque {ator} fez uma tabela de quem lava a louça e você não assinou" },
         { "se": { "idade": { "min": 11 } }, "texto": "porque {ator} comeu o que estava num pote com o seu nome" },
         { "texto": "pelo controle da TV, como sempre" }
+      ],
+      "o_barulho": [
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "[A porta bateu duas vezes, e o corredor é tão comprido que bateu de novo sozinho.|Vocês aumentaram a voz, e alguém da casa fechou as janelas, por causa de jornalista.]" },
+        { "texto": "[A porta bateu duas vezes e o vizinho bateu na parede.|Vocês aumentaram a voz, e o vizinho aumentou o rádio.]" }
       ]
     },
-    "texto": "Briga feia em casa, {motivo}. [A porta bateu duas vezes e o vizinho bateu na parede.|Vocês aumentaram a voz, e o vizinho aumentou o rádio.]",
+    "texto": "Briga feia em casa, {motivo}. {o_barulho}",
     "resumo": "brigou com {ator} {motivo}",
     "escolhas": [
       {
@@ -206,7 +210,7 @@
         "texto": "Contar tudo para a família",
         "resumo": "dedurou {ator} para a família",
         "resultado": {
-          "texto": "{ator} ficou de castigo, e o sofá inteiro ficou para você. {ator:Ele|Ela} jurou vingança, e irmão cumpre.",
+          "texto": "{ator} ficou de castigo, e o sofá inteiro ficou para você. {ator:Ele|Ela} jurou vingança, e {ator:irmão|irmã} cumpre.",
           "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 3]}], "ator.magoa": 10, "ator.confianca": -10, "felicidade": 1 }
         }
       }

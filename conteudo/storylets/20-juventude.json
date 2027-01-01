@@ -12,6 +12,11 @@
     "texto": "Hora de arrumar trabalho. {mensagem_de} escreveu: \"{recado}\"",
     "resumo": "foi procurar o primeiro emprego",
     "trechos": {
+      "quem_viu": [
+        { "se": { "marcas": ["principe"] }, "texto": " Na primeira semana, tinha fotógrafo na porta. Na segunda, só serviço." },
+        { "se": { "classe_origem": { "min": 5 } }, "texto": " No terceiro dia ligaram o nome à pessoa, e o chefe passou a pedir \"por favor\"." },
+        { "texto": "" }
+      ],
       "a_vaga": [
         { "se": { "carreira": ["telemarketing"] }, "texto": "Chamou o telemarketing: vale-refeição e um fone que aperta a orelha oito horas por dia." },
         { "se": { "carreira": ["vendedor"] }, "texto": "Chamou a loja de sapatos. Em um mês, você sabia o número das pessoas antes de elas sentarem." },
@@ -26,6 +31,10 @@
         { "se": { "carreira": ["gari"] }, "texto": "Chamou a limpeza urbana, às cinco da manhã. A cidade acorda limpa e acha que é assim mesmo." },
         { "se": { "carreira": ["cuidador"] }, "texto": "Chamou a família de um senhor de noventa anos. Ele acha que quem precisa de cuidado é você, e em alguns dias tem razão." },
         { "texto": "Chamou um escritório: uma mesa sem janela, uma planilha que ninguém explica e a senha do café." }
+      ],
+      "o_cracha": [
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "Crachá de trainee, e o seu sobrenome na fachada. Ninguém corrige o que você faz errado, e foi assim que você descobriu que estava tudo errado." },
+        { "texto": "Salário de parente: pontual, curto e com sermão incluído. Mas você aprende tudo por dentro." }
       ],
       "o_pedal": [
         { "se": { "marcas": ["principe"] }, "texto": "Chuva na cara, bag térmica nas costas e um segurança de bicicleta atrás, com o dobro do fôlego e metade da vontade. O patrão é um algoritmo, e ele não faz reverência." },
@@ -53,7 +62,7 @@
         "texto": "Carteira assinada",
         "resumo": "assinou a carteira na primeira vaga que chamou",
         "resultado": {
-          "texto": "{a_vaga}",
+          "texto": "{a_vaga}{quem_viu}",
           "efeitos": { "emprego": "o_que_aparecer", "felicidade": -1, "marcas": ["clt"] }
         }
       },
@@ -92,7 +101,7 @@
         "soSeCabe": true,
         "bloqueio": "a família não tem negócio",
         "resultado": {
-          "texto": "Salário de parente: pontual, curto e com sermão incluído. Mas você aprende tudo por dentro.",
+          "texto": "{o_cracha}",
           "efeitos": {"emprego": "vendedor",
             "renda": { "definir": 30000 },
             "felicidade": -1,

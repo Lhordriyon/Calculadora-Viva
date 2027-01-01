@@ -51,8 +51,14 @@
     "rotulo": "estudar para o ENEM",
     "idade": [16, 19],
     "condicoes": { "semMarcas": ["cursando", "formado"] },
-    "texto": "Você [montou um cronograma colorido e seguiu metade|fez redação todo domingo|passou o ano com cheiro de café e marca-texto]. O ENEM [parece mais perto|virou assunto até no almoço de família].",
+    "texto": "Você [montou um cronograma colorido e seguiu metade|fez redação todo domingo|passou o ano com cheiro de café e marca-texto]. {o_enem}",
     "resumo": "estudou para o ENEM",
+    "trechos": {
+      "o_enem": [
+        { "se": { "jaViveu": "enem" }, "texto": "[O ENEM do ano que vem já tem data, e agora você sabe onde fica o portão.|O próximo ENEM virou assunto até no almoço de família.]" },
+        { "texto": "O ENEM [parece mais perto|virou assunto até no almoço de família]." }
+      ]
+    },
     "efeitos": { "inteligencia": 2.5, "felicidade": -0.75, "saude": -0.3, "qualidades": { "estudo": 1 } }
   },
   {
@@ -218,10 +224,16 @@
     "rotulo": "ajudar no negócio da família",
     "idade": [10, 30],
     "condicoes": { "marcas": ["negocio_familiar"] },
-    "texto": "Você passou o ano no negócio da família: [no caixa|no estoque|no atendimento, sorrindo para cliente chato]. {quem_ensina}",
+    "texto": "Você passou o ano {onde_ajuda}. {quem_ensina}",
     "resumo": "ajudou no negócio da família",
     "trechos": {
+      "onde_ajuda": [
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "na empresa da família: [levando café para a diretoria|no arquivo do subsolo, com a letra do bisavô|na recepção, dando crachá para gente de terno]" },
+        { "texto": "no negócio da família: [no caixa|no estoque|no atendimento, sorrindo para cliente chato]" }
+      ],
       "quem_ensina": [
+        { "se": { "classe_origem": { "min": 5 }, "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} [fingiu que não te conhecia no elevador|disse que um dia tudo isso vai ser seu, e os diretores riram baixo|assinou o seu crachá e escreveu \"provisório\"]." },
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "[A diretoria aprendeu o seu nome. O porteiro já sabia.|Ninguém reclamou do café, e estava ruim.]" },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} [ensinou os segredos do ofício|reclamou do seu jeito de dobrar sacola|disse que um dia tudo isso vai ser seu]." },
         { "se": { "pai.vivo": false }, "texto": "[O caderno de contas que {pai} deixou ainda manda no caixa.|Os clientes antigos ainda perguntam por {pai}, com saudade.]" },
         { "se": { "mae.vivo": true }, "texto": "{mae} [ensinou os segredos do ofício|reclamou do seu jeito de dobrar sacola|disse que um dia tudo isso vai ser seu]." },
@@ -630,7 +642,7 @@
     "rotulo": "almoço de domingo",
     "idade": [6, 40],
     "condicoes": { "familia": ["acolhedora", "religiosa", "empreendedora"], "semMarcas": ["mae.mora_longe", "pai.mora_longe"] },
-    "texto": "Almoço de domingo em casa: [lasanha|frango assado com farofa|macarronada|feijoada|peixe no forno], [briga por política e sobremesa que ninguém fez|um tio que chega na hora da louça|três conversas ao mesmo tempo e a TV ligada|a mesma piada de sempre, e todo mundo ri]. [Mesmo assim, todo mundo voltou no domingo seguinte.|Sobrou para a semana inteira.|A mesa era para seis, e couberam onze.]",
+    "texto": "Almoço de domingo em casa: [lasanha|frango assado com farofa|macarronada|feijoada|peixe no forno], [briga por política e sobremesa que ninguém fez|um tio que chega na hora da louça|três conversas ao mesmo tempo e a TV ligada|a mesma piada de sempre, e todo mundo ri|uma prima que virou vegetariana na quinta|alguém cochilando no sofá antes do café]. [Mesmo assim, todo mundo voltou no domingo seguinte.|Sobrou para a semana inteira.|A mesa era para seis, e couberam onze.]",
     "resumo": "foi a todos os almoços de domingo",
     "efeitos": { "mae.vinculo": 4, "pai.vinculo": 4, "felicidade": 0.3 }
   },
@@ -651,6 +663,7 @@
         { "texto": "Você ligou para {amigo} [para saber do joelho, da pressão e dos netos dos outros|e ficaram duas horas no telefone, como antigamente|só para ouvir a voz|no aniversário, e depois em mais três domingos]." }
       ],
       "conversa": [
+        { "se": { "idade": { "max": 17 }, "amigo.vinculo": { "min": 36 } }, "texto": "[{amigo} dormiu no meio e negou no dia seguinte.|Riram de uma coisa da escola que não tem graça para mais ninguém.|{amigo} contou um segredo e pediu para você esquecer.|Ficou combinado um plano que precisa de dinheiro, carona e autorização.|Metade foi fofoca, a outra metade foi \"não conta que fui eu\".]" },
         { "se": { "amigo.vinculo": { "max": 35 } }, "texto": "[Fazia tempo, e a conversa demorou a esquentar.|Teve um silêncio no meio, mas ninguém desligou.|Prometeram não sumir de novo.]" },
         { "se": { "amigo.doente": true }, "texto": "[{amigo} falou do tratamento como quem fala do tempo.|Você ouviu mais do que falou, e foi o certo.|Combinaram uma visita assim que os exames deixarem.]" },
         { "se": { "idade": { "min": 60 } }, "texto": "[Falaram de remédio, de quem casou e de quem já se foi.|Contaram as mesmas histórias da juventude, em duas versões.|{amigo} reclamou do joelho; você, das costas. Empate.|Riram de coisas que só vocês entendem, e já são muitas.]" },

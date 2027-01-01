@@ -374,7 +374,7 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   const forma = ROSTOS[a.rosto]!;
   const n = forma.length;
   const doente = a.estado === 'doente';
-  const base = doente && a.pele < 3 ? 20 : pele;
+  const base = pele;
   const meia = (j: number): number => forma[j]! + (f <= 1 && j > 8 && j < 16 ? 1 : 0);
   // as orelhas
   const vira = g.costas ? 0 : (g.vira ?? 0);
@@ -412,7 +412,7 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
       q.px(ex, oy + 1, cansado ? olho : 6);
       if (a.mulher && f >= 2) q.px(l < 0 ? ex - 2 : ex + 4, oy + alto, 1);
     }
-    if (cansado) q.ret(ex - (l < 0 ? 1 : 0), oy + 4, 4, 1, a.pele > 5 ? 0 : 30);
+    if (cansado) q.ret(ex - (l < 0 ? 1 : 0), oy + 4, 4, 1, a.pele > 5 ? 0 : somb);
     // a sobrancelha
     const [sob] = f >= 5 && a.corCabelo >= COR_GRISALHO ? [4] : [CABELOS[a.corCabelo]![2] === 0 ? 0 : CABELOS[a.corCabelo]![0]];
     const cs = a.pele > 5 && sob !== undefined && sob > 11 ? 0 : sob!;
@@ -468,7 +468,8 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   chapeu(q, r, cx, y);
   // o estado, por cima de tudo
   switch (a.estado) {
-    case 'doente': q.linha(cx + 2, by, cx + 7, by - 2, 6); q.px(cx + 7, by - 2, 16); q.ret(cx - 8, oy - 4, 1, 2, 28); q.ret(cx + 8, oy - 3, 1, 2, 28); break;
+    // O nariz vermelho, a febre na bochecha e o termômetro: amarelo com olheira roxa lia como surra.
+    case 'doente': q.ret(cx - 1, oy + 4, 3, 2, 16); for (const l of [-1, 1]) q.ret(cx + l * 7 - 1, oy + 5, 3, 1, a.pele > 4 ? 16 : 17); q.linha(cx + 2, by, cx + 7, by - 2, 6); q.px(cx + 7, by - 2, 16); q.ret(cx - 8, oy - 4, 1, 2, 28); q.ret(cx + 8, oy - 3, 1, 2, 28); break;
     case 'exausto': q.ret(cx + 8, oy - 4, 1, 2, 28); q.px(cx + 8, oy - 2, 27); break;
     case 'ferido': q.ret(cx - 9, oy - 5, 19, 3, 6); q.ret(cx - 9, oy - 3, 19, 1, 5); q.ret(cx + 3, oy - 5, 3, 2, 16); q.linha(cx - 7, oy + 5, cx - 4, oy + 7, 16); q.ret(cx + 5, oy + 5, 4, 2, 5); break;
     case 'luto': q.ret(cx - 5, oy + 4, 1, 3, 28); q.px(cx + 5, oy + 4, 28); break;

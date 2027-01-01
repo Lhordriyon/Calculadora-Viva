@@ -4,7 +4,7 @@ import { escrever } from '../letras.ts';
 import { chao, objeto, parede } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
 import { balao, camaDeLado, cozinha, escolar, naCadeira, patio, quarto } from './lugares.ts';
-import { adulto, alguem, balanco, coracao, gente, gota, sala, toque, type Cenario, type Encenada } from './pecas.ts';
+import { adulto, alguem, balanco, coracao, gente, gota, sala, toque, type Cenario, type Encenada , type Toque } from './pecas.ts';
 
 /** Quem ficou sem trabalho: a mãe ou o pai, o que a vida disser; no desenho, quem cuida. */
 const quem = (e: Encenada) => adulto(e, e.ator ? [e.ator, 'mae', 'pai', 'avo'] : undefined);
@@ -96,11 +96,13 @@ export const crachaNaCarteira: Cenario = (q, e) => {
 
 /** O pote que ninguém gastou. */
 export const poteDeBrigadeiro: Cenario = (q, e) => {
-  const { t } = e; const { papel, ap } = quem(e);
+  const { t } = e; const { papel, ap } = quem(e); const toques0: Toque[] = [];
   if (e.quando === 'depois' && e.escolha === 0) {
-    sala(q, e, 0); const come = t > 24; const jm = naCadeira(q, ap, 128, 148, { bracos: [come ? [-40, -158] : [-62, -96], [20, -40]], maosNoRosto: come, rosto: { vira: -2, olha: 1, expr: 'riso' } }); const j = naCadeira(q, e.eu, 64, 148, { bracos: [[-20, 40], come ? [44, 158] : [60, 96]], maosNoRosto: come, rosto: { vira: 2, olha: 1, expr: 'riso' } }); mesa(q, 36, 130, 124); pizza(q, 74, 119, come ? 1 : 0);
+    sala(q, e, 0); const come = t > 24; const outros = ['pai', 'irmao', 'avo'].filter((p) => p !== papel).map((p) => [p, e.quem(p)] as const).filter((x) => x[1] && x[1].idade >= 3).slice(0, 2);
+    outros.forEach(([p, a], i) => { const x = outros.length > 1 ? 84 + i * 26 : 97; const jo = gente(q, a!, { bracos: [[-40, 60], come ? [44, 158] : [50, 100]], maosNoRosto: come, rosto: { vira: i ? -1 : 1, olha: 1, expr: 'riso' } }, x, 138); toques0.push(toque(p, x, 138, jo, i ? 'Essa fatia já tinha dono.' : 'Quem fez a conta? Eu quero contratar.')); });
+    const jm = naCadeira(q, ap, 128, 148, { bracos: [come ? [-40, -158] : [-62, -96], [20, -40]], maosNoRosto: come, rosto: { vira: -2, olha: 1, expr: 'riso' } }); const j = naCadeira(q, e.eu, 64, 148, { bracos: [[-20, 40], come ? [44, 158] : [60, 96]], maosNoRosto: come, rosto: { vira: 2, olha: 1, expr: 'riso' } }); mesa(q, 36, 130, 124); pizza(q, 74, 119, come ? 1 : 0);
     if (come) for (const [x, y] of [j.maos[1], jm.maos[0]]) objeto(q, x - 5, y - 4, 11, 8, (o) => { for (let i = 0; i < 8; i++) o.ret(i >> 1, i, 11 - i, 1, i < 2 ? 11 : 19); o.ret(4, 3, 2, 2, 16); }); pote(q, 141, 107, 0);
-    return [toque('eu', 64, 148, j, 'O patrocínio é meu. A borda é minha.'), toque(papel, 128, 148, jm, 'Ao brigadeiro!'), { x: 74, y: 116, w: 46, h: 18, fala: 'Fronteira da calabresa. Respeite.' }];
+    return [toque('eu', 64, 148, j, 'O patrocínio é meu. A borda é minha.'), toque(papel, 128, 148, jm, 'Ao brigadeiro!'), { x: 74, y: 116, w: 46, h: 18, fala: 'Fronteira da calabresa. Respeite.' }, ...toques0];
   }
   cozinha(q, e, false); q.ret(74, 96, 34, 3, 12); pote(q, 82, 73, 14); if (t % 20 < 6) { q.px(103, 72, 20); q.px(105, 70, 6); q.px(80, 76, 20); }
   const conta = e.quando === 'depois'; const jm = gente(q, ap, { lado: conta ? 1 : -1, bracos: conta ? [[-120, -150], [60, 100 + balanco(t, 2) * 14]] : [[-112, -140], [14, -20]], rosto: { vira: conta ? 3 : -1, expr: conta ? 'riso' : 'sorriso', fala: t % 6 < 3 } }, 112, 152);

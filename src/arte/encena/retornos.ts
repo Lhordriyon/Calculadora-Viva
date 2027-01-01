@@ -283,10 +283,10 @@ export const patasNaCalcada: Cenario = (q, e) => {
   }
   // de perto: a mão ao lado das patas, e a data que o pedreiro pôs
   q.ret(0, 0, q.w, q.h, 5); for (let i = 0; i < 240; i++) q.px(Math.floor(sorte(i, 'cx') * 200), Math.floor(sorte(i, 'cy') * 160), i % 3 ? 4 : 6);
-  for (const [x, y] of [[34, 138], [64, 126], [94, 138]] as const) { q.elipse(x, y, 8, 6, 3); q.elipse(x, y + 1, 7, 5, 2); for (const [i, j] of [[-8, -8], [-3, -12], [3, -12], [8, -8]] as const) { q.elipse(x + i, y + j, 2.4, 3, 3); q.elipse(x + i, y + j + 1, 1.6, 2, 2); } }
+  for (const [x, y] of [[32, 142], [52, 118], [78, 142], [98, 118]] as const) { q.elipse(x, y, 8, 6, 3); q.elipse(x, y + 1, 7, 5, 2); for (const [i, j] of [[-8, -8], [-3, -12], [3, -12], [8, -8]] as const) { q.elipse(x + i, y + j, 2.4, 3, 3); q.elipse(x + i, y + j + 1, 1.6, 2, 2); } }
   mao(q, 148, 130, 2.5, 3); mao(q, 149, 131, 2.2, 2);
-  const risca = Math.min(5, Math.floor((t - 26) / 5)); escrever(q, 76, 76, '12/05'.slice(0, risca), 2, 2);
-  if (risca < 5) { q.linha(76 + risca * 8, 86, 88 + risca * 8, 72, 18); q.linha(77 + risca * 8, 86, 89 + risca * 8, 72, 10); }
+  const risca = Math.min(5, Math.floor((t - 26) / 5)); escrever(q, 76, 70, '12/05'.slice(0, risca), 2, 2);
+  if (risca < 5) { q.linha(76 + risca * 8, 80, 88 + risca * 8, 66, 18); q.linha(77 + risca * 8, 80, 89 + risca * 8, 66, 10); }
   toques.push({ x: 116, y: 92, w: 66, h: 60, quem: 'eu', fala: 'A minha é a de cinco dedos.' }, { x: 22, y: 108, w: 86, h: 42, fala: 'Indo para o mesmo lado.' });
   return toques;
 };

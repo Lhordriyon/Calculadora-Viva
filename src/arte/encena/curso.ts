@@ -1,4 +1,5 @@
 /** O curso: a lista na tela, com a família em volta, e o primeiro dia de cada caminho. */
+import { balcaoNegocio } from './atos.ts';
 import { casinha, ceu } from '../fora.ts';
 import { escrever } from '../letras.ts';
 import { chao, objeto, parede } from '../moveis.ts';
@@ -123,6 +124,7 @@ export const primeiroEmprego: Cenario = (q, e) => {
     quarto(q, e, true); const sono = t % 50 > 34; const j = naCadeira(q, e.eu, 88, 146, { lado: 1, tronco: sono ? 14 : 4, bracos: [[30, 80], [60, 86 + balanco(t, 2) * 8]], rosto: { vira: 2, olha: 1, pisca: sono, expr: sono ? 'sono' : 'foco' } }); mesinha(q, 94, 128, 62); for (let i = 0; i < 5; i++) objeto(q, 132 + (i % 2) * 2, 121 - i * 7, 22, 7, (o) => { o.ret(0, 0, 22, 7, [26, 16, 21, 30, 12][i]!); o.ret(3, 2, 12, 2, 20); }); q.ret(104, 124, 20, 4, 6); q.ret(106, 125, 12, 1, 4); caneca(q, 120, 117, t);
     objeto(q, 36, 62, 34, 30, (o) => { o.ret(0, 0, 34, 30, 6); o.ret(0, 0, 34, 8, 16); for (let i = 0; i < 12; i++) { o.ret(3 + (i % 5) * 6, 11 + Math.floor(i / 5) * 6, 4, 4, 5); if (i < Math.min(12, t >> 1)) { o.px(4 + (i % 5) * 6, 12 + Math.floor(i / 5) * 6, 16); o.px(5 + (i % 5) * 6, 13 + Math.floor(i / 5) * 6, 16); } } }); return [toque('eu', 88, 146, j, 'Artigo 37… Artigo 37… Artigo…'), { x: 36, y: 62, w: 34, h: 30, fala: 'Cada X é um dia. Falta só tudo.' }];
   }
+  if (e.ctx.nivel >= 6) return balcaoNegocio(q, { ...e, texto: 'crachá' });
   parede(q, RODAPE, 'lisa', 20, 19); chao(q, RODAPE, 'ladrilho', 11, 12); for (let k = 0; k < 3; k++) { q.ret(24, 72 + k * 15, 152, 3, 12); for (let i = 0; i < 17; i++) objeto(q, 27 + i * 9, 61 + k * 15 + (i % 3), 7, 11 - (i % 3), (o) => { o.ret(0, 0, 7, 11, [16, 26, 22, 19, 30, 17][(i + k * 2) % 6]!); o.ret(1, 4, 5, 3, 6); }); }
   const jp = gente(q, par.ap, { lado: -1, bracos: [[-96, -100 + balanco(t, 2) * 10], [-20, 40]], rosto: { vira: -2, olha: 0, expr: 'serio', fala: t % 5 < 3 } }, 138, 148); const j = gente(q, { ...e.eu, roupa: 'polo', tinta: [16, 15] }, { lado: 1, bracos: [[-30, 60], [50, 100]], rosto: { vira: 2, olha: t % 30 < 20 ? 1 : -1, expr: 'vergonha' } }, 78, 148); objeto(q, 30, 128, 140, 32, (o) => { o.ret(0, 0, 140, 5, 11); o.ret(0, 5, 140, 27, 12); for (let i = 1; i < 7; i++) o.ret(i * 20, 8, 1, 24, 13); }); objeto(q, 98, 114, 20, 15, (o) => { o.ret(0, 6, 20, 9, 3); o.ret(4, 0, 12, 7, 2); o.ret(6, 2, 8, 3, 23); });
   return [toque(par.papel, 138, 148, jp, 'Freguês tem sempre razão. Menos o seu tio.'), toque('eu', 78, 148, j, 'E o meu dia de folga?')];

@@ -194,7 +194,8 @@ export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Apar
     const daEscolha = id === 'eu' && vida.idade % 3 !== 1 ? DA_ESCOLHA.filter(([m, , de, ate]) => (q[m]?.v ?? 0) > 0 && vida.idade >= de && vida.idade <= ate).map((x) => x[1]) : [];
     const lista = (daEscolha.length ? daEscolha : listaDa(ap.idade, rica)).filter((f) => !usadas.has(f));
     const todas = (lista.length ? lista : listaDa(ap.idade, rica)).filter((f) => vida.ano > 1995 || !COM_APARELHO.includes(f));
-    const faz = parado && !usadas.has(classificados) ? classificados : todas[(vida.ano + Math.floor(sorte(`${id}${vida.semente}`, 'rotina') * 7)) % todas.length]!;
+    // Quem está doente fica no seu canto: o pai saía do hospital dançando de fone.
+    const faz = id !== 'eu' && ap.estado === 'doente' && ap.idade >= 4 ? cochila : parado && !usadas.has(classificados) ? classificados : todas[(vida.ano + Math.floor(sorte(`${id}${vida.semente}`, 'rotina') * 7)) % todas.length]!;
     usadas.add(faz);
     // Ninguém varre a sala de terno: em casa, a roupa é a de casa.
     mapa.set(id, { faz, ap: FORMAIS.includes(ap.roupa) && ap.estado !== 'luto' ? { ...ap, roupa: ap.idade < 14 ? 'listrada' : sorte(id, 'casa') < 0.5 ? 'camiseta' : 'polo', tinta: CORES_DE_ROUPA[Math.floor(sorte(`${id}${vida.ano >> 1}`, 'cor') * CORES_DE_ROUPA.length)] } : ap });

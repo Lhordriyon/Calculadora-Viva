@@ -123,6 +123,7 @@ export const enem: Cenario = (q, e) => {
     const p = balanco(t, 2); const x = Math.round(78 + Math.cos(t / 9) * 22); const d = Math.sin(t / 9) >= 0 ? -1 : 1;
     const suado = { ...e.eu, roupa: alguem('diaria', e.eu.idade, e.eu.mulher, 'regata').roupa, tinta: [5, 4] as const };
     const j = gente(q, suado, { lado: d, tronco: d < 0 ? 8 : 4, pernas: [[24 * p, 0], [-24 * p, 0]], bracos: d < 0 ? [[-80, -96], [-84, -100]] : [[20 * p, 20], [-20 * p, 20]], rosto: { vira: 2 * d, expr: d < 0 ? 'foco' : 'sorriso' } }, x, 154);
+    if (/boné/.test(e.resultado ?? '')) { const [hx, hy] = j.cabeca; objeto(q, hx - 11, hy - 15, 22, 9, (o) => { o.elipse(11, 8, 10, 8, 26); o.ret(1, 7, 20, 2, 25); }); objeto(q, d > 0 ? hx + 6 : hx - 16, hy - 8, 11, 3, (o) => o.ret(0, 0, 11, 3, 25)); }
     if (d < 0) { const [mx, my] = j.maos[1]; objeto(q, mx - 15, my - 13, 18, 16, (o) => { o.ret(0, 0, 18, 16, 10); o.ret(0, 0, 18, 2, 9); o.ret(7, 0, 4, 16, 18); }); }
     gota(q, j.cabeca[0] - 13 * d, j.cabeca[1] - 6, t);
     const jc = gente(q, alguem('chapa do caminhao', 45, false, 'gasta'), { bracos: [[-38, 52], [150, 170]], rosto: { vira: 1, expr: 'riso' } }, 36, 150);

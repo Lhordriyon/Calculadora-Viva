@@ -48,6 +48,7 @@ interface Balao { x: number; y: number; nome: string; texto: string; chave: numb
 const NOTICIAS: Record<string, string> = {
   'regra:demitido': 'Perdi o emprego.', 'regra:faliu': 'Fechei o negócio.',
   'regra:empregado': 'Arrumei trabalho!', 'regra:achou_trabalho': 'Arrumei trabalho!',
+  'regra:adoeceu': 'Não é nada. Atchim! Quase nada.',
   'regra:curou': 'Sarei! Podem parar com a sopa.',
 };
 function noticiaDeCasa(vida: EstadoVida, figuras: readonly Figura[]): { de: Figura; texto: string } | null {
@@ -55,6 +56,8 @@ function noticiaDeCasa(vida: EstadoVida, figuras: readonly Figura[]): { de: Figu
   for (let i = vida.historico.length - 1; i >= 0; i--) {
     const h = vida.historico[i]!;
     if (h.idade < vida.idade) return null;
+    // A notícia que a linha do tempo cala, a casa também cala: "Sarei!" vinha de quem ninguém sabia doente.
+    if (h.calada) continue;
     const bebe = h.ref === 'irmao_nasce' ? vida.entidades['irmao'] : undefined;
     const texto = bebe ? `Nasceu ${bebe.nome}!` : NOTICIAS[h.ref ?? ''];
     const de = texto ? figuras.find((f) => f.id === (bebe ? 'mae' : h.ator)) ?? (bebe ? figuras.find((f) => f.id === 'pai') : undefined) : undefined;
@@ -191,7 +194,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   }, []);
 
   // O retrato na parede é o rosto da pessoa, recortado do retrato dela.
-  const fotos = useMemo(() => (onde === 'casa' ? naParede(vida, figuras.map((f) => f.id)).map((id) => { const r = retrato(aparenciaDe(vida, id, rostos, true), {}); const f = new Quadro(14, 14, 27); f.colar(r, -9, -11, false); return f; }) : []), [vida, onde, figuras]);
+  const fotos = useMemo(() => (onde === 'casa' ? naParede(vida, figuras.map((f) => f.id)).map((id) => { const r = retrato({ ...aparenciaDe(vida, id, rostos, true), estado: 'saudavel' }, {}); const f = new Quadro(14, 14, 27); f.colar(r, -9, -11, false); return f; }) : []), [vida, onde, figuras]);
   const dpr = pontosDaTela();
   let k = Math.max(1, Math.round((largura * dpr) / 160));
   while (LARGURA * k < largura * dpr) k++;

@@ -52,11 +52,11 @@
     "apenasAgendado": true,
     "emCasa": true,
     "condicoes": {"marcas": ["mancha_no_tapete"], "mae.vivo": true},
-    "texto": "A visita chegou sem avisar, e a mancha de chocolate está bem no meio do tapete. {mae} olha para você. Você olha para a mancha.",
+    "texto": "[A visita chegou sem avisar, e a mancha de chocolate está bem no meio do tapete.|Tocou a campainha, {mae} ajeitou a almofada, e sobrou uma coisa fora do lugar: a mancha de chocolate, no meio do tapete.|A visita limpou o pé na entrada, com capricho, e parou de olho no tapete. No meio dele, a mancha de chocolate.] {mae} olha para você. Você olha para a mancha.",
     "resumo": "recebeu a visita com uma mancha de chocolate no tapete",
     "escolhas": [
-      {"texto": "Sentar em cima da mancha", "costume": "calado", "resumo": "passou a visita inteira sentad{o|a} em cima de uma mancha", "resultado": {"texto": "Você ficou ali a tarde toda, de pernas cruzadas, recusando bolo para não levantar. {mae} levou o bolo até você. Duas fatias.", "efeitos": {"felicidade": 3, "mae.vinculo": 4}}},
-      {"texto": "Contar a história da mancha", "costume": "firme", "resumo": "contou para a visita de onde veio a mancha do tapete", "resultado": {"texto": "Você contou tudo, com a parte do short. A visita riu até chorar e contou uma pior. {mae} não sabia onde pôr a cara, até começar a rir também.", "efeitos": {"felicidade": 3, "eu.popularidade": 2, "mae.vinculo": 2}}}
+      {"texto": "Sentar em cima da mancha", "costume": "calado", "resumo": "passou a visita inteira sentad{o|a} em cima de uma mancha", "resultado": {"texto": "[Você ficou ali a tarde toda, de pernas cruzadas, recusando bolo para não levantar. {mae} levou o bolo até você. Duas fatias.|A visita disse que nunca viu criança tão quieta. {mae} concordou, mordendo a boca. Quando a porta fechou, as duas pernas estavam dormentes, e vocês riram até a janta.]", "efeitos": {"felicidade": 3, "mae.vinculo": 4}}},
+      {"texto": "Contar a história da mancha", "costume": "firme", "resumo": "contou para a visita de onde veio a mancha do tapete", "resultado": {"texto": "Você contou tudo, com a parte do short. [A visita riu até chorar e contou uma pior. {mae} não sabia onde pôr a cara, até começar a rir também.|A visita perguntou se ainda tinha chocolate no short. {mae} riu primeiro, e aí não teve mais jeito.|{mae} corrigiu a história em dois pontos, e os dois pioravam para o seu lado.]", "efeitos": {"felicidade": 3, "eu.popularidade": 2, "mae.vinculo": 2}}}
     ]
   },
   {

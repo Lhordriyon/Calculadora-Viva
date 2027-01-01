@@ -372,7 +372,7 @@
   {
     "id": "balcao_da_familia",
     "idade": [6, 12],
-    "condicoes": { "familia": "empreendedora" },
+    "condicoes": { "familia": "empreendedora", "classe_origem": { "max": 4 } },
     "texto": "No negócio da família, faltou alguém no caixa. {quem_chama} olha para você: \"sabe contar troco?\".",
     "resumo": "cuidou do caixa do negócio da família",
     "trechos": {

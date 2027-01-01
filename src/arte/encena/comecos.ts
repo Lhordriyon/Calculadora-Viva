@@ -153,7 +153,7 @@ export const baldeDaPracinha: Cenario = (q, e) => {
   const toques: Toque[] = [];
   const eu: Aparencia = { ...e.eu, estado: 'saudavel' };
   const amigo = e.quem('amigo') ?? alguem('do balde', 3, false, 'listrada');
-  pracinha(q, t);
+  pracinha(q, t, true, e.ctx.nivel);
   if (e.quando === 'antes') {
     const p = balanco(t, 2);
     const ja = gente(q, amigo, { lado: 1, pernas: [[16 * p, 0], [-16 * p, 0]], bracos: [[10, 20], [40, 60]], rosto: { vira: -2, olha: 0, expr: 'sorriso' } }, 132, 146);

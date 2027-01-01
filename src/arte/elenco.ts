@@ -106,7 +106,8 @@ export function estadoDe(vida: EstadoVida, en: Entidade): Estado {
     if (partiu && vida.idade >= 4) return 'luto';
     if ((n['saude'] ?? 80) < 28) return 'doente';
     if (deEsteAno('acidentado')) return 'ferido';
-    if ((n['fama'] ?? 0) >= 60) return 'famoso';
+    // Os óculos escuros são de quem já foge de foto: príncipe recém-nascido não usa.
+    if ((n['fama'] ?? 0) >= 60 && vida.idade >= 14) return 'famoso';
     if ((n['felicidade'] ?? 50) < 22 || (en.q['workaholic'] && (n['felicidade'] ?? 50) < 45)) return 'exausto';
     return (n['felicidade'] ?? 50) >= 72 ? 'feliz' : 'saudavel';
   }
@@ -135,8 +136,8 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
     idade,
     corCabelo,
     ...(fios ? { fios } : {}),
-    // Menino de trança solta até o ombro lia como menina: o corte comprido chega com os 16.
-    cabelo: calvo ? 0 : !t.mulher && idade < 16 && t.cabelo === 13 ? 10 : t.cabelo,
+    // Sem barba, homem de cabelo até o ombro lia como mulher neste tamanho: o corte comprido vem com ela.
+    cabelo: calvo ? 0 : !t.mulher && t.cabelo === 13 && (idade < 19 || !t.barba) ? 10 : idade < 19 && t.cabelo === 0 ? 1 : t.cabelo,
     barba: idade < 19 ? 0 : t.barba,
     // Quem joga só ganha os óculos aos 13: antes disso, os óculos do recreio são os do amigo, e ele não os tira mais.
     oculos: t.oculos ? idade > (id === 'eu' ? 12 : 7) : (id === 'amigo' && Boolean(vida.vistos['bullying_recreio#amigo'] ?? vida.vistos['bullying_recreio'])) || (idade > 46 && sorte(chave, 'oc') < 0.5),
@@ -150,7 +151,7 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
 export function figurante(semente: string, idade: number, mulher: boolean, roupa: NomeRoupa, estado: Estado = 'saudavel'): Aparencia {
   const t = herdar(semente, mulher);
   const pele = peleDoBrasil(semente);
-  return { ...t, pele, corCabelo: idade > 60 ? COR_BRANCO : idade > 50 ? COR_GRISALHO : pele >= 4 ? 0 : t.corCabelo, idade, roupa, estado, ...(DE_TODO_DIA.includes(roupa) ? { tinta: escolher(CORES_DE_ROUPA, semente, 't') } : {}) };
+  return { ...t, ...(idade < 19 && t.cabelo === 0 ? { cabelo: 1 } : {}), pele, corCabelo: idade > 60 ? COR_BRANCO : idade > 50 ? COR_GRISALHO : pele >= 4 ? 0 : t.corCabelo, idade, roupa, estado, ...(DE_TODO_DIA.includes(roupa) ? { tinta: escolher(CORES_DE_ROUPA, semente, 't') } : {}) };
 }
 
 const ESCAPAR = /[.*+?^${}()|[\]\\]/g;

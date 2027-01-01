@@ -104,12 +104,17 @@ export function patio(q: Quadro, e: Encenada): void {
   if (rica) arvore(q, 176, 104, e.t, 'copa');
 }
 /** A pracinha com o tanque de areia. */
-export function pracinha(q: Quadro, t: number, brinquedo = true): void {
+export function pracinha(q: Quadro, t: number, brinquedo = true, nivel = 0): void {
   ceu(q, 96, t, false, 'claro');
   casinha(q, 8, 94, 34, 20, 9, 16, false); casinha(q, 48, 94, 30, 28, 27, 16, false); casinha(q, 148, 94, 36, 17, 16, 15, false);
   q.ret(0, 92, q.w, 68, 23); for (let i = 0; i < 80; i++) q.ret(Math.floor(sorte(i, 'px') * 200), 95 + Math.floor(sorte(i, 'py') * 64), 1, 2, i % 3 ? 22 : 24);
   arvore(q, 104, 100, t, 'ipe');
   if (brinquedo) objeto(q, 142, 74, 42, 42, (o) => { o.ret(28, 4, 3, 38, 16); o.ret(39, 4, 3, 38, 16); for (let j = 10; j < 40; j += 7) o.ret(28, j, 14, 2, 19); for (let i = 0; i < 27; i++) o.ret(i, 38 - Math.round(i * 1.25), 2, 4, i % 6 < 3 ? 27 : 26); });
+  // Quem mora no Palácio não vai à praça sozinho: o carro preto encosta, e alguém de terno finge que lê.
+  if (nivel >= 7) {
+    objeto(q, 8, 82, 62, 24, (o) => { o.ret(14, 0, 34, 10, 1); o.ret(17, 2, 13, 7, 27); o.ret(33, 2, 12, 7, 27); o.ret(0, 9, 62, 11, 1); o.ret(0, 9, 62, 1, 3); o.ret(57, 12, 4, 3, 20); o.ret(1, 12, 3, 3, 16); o.elipse(14, 19, 5, 4, 0); o.elipse(48, 19, 5, 4, 0); o.elipse(14, 19, 2, 2, 4); o.elipse(48, 19, 2, 2, 4); });
+    posar(q, { ...alguem('seguranca da praca', 38, false, 'terno'), estado: 'saudavel', oculos: false }, { bracos: [[-44, 70], [44, -70]], rosto: { vira: t % 60 < 30 ? -3 : 3 } }, 80, 113);
+  }
   // a areia
   for (let j = 0; j < 42; j++) { const w = 84 - Math.abs(j - 21) * 0.7; q.ret(Math.round(96 - w), 116 + j, Math.round(w * 2), 1, j < 2 || j > 39 ? 12 : 20); }
   for (let i = 0; i < 60; i++) q.px(24 + Math.floor(sorte(i, 'ax') * 146), 120 + Math.floor(sorte(i, 'ay') * 34), i % 2 ? 9 : 8);
