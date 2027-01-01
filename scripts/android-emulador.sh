@@ -7,6 +7,9 @@
 # Com FALSO=apk (o mesmo jogo assinado só com a chave antiga), confere que o aparelho o recusa depois da troca da chave.
 # Com SO_ASSINATURA=sim, só instala um por cima do outro (para os Androids antigos, onde a WebView não abre o jogo).
 #
+# Com PACOTE=id e VIZINHO=apk (o APK de teste, ao lado do publicado): começa uma vida no publicado, joga no de teste e
+# confere que a vida do publicado continua a mesma.
+#
 # Roda no CI (.github/workflows/android.yml, no disparo manual), numa máquina com o SDK do Android e KVM. Sem janela.
 # Confere, nesta ordem, e sai com 1 no primeiro que falhar:
 #   1. o APK instala e a atividade do jogo abre e fica na frente, sem exceção fatal no log;
@@ -20,7 +23,7 @@ set -euo pipefail
 APK="${1:?diga o caminho do APK}"
 ANTERIOR="${2:-}"
 API="${API:-34}"
-PACOTE="io.github.lhordriyon.trajetoria"
+PACOTE="${PACOTE:-io.github.lhordriyon.trajetoria}"
 IMAGEM="system-images;android-${API};default;x86_64"
 SDK="${ANDROID_HOME:?ANDROID_HOME não está definido}"
 BIN="$SDK/cmdline-tools/latest/bin"
@@ -78,7 +81,7 @@ echo "Android $("$ADB" shell getprop ro.build.version.release | tr -d '\r') (API
 "$ADB" shell dumpsys webviewupdate 2> /dev/null | grep -i -m1 "Current WebView package" || true
 
 abrir() {
-  timeout 60 "$ADB" shell am start -W -n "$PACOTE/.MainActivity" > /dev/null || true
+  timeout 60 "$ADB" shell am start -W -n "$PACOTE/io.github.lhordriyon.trajetoria.MainActivity" > /dev/null || true
   sleep "${1:-20}"
 }
 
@@ -212,6 +215,27 @@ if [ -n "$ANTERIOR" ]; then
   "$ADB" shell pm clear "$PACOTE" > /dev/null
 fi
 
+OFICIAL="io.github.lhordriyon.trajetoria"
+if [ -n "${VIZINHO:-}" ]; then
+  echo "== 0. uma vida no jogo publicado, que vai ficar ao lado"
+  TESTE="$PACOTE"
+  PACOTE="$OFICIAL"
+  timeout 180 "$ADB" install -r "$VIZINHO"
+  abrir 25
+  arvore '(text|content-desc)="Nascer"' || { echo "✗ o jogo publicado não abriu na tela de nascer"; exit 1; }
+  tocar "Nascer"
+  sleep 6
+  arvore 'Viver mais 1 ano' || { echo "✗ a vida não começou no jogo publicado"; exit 1; }
+  tocar "Viver mais 1 ano"
+  sleep 6
+  ao_topo || { echo "✗ o jogo publicado não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
+  vizinha="$(cabecalho)"
+  "$ADB" shell input keyevent 3
+  sleep 4
+  "$ADB" shell am force-stop "$PACOTE"
+  PACOTE="$TESTE"
+fi
+
 echo "== 1. instalar e abrir"
 timeout 180 "$ADB" install -r "$APK"
 "$ADB" logcat -c
@@ -288,5 +312,18 @@ if "$ADB" logcat -d | grep -A12 "FATAL EXCEPTION" | grep -q "$PACOTE"; then
   echo "✗ exceção fatal no jogo durante o teste:"
   "$ADB" logcat -d | grep -A25 "FATAL EXCEPTION" | head -60
   exit 1
+fi
+if [ -n "${VIZINHO:-}" ]; then
+  echo "== 5. o jogo publicado, ao lado, continua como estava"
+  "$ADB" shell pm list packages | tr -d '\r' | grep "$OFICIAL"
+  "$ADB" shell am force-stop "$PACOTE"
+  PACOTE="$OFICIAL"
+  abrir 25
+  ao_topo || { echo "✗ o jogo publicado não mostrou a vida"; head -c 1500 tela.xml || true; exit 1; }
+  depois="$(cabecalho "${vizinha%% | *}")"
+  echo "antes:  $vizinha"
+  echo "depois: $depois"
+  [ -n "$vizinha" ] && [ "$vizinha" = "$depois" ] || { echo "✗ a vida do jogo publicado mudou"; exit 1; }
+  echo "✓ os dois estão instalados, e a vida do jogo publicado é a mesma"
 fi
 echo "== tudo certo no Android emulado"

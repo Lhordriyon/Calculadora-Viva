@@ -1,0 +1,103 @@
+name: APK de teste
+
+# Um segundo app, "Trajetória Teste", que se instala ao lado do jogo e não toca no save dele: outro identificador de
+# pacote, outra chave e outra Release, marcada como pré-lançamento. A Release "android", a web e a chave do jogo ficam de
+# fora. Sai quando o pedido muda (.github/apk-de-teste.txt) num ramo de trabalho.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/apk-de-teste.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-de-teste
+  cancel-in-progress: true
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run checar
+      - run: npm run validar
+      - run: npm run build:android
+      - name: Chamar o app de Trajetória Teste
+        run: |
+          sed -i 's|>Trajetória<|>Trajetória Teste<|' android/app/src/main/res/values/strings.xml
+          grep -c "Trajetória Teste" android/app/src/main/res/values/strings.xml
+      # A chave de teste nasce no CI e fica só no cache do GitHub. Se o cache vencer, nasce outra: aí o app de teste pede
+      # para desinstalar o anterior antes (o jogo de verdade não é afetado).
+      - name: Guardar a chave de teste entre uma build e outra
+        uses: actions/cache@v4
+        with:
+          path: ~/chave-de-teste
+          key: chave-de-teste-1
+      - name: Compilar com a chave de teste
+        run: |
+          mkdir -p ~/chave-de-teste && chmod 700 ~/chave-de-teste && cd ~/chave-de-teste
+          if [ ! -f teste.p12 ]; then
+            (umask 077; openssl rand -hex 24 > senha)
+            SENHA_DE_TESTE="$(cat senha)" keytool -genkeypair -storetype PKCS12 -keystore teste.p12 -alias teste -keyalg RSA \
+              -keysize 3072 -validity 3650 -dname "CN=Trajetoria Teste" -storepass:env SENHA_DE_TESTE -keypass:env SENHA_DE_TESTE
+          fi
+          SENHA_DE_TESTE="$(cat senha)"
+          echo "::add-mask::$SENHA_DE_TESTE"
+          export SENHA_DE_TESTE
+          cd "$GITHUB_WORKSPACE/android"
+          for espera in 60 180 300 0; do
+            ./gradlew :app:dependencies --no-daemon > bibliotecas.log 2>&1 && break
+            grep -q -E "status code (429|5[0-9][0-9])|timed out" bibliotecas.log || break
+            sleep "$espera"
+          done
+          ./gradlew assembleRelease --no-daemon -PchaveDeTeste="$HOME/chave-de-teste/teste.p12" \
+            -PversionCode=${{ github.run_number }} -PversionName=teste-${{ github.run_number }}
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Trajetoria-Teste.apk"
+      - name: Conferir que é outro app, com outra chave
+        run: |
+          AAPT2="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
+          "$AAPT2" dump badging Trajetoria-Teste.apk | tee pacote.txt | grep -E "^package|^application-label:"
+          grep -q "name='io.github.lhordriyon.trajetoria.teste'" pacote.txt
+          grep -q "application-label:'Trajetória Teste'" pacote.txt
+          APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)"
+          "$APKSIGNER" verify --verbose --print-certs --min-sdk-version 21 Trajetoria-Teste.apk | tee assinatura.txt
+          ! grep -q "0a0f826079a8fa2474aae6d4bd49aebfe4ed78929d4d842e325c90401e62d27c" assinatura.txt
+          for f in dist-android/index.html dist-android/assets/*; do
+            [ "$(sha256sum < "$f")" = "$(unzip -p Trajetoria-Teste.apk "assets/public/${f#dist-android/}" | sha256sum)" ] || { echo "✗ $f não é o desta build"; exit 1; }
+          done
+      - name: Ligar a aceleração do emulador (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Jogar no Android emulado, ao lado do jogo publicado
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download android --pattern Trajetoria.apk --output publicado.apk
+          PACOTE=io.github.lhordriyon.trajetoria.teste VIZINHO=publicado.apk bash scripts/android-emulador.sh Trajetoria-Teste.apk
+      - name: Pôr no link de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          soma="$(sha256sum Trajetoria-Teste.apk | cut -d' ' -f1)"
+          notas="Versão de teste ${{ github.run_number }} (commit ${GITHUB_SHA::7}). $(tail -n +2 .github/apk-de-teste.txt) Instala ao lado do jogo, com o nome Trajetória Teste, e não mexe na vida salva dele. SHA-256: $soma"
+          if ! gh release view teste > /dev/null 2>&1; then
+            gh release create teste --target "$GITHUB_SHA" --title "Trajetória Teste" --notes "$notas" --prerelease --latest=false
+          fi
+          gh release upload teste Trajetoria-Teste.apk --clobber
+          gh release edit teste --notes "$notas" --prerelease --latest=false

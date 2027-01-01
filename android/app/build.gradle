@@ -29,13 +29,25 @@ android {
             enableV1Signing true
             enableV2Signing true
         }
+        // O APK de teste (.github/workflows/apk-de-teste.yml) é outro app, com outra chave: nunca assina com a do jogo.
+        if (project.hasProperty('chaveDeTeste')) {
+            teste {
+                storeFile file(project.property('chaveDeTeste'))
+                storePassword System.getenv('SENHA_DE_TESTE')
+                keyAlias 'teste'
+                keyPassword System.getenv('SENHA_DE_TESTE')
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.trajetoria
         }
         release {
-            signingConfig signingConfigs.trajetoria
+            signingConfig project.hasProperty('chaveDeTeste') ? signingConfigs.teste : signingConfigs.trajetoria
+            if (project.hasProperty('chaveDeTeste')) { applicationIdSuffix '.teste' }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
