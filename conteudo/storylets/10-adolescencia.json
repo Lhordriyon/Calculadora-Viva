@@ -440,7 +440,7 @@
     "trechos": {
       "a_diaria": [
         { "se": { "marcas": ["principe"] }, "texto": "Enquanto a turma fazia a prova, você descarregava caminhão de boné, para ninguém reconhecer. O chapa reconheceu no segundo caixote e deu o lado pesado mesmo assim." },
-        { "se": { "classe_origem": { "min": 4 } }, "texto": "Enquanto a turma fazia a prova, você descarregava caminhão para provar que conseguia. O motorista da família esperou na esquina, com o motor ligado e uma toalha." },
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "Enquanto a turma fazia a prova, você descarregava caminhão para provar que conseguia. O motorista da família esperou na esquina, com o motor ligado e uma toalha." },
         { "texto": "Enquanto a turma fazia a prova, você descarregava caminhão e recebia por diária. Os dois lados se acharam espertos." }
       ],
       "geladeira": [

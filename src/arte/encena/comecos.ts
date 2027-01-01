@@ -207,19 +207,19 @@ export const primeiroDia: Cenario = (q, e) => {
   const mochila = (x: number, y: number): void => objeto(q, x - 13, y - 30, 27, 30, (o) => { o.ret(2, 2, 23, 28, 16); o.ret(4, 0, 19, 4, 16); o.ret(2, 26, 23, 4, 15); o.ret(6, 12, 15, 12, 17); o.ret(6, 12, 15, 2, 15); o.ret(12, 14, 3, 3, 19); o.elipse(13, 7, 3, 3, 19); o.px(12, 6, 0); o.px(14, 6, 0); });
   if (e.quando === 'antes') {
     salaDeAula(q, e, e.ctx.nivel >= 5 ? ['WELCOME', 'BEM-VINDOS'] : ['BOM DIA', 'A B C D E F']);
-    const pr = gente(q, alguem('professora do primeiro dia', 38, true, 'professor'), { bracos: [[-10, -4], [130, 160 + balanco(t, 2) * 14]], rosto: { vira: 1, expr: 'sorriso' } }, 166, 124, false, 9);
-    const j = naCadeira(q, eu, 72, 150, { bracos: [[-20, 20], [20, -20]], rosto: { vira: 3, olha: 1, expr: t % 30 < 16 ? 'susto' : 'vergonha' } }, 14);
-    carteira(q, 72, 156); mochila(38, 155);
-    const ja = naCadeira(q, amigo, 128, 150, { bracos: [[-84, -92], [20, -20]], rosto: { vira: -3, expr: 'riso', pisca: t % 23 === 0 } }, 14);
-    carteira(q, 128, 156);
+    const pr = gente(q, alguem('professora do primeiro dia', 38, true, 'professor'), { bracos: [[-10, -4], [130, 160 + balanco(t, 2) * 14]], rosto: { vira: 1, expr: 'sorriso' } }, 160, 148, false, 9);
+    const j = naCadeira(q, eu, 68, 150, { bracos: [[-20, 20], [20, -20]], rosto: { vira: 3, olha: 1, expr: t % 30 < 16 ? 'susto' : 'vergonha' } }, 14);
+    carteira(q, 68, 156); mochila(37, 155);
+    const ja = naCadeira(q, amigo, 118, 150, { bracos: [[-84, -92], [20, -20]], rosto: { vira: -3, expr: 'riso', pisca: t % 23 === 0 } }, 14);
+    carteira(q, 118, 156);
     biscoito(q, ja.maos[0][0] - 3, ja.maos[0][1] - 3, true); if (t % 16 < 8) { q.px(ja.maos[0][0] - 9, ja.maos[0][1] - 9, 20); q.px(ja.maos[0][0] + 3, ja.maos[0][1] - 10, 20); }
-    toques.push(toque('eu', 72, 150, j, '…'), toque('amigo', 128, 150, ja, 'Essa metade tem mais recheio. Pega.'), toque('', 166, 124, pr, 'Bom diaaa! Cadê o bom dia?'));
+    toques.push(toque('eu', 68, 150, j, '…'), toque('amigo', 118, 150, ja, 'Essa metade tem mais recheio. Pega.'), toque('', 160, 148, pr, 'Bom diaaa! Cadê o bom dia?'));
     return toques;
   }
   patio(q, e);
   const turma = [alguem('fundao um', 6, false, 'escolar'), alguem('fundao dois', 6, true, 'escolar'), alguem('fundao tres', 7, false, 'escolar')].map((a, i) => escolar({ ...a, cabelo: [3, 9, 1][i]!, oculos: i === 2, pele: [5, 2, 6][i]!, corCabelo: [0, 3, 1][i]! }, e));
   if (e.escolha === 0) {
-    turma.slice(0, 2).forEach((a, i) => { const x = Math.round(((t * 3 + i * 26) % 240) - 20); gente(q, a, { lado: 1, tronco: 10, pernas: [[34 * balanco(t, 1), 0], [-34 * balanco(t, 1), -30]], bracos: [[-40 * balanco(t, 1), 20], [40 * balanco(t, 1), 80]], rosto: { vira: 3, expr: 'riso' } }, x, 116, false, 8); });
+    turma.slice(0, 2).forEach((a, i) => { const x = Math.round(((t * 3 + i * 26) % 240) - 20); gente(q, a, { lado: 1, tronco: 10, pernas: [[34 * balanco(t, 1), 0], [-34 * balanco(t, 1), -30]], bracos: [[-40 * balanco(t, 1), 20], [40 * balanco(t, 1), 80]], rosto: { vira: 3, expr: 'riso' } }, x, 124, false, 8); });
     // o aperto de mão de sete passos
     const passo = Math.floor(t / 5) % 7;
     const P: readonly (readonly [Pose, Pose])[] = [
@@ -233,7 +233,7 @@ export const primeiroDia: Cenario = (q, e) => {
     const j = gente(q, eu, { ...a, rosto: { vira: 3, expr: 'riso', ...a.rosto } }, 84, 150 - pulo);
     const ja = gente(q, amigo, { ...b, rosto: { vira: -3, expr: 'riso', ...b.rosto } }, 118, 150 - pulo);
     if (t % 5 < 2 && passo !== 3) for (const g of [0, 60, 120, 180, 240, 300]) { const r = (g * Math.PI) / 180; q.linha(101 + Math.round(Math.cos(r) * 4), 118 + Math.round(Math.sin(r) * 4), 101 + Math.round(Math.cos(r) * 8), 118 + Math.round(Math.sin(r) * 8), 19); }
-    balao(q, 101, 74, String(passo + 1), 16, 2);
+    balao(q, 101, 58, String(passo + 1), 16, 2);
     toques.push(toque('eu', 84, 150, j, 'Agora a do cotovelo!'), toque('amigo', 118, 150, ja, 'Não, primeiro é a voltinha!'));
     return toques;
   }

@@ -9,7 +9,7 @@
  * porquê da resposta é o motivo que mais pesou para o lado dela: vira o {porque} do texto e a primeira causa da
  * entrada (o livro fica sabendo que o empréstimo de hoje saiu do conserto do carro que você pagou aos 31).
  */
-import { entidadeDe, entreVoceE, idadeDe, lerCaminho } from './campos.ts';
+import { entidadeDe, entradaDe, entreVoceE, idadeDe, lerCaminho } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { Pedido, Visao } from './constantes.ts';
 import type { Efeitos } from './esquema.ts';
@@ -310,7 +310,9 @@ export function porqueDaResposta(e: EstadoVida, c: Conteudo, id: string, pedido:
   if (daMagoa !== undefined) ditas.add(daMagoa);
   const m = motivoDaResposta(d, sim, ditas);
   if (!en || !m) return { texto: SEM_MOTIVO[pedido][sim ? 'sim' : 'nao'].replace('{pronto}', o('pronto')) };
-  const lembra = m.entrada !== undefined && !ditas.has(m.entrada) ? fraseDaEntrada(e, id, en, m.entrada) : '';
+  // Gostar por uma lembrança pede que a pessoa esteja nela: "porque lembra de quando você foi sozinho ao mercado" não é motivo de ninguém.
+  const dela = m.tipo !== 'gosta' || entradaDe(e, m.entrada)?.ator === id;
+  const lembra = m.entrada !== undefined && dela && !ditas.has(m.entrada) ? fraseDaEntrada(e, id, en, m.entrada) : '';
   const eu = e.entidades['eu']!;
   const g = eu.genero === 'f' ? 'f' : 'm';
   let texto: string;

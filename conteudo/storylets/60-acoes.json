@@ -172,11 +172,11 @@
     "resumo": "ajudou em casa",
     "trechos": {
       "ajuda": [
-        { "se": { "classe_origem": { "min": 4 } }, "texto": "Você [lavou a louça do jantar inteiro|lavou a louça da visita, com luva emprestada]" },
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "Você [lavou a louça do jantar inteiro|lavou a louça da visita, com luva emprestada]" },
         { "texto": "Você [lavou a louça sem reclamar, o que assustou todo mundo|varreu o quintal|regou as plantas da vizinha por umas moedas]" }
       ],
       "reacao": [
-        { "se": { "classe_origem": { "min": 4 } }, "texto": "A cozinheira e o copeiro assistiram sem respirar. [Faltou um prato.|No fim, lavaram tudo de novo, escondido.|O copeiro bateu palma e disfarçou.]" },
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "A cozinheira e o copeiro assistiram sem respirar. [Faltou um prato.|No fim, lavaram tudo de novo, escondido.|O copeiro bateu palma e disfarçou.]" },
         { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} ficou desconfiada e grata, nessa ordem." },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} ficou desconfiado e grato, nessa ordem." },
         { "se": { "avo.vivo": true }, "texto": "A vó {avo} ficou desconfiada e grata, nessa ordem." },
@@ -1291,7 +1291,7 @@
     "idade": [1, 5],
     "trechos": {
       "de_quem": [
-        { "se": { "classe_origem": { "min": 4 } }, "texto": "[do gato|do pavão do jardim|da própria sombra]" },
+        { "se": { "classe_origem": { "min": 5 } }, "texto": "[do gato|do pavão do jardim|da própria sombra]" },
         { "texto": "[do gato|da galinha do vizinho|da própria sombra]" }
       ]
     },
@@ -1305,7 +1305,7 @@
     "verbo": "saude",
     "rotulo": "comer tudo do prato",
     "idade": [1, 4],
-    "texto": "Você comeu a papinha inteira, inclusive a parte verde. {quem_comemora} comemorou como gol de final.",
+    "texto": "Você comeu [a papinha inteira, inclusive a parte verde|o prato inteiro, e a parte verde foi a primeira|tudo, e mostrou o prato vazio para quem quisesse ver]. {quem_comemora} comemorou como gol de final.",
     "resumo": "comeu de tudo, inclusive verdura",
     "trechos": {
       "quem_comemora": [
@@ -1323,7 +1323,7 @@
     "rotulo": "ficar no colo da vó",
     "idade": [1, 4],
     "condicoes": { "avo.vivo": true },
-    "texto": "Tarde inteira no colo da vó {avo}, ouvindo histórias da família que ninguém mais conta.",
+    "texto": "[Tarde inteira no colo da vó {avo}, ouvindo histórias da família que ninguém mais conta.|A vó {avo} abriu a caixa de fotos no chão da sala e disse o nome de cada um, até dos bigodes.|No colo da vó {avo}, você dormiu antes do fim da história. Ela terminou mesmo assim, baixinho.]",
     "resumo": "passou tardes no colo da avó",
     "efeitos": { "avo.vinculo": 3, "felicidade": 1 }
   },
@@ -1334,7 +1334,7 @@
     "rotulo": "brincar com o pai",
     "idade": [1, 6],
     "condicoes": { "pai.ausente": false, "pai.vivo": true },
-    "texto": "{pai} virou cavalinho, avião e monstro debaixo da cama, nessa ordem. A coluna dele reclamou depois.",
+    "texto": "{pai} virou cavalinho, avião e monstro debaixo da cama, nessa ordem. [A coluna dele reclamou depois.|O monstro perdeu de novo, e pediu revanche.|O avião fez um pouso de emergência no sofá.|Você pediu outra vez catorze vezes. Ele foi em treze.]",
     "resumo": "brincou com o pai até ele cansar",
     "efeitos": { "pai.vinculo": 3, "felicidade": 1 }
   },
@@ -1367,7 +1367,7 @@
     "verbo": "sair",
     "rotulo": "passear de carrinho",
     "idade": [1, 3],
-    "texto": "Passeio de carrinho pela praça. Você apontou para cada cachorro e deu nome a todos.",
+    "texto": "Passeio de carrinho pela praça. [Você apontou para cada cachorro e deu nome a todos.|Você deu tchau para todo mundo, e quase todo mundo respondeu.|Você apontou o caminho, e o carrinho obedeceu.]",
     "resumo": "passeou de carrinho pela praça",
     "efeitos": { "felicidade": 1.5, "saude": 0.5 }
   }

@@ -327,7 +327,8 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   // Ação de todo ano: o remate que esta vida já leu não volta.
   const enxuto = (texto: string): string => (s.tipo === 'acao' || s.tipo === 'npc' ? semRemateVelho(e, texto) : texto);
   const fez = capitalizar(renderizar(s.resumo, contexto(e, op)));
-  if (extras.repeticao) entrada.texto = anoSeguido(e, s, ator, fez);
+  // Criança que repete a ação vive outra tarde dela: a linha curta ("…, mais um ano.") fica para quando acabarem as tardes.
+  if (extras.repeticao && e.idade >= 18) entrada.texto = anoSeguido(e, s, ator, fez);
   else {
     const cena = inedito(e, () => capitalizar(renderizar(textoDaCena(e, c, s, ator, extras.fonte), contexto(e, op))));
     entrada.texto = s.tipo === 'acao' && tudoLido(e, cena) ? linhaDeVolta(e, fez, e.vistos[entrada.instancia!] ?? []) : enxuto(comQuemE(e, ator, cena));

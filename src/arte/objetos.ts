@@ -58,8 +58,7 @@ export function posses(q: Quadro, onde: Onde, modelos: ReadonlySet<string>, t: n
   if (onde === 'casa') {
     const parede = VAGAS[nivel] ?? [];
     let i = pula;
-    const fio = nivel === 6 || nivel === 8;
-    const pendura = (w: number, h: number, g: (o: Quadro) => void, solto = false): void => { const v = parede[i++]; if (!v) return; if (fio && !solto) { q.ret(v[0] + 2, 0, 1, v[1], 3); q.ret(v[0] + w - 3, 0, 1, v[1], 3); } if (solto) { const o = new Quadro(w, h); g(o); q.colar(o, v[0], v[1]); } else m.objeto(q, v[0], v[1], w, h, g); };
+    const pendura = (w: number, h: number, g: (o: Quadro) => void, solto = false): void => { const v = parede[i++]; if (!v) return; if (solto) { const o = new Quadro(w, h); g(o); q.colar(o, v[0], v[1]); } else m.objeto(q, v[0], v[1], w, h, g); };
     naParedeDaInfancia(modelos, pendura, tintaVelha(nivel));
     noTapete(q, modelos);
     // O porta-retratos de quem faz falta ou de quem se ama: o rosto é o da pessoa.

@@ -9,7 +9,7 @@
       "renda": { "max": 0 },
       "semMarcas": ["cursando", "formado", "concurseiro", "profissional", "influencer"]
     },
-    "texto": "Hora de arrumar trabalho. {mensagem_de} escreveu: \"{recado}\"",
+    "texto": "Hora de arrumar trabalho. {mensagem_de} escreveu: \"{recado}\".",
     "resumo": "foi procurar o primeiro emprego",
     "trechos": {
       "quem_viu": [

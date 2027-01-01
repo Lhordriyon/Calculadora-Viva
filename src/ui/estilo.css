@@ -475,16 +475,21 @@ button {
 /* A parede da casa guarda o que a infância deixou: na tela do ano ela aparece inteira, abaixo da placa do nome.
    Do adulto em diante, a história fica com esse espaço. */
 .cena.com-abas:not(.de-adulto) {
-  height: var(--cena, clamp(35dvh, 100dvh - 32em, 40dvh));
+  height: var(--cena, max(228px, clamp(35dvh, 100dvh - 32em, 40dvh)));
+}
+
+/* Ninguém fica com a cabeça embaixo do nome e dos botões: a placa tem 54 px, e quem está de pé, 120. */
+.cena.com-abas.de-adulto {
+  height: var(--cena, max(228px, clamp(27dvh, 100dvh - 32em, 38dvh)));
 }
 
 /* O ano que trouxe um texto comprido cede um pouco de parede para ele caber. */
 .cena.com-abas.com-leitura:not(.de-adulto) {
-  height: var(--cena, clamp(29dvh, 100dvh - 32em, 40dvh));
+  height: var(--cena, max(228px, clamp(29dvh, 100dvh - 32em, 40dvh)));
 }
 
 .cena.com-abas.com-leitura.longa:not(.de-adulto) {
-  height: var(--cena, clamp(25dvh, 100dvh - 34em, 40dvh));
+  height: var(--cena, max(228px, clamp(25dvh, 100dvh - 34em, 40dvh)));
 }
 
 .cena.com-evento {
@@ -670,6 +675,12 @@ button {
   .cena .topo .retrato {
     margin-top: -13px;
   }
+
+  /* Na cena baixa, a notícia de casa desce para o chão: no alto, ela tapava o rosto de quem falou. */
+  .balao.noticia {
+    top: auto;
+    bottom: 2.9em !important;
+  }
 }
 
 /* Olhar a casa, a rua ou o trabalho: a régua embaixo da cena é baixa, o alvo do toque sobe até 44 px. */
@@ -831,10 +842,16 @@ button {
   color: var(--texto-suave);
 }
 
-@container cabecalho (min-width: 17em) {
+@container cabecalho (min-width: 12.5em) {
   .indicadores {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .indicador .rotulo {
+    font-size: 10px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
   }
 
   .indicador .rotulo {
@@ -939,6 +956,32 @@ button {
 .saldo .divida,
 .saldo .divida b {
   color: var(--ruim);
+}
+
+@container cabecalho (min-width: 17em) {
+  .indicadores {
+    gap: 8px;
+  }
+
+  .indicador .rotulo {
+    font-size: inherit;
+    letter-spacing: normal;
+  }
+}
+
+/* Com a letra grande, o dinheiro fica em duas linhas: a altura que sobrava é da cena. */
+@container cabecalho (max-width: 17em) {
+  .saldo {
+    font-size: 11.5px;
+  }
+
+  .saldo b {
+    font-size: 13px;
+  }
+
+  .selo-pais {
+    font-size: 12px;
+  }
 }
 
 /* Na tela estreita com a letra grande, o cargo sai do cabeçalho (ele está na folha Carreira) e o dinheiro cabe. */

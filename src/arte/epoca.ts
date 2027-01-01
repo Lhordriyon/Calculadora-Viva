@@ -53,8 +53,8 @@ export function luzDoTeto(q: Quadro, e: Epoca, x: number, t: number, acesa: bool
 
 /** Os lugares livres na parede de cada uma das dez casas. O primeiro é do objeto da época; os outros, do que a pessoa comprou. */
 export const VAGAS: readonly (readonly (readonly [number, number])[])[] = [
-  [[118, 70], [140, 70], [62, 82], [84, 82]], [[36, 80], [58, 80], [80, 80], [102, 80]], [[116, 66], [36, 76], [58, 76], [92, 78]], [[140, 66], [34, 74], [58, 74], [98, 84]], [[132, 66], [52, 68], [74, 84]],
-  [[146, 74], [78, 86], [104, 86]], [[106, 66], [34, 72], [56, 72], [78, 72]], [[92, 70], [33, 80], [150, 70]], [[140, 68], [34, 72], [56, 72], [78, 72]], [[66, 76], [118, 76], [142, 76]],
+  [[118, 70], [140, 70], [62, 82], [84, 82]], [[36, 80], [58, 80], [80, 80], [102, 80]], [[116, 66], [36, 76], [58, 76], [92, 78]], [[140, 66], [34, 74], [58, 74], [98, 84]], [[132, 66], [52, 66], [31, 66]],
+  [[146, 74], [52, 62], [75, 62]], [[82, 62], [14, 62], [37, 62], [60, 62]], [[92, 70], [24, 64], [126, 58]], [[74, 64], [27, 64], [50, 64]], [[66, 58], [118, 58], [66, 82]],
 ];
 /** Um objeto pequeno na parede, que só existe naquela época. */
 export function paredeDaEpoca(q: Quadro, e: Epoca, nivel: number, t: number): void {

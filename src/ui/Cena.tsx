@@ -51,6 +51,7 @@ const NOTICIAS: Record<string, string> = {
   'regra:adoeceu': 'Não é nada. Atchim! Quase nada.',
   'regra:curou': 'Sarei! Podem parar com a sopa.',
 };
+const SAROU = ['Sarei! Podem parar com a sopa.', 'Olha só: em pé e com fome.', 'Passou! E o resto do bolo?', 'Já posso carregar as compras.'];
 function noticiaDeCasa(vida: EstadoVida, figuras: readonly Figura[]): { de: Figura; texto: string } | null {
   if (vida.idade >= 18 || !vida.vivo) return null;
   for (let i = vida.historico.length - 1; i >= 0; i--) {
@@ -59,7 +60,7 @@ function noticiaDeCasa(vida: EstadoVida, figuras: readonly Figura[]): { de: Figu
     // A notícia que a linha do tempo cala, a casa também cala: "Sarei!" vinha de quem ninguém sabia doente.
     if (h.calada) continue;
     const bebe = h.ref === 'irmao_nasce' ? vida.entidades['irmao'] : undefined;
-    const texto = bebe ? `Nasceu ${bebe.nome}!` : NOTICIAS[h.ref ?? ''];
+    const texto = bebe ? `Nasceu ${bebe.nome}!` : h.ref === 'regra:curou' ? SAROU[(h.idade + (h.ator?.length ?? 0)) % SAROU.length] : NOTICIAS[h.ref ?? ''];
     const de = texto ? figuras.find((f) => f.id === (bebe ? 'mae' : h.ator)) ?? (bebe ? figuras.find((f) => f.id === 'pai') : undefined) : undefined;
     if (de && texto) return { de, texto };
   }

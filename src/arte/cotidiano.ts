@@ -207,5 +207,5 @@ export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Apar
 }
 /** Onde cada um fica quando a casa está viva: quem joga na frente, e espaço para cada um fazer o seu. */
 export const ESPALHADOS: readonly (readonly (readonly [number, number])[])[] = [
-  [[100, 4]], [[74, 5], [130, 0]], [[100, 8], [48, -2], [150, -2]], [[72, 8], [40, -4], [112, -4], [156, 4]], [[100, 9], [62, -5], [138, -5], [38, 6], [164, 6]],
+  [[100, 4]], [[74, 5], [130, 0]], [[100, 8], [48, -2], [150, -2]], [[84, 9], [38, -3], [126, -5], [162, 4]], [[100, 9], [68, -6], [132, -6], [36, 4], [164, 4]],
 ];

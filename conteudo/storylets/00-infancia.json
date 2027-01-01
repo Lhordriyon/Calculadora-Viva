@@ -21,7 +21,7 @@
         "texto": "\"Mamãe\"",
         "resumo": "disse \"mamãe\" antes de qualquer outra palavra",
         "resultado": {
-          "texto": "{mae} [chorou, gravou e mandou o vídeo para a família inteira. Duas vezes.|transformou o áudio em toque de celular.|contou para a vizinha, a manicure e o porteiro, nessa ordem.]",
+          "texto": "{mae} [chorou, gravou e mandou o vídeo para a família inteira. Duas vezes.|transformou o áudio em toque de celular.|contou para a vizinha, a manicure e o carteiro, nessa ordem.]",
           "efeitos": { "mae.vinculo": 6, "felicidade": 2 }
         }
       },
