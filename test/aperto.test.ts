@@ -24,6 +24,12 @@ describe('o save magro: o livro apertado sem perder nada', () => {
       expect(soltar(apertado)).toBe(texto);
     }
     expect(apertar('"resumo":"ampliou a operação"'.repeat(2000)).length).toBeLessThan(6000);
+    // Com o texto de antes, o novo já começa sabendo as frases dele: sai menor e volta igual.
+    const antes = '{"texto":"A empresa levou comunicação ao resto do país.","resumo":"ampliou a operação"}'.repeat(40);
+    const novo = '{"texto":"A empresa levou saúde ao resto do país.","resumo":"ampliou a operação"}';
+    expect(soltar(apertar(novo, antes), antes)).toBe(novo);
+    expect(apertar(novo, antes).length).toBeLessThan(apertar(novo).length / 2);
+    for (const texto of casos.slice(0, 12)) expect(soltar(apertar(texto, antes), antes)).toBe(texto);
   });
   it('o texto estragado é recusado, não vira outra vida', () => {
     expect(() => deBlocos(['2AAAA'])).toThrow();

@@ -16,6 +16,8 @@ const BLOCO = 256;
 const MARCA = '1';
 interface Guardado {
   cru: string;
+  /** O bloco anterior, por extenso: cada bloco começa sabendo as frases dele. */
+  antes: string;
   apertado: string;
 }
 const guardados: Record<string, Guardado[]> = {};
@@ -24,11 +26,13 @@ export function emBlocos(qual: string, lista: readonly unknown[]): unknown[] {
   const memoria = (guardados[qual] ??= []);
   const saida: unknown[] = [];
   const fechados = Math.floor(lista.length / BLOCO);
+  let antes = '';
   for (let b = 0; b < fechados; b++) {
     const cru = JSON.stringify(lista.slice(b * BLOCO, (b + 1) * BLOCO));
     let g = memoria[b];
-    if (g?.cru !== cru) memoria[b] = g = { cru, apertado: MARCA + apertar(cru) };
+    if (g?.cru !== cru || g.antes !== antes) memoria[b] = g = { cru, antes, apertado: MARCA + apertar(cru, antes) };
     saida.push(g.apertado);
+    antes = cru;
   }
   memoria.length = fechados;
   for (let i = fechados * BLOCO; i < lista.length; i++) saida.push(lista[i]);
@@ -39,13 +43,16 @@ export function emBlocos(qual: string, lista: readonly unknown[]): unknown[] {
 export function deBlocos(lista: readonly unknown[]): unknown[] {
   if (!lista.some((x) => typeof x === 'string')) return lista as unknown[];
   const saida: unknown[] = [];
+  let antes = '';
   for (const x of lista) {
     if (typeof x !== 'string') saida.push(x);
     else {
       if (!x.startsWith(MARCA)) throw new Error('bloco de um formato desconhecido');
-      const itens: unknown = JSON.parse(soltar(x.slice(MARCA.length)));
+      const cru = soltar(x.slice(MARCA.length), antes);
+      const itens: unknown = JSON.parse(cru);
       if (!Array.isArray(itens)) throw new Error('bloco inválido');
       for (const item of itens) saida.push(item);
+      antes = cru;
     }
   }
   return saida;
