@@ -734,7 +734,7 @@
   },
   {
     "id": "cara_de_comercial",
-    "peso": 710,
+    "peso": 12000,
     "idade": [16, 30],
     "condicoes": { "traco": "bonito" },
     "texto": "Um olheiro de agência te parou no shopping e entregou um cartão: \"Você tem cara de comercial de margarina\". Era um elogio.",

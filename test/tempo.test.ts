@@ -13,6 +13,31 @@ import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 const c = carregarConteudo();
 
 describe('Cada coisa tem o seu ano', () => {
+  it('o que toda vida tem cabe em qualquer época: a palavra nova troca de nome, e a cena fica', () => {
+    // Uma lista de datas nova ("mensagem" só desde 1998, "crachá" só desde 1960) escondeu 160 cenas de quem nasce antes
+    // de hoje, e ninguém nascido em 1940 namorava. A data nova pede a troca que diz a mesma coisa na época.
+    const DE_TODA_VIDA = ['namoro', 'casamento', 'filho', 'formatura', 'demissao', 'reconciliacao', 'pai_ausente_volta',
+      'padrinho_casamento', 'testamento', 'separacao_dos_pais', 'briga_em_casa', 'ligar_amigo', 'hora_extra', 'luto', 'a_conversa_que_faltava'];
+    for (const ano of [1900, 1925, 1945, 1965, 1985, 2005]) {
+      const v = doTempo(c, ano);
+      expect(DE_TODA_VIDA.filter((id) => anoDaPeca(v.porId.get(id)!) > ano), `em ${ano}`).toEqual([]);
+    }
+  });
+  it('quem nasce em qualquer época namora', () => {
+    for (const ano of [1880, 1910, 1940, 1970, 2026]) {
+      let amaram = 0;
+      for (let i = 0; i < 20; i++) {
+        const e = nascer(c, { semente: 977 * (i + 1), ano });
+        while (e.vivo && e.idade < 45 && !e.entidades['amor']) {
+          const p = e.pendente;
+          if (p) escolher(e, c, p.opcoes.findIndex((o) => o.disponivel));
+          else avancarAno(e, c);
+        }
+        if (e.entidades['amor']) amaram++;
+      }
+      expect(amaram, `nascidos em ${ano}`).toBeGreaterThan(8);
+    }
+  });
   it('a continuação de um dia da história pode acontecer no ano dela', () => {
     // O que veio depois do 13 de maio falava em "carona", palavra de 1925: a cena sumia da fila, e ninguém nunca a viu.
     const nunca: string[] = [];

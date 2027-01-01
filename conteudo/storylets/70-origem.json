@@ -547,6 +547,7 @@
   },
   {
     "id": "assumir_negocio",
+    "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [22, 38],
     "condicoes": { "ator.dono_do_negocio": true },

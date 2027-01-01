@@ -217,7 +217,8 @@ export function doTempo(dado: Conteudo, ano: number): Conteudo {
   const falar = (s: string): string => {
     let t = s.replace(/\[([^[\]]*\|[^[\]]*)\]/g, (tudo, corpo: string) => {
       const partes = opcoesDe(corpo);
-      const antigas = partes.filter(cabe);
+      // A frase conta como cabida depois de dita como na época: antes disso, a que só trocava de palavra era jogada fora.
+      const antigas = partes.filter((x) => cabe(trocar(x, trocas)));
       return antigas.length > 0 && antigas.length < partes.length ? `[${antigas.join('|')}]` : tudo;
     });
     return trocar(t, trocas);

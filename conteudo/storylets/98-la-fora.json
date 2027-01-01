@@ -433,7 +433,7 @@
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "preferir": "+ator.relacao",
     "condicoes": { "inteligencia": { "min": 58 }, "ator.relacao": { "min": 40 }, "semMarcas": ["fala_ingles"] },
-    "peso": 90,
+    "peso": 9000,
     "texto": "Abriu uma bolsa de estudos em {ator.cidade}: um ano de faculdade lá, [casa de família incluída|com uma prova em língua estrangeira|e um formulário de vinte páginas].",
     "resumo": "teve a chance de estudar fora",
     "escolhas": [

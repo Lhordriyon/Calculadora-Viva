@@ -2358,6 +2358,12 @@ Do S5 para o S6, a repetição na quinta vida caiu de 53,4% para 53,0% e na vig�
 
 A procura também passou a jogar como o jogo: com a memória entre vidas, em infâncias seguidas quando a cena é só de criança (quem larga a vida e pede outra), com a linhagem e a família que a cena pede, e contando as qualidades que se somam (guardar no cofrinho três vezes).
 
+## A palavra nova não apaga a cena (01/01/2027)
+
+Uma data nova em `mundo.json › inventos` esconde toda cena que cita a palavra. As deste ramo esconderam 160, entre elas o namoro, a formatura, a demissão e a reconciliação. A regra passa a ser: **data nova entra junto com a troca em `antes`** (a mensagem é uma carta, o crachá é o cartão de ponto, a hora extra é o serão). O motor também errava: entre frases alternativas, olhava a palavra antes de trocá-la e descartava a que só mudava de nome (`tempo.ts › falar`). Três testes guardam isto: a continuação de um dia da história cabe no ano dela, as cenas de toda vida cabem em qualquer época, e quem nasce em qualquer época namora.
+
+Fica fora: o primeiro emprego em cena só existe de 2016 em diante (uma das respostas é o aplicativo de entregas), como já era na versão publicada.
+
 ## O texto inédito da infância (01/01/2027)
 
 As histórias da infância que são só texto esperavam as desenhadas, e esperavam para sempre: com uma cena desenhada possível no ano, mesmo já lida, a só de texto nunca vinha. O título de eleitor não apareceu em nenhuma de 2.000 vidas. Agora, quando todas as desenhadas que cabem no ano já foram lidas neste aparelho, a que nunca foi lida passa na frente (`diretor.ts › textoInedito`). A volta de uma escolha desta vida continua antes dela, e a primeira infância de quem chega não muda.
