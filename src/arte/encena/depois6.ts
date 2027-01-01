@@ -1,4 +1,5 @@
 /** O segundo momento, sexta parte: os finais em que só a pose mudava. Aqui está o que veio depois deles. */
+import type { Quadro } from '../quadro.ts';
 import { escrever } from '../letras.ts';
 import { chao, objeto } from '../moveis.ts';
 import { ceu } from '../fora.ts';
@@ -13,6 +14,15 @@ const SEU_JAIR = 'seu jair da venda/58/m/social';
 const varal = (c: Parameters<Passo>[0], n: number): void => { c.q.ret(0, 72, 200, 1, 0); for (let i = 0; i < n; i++) objeto(c.q, 28 + i * 30, 73, 20, 22, (o) => { o.ret(0, 0, 20, 7, [6, 27, 31, 19, 24][i % 5]!); o.ret(4, 0, 12, 22, [6, 27, 31, 19, 24][i % 5]!); }); };
 const caminhao = (c: Parameters<Passo>[0], x: number): void => objeto(c.q, x, 82, 70, 60, (o) => { o.ret(0, 0, 50, 46, 26); o.ret(3, 3, 44, 40, 1); o.ret(51, 16, 18, 30, 27); o.ret(56, 20, 11, 10, 28); for (const k of [13, 56]) { o.elipse(k, 48, 7, 7, 0); o.elipse(k, 48, 3, 3, 4); } });
 const arroz = (c: Parameters<Passo>[0], x: number, y: number): void => objeto(c.q, x - 4, y, 26, 20, (o) => { o.ret(0, 0, 26, 20, 6); o.ret(0, 5, 26, 9, 26); escrever(o, 3, 7, 'ARROZ', 6); });
+
+/** O desenho do cachorro, de perto: o mesmo que fica na parede de casa, no tamanho da folha. */
+const oDesenhoGrande = (o: Quadro): void => {
+  o.ret(0, 0, 42, 34, 6); o.ret(0, 33, 42, 1, 4); o.ret(2, 27, 38, 2, 23);
+  for (let i = 0; i < 9; i++) o.ret(4 + i * 4, 25 + (i % 2), 1, 2, 23);
+  o.elipse(8, 8, 4, 4, 19); for (const [x, y] of [[2, 8], [14, 8], [8, 2], [8, 14]] as const) o.ret(x, y, 1, 1, 19);
+  o.ret(10, 15, 18, 8, 10); o.ret(25, 8, 10, 9, 10); o.ret(33, 12, 5, 4, 10); o.ret(37, 12, 2, 2, 0); o.ret(24, 6, 4, 8, 12); o.ret(30, 10, 2, 2, 0); o.ret(33, 16, 2, 4, 16);
+  o.linha(10, 16, 5, 9, 10); o.linha(10, 17, 5, 10, 10); for (const x of [11, 15, 22, 26]) o.ret(x, 23, 2, 4, 12);
+};
 
 export const DEPOIS6: Record<string, Record<string, Passo>> = {
   sucessao_coroa: {
@@ -91,6 +101,9 @@ export const DEPOIS6: Record<string, Record<string, Passo>> = {
   },
   separacao_dos_pais: {
     0: (c) => { const { q } = c; comodo(c, 28, 27, 'tabua', 9, 11); passou(c, 'DOMINGO NO PAI'); moldura(c, 128, 60, 34, 26, 28, (o) => { o.elipse(12, 13, 3, 4, 9); o.elipse(21, 15, 3, 3, 9); }); caixa(c, 106, 130, 50, 22, 10, 'FRÁGIL'); senta(c, 'pai', 130, 'da', 'vergonha', 'Comprei o cereal que você gosta. Acho.', { alto: 20 }); noChao(c, 'eu', 72, 'abraca', 'sorriso', 'É o outro. Mas eu como.'); objeto(q, 86, 126, 20, 26, (o) => { o.ret(2, 0, 14, 4, 12); o.ret(0, 3, 20, 23, 16); o.ret(3, 12, 14, 9, 15); }); c.toca(106, 130, 50, 22, 'Uma caixa da mudança. Ainda fechada.'); },
+  },
+  cachorro_caramelo: {
+    '1x': (c) => { qua(c); passou(c, 'DEPOIS'); em(c, 'eu', 74, 'alto', 'choro', 'A orelha ficou igualzinha. A esquerda.'); objeto(c.q, 80, 76, 42, 34, oDesenhoGrande); for (const [x, y] of [[78, 74], [117, 74]] as const) { c.q.ret(x, y, 7, 4, 20); c.q.ret(x, y + 3, 7, 1, 19); } for (const [x, cor] of [[112, 9], [122, 16], [130, 29]] as const) c.q.ret(x, 150 + (x % 3), 8, 2, cor); c.toca(80, 76, 42, 34, 'Ele não late. Mas também não vai embora.'); },
   },
   primeiro_emprego: {
     1: (c) => { qua(c, true); passou(c, 'ONZE DA NOITE'); noChao(c, 'eu', 76, 'le', 'sono', 'O algoritmo me deu quatro estrelas.', { roupa: 'entregador' }); celular(c.q, 76, 136, 20); for (let i = 0; i < 5; i++) { const x = 46 + i * 12; c.q.ret(x + 3, 80, 2, 8, i < 4 ? 19 : 4); c.q.ret(x, 83, 8, 2, i < 4 ? 19 : 4); c.q.ret(x + 1, 86, 2, 3, i < 4 ? 19 : 4); c.q.ret(x + 5, 86, 2, 3, i < 4 ? 19 : 4); } objeto(c.q, 124, 124, 27, 28, (o) => { o.ret(0, 0, 27, 28, 16); o.ret(0, 0, 27, 4, 17); o.ret(6, 10, 15, 9, 6); o.ret(10, 12, 7, 5, 16); }); for (let i = 0; i < 3; i++) c.q.ret(128 + i * 9, 152 + ((c.t + i * 5) % 6), 1, 2, 28); c.toca(124, 124, 27, 28, 'A bag, pingando no tapete. Tem cheiro de sete jantares.'); },

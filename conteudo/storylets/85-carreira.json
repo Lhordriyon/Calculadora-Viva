@@ -65,7 +65,14 @@
       "curso": "",
       "inteligencia": { "min": 55.01, "max": 74.99 }
     },
-    "texto": "A nota dá para muita coisa. Na lista, cada linha é uma vida diferente.",
+    "trechos": {
+      "entrada": [
+        { "se": { "marcas": ["particular"] }, "texto": "A matrícula está paga. Falta dizer de quê." },
+        { "se": { "marcas": ["faculdade_da_familia"] }, "texto": "A matrícula está paga. Falta dizer de quê." },
+        { "texto": "A nota dá para muita coisa." }
+      ]
+    },
+    "texto": "{entrada} Na lista, cada linha é uma vida diferente.",
     "resumo": "escolheu o curso da faculdade",
     "escolhas": [
       {
@@ -117,6 +124,7 @@
     "trechos": {
       "entrada": [
         { "se": { "marcas": ["particular"] }, "texto": "A nota não ajudou. A faculdade aceita quem paga a matrícula." },
+        { "se": { "marcas": ["faculdade_da_familia"] }, "texto": "A nota não ajudou. A faculdade aceita quem paga a matrícula." },
         { "texto": "A nota abriu uma porta. Medicina e direito ficaram atrás de outra." }
       ]
     },

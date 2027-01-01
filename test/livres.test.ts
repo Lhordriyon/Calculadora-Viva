@@ -44,7 +44,10 @@ describe('dar na telha: as ações que quem joga começa quando quiser (Carne e 
         expect(dona.get(id) ?? s.id, `${id} é consequência de duas ações`).toBe(s.id);
         dona.set(id, s.id);
       }
-    expect(dona.size).toBe(80);
+    // As oitenta ações, cada uma com a sua volta. A carta para a pessoa errada tem duas: a de quem a guardou e a de quem a recebeu por engano.
+    expect(new Set(dona.values()).size).toBe(80);
+    expect([...dona].filter(([, acao]) => acao === 'carta_para_a_pessoa_errada').map(([id]) => id).sort()).toEqual(['a_carta_entregue_errado', 'quem_guardou_a_carta']);
+    expect(dona.size).toBe(81);
     for (const [id] of dona) {
       const volta = c.porId.get(id)!;
       expect(volta.apenasAgendado, id).toBe(true);

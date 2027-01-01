@@ -170,7 +170,7 @@
         "texto": "Ler a lição de casa em voz alta",
         "resumo": "leu a lição de casa para {ator.quem} no hospital",
         "resultado": {
-          "texto": "Era a tabela periódica. {ator} dormiu no hélio, com a mão na sua. O senhor da cama ao lado pediu para você continuar: queria saber do ferro.",
+          "texto": "A lição acabou em dois minutos. Você passou para a tabela periódica da contracapa do caderno. {ator} dormiu no hélio, com a mão na sua. O senhor da cama ao lado pediu para você continuar: queria saber do ferro.",
           "efeitos": {
             "inteligencia": 2,
             "ator.vinculo": 7,
