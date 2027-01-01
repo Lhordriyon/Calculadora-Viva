@@ -12,7 +12,8 @@
       "classe_origem": {
         "max": 1
       },
-      "mae.vivo": true, "semMarcas": ["guarda_do_pai"]
+      "mae.vivo": true,
+      "mae.dinheiro": { "max": 3000 }, "semMarcas": ["guarda_do_pai"]
     },
     "texto": "No jantar, {mae} pôs o prato na sua frente e ficou em pé, encostada na pia. “Já comi.” A panela é pequena, e você estava na cozinha desde as cinco.",
     "resumo": "descobriu que sua mãe não tinha jantado",
@@ -30,6 +31,7 @@
               "soube_a_fome"
             ],
             "agendar": [
+              { "evento": "o_prato_com_pires", "em": [2, 4] },
               {
                 "evento": "a_sua_vez_de_dizer",
                 "em": [
@@ -55,6 +57,7 @@
               "soube_a_fome"
             ],
             "agendar": [
+              { "evento": "o_prato_com_pires", "em": [2, 4] },
               {
                 "evento": "a_sua_vez_de_dizer",
                 "em": [
@@ -78,6 +81,7 @@
               "soube_a_fome"
             ],
             "agendar": [
+              { "evento": "o_prato_com_pires", "em": [2, 4] },
               {
                 "evento": "a_sua_vez_de_dizer",
                 "em": [
@@ -87,6 +91,43 @@
               }
             ]
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_prato_com_pires",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": { "mae.vivo": true },
+    "texto": "{mae} chegou às nove da noite, com a bolsa ainda no ombro. Você tinha feito arroz e ovo. Dois pratos, e o dela tapado com um pires, para não esfriar. Ela contou os pratos duas vezes.",
+    "resumo": "fez o jantar e guardou um prato para a mãe",
+    "escolhas": [
+      {
+        "texto": "Dizer que esperou por ela",
+        "costume": "presente",
+        "resumo": "esperou a mãe para jantar",
+        "resultado": {
+          "texto": "“Você já comeu?” “Ainda não. Estava esperando.” Ela sentou primeiro, desta vez. Comeu olhando para a lâmpada e piscando muito. Culpou a cebola. Não tinha cebola.",
+          "efeitos": { "felicidade": 4, "mae.vinculo": 4 }
+        }
+      },
+      {
+        "texto": "Dizer: “já comi”",
+        "costume": "calado",
+        "resumo": "disse à mãe a frase que era dela",
+        "resultado": {
+          "texto": "Ela largou o garfo. Conhecia a frase: a dona era ela. Passou metade do arroz para o seu prato e avisou que daquela mentira só cabia uma por casa.",
+          "efeitos": { "felicidade": 2, "mae.vinculo": 7 }
+        }
+      },
+      {
+        "texto": "Mostrar onde foi parar o outro ovo",
+        "resumo": "mostrou à mãe o ovo pendurado na lâmpada",
+        "resultado": {
+          "texto": "O primeiro ovo estava pendurado na lâmpada. Ninguém soube explicar, nem você. Ela riu até sentar no chão da cozinha, e só levantou porque o segundo estava esfriando.",
+          "efeitos": { "felicidade": 6, "mae.vinculo": 3 }
         }
       }
     ]

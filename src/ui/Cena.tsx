@@ -36,7 +36,7 @@ const DE_PLANTAO: Partial<Record<NomeLugar, readonly (readonly [NomeRoupa, numbe
   loja: [['polo', 28, true, 158]], cozinha: [['cozinha', 45, false, 44]], obra: [['obra', 38, false, 40]], fabrica: [['mecanico', 41, true, 34]], oficina: [['mecanico', 50, false, 70]],
   escritorio: [['social', 33, true, 42], ['blazer', 47, false, 158]], hospital: [['jaleco', 44, true, 150]], escola: [['professor', 52, true, 156]], quartel: [['policia', 39, false, 152]], tribunal: [['toga', 63, true, 150]],
   laboratorio: [['jaleco', 36, false, 156]], banco: [['terno', 40, false, 46]], palco: [['palco', 26, true, 44]], estadio: [['atleta', 22, false, 44], ['atleta', 25, false, 160]], roca: [['roca', 58, false, 46]],
-  festa: [['florido', 34, true, 40], ['camiseta', 29, false, 162]], praia: [['regata', 31, false, 164]],
+  arraial: [['florido', 41, true, 34], ['listrada', 52, false, 166]], festa: [['florido', 34, true, 40], ['camiseta', 29, false, 162]], praia: [['regata', 31, false, 164]],
   gabinete: [['terno', 55, false, 42]], orbita: [['astronauta', 40, true, 40]], velorio: [['luto', 60, true, 40], ['luto', 35, false, 164]], prisao: [['policia', 45, false, 166]], bar: [['camiseta', 57, false, 60]], faculdade: [['moletom', 20, true, 48]], aeroporto: [['piloto', 42, true, 150]],
 };
 
@@ -82,7 +82,7 @@ interface Props {
 }
 
 /** Onde o ano de uma criança aconteceu, na aba da tela do ano. */
-const NOME_DO_ANO: Partial<Record<Onde, string>> = { praia: 'Praia', festa: 'Festa', estadio: 'Campinho', palco: 'Ensaio', roca: 'Roça', loja: 'Feira', hospital: 'Posto' };
+const NOME_DO_ANO: Partial<Record<Onde, string>> = { arraial: 'São João', praia: 'Praia', festa: 'Festa', estadio: 'Campinho', palco: 'Ensaio', roca: 'Roça', loja: 'Feira', hospital: 'Posto' };
 
 export function Cena({ vida, conteudo, parada, children, feita = null }: Props) {
   const p = vida.pendente;
@@ -92,8 +92,9 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const trabalho = ondeTrabalha(vida);
   // O ano sem história, na infância, abre onde ele aconteceu: a rua do futebol, a praia das férias, o pátio da escola.
   const linha = vida.idade < 18 ? vida.historico.at(-1) : undefined;
+  const comprida = linha !== undefined && linha.idade === vida.idade && !('escolha' in linha && linha.escolha) && linha.texto.length > 90;
   const doAno: Onde | undefined = linha && linha.tipo === 'linha' && linha.idade === vida.idade ? ondeAcontece(vida, linha.texto, '') : undefined;
-  const fora = doAno && ['praia', 'festa', 'estadio', 'palco', 'roca', 'loja', 'hospital'].includes(doAno) ? doAno : undefined;
+  const fora = doAno && ['arraial', 'praia', 'festa', 'estadio', 'palco', 'roca', 'loja', 'hospital'].includes(doAno) ? doAno : undefined;
   useEffect(() => setAba(daRua || doAno === 'rua' ? 'rua' : doAno === 'escola' && trabalho === 'escola' ? 'trabalho' : fora ? 'ano' : 'casa'), [daRua, doAno, fora, trabalho, vida.idade, vida.semente]);
   const ali = p ? null : feita;
   const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, idDaRef(ali.ref), conteudo.porId.get(idDaRef(ali.ref))?.palco) : aba === 'ano' && fora ? fora : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
@@ -190,7 +191,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
       const passou = quieto ? (ali ? 60 : 3) : k - entrou.current;
       const marcas = vida.entidades['eu']!.q;
       const ctx = ctxDe(vida, conteudo, { t: passou, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 });
-      partes.current = cenario(q, { t: passou, quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, eu: elenco.eu, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, partiu: elenco.partiu, quem: elenco.quem, marca: (m) => (marcas[m]?.v ?? 0) > 0, ctx });
+      partes.current = cenario(q, { t: passou, quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, eu: elenco.eu, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, resultado: ali?.resultado, partiu: elenco.partiu, quem: elenco.quem, marca: (m) => (marcas[m]?.v ?? 0) > 0, ctx });
       mao.pontos = mao.pontos.filter((a) => k - a.t < 5);
       for (const a of mao.pontos) for (let i = 0; i < 6; i++) { const d = 2 + (k - a.t) * 3; q.px(Math.round(a.x + Math.cos((i * Math.PI) / 3) * d), Math.round(a.y + Math.sin((i * Math.PI) / 3) * d), i % 2 ? 20 : 6); }
       return pintar(el, q);
@@ -281,7 +282,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const meio = largura / 2;
   const noTrabalho = vida.idade < 18 ? 'Escola' : trabalho === 'faculdade' ? 'Estudo' : trabalho === 'prisao' ? 'Cela' : 'Trabalho';
   return (
-    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ' com-abas' : ''}`} ref={caixa}>
+    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${comprida ? ' com-leitura' : ''}` : ''}`} ref={caixa}>
       <canvas
         ref={tela}
         class="desenho cena-tela"

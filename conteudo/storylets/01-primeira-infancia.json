@@ -37,7 +37,7 @@
     "encenada": true,
     "idade": [1, 3],
     "peso": 5,
-    "condicoes": { "classe_origem": { "max": 1 } },
+    "condicoes": { "classe_origem": { "max": 1 }, "mae.dinheiro": { "max": 1500 } },
     "texto": "O leite acabou antes do fim do mês. Na despensa, um pacote de fubá e muita criatividade.",
     "resumo": "passou fome no fim do mês ainda bebê",
     "escolhas": [

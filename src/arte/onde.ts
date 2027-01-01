@@ -59,7 +59,8 @@ const PISTAS: readonly (readonly [RegExp, Onde | 'trabalho'])[] = [
   [/\b(est[áa]dio|gol|campeonato|pelada|futebol|torcida|treino|est[áa]dio)\b/i, 'estadio'],
   [/\b(palco|show|plateia|microfone|teatro|banda|viol[ãa]o|ensaio|c[âa]mera|televis[ãa]o te)\b/i, 'palco'],
   [/\b(praia|mar|areia|guarda-sol|litoral)\b/i, 'praia'],
-  [/\b(festa|anivers[áa]rio|bolo|casamento|carnaval|S[ãa]o Jo[ãa]o|Natal|r[ée]veillon|balada|baile)\b/i, 'festa'],
+  [/\b(S[ãa]o Jo[ãa]o|quermesse|festa junina|arraial|rodeio|festa da cidade)\b/i, 'arraial'],
+  [/\b(festa|anivers[áa]rio|bolo|casamento|carnaval|Natal|r[ée]veillon|balada|baile)\b/i, 'festa'],
   [/\b(bar|boteco|chope|cerveja|cacha[çc]a|roda de samba)\b/i, 'bar'],
   [/\b(ro[çc]a|fazenda|s[íi]tio|colheita|lavoura|safra|gado|planta[çc][ãa]o|horta)\b/i, 'roca'],
   [/\b(laborat[óo]rio|pesquisa|cientista|experimento|patente)\b/i, 'laboratorio'],
@@ -81,7 +82,7 @@ export function ondeAcontece(vida: EstadoVida, texto: string, id: string, palco?
   const achou = PISTAS.find(([r]) => r.test(texto))?.[1];
   if (achou === 'trabalho') return ondeTrabalha(vida) ?? 'escritorio';
   // Antes dos 4, a criança está em casa ou no posto; a escola de quem já cresceu é a dos filhos.
-  if (vida.idade < 4 && achou && !['hospital', 'rua', 'festa', 'praia', 'velorio'].includes(achou)) return 'casa';
+  if (vida.idade < 4 && achou && !['hospital', 'rua', 'festa', 'arraial', 'praia', 'velorio'].includes(achou)) return 'casa';
   return achou ?? 'casa';
 }
 
@@ -162,7 +163,7 @@ export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteu
 }
 
 const NOMES: Record<NomeLugar, string> = {
-  loja: 'na loja', cozinha: 'na cozinha', obra: 'na obra', fabrica: 'na fábrica', oficina: 'na oficina', escritorio: 'no escritório', hospital: 'no hospital', escola: 'na escola', quartel: 'na delegacia', tribunal: 'no tribunal', laboratorio: 'no laboratório', banco: 'na mesa de negócios', palco: 'no palco', estadio: 'no campo', roca: 'na roça', estrada: 'na estrada', gabinete: 'no gabinete', orbita: 'em órbita', velorio: 'no velório', prisao: 'na prisão', praia: 'na praia', festa: 'na festa', bar: 'no bar', faculdade: 'na faculdade', aeroporto: 'no aeroporto',
+  arraial: 'no arraial', loja: 'na loja', cozinha: 'na cozinha', obra: 'na obra', fabrica: 'na fábrica', oficina: 'na oficina', escritorio: 'no escritório', hospital: 'no hospital', escola: 'na escola', quartel: 'na delegacia', tribunal: 'no tribunal', laboratorio: 'no laboratório', banco: 'na mesa de negócios', palco: 'no palco', estadio: 'no campo', roca: 'na roça', estrada: 'na estrada', gabinete: 'no gabinete', orbita: 'em órbita', velorio: 'no velório', prisao: 'na prisão', praia: 'na praia', festa: 'na festa', bar: 'no bar', faculdade: 'na faculdade', aeroporto: 'no aeroporto',
 };
 export function nomeDoLugar(onde: Onde, vida: EstadoVida, c: Conteudo): string {
   if (onde === 'casa') return `em casa: ${noTrailer(vida) ? 'o trailer do circo' : NIVEIS_DE_CASA[nivelDaCasa(vida)]}`;

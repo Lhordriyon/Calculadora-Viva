@@ -21,6 +21,8 @@ export interface Encenada {
   ator?: string | undefined;
   /** O texto da pergunta: a mesma história pode ter motivos diferentes, e o desenho segue o que está escrito. */
   texto?: string | undefined;
+  /** O que a escolha causou, com as palavras da tela: a vaga que chamou, o lugar que apareceu. */
+  resultado?: string | undefined;
   /** Quem a história perdeu, com o rosto que tinha: vai para o porta-retratos. */
   partiu?: Aparencia | undefined;
   /** A aparência de quem é da vida, pelo papel (`mae`, `pai`, `avo`, `amigo`…), se a pessoa está viva. */

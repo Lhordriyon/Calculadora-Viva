@@ -187,7 +187,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
       <div class="palco com-evento">
         <section class="cartao-evento feito" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
           <p class="quando">
-            {anos(vida.idade)} · {vida.ano} · <b>você fez</b>
+            {anos(vida.idade)} · {vida.ano} · <b>{vida.idade < 4 ? 'e foi assim' : 'você fez'}</b>
           </p>
           {feita.escolha && <p class="escolhida">→ {feita.escolha.texto}</p>}
           <p class="texto" id="texto-evento">

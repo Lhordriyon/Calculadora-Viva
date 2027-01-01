@@ -1,10 +1,17 @@
 [
   {
     "id": "a_maquina_da_sala",
+    "encenada": true,
     "soNova": true,
     "apenasAgendado": true,
     "onde": "qualquer",
-    "texto": "Você passou a noite numa carta difícil. De brincadeira, pediu à máquina uma versão dela. Ficou pronta antes de o café esfriar, e a terceira frase era melhor que a sua.",
+    "trechos": {
+      "noite": [
+        { "se": { "idade": { "max": 17 } }, "texto": "Você passou a noite na redação do concurso da escola. De brincadeira, pediu à máquina uma versão dela. Ficou pronta antes de o leite esfriar" },
+        { "texto": "Você passou a noite numa carta difícil. De brincadeira, pediu à máquina uma versão dela. Ficou pronta antes de o café esfriar" }
+      ]
+    },
+    "texto": "{noite}, e a terceira frase era melhor que a sua.",
     "resumo": "viu a máquina escrever melhor que você",
     "escolhas": [
       {
@@ -17,7 +24,7 @@
       },
       {
         "texto": "Mandar a sua versão, com o defeito",
-        "resumo": "mandou a própria carta, com defeito e tudo",
+        "resumo": "mandou a própria versão, com defeito e tudo",
         "resultado": {
           "texto": "A resposta veio à mão, num papel dobrado: \"dava para ouvir a sua voz\". Está guardada na gaveta das meias.",
           "efeitos": { "felicidade": 4 }

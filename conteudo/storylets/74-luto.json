@@ -81,9 +81,10 @@
         "texto": "Ir para a escola com ela",
         "resumo": "foi para a escola com a roupa de {ator.quem}",
         "resultado": {
-          "texto": "Perguntaram de quem era. Você disse o nome inteiro, em voz alta, pela primeira vez em anos. Depois contou uma história engraçada. Riram no lugar certo.",
+          "texto": "Perguntaram de quem era. Você disse o nome inteiro, em voz alta, pela primeira vez em anos. Depois contou uma história engraçada. Riram no lugar certo. A manga entrou no suco do lanche.",
           "efeitos": {
             "felicidade": 4,
+            "aparencia": -1,
             "agendar": [
               {
                 "evento": "o_que_ficou_no_armario",

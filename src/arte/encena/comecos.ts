@@ -217,7 +217,7 @@ export const primeiroDia: Cenario = (q, e) => {
     return toques;
   }
   patio(q, e);
-  const turma = [alguem('fundao um', 6, false, 'escolar'), alguem('fundao dois', 6, true, 'escolar'), alguem('fundao tres', 7, false, 'escolar')].map((a) => escolar(a, e));
+  const turma = [alguem('fundao um', 6, false, 'escolar'), alguem('fundao dois', 6, true, 'escolar'), alguem('fundao tres', 7, false, 'escolar')].map((a, i) => escolar({ ...a, cabelo: [3, 9, 1][i]!, oculos: i === 2, pele: [5, 2, 6][i]!, corCabelo: [0, 3, 1][i]! }, e));
   if (e.escolha === 0) {
     turma.slice(0, 2).forEach((a, i) => { const x = Math.round(((t * 3 + i * 26) % 240) - 20); gente(q, a, { lado: 1, tronco: 10, pernas: [[34 * balanco(t, 1), 0], [-34 * balanco(t, 1), -30]], bracos: [[-40 * balanco(t, 1), 20], [40 * balanco(t, 1), 80]], rosto: { vira: 3, expr: 'riso' } }, x, 116, false, 8); });
     // o aperto de mão de sete passos

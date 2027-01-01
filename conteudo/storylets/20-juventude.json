@@ -69,7 +69,7 @@
         "texto": "Estudar para concurso",
         "resumo": "foi estudar para concurso público",
         "condicoes": { "classe_origem": { "min": 2 } },
-        "bloqueio": "ninguém em casa consegue te bancar enquanto estuda",
+        "soSeCabe": true, "bloqueio": "ninguém em casa consegue te bancar enquanto estuda",
         "resultado": {
           "texto": "{quem_banca} te bancar \"só por um tempinho\". O tempinho tem nome: edital.",
           "efeitos": {
@@ -504,6 +504,7 @@
       ],
       "encontro": [
         { "se": { "marcas": ["mora_fora"] }, "texto": "[num restaurante em que nenhum dos dois sabia ler o cardápio|num bar com música ao vivo|numa feira de domingo, debaixo de um guarda-chuva só]" },
+        { "se": { "idade": { "max": 17 } }, "texto": "[num rodízio de pizza|numa sorveteria com música ao vivo|numa feira de domingo|na fila do pastel, que andou devagar demais e ninguém reclamou]" },
         { "texto": "[num rodízio de pizza|num boteco com música ao vivo|numa feira de domingo|na fila do pastel, que andou devagar demais e ninguém reclamou]" }
       ],
       "fez": [

@@ -6,7 +6,8 @@ import type { Quadro } from '../quadro.ts';
 import { balao, camaDeLado, carteira, escolar, naCadeira, patio, quarto, relogioDeParede, salaDeAula } from './lugares.ts';
 import { adulto, alguem, costas, balanco, entre, gente, gota, grito, sala, toque, vai, type Cenario, type Encenada, type Toque } from './pecas.ts';
 
-const colega = (e: Encenada, n: number, mulher = n % 2 === 0) => escolar(alguem(`colega da volta ${n}`, e.eu.idade, mulher, 'escolar'), e);
+// Cada colega tem o seu cabelo: numa turma, dois iguais viram o mesmo boneco repetido.
+const colega = (e: Encenada, n: number, mulher = n % 2 === 0) => escolar({ ...alguem(`colega da volta ${n}`, e.eu.idade, mulher, 'escolar'), cabelo: mulher ? 5 + ((n >> 1) % 7) : 1 + ((n >> 1) % 4), oculos: n % 5 === 0 }, e);
 const rua = (q: Quadro, t: number): void => { ceu(q, 110, t, false, 'claro'); q.ret(0, 122, q.w, 38, 4); q.ret(0, 122, q.w, 2, 5); q.ret(0, 152, q.w, 8, 2); };
 const livro = (q: Quadro, x: number, y: number, c: number): void => objeto(q, x - 11, y - 7, 23, 12, (o) => { o.ret(0, 0, 11, 11, c); o.ret(12, 0, 11, 11, c); o.ret(1, 1, 10, 8, 6); o.ret(12, 1, 10, 8, 6); for (let i = 3; i < 8; i += 2) { o.ret(2, i, 7, 1, 4); o.ret(14, i, 7, 1, 4); } });
 const nota = (q: Quadro, x: number, y: number, c: number): void => { q.ret(x, y, 1, 7, c); q.ret(x + 1, y, 3, 2, c); q.ret(x - 2, y + 6, 3, 2, c); };
@@ -158,7 +159,7 @@ export const asma: Cenario = (q, e) => {
     toques.push({ x: x - 34, y: 84, w: 70, h: 44, quem: 'eu', fala: 'Duas piscinas inteiras. Sem chiar.' }); return toques;
   }
   patio(q, e);
-  if (e.quando === 'antes') { corre(41, 120 + Math.round(((t * 1.5) % 70)), 134); corre(42, 92 + Math.round(((t * 1.5 + 30) % 70)), 138); banco(64); const j = naCadeira(q, eu, 64, 142, { tronco: 6, bracos: [[-20, 40], [50, 158]], rosto: { vira: 1, olha: 1, expr: 'dor' } }); bombinha(j); balao(q, 64, 78, 'FIIIU', 27, 1); toques.push(toque('eu', 64, 142, j, 'Fiiiu… Espera… Fiiiu.')); return toques; }
+  if (e.quando === 'antes') { corre(41, 98 + Math.round((t * 1.5) % 90), 132); corre(42, 98 + Math.round((t * 1.5 + 45) % 90), 140); banco(64); const j = naCadeira(q, eu, 64, 142, { tronco: 6, bracos: [[-20, 40], [50, 158]], rosto: { vira: 1, olha: 1, expr: 'dor' } }); bombinha(j); balao(q, 64, 78, 'FIIIU', 27, 1); toques.push(toque('eu', 64, 142, j, 'Fiiiu… Espera… Fiiiu.')); return toques; }
   if (e.escolha === 1) {
     banco(70); const p = Math.abs(balanco(t, 2)); const j = gente(q, eu, { bracos: [[-150, -165 + p * 10], [150, 165 - p * 10]], rosto: { vira: 2, expr: 'riso', fala: t % 4 < 3 } }, 70, 140 - p * 4); q.ret(j.cabeca[0] - 9, j.cabeca[1] + 9, 19, 4, 16); q.ret(j.cabeca[0] + 5, j.cabeca[1] + 11, 5, 12, 19); for (const m of j.maos) for (let i = 0; i < 9; i++) q.linha(m[0], m[1], m[0] + Math.round(Math.cos(i * 0.7) * 6), m[1] + Math.round(Math.sin(i * 0.7) * 6) + (t % 2), i % 2 ? 16 : 19);
     balao(q, 92, 64, 'VAI TIME!', 16, 1); corre(43, 124 + Math.round(Math.sin(t / 6) * 6), 148); corre(44, 158 + Math.round(Math.cos(t / 6) * 6), 142); toques.push(toque('eu', 70, 140, j, 'É POR CIMA! POR CIMA! Ai, minha garganta.')); return toques;

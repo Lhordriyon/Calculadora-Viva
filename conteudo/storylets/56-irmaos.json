@@ -19,9 +19,10 @@
   },
   {
     "id": "ciume_do_bebe_novo",
+    "encenada": true,
     "ator": ["irmao"],
     "idade": [3, 10],
-    "peso": 3,
+    "peso": 40,
     "condicoes": { "ator.idade": { "max": 1 }, "mae.vivo": true },
     "texto": "{ator} chegou, e a casa inteira passou a girar em volta do berço. Ninguém mais repara no seu desenho na geladeira, nem {mae}.",
     "resumo": "lidou com o ciúme de {ator}, que acabou de nascer",
@@ -31,7 +32,7 @@
         "resumo": "ajudou a cuidar de {ator} bebê", "costume": "crianca",
         "resultado": {
           "texto": "Você aprendeu a trocar fralda (mal) e a cantar a música que faz {ator} dormir (bem). {mae} contou para a família inteira.",
-          "efeitos": { "ator.vinculo": 10, "mae.vinculo": 3, "felicidade": 1 }
+          "efeitos": { "ator.vinculo": 10, "mae.vinculo": 3, "felicidade": 1, "agendar": [{"evento": "a_musica_do_berco", "em": [4, 6]}] }
         }
       },
       {
@@ -39,7 +40,7 @@
         "resumo": "fez birra por ciúme de {ator}", "costume": "crianca",
         "resultado": {
           "texto": "Você chorou, gritou e derrubou um copo de propósito. Funcionou por dez minutos, que é o que birra dura.",
-          "efeitos": { "felicidade": 1, "ator.vinculo": -4, "mae.magoa": 4 }
+          "efeitos": { "felicidade": 1, "ator.vinculo": -4, "mae.magoa": 4, "agendar": [{"evento": "o_copo_do_irmao", "em": [3, 5]}] }
         }
       },
       {
@@ -47,7 +48,117 @@
         "resumo": "pediu para devolverem {ator} na maternidade",
         "resultado": {
           "texto": "Você perguntou, com toda a seriedade, se dava para devolver {ator} na maternidade. A família conta essa história até hoje, em todo Natal.",
-          "efeitos": { "felicidade": -1, "ator.vinculo": -2, "mae.vinculo": 1 }
+          "efeitos": { "felicidade": -1, "ator.vinculo": -2, "mae.vinculo": 1, "agendar": [{"evento": "a_caixa_da_devolucao", "em": [5, 7]}] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_musica_do_berco",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": [
+      "irmao"
+    ],
+    "tensao": 3,
+    "texto": "Você não consegue dormir. {ator} sobe na ponta da sua cama e canta a música que você cantava no berço, com a letra toda errada.",
+    "resumo": "ouviu {ator} cantar de volta a música do berço",
+    "escolhas": [
+      {
+        "texto": "Cantar junto, errado também",
+        "resumo": "cantou com {ator} a música do berço, errada",
+        "resultado": {
+          "texto": "Ficou uma música nova, sobre uma fralda que viaja. Vocês repetiram até alguém bater na parede.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 7
+          }
+        }
+      },
+      {
+        "texto": "Fingir que dormiu",
+        "resumo": "fingiu dormir para {ator} ficar contente",
+        "resultado": {
+          "texto": "{ator} parou, conferiu o seu olho com um dedo e saiu na ponta do pé, com orgulho de profissional. Aí você dormiu de verdade.",
+          "efeitos": {
+            "saude": 1,
+            "felicidade": 3,
+            "ator.vinculo": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_copo_do_irmao",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": [
+      "irmao"
+    ],
+    "tensao": 3,
+    "texto": "{ator} derrubou um copo no chão, de propósito, e olhou para você. Do mesmo jeito que você fazia. {mae} olhou para você também.",
+    "condicoes": {
+      "mae.vivo": true
+    },
+    "resumo": "viu {ator} repetir a birra do copo",
+    "escolhas": [
+      {
+        "texto": "Catar os cacos com {ator}",
+        "resumo": "catou os cacos do copo com {ator}",
+        "resultado": {
+          "texto": "“Caco é com quem é grande”, você disse, e se ouviu dizendo. {ator} secou o chão inteiro, até onde não tinha água.",
+          "efeitos": {
+            "felicidade": 2,
+            "ator.vinculo": 6,
+            "mae.confianca": 5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não tem nada com isso",
+        "resumo": "disse que não tinha nada com o copo de {ator}",
+        "resultado": {
+          "texto": "“Mas você fazia”, disse {ator}. Ninguém brigou. Foi pior.",
+          "efeitos": {
+            "felicidade": -3,
+            "ator.vinculo": -4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_caixa_da_devolucao",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": [
+      "irmao"
+    ],
+    "tensao": 3,
+    "texto": "Contaram a história no Natal. Hoje {ator} apareceu no seu quarto dentro de uma caixa de papelão, com um lanche e uma placa: “devolução”.",
+    "resumo": "recebeu {ator} numa caixa de devolução",
+    "escolhas": [
+      {
+        "texto": "Sentar no chão e explicar",
+        "resumo": "explicou a {ator} a história da devolução",
+        "resultado": {
+          "texto": "Você disse que tinha medo de não sobrar colo. {ator} pensou bastante. “Sobrou?” Sobrou. Aí perguntou se podia ficar com a caixa.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 9
+          }
+        }
+      },
+      {
+        "texto": "Carimbar: “recusada”",
+        "resumo": "recusou a devolução de {ator}",
+        "resultado": {
+          "texto": "Faltava a nota fiscal. {ator} saiu da caixa pulando, inconformad{ator:o|a}: “então vou ter que FICAR?”. O carimbo está na porta do armário até hoje.",
+          "efeitos": {
+            "felicidade": 5,
+            "ator.vinculo": 7
+          }
         }
       }
     ]

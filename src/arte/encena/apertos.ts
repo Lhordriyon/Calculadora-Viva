@@ -265,3 +265,42 @@ export const sapatoGrande: Cenario = (q, e) => {
   toques.push(toque('eu', 54, 154, j, '(O pé balança dentro do sapato.)'));
   return toques;
 };
+
+/** A volta do “já comi”: quem cozinhou agora foi a criança, e o prato tapado é o da mãe. */
+export const oPratoComPires: Cenario = (q, e) => {
+  const { t } = e; const { papel, ap: mae } = adulto(e, ['mae', 'avo', 'pai']); const toques: Toque[] = [];
+  const ovo = (x: number, y: number): void => { q.elipse(x, y, 6, 2, 6); q.ret(x - 2, y - 2, 4, 2, 19); };
+  const pires = (x: number, y: number): void => objeto(q, x - 9, y - 11, 18, 6, (o) => { o.ret(2, 1, 14, 4, 27); o.ret(0, 4, 18, 2, 28); o.ret(7, 0, 4, 2, 28); });
+  const bolsa = (x: number, y: number): void => { q.linha(x - 1, y - 16, x + 4, y, 15); objeto(q, x - 2, y, 15, 13, (o) => { o.ret(0, 0, 15, 13, 16); o.ret(0, 0, 15, 4, 15); o.ret(6, 3, 3, 3, 19); }); };
+  cozinha(q, e); q.ret(99, 0, 1, 68, 1); q.ret(94, 68, 11, 4, 16); q.elipse(99, 73, 2, 2, 20);
+  // as nove horas, no relógio
+  objeto(q, 58, 58, 24, 13, (o) => { o.ret(0, 0, 24, 13, 1); escrever(o, 3, 4, '21:0' + Math.min(9, t >> 5), 16); });
+  if (e.quando === 'antes') {
+    const entrou = entre(t, 0, 10); const conta = t % 32 < 16;
+    const jm = gente(q, mae, { lado: 0, bracos: [[-20, 20], conta ? [-20, -96] : [40, 150]], rosto: { vira: -3, olha: conta ? 1 : -1, expr: t < 10 ? 'sono' : 'susto' } }, Math.round(158 - entrou * 12), 148); bolsa(jm.cabeca[0] + 12, 118);
+    const j = gente(q, e.eu, { lado: 0, bracos: [[-24, 20], [56, 70]], rosto: { vira: 2, olha: 0, expr: 'sorriso' } }, 40, 148);
+    q.ret(j.cabeca[0] - 4, j.cabeca[1] + 13, 9, 15, 6); q.ret(j.cabeca[0] - 2, j.cabeca[1] + 20, 5, 4, 19);
+    tampo(q, 58, 130, 66); prato(q, 74, 131, 3); ovo(74, 125); prato(q, 108, 131, 3); pires(108, 131);
+    toques.push(toque('eu', 40, 148, j, 'O seu é o que está de chapéu.'), toque(papel, 146, 148, jm, 'Um, dois. Um… dois.'), { x: 97, y: 118, w: 23, h: 14, fala: 'Ainda está quente. Por pouco.' });
+    return toques;
+  }
+  if (e.escolha === 2) {
+    // o ovo na lâmpada, e a mãe no chão, de tanto rir
+    const cai = (t % 48) / 48; objeto(q, 88, 64, 23, 15, (o) => { o.ret(2, 0, 19, 5, 6); o.ret(0, 3, 5, 9, 6); o.ret(17, 3, 6, 6, 6); o.ret(7, 1, 9, 5, 19); o.ret(9, 1, 3, 2, 20); }); q.ret(91, 76, 2, 2 + Math.round(cai * 10), 6);
+    const ri = t % 6 < 3 ? 1 : 0;
+    const jm = gente(q, mae, { quadril: 5, pernasNaFrente: true, pernas: [[-58, -20], [58, 20]], bracos: [[-30, 60], [30, -60]], rosto: { vira: -2, olha: 0, expr: 'riso', fala: ri === 1 } }, 142, 150 - ri);
+    const j = gente(q, e.eu, { bracos: [[-20, 20], [150, 172]], rosto: { vira: 1, olha: -1, expr: t % 30 < 15 ? 'vergonha' : 'riso' } }, 46, 150);
+    tampo(q, 66, 130, 50); prato(q, 92, 131, 3); ovo(92, 125);
+    for (let k = 0; k < 3; k++) q.px(128 + k * 3, 112 - ((t + k * 3) % 8), 27);
+    toques.push(toque('eu', 46, 150, j, 'Ele subiu. Eu só virei a frigideira.'), toque(papel, 142, 150, jm, 'Na LÂMPADA! Ai, a minha barriga.'), { x: 86, y: 62, w: 27, h: 26, fala: 'Ploc. Ainda não decidiu se cai.' });
+    return toques;
+  }
+  const passa = e.escolha === 1; const come = t % 16 < 8; const dado = passa ? entre(t, 6, 22) : 0;
+  const jm = naCadeira(q, mae, 128, 148, { bracos: passa ? [[-64, -84 + Math.round(dado * 10)], [30, -50]] : [[-30, 50], come ? [50, 168] : [40, -40]], maosNoRosto: !passa && come, rosto: { vira: passa ? -3 : 0, olha: passa ? 0 : -1, expr: passa ? 'serio' : 'choro', fala: passa && t % 5 < 2 } }, 15);
+  const j = naCadeira(q, e.eu, 62, 148, { bracos: [[-30, 50], !passa && !come ? [50, 168] : [40, -40]], maosNoRosto: !passa && !come, rosto: { vira: 2, olha: passa ? 1 : 0, expr: passa ? 'vergonha' : 'sorriso' } });
+  tampo(q, 44, 130, 102); prato(q, 66, 131, passa ? Math.round(dado * 3) : 3); prato(q, 122, 131, passa ? 3 - Math.round(dado * 1.4) : 3); if (!passa) { colher(q, j.maos[1][0], j.maos[1][1], !come); colher(q, jm.maos[1][0], jm.maos[1][1], come); } if (!passa) ovo(66, 125); ovo(122, 125);
+  if (passa && dado > 0 && dado < 1) { const x = Math.round(118 - dado * 46); q.ret(x, 118 + Math.round(Math.sin(dado * Math.PI) * -6), 9, 3, 6); q.ret(x + 8, 117 + Math.round(Math.sin(dado * Math.PI) * -6), 8, 1, 4); }
+  if (!passa && t > 20) coracao(q, 94, 100 - ((t >> 1) % 12), 16);
+  toques.push(toque('eu', 62, 148, j, passa ? '(Ela sabia antes de eu terminar.)' : 'Ficou bom? Pode falar.'), toque(papel, 128, 148, jm, passa ? 'Essa frase é minha. Come.' : 'É a cebola. Está forte, essa cebola.'));
+  return toques;
+};

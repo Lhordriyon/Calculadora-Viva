@@ -2,6 +2,8 @@
 import { casinha, ceu } from '../fora.ts';
 import { escrever } from '../letras.ts';
 import { chao, objeto, parede } from '../moveis.ts';
+import type { NomeRoupa } from '../roupas.ts';
+import { LUGARES, type NomeLugar } from '../lugares.ts';
 import type { Quadro } from '../quadro.ts';
 import { RODAPE } from '../base.ts';
 import { balao, naCadeira, quarto, salaDeAula } from './lugares.ts';
@@ -47,6 +49,53 @@ export const curso = (quais: readonly [Curso, Curso, Curso, Curso]): Cenario => 
 };
 
 /** O primeiro emprego: a cama, o celular com a vaga, e o primeiro dia de cada jeito de trabalhar. */
+type Vaga = readonly [pista: RegExp, lugar: NomeLugar | 'rua' | 'casa', roupa: NomeRoupa, mao: string, colega: NomeRoupa, eu: string, dele: string];
+/** A primeira vaga, no lugar dela: o texto diz qual chamou, e a cena já é o serviço. */
+const VAGAS: readonly Vaga[] = [
+  [/telemarketing/, 'escritorio', 'social', 'fone', 'social', 'Senhor, só um minutinho. Senhor? Senhor?', 'Sorri, que o cliente escuta o sorriso.'],
+  [/sapatos/, 'loja', 'polo', 'sapato', 'social', 'Trinta e sete? Eu tinha certeza.', 'Tem o outro pé lá no fundo. Eu acho.'],
+  [/quilo/, 'cozinha', 'social', 'bandeja', 'cozinha', 'Mesa nove! Não, seis! NOVE!', 'Ô novato, a nove já foi embora.'],
+  [/cebola/, 'cozinha', 'cozinha', 'faca', 'cozinha', 'É a cebola. Juro que é a cebola.', 'Falta só esse saco. E aquele.'],
+  [/fábrica/, 'fabrica', 'mecanico', 'chave', 'mecanico', 'Bom dia, Judite. Judite é a máquina.', 'Ei, você! Como é que é o seu nome mesmo?'],
+  [/portaria/, 'escritorio', 'terno', 'radio', 'social', 'Boa noite. Vai em qual andar?', 'Esse terno não era do Osvaldo?'],
+  [/salão/, 'loja', 'polo', 'vassoura', 'florido', 'E ele disse isso? No casamento?', 'Menina, e não é tudo. Varre ali.'],
+  [/obra/, 'obra', 'obra', 'tijolo', 'obra', 'Esse muro vai durar mais do que eu.', 'O prumo! Olha o prumo!'],
+  [/casa de família/, 'cozinha', 'polo', 'vassoura', 'social', '(A chave do escritório fica no pote de arroz.)', 'Você viu a minha chave?'],
+  [/mercado/, 'loja', 'polo', 'pacote', 'camiseta', 'Bom dia! Bom dia. Bom… dia.', 'Tem cupom, tem troco e tem pressa.'],
+  [/limpeza urbana/, 'rua', 'obra', 'vassoura', 'obra', 'São cinco da manhã e já tem confete.', 'Amanhã está igual. É por isso que tem amanhã.'],
+  [/noventa anos/, 'casa', 'jaleco', 'xicara', 'camiseta', 'Seu chá. Devagar, que está quente.', 'Senta você, que está com cara de cansaço.'],
+];
+const COISAS: Record<string, (q: Quadro, x: number, y: number) => void> = {
+  sapato: (q, x, y) => objeto(q, x - 3, y - 7, 16, 9, (o) => { o.ret(0, 0, 7, 9, 16); o.ret(6, 4, 9, 5, 16); o.ret(0, 7, 15, 2, 1); }),
+  bandeja: (q, x, y) => { objeto(q, x - 10, y - 3, 24, 3, (o) => o.ret(0, 0, 24, 3, 4)); objeto(q, x - 7, y - 12, 7, 9, (o) => { o.ret(0, 0, 7, 9, 28); o.ret(1, 3, 5, 5, 18); }); q.elipse(x + 7, y - 6, 5, 2, 6); q.ret(x + 4, y - 9, 7, 2, 19); },
+  faca: (q, x, y) => objeto(q, x - 1, y - 11, 4, 14, (o) => { o.ret(0, 0, 4, 9, 5); o.ret(1, 9, 3, 5, 1); }),
+  chave: (q, x, y) => objeto(q, x - 2, y - 15, 7, 17, (o) => { o.ret(0, 0, 2, 5, 4); o.ret(5, 0, 2, 5, 4); o.ret(0, 4, 7, 3, 4); o.ret(2, 6, 3, 11, 3); }),
+  radio: (q, x, y) => { objeto(q, x - 2, y - 9, 7, 11, (o) => { o.ret(0, 0, 7, 11, 1); o.ret(1, 2, 5, 3, 24); o.ret(1, 7, 5, 1, 4); }); q.ret(x + 2, y - 16, 1, 7, 0); },
+  vassoura: (q, x, y) => { q.linha(x - 3, y - 24, x + 6, 149, 11); q.linha(x - 2, y - 24, x + 7, 149, 12); objeto(q, x - 1, 147, 17, 8, (o) => { o.ret(0, 0, 17, 3, 16); for (let i = 0; i < 17; i += 2) o.ret(i, 3, 1, 5, 19); }); },
+  tijolo: (q, x, y) => objeto(q, x - 5, y - 9, 16, 9, (o) => { o.ret(0, 0, 16, 9, 16); o.ret(3, 3, 3, 3, 15); o.ret(9, 3, 3, 3, 15); }),
+  pacote: (q, x, y) => objeto(q, x - 4, y - 14, 13, 16, (o) => { o.ret(0, 0, 13, 16, 20); o.ret(2, 4, 9, 5, 16); }),
+  xicara: (q, x, y) => objeto(q, x - 2, y - 7, 11, 8, (o) => { o.ret(0, 0, 8, 8, 6); o.ret(8, 2, 3, 3, 6); o.ret(1, 1, 6, 2, 12); }),
+};
+function noServico(q: Quadro, e: Encenada, [, lugar, roupa, mao, dele, falaMinha, falaDele]: Vaga): Toque[] {
+  const { t } = e;
+  if (lugar === 'rua') { ceu(q, 108, t, false, 'quente'); for (let i = 0; i < 5; i++) casinha(q, i * 42 - 4, 110, 38, [31, 28, 20, 24, 17][i]!, 12, 16, false, 30); q.ret(0, 110, q.w, 50, 4); q.ret(0, 110, q.w, 4, 5); for (let i = 0; i < 12; i++) q.ret(112 + ((i * 29) % 70), 146 + ((i * 7) % 12), 3, 2, [16, 19, 24, 31][i % 4]!); }
+  else if (lugar === 'casa') {
+    sala(q, e, 0);
+    // a poltrona de quem tem noventa anos, com a manta no braço
+    objeto(q, 116, 98, 48, 52, (o) => { o.ret(6, 0, 36, 38, 22); o.ret(10, 4, 28, 30, 21); o.ret(0, 20, 9, 27, 22); o.ret(39, 20, 9, 27, 22); o.ret(6, 34, 36, 13, 21); o.ret(3, 47, 5, 5, 12); o.ret(40, 47, 5, 5, 12); o.ret(39, 20, 9, 12, 18); o.ret(39, 24, 9, 2, 16); });
+  } else if (mao === 'vassoura' && lugar === 'loja') {
+    // o salão: o espelho, os potes, a cadeira que gira e o cabelo no chão
+    parede(q, RODAPE, 'lisa', 31, 17); chao(q, RODAPE, 'ladrilho', 6, 5);
+    for (const x of [26, 96]) { objeto(q, x, 56, 46, 36, (o) => { o.ret(0, 0, 46, 36, 19); o.ret(3, 3, 40, 30, 27); o.ret(8, 6, 3, 18, 6); o.ret(13, 6, 2, 12, 6); }); objeto(q, x - 2, 102, 50, 6, (o) => o.ret(0, 0, 50, 6, 11)); [16, 24, 30].forEach((cor, i) => objeto(q, x + 4 + i * 9, 94, 6, 8, (o) => o.ret(0, 0, 6, 8, cor))); }
+    objeto(q, 104, 106, 26, 40, (o) => { o.ret(2, 0, 22, 20, 1); o.ret(4, 2, 18, 16, 2); o.ret(0, 19, 26, 7, 1); o.ret(11, 26, 4, 10, 4); o.ret(5, 36, 16, 4, 4); });
+    for (const [x, y] of [[40, 152], [47, 155], [56, 151], [100, 154], [106, 152]] as const) { q.ret(x, y, 4, 1, 13); q.px(x + 4, y - 1, 13); }
+  } else LUGARES[lugar](q, e.ctx);
+  const idoso = lugar === 'casa'; const colega = alguem(`colega da primeira vaga ${mao}`, idoso ? 90 : 46, dele === 'florido', dele); const b = balanco(t, 2);
+  const jc = idoso ? naCadeira(q, colega, 140, 150, { bracos: [[-30, 50], [30, -50]], rosto: { vira: -2, expr: 'sorriso' } }) : gente(q, colega, { bracos: [[-34, 60], [24, t % 24 < 12 ? 100 : 40]], rosto: { vira: -2, olha: 0, expr: 'sorriso', fala: t % 20 < 8 && t % 4 < 2 } }, 148, 150);
+  const j = gente(q, { ...e.eu, roupa, tinta: undefined }, { lado: mao === 'vassoura' ? 1 : 0, bracos: mao === 'vassoura' ? [[40 + b * 8, 60], [56 + b * 8, 40]] : mao === 'fone' ? [[-30, 40], [30, 150]] : [[-24, 30], [64, 90 + b * 8]], rosto: { vira: 2, olha: 1, expr: mao === 'faca' ? 'choro' : mao === 'fone' ? 'foco' : 'sorriso', fala: mao === 'fone' && t % 4 < 2 } }, 76, 152);
+  if (mao === 'fone') { const [x, y] = j.cabeca; q.ret(x - 11, y - 13, 23, 2, 1); q.ret(x - 13, y - 6, 4, 8, 1); q.ret(x + 10, y - 6, 4, 8, 1); q.linha(x + 11, y + 2, x + 5, y + 7, 1); } else COISAS[mao]!(q, j.maos[1][0], j.maos[1][1]);
+  return [toque('eu', 76, 152, j, falaMinha), toque('', idoso ? 140 : 148, 150, jc, falaDele)];
+}
 export const primeiroEmprego: Cenario = (q, e) => {
   const { t } = e; const par = adulto(e);
   if (e.quando === 'antes') {
@@ -55,6 +104,7 @@ export const primeiroEmprego: Cenario = (q, e) => {
     return [toque('eu', 62, 146, j, '“Cinco anos de experiência”. Eu tenho dezoito.'), { x: 104, y: 122, w: 66, h: 26, fala: 'Trim. Mais uma. Trim.' }];
   }
   if (e.escolha === 0) {
+    const vaga = VAGAS.find(([pista]) => pista.test(e.resultado ?? '')); if (vaga) return noServico(q, e, vaga);
     parede(q, RODAPE, 'lisa', 5, 4); chao(q, RODAPE, 'ladrilho', 6, 5); objeto(q, 24, 60, 46, 26, (o) => { o.ret(0, 0, 46, 26, 11); o.ret(2, 2, 42, 22, 6); escrever(o, 5, 6, 'VAGA', 26, 1); o.ret(5, 16, 24, 2, 4); o.ret(33, 6, 7, 7, 22); }); const rh = alguem('moca do rh', 41, true, 'blazer'); const jr = naCadeira(q, rh, 142, 146, { lado: -1, bracos: [[-66, -84 - (t % 16 < 8 ? 10 : 0)], [-30, -60]], rosto: { vira: -2, olha: 1, expr: 'sorriso' } });
     mesinha(q, 94, 128, 64); const k = t % 16 < 8; objeto(q, 102, 116, 24, 13, (o) => { o.ret(0, 0, 24, 13, 26); o.ret(1, 1, 11, 11, 27); o.ret(13, 1, 10, 11, 20); o.ret(3, 4, 6, 2, 19); if (t > 8) o.ret(15, 5, 6, 4, 16); }); objeto(q, jr.maos[0][0] - 5, (k ? 104 : 109), 9, 9, (o) => { o.ret(2, 0, 5, 5, 12); o.ret(0, 5, 9, 4, 3); });
     const j = gente(q, { ...e.eu, roupa: 'social', tinta: undefined }, { lado: 1, bracos: [[-10, 20], [70, 84]], rosto: { vira: 3, olha: 1, expr: t > 8 ? 'riso' : 'vergonha' } }, 74, 150); if (t <= 8) gota(q, j.cabeca[0] - 12, j.cabeca[1] - 6, t);

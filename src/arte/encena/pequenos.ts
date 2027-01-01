@@ -29,7 +29,7 @@ export const vacina: Cenario = (q, e) => {
   const posto = (): void => { parede(q, RODAPE, 'lisa', 6, 5); q.ret(0, 88, q.w, 28, 28); q.ret(0, 87, q.w, 1, 27); chao(q, RODAPE, 'ladrilho', 5, 4); };
   if (e.quando === 'antes') {
     posto();
-    objeto(q, 18, 58, 92, 15, (o) => { o.ret(0, 0, 92, 15, 26); escrever(o, 9, 5, 'DIA DE VACINA NO SUS', 6); });
+    objeto(q, 18, 58, 92, 15, (o) => { o.ret(0, 0, 92, 15, 26); escrever(o, 7, 5, 'DIA DE VACINA NO SUS', 6); });
     const fila = [alguem('fila da vacina um', 30, true, 'florido'), alguem('fila da vacina dois', 41, false, 'polo'), alguem('fila da vacina tres', 26, true, 'camiseta')];
     fila.forEach((a, i) => { const f = gente(q, a, { lado: 1, rosto: { vira: 2, pisca: (t + i * 7) % 24 === 0 } }, 88 - i * 26, 132, false, 9); if (!i) toques.push(toque('', 88, 132, f, 'A fila dobra a esquina duas vezes.')); });
     curativoGigante(q, 152, 150, t);

@@ -26,6 +26,8 @@ export interface Aparencia {
   /** A roupa de todo dia muda de cor de pessoa para pessoa. */
   tinta?: readonly [number, number] | undefined;
   estado: Estado;
+  /** Os fios brancos que vão chegando: de 1 a 3, antes de a cabeça inteira ficar grisalha. */
+  fios?: number;
   /** A casa está pesada: quem ficou sem trabalho, quem se foi. Ninguém ri no seu canto. */
   triste?: boolean;
 }
@@ -457,7 +459,12 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   cabelo(q, a, cx, y, meia, f);
   if ((a.oculos || f === 6) && a.estado !== 'famoso') for (const l of [-1, 1]) { const cx = rx; const x = cx + l * 5 - 3; q.ret(x, oy - 1, 6, 1, 1); q.ret(x, oy + 4, 6, 1, 1); q.ret(x - (l < 0 ? 0 : 0), oy, 1, 4, 1); q.ret(x + 5, oy, 1, 4, 1); q.px(cx, oy, 1); q.px(cx - 1, oy, 1); q.px(cx + 1, oy, 1); }
   // aos 40 e tantos, os primeiros fios brancos nas têmporas
-  if (f === 4 && a.idade >= 42 && a.corCabelo < CORES_DE_NASCENCA && a.cabelo !== 0) for (const d of [-1, 1]) for (let j = 4; j < 9; j++) if (j % 2 === 0) q.px(cx + d * meia(j), y + j, 4);
+  // O branco começa nas têmporas e sobe em mechas.
+  if (a.fios) for (let i = -14; i <= 14; i++) {
+    const tempora = Math.abs(i) >= 7; const mecha = a.fios > 1 && (i === -3 || i === -4) || a.fios > 2 && (i === 3 || i === 4 || i === 0);
+    if (tempora || mecha) for (let j = tempora ? 3 - a.fios * 2 : -6; j < (tempora ? 12 : 3); j++) { const c = q.ler(cx + i, y + j); if (c !== 0 && (c === CABELOS[a.corCabelo]![0] || c === CABELOS[a.corCabelo]![1]) && (tempora ? (i + j + 40) % 3 !== 0 : (j + i + 40) % 5 !== 0)) q.px(cx + i, y + j, tempora && a.fios === 1 ? 3 : (i + j) % 4 ? 3 : 4); }
+  }
+  else if (f === 4 && a.idade >= 42 && a.corCabelo < CORES_DE_NASCENCA && a.cabelo !== 0) for (const d of [-1, 1]) for (let j = 4; j < 9; j++) if (j % 2 === 0) q.px(cx + d * meia(j), y + j, 4);
   chapeu(q, r, cx, y);
   // o estado, por cima de tudo
   switch (a.estado) {

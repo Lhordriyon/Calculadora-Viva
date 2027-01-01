@@ -124,6 +124,8 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
   const roupa = roupaDe(vida, en, idade, estado, emCasa);
   const grisalho = 42 + sorte(chave, 'gr') * 16;
   const corCabelo = idade > grisalho + 20 ? COR_BRANCO : idade > grisalho ? COR_GRISALHO : t.corCabelo;
+  // O branco chega aos poucos: uns fios sete anos antes, mais a cada dois, até a cabeça inteira.
+  const fios = idade > grisalho - 7 && idade <= grisalho ? Math.min(3, 1 + Math.floor((idade - (grisalho - 7)) / 2.4)) : 0;
   // O homem perde cabelo com a idade, e a criança ainda não tem barba nem o corte de gente grande.
   const calvo = !t.mulher && idade > 48 && sorte(chave, 'calvo') < 0.35;
   return {
@@ -131,6 +133,7 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
     ...(id === 'eu' && en.q['cicatriz_no_queixo'] ? { queda: vida.ano - en.q['cicatriz_no_queixo'].ano < 1 ? ('gesso' as const) : ('cicatriz' as const) } : {}),
     idade,
     corCabelo,
+    ...(fios ? { fios } : {}),
     cabelo: calvo ? 0 : t.cabelo,
     barba: idade < 19 ? 0 : t.barba,
     oculos: t.oculos ? idade > 7 : idade > 46 && sorte(chave, 'oc') < 0.5,

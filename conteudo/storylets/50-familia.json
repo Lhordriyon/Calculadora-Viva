@@ -142,10 +142,175 @@
     ]
   },
   {
+    "id": "a_gelatina_do_quarto",
+    "encenada": true,
+    "tipo": "npc",
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "idade": [
+      7,
+      17
+    ],
+    "condicoes": {
+      "marcaHa": [
+        {
+          "marca": "ator.doente",
+          "max": 1
+        }
+      ]
+    },
+    "tensao": 4,
+    "texto": "{ator.quem} está no hospital. Deixaram você subir por meia hora. No quarto 204 tem um soro, uma gelatina verde e {ator}, que [diz que a comida é ótima|diz que só veio pelo ar-condicionado|finge que está de férias].",
+    "resumo": "visitou {ator.quem} no hospital",
+    "escolhas": [
+      {
+        "texto": "Ler a lição de casa em voz alta",
+        "resumo": "leu a lição de casa para {ator.quem} no hospital",
+        "resultado": {
+          "texto": "Era a tabela periódica. {ator} dormiu no hélio, com a mão na sua. O senhor da cama ao lado pediu para você continuar: queria saber do ferro.",
+          "efeitos": {
+            "inteligencia": 2,
+            "ator.vinculo": 7,
+            "ator.saude": 2,
+            "agendar": [
+              {
+                "evento": "a_sua_vez_de_deitar",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Comer a gelatina do quarto",
+        "resumo": "comeu a gelatina de {ator.quem} no hospital",
+        "resultado": {
+          "texto": "Tinha gosto de copo. Você fez uma careta tão grande que {ator} riu até o aparelho apitar. A enfermeira entrou correndo e achou os dois de boca verde.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.vinculo": 6,
+            "ator.saude": 1,
+            "agendar": [
+              {
+                "evento": "a_sua_vez_de_deitar",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Ficar na porta, olhando o soro",
+        "resumo": "ficou na porta do quarto de {ator.quem}",
+        "resultado": {
+          "texto": "Você contou as gotas até cento e doze. {ator} acenou de lá. Você acenou de cá, como quem está do outro lado da rua.",
+          "efeitos": {
+            "felicidade": -4,
+            "ator.vinculo": -2,
+            "agendar": [
+              {
+                "evento": "a_porta_do_204",
+                "em": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_sua_vez_de_deitar",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "tensao": 3,
+    "texto": "Febre de trinta e nove. {ator.quem} puxa uma cadeira para o lado da sua cama, com uma gelatina verde na mão. “Agora é a minha vez”, diz.",
+    "resumo": "teve {ator.quem} ao lado da cama na febre",
+    "escolhas": [
+      {
+        "texto": "Pedir que leia qualquer coisa",
+        "resumo": "ouviu {ator.quem} ler a bula do remédio até dormir",
+        "resultado": {
+          "texto": "Só tinha a bula. {ator} leu com voz de novela: “em caso de superdose, procure…”. Você dormiu antes do telefone do fabricante.",
+          "efeitos": {
+            "saude": 2,
+            "felicidade": 4,
+            "ator.vinculo": 5
+          }
+        }
+      },
+      {
+        "texto": "Dividir a gelatina",
+        "resumo": "dividiu a gelatina verde com {ator.quem}",
+        "resultado": {
+          "texto": "Uma colher para cada um. Continua com gosto de copo. Nenhum dos dois quis ser o primeiro a parar.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_porta_do_204",
+    "encenada": true,
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo"
+    ],
+    "tensao": 3,
+    "texto": "Secando a louça, {ator.quem} diz, sem bronca: “Aquele dia, no hospital, você ficou na porta.” O pano de prato para.",
+    "resumo": "falou com {ator.quem} do dia em que ficou na porta do hospital",
+    "escolhas": [
+      {
+        "texto": "Dizer que teve medo",
+        "resumo": "contou a {ator.quem} que teve medo no hospital",
+        "resultado": {
+          "texto": "“Eu também”, diz {ator}. “Por isso eu acenei.” E passa o próximo prato. Você seca aquele prato muito mais do que ele precisa.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 8,
+            "ator.confianca": 5
+          }
+        }
+      },
+      {
+        "texto": "Dizer que não lembra",
+        "resumo": "disse a {ator.quem} que não lembrava do hospital",
+        "resultado": {
+          "texto": "{ator} faz que sim e guarda os copos. Você lembra até do número de gotas.",
+          "efeitos": {
+            "felicidade": -2,
+            "ator.vinculo": -3
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "cuidar_da_doenca", "comRompido": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo", "amor", "filho"],
-    "idade": [14, 95],
+    "idade": [18, 95],
     "condicoes": { "marcaHa": [{ "marca": "ator.doente", "max": 1 }] },
     "tensao": 3,
     "repetivel": true,

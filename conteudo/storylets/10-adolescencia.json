@@ -367,6 +367,68 @@
     ]
   },
   {
+    "id": "a_lista_no_celular",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "semMarcas": [
+        "cursando",
+        "formado"
+      ]
+    },
+    "tensao": 3,
+    "texto": "Saiu a lista dos aprovados. O grupo da turma não para de apitar no seu bolso, e o caminhão está pela metade. O chapa lê por cima do seu ombro: “E você, passou em quê?”",
+    "resumo": "viu a lista dos aprovados em cima do caminhão",
+    "escolhas": [
+      {
+        "texto": "“Em caminhão”",
+        "resumo": "disse ao chapa que passou em caminhão",
+        "resultado": {
+          "texto": "Ele riu, mas não muito. Na hora de pagar, pôs uma nota a mais: “é a bolsa”. Você ficou até o último caixote.",
+          "efeitos": {
+            "dinheiro": 300,
+            "felicidade": 1,
+            "saude": 1
+          }
+        }
+      },
+      {
+        "texto": "Perguntar se ele faria a prova",
+        "resumo": "perguntou ao chapa se ele faria a prova",
+        "resultado": {
+          "texto": "“Faria. Com a sua coluna, então…” No intervalo, ele pôs o dedo no seu celular, bem em cima de “inscrições”. Deixou uma marca de graxa.",
+          "efeitos": {
+            "inteligencia": 1,
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "a_prova_de_novo",
+                "em": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dar parabéns a um por um",
+        "resumo": "deu parabéns a cada colega que passou",
+        "resultado": {
+          "texto": "Foram dezenove parabéns, com nome e curso. O vigésimo foi para você, de uma colega: “a sua mesa ficou vazia no domingo, e eu olhei”.",
+          "efeitos": {
+            "felicidade": -2,
+            "agendar": [
+              {
+                "evento": "a_prova_de_novo",
+                "em": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "enem",
     "encenada": true,
     "idade": [17, 18],
@@ -426,7 +488,7 @@
         "resumo": "trocou o ENEM por um trabalho de diária",
         "resultado": {
           "texto": "Enquanto a turma fazia a prova, você descarregava caminhão e recebia por diária. Os dois lados se acharam espertos.",
-          "efeitos": { "dinheiro": 1500, "felicidade": 1, "marcas": ["trabalhou_cedo"] }
+          "efeitos": { "dinheiro": 1500, "felicidade": 1, "marcas": ["trabalhou_cedo"], "agendar": [{"evento": "a_lista_no_celular", "em": 1}] }
         }
       },
       {

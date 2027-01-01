@@ -33,7 +33,13 @@
     "apenasAgendado": true,
     "emCasa": true,
     "condicoes": {"marcas": ["lista_desenhada"], "mae.vivo": true},
-    "texto": "{mae} está de cama com febre, e a geladeira só tem água e um limão. Na parede continua a lista que você desenhou: a banana, o pão e o chocolate riscado.",
+    "trechos": {
+      "geladeira": [
+        { "se": { "mae.dinheiro": { "min": 200000 } }, "texto": "a casa inteira folgou no feriado: na geladeira, água e um limão" },
+        { "texto": "a geladeira só tem água e um limão" }
+      ]
+    },
+    "texto": "{mae} está de cama com febre, e {geladeira}. Na parede continua a lista que você desenhou: a banana, o pão e o chocolate riscado.",
     "resumo": "foi {o|a} adult{o|a} da casa por um dia",
     "escolhas": [
       {"texto": "Ir ao mercado com a lista", "costume": "presente", "resumo": "foi sozinh{o|a} ao mercado com a lista que tinha desenhado", "resultado": {"texto": "Banana, pão e, desta vez, o chocolate sem risco. Você dividiu em três: um pedaço para ela, um para você e um para amanhã. Amanhã não chegou.", "efeitos": {"felicidade": 3, "inteligencia": 1, "mae.vinculo": 5}}},

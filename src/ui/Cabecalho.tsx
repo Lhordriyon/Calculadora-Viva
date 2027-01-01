@@ -9,6 +9,7 @@ import { cargoDe } from '../motor/poder.ts';
 import { ATRIBUTOS } from '../motor/constantes.ts';
 import { capitalizar } from '../motor/texto.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
+import { IDADE_DO_NOTICIARIO } from '../motor/regras.ts';
 import { anos, CORES, dinheiroCurto, NOMES } from './formato.ts';
 import { Cena } from './Cena.tsx';
 import { Icone } from './Icones.tsx';
@@ -174,10 +175,11 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
       </button>
       {/* O selo da economia abre a folha do país; o "›" diz que é tocável. */}
       <button class={`selo-pais ${fase}`} type="button" aria-label={`${nomeDaFase}, ${pais}, ${vida.ano}: ver o país`} onClick={aoAbrirPais}>
-        <span class="nome-fase">
+        {/* Criança pequena não acompanha a economia: fica o ano, e a história ganha a linha. */}
+        {vida.idade >= IDADE_DO_NOTICIARIO && <span class="nome-fase">
           <Icone nome={icoFase} tamanho={16} classe="ico" />
           {capitalizar(nomeDaFase.replace(/^Economia /, ''))}
-        </span>
+        </span>}
         <span class="ano-pais">
           {vida.ano}
           <span class="seta-pais" aria-hidden="true">
