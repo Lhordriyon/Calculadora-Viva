@@ -23,10 +23,14 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - Oito cenas de volta (`src/arte/encena/devolvidas.ts`): o prato da vizinha, o risco no batente, a ficha da biblioteca, os gibis do primo, a ceia dos dois, a caixa de cartões, o segundo bolo e a janela das seis. 125 das 143 escolhas da infância deixam marca ou abrem uma história antes dos 18 (eram 113).
 - No Palácio, os quadros saem de baixo da barra do nome; a mão pintada por cima deixa o prego vago, e o resto da parede não anda.
 - Todas as telas de duas infâncias e as escolhas das 158 cenas estão em `lancamento/infancia/`, com a leitura do que ainda está feio, confuso ou repetido.
-- O segundo momento (`src/arte/encena/segundo.ts`, com um arquivo por parte: `depois1.ts` a `depois6.ts` e `voltaram.ts`; as peças em `kit.ts`): a página vira e mostra a consequência. Os finais sem entrada ali já se transformam na própria cena.
+- O segundo momento (`src/arte/encena/segundo.ts`, com um arquivo por parte: `depois1.ts` a `depois7.ts` e `voltaram.ts`; as peças em `kit.ts`): a página vira e mostra a consequência. Os finais sem entrada ali já se transformam na própria cena.
 - Dezesseis cenas de volta (`80-voltas-da-infancia.json`) para as 18 escolhas que não deixavam nada. Toda escolha encenada que se abre antes dos 15 agora deixa marca à vista ou abre uma história; a cápsula do tempo só volta depois dos 18.
 - O dinheiro da família (`bolso.ts`): o mês sem salário sai do que há guardado, fora a casa. Quem nasce no Palácio não recebe bico, entrega nem concurso aos 18.
 - Lugar certo (`src/arte/encena/show.ts`): o show no estádio, o comício na feira, o trabalho do pai pela profissão, a banca de doce pela idade. A ladeira de rolimã vem uma vez só.
+- As ações do ano também têm segundo momento: as 81 que começam antes dos 18 (`src/arte/encena/depois7.ts`). O desenho muda com o texto sorteado e com o desfecho: pedir desculpas acaba no banco da praça, na ligação de uma hora ou em dois cafés e uma cadeira vazia.
+- Corrigido na leitura das telas: dois sóis e duas luas no mesmo céu, a placa do tempo cortada na tela alta, a pipa em cima da janela, "as chaves dele" para quem é ela, e a princesa que morava em quitinete na história da galinha.
+- A prova rápida do ramo (`tunel:rapido`) procura a cena que não apareceu como a inteira já fazia: a que alguma vida jogada do começo alcança é aviso; a que nenhuma alcança reprova. A procura joga todas as cenas que faltam em lotes que dobram, com o mesmo teto de 4.000 vidas por cena.
+- App de teste (`.github/apk-de-teste.txt`): outro nome, outro pacote e outra chave, ao lado do jogo.
 - A tela do ano mostra de 5 a 7 linhas de história, em vez de 2 ou 3 (4 quando há seis ações e o dinheiro da família quebra a linha), em 360 × 780 com a letra em 1,45.
 - CI: num ramo de trabalho roda o túnel de 2.000 vidas; o de 10.000 roda na `main`, em PR e quando disparado. Nenhuma meta mudou.
 - Correções: dinheiro e guarda da família, trava da terça em casa, óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa.

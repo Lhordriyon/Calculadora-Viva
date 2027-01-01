@@ -7,9 +7,10 @@ import { chao, objeto } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
 import { ato, type Palco } from './atos.ts';
 import { B, cartaz, em, fala, papel, senta } from './kit.ts';
+import { patio } from './lugares.ts';
 import { balanco, caramelo, gota, type Cenario } from './pecas.ts';
 import { chuva } from './portao.ts';
-import { calcadao, dentroDoOnibus, pontoDeOnibus } from './telhas.ts';
+import { calcadao, dentroDoOnibus } from './telhas.ts';
 
 const diz = (c: Palco, r: RegExp): boolean => r.test(c.e.texto ?? '');
 
@@ -123,7 +124,9 @@ export const doceNaPorta = ato((c) => {
 });
 const corredorDaEscola = (c: Palco): void => { const { q } = c; q.ret(0, 0, 200, 104, 20); q.ret(0, 84, 200, 20, 23); q.ret(0, 83, 200, 1, 21); chao(q, 104, 'ladrilho', 6, 5); objeto(q, 118, 58, 62, 92, (o) => { o.ret(0, 0, 62, 92, 12); o.ret(4, 4, 54, 88, 21); o.ret(4, 4, 54, 24, 21); escrever(o, 12, 12, 'GRAMÁTICA', 6); o.ret(4, 62, 54, 30, 5); }); for (const x of [14, 40, 66]) objeto(q, x, 62, 22, 84, (o) => { o.ret(0, 0, 22, 84, 26); o.ret(1, 1, 20, 40, 27); o.ret(1, 43, 20, 40, 27); o.ret(16, 18, 2, 5, 19); o.ret(16, 60, 2, 5, 19); for (let k = 0; k < 3; k++) o.ret(5, 5 + k * 3, 9, 1, 26); }); };
 export const doceNoPortao = ato((c) => {
-  const { q, t } = c; pontoDeOnibus(q, t); cartaz(c, 70, 60, ['MEIO-DIA'], 24, 1);
+  const { q, e } = c; patio(q, e); q.ret(0, 118, q.w, 42, 5); q.ret(0, 118, q.w, 1, 3); q.ret(0, 154, q.w, 6, 3);
+  for (const [x, l] of [[0, 62], [166, 34]] as const) { q.ret(x, 96, l, 23, 9); q.ret(x, 94, l, 3, 11); for (let i = 4; i < l; i += 7) q.ret(x + i, 74, 2, 20, 26); q.ret(x, 78, l, 2, 26); }
+  for (const x of [60, 160]) objeto(q, x, 62, 8, 58, (o) => { o.ret(0, 0, 8, 58, 16); o.ret(0, 0, 8, 4, 19); }); objeto(q, 72, 50, 84, 17, (o) => { o.ret(0, 0, 84, 17, 26); o.ret(2, 2, 80, 13, 27); escrever(o, 27, 6, 'ESCOLA', 6); }); q.ret(66, 64, 96, 2, 0);
   const j = em(c, 'eu', 74, 'da', 'riso', 'Hoje é três. Inflação. Estuda que você entende.', { farda: true }); doce(c, q, j.maos[1][0] + 3, j.maos[1][1], 1);
   objeto(q, 30, 130, 32, 22, (o) => { o.ret(0, 0, 32, 22, 6); o.ret(0, 0, 32, 6, 28); o.ret(0, 7, 32, 1, 5); escrever(o, 6, 11, 'R$ 3', 16); }); for (let i = 0; i < 4; i++) doce(c, q, 36 + i * 6, 130, i);
   em(c, 'colega sem troco//m/', 112, 'dae', 'vergonha', 'Tem troco para vale-transporte?', { farda: true }); em(c, 'mae no portao/41/f/florido', 142, 'cruza', 'serio', 'Me dá quatro. E não conta que almocei isso.');

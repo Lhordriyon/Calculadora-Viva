@@ -85,4 +85,4 @@ export const confete = (q: Quadro, t: number): void => { for (let i = 0; i < 34;
 /** O calendário de parede, com os dias riscados. */
 export const calendario = (c: Palco, x: number, y: number, riscos: number, titulo = ''): void => objeto(c.q, x, y, 44, 40, (o) => { o.ret(0, 0, 44, 40, 6); o.ret(0, 0, 44, 9, 16); if (titulo) escrever(o, Math.round((44 - larguraDe(titulo)) / 2), 2, titulo, 6); for (let i = 0; i < 20; i++) { const a = 4 + (i % 5) * 8; const b = 12 + Math.floor(i / 5) * 7; o.ret(a, b, 6, 5, 5); if (i < riscos) { o.linha(a, b, a + 5, b + 4, 16); o.linha(a + 5, b, a, b + 4, 16); } } });
 /** Quanto tempo passou, na plaquinha do canto: só quando o texto pula no tempo. */
-export const passou = (c: Palco, texto: string): void => { const w = larguraDe(texto) + 10; objeto(c.q, 26, 57, w, 12, (o) => { o.ret(0, 0, w, 12, 1); o.ret(1, 1, w - 2, 10, 19); escrever(o, 5, 4, texto, 1); }); };
+export const passou = (c: Palco, texto: string, x = 42): void => { const w = larguraDe(texto) + 10; objeto(c.q, x, 57, w, 12, (o) => { o.ret(0, 0, w, 12, 1); o.ret(1, 1, w - 2, 10, 19); escrever(o, 5, 4, texto, 1); }); };

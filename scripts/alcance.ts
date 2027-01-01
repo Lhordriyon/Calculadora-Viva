@@ -18,8 +18,8 @@ import { agir, avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 /** Quantas vidas a procura joga, no máximo, por cena. */
 export const VIDAS_DA_PROCURA = 4000;
-/** De quantas em quantas vidas ela confere se já achou. */
-export const LOTE_DA_PROCURA = 400;
+/** Quantas vidas por cena no primeiro lote; cada lote seguinte tem o dobro. */
+export const LOTE_DA_PROCURA = 20;
 /** Quantos passos para trás a procura olha: a resposta que marca a cena, a que leva a essa resposta, e assim por diante. */
 const PASSOS = 3;
 /** A história continua com quem herda: há cena que só um herdeiro vê. */

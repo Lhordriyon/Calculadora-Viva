@@ -275,15 +275,18 @@ for (const v of vidas) {
 for (const x of [...escolhidas.map((v) => v.vida), ...comVocacao, ...antigas.map((r) => r.vida), ...geracoes, ...geracoesDeLinhagem]) for (const id of [...x.eventos, ...x.acoes, ...x.jogadas]) ocorrencias.set(id, (ocorrencias.get(id) ?? 0) + 1);
 const mortos = c.storylets.filter((s) => (ocorrencias.get(s.id) ?? 0) === 0).map((s) => s.id);
 // O teste direto (alcance.ts, I-516): a cena que não apareceu é procurada em vidas jogadas do começo ao fim. A que uma delas alcança ficou
-// de fora por azar, e é aviso; a que nenhuma alcança é impossível, e reprova. O túnel parcial não procura: com menos vidas, faltam muitas.
+// de fora por azar, e é aviso; a que nenhuma alcança é impossível, e reprova. Com menos vidas faltam mais cenas, e a regra é a mesma: as que
+// faltam são procuradas juntas, em lotes que dobram, e cada uma sai da fila quando alguém a alcança.
 const alcancadas = new Map<string, Achado>();
-if (TOTAL >= 10000 || args.has('alcance')) {
-  for (const alvo of mortos) {
-    for (let de = 0; de < VIDAS_DA_PROCURA && !alcancadas.has(alvo); de += LOTE_DA_PROCURA) {
-      const lote = procurasDe(c, alvo, SEMENTE, de, Math.min(VIDAS_DA_PROCURA, de + LOTE_DA_PROCURA));
-      for (const r of await executarTodas(lote.map((procura) => ({ tipo: 'alcance', procura })))) if (r.tipo === 'alcance' && r.achado && !alcancadas.has(alvo)) alcancadas.set(alvo, r.achado);
-    }
-  }
+for (let de = 0, lote = LOTE_DA_PROCURA; de < VIDAS_DA_PROCURA; de += lote, lote *= 2) {
+  const faltam = mortos.filter((id) => !alcancadas.has(id));
+  if (!faltam.length) break;
+  const procuras = faltam.flatMap((alvo) => procurasDe(c, alvo, SEMENTE, de, Math.min(VIDAS_DA_PROCURA, de + lote)));
+  (await executarTodas(procuras.map((procura) => ({ tipo: 'alcance', procura })))).forEach((r, k) => {
+    const alvo = procuras[k]!.alvo;
+    if (r.tipo === 'alcance' && r.achado && !alcancadas.has(alvo)) alcancadas.set(alvo, r.achado);
+  });
+  console.log(`Procura: ${mortos.length - faltam.length} de ${mortos.length} já tinham sido alcançadas; agora ${alcancadas.size}, com ${Math.min(VIDAS_DA_PROCURA, de + lote)} vidas por cena`);
 }
 const impossiveis = mortos.filter((id) => !alcancadas.has(id));
 const ondeApareceu = (a: Achado): string =>

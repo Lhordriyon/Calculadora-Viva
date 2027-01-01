@@ -392,7 +392,7 @@
     "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai"],
-    "texto": "A discussão mal tinha começado, e {ator} pegou o casaco. “Aprendi com você. Hoje quem vai esfriar a cabeça sou eu.” A porta bateu. Na mesa ficaram as chaves de {ator:dele|dela}.",
+    "texto": "A discussão mal tinha começado, e {ator} pegou o casaco. “Aprendi com você. Hoje quem vai esfriar a cabeça sou eu.” A porta bateu. Na mesa ficaram as chaves {ator:dele|dela}.",
     "resumo": "ficou em casa enquanto {ator} saía para esfriar a cabeça",
     "escolhas": [
       {

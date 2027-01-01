@@ -4855,7 +4855,7 @@
     ],
     "onde": "qualquer",
     "intervalo": 12,
-    "texto": "Na feira, um homem vende pintinhos a R$ 5. Um deles, amarelo e meio torto, piou olhando para você. Você mora em [apartamento|casa de fundos|quitinete]. O pintinho não sabe disso.",
+    "texto": "Na feira, um homem vende pintinhos a R$ 5. Um deles, amarelo e meio torto, piou olhando para você. Na sua casa, ninguém pediu uma galinha. O pintinho não sabe disso.",
     "resumo": "levou um pintinho da feira para casa",
     "escolhas": [
       {

@@ -76,7 +76,7 @@ export const DEPOIS2: Record<string, Record<string, Passo>> = {
   },
   o_segundo_bolo: {
     0: (c) => { casa(c, 0); passou(c, 'DOMINGO'); senta(c, 'pai', 134, 'cintura', 'riso', 'Vim direto. Sentei. Pode?', { alto: 18 }); em(c, 'eu', 62, 'da', 'riso', 'Essa aí já é sua.'); tampo(c, 88, 70); pratinho(c.q, 102, 123, 'bolo'); },
-    1: (c) => { ruaDeNoite(c); c.q.ret(0, 138, 200, 3, 4); senta(c, 'eu', 78, 'joelho', 'serio', 'E no Natal? Você estava onde no Natal?'); senta(c, 'pai', 114, 'frente', 'vergonha', 'Num ônibus. Passando pela cidade. Não desci.'); pratinho(c.q, 96, 152, 'nada'); objeto(c.q, 150, 74, 4, 76, (o) => o.ret(0, 0, 4, 76, 3)); c.q.elipse(152, 72, 6, 4, 20); },
+    1: (c) => { ruaDeNoite(c); c.q.ret(0, 138, 200, 3, 4); senta(c, 'eu', 78, 'joelho', 'serio', 'E no Natal? Você estava onde no Natal?'); senta(c, 'pai', 114, 'frente', 'vergonha', 'Num ônibus. Passando pela cidade. Não desci.'); pratinho(c.q, 96, 152, 'nada'); objeto(c.q, 134, 72, 22, 78, (o) => { o.ret(18, 2, 4, 76, 3); o.ret(0, 0, 22, 4, 3); o.ret(0, 4, 10, 4, 19); }); for (let i = 0; i < 64; i += 4) c.q.trama(137 - (i >> 2), 81 + i, 5 + (i >> 1), 4, 19, 4); },
   },
   ciume_do_bebe_novo: {
     0: (c) => { casa(c, 0); em(c, 'eu', 74, 'frente', 'riso', 'Já sei de cor: vira, limpa, fecha. Abre de novo.'); objeto(c.q, 63, 118, 22, 15, (o) => { o.elipse(6, 6, 5, 5, 9); o.px(5, 6, 0); o.px(8, 6, 0); o.ret(10, 3, 12, 9, 6); o.ret(13, 1, 4, 4, 6); o.ret(15, 9, 3, 3, 19); }); em(c, 'mae', 120, 'apontae', 'riso', 'Fui eu que ensinei? Não fui! Aprendeu sem ninguém pedir!'); em(c, 'tia da visita/50/f/polo', 158, 'rosto', 'riso', 'Gente do céu!'); },
@@ -93,6 +93,7 @@ export const DEPOIS2: Record<string, Record<string, Passo>> = {
     1: (c) => { casa(c, 0); objeto(c.q, 104, 66, 56, 86, (o) => { o.ret(0, 0, 56, 86, 11); o.ret(3, 4, 24, 78, 12); o.ret(29, 4, 24, 78, 12); o.ret(7, 24, 42, 18, 6); o.ret(9, 26, 38, 14, 16); o.ret(10, 27, 36, 12, 6); escrever(o, 13, 31, 'RECUSADA', 16); }); em(c, 'irmao', 76, 'alto', 'raiva', 'Então eu vou ter que FICAR?', { y: 142 - (c.t % 8 < 4 ? 6 : 0) }); em(c, 'eu', 42, 'cintura', 'riso', 'Regras são regras.'); },
   },
   briga_com_o_irmao: {
+    1: (c) => { casa(c, 0); passou(c, 'QUINTA-FEIRA'); noSofa(c, 46, 108); senta(c, 'eu', 74, 'da', 'serio', 'Oi. Oi? Eu estou AQUI.'); senta(c, 'irmao', 130, 'cruza', 'foco', '(Que silêncio bom. Ninguém nesta sala.)', { vira: 3 }); if (c.t % 16 < 10) fala(c, 88, 88, 'OI?', 16); },
     0: (c) => { casa(c, 0); noSofa(c, 32, 86); senta(c, 'eu', 58, 'da', 'riso', 'Passa o controle. É a minha meia hora.'); senta(c, 'irmao', 94, 'come', 'riso', 'Mmmf. Bocado enorme.'); televisao(c.q, 124, 150, c.t); cartaz(c, 76, 62, ['TRÉGUA'], 22); },
     2: (c) => { casa(c, 0); noSofa(c, 30, 96); deitado(c, 'eu', 36, 'sono', 'Zzz… sofá inteiro… zzz', 27, 84); const a = 64; c.q.ret(a - 2, 131, 5, 2, 0); c.q.ret(a + 4, 131, 5, 2, 0); em(c, 'irmao', 140, 'dae', 'riso', '(Agora o outro lado do bigode.)', { cala: true }); c.q.ret(116, 122, 9, 3, 1); c.q.ret(113, 122, 3, 3, 0); },
   },

@@ -10,12 +10,13 @@ import { DEPOIS2 } from './depois2.ts';
 import { DEPOIS3 } from './depois3.ts';
 import { DEPOIS4 } from './depois4.ts';
 import { DEPOIS6 } from './depois6.ts';
+import { DEPOIS7 } from './depois7.ts';
 import { DEPOIS5 } from './voltaram.ts';
 import type { Passo } from './kit.ts';
 import type { Cenario } from './pecas.ts';
 
 const DEPOIS: Record<string, Record<string, Passo>> = {};
-for (const parte of [DEPOIS1, DEPOIS2, DEPOIS3, DEPOIS4, DEPOIS5, DEPOIS6]) for (const [id, finais] of Object.entries(parte)) DEPOIS[id] = { ...DEPOIS[id], ...finais };
+for (const parte of [DEPOIS1, DEPOIS2, DEPOIS3, DEPOIS4, DEPOIS5, DEPOIS6, DEPOIS7]) for (const [id, finais] of Object.entries(parte)) DEPOIS[id] = { ...DEPOIS[id], ...finais };
 /** Quatro segundos e pouco do ato, e a página vira em meio segundo. */
 export const VIRA = 34;
 const VIRADA = 5;
