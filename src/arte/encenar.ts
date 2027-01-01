@@ -26,10 +26,12 @@ import type { Cenario } from './encena/pecas.ts';
 import { caramelada } from './encena/portao.ts';
 import { dividaDaMelancia, feiraDoChinelo, listaDeNovo, patasNaCalcada, quintalDaTia, visitaETapete, vizinhaECarrinho } from './encena/retornos.ts';
 import { carameloVelho, maoNaParede, ultimaFileira } from './encena/voltas.ts';
+import { carroNaPorta, etiquetaReal, garfoDoJantar, golDoMuro, greveDoOnibus, motoristaSemQuepe } from './encena/ricos.ts';
 import { ATOS } from './encena/atos2.ts';
 
 /** As histórias com cena própria: o lugar, os objetos, a pose e o rosto de antes da escolha e de cada desfecho. */
 export const CENARIOS: Readonly<Record<string, Cenario>> = {
+  etiqueta_real: etiquetaReal, o_garfo_do_jantar: garfoDoJantar, o_gol_do_muro: golDoMuro, o_carro_na_porta: carroNaPorta, o_motorista_sem_quepe: motoristaSemQuepe, a_greve_do_onibus: greveDoOnibus,
   vacina_no_posto: vacina,
   fome_no_fim_do_mes: fomeNoFim,
   creche_ou_vo: crecheOuVo,

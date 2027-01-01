@@ -3,7 +3,7 @@ import { horizonte, RODAPE, type Ctx } from '../base.ts';
 import { posar, type Juntas, type Pose } from '../corpo.ts';
 import { figurante } from '../elenco.ts';
 import * as m from '../moveis.ts';
-import { trailer } from '../casa.ts';
+import { corNova, trailer } from '../casa.ts';
 import { objeto, sombra } from '../moveis.ts';
 import { Quadro } from '../quadro.ts';
 import { ROUPAS, type NomeRoupa } from '../roupas.ts';
@@ -135,11 +135,13 @@ export function sala(q: Quadro, e: Encenada, janela = 92): void {
   const { nivel, noite, semente } = e.ctx;
   if (e.ctx.trailer) return trailer(q, e.t, janela > 0);
   const cores: readonly (readonly [Parameters<typeof m.parede>[2], number, number, Parameters<typeof m.chao>[2], number, number, number])[] = [
-    ['descascada', 10, 11, 'cimento', 3, 2, 11], ['lisa', 20, 9, 'ladrilho', 5, 4, 9], ['lisa', 23, 22, 'ladrilho', 16, 15, 21], ['listra', 20, 9, 'tabua', 10, 11, 6], ['listra', 8, 9, 'tabua', 11, 12, 6],
+    ['descascada', 10, 11, 'cimento', 3, 2, 11], ['lisa', 20, 9, 'ladrilho', 5, 4, 9], ['lisa', 20, 9, 'ladrilho', 10, 11, 22], ['listra', 20, 9, 'tabua', 10, 11, 6], ['listra', 8, 9, 'tabua', 11, 12, 6],
     ['lisa', 20, 19, 'tabua', 10, 11, 6], ['lisa', 4, 3, 'marmore', 5, 6, 6], ['painel', 6, 5, 'marmore', 6, 9, 5], ['lisa', 6, 5, 'marmore', 8, 20, 5], ['painel', 16, 15, 'marmore', 6, 5, 19],
   ];
   const [tipo, c, s, piso, pc, ps, rodape] = cores[nivel] ?? cores[2]!;
-  m.parede(q, RODAPE, tipo, c, s); m.chao(q, RODAPE, piso, pc, ps);
+  if (e.ctx.pintada) m.parede(q, RODAPE, 'lisa', ...corNova(nivel)); else m.parede(q, RODAPE, tipo, c, s);
+  m.chao(q, RODAPE, piso, pc, ps);
+  if (nivel === 2 && !e.ctx.pintada) { q.ret(0, RODAPE - 34, q.w, 2, 22); q.ret(0, RODAPE - 32, q.w, 32, 23); }
   q.ret(0, RODAPE - 4, q.w, 4, rodape); q.ret(0, RODAPE - 1, q.w, 1, 1);
   const grande = nivel >= 5;
   if (janela) m.janela(q, janela, grande ? 30 : 48, grande ? 46 : 32, grande ? 56 : 30, noite ? 25 : 28, e.t, nivel === 0 ? 255 : nivel >= 9 ? 19 : 20, (o) => horizonte(o, e.t, semente, noite));

@@ -1,7 +1,7 @@
 [
   {
     "id": "etiqueta_real",
-    "peso": 23,
+    "encenada": true, "peso": 23,
     "idade": [4, 8],
     "condicoes": { "marcas": ["principe"] },
     "texto": "Aula de etiqueta no Palácio: garfo de peixe, reverência e como acenar sem mexer o cotovelo. Lá fora, o filho do jardineiro chuta uma bola contra o muro.",
@@ -12,7 +12,7 @@
         "resumo": "decorou a etiqueta do Palácio",
         "resultado": {
           "texto": "Aos sete, você sabia cumprimentar embaixador em quatro línguas. Aos oito, ainda não sabia andar de bicicleta.",
-          "efeitos": { "inteligencia": 3, "felicidade": -2, "eu.influencia": 2 }
+          "efeitos": { "inteligencia": 3, "felicidade": -2, "eu.influencia": 2, "agendar": [{ "evento": "o_garfo_do_jantar", "em": [4, 6] }] }
         }
       },
       {
@@ -20,7 +20,144 @@
         "resumo": "fugiu da aula de etiqueta para jogar bola com o filho do jardineiro",
         "resultado": {
           "texto": "Dois seguranças, um joelho ralado e o melhor dia da sua infância. A imprensa chamou de \"travessura real\".",
-          "efeitos": { "felicidade": 4, "saude": 1, "eu.fama": 3 }
+          "efeitos": { "felicidade": 4, "saude": 1, "eu.fama": 3, "agendar": [{ "evento": "o_gol_do_muro", "em": [3, 6] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_garfo_do_jantar",
+    "encenada": true, "apenasAgendado": true,
+    "texto": "Jantar de gala. O embaixador pegou o garfo errado. A mesa inteira fingiu que não viu, e ele viu que fingiram. Você conhece os cinco garfos pelo nome.",
+    "resumo": "viu o embaixador pegar o garfo errado",
+    "escolhas": [
+      {
+        "texto": "Pegar o garfo errado também",
+        "resumo": "pegou o garfo errado de propósito, para o embaixador não errar sem companhia",
+        "resultado": {
+          "texto": "{quem_reina} olhou, respirou e pegou o errado também. Em um minuto, a mesa inteira comia peixe com garfo de fruta. Um jornal chamou de novo protocolo.",
+          "efeitos": { "felicidade": 3, "eu.fama": 2, "eu.influencia": 2 }
+        }
+      },
+      {
+        "texto": "Cochichar qual é o certo",
+        "resumo": "cochichou ao embaixador qual era o garfo certo",
+        "resultado": {
+          "texto": "“O terceiro, de fora para dentro.” Ele agradeceu com os olhos. Um mês depois chegou um garfo de peixe numa moldura, com dedicatória.",
+          "efeitos": { "inteligencia": 2, "felicidade": 1, "eu.influencia": 3 }
+        }
+      }
+    ],
+    "trechos": {
+      "quem_reina": [
+        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
+        { "texto": "A anfitriã" }
+      ]
+    }
+  },
+  {
+    "id": "o_gol_do_muro",
+    "encenada": true, "apenasAgendado": true,
+    "texto": "O filho do jardineiro bateu no portão principal, de chuteira. Tem jogo no campinho, e falta um. O guarda perguntou o assunto da audiência.",
+    "resumo": "foi chamad{o|a} para completar o time do filho do jardineiro",
+    "escolhas": [
+      {
+        "texto": "Ir jogar no campinho",
+        "resumo": "jogou no campinho com o filho do jardineiro e levou uma canelada",
+        "resultado": {
+          "texto": "Você levou uma canelada que nenhum súdito teria coragem de dar e perdeu de quatro a um. Voltou no carro oficial, com barro até o teto.",
+          "efeitos": { "felicidade": 5, "saude": 1, "eu.fama": 1 }
+        }
+      },
+      {
+        "texto": "Trazer o jogo para o jardim",
+        "resumo": "levou o jogo para o jardim do Palácio, com o bisavô de trave",
+        "resultado": {
+          "texto": "Onze de cada lado no gramado da coroa, com a estátua do bisavô de trave. O bisavô defendeu duas.",
+          "efeitos": { "felicidade": 4, "eu.fama": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_carro_na_porta",
+    "encenada": true, "peso": 14,
+    "idade": [7, 12],
+    "condicoes": { "classe_origem": { "min": 4 } },
+    "texto": "O motorista para bem na porta da escola, de quepe, e dá a volta no carro para abrir a sua porta. O pátio inteiro parou de jogar bola para olhar.",
+    "resumo": "chegou à escola de carro com motorista",
+    "escolhas": [
+      {
+        "texto": "Pedir para descer na esquina",
+        "resumo": "passou a descer na esquina, para ninguém ver o carro",
+        "resultado": {
+          "texto": "Você andou o último quarteirão com a mochila nas costas. O motorista foi atrás, a dez por hora, para garantir.",
+          "efeitos": { "felicidade": 1, "saude": 1, "agendar": [{ "evento": "o_motorista_sem_quepe", "em": [2, 5] }] }
+        }
+      },
+      {
+        "texto": "Encher o carro de colegas",
+        "resumo": "encheu o carro do motorista de colegas",
+        "resultado": {
+          "texto": "Couberam nove num carro de cinco. O motorista contou na saída e contou de novo na chegada. Sobrou um tênis.",
+          "efeitos": { "felicidade": 4, "agendar": [{ "evento": "a_greve_do_onibus", "em": [2, 5] }] }
+        }
+      },
+      {
+        "texto": "Esperar que abram a porta",
+        "resumo": "esperou o motorista abrir a porta, com a escola inteira olhando",
+        "resultado": {
+          "texto": "A porta abriu, você desceu, e alguém bateu palma. Depois, todo mundo. Não era elogio.",
+          "efeitos": { "felicidade": -2, "eu.influencia": 1, "agendar": [{ "evento": "o_motorista_sem_quepe", "em": [2, 5] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_motorista_sem_quepe",
+    "encenada": true, "apenasAgendado": true,
+    "texto": "Último dia do motorista, que vai se aposentar. Ele parou uma esquina antes da escola, tirou o quepe e ficou olhando a rua. “Foi aqui que eu aprendi a andar devagar.”",
+    "resumo": "se despediu do motorista que {o|a} levava à escola",
+    "escolhas": [
+      {
+        "texto": "Ir na frente, com o quepe dele",
+        "resumo": "foi no banco da frente, de quepe, no último dia do motorista",
+        "resultado": {
+          "texto": "Ele deu três voltas no quarteirão, rápido, com o som alto. Foi a primeira vez que você ouviu a risada dele. O quepe ficou com você.",
+          "efeitos": { "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "Dar a volta e abrir a porta para ele",
+        "resumo": "abriu a porta do carro para o motorista, no último dia dele",
+        "resultado": {
+          "texto": "“O senhor tenha um excelente ditado.” Ele desceu, ajeitou a gravata e demorou para achar o lenço. Quarenta anos de serviço, e era a primeira porta.",
+          "efeitos": { "felicidade": 3, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_greve_do_onibus",
+    "encenada": true, "apenasAgendado": true,
+    "texto": "Greve de ônibus em dia de prova. Às seis e meia, a turma do carro lotado tocou a sua campainha. Uma colega trouxe um tênis, só o pé direito: guardou todos esses anos.",
+    "resumo": "abriu o portão para a turma em dia de greve",
+    "escolhas": [
+      {
+        "texto": "Chamar o motorista",
+        "resumo": "levou a turma inteira para a prova no carro da família",
+        "resultado": {
+          "texto": "Foram estudando geografia uns por cima dos outros. Passaram todos. O motorista também: já sabe a capital da Austrália.",
+          "efeitos": { "felicidade": 3, "inteligencia": 2 }
+        }
+      },
+      {
+        "texto": "Ir todo mundo a pé",
+        "resumo": "foi a pé com a turma para a prova, no dia da greve",
+        "resultado": {
+          "texto": "Quarenta minutos, quem errasse a capital pagava a pipoca. O motorista veio atrás, a pé, para devolver o outro pé do tênis.",
+          "efeitos": { "felicidade": 4, "saude": 1, "inteligencia": 1 }
         }
       }
     ]

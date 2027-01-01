@@ -162,10 +162,15 @@
     "verbo": "trabalhar",
     "rotulo": "ajudar em casa",
     "idade": [7, 13],
-    "texto": "Você [lavou a louça sem reclamar, o que assustou todo mundo|varreu o quintal|regou as plantas da vizinha por umas moedas]. {reacao}",
+    "texto": "{ajuda}. {reacao}",
     "resumo": "ajudou em casa",
     "trechos": {
+      "ajuda": [
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "Você [lavou a louça do jantar inteiro|lavou a louça da visita, com luva emprestada]" },
+        { "texto": "Você [lavou a louça sem reclamar, o que assustou todo mundo|varreu o quintal|regou as plantas da vizinha por umas moedas]" }
+      ],
       "reacao": [
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "A cozinheira e o copeiro assistiram sem respirar. [Faltou um prato.|No fim, lavaram tudo de novo, escondido.|O copeiro bateu palma e disfarçou.]" },
         { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} ficou desconfiada e grata, nessa ordem." },
         { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai} ficou desconfiado e grato, nessa ordem." },
         { "se": { "avo.vivo": true }, "texto": "A vó {avo} ficou desconfiada e grata, nessa ordem." },
@@ -873,7 +878,7 @@
         { "texto": "o que a madrinha deu escondido" }
       ]
     },
-    "efeitos": { "felicidade": -0.2, "qualidades": { "cofrinho": 1 } }
+    "efeitos": { "dinheiro": 40, "felicidade": -0.2, "qualidades": { "cofrinho": 1 } }
   },
   {
     "id": "guardar_dinheiro",

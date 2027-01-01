@@ -119,7 +119,7 @@ export const enem: Cenario = (q, e) => {
     return toques;
   }
   if (e.escolha === 2) {
-    galpao(q, t, 9 - (Math.floor(t / 14) % 7));
+    galpao(q, t, Math.max(1, 9 - Math.floor(t / 20)));
     const p = balanco(t, 2); const x = Math.round(78 + Math.cos(t / 9) * 22); const d = Math.sin(t / 9) >= 0 ? -1 : 1;
     const suado = { ...e.eu, roupa: alguem('diaria', e.eu.idade, e.eu.mulher, 'regata').roupa, tinta: [5, 4] as const };
     const j = gente(q, suado, { lado: d, tronco: d < 0 ? 8 : 4, pernas: [[24 * p, 0], [-24 * p, 0]], bracos: d < 0 ? [[-80, -96], [-84, -100]] : [[20 * p, 20], [-20 * p, 20]], rosto: { vira: 2 * d, expr: d < 0 ? 'foco' : 'sorriso' } }, x, 154);
@@ -263,14 +263,27 @@ export const namoro: Cenario = (q, e) => {
     return toques;
   }
   const amor = e.quem('amor') ?? alguem('primeiro encontro', e.eu.idade, !e.eu.mulher, 'social');
+  const diz = e.resultado ?? ''; const feira = /feira|pastel/.test(diz), pizza = /pizza/.test(diz), sorvete = /sorveteria/.test(diz);
+  if (feira) {
+    ceu(q, 104, t, false); q.ret(0, 104, q.w, 56, 4); for (let i = 0; i < 40; i++) q.ret((i * 47) % 200, 108 + ((i * 31) % 50), 4, 1, 3);
+    for (const [x, c, f] of [[6, 16, 19], [72, 26, 23], [138, 22, 16]] as const) { q.ret(x + 2, 74, 2, 42, 12); q.ret(x + 54, 74, 2, 42, 12); objeto(q, x, 64, 58, 13, (o) => { for (let i = 0; i < 58; i += 8) { o.ret(i, 0, 8, 10, (i >> 3) % 2 ? 6 : c); o.ret(i + 1, 10, 6, 3, (i >> 3) % 2 ? 6 : c); } }); objeto(q, x + 2, 98, 54, 18, (o) => { o.ret(0, 6, 54, 12, 11); o.ret(0, 11, 54, 1, 12); for (let i = 0; i < 8; i++) o.elipse(5 + i * 6, 4, 3, 3, i % 2 ? f : f === 16 ? 15 : f - 1); }); }
+  } else if (pizza || sorvete) {
+    parede(q, RODAPE, 'listra', sorvete ? 31 : 20, sorvete ? 6 : 9); chao(q, RODAPE, 'ladrilho', sorvete ? 6 : 10, sorvete ? 28 : 11); q.ret(0, RODAPE - 3, q.w, 3, 6);
+    objeto(q, 30, 60, 74, 22, (o) => { o.ret(0, 0, 74, 22, sorvete ? 26 : 16); o.ret(2, 2, 70, 18, sorvete ? 28 : 20); escrever(o, sorvete ? 7 : 11, 6, sorvete ? 'SORVETE' : 'RODÍZIO', sorvete ? 26 : 16, 2); });
+    if (sorvete) { const d = alguem('musico da sorveteria', 31, false, 'listrada'); gente(q, d, { bracos: [[-30, 50], [50, -30 + balanco(t, 1) * 20]], rosto: { expr: 'riso', fala: t % 6 < 3 } }, 160, 136, false, 8); objeto(q, 146, 112, 28, 10, (o) => { o.elipse(7, 5, 6, 4, 11); o.ret(12, 4, 16, 2, 12); o.elipse(7, 5, 2, 1, 0); }); }
+    else { const g = alguem('garcom do rodizio', 38, false, 'social'); const jg = gente(q, g, { lado: -1, bracos: [[-80, -130], [20, 30]], rosto: { vira: -2, expr: 'sorriso', fala: t % 8 < 4 } }, 164, 136, false, 8); objeto(q, jg.maos[0][0] - 13, jg.maos[0][1] - 5, 26, 6, (o) => { o.ret(0, 4, 26, 2, 4); o.ret(3, 0, 20, 4, 19); for (let i = 0; i < 4; i++) o.ret(5 + i * 5, 1, 2, 2, 16); }); }
+  } else {
   ceu(q, 110, t, true); for (const [x, c] of [[14, 16], [62, 27], [150, 24]] as const) casinha(q, x, 112, 36, 30, 25, c, true, 26);
-  q.ret(0, 110, q.w, 50, 2); for (let x = 0; x < 200; x += 20) q.ret(x, 128, 1, 32, 1); q.ret(0, 128, q.w, 1, 1);
-  for (let i = 0; i < 14; i++) { const x = 20 + i * 12; const y = 66 + Math.round(Math.sin((i / 13) * Math.PI) * 12); q.linha(x, y, x + 12, 66 + Math.round(Math.sin(((i + 1) / 13) * Math.PI) * 12), 1); q.elipse(x, y + 3, 2, 3, (i + (t >> 3)) % 3 ? 19 : 20); }
+    q.ret(0, 110, q.w, 50, 2); for (let x = 0; x < 200; x += 20) q.ret(x, 128, 1, 32, 1); q.ret(0, 128, q.w, 1, 1);
+    for (let i = 0; i < 14; i++) { const x = 20 + i * 12; const y = 66 + Math.round(Math.sin((i / 13) * Math.PI) * 12); q.linha(x, y, x + 12, 66 + Math.round(Math.sin(((i + 1) / 13) * Math.PI) * 12), 1); q.elipse(x, y + 3, 2, 3, (i + (t >> 3)) % 3 ? 19 : 20); }
+  }
   const ri = t % 36 < 22; const perto = Math.round(entre(t, 20, 60) * 5);
   const j = naCadeira(q, e.eu, 72 + perto, 148, { bracos: [[-30, 60], [50, 130]], rosto: { vira: 3, olha: 0, expr: ri ? 'riso' : 'sorriso' } });
   const ja = naCadeira(q, amor, 128 - perto, 148, { bracos: ri ? [[-60, -150], [30, -60]] : [[-50, -84], [30, -60]], maosNoRosto: ri, rosto: { vira: -3, expr: ri ? 'riso' : 'sorriso' } });
   objeto(q, 78, 128, 44, 26, (o) => { o.ret(0, 0, 44, 5, 16); for (let i = 0; i < 44; i += 8) o.ret(i, 0, 4, 5, 6); o.ret(20, 5, 4, 19, 3); o.ret(13, 24, 18, 2, 3); });
-  objeto(q, 88, 121, 24, 8, (o) => { o.ret(0, 6, 24, 2, 4); o.ret(2, 1, 9, 5, 19); o.ret(13, 1, 9, 5, 19); o.ret(2, 1, 9, 1, 10); o.ret(13, 1, 9, 1, 10); });
+  if (sorvete) for (const [x, c] of [[86, 31], [104, 13]] as const) objeto(q, x, 112, 9, 16, (o) => { o.elipse(4, 4, 4, 4, c); o.ret(1, 7, 7, 3, 28); o.ret(3, 10, 3, 4, 28); o.ret(1, 14, 7, 2, 28); });
+  else if (pizza) objeto(q, 82, 121, 36, 7, (o) => { o.ret(0, 5, 36, 2, 4); for (const i of [3, 20]) { o.ret(i, 1, 13, 4, 19); o.ret(i, 1, 2, 4, 10); o.ret(i + 4, 2, 2, 2, 16); o.ret(i + 9, 2, 2, 2, 16); } });
+  else objeto(q, 88, 121, 24, 8, (o) => { o.ret(0, 6, 24, 2, 4); o.ret(2, 1, 9, 5, 19); o.ret(13, 1, 9, 5, 19); o.ret(2, 1, 9, 1, 10); o.ret(13, 1, 9, 1, 10); });
   if (t > 24) { coracao(q, 100, 96 - ((t >> 1) % 8)); if (t > 40) coracao(q, 108, 104 - ((t >> 1) % 6), 31); }
   toques.push(toque('eu', 74, 148, j, 'E aí o cachorro comeu o convite. De verdade!'), toque('amor', 126, 148, ja, 'Conta de novo a parte do cachorro.'), { x: 86, y: 118, w: 28, h: 12, fala: 'Esfriou faz uma hora. Ninguém viu.' });
   return toques;

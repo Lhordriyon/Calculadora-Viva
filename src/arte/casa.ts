@@ -33,10 +33,13 @@ function goteira(q: Quadro, x: number, t: number): void {
   m.objeto(q, x - 7, RODAPE, 15, 13, (o) => { o.ret(0, 0, 15, 2, 28); o.ret(1, 2, 13, 11, 27); o.ret(11, 2, 2, 11, 26); });
 }
 
+/** A tinta do dia de pintar a sala: azul-claro, ou creme em quem já tinha a parede azul. */
+export const corNova = (nivel: number): [number, number] => (nivel === 3 ? [20, 9] : [28, 27]);
 export function casa(q: Quadro, x: Ctx): void {
   const falta = x.aperto === 2 && x.nivel <= 5;
   const aparelho: typeof aparelhoDaEpoca = (o, era, px, chao, k, w) => (falta ? vendida(o, px, chao, x.tvDePapel) : aparelhoDaEpoca(o, era, px, chao, k, w));
   const { t, semente, noite, nivel } = x;
+  const parede: typeof m.parede = (o, h, tipo, c, s) => (x.pintada ? m.parede(o, h, 'lisa', ...corNova(nivel)) : m.parede(o, h, tipo, c, s));
   const luz = x.ligado('luz', noite || nivel > 4);
   const ceu = noite ? 25 : 28;
   const ver = (o: Quadro): void => horizonte(o, t, semente, noite);
@@ -51,39 +54,39 @@ export function casa(q: Quadro, x: Ctx): void {
     tapete(q, 30, 25, 31, 50); luzDoTeto(q, x.era, 66, t, luz, 26);
   } else switch (nivel) {
     case 0:
-      m.parede(q, RODAPE, 'descascada', 10, 11); m.chao(q, RODAPE, 'cimento', 3, 2);
+      parede(q, RODAPE, 'descascada', 10, 11); m.chao(q, RODAPE, 'cimento', 3, 2);
       m.janela(q, 84, 46, 28, 26, ceu, t, 255, ver); m.colchao(q, 24, RODAPE + 14, 56); m.mesa(q, 128, RODAPE + 8, 30, 'cafe');
       m.objeto(q, 168, RODAPE - 6, 14, 14, (o) => { o.ret(0, 2, 14, 12, 26); o.ret(11, 2, 3, 12, 25); o.ret(0, 2, 14, 2, 28); });
       { const g = t % 14; if (g < 11) q.ret(174, 20 + g * 8, 1, 3, 28); else q.ret(172 + (g - 11), RODAPE - 6, 5 - (g - 11), 1, 28); }
       q.linha(30, 52, 74, 56, 0); for (const [i, k] of [[34, 16], [46, 27], [60, 19]] as const) { m.objeto(q, i, 54 + (i >> 4), 10, 13, (o) => { o.ret(0, 0, 10, 13, k); o.ret(8, 0, 2, 13, k - 1); }); }
       luzDoTeto(q, x.era, 104, t, luz, 28); break;
     case 1:
-      m.parede(q, RODAPE, 'lisa', 20, 9); m.chao(q, RODAPE, 'ladrilho', 5, 4); rodape(q, 9, 10);
+      parede(q, RODAPE, 'lisa', 20, 9); m.chao(q, RODAPE, 'ladrilho', 5, 4); rodape(q, 9, 10);
       m.janela(q, 82, 44, 34, 32, ceu, t, 23, ver); m.cama(q, 14, RODAPE + 14, 60, 27, 26); m.geladeira(q, 128, RODAPE + 6, 6, 5); m.fogao(q, 154, RODAPE + 6, t); m.quadroNaParede(q, 32, 58, 18, 14, 0);
       luzDoTeto(q, x.era, 112, t, luz, 30); break;
     case 2:
-      m.parede(q, RODAPE, 'lisa', 23, 22); m.chao(q, RODAPE, 'ladrilho', 16, 15); q.ret(0, RODAPE - 34, LARGURA, 2, 22); q.ret(0, RODAPE - 32, LARGURA, 32, 22); rodape(q, 21, 21);
+      /* creme em cima, a barra verde de tinta a óleo embaixo e o ladrilho de barro */ parede(q, RODAPE, 'lisa', 20, 9); m.chao(q, RODAPE, 'ladrilho', 10, 11); if (!x.pintada) { q.ret(0, RODAPE - 34, LARGURA, 2, 22); q.ret(0, RODAPE - 32, LARGURA, 32, 23); } rodape(q, 22, 21);
       m.janela(q, 78, 42, 36, 32, ceu, t, 20, verde); m.sofa(q, 24, RODAPE + 12, 62, 18, 16, 19); m.filtro(q, 118, RODAPE + 8); aparelho(q, x.era === 'telas' && nivel === 2 ? 'botoes' : x.era, 142, RODAPE + 10, tv); m.quadroNaParede(q, 26, 54, 20, 16, 2); m.quadroNaParede(q, 50, 58, 14, 12, 1);
       luzDoTeto(q, x.era, 128, t, luz, 26); break;
     case 3:
-      m.parede(q, RODAPE, 'lisa', 28, 27); m.chao(q, RODAPE, 'tabua', 10, 11); rodape(q, 6, 5);
+      parede(q, RODAPE, 'lisa', 28, 27); m.chao(q, RODAPE, 'tabua', 10, 11); rodape(q, 6, 5);
       m.janela(q, 80, 42, 40, 38, ceu, t, 6, ver); m.sofa(q, 22, RODAPE + 12, 66, 3, 2, 4); aparelho(q, x.era, 130, RODAPE + 8, tv, 32); m.planta(q, 100, RODAPE + 8, t, false); m.quadroNaParede(q, 34, 52, 22, 16, 1); luzDoTeto(q, x.era, 124, t, luz, 24); tapete(q, 19, 18, 20, 60); break;
     case 4:
-      m.parede(q, RODAPE, 'listra', 8, 9); m.chao(q, RODAPE, 'tabua', 11, 12); rodape(q, 6, 4);
+      parede(q, RODAPE, 'listra', 8, 9); m.chao(q, RODAPE, 'tabua', 11, 12); rodape(q, 6, 4);
       m.janela(q, 76, 40, 48, 42, ceu, t, 17, ver); m.quadroNaParede(q, 30, 48, 20, 16, 2); m.quadroNaParede(q, 34, 70, 14, 12, 0); m.estante(q, 156, RODAPE + 4, 30, 70, 7); aparelho(q, x.era, 126, RODAPE + 6, tv, 30); m.sofa(q, 26, RODAPE + 12, 74, 29, 21, 27); m.abajur(q, 10, RODAPE + 8, luz); m.planta(q, 100, RODAPE + 8, t); tapete(q, 16, 15, 17); break;
     case 5:
-      m.parede(q, RODAPE, 'lisa', 20, 19); m.chao(q, RODAPE, 'tabua', 10, 11); rodape(q, 6, 4);
+      parede(q, RODAPE, 'lisa', 20, 19); m.chao(q, RODAPE, 'tabua', 10, 11); rodape(q, 6, 4);
       m.janela(q, 66, 28, 70, 74, ceu, t, 23, verde); m.estante(q, 14, RODAPE + 4, 34, 72, 9); m.sofa(q, 138, RODAPE + 12, 56, 17, 16, 18); m.planta(q, 46, RODAPE + 10, t); m.quadroNaParede(q, 150, 48, 26, 20, 2); m.lustre(q, 100, t, luz); tapete(q, 22, 21, 23); break;
     case 6:
-      m.parede(q, RODAPE, 'lisa', 4, 3); m.chao(q, RODAPE, 'marmore', 5, 6);
+      parede(q, RODAPE, 'lisa', 4, 3); m.chao(q, RODAPE, 'marmore', 5, 6);
       m.janela(q, 26, 18, 148, 86, ceu, t, 255, ver); m.sofa(q, 20, RODAPE + 13, 86, 6, 4, 5); aparelho(q, x.era, 134, RODAPE + 10, tv, 44); m.planta(q, 108, RODAPE + 10, t); m.lustre(q, 60, t, luz); tapete(q, 1, 0, 2); break;
     case 7:
-      m.parede(q, RODAPE, 'painel', 6, 5); m.chao(q, RODAPE, 'marmore', 6, 9); m.escada(q, 134, RODAPE + 4); m.coluna(q, 6, RODAPE + 2); m.coluna(q, 112, RODAPE + 2);
+      parede(q, RODAPE, 'painel', 6, 5); m.chao(q, RODAPE, 'marmore', 6, 9); m.escada(q, 134, RODAPE + 4); m.coluna(q, 6, RODAPE + 2); m.coluna(q, 112, RODAPE + 2);
       m.lareira(q, 44, RODAPE + 4, t); m.quadroNaParede(q, 50, 30, 32, 26, 1); m.vaso(q, 96, RODAPE + 8, 27); m.lustre(q, 100, t, luz); tapete(q, 15, 1, 19); break;
     case 8:
-      m.parede(q, RODAPE, 'lisa', 6, 5); m.chao(q, RODAPE, 'marmore', 8, 20); m.janela(q, 30, 16, 140, 90, ceu, t, 255, mar); m.coluna(q, 8, RODAPE + 2); m.coluna(q, 176, RODAPE + 2); m.piano(q, 128, RODAPE + 14); m.sofa(q, 28, RODAPE + 13, 72, 6, 5, 28); m.planta(q, 104, RODAPE + 8, t); m.lustre(q, 100, t, luz); tapete(q, 29, 21, 28); break;
+      parede(q, RODAPE, 'lisa', 6, 5); m.chao(q, RODAPE, 'marmore', 8, 20); m.janela(q, 30, 16, 140, 90, ceu, t, 255, mar); m.coluna(q, 8, RODAPE + 2); m.coluna(q, 176, RODAPE + 2); m.piano(q, 128, RODAPE + 14); m.sofa(q, 28, RODAPE + 13, 72, 6, 5, 28); m.planta(q, 104, RODAPE + 8, t); m.lustre(q, 100, t, luz); tapete(q, 29, 21, 28); break;
     default:
-      m.parede(q, RODAPE, 'painel', 16, 15); m.chao(q, RODAPE, 'marmore', 6, 5); m.coluna(q, 4, RODAPE + 2, 6, true); m.coluna(q, 50, RODAPE + 2, 6, true); m.coluna(q, 134, RODAPE + 2, 6, true); m.coluna(q, 180, RODAPE + 2, 6, true);
+      parede(q, RODAPE, 'painel', 16, 15); m.chao(q, RODAPE, 'marmore', 6, 5); m.coluna(q, 4, RODAPE + 2, 6, true); m.coluna(q, 50, RODAPE + 2, 6, true); m.coluna(q, 134, RODAPE + 2, 6, true); m.coluna(q, 180, RODAPE + 2, 6, true);
       m.janela(q, 24, 34, 22, 62, ceu, t, 255, verde); m.janela(q, 154, 34, 22, 62, ceu, t, 255, verde); m.trono(q, 83, RODAPE + 8); m.lustre(q, 100, t, luz); m.vaso(q, 68, RODAPE + 8, 27); m.vaso(q, 120, RODAPE + 8, 27);
       for (let j = 0; j < 44; j++) { const w = 18 + j * 0.9; q.ret(Math.round(100 - w), RODAPE + 1 + j, Math.round(w * 2), 1, 16); q.ret(Math.round(100 - w), RODAPE + 1 + j, 3, 1, 19); q.ret(Math.round(100 + w - 3), RODAPE + 1 + j, 3, 1, 18); }
   }

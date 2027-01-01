@@ -101,6 +101,7 @@ function ItemDoLivro({ h, lida, nova, nomeDe, balanco, porque, capitulo, antiga,
             <summary>→ {h.escolha!.texto}</summary>
             <p>{h.texto}</p>
             <p class="resultado">{h.resultado}</p>
+            {porque && <p class="porque">Porque aos {porque.idade}, {porque.texto}.</p>}
           </details>
         ) : (
           <>
@@ -113,7 +114,8 @@ function ItemDoLivro({ h, lida, nova, nomeDe, balanco, porque, capitulo, antiga,
             <span class="etiqueta">capítulo</span> {capitulo.titulo}, {capitulo.de === capitulo.ate ? `aos ${capitulo.de}` : `dos ${capitulo.de} aos ${capitulo.ate}`}
           </p>
         )}
-        {porque && (
+        {/* Acabou de ser lido inteiro no cartão: aqui vai junto do texto, e não cortado no fim da linha. */}
+        {porque && !lida && (
           <p class="porque">
             Porque aos {porque.idade}, {porque.texto}.
           </p>

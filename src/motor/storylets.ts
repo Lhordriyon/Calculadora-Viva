@@ -316,7 +316,7 @@ export function aplicarStorylet(e: EstadoVida, c: Conteudo, escrito: Storylet, a
   const reg: Mudanca[] = [];
   const ef: ContextoEfeito = { origem: entrada.id, ator, reg, valores: { ...s.valores }, presencial: s.tipo === 'acao' && s.verbo !== 'familia' };
   const trechos = fixarTrechos(e, s.trechos, ator);
-  aplicarEfeitos(e, c, s.efeitos, ef);
+  aplicarEfeitos(e, c, pagaAFamilia(e, s), ef);
   const op: { ator: string | undefined; valores: Record<string, number> | undefined; trechos: Storylet['trechos']; apelidos: Record<string, string> | undefined; textos?: Record<string, string> } = {
     ator,
     valores: ef.valores,
@@ -650,6 +650,16 @@ const FALA_DO_EMPREGO = /emprego|demi[ts]|crachá|contas|carteira|larg|aposent|r
 /** A cena que encerra a carreira diz que encerrou: quem assumiu a fazenda deixava de ser especialista sem uma linha sobre isso. */
 function saindoDoEmprego(antes: string, eu: Entidade, texto: string): string {
   return antes === '' || (eu.t['carreira'] ?? '') !== '' || eu.t['cargo'] || eu.q['aposentado'] || FALA_DO_EMPREGO.test(texto) ? texto : `${texto} Para isso, você pediu as contas: já não é ${antes}.`;
+}
+
+/** O passeio de criança é a família que paga, não o cofrinho. */
+function pagaAFamilia(e: EstadoVida, s: Storylet): Storylet['efeitos'] {
+  const custo = s.efeitos?.dinheiro ?? 0;
+  if (s.tipo !== 'acao' || e.idade >= 14 || custo >= 0) return s.efeitos;
+  const quem = (['mae', 'pai', 'avo'] as const).find((p) => e.entidades[p]?.vivo && !e.entidades[p]!.q['ausente'] && (e.entidades[p]!.n['dinheiro'] ?? 0) + custo > 0);
+  if (!quem) return s.efeitos;
+  const { dinheiro: _, ...resto } = s.efeitos!;
+  return { ...resto, [`${quem}.dinheiro`]: custo } as Storylet['efeitos'];
 }
 
 /** O jogador responde à pendência: efeitos da escolha, teste, desfecho e entrada no livro. */

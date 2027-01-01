@@ -207,7 +207,8 @@ export function economiaDoAno(e: EstadoVida, reg: Mudanca[], pais: PaisNoBolso =
   const inflacao = pais.inflacao ?? (e.entidades['pais']?.n['inflacao'] ?? META_DE_INFLACAO) / 100;
 
   const dinheiroAntes = n['dinheiro'] ?? 0;
-  n['dinheiro'] = dinheiroAntes / (1 + inflacao);
+  // O cofrinho de quem é menor fica na poupança da casa, que acompanha os preços: o saldo não encolhe sozinho.
+  n['dinheiro'] = e.idade < 18 ? dinheiroAntes : dinheiroAntes / (1 + inflacao);
   const comida = dinheiroAntes - n['dinheiro'];
   fluxos.push({ campo: 'dinheiro', d: -comida, p: 'reavaliacao', r: 'inflacao' });
   // Cada classe investida rende o que o mercado do ano deu a ela (acima da inflação).

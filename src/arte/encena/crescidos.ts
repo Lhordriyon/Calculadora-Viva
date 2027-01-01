@@ -42,6 +42,14 @@ export const festaTema: Cenario = (q, e) => {
   if (e.quando === 'antes') {
     sala(q, e, 0);
     const qual = Math.floor(t / 14) % 3;
+    // A festa de quem pode: o mágico tira o coelho da cartola enquanto a piscina de bolinha enche.
+    if (/mágico/.test(e.texto ?? '')) {
+      const sai = Math.min(9, Math.max(0, (t % 40) - 10)); const mg = gente(q, alguem('magico da festa', 38, false, 'terno'), { bracos: [[-44, 60], [44, -60]], rosto: { vira: 1, olha: 1, expr: 'riso' } }, 38, 156); const cx = 38; const cy = mg.maos[0][1] + 1;
+      if (sai > 0) objeto(q, cx - 4, cy - 4 - sai, 9, sai + 5, (o) => { o.ret(0, 0, 3, 5, 31); o.ret(6, 0, 3, 5, 31); o.px(1, 2, 16); o.px(7, 2, 16); o.ret(0, 4, 9, 12, 31); o.px(2, 6, 0); o.px(6, 6, 0); o.ret(4, 8, 1, 1, 16); });
+      objeto(q, cx - 9, cy, 19, 13, (o) => { o.ret(0, 0, 19, 3, 3); o.ret(3, 3, 13, 10, 2); o.ret(3, 9, 13, 2, 16); });
+      toques.push(toque('', 38, 156, mg, 'Ele subiu no preço. O coelho, digo.'));
+      for (let i = 0; i < 46; i++) q.elipse(94 + ((i * 17) % 38), 148 - ((i * 7) % 13) - (Math.floor(t / 4 + i) % 9 === 0 ? 2 : 0), 3, 3, [16, 19, 27, 23, 31][i % 5]!); q.ret(90, 148, 46, 8, 27); q.ret(90, 148, 46, 2, 28);
+    }
     const jm = gente(q, mae, { lado: -1, bracos: [[-40, -60], [-54, -100]], rosto: { vira: -3, olha: 1, expr: t % 40 < 28 ? 'foco' : 'sorriso' } }, 146, 152);
     const [x, y] = jm.maos[1]; objeto(q, x - 9, y - 12, 15, 20, (o) => { o.ret(0, 0, 15, 20, 6); for (let i = 0; i < 5; i++) { o.moldura(2, 2 + i * 3, 2, 2, 3); o.ret(6, 3 + i * 3, 7 - (i % 3), 1, 26); } });
     const j = gente(q, eu, { bracos: [[-16, 30], [40, 165]], maosNoRosto: true, rosto: { vira: -1, olha: -1, expr: 'foco' } }, 74, 153);

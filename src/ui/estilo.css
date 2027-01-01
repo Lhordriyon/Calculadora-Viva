@@ -478,6 +478,11 @@ button {
 }
 
 /* O ano que trouxe um texto comprido cede um pouco de parede para ele caber. */
+/* Quem já paga as contas tem a linha da renda a mais: a cena cede, e a segunda fila de escolhas aparece inteira. */
+.cena.com-abas.de-adulto {
+  height: var(--cena, clamp(29dvh, 100dvh - 35em, 40dvh));
+}
+
 .cena.com-abas.com-leitura {
   height: var(--cena, clamp(29dvh, 100dvh - 32em, 40dvh));
 }
@@ -606,6 +611,12 @@ button {
   margin-left: auto;
 }
 
+.cena.com-evento .botoes-topo {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 44px;
+}
+
 .botoes-topo .icone {
   display: grid;
   place-items: center;
@@ -726,6 +737,13 @@ button {
   font-size: 14px;
   line-height: 1.3;
   pointer-events: none;
+}
+
+/* A notícia de casa: fica logo abaixo do nome e dos botões, e quem falou continua à vista. */
+.balao.noticia {
+  top: 54px;
+  bottom: auto !important;
+  padding: 3px 9px;
 }
 
 .titulo-nobre {

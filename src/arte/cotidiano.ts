@@ -169,11 +169,12 @@ const DA_ESCOLHA: readonly (readonly [string, Fazer, number, number])[] = [
 const COM_APARELHO: readonly Fazer[] = [celular, danca, telefona];
 const FORMAIS: readonly string[] = ['terno', 'blazer', 'linho', 'gala', 'policia', 'obra', 'mecanico', 'jaleco', 'toga', 'escolar'];
 
-function listaDa(idade: number): readonly Fazer[] {
+function listaDa(idade: number, rica = false): readonly Fazer[] {
   if (idade < 2) return [chocalho, engatinha];
   if (idade < 6) return [blocos, desenha, aviao];
   if (idade < 12) return [aviao, desenha, corda, livro, licao];
   if (idade < 18) return [celular, danca, licao, livro];
+  if (rica && idade < 60) return [cafe, telefona, jornal, danca];
   if (idade < 60) return [cafe, varre, telefona, jornal, dobra, rega];
   return [trico, cafe, rega, jornal, cochila];
 }
@@ -183,6 +184,7 @@ export type Rotina = (q: Quadro, a: Aparencia, x: number, y: number, t: number, 
 export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Aparencia }[]): Map<string, { faz: Rotina; ap: Aparencia }> {
   const usadas = new Set<Fazer>();
   const mapa = new Map<string, { faz: Rotina; ap: Aparencia }>();
+  const rica = vida.idade < 18 && (vida.entidades['eu']!.n['classe_origem'] ?? 0) >= 5;
   const q = vida.entidades['eu']!.q;
   // O rosto da casa: sem emprego ou com alguém a menos, ninguém sorri no seu canto.
   const pesado = vida.idade < 18 && Object.values(vida.entidades).some((p) => (['mae', 'pai'].includes(p.id) && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && vida.ano - p.q['desempregado'].ano < 2 && p.q['desempregado'].idade > 0) || (['mae', 'pai', 'avo', 'irmao'].includes(p.id) && p.vivo === false && p.morte !== undefined && vida.ano - p.morte < 1));
@@ -190,8 +192,8 @@ export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Apar
     const parado = id !== 'eu' && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18 && (vida.entidades[id]!.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA;
     const ap = pesado || (id === 'eu' && (vida.entidades['eu']!.n['felicidade'] ?? 50) < 35) ? { ...como, triste: true } : como;
     const daEscolha = id === 'eu' && vida.idade % 3 !== 1 ? DA_ESCOLHA.filter(([m, , de, ate]) => (q[m]?.v ?? 0) > 0 && vida.idade >= de && vida.idade <= ate).map((x) => x[1]) : [];
-    const lista = (daEscolha.length ? daEscolha : listaDa(ap.idade)).filter((f) => !usadas.has(f));
-    const todas = (lista.length ? lista : listaDa(ap.idade)).filter((f) => vida.ano > 1995 || !COM_APARELHO.includes(f));
+    const lista = (daEscolha.length ? daEscolha : listaDa(ap.idade, rica)).filter((f) => !usadas.has(f));
+    const todas = (lista.length ? lista : listaDa(ap.idade, rica)).filter((f) => vida.ano > 1995 || !COM_APARELHO.includes(f));
     const faz = parado && !usadas.has(classificados) ? classificados : todas[(vida.ano + Math.floor(sorte(`${id}${vida.semente}`, 'rotina') * 7)) % todas.length]!;
     usadas.add(faz);
     // Ninguém varre a sala de terno: em casa, a roupa é a de casa.

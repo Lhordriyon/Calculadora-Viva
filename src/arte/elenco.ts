@@ -182,7 +182,9 @@ export function deCasa(vida: EstadoVida): string[] {
     if (vivo('mae') && !(separados && comOPai)) lista.push('mae');
     if (vivo('pai') && (!separados || comOPai)) lista.push('pai');
     if (!lista.length && vivo('avo')) lista.push('avo');
-    for (const i of IRMAOS) if (vivo(i) && vida.ano - (e[i]!.nascimento ?? 0) < 22 && lista.length < 3) lista.push(i);
+    // Com muitos irmãos, a sala não cabe todos: a cada ano é outro que está nela.
+    const irmaos = IRMAOS.filter((i) => vivo(i) && vida.ano - (e[i]!.nascimento ?? 0) < 22);
+    for (let k = 0; k < irmaos.length && lista.length < (vivo('pet') ? 3 : 4); k++) lista.push(irmaos[(k + vida.idade) % irmaos.length]!);
   } else {
     if (vivo('amor') && (eu.q['casado'] || eu.q['mora_junto'] || eu.q['namoro'])) lista.push('amor');
     for (const f of FILHOS) if (vivo(f) && vida.ano - (e[f]!.nascimento ?? 0) < 21) lista.push(f);

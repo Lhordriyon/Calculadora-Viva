@@ -15,6 +15,8 @@ const PECAS: Readonly<Record<string, Peca>> = {
   'vacina_no_posto#0': papel(15, 19, (o) => { o.ret(0, 0, 15, 19, 23); o.ret(2, 3, 11, 5, 6); for (let i = 0; i < 6; i++) { o.ret(2 + (i % 3) * 4, 10 + (i > 2 ? 4 : 0), 3, 3, 6); o.px(3 + (i % 3) * 4, 11 + (i > 2 ? 4 : 0), 26); } }),
   'balde_da_pracinha#0': foto((o) => { o.ret(2, 11, 15, 4, 20); o.ret(6, 6, 7, 7, 9); o.ret(4, 9, 3, 4, 9); o.ret(12, 9, 3, 4, 9); o.ret(9, 3, 1, 3, 12); o.ret(10, 3, 3, 2, 16); }),
   'pre_escola#0': papel(19, 16, (o) => { o.elipse(8, 10, 5, 3, 24); o.elipse(14, 7, 3, 2, 24); o.px(15, 6, 0); for (const x of [4, 7, 10]) o.ret(x, 6, 2, 2, 16); o.ret(4, 13, 2, 2, 23); o.ret(10, 13, 2, 2, 23); }),
+  'o_garfo_do_jantar#1': { w: 15, h: 22, d: (o) => { o.ret(0, 0, 15, 22, 19); o.ret(2, 2, 11, 18, 6); o.ret(7, 9, 1, 9, 3); o.ret(5, 8, 5, 1, 3); for (const x of [5, 7, 9]) o.ret(x, 5, 1, 3, 3); } },
+  'o_motorista_sem_quepe#0': { w: 24, h: 9, d: (o) => { o.ret(2, 0, 20, 6, 2); o.ret(2, 3, 20, 2, 19); o.ret(0, 7, 24, 2, 1); o.ret(2, 6, 20, 1, 1); } },
   'festa_tema#0': papel(20, 18, (o) => { o.elipse(8, 11, 5, 3, 23); o.ret(11, 4, 3, 7, 23); o.ret(11, 3, 7, 3, 23); o.px(15, 4, 0); for (const x of [4, 7, 10]) o.ret(x, 7, 2, 2, 19); o.ret(4, 13, 2, 3, 22); o.ret(10, 13, 2, 3, 22); o.linha(3, 11, 0, 9, 23); }),
   'festa_tema#1': { w: 24, h: 13, d: (o) => { for (let x = 0; x < 24; x++) { const k = Math.round(x * 0.26); o.ret(x, k, 1, 13 - k * 2, x % 8 < 4 ? 16 : 6); } o.ret(0, 0, 2, 13, 12); } },
   'festa_tema#2': { w: 18, h: 20, d: (o) => { o.ret(5, 0, 8, 2, 19); for (let y = 2; y < 20; y++) { const k = 4 + Math.round(y * 0.28); o.ret(9 - k, y, k * 2, 1, 16); } o.elipse(9, 10, 3, 3, 19); o.ret(8, 8, 2, 5, 15); } },

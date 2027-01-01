@@ -154,8 +154,10 @@ export const birra: Cenario = (q, e) => {
     toques.push(toque('eu', 82, 151, j, 'Eu? Nada.'));
   } else {
     fila(q, t, true);
-    const guarda = alguem('guarda do mercado', 45, false, 'policia');
-    gente(q, guarda, { bracos: [[-95, -95], [10, 6]], rosto: { vira: -3, olha: 1, expr: 'foco' } }, 138, 140);
+    // ninguém viu: é a mãe que volta ao caixa e paga, e quem está no caixa só estende a mão
+    const caixa = alguem('moca do caixa', 27, true, 'polo');
+    const jc = gente(q, caixa, { lado: -1, bracos: [[-70, -84], [10, 6]], rosto: { vira: -2, olha: 1, expr: 'sorriso' } }, 142, 140); q.ret(jc.maos[0][0] - 7, jc.maos[0][1] - 3, 9, 5, 0); q.ret(jc.maos[0][0] - 6, jc.maos[0][1] - 2, 7, 3, 24);
+    toques.push(toque('', 142, 140, jc, 'Precisa de sacola? …De um paninho?'));
     const jm = gente(q, mae, { lado: -1, tronco: -16, bracos: [[-30, -50], [-40, -60]], rosto: { vira: -3, olha: 1, expr: 'susto' } }, 112, 142);
     toques.push(toque(papel, 112, 142, jm, 'Moço, eu pago. Eu pago os dois.'));
     const j = gente(q, eu, { pernas: [[-16, -10], [16, 10]], bracos: [[-34, -30], [34, 30]], rosto: { vira: 2, expr: 'vergonha' } }, 82, 151);

@@ -18,7 +18,7 @@ import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { pintar, pontosDaTela, semMovimento } from './pintar.ts';
 import { gravarRostos, rostos } from './rostos.ts';
 import { vibrar } from './vibrar.ts';
-import { elencoDe, encenadaDe } from './encenada.ts';
+import { comQuemVem, elencoDe, encenadaDe, naquelaIdade } from './encenada.ts';
 
 /** O tempo de um quadro da cena: oito por segundo. */
 const QUADRO_MS = 125;
@@ -42,7 +42,26 @@ const DE_PLANTAO: Partial<Record<NomeLugar, readonly (readonly [NomeRoupa, numbe
 };
 
 interface Figura { id: string; x: number; y: number; ap: Aparencia | null; nome: string; fase: number }
-interface Balao { x: number; y: number; nome: string; texto: string; chave: number }
+interface Balao { x: number; y: number; nome: string; texto: string; chave: number; fica?: boolean }
+
+/** A notícia de casa na boca de quem a viveu: sem ela, o pai aparecia lendo os classificados e ninguém tinha dito por quê. */
+const NOTICIAS: Record<string, string> = {
+  'regra:demitido': 'Perdi o emprego.', 'regra:faliu': 'Fechei o negócio.',
+  'regra:empregado': 'Arrumei trabalho!', 'regra:achou_trabalho': 'Arrumei trabalho!',
+  'regra:curou': 'Sarei! Podem parar com a sopa.',
+};
+function noticiaDeCasa(vida: EstadoVida, figuras: readonly Figura[]): { de: Figura; texto: string } | null {
+  if (vida.idade >= 18 || !vida.vivo) return null;
+  for (let i = vida.historico.length - 1; i >= 0; i--) {
+    const h = vida.historico[i]!;
+    if (h.idade < vida.idade) return null;
+    const bebe = h.ref === 'irmao_nasce' ? vida.entidades['irmao'] : undefined;
+    const texto = bebe ? `Nasceu ${bebe.nome}!` : NOTICIAS[h.ref ?? ''];
+    const de = texto ? figuras.find((f) => f.id === (bebe ? 'mae' : h.ator)) ?? (bebe ? figuras.find((f) => f.id === 'pai') : undefined) : undefined;
+    if (de && texto) return { de, texto };
+  }
+  return null;
+}
 
 /** O que a pessoa diz quando você toca nela: a lembrança que ela guarda de você, do livro, ou como ela está. */
 function fala(vida: EstadoVida, id: string, vez: number): string {
@@ -118,6 +137,11 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     let outros = p ? quemAparece(vida, p.texto, p.ator, p.fonte) : ali ? quemAparece(vida, ali.texto) : [];
     if (!p && !ali) outros = onde === 'rua' ? [...(['pet', 'amigo'] as const).filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false)] : emCasa || (aba === 'ano' && vida.idade < 18) ? deCasa(vida).slice(0, emCasa ? 4 : 2) : ['colega', 'chefe', 'gestor'].filter((x) => vida.entidades[x] && vida.entidades[x]!.vivo !== false).slice(0, 2);
     else if (!outros.length && emCasa) outros = deCasa(vida).slice(0, 2);
+    // Quem sarou vem contar em casa, mesmo sem morar nela: a avó do hospital não some da história.
+    if (emCasa && !p && !ali && vida.idade < 18) {
+      const sarou = vida.historico.findLast((h) => h.ref === 'regra:curou' && !h.calada && h.idade === vida.idade)?.ator;
+      if (sarou && !outros.includes(sarou) && vida.entidades[sarou]?.vivo !== false) outros = [sarou, ...outros].slice(0, 4);
+    }
     // O bebê nunca está só.
     if (vida.idade < 6 && !outros.some((x) => ['mae', 'pai', 'avo'].includes(x))) outros = [...deCasa(vida).filter((x) => x !== 'pet').slice(0, 1), ...outros].slice(0, 4);
     const pessoas = ['eu', ...outros.filter((x) => vida.entidades[x]?.tipo !== 'animal')];
@@ -133,7 +157,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const afazeres = useMemo(() => (onde === 'casa' && !p && !ali && vida.vivo ? rotinas(vida, figuras.flatMap((f) => (f.ap ? [{ id: f.id, ap: f.ap }] : []))) : null), [figuras]);
   const elenco = useMemo(() => {
     if (!cenario) return null;
-    return elencoDe(vida, p ? p.ator : ali?.ator);
+    return elencoDe(p ? comQuemVem(vida, conteudo) : naquelaIdade(vida, ali), p ? p.ator : ali?.ator);
   }, [vida, cenario]);
 
   // O que acabou de acontecer aparece em cima da cabeça: moedas, coração, nuvem.
@@ -154,7 +178,8 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const chave = `${vida.semente}:${onde}:${p?.instancia ?? ''}:${cenario && ali ? ali.id : ''}`;
   useEffect(() => {
     entrou.current = t.current;
-    setBalao(null);
+    const nova = onde === 'casa' && !p && !ali && comprida <= 80 ? noticiaDeCasa(vida, figuras) : null;
+    setBalao(nova ? { x: nova.de.x, y: altura(nova.de), nome: nova.de.nome, texto: nova.texto, chave: ++toques.current.vez, fica: true } : null);
   }, [chave, vida.idade]);
 
   useEffect(() => {
@@ -185,7 +210,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     if (cenario && elenco) {
       // Sem movimento, a cena fica no quadro que conta a história: o começo da pergunta, o fim da resposta.
       const passou = quieto ? (ali ? 60 : 3) : k - entrou.current;
-      partes.current = cenario(q, encenadaDe(vida, conteudo, elenco, passou, { quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, resultado: ali?.resultado }));
+      partes.current = cenario(q, encenadaDe(naquelaIdade(vida, ali), conteudo, elenco, passou, { quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, resultado: ali?.resultado }));
       mao.pontos = mao.pontos.filter((a) => k - a.t < 5);
       for (const a of mao.pontos) for (let i = 0; i < 6; i++) { const d = 2 + (k - a.t) * 3; q.px(Math.round(a.x + Math.cos((i * Math.PI) / 3) * d), Math.round(a.y + Math.sin((i * Math.PI) / 3) * d), i % 2 ? 20 : 6); }
       return pintar(el, q);
@@ -234,7 +259,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
     return () => clearInterval(relogio);
   }, [parada, quieto]);
   useEffect(() => {
-    if (!balao) return;
+    if (!balao || balao.fica) return;
     const fim = setTimeout(() => setBalao(null), 4200);
     return () => clearTimeout(fim);
   }, [balao]);
@@ -276,7 +301,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const meio = largura / 2;
   const noTrabalho = vida.idade < 18 ? 'Escola' : trabalho === 'faculdade' ? 'Estudo' : trabalho === 'prisao' ? 'Cela' : 'Trabalho';
   return (
-    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${comprida > 80 ? ` com-leitura${comprida > 110 ? ' longa' : ''}` : ''}` : ''}`} ref={caixa}>
+    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${vida.idade >= 18 ? ' de-adulto' : ''}${comprida > 80 ? ` com-leitura${comprida > 110 ? ' longa' : ''}` : ''}` : ''}`} ref={caixa}>
       <canvas
         ref={tela}
         class="desenho cena-tela"
@@ -287,7 +312,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
       />
       {children}
       {balao && (
-        <p class="balao" role="status" key={balao.chave} style={{ bottom: `calc(${(ALTURA - PES + balao.y + 4) * escala}px + ${p ? '0px' : '1.8em'})`, '--x': `${Math.max(12, Math.min(largura - 12, meio + (balao.x - LARGURA / 2) * escala))}px` }}>
+        <p class={`balao${balao.fica ? ' noticia' : ''}`} role="status" key={balao.chave} style={{ bottom: `calc(${(ALTURA - PES + balao.y + 4) * escala}px + ${p ? '0px' : '1.8em'})`, '--x': `${Math.max(12, Math.min(largura - 12, meio + (balao.x - LARGURA / 2) * escala))}px` }}>
           {balao.nome && <b>{balao.nome}: </b>}
           {balao.texto}
         </p>

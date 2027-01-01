@@ -27,6 +27,11 @@
         { "se": { "carreira": ["cuidador"] }, "texto": "Chamou a família de um senhor de noventa anos. Ele acha que quem precisa de cuidado é você, e em alguns dias tem razão." },
         { "texto": "Chamou um escritório: uma mesa sem janela, uma planilha que ninguém explica e a senha do café." }
       ],
+      "o_pedal": [
+        { "se": { "marcas": ["principe"] }, "texto": "Chuva na cara, bag térmica nas costas e um segurança de bicicleta atrás, com o dobro do fôlego e metade da vontade. O patrão é um algoritmo, e ele não faz reverência." },
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "Chuva na cara e uma bag térmica nas costas. A terceira entrega do dia foi na casa dos seus pais. {mensagem_de} deu cinco estrelas e não disse nada." },
+        { "texto": "Liberdade de horário, chuva na cara e uma bag térmica nas costas. O patrão é um algoritmo." }
+      ],
       "recado": [
         { "se": { "classe_origem": { "min": 4 } }, "texto": "[falei com um diretor, é só você dizer que sim|perguntaram no clube o que você faz, e eu mudei de assunto|o seu primo já está na segunda empresa, viu?]" },
         { "texto": "[já viu aquela vaga que eu te mandei?|a filha da vizinha arrumou emprego, viu?|tem vaga no mercado da esquina, hein]" }
@@ -56,7 +61,7 @@
         "texto": "Entregas por aplicativo",
         "resumo": "virou entregador{|a} de aplicativo",
         "resultado": {
-          "texto": "Liberdade de horário, chuva na cara e uma bag térmica nas costas. O patrão é um algoritmo.",
+          "texto": "{o_pedal}",
           "efeitos": {"emprego": "entregador",
             "renda": { "definir": 32000 },
             "felicidade": 1,

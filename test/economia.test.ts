@@ -24,9 +24,13 @@ describe('economia', () => {
     let rendeu = 0;
     let cresceu = 0;
     for (let i = 0; i < 200; i++) {
-      const e = pessoa(i, 10, { dinheiro: 10000, renda_fixa: 10000 });
+      // Aos 18 também entra o bico do ano: a inflação se confere na linha dela no livro.
+      const a = pessoa(i, 18, { dinheiro: 10000 });
+      const livro: Mudanca[] = [];
+      economiaDoAno(a, livro);
+      if (livro.some((m) => m.c === 'eu.dinheiro' && m.r === 'inflacao' && (m.d ?? 0) < 0)) encolheu++;
+      const e = pessoa(i, 10, { renda_fixa: 10000 });
       economiaDoAno(e, [], undefined, mercadoDoAno(e, c, 'normal', []));
-      if (e.entidades['eu']!.n['dinheiro']! < 10000) encolheu++;
       if (e.entidades['eu']!.n['renda_fixa']! > 10000) rendeu++;
       const d = pessoa(i, 10, { divida: 10000 });
       economiaDoAno(d, []);
@@ -35,6 +39,12 @@ describe('economia', () => {
     expect(encolheu).toBe(200);
     expect(rendeu).toBeGreaterThan(130);
     expect(cresceu).toBe(200);
+  });
+
+  it('o cofrinho de quem é menor acompanha os preços: o saldo não encolhe sozinho', () => {
+    const e = pessoa(1, 10, { dinheiro: 200 });
+    economiaDoAno(e, [], undefined, mercadoDoAno(e, c, 'normal', []));
+    expect(e.entidades['eu']!.n['dinheiro']).toBe(200);
   });
 
   it('adulto recebe a sobra do ano menos o padrão de vida, e cada parte vai para o livro com a contraparte', () => {

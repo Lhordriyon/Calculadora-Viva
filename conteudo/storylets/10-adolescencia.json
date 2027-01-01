@@ -438,6 +438,11 @@
     "texto": "Chegou o ENEM: dois domingos e uma redação sobre um tema que [ninguém previu|todo mundo previu errado|virou meme na mesma tarde].",
     "resumo": "fez o ENEM",
     "trechos": {
+      "a_diaria": [
+        { "se": { "marcas": ["principe"] }, "texto": "Enquanto a turma fazia a prova, você descarregava caminhão de boné, para ninguém reconhecer. O chapa reconheceu no segundo caixote e deu o lado pesado mesmo assim." },
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "Enquanto a turma fazia a prova, você descarregava caminhão para provar que conseguia. O motorista da família esperou na esquina, com o motor ligado e uma toalha." },
+        { "texto": "Enquanto a turma fazia a prova, você descarregava caminhão e recebia por diária. Os dois lados se acharam espertos." }
+      ],
       "geladeira": [
         { "se": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] }, "texto": "{mae} imprimiu o resultado e colou na geladeira." },
         { "se": { "mae.vivo": false }, "texto": "Você imprimiu o resultado e colou na geladeira, do lado da foto de {mae}." },
@@ -488,7 +493,7 @@
         "costume": "trabalho",
         "resumo": "trocou o ENEM por um trabalho de diária",
         "resultado": {
-          "texto": "Enquanto a turma fazia a prova, você descarregava caminhão e recebia por diária. Os dois lados se acharam espertos.",
+          "texto": "{a_diaria}",
           "efeitos": { "dinheiro": 1500, "felicidade": 1, "marcas": ["trabalhou_cedo"], "agendar": [{"evento": "a_lista_no_celular", "em": 1}] }
         }
       },

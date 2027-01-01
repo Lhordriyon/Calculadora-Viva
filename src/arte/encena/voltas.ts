@@ -1,3 +1,4 @@
+import { corNova } from '../casa.ts';
 import { arvore } from '../fora.ts';
 import { objeto } from '../moveis.ts';
 import { posar } from '../corpo.ts';
@@ -22,7 +23,7 @@ export const maoNaParede: Cenario = (q, e) => {
   const { t } = e;
   const { papel, ap: mae } = adulto(e, ['mae', 'avo', 'pai']);
   const toques: Toque[] = [];
-  const nova = 28;
+  const [nova] = corNova(e.ctx.nivel); e = { ...e, ctx: { ...e.ctx, pintada: false } };
   const pintada = (ate: number): void => { for (let x = 0; x < ate; x++) { const h = 20 + Math.round(sorte(Math.floor(x / 15), 'demao') * 9); q.ret(x, 0, 1, 110, nova); if (x >= ate - 3) q.ret(x, 0, 1, h + Math.round(sorte(x, 'borda') * 60) + 20, nova); } };
   const jornal = (): void => { for (const [x, y] of [[20, 120], [62, 128], [110, 122], [150, 131]] as const) { q.ret(x, y, 34, 11, 6); q.ret(x, y + 10, 34, 1, 4); for (let j = 2; j < 9; j += 2) q.ret(x + 3, y + j, 12, 1, 3); q.ret(x + 18, y + 2, 12, 6, 4); } for (const [x, y] of [[48, 130], [93, 126], [140, 128]] as const) q.ret(x, y, 3, 2, nova); };
   const lata = (x: number): void => objeto(q, x, 132, 16, 14, (o) => { o.ret(0, 0, 16, 14, 4); o.ret(0, 0, 16, 3, nova); o.ret(0, 5, 16, 5, 26); o.ret(3, 3, 2, 5, nova); });

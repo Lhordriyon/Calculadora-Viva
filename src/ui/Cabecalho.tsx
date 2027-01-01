@@ -182,7 +182,7 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
           {capitalizar(nomeDaFase.replace(/^Economia /, ''))}
         </span>}
         <span class="ano-pais">
-          {vida.ano}
+          {feita ? feita.ano : vida.ano}
           <span class="seta-pais" aria-hidden="true">
             ›
           </span>

@@ -12,7 +12,9 @@ import { alguem, sala, type Encenada } from './pecas.ts';
 export function balao(q: Quadro, cx: number, y: number, texto: string, cor = 0, k = 2, bico = 0): void {
   const w = larguraDe(texto, k) + 10;
   const h = 5 * k + 8;
-  const x = Math.round(Math.max(24, Math.min(176 - w, cx - w / 2)));
+  // No alto, à direita, ficam os botões: o balão para antes deles, e o bico se estica até quem fala.
+  const x = Math.round(Math.max(24, Math.min((y < 84 ? 134 : 176) - w, cx - w / 2)));
+  if (cx > x + w - 9) { bico = 1; cx = x + w - 9; }
   q.ret(x + 2, y, w - 4, h, 0); q.ret(x, y + 2, w, h - 4, 0); q.ret(x + 1, y + 1, w - 2, h - 2, 0);
   q.ret(x + 2, y + 1, w - 4, h - 2, 6); q.ret(x + 1, y + 2, w - 2, h - 4, 6);
   for (let i = 0; i < 6; i++) { q.ret(cx - 3 + (i >> 1) + bico * i, y + h - 1 + i, 7 - i, 1, 6); q.px(cx - 4 + (i >> 1) + bico * i, y + h - 1 + i, 0); q.px(cx + 4 - (i >> 1) + bico * i, y + h - 1 + i, 0); }
@@ -53,8 +55,8 @@ export function cozinha(q: Quadro, e: Encenada, panela = true): void {
 /** O quarto de quem cresce: a cama, a escrivaninha, os pôsteres da idade. */
 export function quarto(q: Quadro, e: Encenada, noite = false): void {
   const { nivel } = e.ctx;
-  const cor = [10, 20, 8, 23, 20, 8, 4, 6, 6, 20][nivel] ?? 8;
-  parede(q, RODAPE, nivel === 0 ? 'descascada' : 'listra', noite ? 25 : cor, noite ? 26 : [11, 9, 9, 24, 9, 9, 5, 5, 5, 9][nivel] ?? 9);
+  const cor = [10, 20, 8, 28, 20, 8, 4, 6, 6, 20][nivel] ?? 8;
+  parede(q, RODAPE, nivel === 0 ? 'descascada' : 'listra', noite ? 25 : cor, noite ? 26 : [11, 9, 9, 27, 9, 9, 5, 5, 5, 9][nivel] ?? 9);
   if (nivel > 0) q.ret(0, RODAPE - 24, q.w, 2, noite ? 26 : 6);
   chao(q, RODAPE, nivel <= 1 ? 'cimento' : 'tabua', noite ? 2 : nivel <= 1 ? 3 : 11, noite ? 1 : nivel <= 1 ? 2 : 12);
   q.ret(0, RODAPE - 3, q.w, 3, noite ? 2 : 6);
@@ -97,12 +99,12 @@ export function patio(q: Quadro, e: Encenada): void {
   if (rica) arvore(q, 176, 104, e.t, 'copa');
 }
 /** A pracinha com o tanque de areia. */
-export function pracinha(q: Quadro, t: number): void {
+export function pracinha(q: Quadro, t: number, brinquedo = true): void {
   ceu(q, 96, t, false, 'claro');
   casinha(q, 8, 94, 34, 20, 9, 16, false); casinha(q, 48, 94, 30, 28, 27, 16, false); casinha(q, 148, 94, 36, 17, 16, 15, false);
   q.ret(0, 92, q.w, 68, 23); for (let i = 0; i < 80; i++) q.ret(Math.floor(sorte(i, 'px') * 200), 95 + Math.floor(sorte(i, 'py') * 64), 1, 2, i % 3 ? 22 : 24);
   arvore(q, 104, 100, t, 'ipe');
-  objeto(q, 142, 74, 42, 42, (o) => { o.ret(28, 4, 3, 38, 16); o.ret(39, 4, 3, 38, 16); for (let j = 10; j < 40; j += 7) o.ret(28, j, 14, 2, 19); for (let i = 0; i < 27; i++) o.ret(i, 38 - Math.round(i * 1.25), 2, 4, i % 6 < 3 ? 27 : 26); });
+  if (brinquedo) objeto(q, 142, 74, 42, 42, (o) => { o.ret(28, 4, 3, 38, 16); o.ret(39, 4, 3, 38, 16); for (let j = 10; j < 40; j += 7) o.ret(28, j, 14, 2, 19); for (let i = 0; i < 27; i++) o.ret(i, 38 - Math.round(i * 1.25), 2, 4, i % 6 < 3 ? 27 : 26); });
   // a areia
   for (let j = 0; j < 42; j++) { const w = 84 - Math.abs(j - 21) * 0.7; q.ret(Math.round(96 - w), 116 + j, Math.round(w * 2), 1, j < 2 || j > 39 ? 12 : 20); }
   for (let i = 0; i < 60; i++) q.px(24 + Math.floor(sorte(i, 'ax') * 146), 120 + Math.floor(sorte(i, 'ay') * 34), i % 2 ? 9 : 8);
