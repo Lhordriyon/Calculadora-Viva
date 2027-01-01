@@ -21,7 +21,7 @@ import { migrarDividaSemContrato } from '../motor/dividas.ts';
 import { generoDoNome } from '../motor/empresa.ts';
 import { iniciarNumeros, migrarPais } from '../motor/pais.ts';
 import { FILHOS, ehFilho } from '../motor/constantes.ts';
-import { compactarVida, expandirVida } from './compacto.ts';
+import { compactarVida, deBlocos, emBlocos, expandirVida } from './compacto.ts';
 import { CHAVE_DA_OBSERVACAO } from './formato-da-observacao.ts';
 import { VERSAO_ESTADO } from '../motor/tipos.ts';
 import { novaMemoria } from '../motor/memoria.ts';
@@ -188,7 +188,14 @@ const EsquemaGravacao = z.object({
 /** A gravação que não abre (ou que é de outra vida) só tira o caminho não tomado: a vida e a memória seguem. */
 function lerGravacao(bruta: unknown): Gravacao | undefined {
   if (bruta === undefined) return undefined;
-  const g = EsquemaGravacao.safeParse(bruta);
+  let inteira = bruta;
+  try {
+    const comandos = (bruta as { comandos?: unknown } | null)?.comandos;
+    if (Array.isArray(comandos)) inteira = { ...(bruta as object), comandos: deBlocos(comandos) };
+  } catch {
+    return undefined;
+  }
+  const g = EsquemaGravacao.safeParse(inteira);
   if (!g.success) return undefined;
   const inicio = Vida.safeParse(g.data.inicio);
   const memoria = Memoria.safeParse(g.data.memoria);
@@ -293,7 +300,7 @@ function lerCasca(casca: z.infer<typeof EsquemaSave>, conteudo: Conteudo): Save 
 }
 
 export function escreverSave(save: Save): string {
-  return JSON.stringify({ versao: save.versao, vida: save.vida && compactarVida(save.vida), memoria: save.memoria, vidas: save.vidas, ...(save.gravacao ? { gravacao: save.gravacao } : {}) });
+  return JSON.stringify({ versao: save.versao, vida: save.vida && compactarVida(save.vida), memoria: save.memoria, vidas: save.vidas, ...(save.gravacao ? { gravacao: { ...save.gravacao, comandos: emBlocos('comandos', save.gravacao.comandos) } } : {}) });
 }
 
 /**

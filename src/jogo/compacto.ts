@@ -5,32 +5,75 @@
  * Save de antes, por extenso, passa direto.
  */
 import type { EstadoVida, Mudanca } from '../motor/tipos.ts';
+import { apertar, soltar } from './aperto.ts';
+
+/**
+ * O que só cresce pelo fim (o livro, os comandos da gravação) vai para o save em blocos apertados de tamanho fixo, e só
+ * o fim, ainda aberto, fica por extenso. O bloco fechado não muda mais, então o aperto dele é feito uma vez e guardado:
+ * gravar depois de cada toque custa o mesmo de antes.
+ */
+const BLOCO = 256;
+const MARCA = '1';
+interface Guardado {
+  cru: string;
+  apertado: string;
+}
+const guardados: Record<string, Guardado[]> = {};
+
+export function emBlocos(qual: string, lista: readonly unknown[]): unknown[] {
+  const memoria = (guardados[qual] ??= []);
+  const saida: unknown[] = [];
+  const fechados = Math.floor(lista.length / BLOCO);
+  for (let b = 0; b < fechados; b++) {
+    const cru = JSON.stringify(lista.slice(b * BLOCO, (b + 1) * BLOCO));
+    let g = memoria[b];
+    if (g?.cru !== cru) memoria[b] = g = { cru, apertado: MARCA + apertar(cru) };
+    saida.push(g.apertado);
+  }
+  memoria.length = fechados;
+  for (let i = fechados * BLOCO; i < lista.length; i++) saida.push(lista[i]);
+  return saida;
+}
+
+/** A lista de volta, inteira. O que não for bloco passa como veio (o save de antes não tinha blocos). */
+export function deBlocos(lista: readonly unknown[]): unknown[] {
+  if (!lista.some((x) => typeof x === 'string')) return lista as unknown[];
+  const saida: unknown[] = [];
+  for (const x of lista) {
+    if (typeof x !== 'string') saida.push(x);
+    else {
+      if (!x.startsWith(MARCA)) throw new Error('bloco de um formato desconhecido');
+      const itens: unknown = JSON.parse(soltar(x.slice(MARCA.length)));
+      if (!Array.isArray(itens)) throw new Error('bloco inválido');
+      for (const item of itens) saida.push(item);
+    }
+  }
+  return saida;
+}
 
 /** [caminho, variação, regra, contraparte, qualidade, texto]: nomes pelo lugar no dicionário (a partir de 1; 0 é "não tem"), sem os vazios do fim. */
 type Curta = (number | string | null)[];
 
 export function compactarVida(vida: EstadoVida): unknown {
-  // O nome mais usado ganha o número mais curto: num grupo de muitas empresas, a mesma conta aparece milhares de vezes.
-  const usos = new Map<string, number>();
-  const contar = (s: string | undefined): void => {
-    if (s !== undefined) usos.set(s, (usos.get(s) ?? 0) + 1);
-  };
-  for (const h of vida.historico)
-    for (const m of h.mudancas ?? []) {
-      contar(m.c);
-      contar(m.r);
-      contar(m.p);
+  // O número de cada nome é a ordem em que ele apareceu no livro: nunca muda, e o bloco já fechado continua igual.
+  const lugar = new Map<string, number>();
+  const nomes: string[] = [];
+  const de = (s: string | undefined): number => {
+    if (s === undefined) return 0;
+    let n = lugar.get(s);
+    if (n === undefined) {
+      nomes.push(s);
+      lugar.set(s, (n = nomes.length));
     }
-  const nomes = [...usos].sort((a, b) => b[1] - a[1]).map(([nome]) => nome);
-  const lugar = new Map(nomes.map((nome, i) => [nome, i + 1]));
-  const de = (s: string | undefined): number => (s === undefined ? 0 : lugar.get(s)!);
+    return n;
+  };
   const curta = (m: Mudanca): Curta => {
     const x: Curta = [de(m.c), m.d ?? null, de(m.r), de(m.p), m.q ?? 0, m.t ?? 0];
     while (x.length > 1 && (x.at(-1) === 0 || x.at(-1) === null) && !(x.length === 2 && x[1] === 0)) x.pop();
     return x;
   };
   const historico = vida.historico.map(({ mudancas, ...h }) => (mudancas ? { ...h, m: mudancas.map(curta) } : h));
-  return { ...vida, historico, nomes };
+  return { ...vida, historico: emBlocos('historico', historico), nomes };
 }
 
 const ehObjeto = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -38,7 +81,14 @@ const ehObjeto = (x: unknown): x is Record<string, unknown> => typeof x === 'obj
 /** A vida lida do texto, de volta à forma do motor. O que não couber fica como veio, e o esquema do save recusa. */
 export function expandirVida(vida: unknown): unknown {
   if (!ehObjeto(vida) || !Array.isArray(vida['nomes']) || !Array.isArray(vida['historico'])) return vida;
-  const { nomes, historico, ...resto } = vida as { nomes: unknown[]; historico: unknown[] };
+  const { nomes, historico: gravado, ...resto } = vida as { nomes: unknown[]; historico: unknown[] };
+  let historico: unknown[];
+  try {
+    historico = deBlocos(gravado);
+  } catch {
+    // O bloco estragado fica como veio: o esquema recusa a vida, e o jogo vai à cópia de segurança.
+    return vida;
+  }
   const longa = (x: unknown): unknown => {
     if (!Array.isArray(x)) return x;
     const [c, d, r, p, q, t] = x as unknown[];
