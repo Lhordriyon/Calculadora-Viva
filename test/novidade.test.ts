@@ -56,7 +56,9 @@ describe('a memória permanente do jogador', () => {
       for (const g of parecidasCom(c, id)) expect(memoria.lidas).toHaveProperty([g]);
     }
     // A recência enfraquece de vida em vida; o registro permanente, não.
-    expect(Object.keys(memoria.lidas!).length).toBeGreaterThan(Object.keys(memoria.recencia).length * 0.9);
+    // A recência conta a cena com cada pessoa ("cena#mae", "cena#pai"); o registro, a cena. Toda cena recente está nele.
+    for (const instancia of Object.keys(memoria.recencia)) expect(memoria.lidas).toHaveProperty([instancia.split('#')[0]!]);
+    expect(Object.keys(memoria.recencia).length).toBeGreaterThan(50);
   });
   it('a vida largada no meio também entra no registro, sem contar como vida terminada', () => {
     const { e } = jogar(c, 'primeira', 77, novaMemoria());
