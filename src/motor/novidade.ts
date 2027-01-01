@@ -8,6 +8,7 @@
  *   a uma cena já vista (sem contar nome, lugar e número).
  * - Hora boa: 60 minutos somados de situação nova. Repetição, relatório e menu valem zero.
  */
+import { entradaDe } from './campos.ts';
 import type { Conteudo } from './conteudo.ts';
 import type { Storylet } from './esquema.ts';
 import type { Entrada, EstadoVida, MemoriaJogador } from './tipos.ts';
@@ -182,7 +183,7 @@ function emJogo(s: Storylet): string {
 export function fichaDe(e: EstadoVida, c: Conteudo, h: Pick<Entrada, 'ref' | 'ator' | 'causas' | 'idade' | 'instancia'>): string {
   const id = h.ref ?? h.instancia?.split('#')[0] ?? '';
   const s = c.porId.get(id);
-  const antes = (h.causas ?? []).map((n) => e.historico[n]?.ref ?? '').filter(Boolean)[0] ?? '';
+  const antes = (h.causas ?? []).map((n) => entradaDe(e, n)?.ref ?? '').filter(Boolean)[0] ?? '';
   const eu = e.entidades['eu'];
   const quem = `${papelDe(h.ator)}|${antes}`;
   const jogo = s ? emJogo(s) : id;

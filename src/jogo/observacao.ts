@@ -185,7 +185,7 @@ export async function observarVidaQueAcabou(c: Conteudo, vida: EstadoVida, grava
         if (i % COMANDOS_POR_VEZ === COMANDOS_POR_VEZ - 1) await ceder();
       }
       const v = terminarObservacao(obs, estado);
-      const mesma = estado.historico.length === vida.historico.length && estado.historico.at(-1)?.id === vida.historico.at(-1)?.id && estado.idade === vida.idade;
+      const mesma = estado.proximoId === vida.proximoId && estado.historico.at(-1)?.id === vida.historico.at(-1)?.id && estado.idade === vida.idade;
       if (mesma) observada = v;
     }
     observada ??= observarPeloLivro(vida, c, rotulo);
