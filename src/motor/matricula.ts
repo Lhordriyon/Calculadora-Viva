@@ -72,7 +72,7 @@ export function operarMatricula(e: EstadoVida, op: OperacaoMatricula, reg: Mudan
     for (const p of familia) somar(e, reg, p.id, 'vinculo', -4);
     const quem = familia[0]?.nome;
     return {
-      texto: `Você trancou a matrícula ${anos < 1 ? 'antes de decorar o caminho da biblioteca' : `depois de ${anos === 1 ? 'um ano' : `${anos} anos`} de aula`} e não voltou. ${quem ? `${quem} perguntou se era só um semestre.` : 'Ninguém ligou para perguntar.'} Sobrou tempo, e o diploma ficou para outra pessoa.`,
+      texto: `Você trancou a matrícula ${anos < 1 ? 'antes de decorar o caminho da biblioteca' : `depois de ${anos === 1 ? 'um ano' : `${anos} anos`} de aula`} e não voltou. ${quem ? `${quem} perguntou se era só um semestre.` : 'Ninguém veio perguntar por quê.'} Sobrou tempo, e o diploma ficou para outra pessoa.`,
       resumo: 'largou a faculdade',
     };
   }
