@@ -3281,6 +3281,8 @@ button {
 .passos { display: flex; gap: 4px; margin-block: 8px; }
 .passos span { flex: 1 1 0; height: 8px; background: var(--borda); border-radius: var(--canto); }
 .passos span.feito,
+.imperio-colunas .barra i,
+.rivais .forca i,
 .fio > span { background: var(--destaque); }
 .fio { display: block; height: 4px; margin-top: 6px; background: var(--borda); border-radius: 2px; overflow: hidden; }
 .fio > span { display: block; height: 100%; }
@@ -3425,6 +3427,7 @@ button {
 
 /* O ouro de texto de quem não tem mais nada a pintar: uma regra só, para o ouro continuar raro na folha de estilo. */
 .agir .rumo .ico,
+.icone.do-topo,
 .cartao-evento.feito .escolhida {
   color: var(--destaque-forte);
 }
@@ -3655,10 +3658,6 @@ button {
 }
 
 /* O império (etapa 5): o painel desenhado em cima, e embaixo quem quer tirar e quem vai ficar. */
-.icone.do-topo {
-  color: var(--destaque-forte);
-}
-
 .imperio .painel-imperio {
   display: block;
   max-width: 100%;
@@ -3687,7 +3686,7 @@ button {
   padding: 8px 10px;
   background: var(--superficie);
   border: 1px solid var(--borda);
-  border-left: 4px solid var(--destaque);
+  border-left: 4px solid var(--texto);
 }
 
 .imperio-colunas li.perdeu {
@@ -3723,7 +3722,6 @@ button {
 .rivais .forca i {
   display: block;
   height: 100%;
-  background: var(--destaque);
 }
 
 .imperio-colunas li.perdeu .barra i,
