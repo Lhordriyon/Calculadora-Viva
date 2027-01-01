@@ -16,7 +16,7 @@ import { refDaPessoa } from './societario.ts';
 import { compromissosCom, anosDaMarca, comEstadoParado, entradaDe, idadeDe, ler, patrimonioTotal, temChefe } from './campos.ts';
 import { ESCOLHA_RECUSAR, ESCOLHA_SEGUIR, PROPOSTA, propostaDoGestor, textoDaProposta } from './diretoria.ts';
 import { aEmpresa, empresaDe, generoDoNome, nomeDaEmpresa } from './empresa.ts';
-import { GESTOR, NOTICIA_DE_DOENCA, RIVAL, SABER } from './regras.ts';
+import { GESTOR, NOTICIA_DE_DOENCA, RESERVA_QUE_SEGURA, RIVAL, SABER } from './regras.ts';
 import { apertoDoSetor } from './negocio.ts';
 import { apertoDaPessoa, corpoDaPessoa, epocaNoSetor, riscoDaEpidemia } from './mirmidones.ts';
 import { atende, causasDe } from './condicoes.ts';
@@ -545,8 +545,8 @@ export function regrasDosPersonagens(
             (reg, id) => {
               ganhar(e, reg, papel, 'desempregado', id);
               somar(e, reg, papel, 'renda', -(en.n['renda'] ?? 0) * 0.7);
-              // Para quem ainda é criança, a demissão de quem cria é uma cena da casa, com escolha, e não uma linha no rodapé.
-              if (!irmao && e.idade >= 4 && e.idade <= 15 && e.ano >= 1985 && !e.vistos['a_terca_em_casa'] && !e.agenda.some((a) => a.evento === 'a_terca_em_casa')) e.agenda.push({ evento: 'a_terca_em_casa', ano: e.ano, origem: id, ator: papel });
+              // Para quem ainda é criança, a demissão de quem cria é uma cena da casa, com escolha, e não uma linha no rodapé. Com reserva de sobra, a conta de luz não depende do brigadeiro.
+              if (!irmao && e.idade >= 6 && e.idade <= 15 && e.ano >= 1985 && (en.n['dinheiro'] ?? 0) < RESERVA_QUE_SEGURA && !e.vistos['a_terca_em_casa'] && !e.agenda.some((a) => a.evento === 'a_terca_em_casa')) e.agenda.push({ evento: 'a_terca_em_casa', ano: e.ano, origem: id, ator: papel });
             },
             { como_perdeu: comoPerdeu(e, papel, en, irmao) },
             pelaFase === null ? [] : [pelaFase],

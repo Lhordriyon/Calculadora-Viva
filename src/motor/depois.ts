@@ -18,6 +18,8 @@ type Escolha = NonNullable<Storylet['escolhas']>[number];
 /** Quantas vezes a cópia sorteia, para achar a faixa do que depende da sorte. */
 const VEZES = 8;
 const porMes = (v: number): string => formatarDinheiro(v / 12);
+/** "R$ 9,8 a 86 mil/mês": a faixa numa linha só, no botão que já diz o curso. */
+const curta = (a: string, b: string): string => (a.endsWith(' mil') && b.endsWith(' mil') ? `${a.slice(0, -4)} a ${b.replace(/^R\$\s/, '')}/mês` : `${a} a ${b}/mês`);
 
 function ensaiar(e: EstadoVida, c: Conteudo, blocos: Efeitos[], ator: string | undefined, vez: number, s: Storylet): EstadoVida {
   const copia: EstadoVida = { ...e, entidades: structuredClone(e.entidades), agenda: [...e.agenda], vistos: { ...e.vistos }, historico: [...e.historico], rng: { s: (e.rng.s + vez * 7919) | 0 } };
@@ -38,7 +40,7 @@ function doCurso(e: EstadoVida, c: Conteudo, curso: string, medicina: boolean): 
   const def = defCarreira(c, medicina ? 'medico' : quais.find((x) => x !== 'medico'));
   if (!def) return undefined;
   const indice = indiceDeSalarios(e);
-  return `${medicina ? 6 : (ANOS_DO_CURSO[curso] ?? 4)} anos. ${daProfissao(e, def, salarioDoCargo(def, 0) * indice, salarioDoCargo(def, def.cargos.length - 1) * indice)}`;
+  return `${medicina ? 6 : (ANOS_DO_CURSO[curso] ?? 4)} anos · ${curta(porMes(salarioDoCargo(def, 0) * indice), porMes(salarioDoCargo(def, def.cargos.length - 1) * indice))}`;
 }
 
 function daProfissao(e: EstadoVida, def: DefCarreira, comeca: number, chega: number): string {

@@ -315,7 +315,7 @@
         "resumo": "coçou a catapora escondido", "costume": "crianca",
         "resultado": {
           "texto": "Ficou uma cicatriz na testa, em formato de bolinha. Você ainda olha para ela no espelho.",
-          "efeitos": { "aparencia": -2, "felicidade": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_catapora_da_turma", "em": [3, 4] }], "aparencia": -2, "felicidade": 1 }
         }
       },
       {
@@ -323,7 +323,7 @@
         "resumo": "aguentou a catapora sem coçar", "costume": "crianca",
         "resultado": {
           "texto": "Luva de meia, desenho animado e muita força de vontade. Saiu sem nenhuma marca.",
-          "efeitos": { "saude": 1, "felicidade": -1 }
+          "efeitos": { "agendar": [{ "evento": "a_catapora_da_turma", "em": [3, 4] }], "saude": 1, "felicidade": -1 }
         }
       }
     ]

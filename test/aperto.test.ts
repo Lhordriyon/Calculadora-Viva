@@ -40,11 +40,14 @@ describe('o save magro: o livro apertado sem perder nada', () => {
     const lista = Array.from({ length: 700 }, (_, i) => ({ id: i, texto: `linha ${i % 7}` }));
     const antes = emBlocos('teste', lista.slice(0, 600));
     const depois = emBlocos('teste', lista);
-    expect(antes.filter((x) => typeof x === 'string')).toHaveLength(2);
-    expect(depois.slice(0, 2)).toEqual(antes.slice(0, 2));
-    expect(depois).toHaveLength(2 + 700 - 512);
+    expect(antes.filter((x) => typeof x === 'string')).toHaveLength(4);
+    expect(depois.slice(0, 4)).toEqual(antes.slice(0, 4));
+    expect(depois).toHaveLength(5 + 700 - 640);
     expect(deBlocos(depois)).toEqual(lista);
     expect(deBlocos(lista)).toBe(lista);
+    // O save de antes tinha blocos maiores: abre igual.
+    const grande = JSON.stringify(lista.slice(0, 256));
+    expect(deBlocos(['1' + apertar(grande), '1' + apertar(JSON.stringify(lista.slice(256, 512)), grande), ...lista.slice(512)])).toEqual(lista);
   });
   it('a vida gravada no formato novo é a mesma, pesa menos, e o save de antes continua abrindo', () => {
     const { e } = jogar(c, 'arriscada', 31, undefined);

@@ -92,7 +92,10 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const trabalho = ondeTrabalha(vida);
   // O ano sem história, na infância, abre onde ele aconteceu: a rua do futebol, a praia das férias, o pátio da escola.
   const linha = vida.idade < 18 ? vida.historico.at(-1) : undefined;
-  const comprida = linha !== undefined && linha.idade === vida.idade && !('escolha' in linha && linha.escolha) && linha.texto.length > 90;
+  const cidade = vida.entidades['lugar']?.nome;
+  // O texto do ano pede espaço: a cena cede altura para ele aparecer inteiro.
+  const doTexto = vida.idade < 18 ? vida.historico.slice(-6).filter((x) => x.idade === vida.idade && x.texto).at(-1) : undefined;
+  const comprida = doTexto && !doTexto.escolha ? doTexto.texto.length : 0;
   const doAno: Onde | undefined = linha && linha.tipo === 'linha' && linha.idade === vida.idade ? ondeAcontece(vida, linha.texto, '') : undefined;
   const fora = doAno && ['arraial', 'praia', 'festa', 'estadio', 'palco', 'roca', 'loja', 'hospital'].includes(doAno) ? doAno : undefined;
   useEffect(() => setAba(daRua || doAno === 'rua' ? 'rua' : doAno === 'escola' && trabalho === 'escola' ? 'trabalho' : fora ? 'ano' : 'casa'), [daRua, doAno, fora, trabalho, vida.idade, vida.semente]);
@@ -282,7 +285,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const meio = largura / 2;
   const noTrabalho = vida.idade < 18 ? 'Escola' : trabalho === 'faculdade' ? 'Estudo' : trabalho === 'prisao' ? 'Cela' : 'Trabalho';
   return (
-    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${comprida ? ' com-leitura' : ''}` : ''}`} ref={caixa}>
+    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${comprida > 80 ? ` com-leitura${comprida > 110 ? ' longa' : ''}` : ''}` : ''}`} ref={caixa}>
       <canvas
         ref={tela}
         class="desenho cena-tela"
@@ -302,7 +305,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
         <div class="abas-da-cena" role="group" aria-label="Onde olhar">
           {([...(fora ? ['ano' as const] : []), 'casa', 'rua', ...(trabalho && !fora ? ['trabalho' as const] : [])] as const).map((a) => (
             <button type="button" key={a} aria-pressed={aba === a || (a === 'casa' && aba === 'trabalho' && !trabalho)} onClick={() => setAba(a)}>
-              <span>{a === 'ano' ? NOME_DO_ANO[fora!] : a === 'casa' ? 'Casa' : a === 'rua' ? (vida.entidades['lugar']?.nome ?? 'Rua') : noTrabalho}</span>
+              <span>{a === 'ano' ? NOME_DO_ANO[fora!] : a === 'casa' ? 'Casa' : a === 'rua' ? (cidade && (cidade.length < 10 || !(trabalho || fora)) ? cidade : 'Cidade') : noTrabalho}</span>
             </button>
           ))}
         </div>

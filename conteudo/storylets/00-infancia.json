@@ -206,6 +206,10 @@
         { "se": { "classe_origem": { "min": 2 } }, "texto": "escolinha do bairro" },
         { "texto": "escola municipal, com fila no portão" }
       ],
+      "enxoval": [
+        { "se": { "classe_origem": { "min": 3 } }, "texto": "[lancheira térmica com três andares|mochila de rodinha que acende|sapato novo que ainda apita]" },
+        { "texto": "[mochila maior que você|uniforme dois números acima|lancheira nova em folha]" }
+      ],
       "encontro": [
         { "se": { "marcas": ["amigo_de_infancia"] }, "texto": "Na carteira do lado, {amigo}, {amigo:o mesmo|a mesma} do balde da pracinha," },
         { "se": { "marcas": ["pre_escola"] }, "texto": "Na carteira do lado, {amigo}, da sua turma da pré-escola," },
@@ -215,12 +219,12 @@
       "laco": [
         {
           "se": { "marcaHa": [{ "marca": "amigo_de_infancia", "min": 1 }] },
-          "texto": "No recreio, a parceria do balde virou um aperto de mão secreto de sete passos. {amigo} continua {amigo:seu melhor amigo|sua melhor amiga}."
+          "texto": "No recreio, a parceria do balde virou um aperto de mão secreto [de sete passos|com um giro no fim|que termina em queda]. {amigo} continua {amigo:seu melhor amigo|sua melhor amiga}."
         },
-        { "texto": "No recreio vocês já tinham um aperto de mão secreto. {amigo} virou {amigo:seu melhor amigo|sua melhor amiga}." }
+        { "texto": "[No recreio vocês já tinham um aperto de mão secreto|O aperto de mão secreto ficou pronto antes do sinal|Vocês levaram o recreio inteiro para combinar um aperto de mão]. {amigo} virou {amigo:seu melhor amigo|sua melhor amiga}." }
       ]
     },
-    "texto": "Primeiro dia na {escola}, [mochila maior que você|uniforme dois números acima|lancheira nova em folha]. {encontro} oferece metade do biscoito recheado. A metade com mais recheio.",
+    "texto": "Primeiro dia na {escola}, {enxoval}. {encontro} oferece metade do biscoito recheado. A metade com mais recheio.",
     "resumo": "sentou ao lado de {amigo} no primeiro dia de escola",
     "escolhas": [
       {
@@ -236,7 +240,7 @@
         "resumo": "recusou o biscoito de {amigo} no primeiro dia de aula", "costume": "crianca",
         "resultado": {
           "texto": "Você comeu seu lanche sozinh{o|a}, com dignidade. {amigo} fez amizade com a turma do fundão.",
-          "efeitos": { "felicidade": -2 }
+          "efeitos": { "agendar": [{ "evento": "o_banco_do_recreio", "em": [2, 4] }], "felicidade": -2 }
         }
       }
     ]
@@ -386,7 +390,7 @@
         "resumo": "trocou o esporte pela tela do celular",
         "resultado": {
           "texto": "Você subiu de nível em quatro jogos e desceu em fôlego na vida real.",
-          "efeitos": { "felicidade": 5, "saude": -2, "marcas": ["sedentario"] }
+          "efeitos": { "agendar": [{ "evento": "o_onibus_da_escola", "em": [2, 4] }], "felicidade": 5, "saude": -2, "marcas": ["sedentario"] }
         }
       },
       {
@@ -497,7 +501,7 @@
         "resumo": "chamou a professora em vez de entrar na briga", "costume": "crianca",
         "resultado": {
           "texto": "A professora resolveu. {amigo} achou justo, mas esperava um pouco mais de você.",
-          "efeitos": { "inteligencia": 1 }
+          "efeitos": { "agendar": [{ "evento": "os_oculos_sem_lente", "em": [1, 3] }], "inteligencia": 1 }
         }
       },
       {
@@ -507,12 +511,12 @@
         "teste": { "chance": 0.5 },
         "sucesso": {
           "texto": "Você falou tão alto que a inspetora apareceu e os garotos sumiram. {amigo} nunca esqueceu.",
-          "efeitos": { "felicidade": 4, "marcas": ["leal"] }
+          "efeitos": { "agendar": [{ "evento": "os_oculos_sem_lente", "em": [1, 3] }], "felicidade": 4, "marcas": ["leal"] }
         },
         "fracasso": {
           "texto": "Você levou um empurrão e ralou o joelho. {amigo} dividiu o lanche com você por um mês.",
           "resumo": "apanhou no recreio defendendo {amigo}",
-          "efeitos": { "saude": -3, "felicidade": 2, "marcas": ["leal"] }
+          "efeitos": { "agendar": [{ "evento": "os_oculos_sem_lente", "em": [1, 3] }], "saude": -3, "felicidade": 2, "marcas": ["leal"] }
         }
       },
       {
@@ -732,6 +736,154 @@
             "felicidade": 4,
             "ator.vinculo": 6
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_banco_do_recreio",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "Chegou gente nova na turma. No recreio, come no banco do canto, olhando para dentro da lancheira. Você conhece aquele banco. Ele já foi seu.",
+    "resumo": "viu outra criança no banco em que comeu sozinh{o|a}",
+    "escolhas": [
+      {
+        "texto": "Oferecer metade do seu",
+        "costume": "presente",
+        "resumo": "dividiu o lanche com quem chegou",
+        "resultado": {
+          "texto": "“Eu trouxe o meu.” Você já tinha dito essa frase, e sabia o que ela queria dizer. Sentou do mesmo jeito. No fim, misturaram os dois lanches e ninguém soube de quem era o quê.",
+          "efeitos": { "felicidade": 4 }
+        }
+      },
+      {
+        "texto": "Sentar perto, sem falar nada",
+        "costume": "calado",
+        "resumo": "sentou ao lado de quem chegou, sem falar",
+        "resultado": {
+          "texto": "Vocês comeram olhando para a frente, como dois velhos na praça. No dia seguinte, havia um lugar guardado, com uma mochila em cima. Nem uma palavra.",
+          "efeitos": { "felicidade": 3, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Passar reto",
+        "costume": "ausente",
+        "resumo": "passou reto pelo banco do recreio",
+        "resultado": {
+          "texto": "Você foi até o bebedouro e voltou. Foi de novo. O sinal tocou antes de você decidir, e o banco foi com você para casa.",
+          "efeitos": { "felicidade": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_catapora_da_turma",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "A carteira do lado amanheceu cheia de bolinhas. A turma inteira recuou três passos. Você, não: já teve, e não pega de novo.",
+    "resumo": "ficou perto do colega com catapora",
+    "escolhas": [
+      {
+        "texto": "Ensinar o truque da luva de meia",
+        "costume": "presente",
+        "resumo": "ensinou o truque da luva de meia",
+        "resultado": {
+          "texto": "Meia na mão, desenho animado e muita força de vontade. Você falou como quem voltou da guerra. Chamaram você para dar a mesma palestra em outras duas turmas.",
+          "efeitos": { "felicidade": 3, "inteligencia": 1 }
+        }
+      },
+      {
+        "texto": "Ligar os pontos com canetinha",
+        "costume": "risco",
+        "resumo": "ligou as bolinhas do colega com canetinha",
+        "resultado": {
+          "texto": "Deu uma girafa. Ninguém mais coçou, para não estragar o desenho. A mãe adorou a girafa e não adorou a canetinha, que era permanente.",
+          "efeitos": { "felicidade": 5 }
+        }
+      },
+      {
+        "texto": "Recuar três passos também",
+        "costume": "ausente",
+        "resumo": "recuou junto com a turma",
+        "resultado": {
+          "texto": "Não pegava, mas ninguém precisava saber. Da porta, você viu a criança guardar o estojo sozinha, lápis por lápis.",
+          "efeitos": { "felicidade": -2, "inteligencia": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_onibus_da_escola",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "texto": "O ônibus da escola saiu sem você. Você correu meio quarteirão e perdeu para ele, para uma senhora de sacola e para um cachorro que mancava.",
+    "resumo": "perdeu o ônibus da escola na corrida",
+    "escolhas": [
+      {
+        "texto": "Correr até o próximo ponto",
+        "costume": "firme",
+        "resumo": "correu atrás do ônibus até o outro ponto",
+        "resultado": {
+          "texto": "Você chegou junto com ele, sem ar, com um tênis na mão. O motorista abriu a porta e bateu palma. O ônibus inteiro bateu junto.",
+          "efeitos": { "saude": 2, "felicidade": 1 }
+        }
+      },
+      {
+        "texto": "Ir a pé com o cachorro",
+        "costume": "rua",
+        "resumo": "foi a pé para a escola com um cachorro",
+        "resultado": {
+          "texto": "Quarenta minutos, um cachorro e três nomes para ele. Ele ficou no portão, com cara de quem volta na sexta. Voltou na sexta.",
+          "efeitos": { "felicidade": 4, "saude": 1 }
+        }
+      },
+      {
+        "texto": "Inventar uma história para a professora",
+        "resumo": "disse que o ônibus tinha pegado fogo",
+        "resultado": {
+          "texto": "Você disse que o ônibus pegou fogo. O motorista estava na porta da sala, com o seu casaco na mão. A professora deu nota pela redação.",
+          "efeitos": { "inteligencia": 2, "felicidade": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "os_oculos_sem_lente",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": { "amigo.vivo": true },
+    "texto": "{amigo} apareceu no portão com dois óculos. Um é {amigo:dele|dela}. O outro, sem lente nenhuma, é para você. “Agora eles vão ter que zoar os dois.”",
+    "resumo": "ganhou de {amigo} uns óculos sem lente",
+    "escolhas": [
+      {
+        "texto": "Usar o dia inteiro",
+        "costume": "presente",
+        "resumo": "usou o dia inteiro os óculos sem lente",
+        "resultado": {
+          "texto": "Até a quinta aula, metade da turma tinha óculos sem lente. A professora pediu os seus emprestados para dar a chamada.",
+          "efeitos": { "felicidade": 4, "amigo.vinculo": 4 }
+        }
+      },
+      {
+        "texto": "Sair assim na foto da turma",
+        "costume": "risco",
+        "resumo": "saiu de óculos sem lente na foto da turma",
+        "resultado": {
+          "texto": "Na foto, vocês dois estão no meio, sérios, com o dedo no nariz dos óculos. O fotógrafo pediu uma foto sem graça. “Essa é a sem graça”, {amigo} disse.",
+          "efeitos": { "felicidade": 3, "aparencia": 1, "amigo.vinculo": 5 }
+        }
+      },
+      {
+        "texto": "Agradecer e guardar",
+        "costume": "cauteloso",
+        "resumo": "guardou os óculos que {amigo} deu",
+        "resultado": {
+          "texto": "Você agradeceu e guardou no estojo. {amigo} disse que tudo bem, e empurrou os {amigo:dele|dela} no nariz, bem devagar.",
+          "efeitos": { "felicidade": -1, "inteligencia": 1, "amigo.vinculo": -4 }
         }
       }
     ]

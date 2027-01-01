@@ -1165,3 +1165,6 @@ export const VIVE_DE_RENDA = 5_000_000;
 
 /** A idade em que o noticiário do país entra na história de quem joga (antes dela, a notícia fica no livro e não na tela). */
 export const IDADE_DO_NOTICIARIO = 13;
+
+/** O guardado com que a demissão de quem cria não aperta a casa: acima disso, não vira cena de aperto. */
+export const RESERVA_QUE_SEGURA = 300_000;

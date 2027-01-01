@@ -381,7 +381,7 @@
         },
         "fracasso": {
           "texto": "{mae} disse não, e o assunto morreu ali, junto com o seu sábado.",
-          "efeitos": { "felicidade": -2, "ator.vinculo": -2 }
+          "efeitos": { "agendar": [{ "evento": "a_festa_na_sala", "em": 1 }], "felicidade": -2, "ator.vinculo": -2 }
         }
       },
       {
@@ -390,7 +390,7 @@
         "resumo": "ficou em casa no sábado da festa",
         "resultado": {
           "texto": "Você viu a festa pelos stories. Parecia ótima, o que piorou tudo.",
-          "efeitos": { "felicidade": -1, "ator.vinculo": -2, "mae.confianca": 1 }
+          "efeitos": { "agendar": [{ "evento": "a_festa_na_sala", "em": 1 }], "felicidade": -1, "ator.vinculo": -2, "mae.confianca": 1 }
         }
       }
     ]
@@ -1200,5 +1200,43 @@
         "felicidade": -1
       }
     }
+  },
+  {
+    "id": "a_festa_na_sala",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "condicoes": { "mae.vivo": true, "semMarcas": ["guarda_do_pai"] },
+    "texto": "{mae} não esqueceu aquele sábado. “Festa, este ano, é aqui. Eu fico no quarto, ninguém nem me vê.” Às nove, ela passou com a primeira bandeja.",
+    "resumo": "deu uma festa em casa, com {mae} na cozinha",
+    "escolhas": [
+      {
+        "texto": "Tirar {mae} para dançar",
+        "costume": "presente",
+        "resumo": "dançou com {mae} na festa",
+        "resultado": {
+          "texto": "Ela dançou inteira uma música do tempo dela. Ninguém filmou, por respeito. Depois pediram outra, e você ficou segurando a bandeja.",
+          "efeitos": { "felicidade": 4, "mae.vinculo": 5 }
+        }
+      },
+      {
+        "texto": "Pedir que ela volte para o quarto",
+        "costume": "firme",
+        "resumo": "pediu que {mae} ficasse no quarto",
+        "resultado": {
+          "texto": "Ela foi, com um pratinho de coxinha e a porta encostada. Foi a melhor festa do ano. No meio dela, você ouviu a TV do quarto baixar o volume.",
+          "efeitos": { "felicidade": 6, "mae.vinculo": -2 }
+        }
+      },
+      {
+        "texto": "Lavar os copos com ela, no fim",
+        "costume": "presente",
+        "resumo": "lavou os copos da festa com {mae}",
+        "resultado": {
+          "texto": "Quarenta copos, duas da manhã. Vocês falaram mal de todo mundo que já tinha ido embora. Ela sabia mais nomes do que você.",
+          "efeitos": { "felicidade": 3, "mae.vinculo": 4, "mae.confianca": 4 }
+        }
+      }
+    ]
   }
 ]

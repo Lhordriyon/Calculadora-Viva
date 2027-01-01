@@ -175,8 +175,10 @@ export function deCasa(vida: EstadoVida): string[] {
   const lista: string[] = [];
   const comPais = vida.idade < 18 || (vida.idade < 27 && !(eu.n['custo'] ?? 0));
   if (comPais) {
-    if (vivo('mae')) lista.push('mae');
-    if (vivo('pai') && !eu.q['pais_separados']) lista.push('pai');
+    // Depois da separação, a casa é a de quem ficou com a criança.
+    const separados = Boolean(eu.q['pais_separados']); const comOPai = Boolean(eu.q['guarda_do_pai']) && vivo('pai');
+    if (vivo('mae') && !(separados && comOPai)) lista.push('mae');
+    if (vivo('pai') && (!separados || comOPai)) lista.push('pai');
     if (!lista.length && vivo('avo')) lista.push('avo');
     for (const i of IRMAOS) if (vivo(i) && vida.ano - (e[i]!.nascimento ?? 0) < 22 && lista.length < 3) lista.push(i);
   } else {

@@ -482,6 +482,10 @@ button {
   height: var(--cena, clamp(29dvh, 100dvh - 32em, 40dvh));
 }
 
+.cena.com-abas.com-leitura.longa {
+  height: var(--cena, clamp(25dvh, 100dvh - 34em, 40dvh));
+}
+
 .cena.com-evento {
   height: var(--cena, 38dvh);
 }

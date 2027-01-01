@@ -10,9 +10,10 @@ import { apertar, soltar } from './aperto.ts';
 /**
  * O que só cresce pelo fim (o livro, os comandos da gravação) vai para o save em blocos apertados de tamanho fixo, e só
  * o fim, ainda aberto, fica por extenso. O bloco fechado não muda mais, então o aperto dele é feito uma vez e guardado:
- * gravar depois de cada toque custa o mesmo de antes.
+ * gravar depois de cada toque custa o mesmo de antes. A leitura aceita bloco de qualquer tamanho (os de antes eram de
+ * 256, e uma vida que parava logo antes de fechar um deixava metade do livro por extenso).
  */
-const BLOCO = 256;
+const BLOCO = 128;
 const MARCA = '1';
 interface Guardado {
   cru: string;
