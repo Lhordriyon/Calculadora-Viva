@@ -303,10 +303,12 @@ export const sonho: Cenario = (q, e) => {
     quarto(q, e);
     const j = deitado(false);
     const qual = Math.floor(t / 16) % 3;
-    nuvemDePensar(q, 82, 86, 40, 21, [j.cabeca[0], j.cabeca[1] - 20], () => {
-      if (qual === 0) { q.ret(56, 98, 52, 4, 12); for (let k = 0; k < 24; k++) { const w = k >> 1; q.ret(82 - w, 72 + k, w * 2 + 1, 1, 20); } q.elipse(82, 86, 3, 3, 9); q.ret(79, 89, 7, 9, 16); q.linha(85, 91, 90, 82, 9); q.ret(64, 74, 1, 1, 19); for (const [x, y] of [[62, 78], [102, 80], [70, 88], [96, 92]] as const) { q.ret(x - 1, y, 3, 1, 19); q.ret(x, y - 1, 1, 3, 19); } }
-      if (qual === 1) { for (const [x, h, c] of [[60, 16, 27], [70, 26, 26], [84, 34, 25], [98, 20, 27]] as const) { q.ret(x, 102 - h, 11, h, c); for (let y = 104 - h; y < 100; y += 4) for (const k of [2, 6]) q.ret(x + k, y, 2, 2, 19); } q.ret(80, 66, 19, 4, 16); }
-      if (qual === 2) { q.ret(58, 86, 49, 17, 27); q.ret(56, 84, 53, 3, 26); q.ret(56, 101, 53, 3, 4); q.elipse(82, 84, 10, 9, 26); q.ret(72, 84, 21, 3, 26); q.elipse(82, 84, 8, 7, 28); q.ret(72, 84, 21, 3, 26); q.ret(82, 66, 1, 10, 2); q.ret(83, 66 + (t % 4 > 1 ? 1 : 0), 11, 6, 23); q.ret(87, 68, 3, 3, 19); for (let x = 61; x < 106; x += 7) q.ret(x, 88, 4, 13, 6); q.ret(80, 91, 6, 10, 12); }
+    nuvemDePensar(q, 88, 84, 52, 21, [j.cabeca[0], j.cabeca[1] - 20], () => {
+      // As três ideias ao mesmo tempo, cada uma pulando na sua vez: a escolha é de quem joga.
+      const y = (i: number): number => 74 - (qual === i && t % 4 < 2 ? 2 : 0);
+      objeto(q, 46, y(0), 24, 22, (o) => { o.ret(0, 18, 24, 4, 12); for (let k = 0; k < 18; k++) o.ret(12 - (k >> 1), k, (k >> 1) * 2 + 1, 1, 20); o.elipse(12, 9, 2, 2, 9); o.ret(10, 11, 5, 7, 16); });
+      objeto(q, 77, y(1), 24, 22, (o) => { for (const [x, h, c] of [[0, 14, 27], [7, 22, 25], [16, 17, 26]] as const) { o.ret(x, 22 - h, 8, h, c); for (let k = 24 - h; k < 20; k += 4) { o.ret(x + 1, k, 2, 2, 19); o.ret(x + 5, k, 2, 2, 19); } } });
+      objeto(q, 108, y(2), 26, 22, (o) => { o.elipse(13, 9, 7, 6, 26); o.ret(0, 9, 26, 3, 26); o.ret(2, 12, 22, 7, 27); for (let x = 3; x < 24; x += 5) o.ret(x, 12, 2, 7, 6); o.ret(0, 19, 26, 3, 4); o.ret(13, 0, 1, 4, 2); o.ret(14, 0, 5, 3, 23); });
     });
     toques.push({ x: 54, y: 128, w: 110, h: 28, quem: 'eu', fala: ['Palco. Luz. O meu nome.', 'O meu sobrenome, bem grande.', 'E se fosse eu lá dentro?'][qual]! });
     return toques;

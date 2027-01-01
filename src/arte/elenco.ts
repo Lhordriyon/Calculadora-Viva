@@ -44,6 +44,8 @@ export function tracosDe(vida: EstadoVida, id: string, rostos: Rostos): Tracos {
 
 export const CORES_DE_ROUPA: readonly (readonly [number, number])[] = [[17, 16], [27, 26], [23, 22], [19, 18], [29, 21], [31, 30], [16, 15], [6, 5], [26, 25], [22, 21]];
 
+/** A roupa de todo dia muda de cor de pessoa para pessoa; o jaleco é branco e o luto é preto em todo mundo. */
+const DE_TODO_DIA: readonly string[] = ['camiseta', 'listrada', 'polo', 'moletom', 'regata', 'florido', 'blazer', 'body', 'social'];
 /** O uniforme de cada ofício, pelo nome do trabalho (o de quem joga vem da carreira; o dos outros, da ocupação escrita). */
 const OFICIOS: readonly (readonly [RegExp, NomeRoupa])[] = [
   [/m[ée]dic|enferm|dentista|cirurgi|veterin|farmac|cuidador|agente de sa|agente_saude|pesquisador|cientista|biom|fisio|protes/i, 'jaleco'],
@@ -108,7 +110,7 @@ export function estadoDe(vida: EstadoVida, en: Entidade): Estado {
     return (n['felicidade'] ?? 50) >= 72 ? 'feliz' : 'saudavel';
   }
   if (en.q['doente'] || (n['saude'] ?? 80) < 22) return 'doente';
-  if ((n['magoa'] ?? 0) >= 45 || (en.q['desempregado'] && sorte(chaveDoRosto(en), 'd') < 0.5)) return 'exausto';
+  if ((n['magoa'] ?? 0) >= 45 || en.q['desempregado']) return 'exausto';
   return (n['vinculo'] ?? 50) >= 78 ? 'feliz' : 'saudavel';
 }
 
@@ -134,7 +136,7 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
     oculos: t.oculos ? idade > 7 : idade > 46 && sorte(chave, 'oc') < 0.5,
     roupa,
     estado,
-    ...(['camiseta', 'listrada', 'polo', 'moletom', 'regata', 'florido', 'blazer', 'body', 'social'].includes(roupa) ? { tinta: escolher(CORES_DE_ROUPA, `${chave}${vida.ano >> 2}`, 'tinta') } : {}),
+    ...(DE_TODO_DIA.includes(roupa) ? { tinta: escolher(CORES_DE_ROUPA, `${chave}${vida.ano >> 2}`, 'tinta') } : {}),
   };
 }
 
@@ -142,7 +144,7 @@ export function aparenciaDe(vida: EstadoVida, id: string, rostos: Rostos, emCasa
 export function figurante(semente: string, idade: number, mulher: boolean, roupa: NomeRoupa, estado: Estado = 'saudavel'): Aparencia {
   const t = herdar(semente, mulher);
   const pele = peleDoBrasil(semente);
-  return { ...t, pele, corCabelo: idade > 60 ? COR_BRANCO : idade > 50 ? COR_GRISALHO : pele >= 4 ? 0 : t.corCabelo, idade, roupa, estado, tinta: escolher(CORES_DE_ROUPA, semente, 't') };
+  return { ...t, pele, corCabelo: idade > 60 ? COR_BRANCO : idade > 50 ? COR_GRISALHO : pele >= 4 ? 0 : t.corCabelo, idade, roupa, estado, ...(DE_TODO_DIA.includes(roupa) ? { tinta: escolher(CORES_DE_ROUPA, semente, 't') } : {}) };
 }
 
 const ESCAPAR = /[.*+?^${}()|[\]\\]/g;

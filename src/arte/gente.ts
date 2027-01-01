@@ -26,6 +26,8 @@ export interface Aparencia {
   /** A roupa de todo dia muda de cor de pessoa para pessoa. */
   tinta?: readonly [number, number] | undefined;
   estado: Estado;
+  /** A casa está pesada: quem ficou sem trabalho, quem se foi. Ninguém ri no seu canto. */
+  triste?: boolean;
 }
 
 export function faseDe(idade: number): number {

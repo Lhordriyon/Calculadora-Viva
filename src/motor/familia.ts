@@ -545,6 +545,8 @@ export function regrasDosPersonagens(
             (reg, id) => {
               ganhar(e, reg, papel, 'desempregado', id);
               somar(e, reg, papel, 'renda', -(en.n['renda'] ?? 0) * 0.7);
+              // Para quem ainda é criança, a demissão de quem cria é uma cena da casa, com escolha, e não uma linha no rodapé.
+              if (!irmao && e.idade >= 4 && e.idade <= 15 && e.ano >= 1985 && !e.vistos['a_terca_em_casa'] && !e.agenda.some((a) => a.evento === 'a_terca_em_casa')) e.agenda.push({ evento: 'a_terca_em_casa', ano: e.ano, origem: id, ator: papel });
             },
             { como_perdeu: comoPerdeu(e, papel, en, irmao) },
             pelaFase === null ? [] : [pelaFase],

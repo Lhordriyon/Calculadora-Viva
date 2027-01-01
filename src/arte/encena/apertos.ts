@@ -65,7 +65,13 @@ function venda(q: Quadro): void {
   for (let n = 0; n < 4; n++) {
     const y = 44 + n * 20;
     q.ret(20, y + 16, 160, 3, 12); q.ret(20, y + 16, 160, 1, 10);
-    for (let i = 0; i < 19; i++) { const s = (a: string): number => sorte(`${n},${i}`, a); const h = 8 + Math.floor(s('h') * 7); const c = [[16, 6], [19, 15], [26, 20], [23, 6], [4, 16], [18, 6]][Math.floor(s('c') * 6)]!; q.ret(22 + i * 8, y + 16 - h, 7, h, c[0]!); q.ret(22 + i * 8, y + 19 - h, 7, 3, c[1]!); }
+    for (let i = 0; i < 19; i++) { const s = (a: string): number => sorte(`${n},${i}`, a); const c = [[16, 6], [19, 15], [26, 20], [23, 6], [4, 16], [18, 6]][Math.floor(s('c') * 6)]!; const x = 22 + i * 8; const b = y + 16;
+      // Lata com tampa, garrafa com gargalo, pacote dobrado e vidro de bala: é venda, não é biblioteca.
+      const tipo = (Math.floor(i / 3) + n) % 4;
+      if (tipo === 0) { q.ret(x, b - 8, 7, 8, c[0]!); q.ret(x, b - 8, 7, 1, 5); q.ret(x, b - 5, 7, 3, 6); q.ret(x + 2, b - 4, 3, 1, c[1]!); }
+      else if (tipo === 1) { q.ret(x + 1, b - 9, 5, 9, [21, 12, 28][i % 3]!); q.ret(x + 2, b - 13, 3, 4, [21, 12, 28][i % 3]!); q.ret(x + 2, b - 14, 3, 1, 16); q.ret(x + 1, b - 6, 5, 3, 20); }
+      else if (tipo === 2) { q.ret(x, b - 10, 7, 10, c[0]!); q.ret(x + 1, b - 11, 5, 1, c[0]!); q.ret(x + 1, b - 7, 5, 4, c[1]!); }
+      else { q.ret(x, b - 8, 7, 8, 28); q.ret(x + 1, b - 9, 5, 2, 16); for (let k = 0; k < 6; k++) q.ret(x + 1 + (k % 3) * 2, b - 6 + (k >> 1) * 2, 1, 1, [16, 19, 23][k % 3]!); } }
   }
   for (let i = 0; i < 5; i++) { q.linha(30 + i * 9, 40, 30 + i * 9, 56, 12); q.ret(28 + i * 9, 54, 5, 12, 15); }
 }
@@ -117,7 +123,7 @@ export const fiado: Cenario = (q, e) => {
   const jj = gente(q, jair, { bracos: volta ? [[-44, 60], [150, 170]] : [[-36, 52], [36, -52]], rosto: { vira: -3, olha: 1, expr: volta ? 'sorriso' : 'serio' } }, 134, 138, false, 0);
   balcao(q, false, false);
   const feitas = Math.min(18, Math.floor(t / 3.4) + 1);
-  for (let i = 0; i < Math.min(9, feitas); i++) objeto(q, 24 + (i % 3) * 15, 142 - Math.floor(i / 3) * 12, 15, 12, (o) => { o.ret(0, 0, 15, 12, 10); o.ret(0, 0, 15, 2, 9); o.ret(6, 0, 3, 12, 18); });
+  for (let i = 0; i < feitas; i++) objeto(q, 20 + (i % 3) * 14, 144 - Math.floor(i / 3) * 11, 14, 11, (o) => { o.ret(0, 0, 14, 11, 10); o.ret(0, 0, 14, 2, 9); o.ret(6, 0, 2, 11, 18); });
   const p = balanco(t, 1);
   if (!volta) {
     const x = Math.round(78 + Math.cos(t / 4) * 8);
@@ -126,11 +132,11 @@ export const fiado: Cenario = (q, e) => {
     gota(q, j.cabeca[0] + 11, j.cabeca[1] - 6, t);
     toques.push(toque('eu', x, 154, j, `${feitas}. Faltam ${18 - feitas}.`), toque('', 134, 130, jj, 'Aquela ali também. E aquela.'));
   } else {
-    const j = gente(q, e.eu, { lado: -1, pernas: [[20 * p, 0], [-20 * p, 0]], bracos: [[-40, -80], [-30, -84]], rosto: { vira: -3, olha: -1, expr: 'sorriso' } }, Math.round(vai(104, 74, entre(t, 60, 84))), 154);
+    const j = gente(q, e.eu, { lado: -1, pernas: [[20 * p, 0], [-20 * p, 0]], bracos: [[-40, -80], [-30, -84]], rosto: { vira: -3, olha: -1, expr: 'sorriso' } }, Math.round(vai(112, 84, entre(t, 60, 84))), 155);
     sacoDeArroz(q, j.maos[1][0] - 12, j.maos[1][1] - 9);
     toques.push(toque('eu', 84, 154, j, 'Está pago.'), toque('', 134, 130, jj, 'Eu carregava sozinho. Mas não conta.'));
   }
-  balao(q, 50, 78, String(feitas), 16, 2);
+  balao(q, 88, 60, String(feitas), 16, 2);
   return toques;
 };
 

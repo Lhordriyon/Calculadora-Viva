@@ -151,7 +151,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
       <div class="palco com-evento">
         <section class="cartao-evento" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
           <p class="quando">
-            {anos(vida.idade)} · {vida.ano} · <b>o que você faz?</b>
+            {anos(vida.idade)} · {vida.ano} · <b>{vida.idade < 4 ? 'e agora?' : 'o que você faz?'}</b>
           </p>
           <p class="texto" id="texto-evento">
             {p.texto}

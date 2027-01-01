@@ -1,5 +1,5 @@
 /** O que a primeira infância traz de volta na escola: a leitura, a tela, a vacina, a fome, a música e o pulmão. */
-import { arvore, casinha, ceu } from '../fora.ts';
+import { casinha, ceu } from '../fora.ts';
 import { escrever } from '../letras.ts';
 import { chao, objeto, parede } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
@@ -163,8 +163,12 @@ export const asma: Cenario = (q, e) => {
     banco(70); const p = Math.abs(balanco(t, 2)); const j = gente(q, eu, { bracos: [[-150, -165 + p * 10], [150, 165 - p * 10]], rosto: { vira: 2, expr: 'riso', fala: t % 4 < 3 } }, 70, 140 - p * 4); q.ret(j.cabeca[0] - 9, j.cabeca[1] + 9, 19, 4, 16); q.ret(j.cabeca[0] + 5, j.cabeca[1] + 11, 5, 12, 19); for (const m of j.maos) for (let i = 0; i < 9; i++) q.linha(m[0], m[1], m[0] + Math.round(Math.cos(i * 0.7) * 6), m[1] + Math.round(Math.sin(i * 0.7) * 6) + (t % 2), i % 2 ? 16 : 19);
     balao(q, 92, 64, 'VAI TIME!', 16, 1); corre(43, 124 + Math.round(Math.sin(t / 6) * 6), 148); corre(44, 158 + Math.round(Math.cos(t / 6) * 6), 142); toques.push(toque('eu', 70, 140, j, 'É POR CIMA! POR CIMA! Ai, minha garganta.')); return toques;
   }
-  const corrida = t > 40; const p = balanco(t, corrida ? 1 : 3); const x = Math.round(vai(56, 104, entre(t, 0, 80))); for (let i = 0; i < 200; i += 12) q.ret(i, 156, 7, 2, 6);
-  const j = gente(q, eu, { lado: 1, tronco: corrida ? 10 : 0, pernas: [[(corrida ? 44 : 16) * p, corrida ? -28 : 0], [-(corrida ? 44 : 16) * p, corrida ? -28 : 0]], bracos: corrida ? [[-90, -120], [96, 120]] : [[10, 20], [60, 150]], rosto: { vira: 3, expr: corrida ? 'riso' : 'serio' } }, x, 154); if (!corrida && t % 14 < 6) { q.ret(j.maos[1][0], j.maos[1][1] - 3, 5, 3, 19); balao(q, x + 24, 80, 'PRIII', 2, 1); }
-  const jp = gente(q, profe, { lado: -1, bracos: [[-120, corrida ? -170 : -130], [30, 60]], rosto: { vira: -3, expr: 'sorriso' } }, 156, 148); arvore(q, 20, 100, t, 'copa');
+  // A turma marcha atrás do apito; no fim do ano, quem passa a linha correndo é você.
+  const corrida = t % 120 > 64; const p = [1, 0.5, -1, -0.5][(t >> (corrida ? 0 : 1)) % 4]!; const x = corrida ? Math.round(60 + (t % 120 - 64) * 1.2) : 96; for (let i = 0; i < 200; i += 12) q.ret(i, 156, 7, 2, 6);
+  const turma = (n: number, cx: number): void => { const k = p * (n % 2 ? 1 : -1); gente(q, colega(e, n), { lado: 1, tronco: corrida ? 0 : 4, pernas: corrida ? [[-8, 0], [8, 0]] : [[20 * k, 0], [-20 * k, 0]], bracos: corrida ? [[-150, -170], [150, 170]] : [[-20 * k, 10], [20 * k, 20]], rosto: { vira: 3, expr: 'riso' } }, cx, 148); };
+  turma(45, 34); turma(46, 62); if (corrida) { q.ret(168, 128, 3, 30, 6); q.linha(168, 138, 196, 138, 16); }
+  const j = gente(q, eu, { lado: 1, tronco: corrida ? 14 : 2, pernas: corrida ? [[48 * p, -40], [-48 * p, -40]] : [[20 * p, 0], [-20 * p, 0]], bracos: corrida ? [[-70 * p, -20], [70 * p, 90]] : [[-10, 20], [44, 158]], maosNoRosto: !corrida, rosto: { vira: 3, olha: 0, expr: corrida ? 'riso' : 'foco' } }, x, 154);
+  const [cx, cy] = j.cabeca; if (corrida) { q.linha(cx - 2, cy + 10, cx + 5, cy + 19, 16); objeto(q, cx + 3, cy + 18, 8, 6, (o) => { o.ret(0, 0, 5, 6, 19); o.ret(5, 0, 3, 3, 18); }); for (let i = 0; i < 3; i++) q.ret(x - 26 - ((t + i * 4) % 9), 130 + i * 8, 7, 1, 6); } else { objeto(q, cx + 11, cy + 4, 9, 6, (o) => { o.ret(3, 0, 6, 6, 19); o.ret(0, 0, 4, 3, 18); }); if (t % 10 < 6) balao(q, x + 8, 64, 'PRIII!', 16, 1); }
+  const jp = gente(q, profe, { lado: -1, bracos: [[-110, corrida ? -120 : -130], [30, 60]], rosto: { vira: -3, expr: 'sorriso' } }, corrida ? 176 : 150, 146);
   toques.push(toque('eu', x, 154, j, corrida ? 'INTEIRA! Eu corri a volta INTEIRA!' : 'Eu apito. Eu mando. Eu ando.'), toque('', 156, 148, jp, corrida ? 'Eu vi! Eu vi!' : 'No seu ritmo. Quem manda é o apito.')); return toques;
 };

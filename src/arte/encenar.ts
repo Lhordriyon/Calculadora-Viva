@@ -6,11 +6,13 @@ import { bullying, esporte, primeiroPalco } from './encena/tentativas.ts';
 import { asma, crescer, leuAntes, naoPara, ouvido, surto } from './encena/escola.ts';
 import { babaFoi, contaramDoRadio, doisNatais, irmaoViu, maeTrabalha, peneira, receitaDaVo, ultimoBiscoito } from './encena/lacos.ts';
 import { boletimVolta, marquinha, pressao, vizinha } from './encena/respostas.ts';
-import { curso } from './encena/curso.ts';
+import { curso, primeiroEmprego } from './encena/curso.ts';
 import { enem, namoro, paiVolta } from './encena/partidas.ts';
 import { catapora, crecheOuVo, fomeNoFim, preEscola, vacina } from './encena/pequenos.ts';
 import { ladeira } from './encena/ladeira.ts';
 import { birra } from './encena/mercado.ts';
+import { bilheteNoTenis, crachaNaCarteira, poteDeBrigadeiro, tercaEmCasa } from './encena/terca.ts';
+import { mangaComprida, redacaoNoPresente } from './encena/saudade.ts';
 import type { Cenario } from './encena/pecas.ts';
 import { caramelada } from './encena/portao.ts';
 import { dividaDaMelancia, feiraDoChinelo, listaDeNovo, patasNaCalcada, quintalDaTia, visitaETapete, vizinhaECarrinho } from './encena/retornos.ts';
@@ -29,6 +31,11 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   a_noite_da_vela: noiteDaVela,
   o_que_voce_quer_da_vida: sonho,
   enem,
+  primeiro_emprego: primeiroEmprego,
+  a_terca_em_casa: tercaEmCasa,
+  o_bilhete_no_tenis: bilheteNoTenis,
+  o_cracha_na_carteira: crachaNaCarteira,
+  o_pote_de_brigadeiro: poteDeBrigadeiro,
   curso_nota_alta: curso(['medicina', 'engenharia', 'computacao', 'direito']),
   curso_nota_media: curso(['saude', 'computacao', 'licenciatura', 'comunicacao']),
   curso_nota_baixa: curso(['distancia', 'licenciatura', 'comunicacao', 'saude']),
@@ -38,6 +45,8 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   briga_em_casa: brigaEmCasa,
   separacao_dos_pais: separacao,
   luto_cedo: lutoCedo,
+  a_manga_comprida: mangaComprida,
+  a_redacao_no_presente: redacaoNoPresente,
   historias_ou_telas: historiasOuTelas,
   peito_chiando: peitoChiando,
   bullying_recreio: bullying,

@@ -121,6 +121,16 @@ export function nivelDaCasa(vida: EstadoVida): number {
   return conta(p > 40e6 ? 7 : p > 4e6 || r > 900000 ? 6 : r > 260000 || p > 1.2e6 ? 5 : r > 95000 || p > 250000 ? 4 : r > 45000 || p > 60000 ? 3 : r > 19000 || p > 9000 ? 1 : 0);
 }
 
+/** O aperto que se vê na casa de quem ainda mora com a família: quem perdeu o emprego e quanto sobrou. */
+export function apertoDaFamilia(vida: EstadoVida): 0 | 1 | 2 {
+  const tem = dinheiroDaFamilia(vida);
+  if (vida.idade >= 18 || tem === null) return 0;
+  const parado = ['mae', 'pai'].some((k) => { const p = vida.entidades[k]; return p && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && (p.q['desempregado'].idade ?? 0) > 0; });
+  return tem < 300 || (parado && tem < 1500) ? 2 : tem < 1500 || (parado && tem < 30000) ? 1 : 0;
+}
+/** A criança do circo cresce no trailer, enquanto o dinheiro é o de sempre. */
+const noTrailer = (vida: EstadoVida): boolean => vida.idade < 18 && Boolean(vida.entidades['eu']!.q['filho_do_circo']) && !bensDe(vida).some((b) => b.q['moradia']) && nivelDaCasa(vida) <= 5;
+
 /** O que o ano trouxe e a rua mostra. Lá fora, só a chuva e a guerra: a terra, o ciclo e a urna são do Brasil. */
 export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
   const chuva = sorte(vida.semente, `chuva${vida.ano}`) < 0.18;
@@ -134,7 +144,7 @@ export function sinaisDe(vida: EstadoVida, fora: boolean): Sinais {
 /** O que o desenho precisa saber da vida: a época, a era e o nível da casa. */
 export function ctxDe(vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, comCasa = true): Ctx {
   const era = eraDe(vida, c).id as Epoca;
-  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0, mural: muralDe(vida) };
+  return { ...x, era, epoca: vida.ano < 1945 ? 'antiga' : EPOCAS.indexOf(era) >= 8 ? 'futuro' : 'hoje', nivel: comCasa ? nivelDaCasa(vida) : 0, mural: muralDe(vida), ...(comCasa ? { aperto: apertoDaFamilia(vida), trailer: noTrailer(vida) } : {}) };
 }
 
 export function desenharLugar(q: Quadro, onde: Onde, vida: EstadoVida, c: Conteudo, x: Omit<Ctx, 'nivel' | 'epoca' | 'era'>, fotos: readonly Quadro[] = []): void {
@@ -155,7 +165,7 @@ const NOMES: Record<NomeLugar, string> = {
   loja: 'na loja', cozinha: 'na cozinha', obra: 'na obra', fabrica: 'na fábrica', oficina: 'na oficina', escritorio: 'no escritório', hospital: 'no hospital', escola: 'na escola', quartel: 'na delegacia', tribunal: 'no tribunal', laboratorio: 'no laboratório', banco: 'na mesa de negócios', palco: 'no palco', estadio: 'no campo', roca: 'na roça', estrada: 'na estrada', gabinete: 'no gabinete', orbita: 'em órbita', velorio: 'no velório', prisao: 'na prisão', praia: 'na praia', festa: 'na festa', bar: 'no bar', faculdade: 'na faculdade', aeroporto: 'no aeroporto',
 };
 export function nomeDoLugar(onde: Onde, vida: EstadoVida, c: Conteudo): string {
-  if (onde === 'casa') return `em casa: ${NIVEIS_DE_CASA[nivelDaCasa(vida)]}`;
+  if (onde === 'casa') return `em casa: ${noTrailer(vida) ? 'o trailer do circo' : NIVEIS_DE_CASA[nivelDaCasa(vida)]}`;
   if (onde !== 'rua') return NOMES[onde];
   const fora = nacaoOndeMora(vida, c);
   const lugar = vida.entidades['lugar']?.nome ?? '';

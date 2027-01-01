@@ -15,7 +15,7 @@ const onda = (t: number, passo = 2): number => [0, 1, 0, -1][Math.floor(t / pass
 const acena = (t: number): readonly [number, number] => [140, (t >> 1) % 2 ? 150 : 185];
 /** Quem recebe o toque olha para cá, sorri e acena. */
 const por = (q: Quadro, a: Aparencia, x: number, y: number, t: number, oi: boolean, pose: Pose): Juntas =>
-  posar(q, a, oi ? { ...pose, cabeca: 0, bracos: [pose.bracos?.[0] ?? [-10, 0], acena(t)], maosNoRosto: false, rosto: { expr: 'riso', fala: t % 4 < 2 } } : { ...pose, rosto: { ...pose.rosto, pisca: pose.rosto?.pisca ?? (t + x) % 29 === 0 } }, x, y);
+  posar(q, a, !oi && a.triste && ['riso', 'sorriso', undefined].includes(pose.rosto?.expr) ? { ...pose, queixo: pose.queixo ?? [0, 2], rosto: { ...pose.rosto, expr: 'serio', olha: 1, pisca: (t + x) % 29 === 0 } } : oi ? { ...pose, cabeca: 0, bracos: [pose.bracos?.[0] ?? [-10, 0], acena(t)], maosNoRosto: false, rosto: { expr: 'riso', fala: t % 4 < 2 } } : { ...pose, rosto: { ...pose.rosto, pisca: pose.rosto?.pisca ?? (t + x) % 29 === 0 } }, x, y);
 const NO_CHAO_SENTADO: Pose = { quadril: 4, pernasNaFrente: true, pernas: [[-64, 50], [64, -50]] };
 const NA_CADEIRA: Pose = { quadril: 15, pernasNaFrente: true, pernas: [[-16, 0], [16, 0]] };
 const cadeira = (q: Quadro, x: number, y: number, c = 12, s = 2): void => objeto(q, x - 12, y - 34, 24, 34, (o) => { o.ret(0, 0, 3, 34, c); o.ret(21, 0, 3, 34, c); o.ret(3, 2, 18, 4, c); o.ret(3, 9, 18, 4, c); o.ret(0, 20, 24, 4, c); o.ret(0, 23, 24, 1, s); });
@@ -126,6 +126,13 @@ const jornal: Fazer = (q, a, x, y, t, oi) => {
   if (!oi) objeto(q, x - 15, fy, 31, 18, (o) => { o.ret(0, 0, 31, 18, 5); o.ret(15, 0, 1, 18, 4); o.ret(2, 2, 11, 3, 1); o.ret(18, 2, 11, 6, 3); for (let i = 7; i < 17; i += 2) { o.ret(2, i, 11, 1, 3); if (i > 8) o.ret(18, i, 11, 1, 3); } });
   return j;
 };
+/** Quem está sem trabalho: a página dos classificados, um círculo vermelho e outro riscado. */
+const classificados: Fazer = (q, a, x, y, t, oi) => {
+  cadeira(q, x, y); const marca = t % 60 > 30;
+  const j = por(q, a, x, y, t, oi, { ...NA_CADEIRA, queixo: [0, 3], bracos: [[-54, 120], [54, marca ? -96 : -120]], rosto: { olha: 1, expr: 'dor', pisca: t % 40 > 34 } });
+  if (!oi) objeto(q, x - 15, j.cabeca[1] + 11, 31, 18, (o) => { o.ret(0, 0, 31, 18, 5); escrever(o, 4, 2, 'VAGAS', 1); for (let i = 9; i < 17; i += 2) { o.ret(2, i, 11, 1, 3); o.ret(18, i, 11, 1, 3); } o.linha(2, 9, 13, 13, 16); if (marca) { o.ret(17, 8, 13, 1, 16); o.ret(17, 12, 13, 1, 16); o.ret(17, 8, 1, 5, 16); o.ret(29, 8, 1, 5, 16); } });
+  return j;
+};
 const telefona: Fazer = (q, a, x, y, t, oi) => {
   const nx = x + Math.round(Math.sin(t / 16) * 6); const p = onda(t, 2);
   const j = por(q, a, nx, y, t, oi, { pernas: [[-6 - 5 * p, 0], [6 - 5 * p, 0]], bracos: [[-50, -96 - 16 * p], [50, 172]], maosNoRosto: true, rosto: { vira: -1, fala: !oi && t % 5 < 3 } });
@@ -176,11 +183,15 @@ export function rotinas(vida: EstadoVida, gente: readonly { id: string; ap: Apar
   const usadas = new Set<Fazer>();
   const mapa = new Map<string, { faz: Rotina; ap: Aparencia }>();
   const q = vida.entidades['eu']!.q;
-  for (const { id, ap } of gente) {
+  // O rosto da casa: sem emprego ou com alguém a menos, ninguém sorri no seu canto.
+  const pesado = vida.idade < 18 && Object.values(vida.entidades).some((p) => (['mae', 'pai'].includes(p.id) && p.vivo !== false && !p.q['ausente'] && p.q['desempregado'] && vida.ano - p.q['desempregado'].ano < 2 && p.q['desempregado'].idade > 0) || (['mae', 'pai', 'avo', 'irmao'].includes(p.id) && p.vivo === false && p.morte !== undefined && vida.ano - p.morte < 1));
+  for (const { id, ap: como } of gente) {
+    const parado = id !== 'eu' && vida.entidades[id]?.q['desempregado'] !== undefined && vida.entidades[id]!.q['desempregado']!.idade > 0 && como.idade >= 18;
+    const ap = pesado || (id === 'eu' && (vida.entidades['eu']!.n['felicidade'] ?? 50) < 35) ? { ...como, triste: true } : como;
     const daEscolha = id === 'eu' && vida.idade % 3 !== 1 ? DA_ESCOLHA.filter(([m, , de, ate]) => (q[m]?.v ?? 0) > 0 && vida.idade >= de && vida.idade <= ate).map((x) => x[1]) : [];
     const lista = (daEscolha.length ? daEscolha : listaDa(ap.idade)).filter((f) => !usadas.has(f));
     const todas = (lista.length ? lista : listaDa(ap.idade)).filter((f) => vida.ano > 1995 || !COM_APARELHO.includes(f));
-    const faz = todas[(vida.ano + Math.floor(sorte(`${id}${vida.semente}`, 'rotina') * 7)) % todas.length]!;
+    const faz = parado && !usadas.has(classificados) ? classificados : todas[(vida.ano + Math.floor(sorte(`${id}${vida.semente}`, 'rotina') * 7)) % todas.length]!;
     usadas.add(faz);
     // Ninguém varre a sala de terno: em casa, a roupa é a de casa.
     mapa.set(id, { faz, ap: FORMAIS.includes(ap.roupa) && ap.estado !== 'luto' ? { ...ap, roupa: ap.idade < 14 ? 'listrada' : sorte(id, 'casa') < 0.5 ? 'camiseta' : 'polo', tinta: CORES_DE_ROUPA[Math.floor(sorte(`${id}${vida.ano >> 1}`, 'cor') * CORES_DE_ROUPA.length)] } : ap });

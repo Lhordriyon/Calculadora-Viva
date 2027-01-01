@@ -75,9 +75,10 @@ export function salaDeAula(q: Quadro, e: Encenada, quadro: readonly string[]): v
   const rica = e.ctx.nivel >= 5;
   parede(q, RODAPE, 'lisa', rica ? 6 : 20, rica ? 5 : 9); chao(q, RODAPE, rica ? 'tabua' : 'ladrilho', rica ? 10 : 5, rica ? 11 : 4);
   q.ret(0, 98, q.w, 18, rica ? 28 : 23); q.ret(0, 97, q.w, 1, rica ? 27 : 22);
-  objeto(q, 46, 52, 108, 40, (o) => { o.ret(0, 0, 108, 40, rica ? 4 : 11); o.ret(3, 3, 102, 34, rica ? 6 : 21); });
-  quadro.forEach((l, i) => escrever(q, 100 - Math.round(larguraDe(l, i ? 1 : 2) / 2), 60 + i * 15, l, rica ? 26 : i ? 19 : 6, i ? 1 : 2));
-  for (const [x, c] of [[26, 16], [164, 27], [176, 31]] as const) { q.ret(x, 66, 9, 12, 6); q.ret(x + 1, 68, 7, 5, c); q.ret(x + 2, 75, 5, 1, 3); q.px(x + 4, 66, 16); }
+  // A lousa fica à esquerda: à direita, no celular, ficam os botões.
+  objeto(q, 20, 52, 104, 40, (o) => { o.ret(0, 0, 104, 40, rica ? 4 : 11); o.ret(3, 3, 98, 34, rica ? 6 : 21); });
+  quadro.forEach((l, i) => escrever(q, 72 - Math.round(larguraDe(l, i ? 1 : 2) / 2), 60 + i * 15, l, rica ? 26 : i ? 19 : 6, i ? 1 : 2));
+  for (const [x, c] of [[134, 16], [150, 27], [166, 31]] as const) { q.ret(x, 74, 9, 12, 6); q.ret(x + 1, 76, 7, 5, c); q.ret(x + 2, 83, 5, 1, 3); q.px(x + 4, 74, 16); }
 }
 export function carteira(q: Quadro, x: number, y: number): void {
   objeto(q, x - 19, y - 24, 38, 26, (o) => { o.ret(0, 0, 38, 4, 10); o.ret(0, 3, 38, 2, 12); o.ret(4, 5, 30, 8, 11); o.ret(5, 13, 2, 13, 3); o.ret(31, 13, 2, 13, 3); });

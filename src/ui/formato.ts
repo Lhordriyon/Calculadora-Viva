@@ -1,3 +1,4 @@
+import { IDADE_DO_NOTICIARIO } from '../motor/regras.ts';
 import { ehDourada } from '../motor/virada.ts';
 import { ehMarcoDoMundo } from '../motor/lugar.ts';
 import { ATIVOS, FILHOS } from '../motor/constantes.ts';
@@ -85,9 +86,6 @@ export function variacoes(h: Entrada): Map<string, number> {
 export function visivel(h: Entrada): boolean {
   return !(h.tipo === 'regra' && h.ref === 'ano') && !h.calada;
 }
-
-/** A idade em que o noticiário do país entra na história de quem joga. */
-export const IDADE_DO_NOTICIARIO = 13;
 
 /**
  * A entrada é desenhada na linha do tempo? As regras miúdas do ano não (`visivel`), e, na infância, o noticiário do

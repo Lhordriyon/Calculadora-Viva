@@ -32,6 +32,8 @@ function etiquetaDoGrupo(ref: string | undefined): string | undefined {
 
 interface PropsItem {
   h: Entrada;
+  /** Acabou de ser lida inteira no palco: aqui fica a escolha, e o resto a um toque. */
+  lida: boolean;
   nova: boolean;
   nomeDe: (papel: string, entrada: number) => string | undefined;
   /** O balanço do ano (e os aluguéis), numa linha discreta antes da primeira entrada visível dele. */
@@ -46,7 +48,7 @@ interface PropsItem {
   detalhes?: string[] | undefined;
 }
 
-function ItemDoLivro({ h, nova, nomeDe, balanco, porque, capitulo, antiga, detalhes }: PropsItem) {
+function ItemDoLivro({ h, lida, nova, nomeDe, balanco, porque, capitulo, antiga, detalhes }: PropsItem) {
   const chips = chipsDe(h, (papel) => nomeDe(papel, h.id));
   const verbo = h.tipo === 'mundo' ? etiquetaDoMundo(h.ref) : h.tipo === 'dinheiro' || h.tipo === 'regra' ? etiquetaDoGrupo(h.ref) : verboDe(h, conteudo);
   // Os marcos da vida (o ENEM, o primeiro emprego, a aposentadoria…) ganham o destaque dourado.
@@ -77,7 +79,7 @@ function ItemDoLivro({ h, nova, nomeDe, balanco, porque, capitulo, antiga, detal
         ) : (
           verbo && <span class="etiqueta">{verbo}</span>
         )}
-        <p>{h.ref === 'sisic:ano' ? h.texto.split('\n')[0] : h.texto}</p>
+        {!lida && <p>{h.ref === 'sisic:ano' ? h.texto.split('\n')[0] : h.texto}</p>}
         {h.ref === 'sisic:ano' && h.texto.includes('\n') && (
           <details class="diretorias">
             <summary>As contas do ano</summary>
@@ -94,8 +96,18 @@ function ItemDoLivro({ h, nova, nomeDe, balanco, porque, capitulo, antiga, detal
             ))}
           </details>
         )}
-        {h.escolha && <p class="escolhida">→ {h.escolha.texto}</p>}
-        {h.resultado && <p class="resultado">{h.resultado}</p>}
+        {lida ? (
+          <details class="ja-lida">
+            <summary>→ {h.escolha!.texto}</summary>
+            <p>{h.texto}</p>
+            <p class="resultado">{h.resultado}</p>
+          </details>
+        ) : (
+          <>
+            {h.escolha && <p class="escolhida">→ {h.escolha.texto}</p>}
+            {h.resultado && <p class="resultado">{h.resultado}</p>}
+          </>
+        )}
         {capitulo && (
           <p class="capitulo">
             <span class="etiqueta">capítulo</span> {capitulo.titulo}, {capitulo.de === capitulo.ate ? `aos ${capitulo.de}` : `dos ${capitulo.de} aos ${capitulo.ate}`}
@@ -230,6 +242,7 @@ export function LinhaDoTempo({ vida, novasDesde, lendo }: { vida: EstadoVida; no
           <Item
             h={resumos.get(h.id)?.entrada ?? h}
             detalhes={resumos.get(h.id)?.detalhes}
+            lida={h.idade === vida.idade && h.tipo !== 'acao' && Boolean(h.escolha && h.resultado) && !resumos.has(h.id)}
             nova={i >= novasDesde}
             nomeDe={nomeDe}
             balanco={balancos.get(h.id) ?? []}

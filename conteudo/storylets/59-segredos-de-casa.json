@@ -166,7 +166,7 @@
         "costume": "calado",
         "resultado": {
           "texto": "O botão foi para dentro do vaso da samambaia. À noite, {ator} ligou o rádio, passou o dedo onde faltava o botão e não perguntou nada.",
-          "efeitos": { "felicidade": -1, "marcas": ["ator.escondido_radio"], "agendar": [{ "evento": "o_botao_na_samambaia", "em": [10, 18] }] }
+          "efeitos": { "felicidade": -1, "marcas": ["ator.escondido_radio"], "agendar": [{ "evento": "o_botao_na_samambaia", "em": [3, 7] }] }
         }
       },
       {
@@ -177,7 +177,7 @@
         "bloqueio": "isso pede outra criança em casa",
         "resultado": {
           "texto": "{irmao} ficou sem sobremesa uma semana e olhou para você em todas as sete.",
-          "efeitos": { "irmao.magoa": 8, "irmao.confianca": -8, "felicidade": -1, "marcas": ["ator.escondido_radio", "irmao.sabe_radio"], "agendar": [{ "evento": "o_botao_na_samambaia", "em": [10, 18] }] }
+          "efeitos": { "irmao.magoa": 8, "irmao.confianca": -8, "felicidade": -1, "marcas": ["ator.escondido_radio", "irmao.sabe_radio"], "agendar": [{ "evento": "o_botao_na_samambaia", "em": [3, 7] }] }
         }
       }
     ]

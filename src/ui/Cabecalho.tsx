@@ -108,9 +108,12 @@ export function Cabecalho({ vida, aoAbrirFamilia, aoAbrirCarreira, aoAbrirDinhei
             <button class="icone" type="button" aria-label="Menu" onClick={aoAbrirMenu}>
               <Icone nome="menu" />
             </button>
-            <button class="icone" type="button" aria-label="Carreira e poder" onClick={aoAbrirCarreira}>
-              <Icone nome="trabalhar" />
-            </button>
+            {/* No meio de uma história da infância a carreira não ajuda a decidir, e o botão tapava a cena. */}
+            {(vida.idade >= 18 || (!vida.pendente && !feita)) && (
+              <button class="icone" type="button" aria-label="Carreira e poder" onClick={aoAbrirCarreira}>
+                <Icone nome="trabalhar" />
+              </button>
+            )}
           </div>
         </div>
       </Cena>

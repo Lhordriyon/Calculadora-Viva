@@ -5,6 +5,7 @@ import { chao, objeto, parede } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
 import { RODAPE } from '../base.ts';
 import { balao, naCadeira, quarto, salaDeAula } from './lugares.ts';
+import { chuva } from './portao.ts';
 import { adulto, alguem, balanco, entre, gente, gota, sala, toque, type Cenario, type Encenada, type Toque } from './pecas.ts';
 
 type Curso = 'medicina' | 'engenharia' | 'computacao' | 'direito' | 'saude' | 'licenciatura' | 'comunicacao' | 'distancia';
@@ -43,4 +44,34 @@ export const curso = (quais: readonly [Curso, Curso, Curso, Curso]): Cenario => 
   const jp = gente(q, par.ap, { lado: 1, bracos: [[-20, 30], [88, 92 - balanco(t, 2) * 6]], rosto: { vira: 2, olha: 1, expr: 'sorriso', fala: t % 7 < 3 } }, 44, 146); const jv = gente(q, vo, { lado: -1, bracos: [[-92, -96 + balanco(t, 3) * 6], [20, 40]], rosto: { vira: -2, olha: 1, expr: 'serio', fala: t % 9 < 4 } }, 158, 146);
   mesinha(q, 62, 124, 78); const j = naCadeira(q, e.eu, 100, 158, { bracos: [[-50, -140], [40, 130]], rosto: { vira: qual % 2 ? 1 : -1, olha: 1, expr: 'vergonha' } }, 18); gota(q, j.cabeca[0] + 13, j.cabeca[1] - 6, t);
   return [toque(par.papel, 44, 146, jp, 'Esse! Esse aí tem concurso.'), toque('avo', 158, 146, jv, 'E o que dá casa própria, qual é?'), toque('eu', 100, 158, j, '(Uma linha. A vida inteira numa linha.)')];
+};
+
+/** O primeiro emprego: a cama, o celular com a vaga, e o primeiro dia de cada jeito de trabalhar. */
+export const primeiroEmprego: Cenario = (q, e) => {
+  const { t } = e; const par = adulto(e);
+  if (e.quando === 'antes') {
+    quarto(q, e); const j = naCadeira(q, e.eu, 62, 146, { bracos: [[-20, 60], [56, 130]], rosto: { vira: 2, olha: t % 40 < 26 ? -1 : 1, expr: t % 40 < 26 ? 'foco' : 'vergonha' } }); objeto(q, j.maos[1][0] - 4, j.maos[1][1] - 12, 9, 15, (o) => { o.ret(0, 0, 9, 15, 1); o.ret(1, 1, 7, 12, 27); });
+    objeto(q, 104, 58, 66, 90, (o) => { o.ret(0, 0, 66, 90, 1); o.ret(3, 5, 60, 80, 6); o.ret(3, 5, 60, 11, 26); escrever(o, 14, 8, 'VAGAS', 6); for (let i = 0; i < 3; i++) { const y = 20 + i * 15; o.ret(6, y, 54, 12, i === (t >> 4) % 3 ? 20 : 5); o.ret(9, y + 3, 6, 6, [22, 16, 30][i]!); o.ret(18, y + 3, 26, 2, 3); o.ret(18, y + 7, 16, 2, 4); } const sobe = Math.round((1 - entre(t, 2, 14)) * 18); if (sobe < 18) { o.ret(8, 67 + sobe, 50, Math.max(0, 15 - sobe), 24); o.ret(11, 70 + sobe, 34, 2, 21); if (sobe < 8) o.ret(11, 75 + sobe, 22, 2, 21); } });
+    return [toque('eu', 62, 146, j, '“Cinco anos de experiência”. Eu tenho dezoito.'), { x: 104, y: 122, w: 66, h: 26, fala: 'Trim. Mais uma. Trim.' }];
+  }
+  if (e.escolha === 0) {
+    parede(q, RODAPE, 'lisa', 5, 4); chao(q, RODAPE, 'ladrilho', 6, 5); objeto(q, 24, 60, 46, 26, (o) => { o.ret(0, 0, 46, 26, 11); o.ret(2, 2, 42, 22, 6); escrever(o, 5, 6, 'VAGA', 26, 1); o.ret(5, 16, 24, 2, 4); o.ret(33, 6, 7, 7, 22); }); const rh = alguem('moca do rh', 41, true, 'blazer'); const jr = naCadeira(q, rh, 142, 146, { lado: -1, bracos: [[-66, -84 - (t % 16 < 8 ? 10 : 0)], [-30, -60]], rosto: { vira: -2, olha: 1, expr: 'sorriso' } });
+    mesinha(q, 94, 128, 64); const k = t % 16 < 8; objeto(q, 102, 116, 24, 13, (o) => { o.ret(0, 0, 24, 13, 26); o.ret(1, 1, 11, 11, 27); o.ret(13, 1, 10, 11, 20); o.ret(3, 4, 6, 2, 19); if (t > 8) o.ret(15, 5, 6, 4, 16); }); objeto(q, jr.maos[0][0] - 5, (k ? 104 : 109), 9, 9, (o) => { o.ret(2, 0, 5, 5, 12); o.ret(0, 5, 9, 4, 3); });
+    const j = gente(q, { ...e.eu, roupa: 'social', tinta: undefined }, { lado: 1, bracos: [[-10, 20], [70, 84]], rosto: { vira: 3, olha: 1, expr: t > 8 ? 'riso' : 'vergonha' } }, 74, 150); if (t <= 8) gota(q, j.cabeca[0] - 12, j.cabeca[1] - 6, t);
+    return [toque('eu', 74, 150, j, 'Posso tirar foto da página?'), toque('', 142, 146, jr, 'Pronto. Começa segunda. Seis em ponto.'), { x: 100, y: 110, w: 28, h: 20, fala: 'A primeira linha da carteira. O carimbo ainda está molhado.' }];
+  }
+  if (e.escolha === 1) {
+    ceu(q, 96, t, false, 'cinza'); const d = (t * 4) % 46; for (let i = -1; i < 6; i++) casinha(q, i * 46 - d, 108, 40, [31, 17, 9, 28, 24][(i + 5 + Math.floor((t * 4) / 46)) % 5]!, 12, 16, false, 30); q.ret(0, 108, q.w, 52, 3); q.ret(0, 108, q.w, 4, 5); for (let i = -1; i < 7; i++) q.ret(i * 36 - ((t * 6) % 36), 154, 18, 2, 5); chuva(q, t);
+    const roda = (x: number): void => { q.elipse(x, 142, 10, 10, 0); q.elipse(x, 142, 8, 8, 4); q.elipse(x, 142, 2, 2, 6); const g = (t * 40) * Math.PI / 180; for (const f of [0, Math.PI / 2]) q.linha(Math.round(x - 7 * Math.cos(g + f)), Math.round(142 - 7 * Math.sin(g + f)), Math.round(x + 7 * Math.cos(g + f)), Math.round(142 + 7 * Math.sin(g + f)), 6); }; roda(78); roda(126);
+    const p = balanco(t, 1) * 16; const j = gente(q, e.eu, { lado: 1, quadril: 16, tronco: 16, pernas: [[40 + p, -10], [44 - p, -6]], bracos: [[62, 76], [66, 80]], rosto: { vira: 3, olha: 0, expr: 'foco' } }, 98, 146, false, 0); q.linha(78, 142, 98, 128, 16); q.linha(98, 128, 120, 126, 16); q.linha(98, 128, 102, 142, 16); q.linha(78, 142, 102, 142, 16); q.linha(118, 118, 126, 142, 16); q.linha(114, 117, 122, 117, 2);
+    objeto(q, j.cabeca[0] - 40, j.cabeca[1] + 2, 25, 27, (o) => { o.ret(0, 0, 25, 27, 16); o.ret(0, 0, 25, 4, 17); o.ret(5, 10, 15, 9, 6); o.ret(9, 12, 7, 5, 16); }); q.ret(j.cabeca[0] - 11, j.cabeca[1] - 15, 23, 7, 19); q.ret(j.cabeca[0] - 12, j.cabeca[1] - 9, 25, 2, 18); balao(q, 140, 66, '7 KM', 26, 1);
+    return [toque('eu', 98, 146, j, 'Chego em seis minutos. Ou em nove. Está chovendo para cima.'), { x: j.cabeca[0] - 42, y: j.cabeca[1], w: 28, h: 30, fala: 'A pizza está de lado. Não conte para ninguém.' }];
+  }
+  if (e.escolha === 2) {
+    quarto(q, e, true); const sono = t % 50 > 34; const j = naCadeira(q, e.eu, 88, 146, { lado: 1, tronco: sono ? 14 : 4, bracos: [[30, 80], [60, 86 + balanco(t, 2) * 8]], rosto: { vira: 2, olha: 1, pisca: sono, expr: sono ? 'sono' : 'foco' } }); mesinha(q, 94, 128, 62); for (let i = 0; i < 5; i++) objeto(q, 132 + (i % 2) * 2, 121 - i * 7, 22, 7, (o) => { o.ret(0, 0, 22, 7, [26, 16, 21, 30, 12][i]!); o.ret(3, 2, 12, 2, 20); }); q.ret(104, 124, 20, 4, 6); q.ret(106, 125, 12, 1, 4); caneca(q, 120, 117, t);
+    objeto(q, 36, 62, 34, 30, (o) => { o.ret(0, 0, 34, 30, 6); o.ret(0, 0, 34, 8, 16); for (let i = 0; i < 12; i++) { o.ret(3 + (i % 5) * 6, 11 + Math.floor(i / 5) * 6, 4, 4, 5); if (i < Math.min(12, t >> 1)) { o.px(4 + (i % 5) * 6, 12 + Math.floor(i / 5) * 6, 16); o.px(5 + (i % 5) * 6, 13 + Math.floor(i / 5) * 6, 16); } } }); return [toque('eu', 88, 146, j, 'Artigo 37… Artigo 37… Artigo…'), { x: 36, y: 62, w: 34, h: 30, fala: 'Cada X é um dia. Falta só tudo.' }];
+  }
+  parede(q, RODAPE, 'lisa', 20, 19); chao(q, RODAPE, 'ladrilho', 11, 12); for (let k = 0; k < 3; k++) { q.ret(24, 72 + k * 15, 152, 3, 12); for (let i = 0; i < 17; i++) objeto(q, 27 + i * 9, 61 + k * 15 + (i % 3), 7, 11 - (i % 3), (o) => { o.ret(0, 0, 7, 11, [16, 26, 22, 19, 30, 17][(i + k * 2) % 6]!); o.ret(1, 4, 5, 3, 6); }); }
+  const jp = gente(q, par.ap, { lado: -1, bracos: [[-96, -100 + balanco(t, 2) * 10], [-20, 40]], rosto: { vira: -2, olha: 0, expr: 'serio', fala: t % 5 < 3 } }, 138, 148); const j = gente(q, { ...e.eu, roupa: 'polo', tinta: [16, 15] }, { lado: 1, bracos: [[-30, 60], [50, 100]], rosto: { vira: 2, olha: t % 30 < 20 ? 1 : -1, expr: 'vergonha' } }, 78, 148); objeto(q, 30, 128, 140, 32, (o) => { o.ret(0, 0, 140, 5, 11); o.ret(0, 5, 140, 27, 12); for (let i = 1; i < 7; i++) o.ret(i * 20, 8, 1, 24, 13); }); objeto(q, 98, 114, 20, 15, (o) => { o.ret(0, 6, 20, 9, 3); o.ret(4, 0, 12, 7, 2); o.ret(6, 2, 8, 3, 23); });
+  return [toque(par.papel, 138, 148, jp, 'Freguês tem sempre razão. Menos o seu tio.'), toque('eu', 78, 148, j, 'E o meu dia de folga?')];
 };

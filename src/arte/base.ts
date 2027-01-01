@@ -43,4 +43,8 @@ export interface Ctx {
   canal: (nome: string) => number;
   /** O que as escolhas da infância penduraram na parede, da mais antiga para a mais nova (encena/mural.ts). */
   mural?: readonly string[];
+  /** O aperto da família, à vista: 1, as contas pelo chão; 2, a TV foi vendida e o teto pinga. */
+  aperto?: 0 | 1 | 2;
+  /** A família do circo mora no trailer. */
+  trailer?: boolean;
 }

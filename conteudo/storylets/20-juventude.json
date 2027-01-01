@@ -1,6 +1,7 @@
 [
   {
     "id": "primeiro_emprego",
+    "encenada": true,
     "idade": [18, 24],
     "marco": true,
     "condicoes": {
@@ -8,7 +9,7 @@
       "renda": { "max": 0 },
       "semMarcas": ["cursando", "formado", "concurseiro", "profissional", "influencer"]
     },
-    "texto": "Hora de arrumar trabalho. No celular, três possibilidades e {mensagem_de}: \"{recado}\"",
+    "texto": "Hora de arrumar trabalho. {mensagem_de} escreveu: \"{recado}\"",
     "resumo": "foi procurar o primeiro emprego",
     "trechos": {
       "a_vaga": [
@@ -31,9 +32,9 @@
         { "texto": "[já viu aquela vaga que eu te mandei?|a filha da vizinha arrumou emprego, viu?|tem vaga no mercado da esquina, hein]" }
       ],
       "mensagem_de": [
-        { "se": { "mae.vivo": true }, "texto": "uma mensagem de {mae}" },
-        { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "uma mensagem de {pai}" },
-        { "texto": "uma mensagem da tia" }
+        { "se": { "mae.vivo": true }, "texto": "{mae}" },
+        { "se": { "pai.ausente": false, "pai.vivo": true }, "texto": "{pai}" },
+        { "texto": "Uma tia" }
       ],
       "quem_banca": [
         { "se": { "mae.vivo": true, "pai.ausente": false, "pai.vivo": true }, "texto": "{mae} e {pai} vão" },
@@ -44,7 +45,7 @@
     },
     "escolhas": [
       {
-        "texto": "Carteira assinada, na primeira que chamar",
+        "texto": "Carteira assinada",
         "resumo": "assinou a carteira na primeira vaga que chamou",
         "resultado": {
           "texto": "{a_vaga}",
@@ -80,9 +81,10 @@
         }
       },
       {
-        "texto": "Trabalhar no negócio da família",
+        "texto": "O negócio da família",
         "resumo": "foi trabalhar no negócio da família",
         "condicoes": { "marcas": ["negocio_familiar"] },
+        "soSeCabe": true,
         "bloqueio": "a família não tem negócio",
         "resultado": {
           "texto": "Salário de parente: pontual, curto e com sermão incluído. Mas você aprende tudo por dentro.",

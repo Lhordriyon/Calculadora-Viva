@@ -579,6 +579,11 @@ button {
   white-space: nowrap;
 }
 
+/* Na história, o desenho manda: o nome, o rosto e a idade já estão na cena e no texto, e saem da frente do que acontece. */
+.cena.com-evento .topo > :not(.botoes-topo) {
+  display: none;
+}
+
 .botoes-topo {
   display: grid;
   grid-template-columns: repeat(3, 44px);
@@ -1068,6 +1073,7 @@ button {
 }
 
 /* O ano das diretorias, numa linha: o que cada uma decidiu fica a um toque. */
+.entrada .ja-lida summary,
 .entrada .diretorias summary {
   display: flex;
   align-items: center;
@@ -1078,6 +1084,7 @@ button {
   cursor: pointer;
 }
 
+.entrada .ja-lida p,
 .entrada .diretorias p {
   padding-block: 8px;
   border-top: 1px solid var(--borda);

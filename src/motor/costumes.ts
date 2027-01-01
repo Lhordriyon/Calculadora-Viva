@@ -4,6 +4,7 @@
  * (`cobra` no storylet) só chega quando há duas escolhas dele, de anos e histórias diferentes, que ninguém lembrou ainda.
  * O texto cita as duas ({antes}) e elas são a causa: nada aqui é estado novo, tudo sai do livro.
  */
+import { acertarCidade } from './frase.ts';
 import type { Entrada, EstadoVida } from './tipos.ts';
 
 export const COSTUMES = ['crianca', 'presente', 'ausente', 'trabalho', 'calado', 'firme', 'risco', 'cauteloso', 'rua', 'folga'] as const;
@@ -56,5 +57,5 @@ export function escolhasQueVoltam(e: EstadoVida, costume: string): [Entrada, Ent
 
 /** "Aos 22, você ficou até tarde…; aos 34, se jogou no trabalho…." */
 export function textoDasEscolhas([a, b]: readonly [Entrada, Entrada]): string {
-  return `Aos ${a.idade}, você ${a.escolha!.resumo}; aos ${b.idade}, ${b.escolha!.resumo}.`;
+  return acertarCidade(`Aos ${a.idade}, você ${a.escolha!.resumo}; aos ${b.idade}, ${b.escolha!.resumo}.`);
 }

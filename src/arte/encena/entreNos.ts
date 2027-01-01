@@ -3,8 +3,8 @@ import { chao, objeto, parede } from '../moveis.ts';
 import { posar } from '../corpo.ts';
 import { RODAPE } from '../base.ts';
 import { carro, casinha, ceu } from '../fora.ts';
-import type { Quadro } from '../quadro.ts';
-import type { Aparencia } from '../gente.ts';
+import { Quadro } from '../quadro.ts';
+import { retrato, type Aparencia } from '../gente.ts';
 import { balao, camaDeLado, cozinha, escolar, naCadeira, nuvemDePensar, quarto, relogioDeParede, salaDeAula } from './lugares.ts';
 import { adulto, alguem, balanco, entre, gente, gota, sala, toque, vai, type Cenario, type Encenada, type Toque } from './pecas.ts';
 
@@ -19,14 +19,21 @@ export const brigaIrmao: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = oIrmao(e);
   if (e.quando === 'antes') {
     sala(q, e, 0);
-    const bate = t % 16 < 4; const treme = bate ? (t % 2 ? 1 : -1) : 0;
-    objeto(q, 82 + treme, 60, 36, 66, (o) => { o.ret(0, 0, 36, 66, 12); o.ret(4, 4, 28, 62, 11); o.moldura(8, 9, 20, 20, 12); o.moldura(8, 35, 20, 24, 12); o.ret(26, 32, 3, 3, 19); });
-    if (bate) { for (const d of [-1, 1]) for (let i = 0; i < 3; i++) q.linha(100 + d * 22, 70 + i * 20, 100 + d * 28, 66 + i * 20, 1); balao(q, 100, 62, 'BAM!', 16, 2); }
-    else if (t % 32 > 20) { balao(q, 158, 66, 'TOC TOC', 2, 1); }
-    const j = gente(q, e.eu, { lado: 1, tronco: 8, bracos: [[-30, -50], [70, 100 + balanco(t, 2) * 10]], rosto: { vira: 3, expr: 'raiva', fala: t % 6 < 3 } }, 52, 153);
-    const ji = gente(q, ap, { lado: -1, tronco: -8, bracos: [[-70, -100 - balanco(t, 3) * 10], [30, 50]], rosto: { vira: -3, expr: 'raiva', fala: t % 6 > 2 } }, 148, 153);
-    rabisco(q, 52, j.cabeca[1] - 24, t); rabisco(q, 148, ji.cabeca[1] - 24, t + 3, 16);
-    toques.push(toque('eu', 52, 153, j, 'Você COMEÇOU! Você sempre começa!'), toque(papel, 148, 153, ji, 'Eu? EU?! Olha quem fala!'), { x: 136, y: 58, w: 44, h: 20, fala: 'O vizinho, na parede: “Ô DE CASA!”' });
+    // O motivo está na mão dos dois: o que o texto diz é o que eles puxam.
+    const x = e.texto ?? ''; const motivo = /roupa/.test(x) ? 'roupa' : /carregador/.test(x) ? 'fio' : /tabela/.test(x) ? 'tabela' : /apelido/.test(x) ? 'apelido' : /pote/.test(x) ? 'pote' : 'controle';
+    const puxa = Math.round(Math.sin(t / 3) * 5); const c = 100 + puxa;
+    if (motivo === 'controle') objeto(q, 76, 66, 48, 32, (o) => { o.ret(0, 0, 48, 32, e.ctx.nivel <= 2 ? 12 : 1); o.ret(2, 2, 44, 26, [27, 31, 23, 19][(t >> 2) % 4]!); if (t % 8 < 4) for (let i = 0; i < 26; i += 3) o.ret(2, 2 + i, 44, 1, 6); else { o.elipse(24, 15, 7, 7, 20); o.px(21, 13, 0); o.px(27, 13, 0); } o.ret(18, 30, 12, 2, 2); });
+    if (/vizinho bateu/.test(x) && t % 32 > 18) balao(q, 136, 74, 'TOC TOC!', 2, 1);
+    const j = gente(q, e.eu, { lado: 1, tronco: -12, pernas: [[-10, 0], [26, 0]], bracos: [[70, 92], [72, 90]], rosto: { vira: 3, expr: 'raiva', fala: t % 6 < 3 } }, 64 + puxa, 153);
+    const ji = gente(q, ap, { lado: -1, tronco: 12, pernas: [[-26, 0], [10, 0]], bracos: [[-72, -90], [-70, -92]], rosto: { vira: -3, expr: 'raiva', fala: t % 6 > 2 } }, 136 + puxa, 153);
+    const my = j.maos[1][1];
+    if (motivo === 'controle') objeto(q, c - 21, my - 4, 42, 9, (o) => { o.ret(0, 0, 42, 9, 1); o.ret(3, 3, 3, 3, 16); for (let i = 9; i < 38; i += 4) { o.ret(i, 2, 2, 2, 5); o.ret(i, 5, 2, 2, 4); } });
+    if (motivo === 'roupa') objeto(q, c - 18, my - 4, 36, 22, (o) => { o.ret(0, 0, 36, 7, 19); o.ret(8, 0, 20, 22, 19); o.ret(14, 0, 8, 3, 9); o.elipse(20, 13, 5, 4, 12); o.elipse(15, 17, 2, 2, 13); });
+    if (motivo === 'pote') objeto(q, c - 16, my - 15, 33, 24, (o) => { o.ret(0, 0, 33, 4, 27); o.ret(2, 4, 29, 20, 28); o.ret(4, 9, 25, 9, 20); escrever(o, 7, 11, 'MEU!', 16); o.ret(5, 20, 8, 2, 13); });
+    if (motivo === 'fio') { for (let i = -18; i < 19; i++) q.ret(c + i, my + Math.round(Math.sin((i + t) / 4) * 1.5), 1, 2, 6); objeto(q, c - 5, my - 5, 11, 11, (o) => { o.ret(0, 0, 11, 11, 6); o.ret(4, 3, 3, 5, 19); }); }
+    if (motivo === 'tabela') objeto(q, c - 17, my - 16, 34, 26, (o) => { o.ret(0, 0, 34, 26, 6); escrever(o, 4, 2, 'LOUCA', 26); for (let y = 9; y < 25; y += 5) { o.ret(2, y, 30, 1, 4); o.ret(25, y + 1, 4, 3, y < 20 ? 16 : 5); } });
+    if (motivo === 'apelido') { rabisco(q, 64 + puxa, j.cabeca[1] - 22, t); balao(q, 130, my - 52, 'PIPOCA!', 30, 1); }
+    toques.push(toque('eu', 64, 153, j, 'Você COMEÇOU! Você sempre começa!'), toque(papel, 136, 153, ji, 'Eu? EU?! Olha quem fala!'), { x: 136, y: 58, w: 44, h: 20, fala: 'O vizinho, na parede: “Ô DE CASA!”' });
     return toques;
   }
   if (e.escolha === 0) {
@@ -149,18 +156,22 @@ export const lutoCedo: Cenario = (q, e) => {
   const { papel, ap } = adulto(e); const deLuto: Aparencia = { ...ap, roupa: alguem('luto', 40, ap.mulher, 'luto').roupa };
   if (e.quando === 'antes') {
     sala(q, e, 84);
-    objeto(q, 86, 106, 28, 42, (o) => { o.ret(2, 0, 24, 22, 12); for (let i = 5; i < 24; i += 4) o.ret(i, 2, 2, 18, 11); o.ret(0, 22, 28, 4, 12); o.ret(3, 26, 3, 16, 2); o.ret(22, 26, 3, 16, 2); o.ret(4, 0, 9, 20, 27); o.ret(4, 4, 9, 2, 6); o.ret(4, 12, 9, 2, 6); });
-    objeto(q, 92, 120, 15, 8, (o) => { o.ret(0, 2, 15, 6, 11); o.ret(0, 0, 15, 3, 10); });
-    for (const [x, k, m] of [[36, 'visita um', true], [166, 'visita dois', false]] as const) gente(q, { ...alguem(k, 50, m, 'luto') }, { bracos: [[-20, 50], [20, -50]], rosto: { vira: x < 100 ? 2 : -2, olha: 1, expr: 'serio', fala: (t + x) % 30 < 6 } }, x, 142);
+    // O retrato de quem partiu, as flores, as duas velas: é disto que a casa está cheia.
+    objeto(q, 78, 124, 44, 30, (o) => { o.ret(0, 0, 44, 30, 6); o.ret(0, 0, 44, 3, 5); for (let i = 3; i < 44; i += 8) o.ret(i, 3, 2, 27, 5); });
+    objeto(q, 86, 92, 28, 32, (o) => { o.ret(0, 0, 28, 32, 12); o.ret(2, 2, 24, 28, 19); o.ret(4, 4, 20, 24, 28); const f = new Quadro(20, 24, 28); f.colar(retrato(e.partiu ?? alguem('quem partiu', 66, true, 'florido'), {}), -6, -7, false); o.colar(f, 4, 4, false); for (let i = 0; i < 9; i++) o.ret(19 + i, i, 3, 1, 0); });
+    for (const x of [80, 118]) { q.ret(x - 1, 114, 4, 11, 6); q.ret(x, 110 - ((t + x) % 3 > 1 ? 1 : 0), 2, 4, 19); q.px(x, 112, 18); }
+    for (const [x, c] of [[86, 31], [91, 6], [96, 19], [103, 31], [109, 6], [114, 30]] as const) { q.elipse(x, 124, 3, 3, 0); q.elipse(x, 124, 2, 2, c); q.ret(x, 127, 1, 4, 22); }
+    for (const [x, k, m] of [[34, 'visita um', true], [170, 'visita dois', false]] as const) gente(q, { ...alguem(k, 50, m, 'luto') }, { bracos: [[-20, 50], [20, -50]], rosto: { vira: x < 100 ? 2 : -2, olha: 1, expr: 'serio', fala: (t + x) % 30 < 6 } }, x, 142);
     const j = gente(q, e.eu, { bracos: [[-12, 10], [12, -10]], rosto: { vira: t % 50 < 30 ? 3 : 0, expr: t % 50 < 30 ? 'serio' : 'choro' } }, 62, 154);
     const jm = gente(q, deLuto, { lado: -1, bracos: [[-40, -160], [20, 30]], maosNoRosto: true, rosto: { vira: -2, olha: 1, expr: 'choro' } }, 138, 152);
-    toques.push(toque('eu', 62, 154, j, 'Ninguém senta ali. Eu também não.'), toque(papel, 138, 152, jm, 'Vem cá. Fica aqui comigo.'), { x: 84, y: 104, w: 32, h: 44, fala: 'O chapéu ainda está no lugar.' });
+    toques.push(toque('eu', 62, 154, j, 'Ninguém senta ali. Eu também não.'), toque(papel, 138, 152, jm, 'Vem cá. Fica aqui comigo.'), { x: 84, y: 90, w: 32, h: 60, fala: 'Escolheram a foto em que você também estava. Cortaram você.' });
     return toques;
   }
   if (e.escolha === 0) {
-    quarto(q, e, true); camaDeLado(q, 30, 146, 104, 26);
-    const j = posar(q, e.eu, { tronco: -90, cabeca: -90, quadril: 24, pernas: [[70, 110], [80, 120]], bracos: [[40, 130], [60, 150]], rosto: { pisca: t > 24, expr: t > 24 ? 'sorriso' : 'choro' } }, 84, 146);
-    objeto(q, j.cabeca[0] + 8, j.cabeca[1] - 4, 24, 17, (o) => { o.ret(0, 3, 24, 14, 27); o.ret(0, 7, 24, 2, 6); o.ret(0, 13, 24, 2, 6); o.ret(4, 0, 6, 4, 28); o.ret(14, 0, 6, 4, 28); });
+    quarto(q, e, true); let j = { cabeca: [56, 126] as readonly number[] } as { cabeca: readonly [number, number] };
+    // Deitada de verdade: a cabeça no travesseiro, o corpo embaixo da coberta e o casaco apertado no peito.
+    camaDeLado(q, 30, 146, 104, 26, () => { j = posar(q, { ...e.eu, roupa: 'listrada', tinta: [28, 27], estado: 'saudavel' }, { tronco: -90, cabeca: -90, quadril: 12, pernas: [[90, 90], [90, 90]], bracos: [[60, 110], [60, 130]], rosto: { pisca: t > 24, expr: t > 24 ? 'sorriso' : 'choro' } }, 84, 146); });
+    objeto(q, j.cabeca[0] + 11, j.cabeca[1] - 9, 24, 17, (o) => { o.ret(0, 3, 24, 14, 27); o.ret(0, 7, 24, 2, 6); o.ret(0, 13, 24, 2, 6); o.ret(4, 0, 6, 4, 28); o.ret(14, 0, 6, 4, 28); });
     for (let i = 0; i < 4; i++) { const k = (t + i * 8) % 32; q.px(j.cabeca[0] + 20 + Math.round(Math.sin(k / 4 + i) * 5), j.cabeca[1] - 10 - k, 19); }
     toques.push({ x: 40, y: 104, w: 84, h: 42, quem: 'eu', fala: 'Ainda tem o cheiro. Não lava. Por favor.' });
     return toques;
@@ -239,8 +250,8 @@ export const peitoChiando: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = adulto(e);
   if (e.quando === 'antes') {
     quarto(q, e, true); for (let i = 0; i < 8; i++) q.px(132 + ((i * 7 + (t >> 1)) % 34), 60 + ((i * 11 + t) % 32), 6);
-    camaDeLado(q, 30, 148, 84, 27); const tosse = t % 20 < 6;
-    const j = posar(q, e.eu, { quadril: 20, pernasNaFrente: true, pernas: [[-60, 60], [60, -60]], tronco: tosse ? 10 : 0, bracos: [[-36, 110], [36, -110]], rosto: { expr: tosse ? 'dor' : 'choro' } }, 70, 146);
+    camaDeLado(q, 30, 148, 84, 27); q.ret(56, 133, 30, 2, 26); const tosse = t % 20 < 6;
+    const j = posar(q, e.eu, { quadril: 11, pernasNaFrente: true, pernas: [[-60, 60], [60, -60]], tronco: tosse ? 10 : 0, bracos: [[-36, 110], [36, -110]], rosto: { expr: tosse ? 'dor' : 'choro' } }, 70, 146);
     for (let i = 0; i < 3; i++) { const k = (t + i * 5) % 15; q.linha(86 + k, j.cabeca[1] + 12 - i * 5, 89 + k, j.cabeca[1] + 10 - i * 5, 28); q.linha(89 + k, j.cabeca[1] + 10 - i * 5, 92 + k, j.cabeca[1] + 12 - i * 5, 28); }
     if (tosse) balao(q, 96, 76, 'COF! COF!', 16, 1); else balao(q, 96, 76, 'XIIII...', 26, 1);
     const jm = gente(q, ap, { lado: -1, tronco: -14, bracos: [[-64, -84], [-30, -60]], rosto: { vira: -3, olha: 1, expr: 'susto' } }, 128, 152);
@@ -253,7 +264,9 @@ export const peitoChiando: Cenario = (q, e) => {
     objeto(q, 44, 126, 54, 24, (o) => { o.ret(0, 0, 54, 7, 27); o.ret(4, 7, 4, 17, 3); o.ret(46, 7, 4, 17, 3); });
     const puxa = t % 24 < 12; const j = posar(q, e.eu, { quadril: 26, pernasNaFrente: true, pernas: [[-16, 0], [16, 0]], bracos: [[-20, 20], puxa ? [48, 150] : [60, 100]], maosNoRosto: puxa, rosto: { vira: 2, olha: 0, expr: puxa ? 'foco' : 'riso' } }, 70, 150);
     const [mx, my] = j.maos[1]; objeto(q, mx - 4, my - 8, 8, 11, (o) => { o.ret(3, 0, 4, 7, 5); o.ret(0, 6, 8, 4, 27); }); if (!puxa) for (let i = 0; i < 4; i++) q.px(mx - 2 + i * 2, my - 12 - ((t + i) % 5), 6);
-    const jm = gente(q, alguem('pediatra do posto', 39, true, 'jaleco'), { lado: -1, bracos: [[-120, -140], [20, 30]], rosto: { vira: -2, expr: 'sorriso', fala: t % 6 < 3 } }, 156, 150);
+    // No colo de quem trouxe; a pediatra ao lado do cartaz, com a vareta no balão preguiçoso.
+    const jc = gente(q, ap, { bracos: [[-10, 20], [64, 96]], rosto: { vira: 2, olha: 1, expr: 'sorriso' } }, 36, 152); toques.push(toque(papel, 36, 152, jc, 'Um, dois, três… puxa.'));
+    const jm = gente(q, alguem('pediatra do posto', 39, true, 'jaleco'), { lado: -1, bracos: [[-104, -124], [20, 30]], rosto: { vira: -2, expr: 'sorriso', fala: t % 6 < 3 } }, 160, 150); q.linha(jm.maos[0][0], jm.maos[0][1], 128, 80, 11); q.linha(jm.maos[0][0], jm.maos[0][1] + 1, 128, 81, 12);
     toques.push(toque('eu', 70, 150, j, 'Sopra a vela… cheira a flor…'), toque('', 156, 150, jm, 'Aqui moram dois balões. Este é preguiçoso.'), { x: 100, y: 52, w: 46, h: 40, fala: 'Os dois balões. O da esquerda precisa de ajuda.' });
     return toques;
   }

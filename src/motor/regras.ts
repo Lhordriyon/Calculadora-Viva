@@ -1162,3 +1162,6 @@ export const DIPLOMA_NA_AREA = 1.6;
 
 /** A fortuna de quem não depende de salário (reais de hoje): a 4% ao ano, rende mais do que quase todo cargo paga. As frases do emprego mudam daqui para cima. */
 export const VIVE_DE_RENDA = 5_000_000;
+
+/** A idade em que o noticiário do país entra na história de quem joga (antes dela, a notícia fica no livro e não na tela). */
+export const IDADE_DO_NOTICIARIO = 13;

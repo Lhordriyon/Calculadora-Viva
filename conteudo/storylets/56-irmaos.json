@@ -66,10 +66,11 @@
         { "se": { "ator.traco": "piadista" }, "texto": "porque {ator} espalhou o seu apelido de casa na escola inteira" },
         { "se": { "ator.traco": "gastador" }, "texto": "pelo carregador do celular, que nunca está onde deveria" },
         { "se": { "ator.traco": "rigido" }, "texto": "porque {ator} fez uma tabela de quem lava a louça e você não assinou" },
+        { "se": { "idade": { "min": 11 } }, "texto": "porque {ator} comeu o que estava num pote com o seu nome" },
         { "texto": "pelo controle da TV, como sempre" }
       ]
     },
-    "texto": "Briga feia em casa, {motivo}. A porta bateu duas vezes e o vizinho bateu na parede.",
+    "texto": "Briga feia em casa, {motivo}. [A porta bateu duas vezes e o vizinho bateu na parede.|Vocês aumentaram a voz, e o vizinho aumentou o rádio.]",
     "resumo": "brigou com {ator} {motivo}",
     "escolhas": [
       {
@@ -94,7 +95,7 @@
         "texto": "Contar tudo para a família",
         "resumo": "dedurou {ator} para a família",
         "resultado": {
-          "texto": "{ator} ficou de castigo, e você ficou com o controle. {ator:Ele|Ela} jurou vingança, e irmão cumpre.",
+          "texto": "{ator} ficou de castigo, e o sofá inteiro ficou para você. {ator:Ele|Ela} jurou vingança, e irmão cumpre.",
           "efeitos": { "agendar": [{"evento": "o_ultimo_biscoito", "em": [2, 5]}], "ator.magoa": 10, "ator.confianca": -10, "felicidade": 1 }
         }
       }

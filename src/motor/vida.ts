@@ -53,6 +53,7 @@ import { anoDoEco } from './eco.ts';
 import { anoDaImitacao } from './mimesis.ts';
 import { anoDaFaculdade } from './faculdade.ts';
 import { regraDoPoder } from './poder.ts';
+import { IDADE_DO_NOTICIARIO } from './regras.ts';
 import { personagensAgem, regraDaCasa, regraDoAmor, regraDoFundo, regrasDosPersonagens } from './familia.ts';
 import { ganhar, lancar, perder, somar } from './livro.ts';
 import { morrer } from './morte.ts';
@@ -449,7 +450,8 @@ const ETAPAS: Record<IdEtapa, (x: Ano) => void> = {
       aplicarStorylet(e, c, escolhido.s, escolhido.ator, escolhido.causa, { causas: escolhido.causas, ...(escolhido.fonte ? { fonte: escolhido.fonte } : {}) });
       return;
     }
-    const visiveis = e.historico.slice(x.inicio).filter((h) => h.tipo !== 'regra');
+    // A notícia do país não conta o ano de uma criança: escondida da tela, ela deixava o ano em branco.
+    const visiveis = e.historico.slice(x.inicio).filter((h) => h.tipo !== 'regra' && !h.calada && !(h.tipo === 'mundo' && e.idade < IDADE_DO_NOTICIARIO));
     if (visiveis.length === 0) registrarLinha(e, c);
   },
 };

@@ -81,15 +81,22 @@ interface Props {
   feita?: Entrada | null;
 }
 
+/** Onde o ano de uma criança aconteceu, na aba da tela do ano. */
+const NOME_DO_ANO: Partial<Record<Onde, string>> = { praia: 'Praia', festa: 'Festa', estadio: 'Campinho', palco: 'Ensaio', roca: 'Roça', loja: 'Feira', hospital: 'Posto' };
+
 export function Cena({ vida, conteudo, parada, children, feita = null }: Props) {
   const p = vida.pendente;
-  const [aba, setAba] = useState<'casa' | 'rua' | 'trabalho'>('casa');
+  const [aba, setAba] = useState<'casa' | 'rua' | 'trabalho' | 'ano'>('casa');
   // No ano em que a marca ficou na calçada, a tela do ano abre na rua: é lá que se vê.
   const daRua = ['caramelo_da_rua', 'patas_na_calcada'].some((m) => { const k = vida.entidades['eu']!.q[m]; return k !== undefined && k.v === 1 && k.ano === vida.ano; });
-  useEffect(() => setAba(daRua ? 'rua' : 'casa'), [daRua, vida.semente]);
   const trabalho = ondeTrabalha(vida);
+  // O ano sem história, na infância, abre onde ele aconteceu: a rua do futebol, a praia das férias, o pátio da escola.
+  const linha = vida.idade < 18 ? vida.historico.at(-1) : undefined;
+  const doAno: Onde | undefined = linha && linha.tipo === 'linha' && linha.idade === vida.idade ? ondeAcontece(vida, linha.texto, '') : undefined;
+  const fora = doAno && ['praia', 'festa', 'estadio', 'palco', 'roca', 'loja', 'hospital'].includes(doAno) ? doAno : undefined;
+  useEffect(() => setAba(daRua || doAno === 'rua' ? 'rua' : doAno === 'escola' && trabalho === 'escola' ? 'trabalho' : fora ? 'ano' : 'casa'), [daRua, doAno, fora, trabalho, vida.idade, vida.semente]);
   const ali = p ? null : feita;
-  const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, idDaRef(ali.ref), conteudo.porId.get(idDaRef(ali.ref))?.palco) : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
+  const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, idDaRef(ali.ref), conteudo.porId.get(idDaRef(ali.ref))?.palco) : aba === 'ano' && fora ? fora : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
   // A história com cena própria desenha tudo: o lugar, a pose e, depois da escolha, o que aconteceu.
   const cenario = CENARIOS[p ? p.storylet : ali ? idDaRef(ali.ref) : ''];
   const partes = useRef<Toque[]>([]);
@@ -126,8 +133,11 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
       return guardados.get(papel);
     };
     const eu = aparenciaDe(vida, 'eu', rostos, true);
+    const deQuem = p ? p.ator : ali?.ator;
+    const foi = deQuem ? vida.entidades[deQuem] : undefined;
+    const partiu = foi && foi.tipo === 'pessoa' && foi.vivo === false ? { ...aparenciaDe(vida, deQuem!, rostos, true), estado: 'feliz' as const } : undefined;
     // O gesso é do fim da cena, não do começo dela.
-    return { quem, eu: eu.queda === 'gesso' ? { ...eu, queda: undefined } : eu };
+    return { quem, partiu, eu: eu.queda === 'gesso' ? { ...eu, queda: undefined } : eu };
   }, [vida, cenario]);
 
   // O que acabou de acontecer aparece em cima da cabeça: moedas, coração, nuvem.
@@ -180,7 +190,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
       const passou = quieto ? (ali ? 60 : 3) : k - entrou.current;
       const marcas = vida.entidades['eu']!.q;
       const ctx = ctxDe(vida, conteudo, { t: passou, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 });
-      partes.current = cenario(q, { t: passou, quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, eu: elenco.eu, quem: elenco.quem, marca: (m) => (marcas[m]?.v ?? 0) > 0, ctx });
+      partes.current = cenario(q, { t: passou, quando: ali ? 'depois' : 'antes', escolha: ali?.escolha?.indice ?? 0, certo: ali?.certo ?? true, eu: elenco.eu, ator: p ? p.ator : ali?.ator, texto: p ? p.texto : ali?.texto, partiu: elenco.partiu, quem: elenco.quem, marca: (m) => (marcas[m]?.v ?? 0) > 0, ctx });
       mao.pontos = mao.pontos.filter((a) => k - a.t < 5);
       for (const a of mao.pontos) for (let i = 0; i < 6; i++) { const d = 2 + (k - a.t) * 3; q.px(Math.round(a.x + Math.cos((i * Math.PI) / 3) * d), Math.round(a.y + Math.sin((i * Math.PI) / 3) * d), i % 2 ? 20 : 6); }
       return pintar(el, q);
@@ -289,9 +299,9 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
       )}
       {!p && !ali && vida.vivo && (
         <div class="abas-da-cena" role="group" aria-label="Onde olhar">
-          {(['casa', 'rua', ...(trabalho ? ['trabalho' as const] : [])] as const).map((a) => (
+          {([...(fora ? ['ano' as const] : []), 'casa', 'rua', ...(trabalho && !fora ? ['trabalho' as const] : [])] as const).map((a) => (
             <button type="button" key={a} aria-pressed={aba === a || (a === 'casa' && aba === 'trabalho' && !trabalho)} onClick={() => setAba(a)}>
-              <span>{a === 'casa' ? 'Casa' : a === 'rua' ? (vida.entidades['lugar']?.nome ?? 'Rua') : noTrabalho}</span>
+              <span>{a === 'ano' ? NOME_DO_ANO[fora!] : a === 'casa' ? 'Casa' : a === 'rua' ? (vida.entidades['lugar']?.nome ?? 'Rua') : noTrabalho}</span>
             </button>
           ))}
         </div>

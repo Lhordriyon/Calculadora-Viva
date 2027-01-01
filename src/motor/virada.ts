@@ -7,6 +7,7 @@
  * Causas podem ser do jogador (escolha, ação) ou do mundo (o pai que perdeu o
  * emprego, a avó que morreu).
  */
+import { acertarCidade } from './frase.ts';
 import { esperasDe } from './prazos.ts';
 import { lugarNaVida } from './lugar.ts';
 import { type Capitulo, capitulosDe, capitulosDoCartao } from './capitulos.ts';
@@ -211,8 +212,8 @@ function melhorConsequencia(origem: Entrada, descendentes: Entrada[], ler: (h: E
 
 /** Texto da causa, com sujeito. Escolhas e ações são do jogador; o resto já vem com sujeito. */
 function frase(h: Entrada): { texto: string; doJogador: boolean } | null {
-  if (h.escolha) return { texto: `você ${h.escolha.resumo}`, doJogador: true };
-  if ((h.tipo === 'acao' || h.tipo === 'dinheiro') && h.resumo) return { texto: `você ${h.resumo}`, doJogador: true };
+  if (h.escolha) return { texto: acertarCidade(`você ${h.escolha.resumo}`), doJogador: true };
+  if ((h.tipo === 'acao' || h.tipo === 'dinheiro') && h.resumo) return { texto: acertarCidade(`você ${h.resumo}`), doJogador: true };
   // O resumo entra no meio da frase ("Porque aos 22, sua mãe conseguiu…"): os saves antigos guardaram com maiúscula.
   if ((h.tipo === 'npc' || h.tipo === 'mundo') && h.resumo) return { texto: h.resumo.replace(/^(Seu|Sua|O|A|Os|As|Um|Uma)(?= )/, (p) => p.toLowerCase()), doJogador: false };
   return null;
@@ -268,7 +269,7 @@ export function porqueDe(h: Entrada, porId: ReadonlyMap<number, Entrada>): { ida
 }
 
 function consequenciaDe(h: Entrada): string {
-  if (h.escolha) return h.escolha.resumo;
+  if (h.escolha) return acertarCidade(h.escolha.resumo);
   if ((h.tipo === 'acao' || h.tipo === 'dinheiro') && h.resumo) return `você ${h.resumo}`;
   return h.resumo ?? h.texto;
 }

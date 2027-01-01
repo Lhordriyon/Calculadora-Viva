@@ -3,6 +3,7 @@ import { horizonte, RODAPE, type Ctx } from '../base.ts';
 import { posar, type Juntas, type Pose } from '../corpo.ts';
 import { figurante } from '../elenco.ts';
 import * as m from '../moveis.ts';
+import { trailer } from '../casa.ts';
 import { objeto, sombra } from '../moveis.ts';
 import { Quadro } from '../quadro.ts';
 import { ROUPAS, type NomeRoupa } from '../roupas.ts';
@@ -16,6 +17,12 @@ export interface Encenada {
   /** A escolha que dependia da sorte deu certo? */
   certo: boolean;
   eu: Aparencia;
+  /** O papel de quem a história escolheu (`mae`, `pai`, `irmao2`…), quando ela escolhe alguém. */
+  ator?: string | undefined;
+  /** O texto da pergunta: a mesma história pode ter motivos diferentes, e o desenho segue o que está escrito. */
+  texto?: string | undefined;
+  /** Quem a história perdeu, com o rosto que tinha: vai para o porta-retratos. */
+  partiu?: Aparencia | undefined;
   /** A aparência de quem é da vida, pelo papel (`mae`, `pai`, `avo`, `amigo`…), se a pessoa está viva. */
   quem: (papel: string) => Aparencia | undefined;
   /** As marcas que a vida já deixou em quem joga. */
@@ -120,6 +127,7 @@ export function caramelo(q: Quadro, x: number, chao: number, pose: 'senta' | 'co
 /** A sala de perto, com a parede, o piso e a janela da casa que a família tem, e espaço para a cena acontecer. */
 export function sala(q: Quadro, e: Encenada, janela = 92): void {
   const { nivel, noite, semente } = e.ctx;
+  if (e.ctx.trailer) return trailer(q, e.t, janela > 0);
   const cores: readonly (readonly [Parameters<typeof m.parede>[2], number, number, Parameters<typeof m.chao>[2], number, number, number])[] = [
     ['descascada', 10, 11, 'cimento', 3, 2, 11], ['lisa', 20, 9, 'ladrilho', 5, 4, 9], ['lisa', 23, 22, 'ladrilho', 16, 15, 21], ['lisa', 28, 27, 'tabua', 10, 11, 6], ['listra', 8, 9, 'tabua', 11, 12, 6],
     ['lisa', 20, 19, 'tabua', 10, 11, 6], ['lisa', 4, 3, 'marmore', 5, 6, 6], ['painel', 6, 5, 'marmore', 6, 9, 5], ['lisa', 6, 5, 'marmore', 8, 20, 5], ['painel', 16, 15, 'marmore', 6, 5, 19],

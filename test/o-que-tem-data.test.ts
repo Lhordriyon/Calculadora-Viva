@@ -24,7 +24,10 @@ describe('o que tem data', () => {
   });
 
   it('a doação em vida sai do bolso de quem doa, na mesma entrada', () => {
-    const doadas = ricas.map((e) => viu(e, 'a_doacao_em_vida')).filter((h) => h?.mudancas?.some((m) => m.c === 'eu.dinheiro' && (m.d ?? 0) > 0));
+    // Joga até a prova ficar completa: a doação vem em cerca de uma vida rica em sete, e quarenta vidas davam ora 5, ora 6.
+    const daVida = (e: EstadoVida) => [viu(e, 'a_doacao_em_vida')].filter((h) => h?.mudancas?.some((m) => m.c === 'eu.dinheiro' && (m.d ?? 0) > 0));
+    const doadas = ricas.flatMap(daVida);
+    for (let k = 40; k < 120 && doadas.length <= 5; k++) doadas.push(...daVida(jogar(c, ESTR[k % 4]!, misturar(1, 506, k), undefined, { classe: 7 }).e));
     expect(doadas.length).toBeGreaterThan(5);
     for (const h of doadas) {
       // Só o que veio de quem doa: a dívida que o banco desconta na mesma entrada tem a contraparte dela.

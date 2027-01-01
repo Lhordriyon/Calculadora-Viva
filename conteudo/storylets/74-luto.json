@@ -9,10 +9,10 @@
     "tensao": 3,
     "trechos": {
       "abertura": [
-        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator} já passou. Em casa, ninguém diz o nome. Na escola, já esqueceram que era de você que falavam baixo." },
-        { "se": { "idade": { "max": 9 } }, "texto": "Disseram que {ator} foi viajar. Depois disseram a verdade. A casa encheu de gente falando baixo, e todo mundo passou a mão na sua cabeça." },
-        { "se": { "ator.magoa": { "min": 30 } }, "texto": "Vocês tinham brigado. No velório de {ator}, disseram que você era forte, e você só pensava na última coisa que tinha dito." },
-        { "texto": "No velório de {ator}, todo mundo disse que você era forte. Na segunda-feira, a escola continuava no mesmo lugar, com prova marcada." }
+        { "se": { "marcaHa": [{ "marca": "ator.faleceu", "min": 1 }] }, "texto": "O primeiro ano sem {ator}, {ator.quem}, já passou. Em casa, ninguém diz o nome. Na escola, já esqueceram que era de você que falavam baixo." },
+        { "se": { "idade": { "max": 9 } }, "texto": "Disseram que {ator}, {ator.quem}, foi viajar. Depois disseram a verdade. A casa encheu de gente falando baixo, e todo mundo passou a mão na sua cabeça." },
+        { "se": { "ator.magoa": { "min": 30 } }, "texto": "Vocês tinham brigado. No velório de {ator}, {ator.quem}, disseram que você era forte, e você só pensava na última coisa que tinha dito." },
+        { "texto": "No velório de {ator}, {ator.quem}, todo mundo disse que você era forte. Na segunda-feira, a escola continuava no mesmo lugar, com prova marcada." }
       ]
     },
     "texto": "{abertura}",
@@ -24,7 +24,7 @@
         "resultado": {
           "texto": "O cheiro durou até o fim do mês. A roupa ficou, dobrada embaixo do travesseiro.",
           "repete": "De novo uma roupa embaixo do travesseiro.",
-          "efeitos": { "felicidade": 2, "agendar": [{ "evento": "o_que_ficou_no_armario", "em": [5, 10] }] }
+          "efeitos": { "felicidade": 2, "agendar": [{ "evento": "a_manga_comprida", "em": [2, 5] }] }
         }
       },
       {
@@ -36,7 +36,7 @@
         "resultado": {
           "texto": "Você aprendeu a fazer arroz, a perguntar se todo mundo tinha comido e a chorar no banho, que é onde ninguém escuta.",
           "repete": "Você já sabia fazer o arroz. Ninguém devia ter prática nisso.",
-          "efeitos": { "felicidade": -1, "mae.vinculo": 6, "pai.vinculo": 6, "agendar": [{ "evento": "o_luto_que_esperou", "em": [6, 14] }] }
+          "efeitos": { "felicidade": -1, "mae.vinculo": 6, "pai.vinculo": 6, "agendar": [{ "evento": "a_redacao_no_presente", "em": [1, 3] }] }
         }
       },
       {
@@ -54,7 +54,126 @@
         "resumo": "fingiu que estava tudo bem depois da morte de {ator.quem}",
         "resultado": {
           "texto": "Ninguém perguntou duas vezes. Você pegou prática nisso, e prática demora a passar.",
-          "efeitos": { "felicidade": -1.5, "agendar": [{ "evento": "o_luto_que_esperou", "em": [3, 9] }] }
+          "efeitos": { "felicidade": -1.5, "agendar": [{ "evento": "a_redacao_no_presente", "em": [1, 3] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_manga_comprida",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "irmao"
+    ],
+    "condicoes": {
+      "ator.vivo": false
+    },
+    "tensao": 2,
+    "texto": "Você tirou a roupa de {ator} de baixo do travesseiro e vestiu na frente do espelho. Da última vez, arrastava no chão. Hoje só sobra manga.",
+    "resumo": "vestiu a roupa de {ator.quem} e quase serviu",
+    "escolhas": [
+      {
+        "texto": "Ir para a escola com ela",
+        "resumo": "foi para a escola com a roupa de {ator.quem}",
+        "resultado": {
+          "texto": "Perguntaram de quem era. Você disse o nome inteiro, em voz alta, pela primeira vez em anos. Depois contou uma história engraçada. Riram no lugar certo.",
+          "efeitos": {
+            "felicidade": 4,
+            "agendar": [
+              {
+                "evento": "o_que_ficou_no_armario",
+                "em": [
+                  10,
+                  24
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Dobrar e guardar até servir",
+        "resumo": "guardou a roupa de {ator.quem} até servir",
+        "resultado": {
+          "texto": "Você fez um risco de lápis no espelho, na altura do seu ombro, e outro onde a manga acabava. Faltam quatro dedos. Você está com pressa e sem pressa nenhuma.",
+          "efeitos": {
+            "felicidade": 2,
+            "agendar": [
+              {
+                "evento": "o_que_ficou_no_armario",
+                "em": [
+                  8,
+                  20
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_redacao_no_presente",
+    "encenada": true,
+    "onde": "qualquer",
+    "apenasAgendado": true,
+    "ator": [
+      "mae",
+      "pai",
+      "avo",
+      "irmao"
+    ],
+    "condicoes": {
+      "ator.vivo": false
+    },
+    "tensao": 2,
+    "texto": "Redação: “Minha família”. Você escreveu {ator} no presente: “gosta de bolo”, “ronca”, “me espera”. A professora corrigiu as vírgulas e não tocou nos verbos.",
+    "resumo": "escreveu {ator.quem} no presente, na redação da escola",
+    "escolhas": [
+      {
+        "texto": "Ler em voz alta para a turma",
+        "resumo": "leu para a turma a redação sobre {ator.quem}",
+        "resultado": {
+          "texto": "A voz falhou no “ronca”. Ninguém riu. Um colega que nunca tinha falado com você levantou a mão e disse: “o meu também roncava”.",
+          "efeitos": {
+            "felicidade": 4,
+            "inteligencia": 1,
+            "agendar": [
+              {
+                "evento": "o_luto_que_esperou",
+                "em": [
+                  10,
+                  20
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Levar para casa e mostrar",
+        "resumo": "levou para casa a redação sobre {ator.quem}",
+        "resultado": {
+          "texto": "Leram na cozinha, de pé, duas vezes. Ninguém falou nada. No dia seguinte a folha estava na geladeira, no lugar da conta de luz.",
+          "efeitos": {
+            "felicidade": 3,
+            "mae.vinculo": 4,
+            "pai.vinculo": 4,
+            "agendar": [
+              {
+                "evento": "o_luto_que_esperou",
+                "em": [
+                  10,
+                  20
+                ]
+              }
+            ]
+          }
         }
       }
     ]

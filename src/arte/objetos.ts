@@ -8,7 +8,7 @@ import { caramelo } from './encena/pecas.ts';
 import { VAGAS } from './epoca.ts';
 import { escrever } from './letras.ts';
 import * as m from './moveis.ts';
-import type { Onde } from './onde.ts';
+import { apertoDaFamilia, type Onde } from './onde.ts';
 import { Quadro, sorte } from './quadro.ts';
 
 /** O bicho da casa: cachorro ou gato, pelo nome, com o rabo que balança. */
@@ -92,7 +92,7 @@ export function sinaisDeCasa(vida: EstadoVida): string[] {
   const e = vida.entidades; const eu = e['eu']!;
   const crianca = vida.idade < 9 || Object.keys(e).some((k) => k.startsWith('filho') && e[k]!.vivo !== false && vida.ano - (e[k]!.nascimento ?? 0) < 9);
   return [
-    (eu.n['divida'] ?? 0) > 0 ? 'contas' : '',
+    (eu.n['divida'] ?? 0) > 0 || apertoDaFamilia(vida) > 0 ? 'contas' : '',
     (eu.n['saude'] ?? 100) < 40 ? 'remedios' : '',
     crianca ? 'brinquedos' : '',
     (vida.idade >= 6 && vida.idade < 18) || eu.q['cursando'] ? 'mochila' : '',

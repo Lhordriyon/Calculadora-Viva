@@ -236,7 +236,7 @@
         "resumo": "recusou o biscoito de {amigo} no primeiro dia de aula", "costume": "crianca",
         "resultado": {
           "texto": "Você comeu seu lanche sozinh{o|a}, com dignidade. {amigo} fez amizade com a turma do fundão.",
-          "efeitos": { "inteligencia": 1, "felicidade": -1 }
+          "efeitos": { "felicidade": -2 }
         }
       }
     ]
@@ -525,6 +525,212 @@
             "aparencia": 1,
             "removerMarcas": ["amigo_de_infancia"],
             "marcas": ["zoou_amigo"]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_terca_em_casa",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "ator": [
+      "mae",
+      "pai"
+    ],
+    "texto": "Terça, duas da tarde, e {ator} está em casa. Na mesa, uma caixa com a caneca, a planta e a marmita do trabalho. “É só por um tempo.”",
+    "resumo": "viu {ator} em casa numa terça, com a caixa do trabalho",
+    "escolhas": [
+      {
+        "texto": "Vender brigadeiro no recreio",
+        "costume": "presente",
+        "resumo": "vendeu brigadeiro no recreio para ajudar em casa",
+        "resultado": {
+          "texto": "Doze brigadeiros, vinte e quatro reais. Você pôs as moedas em cima da conta de luz e não disse nada. {ator} foi lavar um prato que já estava limpo.",
+          "efeitos": {
+            "felicidade": 2,
+            "ator.vinculo": 5,
+            "ator.dinheiro": 24,
+            "agendar": [
+              {
+                "evento": "o_pote_de_brigadeiro",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Perguntar se vocês vão ficar pobres",
+        "costume": "firme",
+        "resumo": "perguntou a {ator} se iam ficar pobres",
+        "resultado": {
+          "texto": "“Pobre, não. Apertado.” {ator:Ele|Ela} abriu o caderno de contas e mostrou linha por linha. Você foi a primeira pessoa a ver.",
+          "efeitos": {
+            "felicidade": -2,
+            "inteligencia": 3,
+            "ator.confianca": 6
+          }
+        }
+      },
+      {
+        "texto": "Esconder o bilhete da excursão",
+        "costume": "calado",
+        "resumo": "escondeu o bilhete da excursão para ninguém ter de pagar",
+        "resultado": {
+          "texto": "A turma foi ao planetário, e você disse que estava com dor de barriga. O bilhete ficou dobrado dentro do tênis.",
+          "efeitos": {
+            "felicidade": -4,
+            "agendar": [
+              {
+                "evento": "o_bilhete_no_tenis",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "texto": "Contratar {ator} como goleiro",
+        "costume": "crianca",
+        "resumo": "contratou {ator} como goleiro",
+        "resultado": {
+          "texto": "Período integral, pago em figurinha, com crachá de papelão. {ator} tomou nove gols no primeiro dia e não foi demitid{ator:o|a}.",
+          "efeitos": {
+            "felicidade": 5,
+            "ator.vinculo": 7,
+            "agendar": [
+              {
+                "evento": "o_cracha_na_carteira",
+                "em": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_bilhete_no_tenis",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "ator": [
+      "mae",
+      "pai"
+    ],
+    "texto": "{ator} foi jogar fora o seu tênis velho e achou um papel na palmilha: “Excursão ao planetário. R$ 40.” Leu duas vezes e sentou na beira da cama.",
+    "resumo": "viu {ator} achar o bilhete da excursão escondido no tênis",
+    "escolhas": [
+      {
+        "texto": "Dizer que nem queria ir",
+        "costume": "calado",
+        "resumo": "disse a {ator} que nem queria ir à excursão",
+        "resultado": {
+          "texto": "“Você mente igual a mim”, {ator:ele|ela} disse. Na hora, ninguém riu. Riram no jantar.",
+          "efeitos": {
+            "felicidade": 2,
+            "ator.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Contar que quis muito",
+        "costume": "firme",
+        "resumo": "contou a {ator} que queria muito ter ido à excursão",
+        "resultado": {
+          "texto": "No sábado, vocês deitaram na laje. {ator} errou o nome de todas as estrelas. Foi o melhor planetário da cidade.",
+          "efeitos": {
+            "felicidade": 6,
+            "ator.vinculo": 7,
+            "ator.confianca": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_cracha_na_carteira",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "ator": [
+      "mae",
+      "pai"
+    ],
+    "texto": "{ator} foi pagar o pão, e um papelão caiu da carteira: “GOLEIRO. TITULAR.” A letra é a sua, de quando {ator:ele|ela} ficou sem trabalho.",
+    "resumo": "descobriu que {ator} guarda o crachá de goleiro na carteira",
+    "escolhas": [
+      {
+        "texto": "Renovar o contrato",
+        "costume": "crianca",
+        "resumo": "renovou o contrato de goleiro de {ator}",
+        "resultado": {
+          "texto": "Mais dois anos, com multa. {ator} assinou no saco do pão e tomou um gol na mesma tarde.",
+          "efeitos": {
+            "felicidade": 6,
+            "saude": 1,
+            "ator.vinculo": 6
+          }
+        }
+      },
+      {
+        "texto": "Fingir que não viu",
+        "costume": "calado",
+        "resumo": "fingiu que não viu o crachá na carteira de {ator}",
+        "resultado": {
+          "texto": "{ator} guardou depressa, no mesmo lugar, atrás da identidade. Você olhou para os sonhos da vitrine até a garganta voltar ao normal.",
+          "efeitos": {
+            "felicidade": 3,
+            "ator.confianca": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_pote_de_brigadeiro",
+    "encenada": true,
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "ator": [
+      "mae",
+      "pai"
+    ],
+    "texto": "O pote ainda está na prateleira, com os vinte e quatro reais em moedas. {ator} nunca gastou. “Era para devolver com juros.”",
+    "resumo": "descobriu que {ator} guardou o dinheiro do brigadeiro",
+    "escolhas": [
+      {
+        "texto": "Pagar uma pizza para todos",
+        "costume": "presente",
+        "resumo": "pagou uma pizza com o dinheiro do brigadeiro",
+        "resultado": {
+          "texto": "Meia calabresa, meia sem discussão. {ator} deu o primeiro pedaço a quem bancou o jantar.",
+          "efeitos": {
+            "felicidade": 5,
+            "ator.vinculo": 5,
+            "ator.dinheiro": -24
+          }
+        }
+      },
+      {
+        "texto": "Deixar o pote onde está",
+        "resumo": "deixou o pote do brigadeiro na prateleira",
+        "resultado": {
+          "texto": "O pote ficou. Toda visita pergunta, e {ator} conta a história inteira, cada vez com mais brigadeiros.",
+          "efeitos": {
+            "felicidade": 4,
+            "ator.vinculo": 6
           }
         }
       }

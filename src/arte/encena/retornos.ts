@@ -49,10 +49,10 @@ export const listaDeNovo: Cenario = (q, e) => {
     naCama(q, 60, () => {
       const j = posar(q, mae, acordada === 'febre'
         ? { tomba: 3, bracos: [[-20, 20], [20, -20]], rosto: { vira: 2, expr: 'dor', pisca: t % 18 < 11 } }
-        : { bracos: [[-30, 60], [40, t % 14 < 7 ? 168 : 120]], maosNoRosto: true, rosto: { vira: 2, expr: acordada === 'toma' ? (t % 28 < 14 ? 'foco' : 'sorriso') : 'riso' } }, 60, 150);
+        : acordada === 'toma' ? { bracos: [[-20, 20], [20, -20]], rosto: { vira: 2, expr: t % 28 < 14 ? 'foco' : 'sorriso' } }
+        : { bracos: [[-30, 60], [40, t % 14 < 7 ? 168 : 120]], maosNoRosto: true, rosto: { vira: 2, expr: 'riso' } }, 60, 150);
       if (acordada === 'febre') febre(q, j.cabeca, t);
-      else if (acordada === 'toma') objeto(q, j.maos[1][0] - 7, j.maos[1][1] - 5, 14, 8, (o) => { o.ret(0, 0, 14, 3, 24); o.ret(0, 2, 14, 4, 6); o.ret(3, 6, 8, 2, 5); });
-      else objeto(q, j.maos[1][0] - 2, j.maos[1][1] - 6, 6, 7, (o) => { o.ret(0, 0, 6, 7, 13); o.ret(1, 1, 2, 2, 12); o.ret(0, 5, 6, 2, 16); });
+      else if (acordada === 'come') objeto(q, j.maos[1][0] - 2, j.maos[1][1] - 6, 6, 7, (o) => { o.ret(0, 0, 6, 7, 13); o.ret(1, 1, 2, 2, 12); o.ret(0, 5, 6, 2, 16); });
       toques.push({ x: 42, y: j.cabeca[1] - 12, w: 36, h: 46, quem: papel, fala: acordada === 'febre' ? 'Não precisa… eu já levanto. Já, já.' : acordada === 'toma' ? 'Hmm. Está… quente.' : `Você foi ${e.eu.mulher ? 'sozinha' : 'sozinho'}, e voltou com troco?` });
     });
   };
@@ -104,7 +104,10 @@ export const listaDeNovo: Cenario = (q, e) => {
     return toques;
   }
   sala(q, e, 0); lista(98, 74); quarto('toma');
-  const j = gente(q, e.eu, { lado: -1, tronco: 6, bracos: [[-30, -100], [-34, -110]], rosto: { vira: -3, olha: 0, expr: t % 28 < 14 ? 'susto' : 'riso' } }, 108, 150);
+  const da = t % 28 < 14; const j = gente(q, e.eu, { lado: -1, tronco: -8, bracos: [[-40, -84], [da ? -84 : -50, da ? -98 : -80]], rosto: { vira: -3, olha: da ? 0 : 1, expr: da ? 'foco' : 'riso' } }, 104, 150);
+  // A tigela na mão de quem fez, e a colher que atravessa até a boca de quem está de cama.
+  const [bx, by] = j.maos[0]; objeto(q, bx - 9, by - 4, 17, 9, (o) => { o.ret(0, 0, 17, 3, 24); o.ret(0, 2, 17, 4, 6); o.ret(4, 6, 9, 3, 5); }); fumaca(q, bx, by - 10, t, 3);
+  const [cx, cy] = j.maos[1]; if (da) { q.linha(cx, cy, 67, 117, 4); q.ret(63, 115, 5, 3, 24); }
   toques.push(toque('eu', 108, 150, j, 'Ficou bom? Fala a verdade. Não, mente.'));
   return toques;
 };

@@ -29,7 +29,7 @@ export const vacina: Cenario = (q, e) => {
   const posto = (): void => { parede(q, RODAPE, 'lisa', 6, 5); q.ret(0, 88, q.w, 28, 28); q.ret(0, 87, q.w, 1, 27); chao(q, RODAPE, 'ladrilho', 5, 4); };
   if (e.quando === 'antes') {
     posto();
-    objeto(q, 62, 58, 92, 15, (o) => { o.ret(0, 0, 92, 15, 26); escrever(o, 9, 5, 'DIA DE VACINA NO SUS', 6); });
+    objeto(q, 18, 58, 92, 15, (o) => { o.ret(0, 0, 92, 15, 26); escrever(o, 9, 5, 'DIA DE VACINA NO SUS', 6); });
     const fila = [alguem('fila da vacina um', 30, true, 'florido'), alguem('fila da vacina dois', 41, false, 'polo'), alguem('fila da vacina tres', 26, true, 'camiseta')];
     fila.forEach((a, i) => { const f = gente(q, a, { lado: 1, rosto: { vira: 2, pisca: (t + i * 7) % 24 === 0 } }, 88 - i * 26, 132, false, 9); if (!i) toques.push(toque('', 88, 132, f, 'A fila dobra a esquina duas vezes.')); });
     curativoGigante(q, 152, 150, t);
@@ -92,14 +92,14 @@ export const fomeNoFim: Cenario = (q, e) => {
     return j;
   };
   if (e.quando === 'antes') {
-    cozinha(q, e, false); despensa(q, 112, 60, 0);
+    cozinha(q, e, false); despensa(q, 122, 84, 0);
     const pinga = t % 30;
     const jm = gente(q, mae, { lado: -1, bracos: [[-50, -60], [-80, -130]], rosto: { vira: -2, olha: -1, expr: 'serio' } }, 108, 150);
     const [x, y] = jm.maos[1];
     objeto(q, x - 5, y - 8, 10, 14, (o) => { o.ret(0, 0, 10, 14, 6); o.ret(0, 4, 10, 5, 26); o.ret(2, 12, 6, 2, 5); }); if (pinga < 14) q.ret(x, y + 7 + pinga, 1, 2, 6);
     const j = cadeirinha(62, false, { bracos: [[-60, -90], [60, 90]], rosto: { vira: 3, olha: -1, expr: 'serio', fala: t % 20 < 6 } });
     objeto(q, 55, 122, 9, 10, (o) => { o.ret(1, 3, 7, 7, 28); o.ret(2, 0, 5, 3, 18); });
-    toques.push(toque(papel, 108, 150, jm, 'Tem mais uma gota. Calma que ela vem.'), toque('eu', 62, 152, j, 'Tetê?'), { x: 130, y: 64, w: 16, h: 16, fala: 'Fubá. Só fubá.' });
+    toques.push(toque(papel, 108, 150, jm, 'Tem mais uma gota. Calma que ela vem.'), toque('eu', 62, 152, j, 'Tetê?'), { x: 138, y: 88, w: 20, h: 16, fala: 'Fubá. Só fubá.' });
     return toques;
   }
   if (e.escolha === 0) {
