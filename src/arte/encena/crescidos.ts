@@ -17,7 +17,7 @@ function celular(q: Quadro, x: number, y: number, tela: (o: Quadro) => void, fun
 const mesaLonga = (q: Quadro, x: number, y: number, w: number): void => objeto(q, x, y, w, 26, (o) => { o.ret(0, 0, w, 4, 11); o.ret(0, 3, w, 2, 12); o.ret(4, 5, 4, 21, 12); o.ret(w - 8, 5, 4, 21, 12); });
 
 /** O capuz de dinossauro: por trás da cabeça, os espinhos; por cima, os dentes de feltro. */
-function dino(q: Quadro, a: Aparencia, pose: Pose, x: number, y: number): Juntas {
+export function dino(q: Quadro, a: Aparencia, pose: Pose, x: number, y: number): Juntas {
   const verde: Aparencia = { ...a, roupa: alguem('dino', a.idade, a.mulher, 'moletom').roupa, tinta: [23, 22] };
   for (const mais of [1, 0]) for (let k = 0; k < 9; k++) q.elipse(x + 6 + k * 2.4, y - 11 + k * 0.9, 5 - k * 0.5 + mais, 5 - k * 0.5 + mais, mais ? 0 : k % 3 === 2 ? 22 : 23);
   const j = posar(q, verde, pose, x, y);

@@ -826,7 +826,8 @@ export const ETAPAS_DO_ANO = [
     // O colega e o chefe vêm com o trabalho de quem joga (a ocupação, a renda, o negócio, o cargo), e quem chega ganha um
     // nome que ninguém da vida tem.
     // Quem deve uma noite ao colega não o perde com o emprego (compromissos.ts).
-    le: ['cmp.com', 'eu.filho_do_circo', 'eu.nunca_teve_tv', 'eu.criado_pela_vo', 'eu.amor_tardio', 'eu.avo_coruja', 'eu.amigo_de_infancia', 'eu.mora_fora', 'eu.carreira', 'eu.nivel', 'eu.clt', 'eu.servidor', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
+    // O mês sem salário sai do que a família tem guardado, fora a casa, e a casa sai do que ela tinha no seu nascimento (bolso.ts).
+    le: ['cmp.com', 'eu.riqueza_origem', 'eu.filho_do_circo', 'eu.nunca_teve_tv', 'eu.criado_pela_vo', 'eu.amor_tardio', 'eu.avo_coruja', 'eu.amigo_de_infancia', 'eu.mora_fora', 'eu.carreira', 'eu.nivel', 'eu.clt', 'eu.servidor', 'lugar.exterior', 'lugar.pais_rico', ...TERRA_AQUI, 'eu.comecou_um_costume', 'eu.costume_da_rua', 'pais.*', ...MERCADOS, ...NOMES_DOS_MERCADOS, ...LADO_DE_LA,
       'ano.fase',
       'pessoa.*',
       // a rival e o gestor vêm com a empresa, e o gestor propõe pelas contas dela e pela folha (bloco H6)
