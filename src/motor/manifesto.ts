@@ -707,8 +707,9 @@ export const ETAPAS_DO_ANO = [
     id: 'pais',
     nome: 'o país: as estatísticas, a eleição, quem governa, a fase do ciclo e o calote',
     // O calote (tesouro.ts › darCalote): quem tem título e renda fixa perde, e a dívida encolhe. A guerra (fora.guerra) custa no ano.
-    // Quem mora fora sente o ano do país de lá (la-fora.ts): o desemprego da cidade, o governo novo e a crise de lá.
-    le: [...PAIS_DE_LA, 'lugar.exterior', 'eu.mora_fora', ...LADO_DE_LA, 'ano.exterior', 'pais.moeda', 'pais.fr_*', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.sem_voto', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
+    // Quem mora fora sente o ano do país de lá (la-fora.ts): o desemprego da cidade, o governo novo e a crise de lá. A notícia
+    // de quem vive de renda é outra, e para isso lê o patrimônio.
+    le: [...PAIS_DE_LA, ...PATRIMONIO, 'lugar.exterior', 'eu.mora_fora', ...LADO_DE_LA, 'ano.exterior', 'pais.moeda', 'pais.fr_*', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'fora.guerra', 'pais.normal', 'pais.governo', 'pais.regime', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'pais.coroa', 'eu.cargo', 'eu.mandato', 'eu.genero', 'eu.sem_voto', 'eu.influencia', 'eu.popularidade', 'eu.derrubado', 'eu.ex_politico', 'eu.renunciou', 'eu.voto_*', 'tit.valor', 'tit.vencimento', ...BOLSO],
     escreve: ['lugar.desemprego', ...LADO_DE_LA, 'ano.fase', ...ESTATISTICAS, ...POLITICAS_DO_PAIS, ...FASE, 'pais.governo', 'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.calote', 'eu.popularidade', 'tit.valor', 'eu.renda_fixa', 'eu.sem_voto', 'agenda'],
   },
   {
