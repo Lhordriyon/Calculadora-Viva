@@ -24,14 +24,18 @@ A infância foi refeita cena por cena: você vê o que fez, e o que fez volta an
 - **A cena mostra o ato.** Cada história da infância tem lugar, objeto, pose e reação próprios: a birra no chão do mercado, a ladeira de rolimã, a fila da vacina, o coral, o botão do rádio dentro da samambaia.
 - **A escolha deixa marca à vista.** O desenho vai para a parede, o chinelo furado vira troféu, as patas ficam no cimento, o amigo não tira mais os óculos.
 - **E ela volta.** O biscoito recusado aos 5 vira o banco do recreio aos 9. Na hora em que volta, a tela diz de onde veio: "Porque aos 5, você recusou o biscoito".
-- **Quem ajudou também volta.** O prato da vizinha, a ficha da biblioteca, os gibis do primo, a ceia com pai e mãe na mesma mesa: oito cenas novas que só existem por causa do que você escolheu antes.
+- **Todo final tem dois momentos.** Primeiro você vê o que fez; depois, o que veio disso: três mãos de chocolate na parede da sala, o lanche dividido no banco do recreio, o poste estreito demais para alguém se esconder atrás.
+- **Quem ajudou também volta.** O prato da vizinha, a ficha da biblioteca, os gibis do primo, a ceia com pai e mãe na mesma mesa: vinte e quatro cenas novas que só existem por causa do que você escolheu antes. Entre elas, a moça do cadastro, o apito da final e o homem da escada.
 - **O que você faz no ano também aparece.** Estudar, vender geladinho, jogar bola ou passar a tarde com a avó: cada ação da infância tem desenho próprio, e o texto e o desenho contam a mesma coisa.
 - **Nascer rico é outra infância.** O motorista de quepe na porta da escola, a aula de etiqueta, o terceiro garfo no jantar. E a casa para quando você resolve lavar a louça.
 - **A casa fala.** O pai conta que arrumou trabalho, e a avó que saiu do hospital vem dizer que sarou.
 - **A idade se vê no corpo.** Bebê, criança, pré-adolescente e jovem têm altura, proporção e roupa próprias. O short do uniforme vira calça aos 12. E quem está de costas tem cabelo, não capacete.
+- **O aperto da família aparece no número.** Se alguém perde o emprego, o dinheiro da família desce no mesmo ano. A casa não conta como dinheiro para gastar.
+- **Cada história no lugar dela.** O show é num estádio, com chuva. O comício é na feira, em cima do caixote. O pai motorista trabalha no ônibus, e o pai pedreiro, na obra.
+- **A tela do ano conta mais.** De cinco a sete linhas de história, onde cabiam três.
 - **A casa combina com o dinheiro.** Se a família aperta, dois homens levam a televisão, e você escolhe o que fazer com o quadrado vazio na parede. Se o dinheiro volta, ela volta.
 
-**O que não chegou:** dos 18 em diante, nada mudou. Dezoito das 143 escolhas da infância ainda não voltam nem deixam marca à vista, e certas ações repetidas ainda usam o mesmo desenho.
+**O que não chegou:** dos 18 em diante, nada mudou. As histórias da infância que são só texto continuam sem desenho, e muitas delas não voltam. Certas ações repetidas ainda usam o mesmo desenho.
 
 **Para testar:** numa vida nova, recuse o biscoito no primeiro dia de aula, feche o portão para o cachorro ou freie a ladeira com o chinelo, e siga até os 18.
 
