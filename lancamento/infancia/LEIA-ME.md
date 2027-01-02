@@ -6,10 +6,10 @@ Tirado do jogo rodando no navegador, em 360 × 780 com a letra do sistema em 1,4
 
 | Pasta | O que é |
 |---|---|
-| `vida-comum/` | Uma vida de família comum, em Porto Velho, do nascimento aos 18: 108 telas numeradas, na ordem |
-| `vida-de-princesa/` | Uma vida que nasce no Palácio, em Feira de Santana, do nascimento aos 18: 99 telas, na ordem |
+| `vida-comum/` | Uma vida de família comum, em Florianópolis, do nascimento aos 18: 108 telas numeradas, na ordem |
+| `vida-de-princesa/` | Uma vida que nasce no Palácio, em Rondonópolis, do nascimento aos 18: 105 telas, na ordem |
 | `tres-escolhas/` | As 277 cenas que podem vir antes dos 18 ou que voltam de uma escolha dessa idade: a pergunta e, ao lado, o que acontece em **cada** escolha, inclusive quando dá errado (720 finais, com os dois momentos de cada um; as folhas 46 a 70 são as 97 histórias desenhadas por último). `indice.txt` diz em que folha está cada uma |
-| `acoes-do-ano/` | As 82 ações do ano que começam antes dos 18, uma vez para cada desenho diferente (353): à esquerda o que se fez, à direita o que veio depois |
+| `acoes-do-ano/` | As 82 ações do ano que começam antes dos 18, uma vez para cada desenho diferente (369): à esquerda o que se fez, à direita o que veio depois |
 | `raras-no-jogo-1.png` e `-2.png` | Doze das 97 histórias desenhadas por último, abertas dentro do jogo: a pergunta e os dois momentos da primeira escolha. São as doze primeiras que apareceram em infâncias jogadas por programa |
 | `tres-cenas.png` | As três primeiras cenas, as que foram aprovadas |
 
@@ -19,12 +19,24 @@ Em `tres-escolhas/` e `acoes-do-ano/` a câmera não é a do jogo, e alguém da 
 
 ## Os seis pedidos da última revisão
 
-1. **O dinheiro da família.** Feito. Quem perde o emprego derruba a renda da casa no mesmo ano, e ela volta quando o emprego volta. Quem larga o emprego para criar a criança também: a casa vive do que guardou e, quando acaba, a mãe volta ao trabalho com o salário que tinha. Na vida comum daqui dá para ver: R$ 7 mil por mês, R$ 4,9 mil quando o pai perde o emprego, R$ 2,1 mil quando a mãe também perde, e R$ 6,9 mil quando eles voltam a trabalhar. Quem nasce no Palácio não recebe bico nem concurso aos 18.
+1. **O dinheiro da família.** Feito. Quem perde o emprego derruba a renda da casa no mesmo ano, e ela volta quando o emprego volta. Quem larga o emprego para criar a criança também: a casa vive do que guardou e, quando acaba, a mãe volta ao trabalho com o salário que tinha. Na vida comum daqui dá para ver: R$ 6,9 mil por mês, R$ 4,2 mil quando o pai perde o emprego, R$ 8,6 mil quando os dois trabalham, e R$ 6,8 mil quando ele perde o emprego de novo. A televisão vai embora aos 4 e volta aos 9, no ano em que a mãe arruma trabalho. Quem nasce no Palácio não recebe bico nem concurso aos 18.
 2. **Lugar errado.** Feito. O show é no estádio, o comício é na feira, o trabalho do pai é o da profissão dele, e o passeio no mercado tem banca, queijo e quem venda. Depois, cada frase que o jogo pode sortear foi posta ao lado do desenho dela, na pergunta, na resposta e na ação do ano, e cerca de cinquenta não batiam: a fila da padaria era uma repartição, o luto de um ano atrás era um velório, o violão do armário estava num bar. Todas corrigidas.
 3. **O segundo momento.** Feito em todos os 720 finais e nas 82 ações do ano que começam antes dos 18.
 4. **Repetição.** Feito no desenho: o passeio com alguém, o presente, o primeiro encontro, o gibi, as perguntas e a conversa com o amigo mudam conforme o texto sorteado. Quem escolhe a mesma ação todo ano ainda repete: uns têm um desenho só.
 5. **Detalhes.** Feito: óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa. Nesta rodada, também dois sóis no mesmo céu, duas luas, placa cortada na tela alta, pipa em cima da janela e a princesa que "morava em quitinete".
 6. **As 18 escolhas que não voltavam.** Feito, com dezesseis cenas novas. Toda escolha encenada que se abre antes dos 15 deixa marca à vista ou abre uma história antes dos 18. A exceção é a cápsula do tempo, que só volta depois, de propósito.
+
+## A última lista, ponto a ponto
+
+1. **Pesos das cenas raras.** Voltaram ao que eram. Cena rara que o teste direto alcança é aviso; só a impossível reprova.
+2. **Texto cortado na tela do ano.** Nas 36 telas do ano destas duas vidas, com a letra em 1,45, nenhuma frase sai cortada, e o marco dourado aparece com a borda inteira. Se sobrar notícia abaixo da dobra, a linha "Suas escolhas" avisa "↓ tem mais".
+3. **Desenhos repetidos.** Cofrinho, quintal, videogame, prova, rua à noite, rabisco, brigas, vulcões e praia mudam com o texto.
+4. **A notícia que chegou ao pai e não aparecia.** O que ainda não foi lido passa na frente do que já foi.
+5. **Cabelo grisalho.** A mãe só fica grisalha mais tarde.
+6. **Histórias só de texto.** Continuam fora da infância até terem desenho.
+7. **As duas vidas.** Jogadas de novo, inteiras, nesta versão. Quem fez leu as 213 telas.
+
+**O que essa leitura achou, e já está certo:** a viagem de barco desenhada numa estrada; a corda de olho fechado que terminava em nó; a televisão que nunca voltava, mesmo com os pais trabalhando; o rei trabalhando num escritório com computador; o aperto de mão secreto igual nos dois momentos; a família de milhões pagando o cursinho em 12 vezes; "lavaram tudo de novo" sem ninguém lavando; e "entrou no mar até a cintura" com a pessoa deitada na areia.
 
 ## O que ficou de fora
 
@@ -46,13 +58,11 @@ Quem leu estas telas foi quem as fez, uma por uma. **Não é uma leitura indepen
 - Recusar a vacina rende +1 de felicidade na hora. O texto agora avisa ("sarampo não ouve áudio"), e o surto, depois, cobra.
 
 **Repetido**
-- Lavar a louça, no Palácio, conta uma piada só, com três finais.
+- Na vida comum, o picolé aparece duas vezes com o mesmo primeiro desenho; o segundo muda.
+- Na infância da princesa, a louça aparece três vezes: o primeiro desenho é o mesmo, e o segundo muda com a frase.
+- Uma história curta, como o domingo na casa cheia, aparece como notícia na tela do ano, com a sala da família em cima. Não tem desenho próprio.
 - Quem escolhe a mesma ação em anos seguidos pode ver o mesmo desenho.
 
 ## Medido
-
-Na vida comum, a televisão que sai e volta (telas 50 e 63) ainda é de tubo, em 2037. No jogo, ela agora é fina de 2000 em diante (veja `tres-escolhas/folha-03.png`), e "Emoldurar a de papel" só aparece para quem desenhou a de papel.
-
-As telas da princesa foram tiradas antes de duas frases serem trocadas: a avó "estendendo roupa" no Palácio e "o dinheiro da passagem é o do lanche". No jogo, elas já estão certas.
 
 O número de escolhas e de finais sai do conteúdo, por programa. A prova de 10.000 vidas não foi rodada, por ordem: no ramo roda a de 2.000, com as mesmas metas.

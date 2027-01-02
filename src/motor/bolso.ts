@@ -95,3 +95,17 @@ export function apertoDaFamilia(vida: EstadoVida): 0 | 1 | 2 {
   const guardado = reservaDaFamilia(vida);
   return tem < 300 || (parado && guardado < 1500) ? 2 : tem < 1500 || (parado && guardado < 30000) ? 1 : 0;
 }
+
+/** A cena de uma pessoa fica guardada com quem ela foi vivida (`cena#mae`): vale ter vindo com qualquer uma. */
+export const jaVeio = (vida: EstadoVida, cena: string): boolean => Object.keys(vida.vistos).some((k) => k === cena || k.startsWith(`${cena}#`));
+
+/**
+ * A sala está sem televisão: quem joga viu levarem e ela não voltou (familia.ts › aTelevisaoDaSala), ou nunca houve uma.
+ * O desenho da casa segue a história, e não o saldo: ela só some e só volta com alguém contando.
+ */
+export function semTelevisao(vida: EstadoVida): boolean {
+  const eu = vida.entidades['eu']!;
+  if (vida.idade >= 18 || jaVeio(vida, 'a_tv_voltou')) return false;
+  if (jaVeio(vida, 'a_tv_foi_embora') || eu.q['nunca_teve_tv']) return true;
+  return (eu.n['classe_origem'] ?? 2) < 1 && apertoDaFamilia(vida) === 2;
+}

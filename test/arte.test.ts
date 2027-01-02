@@ -173,6 +173,12 @@ describe('a cena que mostra o ato', () => {
     const conversas = ['Você ligou para Nilo.', 'A louça ficou na pia, e você ficou com Nilo na cozinha até tarde.', 'Você e Nilo deram a volta no quarteirão cinco vezes.', 'Faltou luz, e vocês conversaram no escuro.', 'Você sentou para conversar com Nilo sem celular na mesa.'];
     expect(distintos(conversas.map((l) => desenha('conversar_de_verdade', l)))).toBe(conversas.length);
   });
+  it('a ação com sorte desenha a frase sorteada, que mora no desfecho e não no texto', () => {
+    const ver = (id: string, texto: string, resultado?: string): string => { const q = novo(); comSegundo(id, ATOS[id]!)(q, { t: 10, quando: 'depois', escolha: 0, certo: true, eu: figurante('eu', 14, true, 'camiseta'), texto, resultado, ator: 'pai', quem: () => figurante('pai', 45, false, 'polo'), marca: () => false, ctx: ctx(10) }); return inteiro(q); };
+    const sorteadas = [...conteudo.porId.values()].filter((s) => s.tipo === 'acao' && s.sucesso && ATOS[s.id]).flatMap((s) => (/\[([^\]]+)\]/.exec(String(s.sucesso!.texto))?.[1] ?? String(s.sucesso!.texto)).split('|').map((f) => [s.id, f] as const));
+    expect(sorteadas.length).toBeGreaterThan(20);
+    expect(sorteadas.filter(([id, f]) => ver(id, f) !== ver(id, '', f))).toEqual([]);
+  });
   it('o final e a pergunta que mudam de frase mudam de desenho', () => {
     const frases = JSON.stringify(carregarConteudo().storylets);
     for (const t of [PRIMEIRO, SEGUNDO]) for (const [id, finais] of Object.entries(t)) for (const casos of Object.values(finais)) for (const [r] of casos) { expect(conteudo.porId.get(id)?.encenada, id).toBe(true); expect(r.test(frases), `${id}: ${r}`).toBe(true); }

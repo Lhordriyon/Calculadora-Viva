@@ -375,7 +375,7 @@ export const sonho: Cenario = (q, e) => {
   if (e.escolha === 2) {
     sala(q, e, 0);
 // Onde não tem TV, o jornal das oito sai do rádio de pilha.
-    const semTV = e.ctx.nivel === 0 || e.ctx.aperto === 2;
+    const semTV = e.ctx.nivel === 0 || e.ctx.semTV === true;
     if (semTV) { objeto(q, 126, 128, 42, 26, (o) => { o.ret(0, 0, 42, 4, 10); o.ret(4, 4, 4, 22, 12); o.ret(34, 4, 4, 22, 12); }); q.linha(158, 108, 166, 86, 3); objeto(q, 130, 108, 34, 20, (o) => { o.ret(0, 0, 34, 20, 16); o.elipse(9, 11, 6, 6, 2); for (let y = 7; y < 16; y += 2) o.ret(5, y, 9, 1, 4); o.ret(18, 4, 13, 5, 20); o.ret(20 + (t % 9), 4, 1, 5, 15); o.elipse(22, 14, 2, 2, 6); o.elipse(28, 14, 2, 2, 6); }); for (let i = 0; i < 3; i++) { const k = (t + i * 4) % 12; q.ret(126 - k, 112 - k, 1, 6 + k, 19); } }
     else objeto(q, 124, 92, 50, 52, (o) => { o.ret(0, 38, 50, 14, 12); o.ret(0, 0, 50, 38, 1); o.ret(2, 2, 46, 33, 27); o.elipse(24, 14, 6, 7, 9); o.ret(18, 6, 12, 5, 2); o.ret(15, 21, 18, 9, 1); o.ret(23, 21, 2, 7, 16); o.ret(22, 17, 4, t % 4 > 1 ? 2 : 1, 15); o.ret(2, 29, 46, 6, 16); escrever(o, 5, 30, 'JORNAL', 6); });
     if (semTV) objeto(q, 38, 128, 28, 24, (o) => { o.ret(0, 0, 28, 4, 11); o.ret(3, 4, 3, 20, 12); o.ret(22, 4, 3, 20, 12); });

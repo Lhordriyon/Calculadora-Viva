@@ -1050,6 +1050,13 @@ button {
   list-style: none;
 }
 
+/* O espaço que falta para a entrada do ano começar no topo, e não no meio da frase anterior (App.tsx › rolar). */
+.linha-do-tempo::after {
+  content: '';
+  display: block;
+  height: var(--folga, 0);
+}
+
 .ano {
   position: relative;
   display: grid;
@@ -1173,6 +1180,72 @@ button {
   padding-block: 8px;
   border-top: 1px solid var(--borda);
   font-size: 15px;
+}
+
+/* Já foi lido inteiro no cartão e não cabe de novo (App.tsx › rolar): encolhe, e depois vira a linha do que se fez. */
+.entrada .curta,
+.entrada .so-no-aperto {
+  display: none;
+}
+
+.vida[data-aperto] .foi-lida .chips {
+  display: none;
+}
+
+.vida[data-aperto] .foi-lida > p:not(.escolhida),
+.vida[data-aperto='0'] .entrada > p:not(.escolhida),
+.vida[data-aperto='0'] .entrada.linha > p {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.vida[data-aperto='00'] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4px, #000 calc(100% - 8px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 4px, #000 calc(100% - 8px), transparent);
+}
+
+.vida[data-aperto='00'] .ano {
+  padding-bottom: 4px;
+}
+
+.vida[data-aperto='00'] .entrada .etiqueta {
+  display: none;
+}
+
+.vida[data-aperto='00'] .entrada > p:not(.escolhida),
+.vida[data-aperto='00'] .entrada.linha > p {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* A notícia seguinte ficou para depois da dobra (App.tsx › rolar): a linha das escolhas avisa. */
+.vida[data-mais] + .palco .titulo-escolhas::after {
+  content: '↓ tem mais';
+  float: right;
+  color: var(--texto);
+}
+
+/* O cartão dourado já diz que é um marco: sem espaço, sai o rótulo, e a borda fica inteira. */
+.vida[data-aperto='1'] .foi-lida .etiqueta-marco {
+  display: none;
+}
+
+.vida[data-aperto] .foi-lida .ja-lida summary {
+  min-height: 0;
+  padding-block: 2px;
+}
+
+.vida[data-aperto='2'] .foi-lida > p {
+  display: none;
+}
+
+.vida[data-aperto='2'] .foi-lida .ja-lida summary {
+  min-height: 44px;
+}
+
+.vida[data-aperto='2'] .entrada .curta,
+.vida[data-aperto='2'] .entrada .so-no-aperto {
+  display: block;
 }
 
 /* O porquê: a causa de um ano anterior, discreta, abaixo do que aconteceu. */

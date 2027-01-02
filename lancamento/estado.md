@@ -6,7 +6,8 @@ Atualizado em 02/01/2027 (UTC). Tudo está só no ramo de trabalho. O jogo ofici
 
 | Pedido | Como está |
 |---|---|
-| Testes, 2.000 vidas, auditoria e régua da tela | Régua: 70 de 70 (uma das medidas falhou com a máquina cheia e passou duas vezes com ela livre). Os testes, a auditoria, as dinastias e as 2.000 vidas rodam agora na versão final; o resultado entra aqui |
+| Testes, auditoria, dinastias e régua da tela | Passaram na versão de agora: 1.553 testes, auditoria sem problema, 12 gerações sem quebra, régua em 70 de 70 |
+| 2.000 vidas, com os pesos antigos | Rodam no GitHub a cada envio ao ramo; o resultado entra aqui quando sair |
 | Telas novas em `infancia/` | Duas vidas inteiras, 277 cenas com as escolhas lado a lado (720 finais), 82 ações do ano |
 | Os pontos da lista das 9h36 | Conferidos na tela. Um por um em [`infancia/LEIA-ME.md`](infancia/LEIA-ME.md) |
 | Histórias só de texto | 116 ganharam desenho próprio (19 antes, 97 agora): a pergunta e os dois momentos de cada final. Folhas 46 a 70 de `infancia/tres-escolhas/` |
@@ -14,6 +15,16 @@ Atualizado em 02/01/2027 (UTC). Tudo está só no ramo de trabalho. O jogo ofici
 | Parede de casa | A quinta lembrança não cobre a primeira |
 
 Em 640 infâncias jogadas por programa, em todas as épocas, 3 de 8.391 cenas ficaram sem desenho. Restam 101 histórias de adulto que podem, raramente, começar aos 16 ou 17.
+
+## Revisão de 02/01
+
+Cada ponto da última lista está respondido em [`infancia/LEIA-ME.md`](infancia/LEIA-ME.md). O que mudou no jogo:
+
+- **A televisão volta.** A família endividada ficava sem ela para sempre. Agora ela volta no ano em que sobra dinheiro no mês.
+- **O desenho segue a frase sorteada** nas ações com sorte. O barco da Amazônia saía desenhado como estrada.
+- **Desenhos novos:** a audiência do rei, o aperto de mão na saída da escola, a louça lavada de novo, o mar até a cintura, o guarda-sol que voa.
+- **A tela do ano não corta mais frase**, e a resposta a uma história adulta aparece na hora. Essa parte a régua pegou: uma correção minha a tinha escondido abaixo da dobra.
+- **Os pesos das quatro cenas raras voltaram** ao que eram.
 
 ## Achado e consertado nesta rodada
 

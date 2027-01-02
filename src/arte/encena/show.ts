@@ -3,16 +3,16 @@ import type { Ctx } from '../base.ts';
 import { LUGARES } from '../lugares.ts';
 import { ceu } from '../fora.ts';
 import { escrever } from '../letras.ts';
-import { chao, objeto } from '../moveis.ts';
+import { chao, objeto, trono } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
 import { ato, type Palco } from './atos.ts';
-import { B, cartaz, em, fala, papel, senta } from './kit.ts';
+import { B, cartaz, casa, em, fala, papel, senta } from './kit.ts';
 import { patio } from './lugares.ts';
 import { balanco, caramelo, gota, type Cenario } from './pecas.ts';
 import { chuva } from './portao.ts';
 import { calcadao, dentroDoOnibus } from './telhas.ts';
 
-const diz = (c: Palco, r: RegExp): boolean => r.test(c.e.texto ?? '');
+const diz = (c: Palco, r: RegExp): boolean => r.test(`${c.e.texto ?? ''} ${c.e.resultado ?? ''}`);
 
 // ---- o show: a arquibancada, o gramado coberto, o palco lá no fundo e quarenta mil pessoas
 function estadioDoShow(q: Quadro, t: number, telao: boolean): void {
@@ -81,13 +81,15 @@ export const primeiroComicio: Cenario = (q, e) => ato((c) => {
 
 // ---- o trabalho do pai: cada profissão no lugar dela, e quem volta já ajuda
 type Lugar = keyof typeof LUGARES;
-interface Oficio { lugar: Lugar | 'rua' | 'onibus' | 'carga'; roupa: NonNullable<Parameters<typeof em>[6]>['roupa']; mostra: string; ajuda: string; coisa: (q: Quadro, x: number, y: number) => void }
+interface Oficio { lugar: Lugar | 'rua' | 'onibus' | 'carga' | 'trono'; roupa: NonNullable<Parameters<typeof em>[6]>['roupa']; mostra: string; ajuda: string; coisa: (q: Quadro, x: number, y: number) => void }
 const ferramenta = (q: Quadro, x: number, y: number): void => objeto(q, x - 7, y - 9, 15, 12, (o) => { o.ret(0, 3, 15, 9, 16); o.ret(4, 0, 7, 4, 15); });
 const pilha = (cor: number) => (q: Quadro, x: number, y: number): void => { for (let i = 0; i < 3; i++) objeto(q, x - 9, y - 4 - i * 5, 18, 5, (o) => o.ret(0, 0, 18, 5, i % 2 ? cor : 6)); };
 const saco = (cor: number) => (q: Quadro, x: number, y: number): void => objeto(q, x - 8, y - 14, 17, 17, (o) => { o.elipse(8, 9, 8, 7, cor); o.ret(5, 0, 7, 4, cor); o.ret(5, 3, 7, 1, 1); });
 const mala = (q: Quadro, x: number, y: number): void => objeto(q, x - 9, y - 10, 19, 13, (o) => { o.ret(0, 3, 19, 10, 6); o.ret(6, 0, 7, 3, 3); o.ret(8, 5, 3, 6, 16); o.ret(6, 7, 7, 2, 16); });
 const cesta = (q: Quadro, x: number, y: number): void => objeto(q, x - 10, y - 8, 21, 11, (o) => { o.ret(0, 3, 21, 8, 11); for (let i = 0; i < 5; i++) o.elipse(3 + i * 4, 3, 2, 2, [16, 22, 19][i % 3]!); });
+const decretos = (q: Quadro, x: number, y: number): void => { for (let i = 0; i < (y === 150 ? 9 : 3); i++) objeto(q, x - 11 + (i % 2), y - 4 - i * 4, 22, 5, (o) => { o.ret(0, 0, 22, 5, 6); o.ret(0, 4, 22, 1, 5); o.ret(17, 1, 3, 3, 16); }); };
 const OFICIOS: readonly (readonly [RegExp, Oficio])[] = [
+  [/rei d|rainha|monarca/, { lugar: 'trono', roupa: 'terno', mostra: 'Assino, aceno e escuto. A cadeira é dura.', ajuda: 'Carimba reto. É lei, não é álbum.', coisa: decretos }],
   [/pedreiro|obra|eletricista|arquiteto|construtora|construção/, { lugar: 'obra', roupa: 'obra', mostra: 'Aquela parede ali, de pé? Fui eu.', ajuda: 'Segura firme. Firme. Mais firme que a parede.', coisa: ferramenta }],
   [/motorista de ônibus/, { lugar: 'onibus', roupa: 'social', mostra: 'São doze voltas por dia. Hoje você conta comigo.', ajuda: 'Ele leu a placa antes de mim! Ou foi ela?', coisa: () => {} }],
   [/motorista|caminhoneiro|entregador|chapa/, { lugar: 'carga', roupa: 'polo', mostra: 'Mora metade da minha vida nesse banco.', ajuda: 'Essa é leve. Leve para mim. Para você, é ginástica.', coisa: pilha(10) }],
@@ -105,11 +107,15 @@ const OFICIOS: readonly (readonly [RegExp, Oficio])[] = [
 const DE_MESA: Oficio = { lugar: 'escritorio', roupa: 'social', mostra: 'Eu sento ali e resolvo problema dos outros.', ajuda: 'Grampeia estes. Todos. Devagar, que é hora extra.', coisa: pilha(27) };
 export const trabalhoDoPai = ato((c) => {
   const { q, e, t } = c; const o = OFICIOS.find(([r]) => diz(c, r))?.[1] ?? DE_MESA;
-  if (o.lugar === 'onibus') dentroDoOnibus(q, t); else if (o.lugar === 'rua') calcadao(q, t); else if (o.lugar === 'carga') { calcadao(q, t); const caminhao = diz(c, /caminh/); objeto(q, 100, 82, 78, 58, (k) => { if (caminhao) { k.ret(0, 0, 52, 46, 18); k.ret(0, 0, 52, 4, 16); k.ret(4, 20, 44, 2, 16); } else { k.ret(0, 22, 52, 24, 4); k.ret(8, 10, 44, 14, 4); k.ret(12, 13, 17, 11, 28); k.ret(32, 13, 17, 11, 28); } k.ret(53, caminhao ? 12 : 22, 24, caminhao ? 34 : 24, caminhao ? 16 : 4); if (caminhao) k.ret(61, 17, 13, 12, 28); k.ret(73, 36, 4, 4, 20); for (const x of [13, 62]) { k.elipse(x, 48, 8, 8, 0); k.elipse(x, 48, 4, 4, 4); } }); } else LUGARES[o.lugar](q, e.ctx as Ctx);
+  if (o.lugar === 'onibus') dentroDoOnibus(q, t); else if (o.lugar === 'rua') calcadao(q, t); else if (o.lugar === 'carga') { calcadao(q, t); const caminhao = diz(c, /caminh/); objeto(q, 100, 82, 78, 58, (k) => { if (caminhao) { k.ret(0, 0, 52, 46, 18); k.ret(0, 0, 52, 4, 16); k.ret(4, 20, 44, 2, 16); } else { k.ret(0, 22, 52, 24, 4); k.ret(8, 10, 44, 14, 4); k.ret(12, 13, 17, 11, 28); k.ret(32, 13, 17, 11, 28); } k.ret(53, caminhao ? 12 : 22, 24, caminhao ? 34 : 24, caminhao ? 16 : 4); if (caminhao) k.ret(61, 17, 13, 12, 28); k.ret(73, 36, 4, 4, 20); for (const x of [13, 62]) { k.elipse(x, 48, 8, 8, 0); k.elipse(x, 48, 4, 4, 4); } }); } else if (o.lugar === 'trono') {
+    // a sala do trono em dia de audiência: a pilha de decretos e a fila que dá a volta
+    casa(c, 0); trono(q, 138, 150); objeto(q, 24, 62, 46, 20, (k) => { k.ret(0, 0, 46, 20, 11); k.ret(2, 2, 42, 16, 0); escrever(k, 5, 4, 'AUDIÊNCIA', 19); escrever(k, 7, 11, 'SENHA 41', 16); });
+    for (const [n, x] of [['suplicante um/58/m/regata', 20], ['suplicante dois/33/f/florido', 46]] as const) { const j = em(c, n, x, 'da', n[11] === 'u' ? 'sono' : 'serio', n[11] === 'u' ? 'É sobre o buraco da minha rua. De novo.' : 'Cheguei às cinco. Da manhã de ontem.', { vira: 2 }); papel(q, j.maos[1][0] - 3, j.maos[1][1] - 8, 9, 11); }
+  } else LUGARES[o.lugar](q, e.ctx as Ctx);
   const ajuda = e.eu.idade >= 10; const roupa = o.roupa!;
   if (!ajuda) { em(c, 'pai', 130, [[-84, -94], [14, -14]], 'sorriso', o.mostra, { roupa, cala: t % 8 >= 5 }); em(c, 'eu', 88, [[-20, 20], [110, 130]], 'susto', '(Então é por isso que ele chega com essa cara.)', { vira: 2, olha: -1, cala: true }); o.coisa(q, 164, 150); return; }
   const j = em(c, 'eu', 92, [[-50, 90], [50, -90]], t % 30 < 20 ? 'foco' : 'riso', 'Deixa que eu levo! Eu consigo!', { roupa, vira: 1, tronco: -5 }); o.coisa(q, (j.maos[0][0] + j.maos[1][0]) >> 1, ((j.maos[0][1] + j.maos[1][1]) >> 1) + 1);
-  em(c, 'pai', 138, 'cintura', 'riso', o.ajuda, { roupa, cala: t % 10 >= 6 }); em(c, 'colega do pai/38/f/', 40, 'da', 'sorriso', 'É a cara do pai!', { roupa });
+  em(c, 'pai', 138, 'cintura', 'riso', o.ajuda, { roupa, cala: t % 10 >= 6 }); if (o.lugar !== 'trono') em(c, 'colega do pai/38/f/', 40, 'da', 'sorriso', 'É a cara do pai!', { roupa });
 });
 
 // ---- o doce na escola: aos doze a banca no pátio, depois a porta da sala, depois o portão

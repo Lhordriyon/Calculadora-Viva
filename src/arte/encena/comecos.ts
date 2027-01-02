@@ -224,7 +224,7 @@ export const primeiroDia: Cenario = (q, e) => {
     const passo = Math.floor(t / 5) % 7;
     const P: readonly (readonly [Pose, Pose])[] = [
       [{ bracos: [[-6, -4], [120, 130]] }, { bracos: [[-120, -130], [6, 4]] }], [{ bracos: [[-6, -4], [70, 60]] }, { bracos: [[-70, -60], [6, 4]] }],
-      [{ bracos: [[-40, 60], [100, 20]], tronco: 6 }, { bracos: [[-100, -20], [40, -60]], tronco: -6 }], [{ rosto: { costas: true }, bracos: [[-20, 20], [20, -20]] }, { rosto: { costas: true }, bracos: [[-20, 20], [20, -20]] }],
+      [{ bracos: [[-40, 60], [100, 20]], tronco: 6 }, { bracos: [[-100, -20], [40, -60]], tronco: -6 }], [{ rosto: { costas: true }, bracos: [[-20, 20], [84, 96]] }, { bracos: [[-84, -96], [20, -20]] }],
       [{ tronco: 14, bracos: [[-60, -90], [60, 20]], pernas: [[-20, 0], [40, 40]] }, { tronco: -14, bracos: [[-60, -20], [60, 90]], pernas: [[-40, -40], [20, 0]] }], [{ bracos: [[-150, 170], [150, 120]] }, { bracos: [[-150, -120], [150, -170]] }],
       [{ bracos: [[-110, -130], [84, 92]] }, { bracos: [[-84, -92], [110, 130]] }],
     ];

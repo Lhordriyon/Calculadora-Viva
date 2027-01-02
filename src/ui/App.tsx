@@ -51,12 +51,58 @@ import { useVoltar } from './voltar.ts';
 
 /** Rola a linha do tempo até a entrada `id` (o começo da história do ano), ou até o fim se ela couber. */
 function rolar(linha: HTMLElement, id: number | null, suave: boolean): void {
-  const fim = linha.scrollHeight - linha.clientHeight;
-  let alvo = fim;
-  const entrada = id === null ? null : linha.querySelector<HTMLElement>(`[data-id="${id}"]`);
-  // A pergunta acabou de ser lida no palco: o que se quer ver é a resposta e o que ela causou.
-  const el = entrada?.querySelector<HTMLElement>('.escolhida, .ja-lida') ?? entrada;
-  if (el) alvo = Math.min(fim, Math.max(0, el.getBoundingClientRect().top - linha.getBoundingClientRect().top + linha.scrollTop - 12));
+  // O que acabou de ser lido no cartão não volta cortado no meio da frase: quando não cabe, a letra dele encolhe e as
+  // contas saem (já foram vistas); se ainda não couber, fica a linha do que se fez, e o texto inteiro a um toque.
+  linha.removeAttribute('data-aperto');
+  linha.removeAttribute('data-mais');
+  linha.style.removeProperty('--folga');
+  const itens = [...linha.querySelectorAll<HTMLElement>('.ano')];
+  for (const x of itens) x.style.removeProperty('margin-top');
+  if (itens.length === 0) return;
+  const desde = Math.max(0, id === null ? itens.length - 1 : itens.findIndex((x) => x.dataset.id === String(id)));
+  // No nascimento, a primeira frase da vida é a que se lê: ela e o lugar da família no país cabem juntos.
+  const nasceu = id === null && itens.length <= 2;
+  // O que ainda não foi lido passa na frente do que já foi: a notícia do ano não fica atrás da cena que a pessoa acabou de ver.
+  const nova = nasceu ? itens[0] : itens.slice(desde).find((x) => !x.querySelector('.entrada.foi-lida'));
+  const vez = nova ?? itens[desde]!;
+  // As notícias seguidas do mesmo ano contam juntas: a segunda não aparece cortada embaixo da primeira.
+  const fimDaVez = nasceu || nova ? itens.at(-1)! : vez;
+  // A pergunta acabou de ser lida no palco: quando a história respondida não cabe inteira, ela começa pela resposta.
+  const cartao = (x: HTMLElement) => (x.querySelector<HTMLElement>('.entrada.marco .escolhida, .entrada.marco .ja-lida, .entrada:not(.foi-lida) .escolhida') ?? x).getBoundingClientRect().top;
+  const base = () => fimDaVez.querySelector('.entrada')!.getBoundingClientRect().bottom;
+  // No aperto maior, as margens também cedem: antes a última palavra da notícia ficava meio apagada na dobra.
+  const margem = () => (linha.dataset.aperto === '00' || linha.dataset.aperto === '1' ? { cima: 4, baixo: 8 } : { cima: 12, baixo: 14 });
+  const sobraPara = (topo: number) => { const m = margem(); return base() - topo + m.cima + m.baixo <= linha.clientHeight; };
+  const cabe = () => sobraPara(cartao(vez));
+  for (const aperto of nova ? ['0', '00'] : ['1', '2']) if (!cabe()) linha.setAttribute('data-aperto', aperto);
+  // O marco que só caberia sem a borda de cima encolhe a letra antes de perdê-la.
+  const marco = nova ? null : vez.querySelector<HTMLElement>('.entrada.marco');
+  if (marco && !linha.dataset.aperto && !sobraPara(marco.getBoundingClientRect().top)) {
+    linha.setAttribute('data-aperto', '1');
+    if (!sobraPara(marco.getBoundingClientRect().top)) linha.removeAttribute('data-aperto');
+  }
+  // Acima dela fica a entrada anterior inteira, quando cabe; nunca o rabo de uma frase.
+  let i = itens.indexOf(vez);
+  while (i > 0 && sobraPara(itens[i - 1]!.getBoundingClientRect().top)) i--;
+  const primeiro = itens[i]!;
+  // O marco aparece com as contas do ano em cima, quando cabem; senão, o cartão inteiro, com a borda; senão, pela escolha.
+  const tentativas = primeiro === vez ? [vez, vez.querySelector('.entrada.marco')].map((x) => x?.getBoundingClientRect().top ?? Infinity) : [primeiro.getBoundingClientRect().top];
+  const comeco = tentativas.find((topo) => topo < Infinity && sobraPara(topo)) ?? cartao(vez);
+  // A notícia que sairia cortada desce para depois da dobra, e a linha das escolhas avisa que tem mais.
+  const { cima, baixo } = margem();
+  const fim = comeco - cima + linha.clientHeight;
+  for (let j = i + 1; j < itens.length; j++) {
+    const r = itens[j]!.getBoundingClientRect();
+    const sobra = fim - r.top;
+    const texto = itens[j]!.querySelector('.entrada')!.getBoundingClientRect().bottom;
+    if (sobra <= 0 || texto + baixo <= fim || sobra > linha.clientHeight * 0.75) continue;
+    itens[j]!.style.marginTop = `${Math.ceil(sobra)}px`;
+    break;
+  }
+  if (nova && itens.at(-1)!.getBoundingClientRect().top >= fim - 1) linha.dataset.mais = '';
+  const alvo = Math.max(0, comeco - linha.getBoundingClientRect().top + linha.scrollTop - cima);
+  const falta = alvo - (linha.scrollHeight - linha.clientHeight);
+  if (falta > 0) linha.style.setProperty('--folga', `${Math.ceil(falta)}px`);
   linha.scrollTo({ top: alvo, behavior: suave ? 'smooth' : 'auto' });
 }
 
@@ -138,7 +184,16 @@ export function App() {
     if (!linha || typeof ResizeObserver === 'undefined') return;
     const observador = new ResizeObserver(() => rolar(linha, ancora.current, false));
     observador.observe(linha);
-    return () => observador.disconnect();
+    // Quem desceu até a última notícia já viu que tinha mais.
+    const desceu = () => {
+      const ultima = [...linha.querySelectorAll('.ano')].at(-1);
+      if (ultima && ultima.getBoundingClientRect().top < linha.getBoundingClientRect().bottom - 40) linha.removeAttribute('data-mais');
+    };
+    linha.addEventListener('scroll', desceu, { passive: true });
+    return () => {
+      observador.disconnect();
+      linha.removeEventListener('scroll', desceu);
+    };
   }, [linha]);
 
   // O voltar do celular fecha a folha aberta (e só ela).

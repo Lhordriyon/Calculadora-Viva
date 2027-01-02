@@ -29,10 +29,10 @@ function ensaiar(e: EstadoVida, c: Conteudo, blocos: Efeitos[], ator: string | u
 
 const nomes = (l: string[]): string => (l.length > 3 ? `${l.slice(0, 2).join(', ')} e mais ${l.length - 2}` : l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : (l[0] ?? ''));
 
-/** "de R$ 2 mil a R$ 3 mil por mês", ou um valor só. */
+/** "de R$ 2 mil a R$ 3 mil/mês", ou um valor só: no botão, a unidade curta poupa uma linha da história. */
 function faixa(valores: number[]): string {
   const [a, b] = [porMes(Math.min(...valores)), porMes(Math.max(...valores))];
-  return a === b ? `${a} por mês` : `de ${a} a ${b} por mês`;
+  return a === b ? `${a}/mês` : `de ${a} a ${b}/mês`;
 }
 
 function doCurso(e: EstadoVida, c: Conteudo, curso: string, medicina: boolean): string | undefined {
@@ -45,7 +45,7 @@ function doCurso(e: EstadoVida, c: Conteudo, curso: string, medicina: boolean): 
 
 function daProfissao(e: EstadoVida, def: DefCarreira, comeca: number, chega: number): string {
   const nome = noGenero(def.nome, e.entidades['eu']!.genero);
-  return `${nome.charAt(0).toUpperCase()}${nome.slice(1)}: de ${porMes(comeca)} a ${porMes(chega)} por mês`;
+  return `${nome.charAt(0).toUpperCase()}${nome.slice(1)}: de ${porMes(comeca)} a ${porMes(chega)}/mês`;
 }
 
 /** O curso técnico marca a prova do fim, e é ela que dá a vaga. */

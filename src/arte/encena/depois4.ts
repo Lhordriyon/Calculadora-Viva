@@ -1,4 +1,5 @@
 /** O segundo momento, parte 4: a galinha, o papagaio, o cabelo, as cartas, o prato, o curso e o palácio. */
+import { vendida } from '../casa.ts';
 import { escrever } from '../letras.ts';
 import { objeto } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
@@ -27,7 +28,7 @@ const ovo = (q: Quadro, x: number, y: number): void => { q.elipse(x, y, 3, 4, 0)
 
 export const DEPOIS4: Record<string, Record<string, Passo>> = {
   criar_uma_galinha: {
-    0: (c) => { casa(c, 0); passou(c, '4 MESES'); noSofa(c, 86, 84); galinha(c.q, 128, 130, c.t); televisao(c, 24, 150, c.t, 34); noChao(c, 'eu', 84, 'joelho', 'serio', 'O sofá é dela. Está no nome dela.'); noChao(c, 'ad', 158, 'rosto', 'dor', 'Eu só ia sentar na PONTINHA.', { y: 156 }); },
+    0: (c) => { casa(c, 0); passou(c, '4 MESES'); noSofa(c, 86, 84); galinha(c.q, 128, 130, c.t); if (c.e.ctx.semTV) vendida(c.q, 24, 150, c.e.ctx.tvDePapel); else televisao(c, 24, 150, c.t, 34); noChao(c, 'eu', 84, 'joelho', 'serio', 'O sofá é dela. Está no nome dela.'); noChao(c, 'ad', 158, 'rosto', 'dor', 'Eu só ia sentar na PONTINHA.', { y: 156 }); },
     1: (c) => { casa(c, 0); cartaz(c, 52, 62, ['4:52'], 16, 1); porta(c.q, 126, 1); em(c, 'vizinha de bobe/56/f/florido', 146, 'apontae', 'raiva', 'É o DÉCIMO canto! Eu contei!'); em(c, 'eu', 74, 'atras', 'vergonha', 'Galo? Que galo?'); galinha(c.q, 48, 152, c.t, 'galo'); fala(c, 50, 92, 'CÓ!', 18); },
   },
   a_galinha_e_o_sindico: {

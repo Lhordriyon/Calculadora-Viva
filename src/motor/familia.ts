@@ -6,7 +6,7 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
-import { apertoDaFamilia, rendaDaFamilia, reservaDaFamilia, salarioDeAntes } from './bolso.ts';
+import { apertoDaFamilia, jaVeio, rendaDaFamilia, reservaDaFamilia, salarioDeAntes } from './bolso.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { acertarFronteira, cidadeNoBrasil, moraFora } from './fora.ts';
 import { daNacao } from './nacoes.ts';
@@ -631,17 +631,20 @@ export function regrasDosPersonagens(
   aTelevisaoDaSala(e, regAno);
 }
 
-/** A cena de uma pessoa fica guardada com quem ela foi vivida (`cena#mae`): vale ter vindo com qualquer uma. */
-const jaVeio = (e: EstadoVida, cena: string): boolean => Object.keys(e.vistos).some((k) => k === cena || k.startsWith(`${cena}#`));
+/** O que precisa sobrar num ano para caber a televisão em dez vezes. */
+const PARCELA_DA_TV = 1200;
 
 /**
  * A família que empobrece na infância de quem joga vende a televisão, e a criança vê a hora em que ela sai; quando o
  * dinheiro volta, ela volta. Antes, a sala ficava sem a TV e o saldo ia a zero sem ninguém dizer nada (32 de 150 infâncias).
+ * O dinheiro volta quando o mês torna a sobrar, e não quando a dívida dos anos ruins acaba: com os dois empregados, a casa
+ * passava a infância inteira sem ela por causa de uma conta que levaria vinte anos.
  */
 function aTelevisaoDaSala(e: EstadoVida, regAno: Mudanca[]): void {
   const eu = e.entidades['eu']!;
   if (e.idade > 16 || e.ano < 1970 || (eu.n['classe_origem'] ?? 2) < 1 || eu.q['filho_do_circo']) return;
-  const agora = apertoDaFamilia(e);
+  const sobrou = regAno.reduce((t, m) => t + (/^(mae|pai|avo)\.dinheiro$/.test(m.c) ? (m.d ?? 0) : 0), 0);
+  const agora = sobrou >= PARCELA_DA_TV ? 0 : apertoDaFamilia(e);
   // Quem ainda não tinha memória quando o aperto chegou nunca viu uma televisão em casa: ninguém a leva embora.
   if (agora < 2 && eu.q['nunca_teve_tv']) perder(e, regAno, 'eu', 'nunca_teve_tv', 'dinheiro');
   if (e.idade < 4) {

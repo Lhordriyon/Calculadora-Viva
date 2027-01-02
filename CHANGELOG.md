@@ -6,6 +6,10 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ## Dos 0 aos 18 · 01/01/2027 (no ramo de trabalho)
 
+- Revisão de 02/01: a ação com sorte desenha a frase sorteada, que mora no desfecho (`tem`, em `atos.ts`, lia só o texto: o barco da Amazônia virava estrada); desenho novo para a corda de olho fechado, o mar até a cintura, o guarda-sol que voa, a audiência do rei, o aperto de mão na saída e a louça lavada de novo.
+- A televisão volta quando o mês da família volta a sobrar (`aTelevisaoDaSala`), e não quando a dívida acaba; o desenho da sala segue a venda e a volta (`semTelevisao`), e não o saldo. Em 1.500 infâncias: foi embora em 197, voltou em 87 (antes, 189 e 67), e em nenhuma o dinheiro voltou sem ela.
+- A tela do ano não corta frase: o marco encolhe antes de perder a borda, a notícia que sairia pela metade desce inteira, e "Suas escolhas" avisa "↓ tem mais".
+- Os pesos das quatro cenas raras voltaram ao que eram; a mãe fica grisalha mais tarde; a babá tem um rosto só do começo ao fim.
 - Toda história encenada da infância tem lugar, objeto, pose e reação próprios; dez que vinham só com texto ganharam desenho.
 - Escolhas antigas passam na frente do que o mundo marcou até os 17, e o resultado diz "Porque aos…" na hora em que elas voltam.
 - As ações do ano que começam antes dos 18 têm desenho, e o desenho lê o texto sorteado (a novela, a pescaria, o livro, o avião e o monstro do pai).

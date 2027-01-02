@@ -22,7 +22,7 @@ export function trailer(q: Quadro, t: number, janela = true): void {
   m.objeto(q, 78, 40, 44, 40, (o) => { o.elipse(22, 20, 22, 20, 19); o.elipse(22, 20, 19, 17, 27); for (let j = 0; j < 20; j++) { const w = Math.round(3 + j * 0.85); for (let i = -w; i <= w; i++) { const dx = i; const y = 14 + j; if (((dx / 19) ** 2) + (((y - 20) / 17) ** 2) < 1) o.px(22 + dx, y, Math.floor((i + 40) / 5) % 2 ? 16 : 6); } } o.ret(22, 7, 1, 8, 2); o.ret(23, 7 + ((t >> 2) % 2), 6, 3, 19); });
 }
 /** A TV que foi vendida: o lugar dela na parede, mais claro, e a antena que ninguém quis. */
-function vendida(q: Quadro, x: number, chao: number, dePapel = false): void {
+export function vendida(q: Quadro, x: number, chao: number, dePapel = false): void {
   m.objeto(q, x, chao - 14, 34, 14, (o) => { o.ret(0, 0, 34, 3, 11); o.ret(2, 3, 3, 11, 12); o.ret(29, 3, 3, 11, 12); }); for (let i = 0; i < 26; i += 2) { q.px(x + 4 + i, chao - 40, 5); q.px(x + 4 + i, chao - 19, 5); } for (let j = 0; j < 22; j += 2) { q.px(x + 3, chao - 40 + j, 5); q.px(x + 30, chao - 40 + j, 5); }
   if (dePapel) tvDePapel(q, x + 3, chao - 39);
   q.linha(x + 12, chao - 15, x + 6, chao - 26, 3); q.linha(x + 14, chao - 15, x + 21, chao - 27, 3); q.ret(x + 10, chao - 17, 7, 3, 1); q.linha(x + 30, chao - 4, x + 38, chao - 1, 1); q.ret(x + 38, chao - 2, 3, 2, 1);
@@ -37,7 +37,7 @@ function goteira(q: Quadro, x: number, t: number): void {
 export const corNova = (nivel: number): [number, number] => (nivel === 3 ? [20, 9] : [28, 27]);
 export function casa(q: Quadro, x: Ctx): void {
   const falta = x.aperto === 2 && x.nivel <= 5;
-  const aparelho: typeof aparelhoDaEpoca = (o, era, px, chao, k, w) => (falta ? vendida(o, px, chao, x.tvDePapel) : aparelhoDaEpoca(o, era, px, chao, k, w));
+  const aparelho: typeof aparelhoDaEpoca = (o, era, px, chao, k, w) => (x.semTV && nivel <= 5 ? vendida(o, px, chao, x.tvDePapel) : aparelhoDaEpoca(o, era, px, chao, k, w));
   const { t, semente, noite, nivel } = x;
   const parede: typeof m.parede = (o, h, tipo, c, s) => (x.pintada ? m.parede(o, h, 'lisa', ...corNova(nivel)) : m.parede(o, h, tipo, c, s));
   const luz = x.ligado('luz', noite || nivel > 4);

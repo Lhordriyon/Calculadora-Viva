@@ -2402,3 +2402,10 @@ As histórias da infância que são só texto esperavam as desenhadas, e esperav
 - **O casamento é uma regra, como o fim do namoro.** O namoro que esfria já era agendado pelo vínculo; o que dá certo dependia do sorteio. Os dois caminhos passam a sair do mesmo lugar.
 - **Dois efeitos nos toques, contados à parte.** A lista de uma opção só é toque a menos na mão de quem joga. A folha aberta uma vez por ano é correção da conta. O teto continua 480.
 - **As cenas montadas ganham peso, e as peças ficam iguais.** Elas vinham em 14% das vidas porque o peso era o de uma cena comum contra 1.700.
+
+## Dos 0 aos 18, revisão de 02/01/2027
+
+- **A televisão volta quando o mês sobra, e não quando a dívida acaba.** A família endividada por anos ficava sem ela para sempre, mesmo com os dois pais trabalhando. Quem compra televisão em dez vezes olha a parcela, não o saldo. Em 1.500 infâncias: voltou em 87 de 197 casas (antes, 67 de 189); as outras não tiveram mais um ano com sobra, ou a criança já tinha 14 anos ou mais.
+- **O desenho da sala segue a venda e a volta, não o saldo.** O saldo mudava no meio do ano, e a televisão sumia sem que ninguém a tivesse vendido.
+- **Cena rara não ganha peso.** Se o teste direto a alcança, é aviso; só a impossível reprova. Os quatro pesos que tinham subido voltaram.
+- **Não cortar frase vale mais que mostrar tudo.** A notícia que sairia pela metade desce inteira, e a linha das escolhas avisa.

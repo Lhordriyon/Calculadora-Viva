@@ -143,7 +143,14 @@ const H: Record<string, Historia> = {
     },
   },
   briga_dos_pais: {
-    antes: (c) => { noiteDeBriga(c); deitado(c, 'eu', 34, 'serio', '…Cinquenta e um, cinquenta e dois carneirinhos…'); },
+    antes: (c) => {
+      // A casa cortada ao meio: a briga acesa de um lado da parede, e quem joga acordado do outro.
+      const { q, t } = c; qua(c, true); const r = c.e.texto ?? ''; const vez = t % 28 < 14;
+      q.ret(104, 0, 96, 160, 20); q.ret(104, 0, 96, 14, 9); q.trama(104, 14, 96, 3, 9, 2); for (let x = 112; x < 200; x += 12) q.ret(x, 17, 1, 101, 9); q.ret(104, 118, 96, 2, 6); q.ret(104, 120, 96, 40, 11); for (let y = 128; y < 160; y += 9) q.ret(104, y, 96, 1, 12); q.ret(99, 0, 6, 160, 5); q.ret(99, 0, 1, 160, 1); q.ret(104, 0, 1, 160, 1);
+      if (/prato/.test(r)) { for (const [x, y] of [[140, 150], [149, 153], [156, 149]] as const) { q.linha(x, y, x + 5, y - 3, 6); q.ret(x, y, 5, 2, 6); } fala(c, 158, 56, 'CRASH!', 16); } else if (/porta/.test(r)) { objeto(q, 138, 66, 26, 52, (o) => { o.ret(0, 0, 26, 52, 12); o.ret(3, 3, 20, 49, 10); o.ret(18, 27, 3, 4, 19); }); for (const d of [-5, 29]) q.linha(138 + d, 62, 138 + d + (d < 0 ? -4 : 4), 57, 16); fala(c, 160, 50, 'BLAM!', 16); } else fala(c, 164, 56, vez ? 'SEPARAÇÃO?' : 'CHEGA!', 16);
+      em(c, 'mae', 126, vez ? 'aponta' : 'cintura', 'raiva', 'Fala BAIXO! Vai acordar a criança!', { vira: 2, cala: !vez }); em(c, 'pai', 178, vez ? 'cruza' : 'apontae', 'raiva', 'EU estou falando baixo!', { vira: -2, cala: vez });
+      deitado(c, 'eu', 20, 'serio', '…Cinquenta e um, cinquenta e dois carneirinhos…', 26, 72);
+    },
     fins: {
       0: [(c) => { noiteDeBriga(c); coberta(c, true); objeto(c.q, 50, 88, 2, 20, (o) => o.ret(0, 0, 2, 20, 12)); objeto(c.q, 52, 88, 16, 9, (o) => o.ret(0, 0, 16, 9, 16)); c.toca(44, 88, 58, 50, 'Quem vem lá? Senha!'); },
         (c) => { qua(c, true); coberta(c, false); for (const x of [30, 104]) objeto(c.q, x, 112, 22, 30, (o) => { o.ret(0, 0, 22, 10, 6); o.ret(0, 10, 22, 10, 5); o.ret(0, 20, 22, 10, 6); }); objeto(c.q, 70, 84, 2, 24, (o) => o.ret(0, 0, 2, 24, 12)); objeto(c.q, 72, 84, 18, 10, (o) => o.ret(0, 0, 18, 10, 16)); for (const [x, y] of [[132, 60], [122, 88], [150, 96]] as const) barulho(c, x, y); fala(c, 112, 62, 'BLAM', 16); c.toca(44, 100, 58, 40, 'O forte aguentou. O barulho pulou o muro.'); }],
@@ -222,7 +229,13 @@ const H: Record<string, Historia> = {
         (c) => { casa(c, 0); objeto(c.q, 84, 56, 88, 62, (o) => { o.ret(0, 0, 88, 62, 20); escrever(o, 10, 5, 'JORNAL DO BAIRRO', 1); o.ret(5, 14, 78, 1, 1); o.ret(6, 18, 42, 32, 5); o.elipse(20, 30, 5, 5, 9); o.ret(14, 24, 13, 5, 1); o.ret(15, 36, 11, 13, 6); o.ret(32, 28, 10, 20, 23); o.ret(34, 24, 6, 5, 27); for (let i = 0; i < 8; i++) o.ret(53, 20 + i * 4, 28 - (i % 3) * 5, 1, 3); escrever(o, 6, 53, 'PRIMEIRO LUGAR', 16); }); em(c, 'eu', 56, 'apontae', 'riso', 'Sou eu. A de… o de… EU!', { vira: 2 }); em(c, 'ad', 146, 'frente', 'riso', 'Comprei doze jornais.'); }],
       '0x': [(c) => { pat(c); hortaDeGarrafa(c, false); em(c, 'eu', 54, 'cabeca', 'susto', 'Ontem FUNCIONAVA.', { farda: true }); },
         (c) => { pat(c); hortaDeGarrafa(c, false); em(c, 'eu', 54, 'solto', 'serio', 'Coragem vale quantos pontos?', { farda: true }); const j = em(c, 'professora da coragem/45/f/professor', 156, 'dae', 'sorriso', 'Hoje, seis.'); objeto(c.q, Math.round(j.maos[0][0]) - 16, Math.round(j.maos[0][1]) - 18, 20, 22, (o) => { o.ret(0, 0, 20, 22, 6); escrever(o, 7, 4, '6', 23, 2); o.ret(3, 17, 14, 1, 4); }); }],
-      1: [(c) => { pat(c); tampo(c, 84, 52, 124, true); fogueteDeBicarbonato(c.q, 110, c.t, true); em(c, 'eu', 58, 'alto', 'riso', 'Três, dois, um, VAI!', { farda: true }); },
+      1: [(c) => {
+          // Aqui o vulcão é maior do que quem o fez, e no chão: o da outra feira cabe na mesa.
+          const { q, t } = c; pat(c); for (let y = 0; y < 62; y++) { const w = 7 + Math.round(y * 0.62); q.ret(136 - w, 90 + y, w * 2, 1, (y * 7) % 11 < 3 ? 10 : 11); q.px(136 - w, 90 + y, 1); q.px(136 + w, 90 + y, 1); }
+          for (const [dx, h, k] of [[-5, 40, 0], [1, 54, 5], [7, 33, 9]] as const) { const z = Math.min(h, (t * 3 + k * 4) % 70); q.ret(136 + dx, 90, 4, z, 16); q.ret(137 + dx, 90, 1, z, 18); }
+          for (let n = 0; n < 16; n++) { const v = (t * 2 + n * 9) % 46; const d = (n % 7) - 3; q.elipse(136 + Math.round(d * v * 0.45), 86 - Math.round(v * 1.5 - (v * v) / 30), 3 - (n % 2), 3 - (n % 2), n % 3 ? 16 : 18); }
+          const j = em(c, 'eu', 62, [[-20, 20], [96, 108]], 'riso', 'Três, dois, um, VAI!', { farda: true, y: 153 }); objeto(q, Math.round(j.maos[1][0]) - 3, Math.round(j.maos[1][1]) - 9, 11, 13, (o) => { o.ret(1, 0, 9, 13, 6); o.ret(3, 4, 5, 5, 23); });
+        },
         (c) => { pat(c); for (const [x, n, f] of [[104, 1, 'Está no meu ÓCULOS.'], [134, 2, 'Foi de propósito!'], [164, 3, 'De novo! De novo!']] as const) { const j = em(c, `primeira fila do vulcao ${n}//${n % 2 ? 'm' : 'f'}/`, x, n === 3 ? 'alto' : 'cintura', n === 3 ? 'riso' : 'susto', f, { farda: true }); const [a, b] = [Math.round(j.cabeca[0]), Math.round(j.cabeca[1])]; for (const [d, e] of [[-6, 16], [4, 20], [0, -12], [-3, 25]] as const) c.q.elipse(a + d, b + e, 2, 2, 16); } em(c, 'eu', 58, 'boca', 'riso', 'Sucesso garantido. Eu avisei.', { farda: true }); }],
     },
   },

@@ -1,3 +1,4 @@
+import { EPOCAS } from '../epoca.ts';
 import { escrever } from '../letras.ts';
 import { chao, objeto, parede, sofa } from '../moveis.ts';
 import { posar, type Juntas, type Pose } from '../corpo.ts';
@@ -180,7 +181,8 @@ export const crecheOuVo: Cenario = (q, e) => {
   if (e.escolha === 1) {
     sala(q, e, 44);
     sofa(q, 40, 146, 76, 30, 25, 31);
-    objeto(q, 138, 118, 36, 30, (o) => { o.ret(0, 20, 36, 10, 12); o.ret(3, 0, 30, 21, 11); o.ret(5, 2, 20, 16, 1); o.ret(6, 3, 18, 14, 28); o.elipse(12, 8, 3, 4, 9); o.elipse(18, 8, 3, 4, 10); if (t % 16 < 8) o.ret(14, 12, 3, 1, 16); o.ret(28, 4, 3, 3, 19); o.ret(28, 9, 3, 3, 4); });
+    if (EPOCAS.indexOf(e.ctx.era) < EPOCAS.indexOf('telas')) objeto(q, 138, 118, 36, 30, (o) => { o.ret(0, 20, 36, 10, 12); o.ret(3, 0, 30, 21, 11); o.ret(5, 2, 20, 16, 1); o.ret(6, 3, 18, 14, 28); o.elipse(12, 8, 3, 4, 9); o.elipse(18, 8, 3, 4, 10); if (t % 16 < 8) o.ret(14, 12, 3, 1, 16); o.ret(28, 4, 3, 3, 19); o.ret(28, 9, 3, 3, 4); });
+    else objeto(q, 136, 112, 42, 36, (o) => { o.ret(0, 0, 42, 24, 1); o.ret(2, 2, 38, 19, 28); o.elipse(14, 11, 4, 5, 9); o.elipse(27, 11, 4, 5, 10); if (t % 16 < 8) o.ret(19, 17, 4, 1, 16); o.ret(17, 24, 8, 3, 1); o.ret(2, 27, 38, 9, 12); o.ret(2, 27, 38, 2, 11); });
     const jv = naCadeira(q, avo, 74, 150, { bracos: [[-36, 70], [50, 100]], rosto: { vira: 2, olha: 1, expr: 'riso' } }, 17);
     const j = noColo(q, eu, 90, 150, { quadril: 20, bracos: [[-30, 20], [70, 150]], rosto: { vira: 2, expr: t % 20 < 10 ? 'riso' : 'sorriso' } });
     objeto(q, j.maos[1][0] - 2, j.maos[1][1] - 6, 9, 7, (o) => { o.ret(0, 0, 9, 7, 19); o.ret(0, 0, 9, 2, 10); });

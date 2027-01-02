@@ -11,7 +11,7 @@ const peru = (q: Quadro, x: number, y: number, t: number, quente = true): void =
 const arvoreDeNatal = (q: Quadro, x: number, chaoY: number, t: number): void => objeto(q, x - 16, chaoY - 52, 32, 52, (o) => { o.ret(14, 44, 5, 8, 12); for (let k = 0; k < 3; k++) for (let j = 0; j < 16; j++) { const w = 4 + j + k * 2; o.ret(16 - (w >> 1), 5 + k * 12 + j, w, 1, j > 13 ? 21 : 22); } o.ret(14, 1, 5, 5, 19); for (const [i, j] of [[16, 12], [12, 22], [20, 24], [9, 34], [17, 35], [23, 36], [14, 29]] as const) o.ret(i, j, 2, 2, (i + j + (t >> 2)) % 3 ? 16 : 19); });
 
 export const babaFoi: Cenario = (q, e) => {
-  const { t } = e; const toques: Toque[] = []; const baba = alguem('a baba de sempre', 38, true, 'florido'); const { papel, ap } = adulto(e);
+  const { t } = e; const toques: Toque[] = []; const baba = alguem('baba em tempo integral', 44, true, 'florido'); const { papel, ap } = adulto(e);
   if (e.quando === 'antes') {
     sala(q, e, 0); objeto(q, 124, 54, 40, 76, (o) => { o.ret(0, 0, 40, 76, 12); o.ret(3, 3, 34, 73, 28); o.ret(3, 50, 34, 26, 4); o.elipse(28, 14, 4, 4, 20); }); q.ret(166, 62, 12, 62, 11); q.ret(168, 92, 2, 3, 19);
     const jb = gente(q, baba, { lado: -1, tronco: -14, bracos: [[-50, -70], [-40, -60]], rosto: { vira: -2, olha: 1, expr: 'choro' } }, 128, 148); objeto(q, 146, 132, 24, 17, (o) => { o.ret(0, 3, 24, 14, 30); o.ret(8, 0, 8, 4, 19); o.ret(3, 3, 2, 14, 19); o.ret(19, 3, 2, 14, 19); });

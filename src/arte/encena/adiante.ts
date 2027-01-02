@@ -21,7 +21,7 @@ const simbolo = (o: Quadro, x: number, y: number, curso: string): void => {
 const musica = (q: Quadro, x: number, y: number, t: number): void => { for (const d of [0, 9]) { const s = (t + d) % 18; const a = x + Math.round(Math.sin(s / 3) * 4) + d; q.elipse(a, y - s, 2, 1, 30); q.ret(a + 1, y - s - 7, 1, 7, 30); q.ret(a + 1, y - s - 7, 4, 2, 30); } };
 export const paoDeForma = (q: Quadro, x: number, y: number): void => objeto(q, x, y, 26, 18, (o) => { o.ret(0, 2, 26, 16, 20); o.ret(0, 0, 22, 4, 11); o.ret(5, 6, 16, 7, 27); o.ret(8, 8, 10, 3, 6); o.ret(23, 5, 3, 10, 16); });
 export const aMusicaDaBaba: Cenario = (q, e) => {
-  const { t } = e; const toques: Toque[] = []; const depois = e.quando === 'depois'; const baba = alguem('a baba de sempre', 42, true, 'florido'); padaria(q);
+  const { t } = e; const toques: Toque[] = []; const depois = e.quando === 'depois'; const baba = alguem('baba em tempo integral', 46, true, 'florido'); padaria(q);
   const dorme = depois && e.escolha === 0; const esconde = depois && e.escolha === 1;
   const jb = gente(q, baba, { lado: 0, bracos: [[-30, 60], [44, -84]], rosto: { vira: depois ? -2 : t % 40 > 26 ? -2 : 1, olha: 0, expr: dorme ? 'choro' : 'sorriso', fala: !dorme && t % 8 < 4 } }, 140, 150);
   // a outra criança, no colo

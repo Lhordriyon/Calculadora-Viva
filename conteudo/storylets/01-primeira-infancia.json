@@ -136,6 +136,7 @@
     "trechos": {
       "briga": [
         { "se": { "pai.ausente": true, "mae.vivo": true }, "texto": "De madrugada, {mae} briga ao telefone. Do outro lado, uma voz fininha, que você não sabe de quem é. As paredes são finas, e você acorda." },
+        { "se": { "classe_origem": { "min": 4 } }, "texto": "As brigas acordam você de madrugada. A casa é grande, e as vozes acham o seu quarto assim mesmo." },
         { "texto": "As brigas em casa acordam você de madrugada. As paredes são finas e as vozes, altas." }
       ],
       "quem_vem": [
