@@ -38,7 +38,7 @@ Os cinco pontos estão respondidos um a um em [`infancia/LEIA-ME.md`](infancia/L
 
 **A busca das cenas raras parou de segurar o resto.** A prova de 2.000 vidas demorava mais de duas horas porque a infância nova mudou todas as vidas, e as que estavam guardadas como prova de cena rara deixaram de chegar lá. Uma busca local trouxe vidas novas, e conferi todas no jogo de hoje: 99 das 105 cenas raras têm uma vida guardada que chega lá. Faltam `cara_de_comercial`, `idh_em_queda`, `naturalizacao`, `o_papel_que_ninguem_le`, `o_tijolo_solto` e `viralizou`, que a prova do GitHub procura. Nenhum peso mudou.
 
-**O app de teste 6 não saiu, por culpa do teste.** O jogo novo nem chegou a ser instalado. O teste abre antes o app publicado, vive um ano e espera o cartão de uma história, e no app publicado 35% das vidas têm o primeiro ano calmo. Já tinha falhado assim numa das cinco vezes anteriores. Agora ele vive até vir uma história; o que ele confere não mudou. A versão seguinte é a 7.
+**Os apps de teste 6 e 7 não saíram, por culpa do teste.** Os dois pararam no app publicado, antes de instalar o novo. A 6 eu expliquei pelo primeiro ano calmo (35% das vidas do app publicado), mas a 7 parou no mesmo ponto já com isso consertado: a explicação estava incompleta. No navegador, na mesma tela do emulador, o cartão do app publicado aparece em 80 vidas de 80, então o defeito parece ser de como o teste lê a tela do Android. Uma falha certa foi consertada: quando a leitura não saía, ele relia a tela anterior como se fosse a de agora. Se reprovar outra vez, agora ele mostra os textos que viu e a foto da tela. A versão seguinte é a 8.
 
 ## Achado e consertado nesta rodada
 

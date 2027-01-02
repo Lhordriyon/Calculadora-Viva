@@ -88,7 +88,10 @@ abrir() {
 # A árvore de acessibilidade da tela (a WebView entra nela quando alguém pede): tenta algumas vezes.
 arvore() {
   for _ in 1 2 3 4 5 6; do
-    timeout 40 "$ADB" shell uiautomator dump /sdcard/tela.xml > /dev/null 2>&1 || true
+    # Sem apagar a anterior, a leitura que falha devolvia a tela de antes como se fosse a de agora.
+    "$ADB" shell rm -f /sdcard/tela.xml > /dev/null 2>&1 || true
+    : > tela.xml
+    timeout 40 "$ADB" shell uiautomator dump /sdcard/tela.xml > leitura.txt 2>&1 || true
     timeout 20 "$ADB" exec-out cat /sdcard/tela.xml > tela.xml 2> /dev/null || true
     if grep -q -E "$1" tela.xml 2> /dev/null; then
       return 0
@@ -96,6 +99,17 @@ arvore() {
     sleep 4
   done
   return 1
+}
+
+# O que o teste viu quando reprova: os textos da tela, e não o começo do arquivo, que é sempre a mesma moldura do Android.
+mostrar() {
+  echo "a leitura da tela respondeu: $(tr '\r\n' '  ' < leitura.txt 2> /dev/null | cut -c1-200)"
+  echo "os textos da tela:"
+  grep -o -E '(text|content-desc)="[^"]+"' tela.xml 2> /dev/null | cut -c1-160 | head -60 || echo "(nenhum)"
+  echo "a foto da tela (PNG em base64, entre as marcas):"
+  echo "<<FOTO"
+  timeout 30 "$ADB" exec-out screencap -p 2> /dev/null | base64 -w 1000 || true
+  echo "FOTO>>"
 }
 
 # O centro do elemento com o texto dado ("x y"), pelos limites que a árvore diz.
@@ -149,7 +163,7 @@ tocar() {
 }
 
 # Vive até um ano que traz história: é no cartão dela que a tela escreve a idade e o ano ("1 ano · 2027"). O primeiro ano
-# vem calmo em 35% das vidas do jogo publicado, e o teste acusava o jogo por isso.
+# vem calmo em 35% das vidas do jogo publicado, e não traz cartão nenhum.
 ate_a_historia() {
   for _ in 1 2 3 4 5 6; do
     tocar "Viver mais 1 ano"
@@ -193,8 +207,8 @@ if [ -n "$ANTERIOR" ]; then
   "$ADB" shell input tap $(centro "Nascer")
   sleep 6
   arvore 'Viver mais 1 ano' || { echo "✗ a vida não começou na versão publicada"; exit 1; }
-  ate_a_historia || { echo "✗ a versão publicada não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
-  arvore '(text|content-desc)="Família' || { echo "✗ a vida na versão publicada não mostrou o cabeçalho"; head -c 1500 tela.xml || true; exit 1; }
+  ate_a_historia || { echo "✗ a versão publicada não mostrou a idade e a cidade"; mostrar; exit 1; }
+  arvore '(text|content-desc)="Família' || { echo "✗ a vida na versão publicada não mostrou o cabeçalho"; mostrar; exit 1; }
   antes="$(cabecalho)"
   "$ADB" shell input keyevent 3
   sleep 4
@@ -204,17 +218,17 @@ if [ -n "$ANTERIOR" ]; then
   # O pedido da cópia (src/ui/GuardarCopia.tsx) abre uma vez sobre a vida: guarda o arquivo e confere que ele existe.
   if arvore '(text|content-desc)="(Guardar a cópia|Família)' && grep -q 'Guardar a cópia' tela.xml; then
     tocar "Guardar a cópia"
-    arvore 'text="(SAVE|Save|SALVAR|Salvar)"' || { echo "✗ a tela de salvar do Android não abriu"; head -c 1500 tela.xml || true; exit 1; }
+    arvore 'text="(SAVE|Save|SALVAR|Salvar)"' || { echo "✗ a tela de salvar do Android não abriu"; mostrar; exit 1; }
     tocar "$(grep -o -E 'text="(SAVE|Save|SALVAR|Salvar)"' tela.xml | head -1 | cut -d'"' -f2)"
-    arvore 'Save guardado no arquivo' || { echo "✗ o jogo não confirmou a cópia"; head -c 2500 tela.xml || true; exit 1; }
+    arvore 'Save guardado no arquivo' || { echo "✗ o jogo não confirmou a cópia"; mostrar; exit 1; }
     copia="$("$ADB" shell 'cat /sdcard/Download/trajetoria-save-*.txt' | head -c 12)"
     [ "${copia:0:10}" = '{"versao":' ] || { echo "✗ o arquivo guardado não é um save: $copia"; exit 1; }
     echo "✓ a cópia da partida foi guardada em Download, e é um save"
     tocar "Continuar jogando"
     sleep 3
   fi
-  arvore '(text|content-desc)="Família' || { echo "✗ depois de atualizar, a vida não abriu"; head -c 1500 tela.xml || true; exit 1; }
-  ao_topo || { echo "✗ depois de atualizar, a idade e a cidade não apareceram"; head -c 1500 tela.xml || true; exit 1; }
+  arvore '(text|content-desc)="Família' || { echo "✗ depois de atualizar, a vida não abriu"; mostrar; exit 1; }
+  ao_topo || { echo "✗ depois de atualizar, a idade e a cidade não apareceram"; mostrar; exit 1; }
   depois="$(cabecalho "${antes%% | *}")"
   echo "antes:  $antes"
   echo "depois: $depois"
@@ -235,7 +249,7 @@ if [ -n "${VIZINHO:-}" ]; then
   tocar "Nascer"
   sleep 6
   arvore 'Viver mais 1 ano' || { echo "✗ a vida não começou no jogo publicado"; exit 1; }
-  ate_a_historia || { echo "✗ o jogo publicado não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
+  ate_a_historia || { echo "✗ o jogo publicado não mostrou a idade e a cidade"; mostrar; exit 1; }
   vizinha="$(cabecalho)"
   "$ADB" shell input keyevent 3
   sleep 4
@@ -280,7 +294,7 @@ node "$AQUI/android-tela.cjs" tela.raw
 echo "== 3. começar uma vida"
 if ! arvore '(text|content-desc)="Nascer"'; then
   echo "✗ o botão Nascer não apareceu na árvore de acessibilidade da tela"
-  head -c 1500 tela.xml || true
+  mostrar
   exit 1
 fi
 echo "✓ o botão Nascer está na tela"
@@ -289,7 +303,7 @@ echo "✓ o botão Nascer está na tela"
 sleep 6
 if ! arvore 'Viver mais 1 ano'; then
   echo "✗ tocar em Nascer não começou uma vida (o botão do ano não apareceu)"
-  head -c 1500 tela.xml || true
+  mostrar
   exit 1
 fi
 echo "✓ tocar em Nascer começou uma vida: o botão do ano apareceu"
@@ -311,7 +325,7 @@ if ! arvore '(text|content-desc)="(Família|Viver mais 1 ano|Guardar a cópia)';
   else
     echo "✗ o jogo não voltou para a vida em andamento"
   fi
-  head -c 1500 tela.xml || true
+  mostrar
   exit 1
 fi
 echo "✓ depois de fechar e abrir, a vida continua: o save ficou no aparelho"
@@ -326,7 +340,7 @@ if [ -n "${VIZINHO:-}" ]; then
   "$ADB" shell am force-stop "$PACOTE"
   PACOTE="$OFICIAL"
   abrir 25
-  ao_topo || { echo "✗ o jogo publicado não mostrou a vida"; head -c 1500 tela.xml || true; exit 1; }
+  ao_topo || { echo "✗ o jogo publicado não mostrou a vida"; mostrar; exit 1; }
   depois="$(cabecalho "${vizinha%% | *}")"
   echo "antes:  $vizinha"
   echo "depois: $depois"
