@@ -148,6 +148,18 @@ tocar() {
   "$ADB" shell input tap $(centro "$1")
 }
 
+# Vive até um ano que traz história: é no cartão dela que a tela escreve a idade e o ano ("1 ano · 2027"). O primeiro ano
+# vem calmo em 35% das vidas do jogo publicado, e o teste acusava o jogo por isso.
+ate_a_historia() {
+  for _ in 1 2 3 4 5 6; do
+    tocar "Viver mais 1 ano"
+    sleep 6
+    if ao_topo; then return 0; fi
+    grep -q 'Viver mais 1 ano' tela.xml || return 1
+  done
+  return 1
+}
+
 # Instalar por cima o APK assinado só com a chave antiga: o Android tem de recusar pela assinatura.
 recusar_falso() {
   local resposta
@@ -181,11 +193,8 @@ if [ -n "$ANTERIOR" ]; then
   "$ADB" shell input tap $(centro "Nascer")
   sleep 6
   arvore 'Viver mais 1 ano' || { echo "✗ a vida não começou na versão publicada"; exit 1; }
-  # shellcheck disable=SC2046
-  "$ADB" shell input tap $(centro "Viver mais 1 ano")
-  sleep 6
+  ate_a_historia || { echo "✗ a versão publicada não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
   arvore '(text|content-desc)="Família' || { echo "✗ a vida na versão publicada não mostrou o cabeçalho"; head -c 1500 tela.xml || true; exit 1; }
-  ao_topo || { echo "✗ a versão publicada não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
   antes="$(cabecalho)"
   "$ADB" shell input keyevent 3
   sleep 4
@@ -226,9 +235,7 @@ if [ -n "${VIZINHO:-}" ]; then
   tocar "Nascer"
   sleep 6
   arvore 'Viver mais 1 ano' || { echo "✗ a vida não começou no jogo publicado"; exit 1; }
-  tocar "Viver mais 1 ano"
-  sleep 6
-  ao_topo || { echo "✗ o jogo publicado não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
+  ate_a_historia || { echo "✗ o jogo publicado não mostrou a idade e a cidade"; head -c 1500 tela.xml || true; exit 1; }
   vizinha="$(cabecalho)"
   "$ADB" shell input keyevent 3
   sleep 4

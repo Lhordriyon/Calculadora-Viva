@@ -38,6 +38,8 @@ Os cinco pontos estão respondidos um a um em [`infancia/LEIA-ME.md`](infancia/L
 
 **A busca das cenas raras parou de segurar o resto.** A prova de 2.000 vidas demorava mais de duas horas porque a infância nova mudou todas as vidas, e as que estavam guardadas como prova de cena rara deixaram de chegar lá. Uma busca local trouxe vidas novas, e conferi todas no jogo de hoje: 99 das 105 cenas raras têm uma vida guardada que chega lá. Faltam `cara_de_comercial`, `idh_em_queda`, `naturalizacao`, `o_papel_que_ninguem_le`, `o_tijolo_solto` e `viralizou`, que a prova do GitHub procura. Nenhum peso mudou.
 
+**O app de teste 6 não saiu, por culpa do teste.** O jogo novo nem chegou a ser instalado. O teste abre antes o app publicado, vive um ano e espera o cartão de uma história, e no app publicado 35% das vidas têm o primeiro ano calmo. Já tinha falhado assim numa das cinco vezes anteriores. Agora ele vive até vir uma história; o que ele confere não mudou. A versão seguinte é a 7.
+
 ## Achado e consertado nesta rodada
 
 - **Salário mensal onde o jogo conta por ano.** Seis escolhas dos 18 em diante faziam isso. Quem pedia demissão no impulso, arranjava outro emprego e recebia o convite do antigo chefe passava a ganhar R$ 4.200 por ano. "Discordar do chefe" prometia aumento e derrubava o salário. A bancada de dinastias foi quem apontou, e a versão `c43f96d` reprovou por isso. Agora quem volta recebe o salário e o cargo que tinha, o aumento aumenta, e um teste barra a volta do erro.
