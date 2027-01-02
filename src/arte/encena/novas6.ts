@@ -34,7 +34,12 @@ const alforria = (q: Quadro, x: number, y: number): void => objeto(q, Math.round
 const avoAntiga = (c: C, x: number, g: Parameters<typeof em>[3], ex: Parameters<typeof em>[4], f: string, m: Mais = {}): ReturnType<typeof em> => em(c, 'avo', x, g, ex, f, { roupa: 'antiga_saia', ...m, ap: { pele: Math.max(3, quemE(c, 'avo').ap.pele), ...m.ap } });
 const muro = (c: C, noite: boolean, escrito: string, cor: number): void => { const { q, t } = c; ceu(q, 84, t, noite, 'claro'); objeto(q, -4, 62, 208, 52, (o) => { o.ret(0, 0, 208, 52, noite ? 4 : 6); o.ret(0, 0, 208, 5, noite ? 13 : 15); for (let i = 0; i < 30; i++) o.ret((i * 37) % 200, 9 + (i * 13) % 40, 4, 1, noite ? 3 : 5); }); if (!noite) { q.ret(60, 70, 102, 34, 5); } let x = 74; for (const l of escrito) { if (l === 'И') { q.ret(x, 76, 3, 20, cor); q.ret(x + 11, 76, 3, 20, cor); for (let i = 0; i < 20; i++) q.ret(x + 11 - Math.round(i * 0.5), 76 + i, 3, 1, cor); x += 18; } else { escrever(q, x, 77 + (noite ? (x % 3) : 0), l, cor, 3); x += 15; } } chao(q, 114, 'terra', noite ? 13 : 10, noite ? 14 : 11); };
 export const vassoura = (q: Quadro, mao: readonly [number, number], chaoDela: number): void => { const x = Math.round(mao[0]), y = Math.round(mao[1]); for (const [d, k] of [[-1, 0], [2, 0], [0, 10], [1, 10]] as const) q.linha(x - 1 + d, y - 7, x - 7 + d, chaoDela - 8, k); objeto(q, x - 14, chaoDela - 9, 17, 9, (o) => { o.ret(0, 0, 17, 9, 19); for (let i = 1; i < 17; i += 3) o.ret(i, 2, 1, 7, 18); o.ret(0, 0, 17, 2, 15); }); };
-export const bebe = (q: Quadro, x: number, y: number, t: number): void => objeto(q, Math.round(x) - 8, Math.round(y) - 18, 17, 23, (o) => { o.ret(3, 10, 11, 12, 20); o.ret(3, 15, 11, 1, 9); o.elipse(8, 7, 6, 6, 10); o.ret(4, 1, 9, 3, 1); o.px(6, 7, 0); o.px(10, 7, 0); o.ret(7, 10, 3, 1, 16); if (t % 10 < 5) o.ret(14, 12, 3, 2, 10); });
+export const bebe = (q: Quadro, x: number, y: number, t: number, tom = 10): void => objeto(q, Math.round(x) - 10, Math.round(y) - 20, 21, 27, (o) => {
+  // de corpo inteiro: a cabeça redonda, o macacão, os braços e as pernas soltas
+  const bate = t % 10 < 5; o.ret(5, 13, 11, 9, 27); o.ret(5, 18, 11, 1, 28); o.ret(9, 15, 3, 2, 6);
+  o.ret(2, bate ? 11 : 14, 3, 3, tom); o.ret(16, bate ? 14 : 11, 3, 3, tom); o.ret(5, 22, 4, bate ? 4 : 3, tom); o.ret(12, 22, 4, bate ? 3 : 4, tom);
+  o.elipse(10, 7, 7, 6, tom); o.ret(8, 0, 5, 3, 1); o.ret(6, 2, 9, 1, 1); o.ret(7, 6, 2, t % 30 < 27 ? 2 : 1, 0); o.ret(12, 6, 2, t % 30 < 27 ? 2 : 1, 0); o.ret(9, 10, 4, 1, 16); o.px(5, 9, 17); o.px(15, 9, 17);
+});
 
 export const NOVAS6: Record<string, Historia> = {
   quem_criou_voce: {

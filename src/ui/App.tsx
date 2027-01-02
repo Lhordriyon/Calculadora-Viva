@@ -71,10 +71,18 @@ function rolar(linha: HTMLElement, id: number | null, suave: boolean): void {
   const cartao = (x: HTMLElement) => (x.querySelector<HTMLElement>('.entrada.marco .escolhida, .entrada.marco .ja-lida, .entrada:not(.foi-lida) .escolhida') ?? x).getBoundingClientRect().top;
   const base = () => fimDaVez.querySelector('.entrada')!.getBoundingClientRect().bottom;
   // No aperto maior, as margens também cedem: antes a última palavra da notícia ficava meio apagada na dobra.
-  const margem = () => (linha.dataset.aperto === '00' || linha.dataset.aperto === '1' ? { cima: 4, baixo: 8 } : { cima: 12, baixo: 14 });
+  const margem = () => (['00', '1', '2'].includes(linha.dataset.aperto ?? '') ? { cima: 4, baixo: 8 } : { cima: 12, baixo: 14 });
   const sobraPara = (topo: number) => { const m = margem(); return base() - topo + m.cima + m.baixo <= linha.clientHeight; };
   const cabe = () => sobraPara(cartao(vez));
+  for (const x of linha.querySelectorAll<HTMLElement>('.frases > [hidden]')) x.hidden = false;
   for (const aperto of nova ? ['0', '00'] : ['1', '2']) if (!cabe()) linha.setAttribute('data-aperto', aperto);
+  // O texto inteiro não coube: ficam as frases que cabem inteiras, da primeira em diante. Só o nome da escolha não contava nada.
+  if (linha.dataset.aperto === '2') {
+    const frases = [...vez.querySelectorAll<HTMLElement>('.frases > *')];
+    for (let n = frases.length - 1; n > 0 && !cabe(); n--) frases[n]!.hidden = true;
+    for (let n = 1; n < frases.length && !cabe(); n++) for (const [i, x] of frases.entries()) x.hidden = i !== n;
+    if (!cabe()) for (const x of frases) x.hidden = true;
+  }
   // O marco que só caberia sem a borda de cima encolhe a letra antes de perdê-la.
   const marco = nova ? null : vez.querySelector<HTMLElement>('.entrada.marco');
   if (marco && !linha.dataset.aperto && !sobraPara(marco.getBoundingClientRect().top)) {

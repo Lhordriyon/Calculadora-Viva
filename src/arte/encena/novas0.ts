@@ -5,6 +5,7 @@ import type { Quadro } from '../quadro.ts';
 import { casa, cartaz, celular, comodo, coz, em, fala, noChao, noSofa, passou, pratinho, qua, rua, ruaDeNoite, senta, tampo, telaGrande, aula } from './kit.ts';
 import { coracao, gota } from './pecas.ts';
 import { noEspelho } from './telhas2.ts';
+import { nuvemDePensar } from './lugares.ts';
 import { diz } from './novas-pecas.ts';
 import type { Historia } from './sodotexto.ts';
 
@@ -23,7 +24,6 @@ const ondeFoi = (c: C): void => {
   } else festa(c);
 };
 const garrafa = (q: Quadro, x: number, y: number, t: number): void => { const a = t / 3; const dx = Math.cos(a), dy = Math.sin(a) * 0.4; for (let i = -7; i <= 7; i++) { const r = i > 3 ? 1 : 2; q.elipse(Math.round(x + dx * i), Math.round(y + dy * i), r, r, i > 5 ? 19 : 23); } };
-const colorida = (q: Quadro, x: number, y: number, t: number): void => { for (let i = 0; i < 5; i++) { const s = (t + i * 7) % 32; q.trama(x - 7 + Math.round(Math.sin((s + i * 5) / 5) * 6), y - s, 14, 6, [31, 24, 28][i % 3]!, 3); } };
 const roda = (c: C): void => { noChao(c, 'paixao da roda//x/', 142, 'joelho', 'vergonha', '…', { vira: -2, y: 142 }); noChao(c, 'amigo', 104, 'aponta', 'riso', 'Consequência! Consequência!', { y: 136, vira: 1 }); };
 const urna = (c: C, x: number): void => objeto(c.q, x, 104, 46, 30, (o) => { o.ret(0, 0, 46, 30, 5); o.ret(0, 0, 46, 3, 6); o.ret(4, 6, 20, 16, 27); o.ret(7, 9, 7, 9, 9); for (let i = 0; i < 9; i++) o.ret(28 + (i % 3) * 5, 6 + Math.floor(i / 3) * 4, 3, 3, 1); o.ret(28, 20, 7, 4, 23); o.ret(36, 20, 7, 4, 16); });
 
@@ -42,10 +42,10 @@ export const NOVAS0: Record<string, Historia> = {
     },
   },
   vape_festa: {
-    antes: (c) => { festa(c); const j = em(c, 'dono do aparelhinho/17/m/jaqueta', 134, 'dae', 'sorriso', 'Não faz nada. É só vapor. Eu acho.'); c.q.ret(Math.round(j.maos[0][0]) - 4, Math.round(j.maos[0][1]) - 6, 4, 9, 31); c.q.ret(Math.round(j.maos[0][0]) - 3, Math.round(j.maos[0][1]) - 8, 2, 2, 0); if (diz(c, /fumaça colorida/)) for (const x of [44, 104, 168]) colorida(c.q, x, 92, c.t + x); em(c, 'eu', 74, 'atras', 'susto', 'Todo mundo está olhando?'); fala(c, 126, 62, 'QUER?', 31); },
+    antes: (c) => { festa(c); const j = em(c, 'dono do aparelhinho/17/m/jaqueta', 134, 'dae', 'sorriso', 'Não faz nada. É só vapor. Eu acho.'); c.q.ret(Math.round(j.maos[0][0]) - 4, Math.round(j.maos[0][1]) - 6, 4, 9, 31); c.q.ret(Math.round(j.maos[0][0]) - 3, Math.round(j.maos[0][1]) - 8, 2, 2, 0); em(c, 'eu', 74, 'atras', 'susto', 'Todo mundo está olhando?'); fala(c, 126, 62, 'QUER?', 31); },
     fins: {
-      0: [(c) => { festa(c); colorida(c.q, 96, 104, c.t); em(c, 'eu', 76, 'boca', 'dor', 'COF! Cof! É… cof! Gostoso!', { tronco: 14 }); em(c, 'dono do aparelhinho/17/m/jaqueta', 140, 'boca', 'riso', 'Respira! Respira AR!'); fala(c, 78, 62, 'COF! COF!', 16); },
-        (c) => { casa(c, 0); em(c, 'eu', 68, 'atras', 'susto', 'É perfume. Novo. De… fruta.'); em(c, 'ad', 132, 'boca', 'serio', 'Que cheiro de doce é esse?'); colorida(c.q, 68, 100, c.t); }],
+      0: [(c) => { festa(c); em(c, 'eu', 76, 'boca', 'dor', 'COF! Cof! É… cof! Gostoso!', { tronco: 14 }); em(c, 'dono do aparelhinho/17/m/jaqueta', 140, 'boca', 'riso', 'Respira! Respira AR!'); fala(c, 78, 62, 'COF! COF!', 16); },
+        (c) => { casa(c, 0); em(c, 'eu', 68, 'atras', 'susto', 'É perfume. Novo. De… fruta.'); em(c, 'ad', 132, 'boca', 'serio', 'Que cheiro de doce é esse?'); c.q.linha(92, 92, 98, 88, 3); c.q.linha(94, 100, 101, 98, 3); nuvemDePensar(c.q, 132, 62, 24, 15, [132, 92], () => { const { q } = c; q.elipse(132, 64, 12, 9, 22); q.elipse(132, 62, 11, 8, 16); q.ret(120, 54, 24, 5, 6); for (const [x, y] of [[126, 64], [132, 66], [138, 64]] as const) q.ret(x, y, 2, 2, 0); }); }],
       1: [(c) => { festa(c); em(c, 'dono do aparelhinho/17/m/jaqueta', 140, 'cintura', 'raiva', 'Careta!'); em(c, 'eu', 74, 'frente', 'serio', 'Não, valeu.'); fala(c, 138, 62, 'CARETA!', 16); },
         (c) => { festa(c); tampo(c, 60, 86); senta(c, 'eu', 76, 'come', 'riso', 'Sobrevivi. Tem mais pizza?', { alto: 20 }); senta(c, 'amigo', 126, 'joelho', 'riso', 'Eu também não quis. Só não falei.', { alto: 20 }); tampo(c, 60, 86); pratinho(c.q, 102, 124, 'pizza'); }],
       2: [(c) => { festa(c); em(c, 'dono do aparelhinho/17/m/jaqueta', 142, 'rosto', 'susto', 'Nossa. Foi mal. Guardei, guardei!'); em(c, 'eu', 76, 'boca', 'dor', 'Cof. É a asma. Cof.', { tronco: 6 }); fala(c, 80, 62, 'ASMA', 26); },

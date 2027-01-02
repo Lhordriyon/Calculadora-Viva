@@ -31,6 +31,16 @@ const quadroGrande = (c: C, gente: () => void): void => {
   gente();
   q.ret(26, 129, 148, 5, 12); q.ret(26, 134, 148, 1, 0); q.ret(0, 135, 200, 25, 9); q.ret(0, 146, 200, 3, 12); q.ret(0, 149, 200, 11, 11);
 };
+/** O retrato do trem é outro: a foto de borda branca em cima da mesa, com a estação e a fumaça atrás da família. */
+const fotoDaEstacao = (c: C, gente: () => void): void => {
+  const { q } = c; chao(q, 0, 'tabua', 12, 13); objeto(q, 24, 48, 152, 92, (o) => {
+    o.ret(0, 0, 152, 92, 6); o.ret(5, 5, 142, 76, 20); o.ret(5, 62, 142, 19, 9);
+    o.ret(12, 20, 62, 42, 10); o.ret(9, 15, 68, 6, 11); o.ret(36, 36, 13, 26, 12); o.ret(18, 32, 11, 12, 12); o.ret(57, 32, 11, 12, 12);
+    o.ret(96, 38, 51, 22, 11); o.ret(102, 27, 8, 12, 12); o.ret(128, 26, 19, 14, 12); o.ret(132, 29, 11, 8, 20); for (const [x, y, r] of [[106, 20, 5], [113, 14, 6], [122, 11, 5]] as const) o.elipse(x, y, r, r, 5); for (const x of [104, 120, 138]) { o.elipse(x, 61, 6, 6, 12); o.elipse(x, 61, 3, 3, 9); }
+  });
+  gente();
+  q.ret(25, 130, 150, 9, 6); q.ret(24, 139, 152, 1, 0); q.ret(0, 140, 200, 20, 12); q.ret(0, 150, 200, 1, 13);
+};
 const familiaDoRetrato = (c: C, y: number, ex: 'serio' | 'riso', eu: () => void): void => { em(c, 'pai do retrato/41/m/antiga_casa', 50, 'solto', ex, '…', { y, vira: 0 }); em(c, 'mae', 84, 'frente', ex, '…', { y, vira: 0, roupa: M }); eu(); em(c, 'avó do retrato/66/f/antiga_saia', 152, 'frente', ex, '…', { y, vira: 0 }); };
 const padaria = (c: C): void => { const { q } = c; caiada(c, { janela: 0 }); for (let j = 0; j < 2; j++) objeto(q, 92, 58 + j * 22, 92, 16, (o) => { o.ret(0, 12, 92, 4, 12); for (let i = 0; i < 6; i++) { o.ret(4 + i * 15, 6, 11, 6, j ? 18 : 10); o.ret(5 + i * 15, 5, 9, 2, 9); } }); };
 const balcaoDoPao = (q: Quadro): void => { objeto(q, 92, 124, 100, 32, (o) => { o.ret(0, 0, 100, 5, 9); o.ret(0, 5, 100, 27, 11); for (let i = 10; i < 100; i += 20) o.ret(i, 9, 2, 20, 12); }); for (let i = 0; i < 2; i++) objeto(q, 98 + i * 13, 118, 12, 7, (o) => { o.ret(0, 2, 12, 5, 18); o.ret(1, 0, 10, 3, 10); }); };
@@ -62,6 +72,11 @@ const JUIZ = 'juiz de paz de casaca/55/m/antiga';
 const agua = (q: Quadro, x: number, y: number, t: number, n = 9): void => { for (let i = 0; i < n; i++) { const a = i * 0.9 + t * 0.3, r = 6 + ((t + i * 3) % 12); q.ret(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * 0.8), 2, 3, i % 2 ? 27 : 28); } };
 const ROSA = 'dona Rosa da carta/57/f/antiga_saia';
 const cavalo = (q: Quadro, x: number, y: number, t: number): void => { const k = t % 4 < 2 ? 2 : 0; objeto(q, x, y - 50, 66, 50, (o) => { o.ret(6, 20, 38, 16, 11); o.ret(2, 21, 6, 18, 1); for (const [a, b] of [[8, k], [15, -k], [33, -k], [40, k]] as const) { o.ret(a + b, 34, 4, 14, 11); o.ret(a + b, 46, 5, 4, 1); } for (let i = 0; i < 14; i++) o.ret(38 + i, 22 - i, 10, 9, 11); o.ret(50, 5, 9, 9, 11); o.ret(56, 8, 9, 7, 11); o.ret(50, 1, 3, 5, 11); o.ret(55, 1, 3, 5, 11); for (let i = 0; i < 14; i++) o.ret(37 + i, 19 - i, 3, 6, 1); o.ret(56, 7, 2, 2, 0); o.px(63, 11, 0); o.ret(56, 13, 9, 1, 15); o.ret(16, 18, 16, 6, 15); }); };
+/** A porta de casa, na rua: é aonde trazem a carta. Atrás, quem espera a vez com a sua na mão. */
+const naSoleira = (c: C, fila = true): void => {
+  ruaAntiga(c, { tarde: !fila }); if (!fila) return;
+  for (const [n, x] of [['vizinho da fila/38/m/antiga_casa', 164], ['vizinha da fila/29/f/antiga_saia', 188]] as const) { em(c, n, x, 'frente', 'serio', 'Depois sou eu.', { y: 130, vira: -3 }); folhaCom(c.q, x - 6, 112, 12, 9, [], 6); }
+};
 const pano = (q: Quadro, [x, y]: readonly [number, number]): void => objeto(q, Math.round(x) - 6, Math.round(y) - 3, 13, 9, (o) => { o.ret(0, 1, 13, 6, 28); o.ret(2, 3, 9, 1, 27); o.ret(4, 5, 7, 1, 27); });
 const estacao = (c: C, tom: 'claro' | 'cinza' = 'claro'): void => { const { q, t } = c; ceu(q, 104, t, false, tom); if (tom === 'cinza') semSol(q); chao(q, 104, 'cimento', 4, 3); objeto(q, 20, 52, 92, 56, (o) => { o.ret(0, 8, 92, 48, 20); o.ret(-2, 0, 98, 9, 15); o.ret(34, 24, 20, 32, 12); o.ret(8, 22, 16, 16, 26); o.ret(64, 22, 16, 16, 26); }); objeto(q, 42, 62, 46, 11, (o) => { o.ret(0, 0, 46, 11, 26); escrever(o, 8, 3, 'ESTAÇÃO', 6); }); };
 const CHEFE = 'chefe da estação/51/m/antiga';
@@ -197,9 +212,9 @@ export const NOVAS8: Record<string, Historia> = {
     antes: (c) => { estacao(c); trem(c.q, 128, 118, c.t, false); em(c, 'pai do retrato/41/m/antiga_casa', 26, 'solto', 'serio', '…', { y: 142, vira: 0 }); em(c, 'mae', 62, 'frente', 'serio', '…', { roupa: M, vira: 0, y: 142 }); em(c, 'eu', 98, [[-14, 14], [40, 172]], 'susto', 'Aaa… aaa…', { vira: 1, y: 148 }); fotografo(c, 150, 'Quatro…'); fala(c, 100, 72, 'AAA.', 26); },
     fins: {
       0: [(c) => { estacao(c); em(c, 'pai do retrato/41/m/antiga_casa', 26, 'solto', 'serio', '…', { y: 142, vira: 0 }); em(c, 'mae', 62, 'frente', 'serio', '…', { roupa: M, vira: 0, y: 142 }); const j = em(c, 'eu', 98 + (c.t % 2), [[-14, 8], [14, -8]], 'dor', '(segurando)', { vira: 0, y: 148 }); const [x, y] = [Math.round(j.cabeca[0]), Math.round(j.cabeca[1])]; for (const d of [-9, 5]) c.q.ret(x + d, y + 4, 5, 3, 30); fotografo(c, 150, 'Cinco… seis. Pronto!'); passou(c, `${4 + ((c.t >> 4) % 3)} DE 6`, 128); },
-        (c) => { quadroGrande(c, () => familiaDoRetrato(c, 130, 'serio', () => { const j = em(c, 'eu', 118, 'solto', 'serio', 'Roxo. Ninguém nunca soube.', { y: 130, vira: 0, pisca: false }); const [x, y] = [Math.round(j.cabeca[0]), Math.round(j.cabeca[1])]; for (const d of [-9, 5]) c.q.ret(x + d, y + 4, 5, 3, 30); })); }],
+        (c) => { fotoDaEstacao(c, () => familiaDoRetrato(c, 130, 'serio', () => { const j = em(c, 'eu', 118, 'solto', 'serio', 'Roxo. Ninguém nunca soube.', { y: 130, vira: 0, pisca: false }); const [x, y] = [Math.round(j.cabeca[0]), Math.round(j.cabeca[1])]; for (const d of [-9, 5]) c.q.ret(x + d, y + 4, 5, 3, 30); })); }],
       1: [(c) => { estacao(c); em(c, 'pai do retrato/41/m/antiga_casa', 26, 'solto', 'riso', 'Saúde!', { y: 142, vira: 2 }); em(c, 'mae', 62, 'rosto', 'riso', 'Logo agora!', { roupa: M, vira: 2, y: 142 }); em(c, 'eu', 98, 'boca', 'dor', 'ATCHIM!', { vira: 1, y: 148, tronco: 16 }); fala(c, 100, 72, 'ATCHIM!', 16); agua(c.q, 118, 118, c.t, 6); fotografo(c, 150, 'Não acredito.'); },
-        (c) => { quadroGrande(c, () => familiaDoRetrato(c, 130, 'riso', () => { const j = em(c, 'eu', 118, 'boca', 'riso', 'A nuvem sou eu.', { y: 130, vira: 0, pisca: false }); const [x, y] = [Math.round(j.cabeca[0]), Math.round(j.cabeca[1])]; for (const mais of [1, 0]) for (const [a, b, r] of [[0, 0, 13], [-11, 4, 9], [11, 3, 9], [-5, -8, 9], [7, -7, 8]] as const) c.q.elipse(x + a, y + b, r + mais, r + mais, mais ? 4 : 6); })); }],
+        (c) => { fotoDaEstacao(c, () => familiaDoRetrato(c, 130, 'riso', () => { const j = em(c, 'eu', 118, 'boca', 'riso', 'A nuvem sou eu.', { y: 130, vira: 0, pisca: false }); const [x, y] = [Math.round(j.cabeca[0]), Math.round(j.cabeca[1])]; for (const mais of [1, 0]) for (const [a, b, r] of [[0, 0, 13], [-11, 4, 9], [11, 3, 9], [-5, -8, 9], [7, -7, 8]] as const) c.q.elipse(x + a, y + b, r + mais, r + mais, mais ? 4 : 6); })); }],
     },
   },
   a_guerra_do_limao_de_cheiro: {
@@ -214,14 +229,14 @@ export const NOVAS8: Record<string, Historia> = {
     },
   },
   quem_le_a_carta: {
-    antes: (c) => { caiada(c, { janela: 146 }); em(c, 'eu', 62, 'le', 'susto', 'A segunda linha…', { vira: 3 }); folhaCom(c.q, 66, 118, 28, 24, [['', 3], ['', 16], ['', 3]], 20); const j = em(c, ROSA, 130, 'frente', 'sorriso', 'Pode começar. O que ele diz?', { vira: -3 }); pano(c.q, j.maos[0]); },
+    antes: (c) => { naSoleira(c); em(c, 'eu', 62, 'le', 'susto', 'A segunda linha…', { vira: 3 }); folhaCom(c.q, 66, 118, 28, 24, [['', 3], ['', 16], ['', 3]], 20); const j = em(c, ROSA, 130, 'frente', 'sorriso', 'Pode começar. O que ele diz?', { vira: -3 }); pano(c.q, j.maos[0]); },
     fins: {
-      0: [(c) => { caiada(c, { janela: 146 }); em(c, 'eu', 62, 'le', 'choro', '“…e não volto mais, minha mãe.”', { vira: 3 }); folhaCom(c.q, 66, 118, 28, 24, [['', 3], ['', 16], ['', 3]], 20); const j = em(c, ROSA, 130, 'boca', 'choro', 'De novo. Só a parte da saudade.', { vira: -3 }); pano(c.q, j.maos[1]); },
-        (c) => { caiada(c, { janela: 146 }); cadeira(c.q, 62); senta(c, 'eu', 62, [[-20, 40], [50, 76]], 'serio', 'Por isso eu não cobro.', { alto: 18, vira: 3 }); em(c, ROSA, 148, 'frente', 'serio', 'Escreve só isso. Quanto é?', { vira: -3 }); tampo(c, 40, 84, 130); folhaCom(c.q, 82, 104, 38, 26, [['ESTÁ', 26], ['BEM.', 26]], 6); }],
-      1: [(c) => { caiada(c, { janela: 146 }); em(c, 'eu', 62, 'le', 'vergonha', '“Minha mãe…” Hã. “Saudade.”', { vira: 3 }); folhaCom(c.q, 66, 118, 28, 24, [['', 3], ['', 16], ['', 3]], 20); c.q.ret(71, 127, 18, 5, 0); c.q.ret(72, 128, 16, 3, 9); em(c, ROSA, 130, 'rosto', 'riso', 'Vou arrumar o quarto dele!', { vira: -3 }); },
+      0: [(c) => { naSoleira(c); em(c, 'eu', 62, 'le', 'choro', '“…e não volto mais, minha mãe.”', { vira: 3 }); folhaCom(c.q, 66, 118, 28, 24, [['', 3], ['', 16], ['', 3]], 20); const j = em(c, ROSA, 130, 'boca', 'choro', 'De novo. Só a parte da saudade.', { vira: -3 }); pano(c.q, j.maos[1]); },
+        (c) => { naSoleira(c); cadeira(c.q, 62); senta(c, 'eu', 62, [[-20, 40], [50, 76]], 'serio', 'Por isso eu não cobro.', { alto: 18, vira: 3 }); em(c, ROSA, 148, 'frente', 'serio', 'Escreve só isso. Quanto é?', { vira: -3 }); tampo(c, 40, 84, 130); folhaCom(c.q, 82, 104, 38, 26, [['ESTÁ', 26], ['BEM.', 26]], 6); }],
+      1: [(c) => { naSoleira(c); em(c, 'eu', 62, 'le', 'vergonha', '“Minha mãe…” Hã. “Saudade.”', { vira: 3 }); folhaCom(c.q, 66, 118, 28, 24, [['', 3], ['', 16], ['', 3]], 20); c.q.ret(71, 127, 18, 5, 0); c.q.ret(72, 128, 16, 3, 9); em(c, ROSA, 130, 'rosto', 'riso', 'Vou arrumar o quarto dele!', { vira: -3 }); },
         (c) => { caiada(c, { janela: 20 }); const j = em(c, ROSA, 128, [[-50, -20], [30, 20]], 'riso', 'Está limpinho. É só ele chegar.', { vira: -3, y: 142 }); objeto(c.q, 74, 122, 82, 30, (o) => { o.ret(0, 0, 5, 30, 12); o.ret(77, 8, 5, 22, 12); o.ret(5, 10, 72, 14, 26); o.ret(7, 6, 18, 7, 6); o.ret(5, 15, 72, 1, 27); }); pano(c.q, j.maos[0]);  em(c, 'eu', 44, 'frente', 'choro', 'Hoje não. Amanhã eu conto.', { vira: 3 }); passou(c, 'AINDA', 84); }],
-      2: [(c) => { caiada(c, { janela: 146 }); passou(c, '7 MESES', 24); cadeira(c.q, 60); senta(c, 'eu', 60, 'da', 'sorriso', 'E esta com esta?', { alto: 18, vira: 3 }); senta(c, ROSA, 130, 'dae', 'foco', 'S, A… sa. U… sau.', { alto: 18, vira: -3 }); tampo(c, 34, 126, 130); folhaCom(c.q, 76, 106, 38, 24, [['SAU', 15], ['DADE', 15]], 20); },
-        (c) => { caiada(c, { janela: 20 }); em(c, ROSA, 126, 'le', 'choro', 'Eu já sabia. Você respira diferente quando mente.', { vira: -2 }); folhaCom(c.q, 108, 127, 28, 22, [['', 3], ['', 16], ['', 3]], 20); em(c, 'eu', 62, 'rosto', 'choro', 'A senhora sabia?', { vira: 3 }); }],
+      2: [(c) => { caiada(c, { noite: true, janela: 146 }); luzinha(c, 148, 112, 'lampiao', 30); passou(c, '7 MESES', 24); cadeira(c.q, 60); senta(c, 'eu', 60, 'da', 'sorriso', 'E esta com esta?', { alto: 18, vira: 3 }); senta(c, ROSA, 130, 'dae', 'foco', 'S, A… sa. U… sau.', { alto: 18, vira: -3 }); tampo(c, 34, 126, 130); folhaCom(c.q, 76, 106, 38, 24, [['SAU', 15], ['DADE', 15]], 20); luzinha(c, 148, 119, 'lampiao', 0); },
+        (c) => { naSoleira(c, false); em(c, ROSA, 126, 'le', 'choro', 'Eu já sabia. Você respira diferente quando mente.', { vira: -2 }); folhaCom(c.q, 108, 127, 28, 22, [['', 3], ['', 16], ['', 3]], 20); em(c, 'eu', 62, 'rosto', 'choro', 'A senhora sabia?', { vira: 3 }); }],
     },
   },
   o_recado_da_estacao: {

@@ -17,7 +17,9 @@ export function sombra(q: Quadro, cx: number, y: number, rx: number, c = 1): voi
   }
 }
 
-export function sofa(q: Quadro, x: number, chao: number, w: number, cor: number, somb: number, luz: number): void {
+/** Na casa de quem joga, o sofá é sempre o dela (`q.sofa`): a cor pedida vale para a casa dos outros. */
+export function sofa(q: Quadro, x: number, chao: number, w: number, cor0: number, somb0: number, luz0: number): void {
+  const [cor, somb, luz] = q.sofa ?? [cor0, somb0, luz0];
   objeto(q, x, chao - 28, w, 28, (o) => {
     o.ret(4, 0, w - 8, 18, cor);
     o.ret(4, 0, w - 8, 2, luz);

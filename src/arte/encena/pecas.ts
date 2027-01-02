@@ -3,7 +3,7 @@ import { horizonte, RODAPE, type Ctx } from '../base.ts';
 import { posar, type Juntas, type Pose } from '../corpo.ts';
 import { figurante } from '../elenco.ts';
 import * as m from '../moveis.ts';
-import { corNova, trailer } from '../casa.ts';
+import { corNova, SOFAS, trailer } from '../casa.ts';
 import { objeto, sombra } from '../moveis.ts';
 import { Quadro } from '../quadro.ts';
 import { type NomeRoupa } from '../roupas.ts';
@@ -136,6 +136,7 @@ export function caramelo(q: Quadro, x: number, chao: number, pose: 'senta' | 'co
 /** A sala de perto, com a parede, o piso e a janela da casa que a família tem, e espaço para a cena acontecer. */
 export function sala(q: Quadro, e: Encenada, janela = 92): void {
   const { nivel, noite, semente } = e.ctx;
+  q.sofa = SOFAS[nivel];
   if (e.ctx.trailer) return trailer(q, e.t, janela > 0);
   const cores: readonly (readonly [Parameters<typeof m.parede>[2], number, number, Parameters<typeof m.chao>[2], number, number, number])[] = [
     ['descascada', 10, 11, 'cimento', 3, 2, 11], ['lisa', 20, 9, 'ladrilho', 5, 4, 9], ['lisa', 20, 9, 'ladrilho', 10, 11, 22], ['listra', 20, 9, 'tabua', 10, 11, 6], ['listra', 8, 9, 'tabua', 11, 12, 6],

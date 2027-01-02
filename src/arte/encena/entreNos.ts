@@ -1,5 +1,5 @@
 import { escrever } from '../letras.ts';
-import { chao, objeto, parede } from '../moveis.ts';
+import { chao, objeto, parede, sofa as oSofa } from '../moveis.ts';
 import { posar } from '../corpo.ts';
 import { RODAPE } from '../base.ts';
 import { carro, casinha, ceu } from '../fora.ts';
@@ -9,7 +9,7 @@ import { balao, camaDeLado, cozinha, escolar, naCadeira, nuvemDePensar, quarto, 
 import { adulto, alguem, balanco, entre, gente, gota, sala, toque, vai, type Cenario, type Encenada, type Toque } from './pecas.ts';
 
 const mesa = (q: Quadro, x: number, y: number, w: number): void => objeto(q, x, y, w, 24, (o) => { o.ret(0, 0, w, 4, 11); o.ret(0, 3, w, 2, 12); o.ret(4, 5, 4, 19, 12); o.ret(w - 8, 5, 4, 19, 12); });
-const sofa = (q: Quadro, x: number, y: number, w: number): void => objeto(q, x, y - 30, w, 30, (o) => { o.ret(0, 4, w, 26, 30); o.ret(3, 0, w - 6, 16, 31); o.ret(6, 15, w - 12, 8, 31); o.ret(w >> 1, 0, 1, 23, 30); o.ret(0, 10, 6, 18, 29); o.ret(w - 6, 10, 6, 18, 29); });
+const sofa = (q: Quadro, x: number, y: number, w: number): void => oSofa(q, x, y, w, 26, 25, 27);
 /** O rabisco de quem está com raiva. */
 const rabisco = (q: Quadro, x: number, y: number, t: number, cor = 1): void => { let [a, b] = [x, y]; for (let i = 1; i < 12; i++) { const k = i * 2.4 + (t >> 1) % 2; const nx = x + Math.round(Math.cos(k) * (4 + i * 0.7)); const ny = y + Math.round(Math.sin(k) * (3 + i * 0.4)); q.linha(a, b, nx, ny, cor); a = nx; b = ny; } };
 const oIrmao = (e: Encenada): { papel: string; ap: Aparencia } => { for (const p of ['irmao', 'irmao2', 'irmao3', 'irmao4']) { const ap = e.quem(p); if (ap) return { papel: p, ap }; } return { papel: 'irmao', ap: alguem('irmao da briga', e.eu.idade + 2, !e.eu.mulher, 'listrada') }; };

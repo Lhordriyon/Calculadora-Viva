@@ -8,6 +8,7 @@ import type { NomeLugar } from '../arte/lugares.ts';
 import { sombra } from '../arte/moveis.ts';
 import type { Toque } from '../arte/encena/pecas.ts';
 import { cenarioDe, idDaRef } from '../arte/encenar.ts';
+import { cenaDaLinha } from '../arte/encena/linhas.ts';
 import { bichoDe, naFrente } from '../arte/objetos.ts';
 import { desenharLugar, naParede, nomeDoLugar, ondeAcontece, ondeTrabalha, type Onde } from '../arte/onde.ts';
 import { Quadro, sorte } from '../arte/quadro.ts';
@@ -122,11 +123,16 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const comprida = doTexto && !doTexto.escolha ? doTexto.texto.length : 0;
   const doAno: Onde | undefined = linha && linha.tipo === 'linha' && linha.idade === vida.idade ? ondeAcontece(vida, linha.texto, '') : undefined;
   const fora = doAno && ['arraial', 'praia', 'festa', 'estadio', 'palco', 'roca', 'loja', 'hospital'].includes(doAno) ? doAno : undefined;
-  useEffect(() => setAba(daRua || doAno === 'rua' ? 'rua' : doAno === 'escola' && trabalho === 'escola' ? 'trabalho' : fora ? 'ano' : 'casa'), [daRua, doAno, fora, trabalho, vida.idade, vida.semente]);
-  const ali = p ? null : feita;
+  // O que o ano contou sem perguntar nada tem desenho próprio: a bicicleta, as pedras, o domingo com os primos.
+  // Só quando é dele a frase que está na tela: com uma escolha por último, o desenho contaria uma coisa e o texto, outra.
+  const ultima = !p && vida.vivo && vida.idade < 18 ? vida.historico.slice(-8).findLast((h) => h.idade === vida.idade && !h.calada) : undefined;
+  const contado = ultima && !ultima.escolha && cenaDaLinha(ultima.texto) ? ultima : undefined;
+  useEffect(() => setAba(contado ? 'ano' : daRua || doAno === 'rua' ? 'rua' : doAno === 'escola' && trabalho === 'escola' ? 'trabalho' : fora ? 'ano' : 'casa'), [contado?.id, daRua, doAno, fora, trabalho, vida.idade, vida.semente]);
+  const noAno = aba === 'ano' && !feita ? contado : undefined;
+  const ali = p ? null : (feita ?? noAno ?? null);
   const onde: Onde = p ? ondeAcontece(vida, p.texto, p.storylet, conteudo.porId.get(p.storylet)?.palco) : ali ? ondeAcontece(vida, ali.texto, idDaRef(ali.ref), conteudo.porId.get(idDaRef(ali.ref))?.palco) : aba === 'ano' && fora ? fora : aba === 'trabalho' && trabalho ? trabalho : aba === 'rua' ? 'rua' : 'casa';
   // A história com cena própria desenha tudo: o lugar, a pose e, depois da escolha, o que aconteceu.
-  const cenario = cenarioDe(p ? p.storylet : ali ? idDaRef(ali.ref) : '');
+  const cenario = noAno && ali === noAno ? cenaDaLinha(noAno.texto) : cenarioDe(p ? p.storylet : ali ? idDaRef(ali.ref) : '');
   const partes = useRef<Toque[]>([]);
   const caixa = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
@@ -328,7 +334,7 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
   const meio = largura / 2;
   const noTrabalho = vida.idade < 18 ? 'Escola' : trabalho === 'faculdade' ? 'Estudo' : trabalho === 'prisao' ? 'Cela' : 'Trabalho';
   return (
-    <div class={`cena${p || ali ? ' com-evento' : vida.vivo ? ` com-abas${vida.idade >= 18 ? ' de-adulto' : ''}${comprida > 80 ? ` com-leitura${comprida > 110 ? ' longa' : ''}` : ''}` : ''}`} ref={caixa}>
+    <div class={`cena${p || (ali && ali !== noAno) ? ' com-evento' : vida.vivo ? ` com-abas${vida.idade >= 18 ? ' de-adulto' : ''}${comprida > 80 ? ` com-leitura${comprida > 110 ? ' longa' : ''}` : ''}` : ''}`} ref={caixa}>
       <canvas
         ref={tela}
         class="desenho cena-tela"
@@ -344,11 +350,11 @@ export function Cena({ vida, conteudo, parada, children, feita = null }: Props) 
           {balao.texto}
         </p>
       )}
-      {!p && !ali && vida.vivo && (
+      {!p && !feita && vida.vivo && (
         <div class="abas-da-cena" role="group" aria-label="Onde olhar">
-          {([...(fora ? ['ano' as const] : []), 'casa', 'rua', ...(trabalho && !fora ? ['trabalho' as const] : [])] as const).map((a) => (
+          {([...(fora || contado ? ['ano' as const] : []), 'casa', 'rua', ...(trabalho && !fora && !contado ? ['trabalho' as const] : [])] as const).map((a) => (
             <button type="button" key={a} aria-pressed={aba === a || (a === 'casa' && aba === 'trabalho' && !trabalho)} onClick={() => setAba(a)}>
-              <span>{a === 'ano' ? NOME_DO_ANO[fora!] : a === 'casa' ? 'Casa' : a === 'rua' ? (cidade && cidade.length < (trabalho || fora ? 10 : 15) ? cidade : 'Cidade') : noTrabalho}</span>
+              <span>{a === 'ano' ? ((fora && NOME_DO_ANO[fora]) ?? 'Este ano') : a === 'casa' ? 'Casa' : a === 'rua' ? (cidade && cidade.length < (trabalho || fora || contado ? 10 : 15) ? cidade : 'Cidade') : noTrabalho}</span>
             </button>
           ))}
         </div>

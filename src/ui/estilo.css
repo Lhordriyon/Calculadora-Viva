@@ -1182,7 +1182,8 @@ button {
   font-size: 15px;
 }
 
-/* Já foi lido inteiro no cartão e não cabe de novo (App.tsx › rolar): encolhe, e depois vira a linha do que se fez. */
+/* Já foi lido inteiro no cartão e não cabe de novo (App.tsx › rolar): encolhe, e depois ficam a escolha e as frases que cabem. */
+.entrada .frases,
 .entrada .curta,
 .entrada .so-no-aperto {
   display: none;
@@ -1236,6 +1237,15 @@ button {
 }
 
 .vida[data-aperto='2'] .foi-lida > p {
+  display: none;
+}
+
+.vida[data-aperto='2'] .foi-lida > .frases {
+  display: block;
+  margin-top: 2px;
+}
+
+.vida[data-aperto='2'] .foi-lida > .ja-lida[open] ~ .frases {
   display: none;
 }
 

@@ -6,6 +6,7 @@ import { sorte, type Quadro } from '../quadro.ts';
 import { posar } from '../corpo.ts';
 import type { Aparencia } from '../gente.ts';
 import { noQuarto } from './mural.ts';
+import { SOFAS } from '../casa.ts';
 import { alguem, sala, type Encenada } from './pecas.ts';
 
 /** O balão de fala com letra grande, para a palavra que é a cena. */
@@ -54,7 +55,7 @@ export function cozinha(q: Quadro, e: Encenada, panela = true): void {
 }
 /** O quarto de quem cresce: a cama, a escrivaninha, os pôsteres da idade. */
 export function quarto(q: Quadro, e: Encenada, noite = false): void {
-  const { nivel } = e.ctx;
+  const { nivel } = e.ctx; q.sofa = SOFAS[nivel];
   const cor = [10, 20, 8, 28, 20, 8, 4, 6, 6, 20][nivel] ?? 8;
   parede(q, RODAPE, nivel === 0 ? 'descascada' : 'listra', noite ? 25 : cor, noite ? 26 : [11, 9, 9, 27, 9, 9, 5, 5, 5, 9][nivel] ?? 9);
   if (nivel > 0) q.ret(0, RODAPE - 24, q.w, 2, noite ? 26 : 6);

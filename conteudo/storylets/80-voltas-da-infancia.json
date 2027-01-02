@@ -212,7 +212,7 @@
         "costume": "trabalho",
         "teste": {"atributo": "saude", "dificuldade": 70},
         "sucesso": {
-          "texto": "Ele jogou uma tampinha para o alto. Você dominou no peito, duas no joelho e chutou no lixo, a dez metros. “Terça, às sete. Sem pastel.”",
+          "texto": "Ele jogou uma tampinha para o alto, e você dominou no peito. Duas no joelho, e chutou no lixo, a dez metros. “Terça, às sete. Sem pastel.”",
           "resumo": "ganhou do olheiro uma segunda chance",
           "efeitos": {"felicidade": 6, "marcas": ["base_clube"], "agendar": [{"evento": "carreira_futebol", "em": [2, 4]}]}
         },

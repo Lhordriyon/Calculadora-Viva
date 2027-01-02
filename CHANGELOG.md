@@ -6,6 +6,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 
 ## Dos 0 aos 18 · 01/01/2027 (no ramo de trabalho)
 
+- Revisão das 213 telas: as 169 frases dos anos sem escolha ganharam desenho (`src/arte/encena/linhas.ts`, `linhas1.ts` e `linhas2.ts`) e a aba "Este ano"; a tela do ano mostra o que aconteceu em frases inteiras (`src/ui/frases.ts`); parede e sofá com uma cor só por casa (`SOFAS`); o galo que some e a matrícula escolhida duas vezes; casamento, namoro, bebê, cartas e retratos redesenhados; nenhuma fumaça na boca de menor.
 - Revisão de 02/01: a ação com sorte desenha a frase sorteada, que mora no desfecho (`tem`, em `atos.ts`, lia só o texto: o barco da Amazônia virava estrada); desenho novo para a corda de olho fechado, o mar até a cintura, o guarda-sol que voa, a audiência do rei, o aperto de mão na saída e a louça lavada de novo.
 - A televisão volta quando o mês da família volta a sobrar (`aTelevisaoDaSala`), e não quando a dívida acaba; o desenho da sala segue a venda e a volta (`semTelevisao`), e não o saldo. Em 1.500 infâncias: foi embora em 197, voltou em 87 (antes, 189 e 67), e em nenhuma o dinheiro voltou sem ela.
 - A tela do ano não corta frase: o marco encolhe antes de perder a borda, a notícia que sairia pela metade desce inteira, e "Suas escolhas" avisa "↓ tem mais".

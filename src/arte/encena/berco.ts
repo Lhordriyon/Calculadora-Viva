@@ -13,11 +13,14 @@ const irmao = (e: Encenada, idade: number): Aparencia => e.quem(e.ator ?? 'irmao
 /** O berço: as grades, o lençol e um punho que aparece de vez em quando. */
 function berco(q: Quadro, x: number, chao: number, t: number, b: Aparencia, chora: boolean): void {
   objeto(q, x - 27, chao - 42, 54, 42, (o) => { o.ret(0, 0, 54, 3, 11); o.ret(0, 0, 3, 42, 11); o.ret(51, 0, 3, 42, 11); o.ret(3, 22, 48, 14, 6); o.ret(3, 28, 48, 8, 20); o.ret(0, 36, 54, 3, 12); });
-  const y = chao - 24 + (chora ? balanco(t, 1) : 0); q.elipse(x - 10, y, 8, 7, 0); q.elipse(x - 10, y, 7, 6, 7 + b.pele);
+  const y = chao - 24 + (chora ? balanco(t, 1) : 0);
+  // o macacão e os pés: sem eles, a cabeça no lençol parecia uma bola
+  q.ret(x - 5, y - 4, 20, 10, 0); q.ret(x - 4, y - 3, 18, 8, 28); q.ret(x + 2, y - 3, 1, 8, 27); q.ret(x + 7, y + 1, 7, 1, 27); q.ret(x + 15, y - 4, 4, 4, 0); q.ret(x + 15, y - 3, 3, 2, 7 + b.pele); q.ret(x + 15, y + 2, 4, 4, 0); q.ret(x + 15, y + 3, 3, 2, 7 + b.pele);
+  q.elipse(x - 10, y, 8, 7, 0); q.elipse(x - 10, y, 7, 6, 7 + b.pele);
   const [cb] = coresDoCabelo(b); q.ret(x - 13, y - 7, 7, 2, cb!); q.ret(x - 11, y - 9, 2, 3, cb!); q.px(x - 16, y + 1, 31); q.px(x - 5, y + 1, 31);
   q.ret(x - 14, y - 1, 2, 1, 0); q.ret(x - 8, y - 1, 2, 1, 0); if (chora) { q.ret(x - 13, y + 2, 5, 3, 15); q.px(x - 16, y + 1 + (t % 4), 28); q.px(x - 4, y + 1 + ((t + 2) % 4), 28); } else q.ret(x - 12, y + 3, 3, 1, 15);
   const sobe = t % 20 < 10 ? 5 : 0; q.ret(x + 8, y - 2 - sobe, 5, 8 + sobe, 0); q.ret(x + 9, y - 1 - sobe, 3, 7 + sobe, 7 + b.pele);
-  for (let i = x - 20; i < x + 24; i += 9) q.ret(i, chao - 39, 2, 34, 11);
+  for (const i of [x - 20, x - 1, x + 8, x + 17]) q.ret(i, chao - 39, 2, 34, 11);
   objeto(q, x - 9, chao - 76, 20, 17, (o) => { const g = Math.round(balanco(t, 6) * 2); o.ret(0, 0, 20, 2, 3); for (const [i, c] of [[2 + g, 19], [9, 27], [16 - g, 31]] as const) { o.ret(i, 2, 1, 6, 4); o.ret(i - 1, 8, 4, 4, c); } });
 }
 /** O desenho da família na geladeira, com ninguém olhando. */

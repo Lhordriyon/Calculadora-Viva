@@ -11,7 +11,7 @@ import { caramelo, coracao, costas } from './pecas.ts';
 import { chuva } from './portao.ts';
 import { dentroDoOnibus } from './telhas.ts';
 import { ursinho } from './telhas2.ts';
-import { tvDePapel } from './tv.ts';
+import { asDuasTvs, aTvNova, tvDePapel } from './tv.ts';
 
 const mesaCheia = (c: Parameters<Passo>[0], x = 48, w = 104): void => tampo(c, x, w, 124);
 export const DEPOIS1: Record<string, Record<string, Passo>> = {
@@ -53,9 +53,9 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
   },
   o_sofa_do_vizinho: { 1: (c) => { casa(c, 0); noChao(c, 'eu', 62, 'rosto', 'riso', 'Helicóptero não faz gol!'); em(c, 'ator', 126, [[-150 + (c.t % 6) * 4, -170], [140, 120]], 'riso', 'Aí chegou o helicóptero, tocou de cabeça e…'); nuvemDePensar(c.q, 82, 74, 30, 12, [114, 104], () => { bola(c.q, 70, 76, 3); c.q.ret(84, 73, 14, 6, 16); c.q.ret(80, 69, 22, 1, 1); c.q.ret(98, 75, 8, 2, 16); }); } },
   a_tv_voltou: {
-    0: (c) => { casa(c, 0); noSofa(c, 28, 90); senta(c, 'ator', 52, 'rosto', 'riso', 'Abaixa isso! …Ai, que saudade de mandar abaixar.'); senta(c, 'eu', 90, 'cabeca', 'riso', 'O QUÊ? NÃO OUVI!'); televisao(c, 124, 150, c.t); cartaz(c, 148, 62, ['VOL 99'], 23, 1); },
-    1: (c) => { qua(c, true); noSofa(c, 28, 90); senta(c, 'ator', 52, 'boca', 'susto', 'Então a boazinha era a irmã DELA!'); senta(c, 'eu', 90, 'rosto', 'susto', 'E o bebê? De quem é o bebê?'); televisao(c, 124, 150, 0); cartaz(c, 148, 72, ['FIM'], 6, 30); objeto(c.q, 64, 130, 16, 10, (o) => { o.ret(0, 2, 16, 8, 16); for (let i = 1; i < 15; i += 3) o.ret(i, i % 2, 3, 3, 20); }); },
-    2: (c) => { casa(c, 0); moldura(c, 84, 56, 40, 32, 20, () => {}); tvDePapel(c.q, 92, 60); televisao(c, 104, 150, c.t, 34); em(c, 'visita/46/f/florido', 50, 'aponta', 'susto', 'Essa de cima é original?'); em(c, 'eu', 152, 'cintura', 'riso', 'Peça única. Não liga, mas também nunca queimou.'); },
+    0: (c) => { casa(c, 0); noSofa(c, 28, 84); senta(c, 'ator', 52, 'rosto', 'riso', 'Abaixa isso! …Ai, que saudade de mandar abaixar.'); senta(c, 'eu', 90, 'cabeca', 'riso', 'O QUÊ? NÃO OUVI!'); aTvNova(c.q, c.e, 'gol'); cartaz(c, 148, 62, ['VOL 99'], 23, 1); },
+    1: (c) => { casa(c, 0); noSofa(c, 28, 84); senta(c, 'ator', 52, 'boca', 'susto', 'Então a boazinha era a irmã DELA!'); senta(c, 'eu', 90, 'rosto', 'susto', 'E o bebê? De quem é o bebê?'); aTvNova(c.q, c.e, 'nada'); cartaz(c, 148, 62, ['FIM'], 6, 30); objeto(c.q, 64, 130, 16, 10, (o) => { o.ret(0, 2, 16, 8, 16); for (let i = 1; i < 15; i += 3) o.ret(i, i % 2, 3, 3, 20); }); },
+    2: (c) => { casa(c, 0); asDuasTvs(c.q, c.e); em(c, 'visita/46/f/florido', 50, 'aponta', 'susto', 'Essa de cima é original?'); em(c, 'eu', 152, 'cintura', 'riso', 'Peça única. Não liga, mas também nunca queimou.'); },
   },
   a_terca_em_casa: {
     0: (c) => { coz(c, false); costas(c.q, c.e.quem(c.e.ator ?? 'pai') ?? c.e.eu, 142, 148, [[-20, -50 - (c.t % 4 < 2 ? 12 : 0)], [20, 50]]); em(c, 'eu', 48, 'atras', 'vergonha', 'Achei no chão. Da rua. Da rua de alguém.'); tampo(c, 70, 52); cartaz(c, 96, 104, ['LUZ 140'], 16); for (let i = 0; i < 6; i++) c.q.ret(84 + i * 5, 101 - (i % 2), 4, 3, 19); c.toca(70, 98, 52, 26, 'Vinte e quatro reais, em moedas de um.'); },

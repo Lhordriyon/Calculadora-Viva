@@ -4885,6 +4885,7 @@
         "texto": "Levar dois, para um não ficar sozinho",
         "resumo": "criou em casa dois pintinhos comprados na feira",
         "efeitos": {
+            "marcas": ["dois_pintinhos"],
           "dinheiro": -10,
           "felicidade": 7,
           "eu.popularidade": -2,
@@ -4906,19 +4907,24 @@
   },
   {
     "id": "a_galinha_e_o_sindico",
+    "trechos": {
+      "acusados": [{ "se": { "marcas": ["dois_pintinhos"] }, "texto": "No sofá, a galinha vê televisão. No encosto, o galo confirma a denúncia de hora em hora." }, { "texto": "A galinha está no sofá, assistindo televisão, alheia ao processo." }],
+      "chegada": [{ "se": { "marcas": ["dois_pintinhos"] }, "texto": "O galo subiu na cerca e avisou o sítio inteiro que tinha chegado. A galinha olhou o terreiro e saiu ciscando sem se despedir." }, { "texto": "Ela desceu da caixa, olhou o terreiro e saiu ciscando sem se despedir." }],
+      "assinaturas": [{ "se": { "marcas": ["dois_pintinhos"] }, "texto": "Dezenove assinaturas, inclusive a do carteiro. Os dois ficaram: ele, num armário escuro até as oito da manhã; ela" }, { "texto": "Dezenove assinaturas, inclusive a do carteiro. Ela ficou" }]
+    },
     "encenada": true,
     "palco": "casa",
     "apenasAgendado": true,
     "onde": "qualquer",
     "tensao": 2,
-    "texto": "Carta debaixo da porta. Alguém reclamou do bicho que você trouxe da feira: \"animal de criação em área residencial\". Dão quinze dias. A galinha está no sofá, assistindo televisão, alheia ao processo.",
+    "texto": "Carta debaixo da porta. Reclamaram do que você trouxe da feira: \"animal de criação em área residencial\". Dão quinze dias. {acusados}",
     "resumo": "reclamaram da galinha criada em casa",
     "escolhas": [
       {
-        "texto": "Levar para o sítio de um conhecido e visitar",
-        "resumo": "levou a galinha para um sítio e passou a visitá-la",
+        "texto": "Levar para um sítio e visitar",
+        "resumo": "levou a criação da feira para um sítio e passou a visitar",
         "resultado": {
-          "texto": "Ela desceu da caixa, olhou o terreiro e saiu ciscando sem se despedir. Você visita uma vez por mês. Ela finge que não conhece, mas vem comer na sua mão.",
+          "texto": "{chegada} Você visita uma vez por mês. Ela finge que não conhece, mas vem comer na sua mão.",
           "efeitos": {
             "felicidade": 2,
             "dinheiro": -80
@@ -4926,14 +4932,24 @@
         }
       },
       {
-        "texto": "Fazer um abaixo-assinado a favor da galinha",
+        "texto": "Abaixo-assinado pela galinha",
         "resumo": "fez um abaixo-assinado para manter a galinha em casa",
         "resultado": {
-          "texto": "Dezenove assinaturas, inclusive a do carteiro. Ela ficou, com a condição de não subir no elevador social. Bota um ovo por dia, e você distribui entre os signatários.",
+          "texto": "{assinaturas}, com a condição de não subir no elevador social. Bota um ovo por dia, e você distribui entre os signatários.",
           "efeitos": {
             "felicidade": 9,
             "eu.popularidade": 5
           }
+        }
+      },
+      {
+        "texto": "Mandar só o galo",
+        "resumo": "mandou o galo para um sítio e ficou com a galinha",
+        "condicoes": { "marcas": ["dois_pintinhos"] },
+        "soSeCabe": true,
+        "resultado": {
+          "texto": "Ele foi no banco da frente, de cinto, e cantou em todos os semáforos. O prédio dormiu até as sete. A galinha passou a dormir no canto do sofá que era dele.",
+          "efeitos": { "felicidade": 3, "dinheiro": -80, "eu.popularidade": 2 }
         }
       }
     ]

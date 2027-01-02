@@ -1,5 +1,6 @@
 {
   "mao_de_chocolate": { "porAno": { "felicidade": 0.2 }, "epitafio": "Deixou a mão na parede da sala aos três anos, e ninguém teve coragem de pintar por cima." },
+  "dois_pintinhos": { "porAno": { "felicidade": 0.1 }, "epitafio": "Levou dois pintinhos da feira para casa, para um não ficar sozinho. Um deles era galo." },
   "tv_de_papel": { "porAno": { "felicidade": 0.1 }, "epitafio": "Teve uma televisão de papel, com um canal só." },
   "lista_desenhada": { "porAno": { "inteligencia": 0.1 }, "epitafio": "Fez a primeira lista de compras antes de saber escrever." },
   "mancha_no_tapete": { "porAno": { "felicidade": 0.1 }, "epitafio": "Deixou num tapete a prova do primeiro crime." },

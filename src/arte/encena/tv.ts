@@ -105,6 +105,11 @@ export const oSofaDoVizinho: Cenario = (q, e) => {
   toques.push(toque('', 40, 148, jv, 'Ela pega melhor aqui, né? …Desculpa.'), toque(papel, 148, 148, ja, 'Está em boa casa.'), toque('eu', 94, 155, j, 'O risco na beirada ainda é o que eu fiz!')); return toques;
 };
 
+/** A televisão que voltou, na mesa dela: a mesma nos dois momentos da história. */
+export const aTvNova = (q: Quadro, e: Encenada, passa: 'novela' | 'gol' | 'nada'): void => { aparelho(q, e, 128, 78, passa); objeto(q, 122, 108, 52, 14, (o) => { o.ret(0, 0, 52, 4, 11); o.ret(3, 4, 4, 10, 12); o.ret(45, 4, 4, 10, 12); }); if (!fina(e)) { q.linha(146, 78, 138, 66, 3); q.linha(149, 78, 158, 65, 3); } };
+/** A de papel em cima, na moldura, e a nova embaixo, no móvel. */
+export const asDuasTvs = (q: Quadro, e: Encenada): void => { objeto(q, 82, 64, 36, 28, (o) => { o.ret(0, 0, 36, 28, 19); o.ret(2, 2, 32, 24, 5); }); tvDePapel(q, 86, 67); aparelho(q, e, 80, 96, 'novela'); objeto(q, 72, 126, 56, 20, (o) => { o.ret(0, 0, 56, 18, 12); o.ret(0, 0, 56, 3, 11); o.ret(4, 6, 22, 9, 13); o.ret(30, 6, 22, 9, 13); o.ret(4, 18, 4, 2, 14); o.ret(48, 18, 4, 2, 14); }); };
+
 export const aTvVoltou: Cenario = (q, e) => {
   const { t } = e; const toques: Toque[] = []; const { papel, ap } = adulto(e); sala(q, e, 0);
   if (e.quando === 'antes') {
@@ -115,11 +120,11 @@ export const aTvVoltou: Cenario = (q, e) => {
   }
   if (e.escolha === 2) {
     // a de papel em cima, na moldura; a nova embaixo, no móvel
-    objeto(q, 82, 64, 36, 28, (o) => { o.ret(0, 0, 36, 28, 19); o.ret(2, 2, 32, 24, 5); }); tvDePapel(q, 86, 67); aparelho(q, e, 80, 96, 'novela'); objeto(q, 72, 126, 56, 20, (o) => { o.ret(0, 0, 56, 18, 12); o.ret(0, 0, 56, 3, 11); o.ret(4, 6, 22, 9, 13); o.ret(30, 6, 22, 9, 13); o.ret(4, 18, 4, 2, 14); o.ret(48, 18, 4, 2, 14); });
+    asDuasTvs(q, e);
     const ja = gente(q, ap, { lado: 1, bracos: [[-20, 20], [84, 110]], rosto: { vira: 2, olha: -1, expr: 'riso' } }, 50, 152); const j = gente(q, e.eu, { lado: -1, bracos: [[-120, -150], [20, -20]], rosto: { vira: -2, olha: -1, expr: 'sorriso' } }, 148, 153); if (t > 14) coracao(q, 128, 84 - ((t >> 1) % 10), 16);
     toques.push(toque(papel, 50, 152, ja, 'Um pouquinho mais para a esquerda. Aí.'), toque('eu', 148, 153, j, 'Essa não tem prestação.'), { x: 82, y: 62, w: 36, h: 30, fala: 'Continua pegando um canal só.' }); return toques;
   }
-  aparelho(q, e, 128, 78, e.escolha === 0 ? 'gol' : 'novela'); objeto(q, 122, 108, 52, 14, (o) => { o.ret(0, 0, 52, 4, 11); o.ret(3, 4, 4, 10, 12); o.ret(45, 4, 4, 10, 12); }); if (!fina(e)) { q.linha(146, 78, 138, 66, 3); q.linha(149, 78, 158, 65, 3); }
+  aTvNova(q, e, e.escolha === 0 ? 'gol' : 'novela');
   sofa(q, 28, 152, 84, 26, 25, 27); const ja = naCadeira(q, ap, 50, 150, { bracos: [[-40, 60], e.escolha === 1 ? [70, 90] : [40, 160]], maosNoRosto: e.escolha === 0, rosto: { vira: 2, olha: -1, expr: e.escolha === 0 ? 'susto' : 'sorriso' } }); const j = naCadeira(q, e.eu, 88, 150, { bracos: [[-30, 60], e.escolha === 0 ? [70, 90] : [30, -60]], rosto: { vira: 2, olha: -1, expr: 'riso' } });
   const [mx, my] = e.escolha === 1 ? ja.maos[1] : j.maos[1]; objeto(q, mx - 2, my - 3, 9, 5, (o) => { o.ret(0, 0, 9, 5, 1); o.ret(2, 2, 2, 1, 16); o.ret(5, 2, 2, 1, 6); });
   if (e.escolha === 0) for (let i = 0; i < 3; i++) { const r = vai(6, 26, ((t + i * 5) % 15) / 15); q.linha(Math.round(126 - r), Math.round(86 - r / 3), Math.round(126 - r), Math.round(98 + r / 3), 16); } else coracao(q, 70, 92 - ((t >> 1) % 10), 16);

@@ -10,6 +10,7 @@ Tirado do jogo rodando no navegador, em 360 × 780 com a letra do sistema em 1,4
 | `vida-de-princesa/` | Uma vida que nasce no Palácio, em Rondonópolis, do nascimento aos 18: 105 telas, na ordem |
 | `tres-escolhas/` | As 277 cenas que podem vir antes dos 18 ou que voltam de uma escolha dessa idade: a pergunta e, ao lado, o que acontece em **cada** escolha, inclusive quando dá errado (720 finais, com os dois momentos de cada um; as folhas 46 a 70 são as 97 histórias desenhadas por último). `indice.txt` diz em que folha está cada uma |
 | `acoes-do-ano/` | As 82 ações do ano que começam antes dos 18, uma vez para cada desenho diferente (369): à esquerda o que se fez, à direita o que veio depois |
+| `linhas-do-ano/` | As 169 frases dos anos sem escolha que podem sair antes dos 18, cada uma com o desenho dela |
 | `raras-no-jogo-1.png` e `-2.png` | Doze das 97 histórias desenhadas por último, abertas dentro do jogo: a pergunta e os dois momentos da primeira escolha. São as doze primeiras que apareceram em infâncias jogadas por programa |
 | `tres-cenas.png` | As três primeiras cenas, as que foram aprovadas |
 
@@ -17,7 +18,20 @@ Nenhuma tela foi escolhida por ser boa. Cada escolha aparece em duas telas segui
 
 Em `tres-escolhas/` e `acoes-do-ano/` a câmera não é a do jogo, e alguém da ponta pode sair cortado. Nelas os nomes são de exemplo ("Léo" ocupa todos os papéis), e as palavras entre chaves, como `{porque}`, no jogo viram texto.
 
-## Os seis pedidos da última revisão
+## A revisão das 213 telas, ponto a ponto
+
+1. **Ano sem desenho do ato.** Feito para todos, não só os três apontados. As 169 frases que podem sair antes dos 18 têm desenho próprio, e a tela do ano abre nele, na aba "Este ano": o domingo com primos e cachorro (comum 053), a bicicleta (princesa 038), as pedras (princesa 047). A sala continua a um toque. Com mais de uma notícia, o desenho é o da frase que está escrita embaixo.
+2. **Tela do ano só com o nome da escolha.** Feito. Embaixo do nome vem o que aconteceu, em frases inteiras, tantas quantas couberem. Vale nas 36 telas destas duas vidas. A história completa abre com um toque no nome da escolha.
+3. **A casa que mudava.** Feito. A parede e o sofá têm uma cor só por casa, na tela do ano, nas cenas e no quarto, de dia e de noite. O sofá rosa (042) e o azul da noite (019) viraram o cinza da família. A televisão nova fica no mesmo móvel nos dois momentos (048 e 049).
+4. **História que se contradiz.** Feito. Quem assinou com a faculdade particular aos 17 só escolhe o curso aos 18, e o texto diz isso (105). O galo fica: está na carta do síndico, no sofá, na cerca do sítio e no domingo da visita (099 a 101). Quem levou os dois ganhou uma terceira saída, mandar só o galo.
+5. **A lista anterior, que tinha ficado sem resposta.** Feito.
+   - Casamento: no quintal com varal de luzes, no salão da igreja com janela em arco, ou no salão claro, conforme o texto. O véu foi redesenhado (folha 63).
+   - Casal do namoro: agora há areia embaixo dos pés, e a água fica atrás (65).
+   - Bebê: tem rosto, braço, perna e macacão, no colo e no berço (58 e 66).
+   - Cigarro eletrônico: nenhuma fumaça sai da boca de ninguém (46).
+   - `quem_le_a_carta` passou para a soleira, com fila na calçada, e termina numa aula à luz do lampião; `a_assinatura` ficou à mesa, com os filhos de quem espera a carta olhando. `o_trem_do_retrato` mostra a fotografia da estação, com o trem; `o_retrato_sem_respirar` ficou no estúdio (59, 62 e 63).
+
+## Os seis pedidos da revisão anterior
 
 1. **O dinheiro da família.** Feito. Quem perde o emprego derruba a renda da casa no mesmo ano, e ela volta quando o emprego volta. Quem larga o emprego para criar a criança também: a casa vive do que guardou e, quando acaba, a mãe volta ao trabalho com o salário que tinha. Na vida comum daqui dá para ver: R$ 6,9 mil por mês, R$ 4,2 mil quando o pai perde o emprego, R$ 8,6 mil quando os dois trabalham, e R$ 6,8 mil quando ele perde o emprego de novo. A televisão vai embora aos 4 e volta aos 9, no ano em que a mãe arruma trabalho. Quem nasce no Palácio não recebe bico nem concurso aos 18.
 2. **Lugar errado.** Feito. O show é no estádio, o comício é na feira, o trabalho do pai é o da profissão dele, e o passeio no mercado tem banca, queijo e quem venda. Depois, cada frase que o jogo pode sortear foi posta ao lado do desenho dela, na pergunta, na resposta e na ação do ano, e cerca de cinquenta não batiam: a fila da padaria era uma repartição, o luto de um ano atrás era um velório, o violão do armário estava num bar. Todas corrigidas.
@@ -26,7 +40,7 @@ Em `tres-escolhas/` e `acoes-do-ano/` a câmera não é a do jogo, e alguém da 
 5. **Detalhes.** Feito: óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa. Nesta rodada, também dois sóis no mesmo céu, duas luas, placa cortada na tela alta, pipa em cima da janela e a princesa que "morava em quitinete".
 6. **As 18 escolhas que não voltavam.** Feito, com dezesseis cenas novas. Toda escolha encenada que se abre antes dos 15 deixa marca à vista ou abre uma história antes dos 18. A exceção é a cápsula do tempo, que só volta depois, de propósito.
 
-## A última lista, ponto a ponto
+## A lista de 01/01, ponto a ponto
 
 1. **Pesos das cenas raras.** Voltaram ao que eram. Cena rara que o teste direto alcança é aviso; só a impossível reprova.
 2. **Texto cortado na tela do ano.** Nas 36 telas do ano destas duas vidas, com a letra em 1,45, nenhuma frase sai cortada, e o marco dourado aparece com a borda inteira. Se sobrar notícia abaixo da dobra, a linha "Suas escolhas" avisa "↓ tem mais".
@@ -60,7 +74,6 @@ Quem leu estas telas foi quem as fez, uma por uma. **Não é uma leitura indepen
 **Repetido**
 - Na vida comum, o picolé aparece duas vezes com o mesmo primeiro desenho; o segundo muda.
 - Na infância da princesa, a louça aparece três vezes: o primeiro desenho é o mesmo, e o segundo muda com a frase.
-- Uma história curta, como o domingo na casa cheia, aparece como notícia na tela do ano, com a sala da família em cima. Não tem desenho próprio.
 - Quem escolhe a mesma ação em anos seguidos pode ver o mesmo desenho.
 
 ## Medido

@@ -2409,3 +2409,8 @@ As histórias da infância que são só texto esperavam as desenhadas, e esperav
 - **O desenho da sala segue a venda e a volta, não o saldo.** O saldo mudava no meio do ano, e a televisão sumia sem que ninguém a tivesse vendido.
 - **Cena rara não ganha peso.** Se o teste direto a alcança, é aviso; só a impossível reprova. Os quatro pesos que tinham subido voltaram.
 - **Não cortar frase vale mais que mostrar tudo.** A notícia que sairia pela metade desce inteira, e a linha das escolhas avisa.
+- **O ano sem escolha também tem desenho.** A frase curta aparecia em cima da sala de sempre. Agora cada frase que pode sair antes dos 18 tem o seu (`encena/linhas.ts`), e um teste reprova a frase nova que chegar sem ele. Quatorze frases de adulto passaram a começar aos 18.
+- **O desenho é o da frase que está escrita.** Quando a última notícia do ano é uma escolha, a tela fica na sala: o desenho contaria uma coisa e o texto, outra.
+- **A tela do ano mostra frases inteiras, tantas quantas couberem.** Um resumo escrito à parte para cada um dos 720 finais seria outro texto para manter; as primeiras frases do próprio resultado já contam.
+- **O sofá e a parede saem da casa, não da cena** (`SOFAS`, em `casa.ts`). Cada cena pedia a sua cor, e o sofá trocava de um momento para o outro.
+- **O galo é uma marca** (`dois_pintinhos`): a história de volta o cita, o desenho o mostra, e quem levou os dois pode mandar só ele embora.

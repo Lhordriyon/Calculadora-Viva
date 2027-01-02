@@ -11,6 +11,7 @@ import { porqueDe } from '../motor/virada.ts';
 import { conteudo } from '../conteudo.ts';
 import { aosAnos, chipsDoBalanco, chipDosAlugueis, chipsDe, contasSaoNoticia, contasVistas, type ContasVistas, ehMarco, naLinhaDoTempo, resumirDiretorias, semContaRepetida, type Chip } from './formato.ts';
 import { Icone } from './Icones.tsx';
+import { frasesDe } from './frases.ts';
 
 /** O verbo de uma ação ("Estudar"), para a etiqueta da entrada. */
 function verboDe(h: Entrada, c: Conteudo): string | undefined {
@@ -118,6 +119,13 @@ function ItemDoLivro({ h, lida, feita, nova, nomeDe, balanco, porque, capitulo, 
           </>
         )}
         {h.resultado && <p class="resultado">{h.resultado}</p>}
+        {(lida || feita) && (
+          <p class="frases">
+            {frasesDe(h.resultado ?? h.texto).map((f) => (
+              <span key={f}>{f} </span>
+            ))}
+          </p>
+        )}
         {capitulo && (
           <p class="capitulo">
             <span class="etiqueta">capítulo</span> {capitulo.titulo}, {capitulo.de === capitulo.ate ? `aos ${capitulo.de}` : `dos ${capitulo.de} aos ${capitulo.ate}`}

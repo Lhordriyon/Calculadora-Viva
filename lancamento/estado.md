@@ -26,6 +26,18 @@ Cada ponto da última lista está respondido em [`infancia/LEIA-ME.md`](infancia
 - **A tela do ano não corta mais frase**, e a resposta a uma história adulta aparece na hora. Essa parte a régua pegou: uma correção minha a tinha escondido abaixo da dobra.
 - **Os pesos das quatro cenas raras voltaram** ao que eram.
 
+## Revisão das 213 telas (02/01, tarde)
+
+Os cinco pontos estão respondidos um a um em [`infancia/LEIA-ME.md`](infancia/LEIA-ME.md). O que mudou na tela:
+
+- **O ano sem escolha tem desenho.** 169 frases, cada uma com o seu, na aba "Este ano".
+- **A tela do ano conta o que aconteceu**, e não só o nome do que se escolheu.
+- **Uma cor de parede e de sofá por casa**, na tela do ano, nas cenas e no quarto.
+- **O galo não some, e a matrícula assinada aos 17 vale aos 18.**
+- **Casamento, namoro, bebê, cartas e retratos redesenhados.** Nenhuma fumaça na boca de ninguém.
+
+**A busca das cenas raras parou de segurar o resto.** A prova de 2.000 vidas demorava mais de duas horas porque a infância nova mudou todas as vidas, e as que estavam guardadas como prova de cena rara deixaram de chegar lá. Uma busca local trouxe vidas novas, e conferi todas no jogo de hoje: 99 das 105 cenas raras têm uma vida guardada que chega lá. Faltam `cara_de_comercial`, `idh_em_queda`, `naturalizacao`, `o_papel_que_ninguem_le`, `o_tijolo_solto` e `viralizou`, que a prova do GitHub procura. Nenhum peso mudou.
+
 ## Achado e consertado nesta rodada
 
 - **Salário mensal onde o jogo conta por ano.** Seis escolhas dos 18 em diante faziam isso. Quem pedia demissão no impulso, arranjava outro emprego e recebia o convite do antigo chefe passava a ganhar R$ 4.200 por ano. "Discordar do chefe" prometia aumento e derrubava o salário. A bancada de dinastias foi quem apontou, e a versão `c43f96d` reprovou por isso. Agora quem volta recebe o salário e o cargo que tinha, o aumento aumenta, e um teste barra a volta do erro.

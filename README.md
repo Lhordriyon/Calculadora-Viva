@@ -34,6 +34,8 @@ A infância foi refeita cena por cena: você vê o que fez, e o que fez volta an
 - **Cada história no lugar dela.** O show é num estádio, com chuva. O comício é na feira, em cima do caixote. O pai motorista trabalha no ônibus, e o pai pedreiro, na obra.
 - **Mais 97 histórias têm desenho.** As raras também: o circo que chega à cidade, a cheia do rio, a rua inteira na sala da primeira televisão, a laranja levada na hora da visita.
 - **A tela do ano conta mais.** De cinco a sete linhas de história, onde cabiam três. E nenhuma frase sai cortada.
+- **Ano sem escolha também é cena.** O domingo com primos e cachorro, a bicicleta sem rodinha, a coleção de pedras: 169 frases curtas, cada uma com o seu desenho, na aba "Este ano".
+- **A casa é a mesma o ano inteiro.** Parede e sofá não mudam mais de cor entre uma cena e outra.
 - **A casa combina com o dinheiro.** Se a família aperta, dois homens levam a televisão, e você escolhe o que fazer com o quadrado vazio na parede. Quando volta a sobrar no mês, ela volta.
 
 **O que não chegou:** dos 18 em diante, nada mudou. Antes dos 18, ainda há histórias raras sem desenho: as da faculdade aos 17 e as de quem já trabalha como jogador, ator ou modelo. Quem repete a mesma ação todo ano começa pelo mesmo desenho.

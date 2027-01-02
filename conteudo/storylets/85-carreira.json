@@ -123,8 +123,8 @@
     },
     "trechos": {
       "entrada": [
-        { "se": { "marcas": ["particular"] }, "texto": "A nota não ajudou. A faculdade aceita quem paga a matrícula." },
-        { "se": { "marcas": ["faculdade_da_familia"] }, "texto": "A nota não ajudou. A faculdade aceita quem paga a matrícula." },
+        { "se": { "marcas": ["particular"] }, "texto": "O contrato está assinado, e a linha do curso continua em branco. Com a sua nota, a secretaria mostrou só a metade de baixo da lista." },
+        { "se": { "marcas": ["faculdade_da_familia"] }, "texto": "O contrato está assinado, e a linha do curso continua em branco. Com a sua nota, a secretaria mostrou só a metade de baixo da lista." },
         { "texto": "A nota abriu uma porta. Medicina e direito ficaram atrás de outra." }
       ]
     },

@@ -19,6 +19,8 @@ export class Quadro {
   cabecas?: [number, number][];
   /** De onde a onde cada corpo vai, com as mãos e os pés: a câmera usa para não cortar ninguém na beira. */
   corpos?: [number, number][];
+  /** As cores do sofá da casa de quem joga (encena/pecas.ts › sala). */
+  sofa?: readonly [number, number, number] | undefined;
   constructor(w: number, h: number, cor: number = VAZIO) {
     this.w = w;
     this.h = h;

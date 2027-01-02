@@ -20,7 +20,7 @@ const rolo = (q: Quadro, x: number, y: number, cor: number): void => { q.linha(x
 
 /** O dia de pintar a sala: a mão de chocolate dos três anos reaparece na terceira demão. */
 /** A cor que a sala tinha antes do dia de pintar. */
-export const tintaVelha = (nivel: number): number => [10, 20, 23, 28, 8, 20, 4, 6, 6, 16][nivel] ?? 23;
+export const tintaVelha = (nivel: number): number => [10, 20, 23, 20, 8, 20, 4, 6, 6, 16][nivel] ?? 23;
 export const maoNaParede: Cenario = (q, e) => {
   const { t } = e;
   const { papel, ap: mae } = adulto(e, ['mae', 'avo', 'pai']);

@@ -33,8 +33,10 @@ function goteira(q: Quadro, x: number, t: number): void {
   m.objeto(q, x - 7, RODAPE, 15, 13, (o) => { o.ret(0, 0, 15, 2, 28); o.ret(1, 2, 13, 11, 27); o.ret(11, 2, 2, 11, 26); });
 }
 
-/** A tinta do dia de pintar a sala: azul-claro, ou creme em quem já tinha a parede azul. */
-export const corNova = (nivel: number): [number, number] => (nivel === 3 ? [20, 9] : [28, 27]);
+/** A tinta do dia de pintar a sala: azul-claro, que nenhuma casa tem de começo. */
+export const corNova = (_nivel: number): [number, number] => [28, 27];
+/** O sofá de cada casa (a cor, a sombra e a luz): o da tela do ano é o mesmo de todas as cenas em casa. */
+export const SOFAS: Readonly<Record<number, readonly [number, number, number]>> = { 0: [26, 25, 27], 1: [26, 25, 27], 2: [18, 16, 19], 3: [3, 2, 4], 4: [29, 21, 27], 5: [17, 16, 18], 6: [6, 4, 5], 7: [26, 25, 27], 8: [6, 5, 28], 9: [26, 25, 27] };
 export function casa(q: Quadro, x: Ctx): void {
   const falta = x.aperto === 2 && x.nivel <= 5;
   const aparelho: typeof aparelhoDaEpoca = (o, era, px, chao, k, w) => (x.semTV && nivel <= 5 ? vendida(o, px, chao, x.tvDePapel) : aparelhoDaEpoca(o, era, px, chao, k, w));
@@ -69,7 +71,7 @@ export function casa(q: Quadro, x: Ctx): void {
       m.janela(q, 78, 42, 36, 32, ceu, t, 20, verde); m.sofa(q, 24, RODAPE + 12, 62, 18, 16, 19); m.filtro(q, 118, RODAPE + 8); aparelho(q, x.era === 'telas' && nivel === 2 ? 'botoes' : x.era, 142, RODAPE + 10, tv); m.quadroNaParede(q, 118, 47, 20, 16, 2); m.quadroNaParede(q, 50, 58, 14, 12, 1);
       luzDoTeto(q, x.era, 128, t, luz, 26); break;
     case 3:
-      parede(q, RODAPE, 'lisa', 28, 27); m.chao(q, RODAPE, 'tabua', 10, 11); rodape(q, 6, 5);
+      parede(q, RODAPE, 'listra', 20, 9); m.chao(q, RODAPE, 'tabua', 10, 11); rodape(q, 6, 5);
       m.janela(q, 80, 42, 40, 38, ceu, t, 6, ver); m.sofa(q, 22, RODAPE + 12, 66, 3, 2, 4); aparelho(q, x.era, 130, RODAPE + 8, tv, 32); m.planta(q, 100, RODAPE + 8, t, false); m.quadroNaParede(q, 126, 47, 22, 16, 1); luzDoTeto(q, x.era, 124, t, luz, 24); tapete(q, 19, 18, 20, 60); break;
     case 4:
       parede(q, RODAPE, 'listra', 8, 9); m.chao(q, RODAPE, 'tabua', 11, 12); rodape(q, 6, 4);
