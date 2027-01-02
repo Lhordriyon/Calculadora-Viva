@@ -7,7 +7,7 @@ import { NA_PRISAO } from './dike.ts';
 import { apurar, cargoDaUrna, chanceDeEleicao, daUrna, inelegivel } from './poder.ts';
 import { guardarLacuna } from './memoria.ts';
 import { moraFora } from './fora.ts';
-import { caculaDe, entradaDe, entradaQueDefiniu, investidoDe, ler, lerCaminho, patrimonioTotal, moraEmOutraCasa } from './campos.ts';
+import { caculaDe, entradaDe, entradaQueDefiniu, idadeDe, investidoDe, ler, lerCaminho, patrimonioTotal, moraEmOutraCasa } from './campos.ts';
 import { dizerQuemE } from './frase.ts';
 import { atende, atendeSemAtor, causaQuePesou, causasDe, motivoBloqueio } from './condicoes.ts';
 import { doTempo, falarComoNaEpoca, jaExiste } from './tempo.ts';
@@ -116,8 +116,12 @@ export function atoresPossiveis(s: Storylet, e: EstadoVida): (string | undefined
 /** Esta pessoa pode estar na cena: existe, está viva (ou a cena é de quem morreu), presente e por perto quando a cena pede. */
 function podeEstar(s: Storylet, e: EstadoVida, p: string, mortos: boolean): boolean {
   const en = e.entidades[p];
-  return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(en.q['rompido'] && DA_FAMILIA_E_AMIGOS.test(p) && !falaDeRompido(s) && !convivem(e, p, en)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p)));
+  return en !== undefined && (mortos || en.vivo !== false) && (!en.q['ausente'] || falaDeAusente(s)) && !(en.q['rompido'] && DA_FAMILIA_E_AMIGOS.test(p) && !falaDeRompido(s) && !convivem(e, p, en)) && !(s.perto && !s.apenasAgendado && (en.q['mora_longe'] || en.q['em_repouso'] || moraEmOutraCasa(e, p))) && !(s.visita && !temCasaPropria(e, p, en));
 }
+
+/** Gente grande que não divide a casa com quem joga. Quem aparece toda semana (`por_perto`) tem a casa dele. */
+const temCasaPropria = (e: EstadoVida, p: string, en: Entidade): boolean => idadeDe(e, en) >= 18 && (Boolean(en.q['por_perto']) || !convivem(e, p, en));
+
 
 
 /** Lá fora só acontece o que cabe em qualquer lugar (ou só lá); o resto espera a volta ao Brasil. */

@@ -71,8 +71,13 @@ function Testamento({ vida, conteudo, aoOperar }: { vida: EstadoVida; conteudo: 
   );
 }
 
-/** Ordem do painel: quem veio antes, quem chegou depois, e por último quem passou (os ex) e quem é do trabalho. */
-const ORDEM = ['mae', 'pai', 'avo', ...IRMAOS, ...AMIGOS, 'amor', ...FILHOS, 'pet', ...EXES, 'colega', 'chefe', 'aprendiz', 'gestor', 'rival'] as const;
+/** Os grupos do painel: a família, quem se escolheu, quem é do trabalho e quem passou. O colega não é da família. */
+const GRUPOS = [
+  { nome: 'Família', ids: ['mae', 'pai', 'avo', ...IRMAOS, 'amor', ...FILHOS, 'pet'] },
+  { nome: 'Amizades', ids: [...AMIGOS] },
+  { nome: 'Trabalho', ids: ['colega', 'chefe', 'aprendiz', 'gestor', 'rival'] },
+  { nome: 'Quem passou', ids: [...EXES] },
+] as const;
 
 function papelDe(id: string, en: Entidade, vida: EstadoVida): string {
   const f = en.genero === 'f';
@@ -194,7 +199,7 @@ function Relacao({ vida, conteudo, id, en }: { vida: EstadoVida; conteudo: Conte
   return (
     <>
       {(como || distancia) && <p class={`humor ${tom}`}>{[como, distancia].filter(Boolean).join(' · ')}</p>}
-      <Opiniao vida={vida} id={id} en={en} />
+      {idadeDe(vida, en) >= IDADE_DE_OPINAR && <Opiniao vida={vida} id={id} en={en} />}
       <Vontade vida={vida} conteudo={conteudo} en={en} />
       {lembra && <p class="lembranca">Lembra {lembra}.</p>}
       {doi && <p class="lembranca doi">Guarda a mágoa {doi}.</p>}
@@ -209,13 +214,21 @@ function escolhasDoAno(vida: EstadoVida): string {
   return restam === 1 ? 'Você ainda tem uma escolha este ano: fazer algo com alguém gasta ela.' : `Você ainda tem ${restam} escolhas este ano: cada coisa com alguém gasta uma.`;
 }
 
+/** Daqui em diante, o jeito da pessoa se diz como o de um adulto ("trabalhadora", "gastador"). */
+const GENTE_GRANDE = 14;
+/** Antes disto, a criança não tem opinião sobre quem joga: tem colo. */
+const IDADE_DE_OPINAR = 5;
+
 /** O que está acontecendo com a pessoa agora, em poucas palavras. */
 function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): string[] {
   const f = en.genero === 'f';
   const o = (m: string, fem: string) => (f ? fem : m);
   const itens: string[] = [];
   const traco = c.tracos.get(en.t['traco'] ?? '');
-  if (traco) itens.push(f ? traco.nome.f : traco.nome.m);
+  // O jeito de uma criança tem nome de criança; o bebê ainda não mostrou o dele.
+  const idade = idadeDe(vida, en);
+  const jeito = traco && (idade >= GENTE_GRANDE ? traco.nome : idade >= 2 ? traco.crianca : undefined);
+  if (jeito) itens.push(f ? jeito.f : jeito.m);
   const ocupacao = en.t['ft_trabalho'] ?? en.t['ocupacao'];
   if (en.q['aposentado']) itens.push(o('aposentado', 'aposentada'));
   else if (en.q['desempregado']) itens.push(o('desempregado', 'desempregada'));
@@ -245,7 +258,7 @@ function situacao(vida: EstadoVida, id: string, en: Entidade, c: Conteudo): stri
   for (const s of sabe) itens.push(`sabe ${s.de}`);
   for (const s of naoSabe) itens.push(`não sabe ${s.de}`);
   // O que a pessoa ama: o presente certo, o programa junto.
-  if (en.tipo === 'pessoa' && id !== 'eu') {
+  if (en.tipo === 'pessoa' && id !== 'eu' && idade >= 4) {
     const gosto = c.mundo.gostos.find((g) => g.id === gostoDe(en))?.nome;
     if (gosto) itens.push(`ama ${gosto}`);
   }
@@ -305,17 +318,22 @@ function Juntos({ vida, conteudo, id, nome, aoAgir }: { vida: EstadoVida; conteu
   if (opcoes.length === 0) return null;
   return (
     <div class="juntos">
-      <button class="botao secundario juntos-abrir" type="button" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
-        {aberto ? 'Agora não' : `Fazer algo com ${nome}`}
-      </button>
+      {!aberto && (
+        <button class="botao secundario juntos-abrir" type="button" aria-expanded={false} onClick={() => setAberto(true)}>
+          Fazer algo com {nome}
+        </button>
+      )}
       {aberto && (
         <div class="juntos-lista">
           {opcoes.map((o) => (
             <button class="opcao" type="button" key={o.s.id} onClick={() => aoAgir('familia', { id: o.s.id, ator: id })}>
-              {o.rotulo}
+              {capitalizar(o.rotulo)}
               {o.dica && <small>{o.dica}</small>}
             </button>
           ))}
+          <button class="botao secundario" type="button" aria-expanded={true} onClick={() => setAberto(false)}>
+            Agora não
+          </button>
         </div>
       )}
     </div>
@@ -328,51 +346,59 @@ export function Familia({ vida, conteudo, aoOperar, aoAgir, aoFechar }: Props) {
   const tipo = conteudo.mundo.familias.find((f) => f.id === eu.t['familia']);
   const classe = conteudo.mundo.classes[eu.n['classe_origem'] ?? 0];
   const irmaos = eu.n['irmaos'] ?? 0;
-  const pessoas = ORDEM.flatMap((id) => {
-    const en = vida.entidades[id];
-    return en ? [[id, en] as const] : [];
-  });
+  const grupos = GRUPOS.map((g) => ({
+    nome: g.nome,
+    pessoas: g.ids.flatMap((id) => {
+      const en = vida.entidades[id];
+      return en ? [[id, en] as const] : [];
+    }),
+  })).filter((g) => g.pessoas.length > 0);
 
   return (
-    <Folha id="titulo-familia" titulo="Família" classe="familia" aoFechar={aoFechar}>
+    <Folha id="titulo-familia" titulo="Sua gente" classe="familia" aoFechar={aoFechar}>
         <p class="meta">
           {capitalizar(descreverOrigem(classe?.nome, tipo?.nome))}
           {irmaos > 0 ? ` · ${irmaos === 1 ? '1 irmão' : `${irmaos} irmãos`}` : ' · filh' + (eu.genero === 'f' ? 'a' : 'o') + ' únic' + (eu.genero === 'f' ? 'a' : 'o')}
           {vida.dinastia ? ` · geração ${vida.dinastia.geracao} da família` : ''}
         </p>
         {vida.vivo && !vida.pendente && <p class="meta escolhas-do-ano">{escolhasDoAno(vida)}</p>}
-        <ul class="pessoas">
-          {pessoas.map(([id, en]) => {
-            const viva = en.vivo !== false;
-            const idade = idadeDe(vida, en);
-            const itens = situacao(vida, id, en, conteudo);
-            const dinheiro = id === 'mae' || id === 'pai' || id === 'avo' ? patrimonioDe(en) : null;
-            return (
-              <li class={`pessoa${viva ? '' : ' falecida'}`} key={id}>
-                <Rosto vida={vida} id={id} tamanho={62} />
-                <div class="quem">
-                  <b>{en.nome}</b>
-                  <span>
-                    {papelDe(id, en, vida)} · {viva ? anos(idade) : `faleceu aos ${idade}`}
-                  </span>
-                </div>
-                {id !== 'pet' && <Relacao vida={vida} conteudo={conteudo} id={id} en={en} />}
-                {viva && itens.length > 0 && <p class="situacao">{itens.join(' · ')}</p>}
-                {viva && (
-                  <div class="barras">
-                    {en.n['saude'] !== undefined && <Barra rotulo="Saúde" valor={en.n['saude'] ?? 0} cor="var(--saude)" />}
-                    {id !== 'pet' && <Barra rotulo="Vínculo" valor={en.n['vinculo'] ?? 0} cor="var(--vinculo)" />}
-                    {id !== 'pet' && <Barra rotulo="Confiança" valor={Number(lerCaminho(vida, `${id}.confianca`) ?? 60)} cor="var(--turquesa)" />}
-                    {id !== 'pet' && <Barra rotulo="Mágoa" valor={en.n['magoa'] ?? 0} cor="var(--ruim)" />}
-                  </div>
-                )}
-                {viva && dinheiro !== null && dinheiro >= 1 && <p class="situacao">Guardado: {formatarDinheiro(dinheiro)}</p>}
-                {viva && vida.vivo && id !== 'pet' && <Plano vida={vida} conteudo={conteudo} en={en} aoOperar={aoOperar} />}
-                {viva && id !== 'pet' && <Juntos vida={vida} conteudo={conteudo} id={id} nome={en.nome} aoAgir={aoAgir} />}
-              </li>
-            );
-          })}
-        </ul>
+        {grupos.map((g) => (
+          <section key={g.nome} aria-label={g.nome}>
+            {grupos.length > 1 && <h3 class="grupo-de-gente">{g.nome}</h3>}
+            <ul class="pessoas">
+              {g.pessoas.map(([id, en]) => {
+                const viva = en.vivo !== false;
+                const idade = idadeDe(vida, en);
+                const itens = situacao(vida, id, en, conteudo);
+                const dinheiro = id === 'mae' || id === 'pai' || id === 'avo' ? patrimonioDe(en) : null;
+                return (
+                  <li class={`pessoa${viva ? '' : ' falecida'}`} key={id}>
+                    <Rosto vida={vida} id={id} tamanho={62} />
+                    <div class="quem">
+                      <b>{en.nome}</b>
+                      <span>
+                        {papelDe(id, en, vida)} · {viva ? anos(idade) : `faleceu aos ${idade}`}
+                      </span>
+                    </div>
+                    {id !== 'pet' && <Relacao vida={vida} conteudo={conteudo} id={id} en={en} />}
+                    {viva && itens.length > 0 && <p class="situacao">{itens.join(' · ')}</p>}
+                    {viva && (
+                      <div class="barras">
+                        {en.n['saude'] !== undefined && <Barra rotulo="Saúde" valor={en.n['saude'] ?? 0} cor="var(--saude)" />}
+                        {id !== 'pet' && <Barra rotulo="Vínculo" valor={en.n['vinculo'] ?? 0} cor="var(--vinculo)" />}
+                        {id !== 'pet' && <Barra rotulo="Confiança" valor={Number(lerCaminho(vida, `${id}.confianca`) ?? 60)} cor="var(--turquesa)" />}
+                        {id !== 'pet' && <Barra rotulo="Mágoa" valor={en.n['magoa'] ?? 0} cor="var(--ruim)" />}
+                      </div>
+                    )}
+                    {viva && dinheiro !== null && dinheiro >= 1 && <p class="situacao">Guardado: {formatarDinheiro(dinheiro)}</p>}
+                    {viva && vida.vivo && id !== 'pet' && <Plano vida={vida} conteudo={conteudo} en={en} aoOperar={aoOperar} />}
+                    {viva && id !== 'pet' && <Juntos vida={vida} conteudo={conteudo} id={id} nome={en.nome} aoAgir={aoAgir} />}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
         {vida.vivo && vida.idade >= 18 && <Testamento vida={vida} conteudo={conteudo} aoOperar={aoOperar} />}
         <PlanejarFamilia vida={vida} conteudo={conteudo} aoOperar={aoOperar} />
         <div class="acoes">

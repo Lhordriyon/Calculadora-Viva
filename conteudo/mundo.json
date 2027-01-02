@@ -487,7 +487,7 @@
   "tracos": [
     {
       "id": "carinhoso",
-      "nome": { "m": "carinhoso", "f": "carinhosa" },
+      "nome": { "m": "carinhoso", "f": "carinhosa" }, "crianca": { "m": "vive pedindo colo", "f": "vive pedindo colo" },
       "ajuda": 1.6,
       "briga": 0.5,
       "vinculo": 10,
@@ -500,7 +500,7 @@
     },
     {
       "id": "generoso",
-      "nome": { "m": "generoso", "f": "generosa" },
+      "nome": { "m": "generoso", "f": "generosa" }, "crianca": { "m": "divide o lanche", "f": "divide o lanche" },
       "ajuda": 2.2,
       "briga": 0.7,
       "vinculo": 5,
@@ -513,7 +513,7 @@
     },
     {
       "id": "mao_fechada",
-      "nome": { "m": "mão de vaca", "f": "mão de vaca" },
+      "nome": { "m": "mão de vaca", "f": "mão de vaca" }, "crianca": { "m": "não empresta brinquedo", "f": "não empresta brinquedo" },
       "ajuda": 0.3,
       "briga": 1.1,
       "vinculo": -5,
@@ -526,7 +526,7 @@
     },
     {
       "id": "brigao",
-      "nome": { "m": "brigão", "f": "brigona" },
+      "nome": { "m": "brigão", "f": "brigona" }, "crianca": { "m": "birrento", "f": "birrenta" },
       "ajuda": 0.8,
       "briga": 2.5,
       "vinculo": -12,
@@ -539,7 +539,7 @@
     },
     {
       "id": "ausente",
-      "nome": { "m": "ausente", "f": "ausente" },
+      "nome": { "m": "ausente", "f": "ausente" }, "crianca": { "m": "vive no mundo da lua", "f": "vive no mundo da lua" },
       "porque": "sempre foi de sumir quando a coisa aperta",
       "ajuda": 0.4,
       "briga": 0.8,
@@ -553,7 +553,7 @@
     },
     {
       "id": "trabalhador",
-      "nome": { "m": "trabalhador", "f": "trabalhadora" },
+      "nome": { "m": "trabalhador", "f": "trabalhadora" }, "crianca": { "m": "não para quieto", "f": "não para quieta" },
       "ajuda": 1.1,
       "briga": 0.9,
       "vinculo": 0,
@@ -566,7 +566,7 @@
     },
     {
       "id": "gastador",
-      "nome": { "m": "gastador", "f": "gastadeira" },
+      "nome": { "m": "gastador", "f": "gastadeira" }, "crianca": { "m": "quer tudo o que vê na vitrine", "f": "quer tudo o que vê na vitrine" },
       "ajuda": 1,
       "briga": 1.2,
       "vinculo": 0,
@@ -579,7 +579,7 @@
     },
     {
       "id": "fragil",
-      "nome": { "m": "de saúde frágil", "f": "de saúde frágil" },
+      "nome": { "m": "de saúde frágil", "f": "de saúde frágil" }, "crianca": { "m": "de saúde frágil", "f": "de saúde frágil" },
       "porque": "mal dá conta da própria saúde",
       "ajuda": 1,
       "briga": 0.8,
@@ -593,7 +593,7 @@
     },
     {
       "id": "rigido",
-      "nome": { "m": "rígido", "f": "rígida" },
+      "nome": { "m": "rígido", "f": "rígida" }, "crianca": { "m": "gosta de cada coisa no lugar", "f": "gosta de cada coisa no lugar" },
       "ajuda": 0.9,
       "briga": 1.8,
       "vinculo": -6,
@@ -606,7 +606,7 @@
     },
     {
       "id": "piadista",
-      "nome": { "m": "piadista", "f": "piadista" },
+      "nome": { "m": "piadista", "f": "piadista" }, "crianca": { "m": "faz graça de tudo", "f": "faz graça de tudo" },
       "ajuda": 1,
       "briga": 0.6,
       "vinculo": 8,
@@ -619,7 +619,7 @@
     },
     {
       "id": "devoto",
-      "nome": { "m": "devoto", "f": "devota" },
+      "nome": { "m": "devoto", "f": "devota" }, "crianca": { "m": "acredita em tudo o que contam", "f": "acredita em tudo o que contam" },
       "ajuda": 1.3,
       "briga": 1,
       "vinculo": 4,
@@ -632,7 +632,7 @@
     },
     {
       "id": "ambicioso",
-      "nome": { "m": "ambicioso", "f": "ambiciosa" },
+      "nome": { "m": "ambicioso", "f": "ambiciosa" }, "crianca": { "m": "quer ser o primeiro da fila", "f": "quer ser a primeira da fila" },
       "porque": "só pensa no próximo passo",
       "ajuda": 0.9,
       "briga": 1.3,

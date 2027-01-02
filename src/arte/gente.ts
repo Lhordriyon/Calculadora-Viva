@@ -96,6 +96,8 @@ export interface Gesto {
   olha?: number;
   /** De costas: só o cabelo. */
   costas?: boolean;
+  /** De perto, a criança tem rosto de criança: olho grande e mais baixo, sobrancelha curta, boca pequena. Aos 3 ela tinha o rosto dos 25. */
+  miudo?: boolean;
   /** O que o rosto mostra neste instante, por cima do estado. */
   expr?: Expressao;
 }
@@ -168,7 +170,9 @@ export function retrato(a: Aparencia, g: Gesto = {}, fundo: number = VAZIO): Qua
   const f = faseDe(a.idade);
   const k = medidas(a.idade);
   const topo = CHAO - k.pernas - k.tronco - 17;
-  const x = pessoa(a, g).recorte(4 + (f === 6 ? 2 : 0), topo - 6, 32, 32);
+  // Quem é pequeno aparece mais embaixo no quadro: a cabeça sobe um pouco a cada fase, até os 12.
+  const baixo = a.idade < 3 ? 5 : a.idade < 6 ? 4 : a.idade < 9 ? 3 : a.idade < 12 ? 2 : 0;
+  const x = pessoa(a, f <= 1 ? { ...g, miudo: true } : g).recorte(4 + (f === 6 ? 2 : 0), topo - 6 - baixo, 32, 32);
   if (fundo === VAZIO) return x;
   const q = new Quadro(32, 32, fundo);
   q.colar(x, 0, 0);
@@ -410,7 +414,8 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   }
   if (g.costas) return deCostas(q, a, cx, y, meia, r, f, somb);
   const cabX = cx;
-  const oy = y + 8 + (g.olha ?? 0);
+  const miudo = g.miudo === true && !g.expr;
+  const oy = y + (miudo ? 9 : 8) + (g.olha ?? 0);
   const olho = OLHOS[a.olhos]!;
   const expr = g.expr;
   // Virado, o rosto anda para o lado e o olho de longe estreita.
@@ -424,6 +429,14 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
     const longe = l * vira >= 2 ? 1 : 0;
     if (expr && olhoDaExpressao(q, expr, ex - (l < 0 ? 1 : 0), oy, l, longe, olho, a.pele > 5 ? 0 : 1)) {
       // a expressão já desenhou o olho
+    } else if (miudo && !g.pisca) {
+      // Redondo e escuro, com o branco só no canto de fora e o brilho no alto: os dois olham para a frente.
+      const alto = cansado ? 1 : 0;
+      q.ret(ex - (l < 0 ? 1 : 0), oy + 2, 4, 2, 6);
+      q.ret(ex, oy + alto, 3, 5 - alto, a.pele > 5 ? 0 : 1);
+      // A íris só aparece quando é clara: escura, na linha de baixo, lia como olheira.
+      if (a.olhos >= 3) q.ret(ex, oy + 3, 3, 1, olho);
+      q.px(ex + 1, oy + 1 + alto, 6);
     } else if (g.pisca) {
       q.ret(ex - (l < 0 ? 1 : 0), oy + 2, 4, 1, a.pele > 5 ? 0 : 1);
     } else {
@@ -441,6 +454,7 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
     const cs = a.pele > 5 && sob !== undefined && sob > 11 ? 0 : sob!;
     const cai = !expr && (triste || cansado) ? 1 : 0;
     if (expr) sobrancelha(q, expr, ex - (l < 0 ? 1 : 0), oy, l, longe, cs);
+    else if (miudo) q.ret(ex, oy - 2, 2, 1, cs);
     else q.ret(ex - (l < 0 ? 1 : 0), oy - 2, 4, 1, cs);
     if (cai) { q.px(l < 0 ? ex - 1 : ex + 3, oy - 2, base); q.px(l < 0 ? ex - 1 : ex + 3, oy - 1, cs); }
     if (!a.mulher && f >= 3) q.ret(ex, oy - 3, 2, 1, cs);
@@ -455,7 +469,7 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   if (a.sardas) for (const [i, j] of [[-7, 4], [-5, 5], [-8, 5], [4, 4], [6, 5], [7, 4]] as const) q.px(cx + i, oy + j, somb);
   // o nariz
   const nh = [2, 3, 2, 3, 1][a.nariz % 5]!;
-  if (f === 0) q.px(cx, oy + 4, somb);
+  if (f === 0 || miudo) q.px(cx, oy + 4, somb);
   else { q.ret(cx, oy + 5 - nh, 1, nh, somb); q.ret(cx - (a.nariz % 2), oy + 5, 1 + (a.nariz % 3 === 0 ? 1 : 2), 1, somb); }
   // a boca
   const by = oy + 7;
@@ -464,6 +478,7 @@ function cabeca(q: Quadro, a: Aparencia, g: Gesto, cx: number, y: number, pele: 
   else if (g.fala) { q.ret(cx - 2, by, 5, 2, 15); q.ret(cx - 1, by, 3, 1, 6); }
   else if (contente) { q.ret(cx - 3, by, 7, 1, 15); q.ret(cx - 2, by + 1, 5, 1, 6); q.px(cx - 4, by - 1, 15); q.px(cx + 4, by - 1, 15); q.ret(cx - 1, by + 2, 3, 1, 15); }
   else if (triste || cansado) { q.ret(cx - 2, by, 5, 1, labio); q.px(cx - 3, by + 1, labio); q.px(cx + 3, by + 1, labio); }
+  else if (miudo) { q.ret(cx - 1, by - 1, 3, 1, labio); if (a.boca === 0) q.px(cx + 2, by - 2, labio); }
   else if (a.boca === 0) { q.ret(cx - 2, by, 5, 1, labio); q.px(cx + 3, by - 1, labio); }
   else if (a.boca === 1) { q.ret(cx - 2, by, 4, 1, labio); if (a.mulher) q.ret(cx - 1, by + 1, 3, 1, 17); }
   else { q.ret(cx - 2, by, 5, 1, labio); q.px(cx - 3, by - 1, labio); q.px(cx + 3, by - 1, labio); }

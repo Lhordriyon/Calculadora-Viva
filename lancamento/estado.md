@@ -6,8 +6,9 @@ Atualizado em 02/01/2027 (UTC). Tudo está só no ramo de trabalho. O jogo ofici
 
 | Pedido | Como está |
 |---|---|
-| Testes, auditoria, dinastias e régua da tela | Passaram na versão de agora: 1.553 testes, auditoria sem problema, 12 gerações sem quebra, régua em 70 de 70 |
-| 2.000 vidas, com os pesos antigos | Rodam no GitHub a cada envio ao ramo; o resultado entra aqui quando sair |
+| Testes, auditoria, dinastias e régua da tela | Passaram na versão de agora: 1.568 testes, auditoria sem problema, 12 gerações sem quebra, régua em 70 de 70 |
+| 2.000 vidas, com os pesos antigos | **Não passou** (versão `f88171b`). Uma meta falhou: 12 cenas da vida adulta não apareceram. As outras metas passaram. Ver "A prova de 2.000 vidas" |
+| App de teste 8 | Saiu, da versão `f88171b`, e passou no Android emulado. Ainda não tem os consertos da tela da família |
 | Telas novas em `infancia/` | Duas vidas inteiras, 277 cenas com as escolhas lado a lado (720 finais), 82 ações do ano |
 | Os pontos da lista das 9h36 | Conferidos na tela. Um por um em [`infancia/LEIA-ME.md`](infancia/LEIA-ME.md) |
 | Histórias só de texto | 116 ganharam desenho próprio (19 antes, 97 agora): a pergunta e os dois momentos de cada final. Folhas 46 a 70 de `infancia/tres-escolhas/` |
@@ -39,6 +40,27 @@ Os cinco pontos estão respondidos um a um em [`infancia/LEIA-ME.md`](infancia/L
 **A busca das cenas raras parou de segurar o resto.** A prova de 2.000 vidas demorava mais de duas horas porque a infância nova mudou todas as vidas, e as que estavam guardadas como prova de cena rara deixaram de chegar lá. Uma busca local trouxe vidas novas, e conferi todas no jogo de hoje: 99 das 105 cenas raras têm uma vida guardada que chega lá. Faltam `cara_de_comercial`, `idh_em_queda`, `naturalizacao`, `o_papel_que_ninguem_le`, `o_tijolo_solto` e `viralizou`, que a prova do GitHub procura. Nenhum peso mudou.
 
 **Os apps de teste 6 e 7 não saíram, por culpa do teste.** Os dois pararam no app publicado, antes de instalar o novo. A 6 eu expliquei pelo primeiro ano calmo (35% das vidas do app publicado), mas a 7 parou no mesmo ponto já com isso consertado: a explicação estava incompleta. No navegador, na mesma tela do emulador, o cartão do app publicado aparece em 80 vidas de 80, então o defeito parece ser de como o teste lê a tela do Android. Uma falha certa foi consertada: quando a leitura não saía, ele relia a tela anterior como se fosse a de agora. Se reprovar outra vez, agora ele mostra os textos que viu e a foto da tela. A versão seguinte é a 8.
+
+## A tela da família (02/01, depois do app de teste 8)
+
+Vieram quatro defeitos de uma foto do celular. A tela de agora está em [`infancia/familia.png`](infancia/familia.png).
+
+| Defeito | Causa | Conserto |
+|---|---|---|
+| A filha de 3 anos "lembra" de uma barraca e propõe sociedade | 30 e tantas cenas de visita aceitavam qualquer filho, até bebê ou quem mora na casa | Visita agora é de gente com 18 anos ou mais, que não mora com você. Ninguém lembra do que viveu antes dos 4. Num jogo já salvo, a lembrança errada some |
+| "Trabalhadora" aos 3 anos | O jeito da pessoa só tinha nome de adulto | Até os 13 tem nome de criança ("não para quieta"). Bebê ainda não mostra o dele, e quem tem menos de 5 não dá opinião sobre você |
+| Retrato de adulto na criança | O rosto era o mesmo dos 3 aos 25; só a roupa mudava | Até os 11, olho grande, boca pequena e cabeça mais baixa no quadro |
+| Colega dentro de "Família", "Agora não" antes da ação, "tempo com" em minúscula | A tela era uma lista só | Chama-se "Sua gente", separada em família, amizades, trabalho e quem passou. "Agora não" vem por último, e a ação começa com maiúscula |
+
+O teste `test/a-idade-de-quem-esta-na-cena.test.ts` barra a volta: toda cena nova com um filho precisa dizer a idade dele ou ser marcada como visita.
+
+## A prova de 2.000 vidas
+
+- **O que falhou:** 12 cenas adultas não apareceram nem na busca de 19 mil vidas. São quase todas notícias da cidade e do país: o rio do bairro, a quadra iluminada, a enchente na rua.
+- **Nenhuma é impossível.** Joguei 40 vidas para cada uma, e todas couberam em pelo menos uma. Elas perdem a vez no sorteio.
+- **A causa:** dos 18 aos 30 sobra lugar para uma notícia dessas a cada quatro vidas, e centenas disputam esse lugar. Na versão publicada é igual ou pior (0,26 por vida no ramo, 0,20 lá).
+- **O que fiz:** nada em peso nem em meta. O conserto é abrir lugar para essas notícias, e isso é trabalho dos 18 aos 30, que espera a infância passar.
+- **Enquanto isso, a prova do ramo deve continuar vermelha** por essa meta.
 
 ## Achado e consertado nesta rodada
 

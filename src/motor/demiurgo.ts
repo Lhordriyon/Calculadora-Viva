@@ -35,6 +35,8 @@ export function comporCenas(p: PecasDoDemiurgo): Storylet[] {
         ator: [...p.atores, ...(motivo.atores ?? [])],
         // Todas acontecem na sua casa, com a pessoa ali.
         perto: true,
+        // E a pessoa chega de fora: a filha de 3 anos propunha a barraca meio a meio, e a de 1 entrava com a chave.
+        visita: true,
         // O mesmo motivo com a mesma pessoa espera uns anos: a foto da casa não chega duas vezes seguidas com um pedido diferente.
         tema: `demiurgo_${motivo.id}`,
         idade: motivo.idade ?? p.idade,

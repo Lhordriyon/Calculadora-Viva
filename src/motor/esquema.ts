@@ -516,6 +516,8 @@ export const Storylet = z
      * dela. A que já estava marcada acontece numa visita, e o texto conta que a pessoa veio (mundo.json › visitas).
      */
     perto: z.literal(true).optional(),
+    /** Quem está na cena chega de outra casa, com vida própria (pede o quarto, a assinatura, a sociedade na barraca): não serve criança nem quem mora com quem joga. */
+    visita: z.literal(true).optional(),
     /** A iniciativa também vale para quem rompeu com quem joga (a doença, a cobrança, a tentativa de fazer as pazes). */
     comRompido: z.literal(true).optional(),
     /** A cena é na casa de quem joga (o sofá, o quintal, a campainha): quem foi para a casa de repouso já não a tem. */
@@ -869,6 +871,8 @@ export type TipoFamilia = z.infer<typeof TipoFamilia>;
 export const Traco = z.strictObject({
   id,
   nome: NomeGenero,
+  /** O mesmo jeito numa criança: aos 3 anos ninguém é "trabalhadora" nem "gastador". */
+  crianca: NomeGenero,
   /** Chance de ajudar quem joga numa crise. */
   ajuda: z.number().min(0),
   /** Chance de conflito. */

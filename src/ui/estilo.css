@@ -2188,6 +2188,16 @@ button {
   color: var(--texto-suave);
 }
 
+.grupo-de-gente {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--texto-suave);
+}
+
+.grupo-de-gente + .pessoas {
+  margin-top: 8px;
+}
+
 .pessoas {
   display: grid;
   gap: 10px;

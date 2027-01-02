@@ -1071,7 +1071,7 @@
     "ator": ["amor", "filho", "amigo"],
     "preferir": "-ator.saude",
     "idade": [18, 100],
-    "condicoes": { "ator.saude": { "max": 45 } },
+    "condicoes": { "ator.saude": { "max": 45 }, "ator.idade": { "min": 14 } },
     "texto": "{ator} anda abatid{ator:o|a}, emagreceu e jura que é só cansaço.",
     "resumo": "notou {ator.quem} doente",
     "escolhas": [

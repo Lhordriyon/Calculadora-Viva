@@ -8,6 +8,7 @@ import { fichasUsadas, nomeDoVerbo, type AcaoDisponivel } from '../motor/acoes.t
 import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import type { Verbo } from '../motor/constantes.ts';
+import { capitalizar } from '../motor/texto.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 import { aosAnos, anos, chipsDe, parentesco, voltaDe } from './formato.ts';
 import { COR_DO_VERBO, Icone, ICONE_DO_VERBO } from './Icones.tsx';
@@ -245,7 +246,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
                 }}
               >
                 <b>
-                  {o.rotulo}
+                  {capitalizar(o.rotulo)}
                   {o.novo && <span class="novo">novo</span>}
                 </b>
                 {o.dica && <small class="dica">{o.dica}</small>}

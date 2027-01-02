@@ -198,6 +198,13 @@ const PESO_DA_LEMBRANCA = 3;
 const LEMBRANCA_DA_ROTINA = 0.6;
 /** O que a família decidiu na primeira infância não é lembrança do que quem joga fez. */
 const IDADE_DA_LEMBRANCA = 5;
+/** Ninguém se lembra do que viveu antes disto: a filha de 3 anos "lembrava" do que aconteceu quando tinha 1. */
+const PRIMEIRA_LEMBRANCA = 4;
+/** O que esta pessoa não tem como lembrar: era bebê, ou (nos saves de antes) era criança numa cena de gente grande. */
+function naoLembra(en: Entidade | undefined, h: Entrada): boolean {
+  const anos = en?.nascimento === undefined ? Infinity : h.ano - en.nascimento;
+  return anos < PRIMEIRA_LEMBRANCA || (anos < 18 && h.ref?.startsWith('demiurgo_') === true);
+}
 
 /** A melhor e a pior coisa que quem joga fez com a pessoa (a mais recente desempata). */
 export function lembrancasDe(e: EstadoVida, id: string): { boa?: Lembranca; ruim?: Lembranca } {
@@ -218,7 +225,7 @@ function lembrancas(e: EstadoVida, id: string): Lembranca[] {
   const intervalos = en && chaveDaPessoa(e, id, en) !== id ? intervalosDe(e, en.pessoa!) : null;
   for (const h of e.historico) {
     const texto = feitoPorQuemJoga(h);
-    if (!texto || h.idade < IDADE_DA_LEMBRANCA) continue;
+    if (!texto || h.idade < IDADE_DA_LEMBRANCA || naoLembra(en, h)) continue;
     let peso = 0;
     if (intervalos) {
       for (const x of intervalos) if (h.id >= x.de && h.id < x.ate) peso += pesoNaRelacao(h, x.papel);

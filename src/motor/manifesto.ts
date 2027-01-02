@@ -896,8 +896,9 @@ export const ETAPAS_DO_ANO = [
     nome: 'o trabalho de quem joga: salário e demissão',
     // Quem tem cargo (mandato, coroa, Regime) vive do cargo: nem o setor nem a demissão o alcançam.
     // Quem tem fortuna perde o emprego sem perder o sustento: a história é outra (o patrimônio).
+    // O que o chefe lembra de você pede a idade dele: ninguém lembra do que viveu no berço (relacoes.ts › naoLembra).
     // O chefe magoado demite mais fácil.
-    le: ['eu.clt', 'eu.nivel', ...PAIS_DE_LA, ...TERRA_AQUI, 'eu.custo', 'eu.nome_no_oficio', 'eu.carreira', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
+    le: ['pessoa.nascimento', 'eu.clt', 'eu.nivel', ...PAIS_DE_LA, ...TERRA_AQUI, 'eu.custo', 'eu.nome_no_oficio', 'eu.carreira', 'eu.mora_fora', 'eu.papeis_em_dia', 'eu.jurou_la', 'lugar.exterior', ...MERCADOS, ...NOMES_DOS_MERCADOS, 'ano.fase', ...PATRIMONIO, 'eu.renda', 'eu.setor', 'eu.servidor', 'eu.aposentado', 'eu.salario_em_dolar', 'eu.empreendedor', 'eu.socio', 'eu.herdeiro_negocio', 'eu.cargo', 'lugar.desemprego', 'pessoa.vinculo', 'pessoa.magoa', 'pessoa.vivo', ...FASE,
       // O salário anda com o que cada pessoa do país produz (a tendência sem a gente a mais: pais.ts › tendenciaDe).
       'pais.pib', 'pais.populacao', 'pais.renda_potencial', 'pais.saude', 'pais.pobreza'],
     escreve: ['eu.custo', 'eu.renda', 'agenda'],

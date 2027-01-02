@@ -184,7 +184,7 @@
     "ator": ["mae", "pai", "avo", "irmao", "amigo", "filho", "amor"],
     "idade": [12, 100],
     "tensao": 2,
-    "condicoes": { "marcas": ["projeto_reparar_relacao", "ator.projeto_reparar_relacao"] },
+    "condicoes": { "marcas": ["projeto_reparar_relacao", "ator.projeto_reparar_relacao"], "ator.idade": { "min": 12 } },
     "texto": "{ator} ligou do nada, numa terça. Disse que andava pensando em vocês, e ficou um silêncio do tamanho de um ano.",
     "resumo": "recebeu uma ligação de {ator.quem}, que andava pensando em vocês",
     "escolhas": [
