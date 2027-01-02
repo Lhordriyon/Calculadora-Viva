@@ -16,11 +16,13 @@ describe('a cena que não apareceu', () => {
     expect(r!.idade).toBeGreaterThanOrEqual(18);
   }, 180_000);
 
-  it('a história da infância que só tem texto chega a quem já leu as desenhadas', () => {
-    // Ela esperava atrás de um desenho relido, para sempre: o título de eleitor não vinha em nenhuma de 2.000 vidas.
-    const r = procurar(c, { alvo: 'titulo_eleitor', semente: 7, estrategia: 'primeira', ano: 2026 }) ?? procurar(c, { alvo: 'titulo_eleitor', semente: 8, estrategia: 'cautelosa', ano: 2026 });
+  it('a história da infância que ganhou desenho entra na fila e é achada: o título de eleitor', () => {
+    // Enquanto era só texto, ela esperava atrás das desenhadas e não vinha em nenhuma de 2.000 vidas (ver decisoes.md, 02/01/2027).
+    expect(c.porId.get('titulo_eleitor')!.encenada).toBe(true);
+    let r: ReturnType<typeof procurar> = null;
+    for (const semente of [3, 1, 5]) r ??= procurar(c, { alvo: 'titulo_eleitor', semente, estrategia: 'cautelosa', ano: 2026 });
     expect(r).not.toBeNull();
-    expect(r!.geracao).toBeGreaterThan(1);
+    expect(r!.idade).toBeLessThan(18);
   }, 180_000);
 
   it('a impossível não é achada: sem cena que leve a ela, nenhuma vida chega', () => {

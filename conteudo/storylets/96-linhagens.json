@@ -164,6 +164,7 @@
   },
   {
     "id": "internato_real",
+    "encenada": true,
     "peso": 80,
     "ator": ["mae", "pai"],
     "idade": [11, 15],
@@ -441,6 +442,7 @@
   },
   {
     "id": "infancia_no_palacio",
+    "encenada": true,
     "peso": 73,
     "ator": ["mae", "pai"],
     "idade": [4, 10],
@@ -677,7 +679,7 @@
     ]
   },
   {
-    "id": "set_de_gravacao", "peso": 2.3,
+    "id": "set_de_gravacao", "encenada": true, "peso": 2.3,
     "ator": ["mae", "pai"],
     "idade": [5, 11],
     "condicoes": { "marcas": ["filho_de_famoso", "ator.famoso"] },
@@ -754,6 +756,7 @@
   },
   {
     "id": "bola_autografada",
+    "encenada": true,
     "peso": 33,
     "ator": ["mae", "pai"],
     "idade": [5, 9],
@@ -780,7 +783,7 @@
     ]
   },
   {
-    "id": "peneira_do_sobrenome", "peso": 37,
+    "id": "peneira_do_sobrenome", "encenada": true, "peso": 37,
     "idade": [13, 17],
     "condicoes": { "marcas": ["filho_de_craque"] },
     "texto": "Peneira no clube grande. O olheiro reconhece o seu sobrenome e sorri: \"a vaga é sua se você quiser\". No campo, quarenta meninos esperam a vez.",
@@ -811,6 +814,7 @@
   },
   {
     "id": "foto_de_campanha",
+    "encenada": true,
     "peso": 27,
     "ator": ["mae", "pai"],
     "idade": [8, 15],
@@ -894,7 +898,7 @@
     ]
   },
   {
-    "id": "trator_aos_dez", "peso": 1.7,
+    "id": "trator_aos_dez", "encenada": true, "peso": 1.7,
     "ator": ["mae", "pai"],
     "idade": [8, 13],
     "condicoes": { "marcas": ["filho_do_agro", "ator.fazendeiro"] },
@@ -952,6 +956,7 @@
   },
   {
     "id": "picadeiro",
+    "encenada": true,
     "peso": 27,
     "ator": ["mae", "pai"],
     "idade": [5, 10],
@@ -979,6 +984,7 @@
   },
   {
     "id": "circo_vai_embora",
+    "encenada": true,
     "peso": 37,
     "idade": [13, 17],
     "condicoes": { "marcas": ["filho_do_circo"] },
@@ -1005,6 +1011,7 @@
   },
   {
     "id": "tradutor_da_familia",
+    "encenada": true,
     "peso": 23,
     "ator": ["mae", "pai"],
     "idade": [6, 11],
@@ -1057,7 +1064,7 @@
     ]
   },
   {
-    "id": "mais_uma_mudanca", "peso": 1.8,
+    "id": "mais_uma_mudanca", "encenada": true, "peso": 1.8,
     "ator": ["mae", "pai"],
     "idade": [6, 13],
     "condicoes": { "marcas": ["filho_de_militar", "ator.militar_da_familia"] },
@@ -1084,6 +1091,7 @@
   },
   {
     "id": "escola_militar",
+    "encenada": true,
     "idade": [16, 18],
     "condicoes": { "marcas": ["filho_de_militar"] },
     "texto": "A família espera que você preste a escola militar, \"como todo mundo nesta casa\". Seu professor de física acha que você deveria fazer engenharia.",

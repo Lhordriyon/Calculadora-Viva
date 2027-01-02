@@ -258,6 +258,7 @@
   },
   {
     "id": "aniversario_de_gemeos",
+    "encenada": true,
     "peso": 13,
     "ator": ["irmao"],
     "idade": [5, 16],
@@ -394,6 +395,7 @@
   },
   {
     "id": "casamento_do_irmao",
+    "encenada": true,
     "soNova": true,
     "onde": "qualquer",
     "ator": ["irmao"],
@@ -447,6 +449,7 @@
   },
   {
     "id": "padrinho_do_sobrinho",
+    "encenada": true,
     "soNova": true,
     "onde": "qualquer",
     "ator": ["irmao"],

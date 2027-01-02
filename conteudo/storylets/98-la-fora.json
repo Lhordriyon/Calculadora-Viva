@@ -189,6 +189,7 @@
   },
   {
     "id": "crise_la_fora",
+    "encenada": true,
     "idade": [16, 90],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.crise"] },

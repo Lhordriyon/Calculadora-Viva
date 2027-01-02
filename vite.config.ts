@@ -35,6 +35,7 @@ export default defineConfig({
               test: new RegExp(`[\\\\/]conteudo[\\\\/]storylets[\\\\/](${comeco})`),
             })),
             // Os desenhos também: com as cenas da infância, o arquivo principal passou dos 2 MiB.
+            { name: 'arte-historias', test: /[\\/]src[\\/]arte[\\/]encena[\\/](novas|depois)/ },
             { name: 'arte', test: /[\\/]src[\\/]arte[\\/]/ },
           ],
         },

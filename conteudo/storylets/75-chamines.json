@@ -1,6 +1,7 @@
 [
   {
     "id": "a_cartilha",
+    "encenada": true,
     "idade": [6, 8],
     "epoca": [1940, 1961],
     "marco": true,
@@ -35,6 +36,7 @@
   },
   {
     "id": "a_luz_chegou",
+    "encenada": true,
     "peso": 7,
     "idade": [5, 15],
     "epoca": [1944, 1966],
@@ -69,6 +71,7 @@
   },
   {
     "id": "a_janela_do_radio",
+    "encenada": true,
     "peso": 7,
     "idade": [6, 13],
     "epoca": [1942, 1957],
@@ -95,6 +98,7 @@
   },
   {
     "id": "a_gotinha_na_praca",
+    "encenada": true,
     "peso": 7,
     "idade": [3, 10],
     "epoca": [1961, 1985],
@@ -121,6 +125,7 @@
   },
   {
     "id": "a_primeira_televisao",
+    "encenada": true,
     "peso": 7,
     "idade": [8, 60],
     "epoca": [1951, 1970],
@@ -157,6 +162,7 @@
   },
   {
     "id": "o_apito_da_fabrica",
+    "encenada": true,
     "idade": [16, 24],
     "epoca": [1950, 1989],
     "marco": true,
@@ -226,6 +232,7 @@
   },
   {
     "id": "o_vestibular",
+    "encenada": true,
     "idade": [17, 18],
     "epoca": [1950, 2009],
     "marco": true,

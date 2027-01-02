@@ -431,6 +431,7 @@
   },
   {
     "id": "a_hora_da_visita",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true, "vence": 0,
     "repetivel": true,
@@ -488,6 +489,7 @@
   },
   {
     "id": "quem_cria_voce_agora",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": { "idade": { "max": 17 }, "semMarcas": ["casa_nova"] },
     "tensao": 3,

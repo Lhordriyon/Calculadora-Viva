@@ -12,13 +12,24 @@ import { DEPOIS3 } from './depois3.ts';
 import { DEPOIS4 } from './depois4.ts';
 import { DEPOIS6 } from './depois6.ts';
 import { DEPOIS7 } from './depois7.ts';
-import { DEPOIS8 } from './sodotexto.ts';
+import { NOVAS0 } from './novas0.ts';
+import { NOVAS1 } from './novas1.ts';
+import { NOVAS2 } from './novas2.ts';
+import { NOVAS3 } from './novas3.ts';
+import { NOVAS4 } from './novas4.ts';
+import { NOVAS5 } from './novas5.ts';
+import { NOVAS6 } from './novas6.ts';
+import { NOVAS7 } from './novas7.ts';
+import { NOVAS8 } from './novas8.ts';
+import { NOVAS9 } from './novas9.ts';
+import { NOVAS10 } from './novas10.ts';
+import { DEPOIS8, depoisDe } from './sodotexto.ts';
 import { DEPOIS5 } from './voltaram.ts';
 import type { Passo } from './kit.ts';
 import type { Cenario } from './pecas.ts';
 
 const DEPOIS: Record<string, Record<string, Passo>> = {};
-for (const parte of [DEPOIS1, DEPOIS2, DEPOIS3, DEPOIS4, DEPOIS5, DEPOIS6, DEPOIS7, DEPOIS8]) for (const [id, finais] of Object.entries(parte)) DEPOIS[id] = { ...DEPOIS[id], ...finais };
+for (const parte of [DEPOIS1, DEPOIS2, DEPOIS3, DEPOIS4, DEPOIS5, DEPOIS6, DEPOIS7, DEPOIS8, ...[NOVAS0, NOVAS1, NOVAS2, NOVAS3, NOVAS4, NOVAS5, NOVAS6, NOVAS7, NOVAS8, NOVAS9, NOVAS10].map(depoisDe)]) for (const [id, finais] of Object.entries(parte)) DEPOIS[id] = { ...DEPOIS[id], ...finais };
 /** Quatro segundos e pouco do ato, e a página vira em meio segundo. */
 export const VIRA = 34;
 const VIRADA = 5;

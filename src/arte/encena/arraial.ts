@@ -11,7 +11,7 @@ import { balanco } from './pecas.ts';
 type Comida = 'canjica' | 'pamonha' | 'milho' | 'bolo';
 const comidaDe = (c: Palco): Comida => (tem(c.e, /canjica/) ? 'canjica' : tem(c.e, /pamonha/) ? 'pamonha' : tem(c.e, /bolo/) ? 'bolo' : 'milho');
 /** A comida na mão ou no balcão; `acabou` é o que sobra dela. */
-function comida(q: Quadro, x: number, y: number, o: Comida, acabou = false): void {
+export function comida(q: Quadro, x: number, y: number, o: Comida, acabou = false): void {
   if (o === 'canjica') objeto(q, x - 7, y - 5, 14, 9, (b) => { b.ret(0, 2, 14, 3, 16); b.ret(2, 5, 10, 3, 16); b.ret(4, 8, 6, 1, 15); if (!acabou) { b.ret(1, 0, 12, 3, 20); b.px(4, 1, 10); b.px(8, 0, 10); b.px(10, 1, 10); } });
   else if (o === 'pamonha') objeto(q, x - 6, y - 8, 12, 14, (b) => { b.ret(1, 5, 10, 9, 23); b.ret(3, 6, 1, 8, 24); b.ret(7, 6, 1, 8, 24); if (acabou) { b.linha(1, 5, 0, 1, 23); b.linha(10, 5, 11, 1, 23); } else { b.ret(2, 1, 8, 5, 19); b.ret(3, 0, 6, 1, 20); } });
   else if (o === 'milho') objeto(q, x - 3, y - 14, 7, 20, (b) => { b.ret(1, 0, 5, 14, acabou ? 10 : 19); if (!acabou) for (let i = 1; i < 14; i += 2) { b.px(2, i, 20); b.px(4, i + 1 > 13 ? i : i + 1, 18); } b.ret(0, 12, 7, 4, 23); b.ret(3, 16, 1, 4, 11); });
@@ -34,7 +34,7 @@ export const comendoNoArraial: Passo = (c) => {
   const j = em(c, 'eu', 78, [[-30, 50], [40, 152 + balanco(c.t, 1) * 8]], 'riso', eu, { roupa: 'roca', vira: 2 });
   comida(c.q, j.maos[1][0] + 2, j.maos[1][1] + 2, o); if (c.t % 24 > 10) fala(c, 84, 66, grito, 16);
 };
-const sanfoneiro = (c: Palco, x: number, y: number, frase: string, sono = false): void => { const s = em(c, 'sanfoneiro do arraial/55/m/roca', x, [[-50, 84], [50, -84]], sono ? 'sono' : 'riso', frase, { y, ...(sono ? { tronco: 8 } : {}) }); const a = 24 + Math.round(Math.sin(c.t / (sono ? 9 : 3)) * 5); objeto(c.q, Math.round(s.cabeca[0] - a / 2), s.maos[0][1] - 9, a, 17, (b) => { b.ret(0, 0, a, 17, 16); for (let i = 5; i < a - 5; i += 2) b.ret(i, 1, 1, 15, 6); b.ret(1, 2, 3, 13, 6); }); };
+export const sanfoneiro = (c: Palco, x: number, y: number, frase: string, sono = false): void => { const s = em(c, 'sanfoneiro do arraial/55/m/roca', x, [[-50, 84], [50, -84]], sono ? 'sono' : 'riso', frase, { y, ...(sono ? { tronco: 8 } : {}) }); const a = 24 + Math.round(Math.sin(c.t / (sono ? 9 : 3)) * 5); objeto(c.q, Math.round(s.cabeca[0] - a / 2), s.maos[0][1] - 9, a, 17, (b) => { b.ret(0, 0, a, 17, 16); for (let i = 5; i < a - 5; i += 2) b.ret(i, 1, 1, 15, 6); b.ret(1, 2, 3, 13, 6); }); };
 /** Como a noite acabou: na quadrilha, no forró ou de manhã. */
 export const fimDoArraial: Passo = (c) => {
   const { q, t, e } = c;

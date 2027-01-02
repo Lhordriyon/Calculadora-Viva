@@ -21,7 +21,18 @@ import { aCoroaPergunta } from './encena/coroa.ts';
 import { esquinaParaAlugar } from './encena/esquina.ts';
 import { ladeira } from './encena/ladeira.ts';
 import { VOLTARAM } from './encena/voltaram.ts';
-import { SO_DO_TEXTO } from './encena/sodotexto.ts';
+import { NOVAS0 } from './encena/novas0.ts';
+import { NOVAS1 } from './encena/novas1.ts';
+import { NOVAS2 } from './encena/novas2.ts';
+import { NOVAS3 } from './encena/novas3.ts';
+import { NOVAS4 } from './encena/novas4.ts';
+import { NOVAS5 } from './encena/novas5.ts';
+import { NOVAS6 } from './encena/novas6.ts';
+import { NOVAS7 } from './encena/novas7.ts';
+import { NOVAS8 } from './encena/novas8.ts';
+import { NOVAS9 } from './encena/novas9.ts';
+import { NOVAS10 } from './encena/novas10.ts';
+import { cenasDe, SO_DO_TEXTO } from './encena/sodotexto.ts';
 import { primeiroComicio } from './encena/show.ts';
 import { birra } from './encena/mercado.ts';
 import { bilheteNoTenis, crachaNaCarteira, poteDeBrigadeiro, tercaEmCasa } from './encena/terca.ts';
@@ -41,6 +52,14 @@ import { ATOS } from './encena/atos2.ts';
 export const CENARIOS: Readonly<Record<string, Cenario>> = {
   ...VOLTARAM,
   ...SO_DO_TEXTO,
+  ...cenasDe(NOVAS0),
+  ...cenasDe(NOVAS1),
+  ...cenasDe(NOVAS2),
+  ...cenasDe(NOVAS3),
+  ...cenasDe(NOVAS4),
+  ...cenasDe(NOVAS5),
+  ...cenasDe(NOVAS6),
+  ...cenasDe(NOVAS7), ...cenasDe(NOVAS8), ...cenasDe(NOVAS9), ...cenasDe(NOVAS10),
   etiqueta_real: etiquetaReal, o_garfo_do_jantar: garfoDoJantar, o_gol_do_muro: golDoMuro, o_carro_na_porta: carroNaPorta, o_motorista_sem_quepe: motoristaSemQuepe, a_greve_do_onibus: greveDoOnibus,
   vacina_no_posto: vacina,
   o_prato_da_vizinha: oPratoDaVizinha, o_risco_no_batente: oRiscoNoBatente, a_ficha_da_biblioteca: aFichaDaBiblioteca, os_gibis_do_primo: osGibisDoPrimo,

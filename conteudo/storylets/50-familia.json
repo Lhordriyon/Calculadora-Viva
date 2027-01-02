@@ -474,6 +474,7 @@
   },
   {
     "id": "cobranca_de_notas",
+    "encenada": true,
     "tipo": "npc",
     "ator": ["mae", "pai"],
     "idade": [9, 18],
@@ -576,6 +577,7 @@
   },
   {
     "id": "convite_igreja",
+    "encenada": true,
     "perto": true,
     "tipo": "npc",
     "ator": ["mae", "pai", "avo"],
@@ -880,7 +882,7 @@
     }
   },
   {
-    "id": "amigo_lembra_zoeira", "peso": 48,
+    "id": "amigo_lembra_zoeira", "encenada": true, "peso": 48,
     "tipo": "npc",
     "ator": ["amigo"],
     "idade": [15, 40],

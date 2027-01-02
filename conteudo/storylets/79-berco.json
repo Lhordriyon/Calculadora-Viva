@@ -189,6 +189,7 @@
   },
   {
     "id": "a_certidao_na_gaveta",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1878,
@@ -289,6 +290,7 @@
   },
   {
     "id": "menos_ovo_que_prato",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1872,
@@ -351,6 +353,7 @@
   },
   {
     "id": "quem_manda_e_quem_criou",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1872,
@@ -555,6 +558,7 @@
   },
   {
     "id": "o_soro_da_colherinha",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1981,

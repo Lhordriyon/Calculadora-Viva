@@ -32,10 +32,11 @@ A infância foi refeita cena por cena: você vê o que fez, e o que fez volta an
 - **A idade se vê no corpo.** Bebê, criança, pré-adolescente e jovem têm altura, proporção e roupa próprias. O short do uniforme vira calça aos 12. E quem está de costas tem cabelo, não capacete.
 - **O aperto da família aparece no número.** Se alguém perde o emprego, o dinheiro da família desce no mesmo ano. A casa não conta como dinheiro para gastar.
 - **Cada história no lugar dela.** O show é num estádio, com chuva. O comício é na feira, em cima do caixote. O pai motorista trabalha no ônibus, e o pai pedreiro, na obra.
+- **Mais 97 histórias têm desenho.** As raras também: o circo que chega à cidade, a cheia do rio, a rua inteira na sala da primeira televisão, a laranja levada na hora da visita.
 - **A tela do ano conta mais.** De cinco a sete linhas de história, onde cabiam três.
 - **A casa combina com o dinheiro.** Se a família aperta, dois homens levam a televisão, e você escolhe o que fazer com o quadrado vazio na parede. Se o dinheiro volta, ela volta.
 
-**O que não chegou:** dos 18 em diante, nada mudou. As histórias da infância que são só texto continuam sem desenho, e muitas delas não voltam. Quem repete a mesma ação todo ano começa pelo mesmo desenho.
+**O que não chegou:** dos 18 em diante, nada mudou. Antes dos 18, ainda há histórias raras sem desenho: as da faculdade aos 17 e as de quem já trabalha como jogador, ator ou modelo. Quem repete a mesma ação todo ano começa pelo mesmo desenho.
 
 **Para jogar no celular:** [o app de teste](https://github.com/Lhordriyon/Calculadora-Viva/releases/download/teste/Trajetoria-Teste.apk) instala ao lado do jogo, começa vazio e não toca na sua vida salva.
 

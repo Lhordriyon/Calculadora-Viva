@@ -8,8 +8,9 @@ Tirado do jogo rodando no navegador, em 360 × 780 com a letra do sistema em 1,4
 |---|---|
 | `vida-comum/` | Uma vida de família comum, em Porto Velho, do nascimento aos 18: 108 telas numeradas, na ordem |
 | `vida-de-princesa/` | Uma vida que nasce no Palácio, em Feira de Santana, do nascimento aos 18: 99 telas, na ordem |
-| `tres-escolhas/` | As 180 cenas que podem vir antes dos 18 ou que voltam de uma escolha dessa idade: a pergunta e, ao lado, o que acontece em **cada** escolha, inclusive quando dá errado (471 finais, com os dois momentos de cada um). `indice.txt` diz em que folha está cada uma |
+| `tres-escolhas/` | As 277 cenas que podem vir antes dos 18 ou que voltam de uma escolha dessa idade: a pergunta e, ao lado, o que acontece em **cada** escolha, inclusive quando dá errado (720 finais, com os dois momentos de cada um; as folhas 46 a 70 são as 97 histórias desenhadas por último). `indice.txt` diz em que folha está cada uma |
 | `acoes-do-ano/` | As 82 ações do ano que começam antes dos 18, uma vez para cada desenho diferente (353): à esquerda o que se fez, à direita o que veio depois |
+| `raras-no-jogo-1.png` e `-2.png` | Doze das 97 histórias desenhadas por último, abertas dentro do jogo: a pergunta e os dois momentos da primeira escolha. São as doze primeiras que apareceram em infâncias jogadas por programa |
 | `tres-cenas.png` | As três primeiras cenas, as que foram aprovadas |
 
 Nenhuma tela foi escolhida por ser boa. Cada escolha aparece em duas telas seguidas: o primeiro e o segundo momento. Ficou fora só a lista de ações aberta, que repete a tela do ano logo antes dela. As escolhas destas duas vidas foram sorteadas, e por isso uma ação pode se repetir.
@@ -20,7 +21,7 @@ Em `tres-escolhas/` e `acoes-do-ano/` a câmera não é a do jogo, e alguém da 
 
 1. **O dinheiro da família.** Feito. Quem perde o emprego derruba a renda da casa no mesmo ano, e ela volta quando o emprego volta. Quem larga o emprego para criar a criança também: a casa vive do que guardou e, quando acaba, a mãe volta ao trabalho com o salário que tinha. Na vida comum daqui dá para ver: R$ 7 mil por mês, R$ 4,9 mil quando o pai perde o emprego, R$ 2,1 mil quando a mãe também perde, e R$ 6,9 mil quando eles voltam a trabalhar. Quem nasce no Palácio não recebe bico nem concurso aos 18.
 2. **Lugar errado.** Feito. O show é no estádio, o comício é na feira, o trabalho do pai é o da profissão dele, e o passeio no mercado tem banca, queijo e quem venda. Depois, cada frase que o jogo pode sortear foi posta ao lado do desenho dela, na pergunta, na resposta e na ação do ano, e cerca de cinquenta não batiam: a fila da padaria era uma repartição, o luto de um ano atrás era um velório, o violão do armário estava num bar. Todas corrigidas.
-3. **O segundo momento.** Feito em todos os 471 finais e nas 82 ações do ano que começam antes dos 18.
+3. **O segundo momento.** Feito em todos os 720 finais e nas 82 ações do ano que começam antes dos 18.
 4. **Repetição.** Feito no desenho: o passeio com alguém, o presente, o primeiro encontro, o gibi, as perguntas e a conversa com o amigo mudam conforme o texto sorteado. Quem escolhe a mesma ação todo ano ainda repete: uns têm um desenho só.
 5. **Detalhes.** Feito: óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa. Nesta rodada, também dois sóis no mesmo céu, duas luas, placa cortada na tela alta, pipa em cima da janela e a princesa que "morava em quitinete".
 6. **As 18 escolhas que não voltavam.** Feito, com dezesseis cenas novas. Toda escolha encenada que se abre antes dos 15 deixa marca à vista ou abre uma história antes dos 18. A exceção é a cápsula do tempo, que só volta depois, de propósito.
@@ -28,7 +29,7 @@ Em `tres-escolhas/` e `acoes-do-ano/` a câmera não é a do jogo, e alguém da 
 ## O que ficou de fora
 
 - Dos 18 em diante, só dois consertos: o salário errado de seis escolhas, e a briga de bar, a tatuagem e o karaokê, que agora começam aos 18.
-- Cerca de 60 histórias só da infância continuam sem desenho próprio. Juntas, são perto de 3 em cada 100 cenas: pedem uma cidade, uma família ou uma época rara, ou só entram depois que as desenhadas daquela idade já foram lidas no aparelho. O primeiro beijo e o cigarro eletrônico na festa ficam sem desenho de propósito.
+- 101 histórias que podem começar antes dos 18 continuam só com texto. Quase todas são de adulto e raríssimas nessa idade: a faculdade aos 17, a carreira de ator ou de jogador, morar em outro país. Em 8.391 cenas vividas antes dos 18, em todas as épocas, três ficaram sem desenho.
 - Arte de fora: nenhuma, por ordem.
 
 ## A leitura: o que ainda está feio, confuso ou repetido

@@ -20,6 +20,8 @@ function naVespera(semente = 5): { e: EstadoVida; entrou: number } {
   }
   const eu = e.entidades['eu']!;
   for (const q of ['servidor', 'aposentado', 'cursando', 'empreendedor', 'concurseiro']) delete eu.q[q];
+  // A vida desta semente pode já ter escolhido a enfermagem: aqui a seleção é a que o teste conta.
+  delete eu.t['carreira'];
   const reg: Mudanca[] = [];
   const h = novaEntrada(e, { tipo: 'regra', causa: 'regra', ref: 'carreira:candidatar', texto: 'Virou enfermeira.', resumo: 'virou enfermeira' });
   definirTexto(e, reg, 'eu', 'carreira', 'enfermeiro');

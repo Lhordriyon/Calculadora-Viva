@@ -352,6 +352,7 @@
   },
   {
     "id": "biblioteca_fechada",
+    "encenada": true,
     "idade": [
       8,
       70

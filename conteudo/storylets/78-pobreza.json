@@ -750,6 +750,7 @@
   },
   {
     "id": "a_vela_de_proposito",
+    "encenada": true,
     "perto": true,
     "onde": "qualquer",
     "apenasAgendado": true,

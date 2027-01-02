@@ -619,6 +619,7 @@
   },
   {
     "id": "a_resposta_atrasada",
+    "encenada": true,
     "onde": "qualquer",
     "cobra": "calado",
     "idade": [
@@ -732,6 +733,7 @@
   },
   {
     "id": "na_cara_ou_nao_e",
+    "encenada": true,
     "onde": "qualquer",
     "cobra": "firme",
     "idade": [

@@ -11,10 +11,11 @@ import { balanco, coracao, gota, grito, type Cenario } from './pecas.ts';
 
 type C = Parameters<Passo>[0];
 type Par = readonly [Passo, Passo];
-interface Historia { antes: Passo; fins: Readonly<Record<string, Par>> }
+/** Uma história inteira: a pergunta, e em cada final o ato e o que veio dele. A chave do final é o número da escolha, com `x` quando deu errado. */
+export interface Historia { antes: Passo; fins: Readonly<Record<string, Par>> }
 
 const noSofa = (c: C, x: number, w: number): void => { casa(c, 0); sofaNu(c, x, w); };
-const bandeirinhas = (c: C, y: number, cores: readonly number[] = [23, 19, 26]): void => { c.q.ret(0, y, 200, 1, 5); for (let i = 0; i < 17; i++) for (let j = 0; j < 6; j++) c.q.ret(3 + i * 12 + (j >> 1), y + 1 + j, 7 - (j >> 1) * 2, 1, cores[i % cores.length]!); };
+export const bandeirinhas = (c: C, y: number, cores: readonly number[] = [23, 19, 26]): void => { c.q.ret(0, y, 200, 1, 5); for (let i = 0; i < 17; i++) for (let j = 0; j < 6; j++) c.q.ret(3 + i * 12 + (j >> 1), y + 1 + j, 7 - (j >> 1) * 2, 1, cores[i % cores.length]!); };
 const tv = (c: C, x: number, dentro: (o: Quadro) => void): void => { objeto(c.q, x, 92, 42, 30, (o) => { o.ret(0, 0, 42, 30, 1); o.ret(2, 2, 38, 25, 23); dentro(o); }); objeto(c.q, x - 4, 122, 50, 24, (o) => { o.ret(0, 0, 50, 24, 11); o.ret(0, 0, 50, 3, 10); o.ret(24, 4, 2, 18, 13); }); };
 const vela = (q: Quadro, x: number, y: number, t: number): void => { for (let d = -11; d <= 11; d++) { const w = Math.round(Math.sqrt(121 - d * d)); q.trama(x + 2 - w, y - 4 + d, w * 2, 1, 19, 2); } objeto(q, x, y, 4, 9, (o) => o.ret(0, 0, 4, 9, 20)); q.ret(x + 1, y - 4 - (t % 6 < 3 ? 1 : 0), 2, 4, 19); q.px(x + 1, y - 1, 18); };
 const figurinha = (q: Quadro, x: number, y: number, brilha: boolean, t = 0): void => { objeto(q, Math.round(x) - 5, Math.round(y) - 7, 11, 14, (o) => { o.ret(0, 0, 11, 14, brilha ? 19 : 6); o.ret(1, 1, 9, 9, brilha ? 20 : 27); o.elipse(5, 5, 2, 2, 9); o.ret(3, 8, 5, 2, brilha ? 16 : 23); o.ret(2, 11, 7, 1, 3); }); if (brilha && t % 12 < 7) { q.ret(Math.round(x) + 7, Math.round(y) - 12, 1, 5, 6); q.ret(Math.round(x) + 5, Math.round(y) - 10, 5, 1, 6); } };
@@ -275,7 +276,9 @@ const H: Record<string, Historia> = {
 };
 
 const fimDe = (h: Historia, escolha: number, certo: boolean): string => { const k = `${escolha}${certo ? '' : 'x'}`; return h.fins[k] ? k : `${escolha}`; };
-/** A pergunta e o ato. */
-export const SO_DO_TEXTO: Record<string, Cenario> = Object.fromEntries(Object.entries(H).map(([id, h]) => [id, ((q, e) => ato(e.quando === 'antes' ? h.antes : h.fins[fimDe(h, e.escolha, e.certo)]![0])(q, e)) satisfies Cenario]));
+/** A pergunta e o ato de cada história. */
+export const cenasDe = (h: Record<string, Historia>): Record<string, Cenario> => Object.fromEntries(Object.entries(h).map(([id, x]) => [id, ((q, e) => ato(e.quando === 'antes' ? x.antes : x.fins[fimDe(x, e.escolha, e.certo)]![0])(q, e)) satisfies Cenario]));
 /** E o que veio dele. */
-export const DEPOIS8: Record<string, Record<string, Passo>> = Object.fromEntries(Object.entries(H).map(([id, h]) => [id, Object.fromEntries(Object.entries(h.fins).map(([k, p]) => [k, p[1]]))]));
+export const depoisDe = (h: Record<string, Historia>): Record<string, Record<string, Passo>> => Object.fromEntries(Object.entries(h).map(([id, x]) => [id, Object.fromEntries(Object.entries(x.fins).map(([k, p]) => [k, p[1]]))]));
+export const SO_DO_TEXTO = cenasDe(H);
+export const DEPOIS8 = depoisDe(H);

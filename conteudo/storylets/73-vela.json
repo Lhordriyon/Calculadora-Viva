@@ -1,6 +1,7 @@
 [
   {
     "id": "quem_criou_voce",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1826,
@@ -121,6 +122,7 @@
   },
   {
     "id": "a_lousa_de_areia",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1827,
@@ -170,6 +172,7 @@
   },
   {
     "id": "o_imperador_tem_cinco_anos",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1831,
@@ -310,6 +313,7 @@
   },
   {
     "id": "a_guerra_do_limao_de_cheiro",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1828,
@@ -463,6 +467,7 @@
   },
   {
     "id": "o_namoro_de_leque",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1838,
@@ -662,6 +667,7 @@
   },
   {
     "id": "a_primeira_fumaca",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1854,
@@ -718,6 +724,7 @@
   },
   {
     "id": "o_fio_que_fala",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1858,
@@ -918,6 +925,7 @@
   },
   {
     "id": "o_sineiro_doente",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1830,

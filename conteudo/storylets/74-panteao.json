@@ -673,6 +673,7 @@
   },
   {
     "id": "a_carteira_devolvida",
+    "encenada": true,
     "onde": "qualquer",
     "idade": [
       16,

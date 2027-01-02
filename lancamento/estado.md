@@ -6,13 +6,14 @@ Atualizado em 02/01/2027 (UTC). Tudo está só no ramo de trabalho. O jogo ofici
 
 | Pedido | Como está |
 |---|---|
-| Testes, 2.000 vidas, auditoria e régua da tela | Auditoria: nenhum problema. Dinastias: 9 de 9 sem quebra. Régua: 70 de 70. Testes e 2.000 vidas rodam na versão que acabou de subir; o resultado entra aqui |
-| Telas novas em `infancia/` | Duas vidas inteiras, 180 cenas com as escolhas lado a lado (471 finais), 82 ações do ano |
+| Testes, 2.000 vidas, auditoria e régua da tela | Régua: 70 de 70 (uma das medidas falhou com a máquina cheia e passou duas vezes com ela livre). Os testes, a auditoria, as dinastias e as 2.000 vidas rodam agora na versão final; o resultado entra aqui |
+| Telas novas em `infancia/` | Duas vidas inteiras, 277 cenas com as escolhas lado a lado (720 finais), 82 ações do ano |
 | Os pontos da lista das 9h36 | Conferidos na tela. Um por um em [`infancia/LEIA-ME.md`](infancia/LEIA-ME.md) |
-| Histórias só de texto | 19 ganharam desenho próprio: a pergunta e os dois momentos de cada final |
+| Histórias só de texto | 116 ganharam desenho próprio (19 antes, 97 agora): a pergunta e os dois momentos de cada final. Folhas 46 a 70 de `infancia/tres-escolhas/` |
+| A regra que trazia histórias só de texto | Retirada, como pedido. Em vez dela, as histórias foram desenhadas |
 | Parede de casa | A quinta lembrança não cobre a primeira |
 
-De cada 100 cenas antes dos 18, 97 têm desenho (medido em 96 infâncias jogadas por programa, antes das últimas sete histórias desenhadas).
+Em 640 infâncias jogadas por programa, em todas as épocas, 3 de 8.391 cenas ficaram sem desenho. Restam 101 histórias de adulto que podem, raramente, começar aos 16 ou 17.
 
 ## Achado e consertado nesta rodada
 
@@ -23,15 +24,18 @@ De cada 100 cenas antes dos 18, 97 têm desenho (medido em 96 infâncias jogadas
 - **"Isso ainda volta" prometia à toa.** Agora só aparece quando há mesmo uma história marcada, e avisa quando ela só vem depois dos 18.
 - **Frases erradas no Palácio:** a avó estendendo roupa e a princesa sem dinheiro para o lanche.
 
+- **O jogo deixaria de abrir sem internet.** Com as histórias novas, o arquivo dos desenhos passou de 2 MB, o limite do que o aparelho guarda. Foi dividido em dois.
+- **A roda do primeiro beijo acontecia sempre na mesma festa.** Agora é na festa, no quarto do pijama ou no ônibus da excursão, como o texto diz.
+
 ## Parado, à espera do dono
 
-- **A leitura por quem não conhece o código.** Tentei rodar com vários leitores, que só abririam as imagens de `lancamento/infancia/`. A trava de permissão da sessão barrou. Não contornei. Até o dono liberar, a única leitura é a de quem fez as telas, e isso não conta como independente.
+- **A leitura por quem não conhece o código.** Tentei rodar com vários leitores, que só abririam as imagens de `lancamento/infancia/`. A trava de permissão da sessão barrou, e barrou também um pedido meu de ajudantes para desenhar. Desenhei sem eles. Não contornei. Até o dono liberar, a única leitura é a de quem fez as telas, e isso não conta como independente.
 - **As cenas dos 18 aos 30.** O pedido era levar o padrão para lá *se* a leitura passasse. Como ela não aconteceu, não comecei. Das histórias que começam entre 18 e 30 anos, só 4 têm desenho.
 
 ## Decidido sem perguntar, e por quê
 
 - **Quem saiu de casa manda 30% do salário.** É o costume brasileiro para um filho, e some da sala e das cenas que não falam dele.
-- **Ficaram sem desenho, de propósito:** o primeiro beijo e o cigarro eletrônico na festa. São cenas com menores, e o texto basta.
+- **O primeiro beijo e o cigarro eletrônico têm desenho, com cuidado.** São cenas com menores: aparece o antes e o que veio depois, nunca o beijo nem a fumaça na boca.
 - **A mãe parada em casa na terça-feira** só aparece com desemprego na casa, e a história vence em um ano.
 - **Um teste mudou de tamanho, não de rigor.** O do padrinho exigia 2 vidas em 12 e falhou por acaso. Medi 120 vidas antes e depois da mudança: 30 em cada. Agora ele joga 60 e exige 10, a mesma proporção.
 - **Um teste mudou de forma, não de rigor.** Ele exigia que só ação de antes dos 18 tivesse desenho, e o concurso começa aos 18. Agora confere que nenhuma ação da infância fica sem desenho e nenhum desenho sem ação.

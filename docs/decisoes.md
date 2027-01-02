@@ -2368,6 +2368,8 @@ Fica fora: o primeiro emprego em cena só existe de 2016 em diante (uma das resp
 
 As histórias da infância que são só texto esperavam as desenhadas, e esperavam para sempre: com uma cena desenhada possível no ano, mesmo já lida, a só de texto nunca vinha. O título de eleitor não apareceu em nenhuma de 2.000 vidas. Agora, quando todas as desenhadas que cabem no ano já foram lidas neste aparelho, a que nunca foi lida passa na frente (`diretor.ts › textoInedito`). A volta de uma escolha desta vida continua antes dela, e a primeira infância de quem chega não muda.
 
+**Suspensa em 02/01/2027, a pedido do dono:** a regra punha só texto na infância, contra o critério "dos 0 aos 18, toda cena mostra o que aconteceu". Ela saiu do código. Em vez dela, 97 histórias com escolha que só tinham texto ganharam desenho próprio (a pergunta, o ato de cada resposta e o que veio dele: `src/arte/encena/novas0.ts` a `novas10.ts`) e entraram na fila das desenhadas. O título de eleitor voltou a ser achado.
+
 **O que achou no primeiro uso:** `contaram_da_demissao` era impossível (0 em mais de 500 vidas jogadas atrás dela). Com a causa corrigida, apareceu em 2 de 290.
 
 ## A cena olha a vida de agora (30/12/2026, I-515, I-518 e I-519)

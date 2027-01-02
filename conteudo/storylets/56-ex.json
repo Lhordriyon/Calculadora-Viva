@@ -1,6 +1,7 @@
 [
   {
     "id": "namoro_esfriou",
+    "encenada": true,
     "onde": "qualquer",
     "ator": ["amor"],
     "apenasAgendado": true,

@@ -29,7 +29,7 @@ export const ANTES: Record<string, readonly (readonly [RegExp, Passo])[]> = {
 /** O primeiro momento, quando o de sempre não serve. */
 export const PRIMEIRO: Tabela = {
   pre_escola: { 0: [[/ninguém senta/, (c) => {
-    comodo(c, 20, 27, 'ladrilho', 24, 23); passou(c, 'DIA 1'); for (let i = 0; i < 4; i++) objeto(c.q, 92 + i * 21, 60 + (i % 2) * 4, 15, 13, (o) => { o.ret(0, 0, 15, 13, 6); o.elipse(7, 7, 4, 3, [16, 19, 27, 31][i]!); });
+    comodo(c, 20, 19, 'ladrilho', 24, 23); passou(c, 'DIA 1'); for (let i = 0; i < 4; i++) objeto(c.q, 92 + i * 21, 60 + (i % 2) * 4, 15, 13, (o) => { o.ret(0, 0, 15, 13, 6); o.elipse(7, 7, 4, 3, [16, 19, 27, 31][i]!); });
     em(c, 'professora de trinta/34/f/professor', 156, 'acenae', 'sorriso', 'Téo, isso não se come. Ana, divide.', { y: 142 }); for (const [x, n] of [[108, 1], [130, 3]] as const) em(c, `turminha ${n}//${n === 1 ? 'f' : 'm'}/`, x, 'frente', 'riso', n === 1 ? 'A gente é o grupo do foguete!' : '', { farda: true, y: 140, vira: n === 1 ? 2 : -2 });
     senta(c, 'eu', 62, [[-36, 60], [36, -60]], 'vergonha', '(A cadeira do lado está vazia. Tudo bem. Cabe o jacaré.)', { farda: true, cala: true, alto: 14 }); tampo(c, 34, 62, 134); c.q.elipse(64, 131, 7, 3, 23); c.q.elipse(71, 128, 4, 3, 23); for (const [x, k] of [[46, 16], [84, 27]] as const) c.q.elipse(x, 131, 3, 2, k);
   }]] },

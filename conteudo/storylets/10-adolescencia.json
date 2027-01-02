@@ -42,6 +42,7 @@
   },
   {
     "id": "vape_festa",
+    "encenada": true,
     "idade": [14, 17],
     "peso": 4,
     "texto": "Numa festa, alguém te oferece um vape sabor [melancia|chiclete|menta com uva]. [Todo mundo está olhando. Ou parece que está.|A música está alta e a decisão é sua.|Seus amigos já estão soltando fumaça colorida.]",
@@ -75,6 +76,7 @@
   },
   {
     "id": "primeiro_beijo",
+    "encenada": true,
     "idade": [13, 16],
     "peso": 4,
     "texto": "[Na festa de aniversário de alguém|Numa festa do pijama|Na volta de uma excursão da escola], a brincadeira de verdade ou consequência vira para você. Consequência: beijar a pessoa mais bonita da roda.",
@@ -93,7 +95,7 @@
         "resumo": "encarou a consequência na roda",
         "teste": { "atributo": "aparencia", "dificuldade": 45 },
         "sucesso": {
-          "texto": "Foi rápido, desajeitado e perfeito. {paixao} sorriu para você o resto da festa.",
+          "texto": "Foi rápido, desajeitado e perfeito. {paixao} não parou de sorrir até a hora de ir embora.",
           "resumo": "deu o primeiro beijo em {paixao} numa brincadeira",
           "efeitos": { "felicidade": 6, "personagens": ["paixao"], "marcas": ["primeiro_amor"] }
         },
@@ -115,6 +117,7 @@
   },
   {
     "id": "olimpiada_matematica",
+    "encenada": true,
     "idade": [12, 16],
     "peso": 6,
     "condicoes": { "marcas": ["nerd"] },
@@ -293,6 +296,7 @@
   },
   {
     "id": "titulo_eleitor",
+    "encenada": true,
     "idade": [16, 17],
     "peso": 62,
     "texto": "Aos {idade}, você já pode tirar o título de eleitor. O grupo da família está em guerra por causa da eleição desde março.",
@@ -318,6 +322,7 @@
   },
   {
     "id": "festa_sem_pais",
+    "encenada": true,
     "idade": [15, 17],
     "peso": 160,
     "texto": "{quem_viaja} no fim de semana. A casa vazia está te olhando.",

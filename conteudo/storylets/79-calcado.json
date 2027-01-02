@@ -1,6 +1,7 @@
 [
   {
     "id": "a_sola_na_cozinha",
+    "encenada": true,
     "idade": [
       6,
       11
@@ -67,6 +68,7 @@
   },
   {
     "id": "o_pe_de_cada_cor",
+    "encenada": true,
     "apenasAgendado": true,
     "condicoes": {
       "lugar.polo_calcado": true

@@ -229,6 +229,7 @@
   },
   {
     "id": "pescaria_no_rio",
+    "encenada": true,
     "idade": [5, 12],
     "condicoes": { "lugar.regiao": "norte", "pai.vivo": true, "semMarcas": ["pai.ausente"] },
     "texto": "{pai} te chama para pescar no rio antes do sol nascer. A rede está pronta, o café também.",
@@ -350,6 +351,7 @@
   },
   {
     "id": "briga_na_cozinha",
+    "encenada": true,
     "idade": [5, 12],
     "condicoes": { "familia": "conflituosa", "pai.ausente": false, "pai.vivo": true, "mae.vivo": true, "semMarcas": ["pais_separados"] },
     "trechos": {
@@ -381,6 +383,7 @@
   },
   {
     "id": "balcao_da_familia",
+    "encenada": true,
     "idade": [6, 12],
     "condicoes": { "familia": "empreendedora", "classe_origem": { "max": 4 } },
     "texto": "No negócio da família, faltou alguém no caixa. {quem_chama} olha para você: \"sabe contar troco?\".",

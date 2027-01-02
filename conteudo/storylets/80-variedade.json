@@ -66,6 +66,7 @@
   },
   {
     "id": "a_fila_do_carro_pipa",
+    "encenada": true,
     "idade": [7, 15],
     "condicoes": { "marcas": ["lugar.seca"], "classe_origem": { "max": 3 } },
     "texto": "A seca deste ano veio forte. A água chega de quinze em quinze dias, e quem está primeiro na fila enche mais balde. O seu bate no joelho quando está cheio.",
@@ -91,6 +92,7 @@
   },
   {
     "id": "cheia_do_rio",
+    "encenada": true,
     "idade": [6, 85],
     "condicoes": { "lugar.regiao": "norte", "semMarcas": ["mudou_sp"] },
     "texto": "O rio subiu como ninguém lembrava. A rua virou igarapé, as crianças viraram remadoras e a casa da vizinha está com água na canela.",
@@ -212,6 +214,7 @@
   },
   {
     "id": "ceu_de_fumaca",
+    "encenada": true,
     "idade": [6, 90],
     "condicoes": { "lugar.regiao": ["centro_oeste", "norte"], "semMarcas": ["mudou_sp"] },
     "repetivel": true,

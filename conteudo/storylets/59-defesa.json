@@ -141,6 +141,7 @@
   },
   {
     "id": "guerra_na_escola",
+    "encenada": true,
     "idade": [7, 15],
     "ator": ["federacao", "celeste", "liga", "pacto"],
     "condicoes": { "marcas": ["ator.guerra"] },
@@ -202,6 +203,7 @@
   },
   {
     "id": "desfile_de_sete_de_setembro",
+    "encenada": true,
     "idade": [6, 13],
     "condicoes": { "pais.defesa": { "min": 62 } },
     "peso": 70,

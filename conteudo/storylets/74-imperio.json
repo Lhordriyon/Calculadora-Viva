@@ -1,6 +1,7 @@
 [
   {
     "id": "o_retirante_na_porta",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1877,
@@ -93,6 +94,7 @@
   },
   {
     "id": "o_burro_do_bonde",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1878,
@@ -139,6 +141,7 @@
   },
   {
     "id": "o_burro_sem_bonde",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "Puseram um fio em cima da rua, e o bonde anda sozinho. O Doutor está à venda na cocheira, com um preço de quem não pretende discutir. Às seis e dez, ele ainda vira a cabeça para a rua.",
@@ -170,6 +173,7 @@
   },
   {
     "id": "o_saquinho_no_pescoco",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1879,
@@ -276,6 +280,7 @@
   },
   {
     "id": "livre_no_papel",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1880,
@@ -426,6 +431,7 @@
   },
   {
     "id": "treze_de_maio",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1888,
@@ -504,6 +510,7 @@
   },
   {
     "id": "o_dia_seguinte",
+    "encenada": true,
     "onde": "qualquer",
     "apenasAgendado": true,
     "texto": "A festa passou faz {faz}, e a estrada continua cheia. Gente que plantou a terra inteira anda ao lado da cerca, do lado de fora. Não teve terra, não teve salário, não teve carta. Os antigos donos, esses, pediram indenização.",
@@ -549,6 +556,7 @@
   },
   {
     "id": "quinze_de_novembro",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1889,
@@ -637,6 +645,7 @@
   },
   {
     "id": "quem_le_a_carta",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1880,
@@ -692,6 +701,7 @@
   },
   {
     "id": "o_retrato_sem_respirar",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1880,
@@ -734,6 +744,7 @@
   },
   {
     "id": "a_bola_no_bau",
+    "encenada": true,
     "onde": "qualquer",
     "epoca": [
       1895,

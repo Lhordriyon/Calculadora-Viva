@@ -56,6 +56,7 @@ export const ROUPAS = {
   general: r('farda', [22, 21, 19], 'calca', [22, 21, 0], { cabeca: 'quepe', extra: 'medalhas' }),
   beca: r('manto', [1, 0, 26], 'longo', [1, 0, 0], { cabeca: 'beca', extra: 'faixa' }),
   antiga: r('colete', [13, 14, 5], 'calca', [2, 1, 0], { cabeca: 'cartola' }),
+  antiga_casa: r('colete', [13, 14, 5], 'calca', [2, 1, 0]),
   antiga_saia: r('camisa', [5, 4, 15], 'longo', [12, 13, 14]),
   futuro: r('traje', [5, 4, 27], 'calca', [2, 1, 28], { extra: 'brilho' }),
 } as const satisfies Record<string, Roupa>;

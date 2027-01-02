@@ -1188,6 +1188,7 @@
   },
   {
     "id": "escola_publica_boa",
+    "encenada": true,
     "idade": [8, 16],
     "condicoes": { "pais.educacao": { "min": 58 }, "classe_origem": { "max": 3 } },
     "peso": 3,
@@ -1214,6 +1215,7 @@
   },
   {
     "id": "greve_dos_professores",
+    "encenada": true,
     "idade": [7, 17],
     "condicoes": { "pais.educacao": { "max": 40 }, "classe_origem": { "max": 3 } },
     "peso": 3,

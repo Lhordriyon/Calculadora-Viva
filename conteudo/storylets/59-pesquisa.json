@@ -146,6 +146,7 @@
   },
   {
     "id": "olimpiada_do_instituto",
+    "encenada": true,
     "idade": [13, 17],
     "condicoes": { "pais.tecnologia": { "min": 60 } },
     "peso": 2,

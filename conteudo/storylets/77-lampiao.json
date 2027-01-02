@@ -1,6 +1,7 @@
 [
   {
     "id": "o_acendedor",
+    "encenada": true,
     "epoca": [
       1904,
       1925
@@ -72,6 +73,7 @@
   },
   {
     "id": "a_assinatura",
+    "encenada": true,
     "epoca": [
       1908,
       1934
@@ -122,6 +124,7 @@
   },
   {
     "id": "o_nome_da_vizinha",
+    "encenada": true,
     "apenasAgendado": true,
     "texto": "A vizinha da carta bateu à sua porta com um lápis novo, sem ponta. Quer aprender uma coisa só: o próprio nome. No cartório, há quarenta anos, ela assina com o dedo.",
     "resumo": "recebeu um pedido: ensinar alguém a escrever o próprio nome",
@@ -224,6 +227,7 @@
   },
   {
     "id": "o_trem_do_retrato",
+    "encenada": true,
     "epoca": [
       1906,
       1935
@@ -296,6 +300,7 @@
   },
   {
     "id": "o_recado_da_estacao",
+    "encenada": true,
     "epoca": [
       1912,
       1939

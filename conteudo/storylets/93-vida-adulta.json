@@ -469,6 +469,7 @@
   },
   {
     "id": "o_cachorro_que_nao_late",
+    "encenada": true,
     "emCasa": true,
     "situacao": "tristeza",
     "idade": [14, 95],
@@ -981,6 +982,7 @@
   },
   {
     "id": "festa_de_sao_joao",
+    "encenada": true,
     "idade": [16, 85],
     "condicoes": { "lugar.regiao": "nordeste" },
     "peso": 160,

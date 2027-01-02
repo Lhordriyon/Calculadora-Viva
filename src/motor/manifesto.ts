@@ -94,6 +94,8 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   // a concorrência e o banco da empresa (negocio.ts)
   'empresa.divida',
   'empresa.concorrente',
+  // o acordo de preços acaba com quem o assinou (familia.ts › a rival que sai)
+  'empresa.cartel',
   'empresa.guerra',
   'empresa.concorrente_novo',
   'empresa.concorrente_quebrou',

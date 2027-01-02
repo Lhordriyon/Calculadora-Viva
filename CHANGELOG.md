@@ -33,7 +33,9 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - O pai que foi embora sai da sala, da parede e das cenas que não falam dele. A avó que mora junto aparece em casa, e a aposentadoria dela entra na conta.
 - Cada escolha volta com a causa certa: o papagaio que aprendeu o telefone não fala mais o palavrão, e quem puxou o balde de volta reencontra a alça, agora de arame.
 - O desenho segue a frase: o rolê e o esporte pelo lugar, o curso pelo cartaz, o luto de preto, o túmulo com o retrato de quem está lá.
-- Quem já leu as cenas desenhadas da infância volta a encontrar as que são só texto: o título de eleitor, a olimpíada, o cofrinho cheio. Elas estavam presas atrás de um desenho repetido.
+- Mais 97 histórias que eram só texto ganharam desenho: a pergunta e os dois momentos de cada final (`src/arte/encena/novas0.ts` a `novas10.ts`, com as peças em `novas-pecas.ts`). Entram as que só existem numa época, numa cidade ou numa família: o circo, a cheia do rio, a primeira televisão da rua, o 13 de maio, a hora da visita no hospital. Onde o texto sorteia, o desenho segue a frase.
+- O arquivo dos desenhos foi dividido em dois: inteiro, passava de 2 MB, e o jogo deixaria de abrir sem internet.
+- O preço combinado com a concorrente acaba quando ela sai, e essa mudança agora está declarada no motor (`empresa.cartel`).
 - A história que vem depois do 13 de maio de 1888 volta a acontecer. Ela citava uma palavra que só existe desde 1925, e por isso sumia da fila para todo mundo.
 - O pedido da mãe ou do pai para assumir o negócio da família é iniciativa deles, e não mais um sorteio entre centenas de cenas: cerca de 2 vidas em 100 assumem, contra 1 em 1.000. A bolsa de estudos lá fora também volta a aparecer.
 - Quem nasce antes de hoje volta a viver o que toda vida tem. Uma lista de datas deste ramo ("mensagem" só desde 1998, "crachá" só desde 1960) escondia 160 cenas, e ninguém nascido em 1940 namorava. Agora a palavra nova é dita como na época, e a cena fica. O luto e a festa de casamento, que já faltavam antes, também chegaram ao passado.
