@@ -4,6 +4,7 @@ import { escrever } from '../letras.ts';
 import { objeto, televisao } from '../moveis.ts';
 import { padaria, paoDeForma } from './adiante.ts';
 import { bola, campinho, livro } from './atos.ts';
+import { baldeRemendado } from './comecos.ts';
 import { aula, banco, caixa, calendario, cartaz, casa, celular, comodo, confete, corre, coz, deitado, em, fala, livros, moldura, noChao, noSofa, notas, papel, passou, pat, pratinho, qua, qui, rua, ruaDeNoite, senta, tampo, telaGrande, type Passo } from './kit.ts';
 import { carteira, nuvemDePensar, pracinha } from './lugares.ts';
 import { caramelo, coracao, costas } from './pecas.ts';
@@ -52,6 +53,7 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
   a_terca_em_casa: {
     0: (c) => { coz(c, false); costas(c.q, c.e.quem(c.e.ator ?? 'pai') ?? c.e.eu, 142, 148, [[-20, -50 - (c.t % 4 < 2 ? 12 : 0)], [20, 50]]); em(c, 'eu', 48, 'atras', 'vergonha', 'Achei no chão. Da rua. Da rua de alguém.'); tampo(c, 70, 52); cartaz(c, 96, 104, ['LUZ 140'], 16); for (let i = 0; i < 6; i++) c.q.ret(84 + i * 5, 101 - (i % 2), 4, 3, 19); c.toca(70, 98, 52, 26, 'Vinte e quatro reais, em moedas de um.'); },
     1: (c) => { casa(c); noChao(c, 'eu', 78, 'abraca', 'sorriso', 'Então eu sei e você sabe.'); noChao(c, 'ator', 114, 'abracae', 'sorriso', 'Agora somos dois para apagar a luz do corredor.'); objeto(c.q, 138, 142, 24, 10, (o) => { o.ret(0, 0, 24, 10, 26); o.ret(2, 2, 20, 6, 27); }); c.toca(138, 140, 24, 14, 'O caderno, fechado. Por hoje chega.'); },
+    2: (c) => { rua(c); objeto(c.q, 108, 108, 74, 46, (o) => { o.ret(0, 4, 74, 36, 19); o.ret(0, 30, 74, 5, 1); for (let i = 0; i < 4; i++) { o.ret(5 + i * 16, 10, 12, 14, 27); o.elipse(11 + i * 16, 19, 4, 5, [9, 11, 8, 10][i]!); o.ret(7 + i * 16, 12, 8, 3, 1); } o.elipse(16, 40, 6, 6, 0); o.elipse(56, 40, 6, 6, 0); o.elipse(16, 40, 2, 2, 5); o.elipse(56, 40, 2, 2, 5); }); cartaz(c, 145, 98, ['PLANETÁRIO'], 2); em(c, 'eu', 52, c.t % 20 < 10 ? 'acena' : 'abraca', c.t > 54 ? 'choro' : 'vergonha', 'Depois vocês me contam como é o céu.', { olha: 2, farda: true }); c.toca(108, 108, 74, 46, 'Trinta e um lugares. Foi um vazio.'); },
     3: (c) => { campinho(c.q, c.t); cartaz(c, 100, 62, ['9 X 0'], 6, 1, -1, 2); em(c, 'eu', 60, 'da', 'foco', 'Foi um dia difícil para a empresa. Está mantido no cargo.'); papel(c.q, 80, 118, 14, 10, 20); noChao(c, 'ator', 134, 'rosto', 'riso', 'Nove! E eu defendi… nenhum!'); for (const [x, y] of [[150, 150], [112, 152], [160, 144]] as const) bola(c.q, x, y); },
   },
   o_bilhete_no_tenis: {
@@ -114,6 +116,10 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
     2: (c) => { casa(c, 0); objeto(c.q, 128, 66, 44, 84, (o) => { o.ret(0, 0, 44, 84, 13); o.ret(4, 4, 36, 80, 28); }); em(c, 'vizinha enfermeira/52/f/florido', 148, [[-100, -140], [30, -40]], 'riso', 'Nem pensar. Guarda o bolo.'); em(c, 'ad', 96, 'da', 'sorriso', 'Só um pedacinho!'); pratinho(c.q, 116, 118, 'bolo'); noChao(c, 'eu', 54, 'alto', 'riso', 'Bolo! Eu!'); },
   },
   balde_da_pracinha: { 0: (c) => { pracinha(c.q, c.t, true, c.e.ctx.nivel); chuva(c.q, c.t); objeto(c.q, 90, 142, 26, 9, (o) => { o.elipse(13, 8, 13, 7, 9); o.ret(6, 1, 4, 3, 9); }); em(c, 'eu', 66, 'da', 'riso', 'Era um castelo! Agora é um vulcão!'); const k = em(c, 'amigo', 136, 'dae', 'riso', 'Amanhã a gente faz outro!'); objeto(c.q, k.cabeca[0] - 9, k.cabeca[1] - 24, 19, 13, (o) => { o.ret(2, 0, 15, 2, 15); o.ret(1, 2, 17, 11, 16); }); } },
+  a_alca_de_arame: {
+    0: (c) => { rua(c, true); passou(c, 'SÁBADO'); const a = em(c, 'amigo', 70, 'da', 'riso', 'Trouxe! Hoje a gente faz doze!', { vira: 3 }).maos[1]; baldeRemendado(c.q, a[0] + 2, a[1] + 16); objeto(c.q, 124, 76, 50, 76, (o) => { o.ret(0, 0, 50, 76, 6); o.ret(4, 4, 42, 72, 1); }); em(c, 'eu', 146, 'alto', 'riso', 'Mãe, é o balde! Quer dizer, é a visita!'); },
+    1: (c) => { casa(c, 0); noSofa(c, 92, 76); senta(c, 'ad', 146, 'aponta', 'susto', 'Tem areia até no seu ouvido!', { vira: -2 }); const t = c.t; em(c, 'eu', 66, 'atras', 'riso', 'A alça aguentou. Eu, mais ou menos.'); for (let i = 0; i < 14; i++) c.q.ret(44 + ((i * 17) % 44), 150 + (i % 3) * 2, 2, 1, i % 2 ? 9 : 20); for (let i = 0; i < 4; i++) c.q.ret(58 + i * 5, 126 + ((t + i * 5) % 22), 1, 2, 20); },
+  },
   leu_antes_dos_colegas: { 0: (c) => { pat(c); em(c, 'eu', 74, 'frente', 'riso', 'Esses são os de segunda. E esses, os de terça.', { farda: true }); livros(c.q, 64, 128, 7); em(c, 'bibliotecaria da escola/58/f/social', 140, 'acenae', 'riso', 'O novo chegou! Está no meu casaco, para ninguém ver!'); livro(c.q, 158, 120, 26); } },
   nao_para_quieto: {
     0: (c) => { aula(c, 'CHAMADA', 'DEZEMBRO'); em(c, 'eu', 62, 'le', 'foco', 'A-na. Be-a-triz. Ca-io. Presente!', { farda: true }); papel(c.q, 62, 122, 20, 16, 20); senta(c, 'professora da leitura/34/f/professor', 132, 'rosto', 'riso', 'Presente!'); carteira(c.q, 132, 152); },

@@ -22,7 +22,7 @@
         "max": 90
       }
     },
-    "texto": "{ator}, {ator:o diretor|a diretora} que toca a empresa com você, fecha a porta da sala e abre a planilha: \"Minha proposta é {ator.proposta}.\" [O café esfria entre os dois|O ar-condicionado faz o único barulho da sala|Lá fora, alguém ri alto demais para uma terça-feira|A célula mais importante está pintada de amarelo|O celular {ator:dele|dela} vibra duas vezes, e ninguém atende|Há três versões da planilha, e esta se chama \"final mesmo\"|A caneta {ator:dele|dela} já está sem tampa|Do corredor, dá para ouvir a impressora pensando].",
+    "texto": "{ator}, {ator:o diretor|a diretora} que toca a empresa com você, fecha a porta da sala e abre a planilha: \"Minha proposta é {ator.proposta}.\" [O café esfria entre {nos:os dois|as duas}|O ar-condicionado faz o único barulho da sala|Lá fora, alguém ri alto demais para uma terça-feira|A célula mais importante está pintada de amarelo|O celular {ator:dele|dela} vibra duas vezes, e ninguém atende|Há três versões da planilha, e esta se chama \"final mesmo\"|A caneta {ator:dele|dela} já está sem tampa|Do corredor, dá para ouvir a impressora pensando].",
     "resumo": "ouviu a proposta de {ator.quem} para a empresa",
     "escolhas": [
       {
@@ -500,14 +500,14 @@
     ],
     "repetivel": true,
     "intervalo": 8,
-    "texto": "No casamento de um cliente, a cerimonialista pôs você na mesma mesa de {ator}, {ator:o dono|a dona} de {ator.negocio}. O garçom serve os dois ao mesmo tempo, sem saber de nada.",
+    "texto": "No casamento de um cliente, a cerimonialista pôs você na mesma mesa de {ator}, {ator:o dono|a dona} de {ator.negocio}. O garçom serve {nos:os dois|as duas} ao mesmo tempo, sem saber de nada.",
     "resumo": "dividiu a mesa da festa com {ator.quem}, a concorrência",
     "escolhas": [
       {
         "texto": "Puxar conversa",
         "resumo": "puxou conversa com {ator.quem} na festa",
         "resultado": {
-          "texto": "Vocês falaram do fornecedor que atrasa os dois, do imposto que come os dois e do noivo, que ninguém conhecia. Rival também cansa.",
+          "texto": "Vocês falaram do fornecedor que atrasa {nos:os dois|as duas}, do imposto que come {nos:os dois|as duas} e do noivo, que ninguém conhecia. Rival também cansa.",
           "efeitos": {
             "ator.vinculo": 8,
             "ator.magoa": -5,

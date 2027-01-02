@@ -47,7 +47,7 @@ interface Balao { x: number; y: number; nome: string; texto: string; chave: numb
 /** A notícia de casa na boca de quem a viveu: sem ela, o pai aparecia lendo os classificados e ninguém tinha dito por quê. */
 const NOTICIAS: Record<string, string> = {
   'regra:demitido': 'Perdi o emprego.', 'regra:faliu': 'Fechei o negócio.',
-  'regra:empregado': 'Arrumei trabalho!', 'regra:achou_trabalho': 'Arrumei trabalho!',
+  'regra:empregado': 'Arrumei trabalho!', 'regra:achou_trabalho': 'Arrumei trabalho!', 'regra:voltou_pelo_mes': 'Volto antes do jantar!',
   'regra:adoeceu': 'Não é nada. Atchim! Quase nada.',
   'regra:curou': 'Sarei! Podem parar com a sopa.',
 };

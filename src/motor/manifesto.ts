@@ -333,6 +333,8 @@ export const ESCRITAS_DO_MOTOR: string[] = [
   'eu.familia',
   'eu.traco',
   'eu.negocio_familiar',
+  // a mãe que largou o emprego volta quando o guardado acaba
+  'eu.mae_em_casa',
   'eu.prematuro',
   ...de([...PESSOAS, ...DO_TRABALHO], 'traco'),
   ...de(TRABALHAM, 'ocupacao'),
@@ -854,6 +856,7 @@ export const ETAPAS_DO_ANO = [
       'eu.viuvo',
       'eu.herdou',
       'eu.negocio_familiar',
+      'eu.mae_em_casa',
       'eu.remorso',
       'eu.despediu',
       'eu.principe',
@@ -884,7 +887,7 @@ export const ETAPAS_DO_ANO = [
       'lugar.desemprego',
       ...FASE,
     ],
-    escreve: ['eu.nunca_teve_tv', 'eu.amor_tardio', ...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'eu.custo', 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.paquera', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.remorso', 'eu.despediu', 'agenda'],
+    escreve: ['eu.nunca_teve_tv', 'eu.amor_tardio', ...LADO_DE_LA, 'pessoa.*', ...BOLSO, 'eu.custo', 'ctr.*', 'empresa.concorrente', 'empresa.cartel', 'empresa.dona', 'empresa.qualidade', 'empresa.marca', 'eu.felicidade', 'eu.paquera', 'eu.perdeu_crianca', 'agenda', 'eu.namoro', 'eu.casado', 'eu.voltou_com_o_ex', 'eu.viuvo', 'eu.herdou', 'eu.negocio_familiar', 'eu.mae_em_casa', 'eu.remorso', 'eu.despediu', 'agenda'],
   },
   {
     id: 'trabalho',

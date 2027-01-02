@@ -609,7 +609,7 @@
         { "texto": "Você conhece alguém {onde}." }
       ],
       "encontro": [
-        { "se": { "marcas": ["mora_fora"] }, "texto": "[num restaurante em que nenhum dos dois sabia ler o cardápio|num bar com música ao vivo|numa feira de domingo, debaixo de um guarda-chuva só]" },
+        { "se": { "marcas": ["mora_fora"] }, "texto": "[num restaurante em que {nos:nenhum dos dois|nenhuma das duas} sabia ler o cardápio|num bar com música ao vivo|numa feira de domingo, debaixo de um guarda-chuva só]" },
         { "se": { "idade": { "max": 17 } }, "texto": "[num rodízio de pizza|numa sorveteria com música ao vivo|numa feira de domingo|na fila do pastel, que andou devagar demais e ninguém reclamou]" },
         { "texto": "[num rodízio de pizza|num boteco com música ao vivo|numa feira de domingo|na fila do pastel, que andou devagar demais e ninguém reclamou]" }
       ],
@@ -620,7 +620,7 @@
       "onde": [
         {
           "se": { "marcas": ["mora_fora"] },
-          "texto": "[na aula de idioma da biblioteca|na fila da lavanderia|num aplicativo de namoro, com ajuda do tradutor|no ponto de ônibus, os dois olhando o mesmo mapa|numa festa da comunidade brasileira]"
+          "texto": "[na aula de idioma da biblioteca|na fila da lavanderia|num aplicativo de namoro, com ajuda do tradutor|no ponto de ônibus, {nos:os dois|as duas} olhando o mesmo mapa|numa festa da comunidade brasileira]"
         },
         {
           "se": { "idade": { "min": 58 } },

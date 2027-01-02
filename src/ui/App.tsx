@@ -416,6 +416,8 @@ export function App() {
       const cena = cenarioDe(vida.pendente!.storylet);
       escolher(nova, conteudo, indice, pressa);
       setEncenada(cena ? entrada : null);
+      // A cópia do ano que passou é da ação de antes: com ela, o topo escondia o dinheiro que já tinha entrado.
+      setNoAto(null);
       concluir(nova, { t: 'escolher', i: indice, entrada, ...(pressa ? { pressa } : {}) });
     });
   }

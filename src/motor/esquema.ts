@@ -684,6 +684,8 @@ export const GATILHOS = [
   'empregado',
   // quem estava sem trabalho desde o nascimento de quem joga; a mesada de quem estuda e tem família que pode
   'achou_trabalho',
+  // a mãe que largou o emprego por quem joga, quando o que estava guardado acaba
+  'voltou_pelo_mes',
   'mesada',
   'aposentou',
   'faleceu',

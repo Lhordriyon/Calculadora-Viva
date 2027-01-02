@@ -27,7 +27,7 @@ import { abaterDivida, contrairEmprestimo, multiplicarDivida, renegociar } from 
 import { movimentar } from './economia.ts';
 import { abrirCapital, abrirPorEfeito, empresaComSubsidiarias, fecharEmpresa, multiplicarEmpresa, recomprar, rodadaDeInvestimento, unirRival, venderParte, venderSubsidiarias } from './empresa.ts';
 import { decidirNoNegocio, valorNaEmpresa } from './negocio.ts';
-import { cabeAVista } from './bolso.ts';
+import { cabeAVista, salarioDeAntes } from './bolso.ts';
 import type { Efeitos, Storylet } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, perder, somar, somarQualidade } from './livro.ts';
 import { colegaViraChefe, criarPersonagem, morrerPersonagem, partir, promover } from './pessoas.ts';
@@ -282,6 +282,8 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.abrirCapital) ctx.valores['venda'] = abrirCapital(e, reg, origem);
 
   for (const caminho of ef.removerMarcas ?? []) {
+    // Quem volta a trabalhar volta a ganhar o que ganhava: somar R$ 18 mil por ano servia à diarista e sumia na conta da médica.
+    if (caminho === 'mae_em_casa' && eu.q['mae_em_casa']) definirNumero(e, reg, 'mae', 'renda', salarioDeAntes(e));
     const q = qualidade(caminho, ator);
     perder(e, reg, q.ent, q.nome);
     // Quem confessou não é descoberto depois: o botão que a neta devolveu não aparece na terra quinze anos mais tarde (I-518).

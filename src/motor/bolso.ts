@@ -36,9 +36,17 @@ export function dinheiroDaFamilia(vida: EstadoVida): number | null {
 export function rendaDaFamilia(vida: EstadoVida): number | null {
   const em = (papeis: string[]): Entidade[] => papeis.map((p) => vida.entidades[p]).filter((p): p is Entidade => p !== undefined && p.vivo !== false && !p.q['rompido'] && !p.q['ausente']);
   const pais = em(['mae', 'pai']);
-  const quem = pais.length ? pais : em(['avo']);
-  // Depois da separação, quem foi para outra casa manda a pensão.
-  return quem.length ? quem.reduce((t, p) => t + (p.n['renda'] ?? 0) * (moraEmOutraCasa(vida, p.id) ? PENSAO : 1), 0) : null;
+  // A avó que mora junto põe a aposentadoria na conta; a que mora na casa dela, quando ninguém mais ganha.
+  const ganham = pais.some((p) => (p.n['renda'] ?? 0) > 0);
+  const quem = [...pais, ...em(['avo']).filter((a) => !ganham || a.q['mora_junto'])];
+  // Quem foi para outra casa (na separação, ou o pai que voltou a aparecer) manda a pensão.
+  return quem.length ? quem.reduce((t, p) => t + (p.n['renda'] ?? 0) * (moraEmOutraCasa(vida, p.id) || p.q['voltou'] ? PENSAO : 1), 0) : null;
+}
+/** Quem largou o emprego para criar a criança ganhava isto: está no livro, na escolha que zerou a renda. */
+export function salarioDeAntes(vida: EstadoVida): number {
+  const causa = vida.entidades['eu']?.q['mae_em_casa']?.causa;
+  const perdeu = vida.historico.find((h) => h.id === causa)?.mudancas?.find((m) => m.c === 'mae.renda' && (m.d ?? 0) < 0);
+  return Math.round(-(perdeu?.d ?? -18_000));
 }
 /** A parte do salário que quem saiu de casa manda para a criança. */
 const PENSAO = 0.3;

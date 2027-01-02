@@ -26,7 +26,7 @@ export function quemE(c: Palco, quem: string): { papel: string; ap: Aparencia } 
   const { e } = c;
   if (quem === 'eu') return { papel: 'eu', ap: e.eu };
   if (quem === 'ad') return adulto(e);
-  if (quem === 'ator') { const ap = e.ator ? e.quem(e.ator) : undefined; return ap ? { papel: e.ator!, ap } : { papel: '', ap: e.quem('amigo') ?? alguem('pessoa da história', e.eu.idade, !e.eu.mulher, 'listrada') }; }
+  if (quem === 'ator') { const ap = e.ator ? (e.quem(e.ator) ?? e.partiu) : undefined; return ap ? { papel: e.ator!, ap } : { papel: '', ap: e.quem('amigo') ?? alguem('pessoa da história', e.eu.idade, !e.eu.mulher, 'listrada') }; }
   if (!quem.includes('/')) { const ap = e.quem(quem); if (ap) return { papel: quem, ap }; if (['mae', 'pai', 'avo'].includes(quem)) return adulto(e, [quem]); return { papel: '', ap: alguem(quem, quem === 'irmao' ? Math.max(4, e.eu.idade - 2) : e.eu.idade, !e.eu.mulher, 'listrada') }; }
   const [nome, idade, sexo, roupa] = quem.split('/');
   const anos = !idade ? e.eu.idade : idade.startsWith('+') ? e.eu.idade + +idade : +idade;

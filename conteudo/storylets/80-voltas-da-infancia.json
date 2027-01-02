@@ -184,7 +184,7 @@
         "costume": "presente",
         "resultado": {
           "texto": "Ela olhou a foto antes de olhar para você. “Eu era bonita, hein?” Na segunda, saiu às sete, de batom. Você fez o jantar. Queimou, e ela repetiu.",
-          "efeitos": {"mae.vinculo": 6, "felicidade": 2, "mae.renda": 18000, "removerMarcas": ["mae_em_casa"]}
+          "efeitos": {"mae.vinculo": 6, "felicidade": 2, "removerMarcas": ["mae_em_casa"]}
         }
       },
       {

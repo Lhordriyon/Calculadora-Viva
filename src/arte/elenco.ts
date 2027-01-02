@@ -203,8 +203,9 @@ export function deCasa(vida: EstadoVida): string[] {
     // Depois da separação, a casa é a de quem ficou com a criança.
     const separados = Boolean(eu.q['pais_separados']); const comOPai = Boolean(eu.q['guarda_do_pai']) && vivo('pai');
     if (vivo('mae') && !(separados && comOPai)) lista.push('mae');
-    if (vivo('pai') && (!separados || comOPai)) lista.push('pai');
-    if (!lista.length && vivo('avo')) lista.push('avo');
+    // Quem foi embora não está na sala (e quem voltou, voltou para o domingo, não para a casa). A avó que mora junto está.
+    if (vivo('pai') && !e['pai']!.q['ausente'] && !e['pai']!.q['voltou'] && (!separados || comOPai)) lista.push('pai');
+    if (vivo('avo') && (!lista.length || e['avo']!.q['mora_junto'])) lista.push('avo');
     // Com muitos irmãos, a sala não cabe todos: a cada ano é outro que está nela.
     const irmaos = IRMAOS.filter((i) => vivo(i) && vida.ano - (e[i]!.nascimento ?? 0) < 22);
     for (let k = 0; k < irmaos.length && lista.length < (vivo('pet') ? 3 : 4); k++) lista.push(irmaos[(k + vida.idade) % irmaos.length]!);

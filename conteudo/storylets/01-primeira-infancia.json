@@ -302,7 +302,35 @@
         "resumo": "brigou por um balde na pracinha",
         "resultado": {
           "texto": "Puxa daqui, puxa de lá, alça arrebentada. Choro dos dois lados, e as mães trocam um olhar de guerra fria.",
-          "efeitos": { "amigo.vinculo": -6, "felicidade": -1, "marcas": ["voluntarioso"] }
+          "efeitos": { "amigo.vinculo": -6, "felicidade": -1, "marcas": ["voluntarioso"], "agendar": [{ "evento": "a_alca_de_arame", "em": [1, 2] }] }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a_alca_de_arame",
+    "encenada": true,
+    "apenasAgendado": true,
+    "vence": 2,
+    "condicoes": { "amigo.vivo": true },
+    "texto": "{amigo} voltou à pracinha com o balde da briga. A alça nova é de arame, torta, feita em casa. {amigo:Ele|Ela} põe o balde na areia, bem no meio de vocês, e espera.",
+    "resumo": "viu {amigo} trazer de volta o balde da briga, com alça de arame",
+    "escolhas": [
+      {
+        "texto": "Encher o balde até a boca",
+        "resumo": "fez as pazes com {amigo} em cima de um balde de areia",
+        "resultado": {
+          "texto": "Foram onze castelos e uma represa. O arame aguentou; os braços, não. {amigo} levou o balde para casa e, no sábado, trouxe de volta.",
+          "efeitos": { "amigo.vinculo": 12, "felicidade": 3, "marcas": ["amigo_de_infancia"] }
+        }
+      },
+      {
+        "texto": "Puxar, para ver se aguenta",
+        "costume": "crianca",
+        "resumo": "testou a alça de arame do balde com {amigo}",
+        "resultado": {
+          "texto": "Você puxou de um lado, {amigo} do outro. A alça aguentou, e quem caiu sentado foi todo mundo. Desta vez, rindo.",
+          "efeitos": { "amigo.vinculo": 6, "felicidade": 2 }
         }
       }
     ]
@@ -586,7 +614,7 @@
         "resumo": "incentivou a mãe a voltar a trabalhar",
         "resultado": {
           "texto": "Ela volta, cansada e feliz. O mês respira, e você ganha uma mãe que conta histórias do trabalho no jantar.",
-          "efeitos": { "mae.vinculo": 4, "felicidade": 1, "mae.renda": 18000, "removerMarcas": ["mae_em_casa"] }
+          "efeitos": { "mae.vinculo": 4, "felicidade": 1, "removerMarcas": ["mae_em_casa"] }
         }
       },
       {

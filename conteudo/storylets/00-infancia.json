@@ -128,7 +128,7 @@
         "bloqueio": "{mae} já está em casa",
         "resultado": {
           "texto": "{pediu}. {em_casa}, mas você tem plateia para cada palavra nova.",
-          "efeitos": { "inteligencia": 2, "mae.vinculo": 8, "mae.renda": { "definir": 0 }, "marcas": ["mae_em_casa"] }
+          "efeitos": { "inteligencia": 2, "mae.vinculo": 8, "mae.renda": { "definir": 0 }, "marcas": ["mae_em_casa"], "agendar": [{ "evento": "mae_quer_voltar_a_trabalhar", "em": [4, 6] }] }
         }
       }
     ]
@@ -578,7 +578,7 @@
         "costume": "calado",
         "resumo": "disse que nem gostava da televisão que venderam",
         "resultado": {
-          "texto": "{ator} fez que acreditou. À noite, sem combinar, vocês dois ficaram um tempo olhando para o quadrado.",
+          "texto": "{ator} fez que acreditou. À noite, sem combinar, {nos:vocês dois|vocês duas} ficaram um tempo olhando para o quadrado.",
           "efeitos": { "felicidade": -2, "ator.vinculo": 3, "ator.confianca": 2, "agendar": [{ "evento": "o_sofa_do_vizinho", "em": [1, 2] }] }
         }
       }
@@ -682,6 +682,8 @@
     "id": "a_terca_em_casa",
     "encenada": true,
     "apenasAgendado": true,
+    "vence": 1,
+    "condicoes": { "marcas": ["ator.desempregado"] },
     "onde": "qualquer",
     "ator": [
       "mae",
@@ -1000,7 +1002,7 @@
     "onde": "qualquer",
     "apenasAgendado": true,
     "condicoes": { "amigo.vivo": true },
-    "texto": "{amigo} apareceu no portão com dois óculos. Um é {amigo:dele|dela}. O outro, sem lente nenhuma, é para você. “Agora eles vão ter que zoar os dois.”",
+    "texto": "{amigo} apareceu no portão com dois óculos. Um é {amigo:dele|dela}. O outro, sem lente nenhuma, é para você. “Agora eles vão ter que zoar em dobro.”",
     "resumo": "ganhou de {amigo} uns óculos sem lente",
     "escolhas": [
       {
@@ -1017,7 +1019,7 @@
         "costume": "risco",
         "resumo": "saiu de óculos sem lente na foto da turma",
         "resultado": {
-          "texto": "Na foto, vocês dois estão no meio, sérios, com o dedo no nariz dos óculos. O fotógrafo pediu uma foto sem graça. “Essa é a sem graça”, {amigo} disse.",
+          "texto": "Na foto, vocês estão no meio, sem um sorriso, com o dedo no nariz dos óculos. O fotógrafo pediu uma foto sem graça. “Essa é a sem graça”, {amigo} disse.",
           "efeitos": { "felicidade": 3, "aparencia": 1, "amigo.vinculo": 5 }
         }
       },

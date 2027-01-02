@@ -55,7 +55,7 @@
         "texto": "Pedir a mesa de volta",
         "resumo": "pediu a mesa do jantar de volta",
         "resultado": {
-          "texto": "{mae} olhou para a pilha, olhou para você e forrou o chão. Jantaram os dois num canto livre, como num piquenique. Depois ela costurou até tarde.",
+          "texto": "{mae} olhou para a pilha, olhou para você e forrou o chão. Vocês jantaram num canto livre, como num piquenique. Depois ela costurou até tarde.",
           "efeitos": {
             "mae.vinculo": 3,
             "felicidade": 2,

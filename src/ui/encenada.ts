@@ -39,7 +39,14 @@ export function elencoDe(vida: EstadoVida, deQuem: string | undefined): Elenco {
 }
 /** A história é de uma irmã e a casa tem três: quem entra na cena é ela, e não o primeiro irmão da lista. */
 const daHistoria = (quem: Elenco['quem'], ator: string | undefined): Elenco['quem'] => (papel) => (ator && (papel === 'ator' || papel === papelBase(ator)) && quem(ator)) || quem(papel);
+/** Quem foi embora só entra na cena que fala dele: a mesada vinha da mão do pai que a criança nunca viu. */
+const quemEsta = (vida: EstadoVida, quem: Elenco['quem'], resto: Pick<Encenada, 'ator' | 'texto' | 'resultado'>): Elenco['quem'] => (papel) => {
+  const en = vida.entidades[papel];
+  if (!en?.q['ausente'] || resto.ator === papel) return quem(papel);
+  const dito = `${resto.texto} ${resto.resultado}`;
+  return dito.includes(en.nome) || (papel === 'pai' && /\b(seu|o|do|ao|um) pai\b/i.test(dito)) ? quem(papel) : undefined;
+};
 /** O que a cena encenada recebe da vida; o momento, a escolha e o texto vêm de quem a chama. */
 export const encenadaDe = (vida: EstadoVida, conteudo: Conteudo, elenco: Elenco, t: number, resto: Pick<Encenada, 'quando' | 'escolha' | 'certo' | 'ator' | 'texto' | 'resultado'>): Encenada => ({
-  t, ...resto, ...elenco, cuida: moraEmOutraCasa(vida, 'mae') && !`${resto.texto} ${resto.resultado}`.includes(vida.entidades['mae']?.nome ?? '\0') ? 'pai' : undefined, quem: daHistoria(elenco.quem, resto.ator), bicho: vida.entidades['pet'] && vida.entidades['pet'].vivo !== false ? (k, pula) => bichoDe(vida, 'pet', k, pula) : undefined, marca: (m) => (vida.entidades['eu']!.q[m]?.v ?? 0) > 0, ctx: ctxDe(vida, conteudo, { t, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 }),
+  t, ...resto, ...elenco, cuida: moraEmOutraCasa(vida, 'mae') && !`${resto.texto} ${resto.resultado}`.includes(vida.entidades['mae']?.nome ?? '\0') ? 'pai' : undefined, quem: daHistoria(quemEsta(vida, elenco.quem, resto), resto.ator), bicho: vida.entidades['pet'] && vida.entidades['pet'].vivo !== false ? (k, pula) => bichoDe(vida, 'pet', k, pula) : undefined, marca: (m) => (vida.entidades['eu']!.q[m]?.v ?? 0) > 0, ctx: ctxDe(vida, conteudo, { t, semente: vida.semente % 1000, noite: false, ligado: (_, padrao) => padrao, canal: () => 0 }),
 });

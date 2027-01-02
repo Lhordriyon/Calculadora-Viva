@@ -1,8 +1,8 @@
 import { aCartaEntregueErrado, aCicatrizDaLadeira, aGalinhaEOSindico, aMateriaQueVoceColou, aSombraDaArvore, abrirACapsula, capsulaDoTempo, cartaParaAPessoaErrada, colarNaProva, cortarOProprioCabelo, criarUmaGalinha, oBarbeiroPercebeu, plantarArvore, quemGuardouACarta } from './encena/telhas2.ts';
-import { aSenhoraDoTrote, levarDaVenda, oCobradorLembra, oDonoDaquelaVenda, oPapagaioFala, palavraoNoPapagaio, pularACatraca, troteNoTelefone } from './encena/telhas.ts';
+import { aSenhoraDoTrote, levarDaVenda, oCobradorLembra, oDonoDaquelaVenda, oPapagaioAtende, oPapagaioFala, palavraoNoPapagaio, pularACatraca, troteNoTelefone } from './encena/telhas.ts';
 import { aTvFoiEmbora, aTvVoltou, oCanalUnico, oSofaDoVizinho } from './encena/tv.ts';
 import { boletimNaMochila, fiado, jaComi, oPratoComPires, sapatoGrande } from './encena/apertos.ts';
-import { acidenteEmCasa, baldeDaPracinha, primeiraPalavra, primeiroDia } from './encena/comecos.ts';
+import { acidenteEmCasa, aAlcaDeArame, baldeDaPracinha, primeiraPalavra, primeiroDia } from './encena/comecos.ts';
 import { festaEscondida, festaTema, noiteDaVela, radioDaAvo, sonho } from './encena/crescidos.ts';
 import { brigaEmCasa, brigaIrmao, historiasOuTelas, lutoCedo, peitoChiando, separacao } from './encena/entreNos.ts';
 import { bullying, esporte, primeiroPalco } from './encena/tentativas.ts';
@@ -138,6 +138,7 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   primeira_palavra: primeiraPalavra,
   acidente_em_casa: acidenteEmCasa,
   balde_da_pracinha: baldeDaPracinha,
+  a_alca_de_arame: aAlcaDeArame,
   primeiro_dia_escola: primeiroDia,
   birra_no_mercado: birra,
   cachorro_caramelo: caramelada,
@@ -160,6 +161,7 @@ export const CENARIOS: Readonly<Record<string, Cenario>> = {
   o_dono_daquela_venda: oDonoDaquelaVenda,
   palavrao_no_papagaio: palavraoNoPapagaio,
   o_papagaio_fala_na_visita: oPapagaioFala,
+  o_papagaio_atende: oPapagaioAtende,
   trote_no_telefone: troteNoTelefone,
   a_senhora_do_trote: aSenhoraDoTrote,
   plantar_uma_arvore: plantarArvore,

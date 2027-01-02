@@ -6,7 +6,7 @@
  * iniciativa: um storylet de personagem, escolhido pela regra dele (traço,
  * situação, saliência).
  */
-import { apertoDaFamilia, reservaDaFamilia } from './bolso.ts';
+import { apertoDaFamilia, rendaDaFamilia, reservaDaFamilia, salarioDeAntes } from './bolso.ts';
 import { lembrancaDosAvos } from './netos.ts';
 import { acertarFronteira, cidadeNoBrasil, moraFora } from './fora.ts';
 import { daNacao } from './nacoes.ts';
@@ -186,6 +186,10 @@ function comoPerdeu(e: EstadoVida, papel: string, en: Entidade, irmao: boolean):
   if (vezes === 0) return `perdeu o emprego de ${ocupacao}`;
   return vezes === 1 ? `tinha arrumado trabalho de novo, como ${ocupacao}, e perdeu` : `perdeu mais um emprego, agora o de ${ocupacao}`;
 }
+
+/** Por ano: abaixo disto, sem o salário da mãe, a casa vive do que guardou (um salário mínimo por mês); e o que sobra quando a conta não espera mais. */
+const CASA_QUE_SE_SEGURA = 18_000;
+const RESERVA_NO_FIM = 3000;
 
 function rendaDaClasse(e: EstadoVida, c: Conteudo): number {
   const classe = c.mundo.classes[e.entidades['eu']!.n['classe_origem'] ?? 2] ?? c.mundo.classes[2]!;
@@ -531,6 +535,16 @@ export function regrasDosPersonagens(
             pelaFase === null ? [] : [pelaFase],
           );
         }
+      } else if (papel === 'mae' && e.entidades['eu']!.q['mae_em_casa']) {
+        // Quem largou o emprego não é demitida. Fica enquanto outro salário ou o que está guardado segurar a casa; depois, volta.
+        if ((rendaDaFamilia(e) ?? 0) < CASA_QUE_SE_SEGURA && reservaDaFamilia(e) < RESERVA_NO_FIM) {
+          const largou = e.entidades['eu']!.q['mae_em_casa'].causa;
+          const salario = salarioDeAntes(e);
+          acontecer(e, c, papel, 'voltou_pelo_mes', (reg) => {
+            perder(e, reg, 'eu', 'mae_em_casa');
+            definirNumero(e, reg, papel, 'renda', salario);
+          }, {}, largou === null ? [] : [largou]);
+        }
       } else if (!en.q['ausente'] && !en.q['dono_do_negocio'] && !setor?.estavel && idade >= 18) {
         // Desemprego do lugar (relativo a 8%) vezes o momento do país, conforme o setor sente o ciclo.
         const desemprego = (desempregoOndeMora(e, c, en) / 0.08) * (1 + (fase.desemprego - 1) * (setor?.ciclo ?? 1));
@@ -576,7 +590,8 @@ export function regrasDosPersonagens(
       const guarda = trabalhando ? (en.n['renda'] ?? 0) * (classe.poupanca + (traco?.poupanca ?? 0)) : 0;
       // Sem o salário, a casa corta o que dá e tira o resto do que estava guardado (a renda de quem foi demitido ficou em 30%).
       const perdido = irmao ? 0 : (en.n['renda'] ?? 0) * (0.7 / 0.3) * DO_SALARIO_PERDIDO;
-      const aperto = en.q['desempregado'] ? Math.max(6000 * (lugar?.n['custo_vida'] ?? 1), perdido) : 0;
+      const semSalario = papel === 'mae' && e.entidades['eu']!.q['mae_em_casa'] && (rendaDaFamilia(e) ?? 0) < CASA_QUE_SE_SEGURA;
+      const aperto = en.q['desempregado'] || semSalario ? Math.max(6000 * (lugar?.n['custo_vida'] ?? 1), perdido) : 0;
       // Rende um pouco acima da inflação (e sobe e desce com o ciclo); depois dos 65, a saúde e a família consomem parte do que foi guardado.
       const rende = Math.max(0, dinheiro) * ((idade >= IDADE_APOSENTADORIA ? -0.03 : 0.01) + fase.retorno);
       somar(e, regAno, papel, 'dinheiro', guarda - aperto + rende, 'dinheiro', 'mercado');

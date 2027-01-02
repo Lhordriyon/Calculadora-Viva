@@ -86,6 +86,10 @@
         { "se": { "eu.idade": { "max": 17 }, "classe_origem": { "min": 4 } }, "texto": "[a prova oral, com a banca inteira|o simulado que o colégio cola no mural, com nome e nota]" },
         { "se": { "eu.idade": { "max": 17 } }, "texto": "[a prova da bolsa de estudos|o teste do jovem aprendiz]" },
         { "texto": "[o teste da vaga|a conta que o patrão pede para hoje|a prova da seleção]" }
+      ],
+      "no_fim": [
+        { "se": { "eu.idade": { "max": 17 }, "classe_origem": { "min": 4 } }, "texto": "A nota foi para o mural com nome, sobrenome e uma vírgula: 2,5." },
+        { "texto": "No dia seguinte, chamaram outra pessoa." }
       ]
     },
     "palco": "trabalho",
@@ -110,7 +114,7 @@
         "texto": "Enrolar com confiança",
         "resumo": "enrolou de novo na matéria que tinha colado na escola",
         "resultado": {
-          "texto": "Você falou bonito por dez minutos. A pessoa ouviu, fez uma conta no canto do papel e perguntou se você queria refazer. A vaga ficou com outra pessoa.",
+          "texto": "Você falou bonito por dez minutos. A pessoa ouviu, fez uma conta no canto do papel e perguntou se você queria refazer. {no_fim}",
           "efeitos": {
             "felicidade": -2
           }
@@ -5508,7 +5512,7 @@
           "felicidade": 8,
           "agendar": [
             {
-              "evento": "o_papagaio_fala_na_visita",
+              "evento": "o_papagaio_atende",
               "em": [
                 1,
                 4
@@ -5533,8 +5537,8 @@
       "avo.vivo": true
     },
     "tensao": 2,
-    "texto": "Visita importante na casa da sua avó: [a diretora da escola|a comadre mais fofoqueira|o gerente do banco] sentou bem do lado da gaiola. O papagaio se ajeitou no poleiro e mostrou, alto e claro, o que você ensinou a ele.",
-    "resumo": "o papagaio mostrou a uma visita o que quem joga tinha ensinado",
+    "texto": "Visita importante na casa da sua avó: [a diretora da escola|a comadre mais fofoqueira|a gerente do banco] sentou bem do lado da gaiola. O papagaio se ajeitou no poleiro e disse, alto e claro, o palavrão que você ensinou a ele.",
+    "resumo": "o papagaio disse a uma visita o palavrão que quem joga ensinou",
     "escolhas": [
       {
         "texto": "Assumir a autoria",
@@ -5554,6 +5558,43 @@
           "texto": "Ninguém te acusou. Sua avó cobriu a gaiola com um pano de prato e, sem olhar para você, disse que papagaio só repete o que ouve de gente sem-vergonha.",
           "efeitos": {
             "felicidade": 4,
+            "avo.vinculo": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o_papagaio_atende",
+    "encenada": true,
+    "palco": "casa",
+    "apenasAgendado": true,
+    "onde": "qualquer",
+    "condicoes": {
+      "avo.vivo": true
+    },
+    "tensao": 2,
+    "texto": "Visita importante na casa da sua avó: a gerente do banco. O papagaio tocou igual ao telefone, como você ensinou. Ela abriu a bolsa depressa: “Alô? Alô?”",
+    "resumo": "o papagaio tocou como telefone na frente de uma visita",
+    "escolhas": [
+      {
+        "texto": "Passar a gaiola para ela",
+        "resumo": "passou a ligação do papagaio para a visita",
+        "resultado": {
+          "texto": "“É para a senhora.” Ela encostou o ouvido na grade. “Bom dia”, disse o papagaio. Sua avó riu tanto que teve de sentar no chão.",
+          "efeitos": {
+            "felicidade": 7,
+            "avo.vinculo": 4
+          }
+        }
+      },
+      {
+        "texto": "Deixar tocar",
+        "resumo": "deixou a visita procurar o telefone que era o papagaio",
+        "resultado": {
+          "texto": "Ela procurou na bolsa, no sofá e embaixo do tapete. Onze toques depois, foi embora atrás de sinal. Sua avó cobriu a gaiola e olhou para você: “Era engano, não era?”",
+          "efeitos": {
+            "felicidade": 5,
             "avo.vinculo": 2
           }
         }

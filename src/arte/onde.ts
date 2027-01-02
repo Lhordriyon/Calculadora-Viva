@@ -166,7 +166,8 @@ export function nomeDoLugar(onde: Onde, vida: EstadoVida, c: Conteudo): string {
 /** De quem é o retrato na parede: primeiro quem já morreu, depois quem se ama e não mora mais aqui. */
 export function naParede(vida: EstadoVida, emCasa: readonly string[]): string[] {
   const e = vida.entidades;
-  const ha = (id: string): boolean => e[id] !== undefined && e[id]!.tipo === 'pessoa';
+  // O retrato de quem foi embora ninguém pendurou.
+  const ha = (id: string): boolean => e[id] !== undefined && e[id]!.tipo === 'pessoa' && !e[id]!.q['ausente'];
   const filhos = Object.keys(e).filter((k) => k.startsWith('filho') && ha(k));
   const mortos = ['mae', 'pai', 'amor', ...filhos, 'avo'].filter((id) => ha(id) && e[id]!.vivo === false);
   const longe = ['amor', ...filhos, 'mae', 'pai', 'avo'].filter((id) => ha(id) && e[id]!.vivo !== false && !emCasa.includes(id));

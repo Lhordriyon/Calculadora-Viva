@@ -154,11 +154,33 @@ export const palavraoNoPapagaio: Cenario = (q, e) => {
   papagaio(q, 66, 112, t, true); balao(q, 66, 58, 'TRIIIM!', 26, 1); const p = balanco(t, 1) * 30; const ja = gente(q, ap, { lado: 1, tronco: 12, pernas: [[p, p - 26], [-p, -p - 26]], bracos: [[-p - 20, -p + 40], [70, 84]], rosto: { vira: 3, olha: 0, expr: 'susto' } }, 112, 152); gota(q, ja.cabeca[0] - 12, ja.cabeca[1] - 5, t); objeto(q, 146, 126, 30, 30, (o) => { o.ret(3, 0, 24, 12, 16); o.ret(0, 0, 30, 4, 15); o.elipse(15, 7, 4, 4, 6); o.ret(0, 12, 30, 3, 11); o.ret(4, 15, 3, 15, 12); o.ret(23, 15, 3, 15, 12); });
   const j = gente(q, e.eu, { lado: 1, bracos: [[-20, 20], [24, -150]], maosNoRosto: true, rosto: { vira: 2, olha: 0, expr: 'riso' } }, 36, 155); toques.push(toque(papel, 112, 152, ja, 'Já vai! Já vai! …Alô? Alô?'), toque('eu', 36, 155, j, '(Décima primeira vez.)'), { x: 50, y: 78, w: 34, h: 36, fala: 'Triiim. Triiim.' }); return toques;
 };
+/** O que aprendeu a tocar: a visita procura o próprio telefone, e a ligação é do papagaio. */
+export const oPapagaioAtende: Cenario = (q, e) => {
+  const { t } = e; const { papel, ap } = avoDe(e); salaDaAvo(q, e); const visita = alguem('gerente do banco em visita', 49, true, 'blazer'); const toca = t % 16 < 11; const treme = toca ? (t % 4 < 2 ? 1 : -1) : 0;
+  const aparelhinho = (x: number, y: number): void => objeto(q, x, y, 7, 11, (o) => { o.ret(0, 0, 7, 11, 1); o.ret(1, 1, 5, 7, toca ? 28 : 2); });
+  if (e.quando === 'depois' && e.escolha === 0) {
+    // A gaiola no colo da visita, com o ouvido na grade.
+    sofa(q, 84, 148, 84, 26, 25, 27); const jv = naCadeira(q, visita, 128, 146, { tronco: -10, bracos: [[-60, -40], [-20, -70]], rosto: { vira: -3, olha: -1, expr: t % 30 < 16 ? 'serio' : 'susto', fala: t % 30 < 8 } }); papagaio(q, 98, 128, t, true); balao(q, 84, 62, 'BOM DIA', 22, 1);
+    const ja = gente(q, ap, { bracos: [[-46, 168], [46, -168]], rosto: { vira: -1, expr: 'riso', fala: t % 4 < 2 } }, 166, 153); const j = gente(q, e.eu, { lado: 1, bracos: [[-20, 20], [70, 84]], rosto: { vira: 2, olha: 1, expr: 'sorriso', fala: t % 12 < 4 } }, 50, 153);
+    return [toque('eu', 50, 153, j, 'É da agência. Parece urgente.'), toque('', 128, 146, jv, 'Alô? Quem fala? …Bom dia!'), toque(papel, 166, 153, ja, 'Ai, minha barriga!')];
+  }
+  if (e.quando === 'depois') {
+    // A bolsa virada no tapete, e ela de quatro, atrás do toque.
+    papagaio(q, 52 + treme, 104, t, toca); if (toca) balao(q, 62, 50, 'TRIIIM!', 26, 1); sofa(q, 122, 148, 60, 26, 25, 27);
+    const jv = gente(q, visita, { lado: 1, quadril: 6, tronco: 62, pernas: [[-20, -70], [-30, -80]], bracos: [[60, 20 + balanco(t, 2) * 14], [90, 50]], rosto: { vira: 3, olha: 1, expr: 'dor' } }, 98, 153); objeto(q, 126, 144, 20, 12, (o) => { o.ret(0, 0, 20, 12, 12); o.ret(3, 2, 14, 7, 1); }); for (let i = 0; i < 4; i++) q.ret(118 + i * 9, 155 + (i % 2), 5, 3, [16, 6, 31, 19][i]!);
+    const j = gente(q, e.eu, { bracos: [[20, -30], [-20, 30]], bracosAtras: true, rosto: { vira: 1, olha: -1, expr: 'sorriso' } }, 30, 154); const ja = gente(q, ap, { bracos: [[-36, 74], [36, -74]], rosto: { vira: -2, olha: 1, expr: 'serio' } }, 168, 152);
+    return [toque('eu', 30, 154, j, '(Nove. Dez. Onze toques.)'), toque('', 98, 150, jv, 'Está tocando AQUI embaixo!'), toque(papel, 168, 152, ja, 'Que coisa. O meu está mudo.')];
+  }
+  sofa(q, 92, 148, 74, 26, 25, 27); papagaio(q, 88 + treme, 106, t, toca); if (toca) balao(q, 88, 54, 'TRIIIM!', 26, 1);
+  const jv = naCadeira(q, visita, 144, 146, { bracos: [[-30, 60], [60, 150]], rosto: { vira: -1, olha: -1, expr: 'susto', fala: t % 6 < 3 } }); aparelhinho(jv.maos[1][0] - 3, jv.maos[1][1] - 8); objeto(q, 112, 136, 18, 13, (o) => { o.ret(0, 3, 18, 10, 12); o.ret(5, 0, 8, 3, 11); o.ret(8, 6, 2, 3, 19); });
+  const ja = gente(q, ap, { lado: 1, tronco: 6, bracos: [[-30, 30], [60, 70]], rosto: { vira: -3, olha: 0, expr: 'susto' } }, 176, 153); const j = gente(q, e.eu, { bracos: [[-20, 20], [20, -20]], rosto: { vira: 2, olha: 0, expr: 'vergonha' } }, 46, 154);
+  return [toque('', 144, 146, jv, 'Alô? Alô? Não completa!'), toque(papel, 176, 153, ja, 'Deixa que eu aten… espera aí.'), toque('eu', 46, 154, j, '(É a cobrar.)')];
+};
 export const oPapagaioFala: Cenario = (q, e) => {
-  const { t } = e; const toques: Toque[] = []; const { papel, ap } = avoDe(e); salaDaAvo(q, e); const visita = alguem('visita importante', 52, true, 'blazer'); const telefone = e.ctx.semente % 2 === 0;
+  const { t } = e; const toques: Toque[] = []; const { papel, ap } = avoDe(e); salaDaAvo(q, e); const visita = alguem('visita importante', 52, true, 'blazer');
   sofa(q, 92, 148, 74, 26, 25, 27); const poe = e.quando === 'antes' || e.escolha === 0;
   const jv = naCadeira(q, visita, 144, 146, e.quando === 'antes' ? { bracos: [[-30, 60], [40, -120]], rosto: { vira: -2, olha: -1, expr: 'susto' } } : e.escolha === 0 ? { tronco: 4, bracos: [[-40, 60], [50, -60]], rosto: { vira: -1, olha: -1, expr: 'riso', fala: t % 4 < 2 } } : { bracos: [[-30, 60], [40, -60]], rosto: { vira: -2, olha: 0, expr: 'serio' } }); objeto(q, jv.maos[1][0] - 4, jv.maos[1][1] - 4, 9, 7, (o) => { o.ret(0, 0, 9, 6, 6); o.ret(1, 1, 7, 1, 12); });
-  papagaio(q, 88, 106, t, poe, e.quando === 'depois' && e.escolha === 1); if (e.quando === 'antes') balao(q, 88, 54, telefone ? 'TRIIIM!' : '!#$%&!', 16, 1);
+  papagaio(q, 88, 106, t, poe, e.quando === 'depois' && e.escolha === 1); if (e.quando === 'antes') balao(q, 88, 54, '!#$%&!', 16, 1);
   if (e.quando === 'antes') { const ja = gente(q, ap, { bracos: [[-50, 150], [50, -150]], maosNoRosto: true, rosto: { vira: 1, olha: 0, expr: 'susto' } }, 112, 152); const j = gente(q, e.eu, { bracos: [[-20, 20], [20, -20]], rosto: { vira: 2, olha: 0, expr: 'vergonha' } }, 46, 154); toques.push(toque('', 144, 146, jv, 'O que foi que esse bicho disse?'), toque(papel, 112, 152, ja, 'Ele… ele veio assim da loja.'), toque('eu', 46, 154, j, '(Dicção perfeita. Infelizmente.)')); return toques; }
   if (e.escolha === 0) { const ja = gente(q, ap, { lado: -1, bracos: [[-70, -84], [-40, -60]], rosto: { vira: -2, olha: 1, expr: 'serio' } }, 100, 153); const j = gente(q, e.eu, { bracos: [[-30, 30], [40, 160]], rosto: { vira: 1, olha: 0, expr: t % 20 < 8 ? 'dor' : 'vergonha' } }, 56, 155); objeto(q, 30, 138, 18, 12, (o) => { o.ret(0, 4, 18, 8, 9); o.ret(0, 2, 18, 3, 12); o.ret(0, 7, 18, 1, 20); }); balao(q, 140, 62, 'HAHAHA', 26, 1); toques.push(toque('eu', 56, 155, j, 'Fui eu. …Ai!'), toque(papel, 100, 153, ja, 'Come o bolo e fica quieto.'.replace('quieto', e.eu.mulher ? 'quieta' : 'quieto')), toque('', 144, 146, jv, 'Água! Alguém me traz uma água!')); return toques; }
   const ja = gente(q, ap, { bracos: [[-40, 60], [40, -60]], rosto: { vira: 2, olha: 0, expr: 'serio', fala: t % 12 < 5 } }, 112, 152); const j = gente(q, e.eu, { bracos: [[20, -30], [-20, 30]], bracosAtras: true, queixo: [0, -2], rosto: { vira: -1, olha: -1, expr: 'foco' } }, 46, 154); toques.push(toque('eu', 46, 154, j, '(Bonito, esse teto.)'), toque(papel, 112, 152, ja, 'Papagaio só repete o que ouve.'), { x: 72, y: 72, w: 34, h: 36, fala: '(Abafado) …dia!' }); return toques;

@@ -63,7 +63,7 @@
         "texto": "Pegar emprestado e pagar em parcelas",
         "resumo": "pediu emprestado a {ator.quem} para sair do aperto",
         "resultado": {
-          "texto": "{ator:Ele|Ela} riu, viu que era sério e foi buscar uma caneta. Ficou combinado em cinco parcelas, com o papel preso na geladeira dos dois lados.",
+          "texto": "{ator:Ele|Ela} riu, viu que era sério e foi buscar uma caneta. Ficou combinado em cinco parcelas, com o papel preso na geladeira por dois ímãs.",
           "efeitos": { "emprestar": { "de": "ator", "para": "eu", "valor": 20000, "anos": 5 }, "ator.confianca": 5, "felicidade": 1 }
         }
       },
@@ -191,7 +191,7 @@
         "texto": "Comer a gelatina do quarto",
         "resumo": "comeu a gelatina de {ator.quem} no hospital",
         "resultado": {
-          "texto": "Tinha gosto de copo. Você fez uma careta tão grande que {ator} riu até o aparelho apitar. A enfermeira entrou correndo e achou os dois de boca verde.",
+          "texto": "Tinha gosto de copo. Você fez uma careta tão grande que {ator} riu até o aparelho apitar. A enfermeira entrou correndo e achou {nos:os dois|as duas} de boca verde.",
           "efeitos": {
             "felicidade": 3,
             "ator.vinculo": 6,
@@ -259,7 +259,7 @@
         "texto": "Dividir a gelatina",
         "resumo": "dividiu a gelatina verde com {ator.quem}",
         "resultado": {
-          "texto": "Uma colher para cada um. Continua com gosto de copo. Nenhum dos dois quis ser o primeiro a parar.",
+          "texto": "Uma colher para cada um. Continua com gosto de copo. {nos:Nenhum dos dois quis ser o primeiro|Nenhuma das duas quis ser a primeira} a parar.",
           "efeitos": {
             "felicidade": 4,
             "ator.vinculo": 6
@@ -590,7 +590,7 @@
         "texto": "Ir junto",
         "resumo": "foi à igreja com a família",
         "resultado": {
-          "texto": "[O sermão foi longo, e o bolo da saída valeu. {ator} apresentou você para a igreja inteira.|Você errou a hora de levantar duas vezes. {ator} cantou alto o bastante pelos dois.|{ator} guardou o seu lugar com a bolsa e não olhou para trás nenhuma vez. Sabia que você vinha.]",
+          "texto": "[O sermão foi longo, e o bolo da saída valeu. {ator} apresentou você para a igreja inteira.|Você errou a hora de levantar duas vezes. {ator} cantou alto o bastante {nos:pelos dois|pelas duas}.|{ator} guardou o seu lugar com a bolsa e não olhou para trás nenhuma vez. Sabia que você vinha.]",
           "efeitos": { "ator.vinculo": 6, "felicidade": 0.5 }
         }
       },

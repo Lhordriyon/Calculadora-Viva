@@ -837,6 +837,18 @@
         ]
       }
     },
+    "voltou_pelo_mes": {
+      "textos": [
+        "O que estava guardado acabou antes do mês. {ator.quem} voltou a trabalhar: {ator.ocupacao}, como antes. {em_casa}"
+      ],
+      "trechos": {
+        "em_casa": [
+          { "se": { "idade": { "max": 5 } }, "texto": "[Você chorou na porta. Ela, no ônibus.|A vizinha ficou com você, e com a novela no volume dela.]" },
+          { "texto": "[Deixou o jantar pronto e um bilhete na geladeira.|No primeiro pagamento, teve pizza.]" }
+        ]
+      },
+      "resumo": "{ator.quem} voltou a trabalhar quando o dinheiro acabou"
+    },
     "achou_trabalho": {
       "textos": [
         "{ator.quem} estava sem trabalho desde que você nasceu e voltou este ano: {ator.ocupacao}, como antes. [A casa respirou.|O despertador voltou a tocar cedo.|No primeiro pagamento, teve pizza.|Pagou primeiro a vizinha que tinha emprestado.]"

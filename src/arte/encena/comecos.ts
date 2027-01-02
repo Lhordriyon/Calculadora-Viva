@@ -248,3 +248,28 @@ export const primeiroDia: Cenario = (q, e) => {
   toques.push(toque('eu', 58, 152, j, 'O meu é de queijo. Muito bom. Ótimo.'), toque('amigo', 176, 132, ja, 'Ei! Vem! …Tá bom, não vem.'));
   return toques;
 };
+
+/** O balde da briga com a alça de arame: a remendada se vê de longe. */
+function baldeRemendado(q: Quadro, x: number, y: number, cheio = false): void {
+  balde(q, x, y, false); if (cheio) objeto(q, x - 5, y - 14, 11, 5, (o) => { o.elipse(5, 4, 5, 4, 9); });
+  for (const [ax, ay, bx, by] of [[-6, -10, -5, -16], [-5, -16, 0, -19], [0, -19, 5, -15], [5, -15, 6, -10]] as const) { q.linha(x + ax, y + ay, x + bx, y + by, 3); q.linha(x + ax + 1, y + ay, x + bx + 1, y + by, 5); }
+  q.ret(x + 6, y - 12, 4, 1, 5); q.ret(x + 9, y - 14, 1, 2, 5);
+}
+const castelinho = (q: Quadro, x: number, y: number): void => objeto(q, x - 7, y - 11, 15, 12, (o) => { o.ret(0, 4, 15, 8, 9); o.ret(1, 1, 3, 4, 9); o.ret(6, 1, 3, 4, 9); o.ret(11, 1, 3, 4, 9); o.ret(6, 8, 3, 4, 12); });
+export const aAlcaDeArame: Cenario = (q, e) => {
+  const { t } = e; const toques: Toque[] = []; const eu: Aparencia = { ...e.eu, estado: 'saudavel' }; const amigo = e.quem('amigo') ?? alguem('do balde', e.eu.idade, false, 'listrada'); pracinha(q, t, true, e.ctx.nivel);
+  if (e.quando === 'antes') {
+    const ja = gente(q, amigo, { lado: -1, tronco: -8, bracos: [[-30, -40], [20, -20]], rosto: { vira: -2, olha: 1, expr: 'vergonha', pisca: t % 29 === 0 } }, 132, 148); baldeRemendado(q, 100, 152);
+    const j = gente(q, eu, { bracos: [[-20, 20], [20, -20]], rosto: { vira: 2, olha: 1, expr: t % 40 < 20 ? 'serio' : 'susto' } }, 66, 150); toques.push(toque('eu', 66, 150, j, '(É o MEU balde. Com um arame.)'), toque('amigo', 132, 148, ja, 'Eu consertei. Foi meio torto.')); return toques;
+  }
+  if (e.escolha === 0) {
+    const n = Math.min(4, 1 + Math.floor(t / 9)); for (let i = 0; i < n; i++) castelinho(q, [48, 152, 30, 170][i]!, [140, 140, 152, 152][i]!);
+    const j = gente(q, eu, { ...SENTA, bracos: [[-30, 20], [60 + balanco(t, 2) * 16, 84]], rosto: { vira: 2, olha: 1, expr: 'riso' } }, 78, 148); const ja = gente(q, amigo, { ...SENTA, bracos: [[-60 - balanco(t, 2) * 16, -84], [30, -20]], rosto: { vira: -2, olha: 1, expr: 'riso' } }, 126, 148); baldeRemendado(q, 102, 152, true);
+    toques.push(toque('eu', 78, 148, j, 'Mais! Falta a represa!'), toque('amigo', 126, 148, ja, 'O arame aguenta. Eu testei em casa.')); return toques;
+  }
+  // Cada um puxa de um lado, até cair.
+  const caiu = t > 16; const d = caiu ? 0 : balanco(t, 1) * 3;
+  const j = gente(q, eu, caiu ? { ...SENTA, bracos: [[-50, -30], [50, 30]], rosto: { vira: 2, expr: 'riso' } } : { lado: 1, tronco: -18, bracos: [[70, 84], [66, 80]], rosto: { vira: 3, olha: 1, expr: 'foco' } }, caiu ? 60 : 78 + d, 150); const ja = gente(q, amigo, caiu ? { ...SENTA, bracos: [[-50, -30], [50, 30]], rosto: { vira: -2, expr: 'riso' } } : { lado: -1, tronco: 18, bracos: [[-70, -84], [-66, -80]], rosto: { vira: -3, olha: 1, expr: 'foco' } }, caiu ? 142 : 124 + d, 150); baldeRemendado(q, 101 + d, caiu ? 152 : 138);
+  toques.push(toque('eu', caiu ? 60 : 78, 150, j, caiu ? 'De novo! De novo!' : 'Hnnnngh!'), toque('amigo', caiu ? 142 : 124, 150, ja, caiu ? 'Meu bumbum!' : 'NÃO… VAI… SOLTAR!')); return toques;
+};
+export { baldeRemendado };

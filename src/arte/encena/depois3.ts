@@ -110,7 +110,10 @@ export const DEPOIS3: Record<string, Record<string, Passo>> = {
   },
   a_materia_que_voce_colou: {
     0: (c) => { comodo(c, 6, 5, 'marmore', 9, 20); cartaz(c, 66, 62, ['X+2=9', 'X=7'], 22, 6); em(c, 'eu', 70, 'acena', 'riso', 'Sete! Dá sete! E eu sei POR QUÊ!'); em(c, 'quem aplica o teste/45/f/blazer', 132, 'dae', 'sorriso', 'Dá sete. Conta limpa.'); cartaz(c, 140, 62, ['CERTO'], 6, 22); },
-    1: (c) => { comodo(c, 6, 5, 'marmore', 9, 20); objeto(c.q, 124, 64, 46, 86, (o) => { o.ret(0, 0, 46, 86, 12); o.ret(4, 4, 38, 82, 20); }); em(c, 'quem passou/28/f/blazer', 118, 'da', 'riso', 'Muito prazer!'); em(c, 'quem aplica o teste/45/f/blazer', 160, 'dae', 'sorriso', 'Entra, entra.'); caixa(c, 40, 138, 46, 10, 26); senta(c, 'eu', 62, 'frente', 'vergonha', 'Falei bonito, pelo menos.'); cartaz(c, 64, 62, ['VAGA: 1'], 16); },
+    1: (c) => {
+      // No colégio, a nota vai para o mural; na vaga, outra pessoa entra pela porta.
+      if (/mural/.test(c.e.resultado ?? c.e.texto ?? '')) { comodo(c, 6, 5, 'marmore', 9, 20); objeto(c.q, 94, 54, 78, 56, (o) => { o.ret(0, 0, 78, 56, 12); o.ret(3, 3, 72, 50, 10); [[6, 30, 8], [27, 31, 9], [56, 9, 7]].forEach(([x, y, n]) => { o.ret(x!, y!, 15, 18, 6); escrever(o, x! + 5, y! + 6, String(n), 22); }); o.ret(8, 7, 38, 21, 6); escrever(o, 13, 11, '2.5', 16, 2); }); em(c, 'eu', 60, 'rosto', 'vergonha', 'A vírgula é a pior parte.', { farda: true, vira: 3 }); em(c, 'colega do mural//x/camiseta', 148, 'apontae', 'riso', 'Dois e MEIO? Meio de quê?', { farda: true }); return; }
+      comodo(c, 6, 5, 'marmore', 9, 20); objeto(c.q, 124, 64, 46, 86, (o) => { o.ret(0, 0, 46, 86, 12); o.ret(4, 4, 38, 82, 20); }); em(c, 'quem passou/28/f/blazer', 118, 'da', 'riso', 'Muito prazer!'); em(c, 'quem aplica o teste/45/f/blazer', 160, 'dae', 'sorriso', 'Entra, entra.'); caixa(c, 40, 138, 46, 10, 26); senta(c, 'eu', 62, 'frente', 'vergonha', 'Falei bonito, pelo menos.'); cartaz(c, 64, 62, ['VAGA: 1'], 16); },
   },
   o_cobrador_lembra: {
     0: (c) => { dentroDoOnibus(c.q, c.t); em(c, FISCAL, 126, 'alto', 'riso', 'Vinte anos de linha! Ninguém nunca voltou!', { ap: { barba: 2, oculos: false } }); em(c, 'eu', 76, 'rosto', 'riso', 'Shh! O ônibus inteiro está olhando!'); em(c, 'senhora do banco da frente/66/f/florido', 166, c.t % 4 < 2 ? 'frente' : 'cruza', 'riso', 'Que bonito!'); },

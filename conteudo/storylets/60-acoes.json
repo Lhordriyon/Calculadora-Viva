@@ -1255,13 +1255,17 @@
     "verbo": "estudar",
     "rotulo": "ouvir uma história",
     "idade": [1, 5],
-    "texto": "{quem_le} leu [o livro do sapo|a história da girafa|o mesmo livro pela vigésima vez] antes de dormir. Você corrigiu quando ela pulou uma página.",
+    "texto": "{quem_le} leu [o livro do sapo|a história da girafa|o mesmo livro pela vigésima vez] antes de dormir. {pagina}",
     "resumo": "ouviu histórias antes de dormir",
     "trechos": {
       "quem_le": [
         { "se": { "mae.vivo": true }, "texto": "{mae}" },
         { "se": { "avo.vivo": true }, "texto": "A vó {avo}" },
         { "texto": "A tia" }
+      ],
+      "pagina": [
+        { "se": { "idade": { "max": 2 } }, "texto": "Quem dormiu primeiro foi ela." },
+        { "texto": "Você corrigiu quando ela pulou uma página." }
       ]
     },
     "efeitos": { "inteligencia": 1.5, "quemCuida": 1 }
