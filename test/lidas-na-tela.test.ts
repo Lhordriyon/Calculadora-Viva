@@ -357,12 +357,13 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
   });
 
   it('quem está na sua vida e resolveu agir tem a vez: o pedido de padrinho não some no meio das cenas do mundo', () => {
-    // Alguns anos têm coisa mais urgente (uma formatura, um aperto, a urna). Vale o melhor de seis anos seguidos, em doze vidas
-    // seguidas: três escolhidas a dedo mudavam de resultado a cada história nova da infância. Em quarenta vidas, dez dão a vez.
+    // Alguns anos têm coisa mais urgente (uma formatura, um aperto, a urna). Vale o melhor de seis anos seguidos, em sessenta
+    // vidas seguidas. Uma em cada quatro dá a vez (30 em 120, medido em duas versões), e o teste pede uma em cada seis: com doze vidas,
+    // pedindo duas, a mesma taxa reprovava por acaso uma vez em seis.
     const s = c.porId.get('padrinho_casamento')!;
     const pedido: Candidato = { s, ator: 'amigo', causa: 'npc', causas: [], saliencia: 5, urgente: false };
     let vidas = 0;
-    for (let semente = 1; semente <= 12; semente++) {
+    for (let semente = 1; semente <= 60; semente++) {
       const e = nascer(c, { semente, ano: 2026 });
       const r = criarRng(semente);
       let melhor = 0;
@@ -380,8 +381,8 @@ describe('o que três vidas inteiras mostraram (I-396 a I-400)', () => {
       }
       if (melhor > 2) vidas++;
     }
-    expect(vidas).toBeGreaterThanOrEqual(2);
-  });
+    expect(vidas).toBeGreaterThanOrEqual(10);
+  }, 240_000);
 });
 
 describe('o que mais três vidas inteiras mostraram (I-401 a I-406)', () => {

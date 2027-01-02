@@ -2,10 +2,10 @@
 import { carro, casinha, ceu } from '../fora.ts';
 import { escrever } from '../letras.ts';
 import { LUGARES } from '../lugares.ts';
-import { objeto, televisao } from '../moveis.ts';
+import { objeto } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
 import { bola, campinho, livro } from './atos.ts';
-import { aula, banco, caixa, calendario, cartaz, casa, celular, comodo, confete, corre, coz, deitado, em, fala, moldura, noChao, noSofa, notas, papel, passou, pat, pratinho, qua, rua, ruaDeNoite, senta, tampo, telaGrande, type Passo } from './kit.ts';
+import { aula, banco, caixa, calendario, cartaz, casa, celular, comodo, confete, corre, coz, deitado, em, fala, moldura, noChao, noSofa, notas, papel, passou, pat, pratinho, qua, rua, ruaDeNoite, senta, tampo, telaGrande, televisao, type Passo } from './kit.ts';
 import { nuvemDePensar } from './lugares.ts';
 import { cursoDaFamilia } from './respostas.ts';
 import { coracao, costas, gota } from './pecas.ts';
@@ -25,7 +25,7 @@ export const DEPOIS2: Record<string, Record<string, Passo>> = {
     '1x': (c) => { campinho(c.q, c.t); c.q.trama(0, 88, 200, 72, 12, 2); banco(c, 48, 50); senta(c, 'eu', 72, 'rosto', 'choro', '(Foi a bola. Não, não foi a bola.)', { cala: true }); bola(c.q, 110, 150); costas(c.q, { ...c.e.eu, idade: 55, roupa: 'linho' }, 156, 140); c.toca(142, 90, 30, 52, 'O olheiro, indo embora. Ele nem dobrou o papel.'); },
   },
   carreira_futebol: {
-    '0x': (c) => { casa(c, 0); noSofa(c, 30, 78); senta(c, 'eu', 62, 'joelho', 'serio', 'Número nove. Era para ser o número nove.'); c.q.ret(68, 134, 8, 14, 6); televisao(c.q, 122, 150, 0); objeto(c.q, 125, 112, 36, 22, (o) => { o.ret(0, 0, 36, 22, 23); o.ret(17, 0, 1, 22, 6); o.elipse(18, 11, 4, 4, 6); o.elipse(18, 11, 3, 3, 23); o.ret(6 + (c.t % 20), 8, 2, 4, 16); o.ret(28 - (c.t % 14), 14, 2, 4, 26); }); c.q.linha(100, 104, 108, 150, 12); c.q.linha(101, 104, 109, 150, 12); c.q.ret(97, 103, 9, 2, 1); c.toca(96, 102, 14, 50, 'A muleta. Dois meses, disse o médico. Depois disse outra coisa.'); },
+    '0x': (c) => { casa(c, 0); noSofa(c, 30, 78); senta(c, 'eu', 62, 'joelho', 'serio', 'Número nove. Era para ser o número nove.'); c.q.ret(68, 134, 8, 14, 6); televisao(c, 122, 150, 0); objeto(c.q, 125, 112, 36, 22, (o) => { o.ret(0, 0, 36, 22, 23); o.ret(17, 0, 1, 22, 6); o.elipse(18, 11, 4, 4, 6); o.elipse(18, 11, 3, 3, 23); o.ret(6 + (c.t % 20), 8, 2, 4, 16); o.ret(28 - (c.t % 14), 14, 2, 4, 26); }); c.q.linha(100, 104, 108, 150, 12); c.q.linha(101, 104, 109, 150, 12); c.q.ret(97, 103, 9, 2, 1); c.toca(96, 102, 14, 50, 'A muleta. Dois meses, disse o médico. Depois disse outra coisa.'); },
     1: (c) => { campinho(c.q, c.t); passou(c, 'DOMINGO'); em(c, 'eu', 84, 'da', 'riso', 'Assino, sim. Como é que escreve “lenda”?'); em(c, 'menino do campinho/8/m/regata', 120, 'dae', 'riso', 'É verdade que você quase foi?'); bola(c.q, 102, 122, 5); objeto(c.q, 146, 122, 26, 28, (o) => { o.ret(0, 0, 26, 10, 1); o.ret(3, 2, 20, 4, c.t % 6 < 3 ? 16 : 18); o.ret(3, 10, 3, 18, 2); o.ret(20, 10, 3, 18, 2); }); for (let i = 0; i < 4; i++) c.q.elipse(154 + i * 3, 116 - ((c.t + i * 7) % 30), 2, 2, 5); c.toca(146, 112, 26, 38, 'O churrasco. O verdadeiro campeonato.'); },
   },
   a_lista_no_celular: {
@@ -95,7 +95,7 @@ export const DEPOIS2: Record<string, Record<string, Passo>> = {
   },
   briga_com_o_irmao: {
     1: (c) => { casa(c, 0); passou(c, 'QUINTA-FEIRA'); noSofa(c, 46, 108); senta(c, 'eu', 74, 'da', 'serio', 'Oi. Oi? Eu estou AQUI.'); senta(c, 'irmao', 130, 'cruza', 'foco', '(Que silêncio bom. Ninguém nesta sala.)', { vira: 3 }); if (c.t % 16 < 10) fala(c, 88, 88, 'OI?', 16); },
-    0: (c) => { casa(c, 0); noSofa(c, 32, 86); senta(c, 'eu', 58, 'da', 'riso', 'Passa o controle. É a minha meia hora.'); senta(c, 'irmao', 94, 'come', 'riso', 'Mmmf. Bocado enorme.'); televisao(c.q, 124, 150, c.t); cartaz(c, 76, 62, ['TRÉGUA'], 22); },
+    0: (c) => { casa(c, 0); noSofa(c, 32, 86); senta(c, 'eu', 58, 'da', 'riso', 'Passa o controle. É a minha meia hora.'); senta(c, 'irmao', 94, 'come', 'riso', 'Mmmf. Bocado enorme.'); televisao(c, 124, 150, c.t); cartaz(c, 76, 62, ['TRÉGUA'], 22); },
     2: (c) => { casa(c, 0); noSofa(c, 30, 96); deitado(c, 'eu', 36, 'sono', 'Zzz… sofá inteiro… zzz', 27, 84); const a = 64; c.q.ret(a - 2, 131, 5, 2, 0); c.q.ret(a + 4, 131, 5, 2, 0); em(c, 'irmao', 140, 'dae', 'riso', '(Agora o outro lado do bigode.)', { cala: true }); c.q.ret(116, 122, 9, 3, 1); c.q.ret(113, 122, 3, 3, 0); },
   },
   nao_acredita_mais: {

@@ -135,7 +135,13 @@
     ],
     "onde": "qualquer",
     "intervalo": 6,
-    "texto": "O dinheiro da passagem é o do lanche. O cobrador cochila, o motorista olha o retrovisor de vez em quando, e a catraca está ali, na altura da sua cintura.",
+    "trechos": {
+      "bolso": [
+        { "se": { "marcas": ["principe"] }, "texto": "Você despistou o segurança do Palácio e esqueceu que ônibus se paga" },
+        { "texto": "O dinheiro da passagem é o do lanche" }
+      ]
+    },
+    "texto": "{bolso}. O cobrador cochila, o motorista olha o retrovisor de vez em quando, e a catraca está ali, na altura da sua cintura.",
     "resumo": "pulou a catraca do ônibus",
     "escolhas": [
       {
@@ -376,9 +382,7 @@
         "sucesso": {
           "texto": "Ninguém conferiu. Você começa na segunda, com um salário melhor e um frio na barriga cada vez que alguém diz \"quem aqui sabe…\".",
           "efeitos": {
-            "renda": {
-              "definir": 3800
-            },
+            "rendaFator": 1.15, "renda": { "aoMenos": 45600 },
             "felicidade": 3,
             "eu.rastro": 2,
             "agendar": [
@@ -1678,7 +1682,7 @@
     "livre": "errada",
     "rotulo": "partir para a briga",
     "idade": [
-      16,
+      18,
       55
     ],
     "onde": "qualquer",
@@ -3288,9 +3292,7 @@
         "sucesso": {
           "texto": "Você falou cinco minutos, com números. Ele ficou vermelho, depois pensativo. Na sexta, mandou mensagem: \"refiz. Passa na minha sala\". Você saiu de lá com um projeto e um aumento.",
           "efeitos": {
-            "renda": {
-              "definir": 5200
-            },
+            "rendaFator": 1.15,
             "felicidade": 8,
             "eu.popularidade": 3,
             "agendar": [
@@ -3362,12 +3364,10 @@
         "texto": "Aceitar a vaga",
         "resumo": "aceitou a vaga de quem tinha visto a discussão com o chefe",
         "resultado": {
-          "texto": "O salário é melhor e a primeira regra da equipe está escrita na parede: \"discorde na reunião, não no corredor\". Você riu sozinh{o|a} quando leu.",
+          "texto": "O salário é melhor e a primeira regra da equipe está escrita na parede: \"discorde na reunião, não no corredor\". Você riu sozinh{o|a} quando leu, e almoçou sozinh{o|a} o primeiro mês inteiro.",
           "efeitos": {
-            "renda": {
-              "definir": 7800
-            },
-            "felicidade": 8
+            "rendaFator": 1.25,
+            "felicidade": 2
           }
         }
       },
@@ -3377,7 +3377,7 @@
         "resultado": {
           "texto": "Ele entendeu. Antes de desligar, disse que a porta fica aberta. Você voltou para a sua mesa um pouco mais alt{o|a}.",
           "efeitos": {
-            "felicidade": 4
+            "felicidade": 5
           }
         }
       }
@@ -3459,6 +3459,8 @@
     "palco": "casa",
     "apenasAgendado": true,
     "onde": "qualquer",
+    "condicoes": { "renda": { "max": 0 } },
+    "vence": 3,
     "tensao": 2,
     "texto": "Faz um tempo que você pediu as contas naquela segunda-feira. A liberdade continua boa; a geladeira, nem tanto. Hoje chegaram juntas duas coisas: um convite para voltar, do antigo chefe, e a proposta de um bico que paga pouco e é do seu jeito.",
     "resumo": "depois de pedir demissão no impulso, teve de escolher entre voltar e recomeçar",
@@ -3469,9 +3471,7 @@
         "resultado": {
           "texto": "Você pediu um horário e um salário. Ele deu o salário. O crachá novo tem a mesma foto, e a cadeira ainda estava ajustada na sua altura.",
           "efeitos": {
-            "renda": {
-              "definir": 4200
-            },
+            "renda": { "deAntes": 1 },
             "felicidade": -2
           }
         }
@@ -3482,9 +3482,8 @@
         "resultado": {
           "texto": "Paga a metade e ninguém te diz a hora do almoço. Você passou a acordar antes do despertador, o que nunca tinha acontecido na sua vida.",
           "efeitos": {
-            "renda": {
-              "definir": 2100
-            },
+            "renda": { "deAntes": 0.5 },
+            "eu.ocupacao": { "definir": "autônomo|autônoma" },
             "felicidade": 6
           }
         }
@@ -4071,7 +4070,7 @@
     "livre": "arriscada",
     "rotulo": "tatuar o nome do amor",
     "idade": [
-      16,
+      18,
       50
     ],
     "onde": "qualquer",
@@ -4525,7 +4524,7 @@
     "livre": "engracada",
     "rotulo": "cantar no karaokê",
     "idade": [
-      16,
+      18,
       85
     ],
     "onde": "qualquer",

@@ -26,7 +26,7 @@
         "texto": "{quem_leu} leu num grupo que vacina faz mal",
         "resumo": "ficou sem vacina porque a família leu um boato",
         "resultado": {
-          "texto": "O áudio no grupo da família tinha seis minutos e nenhuma fonte. A caderneta fica em branco.",
+          "texto": "O áudio no grupo da família tinha seis minutos e nenhuma fonte. A caderneta fica em branco, e sarampo não ouve áudio.",
           "efeitos": { "quemCuida": 1, "felicidade": 1, "marcas": ["sem_vacina"] }
         }
       }

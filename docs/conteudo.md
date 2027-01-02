@@ -310,6 +310,7 @@ O tema do segredo fica em `mundo.json › segredos`; quem sabe e de quem é esco
 | `renegociar` | `{}` ou `{ "desconto": 0.6 }` | fecha um acordo com o banco: as dívidas sem garantia viram uma só, com parcela, e o nome limpa se nada mais atrasar. Sem `desconto`, vale o do banco pelos anos de atraso (até 70%) |
 | `patrimonioFator` | `0.5` | multiplica conta e investido (golpe, sociedade que quebrou) |
 | `renda`, `custo` | `20000` ou `{ "definir": 26000 }` | anuais, reais de hoje |
+| `renda` | `{ "deAntes": 1 }` ou `{ "aoMenos": 20400 }` | `deAntes` devolve essa parte do último salário perdido (com 1, também o cargo); `aoMenos` é o piso de quem começa, no índice de salários do país. Nunca baixam o salário. Salário de um mês em `definir` é erro: é por ano |
 | `rendaFator`, `custoFator` | `0.8`, `0.5` | multiplicam a renda (corte de salário, proposta) e o custo anual (cortar o padrão) |
 | `custoDoPatrimonio` | `0.06` | soma ao custo anual 6% do patrimônio de agora (subir de padrão com a herança) |
 | caminho com `copiar` | `"eu.setor": { "copiar": "pai.setor" }` | copia o valor de outro caminho da mesma espécie |

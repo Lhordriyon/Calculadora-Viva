@@ -10,6 +10,7 @@
  * (saúde perdida, dívida contraída, chance de morrer). Gastar dinheiro ou
  * perder felicidade com certeza é custo, não risco.
  */
+import { salarioNovo } from './bolso.ts';
 import { chanceNaPublica, CURSOS_DA_MATRICULA } from './matricula.ts';
 import { moraFora, vistoPara } from './fora.ts';
 import { custoDeVidaDa, desempregoDa } from './origem.ts';
@@ -123,7 +124,7 @@ export function valorEfeitos(ef: Efeitos | undefined, e: EstadoVida, c: Conteudo
   }
   const renda = eu.n['renda'] ?? 0;
   if (ef.renda !== undefined) {
-    const nova = typeof ef.renda === 'number' ? renda + ef.renda : ef.renda.definir;
+    const nova = typeof ef.renda === 'number' ? renda + ef.renda : salarioNovo(e, renda, ef.renda);
     v += ((nova - renda) * HORIZONTE_RENDA) / REAIS_POR_PONTO;
   }
   const custo = eu.n['custo'] ?? 0;

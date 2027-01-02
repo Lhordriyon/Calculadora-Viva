@@ -624,7 +624,7 @@
         "costume": "presente",
         "resumo": "viu a final na televisão que tinha sido da sua casa",
         "resultado": {
-          "texto": "O botão do volume ainda era o que você quebrou. No gol, ninguém lembrou de quem era a televisão.",
+          "texto": "O risco na beirada ainda era o que você fez. No gol, ninguém lembrou de quem era a televisão.",
           "efeitos": { "felicidade": 4, "ator.vinculo": 4 }
         }
       },
@@ -670,6 +670,7 @@
         "texto": "Emoldurar a de papel",
         "costume": "crianca",
         "condicoes": { "marcas": ["tv_de_papel"] },
+        "soSeCabe": true,
         "resumo": "pôs uma moldura na televisão de papel",
         "resultado": {
           "texto": "A nova ficou embaixo; a de papel, em cima, na moldura. Quem entra na sala repara primeiro na que não liga.",

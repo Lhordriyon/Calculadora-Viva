@@ -1,6 +1,5 @@
 import { porqueDe } from '../motor/virada.ts';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { idDaRef } from '../arte/encenar.ts';
 import { conteudo } from '../conteudo.ts';
 import type { Operacao } from '../motor/carteira.ts';
 import { oQueVemDepois } from '../motor/depois.ts';
@@ -10,7 +9,7 @@ import type { Parentesco } from '../motor/herdeiro.ts';
 import { fichasDoAno } from '../motor/regras.ts';
 import type { Verbo } from '../motor/constantes.ts';
 import type { Entrada, EstadoVida } from '../motor/tipos.ts';
-import { aosAnos, anos, chipsDe, parentesco } from './formato.ts';
+import { aosAnos, anos, chipsDe, parentesco, voltaDe } from './formato.ts';
 import { COR_DO_VERBO, Icone, ICONE_DO_VERBO } from './Icones.tsx';
 import { useVoltar } from './voltar.ts';
 
@@ -182,10 +181,10 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
 
   if (feita) {
     const chips = chipsDe(feita, (papel) => vida.entidades[papel]?.nome);
-    const esc = conteudo.porId.get(idDaRef(feita.ref))?.escolhas?.[feita.escolha?.indice ?? 0];
     // A volta de uma escolha antiga diz de onde veio na hora em que acontece; na linha do tempo, a frase às vezes não cabe.
     const porque = porqueDe(feita, new Map(vida.historico.map((h) => [h.id, h])));
-    const volta = [esc?.efeitos, esc?.resultado?.efeitos, esc?.sucesso?.efeitos, esc?.fracasso?.efeitos].some((ef) => ef?.agendar?.length);
+    // Só promete a volta do que ficou mesmo marcado por esta escolha (o desfecho que não veio não conta).
+    const volta = voltaDe(vida, feita);
     return (
       <div class="palco com-evento">
         <section class="cartao-evento feito" key={chave} ref={cartao} aria-live="polite" aria-labelledby="texto-evento">
@@ -206,7 +205,7 @@ export function Palco({ vida, acoes, aoAvancar, aoAgir, aoEscolher, aoVerCartao,
               ))}
             </ul>
           )}
-          {volta && <p class="volta">Isso ainda volta.</p>}
+          {volta && <p class="volta">{volta}</p>}
           <button
             class="botao"
             type="button"

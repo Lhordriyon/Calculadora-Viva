@@ -37,6 +37,9 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - A história que vem depois do 13 de maio de 1888 volta a acontecer. Ela citava uma palavra que só existe desde 1925, e por isso sumia da fila para todo mundo.
 - O pedido da mãe ou do pai para assumir o negócio da família é iniciativa deles, e não mais um sorteio entre centenas de cenas: cerca de 2 vidas em 100 assumem, contra 1 em 1.000. A bolsa de estudos lá fora também volta a aparecer.
 - Quem nasce antes de hoje volta a viver o que toda vida tem. Uma lista de datas deste ramo ("mensagem" só desde 1998, "crachá" só desde 1960) escondia 160 cenas, e ninguém nascido em 1940 namorava. Agora a palavra nova é dita como na época, e a cena fica. O luto e a festa de casamento, que já faltavam antes, também chegaram ao passado.
+- O salário que a cena promete: seis escolhas gravavam o salário de um mês como se fosse o do ano, e quem pedia as contas e voltava caía para R$ 4.200 por ano. Agora o aumento aumenta, a volta devolve o salário e o cargo de antes (`renda: { deAntes }`), e o piso de quem começa anda com os salários do país (`renda: { aoMenos }`).
+- "Isso ainda volta" só aparece quando a escolha deixou mesmo uma história marcada, e diz quando ela só chega depois dos 18. Antes, contava também o desfecho que não aconteceu.
+- A televisão que sai e volta acompanha o ano: tubo até 2000, fina depois. A escolha de emoldurar a de papel só aparece para quem a desenhou.
 - Corrigido na leitura das telas: a coberta que trocava de cor entre um momento e outro, a pelada de quinta à noite que acabava com o sol se pondo, dois sóis e duas luas no mesmo céu, a placa do tempo cortada na tela alta, a pipa em cima da janela, "as chaves dele" para quem é ela, e a princesa que morava em quitinete na história da galinha.
 - A prova rápida do ramo (`tunel:rapido`) procura a cena que não apareceu como a inteira já fazia: a que alguma vida jogada do começo alcança é aviso; a que nenhuma alcança reprova. A procura joga todas as cenas que faltam em lotes que dobram, com o mesmo teto de 4.000 vidas por cena.
 - Cada frase com o desenho dela (`src/arte/encena/conforme.ts` e `programas.ts`): as variantes sorteadas da pergunta, da resposta e da ação do ano foram postas lado a lado com o desenho, e as que não batiam ganharam o seu: a fila da padaria ou da farmácia, o primeiro ano sem quem morreu, a festa no quintal ou no salão, quem está na sombra da árvore, o primeiro encontro e o que a pessoa fez nele. Há teste.
@@ -47,6 +50,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - A tela do ano mostra de 5 a 7 linhas de história, em vez de 2 ou 3 (4 quando há seis ações e o dinheiro da família quebra a linha), em 360 × 780 com a letra em 1,45.
 - CI: num ramo de trabalho roda o túnel de 2.000 vidas; o de 10.000 roda na `main`, em PR e quando disparado. Nenhuma meta mudou.
 - Correções: dinheiro e guarda da família, trava da terça em casa, óculos, corpos flutuando, lousa, papel de parede, nome comprido na placa.
+- Antes dos 18 não há mais aplicativo de namoro, bar da esquina, anúncio de cerveja, briga de bar, tatuagem nem karaokê no bar: a mesma história vem com o aniversário, o baile da escola ou o ponto de ônibus, e três jogadas começam aos 18.
 
 ## Carne e Osso, etapa 4 · 31/12/2026
 

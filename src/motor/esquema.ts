@@ -103,6 +103,11 @@ export type Condicoes = z.infer<typeof Condicoes>;
 
 /** Número soma; { definir } troca o valor. Em reais de hoje por ano. */
 const Ajuste = z.union([z.number(), z.strictObject({ definir: z.number().min(0) })]);
+/**
+ * O salário também aceita { aoMenos }, o piso de quem começa (em reais de 2026, e anda com os salários do país; quem já ganha mais não perde),
+ * e { deAntes }, a parte do último salário perdido, lida do livro: "voltar ao emprego" devolve o salário que se tinha.
+ */
+const AjusteDoSalario = z.union([z.number(), z.strictObject({ definir: z.number().min(0) }), z.strictObject({ aoMenos: z.number().min(12_000) }), z.strictObject({ deAntes: z.number().positive().max(2) })]);
 
 const Agendamento = z.strictObject({
   evento: id,
@@ -174,7 +179,7 @@ const EFEITOS_FIXOS = {
   patrimonioFator: z.number().min(0).max(3).optional(),
   /** Multiplica a renda (corte de salário, proposta melhor): 0,8 = −20%. */
   rendaFator: z.number().min(0).max(3).optional(),
-  renda: Ajuste.optional(),
+  renda: AjusteDoSalario.optional(),
   /**
    * O emprego que a história dá vira a profissão de quem joga (mundo.json › carreiras): cargo, promoção, nome na área e
    * cenas. Numa lista, vale a primeira cujos requisitos a pessoa cumpre (a última, se nenhuma). Sem `renda`, o salário é o do primeiro cargo.

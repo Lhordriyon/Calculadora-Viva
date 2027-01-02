@@ -1,9 +1,9 @@
 /** O segundo momento, parte 3: o rádio, a festa, o boletim, a separação, o luto, a cola e a venda. */
 import { carro } from '../fora.ts';
 import { escrever } from '../letras.ts';
-import { objeto, televisao } from '../moveis.ts';
+import { objeto } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
-import { aula, caixa, calendario, cartaz, casa, celular, comodo, coz, deitado, em, fala, moldura, noChao, noSofa, papel, passou, pat, pratinho, qua, quemE, rua, ruaDeNoite, senta, tampo, telaGrande, type Mais, type Passo } from './kit.ts';
+import { aula, caixa, calendario, cartaz, casa, celular, comodo, coz, deitado, em, fala, moldura, noChao, noSofa, papel, passou, pat, pratinho, qua, quemE, rua, ruaDeNoite, senta, tampo, telaGrande, televisao, type Mais, type Passo } from './kit.ts';
 import { radio } from './crescidos.ts';
 import { samambaia } from './faltavam.ts';
 import { carteira, nuvemDePensar, relogioDeParede } from './lugares.ts';
@@ -48,7 +48,7 @@ export const DEPOIS3: Record<string, Record<string, Passo>> = {
   },
   o_boletim_na_mochila: {
     0: (c) => { coz(c); cartaz(c, 52, 62, ['19:30'], 24, 1); senta(c, 'eu', 70, 'le', 'foco', 'Três fileiras de oito feijões… vinte e quatro!', { alto: 20 }); senta(c, 'ator', 132, 'dae', 'sorriso', 'Isso. Agora tira os que você comeu.', { alto: 18 }); mesaCheia(c); for (let i = 0; i < 15; i++) c.q.ret(88 + (i % 5) * 6, 114 + Math.floor(i / 5) * 4, 3, 2, 15); },
-    '0x': (c) => { casa(c, 0); noSofa(c, 28, 62); senta(c, 'eu', 58, 'joelho', 'serio', 'Faltam quarenta e um dias.'); verCostas(c, 'ator', 104); televisao(c.q, 126, 150, 0, 36); objeto(c.q, 130, 112, 30, 21, (o) => { o.ret(0, 0, 30, 21, 1); }); cartaz(c, 146, 90, ['FÉRIAS'], 16); },
+    '0x': (c) => { casa(c, 0); noSofa(c, 28, 62); senta(c, 'eu', 58, 'joelho', 'serio', 'Faltam quarenta e um dias.'); verCostas(c, 'ator', 104); televisao(c, 126, 150, 0, 36); objeto(c.q, 130, 112, 30, 21, (o) => { o.ret(0, 0, 30, 21, 1); }); cartaz(c, 146, 90, ['FÉRIAS'], 16); },
     2: (c) => { qua(c); em(c, 'irmao', 130, 'apontae', 'foco', 'Errou. De novo. E o meu pudim?'); senta(c, 'eu', 74, 'le', 'foco', 'Sai caro, mas explica melhor que o livro.', { alto: 18 }); tampo(c, 46, 62); papel(c.q, 76, 121, 22, 8); pudim(c.q, 160, 128); pudim(c.q, 160, 142); cartaz(c, 76, 62, ['2 PUDINS', 'POR MÊS'], 16, 20); },
   },
   o_boletim_vem_a_tona: {

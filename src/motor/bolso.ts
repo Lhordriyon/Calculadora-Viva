@@ -4,9 +4,9 @@
  * contam: têm de ser vendidos antes. Antes, cada botão olhava só a conta, e quem deixava o dinheiro aplicado (ou tinha
  * uma gestora que aplica a sobra) ouvia que não tinha R$ 107 mil com bilhões rendendo (I-320).
  */
-import { empresasDe, investidoDe, moraEmOutraCasa, parteNasEmpresas } from './campos.ts';
+import { empresasDe, indiceDeSalarios, investidoDe, moraEmOutraCasa, parteNasEmpresas } from './campos.ts';
 import { formatarDinheiro } from './texto.ts';
-import type { Entidade, EstadoVida } from './tipos.ts';
+import type { Entidade, Entrada, EstadoVida } from './tipos.ts';
 
 export function naMao(e: EstadoVida): number {
   const eu = e.entidades['eu']!;
@@ -47,6 +47,29 @@ export function salarioDeAntes(vida: EstadoVida): number {
   const causa = vida.entidades['eu']?.q['mae_em_casa']?.causa;
   const perdeu = vida.historico.find((h) => h.id === causa)?.mudancas?.find((m) => m.c === 'mae.renda' && (m.d ?? 0) < 0);
   return Math.round(-(perdeu?.d ?? -18_000));
+}
+const somaDe = (h: Entrada, campo: string): number => (h.mudancas ?? []).reduce((t, m) => t + (m.c === campo ? (m.d ?? 0) : 0), 0);
+/** A entrada em que quem joga saiu do último emprego (pediu as contas, foi demitido): está no livro. */
+const saidaDoEmprego = (vida: EstadoVida): number => vida.historico.findLastIndex((h) => -somaDe(h, 'eu.renda') > 1000);
+/** O último salário que quem joga perdeu. */
+export function salarioPerdido(vida: EstadoVida): number {
+  const saida = vida.historico[saidaDoEmprego(vida)];
+  return saida ? Math.round(-somaDe(saida, 'eu.renda')) : 0;
+}
+/** O trabalho de onde quem joga saiu por último: a ocupação, a profissão e o cargo. */
+export function trabalhoPerdido(vida: EstadoVida): { ocupacao: string; carreira: string; nivel: number } {
+  const i = saidaDoEmprego(vida);
+  const saida = vida.historico[i];
+  const antes = vida.historico.slice(0, Math.max(0, i));
+  const era = (campo: string): string => antes.findLast((h) => h.mudancas?.some((m) => m.c === campo && m.t !== undefined))?.mudancas?.findLast((m) => m.c === campo && m.t !== undefined)?.t ?? '';
+  const carreira = saida?.mudancas?.some((m) => m.c === 'eu.carreira') ? era('eu.carreira') : '';
+  return { ocupacao: era('eu.ocupacao'), carreira, nivel: carreira && saida ? Math.max(0, -somaDe(saida, 'eu.nivel')) : 0 };
+}
+/** O salário depois do ajuste de uma cena (esquema.ts › AjusteDoSalario). */
+export function salarioNovo(vida: EstadoVida, atual: number, ajuste: { definir: number } | { aoMenos: number } | { deAntes: number }): number {
+  if ('definir' in ajuste) return ajuste.definir;
+  if ('aoMenos' in ajuste) return Math.max(atual, Math.round(ajuste.aoMenos * indiceDeSalarios(vida)));
+  return Math.max(atual, Math.round(salarioPerdido(vida) * ajuste.deAntes));
 }
 /** A parte do salário que quem saiu de casa manda para a criança. */
 const PENSAO = 0.3;

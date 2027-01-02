@@ -1,11 +1,11 @@
 import { comAros } from './recreio.ts';
 /** O segundo momento, parte 1: dos primeiros anos à terça em casa e ao recreio. Cada função desenha o que o texto diz que veio depois. */
 import { escrever } from '../letras.ts';
-import { objeto, televisao } from '../moveis.ts';
+import { objeto } from '../moveis.ts';
 import { padaria, paoDeForma } from './adiante.ts';
 import { bola, campinho, livro } from './atos.ts';
 import { baldeRemendado } from './comecos.ts';
-import { aula, banco, caixa, calendario, cartaz, casa, celular, comodo, confete, corre, coz, deitado, em, fala, livros, moldura, noChao, noSofa, notas, papel, passou, pat, pratinho, qua, qui, rua, ruaDeNoite, senta, tampo, telaGrande, type Passo } from './kit.ts';
+import { aula, banco, caixa, calendario, cartaz, casa, celular, comodo, confete, corre, coz, deitado, em, fala, livros, moldura, noChao, noSofa, notas, papel, passou, pat, pratinho, qua, qui, rua, ruaDeNoite, senta, tampo, telaGrande, televisao, type Passo } from './kit.ts';
 import { carteira, nuvemDePensar, pracinha } from './lugares.ts';
 import { caramelo, coracao, costas } from './pecas.ts';
 import { chuva } from './portao.ts';
@@ -46,9 +46,9 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
   },
   o_sofa_do_vizinho: { 1: (c) => { casa(c, 0); noChao(c, 'eu', 62, 'rosto', 'riso', 'Helicóptero não faz gol!'); em(c, 'ator', 126, [[-150 + (c.t % 6) * 4, -170], [140, 120]], 'riso', 'Aí chegou o helicóptero, tocou de cabeça e…'); nuvemDePensar(c.q, 82, 74, 30, 12, [114, 104], () => { bola(c.q, 70, 76, 3); c.q.ret(84, 73, 14, 6, 16); c.q.ret(80, 69, 22, 1, 1); c.q.ret(98, 75, 8, 2, 16); }); } },
   a_tv_voltou: {
-    0: (c) => { casa(c, 0); noSofa(c, 28, 90); senta(c, 'ator', 52, 'rosto', 'riso', 'Abaixa isso! …Ai, que saudade de mandar abaixar.'); senta(c, 'eu', 90, 'cabeca', 'riso', 'O QUÊ? NÃO OUVI!'); televisao(c.q, 124, 150, c.t); cartaz(c, 148, 62, ['VOL 99'], 23, 1); },
-    1: (c) => { qua(c, true); noSofa(c, 28, 90); senta(c, 'ator', 52, 'boca', 'susto', 'Então a boazinha era a irmã DELA!'); senta(c, 'eu', 90, 'rosto', 'susto', 'E o bebê? De quem é o bebê?'); televisao(c.q, 124, 150, 0); cartaz(c, 148, 72, ['FIM'], 6, 30); objeto(c.q, 64, 130, 16, 10, (o) => { o.ret(0, 2, 16, 8, 16); for (let i = 1; i < 15; i += 3) o.ret(i, i % 2, 3, 3, 20); }); },
-    2: (c) => { casa(c, 0); moldura(c, 84, 56, 40, 32, 20, () => {}); tvDePapel(c.q, 92, 60); televisao(c.q, 104, 150, c.t, 34); em(c, 'visita/46/f/florido', 50, 'aponta', 'susto', 'Essa de cima é original?'); em(c, 'eu', 152, 'cintura', 'riso', 'Peça única. Não liga, mas também nunca queimou.'); },
+    0: (c) => { casa(c, 0); noSofa(c, 28, 90); senta(c, 'ator', 52, 'rosto', 'riso', 'Abaixa isso! …Ai, que saudade de mandar abaixar.'); senta(c, 'eu', 90, 'cabeca', 'riso', 'O QUÊ? NÃO OUVI!'); televisao(c, 124, 150, c.t); cartaz(c, 148, 62, ['VOL 99'], 23, 1); },
+    1: (c) => { qua(c, true); noSofa(c, 28, 90); senta(c, 'ator', 52, 'boca', 'susto', 'Então a boazinha era a irmã DELA!'); senta(c, 'eu', 90, 'rosto', 'susto', 'E o bebê? De quem é o bebê?'); televisao(c, 124, 150, 0); cartaz(c, 148, 72, ['FIM'], 6, 30); objeto(c.q, 64, 130, 16, 10, (o) => { o.ret(0, 2, 16, 8, 16); for (let i = 1; i < 15; i += 3) o.ret(i, i % 2, 3, 3, 20); }); },
+    2: (c) => { casa(c, 0); moldura(c, 84, 56, 40, 32, 20, () => {}); tvDePapel(c.q, 92, 60); televisao(c, 104, 150, c.t, 34); em(c, 'visita/46/f/florido', 50, 'aponta', 'susto', 'Essa de cima é original?'); em(c, 'eu', 152, 'cintura', 'riso', 'Peça única. Não liga, mas também nunca queimou.'); },
   },
   a_terca_em_casa: {
     0: (c) => { coz(c, false); costas(c.q, c.e.quem(c.e.ator ?? 'pai') ?? c.e.eu, 142, 148, [[-20, -50 - (c.t % 4 < 2 ? 12 : 0)], [20, 50]]); em(c, 'eu', 48, 'atras', 'vergonha', 'Achei no chão. Da rua. Da rua de alguém.'); tampo(c, 70, 52); cartaz(c, 96, 104, ['LUZ 140'], 16); for (let i = 0; i < 6; i++) c.q.ret(84 + i * 5, 101 - (i % 2), 4, 3, 19); c.toca(70, 98, 52, 26, 'Vinte e quatro reais, em moedas de um.'); },
@@ -104,7 +104,7 @@ export const DEPOIS1: Record<string, Record<string, Passo>> = {
   pre_escola: {
     0: (c) => { pat(c); passou(c, 'DIA 2'); em(c, 'eu', 100, 'da', 'riso', 'Essa é a minha turma.', { farda: true }); em(c, 'turminha 1//f/', 66, 'da', 'riso', 'Senta do meu lado!', { farda: true }); em(c, 'massinha ao lado//m/', 134, 'acena', 'riso', 'Do meu!', { farda: true }); em(c, 'turminha 3//f/', 164, 'alto', 'riso', 'Eu vi primeiro!', { farda: true }); },
     1: (c) => { casa(c); noChao(c, 'eu', 76, [[-20, 50], [20, -50]], 'foco', 'Help?', { farda: true, olha: 2 }); for (let i = 0; i < 7; i++) c.q.elipse(68 + i * 3, 149 + (i % 2) * 2, 2, 1, i % 2 ? 6 : 16); em(c, 'ad', 130, 'rosto', 'riso', 'Nó cego. Bilíngue.'); fala(c, 78, 84, 'HELP?', 26); },
-    2: (c) => { casa(c, 0); noSofa(c, 34, 80); senta(c, 'ad', 62, 'abraca', 'sorriso', 'Ano que vem. Ano que vem você vai.'); senta(c, 'eu', 90, 'abracae', 'riso', 'De novo! O desenho do porco!'); televisao(c.q, 124, 150, c.t); objeto(c.q, 140, 74, 16, 18, (o) => { o.ret(0, 0, 16, 18, 16); o.ret(3, 9, 10, 6, 17); }); c.toca(138, 72, 20, 22, 'A mochila. Ainda com etiqueta.'); },
+    2: (c) => { casa(c, 0); noSofa(c, 34, 80); senta(c, 'ad', 62, 'abraca', 'sorriso', 'Ano que vem. Ano que vem você vai.'); senta(c, 'eu', 90, 'abracae', 'riso', 'De novo! O desenho do porco!'); televisao(c, 124, 150, c.t); objeto(c.q, 140, 74, 16, 18, (o) => { o.ret(0, 0, 16, 18, 16); o.ret(3, 9, 10, 6, 17); }); c.toca(138, 72, 20, 22, 'A mochila. Ainda com etiqueta.'); },
   },
   peito_chiando: {
     0: (c) => { qua(c, true); deitado(c, 'eu', 34, 'sono', 'Fuuu… fuuu…'); senta(c, 'ad', 138, 'joelho', 'sono', 'A noite inteira. Sem um chiado.', { pisca: true }); objeto(c.q, 114, 120, 7, 11, (o) => { o.ret(0, 0, 7, 11, 27); o.ret(0, 8, 7, 3, 26); }); c.q.ret(106, 131, 22, 3, 12); c.q.ret(109, 134, 3, 17, 12); c.q.ret(122, 134, 3, 17, 12); },

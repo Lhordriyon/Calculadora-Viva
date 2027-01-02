@@ -27,7 +27,7 @@ import { abaterDivida, contrairEmprestimo, multiplicarDivida, renegociar } from 
 import { movimentar } from './economia.ts';
 import { abrirCapital, abrirPorEfeito, empresaComSubsidiarias, fecharEmpresa, multiplicarEmpresa, recomprar, rodadaDeInvestimento, unirRival, venderParte, venderSubsidiarias } from './empresa.ts';
 import { decidirNoNegocio, valorNaEmpresa } from './negocio.ts';
-import { cabeAVista, salarioDeAntes } from './bolso.ts';
+import { cabeAVista, salarioDeAntes, salarioNovo, trabalhoPerdido } from './bolso.ts';
 import type { Efeitos, Storylet } from './esquema.ts';
 import { definirNumero, definirTexto, ganhar, perder, somar, somarQualidade } from './livro.ts';
 import { colegaViraChefe, criarPersonagem, morrerPersonagem, partir, promover } from './pessoas.ts';
@@ -134,7 +134,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
   if (ef.comprarBem && motivoParaNaoOperarBem(e, c, { tipo: 'comprar', item: ef.comprarBem }) === null) operarBem(e, c, { tipo: 'comprar', item: ef.comprarBem }, reg, origem);
   if (ef.fundarIlha) fundarIlha(e, reg);
   if (ef.rendaFator !== undefined) somar(e, reg, 'eu', 'renda', (eu.n['renda'] ?? 0) * (ef.rendaFator - 1));
-  if (ef.renda !== undefined) definirNumero(e, reg, 'eu', 'renda', ajustar(eu.n['renda'] ?? 0, typeof ef.renda === 'number' ? noTamanhoDoSalario(ef.renda, eu.n['renda'] ?? 0) : ef.renda));
+  if (ef.renda !== undefined) definirNumero(e, reg, 'eu', 'renda', typeof ef.renda === 'number' ? ajustar(eu.n['renda'] ?? 0, noTamanhoDoSalario(ef.renda, eu.n['renda'] ?? 0)) : salarioNovo(e, eu.n['renda'] ?? 0, ef.renda));
   if (ef.custo !== undefined) definirNumero(e, reg, 'eu', 'custo', ajustar(eu.n['custo'] ?? 0, ef.custo));
   if (ef.custoDoPatrimonio !== undefined) somar(e, reg, 'eu', 'custo', Math.max(0, patrimonioDe(eu)) * ef.custoDoPatrimonio);
   if (ef.custoFator !== undefined) somar(e, reg, 'eu', 'custo', (eu.n['custo'] ?? 0) * (ef.custoFator - 1));
@@ -190,7 +190,7 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
 
   // Um storylet que troca a ocupação ou zera a renda (a demissão, o bico) encerra a carreira escolhida na folha,
   // e o salário em dólar, que era daquele emprego.
-  const zerou = ef.renda !== undefined && typeof ef.renda === 'object' && ef.renda.definir === 0;
+  const zerou = ef.renda !== undefined && typeof ef.renda === 'object' && 'definir' in ef.renda && ef.renda.definir === 0;
   // Quem passa a viver da própria empresa também largou o emprego (o engenheiro que pegou a rescisão e abriu a loja não é mais promovido).
   const virouDono = (ef.marcas ?? []).includes('empresa.sustenta');
   const trocou = ef['eu.ocupacao'] !== undefined || ef['eu.setor'] !== undefined || zerou || virouDono;
@@ -200,6 +200,13 @@ export function aplicarEfeitos(e: EstadoVida, c: Conteudo, ef: Efeitos | undefin
     definirNumero(e, reg, 'eu', 'nivel', 0);
   }
   if (trocou && !(ef.marcas ?? []).includes('salario_em_dolar')) perder(e, reg, 'eu', 'salario_em_dolar');
+  // Quem volta ao emprego de onde saiu volta ao mesmo crachá: a ocupação e o cargo que tinha, pelo livro.
+  if (typeof ef.renda === 'object' && 'deAntes' in ef.renda && ef.renda.deAntes === 1 && !eu.t['ocupacao']) {
+    const volta = trabalhoPerdido(e);
+    definirTexto(e, reg, 'eu', 'ocupacao', volta.ocupacao);
+    definirTexto(e, reg, 'eu', 'carreira', volta.carreira);
+    definirNumero(e, reg, 'eu', 'nivel', volta.nivel);
+  }
   // O emprego da história é uma profissão: tem cargo, promoção e nome na área. A marca de servidor, que a cena já deu, volta.
   if (ef.emprego) {
     // O diploma do curso técnico, dado na mesma cena, já conta para o cargo de entrada.

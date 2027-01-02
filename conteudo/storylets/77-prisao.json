@@ -483,9 +483,7 @@
               "ex_detento"
             ],
             "felicidade": 9,
-            "renda": {
-              "definir": 1700
-            },
+            "renda": { "aoMenos": 20400 },
             "agendar": [
               {
                 "evento": "a_certidao_na_entrevista",
@@ -551,9 +549,7 @@
           "texto": "Você contou em três frases, sem enfeite. Ela ouviu, anotou e disse que na família dela também teve um que saiu no ano passado. Você começa no dia primeiro.",
           "efeitos": {
             "felicidade": 8,
-            "renda": {
-              "definir": 3200
-            }
+            "renda": { "aoMenos": 38400 }
           }
         },
         "fracasso": {

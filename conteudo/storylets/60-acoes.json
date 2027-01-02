@@ -759,7 +759,13 @@
     "rotulo": "sair para paquerar",
     "idade": [16, 60],
     "condicoes": { "semMarcas": ["namoro"] },
-    "texto": "Você saiu [para festas|para o bar da esquina|para o samba de sexta] decidid{o|a} a conhecer alguém.",
+    "trechos": {
+      "aonde": [
+        { "se": { "idade": { "max": 17 } }, "texto": "[para as festas de aniversário|para as festas da turma|para o baile da escola]" },
+        { "texto": "[para festas|para o bar da esquina|para o samba de sexta]" }
+      ]
+    },
+    "texto": "Você saiu {aonde} decidid{o|a} a conhecer alguém.",
     "resumo": "saiu para paquerar",
     "efeitos": { "dinheiro": -400, "felicidade": 0.25 },
     "teste": { "atributo": "aparencia", "dificuldade": 50 },

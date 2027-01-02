@@ -148,7 +148,13 @@
     "epoca": [1945, 2300],
     "perto": true,
     "condicoes": { "semMarcas": ["ator.escondido_radio"], "ator.vinculo": { "min": 30 } },
-    "texto": "A bola pegou no rádio de {ator}, aquele em que ninguém mexe. Ele caiu de lado e perdeu o botão do volume. {ator:Ele|Ela} estava no quintal, estendendo roupa.",
+    "trechos": {
+      "roupa": [
+        { "se": { "marcas": ["principe"] }, "texto": "estendendo a própria roupa, que no Palácio ninguém toca" },
+        { "texto": "estendendo roupa" }
+      ]
+    },
+    "texto": "A bola pegou no rádio de {ator}, aquele em que ninguém mexe. Ele caiu de lado e perdeu o botão do volume. {ator:Ele|Ela} estava no quintal, {roupa}.",
     "resumo": "quebrou o rádio de {ator.quem} com a bola",
     "escolhas": [
       {

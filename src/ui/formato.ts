@@ -6,7 +6,7 @@ import type { Conteudo } from '../motor/conteudo.ts';
 import type { Parentesco } from '../motor/herdeiro.ts';
 import type { Atributo } from '../motor/esquema.ts';
 import { formatarDinheiro } from '../motor/texto.ts';
-import type { Entrada } from '../motor/tipos.ts';
+import type { Entrada, EstadoVida } from '../motor/tipos.ts';
 
 /** O APK do app Android: o CI publica um novo a cada atualização da main, sempre neste link. */
 export const LINK_APK = 'https://github.com/Lhordriyon/Calculadora-Viva/releases/download/android/Trajetoria.apk';
@@ -399,3 +399,11 @@ export function anos(n: number): string {
 
 /** Com que idade, no meio da frase: "aos 5", "com 1 ano", "ainda bebê". */
 export const aosAnos = (idade: number): string => (idade < 1 ? 'ainda bebê' : idade === 1 ? 'com 1 ano' : `aos ${idade}`);
+
+/** O aviso de que a escolha ainda volta: só quando ela deixou uma história marcada, e dizendo se é para depois dos 18. */
+export function voltaDe(vida: EstadoVida, feita: Entrada): string | null {
+  const anosMarcados = vida.agenda.filter((a) => a.origem === feita.id).map((a) => a.ano);
+  if (anosMarcados.length === 0) return null;
+  const idade = vida.idade + Math.min(...anosMarcados) - vida.ano;
+  return vida.idade < 18 && idade >= 18 ? 'Isso ainda volta, mas só depois dos 18.' : 'Isso ainda volta.';
+}

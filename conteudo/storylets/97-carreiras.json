@@ -702,7 +702,13 @@
     "id": "contrato_publicitario", "peso": 12000,
     "idade": [16, 85],
     "condicoes": { "fama": { "min": 40 } },
-    "texto": "Uma marca de cerveja, ou de banco, ou de sandália, quer o seu rosto na campanha do ano. O cachê tem sete dígitos.",
+    "trechos": {
+      "marca": [
+        { "se": { "idade": { "max": 17 } }, "texto": "de chiclete, ou de tênis, ou de sandália" },
+        { "texto": "de cerveja, ou de banco, ou de sandália" }
+      ]
+    },
+    "texto": "Uma marca {marca}, quer o seu rosto na campanha do ano. O cachê tem sete dígitos.",
     "resumo": "recebeu uma proposta de campanha publicitária",
     "escolhas": [
       {

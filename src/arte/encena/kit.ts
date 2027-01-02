@@ -3,7 +3,8 @@ import type { Aparencia, Expressao } from '../gente.ts';
 import type { Pose } from '../corpo.ts';
 import { ceu } from '../fora.ts';
 import { escrever, larguraDe } from '../letras.ts';
-import { chao, objeto, parede, sofa } from '../moveis.ts';
+import { EPOCAS } from '../epoca.ts';
+import { chao, objeto, parede, sofa, televisao as telaFina, tvDeTubo } from '../moveis.ts';
 import type { Quadro } from '../quadro.ts';
 import type { NomeRoupa } from '../roupas.ts';
 import { mesa, type Palco } from './atos.ts';
@@ -13,6 +14,8 @@ import { calcadao } from './telhas.ts';
 import { quintal } from './telhas2.ts';
 
 export type Passo = (c: Palco) => void;
+/** A televisão da sala no ano em que a cena acontece: de tubo até 2000, fina depois. */
+export const televisao = (c: Palco, x: number, chaoDela: number, t: number, w?: number): void => (EPOCAS.indexOf(c.e.ctx.era) < EPOCAS.indexOf('telas') ? tvDeTubo(c.q, x + 6, chaoDela, t) : telaFina(c.q, x, chaoDela, t, w));
 type Par = readonly [number, number];
 type Bracos = readonly [Par, Par];
 /** As poses de sempre, pelo nome do que a pessoa faz. */

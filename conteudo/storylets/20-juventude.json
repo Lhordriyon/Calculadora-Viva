@@ -619,8 +619,16 @@
       ],
       "onde": [
         {
+          "se": { "marcas": ["mora_fora"], "idade": { "max": 17 } },
+          "texto": "[na aula de idioma da biblioteca|no ponto de ônibus, {nos:os dois|as duas} olhando o mesmo mapa|numa festa da comunidade brasileira]"
+        },
+        {
           "se": { "marcas": ["mora_fora"] },
           "texto": "[na aula de idioma da biblioteca|na fila da lavanderia|num aplicativo de namoro, com ajuda do tradutor|no ponto de ônibus, {nos:os dois|as duas} olhando o mesmo mapa|numa festa da comunidade brasileira]"
+        },
+        {
+          "se": { "idade": { "max": 17 } },
+          "texto": "[num aniversário|na fila do pastel da feira|num bloquinho de carnaval|no ponto de ônibus|num casamento de primo]"
         },
         {
           "se": { "idade": { "min": 58 } },
