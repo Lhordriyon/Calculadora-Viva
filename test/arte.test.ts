@@ -143,9 +143,9 @@ describe('lugar', () => {
     expect(sinaisDeCasa(vida({ saude: 90 }, 40, { filho1: { tipo: 'pessoa', nascimento: 2047 } }))).toEqual(['brinquedos']);
     expect(sinaisDeCasa(vida({ saude: 90 }, 40))).toEqual([]);
     for (const nome of Object.keys(NO_CHAO)) { const a = novo(); const b = novo(); casa(a, ctx(5)); casa(b, ctx(5)); NO_CHAO[nome]!(b, 5, 34, 145); expect(aVista(b), nome).not.toBe(aVista(a)); expect(naPaleta(b)).toBe(true); }
-    const familia = { mae: { tipo: 'pessoa', vivo: false }, pai: { tipo: 'pessoa' }, amor: { tipo: 'pessoa' }, filho1: { tipo: 'pessoa' } };
+    const familia = { mae: { tipo: 'pessoa', vivo: false, q: {} }, pai: { tipo: 'pessoa', q: {} }, amor: { tipo: 'pessoa', q: {} }, filho1: { tipo: 'pessoa', q: {} } };
     expect(naParede(vida({}, 40, familia), ['amor'])).toEqual(['mae', 'filho1']);
-    expect(naParede(vida({}, 5, { mae: { tipo: 'pessoa' }, pai: { tipo: 'pessoa' } }), ['mae', 'pai'])).toEqual(['mae', 'pai']);
+    expect(naParede(vida({}, 5, { mae: { tipo: 'pessoa', q: {} }, pai: { tipo: 'pessoa', q: {} } }), ['mae', 'pai'])).toEqual(['mae', 'pai']);
   });
   it('o que se compra aparece na parte da casa que o celular mostra, em todas as dez casas', () => {
     for (let n = 0; n < 10; n++) for (const coisa of ['formado', 'arte', 'chave0']) {
