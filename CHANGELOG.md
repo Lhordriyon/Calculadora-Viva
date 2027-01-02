@@ -28,6 +28,11 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - O dinheiro da família (`bolso.ts`): o mês sem salário sai do que há guardado, fora a casa. Quem nasce no Palácio não recebe bico, entrega nem concurso aos 18.
 - Lugar certo (`src/arte/encena/show.ts`): o show no estádio, o comício na feira, o trabalho do pai pela profissão, a banca de doce pela idade. A ladeira de rolimã vem uma vez só.
 - As ações do ano também têm segundo momento: as 81 que começam antes dos 18 (`src/arte/encena/depois7.ts`). O desenho muda com o texto sorteado e com o desfecho: pedir desculpas acaba no banco da praça, na ligação de uma hora ou em dois cafés e uma cadeira vazia.
+- Dezenove histórias que eram só texto ganharam desenho: a pergunta e os dois momentos de cada final.
+- Largar o emprego para criar a criança custa: a casa vive do que guardou, e quando acaba a mãe volta ao trabalho, com o salário que tinha (`voltou_pelo_mes`). Antes, a renda ficava em zero a infância inteira.
+- O pai que foi embora sai da sala, da parede e das cenas que não falam dele. A avó que mora junto aparece em casa, e a aposentadoria dela entra na conta.
+- Cada escolha volta com a causa certa: o papagaio que aprendeu o telefone não fala mais o palavrão, e quem puxou o balde de volta reencontra a alça, agora de arame.
+- O desenho segue a frase: o rolê e o esporte pelo lugar, o curso pelo cartaz, o luto de preto, o túmulo com o retrato de quem está lá.
 - Quem já leu as cenas desenhadas da infância volta a encontrar as que são só texto: o título de eleitor, a olimpíada, o cofrinho cheio. Elas estavam presas atrás de um desenho repetido.
 - A história que vem depois do 13 de maio de 1888 volta a acontecer. Ela citava uma palavra que só existe desde 1925, e por isso sumia da fila para todo mundo.
 - O pedido da mãe ou do pai para assumir o negócio da família é iniciativa deles, e não mais um sorteio entre centenas de cenas: cerca de 2 vidas em 100 assumem, contra 1 em 1.000. A bolsa de estudos lá fora também volta a aparecer.
