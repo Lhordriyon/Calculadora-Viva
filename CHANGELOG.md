@@ -34,6 +34,7 @@ Cada atualização vai ao ar inteira: jogável, medida pelo túnel de vento (10.
 - Cada escolha volta com a causa certa: o papagaio que aprendeu o telefone não fala mais o palavrão, e quem puxou o balde de volta reencontra a alça, agora de arame.
 - O desenho segue a frase: o rolê e o esporte pelo lugar, o curso pelo cartaz, o luto de preto, o túmulo com o retrato de quem está lá.
 - Mais 97 histórias que eram só texto ganharam desenho: a pergunta e os dois momentos de cada final (`src/arte/encena/novas0.ts` a `novas10.ts`, com as peças em `novas-pecas.ts`). Entram as que só existem numa época, numa cidade ou numa família: o circo, a cheia do rio, a primeira televisão da rua, o 13 de maio, a hora da visita no hospital. Onde o texto sorteia, o desenho segue a frase.
+- A merenda e a casa cheia, que são só uma linha do ano, voltam a aparecer no ano que ficaria sem história.
 - O arquivo dos desenhos foi dividido em dois: inteiro, passava de 2 MB, e o jogo deixaria de abrir sem internet.
 - O preço combinado com a concorrente acaba quando ela sai, e essa mudança agora está declarada no motor (`empresa.cartel`).
 - A história que vem depois do 13 de maio de 1888 volta a acontecer. Ela citava uma palavra que só existe desde 1925, e por isso sumia da fila para todo mundo.

@@ -624,6 +624,10 @@ function daInfancia(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefi
   return [...comuns, ...dePersonagens.filter((x) => x.s.encenada)].filter((x) => !lidaHaPouco(memoria, x.s.id) && (e.vistos[x.s.id]?.at(-1) ?? -Infinity) <= e.idade - 4).map((x) => ({ ...x, saliencia: x.saliencia ** 0.3 * (x.s.condicoes?.marcas || x.s.condicoes?.algumaMarca ? VOLTA_CEDO : 1) }));
 }
 
+/** O que na infância é só uma linha do ano (a merenda, a casa cheia): sem escolha, não abre tela, e cabe no ano que ficaria vazio. */
+const semCena = (e: EstadoVida, daIdade: Storylet[], memoria: MemoriaJogador | undefined): Candidato[] =>
+  candidatosDe(fila(daIdade, 'linha', (s) => !s.escolhas?.length && !s.marco && (s.idade?.[1] ?? 99) <= 20), e, memoria, 'diretor', () => false).filter((x) => !lidaHaPouco(memoria, x.s.id));
+
 /** A história do ano sem a fila: o marco, a pessoa em crise, a situação dura, o sorteio. */
 function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined, dePersonagens: Candidato[]): Candidato | null {
   const daIdade = c.eventosPorIdade[e.idade] ?? [];
@@ -639,7 +643,11 @@ function semFila(e: EstadoVida, c: Conteudo, memoria: MemoriaJogador | undefined
   const doSonho = cenas.filter((x) => x.s.situacao === 'sonho');
   const encenadas = doSonho.length > 0 ? doSonho : cenas;
   // Na infância, dois anos vazios seguidos não: uma em cada quatro passava três ou mais sem nada, quase sempre dos 7 aos 10.
-  if (encenadas.length > 0) return aleatorio(e.rng) < ritmoDaIdade(e) || !e.historico.some((h) => h.ano === e.ano - 1 && h.escolha !== undefined) ? sortearPorSaliencia(e, encenadas) : null;
+  if (encenadas.length > 0) {
+    if (aleatorio(e.rng) < ritmoDaIdade(e) || !e.historico.some((h) => h.ano === e.ano - 1 && h.escolha !== undefined)) return sortearPorSaliencia(e, encenadas);
+    const soLinha = semCena(e, daIdade, memoria);
+    return soLinha.length > 0 ? sortearPorSaliencia(e, soLinha) : null;
+  }
   // 3b. A situação dura de hoje (sem trabalho, doente, devendo): depois do que tem data, antes do sorteio do ano.
   //     A vez é de quem ainda não leu: a cena de uma das últimas vidas volta pelo sorteio, com o peso da memória.
   const situacao = daSituacaoDeHoje(e, c, memoria).filter((x) => x.s.situacao === 'heranca' || !lidaHaPouco(memoria, x.s.id));

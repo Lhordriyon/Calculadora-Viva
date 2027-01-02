@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { procurar, procurarJunto, procurasDe, rumoDe, vidaDe } from '../scripts/alcance.ts';
 import { carregarConteudo } from '../scripts/disco.ts';
+import { avancarAno, escolher, nascer } from '../src/motor/vida.ts';
 
 const c = carregarConteudo();
 
@@ -24,6 +25,20 @@ describe('a cena que não apareceu', () => {
     expect(r).not.toBeNull();
     expect(r!.idade).toBeLessThan(18);
   }, 180_000);
+
+  it('a da infância que é só uma linha cabe no ano sem cena, e não abre tela', () => {
+    // Com a fila só das desenhadas, a merenda e a casa cheia não vinham em nenhuma de 1.200 infâncias (I-586).
+    const linhas = ['merenda', 'casa_cheia'];
+    const vistas = new Set<string>();
+    for (let k = 0; k < 300 && vistas.size < linhas.length; k++) {
+      const e = nascer(c, { semente: k * 1000 + 3, ano: 2026 });
+      while (e.vivo && e.idade < 18) {
+        if (e.pendente) { const i = e.pendente.opcoes.findIndex((o) => o.disponivel); escolher(e, c, i); } else avancarAno(e, c);
+      }
+      for (const h of e.historico) if (linhas.includes(h.ref ?? '')) { vistas.add(h.ref!); expect(h.escolha).toBeUndefined(); }
+    }
+    expect([...vistas].sort()).toEqual([...linhas].sort());
+  }, 120_000);
 
   it('a impossível não é achada: sem cena que leve a ela, nenhuma vida chega', () => {
     const impossivel = { ...c.porId.get('contaram_da_demissao')!, id: 'cena_impossivel', condicoes: { marcas: ['marca_que_ninguem_da'] } };
